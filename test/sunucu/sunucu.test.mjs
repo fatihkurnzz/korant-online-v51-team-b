@@ -126,3 +126,37 @@ test('Dosya deposu: kayıt → karakter → işlem → yeniden açılışta kay�
   await assert.rejects(() => new FileStore(f).init(), /dokunulmadı/);
   assert.ok(fs.readdirSync(dir).some(x => x.startsWith('d.json.bozuk-')));
 });
+
+// ---- Fable V51: kimlik freni, oturum bakımı ve istek freni (bellek deposu; PostgreSQL gerekmez) ----
+test('Güvenlik: X-Forwarded-For ile fren aşılamaz; kayıt, oturum ve istek sınırları', async () => {
+  const AUTHM = await import('../../sunucu/auth.mjs'); AUTHM._resetThrottle();
+  const st = new MemoryStore(); const A = createServer(st, { static: false, sweepMs: 0, build: 'g1', apiRps: 1000, apiBurst: 1000 }), port = await listen(A);
+  const raw = async (path, body, hdr = {}) => { const r = await fetch(`http://127.0.0.1:${port}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...hdr }, body: JSON.stringify(body) }); return { status: r.status, j: await r.json() }; };
+  try {
+    assert.equal((await raw('/api/auth/register', { user: 'kurban', pass: 'gizli1234' })).j.ok, true);
+    // 1) her denemede farklı X-Forwarded-For: vekil güvenilmediği için başlık yok sayılır, fren 8. hatadan sonra kapanır
+    const kod = []; for (let i = 0; i < 10; i++) kod.push((await raw('/api/auth/login', { user: 'kurban', pass: 'yanlis' + i + 'x1' }, { 'X-Forwarded-For': `10.9.${i}.7` })).status);
+    assert.deepEqual(kod.slice(0, 8), Array(8).fill(401)); assert.deepEqual(kod.slice(8), [429, 429]);
+    // doğru şifre de pencere içinde reddedilir (fren sırasında deneme yapılamaz)
+    assert.equal((await raw('/api/auth/login', { user: 'kurban', pass: 'gizli1234' })).status, 429);
+    AUTHM._resetThrottle();
+    // 2) kayıt freni: aynı adresten pencere içinde en çok maxRegIp hesap
+    const rk = []; for (let i = 0; i < AUTHM.AUTH.maxRegIp + 1; i++) rk.push((await raw('/api/auth/register', { user: 'toplu' + i, pass: 'gizli1234' })).status);
+    assert.deepEqual(rk, [...Array(AUTHM.AUTH.maxRegIp).fill(200), 429]);
+    AUTHM._resetThrottle();
+    // 3) oturum üst sınırı: 13 giriş → en çok maxSess canlı oturum; en eski jeton düşer, en yenisi çalışır
+    const tok = []; for (let i = 0; i < 13; i++) tok.push((await raw('/api/auth/login', { user: 'kurban', pass: 'gizli1234' })).j.token);
+    const sess = await st.query('auth_sess', { k1: 'kurban', limit: 200 }); assert.ok(sess.length <= AUTHM.AUTH.maxSess, 'oturum sayısı ' + sess.length);
+    assert.equal((await raw('/api/me', {}, { Authorization: 'Bearer ' + tok[0] })).status, 401);
+    assert.equal((await raw('/api/me', {}, { Authorization: 'Bearer ' + tok[12] })).status, 200);
+    // 4) şifre değişimi bütün oturumları düşürür; yanlış eski şifre frenlenir
+    const r = await raw('/api/auth/password', { old: 'gizli1234', pass: 'yeniSifre9' }, { Authorization: 'Bearer ' + tok[12] }); assert.equal(r.j.ok, true);
+    assert.equal((await st.query('auth_sess', { k1: 'kurban', limit: 200 })).length, 1);
+    assert.equal((await raw('/api/me', {}, { Authorization: 'Bearer ' + tok[11] })).status, 401);
+  } finally { A.close(); AUTHM._resetThrottle(); }
+  // 5) istek freni: patlama 20, saniyede 5 → 60 ardışık istekten bir kısmı 429
+  const B = createServer(new MemoryStore(), { static: false, sweepMs: 0, build: 'g2', apiRps: 5, apiBurst: 20 }), pb = await listen(B);
+  try { const rs = await Promise.all(Array.from({ length: 60 }, () => fetch(`http://127.0.0.1:${pb}/api/nufus`, { method: 'POST', body: '{}' }).then(r => r.status)));
+    const n429 = rs.filter(x => x === 429).length; assert.ok(n429 >= 30 && n429 <= 40, '429 sayısı ' + n429);
+  } finally { B.close(); }
+});

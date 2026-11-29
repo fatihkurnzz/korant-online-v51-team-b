@@ -9,6 +9,7 @@ const WFX_RES = { flame: 'fire', glacier: 'ice', lightning: 'bolt' }; // silah e
 import { RULES } from './rules.js';
 import { POT } from './mana.js';
 import { validPath } from './paths.js';
+import { duelMult } from './meydan-denge.js';
 const WEAK_MULT = (100 + RULES.weak) / 100; // zayıf olduğu elementten alınan hasarın çarpanı
 
 const K_DEF = 120, K_LVL = 3; // hasar azaltma: K / (K + savunma), K = 120 + 3 × (saldıranın seviyesi − 1)
@@ -28,7 +29,7 @@ const TM_FULL = 1000;     // sıra çubuğu dolunca birim oynar
 export let MAGE_AC_IGNORE = 0.8; // 19 Kas testi: 1 → Büyücü %64–96 (fazla), 0,8 → oyun sonu %50–64
 export const setMageAcIgnore = v => { MAGE_AC_IGNORE = v; };
 const A55_SKILL_DAMAGE = Object.freeze({"hucum6":0.67,"hucum7":0.775,"hucum8":0.775,"hucum9":0.775,"hucum10":0.475,"hucum11":0.7,"hucum12":0.58,"hucum13":0.43,"hucum14":0.43,"yaran_um1":0.4,"yaran_um2":0.67,"yaran_um3":0.4,"hancer1":0.8,"hancer2":0.85,"hancer3":0.9,"hancer7":1.18,"hancer8":1.2,"hancer10":1.2,"hancer13":1.2,"agu_um3":1.15,"yay1":0.85,"yay5":0.85,"yay11":0.85,"yay13":0.85,"nisanci_um1":0.8,"ates8":1.15,"ates9":1.12,"ates13":1.12,"alaz_um1":1.12,"alaz_um2":1.08,"yildirim11":0.88,"yildirim13":0.92,"boran_um2":0.9});
-export const ENGINE_V = 82; // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
+export const ENGINE_V = 90; // 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
 // 13: // 13: düşük can değerlendirmesinde kesintisiz eşik.
 // 12: saf arındırma hedefi.
 // 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
@@ -284,12 +285,13 @@ export class Battle {
     for (const x of u.st) {
       if (!u.alive) break;
       if (x.s === 'burn' || x.s === 'poison' || x.s === 'bleed') {
-        const prevHp = u.hp, amt = Math.min(u.hp, x.v);
+        const dv = this.v >= 90 ? Math.max(1, Math.round(x.v * this.duelM(this.duelFoe(u), u))) : x.v; // v90: süren hasar da aynı eşleşme çarpanını alır
+        const prevHp = u.hp, amt = Math.min(u.hp, dv);
         u.hp -= amt;
         let killed = u.hp <= 0;
-        if (killed && (this.v === 44 || this.v >= 55) && u.lastStand) { u.hp = 1; u.alive = true; u.lsOverkill = (u.lsOverkill || 0) + Math.max(0, Math.round(x.v)); killed = false; }
-        else if (killed && this.canLastStand(u)) { this.triggerLastStand(u, x.v - prevHp); killed = false; }
-        else if (killed && this.lsActive()) { u.lsOverkill = Math.max(u.lsOverkill || 0, Math.max(0, x.v - prevHp)); }
+        if (killed && (this.v === 44 || this.v >= 55) && u.lastStand) { u.hp = 1; u.alive = true; u.lsOverkill = (u.lsOverkill || 0) + Math.max(0, Math.round(dv)); killed = false; }
+        else if (killed && this.canLastStand(u)) { this.triggerLastStand(u, dv - prevHp); killed = false; }
+        else if (killed && this.lsActive()) { u.lsOverkill = Math.max(u.lsOverkill || 0, Math.max(0, dv - prevHp)); }
         ev.ticks.push({ s: x.s, amt, killed, hp: u.hp });
         if (killed) this.kill(u);
       } else if (x.s === 'regen') {
@@ -438,6 +440,8 @@ export class Battle {
   // ana zar akışı tüketilmez (yedek: kurallı YZ sabit 0,5 zarıyla), hız kapalıyken işlevsiz hamleler (saf hız, 1'e 1 sataşma) elenir,
   // calm her iki taraf için fiilen yapılan hamleyle (manuel dahil) güncellenir. Eski sürüm kayıtları değişmez.
   soloPvp() { return this.v >= 31 && this.drawOnCap && !this.bdw && !this.bannerResults && this.waves.length === 1 && this.units.length === 2 && this.units.every(x => !!x.cls); }
+  duelFoe(u) { return this.units.length === 2 ? this.units.find(x => x !== u) : null; }
+  duelM(u, t) { return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? duelMult(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2) : 1; }
   soloChoice(u) { return this.smart(u) || this.ai(u, () => 0.5); }
   // [GEMINI-A53-D7-PORT] Savunma uzmanlıkları (sur/otaci/bozan) solo PvP mekanik yardımcısı (yalnız soloPvp)
   defSpec(u) {
@@ -1092,6 +1096,7 @@ export class Battle {
     const crit = this.rand() < u.crit + (f.crit || 0) + (has(u, 'critUp') ? 0.25 : 0);
     const K = K_DEF + K_LVL * ((u.lvl || 1) - 1); // savunma seviyeyle büyüdüğü için eşik de büyür; yoksa üst seviyede savaşlar uzar
     let dmg = power * f.m * dmDef.dmgMult * (K / (K + def)) * (0.95 + this.rand() * 0.1);
+    if (this.v >= 90) dmg *= this.duelM(u, t); // v90: Meydan eşleşme dengesi (yalnız bire bir düello)
     if (crit) dmg *= u.critDmg;
     if (f.exec && t.hp / t.maxHp < f.exec.below) dmg *= 1 + f.exec.bonus;
     if (has(t, 'mark')) dmg *= 1.2;

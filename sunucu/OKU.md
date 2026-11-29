@@ -22,5 +22,11 @@ Test: `export DATABASE_URL=$(bash test/sunucu/pg-hazirla.sh); node --test test/s
 (iki sunucu örneği tek PostgreSQL'de: ad teklik, günlük ödülün 12 eşzamanlı istekte tek kez verilmesi, oturum devri,
 derleme kilidi, dev/ödeme kapalı, şifre değişimi, kötü girdi). Tarayıcıyla: `PORT=8790 node test/tarayici/duman.js …`.
 
+**Güvenlik ayarları (Fable V51):** `DD_PROXY=1` yalnız güvenilen ters vekil arkasında verilir; o zaman istemci adresi
+`X-Forwarded-For` başlığının en sağdaki kaydından okunur. Verilmezse başlık yok sayılır (istemci yazabildiği için).
+Giriş freni üç sayaçlıdır (kullanıcı+adres 8, kullanıcı 30, adres 60 hatalı deneme / 15 dk); kayıt adres başına saatte 6;
+hesap başına en çok 10 oturum; scrypt en çok 4 eşzamanlı; API adres başına `DD_API_RPS` (25) / `DD_API_BURST` (80).
+Frenler sunucu örneği başınadır; çoklu sunucuda vekil katmanında da sınır önerilir.
+
 **Kapsam dışı / açık:** gerçek ödeme, yayın, TLS sonlandırma (ters vekilde), çok bölgeli yük testi, yönetici paneli.
 Ad dizini yalnız açılışta (karakter yeniden adlandırma yok). Kaba kuvvet freni örnek başınadır (paylaşımlı değil).

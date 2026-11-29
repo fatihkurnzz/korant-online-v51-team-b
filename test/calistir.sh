@@ -36,7 +36,7 @@ for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" 
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 [ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
 if DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt"); then
-  (cd "$KOK/sunucu" && DATABASE_URL="$DBU" timeout 170 node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && sonuc "Sunucu + PostgreSQL (6 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
+  (cd "$KOK/sunucu" && DATABASE_URL="$DBU" timeout 170 node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && sonuc "Sunucu + PostgreSQL (7 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
 else printf '%-44s %s\n' "Sunucu + PostgreSQL" "ATLANDI (PostgreSQL yok)" | tee -a "$LOG/ozet.txt"; HATA=1; fi
 
 # 7) İsteğe bağlı tarayıcı turu

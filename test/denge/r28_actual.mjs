@@ -1,0 +1,68 @@
+import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+const root=resolve(process.argv[2]),load=n=>import(pathToFileURL(resolve(root,'shared',n+'.js')));
+const {botPlayer,soloPvpSkill}=await load('bots'),{PATHS}=await load('paths'),{CLASS_KEYS,ARENA}=await load('content'),{heroUnit,statTotals,statPointsFree,gearItems,unlockedSkills}=await load('hero'),{itemBase,equipSlots,minPlus,maxPlusOf,upOdds,upFee,UP_STONES,STONES,stoneGrade,refPrice,rqOf,meetsRq,itemScore,gradeOf}=await load('items'),{apply}=await load('game'),{autoPlay,replay,ENGINE_V,Battle}=await load('battle'),{rng}=await load('rng'),{SKILLS}=await load('skills');
+const paths=Object.keys(PATHS),lvls=process.env.LEVEL?[Number(process.env.LEVEL)]:Array.from({length:54},(_,i)=>i+12),strata=[{id:'standard4',g:0,plus:4},{id:'rare7',g:1,plus:7}],N=Number(process.env.N||8),off=Number(process.env.OFF||33000);let checks=0;const ok=(v,m)=>{assert(v,m);checks++},eq=(a,b)=>{assert.deepEqual(a,b);checks++};eq(ARENA.turnCap,45);
+function bot(path,L,k,fac){const cls=CLASS_KEYS.indexOf(PATHS[path].cls);for(let j=0;j<100;j++){const p=botPlayer((100000+k*400+4*j+cls)>>>0,L,1,fac,'pvpSolo');if(p.heroes.h0.path===path){delete p.bot;p.tut.end='skip';return p;}}throw Error('no path');}
+// Expected first-passage cost for i -> i+1: (attempt cost + downgrade probability * previous crossing cost) / success probability.
+const cc=new Map();function cost(b,g,p){const key=[b,g,p].join(':');if(cc.has(key))return cc.get(key);const base={b,g,p:minPlus(b)},grade=stoneGrade(base);let a=0,s=0,ea=0,es=0;for(let i=base.p;i<p;i++){const it={...base,p:i},o=upOdds(it);ok(o.ok>0&&o.brk===0);ok(Math.abs(o.ok+o.stay+o.drop-1)<1e-9);ea=(upFee(it)+o.drop*ea)/o.ok;es=(UP_STONES[i]+o.drop*es)/o.ok;a+=ea;s+=es;}const acq=refPrice(base),craft=s*STONES[grade].akce;const c={a:a+acq+craft,anvil:a,acq,craft,s,dust:s*STONES[grade].dust};cc.set(key,c);return c;}
+function sum(cs){let z={a:0,s:0,anvil:0,acq:0,craft:0,dust:0};for(const c of cs)for(const k in z)z[k]+=c[k];return z;}
+function spec(path,L,st){const p=bot(path,L,1,'sancak'),h=p.heroes.h0;return Object.entries(h.eq).map(([slot,id])=>{const it=p.items.find(x=>x.id===id),g=gradeOf(it.b,st.g),v=Math.min(maxPlusOf(it),Math.max(minPlus(it.b),st.plus));eq(g,st.g);return {slot,b:it.b,g,v};});}
+function match(list,target,seed){const random=rng(seed),options=list.map(x=>{let vals=[];for(let p=Math.max(minPlus(x.b),x.v-2);p<=Math.min(maxPlusOf(x),x.v+1);p++)vals.push({p,c:cost(x.b,x.g,p)});return vals;});let best=null;
+ const tryIt=ps=>{let c=sum(ps.map((p,i)=>options[i][p].c));const da=Math.abs(c.a/target.a-1),ds=Math.abs(c.s/target.s-1),dev=ps.reduce((a,p,i)=>a+Math.abs(options[i][p].p-list[i].v),0),loss=Math.max(da,ds)+.00045*dev;if(!best||loss<best.loss)best={ps:[...ps],c,da,ds,loss,dev};};
+ const base=options.map((o,i)=>o.findIndex(x=>x.p===list[i].v));tryIt(base);for(let k=0;k<12000;k++){const ps=[...base];let edits=1+Math.floor(random()*7);for(let j=0;j<edits;j++){let i=Math.floor(random()*ps.length);ps[i]=Math.floor(random()*options[i].length);}tryIt(ps);}
+ for(let k=0;k<5;k++){const old=best.loss;for(let i=0;i<list.length;i++)for(let j=i;j<list.length;j++)for(let a=0;a<options[i].length;a++)for(let b=0;b<options[j].length;b++){let ps=[...best.ps];ps[i]=a;ps[j]=b;tryIt(ps);}if(best.loss===old)break;}
+ return {...best,items:list.map((x,i)=>({...x,p:options[i][best.ps[i]].p}))};}
+const plans=[],planMap=new Map();
+const profiles=['default','alt','offense'];
+for(const profile of profiles){const d=JSON.parse(readFileSync(resolve('evidence',`fixtures_${profile}.json`),'utf8'));for(const p of d.plans){if(!lvls.includes(p.L))continue;const c=sum(p.items.map(x=>cost(x.b,x.g,x.p)));for(const key of ['a','s','dust'])ok(Math.abs(c[key]-p.c[key])<1e-7);const ref=planMap.get(['default',p.L,p.stratum,'sur'].join(':'));if(ref)for(const key of ['a','s','dust'])ok(Math.abs(c[key]-ref.c[key])<1e-7);eq([...new Set(p.items.map(i=>stoneGrade({b:i.b,g:i.g,p:minPlus(i.b)})))],[strata.find(x=>x.id===p.stratum).g]);const row={...p,profile};plans.push(row);planMap.set([profile,p.L,p.stratum,p.path].join(':'),row);}}
+let profile='default';
+const cache=new Map(),fixtures=[];function build(path,L,st,k,fac){const ck=[profile,path,L,st.id,k,fac].join(':');if(cache.has(ck))return structuredClone(cache.get(ck));process.env.STATS=process.env.STAT_OVERRIDE||(profile==='alt'?'vital':profile==='offense'?'offense':'default');process.env.KIT=process.env.KIT_OVERRIDE||(profile==='alt'?'control':profile==='offense'?'damage':'default');const p=bot(path,L,k,fac),h=p.heroes.h0,plan=planMap.get([profile,L,st.id,path].join(':'));h.eq={};p.items=[];
+ const arr=plan.items.map(x=>({slot:x.slot,it:{id:p.nextItem++,b:x.b,g:x.g,p:x.p}}));p.items=arr.map(x=>x.it);const req={};for(const {it} of arr)for(const [key,v] of Object.entries(rqOf(it)||{}))req[key]=Math.max(req[key]||0,v);
+ for(const {slot,it} of arr.filter(x=>!rqOf(x.it))){apply(p,{type:'item.equip',slot,id:it.id},{now:0});eq(h.eq[slot],it.id);}
+ if(process.env.STATS==='vital'||process.env.STATS==='offense') h.pts=Object.fromEntries(Object.keys(h.pts).map(k=>[k,0]));
+ const T=statTotals(p,'h0');
+ if(process.env.STATS==='vital'||process.env.STATS==='offense') {
+   for(const [key,v] of Object.entries(req)){const need=Math.max(0,v-(T[key]||0));if(need)apply(p,{type:'stat.add',stat:key,n:need},{now:0});}
+   const primary=({warrior:'str',rogue:'dex',priest:'int',mage:'mp'})[h.cls];const remaining=statPointsFree(p,'h0');const vit=Math.round(remaining*(process.env.STATS==='vital'?0.7:0.1));
+   if(vit)apply(p,{type:'stat.add',stat:'vit',n:vit},{now:0});if(remaining-vit)apply(p,{type:'stat.add',stat:primary,n:remaining-vit},{now:0});Object.assign(T,statTotals(p,'h0'));
+ }
+ for(const [key,v] of Object.entries(req)){let need=Math.max(0,v-(T[key]||0));for(const donor of Object.keys(h.pts)){if(donor===key)continue;let move=Math.min(need,h.pts[donor]||0,Math.max(0,(T[donor]||0)-(req[donor]||0)));if(move){h.pts[donor]-=move;h.pts[key]=(h.pts[key]||0)+move;T[donor]-=move;T[key]=(T[key]||0)+move;need-=move;}}ok(need===0,`requirements ${path} ${L} ${st.id}`);}
+ for(const {slot,it} of arr.filter(x=>rqOf(x.it))){apply(p,{type:'item.equip',slot,id:it.id},{now:0});eq(h.eq[slot],it.id);}
+ if(process.env.KIT==='control'||process.env.KIT==='damage'){
+  const open=unlockedSkills(p,'h0').map(id=>SKILLS[id]).filter(soloPvpSkill);
+  const score=s=>s.fx.reduce((v,f)=>v+(f.k==='dmg'?(f.m||0)*(f.hits||1):f.k==='det'?1.1:f.k==='heal'?(process.env.KIT==='control'?1.6:0.55):f.k==='st'?(process.env.KIT==='control'?0.9:0.25):f.k==='strip'||f.k==='cleanse'||f.k==='shield'?(process.env.KIT==='control'?1.2:0.15):0),0)/(1+.12*(s.cd||0));
+  const act=open.sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id)).slice(0,5).map(x=>x.id);apply(p,{type:'loadout.set',act,pas:h.pas??null,ppas:h.ppas??null},{now:0});eq(h.act,act);
+ }
+ eq(gearItems(p,'h0').length,arr.length);eq(statPointsFree(p,'h0'),0);ok(h.act.every(id=>unlockedSkills(p,'h0').includes(id)&&soloPvpSkill(SKILLS[id])));ok(arr.every(({slot,it})=>equipSlots(it,h.cls,L).includes(slot)&&meetsRq(it,statTotals(p,'h0'))&&it.p>=minPlus(it.b)&&it.p<=maxPlusOf(it)));const u=heroUnit(p,'h0');u.ai=true;fixtures.push({path,L,stratum:st.id,k,fac,score:p.items.reduce((a,it)=>a+itemScore(it),0),atk:u.atk,mag:u.mag,def:u.def,hp:u.maxHp,mp:u.maxMp,act:h.act,pts:h.pts});cache.set(ck,p);return structuredClone(p);}
+const {setupOf}=await load('modes'),{dayKey,weekKey,UNLOCK}=await load('content'),{ARENA_PTS}=await load('pvp');
+const now=Date.parse('2026-11-27T13:15:00+03:00');const env=seed=>({now,rand:rng(seed),dev:false});
+const traces=[];const usedK=new Set();const rows=[];let actual=0,equal=0,smartOld=0,smartFixed=0,settled=0,live=0;let policy='normal';
+const origAI=Battle.prototype.ai,origRule=Battle.prototype.legacyRuleAI||Battle.prototype.ruleAI||origAI,origWorth=Battle.prototype.worth;
+// Diagnostic adapters only; never mutate the source or the normal-policy setup.
+Battle.prototype.worth=function(b,me){
+ if(policy!=='fixed'||me.side!=='B'||!b.drawOnCap||b.units.length!==2)return origWorth.call(this,b,me);
+ const changed=b.units.filter(x=>x.side==='A').map(x=>[x,x.wave]);
+ try {for(const [x] of changed)x.wave=b.wave;return origWorth.call(this,b,me);}finally{for(const [x,w] of changed)x.wave=w;}
+};
+Battle.prototype.ai=function(u,rand){
+ if(policy==='rule'&&this.drawOnCap&&this.units.length===2)return origRule.call(this,u,rand);
+ if(policy==='normal'||u.side!=='B'||!this.drawOnCap||this.units.length!==2)return origAI.call(this,u,rand);
+ const c=this.smart(u)||origAI.call(this,u,rand);
+ const hurts=SKILLS[c[0]].fx.some(f=>f.k==='dmg'||f.k==='det');
+ this.calm={...this.calm,[u.id]:hurts?0:((this.calm||{})[u.id]||0)+1};
+ return c;
+};
+let probe=null;
+function pairedSmart(setup){
+ const b=new Battle(setup),a=b.units.find(x=>x.side==='A'),z=b.units.find(x=>x.side==='B');
+ if(!probe){eq(a.wave,-1);eq(z.wave,b.wave);policy='old';let v=b.worth(b,z);a.hp-=Math.floor(a.maxHp/4);let oldDelta=b.worth(b,z)-v;a.hp=a.maxHp;policy='fixed';v=b.worth(b,z);a.hp-=Math.floor(a.maxHp/4);let fixedDelta=b.worth(b,z)-v;a.hp=a.maxHp;if(ENGINE_V>=20){ok(oldDelta>0);eq(oldDelta,fixedDelta);}else{eq(oldDelta,0);ok(fixedDelta>0);}probe={oldDelta,fixedDelta,aWave:a.wave,bWave:z.wave};}
+ try{policy='fixed';const fixed=autoPlay(setup);smartFixed++;ok(fixed.summary.turns<=45);return {fixed};}finally{policy='normal';}
+}
+function real(p0,foe,mode,seed){const p=structuredClone(p0);delete p.bot;p.tut.end='skip';p.createdAt=now-10*86400000;p.daily.day=dayKey(now);p.weekly.week=weekKey(now);p.daily.arena=0;const o={id:'bot:123:30:100',name:'Fixture',rating:1000,faction:foe.faction,units:[heroUnit(foe,'h0')]};if(mode==='arena')p.arena.opp=[o];else p.arena.liveOpp=o;const rating=mode==='arena'?'rating':'live',before=p.arena[rating]??1000;const b=apply(p,{type:'battle.start',mode,opp:0},env(seed)).battle;eq(b.party.length,1);eq(b.waves.length,1);eq(b.waves[0].length,1);eq(b.eng,ENGINE_V);eq(b.turnCap,45);eq(b.opts.drawOnCap,true);eq(p.daily.arena,1);eq(b.party[0].skills,heroUnit(p0,'h0').skills);eq(b.waves[0][0].skills,heroUnit(foe,'h0').skills);const s=setupOf(b);const r=autoPlay(s);ok(r.summary.turns<=45);actual++;
+ if(process.env.TRACE==='1'&&mode==='arena'){const events=[];const rr=replay(s,r.actions,(bb,ev)=>events.push(...structuredClone(ev)));eq(rr.summary,r.summary);traces.push({seed,party:s.party,waves:s.waves,events,winner:r.summary.winner});}
+ if(process.env.SETTLE==='1'){const rr=replay(s,r.actions);ok(rr.ok);eq(rr.summary,r.summary);const out=apply(p,{type:'battle.finish',id:b.id,actions:r.actions},env(seed+1));eq(p.battle,null);eq(out.win,r.summary.winner==='A');eq(!!out.draw,r.summary.winner==='D');eq(p.arena[rating]??1000,Math.max(0,before+out.rating));if(out.draw){eq(out.rating,0);eq(out.loot,[]);}else if(out.win)eq(out.rating,ARENA_PTS.win);const prev=JSON.stringify(p);assert.throws(()=>apply(p,{type:'battle.finish',id:b.id,actions:r.actions},env(seed+1)),e=>e.code==='no-battle');checks++;eq(JSON.stringify(p),prev);settled++;}
+ return {s,r};}
+for(const L of lvls)for(const st of strata)for(let i=0;i<paths.length;i++)for(let j=i+(process.env.MIRROR==='1'?0:1);j<paths.length;j++)for(let n=0;n<N;n++)for(const swap of [false,true])for(const fs of [false,true]){if(process.env.LEVEL && L!==Number(process.env.LEVEL) || process.env.GEAR && st.id!==process.env.GEAR || process.env.PAIR && [paths[i],paths[j]].join(",")!==process.env.PAIR || process.env.PAIRS && !process.env.PAIRS.split(";").includes([paths[i],paths[j]].join(",")))continue;const a=paths[i],b=paths[j],ka=off+2*n,kb=off+2*n+1,_u=(usedK.add(ka+':'+a+':'+n),usedK.add(kb+':'+b+':'+n)),p=(profile=process.env.PROFILE_A||'default',build(a,L,st,ka,fs?'ocak':'sancak')),q=(profile=process.env.PROFILE_B||'default',build(b,L,st,kb,fs?'sancak':'ocak')),x=swap?q:p,y=swap?p:q,seed=(0x7654321+(off+n)*9173)>>>0;const ar=real(x,y,'arena',seed);if(process.env.SETTLE==='1'&&L>=UNLOCK.live){const li=real(x,y,'live',seed);live++;eq(li.r.summary,ar.r.summary);eq(li.r.actions,ar.r.actions);}const win=z=>z.winner==='D'?'D':(z.winner==='A')!==swap?'a':'b';rows.push({L,stratum:st.id,a,b,n,swap,fs,actual:win(ar.r.summary),turns:ar.r.summary.turns,first:new Battle(ar.s).nextActor().side});}
+console.log(JSON.stringify({N,off,checks,actual,traces,equal,smartOld,smartFixed,settled,live,probe,rows,plans,profiles:[process.env.PROFILE_A,process.env.PROFILE_B],fixtures:fixtures.length,fixtureSample:fixtures.filter(x=>x.k===off||x.k===off+100)}));
+// A50: rakip fikstür bağımsızlık denetimi — her tohum iki ayrı bot tohumu kullanır (off+2n, off+2n+1); tohumlar arası paylaşım yok.
+{const ks=[...usedK].map(x=>x.split(':')[0]);const byK=new Map();for(const x of usedK){const [k,,n]=x.split(':');if(!byK.has(k))byK.set(k,new Set());byK.get(k).add(n);}for(const [k,s] of byK)if(s.size>1)throw Error('fixture reuse across seeds: '+k);console.error(JSON.stringify({fixtureSeeds:byK.size,reuseAcrossSeeds:0}));}

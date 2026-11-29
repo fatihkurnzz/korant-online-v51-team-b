@@ -55,17 +55,23 @@ export function createServer(store, opts = {}) {
   const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY', 'Cross-Origin-Opener-Policy': 'same-origin' };
   const body = req => new Promise((ok, no) => { let n = 0; const parts = []; req.on('data', c => { n += c.length; if (n > BODY_MAX) { no(Object.assign(new GameError('too-large', 'İstek çok büyük.'), { status: 413 })); req.destroy(); } else parts.push(c); }); req.on('end', () => { if (!n) return ok({}); try { const j = JSON.parse(Buffer.concat(parts).toString('utf8')); ok(j && typeof j === 'object' && !Array.isArray(j) ? j : {}); } catch { no(Object.assign(new GameError('bad-json', 'Geçersiz istek.'), { status: 400 })); } }); req.on('error', no); });
   const bearer = req => { const a = req.headers.authorization || ''; return a.startsWith('Bearer ') ? a.slice(7) : ''; };
-  const ipOf = req => String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  // İstemci adresi: X-Forwarded-For yalnız güvenilen ters vekil arkasında (DD_PROXY=1) ve EN SAĞDAKİ kayıttan okunur
+  // (vekilin kendi eklediği değer). Aksi hâlde başlık istemci tarafından serbestçe yazılabildiği için frenler aşılırdı.
+  const PROXY = (opts.proxy ?? process.env.DD_PROXY ?? '0') === '1' || opts.proxy === true;
+  const ipOf = req => { const x = PROXY ? String(req.headers['x-forwarded-for'] || '').split(',').map(v => v.trim()).filter(Boolean).pop() : ''; return x || String(req.socket.remoteAddress || ''); };
+  // İstek freni (jeton kovası; adres başına): API saniyede API_RPS, patlama API_BURST. Aşan istek 429 alır.
+  const API_RPS = +(opts.apiRps ?? process.env.DD_API_RPS ?? 25), API_BURST = +(opts.apiBurst ?? process.env.DD_API_BURST ?? 80), kova = new Map();
+  const fren = req => { if (!(API_RPS > 0)) return; const k = ipOf(req), t = Date.now(), b = kova.get(k) || { n: API_BURST, t }; b.n = Math.min(API_BURST, b.n + (t - b.t) / 1000 * API_RPS); b.t = t; if (kova.size > 100000) kova.clear(); kova.set(k, b); if (b.n < 1) throw Object.assign(new GameError('rate', 'Çok hızlı istek. Biraz yavaşla.'), { status: 429 }); b.n -= 1; };
   async function need(req) { const s = await AUTH.session(store, bearer(req), clock()); if (!s) throw Object.assign(new GameError('auth', 'Oturumun sona erdi. Yeniden giriş yap.'), { status: 401 }); return s; }
   // Seçili karakterle oturumu devral (açılış / karakter seçimi): ping, env.claim → p.sess bu sekmeye geçer, yasak bilgisi gelir
   async function claim(req, s) { const pid = await charCurrent(store, s.key); if (pid == null) return null; return dispatch(store, pid, { type: 'ping' }, envOf(req, { claim: true })); }
   const out = (r, extra = {}) => ({ ok: true, result: r?.result ?? null, state: r?.state ? publicState(r.state) : null, time: clock(), dev: false, build: BUILD, ...extra });
 
   const API = {
-    '/api/auth/register': async (req, j) => { const r = await AUTH.register(store, j, clock()); return { ok: true, token: r.token, user: r.user, build: BUILD, time: clock() }; },
+    '/api/auth/register': async (req, j) => { const r = await AUTH.register(store, j, clock(), ipOf(req)); return { ok: true, token: r.token, user: r.user, build: BUILD, time: clock() }; },
     '/api/auth/login': async (req, j) => { const r = await AUTH.login(store, j, clock(), ipOf(req)); return { ok: true, token: r.token, user: r.user, build: BUILD, time: clock() }; },
     '/api/auth/logout': async req => { await AUTH.logout(store, bearer(req)); return { ok: true }; },
-    '/api/auth/password': async (req, j) => { const s = await need(req); const r = await AUTH.changePassword(store, s, j, clock()); return { ok: true, token: r.token }; },
+    '/api/auth/password': async (req, j) => { const s = await need(req); const r = await AUTH.changePassword(store, s, j, clock(), ipOf(req)); return { ok: true, token: r.token }; },
     '/api/me': async req => { const s = await need(req); const r = await claim(req, s); const chars = await charList(store, s.key); return out(r, { chars, user: s.user }); },
     '/api/char': async (req, j) => {
       const s = await need(req); const type = String(j.type || '');
@@ -88,6 +94,7 @@ export function createServer(store, opts = {}) {
       try {
         if (req.method !== 'POST') throw Object.assign(new GameError('method', 'Yalnızca POST.'), { status: 405 });
         if (u.pathname.startsWith('/api/pay/')) return send(res, 403, { ok: false, code: 'pay-off', message: 'Bu sürümde satın alma yok; mağaza yakında açılıyor.' });
+        fren(req);
         const h = API[u.pathname]; if (!h) throw Object.assign(new GameError('not-found', 'Bilinmeyen uç.'), { status: 404 });
         return send(res, 200, await h(req, await body(req)));
       } catch (e) {
