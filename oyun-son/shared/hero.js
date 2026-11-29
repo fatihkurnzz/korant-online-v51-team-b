@@ -9,7 +9,7 @@ import { weaponFx, itemStats, itemBase, rqOf, meetsRq, itemScore, WEAPONS, CLASS
 import { achBonus } from './meta.js';
 import { capeOf } from './clan.js';
 import { clsOf, heroIds, partyIds, srcId } from './roster.js';
-import { PATH, pathOf, specTrees, specPoints } from './paths.js';
+import { PATH, pathOf, validPath, specTrees, specPoints } from './paths.js';
 import { companionStats, petOf } from './ahir.js';
 
 export const LOADOUT_ACTIVES = 5; // 19 Kas (kullanıcı): savaş çubuğunda 6 yetenek = temel saldırı + 5 aktif (+ iki iksir yuvası)
@@ -209,7 +209,7 @@ export function heroUnit(p, id) {
   // Mana (mana.js): maxMp havuz, mpr tur başı yenilenme, mpc yeteneklerin bu seviyedeki bedeli. Motor bu alanları taşıyan birimde
   // manayı uygular (alanı olmayan eski kayıt ve yaratık bedelsiz oynar).
   const mpc = {}; for (const k of skills) { const c = mpCost(mpBase(SKILLS[k]), p.lvl); if (c) mpc[k] = c; }
-  return { key: id, cls, name: h.name || CLASSES[cls].name, lvl: p.lvl, weak: null, ccRes: 0, ...s, skills, maxMp, mpr: mpRegenOf(cls, maxMp), mpc, faction: p.faction, wm: weaponModel(p, id), ...(petOf(p) ? { pet: petOf(p) } : {}), ...(h.v ? { v: h.v } : {}), ...(p.clan && capeOf(p.clanTag) ? { cape: capeOf(p.clanTag) } : {}) }; // cape: klan pelerini (yalnızca görünüm)
+  return { key: id, cls, specPath: p.lvl >= PATH.level && validPath(cls, pathOf(sh)) ? pathOf(sh) : null, name: h.name || CLASSES[cls].name, lvl: p.lvl, weak: null, ccRes: 0, ...s, skills, maxMp, mpr: mpRegenOf(cls, maxMp), mpc, faction: p.faction, wm: weaponModel(p, id), ...(petOf(p) ? { pet: petOf(p) } : {}), ...(h.v ? { v: h.v } : {}), ...(p.clan && capeOf(p.clanTag) ? { cape: capeOf(p.clanTag) } : {}) }; // cape: klan pelerini (yalnızca görünüm)
 }
 // slot: parti düzeni (roster.js PARTY_SLOTS); verilmezse Sefer düzeni. Dizinin sırası savaştaki diziliştir.
 export const partyUnits = (p, slot) => partyIds(p, slot).map(id => heroUnit(p, id));

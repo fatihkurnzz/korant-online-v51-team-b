@@ -8,6 +8,7 @@ import { COEF, WFX_PCT } from './items.js';
 const WFX_RES = { flame: 'fire', glacier: 'ice', lightning: 'bolt' }; // silah efekti → hedefin direnç anahtarı
 import { RULES } from './rules.js';
 import { POT } from './mana.js';
+import { validPath } from './paths.js';
 const WEAK_MULT = (100 + RULES.weak) / 100; // zayıf olduğu elementten alınan hasarın çarpanı
 
 const K_DEF = 120, K_LVL = 3; // hasar azaltma: K / (K + savunma), K = 120 + 3 × (saldıranın seviyesi − 1)
@@ -26,7 +27,8 @@ const TM_FULL = 1000;     // sıra çubuğu dolunca birim oynar
 // Büyücü büyü vuruşunda yok sayılan savunma payı (1 = tamamı; testle ayarlanır)
 export let MAGE_AC_IGNORE = 0.8; // 19 Kas testi: 1 → Büyücü %64–96 (fazla), 0,8 → oyun sonu %50–64
 export const setMageAcIgnore = v => { MAGE_AC_IGNORE = v; };
-export const ENGINE_V = 19; // 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
+const A55_SKILL_DAMAGE = Object.freeze({"hucum6":0.67,"hucum7":0.775,"hucum8":0.775,"hucum9":0.775,"hucum10":0.475,"hucum11":0.7,"hucum12":0.58,"hucum13":0.43,"hucum14":0.43,"yaran_um1":0.4,"yaran_um2":0.67,"yaran_um3":0.4,"hancer1":0.8,"hancer2":0.85,"hancer3":0.9,"hancer7":1.18,"hancer8":1.2,"hancer10":1.2,"hancer13":1.2,"agu_um3":1.15,"yay1":0.85,"yay5":0.85,"yay11":0.85,"yay13":0.85,"nisanci_um1":0.8,"ates8":1.15,"ates9":1.12,"ates13":1.12,"alaz_um1":1.12,"alaz_um2":1.08,"yildirim11":0.88,"yildirim13":0.92,"boran_um2":0.9});
+export const ENGINE_V = 82; // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
 // 13: // 13: düşük can değerlendirmesinde kesintisiz eşik.
 // 12: saf arındırma hedefi.
 // 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
@@ -224,7 +226,7 @@ export class Battle {
       if (!u) break;
       if (!this.startTurn(u)) { if (u.alive) this.endTurn(u); if (this.v >= 15 && this.bdw && !this.over) this.bdwTurn(u); continue; }
       if (u.side === 'A' && !u.ai) { this.pending = u; break; } // ai: yapay zekânın oynadığı müttefik
-      const c = this.ai(u, this.rand);
+      const c = this.soloPvp() ? this.soloChoice(u) : this.ai(u, this.rand);
       this.perform(u, c[0], c[1]);
       this.endTurn(u);
       if (this.v >= 15 && this.bdw && !this.over) this.bdwTurn(u);
@@ -282,9 +284,12 @@ export class Battle {
     for (const x of u.st) {
       if (!u.alive) break;
       if (x.s === 'burn' || x.s === 'poison' || x.s === 'bleed') {
-        const amt = Math.min(u.hp, x.v);
+        const prevHp = u.hp, amt = Math.min(u.hp, x.v);
         u.hp -= amt;
-        const killed = u.hp <= 0;
+        let killed = u.hp <= 0;
+        if (killed && (this.v === 44 || this.v >= 55) && u.lastStand) { u.hp = 1; u.alive = true; u.lsOverkill = (u.lsOverkill || 0) + Math.max(0, Math.round(x.v)); killed = false; }
+        else if (killed && this.canLastStand(u)) { this.triggerLastStand(u, x.v - prevHp); killed = false; }
+        else if (killed && this.lsActive()) { u.lsOverkill = Math.max(u.lsOverkill || 0, Math.max(0, x.v - prevHp)); }
         ev.ticks.push({ s: x.s, amt, killed, hp: u.hp });
         if (killed) this.kill(u);
       } else if (x.s === 'regen') {
@@ -294,6 +299,7 @@ export class Battle {
       }
     }
     if (!u.alive) { this.settle(); return false; }
+    if (this.lsActive()) u.acts = (u.acts || 0) + 1;
     if (this.v < 17 && !this.bannerResults && !this.drawOnCap && this.turns >= this.turnCap) { this.finish('B'); return false; }
     // v10 Ahır yoldaşı: sahibinin her `every`. turunda (kendi tur sayısı) destek hamlesi; sersemlemiş olsa da işler
     if (u.pet && this.v >= 10) { u.pt = (u.pt || 0) + 1; if (u.pt % u.pet.every === 0) { this.petMove(u); if (this.over || !u.alive) return false; } }
@@ -308,6 +314,7 @@ export class Battle {
     u.st = u.st.filter(x => x.t > 0);
     for (const k of ['pAtk', 'pWeak']) if (u[k]) { if (u[k].t > 1) u[k] = { ...u[k], t: u[k].t - 1 }; else delete u[k]; } // kopya savaşla (fork) paylaşılmasın diye yeni nesne
     this.syncHp(u);
+    this.resolveLastStandEnd(u);
   }
 
   // ---- Hamle doğrulama ----
@@ -356,7 +363,11 @@ export class Battle {
   }
   ai(u, rand) {
     const v2 = this.v >= 2, allies = this.allies(u), foes = this.foes(u);
-    const ids = v2 ? this.usable(u).filter(id => this.aiOk(u, id, allies, foes)) : this.usable(u);
+    let ids = v2 ? this.usable(u).filter(id => this.aiOk(u, id, allies, foes)) : this.usable(u);
+    if (this.v >= 43 && this.soloPvp()) {
+      if (SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
+      if ((this.calm?.[u.id] || 0) >= 2 || u.lastStand) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
+    }
     const ratio = a => a.hp / a.maxHp;
     const byCd = (a, b) => SKILLS[b].cd - SKILLS[a].cd;
     const of = kind => ids.filter(id => kindOf(SKILLS[id]) === kind).sort(byCd);
@@ -423,7 +434,186 @@ export class Battle {
   // müttefiklerinin seçimi (ai) değişmez; oyuncu hamleleri zaten sunucuda doğrulandığı için tekrar oynatma etkilenmez.
   // calm: oyuncu biriminin üst üste vurmadan geçirdiği turlar (şifa/güçlendirme). Üçüncüde vuran yeteneğe zorlanır: tek başına
   // şifacı, gelen hasarı iyileştirerek sonsuza dek oyalanmasın (tur sınırına takılıp kaybetmesin). Yalnızca oto seçimi etkiler.
+  // v31 (A50): solo PvP (Meydan / Canlı Meydan) oto kararı. Saldıran (oto) ve savunan (YZ) aynı karar yolunu kullanır;
+  // ana zar akışı tüketilmez (yedek: kurallı YZ sabit 0,5 zarıyla), hız kapalıyken işlevsiz hamleler (saf hız, 1'e 1 sataşma) elenir,
+  // calm her iki taraf için fiilen yapılan hamleyle (manuel dahil) güncellenir. Eski sürüm kayıtları değişmez.
+  soloPvp() { return this.v >= 31 && this.drawOnCap && !this.bdw && !this.bannerResults && this.waves.length === 1 && this.units.length === 2 && this.units.every(x => !!x.cls); }
+  soloChoice(u) { return this.smart(u) || this.ai(u, () => 0.5); }
+  // [GEMINI-A53-D7-PORT] Savunma uzmanlıkları (sur/otaci/bozan) solo PvP mekanik yardımcısı (yalnız soloPvp)
+  defSpec(u) {
+    if (!u || !u.skills) return null;
+    // A82: server-derived path identity, independent of active loadout; old snapshot fallback.
+    if (this.v >= 62 && Object.hasOwn(u, 'specPath')) {
+      const path = u.specPath;
+      return validPath(u.cls, path) && ['sur', 'otaci', 'bozan'].includes(path) ? path : null;
+    }
+    if (u.cls === 'warrior' && u.skills.some(s => SKILLS[s.id]?.tree === 'siper')) return 'sur';
+    if (u.cls === 'priest' && u.skills.some(s => SKILLS[s.id]?.tree === 'kutsama')) return 'otaci';
+    if (u.cls === 'priest' && u.skills.some(s => SKILLS[s.id]?.tree === 'lanet')) return 'bozan';
+    return null;
+  }
+  a78Mult(u, i) {
+    const L = Math.max(12, Math.min(65, u?.lvl || 12));
+    const xs = [12,30,50,65], ys = [[1.12, 0.94, 0.75, 0.86, 0.94, 1.32, 1.02, 1.35], [0.84, 1.12, 1.08, 1.0, 1.18, 1.03, 1.04, 1.0], [1.02, 1.25, 0.92, 1.1, 1.13, 1.17, 0.94, 0.86], [1.12, 0.94, 0.9, 1.14, 0.88, 0.94, 1.3, 1.12]];
+    let j = 0; while (j < 2 && L > xs[j+1]) j++;
+    const t=(L-xs[j])/(xs[j+1]-xs[j]); return ys[j][i]*(1-t)+ys[j+1][i]*t;
+  }
+  a79Mult(u, i) {
+    const L = Math.max(12, Math.min(65, u?.lvl || 12));
+    const xs = [12,30,50,65], ys = [[1.12, 0.929, 0.684, 0.915, 0.929, 1.4465, 1.1025, 1.24], [0.8785, 1.109, 0.97, 1.0, 1.147, 1.14, 1.04, 1.066], [0.954, 1.2225, 0.9915, 1.1, 1.13, 1.17, 0.94, 0.86], [1.021, 1.017, 0.9, 1.074, 0.968, 1.05, 1.278, 1.0925]];
+    let j = 0; while (j < 2 && L > xs[j+1]) j++;
+    const t=(L-xs[j])/(xs[j+1]-xs[j]); return ys[j][i]*(1-t)+ys[j+1][i]*t;
+  }
+  a80Mult(u, i) {
+    const L = Math.max(12, Math.min(65, u?.lvl || 12));
+    const xs = [12,30,50,65], ys = [[1.0752, 0.929, 0.65664, 0.915, 0.95222, 1.4465, 1.1025, 1.24], [0.85214, 1.109, 0.97, 1.0, 1.147, 1.14, 1.04, 1.066], [0.954, 1.2225, 0.97167, 1.1, 1.2995, 1.17, 0.94, 0.86], [0.99037, 1.017, 0.9, 1.074, 1.00672, 1.05, 1.278, 1.0925]];
+    let j = 0; while (j < 2 && L > xs[j+1]) j++;
+    const t=(L-xs[j])/(xs[j+1]-xs[j]); return ys[j][i]*(1-t)+ys[j+1][i]*t;
+  }
+  defLvlT(u) { return Math.max(0, Math.min(1, ((u?.lvl || 12) - 12) / 53)); }
+  defSoloHpUpFill() { return 0.42; }
+  defSoloHealMult(u, S) {
+    if (!this.soloPvp() || this.v < 43) return 1;
+    const sp = this.defSpec(u);
+    if (S?.tree === 'sifa') return sp === 'bozan' ? 0.44 : ((this.v === 44 || this.v >= 55) ? 0.29 : (this.v >= 43 ? 0.46 : 0.54));
+    if (S?.id === 'siper8') return (this.v === 44 || this.v >= 55) ? 0.26 : (this.v >= 43 ? 0.40 : 0.46);
+    return 1;
+  }
+  defSoloShieldMult(u, S) {
+    if (!this.soloPvp() || this.v < 43) return 1;
+    if (S?.id === 'ofke5' && this.defSpec(u) === 'sur') return (this.v === 44 || this.v >= 55) ? 0.60 : 0.82;
+    return 1;
+  }
+  defSoloStatusVal(u, S, f, v) {
+    if (!this.soloPvp() || this.v < 43) return v;
+    if (f.s === 'armorUp' && S?.tree === 'kutsama') return Math.round(v * ((this.v === 44 || this.v >= 55) ? 0.32 : (this.v >= 43 ? 0.42 : 0.58)));
+    if (f.s === 'defUp' && S?.id === 'siper7') return v * ((this.v === 44 || this.v >= 55) ? 0.62 : 0.82);
+    return v;
+  }
+  defSoloHurtMod(u, t, f, def) {
+    if (!this.soloPvp() || this.v < 43) return { def, dmgMult: 1 };
+    const su = this.defSpec(u), lv = this.defLvlT(u);
+    let d = def, m = 1;
+    if (su === 'bozan') {
+      if ((this.v === 44 || this.v >= 55)) {
+        d *= f.magic ? (0.27 - 0.06 * lv) : (0.55 - 0.11 * lv);
+        m = 1.38 + 0.05 * lv + 0.22 * lv * lv;
+      } else if (this.v >= 43) {
+        d *= f.magic ? (0.27 - 0.07 * lv) : (0.55 - 0.12 * lv);
+        m = 1.15 + 0.22 * lv + 0.50 * lv * lv;
+      } else {
+        d *= f.magic ? (0.26 - 0.06 * lv) : (0.54 - 0.10 * lv);
+        m = 1.44 + 0.56 * lv;
+      }
+    } else if (su === 'otaci') {
+      if ((this.v === 44 || this.v >= 55)) {
+        d *= 0.26 + 0.03 * lv;
+        m = 1.41 - 0.03 * lv;
+      } else if (this.v >= 43) {
+        d *= 0.31 - 0.10 * lv;
+        m = 1.16 + 0.46 * lv;
+      } else {
+        d *= 0.43 - 0.08 * lv;
+        m = 1.52 + 0.50 * lv;
+      }
+    } else if (su === 'sur') {
+      m = (this.v === 44 || this.v >= 55) ? (0.93 + 0.05 * lv) : (this.v >= 43 ? (0.90 + 0.15 * lv) : (0.98 + 0.22 * lv));
+    }
+    // A77 candidate E: bounded direct damage correction for defensive paths.
+    if (this.v >= 57) { const i=({sur:5,otaci:6,bozan:7})[su]; if(i!==undefined) m *= (this.v >= 59 ? this.a80Mult(u,i) : this.v >= 58 ? this.a79Mult(u,i) : this.a78Mult(u,i)); }
+    else if (this.v >= 56) m *= ({sur:1.15,otaci:1.08,bozan:1.08})[su] || 1;
+    // A83: continuous early Sur correction; version 62 replays preserved.
+    if (this.v >= 63 && su === "sur") {
+      const L = Math.max(12, Math.min(30, u.lvl || 12));
+      const xs = [12,18,23,30], ys = [0.86, 0.84, 0.76, 1];
+      let j=0; while(j<2 && L>xs[j+1]) j++;
+      const t=(L-xs[j])/(xs[j+1]-xs[j]); m *= ys[j]*(1-t)+ys[j+1]*t;
+    }
+    // A84: early priest damage scale by own specialization, not opponent.
+    if (this.v >= 64 && (su === "otaci" || su === "bozan")) m *= 1 - (su === "otaci" ? 0.15 : 0.16) * Math.max(0, 1 - Math.abs((u.lvl || 12) - 23) / 7);
+    if(this.v>=70 && this.defSpec(t)==='otaci') {
+      const w=Math.max(0,Math.min(1,(t.lvl-25)/15,(61-t.lvl)/10)) * (this.v>=73 ? (t.lvl<50 ? Math.max(0,Math.min(1,(t.lvl-44)/4)) : 0) : 1);
+      const k=f.magic ? 0.94 : (0.86+(0.67-0.86)*(Math.max(0,1-Math.abs(t.lvl-49)/8)));
+      m*=1+w*(k-1+0.08*Math.max(0,Math.min(1,(500-t.atk)/150)));
+    }
+    // A93: post-tier Otaci physical damage intake; no attacker-path condition.
+    if(this.v>=74 && this.defSpec(t)==='otaci' && !f.magic && t.lvl>=50) { const w=Math.max(0,Math.min(1,(61-t.lvl)/6)); m*=1+w*(0.96-1); }
+    // A97 experimental, solo only: tier-local Sur attack scaling and Otaci magic ward.
+    if(this.v>=78) {
+      const w=Math.max(0,1-Math.abs(u.lvl-50)/8);
+      if(su==='sur' && !f.magic) {
+        const x=Math.max(0,Math.min(1,(u.atk-16*u.lvl)/(11*u.lvl)));
+        m*=1+w*(0.895+(1.44-0.895)*x-1);
+      }
+      if(this.defSpec(t)==='otaci' && f.magic) {
+        const wt=Math.max(0,1-Math.abs(t.lvl-50)/8);
+        m*=1+wt*(0.64-1);
+      }
+    }
+    // A98 candidate: bounded, monotone base-stat ward and local Sur outgoing scaling.
+    if(this.v>=79) {
+      if(su==='sur' && !f.magic) m*=1-0.085*Math.max(0,1-Math.abs(u.lvl-55)/5);
+      if(this.defSpec(t)==='otaci' && f.magic) {
+        const w=Math.max(0,Math.min(1,(t.lvl-60)/5));
+        const x=Math.max(0,Math.min(1,(t.def-9*t.lvl)/(4*t.lvl)));
+        m*=1-w*0.28*x;
+      }
+    }
+    // A100 research: smooth own-stat corrections; no gear or opposing-path labels.
+    if(this.v>=80) {
+      const ws=Math.max(0,1-Math.abs(u.lvl-30)/7);
+      if(su==='sur' && !f.magic) {
+        const x=Math.max(0,Math.min(1,(u.atk-13*u.lvl)/(8*u.lvl)));
+        m*=1-ws*(1-0.86)*(1-x);
+      }
+      if(this.defSpec(t)==='bozan' && f.magic) {
+        const w=Math.max(0,1-Math.abs(t.lvl-50)/7);
+        m*=1-w*0.25;
+      }
+      if(t.specPath==='yaran' && f.magic) {
+        const w=Math.max(0,Math.min(1,(t.lvl-58)/7));
+        const x=Math.max(0,Math.min(1,(t.def-10*t.lvl)/(9*t.lvl)));
+        m*=1-w*0.4*x;
+      }
+    }
+    // A101 experimental tier-local direct damage adjustment; no opposing-path conditions.
+    if(this.v>=81) {
+      const w30=Math.max(0,1-Math.abs(u.lvl-30)/6);
+      if(this.v<82 && su==='otaci' && !f.magic) {
+        const floor=325*u.lvl/30;
+        m*=1+w30*Math.max(0,floor/Math.max(1,u.atk)-1);
+      }
+      if(u.specPath==='yaran' && !f.magic) m*=1-0.14*Math.max(0,1-Math.abs(u.lvl-50)/5);
+      if(u.specPath==='nisanci' && !f.magic) {
+        const w=Math.max(0,Math.min(1,(u.lvl-58)/7));
+        const x=Math.max(0,Math.min(1,(u.atk-12*u.lvl)/(5*u.lvl)));
+        m*=1-w*0.16*(1-x);
+      }
+    }
+    return { def: d, dmgMult: m };
+  }
+  // [A65-V43] Saf eşit raunt son karşılık: ikinci aktör eşit raunt hamlesini almadan düşerse 1 HP ile son karşılık verir.
+  // Aynı rauntta iki taraf da düşerse aşırı hasar (overkill) karşılaştırılır. Açılış kalkanı ve bekleyen DOT ilavesi yoktur.
+  // Yalnız v>=43 soloPvp; 45 hamle ve hız kapalı korunur.
+  lsActive() { return this.v >= 43 && this.soloPvp(); }
+  canLastStand(t) {
+    if (!this.lsActive() || !t || t.lastStand || this.turns >= this.turnCap) return false;
+    const foe = this.units.find(x => x.id !== t.id);
+    return !!(foe && foe.alive && !foe.lastStand && (t.acts || 0) < (foe.acts || 0));
+  }
+  triggerLastStand(t, overDmg) {
+    t.hp = 1; t.alive = true; t.lastStand = true;
+    t.lsOverkill = Math.max(t.lsOverkill || 0, Math.max(0, Math.round(overDmg || 0)));
+    this.events.push({ t: 'lastStand', u: t.id, overkill: t.lsOverkill });
+  }
+  resolveLastStandEnd(u) {
+    if (!this.lsActive() || !u || !u.lastStand || this.over) return;
+    u.lastStand = false;
+    u.alive = false; u.hp = 0;
+    this.settle();
+  }
   autoChoice() {
+    if (this.soloPvp()) return this.soloChoice(this.pending);
     const u = this.pending, c = this.potChoice(u) || this.smart(u) || this.ai(u, this.autoRand);
     if (u && c && !Object.hasOwn(POT_IDS, c[0])) { const hurts = SKILLS[c[0]].fx.some(f => f.k === 'dmg' || f.k === 'det'); this.calm = { ...this.calm, [u.id]: hurts ? 0 : ((this.calm || {})[u.id] || 0) + 1 }; }
     return c;
@@ -445,24 +635,25 @@ export class Battle {
     return b;
   }
   worth(b, me) {
-    const side = me.side, foes = b.units.filter(x => x.side !== side && x.wave === b.wave), mine = b.units.filter(x => x.side === side);
+    const side = me.side, solo31 = b.v >= 31 && b.soloPvp(), foes = b.units.filter(x => x.side !== side && (x.wave === b.wave || solo31)), mine = b.units.filter(x => x.side === side);
     const thr = x => (x.atk || 0) + (x.mag || 0) + (x.spd || 0) * 0.5, top = Math.max(1, ...foes.map(thr));
     let v = 0;
     for (const f of foes) {
       const w = 0.6 + 0.4 * thr(f) / top + (f.boss ? 0.3 : 0);
-      if (!f.alive) { v += 2.2 * w; continue; }
+      if (!f.alive || f.lastStand) { v += (f.alive ? 1.95 : 2.2) * w; continue; }
       v += (1 - f.hp / f.maxHp) * 1.6 * w;
-      for (const x of f.st) { const I = STATUS[x.s]; if (!I || I.good) continue; v += (I.cc ? 0.55 : x.v ? Math.min(0.5, x.v * x.t / f.maxHp) : 0.12) * Math.min(3, x.t) * w * 0.5; }
+      for (const x of f.st) { const I = STATUS[x.s]; if (!I || I.good || (solo31 && SPEED_OFF && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(x.s))) continue; v += (I.cc ? 0.55 : x.v ? Math.min(0.5, x.v * x.t / f.maxHp) : 0.12) * Math.min(3, x.t) * w * 0.5; }
       for (const x of f.st) if (STATUS[x.s]?.good) v -= 0.08 * Math.min(3, x.t);
       v -= (f.tm / TM_FULL) * 0.25 * w;
     }
     const low = Math.min(...mine.filter(x => x.alive).map(x => x.hp / x.maxHp), 1);
     for (const a of mine) {
-      if (!a.alive) { v -= 2.6; continue; }
+      if (!a.alive || a.lastStand) { v -= a.alive ? 2.1 : 2.6; continue; }
       const r = a.hp / a.maxHp;
       const lowHealth = this.v >= 13 ? Math.min(0, r - 0.35) : (r < 0.35 ? r : 0);
       v += r * 1.4 + lowHealth * 1.2;
-      for (const x of a.st) { const I = STATUS[x.s]; if (!I) continue; if (I.good) v += (x.s === 'shield' ? Math.min(0.6, x.v / a.maxHp) : 0.1) * Math.min(3, x.t); else v -= (I.cc ? 0.4 : 0.12) * Math.min(3, x.t); }
+      for (const x of a.st) { const I = STATUS[x.s]; if (!I || (solo31 && SPEED_OFF && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(x.s))) continue; if (I.good) { const gv = x.s === 'shield' ? Math.min(0.6, x.v / a.maxHp) : (b.v >= 43 && solo31 && (x.s === 'atkUp' || x.s === 'critUp' || x.s === 'defUp') ? 0.14 : 0.1); v += gv * Math.min(3, x.t); } else v -= (I.cc ? 0.45 : 0.13) * Math.min(3, x.t); }
+      if (b.v >= 43 && solo31 && a.maxMp > 0) v += 0.08 * (a.mp / a.maxMp);
       v += (a.tm / TM_FULL) * 0.2;
     }
     if (b.bannerResults) v += 50 * (b.bannerResults.filter(x => x === side).length - b.bannerResults.filter(x => x !== side && x !== 'D').length);
@@ -473,11 +664,29 @@ export class Battle {
     if (!u || this.over) return null;
     const allies = this.allies(u), foes = this.foes(u), v2 = this.v >= 2;
     let ids = this.usable(u).filter(id => !v2 || this.aiOk(u, id, allies, foes));
+    if (this.soloPvp() && SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
     if (this.v >= 3 && (this.calm?.[u.id] || 0) >= 2) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
     if (!ids.length) return null;
     const base = this.worth(this, u);
     let best = null, bs = -Infinity;
     for (const id of ids) for (const t of this.targetsFor(u, id)) {
+      // A60 (v>=38) 5-noktalı ilintisiz deterministik beklenti (ana zar tüketmez); v34..37 A57 3-nokta korunur.
+      if (this.v >= 34 && this.soloPvp()) {
+        const S = SKILLS[id], c = this.costOf(u, id), hits = S.fx.some(f => f.k === 'dmg' || f.k === 'det');
+        const qs = this.v >= 43 ? [0.1, 0.3, 0.5, 0.7, 0.9] : [0.1, 0.5, 0.9];
+        let total = 0, valid = true;
+        for (let qi = 0; qi < qs.length; qi++) {
+          const sim = this.fork(), su = sim.get(u.id);
+          let step = 0;
+          sim.rand = this.v >= 43 ? () => ((qs[qi] + (step++) * 0.38196601125) % 1) : () => qs[qi];
+          try { sim.perform(su, id, t); if ((this.v === 44 || this.v >= 55) && su.lastStand && !sim.over) sim.resolveLastStandEnd(su); } catch { valid = false; break; }
+          total += this.worth(sim, u) - base + (hits ? 1e-7 * sim.events.reduce((a,e) => a + (e.fx || []).reduce((x,f) => x + (f.k === 'dmg' && f.amt > 0 ? f.amt : 0), 0), 0) : 0);
+        }
+        if (!valid) continue;
+        const s = total / qs.length - (hits ? 0 : (S.cd || 0) * 0.015 + (c && u.maxMp > 0 ? 0.6 * c / u.maxMp : 0));
+        if (s > bs + 1e-9) { bs = s; best = [id,t]; }
+        continue;
+      }
       const sim = this.fork(), su = sim.get(u.id);
       try { sim.perform(su, id, t); } catch { continue; }
       const S = SKILLS[id], c = this.costOf(u, id);
@@ -527,6 +736,7 @@ export class Battle {
     const S = SKILLS[skillId];
     u.skills.find(s => s.id === skillId).cd = S.cd;
     const ev = { t: 'skill', u: u.id, skill: skillId, target: targetId, fx: [] };
+    if (this.soloPvp()) { const hurts = S.fx.some(f => f.k === 'dmg' || f.k === 'det'); this.calm = { ...this.calm, [u.id]: hurts ? 0 : ((this.calm || {})[u.id] || 0) + 1 }; } // v31: iki taraf, fiilen yapılan hamle
     if (u.maxMp > 0) { u.mp = Math.max(0, u.mp - this.costOf(u, skillId)); ev.mp = u.mp; }
     this.events.push(ev);
     let targets;
@@ -549,6 +759,198 @@ export class Battle {
     const power = S.sc === 'mag' ? (E ? 0.8 * u.mag + ev2 : u.mag) * atkMod(u) : (u.atk + stv(u, 'strUp', 0)) * atkMod(u) * (1 - stv(u, 'weakP', 0.2));
     const group = f.to === 'self' ? [u] : f.to === 'allies' ? this.allies(u) : f.to === 'foes' ? this.foes(u) : [...hit];
     if (f.k === 'dmg') {
+      // A55 research only: named offensive skill coefficients, solo PvP v32+.
+      if (this.v >= 32 && this.soloPvp()) { const m = A55_SKILL_DAMAGE[S.id]; if (m !== undefined) f = { ...f, m: f.m * m }; }
+      // A56 research only: selected offensive skills; preserve v32 replay.
+      if (this.v >= 33 && this.soloPvp()) {
+        const m = /^(hancer(7|8|10|13)|agu_um3)$/.test(S.id) ? 0.92 : /^(ates(3|5|7|8|9|13)|alaz_um[12])$/.test(S.id) ? 0.86 : /^(yildirim(8|9|11|12|13)|boran_um[12])$/.test(S.id) ? 0.9 : 1;
+        if (m !== 1) f = { ...f, m: f.m * m };
+      }
+      // A59 research: coupled skill-family tuning, solo only, earlier replay unchanged.
+      if (this.v >= 36 && this.soloPvp()) {
+        const m = ['hancer13','hancer10'].includes(S.id) ? 0.79 : /^(hucum(10|11|12|13|14))$/.test(S.id) ? 0.9 : /^(yay(10|11|12|13))$/.test(S.id) ? 0.8 : ['ates13','ates9','ates8'].includes(S.id) ? 1.04 : /^(yildirim(8|9|10|11|12|13))$/.test(S.id) ? 1.18 : 1;
+        if (m !== 1) f = { ...f, m: f.m * m };
+      }
+      // A61: smooth level-dependent offensive tree scaling. Undo v36 for lv37 candidate only.
+      if (this.v >= 37 && this.soloPvp()) {
+        const L = Math.max(12, Math.min(65, u.lvl || 12));
+        const knots = [[12,0.88,0.88,0.88,1.28,1.28],[30,0.82,0.95,0.95,1.0,1.0],[50,.86,1,1,1,1],[65,.90,.79,.80,1.04,1.18]];
+        const i = L <= 30 ? 0 : L <= 50 ? 1 : 2, a = knots[i], b = knots[i+1], t = (L-a[0])/(b[0]-a[0]);
+        const lerp = k => a[k]+t*(b[k]-a[k]);
+        const old = ['hancer13','hancer10'].includes(S.id) ? .79 : /^(hucum(10|11|12|13|14))$/.test(S.id) ? .90 : /^(yay(10|11|12|13))$/.test(S.id) ? .80 : ['ates13','ates9','ates8'].includes(S.id) ? 1.04 : /^(yildirim(8|9|10|11|12|13))$/.test(S.id) ? 1.18 : 1;
+        const family = S.tree === 'hucum' ? 1 : S.tree === 'hancer' ? 2 : S.tree === 'yay' ? 3 : S.tree === 'ates' ? 4 : S.tree === 'yildirim' ? 5 : 0;
+        const target = family ? (L <= 30 ? lerp(family) : (L <= 50 ? lerp(family) : a[family]+(old-a[family])*t)) : 1;
+        if (target !== old) f = {...f, m: f.m * target / old};
+      }
+      // A62 research only: additional smooth correction on the five offensive trees.
+      if (this.v >= 38 && this.soloPvp()) {
+        const L = Math.max(12, Math.min(65, u.lvl || 12));
+        const knots = [[12,1.08,1.12,.85,1,1],[20,1.10,1.25,.88,.93,.90],[30,1,1,1,1,1],[65,1,1,1,1,1]];
+        const i = Math.max(0, knots.findIndex((x,j) => j>0 && L<=x[0])-1), a=knots[i], b=knots[i+1];
+        const t=(L-a[0])/(b[0]-a[0]);
+        const family = S.tree === 'hucum' ? 1 : S.tree === 'hancer' ? 2 : S.tree === 'yay' ? 3 : S.tree === 'ates' ? 4 : S.tree === 'yildirim' ? 5 : 0;
+        if (family) f = {...f,m:f.m*(a[family]+t*(b[family]-a[family]))};
+      }
+      // A63 experimental: early fire damage soft scaling, from actual magic stat (not item labels).
+      if (this.v >= 39 && this.soloPvp() && S.tree === 'ates' && S.sc === 'mag') {
+        const L = u.lvl || 12;
+        const weight = Math.max(0, Math.min(1, (L-12)/8, (30-L)/10));
+        const excess = Math.max(0, u.mag - 16*L);
+        const factor = 1 - 0.5*weight*excess/Math.max(1,u.mag);
+        f = {...f,m:f.m*factor};
+      }
+      // A63 joint experiment: early dagger attack scaling beyond level-relative reference.
+      if (this.v >= 39 && this.soloPvp() && S.tree === 'hancer') {
+        const L = u.lvl || 12;
+        const weight = Math.max(0, Math.min(1, (L-12)/8, (30-L)/10));
+        const excess = Math.max(0, u.atk - 14*L);
+        const factor = 1 + 2.4*weight*excess/Math.max(1,u.atk);
+        f = {...f,m:f.m*factor};
+      }
+      // A64 research: separate early equipment tier, preserving A63 from level 20.
+      if (this.v >= 40 && this.soloPvp()) {
+        const L = u.lvl || 12;
+        const w = L < 20 ? 1 : 0;
+        const family = ['hucum','hancer','yay','ates','yildirim'].indexOf(S.tree);
+        const factors = L === 19 ? [1.05, 0.43, 0.5, 1.15, 1.22] : [1, 0.45, 0.5, 1.15, 1.22];
+        if (family >= 0 && w > 0) f = {...f,m:f.m*(1+w*(factors[family]-1))};
+      }
+      // A67 V45 research: offensive-only level curve; V43 and levels <=20 unchanged.
+      if (this.v >= 45 && this.soloPvp() && u.lvl > 20) {
+        const L = Math.min(65,u.lvl);
+        const knots = [[20, 1, 1, 1, 1, 1], [25, 1, 1.16, 1.1, 1, 0.92], [30, 1.13, 1.17, 1.12, 0.96, 0.88], [50, 1.18, 1.12, 1.16, 0.88, 0.94], [65, 1.12, 1.15, 1.12, 1, 0.92]];
+        const i = knots.findIndex((k,j) => j>0 && L<=k[0])-1;
+        const a = knots[i], b = knots[i+1], t = (L-a[0])/(b[0]-a[0]);
+        const k = ['hucum','hancer','yay','ates','yildirim'].indexOf(S.tree)+1;
+        if (k>0) f = {...f,m:f.m*(a[k]+t*(b[k]-a[k]))};
+      }
+      // A68 research: bound excessive build-dependent offensive scaling, solo only.
+      if (this.v >= 47 && this.soloPvp() && u.lvl > 20) {
+        const w = Math.min(1,(u.lvl-20)/10) * Math.max(0,Math.min(1,(65-u.lvl)/10));
+        const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+        const k = 0.55;
+        let m=1;
+        if (['hancer','yay'].includes(S.tree) && !(this.v >= 50 && S.tree==='hancer' && S.sc!=='mag')) m+= k*w*clamp(u.maxHp/Math.max(1,u.atk)/5-1,0,1);
+        if (S.tree==='hucum' && (this.v<82 || u.specPath!=='yaran' || S.sc==='mag')) m+= .65*k*w*clamp(u.maxHp/Math.max(1,u.atk)/6-1,0,1);
+        if (this.v<82 && ['ates','yildirim'].includes(S.tree) && S.sc==='mag') m-=k*w*clamp(u.maxHp/Math.max(1,u.mag)/4-1,0,.65);
+        if (m!==1) f={...f,m:f.m*m};
+      }
+      // A69 experimental: bounded ratio interpolation, solo only; not yet accepted.
+      if (this.v === 49 && this.soloPvp() && u.lvl > 20 && S.tree === 'hancer') {
+        const w = Math.max(0,1-Math.abs(u.lvl-50)/10);
+        const knots = [[2, 0.87], [2.5, 0.94], [3, 0.88], [3.8, 0.76], [5.4, 1.3], [7.1, 1.0], [10, 1.0]];
+        const x=Math.max(2,Math.min(10,u.maxHp/Math.max(1,u.atk)));
+        const i=knots.findIndex((k,j)=>j>0&&x<=k[0])-1;
+        const a=knots[i], b=knots[i+1];
+        const m=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);
+        f={...f,m:f.m*(1+w*(m-1))};
+      }
+      // A70: direct dagger damage only, monotone attack/HP surface; no opponent or gear labels.
+      let damagePower = power;
+      if (this.v >= 50 && this.soloPvp() && u.lvl > 20 && S.tree === 'hancer' && S.sc !== 'mag') {
+        const eff = a70DaggerAttack(u.atk,u.maxHp,u.lvl);
+        damagePower = (eff + stv(u,'strUp',0))*atkMod(u)*(1-stv(u,'weakP',0.2));
+      }
+      // A71 research: offensive trees only; no opponent, equipment or AI labels.
+      if (this.v >= 51 && this.soloPvp() && u.lvl > 20) {
+        const L=u.lvl, w=Math.max(0,Math.min(1,(L-20)/15));
+        if (S.tree==='hucum' && S.sc!=='mag') f={...f,m:f.m*(1+w*(.35-.25*Math.max(0,1-Math.abs(L-50)/10)))};
+        if (S.tree==='yay' && S.sc!=='mag') {
+          const w47=Math.min(1,(L-20)/10)*Math.max(0,Math.min(1,(65-L)/10));
+          const old=u.atk+0.55*w47*Math.max(0,Math.min(u.atk,u.maxHp/5-u.atk));
+          const eff=Math.max(.65*u.atk,Math.min(1.8*u.atk,0.8*u.atk+0.09*u.maxHp));
+          f={...f,m:f.m*(1+w*(eff/Math.max(1,old)-1))};
+        }
+        if (S.tree==='yildirim' && S.sc==='mag') {
+          const x=Math.max(40,Math.min(60,L)), m=x<=50?0.9+(1.0-0.9)*(x-40)/10:1.0+(1.12-1.0)*(x-50)/10;
+          f={...f,m:f.m*(1+w*(m-1))};
+        }
+      }
+      // A72: middle-level offensive scaling. All factors positive; magic power soft compression.
+      if (this.v >= 52 && this.soloPvp()) {
+        const L=u.lvl,w=Math.max(0,Math.min(1,(L-25)/12,(50-L)/10));
+        if (S.sc!=='mag') {const m=({hucum:1.02,hancer:0.9,yay:0.92})[S.tree];if(m) f={...f,m:f.m*(1+w*(m-1))};}
+        if (S.sc==='mag' && ['ates','yildirim'].includes(S.tree)) {
+          const q=Math.max(1,u.mag), k=12*L, low=S.tree==='ates'?1.55:1.7, high=S.tree==='ates'?0.18:0.2;
+          const eff=low*Math.min(q,k)+high*Math.max(0,q-k);
+          f={...f,m:f.m*(1+w*(eff/q-1))};
+        }
+      }
+      // A74 research: bounded early and upper tier offensive tree correction.
+      if (this.v >= 53 && this.soloPvp() && S.sc !== 'mag') {
+        const L=u.lvl, early=Math.max(0,Math.min(1,(L-20)/2,(29-L)/5)), late=Math.max(0,Math.min(1,(L-61)/3));
+        const m=S.tree==='hucum' ? (1+early*(0.85-1))*(1+late*(0.72-1)) : S.tree==='hancer' ? 1+early*Math.min(.35,.045*u.maxHp/Math.max(1,u.atk)) : S.tree==='yay' ? 1+early*(1.15-1) : 1;
+        if(m!==1) f={...f,m:f.m*m};
+      }
+      // A75: research, only solo offensive trees; continuous level and stat surface.
+      if (this.v >= 54 && this.soloPvp()) {
+        const L=u.lvl, w=Math.max(0,Math.min(1,(L-29)/8,(63-L)/5))*Math.min(1,Math.max(0,(Math.abs(L-50)-2)/5));
+        if(S.tree==='hucum' && S.sc!=='mag' && (this.v<82 || u.specPath!=='yaran')) {
+          const add=Math.max(0,Math.min(1.0*u.atk,u.maxHp/5-0.6*u.atk));
+          f={...f,m:f.m*(1+w*0.16*add/Math.max(1,u.atk))};
+        }
+        if(S.tree==='hancer' && S.sc!=='mag') f={...f,m:f.m*(1+w*0.18)};
+        if(S.tree==='yay' && S.sc!=='mag') f={...f,m:f.m*(1+w*0.18)};
+        if(['ates','yildirim'].includes(S.tree) && S.sc==='mag') f={...f,m:f.m*(1-w*0)};
+      }
+      // A77 candidate E: positive, opponent-independent offensive tree multiplier.
+      if (this.v >= 57 && this.soloPvp()) { const i=({hucum:0,hancer:1,yay:2,ates:3,yildirim:4})[S.tree]; if(i!==undefined) f={...f,m:f.m*(this.v >= 59 ? this.a80Mult(u,i) : this.v >= 58 ? this.a79Mult(u,i) : this.a78Mult(u,i))}; }
+      else if (this.v >= 56 && this.soloPvp()) { const k=({hucum:0.95,hancer:1.11,yay:0.9,ates:1.0,yildirim:1.0})[S.tree]; if(k) f={...f,m:f.m*k}; }
+      // A86 research: monotone mixed-stat damage floor; solo only; preserve v64.
+      if (this.v >= 65 && this.soloPvp()) {
+        const L=u.lvl, wp=Math.max(0,Math.min(1,(L-50)/15)), ww=Math.max(0,1-Math.abs(L-50)/12);
+        if (this.defSpec(u)==='otaci' && S.sc!=='mag') {
+          const eff=Math.max(u.atk,1.02*u.mag+(this.v>=66 ? 1.2*Math.max(0,u.mag-720) : 0));
+          damagePower=(u.atk+wp*(eff-u.atk)+stv(u,'strUp',0))*atkMod(u)*(1-stv(u,'weakP',0.2));
+        }
+        if (u.specPath==='yaran' && S.tree==='hucum' && S.sc!=='mag') {
+          const eff=Math.max(u.atk,Math.min(1.8*u.atk,0.7*u.atk+0.1*u.maxHp));
+          if(this.v<82) damagePower*=1+ww*(eff/Math.max(1,u.atk)-1);
+          else {
+            const w47=Math.max(0,Math.min(1,(L-20)/10,(65-L)/10));
+            const w54=Math.max(0,Math.min(1,(L-29)/8,(63-L)/5))*Math.min(1,Math.max(0,(Math.abs(L-50)-2)/5));
+            const a=u.atk;
+            const b=a+.65*.55*w47*Math.max(0,Math.min(a,u.maxHp/6-a));
+            const c=b+w54*.16*Math.max(0,Math.min(b,u.maxHp/5-.6*b));
+            const d=Math.max(c,Math.min(1.8*c,.7*c+.1*u.maxHp));
+            damagePower=(c+ww*(d-c)+stv(u,'strUp',0))*atkMod(u)*(1-stv(u,'weakP',0.2));
+          }
+        }
+      }
+      // A91 research: bounded own-path direct damage; no opponent-path bonuses.
+      if(this.v>=70 && this.soloPvp()) {
+        const w=Math.max(0,Math.min(1,(u.lvl-25)/15,(61-u.lvl)/10)) * (this.v>=73 ? (u.lvl<50 ? Math.max(0,Math.min(1,(u.lvl-44)/4)) : 0) : 1);
+        if(u.specPath==='agu' && S.tree==='hancer') f={...f,m:f.m*(1+w*(0.89-1))};
+        if(this.defSpec(u)==='otaci') f={...f,m:f.m*(1+w*(0.98-1))};
+      }
+      // A107 F1: bounded monotone permanent floor, before temporary modifiers.
+      if(this.v>=82 && this.soloPvp() && this.defSpec(u)==='otaci' && S.sc!=='mag' && u.lvl<50) {
+        const w=Math.max(0,1-Math.abs(u.lvl-30)/6), a=u.atk;
+        const base=a+w*Math.max(0,Math.min(.15*a,325*u.lvl/30-a));
+        damagePower=(base+stv(u,'strUp',0))*atkMod(u)*(1-stv(u,'weakP',0.2));
+      }
+      // A93: monotone physical power compression above the Sv50 equipment transition.
+      if(this.v>=74 && this.soloPvp() && this.defSpec(u)==='otaci' && S.sc!=='mag' && u.lvl>=50) {
+        const w=Math.max(0,Math.min(1,(61-u.lvl)/6));
+        const a=535+5*(u.lvl-50), p=damagePower;
+        const q=a+0.08*(p-a);
+        if (this.v>=75) {
+          // A94: compress permanent power first, apply temporary buffs/debuffs afterward.
+          const wp=Math.max(0,Math.min(1,(u.lvl-50)/15));
+          const eff=Math.max(u.atk,1.02*u.mag+1.2*Math.max(0,u.mag-720));
+          const raw=u.atk+wp*(eff-u.atk);
+          const compressed=raw+w*(a+.08*(raw-a)-raw);
+          damagePower=(compressed+stv(u,'strUp',0))*atkMod(u)*(1-stv(u,'weakP',0.2));
+        } else damagePower=p+w*(q-p);
+      }
+      // A95: bounded own-path correction around the middle/late gear transition.
+      if(this.v>=76 && this.soloPvp()) {
+        const w=Math.max(0,Math.min(1,(u.lvl-46)/4,(62-u.lvl)/5));
+        if(this.defSpec(u)==='otaci') f={...f,m:f.m*(1+w*0.045)};
+        if(u.specPath==='nisanci' && S.tree==='yay') f={...f,m:f.m*(1+w*0.05)};
+        if(u.specPath==='yaran' && S.tree==='hucum') f={...f,m:f.m*(1-w*0.06)};
+        if(u.specPath==='boran' && S.tree==='yildirim') f={...f,m:f.m*(1+w*0.035)};
+      }
       const HE = this.v >= 8 && !f.el ? hitElOf(S) : null;
       if (HE) f = { ...f, hel: HE }; // v8: yeteneğin ağaç elementi (yalnız zayıflık)
       const hits = f.hits || 1;
@@ -558,9 +960,9 @@ export class Battle {
           if (!foes.length) break;
           const t = foes[Math.floor(this.rand() * foes.length)];
           hit.add(t);
-          this.damage(u, t, power, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
+          this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
         }
-      } else for (const t of targets) for (let i = 0; i < hits && t.alive; i++) this.damage(u, t, power, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
+      } else for (const t of targets) for (let i = 0; i < hits && t.alive; i++) this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
     } else if (f.k === 'st') {
       const info = STATUS[f.s];
       for (const t of group) {
@@ -571,6 +973,7 @@ export class Battle {
         if (f.s === 'stun' && E === 'bolt' && u.mag > 0) c += (this.v >= 9 ? Math.min(0.1, 0.3 * ev2 / u.mag) : Math.min(0.15, 0.4 * ev2 / u.mag)) + (u.lock || 0); // Yıldırım Hasarı kilidi artırır (v9: en çok +10 puan, 20 Kas kullanıcı: 'biraz düşür'; v8 ve öncesi +15) + Fırtına takısının kilit şansı
         if (info.cc) c = (c + u.mods.ccAcc) * (1 - (t.ccRes || 0));
         if (f.s === 'stun' && has(t, 'resUp') && S.fx.some(x => x.el === 'bolt')) c *= 0.75; // Büyü Direnci: yıldırım kilidi %25 az tutar
+        if (this.v >= 33 && this.soloPvp() && ['stun','freeze'].includes(f.s) && /^(yildirim|buz|boran_um)/.test(S.id)) c *= 0.7;
         if (c < 1 && this.rand() >= c) { ev.fx.push({ k: 'resist', u: t.id, s: f.s }); continue; }
         if (!info.good) { // Sakınma: tutacak olan ilk zararlı etkiyi savuşturur ve harcanır
           const w = t.st.find(x => x.s === 'ward');
@@ -583,19 +986,21 @@ export class Battle {
         else if (f.s === 'regen') v = Math.round(u.mag * 0.4 + t.maxHp * 0.04);
         else if (f.s === 'hpUp' || f.s === 'hpDown') v = f.p || 0.2; // azami can payı (syncHp uygular)
         if (f.p !== undefined) v = f.p; // etkinin açık değeri (Güç Artışı +15, Sağlamlık %40, sabit yenilenme 100…)
+        if (this.v >= 33 && this.soloPvp() && f.s === 'burn' && /^(ates|alaz_um)/.test(S.id)) v = Math.max(1, Math.round(v * 0.8));
+        v = this.defSoloStatusVal(u, S, f, v);
         this.setStatus(t, { s: f.s, t: f.t, v, fresh: t === u, ...(f.s === 'provoked' ? { by: u.id } : {}) });
         ev.fx.push({ k: 'st', u: t.id, s: f.s, t: f.t });
       }
     } else if (f.k === 'heal') {
       for (const t of group) {
         if (!t.alive) continue;
-        const raw = ((f.m || 0) * u.mag + (f.pct || 0) * t.maxHp + (f.flat || 0)) * (1 + u.mods.healPct) * (has(t, 'rot') ? 0.5 : 1);
+        const raw = ((f.m || 0) * u.mag + (f.pct || 0) * t.maxHp + (f.flat || 0)) * (1 + u.mods.healPct) * (has(t, 'rot') ? 0.5 : 1) * this.defSoloHealMult(u, S);
         const amt = Math.min(t.maxHp - t.hp, Math.round(raw));
         t.hp += amt;
         ev.fx.push({ k: 'heal', u: t.id, amt, hp: t.hp });
       }
     } else if (f.k === 'shield') {
-      const v = Math.round((f.m ? u.mag * f.m : u.maxHp * f.pctSelf) * (1 + u.mods.shieldPct));
+      const v = Math.round((f.m ? u.mag * f.m : u.maxHp * f.pctSelf) * (1 + u.mods.shieldPct) * this.defSoloShieldMult(u, S));
       for (const t of group) {
         if (!t.alive) continue;
         this.setStatus(t, { s: 'shield', t: f.t, v, fresh: t === u });
@@ -681,10 +1086,12 @@ export class Battle {
     // Zırh (armorUp, Güçlendirici; 19 Kas): fiziksel vuruşta hedefin savunmasına düz eklenir
     // v6 (kullanıcı 19 Kas, KO mantığı): Büyücünün büyü vuruşu savunmayı (AC) yok sayar; yalnız element ve büyü direnci keser
     const ignAC = f.magic && u.cls === 'mage' && this.v >= 6;
-    const def = (t.def + (f.magic ? 0 : stv(t, 'armorUp', 0))) * dm * (ignAC ? 1 - MAGE_AC_IGNORE : 1) * (1 - (f.pierce || 0)) * (1 - Math.min(COEF.penCap, u.pen || 0));
+    const rawDef = (t.def + (f.magic ? 0 : stv(t, 'armorUp', 0))) * dm * (ignAC ? 1 - MAGE_AC_IGNORE : 1) * (1 - (f.pierce || 0)) * (1 - Math.min(COEF.penCap, u.pen || 0));
+    const dmDef = this.defSoloHurtMod(u, t, f, rawDef);
+    const def = dmDef.def;
     const crit = this.rand() < u.crit + (f.crit || 0) + (has(u, 'critUp') ? 0.25 : 0);
     const K = K_DEF + K_LVL * ((u.lvl || 1) - 1); // savunma seviyeyle büyüdüğü için eşik de büyür; yoksa üst seviyede savaşlar uzar
-    let dmg = power * f.m * (K / (K + def)) * (0.95 + this.rand() * 0.1);
+    let dmg = power * f.m * dmDef.dmgMult * (K / (K + def)) * (0.95 + this.rand() * 0.1);
     if (crit) dmg *= u.critDmg;
     if (f.exec && t.hp / t.maxHp < f.exec.below) dmg *= 1 + f.exec.bonus;
     if (has(t, 'mark')) dmg *= 1.2;
@@ -712,9 +1119,12 @@ export class Battle {
     let abs = 0;
     const sh = t.st.find(x => x.s === 'shield');
     if (sh) { abs = Math.min(sh.v, dmg); sh.v -= abs; if (sh.v <= 0) t.st = t.st.filter(x => x !== sh); }
-    const taken = Math.min(t.hp, dmg - abs);
+    const prevHp = t.hp, netDmg = Math.max(0, dmg - abs), taken = Math.min(t.hp, netDmg), overDmg = Math.max(0, netDmg - prevHp);
     t.hp -= taken;
     let killed = t.hp <= 0;
+    if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)); killed = false; }
+    else if (killed && this.canLastStand(t)) { this.triggerLastStand(t, overDmg); killed = false; }
+    else if (killed && this.lsActive()) { t.lsOverkill = Math.max(t.lsOverkill || 0, overDmg); }
     ev.fx.push({ k: 'dmg', u: t.id, amt: dmg, abs, crit, killed, hp: t.hp, weak, ...(cut > 0 ? { cut } : {}), ...(combo ? { combo: true } : {}) });
     if (moved) {
       const g = moved.G, gs = g.st.find(x => x.s === 'shield');
@@ -744,8 +1154,11 @@ export class Battle {
     // aynı adlı direnci azaltır. Birikmez, süresi yoktur, zar atılmaz.
     // pdmg: eşyanın sabit zehir hasarı (items.js SPECIAL, ör. Raptor artı başına 10) aynı vuruşa eklenir.
     if (!killed && taken > 0 && u.wfx && this.v >= 5) {
-      const rs = Math.min(COEF.resCap, t.res?.[WFX_RES[u.wfx] || u.wfx] || 0), extra = Math.min(t.hp, Math.max(1, Math.round((taken * WFX_PCT + (u.pdmg || 0)) * (1 - rs))));
+      const rs = Math.min(COEF.resCap, t.res?.[WFX_RES[u.wfx] || u.wfx] || 0), rawEx = Math.max(1, Math.round((taken * WFX_PCT + (u.pdmg || 0)) * (1 - rs))), exPrev = t.hp, extra = Math.min(t.hp, rawEx);
       t.hp -= extra; killed = t.hp <= 0;
+      if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(rawEx)); killed = false; }
+      else if (killed && this.canLastStand(t)) { this.triggerLastStand(t, rawEx - exPrev); killed = false; }
+      else if (killed && this.lsActive()) { t.lsOverkill = Math.max(t.lsOverkill || 0, Math.max(0, rawEx - exPrev)); }
       ev.fx.push({ k: 'dmg', u: t.id, amt: extra, abs: 0, crit: false, killed, hp: t.hp, el: u.wfx, efx: true, ...(rs > 0 ? { cut: rs } : {}) });
     }
     // Eski zehirli silah (yalnızca v4 kayıtları): +7 ve üstü silah isabet ettiği hedefi 2 tur zehirlerdi
@@ -784,7 +1197,7 @@ export class Battle {
     const wu = up ? amt(up, base) : 0, wd = dn ? amt(dn, base) : 0;
     if (wu === cu && wd === cd) return;
     u.maxHp = base + wu - wd; u.hpb = wu; u.hpd = wd;
-    if (wu > cu) u.hp += wu - cu;
+    if (wu > cu) u.hp += (this.soloPvp() && this.v >= 43) ? Math.round((wu - cu) * this.defSoloHpUpFill()) : (wu - cu);
     u.hp = Math.min(u.hp, u.maxHp);
   }
   settle() {
@@ -795,6 +1208,14 @@ export class Battle {
       const a = this.alive('A').length, b = this.alive('B').length;
       if (!a || !b) this.finishBannerPoint(a ? 'A' : b ? 'B' : 'D');
       return;
+    }
+    if (this.lsActive()) {
+      const aU = this.units.find(x => x.side === 'A'), bU = this.units.find(x => x.side === 'B');
+      if (aU && bU && ((aU.lastStand && !bU.alive) || (bU.lastStand && !aU.alive))) {
+        const okA = bU.lsOverkill || 0, okB = aU.lsOverkill || 0;
+        aU.lastStand = false; bU.lastStand = false;
+        return this.finish(okA === okB ? 'D' : okA > okB ? 'A' : 'B');
+      }
     }
     if (!this.alive('A').length) return this.finish('B');
     if (!this.alive('B').length) {
@@ -872,4 +1293,19 @@ export function autoPlay(setup) {
   let r = b.advance();
   while (!r.over) { const c = b.autoChoice(); actions.push(c); r = b.advance(c); }
   return { summary: b.summary(), actions };
+}
+
+// Research candidate A70 monoB; exported for property tests.
+export function a70DaggerAttack(atk,hp,L) {
+  const A=[0.0, 5.0, 9.46, 13.0, 14.54, 15.22, 19.34, 22.34, 30.0, 50.0], H=[0.0, 25.0, 38.28, 45.66, 49.4, 58.48, 67.06, 78.86, 100.0, 180.0], grid=[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[4.35,5.825,6.4608,7.085,7.085,7.75,7.75,7.75,7.75,7.75],[8.2302,8.2302,8.2302,8.646,8.646,11.656604,11.656604,12.9316,14.663,14.663],[9.885,9.885,9.885,9.885,9.885,12.895604,14.4966,16.85,16.85,20.15],[12.6498,12.6498,12.6498,12.6498,12.6498,13.434604,15.0356,19.714345,19.714345,22.537],[13.2414,13.2414,14.2742,14.2742,14.2742,14.2742,15.2736,19.952345,19.952345,23.591],[16.8258,16.8258,16.8258,16.9502,16.9502,16.9502,16.9502,21.394345,21.394345,28.503],[19.4358,19.4358,19.4358,19.573,20.0966,20.0966,20.0966,22.444345,22.444345,29.853],[26.1,26.1,26.1,26.1,26.1,26.1,27.0884,27.0884,27.0884,36.5],[43.5,43.5,43.5,43.5,43.5,43.5,43.5,43.5,43.5,43.5]];
+  const a=Math.max(0,atk), h=Math.max(0,hp), level=Math.max(21,L);
+  const x=Math.min(A.at(-1),a/level), y=Math.min(H.at(-1),h/level);
+  const i=A.findIndex((v,k)=>k>0&&x<=v)-1, j=H.findIndex((v,k)=>k>0&&y<=v)-1;
+  const t=(x-A[i])/(A[i+1]-A[i]), q=(y-H[j])/(H[j+1]-H[j]);
+  const lo=grid[i][j]*(1-q)+grid[i][j+1]*q, hi=grid[i+1][j]*(1-q)+grid[i+1][j+1]*q;
+  const lattice=level*(lo*(1-t)+hi*t)+Math.max(0,a-level*A.at(-1));
+  const w47=Math.min(1,(L-20)/10)*Math.max(0,Math.min(1,(65-L)/10));
+  const old=a+0.55*w47*Math.max(0,Math.min(a,h/5-a));
+  const w=Math.max(0,1-Math.abs(L-50)/10);
+  return old*(1-w)+lattice*w;
 }
