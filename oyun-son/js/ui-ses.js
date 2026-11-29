@@ -11,7 +11,7 @@ import { S, onState, taps, onLock } from './api.js';
 import './ui-hub.js'; // ACT.building tanımlandıktan sonra sarılır
 import { phaseNow, weatherNow } from './daylight.js';
 import { icmTur } from './ic-mekan.js'; // P33: iç mekân ortam sesi (GPT ses bağlamları)
-import { initAudio, play, stop, hold, setLoops, mute, isMuted, onAudio, getAudio, preloadFiles, fileStats } from './audio.js';
+import { initAudio, play, stop, hold, setLoops, mute, isMuted, onAudio, getAudio, preloadFiles, fileStats , setIndoorAudio } from './audio.js';
 import { SFX, tapSound, buildingSound, actionSounds, anvilSounds, errorSound, sceneLoops, ANVIL_TENSION_MS, setRace } from './sfx.js';
 
 initAudio();
@@ -126,6 +126,7 @@ function scene() {
 function refresh() {
   const sc = scene();
   if (!sc) return;
+  setIndoorAudio(sc.place === 'icm'); // V51: iç mekânda ezgi süzgeçten geçer (audio.js)
   const list = sceneLoops(sc), key = list.join(), place = (sc.ust || sc.place) + (sc.faction || ''); // P33: iç mekâna girince ezgi baştan başlamasın (yalnız ortam değişir)
   if (key !== sceneKey || place !== scenePlace) { const moved = !!scenePlace && place !== scenePlace; sceneKey = key; scenePlace = place; setLoops(list, moved); } // yer değişince ezgi baştan
 }

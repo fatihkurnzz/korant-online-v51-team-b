@@ -34,7 +34,7 @@ function cal(kisi, cue) {
   const h = halk(), id = secReplik(h, kisi, cue, performance.now()); if (!id) return null;
   son.set(`${h}:${kisi}:${cue}`, performance.now());
   const [b, d] = NPC[h][id];
-  playFile(`audio/v51/npc-${h}#${b},${d}`, { bus: 'ui', gain: 0.95, tekil: 'npc', metin: NPC_METIN[id] || '' });
+  playFile(`audio/v51/npc-${h}#${b},${d}`, { bus: 'voice', gain: 0.95, tekil: 'npc', metin: NPC_METIN[id] || '' });
   return id;
 }
 function gir(kisi) { ziyaret = { kisi, at: performance.now(), selam: !!cal(kisi, 'karsilama') }; }

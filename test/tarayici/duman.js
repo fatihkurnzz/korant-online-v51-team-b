@@ -39,6 +39,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
   await p.waitForTimeout(+(process.env.BEKLE_MS || 4000)); // başkent sahnesi ve tembel paketler otursun (F-013 uzun ölçüm: BEKLE_MS=30000)
   adim.hub = await p.evaluate(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud') ? 'hud' : null));
   olcuyor = false;
+  const CEK = process.env.CEKIM_DIZIN; const cek = async ad => { if (CEK) { fs.mkdirSync(CEK, { recursive: true }); await p.screenshot({ path: `${CEK}/${race}_${W}x${H}_${ad}.png` }).catch(() => {}); } }; await cek('00_hub'); // Fable: isteğe bağlı ekran görüntüsü
   const pm = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
   const hubOlcu = { bayt: net.bayt, MB: +(net.bayt / 1048576).toFixed(2), istek: net.istek, tur: net.tur, jsYigin_MB: +(pm.JSHeapUsedSize / 1048576).toFixed(1), enBuyuk: Object.entries(boy).sort((a, b) => b[1] - a[1]).slice(0, 60).map(([k, v]) => [url[k], +(v / 1048576).toFixed(2), kim[k] || '']), sure_sn: +((Date.now() - t0) / 1000).toFixed(1) };
   const hubHata = err.length;
@@ -49,7 +50,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     const r = await p.evaluate(async e => { const C = await import('/js/ui-core.js'); if (!C.ACT[e]) return 'tanımsız'; try { await C.ACT[e]({}); return 'ok'; } catch (x) { return 'istisna: ' + String(x.message).slice(0, 100); } }, e);
     await p.waitForTimeout(700);
     const gor = await p.evaluate(() => { const w = document.querySelector('#win:not([hidden])'), m = document.querySelector('#modal:not([hidden])'); return w ? 'pencere' : m ? 'modal' : 'yok'; });
-    ekran.push({ e, r, gor, yeniHata: err.slice(once) }); await kapat(); await p.waitForTimeout(300);
+    await cek(e); ekran.push({ e, r, gor, yeniHata: err.slice(once) }); await kapat(); await p.waitForTimeout(300);
   }
   // gerçek savaş: 1-1 aşaması, OTO
   let savas = null, savasVs = null;

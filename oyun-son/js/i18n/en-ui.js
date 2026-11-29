@@ -288,6 +288,7 @@ export const EN_UI = {
   'Ses ayarları': 'Sound settings',
   'Ses kanalları': 'Sound channels',
   'Müzik': 'Music',
+  'Seslendirme': 'Voice',
   'Müzik ve ortam, efekt ve arayüz sesleri ayrı ayarlanır.': 'Music and ambience, effects and interface sounds are adjusted separately.',
   'Bölge ve savaş müzikleri': 'Zone and battle music',
   'Şehir, iç mekân ve savaş ortamı': 'City, interior and battle ambience',

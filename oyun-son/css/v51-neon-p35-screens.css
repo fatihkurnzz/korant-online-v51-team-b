@@ -1,0 +1,262 @@
+/* =========================================================================
+   KORANT ONLINE — V51 NEON P35 DINAMIK EKRAN & UX SISTEMI
+   - 108 onayli P35 referans (53 Elentha + 53 Kragmir + 2 Ortak) & 55 ekran anahtari
+   - Sifir forced-override (K-08), sifir statik JPEG arka plan, 42 onayli sahne piksel korumali
+   - F-005 (>=11px), F-006 (880+ >=44x44px, 667x375 yogun izgara korumali), F-007 (C-season >=160px),
+     F-019 (Satom merkezi anahtar), F-022 (iki halk kesin kimlik ayrimi), V49 (Ustalik kapali,
+     savas HUD tur sayaci/sira seridi/savas sohbeti yok)
+   ========================================================================= */
+
+:root,
+html[data-faction="sancak"],
+html[data-faction="elentha"] {
+  --neon-surface: #0D1B2A;
+  --neon-surface-2: #14263B;
+  --neon-surface-card: rgba(16, 31, 49, 0.90);
+  --neon-border: #C5A059;
+  --neon-border-dim: rgba(197, 160, 89, 0.42);
+  --neon-ink: #F2F5FA;
+  --neon-ink-muted: #C7D2E0;
+  --neon-stone: #D8DEE9;
+  --neon-accent: #C5A059;
+  --neon-accent-glow: rgba(74, 152, 245, 0.42);
+  --neon-crest: url('../img/v51_armalar/amblem_elentha_g8.webp');
+  --neon-frame: url('../img/p35/elentha_panel_frame_9slice.webp');
+  --neon-frame-slice: 72;
+  --neon-header-rib: url('../img/p35/elentha_header_ribbon.webp');
+  --neon-btn-pri: url('../img/p35/btn_elentha_primary.webp');
+  --neon-btn-pri-p: url('../img/p35/btn_elentha_primary_pressed.webp');
+  --neon-tab-on: url('../img/p35/tab_elentha_active.webp');
+  --neon-close: url('../img/p35/btn_close_elentha.webp');
+  --neon-font-min: 11px;
+  --neon-touch-min: 44px;
+  --neon-touch-gap: 8px;
+}
+
+html[data-faction="ocak"],
+html[data-faction="kragmir"] {
+  --neon-surface: #1E1D20;
+  --neon-surface-2: #2B0F14;
+  --neon-surface-card: rgba(34, 17, 20, 0.92);
+  --neon-border: #A87948;
+  --neon-border-dim: rgba(168, 121, 72, 0.45);
+  --neon-ink: #F6EFEA;
+  --neon-ink-muted: #D4C1B6;
+  --neon-stone: #C7BCB6;
+  --neon-accent: #C85A32;
+  --neon-accent-glow: rgba(200, 90, 50, 0.45);
+  --neon-crest: url('../img/v51_armalar/amblem_kragmir_g8.webp');
+  --neon-frame: url('../img/p35/kragmir_panel_frame_9slice.webp');
+  --neon-frame-slice: 64;
+  --neon-header-rib: url('../img/p35/kragmir_header_ribbon.webp');
+  --neon-btn-pri: url('../img/p35/btn_kragmir_primary.webp');
+  --neon-btn-pri-p: url('../img/p35/btn_kragmir_primary_pressed.webp');
+  --neon-tab-on: url('../img/p35/tab_kragmir_active.webp');
+  --neon-close: url('../img/p35/btn_close_kragmir.webp');
+}
+
+/* 1. F-005: Kesin 11px mantiksal yazi tabani (tum cozunurlukler) */
+html.p35 :is(.pill small, .badge, .dbtn > span, .tabs button small, .skill > small,
+  .hud .lv, .port small, .ico em, .eq, .kv small, .st, .blabel small, .uc, .vwave > small,
+  .ds, .ds small, .deneme, .p23m-alt, .wctx, small) {
+  font-size: max(var(--neon-font-min), 11px);
+  line-height: 1.25;
+}
+
+/* 2. P35 kompakt ve ortalanmis pencere kabugu (gereksiz tam ekran yok) */
+html.p35 #win .frame {
+  background-color: var(--neon-surface);
+  color: var(--neon-ink);
+  border-image-source: var(--neon-frame);
+  border-image-slice: var(--neon-frame-slice) fill;
+  border-image-repeat: stretch;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.78);
+}
+
+html.p35 #win[data-compact="true"] .frame,
+html.p35 #win[data-screen="gorev"] .frame,
+html.p35 #win[data-screen="posta"] .frame,
+html.p35 #win[data-screen="sohbet"] .frame,
+html.p35 #win[data-screen="halvor"] .frame,
+html.p35 #win[data-screen="promosyon"] .frame {
+  max-width: min(680px, calc(var(--lw, 100vw) * 0.86));
+  max-height: min(500px, calc(var(--lh, 100vh) * 0.82));
+}
+
+html.p35 #win .page,
+html.p35 #modal .box .in {
+  background: linear-gradient(180deg, var(--neon-surface-2) 0%, var(--neon-surface) 100%);
+  color: var(--neon-ink);
+  border-color: var(--neon-border-dim);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+}
+
+html.p35 #win .page h3,
+html.p35 #win .row b,
+html.p35 #win .card b {
+  color: var(--neon-border);
+}
+
+html.p35 #win .mut,
+html.p35 #win .statline small,
+html.p35 #win .kv small {
+  color: var(--neon-ink-muted);
+}
+
+html.p35 #win .row,
+html.p35 #win .card,
+html.p35 #win .statline > div,
+html.p35 #win .kv > div,
+html.p35 #win .gdet,
+html.p35 #win .anvil,
+html.p35 #win .ibtn {
+  background: var(--neon-surface-card);
+  border-color: var(--neon-border-dim);
+  color: var(--neon-ink);
+}
+
+/* 3. F-007: Meydan Sezonu (C-season) ve sol sekme sutunu tek satir guvencesi */
+html.p35 #win .tabs,
+html.p35 #win[data-screen="meydan-sezon"] .tabs {
+  min-width: 164px;
+  width: 168px;
+  gap: 6px;
+}
+
+html.p35 #win .tabs button {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+  hyphens: none;
+  padding: 8px 12px;
+  color: var(--neon-ink-muted);
+}
+
+html.p35 #win .tabs button.on,
+html.p35 #win .tabs button[aria-selected="true"] {
+  color: var(--neon-ink);
+  border-color: var(--neon-border);
+}
+
+/* 4. Karakter ekrani: 13 ekipman sol + stat orta + 120 canta sag; Ustalik V49 kuraliyla kapali */
+html.p35 #win[data-screen="karakter"] .pgrid {
+  display: grid;
+  grid-template-columns: 224px minmax(200px, 1fr) minmax(240px, 1.15fr);
+  gap: 10px;
+  align-items: start;
+}
+
+html.p35 [data-tab="ustalik"],
+html.p35 .tab-ustalik,
+html.p35 [data-screen="ustalik-kapali"] {
+  display: none;
+}
+
+/* 5. Savas ici minimum HUD (Savas_Ici_Minimum_HUD): yasakli ogeler kesin gizli */
+html.p35 #battleUI .turn-counter,
+html.p35 #battleUI .turn-order-strip,
+html.p35 #battleUI .battle-chat,
+html.p35 #battleUI[data-mode="pvp"] .btn-speed {
+  display: none;
+}
+
+html.p35 #battleUI #btitle {
+  background: linear-gradient(90deg, transparent, var(--neon-surface) 20%, var(--neon-surface) 80%, transparent);
+  border-color: var(--neon-border-dim);
+  color: var(--neon-border);
+  font-size: 14px;
+}
+
+html.p35 #battleUI .skill > span {
+  border-color: var(--neon-border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html.p35 #battleUI .skill.sel > span {
+  box-shadow: 0 0 14px var(--neon-accent-glow), 0 0 0 2px var(--neon-border);
+}
+
+/* 6. Acilis ve Sunucu Secimi (Ortak_Yukleme & Ortak_Sunucu_Secimi) */
+html.p35 .ares-server-card {
+  width: min(320px, 84vw);
+  margin: 0 auto;
+  padding: 16px 18px;
+  background: var(--neon-surface-card);
+  border: 2px solid var(--neon-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  text-align: center;
+}
+
+/* 7. G8 Armalar (eski gunes / kizil goz yerine) */
+.v51-g8-crest {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  background: var(--neon-crest) center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+/* 8. F-006: 880x406+ ve 1180x820 dokunma hedefleri >=44x44px ve 6-8px aralik */
+@media (min-width: 860px) {
+  html.p35 :is(#win, #modal, #hud, #battleUI) :is(button.btn, .tabs button, .sub button, .x, .rb, .arrow, .mbtns button, .vbtns button) {
+    min-height: var(--neon-touch-min);
+    min-width: var(--neon-touch-min);
+  }
+  html.p35 :is(.mbtns, .vbtns, .sub, .p35-btn-group, #bctl, #skills) {
+    gap: var(--neon-touch-gap);
+  }
+}
+
+/* 667x375 yogun izgara istisnasi korunur, sifir tiklama cakismasi */
+@media (max-width: 799px) {
+  html.p35 #win .tabs,
+  html.p35 #win[data-screen="meydan-sezon"] .tabs {
+    min-width: 132px;
+    width: 136px;
+  }
+  html.p35 #win[data-screen="karakter"] .pgrid {
+    grid-template-columns: 196px minmax(150px, 1fr) minmax(180px, 1fr);
+    gap: 6px;
+  }
+}
+
+/* 9. Bagimsiz 2D Cevre & Savas Alfa VFX Katmanlari (42 onayli sahne pikselini bozmaz) */
+.v51-vfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+.v51-vfx-4f {
+  width: 128px;
+  height: 128px;
+  background-size: 512px 128px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  will-change: background-position, opacity;
+  animation: v51-strip-4f-loop var(--vfx-dur, 0.72s) steps(4) infinite;
+}
+.v51-vfx-4f--once {
+  animation:
+    v51-strip-4f-once var(--vfx-dur, 0.28s) steps(3, end) 1 forwards,
+    v51-fade-once var(--vfx-dur, 0.28s) linear 1 forwards;
+}
+@keyframes v51-strip-4f-loop { from { background-position: 0 0; } to { background-position: -512px 0; } }
+@keyframes v51-strip-4f-once { from { background-position: 0 0; } to { background-position: -384px 0; } }
+@keyframes v51-fade-once { 0% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .v51-vfx-4f, .v51-vfx-4f--once { animation: none; }
+}
+
+/* 10. Erisilebilirlik: klavye odak halkasi */
+html.p35 :is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--neon-border);
+  outline-offset: 2px;
+}

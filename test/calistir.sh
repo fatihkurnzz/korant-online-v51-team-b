@@ -33,6 +33,13 @@ timeout 120 $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oy
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
   timeout 170 $NODE "$t" "$OYUN" >"$LOG/$b.log" 2>&1 && sonuc "birim/$b" GECTI || sonuc "birim/$b" KALDI; done
 
+# 5b) Kayıt/replay uyumu: eski motor sürümleriyle başlamış savaşlar yeni motorda birebir (yerel Git'teki taban commitleri)
+for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}; c=${cift#*:}
+  [ -n "$c" ] || c=$(cd "$KOK" && git log --format=%h --grep='ortak mekanik tabani TUR38' -1)
+  mkdir -p "$TMP/$ad"; if (cd "$KOK" && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
+    timeout 170 $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu $ad → güncel motor" GECTI || sonuc "Replay uyumu $ad" KALDI
+  else printf '%-44s %s\n' "Replay uyumu $ad" "ENGELLI (taban commit yok)" | tee -a "$LOG/ozet.txt"; fi; done
+
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 [ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
 if DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt"); then
@@ -44,5 +51,6 @@ if [ "${1:-}" = tarayici ]; then
   python3 -m http.server 8765 -d "$OYUN" >/dev/null 2>&1 & SRV=$!; sleep 1
   for r in sancak ocak; do timeout 175 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
     node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
+  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 120 node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
 fi
 echo; [ $HATA = 0 ] && echo "TÜMÜ GEÇTİ" || echo "BAŞARISIZ VAR (ayrıntı $LOG)"; exit $HATA

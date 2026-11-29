@@ -14,10 +14,10 @@
 //  - Ayarlar tek anahtarda saklanır (localStorage: dd_audio). getAudio / setAudio / setVolume / mute / onAudio ayarlar
 //    menüsünün kullanacağı arayüzdür.
 
-export const BUSES = { ui: 'Arayüz', battle: 'Savaş', amb: 'Ortam', music: 'Müzik' }; // P33 (AAA plan 4): müzik ortamdan ayrı kanal
+export const BUSES = { ui: 'Arayüz', battle: 'Savaş', amb: 'Ortam', music: 'Müzik', voice: 'Seslendirme' }; // P33 (AAA plan 4): müzik ortamdan ayrı kanal · V51: 5. kanal NPC seslendirmesi
 export const BUS_KEYS = Object.keys(BUSES);
 export const AUDIO_KEY = 'dd_audio';
-export const AUDIO_DEFAULTS = Object.freeze({ v: 1, on: true, master: 0.7, vol: Object.freeze({ ui: 0.8, battle: 0.8, amb: 0.5, music: 0.5 }), mute: Object.freeze({ ui: false, battle: false, amb: false, music: false }) });
+export const AUDIO_DEFAULTS = Object.freeze({ v: 1, on: true, master: 0.7, vol: Object.freeze({ ui: 0.8, battle: 0.8, amb: 0.5, music: 0.5, voice: 0.85 }), mute: Object.freeze({ ui: false, battle: false, amb: false, music: false, voice: false }) });
 
 // ---------- Ayarlar (saf) ----------
 const own = (o, k) => (o && typeof o === 'object' && !Array.isArray(o) && Object.hasOwn(o, k) ? o[k] : undefined);
@@ -38,7 +38,7 @@ export function saveSettings(storage, s) { try { storage.setItem(AUDIO_KEY, JSON
 export class Gate {
   constructor(o = {}) {
     this.cap = o.cap ?? 20;
-    this.busCap = { ui: 7, battle: 12, amb: 10, music: 4, ...o.busCap };
+    this.busCap = { ui: 7, battle: 12, amb: 10, music: 4, voice: 2, ...o.busCap };
     this.rate = { ui: 14, battle: 16, amb: 12, ...o.rate };   // saniyede dolan jeton
     this.burst = { ui: 6, battle: 8, amb: 8, ...o.burst };    // kovanın boyu
     this.last = new Map(); this.tok = {}; this.at = {}; this.voices = [];
@@ -141,7 +141,10 @@ function buildGraph(ctx, s, raw = false) {
   if (!raw) monoOut(ctx);
   g.rev = ctx.createConvolver(); g.rev.buffer = impulse(ctx);
   g.revOut = ctx.createGain(); g.revOut.gain.value = 0.9; g.rev.connect(g.revOut); g.revOut.connect(g.master);
-  for (const b of BUS_KEYS) { const dry = ctx.createGain(), wet = ctx.createGain(); dry.connect(g.master); wet.connect(g.rev); g.bus[b] = { dry, wet }; }
+  for (const b of BUS_KEYS) { const dry = ctx.createGain(), wet = ctx.createGain(); wet.connect(g.rev); g.bus[b] = { dry, wet };
+    // V51 (Fable): müzik kuru yolu iç mekân süzgecinden geçer (kapalıyken 20 kHz = etkisiz). Süzgeç gerçekten zincirdedir.
+    if (b === 'music' && ctx.createBiquadFilter) { const lp = g.icmLp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = 0.5; dry.connect(lp); lp.connect(g.master); }
+    else dry.connect(g.master); }
   applyTo(g, s, 0);
   return g;
 }
@@ -149,8 +152,23 @@ export const POST_GAIN = 0.9;
 function applyTo(g, s, tc = 0.03) {
   const t = g.ctx.currentTime, set = (p, v) => (tc ? p.setTargetAtTime(v, t, tc) : (p.value = v));
   set(g.master.gain, s.on && !holds.size ? s.master : 0);
-  for (const b of BUS_KEYS) { const v = s.mute[b] ? 0 : s.vol[b]; set(g.bus[b].dry.gain, v); set(g.bus[b].wet.gain, v); }
+  for (const b of BUS_KEYS) { const v = (s.mute[b] ? 0 : s.vol[b]) * (DUCK[b] ?? 1); set(g.bus[b].dry.gain, v); set(g.bus[b].wet.gain, v); }
 }
+// V51 (Fable): seslendirme sırasında müzik −6 dB, ortam −4 dB kısılır (sidechain yerine kanal kazancı; ayar değerini bozmaz).
+// Neon yamasındaki setVoiceDuck kanal nesnesinde olmayan .gain alanına yazıyordu (etkisizdi); burada kanalın dry/wet kazancına işlenir.
+const DUCK = { music: 1, amb: 1 }; let duckTok = 0;
+export function setVoiceDuck(active) { DUCK.music = active ? 0.501 : 1; DUCK.amb = active ? 0.631 : 1; if (G) applyTo(G, S, active ? 0.06 : 0.25); }
+export const voiceDuck = () => DUCK.music < 1;
+// İç mekân: müzik 2,2 kHz üstü yumuşatılır (kapı ardından gelen ezgi). Kapatma: localStorage dd_icmfiltre='0'.
+let icmOn = false;
+export function setIndoorAudio(active) {
+  let izin = true; try { izin = globalThis.localStorage?.getItem('dd_icmfiltre') !== '0'; } catch { }
+  icmOn = !!active && izin; if (!G?.icmLp || !ac) return;
+  try { G.icmLp.frequency.setTargetAtTime(icmOn ? 2200 : 20000, ac.currentTime, 0.18); } catch { }
+}
+export const indoorAudio = () => icmOn;
+// Tanı (test ve destek): kanal kazançları ve süzgeç durumu; ses grafiği kurulmadıysa null
+export const audioProbe = () => (G ? { duck: { ...DUCK }, icmHz: G.icmLp ? G.icmLp.frequency.value : null, icmZincirde: !!G.icmLp, bus: Object.fromEntries(BUS_KEYS.map(b => [b, G.bus[b].dry.gain.value])) } : null);
 // Sabit değer doğrudan yazılır (zaman çizelgesi olmayan parametre en ucuzudur); kayma ses saatine göre zamanlanır
 function sweep(param, v, pm, t, end) {
   if (typeof v === 'number') param.value = v * pm;
@@ -282,9 +300,10 @@ export async function playFile(f, { bus = 'ui', gain = 1, tekil = '', bekle = 25
   if (playHook) try { playHook('dosya:' + f, metin); } catch { }
   const v = makeFileVoice(G, { file: f, b: bus, fg: 1, pr: 2 }, b, ac.currentTime + 0.01, G.bus[bus], { gain });
   v.name = 'dosya:' + parca(f)[0]; tok.v = v; freeList.push(v); stats.played++;
+  if (bus === 'voice') { const my = ++duckTok, [, , sure] = parca(f), ms = Math.max(300, ((+sure || b.duration || 2) + 0.2) * 1000); setVoiceDuck(true); const t = setTimeout(() => { if (my === duckTok) setVoiceDuck(false); }, ms); t.unref?.(); }
   return v;
 }
-export function stopFile(tekil, fade = 0.15) { const e = TEKIL.get(tekil); if (e?.v && G) killVoice(G, e.v, fade); TEKIL.delete(tekil); }
+export function stopFile(tekil, fade = 0.15) { const e = TEKIL.get(tekil); if (e?.v && G) { killVoice(G, e.v, fade); if (e.v.name && DUCK.music < 1 && tekil === 'npc') { duckTok++; setVoiceDuck(false); } } TEKIL.delete(tekil); }
 // Arka planda önden indir (tek seferlik seslerin tek dosyası gibi küçük olanlar): bağlam açıldıktan sonra çağrılır
 export function preloadFiles(list) { if (!filesOn() || !ac) return; for (const f of list) loadFile(f); }
 function killVoice(g, v, fade = 0.03) {
@@ -565,11 +584,13 @@ function endLoop(g, st, t, fade = 0.8) {
 // döngüler yerinde kalır, ses saati durduğu için kaldıkları yerden sürerler.
 function pump() {
   if (!ac) return;
-  const now = ac.currentTime, keep = S.on && !S.mute.amb, run = opened && !hiddenPage && ac.state === 'running';
-  for (const [name, st] of loops) if (!keep || !wanted.has(name)) { endLoop(G, st, now, st.P.url && keep ? 2.5 : 0.8); // dosya müziği yavaş söner (intro → ana ekran geçişi)
-    loops.delete(name); dead.add(st); }
+  const now = ac.currentTime, run = opened && !hiddenPage && ac.state === 'running';
+  // V51 (Fable/Neon): döngü kendi kanalının sessizliğine bakar. Önceki sürüm yalnız Ortam'a bakıyordu: Ortam kısılınca müzik de kesiliyor, Müzik kısılınca ezgi boşuna çalmayı sürdürüyordu.
+  const keepBus = b => S.on && !S.mute[b || 'amb'];
+  for (const [name, st] of loops) { const keep = keepBus(st.P?.b); if (!keep || !wanted.has(name)) { endLoop(G, st, now, st.P.url && keep ? 2.5 : 0.8); // dosya müziği yavaş söner (intro → ana ekran geçişi)
+    loops.delete(name); dead.add(st); } }
   for (const st of dead) if (st.dying <= now) { try { st.lg.disconnect(); st.wet.disconnect(); } catch { } mediaRelease(st.media); dead.delete(st); }
-  if (keep && run) for (const [name, o] of wanted) if (!loops.has(name)) { try { loops.set(name, startLoop(G, name, now + 0.02, o)); } catch { wanted.delete(name); } }
+  if (S.on && run) for (const [name, o] of wanted) if (!loops.has(name) && keepBus(REG.loops[name]?.b)) { try { loops.set(name, startLoop(G, name, now + 0.02, o)); } catch { wanted.delete(name); } }
   const need = run && (loops.size > 0 || dead.size > 0);
   if (need && !timer) { timer = setInterval(tick, 120); timer.unref?.(); }
   else if (!need && timer) { clearInterval(timer); timer = null; }
