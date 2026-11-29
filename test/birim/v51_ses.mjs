@@ -66,6 +66,8 @@ for (const id of Object.keys(H.MUZIK)) {
 }
 // Açılış müziği değişmedi (kullanıcı kararının dosyaları)
 const sha = f => createHash('sha256').update(readFileSync(`${K}/${f}`)).digest('hex');
-t(sha('audio/intro.mp3') === 'e4faf0703861fc3428ce82d62a425b45f0bc03efe86baba0aee2710156cb64ce' && sha('audio/intro.ogg') === 'de50b1ccb14b2957908bca365dff6dd1f70fe74cf3d5f25197404fdf83c4f604', 'audio/intro.* aynı');
+t(sha('audio/intro.mp3') === '8750d50eba50b5a0f83a2689635bb93351b3262852e4a1770f912e8b90d9816e' && sha('audio/intro.ogg') === 'cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9', 'açılış müziği: Fable V51 kodlaması (özgün kayıttan; beste/kayıt aynı)');
+// özgün master ayrıca korunur (oyun-son dışında): SHA-256 teslim envanterindeki FABLE_ORIJINAL_ACILIS.mp3 ile aynı olmalı
+{ const m = `${K}/../masters/audio/intro_ozgun_master_128k.mp3`; t(existsSync(m) && createHash('sha256').update(readFileSync(m)).digest('hex') === '9fabfbc0d7abb89784b7a3df1a0718b09742a9f261d2cf49fa35669181e63a5d', 'özgün açılış master kaydı korunuyor'); }
 console.log(`${ok} geçti, ${bad} kaldı`);
 process.exit(bad ? 1 : 0);

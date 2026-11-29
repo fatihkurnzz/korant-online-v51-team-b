@@ -363,7 +363,7 @@ export const LOOPS = {
   'mus.hub.ocak': { b: 'music', g: 1, rv: 0.3, fade: 2.5, seq: seq('mus.hub.ocak') },
   'mus.hub.sancak': { b: 'music', g: 0.9, rv: 0.3, fade: 2.5, seq: seq('mus.hub.sancak') },
   // 22 Kas: kullanıcının verdiği parça ("Under the Crimson Eye"): şehir/pazar ezgisi ve fragman müziği (dosyadan, döngüde)
-  'mus.intro': { b: 'music', g: 0.7, rv: 0, fade: 1, url: INTRO_URL }, // yükleme ekranı; ana ekrana geçince çapraz solar
+  'mus.intro': { b: 'music', g: 0.83, rv: 0, fade: 1, url: INTRO_URL }, // yükleme ekranı; ana ekrana geçince çapraz solar. V51 (Fable): aynı özgün kayıt master'dan yeniden kodlandı (Opus 56k / MP3 96k, −1,5 dB tepe payı); g 0,7→0,83 algılanan düzeyi korur
   'mus.tema': { b: 'music', g: 0.62, rv: 0, fade: 2.5, url: HUB_URL },
   'mus.fragman': { b: 'music', g: 0.8, rv: 0, fade: 0.4, url: MUSIC_URL },
   'mus.battle': { b: 'music', g: 1.15, rv: 0.2, fade: 0.8, seq: seq('mus.battle') },
