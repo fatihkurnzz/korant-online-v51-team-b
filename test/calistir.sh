@@ -23,7 +23,9 @@ for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST K
 done
 
 # 4) P35 görev/dönem kabulü: eski kök = A01 öncesi kaynak (git'ten)
-TABAN="${TABAN:-e5f6506~1}"; mkdir -p "$TMP/eski"; (cd "$KOK" && git archive "$TABAN" oyun-son | tar -x -C "$TMP/eski")
+# Yeni Git geçmişinde eski commit yok: eski kök, A01 yamasının ters uygulanmasıyla doğrulanmış iki dosyadan kurulur (A01_ONCESI/OKU.md)
+mkdir -p "$TMP/eski/oyun-son"; cp -r "$OYUN/shared" "$TMP/eski/oyun-son/shared"; mkdir -p "$TMP/eski/oyun-son/js"; cp "$OYUN"/js/i18n.js "$TMP/eski/oyun-son/js/"; cp -r "$OYUN"/js/i18n "$TMP/eski/oyun-son/js/" 2>/dev/null
+cp "$KOK/test/kabul/a01/A01_ONCESI/shared/anagorev.js" "$TMP/eski/oyun-son/shared/anagorev.js"; cp "$KOK/test/kabul/a01/A01_ONCESI/js/npc-soz.js" "$TMP/eski/oyun-son/js/npc-soz.js"
 timeout 170 $NODE "$KOK/test/kabul/a01/P35_TEST/test/kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/p35_kabul.log" 2>&1 && sonuc "P35 görev kabulü (274)" GECTI || sonuc "P35 görev kabulü" KALDI
 timeout 120 $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/r5_kabul.log" 2>&1 && sonuc "R5 dönem politikası (40)" GECTI || sonuc "R5 dönem politikası" KALDI
 

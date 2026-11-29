@@ -1,7 +1,9 @@
 // Sunucu ve PostgreSQL kabul testleri (node:test). Gerçek PostgreSQL ister:
 //   export DATABASE_URL=$(bash test/sunucu/pg-hazirla.sh) ; node --test test/sunucu/
 // DATABASE_URL yoksa PostgreSQL testleri ATLANIR (geçti sayılmaz; çıktıda 'skip' görünür).
-import test from 'node:test'; import assert from 'node:assert/strict'; import pg from 'pg';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module';
+// pg sunucu/ bağımlılığıdır; test/ altından çıplak 'pg' çözülemez (Fable: taşınabilir çözüm)
+const pg = createRequire(new URL('../../sunucu/package.json', import.meta.url))('pg');
 import { MemoryStore } from '../../oyun-son/shared/memstore.js';
 import { GameError } from '../../oyun-son/shared/util.js';
 import { createServer } from '../../sunucu/sunucu.mjs';

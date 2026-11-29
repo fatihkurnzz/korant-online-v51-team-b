@@ -6,12 +6,13 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const OYUN = process.argv[2] || 'oyun-son';
+const KOKY = (await import('node:path')).resolve(OYUN);
 let ok = 0, bad = 0; const t = (k, m) => { if (k) ok++; else { bad++; console.log('KALDI', m); } };
 const kur = (q, ls = {}) => { globalThis.location = { search: q }; globalThis.localStorage = { getItem: k => ls[k] ?? null };
   globalThis.document = { documentElement: { dataset: { faction: 'ocak' }, classList: { contains: () => false } }, querySelectorAll: () => [] }; };
 kur('');
-const Y = await import(`${process.cwd()}/${OYUN}/js/yaratik2d.js?a`);
-const pk = {}; const P = async a => (pk[a] ||= (await import(`${process.cwd()}/${OYUN}/js/b2d-${a}.js`)).B);
+const Y = await import(`${KOKY}/js/yaratik2d.js?a`);
+const pk = {}; const P = async a => (pk[a] ||= (await import(`${KOKY}/js/b2d-${a}.js`)).B);
 const V51 = `lycan loup_garou man_eating_tarantula machairodus troll_shaman troll_witch_doctor half_troll_warrior troll_captain half_troll_captain
  centaur_sniper twin_ape stegodon specter phantom shadow red_ghost wandering_spectre shadow_spectre mana_spectre mage_ghost wandering_knight_ghost
  dark_soldier black_guard doom_soldier shade_knight shadow_knight dread_knight doom_knight revenge_knight death_wizard screamer lamentation death_mare
@@ -39,7 +40,7 @@ for (const [a, an, kullanan] of [['y4', 'kul-muhafizi', '(yalnız ?v51y=0)'], ['
 // (4) düzeltmeler
 const R = JSON.parse(readFileSync(`${OYUN}/_tasarim/v51-teknik/b2d_gom_raporu.json`, 'utf8'));
 const sha = s => createHash('sha256').update(s).digest('hex');
-const p26 = (await import(`${process.cwd()}/${OYUN}/js/p26-savas-png.js`)).default;
+const p26 = (await import(`${KOKY}/js/p26-savas-png.js`)).default;
 for (const d of R.duzeltmeler) {
   let v; if (d.js.endsWith('p26-savas-png.js')) v = p26[d.alan]; else { const [an, p] = d.alan.split(/\.(?=[^.]+$)/); v = (await P(d.js.match(/b2d-(\w+)\.js/)[1]))[an]?.[p]; }
   t(v && sha(v) === d.yeni_sha256 && d.eski_sha256 !== d.yeni_sha256, `düzeltme ${d.js} ${d.alan}`);
@@ -50,10 +51,10 @@ await Y.p26Paket(); await Y.paket('p26'); const H = Y.HAZIR.p26;
 for (const k of ['kul-lordu', 'kadim']) for (const p of ['bekleme', 'saldiri', 'vurulma', 'bekleme2', 'saldiri2', 'vurulma2', 'portre']) t(webp(H?.[k]?.[p]), `p26 ${k}.${p}`);
 // (6) kapatma bayrağı
 kur('?v51y=0');
-const Y0 = await import(`${process.cwd()}/${OYUN}/js/yaratik2d.js?b`);
+const Y0 = await import(`${KOKY}/js/yaratik2d.js?b`);
 t(Y0.YARATIK.black_guard[0] === 'y4' && Y0.YARATIK.black_guard[1] === 'kul-muhafizi' && Y0.YARATIK.gold_dragon[1] === 'dragon_lightning', '?v51y=0 eski eşleme');
 // (7) bestiary kapsamı
-const BE = await import(`${process.cwd()}/${OYUN}/shared/bestiary.js`);
+const BE = await import(`${KOKY}/shared/bestiary.js`);
 const liste = [...BE.FAMILIES.flatMap(f => [...f.m.map(x => x[0]), ...(f.gate ? [f.gate[0]] : [])]), ...BE.WORLD_BOSSES.map(x => x[0]), ...BE.FOREST_MOBS];
 const eksik = liste.filter(id => !Y.YARATIK[id]);
 console.log('bestiary tür', liste.length, 'çizimsiz', eksik.length, eksik.join(' '));

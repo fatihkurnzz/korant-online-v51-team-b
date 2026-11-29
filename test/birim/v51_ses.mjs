@@ -5,7 +5,7 @@
 import { existsSync, statSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-const OYUN = process.argv[2] || 'oyun-son', K = `${process.cwd()}/${OYUN}`;
+const OYUN = process.argv[2] || 'oyun-son', K = (await import('node:path')).resolve(OYUN);
 let ok = 0, bad = 0; const t = (k, m) => { if (k) ok++; else { bad++; console.log('KALDI', m); } };
 const kur = (q, opus = true, aac = true) => {
   globalThis.location = { search: q }; globalThis.localStorage = { getItem: () => null, setItem() {} };
