@@ -11,7 +11,7 @@ export const int = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 export function addItem(p, b, g, extra) { const it = { id: p.nextItem++, b, p: 0, ...extra, g: gradeOf(b, g) }; it.p = Math.max(it.p || 0, minPlus(b)); p.items.push(it); recordCollection(p,it); return it; } // takı dışı eşya +1'den başlar
 export function removeItems(p, ids) { const s = new Set(ids); p.items = p.items.filter(it => !s.has(it.id)); }
 export function busy(p) { if (p.battle) fail('in-battle', 'Savaş sürerken bu işlem yapılamaz.'); }
-export function pay(p, cur, n, msg) { if (p[cur] < n) fail('no-' + cur, msg || 'Yeterli kaynak yok.'); p[cur] -= n; }
+export function pay(p, cur, n, msg) { if (!Number.isFinite(n) || n < 0) fail('bad-amount', 'Geçersiz tutar.'); if (!Number.isFinite(p[cur]) || p[cur] < n) fail('no-' + cur, msg || 'Yeterli kaynak yok.'); p[cur] -= n; }
 
 // Tek bir ganimeti oyuncuya işler ve loot listesine (aynı türleri birleştirerek) yazar.
 // drop: {t:'item',b,g} | {t:'stone',g,n} | {t:'dust'|'charm'|'ember'|'akce'|'yakut'|'san'|'ore'|'seal'|'energy'|'nisan'|'berat',n} | {t:'mark',boss,n} | {t:'shard',k,n}

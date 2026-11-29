@@ -12,10 +12,10 @@ const CODES = {
 export const PROMO_HANDLERS = {
   'promo.redeem'(p, { code }, env) {
     if (typeof code !== 'string' || code.length < 3 || code.length > 32) fail('bad-code', 'Kodu doğru yaz.');
-    const k = promoKey(code), C = CODES[k];
+    const k = promoKey(code), C = Object.hasOwn(CODES, k) ? CODES[k] : null;
     if (!C || (C.until && env.now > C.until)) fail('bad-code', 'Bu kod geçersiz ya da süresi dolmuş.');
     p.promo ||= {};
-    if (p.promo[k]) fail('used-code', 'Bu kodu zaten kullandın.');
+    if (Object.hasOwn(p.promo, k) && p.promo[k]) fail('used-code', 'Bu kodu zaten kullandın.');
     p.promo[k] = env.now;
     return { loot: grantAll(p, C.give, { nt: 1 }) };
   },

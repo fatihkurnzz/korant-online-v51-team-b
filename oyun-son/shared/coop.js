@@ -15,7 +15,7 @@ import { botParty } from './bots.js';
 import { CLASS_KEYS } from './content.js';
 import { heroUnit } from './hero.js';
 import { mainId } from './roster.js';
-import { NOBET, stateOf, partyOf, getNobet, credit, minuteOf } from './nobet.js';
+import { NOBET, stateOf, partyOf, getNobet, credit, minuteOf, nobetUnit } from './nobet.js';
 
 export const COOP = { lobbyMs: 8000, turnMs: 25000, turnCap: 420, waves: 3 };
 const deadline = room => room.start + NOBET.runMin * 60000;
@@ -23,12 +23,12 @@ const scaleHp = (u, k) => ({ ...u, maxHp: Math.round(u.maxHp * k), atk: Math.rou
 const buff = (u, n) => (n > 0 ? { ...u, atk: Math.round(u.atk * (1 + NOBET.buff * n)), mag: Math.round((u.mag || 0) * (1 + NOBET.buff * n)), def: Math.round(u.def * (1 + NOBET.buff * n)) } : u);
 
 // Parti birimleri: odadaki gerçek oyuncular kendi birimini oynar; öbür üyeler (yokken) yapay zekâyla
-function partyUnits(room, g, docReg, buffs) {
+function partyUnits(room, g, docReg, buffs, phase = 'wave') {
   return g.members.slice(0, NOBET.partyMax).map(x => {
     const H = room.humans[x.id];
-    if (H) return buff({ ...H.u, name: H.nm, ctl: x.id }, buffs);
+    if (H) return buff(nobetUnit({ ...H.u, name: H.nm, ctl: x.id }, H.path ?? docReg[x.id]?.path ?? null, true, phase), buffs);
     const R = docReg[x.id];
-    if (R?.u) return buff({ ...R.u, name: R.nm, ai: true }, buffs);
+    if (R?.u) return buff(nobetUnit({ ...R.u, name: R.nm, ai: true }, R.path ?? null, true, phase), buffs);
     const ci = Math.max(0, CLASS_KEYS.indexOf(x.cls)), seed = (parseInt(String(x.id).split(':')[1], 10) || 7) * 4 + ci; // yapay katılımcı: sınıfına uygun tohum
     const u = botParty(seed >>> 0, x.lvl || 50, 0.8, x.f || g.f).units[0];
     return buff({ ...u, name: x.nm, ai: true }, buffs);
@@ -67,7 +67,8 @@ export function coopWorld({ put }) {
     if (!g || S.over || g.failed) { room.status = 'over'; room.over = { winner: 'B', reason: 'event-ended', sum: null }; return true; }
     const humans = g.members.filter(x => !x.bot).map(x => x.id), all = humans.every(id => room.humans[id]);
     if (ctx.now < room.startAt && !all) return false;
-    const party = partyUnits(room, g, N.doc.reg, S.buffs), lvl = Math.round(party.reduce((a, u) => a + (u.lvl || 50), 0) / party.length);
+    const phase = S.bossReady ? 'boss' : NOBET.buffAt.some((at, j) => S.m >= at && S.buffs <= j) ? 'guard' : 'wave';
+    const party = partyUnits(room, g, N.doc.reg, S.buffs, phase), lvl = Math.round(party.reduce((a, u) => a + (u.lvl || 50), 0) / party.length);
     const W = wavesFor(room, party.length, S, lvl);
     room.setup = { party, waves: W.waves, seed: (Math.floor(ctx.rand() * 4294967296) >>> 0), enrageTurn: 0, turnCap: COOP.turnCap, restoreOnWave: false, lead: true, v: ENGINE_V };
     room.flags = { boss: W.boss, guard: W.guard };
@@ -239,7 +240,7 @@ export function coopWorld({ put }) {
         R = { doc: { id, key: p.nobet.key, br: p.nobet.br, start: p.nobet.start, party: g.id, seq: (I?.doc.seq || 0) + 1, status: 'lobby', created: ctx.now, startAt: ctx.now + COOP.lobbyMs, humans: {}, setup: null, acts: [], turnAt: 0, over: null, done: {} }, ver: null };
         put(ctx, 'coopidx', ik, { room: id, seq: R.doc.seq }, I?.ver ?? null);
       }
-      R.doc.humans[k] = { nm: p.name, u: heroUnit(p, mainId(p)), seen: ctx.now };
+      R.doc.humans[k] = { nm: p.name, path: p.heroes?.[mainId(p)]?.path ?? null, u: heroUnit(p, mainId(p)), seen: ctx.now };
       await maybeStart(ctx, R);
       saveRoom(ctx, R);
       return viewOf(R.doc, k);
@@ -287,7 +288,7 @@ export function coopWorld({ put }) {
       if (won) { p.stats.wins++; }
       if (p.nobet?.key === room.key) { p.nobet.buffs = S.buffs; p.nobet.over = S.over || g?.failed ? 1 : 0; p.nobet.boss = S.bossReady ? 1 : 0; }
       return { mode: 'nobet', coop: 1, win: won, akce, xp: 0, stars: 0, loot: [], title: `${NOBET.name} · parti savaşı`, players: humans.length,
-        nobet: { ...res, total: S.waves, buffs: S.buffs, won: S.won, lost: S.lost, party: g ? { name: g.name, pct: g.pct, failed: g.failed, lost: g.lost, quota: Math.round(g.quota * 10) / 10, done: Math.round(g.done * 10) / 10 } : null } };
+        nobet: { ...res, battleLost: res.lost === 1, total: S.waves, buffs: S.buffs, won: S.won, lost: S.lost, party: g ? { name: g.name, pct: g.pct, failed: g.failed, lost: g.lost, quota: Math.round(g.quota * 10) / 10, done: Math.round(g.done * 10) / 10 } : null } };
     },
     async 'coop.leave'(ctx, p, { id } = {}) { const R = await load(ctx, id), room = R.doc, k = String(ctx.pid); if (!room.humans[k]) fail('not-member', 'Bu savaşta değildin.'); if (room.status === 'lobby' && ctx.now < deadline(room)) { delete room.humans[k]; saveRoom(ctx, R); } return { ok: 1 }; },
   };

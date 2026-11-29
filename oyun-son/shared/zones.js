@@ -190,7 +190,7 @@ export function mobStages(mob) {
 // Deneyim ve akçe (yaratık başına)
 const RANK_REWARD = { n: 1, e: 3, c: 8, b: 30 };
 export const mobXp = (lvl, rank) => Math.round((6 + 3 * lvl) * RANK_REWARD[rank]);
-export const mobAkce = (lvl, rank) => Math.round((4 + 2 * lvl) * RANK_REWARD[rank]);
+export const mobAkce = (lvl, rank) => Math.round((4 + (lvl <= 25 ? 2 * lvl : 50 + 1.45 * (lvl - 25))) * RANK_REWARD[rank]);
 
 // Seviyeye uygun bölgenin sıradan yaratıkları ve boss'ları (zindan ve etkinlik dalgaları bunlardan kurulur)
 export const zoneForLevel = lvl => ZONES.findLast(z => lvl >= z.lv[0]) || ZONES[0];

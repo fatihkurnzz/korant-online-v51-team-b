@@ -193,7 +193,7 @@ export const ARENA = { tickets: 10, refreshMs: 15 * 60 * 1000, refreshCost: 100,
 export const LEAGUES = [{ name: 'Bronz', min: 0 }, { name: 'Gümüş', min: 1050 }, { name: 'Altın', min: 1150 }, { name: 'Şampiyon', min: 1300 }];
 export const leagueOf = r => LEAGUES.findLast(l => r >= l.min);
 export const HALL = { max: 10, cost: lvl => 100 * (lvl + 1), pct: 0.02, stats: { hp: 'Can', atk: 'Saldırı ve büyü', def: 'Savunma' } };
-export const MINE = { max: 10, perHour: lvl => 30 * lvl, capHours: 8, upCost: lvl => 500 * lvl * lvl, trade: { akce: { ore: 1, give: { t: 'akce', n: 4 } }, stone0: { ore: 60, give: { t: 'stone', g: 0, n: 1 } }, stone1: { ore: 200, give: { t: 'stone', g: 1, n: 1 } } } };
+export const MINE = { max: 10, perHour: lvl => 30 * lvl, capHours: 8, upCost: lvl => 650 * lvl * lvl, trade: { akce: { ore: 1, give: { t: 'akce', n: 3 } }, stone0: { ore: 60, give: { t: 'stone', g: 0, n: 1 } }, stone1: { ore: 200, give: { t: 'stone', g: 1, n: 1 } } } };
 export const IDLE = { tickMs: 10 * 60 * 1000, capHours: 8, share: 0.3 };
 export const MARKET = { slots: 8, hours: 48, listFee: 0.01, tax: 0.05, dailyTx: 20, minAgeDays: 3 };
 export const SHARDS = { kor: 'Kor Parçası', ayaz: 'Ayaz Parçası', simsek: 'Şimşek Parçası' };

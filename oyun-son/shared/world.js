@@ -566,6 +566,9 @@ export async function dispatch(store, pid, action, env, first) {
     const rec = (i === 0 && first) || await store.byId(pid);
     if (!rec) fail('auth', 'Oturum bulunamadı.');
     const p = rec.state, ops = [];
+    // coop.join remains read-only for normal player hooks, but reserves the player
+    // version atomically with room writes to serialize with solo nobet battle.start.
+    const coopJoinSnapshot = action?.type === 'coop.join' ? structuredClone(p) : null;
     let result;
     try {
       clientGate(p, env); // eski sürüm sekmesi ya da başka cihazda açılmış oturum: yazmadan ve puansız reddedilir (guard.js)
@@ -575,7 +578,7 @@ export async function dispatch(store, pid, action, env, first) {
       else {
         await realmBefore({ ...env, store, pid, ops }, p, action); // giriş ve savaş başı: hafta dönümü (Başbuğ, bölge hâkimiyeti) oyuncu kaydına alınır
         // Doğrudan tekli nöbet başlangıcı da ortak belgedeki güncel boss/dalga durumunu kullanır.
-        if (action.type === 'battle.start' && action.mode === 'nobet') await NOBET_W.HANDLERS['nobet.sync']({ ...env, store, pid, ops }, p);
+        if (action.type === 'battle.start' && action.mode === 'nobet') await NOBET_W.HANDLERS['nobet.sync']({ ...env, store, pid, ops }, p, { forStart: true });
         result = apply(p, action, env); await CLAN_RULES.after({ ...env, store, pid, ops }, p, action, result); // giriş: klan eşitlemesi · savaş sonu: av hasarı klana yazılır
         await realmAfter({ ...env, store, pid, ops }, p, action, result); // savaş sonu: bölge puanı ırkın haftalık belgesine yazılır
         await hisarAfter({ ...env, store, pid, ops }, p, action); // savaş sonu: Büyük Sefer katılımcı listesi (hisarops.js)
@@ -597,7 +600,7 @@ export async function dispatch(store, pid, action, env, first) {
     if (env.guard && action.type === 'ping') { const b = banOf(p, env.now); if (b) result = { ...result, ban: { ...b, message: banText(b) }, block: banView(p, env.now, pid) }; } // istemci yasağı girişte öğrenir (block: yasak ekranının içeriği)
     if (!READ_ONLY.has(action.type) && !env.internalCoopClaim) touchSeen(p, pid, env.now, ops, { ...faceOf(p, env.now), il: itemLevel(p), cb: p.clan && p.clanTag ? p.clanTag.b : null }); // arkadaş listesindeki "son görülme" ve görünüm (en çok 5 dakikada bir yazılır)
     // Salt-okur işlemler (sohbet, tablolar) oyuncu kaydını yazmaz; yalnızca varsa paylaşılan belgeleri yazar
-    const writes = READ_ONLY.has(action.type) ? ops : [{ t: 'player', id: pid, state: p, ver: rec.ver }, ...ops];
+    const writes = READ_ONLY.has(action.type) ? (coopJoinSnapshot && ops.length ? [{ t: 'player', id: pid, state: coopJoinSnapshot, ver: rec.ver }, ...ops] : ops) : [{ t: 'player', id: pid, state: p, ver: rec.ver }, ...ops];
     if (!writes.length || await store.commit(writes)) return { result, state: p };
   }
   fail('conflict', 'Eşzamanlı işlem. Tekrar dene.');

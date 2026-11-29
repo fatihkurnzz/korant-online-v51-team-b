@@ -12,7 +12,7 @@ async function race(F,type,args={},expected=1,count=3,at){const rr=await Promise
 eq(PREMIUM.map(x=>x.akce),[0,.1,.2,.3]);eq(PREMIUM.map(x=>x.mine),[1,1.05,1.1,1.15]);eq(PREMIUM.map(x=>x.xp),[0,.1,.27,.47]);
 for(const f of ['sancak','ocak'])for(const t of [0,1,2,3])for(const exp of [false,true])for(const l of [1,5,10]){
  const F=await fixture(f,t,exp,p=>{p.mine={lvl:l,at:now-12*H};p.ore=0});let a=await F.get(),stock=mineStock(a,now);ok(stock>0);let r=await race(F,'mine.collect');eq(r.yes[0].ore,stock);eq(r.no.sort(),['empty','empty']);let b=await F.get();eq(b.ore,stock);eq(b.mine.at,now);eq(b.daily.q.collect,1);eq(b.weekly.q.collect,1);eq(b.monthly.q.collect,1);eq(b.akce,a.akce);
- a=b;r=await race(F,'mine.trade',{k:'akce',n:stock});eq(r.no.sort(),['no-ore','no-ore']);b=await F.get();eq(b.ore,0);eq(b.akce-a.akce,stock*4);eq(b.stones,a.stones);rows.push({kind:'mine_collect_trade_race',f,t,exp,l,stock,akce:stock*4});
+ a=b;r=await race(F,'mine.trade',{k:'akce',n:stock});eq(r.no.sort(),['no-ore','no-ore']);b=await F.get();eq(b.ore,0);eq(b.akce-a.akce,stock*3);eq(b.stones,a.stones);rows.push({kind:'mine_collect_trade_race',f,t,exp,l,stock,akce:stock*3});
 }
 for(const f of ['sancak','ocak'])for(const l of [1,5,9,10])for(const balance of ['exact','short']){
  const F=await fixture(f,0,false,p=>{p.mine.lvl=l;p.akce=MINE.upCost(l)-(balance==='short'?1:0)});const a=await F.get();let r=await race(F,'mine.upgrade',{},l<10&&balance==='exact'?1:0);const b=await F.get();eq(b.mine.lvl,l+(r.yes.length?1:0));eq(b.akce,a.akce-(r.yes.length?MINE.upCost(l):0));rows.push({kind:'mine_upgrade_race',f,l,balance,success:r.yes.length});

@@ -9,7 +9,9 @@ export const ANIT = {
   name: 'Anıt Savaşı', mon: 'Sınır Anıtı',
   minLevel: 20,                                          // seviye kuşakları (eşleşme seviyesi oyuncunun seviyesi)
   // kullanıcı 19 Kas: beş kuşak; k = kuşağın anıt canı çarpanı (benzetimde anıt savaşların yaklaşık yarısında kesilsin)
-  brackets: [{ min: 20, max: 29, k: 0.55 }, { min: 30, max: 39, k: 0.8 }, { min: 40, max: 49, k: 1 }, { min: 50, max: 59, k: 1 }, { min: 60, max: 65, k: 0.88 }],
+  // A32 adayı: kuşak başına iki politikanın (eşit YZ / gerçek oto) ortalama yıkılması ≈ %50 (a32/kfit.py; V19 + grup payı ile).
+  // Önceki: 0.55 / 0.8 / 1 / 1 / 0.88. Politikalar ayrı raporlanır; tek k ikisini birden %50'ye getiremez.
+  brackets: [{ min: 20, max: 29, k: 0.555 }, { min: 30, max: 39, k: 0.69 }, { min: 40, max: 49, k: 0.842 }, { min: 50, max: 59, k: 0.783 }, { min: 60, max: 65, k: 0.812 }],
   side: 4,                                               // parti büyüklüğü (oyuncu + 3 yoldaş, karşıda 4)
   rounds: 20, respawn: 5, regenEvery: 5, regenPct: 0.01, monPick: 0.3,
   monHp: 8,                                              // 21 Kas (kullanıcı): 30 → 20 raunt, can 12 → 8 (kesilme oranı aynı kalsın). Anıtın canı: sahadaki kahramanların ortalama vuruş gücü × kahraman sayısı × monHp

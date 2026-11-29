@@ -13,7 +13,7 @@ export const KULE = {
   hp0: 0.6, atk0: 0.7, // 1. katın çarpanı (Sisli Çukur'un son aşamalarından biraz hafif; Sv.65 test botlarıyla ayarlandı)
   hpStep: 0.04,        // kat başına yaratık canı artışı
   atkStep: 0.025,      // kat başına yaratık saldırısı artışı
-  bossHp: 0.85, bossAtk: 0.9, // adsızın aile bossu (Adsız, Tarikat Lideri) üstündeki payı; kat çarpanı ayrıca uygulanır
+  bossHp: 0.81, bossAtk: 0.76, // adsızın aile bossu (Adsız, Tarikat Lideri) üstündeki payı; kat çarpanı ayrıca uygulanır
   akce: [2400, 180],   // kat ödülü: taban + kat × artış
   stone: [2, 10],      // her kat taban taş, +1 her bu kadar katta
   bossYakut: 15,       // adsız katı ilk geçiş yakutu
@@ -34,5 +34,5 @@ export function kuleWaves(rand, f) {
   const mob = (rank = 'n') => sc(mobUnit(pickFrom(rand, pool), lvl, rank), S.hp, S.atk);
   if (!isBossFloor(f)) return [[mob('e'), mob(), mob(), mob()], [mob('e'), mob('e'), mob(), mob()]];
   const boss = { ...sc(mobUnit('bozdag', lvl), KULE.bossHp * S.hp, KULE.bossAtk * S.atk), name: adsizName(f), cult: true };
-  return [[mob('e'), mob(), mob()], [mob('e'), boss, mob('e')]];
+  return [[sc(mob('e'), 0.92, 0.88), sc(mob(), 0.92, 0.88), sc(mob(), 0.92, 0.88)], [sc(mob(), 0.92, 0.88), boss, sc(mob(), 0.92, 0.88)]];
 }

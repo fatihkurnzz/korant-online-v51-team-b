@@ -26,7 +26,10 @@ const TM_FULL = 1000;     // sıra çubuğu dolunca birim oynar
 // Büyücü büyü vuruşunda yok sayılan savunma payı (1 = tamamı; testle ayarlanır)
 export let MAGE_AC_IGNORE = 0.8; // 19 Kas testi: 1 → Büyücü %64–96 (fazla), 0,8 → oyun sonu %50–64
 export const setMageAcIgnore = v => { MAGE_AC_IGNORE = v; };
-export const ENGINE_V = 11; // 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
+export const ENGINE_V = 19; // 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
+// 13: // 13: düşük can değerlendirmesinde kesintisiz eşik.
+// 12: saf arındırma hedefi.
+// 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
 // v8 (kullanıcı 20 Kas): element zayıflığı yalnız PvE — yaratığa vuran kahraman vuruşunun elementi, yetenekte `el` yoksa yeteneğin
 // ağacından (Ateş/Alaz → ateş, Yıldırım/Boran → yıldırım, Buz → buz) ya da fiziksel vuruşta silah efektinden (alev/buz/yıldırım) gelir.
 // Hedefin zayıflığına denk gelirse ×WEAK_MULT. Kahramanların zayıflığı yok (weak: null): PvP'de hiç işlemez.
@@ -87,6 +90,7 @@ export class Battle {
       this.bannerStart = 0;
     }
     this.over = null;      // 'A' | 'B'
+    if (v >= 19 && (bdw || this.bannerResults)) this.lastSide = (seed & 1) ? 'A' : 'B'; // v19: ilk eşitlikte öncelik tohumdan (zar tüketmez)
     this.pending = null;   // hamlesi beklenen oyuncu birimi
     this.kills = [];
     this.events = [];
@@ -97,24 +101,34 @@ export class Battle {
       const m = this.addUnit({ ...bdw.mon, skills: [] }, 'N', 0); m.mon = true; m.tm = 0;
       this.bdw = { respawn: bdw.respawn ?? 5, regenEvery: bdw.regenEvery ?? 5, regenPct: bdw.regenPct ?? 0.01, rounds: bdw.rounds ?? 30, monPick: bdw.monPick ?? 0.3,
         mon: m.id, round: 0, left: this.units.filter(x => x.alive && !x.mon).length, pts: { A: 0, B: 0 }, dmg: { A: 0, B: 0 }, monDown: false };
+      if (this.v >= 16) this.bdw.remaining = this.units.filter(x => x.alive && !x.mon).map(x => x.id);
     }
   }
   // ---- Sınır Anıtı savaşı ----
-  // Raunt sayacı: her hamle başında bir düşer; sıfırlanınca yeni raunt (dirilmeler, anıt yenilenmesi, raunt sınırı)
-  bdwTurn() {
+  // v16: Bir rauntta her uygun canlı kahraman en fazla bir hamle alır.
+  // Raunt başında canlı olanlar sıraya dahil edilir; düşenler çıkar, dirilenler sonraki rauntta katılır.
+  bdwTurn(actor) {
     const B = this.bdw;
-    if (--B.left > 0) return;
+    if (this.v >= 16) {
+      B.remaining = B.remaining.filter(id => id !== actor?.id && this.get(id)?.alive);
+      B.left = B.remaining.length;
+      if (B.left > 0) return;
+    } else if (--B.left > 0) return;
     B.round++;
     for (const x of this.units) if (!x.alive && !x.mon && x.rise && x.rise <= B.round) {
       x.alive = true; x.hp = x.maxHp; x.st = []; x.tm = 0; x.rise = 0; x.hpb = 0; x.hpd = 0; for (const k of x.skills) k.cd = 0; if (x.maxMp > 0) x.mp = x.maxMp;
       this.events.push({ t: 'bdw', k: 'rise', u: x.id, hp: x.hp });
     }
     const m = this.get(B.mon);
+    // v18: Anıt sıra almaz; geçici etkiler her tamamlanan rauntta yaşlanır.
+    // DOT hasarı için yeni bir kural getirmez; yalnız kalıcılaşan durumları önler.
+    if (this.v >= 18 && m.alive) this.endTurn(m);
     if (m.alive && B.round % B.regenEvery === 0 && m.hp < m.maxHp) {
       const amt = Math.min(m.maxHp - m.hp, Math.max(1, Math.round(m.maxHp * B.regenPct))); m.hp += amt;
       this.events.push({ t: 'bdw', k: 'mend', u: m.id, amt, hp: m.hp });
     }
     B.left = this.units.filter(x => x.alive && !x.mon).length || 1;
+    if (this.v >= 16) B.remaining = this.units.filter(x => x.alive && !x.mon).map(x => x.id);
     this.events.push({ t: 'bdw', k: 'round', n: B.round, of: B.rounds });
     if (B.round >= B.rounds) this.finish(this.bdwWinner(false));
   }
@@ -166,11 +180,17 @@ export class Battle {
   // ---- Sıra ----
   nextActor() {
     for (;;) {
-      if (this.bdw && !this.units.some(x => x.alive && !x.mon)) { this.bdw.left = 1; this.bdwTurn(); if (this.over) return null; continue; } // herkes düştü: raunt ilerler, dirilenler gelir
+      if (this.bdw && !this.units.some(x => x.alive && !x.mon && (this.v < 16 || this.bdw.remaining.includes(x.id)))) { this.bdw.left = 1; this.bdwTurn(); if (this.over) return null; continue; } // herkes düştü: raunt ilerler, dirilenler gelir
       let best = null;
-      for (const u of this.units) if (u.alive && !u.mon && u.tm >= TM_FULL && (!best || u.tm > best.tm)) best = u; // anıt sıra almaz
-      if (best) { best.tm -= TM_FULL; return best; }
-      for (const u of this.units) if (u.alive) u.tm += SPEED_OFF && this.v >= 7 ? SPD_FLAT : Math.round(u.spd * spdMod(u));
+      // v19 (A32): Anıt ve Sancak'ta iki taraftan birimler aynı çubuk değerinde beklerken eşitlik dizilişe (hep A) değil,
+      // son oynayanın karşı tarafına verilir. Zar akışı değişmez; aynı taraf içindeki sıra dizilişle kalır.
+      const fair = this.v >= 19 && (this.bdw || this.bannerResults), last = this.lastSide;
+      for (const u of this.units) if (u.alive && !u.mon && (!this.bdw || this.v < 16 || this.bdw.remaining.includes(u.id)) && u.tm >= TM_FULL && (!best || u.tm > best.tm || (fair && u.tm === best.tm && best.side === last && u.side !== last))) best = u; // anıt sıra almaz
+      if (best) { best.tm -= TM_FULL; if (fair) this.lastSide = best.side; return best; }
+      for (const u of this.units) if (u.alive) {
+        const gain = SPEED_OFF && this.v >= 7 ? SPD_FLAT : Math.round(u.spd * spdMod(u));
+        u.tm = this.bdw && this.v >= 16 && !this.bdw.remaining.includes(u.id) ? Math.min(2 * TM_FULL - 1, u.tm + gain) : u.tm + gain;
+      }
     }
   }
 
@@ -190,6 +210,7 @@ export class Battle {
       this.pending = null;
       this.perform(u, skillId, targetId);
       this.endTurn(u);
+      if (this.v >= 15 && this.bdw && !this.over) this.bdwTurn(u);
     }
     while (!this.over && !this.pending) {
       // Tamamlanan son hamle (DOT/CC dahil) önce sonuçlanır. Eski kayıtların motor davranışı değişmez.
@@ -201,11 +222,12 @@ export class Battle {
       }
       const u = this.nextActor();
       if (!u) break;
-      if (!this.startTurn(u)) { if (u.alive) this.endTurn(u); continue; }
+      if (!this.startTurn(u)) { if (u.alive) this.endTurn(u); if (this.v >= 15 && this.bdw && !this.over) this.bdwTurn(u); continue; }
       if (u.side === 'A' && !u.ai) { this.pending = u; break; } // ai: yapay zekânın oynadığı müttefik
       const c = this.ai(u, this.rand);
       this.perform(u, c[0], c[1]);
       this.endTurn(u);
+      if (this.v >= 15 && this.bdw && !this.over) this.bdwTurn(u);
     }
     return this.out();
   }
@@ -250,7 +272,7 @@ export class Battle {
   }
 
   startTurn(u) {
-    if (this.bdw) { this.bdwTurn(); if (this.over) return false; }
+    if (this.bdw && this.v < 15) { this.bdwTurn(); if (this.over) return false; }
     this.turns++;
     for (const s of u.skills) if (s.cd > 0) s.cd--;
     const ev = { t: 'turn', u: u.id, ticks: [] };
@@ -272,7 +294,7 @@ export class Battle {
       }
     }
     if (!u.alive) { this.settle(); return false; }
-    if (!this.bannerResults && !this.drawOnCap && this.turns >= this.turnCap) { this.finish('B'); return false; }
+    if (this.v < 17 && !this.bannerResults && !this.drawOnCap && this.turns >= this.turnCap) { this.finish('B'); return false; }
     // v10 Ahır yoldaşı: sahibinin her `every`. turunda (kendi tur sayısı) destek hamlesi; sersemlemiş olsa da işler
     if (u.pet && this.v >= 10) { u.pt = (u.pt || 0) + 1; if (u.pt % u.pet.every === 0) { this.petMove(u); if (this.over || !u.alive) return false; } }
     if (u.boss && this.enrageTurn && this.turns > this.enrageTurn) { u.enrage++; ev.enrage = u.enrage; }
@@ -354,6 +376,11 @@ export class Battle {
       if (ratio(low) < 0.45 || allies.filter(a => ratio(a) < 0.75).length >= 2) return [id, 0];
     }
     for (const id of of('buff')) {
+      if (this.v >= 12 && SKILLS[id].target === 'ally' && SKILLS[id].fx.every(f => f.k === 'cleanse')) {
+        const sick = allies.filter(hurt).sort((a, b) => ratio(a) - ratio(b));
+        if (sick.length) return [id, (sick.find(a => a.st.some(x => STATUS[x.s].cc)) || sick[0]).id];
+        continue;
+      }
       if (v2 && SKILLS[id].target === 'ally' && SKILLS[id].fx.some(x => x.k === 'guard')) { // himaye: kendisi dışındaki en yaralı, himayesiz yoldaşa
         return [id, allies.filter(a => a !== u && !has(a, 'guard')).sort((a, b) => ratio(a) - ratio(b))[0].id];
       }
@@ -414,7 +441,7 @@ export class Battle {
     b.units = this.units.map(x => ({ ...x, st: x.st.map(y => ({ ...y })), skills: x.skills.map(k => ({ ...k })) }));
     b.events = []; b.kills = [...this.kills]; b.rand = () => 0.5; b.pending = null;
     if (this.bannerResults) b.bannerResults = [...this.bannerResults];
-    if (this.bdw) b.bdw = { ...this.bdw, pts: { ...this.bdw.pts }, dmg: { ...this.bdw.dmg } };
+    if (this.bdw) b.bdw = { ...this.bdw, pts: { ...this.bdw.pts }, dmg: { ...this.bdw.dmg }, ...(this.v >= 16 ? { remaining: [...this.bdw.remaining] } : {}) };
     return b;
   }
   worth(b, me) {
@@ -433,7 +460,8 @@ export class Battle {
     for (const a of mine) {
       if (!a.alive) { v -= 2.6; continue; }
       const r = a.hp / a.maxHp;
-      v += r * 1.4 + (r < 0.35 ? r * 1.2 : 0);
+      const lowHealth = this.v >= 13 ? Math.min(0, r - 0.35) : (r < 0.35 ? r : 0);
+      v += r * 1.4 + lowHealth * 1.2;
       for (const x of a.st) { const I = STATUS[x.s]; if (!I) continue; if (I.good) v += (x.s === 'shield' ? Math.min(0.6, x.v / a.maxHp) : 0.1) * Math.min(3, x.t); else v -= (I.cc ? 0.4 : 0.12) * Math.min(3, x.t); }
       v += (a.tm / TM_FULL) * 0.2;
     }
@@ -606,6 +634,8 @@ export class Battle {
         const amt = Math.min(t.hp, Math.max(1, Math.round(dots.reduce((a, x) => a + x.v * x.t, 0) * f.m)));
         t.st = t.st.filter(x => !dots.includes(x));
         t.hp -= amt;
+        // v18: Patlatma da anıta verilen gerçek hasardır; öldürme kararı öncesi kredilendir.
+        if (this.v >= 18 && this.bdw && t.mon) this.bdw.dmg[u.side] += amt;
         const killed = t.hp <= 0;
         ev.fx.push({ k: 'det', u: t.id, s: dots.map(x => x.s), amt, killed, hp: t.hp });
         if (killed) { this.kill(t); this.onKill(u, ev); }

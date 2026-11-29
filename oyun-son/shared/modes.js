@@ -17,7 +17,7 @@ import { p28Bonus, p28AfterBattle, tavernUnits } from './han.js';
 // P28: PvE savaş sonucu işlenirken etkin Han/Zafer kazanç çarpanı (yalnız settle sırasında dolu; aşağıdaki sarmalayıcı kurar)
 let P28 = null;
 import { pickFrom, weighted } from './rng.js';
-import { botParty, isBot } from './bots.js';
+import { botParty, botPlayer, isBot } from './bots.js';
 import { SEASON, ARENA_PTS, sameRace, raceMark, STAGE_TIERS, validTier, starsOf, tierKey, CLIMB, climbLevel, climbScale, climbRewards, modNow, modById, modUnit } from './pvp.js';
 import { BAG_LIMIT } from './content.js';
 import { perks } from './state.js';
@@ -32,8 +32,9 @@ import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
 import { hisarOpen, hisarWin } from './hisar.js';
 import { HISAR } from './content.js';
 import { BASKIN, raidOpen } from './baskin.js';
-import { NOBET, nobetLocked, minuteOf } from './nobet.js';
+import { NOBET, nobetLocked, minuteOf, nobetUnit } from './nobet.js';
 import { ANIT, bracketOf, monUnit } from './anit.js';
+import { grupUnit } from './grup.js'; // A32: uzmanlık payı (yalnız Sancak, Anıt ve Hisar kurulumu)
 import { weekKey } from './content.js';
 import { KULE, kuleWaves, kuleRewards, isBossFloor } from './kule.js';
 import { YEMIN, yeminWaves, yeminDone, yeminRewards, yeminLevel } from './yemin.js';
@@ -115,9 +116,16 @@ function killRewards(p, kills, env, out, { xp = true, drops = true, drop = {} } 
   return Math.round(gain * (1 + P.xp));
 }
 // Kristal Muhafızı güçlendirmesi: saldırı ve savunma +NOBET.buff × kesilen muhafız
-const buffed = (p, n) => (n > 0 ? partyUnits(p).map(u => ({ ...u, atk: Math.round(u.atk * (1 + NOBET.buff * n)), mag: Math.round((u.mag || 0) * (1 + NOBET.buff * n)), def: Math.round(u.def * (1 + NOBET.buff * n)) })) : undefined);
+const buffed = (p, n, phase = 'wave') => partyUnits(p).map(u => { const b = n > 0 ? { ...u, atk: Math.round(u.atk * (1 + NOBET.buff * n)), mag: Math.round((u.mag || 0) * (1 + NOBET.buff * n)), def: Math.round(u.def * (1 + NOBET.buff * n)) } : u; return nobetUnit(b, p.heroes?.[u.key]?.path, false, phase); });
 const base = (sum, extra) => ({ win: sum.winner === 'A', turns: sum.turns, deaths: sum.deaths, stars: 0, xp: 0, akce: 0, loot: [], levels: 0, ...extra });
 // Taraf bonusu: savaştan kazanılan akçe (her modun toplam akçesine, oyuncuya yazılmadan hemen önce uygulanır)
+// A32 etkinlik kişisel akçe adaleti (A08 smoothstep istismar koruması): referansın <=%10'unda ek bonus yok, monoton artan.
+export const eventPersonalCredit = (damage, reference) => {
+  if (!(reference > 0) || damage <= 0) return Math.max(0, Math.round(damage));
+  const x = Math.max(0, Math.min(1, (damage / reference - 0.10) / 0.50));
+  const weight = x * x * (3 - 2 * x);
+  return Math.round(damage + 0.5 * (reference - damage) * weight);
+};
 const battleAkce = (p, n) => Math.round(withPct(n, factionBonus(p.faction).battleAkce + blessAkcePct(p))); // + nüfus Bereketi (nufus.js; ırk bonusuyla toplanır)
 const finish = (p, out) => { out.akce = battleAkce(p, out.akce); if (P28?.akcePct) out.akce = Math.round(out.akce * (100 + P28.akcePct) / 100); p.akce += out.akce; if (out.win) { p.stats.wins++; bump(p, 'win'); } return out; };
 
@@ -129,6 +137,9 @@ function wave(rand, lvl, n, elite = 1) {
 const scaled = (u, hp, atk) => ({ ...u, maxHp: Math.round(u.maxHp * hp), atk: Math.round(u.atk * atk), mag: Math.round(u.mag * atk) });
 // Sancak Savaşı: verilen sınıflardan birer yapay kahraman (her yapay oyuncu tek karakterdir; tohumlar ardışık değil, zardan)
 const botTeam = (env, lvl, q, faction, classes) => classes.map(c => { let s = seedOf(env); s = s - (s % 4) + CLASS_KEYS.indexOf(c); return botParty(s >>> 0, lvl, q, faction).units[0]; });
+// Grup katsayısı aktif beceri yuvasından değil, sunucuda kayıtlı uzmanlıktan gelir.
+const groupBot = (seed, lvl, q, faction, mode) => { const p = botPlayer(seed, lvl, q, faction), id = mainId(p); return grupUnit(heroUnit(p, id), mode, p.heroes[id].path ?? null); };
+const groupTeam = (env, lvl, q, faction, classes, mode) => classes.map(c => { let s = seedOf(env); s = s - (s % 4) + CLASS_KEYS.indexOf(c); return groupBot(s >>> 0, lvl, q, faction, mode); });
 const bossFor = (rand, lvl) => { const ok = allBosses().filter(b => ZONES[MOBS[b].zone - 1].lv[0] <= lvl && !MOBS[b].event); return pickFrom(rand, ok.length ? ok : [allBosses()[0]]); };
 
 // R16 candidate: normalize only ordinary repeat stages (first clears and gate/boss rewards unchanged).
@@ -144,7 +155,8 @@ export function repeatStageXp(def) {
     }
     repeatXpRate.set(def.zone, energy > 0 ? total / energy : 0);
   }
-  return Math.round(repeatXpRate.get(def.zone) * def.energy);
+  const zMult = def.zone === 3 ? 1.14 : def.zone === 4 ? 0.98 : 1.0;
+  return Math.round(repeatXpRate.get(def.zone) * def.energy * zMult);
 }
 
 export const MODES = {
@@ -237,8 +249,13 @@ export const MODES = {
       const raw = bossFloor
         ? [wave(env.rand, lvl, 3, 1), [mobUnit(pickFrom(env.rand, zoneNormals(zoneForLevel(lvl))), lvl), scaled(mobUnit(bossFor(env.rand, lvl), lvl), 0.6, 0.9), mobUnit(pickFrom(env.rand, zoneNormals(zoneForLevel(lvl))), lvl)]]
         : [wave(env.rand, lvl, 4, 1), wave(env.rand, lvl, 4, 2)];
-      const W = withMod(deep ? raw.map(w => w.map(u => scaled(u, deep.hp, deep.atk))) : raw, env);
-      return { ref: String(f), waves: W.waves, enrageTurn: bossFloor ? 110 : 0, title: `Yeraltı Ocağı · ${f}. kat`, env: 'castle', opts: { mod: W.mod } };
+      const W = withMod(deep ? raw.map((w, wi) => w.map(u => {
+        const s = scaled(u, deep.hp, deep.atk);
+        if (!bossFloor) return s;
+        if (wi === 0) return scaled(s, 0.76, 0.69);
+        return u.boss ? scaled(s, 0.92, 0.81) : scaled(s, 0.58, 0.55);
+      })) : raw, env);
+      return { ref: String(f), waves: W.waves, enrageTurn: bossFloor ? (deep ? 180 : 110) : 0, title: `Yeraltı Ocağı · ${f}. kat`, env: 'castle', opts: { mod: W.mod } };
     },
     settle(p, b, sum, env) {
       const f = +b.ref, out = base(sum, { floor: f });
@@ -262,7 +279,7 @@ export const MODES = {
       if (p.energy < KULE.energy) fail('no-energy', 'Yeterli enerji yok.');
       if (p.energy >= ENERGY.max) p.energyAt = env.now;
       p.energy -= KULE.energy;
-      return { ref: String(f), waves: kuleWaves(env.rand, f), enrageTurn: isBossFloor(f) ? 120 : 0, title: `Kül Kulesi · ${f}. kat`, env: 'graveyard' };
+      return { ref: String(f), waves: kuleWaves(env.rand, f), enrageTurn: isBossFloor(f) ? 160 : 0, title: `Kül Kulesi · ${f}. kat`, env: 'graveyard' };
     },
     settle(p, b, sum, env) {
       const f = +b.ref, out = base(sum, { floor: f });
@@ -465,13 +482,11 @@ export const MODES = {
       const out = base(sum), D = HUNT_DIFF[b.opts.diff || 0], hp = b.waves[0][0].maxHp;
       out.damage = Math.round(sum.bossDamage * hp * D.credit * SOLO.event.credit / 100); // klana yazılan hasar (kademe oranıyla)
       p.pend.clan += out.damage; // dispatch savaş biter bitmez klan belgesine yazar (clanrules.js: after)
-      out.akce = battleAkce(p, Math.round(withPct(out.damage / 20, p.clan ? clanLevel(p.clanTag?.lvl).huntAkce : 0))); // + klan seviyesi bonusu
+      out.akce = Math.round(withPct(eventPersonalCredit(out.damage, hp * D.credit * SOLO.event.credit / 100 * [0.26, 0.15, 0.09][b.opts.diff || 0]) / 20, p.clan ? clanLevel(p.clanTag?.lvl).huntAkce : 0)); // + klan seviyesi bonusu
       grant(p, out.loot, { t: 'san', n: 20 });
       p.codex.tepegoz = p.codex.tepegoz || { k: 0, d: {} };
       out.win = true; out.stars = 0; // süre dolana kadar hasar verilir; kazanma/kaybetme yoktur
-      p.stats.wins++; bump(p, 'win');
-      p.akce += out.akce;
-      return out;
+      return finish(p, out); // Han/Zafer dahil ortak kazanç yolu
     },
   },
 
@@ -485,11 +500,11 @@ export const MODES = {
       const m = minuteOf(N.start, now), z = N.br === 'high' ? 4 : 3, i = (N.n = (N.n || 0) + 1);
       const pick = k => { let n = (z === 3 ? 10 : 1) + ((i * 3 + k) % (z === 3 ? 15 : 24)); if (n % 5 === 0) n++; return stageDef(`${z}-${n}`).waves; };
       const lvl = Math.min(65, Math.max(p.lvl, NOBET.brackets[N.br].min));
-      if (N.boss) return { ref: N.key, waves: [[pick(0)[0][0], mobUnit(NOBET.boss, lvl), pick(1)[0][1]]], title: `${NOBET.name} · ${MOBS[NOBET.boss].name}`, env: 'shrine', party: buffed(p, N.buffs) };
+      if (N.boss) return { ref: N.key, waves: [[pick(0)[0][0], mobUnit(NOBET.boss, lvl), pick(1)[0][1]]], title: `${NOBET.name} · ${MOBS[NOBET.boss].name}`, env: 'shrine', party: buffed(p, N.buffs, 'boss') };
       const W = pick(0).slice(0, 3);
       const guardDue = NOBET.buffAt.some((at, k) => m >= at && (N.buffs || 0) <= k);
       if (guardDue) W[2] = [W[2][0], mobUnit(NOBET.guard, lvl), W[2][W[2].length - 1]];
-      return { ref: N.key, waves: W, title: `${NOBET.name} · ${Math.floor(m) + 1}. dakika`, env: 'shrine', party: buffed(p, N.buffs), opts: { guard: guardDue ? 1 : 0 } };
+      return { ref: N.key, waves: W, title: `${NOBET.name} · ${Math.floor(m) + 1}. dakika`, env: 'shrine', party: buffed(p, N.buffs, guardDue ? 'guard' : 'wave'), opts: { guard: guardDue ? 1 : 0 } };
     },
     settle(p, b, sum) {
       const out = base(sum), won = sum.winner === 'A', n = won ? b.waves.length : sum.wave;
@@ -515,7 +530,7 @@ export const MODES = {
     settle(p, b, sum) {
       const out = base(sum), hp = b.waves[0][0].maxHp;
       out.raid = { w: b.ref, d: Math.round(sum.bossDamage * hp * SOLO.event.credit) }; // dispatch havuza yazar (baskin.js: after)
-      out.akce = Math.round(out.raid.d / 25);
+      out.akce = Math.round(eventPersonalCredit(out.raid.d, hp * SOLO.event.credit * 0.21) / 25);
       grant(p, out.loot, { t: 'san', n: 15 });
       if (sum.bossDamage >= 0.5) grant(p, out.loot, { t: 'ember', n: 1 });
       out.win = true; out.stars = 0; // süre dolana kadar hasar verilir
@@ -530,10 +545,10 @@ export const MODES = {
       need(p, 'banner');
       const id = mainId(p), cls = clsOf(p, id); // müttefikler diğer üç sınıftan gelir (her sınıftan bir kahraman kuralı bu modda sürer)
       useDaily(p, 'banner', 5);
-      const allies = botTeam(env, p.lvl, 0.5, p.faction, CLASS_KEYS.filter(c => c !== cls)).map(u => ({ ...u, ai: true, name: u.name + ' (müttefik)' }));
+      const allies = groupTeam(env, p.lvl, 0.5, p.faction, CLASS_KEYS.filter(c => c !== cls), 'banner').map(u => ({ ...u, ai: true, name: u.name + ' (müttefik)' }));
       const foe = p.faction === 'ocak' ? 'sancak' : 'ocak';
-      const waves = [0, 1, 2].map(i => botTeam(env, p.lvl, 0.35 + 0.1 * i, foe, CLASS_KEYS));
-      return { ref: cls, waves, party: [heroUnit(p, id), ...allies], turnCap: 240, title: 'Sancak Savaşı', env: 'arena', opts: { restoreOnWave: true, bannerRounds: true } };
+      const waves = [0, 1, 2].map(i => groupTeam(env, p.lvl, 0.35 + 0.1 * i, foe, CLASS_KEYS, 'banner'));
+      return { ref: cls, waves, party: [grupUnit(heroUnit(p, id), 'banner', p.heroes[id].path ?? null), ...allies], turnCap: 240, title: 'Sancak Savaşı', env: 'arena', opts: { restoreOnWave: true, bannerRounds: true } };
     },
     settle(p, b, sum) {
       const out = base(sum, { points: sum.bannerResults ? sum.bannerResults.filter(x => x === 'A').length : sum.winner === 'A' ? 3 : sum.wave, ...(sum.bannerResults ? { pointResults: sum.bannerResults, draw: sum.winner === 'D' } : {}) });
@@ -553,7 +568,7 @@ export const MODES = {
       if (hw != null) { if ((p.weekly.hisar || 0) >= HISAR.tries) fail('weekly-limit', 'Bu kuşatma penceresindeki hakkın bitti.'); p.weekly.hisar = (p.weekly.hisar || 0) + 1; }
       else { if ((p.weekly.siege || 0) >= 3) fail('weekly-limit', 'Bu haftaki kuşatma hakkın bitti.'); p.weekly.siege = (p.weekly.siege || 0) + 1; }
       const waves = Array.from({ length: RULES.siege.waves }, (_, i) => i).map(i => botParty(seedOf(env), clamp(p.lvl + i - 1, 1, GAME.maxLevel), 0.3 + 0.15 * i).units.map(u => ({ ...u, name: 'Hisar ' + u.name })));
-      return { ref: hw != null ? `hisar:${hw}` : 'siege', waves, turnCap: 300, title: 'Hisar Kuşatması', env: 'castle' };
+      return { ref: hw != null ? `hisar:${hw}` : 'siege', waves, party: partyUnits(p).map(u => grupUnit(u, 'siege')), turnCap: 300, title: 'Hisar Kuşatması', env: 'castle' }; // A32: GRUP.siege uzmanlık payı
     },
     settle(p, b, sum, env) {
       const out = base(sum), cleared = sum.winner === 'A' ? RULES.siege.waves : sum.wave;
@@ -575,11 +590,11 @@ export const MODES = {
       useDaily(p, 'anit', ANIT.daily, `Bugünkü ${ANIT.name} hakkın bitti (${ANIT.daily}).`);
       const id = mainId(p), cls = clsOf(p, id), br = bracketOf(p.lvl), seed = seedOf(env), foe = p.faction === 'ocak' ? 'sancak' : 'ocak';
       // yoldaşlar: diğer sınıflardan (Rahip öncelikli); rakip parti: her sınıftan bir kahraman (tohumlar ayrı: adlar çakışmaz)
-      const team = (off, faction, classes, q) => classes.map(c => { let sd = (seed + off) >>> 0; sd = sd - (sd % 4) + CLASS_KEYS.indexOf(c); return botParty(sd >>> 0, p.lvl, q, faction).units[0]; });
+      const team = (off, faction, classes, q) => classes.map(c => { let sd = (seed + off) >>> 0; sd = sd - (sd % 4) + CLASS_KEYS.indexOf(c); return groupBot(sd >>> 0, p.lvl, q, faction, 'anit'); });
       const allyCls = CLASS_KEYS.filter(c => c !== cls).sort((a, b) => (b === 'priest') - (a === 'priest')).slice(0, ANIT.side - 1);
       const allies = team(0, p.faction, allyCls, 0.5).map(u => ({ ...u, ai: true }));
       const foes = team(4096, foe, CLASS_KEYS.slice(0, ANIT.side), 0.5);
-      const me = heroUnit(p, id), mon = monUnit(p.lvl, [me, ...allies, ...foes]);
+      const me = grupUnit(heroUnit(p, id), 'anit', p.heroes[id].path ?? null), mon = monUnit(p.lvl, [me, ...allies, ...foes]);
       return { ref: br ? `${br.min}-${br.max}` : String(p.lvl), waves: [foes], party: [me, ...allies], solo: false, turnCap: 100000, title: ANIT.name, env: 'arena',
         opts: { bdw: { mon, rounds: ANIT.rounds, respawn: ANIT.respawn, regenEvery: ANIT.regenEvery, regenPct: ANIT.regenPct, monPick: ANIT.monPick } } };
     },

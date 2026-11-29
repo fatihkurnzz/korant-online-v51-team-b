@@ -19,7 +19,7 @@ export const WEEKLY = [
   { id: 'win',     name: '40 savaş kazan',                           key: 'win',      need: 40, reward: { t: 'energy', n: 60 } },
   { id: 'up',      name: 'Örste 20 deneme yap',                      key: 'up',       need: 20, reward: { t: 'stone', g: 1, n: 3 } },
   { id: 'break',   name: '30 eşya parçala ya da sat',                key: 'break',    need: 30, reward: { t: 'akce', n: 2500 } },
-  { id: 'boss',    name: 'Günlük Boss’larla 7 kez savaş',            key: 'boss',     need: 7,  reward: { t: 'yakut', n: 30 } },
+  { id: 'boss',    name: 'Günlük Boss’larla 7 kez savaş',            key: 'boss',     need: 7,  reward: { t: 'yakut', n: 35 } },
   { id: 'arena',   name: 'Meydanda 12 kez dövüş',                    key: 'arena',    need: 12, reward: { t: 'san', n: 250 } },
   { id: 'collect', name: 'Maden kazancını 7 kez topla',  key: 'collect',  need: 7,  reward: { t: 'stone', g: 2, n: 1 } },
   { id: 'daily',   name: 'Günlük bonusu 5 gün al',                   key: 'dailyBonus', need: 5,  reward: { t: 'charm', n: 1 } },
@@ -43,7 +43,7 @@ export const MONTHLY = [
   { id: 'up',      name: 'Örste 80 deneme yap',                      key: 'up',       need: 80,  reward: { t: 'stone', g: 2, n: 3 } },
   { id: 'break',   name: '120 eşya parçala ya da sat',               key: 'break',    need: 120, reward: { t: 'akce', n: 10000 } },
   { id: 'arena',   name: 'Meydanda 50 kez dövüş',                    key: 'arena',    need: 50,  reward: { t: 'san', n: 800 } },
-  { id: 'collect', name: 'Maden kazancını 25 kez topla', key: 'collect',  need: 25,  reward: { t: 'yakut', n: 60 } },
+  { id: 'collect', name: 'Maden kazancını 25 kez topla', key: 'collect',  need: 25,  reward: { t: 'yakut', n: 80 } },
   { id: 'daily',   name: 'Günlük bonusu 20 gün al',                  key: 'dailyBonus', need: 20,  reward: { t: 'charm', n: 2 } },
 ];
 export const MONTHLY_ALL = [{ t: 'yakut', n: 150 }, { t: 'seal', n: 2 }, { t: 'ember', n: 2 }]; // altısı da bitince

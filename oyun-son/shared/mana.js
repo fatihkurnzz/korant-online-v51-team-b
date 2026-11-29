@@ -29,5 +29,5 @@ export const POT = {
 };
 export const POT_KEYS = ['hp', 'mp'];
 // Tüccar fiyatı (akçe): seviyeyle büyür; bir iksir, o seviyedeki bir aşamanın akçesinin kabaca beşte biri
-export const potPrice = (k, L) => Math.max(10, Math.round((10 + 3 * L + 0.18 * L * L) * (k === 'mp' ? 0.9 : 1) / 5) * 5);
+export const potPrice = (k, L) => Math.max(10, Math.round((10 + 2.6 * L + 0.10 * L * L) * (k === 'mp' ? 0.9 : 1) / 5) * 5);
 export const potsOf = p => ({ hp: Math.max(0, p?.pots?.hp | 0), mp: Math.max(0, p?.pots?.mp | 0) });
