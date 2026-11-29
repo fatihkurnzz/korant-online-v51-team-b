@@ -1,4 +1,4 @@
-import { periodBonusReady, periodExempt } from '../shared/meta.js';
+import { periodBonusReady, periodExempt, nextDayAt } from '../shared/meta.js';
 // Vahran Sınırı binalarının ve alt çubuğun ekranları: Örs, Maden, Usta Odası, Pazar ve Tüccar, Şan Divanı,
 // Kader Çarkı, Kervan, Görevler, Posta, Klan, Ansiklopedi.
 import { S, now, devUI, LOCAL } from './api.js';
@@ -407,7 +407,7 @@ ACT.premBuy = d => {
 
 // ---------- Görevler ----------
 // Gece yarısına kalan süre (görev panosunun başlığında)
-const toMidnight = () => { const d = new Date(now()), m = new Date(d); m.setHours(24, 0, 0, 0); const s = Math.max(0, (m - d) / 1000 | 0); return `${Math.floor(s / 3600)} sa ${Math.floor(s / 60) % 60} dk sonra yenilenir`; };
+const toMidnight = () => { const at = now(); const s = Math.max(0, Math.floor((nextDayAt(at) - at) / 1000)); return `${Math.floor(s / 3600)} sa ${Math.floor(s / 60) % 60} dk sonra yenilenir`; };
 export const dailyQuestsHtml = () => {
   const gift = `<div class="qb2-card gift ${S.daily.gift ? 'done' : 'ready'}"><div class="qb2-top">${med('gift', 'gold')}<span class="qb2-day">Bugün</span></div>
     <b class="qb2-name">Günlük giriş ödülü</b><div class="qb2-rw"><small>Ödül</small><span class="chips"><span class="chip rw">${ri('akce')}${fmt(RULES.gift.akce(S.lvl))}</span><span class="chip rw">${ri('energy')}${RULES.gift.energy}</span><span class="chip rw">${ri('gem')}${RULES.gift.yakut}</span></span></div>

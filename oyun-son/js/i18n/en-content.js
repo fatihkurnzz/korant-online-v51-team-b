@@ -1138,6 +1138,7 @@ export const EN_CONTENT = {
   "Klan": "Clan",
   "Pazar": "Market",
   "Koleksiyon": "Collection",
+  "Vahran Koleksiyonu": "Vahran Collection",
   "Sadakat": "Loyalty",
   "Irk": "Faction",
   // ---- kalicilik: başarımlar (ad, unvan, koşul) ----

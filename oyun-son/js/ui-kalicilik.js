@@ -258,7 +258,7 @@ const ACH_ICON = { anvil: 'forge', mine: 'mine', battle: 'battle', boss: 'boss',
 const bonusLine = () => { const b = achBonus(S); return Object.keys(ACH_STAT).map(k => `${ACH_STAT[k]} +${stepPct(Math.min(ACH_CAP_STEPS, b.steps[k]))}`).join(' · '); };
 ACT.achs = d => openWin({
   title: 'Başarımlar', top: true, tab: ['titles','collection'].includes(d?.tab) ? d.tab : 'list',
-  tabs: [{ id: 'list', label: 'Başarımlar', small: `${ACH.reduce((a, A) => a + achHeld(S, A.id), 0)}/${ACH.reduce((a, A) => a + A.tiers.length, 0)} kademe`, icon: 'trophy' }, { id: 'titles', label: 'Unvan ve Bonus', small: 'Kalıcı güç', icon: 'crown' }, { id: 'collection', label: 'Koleksiyon', small: `${collectionView(S).collected}/698 eşya`, icon: 'book' }],
+  tabs: [{ id: 'list', label: 'Başarımlar', small: `${ACH.reduce((a, A) => a + achHeld(S, A.id), 0)}/${ACH.reduce((a, A) => a + A.tiers.length, 0)} kademe`, icon: 'trophy' }, { id: 'titles', label: 'Unvan ve Bonus', small: 'Kalıcı güç', icon: 'crown' }, { id: 'collection', label: 'Vahran Koleksiyonu', small: `${collectionView(S).collected}/${collectionView(S).total} eşya`, icon: 'book' }],
   render: t => (t === 'titles' ? titlesHtml() : t === 'collection' ? collectionHtml() : achListHtml()),
 });
 const VC = {cat:'all', page:0, missing:false};
