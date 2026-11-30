@@ -1,0 +1,13 @@
+L12: savaş 57600 tohum 200 ber %0.23 ilk-hamle 48.44 elentha 50.0 sert-ihlal 9/56 tercih-ihlal 25
+   sur:34.6!(z35/b0)  yaran:52.4(z52/b0)  agu:53.2(z53/b0)  nisanci:58.1!(z58/b0)  otaci:44.5(z44/b0)  bozan:52.7(z53/b0)  alaz:56.7(z57/b0)  boran:47.8(z48/b0)
+   sert dışı: bozan-alaz/rare=21.5 nisanci-otaci/rare=78.0 otaci-alaz/rare=22.4 sur-agu/stan=15.6 sur-bozan/stan=5.1 sur-yaran/stan=4.0 yaran-alaz/rare=23.1 yaran-alaz/stan=77.5 yaran-boran/stan=85.9
+L30: savaş 57600 tohum 200 ber %0.12 ilk-hamle 47.95 elentha 50.0 sert-ihlal 15/56 tercih-ihlal 30
+   sur:29.9!(z30/b0)  yaran:56.7(z57/b0)  agu:46.6!(z47/b0)  nisanci:57.8!(z58/b0)  otaci:47.9!(z48/b0)  bozan:49.5(z49/b0)  alaz:56.2(z56/b0)  boran:55.4(z55/b0)
+   sert dışı: agu-bozan/stan=76.4 agu-otaci/rare=24.5 agu-otaci/stan=87.0 bozan-alaz/stan=16.8 nisanci-bozan/stan=80.8 nisanci-otaci/stan=87.4 otaci-alaz/stan=11.1 sur-agu/stan=21.8 sur-alaz/stan=12.8 sur-boran/stan=11.8 sur-nisanci/stan=11.8 sur-yaran/stan=0.5 yaran-agu/stan=80.1 yaran-bozan/stan=78.2
+L50: savaş 57600 tohum 200 ber %0.07 ilk-hamle 48.68 elentha 50.0 sert-ihlal 18/56 tercih-ihlal 31
+   sur:32.1!(z32/b0)  yaran:46.8!(z47/b0)  agu:57.8!(z58/b0)  nisanci:37.7!(z38/b0)  otaci:51.9!(z52/b0)  bozan:57.9!(z58/b0)  alaz:56.7(z57/b0)  boran:59.2!(z59/b0)
+   sert dışı: agu-bozan/rare=7.5 agu-bozan/stan=98.0 agu-otaci/stan=84.8 nisanci-boran/stan=24.2 nisanci-bozan/rare=6.0 nisanci-otaci/rare=13.5 otaci-bozan/rare=0.8 otaci-bozan/stan=90.0 sur-agu/stan=22.2 sur-alaz/stan=7.8 sur-boran/stan=16.1 sur-bozan/rare=15.2 sur-bozan/stan=14.2 sur-otaci/stan=16.2
+L65: savaş 57600 tohum 200 ber %0.07 ilk-hamle 49.91 elentha 50.0 sert-ihlal 16/56 tercih-ihlal 35
+   sur:28.5!(z28/b0)  yaran:56.8(z57/b0)  agu:61.2!(z61/b0)  nisanci:56.0(z56/b0)  otaci:45.8(z46/b0)  bozan:50.8(z51/b0)  alaz:45.9!(z46/b0)  boran:55.0(z55/b0)
+   sert dışı: agu-alaz/stan=87.6 agu-otaci/stan=86.8 nisanci-boran/rare=22.2 otaci-alaz/stan=17.0 otaci-boran/rare=77.2 otaci-bozan/rare=87.8 otaci-bozan/stan=2.0 sur-agu/stan=10.6 sur-boran/rare=21.0 sur-bozan/stan=10.5 sur-yaran/stan=2.1 yaran-alaz/rare=82.0 yaran-bozan/rare=95.0 yaran-bozan/stan=12.5
+ihlal 74

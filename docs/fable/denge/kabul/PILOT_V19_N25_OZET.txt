@@ -1,0 +1,13 @@
+L12: savaş 7200 tohum 25 ber %3.67 ilk-hamle 58.83 elentha 50.0 sert-ihlal 27/56 tercih-ihlal 32
+   sur:65.7!(z66/b0)  yaran:69.3!(z69/b0)  agu:75.6!(z76/b0)  nisanci:72.0!(z72/b0)  otaci:12.0!(z9/b6)  bozan:11.7!(z9/b6)  alaz:50.9(z51/b0)  boran:42.9!(z43/b0)
+   sert dışı: agu-alaz/stan=98.0 agu-boran/stan=100.0 agu-bozan/rare=100.0 agu-bozan/stan=100.0 agu-otaci/rare=100.0 agu-otaci/stan=100.0 bozan-alaz/rare=0.0 bozan-alaz/stan=12.0 bozan-boran/rare=10.0 nisanci-alaz/stan=80.0 nisanci-boran/stan=86.0 nisanci-bozan/rare=100.0 nisanci-bozan/stan=100.0 nisanci-otaci/rare=100.0
+L30: savaş 7200 tohum 25 ber %11.39 ilk-hamle 57.36 elentha 50.0 sert-ihlal 34/56 tercih-ihlal 41
+   sur:40.1!(z33/b14)  yaran:88.5!(z85/b8)  agu:49.0(z48/b3)  nisanci:55.9(z56/b0)  otaci:21.1!(z2/b39)  bozan:7.1!(z0/b14)  alaz:71.3!(z71/b0)  boran:66.9!(z67/b0)
+   sert dışı: agu-bozan/rare=100.0 agu-bozan/stan=100.0 agu-nisanci/rare=24.0 agu-otaci/rare=76.0 agu-otaci/stan=92.0 alaz-boran/stan=78.0 bozan-alaz/rare=0.0 bozan-alaz/stan=0.0 bozan-boran/rare=0.0 bozan-boran/stan=0.0 nisanci-bozan/rare=100.0 nisanci-bozan/stan=100.0 nisanci-otaci/rare=94.0 nisanci-otaci/stan=95.0
+L50: savaş 7200 tohum 25 ber %21.39 ilk-hamle 58.39 elentha 50.0 sert-ihlal 29/56 tercih-ihlal 35
+   sur:37.7!(z23/b29)  yaran:88.4!(z82/b13)  agu:29.1!(z21/b17)  nisanci:48.4(z44/b9)  otaci:38.1!(z6/b63)  bozan:24.4!(z8/b32)  alaz:60.9!(z61/b0)  boran:73.0!(z73/b0)
+   sert dışı: agu-boran/rare=18.0 agu-nisanci/rare=6.0 agu-nisanci/stan=16.0 bozan-alaz/rare=0.0 bozan-alaz/stan=0.0 bozan-boran/rare=0.0 bozan-boran/stan=0.0 nisanci-bozan/rare=86.0 nisanci-bozan/stan=80.0 otaci-alaz/rare=0.0 otaci-alaz/stan=0.0 otaci-boran/rare=0.0 otaci-boran/stan=0.0 sur-alaz/rare=24.0
+L65: savaş 7200 tohum 25 ber %23.0 ilk-hamle 56.86 elentha 50.0 sert-ihlal 31/56 tercih-ihlal 38
+   sur:46.0!(z31/b30)  yaran:97.5!(z97/b1)  agu:38.4!(z27/b22)  nisanci:55.2(z50/b10)  otaci:26.3!(z0/b53)  bozan:18.1!(z0/b35)  alaz:52.3(z52/b0)  boran:66.3!(z66/b0)
+   sert dışı: agu-bozan/rare=76.0 alaz-boran/rare=22.0 alaz-boran/stan=24.0 bozan-alaz/rare=0.0 bozan-alaz/stan=0.0 bozan-boran/rare=0.0 bozan-boran/stan=0.0 nisanci-alaz/stan=86.0 nisanci-boran/stan=76.0 nisanci-bozan/rare=100.0 nisanci-bozan/stan=93.0 otaci-alaz/rare=0.0 otaci-alaz/stan=0.0 otaci-boran/rare=0.0
+ihlal 149

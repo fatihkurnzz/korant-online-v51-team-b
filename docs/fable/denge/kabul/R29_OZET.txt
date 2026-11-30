@@ -1,0 +1,21 @@
+L12 seçim: sur:off yaran:def agu:alt nisanci:alt otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:34 agu:25 nisanci:23 otaci:14 bozan:44 alaz:40 boran:34
+L30 seçim: sur:off yaran:off agu:alt nisanci:alt otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:35 yaran:13 agu:36 nisanci:41 otaci:12 bozan:22 alaz:46 boran:42
+L50 seçim: sur:off yaran:alt agu:alt nisanci:alt otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:35 yaran:45 agu:42 nisanci:38 otaci:38 bozan:28 alaz:43 boran:42
+L65 seçim: sur:off yaran:def agu:alt nisanci:alt otaci:off bozan:off alaz:alt boran:off
+    baskınlık (seçili − en zayıf profil, puan): sur:45 yaran:21 agu:24 nisanci:36 otaci:25 bozan:14 alaz:10 boran:4
+L12: savaş 44800 tohum 200 ber %0.12 ilk-hamle 46.2 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 21
+   sur:43.9!(z44/b0)  yaran:50.7(z51/b0)  agu:53.8(z54/b0)  nisanci:53.0(z53/b0)  otaci:42.3(z42/b0)  bozan:47.2(z47/b0)  alaz:55.6(z56/b0)  boran:53.5(z53/b0)
+   sert dışı: nisanci-otaci/rare=75.5 sur-yaran/stan=6.1
+L30: savaş 44800 tohum 200 ber %0.11 ilk-hamle 48.33 elentha 50.0 sert-ihlal 10/56 tercih-ihlal 25
+   sur:49.3(z49/b0)  yaran:53.9(z54/b0)  agu:48.7(z49/b0)  nisanci:52.8(z53/b0)  otaci:43.4(z43/b0)  bozan:45.1(z45/b0)  alaz:54.7(z55/b0)  boran:52.2(z52/b0)
+   sert dışı: agu-bozan/stan=81.5 agu-otaci/stan=86.8 bozan-alaz/stan=19.0 nisanci-bozan/stan=82.6 nisanci-otaci/stan=82.5 otaci-alaz/stan=11.9 sur-alaz/rare=76.8 sur-yaran/stan=9.8 yaran-bozan/stan=79.2 yaran-otaci/stan=86.5
+L50: savaş 44800 tohum 200 ber %0.04 ilk-hamle 50.23 elentha 50.0 sert-ihlal 13/56 tercih-ihlal 24
+   sur:45.1(z45/b0)  yaran:58.4!(z58/b0)  agu:51.1(z51/b0)  nisanci:46.4!(z46/b0)  otaci:41.7(z42/b0)  bozan:50.5(z51/b0)  alaz:52.3(z52/b0)  boran:54.6(z55/b0)
+   sert dışı: agu-bozan/rare=7.4 agu-bozan/stan=98.0 agu-otaci/stan=85.0 nisanci-bozan/rare=16.8 nisanci-bozan/stan=79.2 otaci-bozan/rare=0.8 otaci-bozan/stan=89.5 sur-alaz/stan=17.8 sur-yaran/stan=2.2 yaran-bozan/rare=8.8 yaran-bozan/stan=93.0 yaran-nisanci/stan=88.0 yaran-otaci/stan=89.5
+L65: savaş 44800 tohum 200 ber %0.04 ilk-hamle 48.23 elentha 50.0 sert-ihlal 18/56 tercih-ihlal 30
+   sur:47.9(z48/b0)  yaran:46.2!(z46/b0)  agu:64.4!(z64/b0)  nisanci:54.9(z55/b0)  otaci:38.5(z38/b0)  bozan:44.7(z45/b0)  alaz:53.6(z54/b0)  boran:49.8(z50/b0)
+   sert dışı: agu-alaz/rare=19.5 agu-boran/stan=90.8 agu-bozan/stan=85.8 agu-otaci/stan=99.5 nisanci-otaci/stan=94.0 otaci-alaz/stan=12.1 otaci-bozan/rare=86.2 otaci-bozan/stan=0.8 sur-agu/stan=0.8 sur-boran/stan=76.0 sur-otaci/stan=80.2 sur-yaran/stan=23.2 yaran-agu/stan=0.8 yaran-alaz/rare=75.5
+ihlal 48

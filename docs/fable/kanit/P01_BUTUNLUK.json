@@ -1,0 +1,320 @@
+{
+ "dis_zip": {
+  "dosya": "f24d45c3-KORANT_V51_FABLE_NIHAI_01of18.zip",
+  "bayt": 29810313,
+  "sha256": "b65e69c00f2724c61590dd90791be8bfcb2dc92addfe37177728098529020b06",
+  "30MB_alti": true,
+  "crc": "OK",
+  "uye": 36
+ },
+ "parca1": {
+  "kayit": 35,
+  "hatali": [],
+  "envanter_disi": [
+   "FABLE_PARCA_ENVANTERI.json"
+  ]
+ },
+ "girdi": {
+  "toplam": 48,
+  "mevcut": 7,
+  "eksik": 41,
+  "mevcutlar": [
+   {
+    "dosya": "KORANT_V51_2D_4EJDER_REV2_1_28DOSYA.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "sha": true,
+    "bayt": true,
+    "crc": true,
+    "uye": 30,
+    "beklenen_uye": 30,
+    "tekrar": 0,
+    "guvensiz": [],
+    "harf_cakisma": [],
+    "limit": true
+   },
+   {
+    "dosya": "KORANT_V51_A01_KONTROLLU_ENTEGRASYON.zip",
+    "rol": "TARIHSEL_KANIT",
+    "sha": true,
+    "bayt": true,
+    "crc": true,
+    "uye": 108,
+    "beklenen_uye": 108,
+    "tekrar": 0,
+    "guvensiz": [],
+    "harf_cakisma": [],
+    "limit": true
+   },
+   {
+    "dosya": "TESLIM_RAPORU.md",
+    "rol": "TARIHSEL_KANIT",
+    "sha": true,
+    "bayt": true
+   },
+   {
+    "dosya": "Korant V51 Fable Nihai Birlesik Teslim Envanteri (1).md",
+    "rol": "TARIHSEL_KANIT",
+    "sha": true,
+    "bayt": true
+   },
+   {
+    "dosya": "fable_teslim/00_V50_FABLE_NIHAI_HEDEFLER.md",
+    "rol": "TARIHSEL_KANIT",
+    "sha": true,
+    "bayt": true
+   },
+   {
+    "dosya": "KORANT_V51_FABLE_BIRLESIK_MEKANIK_NIHAI_TESLIM_TUR46.zip",
+    "rol": "MEKANIK_DEVIR_AYRI_BIRLESIM_GEREKLI",
+    "sha": true,
+    "bayt": true,
+    "crc": true,
+    "uye": 5032,
+    "beklenen_uye": 5032,
+    "tekrar": 0,
+    "guvensiz": [],
+    "harf_cakisma": [],
+    "limit": true
+   },
+   {
+    "dosya": "KORANT_V51_A113_FABLE_BIRLESIK_PVP_DEVIR.zip",
+    "rol": "MEKANIK_DEVIR_AYRI_BIRLESIM_GEREKLI",
+    "sha": true,
+    "bayt": true,
+    "crc": true,
+    "uye": 1286,
+    "beklenen_uye": 1286,
+    "tekrar": 0,
+    "guvensiz": [],
+    "harf_cakisma": [],
+    "limit": true
+   }
+  ],
+  "eksikler": [
+   {
+    "dosya": "KORANT_V51_TESLIM_01of04.zip",
+    "rol": "ANA_TABAN",
+    "grup": "ana_depo"
+   },
+   {
+    "dosya": "KORANT_V51_TESLIM_02of04.zip",
+    "rol": "ANA_TABAN",
+    "grup": "ana_depo"
+   },
+   {
+    "dosya": "KORANT_V51_TESLIM_03of04.zip",
+    "rol": "ANA_TABAN",
+    "grup": "ana_depo"
+   },
+   {
+    "dosya": "KORANT_V51_TESLIM_04of04.zip",
+    "rol": "ANA_TABAN",
+    "grup": "ana_depo"
+   },
+   {
+    "dosya": "KORANT_V51_ZORUNLU_HUD_V2_1_AAA_PAKETI.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_2D_35_OZGUN_YARATIK_140DOSYA (1).zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_ORTAM_VE_SFX_70PARCA_V2_2.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_TURKCE_NPC_36REPLIK_TEMIZ_V2 (1).zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_TUM_MUZIKLER_OGG_OPUS_18PARCA_V2.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_TUM_MUZIKLER_M4A_IOS_18PARCA_V2.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_M01_ELENTHA_FLAC_MASTER.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_OPUS_2D_DUZELTME_VE_EKSIK_POZ_FAZ1_39DOSYA.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_REV2_OPUS_UI_VFX_ALFA_PAKETI.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_B1_XP_EKONOMI_HAM_KAYITLAR_VE_ADAY.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_A32_GEMINI_NIHAI_TESLIM (1).zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_A40_GEMINI_NPC_TEKNIK_KABUL.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_gemini"
+   },
+   {
+    "dosya": "KORANT_V51_GPT_A41_TAM_DEVIR.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gpt_devir_ve_kanit"
+   },
+   {
+    "dosya": "KORANT_V51_A32_OPUS_PARALEL_GOREV.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gpt_devir_ve_kanit"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V49_FABLE_01_KABUL_KAYNAK_VE_TALIMAT.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V49_FABLE_02_GECMIS_V15_GUNCEL.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V49_FABLE_03_GECMIS_V15_TABAN.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V49_FABLE_04_ARASTIRMA_01.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V50_FABLE_05_P35_FINAL_GORSELLER.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V50_FABLE_06_NIHAI_HEDEFLER_VE_KANITLAR.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V50_FABLE_07_GORSEL_VE_GECMIS_KANIT_01.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V50_FABLE_08_GORSEL_VE_GECMIS_KANIT_02.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "fable_teslim/KORANT_V50_FABLE_09_GORSEL_VE_GECMIS_KANIT_03.zip",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "gecmis_referans"
+   },
+   {
+    "dosya": "1000160117.jpg",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "belge_ve_referans"
+   },
+   {
+    "dosya": "1000160118.jpg",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "belge_ve_referans"
+   },
+   {
+    "dosya": "1000160119.jpg",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "belge_ve_referans"
+   },
+   {
+    "dosya": "1000160120.jpg",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "belge_ve_referans"
+   },
+   {
+    "dosya": "1000160121.jpg",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "belge_ve_referans"
+   },
+   {
+    "dosya": "1000160122.jpg",
+    "rol": "TARIHSEL_KANIT",
+    "grup": "belge_ve_referans"
+   },
+   {
+    "dosya": "KORANT_V51_A32_OPUS_NIHAI.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "opus_a32"
+   },
+   {
+    "dosya": "KORANT_V51_NEON_BIRLESIK_TESLIM.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "neon_son"
+   },
+   {
+    "dosya": "KORANT_V51_SON_OPUS_01of03.zip",
+    "rol": "TEKNIK_KATMAN",
+    "grup": "opus_son"
+   },
+   {
+    "dosya": "KORANT_V51_SON_OPUS_02of03.zip",
+    "rol": "TEKNIK_KATMAN",
+    "grup": "opus_son"
+   },
+   {
+    "dosya": "KORANT_V51_SON_OPUS_03of03.zip",
+    "rol": "TEKNIK_KATMAN",
+    "grup": "opus_son"
+   },
+   {
+    "dosya": "00_TESLIM_V51_SON_OPUS.md",
+    "rol": "TEKNIK_KATMAN",
+    "grup": "opus_son"
+   },
+   {
+    "dosya": "KORANT_V51_A02_GPT_ICERIK_VE_XP_KONTROL.zip",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "guncel_hikaye"
+   },
+   {
+    "dosya": "FABLE_ORIJINAL_ACILIS.mp3",
+    "rol": "KATMAN_VEYA_VARLIK",
+    "grup": "orijinal_ses"
+   }
+  ]
+ },
+ "eksik_parcalar": [
+  "KORANT_V51_FABLE_NIHAI_02of18.zip",
+  "KORANT_V51_FABLE_NIHAI_03of18.zip",
+  "KORANT_V51_FABLE_NIHAI_04of18.zip",
+  "KORANT_V51_FABLE_NIHAI_05of18.zip",
+  "KORANT_V51_FABLE_NIHAI_06of18.zip",
+  "KORANT_V51_FABLE_NIHAI_07of18.zip",
+  "KORANT_V51_FABLE_NIHAI_08of18.zip",
+  "KORANT_V51_FABLE_NIHAI_09of18.zip",
+  "KORANT_V51_FABLE_NIHAI_10of18.zip",
+  "KORANT_V51_FABLE_NIHAI_11of18.zip",
+  "KORANT_V51_FABLE_NIHAI_12of18.zip",
+  "KORANT_V51_FABLE_NIHAI_13of18.zip",
+  "KORANT_V51_FABLE_NIHAI_14of18.zip",
+  "KORANT_V51_FABLE_NIHAI_15of18.zip",
+  "KORANT_V51_FABLE_NIHAI_16of18.zip",
+  "KORANT_V51_FABLE_NIHAI_17of18.zip",
+  "KORANT_V51_FABLE_NIHAI_18of18.zip"
+ ]
+}

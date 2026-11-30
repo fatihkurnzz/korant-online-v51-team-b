@@ -1,0 +1,293 @@
+{
+  "girdi_sayisi": 48,
+  "zip_sayisi": 37,
+  "girdiler": [
+    {
+      "dosya": "KORANT_V51_TESLIM_01of04.zip",
+      "sha256": "e9ecaa0125f3ec4e8e56011652c14a29ddf5a92afb621ffc2eb60b4e60e2aa27",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_TESLIM_02of04.zip",
+      "sha256": "da51305201bdcfbb56d15c7e8869f6bab1d2d3d8947d50d74cbaf7da99327280",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_TESLIM_03of04.zip",
+      "sha256": "bf44c538be14d48ce07d279c1a2c9c066c37edbb132df13250d6b16bf129500a",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_TESLIM_04of04.zip",
+      "sha256": "c1a1ce38ecd29e1215530ef0ca448a047f0a3ac47f79d5f36976044766f014d7",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_ZORUNLU_HUD_V2_1_AAA_PAKETI.zip",
+      "sha256": "80dd0bd56a52f648db745b548de11aae332859a298cb275e56df2e108696e354",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_2D_35_OZGUN_YARATIK_140DOSYA (1).zip",
+      "sha256": "f6e8cca860239891f3fd17746e2b0a1770b2879e01e7165e741d1438362d8297",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_2D_4EJDER_REV2_1_28DOSYA.zip",
+      "sha256": "150b71734da7e58a8c537daaa465c6c27e1b2faae08a5f7ebd1e55ecfbbc37ff",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_ORTAM_VE_SFX_70PARCA_V2_2.zip",
+      "sha256": "8232c275bd1e4aa3b0612f6632e4017fc38d1355c501daf984a7444f42142288",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_TURKCE_NPC_36REPLIK_TEMIZ_V2 (1).zip",
+      "sha256": "4e5c57acd57ee0c4a3d3cbd3d82f8c1e4a44cf34858848be14b7f416820fff14",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_TUM_MUZIKLER_OGG_OPUS_18PARCA_V2.zip",
+      "sha256": "f84a7901a09e97b6ad96256bd59cee421b895745f5b731d8ce5f0f89375ad244",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_TUM_MUZIKLER_M4A_IOS_18PARCA_V2.zip",
+      "sha256": "874a5d4729671abfe66641bd7eb9870067da6505e7ca1d54df386d1e98e20a95",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_M01_ELENTHA_FLAC_MASTER.zip",
+      "sha256": "6f89e0233f142849751f5b2bc4fbfbaad3f513e6d7c2eb105200a93959e23533",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_OPUS_2D_DUZELTME_VE_EKSIK_POZ_FAZ1_39DOSYA.zip",
+      "sha256": "12a5ca0ffb204606ee87e972839c70399e4591d4fa48f9214301535dbb6b2395",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_REV2_OPUS_UI_VFX_ALFA_PAKETI.zip",
+      "sha256": "85a5d26784ba6ca9d7199c134b9f3540204affe647699d468b4e7e1d60b5cb65",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_B1_XP_EKONOMI_HAM_KAYITLAR_VE_ADAY.zip",
+      "sha256": "28623cd43cfc5dbcfa8b82837bba5f201c33801d75ca091c3cd85a27de6f8e76",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A32_GEMINI_NIHAI_TESLIM (1).zip",
+      "sha256": "fc74b8ce7b9adfebf2913434fcbf2700e79e47eb1114c7a44842a62b0a4e247c",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A40_GEMINI_NPC_TEKNIK_KABUL.zip",
+      "sha256": "f43ada898ab5b1e820620d7c71012d638a8ab89ebbcd7e1b4843aa665d58e2ec",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_GPT_A41_TAM_DEVIR.zip",
+      "sha256": "61feda59ef94b5f38c1edaf73c64ac148876ce73e1797dc9df48cdec6bd5548e",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A32_OPUS_PARALEL_GOREV.zip",
+      "sha256": "0098880f8b9ac42b752458183204680973ca9f7d13f9ad7b827040eb3d97474e",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A01_KONTROLLU_ENTEGRASYON.zip",
+      "sha256": "3f10ad1506f3701730fee7f4eb91e7ecac9db1014a6c90e587b231610723b983",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V49_FABLE_01_KABUL_KAYNAK_VE_TALIMAT.zip",
+      "sha256": "8ceb49780b8df87fd069224efd231ab9e8e101e448f6b03e63302786d23e4ecf",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V49_FABLE_02_GECMIS_V15_GUNCEL.zip",
+      "sha256": "2a30b67b822902f69501f9784b8def785c9efa0ef47c4043fcffeafcc135ce68",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V49_FABLE_03_GECMIS_V15_TABAN.zip",
+      "sha256": "4809d94d458015af3a05bcaee947171f33287b83c227cd88c61c28022aba608a",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V49_FABLE_04_ARASTIRMA_01.zip",
+      "sha256": "3cf44e969811a76bb68d95ef370953f3cf4a47141049f43a32acd1501a4cd36e",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V50_FABLE_05_P35_FINAL_GORSELLER.zip",
+      "sha256": "3d62b80c4ecc0e156b08873234648a60c944e8bd36d5915bb906967c721a3ca0",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V50_FABLE_06_NIHAI_HEDEFLER_VE_KANITLAR.zip",
+      "sha256": "43c971bd9401d0c72d6e0051ef80238a02e5082c5120d6a25dc83abadbd42de7",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V50_FABLE_07_GORSEL_VE_GECMIS_KANIT_01.zip",
+      "sha256": "cab0a19ede6d6915c5396ea09bd8edf3ae2ff570e47c09b1ab236367fe8f050a",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V50_FABLE_08_GORSEL_VE_GECMIS_KANIT_02.zip",
+      "sha256": "dae55eee058abaecf5107b71fd7f6b8b1c9e63a87777ec15824542fea82175aa",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/KORANT_V50_FABLE_09_GORSEL_VE_GECMIS_KANIT_03.zip",
+      "sha256": "74c56854e7f503f80cf75208af97ff297e3ac82fac4114c61b7d7d101b09f567",
+      "durum": "OK"
+    },
+    {
+      "dosya": "TESLIM_RAPORU.md",
+      "sha256": "9be47166de2efdafbd86b8a5d83158847e21b9863c536d67318d1e68c229136a",
+      "durum": "OK"
+    },
+    {
+      "dosya": "Korant V51 Fable Nihai Birlesik Teslim Envanteri (1).md",
+      "sha256": "c40ae30de83b02d8dbed9c3393dc9dbd330dca764368dee94e36c3bac2565fbc",
+      "durum": "OK"
+    },
+    {
+      "dosya": "fable_teslim/00_V50_FABLE_NIHAI_HEDEFLER.md",
+      "sha256": "b76fb52f6d99184d06761b2b15c67fb02760750905e7609cf9ba06793490e0e4",
+      "durum": "OK"
+    },
+    {
+      "dosya": "1000160117.jpg",
+      "sha256": "691c9f0274023d0ff6dba50497b88220f7bcf897583826a4d8cda6e6875b2132",
+      "durum": "OK"
+    },
+    {
+      "dosya": "1000160118.jpg",
+      "sha256": "380f963eb82efb21ee32b79e8d464f1b18a33b59e4c9349cc2349dc5d82fce0c",
+      "durum": "OK"
+    },
+    {
+      "dosya": "1000160119.jpg",
+      "sha256": "1ea9ce819651e55e3d3b38b8aa3d51c6f218aeae213507c437e0fa353597c17a",
+      "durum": "OK"
+    },
+    {
+      "dosya": "1000160120.jpg",
+      "sha256": "04835479e9d206f4b1e3c1942469251d9416c9f6412dc4a002e662377926b89b",
+      "durum": "OK"
+    },
+    {
+      "dosya": "1000160121.jpg",
+      "sha256": "6e9a673768c7fd57368822b45badb1030f796ccc5cceb95c15c01a835f4e9b35",
+      "durum": "OK"
+    },
+    {
+      "dosya": "1000160122.jpg",
+      "sha256": "e22c5488c9ebb22e01e526c61f6a73e117608f4c8ae1611826e80f9ec46a7c51",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A32_OPUS_NIHAI.zip",
+      "sha256": "84fbd2b0fde23e9a80f437f86849f8b3310b2c596af51cd76bfc6088bb141add",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_NEON_BIRLESIK_TESLIM.zip",
+      "sha256": "80f785c8439c14bde102d8daddea13cac259394254dfce4d1babce21411f5dca",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_SON_OPUS_01of03.zip",
+      "sha256": "40143ab230250d02f0ff5073a80e79703dc6252de108952f796d3614bc24ed6d",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_SON_OPUS_02of03.zip",
+      "sha256": "c5a6e209f2139bdbcb9f98361a23c4ac8b6592a5b078a403b7a336a15b390015",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_SON_OPUS_03of03.zip",
+      "sha256": "a43de0d049c5a79e7da1c10a7fb340c4d22109436112636063cdec962ef0ef9c",
+      "durum": "OK"
+    },
+    {
+      "dosya": "00_TESLIM_V51_SON_OPUS.md",
+      "sha256": "881b3fc8a73359e1e3808448c22b8b50ea12c6b66dc729033ba53d1fc58014dd",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_FABLE_BIRLESIK_MEKANIK_NIHAI_TESLIM_TUR46.zip",
+      "sha256": "854368ef2bfc725fb8fefb04240aacbadb12e35aa293a63ce6134b7b185573b4",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A113_FABLE_BIRLESIK_PVP_DEVIR.zip",
+      "sha256": "55e8be204b7640e5366318fbf04a3fe5e848edefe27e4daf05884c4f228f05c1",
+      "durum": "OK"
+    },
+    {
+      "dosya": "KORANT_V51_A02_GPT_ICERIK_VE_XP_KONTROL.zip",
+      "sha256": "f73ae94974ab51fb08a2666f19f59e44edc3ac881f3e1592ecf2f4e9f643d9b8",
+      "durum": "OK"
+    },
+    {
+      "dosya": "FABLE_ORIJINAL_ACILIS.mp3",
+      "sha256": "9fabfbc0d7abb89784b7a3df1a0718b09742a9f261d2cf49fa35669181e63a5d",
+      "durum": "OK"
+    }
+  ],
+  "case_collisions": [
+    {
+      "archive": "KORANT_V51_A32_OPUS_NIHAI.zip",
+      "paths": [
+        "KORANT_V51_A32_OPUS_NIHAI/KANIT/KALIBRASYON/siege_v2.json",
+        "KORANT_V51_A32_OPUS_NIHAI/KANIT/KALIBRASYON/SIEGE_v2.json"
+      ]
+    }
+  ],
+  "ana_manifest": 687,
+  "opus_manifest": 123,
+  "opus_degisen_manifest": 114,
+  "opus_ortusen_yollar": [
+    "oyun-son/js/audio.js",
+    "oyun-son/js/b2d-sancak.js",
+    "oyun-son/js/b2d-y1.js",
+    "oyun-son/js/b2d-y2.js",
+    "oyun-son/js/b2d-y3.js",
+    "oyun-son/js/b2d-y4.js",
+    "oyun-son/js/b2d-yb.js",
+    "oyun-son/js/combat.js",
+    "oyun-son/js/p26-savas-png.js",
+    "oyun-son/js/sfx.js",
+    "oyun-son/js/ui-battle.js",
+    "oyun-son/js/ui-erisim.js",
+    "oyun-son/js/ui-ses.js",
+    "oyun-son/js/yaratik2d.js"
+  ],
+  "neon_yama_kuru_kontrol": {
+    "01_UYGULANABILIR_YAMALAR/NEON_V51_BIRLESIK_UI_SES.patch": {
+      "returncode": 1,
+      "stderr": "error: patch failed: oyun-son/js/ui-ses.js:117\nerror: oyun-son/js/ui-ses.js: patch does not apply\n"
+    },
+    "01_UYGULANABILIR_YAMALAR/index.html.patch": {
+      "returncode": 0,
+      "stderr": ""
+    },
+    "01_UYGULANABILIR_YAMALAR/js_audio.js.patch": {
+      "returncode": 0,
+      "stderr": ""
+    },
+    "01_UYGULANABILIR_YAMALAR/js_ui-ses.js.patch": {
+      "returncode": 1,
+      "stderr": "error: patch failed: oyun-son/js/ui-ses.js:117\nerror: oyun-son/js/ui-ses.js: patch does not apply\n"
+    }
+  },
+  "not": "Dosya/manifest ve izole teknik taban kontrolü; savaş, tarayıcı ve nihai kabul değildir."
+}

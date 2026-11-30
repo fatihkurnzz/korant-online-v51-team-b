@@ -1,0 +1,232 @@
+{
+ "gelen": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18"
+ ],
+ "eksik": [],
+ "ayrinti": {
+  "04": [
+   {
+    "yukleme": "0034f0c1-KORANT_V51_FABLE_NIHAI_04of18.zip",
+    "bayt": 29685713,
+    "limit": true,
+    "crc": true,
+    "kayit": 3,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "10": [
+   {
+    "yukleme": "1aba7aba-KORANT_V51_FABLE_NIHAI_10of18.zip",
+    "bayt": 27372217,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "08": [
+   {
+    "yukleme": "1def01d4-KORANT_V51_FABLE_NIHAI_08of18.zip",
+    "bayt": 29789853,
+    "limit": true,
+    "crc": true,
+    "kayit": 5,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "18": [
+   {
+    "yukleme": "3378cdd2-KORANT_V51_FABLE_NIHAI_18of18.zip",
+    "bayt": 24262179,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "07": [
+   {
+    "yukleme": "4ae5a75d-KORANT_V51_FABLE_NIHAI_07of18.zip",
+    "bayt": 29691621,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "12": [
+   {
+    "yukleme": "501fb8c5-KORANT_V51_FABLE_NIHAI_12of18.zip",
+    "bayt": 29669181,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "06": [
+   {
+    "yukleme": "5b5e8186-KORANT_V51_FABLE_NIHAI_06of18.zip",
+    "bayt": 29734630,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "14": [
+   {
+    "yukleme": "5c3a591d-KORANT_V51_FABLE_NIHAI_14of18.zip",
+    "bayt": 21821959,
+    "limit": true,
+    "crc": true,
+    "kayit": 1,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "13": [
+   {
+    "yukleme": "6e2e045d-KORANT_V51_FABLE_NIHAI_13of18.zip",
+    "bayt": 28199491,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "05": [
+   {
+    "yukleme": "9076c89a-KORANT_V51_FABLE_NIHAI_05of18.zip",
+    "bayt": 29738945,
+    "limit": true,
+    "crc": true,
+    "kayit": 3,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "17": [
+   {
+    "yukleme": "98c4ce45-KORANT_V51_FABLE_NIHAI_17of18.zip",
+    "bayt": 26761969,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "16": [
+   {
+    "yukleme": "9dfdeec0-KORANT_V51_FABLE_NIHAI_16of18.zip",
+    "bayt": 27242912,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "15": [
+   {
+    "yukleme": "aad633c7-KORANT_V51_FABLE_NIHAI_15of18.zip",
+    "bayt": 29116036,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "09": [
+   {
+    "yukleme": "c2fbb774-KORANT_V51_FABLE_NIHAI_09of18.zip",
+    "bayt": 29016018,
+    "limit": true,
+    "crc": true,
+    "kayit": 3,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "11": [
+   {
+    "yukleme": "c70d756e-KORANT_V51_FABLE_NIHAI_11of18.zip",
+    "bayt": 29364016,
+    "limit": true,
+    "crc": true,
+    "kayit": 2,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "03": [
+   {
+    "yukleme": "e2e526d3-KORANT_V51_FABLE_NIHAI_03of18.zip",
+    "bayt": 29731942,
+    "limit": true,
+    "crc": true,
+    "kayit": 3,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "01": [
+   {
+    "yukleme": "f24d45c3-KORANT_V51_FABLE_NIHAI_01of18.zip",
+    "bayt": 29810313,
+    "limit": true,
+    "crc": true,
+    "kayit": 35,
+    "hatali": [],
+    "eksik": []
+   },
+   {
+    "yukleme": "fe6208f8-KORANT_V51_FABLE_NIHAI_01of18.zip",
+    "bayt": 29810313,
+    "limit": true,
+    "crc": true,
+    "kayit": 35,
+    "hatali": [],
+    "eksik": []
+   }
+  ],
+  "02": [
+   {
+    "yukleme": "fcbc19bb-KORANT_V51_FABLE_NIHAI_02of18.zip",
+    "bayt": 29744821,
+    "limit": true,
+    "crc": true,
+    "kayit": 3,
+    "hatali": [],
+    "eksik": []
+   }
+  ]
+ }
+}

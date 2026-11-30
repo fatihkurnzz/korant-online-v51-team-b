@@ -1,0 +1,12 @@
+{"yontem":"Gerçek Chromium (Playwright), yerel derleme, 880×406 ve 667×375; Fable ekran görüntülerini tek tek inceledi. Kanıt: kanit/tarayici/cekim (güncel), cekim_neon (Neon stili denemesi).",
+"incelenen":[
+{"ekran":"Elentha başkenti (HUD)","boyut":"880×406","sonuc":"UYGUN","not":"Üst çubuk, kaynaklar, bina etiketleri, sohbet, alt menü ve SAVAŞ düğmesi okunaklı; mavi/altın kimlik."},
+{"ekran":"Kragmir başkenti (HUD)","boyut":"880×406","sonuc":"UYGUN","not":"Aynı yerleşim, kızıl/demir kimlik; iki halk açıkça ayrışıyor."},
+{"ekran":"Çanta","boyut":"880×406, iki halk","sonuc":"UYGUN"},
+{"ekran":"Görevler (Ana Görevler ağacı)","boyut":"880×406, iki halk","sonuc":"UYGUN","not":"Kragmir'de yan sekmeler mavi-yeşil tonda (P3 tutarsızlık)."},
+{"ekran":"Ayarlar","boyut":"667×375","sonuc":"KÜÇÜK KUSUR","not":"Erişilebilirlik sekmesinin alt yazısı üç satır (B-16)."},
+{"ekran":"Han (iç mekân)","boyut":"880×406","sonuc":"UYGUN","not":"Ses testi sırasında görüldü."},
+{"ekran":"1-1 savaşı (açılış → zafer)","boyut":"880×406, iki halk","sonuc":"İŞLEVSEL GEÇTİ","not":"Sonuç ekranı ve zafer durumu otomasyonla doğrulandı; savaş sahnesinin görüntüsü ayrıca incelenmedi."}
+],
+"cekildi_incelenmedi":["karakter","shop","settings 880","anvil","premium","rehber","bag/karakter/shop 667"],
+"dogrulanamayan":["108 P35 referansıyla ekran ekran yerleşim eşlemesi","zindan, boss, Dünya Baskını, Sancak, Anıt, Hisar, Kristal savaş ekranları","klan/sosyal/sıralama ekranları","1180×820","İngilizce arayüz","gerçek cihaz"]}
