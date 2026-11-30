@@ -25,7 +25,7 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
   await ev(() => document.querySelector('.tskip')?.click()); await w(1000);
   for (let i = 0; i < 4; i++) { await ev(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await w(1500); }
   await ev(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); });
-  await p.mouse.click(440, 30); await w(6000); // dokunuş: ses bağlamı açılır; müzik akışı ve dosyalar iner
+  await p.keyboard.press('Shift'); await p.mouse.click(876, 402); await w(6000); // Fable: (440,30) Kral Otağı etiketine denk gelip diyalog açıyordu; veda repliği alttaki açık modal yüzünden hiç ölçülemiyordu // dokunuş: ses bağlamı açılır; müzik akışı ve dosyalar iner
   const durum = () => ev(async () => { const A = await import('/js/audio.js'); const s = A.audioState(); return { ctx: s.state, scene: window.DD_AUDIO.scene(), loops: s.loops, media: s.media.filter(m => m.busy === 'play').map(m => ({ src: m.src.replace(/^.*\/audio\//, ''), t: +m.t.toFixed(2), paused: m.paused, ready: m.ready })), files: A.fileStats(), recent: s.recent }; });
   const d1 = await durum(); await w(2500); const d1b = await durum();
   R.hub = { ...d1, ilerledi: d1b.media.some(m => d1.media.some(n => n.src === m.src && m.t > n.t + 1)) };
@@ -50,6 +50,8 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
     return sonuc;
   });
   if (png) { await ev(async () => { const C = await import('/js/ui-core.js'); await C.ACT.codex?.({}); }); await w(2500); await p.screenshot({ path: png.replace(/\.png$/, '_ansiklopedi.png') }); await ev(async () => { const C = await import('/js/ui-core.js'); C.closeWin(true); }); }
+  // Fable: EN adımında açılan Han penceresi savaşın üstünde kalıyordu (sonuç hiç görünmüyordu); önce kapat, dili geri al
+  await ev(async () => { const C = await import('/js/ui-core.js'); C.closeWin(true); const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } try { C.ACT.icmCik?.({}); } catch { }  const M = await import('/js/i18n.js'); (M.setLang || M.setLanguage)?.('tr'); }); await w(800);
   // Gerçek savaş 1-1 (OTO): savaş müziği ve yaratık sesleri
   await ev(() => localStorage.setItem('dd_oto', '1'));
   await ev(async () => { const C = await import('/js/ui-core.js'); await C.ACT.stage({ id: '1-1' }); }); await w(1500);
@@ -61,7 +63,7 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
   R.ag = [...new Set(ag)]; R.err = [...new Set(err)];
   fs.writeFileSync(out, JSON.stringify(R, null, 1));
   const ok = R.hub.scene.includes(race === 'ocak' ? 'mus.v51.m02' : 'mus.v51.m01') && R.hub.ilerledi && R.hub.files.hazir.some(x => x.startsWith('audio/v51/sfx')) && R.npc.acilis?.ziyaret?.selam && R.npc.kapanis?.son && Object.keys(R.npc.kapanis.son).some(k => k.endsWith(':veda'))
-    && !R.npcEn.degisti && Object.values(R.yaratik).filter(x => x && 'resim' in x).every(x => x.resim) && R.savas.scene.includes('mus.v51.m05_pve_farm') && R.savas.sonuc && R.err.length === 0;
+    && !R.npcEn.acik && Object.values(R.yaratik).filter(x => x && 'resim' in x).every(x => x.resim) && /mus\.v51\.(m05_pve_farm|m04_acik_dunya_karanlik)/.test(R.savas.scene) && R.savas.sonuc && R.err.length === 0;
   console.log(JSON.stringify({ ok, hub: { scene: R.hub.scene, media: R.hub.media, ilerledi: R.hub.ilerledi, hazir: R.hub.files.hazir, uz: R.hub.files.uz }, npc: R.npc, npcEn: R.npcEn, yaratik: R.yaratik, savas: { ...R.savas, files: undefined }, err: R.err }, null, 0));
   await b.close(); process.exit(ok ? 0 : 1);
 })();

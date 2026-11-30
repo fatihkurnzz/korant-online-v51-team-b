@@ -533,7 +533,9 @@ export function v51Muzik({ place, faction, phase, tur, zemin, mod, bolge } = {})
     case 'hub': case 'carsi': return f === 'sancak' ? 'm01_elentha_baskent' : 'm02_kragmir_baskent';
     case 'icm': return tur === 'han' ? 'm14_han' : f === 'sancak' ? 'm01_elentha_baskent' : 'm02_kragmir_baskent';
     case 'boss': return mod && V51_MOD_MUZIK[mod] && !['depth', 'rift', 'kule', 'well', 'akin'].includes(mod) ? V51_MOD_MUZIK[mod] : 'm07_boss';
-    case 'battle': return V51_MOD_MUZIK[mod] || (zemin ? 'm06_zindan' : bolge >= 4 || night ? 'm04_acik_dunya_karanlik' : 'm05_pve_farm');
+    // V51 (Fable): 'zemin' her savaşta dolu bir kimliktir (vahran, kulgecit…); zindan zeminleri 'z' ile başlar (savas-arka.js ZINDAN_BG).
+    // Önceki koşul (zemin ? …) her zaman doğruydu: bölge savaşlarının hepsinde zindan ezgisi çalıyor, m05/m04 hiç çalmıyordu.
+    case 'battle': return V51_MOD_MUZIK[mod] || (typeof zemin === 'string' && /^z/.test(zemin) ? 'm06_zindan' : bolge >= 4 || night ? 'm04_acik_dunya_karanlik' : 'm05_pve_farm');
     default: return null;
   }
 }
