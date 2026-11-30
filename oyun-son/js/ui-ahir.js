@@ -9,6 +9,7 @@ import { dayKey } from '../shared/content.js';
 import { icmKur, icmBinaKapat, gozHtml, icmSoz } from './ic-mekan.js';
 import { p24KitKur } from './ui-kaplama.js'; // P33: ortak kabuk kiti (çerçeve, başlık, kapat) bu katmanda da yüklensin
 import { COMPANIONS, MAX_LV, FEEDS_PER_DAY, FEED_XP, feedCost, xpNeed, statsAt } from '../shared/ahir.js';
+import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 // ---------- Ortak tam ekran katmanı (Ahır, Han, Zafer Anıtı) ----------
 let ov = null, onClose = null;
@@ -84,7 +85,7 @@ function cardHtml([id, C]) {
   }
   const need = xpNeed(lv), xp = o ? (max ? 100 : Math.min(100, 100 * (o.xp || 0) / need)) : 0;
   return `<article class="ka-card${act ? ' act' : ''}${o ? '' : ' kapali'}${lockLv ? ' kilit' : ''}">
-    <div class="ka-top"><div class="ka-por"><img src="${C.img}" alt="${esc(C.name)}" width="512" height="512" decoding="async"><em class="ka-lv">${o ? `Sv. ${lv}` : `Sv. ${C.lvReq}+`}</em></div>
+    <div class="ka-top"><div class="ka-por"><img ${gp(C.img)} alt="${esc(C.name)}" width="512" height="512" decoding="async"><em class="ka-lv">${o ? `Sv. ${lv}` : `Sv. ${C.lvReq}+`}</em></div>
     <div class="ka-inf"><h3>${esc(C.name)}</h3>${statsHtml(id, lv, !!o)}</div></div>
     <p class="ka-sk">${esc(C.skill.desc)}</p>
     <div class="ka-xp" title="Yoldaş deneyimi"><span><i style="width:${xp}%"></i></span><small>${o ? (max ? 'En üst seviye' : `${o.xp || 0} / ${need} XP`) : 'Açılmadı'}</small></div>

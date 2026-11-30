@@ -2,7 +2,7 @@
 // İkonlar game-icons.net katkıcılarınındır (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/); tam liste public/CREDITS.md.
 // Değerler 512×512 görüş kutusunda tek yol verisidir (noktalar tam sayıya yuvarlanmıştır); renk CSS fill ile verilir.
 import { itemBase } from '../shared/items.js';
-import { OWN_GLYPHS, OWN_ICONS, VARIANT_MARKS } from './item-icons-ozgun.js'; // esya2: yeni silah türlerinin özgün simgeleri; esya3: varyant süsleri
+import { OWN_GLYPHS, OWN_ICONS, VARIANT_MARKS } from './svg-veri.js'; // eski item-icons-ozgun.js (DOSYA_SINIRI.md); // esya2: yeni silah türlerinin özgün simgeleri; esya3: varyant süsleri
 import { MAP as PNG_MAP, esyaUrl } from './esya-png.js'; // GPT Paket 2 raster eşya simgeleri
 export const ITEM_ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas"];
 // Oyundaki bütün game-icons.net ikonlarının (yetenek + eşya + arayüz) yazarları: "Emeği geçenler" penceresi için
@@ -361,7 +361,8 @@ export const newPngUrl = b => {
   try { const t = atob(s), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return (NEW_URL[k] = URL.createObjectURL(new Blob([a], { type: 'image/webp' }))); }
   catch { return (NEW_URL[k] = 'data:image/webp;base64,' + s); }
 };
-export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2-silah.js'), import('./esya2-taki.js'), import('./esya2-zirh.js')].map(p => p.then(m => { Object.assign(NEW, m.default); return true; }, () => false)))
+// Dosya sınırı (docs/fable/DOSYA_SINIRI.md): üç paket hep birlikte istendiğinden tek modülde (js/esya2.js = silah + takı + zırh, aynı baytlar)
+export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2.js')].map(p => p.then(m => { Object.assign(NEW, m.default); return true; }, () => false)))
   .then(r => { if (typeof window !== 'undefined' && r.some(Boolean)) window.dispatchEvent(new Event('dd-esya2')); return r; });
 // P26 O15: eskiden sayfa yüklenince 1,2 sn sonra iniyordu (4,6 MB, açılışta); artık ilk itemIcon/newPngKey çağrısında (Çanta, Karakter, Örs…).
 export const itemPng = b => {

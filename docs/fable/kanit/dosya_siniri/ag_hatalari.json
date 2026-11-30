@@ -1,0 +1,1158 @@
+{
+ "port": "8772",
+ "halklar": {
+  "sancak": {
+   "adim": {
+    "giris": false,
+    "olustur": true,
+    "hub": "sancak",
+    "iskeletli_model": true,
+    "dev": {
+     "dev.level": true,
+     "dev.unlock": true,
+     "dev.give": true,
+     "dev.gear": true,
+     "dev.kit": true,
+     "dev.energy": true,
+     "clan.create": true
+    }
+   },
+   "istek": 783,
+   "paket_dosyalari_indi": [
+    "/js/amblem-glif-png.js",
+    "/js/esya2.js",
+    "/js/gp-p27-yakut.js",
+    "/js/gp-p28-ahir.js",
+    "/js/gp-p28-anit.js",
+    "/js/gp-p28-han.js",
+    "/js/gp-silah.js",
+    "/js/hub2d-grafik5-veri.js",
+    "/js/p23-acilis-png.js",
+    "/js/svg-veri.js",
+    "/models/anims/paket.json",
+    "/models/characters/paket.json",
+    "/models/glb-paket.js",
+    "/vendor/three/addons.js"
+   ],
+   "ag": [],
+   "konsol": [],
+   "istisna": [],
+   "son_gorsel": {
+    "kirik": [],
+    "bekleyen": []
+   },
+   "ekran_sayisi": 53,
+   "acilan": 49,
+   "ekran_istisna": [],
+   "kirik_gorsel": [],
+   "dolmamis_paket_gorseli": [],
+   "savas": [
+    {
+     "ad": "stage",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "arena",
+     "bas": "basladi",
+     "sonuc": true,
+     "yeni": 0
+    },
+    {
+     "ad": "banner",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "anit",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "depth",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "kule",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "well",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "siege",
+     "bas": "basladi",
+     "sonuc": true,
+     "yeni": 0
+    }
+   ],
+   "ekran": [
+    {
+     "e": "bag",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 118,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "karakter",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 132,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "party",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 132,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "quests",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "shop",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "clan",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "mail",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "market",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 24,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "pazar",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 24,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "settings",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "rank",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 15,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "friends",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "notifs",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "calendar",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 4,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "codex",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "rehber",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "achs",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "titles",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "premium",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "profile",
+     "r": "ok",
+     "gor": "modal",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "server",
+     "r": "ok",
+     "gor": "modal",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "wheel",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 3,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "anvil",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 126,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "mine",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 9,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "iksir",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 3,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "monument",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "karaborsa",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 8,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "tuccar",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "yashka",
+     "r": "ok",
+     "gor": "modal",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "meydan",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 7,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "nobet",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "baskin",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "destan",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "diyarMap",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "gate",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "hall",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "balik",
+     "r": "ok",
+     "gor": "modal",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "season",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "reports",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "news",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "onlineOpen",
+     "r": "ok",
+     "gor": "modal",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "starterOpen",
+     "r": "ok",
+     "gor": "modal",
+     "img": 4,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "yakutMenu",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 6,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "premiumMenu",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "supportMenu",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "han",
+     "r": "ok",
+     "gor": "yok",
+     "img": 5,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "ahir",
+     "r": "ok",
+     "gor": "yok",
+     "img": 3,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "zaferAniti",
+     "r": "ok",
+     "gor": "yok",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "anit",
+     "r": "ok",
+     "gor": "modal",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "otag",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 5,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "clanhq",
+     "r": "ok",
+     "gor": "yok",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "erisim",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "questLog",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    }
+   ],
+   "hata": 0
+  },
+  "ocak": {
+   "adim": {
+    "giris": false,
+    "olustur": true,
+    "hub": "ocak",
+    "iskeletli_model": true,
+    "dev": {
+     "dev.level": true,
+     "dev.unlock": true,
+     "dev.give": true,
+     "dev.gear": true,
+     "dev.kit": true,
+     "dev.energy": true,
+     "clan.create": true
+    }
+   },
+   "istek": 779,
+   "paket_dosyalari_indi": [
+    "/js/amblem-glif-png.js",
+    "/js/esya2.js",
+    "/js/gp-p27-yakut.js",
+    "/js/gp-p28-ahir.js",
+    "/js/gp-p28-anit.js",
+    "/js/gp-p28-han.js",
+    "/js/gp-silah.js",
+    "/js/hub2d-grafik5-veri.js",
+    "/js/p23-acilis-png.js",
+    "/js/svg-veri.js",
+    "/models/anims/paket.json",
+    "/models/characters/paket.json",
+    "/models/glb-paket.js",
+    "/vendor/three/addons.js"
+   ],
+   "ag": [],
+   "konsol": [],
+   "istisna": [],
+   "son_gorsel": {
+    "kirik": [],
+    "bekleyen": []
+   },
+   "ekran_sayisi": 53,
+   "acilan": 49,
+   "ekran_istisna": [],
+   "kirik_gorsel": [],
+   "dolmamis_paket_gorseli": [],
+   "savas": [
+    {
+     "ad": "stage",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "arena",
+     "bas": "basladi",
+     "sonuc": true,
+     "yeni": 0
+    },
+    {
+     "ad": "banner",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "anit",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "depth",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "kule",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "well",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    },
+    {
+     "ad": "siege",
+     "bas": "basladi",
+     "sonuc": false,
+     "yeni": 0
+    }
+   ],
+   "ekran": [
+    {
+     "e": "bag",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 118,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "karakter",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 132,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "party",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 132,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "quests",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "shop",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "clan",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "mail",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "market",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 24,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "pazar",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 24,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "settings",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "rank",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 15,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "friends",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "notifs",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "calendar",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 4,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "codex",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "rehber",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "achs",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "titles",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "premium",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "profile",
+     "r": "ok",
+     "gor": "modal",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "server",
+     "r": "ok",
+     "gor": "modal",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "wheel",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 3,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "anvil",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 126,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "mine",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 9,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "iksir",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 3,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "monument",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "karaborsa",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 8,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "tuccar",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "yashka",
+     "r": "ok",
+     "gor": "modal",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "meydan",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 7,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "nobet",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "baskin",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "destan",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "diyarMap",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "gate",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "hall",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "balik",
+     "r": "ok",
+     "gor": "modal",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "season",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "reports",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "news",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "onlineOpen",
+     "r": "ok",
+     "gor": "modal",
+     "img": 2,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "starterOpen",
+     "r": "ok",
+     "gor": "modal",
+     "img": 4,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "yakutMenu",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 6,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "premiumMenu",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "supportMenu",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "han",
+     "r": "ok",
+     "gor": "yok",
+     "img": 5,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "ahir",
+     "r": "ok",
+     "gor": "yok",
+     "img": 3,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "zaferAniti",
+     "r": "ok",
+     "gor": "yok",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "anit",
+     "r": "ok",
+     "gor": "modal",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "otag",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 5,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "clanhq",
+     "r": "ok",
+     "gor": "yok",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "erisim",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 0,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    },
+    {
+     "e": "questLog",
+     "r": "ok",
+     "gor": "pencere",
+     "img": 1,
+     "kirik": [],
+     "bekleyen": [],
+     "yeni": 0
+    }
+   ],
+   "hata": 0
+  }
+ },
+ "toplam_hata": 0
+}

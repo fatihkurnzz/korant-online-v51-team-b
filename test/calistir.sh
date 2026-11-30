@@ -7,7 +7,7 @@ set -u
 KOK="$(cd "$(dirname "$0")/.." && pwd)"; OYUN="$KOK/oyun-son"; LOG="$KOK/test/son-kosu"; mkdir -p "$LOG"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"; [ -n "${SRV:-}" ] && kill $SRV 2>/dev/null' EXIT
 HATA=0; sonuc(){ printf '%-44s %s\n' "$1" "$2" | tee -a "$LOG/ozet.txt"; [ "$2" = GECTI ] || HATA=1; }
-: > "$LOG/ozet.txt"
+: > "$LOG/ozet.txt"; : > "$LOG/atlanan.txt"
 NODE="node --experimental-default-type=module"
 
 # 1) Sözdizimi: her JS'i .mjs kopyası üzerinden denetle (.js'te sessiz geçebiliyor)
@@ -16,6 +16,9 @@ n=0; bad=0; while IFS= read -r f; do n=$((n+1)); cp "$f" "$TMP/x.mjs"; node --ch
 
 # 2) Göreli import çözümü
 node --experimental-vm-modules "$KOK/test/statik/importlar.mjs" "$OYUN" >"$LOG/import.txt" 2>&1 && sonuc "Göreli importlar" GECTI || sonuc "Göreli importlar" KALDI
+
+# 2b) Dosya sınırı: yayımlanan dosya ≤ 511, eksik başvuru yok, paket bütünlüğü (docs/fable/DOSYA_SINIRI.md)
+node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 && sonuc "Dosya sınırı ($(find "$OYUN" -type f -not -path '*/_tasarim/*' | wc -l)/511) + başvurular" GECTI || sonuc "Dosya sınırı + başvurular" KALDI
 
 # 3) V49/A01 kabul testleri (tek kök)
 for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST KORANT_V32_HISAR_SINIR_TEST KORANT_V33_KRISTAL_TEST KORANT_V34_KRISTAL_TEKNIK_TEST KORANT_V35_KRISTAL_MULTI_ROOM_TEST KORANT_V36_EKONOMI_TEST KORANT_V11_PVP_DISPATCH; do
@@ -33,12 +36,16 @@ timeout 120 $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oy
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
   timeout 170 $NODE "$t" "$OYUN" >"$LOG/$b.log" 2>&1 && sonuc "birim/$b" GECTI || sonuc "birim/$b" KALDI; done
 
-# 5b) Kayıt/replay uyumu: eski motor sürümleriyle başlamış savaşlar yeni motorda birebir (yerel Git'teki taban commitleri)
+# 5b) Kayıt/replay uyumu (git GEREKMEZ): V11/V19/V82/V90 motorlarıyla gerçek battle.start dispatch'iyle başlamış 1024 savaş kaydı
+#     (test/uyum/kayitlar/*.json.gz) güncel motorda kendi setup.v'leriyle yeniden oynatılır; özet ve olay akışı sha256'sı aynı olmalı.
+timeout 170 $NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" >"$LOG/replay_kayit.json" 2>&1 && sonuc "Replay kayıtları V11/V19/V82/V90 → güncel motor" GECTI || sonuc "Replay kayıtları → güncel motor" KALDI
+
+# 5c) İsteğe bağlı ek: git geçmişi varsa eski kaynaktan CANLI üretilen savaşlarla aynı karşılaştırma (yoksa sessizce atlanır)
 for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}; c=${cift#*:}
-  [ -n "$c" ] || c=$(cd "$KOK" && git log --format=%h --grep='ortak mekanik tabani TUR38' -1)
-  mkdir -p "$TMP/$ad"; if (cd "$KOK" && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
-    timeout 170 $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu $ad → güncel motor" GECTI || sonuc "Replay uyumu $ad" KALDI
-  else printf '%-44s %s\n' "Replay uyumu $ad" "ENGELLI (taban commit yok)" | tee -a "$LOG/ozet.txt"; fi; done
+  [ -n "$c" ] || c=$(cd "$KOK" && git log --format=%h --grep='ortak mekanik tabani TUR38' -1 2>/dev/null)
+  mkdir -p "$TMP/$ad"; if [ -n "$c" ] && (cd "$KOK" && git cat-file -e "$c^{commit}" 2>/dev/null && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
+    timeout 170 $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu (git, canlı) $ad → güncel motor" GECTI || sonuc "Replay uyumu (git, canlı) $ad" KALDI
+  else echo "replay_uyum $ad: git geçmişi/commit yok, isteğe bağlı adım atlandı" >>"$LOG/atlanan.txt"; fi; done
 
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 [ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
@@ -48,7 +55,10 @@ else printf '%-44s %s\n' "Sunucu + PostgreSQL" "ATLANDI (PostgreSQL yok)" | tee 
 
 # 7) İsteğe bağlı tarayıcı turu
 if [ "${1:-}" = tarayici ]; then
-  python3 -m http.server 8765 -d "$OYUN" >/dev/null 2>&1 & SRV=$!; sleep 1
+  # PORT: tarayıcı testleri bu kapıya bağlanır (varsayılan 8765). Kapıda zaten bir sunucu yanıt veriyorsa yenisi açılmaz.
+  export PORT="${PORT:-8765}"
+  if ! curl -sf -o /dev/null "http://localhost:$PORT/index.html"; then python3 -m http.server "$PORT" -d "$OYUN" >/dev/null 2>&1 & SRV=$!; sleep 1
+  else curl -sf "http://localhost:$PORT/js/main.js" | cmp -s - "$OYUN/js/main.js" && curl -sf "http://localhost:$PORT/index.html" | cmp -s - "$OYUN/index.html" || sonuc "Kapı $PORT bu ağacı sunmuyor (index.html/main.js farklı)" KALDI; fi
   for r in sancak ocak; do timeout 175 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
     node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done

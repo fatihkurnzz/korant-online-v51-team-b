@@ -7,14 +7,17 @@ import { wind, patchStd, Batch, batchMaterial, bakeRigid, blobField, flameMateri
 import { weaponGlow, armorGlow, GLOW_LEVELS, EVENT_FX } from './fx-table.js';
 import { swingArc, whirlRing, play as fxPlay } from './fx.js';
 import { buildCharHead, applyBody } from './gorunus.js';
-import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js'; // oyuncunun seçtiği görünüş (model.char): kafa, yüz, saç, sakal, vücut, boy
+import { GLTFLoader } from '../vendor/three/addons.js'; // oyuncunun seçtiği görünüş (model.char): kafa, yüz, saç, sakal, vücut, boy
 import { buildBackdrop, LIGHT as PHOTO_LIGHT } from './savas-arka.js'; // 22 Kas: savaş arka plan resimleri
 export { slashArc, whirlRing, projectile, meteorStrike, shockwave, healAura } from './fx.js'; // efektler fx.js'e taşındı (eski içe aktarmalar çalışsın)
 
 // Hazır silah modelleri (glTF): yüklenene dek prosedürel model kullanılır. Uzun Mızrak (kind 'scythe'):
 // models/weapons/lance.glb (kullanıcının modeli, ~8 bin üçgene indirildi). Model +Y boyunca durur; sap z boyuna çevrilir.
 // Deneme linki: .glb dosyası sunulamadığından model base64 .js modülü olarak gelir (yalnız yayın kopyası)
-const loadGLB = (url, cb) => import('../' + url + '.js').then(m => { const s = atob(m.default), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); new GLTFLoader().parse(b.buffer, '', cb, () => {}); }).catch(() => {});
+// Dosya sınırı (docs/fable/DOSYA_SINIRI.md): 14 GLB tek modülde (models/glb-paket.js; anahtar = eski yol, base64 aynı). glbYukle() hepsini
+// aynı anda istediğinden ağ davranışı aynıdır (eskiden 14 modül aynı anda inerdi).
+const GLB_PAKET = 'models/glb-paket.js';
+const loadGLB = (url, cb) => import('../' + GLB_PAKET).then(m => { const s = atob(m.default[url]), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); new GLTFLoader().parse(b.buffer, '', cb, () => {}); }).catch(() => {});
 const GLB_W = {};
 const glbLance = () => loadGLB('models/weapons/lance.glb', g => {
   let geo = null; g.scene.traverse(o => { if (o.isMesh && !geo) geo = o.geometry; });

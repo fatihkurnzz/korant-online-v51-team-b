@@ -3,7 +3,7 @@
 // çevrimdışı deneme kipinde (LOCAL) hesap yerel olduğundan düğme "Oyuna gir" der.
 import { LOCAL, hasToken } from './api.js';
 import { SERVER } from '../shared/content.js';
-import PNG from './p23-sunucu-png.js'; // sunucu ekranı görselleri (WebP base64)
+import { SUNUCU as PNG } from './p23-acilis-png.js'; // eski p23-sunucu-png.js (DOSYA_SINIRI.md); // sunucu ekranı görselleri (WebP base64)
 
 // P23 G1: dört sunucu görünür; yalnız Ares gerçekten çalışır (shared/content.js SERVER). Karar yok: Zeus/Hera seçilebilir ama
 // giriş Ares'e yönlenir (seçilince not düşer); Titan kapalıdır, seçilemez. Çoklu sunucu mantığı 2C-5'te; burası yalnız görünüş.

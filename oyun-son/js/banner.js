@@ -1,7 +1,7 @@
 // Klan sancağı ve pelerininin çizimi: 2B sancak (SVG), pelerin önizlemesi (SVG) ve 3B pelerinin kumaş dokusu (tuval).
 // Renkler ve amblem kimlikleri shared/clan.js tablolarından, amblem şekilleri emblems.js'ten (game-icons.net) gelir.
 import { BANNER_PAIRS, CAPE_COLORS, CAPE_STEPS, EMBLEMS, validBanner } from '../shared/clan.js';
-import { EMBLEM_PATHS } from './emblems.js';
+import { EMBLEM_PATHS } from './svg-veri.js'; // eski emblems.js (DOSYA_SINIRI.md)
 
 const ok = b => validBanner(b) && !!EMBLEM_PATHS[b.s];
 // Sancak: sivri uçlu flama, zemin + desen renginde iç kenar + amblem. cls: 'xs' | 'sm' | 'md' | 'lg' (klan.css)

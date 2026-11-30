@@ -1,0 +1,37 @@
+{
+ "gecti": true,
+ "yayin_dosya": 500,
+ "sinir": 511,
+ "sinif": {
+  "kalip": 157,
+  "dogrudan": 342,
+  "yok": 1
+ },
+ "basvurusuz": [
+  "fonts/OFL.txt"
+ ],
+ "istisna": [
+  {
+   "kaynak": "shared/minidizi.js",
+   "ref": "video/bolum-*.mp4",
+   "neden": "Mini Dizi videoları henüz yok; ui-minidizi.js video yüklenemezse \"Bu bölüm yakında\" yer tutucusunu gösterir (shared/minidizi.js SERIES)"
+  }
+ ],
+ "paket_uyesi": 61,
+ "arsivle_bayt_esit": 79,
+ "aile": {
+  "b2d paketleri (yaratik2d.js YARATIK; p26 → p26-savas-png.js)": 13,
+  "V51 müzik (sfx.js; .ogg+.m4a)": 36,
+  "V51 ortam (sfx.js V51_AMB_ESLEME; .ogg+.m4a)": 44,
+  "eski müzik (sfx.js MUZ; .ogg+.mp3)": 8,
+  "V51 ses kümeleri (sfx, npc; .ogg+.m4a)": 6,
+  "iç mekânlar (ic-mekan.js mekanYol)": 13,
+  "şehir sahneleri (hub2d.js ODAK; sahne+atlas)": 10,
+  "3B eşya simgeleri (items.js ITEM_GLB → img/items3d)": 13,
+  "3B eşya modelleri (models.js GLB_ITEM → glb-paket)": 14,
+  "başlangıç silahı görselleri (items.js STARTER_WEAPONS)": 8,
+  "yakut paketi görselleri (ui-odeme.js YAKUT_IMG)": 6,
+  "ahır/han görselleri (shared veri)": 10
+ },
+ "hata": []
+}

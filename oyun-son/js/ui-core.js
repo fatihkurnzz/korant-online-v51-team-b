@@ -1,7 +1,7 @@
 // Arayüz çekirdeği: ortak yardımcılar, tıklama yönlendirme, pencere ve modal sistemi, eşya/portre parçaları.
 // Arayüz kural hesaplamaz: gösterim için shared/ tablolarını okur, her değişikliği api.act ile sunucuya sorar.
 import { rankName } from '../shared/rutbe.js';
-import { url as g5url } from './grafik5-png.js';
+import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
 import { S, act, now } from './api.js';
 import { CLASSES, ENERGY, UNLOCK, SHARDS, PREMIUM, TITLES, FACTION_BONUS, bonusLines, xpNeed, SERVER, FACTIONS, WAR_BONUS } from '../shared/content.js';
 import { KINGDOM } from '../shared/realm.js';

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # V51 teslim paketi: depodaki çalıştırılabilir kaynak, birbirinden BAĞIMSIZ açılabilen ZIP parçalarına (her biri < 30.000.000 bayt).
-# İçerik: oyun-son/ (_tasarim hariç; yalnız _tasarim/araclar), sunucu/ (node_modules hariç), test/ (node_modules hariç), tools/, docs/,
+# İçerik: oyun-son/ (_tasarim hariç; yalnız _tasarim/araclar ve _tasarim/arsiv), sunucu/ (node_modules hariç), test/ (node_modules hariç), tools/, docs/,
 # CLAUDE.md, README.md ve TESLIM_RAPORU.md. Her parçada kendi MANIFEST'i (SHA-256) ve tüm parçaların ortak MANIFEST_TUM.json'u bulunur.
 # Kullanım: python3 -I tools/teslim_paketle.py <depo_kökü> <çıktı_klasörü>
 import sys, os, zipfile, hashlib, json, time
@@ -10,7 +10,8 @@ DAHIL = ['oyun-son', 'sunucu', 'test', 'tools', 'docs', 'CLAUDE.md', 'README.md'
 def atla(rel):
     p = rel.split('/')
     if 'node_modules' in p or p[-1] in ('.DS_Store',) or 'son-kosu' in p: return True
-    if rel.startswith('oyun-son/_tasarim/') and not rel.startswith('oyun-son/_tasarim/araclar/'): return True
+    # _tasarim/arsiv: dosya sınırı için yayından çıkarılan/birleştirilen özgün dosyalar (docs/fable/DOSYA_SINIRI.md) — kaynak olarak teslim edilir
+    if rel.startswith('oyun-son/_tasarim/') and not rel.startswith(('oyun-son/_tasarim/araclar/', 'oyun-son/_tasarim/arsiv/')): return True
     return False
 dosyalar = []
 for d in DAHIL:
