@@ -91,6 +91,17 @@ function turnuva(L,Nt,offK){const B=[];for(const a of paths)for(const pr of PROF
   for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<Nt;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,offK);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
   return {B,M:W.map((r,i)=>r.map((w,j)=>C[i][j]?w/C[i][j]:null))};}
 function enIyiYanit(B,M,bas){let cur={...bas},val={};for(let it=0;it<8;it++){const nw={};let deg=false;for(const a of paths){let best=null;for(let i=0;i<B.length;i++){if(B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<B.length;j++)if(B[j][0]!==a&&B[j][1]===cur[B[j][0]]){s+=M[i][j];c++;}const sc=s/c;if(!best||sc>best[0]+1e-9)best=[sc,B[i][1]];}nw[a]=best[1];val[a]=best[0];if(best[1]!==cur[a])deg=true;}cur=nw;if(!deg)break;}return {cur,val};}
+// ----- OLCUM=1: R29-meta ölçümü (tabloya DOKUNMAZ; kaynaktaki tablo geçerlidir) -----
+// 1) turnuva (NT tohum, tohum tabanı OFF) → en iyi yanıt kurulumları · 2) seçili kurulumlar arasında N tohum (tohum tabanı OFF+50000000)
+// Çıktı satırları r28_ozet.py ile aynı biçimdedir (rows) + seçimler ve kurulum baskınlığı.
+if(process.env.OLCUM==='1'){const NT=Number(process.env.NT||10),rows=[],sec={},bask={};
+  for(const L of lvls){const t=turnuva(L,NT,off+L*100000),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;
+    // kurulum baskınlığı: her uzmanlığın üç profilinin, rakiplerin seçili kurulumlarına karşı skoru
+    bask[L]={};for(const a of paths){bask[L][a]={};for(let i=0;i<t.B.length;i++){if(t.B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<t.B.length;j++)if(t.B[j][0]!==a&&t.B[j][1]===br.cur[t.B[j][0]]){s+=t.M[i][j];c++;}bask[L][a][t.B[i][1]]=Math.round(1000*s/c)/10;}}
+    const offM=off+50000000+L*100000;
+    for(const st of strata)for(let i=0;i<paths.length;i++)for(let j=i+1;j<paths.length;j++)for(let m=0;m<N;m++)for(const swap of [false,true])for(const fs of [false,true]){const a=paths[i],b=paths[j],ka=offM+2*m,kb=offM+2*m+1;profile=br.cur[a];const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=br.cur[b];const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offM+m)*9173)>>>0;const ar=real(x,y,'arena',seed);const z=ar.r.summary;rows.push({L,stratum:st.id,a,b,n:m,swap,fs,actual:z.winner==='D'?'D':(z.winner==='A')!==swap?'a':'b',turns:z.turns,first:new Battle(ar.s).nextActor().side});}
+    process.stderr.write('L'+L+' '+JSON.stringify(br.cur)+'\n');}
+  console.log(JSON.stringify({engine:ENGINE_V,N,NT,off,battles:actual,checks,secimler:sec,baskinlik:bask,rows}));process.exit(0);}
 if(process.env.META==='1'){const ROUND=Number(process.env.ROUND||3),NT=Number(process.env.NT||3),LIM=Number(process.env.LIM||0.8);const out={};
   const tgt=PAIRS.map(([a,b])=>(50+7/8*(R28.roles[a].center-R28.roles[b].center))/100);
   for(const L of lvls){const x=new Array(PAIRS.length).fill(0),T={};T[L]=x;setMeydanDenge(T);let picks=Object.fromEntries(paths.map(a=>[a,'alt'])),log=[];
