@@ -31,3 +31,11 @@ Motor sürümü: `oyun-son/shared/battle.js` `ENGINE_V = 90`. Eski kayıt ve tek
 Yayın dosya sınırı: barındırma bir yayında en çok 511 dosya kabul eder; `oyun-son/` (_tasarim hariç) şu an 500 dosya.
 `test/statik/dosya_siniri.mjs` sayıyı, eksik başvuruları ve paket bütünlüğünü denetler (`docs/fable/DOSYA_SINIRI.md`).
 Tarayıcı testleri `PORT` ortam değişkenine bağlanır (varsayılan 8765; o kapıda bu ağacı sunan bir sunucu varsa yenisi açılmaz).
+
+## 2. tur ekleri (motor 91)
+- Sunucu-otoriteli savaş varsayılan olarak AÇIKTIR (`DD_KOR`, varsayılan 1). `DD_KOR=0` zayıf kiptir (istemci hamle listesi kabul edilir); üretimde kullanmayın.
+- `DD_BOTS=1` (varsayılan) yapay dünyayı ve yapay pazarı açar; kapatma kararı işletmecinindir.
+- Ters vekil arkasında `DD_PROXY=1`; istek freni `DD_API_RPS` / `DD_API_BURST`.
+- Kurulum sonrası doğrulama: `bash test/calistir.sh` (tarayıcı turu için `NODE_PATH=<playwright> bash test/calistir.sh tarayici`).
+- Paket bütünlüğü: zip'leri aynı klasöre açın, `MANIFEST_TUM.json` içindeki SHA-256 değerleriyle karşılaştırın.
+- Bu teslim yayın değildir: gerçek oyunculara açılmamalı, ödeme sistemi içermez.
