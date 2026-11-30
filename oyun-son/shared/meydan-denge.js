@@ -86,7 +86,7 @@ export function duelMult(a, b, lvl) {
 // (ör. suikastçının büyücüye üstünlüğü) olduğu gibi kalır; yalnız uzmanlığın genel düello gücü ayarlanır.
 // S[seviye] = 8 sayı (DENGE_PATHS sırası), toplamı 0. Araçla üretilir (tools/denge/meydan_kalibre.mjs SPEC=1).
 // Kalibrasyon kaydı: motor v91, N=5 tohum × 4 taraf/halk × 2 katman × 2 eşya planı, 6 yineleme, tohum tabanı 341000000, 54 seviye, 1-2-1 yumuşatma.
-export const MEYDAN_UZMAN = { lim: 0.6, S: {
+export const MEYDAN_UZMAN = { lim: 0.6, xlim: 0.5, S: {
   12: [0.073, 0.173, 0.04, -0.03, 0.071, -0.118, -0.102, -0.106],
   13: [0.078, 0.167, 0.045, -0.041, 0.069, -0.118, -0.103, -0.097],
   14: [0.08, 0.173, 0.061, -0.057, 0.067, -0.118, -0.117, -0.089],
@@ -144,10 +144,24 @@ export const MEYDAN_UZMAN = { lim: 0.6, S: {
 } };
 export const setMeydanUzman = t => { MEYDAN_UZMAN.S = t || {}; };
 const PI = new Map(DENGE_PATHS.map((k, i) => [k, i]));
-export function duelMultSpec(a, b, lvl) {
+// v91 katsayı satırı iki biçimde olabilir:
+//   [8 sayı]                       → her uzmanlığa tek katsayı
+//   [yS[8], yR[8], gS[8], gR[8]]   → EKİPMAN ÖLÇEKLEME TELAFİSİ: katsayı, birimin ekipman gücüne göre iki referans kademe arasında
+//                                     doğrusal ara değerle bulunur. gS/gR: o uzmanlığın standart(+4) ve nadir(+7) referans
+//                                     kurulumlarında ln(azami can × max(saldırı, büyü)) ortalaması; yS/yR: o kademelerdeki katsayı.
+// Neden: ölçüm (Sv30, 11.200 savaş) şifacılar ve Sur Bekçisi'nin standart ekipmanda %22–39, nadir ekipmanda %56–67 aldığını;
+// hasar uzmanlıklarının tersini gösterdi (aynı eşleşme bir kademede %92, ötekinde %20). Şifa ve savunma ekipmanla hasardan hızlı
+// ölçekleniyor; tek katsayı iki kademeyi birden dengeleyemez.
+export function duelMultSpec(a, b, lvl, ga, gb) {
   if (!a || !b || a === b) return 1;
   const row = MEYDAN_UZMAN.S[Math.max(12, Math.min(65, Math.round(lvl)))]; if (!row) return 1;
   const i = PI.get(a), j = PI.get(b); if (i === undefined || j === undefined) return 1;
   const L = MEYDAN_UZMAN.lim, c = v => Math.max(-L, Math.min(L, v || 0));
-  return Math.exp((c(row[i]) - c(row[j])) / 2);
+  if (typeof row[0] === 'number') return Math.exp((c(row[i]) - c(row[j])) / 2);
+  const y = (k, g) => { const d = row[3][k] - row[2][k], t = d > 0.05 && Number.isFinite(g) ? Math.max(-0.5, Math.min(1.5, (g - row[2][k]) / d)) : 0.5; return c(row[0][k] + t * (row[1][k] - row[0][k])); };
+  // row[4] (isteğe bağlı, 28 sayı, PAIRS sırası): SERT KARŞI-ÜSTÜNLÜK FRENİ. Yalnız kalibrasyonda skoru %30–70 dışına çıkan
+  // eşleşmelerde sıfırdan farklıdır ve skoru bandın KENARINA çeker (ortasına değil): hangi uzmanlığın hangisine üstün olduğu
+  // değişmez, yalnız "neredeyse hiç kazanılamayan" eşleşme kalmaz. Sınır ±MEYDAN_UZMAN.xlim.
+  let x = 0; if (row[4]) { let k = IDX.get(a + '>' + b), sg = 1; if (k === undefined) { k = IDX.get(b + '>' + a); sg = -1; } const XL = MEYDAN_UZMAN.xlim; if (k !== undefined) x = sg * Math.max(-XL, Math.min(XL, row[4][k] || 0)); }
+  return Math.exp((y(i, ga) - y(j, gb) + x) / 2);
 }
