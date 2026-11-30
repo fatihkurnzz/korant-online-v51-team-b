@@ -1,61 +1,47 @@
-# Korant Online — V51 teslim raporu (Opus, 29.11.2026)
+# Korant Online V51 — Fable bağımsız nihai kabul raporu (2. tur)
 
-Tek kaynak depo: `fatihkurnzz/K-z-l-safak`, dal `claude/add-skill-repos-rne7at`. Oyun `oyun-son/`, sunucu `sunucu/`, testler `test/`,
-araçlar `tools/` ve `oyun-son/_tasarim/araclar/`, belgeler `docs/`. Yayın, mağaza başvurusu ve gerçek ödeme YOK (kapsam dışı).
+**Karar: ŞARTLI KABUL.** Tam kabul verilmedi: açık bir P1 denge kusuru (B-04) ve karşılanmamış kabul ölçütleri var.
+Oyun yayımlanmadı, mağaza başvurusu yapılmadı, gerçek para/ödeme sistemi eklenmedi.
 
-## 1. Kurulum, çalıştırma, test
+Kaynak: motor ENGINE_V 91 · denge kabul commit'i `31feea9f030b0559128aec6d0eb64bcb23e58054` · shared SHA-256 `1cb0963e6d4532a60fb8958ffcf8a29cd85d729dab66aa823d2d20e7ea89844a`
+(bu commit'ten sonrakiler yalnız `docs/` değiştirir).
 
-```bash
-# Oyun (yerel kayıtlı derleme)
-python3 -m http.server 8765 -d oyun-son            # http://localhost:8765
-# Yetkili sunucu (dosya deposu ya da PostgreSQL; aynı veritabanına birden çok örnek = çoklu sunucu)
-cd sunucu && npm install && node sunucu.mjs          # http://localhost:8080
-DATABASE_URL=postgres://… PORT=8081 node sunucu.mjs
-DD_YEREL=1 node sunucu.mjs                           # yerel derlemeyi brotli + Range ile sunar
-# Tüm kabul/regresyon (sözdizimi, import bağlama, A01 kabul, P35 görev, R5 dönem, birim, sunucu+PostgreSQL)
-bash test/calistir.sh            # + tarayıcı duman turu: bash test/calistir.sh tarayici
-```
-Tarayıcı araçları (Playwright): `test/tarayici/duman.js` (açılış, ağ yükü, ekran turu, savaş), `kayit.js` (F-001/F-021),
-`olcu.js` (F-005/F-006), `dil.js` (F-004). Varlık envanteri: `test/envanter/`. CSS temizliği: `test/css/`.
+## Tam kabulü engelleyenler
+1. **B-04 (P1) kurulum üstünlüğü.** Sur Bekçisi çift el topuzla, R28'in ölçtüğü tek el kılıçlı kuruluma göre çok daha güçlü
+   (Sv30: varsayılan rakiplere karşı %52 → %73). Tamamlayıcı R29 ölçümü 4 referans seviyede 56 ihlal veriyor (Sur %62–72).
+   Uzmanlık düzeyindeki katsayı bunu gideremez; silah dengesi için tasarım kararı gerekir.
+2. **Özgün R28 tam geçmedi.** 54 seviye × 200 bağımsız tohum (2 419 200 savaş): 3024 eşleşme kapısından 6'sı ve 432 uzmanlık
+   aralığından 6'sı sınırı en çok 1,5 puan aşıyor. Beraberlik ≤ %0,25, ilk hamle 45,3–50,5, halk 50,0. Ölçüt ve araç değiştirilmedi;
+   kabul tohumlarına bakarak yeniden ayar yapılmadı.
+3. **Grup kapısı (45–55)** Sancak/Anıt'ta bütün hücrelerde karşılanmadı (Otacı/Büyübozan %76–90 → %51–65).
+4. **Dinleme kabulü yapılamadı; ses lisans kayıtları yok** (dış bağımlılık).
+5. **Şaman Yashka'nın iki farklı onaylı portresi** (tasarım kararı).
 
-## 2. Bu turda yapılanlar (her biri ayrı commit)
+## Bu turda kapatılanlar
+| Alan | Sonuç |
+|---|---|
+| Hamle arama açığı (B-07) | Sunucu-otoriteli savaş: hamle başına sunucu adımı, hamleden sonra açıklanan nonce; Kristal ortak odası dahil |
+| Güvenlik | 4 yeni açık kapatıldı (tek istekle sunucu çökmesi P0, yapay pazar arbitrajı P1, …); 24 gerçek HTTP testi |
+| Meydan | Eşleşme tablosu kaldırıldı; uzmanlık katsayısı + ekipman kademesi telafisi + kademe başına karşı-üstünlük freni |
+| PvE / toplu | Haydut oyun sonu, etkinlik hasar payı, Avcı Seferi, Hisar kilidi (134→12), Akın tur sınırı (239→0), Destan/Yemin |
+| HUD V2.1 | İki halkta gerçek başkent ekranında; boş simge / ölü bağlantı yok; dokunma alanı ≥44 px |
+| 108 P35 referansı | 82 uygun, 12 düzeltildi, 14 açık (küçük); ulaşılamayan yok |
+| Menüler | 19 pencere derli toplu modal |
+| İçerik / dil / ses | 25 içerik, 28 İngilizce metin, 12 ses kusuru düzeltildi |
+| Paketleme | Yayın dosyası 601 → 502 (sınır 511); replay testleri git geçmişi olmadan 1024/1024 |
+| Regresyon | `bash test/calistir.sh tarayici` TÜMÜ GEÇTİ |
 
-| Konu | Sonuç | Kanıt |
-|---|---|---|
-| A01 (GPT V49 kabul kaynağı) | 59 dosya uygulandı; 56 taban SHA-256 eşleşti | 9 kabul testi yamalı kaynakta geçer, yamasızda kalır; P35 274/274, R5 40/40 |
-| Sunucu + PostgreSQL | Node sunucusu, PgStore (MemoryStore ile birebir anlam), hesap/oturum, brotli, Range | `test/sunucu` 6/6: iki örnek tek veritabanı, eşzamanlı günlük ödül tek kez, oturum devri, stale kilidi |
-| F-001 kayıt koruması/göç | Bozuk kayıt ezilmez, ayrı anahtar + kurtarma kartı + önceki-sürüm yedeği + v1→v2 göç | `test/tarayici/kayit.js` 17/17 |
-| F-002 | Mağaza profilinde dev.* kurallarda da kapalı; sunucuda kapalı | `test/birim/f002_dev_kapisi.mjs` |
-| F-021 | Başka sekme açılınca 30 ms içinde uyarı + "Buradan devam et" | `kayit.js` |
-| F-013 açılış yükü | 28,8 → 12,3 MB (SW engelli gerçek ağ, brotli'li sunucu) | `duman.js` (SW_ENGEL=1 BEKLE_MS=30000) |
-| K-02/F-020 | Tek terim: Deneyim (XP) / XP; EN Experience (XP) | — |
-| P35 UI kiti | 26/28 RGBA parça (WebP 164 KB) kabuğa bağlı; başlık arma şeridi; iki halk | ekran çekimleri |
-| F-004 EN | Türkçe kalan 457 → 39 (harita/sancak SVG dahil) | `test/dil/F004_KALAN.json` |
-| F-005 | 11 px altı yazı 45 → 0 (880×406, 72 ekran, iki halk) | `olcu.js` |
-| F-006 | 44 px altı hedef 42 → 20 (kalan yoğun ızgara, kullanıcı kararı) | `olcu.js` |
-| K-08 !important | araç hazır, uygulanmadı (§3) | `test/css/` |
-| Gemini listesi | 7 eksik poz, 18 opak boss portresi, 39 geçici çizim, 5 kenar kırpması | `docs/GEMINI_EKSIK_VARLIK_LISTESI.md` |
+## İlerleme ve ekonomi
+65. seviye (günde 70 giriş referans politikası, 96 koşu): 38,1 / 35,8 / 30,3 / 27,0 gün; hedef 40/36/32/28. XP eğrisi onaylı
+kural olduğu için değiştirilmedi (B-26). Korunanlar: seviye 65, +5 koruması, başarısızlıkta bir kademe düşme, premium bonusları,
+Meydan 45 aktör hamlesi, 498 içerik adı, Ares sunucu adı, özgün açılış müziği.
 
-Kullanıcı kararları (29.11): çok oyunculu testler ve Android mağaza profili atlandı; Şatom vazgeçildi (geri alındı);
-müzik kalitesi düşürüldü (Opus 32 kbps + 64 kbps MP3 yedeği); P35 adım adım onaya sunulmadı; Astra A03 beklenmedi.
+## Yapılmayan ya da sınırlı kalanlar
+`FABLE_DENETIM_DURUMU.json` → `yapilmayan_ya_da_sinirli`. Özet: R29 54 seviyede ölçülmedi; gerçek cihaz testi yok; sunucu
+kipinde hamle adımı tarayıcıdan gerçek sunucuya karşı oynanmadı; istemci yükleme süresi/bellek ölçülmedi; iki alt görev rapor
+yazmadan durduruldu (kaynakları regresyondan geçti, belgeleri kanıttan derlendi).
 
-## 3. K-08 !important temizliği
-Bu turda uygulanmadı (kullanıcı toplu temizliği iptal etti). Mevcut: 2.851 `!important`; bu turda yeni `!important` EKLENMEDİ
-(P35 kiti ve F-005/F-006 düzeltmeleri değişkenlerle ve kaynak kurallarda yapıldı).
-Kanıta dayalı araç hazır: `bash test/css/dosya.sh css/<dosya>.css <iş_klasörü>` — dosyadaki `!important`'lar kaldırılır, iki halk ×
-667/880/1180'de 40 ekran + VS + savaş hesaplanmış stilleri tabanla karşılaştırılır (tohumlanmış rastgelelik, eşzamanlı kontrol çekimi);
-fark yaratanlar geri konur; iki doğrulama turunda ortak fark yoksa uygulanır. Dosya başına ~13 dk. İlk deneme (p33-kabul.css): 164'ten 132'si
-kaldırılabilir, 28'i gerekli çıktı (son doğrulama tamamlanmadan durduruldu).
-
-## 4. Son doğrulama
-`bash test/calistir.sh tarayici` → 17/17 GEÇTİ (sözdizimi 200 dosya, import 228 modül, 9 A01 kabul testi, P35 274, R5 40, F-002, sunucu+PostgreSQL 6/6, iki halk tarayıcı açılış+savaş).
-
-## 5. Açık kalanlar (başarılı kabul sayılmaz)
-- Gerçek Android cihazda soğuk açılış, FPS, pil, ısı: ortamda cihaz yok (F-014).
-- F-013: 12 MB hedefine ~0,3 MB kaldı (kalanlar açılış için gerekli kit/karakter/fragman görselleri).
-- F-004: 39 metin (bileşik rehber satırları, element takı adları, bot sohbet satırları).
-- F-006: 20 yoğun ızgara hedefi (kullanıcı kararıyla korunuyor).
-- P35: ekran bazlı referans yerleşimleri (108 referansla ekran ekran düzen eşleme) tamamlanmadı; kit ve başlık şeridi tüm pencerelerde.
-- K-08: 2.851 `!important` duruyor (araç hazır).
-- Gemini listesindeki görseller (Gemini limiti nedeniyle üretilmedi). Astra/GPT denge teslimleri gelmedi.
-- Sunucu: gerçek ödeme, TLS sonlandırma, yönetici paneli kapsam dışı.
+## Kayıtlar
+`FABLE_TUM_HATALAR.json` (B-01…B-27) · `FABLE_DENETIM_DURUMU.json` · `FABLE_TEST_SONUCLARI.json` (komut, tohum, ham kanıt) ·
+`denge/` · `GUVENLIK_DENETIMI.md` · `PVE_TOPLU_SAVAS.md`, `PVE_TOPLU_SAVAS_2.md` · `HUD_V21.md` · `P35_KARSILASTIRMA.md` ·
+`MENU_DUZENI.md` · `ICERIK_DENETIMI.md` · `SES_DENETIMI.md` · `DOSYA_SINIRI.md`
