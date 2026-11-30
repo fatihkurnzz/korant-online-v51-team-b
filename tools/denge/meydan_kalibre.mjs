@@ -90,21 +90,29 @@ if(process.env.TURNUVA==='1'){const B=[];for(const a of paths)for(const pr of PR
 if(process.env.SPEC==='1'){const PLANS=(process.env.PLANS||'default').split(',');const {setMeydanUzman,MEYDAN_UZMAN}=await load('meydan-denge'),{duelProfile}=await load('bots');const START=process.env.START==='1',S0=START?structuredClone(MEYDAN_UZMAN.S):null; // START=1: kaynaktaki satırdan başla (büyük N ile inceltme; çapalar korunur)
 const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
   const ctr=paths.map(a=>R28.roles[a].center/100),SID=strata.map(s=>s.id);
-  for(const L of lvls){const y=SID.map(()=>new Array(8).fill(0)),G=SID.map(()=>new Array(8).fill(0)),GN=SID.map(()=>new Array(8).fill(0));const S={};let anchors=null;const hist=[];let last=null;const X=new Array(28).fill(0),PIT=Number(process.env.PITER||4),BAND=[0.30,0.70],XL=0.5;let PW=null,PN=null;
-    const olc=()=>{const w=SID.map(()=>new Array(8).fill(0)),n=SID.map(()=>new Array(8).fill(0));PW=new Array(28).fill(0);PN=new Array(28).fill(0);let pk=-1;
+  for(const L of lvls){const y=SID.map(()=>new Array(8).fill(0)),G=SID.map(()=>new Array(8).fill(0)),GN=SID.map(()=>new Array(8).fill(0));const S={};let anchors=null;const hist=[];let last=null;const X=SID.map(()=>new Array(28).fill(0)),PIT=Number(process.env.PITER||4),BAND=[0.33,0.67],XL=0.8;let PW=null,PN=null;
+    // Eşleşme skoru HER ekipman kademesinde ayrı tutulur (R28 sert kapısı kademe başınadır); fren de kademe başınadır.
+    const olc=()=>{const w=SID.map(()=>new Array(8).fill(0)),n=SID.map(()=>new Array(8).fill(0));PW=SID.map(()=>new Array(28).fill(0));PN=SID.map(()=>new Array(28).fill(0));let pk=-1;
       for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){pk++;const a=paths[i],b=paths[j];for(const plan of PLANS)for(let si=0;si<strata.length;si++){const st=strata[si];for(let m=0;m<N;m++){const pa=plan==='pick'?PM[duelProfile(a,L)]:'default',pb=plan==='pick'?PM[duelProfile(b,L)]:'default',offK=off+L*100000+(plan==='pick'?0:500);
             const swap=!!(m&1),fs=!!(m&2),ka=offK+2*m,kb=offK+2*m+1;profile=pa;const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=pb;const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,yy=swap?p:q,seed=(0x7654321+(offK+m)*9173+(pa.length*31+pb.length)*7919)>>>0;const ar=real(x,yy,'arena',seed),r=ar.r.summary;const v=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);
-            w[si][i]+=v;n[si][i]++;w[si][j]+=1-v;n[si][j]++;PW[pk]+=v;PN[pk]++;
+            w[si][i]+=v;n[si][i]++;w[si][j]+=1-v;n[si][j]++;PW[si][pk]+=v;PN[si][pk]++;
             if(!anchors){const ua=ar.s.party[0],ub=ar.s.waves[0][0],gx=u=>Math.log(Math.max(1,u.maxHp)*Math.max(1,u.atk||0,u.mag||0));const A=swap?ub:ua,B=swap?ua:ub;G[si][i]+=gx(A);GN[si][i]++;G[si][j]+=gx(B);GN[si][j]++;}}}}
       return w.map((r,si)=>r.map((v,i)=>v/n[si][i]));};
-    if(START){const r0=S0[L];for(let i=0;i<8;i++){y[0][i]=r0[0][i];y[1][i]=r0[1][i];}anchors=[r0[2],r0[3]];if(r0[4])for(let k=0;k<28;k++)X[k]=r0[4][k];S[L]=[y[0],y[1],anchors[0],anchors[1],X];setMeydanUzman(S);}
+    const put=()=>{S[L]=[y[0],y[1],anchors[0],anchors[1],[X[0],X[1]]];setMeydanUzman(S);};
+    if(START){const r0=S0[L];for(let i=0;i<8;i++){y[0][i]=r0[0][i];y[1][i]=r0[1][i];}anchors=[r0[2],r0[3]];if(r0[4]){const two=typeof r0[4][0]!=='number';for(let k=0;k<28;k++){X[0][k]=two?r0[4][0][k]:r0[4][k];X[1][k]=two?r0[4][1][k]:r0[4][k];}}put();}
     let sc=olc();if(!START)anchors=G.map((r,si)=>r.map((v,i)=>Math.round(1000*v/GN[si][i])/1000));
+    const dis=()=>PW.reduce((t,r,si)=>t+r.filter((v,k)=>v/PN[si][k]<0.25||v/PN[si][k]>0.75).length,0);const ilk={rmse:sc.map(r=>Math.round(1000*Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000),bantDisi:dis()};
+    // Uyarlamalı adım: ölçülen kayıp (uzmanlık rmse + bant dışı eşleşme) kötüleşirse en iyi duruma dönülür ve adım yarılanır; çıktı en iyi durumdur.
+    const kayip=()=>sc.reduce((t,r)=>t+Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8),0)+0.02*dis();const kop=()=>({y:y.map(r=>r.slice()),X:X.map(r=>r.slice()),sc:sc.map(r=>r.slice()),PW:PW.map(r=>r.slice()),PN:PN.map(r=>r.slice())});let gain=1,best={...kop(),loss:kayip()};
     for(let it=0;it<ITER+PIT;it++){
-      if(it>=ITER)for(let k=0;k<28;k++){const s=PW[k]/PN[k];const hedef=s<BAND[0]?BAND[0]+0.03:s>BAND[1]?BAND[1]-0.03:null;if(hedef!==null||X[k]!==0){const t=hedef??(X[k]>0?Math.min(s,BAND[1]-0.03):Math.max(s,BAND[0]+0.03));const step=SIG*(probit(t)-probit(Math.min(0.97,Math.max(0.03,s))));if(hedef!==null)X[k]=Math.max(-XL,Math.min(XL,X[k]+0.6*Math.max(-0.25,Math.min(0.25,step))));}}
-      for(let si=0;si<SID.length;si++){for(let i=0;i<8;i++){const step=SIG*(probit(ctr[i])-probit(Math.min(0.97,Math.max(0.03,sc[si][i]))));y[si][i]=Math.max(-LIM,Math.min(LIM,y[si][i]+DAMP*Math.max(-0.25,Math.min(0.25,step))));}const mean=y[si].reduce((a,b)=>a+b,0)/8;for(let i=0;i<8;i++)y[si][i]-=mean;}
-      S[L]=[y[0],y[1],anchors[0],anchors[1],X];setMeydanUzman(S);sc=olc();last=sc;
-      hist.push({it,rmse:sc.map(r=>Math.round(1000*Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000),bantDisi:PW.filter((v,k)=>v/PN[k]<0.25||v/PN[k]>0.75).length});}
-    out[L]={katman:SID,row:[y[0].map(v=>Math.round(v*1000)/1000),y[1].map(v=>Math.round(v*1000)/1000),anchors[0],anchors[1],X.map(v=>Math.round(v*1000)/1000)],skor:last.map(r=>r.map(v=>Math.round(1000*v)/10)),hist};process.stderr.write(JSON.stringify({L,hist:hist.map(h=>[...h.rmse,h.bantDisi])})+'\n');}
+      if(it>=ITER||START)for(let si=0;si<SID.length;si++)for(let k=0;k<28;k++){const s=PW[si][k]/PN[si][k];const hedef=s<BAND[0]?BAND[0]+0.03:s>BAND[1]?BAND[1]-0.03:null;if(hedef!==null){const step=SIG*(probit(hedef)-probit(Math.min(0.97,Math.max(0.03,s))));X[si][k]=Math.max(-XL,Math.min(XL,X[si][k]+gain*0.6*Math.max(-0.25,Math.min(0.25,step))));}}
+      for(let si=0;si<SID.length;si++){for(let i=0;i<8;i++){const step=SIG*(probit(ctr[i])-probit(Math.min(0.97,Math.max(0.03,sc[si][i]))));y[si][i]=Math.max(-LIM,Math.min(LIM,y[si][i]+gain*DAMP*Math.max(-0.25,Math.min(0.25,step))));}const mean=y[si].reduce((a,b)=>a+b,0)/8;for(let i=0;i<8;i++)y[si][i]-=mean;}
+      put();sc=olc();
+      hist.push({it,rmse:sc.map(r=>Math.round(1000*Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000),bantDisi:dis(),gain});
+      const l=kayip();if(l<best.loss)best={...kop(),loss:l};else{for(let si=0;si<SID.length;si++){for(let i=0;i<8;i++)y[si][i]=best.y[si][i];for(let k=0;k<28;k++)X[si][k]=best.X[si][k];}sc=best.sc.map(r=>r.slice());PW=best.PW.map(r=>r.slice());PN=best.PN.map(r=>r.slice());gain*=0.5;}}
+    for(let si=0;si<SID.length;si++){for(let i=0;i<8;i++)y[si][i]=best.y[si][i];for(let k=0;k<28;k++)X[si][k]=best.X[si][k];}last=best.sc;const enIyi=Math.round(1000*best.loss)/1000;
+    const r3=v=>Math.round(v*1000)/1000;
+    out[L]={katman:SID,row:[y[0].map(r3),y[1].map(r3),anchors[0],anchors[1],[X[0].map(r3),X[1].map(r3)]],skor:(last||sc).map(r=>r.map(v=>Math.round(1000*v)/10)),ilk,enIyi,hist};process.stderr.write(JSON.stringify({L,ilk:[...ilk.rmse,ilk.bantDisi],hist:hist.map(h=>[...h.rmse,h.bantDisi,h.gain]),enIyi})+'\n');}
   console.log(JSON.stringify({engine:ENGINE_V,N,ITER,PITER:Number(process.env.PITER||4),SIG,DAMP,off,plans:PLANS,battles:actual,table:out}));process.exit(0);}
 // ----- META=1: denge (en iyi yanıt) kurulumlarında kalibrasyon -----
 // Ölçüm (Fable, V82): aynı uzmanlığın yasal eşit bütçeli kurulumları arasında skor farkı uzmanlıklar arası farktan büyük
