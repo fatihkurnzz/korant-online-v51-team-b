@@ -80,7 +80,7 @@ export const SECTIONS = [
 
   { id: 'seviye', icon: 'star', title: 'Seviye ve Statlar', go: { act: 'party', label: 'Karakter' },
     intro: `Savaşlardan deneyim kazanırsın. En yüksek seviye ${GAME.maxLevel}.`,
-    items: () => ['# Deneyim', `Bir sonraki seviye için gereken deneyim: 50 × seviye + 8 × seviye². Örnek: 10. seviyede ${tr(xpNeed(10))}, 40. seviyede ${tr(xpNeed(40))}, 79. seviyede ${tr(xpNeed(79))}.`,
+    items: () => ['# Deneyim', `Bir sonraki seviye için gereken XP seviyeyle artar (20. seviyeden sonra daha dik). Örnek: 10. seviyede ${tr(xpNeed(10))}, 40. seviyede ${tr(xpNeed(40))}, ${GAME.maxLevel - 1}. seviyede ${tr(xpNeed(GAME.maxLevel - 1))}.`,
       '# Nitelik puanları', `Her seviye ${STAT_POINTS_PER_LEVEL} nitelik puanı verir. Dört nitelik vardır:`, tbl(['Nitelik', 'Etkisi'], Object.values(STATS).map(s => [s.name, s.desc])),
       `Puanları sıfırlamak, seviyen × ${RESET_COST(1)} akçedir (65. seviyede ${tr(RESET_COST(65))}).`,
       '# Seviyeyle açılanlar', tbl(['Özellik', 'Seviye'], [['Örs', UNLOCK.anvil], ['Meydan', UNLOCK.arena], ['Maden', UNLOCK.mine], ['Pazar', UNLOCK.market], ['Klan', UNLOCK.clan], ['Avcı Seferi', UNLOCK.well], ['Şan Divanı', UNLOCK.hall],
@@ -89,7 +89,7 @@ export const SECTIONS = [
 
   { id: 'yetenek', icon: 'usta', title: 'Yetenekler ve Uzmanlık', go: { act: 'party', label: 'Karakter' },
     intro: `Yetenek ağaçları ${SKILL_POINTS_FROM_LEVEL}. seviyede açılır.`,
-    items: () => ['# Temel yetenekler', `Her sınıfın seviyeyle açılan altı temel yeteneği vardır; açılan yetenek savaş çubuğundaki boş yuvaya kendiliğinden girer. Mana bedeli 1. seviyedeki değerdir.`,
+    items: () => ['# Temel yetenekler', `Her sınıfın seviyeyle açılan temel yetenekleri vardır (tablo); açılan yetenek savaş çubuğundaki boş yuvaya kendiliğinden girer. Mana bedeli 1. seviyedeki değerdir.`,
       tbl(['Sınıf', 'Sv.', 'Yetenek', 'Mana', 'Ne yapar'], CLASS_KEYS.flatMap(k => baseActives(k).map((S, i) => [i ? '' : CLASSES[k].name, S.lvl, `<b>${S.name}</b>`, mpBase(S), describe(S)]))),
       `Ağaç ve yol yetenekleri açıldıkça Karakter → Yetenek ekranında ${LOADOUT_ACTIVES} yuvaya istediğini koyarsın; bedeli verilmemiş yeteneğin manası bekleme süresinden ve hedef sayısından türer.`,
       '# Yetenek ağaçları', `Her seviye ${SKILL_POINTS_PER_LEVEL} yetenek puanı verir. Her sınıfın üç ağacı vardır; bir ağaçta yetenekler ${TREE_NODES.join(', ')}. puanlarda açılır (ağaç tavanı ${TREE_MAX}).`,
@@ -141,7 +141,7 @@ export const SECTIONS = [
 
   { id: 'maden', icon: 'mine', title: 'Maden', go: { act: 'mine', label: 'Maden', key: 'mine' },
     intro: `Maden, sen çevrimdışıyken de cevher üretir (en çok ${MINE.capHours} saatlik birikir). ${UNLOCK.mine}. seviyede açılır.`,
-    items: () => ['# Üretim', `Saatte seviye × ${MINE.perHour(1)} cevher; seviye ${MINE.max} en yüksektir. Yükseltme bedeli: seviye² × 500 akçe (örn. 1→2: ${tr(MINE.upCost(1))}, 9→10: ${tr(MINE.upCost(9))}). Maden seviyesi n+1 için seviye n × 6 gerekir.`,
+    items: () => ['# Üretim', `Saatte seviye × ${MINE.perHour(1)} cevher; seviye ${MINE.max} en yüksektir. Yükseltme bedeli: seviye² × ${tr(MINE.upCost(1))} akçe (örn. 1→2: ${tr(MINE.upCost(1))}, 9→10: ${tr(MINE.upCost(9))}). Maden seviyesi n+1 için seviye n × 6 gerekir.`,
       `Cevheri topla; premium üyelikte üretim artar (Bronz ×${PREMIUM[1].mine}, Gümüş ×${PREMIUM[2].mine}, Platin ×${PREMIUM[3].mine}). Kragmir %${FACTION_BONUS.ocak.mine} fazla cevher üretir.`,
       '# Takas', tbl(['Cevher', 'Karşılığı'], [[MINE.trade.akce.ore, `${MINE.trade.akce.give.n} akçe`], [MINE.trade.stone0.ore, STONES[0].name], [MINE.trade.stone1.ore, STONES[1].name]])],
     tip: 'Günlük ve haftalık görevler “Maden kazancını topla” ister; her gün bir kez toplamak yeter.' },
@@ -218,7 +218,7 @@ export const SECTIONS = [
         ['Yeraltı Ocağı', UNLOCK.depth, `${RULES.depth.floors} katlı aylık tırmanış; her ${RULES.depth.bossEvery}. katta boss`],
         ['Gök Yarığı', UNLOCK.rift, `Yalnızca cumartesi ve pazar; günde ${RULES.rift.daily} hak; parça kazandırır`],
         ['Mühürlü Oda', UNLOCK.seal, 'Mühür Taşı ile girilir; Boss’ta eşsiz düşme şansı yüksektir'],
-        ['Akın', 12, `4 saatte bir bir saat açılır; ${RULES.akin.waves} dalgada en çok yaratığı kes`],
+        ['Akın', UNLOCK.arena, `4 saatte bir bir saat açılır; ${RULES.akin.waves} dalgada en çok yaratığı kes`],
         ['Sancak Savaşı', UNLOCK.banner, 'Karakterinle, yapay müttefiklerle; günde 5 hak'],
         ['Hisar Kuşatması', UNLOCK.siege, 'Klan gerekir; haftada 3 hak'],
         ['Dünya Baskını', BASKIN.lvl, `Cumartesi ve pazar; günde ${BASKIN.tries} hak; iki ırk ortak havuz`]]),

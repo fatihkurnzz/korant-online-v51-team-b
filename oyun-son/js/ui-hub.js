@@ -83,7 +83,7 @@ export const KINGS = {
   ocak: { name: 'Kral Volgar Demirdiş', spot: [-5.6, 2.8, 0.7], cls: 'warrior', seed: 4101, color: '#c2321e',
     lines: ['Toprak, çekice boyun eğer. Bunu ocak başında öğrenir her Kragmir çocuğu.', 'Babam Ugrath o ovada yatıyor; dedem de, onun babası da. Üç yüz yıldır Vahran kanla sulanıyor.', 'Şamanım Yashka rünlerde bir el görüyor; ne ork eli ne insan eli, diyor. Kemikleri yaşlandı… belki de değil.', 'Şimdilik sana verecek bir işim yok, savaşçı. Örsünü bile, silahını hazır tut. Çağırdığımda gel.'] },
   sancak: { name: 'Kral Edran', spot: [-5.6, 2.8, 0.7], cls: 'warrior', seed: 4207, color: '#3d6fb6',
-    lines: ['Derler ki kral, kılıcından çok verdiği söze güvenir. Kimi bunu övgü diye söyler, kimi yergi diye.', 'Savaşı kazanmak istemiyorum. Savaşı bitirmek istiyorum. Sarayda bu ikisinin aynı şey olmadığını bilen az.', 'Kız kardeşim Lira arşivde yarısı yanmış bir tutanak buldu. Kızıl Ay gecesi… kül renkli yabancılar. Kimseye söyleme.', 'Şimdilik sana verecek bir işim yok. Hazır ol; güvenebileceğim birine ihtiyacım olacak.'] },
+    lines: ['Derler ki kral, kılıcından çok verdiği söze güvenir. Kimi bunu övgü diye söyler, kimi yergi diye.', 'Savaşı kazanmak istemiyorum. Savaşı bitirmek istiyorum. Sarayda bu ikisinin aynı şey olmadığını bilen az.', 'Kız kardeşim Lira ile arşivde yarısı yanmış bir tutanak bulduk. Kızıl Ay gecesi… kül renkli yabancılar. Kimseye söyleme.', 'Şimdilik sana verecek bir işim yok. Hazır ol; güvenebileceğim birine ihtiyacım olacak.'] },
 };
 const kingOf = () => KINGS[S?.faction] || null;
 const kingNpc = () => { const k = kingOf(); return k ? [{ id: 'king', name: k.name, act: 'npcKing', npc: true }] : []; };

@@ -25,10 +25,10 @@ export const CURRENCY = {
 };
 
 export const STATS = {
-  str: { name: 'Güç',          desc: 'Savaşçı ve Rahibe saldırı. Öbür sınıflara etkisi yok.' },
+  str: { name: 'Güç',          desc: 'Savaşçı ve Şifacı/Şaman saldırısı. Öbür sınıflara etkisi yok.' },
   vit: { name: 'Dayanıklılık', desc: 'Bütün sınıflara azami can (ve biraz savunma).' },
   dex: { name: 'Çeviklik',     desc: 'Yalnız Suikastçıya: saldırı, hız ve kritik. Öbür sınıflara etkisi yok.' },
-  int: { name: 'Zekâ',         desc: 'Bütün sınıflara mana; Rahibe ayrıca büyü gücü.' },
+  int: { name: 'Zekâ',         desc: 'Bütün sınıflara mana; Şifacı/Şaman ayrıca büyü gücü.' },
   mp:  { name: 'Büyü Gücü',    desc: 'Yalnız Büyücüye: büyü saldırısı.' }, // KO'daki MP niteliği (mana değil); 19 Kas
 };
 export const STAT_KEYS = Object.keys(STATS);
