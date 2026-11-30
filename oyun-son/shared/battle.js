@@ -110,7 +110,7 @@ export class Battle {
     this.turnCap = turnCap;
     this.drawOnCap = drawOnCap;
     this.restoreOnWave = restoreOnWave;
-    if (v >= 91 && !drawOnCap && (waves || []).some(w => (w || []).some(x => x && x.cls && !x.mon))) this.grp = true; // v91 grup PvP savaşı (kahramana karşı kahraman, Meydan değil): Yorgunluk + grup kutsama/Can Artışı kuralları
+    if (v >= 91 && !drawOnCap && (waves || []).some(w => (w || []).some(x => x && x.cls && !x.mon && !x.npc))) this.grp = true; // v91 grup PvP savaşı (kahramana karşı kahraman, Meydan değil): Yorgunluk + grup kutsama/Can Artışı kuralları
     if (v >= 11 && bannerRounds && restoreOnWave && waves.length === 3) {
       this.bannerResults = [];
       this.bannerStart = 0;
@@ -202,7 +202,8 @@ export class Battle {
   alive(side) { return this.units.filter(u => u.alive && u.side === side); }
   foes(u) { const f = this.alive(u.side === 'A' ? 'B' : 'A'); return this.bdw && !u.mon ? [...f, ...this.alive('N')] : f; } // anıt iki tarafın da hedefidir
   // pve yeteneği (skills.js pve: true) yalnız yaratıklara iner: kahraman birimleri (cls taşıyan) hedef olamaz
-  foesFor(u, S) { const f = this.foes(u); return S?.pve ? f.filter(x => !x.cls) : f; }
+  // v91 (pve2): hikâye askerleri (destan.js, npc: true) kahraman gövdeli ama oyuncu değil; pve yetenekleri onlara da iner
+  foesFor(u, S) { const f = this.foes(u); return S?.pve ? f.filter(x => !x.cls || (this.v >= 91 && x.npc)) : f; }
   allies(u) { return this.alive(u.side); }
   dead(u) { return this.units.filter(x => !x.alive && x.side === u.side && (x.side === 'A' || x.wave === this.wave)); }
 
@@ -293,7 +294,7 @@ export class Battle {
     if (!u || u.potHp === undefined || this.v < 3 || this.noAutoPot) return null;
     const foes = this.foes(u);
     if (!foes.length) return null;
-    if (this.v >= 9 && foes.some(f => f.cls && !f.mon)) return null; // yalnız PvE: karşıda kahraman varsa oto iksir yok (iksir zaten yalnız PvE modlarında verilir)
+    if (this.v >= 9 && foes.some(f => f.cls && !f.mon && !(this.v >= 91 && f.npc))) return null; // yalnız PvE (v91: hikâye askeri NPC sayılır): karşıda kahraman varsa oto iksir yok (iksir zaten yalnız PvE modlarında verilir)
     const fhp = foes.reduce((a, f) => a + f.hp, 0), more = this.wave + 1 < this.waves.length;
     const threat = more || foes.length > 1 || foes.some(f => f.boss || f.captain) || fhp > u.maxHp * 0.25;
     if (this.canDrink(u, 'hp') && u.hp / u.maxHp < 0.4 && threat) return ['@hp', 0];

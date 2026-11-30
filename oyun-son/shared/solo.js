@@ -106,6 +106,7 @@ export const SOLO = {
 };
 // Kahraman birimine sınıf payı (modes.js startBattle: PvE ve etkinlik modlarında)
 export function soloHero(u, mode, path) {
+  if (PATH_ONLY.has(mode) && u.cls) { const P = path ? SOLO.path[path] : null; if (!P) return u; const o = { ...u }; for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * lerp(P[k], u.lvl || 1)); return o; }
   const on = (PVE.has(mode) || EVENT.has(mode)) && u.cls, c = on ? SOLO.cls[u.cls] : null;
   if (!c) return u;
   const o = { ...u };
@@ -128,6 +129,10 @@ export function avciDeepHero(u, path) {
 }
 const PVE = new Set(['stage', 'well', 'depth', 'rift', 'seal', 'worm', 'akin', 'nobet', 'kule']);
 const EVENT = new Set(['clanboss', 'baskin']);
+// pve2 (2026-11-30): Taş Yemini ve Destan (yapay yoldaşlı grup PvE) yalnız uzmanlık payını alır (sınıf payı tek kahramanlık
+// içindi). Önce bu iki mod payı hiç uygulamıyordu: PvE hasarı paya dayanan Büyübozan Sv 40–45'te Taş Yemini'nde %29–42,
+// Destan VI'da %25–38 (öbürleri %58–100). Savaş kaydına yazılır; eski kayıtlar etkilenmez.
+const PATH_ONLY = new Set(['yemin', 'destan']);
 const END_MODES = new Set(['stage', 'depth', 'kule', 'rift', 'seal']); // SOLO.endPath (Fable PvE)
 const r = Math.round;
 const prio = u => (u.boss ? 3 : u.captain ? 2 : u.elite ? 1 : 0);
