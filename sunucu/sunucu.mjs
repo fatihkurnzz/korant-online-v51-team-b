@@ -4,6 +4,8 @@
 //              DATABASE_URL=postgres://… node sunucu/sunucu.mjs → PostgreSQL (çoklu sunucu: aynı veritabanına birden çok örnek)
 // Ortam: PORT, DATABASE_URL, DD_FILE, DD_YEREL=1 (index değiştirilmez: yerel kayıtlı derleme), DD_BUILD (derleme kimliği; boşsa oyun dosyalarının özeti), DD_BOTS=0|1 (yapay dünya),
 //        DD_STATIC=0 (yalnız API), DD_SWEEP_MS (ortak oda süpürme aralığı).
+//        DD_KOR=0: ZAYIF KİP — savaş istemcinin hamle listesiyle doğrulanır (tohum istemcide; kazanan dizi aranabilir). Yalnız eski istemciyle
+//        geçiş dönemi içindir; varsayılan (1) sunucu otoriteli kör tohumdur. DD_BOTS=1 (varsayılan) yapay pazarı da açar (bkz. world.js BOT_MARKET).
 // Yanıt kodları: oyun kuralı reddi 200 + {ok:false, code} (olağan akış; konsolu kirletmez) · kimlik 401 · oturum/sürüm kilidi 409 · protokol 400/404/405/413 · fren 429 · beklenmeyen 500.
 // Gerçek ödeme KAPALI: /api/pay/* her zaman 'pay-off' döner. Geliştirici işlemleri (dev.*) sunucuda KAPALI (env.dev=false).
 import http from 'node:http'; import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';

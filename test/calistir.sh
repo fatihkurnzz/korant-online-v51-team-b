@@ -56,6 +56,9 @@ for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}
 # 5d) Sunucu otoriteli savaş (v91 kör tohum): hamle kaydı, arama/tekrar/paralel istismar; bellek deposu, gerçek HTTP
 (cd "$KOK/sunucu" && timeout 300 node --test --test-concurrency=1 "$KOK/test/sunucu/savas_otorite.test.mjs" >"$LOG/savas_otorite.log" 2>&1) && sonuc "Sunucu otoriteli savaş güvenliği (4 test)" GECTI || sonuc "Sunucu otoriteli savaş güvenliği" KALDI
 
+# 5e) Güvenlik/ekonomi istismarı denetimi (docs/fable/GUVENLIK_DENETIMI.md): gerçek HTTP, bellek+dosya deposu (DATABASE_URL varsa PG de)
+(cd "$KOK/sunucu" && timeout 900 node --test --test-concurrency=1 "$KOK/test/sunucu/guvenlik.test.mjs" >"$LOG/guvenlik.log" 2>&1) && sonuc "Güvenlik denetimi (guvenlik.test)" GECTI || sonuc "Güvenlik denetimi (guvenlik.test)" KALDI
+
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 [ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
 if DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt"); then
