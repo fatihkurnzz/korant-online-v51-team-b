@@ -47,6 +47,16 @@ const STRIP_MAX_T = 90;   // bundan uzun süreli güçlendirme (boss evresinin k
 // geçince doğrusal azalır ve DAMP_AT + DAMP_LEN'de sıfırlanır. Düz şifanın vuruştan büyük olduğu rahip↔rahip eşleşmesi
 // tur sınırına kadar kilitlenmesin; kısa savaşlar (Sancak puanı ~10, Anıt ~20 kendi turu) neredeyse etkilenmez.
 const DAMP_AT = 20, DAMP_LEN = 40;
+// v91 grup Can Artışı dolumu (pve2, Sancak/Anıt Otacı): aynı savaş türünde Can Artışı (hpUp) azami canı tam artırır ama gelen
+// artışın yalnız HPUP_FILL_GRP payı cana dolar (Meydan'daki defSoloHpUpFill ile aynı ilke). Tam dolum, takımın dört üyesine
+// birden giden Massiveness (+1500) / Undying (%60) yenilemelerini sayılmayan bir toplu şifaya çeviriyordu.
+const HPUP_FILL_GRP = 0.42;
+// v91 grup kutsama takım güçlendirmesi (pve2): kahramana karşı kahraman grup savaşında Güçlendirici ağacının (kutsama) düz takım
+// güçlendirmeleri — Zırh (armorUp: Holy Bulwark +300, Steel Skin +200 …) ve Can Artışı (hpUp: Massiveness +1500, Undying %60 …) —
+// alıcı sayısıyla bölüşülür: kişi başı değer × min(1, KUT_GRP_N / alıcı). Dört alıcıda ×0,32 (Meydan'daki kutsama Zırh değeri,
+// defSoloStatusVal), tek alıcıda (Hisar'da tek kahraman) tam değer. Dört yoldaşa birden giden düz değer, karşı takımın tek ya da
+// iki hedefli zayıflatmalarına karşı ~4 kat iş görüyordu (Sancak/Anıt Otacı↔Büyübozan rolü %77–96; ablasyon: pve2 raporu).
+const KUT_GRP_N = 1.28;
 export class BattleError extends Error { constructor(code) { super(code); this.code = code; } }
 
 const has = (u, s) => u.st.some(x => x.s === s);
@@ -94,7 +104,7 @@ export class Battle {
     this.turnCap = turnCap;
     this.drawOnCap = drawOnCap;
     this.restoreOnWave = restoreOnWave;
-    if (v >= 91 && !drawOnCap && (waves || []).some(w => (w || []).some(x => x && x.cls && !x.mon))) this.damp = true; // v91 Yorgunluk
+    if (v >= 91 && !drawOnCap && (waves || []).some(w => (w || []).some(x => x && x.cls && !x.mon))) this.grp = true; // v91 grup PvP savaşı (kahramana karşı kahraman, Meydan değil): Yorgunluk + grup kutsama/Can Artışı kuralları
     if (v >= 11 && bannerRounds && restoreOnWave && waves.length === 3) {
       this.bannerResults = [];
       this.bannerStart = 0;
@@ -176,13 +186,13 @@ export class Battle {
       }
       this.calm = {};
     }
-    if (this.damp && this.wave > 0) for (const u of this.units) if (u.side === 'A') u.ft = 0; // v91: yeni dalga, yeni yorgunluk sayacı
+    if (this.grp && this.wave > 0) for (const u of this.units) if (u.side === 'A') u.ft = 0; // v91: yeni dalga, yeni yorgunluk sayacı
     const ids = this.waves[this.wave].map((t, i) => this.addUnit(t, 'B', i).id);
     this.events.push({ t: 'wave', n: this.wave, of: this.waves.length, ids, restore });
   }
 
   get(id) { return this.units.find(u => u.id === id); }
-  dampOf(t) { return this.damp && t ? Math.max(0, Math.min(1, 1 - ((t.ft || 0) - DAMP_AT) / DAMP_LEN)) : 1; } // v91 Yorgunluk: alınan şifa çarpanı
+  dampOf(t) { return this.grp && t ? Math.max(0, Math.min(1, 1 - ((t.ft || 0) - DAMP_AT) / DAMP_LEN)) : 1; } // v91 Yorgunluk: alınan şifa çarpanı
   alive(side) { return this.units.filter(u => u.alive && u.side === side); }
   foes(u) { const f = this.alive(u.side === 'A' ? 'B' : 'A'); return this.bdw && !u.mon ? [...f, ...this.alive('N')] : f; } // anıt iki tarafın da hedefidir
   // pve yeteneği (skills.js pve: true) yalnız yaratıklara iner: kahraman birimleri (cls taşıyan) hedef olamaz
@@ -292,7 +302,7 @@ export class Battle {
   startTurn(u) {
     if (this.bdw && this.v < 15) { this.bdwTurn(); if (this.over) return false; }
     this.turns++;
-    if (this.damp) u.ft = (u.ft || 0) + 1;
+    if (this.grp) u.ft = (u.ft || 0) + 1;
     for (const s of u.skills) if (s.cd > 0) s.cd--;
     const ev = { t: 'turn', u: u.id, ticks: [] };
     this.events.push(ev);
@@ -311,7 +321,7 @@ export class Battle {
         ev.ticks.push({ s: x.s, amt, killed, hp: u.hp });
         if (killed) this.kill(u);
       } else if (x.s === 'regen') {
-        const amt = Math.min(u.maxHp - u.hp, Math.round(x.v * (has(u, 'rot') ? 0.5 : 1) * (this.damp ? this.dampOf(u) : 1)));
+        const amt = Math.min(u.maxHp - u.hp, Math.round(x.v * (has(u, 'rot') ? 0.5 : 1) * (this.grp ? this.dampOf(u) : 1)));
         u.hp += amt;
         if (amt > 0) ev.ticks.push({ s: 'regen', amt, hp: u.hp });
       }
@@ -732,7 +742,7 @@ export class Battle {
       this.setStatus(u, { s: 'shield', t: P.t, v, fresh: true });
       ev.fx.push({ k: 'st', u: u.id, s: 'shield', t: P.t, v });
     } else if (P.kind === 'rally') {
-      const amt = Math.min(u.maxHp - u.hp, Math.round(u.maxHp * P.healPct / 100 * (this.damp ? this.dampOf(u) : 1)));
+      const amt = Math.min(u.maxHp - u.hp, Math.round(u.maxHp * P.healPct / 100 * (this.grp ? this.dampOf(u) : 1)));
       if (amt > 0) { u.hp += amt; ev.fx.push({ k: 'heal', u: u.id, amt, hp: u.hp }); }
       u.pAtk = { v: P.atkPct / 100, t: P.t };
       ev.fx.push({ k: 'pet', u: u.id, s: 'atkUp', v: P.atkPct, t: P.t });
@@ -985,6 +995,7 @@ export class Battle {
       } else for (const t of targets) for (let i = 0; i < hits && t.alive; i++) this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
     } else if (f.k === 'st') {
       const info = STATUS[f.s];
+      const kutN = this.grp && S?.tree === 'kutsama' && (f.s === 'armorUp' || f.s === 'hpUp') ? Math.min(1, KUT_GRP_N / Math.max(1, group.filter(x => x.alive).length)) : 1; // v91 grup takım güçlendirmesi payı
       for (const t of group) {
         if (!t.alive) continue;
         let c = f.c;
@@ -1008,13 +1019,14 @@ export class Battle {
         if (f.p !== undefined) v = f.p; // etkinin açık değeri (Güç Artışı +15, Sağlamlık %40, sabit yenilenme 100…)
         if (this.v >= 33 && this.soloPvp() && f.s === 'burn' && /^(ates|alaz_um)/.test(S.id)) v = Math.max(1, Math.round(v * 0.8));
         v = this.defSoloStatusVal(u, S, f, v);
+        if (kutN !== 1) v = v >= 1 ? Math.round(v * kutN) : v * kutN; // v91: grup PvP'de kutsama takım güçlendirmesi alıcılara bölüşülür
         this.setStatus(t, { s: f.s, t: f.t, v, fresh: t === u, ...(f.s === 'provoked' ? { by: u.id } : {}) });
         ev.fx.push({ k: 'st', u: t.id, s: f.s, t: f.t });
       }
     } else if (f.k === 'heal') {
       for (const t of group) {
         if (!t.alive) continue;
-        const raw = ((f.m || 0) * u.mag + (f.pct || 0) * t.maxHp + (f.flat || 0)) * (1 + u.mods.healPct) * (has(t, 'rot') ? 0.5 : 1) * this.defSoloHealMult(u, S) * (this.damp ? this.dampOf(t) : 1);
+        const raw = ((f.m || 0) * u.mag + (f.pct || 0) * t.maxHp + (f.flat || 0)) * (1 + u.mods.healPct) * (has(t, 'rot') ? 0.5 : 1) * this.defSoloHealMult(u, S) * (this.grp ? this.dampOf(t) : 1);
         const amt = Math.min(t.maxHp - t.hp, Math.round(raw));
         t.hp += amt;
         ev.fx.push({ k: 'heal', u: t.id, amt, hp: t.hp });
@@ -1158,7 +1170,7 @@ export class Battle {
     }
     const steal = (f.steal || 0) + u.mods.steal;
     if (steal > 0 && taken > 0 && u.alive) {
-      const amt = Math.min(u.maxHp - u.hp, Math.round(taken * steal * (has(u, 'rot') ? 0.5 : 1) * (this.damp ? this.dampOf(u) : 1)));
+      const amt = Math.min(u.maxHp - u.hp, Math.round(taken * steal * (has(u, 'rot') ? 0.5 : 1) * (this.grp ? this.dampOf(u) : 1)));
       if (amt > 0) { u.hp += amt; ev.fx.push({ k: 'heal', u: u.id, amt, hp: u.hp }); }
     }
     // MP Recovery (eşya mpRec): verilen hasarın payı kadar mana döner
@@ -1218,7 +1230,7 @@ export class Battle {
     const wu = up ? amt(up, base) : 0, wd = dn ? amt(dn, base) : 0;
     if (wu === cu && wd === cd) return;
     u.maxHp = base + wu - wd; u.hpb = wu; u.hpd = wd;
-    if (wu > cu) u.hp += (this.soloPvp() && this.v >= 43) ? Math.round((wu - cu) * this.defSoloHpUpFill()) : this.damp ? Math.round((wu - cu) * this.dampOf(u)) : (wu - cu); // v91 Yorgunluk: can artışının doldurduğu can da şifadır
+    if (wu > cu) u.hp += (this.soloPvp() && this.v >= 43) ? Math.round((wu - cu) * this.defSoloHpUpFill()) : this.grp ? Math.round((wu - cu) * HPUP_FILL_GRP * this.dampOf(u)) : (wu - cu); // v91 Yorgunluk: can artışının doldurduğu can da şifadır
     u.hp = Math.min(u.hp, u.maxHp);
   }
   settle() {
