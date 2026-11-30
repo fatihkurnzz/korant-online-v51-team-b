@@ -12,7 +12,7 @@
 export const DENGE_PATHS = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran'];
 export const PAIRS = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) PAIRS.push([DENGE_PATHS[i], DENGE_PATHS[j]]);
 const IDX = new Map(PAIRS.map(([a, b], k) => [a + '>' + b, k]));
-export const MEYDAN_DENGE = { lim: 0.55, T: {} }; // lim: |x| üst sınırı (aşırı düzeltme koruması)
+export const MEYDAN_DENGE = { lim: 0.8, T: {} }; // lim: |x| üst sınırı (aşırı düzeltme koruması)
 export const setMeydanDenge = t => { MEYDAN_DENGE.T = t || {}; };
 // a uzmanlığının b uzmanlığına verdiği hasarın çarpanı
 export function duelMult(a, b, lvl) {

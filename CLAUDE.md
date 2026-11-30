@@ -1,3 +1,7 @@
+> **Fable notu (2026-11-30):** Bu dosya Opus'un önceki depodaki oturum hafızasıdır ve TARİHSEL kayıttır (commit numaraları, yayın
+> kimlikleri ve 'shared/ dosyalarına dokunma' gibi kurallar o depoya aittir). Güncel durum, kararlar ve devam noktası:
+> `docs/fable/` ve `KURULUM.md`. Bu depo teslim paketlerinden temiz kurulmuş bağımsız yerel Git geçmişi taşır.
+
 # Demir Diyarı · Oturum hafızası
 
 Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı** (sayfa başlığı "Korant Online"). Tarayıcıda çalışan, YALNIZCA YATAY çizilen 3B mobil RPG: vanilla ES modülleri, three.js r160 gömülü, sıra tabanlı belirlenimci savaş. Hikâye: **Vahran: Tarihin Külleri** (`_tasarim/VAHRAN_destan.txt`).

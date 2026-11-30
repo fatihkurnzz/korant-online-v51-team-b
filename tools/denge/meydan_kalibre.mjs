@@ -74,6 +74,32 @@ const ITER=Number(process.env.ITER||5),SIG=Number(process.env.SIG||0.15),DAMP=Nu
 const probit=p=>{const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);};
 const PROF=(process.env.PROFILES||'default,alt,offense').split(',');
 function cell(L,a,b,n0,nN,offK){let w=0,n=0,by={};for(const st of strata)for(const pr of PROF)for(let m=n0;m<nN;m++)for(const swap of [false,true])for(const fs of [false,true]){const ka=offK+2*m,kb=offK+2*m+1;profile=pr;const p=build(a,L,st,ka,fs?'ocak':'sancak'),q=build(b,L,st,kb,fs?'sancak':'ocak'),x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offK+m)*9173+(pr.length*7919))>>>0;const r=real(x,y,'arena',seed).r.summary;const v=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);w+=v;n++;const key=st.id+'/'+pr;(by[key]||={w:0,n:0}).w+=v;by[key].n++;}return {s:w/n,n,by};}
+// ----- TURNUVA=1: kurulum (uzmanlık × profil) düzeyinde tam skor matrisi; kalibrasyon yapmaz, tabloya dokunmaz -----
+// Çıktı: her seviye için M[i][j] = i kurulumunun j kurulumuna karşı skoru (0–1), iki ekipman katmanı ortalaması.
+function duel(L,a,pa,b,pb,st,m,offK){let w=0,n=0;for(const swap of [false,true])for(const fs of [false,true]){const ka=offK+2*m,kb=offK+2*m+1;profile=pa;const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=pb;const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offK+m)*9173+(pa.length*31+pb.length)*7919)>>>0;const r=real(x,y,'arena',seed).r.summary;w+=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);n++;}return [w,n];}
+if(process.env.TURNUVA==='1'){const B=[];for(const a of paths)for(const pr of PROF)B.push([a,pr]);const res={};
+  for(const L of lvls){const W=B.map(()=>B.map(()=>0)),C=B.map(()=>B.map(()=>0));
+    for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<N;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,off+L*100000);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
+    res[L]=W.map((r,i)=>r.map((w,j)=>C[i][j]?Math.round(1000*w/C[i][j])/1000:null));process.stderr.write('L'+L+' ');}
+  console.log(JSON.stringify({engine:ENGINE_V,N,off,builds:B,battles:actual,matrix:res}));process.exit(0);}
+// ----- META=1: denge (en iyi yanıt) kurulumlarında kalibrasyon -----
+// Ölçüm (Fable, V82): aynı uzmanlığın yasal eşit bütçeli kurulumları arasında skor farkı uzmanlıklar arası farktan büyük
+// (ör. Sv30'da "alt" profil alaz %90, "default" alaz %47). Sabit "default" kurulumlara göre ayar gerçek oyuncu metasını temsil etmez.
+// Yöntem: (1) geçerli tabloyla turnuva matrisi, (2) her uzmanlık rakiplerin seçili kurulumlarına karşı en iyi kurulumunu seçer
+// (sabit noktaya kadar), (3) seçili kurulumlar arasında eşleşme düzeltmesi yinelenir; ROUND kez tekrarlanır.
+function turnuva(L,Nt,offK){const B=[];for(const a of paths)for(const pr of PROF)B.push([a,pr]);const W=B.map(()=>B.map(()=>0)),C=B.map(()=>B.map(()=>0));
+  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<Nt;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,offK);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
+  return {B,M:W.map((r,i)=>r.map((w,j)=>C[i][j]?w/C[i][j]:null))};}
+function enIyiYanit(B,M,bas){let cur={...bas},val={};for(let it=0;it<8;it++){const nw={};let deg=false;for(const a of paths){let best=null;for(let i=0;i<B.length;i++){if(B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<B.length;j++)if(B[j][0]!==a&&B[j][1]===cur[B[j][0]]){s+=M[i][j];c++;}const sc=s/c;if(!best||sc>best[0]+1e-9)best=[sc,B[i][1]];}nw[a]=best[1];val[a]=best[0];if(best[1]!==cur[a])deg=true;}cur=nw;if(!deg)break;}return {cur,val};}
+if(process.env.META==='1'){const ROUND=Number(process.env.ROUND||3),NT=Number(process.env.NT||3),LIM=Number(process.env.LIM||0.8);const out={};
+  const tgt=PAIRS.map(([a,b])=>(50+7/8*(R28.roles[a].center-R28.roles[b].center))/100);
+  for(const L of lvls){const x=new Array(PAIRS.length).fill(0),T={};T[L]=x;setMeydanDenge(T);let picks=Object.fromEntries(paths.map(a=>[a,'alt'])),log=[];
+    for(let r=0;r<ROUND;r++){const t=turnuva(L,NT,off+L*100000+r*10000),br=enIyiYanit(t.B,t.M,picks);picks=br.cur;
+      let sc=[];for(let it=0;it<ITER;it++){sc=[];for(let k=0;k<PAIRS.length;k++){const [a,b]=PAIRS[k];let w=0,n=0;for(const st of strata)for(let m=0;m<N;m++){const [ww,nn]=duel(L,a,picks[a],b,picks[b],st,m,off+L*100000+r*10000+(it+1)*500);w+=ww;n+=nn;}const s=w/n;sc.push(s);
+          const step=SIG*(probit(tgt[k])-probit(Math.min(0.97,Math.max(0.03,s))));x[k]=Math.max(-LIM,Math.min(LIM,x[k]+DAMP*Math.max(-0.3,Math.min(0.3,step))));}}
+      log.push({r,picks:{...picks},degerOnce:Object.fromEntries(Object.entries(br.val).map(([k,v])=>[k,Math.round(1000*v)/10])),rmse:Math.round(1000*Math.sqrt(sc.reduce((s,v,k)=>s+(v-tgt[k])**2,0)/sc.length))/1000});}
+    out[L]={x:x.map(v=>Math.round(v*1000)/1000),picks,hist:log};process.stderr.write(JSON.stringify({L,log})+'\n');}
+  console.log(JSON.stringify({engine:ENGINE_V,N,ITER,ROUND,NT,SIG,DAMP,off,profiles:PROF,battles:actual,table:out}));process.exit(0);}
 const out={};
 for(const L of lvls){const x=new Array(PAIRS.length).fill(0),hist=[];const T={};T[L]=x;setMeydanDenge(T);
   const tgt=PAIRS.map(([a,b])=>(50+7/8*(R28.roles[a].center-R28.roles[b].center))/100);

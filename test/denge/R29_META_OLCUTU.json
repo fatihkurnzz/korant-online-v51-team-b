@@ -1,0 +1,22 @@
+{
+  "revision": "R29-meta",
+  "tanim_tarihi": "2026-11-30 (bağımsız kabul koşusundan ÖNCE tanımlandı; kalibrasyon tohumları 300000000–339999999, kabul tohumları 900000000+)",
+  "durum": "Fable tarafından tanımlanan ek denge standardı. Özgün R28_HEDEFLERI.json değiştirilmedi ve ayrıca raporlanır; R29 onun yerine geçmez, yanında durur.",
+  "gerekce": "R28 ölçümü her uzmanlık için tek bir sabit kurulum ('default' fikstür) kullanır. Fable ölçümü (V82, Sv30/50): aynı uzmanlığın yasal ve eşit bütçeli kurulumları arasındaki skor farkı uzmanlıklar arası farktan büyüktür (ör. Sv30 alaz: default %47, alt %90; Sv50 sur: default %40, offense %79). Sabit kurulumda dengeli görünen bir tablo, oyuncuların gerçekte seçeceği en güçlü kurulumlarda dengesizdir. R29 dengeyi, her uzmanlığın rakiplerine karşı en iyi yanıt kurulumunu seçtiği noktada ölçer.",
+  "kapsam": "Meydan / Canlı Meydan bire bir; gerçek battle.start dispatch (arena); 45 aktör hamlesi; beraberlikte puan 0.",
+  "kurulum_uzayi": {"profiller": ["default", "alt", "offense"], "katmanlar": ["standard4", "rare7"], "kaynak": "test/denge/evidence/fixtures_*.json (eşit ekonomik bütçe; maliyet eşitliği harness assertion'ı ile doğrulanır)", "not": "Yasal kurulum uzayının tamamı değildir; üç profil temsilî örnektir. Daha geniş uzay açık iştir."},
+  "yontem": [
+    "1) Turnuva: her seviye için 24 kurulum (8 uzmanlık × 3 profil) arasında, farklı uzmanlık çiftlerinde, iki katmanda, tohum başına 4 taraf/halk değişimiyle skor matrisi.",
+    "2) En iyi yanıt: her uzmanlık, rakiplerin seçili kurulumlarına karşı ortalama skoru en yüksek kurulumunu seçer; sabit noktaya kadar (en çok 8 tur).",
+    "3) Ölçüm: seçili 8 kurulum arasında 28 eşleşme × 2 katman; uzmanlık skoru = 7 rakibe karşı ortalama.",
+    "4) Seçim (1–2) ile ölçüm (3) FARKLI tohumlarla yapılır."
+  ],
+  "metric": "score_pct = 100*(wins+0.5*draws)/n",
+  "hedefler": {
+    "uzmanlik": "R28_HEDEFLERI.json roles ile aynı (skor aralığı, asgari zafer, azami beraberlik)",
+    "esleme_sert": [25, 75], "esleme_tercih": [35, 65], "genel_beraberlik_azami": 15, "ilk_hamle_skor": [45, 55],
+    "kurulum_baskinligi_bilgi": "Her uzmanlıkta seçili kurulum ile en zayıf profil arasındaki skor farkı raporlanır (kapı değil, bulgu).",
+    "referans_seviyeler": [12, 30, 50, 65], "asgari_tohum_cifti_olcum": 200, "asgari_tohum_cifti_turnuva": 10, "guven_araligi": "Wilson %95"
+  },
+  "sinirlar": ["Üç profil yasal kurulum uzayını temsil eder, tüketmez.", "Rakip YZ'dir; insan karar kalitesi ölçülmez.", "Tablo çapa seviyelerde kalibre edilir, arada doğrusal ara değer kullanılır; çapa olmayan seviyeler ayrıca ölçülür."]
+}
