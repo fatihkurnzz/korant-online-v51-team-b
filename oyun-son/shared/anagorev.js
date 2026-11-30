@@ -25,7 +25,7 @@ export const MQ_CHAPTERS = [
   { id: 2, name: 'Örs ve Maden', desc: 'Demir işlemek' },
   { id: 3, name: 'Diyar Yolu', desc: 'Seferin başı' },
   { id: 4, name: 'Çarşı ve Meydan', desc: 'Pazar, klan ve artı' },
-  { id: 5, name: 'Şan ve Talih', desc: 'Divan, kuyu ve çark' },
+  { id: 5, name: 'Şan ve Talih', desc: 'Divan, sefer ve çark' },
   { id: 6, name: 'Usta Yolu', desc: 'Zirveye doğru' },
   // 19 Kas: hikâye bölümleri (VAHRAN: Tarihin Külleri) — Kül Geçidi'nden Sisli Çukur'a, Küllerin Tarikatı'na
   { id: 7, name: 'Külün İzi', desc: 'Gri cübbeli gölgeler' },
@@ -40,7 +40,8 @@ export const MQ_CHAPTERS = [
   { id: 16, name: 'Efsane', desc: 'Adın taşa kazınır' },
 ];
 
-// Bölüm içi şekil: a (üst) → b (sol) ve c (sağ) → d (alt); sonraki bölümün a'sı bu bölümün d'sine bağlanır.
+// Bölüm içi şekil (yalnız yerleşim): a (üst) → b (sol) ve c (sağ) → d (alt). Önkoşullar (pre) P35'ten beri bölüm sınırını aşabilir:
+// zorunlu yol (group 'sefer') ve son görev m56'nın kapıları kabul testinde (test/kabul/a01/P35_TEST) sabittir.
 const N = (id, ch, pos, ad, acik, need, v, reward, go, pre = []) => ({ id, ch, pos, ad, acik, need, v, reward, go, pre });
 export const MQ = [
   N('m01', 1, 'a', 'İlk Kan', 'Bir savaş kazan.', 1, p => p.stats?.wins || 0, [{ t: 'akce', n: 300 }], 'gate'),
@@ -69,14 +70,14 @@ export const MQ = [
   N('m20', 5, 'd', 'Kader Çeviren', 'Kader Çarkı’nı bir kez çevir.', 1, A('wheel'), [{ t: 'energy', n: 40 }], 'wheel', ['m12']),
 
   N('m21', 6, 'a', 'Uzmanlık Yolu', 'Uzmanlık yolunu seç (10. seviyede açılır).', 1, p => heroes(p).some(h => h.path) ? 1 : 0, [{ t: 'yakut', n: 30 }], 'partyPath', ['m09']),
-  N('m22', 6, 'b', 'Mühür Kıran', 'Mühürlü Oda’yı bir kez kazan (Kapı → Zindanlar).', 1, A('seal'), [{ t: 'stone', g: 2, n: 1 }], 'dungeons', ['m12']),
+  N('m22', 6, 'b', 'Mühür Kıran', 'Mühürlü Oda’yı bir kez kazan (30. seviye, Kapı → Zindanlar).', 1, A('seal'), [{ t: 'stone', g: 2, n: 1 }], 'dungeons', ['m12']),
   N('m23', 6, 'c', 'Sözünün Eri', 'Bir gün bütün günlük görevleri bitir ve sandığı aç.', 1, A('dailyall'), [{ t: 'yakut', n: 30 }], 'quests', ['m12']),
   N('m24', 6, 'd', 'Kül Geçidi', 'Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.', 1, zoneDone(2), [{ t: 'yakut', n: 60 }, { t: 'stone', g: 2, n: 2 }], 'gate', ['m28']),
 ];
 // 19 Kas: hikâye görevleri (7–16. bölüm). İlerleme gerçek durumdan okunur; ödüller Bağlı (nt) gelir.
 const lvl = p => p.lvl || 0;
 MQ.push(
-  N('m25', 7, 'a', 'Küldeki Ayak İzleri', 'Thrak/Bran sınır karakolunda gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.', 1, hasStage('2-5'), [{ t: 'akce', n: 3000 }], 'gate', ['m12', 'm13', 'm15']),
+  N('m25', 7, 'a', 'Küldeki Ayak İzleri', 'Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.', 1, hasStage('2-5'), [{ t: 'akce', n: 3000 }], 'gate', ['m12', 'm13', 'm15']),
   N('m26', 7, 'b', 'Sessiz Kılıçlar', 'Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir.', 100, A('kills'), [{ t: 'energy', n: 40 }], 'gate', ['m25']),
   N('m27', 7, 'c', 'Demiri Bile', 'Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap.', 6, A('plus'), [{ t: 'stone', g: 1, n: 2 }], 'anvil', ['m25']),
   N('m28', 7, 'd', 'Cübbenin Sahibi', 'Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür.', 1, hasStage('2-15'), [{ t: 'yakut', n: 25 }], 'gate', ['m25', 'm26', 'm17']),
@@ -91,7 +92,7 @@ MQ.push(
   N('m35', 9, 'c', 'Kırık Mızraklar', 'Toplam 20 eşya parçala ya da sat.', 20, A('break'), [{ t: 'akce', n: 5000 }], 'anvil', ['m33']),
   N('m36', 9, 'd', 'Bahar Komutanı', 'Kızıl Bahar Meydanı’nın 10. aşamasını geç.', 1, hasStage('3-10'), [{ t: 'yakut', n: 40 }], 'gate', ['m33']),
 
-  N('m37', 10, 'a', 'Çatlak Dikilitaş', 'Taş Yemini çatlıyor: seviyeni 40’a çıkar.', 40, lvl, [{ t: 'akce', n: 8000 }], 'gate', ['m24']),
+  N('m37', 10, 'a', 'Çatlak Dikilitaş', 'Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar.', 40, lvl, [{ t: 'akce', n: 8000 }], 'gate', ['m24']),
   N('m38', 10, 'b', 'Yemin Pazarı’nda Fısıltı', 'Pazar’da 5 eşya sat; tüccarlar söylentileri satar.', 5, A('sold'), [{ t: 'energy', n: 50 }], 'market', ['m36']),
   N('m39', 10, 'c', 'Mühürlerin Ardı', 'Mühürlü Oda’yı 3 kez kazan.', 3, A('seal'), [{ t: 'stone', g: 2, n: 1 }], 'dungeons', ['m36']),
   N('m40', 10, 'd', 'Barışın Bekçisi', 'Kızıl Bahar Meydanı’nın 20. aşamasını geç.', 1, hasStage('3-20'), [{ t: 'yakut', n: 50 }], 'gate', ['m36']),
@@ -103,7 +104,7 @@ MQ.push(
 
   N('m45', 12, 'a', 'Sisin Eşiği', 'Sisli Çukur’un 1. aşamasını geç.', 1, hasStage('4-1'), [{ t: 'akce', n: 12000 }], 'gate', ['m41']),
   N('m46', 12, 'b', 'Kemik Yığını', 'Toplam 250 düşman devir; çukur dolu.', 250, A('kills'), [{ t: 'energy', n: 60 }], 'gate', ['m45']),
-  N('m47', 12, 'c', 'Yerin Dibi', 'Kor katlarında 25. kata in.', 25, A('depth'), [{ t: 'stone', g: 2, n: 2 }], 'dungeons', ['m45']),
+  N('m47', 12, 'c', 'Yerin Dibi', 'Yeraltı Ocağı’nda 25. kata in.', 25, A('depth'), [{ t: 'stone', g: 2, n: 2 }], 'dungeons', ['m45']),
   N('m48', 12, 'd', 'Ateşsiz Kazanın Kokusu', 'Sisli Çukur’un 8. aşamasını geç.', 1, hasStage('4-8'), [{ t: 'yakut', n: 70 }], 'gate', ['m45', 'm46']),
 
   N('m49', 13, 'a', 'Tarikatın Kapısı', 'Seviyeni 58’e çıkar; tarikat güçlüye kapı açar.', 58, lvl, [{ t: 'akce', n: 15000 }], 'gate', ['m41']),
@@ -123,7 +124,7 @@ MQ.push(
 
   N('m61', 16, 'a', 'Beş Yüz Kesen', 'Toplam 500 düşman devir.', 500, A('kills'), [{ t: 'energy', n: 100 }], 'gate', ['m56']),
   N('m62', 16, 'b', 'Hazine Bekçisi', 'Aynı anda 5 farklı Eşsiz eşyaya sahip ol.', 5, A('uniq'), [{ t: 'stone', g: 2, n: 4 }], 'gate', ['m56']),
-  N('m63', 16, 'c', 'Derin Yürüyen', 'Kor katlarında 50. kata in.', 50, A('depth'), [{ t: 'yakut', n: 100 }], 'dungeons', ['m56']),
+  N('m63', 16, 'c', 'Derin Yürüyen', 'Yeraltı Ocağı’nda 50. kata in.', 50, A('depth'), [{ t: 'yakut', n: 100 }], 'dungeons', ['m56']),
   N('m64', 16, 'd', 'Taşa Kazınan Ad', 'Bir eşyayı +10 yap; adın Taş Yemini’ne kazınsın.', 10, A('plus'), [{ t: 'yakut', n: 200 }, { t: 'stone', g: 2, n: 5 }], 'anvil', ['m56']),
 );
 const MQ_GROUPS = {"m01": "sefer", "m02": "rehber", "m03": "rehber", "m04": "sefer", "m05": "sefer", "m06": "istege_bagli", "m07": "istege_bagli", "m08": "istege_bagli", "m09": "sefer", "m10": "istege_bagli", "m11": "rehber", "m12": "sefer", "m13": "sefer", "m14": "istege_bagli", "m15": "sefer", "m16": "istege_bagli", "m17": "sefer", "m18": "istege_bagli", "m19": "istege_bagli", "m20": "istege_bagli", "m21": "rehber", "m22": "istege_bagli", "m23": "istege_bagli", "m24": "sefer", "m25": "sefer", "m26": "sefer", "m27": "istege_bagli", "m28": "sefer", "m29": "rehber", "m30": "istege_bagli", "m31": "istege_bagli", "m32": "destan_baglantisi", "m33": "sefer", "m34": "istege_bagli", "m35": "istege_bagli", "m36": "sefer", "m37": "rehber", "m38": "istege_bagli", "m39": "istege_bagli", "m40": "sefer", "m41": "sefer", "m42": "istege_bagli", "m43": "destan_baglantisi", "m44": "rehber", "m45": "sefer", "m46": "sefer", "m47": "istege_bagli", "m48": "sefer", "m49": "rehber", "m50": "sefer", "m51": "istege_bagli", "m52": "sefer", "m53": "rehber", "m54": "istege_bagli", "m55": "istege_bagli", "m56": "sefer", "m57": "rehber", "m58": "istege_bagli", "m59": "istege_bagli", "m60": "istege_bagli", "m61": "istege_bagli", "m62": "istege_bagli", "m63": "istege_bagli", "m64": "istege_bagli"};

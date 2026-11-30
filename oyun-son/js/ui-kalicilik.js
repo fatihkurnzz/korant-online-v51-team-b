@@ -9,7 +9,12 @@ import { npcYuz } from './sahne.js'; // 23 Kas: anlatıcı yüz portresi (G4)
 import { rescueCard } from './ui-ogretici.js';
 import { placeNow } from './ui-hub.js';
 import { ormanOn, ormanSahne } from './orman.js'; // P26 K4: açılış ormanı 2B; hikâye ve ilk savaş ormanda geçer
-import { capitalOf } from '../shared/content.js';
+import { capitalOf, SKILL_POINTS_FROM_LEVEL } from '../shared/content.js';
+import { LOADOUT_ACTIVES } from '../shared/hero.js';
+import { baseActives } from '../shared/skills.js';
+import { clsOf } from '../shared/roster.js';
+// Öğretici metni: oyuncunun sınıfının temel yeteneklerinin açılış seviyeleri kuraldan okunur ("3, 5, 8 ve 10.")
+const temelSeviyeler = () => { const L = baseActives(clsOf(S)).map(x => x.lvl); return L.length > 1 ? `${L.slice(0, -1).join(', ')} ve ${L.at(-1)}.` : `${L[0]}.`; };
 import { S, act, now, devUI, onState } from './api.js';
 import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWin, redraw, cur, closeWin, heroImg, lootChip, lootToast, lootKind, dropText, med, loading, clockText, achTag, hooks, locked } from './ui-core.js';
 import { dailyQuestsHtml } from './ui-town.js';
@@ -17,7 +22,7 @@ import { questBoard } from './ui-gorev.js';
 import './ui-hub.js'; // sıra: Profil penceresi (ACT.profile) bu modülden önce tanımlanmış olmalı
 import { view } from './orient.js';
 import { BT, TUTLOCK, OTO } from './combat.js';
-OTO.ok = () => (S?.lvl | 0) >= OTO.lvl; // OTO 10. seviyede açılır
+OTO.ok = () => (S?.lvl | 0) >= OTO.lvl; // OTO.lvl (combat.js) şu an 1: OTO her seviyede açık (22 Kas); eski not "10. seviyede açılır" geçersiz
 // 10. seviyeye girince ana ekranda bir kez OTO tanıtımı (pop-up)
 const OTO_INTRO = 'dd_oto_intro';
 function otoIntro() {
@@ -551,7 +556,7 @@ function guide() {
     return withBtn(hubOr('.blabel[data-id="child"]', `Bran ve Nessa sana teşekkür ediyor; Bran’a dokunup konuşabilirsin. <b>Sıradaki görevin:</b> SAVAŞ düğmesinden Sefer’e çıkıp ${Z1} bölgesinde yaratık kesmeye devam et. Önce yeteneklerine bir bakalım.`, 'Bran ve Nessa sana teşekkür ediyor.'), 'Devam');
   }
   if (step === 'skills') {
-    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: 'Karakterin savaşa temel saldırı, <b>6 aktif</b> ve 1 pasif yetenekle girer; altı temel yetenek 1, 2, 4, 6, 9 ve 12. seviyede açılır. 10. seviyeden sonra gelen puanları ağaçlara dağıtır, güçlü yetenekleri yuvalara koyarsın.', btn: 'Devam', top: true };
+    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Karakterin savaşa temel saldırı ve en çok <b>${LOADOUT_ACTIVES} aktif</b> yetenekle girer; açılan pasiflerin hepsi her zaman etkindir. Sınıfının temel yetenekleri ${temelSeviyeler()} seviyede açılır. ${SKILL_POINTS_FROM_LEVEL}. seviyeden sonra gelen puanları ağaçlara dağıtır, güçlü yetenekleri yuvalara koyarsın.`, btn: 'Devam', top: true };
     if (title === 'Karakter') return { text: 'Şimdi <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
     return hubOr('.s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklere bakalım: <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
   }
