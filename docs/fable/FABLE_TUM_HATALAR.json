@@ -1,20 +1,237 @@
-{"aciklama":"Fable bağımsız denetim bulguları (2026-11-30). durum: KAPANDI = kaynakta düzeltildi ve test edildi · ACIK = düzeltilmedi · KISMI.",
-"bulgular":[
-{"id":"B-01","onem":"P0","alan":"teslim","bulgu":"İlk yüklemede 18 parçadan yalnız biri ulaştı; ana taban yoktu.","cozum":"Kalan 17 parça yüklendi; 18/18 parça CRC + iç kayıt SHA-256 doğrulandı; fable_preflight.py --stage geçti (48 girdi, ana 687, Opus 123).","kanit":"kanit/PARCA_BUTUNLUK.json, kanit/ON_KONTROL_SONUCU.json","durum":"KAPANDI"},
-{"id":"B-02","onem":"P1","alan":"mekanik/entegrasyon","bulgu":"Ana depo motoru V11; ortak mekanik V19; bireysel PvP V82 ayrı kaynaklardaydı. Depoda A02 hikâye ve B1 ekonomi yoktu.","cozum":"Tek shared/: TUR38 tabanı + V82 battle/hero + A02 + korunan XP terimi; ENGINE_V 90.","kanit":"kanit/izolasyon (PvE/grup çıktıları V19=V82 bayt eşit), kanit/replay (V11→, V19→ 580'er savaş; V82→ 348 savaş bayt eşit)","durum":"KAPANDI"},
-{"id":"B-03","onem":"P1","alan":"savaş dengesi (Meydan)","bulgu":"V19 bire bir PvP'de 4 seviyede 149 R28 ihlali (yaran %88–97, bozan %7–24, beraberlik %23'e kadar). V82'de 98 ihlal. Asıl kusur: R28 sabit 'default' kurulumla ölçüyor; en iyi yanıt kurulumlarında V82'de büyücüler %74–90, Zırh Yaran %6–40, Otacı %12–45.","cozum":"v90 eşleşme tablosu (28 eşleşme × 54 seviye, denge kurulumlarında kalibre) + Meydan rakip botları aynı yetkin kurulumu kullanır.","sonuc":"Bağımsız tohum, 4 seviye × 200 tohum çifti: R29-meta 27/32 uzmanlık hücresi hedefte, sert eşleşme ihlali 43/224, beraberlik ≤ %0,12, ilk hamle 46–50. Özgün R28 aracı (değiştirilmeden, yeni botlarla): 16/32 uzmanlık hücresi, sert ihlal 58/224; Sur Bekçisi dört seviyede %28–35 (hedef 44–54).","kanit":"denge/kabul/*","durum":"KISMI — R28 KARŞILANMADI, R29 kısmen"},
-{"id":"B-04","onem":"P1","alan":"savaş dengesi","bulgu":"Kurulum baskınlığı: aynı uzmanlıkta eşit bütçeli kurulumlar arasında 4–46 puan skor farkı (can ağırlıklı + kontrol düzeni çoğu uzmanlıkta baskın). Stat/yetenek çeşitliliği fiilen tek seçeneğe iniyor.","cozum":"Yok (ölçüldü ve raporlandı). Öneri: can statının düelloda azalan getirisi ya da kontrol yeteneklerine düello direnci; ayrı tasarım turu gerekir.","kanit":"denge/kabul/R29_OZET.txt 'baskınlık' satırları","durum":"ACIK"},
-{"id":"B-05","onem":"P1","alan":"güvenlik","bulgu":"Giriş freni X-Forwarded-For başlığına güveniyordu: başlığı değiştiren istemci şifre denemesi sınırını tümüyle aşabiliyordu.","cozum":"Başlık yalnız DD_PROXY=1 iken ve en sağdaki kayıttan okunur; ayrıca kullanıcı (30) ve adres (60) sayaçları.","kanit":"test/sunucu/sunucu.test.mjs test 7","durum":"KAPANDI"},
-{"id":"B-06","onem":"P2","alan":"güvenlik","bulgu":"Kayıt ucunda sınır yok (toplu hesap, scrypt işlemci yükü); oturumlar hiç silinmiyor, sınırsız birikiyor; şifre değişiminde 200'den fazla oturumun fazlası geçerli kalıyordu; API'de istek sınırı yok.","cozum":"Kayıt adres başına saatte 6; scrypt en çok 4 eşzamanlı; hesap başına 10 oturum ve süresi dolanların silinmesi; şifre değişiminde sayfalı tam silme; adres başına jeton kovası (25/sn, patlama 80).","kanit":"test 7","durum":"KAPANDI"},
-{"id":"B-07","onem":"P1","alan":"mimari/istismar","bulgu":"Savaş istemcide oynanıp sunucuda tekrar ediliyor; tohum istemcide olduğu için değiştirilmiş istemci hamle dizilerini çevrimdışı deneyip kazananı gönderebilir (Meydan dahil). Sunucu hamlelerin yasallığını ve süreyi doğruluyor, 'en iyi dizi arama'yı doğrulayamıyor.","cozum":"Yok. Öneri: puanlı kiplerde hamle başına sunucu adımı ya da sunucuda tam otomatik çözüm.","durum":"ACIK"},
-{"id":"B-08","onem":"P2","alan":"ses","bulgu":"Ortam kanalı kısılınca müzik döngüleri de kesiliyordu (pump() yalnız Ortam'a bakıyordu).","cozum":"Kanal bazlı döngü denetimi.","durum":"KAPANDI"},
-{"id":"B-09","onem":"P2","alan":"ses/entegrasyon","bulgu":"Neon yamasındaki seslendirme kısması ve iç mekân süzgeci çalışmıyordu (olmayan alana yazma; süzgeç grafiğe bağlı değil).","cozum":"Yeniden yazıldı; gerçek tarayıcıda kazanç ve kesim frekansı ölçüldü.","kanit":"kanit/tarayici/ses_grafik.json (9/9)","durum":"KAPANDI"},
-{"id":"B-10","onem":"P2","alan":"ses","bulgu":"Bölge (PvE) savaşlarının hepsinde zindan ezgisi çalıyordu; m05_pve_farm ve m04_acik_dunya_karanlik hiç çalmıyordu (zemin kimliği her zaman dolu).","cozum":"Zindan zeminleri ayırt edildi.","kanit":"kanit/tarayici/v51_*.json","durum":"KAPANDI"},
-{"id":"B-11","onem":"P2","alan":"ses","bulgu":"Açılış müziğinin çalışma zamanı kopyası 32 kbps ve çözülünce +1,3 dBFS tepe (kırpma).","cozum":"Aynı özgün kayıttan Opus 56k / MP3 96k, −1,5 dB pay; master ayrıca korunuyor.","durum":"KAPANDI"},
-{"id":"B-12","onem":"P2","alan":"UI","bulgu":"Zorunlu HUD V2.1 teslimi gerçek oyun DOM'una bağlı değil (yalnız maket sınıfları); maket görüntüsünde boş ikonlar ve yanlış bina etiketleri var.","cozum":"Alınmadı; mevcut HUD korundu.","durum":"KAPANDI (ret)"},
-{"id":"B-13","onem":"P3","alan":"test altyapısı","bulgu":"calistir.sh eski depo commit'ine bağlıydı; sunucu testi pg'yi çözemiyordu; V51 testleri mutlak yolla çalışmıyordu; tarayıcı ses testi akış hataları yüzünden hiç geçemiyordu.","cozum":"Düzeltildi; replay uyumu, kayıt, ses grafiği koşucuya eklendi.","durum":"KAPANDI"},
-{"id":"B-14","onem":"P2","alan":"yayın","bulgu":"_tasarim hariç 601 dosya; önceki yayın ortamının sürüm başına 511 dosya sınırını aşıyor.","cozum":"Yok (yayın kapsam dışı). Seçenek: kullanılmayan img/items3d ve models/test çıkarılır ya da .m4a yedekleri ayrılır.","durum":"ACIK"},
-{"id":"B-15","onem":"P2","alan":"dil","bulgu":"İngilizce arayüzde 39 yarı çevrilmiş/Türkçe metin (Opus ölçümü); bu turda yeniden ölçülmedi, çevrilmedi.","durum":"ACIK (BEKLİYOR)"},
-{"id":"B-16","onem":"P3","alan":"UI","bulgu":"667×375'te Ayarlar › Erişilebilirlik sekmesinin alt yazısı üç satıra bölünüp sıkışıyor.","durum":"ACIK"},
-{"id":"B-17","onem":"P2","alan":"savaş dengesi (grup/PvE)","bulgu":"Teslimdeki açıklar sürüyor: Kristal solo 7/48 hücre >10 puan sapma ve doygunluk; grup Anıt Sv65 sur/yaran hedef dışı; rahip grup dengesi kabul edilmemiş.","cozum":"Bu turda dokunulmadı (yalnız duman düzeyinde yeniden ölçüldü).","durum":"ACIK"}
-]}
+{
+ "aciklama": "Fable bağımsız denetim bulguları (1. tur B-01…B-17, 2. tur güncellemeleri ve B-18…B-27). Durumlar nihai kaynak için geçerlidir.",
+ "bulgular": [
+  {
+   "id": "B-01",
+   "onem": "P0",
+   "alan": "teslim",
+   "bulgu": "İlk yüklemede 18 parçadan yalnız biri ulaştı; ana taban yoktu.",
+   "cozum": "Kalan 17 parça yüklendi; 18/18 parça CRC + iç kayıt SHA-256 doğrulandı; fable_preflight.py --stage geçti (48 girdi, ana 687, Opus 123).",
+   "kanit": "kanit/PARCA_BUTUNLUK.json, kanit/ON_KONTROL_SONUCU.json",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-02",
+   "onem": "P1",
+   "alan": "mekanik/entegrasyon",
+   "bulgu": "Ana depo motoru V11; ortak mekanik V19; bireysel PvP V82 ayrı kaynaklardaydı. Depoda A02 hikâye ve B1 ekonomi yoktu.",
+   "cozum": "Tek shared/: TUR38 tabanı + V82 battle/hero + A02 + korunan XP terimi; ENGINE_V 90.",
+   "kanit": "kanit/izolasyon (PvE/grup çıktıları V19=V82 bayt eşit), kanit/replay (V11→, V19→ 580'er savaş; V82→ 348 savaş bayt eşit)",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-03",
+   "onem": "P1",
+   "alan": "savaş dengesi (Meydan)",
+   "bulgu": "V19 bire bir PvP'de 4 seviyede 149 R28 ihlali (yaran %88–97, bozan %7–24, beraberlik %23'e kadar). V82'de 98 ihlal. Asıl kusur: R28 sabit 'default' kurulumla ölçüyor; en iyi yanıt kurulumlarında V82'de büyücüler %74–90, Zırh Yaran %6–40, Otacı %12–45.",
+   "cozum": "v91: eşleşme tablosu kaldırıldı (yalnız v90 kayıtlarının yeniden oynatımı için duruyor). Yerine uzmanlık başına düello katsayısı (54 seviye × 8 uzmanlık × 2 ekipman kademesi, kademeler arası ara değer) + yalnız %33–67 dışına çıkan eşleşmelerde, ekipman kademesi başına 'sert karşı-üstünlük freni'. Kalibrasyon tohumları 345/347/348 milyon; bağımsız kabul tohumu 980 milyon. Özgün R28 ölçütü ve aracı (r28_actual.mjs) DEĞİŞTİRİLMEDİ.",
+   "sonuc": "Bağımsız tohum, 4 seviye × 200 tohum çifti: R29-meta 27/32 uzmanlık hücresi hedefte, sert eşleşme ihlali 43/224, beraberlik ≤ %0,12, ilk hamle 46–50. Özgün R28 aracı (değiştirilmeden, yeni botlarla): 16/32 uzmanlık hücresi, sert ihlal 58/224; Sur Bekçisi dört seviyede %28–35 (hedef 44–54).",
+   "kanit": "denge/NIHAI_R28_54_SEVIYE.md, denge/nihai_r28_ozet.txt, denge/spk3…spk5 tarball",
+   "durum": "KISMI — özgün R28: 54 seviye × 200 tohumda 3024 eşleşme kapısından 6'sı (%0,2) ve 432 uzmanlık aralığından 6'sı sınırı ≤1,5 puan aşıyor; beraberlik ≤%0,25; ilk hamle 45,3–50,5. R29 (tamamlayıcı): KARŞILANMADI (bkz. B-04)."
+  },
+  {
+   "id": "B-04",
+   "onem": "P1",
+   "alan": "savaş dengesi",
+   "bulgu": "Kurulum baskınlığı: aynı uzmanlıkta eşit bütçeli kurulumlar arasında 4–46 puan skor farkı (can ağırlıklı + kontrol düzeni çoğu uzmanlıkta baskın). Stat/yetenek çeşitliliği fiilen tek seçeneğe iniyor. 2. tur ölçümü (v91, Sv30 turnuva): can yığma artık baskın değil (varsayılan≈can kurulumu, fark ≤7 puan); baskın kalan tek örüntü Sur Bekçisi'nin çift el topuz kurulumu (varsayılan rakiplere karşı %52 → %73). R28 fikstürü Sur'u tek el kılıçla (kalkansız) ölçtüğü için bunu görmez.",
+   "cozum": "Uzmanlık düzeyindeki katsayı kurulum içi farkı gideremez; saldırı/can oranına bağlı bir fren denendi ve kaldırıldı (Sur'un iki kurulumunun oranı aynı; fark silah sınıfından). Gereken: silah dengesi tasarım kararı (çift el / tek el + kalkan bütçesi ya da silah sınıfı dirençleri). R29 tamamlayıcı ölçümünde açık olarak raporlanır.",
+   "kanit": "denge/kabul/R29_OZET.txt 'baskınlık' satırları",
+   "durum": "ACIK"
+  },
+  {
+   "id": "B-05",
+   "onem": "P1",
+   "alan": "güvenlik",
+   "bulgu": "Giriş freni X-Forwarded-For başlığına güveniyordu: başlığı değiştiren istemci şifre denemesi sınırını tümüyle aşabiliyordu.",
+   "cozum": "Başlık yalnız DD_PROXY=1 iken ve en sağdaki kayıttan okunur; ayrıca kullanıcı (30) ve adres (60) sayaçları.",
+   "kanit": "test/sunucu/sunucu.test.mjs test 7",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-06",
+   "onem": "P2",
+   "alan": "güvenlik",
+   "bulgu": "Kayıt ucunda sınır yok (toplu hesap, scrypt işlemci yükü); oturumlar hiç silinmiyor, sınırsız birikiyor; şifre değişiminde 200'den fazla oturumun fazlası geçerli kalıyordu; API'de istek sınırı yok.",
+   "cozum": "Kayıt adres başına saatte 6; scrypt en çok 4 eşzamanlı; hesap başına 10 oturum ve süresi dolanların silinmesi; şifre değişiminde sayfalı tam silme; adres başına jeton kovası (25/sn, patlama 80).",
+   "kanit": "test 7",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-07",
+   "onem": "P1",
+   "alan": "mimari/istismar",
+   "bulgu": "Savaş istemcide oynanıp sunucuda tekrar ediliyor; tohum istemcide olduğu için değiştirilmiş istemci hamle dizilerini çevrimdışı deneyip kazananı gönderebilir (Meydan dahil). Sunucu hamlelerin yasallığını ve süreyi doğruluyor, 'en iyi dizi arama'yı doğrulayamıyor.",
+   "cozum": "v91 sunucu-otoriteli savaş (kör tohum): her hamle battle.act ile sunucuya işlenir, sunucu hamleden SONRA kripto nonce açıklar, motor RNG'yi yeniden anahtarlar; battle.finish yalnız sunucuda saklanan hamle/nonce dizisini oynatır. Aynı adım için farklı hamle reddedilir (act-locked); puanlı savaşı bırakmak yenilgi sayılır. Kristal Nöbeti ortak odası da kör (G-03). Eski bekleyen (v<91) savaş ödülsüz kapanır (G-02).",
+   "durum": "KAPANDI",
+   "kanit": "test/sunucu/savas_otorite.test.mjs (4), test/sunucu/guvenlik.test.mjs (24), GUVENLIK_DENETIMI.md"
+  },
+  {
+   "id": "B-08",
+   "onem": "P2",
+   "alan": "ses",
+   "bulgu": "Ortam kanalı kısılınca müzik döngüleri de kesiliyordu (pump() yalnız Ortam'a bakıyordu).",
+   "cozum": "Kanal bazlı döngü denetimi.",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-09",
+   "onem": "P2",
+   "alan": "ses/entegrasyon",
+   "bulgu": "Neon yamasındaki seslendirme kısması ve iç mekân süzgeci çalışmıyordu (olmayan alana yazma; süzgeç grafiğe bağlı değil).",
+   "cozum": "Yeniden yazıldı; gerçek tarayıcıda kazanç ve kesim frekansı ölçüldü.",
+   "kanit": "kanit/tarayici/ses_grafik.json (9/9)",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-10",
+   "onem": "P2",
+   "alan": "ses",
+   "bulgu": "Bölge (PvE) savaşlarının hepsinde zindan ezgisi çalıyordu; m05_pve_farm ve m04_acik_dunya_karanlik hiç çalmıyordu (zemin kimliği her zaman dolu).",
+   "cozum": "Zindan zeminleri ayırt edildi.",
+   "kanit": "kanit/tarayici/v51_*.json",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-11",
+   "onem": "P2",
+   "alan": "ses",
+   "bulgu": "Açılış müziğinin çalışma zamanı kopyası 32 kbps ve çözülünce +1,3 dBFS tepe (kırpma).",
+   "cozum": "Aynı özgün kayıttan Opus 56k / MP3 96k, −1,5 dB pay; master ayrıca korunuyor.",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-12",
+   "onem": "P2",
+   "alan": "UI",
+   "bulgu": "Zorunlu HUD V2.1 teslimi gerçek oyun DOM'una bağlı değil (yalnız maket sınıfları); maket görüntüsünde boş ikonlar ve yanlış bina etiketleri var.",
+   "cozum": "Alınmadı; mevcut HUD korundu.",
+   "durum": "KAPANDI (ret)"
+  },
+  {
+   "id": "B-13",
+   "onem": "P3",
+   "alan": "test altyapısı",
+   "bulgu": "calistir.sh eski depo commit'ine bağlıydı; sunucu testi pg'yi çözemiyordu; V51 testleri mutlak yolla çalışmıyordu; tarayıcı ses testi akış hataları yüzünden hiç geçemiyordu.",
+   "cozum": "Düzeltildi; replay uyumu, kayıt, ses grafiği koşucuya eklendi.",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-14",
+   "onem": "P2",
+   "alan": "yayın",
+   "bulgu": "_tasarim hariç 601 dosya; önceki yayın ortamının sürüm başına 511 dosya sınırını aşıyor.",
+   "cozum": "Yayın dosya sayısı 601 → 502 (sınır 511); kalite kaybı yok (kullanılmayan/yinelenen dosyalar ve gömme). test/statik/dosya_siniri.mjs her koşuda denetler.",
+   "durum": "KAPANDI",
+   "kanit": "DOSYA_SINIRI.md"
+  },
+  {
+   "id": "B-15",
+   "onem": "P2",
+   "alan": "dil",
+   "bulgu": "İngilizce arayüzde 39 yarı çevrilmiş/Türkçe metin (Opus ölçümü); bu turda yeniden ölçülmedi, çevrilmedi.",
+   "durum": "KISMI",
+   "cozum": "Ulaşılan ekranlarda 28 kusur → 0 (test/dil). Sınır: geç oyun ekranlarında kaynakta Türkçe kalan metinler olabilir (alt görev ~2000 kaynak dizgisi saydı; ekranda doğrulanmadı)."
+  },
+  {
+   "id": "B-16",
+   "onem": "P3",
+   "alan": "UI",
+   "bulgu": "667×375'te Ayarlar › Erişilebilirlik sekmesinin alt yazısı üç satıra bölünüp sıkışıyor.",
+   "durum": "ACIK"
+  },
+  {
+   "id": "B-17",
+   "onem": "P2",
+   "alan": "savaş dengesi (grup/PvE)",
+   "bulgu": "Teslimdeki açıklar sürüyor: Kristal solo 7/48 hücre >10 puan sapma ve doygunluk; grup Anıt Sv65 sur/yaran hedef dışı; rahip grup dengesi kabul edilmemiş.",
+   "cozum": "İki tur: (1) Haydut oyun sonu açığı, Dünya Baskını/Oba Avı hasar payı, Avcı Seferi derin rota; (2) v91 Yorgunluk (Hisar kilidi 134→12), Akın yarış disiplini (tur sınırı 239→0), grup PvP kutsama bölüşümü (Otacı/Büyübozan %76–90 → %51–65), Kristal sınıf ölçütü, Destan/Yemin payları. Meydan bayt bayt aynı.",
+   "durum": "KISMI — R28 grup kapısı (45–55) bütün hücrelerde karşılanmadı",
+   "kanit": "PVE_TOPLU_SAVAS.md, PVE_TOPLU_SAVAS_2.md, kanit/pve, kanit/pve2"
+  },
+  {
+   "id": "B-18",
+   "onem": "P0",
+   "alan": "sunucu",
+   "bulgu": "Giriş yapmadan tek istek (GET /%00 ya da bozuk adres) sunucu sürecini kapatıyordu (G-04).",
+   "cozum": "İşleyicide beklenmeyen hata yakalanır (500), bozuk adres/NUL 400; dosya akışına hata dinleyicisi.",
+   "kanit": "GUVENLIK_DENETIMI.md, guvenlik.test.mjs",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-19",
+   "onem": "P1",
+   "alan": "ekonomi",
+   "bulgu": "Yapay pazar arbitrajı: yapay satıcıdan ucuz alıp yapay alıcıya ×1,5'e satma döngüsü 8 turda +77–131 bin akçe (G-01).",
+   "cozum": "BOT_MARKET.buyHi = 0,7 (alıcı tavanı = satıcı tabanı); vergi ve ilan ücretiyle döngü zarar eder.",
+   "kanit": "guvenlik.test.mjs",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-20",
+   "onem": "P2",
+   "alan": "UI",
+   "bulgu": "P35 referansında modal olan 19 pencere oyunda tam ekran açılıyordu (kullanıcı kuralı: gereksiz tam ekran menü yok).",
+   "cozum": "Tek mekanizma: ui-core.js DERLI tablosu + p33-kabul.css bloğu.",
+   "kanit": "MENU_DUZENI.md, kanit/menu",
+   "durum": "KAPANDI"
+  },
+  {
+   "id": "B-21",
+   "onem": "P2",
+   "alan": "UI/HUD",
+   "bulgu": "HUD V2.1 teslimi boş simge, yanlış etiket ve ölü bağlantı nedeniyle reddedilmişti.",
+   "cozum": "Oyunun kendi HUD öğeleri teslim parçalarıyla giydirildi (yeni DOM yok); 32 denetim gerçek fareyle tıklandı; dokunma alanları ≥44 px.",
+   "kanit": "HUD_V21.md, kanit/hud",
+   "durum": "KAPANDI (kusurlu kesilmiş 3 parça ve tek satır üst çubuk notlarıyla)"
+  },
+  {
+   "id": "B-22",
+   "onem": "P3",
+   "alan": "UI",
+   "bulgu": "P35 karşılaştırmasında 14 açık kusur (çoğu 667×375'te küçük yazı/kısalma; Örs onay düğmesi kaydırma gerektiriyor).",
+   "kanit": "P35_KARSILASTIRMA.md/.json",
+   "durum": "ACIK"
+  },
+  {
+   "id": "B-23",
+   "onem": "P2",
+   "alan": "içerik/görsel",
+   "bulgu": "Şaman Yashka öğretici ormanda yaşlı erkek, Yemin Pazarı diyaloğunda yaşlı kadın portresiyle görünüyor; ikisi de onaylı görsel.",
+   "cozum": "Tasarım kararı gerekir (hangisi doğru).",
+   "durum": "ACIK (KARAR BEKLİYOR)"
+  },
+  {
+   "id": "B-24",
+   "onem": "P2",
+   "alan": "ses",
+   "bulgu": "Dinleme kabulü yapılamadı; ses lisans kayıtları teslimde yok. 12 ses kusuru düzeltildi, 9'u açık.",
+   "kanit": "SES_DENETIMI.md",
+   "durum": "ENGELLI (dış bağımlılık)"
+  },
+  {
+   "id": "B-25",
+   "onem": "P3",
+   "alan": "sunucu",
+   "bulgu": "Açık kalan küçük güvenlik notları: checkShape çağrılmıyor, 64 KB üstü gövdede 413 yerine bağlantı kesiliyor, 30 hatalı giriş hesap sahibini de 15 dk kilitliyor, kayıtta user-taken sayımı, balık tutma zamanlaması istemciden, DD_BOTS üretimde varsayılan açık.",
+   "kanit": "GUVENLIK_DENETIMI.md",
+   "durum": "ACIK"
+  },
+  {
+   "id": "B-26",
+   "onem": "P3",
+   "alan": "ekonomi",
+   "bulgu": "65. seviye süresi (referans politika, günde 70 giriş; 3 tohum × 8 uzmanlık): 38,1 / 35,8 / 30,3 / 27,0 gün; hedef 40/36/32/28. Sapma −1,9 / −0,2 / −1,7 / −1,0 gün; uzmanlıklar arası yayılım 3–5 gün. Günde 100 giriş politikasıyla 32/30/26/23 gün.",
+   "cozum": "XP eğrisi onaylı kural olduğundan değiştirilmedi.",
+   "kanit": "kanit/xp2.tar.gz",
+   "durum": "ACIK (tolerans kararı)"
+  },
+  {
+   "id": "B-27",
+   "onem": "P3",
+   "alan": "içerik",
+   "bulgu": "İçerik denetiminde 25 kusur düzeltildi, 5'i tasarım kararı gerektirdiği için açık.",
+   "kanit": "ICERIK_DENETIMI.md",
+   "durum": "ACIK"
+  }
+ ]
+}

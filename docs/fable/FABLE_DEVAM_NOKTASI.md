@@ -1,10 +1,8 @@
-# Devam noktası
-- Son çalışan commit: bu dosyayı içeren commit (kod: `65d8f81`). Son başarılı test: `bash test/calistir.sh tarayici` 25/25.
-- Geri dönüş noktaları: `c3ed1c3` (V82, tablosuz), `ff2cf91` (tablo, eski botlar).
-- Sonraki görev: (1) 54 seviye bağımsız R28+R29 taraması — `test/denge`, `tools/denge/meydan_kalibre.mjs OLCUM=1`;
-  (2) Sur Bekçisi için özgün R28 fikstüründeki düşüklüğün nedeni (default eşya planı + saldırı statı uyumsuzluğu şüphesi);
-  (3) kurulum baskınlığı tasarımı; (4) B-07.
-- Kalibrasyonu yenileme: `META=1 LEVEL=L N=10 ITER=5 ROUND=3 NT=3 OFF=<yeni tohum> node tools/denge/meydan_kalibre.mjs oyun-son`
-  (çalışma dizini `test/denge`), sonra `python3 tools/denge/tablo_yaz.py <çıktı dizini> oyun-son/shared/meydan-denge.js`
-  ve `bots.js` içindeki `DUEL_PICKS` satırının `kalibrasyon_secimler.json` ile eşlenmesi. Kullanılmış tohum aralıkları:
-  200–339 milyon (araştırma/kalibrasyon), 900–960 milyon (kabul).
+# Devam noktası (1 Ara 2026)
+Kaynak: bu depo, motor 91. Açık işler öncelik sırasıyla:
+1. B-04: savaşçı silah dengesi (çift el / tek el + kalkan) tasarım kararı → sonra `tools/denge/meydan_kalibre.mjs` ile
+   `START=1 SPEC=1 N=120 ITER=10 PITER=0` yeniden kalibrasyon (yeni kalibrasyon tohumu) ve YENİ kabul tohumuyla 54 seviye R28 + R29.
+2. B-17: Sancak/Anıt Otacı–Büyübozan rol skoru (51–65 → 45–55); Kül Kulesi büyücü üstünlüğü.
+3. B-23 Yashka portresi; B-24 dinleme kabulü ve lisans kayıtları; B-22 küçük ekran yazıları; B-25 güvenlik notları.
+4. Gerçek cihaz testi; sunucu kipinde tarayıcıdan uçtan uca savaş; istemci performans ölçümü.
+Tohum kullanımı: kalibrasyon 345/347/348 milyon, ön doğrulama 976–978 milyon, kabul 980 (R28) ve 985 (R29) milyon — bunlar tüketildi.

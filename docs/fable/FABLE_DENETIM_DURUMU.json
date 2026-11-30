@@ -1,5 +1,62 @@
-{"tarih":"2026-11-30","kaynak":{"motor":"ENGINE_V 90","taban":"KORANT_V51_TESLIM 01-04 + SON_OPUS 01-03","kod_commit":"65d8f81"},"karar":"SARTLI KABUL",
-"tamamlanan":["kaynak doğrulama ve bağımsız Git","katman entegrasyonu","motor birleşimi ve replay uyumu","sunucu güvenlik sertleştirmesi","ses motoru birleşimi ve düzeltmeleri","Meydan eşleşme tablosu ve bot kurulumu","gelişim süresi doğrulaması","regresyon 25/25","kimlik koruması doğrulaması"],
-"acik":["B-03 Meydan R28 (kısmi)","B-04 kurulum baskınlığı","B-07 hamle arama istismarı","B-14 yayın dosya sınırı","B-15 EN metinler","B-16","B-17 grup/PvE dengesi","54 seviye tarama","108 referans ekran eşlemesi"],
-"engelli":["Hisar replay örneği (klan şartı)","dinleme kabulü","gerçek cihaz"],
-"onceki_26_bulgu":{"bu_turda_yeniden_dogrulanan":{"F-001":"GECTI (kayit.js)","F-002":"GECTI (birim testi)","F-021":"GECTI (uyarı 63 ms)","F-008":"KISMI (B-03)","F-012":"GECTI (gelişim süresi, tek tohum)","F-020":"korundu (XP terimi)","F-023":"bağlantı GECTI, dinleme yapılmadı","F-026":"yeni yerel Git; eski geçmiş taşınmadı"},"dokunulmayan":"F-003, F-004, F-005, F-006, F-007, F-009, F-010, F-011, F-013–F-019, F-022, F-024, F-025 — bu turda yeniden ölçülmedi; önceki durumları geçerlidir, kabul verilmedi."}}
+{
+ "tarih": "2026-12-01",
+ "kaynak": {
+  "motor": "ENGINE_V 91",
+  "denge_kabul_commit": "31feea9f030b0559128aec6d0eb64bcb23e58054",
+  "shared_sha256": "1cb0963e6d4532a60fb8958ffcf8a29cd85d729dab66aa823d2d20e7ea89844a",
+  "not": "Kabul koşusundan sonraki commit'ler yalnız docs/ değiştirir."
+ },
+ "karar": "SARTLI KABUL (tam kabul verilmedi)",
+ "tam_kabulu_engelleyenler": [
+  "B-04 (P1) Sur Bekçisi çift el topuz kurulum üstünlüğü; R29 tamamlayıcı ölçümü 4 referans seviyede 56 ihlal",
+  "B-03 özgün R28'de 12 sınır ihlali (hepsi ≤1,5 puan)",
+  "B-17 grup kapısı (45–55) bütün hücrelerde karşılanmadı",
+  "B-24 dinleme kabulü ve ses lisans kayıtları (dış bağımlılık)",
+  "B-23 Şaman Yashka portresi (tasarım kararı)"
+ ],
+ "tamamlanan": [
+  "sunucu-otoriteli savaş (kör tohum) ve hamle arama açığının kapatılması",
+  "güvenlik denetimi: 4 açık (P0 çökme, P1 pazar arbitrajı, P2 ortak savaş, P3 eski savaş) kapatıldı; 24 test",
+  "Meydan v91: eşleşme tablosu yerine uzmanlık katsayısı + ekipman kademesi telafisi + kademe başına karşı-üstünlük freni",
+  "R28 nihai kabul: 54 seviye × 200 bağımsız tohum, 2 419 200 savaş",
+  "PvE/toplu savaş iki tur",
+  "65. seviye süresi: 3 tohum × 8 uzmanlık × 4 kademe",
+  "HUD V2.1 dönüşümü (iki halk)",
+  "108 P35 referans karşılaştırması (82 uygun, 12 düzeltildi, 14 açık)",
+  "derli toplu menüler (19 pencere)",
+  "içerik denetimi (25 düzeltme)",
+  "İngilizce metinler (ulaşılan ekranlarda 28→0)",
+  "ses denetimi (12 düzeltme)",
+  "yayın dosya sınırı 601→502",
+  "git geçmişi gerektirmeyen replay testleri (1024/1024)",
+  "tam regresyon (tarayıcı dahil) TÜMÜ GEÇTİ"
+ ],
+ "acik": [
+  "B-03 KISMI — özgün R28: 54 seviye × 200 tohumda 3024 eşleşme kapısından 6'sı (%0,2) ve 432 uzmanlık aralığından 6'sı sınırı ≤1,5 puan aşıyor; beraberlik ≤%0,25; ilk hamle 45,3–50,5. R29 (tamamlayıcı): KARŞILANMADI (bkz. B-04).",
+  "B-04 ACIK",
+  "B-15 KISMI",
+  "B-16 ACIK",
+  "B-17 KISMI — R28 grup kapısı (45–55) bütün hücrelerde karşılanmadı",
+  "B-22 ACIK",
+  "B-23 ACIK (KARAR BEKLİYOR)",
+  "B-24 ENGELLI (dış bağımlılık)",
+  "B-25 ACIK",
+  "B-26 ACIK (tolerans kararı)",
+  "B-27 ACIK"
+ ],
+ "yapilmayan_ya_da_sinirli": [
+  "R29 yalnız kendi tanımındaki 4 referans seviyede (12/30/50/65) ölçüldü; 54 seviyede ölçülmedi",
+  "sunucu kipinde battle.act tarayıcıdan gerçek sunucuya karşı oynanmadı (HTTP testi + yerel kip tarayıcı testi var)",
+  "Kristal ortak odasının kör kipi tarayıcıda oynanmadı",
+  "gerçek cihaz (telefon) testi yapılmadı; mobil ölçüler masaüstü Chromium görünümüyle",
+  "dinleme kabulü yapılmadı",
+  "PvE 2. tur ve menü alt görevleri rapor yazmadan durduruldu; belgeleri Fable kanıt dosyalarından derledi, kaynak değişiklikleri regresyondan geçti",
+  "P35 karşılaştırmasında 1180×820 yalnız otomatik DOM denetimiyle tarandı",
+  "performans: yalnız sunucu yük ölçümü (50 oyuncu, p95 311 ms, yüklü makine); istemci yükleme süresi/bellek ölçülmedi"
+ ],
+ "engelli": [
+  "dinleme kabulü",
+  "ses lisans kayıtları",
+  "gerçek cihaz"
+ ]
+}

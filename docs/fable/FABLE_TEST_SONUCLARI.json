@@ -1,22 +1,178 @@
-{"kaynak_commit":"65d8f81 (+ belge commit'leri)","ortam":"Node v22.23.5, Python 3, PostgreSQL 16, Chromium (Playwright 1.63), 2 çekirdek","durum_sozlugu":["GECTI","BASARISIZ","ENGELLI","BEKLIYOR","KAPSAM_DISI"],
-"testler":[
-{"ad":"Paket bütünlüğü (18 parça)","komut":"araclar/parca_al.py","sonuc":"GECTI","ayrinti":"18/18 CRC, iç kayıt bayt+SHA-256, güvenli yol; her ZIP ≤ 30.000.000 bayt"},
-{"ad":"fable_preflight.py --stage","sonuc":"GECTI","ayrinti":"48 girdi, 37 ZIP, ana manifest 687, Opus 123/114; 1 harf çakışması (A32_OPUS_NIHAI: siege_v2.json / SIEGE_v2.json, tarihsel pakette); Neon ui-ses yaması Opus üstüne uygulanmıyor (işlev düzeyinde birleştirildi)"},
-{"ad":"TUR46 / A113 manifest","sonuc":"GECTI","ayrinti":"5031/5031 ve 1285/1285"},
-{"ad":"bash test/calistir.sh tarayici","sonuc":"GECTI","ayrinti":"25/25: sözdizimi 210 dosya, importlar, 9 A01 kabul testi, P35 274, R5 40, F-002, v51_ses 301, v51_yaratik 420, replay V11 ve V19, sunucu+PostgreSQL 7, tarayıcı duman iki halk, ses+yaratık iki halk, kayıt kurtarma/göç/sekme, ses grafiği 9","kanit":"kanit/REGRESYON_SON_OZET.txt"},
-{"ad":"A02_TEST","sonuc":"GECTI","ayrinti":"16 senaryo, 187 assertion"},
-{"ad":"Replay uyumu","komut":"node test/uyum/replay_uyum.mjs ESKI YENI 10","sonuc":"GECTI","ayrinti":"V11→V82 ve V19→V82: 580'er gerçek dispatch savaşı, 2320'şer assertion; V11/V19/V82→V90: 348'er savaş. Kipler: arena, stage, banner, anit, depth, kule, well. siege kurulamadı (klan şartı) — ENGELLI","tohum":"OFF 910000"},
-{"ad":"PvP dışı izolasyon (V19 ↔ V82 motoru)","sonuc":"GECTI","ayrinti":"Yeraltı Ocağı/Kül Kulesi, Kristal solo ve eşli, grup, Avcı Seferi, Hisar: çıktı bayt eşit","tohum":"73100000–73500000, 115000"},
-{"ad":"R28 özgün (özgün araç, değiştirilmeden; yeni Meydan botları)","komut":"LEVEL=L N=200 OFF=950000000 MIRROR=1 node test/denge/r28_actual.mjs oyun-son","sonuc":"BASARISIZ","ayrinti":"4 seviye × 200 tohum çifti; 230.400 gerçek dispatch savaşı (ayna dahil), 3.141.360 assertion. Uzmanlık hedefi 16/32; sert eşleşme ihlali 58/224; tercih ihlali 121/224; genel beraberlik ≤ %0,23; ilk hamle 47,9–49,9; halk 50,0. Sur Bekçisi %28,5–34,6.","kanit":"denge/kabul/R28_OZGUN_ARAC_YENI_BOT*.{txt,json}; ham: denge_ham/r28bot_L*.json"},
-{"ad":"R29-meta (Fable ölçütü; kabul koşusundan önce tanımlandı)","komut":"OLCUM=1 LEVEL=L N=200 NT=10 OFF=900000000 node tools/denge/meydan_kalibre.mjs oyun-son","sonuc":"BASARISIZ (kısmen karşılandı)","ayrinti":"4 seviye; ölçüm 179.200 savaş + seçim turnuvası 80.640 savaş; 3.486.324 assertion. Uzmanlık 27/32 (dışarıda: Sv12 sur 43,9; Sv50 yaran 58,4 ve nisanci 46,4; Sv65 agu 64,4 ve yaran 46,2). Sert ihlal 43/224; tercih 100/224; beraberlik ≤ %0,12; ilk hamle 46,2–50,2. Not: bu koşu bot kurulum değişikliğinden ÖNCE alındı; tablo aynıdır, ölçüm fikstür kurulumlarını kullandığı için bot değişikliğinden etkilenmez.","kanit":"denge/kabul/R29*.{txt,json}"},
-{"ad":"R28 pilot karşılaştırma (aynı tohum, N=25)","sonuc":"bilgi","ayrinti":"V19: 149 ihlal · V82: 98 ihlal (OFF 200200000). Kabul koşusu değildir."},
-{"ad":"54 seviye R28/R29 taraması","sonuc":"BEKLIYOR","ayrinti":"Yalnız kalibrasyon sırasında 23 çapa seviye ölçüldü (docs/fable/denge/kalibrasyon_ham); bağımsız tohumla 54 seviye taraması yapılmadı. Çapa olmayan seviyeler ara değer kullanır ve ayrıca doğrulanmadı."},
-{"ad":"Alternatif yasal kurulum uzayı / gerçek stat-eşya yükseltme (F4, F5)","sonuc":"BEKLIYOR"},
-{"ad":"Grup kipleri R28 (Sancak, Anıt, Hisar), Kristal, PvE doygunluk","sonuc":"BEKLIYOR","ayrinti":"Yalnız TUR38 duman testleri yeniden çalıştırıldı (exit 0; denge kabulü değil)."},
-{"ad":"Gelişim süresi (65. seviye)","komut":"PATHS=p TIERS=t POLICY_CAP=70 SEED_OFFSET=960000001 DAYS=60 STOP_AT_65=1 node tests/XP_POLICY.mjs oyun-son","sonuc":"GECTI (tek tohum)","ayrinti":"8 uzmanlık × 4 kademe: Normal 38,25 (36–41), Bronz 35,62 (33–38), Gümüş 30,75 (29–32), Platin 26,75 (26–28) gün; hedef 40/36/32/28. Model: 70 sefer/gün, günde 4 oturum, pazar/PvP/dünya görevi yok.","kanit":"kanit/xp/"},
-{"ad":"Ekonomi eşzamanlılık/istismar (V36 B1 sürümü)","sonuc":"GECTI","ayrinti":"calistir.sh içinde; gerçek dispatch, 3 paralel istek"},
-{"ad":"Sunucu güvenlik (fren, oturum, istek sınırı)","sonuc":"GECTI","ayrinti":"sunucu.test.mjs test 7"},
-{"ad":"Ses dinleme kabulü (telaffuz, müzik kalitesi, döngü dikişi)","sonuc":"KAPSAM_DISI / yapılmadı","ayrinti":"Yalnız ölçüm (LUFS/tepe), bağlantı ve tetikleyici doğrulandı."},
-{"ad":"Gerçek cihaz (Android/iOS) FPS, pil, AAC çözümü","sonuc":"KAPSAM_DISI"},
-{"ad":"EN dil taraması (dil.js), ölçü taraması (olcu.js)","sonuc":"BEKLIYOR","ayrinti":"Bu turda çalıştırılmadı."}
-]}
+{
+ "kaynak_commit": "31feea9f030b0559128aec6d0eb64bcb23e58054",
+ "ortam": "Node v22.23.5, Python 3, PostgreSQL 16, Chromium (Playwright 1.63), 2 çekirdek",
+ "durum_sozlugu": [
+  "GECTI",
+  "BASARISIZ",
+  "ENGELLI",
+  "BEKLIYOR",
+  "KAPSAM_DISI"
+ ],
+ "onceki_tur_testleri": [
+  {
+   "ad": "Paket bütünlüğü (18 parça)",
+   "komut": "araclar/parca_al.py",
+   "sonuc": "GECTI",
+   "ayrinti": "18/18 CRC, iç kayıt bayt+SHA-256, güvenli yol; her ZIP ≤ 30.000.000 bayt"
+  },
+  {
+   "ad": "fable_preflight.py --stage",
+   "sonuc": "GECTI",
+   "ayrinti": "48 girdi, 37 ZIP, ana manifest 687, Opus 123/114; 1 harf çakışması (A32_OPUS_NIHAI: siege_v2.json / SIEGE_v2.json, tarihsel pakette); Neon ui-ses yaması Opus üstüne uygulanmıyor (işlev düzeyinde birleştirildi)"
+  },
+  {
+   "ad": "TUR46 / A113 manifest",
+   "sonuc": "GECTI",
+   "ayrinti": "5031/5031 ve 1285/1285"
+  },
+  {
+   "ad": "bash test/calistir.sh tarayici",
+   "sonuc": "GECTI",
+   "ayrinti": "25/25: sözdizimi 210 dosya, importlar, 9 A01 kabul testi, P35 274, R5 40, F-002, v51_ses 301, v51_yaratik 420, replay V11 ve V19, sunucu+PostgreSQL 7, tarayıcı duman iki halk, ses+yaratık iki halk, kayıt kurtarma/göç/sekme, ses grafiği 9",
+   "kanit": "kanit/REGRESYON_SON_OZET.txt"
+  },
+  {
+   "ad": "A02_TEST",
+   "sonuc": "GECTI",
+   "ayrinti": "16 senaryo, 187 assertion"
+  },
+  {
+   "ad": "Replay uyumu",
+   "komut": "node test/uyum/replay_uyum.mjs ESKI YENI 10",
+   "sonuc": "GECTI",
+   "ayrinti": "V11→V82 ve V19→V82: 580'er gerçek dispatch savaşı, 2320'şer assertion; V11/V19/V82→V90: 348'er savaş. Kipler: arena, stage, banner, anit, depth, kule, well. siege kurulamadı (klan şartı) — ENGELLI",
+   "tohum": "OFF 910000"
+  },
+  {
+   "ad": "PvP dışı izolasyon (V19 ↔ V82 motoru)",
+   "sonuc": "GECTI",
+   "ayrinti": "Yeraltı Ocağı/Kül Kulesi, Kristal solo ve eşli, grup, Avcı Seferi, Hisar: çıktı bayt eşit",
+   "tohum": "73100000–73500000, 115000"
+  },
+  {
+   "ad": "R28 özgün (özgün araç, değiştirilmeden; yeni Meydan botları)",
+   "komut": "LEVEL=L N=200 OFF=950000000 MIRROR=1 node test/denge/r28_actual.mjs oyun-son",
+   "sonuc": "BASARISIZ",
+   "ayrinti": "4 seviye × 200 tohum çifti; 230.400 gerçek dispatch savaşı (ayna dahil), 3.141.360 assertion. Uzmanlık hedefi 16/32; sert eşleşme ihlali 58/224; tercih ihlali 121/224; genel beraberlik ≤ %0,23; ilk hamle 47,9–49,9; halk 50,0. Sur Bekçisi %28,5–34,6.",
+   "kanit": "denge/kabul/R28_OZGUN_ARAC_YENI_BOT*.{txt,json}; ham: denge_ham/r28bot_L*.json"
+  },
+  {
+   "ad": "R29-meta (Fable ölçütü; kabul koşusundan önce tanımlandı)",
+   "komut": "OLCUM=1 LEVEL=L N=200 NT=10 OFF=900000000 node tools/denge/meydan_kalibre.mjs oyun-son",
+   "sonuc": "BASARISIZ (kısmen karşılandı)",
+   "ayrinti": "4 seviye; ölçüm 179.200 savaş + seçim turnuvası 80.640 savaş; 3.486.324 assertion. Uzmanlık 27/32 (dışarıda: Sv12 sur 43,9; Sv50 yaran 58,4 ve nisanci 46,4; Sv65 agu 64,4 ve yaran 46,2). Sert ihlal 43/224; tercih 100/224; beraberlik ≤ %0,12; ilk hamle 46,2–50,2. Not: bu koşu bot kurulum değişikliğinden ÖNCE alındı; tablo aynıdır, ölçüm fikstür kurulumlarını kullandığı için bot değişikliğinden etkilenmez.",
+   "kanit": "denge/kabul/R29*.{txt,json}"
+  },
+  {
+   "ad": "R28 pilot karşılaştırma (aynı tohum, N=25)",
+   "sonuc": "bilgi",
+   "ayrinti": "V19: 149 ihlal · V82: 98 ihlal (OFF 200200000). Kabul koşusu değildir."
+  },
+  {
+   "ad": "54 seviye R28/R29 taraması",
+   "sonuc": "BEKLIYOR",
+   "ayrinti": "Yalnız kalibrasyon sırasında 23 çapa seviye ölçüldü (docs/fable/denge/kalibrasyon_ham); bağımsız tohumla 54 seviye taraması yapılmadı. Çapa olmayan seviyeler ara değer kullanır ve ayrıca doğrulanmadı."
+  },
+  {
+   "ad": "Alternatif yasal kurulum uzayı / gerçek stat-eşya yükseltme (F4, F5)",
+   "sonuc": "BEKLIYOR"
+  },
+  {
+   "ad": "Grup kipleri R28 (Sancak, Anıt, Hisar), Kristal, PvE doygunluk",
+   "sonuc": "BEKLIYOR",
+   "ayrinti": "Yalnız TUR38 duman testleri yeniden çalıştırıldı (exit 0; denge kabulü değil)."
+  },
+  {
+   "ad": "Gelişim süresi (65. seviye)",
+   "komut": "PATHS=p TIERS=t POLICY_CAP=70 SEED_OFFSET=960000001 DAYS=60 STOP_AT_65=1 node tests/XP_POLICY.mjs oyun-son",
+   "sonuc": "GECTI (tek tohum)",
+   "ayrinti": "8 uzmanlık × 4 kademe: Normal 38,25 (36–41), Bronz 35,62 (33–38), Gümüş 30,75 (29–32), Platin 26,75 (26–28) gün; hedef 40/36/32/28. Model: 70 sefer/gün, günde 4 oturum, pazar/PvP/dünya görevi yok.",
+   "kanit": "kanit/xp/"
+  },
+  {
+   "ad": "Ekonomi eşzamanlılık/istismar (V36 B1 sürümü)",
+   "sonuc": "GECTI",
+   "ayrinti": "calistir.sh içinde; gerçek dispatch, 3 paralel istek"
+  },
+  {
+   "ad": "Sunucu güvenlik (fren, oturum, istek sınırı)",
+   "sonuc": "GECTI",
+   "ayrinti": "sunucu.test.mjs test 7"
+  },
+  {
+   "ad": "Ses dinleme kabulü (telaffuz, müzik kalitesi, döngü dikişi)",
+   "sonuc": "KAPSAM_DISI / yapılmadı",
+   "ayrinti": "Yalnız ölçüm (LUFS/tepe), bağlantı ve tetikleyici doğrulandı."
+  },
+  {
+   "ad": "Gerçek cihaz (Android/iOS) FPS, pil, AAC çözümü",
+   "sonuc": "KAPSAM_DISI"
+  },
+  {
+   "ad": "EN dil taraması (dil.js), ölçü taraması (olcu.js)",
+   "sonuc": "BEKLIYOR",
+   "ayrinti": "Bu turda çalıştırılmadı."
+  }
+ ],
+ "shared_sha256": "1cb0963e6d4532a60fb8958ffcf8a29cd85d729dab66aa823d2d20e7ea89844a",
+ "testler": [
+  {
+   "ad": "R28 nihai kabul (özgün ölçüt ve araç)",
+   "komut": "LEVEL=<12..65> N=200 OFF=980000000 node test/denge/r28_actual.mjs oyun-son ; python3 test/denge/r28_ozet.py test/denge/R28_HEDEFLERI.json …",
+   "tohum": "kabul 980000000 (kalibrasyon 345/347/348 milyon; ön doğrulama 976–978 milyon)",
+   "sonuc": "KISMI",
+   "ayrinti": "54 seviye × 200 tohum × 4 taraf/halk = 2 419 200 savaş. Sert eşleşme (25–75) ihlali 6/3024 (22,0–24,8 ve 75,1–76,8); uzmanlık aralığı ihlali 6/432 (≤1,5 puan); beraberlik en çok %0,25 (sınır 15); ilk hamle 45,25–50,5 (45–55); halk 50,0. Tercih bandı (35–65) dışı 463/3024.",
+   "kanit": "denge/nihai_r28_ozet.txt, denge/NIHAI_R28_HAM_OZET.json"
+  },
+  {
+   "ad": "R29-meta tamamlayıcı ölçüm",
+   "komut": "OLCUM=1 LEVEL=<12|30|50|65> N=200 NT=5 OFF=985000000 node tools/denge/meydan_kalibre.mjs oyun-son",
+   "sonuc": "KALDI",
+   "ayrinti": "4 referans seviyede 56 ihlal (sert 37/224). Sur Bekçisi saldırı/çift el topuz kurulumuyla %62–72; Otacı %32–42. 54 seviyede ÖLÇÜLMEDİ.",
+   "kanit": "denge/nihai_r29_ozet.txt, denge/nihai_r29_cikti.tar.gz"
+  },
+  {
+   "ad": "Tam regresyon (tarayıcı dahil)",
+   "komut": "bash test/calistir.sh tarayici",
+   "sonuc": "GECTI",
+   "ayrinti": "TÜMÜ GEÇTİ: sözdizimi, dosya sınırı (502/511), A01 testleri, P35, birim, içerik, replay kayıtları 1024/1024, sunucu otoritesi 4, güvenlik 24, sunucu+PostgreSQL 7, tarayıcı duman iki halk, ses+yaratık iki halk, ses döngüsü."
+  },
+  {
+   "ad": "Güvenlik ve istismar",
+   "komut": "node --test test/sunucu/guvenlik.test.mjs",
+   "sonuc": "GECTI",
+   "ayrinti": "24/24; 3 927 isteklik bulanık deneme 5xx yok; yük: 50 oyuncu 326 istek/sn p95 311 ms.",
+   "kanit": "GUVENLIK_DENETIMI.md"
+  },
+  {
+   "ad": "Meydan değişmezliği (PvE motor değişiklikleri)",
+   "komut": "node test/pve/meydan_degismez.mjs <önce> oyun-son",
+   "sonuc": "GECTI",
+   "ayrinti": "400 arena + 100 canlı savaş bayt bayt aynı."
+  },
+  {
+   "ad": "65. seviye süresi",
+   "komut": "PATHS=p TIERS=t POLICY_CAP=70 SEED_OFFSET=961000001|962000001|963000001 DAYS=60 STOP_AT_65=1 node test/pve/XP_POLICY.mjs oyun-son",
+   "sonuc": "KISMI",
+   "ayrinti": "3 tohum × 8 uzmanlık × 4 kademe (96 koşu): ort. 38,1 / 35,8 / 30,3 / 27,0 gün (aralık 36–41 / 34–38 / 29–33 / 26–29); hedef 40/36/32/28. PvE 2. turdan sonra tek tohumla yeniden: 37,6 / 35,8 / 30,8 / 26,8 (değişmedi).",
+   "kanit": "kanit/xp2.tar.gz, PVE_TOPLU_SAVAS_2.md"
+  },
+  {
+   "ad": "PvE / toplu savaş",
+   "sonuc": "KISMI",
+   "kanit": "PVE_TOPLU_SAVAS.md, PVE_TOPLU_SAVAS_2.md"
+  },
+  {
+   "ad": "Görsel: HUD, 108 referans, menüler",
+   "sonuc": "KISMI",
+   "ayrinti": "82 uygun / 12 düzeltildi / 14 açık; ulaşılamayan yok.",
+   "kanit": "HUD_V21.md, P35_KARSILASTIRMA.md, MENU_DUZENI.md"
+  },
+  {
+   "ad": "Dinleme kabulü",
+   "sonuc": "YAPILMADI (ENGELLI)",
+   "ayrinti": "Ölçümler dinleme kabulü yerine geçmez.",
+   "kanit": "SES_DENETIMI.md"
+  }
+ ]
+}

@@ -21,3 +21,11 @@
   Yan etki: Meydan rakipleri öncekinden güçlü; puan sistemi eşleşmeyi dengeler.
 - **R29 ölçütü:** R28 tek sabit kurulumla ölçüyor; R29 en iyi yanıt kurulumlarında ölçer. R28 değiştirilmedi, ikisi ayrı raporlandı.
 - **Alınmayanlar:** HUD V2.1 maketi, Neon VFX katmanı, TUR44/45, V87 Growth U, GRUP_ADAY.
+
+## 2. tur (30 Kas – 1 Ara 2026), motor 90 → 91
+- Sunucu-otoriteli savaş (battle.act, kör tohum, rekey), puanlı savaşı bırakma = yenilgi; Kristal ortak odası kör.
+- Güvenlik: istek işleyici hata yakalama (çökme), BOT_MARKET.buyHi, eski bekleyen savaş ödülsüz kapanır.
+- Meydan: MEYDAN_UZMAN (uzmanlık katsayısı, iki ekipman kademesi, kademe başına karşı-üstünlük freni); v90 tablosu yalnız eski kayıtlar için.
+- PvE: SOLO.endPath, eventPath düğümleri, wellDeep, akinPath, v91 Yorgunluk, grup PvP kutsama bölüşümü, NOBET_CLS, Destan askerleri NPC.
+- Arayüz: HUD V2.1, derli toplu menüler, P35 düzeltmeleri (5), XP çubuğu dolgusu.
+- İçerik 25, İngilizce 28, ses 12 düzeltme; yayın dosyası 601 → 502; replay kayıt fikstürleri.
