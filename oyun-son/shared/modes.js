@@ -25,7 +25,7 @@ import { stageOpen, parTurns } from './calc.js';
 import { countVs, lossPaid } from './guard.js';
 import { HUNT_DIFF, clanLevel, huntDiffOf } from './clan.js';
 import { mainId, clsOf, heroIds } from './roster.js';
-import { soloWaves, soloHero, SOLO } from './solo.js';
+import { soloWaves, soloHero, SOLO, avciDeepHero } from './solo.js';
 import { upkeepDrop } from './sinks.js';
 import { RULES } from './rules.js';
 import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
@@ -222,7 +222,9 @@ export const MODES = {
       const route = avciRoute(args.route), seed = seedOf(env);
       const W = withMod(avciPlan(p.lvl, route, seed), env);
       useDaily(p, 'well', RULES.well.daily);
-      return { ref: 'well', waves: W.waves, title: 'Avcı Seferi', env: 'graveyard', opts: { mod: W.mod, avci: { v: AVCI_VERSION, route, seed, lvl: p.lvl } } };
+      // Derin Av Rotası: uzmanlık payı (solo.js SOLO.wellDeep); startBattle bunun üstüne soloHero'yu uygular
+      const party = route[2] === 1 ? { party: partyUnits(p).map(u => avciDeepHero(u, p.heroes?.[u.key]?.path)) } : {};
+      return { ref: 'well', waves: W.waves, title: 'Avcı Seferi', env: 'graveyard', ...party, opts: { mod: W.mod, avci: { v: AVCI_VERSION, route, seed, lvl: p.lvl } } };
     },
     settle(p, b, sum, env) {
       const out = base(sum, { cleared: sum.winner === 'A' ? RULES.well.waves : sum.wave });

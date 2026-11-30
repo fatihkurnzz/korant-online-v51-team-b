@@ -57,16 +57,39 @@ export const SOLO = {
     alaz:    { hp: [[25, 1.62], [30, 1.64], [50, 1.82], [65, 1.58]], def: [[25, 1.24], [50, 1.34], [65, 1.22]], mag: [[25, 1.22], [50, 1.30], [65, 1.16]], atk: [[25, 1.22], [50, 1.30], [65, 1.16]] },
     boran:   { hp: [[25, 1.72], [30, 1.76], [50, 1.62], [65, 1.18]], def: [[25, 1.30], [50, 1.26], [65, 1.10]], mag: [[25, 1.24], [50, 1.20], [65, 1.05]], atk: [[25, 1.24], [50, 1.20], [65, 1.05]] },
   },
+  // Fable PvE (2026-11-30): Avcı Seferi v3 "Derin Av Rotası" (route[2] = 1; avci.js) yalnız bu rotada, wellPath'in üstüne
+  // can/savunma/saldırı/büyü çarpanı (modes.js well.build). Önce Otacı derin rotada her seviyede %0–8, Büyübozan Sv 50–65'te
+  // %4–29, Sur Sv 50'de %4–8 (Nadir +5), Nişancı Sv 65'te %42–50, Alazcı Sv 30'da %21–25 alıyordu; öbür yollar %40–100.
+  // Standart rota değişmez (ilk denemede wellPath'e konan çarpan standart rotada düşük eşyalı Otacı'yı %8'den %100'e
+  // çıkardığı için geri alındı). Ayar: test/pve/ayar_avci.mjs (OFF 7400000); doğrulama ayrı tohumlarla (rapor).
+  wellDeep: {
+    otaci:   [[25, 1.25], [30, 1.25], [50, 1.35], [65, 1.45]],
+    bozan:   [[30, 1.0], [50, 1.12], [65, 1.3]],
+    sur:     [[30, 1.0], [50, 1.15], [65, 1.0]],
+    nisanci: [[50, 1.0], [65, 1.1]],
+    alaz:    [[30, 1.15], [50, 1.0]],
+  },
   // A32 Etkinlik (yalnız clanboss ve baskin; destek ve tank sınıfları tek kişilik hasar yarışında adil katkı sağlar).
+  // Fable PvE (2026-11-30): tek sayı yerine seviye düğümleri. Sabit çarpanla Sv 65'te Sur %51, Boran %149 hasar payı alıyordu
+  // (Oba Avı + Dünya Baskını, 8 yolun ortalamasına göre; test/pve/olc.mjs baskin/clanboss). Düğüm = önceki sayı / ölçülen pay.
+  // Önceki: otaci 2.38 · bozan 1.72 · sur 1.75 · agu 1.14 · alaz/yaran/nisanci 0.96 · boran 0.76 (her seviyede).
   eventPath: {
-    otaci:   { atk: 2.38, mag: 2.38 },
-    bozan:   { atk: 1.72, mag: 1.72 },
-    sur:     { atk: 1.75, mag: 1.75 },
-    agu:     { atk: 1.14, mag: 1.14 },
-    alaz:    { atk: 0.96, mag: 0.96 },
-    yaran:   { atk: 0.96, mag: 0.96 },
-    nisanci: { atk: 0.96, mag: 0.96 },
-    boran:   { atk: 0.76, mag: 0.76 },
+    otaci:   { atk: [[30, 2.53], [50, 3.31], [65, 3.26]], mag: [[30, 2.53], [50, 3.31], [65, 3.26]] },
+    bozan:   { atk: [[30, 1.19], [50, 2.69], [65, 2.46]], mag: [[30, 1.19], [50, 2.69], [65, 2.46]] },
+    sur:     { atk: [[30, 1.72], [50, 2.01], [65, 3.43]], mag: [[30, 1.72], [50, 2.01], [65, 3.43]] },
+    agu:     { atk: [[30, 1.18], [50, 1.33], [65, 1.07]], mag: [[30, 1.18], [50, 1.33], [65, 1.07]] },
+    alaz:    { atk: [[30, 0.87], [50, 0.83], [65, 0.77]], mag: [[30, 0.87], [50, 0.83], [65, 0.77]] },
+    yaran:   { atk: [[30, 1.35], [50, 0.88], [65, 0.79]], mag: [[30, 1.35], [50, 0.88], [65, 0.79]] },
+    nisanci: { atk: [[30, 1.12], [50, 0.8], [65, 0.97]], mag: [[30, 1.12], [50, 0.8], [65, 0.97]] },
+    boran:   { atk: [[30, 0.83], [50, 0.55], [65, 0.51]], mag: [[30, 0.83], [50, 0.55], [65, 0.51]] },
+  },
+  // Fable PvE (2026-11-30): oyun sonu Haydut payı. Sv 55–65'te eşit bütçeli eşyayla Kül Kulesi, Yeraltı Ocağı kor katları,
+  // Çetin/Yaman kademe, Gök Yarığı ve Mühürlü Oda'da Ağu ile Nişancı öbür altı uzmanlığın çok gerisindeydi (ölçüm ve
+  // bağımsız doğrulama: test/pve/, docs/fable/PVE_TOPLU_SAVAS.md). Yalnız END_MODES'ta, sınıf/yol payının üstüne çarpılır;
+  // Avcı Seferi (wellPath), Kristal Nöbeti (NOBET_ROLE) ve etkinlikler (eventPath) kendi tablolarıyla ayarlı olduğu için hariç.
+  endPath: {
+    agu:     { hp: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]], atk: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]], mag: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]] },
+    nisanci: { hp: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]], atk: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]], mag: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]] },
   },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
@@ -81,12 +104,22 @@ export function soloHero(u, mode, path) {
   // 20 Kas: uzmanlık payı (oyun testi tools/oyun-testi.mjs: aynı sınıfın iki yolu PvE'de çok ayrışıyordu); sınıf payının üstüne çarpılır
   const P = path ? SOLO.path[path] : null;
   if (P) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * (Array.isArray(P[k]) ? lerp(P[k], u.lvl || 1) : P[k]));
+  const E = END_MODES.has(mode) ? SOLO.endPath[path] : null;
+  if (E) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (E[k]) o[f] = Math.max(1, r(o[f] * lerp(E[k], u.lvl || 1)));
   const M = mode === 'well' ? SOLO.wellPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
 }
+// Avcı Seferi derin rota uzmanlık payı (modes.js well.build; yalnız route[2] = 1). Savaş kaydına yazılır: eski kayıtlar etkilenmez.
+export function avciDeepHero(u, path) {
+  const T = path && u?.cls ? SOLO.wellDeep[path] : null;
+  if (!T) return u;
+  const f = lerp(T, u.lvl || 1);
+  return f === 1 ? u : { ...u, maxHp: Math.max(1, r(u.maxHp * f)), def: r(u.def * f), atk: r(u.atk * f), mag: r((u.mag || 0) * f) };
+}
 const PVE = new Set(['stage', 'well', 'depth', 'rift', 'seal', 'worm', 'akin', 'nobet', 'kule']);
 const EVENT = new Set(['clanboss', 'baskin']);
+const END_MODES = new Set(['stage', 'depth', 'kule', 'rift', 'seal']); // SOLO.endPath (Fable PvE)
 const r = Math.round;
 const prio = u => (u.boss ? 3 : u.captain ? 2 : u.elite ? 1 : 0);
 const scale = (u, hp, atk) => ({ ...u, maxHp: Math.max(1, r(u.maxHp * hp)), atk: r(u.atk * atk), mag: r(u.mag * atk) });
