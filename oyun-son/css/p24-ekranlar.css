@@ -334,7 +334,7 @@ html.k24[data-faction] #win .zbg[style*="--p24map"]::before { background: linear
 
 /* === G4 KARAKTER/YETENEK === */
 /* Karakter penceresi (Karakter / Yetenek / Ustalık / Unvan): sol dikey menü yok; sekmeler üstte, başlığın solunda yatay şerit */
-html.k24[data-faction] #win[data-scr="karakter"] .frame { width: min(calc(var(--lw) * .985), 1240px) !important; }
+html.k24[data-faction] #win[data-scr="karakter"] .frame { width: min(calc(var(--lw) * .985 / var(--wz, 1)), 1240px) !important; } /* P35 kabul: büyük ekranda zoom (--wz) ile pencere ekrandan taşıyordu (1440×900: kapatma düğmesi dışarıda) */
 html.k24[data-faction] #win[data-scr="karakter"] .frame > header h2 { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; z-index: 2; }
 html.k24[data-faction] #win[data-scr="karakter"] .wbody { position: static; }
 html.k24[data-faction] #win[data-scr="karakter"] nav.tabs {
