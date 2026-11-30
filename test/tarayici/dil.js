@@ -52,7 +52,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     await p.waitForTimeout(700);
     const gor = await p.evaluate(() => { const w = document.querySelector('#win:not([hidden])'), m = document.querySelector('#modal:not([hidden])'); return w ? 'pencere' : m ? 'modal' : 'yok'; });
     const trTopla = () => p.evaluate(() => { const out = new Set(); const kok = document.querySelector('#win:not([hidden]) .frame, #modal:not([hidden]) .box') || document.querySelector('#hud'); if (!kok) return [];
-      const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.textContent.replace(/\s+/g, ' ').trim(); const el = n.parentElement; if (!t || !/[çğıöşüÇĞİÖŞÜ]/.test(t) || !el || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue; out.add(t.slice(0, 200)); }
+      const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const t = n.textContent.replace(/\s+/g, ' ').trim(); const el = n.parentElement; if (!t || !/[çğıöşüÇĞİÖŞÜ]/.test(t) || !el || !el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue; out.add(t.slice(0, 200)); const k = globalThis.DD_I18N?.srcText?.(el); if (k) (globalThis.__kaynak ||= {})[t.slice(0, 200)] = k.replace(/\s+/g, ' ').trim(); }
       for (const el of kok.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const t = el.getAttribute(a); if (t && /[çğıöşüÇĞİÖŞÜ]/.test(t)) out.add('@' + a + ': ' + t.slice(0, 200)); }
       return [...out]; });
     const tr = await trTopla(); const sek = await p.evaluate(() => [...document.querySelectorAll('#win:not([hidden]) nav.tabs button')].map(x => x.dataset.id).filter(Boolean));
@@ -73,7 +73,9 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     savas = { r, vs: savasVs, sonuc: son, zafer: await p.evaluate(() => !!document.querySelector('.p25bres.zafer')), yeniHata: err.slice(once) };
   } catch (x) { savas = { r: 'test istisnası ' + x.message }; }
   const trHepsi = [...new Set(ekran.flatMap(x => x.tr || []))];
-  const sonuc = { trSayi: trHepsi.length, trHepsi, race, W: +W, H: +H, adim, hub: hubOlcu, hubHata, err: [...new Set(err)].slice(0, 60), ekranSayisi: ekran.length, acilan: ekran.filter(x => x.gor !== 'yok').length, istisna: ekran.filter(x => x.r !== 'ok'), hataliEkran: ekran.filter(x => x.yeniHata.length), savas, ekran };
+  const kaynak = await p.evaluate(() => globalThis.__kaynak || {}); // EN metin → ekrandaki öğenin Türkçe aslı (DD_I18N.srcText)
+  const kacan = await p.evaluate(() => globalThis.DD_I18N?.misses?.() || []); // sözlükte hiç karşılığı bulunamayan metinler (Türkçe harfsiz olanlar da)
+  const sonuc = { trSayi: trHepsi.length, trHepsi, kaynak, kacan, race, W: +W, H: +H, adim, hub: hubOlcu, hubHata, err: [...new Set(err)].slice(0, 60), ekranSayisi: ekran.length, acilan: ekran.filter(x => x.gor !== 'yok').length, istisna: ekran.filter(x => x.r !== 'ok'), hataliEkran: ekran.filter(x => x.yeniHata.length), savas, ekran };
   fs.writeFileSync(out, JSON.stringify(sonuc, null, 1));
   console.log(JSON.stringify({ trSayi: trHepsi.length, race, adim, hub: hubOlcu, hubHata, ekran: `${sonuc.acilan}/${sonuc.ekranSayisi}`, istisna: sonuc.istisna.length, hataliEkran: sonuc.hataliEkran.map(x => x.e), savas: savas && { r: savas.r, vs: savas.vs, sonuc: savas.sonuc, zafer: savas.zafer, hata: savas.yeniHata?.length }, toplamHata: err.length }));
   await b.close();

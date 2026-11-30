@@ -25,8 +25,8 @@ function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';
   const b = NOBET.brackets, intro = `<div class="nb-head">${ART}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
     <p>“Kristal söndüğü gün Tarikat geri döner. İki ırk da olsa, nöbeti birlikte tutacaksınız.”</p></div></div>`;
-  const rules = `<div class="nb-rules"><span>Her <b>${NOBET.every} dakikada</b> bir</span><span><b>${b.low.name}</b> · <b>${b.high.name}</b> ayrı nöbet</span>
-    <span>Ücret <b>${fmt(NOBET.fee)} akçe</b></span><span>${NOBET.runMin} dk · ${NOBET.waves} dalga</span><span>Irkınla otomatik parti · her partide bir ${esc(CLASSES.priest?.name || 'Rahip')}</span><span>Parti hedefi: dalgaların <b>%${Math.round(NOBET.share * 100)}</b>'u</span></div>`;
+  const rules = `<div class="nb-rules"><span><b>Her ${NOBET.every} dakikada bir</b></span><span><b>${b.low.name}</b> · <b>${b.high.name}</b> ayrı nöbet</span>
+    <span>Ücret <b>${fmt(NOBET.fee)} akçe</b></span><span>${NOBET.runMin} dk · ${NOBET.waves} dalga</span><span>Irkınla otomatik parti · her partide bir ${esc(CLASSES.priest?.name || 'Rahip')}</span><span>Parti hedefi: <b>dalgaların %${Math.round(NOBET.share * 100)}'u</b></span></div>`;
   if (!D.br) return `${intro}${rules}<p class="mut">Nöbete ${D.min}. seviyeden itibaren katılabilirsin.</p>`;
   const t = now(), my = (D.parties || []).find(g => g.id === D.mine);
   let body = '';

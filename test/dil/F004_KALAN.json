@@ -1,41 +1,1068 @@
 [
- "@title: Akçe",
- "One enemy: attack × 1 damage, savunmanın %15'ini yok sayar. Bekleme 1 turns.",
- "Hücum ağacına 0 pts (currently with 0)",
- "Locked · Hücum ağacına 0 pts (currently with 0)",
- "Welcome, kahraman! Korant Online’a adım attığın iç…",
- "29 Kasım · has attachment",
- "20 oyuncu postası; klan lideri günde 3 klan postası, kral günde 1 ulus postası gönderebilir. İletişim bilgisi ve küfür gizlenir. per day",
- "@placeholder: Write a Postanı…",
- "☠ Zehir: isabette damageın %1'i kadar zehir damageı",
- "Yalın Raiders",
- "Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, günlük ve haftalık yenilenme) bu cihazda kurulur. Tarayıcıda yalnızca oyun arka planda açık dururken",
- "Kragmir: Dağın kalbindeki salonlarda örs başında büyüyen orklar; Kral Volgar Demirdiş’in halkı. Irk bonusu \"Körük Soluğu\": Anvil upgrade fee −10%, Mine output +10. Başkenti Kragmir Dağ Salonları%.",
- "Elentha: Beyaz taştan kuleleri ve mavi sancaklarıyla ovanın insan krallığı; Kral Edran’ın halkı. Irk bonusu \"Ak Taş\": Battle Akçe +8%, Market tax 4. Başkenti Elentha Ak Kuleleri% instead of 5%.",
- "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 5 Yakut and Akç",
- "Zone, Yeraltı Ocağı ve Kül Kulesi için ortak günlük 100 giriş sınırı vardır. Seri savaşın her denemesi sayılır; diğer etkinliklerin kendi hakları ayrıdır.",
- "Akçe (temel para), Yakut (premium para), Glory (Arena points), Anvil Dust and bileği taşları (örs için), Clan Token (klan dükkânı).",
- "Tepegöz",
- "Rare kaynağı",
- "Private · Onbaşı için 300 Şan",
- "@title: Rank comes from the Şan you earn over your lifetime; spending it does not lower it.",
- "Marks sürme",
- "Marks sürme: Lira ve Thrak birlikte; gizlilik ve el işaretleri; ateşsiz kazan sahnesi.",
- "Büyük meydan savaşı: waves waves; ortada iki kralın göz göze geldiği an.",
- "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.",
- "“Sınır boyunda tek yürek.”",
- "“Hazine yiğidin hakkıdır.”",
- "“Az söz, çok sefer.”",
- "Avcı Seferi 8. dalgada yine kaldım",
- "@title: Yüzbaşı",
- "Kül Geçidi 15 çok sert vuruyor",
- "@title: Weakness: Fire (+25% damage alır)",
- "Bakır Kor Yüzüğü +7",
- "Bakır Fırtına Kolyesi +3",
- "Bakır Alaz Küpesi +3",
- "Lv. 1 · Fire Damage 3 · Burn damageı %2",
- "KocaTimur eşsiz bir eşya buldu: String of Skulls!",
- "“Bölgeleri geri alacağız.”",
- "Tepegöz avına 5 dk kala",
- "@title: Çavuş"
+ {
+  "metin": "@title: Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:anvil",
+   "ocak:bag",
+   "ocak:iksir",
+   "ocak:market",
+   "ocak:mine",
+   "ocak:pazar",
+   "ocak:tuccar",
+   "sancak:anvil",
+   "sancak:bag",
+   "sancak:iksir",
+   "sancak:market",
+   "sancak:mine",
+   "sancak:pazar",
+   "sancak:tuccar"
+  ]
+ },
+ {
+  "metin": "Akçe earned from Market sales: 5,000",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:achs",
+   "ocak:hotbar",
+   "ocak:karakter",
+   "ocak:party",
+   "ocak:titles",
+   "ocak:titlesMenu",
+   "sancak:achs",
+   "sancak:hotbar",
+   "sancak:karakter",
+   "sancak:party",
+   "sancak:titles",
+   "sancak:titlesMenu"
+  ]
+ },
+ {
+  "metin": "Otağ Regular",
+  "neden": "özel ad(lar) Türkçe kalır: Otağ",
+  "ekran": [
+   "ocak:achs",
+   "ocak:hotbar",
+   "ocak:karakter",
+   "ocak:party",
+   "ocak:titles",
+   "ocak:titlesMenu",
+   "sancak:achs",
+   "sancak:hotbar",
+   "sancak:karakter",
+   "sancak:party",
+   "sancak:titles",
+   "sancak:titlesMenu"
+  ]
+ },
+ {
+  "metin": "Weeks you voted in the Başbuğ election: 1",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:achs",
+   "ocak:hotbar",
+   "ocak:karakter",
+   "ocak:party",
+   "ocak:titles",
+   "ocak:titlesMenu",
+   "sancak:achs",
+   "sancak:hotbar",
+   "sancak:karakter",
+   "sancak:party",
+   "sancak:titles",
+   "sancak:titlesMenu"
+  ]
+ },
+ {
+  "metin": "Weeks as your faction's Başbuğ: 1",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:achs",
+   "ocak:hotbar",
+   "ocak:karakter",
+   "ocak:party",
+   "ocak:titles",
+   "ocak:titlesMenu",
+   "sancak:achs",
+   "sancak:hotbar",
+   "sancak:karakter",
+   "sancak:party",
+   "sancak:titles",
+   "sancak:titlesMenu"
+  ]
+ },
+ {
+  "metin": "300 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:mnMain",
+   "ocak:onlineOpen",
+   "ocak:quests",
+   "sancak:mnMain",
+   "sancak:onlineOpen",
+   "sancak:quests"
+  ]
+ },
+ {
+  "metin": "400 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:mnMain",
+   "ocak:quests",
+   "sancak:mnMain",
+   "sancak:quests"
+  ]
+ },
+ {
+  "metin": "2,500 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:mnMain",
+   "ocak:quests",
+   "sancak:mnMain",
+   "sancak:quests"
+  ]
+ },
+ {
+  "metin": "10,000 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:mnMain",
+   "ocak:quests",
+   "sancak:mnMain",
+   "sancak:quests"
+  ]
+ },
+ {
+  "metin": "Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:czMarket",
+   "ocak:mine",
+   "ocak:premium",
+   "ocak:premiumMenu",
+   "ocak:shop",
+   "sancak:czMarket",
+   "sancak:mine",
+   "sancak:premium",
+   "sancak:premiumMenu",
+   "sancak:shop"
+  ]
+ },
+ {
+  "metin": "GökBilek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar",
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "ÇelikAlaz",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "GökDoğan",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "ÇelikTekin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "ÇelikŞahin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "AkYürek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "KızılTekin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "TunçKurt",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "TunçErdem",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "ÇelikKurt",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "KızılYürek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "KızılBora",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "SarpTuğ",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "UzunYürek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar",
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "GökKaya",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:market",
+   "sancak:pazar"
+  ]
+ },
+ {
+  "metin": "YamanŞahin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:rank",
+   "ocak:rankMenu",
+   "sancak:rank",
+   "sancak:rankMenu"
+  ]
+ },
+ {
+  "metin": "UzunDoğan",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:rank",
+   "ocak:rankMenu",
+   "sancak:rank",
+   "sancak:rankMenu"
+  ]
+ },
+ {
+  "metin": "KocaDoğan",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:rank",
+   "ocak:rankMenu",
+   "sancak:rank",
+   "sancak:rankMenu"
+  ]
+ },
+ {
+  "metin": "DeliŞahin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:rank",
+   "ocak:rankMenu",
+   "sancak:rank",
+   "sancak:rankMenu"
+  ]
+ },
+ {
+  "metin": "Yalın Raiders",
+  "neden": "özel ad(lar) Türkçe kalır: Yalın",
+  "ekran": [
+   "ocak:rank",
+   "ocak:rankMenu",
+   "sancak:rank",
+   "sancak:rankMenu"
+  ]
+ },
+ {
+  "metin": "Battle Akçe +8%",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:monument",
+   "ocak:rank",
+   "ocak:rankMenu",
+   "sancak:monument",
+   "sancak:rank",
+   "sancak:rankMenu"
+  ]
+ },
+ {
+  "metin": "When a new Başbuğ is elected, a decree is issued, a stipend arrives or zones change hands",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:erisim",
+   "ocak:notifs",
+   "sancak:erisim",
+   "sancak:notifs"
+  ]
+ },
+ {
+  "metin": "500 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:calendar",
+   "sancak:calendar"
+  ]
+ },
+ {
+  "metin": "1,000 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:calendar",
+   "sancak:calendar"
+  ]
+ },
+ {
+  "metin": "Otağ, Başbuğ and Zones",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ, Otağ",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar",
+  "neden": "özel ad(lar) Türkçe kalır: Dağ Salonlar, Demirdiş, Kragmir",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Elentha: The human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus \"White Stone\": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: Elentha Ak Kulel",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe, Elentha",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Population balance: when the population gap between the races exceeds 5%, the minority race automatically gets \"Bounty\": +15% XP · +10% Akçe (on battle and quest earnings). If one race exceeds 120% of",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe, Yakut",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 11 Yakut and Ak",
+  "neden": "özel ad(lar) Türkçe kalır: Yakut",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe, Yakut",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Tepegöz",
+  "neden": "özel ad(lar) Türkçe kalır: Tepegöz",
+  "ekran": [
+   "ocak:codex",
+   "ocak:rehber",
+   "sancak:codex",
+   "sancak:rehber"
+  ]
+ },
+ {
+  "metin": "Akçe earned from Market sales: 5,000 · per tier Defense +0.5%",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:achs",
+   "sancak:achs"
+  ]
+ },
+ {
+  "metin": "Weeks you voted in the Başbuğ election: 1 · per tier Defense +0.5%",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:achs",
+   "sancak:achs"
+  ]
+ },
+ {
+  "metin": "Weeks as your faction's Başbuğ: 1 · per tier Health +0.5%",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:achs",
+   "sancak:achs"
+  ]
+ },
+ {
+  "metin": "Battle Akçe +8% · Market tax 4% instead of 5%",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "sancak:profile",
+   "sancak:worldInfo"
+  ]
+ },
+ {
+  "metin": "Make Başbuğ",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:profile",
+   "sancak:profile"
+  ]
+ },
+ {
+  "metin": "Bounty +15% XP · +10% Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:server",
+   "sancak:server"
+  ]
+ },
+ {
+  "metin": "60,000 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:server",
+   "sancak:server"
+  ]
+ },
+ {
+  "metin": "Until week end (Great Expedition, region control, Başbuğ election)",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:server",
+   "sancak:server"
+  ]
+ },
+ {
+  "metin": "Otağ",
+  "neden": "özel ad(lar) Türkçe kalır: Otağ",
+  "ekran": [
+   "ocak:server",
+   "ocak:worldInfo",
+   "sancak:server",
+   "sancak:worldInfo"
+  ]
+ },
+ {
+  "metin": "650 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:mine",
+   "sancak:mine"
+  ]
+ },
+ {
+  "metin": "3 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:mine",
+   "sancak:mine"
+  ]
+ },
+ {
+  "metin": "Başbuğ",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:monument",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:monument",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Each faction elects its Başbuğ once a week. The Başbuğ hands out stipends from the faction treasury, issues decrees and bears the title and its frame for a week.",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:monument",
+   "sancak:monument"
+  ]
+ },
+ {
+  "metin": "Go to the Otağ",
+  "neden": "özel ad(lar) Türkçe kalır: Otağ",
+  "ekran": [
+   "ocak:monument",
+   "sancak:monument"
+  ]
+ },
+ {
+  "metin": "100,000 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:nobet",
+   "sancak:nobet"
+  ]
+ },
+ {
+  "metin": "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "6,600 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "KızılOzan",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "TunçŞahin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "40% more Akçe on victory",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:baskin",
+   "ocak:gate",
+   "ocak:gateEvents",
+   "ocak:gateZones",
+   "ocak:modInfo",
+   "sancak:baskin",
+   "sancak:gate",
+   "sancak:gateEvents",
+   "sancak:gateZones",
+   "sancak:modInfo"
+  ]
+ },
+ {
+  "metin": "Demirdiş",
+  "neden": "özel ad(lar) Türkçe kalır: Demirdiş",
+  "ekran": [
+   "ocak:destan",
+   "ocak:gateDestan",
+   "sancak:destan",
+   "sancak:gateDestan"
+  ]
+ },
+ {
+  "metin": "Otağ · Elentha",
+  "neden": "özel ad(lar) Türkçe kalır: Elentha, Otağ",
+  "ekran": [
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Akçe +15% ·",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Akçe +15%",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Akçe or item drops there. In a tie the zone stays with its holder.",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Weekly payout: 0 / 0 Akçe (0%).",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Only the Başbuğ hands out stipends.",
+  "neden": "özel ad(lar) Türkçe kalır: Başbuğ",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "The throne is empty this week. You can see every Akçe handed out in the ledger on the Treasury tab.",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "the recipient must be another account of the same faction, at least level 20 and 3 days old; the minimum is 100 Akçe. Wait 60 seconds between two stipends and 24 hours for the same recipient. Every st",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:diyarMap",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "TunçErdem found a unique item: Mage Gloves (MP)!",
+  "neden": "cümle çevrili; Türkçe harf yalnız yapay oyuncu adında",
+  "ekran": [
+   "sancak:chatOpen",
+   "sancak:news"
+  ]
+ },
+ {
+  "metin": "600 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:onlineOpen",
+   "sancak:onlineOpen"
+  ]
+ },
+ {
+  "metin": "900 Akçe",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:onlineOpen",
+   "sancak:onlineOpen"
+  ]
+ },
+ {
+  "metin": "KızılErdem",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "“Hazine yiğidin hakkıdır.”",
+  "neden": "Başbuğ adayının kendi sözü: oyuncu metni (.cslo, i18n.js SKIP_SEL; denemede yapay aday)",
+  "ekran": [
+   "ocak:otag",
+   "ocak:otagMenu",
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "BozYürek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "“Ocağı da ovayı da doyururum.”",
+  "neden": "Başbuğ adayının kendi sözü: oyuncu metni (.cslo, i18n.js SKIP_SEL; denemede yapay aday)",
+  "ekran": [
+   "sancak:otag",
+   "sancak:otagMenu"
+  ]
+ },
+ {
+  "metin": "Türkçe",
+  "neden": "özel ad(lar) Türkçe kalır: Türkçe",
+  "ekran": [
+   "ocak:erisim",
+   "sancak:erisim"
+  ]
+ },
+ {
+  "metin": "Türkçe · TR",
+  "neden": "özel ad(lar) Türkçe kalır: Türkçe",
+  "ekran": [
+   "ocak:erisim",
+   "sancak:erisim"
+  ]
+ },
+ {
+  "metin": "YamanTuğ",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "sancak:chatOpen"
+  ]
+ },
+ {
+  "metin": "Kragmir geri adım atmaz",
+  "neden": "yapay oyuncunun sohbet satırı: oyuncu metni, sohbet çevrilmez (i18n.js SKIP_SEL)",
+  "ekran": [
+   "ocak:chatOpen",
+   "sancak:chatOpen"
+  ]
+ },
+ {
+  "metin": "@title: Çavuş",
+  "neden": "özel ad(lar) Türkçe kalır: Çavuş",
+  "ekran": [
+   "sancak:chatOpen"
+  ]
+ },
+ {
+  "metin": "No decrees or stipends yet. See what's happening at the Otağ.",
+  "neden": "özel ad(lar) Türkçe kalır: Otağ",
+  "ekran": [
+   "ocak:chatMenu",
+   "ocak:chatOpen",
+   "sancak:chatMenu",
+   "sancak:chatOpen"
+  ]
+ },
+ {
+  "metin": "Elentha bu hafta seferi alır",
+  "neden": "yapay oyuncunun sohbet satırı: oyuncu metni, sohbet çevrilmez (i18n.js SKIP_SEL)",
+  "ekran": [
+   "sancak:chatMenu",
+   "sancak:chatOpen"
+  ]
+ },
+ {
+  "metin": "@title: Binbaşı",
+  "neden": "özel ad(lar) Türkçe kalır: Binbaşı",
+  "ekran": [
+   "ocak:chatMenu",
+   "ocak:chatOpen",
+   "sancak:chatMenu",
+   "sancak:chatOpen"
+  ]
+ },
+ {
+  "metin": "· Akçe +15%",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "sancak:gateZones"
+  ]
+ },
+ {
+  "metin": "Akçe +15% (in that zone's stages)",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:worldInfo",
+   "sancak:worldInfo"
+  ]
+ },
+ {
+  "metin": "Creatures have 10% more HP · Creatures have 30% more Defense · 40% more Akçe on victory",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:worldInfo",
+   "sancak:worldInfo"
+  ]
+ },
+ {
+  "metin": "Mine +10% · Akçe -5%",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:worldInfo",
+   "sancak:worldInfo"
+  ]
+ },
+ {
+  "metin": "YalınTimur",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "AlpDoğan",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "AkDoğan",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "TunçYürek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "GökTekin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "YalınBilek",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "TunçTekin",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "KızılTuğ",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:market",
+   "ocak:pazar"
+  ]
+ },
+ {
+  "metin": "Otağ · Kragmir",
+  "neden": "özel ad(lar) Türkçe kalır: Kragmir, Otağ",
+  "ekran": [
+   "ocak:diyarMap",
+   "ocak:otag",
+   "ocak:otagMenu"
+  ]
+ },
+ {
+  "metin": "“Az söz, çok sefer.”",
+  "neden": "Başbuğ adayının kendi sözü: oyuncu metni (.cslo, i18n.js SKIP_SEL; denemede yapay aday)",
+  "ekran": [
+   "ocak:otag",
+   "ocak:otagMenu"
+  ]
+ },
+ {
+  "metin": "KızılAyaz",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:otag",
+   "ocak:otagMenu"
+  ]
+ },
+ {
+  "metin": "KızılAlaz",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:chatMenu",
+   "ocak:chatOpen"
+  ]
+ },
+ {
+  "metin": "Klanımıza alım var, seviye 30 üstü",
+  "neden": "yapay oyuncunun sohbet satırı: oyuncu metni, sohbet çevrilmez (i18n.js SKIP_SEL)",
+  "ekran": [
+   "ocak:chatMenu",
+   "ocak:chatOpen"
+  ]
+ },
+ {
+  "metin": "· Akçe +15% (to the ruling race)",
+  "neden": "özel ad(lar) Türkçe kalır: Akçe",
+  "ekran": [
+   "ocak:gateZones"
+  ]
+ },
+ {
+  "metin": "YalınPusat",
+  "neden": "yapay oyuncu adı (özel ad)",
+  "ekran": [
+   "ocak:chatMenu"
+  ]
+ },
+ {
+  "metin": "Meydanda Şampiyon ligine çıkan var mı",
+  "neden": "yapay oyuncunun sohbet satırı: oyuncu metni, sohbet çevrilmez (i18n.js SKIP_SEL)",
+  "ekran": [
+   "ocak:chatMenu"
+  ]
+ }
 ]

@@ -1,0 +1,4 @@
+KOTU Tepegöz avına 5 dk kala
+  ESKI 5 minutes until the Cyclops hunt
+  YENI 5 minutes until the Tepegöz hunt
+{"toplam":4948,"iyi":282,"kotu":1,"esit":18,"turkceKalanEski":2274,"turkceKalanYeni":2000}
