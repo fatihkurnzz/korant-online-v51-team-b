@@ -267,3 +267,12 @@ html[data-faction] :is(#drawer, .drawer, #modal.drawer, #modal .drawer) small, h
    Daha özgül seçiciyle her ölçüde en az 11 px; düğme kutuları değişmez, yazı sığmazsa satır kırılmaz, kutu içinde ortalanır. */
 html[data-faction]:root body #game#game#game #battleUI#battleUI :is(#bctl2 .rb, #skills .skill > i.mpc, #skills .skill > i.pn, #btgt .bt-info small, .yb > b, .bt-bar > em),
 html[data-faction]:root body #overlay#overlay#overlay .hud > i.lv { font-size: 11px !important; line-height: 1.1 !important; }
+
+/* P35 kabul: geri düğmesi boşluğu (44px) yalnız üstteki yatay sekme çubuğu içindir; gövdedeki dikey sekme sütununda
+   (Meydan Sezonu) etiketleri harf harf kırıyordu ("Sezo/n Duru/m"). */
+html[data-faction] #win:has(.frame > header > .x.bk) .wbody > nav.tabs:not(.side) { padding-left: 0 !important; }
+/* P35 kabul (667×375): VS kartında 8 harfli ad ("ARDANVER") 85px'e sığmayıp harfin ortasından kırılıyordu ("ARDANVE/R").
+   Dar ekranda ad biraz küçülür, kelime ortasından kırılmaz. */
+@media (max-width: 760px) {
+  html.p23[data-faction] #win[data-scr="vs"] .vs2-pl b { font-size: 12px !important; letter-spacing: .2px !important; word-break: normal !important; overflow-wrap: normal !important; }
+}

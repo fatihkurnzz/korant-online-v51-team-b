@@ -334,7 +334,7 @@ html.k24[data-faction] #win .zbg[style*="--p24map"]::before { background: linear
 
 /* === G4 KARAKTER/YETENEK === */
 /* Karakter penceresi (Karakter / Yetenek / Ustalık / Unvan): sol dikey menü yok; sekmeler üstte, başlığın solunda yatay şerit */
-html.k24[data-faction] #win[data-scr="karakter"] .frame { width: min(calc(var(--lw) * .985), 1240px) !important; }
+html.k24[data-faction] #win[data-scr="karakter"] .frame { width: min(calc(var(--lw) * .985 / var(--wz, 1)), 1240px) !important; } /* P35 kabul: büyük ekranda zoom (--wz) ile pencere ekrandan taşıyordu (1440×900: kapatma düğmesi dışarıda) */
 html.k24[data-faction] #win[data-scr="karakter"] .frame > header h2 { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; z-index: 2; }
 html.k24[data-faction] #win[data-scr="karakter"] .wbody { position: static; }
 html.k24[data-faction] #win[data-scr="karakter"] nav.tabs {
@@ -588,3 +588,10 @@ html.k24[data-faction][data-faction] #modal .box .btn.portopt b { font: 700 15px
 html.k24[data-faction][data-faction] #modal .box .btn.portopt small { font: 400 11px/1.2 Inter, sans-serif; color: #cdbfa6; text-transform: none; letter-spacing: 0; }
 html.k24[data-faction][data-faction] #modal .box .btn.portopt:not(:disabled):hover, html.k24[data-faction][data-faction] #modal .box .btn.portopt:not(:disabled):active { border-image-source: var(--k-btn1) !important; filter: brightness(1.12); }
 html.k24[data-faction] #modal .box .btn.portopt .ico { filter: drop-shadow(0 1px 2px #000); }
+/* P35 kabul (667×375): Profil başlığında sağ boşluk (168px) + mutlak Güç/Eşya kutuları ad sütununu ~15px'e eziyordu
+   (ad ve rütbe dikine taşıyordu). Dar ekranda kutular akışa girer, yalnız dişli/kapat için yer bırakılır. */
+@media (max-width: 760px) {
+  html.k24.p23 .box.p23p .pp-id { padding-right: 72px; }
+  html.k24.p23 .box.p23p .pp-met { position: static; flex: none; }
+  html.k24.p23 .box.p23p .pp-met > div { width: 76px; }
+}
