@@ -42,6 +42,11 @@ export const SPEED_OFF = true, SPD_FLAT = 100; // 6: Büyücünün büyü vuruş
 export const POT_IDS = { '@hp': 'hp', '@mp': 'mp' }; // iksir seçimleri
 const DOTS = ['burn', 'poison', 'bleed']; // tur başında işleyen süren hasarlar
 const STRIP_MAX_T = 90;   // bundan uzun süreli güçlendirme (boss evresinin kalıcı öfkesi) sökülemez
+// v91 Yorgunluk (pve2, Hisar kilitlenmesi): kahramana karşı kahraman grup savaşlarında (Hisar Kuşatması, Sancak, Anıt, Destan
+// kahraman rakipleri; Meydan / Canlı Meydan HARİÇ: drawOnCap) bir birimin aldığı şifa, o dalgadaki kendi tur sayısı DAMP_AT'ı
+// geçince doğrusal azalır ve DAMP_AT + DAMP_LEN'de sıfırlanır. Düz şifanın vuruştan büyük olduğu rahip↔rahip eşleşmesi
+// tur sınırına kadar kilitlenmesin; kısa savaşlar (Sancak puanı ~10, Anıt ~20 kendi turu) neredeyse etkilenmez.
+const DAMP_AT = 20, DAMP_LEN = 40;
 export class BattleError extends Error { constructor(code) { super(code); this.code = code; } }
 
 const has = (u, s) => u.st.some(x => x.s === s);
@@ -89,6 +94,7 @@ export class Battle {
     this.turnCap = turnCap;
     this.drawOnCap = drawOnCap;
     this.restoreOnWave = restoreOnWave;
+    if (v >= 91 && !drawOnCap && (waves || []).some(w => (w || []).some(x => x && x.cls && !x.mon))) this.damp = true; // v91 Yorgunluk
     if (v >= 11 && bannerRounds && restoreOnWave && waves.length === 3) {
       this.bannerResults = [];
       this.bannerStart = 0;
@@ -170,11 +176,13 @@ export class Battle {
       }
       this.calm = {};
     }
+    if (this.damp && this.wave > 0) for (const u of this.units) if (u.side === 'A') u.ft = 0; // v91: yeni dalga, yeni yorgunluk sayacı
     const ids = this.waves[this.wave].map((t, i) => this.addUnit(t, 'B', i).id);
     this.events.push({ t: 'wave', n: this.wave, of: this.waves.length, ids, restore });
   }
 
   get(id) { return this.units.find(u => u.id === id); }
+  dampOf(t) { return this.damp && t ? Math.max(0, Math.min(1, 1 - ((t.ft || 0) - DAMP_AT) / DAMP_LEN)) : 1; } // v91 Yorgunluk: alınan şifa çarpanı
   alive(side) { return this.units.filter(u => u.alive && u.side === side); }
   foes(u) { const f = this.alive(u.side === 'A' ? 'B' : 'A'); return this.bdw && !u.mon ? [...f, ...this.alive('N')] : f; } // anıt iki tarafın da hedefidir
   // pve yeteneği (skills.js pve: true) yalnız yaratıklara iner: kahraman birimleri (cls taşıyan) hedef olamaz
@@ -284,6 +292,7 @@ export class Battle {
   startTurn(u) {
     if (this.bdw && this.v < 15) { this.bdwTurn(); if (this.over) return false; }
     this.turns++;
+    if (this.damp) u.ft = (u.ft || 0) + 1;
     for (const s of u.skills) if (s.cd > 0) s.cd--;
     const ev = { t: 'turn', u: u.id, ticks: [] };
     this.events.push(ev);
@@ -302,7 +311,7 @@ export class Battle {
         ev.ticks.push({ s: x.s, amt, killed, hp: u.hp });
         if (killed) this.kill(u);
       } else if (x.s === 'regen') {
-        const amt = Math.min(u.maxHp - u.hp, Math.round(x.v * (has(u, 'rot') ? 0.5 : 1)));
+        const amt = Math.min(u.maxHp - u.hp, Math.round(x.v * (has(u, 'rot') ? 0.5 : 1) * (this.damp ? this.dampOf(u) : 1)));
         u.hp += amt;
         if (amt > 0) ev.ticks.push({ s: 'regen', amt, hp: u.hp });
       }
@@ -723,7 +732,7 @@ export class Battle {
       this.setStatus(u, { s: 'shield', t: P.t, v, fresh: true });
       ev.fx.push({ k: 'st', u: u.id, s: 'shield', t: P.t, v });
     } else if (P.kind === 'rally') {
-      const amt = Math.min(u.maxHp - u.hp, Math.round(u.maxHp * P.healPct / 100));
+      const amt = Math.min(u.maxHp - u.hp, Math.round(u.maxHp * P.healPct / 100 * (this.damp ? this.dampOf(u) : 1)));
       if (amt > 0) { u.hp += amt; ev.fx.push({ k: 'heal', u: u.id, amt, hp: u.hp }); }
       u.pAtk = { v: P.atkPct / 100, t: P.t };
       ev.fx.push({ k: 'pet', u: u.id, s: 'atkUp', v: P.atkPct, t: P.t });
@@ -1005,7 +1014,7 @@ export class Battle {
     } else if (f.k === 'heal') {
       for (const t of group) {
         if (!t.alive) continue;
-        const raw = ((f.m || 0) * u.mag + (f.pct || 0) * t.maxHp + (f.flat || 0)) * (1 + u.mods.healPct) * (has(t, 'rot') ? 0.5 : 1) * this.defSoloHealMult(u, S);
+        const raw = ((f.m || 0) * u.mag + (f.pct || 0) * t.maxHp + (f.flat || 0)) * (1 + u.mods.healPct) * (has(t, 'rot') ? 0.5 : 1) * this.defSoloHealMult(u, S) * (this.damp ? this.dampOf(t) : 1);
         const amt = Math.min(t.maxHp - t.hp, Math.round(raw));
         t.hp += amt;
         ev.fx.push({ k: 'heal', u: t.id, amt, hp: t.hp });
@@ -1149,7 +1158,7 @@ export class Battle {
     }
     const steal = (f.steal || 0) + u.mods.steal;
     if (steal > 0 && taken > 0 && u.alive) {
-      const amt = Math.min(u.maxHp - u.hp, Math.round(taken * steal * (has(u, 'rot') ? 0.5 : 1)));
+      const amt = Math.min(u.maxHp - u.hp, Math.round(taken * steal * (has(u, 'rot') ? 0.5 : 1) * (this.damp ? this.dampOf(u) : 1)));
       if (amt > 0) { u.hp += amt; ev.fx.push({ k: 'heal', u: u.id, amt, hp: u.hp }); }
     }
     // MP Recovery (eşya mpRec): verilen hasarın payı kadar mana döner
@@ -1209,7 +1218,7 @@ export class Battle {
     const wu = up ? amt(up, base) : 0, wd = dn ? amt(dn, base) : 0;
     if (wu === cu && wd === cd) return;
     u.maxHp = base + wu - wd; u.hpb = wu; u.hpd = wd;
-    if (wu > cu) u.hp += (this.soloPvp() && this.v >= 43) ? Math.round((wu - cu) * this.defSoloHpUpFill()) : (wu - cu);
+    if (wu > cu) u.hp += (this.soloPvp() && this.v >= 43) ? Math.round((wu - cu) * this.defSoloHpUpFill()) : this.damp ? Math.round((wu - cu) * this.dampOf(u)) : (wu - cu); // v91 Yorgunluk: can artışının doldurduğu can da şifadır
     u.hp = Math.min(u.hp, u.maxHp);
   }
   settle() {
