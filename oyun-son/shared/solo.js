@@ -91,6 +91,15 @@ export const SOLO = {
     agu:     { hp: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]], atk: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]], mag: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]] },
     nisanci: { hp: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]], atk: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]], mag: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]] },
   },
+  // pve2 (2026-11-30) Akın: 12 dalga, arada can dolmayan yıpratma (wellPath ile aynı yapı). Oto kararın yarış disiplininden
+  // (battle.js v91, rahiplerin tur sınırı) sonra kalan açık dayanıklılık: Alazcı/Boran ve düşük eşyada Ağu/Nişancı 9–10. dalgada
+  // ölüyordu. Yalnız can ve savunma (hasar yarışı değişmez). Ayar: test/pve/ayar_akin.mjs (OFF 7400000); doğrulama ayrı tohum.
+  akinPath: {
+    agu:     { hp: [[30, 1.3], [50, 1.35], [65, 1.59]], def: [[30, 1.3], [50, 1.35], [65, 1.59]] },
+    nisanci: { hp: [[30, 1.32], [50, 1.36], [65, 1.39]], def: [[30, 1.32], [50, 1.36], [65, 1.39]] },
+    alaz:    { hp: [[30, 1.6], [50, 1.7], [65, 1.8]], def: [[30, 1.6], [50, 1.7], [65, 1.8]] },
+    boran:   { hp: [[30, 1.6], [50, 1.67], [65, 1.68]], def: [[30, 1.6], [50, 1.67], [65, 1.68]] },
+  },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
   mode: { well: 0.65, rift: 1.15, akin: 0.6, depth: 1.2, seal: 1, kule: 1.2 }, // sürüm 12: 6 yetenek + iksirle Gök Yarığı ve Yeraltı Ocağı %100e çıktı; yükseltildi
@@ -106,7 +115,7 @@ export function soloHero(u, mode, path) {
   if (P) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * (Array.isArray(P[k]) ? lerp(P[k], u.lvl || 1) : P[k]));
   const E = END_MODES.has(mode) ? SOLO.endPath[path] : null;
   if (E) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (E[k]) o[f] = Math.max(1, r(o[f] * lerp(E[k], u.lvl || 1)));
-  const M = mode === 'well' ? SOLO.wellPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
+  const M = mode === 'well' ? SOLO.wellPath[path] : mode === 'akin' ? SOLO.akinPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
 }

@@ -57,6 +57,11 @@ const HPUP_FILL_GRP = 0.42;
 // defSoloStatusVal), tek alıcıda (Hisar'da tek kahraman) tam değer. Dört yoldaşa birden giden düz değer, karşı takımın tek ya da
 // iki hedefli zayıflatmalarına karşı ~4 kat iş görüyordu (Sancak/Anıt Otacı↔Büyübozan rolü %77–96; ablasyon: pve2 raporu).
 const KUT_GRP_N = 1.28;
+// v91 yarış disiplini (pve2, Akın): süreli kesim yarışında (kurulumda race) oyuncunun oto kararı, kendi canı ve yoldaşlarınınki
+// RACE_HP'nin üstündeyken vurmayan hamle (güçlendirme, şifa, kalkan) seçmez. Önce: Otacı Akın'da tam canla (%85–98) Zırh /
+// Massiveness / şifa yapıp hamlelerinin ~1/3'ünü harcıyor, 130 tur sınırına dayanıyordu. Yalnız oto seçim (autoChoice → smart);
+// yaratıkların YZ'si, elle oynayan oyuncu ve tekrar doğrulaması (replay) etkilenmez.
+const RACE_HP = 0.5;
 export class BattleError extends Error { constructor(code) { super(code); this.code = code; } }
 
 const has = (u, s) => u.st.some(x => x.s === s);
@@ -90,8 +95,9 @@ export class Battle {
   // bdw: Sınır Anıtı savaşı (anit.js; iki ırkın partisi + ortada iki tarafın da vurabildiği anıt). { mon: anıt birimi, respawn,
   //   regenEvery, regenPct, rounds, monPick }. Raunt = sahadaki her canlı kahramanın bir hamlesi; ölen kahraman `respawn` raunt sonra
   //   tam canla döner; anıt her `regenEvery` rauntta azami canının regenPct'i kadar iyileşir; öldürme 1 puan.
-  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false }) {
+  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false }) {
     this.v = v;
+    if (v >= 91 && race === true) this.race = true; // v91 yarış disiplini (yalnız oto seçim)
     this.seed0 = seed >>> 0; this.nzI = 0; // v91 kör tohum: hamle başına yeniden anahtarlama (rekey)
     this.rand = rng(seed);
     this.autoRand = rng((seed ^ 0x9e3779b9) >>> 0); // oyuncunun oto seçimi; ana akışı etkilemez
@@ -696,6 +702,7 @@ export class Battle {
     let ids = this.usable(u).filter(id => !v2 || this.aiOk(u, id, allies, foes));
     if (this.soloPvp() && SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
     if (this.v >= 3 && (this.calm?.[u.id] || 0) >= 2) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
+    if (this.race && u.side === 'A' && allies.every(a => a.hp / a.maxHp >= RACE_HP)) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; } // v91 yarış disiplini
     if (!ids.length) return null;
     const base = this.worth(this, u);
     let best = null, bs = -Infinity;
