@@ -300,3 +300,7 @@ html[data-faction]:not(.kb):not(.vkb) #win.win.full.derli:not(.icm-var) .frame {
 html.narrow[data-faction]:not(.kb):not(.vkb) #win.win.full.derli:not(.icm-var) .frame { --wc-h: calc(var(--lh) - var(--wc-hud) - 8px); }
 /* Derli pencerede içerik sütunu 667'deki tam pencereyle aynı darlıkta: dar ekranın "kısalan bilgi iki satıra kırılır" kuralı burada da geçerli */
 html[data-faction] #win.derli .mon .minfo .kv > div { white-space: normal !important; text-overflow: clip !important; }
+/* 667'de Taş Yemini "Lig: Şampiyon" kutusu (56 px iç genişlik) tek kelimeyi 7 px kesiyordu: aralıklar daralır, değer 11 px */
+html.narrow[data-faction] #win.derli .mon { gap: 6px; }
+html.narrow[data-faction] #win.derli .mon .minfo .kv { gap: 4px; }
+html.narrow[data-faction] #win.derli .mon .minfo .kv > div { font-size: 11px; }
