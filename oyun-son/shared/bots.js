@@ -61,6 +61,33 @@ function fitRequirements(p, h, it) {
   return true;
 }
 
+// V51 (Fable): Meydan rakibi yapay oyuncu, eşit bütçede yetkin bir oyuncunun kurulumunu kullanır.
+// Ölçüm (docs/fable): bire bir düelloda puanları eşit bölen eski kurulum, aynı ekipmanla canı ya da saldırıyı öne alan kurulumlara
+// karşı 15–45 puan geride kalıyordu; rakipler zayıf kurulumda kalınca Meydan eşleşme dengesi tablosu (meydan-denge.js) gerçek
+// oyuncu–rakip eşleşmesini temsil etmiyordu. Kurulum, tablonun kalibre edildiği seçimlerle aynıdır (DUEL_PICKS).
+// Kurallar gerçek hesapla aynıdır: toplam puan değişmez, kuşanılmış eşyaların stat şartları korunur, yalnız açık yetenekler seçilir.
+const DUEL_PRIMARY = { warrior: 'str', rogue: 'dex', priest: 'int', mage: 'mp' };
+// Çapa seviye → 8 uzmanlığın kurulumu (sıra: sur, yaran, agu, nisanci, otaci, bozan, alaz, boran; d: eşit bölüşüm, v: can ağırlıklı, o: saldırı ağırlıklı).
+// Kaynak: docs/fable/denge/kalibrasyon_secimler.json (tablonun kalibre edildiği en iyi yanıt seçimleri). Ara seviye en yakın alt çapayı kullanır.
+const DUEL_PICKS = {12:'oovvvvvv',14:'oovvvvvv',16:'oovvvvvv',18:'oovvvvvv',19:'oovvvvvv',20:'ooodoovv',22:'oooovvvo',25:'oovdvvvv',28:'oovvvvvv',30:'oovvvvvv',34:'oovvovvv',37:'odvvdvvv',40:'ovvvvvvv',43:'ovvvdvvv',46:'ovvvvvvv',49:'ovvvdvvv',50:'ovvvvvvv',52:'ovvvvvvv',55:'ovvvvdvv',58:'ovvvvdvv',61:'oddvoovv',63:'odvvvovv',65:'odovoovv'};
+const DUEL_ORDER = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran'], DUEL_KEYS = Object.keys(DUEL_PICKS).map(Number).sort((x, y) => x - y);
+export const duelProfile = (path, lvl) => { const i = DUEL_ORDER.indexOf(path); if (i < 0 || lvl < DUEL_KEYS[0]) return 'default'; let k = DUEL_KEYS[0]; for (const c of DUEL_KEYS) if (c <= lvl) k = c; return ({ d: 'default', v: 'vital', o: 'offense' })[DUEL_PICKS[k][i]]; };
+function botDuelBuild(p, id = 'h0') {
+  const h = p.heroes[id]; if (!h.path || p.lvl < PATH.level) return;
+  const prof = duelProfile(h.path, p.lvl); if (prof === 'default') return;
+  const old = { ...h.pts }, n = Object.values(h.pts).reduce((a, b) => a + (b || 0), 0), required = {};
+  for (const item of Object.values(h.eq).map(x => p.items.find(y => y.id === x))) for (const [k, v] of Object.entries(rqOf(item) || {})) required[k] = Math.max(required[k] || 0, v);
+  for (const k of Object.keys(h.pts)) h.pts[k] = 0;
+  const T = statTotals(p, id); let left = n;
+  for (const [k, v] of Object.entries(required)) { const need = Math.max(0, v - (T[k] || 0)); h.pts[k] = (h.pts[k] || 0) + need; left -= need; }
+  if (left < 0) { h.pts = old; return; }
+  const vit = Math.round(left * (prof === 'vital' ? 0.7 : 0.1)); h.pts.vit = (h.pts.vit || 0) + vit; h.pts[DUEL_PRIMARY[h.cls]] = (h.pts[DUEL_PRIMARY[h.cls]] || 0) + left - vit;
+  const ctl = prof === 'vital', open = unlockedSkills(p, id).map(k => SKILLS[k]).filter(soloPvpSkill);
+  const score = s => s.fx.reduce((v, f) => v + (f.k === 'dmg' ? (f.m || 0) * (f.hits || 1) : f.k === 'det' ? 1.1 : f.k === 'heal' ? (ctl ? 1.6 : 0.55) : f.k === 'st' ? (ctl ? 0.9 : 0.25) : f.k === 'strip' || f.k === 'cleanse' || f.k === 'shield' ? (ctl ? 1.2 : 0.15) : 0), 0) / (1 + 0.12 * (s.cd || 0));
+  const act = open.sort((a, b) => score(b) - score(a) || a.id.localeCompare(b.id)).slice(0, LOADOUT_ACTIVES).map(x => x.id);
+  if (act.length) h.act = act;
+}
+
 const N1 = ['Kara', 'Boz', 'Ak', 'Demir', 'Yaman', 'Gök', 'Kızıl', 'Deli', 'Koca', 'Tunç', 'Çelik', 'Yalın', 'Sarp', 'Alp', 'Uzun'];
 const N2 = ['Kurt', 'Şahin', 'Bora', 'Tekin', 'Yürek', 'Bilek', 'Doğan', 'Ozan', 'Timur', 'Kaya', 'Pusat', 'Alaz', 'Ayaz', 'Tuğ', 'Erdem'];
 export const botName = rand => pickFrom(rand, N1) + pickFrom(rand, N2);
@@ -109,6 +136,7 @@ export function botPlayer(seed, lvl, quality, faction, mode = 'default') {
     for (const [slot, j] of [['ear1', 'ear'], ['ear2', 'ear'], ['neck', 'neck'], ['ring1', 'ring'], ['ring2', 'ring'], ['belt', 'belt']]) if (rand() < fill) put(slot, `j:${ml && j !== 'belt' ? `${ml}_${j}` : j}`);
     const W = (h.path && PATH_KIT[h.path].w) || B.w;
     put('wr', W[0]); if (W[1]) put('wl', W[1]);
+    if (mode === 'pvpSolo') botDuelBuild(p, 'h0');
 
   }
   return p;
