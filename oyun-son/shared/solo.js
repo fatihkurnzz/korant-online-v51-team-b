@@ -73,15 +73,18 @@ export const SOLO = {
   // Fable PvE (2026-11-30): tek sayı yerine seviye düğümleri. Sabit çarpanla Sv 65'te Sur %51, Boran %149 hasar payı alıyordu
   // (Oba Avı + Dünya Baskını, 8 yolun ortalamasına göre; test/pve/olc.mjs baskin/clanboss). Düğüm = önceki sayı / ölçülen pay.
   // Önceki: otaci 2.38 · bozan 1.72 · sur 1.75 · agu 1.14 · alaz/yaran/nisanci 0.96 · boran 0.76 (her seviyede).
+  // pve2 (2026-11-30): Sv 15/20/25 düğümleri (önce Sv < 30'da Sv 30 değeri kullanılıyordu; Sv 15 hasar payı 0,34–1,45).
+  // Düğüm = Sv 30 çarpanı / ölçülen pay (Baskın + Oba Avı, q0,3 ve q0,8; ayar OFF 7400000), Sv 15 için ikinci adım (aynı ayar tohumu);
+  // doğrulama 9340000 (ilk adım) ve 9350000 (son biçim).
   eventPath: {
-    otaci:   { atk: [[30, 2.53], [50, 3.31], [65, 3.26]], mag: [[30, 2.53], [50, 3.31], [65, 3.26]] },
-    bozan:   { atk: [[30, 1.19], [50, 2.69], [65, 2.46]], mag: [[30, 1.19], [50, 2.69], [65, 2.46]] },
-    sur:     { atk: [[30, 1.72], [50, 2.01], [65, 3.43]], mag: [[30, 1.72], [50, 2.01], [65, 3.43]] },
-    agu:     { atk: [[30, 1.18], [50, 1.33], [65, 1.07]], mag: [[30, 1.18], [50, 1.33], [65, 1.07]] },
-    alaz:    { atk: [[30, 0.87], [50, 0.83], [65, 0.77]], mag: [[30, 0.87], [50, 0.83], [65, 0.77]] },
-    yaran:   { atk: [[30, 1.35], [50, 0.88], [65, 0.79]], mag: [[30, 1.35], [50, 0.88], [65, 0.79]] },
-    nisanci: { atk: [[30, 1.12], [50, 0.8], [65, 0.97]], mag: [[30, 1.12], [50, 0.8], [65, 0.97]] },
-    boran:   { atk: [[30, 0.83], [50, 0.55], [65, 0.51]], mag: [[30, 0.83], [50, 0.55], [65, 0.51]] },
+    otaci:   { atk: [[15, 1.96], [20, 2.25], [25, 2.28], [30, 2.53], [50, 3.31], [65, 3.26]], mag: [[15, 1.96], [20, 2.25], [25, 2.28], [30, 2.53], [50, 3.31], [65, 3.26]] },
+    bozan:   { atk: [[15, 2.44], [20, 1.48], [25, 1.31], [30, 1.19], [50, 2.69], [65, 2.46]], mag: [[15, 2.44], [20, 1.48], [25, 1.31], [30, 1.19], [50, 2.69], [65, 2.46]] },
+    sur:     { atk: [[15, 1.23], [20, 1.38], [25, 1.66], [30, 1.72], [50, 2.01], [65, 3.43]], mag: [[15, 1.23], [20, 1.38], [25, 1.66], [30, 1.72], [50, 2.01], [65, 3.43]] },
+    agu:     { atk: [[15, 0.9], [20, 1.2], [25, 1.11], [30, 1.18], [50, 1.33], [65, 1.07]], mag: [[15, 0.9], [20, 1.2], [25, 1.11], [30, 1.18], [50, 1.33], [65, 1.07]] },
+    alaz:    { atk: [[15, 1.98], [20, 1.06], [25, 0.96], [30, 0.87], [50, 0.83], [65, 0.77]], mag: [[15, 1.98], [20, 1.06], [25, 0.96], [30, 0.87], [50, 0.83], [65, 0.77]] },
+    yaran:   { atk: [[15, 1.14], [20, 1.43], [25, 1.35], [30, 1.35], [50, 0.88], [65, 0.79]], mag: [[15, 1.14], [20, 1.43], [25, 1.35], [30, 1.35], [50, 0.88], [65, 0.79]] },
+    nisanci: { atk: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.12], [50, 0.8], [65, 0.97]], mag: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.12], [50, 0.8], [65, 0.97]] },
+    boran:   { atk: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.83], [50, 0.55], [65, 0.51]], mag: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.83], [50, 0.55], [65, 0.51]] },
   },
   // Fable PvE (2026-11-30): oyun sonu Haydut payı. Sv 55–65'te eşit bütçeli eşyayla Kül Kulesi, Yeraltı Ocağı kor katları,
   // Çetin/Yaman kademe, Gök Yarığı ve Mühürlü Oda'da Ağu ile Nişancı öbür altı uzmanlığın çok gerisindeydi (ölçüm ve
@@ -91,12 +94,22 @@ export const SOLO = {
     agu:     { hp: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]], atk: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]], mag: [[50, 1.0], [55, 1.12], [60, 1.2], [65, 1.3]] },
     nisanci: { hp: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]], atk: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]], mag: [[50, 1.0], [55, 1.0], [60, 1.1], [65, 1.25]] },
   },
+  // pve2 (2026-11-30) Akın: 12 dalga, arada can dolmayan yıpratma (wellPath ile aynı yapı). Oto kararın yarış disiplininden
+  // (battle.js v91, rahiplerin tur sınırı) sonra kalan açık dayanıklılık: Alazcı/Boran ve düşük eşyada Ağu/Nişancı 9–10. dalgada
+  // ölüyordu. Yalnız can ve savunma (hasar yarışı değişmez). Ayar: test/pve/ayar_akin.mjs (OFF 7400000); doğrulama ayrı tohum.
+  akinPath: {
+    agu:     { hp: [[30, 1.3], [50, 1.35], [65, 1.59]], def: [[30, 1.3], [50, 1.35], [65, 1.59]] },
+    nisanci: { hp: [[30, 1.32], [50, 1.36], [65, 1.39]], def: [[30, 1.32], [50, 1.36], [65, 1.39]] },
+    alaz:    { hp: [[30, 1.6], [50, 1.7], [65, 1.8]], def: [[30, 1.6], [50, 1.7], [65, 1.8]] },
+    boran:   { hp: [[30, 1.6], [50, 1.67], [65, 1.68]], def: [[30, 1.6], [50, 1.67], [65, 1.68]] },
+  },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
   mode: { well: 0.65, rift: 1.15, akin: 0.6, depth: 1.2, seal: 1, kule: 1.2 }, // sürüm 12: 6 yetenek + iksirle Gök Yarığı ve Yeraltı Ocağı %100e çıktı; yükseltildi
 };
 // Kahraman birimine sınıf payı (modes.js startBattle: PvE ve etkinlik modlarında)
 export function soloHero(u, mode, path) {
+  if (PATH_ONLY.has(mode) && u.cls) { const P = path ? SOLO.path[path] : null; if (!P) return u; const o = { ...u }; for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * lerp(P[k], u.lvl || 1)); return o; }
   const on = (PVE.has(mode) || EVENT.has(mode)) && u.cls, c = on ? SOLO.cls[u.cls] : null;
   if (!c) return u;
   const o = { ...u };
@@ -106,7 +119,7 @@ export function soloHero(u, mode, path) {
   if (P) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * (Array.isArray(P[k]) ? lerp(P[k], u.lvl || 1) : P[k]));
   const E = END_MODES.has(mode) ? SOLO.endPath[path] : null;
   if (E) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (E[k]) o[f] = Math.max(1, r(o[f] * lerp(E[k], u.lvl || 1)));
-  const M = mode === 'well' ? SOLO.wellPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
+  const M = mode === 'well' ? SOLO.wellPath[path] : mode === 'akin' ? SOLO.akinPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
 }
@@ -119,6 +132,10 @@ export function avciDeepHero(u, path) {
 }
 const PVE = new Set(['stage', 'well', 'depth', 'rift', 'seal', 'worm', 'akin', 'nobet', 'kule']);
 const EVENT = new Set(['clanboss', 'baskin']);
+// pve2 (2026-11-30): Taş Yemini ve Destan (yapay yoldaşlı grup PvE) yalnız uzmanlık payını alır (sınıf payı tek kahramanlık
+// içindi). Önce bu iki mod payı hiç uygulamıyordu: PvE hasarı paya dayanan Büyübozan Sv 40–45'te Taş Yemini'nde %29–42,
+// Destan VI'da %25–38 (öbürleri %58–100). Savaş kaydına yazılır; eski kayıtlar etkilenmez.
+const PATH_ONLY = new Set(['yemin', 'destan']);
 const END_MODES = new Set(['stage', 'depth', 'kule', 'rift', 'seal']); // SOLO.endPath (Fable PvE)
 const r = Math.round;
 const prio = u => (u.boss ? 3 : u.captain ? 2 : u.elite ? 1 : 0);

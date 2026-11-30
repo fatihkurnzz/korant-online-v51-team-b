@@ -178,7 +178,9 @@ export const MODES = {
       if (p.energy >= ENERGY.max) p.energyAt = env.now;
       p.energy -= def.energy;
       if (!tier) p.lastStage = def.id;
-      return { ref: def.id, waves: def.waves, enrageTurn: def.enrageTurn, title: def.title, env: def.env, opts: tier ? { tier } : {} };
+      // pve2: Çetin/Yaman boss'u öfke süresine bağlı bir yarıştır (rahipler Nadir +5'te 77–125 turda öfkeye (110) takılıyordu):
+      // oto seçime yarış disiplini (battle.js v91 race). Olağan boss'lar öfkeden önce bitiyor (ort. 54–71 tur): değişmez.
+      return { ref: def.id, waves: def.waves, enrageTurn: def.enrageTurn, title: def.title, env: def.env, opts: tier ? (def.kind === 'boss' ? { tier, race: true } : { tier }) : {} };
     },
     settle(p, b, sum, env) {
       const tier = b.opts.tier || 0, T = STAGE_TIERS[tier], def = stageDef(b.ref, tier), out = base(sum, { stage: def.id, tier, first: false, bossDamage: sum.bossDamage });
@@ -618,7 +620,7 @@ export const MODES = {
       if (hourOf(env.now) % 4 !== 0 && !env.dev) fail('closed', 'Akın 4 saatte bir, bir saatliğine açılır.');
       useDaily(p, 'akin', 3);
       const waves = Array.from({ length: RULES.akin.waves }, () => wave(env.rand, clamp(p.lvl - 2, 1, GAME.maxLevel), 5, 0).map(u => scaled(u, 0.7, 1.15)));
-      return { ref: String(Math.floor(env.now / 14400000)), waves, turnCap: RULES.akin.turnCap, title: 'Akın', env: 'forest' };
+      return { ref: String(Math.floor(env.now / 14400000)), waves, turnCap: RULES.akin.turnCap, title: 'Akın', env: 'forest', opts: { race: true } }; // race: süreli kesim yarışı (battle.js v91 yarış disiplini; yalnız oto seçim)
     },
     settle(p, b, sum, env) {
       const out = base(sum);
@@ -666,4 +668,4 @@ export function startBattle(p, args, env) {
   p.battle = { id: p.nextBattle++, mode: args.mode || 'stage', ref: s.ref, seed: seedOf(env), party: (PVP.has(mode) ? x => x : x => tavernUnits(p, env.now, x))(talim(p, mode, (s.party || partyUnits(p)).map(u => (u.ai ? u : soloHero(u, mode, p.heroes?.[u.key]?.path))))), lead: PVP.has(mode) ? 0 : 1, eng: ENGINE_V, waves, enrageTurn: s.enrageTurn || 0, turnCap: s.turnCap || TURN_CAP, opts: s.opts || {}, title: s.title, env: s.env, at: env.now };
   return p.battle;
 }
-export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
+export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)

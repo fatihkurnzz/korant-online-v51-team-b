@@ -98,7 +98,7 @@ export function destanSetup(p, C, env, { hero, botTeam }) {
   // Düşman seviyesi bölüm kuşağında kalır (açılış seviyesi … +8): yüksek seviyede yeniden oynanan bölüm kolaylaşır, zorlaşmaz
   const lvl = Math.max(C.lvl, Math.min(GAME.maxLevel, C.lvl + 8, p.lvl)), f = p.faction, foe = otherFaction(f), rand = env.rand;
   const mob = (z, r = 'n', k = 0.8) => sc(mobUnit(pickFrom(rand, zoneMobs(z)), lvl, r), k, k);
-  const soldiers = (n, q, k = 0.75) => botTeam(env, lvl, q, foe, CLASS_KEYS.slice(0, n)).map(u => ({ ...sc(u, k, k), ai: true, name: `${foe === 'ocak' ? 'Kragmir' : 'Elentha'} ${u.name.split(' ')[0]}` }));
+  const soldiers = (n, q, k = 0.75) => botTeam(env, lvl, q, foe, CLASS_KEYS.slice(0, n)).map(u => ({ ...sc(u, k, k), ai: true, npc: true, name: `${foe === 'ocak' ? 'Kragmir' : 'Elentha'} ${u.name.split(' ')[0]}` })); // npc (pve2): hikâye askeri; battle.js v91 pve yetenekleri iner
   const ally = (name, cls, side = f) => ({ ...botTeam(env, lvl, 0.6, side, [cls])[0], ai: true, name });
   switch (C.id) {
     case 1: return { waves: [[{ ...mob(1, 'n', 0.7), name: 'Talim Hasmı' }, { ...mob(1, 'n', 0.7), name: 'Talim Hasmı' }]], party: [hero], env: 'castle', title: `Destan I · ${C.name}` };

@@ -8,7 +8,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const MODS = ['bots', 'paths', 'content', 'hero', 'items', 'game', 'battle', 'rng', 'skills', 'zones', 'modes', 'rules', 'pvp',
-  'kule', 'solo', 'grup', 'anit', 'nobet', 'coop', 'memstore', 'world', 'avci', 'baskin', 'clan', 'hisar'];
+  'kule', 'solo', 'grup', 'anit', 'nobet', 'coop', 'memstore', 'world', 'avci', 'baskin', 'clan', 'hisar', 'meta'];
 export async function yukle(root) {
   const R = resolve(root);
   return Object.assign({}, ...await Promise.all(MODS.map(n => import(pathToFileURL(resolve(R, 'shared', n + '.js'))))));

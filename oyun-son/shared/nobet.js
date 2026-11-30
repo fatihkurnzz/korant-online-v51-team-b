@@ -99,6 +99,17 @@ export const NOBET_PHASE = {
     },
   },
 };
+// pve2 (2026-11-30): sınıf düzeyi dayanıklılık payı (can tam, savunma yarı oranda; aynı sınıfın iki yoluna eşit, yol çifti dengesi
+// korunur). Önceki tablolar yalnız yol çiftlerini eşitliyordu; sınıflar arası fark ölçülmemişti: orta eşyada (q 0,55) büyücü muhafız
+// evresinde %14–30, rahip %49–100 (3 dalga, arada can dolmaz; büyücünün ince canı). Ölçüt: test/pve/nobet_sinif.py (N=100 çift);
+// ayar: test/pve/ayar_nobet.mjs (OFF 7400000, N=60 çift; hedef: hücrenin 4 sınıf ortalaması; ±7 puan ölü bölge, çarpan [0,85; 1,45]).
+// Rahip Sv 59–65'te can/savunmaya duyarsız (×0,7'de bile %83–99; şifa sürekliliği): alt sınırda kalır, kalan fark raporda.
+export const NOBET_CLS = { solo: {
+  warrior: { wave: [[46, 0.92], [50, 0.85], [59, 0.85], [60, 1.0], [65, 1.0]], guard: [[46, 1.0], [50, 0.93], [59, 0.96], [60, 0.92], [65, 0.85]], boss: [[46, 1.14], [50, 1.0], [59, 1.0], [60, 1.0], [65, 1.0]] },
+  rogue: { wave: [[46, 1.0], [50, 1.0], [59, 0.85], [60, 1.0], [65, 1.0]], guard: [[46, 1.06], [50, 1.0], [59, 1.0], [60, 1.13], [65, 1.13]], boss: [[46, 0.9], [50, 1.0], [59, 0.88], [60, 1.0], [65, 1.0]] },
+  priest: { wave: [[46, 1.0], [50, 0.85], [59, 0.85], [60, 0.85], [65, 1.0]], guard: [[46, 0.87], [50, 0.85], [59, 0.85], [60, 0.85], [65, 0.85]], boss: [[46, 1.16], [50, 1.0], [59, 0.85], [60, 1.0], [65, 0.85]] },
+  mage: { wave: [[46, 1.07], [50, 1.22], [59, 1.22], [60, 1.24], [65, 1.0]], guard: [[46, 1.0], [50, 1.34], [59, 1.4], [60, 1.28], [65, 1.17]], boss: [[46, 0.85], [50, 1.0], [59, 1.16], [60, 1.0], [65, 1.19]] },
+} };
 export function nobetUnit(u, path, isCoop = false, phase = 'wave') {
   if (!path || !u?.cls) return u;
   const lvl = u.lvl || 50, base = NOBET_ROLE[isCoop ? 'coop' : 'solo']?.[path];
@@ -109,6 +120,8 @@ export function nobetUnit(u, path, isCoop = false, phase = 'wave') {
     if (Array.isArray(ph)) { const fp = nLerp(ph, lvl); hpF *= fp; atkF *= fp; defF *= (1 + (fp - 1) * 0.5); }
     else { hpF *= nLerp(ph.hp, lvl); atkF *= nLerp(ph.atk, lvl); defF *= nLerp(ph.def, lvl); }
   }
+  const cf = NOBET_CLS[isCoop ? 'coop' : 'solo']?.[u.cls]?.[phase];
+  if (cf) { const fc = nLerp(cf, lvl); hpF *= fc; defF *= 1 + (fc - 1) * 0.5; }
   if (hpF === 1 && atkF === 1 && defF === 1) return u;
   return { ...u, maxHp: Math.max(1, Math.round(u.maxHp * hpF)), atk: Math.round(u.atk * atkF), mag: Math.round((u.mag || 0) * atkF), def: Math.round(u.def * defF) };
 }
