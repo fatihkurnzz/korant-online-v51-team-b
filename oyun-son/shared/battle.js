@@ -9,7 +9,7 @@ const WFX_RES = { flame: 'fire', glacier: 'ice', lightning: 'bolt' }; // silah e
 import { RULES } from './rules.js';
 import { POT } from './mana.js';
 import { validPath } from './paths.js';
-import { duelMult } from './meydan-denge.js';
+import { duelMult, duelMultSpec } from './meydan-denge.js';
 const WEAK_MULT = (100 + RULES.weak) / 100; // zayıf olduğu elementten alınan hasarın çarpanı
 
 const K_DEF = 120, K_LVL = 3; // hasar azaltma: K / (K + savunma), K = 120 + 3 × (saldıranın seviyesi − 1)
@@ -447,7 +447,7 @@ export class Battle {
   // calm her iki taraf için fiilen yapılan hamleyle (manuel dahil) güncellenir. Eski sürüm kayıtları değişmez.
   soloPvp() { return this.v >= 31 && this.drawOnCap && !this.bdw && !this.bannerResults && this.waves.length === 1 && this.units.length === 2 && this.units.every(x => !!x.cls); }
   duelFoe(u) { return this.units.length === 2 ? this.units.find(x => x !== u) : null; }
-  duelM(u, t) { return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? duelMult(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2) : 1; }
+  duelM(u, t) { return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? (this.v >= 91 ? duelMultSpec : duelMult)(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2) : 1; } // v90: eşleşme tablosu (yalnız v90 kayıtları) · v91+: uzmanlık düello katsayısı
   soloChoice(u) { return this.smart(u) || this.ai(u, () => 0.5); }
   // [GEMINI-A53-D7-PORT] Savunma uzmanlıkları (sur/otaci/bozan) solo PvP mekanik yardımcısı (yalnız soloPvp)
   defSpec(u) {

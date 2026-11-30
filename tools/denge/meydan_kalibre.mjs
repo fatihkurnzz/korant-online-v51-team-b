@@ -82,6 +82,23 @@ if(process.env.TURNUVA==='1'){const B=[];for(const a of paths)for(const pr of PR
     for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<N;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,off+L*100000);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
     res[L]=W.map((r,i)=>r.map((w,j)=>C[i][j]?Math.round(1000*w/C[i][j])/1000:null));process.stderr.write('L'+L+' ');}
   console.log(JSON.stringify({engine:ENGINE_V,N,off,builds:B,battles:actual,matrix:res}));process.exit(0);}
+// ----- SPEC=1: v91 uzmanlık düello katsayısı kalibrasyonu (seviye başına 8 sayı) -----
+// Kurulumlar: Meydan botlarının kullandığı yetkin kurulum (bots.js duelProfile) — iki eşya planıyla havuzlanır:
+//   'pick'  = o profilin kendi eşit bütçeli eşya planı (R29 ölçümündeki kurulum)
+//   'default' = varsayılan eşya planı + botun kendi stat/yetenek düzeni (özgün R28 aracının ölçtüğü kurulum)
+// Hedef: her uzmanlığın 7 rakibe karşı ortalama skoru R28 merkezine. Eşleşmeye özel düzeltme yoktur.
+if(process.env.SPEC==='1'){const {setMeydanUzman,MEYDAN_DENGE}=await load('meydan-denge'),{duelProfile}=await load('bots');const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
+  const ctr=paths.map(a=>R28.roles[a].center/100);
+  for(const L of lvls){const row=MEYDAN_DENGE.T[L]||new Array(28).fill(0);let y=new Array(8).fill(0);PAIRS.forEach(([a,b],k)=>{const i=paths.indexOf(a),j=paths.indexOf(b);y[i]+=row[k]/8;y[j]-=row[k]/8;});
+    if(process.env.SOGUK==='1')y=new Array(8).fill(0);const S={};S[L]=y;setMeydanUzman(S);const hist=[];let last=null;
+    for(let it=0;it<ITER;it++){const w=new Array(8).fill(0),n=new Array(8).fill(0);
+      for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const a=paths[i],b=paths[j];for(const plan of ['pick','default'])for(const st of strata)for(let m=0;m<N;m++){const pa=plan==='pick'?PM[duelProfile(a,L)]:'default',pb=plan==='pick'?PM[duelProfile(b,L)]:'default';const [ww,nn]=duel(L,a,pa,b,pb,st,m,off+L*100000+it*1000+(plan==='pick'?0:500));w[i]+=ww;n[i]+=nn;w[j]+=nn-ww;n[j]+=nn;}}
+      const sc=w.map((v,i)=>v/n[i]);last=sc;hist.push({it,rmse:Math.round(1000*Math.sqrt(sc.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000,max:Math.round(1000*Math.max(...sc.map((v,i)=>Math.abs(v-ctr[i]))))/1000});
+      if(it===ITER-1)break;
+      for(let i=0;i<8;i++){const step=SIG*(probit(ctr[i])-probit(Math.min(0.97,Math.max(0.03,sc[i]))));y[i]=Math.max(-LIM,Math.min(LIM,y[i]+DAMP*Math.max(-0.25,Math.min(0.25,step))));}
+      const mean=y.reduce((a,b)=>a+b,0)/8;for(let i=0;i<8;i++)y[i]-=mean;}
+    out[L]={y:y.map(v=>Math.round(v*1000)/1000),skor:last.map(v=>Math.round(1000*v)/10),hist};process.stderr.write(JSON.stringify({L,hist:hist.map(h=>h.rmse),y:out[L].y})+'\n');}
+  console.log(JSON.stringify({engine:ENGINE_V,N,ITER,SIG,DAMP,off,battles:actual,table:out}));process.exit(0);}
 // ----- META=1: denge (en iyi yanıt) kurulumlarında kalibrasyon -----
 // Ölçüm (Fable, V82): aynı uzmanlığın yasal eşit bütçeli kurulumları arasında skor farkı uzmanlıklar arası farktan büyük
 // (ör. Sv30'da "alt" profil alaz %90, "default" alaz %47). Sabit "default" kurulumlara göre ayar gerçek oyuncu metasını temsil etmez.

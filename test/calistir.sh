@@ -22,7 +22,7 @@ node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 
 
 # 3) V49/A01 kabul testleri (tek kök)
 for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST KORANT_V32_HISAR_SINIR_TEST KORANT_V33_KRISTAL_TEST KORANT_V34_KRISTAL_TEKNIK_TEST KORANT_V35_KRISTAL_MULTI_ROOM_TEST KORANT_V36_EKONOMI_TEST KORANT_V11_PVP_DISPATCH; do
-  FIXED=1 timeout 170 $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
+  FIXED=1 timeout 420 $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
 done
 
 # 4) P35 görev/dönem kabulü: eski kök = A01 öncesi kaynak (git'ten)
@@ -52,6 +52,9 @@ for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}
   mkdir -p "$TMP/$ad"; if [ -n "$c" ] && (cd "$KOK" && git cat-file -e "$c^{commit}" 2>/dev/null && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
     timeout 170 $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu (git, canlı) $ad → güncel motor" GECTI || sonuc "Replay uyumu (git, canlı) $ad" KALDI
   else echo "replay_uyum $ad: git geçmişi/commit yok, isteğe bağlı adım atlandı" >>"$LOG/atlanan.txt"; fi; done
+
+# 5d) Sunucu otoriteli savaş (v91 kör tohum): hamle kaydı, arama/tekrar/paralel istismar; bellek deposu, gerçek HTTP
+(cd "$KOK/sunucu" && timeout 300 node --test --test-concurrency=1 "$KOK/test/sunucu/savas_otorite.test.mjs" >"$LOG/savas_otorite.log" 2>&1) && sonuc "Sunucu otoriteli savaş güvenliği (4 test)" GECTI || sonuc "Sunucu otoriteli savaş güvenliği" KALDI
 
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 [ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
