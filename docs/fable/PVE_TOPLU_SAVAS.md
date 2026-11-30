@@ -202,10 +202,24 @@ bazında, ≥100 çift.
 - **Tam regresyon:** bkz. §8.
 
 ## 7. 65. seviyeye süre (XP_POLICY, 45 gün, 65'te dur; etkilenebilecek 6 yol × 4 kademe)
-XP_TABLOSU_YER_TUTUCU
+Gün (önce → sonra), kademe 0 / 1 / 2 / 3 (`test/pve/XP_POLICY.mjs`, tek tohum, `kanit/pve/xp_hizi.tar.gz`):
+
+| yol | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| agu | 32 → 32 | 30 → 30 | 26 → 26 | 23 → 23 |
+| nisanci | 32 → 32 | 31 → 31 | 25 → 25 | 22 → 22 |
+| otaci | 35 → 35 | 33 → 33 | 27 → 27 | 23 → 23 |
+| bozan | 33 → 33 | 30 → 30 | 27 → 27 | 23 → 23 |
+| sur | 33 → 33 | 31 → 32 | 26 → 26 | 23 → 23 |
+| alaz | 32 → 33 | 30 → 30 | 26 → 26 | 21 → 21 |
+
+Değişiklikler XP hızını en çok ±1 gün oynattı (tek tohum gürültüsü düzeyi); XP ve ganimet tabloları değişmedi. Gözlem (bu turun
+değişikliğinden bağımsız, "önce" sütunu): bu politika betiği HEAD'de hedefin (40/36/32/28) 3–7 gün altında bitiriyor; önceki
+Fable kanıtındaki (`kanit/xp`, 38–41 gün) koşuyla aynı ayar değil, ayrıca incelenmeli.
 
 ## 8. Regresyon (`bash test/calistir.sh`)
-REGRESYON_YER_TUTUCU
+`bash test/calistir.sh` → **TÜMÜ GEÇTİ** (29 satır; replay kayıtları ve canlı v11/v19 replay uyumu dahil, Sunucu + PostgreSQL
+7 test). Tarayıcı turu koşulmadı (kapsam dışı; istemci değişmedi). Özet: `kanit/pve/calistir_ozet.txt`.
 
 ## 9. Açık kalanlar (öncelik)
 1. Grup rahip çifti (Sancak/Anıt Otacı %75–96): yetenek/YZ düzeyinde (düz müttefik güçlendirmeleri), çarpanla kapanmıyor.
@@ -240,4 +254,5 @@ N=24 OFF=7100000 QS=0.3,0.55,0.8 $NODE test/pve/nobet_coop.mjs oyun-son 50,65 /t
 # XP hızı
 PATHS=agu TIERS=0 DAYS=45 STOP_AT_65=1 $NODE test/pve/XP_POLICY.mjs oyun-son
 ```
-Ham sonuçlar: `docs/fable/kanit/pve/` (JSON'lar `.tar.gz` içinde; tablolar `.md`).
+Ham sonuçlar: `docs/fable/kanit/pve/` (JSON'lar `.tar.gz` içinde; tablolar `.md`). `dogrulama_7900000.tar.gz` içindeki `well_*`
+reddedilen ilk Avcı biçimine aittir; Avcı için geçerli doğrulama `avci_8600000_dogrulama.tar.gz`. Ayar sayıları: `ayar_kayitlari.txt`.
