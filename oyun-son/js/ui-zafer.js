@@ -4,6 +4,7 @@ import { ACT, esc, fmt, run, toast, hooks } from './ui-core.js';
 import { S, now } from './api.js';
 import { ZAFER, msToReset } from '../shared/zafer.js';
 import { binaAc, binaCiz, binaAcik } from './ui-ahir.js';
+import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 const HALK = { sancak: { ad: 'Elentha', bayrak: 'img/p28/anit_bayrak_elentha.webp' }, ocak: { ad: 'Kragmir', bayrak: 'img/p28/anit_bayrak_kragmir.webp' } };
 let Z = null, tick = 0;
@@ -19,7 +20,7 @@ function body() {
   const mvps = (W.mvps || []).slice(0, 3);
   return `<div class="kz-cols">
     <section class="kz-sol">
-      ${H ? `<img class="kz-bayrak" src="${H.bayrak}" alt="${H.ad} sancağı" width="512" height="512" decoding="async">` : ''}
+      ${H ? `<img class="kz-bayrak" ${gp(H.bayrak)} alt="${H.ad} sancağı" width="512" height="512" decoding="async">` : ''}
       <h3 class="kz-galip">${H ? `${H.ad} Galip` : 'Berabere'}</h3>
       <small class="kz-tarih">Son halk savaşı · ${esc(W.warDate || '')}</small>
       <div class="kz-skor" role="img" aria-label="Elentha ${fmt(s)} – Kragmir ${fmt(o)}">
@@ -32,7 +33,7 @@ function body() {
       <h4>Savaşın İlk 3 Kahramanı</h4>
       <ol class="kz-mvp">${mvps.length ? mvps.map((m, i) => `<li class="${m.faction === 'ocak' ? 'kr' : 'el'}"><em>${i + 1}</em><b>${esc(m.name)}</b><span>${HALK[m.faction]?.ad || ''} · Sv. ${m.level}</span><i>${fmt(m.points)}</i></li>`).join('') : '<li class="bos">Kahraman kaydı yok</li>'}</ol>
       <div class="kz-odul${Z.claimedToday ? ' alindi' : ''}">
-        <img src="img/p28/anit_zafer_sandigi.webp" alt="" width="256" height="256" decoding="async">
+        <img ${gp('img/p28/anit_zafer_sandigi.webp')} alt="" width="256" height="256" decoding="async">
         <div class="kz-ot"><b>${R.name}</b><small>${odulMetni(Z.won)}</small></div>
         ${Z.claimedToday
           ? `<button class="kb-btn" disabled>Bugünkü Ödül Alındı<small class="kz-sayac">${ssdd(msToReset(now()))}</small></button>`

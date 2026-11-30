@@ -16,7 +16,7 @@ import { CHAR, validCharName } from '../shared/roster.js';
 import { FULL_TEXT, NUFUS_LINE } from '../shared/nufus.js';
 import { lookOptions, lookDefault, faceName, hairName, beardName, colorName } from '../shared/gorunus.js';
 import { rollNames } from './ad-zar.js';
-import { IC } from './karakter-simge.js';
+import { IC } from './svg-veri.js'; // eski karakter-simge.js (DOSYA_SINIRI.md)
 import { stageRace, wake } from './karakter-sahne.js';
 import { setShift, setHfov } from './engine3d.js';
 import { clearScene, setUpdater } from './world.js';

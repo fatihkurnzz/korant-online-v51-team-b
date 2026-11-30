@@ -2,9 +2,7 @@
 // models/models.json içinde tanımlı model dosyası olan kahraman/canavar bu sınıfla çizilir;
 // olmayanlar prosedürel Character sınıfına düşer. API iki sınıfta aynıdır.
 import { THREE, scene, tween, wait, ease, particle, gfx, selfLitK } from './engine3d.js';
-import { FBXLoader } from '../vendor/three/examples/jsm/loaders/FBXLoader.js';
-import { GLTFLoader } from '../vendor/three/examples/jsm/loaders/GLTFLoader.js';
-import * as SkeletonUtils from '../vendor/three/examples/jsm/utils/SkeletonUtils.js';
+import { FBXLoader, GLTFLoader, SkeletonUtils } from '../vendor/three/addons.js'; // three r160 examples/jsm eklentileri tek modülde (DOSYA_SINIRI.md)
 const MeshoptDecoder = null;
 import { Mats, buildWeapon, buildShield, ClanCape, raceBodyGear, armorGlowSetup, armorGlowTint, armorGlowTick } from './models.js';
 import { bakeRigid, patchStd } from './scenery.js';
@@ -27,11 +25,20 @@ const XBOT = 'models/test/Xbot.glb.js'; // pakete gömülü (dış CDN yok); bas
 
 const url = u => /^https?:/.test(u) || u.startsWith(BASE) ? u : BASE + u;
 
+// Dosya sınırı (docs/fable/DOSYA_SINIRI.md): models.json "paket" eşlemesindeki glTF'ler tek bir paket dosyasından okunur
+// (characters/paket.json: dokular glTF içinde data:image/webp — baytlar özgün WebP'lerle aynı; anims/paket.json). Paket ilk
+// isteyende bir kez iner; her glTF yine kendi load() çağrısında ayrıştırılır. Eşlemede olmayan dosya eskisi gibi tek başına iner.
+const PAKET = new Map();
+const paketten = u => { const k = u.startsWith(BASE) ? u.slice(BASE.length) : null, p = k && manifest.paket?.[k]; if (!p) return null;
+  if (!PAKET.has(p)) PAKET.set(p, fetch(BASE + p).then(r => r.ok ? r.json() : Promise.reject(new Error(p + ' ' + r.status))));
+  return PAKET.get(p).then(P => { const j = P[k]; if (!j) throw new Error('pakette yok: ' + k); delete P[k]; return gltf.parseAsync(j, BASE + k.replace(/[^/]*$/, '')); }); };
+
 async function load(u) {
   u = url(u);
   if (ready.has(u)) return ready.get(u);
-  const isG = /\.(glb|gltf|json)$/i.test(u), isB = /\.glb\.js$/i.test(u);
+  const isG = /\.(glb|gltf|json)$/i.test(u), isB = /\.glb\.js$/i.test(u), pk = isG && paketten(u);
   const v = await (isB ? import('../' + u).then(m => { const t = atob(m.default), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return gltf.parseAsync(b.buffer, ''); }).then(g => ({ scene: g.scene, clips: g.animations }))
+                 : pk ? pk.then(g => ({ scene: g.scene, clips: g.animations }))
                  : isG ? gltf.loadAsync(u).then(g => ({ scene: g.scene, clips: g.animations }))
                        : fbx.loadAsync(u).then(o => ({ scene: o, clips: o.animations })))
     .catch(() => { console.warn('[model] yüklenemedi, prosedürel modele dönülüyor:', u); return null; });

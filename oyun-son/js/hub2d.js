@@ -5,8 +5,8 @@
 // Canlılık: tek tuvalde titreyen ışıklar (meşale/kristal) + süzülen zerreler (Kragmir kor, Elentha/çarşı ışık tozu).
 // Düşük grafik kademesinde ya da "hareketi azalt" açıkken tuval çizilmez. Tercih: localStorage dd_hub2d = '0' eski 3B kasabayı açar.
 import { view, toLocal, toLocalDelta } from './orient.js';
-import { SAHNE, HIT_SCALE } from './hub2d-data.js';
-import { url as g5url } from './grafik5-png.js';
+import { SAHNE, HIT_SCALE } from './hub2d-grafik5-veri.js'; // eski hub2d-data.js (DOSYA_SINIRI.md)
+import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js
 
 const DIR = 'img/kd/sehir/';
 // Etiket binanın tepesinden biraz içeride durur (üst sıradakiler HUD altına girmesin); ek pay:

@@ -1,0 +1,383 @@
+{
+ "tarih": "2026-11-30",
+ "amac": "Git geçmişi olmadan replay uyumu: eski motorlarla (V11, V19, V82, V90) gerçek battle.start dispatch savaşları bir kez kaydedildi; güncel motor her kaydı kendi setup.v sürümüyle yeniden oynatır.",
+ "uretim": "node --experimental-default-type=module test/uyum/kayit_uret.mjs <git archive <commit> oyun-son/shared kökü> <ETIKET> test/uyum/kayitlar/<etiket>.json.gz 4  (seviyeler 12,20,30,40,50,65 × 2 halk × N=4; kuşatma: MemoryStore + world.dispatch clan.create → battle.start)",
+ "dogrulama": "node --experimental-default-type=module test/uyum/replay_kayit.mjs oyun-son",
+ "kayit_alanlari": [
+  "mode",
+  "level",
+  "faction",
+  "seed",
+  "ref",
+  "setup (setup.v = kaydı üreten motor)",
+  "actions",
+  "summary",
+  "summaryHash (sha256 kanonik)",
+  "eventHash (sha256, tüm replay olay akışı, kanonik JSON, anahtar sıralı)",
+  "events (olay sayısı)"
+ ],
+ "dosya": {
+  "v11.json.gz": {
+   "etiket": "V11",
+   "motor": 11,
+   "kaynak_commit": "6284692",
+   "uretim_komutu": "git archive 6284692 oyun-son/shared",
+   "uretildi": "2026-11-30T13:13:03.730Z",
+   "N": 4,
+   "OFF": 910000,
+   "kayit": 256,
+   "olay_toplam": 32560,
+   "hamle_toplam": 4380,
+   "bayt_gzip": 128700,
+   "bayt_json": 1557159,
+   "sha256": "25ea9cbb9f5fde724dc0181fde9dcf9c1b78ac2057a8118d9da3eaac570b1ec3",
+   "kipler": {
+    "arena": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "stage": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "banner": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    },
+    "anit": {
+     "kayit": 40,
+     "atlandi": 8,
+     "neden": {
+      "locked": 8
+     }
+    },
+    "depth": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "kule": {
+     "kayit": 8,
+     "atlandi": 40,
+     "neden": {
+      "locked": 40
+     }
+    },
+    "well": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "siege": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    }
+   },
+   "setup_v": [
+    11
+   ]
+  },
+  "v19.json.gz": {
+   "etiket": "V19",
+   "motor": 19,
+   "kaynak_commit": "3063678 (\"shared: ortak mekanik tabani TUR38/ADAY (ENGINE_V 19 …)\")",
+   "uretim_komutu": "git archive 3063678 oyun-son/shared",
+   "uretildi": "2026-11-30T13:13:11.760Z",
+   "N": 4,
+   "OFF": 910000,
+   "kayit": 256,
+   "olay_toplam": 33581,
+   "hamle_toplam": 4667,
+   "bayt_gzip": 129628,
+   "bayt_json": 1569011,
+   "sha256": "e43f825fd200c769ec000c9f160c853c223d398d8f705e4fe484c31aa94e6ee0",
+   "kipler": {
+    "arena": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "stage": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "banner": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    },
+    "anit": {
+     "kayit": 40,
+     "atlandi": 8,
+     "neden": {
+      "locked": 8
+     }
+    },
+    "depth": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "kule": {
+     "kayit": 8,
+     "atlandi": 40,
+     "neden": {
+      "locked": 40
+     }
+    },
+    "well": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "siege": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    }
+   },
+   "setup_v": [
+    19
+   ]
+  },
+  "v82.json.gz": {
+   "etiket": "V82",
+   "motor": 82,
+   "kaynak_commit": "c3ed1c3",
+   "uretim_komutu": "git archive c3ed1c3 oyun-son/shared",
+   "uretildi": "2026-11-30T13:13:23.459Z",
+   "N": 4,
+   "OFF": 910000,
+   "kayit": 256,
+   "olay_toplam": 32894,
+   "hamle_toplam": 4489,
+   "bayt_gzip": 130825,
+   "bayt_json": 1585714,
+   "sha256": "39e9e4921597ea4614907469d9508f05efb69ea7556d7816b683f83428380762",
+   "kipler": {
+    "arena": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "stage": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "banner": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    },
+    "anit": {
+     "kayit": 40,
+     "atlandi": 8,
+     "neden": {
+      "locked": 8
+     }
+    },
+    "depth": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "kule": {
+     "kayit": 8,
+     "atlandi": 40,
+     "neden": {
+      "locked": 40
+     }
+    },
+    "well": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "siege": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    }
+   },
+   "setup_v": [
+    82
+   ]
+  },
+  "v90.json.gz": {
+   "etiket": "V90",
+   "motor": 90,
+   "kaynak_commit": "868623c (HEAD, fable/dosya dalının tabanı)",
+   "uretim_komutu": "git archive 868623c oyun-son/shared",
+   "uretildi": "2026-11-30T13:13:35.188Z",
+   "N": 4,
+   "OFF": 910000,
+   "kayit": 256,
+   "olay_toplam": 32912,
+   "hamle_toplam": 4493,
+   "bayt_gzip": 130821,
+   "bayt_json": 1585775,
+   "sha256": "96a677e0735140b42c862b35f860385c91065a62db15a7690f23bba61db1d186",
+   "kipler": {
+    "arena": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "stage": {
+     "kayit": 48,
+     "atlandi": 0,
+     "neden": {}
+    },
+    "banner": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    },
+    "anit": {
+     "kayit": 40,
+     "atlandi": 8,
+     "neden": {
+      "locked": 8
+     }
+    },
+    "depth": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "kule": {
+     "kayit": 8,
+     "atlandi": 40,
+     "neden": {
+      "locked": 40
+     }
+    },
+    "well": {
+     "kayit": 32,
+     "atlandi": 16,
+     "neden": {
+      "locked": 16
+     }
+    },
+    "siege": {
+     "kayit": 24,
+     "atlandi": 24,
+     "neden": {
+      "locked": 24
+     }
+    }
+   },
+   "setup_v": [
+    90
+   ]
+  }
+ },
+ "guncel_motor_sonucu": {
+  "motor": 90,
+  "toplam": 1024,
+  "esit": 1024,
+  "kip": {
+   "arena": 192,
+   "stage": 192,
+   "banner": 96,
+   "anit": 160,
+   "depth": 128,
+   "kule": 32,
+   "well": 128,
+   "siege": 96
+  },
+  "gecti": true
+ },
+ "negatif_denetimler": {
+  "bir kaydın setup.seed biti çevrildi": "1 kayıt reddedildi (extra-actions) → test KALDI (255/256)",
+  "V11 kayıtlarının setup.v değeri 90 yapıldı": "256 kaydın 93ü farklı/ret → sürüm kapıları kayda göre seçiliyor",
+  "geçici kopyada ENGINE_V=91 + yalnız v>=91 için kapılı davranış": "1024/1024 eşit → v91 eklenince kayıtlar geçerli kalır",
+  "geçici kopyada KAPISIZ motor değişikliği (replay turnCap ≤ 6)": "87/1024 eşit, 937 hata → test KALDI"
+ },
+ "kusatma": "Kuşatma (siege) kaydedildi: bot oyuncuya MemoryStore üzerinde clan.create ile klan kuruldu (KORANT_V32_HISAR_SINIR_TEST ile aynı yol); seviye kilidi olan düşük seviyeler atlandı (locked).",
+ "atlananlar": "Seviye kilidi (locked) nedeniyle kurulamayanlar kaydedilmedi. Kaydedilen seviyeler (4 motorda aynı): arena ve stage 12–65 (6 seviye), banner 40/50/65, anit 20–65, depth 30–65, well 30–65, kule yalnız 65, siege 40/50/65. Ayrıntı: dosya.<ad>.kipler.",
+ "kayit_seviyeleri": {
+  "arena": [
+   12,
+   20,
+   30,
+   40,
+   50,
+   65
+  ],
+  "stage": [
+   12,
+   20,
+   30,
+   40,
+   50,
+   65
+  ],
+  "banner": [
+   40,
+   50,
+   65
+  ],
+  "anit": [
+   20,
+   30,
+   40,
+   50,
+   65
+  ],
+  "depth": [
+   30,
+   40,
+   50,
+   65
+  ],
+  "well": [
+   30,
+   40,
+   50,
+   65
+  ],
+  "kule": [
+   65
+  ],
+  "siege": [
+   40,
+   50,
+   65
+  ]
+ }
+}

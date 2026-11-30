@@ -4,7 +4,7 @@ import { tr as trText, locale } from './i18n.js';
 // Kader Çarkı, Kervan, Görevler, Posta, Klan, Ansiklopedi.
 import { S, now, devUI, LOCAL } from './api.js';
 import { soz } from './npc-soz.js';
-import { url as g5url } from './grafik5-png.js';
+import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
 import { MERCHANT_SVG } from './ui-ogretici.js';
 import { npcBas } from './sahne.js';
 import { TUT_STEPS } from '../shared/meta.js';

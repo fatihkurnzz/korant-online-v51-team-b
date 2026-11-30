@@ -53,7 +53,7 @@ for (const h of ['sancak', 'ocak']) for (const s of ['savasci', 'suikastci', 'bu
 }
 // ---- 3) Eşya/ekipman simgeleri: her taban kimliği için tam/varyantsız boyalı simge var mı ----
 const items = await imp('shared/items.js');
-const E2 = {}; for (const f of ['esya2-silah', 'esya2-taki', 'esya2-zirh']) Object.assign(E2, (await imp(`js/${f}.js`)).default);
+const E2 = {}; Object.assign(E2, (await imp('js/esya2.js')).default); // eski esya2-silah/taki/zirh.js birleşimi (DOSYA_SINIRI.md)
 const { MAP: PNG_MAP } = await imp('js/esya-png.js');
 const pngKey = b => { const P = String(b).split(':'); return P[0] === 'a' ? P.slice(0, 4).join(':') : P.slice(0, 3).join(':'); };
 const tabanlar = new Set(items.allBases ? items.allBases() : []);

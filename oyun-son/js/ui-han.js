@@ -7,6 +7,7 @@ import { DRINKS, tavernBuff } from '../shared/han.js';
 import { ZAFER, zaferBuffActive } from '../shared/zafer.js';
 import { binaAc, binaCiz, binaAcik, kbRes } from './ui-ahir.js';
 import { icmSoz } from './ic-mekan.js'; // P33: hancı başarı/başarısızlık satırı (GPT)
+import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 const HANCI = 'Cepheye çıkmadan önce boğazını ıslat savaşçı; tek seferde bir kadeh etki eder.'; // şartname §4.3 (aynen)
 let pending = null; // onay bekleyen yeni buff içeceği
@@ -20,7 +21,7 @@ function drinkHtml([id, D]) {
   const meta = soup ? `Günde ${D.perDay} kez · bugün ${used}/${D.perDay}` : on ? `Etkin · ${buffLeft(b)} kaldı` : `${D.minutes} dk veya ${D.battles} savaş`;
   const off = soup && used >= D.perDay;
   return `<article class="kh-card${on ? ' on' : ''}${pending === id ? ' bekle' : ''}">
-    <img class="kh-ic" src="${D.icon}" alt="" width="256" height="256" decoding="async">
+    <img class="kh-ic" ${gp(D.icon)} alt="" width="256" height="256" decoding="async">
     <div class="kh-tx"><h3>${esc(D.name)}</h3><p>${esc(D.desc)}</p><small class="${on ? 'kh-etkin' : ''}">${meta}</small></div>
     <button class="kb-btn gold" data-a="hanIc" data-id="${id}" ${off ? 'disabled' : ''}>${off ? 'Bugünkü hak bitti' : `İç · ${fmt(D.cost)} Akçe`}</button>
   </article>`;
@@ -31,7 +32,7 @@ function confirmHtml() {
   return `<div class="kh-onay" role="alertdialog"><span>${esc(DRINKS[b.id].name)} etkisi silinip ${esc(DRINKS[pending].name)} etkisi başlayacak.</span><button class="kb-btn gold" data-a="hanOnay">Onayla</button><button class="kb-btn" data-a="hanVazgec">Vazgeç</button></div>`;
 }
 const hanHead = () => `<h2 class="kb-h">Han</h2><div class="kb-rs">${kbRes('akce', 'Akçe', fmt(S.akce))}${kbRes('energy', 'Enerji', `${energyNow().e}/${ENERGY.max}`)}</div>`;
-const hanBody = () => `<div class="kh-hanci"><img src="img/p28/han_hanci.webp" alt="Hancı" width="64" height="64" decoding="async"><p>${HANCI}</p></div>
+const hanBody = () => `<div class="kh-hanci"><img ${gp('img/p28/han_hanci.webp')} alt="Hancı" width="64" height="64" decoding="async"><p>${HANCI}</p></div>
   ${confirmHtml()}<div class="kh-grid">${Object.entries(DRINKS).map(drinkHtml).join('')}</div>`;
 const hanRedraw = () => { if (binaAcik() === 'korant-modal-tavern') binaCiz(hanHead(), hanBody()); };
 
@@ -61,6 +62,6 @@ export function p28BuffRozet() {
   if (!S) return '';
   const b = tavernBuff(S, now()), z = zaferBuffActive(S, now());
   if (!b && !z) return '';
-  return `<div class="p28-rz">${b ? `<span class="p28-rz-han" title="${esc(b.name)}: ${esc(b.desc)}"><img src="${b.icon}" alt="${esc(b.name)}" width="28" height="28"><b>${buffLeft(b)}</b></span>` : ''}${z ? `<span class="p28-rz-zf" title="${esc(ZAFER.win.name)}: +%${ZAFER.win.xpPct} XP / +%${ZAFER.win.akcePct} Akçe">Zafer · ${Math.max(1, Math.ceil((S.zafer.buffUntil - now()) / 3600000))} sa</span>` : ''}</div>`;
+  return `<div class="p28-rz">${b ? `<span class="p28-rz-han" title="${esc(b.name)}: ${esc(b.desc)}"><img ${gp(b.icon)} alt="${esc(b.name)}" width="28" height="28"><b>${buffLeft(b)}</b></span>` : ''}${z ? `<span class="p28-rz-zf" title="${esc(ZAFER.win.name)}: +%${ZAFER.win.xpPct} XP / +%${ZAFER.win.akcePct} Akçe">Zafer · ${Math.max(1, Math.ceil((S.zafer.buffUntil - now()) / 3600000))} sa</span>` : ''}</div>`;
 }
 hooks.p28Hud = p28BuffRozet;

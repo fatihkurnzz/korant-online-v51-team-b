@@ -4,10 +4,7 @@
 // → ACES ton eşleme (sahneye göre pozlama) → sRGB çıkış. Düşük kademede ara tampon yoktur: sahne doğrudan ekrana çizilir.
 // Kademe (gfx.js) çalışırken değişebilir: piksel oranı, ara tamponlar, gölge haritası ve parçacık havuzu yeniden kurulur.
 import * as THREE from '../vendor/three/build/three.module.min.js';
-import { EffectComposer } from '../vendor/three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from '../vendor/three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from '../vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from '../vendor/three/examples/jsm/postprocessing/OutputPass.js';
+import { EffectComposer, RenderPass, UnrealBloomPass, OutputPass } from '../vendor/three/addons.js'; // three r160 examples/jsm eklentileri tek modülde (DOSYA_SINIRI.md)
 import { view, onView, toLocal } from './orient.js';
 import { A as A11Y } from './a11y.js'; // erişilebilirlik: sarsıntı, vuruş donması, ışıma kapatılabilir
 import { gfx, initGfx, onTier, frameSample, pauseGovernor, getGfx, setGfx, TIERS } from './gfx.js';

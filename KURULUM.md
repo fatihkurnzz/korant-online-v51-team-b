@@ -25,4 +25,9 @@ Dizinler: `oyun-son/` istemci (`shared/` kurallar ve motor, `js/` arayüz, `css/
 `docs/fable/` denetim kayıtları. `oyun-son/_tasarim/` tasarım araçları ve raporlarıdır; sunucu bu yolu servis etmez.
 
 Motor sürümü: `oyun-son/shared/battle.js` `ENGINE_V = 90`. Eski kayıt ve tekrarlar kendi sürümleriyle oynatılır
-(`test/uyum/replay_uyum.mjs`). Gerçek ödeme yoktur: `/api/pay/*` her zaman `pay-off` döner.
+(`test/uyum/replay_kayit.mjs`: V11/V19/V82/V90 motorlarıyla kaydedilmiş 1024 savaş, git gerekmez; git geçmişi varsa ek olarak
+`test/uyum/replay_uyum.mjs`). Gerçek ödeme yoktur: `/api/pay/*` her zaman `pay-off` döner.
+
+Yayın dosya sınırı: barındırma bir yayında en çok 511 dosya kabul eder; `oyun-son/` (_tasarim hariç) şu an 500 dosya.
+`test/statik/dosya_siniri.mjs` sayıyı, eksik başvuruları ve paket bütünlüğünü denetler (`docs/fable/DOSYA_SINIRI.md`).
+Tarayıcı testleri `PORT` ortam değişkenine bağlanır (varsayılan 8765; o kapıda bu ağacı sunan bir sunucu varsa yenisi açılmaz).

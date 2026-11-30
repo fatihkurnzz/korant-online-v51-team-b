@@ -24,10 +24,10 @@ import { playFragman } from './ui-fragman.js';
 import { showHub } from './ui-hub.js';
 import { setLookSource, PLACEHOLDER } from './gorunus.js';
 import { stageRace, stageHero, stageClose } from './karakter-sahne.js';
-import { IC } from './karakter-simge.js';
+import { IC } from './svg-veri.js'; // eski karakter-simge.js (DOSYA_SINIRI.md)
 import { sprUrl, sprBox, yuzUrl } from './karakter-png.js'; // 22 Kas gece: GPT 'VAHRAN Claude Devir' 2B tam boy + yüz portreleri
 import { onView } from './orient.js';
-import P23 from './p23-giris-png.js'; // 23 Kas P23: A1 işaret, A2 zemin mührü, A3 başlık levhası (tools/p23-giris-paketle.py; ~93 KB, bu yüzden statik)
+import { GIRIS as P23 } from './p23-acilis-png.js'; // eski p23-giris-png.js (DOSYA_SINIRI.md); // 23 Kas P23: A1 işaret, A2 zemin mührü, A3 başlık levhası (tools/p23-giris-paketle.py; ~93 KB, bu yüzden statik)
 
 /** P23 karakter ekranı bayrağı (html.p23; ?p23=0 ya da localStorage dd_p23=0 ile kapanır, eski görünüş döner). */
 export const p23On = () => document.documentElement.classList.contains('p23');

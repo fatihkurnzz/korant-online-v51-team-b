@@ -15,6 +15,7 @@ import { REPORT_REASONS, REPORT_NOTE_MAX } from '../shared/reasons.js';
 import { svg, ri } from './icons.js';
 import { p25bImg } from './ui-town.js'; // P25-b: arkadaş sekme simgeleri ve boş durum madalyonu
 import { nativeKind, storeReady, storePrices, storeBuy, storeFinish } from './pay-native.js';
+import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -57,7 +58,7 @@ const buyBtn = (D, P, label) => `<button class="btn red ybuy" data-a="payBuy" da
 
 // P27 3.2: paket görselleri (saydam, ucuzdan pahalıya; game/img/p27). Ürün kimliği → görsel; eşleşmeyen pakette eski vektör elmas kalır.
 const YAKUT_IMG = { yakut100: 'yakut_1_avuc', yakut320: 'yakut_2_kese', yakut600: 'yakut_3_sandik', yakut1300: 'yakut_4_kupu', yakut2800: 'yakut_5_hazine', yakut7500: 'yakut_6_hakan' };
-const packArt = (P, i) => YAKUT_IMG[P.sku] ? `<img class="yp-art" src="img/p27/${YAKUT_IMG[P.sku]}.webp" alt="" draggable="false" loading="lazy">` : `<i class="ygem s${Math.min(5, i)}">${svg('gem')}</i>`;
+const packArt = (P, i) => YAKUT_IMG[P.sku] ? `<img class="yp-art" ${gp(`img/p27/${YAKUT_IMG[P.sku]}.webp`)} alt="" draggable="false" loading="lazy">` : `<i class="ygem s${Math.min(5, i)}">${svg('gem')}</i>`;
 function packsHtml(D) {
   const packs = D.products.filter(P => P.kind === 'yakut');
   return `${banner(D)}${curSwitch(D)}
@@ -75,7 +76,7 @@ function cardHtml(D) {
   if (!P) return '<div class="hint">Yakut Kartı şu an satışta değil.</div>';
   const full = C.days + P.days > C.max;
   return `${banner(D)}${curSwitch(D)}
-    <div class="yc27"><div class="yc27-arma"><img src="img/p27/yakut_karti_arma.webp" alt="" draggable="false" loading="lazy"><span class="yc27-gun">${P.days} GÜN</span></div>
+    <div class="yc27"><div class="yc27-arma"><img ${gp('img/p27/yakut_karti_arma.webp')} alt="" draggable="false" loading="lazy"><span class="yc27-gun">${P.days} GÜN</span></div>
       <div class="yc27-sag"><h3>${esc(P.name)}</h3>
         <div class="yc27-perks"><div><small>Hemen</small><b>${fmt(P.yakut)} Yakut</b></div><div><small>Her Gün</small><b>${fmt(P.daily)} Yakut</b></div><div><small>${P.days} Günde Toplam</small><b>${fmt(P.sum)} Yakut</b></div></div></div>
       <div class="yc27-bar"><p>${C.active ? `<b class="up">Kartın etkin:</b> ${C.days} gün kaldı.` : 'Şu an etkin kartın yok.'} ${C.active ? (C.claimed ? 'Bugünkü yakut alındı; yarın yeniden gel.' : `Bugünkü <b>${fmt(P.daily)} yakut</b> seni bekliyor.`) : ''}</p>
@@ -223,7 +224,7 @@ ACT.shopBuy = async d => { const r = await doAct('shop.buy', { id: d.id }); if (
 const raceOf = () => (S.faction === 'ocak' ? 'ork' : 'insan'); // ocak: Kragmir · sancak: Elentha
 // V51 F-013: kartın görseli img/silah/*.webp; alttaki çerçeve yalnız yedek glif çizer (ico() burada 702 simgelik esya2 paketini, ≈5 MB, başkente varır varmaz indiriyordu)
 const wpnFrame = k => { const B = itemBase('s:' + k); return `<span class="ico it g2 lg"><span class="ig">${svg(B?.icon || 'sword')}</span></span>`; };
-const wpnImg = k => { const W = STARTER_WEAPONS[k]; return `<span class="kv-img">${wpnFrame(k)}<img src="img/silah/${W.img}-${raceOf()}.webp" alt="${esc(W.name)}" loading="lazy" onerror="this.remove()"></span>`; };
+const wpnImg = k => { const W = STARTER_WEAPONS[k]; return `<span class="kv-img">${wpnFrame(k)}<img ${gp(`img/silah/${W.img}-${raceOf()}.webp`)} alt="${esc(W.name)}" loading="lazy" onerror="this.remove()"></span>`; };
 const K_SEEN = () => 'dd_starter_' + (S?.name || '');
 let seenMem = false;
 const starterSeen = () => seenMem || ls.get(K_SEEN()) === '1';
