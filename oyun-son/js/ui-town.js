@@ -1,4 +1,5 @@
 import { periodBonusReady, periodExempt, nextDayAt } from '../shared/meta.js';
+import { tr as trText, locale } from './i18n.js';
 // Vahran Sınırı binalarının ve alt çubuğun ekranları: Örs, Maden, Usta Odası, Pazar ve Tüccar, Şan Divanı,
 // Kader Çarkı, Kervan, Görevler, Posta, Klan, Ansiklopedi.
 import { S, now, devUI, LOCAL } from './api.js';
@@ -306,8 +307,8 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     if (!D.mail.length) return '<p class="mut">Postan boş. Pazarda satılan eşyalarının akçesi buraya düşer.</p>';
     // 19 Kas: posta listesi kapalı zarflar; dokununca içerik aynı yerde açılır (Geri ile listeye dönülür)
     const open = MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open));
-    const gift = m => m.give.length || m.item, subj = m => { const t = String(m.text || ''); return t.length > 54 ? t.slice(0, 53) + '…' : t; };
-    const when = m => (m.at ? new Date(m.at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) : '');
+    const gift = m => m.give.length || m.item, subj = m => { const t = m.from ? String(m.text || '') : String(trText(m.text || '')); return t.length > 54 ? t.slice(0, 53) + '…' : t; }; // sistem postası kırpılmadan önce çevrilir (kırpılmış metin sözlükte bulunmaz); oyuncu postasına dokunulmaz
+    const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
     if (open) return `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button><span class="mlx-when">${open.from ? `${esc(fromLine(open))} · ` : ''}${esc(when(open))}</span></header>
       <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><p>${esc(open.text)}</p>
       ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(lootChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>

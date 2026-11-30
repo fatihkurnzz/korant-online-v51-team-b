@@ -3335,6 +3335,82 @@ export const EN_UI = {
   'Besle ({0}/{1}) · {2} Akçe': 'Feed ({0}/{1}) · {2} Akçe',
   '{0} Galip': '{0} Victorious',
   'Son halk savaşı · {0}': 'Last faction war · {0}',
+  // ---- F-004 (fable/en): EN kipinde kalan Türkçe / yarı çevrili metinler — tam cümle anahtarları (test/tarayici/dil.js) ----
+  // yetenek ağacı şartı (ui-yetenek.js, ui-sinif.js)
+  '{0} ağacına {1} puan (şu an {2})': '{1} pts in the {0} tree (currently {2})',
+  '{0} ağacına {1} puan': '{1} pts in the {0} tree',
+  'Ağaca {0} puan (şu an {1})': '{0} pts in the tree (currently {1})',
+  'Ağaca {0} puan': '{0} pts in the tree',
+  '{0} ağacına {1} puan verince açılır (şu an {2}).': 'Unlocks with {1} pts in the {0} tree (currently {2}).',
+  // posta (ui-town.js)
+  'Günde 20 oyuncu postası; klan lideri günde 3 klan postası, kral günde 1 ulus postası gönderebilir. İletişim bilgisi ve küfür gizlenir.': 'You can send 20 player mails per day; a clan leader can also send 3 clan mails and a king 1 nation mail per day. Contact details and profanity are hidden.',
+  'Postanı yaz…': 'Write your mail…',
+  // silah efekti ve sabit element hasarı (ui-core.js itemLine, pdmgLabel; shared/items.js WEAPON_FX)
+  '{0} {1}: isabette hasarın %{2}\'i kadar {3} hasarı': '{0} {1}: on hit, {2}% of the damage as extra {3} damage',
+  '{0} {1}: isabette hasarın %{2}\'i + {3} kadar {4} hasarı': '{0} {1}: on hit, {2}% of the damage + {3} as extra {4} damage',
+  'Buzul': 'Glacier', // 'Alev' (Flame) ve 'Şimşek' (Thunderbolt) en-content.js'te: klan işaretiyle aynı ad
+  'Zehir Hasarı': 'Poison Damage', 'Alev Hasarı': 'Fire Damage', 'Şimşek Hasarı': 'Lightning Damage', 'Buzul Hasarı': 'Glacier Damage', 'Yıldırım Hasarı': 'Lightning Damage',
+  'Element Hasarı': 'Element Damage', 'Element hasarı': 'Element damage',
+  'Yanık hasarı': 'Burn damage', 'Yanık hasarı %{0}': 'Burn damage {0}%', 'Hasardan mana': 'Mana from damage', 'Büyü hasarı direnci': 'Magic damage Resistance', // shared/items.js STAT_LABEL
+  // cihaz bildirimleri (ui-kalicilik.js)
+  'Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, günlük ve haftalık yenilenme) bu cihazda kurulur. Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.': 'Device notifications are not sent by the server; the times the game already knows (energy refill, mine storage, daily and weekly resets) are scheduled on this device. In the browser they only arrive while the game stays open in the background; the Android app (APK) sends them even when it is closed.',
+  'Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, günlük ve haftalık yenilenme) bu cihazda kurulur. Uygulama kapalıyken de gelir.': 'Device notifications are not sent by the server; the times the game already knows (energy refill, mine storage, daily and weekly resets) are scheduled on this device. They arrive even when the app is closed.',
+  // Ansiklopedi › Başlarken (ui-rehber.js)
+  '{0}: {1} Irk bonusu "{2}": {3}. Başkenti {4}.': '{0}: {1} Race bonus "{2}": {3}. Capital: {4}.',
+  'Bölge, Yeraltı Ocağı ve Kül Kulesi için ortak günlük {0} giriş sınırı vardır. Seri savaşın her denemesi sayılır; diğer etkinliklerin kendi hakları ayrıdır.': 'Zone stages, the Deep Forge and the Ash Tower share a daily limit of {0} entries. Every attempt in a battle series counts; other events have their own separate entries.',
+  'Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), Örs Tozu ve bileği taşları (örs için), Oba Nişanı (klan dükkânı).': 'Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).',
+  // Koleksiyon (ui-kalicilik.js): nadirliğin nereden düştüğü
+  '{0} kaynağı': '{0} source',
+  // profil: Şan rütbesi (ui-hub.js) — Şan = Glory
+  '{0} için {1} Şan': '{1} Glory to {0}',
+  'Rütbe ömür boyu kazandığın Şan’dan gelir; harcamak düşürmez.': 'Rank comes from the Glory you earn over your lifetime; spending it does not lower it.',
+  // duyurular (shared/duyuru.js)
+  '{0} eşsiz bir eşya buldu: {1}!': '{0} found a unique item: {1}!',
+  '{0} {1} ele geçirdi!': '{0} captured {1}!',
+  '{0} {1} ile {2} bölgeyi daha ele geçirdi!': '{0} captured {1} and {2} more zones!',
+  // VS ekranı: yaratığın zayıflığı (ui-battle.js, ui-esya.js)
+  'Zayıflığı: {0} (+%{1} hasar alır)': 'Weakness: {0} (takes +{1}% damage)',
+  '(+%{0} hasar alır)': '(takes +{0}% damage)',
+  // Tepegöz bir boss adıdır: Türkçe kalır (yukarıdaki 'Tepegöz': 'Tepegöz' ile aynı)
+  'Tepegöz avına 5 dk kala': '5 minutes until the Tepegöz hunt',
+  // anlatıcı (ui-kalicilik.js) ve Destan ortağı: karakterin adı Lira'dır
+  'Prenses Lira': 'Princess Lira',
+  // dil.js "kacan" listesi (DD_I18N.misses): sözlükte hiç karşılığı olmayan arayüz metinleri
+  'Emoji ekle': 'Add emoji', 'Sıra şeridi': 'Turn order', 'Oto İksir': 'Auto Potion', 'Oto': 'Auto', 'Sohbeti kapat': 'Close chat',
+  'Taraf seç': 'Choose a side', 'Taraf Seç': 'Choose Side', 'İnsan Krallığı': 'Human Kingdom', 'Ork İmparatorluğu': 'Orc Empire',
+  'Sınıf ve görünüm': 'Class and appearance', 'Sınıf Seç': 'Choose Class', 'Görünüm': 'Appearance', 'Saç Stili': 'Hair Style', 'Saç Rengi': 'Hair Color',
+  'Koyu kahve': 'Dark brown', 'Göz Rengi': 'Eye Color', 'Gri mavi': 'Grey blue', 'Ten Rengi': 'Skin Tone', 'Buğday': 'Wheat', 'Karakter Adı': 'Character Name',
+  'Başarım unvanları': 'Achievement titles', 'Sv.{0}': 'Lv.{0}', 'Kritik Oran': 'Crit Rate', 'Kritik Hasar': 'Crit Damage', 'Nitelikler': 'Attributes',
+  'Temel yetenekler': 'Basic skills', 'Bilgiler': 'Info', 'Hedef': 'Target', 'Mana Bedeli': 'Mana Cost', 'Gerekli': 'Required',
+  '{0} sa {1} dk sonra yenilenir': 'Refreshes in {0}h {1}m', 'Paneli Aç': 'Open Panel', 'Çıkış': 'Leave', '{0}: paneli aç': '{0}: open panel',
+  'Arkadaş yok: oyuncu kartından "Posta yaz"': 'No friends yet: use "Write mail" on a player card',
+  'Pil tasarrufu': 'Battery saver', 'Duyma': 'Hearing', 'Tek kanal (mono) ses': 'Mono audio', 'Dokunma ve zamanlama': 'Touch and timing', 'Tek elle oynama': 'One-handed play', 'Sola': 'Left',
+  'Orman Kâhini': 'Forest Seer', 'Kemik okuyucu': 'Bone reader',
+  'Sis çöktüğünde rün taşları uyanır. Başkente varmadan önce kılıcının ağırlığını burada tartmalısın.': 'When the mist falls, the rune stones wake. Before you reach the capital, you must test the weight of your sword here.',
+  'Irklar': 'Races', 'Ana ekran': 'Main screen', 'Kaynaklar': 'Resources', 'Bosslar': 'Bosses', 'Destan': 'Saga', 'Sadece eksikler': 'Missing only', 'Eksik': 'Missing',
+  'Kor Kolyesi': 'Ember Necklace', 'Alaz Kolyesi': 'Blaze Necklace',
+  'Her {0} dakikada bir': 'Every {0} minutes', 'Yemin et': 'Swear the oath', 'En iyi {0}/{1}': 'Best {0}/{1}', 'Gelecek hafta:': 'Next week:',
+  'Promosyon kodu': 'Promo code', 'Promosyon Kodu': 'Promo Code', 'Kod': 'Code', 'Kullan': 'Use',
+  'Sunucu ve hesap bildirimleri': 'Server and account notifications', 'Oyun sistemleri ve kurallar': 'Game systems and rules', 'Tam Ekran': 'Full Screen', 'Dalgalar': 'Waves',
+  '×{0} Küçük Bandikut + ×{1} Azılı Küçük Bandikut': '×{0} Small bandicoot + ×{1} Savage Small bandicoot', 'Gerekli {0}': 'Required {0}',
+  // karakter oluşturma: renk adları ve yüz tarifleri (shared/gorunus.js COLOR_NAMES, FACES)
+  'Esmer': 'Tan', 'Koyu': 'Dark', 'Abanoz': 'Ebony', 'Yosun': 'Moss', 'Orman': 'Forest', 'Zeytin': 'Olive', 'Kül': 'Ash', 'Kızıl kahve': 'Russet brown',
+  'Bataklık': 'Swamp', 'Siyah': 'Black', 'Kestane': 'Chestnut', 'Sarı': 'Golden', 'Açık sarı': 'Light blond', 'Kır': 'Grizzled', 'Ak': 'White',
+  'Kömür': 'Charcoal', 'Toprak': 'Earth', 'Kan': 'Blood', 'Kemik': 'Bone', 'Kor': 'Ember', 'Kahve': 'Brown', 'Ela': 'Hazel', 'Yeşil': 'Green',
+  'Mavi': 'Blue', 'Gri': 'Grey', 'Kehribar': 'Amber', 'Zehir yeşili': 'Poison green', 'Deri Rengi': 'Hide Color', 'Ortam': 'Ambience', 'Toplu': 'Bulk',
+  'Dar çene, uzun burun, çekik kaş': 'Narrow chin, long nose, slanted brows', 'Yuvarlak hatlar, küçük burun': 'Rounded features, small nose',
+  'Kare çene, geniş burun': 'Square jaw, broad nose', 'Uzun yüz, yüksek elmacık': 'Long face, high cheekbones', 'Sert hatlar, göz üstünde yara izi': 'Hard features, a scar over the eye',
+  'İleri çıkık çene, kalın dişler': 'Jutting jaw, thick tusks', 'Kare, çok ağır çene; büyük dişler': 'Square, very heavy jaw; big tusks', 'Kırık diş, yüzünde yara izi': 'Broken tusk, scarred face',
+  'Çekik gözler, uzun kulaklar': 'Slanted eyes, long ears', 'Ağır kaş çıkıntısı, kemerli burun': 'Heavy brow ridge, hooked nose',
+  // parantez içi ayraçla artık bölünmeyen iki tam cümle (Ansiklopedi › Bölge hâkimiyeti; shared/avci.js)
+  'Dört bölge her hafta, orada kazanılan zaferlere göre el değiştirir (yaratık aşaması {0}, kapı {1}, günlük boss {2} puan; puan ırkın etkin oyuncu sayısına bölünür, büyük ırk sırf kalabalık diye kazanmaz). Hâkim ırk o bölgede %{3} Bonus alır: Vahran Ovası ve Kızıl Bahar Meydanı’nda akçe, Kül Geçidi ve Sisli Çukur’da eşya düşme oranı.': 'The four zones change hands every week according to the victories won there (creature stage {0}, gate {1}, daily boss {2} pts; points are divided by the race\'s number of active players, so a larger race doesn\'t win just by being bigger). The ruling race gets a {3}% bonus in that zone: Akçe in Vahran Ovası and Kızıl Bahar Meydanı, item drop rate in Kül Geçidi and Sisli Çukur.',
+  'Ödül kuralı standart rotayla aynıdır (dalga başına 1 Bileği Taşı; kısmi ödül hakkı korunur). 9–10. dalgalar zırh delen yüksek zorluklu karşılaşmalardır.': 'The reward rule is the same as the standard route (1 whetstone per wave; partial rewards are kept). Waves 9–10 are high-difficulty, armor-piercing encounters.',
+  'Standart zorluk ve standart ödül kuralı (dalga başına 1 Bileği Taşı; kısmi ödül hakkı korunur).': 'Standard difficulty and standard reward rule (1 whetstone per wave; partial rewards are kept).',
+  // büyücü takıları: kademe taşı + takı adı ("Gümüş Fırtına Küpesi"; shared/items.js TIERS.gem, MAGE_JEWEL_LINES) — ön ek kaydı
+  'Bakır ': 'Copper ', 'Pirinç ': 'Brass ', 'Gümüş ': 'Silver ', 'Akik ': 'Agate ', 'Altın ': 'Gold ', 'Zümrüt ': 'Emerald ', 'Safir ': 'Sapphire ', 'Elmas ': 'Diamond ',
+  // Kristal Nöbeti kuralları (ui-nobet.js): ekli sözcük ("%60'u") ayrı düğümde kalmasın diye kalın kısım tek düğüm yapıldı
+  "dalgaların %{0}'u": '{0}% of the waves',
+  'Parti hedefi:': 'Party goal:', 'Irkınla otomatik parti · her partide bir {0}': 'Automatic party with your race · one {0} in every party',
 };
 
 export const EN_EXTRA = {
@@ -3397,45 +3473,9 @@ export const EN_EXTRA = {
   'puan. Geçen hafta berabere bitti.': 'pts. Last week ended in a draw.',
   '{0}. Unvan: {1}.': '{0}. Title: {1}.',
   '{0} öldürme': '{0} kill|{0} kills',
-};
-
-// Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
-export const EN_CTX = {
-  'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
-  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st', 'Open']],
-  'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
-  'Al': [['[data-a="mineTrade"], [data-a="marketBuy"], [data-a="premBuy"], [data-a="shopBuy"], [data-a="klBuy"], [data-a="payBuy"]', 'Buy']], // satın alma düğmesi · başka yerde ödül almak (Claim)     // hava durumu · başka yerde açık / kapalı
-};
-
-export const EN_CODES = {
-  'same-race': 'In the Arena you only fight opponents of the opposing race.',
-  'faction-full': 'This race is full for now — it reopens once the balance is restored.',
-  'bad-*': 'Invalid request.',
-  'bad-request': 'Invalid request.',
-  'bad-action': 'Invalid request.',
-  'network': 'Can\'t reach the server. Check your connection.',
-  'server': 'Server error.',
-  'auth': 'Session not found.',
-  'rate': 'Too fast. Slow down a little.',
-  'in-battle': 'This can\'t be done during a battle.',
-  'no-akce': 'Not enough Akçe.',
-  'no-yakut': 'Not enough Yakut.',
-  'no-san': 'Not enough Glory.',
-  'no-toz': 'Not enough Anvil Dust.',
-  'no-ore': 'Not enough ore.',
-  'no-energy': 'Not enough energy.',
-  'no-item': 'No such item.',
-  'daily-limit': 'You\'re out of attempts for today.',
-  'bag-full': 'Bag full.',
-  'locked': 'Not unlocked yet.',
-  'not-found': 'Not found.',
-  'conflict': 'Concurrent action. Try again.',
-  'banned': 'This account can\'t enter the game.',
-  'stale-client': 'The game was updated. Refresh the page to continue.',
-  'session': 'Your account was opened on another device.',
-  'pay-off': 'Purchases are not available in the offline demo.',
-  'local-off': 'Offline demo mode is disabled on this server.',
-  'Yemin Pazarı: Pazar ve Tüccar': 'Yemin Pazarı: Market & Merchant',
+  // ---- F-004 (fable/en): aşağıdaki arayüz metinleri yanlışlıkla EN_CODES (sunucu hata kodları) içine eklenmişti; orada
+  // sözlüğe hiç girmiyorlardı (D.codes yalnız hata koduna bakar). EN_UI'de aynı anahtar varsa o önce yüklendiği için o kazanır. ----
+  'Yemin Pazarı: Pazar ve Tüccar': 'Oath Market: Market & Merchant',
   'Yemin Pazarı': 'Oath Market',
   'Başka oyuncuların ilanlarından satın alınabilir. Tüccar ayrı bir tezgâhtır.': 'Can be bought from other players\' listings. The Merchant is a separate stall.',
   'Kemikli Koru’ya dön': 'Back to Hollow Grove',
@@ -3532,4 +3572,44 @@ export const EN_CODES = {
   'Hisar Kuşatması 1 saat sonra başlıyor': 'Fortress Siege starts in 1 hour', 'Hisar Kuşatması 5 dakika sonra başlıyor': 'Fortress Siege starts in 5 minutes',
   'Meydan sezonu 1 saat sonra bitiyor': 'Arena season ends in 1 hour', 'Meydan sezonu 5 dakika sonra bitiyor': 'Arena season ends in 5 minutes',
   'Etkinlik hatırlatma bandı (başlamadan 1 saat ve 5 dakika önce) gösterilmez; etkinlik saatleri Sefer › Etkinlikler sekmesinde durur.': 'The event reminder bar (1 hour and 5 minutes before start) is hidden; event times stay in the Expedition › Events tab.',
+};
+
+// Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
+export const EN_CTX = {
+  'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
+  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st', 'Open']],
+  'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
+  // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
+  'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
+  'Al': [['[data-a="mineTrade"], [data-a="marketBuy"], [data-a="premBuy"], [data-a="shopBuy"], [data-a="klBuy"], [data-a="payBuy"]', 'Buy']], // satın alma düğmesi · başka yerde ödül almak (Claim)     // hava durumu · başka yerde açık / kapalı
+};
+
+export const EN_CODES = {
+  'same-race': 'In the Arena you only fight opponents of the opposing race.',
+  'faction-full': 'This race is full for now — it reopens once the balance is restored.',
+  'bad-*': 'Invalid request.',
+  'bad-request': 'Invalid request.',
+  'bad-action': 'Invalid request.',
+  'network': 'Can\'t reach the server. Check your connection.',
+  'server': 'Server error.',
+  'auth': 'Session not found.',
+  'rate': 'Too fast. Slow down a little.',
+  'in-battle': 'This can\'t be done during a battle.',
+  'no-akce': 'Not enough Akçe.',
+  'no-yakut': 'Not enough Yakut.',
+  'no-san': 'Not enough Glory.',
+  'no-toz': 'Not enough Anvil Dust.',
+  'no-ore': 'Not enough ore.',
+  'no-energy': 'Not enough energy.',
+  'no-item': 'No such item.',
+  'daily-limit': 'You\'re out of attempts for today.',
+  'bag-full': 'Bag full.',
+  'locked': 'Not unlocked yet.',
+  'not-found': 'Not found.',
+  'conflict': 'Concurrent action. Try again.',
+  'banned': 'This account can\'t enter the game.',
+  'stale-client': 'The game was updated. Refresh the page to continue.',
+  'session': 'Your account was opened on another device.',
+  'pay-off': 'Purchases are not available in the offline demo.',
+  'local-off': 'Offline demo mode is disabled on this server.',
 };

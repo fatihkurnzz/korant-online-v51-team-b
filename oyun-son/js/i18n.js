@@ -170,29 +170,49 @@ function leftover(src, out) {
 function matchPat(D, core, depth) {
   // Birden çok kalıp tutabilir ("{0}/{1} açık" ile "{0}/{1} üye · {2}{3}"): metnin en çoğunu kendi sabit yazısıyla
   // karşılayan (yakaladığı parça en kısa olan) seçilir; eşitlikte sabit harfi çok olan.
-  let best = null, bm = null, bcap = Infinity;
+  let best = null, bm = null, bcap = Infinity, bdot = false;
   const tryList = a => {
     if (!a) return;
     for (const p of a) {
       const m = p.re.exec(core);
       if (!m) continue;
       let cap = 0, strong = false;
-      for (let i = 1; i < m.length; i++) { cap += m[i].length; if (STRONG.test(m[i])) strong = true; }
+      let dot = false; // F-004: kendi yazısında " · " olmayan kalıbın parametresi " · " yuttu ("Kilitli · Hücum ağacına …")
+      for (let i = 1; i < m.length; i++) { cap += m[i].length; if (STRONG.test(m[i])) strong = true; if (m[i].includes(' · ')) dot = true; }
       if (strong) continue; // kalıp, kendi yazmadığı " → " ayracını yutamaz: o metin parçalara ayrılır
-      if (cap < bcap || (cap === bcap && p.lit > best.lit)) { best = p; bm = m; bcap = cap; }
+      dot = dot && !p.key.includes(' · ');
+      if (cap < bcap || (cap === bcap && p.lit > best.lit)) { best = p; bm = m; bcap = cap; bdot = dot; }
     }
   };
   tryList(D.head.get(core.slice(0, 2))); tryList(D.tail.get(core.slice(-2))); tryList(D.loose);
   if (!best) return null;
+  let listed = null;
   if (bm.slice(1).some(v => v.includes(', '))) { // yakalanan parça virgüllü: metin bir liste olabilir ("1. galibiyet %100, 2. galibiyet %75")
     const parts = core.split(', '), outs = parts.map(x => one(D, x, depth + 1));
-    if (outs.every((o, i) => o !== parts[i])) return [outs.join(', '), 1];
+    if (outs.every((o, i) => o !== parts[i])) listed = outs.join(', ');
   }
   const V = spread(best, bm), O = {};
   for (const k of best.names) { const v = V[k], c = v.trim(); O[k] = c ? v.slice(0, v.indexOf(c)) + one(D, c, depth + 1) + v.slice(v.indexOf(c) + c.length) : v; } // parametrenin baş ve son boşluğu korunur
-  return [fill(pickForm(best.val, best.names.map(k => V[k]), cur), k => O[k]), 1 - bcap / Math.max(1, core.length)];
+  const res = fill(pickForm(best.val, best.names.map(k => V[k]), cur), k => O[k]);
+  // F-004: virgül parametrenin kendi içinde de olabilir ('Irk bonusu "{2}": {3}.' → "Örs ücreti −%10, Maden +%10"): liste
+  // okuması yalnız daha az Türkçe sözcük bırakıyorsa (ya da eşitse, eski davranış) seçilir
+  if (listed !== null && leftover(core, listed) <= leftover(core, res)) return [listed, 1];
+  // " · " yutan eşleşme doğrudan kabul edilmez: one() onu parça parça çeviriyle karşılaştırır, eşitlikte parçalar seçilir
+  return bdot ? [res, 0, true] : [res, 1 - bcap / Math.max(1, core.length)];
 }
 const SEPS = [' → ', '; ', ' · ', ' — ', ' – ', ' | ', ' ‹ ', ' › '];
+// Ayraçla bölme, yalnız en dış düzeyde: parantez ve tırnak içindeki ayraç bölmez (F-004)
+const OPEN = '([“«', CLOSE = ')]”»';
+function splitTop(s, sep) {
+  const out = []; let d = 0, from = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (OPEN.includes(c)) d++; else if (CLOSE.includes(c)) d = Math.max(0, d - 1);
+    else if (d === 0 && s.startsWith(sep, i)) { out.push(s.slice(from, i)); from = i + sep.length; i += sep.length - 1; }
+  }
+  out.push(s.slice(from));
+  return out;
+}
 const WRAP = [['(', ')'], ['“', '”'], ['"', '"'], ['‘', '’'], ['[', ']'], ['«', '»']];
 // Baştaki ve sondaki sayı / simge takıları: "3× Bileği Taşı", "Kılıç +7", "Akçe ×500", "✓ Tamam", "Kapı ›"
 const RE_AFFIX = /^((?:[·•✓✔★☆›‹»«→←↑↓⚑]\s?)?(?:[\d.,]+\s?[×x]\s?|[+−-]?[\d.,/%]+\s|[+×✕-]\s?)?)([\s\S]*?)((?:\s?[×x]\s?[\d.,]+|\s\+\d+|\s?\([\d.,/%\s]+\)|\s?[›‹»«→←↑↓✓✔…:!?.·+]+|\s[+−-]?%?[\d.,/%]+)?)$/u;
@@ -205,6 +225,11 @@ function one(D, s, depth = 0) {
   const c = cache.get(core);
   if (c !== undefined) return c;
   let out = D.exact.get(core);
+  if (out !== undefined && out.includes('|')) out = pickForm(out, [], cur); // tekil|çoğul kaydı sayısız eşleşti (kırpılmış "{0} dalga" → "dalga"): ham "wave|waves" yazılmaz
+  // Metin düğümünün ucunda kalan ayraç ("Akçe +%15 · " ardından <b>sende etkin</b>): ayraç ayrı tutulur. Yoksa bir kalıbın
+  // parametresi ayracı yutar ve sabit yazının arkasına taşır ("Akçe +15 ·%").
+  const sep = out === undefined && depth < 8 ? /^(.*?\S)( [·—–|→])$/u.exec(core) : null;
+  if (sep) out = one(D, sep[1], depth + 1) + sep[2];
   if (out === undefined) {
     const P = matchPat(D, core, depth);
     if (P && P[1] >= 0.4) out = P[0];
@@ -216,7 +241,7 @@ function one(D, s, depth = 0) {
         // Kalıp metnin azını karşılıyorsa (çoğu yakalanan parça) parçalara ayırmak daha iyi sonuç verebilir: Türkçe
         // sözcüğü daha az kalan seçilir ("Büyücü: kalkan 50 hasarı emdi" → etiket + cümle).
         const Q = depth < 8 ? pieces(D, core, depth) : null;
-        out = P && (Q === null || leftover(core, Q) >= leftover(core, P[0])) ? P[0] : Q;
+        out = P && (Q === null || leftover(core, Q) > leftover(core, P[0]) || (!P[2] && leftover(core, Q) === leftover(core, P[0]))) ? P[0] : Q;
       }
     }
   }
@@ -230,7 +255,9 @@ function one(D, s, depth = 0) {
 function pieces(D, core, depth) {
   for (const sep of SEPS) {
     if (!core.includes(sep)) continue;
-    const parts = core.split(sep), outs = parts.map(p => one(D, p, depth + 1));
+    const parts = splitTop(core, sep);
+    if (parts.length < 2) continue; // ayraç yalnız ayraç içinde ("(oransal; en çok +3 puan)"): bölünmez
+    const outs = parts.map(p => one(D, p, depth + 1));
     return outs.some((o, i) => o !== parts[i]) ? outs.join(sep) : null;
   }
   for (const [pk, pv] of D.prefix) if (core.startsWith(pk) && core.length > pk.length) { const rest = core.slice(pk.length), o = one(D, rest, depth + 1); if (o !== rest || !/\p{L}/u.test(rest)) return pv + o; }
