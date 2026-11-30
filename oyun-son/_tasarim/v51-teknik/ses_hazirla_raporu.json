@@ -10,9 +10,10 @@
   "m02_kragmir_baskent": {
    "sure": 136.21,
    "ogg": 568683,
-   "m4a": 1130285,
+   "m4a": 1977949,
    "kaynak_ogg_sha256": "d916e5347bdc96e733dbbd63a33f2d7c00bf9119a8dba3837d3b7509ca43ebdc",
-   "kaynak_m4a_sha256": "ab54954f9c2d0368394a9acf5e6352b888a3625f9145a35beac5f8da8cb7d8ad"
+   "kaynak_m4a_sha256": "ab54954f9c2d0368394a9acf5e6352b888a3625f9145a35beac5f8da8cb7d8ad",
+   "m4a_kip": "kaynak akış kopyası (-c copy): 64k AAC kodlaması çözülünce örnek tepesi > 0 dBFS (m02 +0,11, m09 +2,54); V51 ses denetimi 30.11"
   },
   "m03_acik_dunya_kesif": {
    "sure": 131.16,
@@ -59,9 +60,10 @@
   "m09_pvp_arena": {
    "sure": 132.86,
    "ogg": 581447,
-   "m4a": 1098897,
+   "m4a": 1921974,
    "kaynak_ogg_sha256": "6c14e1915e0c0f0cbd12b754b7cd09003b396a723bd896e21a80fa750822791a",
-   "kaynak_m4a_sha256": "00a1fbca4f656aeb0438a05c2f98bb165762887d4de64482b4b560ebd80eda39"
+   "kaynak_m4a_sha256": "00a1fbca4f656aeb0438a05c2f98bb165762887d4de64482b4b560ebd80eda39",
+   "m4a_kip": "kaynak akış kopyası (-c copy): 64k AAC kodlaması çözülünce örnek tepesi > 0 dBFS (m02 +0,11, m09 +2,54); V51 ses denetimi 30.11"
   },
   "m10_sancak_anit": {
    "sure": 135.76,
