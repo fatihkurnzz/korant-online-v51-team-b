@@ -178,7 +178,9 @@ export const MODES = {
       if (p.energy >= ENERGY.max) p.energyAt = env.now;
       p.energy -= def.energy;
       if (!tier) p.lastStage = def.id;
-      return { ref: def.id, waves: def.waves, enrageTurn: def.enrageTurn, title: def.title, env: def.env, opts: tier ? { tier } : {} };
+      // pve2: Çetin/Yaman boss'u öfke süresine bağlı bir yarıştır (rahipler Nadir +5'te 77–125 turda öfkeye (110) takılıyordu):
+      // oto seçime yarış disiplini (battle.js v91 race). Olağan boss'lar öfkeden önce bitiyor (ort. 54–71 tur): değişmez.
+      return { ref: def.id, waves: def.waves, enrageTurn: def.enrageTurn, title: def.title, env: def.env, opts: tier ? (def.kind === 'boss' ? { tier, race: true } : { tier }) : {} };
     },
     settle(p, b, sum, env) {
       const tier = b.opts.tier || 0, T = STAGE_TIERS[tier], def = stageDef(b.ref, tier), out = base(sum, { stage: def.id, tier, first: false, bossDamage: sum.bossDamage });

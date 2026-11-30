@@ -57,7 +57,7 @@ const HPUP_FILL_GRP = 0.42;
 // defSoloStatusVal), tek alıcıda (Hisar'da tek kahraman) tam değer. Dört yoldaşa birden giden düz değer, karşı takımın tek ya da
 // iki hedefli zayıflatmalarına karşı ~4 kat iş görüyordu (Sancak/Anıt Otacı↔Büyübozan rolü %77–96; ablasyon: pve2 raporu).
 const KUT_GRP_N = 1.28;
-// v91 yarış disiplini (pve2, Akın): süreli kesim yarışında (kurulumda race) oyuncunun oto kararı, kendi canı ve yoldaşlarınınki
+// v91 yarış disiplini (pve2; Akın ve Çetin/Yaman boss'u): süreli yarışta (kurulumda race) oyuncunun oto kararı, kendi canı ve yoldaşlarınınki
 // RACE_HP'nin üstündeyken vurmayan hamle (güçlendirme, şifa, kalkan) seçmez. Önce: Otacı Akın'da tam canla (%85–98) Zırh /
 // Massiveness / şifa yapıp hamlelerinin ~1/3'ünü harcıyor, 130 tur sınırına dayanıyordu. Yalnız oto seçim (autoChoice → smart);
 // yaratıkların YZ'si, elle oynayan oyuncu ve tekrar doğrulaması (replay) etkilenmez.
