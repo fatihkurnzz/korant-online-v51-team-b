@@ -1,0 +1,127 @@
+{
+ "sonuc": [
+  {
+   "ad": "5 kanal (voice dahil)",
+   "ok": true
+  },
+  {
+   "ad": "iç mekân süzgeci grafikte",
+   "ok": true
+  },
+  {
+   "ad": "kısma: müzik ≈ −6 dB",
+   "ok": true
+  },
+  {
+   "ad": "kısma: ortam ≈ −4 dB",
+   "ok": true
+  },
+  {
+   "ad": "kısma: arayüz ve seslendirme etkilenmez",
+   "ok": true
+  },
+  {
+   "ad": "kısma bırakılınca kazanç geri döner",
+   "ok": true
+  },
+  {
+   "ad": "iç mekân: kesim ≈ 2,2 kHz (2204)",
+   "ok": true
+  },
+  {
+   "ad": "dışarıda süzgeç açık (19995)",
+   "ok": true
+  },
+  {
+   "ad": "JS hatası yok ",
+   "ok": true
+  }
+ ],
+ "gecti": 9,
+ "kaldi": 0,
+ "ham": {
+  "kanallar": [
+   "ui",
+   "battle",
+   "amb",
+   "music",
+   "voice"
+  ],
+  "varsayilan": 0.85,
+  "p0": {
+   "duck": {
+    "music": 1,
+    "amb": 1
+   },
+   "icmHz": 20000,
+   "icmZincirde": true,
+   "bus": {
+    "ui": 0.800000011920929,
+    "battle": 0.800000011920929,
+    "amb": 0.5,
+    "music": 0.5,
+    "voice": 0.8500000238418579
+   }
+  },
+  "kisik": {
+   "duck": {
+    "music": 0.501,
+    "amb": 0.631
+   },
+   "icmHz": 20000,
+   "icmZincirde": true,
+   "bus": {
+    "ui": 0.800000011920929,
+    "battle": 0.800000011920929,
+    "amb": 0.3154999911785126,
+    "music": 0.25049999356269836,
+    "voice": 0.8500000238418579
+   }
+  },
+  "acik": {
+   "duck": {
+    "music": 1,
+    "amb": 1
+   },
+   "icmHz": 20000,
+   "icmZincirde": true,
+   "bus": {
+    "ui": 0.800000011920929,
+    "battle": 0.800000011920929,
+    "amb": 0.49954402446746826,
+    "music": 0.4993833005428314,
+    "voice": 0.8500000238418579
+   }
+  },
+  "icerde": {
+   "duck": {
+    "music": 1,
+    "amb": 1
+   },
+   "icmHz": 2204.26806640625,
+   "icmZincirde": true,
+   "bus": {
+    "ui": 0.800000011920929,
+    "battle": 0.800000011920929,
+    "amb": 0.5,
+    "music": 0.5,
+    "voice": 0.8500000238418579
+   }
+  },
+  "disarida": {
+   "duck": {
+    "music": 1,
+    "amb": 1
+   },
+   "icmHz": 19995.45703125,
+   "icmZincirde": true,
+   "bus": {
+    "ui": 0.800000011920929,
+    "battle": 0.800000011920929,
+    "amb": 0.5,
+    "music": 0.5,
+    "voice": 0.8500000238418579
+   }
+  }
+ }
+}

@@ -59,10 +59,13 @@ const ss = sure(`${K}/audio/v51/sfx.ogg`); t(Object.values(H.SFX).every(([b, d])
 for (const h of ['elentha', 'kragmir']) { const s2 = sure(`${K}/audio/v51/npc-${h}.ogg`); t(Object.values(H.NPC[h]).every(([b, d]) => b > 0 && b + d < s2 && d > 1), `NPC ${h} noktaları`); }
 // Codec / bit hızı
 const pr = f => execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,channels,sample_rate:format=bit_rate', '-of', 'json', f]).toString();
+const RAP = JSON.parse(readFileSync(`${K}/_tasarim/v51-teknik/ses_hazirla_raporu.json`, 'utf8'));
 for (const id of Object.keys(H.MUZIK)) {
   const o = JSON.parse(pr(`${K}/audio/v51/muzik/${id}.ogg`)), a = JSON.parse(pr(`${K}/audio/v51/muzik/${id}.m4a`));
   t(o.streams[0].codec_name === 'opus' && +o.format.bit_rate < 45000, `${id}.ogg opus ~32k (${o.format.bit_rate})`);
-  t(a.streams[0].codec_name === 'aac' && +a.format.bit_rate < 80000, `${id}.m4a aac ~64k (${a.format.bit_rate})`);
+  // V51 ses denetimi (30.11): 64k kodlaması çözülünce 0 dBFS'i aşan parçalarda teslim M4A'nın akış kopyası (AAC ~112k) kullanılır (raporda m4a_kip)
+  const kopya = /kaynak/.test(RAP.muzik[id]?.m4a_kip || '');
+  t(a.streams[0].codec_name === 'aac' && +a.format.bit_rate < (kopya ? 130000 : 80000), `${id}.m4a aac ~${kopya ? '112k kaynak kopyası' : '64k'} (${a.format.bit_rate})`);
 }
 // Açılış müziği değişmedi (kullanıcı kararının dosyaları)
 const sha = f => createHash('sha256').update(readFileSync(`${K}/${f}`)).digest('hex');

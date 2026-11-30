@@ -261,7 +261,11 @@ export function loadFile(f) {
 }
 function sinirla(yeni) {
   let top = 0; for (const e of BUF.values()) top += e.boy;
-  const L = [...BUF].filter(([k, e]) => e.buf && k !== yeni).sort((a, b) => a[1].at - b[1].at);
+  // V51 ses denetimi (30.11): çalmakta olan ortam döngüsünün ya da tek seferlik dosya sesinin tamponu atılmaz. Önceden atılabiliyordu:
+  // bellek yine boşalmıyor (kaynak düğüm tamponu tutar), aynı yere dönüşte dosya yeniden iniyor ve çözülüyordu.
+  const now = ac ? ac.currentTime : 0, kullan = new Set([...loops.values()].filter(st => st.dosya && !st.dying).map(st => parca(st.P.file)[0]));
+  for (const v of freeList) if (v.dosya && v.end > now) kullan.add(v.name.startsWith('dosya:') ? v.name.slice(6) : parca(REG.patches[v.name]?.file || '')[0]);
+  const L = [...BUF].filter(([k, e]) => e.buf && k !== yeni && !kullan.has(k)).sort((a, b) => a[1].at - b[1].at);
   while (top > BUF_SINIR && L.length) { const [k, e] = L.shift(); top -= e.boy; BUF.delete(k); }
 }
 function makeFileVoice(g, P, buf, t0, dest, o) {
@@ -280,10 +284,22 @@ function makeFileVoice(g, P, buf, t0, dest, o) {
   v.free = () => { try { src.disconnect(); vg.disconnect(); if (tail !== vg) tail.disconnect(); send?.disconnect(); } catch { } };
   return v;
 }
-// Döngünün dosya katmanı: dikişsiz (loop=true). Varsa sentez katmanları (sg) aynı sürede söner, seyrek olaylar durur.
+// V51 ses denetimi (30.11, docs/fable/SES_DENETIMI.md): ortam dosyalarının sonu ile başı örnek düzeyinde birleşmiyor (dikişte
+// sıçrama, çevresindeki olağan örnek farkının 2–40 katı; 22 dosyanın 20'sinde en az bir biçimde) ve AudioBufferSourceNode döngüyü
+// karıştırmadan döndürür. Çözülmüş tamponun son K örneği ilk K örnekle eşit güçte karıştırılır, döngü K'dan başlar (loopStart):
+// dönüşte örnek sürekli kalır. Dosyaya dokunulmaz; yalnız bellekteki kopya (tampon başına bir kez). Döner: loopStart (sn).
+export function dikisYumusat(chs, sr, ms = 40) {
+  const n = chs[0]?.length || 0, K = Math.min(Math.floor(sr * ms / 1000), Math.floor(n / 4));
+  if (K < 2) return 0;
+  for (const d of chs) for (let i = 0; i < K; i++) { const w = (i + 1) / K * Math.PI / 2; d[n - K + i] = d[n - K + i] * Math.cos(w) + d[i] * Math.sin(w); }
+  return K / sr;
+}
+const DIKIS = new WeakMap();
+// Döngünün dosya katmanı: dikişsiz (loop=true, dikiş yumuşatılmış). Varsa sentez katmanları (sg) aynı sürede söner, seyrek olaylar durur.
 function dosyaDongu(g, st, buf, t, fade) {
   const ctx = g.ctx, src = ctx.createBufferSource(), fg = ctx.createGain();
-  src.buffer = buf; src.loop = true;
+  if (!DIKIS.has(buf)) { let ls = 0; try { ls = dikisYumusat(Array.from({ length: buf.numberOfChannels }, (_, c) => buf.getChannelData(c)), buf.sampleRate); } catch { } DIKIS.set(buf, ls); }
+  src.buffer = buf; src.loop = true; src.loopStart = DIKIS.get(buf); src.loopEnd = buf.duration;
   fg.gain.setValueAtTime(0, t); fg.gain.linearRampToValueAtTime(st.P.fg ?? 1, t + fade);
   src.connect(fg); fg.connect(st.lg);
   src.start(t, (g.rand() * buf.duration * 0.5) % Math.max(0.1, buf.duration)); // aynı ortam her girişte aynı noktadan başlamasın

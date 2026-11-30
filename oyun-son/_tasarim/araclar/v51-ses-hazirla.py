@@ -17,6 +17,10 @@ sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def sure(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode().strip())
 rap = {'muzik': {}, 'amb': {}, 'sfx': {}, 'npc': {}}
+def tepe_dbfs(p):  # çözülmüş örnek tepesi (dBFS), ffmpeg astats
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-i', p, '-af', 'astats=measure_perchannel=none:measure_overall=Peak_level', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    v = [float(x.split(':')[1]) for x in o.splitlines() if 'Peak level dB' in x]
+    return max(v) if v else 0.0
 
 # 1) Müzik
 for f in sorted(glob.glob(os.path.join(MOGG, '*.ogg'))):
@@ -24,7 +28,12 @@ for f in sorted(glob.glob(os.path.join(MOGG, '*.ogg'))):
     o1, o2 = os.path.join(A, 'muzik', i + '.ogg'), os.path.join(A, 'muzik', i + '.m4a')
     subprocess.check_call(FF + ['-i', f, '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '32k', '-vbr', 'on', '-application', 'audio', o1])
     subprocess.check_call(FF + ['-i', m, '-map_metadata', '-1', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', o2])
-    rap['muzik'][i] = {'sure': round(sure(o1), 2), 'ogg': os.path.getsize(o1), 'm4a': os.path.getsize(o2), 'kaynak_ogg_sha256': sha(f), 'kaynak_m4a_sha256': sha(m)}
+    # V51 ses denetimi (30.11): ffmpeg aac 64k kodlaması bazı parçalarda çözülünce 0 dBFS'i aşıyor (m02 +0,11, m09 +2,54 dBFS;
+    # kaynak −1,4/−1,5). Aşarsa yeniden kodlanmaz: teslim edilen M4A (AAC 112k) akış kopyasıyla konur (eşit/yüksek nitelik, işlem yok).
+    kip = '64k'
+    if tepe_dbfs(o2) > 0:
+        subprocess.check_call(FF + ['-i', m, '-map_metadata', '-1', '-c', 'copy', '-movflags', '+faststart', o2]); kip = 'kaynak akış kopyası'
+    rap['muzik'][i] = {'sure': round(sure(o1), 2), 'ogg': os.path.getsize(o1), 'm4a': os.path.getsize(o2), 'm4a_kip': kip, 'kaynak_ogg_sha256': sha(f), 'kaynak_m4a_sha256': sha(m)}
 
 # 2) Ortam: kopya
 for f in sorted(glob.glob(os.path.join(AS, 'audio', 'amb', 'ogg', '*.ogg'))):

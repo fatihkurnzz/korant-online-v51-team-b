@@ -36,7 +36,7 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
   R.npc.kapanis = await ev(() => window.DD_NPCSES?.npcDurum());
   R.npc.dosya = (await durum()).files.hazir.filter(x => /npc/.test(x));
   // Dil EN: replik çalmamalı
-  R.npcEn = await ev(async () => { const I = await import('/js/i18n.js'); const eski = I.lang(); try { localStorage.setItem('dd_lang', 'en'); } catch { } const M = await import('/js/i18n.js'); const setL = M.setLang || M.setLanguage; if (setL) setL('en'); const once = JSON.stringify(window.DD_NPCSES.npcDurum().son); const C = await import('/js/ui-core.js'); C.ACT.building({ id: 'han' }); await new Promise(r => setTimeout(r, 600)); const r2 = { dil: M.lang(), acik: window.DD_NPCSES.npcDurum().acik, degisti: JSON.stringify(window.DD_NPCSES.npcDurum().son) !== once }; C.closeWin(true); if (setL) setL(eski); return r2; });
+  R.npcEn = await ev(async () => { const I = await import('/js/i18n.js'); const eski = I.lang(); try { localStorage.setItem('dd_lang', 'en'); } catch { } const M = await import('/js/i18n.js'); const setL = M.setLang || M.setLanguage; if (setL) await setL('en'); /* V51 ses denetimi: setLang async (sözlük yükler); beklenmeden replik hâlâ TR'de çalıyordu (ölçüm yanlıştı) */ const once = JSON.stringify(window.DD_NPCSES.npcDurum().son); const C = await import('/js/ui-core.js'); C.ACT.building({ id: 'han' }); await new Promise(r => setTimeout(r, 600)); const r2 = { dil: M.lang(), acik: window.DD_NPCSES.npcDurum().acik, degisti: JSON.stringify(window.DD_NPCSES.npcDurum().son) !== once }; C.closeWin(true); if (setL) await setL(eski); return r2; });
   await w(800);
   // Ansiklopedi / arayüz: özgün yaratık resimleri
   R.yaratik = await ev(async () => {
@@ -63,7 +63,7 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
   R.ag = [...new Set(ag)]; R.err = [...new Set(err)];
   fs.writeFileSync(out, JSON.stringify(R, null, 1));
   const ok = R.hub.scene.includes(race === 'ocak' ? 'mus.v51.m02' : 'mus.v51.m01') && R.hub.ilerledi && R.hub.files.hazir.some(x => x.startsWith('audio/v51/sfx')) && R.npc.acilis?.ziyaret?.selam && R.npc.kapanis?.son && Object.keys(R.npc.kapanis.son).some(k => k.endsWith(':veda'))
-    && !R.npcEn.acik && Object.values(R.yaratik).filter(x => x && 'resim' in x).every(x => x.resim) && /mus\.v51\.(m05_pve_farm|m04_acik_dunya_karanlik)/.test(R.savas.scene) && R.savas.sonuc && R.err.length === 0;
+    && !R.npcEn.acik && !R.npcEn.degisti && Object.values(R.yaratik).filter(x => x && 'resim' in x).every(x => x.resim) && /mus\.v51\.(m05_pve_farm|m04_acik_dunya_karanlik)/.test(R.savas.scene) && R.savas.sonuc && R.err.length === 0;
   console.log(JSON.stringify({ ok, hub: { scene: R.hub.scene, media: R.hub.media, ilerledi: R.hub.ilerledi, hazir: R.hub.files.hazir, uz: R.hub.files.uz }, npc: R.npc, npcEn: R.npcEn, yaratik: R.yaratik, savas: { ...R.savas, files: undefined }, err: R.err }, null, 0));
   await b.close(); process.exit(ok ? 0 : 1);
 })();

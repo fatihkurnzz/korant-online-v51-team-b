@@ -17,6 +17,8 @@ import { register, play, stop, hasSound, hasLoop, filesOn, DOSYA_UZ } from './au
 import { SFX as V51_SFX, MUZIK as V51_MUZIK } from './ses-v51-harita.js';
 // V51 F-013 (kullanıcı kararı 29.11: müzik kalitesi düşürülür): Opus 32 kbps (.ogg); Opus çalamayan tarayıcıda 64 kbps MP3 yedeği
 const MUZ = (() => { try { return typeof Audio === 'function' && new Audio().canPlayType('audio/ogg; codecs=opus') ? '.ogg' : '.mp3'; } catch { return '.mp3'; } })();
+// V51 ses denetimi (30.11): Opus'u "maybe" diyen ama çözemeyen tarayıcıda akış sessiz kalmasın: öğe hata verirse aynı parçanın MP3'üne geçer (audio.js mediaPlay urls)
+const muzYedek = u => (u.endsWith('.ogg') ? [u, u.slice(0, -4) + '.mp3'] : [u]);
 export const MUSIC_URL = 'audio/kizil-goz' + MUZ; // 22 Kas: tema müziği (şehir, pazar, fragman)
 export const INTRO_URL = 'audio/intro' + MUZ; // yükleme ekranı müziği
 export const HUB_URL = 'audio/arka-plan' + MUZ; // ana ekran (başkent, pazar) arka plan müziği
@@ -363,11 +365,11 @@ export const LOOPS = {
   'mus.hub.ocak': { b: 'music', g: 1, rv: 0.3, fade: 2.5, seq: seq('mus.hub.ocak') },
   'mus.hub.sancak': { b: 'music', g: 0.9, rv: 0.3, fade: 2.5, seq: seq('mus.hub.sancak') },
   // 22 Kas: kullanıcının verdiği parça ("Under the Crimson Eye"): şehir/pazar ezgisi ve fragman müziği (dosyadan, döngüde)
-  'mus.intro': { b: 'music', g: 0.83, rv: 0, fade: 1, url: INTRO_URL }, // yükleme ekranı; ana ekrana geçince çapraz solar. V51 (Fable): aynı özgün kayıt master'dan yeniden kodlandı (Opus 56k / MP3 96k, −1,5 dB tepe payı); g 0,7→0,83 algılanan düzeyi korur
-  'mus.tema': { b: 'music', g: 0.62, rv: 0, fade: 2.5, url: HUB_URL },
-  'mus.fragman': { b: 'music', g: 0.8, rv: 0, fade: 0.4, url: MUSIC_URL },
+  'mus.intro': { b: 'music', g: 0.83, rv: 0, fade: 1, url: INTRO_URL, urls: muzYedek(INTRO_URL) }, // yükleme ekranı; ana ekrana geçince çapraz solar. V51 (Fable): aynı özgün kayıt master'dan yeniden kodlandı (Opus 56k / MP3 96k, −1,5 dB tepe payı); g 0,7→0,83 algılanan düzeyi korur
+  'mus.tema': { b: 'music', g: 0.62, rv: 0, fade: 2.5, url: HUB_URL, urls: muzYedek(HUB_URL) },
+  'mus.fragman': { b: 'music', g: 0.8, rv: 0, fade: 0.4, url: MUSIC_URL, urls: muzYedek(MUSIC_URL) },
   'mus.battle': { b: 'music', g: 1.15, rv: 0.2, fade: 0.8, seq: seq('mus.battle') },
-  'mus.boss': { b: 'music', g: 0.8, rv: 0, fade: 0.8, url: BOSS_URL }, // dosyadan; seq('mus.boss') üreteci artık kullanılmıyor
+  'mus.boss': { b: 'music', g: 0.8, rv: 0, fade: 0.8, url: BOSS_URL, urls: muzYedek(BOSS_URL) }, // dosyadan; seq('mus.boss') üreteci artık kullanılmıyor
 };
 // ======================= V51 ses dosyaları: tetikleyici eşlemesi (Opus bağlama, 29.11) =======================
 // Dosyalar audio/v51/ (araç: _tasarim/araclar/v51-ses-hazirla.py). Bir ad dosyaya bağlıysa o dosya çalar; dosya inmemişse,
@@ -391,8 +393,12 @@ export const V51_SFX_ESLEME = {
 // Tetikleyicisi olmayan (oyunda yürüme yok): sfx_ayak_tas|toprak|tahta|su — bağlanmadı, rapora yazıldı.
 export const V51_TEK_MUZIK = { 'bt.victory': 's01_zafer', 'bt.defeat': 's02_yenilgi', 'ui.levelup': 's03_seviye_atlama', 'ui.horn': 's04_cagri_borusu', 'id.siege': 's04_cagri_borusu' };
 const FG = { ui: 0.55, battle: 0.75, amb: 0.7, music: 0.9 };
-for (const [n, id] of Object.entries(V51_SFX_ESLEME)) { const f = sp(id); if (f && PATCHES[n]) PATCHES[n] = { ...PATCHES[n], file: f, fg: FG[PATCHES[n].b] ?? 0.7 }; }
-for (const [n, id] of Object.entries(V51_TEK_MUZIK)) if (V51_MUZIK[id] && PATCHES[n]) PATCHES[n] = { ...PATCHES[n], file: `${V}muzik/${id}`, fg: 0.8 };
+// V51 ses denetimi (30.11, docs/fable/SES_DENETIMI.md): grup ortancasından iki ölçüyle de (kapısız K-ağırlıklı ve en yüksek anlık
+// yükseklik) 3 LU'dan çok sapan dosyaların kazanç düzeltmesi (yalnız veri; dosya değişmedi). Çarpan = 10^(sapma/20), küçük sapma alındı.
+export const V51_FG_DUZELT = { 'cast.bolt': 1.57, 'bt.buff.golge': 1.5 }; // yildirim_carp −3,9…−5,8 LU · golge_gizlen −3,5…−3,9 LU
+for (const [n, id] of Object.entries(V51_SFX_ESLEME)) { const f = sp(id); if (f && PATCHES[n]) PATCHES[n] = { ...PATCHES[n], file: f, fg: +((FG[PATCHES[n].b] ?? 0.7) * (V51_FG_DUZELT[n] ?? 1)).toFixed(3) }; }
+// gap ≥ dosya süresi: 9 sn'lik borular/ezgiler (ör. art arda iki kahraman alımı → ui.horn) üst üste çalmasın
+for (const [n, id] of Object.entries(V51_TEK_MUZIK)) if (V51_MUZIK[id] && PATCHES[n]) PATCHES[n] = { ...PATCHES[n], file: `${V}muzik/${id}`, fg: 0.8, gap: Math.max(PATCHES[n].gap ?? 60, Math.round(V51_MUZIK[id] * 1000)) };
 // Ortam döngüleri: dosya gelince sentez katmanları söner (dikişsiz AudioBuffer döngüsü)
 export const V51_AMB_ESLEME = {
   'amb.sancak.day': 'amb_elentha_gunduz', 'amb.sancak.night': 'amb_elentha_gece', 'amb.ocak.day': 'amb_kragmir_gunduz', 'amb.ocak.night': 'amb_kragmir_gece',
@@ -403,7 +409,10 @@ export const V51_AMB_ESLEME = {
 };
 // Yeni iç mekânların sentez yedeği (dosya inene kadar): en yakın mevcut ortam
 LOOPS['amb.icm.taht'] = { ...LOOPS['amb.icm.klan'] }; LOOPS['amb.icm.karaborsa'] = { ...LOOPS['amb.z.zmuhur'] }; LOOPS['amb.icm.balik'] = { ...LOOPS['amb.wx.rain'], g: 0.5 };
-for (const [n, id] of Object.entries(V51_AMB_ESLEME)) if (LOOPS[n]) LOOPS[n] = { ...LOOPS[n], file: `${V}amb/${id}`, fg: 1 };
+// fg: dosya katmanının kazancı (döngünün g'si dosyaya da uygulanır). V51 ses denetimi (30.11): balık g 0,5 yalnız sentez yedeği içindi,
+// dosyayı da −6 dB kısıyordu (ortancadan −4,4 LU) → fg 2 ile net 1. Yağmur dosyası ortam ortancasından +5,2 LU → fg 0,55.
+export const V51_AMB_FG = { 'amb.icm.balik': 2, 'amb.wx.rain': 0.55 };
+for (const [n, id] of Object.entries(V51_AMB_ESLEME)) if (LOOPS[n]) LOOPS[n] = { ...LOOPS[n], file: `${V}amb/${id}`, fg: V51_AMB_FG[n] ?? 1 };
 // 18 müzik: akışla çalar (HTMLAudioElement, Range); Opus 32 kbps .ogg, çalamayan cihazda AAC 64 kbps .m4a (sıra DOSYA_UZ)
 const muzUrls = id => (DOSYA_UZ.length ? DOSYA_UZ : ['.ogg', '.m4a']).map(x => `${V}muzik/${id}${x}`);
 for (const id of Object.keys(V51_MUZIK)) if (/^m\d/.test(id)) { const u = muzUrls(id); LOOPS[`mus.v51.${id}`] = { b: 'music', g: 0.93, rv: 0, fade: 2.5, url: u[0], urls: u }; } // g: eski tema (−12,5 LUFS × 0,62) ile aynı algılanan düzey (yeni −16 LUFS)
@@ -415,7 +424,9 @@ export const WEAPON_KEYS = ['sword', 'axe', 'dagger', 'bow', 'mace', 'staff'];
 export const ELEMENT_KEYS = ['fire', 'ice', 'bolt'];
 const tbl = (T, k, d) => (typeof k === 'string' && Object.hasOwn(T, k) ? T[k] : d);
 // Durum etkisi → ses (content.js STATUS anahtarlarının tamamı)
-export const STATUS_SFX = { atkUp: 'bt.buff', defUp: 'bt.buff', spdUp: 'bt.buff', critUp: 'bt.buff', regen: 'bt.heal', shield: 'bt.shield', taunt: 'bt.taunt', provoked: 'bt.taunt', atkDown: 'bt.debuff', defDown: 'bt.debuff', spdDown: 'bt.debuff', mark: 'bt.debuff', rot: 'bt.debuff', burn: 'bt.burn', poison: 'bt.poison', stun: 'bt.stun', freeze: 'bt.freeze', bleed: 'bt.debuff', guard: 'bt.shield', ward: 'bt.shield' };
+// V51 ses denetimi (30.11): armorUp, hpUp, strUp, resUp (iyi etkiler) tabloda yoktu → varsayılan 'bt.debuff' (lanet sesi) çalıyordu.
+export const STATUS_SFX = { atkUp: 'bt.buff', defUp: 'bt.buff', spdUp: 'bt.buff', critUp: 'bt.buff', regen: 'bt.heal', shield: 'bt.shield', taunt: 'bt.taunt', provoked: 'bt.taunt', atkDown: 'bt.debuff', defDown: 'bt.debuff', spdDown: 'bt.debuff', mark: 'bt.debuff', rot: 'bt.debuff', burn: 'bt.burn', poison: 'bt.poison', stun: 'bt.stun', freeze: 'bt.freeze', bleed: 'bt.debuff', guard: 'bt.shield', ward: 'bt.shield',
+  armorUp: 'bt.buff', hpUp: 'bt.buff', strUp: 'bt.buff', resUp: 'bt.shield', weakP: 'bt.debuff', hpDown: 'bt.debuff' };
 export const TICK_SFX = { burn: 'bt.tick.burn', poison: 'bt.tick.poison', regen: 'bt.tick.regen', bleed: 'bt.tick.poison' };
 export const skillElement = S => { for (const f of S?.fx || []) if (f.el) return f.el; return null; };
 // Yeteneğin ses bağlamı: saldıranın silah türü, yeteneğin elementi, animasyonu, büyü mü
@@ -507,6 +518,9 @@ export const ACTION_SFX = {
   'chat.send': 'ui.send', 'friend.add': 'ui.send', 'clan.invite': 'ui.send', 'clan.apply': 'ui.send',
   'battle.start': (r, a) => (a?.mode === 'siege' ? 'id.siege' : 'bt.start'),
   'battle.finish': r => (r?.mode === 'clanboss' ? 'ui.reward' : r?.win ? 'bt.victory' : 'bt.defeat'),
+  // V51 ses denetimi (30.11): Kristal Nöbeti (parti savaşı) battle.finish değil coop.done ile biter; zafer/yenilgi ezgisi hiç çalmıyordu.
+  // Yalnız savaş ekranındayken (lobide süre dolunca da coop.done gider: orada savaş yok, ezgi çalmaz).
+  'coop.done': r => (SFX.over && globalThis.document?.getElementById?.('battleUI')?.hidden === false && r && typeof r.win === 'boolean' ? (r.win ? 'bt.victory' : 'bt.defeat') : null),
   'feud.revenge': () => (RACE ? `id.${RACE}` : 'ui.horn'),
 };
 // Salt sorgular (ve zamanlayıcıyla giden istekler) hata sesi çıkarmaz
@@ -526,13 +540,16 @@ export const V51_MOD_MUZIK = { arena: 'm09_pvp_arena', live: 'm09_pvp_arena', fe
   banner: 'm10_sancak_anit', anit: 'm10_sancak_anit', siege: 'm11_hisar_kusatma', nobet: 'm12_kristal_nobeti', baskin: 'm08_dunya_baskini', clanboss: 'm08_dunya_baskini',
   destan: 'm13_hikaye_destan', yemin: 'm13_hikaye_destan', worm: 'm13_hikaye_destan', depth: 'm06_zindan', rift: 'm06_zindan', seal: 'm06_zindan', kule: 'm06_zindan',
   well: 'm03_acik_dunya_kesif', akin: 'm03_acik_dunya_kesif' };
+// Zindan/keşif kipleri: savaşta kendi ezgisi, Boss evresinde ortak Boss ezgisi (m07)
+export const BOSS_GENEL = new Set(['depth', 'rift', 'kule', 'well', 'akin', 'seal']);
 export function v51Muzik({ place, faction, phase, tur, zemin, mod, bolge } = {}) {
   if (!filesOn()) return null;
   const f = faction === 'sancak' ? 'sancak' : 'ocak', night = phase === 'night' || phase === 'dusk';
   switch (place) {
     case 'hub': case 'carsi': return f === 'sancak' ? 'm01_elentha_baskent' : 'm02_kragmir_baskent';
     case 'icm': return tur === 'han' ? 'm14_han' : f === 'sancak' ? 'm01_elentha_baskent' : 'm02_kragmir_baskent';
-    case 'boss': return mod && V51_MOD_MUZIK[mod] && !['depth', 'rift', 'kule', 'well', 'akin'].includes(mod) ? V51_MOD_MUZIK[mod] : 'm07_boss';
+    // V51 ses denetimi (30.11): 'seal' (Mühürlü Oda: rastgele Boss) listede yoktu → boss evresinde zindan ezgisi (m06) çalıyordu
+    case 'boss': return mod && V51_MOD_MUZIK[mod] && !BOSS_GENEL.has(mod) ? V51_MOD_MUZIK[mod] : 'm07_boss';
     // V51 (Fable): 'zemin' her savaşta dolu bir kimliktir (vahran, kulgecit…); zindan zeminleri 'z' ile başlar (savas-arka.js ZINDAN_BG).
     // Önceki koşul (zemin ? …) her zaman doğruydu: bölge savaşlarının hepsinde zindan ezgisi çalıyor, m05/m04 hiç çalmıyordu.
     case 'battle': return V51_MOD_MUZIK[mod] || (typeof zemin === 'string' && /^z/.test(zemin) ? 'm06_zindan' : bolge >= 4 || night ? 'm04_acik_dunya_karanlik' : 'm05_pve_farm');
@@ -560,6 +577,7 @@ export function sceneLoops({ place, faction, phase, weather, tur, zemin, mod, bo
 const OPT = { pan: 0, gain: 1, ts: 1, delay: 0, v: undefined }; // tek, yeniden kullanılan seçenek nesnesi (çalarken kopyalanmaz)
 const say = (name, pan = 0, delay = 0, gain = 1) => { OPT.pan = pan; OPT.delay = delay; OPT.gain = gain * (SFX.speed >= 3 ? 0.85 : 1); OPT.ts = SFX.speed >= 3 ? 0.75 : SFX.speed === 2 ? 0.88 : 1; OPT.v = undefined; return play(name, OPT); };
 const panOf = a => Math.max(-0.6, Math.min(0.6, (a?.home?.x || 0) / 5));
+const deathOf = u => (u?.mob && !u?.cls ? 'mob.death' : u?.cls ? 'hero.death' : 'bt.death'); // fx() ile aynı ayrım (sfxMob / unit.cls)
 export const SFX = {
   speed: 1, ctx: skillCtx(null, null), boss: false, over: false, onScene: null,
   // Sahneye konan birim: animasyon çağrıları (savurma, ok, büyü…) sesini kendisi çalar
@@ -589,12 +607,17 @@ export const SFX = {
       const boss = ev.ids.some(id => battle.get(id)?.boss);
       if (boss) say('bt.boss'); else if (ev.n > 0) say('bt.wave');
       if (boss !== this.boss || ev.n === 0) { this.boss = boss; this.onScene?.(); }
-    } else if (ev.t === 'turn') {
-      for (const tk of ev.ticks) { const n = tbl(TICK_SFX, tk.s, null); if (n) say(n); if (tk.killed) say('bt.death', 0, 0.12); }
+    } else if (ev.t === 'bdw') this.bdw(ev);
+    else if (ev.t === 'turn') {
+      // V51 ses denetimi (30.11): süren hasarla ölüm de doğrudan vuruştaki gibi yaratık/kahraman ölüm dosyasını çalar (önceden yalnız sentez bt.death)
+      for (const tk of ev.ticks) { const n = tbl(TICK_SFX, tk.s, null); if (n) say(n); if (tk.killed) say(deathOf(battle?.get?.(ev.u)), 0, 0.12); }
       if (ev.skip) say(tbl(STATUS_SFX, ev.skip, 'bt.stun'), 0, 0, 0.7);
       if (ev.enrage) say('bt.enrage');
     }
   },
+  // V51 ses denetimi (30.11): Anıt Savaşı olayları (combat.js 'bdw'): dirilme ve anıt onarımı görsel efektle oynuyordu, sesi yoktu.
+  // Aynı efektin (EVENT_FX.revive / heal) başka yerdeki sesi kullanılır.
+  bdw(ev) { if (ev?.k === 'rise') say('bt.revive', 0, 0, 0.8); else if (ev?.k === 'mend') say('bt.heal', 0, 0, 0.6); },
   // Savaş biter: ezgi susar (zafer / yenilgi ezgisi sunucunun sonucu gelince çalar)
   end() { this.over = true; this.speed = 1; this.onScene?.(); },
 };
