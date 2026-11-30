@@ -225,7 +225,7 @@ function bossCard(u) {
 // onDone(kazandı, hamleler) · onExit: oyuncu çekilirse
 // coop (ortak savaş, coop.js): { me: oyuncu kimliği, getAct(i) → i. hamle (sunucudan, gelene dek bekler), putAct(i, c) → kabul edildi mi }
 // Başka oyuncunun biriminin sırasında hamle sunucudan beklenir; kendi biriminde seçilen hamle sunucuya gönderilir (reddedilirse sunucununki alınır).
-export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, onExit, coop = null, fast = true, mode = '', faction = '' }) { // 23 Kas: arka plan kuralı için mod/halk
+export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, onExit, coop = null, fast = true, mode = '', faction = '', step = null }) { // step(i, c) → nonce: sunucu otoriteli hamle kaydı (v91 kör tohum) // 23 Kas: arka plan kuralı için mod/halk
   globalThis.DD_SAVAS = { mod: mode || 'stage', bolge: (mode || 'stage') === 'stage' ? (globalThis.DD_SAVAS_BOLGE || 0) : 0 }; // V51: savaş müziği seçimi (ui-ses.js okur; yalnız ses)
   document.getElementById('bdwbar')?.remove();
   ui.fast = fast && !coop; // 2x/3x yalnız PvE ve tek oyunculu savaşta (ortak savaş ve PvP'de 1x)
@@ -791,8 +791,10 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       }
       if (token !== world.token) return;
       if (coop && c === null) { battle.finish('B'); r = { over: 'B' }; break; } // sunucunun kesin nöbet bitişi
+      let nz; // v91: hamle önce sunucuya kaydedilir, zarların anahtarı (nonce) ondan sonra gelir
+      if (step) { try { nz = await step(actions.length, c); } catch { nz = null; } if (token !== world.token) return; if (nz === null || nz === undefined) { clock.scale = 1; battleUI.hidden = true; BT.on = false; ashScene(false); KAM.end(); return onDone(false, actions, true); } }
       actions.push(c);
-      r = battle.advance(c);
+      r = battle.advance(c, nz);
       await play(r.events);
     }
     if (token !== world.token) return;

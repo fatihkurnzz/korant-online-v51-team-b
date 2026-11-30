@@ -223,7 +223,10 @@ export async function startBattle(args, auto = false) { savasOnYukle(); globalTh
   try { arkaAsama((!args.mode || args.mode === 'stage') && args.stage ? stageDef(args.stage, args.tier || 0) : null); } catch { arkaAsama(null); } // P28: bölge zemini
   runBattle({
     setup: { party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true }, env: b.env, mode: args.mode || 'stage', faction: S.faction, title: b.title, auto, timer: (b.opts.timer || 0) * (A11Y.slowTimer ? 2 : 1), fast: !FAST_OFF.has(args.mode),
-    onDone: async (won, actions) => {
+    // Sunucu otoriteli savaş (b.kor): her hamle battle.act ile kaydedilir; ağ koparsa birkaç kez yeniden denenir (aynı hamle aynı nonce'u alır)
+    step: b.kor ? async (i, c) => { for (let k = 0; k < 5; k++) { try { return (await act('battle.act', { id: b.id, i, c })).nz; } catch (e) { if (e.code !== 'network') { toast(e.message); return null; } if (k === 1) toast('Bağlantı zayıf, hamle yeniden gönderiliyor…'); await new Promise(r2 => setTimeout(r2, 900 + 700 * k)); } } return null; } : null,
+    onDone: async (won, actions, kopuk) => {
+      if (kopuk) { toast('Savaş sunucuya ulaştırılamadı.'); return ACT.hub(); }
       // Bağlantı koparsa sonuç kaybolmasın: birkaç kez yeniden dene (sunucu aynı savaşı yalnızca bir kez öder)
       let res = null;
       for (let i = 0; i < 4 && !res; i++) {
@@ -234,7 +237,7 @@ export async function startBattle(args, auto = false) { savasOnYukle(); globalTh
       if (!res) return ACT.hub();
       showResult(b, res, args, auto);
     },
-    onExit: () => confirmBox('Savaştan çekil', 'Harcanan enerji ve haklar geri gelmez.', async () => { if (await run('battle.abandon', { id: b.id })) ACT.hub(); }, 'Çekil'),
+    onExit: () => confirmBox('Savaştan çekil', args.mode === 'arena' || args.mode === 'live' ? 'Puanlı düelloda çekilmek yenilgi sayılır.' : 'Harcanan enerji ve haklar geri gelmez.', async () => { if (await run('battle.abandon', { id: b.id })) ACT.hub(); }, 'Çekil'),
   });
 }
 // P25-d: savaş sonu armaları (tools/p25-d-paketle.py → p25-d-png.js) tembel yüklenir, CSS değişkeni olarak yazılır.

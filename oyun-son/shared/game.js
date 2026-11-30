@@ -8,7 +8,7 @@ import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, 
 import { stageDef, MOBS, TUT_FIGHT, tutWaves } from './zones.js';
 import { soloMob } from './solo.js';
 import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, equippedIds, LOADOUT_ACTIVES, statTotals } from './hero.js';
-import { replay, autoPlay } from './battle.js';
+import { replay, autoPlay, Battle } from './battle.js';
 import { recorder } from './report.js';
 import { dropRows, itemSources, wheelUniqueRate } from './drops.js';
 import { SETTINGS_HANDLERS } from './settings.js';
@@ -35,6 +35,7 @@ import { TUT_STEPS } from './meta.js';
 
 // İksir taşıyan savaşlar (mana.js): oyuncunun yaratıklara karşı savaşları. Meydan, Canlı Meydan, Sancak Savaşı ve Kuşatma
 // iksirsizdir; seri savaşlar (battle.sweep, depth.sweep) da iksir harcamaz.
+const RATED_ABANDON = new Set(['arena', 'live']); // çekilmenin yenilgi sayıldığı puanlı kipler
 const POT_MODES = new Set(['stage', 'well', 'depth', 'rift', 'seal', 'worm', 'akin', 'clanboss', 'baskin', 'kule', 'yemin', 'destan']);
 function armPots(p, b) {
   const u = b.party.find(x => !x.ai);
@@ -215,7 +216,22 @@ const HANDLERS = {
   'battle.start'(p, args, env) { const b = startBattle(p, args, env);
     // P28 M5: öğretici ilk dövüşü (orman.js args.tut = 1): yalnız öğreticinin 'battle' adımında ve 1-1 Olağan'da; tek dalga, tek Kül Kurdu (zones.js TUT_FIGHT)
     if (args.tut === 1 && b.mode === 'stage' && b.ref === TUT_FIGHT.stage && !b.opts.tier && p.tut && !p.tut.end && TUT_STEPS[p.tut.s] === 'battle') b.waves = tutWaves(soloMob);
-    armPots(p, b); if (env.rules) b.rules = env.rules; return { battle: b }; }, // b.rules: savaşın başladığı motor sürümü
+    armPots(p, b); if (env.rules) b.rules = env.rules;
+    if (env.kor) { b.kor = 1; b.acts = []; b.nz = []; } // V51/v91: sunucu otoriteli hamle kaydı (battle.act); istemcinin gönderdiği hamle listesi kullanılmaz
+    return { battle: b }; }, // b.rules: savaşın başladığı motor sürümü
+  // Hamle kaydı (kör tohum): i. hamleyi kaydeder ve o hamlenin nonce'unu verir. Nonce ancak hamle kaydedildikten sonra açıklanır.
+  // Aynı (i, c) yeniden gelirse (kopan bağlantı) aynı nonce döner; farklı bir c ile gelirse reddedilir (hamle geri alınamaz).
+  'battle.act'(p, { id, i, c }, env) {
+    const b = p.battle; if (!b || b.id !== id || !b.kor) fail('no-battle', 'Geçerli bir savaş yok.');
+    if (!Number.isSafeInteger(i) || i < 0 || i > b.acts.length) fail('bad-step', 'Hamle sırası uyuşmuyor.');
+    if (!Array.isArray(c) || c.length < 1 || c.length > 2 || !(typeof c[0] === 'string' && c[0].length <= 40) || !(c[1] === undefined || c[1] === null || (Number.isSafeInteger(c[1]) && c[1] >= 0 && c[1] < 10000))) fail('bad-action', 'Geçersiz hamle.');
+    const norm = c.length === 2 && c[1] !== undefined && c[1] !== null ? [c[0], c[1]] : [c[0]];
+    if (i < b.acts.length) { if (JSON.stringify(b.acts[i]) !== JSON.stringify(norm)) fail('act-locked', 'Bu hamle zaten kaydedildi.'); return { nz: b.nz[i], i }; }
+    if (b.acts.length >= (b.turnCap || 400) + 4 * POT.cap) fail('bad-step', 'Hamle sınırı aşıldı.');
+    const nz = env.nonce ? env.nonce() : Math.floor(env.rand() * 4294967296);
+    b.acts.push(norm); b.nz.push(nz >>> 0);
+    return { nz: nz >>> 0, i };
+  },
   'battle.finish'(p, { id, actions }, env) {
     const b = p.battle;
     if (!b || b.id !== id) {
@@ -227,7 +243,8 @@ const HANDLERS = {
     }
     p.battle = null;
     const rec = recorder(); // savaş raporu: sunucunun kendi tekrarındaki olaylardan tutulur (report.js)
-    const r = replay(setupOf(b), actions, rec.feed);
+    if (b.kor) actions = b.acts; // sunucu otoriteli: yalnız sunucuda kayıtlı hamleler oynatılır
+    const r = replay(setupOf(b), actions, rec.feed, b.kor ? b.nz : undefined);
     // Tekrardan geçmeyen liste değiştirilmiş istemci demektir: ödülsüz reddedilir ve işaretlenir (guard.js)
     if (!r.ok && env.rules && b.rules && b.rules !== env.rules) staleBattle(b, r.reason); // güncellemeden önce başlamış savaş: puansız ret (guard.js)
     if (!r.ok) { p.stats.rejected++; cheat('replay', `${b.mode} · ${r.reason}`, 'battle-rejected', `Savaş doğrulanamadı (${r.reason}). Oyun güncellenmiş olabilir: sayfayı yenileyip tekrar dene.`, { battle: b.id }); }
@@ -241,10 +258,13 @@ const HANDLERS = {
     p.fin = { id: b.id, at: env.now, r: out }; // son savaşın sonucu (raporsuz): yinelenen bildirime aynı yanıt verilir
     return { ...out, report: rec.done() };
   },
-  'battle.abandon'(p, { id }) {
+  'battle.abandon'(p, { id }, env) {
     // Eski veya gecikmiş terk isteği başka bir savaşın kaydını silemez.
     if (!Number.isSafeInteger(id) || !p.battle || p.battle.id !== id) fail('no-battle', 'Geçerli bir savaş yok.');
-    p.battle = null;
+    const b = p.battle; p.battle = null;
+    // V51 (Fable): puanlı düelloda çekilmek YENİLGİ sayılır. Önceki sürümde çekilen oyuncu yalnız günlük hakkını yitiriyor, puanı
+    // düşmüyordu: kaybedeceği savaşı terk eden (ya da kör tohumda kötü zar görünce bırakan) oyuncu puanını koruyabiliyordu.
+    if (RATED_ABANDON.has(b.mode)) { const bt = new Battle(setupOf(b)); bt.advance(); if (!bt.over) bt.finish('B'); const out = { mode: b.mode, title: b.title, forfeit: true, ...MODES[b.mode].settle(p, b, bt.summary(), env) }; p.fin = { id: b.id, at: env.now, r: out }; return out; }
   },
   // Seri savaş: 3 yıldızla geçilmiş aşaması sunucu n kez kendi oynatır (yapay zekâ), ödüller toplanır
   'battle.sweep'(p, { stage, tier = 0, n = 1 }, env) {

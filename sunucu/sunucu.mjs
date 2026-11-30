@@ -46,7 +46,9 @@ export function createServer(store, opts = {}) {
   const STATIC = (opts.static ?? process.env.DD_STATIC ?? '1') !== '0' && opts.static !== false;
   const clock = opts.now || Date.now;
   const rand = () => crypto.randomInt(0, 2 ** 32) / 2 ** 32;
-  const envOf = (req, extra = {}) => ({ now: clock(), rand, dev: false, bots: BOTS, guard: true, rules: BUILD, build: BUILD, cbuild: req.headers['x-dd-build'] || '', sid: String(req.headers['x-dd-session'] || '').slice(0, 40) || '', ...extra });
+  // kor: sunucu otoriteli savaş (hamle başına battle.act + kör tohum); DD_KOR=0 yalnız eski istemciyle geçiş dönemi içindir
+  const KOR = String(opts.kor ?? process.env.DD_KOR ?? '1') !== '0', nonce = () => crypto.randomInt(0, 4294967296);
+  const envOf = (req, extra = {}) => ({ now: clock(), rand, dev: false, bots: BOTS, guard: true, kor: KOR, nonce, rules: BUILD, build: BUILD, cbuild: req.headers['x-dd-build'] || '', sid: String(req.headers['x-dd-session'] || '').slice(0, 40) || '', ...extra });
   let indexHtml = null, indexBr = null;
   // DD_YEREL=1: index.html olduğu gibi (çevrimdışı/yerel kayıtlı derleme) — yalnız sıkıştırmalı statik barındırma ve ölçüm için
   const YEREL = (opts.yerel ?? process.env.DD_YEREL ?? '0') === '1' || opts.yerel === true;

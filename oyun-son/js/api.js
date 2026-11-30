@@ -127,7 +127,7 @@ export function kayitKarar(secim, zorla = false) {
 }
 const local = {
   // V51 (F-002): mağaza profilinde (DD_STORE / ?store=1) geliştirici işlemleri (dev.*) kurallarda da kapalı; yalnız arayüzü gizlemek yetmiyordu
-  env: () => ({ now: Date.now(), rand: () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296, dev: !storeBuild(), bots: true }),
+  env: () => ({ now: Date.now(), rand: () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296, dev: !storeBuild(), bots: true, kor: true, nonce: () => crypto.getRandomValues(new Uint32Array(1))[0] }), // kor: sunucuyla aynı hamle kaydı yolu (yerel derlemede de sınanır)
   async boot() {
     let M;
     try { [W, M, G, N, AC] = await Promise.all([import('../shared/world.js'), import('../shared/memstore.js'), import('../shared/game.js'), import('../shared/nufus.js'), import('../shared/account.js')]); }
