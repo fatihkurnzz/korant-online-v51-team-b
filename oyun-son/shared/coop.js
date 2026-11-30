@@ -48,10 +48,13 @@ function wavesFor(room, n, S, lvl) {
 export function replayRoom(room) {
   const b = new Battle(room.setup);
   let r = b.advance();
-  for (const a of room.acts) { if (r.over) break; r = b.advance(a.c); }
+  for (const a of room.acts) { if (r.over) break; r = b.advance(a.c, a.nz); } // nz: kör oda (room.kor) hamle nonce'u; eski odada yok
   return { b, r };
 }
 
+// Kör oda (Fable güvenlik denetimi G-03): tohum (room.setup) istemciye gider; her hamlenin nonce'u ancak hamle odaya yazıldıktan
+// sonra üretilir ve açıklanır (battle.act ile aynı ilke). Böylece sıradaki hamle için çevrimdışı ileri arama sonucu öngöremez.
+const coopNonce = ctx => (ctx.nonce ? ctx.nonce() : Math.floor(ctx.rand() * 4294967296)) >>> 0;
 export function coopWorld({ put }) {
   const load = async (ctx, id) => { const r = await ctx.store.get('coop', String(id)); if (!r) fail('no-room', 'Savaş odası bulunamadı.'); return r; };
   const ctxOf = async (ctx, p) => {
@@ -71,6 +74,7 @@ export function coopWorld({ put }) {
     const party = partyUnits(room, g, N.doc.reg, S.buffs, phase), lvl = Math.round(party.reduce((a, u) => a + (u.lvl || 50), 0) / party.length);
     const W = wavesFor(room, party.length, S, lvl);
     room.setup = { party, waves: W.waves, seed: (Math.floor(ctx.rand() * 4294967296) >>> 0), enrageTurn: 0, turnCap: COOP.turnCap, restoreOnWave: false, lead: true, v: ENGINE_V };
+    room.kor = 1;
     room.flags = { boss: W.boss, guard: W.guard };
     room.status = 'run'; room.turnAt = ctx.now + COOP.turnMs;
     return true;
@@ -87,7 +91,7 @@ export function coopWorld({ put }) {
       const { b, r } = replayRoom(room);
       if (r.over) { room.status = 'over'; room.over = { winner: r.over, sum: b.summary() }; return true; }
       if (ctx.now < room.turnAt) return changed;
-      room.acts.push({ c: b.autoChoice(), by: 'auto' }); room.turnAt += COOP.turnMs; changed = true;
+      room.acts.push({ c: b.autoChoice(), by: 'auto', ...(room.kor ? { nz: coopNonce(ctx) } : {}) }); room.turnAt += COOP.turnMs; changed = true;
     }
     return changed;
   }
@@ -205,7 +209,7 @@ export function coopWorld({ put }) {
   }
   const viewOf = (room, pid, from = 0) => {
     const out = { id: room.id, status: room.status, startAt: room.startAt, me: String(pid), humans: Object.entries(room.humans).map(([id, h]) => ({ id, name: h.nm, cls: h.u?.cls })), n: room.acts.length, turnAt: room.turnAt };
-    if (room.status !== 'lobby') { out.acts = room.acts.slice(from).map(a => a.c); out.from = from; if (from === 0) out.setup = room.setup; out.title = `${NOBET.name} · ${room.flags?.boss ? MOBS[NOBET.boss].name : 'Parti savaşı'}`; }
+    if (room.status !== 'lobby') { out.acts = room.acts.slice(from).map(a => a.c); out.from = from; if (room.kor) { out.kor = 1; out.nz = room.acts.slice(from).map(a => a.nz); } if (from === 0) out.setup = room.setup; out.title = `${NOBET.name} · ${room.flags?.boss ? MOBS[NOBET.boss].name : 'Parti savaşı'}`; }
     if (room.over) out.over = { winner: room.over.winner, reason: room.over.reason };
     if (room.done[pid]) out.claimed = true;
     return out;
@@ -265,12 +269,13 @@ export function coopWorld({ put }) {
       const { b, r } = replayRoom(room);
       if (r.over) fail('over', 'Savaş bitti.');
       if (String(b.pending?.ctl) !== k) fail('not-your-turn', 'Sıra sende değil.');
-      try { const r2 = b.advance(c); room.acts.push({ c, by: k }); if (r2.over) { room.status = 'over'; room.over = { winner: r2.over, sum: b.summary() }; } }
+      const nz = room.kor ? coopNonce(ctx) : undefined;
+      try { const r2 = b.advance(c, nz); room.acts.push({ c, by: k, ...(nz !== undefined ? { nz } : {}) }); if (r2.over) { room.status = 'over'; room.over = { winner: r2.over, sum: b.summary() }; } }
       catch { fail('bad-action', 'Geçersiz hamle.'); }
       room.turnAt = ctx.now + COOP.turnMs;
       if (room.status === 'over' && !room.credited) await settle(ctx, room);
       saveRoom(ctx, R);
-      return { n: room.acts.length };
+      return { n: room.acts.length, ...(nz !== undefined ? { nz } : {}) };
     },
     // Sonuç: dalga ve kayıp partiye (bir kez), hasar ve akçe katılan oyunculara; her oyuncu kendi payını bir kez alır
     async 'coop.done'(ctx, p, { id } = {}) {

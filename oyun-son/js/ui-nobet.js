@@ -77,11 +77,13 @@ ACT.nbGo = async () => {
   closeModal();
   if (v.status === 'over' && v.claimed) { toast('Savaş sonucu hesabına işlendi.'); return ACT.hub(); }
   if (v.status === 'over' && !v.setup) { if (!v.claimed) await run('coop.done', { id: v.id }); return toast('Nöbet süresi doldu.'); }
-  const id = v.id, acts = [...(v.acts || [])];
-  const getAct = async i => { while (acts.length <= i) { await sleep(800); const r = await act('coop.view', { id, from: acts.length }).catch(() => null); if (r?.acts?.length && r.from === acts.length) acts.push(...r.acts); if (r?.over?.reason === 'deadline' && acts.length <= i) return null; } return acts[i]; };
-  const putAct = async (i, c) => { try { await act('coop.act', { id, i, c }); if (acts.length === i) acts.push(c); return true; } catch { return false; } };
+  // kör oda (v.kor): her hamlenin nonce'u (nzs) hamle sunucuya yazıldıktan sonra gelir; motor onunla ilerler (combat.js step)
+  const id = v.id, acts = [...(v.acts || [])], kor = !!v.kor, nzs = [...(v.nz || [])];
+  const getAct = async i => { while (acts.length <= i) { await sleep(800); const r = await act('coop.view', { id, from: acts.length }).catch(() => null); if (r?.acts?.length && r.from === acts.length) { acts.push(...r.acts); if (kor) nzs.push(...(r.nz || [])); } if (r?.over?.reason === 'deadline' && acts.length <= i) return null; } return acts[i]; };
+  const putAct = async (i, c) => { try { const r = await act('coop.act', { id, i, c }); if (acts.length === i) { acts.push(c); if (kor) nzs.push(r?.nz); } return true; } catch { return false; } };
+  const step = kor ? async i => { if (nzs.length <= i) await getAct(i); return nzs[i] ?? null; } : null;
   hud.hidden = true; hideTown(); hideChatBar();
-  runBattle({ setup: v.setup, env: 'shrine', mode: 'nobet', faction: S.faction, title: v.title, timer: 25, coop: { me: v.me, getAct, putAct },
+  runBattle({ setup: v.setup, env: 'shrine', mode: 'nobet', faction: S.faction, title: v.title, timer: 25, coop: { me: v.me, getAct, putAct }, step,
     onDone: async () => { let res = null; for (let k = 0; k < 6 && !res; k++) { try { res = await act('coop.done', { id }); } catch (e) { if (e.code === 'done') { toast('Savaş sonucu hesabına işlendi.'); return ACT.hub(); } if (k === 5) toast(e.message); } if (!res) await sleep(700); } if (!res) return ACT.hub(); showResult({ id: 0, title: res.title }, res, { mode: 'nobet' }, false); },
     onExit: () => confirmBox('Parti savaşından çık', 'Kahramanın savaşta kalır; sıran gelince yapay zekâ oynar.', () => { closeModal(); ACT.hub(); }, 'Çık') });
 };

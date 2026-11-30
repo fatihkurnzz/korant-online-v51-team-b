@@ -90,8 +90,11 @@ export function createServer(store, opts = {}) {
     },
     '/api/nufus': async req => ({ ok: true, result: nufusView(await nufusStatus(store, envOf(req))) }),
   };
-  const server = http.createServer(async (req, res) => {
-    const u = new URL(req.url, 'http://x');
+  // Fable güvenlik denetimi G-04: işleyicideki her beklenmeyen hata (bozuk mutlak URL, NUL baytlı yol …) yakalanır; yakalanmamış
+  // söz reddi Node 22'de süreci kapatıyordu (kimliksiz tek istekle sunucu düşüyordu).
+  const server = http.createServer((req, res) => { handle(req, res).catch(e => { console.error('[sunucu] beklenmeyen hata', e?.stack || e); try { if (!res.headersSent) send(res, 500, { ok: false, code: 'server', message: 'Sunucu hatası.' }); else res.destroy(); } catch { } }); });
+  async function handle(req, res) {
+    let u; try { u = new URL(req.url, 'http://x'); } catch { return send(res, 400, { ok: false, code: 'bad-url' }); }
     if (u.pathname.startsWith('/api/')) {
       try {
         if (req.method !== 'POST') throw Object.assign(new GameError('method', 'Yalnızca POST.'), { status: 405 });
@@ -107,6 +110,7 @@ export function createServer(store, opts = {}) {
     }
     if (!STATIC || (req.method !== 'GET' && req.method !== 'HEAD')) return send(res, 404, { ok: false, code: 'not-found' });
     let rel; try { rel = decodeURIComponent(u.pathname); } catch { return send(res, 400, { ok: false }); }
+    if (rel.includes('\0')) return send(res, 400, { ok: false });
     if (rel === '/' || rel === '/index.html') {
       const br = /\bbr\b/.test(req.headers['accept-encoding'] || ''); const b = br ? (indexBr ??= zlib.brotliCompressSync(Buffer.from(index()))) : Buffer.from(index());
       res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'Vary': 'Accept-Encoding', 'Content-Length': b.length, ...(br ? { 'Content-Encoding': 'br' } : {}), ...SEC }); return res.end(req.method === 'HEAD' ? undefined : b); }
@@ -125,13 +129,13 @@ export function createServer(store, opts = {}) {
         if (a > b || a >= st.size) { res.writeHead(416, { 'Content-Range': `bytes */${st.size}`, ...SEC }); return res.end(); }
         res.writeHead(206, { ...hdr, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${a}-${b}/${st.size}`, 'Content-Length': b - a + 1 });
         if (req.method === 'HEAD') return res.end();
-        return fs.createReadStream(f, { start: a, end: b }).pipe(res);
+        return fs.createReadStream(f, { start: a, end: b }).on('error', () => res.destroy()).pipe(res);
       }
       res.writeHead(200, { ...hdr, 'Accept-Ranges': 'bytes', 'Content-Length': st.size });
       if (req.method === 'HEAD') return res.end();
-      fs.createReadStream(f).pipe(res);
+      fs.createReadStream(f).on('error', () => res.destroy()).pipe(res);
     });
-  });
+  }
   // Ortak oda (coop) süresi dolanları kapat: her sunucu örneği süpürür; iyimser sürüm denetimi çift işlemeyi önler
   const sweepMs = +(opts.sweepMs ?? process.env.DD_SWEEP_MS ?? 30000);
   const timer = sweepMs > 0 ? setInterval(() => { sweepCoop(store, { now: clock(), rand, bots: BOTS, dev: false }, 20).catch(e => console.error('[sunucu] süpürme', e?.message)); }, sweepMs) : null;

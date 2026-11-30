@@ -52,6 +52,10 @@ const put = (ctx, coll, id, doc, ver, idx = {}) => ctx.ops.push({ t: 'put', coll
 const del = (ctx, coll, id, ver) => ctx.ops.push({ t: 'del', coll, id, ver });
 const mail = (ctx, to, text, give, extra = {}) => put(ctx, 'mail', nid(ctx), { to, text, give, at: ctx.now, ...extra }, null, { k1: String(to), n1: ctx.now });
 const HOUR = 3600000;
+// Yapay pazar (ctx.bots): yapay satıcı adil değerin sellLo–(sellLo+sellSpan) katına ilan açar; yapay alıcı yalnız adil değerin
+// buyHi katına kadar olan ilanı alır. buyHi > sellLo olursa "yapay satıcıdan al → yapay alıcıya sat" döngüsü sınırsız akçe
+// üretir (Fable güvenlik denetimi G-01: eski tavan ×1,5'ti). buyHi ≤ sellLo kalmalı (vergi ve ilan ücretiyle döngü zarardır).
+export const BOT_MARKET = { sellLo: 0.7, sellSpan: 0.9, buyHi: 0.7 };
 const SOLO_MAIL = 'solo-iade', SOLO_TEXT = 'Korant Online artık tek karakterle oynanıyor; kopya kahraman yerleri kalktı. Satın aldığın İkinci Kopya Yeri’nin karşılığı Yakut olarak iade edildi. Diğer kahramanlarının eşyaları çantanda duruyor.';
 
 // ---------- Pazar ----------
@@ -68,7 +72,7 @@ async function marketRows(ctx, p) {
   const tier = tierForLevel(p.lvl);
   for (let n = rows.filter(r => r.doc.seller === 'bot').length; n < 24; n++) {
     const item = { b: pickGear(ctx.rand, Math.max(0, tier - (ctx.rand() < 0.3 ? 1 : 0))), g: weighted(ctx.rand, [[0, 50], [1, 50]]), p: weighted(ctx.rand, [[0, 50], [3, 25], [5, 15], [7, 10]]), x: Math.floor(ctx.rand() * 2147483647) };
-    const doc = { seller: 'bot', name: botName(ctx.rand), fac: ctx.rand() < 0.5 ? 'ocak' : 'sancak', item, price: (B => Math.min(B.max, Math.max(B.min, Math.round(fairValue(item) * (0.7 + ctx.rand() * 0.9)))))(priceBounds(item)), at: ctx.now, exp: ctx.now + (6 + ctx.rand() * 40) * HOUR };
+    const doc = { seller: 'bot', name: botName(ctx.rand), fac: ctx.rand() < 0.5 ? 'ocak' : 'sancak', item, price: (B => Math.min(B.max, Math.max(B.min, Math.round(fairValue(item) * (BOT_MARKET.sellLo + ctx.rand() * BOT_MARKET.sellSpan)))))(priceBounds(item)), at: ctx.now, exp: ctx.now + (6 + ctx.rand() * 40) * HOUR };
     const id = nid(ctx);
     put(ctx, 'market', id, doc, null, listingIdx(doc));
     rows.push({ id, doc, ver: 0 });
@@ -195,7 +199,7 @@ export const WORLD = {
       if (!L) { if (mails.some(m => m.doc.listing === id)) keep.push(id); continue; } // satıldı: posta alınınca yuva boşalır
       if (L.doc.exp <= ctx.now) {
         if (p.items.length < BAG_LIMIT) { addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}) }); del(ctx, 'market', id, L.ver); continue; }
-      } else if (ctx.bots && ctx.now - L.doc.at > 45000 && L.doc.price <= fairValue(L.doc.item) * 1.5 && ctx.rand() < 0.5) {
+      } else if (ctx.bots && ctx.now - L.doc.at > 45000 && L.doc.price <= fairValue(L.doc.item) * BOT_MARKET.buyHi && ctx.rand() < 0.5) {
         del(ctx, 'market', id, L.ver);
         mail(ctx, ctx.pid, `Satıldı: ${itemName(L.doc.item)}`, [{ t: 'akce', n: saleNet(L.doc.price, p.faction) }], { listing: id });
         taxTo(ctx, p.faction, L.doc.price - saleNet(L.doc.price, p.faction), 'market');

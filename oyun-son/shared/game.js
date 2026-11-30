@@ -241,6 +241,9 @@ const HANDLERS = {
       if (f && f.id === id) e.info = { done: f.r };
       throw e;
     }
+    // Kör öncesi savaş (v91'den önce ya da DD_KOR=0 ile açılmış): tohum istemcide, hamle listesi istemciden gelir → liste çevrimdışı
+    // aranabilir. Sunucu kör kipteyken böyle bir savaş ödülsüz ve puansız kapanır (Fable güvenlik denetimi G-02). Yerel kipte guard yoktur.
+    if (env.kor && env.guard && !b.kor) staleBattle(b, 'kör öncesi savaş');
     p.battle = null;
     const rec = recorder(); // savaş raporu: sunucunun kendi tekrarındaki olaylardan tutulur (report.js)
     if (b.kor) actions = b.acts; // sunucu otoriteli: yalnız sunucuda kayıtlı hamleler oynatılır
