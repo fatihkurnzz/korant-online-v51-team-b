@@ -184,7 +184,7 @@ function akit(el, key) {
   requestAnimationFrame(adim);
 }
 // G2-03 (P34): üst üste güncellemede son değer kazanır (eski çift rAF geri yazmaz)
-function expAkit(i) { const w = parseFloat(i.style.width), e = onceki.get('exp'); onceki.set('exp', w); const n = (i._p33n = (i._p33n || 0) + 1); if (e === undefined || e === w || sakin() || !(w >= e)) return; i.style.transition = 'none'; i.style.width = e + '%'; requestAnimationFrame(() => requestAnimationFrame(() => { if (i._p33n !== n) return; i.style.transition = 'width 380ms cubic-bezier(.2,.8,.2,1)'; i.style.width = onceki.get('exp') + '%'; })); }
+function expAkit(i) { const w = parseFloat(i.style.width), e = onceki.get('exp'); onceki.set('exp', w); const n = (i._p33n = (i._p33n || 0) + 1); if (e === undefined || e === w || sakin() || !(w >= e)) return; i.style.transition = 'none'; i.style.width = e + '%'; i.dataset.p33x = i.style.width; requestAnimationFrame(() => requestAnimationFrame(() => { if (i._p33n !== n) return; i.style.transition = 'width 380ms cubic-bezier(.2,.8,.2,1)'; i.style.width = onceki.get('exp') + '%'; i.dataset.p33x = i.style.width; })); } // V51 HUD V2.1: geçici başlangıç genişliği p33x'e yazılır; yoksa araya giren HUD değişikliği (enerji sayacı vb.) hudBak'ı yeniden tetikleyip dolguyu %0'da bırakıyordu
 function hudBak() {
   for (const k of ['akce', 'yakut']) { const b = document.querySelector(`#hud .s2-cap-${k} > b`); if (b) akit(b, k); }
   const i = document.querySelector('#hud .s2-exp i'); if (i && i.dataset.p33x !== i.style.width) { i.dataset.p33x = i.style.width; expAkit(i); }

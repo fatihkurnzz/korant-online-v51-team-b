@@ -1,0 +1,159 @@
+/* V51 ZORUNLU HUD V2.1 — gerçek başkent HUD'u (js/ui-hub.js s2Html: .s2hud) ve 2B bina etiketleri (.blabel.s2.s2y).
+   Parçalar js/v51-hud21-png.js'ten (teslim baytları aynen) --h21-<ad> değişkeni olarak gelir; html.h21 yalnız paket yüklenince konur,
+   paket yoksa önceki şehir2 görünümü aynen kalır. Yeni öğe yok: aynı düğmeler, aynı data-a eylemleri, aynı canlı yazılar ve rozetler.
+   Ölçü: --s2u (1376x768 referansın bir pikseli, ui-hub.js yazar); mobilde dokunma hedefi en az 44 px, yazı en az 11 px.
+   Bazı teslim parçaları kaynak sayfadan kesilirken komşu parçadan kıymık almış ya da sağdan kırpılmış: kıymık CSS'te kırpılır
+   (background-size/position), sağı kesik madalyon sol yarısının aynası ile tamamlanır. Görsel yeniden kodlanmaz. */
+
+html.h21.sehir2[data-sehir2] {
+  --h21-top: max(36px, calc(var(--s2u) * 64));            /* üst şerit */
+  --h21-pf: max(50px, calc(var(--s2u) * 104));            /* portre halkası */
+  --h21-lvw: max(40px, calc(var(--s2u) * 60));            /* "Sv.N" sütunu */
+  --h21-bar: max(84px, calc(var(--s2u) * 150));           /* can / mana çubuğu */
+  --h21-cap: max(26px, calc(var(--s2u) * 42));            /* kaynak hapı yüksekliği */
+  --h21-capw: max(98px, calc(var(--s2u) * 190));
+  --h21-rb: max(44px, calc(var(--s2u) * 64));             /* sol ray kutusu (dokunma) */
+  --h21-rm: max(38px, calc(var(--s2u) * 58));             /* madalyon görseli */
+  --h21-dp: max(50px, calc(var(--s2u) * 94));             /* alt menü adımı */
+  --h21-dw: min(calc(var(--h21-dp) - 4px), max(44px, calc(var(--s2u) * 84))); /* elmas genişliği */
+  --h21-svw: max(130px, calc(var(--s2u) * 268));          /* SAVAŞ */
+  --h21-xp: max(16px, calc(var(--s2u) * 26));             /* XP çubuğu */
+  --h21-ph: max(24px, calc(var(--s2u) * 40));             /* bina levhası */
+  --h21-ivory: #f5ebd4; --h21-gold: #e4c17a; --h21-gold2: #9e7a42;
+}
+html.h21.sehir2[data-sehir2][data-faction="sancak"] { --h21-glow: rgba(74, 152, 245, .55); --h21-banw: 1.0065; --h21-svar: 2.874; --h21-svcw: 1.0219; }
+html.h21.sehir2[data-sehir2][data-faction="ocak"] { --h21-glow: rgba(232, 76, 46, .55); --h21-banw: 1.2129; --h21-svar: 3.231; --h21-svcw: 1; }
+
+/* ---------- 1. Üst şerit (+ ortada logo armasi, yer varsa) ---------- */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud { container-type: size; container-name: h21; }
+/* Şerit #hud'un kendi katmanında: bina levhalarının (z 20) altında, HUD'un (.s2hud z 30) altında. Levhalar JS'te şeridin altına sıkıştırılır
+   (ui-hub.js h21EtiketAlt); levhanın 44 px dokunma kutusunun üst payı şeride taşarsa dokunuşu levha alır. */
+html.h21.sehir2[data-sehir2] #game #hud:has(> .s2hud)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--sat, 0px) + var(--h21-top)); background: var(--h21-topbar) center bottom / 100% 100% no-repeat; box-shadow: 0 3px 8px #0009; pointer-events: auto; z-index: 19; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud::after { content: ""; position: absolute; left: 50%; top: calc(var(--sat, 0px) + 1px); height: calc(var(--h21-top) - 2px); aspect-ratio: 418 / 172; transform: translateX(-50%); background: var(--h21-crest) center / contain no-repeat; filter: drop-shadow(0 2px 3px #000a); pointer-events: none; z-index: -1; }
+@container h21 (max-width: 799px) { html.h21.sehir2[data-sehir2] #game #hud > .s2hud::after { display: none; } }
+
+/* Portre: oyuncunun gerçek portresi (avatarImg) halkın içinde; halka üstte */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-pf { left: calc(var(--sal, 0px) + 4px); top: calc(var(--sat, 0px) + 1px); width: var(--h21-pf); height: var(--h21-pf); background: none; filter: drop-shadow(0 3px 5px #000b); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-pf::before { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--h21-ring) 93.33% 12.5% / 115.79% 104.21% no-repeat; pointer-events: none; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-av { left: 14.2%; top: 14.6%; width: 72.6%; z-index: 1; background: #0b0f18; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-lv { left: calc(100% + 8px); right: auto; bottom: auto; top: calc(var(--h21-top) * .54); width: var(--h21-lvw); text-align: left; font: 700 max(11px, calc(var(--s2u) * 18))/1.1 Georgia, 'Times New Roman', serif !important; color: var(--h21-gold); white-space: nowrap; text-shadow: 0 1px 2px #000; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-nm { left: calc(var(--sal, 0px) + 12px + var(--h21-pf)); top: calc(var(--sat, 0px) + var(--h21-top) * .1); max-width: calc(var(--h21-lvw) + var(--h21-bar) * 2 + 4px); font: 700 max(13px, calc(var(--s2u) * 23))/1 Georgia, 'Times New Roman', serif; text-transform: none; height: max(14px, calc(var(--s2u) * 25)); display: flex; align-items: center; color: var(--h21-ivory); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-bar { left: calc(var(--sal, 0px) + 12px + var(--h21-pf) + var(--h21-lvw)); top: calc(var(--sat, 0px) + var(--h21-top) * .55); width: var(--h21-bar); height: max(14px, calc(var(--s2u) * 22)); padding: 0; border-radius: 99px; border: 1px solid var(--h21-gold2); background: #05070bcc; box-shadow: inset 0 1px 3px #000; overflow: hidden; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-bar::before { content: ""; position: absolute; inset: 1px; border-radius: 99px; background: linear-gradient(180deg, #e0484a, #8f1518); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-mp { left: calc(var(--sal, 0px) + 16px + var(--h21-pf) + var(--h21-lvw) + var(--h21-bar)); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-mp::before { background: linear-gradient(180deg, #4f8ff0, #173f93); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-bar span { position: relative; white-space: nowrap; letter-spacing: -.01em; font: 600 max(11px, calc(var(--s2u) * 15))/1 Inter, sans-serif !important; }
+
+/* Halk sancağı (arma G8): şeritten sarkar */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-sancak { left: calc(var(--sal, 0px) + 22px + var(--h21-pf) + var(--h21-lvw) + var(--h21-bar) * 2); top: calc(var(--sat, 0px) - 2px); width: max(30px, calc(var(--s2u) * 52)); height: auto; aspect-ratio: 155 / 220; background: var(--h21-banner) 0 0 / calc(var(--h21-banw) * 100%) 100% no-repeat; z-index: 1; }
+
+/* Premium ve deneme şeridi: şeridin altında, portrenin sağında */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-prem { left: calc(var(--sal, 0px) + var(--h21-pf) + 8px); top: calc(var(--sat, 0px) + var(--h21-top) + 4px); width: max(160px, calc(var(--s2u) * 270)); height: max(24px, calc(var(--s2u) * 38)); padding: 0 12px 0 14px; gap: 6px; background: var(--h21-pill) center / 100% 100% no-repeat; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-prem::before { background: var(--h21-gold); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-prem > b { color: var(--h21-ivory); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-prem > i { color: var(--h21-gold); }
+/* Deneme şeridi (yalnız geliştirme derlemesi): hava hapının altında, sağda — orta üstteki Kral levhasıyla çakışmaz */
+html.h21.sehir2[data-sehir2] #game #hud > .dev { --e: calc((var(--h21-top) - var(--h21-cap)) / 2); left: auto !important; right: calc(var(--sar, 0px) + 10px) !important; top: calc(var(--sat, 0px) + var(--e) + var(--h21-cap) + max(var(--e), 44px - var(--h21-cap) - var(--e)) + 2px + max(26px, calc(var(--s2u) * 40)) + 4px) !important; }
+
+/* ---------- 2. Kaynak hapları (enerji, akçe, yakut) şeritte; hava/sunucu hapı altında ---------- */
+/* Dokunma: hap şeridin tepesinden 44 px'e dek, hava hapı onun hemen altından başlar (iki alan çakışmaz) */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-res { --e: calc((var(--h21-top) - var(--h21-cap)) / 2); right: calc(var(--sar, 0px) + 8px); top: calc(var(--sat, 0px) + var(--e)); gap: calc(max(var(--e), 44px - var(--h21-cap) - var(--e)) + 2px); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-caps > .s2-cap::after { inset: calc(-1 * var(--e)) 0 calc(-1 * max(var(--e), 44px - var(--h21-cap) - var(--e))); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv > :is(.ph-main, .ph-srv)::after { inset: -2px 0 min(0px, calc(max(26px, var(--s2u) * 40) - 42px)) !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-caps { gap: max(8px, calc(var(--s2u) * 14)); margin-right: 0; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap,
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap:first-child,
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap:nth-child(2) { width: var(--h21-capw); height: var(--h21-cap); border: 0; border-image: none; padding: 0 calc(var(--h21-cap) * .95) 0 calc(var(--h21-cap) * 1.05); justify-content: center; background: var(--h21-pill) center / 100% 100% no-repeat; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap::before { content: ""; position: absolute; left: calc(var(--h21-cap) * -.22); top: 50%; height: calc(var(--h21-cap) * 1.08); transform: translateY(-50%); background: right 0 / calc(var(--cw) * 100%) 100% no-repeat; filter: drop-shadow(0 1px 2px #000c); pointer-events: none; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap-akce::before { background-image: var(--h21-akce); --cw: 1.4118; aspect-ratio: 68 / 84; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap-yakut::before { background-image: var(--h21-yakut); --cw: 1.3151; aspect-ratio: 73 / 80; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap-enerji::before { background-image: var(--h21-enerji); --cw: 1.1707; aspect-ratio: 82 / 93; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap > b { flex: 1 1 auto; text-align: center; font: 600 max(11px, calc(var(--s2u) * 19))/1 Inter, sans-serif !important; color: var(--h21-ivory); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap-enerji > b { color: var(--h21-ivory); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap > em { right: calc(var(--h21-cap) * .12); width: calc(var(--h21-cap) * .74); height: calc(var(--h21-cap) * .74); font-size: 0; color: transparent; text-shadow: none; background: var(--h21-plus) center / contain no-repeat; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv { width: max(196px, calc(var(--s2u) * 360)); height: max(26px, calc(var(--s2u) * 40)); --hh: max(26px, calc(var(--s2u) * 40)); background: var(--h21-pill) center / 100% 100% no-repeat; filter: drop-shadow(0 2px 4px #000a); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv::before,
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv::after { display: none; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv .ph-main { padding-left: max(10px, calc(var(--s2u) * 18)); gap: 6px; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv .ph-ico { width: max(20px, calc(var(--s2u) * 32)); height: max(18px, calc(var(--s2u) * 28)); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv .ph-srv { margin: 0; border-left: 1px solid !important; border-image: linear-gradient(transparent 22%, var(--h21-gold2) 22% 78%, transparent 78%) 1 !important; padding: 0 max(12px, calc(var(--s2u) * 22)) 0 max(8px, calc(var(--s2u) * 14)); gap: 6px; }
+
+/* ---------- 3. Sol ray: madalyon + simge (Menü=çark, Duyurular=çan, Posta=mektup, Rehber=soru, Harita=iğne) ---------- */
+/* Teslim madalyonu sağdan kesik (118 px; tam çember 156 px, eksen x=79,5): düğme kendi zemininde sol yarıyı, ::before'da aynasını çizer */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-lr { left: calc(var(--sal, 0px) + 2px); top: calc(var(--sat, 0px) + var(--h21-top) + 4px + max(24px, calc(var(--s2u) * 38)) + 4px); gap: 0; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb { --o: calc((var(--h21-rb) - var(--h21-rm)) / 2); width: var(--h21-rb); height: var(--h21-rb); background: var(--h21-medal) calc(var(--o) - var(--h21-rm) * 1.5 / 156) calc(var(--o) - var(--h21-rm) * 1.5 / 156) / calc(var(--h21-rm) * 118 / 156) calc(var(--h21-rm) * 160 / 156) no-repeat; filter: drop-shadow(0 2px 3px #000c); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb::before { content: ""; position: absolute; left: 50%; top: var(--o); width: calc(var(--h21-rm) / 2); height: var(--h21-rm); background: var(--h21-medal) calc(var(--h21-rm) * -1.5 / 156) calc(var(--h21-rm) * -1.5 / 156) / calc(var(--h21-rm) * 118 / 156) calc(var(--h21-rm) * 160 / 156) no-repeat; transform: scaleX(-1); pointer-events: none; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb::after { content: ""; position: absolute; inset: calc(var(--o) + var(--h21-rm) * .21); background: var(--ic) center / contain no-repeat; filter: drop-shadow(0 1px 1px #000); pointer-events: none; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb:active { transform: none; background-image: var(--h21-medal-p); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb:active::before { background-image: var(--h21-medal-p); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb:active::after { transform: scale(.92); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-menu { --ic: var(--h21-gear); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-duyuru { --ic: var(--h21-bell); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-posta { --ic: var(--h21-mail); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-rehber { --ic: var(--h21-help); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-harita { --ic: var(--h21-pin); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb .badge { top: calc(var(--o) - 3px); right: calc(var(--o) - 5px); z-index: 2; }
+/* İlk Alım (varsa): rayın yanında aynı madalyon, simgesi oyunun kendi hediye glifi */
+html.h21.sehir2[data-sehir2] #game #hud > .srail { left: calc(var(--sal, 0px) + 4px + var(--h21-rb)) !important; top: calc(var(--sat, 0px) + var(--h21-top) + 12px + max(24px, calc(var(--s2u) * 38))) !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .srail > .lbtn { --o: calc((var(--h21-rb) - var(--h21-rm)) / 2); width: var(--h21-rb) !important; height: var(--h21-rb) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: var(--h21-medal) calc(var(--o) - var(--h21-rm) * 1.5 / 156) calc(var(--o) - var(--h21-rm) * 1.5 / 156) / calc(var(--h21-rm) * 118 / 156) calc(var(--h21-rm) * 160 / 156) no-repeat !important; filter: drop-shadow(0 2px 3px #000c); }
+html.h21.sehir2[data-sehir2] #game #hud > .srail > .lbtn::before { content: ""; position: absolute; left: 50%; top: var(--o); width: calc(var(--h21-rm) / 2); height: var(--h21-rm); background: var(--h21-medal) calc(var(--h21-rm) * -1.5 / 156) calc(var(--h21-rm) * -1.5 / 156) / calc(var(--h21-rm) * 118 / 156) calc(var(--h21-rm) * 160 / 156) no-repeat; transform: scaleX(-1); pointer-events: none; z-index: 0; }
+html.h21.sehir2[data-sehir2] #game #hud > .srail > .lbtn > i { position: relative; z-index: 1; width: calc(var(--h21-rm) * .5); height: calc(var(--h21-rm) * .5); }
+html.h21.sehir2[data-sehir2] #game #hud > .srail > .lbtn > i::before { display: none !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .srail > .lbtn > i svg { width: 100%; height: 100%; fill: var(--h21-gold); filter: drop-shadow(0 1px 1px #000); }
+html.h21.sehir2[data-sehir2] #game #hud > .srail > .lbtn > span:not(.badge) { display: none; }
+
+/* ---------- 4. Alt menü: halkın elmas çerçevesi + teslim simgesi + canlı etiket ---------- */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-dock { right: calc(var(--sar, 0px) + 6px + var(--h21-svw) + 6px); bottom: calc(var(--sab, 0px) + var(--h21-xp) + 6px); gap: 0; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m { width: var(--h21-dp); height: calc(var(--h21-dw) * 256 / 225 * .84 + 13px); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m > i { left: calc((var(--h21-dp) - var(--h21-dw)) / 2); right: auto; width: var(--h21-dw); height: calc(var(--h21-dw) * 256 / 225); background: var(--h21-diamond) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px #000b); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m > i::before { content: ""; display: block !important; position: absolute; left: 50%; top: 50%; height: 50%; transform: translate(-50%, -54%); background: var(--di) right 0 / calc(var(--cw) * 100%) 100% no-repeat; filter: drop-shadow(0 2px 2px #000c); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m:active > i { background-image: var(--h21-diamond-p); transform: scale(.96); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-karakter { --di: var(--h21-d-karakter); --cw: 1.4222; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-karakter > i::before { aspect-ratio: 90 / 120; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-yetenek { --di: var(--h21-d-yetenek); --cw: 1.3474; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-yetenek > i::before { aspect-ratio: 95 / 120; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-canta { --di: var(--h21-d-canta); --cw: 1.2308; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-canta > i::before { aspect-ratio: 104 / 105; height: 44%; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-gorev { --di: var(--h21-d-gorevler); --cw: 1.1743; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-gorev > i::before { aspect-ratio: 109 / 116; height: 46%; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-klan { --di: var(--h21-d-klan); --cw: 1; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-klan > i::before { aspect-ratio: 80 / 128; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-kervan { --di: var(--h21-d-kervan); --cw: 1.4382; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-kervan > i::before { aspect-ratio: 89 / 107; height: 42%; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m > span:not(.badge) { left: -6px !important; right: -6px !important; bottom: 0; font: 600 max(11px, calc(var(--s2u) * 17))/13px Inter, sans-serif !important; color: var(--h21-gold) !important; letter-spacing: 0; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m .badge { top: calc(var(--h21-dw) * .06); right: calc((var(--h21-dp) - var(--h21-dw)) / 2 - 2px); z-index: 2; }
+
+/* ---------- 5. SAVAŞ: halkın düğmesi (kılıçlar görselde), yazı canlı ---------- */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-savas { right: calc(var(--sar, 0px) + 6px); bottom: calc(var(--sab, 0px) + var(--h21-xp) + 8px); width: var(--h21-svw); height: auto; aspect-ratio: var(--h21-svar); box-sizing: border-box; padding: 0 0 0 calc(var(--h21-svw) * .3); justify-content: center; background: var(--h21-savas) right 0 / calc(var(--h21-svcw) * 100%) 100% no-repeat; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-savas b { font: 900 max(15px, calc(var(--s2u) * 34))/1 Cinzel, Georgia, serif; letter-spacing: .05em; color: #fff6e0; text-shadow: 0 2px 3px #000, 0 0 10px var(--h21-glow); }
+
+/* ---------- 6. XP çubuğu ---------- */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-exp { left: calc(var(--sal, 0px) + 6px); right: calc(var(--sar, 0px) + 6px); bottom: calc(var(--sab, 0px) + 3px); height: var(--h21-xp); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-exp > b { width: max(84px, calc(var(--s2u) * 135)); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-exp > span { height: max(10px, calc(var(--s2u) * 16)); border-color: var(--h21-gold2); background: var(--h21-exp) center / 100% 100% no-repeat; }
+
+/* ---------- 7. Rozetler (mevcut rozet mantığı; yalnız görünüm) ---------- */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .badge { min-width: max(17px, calc(var(--s2u) * 24)) !important; height: max(17px, calc(var(--s2u) * 24)) !important; padding: 0 3px; border: 0; border-radius: 99px; background: var(--h21-badge) center / 100% 100% no-repeat; box-shadow: 0 1px 3px #000c; font: 700 11px/max(17px, calc(var(--s2u) * 24)) Inter, sans-serif !important; color: #fff; text-shadow: 0 1px 1px #000; }
+
+/* ---------- 8. Bina levhaları (başkent, Yemin Pazarı, Klan Obası; .s2y): halkın levhası, yazı canlı ----------
+   Uç süsleri border-image ile gerilmeden korunur; kutu (44 px dokunma) ve konum aynen (levha kutunun ortasında = binanın noktası). */
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) { translate: none; padding: 0 calc(var(--h21-ph) * var(--h21-plq-pad)) !important; filter: drop-shadow(0 2px 3px #000b); }
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me)::before { content: "" !important; display: block !important; position: absolute; inset: auto 0; top: 50%; height: var(--h21-ph); transform: translateY(-50%); box-sizing: border-box; border-style: solid; border-width: 0 calc(var(--h21-ph) * var(--h21-cap-plq)); border-image: var(--h21-plaque) 0 44 fill / 0 calc(var(--h21-ph) * var(--h21-cap-plq)) / 0 stretch; background: none; clip-path: none; z-index: -2; pointer-events: none; }
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me)::after { display: none !important; }
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2t { position: relative; top: calc(var(--h21-ph) * var(--h21-plq-dy, 0)); }
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n { font: 700 clamp(11px, calc(var(--s2u, .5px) * 19), 16px)/1 Georgia, 'Times New Roman', serif !important; color: var(--h21-ivory, #f5ebd4); letter-spacing: .02em; }
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me):hover::before { filter: brightness(1.15) drop-shadow(0 0 6px var(--h21-glow, #fc6)); }
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) .dot { right: calc(var(--h21-ph) * .5); top: calc(50% - var(--h21-ph) * .5 - 3px); }
+html.h21[data-sehir2][data-faction] { --h21-ph: max(24px, calc(var(--s2u, .5px) * 40)); --h21-ivory: #f5ebd4; }
+html.h21[data-sehir2][data-faction="sancak"] { --h21-cap-plq: .423; --h21-plq-pad: .56; --h21-plq-dy: -.06; --h21-glow: rgba(74, 152, 245, .55); }
+html.h21[data-sehir2][data-faction="ocak"] { --h21-cap-plq: .518; --h21-plq-pad: .62; --h21-plq-dy: 0; --h21-glow: rgba(232, 76, 46, .55); }
+
+/* p33-kabul.css yazıları 11 px'e sabitler: büyük ekranda ölçekle büyüsün (en az 11 px kalır) */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap .s2-enr { font: inherit !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-prem > b { font: 500 max(11px, calc(var(--s2u) * 17))/1.1 Inter, sans-serif !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .ph-t > b { font: 500 max(11px, calc(var(--s2u) * 18))/1.1 Inter, sans-serif !important; color: var(--h21-ivory); }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-sv > b { font: 600 max(11px, calc(var(--s2u) * 16))/.95 Inter, sans-serif !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-sv > small { font: 400 max(11px, calc(var(--s2u) * 12))/.95 Inter, sans-serif !important; }
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-exp > b { font: 600 max(11px, calc(var(--s2u) * 16))/1 Inter, sans-serif !important; color: var(--h21-ivory); }
+
+@media (prefers-reduced-motion: reduce) { html.h21.sehir2 #game #hud > .s2hud .s2-m:active > i { transform: none; } }
