@@ -128,3 +128,10 @@ html.k24[data-faction] #win[data-scr="genel"] #page:has([data-a="tcSub"]) .pz-su
   html.k24[data-faction] #win[data-scr="genel"] #page:has([data-a="tcSub"]) .pz-head { margin-bottom: 4px; }
   html.k24[data-faction] #win[data-scr="genel"] #page:has([data-a="tcSub"]) .pz-head + .pz-sub { margin-bottom: 4px; }
 }
+/* P35 kabul (667×375): dar ekranda kart adı ("BİR AVUÇ YAKUT") 71px'lik sütuna 3 satır düşüp "İlk alım" kurdelesinin altında
+   kalıyordu. Resim küçülür, metin sütunu genişler, içerik kurdelenin altından başlar. */
+@media (max-width: 700px) {
+  html[data-faction] #win #page .ypack.yp27c { grid-template-columns: 40px minmax(0, 1fr); column-gap: 4px; padding-top: 20px; }
+  html[data-faction] #win #page .ypack.yp27c > .yp-art { width: 40px; height: 40px; }
+  html[data-faction] #win #page .ypack.yp27c > .ybuy { min-height: 30px; padding: 2px 6px; }
+}

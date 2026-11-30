@@ -588,3 +588,10 @@ html.k24[data-faction][data-faction] #modal .box .btn.portopt b { font: 700 15px
 html.k24[data-faction][data-faction] #modal .box .btn.portopt small { font: 400 11px/1.2 Inter, sans-serif; color: #cdbfa6; text-transform: none; letter-spacing: 0; }
 html.k24[data-faction][data-faction] #modal .box .btn.portopt:not(:disabled):hover, html.k24[data-faction][data-faction] #modal .box .btn.portopt:not(:disabled):active { border-image-source: var(--k-btn1) !important; filter: brightness(1.12); }
 html.k24[data-faction] #modal .box .btn.portopt .ico { filter: drop-shadow(0 1px 2px #000); }
+/* P35 kabul (667×375): Profil başlığında sağ boşluk (168px) + mutlak Güç/Eşya kutuları ad sütununu ~15px'e eziyordu
+   (ad ve rütbe dikine taşıyordu). Dar ekranda kutular akışa girer, yalnız dişli/kapat için yer bırakılır. */
+@media (max-width: 760px) {
+  html.k24.p23 .box.p23p .pp-id { padding-right: 72px; }
+  html.k24.p23 .box.p23p .pp-met { position: static; flex: none; }
+  html.k24.p23 .box.p23p .pp-met > div { width: 76px; }
+}
