@@ -276,3 +276,27 @@ html[data-faction] #win:has(.frame > header > .x.bk) .wbody > nav.tabs:not(.side
 @media (max-width: 760px) {
   html.p23[data-faction] #win[data-scr="vs"] .vs2-pl b { font-size: 12px !important; letter-spacing: .2px !important; word-break: normal !important; overflow-wrap: normal !important; }
 }
+
+/* ===== Menü düzeni (30 Kas, kullanıcı: "Menüleri derli toplu yap, gereksiz tam ekran menü kullanma") =====
+   P35 referanslarında ortada çerçeveli modal olan pencereler (ui-core.js DERLI tablosu → #win.full.derli) ekranı kaplamaz:
+   880×406'da ~%76 × %84, büyük ekranda içerik ölçüsünde (en çok ~1000 × 640 ekran pikseli), dar ekranda (667) okunurluk için
+   %93'e kadar genişler. Pencere üst HUD şeridinin altındaki alanda ortalanır; karartma hafiftir (sahne ve şerit görünür,
+   karartma tıklamayı yakalar → arkadaki HUD'a dokunulmaz, dışarı dokununca kapanır). Çerçeve/başlık/renk halk kurallarından gelir,
+   burada yalnız ölçü ve konum var. Büyük ekranda çerçeve zoom'ludur (--wz): px ölçüler --wz'ye bölünür.
+   Klavye açıkken (html.kb / html.vkb) eski tam ekran klavye kuralı geçerli kalır (yalnız genişlik derli). */
+html[data-faction] #win.win.full.derli:not(.icm-var) { --wc-hud: calc(var(--h21-top, 36px) + var(--sat, 0px)); }
+html[data-faction] #win.win.full.derli:not(.icm-var) > .scrim { background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, .34), rgba(0, 0, 0, .58)); }
+html[data-faction] #win.win.full.derli:not(.icm-var) .frame {
+  --wc-w: max(min(calc(var(--lw) * .76), 1000px), min(calc(var(--lw) * .93), 620px));
+  width: calc(var(--wc-w) / var(--wz, 1)) !important;
+}
+html[data-faction]:not(.kb):not(.vkb) #win.win.full.derli:not(.icm-var) .frame {
+  --wc-h: min(calc(var(--lh) * .84), calc(var(--lh) - var(--wc-hud) - 14px), 640px);
+  height: calc(var(--wc-h) / var(--wz, 1)) !important;
+  top: calc(50% + var(--wc-hud) / 2 / var(--wz, 1));
+}
+/* 667×375 sınıfı (html.narrow): içerik sütunu dar, sabit yerleşimli ekranlar (Taş Yemini, Kader Çarkı, Premium) için şeridin altındaki
+   bütün yükseklik kullanılır (375'te 315 → 331 px); şerit yine görünür. */
+html.narrow[data-faction]:not(.kb):not(.vkb) #win.win.full.derli:not(.icm-var) .frame { --wc-h: calc(var(--lh) - var(--wc-hud) - 8px); }
+/* Derli pencerede içerik sütunu 667'deki tam pencereyle aynı darlıkta: dar ekranın "kısalan bilgi iki satıra kırılır" kuralı burada da geçerli */
+html[data-faction] #win.derli .mon .minfo .kv > div { white-space: normal !important; text-overflow: clip !important; }

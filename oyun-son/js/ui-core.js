@@ -261,6 +261,13 @@ const EMB = [['Örs', 'ors'], ['Görev', 'defter'], ['Günlük Görevler', 'deft
   ['Klan', 'flama'], ['Hisar', 'flama'], ['Taş Yemini', 'flama'], ['Sancak Savaşı', 'flama'], ['Otağ', 'flama'], ['Meydan', 'flama'], ['Canlı Meydan', 'flama'], ['Şan Divanı', 'flama'], ['Sıralama', 'flama']];
 const embOf = t => { const e = EMB.find(([p]) => String(t).startsWith(p)); const u = e && g5url(e[1] === 'flama' ? 'flama-' + (S?.faction === 'sancak' ? 'sancak' : 'ocak') : e[1]); return u ? `<img class="wemb" src="${u}" alt="" aria-hidden="true">` : ''; };
 const SCR = { 'Çanta': 'canta', 'Karakter': 'karakter', 'Görevler': 'gorev', 'Görev Defteri': 'gorev', 'Takvim': 'gorev', 'Klan Karargâhı': 'klan', 'Sıralama': 'siralama', 'Meydan': 'siralama', 'Başarımlar': 'basarim' };
+// Menü düzeni (30 Kas, kullanıcı: "gereksiz tam ekran menü kullanma"): P35 referanslarında ortada çerçeveli modal olan, içeriği buna
+// elveren pencereler 'derli' sınıfı alır (css/p33-kabul.css sonundaki tek blok: ölçü, konum, hafif karartma; üst HUD şeridi görünür).
+// Eşleşme düz başlıkla (tam ya da 'önek ' ile); cfg.derli true/false tabloyu ezer. Karakter/Çanta/Yetenek, harita, pazar/mağaza ızgaraları,
+// iç mekânlar (icm-var), savaş ve Kapı/Meydan gibi yoğun ekranlar tam kalır. Ayrıntı: docs/fable/MENU_DUZENI.md
+const DERLI = ['Posta', 'Arkadaşlar', 'Bildirimler', 'Duyurular', 'Takvim', 'Sıralama', 'Ayarlar', 'Sohbet', 'Premium', 'Kader Çarkı', 'Yakut Al',
+  'Meydan Sezonu', 'Taş Yemini', 'Başarımlar', 'Ansiklopedi', 'Destan', 'Kristal Nöbeti', 'Sorun / Teknik Destek', 'Tüccar'];
+const derliMi = w => (typeof w.derli === 'boolean' ? w.derli : (t => DERLI.some(k => t === k || t.startsWith(k + ' ')))(plainTitle(w.title)));
 function drawWin() {
   // Aynı pencere açıksa kabuğu yıkma: yalnız sekme çubuğunu yerinde güncelle (titreme olmasın)
   const key = W.title + '|' + (W.back || '') + '|' + (W.tabs ? 1 : 0) + (W.scr || '');
@@ -271,7 +278,7 @@ function drawWin() {
   }
   win._key = key;
   win.dataset.scr = W.scr || SCR[W.title] || 'genel'; // Aşama 5: ekran kimliği (css/v24-asama5.css büyük pencere ve tema)
-  win.className = 'win full'; // 22 Kas (kullanıcı): bütün pencerelerde sekmeler solda (eski 'top' seçeneği yok sayılır)
+  win.className = derliMi(W) ? 'win full derli' : 'win full'; // 22 Kas (kullanıcı): bütün pencerelerde sekmeler solda (eski 'top' seçeneği yok sayılır)
   win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}">‹</button>` : ''}${embOf(W.title)}<h2>${W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin">✕</button></header>
     <div class="wbody">${W.tabs ? `<nav class="tabs">${tabsHtml()}</nav>` : ''}<section class="page" id="page"></section></div></div>`;
   hooks.icmWin?.(win, W); // P30: iç mekân sahnesi (js/ic-mekan.js); mekânı olmayan pencerede hiçbir şey yapmaz
