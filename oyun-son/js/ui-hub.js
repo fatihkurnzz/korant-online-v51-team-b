@@ -208,6 +208,25 @@ function planNudges() {
   }
   for (const l of L) { const n = nudges[l.id] || (nudges[l.id] = { x: 0, y: 0, tx: 0, ty: 0 }); n.tx = l.dx; n.ty = l.dy; }
 }
+/** V51 HUD V2.1 (css/v51-hud21.css): bina levhalarının yeri. Levha binanın noktasında kalır; yalnız gerekirse en kısa yoldan kaydırılır:
+ *  üst şeridin altına, ekranın içine, sol rayın (ve İlk Alım düğmesinin) sağına; yan yana iki levha birbirinden yatayda ayrılır (en çok 48 px).
+ *  Sonuç el._h21 = [x, y] (levha merkezi, binanın noktası gibi). Şerit yoksa (HUD V2.1 kapalı) hiçbir şey yapmaz ve false döner. */
+function h21Yerlesim() {
+  const s2 = hud.querySelector('.s2hud'), st = getComputedStyle(hud, '::before');
+  const L = [...hud.querySelectorAll('#blabels .blabel.s2y')].filter(el => el.getClientRects().length && posOf(el.dataset.id));
+  if (!s2 || !L.length || !document.documentElement.classList.contains('h21') || getComputedStyle(s2).display === 'none' || st.content === 'none') { for (const el of L) el._h21 = null; return false; }
+  const W = hud.clientWidth, ph = parseFloat(getComputedStyle(L[0], '::before').height) || 24, top = (parseFloat(st.height) || 0) + ph / 2 + 3, MAX = 48, GAP = 4;
+  const keep = [...hud.querySelectorAll('.s2hud > .s2-lr, #hud > .srail')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect());
+  const it = L.map(el => { const p = posOf(el.dataset.id); return { el, w: el.offsetWidth, x0: p.x, x: p.x, y: Math.max(p.y, top) }; });
+  const sinir = t => { t.x = Math.min(Math.max(t.x, t.x0 - MAX, t.w / 2 + GAP), t.x0 + MAX, W - t.w / 2 - GAP);
+    for (const k of keep) if (t.y + ph / 2 > k.top && t.y - ph / 2 < k.bottom && t.x - t.w / 2 < k.right + GAP) t.x = k.right + GAP + t.w / 2; };
+  it.forEach(sinir);
+  for (let tur = 0; tur < 3; tur++) { it.sort((a, b) => a.x - b.x);
+    for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], b = it[j];
+      if (Math.abs(a.y - b.y) >= ph + 2) continue; const ov = a.x + a.w / 2 + GAP - (b.x - b.w / 2); if (ov > 0) { a.x -= ov / 2; b.x += ov / 2; sinir(a); sinir(b); } } }
+  for (const t of it) t.el._h21 = [t.x, t.y];
+  return true;
+}
 // Karakter portalın önünde durur
 const HERO_SPOT = [[0, 2.8]]; // 19 Kas: kapının önünde ortada, biraz ileride (sohbet kutusu sola uzadı)
 export function showHub() {
@@ -219,15 +238,16 @@ export function showHub() {
   const carsi = PLACE.cur === 'carsi', klan = PLACE.cur === 'klan';
   if (hub2dOn()) { // 22 Kas: klan toprağı da 2B (GPT Klan Otağı haritası) // 20 Kas Aşama 3: 2B başkent (21 Kas: Yemin Pazarı da 2B) — şehir resmi + dokunma alanları; 3B sahne çizilmez (pil)
     hideTown(); anchors = {}; show2d(carsi ? 'carsi' : klan ? 'klan-' + (S.faction === 'ocak' ? 'ocak' : 'sancak') : S.faction); RENDER.off = true; nudges = {};
-    let f2 = 0;
+    let f2 = 0, h21 = false;
     setUpdater(() => {
-      if (++f2 > 1 && f2 % 6 === 2) planNudges();
+      if (++f2 > 1 && f2 % 6 === 2) { planNudges(); h21 = h21Yerlesim(); }
       for (const el of hud.querySelectorAll('.blabel')) {
         const p = posOf(el.dataset.id), n = nudges[el.dataset.id];
         if (!p) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
         if (el.style.display === 'none') el.style.display = '';
         if (n) { n.x += (n.tx - n.x) * 0.5; n.y += (n.ty - n.y) * 0.5; }
-        const tf = `translate(${Math.round((p.x + (n ? n.x : 0)) * 2) / 2}px, ${Math.round((p.y + (n ? n.y : 0)) * 2) / 2}px) translate(-50%,-100%)`;
+        const [x, y] = h21 && el._h21 ? el._h21 : [p.x, p.y]; // V51 HUD V2.1: levha şeridin altında, ekranın içinde, raydan ve komşusundan ayrık (h21Yerlesim)
+        const tf = `translate(${Math.round((x + (n ? n.x : 0)) * 2) / 2}px, ${Math.round((y + (n ? n.y : 0)) * 2) / 2}px) translate(-50%,-100%)`;
         if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
       }
     });
@@ -397,10 +417,13 @@ async function s2Images() {
   const f = document.documentElement.dataset.faction === 'sancak' || (!document.documentElement.dataset.faction && S?.faction === 'sancak') ? 'sancak' : 'ocak';
   if (f === s2Fac) return; s2Fac = f;
   try {
-    const m = (await (f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js'))).default;
+    // V51 HUD V2.1: halkın parçaları (js/v51-hud21-png.js, teslim baytları aynen) aynı stil bloğuna --h21-<ad> olarak yazılır; iki paket birlikte beklenir (yarım giydirilmiş kare yok)
+    const [m, h21] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), import('./v51-hud21-png.js').then(x => x.default).catch(() => null)]);
     if (s2Fac !== f) return;
     let st = document.getElementById('s2-img'); if (!st) { st = document.createElement('style'); st.id = 's2-img'; document.head.appendChild(st); }
-    st.textContent = 'html{' + Object.entries(m).filter(([k, v]) => typeof v === 'string' && k !== 'bg' && !S2_SPRITE.test(k)).map(([k, v]) => `--s2-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`).concat(`--s2-bg:url(${S2_BG[f]})`).join(';') + '}'; // P29: başkent sahnesi sahneler/ (Işınlanma menüsü kartı); canlı sprite anahtarları değişkene yazılmaz
+    const h21v = h21 ? Object.entries({ ...h21.ortak, ...h21[f] }).map(([k, v]) => `--h21-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`) : [];
+    st.textContent = 'html{' + Object.entries(m).filter(([k, v]) => typeof v === 'string' && k !== 'bg' && !S2_SPRITE.test(k)).map(([k, v]) => `--s2-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`).concat(`--s2-bg:url(${S2_BG[f]})`, h21v).join(';') + '}'; // P29: başkent sahnesi sahneler/ (Işınlanma menüsü kartı); canlı sprite anahtarları değişkene yazılmaz
+    document.documentElement.classList.toggle('h21', !!h21); // css/v51-hud21.css yalnız parçalar yüklüyse devreye girer (yoksa önceki şehir2 görünümü kalır)
   } catch { s2Fac = ''; }
 }
 if (SEHIR2) try { // --s2u: bir referans pikseli (1376x768 kompozisyon); yükseklikten, dar-uzun ekranda genişlikten
