@@ -7,6 +7,7 @@ import { yukle, oyuncu, savas, T0, PATHS8, arg, list, wilson } from './ortak.mjs
 const [root, outPath] = process.argv.slice(2);
 const M = await yukle(root);
 if (process.env.ENDPATH) Object.assign(M.SOLO.endPath, JSON.parse(process.env.ENDPATH));
+if (process.env.KULEOVR) Object.assign(M.KULE, JSON.parse(process.env.KULEOVR)); // pve3 deney: kat ölçeği bellekte
 const MODE = arg('MODE', 'kule'), N = +arg('N', 16), OFF = +arg('OFF', 7400000);
 const floors = list('FLOORS', MODE === 'kule' ? '40,50,60,70,80,90,100,110' : '51,52,53,54,55,56,57,58,59,60').map(Number);
 const out = [];

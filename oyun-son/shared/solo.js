@@ -86,6 +86,21 @@ export const SOLO = {
     nisanci: { atk: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.12], [50, 0.8], [65, 0.97]], mag: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.12], [50, 0.8], [65, 0.97]] },
     boran:   { atk: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.83], [50, 0.55], [65, 0.51]], mag: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.83], [50, 0.55], [65, 0.51]] },
   },
+  // pve3 (2026-12-01) Dünya Baskını hasar payı düzeltmesi (yalnız baskin; eventPath'in üstüne, atk ve büyü gücü). Kök neden: yollar
+  // arası hasar farkı (Sv 65 Nadir +7: Sur 0,55, Büyübozan 0,37 boss canı) Köz'ün %50 hasar eşiğinde 0–81 puanlık Köz farkına
+  // dönüşüyordu (eşik ve ödül miktarı değişmedi). Oran: Standart +4 ve Nadir +7 ortalama hasar oranlarının geometrik ortası (N=64,
+  // ayar tohumu OFF 7610000). Oba Avı ayrı tutuldu: ortak eventPath'e yazılan ilk deneme onda yayılımı artırdı (doğrulama 9500000).
+  baskinPath: {
+    otaci:   [[25, 1], [30, 0.925], [50, 0.998], [65, 0.989]],
+    bozan:   [[25, 1], [30, 1.075], [50, 1.077], [65, 1.101]],
+    sur:     [[25, 1], [30, 0.935], [50, 0.94], [65, 0.884]],
+    agu:     [[25, 1], [30, 0.946], [50, 0.874], [65, 0.992]],
+    alaz:    [[25, 1], [30, 1.159], [50, 1.172], [65, 1.138]],
+    yaran:   [[25, 1], [30, 0.949], [50, 0.971], [65, 0.962]],
+    nisanci: [[25, 1], [30, 0.927], [50, 0.969], [65, 0.98]],
+    boran:   [[25, 1], [30, 1.168], [50, 1.085], [65, 1.034]],
+  },
+
   // Fable PvE (2026-11-30): oyun sonu Haydut payı. Sv 55–65'te eşit bütçeli eşyayla Kül Kulesi, Yeraltı Ocağı kor katları,
   // Çetin/Yaman kademe, Gök Yarığı ve Mühürlü Oda'da Ağu ile Nişancı öbür altı uzmanlığın çok gerisindeydi (ölçüm ve
   // bağımsız doğrulama: test/pve/, docs/fable/PVE_TOPLU_SAVAS.md). Yalnız END_MODES'ta, sınıf/yol payının üstüne çarpılır;
@@ -103,6 +118,12 @@ export const SOLO = {
     alaz:    { hp: [[30, 1.6], [50, 1.7], [65, 1.8]], def: [[30, 1.6], [50, 1.7], [65, 1.8]] },
     boran:   { hp: [[30, 1.6], [50, 1.67], [65, 1.68]], def: [[30, 1.6], [50, 1.67], [65, 1.68]] },
   },
+  // pve3 (2026-12-01) Kül Kulesi element payı. Kök neden: kulenin yaratık havuzu (Küllerin Tarikatı, 15 aile) 9/15 yıldırıma, 6/15
+  // ateşe zayıf (zones.js MOBS.w; zayıflık +%25, battle.js WEAK_MULT); uzmanlık tabloları bölgelerde ayarlandı ve orada yıldırım
+  // zayıflığı yaratıkların ~%19'u. Boran kulede vuruşlarının ~%60'ında zayıflık bulur (bölgede ~%19): ortalama hasar payı
+  // 1,15 / 1,05 ≈ 1,09 fazla. Yalnız kule, yalnız büyü gücü (zayıflığa giren hasar). Not: Boran merdivende büyü gücüne az duyarlı
+  // (×0,72 bile ~14 kat); kalan üstünlük denetimden (sersemletme) geliyor olabilir, açık kayıt (PVE_TOPLU_SAVAS_3.md E).
+  kulePath: { boran: { mag: 0.91 } },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
   mode: { well: 0.65, rift: 1.15, akin: 0.6, depth: 1.2, seal: 1, kule: 1.2 }, // sürüm 12: 6 yetenek + iksirle Gök Yarığı ve Yeraltı Ocağı %100e çıktı; yükseltildi
@@ -119,9 +140,23 @@ export function soloHero(u, mode, path) {
   if (P) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * (Array.isArray(P[k]) ? lerp(P[k], u.lvl || 1) : P[k]));
   const E = END_MODES.has(mode) ? SOLO.endPath[path] : null;
   if (E) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (E[k]) o[f] = Math.max(1, r(o[f] * lerp(E[k], u.lvl || 1)));
+  const K = mode === 'kule' ? SOLO.kulePath[path] : null; // pve3: Kül Kulesi element payı
+  if (K) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (K[k]) o[f] = Math.max(1, r(o[f] * K[k]));
   const M = mode === 'well' ? SOLO.wellPath[path] : mode === 'akin' ? SOLO.akinPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
+  const BP = mode === 'baskin' && SOLO.baskinPath[path]; // pve3: Dünya Baskını hasar payı
+  if (BP) { const f = lerp(BP, u.lvl || 1); if (f !== 1) { o.atk = r(o.atk * f); o.mag = r((o.mag || 0) * f); } }
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
+}
+// pve3 (2026-12-01) Yaman (kademe 2) boss aşaması uzmanlık payı. Kök neden: Büyübozan'ın hasarı lanet ağacının süren/zayıflatan
+// etkilerinden gelir; Yaman boss dalgası (yarış disiplini, 110 tur öfke) iki can süngeri (Kara Ağaç Hayaleti siperle, Kral 44 bin can)
+// taşıdığından Büyübozan hem öfkeye kadar bitiremiyor hem de temel vuruşa düşüp (mana) ölüyordu: Nadir +5 eşyada 2-25@2
+// zafer %19 (öbür yollar %90–100). Yalnız Yaman boss'u (stage, tier 2, race); can, saldırı ve büyü gücü. Ayar:
+// docs/fable/kanit/pve3 (ayar OFF 7600000, N=48; doğrulama OFF 9500000), docs/fable/PVE_TOPLU_SAVAS_3.md.
+export const YAMAN_BOSS_PATH = { bozan: 1.15 };
+export function yamanBossHero(u, path) {
+  const f = path && u?.cls ? YAMAN_BOSS_PATH[path] : null;
+  return !f || f === 1 ? u : { ...u, maxHp: Math.max(1, r(u.maxHp * f)), atk: r(u.atk * f), mag: r((u.mag || 0) * f) };
 }
 // Avcı Seferi derin rota uzmanlık payı (modes.js well.build; yalnız route[2] = 1). Savaş kaydına yazılır: eski kayıtlar etkilenmez.
 export function avciDeepHero(u, path) {

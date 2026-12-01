@@ -33,6 +33,9 @@ export function kuleWaves(rand, f) {
   const lvl = GAME.maxLevel, S = kuleScale(f), pool = CULT();
   const mob = (rank = 'n') => sc(mobUnit(pickFrom(rand, pool), lvl, rank), S.hp, S.atk);
   if (!isBossFloor(f)) return [[mob('e'), mob(), mob(), mob()], [mob('e'), mob('e'), mob(), mob()]];
-  const boss = { ...sc(mobUnit('bozdag', lvl), KULE.bossHp * S.hp, KULE.bossAtk * S.atk), name: adsizName(f), cult: true };
+  // pve3 (2026-12-01): adsız, Tarikat Lideri'nin gövdesini alır ama onun element profilini (ateşe zayıf; kılıç/yay %10, buz %15
+  // direnç) almaz. Kök neden: bu profil adsız katlarında Alazcı'ya +%25, Sur/Yaran ve Haydut yaylarına −%10 veriyordu; kat ölçeği
+  // (can +%4/kat) sabit hasar farkını 15–40 katlık %50 zafer farkına çeviriyordu (PVE_TOPLU_SAVAS_3.md E).
+  const boss = { ...sc(mobUnit('bozdag', lvl), KULE.bossHp * S.hp, KULE.bossAtk * S.atk), name: adsizName(f), cult: true, weak: null, res: {} };
   return [[sc(mob('e'), 0.92, 0.88), sc(mob(), 0.92, 0.88), sc(mob(), 0.92, 0.88)], [sc(mob(), 0.92, 0.88), boss, sc(mob(), 0.92, 0.88)]];
 }
