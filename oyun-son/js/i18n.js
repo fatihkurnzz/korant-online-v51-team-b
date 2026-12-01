@@ -379,7 +379,9 @@ function attrs(el) {
     const v = el.getAttribute(a);
     if (!rec) ASRC.set(el, rec = {});
     if (!rec[a] || rec[a][1] !== v) rec[a] = [v, v];
-    const out = cur === SOURCE_LANG ? rec[a][0] : tr(rec[a][0]);
+    // SON (F-004): bağlam kuralı öznitelikte de geçerli (karakter oluşturmada ten rengi title="Açık" → Light, "On" değil)
+    let out = rec[a][0];
+    if (cur !== SOURCE_LANG) { const C = DICT[cur]?.ctx, rules = C?.size ? C.get(norm(out)) : null, hit = rules && rules.find(r => el.closest(r[0])); out = hit ? hit[1] : tr(out); }
     rec[a][1] = out;
     if (out !== v) el.setAttribute(a, out);
   }

@@ -1,0 +1,1388 @@
+{
+ "trSayi": 90,
+ "trHepsi": [
+  "@title: Akçe",
+  "Akçe earned from Market sales: 5,000",
+  "Otağ Regular",
+  "Weeks you voted in the Başbuğ election: 1",
+  "Weeks as your faction's Başbuğ: 1",
+  "300 Akçe",
+  "400 Akçe",
+  "2,500 Akçe",
+  "10,000 Akçe",
+  "Akçe",
+  "DemirYürek",
+  "BozDoğan",
+  "TunçYürek",
+  "TunçŞahin",
+  "ÇelikErdem",
+  "TunçPusat",
+  "TunçTekin",
+  "YalınBilek",
+  "YamanŞahin",
+  "KaraYürek",
+  "YalınBora",
+  "SarpDoğan",
+  "UzunDoğan",
+  "KocaDoğan",
+  "DeliŞahin",
+  "Yalın Raiders",
+  "Battle Akçe +8%",
+  "When a new Başbuğ is elected, a decree is issued, a stipend arrives or zones change hands",
+  "500 Akçe",
+  "Otağ, Başbuğ and Zones",
+  "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar",
+  "Elentha: The human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus \"White Stone\": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: Elentha Ak Kulel",
+  "Population balance: when the population gap between the races exceeds 5%, the minority race automatically gets \"Bounty\": +15% XP · +10% Akçe (on battle and quest earnings). If one race exceeds 120% of",
+  "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia",
+  "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 11 Yakut and Ak",
+  "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).",
+  "Tepegöz",
+  "Akçe earned from Market sales: 5,000 · per tier Defense +0.5%",
+  "Weeks you voted in the Başbuğ election: 1 · per tier Defense +0.5%",
+  "Weeks as your faction's Başbuğ: 1 · per tier Health +0.5%",
+  "Battle Akçe +8% · Market tax 4% instead of 5%",
+  "Make Başbuğ",
+  "Bounty +15% XP · +10% Akçe",
+  "60,000 Akçe",
+  "Until week end (Great Expedition, region control, Başbuğ election)",
+  "Otağ",
+  "650 Akçe",
+  "3 Akçe",
+  "Başbuğ",
+  "Each faction elects its Başbuğ once a week. The Başbuğ hands out stipends from the faction treasury, issues decrees and bears the title and its frame for a week.",
+  "Go to the Otağ",
+  "100,000 Akçe",
+  "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember",
+  "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone",
+  "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember",
+  "6,600 Akçe",
+  "AkTuğ",
+  "SarpŞahin",
+  "YalınTimur",
+  "AlpDoğan",
+  "GökAlaz",
+  "40% more Akçe on victory",
+  "Demirdiş",
+  "Otağ · Elentha",
+  "Akçe +15% ·",
+  "Akçe +15%",
+  "Akçe or item drops there. In a tie the zone stays with its holder.",
+  "Weekly payout: 0 / 0 Akçe (0%).",
+  "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.",
+  "Only the Başbuğ hands out stipends.",
+  "The throne is empty this week. You can see every Akçe handed out in the ledger on the Treasury tab.",
+  "the recipient must be another account of the same faction, at least level 20 and 3 days old; the minimum is 100 Akçe. Wait 60 seconds between two stipends and 24 hours for the same recipient. Every st",
+  "GökKaya found a unique item: Ring of Life!",
+  "600 Akçe",
+  "900 Akçe",
+  "KızılErdem",
+  "“Hazine yiğidin hakkıdır.”",
+  "BozYürek",
+  "“Ocağı da ovayı da doyururum.”",
+  "Türkçe",
+  "Türkçe · TR",
+  "Meydanda Şampiyon ligine çıkan var mı",
+  "@title: Binbaşı",
+  "No decrees or stipends yet. See what's happening at the Otağ.",
+  "GökKaya",
+  "@title: Yüzbaşı",
+  "· Akçe +15%",
+  "Akçe +15% (in that zone's stages)",
+  "Creatures have 10% more HP · Creatures have 30% more Defense · 40% more Akçe on victory",
+  "Mine +10% · Akçe -5%"
+ ],
+ "kaynak": {
+  "Akçe earned from Market sales: 5,000": "Pazar satışlarından 5.000 akçe kazan",
+  "Otağ Regular": "Otağ Eri",
+  "Weeks you voted in the Başbuğ election: 1": "Başbuğ seçiminde 1 hafta oy kullan",
+  "Weeks as your faction's Başbuğ: 1": "1 hafta ırkının Başbuğu ol",
+  "300 Akçe": "300 Akçe",
+  "400 Akçe": "400 Akçe",
+  "2,500 Akçe": "2.500 Akçe",
+  "10,000 Akçe": "10.000 Akçe",
+  "Akçe": "Akçe +%30",
+  "DemirYürek": "DemirYürek",
+  "BozDoğan": "BozDoğan",
+  "TunçYürek": "TunçYürek",
+  "TunçŞahin": "TunçŞahin",
+  "ÇelikErdem": "ÇelikErdem",
+  "TunçPusat": "TunçPusat",
+  "TunçTekin": "TunçTekin",
+  "YalınBilek": "YalınBilek",
+  "YamanŞahin": "YamanŞahin",
+  "KaraYürek": "KaraYürek",
+  "YalınBora": "YalınBora",
+  "SarpDoğan": "SarpDoğan",
+  "UzunDoğan": "UzunDoğan",
+  "KocaDoğan": "KocaDoğan",
+  "DeliŞahin": "DeliŞahin",
+  "Yalın Raiders": "Yalın Akıncıları",
+  "Battle Akçe +8%": "Savaş akçesi +%8",
+  "When a new Başbuğ is elected, a decree is issued, a stipend arrives or zones change hands": "Yeni Başbuğ seçilince, ferman yazılınca, ulufe gelince, bölgeler el değiştirince",
+  "500 Akçe": "500 Akçe",
+  "Otağ, Başbuğ and Zones": "Otağ, Başbuğ ve Bölge",
+  "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar": "Kragmir: Dağın kalbindeki salonlarda örs başında büyüyen orklar; Kral Volgar Demirdiş’in halkı. Irk bonusu \"Körük Soluğu\": Örste basma ücreti −%10, Maden üretimi +%10. Başkenti Kragmir Dağ Salonları.",
+  "Elentha: The human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus \"White Stone\": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: Elentha Ak Kulel": "Elentha: Beyaz taştan kuleleri ve mavi sancaklarıyla ovanın insan krallığı; Kral Edran’ın halkı. Irk bonusu \"Ak Taş\": Savaş akçesi +%8, Pazar vergisi %5 yerine %4. Başkenti Elentha Ak Kuleleri.",
+  "Population balance: when the population gap between the races exceeds 5%, the minority race automatically gets \"Bounty\": +15% XP · +10% Akçe (on battle and quest earnings). If one race exceeds 120% of": "Nüfus dengesi: ırklar arasındaki nüfus farkı %5'i aşarsa sayıca azınlıkta kalan ırk kendiliğinden \"Bereket\" alır: +%15 XP · +%10 Akçe (savaş ve görev kazancına). Bir ırkın sayısı ötekinin %120'sini geçerse o ırka yeni hesap açılmaz; var olan oyuncular etkilenmez. 50 kişinin altındaki sunucuda kapama uygulanmaz.",
+  "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia": "Sol üstte oyuncu kartı, altında Menü, Duyuru ve kasaba kısayolu durur. Sağ üstte Enerji, Akçe ve Yakut görünür. Alttaki çubukta Karakter, Çanta, Klan, Sıralama, Görevler, Posta, Ansiklopedi ve Kervan vardır. Binalara (Örs, Maden, Pazar…) dokunarak girersin.",
+  "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 11 Yakut and Ak": "Aşamalara girmek enerji harcar. En çok 120 enerji birikir, yaklaşık 3 dakika 26 saniyede 1 yenilenir, seviye atlamak 30 enerji verir. Her gün bir giriş ödülü alırsın: 20 enerji, 11 Yakut ve seviyene göre akçe.",
+  "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).": "Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), Örs Tozu ve bileği taşları (örs için), Oba Nişanı (klan dükkânı).",
+  "Tepegöz": "Tepegöz",
+  "Akçe earned from Market sales: 5,000 · per tier Defense +0.5%": "Pazar satışlarından 5.000 akçe kazan · kademe başına Savunma +%0,5",
+  "Weeks you voted in the Başbuğ election: 1 · per tier Defense +0.5%": "Başbuğ seçiminde 1 hafta oy kullan · kademe başına Savunma +%0,5",
+  "Weeks as your faction's Başbuğ: 1 · per tier Health +0.5%": "1 hafta ırkının Başbuğu ol · kademe başına Can +%0,5",
+  "Battle Akçe +8% · Market tax 4% instead of 5%": "Savaş akçesi +%8 · Pazar vergisi %5 yerine %4",
+  "Make Başbuğ": "Başbuğ yap",
+  "Bounty +15% XP · +10% Akçe": "Bereket +%15 XP · +%10 Akçe",
+  "60,000 Akçe": "60.000 akçe",
+  "Until week end (Great Expedition, region control, Başbuğ election)": "Hafta sonuna (Büyük Sefer, bölge hâkimiyeti, Başbuğ seçimi)",
+  "Otağ": "Otağ",
+  "650 Akçe": "650 akçe",
+  "3 Akçe": "1 cevher → 3 akçe",
+  "Başbuğ": "BaşbuğTaht ve seçim",
+  "Each faction elects its Başbuğ once a week. The Başbuğ hands out stipends from the faction treasury, issues decrees and bears the title and its frame for a week.": "Her ırk, haftada bir Başbuğunu seçer. Başbuğ ırkın hazinesinden ulufe dağıtır, ferman yazar ve unvanıyla çerçevesini bir hafta taşır.",
+  "Go to the Otağ": "Otağ'a git",
+  "100,000 Akçe": "100.000 akçe",
+  "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember": "2.500 akçe, 2 İnce Bileği Taşı, 2 Tav Közü",
+  "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone": "5.000 akçe, 3 İnce Bileği Taşı, 1 Mühür Taşı",
+  "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember": "8.000 akçe, 1 Usta Bileği Taşı, 2 Mühür Taşı, 5 Tav Közü",
+  "6,600 Akçe": "6.600 akçe",
+  "AkTuğ": "AkTuğ",
+  "SarpŞahin": "SarpŞahin",
+  "YalınTimur": "YalınTimur",
+  "AlpDoğan": "AlpDoğan",
+  "GökAlaz": "GökAlaz",
+  "40% more Akçe on victory": "Zaferde akçe %40 fazla",
+  "Demirdiş": "Demirdiş",
+  "Otağ · Elentha": "Otağ · Elentha",
+  "Akçe +15% ·": "Akçe +%15 · sende etkin",
+  "Akçe +15%": "Akçe +%15",
+  "Akçe or item drops there. In a tie the zone stays with its holder.": "Bölge puanı = 1000 × ırkın o bölgedeki zafer puanı ÷ ırkın etkin oyuncu sayısı (en az 5). Yaratık aşaması 1, kapı 2, günlük boss 5 puandır. Böylece kalabalık ırk sırf kalabalık olduğu için kazanmaz: kişi başına daha çok zafer kazanan alır. Puanı yüksek olan ırk gelecek hafta bölgeye hâkim olur ve orada +%15 akçe ya da eşya düşürür. Eşitlikte bölge sahibinde kalır.",
+  "Weekly payout: 0 / 0 Akçe (0%).": "Haftalık dağıtım: 0 / 0 akçe (%0).",
+  "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.": "Hazine nasıl dolar? Pazarda satılan her eşyanın satış vergisi ve ilan ücreti yanmaz; satıcının ırk hazinesine girer. Oyların %10'unu alamayan adayların depozitosu da hazineye kalır. Nasıl dağıtılır? Yalnızca Başbuğ dağıtır: tek ulufe o anki hazinenin binde 3'ünü, haftalık toplam hafta başındaki hazinenin %20'sini, bir oyuncunun haftalık payı %1'ini geçemez.",
+  "Only the Başbuğ hands out stipends.": "Ulufeyi yalnızca Başbuğ dağıtır.",
+  "The throne is empty this week. You can see every Akçe handed out in the ledger on the Treasury tab.": "Ulufeyi yalnızca Başbuğ dağıtır. Bu hafta taht boş. Dağıtılan her akçeyi Hazine sekmesindeki defterde görebilirsin.",
+  "the recipient must be another account of the same faction, at least level 20 and 3 days old; the minimum is 100 Akçe. Wait 60 seconds between two stipends and 24 hours for the same recipient. Every st": "Ulufe kuralları: alıcı aynı ırktan, en az 20. seviye ve 3 günlük başka bir hesap olmalı; en az 100 akçe verilir. İki ulufe arasında 60 saniye, aynı alıcıya 24 saat beklenir. Her ulufe deftere yazılır ve ırk sohbetine sabitlenir.",
+  "GökKaya found a unique item: Ring of Life!": "Duyuru: GökKaya eşsiz bir eşya buldu: Ebedi Can Yüzüğü!",
+  "600 Akçe": "600 Akçe",
+  "900 Akçe": "900 Akçe",
+  "KızılErdem": "KızılErdem",
+  "“Hazine yiğidin hakkıdır.”": "“Hazine yiğidin hakkıdır.”",
+  "BozYürek": "BozYürek",
+  "“Ocağı da ovayı da doyururum.”": "“Ocağı da ovayı da doyururum.”",
+  "Türkçe": "Türkçe",
+  "Türkçe · TR": "Türkçe · TR",
+  "Meydanda Şampiyon ligine çıkan var mı": "Meydanda Şampiyon ligine çıkan var mı",
+  "No decrees or stipends yet. See what's happening at the Otağ.": "Henüz ferman ya da ulufe yok. Otağ’da neler oluyor, bak.",
+  "GökKaya": "GökKaya",
+  "· Akçe +15%": "Bu hafta hâkim: Elentha · Akçe +%15 sende etkin",
+  "Akçe +15% (in that zone's stages)": "Akçe +%15 (o bölgenin aşamalarında)",
+  "Creatures have 10% more HP · Creatures have 30% more Defense · 40% more Akçe on victory": "Yaratıkların canı %10 fazla · Yaratıkların savunması %30 fazla · Zaferde akçe %40 fazla",
+  "Mine +10% · Akçe -5%": "Maden +%10 · akçe -%5"
+ },
+ "kacan": [
+  "Emoji",
+  "Ares",
+  "THE CALL OF IRON",
+  "Skip",
+  "The mountains of Korant woke to the sound of the first anvil.",
+  "Iron lay beneath the earth, and where there was iron, there was power.",
+  "Elentha raised the walls of light.",
+  "Close",
+  "Mana",
+  "STR",
+  "HP",
+  "DEX",
+  "INT",
+  "MP",
+  "Kragmir lit the forges of darkness.",
+  "Over a handful of iron, swords were drawn.",
+  "Welcome, hero! A small gift for stepping into Korant …",
+  "Now it is your turn.",
+  "Nadirlik",
+  "DemirYürek",
+  "BozDoğan",
+  "TunçYürek",
+  "DemirPusat",
+  "AkAlaz",
+  "KaraKaya",
+  "TunçŞahin",
+  "YamanOzan",
+  "ÇelikErdem",
+  "TunçPusat",
+  "TunçTekin",
+  "YalınBilek",
+  "KocaOzan",
+  "YamanŞahin",
+  "KaraYürek",
+  "AkKurt",
+  "KaraErdem",
+  "SarpKurt",
+  "UzunAlaz",
+  "YalınBora",
+  "YamanBilek",
+  "KaraPusat",
+  "SarpDoğan",
+  "Normal",
+  "YamanAyaz",
+  "DeliPusat",
+  "AlpOzan",
+  "AkTimur",
+  "UzunDoğan",
+  "DeliKurt",
+  "AkErdem",
+  "BozBora",
+  "KocaDoğan",
+  "DeliŞahin",
+  "AlpAlaz",
+  "UzunKurt",
+  "UzunPusat",
+  "Ayaz Boyu",
+  "Kutlu Erleri",
+  "Demir Erleri",
+  "Korant Online · UTC+3",
+  "Ayaz Boyu · Kragmir",
+  "UzunOzan",
+  "DeliAlaz",
+  "KocaAyaz",
+  "AkTuğ",
+  "SarpŞahin",
+  "YalınTimur",
+  "AlpDoğan",
+  "SarpErdem",
+  "GökAlaz",
+  "I",
+  "II",
+  "III",
+  "Demirdiş",
+  "IV",
+  "V",
+  "VI",
+  "VII",
+  "VIII",
+  "Otağ · Elentha",
+  "Back",
+  "KızılErdem",
+  "BozYürek"
+ ],
+ "race": "sancak",
+ "W": 880,
+ "H": 406,
+ "adim": {
+  "giris": false,
+  "olustur": true,
+  "hub": "hud"
+ },
+ "hub": {
+  "bayt": 8298778,
+  "MB": 7.91,
+  "istek": 309,
+  "tur": {
+   "Document": 1,
+   "Stylesheet": 45,
+   "Image": 46,
+   "Script": 200,
+   "Font": 10,
+   "Fetch": 3,
+   "Media": 4
+  },
+  "jsYigin_MB": 18.3,
+  "enBuyuk": [
+   [
+    "/vendor/three/build/three.module.min.js",
+    0.64,
+    ""
+   ],
+   [
+    "/img/korant-acilis.jpg",
+    0.57,
+    ""
+   ],
+   [
+    "/js/p23-acilis-png.js",
+    0.56,
+    ""
+   ],
+   [
+    "/css/v26-gpt4.css",
+    0.36,
+    ""
+   ],
+   [
+    "/",
+    0.3,
+    ""
+   ],
+   [
+    "/js/i18n/en-ui.js",
+    0.27,
+    "i18n.js:330  < i18n.js:337 loadDict < i18n.js:342 setLang < i18n.js:433 initI18n < main.js:36  < main.js:71 "
+   ],
+   [
+    "/js/skill-icons.js",
+    0.25,
+    ""
+   ],
+   [
+    "/js/amblem-glif-png.js",
+    0.25,
+    "sahne.js:34 "
+   ],
+   [
+    "/css/v32-p2340.css",
+    0.24,
+    ""
+   ],
+   [
+    "/vendor/three/addons.js",
+    0.24,
+    ""
+   ],
+   [
+    "/css/temel.css",
+    0.23,
+    ""
+   ],
+   [
+    "/css/v33-karakter.css",
+    0.21,
+    ""
+   ],
+   [
+    "/css/v31-savas-hud.css",
+    0.17,
+    ""
+   ],
+   [
+    "/js/hub2d-grafik5-veri.js",
+    0.17,
+    ""
+   ],
+   [
+    "/js/item-icons.js",
+    0.13,
+    ""
+   ],
+   [
+    "/js/models.js",
+    0.11,
+    ""
+   ],
+   [
+    "/css/kul-demir.css",
+    0.09,
+    ""
+   ],
+   [
+    "/shared/battle.js",
+    0.09,
+    ""
+   ],
+   [
+    "/js/p23-anaekran-png.js",
+    0.08,
+    ""
+   ],
+   [
+    "/shared/items.js",
+    0.07,
+    ""
+   ],
+   [
+    "/js/ui-kalicilik.js",
+    0.07,
+    ""
+   ],
+   [
+    "/js/sfx.js",
+    0.07,
+    ""
+   ],
+   [
+    "/js/ui-hub.js",
+    0.07,
+    ""
+   ],
+   [
+    "/css/p24-ekranlar.css",
+    0.07,
+    ""
+   ],
+   [
+    "/js/combat.js",
+    0.06,
+    ""
+   ],
+   [
+    "/js/ui-town.js",
+    0.06,
+    ""
+   ],
+   [
+    "/css/duzen.css",
+    0.06,
+    ""
+   ],
+   [
+    "/css/arayuz.css",
+    0.06,
+    ""
+   ],
+   [
+    "/js/audio.js",
+    0.05,
+    ""
+   ],
+   [
+    "/shared/modes.js",
+    0.05,
+    ""
+   ],
+   [
+    "/css/p23-anaekran.css",
+    0.05,
+    ""
+   ],
+   [
+    "/js/fx.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/town.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/ui-klan.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/ui-battle.js",
+    0.04,
+    ""
+   ],
+   [
+    "/shared/meydan-denge.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/ui-dunya.js",
+    0.04,
+    ""
+   ],
+   [
+    "/shared/meta.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/ui-rehber.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/ui-core.js",
+    0.04,
+    ""
+   ],
+   [
+    "/js/ui-odeme.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/svg-veri.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/karakter-sahne.js",
+    0.03,
+    ""
+   ],
+   [
+    "/css/p33-kabul.css",
+    0.03,
+    ""
+   ],
+   [
+    "/shared/skills.js",
+    0.03,
+    ""
+   ],
+   [
+    "/shared/bestiary.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/ui-social.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/engine3d.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/adlar-tr.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/i18n.js",
+    0.03,
+    ""
+   ],
+   [
+    "/js/beasts.js",
+    0.03,
+    ""
+   ],
+   [
+    "/shared/nobet.js",
+    0.02,
+    ""
+   ],
+   [
+    "/fonts/inter-latin-800-normal.woff2",
+    0.02,
+    ""
+   ],
+   [
+    "/fonts/inter-latin-400-normal.woff2",
+    0.02,
+    ""
+   ],
+   [
+    "/css/v51-hud21.css",
+    0.02,
+    ""
+   ],
+   [
+    "/js/hub2d.js",
+    0.02,
+    ""
+   ],
+   [
+    "/js/ui-duyuru.js",
+    0.02,
+    ""
+   ],
+   [
+    "/css/p25-a.css",
+    0.02,
+    ""
+   ],
+   [
+    "/js/ui-pvp.js",
+    0.02,
+    ""
+   ],
+   [
+    "/js/skinned.js",
+    0.02,
+    ""
+   ]
+  ],
+  "sure_sn": 41.3
+ },
+ "hubHata": 0,
+ "err": [
+  "AĞ: http://localhost:8795/audio/v51/muzik/m01_elentha_baskent.ogg net::ERR_ABORTED"
+ ],
+ "ekranSayisi": 72,
+ "acilan": 67,
+ "istisna": [],
+ "hataliEkran": [
+  {
+   "e": "settings",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": [
+    "AĞ: http://localhost:8795/audio/v51/muzik/m01_elentha_baskent.ogg net::ERR_ABORTED"
+   ]
+  }
+ ],
+ "savas": {
+  "r": "atlandı"
+ },
+ "ekran": [
+  {
+   "e": "bag",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "karakter",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe earned from Market sales: 5,000",
+    "Otağ Regular",
+    "Weeks you voted in the Başbuğ election: 1",
+    "Weeks as your faction's Başbuğ: 1"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "party",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe earned from Market sales: 5,000",
+    "Otağ Regular",
+    "Weeks you voted in the Başbuğ election: 1",
+    "Weeks as your faction's Başbuğ: 1"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "quests",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "300 Akçe",
+    "400 Akçe",
+    "2,500 Akçe",
+    "10,000 Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "shop",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "clan",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "mail",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "market",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "DemirYürek",
+    "BozDoğan",
+    "TunçYürek",
+    "TunçŞahin",
+    "ÇelikErdem",
+    "TunçPusat",
+    "TunçTekin",
+    "YalınBilek",
+    "YamanŞahin",
+    "KaraYürek",
+    "YalınBora",
+    "SarpDoğan",
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "pazar",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "DemirYürek",
+    "BozDoğan",
+    "TunçYürek",
+    "TunçŞahin",
+    "ÇelikErdem",
+    "TunçPusat",
+    "TunçTekin",
+    "YalınBilek",
+    "YamanŞahin",
+    "KaraYürek",
+    "YalınBora",
+    "SarpDoğan",
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "settings",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": [
+    "AĞ: http://localhost:8795/audio/v51/muzik/m01_elentha_baskent.ogg net::ERR_ABORTED"
+   ]
+  },
+  {
+   "e": "rank",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "YamanŞahin",
+    "UzunDoğan",
+    "KocaDoğan",
+    "DeliŞahin",
+    "Yalın Raiders",
+    "Battle Akçe +8%"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "friends",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "notifs",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "When a new Başbuğ is elected, a decree is issued, a stipend arrives or zones change hands"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "calendar",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "500 Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "codex",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Otağ, Başbuğ and Zones",
+    "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar",
+    "Elentha: The human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus \"White Stone\": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: Elentha Ak Kulel",
+    "Population balance: when the population gap between the races exceeds 5%, the minority race automatically gets \"Bounty\": +15% XP · +10% Akçe (on battle and quest earnings). If one race exceeds 120% of",
+    "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia",
+    "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 11 Yakut and Ak",
+    "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).",
+    "Tepegöz"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "rehber",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Otağ, Başbuğ and Zones",
+    "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar",
+    "Elentha: The human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus \"White Stone\": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: Elentha Ak Kulel",
+    "Population balance: when the population gap between the races exceeds 5%, the minority race automatically gets \"Bounty\": +15% XP · +10% Akçe (on battle and quest earnings). If one race exceeds 120% of",
+    "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia",
+    "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 11 Yakut and Ak",
+    "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).",
+    "Tepegöz"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "achs",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe earned from Market sales: 5,000 · per tier Defense +0.5%",
+    "Otağ Regular",
+    "Weeks you voted in the Başbuğ election: 1 · per tier Defense +0.5%",
+    "Weeks as your faction's Başbuğ: 1 · per tier Health +0.5%",
+    "Akçe earned from Market sales: 5,000",
+    "Weeks you voted in the Başbuğ election: 1",
+    "Weeks as your faction's Başbuğ: 1"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "titles",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe earned from Market sales: 5,000",
+    "Otağ Regular",
+    "Weeks you voted in the Başbuğ election: 1",
+    "Weeks as your faction's Başbuğ: 1"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "premium",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "profile",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [
+    "Battle Akçe +8% · Market tax 4% instead of 5%",
+    "Make Başbuğ"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "server",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [
+    "Bounty +15% XP · +10% Akçe",
+    "60,000 Akçe",
+    "Until week end (Great Expedition, region control, Başbuğ election)",
+    "Otağ"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "wheel",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "anvil",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "mine",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "650 Akçe",
+    "Akçe",
+    "3 Akçe",
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "iksir",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "monument",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Başbuğ",
+    "Each faction elects its Başbuğ once a week. The Başbuğ hands out stipends from the faction treasury, issues decrees and bears the title and its frame for a week.",
+    "Go to the Otağ",
+    "Battle Akçe +8%"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "karaborsa",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "tuccar",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "@title: Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "yashka",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "meydan",
+   "r": "ok",
+   "gor": "yok",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "nobet",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "100,000 Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "baskin",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember",
+    "6,600 Akçe",
+    "AkTuğ",
+    "SarpŞahin",
+    "YalınTimur",
+    "AlpDoğan",
+    "GökAlaz",
+    "40% more Akçe on victory"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "destan",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Demirdiş"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "diyarMap",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Otağ · Elentha",
+    "Başbuğ",
+    "Akçe +15% ·",
+    "Akçe +15%",
+    "Akçe or item drops there. In a tie the zone stays with its holder.",
+    "Weekly payout: 0 / 0 Akçe (0%).",
+    "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.",
+    "Only the Başbuğ hands out stipends.",
+    "The throne is empty this week. You can see every Akçe handed out in the ledger on the Treasury tab.",
+    "the recipient must be another account of the same faction, at least level 20 and 3 days old; the minimum is 100 Akçe. Wait 60 seconds between two stipends and 24 hours for the same recipient. Every st"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "gate",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember",
+    "6,600 Akçe",
+    "AkTuğ",
+    "SarpŞahin",
+    "YalınTimur",
+    "AlpDoğan",
+    "GökAlaz",
+    "40% more Akçe on victory"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "hall",
+   "r": "ok",
+   "gor": "yok",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "balik",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "savas",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "season",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "reports",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "news",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "GökKaya found a unique item: Ring of Life!"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "onlineOpen",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [
+    "300 Akçe",
+    "600 Akçe",
+    "900 Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "starterOpen",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "yakutMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "premiumMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "supportMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "rankMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "YamanŞahin",
+    "UzunDoğan",
+    "KocaDoğan",
+    "DeliŞahin",
+    "Yalın Raiders",
+    "Battle Akçe +8%"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "titlesMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe earned from Market sales: 5,000",
+    "Otağ Regular",
+    "Weeks you voted in the Başbuğ election: 1",
+    "Weeks as your faction's Başbuğ: 1"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "friendsMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "gateMenu",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "otag",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Otağ · Elentha",
+    "Başbuğ",
+    "KızılErdem",
+    "“Hazine yiğidin hakkıdır.”",
+    "BozYürek",
+    "“Ocağı da ovayı da doyururum.”",
+    "Weekly payout: 0 / 0 Akçe (0%).",
+    "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.",
+    "Only the Başbuğ hands out stipends.",
+    "The throne is empty this week. You can see every Akçe handed out in the ledger on the Treasury tab.",
+    "the recipient must be another account of the same faction, at least level 20 and 3 days old; the minimum is 100 Akçe. Wait 60 seconds between two stipends and 24 hours for the same recipient. Every st",
+    "Akçe +15% ·",
+    "Akçe +15%",
+    "Akçe or item drops there. In a tie the zone stays with its holder."
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "clanhq",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "erisim",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Türkçe",
+    "Türkçe · TR",
+    "When a new Başbuğ is elected, a decree is issued, a stipend arrives or zones change hands"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "questLog",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "promoMenu",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "chatOpen",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "GökKaya found a unique item: Ring of Life!",
+    "BozYürek",
+    "Meydanda Şampiyon ligine çıkan var mı",
+    "@title: Binbaşı",
+    "No decrees or stipends yet. See what's happening at the Otağ.",
+    "GökKaya",
+    "@title: Yüzbaşı"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "drawer",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "otagMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Otağ · Elentha",
+    "Başbuğ",
+    "KızılErdem",
+    "“Hazine yiğidin hakkıdır.”",
+    "BozYürek",
+    "“Ocağı da ovayı da doyururum.”",
+    "Weekly payout: 0 / 0 Akçe (0%).",
+    "Only the Başbuğ hands it out: a single stipend can't exceed 3‰ of the current treasury, the weekly total can't exceed 20% of the treasury at week start, and one player's weekly share can't exceed 1%.",
+    "Only the Başbuğ hands out stipends.",
+    "The throne is empty this week. You can see every Akçe handed out in the ledger on the Treasury tab.",
+    "the recipient must be another account of the same faction, at least level 20 and 3 days old; the minimum is 100 Akçe. Wait 60 seconds between two stipends and 24 hours for the same recipient. Every st",
+    "Akçe +15% ·",
+    "Akçe +15%",
+    "Akçe or item drops there. In a tie the zone stays with its holder."
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "mnMain",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "300 Akçe",
+    "400 Akçe",
+    "2,500 Akçe",
+    "10,000 Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "czArena",
+   "r": "ok",
+   "gor": "yok",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "czHall",
+   "r": "ok",
+   "gor": "yok",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "czMarket",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "gateZones",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "· Akçe +15%",
+    "40% more Akçe on victory",
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember",
+    "6,600 Akçe",
+    "AkTuğ",
+    "SarpŞahin",
+    "YalınTimur",
+    "AlpDoğan",
+    "GökAlaz"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "gatePvp",
+   "r": "ok",
+   "gor": "yok",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "gateEvents",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember",
+    "6,600 Akçe",
+    "AkTuğ",
+    "SarpŞahin",
+    "YalınTimur",
+    "AlpDoğan",
+    "GökAlaz",
+    "40% more Akçe on victory"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "gateDestan",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Demirdiş"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "gateKlan",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  },
+  {
+   "e": "hotbar",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "Akçe earned from Market sales: 5,000",
+    "Otağ Regular",
+    "Weeks you voted in the Başbuğ election: 1",
+    "Weeks as your faction's Başbuğ: 1"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "modInfo",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [
+    "40% more Akçe on victory"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "worldInfo",
+   "r": "ok",
+   "gor": "modal",
+   "tr": [
+    "Battle Akçe +8% · Market tax 4% instead of 5%",
+    "Akçe +15% (in that zone's stages)",
+    "Creatures have 10% more HP · Creatures have 30% more Defense · 40% more Akçe on victory",
+    "Mine +10% · Akçe -5%",
+    "Otağ"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "chatMenu",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [
+    "No decrees or stipends yet. See what's happening at the Otağ.",
+    "GökKaya",
+    "Meydanda Şampiyon ligine çıkan var mı",
+    "@title: Yüzbaşı"
+   ],
+   "yeniHata": []
+  },
+  {
+   "e": "quick",
+   "r": "ok",
+   "gor": "pencere",
+   "tr": [],
+   "yeniHata": []
+  }
+ ]
+}
