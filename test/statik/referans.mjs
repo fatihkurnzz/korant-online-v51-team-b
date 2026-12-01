@@ -16,9 +16,16 @@ export const UZANTI = /\.(js|mjs|css|html|json|webp|png|jpe?g|gif|svg|mp3|ogg|m4
 const METIN = /\.(js|mjs|css|html|json)$/i;
 const DIS = /^(https?:|data:|blob:|\/\/|mailto:|javascript:|about:)/i;
 
-export function yayinDosyalari(KOK) {
+// Paketli yayın (docs/fable/PERFORMANS.md, tools/paket/durum.json): paketlere girmiş kaynak modüller/stiller ve kaynak.html yalnız
+// geliştirmede kullanılır, yayına girmez. durum.json yoksa (paketsiz depo) bütün dosyalar yayındır.
+export function paketDurumu(KOK) {
+  const f = path.join(KOK, '..', 'tools', 'paket', 'durum.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+export function yayinDosyalari(KOK, { paketli = true } = {}) {
+  const yalniz = new Set(paketli ? paketDurumu(KOK)?.kaynak_yalniz || [] : []);
   const out = []; const gez = d => { for (const e of fs.readdirSync(path.join(KOK, d), { withFileTypes: true })) {
-    const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) { if (r !== '_tasarim') gez(r); } else out.push(r); } };
+    const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) { if (r !== '_tasarim') gez(r); } else if (!yalniz.has(r)) out.push(r); } };
   gez(''); return out.sort();
 }
 
@@ -124,10 +131,14 @@ export function tara(KOK, { girisler = ['index.html', 'sw.js'] } = {}) {
     if (!b.toString('utf8').includes('DOSYA-PAKETI')) continue;
     for (const m of fs.readFileSync(path.join(KOK, f), 'utf8').matchAll(/^"([^"\n]+)":/gm)) sanal.set(m[1], f); }
   try { const man = JSON.parse(fs.readFileSync(path.join(KOK, 'models/models.json'), 'utf8')); for (const [k, v] of Object.entries(man.paket || {})) sanal.set('models/' + k, 'models/' + v); } catch { /* manifest yok */ }
+  // Paket (js/pk-*.js) küçültülmüş tek dosyadır: başvuruları, içine giren KAYNAK modüllerden okunur (paket_girdileri). Paketlenmiş
+  // kaynaklar yayında yoktur ama paketin içinde vardır: onlara giden başvuru (ör. modüller arası import) paket üyesi sayılır.
+  const PD = paketDurumu(KOK), paketGirdi = new Map();
+  for (const [pk, ler] of Object.entries(PD?.paket_girdileri || {})) for (const m of ler) { if (!/\.js$/.test(m) || varmi.has(m)) continue; sanal.set(m, pk); if (/\.js$/.test(pk)) (paketGirdi.get(pk) || paketGirdi.set(pk, []).get(pk)).push(m); }
   for (const k of sanal.keys()) varmi.add(k);
   const dizinler = new Set(); for (const f of dosyalar) { let d = path.posix.dirname(f); while (d && d !== '.') { dizinler.add(d); d = path.posix.dirname(d); } }
   const neden = new Map(); // dosya -> Set(neden)
-  const eksik = []; const taranan = new Set(); const kuyruk = [];
+  const eksik = []; const taranan = new Set(); const kuyruk = [], kuyrukKaynak = [];
   const isaretle = (f, n) => { if (!neden.has(f)) { neden.set(f, new Set()); if (METIN.test(f) && !sanal.has(f)) kuyruk.push(f); } neden.get(f).add(n); };
   for (const g of girisler) if (varmi.has(g)) isaretle(g, 'giris');
   // Bir başvuruyu işle. tabanlar: denenecek klasörler. kaynak: başvuran dosya.
@@ -166,7 +177,10 @@ export function tara(KOK, { girisler = ['index.html', 'sw.js'] } = {}) {
     if (!say && kalanAnlamli && sabit.includes('/') && UZANTI.test(String(p0[p0.length - 1] ?? '')) && /^(\.\.?\/|img\/|audio\/|sahneler\/|models\/|interiors\/|js\/|fonts\/|video\/|vendor\/|anims\/|characters\/)/.test(String(p0[0] ?? '')))
       eksik.push({ kaynak, ref: p0.map(x => x === null ? '*' : x).join('') });
   };
-  while (kuyruk.length) { const f = kuyruk.shift(); if (taranan.has(f)) continue; taranan.add(f);
+  for (const ler of paketGirdi.values()) for (const m of ler) kuyrukKaynak.push(m);
+  while (kuyruk.length || kuyrukKaynak.length) { let f;
+    if (kuyruk.length) { f = kuyruk.shift(); if (taranan.has(f)) continue; taranan.add(f); if (paketGirdi.has(f)) continue; } // paketin kendisi değil, girdileri taranır
+    else { f = kuyrukKaynak.shift(); if (!paketGirdi.size || taranan.has(f) || ![...paketGirdi].some(([pk, ler]) => neden.has(pk) && ler.includes(f))) continue; taranan.add(f); }
     const src = fs.readFileSync(path.join(KOK, f), 'utf8'); const dir = path.posix.dirname(f) === '.' ? '' : path.posix.dirname(f);
     const tab = dir ? [dir, ''] : [''];
     if (/\.css$/i.test(f)) { for (const m of src.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)|@import\s+['"]([^'"]+)['"]/g)) isle([m[2] || m[3]], f, [dir], 'css'); continue; }

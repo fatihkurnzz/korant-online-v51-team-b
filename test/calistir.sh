@@ -18,7 +18,11 @@ n=0; bad=0; while IFS= read -r f; do n=$((n+1)); cp "$f" "$TMP/x.mjs"; node --ch
 node --experimental-vm-modules "$KOK/test/statik/importlar.mjs" "$OYUN" >"$LOG/import.txt" 2>&1 && sonuc "Göreli importlar" GECTI || sonuc "Göreli importlar" KALDI
 
 # 2b) Dosya sınırı: yayımlanan dosya ≤ 511, eksik başvuru yok, paket bütünlüğü (docs/fable/DOSYA_SINIRI.md)
-node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 && sonuc "Dosya sınırı ($(find "$OYUN" -type f -not -path '*/_tasarim/*' | wc -l)/511) + başvurular" GECTI || sonuc "Dosya sınırı + başvurular" KALDI
+#     Yayın kümesi = oyun-son − _tasarim − paketlere girmiş kaynaklar (tools/paket/durum.json kaynak_yalniz; docs/fable/PERFORMANS.md)
+node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 && sonuc "Dosya sınırı ($(node -e "console.log(require('$LOG/dosya_siniri.json').yayin_dosya)")/511 yayın) + başvurular" GECTI || sonuc "Dosya sınırı + başvurular" KALDI
+
+# 2c) Paket tazeliği: yayındaki paketler (js/pk-*, css/pk-*, index.html) kaynaklardan üretilmiş son hâl mi (kaynak karması ↔ paket karması)
+node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && sonuc "Paket tazeliği (kaynak ↔ paket karması)" GECTI || sonuc "Paket tazeliği (BAYAT: node tools/paket/paketle.mjs)" KALDI
 
 # 3) V49/A01 kabul testleri (tek kök)
 for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST KORANT_V32_HISAR_SINIR_TEST KORANT_V33_KRISTAL_TEST KORANT_V34_KRISTAL_TEKNIK_TEST KORANT_V35_KRISTAL_MULTI_ROOM_TEST KORANT_V36_EKONOMI_TEST KORANT_V11_PVP_DISPATCH; do
@@ -71,9 +75,14 @@ else printf '%-44s %s\n' "Sunucu + PostgreSQL" "ATLANDI (PostgreSQL yok)" | tee 
 # 7) İsteğe bağlı tarayıcı turu
 if [ "${1:-}" = tarayici ]; then
   # PORT: tarayıcı testleri bu kapıya bağlanır (varsayılan 8765). Kapıda zaten bir sunucu yanıt veriyorsa yenisi açılmaz.
+  # Tarayıcı testleri YAYIN KÜMESİNİ sunar (paketler + veri dosyaları; paketlenmiş kaynaklar yok): paket eksik bir şeye başvurursa 404 olur.
   export PORT="${PORT:-8765}"
-  if ! curl -sf -o /dev/null "http://localhost:$PORT/index.html"; then python3 -m http.server "$PORT" -d "$OYUN" >/dev/null 2>&1 & SRV=$!; sleep 1
-  else curl -sf "http://localhost:$PORT/js/main.js" | cmp -s - "$OYUN/js/main.js" && curl -sf "http://localhost:$PORT/index.html" | cmp -s - "$OYUN/index.html" || sonuc "Kapı $PORT bu ağacı sunmuyor (index.html/main.js farklı)" KALDI; fi
+  if ! curl -sf -o /dev/null "http://localhost:$PORT/index.html"; then node "$KOK/tools/paket/yayin.mjs" kopya "$TMP/yayin" "$OYUN" >"$LOG/yayin_kopya.json"; python3 -m http.server "$PORT" -d "$TMP/yayin" >/dev/null 2>&1 & SRV=$!; sleep 2
+  else curl -sf "http://localhost:$PORT/index.html" | cmp -s - "$OYUN/index.html" || sonuc "Kapı $PORT bu ağacı sunmuyor (index.html farklı)" KALDI; fi
+  # Stil eşdeğerliği: kaynak.html'in 45 stil dosyası + satır içi stilleri ile paket (pk-stil + ertelenen pk-gorsel) CSSOM'da kural kural aynı mı
+  SPORT2="${STIL_PORT:-8879}"; python3 -m http.server "$SPORT2" -d "$OYUN" >/dev/null 2>&1 & SRV2=$!; sleep 1
+  PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 170 node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
+  kill $SRV2 2>/dev/null
   for r in sancak ocak; do timeout 175 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
     node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done

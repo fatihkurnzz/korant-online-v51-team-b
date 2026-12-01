@@ -51,10 +51,15 @@ export function createServer(store, opts = {}) {
   // kor: sunucu otoriteli savaş (hamle başına battle.act + kör tohum); DD_KOR=0 yalnız eski istemciyle geçiş dönemi içindir
   const KOR = String(opts.kor ?? process.env.DD_KOR ?? '1') !== '0', nonce = () => crypto.randomInt(0, 4294967296);
   const envOf = (req, extra = {}) => ({ now: clock(), rand, dev: false, bots: BOTS, guard: true, kor: KOR, nonce, rules: BUILD, build: BUILD, cbuild: req.headers['x-dd-build'] || '', sid: String(req.headers['x-dd-session'] || '').slice(0, 40) || '', ...extra });
-  let indexHtml = null, indexBr = null;
+  // Sayfa (index.html = paketli yayın; kaynak.html = geliştirme kaynakları, docs/fable/PERFORMANS.md): değişim zamanına göre bellekte;
+  // sunucuya bağlı derlemede DD_LOCAL false yapılır. ETag (içerik özeti) ile koşullu istek 304 döner.
+  const sayfalar = new Map(); // ad → { m, ham, br, gz, etag }
   // DD_YEREL=1: index.html olduğu gibi (çevrimdışı/yerel kayıtlı derleme) — yalnız sıkıştırmalı statik barındırma ve ölçüm için
   const YEREL = (opts.yerel ?? process.env.DD_YEREL ?? '0') === '1' || opts.yerel === true;
-  const index = () => indexHtml ??= (s => (YEREL ? s : s.replace('window.DD_LOCAL = true;', 'window.DD_LOCAL = false;')))(fs.readFileSync(path.join(KOK, 'index.html'), 'utf8'));
+  const sayfa = ad => { const f = path.join(KOK, ad), m = fs.statSync(f).mtimeMs; let c = sayfalar.get(ad);
+    if (!c || c.m !== m) { const s = fs.readFileSync(f, 'utf8'), ham = Buffer.from(YEREL ? s : s.replace('window.DD_LOCAL = true;', 'window.DD_LOCAL = false;'));
+      c = { m, ham, etag: '"' + crypto.createHash('sha256').update(ham).digest('hex').slice(0, 20) + '"' }; sayfalar.set(ad, c); }
+    return c; };
   const send = (res, status, obj, hdr = {}) => { const b = JSON.stringify(obj); res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Length': Buffer.byteLength(b), ...SEC, ...hdr }); res.end(b); };
   const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY', 'Cross-Origin-Opener-Policy': 'same-origin' };
   // B-25: 64 KB üstü gövde → 413 yanıtı (bağlantı hemen kesilmez; fazlası BODY_DRAIN'e dek okunup atılır, yanıttan sonra bağlantı kapanır).
@@ -122,16 +127,26 @@ export function createServer(store, opts = {}) {
     if (!STATIC || (req.method !== 'GET' && req.method !== 'HEAD')) return send(res, 404, { ok: false, code: 'not-found' });
     let rel; try { rel = decodeURIComponent(u.pathname); } catch { return send(res, 400, { ok: false }); }
     if (rel.includes('\0')) return send(res, 400, { ok: false });
-    if (rel === '/' || rel === '/index.html') {
-      const br = /\bbr\b/.test(req.headers['accept-encoding'] || ''); const b = br ? (indexBr ??= zlib.brotliCompressSync(Buffer.from(index()))) : Buffer.from(index());
-      res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'Vary': 'Accept-Encoding', 'Content-Length': b.length, ...(br ? { 'Content-Encoding': 'br' } : {}), ...SEC }); return res.end(req.method === 'HEAD' ? undefined : b); }
+    const ae = req.headers['accept-encoding'] || '';
+    if (rel === '/' || rel === '/index.html' || rel === '/kaynak.html') {
+      const c = sayfa(rel === '/kaynak.html' ? 'kaynak.html' : 'index.html');
+      const kod = /\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : null;
+      const b = kod === 'br' ? (c.br ??= zlib.brotliCompressSync(c.ham)) : kod === 'gzip' ? (c.gz ??= zlib.gzipSync(c.ham, { level: 9 })) : c.ham;
+      const h = { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache', 'Vary': 'Accept-Encoding', 'ETag': c.etag, ...SEC };
+      if (req.headers['if-none-match'] === c.etag) { res.writeHead(304, h); return res.end(); }
+      res.writeHead(200, { ...h, 'Content-Length': b.length, ...(kod ? { 'Content-Encoding': kod } : {}) }); return res.end(req.method === 'HEAD' ? undefined : b); }
     const f = path.resolve(KOK, '.' + rel);
     if (!f.startsWith(KOK + path.sep) || /[\\/]_tasarim([\\/]|$)/.test(f) || /[\\/]\./.test(path.relative(KOK, f))) return send(res, 404, { ok: false, code: 'not-found' });
     fs.stat(f, (err, st) => {
       if (err || !st.isFile()) return send(res, 404, { ok: false, code: 'not-found' });
-      const ext = path.extname(f).toLowerCase(), hdr = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': /sw\.js$/.test(f) ? 'no-cache' : 'public, max-age=300', 'Vary': 'Accept-Encoding', ...SEC };
+      // Önbellek (PERFORMANS.md): içerik karmalı paketler (pk-<ad>-<karma>.js/css) ve ?v=<karma> ile istenen dosyalar değişmez → 1 yıl;
+      // sw.js her açılışta denetlenir; geri kalanı 5 dk taze, sonra ETag (boyut+değişim zamanı) ile koşullu istek (değişmediyse 304).
+      const surumlu = /[\\/]pk-[a-z]+-[0-9a-f]{10}\.(js|css)$/.test(f) || /^[0-9a-f]{10}$/.test(u.searchParams.get('v') || '');
+      const etag = `W/"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
+      const ext = path.extname(f).toLowerCase(), hdr = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': /sw\.js$/.test(f) ? 'no-cache' : surumlu ? 'public, max-age=31536000, immutable' : 'public, max-age=300', 'ETag': etag, 'Vary': 'Accept-Encoding', ...SEC };
+      if (req.headers['if-none-match'] === etag) { res.writeHead(304, hdr); return res.end(); }
       // F-013: metin türleri (JS, CSS, gömülü base64 paketleri) brotli/gzip ile; sıkıştırılmış hâl dosya+değişim zamanına göre bellekte saklanır
-      const enc = SIKISTIR.has(ext) && st.size > 1024 ? (/\bbr\b/.test(req.headers['accept-encoding'] || '') ? 'br' : /\bgzip\b/.test(req.headers['accept-encoding'] || '') ? 'gzip' : null) : null;
+      const enc = SIKISTIR.has(ext) && st.size > 1024 ? (/\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : null) : null;
       if (enc) { const buf = sikistir(f, st, enc); res.writeHead(200, { ...hdr, 'Content-Encoding': enc, 'Content-Length': buf.length }); return res.end(req.method === 'HEAD' ? undefined : buf); }
       // Range (ses/video akışı, iOS Safari şartı): yalnız istenen bayt aralığı gönderilir
       const rg = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');

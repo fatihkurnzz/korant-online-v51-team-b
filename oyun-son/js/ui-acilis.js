@@ -1,9 +1,11 @@
 // Açılış ekranı (Korant Online, 19 Kas): yükleme çubuğu %100 olunca altta sunucu seçimi ve giriş düğmesi çıkar.
 // Sunucuya bağlı derlemede oturum yoksa düğme "Giriş yap" der ve ardından giriş/kayıt penceresi (ui-giris.js) açılır;
 // çevrimdışı deneme kipinde (LOCAL) hesap yerel olduğundan düğme "Oyuna gir" der.
-import { LOCAL, hasToken } from './api.js';
+import { LOCAL, hasToken } from './api-temel.js'; // api.js'in tamamı değil: açılış ekranı oyunun geri kalanını beklemesin (PERFORMANS.md)
 import { SERVER } from '../shared/content.js';
-import { SUNUCU as PNG } from './p23-acilis-png.js'; // eski p23-sunucu-png.js (DOSYA_SINIRI.md); // sunucu ekranı görselleri (WebP base64)
+// Sunucu ekranı görselleri (p23-acilis-png.js, WebP base64, ~0,5 MB) showStart başında istenir (aşağıda): statik içe aktarmada
+// stillerle aynı anda inip ilk boyamayı geciktiriyordu (PERFORMANS.md). En az 3 sn yükleme ekranı sırasında iner.
+let PNG = null;
 
 // P23 G1: dört sunucu görünür; yalnız Ares gerçekten çalışır (shared/content.js SERVER). Karar yok: Zeus/Hera seçilebilir ama
 // giriş Ares'e yönlenir (seçilince not düşer); Titan kapalıdır, seçilemez. Çoklu sunucu mantığı 2C-5'te; burası yalnız görünüş.
@@ -30,9 +32,12 @@ export function serverName() {
 export async function showStart() {
   const L = document.getElementById('loading'), foot = L?.querySelector('.ld-foot');
   if (!foot) return;
+  // hata olursa reddedilir → index.html yükleme hatası + "Tekrar yükle". İnince yükleme ekranı görseli de istenebilir (html.ld-bekle, p27-acilis.css)
+  const gorsel = import('./p23-acilis-png.js').then(m => { PNG = m.SUNUCU; document.documentElement.classList.remove('ld-bekle'); });
   // en az 3 sn kuralı: yükleme ekranının ilk boyandığı andan (index.html DDLoad.shownAt) sayılır; +50 ms kare payı
   const shown = window.DDLoad?.shownAt ?? 0;
   await new Promise(r => setTimeout(r, Math.max(0, MIN_LOADING_MS + 50 - (performance.now() - shown))));
+  await gorsel;
   L.classList.add('ready');
   let sel = SERVERS.find(s => s.id === localStorage.getItem(KEY) && pickable(s))?.id || SERVERS[0].id;
   const label = g2() || LOCAL || hasToken() ? 'Oyuna gir' : 'Giriş yap'; // P23 G1: yeni ekranda düğme hep "Oyuna gir" (giriş penceresi ardından açılır)

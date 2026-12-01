@@ -1,0 +1,31 @@
+# sonra-statik — medyan soğuk koşu şelalesi (bir karakter = 500 ms). ilk boyama 5968 ms, ilk ekran 9372 ms, karakter seçimi 68436 ms, başkent 70172 ms
+# başlangıç(ms) bitiş(ms) aktarılan tür
+     0    299     29 KB Document   (sayfa)                                                        |█
+   277   5841    978 KB Stylesheet css/pk-stil-0ec3ec42ba.css                                     |████████████
+   285   1221     75 KB Script     js/pk-giris-8f52078d7b.js                                      |███
+  5932   6449     15 KB Font       fonts/cinzel-latin-700-normal.woff2                            |           ██
+  5932   6637     24 KB Font       fonts/inter-latin-800-normal.woff2                             |           ███
+  5942   6629     23 KB Font       fonts/inter-latin-400-normal.woff2                             |           ███
+  5992   9089    483 KB Script     js/p23-acilis-png.js?v=c0a9300b00                              |           ████████
+  6009   6794     34 KB Font       fonts/inter-latin-ext-400-normal.woff2                         |            ██
+  9289  11099     15 KB Font       fonts/cinzel-latin-900-normal.woff2                            |                  █████
+  9319  11519      8 KB Font       fonts/cinzel-latin-ext-900-normal.woff2                        |                  ██████
+  9326  20135    586 KB Image      img/korant-acilis.jpg                                          |                  ███████████████████████
+  9328  20864    655 KB Script     vendor/three/build/three.module.min.js?v=3e690ac7d1            |                  ████████████████████████
+  9329  10499     33 KB Script     js/svg-veri.js?v=6f00cfaf31                                    |                  ███
+  9329  13754    169 KB Script     js/hub2d-grafik5-veri.js?v=9b5dd0533f                          |                  ██████████
+  9329  11856     80 KB Script     js/p23-anaekran-png.js?v=bb4bf222fc                            |                  ██████
+  9330  12201     94 KB Script     js/p23-giris-png.js?v=11b874b4dc                               |                  ███████
+  9331  29000   2167 KB Script     js/pk-oyun-5292eae72b.js                                       |                  ████████████████████████████████████████
+ 29313  32189    253 KB Script     js/amblem-glif-png.js?v=294fa16e60                             |                                                          ███████
+ 30300  54756    837 KB Stylesheet css/pk-gorsel-639fb2af86.css                                   |                                                            ██████████████████████████████████████████████████
+ 30301  65946   1863 KB Script     js/kd-png.js?v=9277111811                                      |                                                            ████████████████████████████████████████████████████████████████████████
+ 30309  65249   1730 KB Script     js/karakter-png-veri.js?v=847ffcbc65                           |                                                            ███████████████████████████████████████████████████████████████████████
+ 30511  58776   1087 KB Media      audio/intro.ogg                                                |                                                             █████████████████████████████████████████████████████████
+ 30530  50728    655 KB Script     js/portre-png.js?v=51b091fed2                                  |                                                             █████████████████████████████████████████
+ 31461  34859     81 KB Script     js/p25-a-png.js?v=71ffca1811                                   |                                                              ████████
+ 31756  53273    610 KB Fetch      audio/v51/sfx.ogg                                              |                                                               ████████████████████████████████████████████
+ 66438  66996      8 KB Font       fonts/cinzel-latin-ext-700-normal.woff2                        |                                                                                                                                    ██
+ 66526  70506    152 KB Image      sahneler/karakter_secim_elentha.webp                           |                                                                                                                                     █████████
+ 69653  71421     24 KB Font       fonts/inter-latin-600-normal.woff2                             |                                                                                                                                           ████
+ 69654  72696     35 KB Font       fonts/inter-latin-ext-800-normal.woff2                         |                                                                                                                                           ███████
