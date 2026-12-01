@@ -174,7 +174,7 @@ const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
             if(!anchors){const ua=ar.s.party[0],ub=ar.s.waves[0][0],gx=u=>Math.log(Math.max(1,u.maxHp)*Math.max(1,u.atk||0,u.mag||0));const A=swap?ub:ua,B=swap?ua:ub;G[si][i]+=gx(A);GN[si][i]++;G[si][j]+=gx(B);GN[si][j]++;}}}}
       return w.map((r,si)=>r.map((v,i)=>v/n[si][i]));};
     const put=()=>{S[L]=[y[0],y[1],anchors[0],anchors[1],[X[0],X[1]]];setMeydanUzman(S);};
-    if(START){const r0=S0[L];for(let i=0;i<8;i++){y[0][i]=r0[0][i];y[1][i]=r0[1][i];}anchors=[r0[2],r0[3]];if(r0[4]){const two=typeof r0[4][0]!=='number';for(let k=0;k<28;k++){X[0][k]=two?r0[4][0][k]:r0[4][k];X[1][k]=two?r0[4][1][k]:r0[4][k];}}put();}
+    if(START){const r0=S0[L];for(let i=0;i<8;i++){y[0][i]=r0[0][i];y[1][i]=r0[1][i];}anchors=[r0[2],r0[3]];if(r0[4]&&process.env.XSIFIR!=='1'){const two=typeof r0[4][0]!=='number';for(let k=0;k<28;k++){X[0][k]=two?r0[4][0][k]:r0[4][k];X[1][k]=two?r0[4][1][k]:r0[4][k];}}put();}
     let sc=olc();if(!START)anchors=G.map((r,si)=>r.map((v,i)=>Math.round(1000*v/GN[si][i])/1000));
     const dis=()=>PW.reduce((t,r,si)=>t+r.filter((v,k)=>v/PN[si][k]<0.25||v/PN[si][k]>0.75).length,0);const ilk={rmse:sc.map(r=>Math.round(1000*Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000),bantDisi:dis()};
     // Uyarlamalı adım: ölçülen kayıp (uzmanlık rmse + bant dışı eşleşme) kötüleşirse en iyi duruma dönülür ve adım yarılanır; çıktı en iyi durumdur.
