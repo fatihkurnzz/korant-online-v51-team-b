@@ -77,7 +77,7 @@ for (const x of TUM) {
 // (3) azami seviye, Rehber formülleri
 for (const x of TUM) for (const [, n] of x.s.matchAll(/\b(\d{2,3})\. seviye/g)) S.t(+n <= GAME.maxLevel, `${yer(x)}: azami seviyeyi (${GAME.maxLevel}) aşan seviye örneği`, x.s.slice(0, 140));
 const formulYanlis = [2, 30, 64].some(l => xpNeed(l) !== legacyXpNeed(l));
-for (const x of TUM.filter(x => /50 × seviye \+ 8 × seviye²/.test(x.s))) S.t(!formulYanlis, `${yer(x)}: XP formülü metni kuraldaki eğriyle (XP_CURVE_R20) aynı değil`, x.s.slice(0, 120));
+for (const x of TUM.filter(x => /50 × seviye \+ 8 × seviye²/.test(x.s))) S.t(!formulYanlis, `${yer(x)}: XP formülü metni kuraldaki eğriyle aynı değil (content.js xpNeed)`, x.s.slice(0, 120));
 for (const x of TUM.filter(x => /seviye² × (\d+) akçe/.test(x.s))) { const k = +x.s.match(/seviye² × (\d+)/)[1]; S.t(k === MINE.upCost(1), `${yer(x)}: maden yükseltme bedeli metni kuralla aynı`, `metin ${k} · kural ${MINE.upCost(1)}`); }
 
 // (4) temel yeteneklerin açılış seviyeleri

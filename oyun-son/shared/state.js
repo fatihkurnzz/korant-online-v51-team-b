@@ -1,6 +1,6 @@
 import { ensureCollection } from './collection.js';
 // Oyuncu kaydının biçimi: yeni hesap, eski kayıtları güncelleme, enerji ve günlük/haftalık sıfırlamalar.
-import { FACTIONS, CLASSES, CLASS_KEYS, ENERGY, PREMIUM, dayKey, weekKey, xpNeed, legacyXpNeed, r7XpNeed, r16XpNeed } from './content.js';
+import { FACTIONS, CLASSES, CLASS_KEYS, ENERGY, PREMIUM, dayKey, weekKey, xpNeed, legacyXpNeed, r7XpNeed, r16XpNeed, r20XpNeed, XP_CURVE_ID } from './content.js';
 import { fixLoadout } from './hero.js';
 import { SKILLS } from './skills.js';
 import { gradeOf, minPlus } from './items.js';
@@ -15,6 +15,8 @@ import { monthKey, legacyMonthKey, monthKeyFor, TUT_SV, snapshotPeriod, migrateP
 import { POT } from './mana.js';
 
 export const STATE_VERSION = 6;
+// Eski XP eğrisi etiketleri → o eğrinin seviye başına gereken XP'si (göç: upgradeState)
+const XP_PREV = Object.freeze({ __proto__: null, 'p35-r7': r7XpNeed, 'p35-r16': r16XpNeed, 'p35-r20': r20XpNeed });
 const NAME_RE = /^[\p{L}\p{N}][\p{L}\p{N} _-]{2,15}$/u;
 export const validName = name => typeof name === 'string' && NAME_RE.test(name.trim());
 
@@ -76,15 +78,19 @@ export function upgradeState(p, now) {
   // MP niteliği (19 Kas): Büyücüde büyüyü artık INT değil MP verir; eski kayıtta Büyücünün INT puanı MP'ye taşınır (bir kez)
   for (const h of Object.values(p.heroes || {})) if (h.pts && h.pts.mp === undefined) { h.pts.mp = 0; if ((h.cls || 'warrior') === 'mage' && h.pts.int) { h.pts.mp = h.pts.int; h.pts.int = 0; } }
   for (const it of p.items || []) { const m = minPlus(it.b); if ((it.p || 0) < m) it.p = m; } // takı dışı eşya en az +1 (19 Kas; yinelenebilir)
-  // P35/F012: preserve level and percentage of current XP bar, once only.
-  if (p.xpCurve == null || p.xpCurve === 'p35-r7' || p.xpCurve === 'p35-r16') {
-    const previousNeed = p.xpCurve === 'p35-r16' ? r16XpNeed : p.xpCurve === 'p35-r7' ? r7XpNeed : legacyXpNeed;
+  // XP eğrisi göçü (P35/F012 → R20 → R21; content.js XP_CURVE_*): seviye AYNEN kalır (asla düşmez), içinde bulunulan seviyenin
+  // çubuk oranı korunur (yeni gereken × eski oran, aşağı yuvarlanır, en çok gereken − 1); 65'te XP 65'in tavanına kırpılır.
+  // Etiketsiz kayıt = ilk eğri (50L + 8L²). Her etiket doğrudan güncel eğriye bir kez göçer; güncel etiketli kayıt değişmez (idempotent).
+  // Geçersiz eski XP (eksi, taşan, sayı değil) bilerek göçmez ve etiketi değişmez: kurtarma/doğrulama ayrı iştir.
+  // R20 → R21: Sv 1–20 aynı olduğundan o seviyelerdeki geçerli kayıtların XP'si aynı kalır (yalnız tutarsız xp = gereken → gereken − 1,
+  // önceki göçlerle aynı kural; test/birim/xp_goc.mjs).
+  if (p.xpCurve !== XP_CURVE_ID && (p.xpCurve == null || Object.hasOwn(XP_PREV, p.xpCurve))) {
+    const previousNeed = p.xpCurve == null ? legacyXpNeed : XP_PREV[p.xpCurve];
     if (Number.isInteger(p.lvl) && p.lvl >= 1 && p.lvl <= 65 && Number.isFinite(p.xp) && p.xp >= 0 && p.xp <= previousNeed(p.lvl)) {
       const oldNeed = previousNeed(p.lvl), newNeed = xpNeed(p.lvl);
       p.xp = p.lvl < 65 ? Math.min(newNeed - 1, Math.floor(p.xp * newNeed / oldNeed)) : Math.min(newNeed, p.xp);
-      p.xpCurve = 'p35-r20';
+      p.xpCurve = XP_CURVE_ID;
     }
-    // Invalid legacy XP is deliberately not migrated; recovery/validation must handle it.
   }
   if (p.v < STATE_VERSION) p.v = STATE_VERSION;
   if (p.premiumUntil !== undefined) { if (p.premiumUntil > now) p.premium = { tier: 2, until: p.premiumUntil }; delete p.premiumUntil; } // eski tek kademeli üyelik
@@ -111,7 +117,7 @@ export function newPlayer({ name, faction, cls = 'warrior', look }, now) {
   if (!Object.hasOwn(FACTIONS, faction)) fail('bad-faction', 'Taraf seçilmedi.');
   if (!Object.hasOwn(CLASSES, cls)) fail('bad-class', 'Sınıf seçilmedi.');
   const p = {
-    v: STATE_VERSION, xpCurve: 'p35-r20', p35TierPolicy: 1, p35TierLegacy: [false, false], p35MonthClock: 1, name: name.trim(), faction, createdAt: now,
+    v: STATE_VERSION, xpCurve: XP_CURVE_ID, p35TierPolicy: 1, p35TierLegacy: [false, false], p35MonthClock: 1, name: name.trim(), faction, createdAt: now,
     lvl: 1, xp: 0, akce: 500, toz: 0, yakut: 0, stones: [3, 0, 0], charms: 0,
     energy: ENERGY.max, energyAt: now,
     heroes: {}, items: [], nextItem: 1, nextBattle: 1,
