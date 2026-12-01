@@ -103,6 +103,11 @@ export const SOLO = {
     alaz:    { hp: [[30, 1.6], [50, 1.7], [65, 1.8]], def: [[30, 1.6], [50, 1.7], [65, 1.8]] },
     boran:   { hp: [[30, 1.6], [50, 1.67], [65, 1.68]], def: [[30, 1.6], [50, 1.67], [65, 1.68]] },
   },
+  // pve3 (2026-12-01) Kül Kulesi element payı. Kök neden: kulenin yaratık havuzu (Küllerin Tarikatı, 15 aile) 9/15 yıldırıma, 6/15
+  // ateşe zayıf (zones.js MOBS.w; zayıflık +%25, battle.js WEAK_MULT); uzmanlık tabloları bölgelerde ayarlandı ve orada yıldırım
+  // zayıflığı yaratıkların ~%19'u. Boran kulede vuruşlarının ~%60'ında zayıflık bulur (bölgede ~%19): ortalama hasar payı
+  // 1,15 / 1,05 ≈ 1,09 fazla, %50 zafer katı öbür yolların 15–40 kat üstünde. Yalnız kule, yalnız büyü gücü (zayıflığa giren hasar).
+  kulePath: { boran: { mag: 0.91 } },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
   mode: { well: 0.65, rift: 1.15, akin: 0.6, depth: 1.2, seal: 1, kule: 1.2 }, // sürüm 12: 6 yetenek + iksirle Gök Yarığı ve Yeraltı Ocağı %100e çıktı; yükseltildi
@@ -119,6 +124,8 @@ export function soloHero(u, mode, path) {
   if (P) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (P[k]) o[f] = r(o[f] * (Array.isArray(P[k]) ? lerp(P[k], u.lvl || 1) : P[k]));
   const E = END_MODES.has(mode) ? SOLO.endPath[path] : null;
   if (E) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (E[k]) o[f] = Math.max(1, r(o[f] * lerp(E[k], u.lvl || 1)));
+  const K = mode === 'kule' ? SOLO.kulePath[path] : null; // pve3: Kül Kulesi element payı
+  if (K) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (K[k]) o[f] = Math.max(1, r(o[f] * K[k]));
   const M = mode === 'well' ? SOLO.wellPath[path] : mode === 'akin' ? SOLO.akinPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
