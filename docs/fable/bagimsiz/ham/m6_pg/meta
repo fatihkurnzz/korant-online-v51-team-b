@@ -1,0 +1,6 @@
+DBU=postgres://korant@127.0.0.1:55532/korant_test
+basla 22:58:10 load 5.03 5.38 5.70
+guvenlik exit 0
+sunucu exit 0
+bitti 22:58:45
+BITTI

@@ -1,0 +1,90 @@
+{
+ "etiket": "dogrula-sik-masaustu",
+ "url": "http://localhost:8954/",
+ "kosul": {
+  "ag": "kısıtsız",
+  "cpu_yavaslatma": 1,
+  "ekran": {
+   "width": 1440,
+   "height": 900
+  },
+  "dpr": 1,
+  "servis_calisani": "engelli",
+  "tarayici": "Chromium (Playwright, başsız, GPU yok)",
+  "cekirdek": 2
+ },
+ "tekrar": 3,
+ "loadavg": [
+  5.17,
+  5.75,
+  5.68
+ ],
+ "soguk": {
+  "fcp_ms": 160,
+  "ilk_ekran_ms": 3239,
+  "karakter_ms": 6163,
+  "baskent_ms": 7980,
+  "oyuna_gir_baskent_ms": 2393,
+  "ilk_ekrana_istek": 25,
+  "ilk_ekrana_MB": 3.31,
+  "baskente_istek": 100,
+  "baskente_MB": 10.76,
+  "tekil": [
+   [
+    3371,
+    5085,
+    7478
+   ],
+   [
+    3239,
+    6163,
+    7980
+   ],
+   [
+    3194,
+    8356,
+    12789
+   ]
+  ],
+  "hata": 0
+ },
+ "sicak": {
+  "fcp_ms": 160,
+  "ilk_ekran_ms": 3341,
+  "karakter_ms": 8744,
+  "baskent_ms": 11294,
+  "oyuna_gir_baskent_ms": 2550,
+  "ilk_ekrana_istek": 25,
+  "ilk_ekrana_MB": 0,
+  "baskente_istek": 100,
+  "baskente_MB": 1.75,
+  "tekil": [
+   [
+    3768,
+    8744,
+    11294
+   ],
+   [
+    3202,
+    6812,
+    8404
+   ],
+   [
+    3341,
+    11996,
+    15482
+   ]
+  ],
+  "hata": 0
+ },
+ "fiziksel": {
+  "ilk_ekran_kritik_istek": 19,
+  "ilk_ekran_kritik_bayt": 2718246,
+  "aktarim_ms": 13591,
+  "en_az_gidis_donus": 3,
+  "en_az_ms": 14041,
+  "not": "kritik = ilk ekran anından önce biten sayfa/stil/1. aşama/açılış görseli/yazı tipi istekleri; en az 3 gidiş-dönüş: sayfa → stil+betik+görsel → yazı tipi. Ayrıca açılış kuralı: ilk boyamadan sonra en az 3 sn yükleme ekranı (ui-acilis.js MIN_LOADING_MS).",
+  "karaktere_dek_bayt": 9987670,
+  "karaktere_dek_aktarim_ms": 49938
+ }
+}

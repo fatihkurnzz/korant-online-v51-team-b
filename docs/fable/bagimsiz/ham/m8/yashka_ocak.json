@@ -1,0 +1,39 @@
+{
+ "evre": "yashka",
+ "race": "ocak",
+ "W": 880,
+ "H": 406,
+ "ekran": {
+  "orman": {
+   "var": true,
+   "yuklendi": true,
+   "kaynak": "blob:http://localhost:8825/11d7f34f-8635",
+   "ad": "ŞAMAN YASHKA"
+  },
+  "carsi": {
+   "figur": false,
+   "yuklendi": false,
+   "etiket": "Şaman Yashka"
+  },
+  "carsiYedek": {
+   "figur": true,
+   "yuklendi": true,
+   "npcSayisi": 4
+  },
+  "diyalog": {
+   "metin": "✕ Şaman YashkaKemik okuyucu Kemiklerim iki yol gösteriyor, yiğit. Hangisine yürürsün? 1 / 2 İleri ›",
+   "resim": [
+    true
+   ]
+  },
+  "destan7": {
+   "yashkaYazisi": [],
+   "savasUI": true
+  }
+ },
+ "err": [],
+ "hazirlik": "dev.level:ok dev.give:ok dev.gear:ok dev.unlock:ok",
+ "klan": "ok",
+ "destanKayit": "1",
+ "destanGo": "ok"
+}

@@ -1,0 +1,37 @@
+# dogrula-sik-masaustu — medyan soğuk koşu şelalesi (bir karakter = 500 ms). ilk boyama 160 ms, ilk ekran 3239 ms, karakter seçimi 6163 ms, başkent 7980 ms
+# başlangıç(ms) bitiş(ms) aktarılan tür
+     0     13      7 KB Document   (sayfa) [br]                                                   |█
+    43     59    174 KB Stylesheet css/pk-stil-825adf04c1.css [br]                                |█
+    51     70     30 KB Script     js/pk-giris-7baed5d2ae.js [br]                                 |█
+   113    156     15 KB Font       fonts/cinzel-latin-700-normal.woff2                            |█
+   113    157     24 KB Font       fonts/inter-latin-800-normal.woff2                             |█
+   124    157     23 KB Font       fonts/inter-latin-400-normal.woff2                             |█
+   161    169    363 KB Script     js/p23-acilis-png.js?v=c0a9300b00 [br]                         |█
+   167    184     35 KB Font       fonts/inter-latin-ext-400-normal.woff2                         |█
+   189    217    586 KB Image      img/korant-acilis.jpg                                          |█
+   230    272    145 KB Script     vendor/three/build/three.module.min.js?v=3e690ac7d1 [br]       |█
+   230    253     15 KB Script     js/svg-veri.js?v=6f00cfaf31 [br]                               |█
+   230    263    100 KB Script     js/hub2d-grafik5-veri.js?v=9b5dd0533f [br]                     |█
+   230    258     59 KB Script     js/p23-anaekran-png.js?v=bb4bf222fc [br]                       |█
+   230    262     71 KB Script     js/p23-giris-png.js?v=11b874b4dc [br]                          |█
+   230    286    740 KB Script     js/pk-oyun-572545ae6a.js [br]                                  |█
+   551    604    188 KB Script     js/amblem-glif-png.js?v=294fa16e60 [br]                        | █
+   828    852    581 KB Stylesheet css/pk-gorsel-639fb2af86.css [br]                              | █
+  1995   1999     55 KB Script     js/p25-a-png.js?v=71ffca1811 [br]                              |   █
+  3187   3218     15 KB Font       fonts/cinzel-latin-900-normal.woff2                            |      █
+  3196   3232      8 KB Font       fonts/cinzel-latin-ext-900-normal.woff2                        |      █
+  3678   3721   1339 KB Script     js/kd-png.js?v=9277111811 [br]                                 |       █
+  3680   3720   1296 KB Script     js/karakter-png-veri.js?v=847ffcbc65 [br]                      |       █
+  3766   3800   1087 KB Media      audio/intro.ogg                                                |       █
+  3812   3962    492 KB Script     js/portre-png.js?v=51b091fed2 [br]                             |       █
+  4035   4065    208 KB Script     js/p23-sehir2-sancak.js?v=f0b855e461 [br]                      |        █
+  4036   4082    792 KB Script     js/v51-hud21-png.js?v=4db152b688 [br]                          |        █
+  4095   4148      8 KB Font       fonts/cinzel-latin-ext-700-normal.woff2                        |        █
+  4112   4119    523 KB Fetch      audio/v51/amb/amb_elentha_gece.ogg                             |        █
+  4115   4123    153 KB Image      sahneler/karakter_secim_elentha.webp                           |        █
+  6121   6126    619 KB Media      audio/v51/muzik/m01_elentha_baskent.ogg                        |            █
+  6315   6337    396 KB Script     js/p34-katman-png.js?v=b47ee7440b [br]                         |            █
+  6352   6374    260 KB Image      sahneler/baskent_elentha.webp                                  |            █
+  6669   6803     24 KB Font       fonts/inter-latin-600-normal.woff2                             |             █
+  7369   7398     36 KB Font       fonts/inter-latin-ext-800-normal.woff2                         |              █
+  7371   7401     36 KB Font       fonts/inter-latin-ext-600-normal.woff2                         |              █

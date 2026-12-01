@@ -1,0 +1,26 @@
+file 390x844 inceleme.html: hata 0, istek 0, görsel 76 (kırık 0), ses 169
+file 390x844 galeri.html: hata 0, istek 0, görsel 164 (kırık 0), ses 0
+file 667x375 inceleme.html: hata 0, istek 0, görsel 76 (kırık 0), ses 169
+file 667x375 galeri.html: hata 0, istek 0, görsel 164 (kırık 0), ses 0
+file 1280x800 inceleme.html: hata 0, istek 0, görsel 76 (kırık 0), ses 169
+file 1280x800 galeri.html: hata 0, istek 0, görsel 164 (kırık 0), ses 0
+http 390x844 inceleme.html: hata 0, istek 0, görsel 76 (kırık 0), ses 169
+http 390x844 galeri.html: hata 0, istek 0, görsel 164 (kırık 0), ses 0
+http 667x375 inceleme.html: hata 0, istek 0, görsel 76 (kırık 0), ses 169
+http 667x375 galeri.html: hata 0, istek 0, görsel 164 (kırık 0), ses 0
+http 1280x800 inceleme.html: hata 0, istek 0, görsel 76 (kırık 0), ses 169
+http 1280x800 galeri.html: hata 0, istek 0, görsel 164 (kırık 0), ses 0
+{
+ "statik": {
+  "dosya": 974,
+  "toplam_MB": 27.93,
+  "cozulen_yol": 1270,
+  "kirik": [],
+  "ekran": 126,
+  "ekran_eksik": [],
+  "ses": 129,
+  "video": 10
+ },
+ "tarayici_kosu": 12,
+ "hata": []
+}

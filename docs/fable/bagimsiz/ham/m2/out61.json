@@ -52,6 +52,24 @@
      75
     ],
     "karar": "belirsiz"
+   },
+   "faz2_N2000": {
+    "nokta": 26.4875,
+    "ga": [
+     25.1746875,
+     27.8253125
+    ],
+    "se_bootstrap": 0.6850546624602866,
+    "se_analitik": 0.68572773980755,
+    "tohum": 2000,
+    "savas": 8000,
+    "zafer_pct": 26.475,
+    "beraberlik_pct": 0.025,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "gürültü (gerçek değer bantta)"
    }
   },
   {
@@ -66,15 +84,33 @@
    "faz1_N1000": {
     "nokta": 25.7,
     "ga": [
-     23.75,
-     27.75
+     23.7,
+     27.7
     ],
-    "se_bootstrap": 1.016255497477277,
+    "se_bootstrap": 1.0142217562336673,
     "se_analitik": 1.0200737966199065,
     "tohum": 1000,
     "savas": 4000,
     "zafer_pct": 25.7,
     "beraberlik_pct": 0.0,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "belirsiz"
+   },
+   "faz2_N2000": {
+    "nokta": 25.6125,
+    "ga": [
+     24.225,
+     26.975
+    ],
+    "se_bootstrap": 0.7065836824266126,
+    "se_analitik": 0.7110090989884885,
+    "tohum": 2000,
+    "savas": 8000,
+    "zafer_pct": 25.6,
+    "beraberlik_pct": 0.025,
     "band": [
      25,
      75
@@ -94,15 +130,33 @@
    "faz1_N1000": {
     "nokta": 25.825,
     "ga": [
-     23.949375,
-     27.7
+     23.925,
+     27.675
     ],
-    "se_bootstrap": 0.965445224601771,
+    "se_bootstrap": 0.9520008403324801,
     "se_analitik": 0.9537316074132067,
     "tohum": 1000,
     "savas": 4000,
     "zafer_pct": 25.8,
     "beraberlik_pct": 0.05,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "belirsiz"
+   },
+   "faz2_N2000": {
+    "nokta": 25.3625,
+    "ga": [
+     24.1125,
+     26.6625
+    ],
+    "se_bootstrap": 0.6671193803899891,
+    "se_analitik": 0.6698898589220047,
+    "tohum": 2000,
+    "savas": 8000,
+    "zafer_pct": 25.35,
+    "beraberlik_pct": 0.025,
     "band": [
      25,
      75
@@ -122,10 +176,10 @@
    "faz1_N1000": {
     "nokta": 20.2,
     "ga": [
-     18.55,
-     21.95
+     18.4,
+     21.875
     ],
-    "se_bootstrap": 0.8724843964789714,
+    "se_bootstrap": 0.8726890297404954,
     "se_analitik": 0.874056047387108,
     "tohum": 1000,
     "savas": 4000,

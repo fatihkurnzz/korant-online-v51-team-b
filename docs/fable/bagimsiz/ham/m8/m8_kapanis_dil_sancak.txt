@@ -1,0 +1,1 @@
+{"evre":"dil","race":"sancak","hz":"dev.level:ok dev.give:ok dev.gear:ok dev.unlock:ok","klan":"ok","ozet":{"ekran":25,"tr":72,"kalan":13},"err":0}
