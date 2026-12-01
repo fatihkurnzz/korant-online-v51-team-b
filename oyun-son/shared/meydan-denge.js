@@ -225,13 +225,18 @@ export const MEYDAN_KURULUM = { K: {
 export function setMeydanKurulum(K) { MEYDAN_KURULUM.K = K; }
 function kurulumFreni(lv, k, t, sig) {
   const R = MEYDAN_KURULUM.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
-  const tc = Math.max(0, Math.min(1, t)), M = MEYDAN_KURULUM; let top = 0, pay = 0;
-  for (let p = 0; p < 3; p++) {
-    const S = R.s[p], q = S[0][k] + tc * (S[1][k] - S[0][k]), c = S[2][k] + tc * (S[3][k] - S[2][k]);
-    const dist = Math.abs(sig[0] - q) / M.wq + Math.abs((sig[2] || 0) - c) / M.wc + (sig[1] !== S[4][k] ? M.ww : 0), w = Math.exp(-3 * dist * dist);
-    top += w; if (p) { const D = R.d[p - 1]; pay += w * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k])); }
-  }
-  return top > 1e-9 ? Math.max(-(M.cap ?? Infinity), pay / top) : 0; // cap: oyuncuya açık üst sınır (Rehber › Meydan › Kurulum dengesi)
+  const tc = Math.max(0, Math.min(1, t)), M = MEYDAN_KURULUM;
+  // Ham değer bir imza için hesaplanır; OLAĞAN kurulumun kendi imzasındaki ham değer çıkarılır: olağan kurulum HİÇ frenlenmez
+  // (imzası olağana yakın kurulumlara sızıntı olmaz; uzmanlık katsayısı olağan kurulumda kalibre edildiği için bu şarttır).
+  const ham = (sq, sw, sc) => { let top = 0, pay = 0;
+    for (let p = 0; p < 3; p++) {
+      const S = R.s[p], q = S[0][k] + tc * (S[1][k] - S[0][k]), c = S[2][k] + tc * (S[3][k] - S[2][k]);
+      const dist = Math.abs(sq - q) / M.wq + Math.abs((sc || 0) - c) / M.wc + (sw !== S[4][k] ? M.ww : 0), w = Math.exp(-3 * dist * dist);
+      top += w; if (p) { const D = R.d[p - 1]; pay += w * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k])); }
+    }
+    return top > 1e-9 ? pay / top : 0; };
+  const S0 = R.s[0], v = ham(sig[0], sig[1], sig[2]) - ham(S0[0][k] + tc * (S0[1][k] - S0[0][k]), S0[4][k], S0[2][k] + tc * (S0[3][k] - S0[2][k]));
+  return Math.max(-(M.cap ?? Infinity), Math.min(0, v)); // cap: oyuncuya açık üst sınır (Rehber › Meydan › Kurulum dengesi)
 }
 export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
   if (!a || !b || a === b) return 1;
