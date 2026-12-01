@@ -56,7 +56,12 @@ const HPUP_FILL_GRP = 0.42;
 // alıcı sayısıyla bölüşülür: kişi başı değer × min(1, KUT_GRP_N / alıcı). Dört alıcıda ×0,32 (Meydan'daki kutsama Zırh değeri,
 // defSoloStatusVal), tek alıcıda (Hisar'da tek kahraman) tam değer. Dört yoldaşa birden giden düz değer, karşı takımın tek ya da
 // iki hedefli zayıflatmalarına karşı ~4 kat iş görüyordu (Sancak/Anıt Otacı↔Büyübozan rolü %77–96; ablasyon: pve2 raporu).
-const KUT_GRP_N = 1.28;
+// pve3 (2026-12-01): 1,28 → 0,8. N=240 çiftle (önceki tur N=48) Sancak Sv 40–50'de Otacı rol skoru %57–60 kaldı; rahip çifti
+// GRUP çarpanına duyarsız (eğim ≈ 0) olduğundan fark tabloyla kapanmıyor. Kök neden aynı: dört yoldaşa giden düz takım
+// güçlendirmesinin toplamı tek hedefli karşılığının 1,28 katıydı; 0,8 ile toplam tek hedefin altında kalır (Sancak Sv 40–65'te
+// rol −3…−6 puan; ayar tohumu OFF 7700000, N=200). Tek alıcıda (Hisar'da tek kahraman, tek hedefli güçlendirme) pay değişmez: 1.
+const KUT_GRP_N = 0.8;
+const kutShare = n => (n <= 1 ? 1 : Math.min(1, KUT_GRP_N / n));
 // v91 yarış disiplini (pve2; Akın ve Çetin/Yaman boss'u): süreli yarışta (kurulumda race) oyuncunun oto kararı, kendi canı ve yoldaşlarınınki
 // RACE_HP'nin üstündeyken vurmayan hamle (güçlendirme, şifa, kalkan) seçmez. Önce: Otacı Akın'da tam canla (%85–98) Zırh /
 // Massiveness / şifa yapıp hamlelerinin ~1/3'ünü harcıyor, 130 tur sınırına dayanıyordu. Yalnız oto seçim (autoChoice → smart);
@@ -1003,7 +1008,7 @@ export class Battle {
       } else for (const t of targets) for (let i = 0; i < hits && t.alive; i++) this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
     } else if (f.k === 'st') {
       const info = STATUS[f.s];
-      const kutN = this.grp && S?.tree === 'kutsama' && (f.s === 'armorUp' || f.s === 'hpUp') ? Math.min(1, KUT_GRP_N / Math.max(1, group.filter(x => x.alive).length)) : 1; // v91 grup takım güçlendirmesi payı
+      const kutN = this.grp && S?.tree === 'kutsama' && (f.s === 'armorUp' || f.s === 'hpUp') ? kutShare(group.filter(x => x.alive).length) : 1; // v91 grup takım güçlendirmesi payı (pve3: KUT_GRP_N 0,8; tek alıcı tam)
       for (const t of group) {
         if (!t.alive) continue;
         let c = f.c;
