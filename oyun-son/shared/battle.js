@@ -100,9 +100,13 @@ export class Battle {
   // bdw: Sınır Anıtı savaşı (anit.js; iki ırkın partisi + ortada iki tarafın da vurabildiği anıt). { mon: anıt birimi, respawn,
   //   regenEvery, regenPct, rounds, monPick }. Raunt = sahadaki her canlı kahramanın bir hamlesi; ölen kahraman `respawn` raunt sonra
   //   tam canla döner; anıt her `regenEvery` rauntta azami canının regenPct'i kadar iyileşir; öldürme 1 puan.
-  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false }) {
+  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false, kz = false }) {
     this.v = v;
     if (v >= 91 && race === true) this.race = true; // v91 yarış disiplini (yalnız oto seçim)
+    // v91 katkı kaydı (Köz katkı sistemi, shared/katki.js): kurulumda kz varsa oyuncu tarafına gelen her vuruşun olayına, etkin
+    // savunma etkilerinin (Sağlamlık defUp, Zırh armorUp; saldıranda Zayıflık atkDown, Atak Kırığı weakP, yoldaş pWeak) önlediği
+    // hasar `mit` olarak yazılır. Yalnız olay akışına not düşer: zar çekmez, durumu değiştirmez (sonuç ve özet aynı kalır).
+    if (v >= 91 && kz === true) this.kz = true;
     this.seed0 = seed >>> 0; this.nzI = 0; // v91 kör tohum: hamle başına yeniden anahtarlama (rekey)
     this.rand = rng(seed);
     this.autoRand = rng((seed ^ 0x9e3779b9) >>> 0); // oyuncunun oto seçimi; ana akışı etkilemez
@@ -1155,6 +1159,13 @@ export class Battle {
     dmg *= 1 - t.mods.dr;
     if (u.enrage) dmg *= 1 + 0.5 * u.enrage;
     dmg = Math.max(1, Math.round(dmg));
+    let mit = 0; // v91 katkı kaydı (this.kz): etkin savunma etkileri olmasaydı gelecek fazladan hasar (karşı-olgusal; pasif savunma ve kalkan hariç)
+    if (this.kz && t.side === 'A') {
+      const aF = (has(u, 'atkDown') ? 1 / 0.7 : 1) * (u.pWeak ? 1 / (1 - u.pWeak.v) : 1) * (!f.magic && has(u, 'weakP') ? 1 / (1 - Math.min(0.9, stv(u, 'weakP', 0.2))) : 1);
+      const raw0 = t.def * (has(t, 'defDown') ? 0.6 : 1) * (ignAC ? 1 - MAGE_AC_IGNORE : 1) * (1 - (f.pierce || 0)) * (1 - Math.min(COEF.penCap, u.pen || 0));
+      const cf = aF * (K + def) / (K + Math.min(def, raw0));
+      if (cf > 1) mit = Math.round(dmg * (cf - 1));
+    }
     // Himaye: hasarın bir kısmı koruyana geçer (onun hasar azaltması ve kalkanı işler); kalanı hedefe vurur
     const gd = t.st.find(x => x.s === 'guard'), G = gd ? this.get(gd.by) : null;
     let moved = null;
@@ -1171,7 +1182,7 @@ export class Battle {
     if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)); killed = false; }
     else if (killed && this.canLastStand(t)) { this.triggerLastStand(t, overDmg); killed = false; }
     else if (killed && this.lsActive()) { t.lsOverkill = Math.max(t.lsOverkill || 0, overDmg); }
-    ev.fx.push({ k: 'dmg', u: t.id, amt: dmg, abs, crit, killed, hp: t.hp, weak, ...(cut > 0 ? { cut } : {}), ...(combo ? { combo: true } : {}) });
+    ev.fx.push({ k: 'dmg', u: t.id, amt: dmg, abs, crit, killed, hp: t.hp, weak, ...(cut > 0 ? { cut } : {}), ...(combo ? { combo: true } : {}), ...(mit > 0 ? { mit } : {}) });
     if (moved) {
       const g = moved.G, gs = g.st.find(x => x.s === 'shield');
       let ga = 0;

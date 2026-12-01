@@ -1,6 +1,6 @@
 // Savaş modları. Her mod iki işlev verir:
 //   build(p, args, env)  → giriş koşullarını denetler, bedeli alır, dalgaları kurar
-//   settle(p, b, sum, env) → sunucuda doğrulanmış savaş özetine göre ödülü işler
+//   settle(p, b, sum, env, kat) → sunucuda doğrulanmış savaş özetine göre ödülü işler (kat: katkı kaydı, katki.js; yalnız opts.kz)
 // Savaşın kendisi hep aynı motordur (battle.js); modlar yalnızca kimin kiminle, ne için dövüştüğünü belirler.
 import { TUT_STEPS } from './meta.js';
 import { blessXp, blessAkcePct } from './nufus.js';
@@ -32,6 +32,7 @@ import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
 import { hisarOpen, hisarWin } from './hisar.js';
 import { HISAR } from './content.js';
 import { BASKIN, raidOpen } from './baskin.js';
+import { kozPay } from './katki.js';
 import { NOBET, nobetLocked, minuteOf, nobetUnit } from './nobet.js';
 import { ANIT, bracketOf, monUnit } from './anit.js';
 import { grupUnit } from './grup.js'; // A32: uzmanlık payı (yalnız Sancak, Anıt ve Hisar kurulumu)
@@ -529,14 +530,21 @@ export const MODES = {
       if (p.lvl < BASKIN.lvl) fail('locked', `${BASKIN.lvl}. seviyede açılır.`);
       if (!raidOpen(env.now)) fail('closed', 'Dünya Baskını yalnızca cumartesi ve pazar açılır.');
       useDaily(p, 'baskin', BASKIN.tries, 'Bugünkü baskın hakkın bitti.');
-      return { ref: weekKey(env.now), waves: [[mobUnit(BASKIN.boss, p.lvl)]], turnCap: BASKIN.turns, title: `Dünya Baskını · ${MOBS[BASKIN.boss].name}`, env: 'castle' };
+      return { ref: weekKey(env.now), waves: [[mobUnit(BASKIN.boss, p.lvl)]], turnCap: BASKIN.turns, title: `Dünya Baskını · ${MOBS[BASKIN.boss].name}`, env: 'castle', opts: { kz: 1 } }; // kz: katkı kaydı (katki.js; Köz)
     },
-    settle(p, b, sum) {
+    settle(p, b, sum, env, kat) {
       const out = base(sum), hp = b.waves[0][0].maxHp;
       out.raid = { w: b.ref, d: Math.round(sum.bossDamage * hp * SOLO.event.credit) }; // dispatch havuza yazar (baskin.js: after)
       out.akce = Math.round(eventPersonalCredit(out.raid.d, hp * SOLO.event.credit * 0.21) / 25);
       grant(p, out.loot, { t: 'san', n: 15 });
-      if (sum.bossDamage >= 0.5) grant(p, out.loot, { t: 'ember', n: 1 });
+      // Köz: katkı kaydı olan savaşta (v91, opts.kz) rol katkısı → Köz payı birikimi (katki.js); kayıtsız eski savaşta eski %50 hasar eşiği
+      if (b.opts?.kz === 1 && kat) {
+        const K = kozPay(kat);
+        p.kozp = Math.max(0, Math.floor(+p.kozp || 0)) + K.pay;
+        const n = Math.floor(p.kozp / 1000);
+        if (n > 0) { p.kozp -= 1000 * n; grant(p, out.loot, { t: 'ember', n }); }
+        out.katki = { ...kat, ok: K.ok, why: K.why, sc: K.sc, d: K.d, sup: K.sup, parts: K.parts, effR: K.effR, base: K.base, bonus: K.bonus, pay: K.pay, kozp: p.kozp };
+      } else if (sum.bossDamage >= 0.5) grant(p, out.loot, { t: 'ember', n: 1 });
       out.win = true; out.stars = 0; // süre dolana kadar hasar verilir
       return finish(p, out);
     },
@@ -643,7 +651,7 @@ const PVP = new Set(['arena', 'live', 'banner', 'siege', 'anit']);
 // P28: PvE modlarının sonucu Han/Zafer kazanç çarpanıyla işlenir; ardından Han buff'ının kalan savaş hakkı 1 azalır
 for (const [k, M] of Object.entries(MODES)) if (!PVP.has(k)) {
   const settle = M.settle;
-  M.settle = function (p, b, sum, env) { const prev = P28; P28 = p28Bonus(p, env.now); try { return settle.call(this, p, b, sum, env); } finally { P28 = prev; p28AfterBattle(p, env.now); } };
+  M.settle = function (p, b, sum, env, kat) { const prev = P28; P28 = p28Bonus(p, env.now); try { return settle.call(this, p, b, sum, env, kat); } finally { P28 = prev; p28AfterBattle(p, env.now); } };
 }
 // Klan Karargâhı Talim Meydanı: yaratıklara karşı (PvP olmayan) savaşlarda kahramanların saldırı ve büyü gücü +%; savaş kaydına işlendiği için sunucu tekrarı aynı sayıyı oynar
 const talim = (p, mode, party) => { const k = PVP.has(mode) ? 0 : hqPct(p, 'talim'); return k > 0 ? party.map(u => (u.cls ? { ...u, atk: Math.round(u.atk * (100 + k) / 100), mag: Math.round(u.mag * (100 + k) / 100) } : u)) : party; };
@@ -669,4 +677,4 @@ export function startBattle(p, args, env) {
   p.battle = { id: p.nextBattle++, mode: args.mode || 'stage', ref: s.ref, seed: seedOf(env), party: (PVP.has(mode) ? x => x : x => tavernUnits(p, env.now, x))(talim(p, mode, (s.party || partyUnits(p)).map(u => (u.ai ? u : yaman(soloHero(u, mode, p.heroes?.[u.key]?.path), p.heroes?.[u.key]?.path))))), lead: PVP.has(mode) ? 0 : 1, eng: ENGINE_V, waves, enrageTurn: s.enrageTurn || 0, turnCap: s.turnCap || TURN_CAP, opts: s.opts || {}, title: s.title, env: s.env, at: env.now };
   return p.battle;
 }
-export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
+export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}), ...(b.opts.kz === 1 ? { kz: true } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
