@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "c8ac58ffa8536d52971d7ca90e9667b89a8c5c0b34c284bd65626a1a18b53dc2",
+ "kaynak_karmasi": "c6d1272840fc255aa661c0a7422e54d935b00c4118b279271308627f7f4491df",
  "girdiler": [
   "css/arayuz.css",
   "css/d23-pencere.css",
@@ -273,20 +273,20 @@
   "vendor/three/build/three.module.min.js"
  ],
  "ciktilar": {
-  "css/pk-stil-cee07a2775.css": "cee07a2775dd6548e48cb09462340fc9b386f394407b2d70faf8f1177c1103f1",
+  "css/pk-stil-0ec3ec42ba.css": "0ec3ec42ba9e2f01df098e7c9f1e4635580bb7a333806ece432ae6663a25cd37",
   "css/pk-gorsel-639fb2af86.css": "639fb2af86d339391a204ab7fedddbd5dd6503636ef6b43383b0cace29331c29",
-  "js/pk-giris-32f358d289.js": "32f358d289aa46033db5b320febe11540d850a3e2f07026e32dc36f86da6101c",
-  "js/pk-oyun-8b4babb884.js": "8b4babb884ce321c0fe0ee17bb921c56cc04f7b599ff531b29d709d5ea3b3231",
-  "index.html": "cc0be6950fd4ccf349c03385130fa133fed5529efb8e76ecdc51df42f27ee75d"
+  "js/pk-giris-8f52078d7b.js": "8f52078d7b40af211ee401282182916be2c8cab3a590dc210544c4af2520c38a",
+  "js/pk-oyun-3625ff33a0.js": "3625ff33a0b79c7203e82a95aa0b43a165bc3d766dff18e1e4c06a067edf3e21",
+  "index.html": "b09b0328aeff40a9820b553e2296f8653ba38f9c9cf3349d89de2f6b2beaf76d"
  },
  "paketler": {
-  "giris": "js/pk-giris-32f358d289.js",
-  "oyun": "js/pk-oyun-8b4babb884.js",
-  "stil": "css/pk-stil-cee07a2775.css",
+  "giris": "js/pk-giris-8f52078d7b.js",
+  "oyun": "js/pk-oyun-3625ff33a0.js",
+  "stil": "css/pk-stil-0ec3ec42ba.css",
   "gorsel": "css/pk-gorsel-639fb2af86.css"
  },
  "paket_girdileri": {
-  "js/pk-giris-32f358d289.js": [
+  "js/pk-giris-8f52078d7b.js": [
    "js/api-temel.js",
    "js/audio.js",
    "js/gfx.js",
@@ -298,7 +298,7 @@
    "js/yukleme-metin.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-8b4babb884.js": [
+  "js/pk-oyun-3625ff33a0.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -480,7 +480,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-cee07a2775.css": [
+  "css/pk-stil-0ec3ec42ba.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",

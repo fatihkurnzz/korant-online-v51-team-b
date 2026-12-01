@@ -52,14 +52,19 @@ function modelleriErtele(preloadModels) {
   setTimeout(yukle, 60000);
 }
 
-/** 2. aşamanın başlama anı: sunucu seçimi ekranı çizildi (#loading.ready) ya da açılış görseli indi — hangisi önce.
- *  Böylece ilk ekranın kendi indirmeleri (CSS, açılış görselleri) oyun kodu ile bant genişliği paylaşmaz. */
+/** 2. aşamanın başlama anı: sunucu seçimi ekranı çizildi (#loading.ready) ya da ilk ekran görselleri (sunucu seçimi görselleri, ardından
+ *  yükleme ekranı görseli) indi — hangisi önce. Böylece ilk ekranın kendi indirmeleri oyun kodu ile bant genişliği paylaşmaz. */
 function ilkEkranBosaldi(L) {
   return new Promise(r => {
     if (!L || L.classList.contains('ready')) return r();
-    const mo = new MutationObserver(() => { if (L.classList.contains('ready')) { mo.disconnect(); r(); } });
-    mo.observe(L, { attributes: true, attributeFilter: ['class'] });
-    const im = new Image(); im.onload = im.onerror = () => { mo.disconnect(); r(); }; im.src = 'img/korant-acilis.jpg'; // index.html'de önden yüklenen görsel
+    const root = document.documentElement; let im = null;
+    const bak = () => {
+      if (L.classList.contains('ready')) { mo.disconnect(); return r(); }
+      if (!im && !root.classList.contains('ld-bekle')) { im = new Image(); im.onload = im.onerror = () => { mo.disconnect(); r(); }; im.src = 'img/korant-acilis.jpg'; } // CSS'in de istediği görsel (aynı adres)
+    };
+    const mo = new MutationObserver(bak);
+    mo.observe(L, { attributes: true, attributeFilter: ['class'] }); mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    bak();
   });
 }
 
