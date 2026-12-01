@@ -1,0 +1,6 @@
+g_sur_L30_sword_vs_mace2|/home/claude/scratch/os_g|KOK=1 FREN=0 LEVEL=30 N=30 OFF=352000000 FAC=none WA=sword WB=mace2
+g_sur_L30_shield_vs_mace2|/home/claude/scratch/os_g|KOK=1 FREN=0 LEVEL=30 N=30 OFF=352000000 FAC=none WA=sword+shield WB=mace2
+g_sur_L45_sword_vs_mace2|/home/claude/scratch/os_g|KOK=1 FREN=0 LEVEL=45 N=30 OFF=352000000 FAC=none WA=sword WB=mace2
+g_sur_L40_sword_vs_mace2|/home/claude/scratch/os_g|KOK=1 FREN=0 LEVEL=40 N=30 OFF=352000000 FAC=none WA=sword WB=mace2
+g_yaran_L50_axe2_vs_sword2|/home/claude/scratch/os_g|KOK=1 FREN=0 SUBJ=yaran WA=axe2 WB=sword2 LEVEL=50 N=30 OFF=352000000 FAC=none
+yaran_L50_axe2_vs_sword2|../../oyun-son|KOK=1 FREN=0 SUBJ=yaran WA=axe2 WB=sword2 LEVEL=50 N=30 OFF=352000000 FAC=wt

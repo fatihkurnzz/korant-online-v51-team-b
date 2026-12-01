@@ -1,0 +1,10 @@
+yaran_L50_axe2_vs_sword2|/home/claude/scratch/os_orig|KOK=1 FREN=0 SUBJ=yaran WA=axe2 WB=sword2 LEVEL=50 N=30 OFF=352000000 FAC=wt
+gx_nisanci_L50_bow_vs_xbow|/home/claude/scratch/os_gx|KOK=1 FREN=0 SUBJ=nisanci WA=bow WB=xbow LEVEL=50 N=30 OFF=352000000 FAC=none
+olcum_a_L12|/home/claude/scratch/os_orig|OLCUM=1 FREN=0 LEVEL=12 N=60 NT=5 OFF=353000000
+olcum_b_L12|/home/claude/scratch/os_orig|OLCUM=1 LEVEL=12 N=60 NT=5 OFF=353000000
+olcum_a_L30|/home/claude/scratch/os_orig|OLCUM=1 FREN=0 LEVEL=30 N=60 NT=5 OFF=353000000
+olcum_b_L30|/home/claude/scratch/os_orig|OLCUM=1 LEVEL=30 N=60 NT=5 OFF=353000000
+olcum_a_L50|/home/claude/scratch/os_orig|OLCUM=1 FREN=0 LEVEL=50 N=60 NT=5 OFF=353000000
+olcum_b_L50|/home/claude/scratch/os_orig|OLCUM=1 LEVEL=50 N=60 NT=5 OFF=353000000
+olcum_a_L65|/home/claude/scratch/os_orig|OLCUM=1 FREN=0 LEVEL=65 N=60 NT=5 OFF=353000000
+olcum_b_L65|/home/claude/scratch/os_orig|OLCUM=1 LEVEL=65 N=60 NT=5 OFF=353000000
