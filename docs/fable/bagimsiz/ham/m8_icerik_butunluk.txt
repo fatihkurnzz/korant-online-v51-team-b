@@ -1,0 +1,1 @@
+{"betik":"butunluk","denetlenen":1944,"kaldi":0,"uyari":0,"anaGorev":64,"destan":8,"asama":100,"yaratik":146,"yetenekRef":456,"esssizRef":40}

@@ -1,0 +1,1 @@
+{"betik":"metin","denetlenen":30547,"kaldi":0,"uyari":0,"dize":7590,"dosya":188,"seviyeMetni":8}

@@ -1,0 +1,1 @@
+{"betik":"adlar","denetlenen":1046,"kaldi":0,"uyari":0,"ad":549,"tekil":523}

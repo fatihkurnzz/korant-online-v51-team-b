@@ -1,0 +1,1 @@
+{"betik":"en_anahtar","rapor":{"en-content":{"anahtar":2479,"bayat":827,"buDegisiklikleBayatlayan":0},"en-ui":{"anahtar":3648,"bayat":529,"buDegisiklikleBayatlayan":0}}}

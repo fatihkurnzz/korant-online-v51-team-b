@@ -1,0 +1,36 @@
+{
+ "tohum": 20261201,
+ "guncel_motor": 91,
+ "surumler": {
+  "v11.json.gz": {
+   "motor": 11,
+   "toplam_kayit": 256,
+   "secilen": 20,
+   "ozet_esit": 20,
+   "hatalar": []
+  },
+  "v19.json.gz": {
+   "motor": 19,
+   "toplam_kayit": 256,
+   "secilen": 20,
+   "ozet_esit": 20,
+   "hatalar": []
+  },
+  "v82.json.gz": {
+   "motor": 82,
+   "toplam_kayit": 256,
+   "secilen": 20,
+   "ozet_esit": 20,
+   "hatalar": []
+  },
+  "v90.json.gz": {
+   "motor": 90,
+   "toplam_kayit": 256,
+   "secilen": 20,
+   "ozet_esit": 20,
+   "hatalar": []
+  }
+ },
+ "toplam": 80,
+ "esit": 80
+}
