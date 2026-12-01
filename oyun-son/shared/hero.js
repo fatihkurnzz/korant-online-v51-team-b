@@ -133,6 +133,8 @@ export function gearStats(p, hid) {
   return out;
 }
 // Sağ eldeki silahın sınıfı (kılıç, balta, hançer, ok, topuz, asa): rakibin hangi savunma katsayısının devreye gireceğini belirler
+// Kuşanılan sağ el silahının türü (kılıç, çift el topuz, jamadar…): Meydan kurulum imzası (meydan-denge.js: kurulum freni)
+export function weaponType(p, id) { id = srcId(p, id); const w = itemOf(p, p.heroes[id].eq.wr); return (w && itemBase(w.b).type) || ''; }
 export function weaponClass(p, id) {
   id = srcId(p, id);
   const w = itemOf(p, p.heroes[id].eq.wr);
@@ -176,7 +178,7 @@ export function heroStats(p, id) {
     spd: Math.round(C.base.spd + dexK * P.dex * 0.1 + g.spd + (m.spd || 0) + mx.spd),
     crit: C.base.crit + dexK * P.dex * 0.0005 + g.crit + (m.crit || 0) + mx.crit + cs.critPct / 100, critDmg: 1.5 + (m.critDmg || 0),
     mods: { dr: Math.min(0.5, m.dr || 0), healPct: m.healPct || 0, steal: m.steal || 0, burnPct: (m.burnPct || 0) + (g.burnPct || 0), debuffAcc: m.debuffAcc || 0, ccAcc: m.ccAcc || 0, ...pathMods(m) },
-    wt: weaponClass(p, id), pen: r4(Math.min(COEF.penCap, (g.pen || 0) + (m.pen || 0))), res: gearRes(g, m.wcRes || m.elRes ? { wc: m.wcRes, el: m.elRes } : null),
+    wt: weaponClass(p, id), wty: weaponType(p, id), pen: r4(Math.min(COEF.penCap, (g.pen || 0) + (m.pen || 0))), res: gearRes(g, m.wcRes || m.elRes ? { wc: m.wcRes, el: m.elRes } : null),
     ...(m.ccRes ? { ccRes: m.ccRes } : {}),
     ...(wfxOf(p, id) || g.pdmg ? { wfx: wfxOf(p, id) || 'poison' } : {}),
     ...(g.mpRec ? { mpRec: r4(Math.min(0.1, g.mpRec)) } : {}), // MP Recovery: vurulan hasarın bu payı kadar mana döner (items.js MP_REC; en çok %10)

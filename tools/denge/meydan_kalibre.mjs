@@ -83,6 +83,29 @@ if(process.env.TURNUVA==='1'){const B=[];for(const a of paths)for(const pr of PR
     for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<N;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,off+L*100000);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
     res[L]=W.map((r,i)=>r.map((w,j)=>C[i][j]?Math.round(1000*w/C[i][j])/1000:null));process.stderr.write('L'+L+' ');}
   console.log(JSON.stringify({engine:ENGINE_V,N,off,builds:B,battles:actual,matrix:res}));process.exit(0);}
+// ----- KUR=1: v91 kurulum freni (MEYDAN_KURULUM) -----
+// Her uzmanlığın 'alt' (can/kontrol) ve 'offense' (saldırı) fikstür kurulumu, OLAĞAN rakiplere karşı, olağan kurulumla aynı
+// skoru verene dek frenlenir (yalnız aşağı; ≤ 0). İmzalar (q, c, silah) dövüşsüz ölçülür. Tek boyutlu kiriş (secant) adımı.
+if(process.env.KUR==='1'){const {setMeydanKurulum}=await load('meydan-denge');const KIT=Number(process.env.ITER||4),NQ=Number(process.env.NQ||24),PR=['default','alt','offense'],out={},r3=v=>Math.round(v*1000)/1000,cl=v=>Math.min(0.97,Math.max(0.03,v));
+ const sigOf=u=>{const sk=(u.skills||[]).map(k=>SKILLS[k]).filter(Boolean);return [Math.log(Math.max(1,u.atk||0,u.mag||0)/Math.max(1,u.maxHp||1)),sk.length?sk.filter(S=>S.fx.some(f=>f.k==='heal'||f.k==='st'||f.k==='strip'||f.k==='cleanse'||f.k==='shield')).length/sk.length:0,u.wty||u.wt||''];};
+ for(const L of lvls){const offK=off+L*100000+500;
+  const sg=PR.map(()=>[new Array(8).fill(0),new Array(8).fill(0),new Array(8).fill(0),new Array(8).fill(0),new Array(8).fill('')]);
+  for(let p=0;p<3;p++)for(let si=0;si<2;si++)for(let i=0;i<8;i++){let q=0,c=0;const wc={};for(let m=0;m<NQ;m++){profile=PR[p];const g=sigOf(heroUnit(build(paths[i],L,strata[si],offK+m,(m&2)?'ocak':'sancak'),'h0'));q+=g[0];c+=g[1];wc[g[2]]=(wc[g[2]]||0)+1;}sg[p][si][i]=r3(q/NQ);sg[p][2+si][i]=r3(c/NQ);if(si===1)sg[p][4][i]=Object.entries(wc).sort((a,b)=>b[1]-a[1])[0][0];}
+  const D=[[new Array(8).fill(0),new Array(8).fill(0)],[new Array(8).fill(0),new Array(8).fill(0)]];
+  // olağan kurulumdan ayırt edilemeyen profil (imza uzaklığı < 0,3) frenlenmez
+  const ayri=[1,2].map(p=>[0,1].map(si=>sg[p][si].map((q,i)=>Math.abs(q-sg[0][si][i])/0.35+Math.abs(sg[p][2+si][i]-sg[0][2+si][i])/0.3+(sg[p][4][i]!==sg[0][4][i]?1.2:0)>=0.3)));
+  const put=()=>setMeydanKurulum({[L]:{s:sg,d:D}});put();
+  const olc=pr=>{const w=strata.map(()=>new Array(8).fill(0)),n=strata.map(()=>new Array(8).fill(0));for(let i=0;i<8;i++)for(let j=0;j<8;j++){if(i===j)continue;for(let si=0;si<2;si++)for(let m=0;m<N;m++){const swap=!!(m&1),fs=!!(m&2),ka=offK+2*m,kb=offK+2*m+1;profile=pr;const p=build(paths[i],L,strata[si],ka,fs?'ocak':'sancak');profile='default';const q=build(paths[j],L,strata[si],kb,fs?'sancak':'ocak');const x=swap?q:p,yy=swap?p:q,seed=(0x7654321+(offK+m)*9173+i*131+j*17)>>>0;const r=real(x,yy,'arena',seed).r.summary;w[si][i]+=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);n[si][i]++;}}return w.map((r,si)=>r.map((v,i)=>v/n[si][i]));};
+  const s0=olc('default'),ilk={},son={},prev=[null,null];
+  for(let it=0;it<=KIT;it++)for(let p=1;p<3;p++){const s=olc(PR[p]);if(it===0)ilk[PR[p]]=s.map(r=>r.map(v=>Math.round(1000*v)/10));son[PR[p]]=s.map(r=>r.map(v=>Math.round(1000*v)/10));if(it===KIT)continue;
+    const pv=prev[p-1],nv={d:D[p-1].map(r=>r.slice()),f:s.map(r=>r.map(v=>probit(cl(v))))};
+    for(let si=0;si<2;si++)for(let i=0;i<8;i++){if(!ayri[p-1][si][i])continue;const hedef=probit(cl(s0[si][i])),f=nv.f[si][i],d=D[p-1][si][i];if(!(f>hedef+0.02||d<0))continue;let step;
+      if(pv&&Math.abs(d-pv.d[si][i])>1e-6&&Math.abs(f-pv.f[si][i])>0.02&&(f-pv.f[si][i])/(d-pv.d[si][i])>0)step=(hedef-f)/((f-pv.f[si][i])/(d-pv.d[si][i]));else step=0.5*(hedef-f);
+      D[p-1][si][i]=Math.max(-0.8,Math.min(0,d+Math.max(-0.3,Math.min(0.3,step))));}
+    prev[p-1]=nv;put();}
+  const s1=olc('default'),pc=a=>a.map(r=>r.map(v=>Math.round(1000*v)/10));
+  out[L]={row:{s:sg,d:D.map(x=>x.map(r=>r.map(r3)))},olagan:pc(s0),olaganSon:pc(s1),ilk,son};process.stderr.write(JSON.stringify({L,olagan:pc(s0),ilk,son})+'\n');}
+ console.log(JSON.stringify({engine:ENGINE_V,N,off,battles:actual,kurulum:out}));process.exit(0);}
 // ----- SPEC=1: v91 uzmanlık düello katsayısı kalibrasyonu (seviye × uzmanlık × ekipman kademesi) -----
 // Kurulum: Meydan botunun kendi stat/yetenek düzeni + varsayılan eşya planı (özgün R28 aracının ölçtüğü kurulum; PLANS=default)
 // ya da ek olarak profilin kendi eşya planı (PLANS=pick,default). Hedef: her uzmanlığın, HER ekipman kademesinde, 7 rakibe karşı

@@ -174,7 +174,7 @@ export class Battle {
       mods: { dr: 0, healPct: 0, steal: 0, burnPct: 0, debuffAcc: 0, ccAcc: 0, dotPct: 0, shieldPct: 0, cutIgnore: 0, elPct: 0, tmKill: 0, critBurn: 0, ...(tpl.mods || {}) },
       skills: tpl.skills.filter(id => SKILLS[id]).map(id => ({ id, cd: 0 })), tm: Math.floor(this.rand() * 200),
     };
-    if (this.v >= 91) u.gx = Math.log(Math.max(1, tpl.maxHp || 1) * Math.max(1, tpl.atk || 0, tpl.mag || 0)); // v91: ekipman gücü göstergesi (Meydan uzmanlık katsayısının kademe ara değeri; meydan-denge.js)
+    if (this.v >= 91) { u.gx = Math.log(Math.max(1, tpl.maxHp || 1) * Math.max(1, tpl.atk || 0, tpl.mag || 0)); u.gq = Math.log(Math.max(1, tpl.atk || 0, tpl.mag || 0) / Math.max(1, tpl.maxHp || 1)); const sk = (tpl.skills || []).map(k => SKILLS[k]).filter(Boolean); u.gw = tpl.wty || tpl.wt || ''; u.gc = sk.length ? sk.filter(S => S.fx.some(f => f.k === 'heal' || f.k === 'st' || f.k === 'strip' || f.k === 'cleanse' || f.k === 'shield')).length / sk.length : 0; } // kurulum imzası (Meydan kurulum freni; meydan-denge.js) // v91: ekipman gücü göstergesi (Meydan uzmanlık katsayısının kademe ara değeri; meydan-denge.js)
     if (tpl.maxMp > 0) u.mp = tpl.maxMp; // mana (alanları olmayan birimde hiç yazılmaz)
     if (tpl.pot) { u.potHp = tpl.pot.hp | 0; u.potMp = tpl.pot.mp | 0; u.cdHp = 0; u.cdMp = 0; u.usedHp = 0; u.usedMp = 0; delete u.pot; }
     this.units.push(u);
@@ -474,7 +474,7 @@ export class Battle {
   // calm her iki taraf için fiilen yapılan hamleyle (manuel dahil) güncellenir. Eski sürüm kayıtları değişmez.
   soloPvp() { return this.v >= 31 && this.drawOnCap && !this.bdw && !this.bannerResults && this.waves.length === 1 && this.units.length === 2 && this.units.every(x => !!x.cls); }
   duelFoe(u) { return this.units.length === 2 ? this.units.find(x => x !== u) : null; }
-  duelM(u, t) { return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? (this.v >= 91 ? duelMultSpec : duelMult)(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2, u.gx, t.gx) : 1; } // v90: eşleşme tablosu (yalnız v90 kayıtları) · v91+: uzmanlık düello katsayısı
+  duelM(u, t) { return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? (this.v >= 91 ? duelMultSpec : duelMult)(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2, u.gx, t.gx, [u.gq, u.gw, u.gc], [t.gq, t.gw, t.gc]) : 1; } // v90: eşleşme tablosu (yalnız v90 kayıtları) · v91+: uzmanlık düello katsayısı
   soloChoice(u) { return this.smart(u) || this.ai(u, () => 0.5); }
   // [GEMINI-A53-D7-PORT] Savunma uzmanlıkları (sur/otaci/bozan) solo PvP mekanik yardımcısı (yalnız soloPvp)
   defSpec(u) {

@@ -152,17 +152,36 @@ const PI = new Map(DENGE_PATHS.map((k, i) => [k, i]));
 // Neden: ölçüm (Sv30, 11.200 savaş) şifacılar ve Sur Bekçisi'nin standart ekipmanda %22–39, nadir ekipmanda %56–67 aldığını;
 // hasar uzmanlıklarının tersini gösterdi (aynı eşleşme bir kademede %92, ötekinde %20). Şifa ve savunma ekipmanla hasardan hızlı
 // ölçekleniyor; tek katsayı iki kademeyi birden dengeleyemez.
-export function duelMultSpec(a, b, lvl, ga, gb) {
+// v91 KURULUM FRENİ (azalan getiri). Uzmanlık katsayısı o uzmanlığın OLAĞAN kurulumunda kalibre edilir. Aynı uzmanlığın eşit
+// bütçeli başka bir kurulumu (ör. Sur'da çift el topuz, hançer yerine jamadar, kontrol ağırlıklı düzen) olağan rakiplere
+// karşı olağan kurulumdan DAHA ÇOK kazanıyorsa, o kurulumun katsayısı aradaki fark kadar AZALIR (fren ≤ 0: hiçbir kuruluma
+// artı verilmez, zayıf kurulum zayıf kalır). Kurulum, üç ölçülmüş imzaya yakınlığıyla tanınır: q = ln(saldırı/can),
+// silah sınıfı, c = düzendeki kontrol/şifa yeteneği payı. K[seviye] = { s: [olağan, can, saldırı] imzaları; her biri
+// [qStandart[8], qNadir[8], cStandart[8], cNadir[8], silah[8]] · d: [canFreni, saldırıFreni]; her biri [standart[8], nadir[8]] }.
+export const MEYDAN_KURULUM = { K: {}, wq: 0.35, wc: 0.3, ww: 1.2 };
+export function setMeydanKurulum(K) { MEYDAN_KURULUM.K = K; }
+function kurulumFreni(lv, k, t, sig) {
+  const R = MEYDAN_KURULUM.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
+  const tc = Math.max(0, Math.min(1, t)), M = MEYDAN_KURULUM; let top = 0, pay = 0;
+  for (let p = 0; p < 3; p++) {
+    const S = R.s[p], q = S[0][k] + tc * (S[1][k] - S[0][k]), c = S[2][k] + tc * (S[3][k] - S[2][k]);
+    const dist = Math.abs(sig[0] - q) / M.wq + Math.abs((sig[2] || 0) - c) / M.wc + (sig[1] !== S[4][k] ? M.ww : 0), w = Math.exp(-3 * dist * dist);
+    top += w; if (p) { const D = R.d[p - 1]; pay += w * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k])); }
+  }
+  return top > 1e-9 ? pay / top : 0;
+}
+export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
   if (!a || !b || a === b) return 1;
   const row = MEYDAN_UZMAN.S[Math.max(12, Math.min(65, Math.round(lvl)))]; if (!row) return 1;
   const i = PI.get(a), j = PI.get(b); if (i === undefined || j === undefined) return 1;
   const L = MEYDAN_UZMAN.lim, c = v => Math.max(-L, Math.min(L, v || 0));
   if (typeof row[0] === 'number') return Math.exp((c(row[i]) - c(row[j])) / 2);
   const tOf = (k, g) => { const d = row[3][k] - row[2][k]; return d > 0.05 && Number.isFinite(g) ? Math.max(-0.5, Math.min(1.5, (g - row[2][k]) / d)) : 0.5; };
-  const y = (k, g) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])); };
+  const lvK = Math.max(12, Math.min(65, Math.round(lvl)));
+  const y = (k, g, sig) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig); };
   // row[4] (isteğe bağlı, 28 sayı, PAIRS sırası): SERT KARŞI-ÜSTÜNLÜK FRENİ. Yalnız kalibrasyonda skoru %30–70 dışına çıkan
   // eşleşmelerde sıfırdan farklıdır ve skoru bandın KENARINA çeker (ortasına değil): hangi uzmanlığın hangisine üstün olduğu
   // değişmez, yalnız "neredeyse hiç kazanılamayan" eşleşme kalmaz. Sınır ±MEYDAN_UZMAN.xlim.
   let x = 0; if (row[4]) { let k = IDX.get(a + '>' + b), sg = 1; if (k === undefined) { k = IDX.get(b + '>' + a); sg = -1; } const XL = MEYDAN_UZMAN.xlim; if (k !== undefined) { let xv; if (typeof row[4][0] === 'number') xv = row[4][k]; else { const tm = (Math.max(0, Math.min(1, tOf(i, ga))) + Math.max(0, Math.min(1, tOf(j, gb)))) / 2; xv = row[4][0][k] + tm * (row[4][1][k] - row[4][0][k]); } x = sg * Math.max(-XL, Math.min(XL, xv || 0)); } } // row[4] = [28 sayı] ya da [standart[28], nadir[28]] (ekipman kademesine göre ara değer)
-  return Math.exp((y(i, ga) - y(j, gb) + x) / 2);
+  return Math.exp((y(i, ga, sa) - y(j, gb, sb) + x) / 2);
 }
