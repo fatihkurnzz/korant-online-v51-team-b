@@ -3,7 +3,7 @@
 // içindeki upOdds'tan (sunucunun kullandığı tablo), drop oranları sunucudan (codex.get, codex.item) gelir.
 import { S, now } from './api.js';
 import { fogNow } from '../shared/realm.js';
-import { ACT, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, DEF_W, heroImg } from './ui-core.js';
+import { ACT, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, DEF_W, heroImg, handText } from './ui-core.js';
 import { plusCls } from './kaplama-parts.js';
 import { sico } from './ui-party.js';
 import { fmtRate, oneIn, coefName, subSection, setSection } from './esya-parts.js';
@@ -179,7 +179,7 @@ ACT.cxItem = async d => {
   const it = { b, g, p: minPlus(b) }, st = itemStats(it), top = itemStats({ ...it, p: maxPlusOf(it) }); // takı dışı eşya +1'den başlar
   const who = B.cls ? B.cls.map(c => CLASSES[c].name).join(', ') : 'Herkes', kind = B.kind === 'armor' ? `${SLOTS[B.type]} zırhı${B.set ? ` · ${B.set} seti` : ''}` : (WEAPONS[B.type] || JEWELS[B.type]).name;
   showModal(`<h2 class="gn g${g}">${esc(B.name)}</h2><div class="in" style="text-align:left">
-    <div class="phead cxhead">${ico(it, 'xl')}<div><p>${rarTag(g)} <b>${kind}</b>${B.hands === 2 ? ' · Çift el' : ''}</p><p>Gereken seviye: <b>${B.req}</b> · Kuşanan: <b>${who}</b></p>
+    <div class="phead cxhead">${ico(it, 'xl')}<div><p>${rarTag(g)} <b>${kind}</b>${handText(B)}</p><p>Gereken seviye: <b>${B.req}</b> · Kuşanan: <b>${who}</b></p>
       <p>${statText(st, it)}</p>${coefChips(st)}<p class="mut">+${maxPlusOf(it)} hâli: ${statText(top)} · Bileği taşı: ${STONES[stoneGrade(it)].name}</p></div>
       ${B.cls && B.kind !== 'jewel' ? `<span class="cxwho">${B.cls.map(c => heroImg(c, false, 'sm', S.faction, DEF_W[c])).join('')}</span>` : ''}</div>
     <p class="sec"><b>Nereden düşer</b> <span class="mut">oranlar sunucunun drop tablosundan</span></p>

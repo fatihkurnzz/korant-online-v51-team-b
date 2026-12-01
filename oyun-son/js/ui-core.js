@@ -10,7 +10,9 @@ import { achTitle, ACH, achHeld, achBonus } from '../shared/meta.js';
 import { seasonTitle } from '../shared/pvp.js';
 import { weaponFx, WEAPON_FX, WFX_PCT, SLOTS, GRADES, STONES, itemBase, itemStats, mainStats, subsOf, subCount, fmtSub, SUB_UP, itemName, STAT_LABEL, fmtStat, gradeOf, isCoef, rqOf, meetsRq, RQ_LABEL, allBases } from '../shared/items.js';
 import { MOBS } from '../shared/zones.js';
-import { weaponModel, statTotals, elxTo } from '../shared/hero.js';
+import { weaponModel, statTotals, elxTo, GRIP } from '../shared/hero.js';
+// Silahın el bilgisi: çift el ya da tek el (tek el silahı sol el boşken iki elle kavranır: hero.js GRIP)
+export const handText = B => B?.kind !== 'weapon' ? '' : B.hands === 2 ? ' · Çift el' : ` · Tek el (sol el boşken iki elle kavranır: saldırı ve büyü ×${String(1 + GRIP).replace('.', ',')})`;
 import { clsOf, mainId } from '../shared/roster.js';
 import { capeOf } from '../shared/clan.js';
 import { svg, ri, RES_COLOR } from './icons.js';
@@ -117,7 +119,7 @@ export const rarTag = g => `<span class="rar g${g}">${GRADES[g].name}</span>`;
 export const subChips = it => { const sb = subsOf(it), n = subCount(it); if (!sb.length) return n ? `<span class="subs"><span class="sb">${n} rastgele yan stat</span></span>` : ''; const nx = SUB_UP.find(x => (it.p || 0) < x); return `<span class="subs" title="${nx ? `+${nx}'te bir yan stat güçlenir` : 'Bütün güçlenmeler alındı'}">${sb.map(x => `<span class="sb${x.up ? ' upd' : ''}">${esc(fmtSub(x))}${x.up ? ` <i>${'▲'.repeat(x.up)}</i>` : ''}</span>`).join('')}</span>`; };
 // Eşya şartı: nitelik şartı varsa (items.js rqOf) seviye yerine o yazılır; ana kahraman karşılamıyorsa kırmızı
 const rqText = it => { const r = rqOf(it), B = itemBase(it.b); if (!r) return `Sv. ${B.req}`; let ok = true; try { ok = meetsRq(it, statTotals(S, mainId(S))); } catch { /* kayıt yok */ } return `<b class="${ok ? '' : 'bad'}" style="${ok ? '' : 'color:#ff6b5b'}">Gerekli ${Object.entries(r).map(([k, v]) => `${RQ_LABEL[k]} ${v}`).join(', ')}</b>`; };
-const itemLine0 = it => { const B = itemBase(it.b), g = gradeOf(it.b, it.g), st = mainStats(it); return `<span class="gn g${g}${plusCls(it.p)}">${esc(itemName(it))}</span> ${rarTag(g)}<br><span class="mut">${rqText(it)}${B.hands === 2 ? ' · Çift el' : ''} · ${statText(st, it)}</span>${coefChips(st)}${subChips(it)}`; };
+const itemLine0 = it => { const B = itemBase(it.b), g = gradeOf(it.b, it.g), st = mainStats(it); return `<span class="gn g${g}${plusCls(it.p)}">${esc(itemName(it))}</span> ${rarTag(g)}<br><span class="mut">${rqText(it)}${handText(B)} · ${statText(st, it)}</span>${coefChips(st)}${subChips(it)}`; };
 // Silah efekti (shared/items.js WEAPON_FX, weaponFx): kartta efekt renginde çip
 export const itemLine = it => { const k = weaponFx(it), E = k && WEAPON_FX[k]; return itemLine0(it) + (E ? ` <span class="cfs"><span class="cf efx-${k}" style="background:#2a1a33;color:#fff;border-color:#${E.color.toString(16).padStart(6, '0')}">${E.icon} ${E.name}: isabette hasarın %${Math.round(WFX_PCT * 100)}'i${mainStats(it).pdmg ? ` + ${mainStats(it).pdmg}` : ''} kadar ${E.name.toLowerCase()} hasarı</span></span>` : ''); };
 export const ELEMENT = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };

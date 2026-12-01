@@ -4,7 +4,8 @@
 import { rng } from './rng.js';
 import { SKILLS } from './skills.js';
 import { STATUS } from './content.js';
-import { COEF, WFX_PCT } from './items.js';
+import { COEF, WFX_PCT, WEAPON_CLASS } from './items.js';
+const WC_KEYS = Object.keys(WEAPON_CLASS); // silah sınıfları (Meydan savunma ortalaması)
 const WFX_RES = { flame: 'fire', glacier: 'ice', lightning: 'bolt' }; // silah efekti → hedefin direnç anahtarı
 import { RULES } from './rules.js';
 import { POT } from './mana.js';
@@ -512,6 +513,14 @@ export class Battle {
     let j = 0; while (j < 2 && L > xs[j+1]) j++;
     const t=(L-xs[j])/(xs[j+1]-xs[j]); return ys[j][i]*(1-t)+ys[j+1][i]*t;
   }
+  // Silah sınıfı savunması. v91 Meydan (bire bir düello) kuralı: savunanın silah sınıfı savunmalarının ORTALAMASI işler
+  // (saldıranın silah sınıfından bağımsız). Neden: kolye kademesine göre dönen tek sınıf savunması, her kademe aralığında bir
+  // silah sınıfını rakipsiz cezalandırıyordu (ör. Sv40–49 kılıç). Kural Meydan rehberinde yazılıdır. PvE ve grup kipleri değişmez.
+  wcCut(u, R) { return this.v >= 91 && this.soloPvp() ? WC_KEYS.reduce((a, k) => a + (R[k] || 0), 0) / WC_KEYS.length : (R[u.wt] || 0); }
+  // v91: Keskin Nişancı (yay ağacı) hasarı yalnız saldırıyla doğrusal ölçeklenir. v47–v81 araştırma çarpanları (A68 yay payı, A71 yay,
+  // A101) yay vuruşunu azami can / saldırı oranına bağlıyordu: can yığan nişancı daha çok vuruyor, saldırı kurulumu işlevsiz kalıyordu
+  // (Sv30 ölçümü: saldırı kurulumu olağan rakiplere karşı %4–6). v≤90 kayıtları eski yoldan oynar.
+  yayStat() { return this.v < 91; }
   defLvlT(u) { return Math.max(0, Math.min(1, ((u?.lvl || 12) - 12) / 53)); }
   defSoloHpUpFill() { return 0.42; }
   defSoloHealMult(u, S) {
@@ -626,7 +635,7 @@ export class Battle {
         m*=1+w30*Math.max(0,floor/Math.max(1,u.atk)-1);
       }
       if(u.specPath==='yaran' && !f.magic) m*=1-0.14*Math.max(0,1-Math.abs(u.lvl-50)/5);
-      if(u.specPath==='nisanci' && !f.magic) {
+      if(u.specPath==='nisanci' && !f.magic && this.yayStat()) {
         const w=Math.max(0,Math.min(1,(u.lvl-58)/7));
         const x=Math.max(0,Math.min(1,(u.atk-12*u.lvl)/(5*u.lvl)));
         m*=1-w*0.16*(1-x);
@@ -873,7 +882,7 @@ export class Battle {
         const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
         const k = 0.55;
         let m=1;
-        if (['hancer','yay'].includes(S.tree) && !(this.v >= 50 && S.tree==='hancer' && S.sc!=='mag')) m+= k*w*clamp(u.maxHp/Math.max(1,u.atk)/5-1,0,1);
+        if (['hancer','yay'].includes(S.tree) && !(this.v >= 50 && S.tree==='hancer' && S.sc!=='mag') && !(S.tree==='yay' && !this.yayStat())) m+= k*w*clamp(u.maxHp/Math.max(1,u.atk)/5-1,0,1);
         if (S.tree==='hucum' && (this.v<82 || u.specPath!=='yaran' || S.sc==='mag')) m+= .65*k*w*clamp(u.maxHp/Math.max(1,u.atk)/6-1,0,1);
         if (this.v<82 && ['ates','yildirim'].includes(S.tree) && S.sc==='mag') m-=k*w*clamp(u.maxHp/Math.max(1,u.mag)/4-1,0,.65);
         if (m!==1) f={...f,m:f.m*m};
@@ -898,7 +907,7 @@ export class Battle {
       if (this.v >= 51 && this.soloPvp() && u.lvl > 20) {
         const L=u.lvl, w=Math.max(0,Math.min(1,(L-20)/15));
         if (S.tree==='hucum' && S.sc!=='mag') f={...f,m:f.m*(1+w*(.35-.25*Math.max(0,1-Math.abs(L-50)/10)))};
-        if (S.tree==='yay' && S.sc!=='mag') {
+        if (S.tree==='yay' && S.sc!=='mag' && this.yayStat()) {
           const w47=Math.min(1,(L-20)/10)*Math.max(0,Math.min(1,(65-L)/10));
           const old=u.atk+0.55*w47*Math.max(0,Math.min(u.atk,u.maxHp/5-u.atk));
           const eff=Math.max(.65*u.atk,Math.min(1.8*u.atk,0.8*u.atk+0.09*u.maxHp));
@@ -1149,7 +1158,7 @@ export class Battle {
     if (f.el && u.mods.elPct) dmg *= 1 + u.mods.elPct;
     if (f.el && f.el !== 'ice' && has(t, 'resUp')) dmg *= 1 - stv(t, 'resUp', 0.2); // Büyü Direnci: ateş ve yıldırım hasarı azalır
     const R = t.res;
-    let cut = R ? Math.min(COEF.resCap, (R[u.wt] || 0) + (f.el ? R[f.el] || 0 : 0) + (f.magic ? R.magic || 0 : 0)) : 0; // magic: büyü hasarı direnci (Holy Animor)
+    let cut = R ? Math.min(COEF.resCap, this.wcCut(u, R) + (f.el ? R[f.el] || 0 : 0) + (f.magic ? R.magic || 0 : 0)) : 0; // magic: büyü hasarı direnci (Holy Animor)
     if (cut > 0 && u.mods.cutIgnore) cut *= 1 - u.mods.cutIgnore; // saldıranın pasifi hedefin katsayısını kısmen yok sayar
     if (cut > 0) dmg *= 1 - cut;
     dmg *= 1 - t.mods.dr;
