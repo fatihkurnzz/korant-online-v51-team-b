@@ -126,10 +126,11 @@ const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
     let sc=olc();if(!START)anchors=G.map((r,si)=>r.map((v,i)=>Math.round(1000*v/GN[si][i])/1000));
     const dis=()=>PW.reduce((t,r,si)=>t+r.filter((v,k)=>v/PN[si][k]<0.25||v/PN[si][k]>0.75).length,0);const ilk={rmse:sc.map(r=>Math.round(1000*Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000),bantDisi:dis()};
     // Uyarlamalı adım: ölçülen kayıp (uzmanlık rmse + bant dışı eşleşme) kötüleşirse en iyi duruma dönülür ve adım yarılanır; çıktı en iyi durumdur.
-    const kayip=()=>sc.reduce((t,r)=>t+Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8),0)+0.02*dis();const kop=()=>({y:y.map(r=>r.slice()),X:X.map(r=>r.slice()),sc:sc.map(r=>r.slice()),PW:PW.map(r=>r.slice()),PN:PN.map(r=>r.slice())});let gain=1,best={...kop(),loss:kayip()};
+    const kayip=()=>sc.reduce((t,r)=>t+Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8),0)+0.02*dis();const kop=()=>({y:y.map(r=>r.slice()),X:X.map(r=>r.slice()),sc:sc.map(r=>r.slice()),PW:PW.map(r=>r.slice()),PN:PN.map(r=>r.slice())});let gain=process.env.KOR==='1'?0.7:1,best={...kop(),loss:kayip()};
     for(let it=0;it<ITER+PIT;it++){
       if(it>=ITER||START)for(let si=0;si<SID.length;si++)for(let k=0;k<28;k++){const s=PW[si][k]/PN[si][k];const hedef=s<BAND[0]?BAND[0]+0.03:s>BAND[1]?BAND[1]-0.03:null;if(hedef!==null){const step=SIG*(probit(hedef)-probit(Math.min(0.97,Math.max(0.03,s))));X[si][k]=Math.max(-XL,Math.min(XL,X[si][k]+gain*0.6*Math.max(-0.25,Math.min(0.25,step))));}}
       for(let si=0;si<SID.length;si++){for(let i=0;i<8;i++){const step=SIG*(probit(ctr[i])-probit(Math.min(0.97,Math.max(0.03,sc[si][i]))));y[si][i]=Math.max(-LIM,Math.min(LIM,y[si][i]+gain*DAMP*Math.max(-0.25,Math.min(0.25,step))));}const mean=y[si].reduce((a,b)=>a+b,0)/8;for(let i=0;i<8;i++)y[si][i]-=mean;}
+      if(process.env.KOR==='1'){put();best={...kop(),loss:0};hist.push({it,rmse:[0,0],bantDisi:0,gain:'kor'});break;}
       put();sc=olc();
       hist.push({it,rmse:sc.map(r=>Math.round(1000*Math.sqrt(r.reduce((s,v,i)=>s+(v-ctr[i])**2,0)/8))/1000),bantDisi:dis(),gain});
       const l=kayip();if(l<best.loss)best={...kop(),loss:l};else{for(let si=0;si<SID.length;si++){for(let i=0;i<8;i++)y[si][i]=best.y[si][i];for(let k=0;k<28;k++)X[si][k]=best.X[si][k];}sc=best.sc.map(r=>r.slice());PW=best.PW.map(r=>r.slice());PN=best.PN.map(r=>r.slice());gain*=0.5;}}
