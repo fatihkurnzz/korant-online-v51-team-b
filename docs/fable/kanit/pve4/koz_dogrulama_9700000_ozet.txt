@@ -1,0 +1,21 @@
+Sv30 rare5     yeni sur:  3.3 yaran:  2.8 agu:  4.3 nisanci:  5.1 otaci:  3.8 bozan:  3.5 alaz:  4.2 boran:  5.3 | ort   4.1 yayılım   2.5
+                eski sur:  0.0 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  0.0 bozan:  0.0 alaz:  0.0 boran:  0.0 | ort   0.0 yayılım   0.0
+Sv30 rare7     yeni sur:  6.8 yaran:  5.9 agu:  6.8 nisanci:  8.1 otaci:  6.9 bozan:  6.1 alaz:  7.8 boran:  8.4 | ort   7.1 yayılım   2.5
+                eski sur:  1.6 yaran:  0.0 agu:  0.0 nisanci: 12.5 otaci:  3.1 bozan:  0.0 alaz:  7.8 boran:  6.2 | ort   3.9 yayılım  12.5
+Sv30 standard4 yeni sur:  2.0 yaran:  2.0 agu:  2.0 nisanci:  2.0 otaci:  2.0 bozan:  2.0 alaz:  2.0 boran:  2.0 | ort   2.0 yayılım   0.0
+                eski sur:  0.0 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  0.0 bozan:  0.0 alaz:  0.0 boran:  0.0 | ort   0.0 yayılım   0.0
+Sv50 rare5     yeni sur:  4.5 yaran:  5.3 agu:  7.4 nisanci:  5.5 otaci:  7.7 bozan:  6.7 alaz:  5.3 boran:  6.9 | ort   6.2 yayılım   3.2
+                eski sur:  0.0 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  0.0 bozan:  0.0 alaz:  0.0 boran:  7.8 | ort   1.0 yayılım   7.8
+Sv50 rare7     yeni sur:  8.0 yaran:  7.9 agu:  8.9 nisanci:  7.9 otaci: 11.8 bozan: 12.8 alaz:  9.3 boran: 10.8 | ort   9.7 yayılım   5.0
+                eski sur:  4.7 yaran: 12.5 agu:  0.0 nisanci:  0.0 otaci: 56.2 bozan: 70.3 alaz: 35.9 boran: 64.1 | ort  30.5 yayılım  70.3
+Sv50 standard4 yeni sur:  2.0 yaran:  2.0 agu:  2.0 nisanci:  2.0 otaci:  2.0 bozan:  2.0 alaz:  2.0 boran:  2.0 | ort   2.0 yayılım   0.0
+                eski sur:  0.0 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  0.0 bozan:  0.0 alaz:  0.0 boran:  0.0 | ort   0.0 yayılım   0.0
+Sv65 rare5     yeni sur:  7.5 yaran:  4.0 agu:  5.9 nisanci:  5.0 otaci:  6.8 bozan:  6.1 alaz:  8.3 boran:  6.5 | ort   6.3 yayılım   4.3
+                eski sur:  3.1 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  0.0 bozan:  0.0 alaz:  1.6 boran:  0.0 | ort   0.6 yayılım   3.1
+Sv65 rare7     yeni sur:  9.5 yaran:  5.3 agu:  6.9 nisanci:  6.9 otaci:  8.5 bozan:  7.4 alaz: 12.3 boran:  8.9 | ort   8.2 yayılım   7.0
+                eski sur: 21.9 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  1.6 bozan:  0.0 alaz: 68.8 boran:  1.6 | ort  11.7 yayılım  68.8
+Sv65 standard4 yeni sur:  2.0 yaran:  2.0 agu:  2.0 nisanci:  2.0 otaci:  2.0 bozan:  2.0 alaz:  2.0 boran:  2.0 | ort   2.0 yayılım   0.0
+                eski sur:  0.0 yaran:  0.0 agu:  0.0 nisanci:  0.0 otaci:  0.0 bozan:  0.0 alaz:  0.0 boran:  0.0 | ort   0.0 yayılım   0.0
+toplam (esit): yeni 5.27 / eski 5.30 Köz-%/savaş  oran 0.996
+toplam (std_rare7): yeni 5.17 / eski 7.68 Köz-%/savaş  oran 0.672
+en büyük hücre içi yayılım: yeni 7.0 / eski 70.3 puan

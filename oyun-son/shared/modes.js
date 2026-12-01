@@ -25,7 +25,7 @@ import { stageOpen, parTurns } from './calc.js';
 import { countVs, lossPaid } from './guard.js';
 import { HUNT_DIFF, clanLevel, huntDiffOf } from './clan.js';
 import { mainId, clsOf, heroIds } from './roster.js';
-import { soloWaves, soloHero, SOLO, avciDeepHero, yamanBossHero } from './solo.js';
+import { soloWaves, soloHero, SOLO, avciDeepHero, yamanBossHero, lowGearHero } from './solo.js';
 import { upkeepDrop } from './sinks.js';
 import { RULES } from './rules.js';
 import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
@@ -227,7 +227,7 @@ export const MODES = {
       const W = withMod(avciPlan(p.lvl, route, seed), env);
       useDaily(p, 'well', RULES.well.daily);
       // Derin Av Rotası: uzmanlık payı (solo.js SOLO.wellDeep); startBattle bunun üstüne soloHero'yu uygular
-      const party = route[2] === 1 ? { party: partyUnits(p).map(u => avciDeepHero(u, p.heroes?.[u.key]?.path)) } : {};
+      const party = route[2] === 1 ? { party: partyUnits(p).map(u => avciDeepHero(u, p.heroes?.[u.key]?.path)) } : { party: partyUnits(p).map(u => lowGearHero(u, 'well', p.heroes?.[u.key]?.path, heroItemLevel(p, u.key))) }; // pve4: standart rota düşük eşya payı
       return { ref: 'well', waves: W.waves, title: 'Avcı Seferi', env: 'graveyard', ...party, opts: { mod: W.mod, avci: { v: AVCI_VERSION, route, seed, lvl: p.lvl } } };
     },
     settle(p, b, sum, env) {
@@ -364,7 +364,7 @@ export const MODES = {
       if (weekDay(env.now) < 5 && !env.dev) fail('closed', 'Gök Yarığı yalnızca cumartesi ve pazar açılır.');
       useDaily(p, 'rift', RULES.rift.daily);
       const W = withMod([wave(env.rand, p.lvl, 4, 1), wave(env.rand, p.lvl, 4, 2), wave(env.rand, clamp(p.lvl + 1, 1, GAME.maxLevel), 5, 2)], env);
-      return { ref: 'rift', waves: W.waves, title: 'Gök Yarığı', env: 'shrine', opts: { mod: W.mod } };
+      return { ref: 'rift', waves: W.waves, title: 'Gök Yarığı', env: 'shrine', party: partyUnits(p).map(u => lowGearHero(u, 'rift', p.heroes?.[u.key]?.path, heroItemLevel(p, u.key))), opts: { mod: W.mod } }; // pve4: düşük eşya payı (solo.js)
     },
     settle(p, b, sum, env) {
       const out = base(sum);
