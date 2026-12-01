@@ -4685,6 +4685,50 @@ export const EN_EXTRA = {
   "Oba birliğine hoş geldin.": "Welcome to the clan's fold.",
   "Yeminin yazıldı, savaşa hazırlan.": "Your oath is written. Prepare for war.",
   "Klanın adı yücelsin.": "May the clan's name be exalted.",
+  // İNGİLİZCE TAMAMLAMA (tarayıcı turu): haftalık zindan düzeni satırı (sonda nokta: tam satır karşılığı) ve Avcı Seferi rota başlığı
+  "{0}. dalgalar": "Waves {0}",
+  "Yaratıkların canı %10 fazla · Yaratıkların savunması %30 fazla.": "Creatures have 10% more HP · Creatures have 30% more Defense.",
+  "Yaratıkların canı %15 az · Yaratıkların saldırısı %20 fazla.": "Creatures have 15% less HP · Creatures have 20% more Attack.",
+  "Yaratıkların hızı +12 · Yaratıkların kritik şansı +%10.": "Creature Speed +12 · Creature Crit chance +10%.",
+  "Yaratıklar ateşe %30 dirençli · Zayıf noktaları buz olur.": "Creatures gain 30% resistance to Fire · Their weak spot becomes Ice.",
+  "Yaratıklar buza %30 dirençli · Zayıf noktaları ateş olur.": "Creatures gain 30% resistance to Ice · Their weak spot becomes Fire.",
+  "Yaratıklar kılıca, baltaya ve hançere %20 dirençli.": "Creatures gain 20% resistance to Sword, Axe and Dagger.",
+  // İNGİLİZCE TAMAMLAMA: yarım çevrilen dinamik metinler (sözlük sözcük taraması; Destan başlıkları Saga olarak)
+  "Ganimetin çantana girdi.": "Your loot went into your bag.",
+  "{0} dalga, son dalgada Yemin Bozan": "{0} waves; the Oathbreaker comes in the last wave",
+  "ayakta kaldı": "still stands",
+  "kesildi": "fell",
+  "Bölüm sonu": "Episode ending",
+  "Bekleyen puan": "Points pending",
+  "♪ Yeni dalga": "♪ New wave",
+  "Etkin · {0} kaldı": "Active · {0} left",
+  "Liste, istekler ve çevrimiçi": "List, requests and online",
+  "{0} Günde Toplam": "Total over {0} days",
+  "Ana statlar ×{0}, savunma katsayıları ×{1}, {2} yan stat.": "Main stats ×{0}, defense coefficients ×{1}, {2} sub-stats.",
+  "# Günlük (sunucu saatiyle 00:00’da yenilenir)": "# Daily (resets at 00:00 server time)",
+  "# Haftalık (pazartesi 00:00)": "# Weekly (Monday 00:00)",
+  "Dokun: kır": "Tap: break",
+  "Bir Mühür Taşı harcar; rastgele bir Boss çıkar. Eşsiz şansı {0} kat.": "Spends a Seal Stone; a random Boss appears. Unique chance ×{0}.",
+  "Destan I": "Saga I",
+  "Destan II": "Saga II",
+  "Destan III": "Saga III",
+  "Destan IV": "Saga IV",
+  "Destan V": "Saga V",
+  "Destan VI": "Saga VI",
+  "Destan VII": "Saga VII",
+  "Destan VIII": "Saga VIII",
+  "Süre (hours) ya da perm gerekli.": "Duration (hours) or perm is required.",
+  // İNGİLİZCE TAMAMLAMA (tarayıcı turu): HUD premium satırı, raunt/puan tekil-çoğul
+  "Premium · Avantajlar": "Premium · Benefits",
+  "{0} raunt": "{0} round|{0} rounds",
+  "1 puan": "1 pt",
+  // İNGİLİZCE TAMAMLAMA (en_kaynak --yarim): öğretici savaş çubuğu ipucu (Kapı yolu), Rehber görev başlıkları
+  "Savaşta altta bir": "In battle there is a",
+  "var: temel saldırı, 6 yetenek yuvası, Can ve Mana iksiri. Denemek için": "at the bottom: basic attack, 6 skill slots, Health and Mana potions. To try it, tap the",
+  "Günlük (sunucu saatiyle 00:00’da yenilenir)": "Daily (resets at 00:00 server time)",
+  "Haftalık (pazartesi 00:00)": "Weekly (Monday 00:00)",
+  // İNGİLİZCE TAMAMLAMA: dalga kartı başlığı doğal İngilizce sırayla
+  "{0}. Dalga": "Wave {0}",
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
@@ -4694,6 +4738,8 @@ export const EN_CTX = {
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
   // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
   'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
+  // İNGİLİZCE TAMAMLAMA (2 Ara 2026): ana görev haritası düğümü 3 satıra sığan kısa ad (ayrıntı panelinde tam ad kalır)
+  'Yemin Pazarı’nda Fısıltı': [['.mq-n', 'Oath Market Whispers']], 'Ateşsiz Kazanın Kokusu': [['.mq-n', 'Fireless Cauldron']],
   'Al': [['[data-a="mineTrade"], [data-a="marketBuy"], [data-a="premBuy"], [data-a="shopBuy"], [data-a="klBuy"], [data-a="payBuy"]', 'Buy']], // satın alma düğmesi · başka yerde ödül almak (Claim)     // hava durumu · başka yerde açık / kapalı
 };
 

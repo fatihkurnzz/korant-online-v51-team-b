@@ -304,3 +304,17 @@ html[data-faction] #win.derli .mon .minfo .kv > div { white-space: normal !impor
 html.narrow[data-faction] #win.derli .mon { gap: 6px; }
 html.narrow[data-faction] #win.derli .mon .minfo .kv { gap: 4px; }
 html.narrow[data-faction] #win.derli .mon .minfo .kv > div { font-size: 11px; }
+
+/* ---- İNGİLİZCE TAMAMLAMA (2 Ara 2026): EN metin taşması düzeltmeleri (yalnız html.lang-en; Türkçe görünüm değişmez) ----
+   Tarayıcı ölçümü: test/tarayici/kapanis.js evre dil3 (667×375, 390×844 döndürülmüş, 880×406). */
+/* Meydan başlığı: "BRONZE · 1000 ARENA POINTS" tek satıra sığmıyordu (667'de 67 px taşma) → iki satır */
+html.lang-en #win .mz-rate > b { white-space: normal !important; line-height: 1.05; }
+html.lang-en #win .mz-rate > b small { display: block !important; margin: 2px 0 0 !important; }
+html.lang-en #win .mz-rate > span { overflow-wrap: anywhere; }
+/* Savaş öncesi dalga kartı: "Wave 1" başlığı kartın yazı alanına (47–55 px) sığsın */
+/* (genel "b:not([class]) { font-size:max(11px,1em) !important }" kuralını özgüllükle geçer) */
+html.lang-en[data-faction] #win[data-scr="vs"] .page .vs2-wv b:not([class]) { font-size: 12px !important; letter-spacing: 0; }
+/* Ana görev haritası düğümleri: İngilizce adlar 2 satıra sığmıyordu (36 ad kırpılıyordu) → 11 px, 3 satır */
+html.lang-en[data-faction] #win .page .mq-n b:not([class]) { font-size: 11px !important; line-height: 1.02 !important; -webkit-line-clamp: 3 !important; letter-spacing: 0; }
+/* Mücevherci tezgâhı açıklaması tek satırda üç noktayla kesiliyordu → sarılır */
+html.lang-en #win[data-scr="dukkan"] #page .pz-sub + .hint { white-space: normal !important; text-overflow: clip !important; }

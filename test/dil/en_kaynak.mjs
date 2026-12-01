@@ -3,14 +3,16 @@
 // EN sözlüğünden (i18n/en-ui.js + en-content.js + adlar-tr.js'in geç eklediği eşya/yetenek adları) geçirir.
 // Korunan adlar (KORUNAN) çıkarıldıktan sonra hâlâ Türkçe harf taşıyan parça "kalan"dır.
 // Kalan parça, test/dil/EN_KAPSAM_DISI.json'daki dosya ya da dizgi gerekçelerinden birine uymuyorsa test başarısız olur.
-// Kullanım: node test/dil/en_kaynak.mjs [oyun-son] [--json çıktı.json] [--hepsi]
+// Kullanım: node test/dil/en_kaynak.mjs [oyun-son] [--json çıktı.json] [--hepsi] [--yarim]
+// --yarim (yalnız rapor, sonucu değiştirmez): Türkçe harfsiz kalıntı arar: EN çıktısında kaynakla ortak olup EN sözlüğün hiçbir
+//   değerinde geçmeyen sözcük ("Liste, requests and online" gibi yarım çeviriler; 2 Ara 2026 İngilizce tamamlama).
 // Sınır: kaba bir statik taramadır (ekranın kendisi değildir); koşullu HTML parçaları ayrı metin düğümüne düşebilir.
 // Ekran doğrulaması test/tarayici/dil.js ve dil_gec.js ile yapılır.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 const arg = process.argv.slice(2), R = resolve(arg.find(a => !a.startsWith('--') && arg[arg.indexOf(a) - 1] !== '--json') || 'oyun-son');
-const JSON_OUT = arg.includes('--json') ? arg[arg.indexOf('--json') + 1] : null, HEPSI = arg.includes('--hepsi');
+const JSON_OUT = arg.includes('--json') ? arg[arg.indexOf('--json') + 1] : null, HEPSI = arg.includes('--hepsi'), YARIM = arg.includes('--yarim');
 const BURADA = dirname(fileURLToPath(import.meta.url));
 
 // Korunan terimler (docs/fable/ICERIK_KAPANIS.md §2; test/dil/suz.py ile aynı kural): EN'de de Türkçe yazılır.
@@ -103,6 +105,7 @@ const anahtarVar = p => { const re = new RegExp('^[·•›»\\s]*' + p.split(/\
 const kalanMi = s => { let o = I.tr(ornek(s)); if (BASLIK.has(s) && o === ornek(s)) o = String(I.tr('# ' + ornek(s))).replace(/^# /, ''); const g = String(o).replace(AD, ''); if (!TRH.test(g) && !TRS.test(g)) return null; return anahtarVar(s) ? null : o; };
 
 const kayit = new Map(); // parça → { yer: [], o }
+const TUM = []; // --yarim için: [parça, yer]
 let toplam = 0;
 for (const f of [...dosyalar('js'), ...dosyalar('shared')]) {
   if (f.startsWith('js/i18n')) continue;
@@ -110,6 +113,7 @@ for (const f of [...dosyalar('js'), ...dosyalar('shared')]) {
   for (const d of dizgiler(src)) for (const p of parcala(d)) {
     toplam++;
     if (KOD.test(p)) continue;
+    if (YARIM) TUM.push([p, `${f}:${d.satir}`]);
     const o = kalanMi(p); if (o === null) continue;
     const k = kayit.get(p) || kayit.set(p, { yer: [], o }).get(p); k.yer.push(`${f}:${d.satir}`);
   }
@@ -127,4 +131,13 @@ const ozet = { toplamParca: toplam, turkceKalan: kayit.size, kapsamDisi: Object.
 if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify({ ozet, ...sonuc }, null, 1));
 if (HEPSI) for (const x of sonuc.cevrilmemis) console.log(x.yer[0], '\t', x.p);
 console.log(JSON.stringify(ozet));
+if (YARIM) {
+  const voc = new Set(); for (const f of ['en-ui.js', 'en-content.js']) { const M = await import(pathToFileURL(join(R, 'js/i18n', f)).href); for (const T of Object.values(M)) if (T && typeof T === 'object') for (const v of Object.values(T)) if (typeof v === 'string') for (const w of v.match(/\p{L}+/gu) || []) voc.add(w.toLowerCase()); }
+  const kor = new Set(KORUNAN.flatMap(k => k.split(' ')).map(x => x.toLowerCase())), gor = new Set(); let n = 0;
+  for (const [p, yer] of TUM) { if (gor.has(p) || KOD.test(p)) continue; gor.add(p); const o = String(I.tr(ornek(p))); if (o === ornek(p)) continue;
+    const src = new Set((p.match(/\p{L}{3,}/gu) || []).map(x => x.toLowerCase()));
+    const sup = (o.match(/\p{L}{3,}/gu) || []).filter(w => src.has(w.toLowerCase()) && !voc.has(w.toLowerCase()) && !kor.has(w.toLowerCase()));
+    if (sup.length) { n++; console.log('YARIM?', yer, '\t', p, '\t=>', o, '\t[' + sup.join(',') + ']'); } }
+  console.log('yarım çeviri adayı (rapor):', n);
+}
 process.exit(sonuc.cevrilmemis.length ? 1 : 0);
