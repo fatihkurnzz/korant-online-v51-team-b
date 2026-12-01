@@ -13,7 +13,7 @@ const root = resolve(process.argv[2] || 'oyun-son');
 const outJson = process.argv[3] || '/tmp/grup_rol.json';
 const N = Number(process.env.N || 100);
 const OFF = Number(process.env.OFF || 7300000);
-const M = Object.assign({}, ...await Promise.all(
+export const M = Object.assign({}, ...await Promise.all(
   ['bots','paths','content','game','modes','battle','rng','rules','hero','anit','items','grup'].map(n => import(pathToFileURL(resolve(root, 'shared', n + '.js'))))
 ));
 let checks = 0;
@@ -32,7 +32,7 @@ function mk(p, L, q, f, k) {
   throw Error('path');
 }
 
-function runCell(mode, L, path, other, q, pol, nPairs, off) {
+export function runCell(mode, L, path, other, q, pol, nPairs, off) {
   let rSum = 0, rSum2 = 0, sSum = 0, sSum2 = 0, draws = 0, capped = 0, turns = 0;
   for (let i = 0; i < nPairs; i++) {
     const n = off + i, seed = (1713000000 + L * 1000000 + n * 97 + Math.round(q * 10) * 13 + (pol === 'actual' ? 50000 : 0)) >>> 0;
@@ -72,7 +72,8 @@ function runCell(mode, L, path, other, q, pol, nPairs, off) {
     draw_pct: +(100 * draws / (2 * nPairs)).toFixed(2), capped, avg_turns: +(turns / (2 * nPairs)).toFixed(1) };
 }
 
-const PAIRS = [['sur', 'yaran'], ['agu', 'nisanci'], ['otaci', 'bozan'], ['alaz', 'boran']];
+export const PAIRS = [['sur', 'yaran'], ['agu', 'nisanci'], ['otaci', 'bozan'], ['alaz', 'boran']];
+if (import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
 const specs = process.env.SPECS ? process.env.SPECS.split(';').map(s => { const [m, L, p, o, q, pol] = s.split(':'); return [m, +L, p, o, +q, pol || 'equal']; })
   : [...[20, 35, 50, 65].flatMap(L => PAIRS.flatMap(([p, o]) => [0.3, 0.8].map(q => ['anit', L, p, o, q, 'equal']))),
      ...[40, 50, 65].flatMap(L => PAIRS.flatMap(([p, o]) => [0.3, 0.8].map(q => ['banner', L, p, o, q, 'equal'])))];
@@ -85,3 +86,4 @@ for (let idx = 0; idx < specs.length; idx++) {
 }
 writeFileSync(outJson, JSON.stringify({ root, N, OFF, checks, rows }, null, 2));
 console.log(JSON.stringify({ totalCells: rows.length, rolePass: rows.filter(r => r.role_point_pass).length, sidePass: rows.filter(r => r.side_point_pass).length, checks }));
+}

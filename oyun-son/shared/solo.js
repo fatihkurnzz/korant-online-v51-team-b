@@ -123,6 +123,16 @@ export function soloHero(u, mode, path) {
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
 }
+// pve3 (2026-12-01) Yaman (kademe 2) boss aşaması uzmanlık payı. Kök neden: Büyübozan'ın hasarı lanet ağacının süren/zayıflatan
+// etkilerinden gelir; Yaman boss dalgası (yarış disiplini, 110 tur öfke) iki can süngeri (Kara Ağaç Hayaleti siperle, Kral 44 bin can)
+// taşıdığından Büyübozan hem öfkeye kadar bitiremiyor hem de temel vuruşa düşüp (mana) ölüyordu: Nadir +5 eşyada 2-25@2
+// zafer %19 (öbür yollar %90–100). Yalnız Yaman boss'u (stage, tier 2, race); can, saldırı ve büyü gücü. Ayar:
+// /tmp/pve3 (OFF 7600000), doğrulama ayrı tohum (docs/fable/PVE_TOPLU_SAVAS_3.md).
+export const YAMAN_BOSS_PATH = { bozan: 1.15 };
+export function yamanBossHero(u, path) {
+  const f = path && u?.cls ? YAMAN_BOSS_PATH[path] : null;
+  return !f || f === 1 ? u : { ...u, maxHp: Math.max(1, r(u.maxHp * f)), atk: r(u.atk * f), mag: r((u.mag || 0) * f) };
+}
 // Avcı Seferi derin rota uzmanlık payı (modes.js well.build; yalnız route[2] = 1). Savaş kaydına yazılır: eski kayıtlar etkilenmez.
 export function avciDeepHero(u, path) {
   const T = path && u?.cls ? SOLO.wellDeep[path] : null;

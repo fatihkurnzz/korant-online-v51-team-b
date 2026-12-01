@@ -25,7 +25,7 @@ import { stageOpen, parTurns } from './calc.js';
 import { countVs, lossPaid } from './guard.js';
 import { HUNT_DIFF, clanLevel, huntDiffOf } from './clan.js';
 import { mainId, clsOf, heroIds } from './roster.js';
-import { soloWaves, soloHero, SOLO, avciDeepHero } from './solo.js';
+import { soloWaves, soloHero, SOLO, avciDeepHero, yamanBossHero } from './solo.js';
 import { upkeepDrop } from './sinks.js';
 import { RULES } from './rules.js';
 import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
@@ -663,9 +663,10 @@ export function startBattle(p, args, env) {
   const s = M.build(p, args, env);
   if (farm) p.daily.farmRuns = farmRuns(p) + 1;
   p.stats.battles++;
+  const yaman = mode === 'stage' && s.opts?.race === true && s.opts.tier === 2 ? yamanBossHero : u => u; // pve3: Yaman boss uzmanlık payı (solo.js)
   const scaledWaves = s.solo === false ? s.waves : soloWaves(s.waves, mode, s.solo);
   const waves = mode === 'well' ? avciFinalCaptain(scaledWaves) : scaledWaves; // tek kahramana göre dalga (solo.js)
-  p.battle = { id: p.nextBattle++, mode: args.mode || 'stage', ref: s.ref, seed: seedOf(env), party: (PVP.has(mode) ? x => x : x => tavernUnits(p, env.now, x))(talim(p, mode, (s.party || partyUnits(p)).map(u => (u.ai ? u : soloHero(u, mode, p.heroes?.[u.key]?.path))))), lead: PVP.has(mode) ? 0 : 1, eng: ENGINE_V, waves, enrageTurn: s.enrageTurn || 0, turnCap: s.turnCap || TURN_CAP, opts: s.opts || {}, title: s.title, env: s.env, at: env.now };
+  p.battle = { id: p.nextBattle++, mode: args.mode || 'stage', ref: s.ref, seed: seedOf(env), party: (PVP.has(mode) ? x => x : x => tavernUnits(p, env.now, x))(talim(p, mode, (s.party || partyUnits(p)).map(u => (u.ai ? u : yaman(soloHero(u, mode, p.heroes?.[u.key]?.path), p.heroes?.[u.key]?.path))))), lead: PVP.has(mode) ? 0 : 1, eng: ENGINE_V, waves, enrageTurn: s.enrageTurn || 0, turnCap: s.turnCap || TURN_CAP, opts: s.opts || {}, title: s.title, env: s.env, at: env.now };
   return p.battle;
 }
 export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
