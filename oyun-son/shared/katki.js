@@ -84,7 +84,7 @@ export function katkiSink() {
     },
     done() {
       const hit = k.foeActs ? k.foeRaw / Math.max(1, k.foeActs) : 0;
-      return { v: KATKI.v, D: Math.round(k.D), H: Math.round(k.H), A: Math.round(k.A), M: Math.round(k.M), Cn: k.Cn, C: Math.round(k.Cw * hit), acts: k.acts, eff: k.eff, bHp: k.bHp };
+      return { v: KATKI.v, D: Math.round(k.D), H: Math.round(k.H), A: Math.round(k.A), M: Math.round(k.M), Cn: k.Cn, C: Math.round(k.Cw * hit), acts: k.acts, eff: k.eff, foeActs: k.foeActs, bHp: k.bHp };
     },
   };
 }
