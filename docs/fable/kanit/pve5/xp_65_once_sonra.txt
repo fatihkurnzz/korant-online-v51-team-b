@@ -1,0 +1,23 @@
+65. seviye gunu (PATHS=sur,agu,otaci,alaz TIERS=0,1,2,3 POLICY_CAP=70 SEED_OFFSET=969000001 DAYS=60 STOP_AT_65=1)
+yol     kademe once sonra fark
+sur          0   40    39   -1
+sur          1   37    36   -1
+sur          2   31    31   +0
+sur          3   28    28   +0
+agu          0   38    38   +0
+agu          1   37    37   +0
+agu          2   32    32   +0
+agu          3   29    28   -1
+otaci        0   41    41   +0
+otaci        1   37    38   +1
+otaci        2   33    33   +0
+otaci        3   29    29   +0
+alaz         0   39    39   +0
+alaz         1   35    35   +0
+alaz         2   30    31   +1
+alaz         3   27    27   +0
+sur ortalama 34.00 -> 33.50 (-0.50)
+agu ortalama 34.00 -> 33.75 (-0.25)
+otaci ortalama 35.00 -> 35.25 (+0.25)
+alaz ortalama 32.75 -> 33.00 (+0.25)
+genel ortalama 33.938 -> 33.875
