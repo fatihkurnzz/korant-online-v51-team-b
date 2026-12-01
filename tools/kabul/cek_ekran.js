@@ -9,6 +9,9 @@ const PORT = process.env.PORT || 8811, BEKLE = +(process.env.BEKLE || 2000);
 fs.mkdirSync(OUT, { recursive: true });
 const dosya = (ad, W, H) => `${OUT}/${ad}_${race}_${W}x${H}.jpg`;
 const var_ = ad => SIZES.every(([W, H]) => fs.existsSync(dosya(ad, W, H)));
+// Önceki tam çekim kaydı varsa ve listelediği bütün dosyalar duruyorsa tarayıcı hiç açılmaz (yeniden çekmek için: uret.mjs --taze-cekim)
+{ const kf = `${OUT}/cekim_${race}.json`; if (fs.existsSync(kf)) { try { const j = JSON.parse(fs.readFileSync(kf, 'utf8')); const l = [...(j.cekilen || []), ...(j.atlanan || [])];
+  if (l.length >= 60 && !(j.err || []).length && l.every(var_)) { console.log('tam çekim önbellekte (' + l.length + ' ekran), atlandı'); process.exit(0); } } catch { } } }
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: SIZES[0][0], height: SIZES[0][1] }, deviceScaleFactor: 1 });
   const p = await ctx.newPage(); p.setDefaultTimeout(60000); const err = []; let cur = 'acilis';
