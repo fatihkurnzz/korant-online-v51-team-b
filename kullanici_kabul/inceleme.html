@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Korant Online — Kullanıcı Kabul Paketi</title>
+<link rel="stylesheet" href="stil.css">
+<script src="ortak.js"></script>
+</head>
+<body>
+<a class="atla" href="#ana">İçeriğe atla</a>
+<header class="ust">
+  <div class="sar">
+    <div class="satir">
+      <div>
+        <h1>Korant Online — Kullanıcı Kabul Paketi</h1>
+        <div class="kucuk" id="ustbilgi">Yükleniyor…</div>
+      </div>
+      <button type="button" class="tema" id="temadug" aria-label="Açık/koyu tema">◐ Tema</button>
+    </div>
+    <nav class="icindekiler" aria-label="Bölümler">
+      <a href="#b11">Durum</a><a href="#b1">1 Yashka</a><a href="#b2">2 Kararlar</a><a href="#b3">3 Köz · Sur</a><a href="#b4">4 Önce/sonra</a><a href="#b5">5 Denge</a>
+      <a href="#b6">6 XP</a><a href="#b7">7 Performans</a><a href="#b8">8 Lisans</a><a href="#b9">9 Dinleme</a><a href="#b10">10 Telefon</a><a href="galeri.html">Galeri ›</a><a href="#disa">Dışa aktar</a>
+    </nav>
+  </div>
+</header>
+<main id="ana" class="sar">
+  <div class="uyari" id="nasil">
+    <b>Nasıl kullanılır:</b> Her maddenin altında <b>Onay</b> / <b>Düzeltme iste</b> / <b>Not</b> düğmeleri var; isterseniz açıklama yazın.
+    Seçimleriniz bu tarayıcıda tutulur. Bitince en alttaki <b>“Kararlarımı kopyala / indir”</b> düğmesiyle metin olarak gönderin.
+    Görsellere dokununca büyür. Ayrıntılı ekran/varlık galerisi: <a href="galeri.html">galeri.html</a>.
+    <span id="depouyari"></span>
+  </div>
+
+  <section class="bolum" id="b11"><details open><summary><span class="no">✦</span><h2>Durum: üç ayrı kabul</h2></summary><div class="ic" id="ic11"></div></details></section>
+  <section class="bolum" id="b1"><details open><summary><span class="no">1</span><h2>Şaman Yashka — nihai görünüm</h2></summary><div class="ic" id="ic1"></div></details></section>
+  <section class="bolum" id="b2"><details open><summary><span class="no">2</span><h2>Kararınızı bekleyen açık maddeler</h2></summary><div class="ic" id="ic2"></div></details></section>
+  <section class="bolum" id="b3"><details><summary><span class="no">3</span><h2>Köz katkı sistemi ve Sur/silah değişiklikleri (sade)</h2></summary><div class="ic" id="ic3"></div></details></section>
+  <section class="bolum" id="b4"><details><summary><span class="no">4</span><h2>Önemli değişiklikler: önce / sonra</h2></summary><div class="ic" id="ic4"></div></details></section>
+  <section class="bolum" id="b5"><details data-gec="denge"><summary><span class="no">5</span><h2>Savaş dengesi ısı haritaları</h2></summary><div class="ic" id="ic5"></div></details></section>
+  <section class="bolum" id="b6"><details><summary><span class="no">6</span><h2>XP ve gelişim süreleri</h2></summary><div class="ic" id="ic6"></div></details></section>
+  <section class="bolum" id="b7"><details><summary><span class="no">7</span><h2>Performans sonuçları</h2></summary><div class="ic" id="ic7"></div></details></section>
+  <section class="bolum" id="b8"><details><summary><span class="no">8</span><h2>Ses lisans durumları</h2></summary><div class="ic" id="ic8"></div></details></section>
+  <section class="bolum" id="b9"><details><summary><span class="no">9</span><h2>Dinleme kabulü</h2></summary><div class="ic" id="ic9"></div></details></section>
+  <section class="bolum" id="b10"><details><summary><span class="no">10</span><h2>Gerçek telefon testi — kısa liste</h2></summary><div class="ic" id="ic10"></div></details></section>
+  <section class="bolum" id="bg"><details open><summary><span class="no">▦</span><h2>Ayrıntılı galeri</h2></summary><div class="ic" id="icg"></div></details></section>
+  <section class="bolum" id="bacma"><details><summary><span class="no">?</span><h2>Bu paketi telefonda açmak</h2></summary><div class="ic">
+    <ul class="liste">
+      <li><b>Bilgisayarda:</b> ZIP'i bir klasöre çıkarın ve <code>inceleme.html</code> dosyasını çift tıklayın (Chrome, Edge, Firefox, Safari). İnternet gerekmez.</li>
+      <li><b>Android:</b> ZIP'i <i>Dosyalar</i> uygulamasıyla bir klasöre çıkarın, <code>inceleme.html</code>'e dokunup Chrome ile açın. Açılmazsa bilgisayar yolunu kullanın.</li>
+      <li><b>iPhone/iPad:</b> Dosyalar uygulaması ZIP'i açar ama HTML'i yanındaki klasörlerle birlikte göstermeyebilir. En kolayı bilgisayarda klasöre çıkarıp
+        orada <code>python3 -m http.server 8000</code> çalıştırmak ve telefondan aynı Wi-Fi'de <code>http://&lt;bilgisayarın-IP'si&gt;:8000/inceleme.html</code> adresini açmaktır.</li>
+      <li>Kararlarınız açtığınız tarayıcıda saklanır; farklı cihazda baştan başlar. Bitince dışa aktarıp gönderin.</li>
+    </ul></div></details></section>
+
+  <section class="bolum" id="disa"><details open><summary><span class="no">⇩</span><h2>Kararlarımı metin olarak al</h2></summary><div class="ic">
+    <p class="kucuk">Bütün sayfalardaki (galeri dahil) seçimleriniz tek metinde toplanır.</p>
+    <div class="denetim"><button type="button" class="ana" id="kopyala">Kararlarımı kopyala</button><button type="button" id="indir">Metin dosyası olarak indir</button><button type="button" id="goster">Metni göster</button><button type="button" id="temizle">Tümünü sıfırla</button></div>
+    <p class="kucuk" id="disadurum" role="status"></p>
+    <textarea id="disametin" class="gizli" rows="14" readonly aria-label="Kararlar metni"></textarea>
+  </div></details></section>
+  <footer id="altbilgi"></footer>
+</main>
+<div class="disa" aria-live="polite"><span class="say" id="sayac">—</span><button type="button" class="ana" id="kopyala2">Kopyala</button><button type="button" id="indir2">İndir</button></div>
+<script src="veri/kabul_veri.js"></script>
+<script src="veri/medya_veri.js"></script>
+<script src="veri/denge_veri.js"></script>
+<script src="denge.js"></script>
+<script src="inceleme.js"></script>
+</body>
+</html>
