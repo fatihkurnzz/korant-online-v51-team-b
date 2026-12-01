@@ -42,6 +42,9 @@ for t in butunluk ilerleme metin adlar; do
   timeout 170 $NODE "$KOK/test/icerik/$t.mjs" "$OYUN" >"$LOG/icerik_$t.log" 2>&1 && sonuc "icerik/$t" GECTI || sonuc "icerik/$t" KALDI; done
 timeout 170 $NODE "$KOK/test/icerik/en_anahtar.mjs" "$OYUN" >"$LOG/icerik_en_anahtar.log" 2>&1; printf '%-44s %s\n' "icerik/en_anahtar (rapor)" "$(tail -1 "$LOG/icerik_en_anahtar.log" | cut -c1-120)" | tee -a "$LOG/ozet.txt"
 
+# 5a2) EN kaynak dizgi taraması (İÇERİK KAPANIŞI): korunan adlar ve test/dil/EN_KAPSAM_DISI.json dışında EN'de Türkçe kalan arayüz dizgisi olmamalı
+timeout 170 $NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" >"$LOG/en_kaynak.log" 2>&1 && sonuc "EN kaynak dizgi taraması" GECTI || sonuc "EN kaynak dizgi taraması" KALDI
+
 # 5b) Kayıt/replay uyumu (git GEREKMEZ): V11/V19/V82/V90 motorlarıyla gerçek battle.start dispatch'iyle başlamış 1024 savaş kaydı
 #     (test/uyum/kayitlar/*.json.gz) güncel motorda kendi setup.v'leriyle yeniden oynatılır; özet ve olay akışı sha256'sı aynı olmalı.
 timeout 170 $NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" >"$LOG/replay_kayit.json" 2>&1 && sonuc "Replay kayıtları V11/V19/V82/V90 → güncel motor" GECTI || sonuc "Replay kayıtları → güncel motor" KALDI
