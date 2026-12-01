@@ -14,8 +14,15 @@ import { initAudio } from './audio.js';
 import { resolveGfx } from './gfx.js';
 import './orient.js'; // yatay kilit / döndürme: ilk ekran da doğru ölçüde çizilsin
 
-/** Oyunun geri kalanı (2. aşama). Kaynak kipinde oyun-yukle.js, paketli yayında DD_PAKET.oyun (içerik karmalı ad). */
-const oyunYukle = () => import(window.DD_PAKET?.oyun || './oyun-yukle.js');
+/** Oyunun geri kalanı (2. aşama). Kaynak kipinde oyun-yukle.js, paketli yayında DD_PAKET.oyun (içerik karmalı ad; sayfaya göre yol).
+ *  Paketin statik içe aktardığı ayrı veri dosyaları (DD_PAKET.on: three.js, görsel veri modülleri) paketle AYNI anda istenir
+ *  (modulepreload); yoksa ancak paket inip ayrıştırılınca istenirlerdi (bir tur daha bekleme). */
+const oyunYukle = () => {
+  const P = window.DD_PAKET;
+  if (!P?.oyun) return import('./oyun-yukle.js');
+  for (const u of P.on || []) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = u; document.head.appendChild(l); }
+  return import(new URL(P.oyun, document.baseURI).href);
+};
 
 // Ses: dokunuş dinleyicileri ilk ekrandan itibaren takılı olsun (iOS bağlamı yalnız dokunuş içinde açar). ui-ses.js de çağırır; tek sefer kurulur.
 initAudio();
