@@ -76,19 +76,31 @@ export const SOLO = {
   // pve2 (2026-11-30): Sv 15/20/25 düğümleri (önce Sv < 30'da Sv 30 değeri kullanılıyordu; Sv 15 hasar payı 0,34–1,45).
   // Düğüm = Sv 30 çarpanı / ölçülen pay (Baskın + Oba Avı, q0,3 ve q0,8; ayar OFF 7400000), Sv 15 için ikinci adım (aynı ayar tohumu);
   // doğrulama 9340000 (ilk adım) ve 9350000 (son biçim).
-  // pve3 (2026-12-01): Sv 30/50/65 düğümleri hasar payına göre yeniden ortalandı (Standart +4 ve Nadir +7 ortalama hasar oranlarının
-  // geometrik ortası; N=64, ayar tohumu OFF 7610000). Kök neden: yollar arası hasar farkı (Sv 65 Nadir +7: Sur 0,55, Büyübozan 0,37)
-  // Köz'ün %50 hasar eşiğinde 0–81 puanlık Köz farkına dönüşüyordu (eşik ve ödül miktarı değişmedi).
   eventPath: {
-    otaci:   { atk: [[15, 1.96], [20, 2.25], [25, 2.28], [30, 2.34], [50, 3.303], [65, 3.224]], mag: [[15, 1.96], [20, 2.25], [25, 2.28], [30, 2.34], [50, 3.303], [65, 3.224]] },
-    bozan:   { atk: [[15, 2.44], [20, 1.48], [25, 1.31], [30, 1.279], [50, 2.897], [65, 2.708]], mag: [[15, 2.44], [20, 1.48], [25, 1.31], [30, 1.279], [50, 2.897], [65, 2.708]] },
-    sur:     { atk: [[15, 1.23], [20, 1.38], [25, 1.66], [30, 1.608], [50, 1.889], [65, 3.032]], mag: [[15, 1.23], [20, 1.38], [25, 1.66], [30, 1.608], [50, 1.889], [65, 3.032]] },
-    agu:     { atk: [[15, 0.9], [20, 1.2], [25, 1.11], [30, 1.116], [50, 1.162], [65, 1.061]], mag: [[15, 0.9], [20, 1.2], [25, 1.11], [30, 1.116], [50, 1.162], [65, 1.061]] },
-    alaz:    { atk: [[15, 1.98], [20, 1.06], [25, 0.96], [30, 1.008], [50, 0.973], [65, 0.876]], mag: [[15, 1.98], [20, 1.06], [25, 0.96], [30, 1.008], [50, 0.973], [65, 0.876]] },
-    yaran:   { atk: [[15, 1.14], [20, 1.43], [25, 1.35], [30, 1.281], [50, 0.854], [65, 0.76]], mag: [[15, 1.14], [20, 1.43], [25, 1.35], [30, 1.281], [50, 0.854], [65, 0.76]] },
-    nisanci: { atk: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.038], [50, 0.775], [65, 0.951]], mag: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.038], [50, 0.775], [65, 0.951]] },
-    boran:   { atk: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.969], [50, 0.597], [65, 0.527]], mag: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.969], [50, 0.597], [65, 0.527]] },
+    otaci:   { atk: [[15, 1.96], [20, 2.25], [25, 2.28], [30, 2.53], [50, 3.31], [65, 3.26]], mag: [[15, 1.96], [20, 2.25], [25, 2.28], [30, 2.53], [50, 3.31], [65, 3.26]] },
+    bozan:   { atk: [[15, 2.44], [20, 1.48], [25, 1.31], [30, 1.19], [50, 2.69], [65, 2.46]], mag: [[15, 2.44], [20, 1.48], [25, 1.31], [30, 1.19], [50, 2.69], [65, 2.46]] },
+    sur:     { atk: [[15, 1.23], [20, 1.38], [25, 1.66], [30, 1.72], [50, 2.01], [65, 3.43]], mag: [[15, 1.23], [20, 1.38], [25, 1.66], [30, 1.72], [50, 2.01], [65, 3.43]] },
+    agu:     { atk: [[15, 0.9], [20, 1.2], [25, 1.11], [30, 1.18], [50, 1.33], [65, 1.07]], mag: [[15, 0.9], [20, 1.2], [25, 1.11], [30, 1.18], [50, 1.33], [65, 1.07]] },
+    alaz:    { atk: [[15, 1.98], [20, 1.06], [25, 0.96], [30, 0.87], [50, 0.83], [65, 0.77]], mag: [[15, 1.98], [20, 1.06], [25, 0.96], [30, 0.87], [50, 0.83], [65, 0.77]] },
+    yaran:   { atk: [[15, 1.14], [20, 1.43], [25, 1.35], [30, 1.35], [50, 0.88], [65, 0.79]], mag: [[15, 1.14], [20, 1.43], [25, 1.35], [30, 1.35], [50, 0.88], [65, 0.79]] },
+    nisanci: { atk: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.12], [50, 0.8], [65, 0.97]], mag: [[15, 0.94], [20, 0.98], [25, 1.1], [30, 1.12], [50, 0.8], [65, 0.97]] },
+    boran:   { atk: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.83], [50, 0.55], [65, 0.51]], mag: [[15, 1.74], [20, 0.89], [25, 0.87], [30, 0.83], [50, 0.55], [65, 0.51]] },
   },
+  // pve3 (2026-12-01) Dünya Baskını hasar payı düzeltmesi (yalnız baskin; eventPath'in üstüne, atk ve büyü gücü). Kök neden: yollar
+  // arası hasar farkı (Sv 65 Nadir +7: Sur 0,55, Büyübozan 0,37 boss canı) Köz'ün %50 hasar eşiğinde 0–81 puanlık Köz farkına
+  // dönüşüyordu (eşik ve ödül miktarı değişmedi). Oran: Standart +4 ve Nadir +7 ortalama hasar oranlarının geometrik ortası (N=64,
+  // ayar tohumu OFF 7610000). Oba Avı ayrı tutuldu: ortak eventPath'e yazılan ilk deneme onda yayılımı artırdı (doğrulama 9500000).
+  baskinPath: {
+    otaci:   [[25, 1], [30, 0.925], [50, 0.998], [65, 0.989]],
+    bozan:   [[25, 1], [30, 1.075], [50, 1.077], [65, 1.101]],
+    sur:     [[25, 1], [30, 0.935], [50, 0.94], [65, 0.884]],
+    agu:     [[25, 1], [30, 0.946], [50, 0.874], [65, 0.992]],
+    alaz:    [[25, 1], [30, 1.159], [50, 1.172], [65, 1.138]],
+    yaran:   [[25, 1], [30, 0.949], [50, 0.971], [65, 0.962]],
+    nisanci: [[25, 1], [30, 0.927], [50, 0.969], [65, 0.98]],
+    boran:   [[25, 1], [30, 1.168], [50, 1.085], [65, 1.034]],
+  },
+
   // Fable PvE (2026-11-30): oyun sonu Haydut payı. Sv 55–65'te eşit bütçeli eşyayla Kül Kulesi, Yeraltı Ocağı kor katları,
   // Çetin/Yaman kademe, Gök Yarığı ve Mühürlü Oda'da Ağu ile Nişancı öbür altı uzmanlığın çok gerisindeydi (ölçüm ve
   // bağımsız doğrulama: test/pve/, docs/fable/PVE_TOPLU_SAVAS.md). Yalnız END_MODES'ta, sınıf/yol payının üstüne çarpılır;
@@ -130,6 +142,8 @@ export function soloHero(u, mode, path) {
   const K = mode === 'kule' ? SOLO.kulePath[path] : null; // pve3: Kül Kulesi element payı
   if (K) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (K[k]) o[f] = Math.max(1, r(o[f] * K[k]));
   const M = mode === 'well' ? SOLO.wellPath[path] : mode === 'akin' ? SOLO.akinPath[path] : EVENT.has(mode) ? SOLO.eventPath[path] : null;
+  const BP = mode === 'baskin' && SOLO.baskinPath[path]; // pve3: Dünya Baskını hasar payı
+  if (BP) { const f = lerp(BP, u.lvl || 1); if (f !== 1) { o.atk = r(o.atk * f); o.mag = r((o.mag || 0) * f); } }
   if (M) for (const [k, f] of [['hp', 'maxHp'], ['atk', 'atk'], ['mag', 'mag'], ['def', 'def']]) if (M[k]) o[f] = Math.max(1, r(o[f] * (Array.isArray(M[k]) ? lerp(M[k], u.lvl || 1) : M[k])));
   return o;
 }
