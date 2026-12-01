@@ -1,0 +1,95 @@
+{
+ "gecti": false,
+ "kalan": [
+  "arena_rakip_listesi",
+  "arena_sonuc",
+  "arena_hamleler_sunucuda",
+  "arena_finish_kabul",
+  "arena_puan_islendi"
+ ],
+ "savas": {
+  "ogretici_penceresi": "✕\nOTO savaş\n\nSavaşta sağ alttaki Otomatik düğmesine dokunursan kahramanın yetene",
+  "ogretici_bitti": true,
+  "pve_surucu": {
+   "kor": true,
+   "hamle": 8,
+   "sonuc": "A",
+   "sunucu_sonuc": true,
+   "akce": 137
+  },
+  "pve": {
+   "battle_start": 1,
+   "battle_act": 8,
+   "battle_act_ok": 8,
+   "battle_finish": 1,
+   "battle_finish_ok": 1,
+   "once": {
+    "akce": 1500,
+    "xp": 0,
+    "lvl": 3,
+    "battles": 0,
+    "rating": 1000,
+    "battle": null
+   },
+   "sonra": {
+    "akce": 1637,
+    "xp": 104,
+    "lvl": 3,
+    "battles": 1,
+    "rating": 1000,
+    "battle": null
+   },
+   "sunucu_akce": 1637,
+   "sunucu_xp": 104,
+   "sunucu_savas": 1
+  },
+  "nobet": {
+   "view": {
+    "durum": "run",
+    "anahtar": [
+     "br",
+     "start",
+     "key",
+     "regAt",
+     "end",
+     "phase",
+     "minute",
+     "waves",
+     "of",
+     "buffs",
+     "boss",
+     "bossReady"
+    ]
+   },
+   "join": null,
+   "join_ag": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   },
+   "savas_hamlesi": "denenmedi (nöbet zamanlanmış başlar; test süresi içinde ortak oda savaşı açılmadı)"
+  }
+ },
+ "ag": {
+  "auth/register": "1/1",
+  "me": "2/2",
+  "nufus": "1/1",
+  "char.create": "1/1",
+  "char.list": "3/3",
+  "support.badge": "2/2",
+  "online.tick": "2/2",
+  "char.select": "2/2",
+  "notif.peek": "4/4",
+  "tut.skip": "1/1",
+  "chat.peek": "11/11",
+  "battle.start": "1/1",
+  "battle.act": "8/8",
+  "battle.finish": "1/1",
+  "arena.list": "1/1",
+  "nobet.view": "1/1",
+  "nobet.join": "0/1 red:200:closed"
+ },
+ "err": []
+}

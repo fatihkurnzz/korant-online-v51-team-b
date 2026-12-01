@@ -1,0 +1,47 @@
+{
+ "savaslar": [
+  {
+   "ad": "pve1",
+   "bitti": true,
+   "hamle": 8,
+   "sn": 114
+  },
+  {
+   "ad": "pve2",
+   "bitti": true,
+   "hamle": 8,
+   "sn": 128
+  },
+  {
+   "ad": "pve3",
+   "bitti": true,
+   "hamle": 10,
+   "sn": 85
+  },
+  {
+   "ad": "pve4",
+   "bitti": true,
+   "hamle": 10,
+   "sn": 82
+  },
+  {
+   "ad": "arena1",
+   "bitti": true,
+   "hamle": 10,
+   "sn": 92
+  },
+  {
+   "ad": "arena2",
+   "bitti": true,
+   "hamle": 9,
+   "sn": 98
+  }
+ ],
+ "err": [],
+ "ag": {
+  "act": 55,
+  "hata": []
+ },
+ "gecen": 6,
+ "toplam": 6
+}

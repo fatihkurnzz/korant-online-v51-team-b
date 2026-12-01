@@ -1,0 +1,10 @@
+GECTI 1a sahte alanlarla battle.start/finish (hamlesiz kazanç iddiası)
+GECTI 2 aynı battle.finish 20 paralel (+sahte alanlar)
+GECTI 3 başkasının savaşına battle.act/finish/abandon (kimlikle)
+GECTI 4 eksi/anormal miktarlı satın alma ve harcama (99 çağrı)
+GECTI 4b 20 paralel npc.pot (çift harcama)
+GECTI 5a uydurma/boş/kırpılmış/değiştirilmiş jeton
+GECTI 5b çıkış yapılmış jeton
+GECTI 5c şifre değişince eski jeton
+GECTI 5d B jetonuyla A karakterini seçme
+cikis 0
