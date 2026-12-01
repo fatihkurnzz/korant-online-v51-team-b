@@ -142,13 +142,19 @@ const KIT=Number(process.env.ITER||4),NQ=Number(process.env.NQ||24),PR=['default
   const ayri=[1,2].map(p=>[0,1].map(si=>sg[p][si].map((q,i)=>Math.abs(q-sg[0][si][i])/0.35+Math.abs(sg[p][2+si][i]-sg[0][2+si][i])/0.3+(sg[p][4][i]!==sg[0][4][i]?KWW:0)>=0.3)));
   const put=()=>setMeydanKurulum({[L]:{s:sg,d:D}});put();
   const olc=pr=>{const w=strata.map(()=>new Array(8).fill(0)),n=strata.map(()=>new Array(8).fill(0));for(let i=0;i<8;i++)for(let j=0;j<8;j++){if(i===j)continue;for(let si=0;si<2;si++)for(let m=0;m<N;m++){const swap=!!(m&1),fs=!!(m&2),ka=offK+2*m,kb=offK+2*m+1;profile=pr;const p=build(paths[i],L,strata[si],ka,fs?'ocak':'sancak');profile='default';const q=build(paths[j],L,strata[si],kb,fs?'sancak':'ocak');const x=swap?q:p,yy=swap?p:q,seed=(0x7654321+(offK+m)*9173+i*131+j*17)>>>0;const r=real(x,yy,'arena',seed).r.summary;w[si][i]+=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);n[si][i]++;}}return w.map((r,si)=>r.map((v,i)=>v/n[si][i]));};
-  const s0=olc('default'),ilk={},son={},prev=[null,null];
-  for(let it=0;it<=KIT;it++)for(let p=1;p<3;p++){const s=olc(PR[p]);if(it===0)ilk[PR[p]]=s.map(r=>r.map(v=>Math.round(1000*v)/10));son[PR[p]]=s.map(r=>r.map(v=>Math.round(1000*v)/10));if(it===KIT)continue;
+  // EN İYİ DURUM (b_sur): yanıt çok dik olduğundan kiriş adımı salınabilir; her hücrede ölçülmüş en iyi fren (|f − hedef| en küçük,
+  // hedefin altına inmek serbest değil: önce f ≤ hedef+0,02 olanlar, sonra en küçük |fren|) saklanır ve sonunda o yazılır.
+  const s0=olc('default'),ilk={},son={},prev=[null,null],eniyi=[0,1].map(()=>[0,1].map(()=>new Array(8).fill(null)));
+  for(let it=0;it<=KIT;it++)for(let p=1;p<3;p++){const s=olc(PR[p]);if(it===0)ilk[PR[p]]=s.map(r=>r.map(v=>Math.round(1000*v)/10));son[PR[p]]=s.map(r=>r.map(v=>Math.round(1000*v)/10));
+    for(let si=0;si<2;si++)for(let i=0;i<8;i++){if(!ayri[p-1][si][i])continue;const hd=probit(cl(s0[si][i])),ff=probit(cl(s[si][i])),dd=D[p-1][si][i],ok=ff<=hd+0.02,e=eniyi[p-1][si][i],err=Math.abs(ff-hd);
+      if(!e||(ok&&!e.ok)||(ok===e.ok&&(ok?Math.abs(dd)<Math.abs(e.d)-1e-9||(Math.abs(Math.abs(dd)-Math.abs(e.d))<1e-9&&err<e.err):err<e.err)))eniyi[p-1][si][i]={d:dd,ok,err,s:Math.round(1000*s[si][i])/10};}
+    if(it===KIT){for(let si=0;si<2;si++)for(let i=0;i<8;i++){const e=eniyi[p-1][si][i];if(e)D[p-1][si][i]=e.d;}continue;}
     const pv=prev[p-1],nv={d:D[p-1].map(r=>r.slice()),f:s.map(r=>r.map(v=>probit(cl(v))))};
     for(let si=0;si<2;si++)for(let i=0;i<8;i++){if(!ayri[p-1][si][i])continue;const hedef=probit(cl(s0[si][i])),f=nv.f[si][i],d=D[p-1][si][i];if(!(f>hedef+0.02||d<0))continue;let step;
       if(pv&&Math.abs(d-pv.d[si][i])>1e-6&&Math.abs(f-pv.f[si][i])>0.02&&(f-pv.f[si][i])/(d-pv.d[si][i])>0)step=(hedef-f)/((f-pv.f[si][i])/(d-pv.d[si][i]));else step=0.5*(hedef-f);
       D[p-1][si][i]=Math.max(-(MKUR.cap??0.8),Math.min(0,d+Math.max(-0.3,Math.min(0.3,step))));}
     prev[p-1]=nv;put();}
+  put();for(let p=1;p<3;p++)son[PR[p]]=son[PR[p]].map((r,si)=>r.map((v,i)=>eniyi[p-1][si][i]?eniyi[p-1][si][i].s:v));
   const s1=olc('default'),pc=a=>a.map(r=>r.map(v=>Math.round(1000*v)/10));
   out[L]={row:{s:sg,d:D.map(x=>x.map(r=>r.map(r3)))},olagan:pc(s0),olaganSon:pc(s1),ilk,son};process.stderr.write(JSON.stringify({L,olagan:pc(s0),ilk,son})+'\n');}
  console.log(JSON.stringify({engine:ENGINE_V,N,off,battles:actual,kurulum:out}));process.exit(0);}
