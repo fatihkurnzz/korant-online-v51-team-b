@@ -1,5 +1,5 @@
 {
- "kaynak_commit": "31feea9f030b0559128aec6d0eb64bcb23e58054",
+ "kaynak_commit": "4a304b2f15199e501490fd66eb10a35569bf1e0a",
  "ortam": "Node v22.23.5, Python 3, PostgreSQL 16, Chromium (Playwright 1.63), 2 çekirdek",
  "durum_sozlugu": [
   "GECTI",
@@ -114,28 +114,28 @@
    "ayrinti": "Bu turda çalıştırılmadı."
   }
  ],
- "shared_sha256": "1cb0963e6d4532a60fb8958ffcf8a29cd85d729dab66aa823d2d20e7ea89844a",
+ "shared_sha256": "f305fdfd2607a7e80bff7eb885cc225c718fa613c607d6bdbb761050fd746888",
  "testler": [
   {
    "ad": "R28 nihai kabul (özgün ölçüt ve araç)",
-   "komut": "LEVEL=<12..65> N=200 OFF=980000000 node test/denge/r28_actual.mjs oyun-son ; python3 test/denge/r28_ozet.py test/denge/R28_HEDEFLERI.json …",
-   "tohum": "kabul 980000000 (kalibrasyon 345/347/348 milyon; ön doğrulama 976–978 milyon)",
+   "komut": "LEVEL=<12..65> N=200 OFF=981000000 node test/denge/r28_actual.mjs oyun-son",
+   "tohum": "kabul 981000000 (kalibrasyon 345/347/348/351 milyon; ön doğrulama 976–978, 987 milyon; ilk kabul 980 milyon — sonradan kalibrasyon bilgisine KATILMADI)",
    "sonuc": "KISMI",
-   "ayrinti": "54 seviye × 200 tohum × 4 taraf/halk = 2 419 200 savaş. Sert eşleşme (25–75) ihlali 6/3024 (22,0–24,8 ve 75,1–76,8); uzmanlık aralığı ihlali 6/432 (≤1,5 puan); beraberlik en çok %0,25 (sınır 15); ilk hamle 45,25–50,5 (45–55); halk 50,0. Tercih bandı (35–65) dışı 463/3024.",
+   "ayrinti": "2 419 200 savaş. Sert eşleşme ihlali 3/3024 (76,0 / 23,8 / 24,6); uzmanlık aralığı ihlali 1/432 (Nişancı 46,0); beraberlik en çok %0,25; ilk hamle 45,15–49,73; halk 50,0. Tercih bandı dışı 407/3024.",
    "kanit": "denge/nihai_r28_ozet.txt, denge/NIHAI_R28_HAM_OZET.json"
   },
   {
    "ad": "R29-meta tamamlayıcı ölçüm",
-   "komut": "OLCUM=1 LEVEL=<12|30|50|65> N=200 NT=5 OFF=985000000 node tools/denge/meydan_kalibre.mjs oyun-son",
-   "sonuc": "KALDI",
-   "ayrinti": "4 referans seviyede 56 ihlal (sert 37/224). Sur Bekçisi saldırı/çift el topuz kurulumuyla %62–72; Otacı %32–42. 54 seviyede ÖLÇÜLMEDİ.",
-   "kanit": "denge/nihai_r29_ozet.txt, denge/nihai_r29_cikti.tar.gz"
+   "komut": "OLCUM=1 LEVEL=<12..65> N=200 NT=5 OFF=986000000 node tools/denge/meydan_kalibre.mjs oyun-son",
+   "sonuc": "KISMI",
+   "ayrinti": "54 seviye, 2 419 200 savaş: sert eşleşme ihlali 106/3024, uzmanlık aralığı ihlali 39/432 (toplam 145); beraberlik en çok %1,92; ilk hamle 45,3–51,2. Uzmanlık ortalamaları: sur 51,7 yaran 52,6 agu 50,9 nisanci 50,4 otaci 42,0 bozan 48,2 alaz 52,6 boran 51,4.",
+   "kanit": "denge/nihai_r29_ozet.txt, denge/NIHAI_R29_HAM_OZET.json"
   },
   {
    "ad": "Tam regresyon (tarayıcı dahil)",
    "komut": "bash test/calistir.sh tarayici",
    "sonuc": "GECTI",
-   "ayrinti": "TÜMÜ GEÇTİ: sözdizimi, dosya sınırı (502/511), A01 testleri, P35, birim, içerik, replay kayıtları 1024/1024, sunucu otoritesi 4, güvenlik 24, sunucu+PostgreSQL 7, tarayıcı duman iki halk, ses+yaratık iki halk, ses döngüsü."
+   "ayrinti": "TÜMÜ GEÇTİ (33 adım) — nihai kaynakta: sözdizimi, dosya sınırı (502/511), A01, P35, birim, içerik, replay 1024/1024, sunucu otoritesi, güvenlik, sunucu+PostgreSQL, tarayıcı duman iki halk, ses+yaratık, ses döngüsü, sunucu kipi."
   },
   {
    "ad": "Güvenlik ve istismar",
@@ -160,19 +160,25 @@
   {
    "ad": "PvE / toplu savaş",
    "sonuc": "KISMI",
-   "kanit": "PVE_TOPLU_SAVAS.md, PVE_TOPLU_SAVAS_2.md"
+   "kanit": "PVE_TOPLU_SAVAS.md, PVE_TOPLU_SAVAS_2.md, PVE_TOPLU_SAVAS_3.md"
   },
   {
    "ad": "Görsel: HUD, 108 referans, menüler",
    "sonuc": "KISMI",
-   "ayrinti": "82 uygun / 12 düzeltildi / 14 açık; ulaşılamayan yok.",
-   "kanit": "HUD_V21.md, P35_KARSILASTIRMA.md, MENU_DUZENI.md"
+   "ayrinti": "108 referans: 82 uygun, 26 düzeltildi (12 + SON turunda 14); ulaşılamayan yok.",
+   "kanit": "HUD_V21.md, P35_KARSILASTIRMA.md, MENU_DUZENI.md, SON_EKSIKLER.md"
   },
   {
    "ad": "Dinleme kabulü",
    "sonuc": "YAPILMADI (ENGELLI)",
    "ayrinti": "Ölçümler dinleme kabulü yerine geçmez.",
    "kanit": "SES_DENETIMI.md"
+  },
+  {
+   "ad": "Sunucu kipi uçtan uca (arayüzden)",
+   "komut": "node test/tarayici/sunucu_kip_arayuz.js",
+   "sonuc": "GECTI",
+   "ayrinti": "6/6 savaş (4 PvE + 2 Meydan), her hamle battle.act ile; ağ/konsol hatası yok."
   }
  ]
 }

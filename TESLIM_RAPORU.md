@@ -1,47 +1,40 @@
-# Korant Online V51 — Fable bağımsız nihai kabul raporu (2. tur)
+# Korant Online V51 — Fable bağımsız nihai kabul raporu (2. tur, son hâl)
 
-**Karar: ŞARTLI KABUL.** Tam kabul verilmedi: açık bir P1 denge kusuru (B-04) ve karşılanmamış kabul ölçütleri var.
+**Karar: ŞARTLI KABUL.** Açık P0/P1 kusur kalmadı; ama zorunlu denge ölçütü (özgün R28) 3456 kapıdan 4'ünde sınırı
+en çok 1,2 puan aşıyor ve dış bağımlılığa takılan kabuller (dinleme, gerçek cihaz) yapılamadı. Bu yüzden tam kabul verilmedi.
 Oyun yayımlanmadı, mağaza başvurusu yapılmadı, gerçek para/ödeme sistemi eklenmedi.
 
-Kaynak: motor ENGINE_V 91 · denge kabul commit'i `31feea9f030b0559128aec6d0eb64bcb23e58054` · shared SHA-256 `1cb0963e6d4532a60fb8958ffcf8a29cd85d729dab66aa823d2d20e7ea89844a`
-(bu commit'ten sonrakiler yalnız `docs/` değiştirir).
+Kaynak: motor ENGINE_V 91 · kabul commit'i `4a304b2f15199e501490fd66eb10a35569bf1e0a` · shared SHA-256 `f305fdfd2607a7e80bff7eb885cc225c718fa613c607d6bdbb761050fd746888` (sonraki commit'ler yalnız `docs/`).
 
-## Tam kabulü engelleyenler
-1. **B-04 (P1) kurulum üstünlüğü.** Sur Bekçisi çift el topuzla, R28'in ölçtüğü tek el kılıçlı kuruluma göre çok daha güçlü
-   (Sv30: varsayılan rakiplere karşı %52 → %73). Tamamlayıcı R29 ölçümü 4 referans seviyede 56 ihlal veriyor (Sur %62–72).
-   Uzmanlık düzeyindeki katsayı bunu gideremez; silah dengesi için tasarım kararı gerekir.
-2. **Özgün R28 tam geçmedi.** 54 seviye × 200 bağımsız tohum (2 419 200 savaş): 3024 eşleşme kapısından 6'sı ve 432 uzmanlık
-   aralığından 6'sı sınırı en çok 1,5 puan aşıyor. Beraberlik ≤ %0,25, ilk hamle 45,3–50,5, halk 50,0. Ölçüt ve araç değiştirilmedi;
-   kabul tohumlarına bakarak yeniden ayar yapılmadı.
-3. **Grup kapısı (45–55)** Sancak/Anıt'ta bütün hücrelerde karşılanmadı (Otacı/Büyübozan %76–90 → %51–65).
-4. **Dinleme kabulü yapılamadı; ses lisans kayıtları yok** (dış bağımlılık).
-5. **Şaman Yashka'nın iki farklı onaylı portresi** (tasarım kararı).
+## Denge (Meydan)
+| Ölçüm | Kapsam | Sonuç |
+|---|---|---|
+| Özgün R28 (ölçüt ve araç değişmedi) | 54 seviye × 200 bağımsız tohum, 2 419 200 savaş, tohum 981 milyon | Eşleşme (25–75) 3021/3024; uzmanlık aralığı 431/432; beraberlik ≤ %0,25; ilk hamle 45,2–49,7. **4 ihlal, hepsi ≤ 1,2 puan** |
+| R29 tamamlayıcı (en iyi yanıt kurulumları) | 54 seviye × 200 tohum, 2 419 200 savaş, tohum 986 milyon | Uzmanlık ortalamaları merkezde (Sur 51,7); eşleşme 2918/3024, uzmanlık aralığı 393/432. **Kısmen** |
 
-## Bu turda kapatılanlar
-| Alan | Sonuç |
+Yapı: eşleşme tablosu kaldırıldı. (1) uzmanlık katsayısı, iki ekipman kademesinde; (2) yalnız %33–67 dışına çıkan eşleşmelerde
+kademe başına karşı-üstünlük freni; (3) kurulum freni: aynı uzmanlığın olağandan daha çok kazanan kurulumu (ör. Sur'da çift el
+topuz) olağan kurulum düzeyine çekilir, hiçbir kuruluma artı verilmez. Sur'un çift el topuz üstünlüğü (Sv30: %52 → %73) giderildi.
+Kalibrasyon tohumları (345/347/348/351 milyon) kabul tohumlarından ayrıdır; ilk kabulün (980 milyon) sonuçları ayara katılmadı.
+
+## Diğer alanlar
+| Alan | Durum |
 |---|---|
-| Hamle arama açığı (B-07) | Sunucu-otoriteli savaş: hamle başına sunucu adımı, hamleden sonra açıklanan nonce; Kristal ortak odası dahil |
-| Güvenlik | 4 yeni açık kapatıldı (tek istekle sunucu çökmesi P0, yapay pazar arbitrajı P1, …); 24 gerçek HTTP testi |
-| Meydan | Eşleşme tablosu kaldırıldı; uzmanlık katsayısı + ekipman kademesi telafisi + kademe başına karşı-üstünlük freni |
-| PvE / toplu | Haydut oyun sonu, etkinlik hasar payı, Avcı Seferi, Hisar kilidi (134→12), Akın tur sınırı (239→0), Destan/Yemin |
-| HUD V2.1 | İki halkta gerçek başkent ekranında; boş simge / ölü bağlantı yok; dokunma alanı ≥44 px |
-| 108 P35 referansı | 82 uygun, 12 düzeltildi, 14 açık (küçük); ulaşılamayan yok |
-| Menüler | 19 pencere derli toplu modal |
-| İçerik / dil / ses | 25 içerik, 28 İngilizce metin, 12 ses kusuru düzeltildi |
-| Paketleme | Yayın dosyası 601 → 502 (sınır 511); replay testleri git geçmişi olmadan 1024/1024 |
-| Regresyon | `bash test/calistir.sh tarayici` TÜMÜ GEÇTİ |
+| Güvenlik | Hamle arama açığı kapalı (sunucu-otoriteli savaş); 5 açık kapatıldı (çökme P0, pazar arbitrajı P1, …); 413, IP+ad giriş kilidi. Arayüzden sunucu kipinde 6/6 savaş |
+| PvE / toplu savaş (3 tur) | Hisar kilidi 134→12, Akın tur sınırı 239→0, grup kapısı 45/56 → **54/56**, Yaman boss, Avcı Seferi derin rota, etkinlik hasar payları. Açık: Sancak Sv50/65 Sur/Yaran iyi eşya (%40–41), Gök Yarığı ve Avcı Seferi Standart +4 dağılımı, Kül Kulesi'nde Boran, Köz eşiği (tasarım) |
+| İlerleme | 65. seviye 38,1 / 35,8 / 30,3 / 27,0 gün (hedef 40/36/32/28; 96 koşu). XP eğrisi değiştirilmedi |
+| HUD / ekranlar / menüler | HUD V2.1 iki halkta; 108 referans: 82 uygun + 26 düzeltildi; 19 menü derli toplu; Yashka tek portre (yaşlı ork kadın) |
+| İçerik / dil / ses | 25 içerik, görünen ekranlarda İngilizce, 12 ses kusuru düzeltildi. Dinleme kabulü YAPILMADI |
+| Paketleme / uyum | Yayın dosyası 502/511; eski kayıtlar 1024/1024 |
+| Regresyon | `bash test/calistir.sh tarayici` nihai kaynakta TÜMÜ GEÇTİ (33 adım) |
+| Performans | Bellek sızıntısı yok; masaüstü açılış 0,9 sn; yavaş mobil ağda ilk açılış ~76 sn (paketleme gerekir, yapılmadı) |
 
-## İlerleme ve ekonomi
-65. seviye (günde 70 giriş referans politikası, 96 koşu): 38,1 / 35,8 / 30,3 / 27,0 gün; hedef 40/36/32/28. XP eğrisi onaylı
-kural olduğu için değiştirilmedi (B-26). Korunanlar: seviye 65, +5 koruması, başarısızlıkta bir kademe düşme, premium bonusları,
-Meydan 45 aktör hamlesi, 498 içerik adı, Ares sunucu adı, özgün açılış müziği.
-
-## Yapılmayan ya da sınırlı kalanlar
-`FABLE_DENETIM_DURUMU.json` → `yapilmayan_ya_da_sinirli`. Özet: R29 54 seviyede ölçülmedi; gerçek cihaz testi yok; sunucu
-kipinde hamle adımı tarayıcıdan gerçek sunucuya karşı oynanmadı; istemci yükleme süresi/bellek ölçülmedi; iki alt görev rapor
-yazmadan durduruldu (kaynakları regresyondan geçti, belgeleri kanıttan derlendi).
+## Açık kalanlar ve nedenleri
+Tam liste: `FABLE_DENETIM_DURUMU.json`. Dış bağımlılık: dinleme kabulü, ses lisans kayıtları, gerçek telefon testi.
+Tasarım kararı: Köz eşiği, Kragmir çarşısındaki Yashka figürü, XP süresi toleransı, DD_BOTS varsayılanı.
+Teknik: R28'in 4 sınır ihlali, R29'un kalan %3,5'i (olağan dışı kurulum çiftleri arası eşleşmeler kalibre edilmedi), PvE'de yukarıdaki açıklar,
+yavaş ağ açılışı, geç oyun ekranlarında İngilizce.
 
 ## Kayıtlar
-`FABLE_TUM_HATALAR.json` (B-01…B-27) · `FABLE_DENETIM_DURUMU.json` · `FABLE_TEST_SONUCLARI.json` (komut, tohum, ham kanıt) ·
-`denge/` · `GUVENLIK_DENETIMI.md` · `PVE_TOPLU_SAVAS.md`, `PVE_TOPLU_SAVAS_2.md` · `HUD_V21.md` · `P35_KARSILASTIRMA.md` ·
-`MENU_DUZENI.md` · `ICERIK_DENETIMI.md` · `SES_DENETIMI.md` · `DOSYA_SINIRI.md`
+`FABLE_TUM_HATALAR.json` (B-01…B-28) · `FABLE_TEST_SONUCLARI.json` · `denge/` · `GUVENLIK_DENETIMI.md` · `PVE_TOPLU_SAVAS{,_2,_3}.md` ·
+`SON_EKSIKLER.md` · `HUD_V21.md` · `P35_KARSILASTIRMA.md` · `MENU_DUZENI.md` · `ICERIK_DENETIMI.md` · `SES_DENETIMI.md` · `DOSYA_SINIRI.md`

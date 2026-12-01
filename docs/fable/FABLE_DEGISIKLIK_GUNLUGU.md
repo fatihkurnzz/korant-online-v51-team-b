@@ -29,3 +29,4 @@
 - PvE: SOLO.endPath, eventPath düğümleri, wellDeep, akinPath, v91 Yorgunluk, grup PvP kutsama bölüşümü, NOBET_CLS, Destan askerleri NPC.
 - Arayüz: HUD V2.1, derli toplu menüler, P35 düzeltmeleri (5), XP çubuğu dolgusu.
 - İçerik 25, İngilizce 28, ses 12 düzeltme; yayın dosyası 601 → 502; replay kayıt fikstürleri.
+- (1 Ara, son) Meydan kurulum freni (imza: saldırı/can, silah türü, kontrol payı; hero.js `wty`), karşı-üstünlük freni kademe başına, ikinci inceltme; PvE 3. tur (grup bölüşüm payı 0,8, kule boss profili, Yaman boss Büyübozan payı, Dünya Baskını hasar tablosu); P35 kalan kusurlar, Yashka portresi, 413 / giriş kilidi, sunucu kipi arayüz testi.

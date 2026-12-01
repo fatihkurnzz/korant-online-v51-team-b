@@ -1,21 +1,248 @@
-L12 seçim: sur:off yaran:def agu:alt nisanci:alt otaci:def bozan:def alaz:def boran:alt
-    baskınlık (seçili − en zayıf profil, puan): sur:14 yaran:23 agu:25 nisanci:16 otaci:6 bozan:16 alaz:21 boran:24
-L30 seçim: sur:off yaran:alt agu:alt nisanci:def otaci:alt bozan:def alaz:alt boran:def
-    baskınlık (seçili − en zayıf profil, puan): sur:27 yaran:5 agu:34 nisanci:45 otaci:19 bozan:13 alaz:44 boran:26
-L50 seçim: sur:off yaran:alt agu:alt nisanci:alt otaci:alt bozan:def alaz:alt boran:alt
-    baskınlık (seçili − en zayıf profil, puan): sur:24 yaran:43 agu:31 nisanci:40 otaci:34 bozan:21 alaz:29 boran:26
-L65 seçim: sur:off yaran:def agu:alt nisanci:def otaci:def bozan:def alaz:alt boran:alt
-    baskınlık (seçili − en zayıf profil, puan): sur:31 yaran:16 agu:22 nisanci:34 otaci:9 bozan:13 alaz:9 boran:16
-L12: savaş 44800 tohum 200 ber %0.21 ilk-hamle 47.03 elentha 50.0 sert-ihlal 3/56 tercih-ihlal 11
-   sur:61.6!(z62/b0)  yaran:50.0(z50/b0)  agu:58.0!(z58/b0)  nisanci:49.8(z50/b0)  otaci:36.1!(z36/b0)  bozan:41.8!(z42/b0)  alaz:44.7!(z45/b0)  boran:58.0!(z58/b0)
-   sert dışı: agu-otaci/rare=79.5 bozan-boran/stan=18.1 sur-yaran/stan=83.4
-L30: savaş 44800 tohum 200 ber %0.1 ilk-hamle 47.5 elentha 50.0 sert-ihlal 8/56 tercih-ihlal 22
-   sur:72.0!(z72/b0)  yaran:46.0!(z46/b0)  agu:49.4(z49/b0)  nisanci:49.0(z49/b0)  otaci:42.2(z42/b0)  bozan:46.5(z46/b0)  alaz:47.5(z47/b0)  boran:47.6(z48/b0)
-   sert dışı: sur-agu/stan=76.9 sur-alaz/stan=79.5 sur-nisanci/stan=91.8 sur-otaci/stan=84.2 sur-yaran/rare=96.0 yaran-agu/stan=78.0 yaran-nisanci/stan=83.9 yaran-otaci/rare=15.8
-L50: savaş 44800 tohum 200 ber %0.06 ilk-hamle 49.59 elentha 50.0 sert-ihlal 10/56 tercih-ihlal 28
-   sur:62.3!(z62/b0)  yaran:60.9!(z61/b0)  agu:47.8(z48/b0)  nisanci:61.0!(z61/b0)  otaci:34.3!(z34/b0)  bozan:41.6!(z42/b0)  alaz:47.5(z47/b0)  boran:44.5!(z44/b0)
-   sert dışı: agu-nisanci/rare=19.5 nisanci-otaci/rare=76.8 sur-agu/stan=82.4 sur-bozan/stan=82.9 sur-nisanci/stan=75.2 sur-otaci/stan=80.1 yaran-agu/rare=79.0 yaran-bozan/stan=82.0 yaran-nisanci/stan=75.5 yaran-otaci/stan=89.5
-L65: savaş 44800 tohum 200 ber %0.04 ilk-hamle 46.29 elentha 50.0 sert-ihlal 16/56 tercih-ihlal 22
-   sur:64.5!(z65/b0)  yaran:41.5!(z41/b0)  agu:54.8(z55/b0)  nisanci:47.4(z47/b0)  otaci:31.5!(z32/b0)  bozan:42.3!(z42/b0)  alaz:63.4!(z63/b0)  boran:54.5(z54/b0)
-   sert dışı: agu-alaz/rare=22.2 agu-alaz/stan=18.8 agu-otaci/rare=80.5 agu-otaci/stan=84.2 bozan-alaz/stan=11.4 otaci-alaz/stan=12.8 otaci-boran/stan=15.6 sur-bozan/stan=85.0 sur-nisanci/stan=77.0 sur-otaci/rare=78.8 sur-otaci/stan=85.0 sur-yaran/rare=80.2 sur-yaran/stan=83.6 yaran-agu/rare=20.2
-ihlal 56
+L12 seçim: sur:off yaran:def agu:alt nisanci:def otaci:def bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:1 yaran:25 agu:19 nisanci:21 otaci:15 bozan:20 alaz:21 boran:14
+L13 seçim: sur:def yaran:off agu:alt nisanci:alt otaci:def bozan:def alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:38 agu:26 nisanci:19 otaci:7 bozan:8 alaz:16 boran:20
+L14 seçim: sur:off yaran:def agu:alt nisanci:alt otaci:alt bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:25 agu:34 nisanci:36 otaci:12 bozan:13 alaz:40 boran:11
+L15 seçim: sur:def yaran:off agu:def nisanci:def otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:18 yaran:37 agu:32 nisanci:31 otaci:11 bozan:10 alaz:23 boran:14
+L16 seçim: sur:off yaran:def agu:def nisanci:def otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:15 yaran:24 agu:25 nisanci:28 otaci:16 bozan:12 alaz:31 boran:15
+L17 seçim: sur:def yaran:def agu:def nisanci:def otaci:alt bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:28 yaran:31 agu:31 nisanci:36 otaci:5 bozan:6 alaz:38 boran:12
+L18 seçim: sur:off yaran:def agu:def nisanci:def otaci:alt bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:24 yaran:40 agu:19 nisanci:30 otaci:11 bozan:12 alaz:31 boran:16
+L19 seçim: sur:def yaran:off agu:def nisanci:alt otaci:def bozan:alt alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:21 yaran:29 agu:12 nisanci:28 otaci:16 bozan:9 alaz:26 boran:24
+L20 seçim: sur:off yaran:off agu:off nisanci:def otaci:alt bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:27 yaran:41 agu:44 nisanci:20 otaci:3 bozan:3 alaz:36 boran:8
+L21 seçim: sur:off yaran:def agu:off nisanci:def otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:35 agu:49 nisanci:14 otaci:5 bozan:4 alaz:28 boran:15
+L22 seçim: sur:off yaran:def agu:off nisanci:def otaci:alt bozan:def alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:13 yaran:16 agu:21 nisanci:26 otaci:14 bozan:11 alaz:37 boran:11
+L23 seçim: sur:off yaran:def agu:off nisanci:def otaci:def bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:31 agu:18 nisanci:10 otaci:9 bozan:7 alaz:30 boran:6
+L24 seçim: sur:off yaran:def agu:def nisanci:def otaci:alt bozan:alt alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:18 yaran:20 agu:11 nisanci:2 otaci:2 bozan:4 alaz:32 boran:9
+L25 seçim: sur:off yaran:off agu:alt nisanci:def otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:26 yaran:16 agu:5 nisanci:14 otaci:15 bozan:17 alaz:25 boran:3
+L26 seçim: sur:off yaran:off agu:def nisanci:alt otaci:alt bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:29 yaran:26 agu:11 nisanci:16 otaci:18 bozan:14 alaz:28 boran:14
+L27 seçim: sur:off yaran:def agu:def nisanci:def otaci:alt bozan:alt alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:24 yaran:11 agu:13 nisanci:15 otaci:8 bozan:18 alaz:30 boran:38
+L28 seçim: sur:off yaran:def agu:def nisanci:def otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:44 yaran:9 agu:14 nisanci:32 otaci:9 bozan:9 alaz:30 boran:44
+L29 seçim: sur:off yaran:alt agu:alt nisanci:alt otaci:alt bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:28 yaran:4 agu:10 nisanci:43 otaci:15 bozan:8 alaz:31 boran:29
+L30 seçim: sur:off yaran:off agu:alt nisanci:alt otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:17 yaran:18 agu:38 nisanci:39 otaci:21 bozan:14 alaz:34 boran:32
+L31 seçim: sur:def yaran:def agu:alt nisanci:alt otaci:alt bozan:def alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:22 yaran:11 agu:32 nisanci:45 otaci:16 bozan:10 alaz:41 boran:41
+L32 seçim: sur:def yaran:def agu:alt nisanci:def otaci:alt bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:12 yaran:14 agu:34 nisanci:46 otaci:14 bozan:14 alaz:35 boran:28
+L33 seçim: sur:off yaran:off agu:def nisanci:alt otaci:def bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:22 yaran:19 agu:44 nisanci:40 otaci:14 bozan:19 alaz:45 boran:32
+L34 seçim: sur:off yaran:def agu:def nisanci:alt otaci:alt bozan:alt alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:30 yaran:18 agu:34 nisanci:32 otaci:9 bozan:10 alaz:44 boran:29
+L35 seçim: sur:def yaran:def agu:def nisanci:def otaci:alt bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:19 yaran:16 agu:39 nisanci:29 otaci:8 bozan:14 alaz:46 boran:37
+L36 seçim: sur:def yaran:def agu:def nisanci:alt otaci:alt bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:12 yaran:11 agu:36 nisanci:27 otaci:10 bozan:14 alaz:44 boran:40
+L37 seçim: sur:def yaran:def agu:alt nisanci:def otaci:def bozan:alt alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:2 yaran:24 agu:36 nisanci:27 otaci:18 bozan:26 alaz:50 boran:42
+L38 seçim: sur:off yaran:alt agu:def nisanci:alt otaci:def bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:7 yaran:3 agu:44 nisanci:22 otaci:19 bozan:24 alaz:51 boran:38
+L39 seçim: sur:def yaran:def agu:alt nisanci:alt otaci:def bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:11 yaran:5 agu:7 nisanci:25 otaci:17 bozan:26 alaz:53 boran:32
+L40 seçim: sur:alt yaran:def agu:alt nisanci:def otaci:def bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:4 yaran:11 agu:18 nisanci:31 otaci:28 bozan:37 alaz:52 boran:61
+L41 seçim: sur:alt yaran:def agu:alt nisanci:alt otaci:alt bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:10 yaran:28 agu:19 nisanci:25 otaci:23 bozan:31 alaz:48 boran:41
+L42 seçim: sur:off yaran:def agu:def nisanci:def otaci:def bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:6 yaran:21 agu:27 nisanci:36 otaci:14 bozan:17 alaz:41 boran:31
+L43 seçim: sur:alt yaran:def agu:def nisanci:alt otaci:def bozan:alt alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:3 yaran:35 agu:28 nisanci:31 otaci:22 bozan:31 alaz:51 boran:41
+L44 seçim: sur:alt yaran:def agu:def nisanci:alt otaci:def bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:13 yaran:34 agu:19 nisanci:24 otaci:24 bozan:21 alaz:48 boran:47
+L45 seçim: sur:alt yaran:def agu:def nisanci:alt otaci:alt bozan:alt alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:7 yaran:25 agu:27 nisanci:34 otaci:24 bozan:29 alaz:45 boran:51
+L46 seçim: sur:off yaran:def agu:def nisanci:def otaci:def bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:21 yaran:27 agu:28 nisanci:32 otaci:19 bozan:27 alaz:28 boran:31
+L47 seçim: sur:off yaran:def agu:def nisanci:alt otaci:alt bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:11 yaran:31 agu:28 nisanci:42 otaci:9 bozan:14 alaz:39 boran:27
+L48 seçim: sur:off yaran:def agu:def nisanci:def otaci:alt bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:17 yaran:20 agu:36 nisanci:29 otaci:24 bozan:11 alaz:39 boran:34
+L49 seçim: sur:off yaran:def agu:alt nisanci:def otaci:def bozan:def alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:22 yaran:21 agu:37 nisanci:30 otaci:22 bozan:6 alaz:24 boran:21
+L50 seçim: sur:off yaran:alt agu:def nisanci:alt otaci:alt bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:36 agu:38 nisanci:36 otaci:37 bozan:28 alaz:34 boran:34
+L51 seçim: sur:off yaran:alt agu:alt nisanci:def otaci:alt bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:2 yaran:42 agu:31 nisanci:32 otaci:39 bozan:33 alaz:31 boran:33
+L52 seçim: sur:def yaran:def agu:alt nisanci:alt otaci:alt bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:10 yaran:28 agu:29 nisanci:31 otaci:36 bozan:3 alaz:26 boran:25
+L53 seçim: sur:off yaran:alt agu:alt nisanci:alt otaci:alt bozan:alt alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:36 yaran:46 agu:26 nisanci:39 otaci:34 bozan:11 alaz:20 boran:22
+L54 seçim: sur:off yaran:alt agu:def nisanci:def otaci:def bozan:def alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:24 yaran:31 agu:26 nisanci:36 otaci:30 bozan:0 alaz:19 boran:23
+L55 seçim: sur:off yaran:alt agu:alt nisanci:alt otaci:alt bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:42 yaran:21 agu:20 nisanci:31 otaci:33 bozan:13 alaz:22 boran:16
+L56 seçim: sur:off yaran:alt agu:def nisanci:def otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:22 yaran:20 agu:12 nisanci:30 otaci:30 bozan:26 alaz:18 boran:16
+L57 seçim: sur:off yaran:def agu:def nisanci:def otaci:def bozan:def alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:29 yaran:16 agu:11 nisanci:24 otaci:38 bozan:16 alaz:26 boran:16
+L58 seçim: sur:off yaran:def agu:alt nisanci:def otaci:alt bozan:def alaz:def boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:28 yaran:9 agu:9 nisanci:24 otaci:23 bozan:15 alaz:18 boran:18
+L59 seçim: sur:def yaran:alt agu:def nisanci:def otaci:def bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:29 yaran:18 agu:3 nisanci:34 otaci:19 bozan:5 alaz:24 boran:12
+L60 seçim: sur:off yaran:alt agu:def nisanci:def otaci:alt bozan:off alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:20 yaran:9 agu:17 nisanci:11 otaci:15 bozan:23 alaz:34 boran:26
+L61 seçim: sur:def yaran:def agu:def nisanci:alt otaci:def bozan:def alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:13 agu:36 nisanci:9 otaci:12 bozan:42 alaz:40 boran:14
+L62 seçim: sur:def yaran:def agu:def nisanci:def otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:24 yaran:17 agu:37 nisanci:6 otaci:2 bozan:34 alaz:28 boran:26
+L63 seçim: sur:def yaran:def agu:def nisanci:alt otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:12 yaran:27 agu:33 nisanci:34 otaci:15 bozan:12 alaz:12 boran:11
+L64 seçim: sur:def yaran:def agu:def nisanci:alt otaci:alt bozan:def alaz:alt boran:off
+    baskınlık (seçili − en zayıf profil, puan): sur:26 yaran:30 agu:25 nisanci:34 otaci:10 bozan:12 alaz:11 boran:10
+L65 seçim: sur:off yaran:def agu:def nisanci:alt otaci:def bozan:def alaz:alt boran:off
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:33 agu:10 nisanci:31 otaci:14 bozan:4 alaz:11 boran:9
+L12: savaş 44800 tohum 200 ber %0.19 ilk-hamle 46.62 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 3
+   sur:49.8(z50/b0)  yaran:51.7(z52/b0)  agu:48.0(z48/b0)  nisanci:49.4(z49/b0)  otaci:43.4(z43/b0)  bozan:49.3(z49/b0)  alaz:54.7(z55/b0)  boran:53.8(z54/b0)
+L13: savaş 44800 tohum 200 ber %0.23 ilk-hamle 47.7 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 2
+   sur:49.9(z50/b0)  yaran:53.8(z54/b0)  agu:51.5(z51/b0)  nisanci:46.5!(z46/b0)  otaci:43.7(z44/b0)  bozan:48.1(z48/b0)  alaz:52.9(z53/b0)  boran:53.5(z54/b0)
+L14: savaş 44800 tohum 200 ber %0.14 ilk-hamle 46.46 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 4
+   sur:45.2(z45/b0)  yaran:49.2(z49/b0)  agu:50.5(z51/b0)  nisanci:51.6(z52/b0)  otaci:42.0(z42/b0)  bozan:50.0(z50/b0)  alaz:58.2!(z58/b0)  boran:53.2(z53/b0)
+   sert dışı: sur-alaz/stan=22.1
+L15: savaş 44800 tohum 200 ber %0.21 ilk-hamle 47.02 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 3
+   sur:46.1(z46/b0)  yaran:48.5(z48/b0)  agu:53.6(z54/b0)  nisanci:53.6(z53/b0)  otaci:42.7(z43/b0)  bozan:48.2(z48/b0)  alaz:53.6(z53/b0)  boran:53.7(z54/b0)
+L16: savaş 44800 tohum 200 ber %0.17 ilk-hamle 46.73 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 3
+   sur:50.9(z51/b0)  yaran:54.7(z55/b0)  agu:49.0(z49/b0)  nisanci:48.4(z48/b0)  otaci:43.0(z43/b0)  bozan:51.0(z51/b0)  alaz:56.0(z56/b0)  boran:47.0(z47/b0)
+L17: savaş 44800 tohum 200 ber %0.19 ilk-hamle 47.23 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 7
+   sur:47.8(z48/b0)  yaran:52.8(z53/b0)  agu:53.2(z53/b0)  nisanci:51.6(z52/b0)  otaci:38.6(z38/b0)  bozan:48.0(z48/b0)  alaz:55.1(z55/b0)  boran:52.8(z53/b0)
+   sert dışı: otaci-alaz/stan=20.1
+L18: savaş 44800 tohum 200 ber %0.12 ilk-hamle 48.58 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 6
+   sur:52.3(z52/b0)  yaran:55.1(z55/b0)  agu:47.5(z47/b0)  nisanci:47.7(z48/b0)  otaci:43.2(z43/b0)  bozan:48.5(z48/b0)  alaz:53.8(z54/b0)  boran:52.0(z52/b0)
+L19: savaş 44800 tohum 200 ber %0.16 ilk-hamle 48.79 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 6
+   sur:49.8(z50/b0)  yaran:53.2(z53/b0)  agu:50.5(z50/b0)  nisanci:49.0(z49/b0)  otaci:41.6(z41/b0)  bozan:48.9(z49/b0)  alaz:53.3(z53/b0)  boran:53.7(z54/b0)
+L20: savaş 44800 tohum 200 ber %0.14 ilk-hamle 46.45 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 10
+   sur:57.1!(z57/b0)  yaran:52.1(z52/b0)  agu:52.3(z52/b0)  nisanci:42.1!(z42/b0)  otaci:42.2(z42/b0)  bozan:50.2(z50/b0)  alaz:51.6(z52/b0)  boran:52.5(z52/b0)
+   sert dışı: nisanci-bozan/stan=24.4 nisanci-otaci/stan=24.2
+L21: savaş 44800 tohum 200 ber %0.12 ilk-hamle 46.95 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 9
+   sur:55.5!(z55/b0)  yaran:49.0(z49/b0)  agu:53.2(z53/b0)  nisanci:51.4(z51/b0)  otaci:42.1(z42/b0)  bozan:48.0(z48/b0)  alaz:51.7(z52/b0)  boran:49.2(z49/b0)
+   sert dışı: sur-agu/stan=79.1 sur-yaran/stan=75.4
+L22: savaş 44800 tohum 200 ber %0.18 ilk-hamle 46.4 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 5
+   sur:58.9!(z59/b0)  yaran:50.1(z50/b0)  agu:51.1(z51/b0)  nisanci:52.0(z52/b0)  otaci:42.1(z42/b0)  bozan:48.8(z49/b0)  alaz:48.7(z49/b0)  boran:48.3(z48/b0)
+   sert dışı: sur-agu/stan=76.8 sur-boran/stan=79.1
+L23: savaş 44800 tohum 200 ber %0.17 ilk-hamle 46.82 elentha 50.0 sert-ihlal 4/56 tercih-ihlal 14
+   sur:59.9!(z60/b0)  yaran:52.7(z53/b0)  agu:51.9(z52/b0)  nisanci:50.0(z50/b0)  otaci:42.3(z42/b0)  bozan:45.0(z45/b0)  alaz:49.5(z49/b0)  boran:48.8(z49/b0)
+   sert dışı: sur-agu/stan=78.2 sur-alaz/stan=78.6 sur-bozan/stan=80.1 sur-otaci/stan=79.6
+L24: savaş 44800 tohum 200 ber %0.14 ilk-hamle 47.93 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 15
+   sur:56.8!(z57/b0)  yaran:49.7(z50/b0)  agu:53.1(z53/b0)  nisanci:55.0(z55/b0)  otaci:39.6(z40/b0)  bozan:44.5(z44/b0)  alaz:51.2(z51/b0)  boran:50.1(z50/b0)
+L25: savaş 44800 tohum 200 ber %0.14 ilk-hamle 47.03 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 15
+   sur:56.6!(z57/b0)  yaran:49.2(z49/b0)  agu:53.9(z54/b0)  nisanci:52.6(z53/b0)  otaci:40.1(z40/b0)  bozan:47.2(z47/b0)  alaz:50.0(z50/b0)  boran:50.3(z50/b0)
+   sert dışı: nisanci-alaz/stan=75.4 sur-nisanci/stan=78.2
+L26: savaş 44800 tohum 200 ber %0.14 ilk-hamle 46.51 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 11
+   sur:52.4(z52/b0)  yaran:55.7(z56/b0)  agu:49.1(z49/b0)  nisanci:51.2(z51/b0)  otaci:41.3(z41/b0)  bozan:49.1(z49/b0)  alaz:53.6(z54/b0)  boran:47.6(z48/b0)
+   sert dışı: yaran-nisanci/stan=80.0
+L27: savaş 44800 tohum 200 ber %0.15 ilk-hamle 46.39 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 7
+   sur:54.5!(z54/b0)  yaran:49.3(z49/b0)  agu:52.9(z53/b0)  nisanci:50.2(z50/b0)  otaci:40.8(z41/b0)  bozan:46.6(z46/b0)  alaz:54.5(z54/b0)  boran:51.3(z51/b0)
+L28: savaş 44800 tohum 200 ber %0.1 ilk-hamle 46.29 elentha 50.0 sert-ihlal 4/56 tercih-ihlal 11
+   sur:65.1!(z65/b0)  yaran:48.6(z49/b0)  agu:51.4(z51/b0)  nisanci:49.2(z49/b0)  otaci:39.6(z40/b0)  bozan:44.5(z44/b0)  alaz:50.2(z50/b0)  boran:51.4(z51/b0)
+   sert dışı: sur-agu/stan=86.8 sur-nisanci/stan=76.9 sur-otaci/stan=80.0 sur-yaran/stan=78.8
+L29: savaş 44800 tohum 200 ber %0.08 ilk-hamle 46.92 elentha 50.0 sert-ihlal 8/56 tercih-ihlal 16
+   sur:54.8!(z55/b0)  yaran:47.0!(z47/b0)  agu:48.7(z49/b0)  nisanci:52.4(z52/b0)  otaci:45.6(z46/b0)  bozan:52.2(z52/b0)  alaz:52.8(z53/b0)  boran:46.5!(z47/b0)
+   sert dışı: sur-yaran/rare=76.4 sur-yaran/stan=23.5 yaran-agu/stan=83.5 yaran-alaz/stan=24.5 yaran-bozan/stan=22.9 yaran-nisanci/rare=19.2 yaran-nisanci/stan=90.4 yaran-otaci/stan=11.0
+L30: savaş 44800 tohum 200 ber %0.11 ilk-hamle 46.01 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 5
+   sur:50.4(z50/b0)  yaran:50.0(z50/b0)  agu:51.2(z51/b0)  nisanci:52.5(z52/b0)  otaci:42.5(z42/b0)  bozan:50.0(z50/b0)  alaz:51.5(z51/b0)  boran:51.9(z52/b0)
+L31: savaş 44800 tohum 200 ber %0.12 ilk-hamle 48.56 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 3
+   sur:51.4(z51/b0)  yaran:53.3(z53/b0)  agu:53.0(z53/b0)  nisanci:53.2(z53/b0)  otaci:41.8(z42/b0)  bozan:45.9(z46/b0)  alaz:51.9(z52/b0)  boran:49.5(z49/b0)
+L32: savaş 44800 tohum 200 ber %0.12 ilk-hamle 47.36 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 11
+   sur:50.8(z51/b0)  yaran:53.8(z54/b0)  agu:54.3(z54/b0)  nisanci:54.3(z54/b0)  otaci:40.1(z40/b0)  bozan:46.9(z47/b0)  alaz:49.5(z49/b0)  boran:50.3(z50/b0)
+L33: savaş 44800 tohum 200 ber %0.09 ilk-hamle 47.47 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 7
+   sur:55.0!(z55/b0)  yaran:50.5(z50/b0)  agu:54.2(z54/b0)  nisanci:50.7(z51/b0)  otaci:41.3(z41/b0)  bozan:45.8(z46/b0)  alaz:52.8(z53/b0)  boran:49.7(z50/b0)
+L34: savaş 44800 tohum 200 ber %0.08 ilk-hamle 46.33 elentha 50.0 sert-ihlal 3/56 tercih-ihlal 12
+   sur:58.6!(z59/b0)  yaran:49.2(z49/b0)  agu:48.6(z49/b0)  nisanci:49.5(z49/b0)  otaci:44.2(z44/b0)  bozan:46.9(z47/b0)  alaz:49.5(z49/b0)  boran:53.6(z54/b0)
+   sert dışı: otaci-alaz/stan=15.8 otaci-boran/stan=2.2 sur-agu/stan=75.2
+L35: savaş 44800 tohum 200 ber %0.08 ilk-hamle 48.02 elentha 50.0 sert-ihlal 7/56 tercih-ihlal 12
+   sur:50.0(z50/b0)  yaran:50.8(z51/b0)  agu:47.8(z48/b0)  nisanci:47.1(z47/b0)  otaci:43.7(z44/b0)  bozan:50.4(z50/b0)  alaz:53.9(z54/b0)  boran:56.4(z56/b0)
+   sert dışı: agu-otaci/stan=24.2 bozan-alaz/stan=24.6 otaci-alaz/rare=23.8 otaci-alaz/stan=13.5 otaci-boran/rare=21.5 otaci-boran/stan=3.8 otaci-bozan/stan=20.8
+L36: savaş 44800 tohum 200 ber %0.07 ilk-hamle 45.31 elentha 50.0 sert-ihlal 5/56 tercih-ihlal 13
+   sur:51.2(z51/b0)  yaran:53.9(z54/b0)  agu:48.5(z48/b0)  nisanci:45.3!(z45/b0)  otaci:45.4(z45/b0)  bozan:50.1(z50/b0)  alaz:51.4(z51/b0)  boran:54.1(z54/b0)
+   sert dışı: nisanci-otaci/rare=23.1 nisanci-otaci/stan=9.2 otaci-alaz/stan=15.5 otaci-boran/stan=4.0 otaci-bozan/stan=21.8
+L37: savaş 44800 tohum 200 ber %0.05 ilk-hamle 47.92 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 7
+   sur:49.4(z49/b0)  yaran:52.0(z52/b0)  agu:50.3(z50/b0)  nisanci:51.6(z52/b0)  otaci:42.6(z43/b0)  bozan:49.1(z49/b0)  alaz:54.5(z54/b0)  boran:50.5(z50/b0)
+L38: savaş 44800 tohum 200 ber %0.08 ilk-hamle 47.96 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 9
+   sur:48.3(z48/b0)  yaran:56.0(z56/b0)  agu:51.7(z52/b0)  nisanci:46.1!(z46/b0)  otaci:44.8(z45/b0)  bozan:50.3(z50/b0)  alaz:50.5(z50/b0)  boran:52.3(z52/b0)
+   sert dışı: yaran-alaz/stan=78.5 yaran-nisanci/stan=91.4
+L39: savaş 44800 tohum 200 ber %0.08 ilk-hamle 48.02 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 14
+   sur:47.2(z47/b0)  yaran:51.7(z52/b0)  agu:49.3(z49/b0)  nisanci:53.8(z54/b0)  otaci:43.8(z44/b0)  bozan:50.6(z51/b0)  alaz:54.0(z54/b0)  boran:49.7(z50/b0)
+L40: savaş 44800 tohum 200 ber %1.92 ilk-hamle 50.0 elentha 50.0 sert-ihlal 8/56 tercih-ihlal 25
+   sur:50.2(z47/b7)  yaran:54.0(z51/b6)  agu:37.7!(z38/b0)  nisanci:50.9(z51/b0)  otaci:44.1(z44/b1)  bozan:52.6(z53/b0)  alaz:54.3(z54/b0)  boran:56.2(z56/b0)
+   sert dışı: sur-agu/rare=100.0 sur-agu/stan=89.8 sur-boran/rare=23.8 sur-boran/stan=23.5 sur-bozan/stan=17.0 sur-nisanci/rare=88.5 sur-nisanci/stan=93.5 yaran-agu/rare=89.0
+L41: savaş 44800 tohum 200 ber %1.49 ilk-hamle 47.34 elentha 50.0 sert-ihlal 6/56 tercih-ihlal 15
+   sur:51.0(z48/b6)  yaran:55.7(z53/b5)  agu:36.0!(z36/b0)  nisanci:48.8(z49/b0)  otaci:44.1(z44/b1)  bozan:51.6(z52/b0)  alaz:55.5(z55/b0)  boran:57.3!(z57/b0)
+   sert dışı: sur-agu/rare=100.0 sur-agu/stan=95.5 sur-boran/stan=19.5 sur-bozan/stan=11.5 sur-nisanci/rare=88.2 yaran-agu/rare=86.1
+L42: savaş 44800 tohum 200 ber %0.05 ilk-hamle 48.54 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 14
+   sur:56.1!(z56/b0)  yaran:51.7(z52/b0)  agu:53.9(z54/b0)  nisanci:51.5(z51/b0)  otaci:41.0(z41/b0)  bozan:47.4(z47/b0)  alaz:51.7(z52/b0)  boran:46.8!(z47/b0)
+L43: savaş 44800 tohum 200 ber %0.32 ilk-hamle 47.73 elentha 50.0 sert-ihlal 7/56 tercih-ihlal 21
+   sur:50.0(z49/b1)  yaran:48.0(z47/b1)  agu:51.6(z52/b0)  nisanci:46.1!(z46/b0)  otaci:44.9(z45/b0)  bozan:53.1!(z53/b0)  alaz:51.9(z52/b0)  boran:54.4(z54/b0)
+   sert dışı: nisanci-otaci/stan=77.8 sur-agu/rare=79.2 sur-agu/stan=89.5 sur-bozan/stan=13.4 sur-nisanci/rare=92.5 sur-nisanci/stan=100.0 sur-otaci/stan=5.5
+L44: savaş 44800 tohum 200 ber %0.42 ilk-hamle 49.14 elentha 50.0 sert-ihlal 7/56 tercih-ihlal 20
+   sur:44.4(z44/b2)  yaran:55.4(z55/b2)  agu:47.3(z47/b0)  nisanci:47.0(z47/b0)  otaci:44.8(z45/b0)  bozan:50.4(z50/b0)  alaz:55.1(z55/b0)  boran:55.7(z56/b0)
+   sert dışı: sur-agu/rare=81.2 sur-agu/stan=100.0 sur-boran/rare=21.8 sur-nisanci/rare=85.2 sur-nisanci/stan=95.8 sur-otaci/stan=10.2 sur-yaran/stan=11.9
+L45: savaş 44800 tohum 200 ber %0.53 ilk-hamle 49.76 elentha 50.0 sert-ihlal 8/56 tercih-ihlal 26
+   sur:47.9(z47/b2)  yaran:56.3(z55/b2)  agu:47.4(z47/b0)  nisanci:41.7!(z42/b0)  otaci:40.2(z40/b0)  bozan:55.9!(z56/b0)  alaz:54.5(z54/b0)  boran:56.2(z56/b0)
+   sert dışı: otaci-bozan/stan=2.8 sur-agu/rare=78.5 sur-agu/stan=88.5 sur-alaz/rare=22.5 sur-boran/rare=20.2 sur-bozan/stan=20.8 sur-nisanci/rare=88.0 sur-nisanci/stan=97.8
+L46: savaş 44800 tohum 200 ber %0.04 ilk-hamle 47.38 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 13
+   sur:49.2(z49/b0)  yaran:51.9(z52/b0)  agu:50.0(z50/b0)  nisanci:54.0(z54/b0)  otaci:39.8(z40/b0)  bozan:48.6(z49/b0)  alaz:50.6(z51/b0)  boran:55.8(z56/b0)
+L47: savaş 44800 tohum 200 ber %0.07 ilk-hamle 51.17 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 8
+   sur:50.1(z50/b0)  yaran:52.1(z52/b0)  agu:52.1(z52/b0)  nisanci:49.8(z50/b0)  otaci:42.2(z42/b0)  bozan:49.2(z49/b0)  alaz:53.7(z54/b0)  boran:50.7(z51/b0)
+L48: savaş 44800 tohum 200 ber %0.07 ilk-hamle 48.4 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 10
+   sur:50.4(z50/b0)  yaran:51.3(z51/b0)  agu:51.7(z52/b0)  nisanci:52.5(z52/b0)  otaci:42.1(z42/b0)  bozan:49.4(z49/b0)  alaz:50.9(z51/b0)  boran:51.8(z52/b0)
+L49: savaş 44800 tohum 200 ber %0.05 ilk-hamle 48.27 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 12
+   sur:48.9(z49/b0)  yaran:54.4(z54/b0)  agu:45.7!(z46/b0)  nisanci:52.7(z53/b0)  otaci:44.0(z44/b0)  bozan:49.7(z50/b0)  alaz:53.8(z54/b0)  boran:50.9(z51/b0)
+   sert dışı: sur-agu/rare=91.5 yaran-agu/rare=80.8
+L50: savaş 44800 tohum 200 ber %0.09 ilk-hamle 47.67 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 10
+   sur:46.9(z47/b0)  yaran:50.1(z50/b0)  agu:53.0(z53/b0)  nisanci:54.0(z54/b0)  otaci:43.5(z43/b0)  bozan:49.7(z50/b0)  alaz:51.9(z52/b0)  boran:51.0(z51/b0)
+   sert dışı: sur-alaz/stan=23.0
+L51: savaş 44800 tohum 200 ber %0.05 ilk-hamle 46.41 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 12
+   sur:46.4(z46/b0)  yaran:53.1(z53/b0)  agu:53.7(z54/b0)  nisanci:55.8(z56/b0)  otaci:39.5(z39/b0)  bozan:45.0(z45/b0)  alaz:52.3(z52/b0)  boran:54.3(z54/b0)
+L52: savaş 44800 tohum 200 ber %0.04 ilk-hamle 49.85 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 12
+   sur:51.2(z51/b0)  yaran:54.4(z54/b0)  agu:54.6(z55/b0)  nisanci:51.1(z51/b0)  otaci:42.0(z42/b0)  bozan:45.2(z45/b0)  alaz:50.7(z51/b0)  boran:50.8(z51/b0)
+L53: savaş 44800 tohum 200 ber %0.05 ilk-hamle 48.22 elentha 50.0 sert-ihlal 4/56 tercih-ihlal 17
+   sur:51.6(z52/b0)  yaran:68.4!(z68/b0)  agu:52.4(z52/b0)  nisanci:48.7(z49/b0)  otaci:37.9(z38/b0)  bozan:42.7!(z43/b0)  alaz:49.5(z49/b0)  boran:48.8(z49/b0)
+   sert dışı: yaran-agu/stan=84.2 yaran-bozan/stan=90.0 yaran-nisanci/stan=82.8 yaran-otaci/stan=90.2
+L54: savaş 44800 tohum 200 ber %0.07 ilk-hamle 46.12 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 6
+   sur:48.2(z48/b0)  yaran:54.1(z54/b0)  agu:52.2(z52/b0)  nisanci:54.5(z54/b0)  otaci:41.5(z41/b0)  bozan:47.7(z48/b0)  alaz:52.6(z53/b0)  boran:49.1(z49/b0)
+L55: savaş 44800 tohum 200 ber %0.04 ilk-hamle 46.97 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 14
+   sur:57.5!(z58/b0)  yaran:56.5(z56/b0)  agu:51.7(z52/b0)  nisanci:53.3(z53/b0)  otaci:39.0(z39/b0)  bozan:43.4(z43/b0)  alaz:48.7(z49/b0)  boran:50.0(z50/b0)
+   sert dışı: sur-bozan/stan=81.4
+L56: savaş 44800 tohum 200 ber %0.05 ilk-hamle 48.13 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 13
+   sur:52.2(z52/b0)  yaran:54.4(z54/b0)  agu:54.8(z55/b0)  nisanci:49.6(z50/b0)  otaci:44.2(z44/b0)  bozan:45.3(z45/b0)  alaz:50.8(z51/b0)  boran:48.8(z49/b0)
+L57: savaş 44800 tohum 200 ber %0.07 ilk-hamle 49.12 elentha 50.0 sert-ihlal 2/56 tercih-ihlal 11
+   sur:54.9!(z55/b0)  yaran:48.4(z48/b0)  agu:52.5(z52/b0)  nisanci:52.6(z53/b0)  otaci:42.4(z42/b0)  bozan:47.0(z47/b0)  alaz:51.5(z51/b0)  boran:50.8(z51/b0)
+   sert dışı: bozan-boran/rare=20.1 sur-yaran/stan=93.1
+L58: savaş 44800 tohum 200 ber %0.04 ilk-hamle 48.6 elentha 50.0 sert-ihlal 3/56 tercih-ihlal 9
+   sur:60.9!(z61/b0)  yaran:51.8(z52/b0)  agu:49.9(z50/b0)  nisanci:49.5(z49/b0)  otaci:39.5(z39/b0)  bozan:47.5(z47/b0)  alaz:49.5(z50/b0)  boran:51.5(z51/b0)
+   sert dışı: sur-bozan/stan=79.1 sur-nisanci/stan=80.2 sur-otaci/stan=78.5
+L59: savaş 44800 tohum 200 ber %0.03 ilk-hamle 48.0 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 8
+   sur:49.1(z49/b0)  yaran:57.3(z57/b0)  agu:52.7(z53/b0)  nisanci:50.1(z50/b0)  otaci:40.9(z41/b0)  bozan:47.5(z47/b0)  alaz:53.1(z53/b0)  boran:49.3(z49/b0)
+   sert dışı: otaci-alaz/rare=23.8
+L60: savaş 44800 tohum 200 ber %0.04 ilk-hamle 47.98 elentha 50.0 sert-ihlal 4/56 tercih-ihlal 16
+   sur:52.0(z52/b0)  yaran:55.9(z56/b0)  agu:56.2(z56/b0)  nisanci:56.5(z56/b0)  otaci:42.4(z42/b0)  bozan:46.8(z47/b0)  alaz:47.7(z48/b0)  boran:42.6!(z43/b0)
+   sert dışı: bozan-boran/stan=79.5 nisanci-bozan/stan=76.2 yaran-bozan/rare=76.2 yaran-bozan/stan=87.5
+L61: savaş 44800 tohum 200 ber %0.03 ilk-hamle 46.65 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 12
+   sur:49.1(z49/b0)  yaran:53.0(z53/b0)  agu:52.7(z53/b0)  nisanci:48.0(z48/b0)  otaci:42.2(z42/b0)  bozan:48.2(z48/b0)  alaz:52.4(z52/b0)  boran:54.3(z54/b0)
+L62: savaş 44800 tohum 200 ber %0.06 ilk-hamle 49.15 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 14
+   sur:47.5(z47/b0)  yaran:51.2(z51/b0)  agu:51.1(z51/b0)  nisanci:55.3(z55/b0)  otaci:43.3(z43/b0)  bozan:48.3(z48/b0)  alaz:52.7(z53/b0)  boran:50.5(z50/b0)
+   sert dışı: bozan-boran/rare=24.5
+L63: savaş 44800 tohum 200 ber %0.04 ilk-hamle 47.29 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 13
+   sur:49.9(z50/b0)  yaran:54.0(z54/b0)  agu:51.6(z52/b0)  nisanci:45.8!(z46/b0)  otaci:40.7(z41/b0)  bozan:46.6(z47/b0)  alaz:59.1!(z59/b0)  boran:52.3(z52/b0)
+   sert dışı: otaci-alaz/stan=24.0
+L64: savaş 44800 tohum 200 ber %0.04 ilk-hamle 48.1 elentha 50.0 sert-ihlal 3/56 tercih-ihlal 18
+   sur:51.5(z51/b0)  yaran:52.8(z53/b0)  agu:51.6(z52/b0)  nisanci:49.5(z49/b0)  otaci:41.0(z41/b0)  bozan:45.4(z45/b0)  alaz:57.8!(z58/b0)  boran:50.6(z51/b0)
+   sert dışı: bozan-alaz/stan=24.1 otaci-boran/stan=13.2 sur-boran/stan=77.8
+L65: savaş 44800 tohum 200 ber %0.05 ilk-hamle 46.16 elentha 50.0 sert-ihlal 3/56 tercih-ihlal 16
+   sur:49.9(z50/b0)  yaran:48.9(z49/b0)  agu:56.1(z56/b0)  nisanci:46.7!(z47/b0)  otaci:38.7(z39/b0)  bozan:47.0(z47/b0)  alaz:59.2!(z59/b0)  boran:53.5(z53/b0)
+   sert dışı: bozan-alaz/stan=15.2 otaci-alaz/stan=17.4 otaci-boran/stan=15.0
+ihlal 145

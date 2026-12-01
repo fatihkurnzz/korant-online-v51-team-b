@@ -26,17 +26,17 @@
    "bulgu": "V19 bire bir PvP'de 4 seviyede 149 R28 ihlali (yaran %88–97, bozan %7–24, beraberlik %23'e kadar). V82'de 98 ihlal. Asıl kusur: R28 sabit 'default' kurulumla ölçüyor; en iyi yanıt kurulumlarında V82'de büyücüler %74–90, Zırh Yaran %6–40, Otacı %12–45.",
    "cozum": "v91: eşleşme tablosu kaldırıldı (yalnız v90 kayıtlarının yeniden oynatımı için duruyor). Yerine uzmanlık başına düello katsayısı (54 seviye × 8 uzmanlık × 2 ekipman kademesi, kademeler arası ara değer) + yalnız %33–67 dışına çıkan eşleşmelerde, ekipman kademesi başına 'sert karşı-üstünlük freni'. Kalibrasyon tohumları 345/347/348 milyon; bağımsız kabul tohumu 980 milyon. Özgün R28 ölçütü ve aracı (r28_actual.mjs) DEĞİŞTİRİLMEDİ.",
    "sonuc": "Bağımsız tohum, 4 seviye × 200 tohum çifti: R29-meta 27/32 uzmanlık hücresi hedefte, sert eşleşme ihlali 43/224, beraberlik ≤ %0,12, ilk hamle 46–50. Özgün R28 aracı (değiştirilmeden, yeni botlarla): 16/32 uzmanlık hücresi, sert ihlal 58/224; Sur Bekçisi dört seviyede %28–35 (hedef 44–54).",
-   "kanit": "denge/NIHAI_R28_54_SEVIYE.md, denge/nihai_r28_ozet.txt, denge/spk3…spk5 tarball",
-   "durum": "KISMI — özgün R28: 54 seviye × 200 tohumda 3024 eşleşme kapısından 6'sı (%0,2) ve 432 uzmanlık aralığından 6'sı sınırı ≤1,5 puan aşıyor; beraberlik ≤%0,25; ilk hamle 45,3–50,5. R29 (tamamlayıcı): KARŞILANMADI (bkz. B-04)."
+   "kanit": "denge/nihai_r28_ozet.txt, denge/NIHAI_R28_HAM_OZET.json, denge/onceki_kabul/",
+   "durum": "KISMI — özgün R28 (2. kabul, tohum 981 milyon): 54 seviye × 200 tohum = 2 419 200 savaş; 3024 eşleşme kapısından 3'ü (76,0 / 23,8 / 24,6) ve 432 uzmanlık aralığından 1'i (Nişancı 46,0; alt sınır 47) sınırı ≤1,2 puan aşıyor. Beraberlik ≤%0,25; ilk hamle 45,2–49,7. İlk kabulde (tohum 980 milyon) 12 ihlal vardı."
   },
   {
    "id": "B-04",
-   "onem": "P1",
+   "onem": "P2 (önce P1)",
    "alan": "savaş dengesi",
    "bulgu": "Kurulum baskınlığı: aynı uzmanlıkta eşit bütçeli kurulumlar arasında 4–46 puan skor farkı (can ağırlıklı + kontrol düzeni çoğu uzmanlıkta baskın). Stat/yetenek çeşitliliği fiilen tek seçeneğe iniyor. 2. tur ölçümü (v91, Sv30 turnuva): can yığma artık baskın değil (varsayılan≈can kurulumu, fark ≤7 puan); baskın kalan tek örüntü Sur Bekçisi'nin çift el topuz kurulumu (varsayılan rakiplere karşı %52 → %73). R28 fikstürü Sur'u tek el kılıçla (kalkansız) ölçtüğü için bunu görmez.",
-   "cozum": "Uzmanlık düzeyindeki katsayı kurulum içi farkı gideremez; saldırı/can oranına bağlı bir fren denendi ve kaldırıldı (Sur'un iki kurulumunun oranı aynı; fark silah sınıfından). Gereken: silah dengesi tasarım kararı (çift el / tek el + kalkan bütçesi ya da silah sınıfı dirençleri). R29 tamamlayıcı ölçümünde açık olarak raporlanır.",
-   "kanit": "denge/kabul/R29_OZET.txt 'baskınlık' satırları",
-   "durum": "ACIK"
+   "cozum": "v91 kurulum freni: uzmanlık katsayısı olağan kurulumda kalibre edilir; aynı uzmanlığın daha çok kazanan eşit bütçeli kurulumu (imza: saldırı/can oranı, silah türü, kontrol/şifa yeteneği payı) olağan rakiplere karşı olağan kurulumla aynı skoru verene dek frenlenir (yalnız aşağı; zayıf kuruluma artı yok). 54 seviyede kalibre edildi (tohum 351 milyon). Kök neden: Sur'da fark tamamen silahtan (çift el topuz vs tek el kılıç; stat ve düzen aynı).",
+   "kanit": "denge/nihai_r29_ozet.txt, denge/NIHAI_R29_HAM_OZET.json, denge/kur_kurulum_freni.tar.gz",
+   "durum": "KISMI — R29 (54 seviye × 200 tohum, tohum 986 milyon): uzmanlık ortalamaları merkezde (Sur ort. 51,7; önce 4 referans seviyede 62–72), ama 3024 eşleşme kapısından 106'sı (%3,5) ve 432 uzmanlık aralığından 39'u (%9) dışarıda; 31/54 seviyede en az bir sert ihlal (en kötü Sv 29/40/45: 8'er). Olağan dışı kurulum ÇİFTLERİ arasındaki eşleşmeler kalibre edilmedi. İlk ölçüm: 4 seviyede 56 ihlal."
   },
   {
    "id": "B-05",
