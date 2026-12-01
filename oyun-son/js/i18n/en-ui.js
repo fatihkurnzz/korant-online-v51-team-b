@@ -4484,6 +4484,13 @@ export const EN_EXTRA = {
   "· Etkisi yok": "· No effect",
   "Ücretsiz (kalan hak {0})": "Free ({0} left)",
   "durur.": ".",
+  "5 dakika": "5 minutes",
+  "1 saat": "1 hour",
+  "{0}. dakika": "minute {0}",
+  "Nöbet sürüyor · {0}. dakika": "Watch active · minute {0}",
+  "Günde {0} kez · bugün {1}/{2}": "{0} times a day · today {1}/{2}",
+  "· {0} kez": "· {0} times",
+  "{0} · {1}. dakika": "{0} · minute {1}",
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)

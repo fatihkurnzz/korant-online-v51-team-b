@@ -20,7 +20,7 @@ export const KORUNAN = ['Akçe', 'Yakut', 'Başbuğu', 'Başbuğ', 'Otağı', 'O
 const AD = new RegExp(KORUNAN.sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gu');
 const TRH = /[çğıöşüÇĞİÖŞÜ]/;
 // Türkçe harfi olmayan Türkçe sözcükler de kalıntıdır ("Seviye ve Statlar" → "Level ve Statlar"): sık bağlaç/terim listesi
-const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kadar|sonra|yok|olur|yani|ama|en çok|seviye|seviyede|akçe|savaş|tur|dalga|hak|puan)(?=$|[^\p{L}])/iu;
+const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kadar|sonra|yok|olur|yani|ama|en çok|seviye|seviyede|akçe|savaş|tur|dalga|hak|puan|dakika|dakikada|saat|saatte|kez|kat|raunt|kademe)(?=$|[^\p{L}])/iu;
 
 const KACIS = { n: '\n', t: '\t', r: '' };
 // ---------- küçük JS sözcük çözümleyici: dizgi, şablon (iç içe), yorum, düzenli ifade ----------
