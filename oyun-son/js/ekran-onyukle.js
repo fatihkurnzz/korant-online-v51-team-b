@@ -10,7 +10,7 @@ import { PORTRE } from './ikili-dizin.js';
 export function baskentOnYukle(c) {
   if (!c) return Promise.resolve();
   const h = c.race === 'ocak' ? 'ocak' : 'sancak', pr = PORTRE[`${c.cls}.${h}`];
-  return Promise.all([(h === 'ocak' ? import('./p23-sehir2-ocak.js') : import('./p23-sehir2-sancak.js')).catch(() => null), import('./v51-hud21-png.js').catch(() => null),
+  return Promise.all([(h === 'ocak' ? import('./p23-sehir2-ocak.js') : import('./p23-sehir2-sancak.js')).catch(() => null), (h === 'ocak' ? import('./v51-hud21-ocak.js') : import('./v51-hud21-sancak.js')).catch(() => null),
     gorselOnYukle([S2_BG[h], ...(pr ? [pr] : [])]), import('./p34-katman-png.js').catch(() => null)]);
 }
 const SINIF = { warrior: 'savasci', rogue: 'suikastci', mage: 'buyucu', priest: 'sifaci' };

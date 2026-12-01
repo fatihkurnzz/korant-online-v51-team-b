@@ -236,8 +236,19 @@ async function b2dBol() {
   return { cikti, rapor };
 }
 
+// V51 HUD V2.1 (js/v51-hud21-png.js KAYNAK: { ortak, sancak, ocak }) yayında halk başına: js/v51-hud21-<halk>.js = { ortak, <halk> }
+// (gövdeler aynen; ui-hub.js yalnız oynanan halkınkini ister — öbür halkın ~0,24 MB'ı inmez).
+async function hud21Bol() {
+  const r = 'js/v51-hud21-png.js'; GIRDI.add(r); const cikti = {};
+  const H = (await import(pathToFileURL(path.join(KOK, r)).href + '?t=' + Date.now())).default;
+  for (const h of ['sancak', 'ocak']) { const ad = `js/v51-hud21-${h}.js`;
+    const t = `// OTOMATİK ÜRETİLİR (tools/paket/paketle.mjs "hud21 bölme") — elle düzenleme. Kaynak: ${r} (gövdeler aynen). PERFORMANS.md 2. tur.\nexport default ${JSON.stringify({ ortak: H.ortak, [h]: H[h] })};\n`;
+    fs.writeFileSync(path.join(KOK, ad), t); cikti[ad] = sha(t); }
+  return { cikti };
+}
+
 // ---------------- ana akış ----------------
-const IK = ikiliUret(), B2 = await b2dBol();
+const IK = ikiliUret(), B2 = await b2dBol(), H21 = await hud21Bol();
 const kaynak = oku('kaynak.html'); GIRDI.add('kaynak.html');
 const S = stilBolgesi(kaynak), G = girisModulleri(kaynak);
 // eski paketleri sil
@@ -297,9 +308,9 @@ yaz('index.html', index);
 
 // 5) durum.json
 const cssDosyalari = S.ogeler.filter(o => o.tur === 'dosya').map(o => o.href);
-const kaynakYalniz = [...new Set(['kaynak.html', ...paketlenen, ...cssDosyalari, ...IKILI.map(t => t.kaynak), ...B2D_BOL.map(h => `js/b2d-${h}.js`)])].sort(); // ikili görsellerin ve bölünen b2d paketlerinin kaynakları yayına girmez
+const kaynakYalniz = [...new Set(['kaynak.html', ...paketlenen, ...cssDosyalari, ...IKILI.map(t => t.kaynak), ...B2D_BOL.map(h => `js/b2d-${h}.js`), 'js/v51-hud21-png.js'])].sort(); // ikili görsellerin ve bölünen b2d paketlerinin kaynakları yayına girmez
 const girdiler = [...GIRDI].sort();
-const ciktilar = {}; Object.assign(ciktilar, IK.cikti, B2.cikti);
+const ciktilar = {}; Object.assign(ciktilar, IK.cikti, B2.cikti, H21.cikti);
 for (const r of [stilAd, gorselAd, karAd, girisAd, oyunAd, 'index.html']) ciktilar[r] = sha(fs.readFileSync(path.join(KOK, r)));
 const durum = {
   aciklama: 'tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs',

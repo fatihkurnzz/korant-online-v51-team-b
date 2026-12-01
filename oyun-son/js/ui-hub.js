@@ -417,8 +417,8 @@ async function s2Images() {
   const f = document.documentElement.dataset.faction === 'sancak' || (!document.documentElement.dataset.faction && S?.faction === 'sancak') ? 'sancak' : 'ocak';
   if (f === s2Fac) return; s2Fac = f;
   try {
-    // V51 HUD V2.1: halkın parçaları (js/v51-hud21-png.js, teslim baytları aynen) aynı stil bloğuna --h21-<ad> olarak yazılır; iki paket birlikte beklenir (yarım giydirilmiş kare yok)
-    const [m, h21] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), import('./v51-hud21-png.js').then(x => x.default).catch(() => null)]);
+    // V51 HUD V2.1: halkın parçaları (js/v51-hud21-<halk>.js — paketle.mjs v51-hud21-png.js'ten halk başına üretir, teslim baytları aynen) aynı stil bloğuna --h21-<ad> olarak yazılır; iki paket birlikte beklenir (yarım giydirilmiş kare yok)
+    const [m, h21] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), (f === 'sancak' ? import('./v51-hud21-sancak.js') : import('./v51-hud21-ocak.js')).then(x => x.default).catch(() => null)]);
     if (s2Fac !== f) return;
     let st = document.getElementById('s2-img'); if (!st) { st = document.createElement('style'); st.id = 's2-img'; document.head.appendChild(st); }
     const h21v = h21 ? Object.entries({ ...h21.ortak, ...h21[f] }).map(([k, v]) => `--h21-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`) : [];

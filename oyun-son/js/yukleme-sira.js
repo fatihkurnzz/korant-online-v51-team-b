@@ -9,3 +9,9 @@ export const kritikTamam = () => coz?.();
 export const bosta = (fn, azami = 2000) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => fn(), { timeout: azami }) : setTimeout(fn, 200));
 /** Kritik iş bitince (ardından boşta) çalıştırır. */
 export const kritiktenSonra = fn => kritik.then(() => bosta(fn));
+let coz2 = null;
+/** Sıradaki ekranın (başkent) gerekleri indi ya da başkent açıldı: "sonra gerekecek"ler (ses kümesi, Kül ve Demir kabuğu, diğer ekran
+ *  görselleri) bundan sonra iner — başkente giden yolda bant genişliği paylaşmasınlar. */
+export const sonraki = new Promise(r => { coz2 = r; });
+export const sonrakiTamam = () => coz2?.();
+export const sonrakindenSonra = fn => sonraki.then(() => bosta(fn));

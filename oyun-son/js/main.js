@@ -12,7 +12,7 @@ import { initI18n } from './i18n.js';
 import { ipucu } from './yukleme-metin.js'; // P33: GPT ipuçları (açılış yüklemesi)
 import { initAudio, register, setLoops } from './audio.js';
 import { INTRO_DONGU } from './ses-acilis.js'; // 2. tur: açılış müziği 1. aşamadan (ilk dokunuşta başlar)
-import { kritikTamam, bosta } from './yukleme-sira.js';
+import { kritikTamam, sonrakiTamam, sonrakindenSonra, bosta } from './yukleme-sira.js';
 import { resolveGfx } from './gfx.js';
 import './orient.js'; // yatay kilit / döndürme: ilk ekran da doğru ölçüde çizilsin
 
@@ -155,6 +155,9 @@ function yuklenemedi(e) {
   // kabuğu ve diğer ekran görselleri arkada (sıra: önce başkent — oyuncu "Oyuna gir"e basınca bunlar beklenir).
   // Önce karakter ekranının kendi görselleri ve yazı tipleri bitsin (en çok 4 sn), sonra boşta (bant genişliği bu ekranla yarışmasın).
   const ekranBitti = () => new Promise(r => { const t0 = performance.now(); const bak = () => { const ok = [...document.querySelectorAll('img')].every(i => !i.offsetParent || i.complete) && document.fonts?.status !== 'loading'; if (ok || performance.now() - t0 > 4000) r(); else setTimeout(bak, 150); }; bak(); });
-  ekranBitti().then(() => bosta(() => { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; Promise.resolve(baskentOnYukle?.(c)).catch(() => {}).then(() => Promise.all([kdGorsel(), ertelenenCss()])); }, 800));
+  ekranBitti().then(() => bosta(() => { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; Promise.resolve(baskentOnYukle?.(c)).catch(() => {}).then(sonrakiTamam); }, 800));
+  // Sonra gerekecekler (Kül ve Demir kabuğu, diğer ekran görselleri; ui-ses.js ses kümesi) başkentin gerekleri inince — oyuncu başkente
+  // erken girse de önce başkentinkiler iner (aynı dosyalar; bant genişliği paylaşılmaz)
+  sonrakindenSonra(() => Promise.all([kdGorsel(), ertelenenCss()]));
   if (LOCAL) console.info('[korant] yerel deneme modu');
 })();

@@ -26,8 +26,8 @@ const CIZIM = new Set(['Image', 'Stylesheet', 'Script', 'Font']);
 async function hazirla(b) {
   const c0 = await b.newContext({ viewport: VW, serviceWorkers: 'block' }); const p0 = await c0.newPage();
   await p0.goto(URL0, { timeout: 120000 });
-  for (let i = 0; i < 120 && !(await p0.$('[data-o="race"]')); i++) { await p0.evaluate(() => { document.querySelector('.ld-go')?.click(); document.querySelector('.sv-go')?.click(); }); await p0.waitForTimeout(1000); }
-  await p0.fill('#olzname', 'Olcer'); await p0.evaluate(() => document.querySelector('#olzgo')?.click()); await p0.waitForTimeout(3000);
+  for (let i = 0; i < 400 && !(await p0.$('[data-o="race"]')); i++) { await p0.evaluate(() => { document.querySelector('.ld-go')?.click(); document.querySelector('.sv-go')?.click(); }); await p0.waitForTimeout(1000); }
+  await p0.fill('#olzname', 'Olcer', { timeout: 120000 }); await p0.evaluate(() => document.querySelector('#olzgo')?.click()); await p0.waitForTimeout(3000);
   for (let i = 0; i < 60 && !(await p0.evaluate(() => !!document.documentElement.dataset.hub2d || !!document.querySelector('.p26o-x, .tskip'))); i++) { await p0.evaluate(() => document.querySelector('#tkenter')?.click()); await p0.waitForTimeout(500); }
   await p0.waitForTimeout(3000);
   for (let i = 0; i < 5; i++) { await p0.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam|Geç|Öğreticiyi atla)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p0.waitForTimeout(1200); }
@@ -82,6 +82,7 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   await p.click('#tkenter', { timeout: 5000 }).catch(() => p.evaluate(() => document.querySelector('#tkenter')?.click()));
   const hubKosul = () => { document.querySelector('#tkenter')?.click(); return !document.querySelector('#tksel') && !!(document.documentElement.dataset.hub2d || document.documentElement.dataset.place) && !!document.querySelector('#hud') && !document.querySelector('#hud').hidden; };
   adim('baskent', tGir, await hazirBekle(hubKosul));
+  R.izler = await p.evaluate(() => performance.getEntriesByType('mark').filter(m => m.name.startsWith('dd:')).map(m => [m.name.slice(3), Math.round(m.startTime)])).catch(() => []); // 2. tur sayfa izleri (main.js)
   // açılış müziği: intro isteğinin başlangıcı (tıklamaya göre)
   { const L = [...istek.values()].filter(r => /audio\/intro\./.test(r.u)).sort((a, b) => a.bas - b.bas)[0]; if (L) muzik.intro_istek_tikten_ms = Math.round((L.bas - t0w) * 1000) - muzik.tik; }
   muzik.oynat = await p.evaluate(() => window.__oynat || []).catch(() => []);

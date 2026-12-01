@@ -12,7 +12,7 @@ import './ui-hub.js'; // ACT.building tanımlandıktan sonra sarılır
 import { phaseNow, weatherNow } from './daylight.js';
 import { icmTur } from './ic-mekan.js'; // P33: iç mekân ortam sesi (GPT ses bağlamları)
 import { initAudio, play, stop, hold, setLoops, mute, isMuted, onAudio, getAudio, preloadFiles, fileStats , setIndoorAudio } from './audio.js';
-import { kritiktenSonra } from './yukleme-sira.js';
+import { sonrakindenSonra } from './yukleme-sira.js';
 import { SFX, tapSound, buildingSound, actionSounds, anvilSounds, errorSound, sceneLoops, ANVIL_TENSION_MS, setRace } from './sfx.js';
 
 initAudio();
@@ -141,8 +141,9 @@ for (const [act, tur] of [['karaborsa', 'karaborsa'], ['balik', 'balik'], ['npcK
 }
 { const once = hooks.sfx; hooks.sfx = (kind, a) => { once?.(kind, a); if (ICM_EK && (kind === 'winClose' || kind === 'modalClose')) queueMicrotask(() => { const w = document.getElementById('win'), m = document.getElementById('modal'); if ((!w || w.hidden) && (!m || m.hidden)) { ICM_EK = ''; refresh(); } }); }; }
 // V51: küçük tek seferlik ses dosyası (48 ses tek dosyada) bağlam açıldıktan sonra arka planda iner
-// 2. tur (PERFORMANS.md): yavaş bağlantıda karakter ekranının görselleriyle yarışmasın diye kritik iş bitince (yukleme-sira.js) iner.
-{ let ok = false; const yukle = () => { if (ok) return; ok = true; kritiktenSonra(() => setTimeout(() => preloadFiles(['audio/v51/sfx']), 300)); }; for (const ev of ['pointerup', 'touchend', 'keydown', 'click']) window.addEventListener(ev, yukle, { once: true, passive: true });
+// 2. tur (PERFORMANS.md): yavaş bağlantıda karakter ekranı ve başkentin görselleriyle yarışmasın diye başkentin gerekleri inince ya da
+// başkent açılınca (yukleme-sira.js sonraki) iner.
+{ let ok = false; const yukle = () => { if (ok) return; ok = true; sonrakindenSonra(() => setTimeout(() => preloadFiles(['audio/v51/sfx']), 300)); }; for (const ev of ['pointerup', 'touchend', 'keydown', 'click']) window.addEventListener(ev, yukle, { once: true, passive: true });
   // İki aşamalı açılış (main.js, PERFORMANS.md): oyuncu "Oyuna gir"e bu modül yüklenmeden basmış olabilir (bağlamı 1. aşamadaki
   // initAudio açtı). O dokunuş zaten olduysa ses dosyası beklemeden iner (eski akıştaki gibi ilk dokunuştan sonra).
   if (navigator.userActivation?.hasBeenActive) yukle(); }
