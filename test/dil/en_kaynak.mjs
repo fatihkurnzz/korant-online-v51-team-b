@@ -19,6 +19,8 @@ export const KORUNAN = ['Akçe', 'Yakut', 'Başbuğu', 'Başbuğ', 'Otağı', 'O
   'Çavuş', 'Yüzbaşı', 'Binbaşı', 'Şaman Yashka', 'Ugrath', 'Volgar', 'Edran', 'Marven', 'Yashka', 'Korant', 'Ares', 'Kağan', 'Hatun'];
 const AD = new RegExp(KORUNAN.sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gu');
 const TRH = /[çğıöşüÇĞİÖŞÜ]/;
+// Türkçe harfi olmayan Türkçe sözcükler de kalıntıdır ("Seviye ve Statlar" → "Level ve Statlar"): sık bağlaç/terim listesi
+const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kadar|sonra|yok|olur|yani|ama|en çok|seviye|seviyede|akçe|savaş|tur|dalga|hak|puan)(?=$|[^\p{L}])/iu;
 
 const KACIS = { n: '\n', t: '\t', r: '' };
 // ---------- küçük JS sözcük çözümleyici: dizgi, şablon (iç içe), yorum, düzenli ifade ----------
@@ -69,7 +71,7 @@ function dizgiler(src) {
 function parcala(d) {
   const t = d.t, P = [];
   const ek = s => { s = s.replace(/\s+/g, ' ').trim().replace(/^# /, ''); // Rehber: '# ' ara başlık öneki ekrana yazılmaz
-    if (s && TRH.test(s) && s.length < 400) P.push(s); };
+    if (s && (TRH.test(s) || TRS.test(s)) && s.length < 400) P.push(s); };
   if (d.sablon || /<[a-z/][^>]*>/i.test(t)) {
     for (const m of t.matchAll(/\b(?:title|aria-label|placeholder|alt)="([^"]*)"/g)) ek(m[1]);
     for (const p of t.split(/<[^>]*>/)) ek(p);
@@ -94,7 +96,7 @@ const SOZ = [];
 for (const f of ['en-ui.js', 'en-content.js']) { const M = await import(pathToFileURL(join(R, 'js/i18n', f)).href); for (const T of Object.values(M)) if (T && typeof T === 'object') for (const k of Object.keys(T)) SOZ.push(k.replace(/\s+/g, ' ').trim()); }
 const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const anahtarVar = p => { const re = new RegExp('^[·•›»\\s]*' + p.split(/\{\d+\}/).map(esc).join('(?:\\{\\d+\\}|[\\d.,%+×/:\\s−-]{0,12})') + '\\s?[›‹»«→…:!?.·]*$'); return SOZ.some(k => re.test(k)); };
-const kalanMi = s => { const o = I.tr(ornek(s)); if (!TRH.test(String(o).replace(AD, ''))) return null; return anahtarVar(s) ? null : o; };
+const kalanMi = s => { const o = I.tr(ornek(s)); const g = String(o).replace(AD, ''); if (!TRH.test(g) && !TRS.test(g)) return null; return anahtarVar(s) ? null : o; };
 
 const kayit = new Map(); // parça → { yer: [], o }
 let toplam = 0;

@@ -49,6 +49,13 @@
   "hedefteki {0} hasarının kalanını × {1} olarak hemen verir ve etkiyi siler": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
   "hedefin {0} güçlendirmesini söker{1}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
   "Sunucu küçük (toplam {0}": "tarayıcı yanılgısı: '<' karşılaştırması HTML etiketi sanıldı; tam cümle sözlükte",
-  "{0} kadar şifa{1}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)"
+  "{0} kadar şifa{1}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
+  "icm-yok": "veri anahtarı / CSS sınıfı (görünmez)",
+  "p33-canli-yok": "veri anahtarı / CSS sınıfı (görünmez)",
+  "pakette yok:": "geliştirici konsol iletisi (ekranda görünmez)",
+  "s03_seviye_atlama": "ses dosyası anahtarı (görünmez)",
+  "{0} · {1} tur {2} ms (taban {3} ms)": "sunucu denetim günlüğü satırı (oyuncuya gösterilmez; guard.js şüpheli savaş kaydı)",
+  "{0}{1}{2} tur {3}{4}{5}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
+  "{0} tur {1} kadar kalkan{2}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)"
  }
 }
