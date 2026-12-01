@@ -134,6 +134,9 @@ const TC_SVG = '<svg viewBox="0 0 120 66" aria-hidden="true"><rect width="120" h
 const PAZAR_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1f3352"/>' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${4 + i * 9.33} 10h9.33l-1.5 12h-6.33z" fill="${i % 2 ? '#e8dcc0' : '#3d6fb6'}"/>`).join('') + '<rect x="8" y="22" width="3" height="26" fill="#6a4526"/><rect x="53" y="22" width="3" height="26" fill="#6a4526"/><rect x="6" y="40" width="52" height="16" rx="2" fill="#8a5f34"/><rect x="6" y="40" width="52" height="3" fill="#b07a44"/><path d="M14 40v-9h12v9z" fill="#c2321e"/><path d="M14 31h12l-2 3H16z" fill="#e7c75a"/><circle cx="36" cy="35" r="5" fill="#3f9a4a"/><path d="M45 40c-3 0-4-3-4-6s2-4 2-6h4c0 2 2 3 2 6s-1 6-4 6z" fill="#c9a87c"/></svg>';
 const PZ_TITLE = `<span class="pz-tt"><span class="pz-por">${PAZAR_SVG}</span><span>Pazar</span></span>`;
 const TC_TITLE0 = `<span class="pz-tt"><span class="pz-por">${MERCHANT_SVG}</span><span>Tüccar</span></span>`;
+// SON (B-22): nadirlik/sınıf/sıralama süzgeçleri açılır liste; 880×406'da süzgeç satırı sağdan taşıyordu
+const pzSel = (cur, list, act, lbl) => `<select class="pz-sel" data-pzsel="${act}" aria-label="${lbl}">${list.map(([k, n]) => `<option value="${k}"${cur === k ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+document.addEventListener('change', e => { const a = e.target?.dataset?.pzsel; if (a && ACT[a]) ACT[a]({ k: e.target.value }); });
 const pzSub = (cur, list, act) => `<div class="sub pz-sub">${list.map(([k, n, ic]) => `<button data-a="${act}" data-k="${k}" class="${cur === k ? 'on' : ''}">${ic ? ri(ic) : ''}${n}</button>`).join('')}</div>`;
 const tutorialBuy = () => !!(S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'merchant' && !S.tut.f.buy);
 // Pazar penceresi (yalnız oyuncu ilanları). Eski çağrı ACT.market({ tab: 'tuccar' }) Tüccar'ı açar.
@@ -205,8 +208,8 @@ function pazarPage() {
   if (!D) return subs + loading;
   if (MV.sub === 'mine') return `${subs}<div class="hint">Yuva: ${D.used}/${D.slots}. Süresi dolan eşya çantana döner; satılanların akçesi <b>Posta</b>'ya düşer.</div>${D.listings.length ? `<div class="pz-grid">${D.listings.map(l => `<div class="pz-card g${gradeOf(l.item.b, l.item.g)}"><div class="pz-top">${ico(l.item, 'lg')}<div class="pz-nm">${itemLine(l.item)}</div></div><div class="pz-bd">${pzBadges(l.item)}</div><div class="pz-bot"><span class="mut">Kalan: ${clockText(l.exp - now())}</span><b class="price">${ri('akce')} ${fmt(l.price)}</b><button class="btn sm" data-a="marketCancel" data-id="${l.id}">Geri çek</button></div></div>`).join('')}</div>` : '<p class="mut">Açık ilanın yok.</p>'}`;
   const KIND = [['all', 'Tümü', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel']], RAR = [['all', 'Her nadirlik'], ['0', 'Standart'], ['1', 'Nadir'], ['2', 'Eşsiz']];
-  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSub(MV.rar, RAR, 'marketRar')}${pzSub(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls')}
-    <div class="pz-find"><input type="search" id="pzq" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off"><div class="sub pz-sub">${[['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']].map(([k, n]) => `<button data-a="marketSort" data-k="${k}" class="${MV.sort === k ? 'on' : ''}">${n}</button>`).join('')}</div><span class="mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</span></div></div>
+  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}
+    <div class="pz-find"><input type="search" id="pzq" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off">${pzSel(MV.sort, [['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']], 'marketSort', 'Sıralama')}<span class="mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</span></div></div>
     <div id="pzlist">${pzListHtml(D.listings)}</div>`;
 }
 

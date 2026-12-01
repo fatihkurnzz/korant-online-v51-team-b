@@ -297,6 +297,7 @@ export const EN_UI = {
   'Geçersiz hamle.': 'Invalid move.',
   'Müzik ve ortam, efekt ve arayüz sesleri ayrı ayarlanır.': 'Music and ambience, effects and interface sounds are adjusted separately.',
   'Bölge ve savaş müzikleri': 'Zone and battle music',
+  'NPC karşılama, onay ve veda sözleri (Türkçe oyunda)': 'NPC greeting, confirmation and farewell lines (Turkish game language only)', // SON
   'Şehir, iç mekân ve savaş ortamı': 'City, interior and battle ambience',
   'İki kulağa aynı ses gider; tek kulaklık kullananlar için.': 'Both ears get the same sound; for single-earbud players.',
   'Örs sonucu, Boss girişi, zafer gibi sesli ipuçları ekranda yazıyla da görünür.': 'Audio cues such as anvil results, Boss entrances and victories are also shown as text.',
@@ -3583,7 +3584,7 @@ export const EN_EXTRA = {
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
 export const EN_CTX = {
   'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
-  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st', 'Open']],
+  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
   // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
   'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn

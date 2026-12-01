@@ -260,3 +260,31 @@ html.p35 :is(button, a, input, select, [tabindex]):focus-visible {
   outline: 2px solid var(--neon-border);
   outline-offset: 2px;
 }
+
+/* SON eksikler (B-22, P35 açık kusurları): okunurluk ≥11 px ve ilk görünümde erişilebilir düğmeler */
+/* Zafer: "Bölge hâkimiyeti" gibi ek satırlar 667×375'te 9 px'e iniyordu */
+html[data-faction] #modal .box.p25bres .p25r-ek p { font-size: max(11px, 1em) !important; }
+/* Kristal Nöbeti: parti satırındaki sınıf harfi rozetleri 9,5 px → 11 px (daire büyütüldü) */
+.nb-mm i { width: 20px; height: 20px; font-size: 11px !important; }
+/* Diyarın Hâli: hava tahmini bonus metni her genişlikte satıra sığmazsa alta kayar (üç noktayla kısalmaz) */
+:is(#win, #modal) .wfc .wslot > span { white-space: normal !important; text-overflow: clip !important; line-height: 1.1 !important; }
+/* Oyuncu Pazarı: süzgeç satırı yatay kaydırma yerine satır kırar (880×406'da sağdan taşıyordu) */
+html[data-faction] #win .pz-filters { flex-wrap: wrap !important; overflow-x: visible !important; gap: 4px !important; }
+/* Karakter Seç, dar ekran: 12 harfe kadar ad kısalmadan sığsın */
+@media (max-width: 760px), (max-height: 420px) {
+  .ks-name { font-size: 22px; letter-spacing: .02em; }
+  #tksel.ks { --cw: clamp(224px, 30vw, 260px); }
+  #tksel.ks .ks-card { gap: 6px; padding-right: 6px; }
+  #tksel.ks .ks-info b { font-size: 13px; letter-spacing: 0; }
+  #tksel.ks .ks-info small { gap: 2px; }
+}
+/* Örs, kısa ekran: sol panel pencere yüksekliğine sığar, Onayla/İptal/Önizleme altta yapışık kalır */
+@media (max-height: 420px) {
+  html.k24[data-faction] #win .ors-wrap { height: 100%; }
+  html.k24[data-faction] #win .ors-l { max-height: 100%; overflow-y: auto; }
+  html.k24[data-faction] #win .ors-l .anvil .ors-btns { position: sticky; bottom: 0; z-index: 2; padding: 4px 0 2px; background: linear-gradient(180deg, transparent, rgba(12,16,26,.97) 25%); }
+}
+:is(#win, #modal) .pz-sel { flex: none; height: 30px; max-width: 132px; padding: 0 6px; font: 600 12px/1 Inter, system-ui, sans-serif; color: #f3e6c8; background: #141b2b; border: 1px solid #b08a4a99; border-radius: 6px; cursor: pointer; }
+html.k24[data-faction] #win .pz-filters .pz-sub button { padding-left: 8px; padding-right: 8px; }
+html[data-faction] #win .pz-filters .pz-find { flex: 0 1 auto !important; flex-wrap: nowrap !important; gap: 4px !important; }
+html[data-faction] #win .pz-filters .pz-find input { flex: 0 0 100px !important; width: 100px !important; min-width: 0 !important; }

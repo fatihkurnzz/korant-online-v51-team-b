@@ -22,17 +22,17 @@ Ek küçük değişiklik: `sunucu/sunucu.mjs` başlık açıklamasına `DD_KOR=0
 
 ### Açık kalan (P3) riskler — kod değişikliği yapılmadı
 
-1. `guard.js checkShape` (istek biçimi: anahtar sayısı, iç içe nesne, `__proto__`) **tanımlı ama hiçbir yerde çağrılmıyor**; `settings.js` açıklaması ona güveniyor. Bulanık deneme (aşağıda) istismar bulmadı: işleyiciler kendi tür denetimlerini yapıyor, `JSON.parse` `__proto__`'yu kendi alanı yapar (kirletme yok). İstemcinin bütün işlemleri sınanmadan bağlamak meşru isteği kırabilir; ayrı işte bağlanması önerilir.
-2. 64 KB üstü gövdede 413 gönderilmeden bağlantı kesiliyor (`req.destroy()`); istemci "ağ hatası" görür. Güvenlik etkisi yok.
-3. Hesap kilitleme DoS: bir kullanıcı adına herhangi adreslerden 30 hatalı giriş, sahibini de 15 dk kilitler (`maxFailUser`). Kaba kuvvete karşı bilinçli ödünleşim.
-4. Kullanıcı adı sayımı: `login` var/yok ayrımı vermiyor (aynı kod, ileti, scrypt maliyeti — testte doğrulandı) ama `register` alınmış adda `user-taken` döner (kayıt akışında kaçınılmaz; adres başına 6/saat freni var).
+1. **[SON, 1.12: kapatıldı — ölü kod kaldırıldı]** `guard.js checkShape` (istek biçimi: anahtar sayısı, iç içe nesne, `__proto__`) **tanımlı ama hiçbir yerde çağrılmıyor**; `settings.js` açıklaması ona güveniyor. Bulanık deneme (aşağıda) istismar bulmadı: işleyiciler kendi tür denetimlerini yapıyor, `JSON.parse` `__proto__`'yu kendi alanı yapar (kirletme yok). İstemcinin bütün işlemleri sınanmadan bağlamak meşru isteği kırabilir; ayrı işte bağlanması önerilir.
+2. **[SON, 1.12: düzeltildi — artık 413 `too-large` + `Connection: close`; 1 MB üstü bildirilen/gelen gövdede bağlantı kesilir]** 64 KB üstü gövdede 413 gönderilmeden bağlantı kesiliyor (`req.destroy()`); istemci "ağ hatası" görür. Güvenlik etkisi yok.
+3. **[SON, 1.12: düzeltildi — yalnız-kullanıcı kilidi (`maxFailUser`) kaldırıldı; kilit kullanıcı+adres (8) ve adres (60) bileşimine bağlı; test `f) B-25`]** Hesap kilitleme DoS: bir kullanıcı adına herhangi adreslerden 30 hatalı giriş, sahibini de 15 dk kilitler (`maxFailUser`). Kaba kuvvete karşı bilinçli ödünleşim.
+4. **[SON, 1.12: kısmen — `user-taken` kayıt akışı için kalıyor; alınmış ad da yeni ad gibi scrypt maliyeti öder ve adres başına 6/saat frenine sayılır (test `f) B-25`). Daha güçlü önlem (ör. e-posta doğrulamalı kayıt) bu sürümde yok]** Kullanıcı adı sayımı: `login` var/yok ayrımı vermiyor (aynı kod, ileti, scrypt maliyeti — testte doğrulandı) ama `register` alınmış adda `user-taken` döner (kayıt akışında kaçınılmaz; adres başına 6/saat freni var).
 5. Statik sunucu `shared/guard.js`'i de sunuyor (yerel kip için gerekli); hile eşikleri (süre tabanı, puanlar) okunabilir. Açıklamadaki "sunucu bu dosyayı sunmaz" cümlesi doğru değil.
 6. Promosyon kodları 32 bit FNV-1a özetiyle istemci dosyasında; ön görüntü üretmek mümkün ama kod hesap başına bir kez ve zaten dağıtılan bir kod → etki yok.
-7. `fish.reel` zamanlamayı istemciden alır (`ok:true`); `fish.cast` nadirliği önceden söyler. Günlük atış sınırlı; otomasyon avantajı.
+7. **[SON: tasarım kararı, değiştirilmedi]** `fish.reel` zamanlamayı istemciden alır (`ok:true`); `fish.cast` nadirliği önceden söyler. Günlük atış sınırlı; otomasyon avantajı.
 8. Ödüllü reklam (`ad.claim`) kapalı (`AD.on=false`, testte `ads-off`); açılırsa SSV doğrulaması gerekir (kodda TODO).
 9. Dosya deposu (yalnız geliştirme) 200 ms gecikmeli yazar; çöküşte son onaylanan işlemler geri döner (tutarlı anlık görüntü → kopyalama yok).
-10. `DD_BOTS` sunucuda varsayılan **açık**: yapay pazar/klan/hükümdar dünyası üretimde de çalışır. G-01 kapatıldı ama yapay alıcı, yağmadan gelen eşyayı Tüccar'dan (~adil değerin 1/6'sı) pahalıya (≤ ×0,7) alır; bu tasarım gereği bir akçe kaynağıdır (günde 20 pazar işlemiyle sınırlı). Üretim için `DD_BOTS=0` kararı kullanıcıya bırakıldı.
-11. G-03 istemci değişikliği (`ui-nobet.js` → `combat.js step`) tarayıcıda oynanarak denenmedi; sunucu tarafı ve Kristal kabul testleri geçti. Eski açık oda nonce'suz sürer.
+10. **[SON: tasarım kararı, değiştirilmedi; üretim kararı kullanıcıda]** `DD_BOTS` sunucuda varsayılan **açık**: yapay pazar/klan/hükümdar dünyası üretimde de çalışır. G-01 kapatıldı ama yapay alıcı, yağmadan gelen eşyayı Tüccar'dan (~adil değerin 1/6'sı) pahalıya (≤ ×0,7) alır; bu tasarım gereği bir akçe kaynağıdır (günde 20 pazar işlemiyle sınırlı). Üretim için `DD_BOTS=0` kararı kullanıcıya bırakıldı.
+11. **[SON: Nöbet ortak oda savaşı tarayıcıda yine oynanmadı; yalnız kayıt isteği (`nobet.join` → `closed`) sunucuda görüldü]** G-03 istemci değişikliği (`ui-nobet.js` → `combat.js step`) tarayıcıda oynanarak denenmedi; sunucu tarafı ve Kristal kabul testleri geçti. Eski açık oda nonce'suz sürer.
 12. Bekleyen eski savaşın kapanması (G-02) güncellemede savaşı açık kalan dürüst oyuncunun o tek savaşının enerjisini yakar (puan almaz).
 
 ## 2. Denenen saldırılar (test başına)
@@ -56,7 +56,7 @@ Sonuç: **E** = engellendi (açık yok), **D** = açık bulundu → düzeltildi.
 | d | Yapay satıcı → yapay alıcı arbitrajı | **D (G-01)** |
 | e | 16 kötü değer (−1, 0, 0,5, ±1e308, 2^53+2, '1', [1], [], null, true, {n:1}, 'NaN' …) × 14 işlem (anvil, maden takası, nitelik, pazar fiyatı, satış listesi, iksir, bağış, premium, Karaborsa, çevrimiçi sandık, seri savaş, ulufe) + ham `NaN`/`Infinity`/`1e999` | E (hepsi ret, 5xx yok, bakiye aynı) |
 | e | `__proto__`/`constructor`/`prototype`/`toString`/`hasOwnProperty` anahtar ve değerleri (18 gövde) | E (kirletme yok) |
-| e | 20 000 kat iç içe dizi, 5 000 kat iç içe nesne, 70 KB gövde, bozuk JSON, dizi gövde, GET, bilinmeyen uç, `dev.*` | E (gövde kesilir; P3-2) |
+| e | 20 000 kat iç içe dizi, 5 000 kat iç içe nesne, 70 KB gövde, bozuk JSON, dizi gövde, GET, bilinmeyen uç, `dev.*` | E (70 KB → 413, SON) |
 | e | Statik: `..`, `%2e%2e`, `%2f`, `%5c`, `.git`, `_tasarim` | E |
 | e | `GET /%00`, bozuk mutlak URL (ham soket) | **D (G-04)** |
 | e | **Bulanık deneme** (betik, rapora ekli sonuç): 186 işlem türü × 21 değer, her istekte 55 alanın hepsi aynı kötü değer (3 927 istek) | E: 0 adet 5xx; bakiye artışı yalnız meşru tek seferlik ödüllerde (günlük ödül, öğretici atlama, sandık, Zafer) |

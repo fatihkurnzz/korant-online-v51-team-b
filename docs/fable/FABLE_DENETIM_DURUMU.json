@@ -46,13 +46,13 @@
  ],
  "yapilmayan_ya_da_sinirli": [
   "R29 yalnız kendi tanımındaki 4 referans seviyede (12/30/50/65) ölçüldü; 54 seviyede ölçülmedi",
-  "sunucu kipinde battle.act tarayıcıdan gerçek sunucuya karşı oynanmadı (HTTP testi + yerel kip tarayıcı testi var)",
-  "Kristal ortak odasının kör kipi tarayıcıda oynanmadı",
+  "SON (1.12): sunucu kipinde tarayıcıdan gerçek sunucuya karşı PvE ve Meydan oynandı (test/tarayici/sunucu_kip.js; savaşlar sayfa içinden istemcinin api.js/motoruyla). Arayüzden canlandırmalı oynatma sunucu kipinde askıda kalıyor: B-28 açık",
+  "Kristal ortak odasının kör kipi tarayıcıda oynanmadı (SON: yalnız nobet.view/nobet.join sunucuya gitti, savaş hamlesi denenmedi)",
   "gerçek cihaz (telefon) testi yapılmadı; mobil ölçüler masaüstü Chromium görünümüyle",
   "dinleme kabulü yapılmadı",
   "PvE 2. tur ve menü alt görevleri rapor yazmadan durduruldu; belgeleri Fable kanıt dosyalarından derledi, kaynak değişiklikleri regresyondan geçti",
-  "P35 karşılaştırmasında 1180×820 yalnız otomatik DOM denetimiyle tarandı",
-  "performans: yalnız sunucu yük ölçümü (50 oyuncu, p95 311 ms, yüklü makine); istemci yükleme süresi/bellek ölçülmedi"
+  "P35 karşılaştırmasında 1180×820 yalnız otomatik DOM denetimiyle tarandı (SON: 14 açık kusur 667/880'de iki halkta yeniden çekildi; 1180 yeniden çekilmedi)",
+  "SON (1.12): istemci ölçüldü (soğuk yükleme, DCL, başkente süre, 30 sn yığın/kare, 667 4×CPU+yavaş 4G ve 1440): sızıntı yok; yavaş ağda DCL 40 sn, karakter seçimine 76 sn (paketleme gerekir); kare süreleri yazılımsal WebGL ile — docs/fable/SON_EKSIKLER.md §4"
  ],
  "engelli": [
   "dinleme kabulü",

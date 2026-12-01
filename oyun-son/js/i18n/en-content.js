@@ -217,6 +217,8 @@ export const EN_CONTENT = {
   "Savaşçı ve Rahibe saldırı. Öbür sınıflara etkisi yok.": "Attack for Warrior and Priest. No effect on other classes.",
   "Bütün sınıflara azami can (ve biraz savunma).": "Max HP for all classes (and a little Defense).",
   "Bütün sınıflara mana; Rahibe ayrıca büyü gücü.": "Mana for all classes; Priests also gain Magic Power.",
+  "Savaşçı ve Şifacı/Şaman saldırısı. Öbür sınıflara etkisi yok.": "Attack for Warrior and Healer/Shaman. No effect on other classes.", // SON (F-004): güncel STATS metni
+  "Bütün sınıflara mana; Şifacı/Şaman ayrıca büyü gücü.": "Mana for all classes; Healer/Shaman also gain Magic Power.",
   "Yalnız Büyücüye: büyü saldırısı.": "Mage only: magic attack.",
   "Büyü Gücü": "Magic Power",
   "Savaşçı": "Warrior",

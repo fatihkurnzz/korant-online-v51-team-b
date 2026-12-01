@@ -286,9 +286,9 @@ test('e) prototip kirletme, aşırı büyük gövde, derin iç içe JSON, bozuk 
     const s = await A.kayit(); assert.equal(s.akce, 500); assert.equal(s.yakut, 0);
     let r = await K.ham('/api/act', '{"type":"ping","a":' + '['.repeat(20000) + ']'.repeat(20000) + '}', H); assert.ok(r.status < 500);
     r = await K.ham('/api/act', '{"type":"ping","a":' + '{"b":'.repeat(5000) + '1' + '}'.repeat(5000) + '}', H); assert.ok(r.status < 500);
-    // 64 KB sınırı: sunucu gövdeyi okumayı keser (413 ya da bağlantı kesilir), süreç ayakta kalır
-    r = await K.ham('/api/act', JSON.stringify({ type: 'ping', x: 'a'.repeat(70 * 1024) }), H).catch(e => ({ status: 'kesildi' }));
-    assert.ok(r.status === 413 || r.status === 'kesildi', String(r.status));
+    // 64 KB sınırı (B-25): bağlantı kesilmeden 413 + too-large döner, süreç ayakta kalır
+    r = await K.ham('/api/act', JSON.stringify({ type: 'ping', x: 'a'.repeat(70 * 1024) }), H);
+    assert.equal(r.status, 413); assert.equal(r.j.code, 'too-large');
     r = await K.ham('/api/act', '{bozuk', H); assert.equal(r.status, 400); assert.equal(r.j.code, 'bad-json');
     r = await K.ham('/api/act', '[1,2]', H); assert.equal(r.status, 400); // dizi gövde = boş işlem
     r = await fetch(K.base + '/api/act', { method: 'GET', headers: H }); assert.equal(r.status, 405);
@@ -346,6 +346,40 @@ test('f) kaba kuvvet frenleri, kayıt seli, kullanıcı adı sayımı, parola sa
     // parola saklama: düz metin yok; scrypt tuzlu özet; jetonlar yalnız SHA-256 özetiyle
     const u = await K.st.get('auth_user', 'hedefim'); assert.ok(!JSON.stringify(u.doc).includes('gizli1234')); assert.match(u.doc.salt, /^[0-9a-f]{32}$/); assert.match(u.doc.hash, /^[0-9a-f]{64}$/);
     assert.ok([...K.st.coll('auth_sess').keys()].every(k => /^[0-9a-f]{64}$/.test(k)));
+  } finally { await K.close(); }
+});
+
+// ---------------------------------------------------------------- B-25: küçük güvenlik notları (SON_EKSIKLER.md)
+test('f) B-25: 413 gövde sınırı, hesap sahibi kilitlenmez (IP+ad kilidi), kayıtta ad sayımı freni ve eşit maliyet, checkShape kaldırıldı', async () => {
+  const K = await kur({ srv: { proxy: true } }); try {
+    await K.oyuncu('sahibim'); AUTHM._resetThrottle();
+    // 1) 64 KB üstü gövde → 413 (kimliksiz uçta da), 1 MB üstü bildirilen gövde de yanıtsız kalmaz ya da süreci düşürmez
+    let r = await K.ham('/api/auth/login', JSON.stringify({ user: 'sahibim', pass: 'x'.repeat(65 * 1024) }));
+    assert.equal(r.status, 413); assert.equal(r.j.code, 'too-large');
+    r = await K.ham('/api/auth/login', 'a'.repeat(1100 * 1024)).catch(() => ({ status: 'kesildi' }));
+    assert.ok(r.status === 413 || r.status === 'kesildi', String(r.status));
+    assert.equal((await K.call('/api/auth/login', { user: 'sahibim', pass: 'gizli1234' }, null, { 'X-Forwarded-For': '9.9.9.9' })).status, 200, 'sunucu ayakta');
+    // 2) saldırgan 40 adresten (her biri 8'e dek) ve tek adresten 60'a dek hatalı deneme: sahibi kendi adresinden girebilir
+    AUTHM._resetThrottle(); const st = [];
+    for (let a = 0; a < 40; a++) for (let i = 0; i < 2; i++) st.push((await K.call('/api/auth/login', { user: 'sahibim', pass: 'yanlis' + i + 'x' }, null, { 'X-Forwarded-For': `6.6.${a}.1` })).status);
+    assert.ok(st.every(x => x === 401), st.join());
+    for (let i = 0; i < 9; i++) r = await K.call('/api/auth/login', { user: 'sahibim', pass: 'yanlis' + i + 'y' }, null, { 'X-Forwarded-For': '6.6.6.6' });
+    assert.equal(r.status, 429, 'saldırganın adres+ad kilidi');
+    r = await K.call('/api/auth/login', { user: 'sahibim', pass: 'gizli1234' }, null, { 'X-Forwarded-For': '5.5.5.5' });
+    assert.equal(r.status, 200, 'hesap sahibi 89 hatalı denemeden sonra kendi adresinden girer: ' + JSON.stringify(r.j));
+    // saldırganın adresi ad değiştirerek de sınırlanır (adres kilidi 60)
+    AUTHM._resetThrottle(); const sa = [];
+    for (let i = 0; i < 62; i++) sa.push((await K.call('/api/auth/login', { user: 'yokad' + i, pass: 'yanlis123' }, null, { 'X-Forwarded-For': '7.7.7.7' })).status);
+    assert.ok(sa.slice(0, 60).every(x => x === 401) && sa.slice(60).every(x => x === 429), sa.slice(55).join());
+    // 3) kayıtta ad sayımı: alınmış ad da yeni ad da aynı freni sayar (adres başına 6/saat) ve aynı scrypt maliyetini öder
+    AUTHM._resetThrottle(); const H = { 'X-Forwarded-For': '4.4.4.4' }, kod = [];
+    for (let i = 0; i < 7; i++) kod.push((await K.call('/api/auth/register', { user: 'sahibim', pass: 'gizli1234' }, null, H)).status);
+    assert.deepEqual(kod, [409, 409, 409, 409, 409, 409, 429], 'alınmış adla sayım da 6/saatte durur');
+    AUTHM._resetThrottle(); const sure = async u => { const t = process.hrtime.bigint(); await K.call('/api/auth/register', { user: u, pass: 'gizli1234' }, null, { 'X-Forwarded-For': '3.3.3.' + u.length }); return Number(process.hrtime.bigint() - t) / 1e6; };
+    const al = [], ye = []; for (let i = 0; i < 3; i++) { al.push(await sure('sahibim')); ye.push(await sure('yeniad' + i)); }
+    const med = a => a.sort((x, y) => x - y)[1]; assert.ok(med(al) > med(ye) * 0.5, `alınmış ad da scrypt öder (${med(al).toFixed(1)} / ${med(ye).toFixed(1)} ms)`);
+    // 4) ölü kod: checkShape kaldırıldı (işleyiciler kendi türlerini denetler)
+    const G = await import('../../oyun-son/shared/guard.js'); assert.equal('checkShape' in G, false);
   } finally { await K.close(); }
 });
 

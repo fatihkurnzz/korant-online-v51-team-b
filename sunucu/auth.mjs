@@ -4,7 +4,7 @@
 import crypto from 'node:crypto';
 import { GameError } from '../oyun-son/shared/util.js';
 
-export const AUTH = { userRe: /^[a-z0-9_.]{3,20}$/, passMin: 8, passMax: 72, sessDays: 30, maxFail: 8, maxFailUser: 30, maxFailIp: 60, failWindowMs: 15 * 60000, maxRegIp: 6, regWindowMs: 60 * 60000, maxSess: 10, scryptPar: 4, scryptQueue: 64 };
+export const AUTH = { userRe: /^[a-z0-9_.]{3,20}$/, passMin: 8, passMax: 72, sessDays: 30, maxFail: 8, maxFailIp: 60, failWindowMs: 15 * 60000, maxRegIp: 6, regWindowMs: 60 * 60000, maxSess: 10, scryptPar: 4, scryptQueue: 64 };
 const fail = (code, message, status = 400) => { const e = new GameError(code, message); e.status = status; throw e; };
 const scryptRaw = (pass, salt) => new Promise((ok, no) => crypto.scrypt(pass, salt, 32, { N: 16384, r: 8, p: 1 }, (e, k) => (e ? no(e) : ok(k))));
 export const tokenHash = t => crypto.createHash('sha256').update(String(t)).digest('hex');
@@ -15,14 +15,16 @@ export function checkPass(p) {
   if (!/\p{L}/u.test(p) || !/\d/.test(p)) fail('bad-pass', 'Şifre en az bir harf ve bir rakam içermeli.');
 }
 // Kaba kuvvet freni (sunucu örneği başına bellekte). Üç ayrı sayaç; biri dolarsa 429:
-//   kullanıcı+adres (maxFail) · yalnız kullanıcı (maxFailUser; adres değiştirerek deneme) · yalnız adres (maxFailIp; ad değiştirerek deneme)
+//   kullanıcı+adres (maxFail) · yalnız adres (maxFailIp; ad değiştirerek deneme)
 // Fable V51: önceki sürüm yalnız kullanıcı+adres sayıyordu; X-Forwarded-For başlığını değiştiren istemci freni tümüyle aşabiliyordu.
 const fails = new Map();
 const hit = (k, cap, now) => { const f = fails.get(k); return !!(f && f.n >= cap && now - f.at < AUTH.failWindowMs); };
 const bump = (k, now) => { const f = fails.get(k); fails.set(k, !f || now - f.at > AUTH.failWindowMs ? { n: 1, at: now } : { n: f.n + 1, at: f.at }); };
 const tooMany = () => fail('rate', 'Çok fazla hatalı deneme. Biraz sonra tekrar dene.', 429);
-function throttle(user, ip, now) { if (hit('ui|' + user + '|' + ip, AUTH.maxFail, now) || hit('u|' + user, AUTH.maxFailUser, now) || hit('i|' + ip, AUTH.maxFailIp, now)) tooMany(); }
-function failed(user, ip, now) { bump('ui|' + user + '|' + ip, now); bump('u|' + user, now); bump('i|' + ip, now); if (fails.size > 50000) fails.clear(); }
+// B-25: yalnız-kullanıcı kilidi (maxFailUser) kaldırıldı — başka adreslerden yapılan hatalı denemeler hesap sahibini kilitlemesin.
+// Kilit kullanıcı+adres (maxFail) ve adres (maxFailIp) bileşimine bağlı; adres değiştirerek kaba kuvvete karşı scrypt maliyeti ve API freni kalır.
+function throttle(user, ip, now) { if (hit('ui|' + user + '|' + ip, AUTH.maxFail, now) || hit('i|' + ip, AUTH.maxFailIp, now)) tooMany(); }
+function failed(user, ip, now) { bump('ui|' + user + '|' + ip, now); bump('i|' + ip, now); if (fails.size > 50000) fails.clear(); }
 // Kayıt freni: adres başına pencere içinde en çok maxRegIp yeni hesap (toplu hesap açma ve scrypt yükü)
 const regs = new Map();
 function regThrottle(ip, now) { const f = regs.get(ip); if (f && f.n >= AUTH.maxRegIp && now - f.at < AUTH.regWindowMs) fail('rate', 'Çok fazla kayıt denemesi. Biraz sonra tekrar dene.', 429); regs.set(ip, !f || now - f.at > AUTH.regWindowMs ? { n: 1, at: now } : { n: f.n + 1, at: f.at }); if (regs.size > 50000) regs.clear(); }
@@ -65,7 +67,7 @@ export async function login(store, { user, pass }, now, ip = '') {
   // kullanıcı yoksa da aynı maliyetle hesapla (zamanlama farkıyla ad yoklanamasın)
   const salt = r?.doc.salt || 'yok', want = Buffer.from(r?.doc.hash || '0'.repeat(64), 'hex'), got = await scrypt(typeof pass === 'string' ? pass.slice(0, AUTH.passMax) : '', salt);
   if (!r || !crypto.timingSafeEqual(want, got)) { failed(u, ip, now); fail('bad-login', 'Kullanıcı adı ya da şifre yanlış.', 401); }
-  fails.delete('ui|' + u + '|' + ip); fails.delete('u|' + u); // başarı: bu kullanıcının sayaçları sıfırlanır (adres sayacı kalır)
+  fails.delete('ui|' + u + '|' + ip); // başarı: bu kullanıcı+adres sayacı sıfırlanır (adres sayacı kalır)
   await pruneSessions(store, u, now);
   return { user: u, token: await newSession(store, u, now) };
 }

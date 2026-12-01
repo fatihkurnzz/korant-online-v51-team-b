@@ -96,7 +96,7 @@ ACT.ayMotion = () => { setMotion(!motionLess()); redraw(); };
 ACT.ayP33 = d => { const on = { canli: !AYAR.canli, efekt: !AYAR.efektAz, fps: !AYAR.fps30, pil: !AYAR.pil }[d.k]; if (on === undefined) return; ayarla(d.k, d.k === 'canli' ? on : on); redraw(); };
 
 // ---- Ses ----
-const BUS_NOTE = { ui: 'Düğme, pencere, ödül ve örs sesleri', battle: 'Vuruş, büyü ve savaş sonu', amb: 'Şehir, iç mekân ve savaş ortamı', music: 'Bölge ve savaş müzikleri' };
+const BUS_NOTE = { ui: 'Düğme, pencere, ödül ve örs sesleri', battle: 'Vuruş, büyü ve savaş sonu', amb: 'Şehir, iç mekân ve savaş ortamı', music: 'Bölge ve savaş müzikleri', voice: 'NPC karşılama, onay ve veda sözleri (Türkçe oyunda)' }; // SON: voice notu eksikti ("undefined" yazıyordu)
 const BUS_TEST = { ui: ['reward.coin', 'ui.toggle'], battle: ['hit.sword', 'bt.crit'], amb: ['amb.chime', 'amb.clink'], music: [] };
 const slider = (bus, v, off) => `<label class="aysl ${off ? 'off' : ''}"><input type="range" min="0" max="100" step="5" value="${Math.round(v * 100)}" data-sl="${bus}" aria-label="${bus === 'master' ? 'Ana ses' : BUSES[bus]}"><output data-so="${bus}">${pctText(v)}</output></label>`;
 function pageSes() {
