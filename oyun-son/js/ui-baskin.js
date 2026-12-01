@@ -39,11 +39,24 @@ hooks.baskinCard = D => {
     <div class="bk-scene">${BOSS_SVG}<div class="bk-title"><small>Dünya Baskını · Küllerin Tarikatı</small><b>${esc(bossName())}</b></div><span class="bk-clock">${clock}</span></div>
     <div class="bk-body">
       <p class="mut">Hafta içi rakip olan ${both}, hafta sonu aynı düşmana karşı birleşir: iki ırkın hasarı tek havuzda toplanır. Baraj geçildikçe saldırmış herkes (iki ırk) kademe ödülünü pazartesi postayla alır.</p>
-      ${poolBar(D)}${tiers(D)}<h4>Irk katkısı</h4>${raceShare(D)}
+      ${poolBar(D)}${tiers(D)}<p class="mut bk-kural">${KOZ_KURAL}${S.kozp ? ` <b>Birikimin ${kozK(S.kozp)}/1,00.</b>` : ''}</p><h4>Irk katkısı</h4>${raceShare(D)}
       <div class="chips"><span class="chip">${W.open ? 'Açık' : 'Hafta sonu açılır'}</span><span class="chip">Bugün ${usedN}/${BASKIN.tries}</span>${D.me ? `<span class="chip">Katkın ${fmt(D.me.dmg)} · ${D.me.rank}.</span>` : ''}${lk ? `<span class="chip">Kilitli · Sv. ${BASKIN.lvl}</span>` : ''}</div>
       <div class="zbtns"><button class="btn red" data-a="baskinGo" ${can ? '' : 'disabled'}>Saldır</button></div>
       ${D.top.length ? `<h4>Katkı sıralaması <span class="mut">(iki ırk birlikte)</span></h4><div class="board bk-board">${D.top.map((r, i) => `<div class="${r.me ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[r.faction]?.color || 'inherit'}">${esc(r.name)}</b><span>${fmt(r.dmg)}</span></div>`).join('')}${D.me && D.me.rank > D.top.length ? `<div class="me"><span>${D.me.rank}.</span><b style="color:${FACTIONS[S.faction]?.color || 'inherit'}">${esc(S.name)}</b><span>${fmt(D.me.dmg)}</span></div>` : ''}</div>` : '<p class="mut">Bu hafta henüz kimse saldırmadı.</p>'}
     </div></div>`;
+};
+// Köz katkı dökümü (savaş sonu; kurallar shared/katki.js). Sayılar sunucunun savaş tekrarından gelir.
+const kozK = n => (n / 1000).toFixed(2).replace('.', ',');
+const KOZ_NEDEN = { acts: 'çok az hamle', eff: 'hamlelerin çoğu etkisiz', low: 'katkı çok düşük' };
+export const KOZ_KURAL = 'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır (tavanlı). Pay birikir, her 1,00 birikim 1 Tav Közü olur.';
+hooks.kozLine = r => {
+  const K = r.katki;
+  if (!K) return '';
+  const parts = [['Hasar', K.D], ['Şifa', K.H], ['Kalkan', K.A], ['Önlenen', K.M], ['Denetim', K.C]].filter(([, v]) => v > 0)
+    .map(([t, v]) => `<span class="bk-kt"><span>${t}</span> <b>${fmt(v)}</b></span>`).join(' · ');
+  const pay = K.ok ? `<span>Köz payı</span> <b class="up">+${kozK(K.pay)}</b> <span class="mut">(<span>taban</span> ${kozK(K.base)} + <span>katkı</span> ${kozK(K.bonus)})</span>`
+    : `<span>Köz payı</span> <b>0</b> <span class="mut">(<span>${KOZ_NEDEN[K.why] || 'geçersiz katılım'}</span>)</span>`;
+  return `<span class="bk-katki"><span>Katkın:</span> ${parts || '—'}<br>${pay} · <span>birikim</span> <b>${kozK(K.kozp)}</b>/1,00<br><small class="mut">${KOZ_KURAL}</small></span>`;
 };
 // Savaş sonucu satırı
 hooks.baskinLine = r => {

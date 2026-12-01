@@ -276,6 +276,7 @@ export function showResult(b, r, args, auto) {
     r.destan ? `Destan bölümü tamamlandı · <b class="up">kilitli anı açıldı</b> <button class="btn sm red" data-a="destanOutro" data-id="${r.destan}">Bölüm sonu</button>` : r.chapter && r.win ? `<button class="btn sm" data-a="destanOutro" data-id="${r.chapter}">Bölüm sonu</button>` : '',
     r.frame ? `Yeni kaplama: <b class="up">${FRAMES[r.frame] || r.frame} çerçevesi</b> <button class="btn sm green" data-a="frameSet" data-id="${r.frame}">Kullan</button>` : '', // Taş Yemini ilk zaferi (20 Kas)
     r.raid && hooks.baskinLine?.(r), // Dünya Baskını: ortak havuz ve baraj (ui-baskin.js)
+    r.katki && hooks.kozLine?.(r), // Dünya Baskını: Köz katkı dökümü (ui-baskin.js, shared/katki.js)
     r.bossDamage && !r.win && `Boss'a verilen hasar: ${pct(r.bossDamage)}`,
     r.pots && (r.pots.hp || r.pots.mp) && `İçilen iksir: ${[r.pots.hp && `${r.pots.hp} Can`, r.pots.mp && `${r.pots.mp} Mana`].filter(Boolean).join(', ')} <span class="mut">(kalan ${S.pots?.hp ?? 0} Can, ${S.pots?.mp ?? 0} Mana)</span>`,
   ].filter(Boolean);

@@ -124,6 +124,21 @@ export const SOLO = {
   // 1,15 / 1,05 ≈ 1,09 fazla. Yalnız kule, yalnız büyü gücü (zayıflığa giren hasar). Not: Boran merdivende büyü gücüne az duyarlı
   // (×0,72 bile ~14 kat); kalan üstünlük denetimden (sersemletme) geliyor olabilir, açık kayıt (PVE_TOPLU_SAVAS_3.md E).
   kulePath: { boran: { mag: 0.91 } },
+  // pve4 (2026-12-01) Gök Yarığı ve Avcı Seferi (standart rota) düşük eşya dayanıklılık payı. Kök neden (PVE_TOPLU_SAVAS_4.md A2):
+  // iki mod da arada can dolmayan çok dalgalı yıpratmadır; Nadir +5 ve üstünde her yol %96–100, Standart +4'te ise savaşçılar
+  // geçerken düşük canlı/savunmalı yollar (Haydut, Rahip, kimi seviyede Büyücü) dalga 2–3'te ölüyordu (50–83 puan yayılım; teşhis:
+  // test/pve/teshis.mjs). Fark eşyaya bağlı olduğundan çarpan yalnız eşya açığında işler: kahramanın Eşya Seviyesi Standart +4
+  // düzeyindeyse tam, Nadir +5 düzeyine çıktıkça doğrusal olarak 1'e iner (lowGearIL; test/pve/PLANS_R33 planlarının Eşya Seviyesi).
+  // Can ve savunmaya (hasar yarışı değişmez). Ayar: test/pve/ayar_dusuk_esya.mjs (OFF 7700000).
+  // Değerler: Standart +4'te hücrenin 8 yol ortalamasını (ortalama zorluk ve ödül korunur) hedefleyen çarpan; F ∈ {0,85; 1; 1,2; 1,45}
+  // ölçümünden tekdüze ara değer (ayar OFF 7700000, N=24), ikinci tur ×{0,94; 1; 1,06} göreli inceltme (OFF 7720000, N=48); ölçülen
+  // aralığın dışına çıkılmaz (en düşük 0,85). Güçlü yollarda < 1 (savaşçılar Standart +4'te de %80–100 geçiyordu), zayıflarda > 1.
+  // kanit/pve4/a2_*.
+  lowGear: {
+    rift: { sur: [[50, 0.93], [65, 0.85]], yaran: [[50, 0.92], [65, 0.85]], agu: [[50, 1.17], [65, 1.03]], nisanci: [[50, 1], [65, 0.93]], otaci: [[50, 1.02], [65, 0.94]], bozan: [[50, 1.43], [65, 1.13]], alaz: [[50, 0.95], [65, 1.13]], boran: [[50, 1.09], [65, 1.19]] },
+    well: { sur: [[30, 0.96], [50, 0.96], [65, 0.85]], yaran: [[30, 0.89], [50, 0.97], [65, 1]], agu: [[30, 0.95], [50, 0.99], [65, 1.06]], nisanci: [[30, 1.1], [50, 1.03], [65, 1.1]], otaci: [[30, 1.16], [50, 1.01], [65, 0.93]], bozan: [[30, 1.03], [50, 1.26], [65, 0.94]], alaz: [[30, 0.96], [50, 1.01], [65, 1.06]], boran: [[30, 1.04], [50, 0.99], [65, 1.08]] },
+  },
+  lowGearIL: { s4: [[30, 52], [50, 80], [65, 97]], r5: [[30, 70], [50, 106], [65, 128]] },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
   mode: { well: 0.65, rift: 1.15, akin: 0.6, depth: 1.2, seal: 1, kule: 1.2 }, // sürüm 12: 6 yetenek + iksirle Gök Yarığı ve Yeraltı Ocağı %100e çıktı; yükseltildi
@@ -157,6 +172,14 @@ export const YAMAN_BOSS_PATH = { bozan: 1.15 };
 export function yamanBossHero(u, path) {
   const f = path && u?.cls ? YAMAN_BOSS_PATH[path] : null;
   return !f || f === 1 ? u : { ...u, maxHp: Math.max(1, r(u.maxHp * f)), atk: r(u.atk * f), mag: r((u.mag || 0) * f) };
+}
+// Düşük eşya dayanıklılık payı (SOLO.lowGear; yalnız rift ve well standart rota, modes.js build). il: kahramanın Eşya Seviyesi.
+export function lowGearHero(u, mode, path, il) {
+  const T = path && u?.cls && il > 0 ? SOLO.lowGear[mode]?.[path] : null;
+  if (!T || !T.length) return u;
+  const L = u.lvl || 1, s4 = lerp(SOLO.lowGearIL.s4, L), r5 = lerp(SOLO.lowGearIL.r5, L), g = Math.max(0, Math.min(1, (r5 - il) / (r5 - s4)));
+  const f = 1 + (lerp(T, L) - 1) * g;
+  return f === 1 ? u : { ...u, maxHp: Math.max(1, r(u.maxHp * f)), def: r(u.def * f) };
 }
 // Avcı Seferi derin rota uzmanlık payı (modes.js well.build; yalnız route[2] = 1). Savaş kaydına yazılır: eski kayıtlar etkilenmez.
 export function avciDeepHero(u, path) {

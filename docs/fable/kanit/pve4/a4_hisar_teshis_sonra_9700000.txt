@@ -1,0 +1,4 @@
+65 q0.3 otaci  zafer 2% tur sınırı 3/48 [d3 kahraman 0.01 düşman 0.1 priest vur/şifa/güç 107/13/30 dalga turları 13,48,88,151] [d3 kahraman 0.04 düşman 0.38 warrior vur/şifa/güç 100/17/34 dalga turları 83,90,49,78] [d3 kahraman 0.81 düşman 0.76 priest vur/şifa/güç 115/10/25 dalga turları 77,88,108,27]
+65 q0.3 bozan  zafer 0% tur sınırı 0/48 
+65 q0.8 otaci  zafer 52% tur sınırı 1/48 [d3 kahraman 0.8 düşman 0.15 priest vur/şifa/güç 111/7/32 dalga turları 76,82,64,78]
+65 q0.8 bozan  zafer 60% tur sınırı 0/48 

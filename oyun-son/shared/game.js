@@ -9,6 +9,7 @@ import { stageDef, MOBS, TUT_FIGHT, tutWaves } from './zones.js';
 import { soloMob } from './solo.js';
 import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, equippedIds, LOADOUT_ACTIVES, statTotals } from './hero.js';
 import { replay, autoPlay, Battle } from './battle.js';
+import { katkiSink } from './katki.js';
 import { recorder } from './report.js';
 import { dropRows, itemSources, wheelUniqueRate } from './drops.js';
 import { SETTINGS_HANDLERS } from './settings.js';
@@ -246,8 +247,11 @@ const HANDLERS = {
     if (env.kor && env.guard && !b.kor) staleBattle(b, 'kör öncesi savaş');
     p.battle = null;
     const rec = recorder(); // savaş raporu: sunucunun kendi tekrarındaki olaylardan tutulur (report.js)
+    // Köz katkı kaydı (katki.js): yalnız kurulumu katkı kaydı taşıyan savaşta (Dünya Baskını, v91), sunucunun tekrarındaki olaylardan.
+    // İstemcinin gönderdiği alanlardan hiçbiri okunmaz (yalnız hamle listesi; kör kipte o da sunucudaki kayıttır).
+    const kz = b.opts?.kz === 1 ? katkiSink() : null;
     if (b.kor) actions = b.acts; // sunucu otoriteli: yalnız sunucuda kayıtlı hamleler oynatılır
-    const r = replay(setupOf(b), actions, rec.feed, b.kor ? b.nz : undefined);
+    const r = replay(setupOf(b), actions, kz ? (bb, evs) => { rec.feed(bb, evs); kz.feed(bb, evs); } : rec.feed, b.kor ? b.nz : undefined);
     // Tekrardan geçmeyen liste değiştirilmiş istemci demektir: ödülsüz reddedilir ve işaretlenir (guard.js)
     if (!r.ok && env.rules && b.rules && b.rules !== env.rules) staleBattle(b, r.reason); // güncellemeden önce başlamış savaş: puansız ret (guard.js)
     if (!r.ok) { p.stats.rejected++; cheat('replay', `${b.mode} · ${r.reason}`, 'battle-rejected', `Savaş doğrulanamadı (${r.reason}). Oyun güncellenmiş olabilir: sayfayı yenileyip tekrar dene.`, { battle: b.id }); }
@@ -257,7 +261,7 @@ const HANDLERS = {
       verified(p, env);
     }
     settlePots(p, r.summary, actions);
-    const out = { mode: b.mode, title: b.title, ...MODES[b.mode].settle(p, b, r.summary, env), ...(r.summary.pots ? { pots: r.summary.pots } : {}) };
+    const out = { mode: b.mode, title: b.title, ...MODES[b.mode].settle(p, b, r.summary, env, kz ? kz.done() : null), ...(r.summary.pots ? { pots: r.summary.pots } : {}) };
     p.fin = { id: b.id, at: env.now, r: out }; // son savaşın sonucu (raporsuz): yinelenen bildirime aynı yanıt verilir
     return { ...out, report: rec.done() };
   },

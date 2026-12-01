@@ -1,0 +1,6 @@
+q0.3 P n=160 d=5979 taken=27078 abs=1951 heal=2898 kills=1.02 deaths=2.73
+q0.3 O n=160 d=17554 taken=14841 abs=0 heal=0 kills=2.67 deaths=2.10
+q0.3 rol=51.3
+q0.8 P n=160 d=23648 taken=36493 abs=2226 heal=3135 kills=3.65 deaths=1.63
+q0.8 O n=160 d=42366 taken=12509 abs=0 heal=0 kills=6.55 deaths=0.63
+q0.8 rol=38.8

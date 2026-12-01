@@ -36,9 +36,27 @@ export const GRUP = {
   anit: { agu: [[20, 0.992], [25, 1.042], [30, 1.117], [35, 1.147], [40, 1.063], [45, 1.019], [50, 0.999], [55, 0.986], [60, 1.024], [65, 1.125]], nisanci: [[20, 1.008], [25, 0.96], [30, 0.895], [35, 0.873], [40, 0.941], [45, 0.982], [50, 1.001], [55, 1.015], [60, 0.977], [65, 0.889]], alaz: [[20, 0.817], [25, 0.776], [30, 0.797], [35, 0.829], [40, 0.831], [45, 0.816], [50, 0.799], [55, 0.807], [60, 0.834], [65, 0.873]], boran: [[20, 1.224], [25, 1.288], [30, 1.254], [35, 1.205], [40, 1.202], [45, 1.226], [50, 1.252], [55, 1.238], [60, 1.198], [65, 1.147]], sur: [[20, 1.092], [25, 0.98], [30, 1.019], [35, 1.138], [40, 1.166], [45, 1.13], [50, 1.085], [55, 1.023], [60, 1.026], [65, 1.131]], yaran: [[20, 0.916], [25, 1.021], [30, 0.983], [35, 0.879], [40, 0.857], [45, 0.885], [50, 0.922], [55, 0.979], [60, 0.975], [65, 0.885]] },
 };
 export const grupFactor = (mode, path, lvl) => { const t = GRUP[mode]?.[path]; return t && t.length ? lerp(t, lvl || 1) : 1; };
-export function grupUnit(u, mode, path = unitPath(u)) {
+// pve4 (2026-12-01) Sancak eşya duyarlı payı. Kök neden (docs/fable/PVE_TOPLU_SAVAS_4.md A1): Sur Bekçisi'nin katkısı müttefikleri
+// korumaktan gelir (Bağlama/Kışkırtma ile hasarı üstüne çeker, Fedakârlık müttefiğe şifa, kalkan); Sancak müttefikleri ise oyuncunun
+// eşyasından bağımsız olarak hep q0,5 grup botudur (modes.js banner.build). Zırh Yaran'ın katkısı kendi hasarıdır ve kendi eşyasıyla
+// büyür. Kahramanın eşyası müttefiklerinkinden iyileştikçe Sur geride kalır (Sv 50/65 q0,8 rol %40–41), kötüleştikçe öne geçer (q0,3
+// %56–57). Ablasyon (ayar tohumu OFF 7700000, N=40): müttefikler kahramanla aynı kalitede kurulunca Sv 50 q0,3 %36 / q0,8 %50 — eğim
+// tersine döner; yani fark müttefik kalitesine göre göreli eşyadan. Pay: kahramanın Eşya Seviyesi / q0,5 grup botunun Eşya Seviyesi
+// (GRUP_REF_IL; test/pve/grup_esya_ref.mjs) oranının üssü (GRUP_ESYA, seviye düğümleri), [0,5; 1,6] ile sınırlı. Sv 40'ta Sur'un
+// koruma takımı (Kışkırtma Sv 45) henüz tam değil ve eğim yok: üs 0. Yalnız oyuncunun kahramanı (Eşya Seviyesi verilen çağrı).
+export const GRUP_REF_IL = [[40, 61], [45, 61], [50, 74], [55, 74], [60, 84], [65, 92]];
+// b: üs düğümleri · c: eşya payıyla birlikte gelen merkez düzeltmesi (q0,3 ve q0,8 rolünü birlikte %50'ye çeken çarpan)
+export const GRUP_ESYA = { banner: { sur: { b: [[40, 0], [50, 0.445], [65, 0.7]], c: [[40, 1], [50, 1.179], [65, 1.12]] } } };
+export function grupGearFactor(mode, path, lvl, il) {
+  const t = GRUP_ESYA[mode]?.[path];
+  if (!t || !(il > 0)) return 1;
+  const L = lvl || 1, b = lerp(t.b, L), c = lerp(t.c, L);
+  return c * (b ? Math.max(0.5, Math.min(1.6, il / lerp(GRUP_REF_IL, L))) ** b : 1);
+}
+export function grupUnit(u, mode, path = unitPath(u), il = 0) { // il: kahramanın Eşya Seviyesi (yalnız oyuncu kahramanı; GRUP_ESYA)
   if (!u?.cls || u.mon) return u;
-  const f = grupFactor(mode, PATHS[path]?.cls === u.cls ? path : null, u.lvl);
+  const pk = PATHS[path]?.cls === u.cls ? path : null;
+  const f = grupFactor(mode, pk, u.lvl) * grupGearFactor(mode, pk, u.lvl, il);
   if (f === 1) return u;
   const r = Math.round;
   return { ...u, maxHp: Math.max(1, r(u.maxHp * f)), atk: r(u.atk * f), mag: r((u.mag || 0) * f) };
