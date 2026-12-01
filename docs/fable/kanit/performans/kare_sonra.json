@@ -1,0 +1,122 @@
+{
+ "url": "http://localhost:8861/",
+ "kosul": {
+  "ekran": {
+   "W": 667,
+   "H": 375
+  },
+  "cpu_kare": 4,
+  "cpu_bellek": 1,
+  "tarayici": "Chromium başsız, GPU yok (WebGL yazılımla: SwiftShader)",
+  "cekirdek": 2,
+  "not": "emülasyon; gerçek telefonda yapılmadı"
+ },
+ "basla": "2026-12-01T14:58:45.862Z",
+ "loadavg_bas": [
+  8.91,
+  8.83,
+  9.56
+ ],
+ "kare": [
+  {
+   "ad": "baskent",
+   "n": 1260,
+   "ort_ms": 23.8,
+   "fps": 42,
+   "p50_ms": 16.7,
+   "p95_ms": 66.7,
+   "en_kotu_ms": 599.9,
+   "uzun_50ms": 75,
+   "loadavg": [
+    7.84,
+    8.45,
+    9.36
+   ]
+  },
+  {
+   "ad": "savas",
+   "n": 447,
+   "ort_ms": 67,
+   "fps": 14.9,
+   "p50_ms": 50,
+   "p95_ms": 150.1,
+   "en_kotu_ms": 450,
+   "uzun_50ms": 222,
+   "loadavg": [
+    8.39,
+    8.51,
+    9.35
+   ],
+   "savas_acikti": true
+  },
+  {
+   "ad": "baskent",
+   "n": 1155,
+   "ort_ms": 26,
+   "fps": 38.5,
+   "p50_ms": 16.7,
+   "p95_ms": 83.3,
+   "en_kotu_ms": 733.3,
+   "uzun_50ms": 85,
+   "loadavg": [
+    8.3,
+    8.49,
+    9.31
+   ]
+  },
+  {
+   "ad": "savas",
+   "n": 444,
+   "ort_ms": 67.6,
+   "fps": 14.8,
+   "p50_ms": 50.1,
+   "p95_ms": 133.3,
+   "en_kotu_ms": 1149.9,
+   "uzun_50ms": 230,
+   "loadavg": [
+    8.53,
+    8.51,
+    9.28
+   ],
+   "savas_acikti": true
+  },
+  {
+   "ad": "baskent",
+   "n": 1023,
+   "ort_ms": 29.3,
+   "fps": 34.1,
+   "p50_ms": 16.7,
+   "p95_ms": 83.3,
+   "en_kotu_ms": 1583.2,
+   "uzun_50ms": 71,
+   "loadavg": [
+    8.47,
+    8.47,
+    9.24
+   ]
+  },
+  {
+   "ad": "savas",
+   "n": 435,
+   "ort_ms": 69,
+   "fps": 14.5,
+   "p50_ms": 66.6,
+   "p95_ms": 150,
+   "en_kotu_ms": 400,
+   "uzun_50ms": 235,
+   "loadavg": [
+    8.36,
+    8.46,
+    9.2
+   ],
+   "savas_acikti": true
+  }
+ ],
+ "hata": [],
+ "loadavg_son": [
+  8.41,
+  8.47,
+  9.2
+ ],
+ "bitir": "2026-12-01T15:03:16.913Z"
+}

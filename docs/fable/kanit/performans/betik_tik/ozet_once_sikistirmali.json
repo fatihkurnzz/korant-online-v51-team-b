@@ -1,0 +1,99 @@
+{
+ "etiket": "once-sikistirmali",
+ "url": "http://localhost:8813/",
+ "kosul": {
+  "ag": {
+   "offline": false,
+   "latency": 150,
+   "downloadThroughput": 200000,
+   "uploadThroughput": 93750,
+   "ad": "yavas4g",
+   "iniş_kbit_sn": 1600,
+   "cikis_kbit_sn": 750,
+   "gecikme_ms": 150
+  },
+  "cpu_yavaslatma": 4,
+  "ekran": {
+   "width": 667,
+   "height": 375
+  },
+  "dpr": 1,
+  "servis_calisani": "engelli",
+  "tarayici": "Chromium (Playwright, başsız, GPU yok)",
+  "cekirdek": 2
+ },
+ "tekrar": 3,
+ "loadavg": [
+  7.43,
+  9.1,
+  9.39
+ ],
+ "soguk": {
+  "fcp_ms": 6440,
+  "ilk_ekran_ms": 20288,
+  "karakter_ms": 49809,
+  "baskent_ms": 51579,
+  "oyuna_gir_baskent_ms": 1619,
+  "ilk_ekrana_istek": 228,
+  "ilk_ekrana_MB": 3.84,
+  "baskente_istek": 289,
+  "baskente_MB": 8.71,
+  "tekil": [
+   [
+    20288,
+    49809,
+    51428
+   ],
+   [
+    20149,
+    49665,
+    51579
+   ],
+   [
+    21829,
+    52476,
+    53833
+   ]
+  ],
+  "hata": 0
+ },
+ "sicak": {
+  "fcp_ms": 932,
+  "ilk_ekran_ms": 4179,
+  "karakter_ms": 7913,
+  "baskent_ms": 9912,
+  "oyuna_gir_baskent_ms": 1850,
+  "ilk_ekrana_istek": 228,
+  "ilk_ekrana_MB": 0.06,
+  "baskente_istek": 289,
+  "baskente_MB": 0.23,
+  "tekil": [
+   [
+    4179,
+    7913,
+    9912
+   ],
+   [
+    4062,
+    7751,
+    9601
+   ],
+   [
+    4949,
+    10164,
+    11604
+   ]
+  ],
+  "hata": 0
+ },
+ "fiziksel": {
+  "ilk_ekran_kritik_istek": 219,
+  "ilk_ekran_kritik_bayt": 3586275,
+  "aktarim_ms": 17931,
+  "en_az_gidis_donus": 3,
+  "en_az_ms": 18381,
+  "not": "kritik = ilk ekran anından önce biten sayfa/stil/1. aşama/açılış görseli/yazı tipi istekleri; en az 3 gidiş-dönüş: sayfa → stil+betik+görsel → yazı tipi. Ayrıca açılış kuralı: ilk boyamadan sonra en az 3 sn yükleme ekranı (ui-acilis.js MIN_LOADING_MS).",
+  "karaktere_dek_bayt": 8609575,
+  "karaktere_dek_aktarim_ms": 43048
+ }
+}
