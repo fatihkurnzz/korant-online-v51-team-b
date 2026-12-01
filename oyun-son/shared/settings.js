@@ -17,7 +17,7 @@ export function settingsOf(p) {
 }
 
 export const SETTINGS_HANDLERS = {
-  // { key, value }: yalnızca bilinen anahtar, yalnızca geçerli değer (istek düzdür: guard.js checkShape iç içe nesne kabul etmez)
+  // { key, value }: yalnızca bilinen anahtar, yalnızca geçerli değer (KEYS[key] doğrulayıcısı değerin türünü ve aralığını denetler; nesne/dizi değer reddedilir)
   'settings.set'(p, { key, value }) {
     if (typeof key !== 'string' || !Object.hasOwn(KEYS, key) || !KEYS[key](value)) fail('bad-setting', 'Ayar tanınmadı.');
     const s = settingsOf(p);

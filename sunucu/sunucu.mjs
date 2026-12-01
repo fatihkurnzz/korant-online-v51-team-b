@@ -57,7 +57,16 @@ export function createServer(store, opts = {}) {
   const index = () => indexHtml ??= (s => (YEREL ? s : s.replace('window.DD_LOCAL = true;', 'window.DD_LOCAL = false;')))(fs.readFileSync(path.join(KOK, 'index.html'), 'utf8'));
   const send = (res, status, obj, hdr = {}) => { const b = JSON.stringify(obj); res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Length': Buffer.byteLength(b), ...SEC, ...hdr }); res.end(b); };
   const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY', 'Cross-Origin-Opener-Policy': 'same-origin' };
-  const body = req => new Promise((ok, no) => { let n = 0; const parts = []; req.on('data', c => { n += c.length; if (n > BODY_MAX) { no(Object.assign(new GameError('too-large', 'İstek çok büyük.'), { status: 413 })); req.destroy(); } else parts.push(c); }); req.on('end', () => { if (!n) return ok({}); try { const j = JSON.parse(Buffer.concat(parts).toString('utf8')); ok(j && typeof j === 'object' && !Array.isArray(j) ? j : {}); } catch { no(Object.assign(new GameError('bad-json', 'Geçersiz istek.'), { status: 400 })); } }); req.on('error', no); });
+  // B-25: 64 KB üstü gövde → 413 yanıtı (bağlantı hemen kesilmez; fazlası BODY_DRAIN'e dek okunup atılır, yanıttan sonra bağlantı kapanır).
+  // BODY_DRAIN'i (1 MB) aşan ya da öyle bildirilen gövdede bağlantı kesilir (bant genişliği israfı yok).
+  const BODY_DRAIN = 1024 * 1024, tooBig = () => Object.assign(new GameError('too-large', 'İstek çok büyük.'), { status: 413, close: true });
+  const body = req => new Promise((ok, no) => {
+    let n = 0, big = false; const parts = [];
+    if (+req.headers['content-length'] > BODY_DRAIN) { no(tooBig()); req.on('data', () => {}); setTimeout(() => req.destroy(), 2000).unref(); return; }
+    req.on('data', c => { n += c.length; if (n > BODY_DRAIN) { no(tooBig()); req.destroy(); } else if (n > BODY_MAX) { big = true; parts.length = 0; } else parts.push(c); });
+    req.on('end', () => { if (big) return no(tooBig()); if (!n) return ok({}); try { const j = JSON.parse(Buffer.concat(parts).toString('utf8')); ok(j && typeof j === 'object' && !Array.isArray(j) ? j : {}); } catch { no(Object.assign(new GameError('bad-json', 'Geçersiz istek.'), { status: 400 })); } });
+    req.on('error', no);
+  });
   const bearer = req => { const a = req.headers.authorization || ''; return a.startsWith('Bearer ') ? a.slice(7) : ''; };
   // İstemci adresi: X-Forwarded-For yalnız güvenilen ters vekil arkasında (DD_PROXY=1) ve EN SAĞDAKİ kayıttan okunur
   // (vekilin kendi eklediği değer). Aksi hâlde başlık istemci tarafından serbestçe yazılabildiği için frenler aşılırdı.
@@ -105,7 +114,7 @@ export function createServer(store, opts = {}) {
         const h = API[u.pathname]; if (!h) throw Object.assign(new GameError('not-found', 'Bilinmeyen uç.'), { status: 404 });
         return send(res, 200, await h(req, await body(req)));
       } catch (e) {
-        if (e instanceof GameError) return send(res, e.status || (e.block ? 409 : 200), { ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}), ...(e.block ? { block: e.block, time: clock() } : {}) });
+        if (e instanceof GameError) return send(res, e.status || (e.block ? 409 : 200), { ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}), ...(e.block ? { block: e.block, time: clock() } : {}) }, e.close ? { Connection: 'close' } : {});
         console.error('[sunucu] beklenmeyen hata', u.pathname, e?.stack || e);
         return send(res, 500, { ok: false, code: 'server', message: 'Sunucu hatası.' });
       }

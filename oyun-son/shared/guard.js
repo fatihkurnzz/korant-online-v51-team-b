@@ -31,8 +31,6 @@ export const GUARD = {
   // taban = V × lo · tavan = V × hi[nadirlik], ama en çok cap[nadirlik] akçe (Standart / Nadir / Eşsiz).
   // cap ≥ en pahalı eşyanın tabanı olmalı (aksi hâlde bant boş kalır): ~5,3 M / 11 M / 34 M adil değerin yarısı.
   price: { lo: 0.5, hi: [3, 3, 5], cap: [3000000, 6000000, 20000000] },
-  // İstek gövdesi: alan sayısı, metin uzunluğu, dizi uzunluğu (hamle listesi ≤ tur sınırı 400), iç dizi uzunluğu
-  req: { keys: 12, key: 32, str: 200, arr: 400, inner: 4 },
 };
 
 // ---------- Oyuncu kaydındaki koruma alanı (p.guard; biçimi state.js: newGuard) ----------
@@ -206,24 +204,8 @@ export function adminUnban(store, pid, { keepScore = false, reason = '' }, env) 
 }
 
 // ---------- İstek biçimi ----------
-// İstemciden gelen gövde: düz nesne; değerler sayı, metin, mantıksal ya da (en çok bir kat iç içe) dizi olabilir.
-// Hiçbir işlem nesne parametre almaz; __proto__ gibi anahtarlar ve sınırı aşan metin/diziler baştan reddedilir.
-const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-export function checkShape(a) {
-  const L = GUARD.req, bad = () => fail('bad-request', 'Geçersiz istek.');
-  const prim = v => v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v)) || (typeof v === 'string' && v.length <= L.str);
-  if (!a || typeof a !== 'object' || Array.isArray(a)) bad();
-  const keys = Object.keys(a);
-  if (keys.length > L.keys) bad();
-  for (const k of keys) {
-    const v = a[k];
-    if (BAD_KEYS.has(k) || k.length > L.key) bad();
-    if (prim(v)) continue;
-    if (!Array.isArray(v) || v.length > L.arr) bad();
-    for (const x of v) if (!prim(x) && !(Array.isArray(x) && x.length <= L.inner && x.every(prim))) bad();
-  }
-  return a;
-}
+// B-25: kullanılmayan checkShape kaldırıldı. Her işleyici kendi alanlarının türünü denetler; JSON.parse '__proto__'yu düz alan yapar
+// (kirletme yok, test/sunucu/guvenlik.test.mjs e). Gövde sınırı sunucuda 64 KB (aşan 413).
 
 // ---------- Pazar fiyat aralığı ----------
 // Bir eşyayı +0'dan +p'ye getirmenin beklenen akçe bedeli (deneme ücreti + taşların üretim bedeli). Seviye kaybı ve
