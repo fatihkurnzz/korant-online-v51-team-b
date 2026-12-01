@@ -6,7 +6,7 @@ import { TUT_STEPS } from './meta.js';
 import { blessXp, blessAkcePct } from './nufus.js';
 import { GAME, ENERGY, UNLOCK, ARENA, CLAN, CLASS_KEYS, CLASSES, TURN_CAP, WAR_BONUS, xpNeed, weekDay, hourOf, factionBonus, withPct } from './content.js';
 import { stageDef, stageId, mobUnit, mobXp, mobAkce, MOBS, ZONES, zoneForLevel, zoneNormals, allBosses, STAGES_PER_ZONE } from './zones.js';
-import { partyUnits, heroUnit, fixLoadout, soloUnits } from './hero.js';
+import { partyUnits, heroUnit, fixLoadout, soloUnits, heroItemLevel } from './hero.js';
 import { ENGINE_V } from './battle.js';
 import { hqPct } from './clan.js';
 import { pickGear, tierForLevel } from './items.js';
@@ -560,7 +560,7 @@ export const MODES = {
       const allies = groupTeam(env, p.lvl, 0.5, p.faction, CLASS_KEYS.filter(c => c !== cls), 'banner').map(u => ({ ...u, ai: true, name: u.name + ' (müttefik)' }));
       const foe = p.faction === 'ocak' ? 'sancak' : 'ocak';
       const waves = [0, 1, 2].map(i => groupTeam(env, p.lvl, 0.35 + 0.1 * i, foe, CLASS_KEYS, 'banner'));
-      return { ref: cls, waves, party: [grupUnit(heroUnit(p, id), 'banner', p.heroes[id].path ?? null), ...allies], turnCap: 240, title: 'Sancak Savaşı', env: 'arena', opts: { restoreOnWave: true, bannerRounds: true } };
+      return { ref: cls, waves, party: [grupUnit(heroUnit(p, id), 'banner', p.heroes[id].path ?? null, heroItemLevel(p, id)), ...allies], turnCap: 240, title: 'Sancak Savaşı', env: 'arena', opts: { restoreOnWave: true, bannerRounds: true } };
     },
     settle(p, b, sum) {
       const out = base(sum, { points: sum.bannerResults ? sum.bannerResults.filter(x => x === 'A').length : sum.winner === 'A' ? 3 : sum.wave, ...(sum.bannerResults ? { pointResults: sum.bannerResults, draw: sum.winner === 'D' } : {}) });
