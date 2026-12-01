@@ -998,6 +998,8 @@ img.potsvg.gpng { object-fit:contain; display:block; filter:drop-shadow(0 1px 2p
 .bk-sub { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; margin:2px 0 4px; }
 .bk-share { display:flex; height:10px; border-radius:5px; overflow:hidden; background:#2a1a12; }
 .bk-share i { display:block; height:100%; transition:width .6s; }
+.bk-katki { display:block; font-size:12px; line-height:1.45; } .bk-katki small { display:block; margin-top:2px; font-size:11px; }
+.bk-kural { font-size:11px; margin:4px 0 2px; }
 .bk-tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:6px 0 2px; }
 .bk-tiers > div { border:1px solid #4a2e1a; border-radius:6px; padding:4px 6px; font-size:11px; background:#1a110b; color:#bfae94; line-height:1.3; }
 .bk-tiers > div b { display:block; color:#e7c75a; font-size:12px; }
