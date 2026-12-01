@@ -1,0 +1,196 @@
+{
+ "n": 32,
+ "kademe": {
+  "Normal": {
+   "n": 8,
+   "ulasmayan": 0,
+   "medyan": 40.0,
+   "ortalama": 39.88,
+   "P10": 38.0,
+   "P90": 41.3,
+   "min": 38,
+   "max": 42,
+   "hedef": 40,
+   "sapma": -0.12,
+   "yol_yayilimi_tohum_ici_ort": 4,
+   "yol_ortalamalari_yayilimi": 4
+  },
+  "Bronz": {
+   "n": 8,
+   "ulasmayan": 0,
+   "medyan": 37.0,
+   "ortalama": 37,
+   "P10": 35.7,
+   "P90": 38.3,
+   "min": 35,
+   "max": 39,
+   "hedef": 36,
+   "sapma": 1,
+   "yol_yayilimi_tohum_ici_ort": 4,
+   "yol_ortalamalari_yayilimi": 4,
+   "bronz_alim_gunu_ort": 9.5
+  },
+  "Gümüş": {
+   "n": 8,
+   "ulasmayan": 0,
+   "medyan": 32.0,
+   "ortalama": 31.38,
+   "P10": 30.0,
+   "P90": 32.0,
+   "min": 30,
+   "max": 32,
+   "hedef": 32,
+   "sapma": -0.62,
+   "yol_yayilimi_tohum_ici_ort": 2,
+   "yol_ortalamalari_yayilimi": 2
+  },
+  "Platin": {
+   "n": 8,
+   "ulasmayan": 0,
+   "medyan": 28.0,
+   "ortalama": 27.88,
+   "P10": 27.0,
+   "P90": 29.0,
+   "min": 27,
+   "max": 29,
+   "hedef": 28,
+   "sapma": -0.12,
+   "yol_yayilimi_tohum_ici_ort": 2,
+   "yol_ortalamalari_yayilimi": 2
+  }
+ },
+ "yol": {
+  "agu": {
+   "Normal": 42,
+   "Bronz": 39,
+   "Gümüş": 32,
+   "Platin": 29,
+   "Z4_gunu_Normal": 14
+  },
+  "alaz": {
+   "Normal": 40,
+   "Bronz": 36,
+   "Gümüş": 31,
+   "Platin": 27,
+   "Z4_gunu_Normal": 11
+  },
+  "boran": {
+   "Normal": 38,
+   "Bronz": 35,
+   "Gümüş": 30,
+   "Platin": 28,
+   "Z4_gunu_Normal": 11
+  },
+  "bozan": {
+   "Normal": 41,
+   "Bronz": 38,
+   "Gümüş": 32,
+   "Platin": 28,
+   "Z4_gunu_Normal": 17
+  },
+  "nisanci": {
+   "Normal": 39,
+   "Bronz": 36,
+   "Gümüş": 32,
+   "Platin": 27,
+   "Z4_gunu_Normal": 16
+  },
+  "otaci": {
+   "Normal": 41,
+   "Bronz": 38,
+   "Gümüş": 32,
+   "Platin": 29,
+   "Z4_gunu_Normal": 18
+  },
+  "sur": {
+   "Normal": 40,
+   "Bronz": 38,
+   "Gümüş": 32,
+   "Platin": 28,
+   "Z4_gunu_Normal": 14
+  },
+  "yaran": {
+   "Normal": 38,
+   "Bronz": 36,
+   "Gümüş": 30,
+   "Platin": 27,
+   "Z4_gunu_Normal": 14
+  }
+ },
+ "bolge": {
+  "Normal": {
+   "Bölge 2": 2.25,
+   "Bölge 3": 6.25,
+   "Bölge 4": 14.38,
+   "100 aşama": 19.38
+  },
+  "Bronz": {
+   "Bölge 2": 2.25,
+   "Bölge 3": 6.25,
+   "Bölge 4": 14,
+   "100 aşama": 19.75
+  },
+  "Gümüş": {
+   "Bölge 2": 2.12,
+   "Bölge 3": 4.75,
+   "Bölge 4": 11.38,
+   "100 aşama": 14.75
+  },
+  "Platin": {
+   "Bölge 2": 2,
+   "Bölge 3": 5.62,
+   "Bölge 4": 10.5,
+   "100 aşama": 13.5
+  }
+ },
+ "seviye": {
+  "Normal": {
+   "Sv10": 1,
+   "Sv20": 1,
+   "Sv25": 2,
+   "Sv30": 3,
+   "Sv35": 4.75,
+   "Sv40": 7.88,
+   "Sv45": 11.25,
+   "Sv50": 16,
+   "Sv55": 22.5,
+   "Sv60": 30.12
+  },
+  "Bronz": {
+   "Sv10": 1,
+   "Sv20": 1,
+   "Sv25": 2,
+   "Sv30": 3,
+   "Sv35": 4.75,
+   "Sv40": 7.88,
+   "Sv45": 11,
+   "Sv50": 15.5,
+   "Sv55": 21.25,
+   "Sv60": 28.38
+  },
+  "Gümüş": {
+   "Sv10": 1,
+   "Sv20": 1,
+   "Sv25": 2,
+   "Sv30": 2.25,
+   "Sv35": 4,
+   "Sv40": 6.12,
+   "Sv45": 9,
+   "Sv50": 12.5,
+   "Sv55": 17.5,
+   "Sv60": 23.62
+  },
+  "Platin": {
+   "Sv10": 1,
+   "Sv20": 1,
+   "Sv25": 2,
+   "Sv30": 2,
+   "Sv35": 4,
+   "Sv40": 5.75,
+   "Sv45": 8.12,
+   "Sv50": 11.62,
+   "Sv55": 15.75,
+   "Sv60": 21.38
+  }
+ }
+}

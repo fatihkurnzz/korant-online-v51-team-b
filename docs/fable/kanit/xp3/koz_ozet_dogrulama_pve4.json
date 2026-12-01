@@ -1,0 +1,71 @@
+{
+ "K": {
+  "base": 20,
+  "bonusCap": 200,
+  "lo": 0.3,
+  "hi": 0.8
+ },
+ "anlik": 576,
+ "savas": 57592,
+ "eski": 6.63,
+ "eskiModel": 5.7,
+ "yeni": 54.27,
+ "oran": 8.186,
+ "oranModel": 9.521,
+ "oranGA95": [
+  5.786,
+  13.219
+ ],
+ "yol": {
+  "agu": {
+   "eski": 0.0,
+   "yeni": 1.4,
+   "yeniSavasBasinaYuzde": 2.6,
+   "eskiSavasBasinaYuzde": 0
+  },
+  "alaz": {
+   "eski": 0.0,
+   "yeni": 1.1,
+   "yeniSavasBasinaYuzde": 2.03,
+   "eskiSavasBasinaYuzde": 0
+  },
+  "boran": {
+   "eski": 0.0,
+   "yeni": 1.09,
+   "yeniSavasBasinaYuzde": 2.01,
+   "eskiSavasBasinaYuzde": 0
+  },
+  "bozan": {
+   "eski": 0.12,
+   "yeni": 2.43,
+   "yeniSavasBasinaYuzde": 4.51,
+   "eskiSavasBasinaYuzde": 0.22
+  },
+  "nisanci": {
+   "eski": 0.0,
+   "yeni": 1.41,
+   "yeniSavasBasinaYuzde": 2.6,
+   "eskiSavasBasinaYuzde": 0
+  },
+  "otaci": {
+   "eski": 0.75,
+   "yeni": 2.14,
+   "yeniSavasBasinaYuzde": 3.96,
+   "eskiSavasBasinaYuzde": 1.4
+  },
+  "sur": {
+   "eski": 0.79,
+   "yeni": 2.83,
+   "yeniSavasBasinaYuzde": 5.24,
+   "eskiSavasBasinaYuzde": 1.46
+  },
+  "yaran": {
+   "eski": 0.0,
+   "yeni": 1.17,
+   "yeniSavasBasinaYuzde": 2.17,
+   "eskiSavasBasinaYuzde": 0
+  }
+ },
+ "yolYayilimiYeni": 3.23,
+ "yolYayilimiEski": 1.46
+}

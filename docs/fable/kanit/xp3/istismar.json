@@ -1,0 +1,81 @@
+{
+ "esya": 8376,
+ "dongu": {
+  "1a yapay→yapay": {
+   "enBuyukKar": -3,
+   "ornek": {
+    "b": "w:sword:0",
+    "g": 0,
+    "p": 1,
+    "f": "ocak",
+    "ask": 42,
+    "bid": 42
+   },
+   "n": 16200
+  },
+  "1b yapay→Tüccar": {
+   "enBuyukKar": -32,
+   "ornek": {
+    "b": "w:sword:0",
+    "g": 0,
+    "p": 1,
+    "ask": 42,
+    "sell": 10
+   },
+   "n": 16752
+  },
+  "2a Tüccar→Tüccar": {
+   "enBuyukKar": -75,
+   "ornek": {
+    "b": "w:sword:0",
+    "buy": 85,
+    "sell": 10
+   },
+   "n": 387
+  },
+  "2b Tüccar→yapay": {
+   "enBuyukKar": -46,
+   "ornek": {
+    "b": "w:sword:0",
+    "f": "ocak",
+    "buy": 85,
+    "bid": 42
+   },
+   "n": 774
+  },
+  "3 Tüccar→Örs→yapay": {
+   "enBuyukKar": -616,
+   "ornek": {
+    "b": "w:sword:0",
+    "f": "sancak",
+    "plus": 2,
+    "maliyet": 895,
+    "bid": 294
+   },
+   "n": 4644
+  }
+ },
+ "uyari": [],
+ "oranlar": {
+  "madenAkce": "1 cevher → 3 akçe",
+  "madenTas0": "60 cevher → 1 Kaba (= 180 akçe karşılığı)",
+  "tasUretim": [
+   "Kaba Bileği Taşı: 10 toz + 200 akçe (Tüccar tozuyla 650 akçe)",
+   "İnce Bileği Taşı: 30 toz + 800 akçe (Tüccar tozuyla 2150 akçe)",
+   "Usta Bileği Taşı: 90 toz + 3000 akçe (Tüccar tozuyla 7050 akçe)"
+  ],
+  "tuccarTas0": 1500,
+  "tuccarToz": 45,
+  "tersYol": "taş, toz, cevher, nişan ve yakut akçeye ya da birbirine geri çevrilemez (game.js/world.js/clanrules.js eylem listesinde yok)",
+  "obaDukkani": [
+   "tas0: 30 nişan, haftada 10",
+   "erzak: 50 nişan, haftada 7",
+   "tas1: 60 nişan, haftada 6",
+   "muska: 120 nişan, haftada 3",
+   "muhur: 150 nişan, haftada 2",
+   "tas2: 250 nişan, haftada 2"
+  ],
+  "bagis": "100 akçe → 1 nişan; günlük sınır 20000"
+ },
+ "sonuc": "kârlı kapalı döngü yok"
+}
