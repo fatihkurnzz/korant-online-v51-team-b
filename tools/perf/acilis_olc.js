@@ -1,6 +1,6 @@
 // Mobil açılış ölçümü (docs/fable/PERFORMANS.md "Ölçüm koşulları"). Tarayıcı EMÜLASYONUDUR; gerçek telefon ölçümü değildir.
 // Kullanım: NODE_PATH=/opt/npm-tools/node_modules node tools/perf/acilis_olc.js <URL> <çıktı.json> [tekrar=3]
-//   Ortam: AG=yavas4g|yok  CPU=4  VW=667x375  ETIKET=...
+//   Ortam: AG=yavas4g|yok  CPU=4  VW=667x375  ETIKET=...  GERCEK_TIK=1 (ilk ekran düğmesine gerçek fare tıklaması)
 // Koşullar (AG=yavas4g): iniş 1,6 Mbit/sn (200 000 B/sn), çıkış 750 kbit/sn (93 750 B/sn), istek başına gecikme 150 ms (CDP
 // Network.emulateNetworkConditions; Lighthouse "yavaş 4G" ile aynı değerler), CPU 4× yavaşlatma (Emulation.setCPUThrottlingRate),
 // 667×375 görüntü alanı, dpr 1. Servis çalışanı engelli (HTTP önbelleği ölçülür). Her tekrar YENİ bağlamda: soğuk açılış (boş HTTP
@@ -50,7 +50,10 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   R.fcp_ms = pnav.fcp; R.dcl_ms = pnav.dcl; R.ilk_ekran_perf_ms = pnav.simdi; // perf.now() saatiyle (gezinme başından)
   const ilkEkranW = t0w + (Date.now() - t0) / 1000; // yaklaşık (duvar saati) — şelalede ilk ekran çizgisi
   const anIlk = await p.evaluate(() => performance.now());
-  await p.evaluate(() => { document.querySelector('.sv-go')?.click(); document.querySelector('.ld-go')?.click(); });
+  // GERCEK_TIK=1: sunucu seçimi düğmesine gerçek fare tıklaması (kullanıcı etkinleşmesi doğar: navigator.userActivation, ses kilidi);
+  // varsayılan: betikle .click() (önceki ölçümlerle aynı yöntem)
+  if (process.env.GERCEK_TIK === '1') await p.click('.sv-go, .ld-go', { timeout: 5000 }).catch(() => {});
+  else await p.evaluate(() => { document.querySelector('.sv-go')?.click(); document.querySelector('.ld-go')?.click(); });
   for (let i = 0; i < 6000 && !(await p.$('#tkenter')); i++) { await p.evaluate(() => { const g = document.querySelector('.ld-go'), s = document.querySelector('.sv-go'); if (g?.offsetParent) g.click(); if (s?.offsetParent && !s.disabled) s.click(); }).catch(() => 0); await p.waitForTimeout(50); }
   R.karakter_ms = Date.now() - t0;
   const t1 = Date.now();

@@ -8,7 +8,8 @@ const BURASI = dirname(fileURLToPath(import.meta.url));
 export const OYUN = resolve(process.argv[2] || join(BURASI, '..', '..', 'oyun-son'));
 export const al = f => import(pathToFileURL(join(OYUN, f)).href);
 export const oku = f => readFileSync(join(OYUN, f), 'utf8');
-export const listele = d => readdirSync(join(OYUN, d)).filter(f => f.endsWith('.js')).map(f => `${d}/${f}`);
+// pk-<ad>-<karma>.js: kaynaklardan üretilmiş küçültülmüş paketler (docs/fable/PERFORMANS.md) — içerikleri zaten kaynak modüllerde denetlenir
+export const listele = d => readdirSync(join(OYUN, d)).filter(f => f.endsWith('.js') && !/^pk-[a-z]+-[0-9a-f]{10}\.js$/.test(f)).map(f => `${d}/${f}`);
 
 export function sayac(ad) {
   const S = { ad, denetlenen: 0, kaldi: [], uyari: [] };
