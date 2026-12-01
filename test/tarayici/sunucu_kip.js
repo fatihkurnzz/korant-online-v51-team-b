@@ -42,7 +42,9 @@ const KOK = path.resolve(__dirname, '..', '..');
     const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
     const C = (src, arg) => p.evaluate(async ([src, arg]) => { const C = await import('/js/ui-core.js'); const A = await import('/js/api.js'); return await (new Function('C', 'A', 'arg', 'return (' + src + ')(C, A, arg)'))(C, A, arg); }, [src, arg]);
     const durum = () => C(`(C, A) => ({ akce: A.S.akce, xp: A.S.xp, lvl: A.S.lvl, battles: A.S.stats?.battles, rating: A.S.arena?.rating, battle: A.S.battle ? A.S.battle.mode || 'pve' : null })`);
-    const sonuc = async (ms) => { await p.waitForTimeout(+(process.env.ILK_BEKLE || 12000)); for (let i = 0; i < ms / 1000; i++) { await p.waitForTimeout(1000); if (await p.evaluate(() => !!document.querySelector('.p25bres'))) return true; } return false; };
+    // B-28: sn SANİYEDİR. Eskiden `i < ms / 1000` yazılıydı ve çağıran saniye (150) verdiği için döngü bir kez dönüyordu: arayüz savaşı
+    // için toplam ~18 sn bekleniyor, yüklü makinede ~45 sn süren 8 hamlelik savaş "askıda" sanılıyordu (B-28'in kök nedeni).
+    const sonuc = async (sn) => { await p.waitForTimeout(+(process.env.ILK_BEKLE || 12000)); for (let i = 0; i < sn; i++) { await p.waitForTimeout(1000); if (await p.evaluate(() => !!document.querySelector('.p25bres'))) return true; } return false; };
 
     // 1) açılış → sunucu seç → hesap aç
     await p.goto(base + '/' + (process.env.GFX ? '?gfx=' + process.env.GFX : '')); await p.waitForTimeout(2500);
@@ -69,8 +71,8 @@ const KOK = path.resolve(__dirname, '..', '..');
     ok('baskent', await p.evaluate(() => /baskent|capital/.test(document.documentElement.dataset.place || '') || !!document.querySelector('#hud')));
 
     // Savaş sürücüsü (sayfa içinde, istemcinin kendi api.js'i ve motoru ile): battle.start → her hamle battle.act (sunucu
-    // nonce'u döner) → battle.finish. Arayüz canlandırmasıyla oynatma UI_SAVAS=1 ile ayrıca denenir (bkz. SON_EKSIKLER.md: sunucu
-    // kipinde canlandırma başsız Chromium'da çoğu koşuda 1-3 hamleden sonra askıda kalıyor; yerel kipte aynı akış geçiyor).
+    // nonce'u döner) → battle.finish. Arayüz canlandırmasıyla oynatma UI_SAVAS=1 ile ayrıca denenir; ardışık arayüz savaşları için
+    // test/tarayici/sunucu_kip_arayuz.js (B-28: "askı" testin bekleme süresi hatasıydı, bkz. sonuc).
     const savas = args => p.evaluate(async args => {
       const A = await import('/js/api.js'); const { Battle } = await import('/shared/battle.js');
       const b = (await A.act('battle.start', args)).battle;
@@ -121,7 +123,9 @@ const KOK = path.resolve(__dirname, '..', '..');
       ok('arena_sonuc', R.savas.arena_ui || ['A', 'B', 'D'].includes(R.savas.arena_surucu?.sonuc));
       ok('arena_hamleler_sunucuda', R.savas.arena.battle_act >= 1 && R.savas.arena.battle_act_ok === R.savas.arena.battle_act);
       ok('arena_finish_kabul', R.savas.arena.battle_finish === 1 && R.savas.arena.battle_finish_ok === 1);
-      ok('arena_puan_islendi', sp.arena && sp.arena.rating !== m0.rating && m1.rating === sp.arena.rating && sp.battle == null);
+      // yenilgide puan düşmez (shared/pvp.js ARENA_PTS.kLoss = 0): zaferde artmalı, yenilgide/berabere aynı kalmalı; arayüz yolunda sonuç bilinmez (≥)
+      const kaz = R.savas.arena_surucu?.sonuc; R.savas.arena.sonuc = kaz || 'arayuz';
+      ok('arena_puan_islendi', sp.arena && m1.rating === sp.arena.rating && sp.battle == null && (kaz === 'A' ? sp.arena.rating > m0.rating : kaz ? sp.arena.rating === m0.rating : sp.arena.rating >= m0.rating));
       await C(`C => { const m = document.querySelector('#modal'); if (m) { m.hidden = true; m.innerHTML = ''; } C.closeWin(true); C.ACT.hub(); }`); await p.waitForTimeout(2000);
     }
 

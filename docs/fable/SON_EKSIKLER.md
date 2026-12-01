@@ -8,7 +8,7 @@ Dışarıdan bir çalışma da makineyi kullanıyordu.
 |---|---|---|
 | 1 | P35'in 14 açık kusuru (B-22) | **Yapıldı.** 6 arayüz kusuru × 2 halk düzeltildi. Kalan 2 kayıt Yashka'ydı (madde 2). |
 | 2 | Şaman Yashka portresi (B-23) | **Yapıldı.** Kanıta dayalı tek kimlik seçildi, öğretici orman ona uyduruldu. |
-| 3 | Sunucu kipinde uçtan uca tarayıcı testi | **Yapıldı, sınırlı.** Kalıcı test geçiyor. Savaşlar test içinden istemcinin kendi `api.js`'i ve motoruyla oynatılıyor. Arayüzden (canlandırmalı) oynanan savaş sunucu kipinde takılıyor: yeni bulgu **B-28**. Kristal ortak odasında savaş hamlesi **denenmedi**. |
+| 3 | Sunucu kipinde uçtan uca tarayıcı testi | **Yapıldı, sınırlı.** Kalıcı test geçiyor. Savaşlar test içinden istemcinin kendi `api.js`'i ve motoruyla oynatılıyor. Arayüzden (canlandırmalı) oynanan savaş da geçiyor (`sunucu_kip_arayuz.js` 6/6). **B-28** bir test hatasıydı, kapandı. Kristal ortak odasında savaş hamlesi **denenmedi**. |
 | 4 | İstemci performans ölçümü | **Yapıldı (yalnız rapor).** Bellek sızıntısı yok. Yavaş ağda açılış uzun ama küçük bir düzeltmeyle giderilemiyor. |
 | 5 | Küçük güvenlik notları (B-25) | **Büyük kısmı yapıldı.** 413, IP+ad kilidi, ölü kodun kaldırılması tamam. Kayıtta ad sayımı yalnız sınırlandı. |
 | 6 | İngilizce kalanlar | **Görünen ekranlarda yapıldı.** Kaba derlemde ~2000 Türkçe parça kalıyor (geç oyun ekranları ve kayıtlar). |
@@ -74,16 +74,19 @@ Doğrulananlar (son koşu `kanit/son/sunucu_kip/sunucu_kip_gecti.json`, 18/18 ad
 
 **Sınır:** Testteki savaşları sayfa içinden istemcinin kendi `api.js` `act()`'i ve `shared/battle.js` motoru oynatıyor. Ağ kaydı
 gerçek, oyuncunun yolu ile aynı. Ama canlandırmalı arayüz bu yoldan geçmiyor. Arayüz yolu `UI_SAVAS=1` ile ayrıca deneniyor.
-**Yeni bulgu B-28 (P2, açık):** sunucu kipinde arayüzden (OTO) oynanan savaş, başsız Chromium'da yaklaşık 12 denemenin 11'inde 1–3
-hamleden sonra canlandırmanın ortasında askıda kaldı. Yalnız 1 deneme sonuna dek gitti (8 hamle, ödül işlendi). Tanı için yaptıklarım:
-- Aynı akış yerel kipte 2/2 geçti. Oyun sunucusunun statik yolundan `?local=1` ile de geçti. Yani sorun API yolunda.
-- Sunucu aynı süreçte de ayrı süreçte de aynı. Konsol hatası, işlenmeyen söz reddi ve bekleyen istek yok. `requestAnimationFrame` (~22/sn)
-  ve `clock` ilerliyor. `world.token` değişmiyor (`clearScene` savaştan sonra çağrılmıyor). Yeni tween'ler çözülüyor ve `act('ping')`
-  140 ms'de dönüyor.
-- Takıldığı yer koşudan koşuya değişiyor: `await step` (sonraki `battle.act` hiç gönderilmiyor) ya da melee `wait/moveTo`.
-
-Kök neden bulunamadı. Tanı amaçlı geçici izler geri alındı. Gerçek cihazda sunucu kipinde birkaç savaş oynanarak doğrulanmalı.
-Gerçek oyuncuyu etkiliyorsa P1'dir.
+**B-28 (kapandı, oyun kusuru değil; 1 Ara):** sunucu kipinde arayüzden (OTO) oynanan savaşın "1–3 hamleden sonra askıda kalması"
+testin bekleme hatasıydı. `test/tarayici/sunucu_kip.js` içindeki `sonuc(ms)` döngüsü `i < ms / 1000` idi; çağıran saniye verdiği için
+(150 → 0,15) döngü bir kez dönüyor, arayüz savaşına toplam ~18 sn tanınıyordu. Yüklü 2 çekirdekli makinede canlandırmalı 8–10 hamlelik
+savaş 40–58 sn sürüyor (~5–6 sn/hamle). Test 3–4 hamle görüp vazgeçiyor, sayfa içi sürücüyle yeni `battle.start` gönderiyor ("Önce devam
+eden savaşı bitir") ve Meydan için sunucuyu durduruyordu. Bu yüzden sonraki `battle.act` "hiç gönderilmiyor" gibi görünüyordu.
+- Ölçüm (askı sanılan anda, 3 sn arayla): motor saati ~2,9 sn, kare sayacı ~22/sn ilerliyor. Tween dizisindeki öğeler değişiyor (eski
+  tween takılmıyor). `api.js` kuyruğunda bekleyen işlem yok. `clearTweens` savaş içinde çağrılmıyor. Tween `update` istisnası yok.
+  Varsayımlar 1–5 bu ölçümlerle elendi.
+- Düzeltme: `sonuc(sn)` saniye birimine çevrildi. `arena_puan_islendi` yenilgide puanın değişmemesini kabul ediyor (`ARENA_PTS.kLoss = 0`;
+  eski koşul yenilgide yanlışlıkla düşüyordu).
+- Yeni kalıcı test `test/tarayici/sunucu_kip_arayuz.js`: arayüzden OTO, 4 PvE + 2 Meydan ardışık savaş. İlerleme sayacı tutar
+  (90 sn yeni `battle.act` yoksa askı). Sonuç **6/6** (yük ortalaması ~7). `sunucu_kip.js` varsayılan ve `UI_SAVAS=1` ile geçti.
+- Oyun kodunda değişiklik gerekmedi. Gerçek cihazda sunucu kipinde bir savaş yine de oynanmalı.
 
 ## 4. İstemci performans ölçümü
 
@@ -152,7 +155,7 @@ adres başına API freni (25 istek/sn) ve adres başına 60 hatalı giriş/15 dk
 
 ## Kalan riskler
 
-1. **B-28** sunucu kipinde arayüz savaşının askıda kalması: kök neden bilinmiyor, gerçek cihazda doğrulanmalı.
+1. ~~B-28~~ kapandı (test bekleme hatası). Sunucu kipinde gerçek cihazda bir savaş yine de oynanmalı.
 2. Kristal Nöbeti ortak oda savaşı tarayıcıda hiç oynanmadı (zamanlanmış başlangıç).
 3. Yavaş mobil ağda ilk açılış ~76 sn. Paketleme gerekir.
 4. Kayıtta kullanıcı adı varlığı hâlâ öğrenilebiliyor (6/saat/adres ile sınırlı).

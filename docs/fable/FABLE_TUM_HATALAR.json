@@ -237,11 +237,13 @@
   },
   {
    "id": "B-28",
-   "onem": "P2",
+   "onem": "P2 (test hatası; oyun kusuru değil)",
    "alan": "istemci/sunucu kipi",
    "bulgu": "Sunucu kipinde (DD_LOCAL=false, kör tohum) arayüzden oynanan savaş başsız Chromium'da çoğu koşuda 1–3 hamleden sonra canlandırmanın ortasında askıda kalıyor (sonraki battle.act gönderilmiyor; konsol/JS hatası yok; aynı akış yerel kipte ve oyun sunucusunun statik yolundan ?local=1 ile geçiyor). Yaklaşık 12 denemeden yalnız 1'i sonuna dek gitti.",
-   "kanit": "SON_EKSIKLER.md §3 (tanı adımları), test/tarayici/sunucu_kip.js UI_SAVAS=1",
-   "durum": "AÇIK (kök neden bulunamadı; gerçek cihazda doğrulanmalı)"
+   "kanit": "sunucu_kip_arayuz.js 6/6 (yük ortalaması ~7, savaş başına 40–58 sn, ağ/konsol hatası yok); sunucu_kip.js varsayılan ve UI_SAVAS=1 geçti; yerel duman.js geçti. Önceki tanı: SON_EKSIKLER.md §3.",
+   "durum": "KAPANDI (oyun kodunda değişiklik gerekmedi; test düzeltildi). Gerçek cihazda sunucu kipi savaşı yine de bir kez oynanmalı.",
+   "kok_neden": "Oyunda kusur yok; askı TESTİN bekleme süresiydi. test/tarayici/sunucu_kip.js `sonuc(ms)` döngüsü `i < ms / 1000` idi, çağıran ise saniye veriyordu (UI_SAVAS_S=150 → 0,15 → döngü bir kez döner). Arayüz savaşı için toplam ~18 sn (5 + ILK_BEKLE 12 + 1) bekleniyordu; yüklü 2 çekirdekli makinede canlandırmalı 8–10 hamlelik savaş 40–58 sn sürüyor (~5–6 sn/hamle). Test bu sürede 3–4 hamle görüp 'bitmedi' diyor, ardından sayfa içi sürücü battle.start gönderiyor ('Önce devam eden savaşı bitir'), Meydan için sunucuyu durduruyordu: arayüz savaşının sonraki battle.act'i bu yüzden 'gönderilmiyor' görünüyordu. Ölçüm: askı anında motor saati 3 sn'de ~2,9 sn, kare sayacı ~22/sn ilerliyor; tween dizisindeki öğeler değişiyor (eski tween takılmıyor); api.js kuyruğunda bekleyen işlem yok, clearTweens savaş içinde çağrılmıyor, tween update istisnası yok.",
+   "duzeltme": "test/tarayici/sunucu_kip.js: sonuc(sn) saniye birimine çevrildi; arena_puan_islendi yenilgide puanın değişmemesini kabul ediyor (ARENA_PTS.kLoss = 0). Yeni kalıcı test test/tarayici/sunucu_kip_arayuz.js: arayüzden OTO, 4 PvE + 2 Meydan ardışık savaş, ilerleme sayacıyla 90 sn askı eşiği."
   }
  ]
 }
