@@ -1,0 +1,142 @@
+{
+ "bootstrap": 4000,
+ "rng_seed": 20261201,
+ "hucreler": [
+  {
+   "L": 61,
+   "tur": "uzmanlik",
+   "ad": "sur",
+   "orijinal_n200": 36.86,
+   "faz1_N1000": {
+    "nokta": 37.589285714285715,
+    "ga": [
+     36.878571428571426,
+     38.294687499999995
+    ],
+    "se_bootstrap": 0.3556379012377524,
+    "se_analitik": 0.35710487070971597,
+    "tohum": 1000,
+    "savas": 56000,
+    "zafer_pct": 37.56428571428572,
+    "beraberlik_pct": 0.05,
+    "band": [
+     44,
+     54
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  },
+  {
+   "L": 61,
+   "tur": "esleme",
+   "ad": [
+    "sur",
+    "yaran",
+    "rare7"
+   ],
+   "orijinal_n200": 23.6,
+   "faz1_N1000": {
+    "nokta": 26.175,
+    "ga": [
+     24.3,
+     28.025
+    ],
+    "se_bootstrap": 0.9621444248055921,
+    "se_analitik": 0.981813797689426,
+    "tohum": 1000,
+    "savas": 4000,
+    "zafer_pct": 26.15,
+    "beraberlik_pct": 0.05,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "belirsiz"
+   }
+  },
+  {
+   "L": 61,
+   "tur": "esleme",
+   "ad": [
+    "sur",
+    "agu",
+    "rare7"
+   ],
+   "orijinal_n200": 23.0,
+   "faz1_N1000": {
+    "nokta": 25.7,
+    "ga": [
+     23.75,
+     27.75
+    ],
+    "se_bootstrap": 1.016255497477277,
+    "se_analitik": 1.0200737966199065,
+    "tohum": 1000,
+    "savas": 4000,
+    "zafer_pct": 25.7,
+    "beraberlik_pct": 0.0,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "belirsiz"
+   }
+  },
+  {
+   "L": 61,
+   "tur": "esleme",
+   "ad": [
+    "sur",
+    "otaci",
+    "rare7"
+   ],
+   "orijinal_n200": 24.0,
+   "faz1_N1000": {
+    "nokta": 25.825,
+    "ga": [
+     23.949375,
+     27.7
+    ],
+    "se_bootstrap": 0.965445224601771,
+    "se_analitik": 0.9537316074132067,
+    "tohum": 1000,
+    "savas": 4000,
+    "zafer_pct": 25.8,
+    "beraberlik_pct": 0.05,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "belirsiz"
+   }
+  },
+  {
+   "L": 61,
+   "tur": "esleme",
+   "ad": [
+    "sur",
+    "bozan",
+    "rare7"
+   ],
+   "orijinal_n200": 22.5,
+   "faz1_N1000": {
+    "nokta": 20.2,
+    "ga": [
+     18.55,
+     21.95
+    ],
+    "se_bootstrap": 0.8724843964789714,
+    "se_analitik": 0.874056047387108,
+    "tohum": 1000,
+    "savas": 4000,
+    "zafer_pct": 20.15,
+    "beraberlik_pct": 0.1,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  }
+ ]
+}

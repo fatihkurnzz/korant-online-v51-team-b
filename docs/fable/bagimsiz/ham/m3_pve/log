@@ -1,0 +1,13 @@
+start sancak 22:08:07 load 6.21 5.02 3.46
+exit 0 sancak 22:08:27
+start akin 22:08:27 load 6.67 5.19 3.55
+exit 0 akin 22:08:57
+start hisar 22:08:57 load 7.30 5.48 3.70
+exit 0 hisar 22:09:15
+start avci 22:09:15 load 7.65 5.65 3.79
+exit 0 avci 22:11:17
+start kule 22:11:17 load 9.58 6.95 4.49
+exit 0 kule 22:13:54
+start nobet 22:13:54 load 10.86 8.27 5.36
+exit 0 nobet 22:14:44
+BITTI

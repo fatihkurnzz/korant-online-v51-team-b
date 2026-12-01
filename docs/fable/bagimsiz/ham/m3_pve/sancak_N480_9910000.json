@@ -1,0 +1,52 @@
+{
+  "root": "/home/claude/wt3/v_dogrula/oyun-son",
+  "N": 480,
+  "OFF": 9910000,
+  "checks": 3920,
+  "rows": [
+    {
+      "mode": "banner",
+      "level": 50,
+      "path": "sur",
+      "opponent": "yaran",
+      "q": 0.8,
+      "policy": "equal",
+      "seed_offset": 9910000,
+      "pairs": 480,
+      "battles": 960,
+      "role_pct": 56.56,
+      "role_ci_lo": 53.43,
+      "role_ci_hi": 59.69,
+      "side_pct": 51.35,
+      "side_ci_lo": 48.21,
+      "side_ci_hi": 54.5,
+      "role_point_pass": false,
+      "side_point_pass": true,
+      "draw_pct": 0,
+      "capped": 86,
+      "avg_turns": 182
+    },
+    {
+      "mode": "banner",
+      "level": 65,
+      "path": "sur",
+      "opponent": "yaran",
+      "q": 0.8,
+      "policy": "equal",
+      "seed_offset": 9911000,
+      "pairs": 480,
+      "battles": 960,
+      "role_pct": 49.17,
+      "role_ci_lo": 45.96,
+      "role_ci_hi": 52.37,
+      "side_pct": 50,
+      "side_ci_lo": 46.87,
+      "side_ci_hi": 53.13,
+      "role_point_pass": true,
+      "side_point_pass": true,
+      "draw_pct": 0,
+      "capped": 272,
+      "avg_turns": 215.4
+    }
+  ]
+}

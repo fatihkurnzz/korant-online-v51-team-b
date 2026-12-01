@@ -1,0 +1,178 @@
+{
+ "taban": "http://127.0.0.1:8922",
+ "deneme": 9,
+ "gecen": 9,
+ "sonuc": [
+  {
+   "ad": "1a sahte alanlarla battle.start/finish (hamlesiz kazanç iddiası)",
+   "beklenen": "finish reddedilir; akce/embers/kozp/xp değişmez",
+   "gecti": true,
+   "ayrinti": {
+    "start": {
+     "ok": true,
+     "kor": 1,
+     "seedUyduruk": false
+    },
+    "finish": {
+     "ok": false,
+     "code": "battle-rejected"
+    },
+    "akce": [
+     500,
+     500
+    ],
+    "embers": [
+     0,
+     0
+    ],
+    "kozp": [
+     0,
+     0
+    ],
+    "xp": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "2 aynı battle.finish 20 paralel (+sahte alanlar)",
+   "beklenen": "tam 1 başarılı; akce artışı <= makul tek ödül (1e9 değil); embers/kozp değişmez",
+   "gecti": true,
+   "ayrinti": {
+    "basarili": 1,
+    "kodlar": [
+     "ok",
+     "no-battle"
+    ],
+    "akceFark": 119,
+    "xpFark": 32,
+    "kazandi": true,
+    "battles": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "ad": "3 başkasının savaşına battle.act/finish/abandon (kimlikle)",
+   "beklenen": "B reddedilir (no-battle) ve A'nın savaşı/hamle kaydı değişmez, B'nin kendi savaşı sürer",
+   "gecti": true,
+   "ayrinti": {
+    "r1": "no-battle",
+    "r2": "no-battle",
+    "r3": "no-battle",
+    "r4": "no-battle",
+    "aAct": true,
+    "aSavasSuruyor": true,
+    "bKendiSavasi": true,
+    "idler": [
+     3,
+     1
+    ],
+    "kimlikCakisma": false
+   }
+  },
+  {
+   "ad": "4 eksi/anormal miktarlı satın alma ve harcama (99 çağrı)",
+   "beklenen": "hiçbiri kabul edilmez, 5xx yok, akce/yakut değişmez",
+   "gecti": true,
+   "ayrinti": {
+    "cagri": 99,
+    "kabul": [],
+    "akce": [
+     619,
+     619
+    ],
+    "yakut": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "ad": "4b 20 paralel npc.pot (çift harcama)",
+   "beklenen": "20 isteğin yalnız bakiyenin yettiği kadarı başarılı (1<=n<20); harcanan akçe = başarılı sayı x fiyat; mal artışı = başarılı sayı; bakiye >= 0",
+   "gecti": true,
+   "ayrinti": {
+    "fiyat": 15,
+    "fiyatPk": 150,
+    "paket": 10,
+    "basarili": 4,
+    "harcanan": 600,
+    "malArtisi": 4,
+    "akce": [
+     604,
+     4
+    ],
+    "kodlar": [
+     "no-akce",
+     "ok"
+    ]
+   }
+  },
+  {
+   "ad": "5a uydurma/boş/kırpılmış/değiştirilmiş jeton",
+   "beklenen": "hepsi 401",
+   "gecti": true,
+   "ayrinti": {
+    "sn": [
+     [
+      "uydurma jeton",
+      401,
+      false
+     ],
+     [
+      "boş",
+      401,
+      false
+     ],
+     [
+      "kısaltılmış",
+      401,
+      false
+     ],
+     [
+      "bir karakteri değişmiş",
+      401,
+      false
+     ],
+     [
+      "SQL benzeri",
+      401,
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "5b çıkış yapılmış jeton",
+   "beklenen": "çıkıştan sonra 401",
+   "gecti": true,
+   "ayrinti": {
+    "once": 200,
+    "sonra": 401
+   }
+  },
+  {
+   "ad": "5c şifre değişince eski jeton",
+   "beklenen": "şifre değişimi başarılıysa eski oturumlar 401 (başarısızsa değişim reddi kaydedilir)",
+   "gecti": true,
+   "ayrinti": {
+    "sifreDegisim": true,
+    "eskiJeton": 401,
+    "degisimJetonu": 401
+   }
+  },
+  {
+   "ad": "5d B jetonuyla A karakterini seçme",
+   "beklenen": "reddedilir; B kendi karakterinde kalır",
+   "gecti": true,
+   "ayrinti": {
+    "sel": false,
+    "kod": "no-char",
+    "bAdi": "atak2iqtq2"
+   }
+  }
+ ]
+}

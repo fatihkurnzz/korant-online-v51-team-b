@@ -1,0 +1,6 @@
+siege 40 q0.3                sur:0 yaran:0 agu:0 nisanci:0 otaci:0 bozan:0 alaz:12.5 boran:0  | yayılım 13
+siege 40 q0.8                sur:37.5 yaran:37.5 agu:25 nisanci:45.8 otaci:37.5 bozan:29.2 alaz:33.3 boran:37.5  | yayılım 21
+siege 50 q0.3                sur:0 yaran:0 agu:0 nisanci:0 otaci:0 bozan:0 alaz:4.2 boran:4.2  | yayılım 4
+siege 50 q0.8                sur:70.8 yaran:62.5 agu:70.8 nisanci:70.8 otaci:58.3 bozan:33.3 alaz:37.5 boran:58.3  | yayılım 38
+siege 65 q0.3                sur:0 yaran:0 agu:4.2 nisanci:0 otaci:12.5 bozan:16.7 alaz:12.5 boran:0  | yayılım 17 CAP
+siege 65 q0.8                sur:75 yaran:75 agu:62.5 nisanci:62.5 otaci:54.2 bozan:62.5 alaz:70.8 boran:54.2  | yayılım 21 CAP

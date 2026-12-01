@@ -1,0 +1,1 @@
+{"totalCells":4,"rolePass":3,"sidePass":3,"checks":1968}

@@ -1,0 +1,2 @@
+Sv 25 standard4 F=cur sur:51 yaran:53 agu:56 nisanci:51 otaci:64 bozan:56 alaz:59 boran:48
+Sv 40 standard4 F=cur sur:50 yaran:55 agu:52 nisanci:58 otaci:55 bozan:53 alaz:43 boran:55

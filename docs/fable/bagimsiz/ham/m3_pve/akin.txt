@@ -1,0 +1,9 @@
+akin 30 standard4           sur:100 yaran:100 agu:100 nisanci:87.5 otaci:100 bozan:75 alaz:100 boran:93.8  | yayılım 25
+akin 30 rare5               sur:100 yaran:100 agu:100 nisanci:100 otaci:100 bozan:100 alaz:100 boran:100  | yayılım 0
+akin 30 rare7               sur:100 yaran:100 agu:100 nisanci:100 otaci:100 bozan:100 alaz:100 boran:100  | yayılım 0
+akin 50 standard4           sur:100 yaran:56.3 agu:81.3 nisanci:81.3 otaci:100 bozan:81.3 alaz:87.5 boran:68.8  | yayılım 44
+akin 50 rare5               sur:100 yaran:100 agu:100 nisanci:100 otaci:100 bozan:100 alaz:100 boran:100  | yayılım 0
+akin 50 rare7               sur:100 yaran:100 agu:100 nisanci:100 otaci:100 bozan:100 alaz:100 boran:100  | yayılım 0
+akin 65 standard4           sur:93.8 yaran:93.8 agu:100 nisanci:100 otaci:93.8 bozan:100 alaz:56.3 boran:81.3  | yayılım 44 CAP
+akin 65 rare5               sur:100 yaran:100 agu:100 nisanci:100 otaci:100 bozan:100 alaz:100 boran:100  | yayılım 0
+akin 65 rare7               sur:100 yaran:100 agu:100 nisanci:100 otaci:100 bozan:100 alaz:100 boran:100  | yayılım 0

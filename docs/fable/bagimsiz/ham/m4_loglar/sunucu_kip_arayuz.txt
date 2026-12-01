@@ -1,0 +1,21 @@
+{"ad":"pve1","bitti":true,"hamle":8,"sn":47}
+{"ad":"pve2","bitti":true,"hamle":8,"sn":56}
+{"ad":"pve3","bitti":true,"hamle":10,"sn":68}
+{"ad":"pve4","bitti":true,"hamle":10,"sn":61}
+{"ad":"arena1","bitti":true,"hamle":7,"sn":31}
+{"ad":"arena2","bitti":true,"hamle":3,"sn":19}
+{
+ "gecti": true,
+ "gecen": 6,
+ "toplam": 6,
+ "savaslar": [
+  "pve1:bitti(8 hamle, 47 sn)",
+  "pve2:bitti(8 hamle, 56 sn)",
+  "pve3:bitti(10 hamle, 68 sn)",
+  "pve4:bitti(10 hamle, 61 sn)",
+  "arena1:bitti(7 hamle, 31 sn)",
+  "arena2:bitti(3 hamle, 19 sn)"
+ ],
+ "ag_hata": [],
+ "err": []
+}

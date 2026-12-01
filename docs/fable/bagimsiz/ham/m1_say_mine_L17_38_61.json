@@ -1,0 +1,260 @@
+{
+ "seviye_sayisi": 3,
+ "toplam_savas": 134400,
+ "ihlal_sayisi": 5,
+ "ihlaller": [
+  [
+   61,
+   "uzmanlik:sur",
+   "skor",
+   36.86,
+   [
+    44,
+    54
+   ]
+  ],
+  [
+   61,
+   "sert_esleme",
+   "sur-yaran/rare7",
+   23.6
+  ],
+  [
+   61,
+   "sert_esleme",
+   "sur-agu/rare7",
+   23.0
+  ],
+  [
+   61,
+   "sert_esleme",
+   "sur-otaci/rare7",
+   24.0
+  ],
+  [
+   61,
+   "sert_esleme",
+   "sur-bozan/rare7",
+   22.5
+  ]
+ ],
+ "bilgi_ilk_hamle_halk_bandi_disi": [],
+ "seviyeler": {
+  "17": {
+   "savas": 44800,
+   "maxTur": 22,
+   "uzmanlik": {
+    "sur": {
+     "skor": 50.37,
+     "zafer": 50.29,
+     "ber": 0.16,
+     "n": 11200,
+     "ihlal": []
+    },
+    "yaran": {
+     "skor": 54.14,
+     "zafer": 54.05,
+     "ber": 0.18,
+     "n": 11200,
+     "ihlal": []
+    },
+    "agu": {
+     "skor": 53.19,
+     "zafer": 53.11,
+     "ber": 0.16,
+     "n": 11200,
+     "ihlal": []
+    },
+    "nisanci": {
+     "skor": 53.46,
+     "zafer": 53.43,
+     "ber": 0.05,
+     "n": 11200,
+     "ihlal": []
+    },
+    "otaci": {
+     "skor": 43.27,
+     "zafer": 43.21,
+     "ber": 0.11,
+     "n": 11200,
+     "ihlal": []
+    },
+    "bozan": {
+     "skor": 47.38,
+     "zafer": 47.32,
+     "ber": 0.11,
+     "n": 11200,
+     "ihlal": []
+    },
+    "alaz": {
+     "skor": 51.2,
+     "zafer": 51.14,
+     "ber": 0.11,
+     "n": 11200,
+     "ihlal": []
+    },
+    "boran": {
+     "skor": 47.01,
+     "zafer": 46.96,
+     "ber": 0.09,
+     "n": 11200,
+     "ihlal": []
+    }
+   },
+   "esleme": 56,
+   "sert_ihlal": 0,
+   "tercih_ihlal_bilgi": 2,
+   "minTohumCifti": 200,
+   "genel_ber": 0.12,
+   "ilk_hamle": 47.52,
+   "sancak_skor": 50.0
+  },
+  "38": {
+   "savas": 44800,
+   "maxTur": 26,
+   "uzmanlik": {
+    "sur": {
+     "skor": 49.35,
+     "zafer": 49.34,
+     "ber": 0.02,
+     "n": 11200,
+     "ihlal": []
+    },
+    "yaran": {
+     "skor": 53.66,
+     "zafer": 53.62,
+     "ber": 0.07,
+     "n": 11200,
+     "ihlal": []
+    },
+    "agu": {
+     "skor": 55.24,
+     "zafer": 55.21,
+     "ber": 0.05,
+     "n": 11200,
+     "ihlal": []
+    },
+    "nisanci": {
+     "skor": 50.12,
+     "zafer": 50.07,
+     "ber": 0.11,
+     "n": 11200,
+     "ihlal": []
+    },
+    "otaci": {
+     "skor": 43.88,
+     "zafer": 43.84,
+     "ber": 0.07,
+     "n": 11200,
+     "ihlal": []
+    },
+    "bozan": {
+     "skor": 48.68,
+     "zafer": 48.62,
+     "ber": 0.11,
+     "n": 11200,
+     "ihlal": []
+    },
+    "alaz": {
+     "skor": 48.54,
+     "zafer": 48.48,
+     "ber": 0.11,
+     "n": 11200,
+     "ihlal": []
+    },
+    "boran": {
+     "skor": 50.54,
+     "zafer": 50.5,
+     "ber": 0.07,
+     "n": 11200,
+     "ihlal": []
+    }
+   },
+   "esleme": 56,
+   "sert_ihlal": 0,
+   "tercih_ihlal_bilgi": 2,
+   "minTohumCifti": 200,
+   "genel_ber": 0.08,
+   "ilk_hamle": 49.14,
+   "sancak_skor": 50.0
+  },
+  "61": {
+   "savas": 44800,
+   "maxTur": 32,
+   "uzmanlik": {
+    "sur": {
+     "skor": 36.86,
+     "zafer": 36.82,
+     "ber": 0.07,
+     "n": 11200,
+     "ihlal": [
+      [
+       "skor",
+       36.86,
+       [
+        44,
+        54
+       ]
+      ]
+     ]
+    },
+    "yaran": {
+     "skor": 53.93,
+     "zafer": 53.91,
+     "ber": 0.04,
+     "n": 11200,
+     "ihlal": []
+    },
+    "agu": {
+     "skor": 56.19,
+     "zafer": 56.16,
+     "ber": 0.05,
+     "n": 11200,
+     "ihlal": []
+    },
+    "nisanci": {
+     "skor": 51.66,
+     "zafer": 51.64,
+     "ber": 0.04,
+     "n": 11200,
+     "ihlal": []
+    },
+    "otaci": {
+     "skor": 45.37,
+     "zafer": 45.36,
+     "ber": 0.02,
+     "n": 11200,
+     "ihlal": []
+    },
+    "bozan": {
+     "skor": 48.72,
+     "zafer": 48.7,
+     "ber": 0.05,
+     "n": 11200,
+     "ihlal": []
+    },
+    "alaz": {
+     "skor": 54.76,
+     "zafer": 54.75,
+     "ber": 0.02,
+     "n": 11200,
+     "ihlal": []
+    },
+    "boran": {
+     "skor": 52.52,
+     "zafer": 52.5,
+     "ber": 0.04,
+     "n": 11200,
+     "ihlal": []
+    }
+   },
+   "esleme": 56,
+   "sert_ihlal": 4,
+   "tercih_ihlal_bilgi": 9,
+   "minTohumCifti": 200,
+   "genel_ber": 0.04,
+   "ilk_hamle": 48.08,
+   "sancak_skor": 50.0
+  }
+ }
+}

@@ -1,0 +1,4 @@
+banner L50 sur/yaran q0.8 equal: rol=54.58% [48.9-60.26] taraf=48.75% OK
+banner L65 sur/yaran q0.8 equal: rol=56.25% [49.63-62.87] taraf=44.58% MISS TARAF-MISS
+banner L50 sur/yaran q0.3 equal: rol=48.75% [42.14-55.36] taraf=50.42% OK
+banner L65 sur/yaran q0.3 equal: rol=49.17% [43.14-55.19] taraf=48.33% OK

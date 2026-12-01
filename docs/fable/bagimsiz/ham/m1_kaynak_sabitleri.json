@@ -1,0 +1,50 @@
+{
+ "ENGINE_V": 91,
+ "arena_turnCap": 45,
+ "arena": {
+  "tickets": 10,
+  "refreshMs": 900000,
+  "refreshCost": 100,
+  "turnCap": 45
+ },
+ "sinif_sayisi": 4,
+ "sinif": [
+  "warrior",
+  "rogue",
+  "priest",
+  "mage"
+ ],
+ "uzmanlik_sayisi": 8,
+ "uzmanlik": [
+  "sur",
+  "yaran",
+  "agu",
+  "nisanci",
+  "otaci",
+  "bozan",
+  "alaz",
+  "boran"
+ ],
+ "uzmanlik_basina_sinif": {
+  "sur": "warrior",
+  "yaran": "warrior",
+  "agu": "rogue",
+  "nisanci": "rogue",
+  "otaci": "priest",
+  "bozan": "priest",
+  "alaz": "mage",
+  "boran": "mage"
+ },
+ "sinif_set": [
+  "warrior",
+  "rogue",
+  "priest",
+  "mage"
+ ],
+ "ARENA_PTS": {
+  "win": 3,
+  "def": 3,
+  "kLoss": 0,
+  "kLive": 0
+ }
+}
