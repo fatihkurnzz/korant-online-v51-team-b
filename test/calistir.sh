@@ -40,9 +40,10 @@ timeout 120 $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oy
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
   timeout 170 $NODE "$t" "$OYUN" >"$LOG/$b.log" 2>&1 && sonuc "birim/$b" GECTI || sonuc "birim/$b" KALDI; done
 
-# 5a) İçerik verisi denetimi (test/icerik): referans bütünlüğü, iki halk için görev/Destan ulaşılabilirliği, metin↔kural tutarlılığı, ad koruması.
+# 5a) İçerik verisi denetimi (test/icerik): referans bütünlüğü, iki halk için görev/Destan ulaşılabilirliği, metin↔kural tutarlılığı, ad koruması,
+#     Şaman Yashka görsel kimliği (yashka_kimlik: yalnız onaylı yaşlı ork kadın varlıkları; erkek görsel yayında yok).
 #     en_anahtar.mjs yalnız rapordur (js/i18n başka işçinin; bayat EN anahtarları sayılır, başarısızlık sayılmaz).
-for t in butunluk ilerleme metin adlar efekt_animasyon; do
+for t in butunluk ilerleme metin adlar efekt_animasyon yashka_kimlik; do
   timeout 170 $NODE "$KOK/test/icerik/$t.mjs" "$OYUN" >"$LOG/icerik_$t.log" 2>&1 && sonuc "icerik/$t" GECTI || sonuc "icerik/$t" KALDI; done
 timeout 170 $NODE "$KOK/test/icerik/en_anahtar.mjs" "$OYUN" >"$LOG/icerik_en_anahtar.log" 2>&1; printf '%-44s %s\n' "icerik/en_anahtar (rapor)" "$(tail -1 "$LOG/icerik_en_anahtar.log" | cut -c1-120)" | tee -a "$LOG/ozet.txt"
 

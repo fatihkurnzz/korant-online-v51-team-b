@@ -33,6 +33,8 @@ geçmediği yerler arandı. Arama `rg -i yashka` ile yapıldı (`oyun-son/js`, `
 | EN metinleri ve zamirler | Yashka için zamir geçmiyordu | Thrak'ın sözünde kadın zamiri: "…neither an orc's hand nor a human's, *she* says. *Her* bones have grown old…" | `js/i18n/en-ui.js` |
 | 3B otağ (`town.js BUILD.yashka`) | çadır + totem, figür yok | — | kaynak |
 
+> **Güncelleme (2 Ara 2026, `f4/q_yashka`):** aşağıdaki sınırlar `YASHKA_GORSEL_SARTNAME.md`'de kapatıldı ya da şartnameye bağlandı. Varsayılan çarşı fotoğrafına onaylı `npc-yashka` figürü ayrı katman olarak eklendi. Erkek `npc-saman-kragmir` ve eski orman portresi yayın kümesinden çıkarıldı. Savaş çizimi yeni çizim bekliyor. Denetim: `test/icerik/yashka_kimlik.mjs`.
+
 Kalan uyumsuzluk ve sınırlar:
 - **Varsayılan Yemin Pazarı tek parça boyalı fotoğraftır** (P28 kararı, `hub2d.js s2Kur`). Bu sahnede ayrı NPC figürü çizilmez, Yashka'nın
   yerinde yalnız etiket durur (`2_carsi_varsayilan_foto_*.jpg`). Fotoğrafta o noktada belirgin bir Yashka figürü yok. Yeni görsel

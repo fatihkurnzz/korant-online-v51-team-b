@@ -224,8 +224,9 @@ const S2_YER = {
   // Işınlanma Kapısı arkadaki merkez taş kapının üstünde. Resimde iskele/göl yok: Balık Tut sol üstteki şelalenin dibine (en yakın su) taşındı.
   // P29: sahneler/yemin_pazari.webp (1600x893, aynı kompozisyon) — noktalar yeni resimde denetlendi; Balık Tut şelalenin altına (x %25, y %30) çekildi:
   // şelale dibi sol üst HUD'un (ad/can/Premium) altında kalıyor, oraya konunca etiket görünmüyor ve Premium düğmesi tıklamayı alıyordu.
+  // YASHKA (q_yashka): Şaman Yashka etiketi fotoğraftaki ayrı figürünün (S2_CARSI_FIGUR) başının üstünde; eski nokta (1030, 400) boş meşale önüydü.
   carsi: { portal: R2(710, 318, 0), c_taki: R2(105, 445, 0), c_sarf: R2(250, 405, 0), merchant: R2(385, 455, 0), pazar: R2(620, 392, 0), child: R2(600, 520, 0),
-    karaborsa: R2(870, 330, 0), yashka: R2(1030, 400, 0), c_silah: R2(870, 470, 0), c_zirh: R2(1230, 455, 0), pier: R2(344, 230, 0) },
+    karaborsa: R2(870, 330, 0), yashka: R2(762, 405, 0), c_silah: R2(870, 470, 0), c_zirh: R2(1230, 455, 0), pier: R2(344, 230, 0) },
   // P29: Klan Obası = yalnız fotoğraf (sahneler/klan_obasi_<halk>.webp, 1376x768; iki halkta aynı yerleşim). Etiketler yalnız yazı (ikon 0).
   // Işınlanma Kapısı üst ortadaki arka sur kapısında (TALIMAT §3), Hazine sol ortadaki sandıklı bina, Karargâh ortadaki büyük çadır,
   // Sancak bayraklı sol kule, Hisar sağ arka burç, Dükkân sol ortadaki küçük çadır, Salon alt ortadaki çatılı bina, Görev Panosu sağdaki tezgâh çadırı,
@@ -276,4 +277,24 @@ async function s2Kur(yer) {
   const src = klan ? S2_KLAN_BG[f] || S2_KLAN_BG.ocak : alt ? S2_CARSI_BG : S2_BG[f] || S2_BG.ocak;
   layer.innerHTML = `<div class="s2-box s2-foto"><img class="s2-bg" src="${src}" alt="" draggable="false" decoding="async"></div>`;
   s2box = layer.querySelector('.s2-box'); s2Layout();
+  if (alt && !klan) s2Figur(s2box);
+}
+// YASHKA (q_yashka, 2 Ara 2026): Yemin Pazarı fotoğrafında Şaman Yashka'nın AYRI figürü (yaşlı ork kadın). Fotoğrafta o kişi boyalı değil;
+// figür fotoğrafın üstünde ayrı katmandır (fotoğraf değişmez). Konum fotoğraf yüzdesiyle: x = ayak merkezi, y = ayak tabanı, h = boy
+// (fotoğraf yüksekliğinin yüzdesi; ön plandaki boyalı kişilerle aynı ölçek). Görsel önceliği: onaylı yeni pazar figürü
+// ('npc-yashka-pazar', tools/yashka-gom.mjs gömer) → onaylı çarşı figürü 'npc-yashka' (ARA ÇÖZÜM). Erkek figür hiçbir yolda kullanılmaz.
+// Etiket (S2_YER.carsi.yashka) figürün başının üstündedir. Figür dokunma almaz (eylem etiketten); test/icerik/yashka_kimlik.mjs denetler.
+export const S2_CARSI_FIGUR = { yashka: { anahtar: ['npc-yashka-pazar', 'npc-yashka'], x: 54.1, y: 67.8, h: 9.6 } };
+function s2Figur(box) {
+  (NBL ||= import('./p23-npc-png.js').then(m => (NB = m.default)).catch(() => null)).then(() => {
+    if (!NB || s2box !== box || !box.isConnected || box.querySelector('.s2-npc')) return;
+    const h = [];
+    for (const [id, F] of Object.entries(S2_CARSI_FIGUR)) {
+      const k = F.anahtar.find(a => NB[a + '_1']); if (!k) continue;
+      const g = NB[k + '_golge'] ? `<img class="g" src="${nUrl(k + '_golge')}" alt="" draggable="false">` : '';
+      const b = NB[k + '_2'] ? `<img class="b" src="${nUrl(k + '_2')}" alt="" draggable="false">` : '';
+      h.push(`<div class="s2-npc" data-id="${id}" data-k="${k}" aria-hidden="true" style="left:${F.x}%;top:${F.y}%;--fh:${F.h}"><i class="t"></i>${g}<img class="a" src="${nUrl(k + '_1')}" alt="" draggable="false">${b}</div>`);
+    }
+    const ust = box.querySelector('.p33-ton, .p33-zerre'); if (h.length) ust ? ust.insertAdjacentHTML('beforebegin', h.join('')) : box.insertAdjacentHTML('beforeend', h.join('')); // fotoğraf ve P34 katmanının üstünde, gün tonunun altında
+  });
 }

@@ -174,7 +174,7 @@ export async function savasHazirla(units = [], args = null) {
   const isler = [p26Paket()];
   for (const u of units) {
     const s = b2dOf(u); if (!s) continue;
-    isler.push(b2dPaket(s.ad).then(() => { const d = B2D_HAZIR[s.ad]?.[s.anahtar]; return u.boss || s.hero ? decode(d?.bekleme) : null; }));
+    isler.push(b2dPaket(s.ad).then(() => { const P = B2D_HAZIR[s.ad], d = P?.[s.anahtar] || (s.yedek && P?.[s.yedek]); return u.boss || s.hero ? decode(d?.bekleme) : null; }));
   }
   await Promise.race([Promise.all(isler), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 }

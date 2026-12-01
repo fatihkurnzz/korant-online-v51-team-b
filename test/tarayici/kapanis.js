@@ -2,7 +2,8 @@
 // Kullanım: python3 -m http.server 8805 -d oyun-son &  ;  PORT=8805 node test/tarayici/kapanis.js <evre> <sancak|ocak> <çıktı_dizini>
 //   evre dil   : EN kipinde Sv.60 kayıtla geç oyun ekranları (+ sekmeleri) ve bir savaş + savaş kaydı (rapor) dolaşımı;
 //                görünen her Türkçe harfli metin toplanır (korunan adlar ayrıca süzülür: test/dil/suz.py kuralı). JPEG + JSON.
-//   evre yashka: TR kipinde Şaman Yashka'nın göründüğü yerler: öğretici orman, çarşı figürü, diyalog, Destan VII yoldaşı (savaş).
+//   evre yashka: TR kipinde Şaman Yashka'nın göründüğü yerler: öğretici orman, çarşı figürü (varsayılan fotoğraf .s2-npc + yedek sahne
+//                .h2-npc), diyalog, Destan VII yoldaşı (savaş). DPR=2.66 ile telefon yoğunluğunda çeker.
 //   evre hud   : TR kipinde HUD kısa regresyonu (başkent HUD, kompakt menü, Klan/sancak, Karakter portresi) + P35 DOM denetimi.
 const { chromium } = require('playwright'); const fs = require('fs');
 const [, , EVRE = 'dil', race = 'sancak', OUT = './kapanis'] = process.argv;
@@ -30,7 +31,7 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
   for (const el of kok.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const t = el.getAttribute(a); if (t && /[çğıöşüÇĞİÖŞÜ]/.test(t)) out.add('@' + a + ': ' + t.slice(0, 200)); }
   return [...out]; };
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: +(process.env.DPR || 1) });
   const p = await ctx.newPage(); p.setDefaultTimeout(60000); const err = []; let cur = 'acilis';
   p.on('pageerror', e => err.push(cur + ' JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push(cur + ' C: ' + m.text().slice(0, 200)); });
   const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
@@ -100,8 +101,9 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
   }
   if (EVRE === 'yashka') {
     cur = 'carsi'; await C(`C => C.ACT.goCarsi()`); await p.waitForTimeout(7000); await kapat(); await p.waitForTimeout(2500);
-    rap.ekran.carsi = await p.evaluate(() => { const n = document.querySelector('.h2-npc[data-id="yashka"]'); const im = n?.querySelector('img.a'); return { figur: !!n, yuklendi: !!(im && im.naturalWidth), etiket: document.querySelector('.blabel[data-id="yashka"]')?.textContent.trim() || '' }; });
+    rap.ekran.carsi = await p.evaluate(() => { const n = document.querySelector('.h2-npc[data-id="yashka"], .s2-npc[data-id="yashka"]'); const im = n?.querySelector('img.a'); const r = n?.getBoundingClientRect(); return { figur: !!n, anahtar: n?.dataset.k || '', yuklendi: !!(im && im.naturalWidth), kutu: r ? [r.x, r.y, r.width, r.height].map(Math.round) : null, etiket: document.querySelector('.blabel[data-id="yashka"]')?.textContent.trim() || '' }; });
     await cek('2_carsi_varsayilan_foto');
+    { const k = rap.ekran.carsi.kutu; if (k) await p.screenshot({ path: `${OUT}/2a_carsi_foto_figur_yakin_${race}.jpg`, type: 'jpeg', quality: 80, clip: { x: Math.max(0, k[0] - 110), y: Math.max(0, k[1] - 60), width: Math.min(W - Math.max(0, k[0] - 110), k[2] + 220), height: Math.min(H - Math.max(0, k[1] - 60), k[3] + 80) } }).catch(() => {}); }
     // Eski/yedek çarşı sahnesi (?sehir=0 / dd_sehir='0'): NPC_HAR dünya figürleri yalnız bu yolda çizilir
     await p.evaluate(() => localStorage.setItem('dd_sehir', '0')); await C(`C => C.ACT.goCapital?.()`); await p.waitForTimeout(4000); await kapat();
     await C(`C => C.ACT.goCarsi()`); await p.waitForTimeout(9000); await kapat(); await p.waitForTimeout(3000);
@@ -129,6 +131,7 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
     await p.waitForTimeout(4000); await cek('4a_destan7_vs'); await C(`C => C.ACT.vsStart?.()`); await p.waitForTimeout(12000);
     rap.ekran.destan7 = await p.evaluate(() => ({ yashkaYazisi: (document.body.innerText.match(/[^\n]*Yashka[^\n]*/g) || []).slice(0, 4), savasUI: !!document.querySelector('#battleUI, .bui, #bar, .sbar') }));
     await cek('4b_destan7_savas_yoldas');
+    rap.ekran.destan7.cozum = await p.evaluate(async () => { try { const M = await import('/js/savas-birim2d.js'), Y = await import('/js/yaratik2d.js'); const s = M.cozum({ cls: 'priest', faction: 'ocak', ai: true, name: 'Şaman Yashka', lvl: 60 }); const P = s && await Y.paket(s.ad); return { ...s, asilVar: !!P?.[s.anahtar], cizilen: P?.[s.anahtar] ? s.anahtar : s?.yedek }; } catch (e) { return { hata: e.message }; } });
   }
   if (EVRE === 'hud') {
     const H21 = await p.evaluate(() => ({ h21: document.documentElement.classList.contains('h21'), s2hud: !!document.querySelector('.s2hud'), faction: document.documentElement.dataset.faction }));

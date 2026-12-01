@@ -47,3 +47,12 @@ html[data-sehir2][data-faction] #game #hud #blabels .blabel.s2:not(.me) .dot { p
 /* Kader Çarkı etiketi çarkın hemen ALTINDA (S2.wheel noktası çark ortasına yakın; çark yarıçapı ≈ kutu genişliğinin %5'i) */
 html[data-sehir2][data-faction] #game #hud #blabels .blabel.s2:not(.me).s2-wheel { margin-top: calc(var(--h) / 2); padding-left: calc(var(--s2u, .5px) * 26) !important; --sl: var(--c); }
 html[data-sehir2][data-faction] #game #hud #blabels .blabel.s2:not(.me).s2-wheel::before, html[data-sehir2][data-faction] #game #hud #blabels .blabel.s2:not(.me).s2-wheel::after { clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% 50%, calc(100% - var(--c)) 100%, var(--c) 100%, 0 50%); }
+/* YASHKA (q_yashka, 2 Ara 2026): Yemin Pazarı fotoğrafında Şaman Yashka figürü (hub2d.js s2Figur). Kutu fotoğrafla aynı; --fh = boy (fotoğraf yüksekliğinin %'si).
+   256×256 figür tuvalinde ayak tabanı y=252 (%98,4): kutu ayak noktasına oturur. Işık: sahnenin sıcak meşale ışığına yaklaştıran hafif ton (çözünürlük değişmez). */
+#hub2d .s2-box .s2-npc { position: absolute; height: calc(var(--fh) * 1% * 256 / 248); aspect-ratio: 1; transform: translate(-50%, -98.4%); pointer-events: none; z-index: 0; }
+#hub2d .s2-box .s2-npc img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; user-select: none; }
+#hub2d .s2-box .s2-npc img.a, #hub2d .s2-box .s2-npc img.b { filter: brightness(.94) saturate(1.06) sepia(.08); }
+#hub2d .s2-box .s2-npc img.b { opacity: 0; animation: p23nefes 2.8s ease-in-out infinite; }
+#hub2d .s2-box .s2-npc .t { position: absolute; left: 50%; top: 98.4%; width: 44%; height: 7%; transform: translate(-50%, -55%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.62), rgba(0,0,0,.34) 55%, rgba(0,0,0,0)); }
+html.motion-less #hub2d .s2-box .s2-npc img.b, html.p33-pil #hub2d .s2-box .s2-npc img.b { animation: none; }
+@media (prefers-reduced-motion: reduce) { #hub2d .s2-box .s2-npc img.b { animation: none; } }

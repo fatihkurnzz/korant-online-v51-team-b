@@ -39,6 +39,8 @@ export function cozum(u) {
     // P26 (G1): Sv.45+ Savaşçı yüksek kademe görünümüyle çizilir (tek kare; hareket ileri atılma/sarsılmadan gelir)
     // P28 M1: yalnız o halk+sınıf+cinsiyet için çizim varsa (kadın karakter asla erkek t3 çizimine düşmez)
     const L = charLookFor(u), g = L?.gender || u.gender || cinsTahmin(u);
+    const kim = !L && u.ai && KIMLIK_SAVAS[u.name]; // YASHKA: adı bilinen hikâye yoldaşının kendi çizimi (yoksa yedek: halkın kadın Şifacı'sı)
+    if (kim && kim.sinif === s) return { ad: kim.ad, anahtar: kim.anahtar, yedek: kim.yedek, hero: true, sinif: s };
     if (t3Mi(u.cls, u.lvl, g, f)) return { ad: 'p26', anahtar: `t3-${f}`, hero: true, sinif: s, t3: true };
     return { ad: f, anahtar: `${s}-${g === 'f' ? 'kadin' : 'erkek'}`, hero: true, sinif: s };
   }
@@ -49,6 +51,11 @@ export function cozum(u) {
 // İÇERİK: adı bilinen hikâye karakterleri (Destan yoldaşları) her zaman kanonik cinsiyetiyle çizilir; ad karması
 // Yashka/Lira'yı erkek, Volgar/Edran'ı kadın çiziyordu. Anahtar: adın son sözcüğü (unvan önekleri: Şaman, Prenses, Kral…).
 const KANON_CINS = { Yashka: 'f', Lira: 'f', Nessa: 'f', Thrak: 'm', Volgar: 'm', Demirdiş: 'm', Edran: 'm', Bran: 'm', Ugrath: 'm', Marven: 'm' };
+// YASHKA (q_yashka, 2 Ara 2026): Şaman Yashka = Kragmir'in YAŞLI ORK KADIN şamanı (docs/fable/YASHKA_GORSEL_SARTNAME.md).
+// Destan VII yoldaşı ('Şaman Yashka', priest, ocak) önce kendi çizimini (b2d-ocak.js 'yashka-saman', 7 poz, tools/yashka-gom.mjs gömer)
+// arar; o anahtar pakette yoksa (YENİ ÇİZİM BEKLİYOR) halkın kadın Şifacı çizimiyle çizilir. Erkek çizime hiçbir yolda düşmez.
+// test/icerik/yashka_kimlik.mjs bu tabloyu denetler.
+export const KIMLIK_SAVAS = { 'Şaman Yashka': { ad: 'ocak', anahtar: 'yashka-saman', yedek: 'sifaci-kadin', sinif: 'sifaci' } };
 function cinsTahmin(u) { const ad = String(u.name || ''), k = KANON_CINS[ad.split(/\s+/).pop()] || KANON_CINS[ad.split(/\s+/)[1]]; if (k) return k; let h = 7; for (const c of String(u.name || u.id || '')) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 3) & 1 ? 'f' : 'm'; }
 
 // Kahraman tuvali 1086x1448, karakter ~1250 px, ayak alttan 64 px. Yaratık tuvali 1024x1024, ayak alttan 48 px.
@@ -95,7 +102,7 @@ export class Birim2D {
     this.bb.add(this.golge);
     this.tint = new THREE.Color(spec.tint ?? 0xffffff).multiplyScalar(0.96); this.tonId = null;
     this.poz = 'bekleme'; this.lunge = 0; this.tilt = 0; this.hop = 0;
-    paket(spec.ad).then(P => { const d = P?.[spec.anahtar]; if (!d) return; this.d = d; this.set(this.poz); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
+    paket(spec.ad).then(P => { const k = P?.[spec.anahtar] ? spec.anahtar : spec.yedek, d = k && P?.[k]; if (!d) return; if (k !== spec.anahtar) this.spec = { ...spec, anahtar: k }; this.d = d; this.set(this.poz); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
   }
   set(poz) {
     this.poz = poz;

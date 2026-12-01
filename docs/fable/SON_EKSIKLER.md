@@ -50,7 +50,7 @@ Gerekçe, istenen kanıt sırasıyla:
 - (c) Çoğunluk: G4 diyalog portresi, `yashka-yuz` yüz karesi ve Elentha çarşısındaki `npc-yashka` figürü aynı kadın ork.
   Ormandaki erkek tek başına kalıyor.
 
-Kalan risk: Kragmir çarşısındaki dünya figürü `npc-saman-kragmir` sakallı erkek ork şaman. Halka özgü onaylı NPC varyantı olduğu
+(2 Ara 2026: kapandı. `npc-saman-kragmir` yayından çıkarıldı. Bkz. `YASHKA_GORSEL_SARTNAME.md`.) Kalan risk: Kragmir çarşısındaki dünya figürü `npc-saman-kragmir` sakallı erkek ork şaman. Halka özgü onaylı NPC varyantı olduğu
 için değiştirmedim; kullanıcı kararı gerekir (`hub2d.js` 161'de `npc-yashka` yazmak yeter). `p26-orman-png.js`'teki eski
 `yashka` görseli (51 KB) artık kullanılmıyor. Otomatik üretilen dosya olduğu için silmedim.
 Kanıt: `kanit/son/b23/orman_{sancak,ocak}_{880,667}.jpg`, `yashka_portreleri_*.jpg` (soldan: eski orman, G4, yüz, Elentha
