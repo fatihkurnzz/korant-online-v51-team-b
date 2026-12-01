@@ -222,10 +222,10 @@
    "id": "B-26",
    "onem": "P3",
    "alan": "ekonomi",
-   "bulgu": "65. seviye süresi (referans politika, günde 70 giriş; 3 tohum × 8 uzmanlık): 38,1 / 35,8 / 30,3 / 27,0 gün; hedef 40/36/32/28. Sapma −1,9 / −0,2 / −1,7 / −1,0 gün; uzmanlıklar arası yayılım 3–5 gün. Günde 100 giriş politikasıyla 32/30/26/23 gün.",
-   "cozum": "XP eğrisi onaylı kural olduğundan değiştirilmedi.",
-   "kanit": "kanit/xp2.tar.gz",
-   "durum": "ACIK (tolerans kararı)"
+   "bulgu": "65. seviye süresi (referans politika XP_POLICY POLICY_CAP=70 = günde 70 giriş, 4 oturum; kaynak V50 K-07 + B1 '70 farm referans'): R20 eğrisiyle 38,1 / 35,8 / 30,3 / 27,0 gün (hedef 40/36/32/28; sapma −1,9 / −0,2 / −1,7 / −1,0); uzmanlıklar arası yayılım 3–5 gün.",
+   "cozum": "XP eğrisi R21: Sv 21–64 gereken XP × (1 + 0,04·(Sv−20)/44) (Sv 1–20 ve 65 aynı, toplam +%2,94); kaynak XP'si ve premium oranları aynı. Doğrulama (5 bağımsız tohum × 8 uzmanlık × 4 kademe = 160 koşu): ortalama 39,2 / 36,65 / 31,3 / 27,65 gün (sapma −0,80 / +0,65 / −0,70 / −0,35), medyan 39 / 37 / 31 / 27. Bronz'un 36'ya inmemesi yapısal (Yakut'la ~9. günde alınır, %10 bonus sandık XP'sine uygulanmaz; Normal 40 iken Bronz ≈ 36,6). Yayılım 2,6–3,2 gün: PvE ilerleme hızı (Bölge 4 giriş günüyle r = 0,72), eğriyle azaltılamaz. Kayıt göçü: seviye aynı, çubuk oranı korunur, idempotent (test/birim/xp_goc.mjs, 201 eski kayıt; V23 XP kural testi güncellendi). Ayrıntı docs/fable/XP_VE_EKONOMI.md.",
+   "kanit": "kanit/xp3/ (ham koşular ve özetler), kanit/xp2.tar.gz (önce)",
+   "durum": "KAPANDI (±1 gün ince ayar içinde; Bronz hedefi yapısal sınır belgelendi)"
   },
   {
    "id": "B-27",

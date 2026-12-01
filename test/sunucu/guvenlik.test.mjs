@@ -576,3 +576,84 @@ test('f) Köz katkısı sunucu otoritelidir: istemcinin katkı / pay / birikim a
     const s2 = await A.kayit(); assert.equal(s2.kozp, s.kozp); assert.equal(s2.embers, s.embers);
   } finally { await K.close(); saat.T = T0; }
 });
+
+// ---------------------------------------------------------------- k) XP3 / ekonomi doğrulaması (docs/fable/XP_VE_EKONOMI.md)
+test('k) Örs: +5\'e kadar başarısızlık zararsız, +6 ve üstü TAM BİR artı düşer (+5 altına inmez); +10 tavan; Muska/Köz boşa harcanmaz', async () => {
+  const K = await kur(); try {
+    const A = await K.oyuncu('orsdeneyen', { yama: s => { zengin({ akce: 1e9, stones: [5000, 5000, 5000] })(s); esya('w:sword:0', 0, 1)(s); esya('w:sword:3', 1, 6)(s); s.charms = 5; s.embers = 5; } });
+    const [d, n] = (await A.kayit()).items.slice(-2).map(x => x.id);
+    const say = { ok: 0, fail: 0, drop: 0 }; let son = null;
+    for (const [id, g, tur] of [[d, 0, 40], [n, 1, 80]]) {
+      for (let k = 0; k < tur; k++) {
+        const s0 = await A.kayit(), it0 = s0.items.find(x => x.id === id);
+        if (it0.p >= 10) { const r = await A.act('anvil.upgrade', { id }); assert.equal(r.j.code, 'max-plus'); await A.yama(s => { s.items.find(x => x.id === id).p = 6; }); continue; }
+        const r = await A.act('anvil.upgrade', { id }); assert.equal(r.j.ok, true, JSON.stringify(r.j));
+        const R = r.j.result, s1 = await A.kayit(), it1 = s1.items.find(x => x.id === id);
+        assert.ok(it1, 'eşya yok olmaz'); assert.equal(R.from, it0.p); assert.equal(it1.p, R.plus);
+        assert.equal(s0.stones[g] - s1.stones[g], R.stones, 'taş tam kural kadar'); assert.equal(s0.akce - s1.akce, R.fee, 'ücret tam kural kadar');
+        if (R.ok) assert.equal(R.plus, R.from + 1);
+        else if (R.from <= 5) { assert.equal(R.out, 'fail'); assert.equal(R.plus, R.from, '+5\'e kadar koruma'); }
+        else { assert.equal(R.out, 'drop'); assert.equal(R.plus, R.from - 1, 'tam bir alt kademe'); assert.ok(R.plus >= 5); }
+        say[R.out]++; son = it1.p;
+      }
+    }
+    assert.ok(say.drop > 0 && say.ok > 0, JSON.stringify(say)); assert.ok(son >= 5);
+    // Muska ≤ +5'te ve Köz kesin başarıda boşa harcanmaz; Muska +6'da düşüşü önler (sonuç 'ok' ya da 'safe', asla 'drop')
+    await A.yama(s => { s.items.find(x => x.id === d).p = 2; s.items.find(x => x.id === n).p = 6; });
+    let r = await A.act('anvil.upgrade', { id: d, charm: true }); assert.equal(r.j.code, 'charm-useless');
+    r = await A.act('anvil.upgrade', { id: d, ember: true }); assert.equal(r.j.code, 'ember-useless');
+    const c0 = (await A.kayit()).charms;
+    for (let k = 0; k < 4; k++) { await A.yama(s => { s.items.find(x => x.id === n).p = 6; }); r = await A.act('anvil.upgrade', { id: n, charm: true }); assert.equal(r.j.ok, true); assert.ok(['ok', 'safe'].includes(r.j.result.out), r.j.result.out); assert.ok(r.j.result.plus >= 6); }
+    assert.equal(c0 - (await A.kayit()).charms, 4);
+  } finally { await K.close(); }
+});
+
+test('k) günlük sınırlar paralel istekte aşılmaz: Tüccar malı, Kervan, parşömen, klan bağışı, oyuncu postası', async () => {
+  const K = await kur(); try {
+    const A = await K.oyuncu('sinirci', { yama: zengin({ yakut: 100000, lvl: 30 }) }), B = await K.oyuncu('alici3', { yama: zengin() });
+    const tam = async (ad, n, f) => { const rs = await paralel(24, f); assert.equal(oklar(rs).length, n, ad + ' ' + JSON.stringify(kodlar(rs))); const t = await f(); assert.equal(t.j.ok, false, ad + ' sınırdan sonra'); };
+    const a0 = await A.kayit();
+    await tam('npc.buy m:stone0', 5, () => A.act('npc.buy', { id: 'm:stone0' }));
+    assert.equal((await A.kayit()).stones[0] - a0.stones[0], 5);
+    await tam('shop.buy energy', 3, () => A.act('shop.buy', { id: 'energy' }));
+    await tam('npc.scroll s:energy', 2, () => A.act('npc.scroll', { id: 's:energy' }));
+    await tam('mail.send', 20, k => A.act('mail.send', { to: B.pid, text: 'selam ' + k, give: [{ t: 'akce', n: 1e6 }], akce: 1e6, items: [1] }));
+    const sb = await B.kayit(); assert.equal(sb.akce, 1000000, 'posta akçe/eşya taşımaz');
+    // klan bağışı: günlük sınır (CLAN_DONATE) paralel istekte aşılmaz
+    assert.equal((await A.act('clan.create', { name: 'Sinirlar' })).j.ok, true);
+    const ak0 = (await A.kayit()).akce, rs = await paralel(24, () => A.act('clan.donate', { n: 5000 }));
+    const sa = await A.kayit(); assert.ok(sa.daily.cdon <= 20000, String(sa.daily.cdon)); assert.equal(ak0 - sa.akce, oklar(rs).length * 5000); assert.equal(oklar(rs).length, 4, JSON.stringify(kodlar(rs)));
+    for (const k of ['akce', 'yakut', 'toz', 'energy']) assert.ok(sa[k] >= 0, k);
+  } finally { await K.close(); }
+});
+
+test('k) döngü taraması (gerçek HTTP): Tüccar → Tüccar / parçala, Tüccar → yapay alıcı akçe üretmez', async () => {
+  const K = await kur({ srv: { bots: true } }); try {
+    const A = await K.oyuncu('donguci', { yama: zengin({ lvl: 40, akce: 2000000 }) });
+    const a0 = (await A.kayit()).akce;
+    const id = 'warrior'; // Tüccar rafı: sınıf silahı (npc.js merchantStock)
+    const al = async () => { const r = await A.act('npc.buy', { id }); assert.equal(r.j.ok, true, JSON.stringify(r.j)); return r.j.result.item; };
+    let it = await al(); assert.equal((await A.act('npc.sell', { ids: [it] })).j.ok, true);
+    it = await al(); assert.equal((await A.act('item.dismantle', { ids: [it] })).j.ok, true);
+    it = await al(); const s = await A.kayit(), esy = s.items.find(x => x.id === it), fv = fairValue(esy);
+    const fiyat = Math.floor(fv * BOT_MARKET.buyHi); const ls = await A.act('market.sell', { id: it, price: fiyat });
+    assert.equal(ls.j.ok, inBand(esy, fiyat), JSON.stringify(ls.j)); let satildi = false;
+    if (ls.j.ok) { for (let m = 0; m < 12; m++) { saat.T += 50000; await A.act('market.mine'); } for (const m of (await A.act('mail.list')).j.result.mail.filter(m => /Satıldı/.test(m.text))) { await A.act('mail.claim', { id: m.id }); satildi = true; } }
+    const s2 = await A.kayit(); assert.ok(!ls.j.ok || satildi, 'yapay alıcı tavan fiyattaki ilanı aldı'); assert.ok(s2.akce < a0, `döngü akçe üretmemeli: ${a0} → ${s2.akce}`);
+  } finally { await K.close(); }
+});
+
+test('k) XP eğrisi göçü (R20 → R21) gerçek HTTP\'de: ilk istekte seviye aynı, çubuk oranı korunur, ikinci istek değiştirmez', async () => {
+  const K = await kur(); try {
+    const C = await import('../../oyun-son/shared/content.js');
+    for (const [lvl, f] of [[15, 0.5], [40, 0.5], [64, 0.9], [65, 1]]) {
+      const A = await K.oyuncu('gocmen' + lvl, { yama: s => { s.lvl = lvl; s.xpCurve = 'p35-r20'; s.xp = Math.floor(C.r20XpNeed(lvl) * f); } });
+      const eski = await A.kayit(); assert.equal(eski.xpCurve, 'p35-r20');
+      assert.equal((await A.act('ping')).j.ok, true);
+      const s = await A.kayit(), beklenen = lvl < 65 ? Math.min(C.xpNeed(lvl) - 1, Math.floor(eski.xp * C.xpNeed(lvl) / C.r20XpNeed(lvl))) : Math.min(C.xpNeed(65), eski.xp);
+      assert.equal(s.lvl, lvl); assert.equal(s.xp, beklenen); assert.equal(s.xpCurve, C.XP_CURVE_ID);
+      if (lvl <= 20) assert.equal(s.xp, eski.xp, 'Sv 1–20 aynı');
+      assert.equal((await A.act('ping')).j.ok, true); const s2 = await A.kayit(); assert.equal(s2.xp, s.xp); assert.equal(s2.lvl, s.lvl);
+    }
+  } finally { await K.close(); }
+});

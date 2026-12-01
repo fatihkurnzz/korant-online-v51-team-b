@@ -26,7 +26,9 @@ export const KATKI = {
   // kontrol: aynı hedefte son `ccWin` kendi turunda sayılmış her kontrol bir sonrakinin değerini yarıya indirir
   ccWin: 6,
   // pay (binde Köz): taban + rampa. puan = D/Bcan + destek; puan lo'da 0, hi'de bonusCap (ayar: koz_ayar.py, OFF 7700000)
-  base: 20, bonusCap: 200, lo: 0.3, hi: 0.8,
+  // xp3 (2026-12-01): taban ve bonus tavanı, 65 günlük benzetimin GERÇEK eşya dağılımında toplam Köz'ü eski kuralla eşitlemek için
+  // ölçeklendi (20/200 → 2/29; rampa lo/hi aynı). Ölçüm: test/pve/koz_gercek.mjs + koz_karsilastir.py; docs/fable/XP_VE_EKONOMI.md §C.
+  base: 2, bonusCap: 29, lo: 0.3, hi: 0.8,
 };
 
 /**
