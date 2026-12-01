@@ -139,6 +139,7 @@ const scaled = (u, hp, atk) => ({ ...u, maxHp: Math.round(u.maxHp * hp), atk: Ma
 // Sancak Savaşı: verilen sınıflardan birer yapay kahraman (her yapay oyuncu tek karakterdir; tohumlar ardışık değil, zardan)
 const botTeam = (env, lvl, q, faction, classes) => classes.map(c => { let s = seedOf(env); s = s - (s % 4) + CLASS_KEYS.indexOf(c); return botParty(s >>> 0, lvl, q, faction).units[0]; });
 // Grup katsayısı aktif beceri yuvasından değil, sunucuda kayıtlı uzmanlıktan gelir.
+const SIEGE_DAMP = [12, 24];
 const groupBot = (seed, lvl, q, faction, mode) => { const p = botPlayer(seed, lvl, q, faction), id = mainId(p); return grupUnit(heroUnit(p, id), mode, p.heroes[id].path ?? null); };
 const groupTeam = (env, lvl, q, faction, classes, mode) => classes.map(c => { let s = seedOf(env); s = s - (s % 4) + CLASS_KEYS.indexOf(c); return groupBot(s >>> 0, lvl, q, faction, mode); });
 const bossFor = (rand, lvl) => { const ok = allBosses().filter(b => ZONES[MOBS[b].zone - 1].lv[0] <= lvl && !MOBS[b].event); return pickFrom(rand, ok.length ? ok : [allBosses()[0]]); };
@@ -572,6 +573,11 @@ export const MODES = {
   },
 
   // ---------- Hisar Kuşatması: klan adına haftada 3 saldırı; puan klanın kuşatma skoruna yazılır ----------
+  // pve4 (2026-12-01) Hisar Yorgunluk penceresi (battle.js dampOf; kurulum kaydına yazılır, motor v91). Kök neden: tur sınırına dayanan
+  // savaşların (OFF 7700000 N=48, Sv 65 rahip) hepsinde dalganın son düşmanı tek başına kalan bir rahip ya da savaşçı; kendine şifası
+  // Yorgunluk'la ancak kendi 60. turunda (20 + 40) sönüyor ve iki birimlik kuyrukta dalga 100–150 tur sürüyordu (300 turluk ortak
+  // bütçede dört dalga). Pencere [12, 24]: şifa kendi 12. turundan sonra azalır, 36. turda söner (iki taraf için aynı kural).
+  // Ayar (OFF 7700000, N=24, 1152 savaş): tur sınırı 9 → 1; zafer oranları hücrelerin çoğunda aynı. Doğrulama: PVE_TOPLU_SAVAS_4.md A4.
   siege: {
     build(p, _, env) {
       need(p, 'siege');
@@ -580,7 +586,7 @@ export const MODES = {
       if (hw != null) { if ((p.weekly.hisar || 0) >= HISAR.tries) fail('weekly-limit', 'Bu kuşatma penceresindeki hakkın bitti.'); p.weekly.hisar = (p.weekly.hisar || 0) + 1; }
       else { if ((p.weekly.siege || 0) >= 3) fail('weekly-limit', 'Bu haftaki kuşatma hakkın bitti.'); p.weekly.siege = (p.weekly.siege || 0) + 1; }
       const waves = Array.from({ length: RULES.siege.waves }, (_, i) => i).map(i => botParty(seedOf(env), clamp(p.lvl + i - 1, 1, GAME.maxLevel), 0.3 + 0.15 * i).units.map(u => ({ ...u, name: 'Hisar ' + u.name })));
-      return { ref: hw != null ? `hisar:${hw}` : 'siege', waves, party: partyUnits(p).map(u => grupUnit(u, 'siege')), turnCap: 300, title: 'Hisar Kuşatması', env: 'castle' }; // A32: GRUP.siege uzmanlık payı
+      return { ref: hw != null ? `hisar:${hw}` : 'siege', waves, party: partyUnits(p).map(u => grupUnit(u, 'siege')), turnCap: 300, title: 'Hisar Kuşatması', env: 'castle', opts: { damp: SIEGE_DAMP } }; // A32: GRUP.siege uzmanlık payı · pve4: Hisar Yorgunluk penceresi
     },
     settle(p, b, sum, env) {
       const out = base(sum), cleared = sum.winner === 'A' ? RULES.siege.waves : sum.wave;
@@ -677,4 +683,4 @@ export function startBattle(p, args, env) {
   p.battle = { id: p.nextBattle++, mode: args.mode || 'stage', ref: s.ref, seed: seedOf(env), party: (PVP.has(mode) ? x => x : x => tavernUnits(p, env.now, x))(talim(p, mode, (s.party || partyUnits(p)).map(u => (u.ai ? u : yaman(soloHero(u, mode, p.heroes?.[u.key]?.path), p.heroes?.[u.key]?.path))))), lead: PVP.has(mode) ? 0 : 1, eng: ENGINE_V, waves, enrageTurn: s.enrageTurn || 0, turnCap: s.turnCap || TURN_CAP, opts: s.opts || {}, title: s.title, env: s.env, at: env.now };
   return p.battle;
 }
-export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}), ...(b.opts.kz === 1 ? { kz: true } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
+export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}), ...(b.opts.kz === 1 ? { kz: true } : {}), ...(Array.isArray(b.opts.damp) ? { damp: b.opts.damp } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)

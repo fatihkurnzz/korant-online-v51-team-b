@@ -100,13 +100,15 @@ export class Battle {
   // bdw: Sınır Anıtı savaşı (anit.js; iki ırkın partisi + ortada iki tarafın da vurabildiği anıt). { mon: anıt birimi, respawn,
   //   regenEvery, regenPct, rounds, monPick }. Raunt = sahadaki her canlı kahramanın bir hamlesi; ölen kahraman `respawn` raunt sonra
   //   tam canla döner; anıt her `regenEvery` rauntta azami canının regenPct'i kadar iyileşir; öldürme 1 puan.
-  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false, kz = false }) {
+  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false, kz = false, damp = null }) {
     this.v = v;
     if (v >= 91 && race === true) this.race = true; // v91 yarış disiplini (yalnız oto seçim)
     // v91 katkı kaydı (Köz katkı sistemi, shared/katki.js): kurulumda kz varsa oyuncu tarafına gelen her vuruşun olayına, etkin
     // savunma etkilerinin (Sağlamlık defUp, Zırh armorUp; saldıranda Zayıflık atkDown, Atak Kırığı weakP, yoldaş pWeak) önlediği
     // hasar `mit` olarak yazılır. Yalnız olay akışına not düşer: zar çekmez, durumu değiştirmez (sonuç ve özet aynı kalır).
     if (v >= 91 && kz === true) this.kz = true;
+    // v91 kipe özgü Yorgunluk penceresi [başlangıç, uzunluk] (kendi tur sayısı; yalnız grup savaşı). Verilmezse DAMP_AT / DAMP_LEN.
+    if (v >= 91 && Array.isArray(damp) && damp.length === 2 && damp.every(x => Number.isFinite(x) && x > 0)) this.damp = [damp[0], damp[1]];
     this.seed0 = seed >>> 0; this.nzI = 0; // v91 kör tohum: hamle başına yeniden anahtarlama (rekey)
     this.rand = rng(seed);
     this.autoRand = rng((seed ^ 0x9e3779b9) >>> 0); // oyuncunun oto seçimi; ana akışı etkilemez
@@ -207,7 +209,7 @@ export class Battle {
   }
 
   get(id) { return this.units.find(u => u.id === id); }
-  dampOf(t) { return this.grp && t ? Math.max(0, Math.min(1, 1 - ((t.ft || 0) - DAMP_AT) / DAMP_LEN)) : 1; } // v91 Yorgunluk: alınan şifa çarpanı
+  dampOf(t) { const [at, len] = this.damp || [DAMP_AT, DAMP_LEN]; return this.grp && t ? Math.max(0, Math.min(1, 1 - ((t.ft || 0) - at) / len)) : 1; } // v91 Yorgunluk: alınan şifa çarpanı (this.damp: kipe özgü pencere, kurulumdan)
   alive(side) { return this.units.filter(u => u.alive && u.side === side); }
   foes(u) { const f = this.alive(u.side === 'A' ? 'B' : 'A'); return this.bdw && !u.mon ? [...f, ...this.alive('N')] : f; } // anıt iki tarafın da hedefidir
   // pve yeteneği (skills.js pve: true) yalnız yaratıklara iner: kahraman birimleri (cls taşıyan) hedef olamaz
