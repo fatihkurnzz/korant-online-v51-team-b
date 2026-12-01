@@ -757,6 +757,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         else if (ev.k === 'mend' && a) { a.shown = ev.hp; floatText(a.char.headPos(), `+${ev.amt}`, 'heal'); fx(EVENT_FX.heal, a.char, { color: 0xffd27a }); }
         else if (ev.k === 'round' && ev.n % 5 === 0 && ev.n < ev.of) showBanner(`Raunt ${ev.n + 1}/${ev.of}`, `Puan ${battle.bdw.pts.A}–${battle.bdw.pts.B}`, 'A');
         syncBdw();
+      } else if (ev.t === 'lastStand') { // İÇERİK KAPANIŞI: Son direniş (battle.js triggerLastStand) görselsizdi; birim 1 canla ayakta kalır
+        const a = byId(ev.u);
+        if (a) { a.shown = 1; floatText(a.char.headPos(), 'Son direniş', 'st good'); fx(EVENT_FX.resist, a.char); syncStatus(a); await wait(0.3); }
       } else if (ev.t === 'pot') { // iksir: serbest hamle (tur bitmez)
         const a = byId(ev.u);
         if (a) {

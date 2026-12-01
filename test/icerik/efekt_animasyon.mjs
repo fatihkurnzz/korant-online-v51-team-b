@@ -55,6 +55,10 @@ for (const s of serit) { t(V.KEYS.includes(s), `şerit ${s}: vfx-png.js'te`); }
 const vfxSrc = readFileSync(join(R, 'js/vfx-png.js'), 'utf8');
 for (const s of V.KEYS) { const m = new RegExp(`"${s}":"([A-Za-z0-9+/=]{0,40})`).exec(vfxSrc); t(!!m && webp(m[1]), `şerit ${s}: WebP`); }
 
+// 2b) motorun ürettiği her olay türü combat.js'te oynatılıyor (end: sonuç ekranı ayrı yoldan)
+const bSrc = readFileSync(join(R, 'shared/battle.js'), 'utf8');
+const olay = new Set([...bSrc.matchAll(/events\.push\(\{ t: '(\w+)'/g)].map(m => m[1]));
+for (const o of olay) if (o !== 'end') t(new RegExp(`ev\\.t === '${o}'`).test(readFileSync(join(R, 'js/combat.js'), 'utf8')), `motor olayı ${o}: combat.js'te oynatılıyor`);
 // 3) P26 savaş VFX
 const cSrc = readFileSync(join(R, 'js/combat.js'), 'utf8');
 const V26 = Object.fromEntries([...(/const VFX26 = \{([^}]*)\}/.exec(cSrc)?.[1] || '').matchAll(/(\w+): '(\w+)'/g)].map(m => [m[1], m[2]]));

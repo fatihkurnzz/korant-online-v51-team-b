@@ -89,10 +89,11 @@ I.forceLang('en');
 const ornek = s => s.replace(/\{\d+\}/g, '5');
 // Sözlük anahtarları: şablon parametresi kaynakta sabit bir değerle yazılmış olabilir ("65. seviyeye" ↔ "{1}. seviyeye") ya da
 // anahtar sondaki simgeyi de taşıyabilir ("Bölgelere git ›"): parça, parametreleri joker sayılarak anahtarlarla da eşlenir.
+// Joker yalnız {n} ya da sayı/işaret benzeri kısa bir değerle eşleşir (ad gibi serbest metin eşleşmez; aksi hâlde '{0} X' her 'Y X' anahtarını tutar).
 const SOZ = [];
 for (const f of ['en-ui.js', 'en-content.js']) { const M = await import(pathToFileURL(join(R, 'js/i18n', f)).href); for (const T of Object.values(M)) if (T && typeof T === 'object') for (const k of Object.keys(T)) SOZ.push(k.replace(/\s+/g, ' ').trim()); }
 const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const anahtarVar = p => { const re = new RegExp('^[·•›»\\s]*' + p.split(/\{\d+\}/).map(esc).join('[\\s\\S]{0,80}?') + '\\s?[›‹»«→…:!?.·]*$'); return SOZ.some(k => re.test(k)); };
+const anahtarVar = p => { const re = new RegExp('^[·•›»\\s]*' + p.split(/\{\d+\}/).map(esc).join('(?:\\{\\d+\\}|[\\d.,%+×/:\\s−-]{0,12})') + '\\s?[›‹»«→…:!?.·]*$'); return SOZ.some(k => re.test(k)); };
 const kalanMi = s => { const o = I.tr(ornek(s)); if (!TRH.test(String(o).replace(AD, ''))) return null; return anahtarVar(s) ? null : o; };
 
 const kayit = new Map(); // parça → { yer: [], o }

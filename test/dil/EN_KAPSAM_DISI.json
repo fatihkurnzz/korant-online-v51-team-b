@@ -47,6 +47,8 @@
   "zararlı etkileri temizler{0}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
   "{0} tur {1}: hedefin aldığı hasarın {2} kadarını üstlenir{3}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
   "hedefteki {0} hasarının kalanını × {1} olarak hemen verir ve etkiyi siler": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
-  "hedefin {0} güçlendirmesini söker{1}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)"
+  "hedefin {0} güçlendirmesini söker{1}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
+  "Sunucu küçük (toplam {0}": "tarayıcı yanılgısı: '<' karşılaştırması HTML etiketi sanıldı; tam cümle sözlükte",
+  "{0} kadar şifa{1}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)"
  }
 }
