@@ -1,0 +1,45 @@
+{
+ "stage": {
+  "savas": [
+   6720,
+   6720
+  ],
+  "hucre": 840,
+  "ayni_hucre": 840,
+  "satir_sha256_once": "5219fa5696b818c7992a71182cdb644b23c6ada1d06cd618caa305916f4909db",
+  "satir_sha256_sonra": "5219fa5696b818c7992a71182cdb644b23c6ada1d06cd618caa305916f4909db",
+  "zafer_orani": [
+   0.8035714285714286,
+   0.8035714285714286
+  ]
+ },
+ "depth": {
+  "savas": [
+   2304,
+   2304
+  ],
+  "hucre": 288,
+  "ayni_hucre": 288,
+  "satir_sha256_once": "dcea0571a441b0fd4f387b75b9772b3b54d9dae8595f76c2ebf1c1c9c278f9f5",
+  "satir_sha256_sonra": "dcea0571a441b0fd4f387b75b9772b3b54d9dae8595f76c2ebf1c1c9c278f9f5",
+  "zafer_orani": [
+   0.8472222222222222,
+   0.8472222222222222
+  ]
+ },
+ "kule": {
+  "savas": [
+   1536,
+   1536
+  ],
+  "hucre": 192,
+  "ayni_hucre": 192,
+  "satir_sha256_once": "9d982e089b8fdd69e50d7ef809344eb22ce1c38b6e85d2e93add2e3b08f986cd",
+  "satir_sha256_sonra": "9d982e089b8fdd69e50d7ef809344eb22ce1c38b6e85d2e93add2e3b08f986cd",
+  "zafer_orani": [
+   0.8802083333333334,
+   0.8802083333333334
+  ]
+ },
+ "komut": "OFF=7900000 N=8 node --experimental-default-type=module test/pve/olc.mjs <kök> <stage|depth|kule> <çıktı>; önce kök = git HEAD 609208c shared (özgün), sonra kök = 74f062d shared (+ deneme katsayıları; PvE'yi etkilemez)"
+}

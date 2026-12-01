@@ -1,0 +1,10 @@
+pair_L40_suralt_aguAlt_orig|/home/claude/scratch/os_orig|KOK=1 FREN=0 SUBJ=sur BPROF=alt WA=sword WB=mace2 OPPS=agu OPPROF=alt LEVEL=40 N=40 OFF=352500000 FAC=atk,def,crit,wt,all
+pair_L45_suralt_nisAlt_orig|/home/claude/scratch/os_orig|KOK=1 FREN=0 SUBJ=sur BPROF=alt WA=sword WB=mace2 OPPS=nisanci OPPROF=alt LEVEL=45 N=40 OFF=352500000 FAC=atk,def,crit,wt,all
+pair_L29_yaranalt_nisAlt_orig|/home/claude/scratch/os_orig|KOK=1 FREN=0 SUBJ=yaran BPROF=alt WA=axe2 WB=sword2 OPPS=nisanci OPPROF=alt LEVEL=29 N=40 OFF=352500000 FAC=atk,crit,pen,all
+c_sur_L30_def_sword_vs_mace2|/home/claude/scratch/os_c|KOK=1 SUBJ=sur BPROF=default WA=sword WB=mace2 LEVEL=30 N=40 OFF=352600000 FAC=atk,def,crit,all
+c_sur_L30_off_sword_vs_mace2|/home/claude/scratch/os_c|KOK=1 SUBJ=sur BPROF=offense WA=sword WB=mace2 LEVEL=30 N=40 OFF=352600000 FAC=atk,def,crit,all
+c_sur_L30_shield_vs_mace2|/home/claude/scratch/os_c|KOK=1 SUBJ=sur BPROF=default WA=sword+shield WB=mace2 WSEED=7001 LEVEL=30 N=40 OFF=352600000 FAC=none
+c_sur_L50_def_sword_vs_mace2|/home/claude/scratch/os_c|KOK=1 SUBJ=sur BPROF=default WA=sword WB=mace2 LEVEL=50 N=40 OFF=352600000 FAC=atk,def,crit,all
+c_nisanci_L50_bow_vs_xbow|/home/claude/scratch/os_c|KOK=1 SUBJ=nisanci WA=bow WB=xbow LEVEL=50 N=40 OFF=352600000 FAC=atk,crit,mods,all
+pair_L40_suralt_aguAlt_sx|/home/claude/scratch/os_sx|KOK=1 FREN=0 SUBJ=sur BPROF=alt WA=sword WB=mace2 OPPS=agu OPPROF=alt LEVEL=40 N=40 OFF=352500000 FAC=none
+pair_L40_suralt_aguAlt_c|/home/claude/scratch/os_c|KOK=1 SUBJ=sur BPROF=alt WA=sword WB=mace2 OPPS=agu OPPROF=alt LEVEL=40 N=40 OFF=352500000 FAC=none
