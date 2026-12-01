@@ -121,7 +121,8 @@ export const SOLO = {
   // pve3 (2026-12-01) Kül Kulesi element payı. Kök neden: kulenin yaratık havuzu (Küllerin Tarikatı, 15 aile) 9/15 yıldırıma, 6/15
   // ateşe zayıf (zones.js MOBS.w; zayıflık +%25, battle.js WEAK_MULT); uzmanlık tabloları bölgelerde ayarlandı ve orada yıldırım
   // zayıflığı yaratıkların ~%19'u. Boran kulede vuruşlarının ~%60'ında zayıflık bulur (bölgede ~%19): ortalama hasar payı
-  // 1,15 / 1,05 ≈ 1,09 fazla, %50 zafer katı öbür yolların 15–40 kat üstünde. Yalnız kule, yalnız büyü gücü (zayıflığa giren hasar).
+  // 1,15 / 1,05 ≈ 1,09 fazla. Yalnız kule, yalnız büyü gücü (zayıflığa giren hasar). Not: Boran merdivende büyü gücüne az duyarlı
+  // (×0,72 bile ~14 kat); kalan üstünlük denetimden (sersemletme) geliyor olabilir, açık kayıt (PVE_TOPLU_SAVAS_3.md E).
   kulePath: { boran: { mag: 0.91 } },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
@@ -151,7 +152,7 @@ export function soloHero(u, mode, path) {
 // etkilerinden gelir; Yaman boss dalgası (yarış disiplini, 110 tur öfke) iki can süngeri (Kara Ağaç Hayaleti siperle, Kral 44 bin can)
 // taşıdığından Büyübozan hem öfkeye kadar bitiremiyor hem de temel vuruşa düşüp (mana) ölüyordu: Nadir +5 eşyada 2-25@2
 // zafer %19 (öbür yollar %90–100). Yalnız Yaman boss'u (stage, tier 2, race); can, saldırı ve büyü gücü. Ayar:
-// /tmp/pve3 (OFF 7600000), doğrulama ayrı tohum (docs/fable/PVE_TOPLU_SAVAS_3.md).
+// docs/fable/kanit/pve3 (ayar OFF 7600000, N=48; doğrulama OFF 9500000), docs/fable/PVE_TOPLU_SAVAS_3.md.
 export const YAMAN_BOSS_PATH = { bozan: 1.15 };
 export function yamanBossHero(u, path) {
   const f = path && u?.cls ? YAMAN_BOSS_PATH[path] : null;
