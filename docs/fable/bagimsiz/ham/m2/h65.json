@@ -1,0 +1,5 @@
+[{"L":65,"tur":"uzmanlik","ad":"sur","orijinal":33.46,"faz1_off":995000000,"faz2_off":996000000},
+{"L":65,"tur":"uzmanlik","ad":"otaci","orijinal":47.75,"faz1_off":995000000,"faz2_off":996000000},
+{"L":65,"tur":"uzmanlik","ad":"bozan","orijinal":53.33,"faz1_off":995000000,"faz2_off":996000000},
+{"L":65,"tur":"esleme","ad":["sur","yaran","standard4"],"orijinal":15.5,"faz1_off":995000000,"faz2_off":996000000},
+{"L":65,"tur":"esleme","ad":["sur","otaci","standard4"],"orijinal":10.2,"faz1_off":995000000,"faz2_off":996000000}]

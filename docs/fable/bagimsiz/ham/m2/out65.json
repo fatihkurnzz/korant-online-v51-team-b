@@ -1,0 +1,134 @@
+{
+ "bootstrap": 4000,
+ "rng_seed": 20261201,
+ "hucreler": [
+  {
+   "L": 65,
+   "tur": "uzmanlik",
+   "ad": "sur",
+   "orijinal_n200": 33.46,
+   "faz1_N1000": {
+    "nokta": 33.769642857142856,
+    "ga": [
+     33.223124999999996,
+     34.31964285714286
+    ],
+    "se_bootstrap": 0.28050375523664345,
+    "se_analitik": 0.27456319506780397,
+    "tohum": 1000,
+    "savas": 56000,
+    "zafer_pct": 33.75,
+    "beraberlik_pct": 0.039285714285714285,
+    "band": [
+     44,
+     54
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  },
+  {
+   "L": 65,
+   "tur": "uzmanlik",
+   "ad": "otaci",
+   "orijinal_n200": 47.75,
+   "faz1_N1000": {
+    "nokta": 48.74107142857143,
+    "ga": [
+     48.23209821428571,
+     49.285758928571425
+    ],
+    "se_bootstrap": 0.27058268539041935,
+    "se_analitik": 0.2709876823627962,
+    "tohum": 1000,
+    "savas": 56000,
+    "zafer_pct": 48.714285714285715,
+    "beraberlik_pct": 0.05357142857142857,
+    "band": [
+     37,
+     47
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  },
+  {
+   "L": 65,
+   "tur": "uzmanlik",
+   "ad": "bozan",
+   "orijinal_n200": 53.33,
+   "faz1_N1000": {
+    "nokta": 53.59107142857143,
+    "ga": [
+     53.051696428571425,
+     54.13214285714286
+    ],
+    "se_bootstrap": 0.279625063774127,
+    "se_analitik": 0.27846378527064924,
+    "tohum": 1000,
+    "savas": 56000,
+    "zafer_pct": 53.56785714285714,
+    "beraberlik_pct": 0.04642857142857143,
+    "band": [
+     43,
+     53
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  },
+  {
+   "L": 65,
+   "tur": "esleme",
+   "ad": [
+    "sur",
+    "yaran",
+    "standard4"
+   ],
+   "orijinal_n200": 15.5,
+   "faz1_N1000": {
+    "nokta": 15.475,
+    "ga": [
+     13.9,
+     17.1
+    ],
+    "se_bootstrap": 0.8227750896268464,
+    "se_analitik": 0.8392578440078644,
+    "tohum": 1000,
+    "savas": 4000,
+    "zafer_pct": 15.45,
+    "beraberlik_pct": 0.05,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  },
+  {
+   "L": 65,
+   "tur": "esleme",
+   "ad": [
+    "sur",
+    "otaci",
+    "standard4"
+   ],
+   "orijinal_n200": 10.2,
+   "faz1_N1000": {
+    "nokta": 7.6,
+    "ga": [
+     6.45,
+     8.801250000000005
+    ],
+    "se_bootstrap": 0.5960349092100221,
+    "se_analitik": 0.5895655922690771,
+    "tohum": 1000,
+    "savas": 4000,
+    "zafer_pct": 7.6,
+    "beraberlik_pct": 0.0,
+    "band": [
+     25,
+     75
+    ],
+    "karar": "gerçek mekanik sapma"
+   }
+  }
+ ]
+}
