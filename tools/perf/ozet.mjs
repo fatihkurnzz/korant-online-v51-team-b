@@ -27,8 +27,9 @@ out.fiziksel.karaktere_dek_bayt = karakterOnce.reduce((a, r) => a + r.bayt, 0);
 out.fiziksel.karaktere_dek_aktarim_ms = Math.round(out.fiziksel.karaktere_dek_bayt / HIZ * 1000);
 console.log(JSON.stringify(out, null, 1));
 if (SEL) {
-  const olc = 200, w = Math.ceil(Math.max(...L.map(r => r.son || r.bas)) / olc);
+  const olc = 500, w = Math.ceil(Math.max(...L.map(r => r.son || r.bas)) / olc);
   const satir = L.filter(r => r.bayt > 2000 || r.bas <= ilk).map(r => { const a = Math.floor(r.bas / olc), b = Math.max(a + 1, Math.ceil((r.son ?? r.bas) / olc));
-    return `${String(r.bas).padStart(6)} ${String(r.son ?? '').padStart(6)} ${String(Math.round(r.bayt / 1024)).padStart(6)} KB ${(r.tur || '').padEnd(10)} ${' '.repeat(Math.min(a, 400))}${'█'.repeat(Math.min(b - a, 400 - Math.min(a, 400)))}  ${r.u.slice(0, 70)}${r.kod ? ' [' + r.kod + ']' : ''}${r.onbellek ? ' (önbellek)' : ''}`; });
+    const ad = (r.u || '(sayfa)').slice(0, 52) + (r.kod ? ' [' + r.kod + ']' : '') + (r.onbellek ? ' (önb.)' : '');
+    return `${String(r.bas).padStart(6)} ${String(r.son ?? '').padStart(6)} ${String(Math.round(r.bayt / 1024)).padStart(6)} KB ${(r.tur || '').padEnd(10)} ${ad.padEnd(62)} |${' '.repeat(Math.min(a, 450))}${'█'.repeat(Math.max(1, Math.min(b - a, 450 - Math.min(a, 450))))}`; });
   fs.writeFileSync(SEL, `# ${S.etiket} — medyan soğuk koşu şelalesi (bir karakter = ${olc} ms). ilk boyama ${M.fcp_ms} ms, ilk ekran ${M.ilk_ekran_ms} ms, karakter seçimi ${M.karakter_ms} ms, başkent ${M.baskent_ms} ms\n# başlangıç(ms) bitiş(ms) aktarılan tür\n` + satir.join('\n') + '\n');
 }
