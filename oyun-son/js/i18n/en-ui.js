@@ -3554,7 +3554,7 @@ export const EN_EXTRA = {
   'Hasarda üst yarı': 'Top half by damage',
   'Hasarda alt yarı': 'Bottom half by damage',
   // 19 Kas (Korant Online paketi)
-  'Oyuna gir': 'Enter game', 'Bağlanılıyor...': 'Connecting...', 'Yükleniyor...': 'Loading...', 'Tekrar yükle': 'Reload', 'Oyun dosyaları yükleniyor': 'Loading game files', 'Sunucuya bağlanılıyor': 'Connecting to server',
+  'Oyuna gir': 'Enter game', 'Bağlanılıyor...': 'Connecting...', 'Yükleniyor...': 'Loading...', 'Tekrar yükle': 'Reload', 'Oyun dosyaları yüklenemedi ({0}). Bağlantını denetleyip yeniden dene.': 'Game files could not be loaded ({0}). Check your connection and try again.', 'Oyun dosyaları yükleniyor': 'Loading game files', 'Sunucuya bağlanılıyor': 'Connecting to server',
   'Dil dosyaları yükleniyor': 'Loading language files', 'Portreler hazırlanıyor': 'Preparing portraits', 'Hazır': 'Ready',
   'Savaş dökümü': 'Battle breakdown', 'Savaş Dökümü': 'Battle Breakdown', 'Kullanılan yetenekler': 'Skills used', 'Ayrıntılı kayıt (tur tur)': 'Detailed log (turn by turn)',
   'Verilen hasar': 'Damage dealt', 'Alınan hasar': 'Damage taken', 'Kritik vuruş': 'Critical hits', 'En büyük vuruş': 'Biggest hit', 'Yoldaş payı': 'Companion share',

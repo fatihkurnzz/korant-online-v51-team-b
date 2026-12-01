@@ -68,10 +68,12 @@ function dizgiler(src) {
 }
 
 // Parça: HTML etiketleri arası metin + title/aria-label/placeholder değerleri
+// Rehber ara başlıkları sözlükte '# ' önekiyle anahtardır (ui-rehber.js tr('# …') çevirir): bu parçalar önekle de denenir.
+const BASLIK = new Set();
 function parcala(d) {
   const t = d.t, P = [];
-  const ek = s => { s = s.replace(/\s+/g, ' ').trim().replace(/^# /, ''); // Rehber: '# ' ara başlık öneki ekrana yazılmaz
-    if (s && (TRH.test(s) || TRS.test(s)) && s.length < 400) P.push(s); };
+  const ek = s => { s = s.replace(/\s+/g, ' ').trim(); const b = /^# /.test(s); s = s.replace(/^# /, ''); // Rehber: '# ' ara başlık öneki ekrana yazılmaz
+    if (s && (TRH.test(s) || TRS.test(s)) && s.length < 400) { P.push(s); if (b) BASLIK.add(s); } };
   if (d.sablon || /<[a-z/][^>]*>/i.test(t)) {
     for (const m of t.matchAll(/\b(?:title|aria-label|placeholder|alt)="([^"]*)"/g)) ek(m[1]);
     for (const p of t.split(/<[^>]*>/)) ek(p);
@@ -82,7 +84,9 @@ function parcala(d) {
 // Kod gürültüsü: dizgi değil program parçası (çözümleyicinin yanıldığı yerler) ya da veri anahtarı
 const KOD = /=>|===|!==|\?\.|\)\s*\?|\bfunction\b|\breturn\b|\bconst\b|\.join\(|\.map\(|&&|\|\||^[\w$.]+\($|^[\w-]+\.(js|css|webp|png|mp3|ogg)$/u;
 
-const dosyalar = d => readdirSync(join(R, d)).filter(f => f.endsWith('.js') && !f.endsWith('-png.js') && !/-veri\.js$/.test(f)).map(f => `${d}/${f}`);
+// Yalnız KAYNAK modüller: js/pk-*.js tarayıcı paketleri tools/paket/paketle.mjs ile kaynaktan üretilir (aynı dizgiler ikinci kez,
+// kaynak dosya yolu olmadan sayılır ve dosya gerekçesi eşlemesini bozar); tazelikleri test/statik/paket_taze.mjs ile denetlenir.
+const dosyalar = d => readdirSync(join(R, d)).filter(f => f.endsWith('.js') && !/^pk-/.test(f) && !f.endsWith('-png.js') && !/-veri\.js$/.test(f)).map(f => `${d}/${f}`);
 const KD = JSON.parse(readFileSync(join(BURADA, 'EN_KAPSAM_DISI.json'), 'utf8'));
 const I = await import(pathToFileURL(join(R, 'js/i18n.js')).href);
 await I.loadDict('en');
@@ -96,7 +100,7 @@ const SOZ = [];
 for (const f of ['en-ui.js', 'en-content.js']) { const M = await import(pathToFileURL(join(R, 'js/i18n', f)).href); for (const T of Object.values(M)) if (T && typeof T === 'object') for (const k of Object.keys(T)) SOZ.push(k.replace(/\s+/g, ' ').trim()); }
 const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const anahtarVar = p => { const re = new RegExp('^[·•›»\\s]*' + p.split(/\{\d+\}/).map(esc).join('(?:\\{\\d+\\}|[\\d.,%+×/:\\s−-]{0,12})') + '\\s?[›‹»«→…:!?.·]*$'); return SOZ.some(k => re.test(k)); };
-const kalanMi = s => { const o = I.tr(ornek(s)); const g = String(o).replace(AD, ''); if (!TRH.test(g) && !TRS.test(g)) return null; return anahtarVar(s) ? null : o; };
+const kalanMi = s => { let o = I.tr(ornek(s)); if (BASLIK.has(s) && o === ornek(s)) o = String(I.tr('# ' + ornek(s))).replace(/^# /, ''); const g = String(o).replace(AD, ''); if (!TRH.test(g) && !TRS.test(g)) return null; return anahtarVar(s) ? null : o; };
 
 const kayit = new Map(); // parça → { yer: [], o }
 let toplam = 0;
