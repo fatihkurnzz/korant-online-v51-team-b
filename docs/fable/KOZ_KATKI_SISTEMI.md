@@ -1,5 +1,11 @@
 # Köz katkı sistemi (Dünya Baskını) — pve4, dal `f3/c_pve`
 
+> **xp3 güncellemesi (2026-12-01, dal `f3/d_xp`):** taban ve bonus tavanı **20‰ / 200‰ → 2‰ / 29‰** (rampa `lo 0,30 / hi 0,80`,
+> geçerlilik ve destek kuralları aynı). Neden: 65 günlük benzetimdeki GERÇEK eşya dağılımında (oyuncunun ilerledikçe taşıdığı eşya)
+> pve4 sabitleri toplam Köz'ü eski kurala göre **8,2–8,6 kat** veriyordu; yeni sabitlerle oran ayar tohumunda 0,997, doğrulama
+> tohumunda 0,952 (±%5 içinde; ayrıntı ve belirsizlik §9 ve `docs/fable/XP_VE_EKONOMI.md` §C). Aşağıdaki §3–§6 pve4 ölçümleridir;
+> §3 formülü yeni sabitlerle okunmalıdır, §5–§6 tablolarının "yeni" sütunları pve4 sabitlerine aittir (yeni sabitlerle değerler §9'da).
+
 Dünya Baskını'nın Köz (Tav Közü) ödülü eskiden tek kurala bağlıydı: boss'a verilen hasar boss canının **%50'si ve üstüyse 1 Köz**
 (`modes.js` baskin.settle, eski satır `if (sum.bossDamage >= 0.5)`). Basamaklı eşik yolların ortalama hasarının hemen üstünde
 durduğu için küçük hasar farkları büyük Köz farkına dönüşüyordu (3. tur: yol başına Köz oranı aynı hücrede %0–81), şifa, kalkan,
@@ -42,11 +48,11 @@ d      = D / B
 destek = min(0,15,  min(0,10, H/B) + min(0,10, A/B) + min(0,10, M/B) + min(0,05, C/B))     (ağırlık 1: 1 can puanı = 1 katkı puanı)
 puan   = d + destek
 geçerli katılım = (kendi hamlesi ≥ 5) ve (etkin hamle oranı ≥ 0,6) ve (D > 0) ve (puan ≥ 0,03)
-pay (binde Köz) = geçerliyse 20 + round(200 × clamp((puan − 0,30) / (0,80 − 0,30), 0, 1)), değilse 0
+pay (binde Köz) = geçerliyse 2 + round(29 × clamp((puan − 0,30) / (0,80 − 0,30), 0, 1)), değilse 0      (pve4: 20 + round(200 × …))
 p.kozp += pay; her 1000'de bir 1 Köz verilir, kalan saklanır
 ```
 
-* Taban 20‰ (geçerli katılım), katkı bonusu en çok 200‰; savaş başına en çok 0,22 Köz.
+* (xp3) Taban 2‰ (geçerli katılım), katkı bonusu en çok 29‰; savaş başına en çok 0,031 Köz. (pve4: 20‰ / 200‰ / 0,22.)
 * Destek toplamı tavanlı (0,15): yalnız destek üreterek hasarsız tam pay alınamaz (`test/birim/katki.mjs`).
 * Ayar: `test/pve/koz_ayar.py` (eski kuralla aynı satırlardan beklenen Köz'ü hesaplar, parametre taraması `ara`), ayar tohumu
   OFF 7700000 (`test/pve/koz_olc.mjs`, N=64 × 72 hücre = 4 608 savaş). `koz_ayar.py` ile `katki.js` sabitlerinin eşitliği birim
@@ -131,3 +137,48 @@ valid participation gives a base share; …"). Yeni görsel dosyası yok; iki k�
 * Sırayı geri itme (`tm`) ile kaybettirilen düşman hamlesi denetim sayılmaz (olay akışında karşı-olgusal yok).
 * Can Artışı (hpUp) ayrı bir soğurma türü olarak sayılmaz; artırılan canla hayatta kalma D'ye yansır.
 * Meydan (soloPvp) savaşlarında katkı kaydı yoktur: `meydan_degismez.mjs` 500/500 bayt bayt aynı.
+
+## 9. xp3: gerçek eşya dağılımıyla yeniden ayar (2026-12-01)
+
+**Ölçüm.** `test/pve/EKONOMI_65.mjs` (XP_POLICY referans politikası, günde 70 giriş, 65 gün, 8 uzmanlık × 4 kademe, tohum 968000001)
+her gün sonunda oyuncu kaydının anlık görüntüsünü yazar. `test/pve/koz_gercek.mjs` hafta sonu günlerinin (Baskın açık; 18 gün,
+Sv ≥ 15) her birinde o günün kaydıyla gerçek baskın savaşları oynar (gerçek dispatch, katkı sunucu tekrarından); eski kural
+(boss hasarı ≥ %50 → 1 Köz) ve katkı payı AYNI savaştan hesaplanır. Toplam = Σ (anlık görüntü ortalaması × günlük hak 3).
+Eski kuralın olayları seyrek olduğundan katmanlı örnekleme: ortalama hasarı ≥ 0,30 olan 197 anlık görüntüde 200'er savaş, geri
+kalanında 48'er savaş (ayar: OFF 967000001 / 967100001 / 967200001; doğrulama: OFF 968000001 / 968100001 / 968200001;
+her biri 57 592 savaş). Analiz `test/pve/koz_karsilastir.py` (önyükleme %95 GA anlık görüntüler üzerinden).
+
+| | eski kural (toplam Köz, 32 oyuncu × 65 gün) | pve4 sabitleri 20/200 | oran | xp3 sabitleri 2/29 | oran |
+|---|---|---|---|---|---|
+| ayar | 6,33 | 54,27 | 8,57 [6,16–13,50] | 6,31 | **0,997** [0,72–1,56] |
+| doğrulama | 6,63 | 54,27 | 8,19 [5,79–13,22] | 6,31 | **0,952** [0,68–1,52] |
+| doğrulama, eski kural modelle (bd normal uydurma, P(bd ≥ 0,5)) | 5,70 | | 9,52 | | 1,107 |
+
+**Yorum.** Benzetimdeki oyuncu yalnız silahını +5'e basar, zırhı düşen Standart/Nadir +1'dir; baskın hasarı çoğunlukla boss canının
+%10–45'i arasında kalır. Eski kural bu dağılımda neredeyse hiç Köz vermez (oyuncu başına 65 günde ~0,2 Köz; olayların hepsi
+Sv 61–65'te, ortalama hasarı ≥ 0,30 olan günlerde), pve4 sabitleri ise taban payla her geçerli katılıma 0,02 Köz verdiği için ~8–9 kat
+fazla Köz üretiyordu (Köz, Örs'te başarı ×1,2; +9/+10 beklenen bedelini yarıya indirir: `XP_VE_EKONOMI.md` §B Örs tablosu).
+Taban ve bonus tavanı aynı oranda küçültüldü (rampa biçimi, geçerlilik, destek tavanları ve istismar korumaları aynı); en az
+müdahale budur. Belirsizlik büyük: eski kuralın toplamı az sayıda yüksek hasarlı günde toplanır, %95 GA ±%50 mertebesinde; nokta
+kestirimi doğrulamada ±%5 içinde (0,952), model kestirimi 1,107.
+
+**Yan etkiler (açıkça).** pve4'ün eşit ağırlıklı Sv 30/50/65 × S+4/N+5/N+7 dağılımında toplam artık eskinin 0,13 katı
+(`koz_ayar.py` doğrulama verisi: yeni 0,68 / eski 5,30 Köz-%/savaş); yalnız S+4/N+7 ağırlığında 0,087. Yani Nadir +7 / Sv 50–65
+hücrelerindeki güçlü oyuncu eskisinden çok daha az Köz alır; zayıf eşyalı oyuncu ise eskiden hiç almadığı yerde az da olsa alır.
+Hangi dağılımın gerçek oyuncuyu temsil ettiği canlı veri olmadan bilinemez; görev tanımı gereği benzetimin dağılımı esas alındı.
+Sekiz uzmanlığın hücre içi en büyük farkı 1,0 puan (≤ 10 hedefi; pve4'te 7,0), gerçek dağılımda yol başına savaş başı Köz farkı
+0,47 puan (eski kural 1,46). `test/birim/katki.mjs` 30/30, `guvenlik.test.mjs` f) geçti; `koz_ayar.py` sabitleri katki.js ile aynı.
+Arayüz payı üç basamakla gösterir (`ui-baskin.js` kozK: "+0,002").
+
+| yol | eski kural, savaş başı Köz % (doğrulama) | xp3, savaş başı Köz % |
+|---|---|---|
+| agu | 0,00 | 0,29 |
+| alaz | 0,00 | 0,20 |
+| boran | 0,00 | 0,20 |
+| bozan | 0,22 | 0,56 |
+| nisanci | 0,00 | 0,29 |
+| otaci | 1,40 | 0,48 |
+| sur | 1,46 | 0,67 |
+| yaran | 0,00 | 0,22 |
+
+Ham veriler: `kanit/xp3/koz_*.jsonl.gz` (anlık görüntü başına savaşlar), özetler `kanit/xp3/koz_ozet_*.json`.
