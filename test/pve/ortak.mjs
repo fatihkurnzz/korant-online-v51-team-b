@@ -46,7 +46,7 @@ export function botOf(M, path, L, q, fac, k) {
 export function oyuncu(M, path, L, gear, k, fac) {
   if (gear.startsWith('q')) { const p = botOf(M, path, L, +gear.slice(1), fac, k); hazirla(p); return p; }
   const p = botOf(M, path, L, 1, fac, k), h = p.heroes.h0;
-  const plan = planMap().get([L, gear === 'rare5' ? 'rare7' : gear, path].join(':'));
+  const plan = planMap().get([L, gear === 'rare5' ? 'rare7' : gear, path].join(':')) || araPlan(M, L, gear === 'rare5' ? 'rare7' : gear, path);
   if (!plan) throw Error(`plan yok ${L} ${gear} ${path}`);
   h.eq = {}; p.items = [];
   const arr = plan.items.map(x => ({ slot: x.slot, it: { id: p.nextItem++, b: x.b, g: x.g, p: gear === 'rare5' ? Math.min(5, x.p) : x.p } }));
@@ -67,6 +67,17 @@ export function oyuncu(M, path, L, gear, k, fac) {
   if (Object.keys(h.eq).length !== arr.length) throw Error(`eşya giyilemedi ${path} ${L} ${gear}`);
   hazirla(p);
   return p;
+}
+// pve5: plan seviyeleri dışındaki Sv (25, 40 …) için ara plan: en yakın plan seviyesinin aynı yuva/taban/kalite/artı dağılımı,
+// kademe tierForLevel(L) ile değiştirilir (aynı "Standart +4"/"Nadir +7" bütçe biçimi, o seviyenin kademesinde). Yalnız önceden
+// "plan yok" hatası veren çağrılarda devreye girer.
+function araPlan(M, L, stratum, path) {
+  if (PLAN_LEVELS.includes(L) || !M.tierForLevel) return null;
+  const near = PLAN_LEVELS.filter(x => x > 12).sort((a, b) => Math.abs(a - L) - Math.abs(b - L) || a - b)[0];
+  const src = planMap().get([near, stratum, path].join(':'));
+  if (!src) return null;
+  const t = M.tierForLevel(L);
+  return { ...src, L, items: src.items.map(x => ({ ...x, b: x.b.replace(/^([waj]:[^:]+:)\d+/, `$1${t}`) })) };
 }
 function hazirla(p) { p.pots = { hp: 2, mp: 2 }; p.energy = 500; p.akce = 1000000; p.seals = 5; }
 

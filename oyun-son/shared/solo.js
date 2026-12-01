@@ -134,11 +134,17 @@ export const SOLO = {
   // ölçümünden tekdüze ara değer (ayar OFF 7700000, N=24), ikinci tur ×{0,94; 1; 1,06} göreli inceltme (OFF 7720000, N=48); ölçülen
   // aralığın dışına çıkılmaz (en düşük 0,85). Güçlü yollarda < 1 (savaşçılar Standart +4'te de %80–100 geçiyordu), zayıflarda > 1.
   // kanit/pve4/a2_*.
+  // pve5 (2026-12-01) well yeniden ayarı (PVE_TOPLU_SAVAS_5.md A1). 4. turun tablosu N=24 ölçümle kurulmuştu; N=192 (OFF 7800000) gerçek
+  // tablo yollar arası farkı Sv 25 / 30 / 40 / 50'de 94 / 35 / 84 / 23 puan gösterdi (Zırh Yaran Sv 30 %26, Sv 40 %10). Yanıt eğrisi
+  // (F ∈ {0,6 … 1,8}, N=96, her Sv ayrı; test/pve/ayar_avci5.mjs) dik: 0,9 → 1,05 arası 40–70 puan. Her yol ve Sv için hücrenin eski
+  // 8 yol ortalamasını (58 / 46 / 53 / 56; ortalama zorluk ve ödül korunur) veren F logit ara değerle; düğüm Sv 25 (Avcı Seferi'nin
+  // açıldığı seviye) ve 40 eklendi, Sv 65 düğümleri 4. turdaki gibi. lowGearIL'e Sv 25 düğümü: önce Sv 25'te Nadir +5 (Eşya Sv 53)
+  // 30. seviyenin r5 değerine (70) göre 'düşük eşya' sayılıp payın %94'ünü alıyordu.
   lowGear: {
     rift: { sur: [[50, 0.93], [65, 0.85]], yaran: [[50, 0.92], [65, 0.85]], agu: [[50, 1.17], [65, 1.03]], nisanci: [[50, 1], [65, 0.93]], otaci: [[50, 1.02], [65, 0.94]], bozan: [[50, 1.43], [65, 1.13]], alaz: [[50, 0.95], [65, 1.13]], boran: [[50, 1.09], [65, 1.19]] },
-    well: { sur: [[30, 0.96], [50, 0.96], [65, 0.85]], yaran: [[30, 0.89], [50, 0.97], [65, 1]], agu: [[30, 0.95], [50, 0.99], [65, 1.06]], nisanci: [[30, 1.1], [50, 1.03], [65, 1.1]], otaci: [[30, 1.16], [50, 1.01], [65, 0.93]], bozan: [[30, 1.03], [50, 1.26], [65, 0.94]], alaz: [[30, 0.96], [50, 1.01], [65, 1.06]], boran: [[30, 1.04], [50, 0.99], [65, 1.08]] },
+    well: { sur: [[25, 0.97], [30, 0.94], [40, 0.83], [50, 0.95], [65, 0.85]], yaran: [[25, 1.03], [30, 0.93], [40, 1.02], [50, 0.96], [65, 1]], agu: [[25, 0.86], [30, 0.94], [40, 1.04], [50, 0.96], [65, 1.06]], nisanci: [[25, 1.07], [30, 1.07], [40, 1.08], [50, 1.04], [65, 1.1]], otaci: [[25, 1.07], [30, 1.13], [40, 1.12], [50, 1.05], [65, 0.93]], bozan: [[25, 1.26], [30, 1.04], [40, 1.1], [50, 1.21], [65, 0.94]], alaz: [[25, 0.88], [30, 0.98], [40, 1], [50, 1.02], [65, 1.06]], boran: [[25, 0.91], [30, 1.03], [40, 0.97], [50, 1.03], [65, 1.08]] },
   },
-  lowGearIL: { s4: [[30, 52], [50, 80], [65, 97]], r5: [[30, 70], [50, 106], [65, 128]] },
+  lowGearIL: { s4: [[25, 39], [30, 52], [50, 80], [65, 97]], r5: [[25, 53], [30, 70], [50, 106], [65, 128]] },
   // Çok dalgalı, arada can dolmayan modlarda ek çarpan (can ve saldırıya): eski dört kişilik partiyle bu modlar neredeyse
   // hep sonuna kadar gidiyordu; tek kahramanla hedef çoğu dalgayı geçmek (modesim.mjs)
   mode: { well: 0.65, rift: 1.15, akin: 0.6, depth: 1.2, seal: 1, kule: 1.2 }, // sürüm 12: 6 yetenek + iksirle Gök Yarığı ve Yeraltı Ocağı %100e çıktı; yükseltildi
