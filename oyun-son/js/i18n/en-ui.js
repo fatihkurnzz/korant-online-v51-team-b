@@ -4432,6 +4432,7 @@ export const EN_EXTRA = {
   "Aşama": "Stage",
   "Zindan": "Dungeon",
   "Su ver": "Quench",
+  "Kemiklerde kara bir uğur gören Şaman Yashka izcilerin ardından taşa gelmiştir. Sıradaki çatışma oynanış sınamasıdır: Yashka bu sınamada senin yanında savaşır; özgün anlatıda izciler fark edilmeden ayrılır.": "Having read an ill omen in the bones, Shaman Yashka has followed the scouts to the stone. The fight that follows is a gameplay trial: Yashka fights at your side in it; in the original tale the scouts slip away unnoticed.",
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
