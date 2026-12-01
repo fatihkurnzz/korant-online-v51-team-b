@@ -21,7 +21,7 @@ function tablo(b, g, { ember = false, charmFrom = 99 } = {}) {
   }
   return C;
 }
-const ornek = [['w:sword:0', 0, 'Standart kılıç, kademe 0'], ['w:sword:3', 1, 'Nadir kılıç, kademe 3'], ['w:sword:6', 1, 'Nadir kılıç, kademe 6'], ['w:sword:6', 2, 'Eşsiz/kademe 6 (ücret çarpanı 6)']];
+const ornek = [['w:sword:0', 0, 'Standart kılıç, kademe 0'], ['w:sword:3', 1, 'Nadir kılıç, kademe 3'], ['w:sword:6', 1, 'Nadir kılıç, kademe 6'], ['u:chitin_w_chest', 2, 'Eşsiz zırh, kademe 7 (u:chitin_w_chest)']];
 const out = { now, safePlus: SAFE_PLUS, maxPlus: MAX_PLUS, tablolar: [], mc: [], degismez: 0 };
 for (const [b, g, ad] of ornek) {
   if (!M.itemBase(b)) continue;
