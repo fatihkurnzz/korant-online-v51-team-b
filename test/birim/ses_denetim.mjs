@@ -116,7 +116,9 @@ for (const h of ['elentha', 'kragmir']) for (const kisi of ['tuccar', 'demirci',
   t(var_ && tetik && !!H.NPC_METIN[id], `NPC ${id}: harita ${var_} tetikleyici ${tetik}`);
   npcT.push({ id, nokta: H.NPC[h][id], tetik: cue === 'onay' ? Object.entries(ISLEM_KISI).filter(([, k]) => k === kisi).map(([x]) => x) : cue === 'karsilama' ? (kisi === 'gorev_veren' ? ['ACT.quests'] : Object.entries(BINA_KISI).filter(([, k]) => k === kisi).map(([x]) => 'bina:' + x)) : ['pencere/modal kapanışı (≥1,5 sn, karşılama çaldıysa)'] });
 }
-t(/lang\(\) === 'tr'/.test(npcJs), 'NPC yalnız Türkçede (EN sessiz)');
+// 2 Ara 2026 kullanıcı kararı: seslendirme her dilde Türkçe çalar, EN'de İngilizce altyazı (ui-erisim.js setPlayHook; metin EN sözlüğünde)
+t(!/lang\(\) === 'tr'/.test(npcJs) && /metin: NPC_METIN\[id\]/.test(npcJs), 'NPC her dilde çalar ve altyazı metnini verir');
+{ const er = oku('js/ui-erisim.js'); t(/lang\(\) !== 'tr'/.test(er) && /tr\(metin\)/.test(er), 'EN: NPC repliğinin İngilizce altyazısı gösterilir (ayar kapalı olsa da)'); }
 t(/tekil: 'npc'/.test(npcJs) && /TEKIL\.get\(tekil\)/.test(oku('js/audio.js')), 'NPC tek replik (yenisi eskisini keser)');
 t(/setTimeout\(\(\) => \{ if \(my === duckTok\) setVoiceDuck\(false\)/.test(oku('js/audio.js')), 'kısma her replikte süre sonunda bırakılır');
 TAB.npc = npcT;
