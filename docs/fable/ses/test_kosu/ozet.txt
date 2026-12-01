@@ -1,0 +1,7 @@
+ses_denetim exit=0 sure=8s
+v51_ses exit=0 sure=2s
+ses_dongu exit=0 sure=30s
+ses_grafik exit=0 sure=11s
+v51_yaratik_sancak exit=0 sure=108s
+v51_yaratik_ocak exit=0 sure=104s
+BITTI

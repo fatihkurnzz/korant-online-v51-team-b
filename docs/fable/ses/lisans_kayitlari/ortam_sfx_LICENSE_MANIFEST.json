@@ -1,0 +1,2001 @@
+{
+  "project": "Korant Online — VAHRAN: Tarihin Kulleri",
+  "package": "KORANT_V51_ORTAM_VE_SFX_70PARCA_V2_2.zip",
+  "created_utc": "2026-11-29",
+  "license": {
+    "origin": "100% Original Procedural DSP & Foley Synthesis (Korant Online V51 Audio Engine V2)",
+    "license_type": "CC0 / Commercial Game Use Permitted Without Attribution ($0, Zero Third-Party Copyright)",
+    "paid_tools_used": false
+  },
+  "post_encode_ffmpeg_qa": {
+    "method": "ffmpeg ebur128=peak=true (FINAL Summary integrated LUFS & True Peak) + volumedetect on ALL 140 files",
+    "total_audio_files_verified": 140,
+    "max_ogg_true_peak_dbtp": -4.4,
+    "max_m4a_true_peak_dbtp": -1.5,
+    "total_clipping_samples": 0,
+    "ambient_duration_sec": 32.0,
+    "ambient_crossfade_sec": 3.0,
+    "max_ambient_seam_diff_db": 1.98,
+    "all_passed_strict_tp_le_minus_1_5_dbtp": true,
+    "repaired_ambient_seams": [
+      "amb_ahir",
+      "amb_taht_salonu",
+      "amb_zindan_zyarik",
+      "amb_zindan_zkule",
+      "amb_hava_ruzgar"
+    ],
+    "lufs_manifest_synced_from_ffmpeg_ebur128": true,
+    "lufs_parsed_from_final_summary_block": true
+  },
+  "ambient_loops": [
+    {
+      "id": "amb_han",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_han.ogg",
+      "ogg_bytes": 482069,
+      "ogg_sha256": "6787c10b16f3c47983a13d6c227236aa54d2705d8a9c1a27787557cd8f36e1e6",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.1,
+        "true_peak_dbtp": -9.8,
+        "max_volume_dbfs": -9.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.37
+      },
+      "m4a_file": "audio/amb/m4a/amb_han.m4a",
+      "m4a_bytes": 407945,
+      "m4a_sha256": "e715e2470e4de884179c15ecb7afccab4c8229281057b89ec104a8f5115d0469",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.1,
+        "true_peak_dbtp": -6.6,
+        "max_volume_dbfs": -6.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.09
+      },
+      "description": "Han ic mekani (somine, ahsap sicakligi, uzak bardak)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_ahir",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_ahir.ogg",
+      "ogg_bytes": 362399,
+      "ogg_sha256": "d5fabd972e281955ebc602e8988b72b8706cff1f390ab8e77acbbfe6c1b0035c",
+      "ogg_qa": {
+        "duration_sec": 28.7,
+        "integrated_lufs": -27.5,
+        "true_peak_dbtp": -11.0,
+        "max_volume_dbfs": -11.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.98
+      },
+      "m4a_file": "audio/amb/m4a/amb_ahir.m4a",
+      "m4a_bytes": 354107,
+      "m4a_sha256": "be8833a2b9e38f8a2c14a1248d9ffb10e6cd98994a2fe55dc027e2996b028511",
+      "m4a_qa": {
+        "duration_sec": 28.71,
+        "integrated_lufs": -27.6,
+        "true_peak_dbtp": -9.7,
+        "max_volume_dbfs": -9.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.03
+      },
+      "description": "Ahir ic mekani (saman, hafif esinti, ahsap)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_ors",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_ors.ogg",
+      "ogg_bytes": 517739,
+      "ogg_sha256": "c07fb6ed50d79039936ddcbfb0e70fcd3cdf24c308bcf7a06e336558e1b28aad",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.9,
+        "true_peak_dbtp": -8.0,
+        "max_volume_dbfs": -8.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.09
+      },
+      "m4a_file": "audio/amb/m4a/amb_ors.m4a",
+      "m4a_bytes": 402185,
+      "m4a_sha256": "23415ea904ce970e4c868265081ad02350f1804a11d1763f9f34a4245f61d441",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.9,
+        "true_peak_dbtp": -9.1,
+        "max_volume_dbfs": -9.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.18
+      },
+      "description": "Buyuk Ors (koruk, alev ugultusu, uzak ors cinlamasi)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_maden",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_maden.ogg",
+      "ogg_bytes": 377862,
+      "ogg_sha256": "6b7cf8ed48a574831159b767de49a5b177b7ce1225c0bd4547096809f19df37d",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.8,
+        "true_peak_dbtp": -11.0,
+        "max_volume_dbfs": -11.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.89
+      },
+      "m4a_file": "audio/amb/m4a/amb_maden.m4a",
+      "m4a_bytes": 396535,
+      "m4a_sha256": "bdbacec6507cd8312bebf0ce77dfdd434c0aa46d37d116d9b3ffabb045a31179",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.8,
+        "true_peak_dbtp": -9.6,
+        "max_volume_dbfs": -9.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.8
+      },
+      "description": "Maden (derin magara havasi, su damlalari, uzak kazma)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_yemin_pazari",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_yemin_pazari.ogg",
+      "ogg_bytes": 270270,
+      "ogg_sha256": "d4dc194510b37ae98e4857b182cb3c210b0cf941b3513d64be173a89b0d343d9",
+      "ogg_qa": {
+        "duration_sec": 28.6,
+        "integrated_lufs": -26.6,
+        "true_peak_dbtp": -10.5,
+        "max_volume_dbfs": -10.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.48
+      },
+      "m4a_file": "audio/amb/m4a/amb_yemin_pazari.m4a",
+      "m4a_bytes": 350033,
+      "m4a_sha256": "036b425463d6a82f865f72f063b545050872864f9d376d97225cee930dd2a160",
+      "m4a_qa": {
+        "duration_sec": 28.61,
+        "integrated_lufs": -26.7,
+        "true_peak_dbtp": -10.3,
+        "max_volume_dbfs": -10.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.33
+      },
+      "description": "Yemin Pazari (acik meydan ruzgari ve pazar ugultusu)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_taht_salonu",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_taht_salonu.ogg",
+      "ogg_bytes": 385335,
+      "ogg_sha256": "4f8ad33b353941133c3a4fd9010c8ae66bf2ad8a153b72364b3932b116f069a5",
+      "ogg_qa": {
+        "duration_sec": 25.3,
+        "integrated_lufs": -26.7,
+        "true_peak_dbtp": -11.3,
+        "max_volume_dbfs": -11.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.25
+      },
+      "m4a_file": "audio/amb/m4a/amb_taht_salonu.m4a",
+      "m4a_bytes": 320295,
+      "m4a_sha256": "390700f0c9d1f9b3187bd5bd1607f8f92f3d527d63af6c0a0ebaa64b698b7e7c",
+      "m4a_qa": {
+        "duration_sec": 25.3,
+        "integrated_lufs": -26.7,
+        "true_peak_dbtp": -11.1,
+        "max_volume_dbfs": -11.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.02
+      },
+      "description": "Taht Salonu (tas salon yankisi ve mesale)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_klan_karargahi",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_klan_karargahi.ogg",
+      "ogg_bytes": 503036,
+      "ogg_sha256": "4af77f3c05bb28f0d75301e77d5c4d484cb5681da273a7d14e96e164253b02d3",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.1,
+        "true_peak_dbtp": -10.4,
+        "max_volume_dbfs": -10.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.37
+      },
+      "m4a_file": "audio/amb/m4a/amb_klan_karargahi.m4a",
+      "m4a_bytes": 404253,
+      "m4a_sha256": "a7c54241bad3e2e2a4071d84c75e09eb8838a469f1e4752de805299cea4ee344",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.1,
+        "true_peak_dbtp": -9.8,
+        "max_volume_dbfs": -9.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.92
+      },
+      "description": "Klan Karargahi (sancak ruzgari ve ocak atesi)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_karaborsa",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_karaborsa.ogg",
+      "ogg_bytes": 300117,
+      "ogg_sha256": "476d8e0dfa59c1f1c866c4d4b88af2c29241e4fcbca0c5c4b50689be9de03c31",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.4,
+        "true_peak_dbtp": -9.6,
+        "max_volume_dbfs": -9.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.56
+      },
+      "m4a_file": "audio/amb/m4a/amb_karaborsa.m4a",
+      "m4a_bytes": 391411,
+      "m4a_sha256": "9c425281228557882b8413bdb6b2ea44c4d941f2a2f9fce25e69154dc2bde0cf",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.4,
+        "true_peak_dbtp": -10.1,
+        "max_volume_dbfs": -10.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.4
+      },
+      "description": "Karaborsa (karanlik ara sokak ve alcak ugultu)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_zindan_zkuyu",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_zindan_zkuyu.ogg",
+      "ogg_bytes": 446700,
+      "ogg_sha256": "f8061382863446c84436257efb51a8cb94913969c32f291794a153ad97497d9e",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -29.0,
+        "true_peak_dbtp": -10.7,
+        "max_volume_dbfs": -10.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.45
+      },
+      "m4a_file": "audio/amb/m4a/amb_zindan_zkuyu.m4a",
+      "m4a_bytes": 397316,
+      "m4a_sha256": "637d057cc50706cbfb3d6da6c08fad2c408e931fe6ebabd841c902761440fb24",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -29.0,
+        "true_peak_dbtp": -10.5,
+        "max_volume_dbfs": -10.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.04
+      },
+      "description": "Zindan: Dipsiz Kuyu (derin kuyu yankisi ve su damlalari)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_zindan_zyarik",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_zindan_zyarik.ogg",
+      "ogg_bytes": 256318,
+      "ogg_sha256": "5acc04de9b5cf75404aba57410b9bb9c5c0dbc9ee3b987a48def24b413e83e47",
+      "ogg_qa": {
+        "duration_sec": 28.7,
+        "integrated_lufs": -25.5,
+        "true_peak_dbtp": -9.7,
+        "max_volume_dbfs": -9.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.88
+      },
+      "m4a_file": "audio/amb/m4a/amb_zindan_zyarik.m4a",
+      "m4a_bytes": 351331,
+      "m4a_sha256": "ba6ead2af9c57aab7835d5e14ad58e67dae64bcc774fc38bbdf3620ca0a3ce05",
+      "m4a_qa": {
+        "duration_sec": 28.71,
+        "integrated_lufs": -25.5,
+        "true_peak_dbtp": -9.3,
+        "max_volume_dbfs": -9.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.21
+      },
+      "description": "Zindan: Gok Yarigi (yuksek gecit ruzgari)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_zindan_zmuhur",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_zindan_zmuhur.ogg",
+      "ogg_bytes": 302618,
+      "ogg_sha256": "5cde67f85212e4b975c671d9ac00db3c5fe759ce3827a002f075473d3ff98372",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.1,
+        "true_peak_dbtp": -9.9,
+        "max_volume_dbfs": -9.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.12
+      },
+      "m4a_file": "audio/amb/m4a/amb_zindan_zmuhur.m4a",
+      "m4a_bytes": 391252,
+      "m4a_sha256": "fdc15b91913196cbef7a08bba914aca55248f9e93a1d1baba5652f3efbd169fe",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.2,
+        "true_peak_dbtp": -9.4,
+        "max_volume_dbfs": -9.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.76
+      },
+      "description": "Zindan: Muhur Odasi (gizemli rezonans ve tas yanki)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_zindan_zkule",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_zindan_zkule.ogg",
+      "ogg_bytes": 294413,
+      "ogg_sha256": "16aeb01814e1324eaff13106207d490157bfced058a1622de769afdeed49e192",
+      "ogg_qa": {
+        "duration_sec": 25.3,
+        "integrated_lufs": -27.4,
+        "true_peak_dbtp": -11.4,
+        "max_volume_dbfs": -11.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.13
+      },
+      "m4a_file": "audio/amb/m4a/amb_zindan_zkule.m4a",
+      "m4a_bytes": 310592,
+      "m4a_sha256": "e9456f23ed4ef0f1ff8f7e1ae05dc732a6af1a516f7080b1a242d5a9651a365d",
+      "m4a_qa": {
+        "duration_sec": 25.3,
+        "integrated_lufs": -27.5,
+        "true_peak_dbtp": -11.3,
+        "max_volume_dbfs": -11.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.07
+      },
+      "description": "Zindan: Kul Kulesi (kule ruzgari ve kul esintisi)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_zindan_zocak",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_zindan_zocak.ogg",
+      "ogg_bytes": 540276,
+      "ogg_sha256": "7fe3250ae0ef281e30a39d5fd04bc4911d2bbaedcdfff868add7fb6af13f4f8c",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.3,
+        "true_peak_dbtp": -9.8,
+        "max_volume_dbfs": -9.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.17
+      },
+      "m4a_file": "audio/amb/m4a/amb_zindan_zocak.m4a",
+      "m4a_bytes": 405738,
+      "m4a_sha256": "527082e225aef7e7e3ab8d2b0b5b5e224cff46a192a3fde41e274842bfb0e1b2",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -28.2,
+        "true_peak_dbtp": -9.2,
+        "max_volume_dbfs": -9.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.17
+      },
+      "description": "Zindan: Yeralti Ocagi (magma ugultusu ve kor citirtisi)",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_elentha_gunduz",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_elentha_gunduz.ogg",
+      "ogg_bytes": 279172,
+      "ogg_sha256": "a06783f6e35773642115180d7651f56b544d41eedff48568765d9b4992e5b519",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.2,
+        "true_peak_dbtp": -9.5,
+        "max_volume_dbfs": -9.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.46
+      },
+      "m4a_file": "audio/amb/m4a/amb_elentha_gunduz.m4a",
+      "m4a_bytes": 392118,
+      "m4a_sha256": "5e00a68bfaef389fabfdc37415667f3ef12ca8dbd544b38cb9c233a72e3a7dce",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.3,
+        "true_peak_dbtp": -9.1,
+        "max_volume_dbfs": -9.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 4.01
+      },
+      "description": "Elentha Baskenti — Gunduz",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_elentha_gece",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_elentha_gece.ogg",
+      "ogg_bytes": 535492,
+      "ogg_sha256": "3591f79fd59f50fedace3df8e63d4fc15f0dc00e7860dbf2165f829a6aec6ec2",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.5,
+        "true_peak_dbtp": -10.7,
+        "max_volume_dbfs": -10.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.41
+      },
+      "m4a_file": "audio/amb/m4a/amb_elentha_gece.m4a",
+      "m4a_bytes": 398131,
+      "m4a_sha256": "00b00646f8b82477af52408f1cd94f308b82f7bd64b4e997c351eae374f96e76",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.5,
+        "true_peak_dbtp": -9.9,
+        "max_volume_dbfs": -9.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.54
+      },
+      "description": "Elentha Baskenti — Gece",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_kragmir_gunduz",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_kragmir_gunduz.ogg",
+      "ogg_bytes": 277988,
+      "ogg_sha256": "6edccb6e0291f2b964b4b162a18aba43bafadaa3c38b4bade44e0f3b220fbde5",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.9,
+        "true_peak_dbtp": -9.8,
+        "max_volume_dbfs": -9.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.64
+      },
+      "m4a_file": "audio/amb/m4a/amb_kragmir_gunduz.m4a",
+      "m4a_bytes": 392275,
+      "m4a_sha256": "47e14c9dee3825375c5452bb9d7c273d66a645d8f6d6fe1df06d802b47b6c1dd",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.9,
+        "true_peak_dbtp": -9.5,
+        "max_volume_dbfs": -9.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.65
+      },
+      "description": "Kragmir Baskenti — Gunduz",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_kragmir_gece",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_kragmir_gece.ogg",
+      "ogg_bytes": 511803,
+      "ogg_sha256": "a6bcbdec11991f808265f55772057ed009a254cbf9540ba120909c70fd5b5c61",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.2,
+        "true_peak_dbtp": -10.3,
+        "max_volume_dbfs": -10.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.29
+      },
+      "m4a_file": "audio/amb/m4a/amb_kragmir_gece.m4a",
+      "m4a_bytes": 406853,
+      "m4a_sha256": "4cfd99d50eb17a82edd767d43b2b35c31f1942b3b50dec24595acc0f7ae680f6",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -27.2,
+        "true_peak_dbtp": -9.3,
+        "max_volume_dbfs": -9.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.32
+      },
+      "description": "Kragmir Baskenti — Gece",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_acik_dunya_kesif",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_acik_dunya_kesif.ogg",
+      "ogg_bytes": 285923,
+      "ogg_sha256": "18d6b0c51f0e70826e60a70b199e5269b7f34ff33e3335f57d24421e3fc949fd",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -25.6,
+        "true_peak_dbtp": -9.9,
+        "max_volume_dbfs": -9.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.53
+      },
+      "m4a_file": "audio/amb/m4a/amb_acik_dunya_kesif.m4a",
+      "m4a_bytes": 391536,
+      "m4a_sha256": "44e9529bee912ab119045880222aa5251739ff91c9e55e0bfacaf613dbe1cc16",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -25.7,
+        "true_peak_dbtp": -8.8,
+        "max_volume_dbfs": -8.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.29
+      },
+      "description": "Acik Dunya — Sinir ve Ova Ruzgari",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_balikcilik",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_balikcilik.ogg",
+      "ogg_bytes": 287042,
+      "ogg_sha256": "fd66006711a940c343a1b11744d090df63a131fda9b3876163645c25d41938f6",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -25.4,
+        "true_peak_dbtp": -9.5,
+        "max_volume_dbfs": -9.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.67
+      },
+      "m4a_file": "audio/amb/m4a/amb_balikcilik.m4a",
+      "m4a_bytes": 391634,
+      "m4a_sha256": "ddd4927ac44fb77840a607aea5f65cf830173dcf63850d45246028d1a21aee86",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -25.5,
+        "true_peak_dbtp": -8.4,
+        "max_volume_dbfs": -8.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.07
+      },
+      "description": "Balikcilik — Nehir ve Gol Suyu",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_hava_yagmur",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_hava_yagmur.ogg",
+      "ogg_bytes": 300951,
+      "ogg_sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -21.8,
+        "true_peak_dbtp": -7.7,
+        "max_volume_dbfs": -7.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.73
+      },
+      "m4a_file": "audio/amb/m4a/amb_hava_yagmur.m4a",
+      "m4a_bytes": 392228,
+      "m4a_sha256": "fd467190432e85146066b305086d6dd2f97f32a6b176a70c90ac51d7c97b43f4",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -21.6,
+        "true_peak_dbtp": -7.4,
+        "max_volume_dbfs": -7.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.49
+      },
+      "description": "Hava Durumu — Yagmur",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_hava_ruzgar",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_hava_ruzgar.ogg",
+      "ogg_bytes": 256847,
+      "ogg_sha256": "316d6340510938dd9a3d31a0bf8dc16415b504edff92ce10dca7452ca2a2bf9c",
+      "ogg_qa": {
+        "duration_sec": 28.7,
+        "integrated_lufs": -26.0,
+        "true_peak_dbtp": -9.6,
+        "max_volume_dbfs": -9.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.77
+      },
+      "m4a_file": "audio/amb/m4a/amb_hava_ruzgar.m4a",
+      "m4a_bytes": 351149,
+      "m4a_sha256": "0cbcf78a2dd6bd816b13484be1ec55a6d1d04ef12ac26a083297e8c37474cb2a",
+      "m4a_qa": {
+        "duration_sec": 28.71,
+        "integrated_lufs": -26.1,
+        "true_peak_dbtp": -10.0,
+        "max_volume_dbfs": -10.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.54
+      },
+      "description": "Hava Durumu — Sert Ruzgar",
+      "seamless_loop": true
+    },
+    {
+      "id": "amb_hava_sis",
+      "category": "amb",
+      "ogg_file": "audio/amb/ogg/amb_hava_sis.ogg",
+      "ogg_bytes": 295373,
+      "ogg_sha256": "ca0210b72410d66dcf84aa4ea76ae21979762473dc9b8833dc40bf82c107f87d",
+      "ogg_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.8,
+        "true_peak_dbtp": -10.9,
+        "max_volume_dbfs": -10.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.41
+      },
+      "m4a_file": "audio/amb/m4a/amb_hava_sis.m4a",
+      "m4a_bytes": 391800,
+      "m4a_sha256": "de1df7c9e3c1a77d5e181be1c3961d92b0379f4a4b6eed00bae145b9235f7f69",
+      "m4a_qa": {
+        "duration_sec": 32.0,
+        "integrated_lufs": -26.9,
+        "true_peak_dbtp": -9.4,
+        "max_volume_dbfs": -9.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.31
+      },
+      "description": "Hava Durumu — Sisli Gece",
+      "seamless_loop": true
+    }
+  ],
+  "sfx_one_shots": [
+    {
+      "id": "sfx_savasci_kilic_kesik",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_savasci_kilic_kesik.ogg",
+      "ogg_bytes": 5950,
+      "ogg_sha256": "8310dfa57927c0da0eb4773cdf42a08925f25e73854d35bff7aeac26c99c1ad6",
+      "ogg_qa": {
+        "duration_sec": 0.45,
+        "integrated_lufs": -16.3,
+        "true_peak_dbtp": -5.1,
+        "max_volume_dbfs": -5.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 22.18
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_savasci_kilic_kesik.m4a",
+      "m4a_bytes": 7106,
+      "m4a_sha256": "82d0bff5cbbdc978227b1fcfb298d1c0eaa1b273a6325344623c37920b8b4a04",
+      "m4a_qa": {
+        "duration_sec": 0.47,
+        "integrated_lufs": -16.2,
+        "true_peak_dbtp": -3.3,
+        "max_volume_dbfs": -3.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 27.31
+      },
+      "description": "Savasci — Kilic kesigi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_savasci_agir_darbe",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_savasci_agir_darbe.ogg",
+      "ogg_bytes": 9097,
+      "ogg_sha256": "d3643fe60f28fae841d5deb2ef686664e803dd8d4851cf2c3cfc55abd45e1aff",
+      "ogg_qa": {
+        "duration_sec": 0.75,
+        "integrated_lufs": -19.6,
+        "true_peak_dbtp": -5.2,
+        "max_volume_dbfs": -5.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 35.53
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_savasci_agir_darbe.m4a",
+      "m4a_bytes": 11201,
+      "m4a_sha256": "8ef84eaa3df589d2df478a017b9fbd6c82870f2ad768074aad94dfaf03f943cc",
+      "m4a_qa": {
+        "duration_sec": 0.77,
+        "integrated_lufs": -19.6,
+        "true_peak_dbtp": -1.6,
+        "max_volume_dbfs": -1.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 37.36
+      },
+      "description": "Savasci — Agir darbe (bt.hit.heavy karsiligi)",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_savasci_kalkan_blok",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_savasci_kalkan_blok.ogg",
+      "ogg_bytes": 11791,
+      "ogg_sha256": "6ab59c91b4b75c467eee5612575179c9a9a6b0d8941f991cf49f3149c22c9daf",
+      "ogg_qa": {
+        "duration_sec": 0.65,
+        "integrated_lufs": -19.8,
+        "true_peak_dbtp": -4.5,
+        "max_volume_dbfs": -4.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 34.09
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_savasci_kalkan_blok.m4a",
+      "m4a_bytes": 9511,
+      "m4a_sha256": "055376c0bf627c84db044f49c1503a418dcc44d7f99090974c6fd30125c2af7e",
+      "m4a_qa": {
+        "duration_sec": 0.66,
+        "integrated_lufs": -19.7,
+        "true_peak_dbtp": -2.7,
+        "max_volume_dbfs": -2.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 35.21
+      },
+      "description": "Savasci — Kalkan blok",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_savasci_hucum",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_savasci_hucum.ogg",
+      "ogg_bytes": 11497,
+      "ogg_sha256": "240b9ad3e2090b250f94f7706d6320b7ef420531a1cc703b4da2d1234beb7744",
+      "ogg_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -21.9,
+        "true_peak_dbtp": -7.7,
+        "max_volume_dbfs": -7.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.0
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_savasci_hucum.m4a",
+      "m4a_bytes": 12777,
+      "m4a_sha256": "78eca662f30fe48af4e4c872929cda4e782a54b5918fb6eff63c1152f4efedac",
+      "m4a_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -21.9,
+        "true_peak_dbtp": -3.9,
+        "max_volume_dbfs": -3.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.48
+      },
+      "description": "Savasci — Hucum / atilma",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_savasci_savas_narasi",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_savasci_savas_narasi.ogg",
+      "ogg_bytes": 15403,
+      "ogg_sha256": "4f3d11df3b3a40d07d2bc53c633131581626a57c7c7ed78f1d0afda82775dab1",
+      "ogg_qa": {
+        "duration_sec": 1.15,
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -5.5,
+        "max_volume_dbfs": -5.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 2.8
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_savasci_savas_narasi.m4a",
+      "m4a_bytes": 17153,
+      "m4a_sha256": "a34f2f224c265de5546163fa4cc87cb80fd7c7a1dccd67fb4186a9ea7587fae8",
+      "m4a_qa": {
+        "duration_sec": 1.15,
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -5.0,
+        "max_volume_dbfs": -5.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 2.6
+      },
+      "description": "Savasci — Savas narasi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_savasci_zirh_darbe",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_savasci_zirh_darbe.ogg",
+      "ogg_bytes": 9569,
+      "ogg_sha256": "0a251fc17f61ba51583908728d560496b5bb3efbd93dbfc75b1c594cbf11d854",
+      "ogg_qa": {
+        "duration_sec": 0.5,
+        "integrated_lufs": -18.3,
+        "true_peak_dbtp": -6.4,
+        "max_volume_dbfs": -6.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 32.77
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_savasci_zirh_darbe.m4a",
+      "m4a_bytes": 7719,
+      "m4a_sha256": "64a5f8758b1cdc0f4f7d9670533378df0985fbcc5fc74823b82fea0fbbc5fd99",
+      "m4a_qa": {
+        "duration_sec": 0.51,
+        "integrated_lufs": -18.0,
+        "true_peak_dbtp": -3.7,
+        "max_volume_dbfs": -3.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 34.53
+      },
+      "description": "Savasci — Zirh carpma",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_suikastci_hancer_kesik",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_suikastci_hancer_kesik.ogg",
+      "ogg_bytes": 4207,
+      "ogg_sha256": "f8c47c5447ff59aedeb52aac44f1ea64b249d6fd1132d8510b8f4dfe794e6758",
+      "ogg_qa": {
+        "duration_sec": 0.32,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -5.6,
+        "max_volume_dbfs": -5.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 39.56
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_suikastci_hancer_kesik.m4a",
+      "m4a_bytes": 5431,
+      "m4a_sha256": "7c38e2142c88ec262e7e6e61b3ca45f28b67eeeb0c0c529d277a43939f88e17e",
+      "m4a_qa": {
+        "duration_sec": 0.32,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -4.2,
+        "max_volume_dbfs": -4.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 40.21
+      },
+      "description": "Suikastci — Hancer kesigi (bt.hit.dagger karsiligi)",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_suikastci_cift_darbe",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_suikastci_cift_darbe.ogg",
+      "ogg_bytes": 6273,
+      "ogg_sha256": "337d9c9499dfd96a65d02ecaa5d491ee8ac772b542a529a1927065dcb571b9c1",
+      "ogg_qa": {
+        "duration_sec": 0.5,
+        "integrated_lufs": -17.5,
+        "true_peak_dbtp": -8.9,
+        "max_volume_dbfs": -9.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 42.71
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_suikastci_cift_darbe.m4a",
+      "m4a_bytes": 7461,
+      "m4a_sha256": "65e8464bf2d77f4ed1ea3f91058e0bf9fed689d6207ca94688431c1024b33bce",
+      "m4a_qa": {
+        "duration_sec": 0.51,
+        "integrated_lufs": -17.5,
+        "true_peak_dbtp": -5.7,
+        "max_volume_dbfs": -6.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 45.84
+      },
+      "description": "Suikastci — Cift hancer darbesi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_suikastci_zehir_uygula",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_suikastci_zehir_uygula.ogg",
+      "ogg_bytes": 9903,
+      "ogg_sha256": "02a68a02381f03573fb5a467a0a27c00ba70f876f99d7d33a6fdd1d80a6089dc",
+      "ogg_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -15.2,
+        "true_peak_dbtp": -4.8,
+        "max_volume_dbfs": -4.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 22.4
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_suikastci_zehir_uygula.m4a",
+      "m4a_bytes": 12891,
+      "m4a_sha256": "93d9d860cf0321780d2c1d3fd0515aeeca79023e4a6b4e0590b7b916d1d8c721",
+      "m4a_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -15.4,
+        "true_peak_dbtp": -4.9,
+        "max_volume_dbfs": -4.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 23.08
+      },
+      "description": "Suikastci — Zehir uygulama",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_suikastci_golge_gizlen",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_suikastci_golge_gizlen.ogg",
+      "ogg_bytes": 11102,
+      "ogg_sha256": "08ed694ac30be3da3a66a4543923c5a026b46b083321327d55dd060331ca5014",
+      "ogg_qa": {
+        "duration_sec": 0.95,
+        "integrated_lufs": -20.2,
+        "true_peak_dbtp": -9.0,
+        "max_volume_dbfs": -9.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 2.99
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_suikastci_golge_gizlen.m4a",
+      "m4a_bytes": 14275,
+      "m4a_sha256": "b08a635cd87dbeb7931e6db6b437d9bb119eaa9241d392626e47a0dec2aa5b66",
+      "m4a_qa": {
+        "duration_sec": 0.96,
+        "integrated_lufs": -20.3,
+        "true_peak_dbtp": -8.7,
+        "max_volume_dbfs": -8.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.79
+      },
+      "description": "Suikastci — Golge gizlenme",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_suikastci_kritik_sapla",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_suikastci_kritik_sapla.ogg",
+      "ogg_bytes": 7852,
+      "ogg_sha256": "1c2000b1174ad49aa3929a769c0aedafdb8e01308ad5f7fef13642a040d712ad",
+      "ogg_qa": {
+        "duration_sec": 0.55,
+        "integrated_lufs": -18.5,
+        "true_peak_dbtp": -4.4,
+        "max_volume_dbfs": -4.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 42.49
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_suikastci_kritik_sapla.m4a",
+      "m4a_bytes": 8530,
+      "m4a_sha256": "9f21a270daf3f1cd13df1f77665e00c31fc903ace6869cf67c823d347bac82e1",
+      "m4a_qa": {
+        "duration_sec": 0.55,
+        "integrated_lufs": -18.5,
+        "true_peak_dbtp": -2.0,
+        "max_volume_dbfs": -2.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 42.97
+      },
+      "description": "Suikastci — Kritik saplama",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_suikastci_kacinma",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_suikastci_kacinma.ogg",
+      "ogg_bytes": 5377,
+      "ogg_sha256": "1cf2b30ee111c2da36512f8b7d733b49a325874f1187734840c313d10b743bba",
+      "ogg_qa": {
+        "duration_sec": 0.38,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -5.6,
+        "max_volume_dbfs": -5.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.11
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_suikastci_kacinma.m4a",
+      "m4a_bytes": 6297,
+      "m4a_sha256": "3ce4487581a849d74a17732e612d1d521d754bcf7cc1571c438590fb62e9a610",
+      "m4a_qa": {
+        "duration_sec": 0.38,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -6.1,
+        "max_volume_dbfs": -6.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.57
+      },
+      "description": "Suikastci — Kacinma / siyirma",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_buyucu_ates_topu",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_buyucu_ates_topu.ogg",
+      "ogg_bytes": 19481,
+      "ogg_sha256": "9287274e2a27a6a90b5e6b44b1cf9ae730fe26d73ba0189b8e6bbd8921063c24",
+      "ogg_qa": {
+        "duration_sec": 1.05,
+        "integrated_lufs": -22.1,
+        "true_peak_dbtp": -6.3,
+        "max_volume_dbfs": -6.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 33.91
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_buyucu_ates_topu.m4a",
+      "m4a_bytes": 15939,
+      "m4a_sha256": "73587e1a01d3c961fa908f7d274f57868d174d9a01ad2c73ccfd618a8c418f37",
+      "m4a_qa": {
+        "duration_sec": 1.07,
+        "integrated_lufs": -22.1,
+        "true_peak_dbtp": -4.6,
+        "max_volume_dbfs": -4.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 35.92
+      },
+      "description": "Buyucu — Ates topu (bt.cast.elem ates)",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_buyucu_buz_patlamasi",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_buyucu_buz_patlamasi.ogg",
+      "ogg_bytes": 14631,
+      "ogg_sha256": "9f75589855d23af3022850891f28c00a1fe36967e86da22f9bfbb69d7f2f3c2d",
+      "ogg_qa": {
+        "duration_sec": 0.9,
+        "integrated_lufs": -15.3,
+        "true_peak_dbtp": -4.6,
+        "max_volume_dbfs": -4.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 38.69
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_buyucu_buz_patlamasi.m4a",
+      "m4a_bytes": 13878,
+      "m4a_sha256": "d07874cd73f6a0e7e826a759e88df4f4242e36db395e4315b87e4be35a0a71f4",
+      "m4a_qa": {
+        "duration_sec": 0.92,
+        "integrated_lufs": -15.4,
+        "true_peak_dbtp": -4.0,
+        "max_volume_dbfs": -4.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 39.86
+      },
+      "description": "Buyucu — Buz patlamasi (bt.cast.elem buz)",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_buyucu_yildirim_carp",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_buyucu_yildirim_carp.ogg",
+      "ogg_bytes": 14031,
+      "ogg_sha256": "c877a4e15ee93dd43cc3c73f88996375e6d3086423011b1a7ab74622f3cf074a",
+      "ogg_qa": {
+        "duration_sec": 1.1,
+        "integrated_lufs": -24.3,
+        "true_peak_dbtp": -7.3,
+        "max_volume_dbfs": -7.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 17.08
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_buyucu_yildirim_carp.m4a",
+      "m4a_bytes": 16370,
+      "m4a_sha256": "90fffce2d3ba8b91e79622a421205f49a360c52c01895eafdca01572749a7848",
+      "m4a_qa": {
+        "duration_sec": 1.11,
+        "integrated_lufs": -24.4,
+        "true_peak_dbtp": -6.6,
+        "max_volume_dbfs": -6.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 15.04
+      },
+      "description": "Buyucu — Yildirim carpmasi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_buyucu_karanlik_lanet",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_buyucu_karanlik_lanet.ogg",
+      "ogg_bytes": 12394,
+      "ogg_sha256": "c8f71e5a8c18e7306ba60aa007a972d05fd27c4aa4507206c530aef0f4a1a9f9",
+      "ogg_qa": {
+        "duration_sec": 1.1,
+        "integrated_lufs": -17.9,
+        "true_peak_dbtp": -6.9,
+        "max_volume_dbfs": -6.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 14.55
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_buyucu_karanlik_lanet.m4a",
+      "m4a_bytes": 16334,
+      "m4a_sha256": "f4ba5e505796cf71a9d1f9e6d489eff24f1e058de8e3159d911dcde7ad102a24",
+      "m4a_qa": {
+        "duration_sec": 1.11,
+        "integrated_lufs": -18.0,
+        "true_peak_dbtp": -7.2,
+        "max_volume_dbfs": -7.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 16.17
+      },
+      "description": "Buyucu — Karanlik lanet",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_buyucu_mana_kalkan",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_buyucu_mana_kalkan.ogg",
+      "ogg_bytes": 15131,
+      "ogg_sha256": "ebff0cf434df8ed51858a816a5d5e46cd9c58001d32b9a4e3526803f2ed1a2a0",
+      "ogg_qa": {
+        "duration_sec": 0.9,
+        "integrated_lufs": -16.1,
+        "true_peak_dbtp": -10.3,
+        "max_volume_dbfs": -10.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.24
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_buyucu_mana_kalkan.m4a",
+      "m4a_bytes": 13816,
+      "m4a_sha256": "756473cca306f6081b5d38e374d8974824124cd3538218b3d5ab4b30fa7be629",
+      "m4a_qa": {
+        "duration_sec": 0.92,
+        "integrated_lufs": -16.1,
+        "true_peak_dbtp": -10.2,
+        "max_volume_dbfs": -10.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.28
+      },
+      "description": "Buyucu — Mana kalkani",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_buyucu_buyu_odak",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_buyucu_buyu_odak.ogg",
+      "ogg_bytes": 11275,
+      "ogg_sha256": "d8a08e366a1465f53a48bef1745ef1cba2d339d78922112f7c669f85291f29d4",
+      "ogg_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -16.8,
+        "true_peak_dbtp": -8.2,
+        "max_volume_dbfs": -8.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.21
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_buyucu_buyu_odak.m4a",
+      "m4a_bytes": 12926,
+      "m4a_sha256": "411bea7b70b48c0f8e08360472b395cdd37210c7875f5316f3a27d36bb09a9f1",
+      "m4a_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -16.9,
+        "true_peak_dbtp": -8.4,
+        "max_volume_dbfs": -8.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 17.62
+      },
+      "description": "Buyucu — Buyu odaklanma",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_rahip_sifa_isigi",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_rahip_sifa_isigi.ogg",
+      "ogg_bytes": 18593,
+      "ogg_sha256": "45961023a1f6fea5a82eb0315a63023a3660d7e6cccf1ef87916a20b1d1ab608",
+      "ogg_qa": {
+        "duration_sec": 1.0,
+        "integrated_lufs": -17.0,
+        "true_peak_dbtp": -6.4,
+        "max_volume_dbfs": -6.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 13.53
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_rahip_sifa_isigi.m4a",
+      "m4a_bytes": 15098,
+      "m4a_sha256": "22373352452ab4af6f77a795ffe2eb1b511ba23567d299f046e21aefc11aec59",
+      "m4a_qa": {
+        "duration_sec": 1.0,
+        "integrated_lufs": -17.1,
+        "true_peak_dbtp": -6.3,
+        "max_volume_dbfs": -6.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 13.7
+      },
+      "description": "Rahip — Sifa isigi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_rahip_grup_sifa",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_rahip_grup_sifa.ogg",
+      "ogg_bytes": 24821,
+      "ogg_sha256": "c6348e33920be69e6c519f032da33fcf60fdc22c2afbac3d05c8dec1b88c93ab",
+      "ogg_qa": {
+        "duration_sec": 1.45,
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -6.5,
+        "max_volume_dbfs": -6.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 21.9
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_rahip_grup_sifa.m4a",
+      "m4a_bytes": 21207,
+      "m4a_sha256": "cde5b03ba3996b8a2d0533bff113f6096fd990ba641e574ef5a054b1e7a85441",
+      "m4a_qa": {
+        "duration_sec": 1.45,
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -6.7,
+        "max_volume_dbfs": -6.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 21.72
+      },
+      "description": "Rahip — Grup sifasi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_rahip_kutsama",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_rahip_kutsama.ogg",
+      "ogg_bytes": 17962,
+      "ogg_sha256": "ed9c4b0c8f46c0cf0565f92786b45c31d0a5b330afbe2db56a26f8f21564253e",
+      "ogg_qa": {
+        "duration_sec": 1.0,
+        "integrated_lufs": -17.1,
+        "true_peak_dbtp": -6.9,
+        "max_volume_dbfs": -6.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 13.95
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_rahip_kutsama.m4a",
+      "m4a_bytes": 14856,
+      "m4a_sha256": "61877b67e0573af1f5dd3670c44b5c430a1a7d204f05ee5f55bd7935a8f96126",
+      "m4a_qa": {
+        "duration_sec": 1.0,
+        "integrated_lufs": -17.1,
+        "true_peak_dbtp": -6.7,
+        "max_volume_dbfs": -6.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 14.0
+      },
+      "description": "Rahip — Kutsama / buff",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_rahip_kutsal_darbe",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_rahip_kutsal_darbe.ogg",
+      "ogg_bytes": 15485,
+      "ogg_sha256": "ba19bdd5b45dbb0bab02e945a9f6672481b0a7a5b06216e5165dc8f0998c3277",
+      "ogg_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -18.6,
+        "true_peak_dbtp": -5.4,
+        "max_volume_dbfs": -5.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 30.48
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_rahip_kutsal_darbe.m4a",
+      "m4a_bytes": 12280,
+      "m4a_sha256": "94ba4d06981fac4dbda54dc1f395f588469278e05a9cf1afa7029364e0c6c1b0",
+      "m4a_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -18.6,
+        "true_peak_dbtp": -3.8,
+        "max_volume_dbfs": -3.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 30.83
+      },
+      "description": "Rahip — Kutsal darbe",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_rahip_diriltme",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_rahip_diriltme.ogg",
+      "ogg_bytes": 24719,
+      "ogg_sha256": "8648383bef672e38c880ded8e1420fdc2b8ccc2f85e0b7be9e2caf31e022df28",
+      "ogg_qa": {
+        "duration_sec": 1.45,
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -6.3,
+        "max_volume_dbfs": -6.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 21.76
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_rahip_diriltme.m4a",
+      "m4a_bytes": 21279,
+      "m4a_sha256": "bdb52ad61983bc593838c7d3d434c96ec8600170896f3281c7e6c915fadc1132",
+      "m4a_qa": {
+        "duration_sec": 1.45,
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -6.0,
+        "max_volume_dbfs": -6.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 21.66
+      },
+      "description": "Rahip — Diriltme",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_rahip_temizle",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_rahip_temizle.ogg",
+      "ogg_bytes": 18759,
+      "ogg_sha256": "6639a2b8e550f84fcb74cf7a20554163e7c6f6f09e02f1c6d60b21fcbbba211b",
+      "ogg_qa": {
+        "duration_sec": 1.0,
+        "integrated_lufs": -14.8,
+        "true_peak_dbtp": -8.6,
+        "max_volume_dbfs": -8.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 9.25
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_rahip_temizle.m4a",
+      "m4a_bytes": 14836,
+      "m4a_sha256": "8b787c1107403549f692d864d6f20648af0a3e4d50f4a1f1a7a0e09aca1d3ce5",
+      "m4a_qa": {
+        "duration_sec": 1.0,
+        "integrated_lufs": -15.0,
+        "true_peak_dbtp": -8.5,
+        "max_volume_dbfs": -8.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 9.49
+      },
+      "description": "Rahip — Lanet temizleme",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_yaratik_saldiri",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_yaratik_saldiri.ogg",
+      "ogg_bytes": 8278,
+      "ogg_sha256": "619201b5a099a56f92a6bec9eb17adefcc09fb84b4b05c9071299653bcd3f862",
+      "ogg_qa": {
+        "duration_sec": 0.7,
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -7.6,
+        "max_volume_dbfs": -7.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.48
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_yaratik_saldiri.m4a",
+      "m4a_bytes": 10680,
+      "m4a_sha256": "cf5982d38b110cba77664af7085e004168460b69f89677248794b9ce629d62bc",
+      "m4a_qa": {
+        "duration_sec": 0.7,
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -7.5,
+        "max_volume_dbfs": -7.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.02
+      },
+      "description": "Yaratik — Saldiri",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_yaratik_vurulma",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_yaratik_vurulma.ogg",
+      "ogg_bytes": 8295,
+      "ogg_sha256": "351190498b7d5ac16b249858ce04b74a793570fd3591735d7d4c82f002764bbc",
+      "ogg_qa": {
+        "duration_sec": 0.7,
+        "integrated_lufs": -16.2,
+        "true_peak_dbtp": -7.0,
+        "max_volume_dbfs": -7.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.09
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_yaratik_vurulma.m4a",
+      "m4a_bytes": 10793,
+      "m4a_sha256": "1c8d4d56c955e3d0f532ba93bfbdd7dc5f07b675a9d041a0d34b160a87872105",
+      "m4a_qa": {
+        "duration_sec": 0.7,
+        "integrated_lufs": -16.3,
+        "true_peak_dbtp": -7.3,
+        "max_volume_dbfs": -7.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.82
+      },
+      "description": "Yaratik — Vurulma",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_yaratik_olum",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_yaratik_olum.ogg",
+      "ogg_bytes": 8337,
+      "ogg_sha256": "7ecadd69f957cebe269a75ef9aa59ffc18aeab8bea5f70a790eba70c71ad9a86",
+      "ogg_qa": {
+        "duration_sec": 0.7,
+        "integrated_lufs": -16.2,
+        "true_peak_dbtp": -7.7,
+        "max_volume_dbfs": -7.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.95
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_yaratik_olum.m4a",
+      "m4a_bytes": 10673,
+      "m4a_sha256": "e12640df59850002e1e9c1164f9cab73c0cdaddcebcbcbeb44ec920d2aa4e232",
+      "m4a_qa": {
+        "duration_sec": 0.7,
+        "integrated_lufs": -16.3,
+        "true_peak_dbtp": -7.7,
+        "max_volume_dbfs": -7.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.65
+      },
+      "description": "Yaratik — Olum",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_boss_tehlike_uyari",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_boss_tehlike_uyari.ogg",
+      "ogg_bytes": 21784,
+      "ogg_sha256": "4b8909d7c2e1d31277d00aa3a92cd1093c41b8bd829b8ef0f6325f938c16ea9a",
+      "ogg_qa": {
+        "duration_sec": 1.3,
+        "integrated_lufs": -18.2,
+        "true_peak_dbtp": -7.3,
+        "max_volume_dbfs": -7.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 11.85
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_boss_tehlike_uyari.m4a",
+      "m4a_bytes": 19107,
+      "m4a_sha256": "8da40c29473f4e87ebc9bb05122aef2e92051f77c46c6e28abb54f36ab81c94d",
+      "m4a_qa": {
+        "duration_sec": 1.3,
+        "integrated_lufs": -18.2,
+        "true_peak_dbtp": -7.3,
+        "max_volume_dbfs": -7.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 11.94
+      },
+      "description": "Boss — Tehlike uyarisi (telegraph)",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_boss_faz_gecisi",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_boss_faz_gecisi.ogg",
+      "ogg_bytes": 18102,
+      "ogg_sha256": "67b5702a09e89e40757072c360775172e0a9de87f6bc17d612512bb1722bb57c",
+      "ogg_qa": {
+        "duration_sec": 1.65,
+        "integrated_lufs": -18.7,
+        "true_peak_dbtp": -6.8,
+        "max_volume_dbfs": -6.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 16.8
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_boss_faz_gecisi.m4a",
+      "m4a_bytes": 24191,
+      "m4a_sha256": "74b49d471a0edc92e1a1e3b9b71f4848fd305b2a5355b880030d9b45ab8a0e8c",
+      "m4a_qa": {
+        "duration_sec": 1.66,
+        "integrated_lufs": -18.7,
+        "true_peak_dbtp": -7.3,
+        "max_volume_dbfs": -7.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.01
+      },
+      "description": "Boss — Faz gecisi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_boss_yer_sarsintisi",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_boss_yer_sarsintisi.ogg",
+      "ogg_bytes": 27869,
+      "ogg_sha256": "e154afaefc0ba00e77fb9f0213ef40a2f1264b90ba960508ab62c68104647ee1",
+      "ogg_qa": {
+        "duration_sec": 1.35,
+        "integrated_lufs": -23.9,
+        "true_peak_dbtp": -6.7,
+        "max_volume_dbfs": -6.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 19.28
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_boss_yer_sarsintisi.m4a",
+      "m4a_bytes": 20022,
+      "m4a_sha256": "bc89b4419b8c2f8a265267af203ed3b840e3d1fa974a5dc9e7e2d76d1fad6e9f",
+      "m4a_qa": {
+        "duration_sec": 1.37,
+        "integrated_lufs": -23.9,
+        "true_peak_dbtp": -7.2,
+        "max_volume_dbfs": -7.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 20.8
+      },
+      "description": "Boss — Yer sarsintisi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_boss_kukreme",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_boss_kukreme.ogg",
+      "ogg_bytes": 17974,
+      "ogg_sha256": "d2f888340c31c11f474132e3799fffe10668e5610f7ac7bab766d9d4fa84b91c",
+      "ogg_qa": {
+        "duration_sec": 1.65,
+        "integrated_lufs": -16.3,
+        "true_peak_dbtp": -6.2,
+        "max_volume_dbfs": -6.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 0.33
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_boss_kukreme.m4a",
+      "m4a_bytes": 24279,
+      "m4a_sha256": "2bec1d81dee54f24b424498225c6dc1faac603e1e1cadaf4f1ec71d7594c7968",
+      "m4a_qa": {
+        "duration_sec": 1.66,
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -6.5,
+        "max_volume_dbfs": -6.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 1.22
+      },
+      "description": "Boss — Kukreme",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_oyuncu_olum_dirilis",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_oyuncu_olum_dirilis.ogg",
+      "ogg_bytes": 31609,
+      "ogg_sha256": "ef51549f8af484185cc1c7f915e688c078c16c905f438abe39f983a73eb69d96",
+      "ogg_qa": {
+        "duration_sec": 1.5,
+        "integrated_lufs": -17.3,
+        "true_peak_dbtp": -7.4,
+        "max_volume_dbfs": -7.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.71
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_oyuncu_olum_dirilis.m4a",
+      "m4a_bytes": 23747,
+      "m4a_sha256": "d8c3aa53d4024e163883b9b8577b477ff9af1593ae68f812a770b6f335c2913e",
+      "m4a_qa": {
+        "duration_sec": 1.51,
+        "integrated_lufs": -17.3,
+        "true_peak_dbtp": -7.5,
+        "max_volume_dbfs": -7.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 19.74
+      },
+      "description": "Oyuncu — Olum ve dirilis gecisi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ayak_tas",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ayak_tas.ogg",
+      "ogg_bytes": 3128,
+      "ogg_sha256": "9b8b28e56eee72404536581d731c6a715b368258f43852ee4d0176927bcdbeca",
+      "ogg_qa": {
+        "duration_sec": 0.22,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -5.8,
+        "max_volume_dbfs": -5.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 59.01
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ayak_tas.m4a",
+      "m4a_bytes": 4160,
+      "m4a_sha256": "b93c31163c8d9474be2a616380a4c1cf460877b1674e4c1feb8d1d2d45795e89",
+      "m4a_qa": {
+        "duration_sec": 0.23,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -3.6,
+        "max_volume_dbfs": -3.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 64.23
+      },
+      "description": "Ayak sesi — Tas zemin",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ayak_toprak",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ayak_toprak.ogg",
+      "ogg_bytes": 3104,
+      "ogg_sha256": "e427090c69f496300f1fa2512f3d677c59a6a0f1a8d47765e15d8f696e13fe33",
+      "ogg_qa": {
+        "duration_sec": 0.22,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -4.7,
+        "max_volume_dbfs": -4.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 32.25
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ayak_toprak.m4a",
+      "m4a_bytes": 3971,
+      "m4a_sha256": "15cce8f07c6d2723318bb81b1dfea0a02624d14c4a26682768fe0157615babf3",
+      "m4a_qa": {
+        "duration_sec": 0.23,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -5.2,
+        "max_volume_dbfs": -5.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 34.36
+      },
+      "description": "Ayak sesi — Toprak zemin",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ayak_tahta",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ayak_tahta.ogg",
+      "ogg_bytes": 3155,
+      "ogg_sha256": "4523cfa2094dd9211b2ac023c23e8c7dd9ed8258e3ea61acc5809ffda671a743",
+      "ogg_qa": {
+        "duration_sec": 0.22,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -7.0,
+        "max_volume_dbfs": -7.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 38.92
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ayak_tahta.m4a",
+      "m4a_bytes": 3762,
+      "m4a_sha256": "f1052bfa3f807c73b77aff7d3ef3e3638066527aef51480013c179fb0a32590a",
+      "m4a_qa": {
+        "duration_sec": 0.23,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -2.6,
+        "max_volume_dbfs": -2.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 42.78
+      },
+      "description": "Ayak sesi — Tahta zemin",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ayak_su",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ayak_su.ogg",
+      "ogg_bytes": 3242,
+      "ogg_sha256": "af9284b5f5b540a49aa55d7a54dcaf49010245c7015aa75ef813484f55b9b522",
+      "ogg_qa": {
+        "duration_sec": 0.22,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -4.7,
+        "max_volume_dbfs": -4.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.02
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ayak_su.m4a",
+      "m4a_bytes": 4202,
+      "m4a_sha256": "e8d2d88cd6d11ac933d2c49102efdc23f6002bf6c20edb4415411f4e198e586b",
+      "m4a_qa": {
+        "duration_sec": 0.23,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -4.1,
+        "max_volume_dbfs": -4.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 20.24
+      },
+      "description": "Ayak sesi — Su birikintisi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_menu_ac",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_menu_ac.ogg",
+      "ogg_bytes": 4150,
+      "ogg_sha256": "f7d233faf706c3cfc800075b535884cc45311a579ca4ec90eb43688a1061949e",
+      "ogg_qa": {
+        "duration_sec": 0.28,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -9.5,
+        "max_volume_dbfs": -9.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 23.68
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_menu_ac.m4a",
+      "m4a_bytes": 4790,
+      "m4a_sha256": "8f6645d6f340038f84a27f3485dfd47c07d061250e48dcbe82f854ef8b6a7275",
+      "m4a_qa": {
+        "duration_sec": 0.3,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -7.1,
+        "max_volume_dbfs": -7.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 26.5
+      },
+      "description": "UI — Menu acilis",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_menu_kapa",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_menu_kapa.ogg",
+      "ogg_bytes": 3553,
+      "ogg_sha256": "aed4b82f34cf2377c1230add71a266ee32a61c7ea3a82de5c61852760ac73a3d",
+      "ogg_qa": {
+        "duration_sec": 0.24,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -8.0,
+        "max_volume_dbfs": -8.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 30.95
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_menu_kapa.m4a",
+      "m4a_bytes": 4204,
+      "m4a_sha256": "4930ed47c304d2b00999ca9611d7f8f325d436337d7ac9139e8c21d136eb1a5f",
+      "m4a_qa": {
+        "duration_sec": 0.26,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -4.6,
+        "max_volume_dbfs": -4.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 34.1
+      },
+      "description": "UI — Menu kapanis",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_kusanim",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_kusanim.ogg",
+      "ogg_bytes": 4765,
+      "ogg_sha256": "d36e45d48f040a1f5764fdb2b0673a434bc97e2c4b769283b0a568a8a9e6de2f",
+      "ogg_qa": {
+        "duration_sec": 0.35,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -6.7,
+        "max_volume_dbfs": -6.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 42.13
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_kusanim.m4a",
+      "m4a_bytes": 5658,
+      "m4a_sha256": "c72f1847ba72cf5308acb76d57893e4c21804e51c1c49638f962b15691b9844f",
+      "m4a_qa": {
+        "duration_sec": 0.36,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -3.4,
+        "max_volume_dbfs": -3.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 44.57
+      },
+      "description": "UI — Esya kusanma",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_altin_ganimet",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_altin_ganimet.ogg",
+      "ogg_bytes": 9971,
+      "ogg_sha256": "f9c2031aa17e1f04c6c035c2f20ad995f37b576eebb275fe0c1117cfcde2b922",
+      "ogg_qa": {
+        "duration_sec": 0.55,
+        "integrated_lufs": -14.4,
+        "true_peak_dbtp": -8.8,
+        "max_volume_dbfs": -8.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 39.08
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_altin_ganimet.m4a",
+      "m4a_bytes": 7761,
+      "m4a_sha256": "ff2394cc8d4d18b2fac5040bad54ee88cafcad06255bde8443150b7a922ae026",
+      "m4a_qa": {
+        "duration_sec": 0.55,
+        "integrated_lufs": -14.4,
+        "true_peak_dbtp": -1.5,
+        "max_volume_dbfs": -2.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 40.03
+      },
+      "description": "UI — Altin / ganimet",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_nadir_dusus",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_nadir_dusus.ogg",
+      "ogg_bytes": 21055,
+      "ogg_sha256": "07568e4916f8158181e89c0a7d816d12fd3b790c98cef4acb39879272affe904",
+      "ogg_qa": {
+        "duration_sec": 1.1,
+        "integrated_lufs": -16.0,
+        "true_peak_dbtp": -8.0,
+        "max_volume_dbfs": -8.0,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 20.23
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_nadir_dusus.m4a",
+      "m4a_bytes": 16187,
+      "m4a_sha256": "5a4ecab28a4873c7e55e10fbd6204d08ebd16d2402e4479a1e2ef8c8be500c7f",
+      "m4a_qa": {
+        "duration_sec": 1.11,
+        "integrated_lufs": -16.1,
+        "true_peak_dbtp": -7.9,
+        "max_volume_dbfs": -7.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 20.76
+      },
+      "description": "UI — Nadir esya dususu",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_ors_gerilim",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_ors_gerilim.ogg",
+      "ogg_bytes": 14514,
+      "ogg_sha256": "05c09cff2419ca71ff37cc8027a73f812548c4d38d1b61d82e786b6bea813a3f",
+      "ogg_qa": {
+        "duration_sec": 1.2,
+        "integrated_lufs": -19.0,
+        "true_peak_dbtp": -9.2,
+        "max_volume_dbfs": -9.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 25.88
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_ors_gerilim.m4a",
+      "m4a_bytes": 18182,
+      "m4a_sha256": "eaa2712ede1fed61913c82dc978c5896f748808f9fc1eb14de5a383b107d6fe5",
+      "m4a_qa": {
+        "duration_sec": 1.22,
+        "integrated_lufs": -19.1,
+        "true_peak_dbtp": -9.4,
+        "max_volume_dbfs": -9.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 25.08
+      },
+      "description": "UI — Buyuk Ors gerilim",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_ors_basari",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_ors_basari.ogg",
+      "ogg_bytes": 21063,
+      "ogg_sha256": "6c526de6daf0208bd0d6e89919ea13ad64a3e199344e38c1b3f2007347bd3721",
+      "ogg_qa": {
+        "duration_sec": 1.1,
+        "integrated_lufs": -18.2,
+        "true_peak_dbtp": -7.9,
+        "max_volume_dbfs": -7.9,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 27.22
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_ors_basari.m4a",
+      "m4a_bytes": 15833,
+      "m4a_sha256": "68f27b7c0a609ca68075164daa8cb49f2547e131fc52f8b05d3c13a7bd3b9d13",
+      "m4a_qa": {
+        "duration_sec": 1.11,
+        "integrated_lufs": -18.3,
+        "true_peak_dbtp": -6.8,
+        "max_volume_dbfs": -6.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 27.69
+      },
+      "description": "UI — Buyuk Ors basari",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_ors_basarisiz",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_ors_basarisiz.ogg",
+      "ogg_bytes": 12935,
+      "ogg_sha256": "ceb0c77c54bca0602f1082af403a520a147cca2c9825b8f2ed9d9cfbf28d6f96",
+      "ogg_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -21.8,
+        "true_peak_dbtp": -7.7,
+        "max_volume_dbfs": -7.7,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 43.0
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_ors_basarisiz.m4a",
+      "m4a_bytes": 11047,
+      "m4a_sha256": "fbe8fb734dba2a2334798d82788899537f0bda45301bb11cc888a110102ca0e8",
+      "m4a_qa": {
+        "duration_sec": 0.85,
+        "integrated_lufs": -21.8,
+        "true_peak_dbtp": -6.6,
+        "max_volume_dbfs": -6.6,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 43.29
+      },
+      "description": "UI — Buyuk Ors basarisiz",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_gorev_tamam",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_gorev_tamam.ogg",
+      "ogg_bytes": 19151,
+      "ogg_sha256": "5ba7790676de84b5042b845244e479c295ad05eb65d3714d2ba93d86acea5f4c",
+      "ogg_qa": {
+        "duration_sec": 1.05,
+        "integrated_lufs": -17.7,
+        "true_peak_dbtp": -8.3,
+        "max_volume_dbfs": -8.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 17.04
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_gorev_tamam.m4a",
+      "m4a_bytes": 15654,
+      "m4a_sha256": "61327340145a8d47aadac7d44634acfabecf4026a534fe05e5d8ac495807d24a",
+      "m4a_qa": {
+        "duration_sec": 1.07,
+        "integrated_lufs": -17.8,
+        "true_peak_dbtp": -8.3,
+        "max_volume_dbfs": -8.3,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 18.24
+      },
+      "description": "UI — Gorev tamamlandi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_klan_bildirim",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_klan_bildirim.ogg",
+      "ogg_bytes": 11013,
+      "ogg_sha256": "ff5e1638564d9cc34f9257fc3bfedb1962a4c15e75c60ab4b4858ad3ccc94eda",
+      "ogg_qa": {
+        "duration_sec": 0.75,
+        "integrated_lufs": -19.7,
+        "true_peak_dbtp": -8.1,
+        "max_volume_dbfs": -8.1,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 23.69
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_klan_bildirim.m4a",
+      "m4a_bytes": 11267,
+      "m4a_sha256": "3d5ebd8eb553417a5c458dd35a89a1499ba7223bc08846670a59fefef72b3a0b",
+      "m4a_qa": {
+        "duration_sec": 0.77,
+        "integrated_lufs": -19.8,
+        "true_peak_dbtp": -7.8,
+        "max_volume_dbfs": -7.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 24.91
+      },
+      "description": "UI — Klan bildirimi",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_pazar_islem",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_pazar_islem.ogg",
+      "ogg_bytes": 9971,
+      "ogg_sha256": "ec7bbc40ffa38d17a0f34cefc35071452f8a278485ffb4a79e80870e40b71af8",
+      "ogg_qa": {
+        "duration_sec": 0.55,
+        "integrated_lufs": -14.4,
+        "true_peak_dbtp": -8.8,
+        "max_volume_dbfs": -8.8,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 39.08
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_pazar_islem.m4a",
+      "m4a_bytes": 7761,
+      "m4a_sha256": "ff2394cc8d4d18b2fac5040bad54ee88cafcad06255bde8443150b7a922ae026",
+      "m4a_qa": {
+        "duration_sec": 0.55,
+        "integrated_lufs": -14.4,
+        "true_peak_dbtp": -1.5,
+        "max_volume_dbfs": -2.4,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 40.03
+      },
+      "description": "UI — Pazar alim/satim",
+      "seamless_loop": false
+    },
+    {
+      "id": "sfx_ui_yetersiz_mana",
+      "category": "sfx",
+      "ogg_file": "audio/sfx/ogg/sfx_ui_yetersiz_mana.ogg",
+      "ogg_bytes": 7591,
+      "ogg_sha256": "a97a3e4b02b9c809a641d2020cf03ad6ad6c96773152cbdd1d1ceaf19e122a80",
+      "ogg_qa": {
+        "duration_sec": 0.32,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -9.2,
+        "max_volume_dbfs": -9.2,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 28.74
+      },
+      "m4a_file": "audio/sfx/m4a/sfx_ui_yetersiz_mana.m4a",
+      "m4a_bytes": 5005,
+      "m4a_sha256": "84dae94330d2e75bb3d50b9ad262f5672513cf4214817c314f71cba23c85be0a",
+      "m4a_qa": {
+        "duration_sec": 0.32,
+        "integrated_lufs": -70.0,
+        "true_peak_dbtp": -7.5,
+        "max_volume_dbfs": -7.5,
+        "clipping_samples": 0,
+        "seam_rms_diff_db": 29.01
+      },
+      "description": "UI — Yetersiz mana / bekleme suresi",
+      "seamless_loop": false
+    }
+  ],
+  "not_produced_pending_items": {
+    "turkish_npc_voiceovers": {
+      "count": 36,
+      "status": "URETILMEDI — Cevrimdisi VM ortaminda Turkce TTS motoru/modeli (piper/espeak-ng/TTS/torch) bulunmamaktadir ve ucretli TTS (ElevenLabs) izinsiz kullanilmamistir. Sahte ses uretilmedi.",
+      "cue_sheet_file": "NPC_SESLENDIRME_SENARYO_VE_KAYIT_PLANI.json"
+    }
+  }
+}
