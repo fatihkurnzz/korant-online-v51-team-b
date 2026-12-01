@@ -85,9 +85,10 @@
   "halk": "sancak",
   "oyun_ekrani": "ACT.anvil (Örs)",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "667×375: Onayla/İptal/Önizleme düğmeleri ilk görünümde ekranın altında; sayfa kaydırılınca ulaşılıyor (ölü değil). Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Buyuk_Ors_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Buyuk_Ors_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/Cevrimici_Oduller_Elentha.jpg",
@@ -112,9 +113,10 @@
   "halk": "sancak",
   "oyun_ekrani": "ACT.worldInfo",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "880 ve üstü: hava tahmini satırında \"Maden +%10 · akçe -%5\" üç noktayla kısalıyor. Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Diyarin_Hali_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Diyarin_Hali_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/Duyurular_Elentha.jpg",
@@ -175,9 +177,10 @@
   "halk": "sancak",
   "oyun_ekrani": "açılış › karakter seç",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "667×375: 8 harfli ad \"ARDAN…\" / sağ kartta \"ARDANV…\" olarak kısalıyor (Kragmir \"THRAK\" tam). Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Karakter_Secme_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Karakter_Secme_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/Karakter_Ustalik_Elentha.jpg",
@@ -220,9 +223,10 @@
   "halk": "sancak",
   "oyun_ekrani": "ACT.nobet",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "Parti satırlarındaki sınıf harfi rozetleri (.c-priest vb.) 9,5px; 11px altı. Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Kristal_Nobeti_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Kristal_Nobeti_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/Maden_Elentha.jpg",
@@ -283,18 +287,20 @@
   "halk": "sancak",
   "oyun_ekrani": "açılış › öğretici orman (Şaman diyaloğu)",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "Öğretici orman diyaloğuna ulaşıldı (iki halk, 880/667). Şaman Yashka burada YAŞLI ERKEK portresiyle, başkentteki Yashka diyaloğunda (Saman_Yashka_Diyalogu) YAŞLI KADIN portresiyle görünüyor: kimlik tutarsızlığı. Onaylı görsel olduğundan değiştirilmedi; kullanıcı kararı gerekli. Ayrıca toplu çekimde bu ad altında giriş sinematiği kaydedildi; orman ekranı ayrı denemeyle doğrulandı (kanit/p35/dogrulama/dogrulama3.jpg).",
-  "kanit": "docs/fable/kanit/p35/yanyana/Ogretici_Orman_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Ogretici_Orman_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/Oyuncu_Pazari_Elentha.jpg",
   "halk": "sancak",
   "oyun_ekrani": "ACT.pazar",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "880×406: nadirlik/sınıf süzgeç satırı (\"Her sınıf\", \"Standart\") sağdan taşıyor; yatay kaydırmayla ulaşılıyor. Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Oyuncu_Pazari_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Oyuncu_Pazari_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/PVE_Bolgeler_Elentha.jpg",
@@ -391,9 +397,10 @@
   "halk": "sancak",
   "oyun_ekrani": "1-1 savaş sonucu (Zafer)",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "667×375: \"Bölge hâkimiyeti: akçe +%15\" satırı 9,1px (11px altı). Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Savas_Sonucu_Zafer_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Savas_Sonucu_Zafer_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Elentha/Siralama_Elentha.jpg",
@@ -562,9 +569,10 @@
   "halk": "ocak",
   "oyun_ekrani": "ACT.anvil (Örs)",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "667×375: Onayla/İptal/Önizleme düğmeleri ilk görünümde ekranın altında; sayfa kaydırılınca ulaşılıyor (ölü değil). Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Buyuk_Ors_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Buyuk_Ors_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/Cevrimici_Oduller_Kragmir.jpg",
@@ -589,9 +597,10 @@
   "halk": "ocak",
   "oyun_ekrani": "ACT.worldInfo",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "880 ve üstü: hava tahmini satırında \"Maden +%10 · akçe -%5\" üç noktayla kısalıyor. Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Diyarin_Hali_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Diyarin_Hali_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/Duyurular_Kragmir.jpg",
@@ -652,9 +661,10 @@
   "halk": "ocak",
   "oyun_ekrani": "açılış › karakter seç",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "667×375: 8 harfli ad \"ARDAN…\" / sağ kartta \"ARDANV…\" olarak kısalıyor (Kragmir \"THRAK\" tam). Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Karakter_Secme_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Karakter_Secme_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/Karakter_Ustalik_Kragmir.jpg",
@@ -697,9 +707,10 @@
   "halk": "ocak",
   "oyun_ekrani": "ACT.nobet",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "Parti satırlarındaki sınıf harfi rozetleri (.c-priest vb.) 9,5px; 11px altı. Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Kristal_Nobeti_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Kristal_Nobeti_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/Maden_Kragmir.jpg",
@@ -760,18 +771,20 @@
   "halk": "ocak",
   "oyun_ekrani": "açılış › öğretici orman (Şaman diyaloğu)",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "Öğretici orman diyaloğuna ulaşıldı (iki halk, 880/667). Şaman Yashka burada YAŞLI ERKEK portresiyle, başkentteki Yashka diyaloğunda (Saman_Yashka_Diyalogu) YAŞLI KADIN portresiyle görünüyor: kimlik tutarsızlığı. Onaylı görsel olduğundan değiştirilmedi; kullanıcı kararı gerekli. Ayrıca toplu çekimde bu ad altında giriş sinematiği kaydedildi; orman ekranı ayrı denemeyle doğrulandı (kanit/p35/dogrulama/dogrulama3.jpg).",
-  "kanit": "docs/fable/kanit/p35/yanyana/Ogretici_Orman_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Ogretici_Orman_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/Oyuncu_Pazari_Kragmir.jpg",
   "halk": "ocak",
   "oyun_ekrani": "ACT.pazar",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "880×406: nadirlik/sınıf süzgeç satırı (\"Her sınıf\", \"Standart\") sağdan taşıyor; yatay kaydırmayla ulaşılıyor. Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Oyuncu_Pazari_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Oyuncu_Pazari_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/PVE_Bolgeler_Kragmir.jpg",
@@ -868,9 +881,10 @@
   "halk": "ocak",
   "oyun_ekrani": "1-1 savaş sonucu (Zafer)",
   "boyutlar": "880×406, 667×375, 1180×820, 1440×900",
-  "durum": "acik_kusur",
+  "durum": "duzeltildi_son",
   "not": "667×375: \"Bölge hâkimiyeti: akçe +%15\" satırı 9,1px (11px altı). Düşük önem, açık.",
-  "kanit": "docs/fable/kanit/p35/yanyana/Savas_Sonucu_Zafer_880x406.jpg"
+  "kanit": "docs/fable/kanit/p35/yanyana/Savas_Sonucu_Zafer_880x406.jpg",
+  "son_not": "SON (1.12): düzeltildi ve iki halkta yeniden çekilip doğrulandı; bkz. docs/fable/SON_EKSIKLER.md, kanit/son/b22|b23/."
  },
  {
   "referans": "Kragmir/Siralama_Kragmir.jpg",
