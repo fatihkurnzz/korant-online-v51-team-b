@@ -47,7 +47,7 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
   await tk('#tkenter', 30000); await p.waitForTimeout(7000);
   const rap = { evre: EVRE, race, W, H, ekran: {}, err };
   if (EVRE === 'yashka') { // 1) öğretici orman (yalnız ilk açılış): Yashka portresi
-    cur = 'orman'; await p.waitForSelector('.p26o-yashka', { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(1500);
+    cur = 'orman'; for (let i = 0; i < 40; i++) { if (await p.$('.p26o-yashka')) break; await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç' && b.offsetParent)?.click()); await p.waitForTimeout(1500); } await p.waitForTimeout(2500);
     rap.ekran.orman = await p.evaluate(() => { const i = document.querySelector('.p26o-yashka'); return { var: !!i, yuklendi: !!(i && i.naturalWidth), kaynak: (i?.src || '').slice(0, 40), ad: document.querySelector('#p26orman')?.textContent.match(/ŞAMAN YASHKA|Şaman Yashka/)?.[0] || '' }; });
     await cek('1_ogretici_orman');
   }
@@ -101,6 +101,11 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
   if (EVRE === 'yashka') {
     cur = 'carsi'; await C(`C => C.ACT.goCarsi()`); await p.waitForTimeout(7000); await kapat(); await p.waitForTimeout(2500);
     rap.ekran.carsi = await p.evaluate(() => { const n = document.querySelector('.h2-npc[data-id="yashka"]'); const im = n?.querySelector('img.a'); return { figur: !!n, yuklendi: !!(im && im.naturalWidth), etiket: document.querySelector('.blabel[data-id="yashka"]')?.textContent.trim() || '' }; });
+    await cek('2_carsi_varsayilan_foto');
+    // Eski/yedek çarşı sahnesi (?sehir=0 / dd_sehir='0'): NPC_HAR dünya figürleri yalnız bu yolda çizilir
+    await p.evaluate(() => localStorage.setItem('dd_sehir', '0')); await C(`C => C.ACT.goCapital?.()`); await p.waitForTimeout(4000); await kapat();
+    await C(`C => C.ACT.goCarsi()`); await p.waitForTimeout(9000); await kapat(); await p.waitForTimeout(3000);
+    rap.ekran.carsiYedek = await p.evaluate(() => { const n = document.querySelector('.h2-npc[data-id="yashka"]'); const im = n?.querySelector('img.a'); return { figur: !!n, yuklendi: !!(im && im.naturalWidth), npcSayisi: document.querySelectorAll('.h2-npc').length }; });
     await cek('2_carsi_dunya_figuru');
     // figür yakın çekim
     const box = await p.evaluate(() => { const n = document.querySelector('.h2-npc[data-id="yashka"]'); if (!n) return null; const r = n.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
@@ -110,12 +115,19 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
     await cek('3_diyalog_portresi'); await kapat(); await C(`C => C.ACT.goCarsi()`); await p.waitForTimeout(4000); await kapat();
     // Destan VII: önceki bölümler ve VII bulmacası kayıtta çözülmüş sayılır (yalnız deneme kaydı), savaş açılır
     cur = 'destan7'; await p.waitForTimeout(1500);
-    const kay = await p.evaluate(() => { const k = 'dd_local_world_v2', d = JSON.parse(localStorage.getItem(k)); let n = 0; for (const x of d.dump.players) { const o = x.doc || x; o.destan = { done: { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 }, pz: { 7: 1 } }; n++; } localStorage.setItem(k, JSON.stringify(d)); return n; });
-    rap.destanKayit = kay; await p.reload(); await p.waitForTimeout(5000); await tk('.ld-go', 60000); await p.waitForTimeout(1500); await tk('.sv-go', 8000); await tk('#tkenter', 40000); await p.waitForTimeout(7000); await kapat();
+    // kayıt yaması bir sonraki açılışın EN BAŞINDA (oyun betikleri çalışmadan) yapılır; açık sayfanın 250 ms'lik kayıt zamanlayıcısı ezmesin
+    await p.addInitScript(() => { try { if (sessionStorage.getItem('kp_destan') !== '1') return; sessionStorage.removeItem('kp_destan'); const k = 'dd_local_world_v2', d = JSON.parse(localStorage.getItem(k)); let n = 0;
+      for (const x of d.dump.players) { const o = x && typeof x === 'object' && x.state && typeof x.state === 'object' ? x.state : x; if (o && typeof o === 'object' && 'lvl' in o) { o.destan = { done: { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 }, pz: {} }; n++; } }
+      localStorage.setItem(k, JSON.stringify(d)); localStorage.setItem('kp_destan_n', String(n)); } catch (e) { localStorage.setItem('kp_destan_n', 'hata ' + e.message); } });
+    await p.evaluate(() => sessionStorage.setItem('kp_destan', '1'));
+    await p.reload(); const kay = await p.evaluate(() => localStorage.getItem('kp_destan_n'));
+    rap.destanKayit = kay; await p.waitForTimeout(5000); await tk('.ld-go', 60000); await p.waitForTimeout(1500); await tk('.sv-go', 8000); await tk('#tkenter', 40000); await p.waitForTimeout(7000); await kapat();
     await p.evaluate(() => localStorage.setItem('dd_oto', '0'));
-    const g = await C(`async C => { await C.ACT.destanGo({ id: 7 }); }`); rap.destanGo = g; await p.waitForTimeout(4000);
-    await cek('4a_destan7_vs'); await C(`C => C.ACT.vsStart?.()`); await p.waitForTimeout(9000);
-    rap.ekran.destan7 = await p.evaluate(() => ({ savas: !!document.querySelector('#battle:not([hidden]), .battle, canvas'), adlar: [...document.querySelectorAll('.pt .nm, .bunit .nm, .hpbar .nm, .pf .nm, [class*="ad"]')].map(e => e.textContent.trim()).filter(t => /Yashka/.test(t)).slice(0, 3) }));
+    await p.evaluate(() => localStorage.removeItem('dd_sehir'));
+    const g = await C(`async C => { await C.ACT.destanGo({ id: 7 }); }`); rap.destanGo = g; await p.waitForTimeout(3000);
+    for (const i of [1, 0, 1]) { await C(`async (C, i) => { await C.ACT.destanPick({ i }); }`, i); await p.waitForTimeout(2000); }
+    await p.waitForTimeout(4000); await cek('4a_destan7_vs'); await C(`C => C.ACT.vsStart?.()`); await p.waitForTimeout(12000);
+    rap.ekran.destan7 = await p.evaluate(() => ({ yashkaYazisi: (document.body.innerText.match(/[^\n]*Yashka[^\n]*/g) || []).slice(0, 4), savasUI: !!document.querySelector('#battleUI, .bui, #bar, .sbar') }));
     await cek('4b_destan7_savas_yoldas');
   }
   if (EVRE === 'hud') {
