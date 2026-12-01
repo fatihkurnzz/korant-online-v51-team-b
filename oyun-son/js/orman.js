@@ -12,6 +12,7 @@
 // sahne içeriği çizilmez (kısa koyu bekleme). ?tut=0 ormanı kapatır. Ayarlar → Hesap "Öğreticiyi yeniden başlat" ormana döner.
 import './ui-hub.js'; // sıra: ana üssün hooks.hud'u bu modülden önce bağlanmış olmalı (aşağıda sarılır)
 import { RENDER } from './engine3d.js';
+import { gorselYukle } from './sahne.js'; // SON (B-23): Yashka portresi Yemin Pazarı diyaloğuyla aynı G4 görseli
 import { clearScene } from './world.js';
 import { hideBattleUI, BT } from './combat.js';
 import { hideChatBar } from './ui-social.js';
@@ -50,6 +51,9 @@ const SAHNE3 = f => [
 let PK = null, PKP = null;
 const paketYukle = () => (PKP ||= import('./p26-orman-png.js').then(m => (PK = m.default)).catch(() => { PKP = null; return null; }));
 const url = k => (PK?.[k] ? 'data:image/webp;base64,' + PK[k] : '');
+// SON (B-23): Şaman Yashka her yerde tek kimlik — Kragmir'in yaşlı ork kadın şamanı (gorsel-png 'yashka', diyalog/çarşı ile aynı).
+let YG = null; const yashkaYukle = () => gorselYukle().then(m => (YG = m)).catch(() => null);
+const yashkaUrl = () => YG?.url('yashka') || '';
 const resimHazir = src => new Promise(ok => { if (!src) return ok(); const im = new Image(); im.onload = im.onerror = () => ok(); im.src = src; if (im.decode) im.decode().then(ok, ok); });
 
 // ---------- Öğretici savaşının görünümü (Kül Kurdu, orman arka planı) ----------
@@ -102,7 +106,7 @@ function kur() {
   }
   if (!O.on) { O.on = true; O.i = 0; O.onay = false; O.sig = ''; }
   if (TUT_STEPS[S.tut.s] === 'story') O.w0 = wins();
-  paketYukle().then(() => resimHazir(url('bg'))).then(() => {
+  Promise.all([paketYukle(), yashkaYukle()]).then(() => resimHazir(url('bg'))).then(() => {
     if (!O.on || !O.el) return;
     if (!O.el.classList.contains('yukleniyor')) return ciz(); // savaştan dönüş: sahne hazır
     O.el.classList.remove('yukleniyor'); O.sig = '';
@@ -126,7 +130,7 @@ function ciz() {
   O.el.querySelector('.p26o-ic').innerHTML = `${n === 2 ? `<img class="p26o-kurt" src="${url('kurt_bekleme')}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
     ${n === 3 ? ganimet() : ''}
     <div class="p26o-dlg">
-      ${url('yashka') ? `<img class="p26o-yashka" src="${url('yashka')}" alt="" draggable="false">` : ''}
+      ${yashkaUrl() ? `<img class="p26o-yashka" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
       <div class="p26o-ad"><b>${KIM.ad}</b><span> · ${KIM.unvan}</span></div>
       <button class="p26o-x" data-o="skip" title="Öğreticiyi atla" aria-label="Öğreticiyi atla"><span class="p26o-sr">Öğreticiyi atla</span><i aria-hidden="true">×</i></button>
       ${dlg}
