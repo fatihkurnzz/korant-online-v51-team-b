@@ -8,6 +8,7 @@ import { Character, WormCharacter } from './models.js';
 import { BeastCharacter, decorateMob } from './beasts.js';
 import { BEAST_KINDS } from '../shared/bestiary.js';
 import { createSkinned } from './skinned.js';
+import { PORTRE } from './ikili-dizin.js';
 
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const cache = new Map();   // anahtar → resim adresi
@@ -18,7 +19,9 @@ let overrides = {};
 export async function loadPortraitOverrides() {
   try { const r = await fetch('img/portraits.json', { cache: 'no-cache' }); if (r.ok) overrides = await r.json(); } catch { }
   // GPT Paket 3 (21 Kas): sınıf × halk çizimleri — "sınıf.halk" büst, "sınıf.halk:f" tam boy, "art.sınıf.halk" kadro
-  try { const P = await import('./portre-png.js'); for (const k of P.KEYS) if (!overrides[k]) overrides[k] = P.url(k); } catch (e) { console.warn('[portre] çizimler yüklenemedi', e); }
+  // 2. tur (PERFORMANS.md): yayında her çizim ayrı .webp (img/ik/portre/, baytlar portre-png.js KAYNAĞIYLA aynı; dizin ikili-dizin.js) —
+  // adres hemen yazılır, tarayıcı yalnız gösterilen portreyi indirir (eskiden 24 görselin hepsi, ~0,5 MB, karakter ekranından önce)
+  for (const [k, u] of Object.entries(PORTRE)) if (!overrides[k]) { try { overrides[k] = new URL(u, document.baseURI).href; } catch { overrides[k] = u; } }
 }
 
 // ---- Portre sahnesi ----

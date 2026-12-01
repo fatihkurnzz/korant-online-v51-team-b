@@ -12,7 +12,7 @@ export const kisa = b => sha(b).slice(0, 10);
  *  çalışma zamanında hangi adın isteneceği koddan hesaplanır). Derleme, bulduğu her hesaplanan import()'un buradaki bir aileye
  *  uyduğunu denetler; uymayan yeni bir kalıp derlemeyi durdurur (listeyi güncelle). Yollar oyun-son köküne göredir. */
 export const AILELER = [
-  { ad: 'b2d yaratık paketleri', re: /^js\/b2d-[a-z0-9_-]+\.js$/, ifade: /`\.\/b2d-\$\{\w+\}\.js`/ },
+  { ad: 'b2d yaratık paketleri', re: /^js\/b2d-[a-z0-9_-]+\.js$/, ifade: /`\.\/b2d-\$\{\w+\}(-y|-k-\$\{\w+\})?\.js`/ }, // 2. tur: halk paketlerinin parçaları (-y, -k-<kahraman>)
   { ad: 'görsel takımları', re: /^js\/gp-[a-z0-9_-]+\.js$/, ifade: /`\.\/gp-\$\{\w+\}\.js`/ },
   { ad: 'dil sözlükleri', re: /^js\/i18n\/[a-z]+-(ui|content)\.js$/, ifade: /`\.\/i18n\/\$\{\w+\}-(ui|content)\.js`/ },
   { ad: '3B model/paket dosyaları (models.json yolları)', re: /^models\//, ifade: /^'\.\.\/' \+ (u|GLB_PAKET)$/ },

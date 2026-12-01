@@ -9,7 +9,7 @@
 // Paketlenmeyenler: büyük saf veri modülleri (içe aktarması olmayan, > 20 KB; ör. kd-png.js, three.module.min.js) ayrı dosya kalır ve
 // paketten `?v=<içerik karması>` ile istenir; hesaplanan import() aileleri (ortak.mjs AILELER) hiç dokunulmadan kalır.
 // Kullanım: NODE_PATH=/opt/npm-tools/node_modules node tools/paket/paketle.mjs [oyun-son]
-import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
 import { sha, kisa, AILELER, aileMi, kaynakKarmasi, indexUret, stilBolgesi, girisModulleri, DURUM_YOLU, ARAC_DIZIN } from './ortak.mjs';
 const require = createRequire(import.meta.url);
 const esbuild = require('esbuild'), acorn = require('acorn'), walk = require('acorn-walk');
@@ -120,8 +120,11 @@ function urlOku(s, i) {
 // İlk ekranın (yükleme + sunucu seçimi) seçicileri: bunlardaki gömülü görseller ertelenmez
 const ILK_EKRAN = /#loading|\.ld-|\.sv-|p27-fx|giris2/;
 const ERTELE_ALT = 2048; // bundan küçük gömülü görseller (ikonlar) yerinde kalır
+// 2. tur: karakter seçme/oluşturma ekranının stil dosyası. Bu dosyadaki ertelenen görseller ayrı, küçük bir pakete gider
+// (css/pk-karakter-*.css; karakter ekranından ÖNCE beklenir); geri kalanı (css/pk-gorsel-*.css) karakter ekranından sonra arkada iner.
+const KARAKTER_CSS = /(^|\/)v33-karakter\.css$/;
 function cssIsle(ogeler) {
-  const gorsel = new Map(); // data: URI → değişken adı
+  const gorsel = new Map(), karGorsel = new Set(); // data: URI → değişken adı; karakter ekranı görselleri
   const parcalar = [], rapor = { gomulu: 0, ertelenen: 0, ertelenen_bayt: 0, ertelenen_bayt_tum: 0, yerinde_ilk_ekran: 0, yerinde_kucuk: 0, yerinde_fontface: 0, url_yeniden_yazilan: 0, secici_ornek: [] };
   for (const o of ogeler) {
     const kaynakDizin = o.tur === 'dosya' ? path.posix.dirname(o.href) : '';
@@ -136,6 +139,7 @@ function cssIsle(ogeler) {
         if (ILK_EKRAN.test(secici)) { rapor.yerinde_ilk_ekran++; return; }
         if (deger.length < ERTELE_ALT) { rapor.yerinde_kucuk++; return; }
         let ad = gorsel.get(deger); if (!ad) { ad = `--ddg-${gorsel.size}`; gorsel.set(deger, ad); rapor.ertelenen_bayt += deger.length; }
+        if (KARAKTER_CSS.test(o.href || '')) karGorsel.add(deger);
         rapor.ertelenen++; rapor.ertelenen_bayt_tum += deger.length; if (rapor.secici_ornek.length < 400) rapor.secici_ornek.push([o.href || 'satır içi', secici.slice(0, 160), ad]);
         yer.push({ bas: i, son, yeni: `var(${ad})` }); return;
       }
@@ -154,11 +158,86 @@ function cssIsle(ogeler) {
     let out = css; for (const y of yer.sort((a, b) => b.bas - a.bas)) out = out.slice(0, y.bas) + y.yeni + out.slice(y.son);
     parcalar.push(`/* ${o.href || 'kaynak.html <style>'} */\n` + out);
   }
-  const gorselCss = `:root{${[...gorsel].map(([uri, ad]) => `${ad}:url(${JSON.stringify(uri)})`).join(';')}}`;
-  return { stil: parcalar.join('\n'), gorselCss, rapor: { ...rapor, benzersiz_ertelenen: gorsel.size } };
+  const kok = liste => `:root{${liste.map(([uri, ad]) => `${ad}:url(${JSON.stringify(uri)})`).join(';')}}`;
+  const gorselCss = kok([...gorsel].filter(([u]) => !karGorsel.has(u))), karCss = kok([...gorsel].filter(([u]) => karGorsel.has(u)));
+  return { stil: parcalar.join('\n'), gorselCss, karCss, rapor: { ...rapor, benzersiz_ertelenen: gorsel.size, karakter_ekrani: karGorsel.size, karakter_ekrani_bayt: [...karGorsel].reduce((a, u) => a + u.length, 0) } };
+}
+
+// ---------------- İkili görseller (2. tur, PERFORMANS.md §2.x) ----------------
+// base64 gömülü görsel modülleri (kaynak; _tasarim araçlarının çıktısı) yayında ikili dosyalara çevrilir: baytlar AYNEN (yeniden
+// kodlama yok). 'dosya': her görsel ayrı .webp (yalnız ekranda gösterilen iner; <img>/CSS tarayıcıda akışla çözülür). 'paket': grup
+// başına tek .bin (görseller art arda; dizin ofset/uzunluk) — çalışma zamanında Blob dilimi → blob: URL.
+// Dizin (anahtar → adres?v=karma) js/ikili-dizin.js'e yazılır (üretilmiş; pk-oyun paketine girer).
+const IKILI = [
+  { kaynak: 'js/karakter-png-veri.js', ad: 'KAR', tur: 'dosya', dizin: 'kar' },
+  { kaynak: 'js/portre-png.js', ad: 'PORTRE', tur: 'dosya', dizin: 'portre' },
+  { kaynak: 'js/kd-png.js', ad: 'KD', tur: 'paket', grup: k => (/-ocak$/.test(k) ? 'ocak' : /-sancak$/.test(k) ? 'sancak' : 'ortak') },
+  // G4 NPC portreleri ve G5 sahneler/Mini Dizi kapakları ayrı dosya (adres hemen hazır, yalnız gösterilen iner); G6 yetenek simgeleri
+  // aile başına paket (ates1…ates13 → y-ates): bir savaşın/pencerenin gösterdiği yeteneklerin ailesi iner (eskiden hepsi, 4,3 MB tek modül)
+  { kaynak: 'js/gorsel-png.js', ad: 'GORSEL', tur: 'karma', dizin: 'gorsel',
+    dosyaMi: k => /^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k) || /^(nessa|bran|lira|corin|maelis|halvor|thrak|yashka|edran|volgar)(-yuz)?$/.test(k),
+    grup: k => { const a = k.replace(/[0-9]+$/, '').replace(/[._-].*$/, ''); return 'y-' + (/^(ates|buz|hancer|hucum|iz|kutsama|lanet|ofke|sifa|siper|x|yay|yildirim)$/.test(a) ? a : 'temel'); } }, // temel: sınıf/yol temel simgeleri (w_, p_, sur_um… küçük)
+  { kaynak: 'js/p24-ekran-png.js', ad: 'P24', tur: 'dosya', dizin: 'p24' }, // P24 ekran kiti: iki halkın kabuğu + haritalar/afişler (1,7 MB) — yalnız gösterilen
+];
+const IKILI_DIZIN = 'img/ik', IKILI_MODUL = 'js/ikili-dizin.js';
+/** Kaynak modüldeki veri nesnesi: değerleri dize olan en büyük nesne değişmezi (export default {…} ya da const D = {…}). */
+function veriNesnesi(r) {
+  const src = oku(r); const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module' }); let en = null;
+  walk.full(ast, n => { if (n.type === 'ObjectExpression' && n.properties.length && n.properties.every(x => x.type === 'Property' && x.value.type === 'Literal' && typeof x.value.value === 'string') && (!en || n.properties.length > en.properties.length)) en = n; });
+  if (!en) hata(`${r}: veri nesnesi bulunamadı`);
+  return en.properties.map(x => [x.key.type === 'Literal' ? x.key.value : x.key.name, x.value.value]);
+}
+function ikiliUret() {
+  fs.rmSync(path.join(KOK, IKILI_DIZIN), { recursive: true, force: true }); fs.mkdirSync(path.join(KOK, IKILI_DIZIN), { recursive: true });
+  const cikti = {}, dizin = {}, rapor = {};
+  for (const T of IKILI) {
+    GIRDI.add(T.kaynak); const veri = veriNesnesi(T.kaynak); const D = (dizin[T.ad] = {}); rapor[T.ad] = { kaynak: T.kaynak, gorsel: veri.length, bayt: 0 };
+    const imza = b => b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP';
+    const dosyalar = T.tur === 'dosya' ? veri : T.tur === 'karma' ? veri.filter(([k]) => T.dosyaMi(k)) : [];
+    const paketler = T.tur === 'paket' ? veri : T.tur === 'karma' ? veri.filter(([k]) => !T.dosyaMi(k)) : [];
+    const Dd = T.tur === 'karma' ? (D.dosya = {}) : D;
+    if (dosyalar.length) {
+      fs.mkdirSync(path.join(KOK, IKILI_DIZIN, T.dizin), { recursive: true }); const adlar = new Set();
+      for (const [k, b64] of dosyalar) { const b = Buffer.from(b64, 'base64'); if (!imza(b) || b.toString('base64') !== b64) hata(`${T.kaynak}: ${k} WebP değil ya da base64 bozuk`);
+        const ad = k.replace(/[^A-Za-z0-9._-]/g, '_'); if (adlar.has(ad)) hata(`${T.kaynak}: dosya adı çakışması ${ad}`); adlar.add(ad);
+        const r = `${IKILI_DIZIN}/${T.dizin}/${ad}.webp`; fs.writeFileSync(path.join(KOK, r), b); cikti[r] = sha(b); Dd[k] = `${r}?v=${kisa(b)}`; rapor[T.ad].bayt += b.length; }
+    }
+    if (paketler.length) {
+      const gruplar = {}; for (const [k, b64] of paketler) (gruplar[T.grup(k)] ||= []).push([k, b64]);
+      D.paket = {}; D.dizin = {};
+      for (const [g, liste] of Object.entries(gruplar).sort()) { const parca = []; let ofs = 0;
+        for (const [k, b64] of liste) { const b = Buffer.from(b64, 'base64'); if (!imza(b) || b.toString('base64') !== b64) hata(`${T.kaynak}: ${k} WebP değil ya da base64 bozuk`); D.dizin[k] = [g, ofs, b.length]; parca.push(b); ofs += b.length; }
+        const buf = Buffer.concat(parca), r = `${IKILI_DIZIN}/${T.ad.toLowerCase()}-${g}.bin`; fs.writeFileSync(path.join(KOK, r), buf); cikti[r] = sha(buf); D.paket[g] = `${r}?v=${kisa(buf)}`; rapor[T.ad].bayt += buf.length; }
+    }
+  }
+  const modul = `// OTOMATİK ÜRETİLİR (tools/paket/paketle.mjs "İkili görseller") — elle düzenleme. Kaynaklar: ${IKILI.map(t => t.kaynak).join(', ')}.\n`
+    + `// Adresler oyun-son köküne (sayfaya) göredir; ?v= içerik karmasıdır (sürümlü önbellek). docs/fable/PERFORMANS.md (2. tur).\n`
+    + Object.entries(dizin).map(([ad, D]) => `export const ${ad} = ${JSON.stringify(D)};\n`).join('');
+  fs.writeFileSync(path.join(KOK, IKILI_MODUL), modul); cikti[IKILI_MODUL] = sha(modul);
+  return { cikti, rapor };
+}
+
+// ---------------- b2d halk paketlerini bölme (2. tur) ----------------
+// js/b2d-sancak.js / b2d-ocak.js (KAYNAK; _tasarim/araclar/b2d-gom.py, ~3 MB): 8 kahraman (sınıf × cinsiyet) + halkın yaratıkları.
+// Yayında: js/b2d-<halk>-y.js (yaratıklar) + js/b2d-<halk>-k-<kahraman>.js; gövdeler (base64 dizeleri) AYNEN. yaratik2d.js paket(ad, anahtar).
+const B2D_BOL = ['sancak', 'ocak'], B2D_KAHRAMAN = /^(savasci|suikastci|buyucu|sifaci)-(kadin|erkek)$/;
+async function b2dBol() {
+  for (const f of fs.readdirSync(path.join(KOK, 'js'))) if (/^b2d-(sancak|ocak)-(y|k-[a-z-]+)\.js$/.test(f)) fs.unlinkSync(path.join(KOK, 'js', f));
+  const cikti = {}, rapor = {};
+  for (const h of B2D_BOL) {
+    const r = `js/b2d-${h}.js`; GIRDI.add(r);
+    const B = (await import(pathToFileURL(path.join(KOK, r)).href + '?t=' + Date.now())).B;
+    const bas = `// OTOMATİK ÜRETİLİR (tools/paket/paketle.mjs "b2d bölme") — elle düzenleme. Kaynak: ${r} (gövdeler aynen). PERFORMANS.md 2. tur.\n`;
+    const yaz2 = (ad, obj) => { const t = bas + `export const B = ${JSON.stringify(obj)};\n`; fs.writeFileSync(path.join(KOK, ad), t); cikti[ad] = sha(t); };
+    const y = {}; rapor[h] = { kahraman: 0, yaratik: 0 };
+    for (const [k, v] of Object.entries(B)) { if (B2D_KAHRAMAN.test(k)) { yaz2(`js/b2d-${h}-k-${k}.js`, { [k]: v }); rapor[h].kahraman++; } else { y[k] = v; rapor[h].yaratik++; } }
+    yaz2(`js/b2d-${h}-y.js`, y);
+  }
+  return { cikti, rapor };
 }
 
 // ---------------- ana akış ----------------
+const IK = ikiliUret(), B2 = await b2dBol();
 const kaynak = oku('kaynak.html'); GIRDI.add('kaynak.html');
 const S = stilBolgesi(kaynak), G = girisModulleri(kaynak);
 // eski paketleri sil
@@ -168,7 +247,7 @@ for (const d of ['js', 'css']) for (const f of fs.readdirSync(path.join(KOK, d))
 const C = cssIsle(S.ogeler);
 const stilMin = (await esbuild.transform(C.stil, { loader: 'css', minifyWhitespace: true, charset: 'utf8', logLevel: 'silent' }));
 for (const w of stilMin.warnings) uyar.push('esbuild css: ' + w.text);
-const stilAd = `css/pk-stil-${kisa(stilMin.code)}.css`, gorselAd = `css/pk-gorsel-${kisa(C.gorselCss)}.css`;
+const stilAd = `css/pk-stil-${kisa(stilMin.code)}.css`, gorselAd = `css/pk-gorsel-${kisa(C.gorselCss)}.css`, karAd = `css/pk-karakter-${kisa(C.karCss)}.css`;
 
 // 2) JS 1. aşama: giriş modülleri (main.js + hooks) ve statik bağımlılıkları
 const girisYollari = G.yollar; // ['js/main.js', 'js/v51-neon-ui-hooks.js']
@@ -203,7 +282,7 @@ const s2Tembel = s2Tum.filter(m => !s2Statik.has(m) && !s1.has(m));
 
 // 4) yaz
 const yaz = (r, s) => fs.writeFileSync(path.join(KOK, r), s);
-yaz(stilAd, stilMin.code); yaz(gorselAd, C.gorselCss); yaz(girisAd, giris); yaz(oyunAd, oyun);
+yaz(stilAd, stilMin.code); yaz(gorselAd, C.gorselCss); yaz(karAd, C.karCss); yaz(girisAd, giris); yaz(oyunAd, oyun);
 // import haritası: dd-giris / dd-oyun + test dış yüzleri (data: modülü, canlı bağ) + paketlenmiş diğer kaynaklar → bilinçli 404
 const veri = s => 'data:text/javascript,' + encodeURIComponent(s).replace(/%20/g, ' ').replace(/%2C/g, ',').replace(/%7B/g, '{').replace(/%7D/g, '}').replace(/%24/g, '$').replace(/%27/g, "'");
 const imap = { imports: { 'dd-giris': './' + girisAd, 'dd-oyun': './' + oyunAd } };
@@ -213,18 +292,20 @@ for (const [r, v] of [...disSurum].sort()) imap.imports['./' + r] = `./${r}?v=${
 const paketlenen = [...new Set([...s1Liste, ...s2Tum])].filter(m => !disMi(m)).sort();
 for (const m of paketlenen) if (!imap.imports['./' + m]) imap.imports['./' + m] = './' + m + '#paketli-yayinda-yok';
 const onYukle = [girisAd, ...Object.values(b1.metafile.outputs)[0].imports.filter(i => i.external && i.kind === 'import-statement' && i.path.startsWith('./')).map(i => 'js/' + i.path.slice(2))];
-const index = indexUret(kaynak, { stil: stilAd, giris: girisAd, onYukle, paket: { oyun: oyunAd, on: [...new Set(Object.values(b2.metafile.outputs)[0].imports.filter(i => i.external && i.kind === 'import-statement' && i.path.includes('?v=')).map(i => path.posix.normalize('js/' + i.path)))].filter(u => !onYukle.includes(u)), css: [gorselAd] }, importmap: imap });
+const index = indexUret(kaynak, { stil: stilAd, giris: girisAd, onYukle, paket: { oyun: oyunAd, on: [...new Set(Object.values(b2.metafile.outputs)[0].imports.filter(i => i.external && i.kind === 'import-statement' && i.path.includes('?v=')).map(i => path.posix.normalize('js/' + i.path)))].filter(u => !onYukle.includes(u)), css: [gorselAd], cssOn: [karAd] }, importmap: imap });
 yaz('index.html', index);
 
 // 5) durum.json
 const cssDosyalari = S.ogeler.filter(o => o.tur === 'dosya').map(o => o.href);
-const kaynakYalniz = [...new Set(['kaynak.html', ...paketlenen, ...cssDosyalari])].sort();
+const kaynakYalniz = [...new Set(['kaynak.html', ...paketlenen, ...cssDosyalari, ...IKILI.map(t => t.kaynak), ...B2D_BOL.map(h => `js/b2d-${h}.js`)])].sort(); // ikili görsellerin ve bölünen b2d paketlerinin kaynakları yayına girmez
 const girdiler = [...GIRDI].sort();
-const ciktilar = {}; for (const r of [stilAd, gorselAd, girisAd, oyunAd, 'index.html']) ciktilar[r] = sha(fs.readFileSync(path.join(KOK, r)));
+const ciktilar = {}; Object.assign(ciktilar, IK.cikti, B2.cikti);
+for (const r of [stilAd, gorselAd, karAd, girisAd, oyunAd, 'index.html']) ciktilar[r] = sha(fs.readFileSync(path.join(KOK, r)));
 const durum = {
   aciklama: 'tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs',
   esbuild: esbuild.version, kaynak_karmasi: kaynakKarmasi(KOK, girdiler), girdiler, ciktilar,
-  paketler: { giris: girisAd, oyun: oyunAd, stil: stilAd, gorsel: gorselAd },
+  paketler: { giris: girisAd, oyun: oyunAd, stil: stilAd, gorsel: gorselAd, karakter: karAd },
+  ikili: IK.rapor, b2d_bolme: B2.rapor,
   paket_girdileri: { [girisAd]: [...s1Liste].sort(), [oyunAd]: s2Tum.filter(m => !s1.has(m) && !disMi(m)).sort(), [stilAd]: ['kaynak.html', ...cssDosyalari] },
   asama1_moduller: s1Liste.sort(), asama2_tembel: s2Tembel.sort(), dis_surumlu: Object.fromEntries([...disSurum].sort()),
   yuzler: { giris: yuz1, oyun: yuz2, erisilemez: yuzYok }, kaynak_yalniz: kaynakYalniz,
@@ -235,5 +316,5 @@ fs.writeFileSync(DURUM_YOLU, JSON.stringify(durum, null, 1) + '\n');
 fs.writeFileSync(path.join(ARAC_DIZIN, 'css-ertelenen.json'), JSON.stringify(C.rapor.secici_ornek, null, 0).replace(/\],\[/g, '],\n['));
 const kb = s => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB';
 console.log(JSON.stringify({ giris: [girisAd, kb(giris), s1Liste.length + ' modül'], oyun: [oyunAd, kb(oyun), s2Tum.length + ' modül (' + s2Tembel.length + ' tembel)'],
-  stil: [stilAd, kb(stilMin.code)], gorsel: [gorselAd, kb(C.gorselCss)], index: kb(index), dis_surumlu: disSurum.size, yuzler: { giris: yuz1, oyun: yuz2, erisilemez: yuzYok },
+  stil: [stilAd, kb(stilMin.code)], gorsel: [gorselAd, kb(C.gorselCss)], karakter: [karAd, kb(C.karCss)], ikili: IK.rapor, index: kb(index), dis_surumlu: disSurum.size, yuzler: { giris: yuz1, oyun: yuz2, erisilemez: yuzYok },
   kaynak_yalniz: kaynakYalniz.length, css: { ...C.rapor, secici_ornek: undefined }, uyari: uyar }, null, 1));

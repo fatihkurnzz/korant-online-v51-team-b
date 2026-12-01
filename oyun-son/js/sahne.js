@@ -1,33 +1,51 @@
 // 23 Kas: GPT görsel teslimlerinin yükleyicisi (yayın 511 dosya sınırı yüzünden tek dosyada).
 //  · js/amblem-png.js (160 KB, G8): hemen iner → kök öğeye --amb-sancak, --amb-ocak, --logo-korant; html.amblemli
-//  · js/gorsel-png.js (≈4 MB): G4 NPC portreleri (ad, ad-yuz), G5 sahneler ve Mini Dizi kapakları, G6 yetenek simgeleri (kimlik).
-//    İlk kullanımda ya da ilk pencere açılınca iner (P26 O15); sahneler kök öğeye --sc-<anahtar> olarak yazılır, html.sahneli eklenir.
-//    Yüklenene dek eski çizimler kalır (CSS değişkenleri yoktur, skillIcon siluet çizer, diyalog bekler).
+//  · js/gorsel-png.js (≈4 MB KAYNAK): G4 NPC portreleri (ad, ad-yuz), G5 sahneler ve Mini Dizi kapakları, G6 yetenek simgeleri (kimlik).
+//    2. tur: yayında ikili dosyalar (aşağıda); sahneler kök öğeye --sc-<anahtar> olarak yazılır, html.sahneli eklenir.
+//    Yetenek simgesi ailesi inene dek skillIcon siluet çizer.
 // Sahne anahtarları: koru-sancak, koru-ocak, maden, dipsiz-kuyu, yeralti-ocagi, balik-tut, kristal-nobeti, dunya-baskini, minidizi-01…10
+import { GORSEL } from './ikili-dizin.js'; // 2. tur: G4–G6 ikili dosyalarının dizini (paketle.mjs üretir)
 const root = document.documentElement;
-let G = null, L = null;
-/** G4–G6 paketi (gorsel-png.js) yüklüyse modülü döndürür; değilse indirmeyi başlatır ve null döner (P26 O15: ilk kullanımda iner). */
-export const gorsel = () => G || (gorselYukle(), null);
+// 2. tur (docs/fable/PERFORMANS.md): gorsel-png.js (≈4,3 MB base64) yayında ikili dosyalardır (paketle.mjs; baytlar AYNI, dizin
+// ikili-dizin.js GORSEL): NPC portreleri ve sahneler/Mini Dizi kapakları ayrı .webp — adres hemen hazırdır, tarayıcı yalnız ekranda
+// gösterileni indirir; yetenek simgeleri aile paketleri (img/ik/gorsel-y-<aile>.bin) — bir simge istenince o aile iner, inince
+// 'dd-gorsel' yayılır (açık pencere yeniden çizilir). Eski API (gorsel(), gorselYukle(), sahneUrl, npcYuz; m.url/m.has/m.KEYS) aynı.
+const tam = u => { try { return new URL(u, document.baseURI).href; } catch { return u; } };
+const GD = GORSEL.dosya || {}, GZ = GORSEL.dizin || {}, BLOB = {}, PK = {};
+const yay = () => { try { window.dispatchEvent(new Event('dd-gorsel')); } catch { /* pencere yok */ } };
+const aileYukle = g => (PK[g] ||= fetch(GORSEL.paket[g]).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status + ' ' + GORSEL.paket[g])))).then(ab => {
+  for (const [k, [gg, o, l]] of Object.entries(GZ)) if (gg === g) BLOB[k] = URL.createObjectURL(new Blob([new Uint8Array(ab, o, l)], { type: 'image/webp' }));
+  yay(); return true;
+}).catch(e => { PK[g] = null; console.warn('[görsel] yetenek simgeleri yüklenemedi', g, e); return false; }));
+const M = {
+  KEYS: [...Object.keys(GD), ...Object.keys(GZ)],
+  /** Görsel şimdi gösterilebilir mi (yetenek simgesi ailesi inmediyse indirmeyi başlatır ve false döner). */
+  has: k => !!GD[k] || (!!GZ[k] && (!!BLOB[k] || (aileYukle(GZ[k][0]), false))),
+  /** Adres (yoksa ya da ailesi inmediyse null; inmediyse indirmeyi başlatır). */
+  url: k => (GD[k] ? tam(GD[k]) : BLOB[k] || (GZ[k] ? (aileYukle(GZ[k][0]), null) : null)),
+};
+/** Verilen yetenek simgelerinin ailelerini indirir (ör. VS ekranı açılırken kahramanın yetenekleri). */
+export const simgeOnYukle = ids => Promise.all([...new Set((ids || []).map(k => GZ[k]?.[0]).filter(Boolean))].map(aileYukle));
+let L = null;
+/** G4–G6 görselleri (eski adıyla gorsel-png paketi) — artık her zaman hazır; simgeler ilk istenince iner. */
+export const gorsel = () => (gorselYukle(), M);
 /**
- * gorsel-png.js'i (≈4 MB) bir kez indirir: sahneleri --sc-* değişkenlerine yazar, html.sahneli ekler ve `dd-gorsel` olayı yayar
- * (ui-core açık pencereyi yeniden çizer). @returns {Promise<object|null>}
+ * Sahneleri --sc-* değişkenlerine (dosya adresleri; tarayıcı yalnız görünen sahneyi indirir) yazar, html.sahneli ekler ve
+ * `dd-gorsel` olayı yayar (bir kez). @returns {Promise<object>}
  */
-export const gorselYukle = () => (L ||= import('./gorsel-png.js').then(m => {
-  G = m;
-  for (const k of m.KEYS) if (/^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k)) root.style.setProperty('--sc-' + k, `url(${m.url(k)})`);
+export const gorselYukle = () => (L ||= Promise.resolve().then(() => {
+  for (const k of M.KEYS) if (/^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k) && GD[k]) root.style.setProperty('--sc-' + k, `url(${tam(GD[k])})`);
   root.classList.add('sahneli');
-  try { window.dispatchEvent(new Event('dd-gorsel')); } catch { /* pencere yok */ }
-  return m;
-}).catch(() => { L = null; return null; }));
-/** Sahne görseli URL'si (yoksa null; paket inmemişse indirmeyi başlatır). */
-export const sahneUrl = k => G ? G.url(k) || null : (gorselYukle(), null);
-/** NPC yüz portresi URL'si (yoksa null; paket inmemişse indirmeyi başlatır). */
-export const npcYuz = k => G ? G.url(k + '-yuz') || null : (gorselYukle(), null);
-// P26 O15: eskiden açılıştan 3,5 sn sonra iniyordu (4,2 MB, sunucu ekranında). Artık ilk kullanımda (yetenek simgesi, NPC yüzü)
-// ya da ilk pencere/modal/öğretici örtüsü açılınca iner (--sc-* arka planları bu ekranlarda).
+  yay();
+  return M;
+}));
+/** Sahne görseli URL'si (yoksa null). */
+export const sahneUrl = k => M.url(k);
+/** NPC yüz portresi URL'si (yoksa null). */
+export const npcYuz = k => M.url(k + '-yuz');
+// P26 O15'te gorsel-png ilk pencere açılınca inerdi (4 MB); artık adresler hemen yazılabilir — ilk pencere açılınca kurulur (eski sıra).
 try {
-  const acik = () => ['win'].some(id => // P28 yuk: yalnız pencere (öğretici/onay modalı 4 MB indirmesin; modaldaki NPC yüzü npcYuz ile ilk kullanımda iner)
-    { const e = document.getElementById(id); return e && !e.hidden && e.childElementCount; });
+  const acik = () => ['win'].some(id => { const e = document.getElementById(id); return e && !e.hidden && e.childElementCount; });
   const mo = new MutationObserver(() => { if (acik()) { mo.disconnect(); gorselYukle(); } });
   mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
 } catch { setTimeout(gorselYukle, 3500); }

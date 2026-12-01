@@ -60,11 +60,13 @@ const aile = {}; const uyeler = (ad, liste, en_az) => { aile[ad] = liste.length;
   for (const y of liste) if (!varmi(y)) hata.push(`aile ${ad}: ${y} yok`); };
 const tek = a => [...new Set(a)];
 { const s = src('js/yaratik2d.js'); const pk = tek([...s.matchAll(/\.\.\.Y\('([a-z0-9]+)'/g)].map(m => m[1])).flatMap(p => p === 'halk' ? ['ocak', 'sancak'] : [p]);
-  uyeler('b2d paketleri (yaratik2d.js YARATIK; p26 → p26-savas-png.js)', pk.map(p => p === 'p26' ? 'js/p26-savas-png.js' : `js/b2d-${p}.js`), 10); }
+  // 2. tur: halk paketleri yayında bölünür (paketle.mjs): b2d-<halk>-y.js + 8 kahraman parçası b2d-<halk>-k-<sınıf>-<cinsiyet>.js
+  const KHR = ['savasci', 'suikastci', 'buyucu', 'sifaci'].flatMap(c => ['kadin', 'erkek'].map(g => `${c}-${g}`));
+  uyeler('b2d paketleri (yaratik2d.js YARATIK; p26 → p26-savas-png.js; halk → -y + -k-*)', pk.flatMap(p => p === 'p26' ? ['js/p26-savas-png.js'] : p === 'sancak' || p === 'ocak' ? [`js/b2d-${p}-y.js`, ...KHR.map(k => `js/b2d-${p}-k-${k}.js`)] : [`js/b2d-${p}.js`]), 10); }
 { const s = src('js/sfx.js'); const muz = tek([...s.matchAll(/\b([ms]\d\d_[a-z_]+)\b/g)].map(m => m[1])), amb = tek([...s.matchAll(/'(amb_[a-z_]+)'/g)].map(m => m[1]));
   uyeler('V51 müzik (sfx.js; .ogg+.m4a)', muz.flatMap(i => [`audio/v51/muzik/${i}.ogg`, `audio/v51/muzik/${i}.m4a`]), 36);
   uyeler('V51 ortam (sfx.js V51_AMB_ESLEME; .ogg+.m4a)', amb.flatMap(i => [`audio/v51/amb/${i}.ogg`, `audio/v51/amb/${i}.m4a`]), 44);
-  const eski = tek([...s.matchAll(/'audio\/([a-z-]+)' \+ MUZ/g)].map(m => m[1]));
+  const eski = tek([...(s + src('js/ses-acilis.js')).matchAll(/'audio\/([a-z-]+)' \+ MUZ/g)].map(m => m[1])); // 2. tur: açılış müziği ses-acilis.js'te
   uyeler('eski müzik (sfx.js MUZ; .ogg+.mp3)', eski.flatMap(i => [`audio/${i}.ogg`, `audio/${i}.mp3`]), 8);
   uyeler('V51 ses kümeleri (sfx, npc; .ogg+.m4a)', ['sfx', 'npc-elentha', 'npc-kragmir'].flatMap(i => [`audio/v51/${i}.ogg`, `audio/v51/${i}.m4a`]), 6); }
 { const s = src('js/ic-mekan.js'); const kl = Object.values(JSON.parse(s.match(/const KLASOR = (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"')));

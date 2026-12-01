@@ -28,7 +28,7 @@ function doku(ad, anahtar, poz, b64) {
   return t;
 }
 // Savaş açılmadan önce paketleri ısıt (açılış kartı sürerken iner)
-export function onYukle(units) { if (!B2D.on) return; for (const u of units) { const s = cozum(u); if (s) paket(s.ad); } }
+export function onYukle(units) { if (!B2D.on) return; for (const u of units) { const s = cozum(u); if (s) paket(s.ad, s.anahtar); } }
 
 // Birimin 2B karşılığı: { ad: paket, anahtar, hero, tint } ya da null (çizimi yoksa 3B kalır)
 export function cozum(u) {
@@ -95,7 +95,7 @@ export class Birim2D {
     this.bb.add(this.golge);
     this.tint = new THREE.Color(spec.tint ?? 0xffffff).multiplyScalar(0.96); this.tonId = null;
     this.poz = 'bekleme'; this.lunge = 0; this.tilt = 0; this.hop = 0;
-    paket(spec.ad).then(P => { const d = P?.[spec.anahtar]; if (!d) return; this.d = d; this.set(this.poz); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
+    paket(spec.ad, spec.anahtar).then(P => { const d = P?.[spec.anahtar]; if (!d) return; this.d = d; this.set(this.poz); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
   }
   set(poz) {
     this.poz = poz;

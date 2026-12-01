@@ -62,7 +62,19 @@ export const halkAd = () => document.documentElement.dataset.faction === 'sancak
 // ---- Paketler ----
 const PAKET = {};
 export const HAZIR = {}; // yüklenmiş paketler (eşzamanlı okuma)
-export const paket = ad => (PAKET[ad] ||= (ad === 'p26' ? p26Paket().then(P => (HAZIR.p26 = P && p26Poz(P))) : import(`./b2d-${ad}.js`).then(m => (HAZIR[ad] = m.B))).catch(() => null));
+// 2. tur (docs/fable/PERFORMANS.md): halk paketleri (b2d-sancak.js / b2d-ocak.js KAYNAK, ~3 MB) yayında bölünür (tools/paket/paketle.mjs,
+// gövdeler aynen): b2d-<halk>-y.js (halkın yaratıkları) + kahraman başına b2d-<halk>-k-<sınıf>-<cinsiyet>.js. Bir savaş yalnız sahadaki
+// kahramanların ve yaratıkların parçasını indirir (eskiden 8 kahramanın hepsi). anahtar verilmezse yalnız yaratık parçası iner.
+const KAHRAMAN = /^(savasci|suikastci|buyucu|sifaci)-(kadin|erkek)$/;
+export const paket = (ad, anahtar) => {
+  if (ad === 'sancak' || ad === 'ocak') {
+    const taban = (PAKET[ad] ||= import(`./b2d-${ad}-y.js`).then(m => (HAZIR[ad] = { ...(HAZIR[ad] || {}), ...m.B })).catch(() => { PAKET[ad] = null; return null; }));
+    if (!anahtar || !KAHRAMAN.test(anahtar)) return taban;
+    const k = (PAKET[`${ad}:${anahtar}`] ||= import(`./b2d-${ad}-k-${anahtar}.js`).then(m => Object.assign((HAZIR[ad] ||= {}), m.B)).catch(() => { PAKET[`${ad}:${anahtar}`] = null; return null; }));
+    return Promise.all([taban, k]).then(() => HAZIR[ad] || null);
+  }
+  return (PAKET[ad] ||= (ad === 'p26' ? p26Paket().then(P => (HAZIR.p26 = P && p26Poz(P))) : import(`./b2d-${ad}.js`).then(m => (HAZIR[ad] = m.B))).catch(() => null));
+};
 // ---- P26 savaş paketi (tools/p26-savas-paketle.py): 4 VFX, 2 boss, 2 yüksek kademe kahraman. Tembel; yalnız savaşta/gerekince iner.
 let P26P = null;
 /** P26 savaş paketinin ham anahtarları ({ vfx_kilic, boss_kadim, t3_ocak, … }: base64 WebP); bir kez indirir. */
