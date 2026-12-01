@@ -89,6 +89,14 @@ export const STATUS_FX = {
   bleed:   { tone: 'dot',    color: 0xd0202a, mark: 'drip',    hold: 'drip' },
   guard:   { tone: 'guard',  color: 0xffc85a, mark: 'ring',    hold: '' },
   ward:    { tone: 'guard',  color: 0xbfe6ff, mark: 'dome',    hold: '' },
+  // İÇERİK KAPANIŞI (1 Ara): kutsama/lanet ağaçlarının bu altı durumu görselsizdi (statusMark sessiz geçiyordu). Yeni çizim yok:
+  // var olan işaretler (MARKS) durumun anlamına göre kullanılır (test/icerik/efekt_animasyon.mjs).
+  armorUp: { tone: 'buff',   color: 0xb8c4d0, mark: 'ring',    hold: '' },
+  hpUp:    { tone: 'buff',   color: 0x7dff8a, mark: 'up',      hold: '' },
+  strUp:   { tone: 'buff',   color: 0xff9a3a, mark: 'up',      hold: '' },
+  resUp:   { tone: 'buff',   color: 0xbfe6ff, mark: 'ring',    hold: '' },
+  weakP:   { tone: 'debuff', color: 0x9a8aa8, mark: 'down',    hold: '' },
+  hpDown:  { tone: 'debuff', color: 0x7a8a3a, mark: 'wisp',    hold: '' },
 };
 export const MARKS = ['up', 'down', 'dome', 'ring', 'reticle', 'wisp', 'flame', 'drip', 'orbit', 'crystal', 'mote', 'glint', 'gust'];
 
