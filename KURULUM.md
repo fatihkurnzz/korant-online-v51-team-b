@@ -4,7 +4,10 @@ Gereksinimler: Node.js 22+, Python 3, (testler için) PostgreSQL 16, FFmpeg/FFpr
 
 ```bash
 # 1) Oyun — yerel kayıtlı derleme (sunucusuz; kayıt tarayıcıda)
-python3 -m http.server 8765 -d oyun-son            # http://localhost:8765
+python3 -m http.server 8765 -d oyun-son            # http://localhost:8765 (index.html = paketli yayın)
+#    geliştirme (kaynak modüller, paketsiz): http://localhost:8765/kaynak.html
+#    kaynak (js/, shared/, css/, kaynak.html) değişince paketleri yeniden üret ve işle (docs/fable/PERFORMANS.md):
+NODE_PATH=/opt/npm-tools/node_modules node tools/paket/paketle.mjs   # esbuild gerekir; test/statik/paket_taze.mjs bayatlığı yakalar
 
 # 2) Yetkili sunucu (hesap, oturum, sunucu tarafı kurallar)
 cd sunucu && npm ci && node sunucu.mjs              # http://localhost:8080  (dosya deposu: sunucu/veri/dunya.json)
@@ -28,8 +31,10 @@ Motor sürümü: `oyun-son/shared/battle.js` `ENGINE_V = 90`. Eski kayıt ve tek
 (`test/uyum/replay_kayit.mjs`: V11/V19/V82/V90 motorlarıyla kaydedilmiş 1024 savaş, git gerekmez; git geçmişi varsa ek olarak
 `test/uyum/replay_uyum.mjs`). Gerçek ödeme yoktur: `/api/pay/*` her zaman `pay-off` döner.
 
-Yayın dosya sınırı: barındırma bir yayında en çok 511 dosya kabul eder; `oyun-son/` (_tasarim hariç) şu an 500 dosya.
-`test/statik/dosya_siniri.mjs` sayıyı, eksik başvuruları ve paket bütünlüğünü denetler (`docs/fable/DOSYA_SINIRI.md`).
+Yayın dosya sınırı: barındırma bir yayında en çok 511 dosya kabul eder. Yayın kümesi = `oyun-son/` − `_tasarim/` − paketlere girmiş
+kaynaklar (`tools/paket/durum.json` `kaynak_yalniz`); liste `node tools/paket/yayin.mjs liste`, kopya `node tools/paket/yayin.mjs kopya <hedef>`.
+Şu an 274 dosya. `test/statik/dosya_siniri.mjs` sayıyı, eksik başvuruları ve paket bütünlüğünü denetler (`docs/fable/DOSYA_SINIRI.md`).
+Açılış performansı, paketler ve ölçüm: `docs/fable/PERFORMANS.md`.
 Tarayıcı testleri `PORT` ortam değişkenine bağlanır (varsayılan 8765; o kapıda bu ağacı sunan bir sunucu varsa yenisi açılmaz).
 
 ## 2. tur ekleri (motor 91)

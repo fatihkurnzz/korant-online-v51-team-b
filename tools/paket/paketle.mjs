@@ -122,7 +122,7 @@ const ILK_EKRAN = /#loading|\.ld-|\.sv-|p27-fx|giris2/;
 const ERTELE_ALT = 2048; // bundan küçük gömülü görseller (ikonlar) yerinde kalır
 function cssIsle(ogeler) {
   const gorsel = new Map(); // data: URI → değişken adı
-  const parcalar = [], rapor = { gomulu: 0, ertelenen: 0, ertelenen_bayt: 0, yerinde_ilk_ekran: 0, yerinde_kucuk: 0, yerinde_fontface: 0, url_yeniden_yazilan: 0, secici_ornek: [] };
+  const parcalar = [], rapor = { gomulu: 0, ertelenen: 0, ertelenen_bayt: 0, ertelenen_bayt_tum: 0, yerinde_ilk_ekran: 0, yerinde_kucuk: 0, yerinde_fontface: 0, url_yeniden_yazilan: 0, secici_ornek: [] };
   for (const o of ogeler) {
     const kaynakDizin = o.tur === 'dosya' ? path.posix.dirname(o.href) : '';
     const css = o.tur === 'dosya' ? (GIRDI.add(o.href), oku(o.href)) : o.css;
@@ -136,7 +136,7 @@ function cssIsle(ogeler) {
         if (ILK_EKRAN.test(secici)) { rapor.yerinde_ilk_ekran++; return; }
         if (deger.length < ERTELE_ALT) { rapor.yerinde_kucuk++; return; }
         let ad = gorsel.get(deger); if (!ad) { ad = `--ddg-${gorsel.size}`; gorsel.set(deger, ad); rapor.ertelenen_bayt += deger.length; }
-        rapor.ertelenen++; if (rapor.secici_ornek.length < 400) rapor.secici_ornek.push([o.href || 'satır içi', secici.slice(0, 160), ad]);
+        rapor.ertelenen++; rapor.ertelenen_bayt_tum += deger.length; if (rapor.secici_ornek.length < 400) rapor.secici_ornek.push([o.href || 'satır içi', secici.slice(0, 160), ad]);
         yer.push({ bas: i, son, yeni: `var(${ad})` }); return;
       }
       if (/^(https?:|\/\/|\/|#|about:|blob:)/i.test(deger) || !deger) return;
@@ -209,7 +209,7 @@ const veri = s => 'data:text/javascript,' + encodeURIComponent(s).replace(/%20/g
 const imap = { imports: { 'dd-giris': './' + girisAd, 'dd-oyun': './' + oyunAd } };
 for (const m of yuz1) if (s1.get(m).length) imap.imports['./' + m] = veri(`export{${s1.get(m).map(([ic, dis]) => `${dis} as ${ic}`).join(',')}}from'dd-giris'`);
 for (const m of yuz2) if (yuz2Ad[m].length) imap.imports['./' + m] = veri(`export{${yuz2Ad[m].map(([ic, dis]) => `${dis} as ${ic}`).join(',')}}from'dd-oyun'`);
-for (const [r, v] of disSurum) imap.imports['./' + r] = `./${r}?v=${v}`; // düz adla istenirse (test/araç) paketle AYNI örnek
+for (const [r, v] of [...disSurum].sort()) imap.imports['./' + r] = `./${r}?v=${v}`; // düz adla istenirse (test/araç) paketle AYNI örnek
 const paketlenen = [...new Set([...s1Liste, ...s2Tum])].filter(m => !disMi(m)).sort();
 for (const m of paketlenen) if (!imap.imports['./' + m]) imap.imports['./' + m] = './' + m + '#paketli-yayinda-yok';
 const onYukle = [girisAd, ...Object.values(b1.metafile.outputs)[0].imports.filter(i => i.external && i.kind === 'import-statement' && i.path.startsWith('./')).map(i => 'js/' + i.path.slice(2))];

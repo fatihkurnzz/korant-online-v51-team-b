@@ -1,5 +1,14 @@
 # Dosya sınırı (yayında en çok 511 dosya) ve git'siz replay uyumu — Fable, 2026-11-30, dal `fable/dosya`
 
+
+> **Güncelleme 2026-12-01 — yayın kümesi paketlere göre tanımlandı (docs/fable/PERFORMANS.md).** Açılış performansı için kaynak modüller
+> ve stiller derleme betiğiyle (`tools/paket/paketle.mjs`, esbuild) paketlenir; paketler depoya işlenmiştir (`js/pk-giris-*.js`,
+> `js/pk-oyun-*.js`, `css/pk-stil-*.css`, `css/pk-gorsel-*.css`; `index.html` `kaynak.html`'den üretilir). Paketlere girmiş kaynaklar
+> (`tools/paket/durum.json` → `kaynak_yalniz`: ~190 JS modülü, 45 CSS, `kaynak.html`) geliştirme için depoda kalır ama **yayına girmez**.
+> **Yayın kümesi = `oyun-son/` − `_tasarim/` − `kaynak_yalniz`** (`node tools/paket/yayin.mjs liste`); `test/statik/dosya_siniri.mjs` bu
+> kümeyi sayar (**274/511**) ve başvuru tarayıcısı (`referans.mjs`) paketlerin başvurularını içlerine giren kaynak modüllerden okur. Paket
+> bayatlığı `test/statik/paket_taze.mjs` ile yakalanır. Aşağıdaki "500" sayısı o günkü (paketsiz) yayın kümesidir.
+
 ## Özet
 
 | | Önce | Sonra |
@@ -54,7 +63,7 @@ ZIP'lerine koyar (kaynak kaybolmasın). Yasak dosyalara (`shared/battle.js`, `me
 | `vendor/three/addons.js` | `vendor/three/examples/jsm/` 17 dosya: postprocessing/{EffectComposer,MaskPass,OutputPass,Pass,RenderPass,ShaderPass,UnrealBloomPass}.js, shaders/{CopyShader,LuminosityHighPassShader,OutputShader}.js, loaders/{FBXLoader,GLTFLoader}.js, utils/{BufferGeometryUtils,SkeletonUtils}.js, curves/{NURBSCurve,NURBSUtils}.js, libs/fflate.module.js + `LICENSE.txt` | Hepsi açılışta statik import zinciriyle (engine3d/skinned/models) yükleniyordu. esbuild ile tek ES modülü, **küçültme yok**; `three.module.min.js` ayrı ve dokunulmamış. |
 | `js/esya2.js` | `js/esya2-silah.js`, `js/esya2-taki.js`, `js/esya2-zirh.js` | `loadNewPng()` üçünü aynı anda istiyor, `dd-esya2` üçü bitince yayılıyordu. 702 anahtar, çakışma 0, birleşim nesnesi özgünlerin birleşimiyle `JSON` olarak aynı. |
 | `js/amblem-glif-png.js` | `js/amblem-png.js`, `js/glif-png.js` | `sahne.js` ikisini modül değerlendirilirken birlikte istiyordu (glif yalnız geliştirici bayrağı `dd_glif=0`/`?glif=0` ile kapanır; o durumda 91 KB fazladan iner ama uygulanmaz). Gövdeler kendi ad alanlarında aynen. |
-| `js/p23-acilis-png.js` | `js/p23-giris-png.js` (→ `GIRIS`), `js/p23-sunucu-png.js` (→ `SUNUCU`) | İkisi de açılışta statik import (ui-karakter, ui-acilis). Saf veri. |
+| `js/p23-acilis-png.js` | `js/p23-sunucu-png.js` (→ `SUNUCU`) | **2026-12-01 (PERFORMANS.md):** yalnız sunucu seçimi görselleri; `GIRIS` yeniden ayrı `js/p23-giris-png.js` (adlandırılmış dışa aktarım, `ui-karakter.js`) — ilk dokunulabilir ekran ~95 KB daha az bekler. Saf veri. |
 | `js/svg-veri.js` | `js/emblems.js`, `js/item-icons-ozgun.js`, `js/karakter-simge.js` | Üçü de açılışta statik import; saf veri, ad çakışması yok, gövdeler aynen. |
 | `js/hub2d-grafik5-veri.js` | `js/hub2d-data.js`, `js/grafik5-png.js` | İkisi de açılışta statik import (hub2d, ui-core, ui-town); ad çakışması yok, gövdeler aynen. |
 | `js/gp-p27-yakut.js` | `img/p27/yakut_{1_avuc,2_kese,3_sandik,4_kupu,5_hazine,6_hakan}.webp`, `img/p27/yakut_karti_arma.webp` (7) | Yakut mağazası sayfasında birlikte görünürler. |
