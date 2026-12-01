@@ -147,7 +147,7 @@ const KIT=Number(process.env.ITER||4),NQ=Number(process.env.NQ||24),PR=['default
     const pv=prev[p-1],nv={d:D[p-1].map(r=>r.slice()),f:s.map(r=>r.map(v=>probit(cl(v))))};
     for(let si=0;si<2;si++)for(let i=0;i<8;i++){if(!ayri[p-1][si][i])continue;const hedef=probit(cl(s0[si][i])),f=nv.f[si][i],d=D[p-1][si][i];if(!(f>hedef+0.02||d<0))continue;let step;
       if(pv&&Math.abs(d-pv.d[si][i])>1e-6&&Math.abs(f-pv.f[si][i])>0.02&&(f-pv.f[si][i])/(d-pv.d[si][i])>0)step=(hedef-f)/((f-pv.f[si][i])/(d-pv.d[si][i]));else step=0.5*(hedef-f);
-      D[p-1][si][i]=Math.max(-0.8,Math.min(0,d+Math.max(-0.3,Math.min(0.3,step))));}
+      D[p-1][si][i]=Math.max(-(MKUR.cap??0.8),Math.min(0,d+Math.max(-0.3,Math.min(0.3,step))));}
     prev[p-1]=nv;put();}
   const s1=olc('default'),pc=a=>a.map(r=>r.map(v=>Math.round(1000*v)/10));
   out[L]={row:{s:sg,d:D.map(x=>x.map(r=>r.map(r3)))},olagan:pc(s0),olaganSon:pc(s1),ilk,son};process.stderr.write(JSON.stringify({L,olagan:pc(s0),ilk,son})+'\n');}

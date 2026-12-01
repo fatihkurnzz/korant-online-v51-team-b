@@ -158,12 +158,15 @@ const PI = new Map(DENGE_PATHS.map((k, i) => [k, i]));
 // artı verilmez, zayıf kurulum zayıf kalır). Kurulum, üç ölçülmüş imzaya yakınlığıyla tanınır: q = ln(saldırı/can),
 // silah sınıfı, c = düzendeki kontrol/şifa yeteneği payı. K[seviye] = { s: [olağan, can, saldırı] imzaları; her biri
 // [qStandart[8], qNadir[8], cStandart[8], cNadir[8], silah[8]] · d: [canFreni, saldırıFreni]; her biri [standart[8], nadir[8]] }.
-// KALDIRILDI (b_sur kök mekanik çalışması, docs/fable/SUR_VE_R29_KOK_MEKANIK.md): fren gizli bir ekipman cezasıydı. Kök nedenler
-// mekanikte giderildi: (1) sol el boşken tek el silahı iki elle kavranır (hero.js GRIP; Sur'un kalkansız kılıcı işlevsizdi, çift el
-// topuz onu %50 → %73 geçiyordu), (2) Meydan'da silah sınıfı savunması ortalama işler (battle.js wcCut; kolyenin kademeye göre dönen
-// tek sınıf savunması Sv40–49'da kılıcı, Sv50–59'da baltayı cezalandırıyordu), (3) arbalet saldırısı yayla eşit (items.js; hız
-// askıdayken yay işlevsizdi). Tablo boş: kurulumFreni() her zaman 0 döner. Araç (KUR=1) ve imza alanları ölçüm için durur.
-export const MEYDAN_KURULUM = { K: {}, wq: 0.35, wc: 0.3, ww: 1.2 };
+// v91 (b_sur kök mekanik çalışması, docs/fable/SUR_VE_R29_KOK_MEKANIK.md): fren artık SİLAH TÜRÜNE BAKMAZ (ww = 0) ve oyuncuya
+// açıktır (Rehber › Meydan › Kurulum dengesi; TR + EN). Silah kaynaklı üstünlükler mekanikte giderildi: (1) sol el boşken tek el silahı
+// iki elle kavranır (hero.js GRIP; Sur'un kalkansız kılıcı işlevsizdi, çift el topuz onu %50 → %73 geçiyordu), (2) Meydan'da silah sınıfı
+// savunması ortalama işler (battle.js wcCut; kolyenin kademeye göre dönen tek sınıf savunması Sv40–49'da kılıcı, Sv50–59'da baltayı
+// cezalandırıyordu), (3) arbalet saldırısı yayla eşit (items.js; hız askıdayken yay işlevsizdi), (4) çift el topuz saldırısı savunma
+// artısı kadar düşük (items.js). Kalan fren yalnız stat oranı (q) ve yetenek düzeni (c) imzasıyla çalışır, etkisi en çok cap (ln) ile
+// sınırlıdır (±0,2 → hasar ×0,905 / alınan ×1,105). Yeni mekanikte deneme kalibrasyonu (KUR=1, 4 seviye) en çok −0,18 buldu (eski
+// tablonun 354 hücresinin 106'sı Sur'un çift el topuzuydu). Tablo boş: ana oturum KUR=1 ile 54 seviyede üretir.
+export const MEYDAN_KURULUM = { K: {}, wq: 0.35, wc: 0.3, ww: 0, cap: 0.2 };
 export function setMeydanKurulum(K) { MEYDAN_KURULUM.K = K; }
 function kurulumFreni(lv, k, t, sig) {
   const R = MEYDAN_KURULUM.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
@@ -173,7 +176,7 @@ function kurulumFreni(lv, k, t, sig) {
     const dist = Math.abs(sig[0] - q) / M.wq + Math.abs((sig[2] || 0) - c) / M.wc + (sig[1] !== S[4][k] ? M.ww : 0), w = Math.exp(-3 * dist * dist);
     top += w; if (p) { const D = R.d[p - 1]; pay += w * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k])); }
   }
-  return top > 1e-9 ? pay / top : 0;
+  return top > 1e-9 ? Math.max(-(M.cap ?? Infinity), pay / top) : 0; // cap: oyuncuya açık üst sınır (Rehber › Meydan › Kurulum dengesi)
 }
 export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
   if (!a || !b || a === b) return 1;
