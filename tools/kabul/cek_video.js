@@ -1,13 +1,13 @@
 // Kullanıcı kabul paketi: savaş animasyonu/efekt videoları (Playwright recordVideo, gerçek tarayıcıda gerçek savaş).
 // Kullanım: PORT=8811 NODE_PATH=/opt/npm-tools/node_modules node tools/kabul/cek_video.js <sancak|ocak> <ham_dizin> [senaryo,...]
-// Senaryolar: yakin (Savaşçı, 1-1: yakın dövüş + zafer), buyu (Büyücü, 2-10), sifa (Şifacı, 4-25 boss aşaması: boss girişi + şifa).
+// Senaryolar: yakin (Savaşçı, 1-1: yakın dövüş + zafer), buyu (Büyücü, 2-10), boss (Şifacı, 4-25 boss aşaması: boss girişi), sifa (Şifacı, 3-25: şifa).
 // Her senaryo ayrı bağlamda kaydedilir; zaman damgaları <ad>_zaman.json'a yazılır, kesim medya_uret.mjs'de yapılır.
 // Devam ettirilebilir: <halk>_<senaryo>.webm ve zaman dosyası varsa senaryo atlanır.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const race = process.argv[2] || 'sancak', OUT = path.resolve(process.argv[3] || './ham_video');
 const PORT = process.env.PORT || 8811; const W = 880, H = 406;
-const SEN = { yakin: { cls: 'warrior', asama: '1-1' }, buyu: { cls: 'mage', asama: '2-10' }, sifa: { cls: 'priest', asama: '4-25' } };
-const secili = (process.argv[4] || 'yakin,buyu,sifa').split(',');
+const SEN = { yakin: { cls: 'warrior', asama: '1-1' }, buyu: { cls: 'mage', asama: '2-10' }, boss: { cls: 'priest', asama: '4-25' }, sifa: { cls: 'priest', asama: '3-25' } };
+const secili = (process.argv[4] || 'yakin,buyu,boss,sifa').split(',');
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await chromium.launch();

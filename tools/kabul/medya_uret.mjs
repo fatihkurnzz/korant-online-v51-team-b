@@ -149,7 +149,7 @@ const anim = { pozlar: [], efektler: [], videolar: [] };
     anim.pozlar.push({ id: `poz:${h}_${s}_${g}`, baslik: `${HALK[h]} ${SK[s]} (${g})`, halk: h, gorsel: rel(dst), pozlar: PZ }); }
   for (const f of fs.existsSync(V('vfx-png')) ? fs.readdirSync(V('vfx-png')).sort() : []) { const src = V('vfx-png/' + f); const [w, hh] = boyut(src); const kare = hh ? Math.round(w / hh) : 12;
     const g = webp(src, path.join(PK, 'gorsel/anim/vfx', f), { h: 80, q: 45 }); anim.efektler.push({ id: 'vfx:' + f.replace('.webp', ''), baslik: f.replace('.webp', ''), gorsel: g, kare, kaynak: 'js/vfx-png.js' }); } }
-{ const VK = { yakin: [['yakin', 'Yakın dövüş (Savaşçı, 1-1)', 'savas_bas', 3, 9]], buyu: [['buyu', 'Büyü (Büyücü, 2-10)', 'savas_bas', 3, 10]], sifa: [['boss', 'Boss aşaması girişi (Şifacı, 4-25)', 'savas_bas', 0, 9], ['sifa', 'Şifa (Şifacı, 4-25)', 'savas_bas', 9, 10]] };
+{ const VK = { yakin: [['yakin', 'Yakın dövüş (Savaşçı, 1-1)', 'savas_bas', 3, 9]], buyu: [['buyu', 'Büyü (Büyücü, 2-10)', 'savas_bas', 3, 10]], boss: [['boss', 'Boss girişi: Sisli Çukur 25 (Şifacı)', 'savas_bas', 0, 10]], sifa: [['sifa', 'Şifacı boss savaşı: Kızıl Bahar 25 (yetenekler, kalkan; şifa anı kayıtta yok)', 'savas_bas', 3, 12]] };
   for (const h of ['sancak', 'ocak']) for (const [sen, parcalar] of Object.entries(VK)) {
     const src = path.join(HAMV, `${h}_${sen}.webm`), zf = path.join(HAMV, `${h}_${sen}_zaman.json`); if (!fs.existsSync(src) || !fs.existsSync(zf)) { uyari.push(`video yok: ${h}_${sen}`); continue; }
     const z = JSON.parse(fs.readFileSync(zf, 'utf8')); const kes = [...parcalar]; if (sen === 'yakin' && z.olay.sonuc) kes.push(['zafer', 'Zafer ekranı', 'sonuc', -1, 5]);

@@ -39,7 +39,7 @@ async function tarayici() {
   for (const [taban, tur] of [[FILE, 'file'], [HTTP, 'http']]) for (const [W, H] of [[390, 844], [667, 375], [1280, 800]]) for (const sayfa of ['inceleme.html', 'galeri.html']) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); const p = await ctx.newPage(); const k = { tur, W, H, sayfa, hata: [], istek: [], kirikGorsel: [] };
     p.on('pageerror', e => k.hata.push('JS: ' + e.message)); p.on('console', m => { if (m.type() === 'error') k.hata.push('C: ' + m.text().slice(0, 200)); });
-    p.on('requestfailed', r => k.istek.push(r.url().slice(-90) + ' ' + (r.failure()?.errorText || ''))); p.on('response', r => { if (r.status() >= 400) k.istek.push(r.status() + ' ' + r.url().slice(-90)); });
+    p.on('requestfailed', r => /\.(m4a|mp3|mp4)$/.test(r.url()) && /ERR_ABORTED/.test(r.failure()?.errorText || '') ? null : k.istek.push(r.url().slice(-90) + ' ' + (r.failure()?.errorText || ''))); p.on('response', r => { if (r.status() >= 400) k.istek.push(r.status() + ' ' + r.url().slice(-90)); });
     try {
       await p.goto(taban + sayfa, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(800);
       // bütün bölümleri aç, bütün tembel görselleri zorla yükle (galeride her bölümün ilk sayfası)
@@ -53,7 +53,7 @@ async function tarayici() {
       k.tasma = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (sayfa === 'inceleme.html') {
         // ısı haritası: bir hücreye dokun
-        const kutu = await p.$('#isikap svg'); if (kutu) { const bb = await kutu.boundingBox(); await p.mouse.click(bb.x + bb.width * 0.5, bb.y + bb.height * 0.6); await p.waitForTimeout(300); k.isi = await p.$eval('#isibilgi', e => e.textContent.slice(0, 160)); } else k.hata.push('ısı haritası yok');
+        const kutu = await p.$('#isikap svg'); if (kutu) { await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; }); await kutu.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const bb = await kutu.boundingBox(); await p.mouse.click(bb.x + bb.width * 0.5, bb.y + bb.height * 0.6); await p.waitForTimeout(300); k.isi = await p.$eval('#isibilgi', e => e.textContent.slice(0, 160)); if (!/^Sv \d+/.test(k.isi)) k.hata.push('ısı haritası dokunması değer göstermedi'); } else k.hata.push('ısı haritası yok');
         k.isiHucre = await p.evaluate(() => document.querySelectorAll('#isikap rect').length);
         k.cizgi = await p.evaluate(() => document.querySelectorAll('#cizkap path[data-u]').length);
         // karar ver ve dışa aktar
@@ -61,6 +61,10 @@ async function tarayici() {
         if (!/DÜZELTME İSTE/.test(k.disa) || !/deneme açıklaması/.test(k.disa)) k.hata.push('dışa aktarma metni beklenen kararı içermiyor');
         const dl = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#indir')]); k.indirme = dl[0] ? dl[0].suggestedFilename() : null; if (!k.indirme) k.hata.push('indirme başlamadı');
         k.kalici = await p.evaluate(() => KABUL.kalici());
+        // örnek sesler gerçekten çözülebiliyor mu (her türden biri: müzik kesiti, açılış, ortam, sfx, npc)
+        k.sesOrnek = await p.evaluate(async () => { const S = window.KABUL_MEDYA.ses, tur = {}; for (const [id, s] of Object.entries(S)) tur[s.tur] ||= s.dosya; const out = {};
+          for (const [t, f] of Object.entries(tur)) out[t] = await new Promise(r => { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => r(Math.round(a.duration * 10) / 10); a.onerror = () => r('HATA'); a.src = f; setTimeout(() => r('zaman aşımı'), 15000); }); return out; });
+        if (Object.values(k.sesOrnek).some(v => typeof v !== 'number')) k.hata.push('ses çözülemedi: ' + JSON.stringify(k.sesOrnek));
         await p.evaluate(() => KABUL.sil());
         await p.evaluate(() => { window.scrollTo(0, 0); }); await p.screenshot({ path: `${EKR}/inceleme_${tur}_${W}x${H}.png` });
         await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('#b5').scrollIntoView(); }); await p.waitForTimeout(500); await p.screenshot({ path: `${EKR}/denge_${tur}_${W}x${H}.png` });
@@ -69,6 +73,8 @@ async function tarayici() {
         const r = await p.$('#ekranlar button.resim'); if (r) { await r.click(); await p.waitForTimeout(800); k.kutu = await p.evaluate(() => { const i = document.querySelector('#kutu.acik img'); return i ? (i.complete && i.naturalWidth) : 0; }); await p.screenshot({ path: `${EKR}/galeri_kutu_${tur}_${W}x${H}.png` }); await p.keyboard.press('Escape'); }
         await p.evaluate(() => window.scrollTo(0, 0)); await p.screenshot({ path: `${EKR}/galeri_${tur}_${W}x${H}.png` });
         k.video = await p.evaluate(() => document.querySelectorAll('#animasyon button.resim').length);
+        k.videoOrnek = await p.evaluate(async () => Promise.all((window.KABUL_MEDYA.anim.videolar || []).slice(0, 3).map(v => new Promise(r => { const e = document.createElement('video'); e.muted = true; e.preload = 'metadata'; e.onloadedmetadata = () => r(Math.round(e.duration * 10) / 10); e.onerror = () => r('HATA'); e.src = v.dosya; setTimeout(() => r('zaman aşımı'), 15000); }))));
+        if (k.videoOrnek.some(v => typeof v !== 'number')) k.hata.push('video çözülemedi: ' + JSON.stringify(k.videoOrnek));
       }
     } catch (e) { k.hata.push('BETİK: ' + e.message.slice(0, 200)); }
     if (k.kirikGorsel.length) hata(`${tur} ${W}x${H} ${sayfa}: ${k.kirikGorsel.length} kırık görsel`); if (k.hata.length) hata(`${tur} ${W}x${H} ${sayfa}: ${k.hata.length} hata (${k.hata[0]})`); if (k.istek.length) hata(`${tur} ${W}x${H} ${sayfa}: ${k.istek.length} başarısız istek (${k.istek[0]})`);
