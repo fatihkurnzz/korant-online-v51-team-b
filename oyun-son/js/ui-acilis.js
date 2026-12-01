@@ -1,7 +1,7 @@
 // Açılış ekranı (Korant Online, 19 Kas): yükleme çubuğu %100 olunca altta sunucu seçimi ve giriş düğmesi çıkar.
 // Sunucuya bağlı derlemede oturum yoksa düğme "Giriş yap" der ve ardından giriş/kayıt penceresi (ui-giris.js) açılır;
 // çevrimdışı deneme kipinde (LOCAL) hesap yerel olduğundan düğme "Oyuna gir" der.
-import { LOCAL, hasToken } from './api.js';
+import { LOCAL, hasToken } from './api-temel.js'; // api.js'in tamamı değil: açılış ekranı oyunun geri kalanını beklemesin (PERFORMANS.md)
 import { SERVER } from '../shared/content.js';
 import { SUNUCU as PNG } from './p23-acilis-png.js'; // eski p23-sunucu-png.js (DOSYA_SINIRI.md); // sunucu ekranı görselleri (WebP base64)
 

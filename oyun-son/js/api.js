@@ -7,8 +7,8 @@
 //    kayıt bu cihazda tutulur. Yalnızca çevrimdışı deneme içindir; ilerleme sunucuya taşınmaz.
 import { applyFactionNames } from '../shared/content.js';
 const params = new URLSearchParams(location.search);
-export const LOCAL = window.DD_LOCAL === true || params.get('local') === '1';
-const K_TOKEN = 'dd_token_v1';
+import { LOCAL, K_TOKEN, hasToken } from './api-temel.js'; // açılış ekranıyla ortak (api-temel.js)
+export { LOCAL, hasToken };
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: k => { try { localStorage.removeItem(k); } catch { } } };
 
 export let S = null;      // seçili karakterin kaydı (sunucudan gelen son hâl); karakter seçilmeden null
@@ -196,7 +196,6 @@ export function act(type, payload = {}) {
   return p;
 }
 // ---- Hesap girişi (yeni sunucu, sunucu/auth.js): kullanıcı adı + şifre → oturum jetonu (bu cihazda saklanır) ----
-export const hasToken = () => LOCAL || !!ls.get(K_TOKEN);
 export async function authCall(kind, user, pass) { // kind: 'login' | 'register'
   const j = await remote.call(`/api/auth/${kind}`, { user, pass });
   ls.set(K_TOKEN, j.token); if (j.build) build = j.build; if (j.time) offset = j.time - Date.now();

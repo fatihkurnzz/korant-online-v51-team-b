@@ -2,29 +2,75 @@
 // İskeletli modeller (models/, ~0,9 MB) başkente varıştan sonra boşta yüklenir (P28 yuk-2; modelleriErtele). Kapatmak için: Profil → Grafik: Düşük ya da ?hd=0.
 // Grafik kademesi (gfx.js) Düşük ise (oyuncu seçtiyse ya da cihaz zayıfsa) modeller hiç indirilmez.
 // Dosyası olmayan birim (ve modelsiz deneme derlemesi) koddan üretilen prosedürel modelle çizilir.
-import { boot, act, LOCAL, locked, hasToken } from './api.js';
-import { showLogin } from './ui-giris.js';
-import { showStart, startNote } from './ui-acilis.js'; // açılış: sunucu seçimi ve giriş // kullanıcı adı + şifre (yeni sunucu)
-import { preloadModels } from './skinned.js';
-import { ACT } from './ui-core.js';
-import './adlar-tr.js'; // Türkçe eşya/yetenek adları (dil katmanı, M5)
-import './ui.js';
-import './p33-canli.js'; // P33: harita canlılığı, gün evresi tonu, örs/seviye/ganimet geri bildirimi, performans ayarları (yalnız sunum)
-import { loadPortraitOverrides } from './portraits.js';
-import { gfx } from './gfx.js';
+//
+// İki aşamalı açılış (docs/fable/PERFORMANS.md): bu modül yalnız ilk dokunulabilir ekranın (yükleme + sunucu seçimi) gereklerini
+// statik olarak içe aktarır. Oyunun geri kalanı (oyun-yukle.js: arayüz, savaş, dünya …) sunucu seçimi ekranı çizilirken ya da
+// açılış görseli inince arkada iner; "Oyuna gir"e basılınca beklenir (düğme "Yükleniyor..." gösterir) ve ardından akış eskisiyle
+// birebir aynıdır. Paketli yayında (index.html, tools/paket/paketle.mjs) ikinci aşama window.DD_PAKET.oyun dosyasıdır.
+import { showStart, startNote } from './ui-acilis.js'; // açılış: sunucu seçimi ve giriş
 import { initI18n } from './i18n.js';
-import { kdGorsel } from './ui-kaplama.js'; // Kül ve Demir görselleri (kd-png.js) → CSS değişkenleri
-import { karakterYukle } from './karakter-png.js'; // P26 O15: karakter çizimleri (karakter-png-veri.js) tembel
 import { ipucu } from './yukleme-metin.js'; // P33: GPT ipuçları (açılış yüklemesi)
+import { initAudio } from './audio.js';
+import { resolveGfx } from './gfx.js';
+import './orient.js'; // yatay kilit / döndürme: ilk ekran da doğru ölçüde çizilsin
+
+/** Oyunun geri kalanı (2. aşama). Kaynak kipinde oyun-yukle.js, paketli yayında DD_PAKET.oyun (içerik karmalı ad). */
+const oyunYukle = () => import(window.DD_PAKET?.oyun || './oyun-yukle.js');
+
+// Ses: dokunuş dinleyicileri ilk ekrandan itibaren takılı olsun (iOS bağlamı yalnız dokunuş içinde açar). ui-ses.js de çağırır; tek sefer kurulur.
+initAudio();
+
+// Düşük grafik kademesi (html.gfx-low) ilk ekranda da geçerli olsun: açılış canlandırmaları ve kıvılcımlar bu sınıfa bakar.
+// Kademe engine3d.js ile AYNI girdilerden hesaplanır (gfx.js resolveGfx: ?gfx, kayıtlı seçim, cihaz ipuçları + ekran kartı adı);
+// engine3d/ui-kaplama 2. aşamada aynı sonucu yeniden yazar. Burada yalnız sınıf konur, gfx.js durumu değiştirilmez.
+{
+  let gpu = '';
+  try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2', { powerPreference: 'high-performance' }) || c.getContext('webgl', { powerPreference: 'high-performance' });
+    if (gl) { const e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  } catch { }
+  let q = null; try { q = new URLSearchParams(location.search).get('gfx'); } catch { }
+  const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } } };
+  const { tier } = resolveGfx(LS, { gpu, memory: navigator.deviceMemory, cores: navigator.hardwareConcurrency, dpr: window.devicePixelRatio, mobile: !!window.matchMedia?.('(pointer: coarse)').matches, saveData: !!navigator.connection?.saveData }, q);
+  document.documentElement.classList.toggle('gfx-low', tier === 'low' || tier === 'min');
+}
 
 /** İskeletli modelleri (models/, ≈0,9 MB) ilk 3B ihtiyaca erteler: 2B başkent açıldıktan 6 sn sonra boşta (ya da en geç 60 sn). */
-function modelleriErtele() {
+function modelleriErtele(preloadModels) {
   let bitti = false, mo = null;
   const yukle = () => { if (bitti) return; bitti = true; mo?.disconnect(); preloadModels().then(n => { window.DD_RIGGED = n > 0; }, () => {}); };
   const sonra = () => setTimeout(() => (window.requestIdleCallback || (f => f()))(yukle), 6000);
   mo = new MutationObserver(() => { if (document.documentElement.dataset.hub2d) { mo.disconnect(); sonra(); } });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hub2d'] });
   setTimeout(yukle, 60000);
+}
+
+/** 2. aşamanın başlama anı: sunucu seçimi ekranı çizildi (#loading.ready) ya da açılış görseli indi — hangisi önce.
+ *  Böylece ilk ekranın kendi indirmeleri (CSS, açılış görselleri) oyun kodu ile bant genişliği paylaşmaz. */
+function ilkEkranBosaldi(L) {
+  return new Promise(r => {
+    if (!L || L.classList.contains('ready')) return r();
+    const mo = new MutationObserver(() => { if (L.classList.contains('ready')) { mo.disconnect(); r(); } });
+    mo.observe(L, { attributes: true, attributeFilter: ['class'] });
+    const im = new Image(); im.onload = im.onerror = () => { mo.disconnect(); r(); }; im.src = 'img/korant-acilis.jpg'; // index.html'de önden yüklenen görsel
+  });
+}
+
+/** Paketli yayında ekran görsellerini taşıyan ertelenmiş stil dosyaları (DD_PAKET.css: CSS değişkenleri; ilk ekranda kullanılmaz).
+ *  Kaynak kipinde görseller kendi CSS dosyalarının içindedir: boş döner. */
+let cssSoz = null;
+function ertelenenCss() {
+  return (cssSoz ||= Promise.all((window.DD_PAKET?.css || []).map(href => new Promise(r => {
+    if (document.querySelector(`link[href="${href}"]`)) return r();
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = () => r(); document.head.appendChild(l);
+  }))));
+}
+
+/** 2. aşama inemedi (bağlantı koptu ya da dosya yok): ekranda not + "Tekrar yükle" (önbelleği temizleyip yeniler). */
+function yuklenemedi(e) {
+  const n = document.querySelector('#loading .ld-note');
+  startNote(`Oyun dosyaları yüklenemedi (${e?.message || e}). Bağlantını denetleyip yeniden dene.`);
+  if (n && !n.querySelector('button')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ld-retry'; b.textContent = 'Tekrar yükle'; b.onclick = () => window.DDLoad?.retry?.(); n.appendChild(b); }
 }
 
 (async () => {
@@ -35,21 +81,27 @@ function modelleriErtele() {
   const say = (t, p) => LD.set(p ?? LD.pct ?? 0, t);
   say('Dil dosyaları yükleniyor', 8);
   await initI18n().catch(() => {}); // kayıtlı dil (dd_lang); İngilizce sözlük yalnızca seçiliyse indirilir
+  say('Oyun dosyaları yükleniyor', 14);
+  say('Hazır', 100);
+  const bas = showStart(); // sunucu seçimi + giriş / oyuna gir (ui-acilis.js)
+  // 2. aşama arkada iner; ekran görselleri (ertelenmiş CSS) de ardından. Hata, düğmeye basılınca gösterilir.
+  const oyunP = ilkEkranBosaldi(L).then(oyunYukle);
+  oyunP.then(ertelenenCss, () => {});
+  await bas;
+  let M;
+  try { M = await oyunP; } catch (e) { yuklenemedi(e); return; }
+  const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle } = M;
   const hd = new URLSearchParams(location.search).get('hd');
   const low = !gfx.T.rigged; // engine3d açılışta kademeyi belirledi (kayıt, ?gfx ya da cihaz ipuçları)
-  say('Oyun dosyaları yükleniyor', 14);
   // window.DD_LOCAL: sunucusuz derleme. Deneme linki model taşımaz; uygulama derlemesi (DD_MODELS) taşır.
   // P26 O15 (açılış yükü): sunucu seçimi yalnız çekirdek JS + p23-sunucu görselleriyle açılır. Karakter ekranının gerekleri
   // (Kül ve Demir kabuğu kd-png, portreler, karakter çizimleri) karakter seçimi/oluşturmadan önce beklenir.
   const rig = (!window.DD_LOCAL || window.DD_MODELS) && (hd === '1' || (hd !== '0' && !low));
-  say('Hazır', 100);
   let gerek = null;
   // P28 yuk-2: karakter ekranı paketleri (kd-png, portre-png, karakter-png-veri ≈4,3 MB) sunucu ekranında zamanlayıcıyla önden
   // inmez; yalnız "Oyuna gir"den sonra istenir. İskeletli modeller (yalnız 2B çizimi olmayan yaratıklar) başkente varınca boşta iner.
-  const arka = () => (gerek ||= Promise.all([kdGorsel(), loadPortraitOverrides(), karakterYukle()]));
-  if (rig) modelleriErtele();
-  const bas = showStart(); // sunucu seçimi + giriş / oyuna gir (ui-acilis.js)
-  await bas;
+  const arka = () => (gerek ||= Promise.all([kdGorsel(), loadPortraitOverrides(), karakterYukle(), ertelenenCss()]));
+  if (rig) modelleriErtele(preloadModels);
   arka();
   let s;
   if (!hasToken()) { L && (L.hidden = true); await showLogin(); if (L) L.hidden = false; } // sunucuya bağlı derleme: önce hesap
@@ -60,10 +112,10 @@ function modelleriErtele() {
       startNote(`${e.message} · Yeniden deneniyor…`); await new Promise(r => setTimeout(r, 3000));
     }
   }
-  if (LOCAL) { const { kayitKarti } = await import('./ui-kayit.js'); L && (L.hidden = true); await kayitKarti(); if (L) L.hidden = false; } // F-001: okunamayan yerel kayıt → kurtarma kartı (karar verilmeden kayıt ezilmez)
+  if (LOCAL) { const { kayitKarti } = await kayitKartiYukle(); L && (L.hidden = true); await kayitKarti(); if (L) L.hidden = false; } // F-001: okunamayan yerel kayıt → kurtarma kartı (karar verilmeden kayıt ezilmez)
   await gerek; // karakter ekranı görselleri hazır (kul-demir.css var(--kdg-…) tanımsızken çizilmesin)
   // P26 O15: seçili karakterin halkına ait başkent paketi (p23-sehir2-*, ≈0,6 MB) karakter ekranı açıkken arkada iner (başkent ilk karesi görselsiz kalmasın)
-  { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; if (c) { import(c.race === 'sancak' ? './p23-sehir2-sancak.js' : './p23-sehir2-ocak.js').catch(() => {}); import('./v51-hud21-png.js').catch(() => {}); } } // V51 HUD V2.1 parçaları da
+  { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; if (c) { (c.race === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).catch(() => {}); import('./v51-hud21-png.js').catch(() => {}); } } // V51 HUD V2.1 parçaları da
   L?.remove();
   if (locked()) return; // yasaklı hesap: oyun açılmaz (ekranı ui-guvenlik.js gösterir)
   // Hesap var → karakter seçme ekranı; karakter yok → oluşturma (ui-karakter.js)
