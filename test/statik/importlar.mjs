@@ -8,7 +8,7 @@ gez(path.join(KOK, 'js')); gez(path.join(KOK, 'shared'));
 const ctx = vm.createContext({}); const onbellek = new Map(); const hatalar = [];
 const modul = f => { if (onbellek.has(f)) return onbellek.get(f);
   const m = new vm.SourceTextModule(fs.readFileSync(f, 'utf8'), { identifier: f, context: ctx }); onbellek.set(f, m); return m; };
-const coz = (spec, ref) => { if (/^(\.|\/)/.test(spec)) return spec.startsWith('/') ? path.join(KOK, spec) : path.resolve(path.dirname(ref.identifier), spec); return null; };
+const coz = (spec, ref) => { spec = spec.replace(/[?#].*$/, ''); /* paketlerin ?v=<karma> sürüm eki (PERFORMANS.md) dosya adının parçası değil */ if (/^(\.|\/)/.test(spec)) return spec.startsWith('/') ? path.join(KOK, spec) : path.resolve(path.dirname(ref.identifier), spec); return null; };
 let n = 0;
 for (const f of dosyalar) { n++;
   try { const m = modul(f); if (m.status !== 'unlinked') continue;
