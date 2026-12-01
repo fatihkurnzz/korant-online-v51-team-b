@@ -27,7 +27,15 @@ export const KULE = {
   // üstünlüğün tamamı denetimden. Ayar (OFF 7700011, N=16, Boran %50 katı Nadir +5 / +7): 0,4 → 103,8 / >110; 0,6 → 101,1 / >110;
   // 0,8 → 86 / 108,3; 0,9 → 83,3 / 105,6. 0,85: Boran en iyi denetimci kalır, üstünlüğü öbür yolların aralığına iner.
   ccRes: 0.85,
+  // pve5 (2026-12-01) denetim direnci kat ile artar (PVE_TOPLU_SAVAS_5.md A2): ccRes katta lerp(ccResKat, kat), ccRes altına inmez.
+  // Kök neden aynı (hamle kaybettirmenin değeri kat ölçeğiyle büyür): 4. turdan sonra Boran Nadir +7'de %50 katı 107,5 (Alazcı 100),
+  // Nadir +5'te 84,3 (öbür yolların aralığında). Sabit direnci artırmak Nadir +5'i de aşağı iter; artış yalnız Nadir +7'nin vardığı
+  // yüksek katlarda. Ayar: test/pve/merdiven.mjs KULEOVR (OFF 7800000), doğrulama OFF 9800000.
+  ccResKat: [[80, 0.85], [100, 0.95]],
 };
+const lerpK = (pts, x) => { if (x <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [a, ya] = pts[i - 1], [b, yb] = pts[i]; return ya + (yb - ya) * (x - a) / (b - a); } return pts.at(-1)[1]; };
+// Katın muhafız denetim direnci (dalga kurulumuna, dolayısıyla savaş kaydına yazılır)
+export const kuleCcRes = f => Math.max(KULE.ccRes, KULE.ccResKat?.length ? +lerpK(KULE.ccResKat, f).toFixed(4) : 0);
 // Adsızların lakapları (her 10 katta sıradaki; liste bitince Roma rakamıyla yeniden başlar)
 export const ADSIZ = ['Kül Dilli', 'Sönmüş Ocak', 'Yemin Yiyen', 'Gölge Kâtibi', 'Kırık Mühür', 'Soğuk Kazan', 'Sisli Gözcü', 'Kör Rün', 'Taş Yarığı', 'Son Kül'];
 const ROMAN = ['', ' II', ' III', ' IV', ' V', ' VI', ' VII', ' VIII', ' IX', ' X'];
@@ -40,12 +48,12 @@ const CULT = () => Object.entries(MOBS).filter(([, m]) => m.cult && !m.boss && !
 const sc = (u, hp, atk) => ({ ...u, maxHp: Math.round(u.maxHp * hp), atk: Math.round(u.atk * atk), mag: Math.round(u.mag * atk) });
 // Katın dalgaları (deterministik: tohum zarı çağıranın)
 export function kuleWaves(rand, f) {
-  const lvl = GAME.maxLevel, S = kuleScale(f), pool = CULT();
-  const mob = (rank = 'n') => ({ ...sc(mobUnit(pickFrom(rand, pool), lvl, rank), S.hp, S.atk), ccRes: KULE.ccRes });
+  const lvl = GAME.maxLevel, S = kuleScale(f), pool = CULT(), cr = kuleCcRes(f);
+  const mob = (rank = 'n') => ({ ...sc(mobUnit(pickFrom(rand, pool), lvl, rank), S.hp, S.atk), ccRes: cr });
   if (!isBossFloor(f)) return [[mob('e'), mob(), mob(), mob()], [mob('e'), mob('e'), mob(), mob()]];
   // pve3 (2026-12-01): adsız, Tarikat Lideri'nin gövdesini alır ama onun element profilini (ateşe zayıf; kılıç/yay %10, buz %15
   // direnç) almaz. Kök neden: bu profil adsız katlarında Alazcı'ya +%25, Sur/Yaran ve Haydut yaylarına −%10 veriyordu; kat ölçeği
   // (can +%4/kat) sabit hasar farkını 15–40 katlık %50 zafer farkına çeviriyordu (PVE_TOPLU_SAVAS_3.md E).
-  const boss = { ...sc(mobUnit('bozdag', lvl), KULE.bossHp * S.hp, KULE.bossAtk * S.atk), name: adsizName(f), cult: true, weak: null, res: {}, ccRes: KULE.ccRes };
+  const boss = { ...sc(mobUnit('bozdag', lvl), KULE.bossHp * S.hp, KULE.bossAtk * S.atk), name: adsizName(f), cult: true, weak: null, res: {}, ccRes: cr };
   return [[sc(mob('e'), 0.92, 0.88), sc(mob(), 0.92, 0.88), sc(mob(), 0.92, 0.88)], [sc(mob(), 0.92, 0.88), boss, sc(mob(), 0.92, 0.88)]];
 }
