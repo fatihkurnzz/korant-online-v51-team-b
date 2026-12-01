@@ -154,11 +154,13 @@ function tick(t) {
 // --- P23 K8: haritalarda NPC figürleri (GPT A7 + Gemini N6 yerleşim tablosu; js/hub2d-data.js'e DOKUNULMAZ, ayrı katman) ---
 // Satır: [dosya anahtarı, x, y (ayak noktası, sahne pikseli), boy (px), basınca eylemin bina kimliği, aynala?, etiket merkezi y]
 // Görseller js/p23-npc-png.js'ten tembel iner (yalnız harita açılınca). Klan haritaları için N6 koordinat vermedi: figür yok.
+// İÇERİK (Yashka): Şaman Yashka tek kimlik = yaşlı ork kadın (SON_EKSIKLER §2). Kragmir çarşısında da onaylı 'npc-yashka' figürü;
+// eski 'npc-saman-kragmir' (sakallı erkek ork) artık kullanılmıyor (p23-npc-png.js'te duruyor, otomatik üretilmiş dosya).
 const NPC_HAR = {
   sancak: [['npc-edran', 1210, 405, 130, 'king', 0, 254], ['npc-maelis', 1840, 355, 112, 'iksir', 0, 222], ['npc-corin', 1870, 770, 135, 'gate', 0, 614], ['npc-lira', 1140, 765, 124, 'monument', 0, 620]],
   ocak: [['npc-volgar', 1255, 420, 135, 'king', 0, 264], ['npc-iksirci-kragmir', 1790, 340, 112, 'iksir', 0, 207], ['npc-thrak', 1855, 815, 138, 'gate', 0, 656], ['npc-lira', 1140, 745, 125, 'monument', 0, 599]],
   'carsi-sancak': [['npc-halvor', 1240, 510, 122, 'merchant', 0, 367], ['npc-yashka', 965, 650, 124, 'yashka', 0, 505], ['npc-maelis', 660, 770, 130, 'c_sarf', 1, 619], ['npc-lira', 1735, 515, 118, 'c_taki', 1, 376]],
-  'carsi-ocak': [['npc-tuccar-kragmir', 1240, 510, 122, 'merchant', 0, 367], ['npc-saman-kragmir', 965, 650, 124, 'yashka', 0, 505], ['npc-iksirci-kragmir', 660, 770, 130, 'c_sarf', 1, 619], ['npc-lira', 1735, 515, 118, 'c_taki', 1, 376]],
+  'carsi-ocak': [['npc-tuccar-kragmir', 1240, 510, 122, 'merchant', 0, 367], ['npc-yashka', 965, 650, 124, 'yashka', 0, 505], ['npc-iksirci-kragmir', 660, 770, 130, 'c_sarf', 1, 619], ['npc-lira', 1735, 515, 118, 'c_taki', 1, 376]],
 };
 let npcLbl = {}, NB = null, NBL = null; const NU = {};
 const nUrl = k => { if (!NB?.[k]) return ''; if (!NU[k]) { const b = atob(NB[k]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); NU[k] = URL.createObjectURL(new Blob([a], { type: 'image/webp' })); } return NU[k]; };

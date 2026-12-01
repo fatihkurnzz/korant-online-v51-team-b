@@ -1,0 +1,379 @@
+{
+ "evre": "dil",
+ "race": "sancak",
+ "W": 880,
+ "H": 406,
+ "ekran": {
+  "Rehber": {
+   "r": "ok",
+   "sekme": [
+    "rehber",
+    "mobs",
+    "items"
+   ],
+   "tr": [
+    "Otağ, Başbuğ and Zones  ⟵ Otağ, Başbuğ ve Bölge",
+    "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar  ⟵ Kragmir: Dağın kalbindeki salonlarda örs başında büyüyen orklar; Kral Volgar Demirdiş’in halkı. Irk bonusu \"Körük Soluğu\": Örste basma ücreti −%10, Maden üretimi +%10. Başkenti Kragmir Dağ Salonları.",
+    "Elentha: The human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus \"White Stone\": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: Elentha Ak Kulel  ⟵ Elentha: Beyaz taştan kuleleri ve mavi sancaklarıyla ovanın insan krallığı; Kral Edran’ın halkı. Irk bonusu \"Ak Taş\": Savaş akçesi +%8, Pazar vergisi %5 yerine %4. Başkenti Elentha Ak Kuleleri.",
+    "Population balance: when the population gap between the races exceeds 5%, the minority race automatically gets \"Bounty\": +15% XP · +10% Akçe (on battle and quest earnings). If one race exceeds 120% of  ⟵ Nüfus dengesi: ırklar arasındaki nüfus farkı %5'i aşarsa sayıca azınlıkta kalan ırk kendiliğinden \"Bereket\" alır: +%15 XP · +%10 Akçe (savaş ve görev kazancına). Bir ırkın sayısı ötekinin %120'sini ge",
+    "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia  ⟵ Sol üstte oyuncu kartı, altında Menü, Duyuru ve kasaba kısayolu durur. Sağ üstte Enerji, Akçe ve Yakut görünür. Alttaki çubukta Karakter, Çanta, Klan, Sıralama, Görevler, Posta, Ansiklopedi ve Kervan ",
+    "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 11 Yakut and Ak  ⟵ Aşamalara girmek enerji harcar. En çok 120 enerji birikir, yaklaşık 3 dakika 26 saniyede 1 yenilenir, seviye atlamak 30 enerji verir. Her gün bir giriş ödülü alırsın: 20 enerji, 11 Yakut ve seviyene g",
+    "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop).  ⟵ Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), Örs Tozu ve bileği taşları (örs için), Oba Nişanı (klan dükkânı).",
+    "Tepegöz"
+   ]
+  },
+  "Sancak_Savasi": {
+   "r": "ok",
+   "sekme": [],
+   "tr": []
+  },
+  "Anit_Savasi": {
+   "r": "ok",
+   "sekme": [],
+   "tr": []
+  },
+  "Hisar_Kusatmasi": {
+   "r": "ok",
+   "sekme": [],
+   "tr": []
+  },
+  "Hisar_Klan": {
+   "r": "ok",
+   "sekme": [
+    "hq",
+    "genel",
+    "uyeler",
+    "hazine",
+    "gorev",
+    "dukkan",
+    "av",
+    "hisar"
+   ],
+   "tr": [
+    "0 Akçe  ⟵ Irklar Arası Vergi Havuzu: 0 akçe",
+    "Help can be requested for timed jobs (Hall facility upgrades). Every player in your clan and in allied clans can help each job once; each help shortens it by 10% of the original time, up to two thirds  ⟵ Süreli işler (Karargâh tesis yükseltmesi) için yardım istenebilir. Klanındaki ve müttefik klanlardaki her oyuncu bir işe bir kez yardım eder; her yardım özgün sürenin %10’u kadar kısaltır, toplam kısa",
+    "· level 2: 22 members, Clan Hunt Akçe +5%  ⟵ Klan deneyimi 0/2.000 · 2. seviye: 22 üye, Oba Avı akçesi +%5",
+    "Every 20 Akçe earns 1 clan XP, every 100 Akçe earns 1 Clan Token.  ⟵ Her 20 akçe 1 klan deneyimi, her 100 akçe 1 Oba Nişanı kazandırır.",
+    "22 members · Clan Hunt Akçe +5%  ⟵ 22 üye · Oba Avı akçesi +%5",
+    "24 members · Clan Hunt Akçe +5% · Shop: Fine Whetstones · Back cape  ⟵ 24 üye · Oba Avı akçesi +%5 · Dükkân: İnce Bileği Taşı · Sırt pelerini",
+    "26 members · Clan Hunt Akçe +10% · Raging Hunt  ⟵ 26 üye · Oba Avı akçesi +%10 · Azgın Av",
+    "30 members · Clan Hunt Akçe +10% · Shop: Lucky Charm · Waist-length cape  ⟵ 30 üye · Oba Avı akçesi +%10 · Dükkân: Uğur Muskası · Bel pelerini",
+    "32 members · Clan Hunt Akçe +15%  ⟵ 32 üye · Oba Avı akçesi +%15",
+    "35 members · Clan Hunt Akçe +15% · Shop: Seal Stone · Knee-length cape  ⟵ 35 üye · Oba Avı akçesi +%15 · Dükkân: Mühür Taşı · Diz pelerini",
+    "38 members · Clan Hunt Akçe +20% · Frenzied Hunt  ⟵ 38 üye · Oba Avı akçesi +%20 · Kudurmuş Av",
+    "42 members · Clan Hunt Akçe +20% · Shop: Master Whetstones · Ankle-length cape  ⟵ 42 üye · Oba Avı akçesi +%20 · Dükkân: Usta Bileği Taşı · Topuk pelerini",
+    "50 members · Clan Hunt Akçe +25% · Floor-sweeping cape  ⟵ 50 üye · Oba Avı akçesi +%25 · Yer süpüren pelerin",
+    "DemirŞahin",
+    "AkTuğ",
+    "The Akçe on each row is the member's total donation to date. If the Chief doesn't log in for 14 days, leadership passes automatically to the highest-ranked active member.  ⟵ Satırdaki akçe, üyenin bugüne dek yaptığı toplam bağıştır. Reis 14 gün hiç giriş yapmazsa reislik en yüksek rütbeli etkin üyeye kendiliğinden geçer.",
+    "0 Akçe  ⟵ 0 Akçe",
+    "1,000 Donate Akçe  ⟵ 1.000 Akçe Bağışla",
+    "5,000 Donate Akçe  ⟵ 5.000 Akçe Bağışla",
+    "20,000 Donate Akçe  ⟵ 20.000 Akçe Bağışla",
+    "+0 Akçe  ⟵ +0 akçe",
+    "0 Akçe  ⟵ 0 akçe",
+    "Member donations go into the vault; Headquarters facilities are paid from it. Every 20 Akçe grants 1 clan XP and every 100 Akçe grants 1 Clan Token. Your daily donation limit grows with your level. Wh  ⟵ Üyelerin bağışı kasaya girer; Karargâh tesisleri buradan ödenir. Her 20 akçe 1 klan deneyimi, her 100 akçe 1 Oba Nişanı kazandırır. Günlük bağış sınırı seviyenle büyür. Hisar sahibi ya da müttefiki ol",
+    "Clan-wide: 20,000 Akçe donated  ⟵ Klanca 20.000 akçe bağış",
+    "Clan-wide: 150,000 Akçe donated  ⟵ Klanca 150.000 akçe bağış",
+    "Earned from donations (100 Akçe = 1), Clan Hunt attacks (+20), siege attacks (+15), clan quests and the hunt ranking. Caps are weekly.  ⟵ Bağış (100 akçe = 1), Oba Avı saldırısı (+20), kuşatma saldırısı (+15), klan görevleri ve av sıralaması kazandırır. Sınırlar haftalıktır.",
+    "Clan Hunt: Tepegöz  ⟵ Oba Avı: Tepegöz",
+    "ÇelikTuğ",
+    "YalınKurt",
+    "@title: Tepegöz at normal strength",
+    "@title: Tepegöz: HP ×1.6, attack ×1.3",
+    "@title: Tepegöz: HP ×2.4, attack ×1.65"
+   ]
+  },
+  "Kristal_Nobeti": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "100,000 Akçe  ⟵ 100.000 akçe",
+    "60,000 Akçe · 40 Yakut · 2 Master Whetstones · 3 Tempering Ember · 1 Seal Stone  ⟵ 60.000 akçe · 40 Yakut · 2 Usta Bileği Taşı · 3 Tav Közü · 1 Mühür Taşı",
+    "30,000 Akçe · 15 Yakut · 3 Fine Whetstones · 1 Tempering Ember  ⟵ 30.000 akçe · 15 Yakut · 3 İnce Bileği Taşı · 1 Tav Közü",
+    "@title: BozTuğ · Healer · Lv. 65",
+    "@title: KızılErdem · Healer · Lv. 64",
+    "@title: BozYürek · Assassin · Lv. 61",
+    "@title: YamanTuğ · Warrior · Lv. 65",
+    "@title: DeliYürek · Warrior · Lv. 64",
+    "@title: TunçErdem · Healer · Lv. 60",
+    "@title: KızılKaya · Assassin · Lv. 60",
+    "@title: YalınErdem · Assassin · Lv. 61"
+   ]
+  },
+  "Kul_Kulesi": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "2,580 Akçe · 2 stone  ⟵ 1. kat ödülü: 2.580 akçe · 2 taş"
+   ]
+  },
+  "Gok_Yarigi": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "40% more Akçe on victory  ⟵ Zaferde akçe %40 fazla"
+   ]
+  },
+  "Avci_Seferi": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "40% more Akçe on victory  ⟵ Zaferde akçe %40 fazla"
+   ]
+  },
+  "Dunya_Baskini": {
+   "r": "ok",
+   "sekme": [
+    "zones",
+    "dungeons",
+    "events"
+   ],
+   "tr": [
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember  ⟵ 2.500 akçe, 2 İnce Bileği Taşı, 2 Tav Közü",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone  ⟵ 5.000 akçe, 3 İnce Bileği Taşı, 1 Mühür Taşı",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember  ⟵ 8.000 akçe, 1 Usta Bileği Taşı, 2 Mühür Taşı, 5 Tav Közü",
+    "10,200 Akçe  ⟵ 10.200 akçe",
+    "KızılDoğan",
+    "KızılOzan",
+    "GökAyaz",
+    "GökTuğ",
+    "BozTuğ",
+    "ÇelikKaya",
+    "40% more Akçe on victory  ⟵ Zaferde akçe %40 fazla"
+   ]
+  },
+  "Kapi_Etkinlikler": {
+   "r": "ok",
+   "sekme": [
+    "zones",
+    "dungeons",
+    "events"
+   ],
+   "tr": [
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember  ⟵ 2.500 akçe, 2 İnce Bileği Taşı, 2 Tav Közü",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone  ⟵ 5.000 akçe, 3 İnce Bileği Taşı, 1 Mühür Taşı",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember  ⟵ 8.000 akçe, 1 Usta Bileği Taşı, 2 Mühür Taşı, 5 Tav Közü",
+    "10,200 Akçe  ⟵ 10.200 akçe",
+    "KızılDoğan",
+    "KızılOzan",
+    "GökAyaz",
+    "GökTuğ",
+    "BozTuğ",
+    "ÇelikKaya",
+    "40% more Akçe on victory  ⟵ Zaferde akçe %40 fazla"
+   ]
+  },
+  "Kapi_Zindanlar": {
+   "r": "ok",
+   "sekme": [
+    "zones",
+    "dungeons",
+    "events"
+   ],
+   "tr": [
+    "40% more Akçe on victory  ⟵ Zaferde akçe %40 fazla",
+    "2,500 Akçe, 2 Fine Whetstones, 2 Tempering Ember  ⟵ 2.500 akçe, 2 İnce Bileği Taşı, 2 Tav Közü",
+    "5,000 Akçe, 3 Fine Whetstones, 1 Seal Stone  ⟵ 5.000 akçe, 3 İnce Bileği Taşı, 1 Mühür Taşı",
+    "8,000 Akçe, 1 Master Whetstone, 2 Seal Stone, 5 Tempering Ember  ⟵ 8.000 akçe, 1 Usta Bileği Taşı, 2 Mühür Taşı, 5 Tav Közü",
+    "10,200 Akçe  ⟵ 10.200 akçe",
+    "KızılDoğan",
+    "KızılOzan",
+    "GökAyaz",
+    "GökTuğ",
+    "BozTuğ",
+    "ÇelikKaya"
+   ]
+  },
+  "Ors": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "Akçe  ⟵ akçe",
+    "@title: Akçe"
+   ]
+  },
+  "Premium": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "Akçe  ⟵ Akçe +%10",
+    "Akçe  ⟵ Akçe +%20",
+    "Akçe  ⟵ Akçe +%30"
+   ]
+  },
+  "Klan": {
+   "r": "ok",
+   "sekme": [
+    "hq",
+    "genel",
+    "uyeler",
+    "hazine",
+    "gorev",
+    "dukkan",
+    "av",
+    "hisar"
+   ],
+   "tr": [
+    "0 Akçe  ⟵ Irklar Arası Vergi Havuzu: 0 akçe",
+    "Help can be requested for timed jobs (Hall facility upgrades). Every player in your clan and in allied clans can help each job once; each help shortens it by 10% of the original time, up to two thirds  ⟵ Süreli işler (Karargâh tesis yükseltmesi) için yardım istenebilir. Klanındaki ve müttefik klanlardaki her oyuncu bir işe bir kez yardım eder; her yardım özgün sürenin %10’u kadar kısaltır, toplam kısa",
+    "· level 2: 22 members, Clan Hunt Akçe +5%  ⟵ Klan deneyimi 150/2.000 · 2. seviye: 22 üye, Oba Avı akçesi +%5",
+    "Every 20 Akçe earns 1 clan XP, every 100 Akçe earns 1 Clan Token.  ⟵ Her 20 akçe 1 klan deneyimi, her 100 akçe 1 Oba Nişanı kazandırır.",
+    "22 members · Clan Hunt Akçe +5%  ⟵ 22 üye · Oba Avı akçesi +%5",
+    "24 members · Clan Hunt Akçe +5% · Shop: Fine Whetstones · Back cape  ⟵ 24 üye · Oba Avı akçesi +%5 · Dükkân: İnce Bileği Taşı · Sırt pelerini",
+    "26 members · Clan Hunt Akçe +10% · Raging Hunt  ⟵ 26 üye · Oba Avı akçesi +%10 · Azgın Av",
+    "30 members · Clan Hunt Akçe +10% · Shop: Lucky Charm · Waist-length cape  ⟵ 30 üye · Oba Avı akçesi +%10 · Dükkân: Uğur Muskası · Bel pelerini",
+    "32 members · Clan Hunt Akçe +15%  ⟵ 32 üye · Oba Avı akçesi +%15",
+    "35 members · Clan Hunt Akçe +15% · Shop: Seal Stone · Knee-length cape  ⟵ 35 üye · Oba Avı akçesi +%15 · Dükkân: Mühür Taşı · Diz pelerini",
+    "38 members · Clan Hunt Akçe +20% · Frenzied Hunt  ⟵ 38 üye · Oba Avı akçesi +%20 · Kudurmuş Av",
+    "42 members · Clan Hunt Akçe +20% · Shop: Master Whetstones · Ankle-length cape  ⟵ 42 üye · Oba Avı akçesi +%20 · Dükkân: Usta Bileği Taşı · Topuk pelerini",
+    "50 members · Clan Hunt Akçe +25% · Floor-sweeping cape  ⟵ 50 üye · Oba Avı akçesi +%25 · Yer süpüren pelerin",
+    "ÇelikTuğ",
+    "DemirŞahin",
+    "AkTuğ",
+    "YalınKurt",
+    "The Akçe on each row is the member's total donation to date. If the Chief doesn't log in for 14 days, leadership passes automatically to the highest-ranked active member.  ⟵ Satırdaki akçe, üyenin bugüne dek yaptığı toplam bağıştır. Reis 14 gün hiç giriş yapmazsa reislik en yüksek rütbeli etkin üyeye kendiliğinden geçer.",
+    "0 Akçe  ⟵ 0 Akçe",
+    "1,000 Donate Akçe  ⟵ 1.000 Akçe Bağışla",
+    "5,000 Donate Akçe  ⟵ 5.000 Akçe Bağışla",
+    "20,000 Donate Akçe  ⟵ 20.000 Akçe Bağışla",
+    "+0 Akçe  ⟵ +0 akçe",
+    "0 Akçe  ⟵ 0 akçe",
+    "Member donations go into the vault; Headquarters facilities are paid from it. Every 20 Akçe grants 1 clan XP and every 100 Akçe grants 1 Clan Token. Your daily donation limit grows with your level. Wh  ⟵ Üyelerin bağışı kasaya girer; Karargâh tesisleri buradan ödenir. Her 20 akçe 1 klan deneyimi, her 100 akçe 1 Oba Nişanı kazandırır. Günlük bağış sınırı seviyenle büyür. Hisar sahibi ya da müttefiki ol",
+    "Clan-wide: 20,000 Akçe donated  ⟵ Klanca 20.000 akçe bağış",
+    "Clan-wide: 150,000 Akçe donated  ⟵ Klanca 150.000 akçe bağış",
+    "Earned from donations (100 Akçe = 1), Clan Hunt attacks (+20), siege attacks (+15), clan quests and the hunt ranking. Caps are weekly.  ⟵ Bağış (100 akçe = 1), Oba Avı saldırısı (+20), kuşatma saldırısı (+15), klan görevleri ve av sıralaması kazandırır. Sınırlar haftalıktır.",
+    "Clan Hunt: Tepegöz  ⟵ Oba Avı: Tepegöz",
+    "@title: Tepegöz at normal strength",
+    "@title: Tepegöz: HP ×1.6, attack ×1.3",
+    "@title: Tepegöz: HP ×2.4, attack ×1.65"
+   ]
+  },
+  "Sezon": {
+   "r": "ok",
+   "sekme": [
+    "now",
+    "rew",
+    "hist"
+   ],
+   "tr": []
+  },
+  "Meydan": {
+   "r": "ok",
+   "sekme": [
+    "fight",
+    "feud",
+    "def",
+    "shop",
+    "san"
+   ],
+   "tr": []
+  },
+  "Destan": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "Demirdiş"
+   ]
+  },
+  "Takvim": {
+   "r": "ok",
+   "sekme": [
+    "ev",
+    "n7",
+    "m28"
+   ],
+   "tr": [
+    "500 Akçe"
+   ]
+  },
+  "Han": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "@title: Akçe"
+   ]
+  },
+  "Ahir": {
+   "r": "ok",
+   "sekme": [],
+   "tr": [
+    "@title: Akçe"
+   ]
+  },
+  "Savas_VS": {
+   "tr": []
+  },
+  "Savas_Sonuc": {
+   "tr": [
+    "Akçe",
+    "Akçe +15%  ⟵ akçe +%15"
+   ]
+  },
+  "Savas_Dokumu": {
+   "r": "ok",
+   "tr": [],
+   "satir": 39,
+   "ornek": [
+    "Vahran Plain 1 · Small bandicoot",
+    "TIME",
+    "20 turns · 3 waves",
+    "DAMAGE DEALT",
+    "2,261",
+    "DAMAGE TAKEN",
+    "57",
+    "HEALING",
+    "0",
+    "CRITICAL HITS",
+    "0 / 8",
+    "KILLS",
+    "8",
+    "BIGGEST HIT",
+    "292 · Sword Strike",
+    "Skills used",
+    "Sword Strike ×8 · 2,261 damage",
+    "Damage dealt",
+    "Damage taken",
+    "Healing",
+    "You",
+    "Ardanver",
+    "Lv. 60 · 8 kills",
+    "2,261",
+    "57"
+   ]
+  },
+  "Savas_Kaydi": {
+   "ilkRapor": "1:1",
+   "kayitAcildi": false,
+   "satir": 0,
+   "tr": []
+  }
+ },
+ "err": [],
+ "hazirlik": "dev.level:ok dev.give:ok dev.gear:ok dev.unlock:ok",
+ "klan": "ok",
+ "savasSonuc": true,
+ "ozet": {
+  "ekran": 25,
+  "turkceMetin": 73,
+  "korunanDisiKalan": [
+   "Kragmir: Orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus \"Blood Drum\": Anvil upgrade fee −10%, Mine output +10%. Capital: Kragmir Dağ Salonlar  ⟵ Kragmir: Dağın kalbindeki salonlarda örs başında büyüyen orklar; Kral Volgar Demirdiş’in halkı. Irk bonusu \"Körük Soluğu\": Örste basma ücreti −%10, Maden üretimi +%10. Başkenti Kragmir Dağ Salonları.  [Rehber]",
+   "DemirŞahin  [Hisar_Klan,Klan]",
+   "AkTuğ  [Hisar_Klan,Klan]",
+   "ÇelikTuğ  [Hisar_Klan,Klan]",
+   "@title: BozTuğ · Healer · Lv. 65  [Kristal_Nobeti]",
+   "@title: KızılErdem · Healer · Lv. 64  [Kristal_Nobeti]",
+   "@title: BozYürek · Assassin · Lv. 61  [Kristal_Nobeti]",
+   "@title: YamanTuğ · Warrior · Lv. 65  [Kristal_Nobeti]",
+   "@title: DeliYürek · Warrior · Lv. 64  [Kristal_Nobeti]",
+   "@title: TunçErdem · Healer · Lv. 60  [Kristal_Nobeti]",
+   "@title: KızılKaya · Assassin · Lv. 60  [Kristal_Nobeti]",
+   "KızılDoğan  [Dunya_Baskini,Kapi_Etkinlikler,Kapi_Zindanlar]",
+   "KızılOzan  [Dunya_Baskini,Kapi_Etkinlikler,Kapi_Zindanlar]",
+   "GökAyaz  [Dunya_Baskini,Kapi_Etkinlikler,Kapi_Zindanlar]",
+   "GökTuğ  [Dunya_Baskini,Kapi_Etkinlikler,Kapi_Zindanlar]",
+   "BozTuğ  [Dunya_Baskini,Kapi_Etkinlikler,Kapi_Zindanlar]",
+   "ÇelikKaya  [Dunya_Baskini,Kapi_Etkinlikler,Kapi_Zindanlar]"
+  ]
+ }
+}

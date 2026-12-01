@@ -46,7 +46,10 @@ export function cozum(u) {
   return { ad: Y[0] === 'halk' ? halkAd() : Y[0], anahtar: Y[1], hero: false, tint: Y[2], boss: !!u.boss }; // bandikutlar iki halk dosyasında da var
 }
 // Görünüşü bilinmeyen kahraman (yapay zekâ yoldaşı, rakip parti): addan kararlı bir cinsiyet (her savaşta aynı kalır)
-function cinsTahmin(u) { let h = 7; for (const c of String(u.name || u.id || '')) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 3) & 1 ? 'f' : 'm'; }
+// İÇERİK: adı bilinen hikâye karakterleri (Destan yoldaşları) her zaman kanonik cinsiyetiyle çizilir; ad karması
+// Yashka/Lira'yı erkek, Volgar/Edran'ı kadın çiziyordu. Anahtar: adın son sözcüğü (unvan önekleri: Şaman, Prenses, Kral…).
+const KANON_CINS = { Yashka: 'f', Lira: 'f', Nessa: 'f', Thrak: 'm', Volgar: 'm', Demirdiş: 'm', Edran: 'm', Bran: 'm', Ugrath: 'm', Marven: 'm' };
+function cinsTahmin(u) { const ad = String(u.name || ''), k = KANON_CINS[ad.split(/\s+/).pop()] || KANON_CINS[ad.split(/\s+/)[1]]; if (k) return k; let h = 7; for (const c of String(u.name || u.id || '')) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 3) & 1 ? 'f' : 'm'; }
 
 // Kahraman tuvali 1086x1448, karakter ~1250 px, ayak alttan 64 px. Yaratık tuvali 1024x1024, ayak alttan 48 px.
 const OLCU = {

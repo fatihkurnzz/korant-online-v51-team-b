@@ -129,7 +129,7 @@
    "onem": "P2",
    "alan": "dil",
    "bulgu": "İngilizce arayüzde 39 yarı çevrilmiş/Türkçe metin (Opus ölçümü); bu turda yeniden ölçülmedi, çevrilmedi.",
-   "durum": "KISMI",
+   "durum": "KAPANDI (İÇERİK KAPANIŞI, 1.12): 911 yeni EN karşılık; statik taramada çevrilmemiş arayüz dizgisi 0 (281 gerekçeli kapsam dışı); iki halkta 25 ekranlık EN turunda korunan adlar dışında Türkçe 0. Savaş içi kip ekranları EN oynanmadı. docs/fable/ICERIK_KAPANIS.md §2",
    "cozum": "Ulaşılan ekranlarda 28 kusur → 0 (test/dil). Sınır: geç oyun ekranlarında kaynakta Türkçe kalan metinler olabilir (alt görev ~2000 kaynak dizgisi saydı; ekranda doğrulanmadı)."
   },
   {
@@ -199,7 +199,7 @@
    "alan": "içerik/görsel",
    "bulgu": "Şaman Yashka öğretici ormanda yaşlı erkek, Yemin Pazarı diyaloğunda yaşlı kadın portresiyle görünüyor; ikisi de onaylı görsel.",
    "cozum": "Tek kimlik: Kragmir'in yaşlı ork kadın şamanı (gorsel-png 'yashka', G4). Öğretici orman da bu portreyi kullanıyor (yeni görsel yok). Gerekçe ve kalan risk (Kragmir çarşısındaki erkek ork şaman figürü): SON_EKSIKLER.md §2.",
-   "durum": "DÜZELTİLDİ (SON, 1.12; karar kanıta dayalı)"
+   "durum": "KAPANDI (İÇERİK KAPANIŞI, 1.12): Kragmir çarşı figürü npc-yashka; Destan VII yoldaş çizimi kadın; varsayılan çarşı fotoğrafında ayrı figür yok, savaş çizimi genel kadın Şifacı (yaş uyumsuzluğu, VARLIK_GEREKLI). ICERIK_KAPANIS.md §1"
   },
   {
    "id": "B-24",
@@ -233,7 +233,7 @@
    "alan": "içerik",
    "bulgu": "İçerik denetiminde 25 kusur düzeltildi, 5'i tasarım kararı gerektirdiği için açık.",
    "kanit": "ICERIK_DENETIMI.md",
-   "durum": "ACIK"
+   "durum": "KAPANDI (İÇERİK KAPANIŞI, 1.12): 5 tasarım maddesine karar verildi; Destan VII anlatısına Yashka bağlandı (metin), dördü gerekçeyle değişmedi. ICERIK_KAPANIS.md §3"
   },
   {
    "id": "B-28",
@@ -244,6 +244,33 @@
    "durum": "KAPANDI (oyun kodunda değişiklik gerekmedi; test düzeltildi). Gerçek cihazda sunucu kipi savaşı yine de bir kez oynanmalı.",
    "kok_neden": "Oyunda kusur yok; askı TESTİN bekleme süresiydi. test/tarayici/sunucu_kip.js `sonuc(ms)` döngüsü `i < ms / 1000` idi, çağıran ise saniye veriyordu (UI_SAVAS_S=150 → 0,15 → döngü bir kez döner). Arayüz savaşı için toplam ~18 sn (5 + ILK_BEKLE 12 + 1) bekleniyordu; yüklü 2 çekirdekli makinede canlandırmalı 8–10 hamlelik savaş 40–58 sn sürüyor (~5–6 sn/hamle). Test bu sürede 3–4 hamle görüp 'bitmedi' diyor, ardından sayfa içi sürücü battle.start gönderiyor ('Önce devam eden savaşı bitir'), Meydan için sunucuyu durduruyordu: arayüz savaşının sonraki battle.act'i bu yüzden 'gönderilmiyor' görünüyordu. Ölçüm: askı anında motor saati 3 sn'de ~2,9 sn, kare sayacı ~22/sn ilerliyor; tween dizisindeki öğeler değişiyor (eski tween takılmıyor); api.js kuyruğunda bekleyen işlem yok, clearTweens savaş içinde çağrılmıyor, tween update istisnası yok.",
    "duzeltme": "test/tarayici/sunucu_kip.js: sonuc(sn) saniye birimine çevrildi; arena_puan_islendi yenilgide puanın değişmemesini kabul ediyor (ARENA_PTS.kLoss = 0). Yeni kalıcı test test/tarayici/sunucu_kip_arayuz.js: arayüzden OTO, 4 PvE + 2 Meydan ardışık savaş, ilerleme sayacıyla 90 sn askı eşiği."
+  },
+  {
+   "id": "B-29",
+   "onem": "P2",
+   "alan": "içerik/görsel",
+   "bulgu": "Destan yoldaşlarının savaş çizimi cinsiyeti addan karmayla seçiliyordu: Şaman Yashka ve Lira erkek, Kral Volgar Demirdiş ve Kral Edran kadın çiziliyordu (savas-birim2d.js cinsTahmin).",
+   "cozum": "KANON_CINS tablosu: adı bilinen hikâye karakterleri kanonik cinsiyetle çizilir.",
+   "kanit": "docs/fable/kanit/yashka/4b_destan7_savas_yoldas_ocak.jpg, 4c_*.jpg",
+   "durum": "KAPANDI (1.12)"
+  },
+  {
+   "id": "B-30",
+   "onem": "P3",
+   "alan": "efekt",
+   "bulgu": "6 durum etkisinin (armorUp, hpUp, strUp, resUp, weakP, hpDown) STATUS_FX görseli yoktu; statusMark sessiz geçiyordu.",
+   "cozum": "fx-table.js STATUS_FX'e var olan işaretlerle eklendi; test/icerik/efekt_animasyon.mjs denetler.",
+   "kanit": "docs/fable/kanit/icerik2/efekt_animasyon.json",
+   "durum": "KAPANDI (1.12)"
+  },
+  {
+   "id": "B-31",
+   "onem": "P3",
+   "alan": "animasyon",
+   "bulgu": "Motorun lastStand (Son direniş) olayı combat.js'te oynatılmıyordu (SES_DENETIMI §6 gözlem).",
+   "cozum": "Yüzen yazı + resist efekti; her motor olayının oynatıldığı test/icerik/efekt_animasyon.mjs ile denetlenir. Ses eklenmedi (A-07 ile aynı tasarım kararı).",
+   "kanit": "oyun-son/js/combat.js, efekt_animasyon.json",
+   "durum": "KAPANDI (1.12; ses yok)"
   }
  ]
 }

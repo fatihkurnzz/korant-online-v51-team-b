@@ -1,0 +1,31 @@
+{
+ "betik": "efekt_animasyon",
+ "denetlenen": 1368,
+ "kaldi": 0,
+ "uyari": 0,
+ "yetenek": 203,
+ "etkinYetenek": 191,
+ "animsizEtkin": 0,
+ "animsizHasar": 0,
+ "efekt": 28,
+ "serit": 21,
+ "yaratik": 146,
+ "yaratikOzgunPoz": {
+  "saldiri": 148,
+  "vurulma": 148
+ },
+ "yaratikYalnizBekleme": 0,
+ "kahramanCizim": 16,
+ "kahramanPoz": {
+  "saldiri-hazirlik": 16,
+  "saldiri-vurus": 16,
+  "vurulma": 16,
+  "yere-dusus": 16,
+  "buyu": 16,
+  "zafer": 16
+ },
+ "kaldiListe": [],
+ "uyariListe": [],
+ "animsizHasarListe": [],
+ "yalnizBeklemeListe": []
+}
