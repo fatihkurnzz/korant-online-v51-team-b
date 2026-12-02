@@ -1,0 +1,9 @@
+s65_sword_mace2 sur offense sword mace2 65
+s65_swsh_mace2 sur offense sword+shield mace2 65
+s65_axe2_mace2 sur offense axe2 mace2 65
+s65_sword2_mace2 sur offense sword2 mace2 65
+y65_axe2_mace2 yaran default axe2 mace2 65
+y65_sword2_mace2 yaran default sword2 mace2 65
+s63_sword2_mace2 sur offense sword2 mace2 63
+s63_axe2_mace2 sur offense axe2 mace2 63
+s63_sword_mace2 sur offense sword mace2 63
