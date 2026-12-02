@@ -1,0 +1,441 @@
+{
+ "adim": {
+  "giris_ekrani": true,
+  "yerel_kip_kapali": true,
+  "hesap_acildi": true,
+  "karakter_sunucuda": true,
+  "baskent": true,
+  "pve_sonuc": true,
+  "pve_hamleler_sunucuda": true,
+  "pve_finish_kabul": true,
+  "pve_odul_islendi": true,
+  "yeniden_baglandi_sv50": true,
+  "arena_rakip_listesi": false,
+  "nobet_kayit_istegi_sunucuda": true,
+  "konsol_hatasi_yok": false,
+  "ag_hatasi_yok": false
+ },
+ "ag": {
+  "act": {
+   "auth/register": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "me": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "nufus": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "char.create": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "char.list": {
+    "n": 3,
+    "ok": 3,
+    "red": []
+   },
+   "support.badge": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "online.tick": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "char.select": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "notif.peek": {
+    "n": 5,
+    "ok": 5,
+    "red": []
+   },
+   "tut.skip": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "chat.peek": {
+    "n": 8,
+    "ok": 8,
+    "red": []
+   },
+   "battle.start": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "battle.act": {
+    "n": 8,
+    "ok": 8,
+    "red": []
+   },
+   "battle.finish": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "arena.list": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "nobet.view": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "nobet.join": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   }
+  },
+  "hata": [
+   "AĞ http://localhost:8951/api/act net::ERR_CONNECTION_REFUSED"
+  ],
+  "sure": {
+   "auth/register": [
+    4017
+   ],
+   "me": [
+    127,
+    746
+   ],
+   "nufus": [
+    2382
+   ],
+   "char.create": [
+    2220
+   ],
+   "char.list": [
+    256,
+    60,
+    708
+   ],
+   "support.badge": [
+    293,
+    154
+   ],
+   "online.tick": [
+    110,
+    117
+   ],
+   "char.select": [
+    451,
+    1189
+   ],
+   "notif.peek": [
+    5559,
+    2540,
+    294,
+    213,
+    98
+   ],
+   "tut.skip": [
+    287
+   ],
+   "chat.peek": [
+    3456,
+    1233,
+    697,
+    131,
+    1085,
+    3606,
+    3379,
+    1305
+   ],
+   "battle.start": [
+    1039
+   ],
+   "battle.act": [
+    258,
+    73,
+    46,
+    97,
+    189,
+    902,
+    280,
+    44
+   ],
+   "battle.finish": [
+    422
+   ],
+   "arena.list": [
+    11905
+   ],
+   "nobet.view": [
+    860
+   ],
+   "nobet.join": [
+    235
+   ]
+  },
+  "zaman": [
+   [
+    1796169776192,
+    "support.badge"
+   ],
+   [
+    1796169777100,
+    "online.tick"
+   ],
+   [
+    1796169785053,
+    "notif.peek"
+   ],
+   [
+    1796169791478,
+    "tut.skip"
+   ],
+   [
+    1796169791584,
+    "chat.peek"
+   ],
+   [
+    1796169794661,
+    "chat.peek"
+   ],
+   [
+    1796169795894,
+    "notif.peek"
+   ],
+   [
+    1796169798485,
+    "chat.peek"
+   ],
+   [
+    1796169798582,
+    "battle.start"
+   ],
+   [
+    1796169799612,
+    "battle.act"
+   ],
+   [
+    1796169799909,
+    "battle.act"
+   ],
+   [
+    1796169799982,
+    "battle.act"
+   ],
+   [
+    1796169800128,
+    "battle.act"
+   ],
+   [
+    1796169800237,
+    "battle.act"
+   ],
+   [
+    1796169800559,
+    "battle.act"
+   ],
+   [
+    1796169801788,
+    "battle.act"
+   ],
+   [
+    1796169802081,
+    "battle.act"
+   ],
+   [
+    1796169802139,
+    "battle.finish"
+   ],
+   [
+    1796169802561,
+    "chat.peek"
+   ],
+   [
+    1796169802919,
+    "notif.peek"
+   ],
+   [
+    1796169806597,
+    "chat.peek"
+   ],
+   [
+    1796169810186,
+    "chat.peek"
+   ],
+   [
+    1796169851387,
+    "chat.peek"
+   ],
+   [
+    1796169854993,
+    "support.badge"
+   ],
+   [
+    1796169855147,
+    "notif.peek"
+   ],
+   [
+    1796169855360,
+    "online.tick"
+   ],
+   [
+    1796169856958,
+    "chat.peek"
+   ],
+   [
+    1796169859819,
+    "chat.peek"
+   ],
+   [
+    1796169863581,
+    "arena.list"
+   ],
+   [
+    1796169875456,
+    "notif.peek"
+   ],
+   [
+    1796169875554,
+    "nobet.view"
+   ],
+   [
+    1796169876911,
+    "nobet.join"
+   ]
+  ]
+ },
+ "savas": {
+  "ogretici_bitti": true,
+  "pve_surucu": {
+   "kor": true,
+   "hamle": 8,
+   "sonuc": "A",
+   "sunucu_sonuc": true,
+   "akce": 137
+  },
+  "pve": {
+   "battle_start": 1,
+   "battle_act": 8,
+   "battle_act_ok": 8,
+   "battle_finish": 1,
+   "battle_finish_ok": 1,
+   "once": {
+    "akce": 1500,
+    "xp": 0,
+    "lvl": 3,
+    "battles": 0,
+    "rating": 1000,
+    "battle": null
+   },
+   "sonra": {
+    "akce": 1637,
+    "xp": 104,
+    "lvl": 3,
+    "battles": 1,
+    "rating": 1000,
+    "battle": null
+   },
+   "sunucu_akce": 1637,
+   "sunucu_xp": 104,
+   "sunucu_savas": 1
+  },
+  "nobet": {
+   "view": {
+    "durum": "run",
+    "anahtar": [
+     "br",
+     "start",
+     "key",
+     "regAt",
+     "end",
+     "phase",
+     "minute",
+     "waves",
+     "of",
+     "buffs",
+     "boss",
+     "bossReady"
+    ]
+   },
+   "join": null,
+   "join_ag": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   },
+   "savas_hamlesi": "denenmedi (nöbet zamanlanmış başlar; test süresi içinde ortak oda savaşı açılmadı)"
+  }
+ },
+ "err": [
+  "C: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+ ],
+ "rakip_3_5sn": 0,
+ "rakip_gec_sn": 11.1,
+ "kalan": [
+  "arena_rakip_listesi",
+  "arena_sonuc",
+  "arena_hamleler_sunucuda",
+  "arena_finish_kabul",
+  "arena_puan_islendi",
+  "konsol_hatasi_yok",
+  "ag_hatasi_yok"
+ ],
+ "zaman_cizelgesi": [
+  [
+   2.5,
+   "sunucu_hazir"
+  ],
+  [
+   62.8,
+   "ogretici"
+  ],
+  [
+   78.2,
+   "pve"
+  ],
+  [
+   88.9,
+   "meydan_yama"
+  ],
+  [
+   88.9,
+   "sunucu_durdur_basla"
+  ],
+  [
+   90,
+   "AG_HATA http://localhost:8951/api/act"
+  ],
+  [
+   91.2,
+   "sunucu_hazir"
+  ],
+  [
+   146.9,
+   "meydan_cagrildi_3.5sn_sonra"
+  ],
+  [
+   155.3,
+   "nobet"
+  ],
+  [
+   161.3,
+   "sunucu_durdur_basla"
+  ]
+ ],
+ "toplam_sn": 161.9,
+ "load": "17.51 21.90 22.47"
+}

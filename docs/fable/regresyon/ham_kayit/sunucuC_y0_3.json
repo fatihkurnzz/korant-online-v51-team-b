@@ -1,0 +1,476 @@
+{
+ "adim": {
+  "giris_ekrani": true,
+  "yerel_kip_kapali": true,
+  "hesap_acildi": true,
+  "karakter_sunucuda": true,
+  "baskent": true,
+  "pve_sonuc": true,
+  "pve_hamleler_sunucuda": true,
+  "pve_finish_kabul": true,
+  "pve_odul_islendi": true,
+  "yeniden_baglandi_sv50": true,
+  "arena_rakip_listesi": false,
+  "nobet_kayit_istegi_sunucuda": true,
+  "konsol_hatasi_yok": true,
+  "ag_hatasi_yok": true
+ },
+ "ag": {
+  "act": {
+   "auth/register": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "me": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "nufus": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "char.create": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "char.list": {
+    "n": 3,
+    "ok": 3,
+    "red": []
+   },
+   "support.badge": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "online.tick": {
+    "n": 3,
+    "ok": 3,
+    "red": []
+   },
+   "char.select": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "notif.peek": {
+    "n": 6,
+    "ok": 6,
+    "red": []
+   },
+   "tut.skip": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "chat.peek": {
+    "n": 14,
+    "ok": 14,
+    "red": []
+   },
+   "battle.start": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "battle.act": {
+    "n": 8,
+    "ok": 8,
+    "red": []
+   },
+   "battle.finish": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "arena.list": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "nobet.view": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "nobet.join": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   }
+  },
+  "hata": [],
+  "sure": {
+   "auth/register": [
+    3438
+   ],
+   "me": [
+    2600,
+    491
+   ],
+   "nufus": [
+    2324
+   ],
+   "char.create": [
+    326
+   ],
+   "char.list": [
+    632,
+    244,
+    665
+   ],
+   "support.badge": [
+    169,
+    1260
+   ],
+   "online.tick": [
+    257,
+    134,
+    339
+   ],
+   "char.select": [
+    299,
+    2127
+   ],
+   "notif.peek": [
+    1797,
+    7846,
+    1789,
+    77,
+    1330,
+    536
+   ],
+   "tut.skip": [
+    559
+   ],
+   "chat.peek": [
+    6483,
+    2583,
+    4312,
+    2353,
+    862,
+    332,
+    102,
+    8,
+    2179,
+    9437,
+    20,
+    17,
+    12,
+    10490
+   ],
+   "battle.start": [
+    407
+   ],
+   "battle.act": [
+    889,
+    779,
+    333,
+    35,
+    25,
+    16,
+    27,
+    73
+   ],
+   "battle.finish": [
+    347
+   ],
+   "arena.list": [
+    6044
+   ],
+   "nobet.view": [
+    21
+   ],
+   "nobet.join": [
+    516
+   ]
+  },
+  "zaman": [
+   [
+    1796170820271,
+    "support.badge"
+   ],
+   [
+    1796170821463,
+    "online.tick"
+   ],
+   [
+    1796170830372,
+    "notif.peek"
+   ],
+   [
+    1796170834194,
+    "tut.skip"
+   ],
+   [
+    1796170834434,
+    "chat.peek"
+   ],
+   [
+    1796170838812,
+    "notif.peek"
+   ],
+   [
+    1796170846658,
+    "chat.peek"
+   ],
+   [
+    1796170849487,
+    "chat.peek"
+   ],
+   [
+    1796170856382,
+    "chat.peek"
+   ],
+   [
+    1796170859678,
+    "chat.peek"
+   ],
+   [
+    1796170864342,
+    "chat.peek"
+   ],
+   [
+    1796170867029,
+    "notif.peek"
+   ],
+   [
+    1796170868784,
+    "chat.peek"
+   ],
+   [
+    1796170868857,
+    "battle.start"
+   ],
+   [
+    1796170869259,
+    "battle.act"
+   ],
+   [
+    1796170870368,
+    "battle.act"
+   ],
+   [
+    1796170871267,
+    "battle.act"
+   ],
+   [
+    1796170871600,
+    "battle.act"
+   ],
+   [
+    1796170871676,
+    "battle.act"
+   ],
+   [
+    1796170871756,
+    "battle.act"
+   ],
+   [
+    1796170871819,
+    "battle.act"
+   ],
+   [
+    1796170871894,
+    "battle.act"
+   ],
+   [
+    1796170872003,
+    "battle.finish"
+   ],
+   [
+    1796170872786,
+    "notif.peek"
+   ],
+   [
+    1796170873738,
+    "chat.peek"
+   ],
+   [
+    1796170878535,
+    "chat.peek"
+   ],
+   [
+    1796170880713,
+    "online.tick"
+   ],
+   [
+    1796170883096,
+    "chat.peek"
+   ],
+   [
+    1796170928192,
+    "chat.peek"
+   ],
+   [
+    1796170937627,
+    "support.badge"
+   ],
+   [
+    1796170938119,
+    "notif.peek"
+   ],
+   [
+    1796170939152,
+    "online.tick"
+   ],
+   [
+    1796170939471,
+    "chat.peek"
+   ],
+   [
+    1796170939484,
+    "chat.peek"
+   ],
+   [
+    1796170939489,
+    "chat.peek"
+   ],
+   [
+    1796170946687,
+    "chat.peek"
+   ],
+   [
+    1796170956851,
+    "notif.peek"
+   ],
+   [
+    1796170957381,
+    "arena.list"
+   ],
+   [
+    1796170963813,
+    "nobet.view"
+   ],
+   [
+    1796170963852,
+    "nobet.join"
+   ]
+  ]
+ },
+ "savas": {
+  "ogretici_penceresi": "✕\nOTO savaş\n\nSavaşta sağ alttaki Otomatik düğmesine dokunursan kahramanın yetene",
+  "ogretici_bitti": true,
+  "pve_surucu": {
+   "kor": true,
+   "hamle": 8,
+   "sonuc": "A",
+   "sunucu_sonuc": true,
+   "akce": 137
+  },
+  "pve": {
+   "battle_start": 1,
+   "battle_act": 8,
+   "battle_act_ok": 8,
+   "battle_finish": 1,
+   "battle_finish_ok": 1,
+   "once": {
+    "akce": 1500,
+    "xp": 0,
+    "lvl": 3,
+    "battles": 0,
+    "rating": 1000,
+    "battle": null
+   },
+   "sonra": {
+    "akce": 1637,
+    "xp": 104,
+    "lvl": 3,
+    "battles": 1,
+    "rating": 1000,
+    "battle": null
+   },
+   "sunucu_akce": 1637,
+   "sunucu_xp": 104,
+   "sunucu_savas": 1
+  },
+  "nobet": {
+   "view": {
+    "durum": "run",
+    "anahtar": [
+     "br",
+     "start",
+     "key",
+     "regAt",
+     "end",
+     "phase",
+     "minute",
+     "waves",
+     "of",
+     "buffs",
+     "boss",
+     "bossReady"
+    ]
+   },
+   "join": null,
+   "join_ag": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   },
+   "savas_hamlesi": "denenmedi (nöbet zamanlanmış başlar; test süresi içinde ortak oda savaşı açılmadı)"
+  }
+ },
+ "err": [],
+ "rakip_3_5sn": 0,
+ "rakip_gec_sn": 9.9,
+ "kalan": [
+  "arena_rakip_listesi",
+  "arena_sonuc",
+  "arena_hamleler_sunucuda",
+  "arena_finish_kabul",
+  "arena_puan_islendi"
+ ],
+ "zaman_cizelgesi": [
+  [
+   1.6,
+   "sunucu_hazir sunucuCPU=0.14s"
+  ],
+  [
+   61,
+   "ogretici sunucuCPU=1.45s"
+  ],
+  [
+   95.9,
+   "pve sunucuCPU=2.03s"
+  ],
+  [
+   113.2,
+   "meydan_yama sunucuCPU=2.1s"
+  ],
+  [
+   113.2,
+   "sunucu_durdur_basla sunucuCPU=2.1s"
+  ],
+  [
+   114.5,
+   "sunucu_hazir sunucuCPU=0.16s"
+  ],
+  [
+   183.6,
+   "meydan_cagrildi_3.5sn_sonra sunucuCPU=0.3s"
+  ],
+  [
+   189.5,
+   "rakip_sayim_bitti sunucuCPU=0.31s"
+  ],
+  [
+   195.8,
+   "nobet sunucuCPU=0.95s"
+  ],
+  [
+   199.1,
+   "sunucu_durdur_basla sunucuCPU=0.96s"
+  ]
+ ],
+ "toplam_sn": 199.1,
+ "load": "23.79 23.39 22.86"
+}
