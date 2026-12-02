@@ -1,0 +1,30 @@
+== /tmp/son2/kapi_once.jsonl
+3-23 agu:4/5 alaz:4/5 boran:4/6 bozan:4/6 nisanci:4/4 otaci:4/5 sur:4/4 yaran:4/4
+3-24 agu:4/8 alaz:4/7 boran:4/6 bozan:4/18 nisanci:4/7 otaci:4/5 sur:4/4 yaran:4/9
+3-25 agu:4/19 alaz:4/7 boran:4/8 bozan:4/33 nisanci:4/13 otaci:4/31 sur:4/65 yaran:4/16
+4-1 agu:4/5 alaz:4/4 boran:4/6 bozan:4/4 nisanci:4/4 otaci:4/4 sur:4/4 yaran:4/4
+4-2 agu:4/6 alaz:4/5 boran:4/4 bozan:4/4 nisanci:4/4 otaci:4/5 sur:4/4 yaran:4/4
+agu 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(46, 13, 67, 'w:bow:4'), (47, 14, 67, 'w:bow:4'), (47, 11, 66, 'w:dagger:4'), (53, 16, 71, 'w:xbow:4:1')]
+alaz 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(46, 11, 60, 'w:staff:4'), (45, 11, 64, 'w:staff:4'), (44, 8, 58, 'w:staff:4'), (43, 7, 65, 'w:staff:4')]
+boran 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(44, 10, 57, 'w:staff:4'), (44, 10, 57, 'w:staff:4'), (49, 11, 60, 'w:staff:4'), (50, 11, 63, 'w:staff:4')]
+bozan 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(52, 20, 63, 'w:mace:4:1'), (54, 21, 63, 'w:mace:4:1'), (55, 18, 65, 'w:mace:4:1'), (54, 15, 68, 'w:mace:4:1')]
+nisanci 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(46, 12, 65, 'w:xbow:4'), (47, 13, 63, 'w:xbow:4'), (46, 10, 53, 'w:jamadar:3'), (45, 8, 52, 'w:dagger:4')]
+otaci 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(51, 19, 65, 'w:mace:4:1'), (55, 22, 64, 'w:mace:4:1'), (51, 15, 66, 'w:mace:4:1'), (52, 14, 71, 'w:mace:5')]
+sur 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(52, 19, 64, 'w:mace2:4'), (51, 17, 65, 'w:mace2:4'), (48, 11, 59, 'w:axe1:3'), (48, 11, 61, 'w:axe1:3')]
+yaran 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(44, 9, 57, 'w:lance:4'), (44, 9, 57, 'w:lance:4'), (46, 9, 70, 'w:sword2:4'), (44, 7, 60, 'w:mace2:4')]
+Ağu Sv60-62 savaş sayısı bölge->(n, zafer%) {'4': (375, 100), '3': (960, 100)}
+== /tmp/son2/kapi_sonra.jsonl
+3-23 agu:4/5 alaz:4/5 boran:4/6 bozan:4/6 nisanci:4/4 otaci:4/5 sur:4/4 yaran:4/4
+3-24 agu:4/8 alaz:4/7 boran:4/6 bozan:4/18 nisanci:4/7 otaci:4/5 sur:4/4 yaran:4/9
+3-25 agu:4/19 alaz:4/7 boran:4/8 bozan:4/33 nisanci:4/13 otaci:4/31 sur:4/65 yaran:4/16
+4-1 agu:4/5 alaz:4/4 boran:4/6 bozan:4/4 nisanci:4/4 otaci:4/4 sur:4/4 yaran:4/4
+4-2 agu:4/6 alaz:4/5 boran:4/4 bozan:4/4 nisanci:4/4 otaci:4/5 sur:4/4 yaran:4/4
+agu 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(46, 13, 67, 'w:bow:4'), (47, 14, 67, 'w:bow:4'), (47, 11, 66, 'w:dagger:4'), (53, 16, 71, 'w:xbow:4:1')]
+alaz 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(46, 11, 60, 'w:staff:4'), (45, 11, 64, 'w:staff:4'), (44, 8, 58, 'w:staff:4'), (43, 7, 65, 'w:staff:4')]
+boran 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(44, 10, 57, 'w:staff:4'), (44, 10, 57, 'w:staff:4'), (49, 11, 60, 'w:staff:4'), (50, 11, 63, 'w:staff:4')]
+bozan 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(52, 20, 63, 'w:mace:4:1'), (54, 21, 63, 'w:mace:4:1'), (55, 18, 65, 'w:mace:4:1'), (54, 15, 68, 'w:mace:4:1')]
+nisanci 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(46, 12, 65, 'w:xbow:4'), (47, 13, 63, 'w:xbow:4'), (46, 10, 53, 'w:jamadar:3'), (45, 8, 52, 'w:dagger:4')]
+otaci 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(51, 19, 65, 'w:mace:4:1'), (55, 22, 64, 'w:mace:4:1'), (51, 15, 66, 'w:mace:4:1'), (52, 14, 71, 'w:mace:5')]
+sur 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(52, 19, 64, 'w:mace2:4'), (51, 17, 65, 'w:mace2:4'), (48, 11, 59, 'w:axe1:3'), (48, 11, 61, 'w:axe1:3')]
+yaran 3-25 ilk zafer (Sv,gün,EşyaSv,silah) kademe0-3: [(44, 9, 57, 'w:lance:4'), (44, 9, 57, 'w:lance:4'), (46, 9, 70, 'w:sword2:4'), (44, 7, 60, 'w:mace2:4')]
+Ağu Sv60-62 savaş sayısı bölge->(n, zafer%) {'4': (376, 100), '3': (960, 100)}
