@@ -288,6 +288,7 @@ export function stageRace(race) {
 // görünmez bir gölge düzlemine düşer. Resim gelmezse eski dekor olduğu gibi kalır.
 // P29: Elentha/Kragmir karakter seçim + oluşturma zemini = sahneler/karakter_secim_*.webp (kaide alt-ortada; yalnız bu ekranda iner)
 const BG = { sancak: 'sahneler/karakter_secim_elentha.webp', ocak: 'sahneler/karakter_secim_kragmir.webp' };
+export const SECIM_BG = BG; // 2. tur: karakter ekranı ön yüklemesi (karakter-onyukle.js) aynı adresleri ister
 /** P28/P29: geniş ekranda resmin dikey kırpma odağı (0 = alt kenar, 1 = üst kenar); kaide kadrajın altında kalsın diye halk başına. */
 export const BG_ODAK = { sancak: 0, ocak: 0 }; // P29: yeni sahnede kaide alt-ortada (resim yüksekliğinin %64–88i): en alt kenar görünür, figür kaideye oturur
 function loadBg(race) {

@@ -15,12 +15,10 @@
 //   seq: ezgi { bpm, beats: ölçüdeki vuruş, bar(i) → [{ t: vuruş, L: katmanlar, g }] } }
 import { register, play, stop, hasSound, hasLoop, filesOn, DOSYA_UZ } from './audio.js';
 import { SFX as V51_SFX, MUZIK as V51_MUZIK } from './ses-v51-harita.js';
-// V51 F-013 (kullanıcı kararı 29.11: müzik kalitesi düşürülür): Opus 32 kbps (.ogg); Opus çalamayan tarayıcıda 64 kbps MP3 yedeği
-const MUZ = (() => { try { return typeof Audio === 'function' && new Audio().canPlayType('audio/ogg; codecs=opus') ? '.ogg' : '.mp3'; } catch { return '.mp3'; } })();
-// V51 ses denetimi (30.11): Opus'u "maybe" diyen ama çözemeyen tarayıcıda akış sessiz kalmasın: öğe hata verirse aynı parçanın MP3'üne geçer (audio.js mediaPlay urls)
-const muzYedek = u => (u.endsWith('.ogg') ? [u, u.slice(0, -4) + '.mp3'] : [u]);
+// MUZ (.ogg/.mp3 seçimi), muzYedek ve açılış müziği tanımı ses-acilis.js'te (2. tur: 1. aşama da kullanır)
+import { MUZ, muzYedek, INTRO_URL, INTRO_DONGU } from './ses-acilis.js';
 export const MUSIC_URL = 'audio/kizil-goz' + MUZ; // 22 Kas: tema müziği (şehir, pazar, fragman)
-export const INTRO_URL = 'audio/intro' + MUZ; // yükleme ekranı müziği
+export { INTRO_URL };
 export const HUB_URL = 'audio/arka-plan' + MUZ; // ana ekran (başkent, pazar) arka plan müziği
 export const BOSS_URL = 'audio/boss' + MUZ; // patron savaşı müziği
 // Bu modül shared/ tablolarını içe aktarmaz (yetenek ve birim kayıtları çağıranlardan gelir): böylece Node denemeleri de yükleyebilir.
@@ -365,7 +363,7 @@ export const LOOPS = {
   'mus.hub.ocak': { b: 'music', g: 1, rv: 0.3, fade: 2.5, seq: seq('mus.hub.ocak') },
   'mus.hub.sancak': { b: 'music', g: 0.9, rv: 0.3, fade: 2.5, seq: seq('mus.hub.sancak') },
   // 22 Kas: kullanıcının verdiği parça ("Under the Crimson Eye"): şehir/pazar ezgisi ve fragman müziği (dosyadan, döngüde)
-  'mus.intro': { b: 'music', g: 0.83, rv: 0, fade: 1, url: INTRO_URL, urls: muzYedek(INTRO_URL) }, // yükleme ekranı; ana ekrana geçince çapraz solar. V51 (Fable): aynı özgün kayıt master'dan yeniden kodlandı (Opus 56k / MP3 96k, −1,5 dB tepe payı); g 0,7→0,83 algılanan düzeyi korur
+  'mus.intro': INTRO_DONGU, // ses-acilis.js — yükleme ekranı; ana ekrana geçince çapraz solar. V51 (Fable): aynı özgün kayıt master'dan yeniden kodlandı (Opus 56k / MP3 96k, −1,5 dB tepe payı); g 0,7→0,83 algılanan düzeyi korur
   'mus.tema': { b: 'music', g: 0.62, rv: 0, fade: 2.5, url: HUB_URL, urls: muzYedek(HUB_URL) },
   'mus.fragman': { b: 'music', g: 0.8, rv: 0, fade: 0.4, url: MUSIC_URL, urls: muzYedek(MUSIC_URL) },
   'mus.battle': { b: 'music', g: 1.15, rv: 0.2, fade: 0.8, seq: seq('mus.battle') },

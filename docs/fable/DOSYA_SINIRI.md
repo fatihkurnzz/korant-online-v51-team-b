@@ -9,6 +9,12 @@
 > kümeyi sayar (**274/511**) ve başvuru tarayıcısı (`referans.mjs`) paketlerin başvurularını içlerine giren kaynak modüllerden okur. Paket
 > bayatlığı `test/statik/paket_taze.mjs` ile yakalanır. Aşağıdaki "500" sayısı o günkü (paketsiz) yayın kümesidir.
 
+> **Güncelleme 2026-12-02 — 2. tur yükleme performansı (docs/fable/PERFORMANS.md "2. tur").** Sınırın kaynağı: Claude Artifact yayını
+> (CLAUDE.md "Yayın": bir sürümde ≤ 511 dosya, aşınca 422; tek gönderimde ≤ 255). Kendi sunucumuz (`sunucu/sunucu.mjs`) ve düz statik
+> sunumda dosya sınırı yok; sınır yalnız Artifact yayınında geçerlidir, ama aynı yayın kümesi oraya da gittiği için test (`dosya_siniri.mjs`)
+> her koşuda uygular. 2. turda base64 görsel modülleri yayında ikili dosyalara bölündü (`img/ik/`: 141 `.webp` + 17 `.bin`; kaynak
+> modüller `kaynak_yalniz`) ve `b2d-sancak/ocak` 18 parçaya ayrıldı: **444/511** (önce 274; 67 boş yer). Artifact iki gönderim ister (≤ 255).
+
 ## Özet
 
 | | Önce | Sonra |

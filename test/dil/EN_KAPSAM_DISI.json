@@ -3,7 +3,8 @@
  "dosya": {
   "shared/badwords.js": "küfür süzgeci sözcük listesi (ekranda görünmez; Türkçe sohbeti süzer)",
   "js/ad-zar.js": "ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)",
-  "js/kaplama-parts.js": "başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)"
+  "js/kaplama-parts.js": "başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)",
+  "js/ikili-dizin.js": "üretilmiş ikili görsel dizini (anahtar → dosya yolu; görünmez) — tools/paket/paketle.mjs"
  },
  "dizgi": {
   "Gök": "ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)",
@@ -54,6 +55,7 @@
   "{0} · {1} tur {2} ms (taban {3} ms)": "sunucu denetim günlüğü satırı (oyuncuya gösterilmez; guard.js şüpheli savaş kaydı)",
   "{0}{1}{2} tur {3}{4}{5}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
   "{0} tur {1} kadar kalkan{2}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
-  "kez": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)"
+  "kez": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
+  "[görsel] yetenek simgeleri yüklenemedi": "geliştirici konsol iletisi (ekranda görünmez)"
  }
 }

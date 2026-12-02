@@ -1,5 +1,5 @@
 // Paketli stil eşdeğerliği (docs/fable/PERFORMANS.md): kaynak.html'in yüklediği BÜTÜN stiller (satır içi <style> + 45 dosya) ile
-// index.html'in paketleri (css/pk-stil-*.css + ertelenen css/pk-gorsel-*.css) tarayıcının CSSOM'unda kural kural AYNI mı?
+// index.html'in paketleri (css/pk-stil-*.css + ertelenen css/pk-karakter-*.css ve css/pk-gorsel-*.css) tarayıcının CSSOM'unda kural kural AYNI mı?
 // Karşılaştırma tarayıcının ayrıştırdığı hâl üzerinden yapılır (cssText): boşluk/yorum farkı yok sayılır, sıra (basamaklama) birebir
 // denetlenir. Paket tarafında: var(--ddg-N) → pk-gorsel'deki asıl data: URI geri konur ve kural yeniden ayrıştırılır; url() yolları
 // mutlak yapılır ve ?v=<karma> sürüm eki atılır. JS engellenir (yalnız stiller).
@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 8802, URL = `http://localhost:${PORT}/`, OUT = 
       const ayristir = async href => {
         let metin = await (await fetch(href)).text();
         if (paket) {
-          const gorsel = {}; for (const g of window.DD_PAKET?.css || []) { const t = await (await fetch(g)).text(); for (const m of t.matchAll(/(--ddg-\d+):(url\("(?:[^"\\]|\\.)*"\))/g)) gorsel[m[1]] = m[2]; }
+          const gorsel = {}; for (const g of [...(window.DD_PAKET?.css || []), ...(window.DD_PAKET?.cssOn || [])]) { /* 2. tur: karakter ekranı görselleri ayrı (pk-karakter) */ const t = await (await fetch(g)).text(); for (const m of t.matchAll(/(--ddg-\d+):(url\("(?:[^"\\]|\\.)*"\))/g)) gorsel[m[1]] = m[2]; }
           degiskenSayisi = Object.keys(gorsel).length;
           metin = metin.replace(/var\((--ddg-\d+)\)/g, (m, ad) => gorsel[ad] || m);
         }

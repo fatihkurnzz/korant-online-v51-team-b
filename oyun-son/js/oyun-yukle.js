@@ -12,5 +12,7 @@ export { loadPortraitOverrides } from './portraits.js';
 export { gfx } from './gfx.js';
 export { kdGorsel } from './ui-kaplama.js'; // Kül ve Demir görselleri (kd-png.js) → CSS değişkenleri
 export { karakterYukle } from './karakter-png.js'; // P26 O15: karakter çizimleri (karakter-png-veri.js) tembel
+export { karakterEkraniOnYukle } from './karakter-onyukle.js'; // 2. tur: karakter ekranının gösterdiği görseller
+export { baskentOnYukle, savasOnYukleKarakter } from './ekran-onyukle.js'; // 2. tur: sıradaki ekranın gerekleri boşta
 /** F-001 kayıt kurtarma kartı (yalnız yerel kipte, kayıt okunamazsa gösterilir) — tembel. */
 export const kayitKartiYukle = () => import('./ui-kayit.js');

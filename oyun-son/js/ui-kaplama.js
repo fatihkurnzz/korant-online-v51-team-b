@@ -9,6 +9,7 @@ import { svg, ri } from './icons.js';
 import { phaseNow } from './daylight.js';
 import { gfx, onTier } from './gfx.js';
 import { headIcon, parseNum, tweenNum, fmtNum } from './kaplama-parts.js';
+import { KD, P24 } from './ikili-dizin.js'; // 2. tur: Kül ve Demir ikili paketleri (paketle.mjs üretir)
 
 const root = document.documentElement;
 // Düşük grafik kademesi (gfx.js: oyuncunun seçimi, otomatik seçim ya da denetçinin indirmesi) kabuğun hareketlerini de kapatır
@@ -72,34 +73,49 @@ function scan() {
 }
 new MutationObserver(scan).observe(hud, { childList: true, subtree: true, characterData: true });
 
-// ---- Kül ve Demir görsel paketi (24 Kas): css/kul-demir.css görselleri tek modülde (kd-png.js; tools/kd-paketle.py) ----
+// ---- Kül ve Demir görsel paketi (24 Kas): css/kul-demir.css görselleri (kaynak: kd-png.js; tools/kd-paketle.py) ----
+// 2. tur (PERFORMANS.md): yayında ikili paketler — img/ik/kd-{ortak,ocak,sancak}.bin (WebP baytları AYNEN art arda; dizin ikili-dizin.js).
+// Yalnız ortak + oyuncunun halkı iner; html[data-faction] değişince (karakter oluşturmada halk seçimi, öbür halktan karakter) o halkın
+// paketi de iner. Her görsel Blob dilimi → blob: URL; base64 çözme ve dev data: dizesi yok.
+const kdPk = {}; let kdSt = null;
+const kdPaket = g => (kdPk[g] ||= (async () => {
+  const u = KD.paket?.[g]; if (!u) return 0;
+  try {
+    const r = await fetch(u); if (!r.ok) throw new Error(r.status + ' ' + u);
+    const ab = await r.arrayBuffer(), satir = [];
+    for (const [k, [gg, ofs, len]] of Object.entries(KD.dizin)) if (gg === g) satir.push(`--kdg-${k}:url(${URL.createObjectURL(new Blob([new Uint8Array(ab, ofs, len)], { type: 'image/webp' }))})`);
+    kdSt ||= document.getElementById('kd-gorsel') || Object.assign(document.createElement('style'), { id: 'kd-gorsel' });
+    kdSt.textContent += `:root{${satir.join(';')}}\n`;
+    if (!kdSt.isConnected) document.head.appendChild(kdSt);
+    return satir.length;
+  } catch (e) { kdPk[g] = null; console.warn('kd-gorsel yüklenemedi', g, e); return 0; }
+})());
 let kdProm = null;
 /**
- * Kül ve Demir arayüz görsellerini (kd-png.js, WebP base64) bir kez yükler ve `<style id="kd-gorsel">` içine
- * `:root{--kdg-<anahtar>:url(data:image/webp;base64,…)}` yazar; kul-demir.css bu değişkenleri `var(--kdg-…)` ile kullanır.
- * main.js karakter seçimi/oluşturmadan önce bekler (P26 O15; sunucu seçimi kullanmaz). Hata olursa sessizce geçer (oyun görselsiz kabukla açılır).
- * @returns {Promise<number>} yazılan görsel sayısı (hata/boş: 0)
+ * Kül ve Demir arayüz görsellerini bir kez yükler ve `<style id="kd-gorsel">` içine `:root{--kdg-<anahtar>:url(blob:…)}` yazar;
+ * kul-demir.css bu değişkenleri `var(--kdg-…)` ile kullanır. Ortak paket + geçerli halkın paketi (halk belli değilse ikisi);
+ * html[data-faction] sonradan değişirse o halkın paketi de iner. Hata olursa sessizce geçer (oyun görselsiz kabukla açılır).
+ * 2. tur: karakter ekranı bunları KULLANMAZ (ölçüm: yalnız toast); main.js karakter ekranından SONRA arkada yükletir.
+ * @returns {Promise<number>} yazılan görsel sayısı
  */
 export const kdGorsel = () => (kdProm ||= (async () => {
-  try {
-    const d = (await import('./kd-png.js')).default || {};
-    const st = document.getElementById('kd-gorsel') || Object.assign(document.createElement('style'), { id: 'kd-gorsel' });
-    st.textContent = ':root{' + Object.entries(d).map(([k, v]) => `--kdg-${k}:url(data:image/webp;base64,${v})`).join(';') + '}';
-    if (!st.isConnected) document.head.appendChild(st);
-    return Object.keys(d).length;
-  } catch (e) { console.warn('kd-gorsel yüklenemedi', e); return 0; }
+  const halk = () => (root.dataset.faction === 'ocak' || root.dataset.faction === 'sancak' ? root.dataset.faction : null);
+  new MutationObserver(() => { const h = halk(); if (h) kdPaket(h); }).observe(root, { attributes: true, attributeFilter: ['data-faction'] });
+  const h = halk(); const n = await Promise.all([kdPaket('ortak'), ...(h ? [kdPaket(h)] : [kdPaket('sancak'), kdPaket('ocak')])]);
+  return n.reduce((a, b) => a + b, 0);
 })());
-// P26 O15: açılışta kendiliğinden inmez; main.js karakter ekranından önce yükletir (sunucu seçimi bu görselleri kullanmaz).
 
 // ---- P24 ekran kiti (24 Kas): iki halk için ortak pencere kabuğu görselleri + ekranların kullandığı görsel yardımcıları ----
 // Görseller tek modülde (p24-ekran-png.js, WebP base64; tools/p24-ekran-paketle.py) tembel yüklenir. Kabuk renkleri CSS değişkenleri
 // (--k-*) olarak <style id="p24-kit">'e yazılır, ardından html.k24 sınıfı eklenir (css/p24-ekranlar.css yalnız o zaman kitle boyar).
 // ?k24=0 kiti kapatır. Ayrıntı: docs/p24-ekran-rehberi.md
-let p24Mod = null, p24Prom = null;
-/** Paket yüklendiyse anahtarın data URL'si, değilse ''. Ekranlar önce p24Img(...) ile yükletip sonra bunu çağırabilir. */
-export const p24ImgSync = key => (p24Mod && p24Mod[key] ? 'data:image/webp;base64,' + p24Mod[key] : '');
-/** Paketi (bir kez) yükler; anahtarın data URL'sine çözülür (yoksa ''). Örn: `const u = await p24Img('map_carsi')`. */
-export const p24Img = key => (p24Prom ||= import('./p24-ekran-png.js').then(m => (p24Mod = m.default), () => { p24Prom = null; return null; })).then(() => p24ImgSync(key));
+// 2. tur (PERFORMANS.md): yayında her görsel ayrı .webp (img/ik/p24/; baytlar p24-ekran-png.js KAYNAĞIYLA aynı, dizin ikili-dizin.js P24) —
+// adres hemen hazır; tarayıcı yalnız gösterileni indirir (eskiden ilk pencerede 1,7 MB'ın hepsi: iki halkın kabuğu + haritalar).
+const p24Tam = {};
+/** Anahtarın görsel adresi (yoksa ''). 2. turdan beri her zaman hazır; görsel, öğe çizilince iner. */
+export const p24ImgSync = key => (P24[key] ? (p24Tam[key] ||= (() => { try { return new URL(P24[key], document.baseURI).href; } catch { return P24[key]; } })()) : '');
+/** Uyumluluk: anahtarın adresine çözülür (yoksa ''). Örn: `const u = await p24Img('map_carsi')`. */
+export const p24Img = key => Promise.resolve(p24ImgSync(key));
 const P24_ALIAS = { enerji: 'energy', yakut: 'gem', cevher: 'ore', muhur: 'seal', kor: 'shard_kor', ayaz: 'shard_ayaz', simsek: 'shard_simsek', nisan: 'nisan' };
 /**
  * Üst sağ kaynak bandı (pencere başlığında X'in solunda). items: [{ic:'enerji'|'akce'|'yakut'|'cevher'|'san'|'kor'|…, v:değer, t?:başlık}].
@@ -111,7 +127,7 @@ const K24_MAP = { frame: 'modal_frame', title: 'title_banner', close: 'btn_close
 async function p24Kit() {
   if (K24_OFF) return;
   try {
-    await p24Img('k_ocak_modal_frame'); if (!p24Mod) return;
+    if (!p24ImgSync('k_ocak_modal_frame')) return;
     const u = k => p24ImgSync(k) ? `url(${p24ImgSync(k)})` : 'none';
     const set = (h, tag, card, card2) => `html[data-faction="${h}"]{${Object.entries(K24_MAP).map(([v, n]) => `--k-${v}:${u(`k_${tag}_${n}`)}`).join(';')};--k-card:${u(`k_${tag}_${card}`)};--k-card2:${u(`k_${tag}_${card2}`)}}`;
     const st = document.getElementById('p24-kit') || Object.assign(document.createElement('style'), { id: 'p24-kit' });

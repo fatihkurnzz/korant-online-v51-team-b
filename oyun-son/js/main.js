@@ -10,7 +10,9 @@
 import { showStart, startNote } from './ui-acilis.js'; // açılış: sunucu seçimi ve giriş
 import { initI18n } from './i18n.js';
 import { ipucu } from './yukleme-metin.js'; // P33: GPT ipuçları (açılış yüklemesi)
-import { initAudio } from './audio.js';
+import { initAudio, register, setLoops } from './audio.js';
+import { INTRO_DONGU } from './ses-acilis.js'; // 2. tur: açılış müziği 1. aşamadan (ilk dokunuşta başlar)
+import { kritikTamam, sonraki, sonrakiTamam, sonrakindenSonra, bosta } from './yukleme-sira.js';
 import { resolveGfx } from './gfx.js';
 import './orient.js'; // yatay kilit / döndürme: ilk ekran da doğru ölçüde çizilsin
 
@@ -26,6 +28,10 @@ const oyunYukle = () => {
 
 // Ses: dokunuş dinleyicileri ilk ekrandan itibaren takılı olsun (iOS bağlamı yalnız dokunuş içinde açar). ui-ses.js de çağırır; tek sefer kurulur.
 initAudio();
+// 2. tur: açılış müziği, oyunun geri kalanını beklemeden ilk dokunuşta başlasın (1. turdan önceki zamanlama). ui-ses.js yüklenince yükleme
+// ekranı için aynı döngüyü ister (değişiklik yok); yükleme ekranı kalkınca ana ekran müziğine çapraz geçer.
+register({ loops: { 'mus.intro': INTRO_DONGU } });
+if (document.getElementById('loading')) setLoops(['mus.intro']);
 
 // Düşük grafik kademesi (html.gfx-low) ilk ekranda da geçerli olsun: açılış canlandırmaları ve kıvılcımlar bu sınıfa bakar.
 // Kademe engine3d.js ile AYNI girdilerden hesaplanır (gfx.js resolveGfx: ?gfx, kayıtlı seçim, cihaz ipuçları + ekran kartı adı);
@@ -68,15 +74,21 @@ function ilkEkranBosaldi(L) {
   });
 }
 
-/** Paketli yayında ekran görsellerini taşıyan ertelenmiş stil dosyaları (DD_PAKET.css: CSS değişkenleri; ilk ekranda kullanılmaz).
- *  Kaynak kipinde görseller kendi CSS dosyalarının içindedir: boş döner. */
-let cssSoz = null;
-function ertelenenCss() {
-  return (cssSoz ||= Promise.all((window.DD_PAKET?.css || []).map(href => new Promise(r => {
-    if (document.querySelector(`link[href="${href}"]`)) return r();
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = () => r(); document.head.appendChild(l);
-  }))));
-}
+/** Paketli yayında ekran görsellerini taşıyan ertelenmiş stil dosyaları (yalnız :root CSS değişkenleri; ilk ekranda kullanılmaz).
+ *  DD_PAKET.cssOn: karakter ekranının görselleri (küçük; karakter ekranından önce beklenir). DD_PAKET.css: geri kalanı (karakter
+ *  ekranından sonra arkada; fetch + <style> — içerik yalnız data: değişkenleri, göreli adres yok). Kaynak kipinde boş döner. */
+const stilEkle = href => new Promise(r => {
+  if (document.querySelector(`link[href="${href}"]`)) return r();
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = () => r(); document.head.appendChild(l);
+});
+let cssOnSoz = null, cssSoz = null;
+const karakterCss = () => (cssOnSoz ||= Promise.all((window.DD_PAKET?.cssOn || []).map(stilEkle)));
+const ertelenenCss = () => (cssSoz ||= Promise.all((window.DD_PAKET?.css || []).map(href => fetch(href).then(r => (r.ok ? r.text() : Promise.reject(r.status))).then(t => {
+  const st = document.createElement('style'); st.dataset.kaynak = href; st.textContent = t; document.head.appendChild(st);
+}).catch(() => stilEkle(href)))));
+
+/** 2. tur: ekrandaki görünür <img>'ler bitti ve yazı tipi yüklemesi yok (en çok azami ms) — sıradaki ekranın ön indirmesi bundan sonra. */
+const ekranBitti = (azami = 4000) => new Promise(r => { const t0 = performance.now(); const bak = () => { const ok = [...document.querySelectorAll('img')].every(i => !i.offsetParent || i.complete) && document.fonts?.status !== 'loading'; if (ok || performance.now() - t0 > azami) r(); else setTimeout(bak, 150); }; bak(); });
 
 /** 2. aşama inemedi (bağlantı koptu ya da dosya yok): ekranda not + "Tekrar yükle" (önbelleği temizleyip yeniler). */
 function yuklenemedi(e) {
@@ -99,23 +111,37 @@ function yuklenemedi(e) {
   const bas = showStart(); // sunucu seçimi + giriş / oyuna gir (ui-acilis.js)
   // 2. aşama arkada iner; ekran görselleri (ertelenmiş CSS) de ardından. Hata, düğmeye basılınca gösterilir.
   const oyunP = ilkEkranBosaldi(L).then(oyunYukle);
-  oyunP.then(ertelenenCss, () => {});
-  await bas;
+  // 2. tur: 2. aşama indiyse ve oyuncu henüz "Oyuna gir"e basmadıysa, karakter ekranının görselleri (karakter stili, seçili karakterin
+  // çizimi/yüzleri, sahne zemini; son açılışın ipucuyla) boşta önden iner. Ekranın geri kalanı (Kül ve Demir kabuğu, portreler, diğer
+  // ekran görselleri) karakter ekranından sonra.
+  let basildi = false;
+  oyunP.then(M => bosta(() => { if (!basildi) { karakterCss(); M.karakterEkraniOnYukle?.(null); } }), () => {});
+  await bas; basildi = true;
   let M;
+  const iz = ad => { try { performance.mark('dd:' + ad); } catch { } }; // 2. tur: ölçüm izleri (tools/perf/akis_olc.js okur)
+  iz('tik');
   try { M = await oyunP; } catch (e) { yuklenemedi(e); return; }
-  const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle } = M;
+  const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle, karakterEkraniOnYukle, baskentOnYukle, savasOnYukleKarakter } = M;
+  // 2. tur: başkent ilk kez göründükten ve kendi gerekleri (yukleme-sira sonraki) + görünen görselleri bittikten sonra boşta, ilk savaşın
+  // gerekleri (kahraman parçası, yaratıklar, VFX, VS görselleri) önden iner — başkentin kendi indirmeleriyle yarışmaz.
+  // Başkent "giyinik" sayılır: hub2d + HUD V2.1 parçaları uygulandı (html.h21; ui-hub.js iki paketi birlikte bekler) ya da en geç 20 sn.
+  { const R = document.documentElement, giyinik = () => R.dataset.hub2d && R.classList.contains('h21');
+    const mo = new MutationObserver(() => { if (giyinik()) { mo.disconnect(); clearTimeout(tm); basla(); } });
+    let tm = 0; const basla = () => sonraki.then(() => ekranBitti(6000)).then(() => setTimeout(() => bosta(() => savasOnYukleKarakter?.(), 0), 4000));
+    mo.observe(R, { attributes: true, attributeFilter: ['data-hub2d', 'class'] });
+    new MutationObserver((_, o) => { if (R.dataset.hub2d && !tm) { tm = setTimeout(() => { mo.disconnect(); basla(); }, 20000); o.disconnect(); } }).observe(R, { attributes: true, attributeFilter: ['data-hub2d'] }); }
   const hd = new URLSearchParams(location.search).get('hd');
   const low = !gfx.T.rigged; // engine3d açılışta kademeyi belirledi (kayıt, ?gfx ya da cihaz ipuçları)
   // window.DD_LOCAL: sunucusuz derleme. Deneme linki model taşımaz; uygulama derlemesi (DD_MODELS) taşır.
   // P26 O15 (açılış yükü): sunucu seçimi yalnız çekirdek JS + p23-sunucu görselleriyle açılır. Karakter ekranının gerekleri
   // (Kül ve Demir kabuğu kd-png, portreler, karakter çizimleri) karakter seçimi/oluşturmadan önce beklenir.
   const rig = (!window.DD_LOCAL || window.DD_MODELS) && (hd === '1' || (hd !== '0' && !low));
-  let gerek = null;
-  // P28 yuk-2: karakter ekranı paketleri (kd-png, portre-png, karakter-png-veri ≈4,3 MB) sunucu ekranında zamanlayıcıyla önden
-  // inmez; yalnız "Oyuna gir"den sonra istenir. İskeletli modeller (yalnız 2B çizimi olmayan yaratıklar) başkente varınca boşta iner.
-  const arka = () => (gerek ||= Promise.all([kdGorsel(), loadPortraitOverrides(), karakterYukle(), ertelenenCss()]));
+  // 2. tur (PERFORMANS.md): karakter ekranından önce YALNIZ onun gösterdikleri beklenir (karakter stili, portre adresleri, karakter
+  // çizimleri adres dizini; görsellerin kendisi boot'tan sonra hesap durumuna göre). Kül ve Demir kabuğu (ikili paket), diğer ekran
+  // görselleri ve ses kümesi karakter ekranı açıldıktan SONRA arkada iner (yukleme-sira.js). İskeletli modeller başkente varınca boşta.
+  iz('oyun-hazir');
+  const gerek = Promise.all([karakterCss(), loadPortraitOverrides(), karakterYukle()]);
   if (rig) modelleriErtele(preloadModels);
-  arka();
   let s;
   if (!hasToken()) { L && (L.hidden = true); await showLogin(); if (L) L.hidden = false; } // sunucuya bağlı derleme: önce hesap
   for (;;) {
@@ -126,12 +152,23 @@ function yuklenemedi(e) {
     }
   }
   if (LOCAL) { const { kayitKarti } = await kayitKartiYukle(); L && (L.hidden = true); await kayitKarti(); if (L) L.hidden = false; } // F-001: okunamayan yerel kayıt → kurtarma kartı (karar verilmeden kayıt ezilmez)
-  await gerek; // karakter ekranı görselleri hazır (kul-demir.css var(--kdg-…) tanımsızken çizilmesin)
-  // P26 O15: seçili karakterin halkına ait başkent paketi (p23-sehir2-*, ≈0,6 MB) karakter ekranı açıkken arkada iner (başkent ilk karesi görselsiz kalmasın)
-  { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; if (c) { (c.race === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).catch(() => {}); import('./v51-hud21-png.js').catch(() => {}); } } // V51 HUD V2.1 parçaları da
+  iz('boot');
+  await Promise.all([gerek, karakterEkraniOnYukle?.(s)]); // karakter ekranının görselleri indi ve çözüldü (yarım çizilmiş ekran yok)
+  iz('kritik');
   L?.remove();
   if (locked()) return; // yasaklı hesap: oyun açılmaz (ekranı ui-guvenlik.js gösterir)
   // Hesap var → karakter seçme ekranı; karakter yok → oluşturma (ui-karakter.js)
   if (!s.chars.length) ACT.charCreate(); else ACT.charSelect();
+  iz('karakter-ekrani'); kritikTamam();
+  // Karakter ekranı açıldı: sıradaki ekranın (başkent: halkın şehir paketi, HUD parçaları, sahne) gerekleri, ardından Kül ve Demir
+  // kabuğu ve diğer ekran görselleri arkada (sıra: önce başkent — oyuncu "Oyuna gir"e basınca bunlar beklenir).
+  // Önce karakter ekranının kendi görselleri ve yazı tipleri bitsin (en çok 4 sn), sonra boşta (bant genişliği bu ekranla yarışmasın).
+  ekranBitti().then(() => bosta(() => { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; Promise.resolve(baskentOnYukle?.(c)).catch(() => {}).then(sonrakiTamam); }, 800));
+  // Sonra gerekecekler (Kül ve Demir kabuğu, diğer ekran görselleri; ui-ses.js ses kümesi) başkentin gerekleri inince — oyuncu başkente
+  // erken girse de önce başkentinkiler iner (aynı dosyalar; bant genişliği paylaşılmaz)
+  sonrakindenSonra(() => Promise.all([kdGorsel(), ertelenenCss()]));
+  // Bir pencere/modal/savaş açılırsa bunlar hemen gerekir (boşluk beklenmez; zaten indiyse hemen döner)
+  { const ac = () => { kdGorsel(); ertelenenCss(); }, el = ['win', 'modal', 'battleUI'].map(id => document.getElementById(id)).filter(Boolean);
+    const mo = new MutationObserver(() => { if (el.some(e => !e.hidden)) { mo.disconnect(); ac(); } }); for (const e of el) mo.observe(e, { attributes: true, attributeFilter: ['hidden'] }); }
   if (LOCAL) console.info('[korant] yerel deneme modu');
 })();
