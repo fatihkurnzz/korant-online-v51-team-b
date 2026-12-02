@@ -57,7 +57,21 @@ Kaynak özeti = yayın kümesindeki her dosyanın `yol\0sha256` satırlarının 
 
 ## 3. Boyut, dosya sayısı, partiler
 
-SONUC_BOYUT
+Ölçüm: derleme `1e2cf2b` (kaynak SHA-256 `2122b24ce1d1…`, yayın kümesi 445 dosya), `MANIFEST_SHA256.json` özeti `40e3677e…0067633`.
+
+| | Değer |
+|---|---|
+| Yapıt dosya sayısı | **458** / 511 (445 ana yayın − sw.js + 11 `js/yk` köprü + `yapit/ortam.js` + `kimlik.json` + `MANIFEST_SHA256.json`) |
+| Toplam boyut | **128,78 MiB** (135,0 MB; `oyun-son/` bütünü ~170 MB, `_tasarim` ve paketlenmiş kaynaklar yayında yok) |
+| En büyük dosya | `js/esya2.js` 4,41 MiB — **32 MiB'ı aşan dosya yok** |
+| Partiler | **3**: `parti_1.json` 244 dosya / 59,85 MiB (index.html ilk) · `parti_2.json` 181 / 59,08 MiB · `parti_3.json` 33 / 9,85 MiB |
+| Ses | 94 dosya, hepsi çift biçimli (4 mp3+ogg, 43 ogg+m4a; tek biçimli 0) — ikisi de korundu, yeniden kodlama yok |
+
+Dosya türleri: js 79 (50,98 MiB) · webp 231 (16,87) · m4a 43 (26,38) · ogg 47 (19,54) · mp3 4 (5,11) · json 6 (4,89) · bin 17 (2,10) · css 3 (1,78) ·
+jpg 1 · png 15 · woff2 10 · html 1 · txt 1.
+
+Boyut sınırı bir sorun çıkarmadı (bir partide en çok 60 MiB güvenlik payı; platform 64 MiB). İleride sığmazsa öneri (kaliteyi düşürmeden):
+parti sayısını artırmak (yama kipinde eklenir; sürüm başına 511 dosya sınırı geçerli, şu an 53 boş yer) — yeniden kodlama/sıkıştırma önerilmez.
 
 <!-- YAPIT_URETILEN_BASLA (tools/yapit/belge.mjs; elle düzenleme, ozellikler.mjs'i düzelt) -->
 
@@ -182,8 +196,55 @@ SONUC_BOYUT
 
 ## 8. Doğrulama sonuçları
 
-SONUC_DOGRULAMA
+Ortam: Playwright + Chromium, `tools/yapit/sandbox_sun.mjs` (port 8881). Oyun `<iframe sandbox="allow-scripts allow-same-origin">` içinde,
+**alt yoldan** (`/a/b/index.html`), **sorgusuz** (sorgulu istek 404), **servis çalışanı engelli**, yapıt dosyalarına şu CSP başlığıyla:
+`default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' data: blob:; img-src/media-src 'self' data: blob:;
+font-src 'self' data:; connect-src 'self' data: blob:; frame-src 'none'; worker-src 'self' blob:; object-src 'none'`.
+(Görevdeki listeye `style-src 'unsafe-inline'` eklendi: platform belgesi satır içi stillere izin veriyor; olmasa oyunun bütün `style=` öznitelikleri ihlal sayılırdı.)
+Ses: Chromium'un varsayılan otomatik oynatma kuralı (yalnız kullanıcı dokunuşundan sonra) — oyun gerçek tıklamayla açıldı.
+Depo kapalı varyant (`/kati.html`): sunucu index.html'in başına `localStorage`/`sessionStorage`/`indexedDB` erişimini **fırlatan** betik enjekte eder.
+
+Senaryo (her koşu): açılış → yerel giriş (gerçek tıklama) → karakter oluşturma → başkent → menü turu (Çanta, Diyar haritası/Otağ, Görevler,
+Rehber, Sohbet, Ayarlar → "Bu derleme hakkında" gerçek tıklama) → PvE 1-1 (OTO, oyunun hız tercihi 3×, sonuca dek; ilerleme tabanlı bekleme)
+→ `dev.level` ile Sv. 15 (yerel kipte açık deneme kaydı işlemi) → Meydan rakip listesi → Meydan savaşı (sonuca dek) → müzik/SFX kanıtı → dil EN + Ayarlar + Meydan notu.
+
+| Halk | Boyut | Kip | Sonuç | Süre | PvE | Meydan | Konsol hatası | CSP ihlali | Başarısız istek | Dış istek | HTTP ≥400 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Elentha (sancak) | 1280×800 | normal | **GEÇTİ** | 196 sn | zafer | sonuçlandı (yenilgi) | 0 | 0 | 0 | 0 | 0 |
+| Kragmir (ocak) | 1280×800 | normal | **GEÇTİ** | 186 sn | zafer | sonuçlandı (yenilgi) | 0 | 0 | 0 | 0 | 0 |
+| Elentha | 667×375 (dokunmatik, dpr 2) | normal | **GEÇTİ** | 173 sn | zafer | sonuçlandı (yenilgi) | 0 | 0 | 0 | 0 | 0 |
+| Kragmir | 667×375 (dokunmatik) | normal | **GEÇTİ** | 122 sn | zafer | zafer (puan 1000→1003) | 0 | 0 | 0 | 0 | 0 |
+| Elentha | 390×844 (telefon dik; oyun 90° döner) | normal | **GEÇTİ** | 128 sn | zafer | zafer (1000→1003) | 0 | 0 | 0 | 0 | 0 |
+| Kragmir | 390×844 (telefon dik) | normal | **GEÇTİ** | 134 sn | zafer | sonuçlandı (yenilgi) | 0 | 0 | 0 | 0 | 0 |
+| Kragmir | 667×375 | **depo kapalı** | **GEÇTİ** | 117 sn | zafer | sonuçlandı (yenilgi) | 0 | 0 | 0 | 0 | 0 |
+
+Ayrıntılar `docs/fable/kanit/yapit/sandbox_<halk>_<boyut>_<kip>.json`, özet `dogrulama_tarayici.json`, statik `dogrulama_statik.json`,
+ekran görüntüleri `docs/fable/kanit/yapit/ekran/` (20 JPEG, toplam ~1,3 MB).
+
+Ortak gözlemler (7/7 koşu):
+- Sunucu günlüğü: sorgulu istek 0, alt yol dışı (kök-mutlak) istek 0, 404 0. Servis çalışanı kaydı 0.
+- Ses: başkentte AudioContext `running`, müzik öğesi gerçekten akıyor (`m01_elentha_baskent` / Kragmir başkent müziği, `currentTime` ilerliyor);
+  savaşta sahne `mus.v51.m05_pve_farm` + `amb.battle`, SFX dosyası `audio/v51/sfx.ogg` çözüldü, çalınan sesler ör. `bt.start, swing.sword, hit.sword,
+  mob.attack, hero.hit, bt.crit, mob.death, bt.victory`. (Oyun müzik değiştirirken ses akışını bilinçli keser: `ERR_ABORTED` ses istekleri 0–3 adet,
+  ana yayın testleriyle aynı kuralla hata sayılmadı.)
+- "Bu derleme hakkında": 41 satırlık tablo, üç sınıf, manifest özeti tarayıcıda hesaplandı (`40e3677e… · 458 dosya · 128.8 MiB`).
+- EN: `html lang=en`, Ayarlar başlığı "Settings", kimlik satırı "Artifact build · About this build", Meydan notu İngilizce.
+- Depo kapalı: `localStorage` durumu `hata` → bellek içi depo (`bellek: true`); oyun açıldı, karakter oluşturuldu, PvE ve Meydan oynandı, kayıt
+  bellekte tutuldu (~31 KB), panel "Yerel depo bu ortamda kullanılamıyor…" uyarısını gösterdi.
+
+Ana yayın etkilenmedi: `bash test/calistir.sh` (tarayıcısız) **TÜMÜ GEÇTİ** (sözdizimi, importlar, dosya sınırı 445/511, paket tazeliği, A01/P35/R5
+kabul, birim, içerik, EN dizgi taraması, replay V11/V19/V82/V90, sunucu güvenliği, sunucu+PostgreSQL); ana yayın tarayıcı duman turu
+(`test/tarayici/duman.js`, yayın kümesi, 880×406) Elentha ve Kragmir: hata 0, başkent + 1-1 zafer.
+
+Bilinen sınırlar (yapılmadı / benzetim ≠ gerçek): gerçek Claude izleyicisinde (claude.ai iframe'i, iOS/Android uygulaması) koşu yapılmadı; benzetim
+CSP'si platform belgesinden türetildi, gerçek başlık birebir aynı olmayabilir. Menü turu ekranların açıldığını ve hata olmadığını ölçer, her
+sistemin derin oynanışını değil. Canlı Meydan, Sancak/Hisar/Kristal Nöbeti, Dünya Baskını, pazar, klan bu turda ayrıca oynanmadı (durumları kod
+incelemesine dayanır; yerel kipte ana yayınla aynı kod yolu).
 
 ## 9. Gizli bilgi taraması
 
-SONUC_GIZLI
+`tools/yapit/dogrula.mjs` §6: yapıttaki 90 metin dosyası (html/js/css/json/txt) 14 desenle tarandı: özel anahtar, AWS/GitHub/Slack/OpenAI-Anthropic/
+Google anahtarları, JWT, parola/sır/jeton ataması, veritabanı bağlantı dizesi, `DATABASE_URL`, e-posta, kişisel yol (`/home/…`, `/root/`, `/Users/…`,
+`C:\Users`), iç ağ adresi (10/8, 192.168/16, 172.16/12), `localhost:port`. **Bulgu 0**, gerekçeli zararsız eşleşme 0. `sunucu/` dosyası 0; `.env`/`.pem`/`.key` 0.
+İkili varlıklar (görsel/ses) metin olarak taranmadı. `parti_*.json` mutlak yerel yollar içerir ama yayım listesidir, yapıta girmez.
+Yapıtta kalan `/api/*` dizeleri (9) sunucu arka ucunun kodudur, gizli bilgi değildir ve yerel kipte çağrılmaz. Yapıt yalnız sahibine özel başlar.
