@@ -1,0 +1,110 @@
+KORANT ONLINE — V51 OTURUM KAPANIŞI VE TESLİM
+
+Bu oturumu kapatıyoruz. Yeni geliştirme, uzun simülasyon veya kapsamlı test BAŞLATMA.
+
+Amaç, şu ana kadarki bütün çalışmaları kaybetmeden güvenceye almak, mevcut en güncel çalışır sürümü teslim etmek ve bir sonraki oturumda tam olarak kaldığımız yerden devam edebilmektir.
+
+Yarım kalan işleri tamamlanmış gösterme; tam teknik kabul vermek zorunda değilsin.
+
+1. MEVCUT ÇALIŞMALARI KORU
+
+- Fable, Opus ve Sonnet'in tamamladığı başarılı değişiklikleri ana kaynakta birleştir ve commit'le.
+- Yarım kalan deneysel değişiklikleri ana kaynağa zorla katma; ayrı bir dalda veya yama dosyası olarak sakla.
+- Git geçmişini, commit'leri, yamaları, simülasyonları ve ham test sonuçlarını koru.
+- Devam eden testlerden kısa sürede bitecek olanları tamamla. Uzun sürecek olanların tamamlanan kısımlarını ve kaldıkları noktayı (tohum, hücre, kaynak commit'i) kaydet, sonra durdur.
+- Son çalışır kaynağı dondur. Çalışır kaynak, en son doğrulanmış commit'tir; doğrulanmamışsa bunu açıkça yaz.
+- Mümkünse uzak Git deposuna gönder (push).
+
+2. OYNANABİLİR YAPIT
+
+- Dondurulan en güncel çalışır sürümden, mevcut yerel oyun kipiyle, mümkün olan en kapsamlı oynanabilir Claude Artifact (Yapıt) oluştur.
+- Yeni bir Yapıt oluştur; eski Yapıtları silme veya üzerlerine yazma. Özel kalsın, herkese açık bağlantı oluşturma.
+- Dondurulan ana kaynağı Artifact için değiştirme.
+- Yapıt için zorunlu uyarlamalar gerekirse (dosya yolu, yerel kip ayarı, dosya birleştirme gibi) bunları ana kaynağa değil, ayrı bir Yapıt derleme adımında veya ayrı Git dalında yap. Her uyarlamayı gerekçesiyle listele; ilgili kaynakları, yamaları ve derleme betiklerini ZIP'e ekle.
+- Artifact ortamına sığmayan veya desteklenmeyen varlıkları, özellikleri ve sistemleri yalnızca Yapıt dışında bırak ve gerekçeleriyle listele. Bunların tamamı ana kaynakta ve ZIP içerisinde korunsun.
+- Oyun mekaniklerini değiştirme. Desteklenmeyen özellikleri çalışıyormuş gibi gösterme, sahte sistem kurma.
+- Platform sınırlarını zorlayarak zaman kaybetme. Bir engel ZIP teslimini geciktirecekse durumu kaydet ve ZIP'e geç.
+
+3. EKSİKSİZ ZIP TESLİMİ
+
+Yapıtın temel aldığı aynı dondurulmuş ana kaynaktan tek birleşik ZIP hazırla.
+
+30 MB sınırı yoktur. Yalnızca platformun gerçek iletim sınırı gerektiriyorsa en az sayıda parçaya böl. Sınırı deneyerek belirle.
+
+ZIP içeriği:
+
+- Güncel çalışır oyun ve sunucu kaynakları.
+- Bütün görsel ve işitsel varlıklar.
+- Tamamlanan değişiklikler.
+- Henüz entegre edilmemiş çalışmalar ve yamalar.
+- Git geçmişi (tercihen git bundle) ve gerekli çalışma kayıtları.
+- Artifact'a özel uyarlamalar, ayrı dal veya derleme betikleri ve değişiklik listesi.
+- Simülasyonlar, test betikleri, tohumlar (kalibrasyon/kabul ayrımıyla) ve ham sonuçlar.
+- Mevcut kullanıcı kabul paketi.
+- Kurulum ve devam talimatları.
+- Dosya bütünlük manifesti (her dosya ve her ZIP parçası için SHA-256).
+- Önceki ana görev ve son karar talimatlarının tamamı.
+
+Gizli anahtarları, erişim bilgilerini, kişisel bilgileri ve geçici önbellekleri ZIP'e koyma.
+
+ZIP tesliminden önce arşivin bozuk olmadığını, gerekli bütün kaynakları ve devam dosyalarını içerdiğini doğrula. Dosyaların SHA-256 manifestiyle eşleştiğini kontrol et. Bunun için kapsamlı yeni regresyon veya simülasyon başlatma.
+
+4. KALDIĞIM YERDEN DEVAM DOSYALARI
+
+Aşağıdaki dört dosyayı ZIP'in köküne koy; ayrıca ZIP'ten bağımsız olarak da bana gönder.
+
+00_KALDIGIM_YER.md
+
+- Son çalışır kaynak ve commit; deneysel dal ve yamaların adları.
+- Yapıt bağlantısı ve hangi commit'ten üretildiği (oluşturulmadıysa nedeni).
+- Artifact'a özel uyarlamalar ve ilgili dosyaların konumları.
+- Tamamlanan işler.
+- Devam eden işler ve hangi aşamada kaldıkları.
+- Başlanmamış görevler.
+- Kalan işlerin öncelik sırası.
+- Bir sonraki oturumda yapılacak İLK işlem (tek, somut adım).
+
+01_EKSIKLER_VE_HATALAR.md
+
+- Açık P0, P1, P2 ve P3 kusurları.
+- R28/R29 kabul durumu ve kalan ihlaller.
+- Tamamlanmamış regresyonlar.
+- Görsel, mekanik, ekonomik ve teknik eksikler.
+- Kullanıcı onayı gerektiren konular.
+- Artifact ortamında desteklenmeyen veya boyut sınırı nedeniyle dışarıda bırakılan bütün varlıklar ve özellikler.
+
+02_TEST_VE_SIMULASYON_DURUMU.md
+
+- Tamamlanan, başarısız ve yarım kalan testler.
+- Her koşunun kaynak commit'i ve tohumları.
+- Ham sonuçların dosya konumları.
+- Yeniden başlatılması veya kaldığı yerden sürdürülmesi gereken koşular ve komutları.
+
+03_GOREV_TAKIP.json
+
+Önceki bütün zorunlu görevlerin durumunu kaydet:
+
+- Tamamlandı.
+- Devam ediyor.
+- Başarısız.
+- Başlanmadı.
+- Engellendi.
+
+Her kayıtta ilgili kanıt dosyasının yolu bulunsun.
+
+5. SON TALİMAT
+
+Önceki bütün görevler, karar talimatları ve kabul kriterleri geçerlidir. Bir sonraki oturumda sıfırdan başlamadan tam olarak kaldığımız noktadan devam edeceğiz.
+
+Teslim sırası: Kaynağı güvenceye al → Oynanabilir Yapıt → Doğrulanmış ZIP ve devam dosyaları.
+
+Son mesajında kısaca şunları belirt:
+
+- Dondurulan kaynak ve commit.
+- Yapıt bağlantısı.
+- Artifact'a özel uyarlamalar.
+- Gönderilen ZIP ve devam dosyaları.
+- Tamamlanan çalışmalar.
+- Yarım kalan ve yapılamayan çalışmalar.
+
+Şimdi mevcut çalışmalarını toparla ve kullanım limitin dolmadan teslim et.
