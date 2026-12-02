@@ -18,11 +18,12 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
   const err = []; p.on('pageerror', e => err.push('JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push('C: ' + m.text().slice(0, 200)); });
   p.on('response', async r => { if (r.status() >= 400 && /\/api\//.test(r.url())) { let b = ''; try { b = (await r.text()).slice(0, 160); } catch { } err.push('API ' + r.status() + ' ' + r.url().replace(/^.*\/api/, '/api') + ' ' + (r.request().postData() || '').slice(0, 80) + ' → ' + b); } });
   p.on('requestfailed', r => { if (!/favicon/.test(r.url())) err.push('AĞ: ' + r.url().slice(-80) + ' ' + (r.failure()?.errorText || '')); });
-  const tkI = async (sel, durgunSn = 30) => !!(await IL.tikla(p, I, sel, { durgunSn, tavanSn: 600 })); // zorunlu öğe: ilerleme tabanlı
+  // akış adımı: hedef öğe YA DA akışın sonraki durumlarından biri gelene dek ilerleme tabanlı bekle; hedef geldiyse tıkla
+  const tkI = async (sel, sonraki, durgunSn = 30) => { const r = await IL.secici(p, I, [sel, ...sonraki], { durgunSn, tavanSn: 600 }); if (!r.tamam) { (adim.askilar ||= []).push(r); return false; } if (r.deger !== sel) return false; await p.evaluate(s => document.querySelector(s)?.click(), sel); return true; };
   const tk = async (sel, ms = 8000) => { try { /* yalnız İSTEĞE BAĞLI öğe yoklaması (yokluğu ilerlemeyle kanıtlanamaz) */ await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
   const t0 = Date.now(); const adim = {};
   await p.goto('http://localhost:' + (process.env.PORT || 8765) + '/' + (gfx ? '?gfx=' + gfx : '')); await p.waitForTimeout(2500);
-  adim.giris = await tkI('.ld-go'); await tk('.sv-go', 6000); await p.waitForTimeout(1000);
+  adim.giris = await tkI('.ld-go', ['.sv-go', '#giris form', '[data-o="race"]']); await tk('.sv-go', 6000); await p.waitForTimeout(1000);
   // Sunucuya bağlı derleme (DD_LOCAL=false): giriş ekranında hesap aç (SUNUCU_KULLANICI ortam değişkeni ya da rastgele)
   if (await p.waitForSelector('#giris form', { timeout: 4000 }).catch(() => null)) {
     const u = process.env.SUNUCU_KULLANICI || ('t' + Date.now().toString(36)).slice(0, 20);
@@ -34,7 +35,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
   adim.olustur = (await IL.secici(p, I, '[data-o="race"]', { durgunSn: 30, tavanSn: 600 })).tamam;
   await p.evaluate(r => [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0].click(), race);
   await p.fill('#olzname', 'Duman' + (race === 'ocak' ? 'O' : 'S')); await tk('#olzgo'); await p.waitForTimeout(2500);
-  await tkI('#tkenter'); await p.waitForTimeout(2000);
+  await tkI('#tkenter', ['#hud', 'html[data-hub2d]']); await p.waitForTimeout(2000);
   await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(1000);
   for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }

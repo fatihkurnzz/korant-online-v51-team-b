@@ -7,7 +7,10 @@
 // Kullanım: NODE_PATH=/opt/npm-tools/node_modules node test/tarayici/sunucu_kip.js [çıktı.json]   (SPORT, varsayılan 8896)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const out = process.argv[2] || 'sunucu_kip.json'; const SPORT = +(process.env.SPORT || 8896);
-const KOK = path.resolve(__dirname, '..', '..');
+const KOK = path.resolve(__dirname, '..', '..'); const IL = require('./ilerleme.js');
+// Beklemeler ilerleme tabanlı (docs/fable/regresyon/DUZELTME.md): arena listesi sunucu CPU'su ya da /api yanıtı ilerledikçe beklenir,
+// 45 sn hiçbiri ilerlemezse ASKI (kanıtlı). Sunucu yeniden başlatılırken sayfa about:blank'tadır (yoklama ERR_CONNECTION_REFUSED üretmez).
+// YAPAY_ASKI=1: Meydan çağrısından hemen önce sunucu süreci SIGSTOP ile dondurulur (testin askıyı yakaladığı gösterilir).
 (async () => {
   // Sunucu ayrı süreçte: node sunucu/sunucu.mjs (dosya deposu, DD_KOR/DD_BOTS varsayılan). Aynı süreçte koşturulduğunda
   // Playwright ile olay döngüsünü paylaşıyor ve savaş canlandırması zaman zaman askıda kalıyordu (bkz. SON_EKSIKLER.md).
@@ -19,6 +22,8 @@ const KOK = path.resolve(__dirname, '..', '..');
   const baslat = async () => { cocuk = spawn(process.execPath, [path.join(KOK, 'sunucu/sunucu.mjs')], { env: { ...process.env, PORT: String(SPORT), DD_FILE: DOSYA, DD_SWEEP_MS: '5000' }, stdio: ['ignore', 'pipe', 'pipe'] });
     cocuk.stderr.on('data', d => R.sunucu_stderr = ((R.sunucu_stderr || '') + d).slice(-600));
     await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('sunucu açılmadı')), 30000); cocuk.stdout.on('data', d => { if (/http:\/\/localhost/.test(String(d))) { clearTimeout(t); ok(); } }); cocuk.on('exit', c => no(new Error('sunucu çıktı ' + c))); }); };
+  const sunucuCpu = () => { try { const f = fs.readFileSync(`/proc/${cocuk.pid}/stat`, 'utf8').split(') ')[1].split(' '); return +f[11] + +f[12]; } catch { return null; } };
+  const sunucuDurum = () => { try { return fs.readFileSync(`/proc/${cocuk.pid}/stat`, 'utf8').split(') ')[1].split(' ')[0]; } catch { return null; } };
   const durdur = async () => { if (!cocuk) return; const c = cocuk; cocuk = null; c.kill('SIGTERM'); await new Promise(ok => { c.on('exit', ok); setTimeout(ok, 5000); }); };
   // depo anlık görüntüsü (sunucu yazdıktan ~200 ms sonra dosyaya düşer)
   const depo = async () => { await new Promise(r => setTimeout(r, 700)); return await new FileStore(DOSYA).init(); };
@@ -28,13 +33,14 @@ const KOK = path.resolve(__dirname, '..', '..');
   await baslat();
   const b = await chromium.launch(); let kod = 1;
   try {
-    const ctx = await b.newContext({ viewport: { width: 880, height: 406 } }); const p = await ctx.newPage();
+    const ctx = await b.newContext({ viewport: { width: 880, height: 406 } }); const p = await ctx.newPage(); const I = IL.kur(p); await I.hazir; let apiYanit = 0, yenidenBaslatma = false;
+    p.on('response', r => { if (r.url().includes('/api/')) apiYanit++; });
     await p.addInitScript(() => { globalThis.__REJ = []; addEventListener('unhandledrejection', e => globalThis.__REJ.push(String(e.reason?.stack || e.reason).slice(0, 400))); addEventListener('error', e => globalThis.__REJ.push('E ' + String(e.message).slice(0, 300))); });
     p.on('pageerror', e => R.err.push('JS: ' + e.message.slice(0, 200)));
     p.on('console', m => { if (m.type() === 'error') R.err.push('C: ' + m.text().slice(0, 200)); });
     // ağ kaydı: her /api/act isteğinin türü ve yanıtı
     const bekleyen = new Map(), acikIstek = new Map();
-    p.on('request', q => { acikIstek.set(q, Date.now()); if (q.url().includes('/api/act')) (R.ag.zaman ||= []).push([Date.now(), (() => { try { return JSON.parse(q.postData()).type; } catch { return '?'; } })()]); }); p.on('requestfinished', q => acikIstek.delete(q)); p.on('requestfailed', q => { acikIstek.delete(q); if (/ERR_ABORTED/.test(q.failure()?.errorText || '') && !q.url().includes('/api/')) return; /* sayfa yenileme / ortam sesi akışı kesmesi */ R.ag.hata.push('AĞ ' + q.url().slice(-60) + ' ' + (q.failure()?.errorText || '')); });
+    p.on('request', q => { acikIstek.set(q, Date.now()); if (q.url().includes('/api/act')) (R.ag.zaman ||= []).push([Date.now(), (() => { try { return JSON.parse(q.postData()).type; } catch { return '?'; } })()]); }); p.on('requestfinished', q => acikIstek.delete(q)); p.on('requestfailed', q => { acikIstek.delete(q); if (/ERR_ABORTED/.test(q.failure()?.errorText || '') && !q.url().includes('/api/')) return; /* sayfa yenileme / ortam sesi akışı kesmesi */ if (yenidenBaslatma && /ERR_ABORTED|ERR_CONNECTION_REFUSED/.test(q.failure()?.errorText || '')) { (R.ag.yok_sayilan ||= []).push('yeniden başlatma penceresi: ' + q.url().slice(-50) + ' ' + q.failure()?.errorText); return; } R.ag.hata.push('AĞ ' + q.url().slice(-60) + ' ' + (q.failure()?.errorText || '')); });
     p.on('request', q => { if (q.url().includes('/api/') && q.method() === 'POST') { let t = '?'; try { t = JSON.parse(q.postData() || '{}').type || q.url().split('/api/')[1]; } catch { } bekleyen.set(q, t); } });
     p.on('response', async r => { const q = r.request(), t = bekleyen.get(q); if (!t) return; bekleyen.delete(q); let j = {}; try { j = await r.json(); } catch { }
       const a = (R.ag.act[t] ||= { n: 0, ok: 0, red: [] }); a.n++; if (r.status() === 200 && j.ok) a.ok++; else a.red.push(`${r.status()}:${j.code || ''}`);
@@ -104,15 +110,21 @@ const KOK = path.resolve(__dirname, '..', '..');
 
     // 5) Meydan (arena): kayıt yaması Sv. 50 (dev.* sunucuda kapalı)
     // sunucu durdurulur (dosyaya yazar), kayıt yamalanır, sunucu yeniden açılır; istemci aynı jetonla yeniden bağlanır
-    await durdur(); st = await new FileStore(DOSYA).init();
+    // yeniden başlatma penceresinde sayfa yoklama yapmasın (ERR_CONNECTION_REFUSED beklenen davranış, hata değil): önce about:blank
+    yenidenBaslatma = true; await p.goto('about:blank'); await durdur(); st = await new FileStore(DOSYA).init();
     { const r = await st.byId(pid); r.state.lvl = 50; r.state.xp = 0; r.state.akce += 200000; r.state.createdAt -= 10 * 86400000; if (!(await st.commit([{ t: 'player', id: pid, state: r.state, ver: r.ver }]))) throw new Error('yama yazılamadı'); st.flush(); }
     await baslat();
-    await p.reload(); await p.waitForTimeout(2500); await tk('.ld-go', 30000); await p.waitForTimeout(1500); await tk('.sv-go', 6000);
+    await p.goto(base + '/' + (process.env.GFX ? '?gfx=' + process.env.GFX : '')); yenidenBaslatma = false; await p.waitForTimeout(2500); await tk('.ld-go', 30000); await p.waitForTimeout(1500); await tk('.sv-go', 6000);
     await tk('#tkenter', 30000); await p.waitForTimeout(6000);
     await C(`async C => { const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } C.closeWin(true); C.ACT.hub(); }`); await p.waitForTimeout(3000);
     ok('yeniden_baglandi_sv50', (await durum()).lvl === 50);
-    await C(`async C => { await C.ACT.meydan({ tab: 'fight' }); }`); await p.waitForTimeout(3500);
-    const rakip = await C(`(C, A) => (A.S.arena?.opp || []).length`); ok('arena_rakip_listesi', rakip > 0);
+    if (process.env.YAPAY_ASKI) process.kill(cocuk.pid, 'SIGSTOP');
+    await C(`async C => { C.ACT.meydan({ tab: 'fight' }); }`).catch(() => {});
+    // rakip listesi istemci durumuna gelene dek bekle; ilerleme = sunucu CPU sayacı ya da yeni /api yanıtı (45 sn ikisi de durursa ASKI)
+    const rb = await IL.bekle({ ad: 'arena rakip listesi', tavanSn: 900, kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length`),
+      sinyaller: { sunucu: { oku: async () => `${sunucuCpu()}|${apiYanit}`, esikSn: 45 } }, kanit: () => I.ekran({ sunucu_durum: sunucuDurum(), sunucu_cpu_tik: sunucuCpu(), api_yanit: apiYanit }) });
+    if (process.env.YAPAY_ASKI) try { process.kill(cocuk.pid, 'SIGCONT'); } catch { }
+    R.arena_liste_bekleme = rb.tamam ? { sure_sn: rb.sure_sn } : rb; const rakip = rb.tamam ? rb.deger : 0; ok('arena_rakip_listesi', rakip > 0);
     if (rakip > 0) {
       const m0 = await durum(); const b0 = JSON.parse(JSON.stringify(R.ag.act));
       if (process.env.UI_SAVAS) R.savas.arena_ui = await uiSavas(`C => C.ACT.arenaVs({ i: 0 })`);
