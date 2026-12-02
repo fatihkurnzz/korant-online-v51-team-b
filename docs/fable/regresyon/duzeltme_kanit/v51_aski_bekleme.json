@@ -1,0 +1,141 @@
+{
+ "tamam": false,
+ "aski": true,
+ "tavan": false,
+ "ad": "savaş 1-1",
+ "sure_sn": 30.3,
+ "hukum": "ASKI: 'kare' 30 sn ilerlemedi",
+ "son_ilerleme": {
+  "kare": {
+   "deger": 652,
+   "once_sn": 30.3,
+   "esik_sn": 30
+  },
+  "motor_saati": {
+   "deger": 34.74,
+   "once_sn": 30.3,
+   "esik_sn": 60
+  }
+ },
+ "iz": [
+  {
+   "t": 11.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 12.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 13.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 14.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 15.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 16.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 17.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 18.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 19.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 20.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 21.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 22.2,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 23.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 24.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 25.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 26.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 27.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 28.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 29.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  },
+  {
+   "t": 30.3,
+   "kare": 652,
+   "motor_saati": 34.74
+  }
+ ],
+ "kanit": {
+  "yer": "",
+  "hub": "",
+  "pencere": "",
+  "modal": "",
+  "savas": " | 1113111 | Dalga 2 / 3",
+  "sonuc": false,
+  "kare": 652,
+  "gorunur": "visible",
+  "konsol": [
+   "warning: [.WebGL-0x62c0163b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x62c0163b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x62c0163b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x62c0163b600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+   "info: [korant] yerel deneme modu"
+  ],
+  "acik_istek": [],
+  "load": "14.97 15.01 10.61"
+ }
+}

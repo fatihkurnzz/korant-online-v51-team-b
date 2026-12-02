@@ -17,7 +17,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
   cdp.on('Network.responseReceived', e => { if (olcuyor) { const t = e.type || 'Other'; net.tur[t] = (net.tur[t] || 0) + 1; } });
   const err = []; p.on('pageerror', e => err.push('JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push('C: ' + m.text().slice(0, 200)); });
   p.on('response', async r => { if (r.status() >= 400 && /\/api\//.test(r.url())) { let b = ''; try { b = (await r.text()).slice(0, 160); } catch { } err.push('API ' + r.status() + ' ' + r.url().replace(/^.*\/api/, '/api') + ' ' + (r.request().postData() || '').slice(0, 80) + ' → ' + b); } });
-  p.on('requestfailed', r => { if (!/favicon/.test(r.url())) err.push('AĞ: ' + r.url().slice(-80) + ' ' + (r.failure()?.errorText || '')); });
+  p.on('requestfailed', r => { if (/favicon/.test(r.url()) || (/\/audio\//.test(r.url()) && /ERR_ABORTED/.test(r.failure()?.errorText || ''))) return; /* ses akışını oyun bilinçli keser (müzik değişimi): hata değil */ err.push('AĞ: ' + r.url().slice(-80) + ' ' + (r.failure()?.errorText || '')); });
   // akış adımı: hedef öğe YA DA akışın sonraki durumlarından biri gelene dek ilerleme tabanlı bekle; hedef geldiyse tıkla
   const tkI = async (sel, sonraki, durgunSn = 30) => { const r = await IL.secici(p, I, [sel, ...sonraki], { durgunSn, tavanSn: 600 }); if (!r.tamam) { (adim.askilar ||= []).push(r); return false; } if (r.deger !== sel) return false; await p.evaluate(s => document.querySelector(s)?.click(), sel); return true; };
   const tk = async (sel, ms = 8000) => { try { /* yalnız İSTEĞE BAĞLI öğe yoklaması (yokluğu ilerlemeyle kanıtlanamaz) */ await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
@@ -33,7 +33,8 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     adim.sunucuGiris = !(await p.$('#giris')); await tk('.ld-go', 4000); await tk('.sv-go', 4000);
   }
   adim.olustur = (await IL.secici(p, I, '[data-o="race"]', { durgunSn: 30, tavanSn: 600 })).tamam;
-  await p.evaluate(r => [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0].click(), race);
+  // ırk düğmesi: ekran yeniden çizilirken bulunamayabilir; tıklama başarılı olana dek ilerleme tabanlı dene
+  await IL.bekle({ ad: 'ırk seçimi', tavanSn: 300, kosul: () => p.evaluate(r => { const b = [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0]; if (!b) return false; b.click(); return true; }, race), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } } });
   await p.fill('#olzname', 'Duman' + (race === 'ocak' ? 'O' : 'S')); await tk('#olzgo'); await p.waitForTimeout(2500);
   await tkI('#tkenter', ['#hud', 'html[data-hub2d]']); await p.waitForTimeout(2000);
   await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(1500);
