@@ -32,8 +32,10 @@ for (const r of liste) if (/^sunucu\//.test(r) || r.startsWith('_tasarim/')) hat
 const kaynakSatir = liste.map(r => r + '\0' + sha(fs.readFileSync(path.join(KOK, r)))).join('\n');
 const kaynakSha = sha(kaynakSatir);
 const git = a => { try { return execFileSync('git', a, { cwd: DEPO, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
-const commitTam = git(['rev-parse', 'HEAD']) || 'git-yok';
-const kirli = !!git(['status', '--porcelain', '--', 'oyun-son', 'tools/yapit', 'tools/paket']);
+// Derlemeyi belirleyen son commit: yapıtın girdilerine (oyun-son, tools/yapit, tools/paket, test/statik) dokunan son commit — yalnız belge
+// commit'leri derleme kimliğini (ve çıktıyı) değiştirmez.
+const commitTam = git(['log', '-1', '--format=%H', '--', 'oyun-son', 'tools/yapit', 'tools/paket', 'test/statik']) || git(['rev-parse', 'HEAD']) || 'git-yok';
+const kirli = !!git(['status', '--porcelain', '--', 'oyun-son', 'tools/yapit', 'tools/paket', 'test/statik']);
 const battle = fs.readFileSync(path.join(KOK, 'shared/battle.js'), 'utf8'); const motor = (battle.match(/export const ENGINE_V = (\d+)/) || [])[1] || '?';
 const kimlik = {
   tur: 'Yapıt derlemesi', surum: `V51 · motor ${motor}`, commit: commitTam.slice(0, 7) + (kirli ? '+değişik' : ''), commit_tam: commitTam + (kirli ? ' (işlenmemiş değişiklik var)' : ''),

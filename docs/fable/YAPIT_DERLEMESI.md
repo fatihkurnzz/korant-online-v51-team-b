@@ -52,7 +52,7 @@ konsola hata yazıyordu); `window.__KORANT_YAPIT` (kimlik satırı, giriş ekran
 paneli: kimlik, kayıt deposu durumu, özellik tablosu, dahil edilemeyenler, teknik farklar; `MANIFEST_SHA256.json` özeti tarayıcıda SHA-256 ile hesaplanır).
 
 **Derleme kimliği** (giriş ekranında ve Ayarlar'da görünür): `Korant Online V51 · motor 91 · <kısa commit> · SHA-256 <kaynak özeti 12> · Yapıt derlemesi`.
-Kaynak özeti = yayın kümesindeki her dosyanın `yol\0sha256` satırlarının SHA-256'sı (dönüşümden önce). İşlenmemiş değişiklik varsa commit
+Kaynak özeti = yayın kümesindeki her dosyanın `yol\0sha256` satırlarının SHA-256'sı (dönüşümden önce). Commit = yapıtın girdilerine (oyun-son, tools/yapit, tools/paket, test/statik) dokunan son commit (yalnız belge commit'leri kimliği değiştirmez). İşlenmemiş değişiklik varsa
 `+değişik` alır. Tarih gömülmez: aynı kaynak → bayt bayt aynı çıktı (`dogrula.mjs` ikinci üretimle denetler).
 
 ## 3. Boyut, dosya sayısı, partiler
