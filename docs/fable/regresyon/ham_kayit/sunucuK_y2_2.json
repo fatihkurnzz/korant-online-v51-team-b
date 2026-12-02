@@ -1,0 +1,440 @@
+{
+ "adim": {
+  "giris_ekrani": true,
+  "yerel_kip_kapali": true,
+  "hesap_acildi": true,
+  "karakter_sunucuda": true,
+  "baskent": true,
+  "pve_sonuc": true,
+  "pve_hamleler_sunucuda": true,
+  "pve_finish_kabul": true,
+  "pve_odul_islendi": true,
+  "yeniden_baglandi_sv50": true,
+  "arena_rakip_listesi": false,
+  "nobet_kayit_istegi_sunucuda": true,
+  "konsol_hatasi_yok": true,
+  "ag_hatasi_yok": true
+ },
+ "ag": {
+  "act": {
+   "auth/register": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "me": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "nufus": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "char.create": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "char.list": {
+    "n": 3,
+    "ok": 3,
+    "red": []
+   },
+   "support.badge": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "online.tick": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "char.select": {
+    "n": 2,
+    "ok": 2,
+    "red": []
+   },
+   "notif.peek": {
+    "n": 5,
+    "ok": 5,
+    "red": []
+   },
+   "tut.skip": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "chat.peek": {
+    "n": 10,
+    "ok": 9,
+    "red": [
+     "200:"
+    ]
+   },
+   "battle.start": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "battle.act": {
+    "n": 8,
+    "ok": 8,
+    "red": []
+   },
+   "battle.finish": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "arena.list": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "nobet.view": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "nobet.join": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   }
+  },
+  "hata": [],
+  "sure": {
+   "auth/register": [
+    5893
+   ],
+   "me": [
+    2476,
+    800
+   ],
+   "nufus": [
+    2215
+   ],
+   "char.create": [
+    509
+   ],
+   "char.list": [
+    328,
+    77,
+    3025
+   ],
+   "support.badge": [
+    145,
+    65
+   ],
+   "online.tick": [
+    38,
+    89
+   ],
+   "char.select": [
+    88,
+    148
+   ],
+   "notif.peek": [
+    5326,
+    840,
+    810,
+    955,
+    894
+   ],
+   "tut.skip": [
+    419
+   ],
+   "chat.peek": [
+    2252,
+    440,
+    608,
+    317,
+    260,
+    1018,
+    1008,
+    5715,
+    121,
+    346
+   ],
+   "battle.start": [
+    238
+   ],
+   "battle.act": [
+    132,
+    117,
+    301,
+    98,
+    73,
+    73,
+    81,
+    87
+   ],
+   "battle.finish": [
+    906
+   ],
+   "arena.list": [
+    14259
+   ],
+   "nobet.view": [
+    1028
+   ],
+   "nobet.join": [
+    2357
+   ]
+  },
+  "zaman": [
+   [
+    1796169960221,
+    "support.badge"
+   ],
+   [
+    1796169961204,
+    "online.tick"
+   ],
+   [
+    1796169970483,
+    "notif.peek"
+   ],
+   [
+    1796169977329,
+    "tut.skip"
+   ],
+   [
+    1796169977747,
+    "chat.peek"
+   ],
+   [
+    1796169981810,
+    "notif.peek"
+   ],
+   [
+    1796169982650,
+    "chat.peek"
+   ],
+   [
+    1796169984028,
+    "chat.peek"
+   ],
+   [
+    1796169988562,
+    "chat.peek"
+   ],
+   [
+    1796169988942,
+    "battle.start"
+   ],
+   [
+    1796169989100,
+    "battle.act"
+   ],
+   [
+    1796169989353,
+    "battle.act"
+   ],
+   [
+    1796169989550,
+    "battle.act"
+   ],
+   [
+    1796169989851,
+    "battle.act"
+   ],
+   [
+    1796169989876,
+    "battle.act"
+   ],
+   [
+    1796169989876,
+    "battle.act"
+   ],
+   [
+    1796169989949,
+    "battle.act"
+   ],
+   [
+    1796169990031,
+    "battle.act"
+   ],
+   [
+    1796169991817,
+    "battle.finish"
+   ],
+   [
+    1796169992723,
+    "notif.peek"
+   ],
+   [
+    1796169993285,
+    "chat.peek"
+   ],
+   [
+    1796169996231,
+    "chat.peek"
+   ],
+   [
+    1796170001729,
+    "chat.peek"
+   ],
+   [
+    1796170041091,
+    "chat.peek"
+   ],
+   [
+    1796170046700,
+    "notif.peek"
+   ],
+   [
+    1796170047603,
+    "support.badge"
+   ],
+   [
+    1796170047656,
+    "online.tick"
+   ],
+   [
+    1796170047674,
+    "chat.peek"
+   ],
+   [
+    1796170047745,
+    "chat.peek"
+   ],
+   [
+    1796170051377,
+    "arena.list"
+   ],
+   [
+    1796170064819,
+    "notif.peek"
+   ],
+   [
+    1796170065905,
+    "nobet.view"
+   ],
+   [
+    1796170067461,
+    "nobet.join"
+   ]
+  ]
+ },
+ "savas": {
+  "ogretici_penceresi": "✕\nOTO savaş\n\nSavaşta sağ alttaki Otomatik düğmesine dokunursan kahramanın yetene",
+  "ogretici_bitti": true,
+  "pve_surucu": {
+   "kor": true,
+   "hamle": 8,
+   "sonuc": "A",
+   "sunucu_sonuc": true,
+   "akce": 137
+  },
+  "pve": {
+   "battle_start": 1,
+   "battle_act": 8,
+   "battle_act_ok": 8,
+   "battle_finish": 1,
+   "battle_finish_ok": 1,
+   "once": {
+    "akce": 1500,
+    "xp": 0,
+    "lvl": 3,
+    "battles": 0,
+    "rating": 1000,
+    "battle": null
+   },
+   "sonra": {
+    "akce": 1637,
+    "xp": 104,
+    "lvl": 3,
+    "battles": 1,
+    "rating": 1000,
+    "battle": null
+   },
+   "sunucu_akce": 1637,
+   "sunucu_xp": 104,
+   "sunucu_savas": 1
+  },
+  "nobet": {
+   "view": {
+    "durum": "run",
+    "anahtar": [
+     "br",
+     "start",
+     "key",
+     "regAt",
+     "end",
+     "phase",
+     "minute",
+     "waves",
+     "of",
+     "buffs",
+     "boss",
+     "bossReady"
+    ]
+   },
+   "join": null,
+   "join_ag": {
+    "n": 1,
+    "ok": 0,
+    "red": [
+     "200:closed"
+    ]
+   },
+   "savas_hamlesi": "denenmedi (nöbet zamanlanmış başlar; test süresi içinde ortak oda savaşı açılmadı)"
+  }
+ },
+ "err": [],
+ "rakip_3_5sn": 0,
+ "rakip_gec_sn": 14.2,
+ "kalan": [
+  "arena_rakip_listesi",
+  "arena_sonuc",
+  "arena_hamleler_sunucuda",
+  "arena_finish_kabul",
+  "arena_puan_islendi"
+ ],
+ "zaman_cizelgesi": [
+  [
+   7.5,
+   "sunucu_hazir"
+  ],
+  [
+   76.6,
+   "ogretici"
+  ],
+  [
+   96.5,
+   "pve"
+  ],
+  [
+   106.6,
+   "meydan_yama"
+  ],
+  [
+   106.6,
+   "sunucu_durdur_basla"
+  ],
+  [
+   109.6,
+   "sunucu_hazir"
+  ],
+  [
+   162.8,
+   "meydan_cagrildi_3.5sn_sonra"
+  ],
+  [
+   173.6,
+   "nobet"
+  ],
+  [
+   180.1,
+   "sunucu_durdur_basla"
+  ]
+ ],
+ "toplam_sn": 180.1,
+ "load": "19.25 20.30 21.71"
+}
