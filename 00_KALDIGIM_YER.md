@@ -17,8 +17,12 @@
 - Birleştirilmiş bütün iş dalları (`f3/*`, `f4/*`) bundle'da duruyor.
 
 ## Yapıt
-- Bağlantı ve durum: bkz. bu dosyanın sonundaki "Yapıt" satırı (yayım bu dosya yazıldıktan sonra denenir; son mesajda da yazılıdır).
-- Üretildiği commit: `3a070cd` (`yapit_cikti/kimlik.json`); 458 dosya, 128,8 MiB, 3 parti.
+- **YAYIMLANDI (özel):** https://claude.ai/artifact/6CMZb33vvmmqNc8EQ1iRaM (458 dosya, sürüm 1796212437-c66e). Önceki durum Yapıtına dokunulmadı.
+- Yayımlanan Yapıt canlı ortamda tarayıcıyla DENENMEDİ (yalnız yayım öncesi yerel benzetim, uzantı uyarlamasından önce).
+- Yayım sırasında ek uyarlama gerekti: sunucu `.m4a` ve `.bin` uzantılarını sunmuyor → `tools/yapit/uzanti_uyarla.py` çıktının kopyasında
+  43 `.m4a`→`.mp4`, 17 `.bin`→`.wasm` yeniden adlandırır (içerik aynı) ve iki paket betiğindeki uzantı dizgilerini değiştirir. Ana kaynak değişmedi.
+  Risk: iOS/Safari'de `.mp4` adlı AAC ses ve `.wasm` adlı görsel paketlerinin yüklenmesi sınanmadı.
+- Üretildiği commit: `3a070cd` (`yapit_cikti/kimlik.json`); 458 dosya, 128,8 MiB, 4 yayım çağrısı.
 - Artifact'a özel uyarlamalar AYRI derleme adımındadır: `tools/yapit/` (uret.mjs, partiler.mjs, dogrula.mjs, sandbox_sun.mjs,
   ortam.js, ozellikler.mjs, belge.mjs). Ana kaynaktaki bayraklı kancalar ve gerekçeleri: `docs/fable/YAPIT_DERLEMESI.md` §2
   (yerel kip sabiti, service worker kaydının atlanması, depolama sarmalayıcısı, derleme kimliği satırı, "Bu derleme hakkında" paneli).
