@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 8802, URL = `http://localhost:${PORT}/`, OUT = 
       const ayristir = async href => {
         let metin = await (await fetch(href)).text();
         if (paket) {
-          const gorsel = {}; for (const g of [...(window.DD_PAKET?.css || []), ...(window.DD_PAKET?.cssOn || [])]) { // 2. tur: karakter ekranı görselleri ayrı (pk-karakter) const t = await (await fetch(g)).text(); for (const m of t.matchAll(/(--ddg-\d+):(url\("(?:[^"\\]|\\.)*"\))/g)) gorsel[m[1]] = m[2]; }
+          const gorsel = {}; for (const g of [...(window.DD_PAKET?.css || []), ...(window.DD_PAKET?.cssOn || [])]) { /* 2. tur: karakter ekranı görselleri ayrı (pk-karakter) */ const t = await (await fetch(g)).text(); for (const m of t.matchAll(/(--ddg-\d+):(url\("(?:[^"\\]|\\.)*"\))/g)) gorsel[m[1]] = m[2]; }
           degiskenSayisi = Object.keys(gorsel).length;
           metin = metin.replace(/var\((--ddg-\d+)\)/g, (m, ad) => gorsel[ad] || m);
         }
