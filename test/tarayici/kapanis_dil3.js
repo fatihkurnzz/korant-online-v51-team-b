@@ -33,7 +33,7 @@ const TASMA = sel => {
   const ust = kok.filter(r => r.matches('#win, #modal, #p28bina, .p25bres, .icm')); const butonKok = ust.length ? ust : kok; // pencere açıkken arkadaki HUD sayılmaz
   for (const r of butonKok) for (const e of r.querySelectorAll('button, [data-a]')) {
     if (!vis(e) || e.closest('.scrim')) continue; const b = e.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue;
-    const sp = kaydir(e); if (sp) { const q = sp.getBoundingClientRect(), cy = (b.top + b.bottom) / 2; if (cy < q.top || cy > q.bottom) continue; }
+    const sp = kaydir(e); if (sp) { const q = sp.getBoundingClientRect(), cy = (b.top + b.bottom) / 2, cx = (b.left + b.right) / 2; if (cy < q.top || cy > q.bottom || cx < q.left || cx > q.right) continue; } // döndürülmüş ekranda kaydırma ekseni görünümün yatayıdır
     const x = Math.min(vw - 1, Math.max(0, (b.left + b.right) / 2)), y = Math.min(vh - 1, Math.max(0, (b.top + b.bottom) / 2)), t = document.elementFromPoint(x, y);
     if (t && t !== e && !e.contains(t) && !t.contains(e) && !t.closest('#aecap, .scrim') && !t.matches('.scrim')) o.ortulu.push(`${ad(e)} «${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 40)}» ← ${ad(t)}`);
   }
