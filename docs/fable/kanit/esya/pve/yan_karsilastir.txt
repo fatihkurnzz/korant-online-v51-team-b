@@ -1,0 +1,10 @@
+baskin     satır 48: aynı 48, farklı 0
+clanboss   satır 144: aynı 144, farklı 0
+depth      satır 288: aynı 288, farklı 0
+kule       satır 192: aynı 192, farklı 0
+merdiven_kule satır 16: aynı 16, farklı 0
+rift       satır 48: aynı 48, farklı 0
+seal       satır 72: aynı 72, farklı 0
+stage      satır 840: aynı 825, farklı 15; sonuç farkı 5: 60/q0.2/agu/3-25 win 37.5→6.3; 60/q0.45/agu/3-25 win 100→93.8; 61/q0.2/agu/4-4 win 68.8→62.5; 62/q0.45/agu/4-9 win 93.8→100; 62/q0.2/agu/4-10 win 31.3→18.8
+tier       satır 480: aynı 480, farklı 0
+well       satır 144: aynı 144, farklı 0

@@ -1,0 +1,4 @@
+s61_axe2_raptor sur offense axe2 w:lance:0 61
+y61_axe2_raptor yaran default axe2 w:lance:0 61
+s64_axe2_hb sur offense axe2 w:mace2:7:1 64
+y64_axe2_hb yaran default axe2 w:mace2:7:1 64
