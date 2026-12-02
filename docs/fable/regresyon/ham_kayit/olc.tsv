@@ -36,3 +36,5 @@ sunucuC_y0_2	rc=1	wall=193.515	user=4.849	sys=0.895	cpu=5.744	load0=23.25	load1=
 sunucuC_y0_3	rc=1	wall=200.623	user=5.071	sys=0.816	cpu=5.887	load0=23.21	load1=23.79
 pvpn1_y4_1	rc=0	wall=883.975	user=25.873	sys=0.507	cpu=26.380	load0=22.90	load1=27.22
 pvpn1_y4_2	rc=0	wall=698.569	user=24.711	sys=0.350	cpu=25.061	load0=27.22	load1=22.11
+duzeltme_tam_ortam	rc=0	wall=1249.124	user=204.559	sys=12.716	cpu=217.275	load0=8.60	load1=11.26
+duzeltme_tam_2yakici	rc=0	wall=1647.132	user=221.829	sys=13.596	cpu=235.425	load0=11.26	load1=8.94

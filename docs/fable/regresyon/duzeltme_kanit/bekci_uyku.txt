@@ -1,0 +1,8 @@
+basladi
+BEKCI yapay_uyku: ASKI: 8 sn boyunca ne çıktı ne CPU sayacı ilerledi. duvar=9.1s cpu=0.01s son_ilerleme=1s (çıktı 8 bayt) load=15.29 17.45 21.26
+BEKCI yapay_uyku: son çıktı: basladi
+
+BEKCI yapay_uyku: süreç 9612 node durum=S cpu=0.01s wchan=do_epoll_wait
+BEKCI yapay_uyku: JS yığını pid 9612: JS yığını boş (olay döngüsü boşta bekliyor); etkin libuv tutamakları: timer, check, prepare, check, signal, loop
+BEKCI yapay_uyku: bitti rc=124 duvar=12.2s cpu=0.0s (sınır 30) load=15.59 17.48 21.25
+rc=124

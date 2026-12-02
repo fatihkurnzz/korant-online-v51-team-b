@@ -9,7 +9,7 @@ import { addXp, needBagRoom } from './modes.js';
 import { idleStock } from './calc.js';
 import { farmZoneOpen, farmRef, farmRate, farmStock, farmCapHours } from './pvpcalc.js';
 import { itemLevel, soloUnits, power } from './hero.js';
-import { botParty, isBot } from './bots.js';
+import { botParty, botBrief, isBot } from './bots.js';
 import { GUARD, vsUsed } from './guard.js';
 import { fail, int, grant, bump, busy, count } from './util.js';
 import { dayKey } from './content.js';
@@ -33,14 +33,16 @@ export function botInBand(rand, lvl, il, band, foe = null) {
     const L = lvl + dl;
     if (L < 1 || L > 80) continue;
     for (const q of qs) {
-      const b = botParty(Math.floor(rand() * 4294967296), L, q, undefined, 'pvpSolo'), d = Math.abs(b.il - il);
-      if (foe && b.faction !== foe) continue;
+      // ırk tohumdan türer (botBrief = botPlayer'ın ilk zarları): eşleşmeyen tohum için tam parti kurulmaz; dış rand tüketimi aynı
+      const seed = Math.floor(rand() * 4294967296);
+      if (foe && botBrief(seed).faction !== foe) continue;
+      const b = botParty(seed, L, q, undefined, 'pvpSolo'), d = Math.abs(b.il - il);
       if (inBand(b.il, band)) return b;
       if (!best || d < best.d) best = { b, d };
     }
   }
   if (best) return best.b;
-  for (let i = 0; i < 64; i++) { const b = botParty(Math.floor(rand() * 4294967296), lvl, 0.5, undefined, 'pvpSolo'); if (!foe || b.faction === foe) return b; }
+  for (let i = 0; i < 64; i++) { const seed = Math.floor(rand() * 4294967296); if (!foe || botBrief(seed).faction === foe) return botParty(seed, lvl, 0.5, undefined, 'pvpSolo'); }
   return botParty(Math.floor(rand() * 4294967296), lvl, 0.5, undefined, 'pvpSolo');
 }
 

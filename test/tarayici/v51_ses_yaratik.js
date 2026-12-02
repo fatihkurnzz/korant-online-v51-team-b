@@ -3,12 +3,12 @@
 // Ölçer: başkent müziği gerçekten akıyor mu (öğe src, currentTime ilerliyor), ortam dosyası çözüldü mü, 48 SFX tek dosyası çözüldü mü,
 // NPC karşılama/veda (Örs = demirci), dil EN iken replik çalmaz, 1-1 savaşında savaş müziği + yaratık sesleri + zafer, Ansiklopedi'de
 // özgün yaratık resimleri (o-paketlerinden), ejder portresi, ?v51y=0 değil iken eşleme. Kanıt: JSON + ekran görüntüsü.
-const { chromium } = require('playwright'); const fs = require('fs');
+const { chromium } = require('playwright'); const fs = require('fs'); const IL = require('./ilerleme.js'); // savaş beklemesi ilerleme tabanlı (docs/fable/regresyon/DUZELTME.md)
 const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
 (async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport: { width: 880, height: 406 }, deviceScaleFactor: 1 });
-  const p = await ctx.newPage(); const err = []; const ag = [];
+  const p = await ctx.newPage(); const I = IL.kur(p); await I.hazir; const err = []; const ag = [];
   p.on('pageerror', e => err.push('JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push('C: ' + m.text().slice(0, 200)); });
   p.on('requestfinished', r => { const u = r.url(); if (/audio\/v51|b2d-o/.test(u)) ag.push(u.replace(/^.*\/(audio|js)\//, '$1/')); });
   // Ses akışı (audio/*) müzik değişince öğe bırakılırken ERR_ABORTED ile kesilir; hata değildir (2. tur: açılış müziği ilk dokunuşta başlar).
@@ -54,13 +54,14 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
   // Fable: EN adımında açılan Han penceresi savaşın üstünde kalıyordu (sonuç hiç görünmüyordu); önce kapat, dili geri al
   await ev(async () => { const C = await import('/js/ui-core.js'); C.closeWin(true); const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } try { C.ACT.icmCik?.({}); } catch { }  const M = await import('/js/i18n.js'); (M.setLang || M.setLanguage)?.('tr'); }); await w(800);
   // Gerçek savaş 1-1 (OTO): savaş müziği ve yaratık sesleri
-  await ev(() => localStorage.setItem('dd_oto', '1'));
+  await ev(() => { localStorage.setItem('dd_oto', '1'); localStorage.setItem('dd_speed', '3'); }); // dd_speed=3: oyunun kendi hız tercihi
   await ev(async () => { const C = await import('/js/ui-core.js'); await C.ACT.stage({ id: '1-1' }); }); await w(1500);
   await ev(async () => { const C = await import('/js/ui-core.js'); C.ACT.vsStart(); }); await w(5000);
   const ds = await durum(); if (png) await p.screenshot({ path: png });
-  let son = false; for (let i = 0; i < 50 && !son; i++) { await w(1000); son = await ev(() => !!document.querySelector('.p25bres')); }
+  if (process.env.YAPAY_ASKI) await IL.yapayAski(p);
+  const bek = await IL.savasSonu(p, I, { ad: 'savaş 1-1' }); const son = bek.tamam; // kare 30 sn / motor saati 60 sn ilerlemezse ASKI
   await w(1500); const dz = await durum();
-  R.savas = { scene: ds.scene, media: ds.media, mod: await ev(() => window.DD_SAVAS), sonuc: son, zafer: await ev(() => !!document.querySelector('.p25bres.zafer')), sesler: [...new Set([...ds.recent, ...dz.recent].filter(Boolean))], files: dz.files.hazir };
+  R.savas = { sure_sn: bek.sure_sn, bekleme: son ? undefined : bek, scene: ds.scene, media: ds.media, mod: await ev(() => window.DD_SAVAS), sonuc: son, zafer: await ev(() => !!document.querySelector('.p25bres.zafer')), sesler: [...new Set([...ds.recent, ...dz.recent].filter(Boolean))], files: dz.files.hazir };
   R.ag = [...new Set(ag)]; R.err = [...new Set(err)];
   fs.writeFileSync(out, JSON.stringify(R, null, 1));
   const ok = R.hub.scene.includes(race === 'ocak' ? 'mus.v51.m02' : 'mus.v51.m01') && R.hub.ilerledi && R.hub.files.hazir.some(x => x.startsWith('audio/v51/sfx')) && R.npc.acilis?.ziyaret?.selam && R.npc.kapanis?.son && Object.keys(R.npc.kapanis.son).some(k => k.endsWith(':veda'))

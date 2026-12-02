@@ -25,16 +25,22 @@ node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 
 node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && sonuc "Paket tazeliği (kaynak ↔ paket karması)" GECTI || sonuc "Paket tazeliği (BAYAT: node tools/paket/paketle.mjs)" KALDI
 
 # 3) V49/A01 kabul testleri (tek kök)
+# Süre sınırı DUVAR SAATİ DEĞİL (docs/fable/regresyon/SURE_ASIMI_KOK_NEDEN.md, DUZELTME.md): test/bekci.mjs komutu alt kabukta
+# `ulimit -t <CPU-sn>` ile koşturur (yükten bağımsız; sonsuz döngüyü yakalar) ve çıktı VE CPU sayacı BEKCI_DURGUN sn (varsayılan 120)
+# birlikte ilerlemezse "ASKI" der (kanıt: son ilerleme anı, son çıktı, süreç durumu/wchan, JS yığını) ve öldürür. Duvar saati tavanı
+# (3600 sn) yalnız yedektir. CPU sınırları ölçülen CPU'nun ≥ 3 katı: PvP matrisi 125 CPU-sn → 400; diğerleri ≤ 3 CPU-sn → 60.
+BEKCI="node $KOK/test/bekci.mjs"; BD="${BEKCI_DURGUN:-120}"
 for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST KORANT_V32_HISAR_SINIR_TEST KORANT_V33_KRISTAL_TEST KORANT_V34_KRISTAL_TEKNIK_TEST KORANT_V35_KRISTAL_MULTI_ROOM_TEST KORANT_V36_EKONOMI_TEST KORANT_V11_PVP_DISPATCH; do
-  FIXED=1 timeout 420 $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
+  cpu=60; [ $t = KORANT_V11_PVP_DISPATCH ] && cpu=400
+  FIXED=1 $BEKCI --cpu $cpu --durgun $BD --tavan 3600 --ad $t -- $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
 done
 
 # 4) P35 görev/dönem kabulü: eski kök = A01 öncesi kaynak (git'ten)
 # Yeni Git geçmişinde eski commit yok: eski kök, A01 yamasının ters uygulanmasıyla doğrulanmış iki dosyadan kurulur (A01_ONCESI/OKU.md)
 mkdir -p "$TMP/eski/oyun-son"; cp -r "$OYUN/shared" "$TMP/eski/oyun-son/shared"; mkdir -p "$TMP/eski/oyun-son/js"; cp "$OYUN"/js/i18n.js "$TMP/eski/oyun-son/js/"; cp -r "$OYUN"/js/i18n "$TMP/eski/oyun-son/js/" 2>/dev/null
 cp "$KOK/test/kabul/a01/A01_ONCESI/shared/anagorev.js" "$TMP/eski/oyun-son/shared/anagorev.js"; cp "$KOK/test/kabul/a01/A01_ONCESI/js/npc-soz.js" "$TMP/eski/oyun-son/js/npc-soz.js"
-timeout 170 $NODE "$KOK/test/kabul/a01/P35_TEST/test/kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/p35_kabul.log" 2>&1 && sonuc "P35 görev kabulü (274)" GECTI || sonuc "P35 görev kabulü" KALDI
-timeout 120 $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/r5_kabul.log" 2>&1 && sonuc "R5 dönem politikası (40)" GECTI || sonuc "R5 dönem politikası" KALDI
+$BEKCI --cpu 60 --durgun $BD --tavan 3600 --ad p35_kabul -- $NODE "$KOK/test/kabul/a01/P35_TEST/test/kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/p35_kabul.log" 2>&1 && sonuc "P35 görev kabulü (274)" GECTI || sonuc "P35 görev kabulü" KALDI
+$BEKCI --cpu 60 --durgun $BD --tavan 3600 --ad r5_kabul -- $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/r5_kabul.log" 2>&1 && sonuc "R5 dönem politikası (40)" GECTI || sonuc "R5 dönem politikası" KALDI
 
 # 5) V51 entegrasyon birim testleri (kayıt göçü, i18n, Şatom eşlemesi …; ses_denetim: sahne/tetikleyici/düzey/dikiş/bellek, ffmpeg gerekir)
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
@@ -84,11 +90,13 @@ if [ "${1:-}" = tarayici ]; then
   SPORT2="${STIL_PORT:-8879}"; python3 -m http.server "$SPORT2" -d "$OYUN" >/dev/null 2>&1 & SRV2=$!; sleep 1
   PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 170 node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
   kill $SRV2 2>/dev/null
-  for r in sancak ocak; do timeout 175 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
+  # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
+  # Buradaki timeout değerleri yalnız yedek tavandır (Chromium sürekli CPU harcadığı için bekci.mjs CPU/çıktı bekçisi burada anlamsız).
+  for r in sancak ocak; do timeout 900 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
     node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
-  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
+  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 900 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
-  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" SPORT="${SPORT:-8896}" timeout 560 node "$KOK/test/tarayici/sunucu_kip.js" "$LOG/sunucu_kip.json" >"$LOG/sunucu_kip.txt" 2>&1 && sonuc "Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act)" GECTI || sonuc "Tarayıcı sunucu kipi" KALDI
+  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" SPORT="${SPORT:-8896}" timeout 1200 node "$KOK/test/tarayici/sunucu_kip.js" "$LOG/sunucu_kip.json" >"$LOG/sunucu_kip.txt" 2>&1 && sonuc "Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act)" GECTI || sonuc "Tarayıcı sunucu kipi" KALDI
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 120 node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
   # V51 ses denetimi: tarayıcının çözücüsüyle 22 ortam + kısa ezgi + sprite (.ogg/.m4a) ve motorun dikiş yumuşatması; müzik akışı döngü boşluğu ölçülür (kendi Range sunucusu)
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" PORT=8775 timeout 600 node "$KOK/test/tarayici/ses_dongu.js" "$LOG/ses_dongu.json" 4 >"$LOG/ses_dongu.txt" 2>&1 && sonuc "Tarayıcı ses döngüsü (çözme, dikiş)" GECTI || sonuc "Tarayıcı ses döngüsü" KALDI

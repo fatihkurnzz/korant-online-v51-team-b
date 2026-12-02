@@ -52,7 +52,7 @@ const sunucu = http.createServer((q, r) => {
     R.akis[id + x] = await p.evaluate(async ([url]) => {
       const ac = new AudioContext({ sampleRate: 48000 }); await ac.resume();
       const el = new Audio(); el.crossOrigin = 'anonymous'; el.src = url; el.loop = true; el.preload = 'auto';
-      const ok = await new Promise(r => { el.oncanplaythrough = () => r(true); el.onerror = () => r(false); setTimeout(() => r(false), 15000); });
+      const ok = await new Promise(r => { let son = Date.now(); const iz = setInterval(() => { if (Date.now() - son > 20000) { clearInterval(iz); r(false); } }, 1000); const bit = v => { clearInterval(iz); r(v); }; el.onprogress = el.onloadedmetadata = el.onloadeddata = () => { son = Date.now(); }; el.oncanplaythrough = () => bit(true); el.onerror = () => bit(false); }); // ilerleme tabanlı: 20 sn indirme/çözme olayı yoksa kaldı (DUZELTME.md)
       if (!ok) { ac.close(); return { hata: 'yüklenemedi/çözülemedi' }; }
       const src = ac.createMediaElementSource(el), sp = ac.createScriptProcessor(1024, 2, 2), g = ac.createGain(); g.gain.value = 0;
       const kay = []; let bas = null; sp.onaudioprocess = e => { const d = e.inputBuffer.getChannelData(0); kay.push(Float32Array.from(d)); };
