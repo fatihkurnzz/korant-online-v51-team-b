@@ -30,6 +30,19 @@ if (kip === 'tablo') {
   console.log(`| Yük ortalaması (koşu başı, 1 dk) | ${yuk(A)} | ${yuk(B)} | | |`);
   const hata = S => S.kosular.map(k => k[t]?.hata?.length ?? '—').join(' / ');
   console.log(`| Sayfa/konsol hatası | ${hata(A)} | ${hata(B)} | | |`);
+} else if (kip === 'fiziksel') {
+  // Kritik bayt: adımın hazır anına dek BİTEN, çizim türündeki (belge/betik/stil/görsel/yazı tipi) ve ses akışı isteklerinin aktarılan
+  // baytı (medyan koşu). Alt sınır = bayt / 200 000 B/sn (tanımlı iniş) + sıralı gidiş-dönüş sayısı × 150 ms.
+  const S = oku(a), TUR = new Set(['Document', 'Script', 'Stylesheet', 'Image', 'Font', 'Media', 'Fetch']);
+  const k = S.kosular.map(x => x[t]); const m = med(k.map(x => x.adim.karakter?.sure)); const K = k.find(x => x.adim.karakter?.sure === m);
+  const L = K.selale; const sat = [];
+  for (const [ad, rtt] of [['ilk_ekran', 3], ['karakter', 5], ['baskent', 6], ['savas', 8]]) {
+    const an = K.adim[ad]?.an; if (an == null) continue;
+    const bit = L.filter(r => r.son != null && r.son <= an && TUR.has(r.tur));
+    const bayt = bit.reduce((x, r) => x + r.bayt, 0);
+    sat.push({ adim: ad, hazir_ms: an, kritik_bayt: bayt, alt_sinir_ms: Math.round(bayt / 200 + rtt * 150), istek: bit.length });
+  }
+  console.log(JSON.stringify({ kaynak: a, tur: t, koşu_karakter_medyan: m, adimlar: sat }, null, 1));
 } else if (kip === 'kucult') {
   const S = oku(a);
   for (const tt of ['soguk', 'sicak']) {

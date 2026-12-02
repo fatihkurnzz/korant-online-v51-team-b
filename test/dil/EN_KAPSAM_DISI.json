@@ -6,7 +6,8 @@
   "js/kaplama-parts.js": "başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)",
   "js/ses-v51-harita.js": "NPC ses repliği altyazısı: ses yalnız TR'de çalar (npc-ses.js acik(): lang()==='tr'), EN'de gösterilmez",
   "js/npc-soz.js": "GPT NPC replikleri: EN'de gösterilmez (npc-soz.js lang()!=='tr' → null; P33 kuralı, çeviri gelene dek boş)",
-  "js/yukleme-metin.js": "yükleme ekranı metinleri: EN'de gösterilmez (yukleme-metin.js trMi(); P33 kuralı)"
+  "js/yukleme-metin.js": "yükleme ekranı metinleri: EN'de gösterilmez (yukleme-metin.js trMi(); P33 kuralı)",
+  "js/ikili-dizin.js": "üretilmiş ikili görsel dizini (anahtar → dosya yolu; görünmez) — tools/paket/paketle.mjs"
  },
  "dizgi": {
   "Gök": "ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)",
@@ -57,6 +58,7 @@
   "{0} · {1} tur {2} ms (taban {3} ms)": "sunucu denetim günlüğü satırı (oyuncuya gösterilmez; guard.js şüpheli savaş kaydı)",
   "{0}{1}{2} tur {3}{4}{5}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
   "{0} tur {1} kadar kalkan{2}": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
-  "kez": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)"
+  "kez": "describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)",
+  "[görsel] yetenek simgeleri yüklenemedi": "geliştirici konsol iletisi (ekranda görünmez)"
  }
 }
