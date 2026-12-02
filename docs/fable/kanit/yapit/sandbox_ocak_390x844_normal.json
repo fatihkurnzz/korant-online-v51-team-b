@@ -1,0 +1,247 @@
+{
+ "race": "ocak",
+ "boyut": "390x844",
+ "kip": "normal",
+ "mobil": true,
+ "adim": {
+  "acilis": 3.4,
+  "ortam": {
+   "ortam": "yapit",
+   "local": true,
+   "depo": {
+    "localStorage": {
+     "durum": "kalici",
+     "bellek": false
+    },
+    "sessionStorage": {
+     "durum": "kalici",
+     "bellek": false
+    }
+   },
+   "sunucuSatiri": "Ares Yerel kip –",
+   "kimlik": "Korant Online V51 · motor 91 · 1e2cf2b · SHA-256 2122b24ce1d1 · Yapıt derlemesi\nBu derleme hakkında",
+   "sw": false
+  },
+  "olustur": true,
+  "baskent": "ocak",
+  "depoSon": {
+   "depo": {
+    "localStorage": {
+     "durum": "kalici",
+     "bellek": false
+    },
+    "sessionStorage": {
+     "durum": "kalici",
+     "bellek": false
+    }
+   },
+   "kayit": 31134
+  },
+  "sw": 0
+ },
+ "menu": {
+  "canta": {
+   "r": "ok",
+   "pencere": "Çanta",
+   "modal": false,
+   "yapitNot": null,
+   "satir": false,
+   "yeniHata": 0
+  },
+  "harita": {
+   "r": "ok",
+   "pencere": "Otağ · Kragmir",
+   "modal": false,
+   "yapitNot": "Yerel kip: Başbuğ seçimi, ırk hazinesi ve bölge hâkimiyeti bu cihazdaki yerel dünyada yapay oyuncularla işler.",
+   "satir": false,
+   "yeniHata": 0
+  },
+  "gorev": {
+   "r": "ok",
+   "pencere": "Görevler",
+   "modal": false,
+   "yapitNot": null,
+   "satir": false,
+   "yeniHata": 0
+  },
+  "rehber": {
+   "r": "ok",
+   "pencere": "Ansiklopedi",
+   "modal": false,
+   "yapitNot": null,
+   "satir": false,
+   "yeniHata": 0
+  },
+  "sohbet": {
+   "r": "ok",
+   "pencere": "Sohbet",
+   "modal": false,
+   "yapitNot": "Yerel kip: mesajın kimseye gitmez; buradaki adlar ve yanıtlar oyunun yapay oyuncularıdır.",
+   "satir": false,
+   "yeniHata": 0
+  },
+  "ayarlar": {
+   "r": "ok",
+   "pencere": "Ayarlar",
+   "modal": false,
+   "yapitNot": null,
+   "satir": true,
+   "yeniHata": 0
+  },
+  "hakkinda": {
+   "satir": 41,
+   "sinif": [
+    "Tam çalışıyor",
+    "Yerel kipte çalışıyor",
+    "Artifact ortamında desteklenmiyor"
+   ],
+   "manifest": "40e3677e1114015c28a6fa3a8d262d751b86925d2bd1afc68d6980f440067633 · 458 dosya · 128.8 MiB",
+   "depo": "kalici"
+  }
+ },
+ "savas": {
+  "pve_vs": true,
+  "pve": {
+   "sonuc": true,
+   "sure_sn": 23.1,
+   "zafer": true,
+   "once": {
+    "lvl": 3,
+    "akce": 1500,
+    "battles": 0,
+    "rating": 1000,
+    "san": 0
+   },
+   "sonra": {
+    "lvl": 3,
+    "akce": 1607,
+    "battles": 1,
+    "rating": 1000,
+    "san": 0
+   }
+  },
+  "seviye": 15,
+  "meydan_rakip": 3,
+  "meydan_not": "Yerel kip: Meydan rakipleri yapay oyunculardır; puan bu cihazda tutulur.",
+  "meydan_vs": true,
+  "meydan": {
+   "sonuc": true,
+   "sure_sn": 39.7,
+   "zafer": false,
+   "once": {
+    "lvl": 15,
+    "akce": 1607,
+    "battles": 1,
+    "rating": 1000,
+    "san": 0
+   },
+   "sonra": {
+    "lvl": 15,
+    "akce": 1607,
+    "battles": 2,
+    "rating": 1000,
+    "san": 8
+   }
+  }
+ },
+ "ses": {
+  "baskent": {
+   "ctx": "running",
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent",
+   "media": [
+    {
+     "src": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+     "t": 15.3,
+     "paused": false
+    }
+   ],
+   "recent": [
+    "ui.tap",
+    "ui.tap",
+    "ui.toast",
+    "ui.tap",
+    "anvil.strike",
+    "ui.toast",
+    "ui.levelup",
+    "rar.1",
+    "ui.modal",
+    "ui.modalClose"
+   ],
+   "sfxDosya": [
+    "audio/v51/sfx.ogg"
+   ],
+   "akiyor": true
+  },
+  "savas": {
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m05_pve_farm",
+   "ctx": "running",
+   "media": [
+    {
+     "src": "audio/v51/muzik/m05_pve_farm.ogg",
+     "t": 3.21,
+     "paused": false
+    }
+   ],
+   "sesler": [
+    "ui.tap",
+    "ui.toast",
+    "anvil.strike",
+    "ui.levelup",
+    "rar.1",
+    "ui.modal",
+    "ui.modalClose",
+    "ui.open",
+    "bt.start",
+    "swing.sword",
+    "hit.sword",
+    "mob.death",
+    "bt.wave",
+    "mob.attack",
+    "hit.dagger",
+    "bt.crit",
+    "hero.hit",
+    "ui.ach",
+    "bt.victory",
+    "rar.0",
+    "bt.special"
+   ],
+   "sfxDosya": [
+    "audio/v51/sfx.ogg"
+   ]
+  }
+ },
+ "dil": {
+  "dil": "en",
+  "htmlLang": "en",
+  "baslik": "Settings",
+  "satir": "Korant Online V51 · motor 91 · 1e2cf2b · SHA-256 2122b24ce1d1 · Artifact buildAbout this build",
+  "sekme": [
+   "",
+   "Graphics",
+   "",
+   "Sound"
+  ],
+  "meydanNot": "Local mode: Arena opponents are AI players; rating is kept on this device."
+ },
+ "hata": {
+  "konsol": [],
+  "js": [],
+  "csp": [],
+  "ag": [],
+  "dis": [],
+  "http": []
+ },
+ "kesilen_ses_akisi": 0,
+ "ekran": [
+  "ocak_390x844_normal_03_baskent.jpg",
+  "ocak_390x844_normal_09_meydan_savas.jpg"
+ ],
+ "sunucu": {
+  "istek": 133,
+  "durum404": [],
+  "sorgu": 0,
+  "kok_disi": []
+ },
+ "sure_sn": 133.5,
+ "gecti": true
+}

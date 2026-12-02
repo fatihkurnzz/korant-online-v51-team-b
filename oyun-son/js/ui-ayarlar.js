@@ -184,7 +184,8 @@ const AY = {
       { id: 'erisim', label: 'Erişilebilirlik', small: 'Görme, duyma, dokunma', pre: tico(ICON.erisim) }, { id: 'dil', label: 'Dil', small: LANGS[lang()].name, pre: tico(ICON.dil) }, { id: 'notif', label: 'Bildirimler', small: 'Kategoriler', pre: tico(ICON.notif) }, { id: 'acc', label: 'Hesap', small: 'Kimlik, profil', pre: tico(ICON.acc) }];
   },
   load: async tab => (tab === 'acc' ? (await run('settings.view')) || {} : {}),
-  render: tab => { const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}</div>`; queueMicrotask(() => { syncSes(); syncTabs(); }); return h; },
+  // Yapıt derlemesi (tools/yapit): derleme kimliği satırı + "Bu derleme hakkında"; ana yayında window.__KORANT_YAPIT tanımsız → boş
+  render: tab => { const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}${window.__KORANT_YAPIT?.satir?.() || ''}</div>`; queueMicrotask(() => { syncSes(); syncTabs(); }); return h; },
 };
 // Sekmelerin küçük yazısı (etkin kademe, ses yüzdesi, dil) sayfa her çizildiğinde tazelenir
 function syncTabs() { if (cur() !== AY) return; const T = AY.tabs; for (const b of win.querySelectorAll('.tabs button')) { const x = T.find(y => y.id === b.dataset.id), s = b.querySelector('small'); if (x && s && s.textContent !== x.small) s.textContent = x.small; } }

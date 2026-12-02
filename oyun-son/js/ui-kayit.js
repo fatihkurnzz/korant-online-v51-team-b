@@ -34,6 +34,10 @@ export function kayitKarti() {
       if (k === 'yedek') { if (!kayitKarar('yedek')) { not = 'Yedek yüklenemedi.'; ciz(); } return; }
       if (k === 'aktar') {
         const ham = kayitHam(S.anahtar) || ''; const ad = `korant-kayit-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+        // Yapıt derlemesi (Claude Artifact): sayfanın başlattığı indirme ortamca reddedilir ve hata vermez → "indirildi" demek yalan olur;
+        // yalnız panoya kopya denenir, sonucu dürüstçe yazılır (metin yapıt betiğinde). Ana yayında window.__KORANT_YAPIT tanımsız.
+        const Y = window.__KORANT_YAPIT;
+        if (Y?.kayitAktar) { Y.kayitAktar(ham).then(m => { not = m; ciz(); }); return; }
         const d = indir(ad, ham); navigator.clipboard?.writeText(ham).catch(() => {});
         not = d ? `Kayıt “${ad}” olarak indirildi (${Math.round(ham.length / 1024)} KB); panoya da kopyalandı.` : 'İndirme açılamadı; kayıt panoya kopyalandı.';
         return ciz();

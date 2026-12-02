@@ -1,0 +1,157 @@
+{
+ "dosya": 458,
+ "bayt": 135033354,
+ "MiB": 128.78,
+ "en_buyuk": [
+  "js/esya2.js",
+  4.41
+ ],
+ "manifest_sha256": "b202e4801a4c9c2cbd74184c1da52bf5cd254e2c902069589dc70e3b3606e2db",
+ "kimlik": {
+  "tur": "Yapıt derlemesi",
+  "surum": "V51 · motor 91",
+  "commit": "7f702e5",
+  "commit_tam": "7f702e5fda67b3a818724370765583dcbf0372ed",
+  "kaynak_sha256": "2122b24ce1d16c4cd5674c7acd4d5f9ffab5971f9ed6c7f211a7996e6ce1a556",
+  "kaynak_kisa": "2122b24ce1d1",
+  "kaynak_dosya": 445
+ },
+ "tur": {
+  "json": {
+   "dosya": 6,
+   "MiB": 4.89
+  },
+  "mp3": {
+   "dosya": 4,
+   "MiB": 5.11
+  },
+  "ogg": {
+   "dosya": 47,
+   "MiB": 19.54
+  },
+  "m4a": {
+   "dosya": 43,
+   "MiB": 26.38
+  },
+  "css": {
+   "dosya": 3,
+   "MiB": 1.78
+  },
+  "txt": {
+   "dosya": 1,
+   "MiB": 0.01
+  },
+  "woff2": {
+   "dosya": 10,
+   "MiB": 0.19
+  },
+  "png": {
+   "dosya": 15,
+   "MiB": 0.21
+  },
+  "bin": {
+   "dosya": 17,
+   "MiB": 2.1
+  },
+  "webp": {
+   "dosya": 231,
+   "MiB": 16.87
+  },
+  "jpg": {
+   "dosya": 1,
+   "MiB": 0.57
+  },
+  "html": {
+   "dosya": 1,
+   "MiB": 0.02
+  },
+  "js": {
+   "dosya": 79,
+   "MiB": 50.98
+  }
+ },
+ "ses": {
+  "dosya": 94,
+  "tek_bicimli": []
+ },
+ "partiler": [
+  {
+   "parti": "parti_1.json",
+   "dosya": 244,
+   "MiB": 59.85
+  },
+  {
+   "parti": "parti_2.json",
+   "dosya": 181,
+   "MiB": 59.08
+  },
+  {
+   "parti": "parti_3.json",
+   "dosya": 33,
+   "MiB": 9.85
+  }
+ ],
+ "import_haritasi": {
+  "giris": 226,
+  "eksik": 0
+ },
+ "metin": {
+  "dosya": 89,
+  "surum_sorgusu": 0,
+  "kok_mutlak": 0,
+  "dis_adres": 0,
+  "api_dizesi": 9,
+  "api_not": "/api/* yalnız sunucu arka ucunun (js/api.js remote) dizeleri; yerel kipte çağrılmaz (backend = local)"
+ },
+ "basvuru": {
+  "ana_yayin_dosya": 445,
+  "eksik": 0,
+  "bilincli_istisna": 1,
+  "yapitta_olmayan_ana_yayin_dosyasi": [],
+  "yapita_ozgu": [
+   "MANIFEST_SHA256.json",
+   "js/yk/js_api.js",
+   "js/yk/js_audio.js",
+   "js/yk/js_combat.js",
+   "js/yk/js_engine3d.js",
+   "js/yk/js_i18n.js",
+   "js/yk/js_savas_birim2d.js",
+   "js/yk/js_ses_v51_harita.js",
+   "js/yk/js_ui_battle.js",
+   "js/yk/js_ui_core.js",
+   "js/yk/js_yaratik2d.js",
+   "js/yk/shared_battle.js",
+   "kimlik.json",
+   "yapit/ortam.js"
+  ]
+ },
+ "gizli": {
+  "taranan_metin": 90,
+  "desen": [
+   "özel anahtar",
+   "AWS anahtarı",
+   "GitHub jetonu",
+   "Slack jetonu",
+   "OpenAI/Anthropic anahtarı",
+   "Google API anahtarı",
+   "JWT",
+   "parola ataması",
+   "bağlantı dizesi",
+   "DATABASE_URL",
+   "e-posta",
+   "kişisel yol",
+   "iç ağ adresi",
+   "localhost adresi"
+  ],
+  "bulgu": 0,
+  "zararsiz": [],
+  "zararsiz_sayi": 0,
+  "sunucu_dosyasi": 0
+ },
+ "yeniden_uretim": {
+  "ayni": true,
+  "fark": []
+ },
+ "hata": [],
+ "gecti": true
+}

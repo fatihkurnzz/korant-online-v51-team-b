@@ -21,6 +21,10 @@ const KEY = 'dd_server';
 const STATE = { aktif: 'Aktif', kapali: 'Kapalı' }, POP = { yuksek: 'Yüksek', orta: 'Orta', dusuk: 'Düşük' };
 const g2 = () => document.documentElement.classList.contains('giris2'); // ?giris=0 / dd_giris=0 → eski görünüş
 const pickable = s => s.state === 'aktif';
+// Yapıt derlemesi (Claude Artifact; tools/yapit, docs/fable/YAPIT_DERLEMESI.md): sunucu yok, oyun yerel kipte çalışır. window.__KORANT_YAPIT
+// yalnız o derlemede tanımlıdır: sunucu satırı "Aktif/Yüksek" yerine yerel kipi gösterir, altına derleme kimliği satırı eklenir
+// (metinler ve dil yapıt betiğindedir). Ana yayında tanımsızdır → bu ekran bayt bayt eskisi gibi çizilir.
+const YAPIT = () => window.__KORANT_YAPIT || null;
 /** Giriş formunun göstereceği sunucu adı: seçilen sunucu çalışmıyorsa (Zeus/Hera) giriş Ares'e yönlenir. */
 export function serverName() {
   let id = null; try { id = localStorage.getItem(KEY); } catch {}
@@ -46,7 +50,7 @@ export async function showStart() {
       if (g2()) return drawG2();
       foot.innerHTML = `<div class="ld-start"><div class="ld-srv"><small>Sunucu</small>${SERVERS.map(s =>
         `<button type="button" class="ld-sv ${s.id === sel ? 'on' : ''}" data-s="${s.id}"><b>${s.name}</b><i>${s.state}</i></button>`).join('')}</div>
-        <button type="button" class="ld-go">${label}</button></div><div class="ld-note"></div>`;
+        <button type="button" class="ld-go">${label}</button></div><div class="ld-note">${YAPIT()?.sunucuNotu?.() || ''}</div>${YAPIT()?.satir?.() || ''}`;
       foot.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => { sel = b.dataset.s; draw(); }));
       foot.querySelector('.ld-go').onclick = () => {
         try { localStorage.setItem(KEY, sel); } catch {}
@@ -68,18 +72,18 @@ export async function showStart() {
       L.style.setProperty('--sv-panel', `url(data:image/webp;base64,${PNG.panel})`); L.style.setProperty('--sv-btn', `url(data:image/webp;base64,${PNG.btn})`);
       startFx(L);
       const row = s => `<button type="button" class="sv-row ${s.id === sel ? 'on' : 'off'} ${s.state}" role="radio" aria-checked="${s.id === sel}" ${pickable(s) ? '' : 'aria-disabled="true" tabindex="-1"'} data-s="${s.id}">
-        <b translate="no"><i class="sv-dot" aria-hidden="true"></i>${s.name}</b><span class="sv-st">${STATE[s.state]}</span><span class="sv-pop ${s.pop || 'yok'}">${s.pop ? POP[s.pop] : '–'}</span></button>`;
+        <b translate="no"><i class="sv-dot" aria-hidden="true"></i>${s.name}</b>${YAPIT() ? YAPIT().sunucuSatiri() : `<span class="sv-st">${STATE[s.state]}</span><span class="sv-pop ${s.pop || 'yok'}">${s.pop ? POP[s.pop] : '–'}</span>`}</button>`;
       foot.innerHTML = `<div class="sv-logo" role="img" aria-label="Korant Online"></div>
         <section class="sv-panel" aria-labelledby="svh"><h2 id="svh" class="sv-head">Sunucu Seçimi</h2><div class="sv-in">
           <div class="sv-list" role="radiogroup" aria-labelledby="svh">${SERVERS.map(row).join('')}</div>
-          <p class="sv-note" aria-live="polite"></p></div></section>
-        <button type="button" class="sv-go"><span lang="tr">Oyuna gir</span></button><div class="ld-note"></div>`;
+          <p class="sv-note" aria-live="polite">${YAPIT()?.sunucuNotu?.() || ''}</p></div></section>
+        <button type="button" class="sv-go"><span lang="tr">Oyuna gir</span></button><div class="ld-note"></div>${YAPIT()?.satir?.() || ''}`;
       const note = foot.querySelector('.sv-note');
       foot.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => {
         const s = SERVERS.find(x => x.id === b.dataset.s);
         if (!pickable(s)) { note.textContent = 'Bu sunucu kapalı.'; return; }
         sel = s.id; foot.querySelectorAll('[data-s]').forEach(x => { const on = x.dataset.s === sel; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
-        note.textContent = s.real ? '' : 'Bu sunucu yakında açılıyor; giriş Ares\'e yönlenir.';
+        note.textContent = s.real ? (YAPIT()?.sunucuNotu?.() || '') : 'Bu sunucu yakında açılıyor; giriş Ares\'e yönlenir.';
       }));
       foot.querySelector('.sv-go').onclick = go;
       foot.querySelector('.sv-list').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
