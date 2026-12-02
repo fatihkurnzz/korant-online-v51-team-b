@@ -90,11 +90,13 @@ if [ "${1:-}" = tarayici ]; then
   SPORT2="${STIL_PORT:-8879}"; python3 -m http.server "$SPORT2" -d "$OYUN" >/dev/null 2>&1 & SRV2=$!; sleep 1
   PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 170 node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
   kill $SRV2 2>/dev/null
-  for r in sancak ocak; do timeout 175 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
+  # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
+  # Buradaki timeout değerleri yalnız yedek tavandır (Chromium sürekli CPU harcadığı için bekci.mjs CPU/çıktı bekçisi burada anlamsız).
+  for r in sancak ocak; do timeout 900 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
     node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
-  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
+  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 900 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
-  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" SPORT="${SPORT:-8896}" timeout 560 node "$KOK/test/tarayici/sunucu_kip.js" "$LOG/sunucu_kip.json" >"$LOG/sunucu_kip.txt" 2>&1 && sonuc "Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act)" GECTI || sonuc "Tarayıcı sunucu kipi" KALDI
+  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" SPORT="${SPORT:-8896}" timeout 1200 node "$KOK/test/tarayici/sunucu_kip.js" "$LOG/sunucu_kip.json" >"$LOG/sunucu_kip.txt" 2>&1 && sonuc "Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act)" GECTI || sonuc "Tarayıcı sunucu kipi" KALDI
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 120 node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
   # V51 ses denetimi: tarayıcının çözücüsüyle 22 ortam + kısa ezgi + sprite (.ogg/.m4a) ve motorun dikiş yumuşatması; müzik akışı döngü boşluğu ölçülür (kendi Range sunucusu)
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" PORT=8775 timeout 600 node "$KOK/test/tarayici/ses_dongu.js" "$LOG/ses_dongu.json" 4 >"$LOG/ses_dongu.txt" 2>&1 && sonuc "Tarayıcı ses döngüsü (çözme, dikiş)" GECTI || sonuc "Tarayıcı ses döngüsü" KALDI

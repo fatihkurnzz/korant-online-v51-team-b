@@ -10,7 +10,9 @@ const PORT = process.env.PORT || 8802, URL = `http://localhost:${PORT}/`, OUT = 
   const b = await chromium.launch(); const ctx = await b.newContext({ serviceWorkers: 'block' });
   const kurallar = async (sayfa, gorselEkle) => {
     const p = await ctx.newPage(); await p.route(/\.js(\?|$)/, r => r.abort());
-    await p.goto(URL + sayfa, { waitUntil: 'load' });
+    // yükleme ilerleme tabanlı (DUZELTME.md): sabit 30 sn gezinme sınırı yok; 30 sn hiçbir istek bitmezse kaldı
+    let son = Date.now(); p.on('requestfinished', () => { son = Date.now(); }); p.on('requestfailed', () => { son = Date.now(); });
+    let iz; await Promise.race([p.goto(URL + sayfa, { waitUntil: 'load', timeout: 0 }), new Promise((_, no) => { iz = setInterval(() => { if (Date.now() - son > 30000) no(new Error(`ASKI: ${sayfa} yüklenirken 30 sn hiçbir istek bitmedi`)); }, 1000); })]).finally(() => clearInterval(iz));
     const R = await p.evaluate(async paket => {
       const sonuc = []; let degiskenSayisi = 0;
       // paket: pk-stil metnindeki var(--ddg-N) → pk-gorsel'deki asıl url(data:…); tarayıcı bu metni pk-stil adresini taban alarak ayrıştırır

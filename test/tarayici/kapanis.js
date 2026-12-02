@@ -80,7 +80,9 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
     await C(`async C => { await C.ACT.stage({ id: '1-1' }); }`); await p.waitForTimeout(3000);
     rap.ekran.Savas_VS = { tr: await p.evaluate(TRTOPLA) }; await cek('Savas_VS');
     await C(`C => C.ACT.vsStart()`);
-    let son = false; for (let i = 0; i < 240 && !son; i++) { await p.waitForTimeout(1000); son = await p.evaluate(() => !!document.querySelector('.p25bres')); if (i === 6) await cek('Savas_Ici'); }
+    await p.waitForTimeout(6000); await cek('Savas_Ici');
+    const IL = require('./ilerleme.js'), I = { kare: () => p.evaluate(() => window.DD_GFX?.frameNo?.() ?? null), ekran: () => p.evaluate(() => ({ savas: document.querySelector('#bwho')?.innerText || '', sonuc: !!document.querySelector('.p25bres') })) };
+    const bek = await IL.savasSonu(p, I, { ad: 'savaş 1-1' }); const son = bek.tamam; if (!son) rap.savasBekleme = bek; // ilerleme tabanlı (DUZELTME.md): 240 sn duvar saati yerine
     await p.waitForTimeout(2500); rap.savasSonuc = son; rap.ekran.Savas_Sonuc = { tr: await p.evaluate(TRTOPLA) }; await cek('Savas_Sonuc');
     // savaş kaydı: sonuç ekranının "Savaş dökümü" (ACT.repLog; reportAside'ın hazırladığı son savaş) — tur tur olay satırları
     cur = 'dokum'; rap.ekran.Savas_Dokumu = { r: await C(`C => C.ACT.repLog()`) }; await p.waitForTimeout(2500);

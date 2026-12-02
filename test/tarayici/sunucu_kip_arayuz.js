@@ -7,7 +7,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const out = process.argv[2] || 'sunucu_kip_arayuz.json'; const SPORT = +(process.env.SPORT || 8897);
 const PVE_N = +(process.env.PVE_N ?? 4), ARENA_N = +(process.env.ARENA_N ?? 2), ASKI_S = +(process.env.ASKI_S || 90);
-const KOK = path.resolve(__dirname, '..', '..');
+const KOK = path.resolve(__dirname, '..', '..'); const IL = require('./ilerleme.js'); // Meydan listesi koşul+ilerleme tabanlı; yeniden başlatmada sayfa about:blank (DUZELTME.md)
 (async () => {
   const { spawn } = require('child_process'); const os = require('os');
   const { FileStore } = await import(path.join(KOK, 'sunucu/store-file.mjs'));
@@ -18,12 +18,13 @@ const KOK = path.resolve(__dirname, '..', '..');
   const baslat = async () => { cocuk = spawn(process.execPath, [path.join(KOK, 'sunucu/sunucu.mjs')], { env: { ...process.env, PORT: String(SPORT), DD_FILE: DOSYA, DD_SWEEP_MS: '5000' }, stdio: ['ignore', 'pipe', 'pipe'] });
     cocuk.stderr.on('data', d => R.sunucu_stderr = ((R.sunucu_stderr || '') + d).slice(-600));
     await new Promise((ok, no) => { const t = setTimeout(() => no(new Error('sunucu açılmadı')), 30000); cocuk.stdout.on('data', d => { if (/http:\/\/localhost/.test(String(d))) { clearTimeout(t); ok(); } }); cocuk.on('exit', c => no(new Error('sunucu çıktı ' + c))); }); };
+  const sunucuCpu = () => { try { const f = fs.readFileSync(`/proc/${cocuk.pid}/stat`, 'utf8').split(') ')[1].split(' '); return +f[11] + +f[12]; } catch { return null; } };
   const durdur = async () => { if (!cocuk) return; const c = cocuk; cocuk = null; c.kill('SIGTERM'); await new Promise(ok => { c.on('exit', ok); setTimeout(ok, 5000); }); };
   const base = `http://localhost:${SPORT}`;
   await baslat();
   const b = await chromium.launch(); let kod = 1;
   try {
-    const ctx = await b.newContext({ viewport: { width: 880, height: 406 } }); const p = await ctx.newPage();
+    const ctx = await b.newContext({ viewport: { width: 880, height: 406 } }); const p = await ctx.newPage(); const I = IL.kur(p); await I.hazir; let apiYanit = 0; p.on('response', r => { if (r.url().includes('/api/')) apiYanit++; });
     p.on('pageerror', e => R.err.push('JS: ' + e.message.slice(0, 200)));
     p.on('console', m => { if (m.type() === 'error') R.err.push('C: ' + m.text().slice(0, 200)); });
     const istek = new Map();
@@ -73,14 +74,15 @@ const KOK = path.resolve(__dirname, '..', '..');
     for (let i = 0; i < PVE_N; i++) await uiSavas('pve' + (i + 1), `async C => { await C.ACT.stage({ id: '1-1' }); }`);
     if (ARENA_N > 0) {
       // Meydan için Sv. 50 kayıt yaması (dev.* sunucuda kapalı): sunucu durdurulur, depo yamalanır, yeniden açılır
-      await durdur(); const st = await new FileStore(DOSYA).init(); const pid = await charCurrent(st, 'u:' + user);
+      await p.goto('about:blank'); await durdur(); const st = await new FileStore(DOSYA).init(); // yeniden başlatma penceresinde sayfa yoklamasın const pid = await charCurrent(st, 'u:' + user);
       { const r = await st.byId(pid); r.state.lvl = 50; r.state.xp = 0; r.state.akce += 200000; r.state.createdAt -= 10 * 86400000; r.state.battle = null; if (!(await st.commit([{ t: 'player', id: pid, state: r.state, ver: r.ver }]))) throw new Error('yama yazılamadı'); st.flush(); }
       await baslat();
-      await p.reload(); await p.waitForTimeout(2500); await tk('.ld-go', 30000); await p.waitForTimeout(1500); await tk('.sv-go', 6000);
+      await p.goto(base + '/'); await p.waitForTimeout(2500); await tk('.ld-go', 30000); await p.waitForTimeout(1500); await tk('.sv-go', 6000);
       await tk('#tkenter', 30000); await p.waitForTimeout(6000); await kapat(); await p.waitForTimeout(3000);
       for (let i = 0; i < ARENA_N; i++) {
-        await C(`async C => { await C.ACT.meydan({ tab: 'fight' }); }`); await p.waitForTimeout(3000);
-        if (!(await C(`(C, A) => (A.S.arena?.opp || []).length`))) { R.savaslar.push({ ad: 'arena' + (i + 1), bitti: false, neden: 'rakip yok' }); continue; }
+        await C(`async C => { C.ACT.meydan({ tab: 'fight' }); }`).catch(() => {});
+        const rb = await IL.bekle({ ad: 'arena rakip listesi', tavanSn: 900, kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length`), sinyaller: { sunucu: { oku: async () => `${sunucuCpu()}|${apiYanit}`, esikSn: 45 } }, kanit: () => I.ekran() });
+        if (!rb.tamam) { R.savaslar.push({ ad: 'arena' + (i + 1), bitti: false, neden: 'rakip listesi gelmedi', bekleme: rb }); continue; }
         await uiSavas('arena' + (i + 1), `C => C.ACT.arenaVs({ i: 0 })`);
       }
     }
