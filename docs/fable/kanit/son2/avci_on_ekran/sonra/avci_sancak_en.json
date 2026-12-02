@@ -1,0 +1,125 @@
+[
+ {
+  "ad": "avci_sancak_en_667x375",
+  "r": "ok",
+  "rota": [
+   48,
+   214,
+   570,
+   240
+  ],
+  "vw": 667,
+  "vh": 375,
+  "opak": "rgb(26, 21, 25)",
+  "zincir": [
+   "section#page.page h270 sh483 oy:auto d:flex fl:1 1 0%",
+   "div.wbody h270 sh270 oy:visible d:flex fl:1 1 0%",
+   "div.frame h351 sh315 oy:visible d:flex fl:0 1 auto",
+   "div#win.win.full h375 sh375 oy:visible d:block fl:0 1 auto"
+  ],
+  "alt": [
+   48,
+   292,
+   570,
+   52
+  ],
+  "kart": [
+   48,
+   86,
+   570,
+   120
+  ],
+  "cakisan": [
+   "div.scrim «» 91820px²",
+   "button.btn.vs2-b2 «Auto» 2513px²",
+   "button.btn.red «Start» 5184px²"
+  ],
+  "ortulu": [
+   "rota düğmesi «Marks 1: Tarantula, Pincers sc» ← div.vbtns.vs2-alt",
+   "rota düğmesi «Marks 2: Mudman, Sand Man +9» ← button.btn.red"
+  ],
+  "err": []
+ },
+ {
+  "ad": "avci_sancak_en_880x406",
+  "r": "ok",
+  "rota": [
+   53,
+   218,
+   775,
+   201
+  ],
+  "vw": 880,
+  "vh": 406,
+  "opak": "rgb(26, 21, 25)",
+  "zincir": [
+   "section#page.page h297 sh429 oy:auto d:flex fl:1 1 0%",
+   "div.wbody h297 sh297 oy:visible d:flex fl:1 1 0%",
+   "div.frame h382 sh346 oy:visible d:flex fl:0 1 auto",
+   "div#win.win.full h406 sh406 oy:visible d:block fl:0 1 auto"
+  ],
+  "alt": [
+   53,
+   323,
+   775,
+   52
+  ],
+  "kart": [
+   53,
+   90,
+   775,
+   120
+  ],
+  "cakisan": [
+   "div.scrim «» 145662px²",
+   "button.btn.vs2-b2 «Auto» 2513px²",
+   "button.btn.red «Start» 5184px²"
+  ],
+  "ortulu": [
+   "rota düğmesi «Marks 1: Tarantula, Pincers sc» ← div.vbtns.vs2-alt",
+   "rota düğmesi «Marks 2: Mudman, Sand Man +9» ← button.btn.vs2-b2"
+  ],
+  "err": []
+ },
+ {
+  "ad": "avci_sancak_en_390x844_dokunmatik",
+  "r": "ok",
+  "rota": [
+   -25,
+   52,
+   201,
+   740
+  ],
+  "vw": 390,
+  "vh": 844,
+  "opak": "rgb(26, 21, 25)",
+  "zincir": [
+   "section#page.page h774 sh429 oy:auto d:flex fl:1 1 0%",
+   "div.wbody h774 sh285 oy:visible d:flex fl:1 1 0%",
+   "div.frame h810 sh330 oy:visible d:flex fl:0 1 auto",
+   "div#win.win.full h844 sh390 oy:visible d:block fl:0 1 auto"
+  ],
+  "alt": [
+   31,
+   52,
+   52,
+   740
+  ],
+  "kart": [
+   184,
+   52,
+   120,
+   740
+  ],
+  "cakisan": [
+   "div.scrim «» 130281px²",
+   "button.btn.vs2-b2 «Auto» 2513px²",
+   "button.btn.red «Start» 5184px²"
+  ],
+  "ortulu": [
+   "rota düğmesi «Marks 1: Tarantula, Pincers sc» ← div.vbtns.vs2-alt",
+   "rota düğmesi «Marks 2: Mudman, Sand Man +9» ← div.vbtns.vs2-alt"
+  ],
+  "err": []
+ }
+]

@@ -323,3 +323,27 @@ html.lang-en[data-faction] #win .kb-sub { white-space: normal !important; text-o
 /* Savaş öncesi kart adı ve seviye satırı: İngilizce adlar ('Elite Small bandicoot') 2 satıra sığmıyordu → 11 px, 3 satıra kadar */
 html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl b { font-size: 11px !important; letter-spacing: 0 !important; -webkit-line-clamp: 3 !important; }
 html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl small { -webkit-line-clamp: 3 !important; max-height: 3.8em !important; }
+/* son2 (2026-12-02, docs/fable/SON_DUZELTMELER.md 3): Avcı Seferi ön ekranı. Kök neden: ek satırlı VS düzeni (p23-savas.css "ek satırlı
+   (boss) VS sığsın") kart alanını 150 px ızgara satırına sabitleyip kutusunu daraltılabilir bırakıyor (flex:0 1 150px; min-height:0).
+   Av rotası kutusu (3 satır × 2 düğme + açıklama) sayfaya sığmayınca .vs2 kutusu küçülüyor, 150 px'lik kartlar ise kutudan taşıp yarı
+   saydam rota kutusunun ALTINDA kalıyordu ("Karakter" düğmesi örtülü). Düzeltme: Avcı ekranında kart alanı küçülmez (sabit yükseklik),
+   rota kutusu donuk zeminli sıkı ızgara (etiket + iki iz düğmesi), sayfa dikey kayar ve eylem şeridi (Oto/Başla) altta yapışık kalır. */
+html[data-faction] #win[data-scr="vs"] #page.page:has(.avci-rota) { overflow-y: auto !important; overflow-x: hidden !important; gap: 8px !important; padding-bottom: 0 !important; } /* alt dolgu 0: yapışık şeridin altında kayan içerik görünmesin */
+html.p23:root[data-faction] #win[data-scr="vs"] #page.page:has(.avci-rota) .vs2.vs2, html[data-faction] #win[data-scr="vs"] #page.page:has(.avci-rota) .vs2.vs2 {
+  flex: 0 0 auto !important; height: 150px !important; min-height: 150px !important; grid-template-rows: 150px !important; }
+html[data-faction] #win[data-scr="vs"] #page .hint.avci-rota { flex: 0 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 6px; align-items: center; margin: 0; padding: 6px 8px; font-size: 11px; line-height: 1.25; background: #1a1519 !important; border: 1px solid #c9a45c55; border-radius: 4px; color: #e9e1d3; }
+html[data-faction] #win[data-scr="vs"] #page .hint.avci-rota > b, html[data-faction] #win[data-scr="vs"] #page .hint.avci-rota > small { grid-column: 1 / -1; }
+html[data-faction] #win[data-scr="vs"] #page .hint.avci-rota > div { display: contents; }
+html[data-faction] #win[data-scr="vs"] #page .hint.avci-rota > div > b { white-space: nowrap; }
+html[data-faction] #win[data-scr="vs"] #page .hint.avci-rota .btn { min-width: 0; min-height: 32px; height: auto !important; margin: 0 !important; padding: 4px 8px !important; font-size: 11px !important;
+  line-height: 1.2 !important; white-space: normal !important; text-align: left; overflow-wrap: anywhere; }
+html[data-faction] #win[data-scr="vs"] #page:has(.avci-rota) .vbtns.vs2-alt { position: sticky !important; bottom: 0 !important; z-index: 3; }
+/* kısa ekranlar (667×375, 880×406 ve döndürülmüş telefon): kart alanı 120 px, eylem şeridi 52 px — rota kutusunun ilk satırı ilk bakışta görünür */
+@media (max-height: 430px), (max-width: 430px) {
+  html.p23:root[data-faction] #win[data-scr="vs"] #page.page:has(.avci-rota) .vs2.vs2, html[data-faction] #win[data-scr="vs"] #page.page:has(.avci-rota) .vs2.vs2 {
+    height: 120px !important; min-height: 120px !important; grid-template-rows: 120px !important; }
+  html[data-faction] #win[data-scr="vs"] #page:has(.avci-rota) .vbtns.vs2-alt { min-height: 52px !important; padding-top: 5px !important; padding-bottom: 5px !important; }
+  html[data-faction] #win[data-scr="vs"] #page:has(.avci-rota) .vbtns.vs2-alt .btn { height: 36px !important; }
+  html.p23:root[data-faction] #win[data-scr="vs"] #page.page:has(.avci-rota) .vs2 .vs2-img.vs2-img { top: 2px !important; bottom: 40px !important; height: calc(100% - 42px) !important; } /* kahraman çizimi ad levhasının altında kaybolmasın */
+}
