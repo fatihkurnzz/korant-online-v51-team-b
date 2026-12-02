@@ -154,6 +154,10 @@ for (const m of MATRIS) {
   console.log(JSON.stringify(T[T.length - 1]));
 }
 srv.kill();
-fs.writeFileSync(path.join(KANIT, 'dogrulama_tarayici.json'), JSON.stringify({ kimlik: man.kimlik, manifest_sha256: B.manifest_sha256, sonuc: T }, null, 1) + '\n');
+// YAPIT_MATRIS ile kısmi koşu: aynı derlemenin (manifest özeti aynı) önceki sonuçlarıyla birleştirilir (anahtar: halk+boyut+kip)
+const TJ = path.join(KANIT, 'dogrulama_tarayici.json'); let onceki = null; try { onceki = JSON.parse(fs.readFileSync(TJ, 'utf8')); } catch { }
+const anahtar = x => `${x.race}:${x.boyut}:${x.kip}`;
+const birlesik = onceki && onceki.manifest_sha256 === B.manifest_sha256 ? [...onceki.sonuc.filter(x => !T.some(y => anahtar(y) === anahtar(x))), ...T] : T;
+fs.writeFileSync(TJ, JSON.stringify({ kimlik: man.kimlik, manifest_sha256: B.manifest_sha256, sonuc: birlesik }, null, 1) + '\n');
 const tg = T.every(x => x.gecti); console.log(JSON.stringify({ tarayici: tg ? 'GEÇTİ' : 'KALDI', kosu: T.length, gecen: T.filter(x => x.gecti).length }));
 process.exit(B.gecti && tg ? 0 : 1);

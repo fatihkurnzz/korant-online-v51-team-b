@@ -55,7 +55,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     const g = await bekleSec(['.sv-go', '.ld-go'], { ad: 'giriş düğmesi' }); R.adim.acilis = g.tamam ? sn() : g;
     R.adim.ortam = await ev(() => ({ ortam: window.__KORANT_ORTAM, local: window.DD_LOCAL, depo: window.__KORANT_YAPIT?.depo, sunucuSatiri: document.querySelector('.sv-row')?.innerText?.replace(/\s+/g, ' '), kimlik: document.querySelector('#loading .yapit-satir')?.innerText, sw: !!navigator.serviceWorker?.controller }).valueOf()).catch(e => ({ hata: e.message }));
     await cek('01_acilis');
-    await F.click(g.deger || '.sv-go'); // gerçek tıklama: kullanıcı etkileşimi (ses kilidi açılır)
+    await F.click(g.deger || '.sv-go', { force: true }); // gerçek tıklama (kullanıcı etkileşimi: ses kilidi açılır). force: düğme nabız canlandırmasıyla sürekli hareket eder (Playwright 'kararlı değil' der)
     // ---- 2) karakter oluşturma ----
     const ol = await bekleSec('[data-o="race"]', { ad: 'karakter oluşturma' }); R.adim.olustur = ol.tamam;
     await IL.bekle({ ad: 'ırk seçimi', tavanSn: 120, kosul: () => ev(r => { const b = [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0]; if (!b) return false; b.click(); return true; }, race) });
@@ -86,7 +86,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
         if (ad !== 'ayarlar') await kapat();
       }
       // "Bu derleme hakkında": Ayarlar'daki satırdan gerçek tıklama
-      await F.click('#win .yapit-satir [data-yapit="hakkinda"]').catch(e => (R.menu.hakkinda_tik = e.message.slice(0, 80)));
+      await F.click('#win .yapit-satir [data-yapit="hakkinda"]', { force: true }).catch(e => (R.menu.hakkinda_tik = e.message.slice(0, 80)));
       await p.waitForTimeout(2000);
       R.menu.hakkinda = await ev(() => { const p = document.getElementById('yapit-panel'); return p ? { satir: p.querySelectorAll('tbody tr').length, sinif: [...new Set([...p.querySelectorAll('.yp-c')].map(x => x.textContent))], manifest: document.getElementById('yp-man')?.textContent, depo: p.querySelector('dd.yp-uyari') ? 'bellek' : 'kalici' } : null; });
       await cek('05_hakkinda'); await kapat(); await p.waitForTimeout(500);
