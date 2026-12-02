@@ -1,0 +1,35 @@
+{
+ "kaynak": "/tmp/np/olc/sonra_sik.json",
+ "tur": "soguk",
+ "koşu_karakter_medyan": 17916,
+ "adimlar": [
+  {
+   "adim": "ilk_ekran",
+   "hazir_ms": 4811,
+   "kritik_bayt": 689474,
+   "alt_sinir_ms": 3897,
+   "istek": 8
+  },
+  {
+   "adim": "karakter",
+   "hazir_ms": 22751,
+   "kritik_bayt": 3167760,
+   "alt_sinir_ms": 16589,
+   "istek": 28
+  },
+  {
+   "adim": "baskent",
+   "hazir_ms": 36822,
+   "kritik_bayt": 5638501,
+   "alt_sinir_ms": 29093,
+   "istek": 40
+  },
+  {
+   "adim": "savas",
+   "hazir_ms": 69809,
+   "kritik_bayt": 10346276,
+   "alt_sinir_ms": 52931,
+   "istek": 65
+  }
+ ]
+}

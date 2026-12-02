@@ -1,5 +1,7 @@
 # Mobil açılış performansı — dal `f3/e_perf` (2026-12-01)
 
+> **2. tur (2026-12-02, dal `f4/n_perf`):** karakter seçimi, başkent, ilk savaş ve ekran geçişleri — belgenin sonunda ("# 2. tur").
+
 **Önemli:** Bütün sayılar başsız Chromium'da (Playwright) **tarayıcı emülasyonudur**: ağ ve işlemci CDP ile yavaşlatıldı, GPU yok.
 **Gerçek telefonda yapılmadı.** Makine 2 çekirdekli ve başka ağır işlerle paylaşımlıydı (her koşunun yük ortalaması kayıtlı).
 
@@ -329,3 +331,357 @@ sunuyor): sancak ve ocak — **konsol/sayfa hatası 0**, 72 ekranın 67'si pence
 (hata 0); aynı savaş paketli yayında 110 sn'de (3 dalga) sonuçlandı, yük düşükken bütün adımlar geçti. Kaynak kipi (`kaynak.html`,
 paketsiz) de açılıştan başkente hatasız açılıyor (328 istek; `pk-*` dosyası istenmiyor).
 
+---
+
+# 2. tur — dal `f4/n_perf` (2026-12-02): karakter ekranı, başkent, ilk savaş, ekran geçişleri
+
+**Önemli:** Bütün sayılar başsız Chromium'da (Playwright) **tarayıcı emülasyonudur** (CDP ile ağ ve işlemci yavaşlatma, GPU yok:
+WebGL yazılımla çizilir). **Gerçek telefonda yapılmadı.** Makine 2 çekirdekli ve bu turda başka ağır işlerle çok yoğun paylaşımlıydı
+(koşu başı 1 dk yük ortalaması **17–30**; 1. turda 8–12). Her koşunun yük ortalaması tabloda ve JSON'da (`loadavg_bas/son`).
+
+## 2.1 Özet
+
+| Yavaş 4G, 4× CPU, 667×375, sıkıştırmalı sunucu, **soğuk** (3 tekrar medyanı) | Önce | Sonra | Kullanıcı hedefi |
+|---|---|---|---|
+| İlk etkileşimli ekran (gezinmeden) | 5,6 sn | **4,9 sn** | ≤ 5 sn ✔ |
+| Karakter seçimi ("Oyuna gir"den) | 52,6 sn | **17,9 sn** | 5–10 sn ✘ (fiziksel sınır ≈ 11,8 sn, §2.5) |
+| Karakter seçimi (gezinmeden, toplam) | 58,0 sn | **22,8 sn** | — |
+| Başkent (gezinmeden, toplam) | 70,9 sn | **37,2 sn** | 12–20 sn ✘ (fiziksel sınır ≈ 29 sn) |
+| Başkent adımı (karakter ekranında "Oyuna gir"den) | 12,5 sn | 13,7 sn | (bekleme karakter adımına gizlenmiyor artık, §2.3) |
+| İlk savaş (VS + başlat, başkentten) | 56,8 sn | **29,6 sn** | +≤ 5 sn ✘ (en hızlı kullanıcı; ön indirme ölçüme girmez) |
+| Önbellekli ekran geçişleri (5 ekranın 2. açılışı, medyan) | 3,8–12,6 sn | **1,8–5,0 sn** | ≤ 3 sn: 3/5 ✔ (çanta 1,8 · harita 3,0 · pazar 3,1 · klan 5,0 · Meydan 3,9) |
+| Açılış müziği isteği ("Oyuna gir"den) | 10,8 sn | **0,6 sn** | ≈ 2,5 sn ✔ |
+| Sıcak: başkent toplam / ilk savaş | 25,2 / 28,2 sn | **16,7 / 13,1 sn** | |
+
+- **Karakter seçimi** ve **ilk savaş** büyük ölçüde kısaldı; aktarılan bayt karakter adımında 6,87 → 1,53 MB, ilk savaşta 7,66 → 3,44 MB.
+- **Açılış müziği** "Oyuna gir"den 0,6 sn sonra isteniyor (önce ~10,8 sn; 1. turdan önceki ~2,5 sn düzeyinin altında: müzik artık
+  1. aşamadan, ilk dokunuşta başlar).
+- **İlk etkileşimli ekran** 1. turdaki başarı düzeyinde kaldı (bu turun "önce" ölçümünde de aynı tanımla 5,6 sn; yük farkı içinde).
+- Hedeflerin bir kısmı tutmuyor: aşağıda adım adım ve **fiziksel sınır** (§2.5) ile. Önbellekli ekran geçişleri bu ortamda **ağ değil
+  işlemci** sınırlı (aktarım ~0 iken DOM'un kendisi 2–20 sn'de oluşuyor; GPU'suz yazılım WebGL + 4× yavaşlatma + yük 20+).
+- Yayın dosya sayısı **274 → 445 / 511** (Claude Artifact sınırı; §2.6).
+
+## 2.2 Ölçüm koşulları
+
+1. turla aynı ağ/işlemci profili (`tools/perf/akis_olc.js`; 1. turun `acilis_olc.js`'inden türetildi):
+
+| Koşul | Değer |
+|---|---|
+| Ağ "yavaş 4G" | iniş **1,6 Mbit/sn = 200 000 B/sn**, çıkış **750 kbit/sn**, istek başına **150 ms** gecikme (CDP `Network.emulateNetworkConditions`) |
+| İşlemci | CDP **4×** yavaşlatma; 2 çekirdek, paylaşımlı (yük 17–30) |
+| Ekran | **667×375**, dpr 1; masaüstü koşusu **1440×900**, ağ ve işlemci **kısıtsız** |
+| Tarayıcı | Chromium (Playwright), başsız, `--disable-gpu`; servis çalışanı engelli (yalnız HTTP önbelleği) |
+| Soğuk / sıcak | soğuk: yeni bağlam (boş HTTP önbelleği); sıcak: aynı bağlamda yeniden açılış |
+| Sunucular | sıkıştırmalı: `sunucu/sunucu.mjs` (`DD_YEREL=1`, brotli, sürümlü dosyalar `immutable`, ölçümden önce bütün metin dosyaları bir kez istenip ısıtıldı); sıkıştırmasız: `python3 -m http.server` (yayın kümesi). "Önce" = `31d04f8` (görev başı) ağacının dondurulmuş kopyası, "sonra" = `1a0148a` (oyun kodu; sonraki commit'ler yalnız test/belge) |
+| Kayıtlı oyuncu | hazırlık bağlamında (kısıtsız) Elentha kadın savaşçı açılır, öğretici atlanır, geliştirici eylemleriyle **seviye 30 + kilitler açık** (pazar/klan/Meydan gerçek içerikle açılsın); `localStorage` ölçüm bağlamına aktarılır |
+| Kullanıcı | en hızlı davranış: her düğmeye görünür olur olmaz basar (sunucu seçiminde ve karakter ekranında bekleme yok → ön indirme kazancı ölçüme hiç girmez; muhafazakâr) |
+| Tekrar | sıkıştırmalı: 3 soğuk + 3 sıcak; sıkıştırmasız: 3 soğuk; masaüstü: 3 soğuk + 3 sıcak; medyan |
+
+**Adımlar ve "hazır" tanımı** (1. turdan daha sıkı): bir adım, koşulu doğru **ve ÇİZİM BOŞTA** olduğunda biter — görünür bütün
+`<img>`'ler tamam ve görüntü/stil/betik/yazı tipi türünde bekleyen istek yok (≥ 150 ms; `data:`/`blob:` hariç; arka plan ön indirmeleri
+`fetch` türündedir ve sayılmaz, ama bant genişliğini gerçekten paylaşırlar).
+
+| Adım | Başlangıç → koşul |
+|---|---|
+| İlk etkileşimli ekran | gezinme → `.sv-go` görünür ve etkin (1. turla aynı) |
+| Karakter seçimi | sunucu seçiminde `.sv-go`'ya **gerçek fare tıklaması** → `#tkenter` + çizim boşta |
+| Başkent | `#tkenter`'e gerçek tıklama → karakter ekranı kapandı, HUD + yer kimliği + çizim boşta |
+| İlk savaş | başkentte `ACT.stage('1-1')` → VS ekranı (`.vs2`) çizim boşta → hemen `ACT.vsStart` → `#battleUI` görünür + çizim boşta |
+| Dönüş | `#bexit` → "Çekil" → başkent (HUD) çizim boşta |
+| 5 ekran | `ACT.bag / diyarMap / pazar / clan / meydan` → `#win`/`#modal` görünür + çizim boşta; kapat; **ikinci tur = önbellekli geçiş** |
+| Açılış müziği | `audio/intro.*` isteğinin başlangıcı, "Oyuna gir" tıklamasına göre |
+
+"Önce" ölçümü bu turun aracıyla yeniden alındı (1. turun 45,6 sn'lik karakter değeri "#tkenter var" tanımıydı; burada `dom` alanı o
+tanımdır). "Sonra" aracı ek olarak sayfanın `performance.mark` izlerini (`dd:tik … dd:karakter-ekrani`) kaydeder; zamanlama aynı.
+
+## 2.3 Adım adım önce / sonra
+
+### Sıkıştırmalı sunucu, soğuk
+
+| soguk (3 tekrar medyanı, sn) | önce | sonra | önce tekil | sonra tekil |
+|---|---|---|---|---|
+| İlk etkileşimli ekran (gezinmeden) | 5,6 | 4,9 | 5,4 · 5,6 · 7,1 | 4,8 · 4,9 · 5,0 |
+| Karakter seçimi: "Oyuna gir"den | 52,6 | 17,9 | 52,6 · 51,8 · 52,9 | 17,9 · 17,6 · 20,8 |
+| Karakter seçimi: gezinmeden (toplam) | 58,0 | 22,8 | 58,0 · 57,4 · 60,0 | 22,8 · 22,6 · 25,8 |
+| Başkent: karakter ekranında "Oyuna gir"den | 12,5 | 13,7 | 12,5 · 5,9 · 23,2 | 13,7 · 14,2 · 13,7 |
+| Başkent: gezinmeden (toplam) | 70,9 | 37,2 | 70,9 · 63,7 · 83,6 | 36,8 · 37,2 · 40,5 |
+| İlk savaş: VS ekranı | 46,9 | 21,2 | 46,4 · 47,8 · 46,9 | 21,2 · 19,0 · 22,1 |
+| İlk savaş: "Başla" → savaş sahnesi | 10,2 | 7,9 | 10,4 · 10,2 · 7,2 | 8,4 · 7,5 · 7,9 |
+| İlk savaş: toplam (VS + başlat) | 56,8 | 29,6 | 56,8 · 58,0 · 54,1 | 29,6 · 26,5 · 30,0 |
+| Savaştan çekil → başkent | 10,9 | 1,3 | 12,7 · 3,7 · 10,9 | 1,6 · 1,3 · 1,2 |
+| Ekran ilk açılış: bag | 31,4 | 23,5 | 33,6 · 31,4 · 24,6 | 24,5 · 23,5 · 23,3 |
+| Ekran ilk açılış: diyarMap | 12,9 | 6,4 | 19,1 · 12,0 · 12,9 | 8,9 · 6,3 · 6,4 |
+| Ekran ilk açılış: pazar | 26,2 | 2,7 | 26,7 · 7,9 · 26,2 | 2,2 · 2,7 · 6,6 |
+| Ekran ilk açılış: clan | 10,3 | 6,0 | 6,1 · 17,4 · 10,3 | 6,0 · 13,2 · 3,2 |
+| Ekran ilk açılış: meydan | 27,6 | 15,8 | 43,9 · 27,6 · 13,3 | 12,6 · 19,5 · 15,8 |
+| Ekran önbellekli (2.) açılış: bag | 3,9 | 1,8 | 3,9 · 7,9 · 2,1 | 1,2 · 3,9 · 1,8 |
+| Ekran önbellekli (2.) açılış: diyarMap | 3,8 | 3,0 | 3,4 · 6,3 · 3,8 | 4,4 · 3,0 · 2,8 |
+| Ekran önbellekli (2.) açılış: pazar | 12,6 | 3,1 | 18,9 · 7,3 · 12,6 | 7,7 · 2,6 · 3,1 |
+| Ekran önbellekli (2.) açılış: clan | 5,4 | 5,0 | 5,1 · 5,4 · 7,1 | 5,0 · 3,5 · 5,5 |
+| Ekran önbellekli (2.) açılış: meydan | 8,1 | 3,9 | 8,1 · 8,5 · 6,2 | 3,4 · 6,9 · 3,9 |
+| Açılış müziği isteği: "Oyuna gir"den | 10,8 | 0,6 | 10,8 · 9,3 · 11,0 | 0,7 · 0,5 · 0,6 |
+| Aktarılan bayt (adım içinde başlayan istekler): ilk_ekran | 2,47 MB | 2,48 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): karakter | 6,87 MB | 1,53 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): baskent | 0,77 MB | 1,63 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): savas | 7,66 MB | 3,44 MB | | |
+| Yük ortalaması (koşu başı, 1 dk) | 18.1 / 18.14 / 22.16 | 15.83 / 15.63 / 17.62 | | |
+| Sayfa/konsol hatası | 0 / 0 / 0 | 0 / 0 / 0 | | |
+
+### Sıkıştırmalı sunucu, sıcak (dolu HTTP önbelleği)
+
+| sicak (3 tekrar medyanı, sn) | önce | sonra | önce tekil | sonra tekil |
+|---|---|---|---|---|
+| İlk etkileşimli ekran (gezinmeden) | 4,7 | 4,0 | 4,7 · 13,2 · 4,5 | 3,7 · 6,3 · 4,0 |
+| Karakter seçimi: "Oyuna gir"den | 9,0 | 4,8 | 6,1 · 13,0 · 9,0 | 1,8 · 4,8 · 5,7 |
+| Karakter seçimi: gezinmeden (toplam) | 13,5 | 9,7 | 10,7 · 26,3 · 13,5 | 5,5 · 11,1 · 9,7 |
+| Başkent: karakter ekranında "Oyuna gir"den | 10,8 | 6,1 | 10,8 · 14,1 · 10,6 | 8,1 · 4,9 · 6,1 |
+| Başkent: gezinmeden (toplam) | 25,2 | 16,7 | 22,6 · 41,2 · 25,2 | 14,3 · 17,1 · 16,7 |
+| İlk savaş: VS ekranı | 22,1 | 9,1 | 19,2 · 33,6 · 22,1 | 7,9 · 9,1 · 19,1 |
+| İlk savaş: "Başla" → savaş sahnesi | 6,1 | 5,2 | 4,0 · 9,5 · 6,1 | 5,2 · 3,0 · 6,3 |
+| İlk savaş: toplam (VS + başlat) | 28,2 | 13,1 | 23,2 · 43,1 · 28,2 | 13,1 · 12,1 · 25,5 |
+| Savaştan çekil → başkent | 3,6 | 1,5 | 5,0 · 3,6 · 2,7 | 1,5 · 1,4 · 1,8 |
+| Ekran ilk açılış: bag | 7,9 | 6,4 | 7,9 · 13,2 · 4,5 | 6,4 · 2,9 · 11,5 |
+| Ekran ilk açılış: diyarMap | 10,4 | 5,8 | 9,9 · 13,4 · 10,4 | 3,7 · 5,8 · 7,0 |
+| Ekran ilk açılış: pazar | 10,8 | 5,4 | 10,8 · 5,3 · 13,5 | 5,4 · 5,7 · 4,8 |
+| Ekran ilk açılış: clan | 7,7 | 5,6 | 6,4 · 7,7 · 12,1 | 2,2 · 6,5 · 5,6 |
+| Ekran ilk açılış: meydan | 12,0 | 8,0 | 4,7 · 15,0 · 12,0 | 1,8 · 8,0 · 10,9 |
+| Ekran önbellekli (2.) açılış: bag | 6,4 | 2,0 | 2,3 · 6,4 · 9,2 | 3,3 · 0,8 · 2,0 |
+| Ekran önbellekli (2.) açılış: diyarMap | 17,7 | 3,5 | 2,9 · 17,7 · 21,4 | 3,5 · 3,2 · 6,8 |
+| Ekran önbellekli (2.) açılış: pazar | 12,7 | 7,9 | 2,1 · 16,9 · 12,7 | 2,3 · 7,9 · 14,7 |
+| Ekran önbellekli (2.) açılış: clan | 11,4 | 3,4 | 11,4 · 11,0 · 25,9 | 2,5 · 4,6 · 3,4 |
+| Ekran önbellekli (2.) açılış: meydan | 12,0 | 4,7 | 12,0 · 10,7 · 28,7 | 1,3 · 4,7 · 7,4 |
+| Açılış müziği isteği: "Oyuna gir"den | 1,4 | 0,8 | 1,4 · 3,2 · 1,0 | 0,7 · 0,8 · 1,0 |
+| Aktarılan bayt (adım içinde başlayan istekler): ilk_ekran | 0,00 MB | 0,00 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): karakter | 0,00 MB | 0,00 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): baskent | 0,08 MB | 0,64 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): savas | 0,38 MB | 0,00 MB | | |
+| Yük ortalaması (koşu başı, 1 dk) | 21.04 / 17.12 / 22.39 | 17.64 / 17.6 / 18.69 | | |
+| Sayfa/konsol hatası | 0 / 0 / 0 | 0 / 0 / 0 | | |
+
+### Sıkıştırmasız statik sunucu, soğuk
+
+| soguk (3 tekrar medyanı, sn) | önce | sonra | önce tekil | sonra tekil |
+|---|---|---|---|---|
+| İlk etkileşimli ekran (gezinmeden) | 10,4 | 9,4 | 10,4 · 9,7 · 11,1 | 9,4 · 9,4 · 9,5 |
+| Karakter seçimi: "Oyuna gir"den | 76,0 | 30,6 | 76,9 · 76,0 · 75,2 | 30,3 · 30,9 · 30,6 |
+| Karakter seçimi: gezinmeden (toplam) | 86,3 | 40,1 | 87,4 · 85,9 · 86,3 | 39,7 · 40,4 · 40,1 |
+| Başkent: karakter ekranında "Oyuna gir"den | 37,6 | 16,0 | 34,7 · 37,6 · 56,0 | 16,0 · 15,1 · 16,6 |
+| Başkent: gezinmeden (toplam) | 124,0 | 56,2 | 122,9 · 124,0 · 142,8 | 56,2 · 56,1 · 57,2 |
+| İlk savaş: VS ekranı | 79,7 | 22,5 | 60,8 · 79,8 · 79,7 | 22,4 · 22,5 · 24,4 |
+| İlk savaş: "Başla" → savaş sahnesi | 14,3 | 8,9 | 14,3 · 10,1 · 19,4 | 8,8 · 9,2 · 8,9 |
+| İlk savaş: toplam (VS + başlat) | 89,9 | 31,7 | 75,2 · 89,9 · 99,2 | 31,2 · 31,7 · 33,4 |
+| Savaştan çekil → başkent | 7,9 | 2,3 | 5,5 · 16,4 · 7,9 | 2,3 · 1,4 · 8,3 |
+| Ekran ilk açılış: bag | 40,8 | 27,3 | 40,8 · 46,7 · 37,4 | 27,3 · 27,7 · 25,7 |
+| Ekran ilk açılış: diyarMap | 29,6 | 8,3 | 10,6 · 34,7 · 29,6 | 9,6 · 8,3 · 5,3 |
+| Ekran ilk açılış: pazar | 13,9 | 6,4 | 9,6 · 18,1 · 13,9 | 6,4 · 9,6 · 5,4 |
+| Ekran ilk açılış: clan | 24,9 | 5,0 | 24,9 · 35,1 · 23,5 | 5,0 · 5,0 · 3,1 |
+| Ekran ilk açılış: meydan | 44,8 | 6,9 | 59,8 · 42,3 · 44,8 | 9,1 · 6,9 · 5,4 |
+| Ekran önbellekli (2.) açılış: bag | 9,9 | 1,7 | 14,1 · 9,9 · 9,7 | 1,7 · 1,7 · 1,5 |
+| Ekran önbellekli (2.) açılış: diyarMap | 19,1 | 2,6 | 19,1 · 10,4 · 27,9 | 2,6 · 3,2 · 1,5 |
+| Ekran önbellekli (2.) açılış: pazar | 24,2 | 5,9 | 24,2 · 12,3 · 50,3 | 7,6 · 2,8 · 5,9 |
+| Ekran önbellekli (2.) açılış: clan | 22,5 | 2,7 | 23,7 · 14,9 · 22,5 | 2,7 · 2,4 · 3,2 |
+| Ekran önbellekli (2.) açılış: meydan | 16,7 | 3,7 | 22,5 · 15,1 · 16,7 | 3,6 · 3,7 · 5,1 |
+| Açılış müziği isteği: "Oyuna gir"den | 24,4 | 0,6 | 24,3 · 25,2 · 24,4 | 0,6 · 0,7 · 0,6 |
+| Aktarılan bayt (adım içinde başlayan istekler): ilk_ekran | 5,61 MB | 5,64 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): karakter | 10,28 MB | 3,06 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): baskent | 2,61 MB | 1,96 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): savas | 10,44 MB | 6,02 MB | | |
+| Yük ortalaması (koşu başı, 1 dk) | 25.11 / 23.88 / 26.65 | 9.96 / 18.59 / 15.98 | | |
+| Sayfa/konsol hatası | 0 / 0 / 0 | 0 / 0 / 0 | | |
+
+### Masaüstü 1440×900, ağ ve işlemci kısıtsız (sıkıştırmalı sunucu), soğuk
+
+| soguk (3 tekrar medyanı, sn) | önce | sonra | önce tekil | sonra tekil |
+|---|---|---|---|---|
+| İlk etkileşimli ekran (gezinmeden) | 3,6 | 3,4 | 3,4 · 5,0 · 3,6 | 3,4 · 3,4 · 3,3 |
+| Karakter seçimi: "Oyuna gir"den | 22,1 | 5,4 | 9,0 · 28,5 · 22,1 | 8,0 · 3,9 · 5,4 |
+| Karakter seçimi: gezinmeden (toplam) | 25,8 | 8,8 | 12,4 · 33,5 · 25,8 | 11,4 · 7,4 · 8,8 |
+| Başkent: karakter ekranında "Oyuna gir"den | 13,1 | 5,8 | 7,5 · 17,2 · 13,1 | 5,8 · 6,2 · 3,0 |
+| Başkent: gezinmeden (toplam) | 45,6 | 15,8 | 22,4 · 58,8 · 45,6 | 23,8 · 15,8 · 12,9 |
+| İlk savaş: VS ekranı | 7,7 | 4,2 | 10,4 · 7,0 · 7,7 | 2,8 · 5,7 · 4,2 |
+| İlk savaş: "Başla" → savaş sahnesi | 6,7 | 5,3 | 6,7 · 2,9 · 7,6 | 6,8 · 5,3 · 2,8 |
+| İlk savaş: toplam (VS + başlat) | 15,3 | 9,6 | 17,1 · 9,8 · 15,3 | 9,6 · 11,0 · 7,0 |
+| Savaştan çekil → başkent | 3,7 | 1,5 | 2,0 · 3,7 · 3,8 | 2,3 · 1,5 · 1,0 |
+| Ekran ilk açılış: bag | 4,4 | 0,9 | 1,5 · 4,4 · 4,5 | 1,1 · 0,9 · 0,5 |
+| Ekran ilk açılış: diyarMap | 4,2 | 1,6 | 2,9 · 4,9 · 4,2 | 1,6 · 2,1 · 1,2 |
+| Ekran ilk açılış: pazar | 4,4 | 1,5 | 4,4 · 12,3 · 3,7 | 2,6 · 1,5 · 0,9 |
+| Ekran ilk açılış: clan | 4,7 | 1,3 | 4,7 · 5,0 · 3,2 | 0,9 · 1,3 · 2,0 |
+| Ekran ilk açılış: meydan | 11,8 | 2,7 | 6,0 · 14,6 · 11,8 | 2,7 · 5,6 · 2,3 |
+| Ekran önbellekli (2.) açılış: bag | 2,5 | 0,6 | 3,2 · 2,0 · 2,5 | 0,9 · 0,4 · 0,6 |
+| Ekran önbellekli (2.) açılış: diyarMap | 2,9 | 0,8 | 7,1 · 2,9 · 2,9 | 0,8 · 2,1 · 0,7 |
+| Ekran önbellekli (2.) açılış: pazar | 3,7 | 1,2 | 2,8 · 6,3 · 3,7 | 1,2 · 2,9 · 0,8 |
+| Ekran önbellekli (2.) açılış: clan | 6,1 | 1,0 | 3,5 · 6,1 · 6,4 | 2,4 · 0,8 · 1,0 |
+| Ekran önbellekli (2.) açılış: meydan | 3,6 | 1,7 | 3,3 · 7,0 · 3,6 | 1,7 · 1,7 · 1,4 |
+| Açılış müziği isteği: "Oyuna gir"den | 0,9 | 0,4 | 0,7 · 0,9 · 1,7 | 0,4 · 0,4 · 0,8 |
+| Aktarılan bayt (adım içinde başlayan istekler): ilk_ekran | 3,31 MB | 3,10 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): karakter | 6,98 MB | 1,22 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): baskent | 0,77 MB | 1,56 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): savas | 10,05 MB | 3,26 MB | | |
+| Yük ortalaması (koşu başı, 1 dk) | 14.08 / 19.83 / 28.13 | 16.78 / 13.95 / 14.03 | | |
+| Sayfa/konsol hatası | 0 / 0 / 0 | 0 / 0 / 0 | | |
+
+Sıcak:
+
+| sicak (3 tekrar medyanı, sn) | önce | sonra | önce tekil | sonra tekil |
+|---|---|---|---|---|
+| İlk etkileşimli ekran (gezinmeden) | 3,5 | 3,2 | 3,3 · 3,9 · 3,5 | 3,5 · 3,2 · 3,2 |
+| Karakter seçimi: "Oyuna gir"den | 10,2 | 5,1 | 10,2 · 2,1 · 13,5 | 7,0 · 5,1 · 4,2 |
+| Karakter seçimi: gezinmeden (toplam) | 13,5 | 8,3 | 13,5 · 5,9 · 17,0 | 10,4 · 8,3 · 7,5 |
+| Başkent: karakter ekranında "Oyuna gir"den | 10,4 | 5,5 | 8,6 · 16,5 · 10,4 | 5,1 · 5,5 · 6,5 |
+| Başkent: gezinmeden (toplam) | 31,3 | 16,2 | 25,9 · 31,3 · 32,4 | 17,8 · 16,2 · 15,3 |
+| İlk savaş: VS ekranı | 13,5 | 5,0 | 18,0 · 13,5 · 8,1 | 1,6 · 7,8 · 5,0 |
+| İlk savaş: "Başla" → savaş sahnesi | 13,0 | 0,7 | 10,9 · 15,6 · 13,0 | 0,4 · 0,7 · 2,5 |
+| İlk savaş: toplam (VS + başlat) | 28,9 | 7,5 | 28,9 · 29,1 · 21,0 | 2,0 · 8,5 · 7,5 |
+| Savaştan çekil → başkent | 4,9 | 1,5 | 4,3 · 7,6 · 4,9 | 1,6 · 1,5 · 0,9 |
+| Ekran ilk açılış: bag | 4,7 | 0,8 | 4,0 · 4,7 · 5,9 | 0,8 · 1,3 · 0,6 |
+| Ekran ilk açılış: diyarMap | 6,6 | 2,3 | 6,6 · 8,1 · 5,4 | 2,3 · 1,6 · 2,7 |
+| Ekran ilk açılış: pazar | 4,2 | 0,9 | 4,2 · 3,2 · 4,6 | 0,9 · 2,4 · 0,9 |
+| Ekran ilk açılış: clan | 3,4 | 1,2 | 3,4 · 3,5 · 2,1 | 1,1 · 1,2 · 1,3 |
+| Ekran ilk açılış: meydan | 2,6 | 0,9 | 2,8 · 2,6 · 2,2 | 1,8 · 0,9 · 0,9 |
+| Ekran önbellekli (2.) açılış: bag | 3,4 | 0,3 | 1,7 · 6,2 · 3,4 | 0,3 · 1,7 · 0,2 |
+| Ekran önbellekli (2.) açılış: diyarMap | 3,5 | 1,1 | 3,7 · 3,5 · 2,9 | 1,3 · 1,1 · 1,0 |
+| Ekran önbellekli (2.) açılış: pazar | 4,9 | 1,9 | 3,7 · 7,3 · 4,9 | 1,9 · 3,0 · 1,4 |
+| Ekran önbellekli (2.) açılış: clan | 7,0 | 1,2 | 4,0 · 7,0 · 12,6 | 1,2 · 1,3 · 1,2 |
+| Ekran önbellekli (2.) açılış: meydan | 6,9 | 1,1 | 6,9 · 2,5 · 9,6 | 1,5 · 1,1 · 1,1 |
+| Açılış müziği isteği: "Oyuna gir"den | 0,7 | 0,6 | 0,5 · 0,7 · 1,3 | 1,0 · 0,5 · 0,6 |
+| Aktarılan bayt (adım içinde başlayan istekler): ilk_ekran | 0,00 MB | 0,00 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): karakter | 1,75 MB | 0,63 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): baskent | 0,00 MB | 0,00 MB | | |
+| Aktarılan bayt (adım içinde başlayan istekler): savas | 0,57 MB | 0,52 MB | | |
+| Yük ortalaması (koşu başı, 1 dk) | 16.87 / 23.93 / 24.77 | 14.66 / 15.5 / 12.86 | | |
+| Sayfa/konsol hatası | 0 / 0 / 0 | 0 / 0 / 0 | | |
+
+Okuma notları:
+- Tekil değerler arasındaki büyük sıçramalar (ör. aynı ekranın 3 sn ile 27 sn arasında açılması) bu turun yük ortalamasından (17–30):
+  2 çekirdekte işlemci sırası beklenirken CDP'nin 4× yavaşlatması üstüne biner. `dom` alanı (koşul doğru olma anı) ile `sure`
+  arasındaki fark çoğunlukla ağ, `dom`'un kendisi büyükse işlemcidir (ör. sıcak başkentte aktarım ~0 iken `dom` 9–30 sn).
+- Karakter adımının **bayt** kısmı önce 6,87 MB → sonra ~1,5 MB (sıkıştırılmış). Kalan süre: 2. aşama paketi + sayfa açılış görseli
+  ile bant paylaşımı (§2.5) ve WebGL'li karakter sahnesinin ilk karesi (profil: tek uzun görev ~4 sn, `texSubImage2D`/gölgelendirici
+  derleme; GPU'suz yazılım çizim).
+- 1. tur karşılaştırması: o turun "başkent" anı yalnız HUD'un var olmasıydı; bu turun başkent tanımı görsellerin bitmesini de bekler.
+
+## 2.4 Yapılanlar
+
+**A. Karakter ekranı yalnız gösterdiğini bekler** (ölçüm: `tools/perf/kullanim_olc.js`, `kanit/performans2/kullanim_*.json`).
+Yoklama, her ekranda gerçekten çizilen gömülü görselleri (`--kdg-*`, `--ddg-*` değişkenleri, blob boyutları) saydı: karakter oluşturma
+ekranı 188 Kül ve Demir görselinden **1**'ini (toast), 130 ertelenen CSS görselinden **17**'sini, 36 karakter çiziminden **6**'sını
+(1 tam boy + 5 yüz), 24 portreden **0**'ını kullanıyor; ama önce bunların hepsi (~3,1 MB + 0,58 MB) karakter ekranından önce bekleniyordu.
+- `css/pk-karakter-*.css` (yeni, 102 KB br): yalnız `v33-karakter.css`'in ertelenen görselleri — karakter ekranından önce beklenir;
+  `css/pk-gorsel-*.css` (geri kalanı, 492 KB br) karakter ekranından **sonra** arkada `fetch` + `<style>` ile iner; bir pencere/modal/savaş
+  açılırsa hemen istenir.
+- `js/karakter-onyukle.js`: hesap durumundan (boot) seçili karakterin tam boy çizimi, kartlardaki yüzler (oluşturmada varsayılan
+  halk/cinsiyetin yüzleri) ve halkın sahne zemini hesaplanır, `Image` + `decode()` ile indirilip çözülür (zemin `crossOrigin` ile:
+  THREE.TextureLoader aynı önbellek girdisini kullanır). Son gösterilenler `localStorage dd_kar_onyukle` ipucunda.
+- **Sunucu seçimi ekranında boşta ön indirme**: 2. aşama inip oyuncu henüz basmadıysa `requestIdleCallback` ile karakter stili ve
+  ipucundaki görseller istenir (ilk ekrandan sonra; ilk ekranın etkileşimini geciktirmez: ilk etkileşimli ekran tablolarda).
+
+**B. base64 görsel modülleri → ikili dosyalar** (`tools/paket/paketle.mjs` "İkili görseller"; baytlar AYNEN, yeniden kodlama yok;
+dizin `js/ikili-dizin.js` üretilir, pk-oyun'a girer; kaynak modüller depoda kalır, yayına girmez):
+
+| Kaynak (base64 modül) | Yayında | Neden |
+|---|---|---|
+| `karakter-png-veri.js` (36 görsel, 1,3 MB) | `img/ik/kar/*.webp` tek tek | ekran 1 tam boy + birkaç yüz gösterir; `<img>` akışla çözülür |
+| `portre-png.js` (24, 0,5 MB) | `img/ik/portre/*.webp` | eskiden 24'ü birden `atob` döngüsüyle blob'a çevriliyordu |
+| `p24-ekran-png.js` (43, 1,7 MB) | `img/ik/p24/*.webp` | P24 kiti iki halkın kabuğunu + haritaları tek modülde taşıyordu |
+| `gorsel-png.js` (241, 4,3 MB) | NPC/sahne/Mini Dizi `img/ik/gorsel/*.webp` (38); yetenek simgeleri aile paketleri `img/ik/gorsel-y-<aile>.bin` (14) | VS ve savaş yalnız kahramanın yeteneklerinin ailesini ister |
+| `kd-png.js` (188, 1,4 MB) | `img/ik/kd-{ortak,ocak,sancak}.bin` | yalnız ortak + oynanan halk (html[data-faction] değişirse öbürü) |
+
+`.bin` paketleri `fetch` → `ArrayBuffer` → Blob dilimi → `blob:` URL (base64 çözme ve dev `data:` dizesi yok). Arayüzler değişmedi
+(`sprUrl/yuzUrl`, `p24Img/p24ImgSync`, `gorsel()/sahneUrl/npcYuz/skillIcon`, `kdGorsel`); adresler göreli, `new URL(…, document.baseURI)`.
+
+**C. Halk paketlerinin bölünmesi** (aynı derleme; gövdeler aynen): `b2d-sancak/ocak.js` (3,1 MB: 8 kahraman + yaratıklar) →
+`b2d-<halk>-y.js` + 8 × `b2d-<halk>-k-<sınıf>-<cinsiyet>.js`; `yaratik2d.paket(ad, anahtar)` yalnız sahadaki kahramanın parçasını
+ister. `v51-hud21-png.js` → `v51-hud21-<halk>.js` (ortak + o halk; öbür halkın 0,24 MB'ı inmez).
+
+**D. Sıra** (`js/yukleme-sira.js`): karakter ekranı (kritik) → **başkentin gerekleri** (karakter ekranı görselleri bitince boşta:
+şehir paketi, HUD V2.1, şehir zemini, katman paketi, HUD portresi — `js/ekran-onyukle.js baskentOnYukle`) → ses kümesi (`sfx.ogg`, 0,6 MB),
+Kül ve Demir, diğer ekran görselleri (yalnız ana iş parçacığı **gerçekten boşken**: sıcak açılışta önbellekten anında gelen büyük
+ayrıştırmalar görünen ekranla yarışmasın) → **ilk savaş** (başkent "giyinince" — `html.h21` — ve görünen görselleri bitince boşta:
+kahraman parçası + halkın yaratıkları, P26 savaş paketi/boyalı VFX, VS görselleri; `savasOnYukleBosta`). Bekleme başka ekrana
+kaydırılmadı: her ekran yine yalnız kendi gerektiğini bekler; ön indirme yalnız önceki ekranda boşta kalan zamanı kullanır.
+
+**E. Açılış müziği** (`js/ses-acilis.js`): `mus.intro` tanımı sfx.js'ten ayrıldı; main.js (1. aşama) `register` + `setLoops(['mus.intro'])`
+yapar → müzik oyunun geri kalanını beklemeden **ilk dokunuşta** başlar (1. turdan önceki davranış); ui-ses.js yüklenince aynı döngüyü
+ister (yeniden başlamaz). Ses dosyası, düzeyi, döngüsü aynı.
+
+**F. Sürümlü önbellek**: yeni ikili dosyalar ve HUD parçaları `?v=<içerik karması>` ile istenir (`sunucu.mjs`: `immutable`, 1 yıl);
+b2d parçaları hesaplanan aile (sürümsüz, `max-age=300` + ETag). Sıcak açılışlar tablolarda.
+
+**G. Testler/araçlar**: `paket_taze.mjs` (img/ik ve b2d artıkları, `img/` `?v=` doğrulaması), `dosya_siniri.mjs` (b2d parçaları, ses-acilis),
+`stil_esdeger.js` (pk-karakter de okunur), EN taraması kapsam dışı listesi (üretilmiş dizin, yeni konsol iletisi);
+`tools/perf/akis_olc.js` (akış ölçümü), `kullanim_olc.js` (görsel kullanım yoklaması), `akis_ozet.mjs` (tablo, fiziksel sınır, kanıt küçültme).
+
+## 2.5 Fiziksel sınır (tanımlı ağ: 200 000 B/sn, 150 ms)
+
+Kritik bayt = adımın hazır anına dek BİTEN çizim/ses isteklerinin aktarılan baytı (medyan soğuk koşu, sıkıştırmalı;
+`tools/perf/akis_ozet.mjs fiziksel`, `kanit/performans2/fiziksel_*.json`). Alt sınır = bayt / 200 000 B/sn + sıralı gidiş-dönüş × 150 ms.
+
+| Adım (gezinmeden) | Önce: kritik bayt → alt sınır / ölçülen | Sonra: kritik bayt → alt sınır / ölçülen |
+|---|---|---|
+| İlk etkileşimli ekran | 0,69 MB → 3,9 / 5,4 sn | 0,69 MB → 3,9 / 4,8 sn |
+| Karakter seçimi | 9,34 MB → 47,4 / 58,0 sn | **3,17 MB → 16,6 / 22,8 sn** |
+| Başkent | 10,11 MB → 51,4 / 70,9 sn | 5,64 MB → 29,1 / 36,8 sn |
+| İlk savaş sonu | 18,97 MB → 96,0 / 145,1 sn | 10,35 MB → 52,9 / 69,8 sn |
+
+- **Karakter seçimi 5–10 sn ("Oyuna gir"den) bu ağda en hızlı kullanıcı için fiziksel olarak tutamaz**: ilk ekrandan (≈4,8 sn) sonra
+  karakter ekranına gereken 2,48 MB'ın ana kalemleri sayfa açılış görseli `img/korant-acilis.jpg` (586 KB; kullanıcı kararıyla
+  değiştirilmez, yükleme ekranında görünür), 2. aşama kodu `pk-oyun` (765 KB br) + statik veri modülleri (three 145 KB, şehir/arayüz
+  verisi 245 KB), amblem/glif (188 KB), karakter stili (102 KB), çizim+yüz+zemin (~280 KB), açılış müziği akışı (95 KB) → ≈ 12 sn
+  aktarım. Sunucu seçimi ekranında birkaç saniye duran oyuncuda ön indirme bu süreyi doğrudan kısaltır (ölçüme girmedi). Kalanı
+  (ölçülen − alt sınır ≈ 6 sn) 4× yavaşlatılmış, GPU'suz WebGL'li karakter sahnesinin ilk karesi ve 2. aşamanın ayrıştırılmasıdır.
+- **Başkent 12–20 sn (toplam)**: kritik bayt 5,64 MB → ≥ 29 sn; hedef için yol üzerindeki bayt ≤ ~3,5 MB olmalı. Başkent adımının kendisi
+  1,63 MB (şehir paketi, HUD V2.1 halk dosyası ~0,56 MB br, şehir zemini, katman paketi) + ~10 sn işlemci (HUD/sahne kurulumu, `dom`).
+- **İlk savaş +≤5 sn**: VS + başlat için en az ~2,2 MB (P26 savaş paketi 0,9 MB — boyalı VFX her savaşta kullanılır; kahraman parçası
+  0,31 MB; yaratıklar 0,24 MB; VS/savaş görselleri) → ≥ 11 sn. Başkentte boşta ön indirme (yapıldı) ile bekleyen oyuncuda kısalır.
+- **Sıkıştırmasız** sunumda aynı baytlar ~1,3–1,4× (base64 → ikili ile görsellerde fark kapandı; metin/JS sıkıştırılmadığı için
+  `pk-stil` 0,98 MB ve `pk-oyun` 2,26 MB baskın).
+
+## 2.6 Dosya sınırı ve Artifact uyumu
+
+- **511 sınırının kaynağı**: Claude Artifact yayını (CLAUDE.md "Yayın": bir sürümde ≤ 511 dosya, aşınca 422; tek gönderimde ≤ 255).
+  `sunucu.mjs` ve düz statik sunumda sınır yok. Aynı yayın kümesi Artifact'e de gittiği için `dosya_siniri.mjs` her koşuda uygular.
+- Sayım **445/511** (önce 274): +141 `.webp` + 17 `.bin` (`img/ik/`), +1 `pk-karakter`, +18 b2d parçası, +2 HUD halk dosyası; −8 kaynak
+  (5 base64 görsel modülü, 2 halk paketi, HUD kaynağı yayına girmez → `kaynak_yalniz`). 66 boş yer kaldı. Daha az dosya için: kd/yetenek
+  aileleri tek pakette birleştirilebilir (ön indirme kazancı azalır) — yapılmadı.
+- **Artifact uyumu (sandbox'lı iframe, göreli yol, servis çalışanı yok, localStorage hata fırlatabilir)**: yeni yükleme düzeninin bütün
+  adresleri göreli (`img/ik/…`, `css/pk-*`, `js/b2d-*`; `fetch(göreli)`, `new URL(göreli, document.baseURI)`); servis çalışanına ve
+  kök yoluna ("/…") bağımlılık yok; `localStorage` (ipucu) `try` içinde; `requestIdleCallback` yoksa `setTimeout`. Tarama: oyunun
+  kendi kodunda mutlak kök yolu bulunmadı (test/araçların `import('/js/…')` dış yüzleri yalnız geliştirme içindir, 1. turdaki gibi).
+
+## 2.7 Yapılamayanlar / sınırlar
+
+- **Gerçek telefonda yapılmadı.** Hepsi başsız Chromium emülasyonu; GPU yok (WebGL yazılımla), 2 çekirdek paylaşımlı. Bu turda yük
+  ortalaması 15–30 idi (1. turda 8–12): tekil koşular arasında 2–10× fark var; medyanlar ve tekiller birlikte verildi. "Sonra"
+  sıkıştırmalı ölçüm yük 15,6–17,6'da, "önce" 18,1–22,2'de alındı (sonra biraz daha az yüklü). Sıkıştırmasız: önce 23,9–26,7, sonra 10,0–18,6 (sonra belirgin daha az yüklü — işlemci payı olan
+  adımlarda "sonra" lehine sapma olabilir; bayt azalması ise yükten bağımsız: karakter adımı 10,28 → 3,06 MB).
+- **Hedefler**: ilk ekran, açılış müziği ve önbellekli geçişlerin üçü tutuyor; karakter seçimi, başkent toplamı ve ilk savaş bu ağda
+  en hızlı kullanıcı için tutmuyor (fiziksel sınır §2.5). Önbellekli klan (5,0 sn) ve Meydan (3,9 sn) geçişleri işlemci sınırlı
+  (`dom` ≈ süre; aktarım ~0).
+- **Çanta ilk açılışı 23,5 sn**: eşya simgesi paketleri `esya-png-veri.js` (0,49 MB) + `esya2.js` hâlâ tek base64 modül; bölünmedi
+  (eşya simgeleri çok sayıda sync çağrıyla kullanılıyor; zaman yetmedi). Aynı şekilde `hikaye-png.js` (1,1 MB, fragman/harita),
+  `p26-orman-png.js`, `p23-*`, `esya*`, `b2d-y1…y4/yb/o*`, `p34-katman-png.js` dönüştürülmedi.
+- **P26 savaş paketi** (1,2 MB ham; boyalı VFX 4 görsel 250 KB + iki bölge boss'u + T3) bölünmedi: VFX her savaşta gerekiyor; bölmek
+  arayüz değişikliği ister. İlk denemede her savaşta yüklenmesini kaldırmak VFX'i ilk vuruşlarda düşüreceği için geri alındı.
+- **2. aşama kodu** (pk-oyun, 765 KB br) ekran başına bölünmedi (1. turdaki gerekçe geçerli); `ikili-dizin.js` (~18 KB br) pakete eklendi.
+- **Sıkıştırmasız ve masaüstü "sonra" ölçümleri** ortamın yeniden başlamasıyla bir kez yarıda kaldı ve yeniden alındı; masaüstü
+  "sonra" tablosu §2.3'te (3 soğuk + 3 sıcak).
+- Sunucu kipinin `/api/…` uçları mutlak yoldur (yalnız kendi sunucumuzda; Artifact yerel kipte çalışır) — bu turda değiştirilmedi.
+- Servis çalışanı stratejisi değiştirilmedi (ölçümler engelliyken).
+
+## 2.8 Test sonuçları
+
+_(test koşusu sürüyor)_
+
+## 2.9 Yeniden üretim
+
+```bash
+NODE_PATH=/opt/npm-tools/node_modules node tools/paket/paketle.mjs            # paketler + ikili görseller + bölmeler
+node test/statik/paket_taze.mjs oyun-son && node test/statik/dosya_siniri.mjs oyun-son
+node tools/paket/yayin.mjs kopya /tmp/yayin && python3 -m http.server 8851 -d /tmp/yayin &
+(cd sunucu && DD_YEREL=1 DD_BOTS=0 DD_FILE=/tmp/olc.json PORT=8853 node sunucu.mjs &)
+NODE_PATH=/opt/npm-tools/node_modules node tools/perf/akis_olc.js http://localhost:8853/ sik.json 3            # soğuk + sıcak
+SICAK=0 NODE_PATH=/opt/npm-tools/node_modules node tools/perf/akis_olc.js http://localhost:8851/ statik.json 3
+AG=yok CPU=1 VW=1440x900 NODE_PATH=/opt/npm-tools/node_modules node tools/perf/akis_olc.js http://localhost:8853/ masaustu.json 3
+node tools/perf/akis_ozet.mjs tablo once_sik.json sik.json soguk ; node tools/perf/akis_ozet.mjs fiziksel sik.json soguk
+NODE_PATH=/opt/npm-tools/node_modules node tools/perf/kullanim_olc.js http://localhost:8851/ sancak kullanim.json
+```
