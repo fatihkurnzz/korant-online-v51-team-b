@@ -2,6 +2,8 @@
 
 > **2. tur (2026-12-02, dal `f4/n_perf`):** karakter seçimi, başkent, ilk savaş ve ekran geçişleri — belgenin sonunda ("# 2. tur").
 
+> **2. tur (2026-12-02, dal `f4/n_perf`):** karakter seçimi, başkent, ilk savaş ve ekran geçişleri — belgenin sonunda ("# 2. tur").
+
 **Önemli:** Bütün sayılar başsız Chromium'da (Playwright) **tarayıcı emülasyonudur**: ağ ve işlemci CDP ile yavaşlatıldı, GPU yok.
 **Gerçek telefonda yapılmadı.** Makine 2 çekirdekli ve başka ağır işlerle paylaşımlıydı (her koşunun yük ortalaması kayıtlı).
 
@@ -670,7 +672,20 @@ Kritik bayt = adımın hazır anına dek BİTEN çizim/ses isteklerinin aktarıl
 
 ## 2.8 Test sonuçları
 
-_(test koşusu sürüyor)_
+Son tam koşu: `NODE_PATH=/opt/npm-tools/node_modules PORT=8841 SPORT=8941 STIL_PORT=8942 bash test/calistir.sh tarayici` (`d4954cb`+; oyun
+kodu `1a0148a` ile aynı; yük 11–12) → **40 adımın 39'u GEÇTİ** (`kanit/performans2/calistir_tarayici_ozet.txt`):
+sözdizimi, göreli importlar, **dosya sınırı 445/511** + başvurular (eksik 0), **paket tazeliği**, A01/V22–V36 kabul, **V11 PvP**, P35, R5,
+birim, içerik, **EN kaynak taraması**, replay 1024/1024, sunucu otoriteli savaş, güvenlik, sunucu + PostgreSQL, **stil eşdeğerliği**
+(kaynak ↔ pk-stil + pk-karakter + pk-gorsel), **duman sancak**, ses+yaratık sancak/ocak, kayıt kurtarma/göç/sekme, **sunucu kipi**
+(kayıt → PvE → Meydan, port 8941), ses grafiği, ses döngüsü. Tek KALAN: **duman ocak** — konsol/sayfa hatası 0, başkent açıldı, yalnız
+1-1 savaşı 50 sn içinde bitmedi (1. turda da görülen yük kaynaklı ölçüt); aynı test hemen ardından tek başına koşuldu: **GEÇTİ** (hata 0,
+savaş zaferle bitti, 5,97 MB / 168 istek kısıtsız).
+- Bu turda düzeltilen test sorunları: `stil_esdeger.js` (pk-karakter'i de okur), `duman.js` / `v51_ses_yaratik.js` (açılış müziği artık
+  ilk dokunuşta başladığı için müzik değişiminde akışın `ERR_ABORTED` ile kesilmesi hata sayılmaz — yalnız `audio/` ve yalnız bu hata),
+  EN kapsam dışı (üretilmiş `ikili-dizin.js`, yeni konsol iletisi).
+- Önceki (yük 20–30) tam koşuda V11 PvP zaman aşımı ve duman/ses+yaratık "savaş 50 sn'de bitmedi" kalmıştı; yük düşünce geçtiler.
+- İki halk: duman, ses+yaratık ve kullanım yoklaması (`kullanim_olc.js`) sancak ve ocak için; yerel kip (bütün tarayıcı testleri) ve
+  sunucu kipi (`sunucu_kip.js`) çalışıyor. Ölçüm koşularında konsol/sayfa hatası 0 (tablolar).
 
 ## 2.9 Yeniden üretim
 
