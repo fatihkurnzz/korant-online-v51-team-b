@@ -89,7 +89,7 @@ if(process.env.KOK==='1'){
  const FAC=process.env.FAC==='none'?[]:(process.env.FAC||'atk,def,crit,pen,wt,res,all').split(',').filter(Boolean);
  const NUM=['atk','def','crit','pen','maxHp','spd','mag','critDmg'];
  const mk=w=>{const name=bp+'~'+w;for(const L of lvls)for(const st of strata){const ref=planMap.get([bp,L,st.id,subj].join(':'));const [wt0,sh]=w.split('+');
-   let items=ref.items.filter(x=>x.slot!=='wl').map(x=>{if(x.slot!=='wr')return x;const t=x.b.split(':')[2];return {...x,b:`w:${wt0}:${t}`};});
+   let items=ref.items.filter(x=>x.slot!=='wl').map(x=>{if(x.slot!=='wr')return x;const t=x.b.split(':')[2];return {...x,b:/^[wu]:/.test(wt0)?wt0:`w:${wt0}:${t}`};}); // WA/WB tam taban kimliği de olabilir (ör. w:mace2:7:1, w:lance:0; k_esya)
    if(sh){const wr=items.find(x=>x.slot==='wr');items.push({slot:'wl',b:`w:shield:${wr.b.split(':')[2]}`,g:wr.g,p:wr.p});}
    if(items.some(x=>!itemBase(x.b)))throw Error('taban yok '+w+' L'+L);
    if(process.env.WSEED)items=items.map(x=>x.slot==='wr'||x.slot==='wl'?{...x,x:Number(process.env.WSEED)+(x.slot==='wl'?1:0)}:x);
