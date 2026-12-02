@@ -597,11 +597,11 @@ export const EN_UI = {
   'Bu hafta henüz kimse saldırmadı.': 'No one has attacked this week yet.',
   'Ortak havuza yazılan hasar:': 'Damage added to the shared pool:',
   'Yeni baraj geçildi!': 'New threshold reached!',
-  // pve4: Köz katkı dökümü ve kuralı (ui-baskin.js, shared/katki.js)
+  // pve4 / koz2: Köz katkı dökümü ve kuralı (ui-baskin.js, shared/katki.js; azalan verimli bonus)
   'Katkın:': 'Your contribution:', 'Hasar': 'Damage', 'Şifa': 'Healing', 'Kalkan': 'Shield', 'Önlenen': 'Prevented', 'Denetim': 'Control',
   'Köz payı': 'Ember share', 'taban': 'base', 'katkı': 'contribution', 'birikim': 'saved',
   'çok az hamle': 'too few moves', 'hamlelerin çoğu etkisiz': 'most moves had no effect', 'katkı çok düşük': 'contribution too low', 'geçersiz katılım': 'invalid participation',
-  'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır (tavanlı). Pay birikir, her 1,00 birikim 1 Tav Közü olur.': 'Ember rule: valid participation gives a base share; damage dealt, healing that restores health, shield damage absorbed, damage prevented and enemy moves lost to your control raise the contribution share (capped). Shares add up; every 1.00 saved becomes 1 Tempering Ember.',
+  'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır. Her ek katkının getirisi biraz daha azdır (sert tavan yok). Eşya tek başına pay getirmez, yalnız savaştaki katkın sayılır. Pay birikir, her 1,00 birikim 1 Tav Közü olur.': 'Ember rule: valid participation gives a base share; damage dealt, healing that restores health, shield damage absorbed, damage prevented and enemy moves lost to your control raise the contribution share. Each extra bit of contribution adds a little less (no hard cap). Gear alone earns nothing; only what you contribute in the fight counts. Shares add up; every 1.00 saved becomes 1 Tempering Ember.',
   'Birikimin {0}/1,00.': 'Saved: {0}/1.00.',
   'BASKIN BİTTİ': 'RAID OVER',
   'Dünya Baskını yalnızca cumartesi ve pazar açılır.': 'The World Raid is open only on Saturday and Sunday.',

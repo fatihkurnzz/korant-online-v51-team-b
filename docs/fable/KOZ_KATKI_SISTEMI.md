@@ -1,5 +1,8 @@
 # Köz katkı sistemi (Dünya Baskını) — pve4, dal `f3/c_pve`
 
+> **koz2 son ayar (2026-12-02, dal `f4/l_koz`): GEÇERLİ FORMÜL §10.** Rampa yerine adil taban + azalan verimli bonus:
+> pay = 2 + round(106 · x / (x + 2,5)), x = max(0, puan − 0,16). Aşağıdaki §3 ve §9 sabitleri tarihseldir.
+
 > **xp3 güncellemesi (2026-12-01, dal `f3/d_xp`):** taban ve bonus tavanı **20‰ / 200‰ → 2‰ / 29‰** (rampa `lo 0,30 / hi 0,80`,
 > geçerlilik ve destek kuralları aynı). Neden: 65 günlük benzetimdeki GERÇEK eşya dağılımında (oyuncunun ilerledikçe taşıdığı eşya)
 > pve4 sabitleri toplam Köz'ü eski kurala göre **8,2–8,6 kat** veriyordu; yeni sabitlerle oran ayar tohumunda 0,997, doğrulama
@@ -182,3 +185,150 @@ Arayüz payı üç basamakla gösterir (`ui-baskin.js` kozK: "+0,002").
 | yaran | 0,00 | 0,22 |
 
 Ham veriler: `kanit/xp3/koz_*.jsonl.gz` (anlık görüntü başına savaşlar), özetler `kanit/xp3/koz_ozet_*.json`.
+
+
+## 10. Son ayar (koz2, 2026-12-02, dal `f4/l_koz`)
+
+**Sorun.** xp3 rampası (taban 2‰ + 29‰ × clamp((puan − 0,30)/0,50)) güçlü eşyalı oyuncuya eskisine göre çok az Köz veriyordu ve güncel
+motorda (denge v91 sonrası) gerçek eşya dağılımındaki toplamı da tutmuyordu: aynı veride (ayar tohumu 971000001) eski kurala göre
+**0,43** kat. Kullanıcı kararı: rol bazlı adil katkı korunur; güçlü ekipman ve gelişim **gerçek savaş katkısı yoluyla** anlamlı ödül
+avantajı sağlar (eşya puanına sahip olmayı ödüllendiren yapay bonus yok).
+
+### 10.1 Formül ve sabitler (`shared/katki.js` `KATKI`, `kozBonusHam`, `kozPay`)
+
+```
+puan  = d + destek                           (§3 ile aynı: tür tavanları 0,10/0,10/0,10/0,05, destek tavanı 0,15)
+geçerli katılım                              (§3 ile aynı: kendi hamlesi ≥ 5, etkin oran ≥ 0,6, D > 0, puan ≥ 0,03)
+x     = max(0, puan − lo)
+bonus = round(bonusCap · x / (x + kap))      azalan verimli (içbükey), yumuşak doygun: bonusCap'e yalnız yaklaşır
+pay   = geçerliyse base + bonus, değilse 0   (binde Köz; p.kozp birikimi ve 1000'de 1 Köz §3 ile aynı)
+```
+
+| sabit | değer | anlamı |
+|---|---|---|
+| base | 2‰ | adil taban (her geçerli katılım) |
+| lo | 0,16 | bonusun başladığı katkı puanı (altı yalnız taban) |
+| kap | 2,5 | doygunluk ölçeği: her ek puanın getirisi (kap/(x+kap))² oranında azalır |
+| bonusCap | 106‰ | bonusun asimptotu; erişilebilir en yüksek puanda (1,15) bonus ≈ 30‰, pay ≈ 32‰ |
+
+Pay eğrisi (binde): puan 0,10 → 2 · 0,16 → 2 · 0,20 → 4 · 0,30 → 8 · 0,40 → 11 · 0,50 → 15 · 0,60 → 18 · 0,80 → 24 · 1,00 → 29.
+Marjinal getiri puan 0,48'de başlangıcın %78'i, 1,15'te %51'i. Bonus YALNIZ sunucu tekrarındaki katkı puanının işlevidir; eşya, güç,
+seviye girdisi yoktur (birim testte istemci/eşya alanlarıyla aynı sonuç). Güçlü eşyanın avantajı, savaşta daha çok etkili hasar/destek
+üretmesinden gelir; aynı eşyayla az katkı daha az pay alır.
+
+**Neden bu biçim.** Hedef (a) her seviyede Nadir +7 / Nadir +5 = 1,15–1,30. Ölçülen ortalama katkı puanı oranı Sv 30/50/65'te
+1,21 / 1,20 / **1,13**: Sv 65'te güçlü eşya puanı yalnız %13 artırır. Saf içbükey işlev bu oranı büyütemez (küçültür), saf doğrusal
+pay Sv 65'te 1,13 verir. Eşik (lo) oranları büyütür, içbükeylik Sv 30'u (eşiğe yakın, esnekliği yüksek) Sv 65'ten çok büyütür; bu
+yüzden uygun bölge dardır: Sv 65 alt sınıra, Sv 30 üst sınıra yakın. Tarama (`test/pve/koz2_ayar.py ara`, `kanit/koz2/tarama_ayar.txt`):
+base 1–3 × lo 0,04–0,26 × kap 0,2–5; her aday için bonusCap (c) koşulundan çözülür. Seçim: üç seviyede hedef içinde ve kenar payı en
+geniş adaylar arasında belirgin içbükeylik (kap 2,5) ve base 2.
+
+### 10.2 Ölçüm düzeni
+
+* (a)(b) `test/pve/koz_olc.mjs`: Sv 30/50/65 × Standart +4 / Nadir +5 / Nadir +7 (eşit bütçeli planlar) × 8 yol × N = 64; ayar OFF
+  971000001 + 971000002 (9 216 savaş), doğrulama OFF 972000001 + 972000002 (9 216 savaş). GA: hücre içi savaşların önyüklemesi (2000).
+* (c) XP_VE_EKONOMI.md §C yöntemi: `EKONOMI_65.mjs` (POLICY_CAP 70, 65 gün, 8 yol × 4 kademe = 32 oyuncu) anlık görüntüleri,
+  hafta sonu günlerinde `koz_gercek.mjs` ile gerçek baskın savaşları; eski kural ve yeni pay aynı savaştan. Tohum başına 32 oyuncu;
+  ayar 971000001 + 971000002, doğrulama 972000001 + 972000002 (anlık görüntü ve savaş tohumu aynı ofset; yüksek katman ofset +100000).
+  Katmanlı örnekleme: ortalama hasarı ≥ 0,30 olan anlık görüntüde N = 200 (…001) / 100 (…002), diğerlerinde 48 / 24. Toplam
+  89 808 (ayar) ve 89 352 (doğrulama) savaş. GA: **oyuncu (benzetim yörüngesi) düzeyinde** önyükleme (4000); aynı oyuncunun günleri
+  bağımlı olduğundan xp3'teki anlık görüntü önyüklemesinden daha dürüst (ve daha geniş).
+* JS ↔ Python: `koz_ayar.py pay` = `katki.js kozPay` doğrulama verisinde 4 608/4 608 (olc 972000002) ve 73 848/73 848 savaş
+  (gerçek dağılım 972000001, ara sabitlerle); ayar verisinde 72 056/72 056.
+
+### 10.3 (a) Nadir +7 / Nadir +5 ve Standart +4 (savaş başına beklenen Köz, %; 8 yol ortalaması)
+
+| | ayar S+4 / N+5 / N+7 | ayar N+7/N+5 [GA] | ayar S+4/N+5 | doğrulama S+4 / N+5 / N+7 | doğrulama N+7/N+5 [%95 GA] | doğrulama S+4/N+5 [GA] | eski kural S+4 / N+5 / N+7 (doğr.) |
+|---|---|---|---|---|---|---|---|
+| Sv30 | 0,41 / 0,95 / 1,22 | **1,277** [1,266–1,289] | 0,435 | 0,41 / 0,95 / 1,21 | **1,272** [1,261–1,284] | 0,432 [0,427–0,436] | 0,0 / 0,0 / 3,1 |
+| Sv50 | 0,46 / 1,14 / 1,42 | **1,248** [1,237–1,259] | 0,403 | 0,46 / 1,14 / 1,43 | **1,248** [1,237–1,258] | 0,399 [0,395–0,403] | 0,0 / 1,0 / 28,6 |
+| Sv65 | 0,50 / 1,15 / 1,33 | **1,161** [1,152–1,170] | 0,434 | 0,50 / 1,15 / 1,34 | **1,164** [1,155–1,173] | 0,431 [0,427–0,436] | 0,0 / 0,4 / 14,6 |
+
+Hedef (1,15–1,30) üç seviyede ayar ve doğrulamada tutuyor; Sv 65 alt sınıra yakın (doğrulama GA alt ucu 1,155). Standart +4 < Nadir +5
+(oran 0,40–0,43) ve geçerli katılımda sıfır değil (taban + küçük bonus); geçerli katılım bütün hücrelerde %100. Karşılaştırma: xp3
+rampası aynı ayar verisinde 1,86 / 1,59 / 1,38 (Sv 30/50/65; hedef dışı), S+4 yalnız taban. Eski kural güçlü eşyaya Sv 50'de %29 verir,
+N+5 ve S+4'e neredeyse hiç: hedef aralığı, (c) toplamı korunurken bu uçurumu bilinçli olarak 1,16–1,28'e indirir.
+
+### 10.4 (b) Sekiz uzmanlık arası erişim (doğrulama, savaş başına Köz %)
+
+| hücre | sur | yaran | agu | nisanci | otaci | bozan | alaz | boran | yayılım (yp) | ayar yayılımı |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sv30 S+4 | 0,40 | 0,46 | 0,44 | 0,37 | 0,45 | 0,45 | 0,28 | 0,44 | 0,18 | 0,15 |
+| Sv30 N+5 | 0,89 | 0,84 | 0,97 | 1,04 | 0,95 | 0,91 | 0,96 | 1,06 | 0,21 | 0,21 |
+| Sv30 N+7 | 1,18 | 1,12 | 1,19 | 1,31 | 1,18 | 1,17 | 1,26 | 1,30 | 0,19 | 0,21 |
+| Sv50 S+4 | 0,50 | 0,44 | 0,48 | 0,49 | 0,51 | 0,66 | 0,28 | 0,29 | 0,39 | 0,38 |
+| Sv50 N+5 | 1,00 | 1,06 | 1,26 | 1,07 | 1,28 | 1,19 | 1,06 | 1,21 | 0,28 | 0,28 |
+| Sv50 N+7 | 1,29 | 1,29 | 1,38 | 1,29 | 1,58 | 1,67 | 1,38 | 1,53 | 0,38 | 0,39 |
+| Sv65 S+4 | 0,48 | 0,53 | 0,51 | 0,45 | 0,55 | 0,65 | 0,30 | 0,50 | 0,35 | 0,34 |
+| Sv65 N+5 | 1,26 | 0,96 | 1,15 | 1,01 | 1,20 | 1,15 | 1,31 | 1,16 | 0,35 | 0,37 |
+| Sv65 N+7 | 1,49 | 1,12 | 1,22 | 1,23 | 1,34 | 1,25 | 1,66 | 1,38 | 0,54 | 0,55 |
+
+En büyük fark **0,55 yüzde puanı** (≤ 10 hedefi; xp3'te 1,0). Göreli olarak (hücre ortalamasına bölünmüş) en büyük fark Sv 50 Standart
++4'te %88'dir (0,28–0,66 %; alaz ve boran'ın düşük hasarı); mutlak değerler küçük olduğundan yüzde puanı hedefi rahat tutuyor.
+
+### 10.5 (c) Toplam Köz: gerçek eşya dağılımı, eski kural ↔ koz2
+
+| küme | tohum başına: eski → yeni Köz (oran) | eski, oyuncu başına | yeni, oyuncu başına | oran (nokta) | %95 GA (oyuncu önyüklemesi) | eski toplamda en büyük tek oyuncunun payı |
+|---|---|---|---|---|---|---|
+| ayar (971000001 + 971000002) | 971000001: 14,89 → 12,40 (0,833); 971000002: 10,56 → 13,05 (1,236) | 0,398 | 0,398 | **1,000** | [0,49–4,96] | 45 % |
+| doğrulama (972000001 + 972000002) | 972000001: 4,98 → 12,34 (2,478); 972000002: 10,98 → 11,35 (1,034) | 0,249 | 0,370 | **1,484** | [0,69–6,73] | 47 % |
+
+bonusCap ayar kümesinde oran = 1,000 olacak şekilde çözüldü. **Doğrulama nokta kestirimi 1,48: ±%5 hedefi TUTMADI.** Nedeni ölçülü:
+eski kural (boss hasarı ≥ %50) benzetimde seyrek ve ağır kuyrukludur; toplamın %45–47'si tek bir oyuncu yörüngesinden gelir
+(971000001 sur_1: tek başına 11,4 Köz), tohum başına eski toplam 5,0–14,9 arasında değişir (yeni kural 11,4–13,1, dar). Oyuncu
+düzeyindeki %95 GA iki kümede de 1'i içerir ve ±%5'ten iki kat büyüklük mertebesi geniştir; yani ±%5'lik bir eşitlik bu örneklemle
+doğrulanamaz. İlk tek tohumlu ayar (971000001, bonusCap 131) doğrulamada 2,98 vermişti; ikinci ayar tohumu eklenip yeniden ayarlandı
+(bonusCap 106). Dört tohumun birleşik nokta kestirimi (ayar + doğrulama, 128 oyuncu) yeni/eski = 1,19. Daha dar bir (c) için eski
+kural toplamını onlarca tohumla ölçmek gerekir (tohum başına ~1–1,5 saat bu makinede); yapılmadı.
+
+### 10.6 (d) İstismarlar ve testler
+
+`test/birim/katki.mjs` **39/39** (eski 30'un hepsi korunur; sabit eşitlik denetimi `hi` → `kap`). Yeni 9: bonus tekdüze artar;
+azalan verim (ardışık artışlar küçülür); yumuşak doygunluk (0,8 → 1,0 hâlâ artar, pay ≤ base + bonusCap); **güçlü eşyayla yalnız
+taban** (puan < lo → bonus 0, pay = base); rol adaleti (aynı puan, hasar ya da şifa bileşimi → aynı pay); **eşya/güç/seviye alanları
+formüle girmez**; **güçlü eşyayla AFK** (süren hasar 8 000 yazsa da kendi hamleleri boş güçlendirme → 0); gerçek dispatch: aynı güçlü
+eşya (Sv 50, kalite 1) az katkı politikasıyla daha az pay; güçlü/zayıf eşya: pay = base + round(bonus(puan)), fark yalnız sunucunun
+ölçtüğü puandan. AFK, sahte istemci alanı, boş şifa, gereksiz hasar, kendi kendine katkı (destek tavanı), kontrol spam'i, çift sayım
+korumaları §4'teki gibi değişmedi.
+
+### 10.7 (e) Sunucu otoritesi
+
+`node --test test/sunucu/guvenlik.test.mjs`: 29 geçti, 0 kaldı, 1 atlandı (PostgreSQL, DATABASE_URL yok; değişiklik öncesinde de
+atlanıyor); "f) Köz katkısı sunucu otoritelidir" geçti. Katkı toplayıcı (`katkiSink`) ve sunucu akışı değişmedi; yalnız `kozPay`.
+
+### 10.8 65. seviye süresi
+
+Köz referans politikada ilerlemeyi etkilemez: `XP_POLICY.mjs` baskına girmez ve Örs'te Köz kullanmaz (`baskin|ember|kozp` 0 eşleşme);
+EKONOMI_65 anlık görüntülerinde `kozp` hep 0. Denetim: `PATHS=sur TIERS=0 POLICY_CAP=70 SEED_OFFSET=973000001 DAYS=60 STOP_AT_65=1`
+önce (xp3 katki.js) ve sonra (koz2) çıktısı **bayt bayt aynı** (65. seviye 38. gün; `kanit/koz2/xp65_once_sonra.txt`). Koşul
+(ilerlemeyi etkileme) sağlanmadığı için 4 yol × 4 kademe önce/sonra koşusu yapılmadı; yalnız bu bir yol koşuldu.
+
+### 10.9 Oyuncu metni (TR + EN)
+
+`ui-baskin.js` KOZ_KURAL ve `js/i18n/en-ui.js`: "Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan,
+önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır. Her ek katkının getirisi biraz daha azdır (sert tavan yok). Eşya
+tek başına pay getirmez, yalnız savaştaki katkın sayılır. Pay birikir, her 1,00 birikim 1 Tav Közü olur." / "… raise the contribution
+share. Each extra bit of contribution adds a little less (no hard cap). Gear alone earns nothing; only what you contribute in the fight
+counts. …". Savaş sonu dökümü (taban + katkı, birikim) biçimi aynı. `kullanici_kabul/veri/kabul_veri.js` (kabul paketi dökümü) eski
+cümleyi taşır; kapsam dışı olduğu için yeniden üretilmedi.
+
+### 10.10 Reddedilen seçenekler
+
+* **xp3 rampası (2/29, lo 0,30–hi 0,80):** N+7/N+5 1,38–1,86 (hedef dışı), S+4 yalnız taban, güncel motorda toplam eski kuralın 0,43'ü;
+  basamaklı tavan (0,80 üstü katkı ödülsüz).
+* **Saf doğrusal (eşiksiz):** Sv 65'te oran 1,13 < 1,15; azalan verim yok.
+* **Güçlü içbükeylik (kap ≤ 1, x/(x+kap) ya da üstel doygunluk):** Sv 65 oranı 1,15'in altına iner ya da kenar payı < 0,005 (önyüklemede
+  hedef içinde kalma olasılığı ≤ %70).
+* **Dışbükey (üstel) eğri:** oranları en kolay tutturur ama "azalan verim" koşulunu çiğner.
+* **Eşya puanına bağlı çarpan:** kullanıcı kararıyla yasak (avantaj katkıdan doğmalı).
+* **Daha ince birim (1/10 000):** kayıt göçü gerektirir; tamsayı ‰ yuvarlaması hücre ortalamalarında ihmal edilebilir (puan dağılımı
+  yuvarlamayı titreştirir).
+* **Tek ayar tohumu (971000001, bonusCap 131):** o tohumdaki tek uç oyuncu yüzünden doğrulamada 2,98; iki tohumla yeniden ayarlandı.
+
+### 10.11 Ham veriler (`kanit/koz2/`, ~400 KB)
+
+`olc_<tohum>.tsv.xz` (hücre satırları: puan × 10⁴, geçersiz/eski kural işaretleri), `gercek_<tohum>.tsv.xz` (anlık görüntü başına
+savaşlar, aynı kodlama; katman t/y), `ozet_ayar.json`, `ozet_dogrulama.json` (`koz2_ayar.py olc` çıktısı: a/b tabloları, yol değerleri,
+GA, c), `tarama_ayar.txt` (parametre taraması), `xp65_once_sonra.txt`. Puan 10⁻⁴'e yuvarlanmıştır (boyut sınırı); tam hassasiyetli
+satırlar `koz_olc.mjs` / `koz_gercek.mjs` ile aynı tohumlardan yeniden üretilir. Yeniden üretim:
+`python3 test/pve/koz2_ayar.py olc <olc1,olc2> '<t1 taban+yuksek>;<t2 taban+yuksek>' [base bonusCap lo kap]`.

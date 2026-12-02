@@ -2,13 +2,13 @@
 # Köz katkı payı ayarı: koz_olc.mjs ham satırlarından (D, H, A, M, C, acts, eff, bHp) katki.js kozPay'in aynısını hesaplar,
 # eski kuralın (boss hasarı >= %50) Köz oranıyla karşılaştırır. Ağırlıklandırma: Sv 30/50/65 eşit, eşya dağılımı WEIGHTS.
 #   python3 test/pve/koz_ayar.py <ham.jsonl> [ara]     ara: parametre taraması (ayar tohumunda); yoksa yalnız katki.js değerleri
-import json, sys, itertools, collections
+import json, sys, itertools, collections, math
 
 P8 = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran']
 WEIGHTS = {'esit': {'standard4': 1/3, 'rare5': 1/3, 'rare7': 1/3}, 'std_rare7': {'standard4': 0.5, 'rare7': 0.5}}
-# katki.js KATKI ile aynı tutulmalı (test/birim/katki.mjs denetler)
+# katki.js KATKI ile aynı tutulmalı (test/birim/katki.mjs denetler). koz2 (son ayar): bonus = bonusCap · x / (x + kap), x = max(0, puan − lo)
 K0 = dict(minActs=5, minEff=0.6, minSc=0.03, w=dict(H=1, A=1, M=1, C=1), cap=dict(H=0.1, A=0.1, M=0.1, C=0.05, sup=0.15),
-          base=2, bonusCap=29, lo=0.3, hi=0.8)
+          base=2, bonusCap=106, lo=0.16, kap=2.5)
 
 def pay(r, K):
     B = max(1, r['bHp']); acts = r['acts']; effR = r['eff'] / acts if acts else 0
@@ -16,7 +16,11 @@ def pay(r, K):
     sup = min(K['cap']['sup'], sum(min(K['cap'][c], K['w'][c] * max(0, r[c]) / B) for c in 'HAMC'))
     sc = d + sup
     if acts < K['minActs'] or effR < K['minEff'] or not r['D'] > 0 or sc < K['minSc']: return 0, sc
-    return K['base'] + round(K['bonusCap'] * min(1, max(0, (sc - K['lo']) / (K['hi'] - K['lo'])))), sc
+    return K['base'] + math.floor(bonusHam(sc, K) + 0.5), sc  # JS Math.round ile aynı (yarım yukarı)
+
+def bonusHam(sc, K):  # azalan verimli (içbükey) bonus, yuvarlamasız; katki.js kozBonusHam ile aynı işlem sırası
+    x = max(0, sc - K['lo'])
+    return K['bonusCap'] * x / (x + K['kap'])
 
 def evalK(R, K, show=False):
     g = collections.defaultdict(list)
@@ -52,10 +56,10 @@ if __name__ == '__main__':
     R = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
     if len(sys.argv) > 2 and sys.argv[2] == 'ara':
         best = []
-        for base, cap_, lo, hi in itertools.product([0, 10, 20, 30], [150, 200, 250, 300, 400], [0.2, 0.25, 0.3, 0.35, 0.4], [0.6, 0.7, 0.8, 0.9, 1.0]):
-            K = {**K0, 'base': base, 'bonusCap': cap_, 'lo': lo, 'hi': hi}
+        for base, cap_, lo, kap in itertools.product([0, 1, 2, 3], [20, 40, 60, 80], [0.05, 0.1, 0.15, 0.2], [0.25, 0.5, 1.0, 2.0]):
+            K = {**K0, 'base': base, 'bonusCap': cap_, 'lo': lo, 'kap': kap}
             o = evalK(R, K); a, b = o['tot']['esit']
-            if abs(a / b - 1) <= 0.02: best.append((o['spreadN'], base, cap_, lo, hi, round(a / b, 3), round(o['tot']['std_rare7'][0] / o['tot']['std_rare7'][1], 3)))
+            if abs(a / b - 1) <= 0.02: best.append((o['spreadN'], base, cap_, lo, kap, round(a / b, 3), round(o['tot']['std_rare7'][0] / o['tot']['std_rare7'][1], 3)))
         for x in sorted(best)[:25]: print(x)
     else:
         evalK(R, K0, show=True)

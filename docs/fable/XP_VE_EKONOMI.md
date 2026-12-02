@@ -419,6 +419,10 @@ aynı oranda küçültüldü (`base 2, bonusCap 29`, rampa `lo 0,30 / hi 0,80` a
 1,0 puan (≤ 10), gerçek dağılımda yol başına 0,47 puan; `test/birim/katki.mjs` 30/30; `koz_ayar.py` ile eşitlik denetimi geçer.
 Belirsizlik ve yan etki (eşit ağırlıklı pve4 dağılımında toplam artık eskinin 0,13 katı) §9'da açıkça yazılıdır.
 
+**koz2 (2026-12-02):** formül adil taban + azalan verimli bonusa çevrildi ve 2 ayar / 2 doğrulama tohumuyla yeniden ölçüldü
+(`KOZ_KATKI_SISTEMI.md` §10): ayar oranı 1,000, doğrulama 1,48 (oyuncu düzeyinde %95 GA 0,69–6,73; eski kural toplamının
+%45–47'si tek oyuncudan geliyor, ±%5 bu örneklemle doğrulanamıyor).
+
 ## Yapılamayanlar / açık kalanlar
 
 * Gerçek oyuncu verisi yok: hedef ve bütün süreler tek bir otomatik politikanın yerel benzetimidir.

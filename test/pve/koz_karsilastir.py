@@ -3,7 +3,7 @@
 # toplam karşılaştırması. Her anlık görüntünün beklenen değeri o günün savaşlarının ortalamasıdır; toplam = Σ (hafta sonu günü × günlük hak 3).
 # Eski kural ikili olduğundan ayrıca "model" kestirimi: anlık görüntünün bd dağılımına normal uydurup P(bd ≥ 0,5). %95 güven aralığı
 # anlık görüntüler üzerinden önyükleme (bootstrap, 2000).
-#   python3 test/pve/koz_karsilastir.py <satırlar.jsonl> [base bonusCap lo hi]   ara: python3 ... <ayar.jsonl> ara <koz_olc ham.jsonl.gz>
+#   python3 test/pve/koz_karsilastir.py <satırlar.jsonl> [base bonusCap lo kap]   ara: python3 ... <ayar.jsonl> ara <koz_olc ham.jsonl.gz>
 import json, sys, gzip, math, random, statistics as S, collections, itertools, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from koz_ayar import pay, K0, evalK
@@ -46,13 +46,12 @@ if __name__ == '__main__':
     a = sys.argv[1:]; R = oku(a[0])
     if len(a) > 1 and a[1] == 'ara':
         O = oku1(a[2]); best = []
-        for base, cap_, lo, hi in itertools.product([0, 5, 10, 15, 20], [100, 150, 200, 250, 300, 400], [0.2, 0.25, 0.3, 0.35, 0.4, 0.45], [0.6, 0.7, 0.8, 0.9, 1.0]):
-            if hi <= lo: continue
-            K = {**K0, 'base': base, 'bonusCap': cap_, 'lo': lo, 'hi': hi}
+        for base, cap_, lo, kap in itertools.product([0, 1, 2, 3], [20, 40, 60, 80], [0.05, 0.1, 0.15, 0.2], [0.25, 0.5, 1.0, 2.0]):
+            K = {**K0, 'base': base, 'bonusCap': cap_, 'lo': lo, 'kap': kap}
             t = topla(R, K)
             if t['oran'] and abs(t['oran'] - 1) <= 0.02:
-                o = evalK(O, K); best.append((o['spreadN'], abs(t['oranModel'] - 1), base, cap_, lo, hi, t['oran'], t['oranModel'], t['yolYayilimiYeni']))
+                o = evalK(O, K); best.append((o['spreadN'], abs(t['oranModel'] - 1), base, cap_, lo, kap, t['oran'], t['oranModel'], t['yolYayilimiYeni']))
         for x in sorted(best)[:30]: print(x)
     else:
-        K = dict(K0) if len(a) < 5 else {**K0, 'base': int(a[1]), 'bonusCap': int(a[2]), 'lo': float(a[3]), 'hi': float(a[4])}
-        print(json.dumps({'K': {k: K[k] for k in ('base', 'bonusCap', 'lo', 'hi')}, **topla(R, K)}, ensure_ascii=False, indent=1))
+        K = dict(K0) if len(a) < 5 else {**K0, 'base': int(a[1]), 'bonusCap': int(a[2]), 'lo': float(a[3]), 'kap': float(a[4])}
+        print(json.dumps({'K': {k: K[k] for k in ('base', 'bonusCap', 'lo', 'kap')}, **topla(R, K)}, ensure_ascii=False, indent=1))

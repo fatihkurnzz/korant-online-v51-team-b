@@ -13,8 +13,10 @@
 //                        vuruşu. Aynı hedefe yinelenen kontrol azalan getiriyle sayılır (bağışıklık penceresi).
 // Güçlendirme ayrıca sayılmaz: tek kahramanlı baskında kendine verdiğin güçlendirme zaten D / A / M olarak görünür (çift sayım yok).
 //
-// Köz payı (binde Köz): geçerli katılım → TABAN + min(BONUS_CAP, rampa(puan)); payı oyuncunun birikimine (p.kozp) eklenir,
-// her 1000'de bir Köz verilir. Ayrıntı ve ölçümler: docs/fable/KOZ_KATKI_SISTEMI.md.
+// Köz payı (binde Köz): geçerli katılım → adil TABAN + AZALAN VERİMLİ katkı bonusu bonusCap · x / (x + kap), x = max(0, puan − lo).
+// Bonus yalnız sunucu tekrarındaki katkı puanının içbükey işlevidir (eşya/güç girdisi yok): güçlü eşya ancak savaşta gerçekten daha
+// çok katkı üretirse daha çok pay getirir; her ek katkı puanının getirisi azalır, pay yumuşakça bonusCap'e yaklaşır, onu aşmaz.
+// Payı oyuncunun birikimine (p.kozp) eklenir, her 1000'de bir Köz verilir. Ayrıntı ve ölçümler: docs/fable/KOZ_KATKI_SISTEMI.md §10.
 export const KATKI = {
   v: 1,
   // geçerli katılım: en az bu kadar kendi hamlesi ve etkin hamle oranı (AFK / boş hamle koruması)
@@ -25,10 +27,11 @@ export const KATKI = {
   cap: { H: 0.1, A: 0.1, M: 0.1, C: 0.05, sup: 0.15 },
   // kontrol: aynı hedefte son `ccWin` kendi turunda sayılmış her kontrol bir sonrakinin değerini yarıya indirir
   ccWin: 6,
-  // pay (binde Köz): taban + rampa. puan = D/Bcan + destek; puan lo'da 0, hi'de bonusCap (ayar: koz_ayar.py, OFF 7700000)
-  // xp3 (2026-12-01): taban ve bonus tavanı, 65 günlük benzetimin GERÇEK eşya dağılımında toplam Köz'ü eski kuralla eşitlemek için
-  // ölçeklendi (20/200 → 2/29; rampa lo/hi aynı). Ölçüm: test/pve/koz_gercek.mjs + koz_karsilastir.py; docs/fable/XP_VE_EKONOMI.md §C.
-  base: 2, bonusCap: 29, lo: 0.3, hi: 0.8,
+  // pay (binde Köz) = base + round(bonusCap · x / (x + kap)), x = max(0, puan − lo); puan = D/Bcan + destek.
+  // koz2 son ayar (2026-12-02; KOZ_KATKI_SISTEMI.md §10): basamaklı rampa (lo 0,30 → hi 0,80) yerine içbükey, yumuşak doygun bonus.
+  // Biçim (lo, kap) Nadir +7 / Nadir +5 oranına, bonusCap 65 günlük gerçek eşya dağılımında toplam Köz = eski kural koşuluna göre
+  // (test/pve/koz2_ayar.py; ayar tohumları 971000001–2, doğrulama 972000001–2). Önceki: pve4 20/200, xp3 2/29 (rampa).
+  base: 2, bonusCap: 106, lo: 0.16, kap: 2.5,
 };
 
 /**
@@ -91,10 +94,15 @@ export function katkiSink() {
   };
 }
 
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+/** Azalan verimli (içbükey) katkı bonusu, yuvarlamasız (binde Köz). Yalnız katkı puanına bağlıdır; puanla artar, her ek puanın
+ *  getirisi azalır, bonusCap'e yalnız yaklaşır. test/pve/koz_ayar.py bonusHam ile aynı işlem sırası. */
+export function kozBonusHam(sc, K = KATKI) {
+  const x = Math.max(0, sc - K.lo);
+  return K.bonusCap * x / (x + K.kap);
+}
 /**
  * Katkı özetinden Köz payı (binde). Döner: { ok, why, sc, d, sup, parts, base, bonus, pay }
- * ok: geçerli katılım · sc: katkı puanı (boss canının oranı) · pay = base + bonus (binde Köz)
+ * ok: geçerli katılım · sc: katkı puanı (boss canının oranı) · pay = base + bonus (binde Köz; bonus = round(kozBonusHam(sc)))
  */
 export function kozPay(r, K = KATKI) {
   const B = Math.max(1, r.bHp || 1), acts = r.acts || 0, effR = acts ? (r.eff || 0) / acts : 0;
@@ -105,6 +113,6 @@ export function kozPay(r, K = KATKI) {
   const sc = d + sup;
   const why = acts < K.minActs ? 'acts' : effR < K.minEff ? 'eff' : !(r.D > 0) || sc < K.minSc ? 'low' : null;
   if (why) return { ok: false, why, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: 0, bonus: 0, pay: 0 };
-  const bonus = Math.round(K.bonusCap * clamp((sc - K.lo) / (K.hi - K.lo), 0, 1));
+  const bonus = Math.round(kozBonusHam(sc, K));
   return { ok: true, why: null, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: K.base, bonus, pay: K.base + bonus };
 }

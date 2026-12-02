@@ -1,0 +1,251 @@
+{
+ "K": {
+  "base": 2,
+  "bonusCap": 106,
+  "lo": 0.16,
+  "kap": 2.5
+ },
+ "N_olc": 9216,
+ "a_b": {
+  "30": {
+   "ort": {
+    "standard4": 0.4113,
+    "rare5": 0.953,
+    "rare7": 1.2123
+   },
+   "n7n5": 1.2721,
+   "s4n5": 0.4316,
+   "yayilim": {
+    "standard4": 0.1758,
+    "rare5": 0.2125,
+    "rare7": 0.1891
+   },
+   "yayilimGoreli": {
+    "standard4": 0.427,
+    "rare5": 0.223,
+    "rare7": 0.156
+   },
+   "gecerli": {
+    "standard4": 1.0,
+    "rare5": 1.0,
+    "rare7": 1.0
+   },
+   "yol": {
+    "standard4": {
+     "sur": 0.403,
+     "yaran": 0.459,
+     "agu": 0.442,
+     "nisanci": 0.371,
+     "otaci": 0.445,
+     "bozan": 0.45,
+     "alaz": 0.284,
+     "boran": 0.436
+    },
+    "rare5": {
+     "sur": 0.893,
+     "yaran": 0.844,
+     "agu": 0.97,
+     "nisanci": 1.042,
+     "otaci": 0.949,
+     "bozan": 0.911,
+     "alaz": 0.959,
+     "boran": 1.056
+    },
+    "rare7": {
+     "sur": 1.177,
+     "yaran": 1.118,
+     "agu": 1.186,
+     "nisanci": 1.307,
+     "otaci": 1.179,
+     "bozan": 1.17,
+     "alaz": 1.26,
+     "boran": 1.301
+    }
+   },
+   "n7n5GA95": [
+    1.261,
+    1.284
+   ],
+   "s4n5GA95": [
+    0.427,
+    0.436
+   ]
+  },
+  "50": {
+   "ort": {
+    "standard4": 0.4553,
+    "rare5": 1.1422,
+    "rare7": 1.4252
+   },
+   "n7n5": 1.2478,
+   "s4n5": 0.3986,
+   "yayilim": {
+    "standard4": 0.3859,
+    "rare5": 0.2797,
+    "rare7": 0.3797
+   },
+   "yayilimGoreli": {
+    "standard4": 0.848,
+    "rare5": 0.245,
+    "rare7": 0.266
+   },
+   "gecerli": {
+    "standard4": 1.0,
+    "rare5": 1.0,
+    "rare7": 1.0
+   },
+   "yol": {
+    "standard4": {
+     "sur": 0.498,
+     "yaran": 0.439,
+     "agu": 0.476,
+     "nisanci": 0.495,
+     "otaci": 0.507,
+     "bozan": 0.662,
+     "alaz": 0.277,
+     "boran": 0.288
+    },
+    "rare5": {
+     "sur": 0.996,
+     "yaran": 1.065,
+     "agu": 1.257,
+     "nisanci": 1.075,
+     "otaci": 1.276,
+     "bozan": 1.194,
+     "alaz": 1.062,
+     "boran": 1.213
+    },
+    "rare7": {
+     "sur": 1.287,
+     "yaran": 1.288,
+     "agu": 1.377,
+     "nisanci": 1.289,
+     "otaci": 1.582,
+     "bozan": 1.666,
+     "alaz": 1.38,
+     "boran": 1.532
+    }
+   },
+   "n7n5GA95": [
+    1.237,
+    1.258
+   ],
+   "s4n5GA95": [
+    0.395,
+    0.403
+   ]
+  },
+  "65": {
+   "ort": {
+    "standard4": 0.4959,
+    "rare5": 1.1492,
+    "rare7": 1.3376
+   },
+   "n7n5": 1.1639,
+   "s4n5": 0.4315,
+   "yayilim": {
+    "standard4": 0.3523,
+    "rare5": 0.35,
+    "rare7": 0.5367
+   },
+   "yayilimGoreli": {
+    "standard4": 0.711,
+    "rare5": 0.305,
+    "rare7": 0.401
+   },
+   "gecerli": {
+    "standard4": 1.0,
+    "rare5": 1.0,
+    "rare7": 1.0
+   },
+   "yol": {
+    "standard4": {
+     "sur": 0.478,
+     "yaran": 0.527,
+     "agu": 0.509,
+     "nisanci": 0.452,
+     "otaci": 0.548,
+     "bozan": 0.654,
+     "alaz": 0.302,
+     "boran": 0.497
+    },
+    "rare5": {
+     "sur": 1.256,
+     "yaran": 0.959,
+     "agu": 1.145,
+     "nisanci": 1.014,
+     "otaci": 1.2,
+     "bozan": 1.149,
+     "alaz": 1.309,
+     "boran": 1.163
+    },
+    "rare7": {
+     "sur": 1.494,
+     "yaran": 1.122,
+     "agu": 1.215,
+     "nisanci": 1.23,
+     "otaci": 1.345,
+     "bozan": 1.255,
+     "alaz": 1.659,
+     "boran": 1.382
+    }
+   },
+   "n7n5GA95": [
+    1.155,
+    1.173
+   ],
+   "s4n5GA95": [
+    0.427,
+    0.436
+   ]
+  }
+ },
+ "eskiKuralHucre": {
+  "30": {
+   "standard4": 0.0,
+   "rare5": 0.0,
+   "rare7": 3.125
+  },
+  "50": {
+   "standard4": 0.0,
+   "rare5": 0.977,
+   "rare7": 28.613
+  },
+  "65": {
+   "standard4": 0.0,
+   "rare5": 0.391,
+   "rare7": 14.648
+  }
+ },
+ "c": {
+  "tohum": 2,
+  "oyuncu": 64,
+  "anlik": 1152,
+  "savas": 89352,
+  "eskiOyuncuBasina": 0.2494,
+  "yeniOyuncuBasina": 0.3702,
+  "oran": 1.484,
+  "oranGA95_oyuncu": [
+   0.693,
+   6.729
+  ],
+  "eskiEnBuyuk3Oyuncu": [
+   1.77,
+   3.15,
+   7.47
+  ],
+  "eskiPayEnBuyukOyuncu": 0.468,
+  "tohumlar": {
+   "972000001": {
+    "eski": 4.98,
+    "yeni": 12.34,
+    "oran": 2.478
+   },
+   "972000002": {
+    "eski": 10.98,
+    "yeni": 11.35,
+    "oran": 1.034
+   }
+  }
+ }
+}

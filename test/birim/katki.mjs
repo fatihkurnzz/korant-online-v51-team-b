@@ -1,11 +1,12 @@
 // Köz katkı sistemi (shared/katki.js) birim ve istismar testleri. Kullanım: node … test/birim/katki.mjs oyun-son
 // 1) olay toplayıcı kuralları (yapay olay akışı): taşan şifa, kullanılmadan biten kalkan, alınan hasar, çift sayım, kontrol azalan
-//    getirisi, güçlendirme yığma / boş hamle, az hamle; 2) tavanlar; 3) gerçek dispatch: katkı sunucu tekrarından gelir, istemci
+//    getirisi, güçlendirme yığma / boş hamle, az hamle; 2) tavanlar; 2b) koz2: içbükey bonus, yumuşak doygunluk, yalnız taban,
+//    rol adaleti, eşya alanları yok sayılır, güçlü eşyayla AFK; 3) gerçek dispatch (+ güçlü eşya az/tam katkı, zayıf eşya): katkı sunucu tekrarından gelir, istemci
 //    alanları yok sayılır, eski (kz'siz) kayıt eski kuralla kapanır, birikim; 4) KATKI sabitleri ayar betiğiyle aynı.
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { resolve, dirname } from 'node:path'; import { pathToFileURL, fileURLToPath } from 'node:url';
 const K = resolve(process.argv[2] || 'oyun-son'), L = n => import(pathToFileURL(resolve(K, 'shared', n + '.js')));
-const { katkiSink, kozPay, KATKI } = await L('katki'), { botPlayer } = await L('bots'), { apply } = await L('game'), { rng } = await L('rng');
-const { setupOf } = await L('modes'), { autoPlay, replay, Battle } = await L('battle'), C = await L('content');
+const { katkiSink, kozPay, kozBonusHam, KATKI } = await L('katki'), { botPlayer } = await L('bots'), { apply } = await L('game'), { rng } = await L('rng');
+const { setupOf } = await L('modes'), { autoPlay, replay, Battle } = await L('battle'), C = await L('content'), { SKILLS } = await L('skills');
 let n = 0; const t = (ok, ad) => { n++; assert.ok(ok, ad); };
 
 // ---- 1) yapay olay akışı: A tarafı kahraman (id 1), B tarafı boss (id 2, can 10000)
@@ -44,6 +45,24 @@ t(big.pay === KATKI.base + KATKI.bonusCap, 'pay tavanı: taban + bonus tavanı')
 const sup = kozPay({ D: 1, H: 1e9, A: 1e9, M: 1e9, C: 1e9, acts: 30, eff: 30, bHp: 10000 });
 t(sup.sc <= KATKI.cap.sup + 0.001 && sup.pay < big.pay, 'yalnız destek üretip hasarsız tam pay alınamaz');
 
+// ---- 2b) koz2 son ayar: adil taban + azalan verimli (içbükey) bonus; bonus yalnız katkı puanına bağlı (eşya/güç girdisi yok)
+const rec = (D, H = 0, o = {}) => ({ D, H, A: 0, M: 0, C: 0, acts: 30, eff: 30, bHp: 10000, ...o });
+const izgara = Array.from({ length: 24 }, (_, i) => KATKI.lo + 0.05 * i), bh = izgara.map(x => kozBonusHam(x)), art = bh.slice(1).map((v, i) => v - bh[i]);
+t(art.every(d => d > 0), 'bonus katkı puanıyla tekdüze artar (her ek katkı biraz daha pay getirir)');
+t(art.slice(1).every((d, i) => d < art[i]), 'azalan verim: her ek katkı puanının getirisi bir öncekinden küçük (içbükey)');
+const ust = kozPay(rec(1e9, 1e9)), s80 = kozPay(rec(8000)), s100 = kozPay(rec(10000));
+t(kozBonusHam(1.15) < KATKI.bonusCap && ust.pay <= KATKI.base + KATKI.bonusCap && s100.bonus > s80.bonus, 'yumuşak doygunluk: basamaklı tavan yok (0,8 → 1,0 puan hâlâ artar), pay base + bonusCap\'i aşmaz');
+const az = kozPay(rec(Math.floor(10000 * (KATKI.lo - 0.01))));
+t(az.ok && az.bonus === 0 && az.pay === KATKI.base, 'güçlü eşyayla yalnız taban: geçerli ama puanı lo altında katılım yalnız taban alır (bonus 0)');
+t(kozPay(rec(3500)).pay === kozPay(rec(2500, 1000)).pay && kozPay(rec(3500)).sc === kozPay(rec(2500, 1000)).sc, 'rol adaleti: aynı katkı puanı hasar ya da şifa bileşiminden bağımsız aynı pay');
+const esyali = { ...rec(4500), eq: { wr: 'rare7' }, gs: 1e9, power: 1e9, itemScore: 1e9, gear: 'rare7', lvl: 65 };
+t(JSON.stringify(kozPay(esyali)) === JSON.stringify(kozPay(rec(4500))), 'eşya / güç / seviye alanları pay formülüne girmez (eşya tek başına bonus getirmez)');
+// güçlü eşyayla AFK: süren hasar/yoldaş yüksek hasar yazsa da kendi hamleleri boş güçlendirme yığmasıysa pay 0
+const afk = katkiSink(), bA = fakeB();
+afk.feed(bA, [...Array.from({ length: 30 }, () => sk(1, [{ k: 'st', u: 1, s: 'atkUp', t: 2 }])), { t: 'turn', u: 2, ticks: [{ s: 'burn', hp: 2000 }] }]);
+const afkR = afk.done();
+t(afkR.D === 8000 && kozPay(afkR).ok === false && kozPay(afkR).pay === 0, 'güçlü eşyayla AFK: yüksek hasar (süren hasar) olsa da etkin hamle yoksa taban ve bonus 0');
+
 // ---- 3) gerçek dispatch (sunucu kör kipi): baskın
 const SAT = Date.parse('2026-12-05T12:00:00+03:00');
 const env = (s, o = {}) => ({ now: SAT, rand: rng(s), dev: false, kor: true, nonce: (() => { let x = s; return () => (x = (Math.imul(x, 1103515245) + 12345) >>> 0); })(), ...o });
@@ -66,6 +85,20 @@ t(p.kozp === res.katki.pay % 1000 && p.embers === e0 + Math.floor(res.katki.pay 
 p.kozp = 990; const e1 = p.embers; const o2 = oyna(p, 78);
 t(p.embers === e1 + (990 + o2.res.katki.pay >= 1000 ? 1 : 0) && p.kozp === (990 + o2.res.katki.pay) % 1000, 'birikim 1000\'de bir Köz verir, kalan saklanır');
 p.kozp = 'x'; const o3 = oyna(p, 79); t(p.kozp === o3.res.katki.pay % 1000, 'bozuk birikim değeri 0 sayılır');
+// koz2: aynı güçlü eşya, az katkı (her üç hamleden birinde temel vuruş) < tam katkı; zayıf eşya da aynı formülle (eşya terimi yok)
+const hurts = id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det');
+const azPol = j => j % 3 === 0 ? id => /_basic$/.test(id) : j % 3 === 1 ? id => !hurts(id) && SKILLS[id].fx.some(f => f.k === 'st') : id => SKILLS[id].fx.some(f => f.k === 'heal');
+function oynaPol(p, s, pol) {
+  const E = env(s), bb = apply(p, { type: 'battle.start', mode: 'baskin' }, E).battle, bt = new Battle(setupOf(bb)); let rr = bt.advance(), i = 0, j = 0;
+  while (!rr.over) { let c = bt.autoChoice(); const u = bt.pending;
+    if (pol && u && u.side === 'A' && !String(c[0]).startsWith('@')) { const w = pol(j++), k = u.skills.find(x => x.cd <= 0 && bt.affords(u, x.id) && w(x.id)); if (k) c = [k.id, bt.targetsFor(u, k.id)[0]]; }
+    const a = apply(p, { type: 'battle.act', id: bb.id, i, c }, E); rr = bt.advance(c, a.nz); i++; }
+  return apply(p, { type: 'battle.finish', id: bb.id, actions: [] }, E).katki;
+}
+const mkq = (seed, q) => { const x = botPlayer(seed, 50, q, 'sancak'); delete x.bot; if (x.tut) x.tut.end = 'skip'; x.energy = 999; x.daily.day = C.dayKey(SAT); x.weekly.week = C.weekKey(SAT); x.createdAt = SAT - 30 * 86400000; return x; };
+const gTam = oynaPol(mkq(5154, 1), 80, null), gAz = oynaPol(mkq(5154, 1), 80, azPol), zTam = oynaPol(mkq(5154, 0.3), 80, null);
+t(gTam.ok && gAz.ok && gAz.sc < gTam.sc && gAz.pay < gTam.pay, 'aynı güçlü eşya: savaşta az katkı daha az pay alır (avantaj eşyadan değil katkıdan)');
+t([gTam, gAz, zTam].every(k => k.pay === kozPay(k).pay && k.pay === KATKI.base + k.bonus && Math.abs(k.bonus - kozBonusHam(k.sc)) <= 0.51) && zTam.ok && zTam.pay < gTam.pay && zTam.sc < gTam.sc, 'güçlü/zayıf eşya: pay = taban + bonus(puan); fark yalnız sunucunun ölçtüğü katkı puanından');
 // eski kayıt (kz'siz; güncellemeden önce başlamış savaş): eski %50 kuralı, katkı alanı yok
 const q = mk(5151); const bb = apply(q, { type: 'battle.start', mode: 'baskin' }, { now: SAT, rand: rng(90), dev: false }).battle; delete bb.opts.kz;
 const run2 = autoPlay(setupOf(bb)); const r2 = apply(q, { type: 'battle.finish', id: bb.id, actions: run2.actions }, { now: SAT, rand: rng(91), dev: false });
@@ -77,5 +110,5 @@ t(JSON.stringify(a3.summary) === JSON.stringify(a4.summary) && JSON.stringify(a3
 
 // ---- 4) KATKI sabitleri ayar betiğiyle aynı
 const py = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../pve/koz_ayar.py'), 'utf8'), m = /K0 = dict\(([\s\S]*?)\)\n/.exec(py)[1];
-for (const k of ['minActs', 'minEff', 'minSc', 'base', 'bonusCap', 'lo', 'hi']) t(+new RegExp(`${k}=([\\d.]+)`).exec(m)[1] === KATKI[k], `koz_ayar.py ${k} = katki.js`);
+for (const k of ['minActs', 'minEff', 'minSc', 'base', 'bonusCap', 'lo', 'kap']) t(+new RegExp(`${k}=([\\d.]+)`).exec(m)[1] === KATKI[k], `koz_ayar.py ${k} = katki.js`);
 console.log(JSON.stringify({ gecti: n, kaldi: 0 }));
