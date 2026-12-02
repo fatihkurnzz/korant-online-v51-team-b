@@ -1,0 +1,3 @@
+{"once":"/tmp/t_once/oyun-son","sonra":"/home/claude/wt4/t_son/oyun-son","ENGINE_V":91,"OFF":9310000,"arena":400,"live":100,"battles":500,"soloPvp":500,"diffs":0,"toplamKarma":"d6a07d3369f3cf33881df3973b639c4ef1836b2ecd1ab8a73ac5d8d38b3e0de7","dagilim":{"seviye":[12,65],"yolCifti":64,"berabere":1},"sec":14}
+GEÇTİ: 500 Meydan/Canlı Meydan savaşı bayt bayt aynı
+meydan 0

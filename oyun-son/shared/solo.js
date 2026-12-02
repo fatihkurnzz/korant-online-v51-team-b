@@ -140,6 +140,10 @@ export const SOLO = {
   // 8 yol ortalamasını (58 / 46 / 53 / 56; ortalama zorluk ve ödül korunur) veren F logit ara değerle; düğüm Sv 25 (Avcı Seferi'nin
   // açıldığı seviye) ve 40 eklendi, Sv 65 düğümleri 4. turdaki gibi. lowGearIL'e Sv 25 düğümü: önce Sv 25'te Nadir +5 (Eşya Sv 53)
   // 30. seviyenin r5 değerine (70) göre 'düşük eşya' sayılıp payın %94'ünü alıyordu.
+  // son2 (2026-12-02) Sv 35 ve 45 düğümleri (docs/fable/SON_DUZELTMELER.md 1). Kademe eşiği arası (35: kademe 3, 45: kademe 4 eşyası)
+  // Standart +4'te yollar arası fark 56 / 84 puandı (Sur %0). Yanıt eğrisi (F 0,5–2,2 + tahmin çevresinde ±%6 ince ızgara, N=96, OFF
+  // 7850000; test/pve/ayar_avci5.mjs, avci5_uydur.py) ile hücre hedefi Sv 35 %46 (Sv 30 hedefi; eski %20,6 ortalamada 'hiçbir yol
+  // < %25' ölçütü sağlanamazdı), Sv 45 %46,4 (eski ortalama). 30/40/50 düğümleri ve Nadir +5/+7 değişmedi.
   lowGear: {
     rift: { sur: [[50, 0.93], [65, 0.85]], yaran: [[50, 0.92], [65, 0.85]], agu: [[50, 1.17], [65, 1.03]], nisanci: [[50, 1], [65, 0.93]], otaci: [[50, 1.02], [65, 0.94]], bozan: [[50, 1.43], [65, 1.13]], alaz: [[50, 0.95], [65, 1.13]], boran: [[50, 1.09], [65, 1.19]] },
     well: { sur: [[25, 0.97], [30, 0.94], [35, 1.18], [40, 0.83], [45, 1.33], [50, 0.95], [65, 0.85]], yaran: [[25, 1.03], [30, 0.93], [35, 1.08], [40, 1.02], [45, 0.94], [50, 0.96], [65, 1]], agu: [[25, 0.86], [30, 0.94], [35, 1.05], [40, 1.04], [45, 1.03], [50, 0.96], [65, 1.06]], nisanci: [[25, 1.07], [30, 1.07], [35, 1.2], [40, 1.08], [45, 1.1], [50, 1.04], [65, 1.1]], otaci: [[25, 1.07], [30, 1.13], [35, 1.42], [40, 1.12], [45, 1.22], [50, 1.05], [65, 0.93]], bozan: [[25, 1.26], [30, 1.04], [35, 1.12], [40, 1.1], [45, 1.08], [50, 1.21], [65, 0.94]], alaz: [[25, 0.88], [30, 0.98], [35, 1], [40, 1], [45, 0.98], [50, 1.02], [65, 1.06]], boran: [[25, 0.91], [30, 1.03], [35, 0.97], [40, 0.97], [45, 0.93], [50, 1.03], [65, 1.08]] },
