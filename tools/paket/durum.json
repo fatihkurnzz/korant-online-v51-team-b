@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "bb0e0810374c24177f42a1a344b3221ae86f983b34c82d69353450ab12af1f26",
+ "kaynak_karmasi": "c94b8fd8b296a892973a4d7287676b9aa5d00e32be4a90411088c2dedb5d27b2",
  "girdiler": [
   "css/arayuz.css",
   "css/d23-pencere.css",
@@ -441,7 +441,50 @@
   "img/ik/p24/gem_kor.webp": "fcc9510cd8df2c169c133bfba40abad8428b401fe9a3ad9c47074faa9f3c445f",
   "img/ik/p24/gem_ayaz.webp": "997bb39b2828d1d2aea5ac69513fa2aa3b89d94729056f171f46bdbf42574340",
   "img/ik/p24/gem_simsek.webp": "0ed091f9adf4bf60356ed47aeabf82de414397409d2c57936eebe67dc16f2fe2",
-  "js/ikili-dizin.js": "2932ee8e4a255f6495c4468af43931d29635ea7fba846a5a40d93068c1c717e8",
+  "img/ik/esya2-a-mage-0.bin": "0209cb1aa5d91e1f370cb83cdcd1d35a6f46c7f572d6f072ea73da21a50ab103",
+  "img/ik/esya2-a-mage-1.bin": "40f1bb4baa659c8c54331ed6d344d8ce837106fb93e1157f95f881ce4341b4c6",
+  "img/ik/esya2-a-mage-2.bin": "168337373b4fe3a2bb10b3bc9a7ed2a94e1b7b7cb887100e3db55f60951410a6",
+  "img/ik/esya2-a-mage-3.bin": "19e11f0099a316e45549b207f0d495433e6a28f9d6011b0b8d7c7db7a6e08a82",
+  "img/ik/esya2-a-priest-0.bin": "6a3aed5d5dbe765eb99ceb0d4f400b38921e4e38cced17b2e3409e7266559d50",
+  "img/ik/esya2-a-priest-1.bin": "4f0fe866467470a298877328d07cc69a148b6fbe1887aee78e4d801678f745ae",
+  "img/ik/esya2-a-priest-2.bin": "4d0ebe5a0fde00001e00593fe943317cdd96889f94f01dc3a7b242371fd2742c",
+  "img/ik/esya2-a-priest-3.bin": "84de44a1726872f7b6113588783f92982ced4a3d4ef4e1dd5505180a6a9cb526",
+  "img/ik/esya2-a-rogue-0.bin": "606a9d3890985afaa1c0efbc9e4c3eb3d9c1910007b3f131e99798b8ba2d12dc",
+  "img/ik/esya2-a-rogue-1.bin": "ff1b07b74b252befcb3252d5bf3bda4b5769deb9e3d3dc0dd371fe92c705cdd2",
+  "img/ik/esya2-a-rogue-2.bin": "273476fb4be313d307c1e34b9ba28a4fad8829b5a4e94f6cd28a1c7b58f7a768",
+  "img/ik/esya2-a-rogue-3.bin": "dc2842c64a67b9b981528f8dfec510d026a9ad3797734cab5f7121a1e7f771c7",
+  "img/ik/esya2-a-warrior-0.bin": "615e7fa2faf8b6a074bc82c799f9493f8544c72bc0b80c34eee31b3c86d8136c",
+  "img/ik/esya2-a-warrior-1.bin": "5e2b807226743e5602ab201b5ff3f89634f96a1478ffa8c6bc00e804659ed2f6",
+  "img/ik/esya2-a-warrior-2.bin": "344bb235097d42b7da54188fc3a98960cd97a7b0b23d7f0678fd91a9abe7e3e1",
+  "img/ik/esya2-a-warrior-3.bin": "6b141e72140b26e1f17fdb09beb0df8fe4944ab79249b15dbb4cf7e2a1640de4",
+  "img/ik/esya2-j0.bin": "1ed2d7baec019222769a0d4d3d4e209bae3464779880afe21417147e52b6e019",
+  "img/ik/esya2-j1.bin": "398842c667cb3287372d2afa0dd77e26591c1f5ca41f77c13794f72692e04ea1",
+  "img/ik/esya2-j2.bin": "dafce2043a3d8de753cc5e6b8ee567c00fdf7a4128a2d7a159bbda7d8f26095c",
+  "img/ik/esya2-j3.bin": "cfa42adbf2246a3d9980153003d8afd5604e4a73d69328997618464072c23e07",
+  "img/ik/esya2-j4.bin": "3eee4357258ddf8d63654f3af8131a646f98e2c4732c79e8813a56338622c4ae",
+  "img/ik/esya2-j5.bin": "20996dd6a70609fbfb5c58b810e34d56ffb571ee2e2ce3f3951b81d68b078d4d",
+  "img/ik/esya2-j6.bin": "fc5c2fadfb2bc600d391880c5a123ce0a4f650a5f38f1b021a263d6940ab4cc6",
+  "img/ik/esya2-j7.bin": "6945c526ada5ae5d63c4038a1a915fbc135d8f40168c51452dbec92adcc3d25f",
+  "img/ik/esya2-s.bin": "20b3d0c74968db4e421efe832c26fba87dd6ae16f7b011f6a85cccbb5700d0d8",
+  "img/ik/esya2-u0.bin": "4acbc4c773721f2ed4268825f8fdc36683457e4379c8f00a00f0b01c217822ad",
+  "img/ik/esya2-u1.bin": "fbcf161d84fdc50dea7ee8d9639ee72501382ea577cb180ed5799c3e8b2dfc4c",
+  "img/ik/esya2-u2.bin": "958db5783f106ff998b35b9531bfb8cb3bfe173985a0af6ef9a99e18c54b6f5b",
+  "img/ik/esya2-u3.bin": "d8c995f36cc4d4b8d47bf3240b40d8b2a41e92df6e64c241f01d65f046fe39ab",
+  "img/ik/esya2-u4.bin": "74690e35b0eeab5201370bfc81784fe4ffdc27d2990002ec91baf50fea8af72a",
+  "img/ik/esya2-u5.bin": "85ce1d619122cea80abdb28fbccde3f3242298929f97707ce681e5c4192d814d",
+  "img/ik/esya2-u6.bin": "635cff987f6a1f50b3ce303efebfcc0808de083776c4250f171e9bc4125f243b",
+  "img/ik/esya2-u7.bin": "48333106c73be01952974309d6105a3591b4990c3645af26c18ae5af42215dfb",
+  "img/ik/esya2-w0.bin": "73cc413c0f18d3391fbf29a041d7778a561d90dc8bab0215bb96ad346b13e408",
+  "img/ik/esya2-w1.bin": "cd5700fee1742cfacaa87c6d289090f1e50bba77a18a5834ada086984815980d",
+  "img/ik/esya2-w2.bin": "31bd6088b74200de3991ee7f3c1ae6de03a521518451608ee93d381205feff14",
+  "img/ik/esya2-w3.bin": "fad7eb0d30f8d498968b9771b2db6921cf61e91cefa8d8abad3ae8eb40f1d4b0",
+  "img/ik/esya2-w4.bin": "35be89d50d36f1e6efc8b2a4dc74d260fea132817ce81fddfbfb18c33d5a5df9",
+  "img/ik/esya2-w5.bin": "2b73dffb1a850bcbc049ec7954f6b9e07af74e08f595f73281c1fbe233f05421",
+  "img/ik/esya2-w6.bin": "3d6e379ad94978e50b9cb1004272e395ad0c32a5065b1ea1831ec2dfda4ea1e2",
+  "img/ik/esya2-w7.bin": "b41a3065f9f73b54293593b0ccd381b9b06f2dc4bc4f783bf598806dcad39d68",
+  "img/ik/esya-misc.bin": "a089599b04ab8b07678a29c957b1c70625567448bad01f3fe37bd54a07d79b2e",
+  "img/ik/esya-yedek.bin": "e6fe6ce6171e18b29f3b656687b107648ca725b4f14143c7129bc0216575a836",
+  "js/ikili-dizin.js": "be8e65ac7916375f44debba4c148353a156618920e9a84e6018d893ebb32c6a6",
   "js/b2d-sancak-k-savasci-kadin.js": "703a63ba06380666be56acb9b996e5268a61b5edcd32f65f98d9c8ab4a960eb7",
   "js/b2d-sancak-k-savasci-erkek.js": "4f7736b8671d0e8f17fee8cac40b0579ae86bc43e1938dea3b8048cee6fd6885",
   "js/b2d-sancak-k-suikastci-kadin.js": "71461d5fe199cc7a8d833d38af99de4bb4393b9231cfcbd40f8fc2826d2510a4",
@@ -462,17 +505,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-d7a8cfacff.css": "d7a8cfacff375d604a6962bc4851ff4f68b5fc6584f1307a869709b3b0ed45fd",
+  "css/pk-stil-5cc0fc601a.css": "5cc0fc601a834104177f9c5701b9ba6df14185b327a0cef9217ac7979401cfa7",
   "css/pk-gorsel-6e73246f00.css": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-9e25d5957c.js": "9e25d5957c9a741dd67e8664debc8ce813ef6cdeceb9cb1058a4475c44e0148f",
-  "js/pk-oyun-efaad1dd8e.js": "efaad1dd8e39ba81050c97727ba14fb41397b496998ce66f22efe1676a262b72",
-  "index.html": "5a71f2539c9a3bf10f5fc12a57e795e3f887387a0554bf5b93ec09bc7c691211"
+  "js/pk-oyun-930f9fa926.js": "930f9fa9266e0ba13401f377fce15351faa6e0ffc09dc99dbcfdab81c92a8f74",
+  "index.html": "31f2700234611a34c4faa40b8cbdfac263a5d0bd152e8d2a070659f7d50a7ef5"
  },
  "paketler": {
   "giris": "js/pk-giris-9e25d5957c.js",
-  "oyun": "js/pk-oyun-efaad1dd8e.js",
-  "stil": "css/pk-stil-d7a8cfacff.css",
+  "oyun": "js/pk-oyun-930f9fa926.js",
+  "stil": "css/pk-stil-5cc0fc601a.css",
   "gorsel": "css/pk-gorsel-6e73246f00.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -501,6 +544,16 @@
    "kaynak": "js/p24-ekran-png.js",
    "gorsel": 43,
    "bayt": 1271440
+  },
+  "ESYA2": {
+   "kaynak": "js/esya2.js",
+   "gorsel": 702,
+   "bayt": 3459644
+  },
+  "ESYA": {
+   "kaynak": "js/esya-png-veri.js",
+   "gorsel": 96,
+   "bayt": 504690
   }
  },
  "b2d_bolme": {
@@ -528,7 +581,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-efaad1dd8e.js": [
+  "js/pk-oyun-930f9fa926.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -714,7 +767,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-d7a8cfacff.css": [
+  "css/pk-stil-5cc0fc601a.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -806,8 +859,6 @@
  ],
  "dis_surumlu": {
   "js/amblem-glif-png.js": "294fa16e60",
-  "js/esya-png-veri.js": "7c14b64567",
-  "js/esya2.js": "c22c9842f2",
   "js/hikaye-png.js": "e69bf63637",
   "js/hub2d-grafik5-veri.js": "9b5dd0533f",
   "js/npc-kare-png.js": "520569b478",
@@ -915,7 +966,9 @@
   "js/ekran-onyukle.js",
   "js/engine3d.js",
   "js/esya-parts.js",
+  "js/esya-png-veri.js",
   "js/esya-png.js",
+  "js/esya2.js",
   "js/fx-table.js",
   "js/fx.js",
   "js/gfx.js",
@@ -1111,7 +1164,7 @@
   ],
   [
    "js/item-icons.js",
-   129790
+   129294
   ],
   [
    "vendor/three/addons.js",
@@ -1124,6 +1177,10 @@
   [
    "js/models.js",
    66944
+  ],
+  [
+   "js/ikili-dizin.js",
+   54696
   ],
   [
    "js/ui-kalicilik.js",
@@ -1167,7 +1224,7 @@
   ],
   [
    "js/ui-battle.js",
-   29783
+   29793
   ],
   [
    "js/fx.js",
@@ -1184,10 +1241,6 @@
   [
    "shared/world.js",
    24944
-  ],
-  [
-   "js/ikili-dizin.js",
-   24334
   ],
   [
    "js/ui-odeme.js",
