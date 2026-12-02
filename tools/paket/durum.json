@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "873f773e498683efed8f7fb0e702006dc60861b9304b80a0653f4464c0147ad5",
+ "kaynak_karmasi": "2bacaf9143d9f7384077902f19d3e9fcd12bb16ae6652ebff49ab0a78660b97f",
  "girdiler": [
   "css/arayuz.css",
   "css/d23-pencere.css",
@@ -465,13 +465,13 @@
   "css/pk-stil-d7a8cfacff.css": "d7a8cfacff375d604a6962bc4851ff4f68b5fc6584f1307a869709b3b0ed45fd",
   "css/pk-gorsel-6e73246f00.css": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-66bfdd3f65.js": "66bfdd3f65fd6f03847da0cede00c1a3d2860ea92e5985de4fd7b7a70228215c",
-  "js/pk-oyun-02eb66604a.js": "02eb66604a39c6d7eacfc85ae6cc471c1aa5ec27d4bb5b10cd544a1db791aab5",
-  "index.html": "abe6ef564842e68d6b995678c8696d234d45d3e83453b160d915ce7bf041ea3c"
+  "js/pk-giris-9e25d5957c.js": "9e25d5957c9a741dd67e8664debc8ce813ef6cdeceb9cb1058a4475c44e0148f",
+  "js/pk-oyun-5d43a0ea91.js": "5d43a0ea91b7e8bdff09806039def239b3f730ffff4458530d98959a4d1c5dda",
+  "index.html": "6954ff52574154a4dcb7b9207dea2e448b85aad444e93a0ce9f694472c04be09"
  },
  "paketler": {
-  "giris": "js/pk-giris-66bfdd3f65.js",
-  "oyun": "js/pk-oyun-02eb66604a.js",
+  "giris": "js/pk-giris-9e25d5957c.js",
+  "oyun": "js/pk-oyun-5d43a0ea91.js",
   "stil": "css/pk-stil-d7a8cfacff.css",
   "gorsel": "css/pk-gorsel-6e73246f00.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -514,7 +514,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-66bfdd3f65.js": [
+  "js/pk-giris-9e25d5957c.js": [
    "js/api-temel.js",
    "js/audio.js",
    "js/gfx.js",
@@ -528,7 +528,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-02eb66604a.js": [
+  "js/pk-oyun-5d43a0ea91.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -1203,7 +1203,7 @@
   ],
   [
    "js/ui-core.js",
-   22952
+   23002
   ]
  ],
  "css": {

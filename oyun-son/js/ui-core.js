@@ -284,6 +284,7 @@ function drawWin() {
   win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}">‹</button>` : ''}${embOf(W.title)}<h2>${W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin">✕</button></header>
     <div class="wbody">${W.tabs ? `<nav class="tabs">${tabsHtml()}</nav>` : ''}<section class="page" id="page"></section></div></div>`;
   hooks.icmWin?.(win, W); // P30: iç mekân sahnesi (js/ic-mekan.js); mekânı olmayan pencerede hiçbir şey yapmaz
+  window.__KORANT_YAPIT?.pencere?.(win, plainTitle(W.title)); // Yapıt derlemesi (tools/yapit): yerel kip notu; ana yayında tanımsız → hiçbir şey yapmaz
   redraw();
 }
 const BLD_WALLET = {
