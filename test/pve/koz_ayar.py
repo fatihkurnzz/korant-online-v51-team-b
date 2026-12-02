@@ -8,7 +8,7 @@ P8 = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran']
 WEIGHTS = {'esit': {'standard4': 1/3, 'rare5': 1/3, 'rare7': 1/3}, 'std_rare7': {'standard4': 0.5, 'rare7': 0.5}}
 # katki.js KATKI ile aynı tutulmalı (test/birim/katki.mjs denetler). koz2 (son ayar): bonus = bonusCap · x / (x + kap), x = max(0, puan − lo)
 K0 = dict(minActs=5, minEff=0.6, minSc=0.03, w=dict(H=1, A=1, M=1, C=1), cap=dict(H=0.1, A=0.1, M=0.1, C=0.05, sup=0.15),
-          base=2, bonusCap=106, lo=0.16, kap=2.5)
+          base=2, bonusCap=90, lo=0.16, kap=2.5)
 
 def pay(r, K):
     B = max(1, r['bHp']); acts = r['acts']; effR = r['eff'] / acts if acts else 0

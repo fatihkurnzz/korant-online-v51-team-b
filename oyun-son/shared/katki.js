@@ -31,7 +31,7 @@ export const KATKI = {
   // koz2 son ayar (2026-12-02; KOZ_KATKI_SISTEMI.md §10): basamaklı rampa (lo 0,30 → hi 0,80) yerine içbükey, yumuşak doygun bonus.
   // Biçim (lo, kap) Nadir +7 / Nadir +5 oranına, bonusCap 65 günlük gerçek eşya dağılımında toplam Köz = eski kural koşuluna göre
   // (test/pve/koz2_ayar.py; ayar tohumları 971000001–2, doğrulama 972000001–2). Önceki: pve4 20/200, xp3 2/29 (rampa).
-  base: 2, bonusCap: 106, lo: 0.16, kap: 2.5,
+  base: 2, bonusCap: 90, lo: 0.16, kap: 2.5,
 };
 
 /**

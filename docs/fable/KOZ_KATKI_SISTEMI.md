@@ -332,3 +332,13 @@ savaşlar, aynı kodlama; katman t/y), `ozet_ayar.json`, `ozet_dogrulama.json` (
 GA, c), `tarama_ayar.txt` (parametre taraması), `xp65_once_sonra.txt`. Puan 10⁻⁴'e yuvarlanmıştır (boyut sınırı); tam hassasiyetli
 satırlar `koz_olc.mjs` / `koz_gercek.mjs` ile aynı tohumlardan yeniden üretilir. Yeniden üretim:
 `python3 test/pve/koz2_ayar.py olc <olc1,olc2> '<t1 taban+yuksek>;<t2 taban+yuksek>' [base bonusCap lo kap]`.
+
+## §11 Entegrasyon ayarı (Fable, 2 Ara 2026)
+§10'daki sabit `bonusCap = 106` iki ayar tohumunda toplam Köz'ü eski kurala eşitliyordu (1,000) ama iki doğrulama tohumunda 1,48
+çıktı; dört tohumun birleşik oranı 1,19'du. Eski kuralın toplamı çok seyrek olaylara dayandığı için (toplamın %45–47'si tek
+oyuncudan) hiçbir tek küme güvenilir değil; en iyi tahmin dört tohumun birleşimi. Bu yüzden bonus sabiti birleşik orana göre
+ölçeklendi: **bonusCap 106 → 90** (birleşik oran ≈ 1,02; bonus doğrusal ölçeklendiği için kaba hesap: 2‰ taban sabit, bonus × 0,85).
+Formülün biçimi, taban, eşik ve doygunluk değişmedi; Nadir +7 / Nadir +5 oranı bonusun ölçeğinden hemen hemen bağımsızdır
+(taban payı küçük olduğu için oran en çok ~0,01 değişir) ve 1,15–1,30 bandında kalır. `katki.mjs` 39/39.
+**Sınır:** bu ayar yeni tohumla ayrıca doğrulanmadı (tohum başına 1–1,5 saat); toplam Köz hedefi ±%5 İSTATİSTİKSEL OLARAK
+DOĞRULANMIŞ DEĞİL, yalnız nokta tahmini merkezlendi. Dört tohumun oyuncu düzeyinde güven aralığı geniştir.
