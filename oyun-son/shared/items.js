@@ -427,12 +427,15 @@ const SCALED = ['atk', 'mag', 'def', 'hp', 'fire', 'bolt', 'elx']; // fire/bolt:
 //   ed sabit element hasarı (her isabette; el: poison/flame/lightning/glacier) · res direnç/savunma katsayısı (KO puanı / 100)
 //   vt değer kademesi (taban kademesi oyundaki gücünü yansıtmıyorsa) · rq şart (nitelik → dizi) · fix artıdan bağımsız katsayılar · cls takabilen sınıflar · type silah türü (değişirse)
 const L8 = (a, s) => Array.from({ length: 8 }, (_, i) => a + s * i);
+// k_esya (eşya dengesi, docs/fable/ESYA_DENGESI.md): KO değerleri nadirlikten bağımsız olduğu için kademe tabanına oturan KO silahlarının
+// saldırısı, aynı kademe ve el sayısındaki en iyi sıradan silahın Standart +4 ve Nadir +7 değerlerinin geometrik ortasına çekildi
+// (f = √(sıradan₄·sıradan₇ / KO₄·KO₇)); KO kimliği sabit element hasarıdır (ed). Raptor, Mirage Dagger, Iron Impact, Hell Breaker.
 export const SPECIAL = {
-  'w:lance:0': { vt: 6, atk: [124, 132, 140, 148, 156, 164, 175, 186], el: 'poison', ed: L8(10, 10), rq: { str: L8(184, 2) } },                 // Raptor
-  'w:dagger:6': { atk: [61, 65, 69, 73, 77, 81, 87, 95], el: 'poison', ed: L8(10, 10), rq: { dex: L8(162, 4) } },                     // Mirage Dagger
-  'w:mace2:7': { atk: [130, 136, 142, 148, 154, 160, 168, 180], el: 'lightning', ed: L8(10, 10), rq: { str: L8(176, 2) }, cls: ['warrior', 'priest'] }, // Iron Impact
+  'w:lance:0': { vt: 6, atk: [93, 99, 105, 111, 117, 123, 131, 139], el: 'poison', ed: L8(10, 10), rq: { str: L8(184, 2) } },                 // Raptor (k_esya: saldırı ×0,748; eski 124…186)
+  'w:dagger:6': { atk: [43, 46, 49, 52, 54, 57, 61, 67], el: 'poison', ed: L8(3, 3), rq: { dex: L8(162, 4) } },                     // Mirage Dagger (k_esya: saldırı ×0,706, sabit zehir 10+10/artı → 3+3/artı; eski saldırı 61…95)
+  'w:mace2:7': { atk: [113, 118, 124, 129, 134, 139, 146, 157], el: 'lightning', ed: L8(10, 10), rq: { str: L8(176, 2) }, cls: ['warrior', 'priest'] }, // Iron Impact (k_esya: saldırı ×0,87; eski 130…180)
   'u:seraptigi': { atk: [109, 115, 121, 127, 133, 139, 147, 159], el: 'poison', ed: L8(10, 10), rq: { str: L8(172, 2) }, type: 'sword2' }, // Mirage Sword (çift el)
-  'w:mace2:7:1': { atk: [131, 137, 143, 149, 155, 161, 169, 181], el: 'flame', ed: L8(50, 10), int: L8(5, 1), res: { rIce: L8(15, 3) }, rq: { str: L8(176, 2) }, cls: ['warrior', 'priest'] }, // Hell Breaker
+  'w:mace2:7:1': { atk: [114, 119, 124, 130, 135, 140, 147, 157], el: 'flame', ed: L8(20, 10), int: L8(5, 1), res: { rIce: L8(15, 3) }, rq: { str: L8(176, 2) }, cls: ['warrior', 'priest'] }, // Hell Breaker (k_esya: saldırı ×0,87, alev 50+10/artı → 20+10/artı; eski saldırı 131…181)
   'u:lobocekici': { atk: [34, 37, 40, 43, 46, 49, 53, 59], hp: L8(80, 10), dex: L8(12, 1), mp: L8(10, 1), res: { rBolt: L8(20, 2) }, rq: { str: L8(64, 2) }, cls: ['priest'] }, // Lobo Hammer
   'w:staff:7': { atk: [40, 43, 46, 49, 52, 55, 59, 65], elx: L8(56, 8), int: L8(10, 2), rq: { int: L8(138, 2), mp: L8(104, 4) } }, // Elixir Staff
   'w:staff:7:1': { atk: [50, 53, 56, 59, 62, 65, 69, 75], elx: L8(40, 8), mana: L8(100, 10), int: L8(15, 1), res: { rFire: L8(20, 2), rBolt: L8(20, 2) }, rq: { int: L8(156, 2), mp: L8(112, 4) } }, // Oasis Staff
