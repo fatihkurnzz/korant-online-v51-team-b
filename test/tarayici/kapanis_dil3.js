@@ -22,7 +22,8 @@ const TASMA = sel => {
     o.n++; const b = e.getBoundingClientRect(), s = getComputedStyle(e), sp = kaydir(e);
     if (sp) { const q = sp.getBoundingClientRect(); if (b.bottom < q.top || b.top > q.bottom || b.right < q.left || b.left > q.right) continue; }
     const k = `${ad(e)} «${txt.slice(0, 70)}»`;
-    if (b.width > 0 && (b.right > vw + 1 || b.left < -1 || (!sp && (b.bottom > vh + 1 || b.top < -1)))) o.tasan.push(`${k} [${[b.left, b.top, b.right, b.bottom].map(Math.round)}]`);
+    // kaydırılan kap içindeki öğe kaydırılarak görülür (döndürülmüş ekranda mantıksal alt kenar görünümün solu olur): yalnız kapsız öğe sayılır
+    if (!sp && b.width > 0 && (b.right > vw + 1 || b.left < -1 || b.bottom > vh + 1 || b.top < -1)) o.tasan.push(`${k} [${[b.left, b.top, b.right, b.bottom].map(Math.round)}]`);
     const gizX = s.overflowX !== 'visible' && !/(auto|scroll)/.test(s.overflowX), gizY = s.overflowY !== 'visible' && !/(auto|scroll)/.test(s.overflowY);
     if ((gizX || s.textOverflow === 'ellipsis') && e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 2) o.kesik.push(`${k} X ${e.scrollWidth}>${e.clientWidth}`);
     if ((gizY || +s.webkitLineClamp > 0) && e.clientHeight > 0 && e.scrollHeight > e.clientHeight + 2) o.kesik.push(`${k} Y ${e.scrollHeight}>${e.clientHeight}`);

@@ -25,7 +25,7 @@ export const EN_UI = {
   '{0} kaldı': '{0} left',
   '{0} etkinlik açık': '{0} events open',
   '{0} · eki var': '{0} · has attachment',
-  'Ares · Seçime {0}': 'Ares · Election in {0}',
+  'Ares · Seçime {0}': 'Ares · Vote in {0}', // İNGİLİZCE TAMAMLAMA: dar başlık etiketi (kısa)
   'Ayın 1\'i · {0}': '1st of the month · {0}',
   'Sıfırlanma {0}': 'Resets in {0}',
   'Sıradaki kat {0}': 'Next floor {0}',
@@ -160,8 +160,8 @@ export const EN_UI = {
   'Azami mananın %{0}’ini hemen yeniler.': 'Instantly restores {0}% of max mana.',
   'Standart kaynağı': 'Standard source',
   'Rare kaynağı': 'Rare source',
-  'Rare · şartsız': 'Rare · no requirement',
-  'Unique · şartsız': 'Unique · no requirement',
+  'Rare · şartsız': 'Rare · any level',
+  'Unique · şartsız': 'Unique · any level',
   'Takılar': 'Jewelry',
   'Tüm eşyalar': 'All items',
   'Set Bonusları': 'Set Bonuses',
@@ -346,10 +346,10 @@ export const EN_UI = {
   'Kilitli · Sv. {0} · önceki bölüm': 'Locked · Lv. {0} · previous chapter',
   'Kilitli · Sv. {0}': 'Locked · Lv. {0}',
   '{0}/{1} bölüm · {2} anlatısı': '{0}/{1} chapters · {2} story',
-  '{0} · şartsız': '{0} · no requirement',
-  'şartsız': 'no requirement',
+  '{0} · şartsız': '{0} · any level',
+  'şartsız': 'any level',
   'Kilit şansı': 'Lock chance',
-  '{0} · Seçime {1}': '{0} · Election in {1}',
+  '{0} · Seçime {1}': '{0} · Vote in {1}',
   '· eki var': '· has attachment',
   'Alıntı yap, şikâyet et ya da engelle': 'Quote, report or block',
   'Alıntı yap': 'Quote',
@@ -4513,7 +4513,7 @@ export const EN_EXTRA = {
   "Silah Tüccarı": "Weapon Merchant",
   "Zırh Tüccarı": "Armor Merchant",
   "Takı Tüccarı": "Jewelry Merchant",
-  // js/npc-soz.js GPT NPC replikleri (15 rol × selamlama/başarı/başarısızlık; aynı Türkçe satır aynı karşılığı alır)
+  // js/npc-soz.js GPT NPC replikleri (16 rol anahtarı × selamlama/başarı/başarısızlık = 112 satır, 105 tekil; aynı Türkçe satır aynı karşılığı alır)
   "Hoş geldin, yolcu.": "Welcome, traveller.",
   "Ocağımız yorgunlara açıktır.": "Our hearth is open to the weary.",
   "Kadehini seç, yolun uzun.": "Choose your cup; the road is long.",
@@ -4729,6 +4729,9 @@ export const EN_EXTRA = {
   "Haftalık (pazartesi 00:00)": "Weekly (Monday 00:00)",
   // İNGİLİZCE TAMAMLAMA: dalga kartı başlığı doğal İngilizce sırayla
   "{0}. Dalga": "Wave {0}",
+  // İNGİLİZCE TAMAMLAMA (tarayıcı turu): pencere bağlam etiketi geri sayımı (ui-core.js dayLeft: g/s/dk)
+  "{0}g {1}s": "{0}d {1}h",
+  "{0}s {1}dk": "{0}h {1}m",
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
