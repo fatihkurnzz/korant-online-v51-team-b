@@ -11,7 +11,8 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
   const p = await ctx.newPage(); const err = []; const ag = [];
   p.on('pageerror', e => err.push('JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push('C: ' + m.text().slice(0, 200)); });
   p.on('requestfinished', r => { const u = r.url(); if (/audio\/v51|b2d-o/.test(u)) ag.push(u.replace(/^.*\/(audio|js)\//, '$1/')); });
-  p.on('requestfailed', r => { if (!/favicon/.test(r.url())) err.push('AĞ: ' + r.url().slice(-80) + ' ' + (r.failure()?.errorText || '')); });
+  // Ses akışı (audio/*) müzik değişince öğe bırakılırken ERR_ABORTED ile kesilir; hata değildir (2. tur: açılış müziği ilk dokunuşta başlar).
+  p.on('requestfailed', r => { if (!/favicon/.test(r.url()) && !(/\/audio\//.test(r.url()) && r.failure()?.errorText === 'net::ERR_ABORTED')) err.push('AĞ: ' + r.url().slice(-80) + ' ' + (r.failure()?.errorText || '')); });
   const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
   const w = ms => p.waitForTimeout(ms), ev = (f, a) => p.evaluate(f, a);
   const R = { race, adim: {} };
