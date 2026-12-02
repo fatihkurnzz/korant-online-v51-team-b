@@ -4,7 +4,10 @@ import {eligibility,ready,dailyFull,weeklyFull} from '../onayli/donem_politika_a
 const [base,candidate]=process.argv.slice(2); const imp=(r,f)=>import(pathToFileURL(resolve(r,f)));
 const {SOZ:old,soz:oldSoz}=await imp(base,'js/npc-soz.js');
 const {SOZ,soz}=await imp(candidate,'js/npc-soz.js');
-const {forceLang}=await imp(candidate,'js/i18n.js');
+const {forceLang,loadDict,tr}=await imp(candidate,'js/i18n.js'); await loadDict('en');
+// 2 Ara 2026 kullanıcı kararı: P33 "EN'de boş" kuralı kalktı; EN'de satır VAR, İngilizce ve aynı rolün TR satırlarından birinin çevirisi olmalı
+const TRH=/[çğıöşüÇĞİÖŞÜ]/, KORUNAN=/Elentha|Kragmir|Ak Kuleler|Demirdiş|Volgar|Edran|Halvor/g;
+const enSatir=(rol,kind,got)=>{assert.equal(typeof got,'string');assert(got.length>0);assert(!TRH.test(got.replace(KORUNAN,'')),'Türkçe harf: '+got);forceLang('en');assert(SOZ[rol][kind].some(x=>tr(x)===got&&x!==got),'TR satırın çevirisi değil: '+got)};
 const {QUESTS,UNLOCK}=await imp(candidate,'shared/content.js');
 const {WEEKLY,MONTHLY}=await imp(candidate,'shared/meta.js');
 const {stageOpen}=await imp(candidate,'shared/calc.js');
@@ -19,7 +22,7 @@ test('existing Halvor identity unchanged',()=>assert.equal(SOZ['merchant:ocak'].
 for(const kind of ['selamlama','basari','basarisizlik']){
  test('Kragmir TR '+kind,()=>{forceLang('tr');for(let i=0;i<30;i++)assert(SOZ['merchant:ocak'][kind].includes(soz('merchant',kind,'ocak')))});
  test('Elentha TR '+kind,()=>{forceLang('tr');assert(old['merchant:sancak'][kind].includes(soz('merchant',kind,'sancak')))});
- test('EN existing fallback '+kind,()=>{forceLang('en');assert.equal(soz('merchant',kind,'ocak'),null);assert.equal(soz('merchant',kind,'sancak'),null)});
+ test('EN translated '+kind,()=>{for(let i=0;i<30;i++){forceLang('en');enSatir('merchant:ocak',kind,soz('merchant',kind,'ocak'));forceLang('en');enSatir('merchant:sancak',kind,soz('merchant',kind,'sancak'))}forceLang('tr')});
 }
 for(const faction of ['sancak','ocak'])for(const cls of ['warrior','rogue','mage','priest']){
  test(faction+'/'+cls+' structural eligibility actual stage gate',()=>{

@@ -1,9 +1,10 @@
 // OTOMATİK DEĞİL, veri: GPT 6.2 NPC replikleri (KORANT_GPT_TESLIM npc_replikleri.json, sürüm KORANT-v40-1dda167; 15 rol, 105 replik).
 // P33 adaptörü: anahtar = "<eylem>:<halk>" (halk: sancak | ocak | ortak). gpt-npc-* yalnız içerik kimliğidir, oyun NPC kimliği değildir.
 // Kurallar (GPT talimatı): selamlama rastgele tek satır; başarı/başarısızlık yalnız GERÇEK işlem sonucundan sonra; kral ve komutan
-// için işlem yoksa başarı satırı bağlanmaz; Kragmir tüccarına Halvor satırları kopyalanmaz; EN dilinde Türkçe satır gösterilmez
-// (çeviri gelene dek mevcut metin kalır). Yalnız görünüş: kural, ekonomi ve kayıt değişmez.
-import { lang } from './i18n.js';
+// için işlem yoksa başarı satırı bağlanmaz; Kragmir tüccarına Halvor satırları kopyalanmaz. Yalnız görünüş: kural, ekonomi ve kayıt değişmez.
+// İngilizce (2 Ara 2026, kullanıcı kararı; P33 "EN'de boş" kuralı kalktı): satır seçimi aynı, gösterilen metin tr() ile EN sözlüğünden
+// (js/i18n/en-ui.js EN_EXTRA "İNGİLİZCE TAMAMLAMA"). Türkçe veri ve kimlikler değişmez.
+import { tr } from './i18n.js';
 export const SOZ = {
  "han:sancak": {
   "kimlik": "gpt-npc-01",
@@ -278,9 +279,10 @@ export const SOZ = {
    ]
  }
 };
-/** Rastgele tek satır ya da null (TR dışı dilde, rol yoksa ya da tür boşsa). eylem: han|ahir|otag|karaborsa|clanhq|anvil|c_silah|c_zirh|c_taki|merchant */
+/** Rastgele tek satır (oyun dilinde) ya da null (rol yoksa ya da tür boşsa). eylem: han|ahir|otag|karaborsa|clanhq|anvil|c_silah|c_zirh|c_taki|merchant */
 export function soz(eylem, tur, halk) {
-  try { if (lang() !== 'tr') return null; } catch { return null; }
   const R = SOZ[`${eylem}:${halk}`] || SOZ[`${eylem}:ortak`]; const L = R?.[tur];
-  return L?.length ? L[Math.floor(Math.random() * L.length)] : null;
+  if (!L?.length) return null;
+  const s = L[Math.floor(Math.random() * L.length)];
+  try { return tr(s); } catch { return s; }
 }

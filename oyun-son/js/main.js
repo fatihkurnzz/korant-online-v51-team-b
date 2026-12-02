@@ -87,7 +87,8 @@ function yuklenemedi(e) {
 
 (async () => {
   const L = document.getElementById('loading');
-  // P33 (GPT yükleme metinleri): açılış yüklemesi sürerken bir ipucu (yalnız TR; yükleme ekranı kalkınca kendiliğinden gider)
+  // P33 (GPT yükleme metinleri): açılış yüklemesi sürerken bir ipucu (yükleme ekranı kalkınca kendiliğinden gider). EN: sözlük bu satırdan sonra
+  // iner; i18n.js dil uygulanınca gövdeyi yeniden çevirir, ipucu da İngilizceye döner (2 Ara 2026: P33 'EN'de boş' kuralı kalktı).
   try { const ip = ipucu(), F = L?.querySelector('.ld-foot'); if (ip && F && !F.querySelector('.ld-ipucu')) F.insertAdjacentHTML('beforeend', `<div class="ld-ipucu">${ip}</div>`); } catch { }
   const LD = window.DDLoad || { set() {}, fail() {} };
   const say = (t, p) => LD.set(p ?? LD.pct ?? 0, t);

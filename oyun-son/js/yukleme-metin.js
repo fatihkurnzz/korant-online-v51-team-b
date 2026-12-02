@@ -1,6 +1,8 @@
 // Veri: GPT 6.2 yükleme metinleri (KORANT_GPT_TESLIM yukleme_metinleri.json, sürüm KORANT-v40-1dda167): 4 bölge, 5 zindan, 20 ipucu.
 // P33 kuralları (GPT): yalnız GERÇEK yükleme sırasında gösterilir (açılış yükleme ekranı; savaş öncesi perde savasHazirla beklerken),
-// sahte gecikme eklenmez; zindan metni yeni lore/mekanik iddiası değildir; EN dilinde Türkçe metin gösterilmez (çeviri gelene dek boş).
+// sahte gecikme eklenmez; zindan metni yeni lore/mekanik iddiası değildir.
+// İngilizce (2 Ara 2026, kullanıcı kararı; P33 "EN'de boş" kuralı kalktı): metinler oyun dilinde verilir (tr(), js/i18n/en-ui.js EN_EXTRA).
+import { tr } from './i18n.js';
 export const BOLGE = {
  "1": {
   "ad": "Vahran Ovası",
@@ -63,13 +65,13 @@ export const IPUCU = [
  "Günlük sıfırlama UTC+3 gece yarısında gerçekleşir.",
  "Haftalık sıfırlama pazartesi 00.00 UTC+3 saatindedir."
 ];
-const trMi = () => { try { const l = document.documentElement.lang || localStorage.getItem('dd_lang') || 'tr'; return !l || l === 'tr'; } catch { return true; } };
-/** Rastgele ipucu ya da '' (TR dışı dilde). */
-export const ipucu = () => (trMi() ? IPUCU[Math.floor(Math.random() * IPUCU.length)] : '');
-/** Savaş bağlamının yükleme metni: { ad, metin } ya da null. args: startBattle bağımsız değişkeni ({ stage: 'bölge-no' } ya da { mode }). */
+const dil = s => { try { return tr(s); } catch { return s; } };
+/** Rastgele ipucu (oyun dilinde). */
+export const ipucu = () => dil(IPUCU[Math.floor(Math.random() * IPUCU.length)]);
+/** Savaş bağlamının yükleme metni (oyun dilinde): { ad, metin } ya da null. args: startBattle bağımsız değişkeni ({ stage: 'bölge-no' } ya da { mode }). */
 export function savasMetni(args) {
-  if (!trMi() || !args) return null;
-  if (args.mode && ZINDAN[args.mode]) return ZINDAN[args.mode];
+  if (!args) return null;
   const z = (!args.mode || args.mode === 'stage') && args.stage ? +String(args.stage).split('-')[0] : 0;
-  return BOLGE[z] || null;
+  const m = args.mode && ZINDAN[args.mode] ? ZINDAN[args.mode] : BOLGE[z];
+  return m ? { ad: dil(m.ad), metin: dil(m.metin) } : null;
 }

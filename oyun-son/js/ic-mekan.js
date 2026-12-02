@@ -80,8 +80,22 @@ export function icmSoz(tur) {
   if (!acik?.el?.isConnected) return; const e = SOZ_EYLEM[acik.tur]; const t = e && soz(e, tur, MEKAN[acik.tur]?.ortak ? 'ortak' : halk()); if (!t) return;
   acik.el.querySelector('.icm-soz')?.remove(); // yeni öğe: canlandırma baştan başlar
   const b = document.createElement('p'); b.className = 'icm-soz'; b.setAttribute('role', 'status'); b.textContent = t; acik.el.appendChild(b);
+  sozSigdirSonra();
 }
 let acik = null; // { kap, tur, el }
+// İNGİLİZCE TAMAMLAMA (2 Ara 2026): dar ekranda pencere çerçevesi sahnenin çoğunu kaplar ve sağ alttaki balonun solu çerçevenin
+// arkasında kalıyordu (667×375'te ~100 px). Balon, çerçevenin sağında kalan alana sığacak kadar daraltılır (en az 96 px; metin sarılır).
+// Yalnız görünüm; döndürülmüş dik ekranda (html.rot) mantıksal yatay eksen görünümün dikey eksenidir.
+function sozSigdir(b) {
+  try {
+    const kap = acik?.kap, pan = kap?.querySelector(':scope > .frame, :scope > .kb-pan'); if (!b) return; b.style.maxWidth = '';
+    if (!pan || kap.classList.contains('icm-kapali')) return;
+    const rot = document.documentElement.classList.contains('rot'), L = r => (rot ? [r.top, r.bottom] : [r.left, r.right]);
+    const [, pr] = L(pan.getBoundingClientRect()), [bl, br] = L(b.getBoundingClientRect());
+    if (bl < pr + 8) b.style.maxWidth = `${Math.max(96, Math.floor(br - pr - 12))}px`;
+  } catch { /* ölçülemezse CSS genişliği kalır */ }
+}
+const sozSigdirSonra = () => requestAnimationFrame(() => sozSigdir(acik?.el?.querySelector('.icm-soz')));
 /** P33: ortam sesi iç mekâna göre değişsin (ui-ses.js SFX.onScene); mikro görevde, ses modülü yüklenmemişse sessiz. */
 const sesTazele = () => queueMicrotask(() => { try { hooks.sesSahne?.(); } catch { } });
 /** Açık iç mekânın türü ya da null. */
@@ -97,7 +111,7 @@ export function icmKur(kap, tur, once) {
   kap.insertBefore(el, once || kap.firstChild);
   kap.classList.add('icm-var'); kap.classList.remove('icm-kapali'); kap.dataset.icm = tur;
   acik = { kap, tur, el };
-  sesTazele();
+  sesTazele(); sozSigdirSonra();
   return el;
 }
 
@@ -132,8 +146,8 @@ function solarakCik() {
 export function icmBinaKapat(kap) { if (acik?.kap === kap) solarakCik(); }
 
 // ---------- Panel gizle / aç / çıkış ----------
-ACT.icmGizle = () => { if (acik) { acik.kap.classList.add('icm-kapali'); acik.el.querySelector('[data-a="icmAc"].icm-btn')?.focus({ preventScroll: true }); } };
-ACT.icmAc = () => acik?.kap.classList.remove('icm-kapali');
+ACT.icmGizle = () => { if (acik) { acik.kap.classList.add('icm-kapali'); acik.el.querySelector('[data-a="icmAc"].icm-btn')?.focus({ preventScroll: true }); sozSigdirSonra(); } };
+ACT.icmAc = () => { acik?.kap.classList.remove('icm-kapali'); sozSigdirSonra(); };
 ACT.icmCik = () => { if (!acik) return; if (acik.kap.id === 'p28bina') ACT.binaKapat?.(); else if (cur()) closeWin(); };
 
 // ---------- Maden: madenci/cevher/vagon katmanı sahnenin üstünde ----------

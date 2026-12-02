@@ -3,10 +3,7 @@
  "dosya": {
   "shared/badwords.js": "küfür süzgeci sözcük listesi (ekranda görünmez; Türkçe sohbeti süzer)",
   "js/ad-zar.js": "ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)",
-  "js/kaplama-parts.js": "başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)",
-  "js/ses-v51-harita.js": "NPC ses repliği altyazısı: ses yalnız TR'de çalar (npc-ses.js acik(): lang()==='tr'), EN'de gösterilmez",
-  "js/npc-soz.js": "GPT NPC replikleri: EN'de gösterilmez (npc-soz.js lang()!=='tr' → null; P33 kuralı, çeviri gelene dek boş)",
-  "js/yukleme-metin.js": "yükleme ekranı metinleri: EN'de gösterilmez (yukleme-metin.js trMi(); P33 kuralı)"
+  "js/kaplama-parts.js": "başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)"
  },
  "dizgi": {
   "Gök": "ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)",

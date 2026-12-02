@@ -2,8 +2,14 @@
 // Kullanım: python3 -m http.server 8805 -d oyun-son &  ;  PORT=8805 node test/tarayici/kapanis.js <evre> <sancak|ocak> <çıktı_dizini>
 //   evre dil   : EN kipinde Sv.60 kayıtla geç oyun ekranları (+ sekmeleri) ve bir savaş + savaş kaydı (rapor) dolaşımı;
 //                görünen her Türkçe harfli metin toplanır (korunan adlar ayrıca süzülür: test/dil/suz.py kuralı). JPEG + JSON.
+<<<<<<< HEAD
 //   evre yashka: TR kipinde Şaman Yashka'nın göründüğü yerler: öğretici orman, çarşı figürü (varsayılan fotoğraf .s2-npc + yedek sahne
 //                .h2-npc), diyalog, Destan VII yoldaşı (savaş). DPR=2.66 ile telefon yoğunluğunda çeker.
+=======
+//   evre yashka: TR kipinde Şaman Yashka'nın göründüğü yerler: öğretici orman, çarşı figürü, diyalog, Destan VII yoldaşı (savaş).
+//   evre dil3  : İNGİLİZCE TAMAMLAMA (2 Ara 2026): EN kipinde yükleme metinleri, NPC diyalogları, altyazı, Rehber, geç oyun, menüler,
+//                savaş sonu + Köz katkı dökümü; her ekranda taşma ölçümü (kapanis_dil3.js). W/H ortamdan (667×375, 390×844, 880×406).
+>>>>>>> f4/m_en
 //   evre hud   : TR kipinde HUD kısa regresyonu (başkent HUD, kompakt menü, Klan/sancak, Karakter portresi) + P35 DOM denetimi.
 const { chromium } = require('playwright'); const fs = require('fs');
 const [, , EVRE = 'dil', race = 'sancak', OUT = './kapanis'] = process.argv;
@@ -31,22 +37,26 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
   for (const el of kok.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const t = el.getAttribute(a); if (t && /[çğıöşüÇĞİÖŞÜ]/.test(t)) out.add('@' + a + ': ' + t.slice(0, 200)); }
   return [...out]; };
 (async () => {
+<<<<<<< HEAD
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: +(process.env.DPR || 1) });
+=======
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, ...(process.env.MOBIL ? { hasTouch: true, isMobile: true } : {}) }); // MOBIL=1: dokunmatik telefon (dik ekranda oyun döndürülür, orient.js)
+>>>>>>> f4/m_en
   const p = await ctx.newPage(); p.setDefaultTimeout(60000); const err = []; let cur = 'acilis';
   p.on('pageerror', e => err.push(cur + ' JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push(cur + ' C: ' + m.text().slice(0, 200)); });
   const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
   const C = (fn, arg) => p.evaluate(async ([fn, arg]) => { const C = await import('/js/ui-core.js'); try { const r = await (new Function('C', 'arg', 'return (' + fn + ')(C, arg)'))(C, arg); return r === undefined ? 'ok' : r; } catch (x) { return 'istisna: ' + String(x.message).slice(0, 120); } }, [fn, arg]);
   const kapat = async () => { await C(`async C => { const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } if (document.querySelector('#p28bina')) C.ACT.binaKapat?.(); C.closeWin(true); C.hooks.hud?.(); }`); await p.waitForTimeout(500); };
   const cek = async ad => { await p.screenshot({ path: `${OUT}/${ad}_${race}.jpg`, type: 'jpeg', quality: 55 }).catch(x => err.push('çekim ' + x.message)); };
-  const EN = EVRE === 'dil';
+  const EN = EVRE === 'dil' || EVRE === 'dil3'; const D3 = EVRE === 'dil3' ? require('./kapanis_dil3.js') : null; const rap0 = {};
   await p.addInitScript(en => { try { localStorage.setItem('dd_lang', en ? 'en' : 'tr'); } catch { } }, EN);
-  await p.goto(`http://localhost:${PORT}/`); await p.waitForTimeout(5000);
+  await p.goto(`http://localhost:${PORT}/`); if (D3) await D3.yukleme(p, { cek, rap: rap0, W, H }); else await p.waitForTimeout(5000);
   await tk('.ld-go', 60000); await p.waitForTimeout(2000); await tk('.sv-go', 10000); await p.waitForTimeout(1500);
   await p.waitForSelector('[data-o="race"]', { timeout: 90000 });
   await p.evaluate(r => [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0].click(), race); await p.waitForTimeout(1500);
   await p.fill('#olzname', race === 'ocak' ? 'Thrak' : 'Ardanver'); await tk('#olzgo'); await p.waitForTimeout(3000);
   await tk('#tkenter', 30000); await p.waitForTimeout(7000);
-  const rap = { evre: EVRE, race, W, H, ekran: {}, err };
+  const rap = { evre: EVRE, race, W, H, ekran: {}, err, ...rap0 };
   if (EVRE === 'yashka') { // 1) öğretici orman (yalnız ilk açılış): Yashka portresi
     cur = 'orman'; for (let i = 0; i < 40; i++) { if (await p.$('.p26o-yashka')) break; await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç' && b.offsetParent)?.click()); await p.waitForTimeout(1500); } await p.waitForTimeout(2500);
     rap.ekran.orman = await p.evaluate(() => { const i = document.querySelector('.p26o-yashka'); return { var: !!i, yuklendi: !!(i && i.naturalWidth), kaynak: (i?.src || '').slice(0, 40), ad: document.querySelector('#p26orman')?.textContent.match(/ŞAMAN YASHKA|Şaman Yashka/)?.[0] || '' }; });
@@ -99,6 +109,7 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
     const hepsi = {}; for (const [ad, e] of Object.entries(rap.ekran)) for (const t of e.tr || []) { const gor = t.split('  ⟵ ')[0]; const g = gor.startsWith('@') ? gor.split(': ').slice(1).join(': ') : gor; const g2 = g.replace(KORUNAN, ''); const kalan = /[çğıöşüÇĞİÖŞÜ]/.test(g2) || /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kadar|sonra|yok|olur|yani|ama|seviye|seviyede|tur|dalga|hak|puan|dakika|dakikada|saat|saatte|kez|kat|raunt|kademe)(?=$|[^\p{L}])/iu.test(g2); (hepsi[t] ||= { ekran: [], kalan }).ekran.push(ad); }
     rap.ozet = { ekran: Object.keys(rap.ekran).length, turkceMetin: Object.keys(hepsi).length, korunanDisiKalan: Object.entries(hepsi).filter(([, v]) => v.kalan).map(([k, v]) => k + '  [' + v.ekran.join(',') + ']') };
   }
+  if (D3) await D3.tur(p, { C, kapat, cek, rap, W, H, race, err, setCur: x => { cur = x; console.error('[dil3]', W + 'x' + H, race, x, new Date().toISOString().slice(11, 19)); }, TRTOPLA });
   if (EVRE === 'yashka') {
     cur = 'carsi'; await C(`C => C.ACT.goCarsi()`); await p.waitForTimeout(7000); await kapat(); await p.waitForTimeout(2500);
     rap.ekran.carsi = await p.evaluate(() => { const n = document.querySelector('.h2-npc[data-id="yashka"], .s2-npc[data-id="yashka"]'); const im = n?.querySelector('img.a'); const r = n?.getBoundingClientRect(); return { figur: !!n, anahtar: n?.dataset.k || '', yuklendi: !!(im && im.naturalWidth), kutu: r ? [r.x, r.y, r.width, r.height].map(Math.round) : null, etiket: document.querySelector('.blabel[data-id="yashka"]')?.textContent.trim() || '' }; });
@@ -143,6 +154,6 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
     for (const [ad, sz] of [['Hud_Baskent_667', [667, 375]]]) { await p.setViewportSize({ width: sz[0], height: sz[1] }); await p.waitForTimeout(2500); rap.ekran[ad] = { audit: await p.evaluate(AUDIT) }; await cek(ad); await p.setViewportSize({ width: W, height: H }); }
   }
   fs.writeFileSync(`${OUT}/${EVRE}_${race}.json`, JSON.stringify(rap, null, 1));
-  console.log(JSON.stringify({ evre: EVRE, race, hz: rap.hazirlik, klan: rap.klan, ozet: rap.ozet && { ekran: rap.ozet.ekran, tr: rap.ozet.turkceMetin, kalan: rap.ozet.korunanDisiKalan.length }, err: err.length }));
+  console.log(JSON.stringify({ evre: EVRE, race, hz: rap.hazirlik, klan: rap.klan, ozet: rap.ozet && { ekran: rap.ozet.ekran, tr: rap.ozet.turkceMetin, kalan: rap.ozet.korunanDisiKalan.length }, dil3: rap.dil3?.ozet, err: err.length }));
   await b.close();
 })().catch(e => { console.error('BETİK HATASI', e); process.exit(1); });

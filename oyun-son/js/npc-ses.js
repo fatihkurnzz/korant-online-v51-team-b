@@ -1,12 +1,12 @@
 // V51 (Opus bağlama, 29.11): 36 Türkçe NPC repliği (2 halk × 6 kişi × karşılama/onay/veda) gerçek tetikleyicilere bağlı.
 // Dosyalar: audio/v51/npc-elentha|npc-kragmir (.ogg Opus / .m4a AAC), noktalar js/ses-v51-harita.js (v51-ses-hazirla.py).
-// Kurallar: yalnız oyun dili Türkçeyken (replikler Türkçe; EN'de dil bütünlüğü) · aynı anda tek replik (yenisi eskisini susturur) ·
+// Kurallar: seslendirme her dilde TÜRKÇE çalar; oyun dili İngilizceyken İngilizce altyazı gösterilir (2 Ara 2026 kullanıcı kararı;
+// ui-erisim.js setPlayHook, metin js/i18n/en-ui.js EN_EXTRA) · aynı anda tek replik (yenisi eskisini susturur) ·
 // karşılama aynı kişi için 120 sn'de bir · onay 8 sn'de bir · veda yalnız o ziyarette karşılama çaldıysa ve pencere kapanınca ·
 // ses kapalıysa ya da Arayüz kanalı kısıksa çalmaz (audio.js playFile) · kapatma: localStorage dd_npcses='0' ya da ?npcses=0.
 // Mekanik yok: yalnız arayüz olaylarını dinler (ACT.building, ACT.quests, işlem sonuçları, pencere kapanışı).
 import { ACT, hooks } from './ui-core.js';
 import { S, taps } from './api.js';
-import { lang } from './i18n.js';
 import { playFile, filesOn } from './audio.js';
 import { NPC, NPC_METIN } from './ses-v51-harita.js';
 
@@ -19,7 +19,7 @@ export const ISLEM_KISI = { 'shop.buy': 'tuccar', 'item.sell': 'tuccar', 'anvil.
   'quest.claim': 'gorev_veren', 'weekly.claim': 'gorev_veren', 'quest.bonus': 'gorev_veren', 'clan.donate': 'klan_yetkilisi', 'clan.claim': 'klan_yetkilisi',
   'clan.quest': 'klan_yetkilisi', 'battle.start': 'muhafiz' };
 const halk = () => (S?.faction === 'sancak' ? 'elentha' : S?.faction === 'ocak' ? 'kragmir' : null);
-const acik = () => !KAPALI && filesOn() && lang() === 'tr' && !!halk();
+const acik = () => !KAPALI && filesOn() && !!halk(); // dil sınırı yok: EN'de Türkçe ses + İngilizce altyazı
 const son = new Map(); let ziyaret = null; // { kisi, at, selam }
 export const npcDurum = () => ({ acik: acik(), ziyaret: ziyaret && { ...ziyaret }, son: Object.fromEntries(son) });
 /** Saf seçim (test edilir): bu an çalınacak replik kimliği ya da null. t: ms. */

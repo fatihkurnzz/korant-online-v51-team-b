@@ -3,6 +3,7 @@
 import { ACT, redraw, med, toast } from './ui-core.js';
 import { A, A11Y_DEFAULT, setA11y } from './a11y.js';
 import { setPlayHook } from './audio.js';
+import { lang, tr } from './i18n.js';
 import { replayFragman } from './ui-fragman.js';
 
 const sw = (on, k) => `<button class="btn sm ${on ? 'green' : ''} aytog" data-a="aeTog" data-k="${k}" aria-pressed="${on}">${on ? 'Açık' : 'Kapalı'}</button>`;
@@ -58,10 +59,15 @@ const CAP = {
   'id.plus10': '♪ +10!', 'id.siege': '♪ Kuşatma borusu', 'id.ocak': '♪ Ork davulu', 'id.sancak': '♪ İnsan borusu', 'ann.ping': '♪ Sunucu duyurusu', 'ui.horn': '♪ Boru çaldı',
 };
 let capEl = null, capT = 0;
+// NPC seslendirmesi her dilde Türkçedir: oyun dili İngilizceyken repliğin İngilizce altyazısı ayar kapalı olsa da gösterilir (2 Ara 2026
+// kullanıcı kararı; çeviri js/i18n/en-ui.js EN_EXTRA). Replik altyazısı ses süresi + okuma payı kadar kalır (en az 1,8 sn).
 setPlayHook((name, metin) => { // V51: dosyadan çalan NPC repliği metnini kendisi verir (audio.js playFile)
-  const yazi = CAP[name] || metin;
-  if (!A.captions || !yazi) return;
+  const ceviri = !!metin && lang() !== 'tr';
+  const yazi = CAP[name] || (metin && tr(metin));
+  if ((!A.captions && !ceviri) || !yazi) return;
   if (!capEl) { capEl = document.createElement('div'); capEl.id = 'aecap'; capEl.setAttribute('aria-live', 'polite'); (document.getElementById('game') || document.body).appendChild(capEl); }
-  capEl.textContent = yazi; capEl.classList.add('on');
-  clearTimeout(capT); capT = setTimeout(() => capEl.classList.remove('on'), 1800);
+  capEl.textContent = yazi; capEl.classList.add('on'); capEl.classList.toggle('aecap-npc', !!metin);
+  const sure = metin ? +(/#[\d.]+,([\d.]+)/.exec(name)?.[1] || 0) : 0; // 'dosya:audio/v51/npc-…#başlangıç,süre'
+  const ms = metin ? Math.max(1800, (sure + 0.8) * 1000, String(yazi).length * 55) : 1800;
+  clearTimeout(capT); capT = setTimeout(() => capEl.classList.remove('on'), ms);
 });
