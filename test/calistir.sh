@@ -23,6 +23,7 @@ node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 
 
 # 2c) Paket tazeliği: yayındaki paketler (js/pk-*, css/pk-*, index.html) kaynaklardan üretilmiş son hâl mi (kaynak karması ↔ paket karması)
 node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && sonuc "Paket tazeliği (kaynak ↔ paket karması)" GECTI || sonuc "Paket tazeliği (BAYAT: node tools/paket/paketle.mjs)" KALDI
+node "$KOK/test/statik/esya_ikili.mjs" "$OYUN" >"$LOG/esya_ikili.json" 2>&1 && sonuc "Eşya simgesi ikili paketleri kaynakla bayt bayt aynı" GECTI || sonuc "Eşya simgesi ikili paketleri (kaynakla farklı)" KALDI
 
 # 3) V49/A01 kabul testleri (tek kök)
 # Süre sınırı DUVAR SAATİ DEĞİL (docs/fable/regresyon/SURE_ASIMI_KOK_NEDEN.md, DUZELTME.md): test/bekci.mjs komutu alt kabukta

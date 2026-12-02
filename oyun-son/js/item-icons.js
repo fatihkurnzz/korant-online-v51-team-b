@@ -3,7 +3,8 @@
 // Değerler 512×512 görüş kutusunda tek yol verisidir (noktalar tam sayıya yuvarlanmıştır); renk CSS fill ile verilir.
 import { itemBase } from '../shared/items.js';
 import { OWN_GLYPHS, OWN_ICONS, VARIANT_MARKS } from './svg-veri.js'; // eski item-icons-ozgun.js (DOSYA_SINIRI.md); // esya2: yeni silah türlerinin özgün simgeleri; esya3: varyant süsleri
-import { MAP as PNG_MAP, esyaUrl } from './esya-png.js'; // GPT Paket 2 raster eşya simgeleri
+import { MAP as PNG_MAP, esyaUrl, ikiliSimgeler } from './esya-png.js'; // GPT Paket 2 raster eşya simgeleri
+import { ESYA2 } from './ikili-dizin.js'; // son2: esya2 boyalı simgelerinin ikili paket dizini (paketle.mjs üretir)
 export const ITEM_ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas"];
 // Oyundaki bütün game-icons.net ikonlarının (yetenek + eşya + arayüz) yazarları: "Emeği geçenler" penceresi için
 export const ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas","Felbrigg","HeavenlyDog","Sbed","SeregaCthtuf"];
@@ -349,22 +350,18 @@ const variantNo = b => { const P = String(b).split(':'), v = P[P[0] === 'a' ? 4 
 const pngKey = b => { const P = String(b).split(':'); return P[0] === 'a' ? P.slice(0, 4).join(':') : P.slice(0, 3).join(':'); };
 const PNG_IDX = {}; for (const k in PNG_MAP) { const P = k.split(':'), t = P[0] === 'a' ? `a:${P[1]}:${P[3]}` : `${P[0]}:${P[1]}`; (PNG_IDX[t] ||= []).push([+P[2], PNG_MAP[k]]); }
 const nearPng = (t, c) => { const L = PNG_IDX[t]; if (!L) return null; let best = L[0]; for (const x of L) if (Math.abs(x[0] - c) < Math.abs(best[0] - c)) best = x; return best[1]; };
-// Yeni boyalı simgeler (esya2-silah/taki/zirh.js, 128 px WebP, 702 kimlik): ilk açılışı geciktirmemek için dinamik import ile,
-// ilk simge isteğinde yüklenir (P26 O15); yüklenince 'dd-esya2' olayı pencereyi yeniden çizdirir. Yüklenene dek eski mantık çalışır.
-// Arama sırası: tam kimlik (varyant dahil) → varyantsız kimlik → eski esya-png mantığı → eski yedekler.
-const NEW = {}, NEW_URL = {};
-let NEWP = null; // P26 O15: paketler ilk simge isteğinde iner (açılışta değil)
-export const newPngKey = b => { b = String(b); if (NEW[b]) return b; if (!NEWP) loadNewPng(); const k = pngKey(b); return NEW[k] ? k : null; };
-export const newPngUrl = b => {
-  const k = newPngKey(b); if (!k) return null; if (NEW_URL[k]) return NEW_URL[k];
-  const s = NEW[k];
-  try { const t = atob(s), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return (NEW_URL[k] = URL.createObjectURL(new Blob([a], { type: 'image/webp' }))); }
-  catch { return (NEW_URL[k] = 'data:image/webp;base64,' + s); }
-};
-// Dosya sınırı (docs/fable/DOSYA_SINIRI.md): üç paket hep birlikte istendiğinden tek modülde (js/esya2.js = silah + takı + zırh, aynı baytlar)
-export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2.js')].map(p => p.then(m => { Object.assign(NEW, m.default); return true; }, () => false)))
-  .then(r => { if (typeof window !== 'undefined' && r.some(Boolean)) window.dispatchEvent(new Event('dd-esya2')); return r; });
-// P26 O15: eskiden sayfa yüklenince 1,2 sn sonra iniyordu (4,6 MB, açılışta); artık ilk itemIcon/newPngKey çağrısında (Çanta, Karakter, Örs…).
+// Yeni boyalı simgeler (esya2.js KAYNAK, 128 px WebP, 702 kimlik). son2 (docs/fable/SON_DUZELTMELER.md 4): yayında kademe/sınıf
+// gruplarına bölünmüş ikili paketler (paketle.mjs ESYA2; baytlar AYNEN, dizin ikili-dizin.js). Kimlikler dizinden hemen bilinir;
+// bir simge istenince yalnız onun grubu iner (eskiden 702 simgenin hepsi, 4,6 MB base64 modül, çanta ilk açılışında); inene dek
+// SVG glifi çizilir, inince 'dd-esya2' pencereyi yeniden çizdirir. Arama sırası: tam kimlik (varyant dahil) → varyantsız kimlik →
+// eski esya-png mantığı → eski yedekler (aynı).
+const E2 = ikiliSimgeler(ESYA2);
+export const newPngKey = b => { b = String(b); if (E2.var(b)) return b; const k = pngKey(b); return E2.var(k) ? k : null; };
+export const newPngUrl = b => { const k = newPngKey(b); return k ? E2.url(k) : null; };
+/** Bütün boyalı simge gruplarını indirir (uyumluluk; olağan akış yalnız gösterilenin grubunu ister). */
+export const loadNewPng = () => E2.hepsi();
+/** Verilen eşya tabanlarının simge gruplarını önceden ister (ör. pencere açılırken). */
+export const itemIconOnYukle = bs => E2.onYukle((bs || []).map(newPngKey).filter(Boolean));
 export const itemPng = b => {
   const P = String(b).split(':'), k = pngKey(b);
   if (PNG_MAP[k]) return PNG_MAP[k];
@@ -377,12 +374,14 @@ export const itemPng = b => {
   return B.kind === 'jewel' ? nearPng(`j:${B.type}`, c) : nearPng(`w:${B.type}`, c);
 };
 export const itemIcon = b => {
-  const nu = newPngUrl(b);
+  const nk = newPngKey(b), nu = nk && E2.url(nk);
   if (nu) return `<img class="gi g3d gpng" src="${nu}" alt="" draggable="false">`;
-  const pn = itemPng(b), pu = pn && esyaUrl(pn);
-  if (pu) return `<img class="gi g3d gpng" src="${pu}" alt="" draggable="false">`;
-  const glb = itemBase(b)?.glb; // hazır 3B modeli olan eşya: modelden çizilmiş görsel (img/items3d, models.js GLB_ITEM)
-  if (glb) return `<img class="gi g3d" src="img/items3d/${glb}.png" alt="" draggable="false">`;
+  if (!nk) { // son2: boyalı simgesi olan eşya grubunu beklerken yalnız glif çizer (eski paket ya da 3B görsel indirilmez)
+    const pn = itemPng(b), pu = pn && esyaUrl(pn);
+    if (pu) return `<img class="gi g3d gpng" src="${pu}" alt="" draggable="false">`;
+    const glb = itemBase(b)?.glb; // hazır 3B modeli olan eşya: modelden çizilmiş görsel (img/items3d, models.js GLB_ITEM)
+    if (glb) return `<img class="gi g3d" src="img/items3d/${glb}.png" alt="" draggable="false">`;
+  }
   const g = itemGlyph(b), v = variantNo(b), d = g && (G[g] || OWN_GLYPHS[g]);
   if (!v || !d) return draw(g);
   const mark = VARIANT_MARKS[(v - 1) % VARIANT_MARKS.length];

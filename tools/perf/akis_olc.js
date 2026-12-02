@@ -22,6 +22,9 @@ const NET = AG === 'yavas4g' ? { offline: false, latency: 150, downloadThroughpu
 const la = () => os.loadavg().map(x => +x.toFixed(2));
 const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
 const CIZIM = new Set(['Image', 'Stylesheet', 'Script', 'Font']);
+// son2 (SON_DUZELTMELER.md 4): eşya simgesi ikili paketleri fetch ile iner ama ekranda görüntüdür → çizim isteği sayılır (çanta 'hazır'
+// olmadan önce simgeler gerçekten gelmiş olmalı; önceki ölçümde aynı veri Script türündeki esya2.js idi).
+const CIZIM_FETCH = /img\/ik\/esya/; const cizimMi = r => CIZIM.has(r.tur) || (r.tur === 'Fetch' && CIZIM_FETCH.test(r.u));
 
 async function hazirla(b) {
   const c0 = await b.newContext({ viewport: VW, serviceWorkers: 'block' }); const p0 = await c0.newPage();
@@ -50,7 +53,7 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   cdp.on('Network.loadingFailed', e => { const r = istek.get(e.requestId); if (r) { r.son = e.timestamp; r.hata = e.errorText; } });
   const err = []; const pe = e => err.push(String(e.message).slice(0, 200)); p.on('pageerror', pe);
   const ce = m => { if (m.type() === 'error') err.push('konsol: ' + m.text().slice(0, 200)); }; p.on('console', ce);
-  const bekleyen = () => [...istek.values()].filter(r => r.son == null && CIZIM.has(r.tur)).length;
+  const bekleyen = () => [...istek.values()].filter(r => r.son == null && cizimMi(r)).length;
   const gorselTamam = () => p.evaluate(() => [...document.querySelectorAll('img')].every(i => !i.offsetParent || i.complete)).catch(() => true);
   /** koşul doğru + çizim boşta (≥150 ms bekleyen çizim isteği yok, görünür img'ler tamam) — en çok ms */
   const hazirBekle = async (kosul, ms = +(process.env.AZAMI_MS || 240000)) => {
@@ -115,6 +118,7 @@ async function tekAcilis(ctx, p, cdp, etiket) {
     const r = await p.evaluate(async e => { const C = await import('/js/ui-core.js'); if (!C.ACT[e]) return 'tanımsız'; try { const s = C.ACT[e]({}); s?.catch?.(() => {}); await Promise.race([s, new Promise(r => setTimeout(r, 30))]); return 'ok'; } catch (x) { return 'istisna ' + x.message; } }, e).catch(x => 'hata ' + x.message);
     const h = await hazirBekle(new Function(gorunur + "return G(document.querySelector('#win')) || G(document.querySelector('#modal'));"), 60000);
     adim(`ekran${tur}_${e}`, t, h); R.adim[`ekran${tur}_${e}`].r = r;
+    R.adim[`ekran${tur}_${e}`].simge = await p.evaluate(() => { const w = document.querySelector('#win:not([hidden])') || document; return { boyali: w.querySelectorAll('img.gpng').length, glif: w.querySelectorAll('svg.gi').length }; }).catch(() => null); // son2: çantada boyalı simge / SVG yedek sayısı
     await kapat(); await p.waitForTimeout(400);
   }
   await p.waitForTimeout(1500); olc = false;

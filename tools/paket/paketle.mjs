@@ -178,6 +178,15 @@ const IKILI = [
     dosyaMi: k => /^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k) || /^(nessa|bran|lira|corin|maelis|halvor|thrak|yashka|edran|volgar)(-yuz)?$/.test(k),
     grup: k => { const a = k.replace(/[0-9]+$/, '').replace(/[._-].*$/, ''); return 'y-' + (/^(ates|buz|hancer|hucum|iz|kutsama|lanet|ofke|sifa|siper|x|yay|yildirim)$/.test(a) ? a : 'temel'); } }, // temel: sınıf/yol temel simgeleri (w_, p_, sur_um… küçük)
   { kaynak: 'js/p24-ekran-png.js', ad: 'P24', tur: 'dosya', dizin: 'p24' }, // P24 ekran kiti: iki halkın kabuğu + haritalar/afişler (1,7 MB) — yalnız gösterilen
+  // son2 (SON_DUZELTMELER.md 4): eşya simgeleri. esya2.js (702 boyalı simge, 3,4 MB ikili) tek modüldü: çanta ilk açılışında hepsi
+  // iniyordu. Kademe/sınıf gruplarına bölünür (görünen eşyanın kademesi ve sınıfı iner): silah ve takı kademe başına, zırh sınıf ×
+  // kademe çifti, eşsizler 8 karma grubu, başlangıç silahları tek grup. Dosya sınırı: 41 dosya (DOSYA_SINIRI; tek tek 702 dosya aşardı).
+  { kaynak: 'js/esya2.js', ad: 'ESYA2', tur: 'paket', grup: k => { const P = k.split(':'), t = Math.max(0, Math.min(7, +P[2] || 0));
+    if (P[0] === 'w' || P[0] === 'j') return P[0] + t; if (P[0] === 'a') return `a-${P[1]}-${t >> 1}`; if (P[0] === 's') return 's';
+    let h = 7; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 'u' + (h % 8); } },
+  // esya-png-veri.js (96 eski GPT Paket 2 simgesi, 0,5 MB): yalnız iksir/taş/örs tozu/sandık simgeleri olağan kullanımda (HUD iksirleri,
+  // kaynak simgeleri); eşya simgeleri yalnız esya2'de kimliği olmayan tabanların yedeği (bugün 702 tabanın hepsinin esya2 kimliği var).
+  { kaynak: 'js/esya-png-veri.js', ad: 'ESYA', tur: 'paket', grup: k => (/^(iksir-|tas-|ors-tozu$|sandik$)/.test(k) ? 'misc' : 'yedek') },
 ];
 const IKILI_DIZIN = 'img/ik', IKILI_MODUL = 'js/ikili-dizin.js';
 /** Kaynak modüldeki veri nesnesi: değerleri dize olan en büyük nesne değişmezi (export default {…} ya da const D = {…}). */
