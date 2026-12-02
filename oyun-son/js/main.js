@@ -12,7 +12,7 @@ import { initI18n } from './i18n.js';
 import { ipucu } from './yukleme-metin.js'; // P33: GPT ipuçları (açılış yüklemesi)
 import { initAudio, register, setLoops } from './audio.js';
 import { INTRO_DONGU } from './ses-acilis.js'; // 2. tur: açılış müziği 1. aşamadan (ilk dokunuşta başlar)
-import { kritikTamam, sonrakiTamam, sonrakindenSonra, bosta } from './yukleme-sira.js';
+import { kritikTamam, sonraki, sonrakiTamam, sonrakindenSonra, bosta } from './yukleme-sira.js';
 import { resolveGfx } from './gfx.js';
 import './orient.js'; // yatay kilit / döndürme: ilk ekran da doğru ölçüde çizilsin
 
@@ -87,6 +87,9 @@ const ertelenenCss = () => (cssSoz ||= Promise.all((window.DD_PAKET?.css || []).
   const st = document.createElement('style'); st.dataset.kaynak = href; st.textContent = t; document.head.appendChild(st);
 }).catch(() => stilEkle(href)))));
 
+/** 2. tur: ekrandaki görünür <img>'ler bitti ve yazı tipi yüklemesi yok (en çok azami ms) — sıradaki ekranın ön indirmesi bundan sonra. */
+const ekranBitti = (azami = 4000) => new Promise(r => { const t0 = performance.now(); const bak = () => { const ok = [...document.querySelectorAll('img')].every(i => !i.offsetParent || i.complete) && document.fonts?.status !== 'loading'; if (ok || performance.now() - t0 > azami) r(); else setTimeout(bak, 150); }; bak(); });
+
 /** 2. aşama inemedi (bağlantı koptu ya da dosya yok): ekranda not + "Tekrar yükle" (önbelleği temizleyip yeniler). */
 function yuklenemedi(e) {
   const n = document.querySelector('#loading .ld-note');
@@ -118,8 +121,9 @@ function yuklenemedi(e) {
   iz('tik');
   try { M = await oyunP; } catch (e) { yuklenemedi(e); return; }
   const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle, karakterEkraniOnYukle, baskentOnYukle, savasOnYukleKarakter } = M;
-  // 2. tur: başkent ilk kez göründükten sonra boşta, ilk savaşın gerekleri (kahraman parçası, yaratıklar, VFX, VS görselleri) önden iner
-  { const mo = new MutationObserver(() => { if (document.documentElement.dataset.hub2d) { mo.disconnect(); setTimeout(() => bosta(() => savasOnYukleKarakter?.(), 3000), 2500); } });
+  // 2. tur: başkent ilk kez göründükten ve kendi gerekleri (yukleme-sira sonraki) + görünen görselleri bittikten sonra boşta, ilk savaşın
+  // gerekleri (kahraman parçası, yaratıklar, VFX, VS görselleri) önden iner — başkentin kendi indirmeleriyle yarışmaz.
+  { const mo = new MutationObserver(() => { if (document.documentElement.dataset.hub2d) { mo.disconnect(); sonraki.then(() => ekranBitti(6000)).then(() => setTimeout(() => bosta(() => savasOnYukleKarakter?.(), 3000), 1500)); } });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hub2d'] }); }
   const hd = new URLSearchParams(location.search).get('hd');
   const low = !gfx.T.rigged; // engine3d açılışta kademeyi belirledi (kayıt, ?gfx ya da cihaz ipuçları)
@@ -154,7 +158,6 @@ function yuklenemedi(e) {
   // Karakter ekranı açıldı: sıradaki ekranın (başkent: halkın şehir paketi, HUD parçaları, sahne) gerekleri, ardından Kül ve Demir
   // kabuğu ve diğer ekran görselleri arkada (sıra: önce başkent — oyuncu "Oyuna gir"e basınca bunlar beklenir).
   // Önce karakter ekranının kendi görselleri ve yazı tipleri bitsin (en çok 4 sn), sonra boşta (bant genişliği bu ekranla yarışmasın).
-  const ekranBitti = () => new Promise(r => { const t0 = performance.now(); const bak = () => { const ok = [...document.querySelectorAll('img')].every(i => !i.offsetParent || i.complete) && document.fonts?.status !== 'loading'; if (ok || performance.now() - t0 > 4000) r(); else setTimeout(bak, 150); }; bak(); });
   ekranBitti().then(() => bosta(() => { const c = s.chars.find(x => x.id === s.cur) || s.chars[0]; Promise.resolve(baskentOnYukle?.(c)).catch(() => {}).then(sonrakiTamam); }, 800));
   // Sonra gerekecekler (Kül ve Demir kabuğu, diğer ekran görselleri; ui-ses.js ses kümesi) başkentin gerekleri inince — oyuncu başkente
   // erken girse de önce başkentinkiler iner (aynı dosyalar; bant genişliği paylaşılmaz)
