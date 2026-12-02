@@ -25,16 +25,22 @@ node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 
 node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && sonuc "Paket tazeliği (kaynak ↔ paket karması)" GECTI || sonuc "Paket tazeliği (BAYAT: node tools/paket/paketle.mjs)" KALDI
 
 # 3) V49/A01 kabul testleri (tek kök)
+# Süre sınırı DUVAR SAATİ DEĞİL (docs/fable/regresyon/SURE_ASIMI_KOK_NEDEN.md, DUZELTME.md): test/bekci.mjs komutu alt kabukta
+# `ulimit -t <CPU-sn>` ile koşturur (yükten bağımsız; sonsuz döngüyü yakalar) ve çıktı VE CPU sayacı BEKCI_DURGUN sn (varsayılan 120)
+# birlikte ilerlemezse "ASKI" der (kanıt: son ilerleme anı, son çıktı, süreç durumu/wchan, JS yığını) ve öldürür. Duvar saati tavanı
+# (3600 sn) yalnız yedektir. CPU sınırları ölçülen CPU'nun ≥ 3 katı: PvP matrisi 125 CPU-sn → 400; diğerleri ≤ 3 CPU-sn → 60.
+BEKCI="node $KOK/test/bekci.mjs"; BD="${BEKCI_DURGUN:-120}"
 for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST KORANT_V32_HISAR_SINIR_TEST KORANT_V33_KRISTAL_TEST KORANT_V34_KRISTAL_TEKNIK_TEST KORANT_V35_KRISTAL_MULTI_ROOM_TEST KORANT_V36_EKONOMI_TEST KORANT_V11_PVP_DISPATCH; do
-  FIXED=1 timeout 420 $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
+  cpu=60; [ $t = KORANT_V11_PVP_DISPATCH ] && cpu=400
+  FIXED=1 $BEKCI --cpu $cpu --durgun $BD --tavan 3600 --ad $t -- $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
 done
 
 # 4) P35 görev/dönem kabulü: eski kök = A01 öncesi kaynak (git'ten)
 # Yeni Git geçmişinde eski commit yok: eski kök, A01 yamasının ters uygulanmasıyla doğrulanmış iki dosyadan kurulur (A01_ONCESI/OKU.md)
 mkdir -p "$TMP/eski/oyun-son"; cp -r "$OYUN/shared" "$TMP/eski/oyun-son/shared"; mkdir -p "$TMP/eski/oyun-son/js"; cp "$OYUN"/js/i18n.js "$TMP/eski/oyun-son/js/"; cp -r "$OYUN"/js/i18n "$TMP/eski/oyun-son/js/" 2>/dev/null
 cp "$KOK/test/kabul/a01/A01_ONCESI/shared/anagorev.js" "$TMP/eski/oyun-son/shared/anagorev.js"; cp "$KOK/test/kabul/a01/A01_ONCESI/js/npc-soz.js" "$TMP/eski/oyun-son/js/npc-soz.js"
-timeout 170 $NODE "$KOK/test/kabul/a01/P35_TEST/test/kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/p35_kabul.log" 2>&1 && sonuc "P35 görev kabulü (274)" GECTI || sonuc "P35 görev kabulü" KALDI
-timeout 120 $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/r5_kabul.log" 2>&1 && sonuc "R5 dönem politikası (40)" GECTI || sonuc "R5 dönem politikası" KALDI
+$BEKCI --cpu 60 --durgun $BD --tavan 3600 --ad p35_kabul -- $NODE "$KOK/test/kabul/a01/P35_TEST/test/kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/p35_kabul.log" 2>&1 && sonuc "P35 görev kabulü (274)" GECTI || sonuc "P35 görev kabulü" KALDI
+$BEKCI --cpu 60 --durgun $BD --tavan 3600 --ad r5_kabul -- $NODE "$KOK/test/kabul/a01/P35_TEST/test/r5_kabul.mjs" "$TMP/eski/oyun-son" "$OYUN" >"$LOG/r5_kabul.log" 2>&1 && sonuc "R5 dönem politikası (40)" GECTI || sonuc "R5 dönem politikası" KALDI
 
 # 5) V51 entegrasyon birim testleri (kayıt göçü, i18n, Şatom eşlemesi …; ses_denetim: sahne/tetikleyici/düzey/dikiş/bellek, ffmpeg gerekir)
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
