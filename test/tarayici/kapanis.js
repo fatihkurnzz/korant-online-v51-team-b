@@ -2,14 +2,10 @@
 // Kullanım: python3 -m http.server 8805 -d oyun-son &  ;  PORT=8805 node test/tarayici/kapanis.js <evre> <sancak|ocak> <çıktı_dizini>
 //   evre dil   : EN kipinde Sv.60 kayıtla geç oyun ekranları (+ sekmeleri) ve bir savaş + savaş kaydı (rapor) dolaşımı;
 //                görünen her Türkçe harfli metin toplanır (korunan adlar ayrıca süzülür: test/dil/suz.py kuralı). JPEG + JSON.
-<<<<<<< HEAD
 //   evre yashka: TR kipinde Şaman Yashka'nın göründüğü yerler: öğretici orman, çarşı figürü (varsayılan fotoğraf .s2-npc + yedek sahne
 //                .h2-npc), diyalog, Destan VII yoldaşı (savaş). DPR=2.66 ile telefon yoğunluğunda çeker.
-=======
-//   evre yashka: TR kipinde Şaman Yashka'nın göründüğü yerler: öğretici orman, çarşı figürü, diyalog, Destan VII yoldaşı (savaş).
 //   evre dil3  : İNGİLİZCE TAMAMLAMA (2 Ara 2026): EN kipinde yükleme metinleri, NPC diyalogları, altyazı, Rehber, geç oyun, menüler,
 //                savaş sonu + Köz katkı dökümü; her ekranda taşma ölçümü (kapanis_dil3.js). W/H ortamdan (667×375, 390×844, 880×406).
->>>>>>> f4/m_en
 //   evre hud   : TR kipinde HUD kısa regresyonu (başkent HUD, kompakt menü, Klan/sancak, Karakter portresi) + P35 DOM denetimi.
 const { chromium } = require('playwright'); const fs = require('fs');
 const [, , EVRE = 'dil', race = 'sancak', OUT = './kapanis'] = process.argv;
@@ -37,11 +33,7 @@ const TRTOPLA = () => { const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kada
   for (const el of kok.querySelectorAll('[title],[placeholder],[aria-label]')) for (const a of ['title', 'placeholder', 'aria-label']) { const t = el.getAttribute(a); if (t && /[çğıöşüÇĞİÖŞÜ]/.test(t)) out.add('@' + a + ': ' + t.slice(0, 200)); }
   return [...out]; };
 (async () => {
-<<<<<<< HEAD
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: +(process.env.DPR || 1) });
-=======
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, ...(process.env.MOBIL ? { hasTouch: true, isMobile: true } : {}) }); // MOBIL=1: dokunmatik telefon (dik ekranda oyun döndürülür, orient.js)
->>>>>>> f4/m_en
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: +(process.env.DPR || 1), ...(process.env.MOBIL ? { hasTouch: true, isMobile: true } : {}) }); // DPR: telefon yoğunluğu; MOBIL=1: dokunmatik telefon (dik ekranda oyun döndürülür, orient.js)
   const p = await ctx.newPage(); p.setDefaultTimeout(60000); const err = []; let cur = 'acilis';
   p.on('pageerror', e => err.push(cur + ' JS: ' + e.message.slice(0, 200))); p.on('console', m => { if (m.type() === 'error') err.push(cur + ' C: ' + m.text().slice(0, 200)); });
   const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
