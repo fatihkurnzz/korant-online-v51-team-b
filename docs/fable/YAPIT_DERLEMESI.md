@@ -57,7 +57,9 @@ Kaynak özeti = yayın kümesindeki her dosyanın `yol\0sha256` satırlarının 
 
 ## 3. Boyut, dosya sayısı, partiler
 
-Ölçüm: derleme `1e2cf2b` (kaynak SHA-256 `2122b24ce1d1…`, yayın kümesi 445 dosya), `MANIFEST_SHA256.json` özeti `40e3677e…0067633`.
+Ölçüm: tarayıcı koşuları derleme `1e2cf2b` (manifest özeti `40e3677e…0067633`); son statik doğrulama derleme `7f702e5` (manifest `b202e480…06e2db`).
+İkisinin kaynak SHA-256'sı aynı (`2122b24ce1d1…`, yayın kümesi 445 dosya): fark yalnız `kimlik.json` ve `yapit/ortam.js` içindeki commit dizgisi
+(arada yalnız `uret.mjs`'in kimlik kuralı değişti). Ana oturum son kaynakta yeniden üretince kimlik yine değişir.
 
 | | Değer |
 |---|---|
