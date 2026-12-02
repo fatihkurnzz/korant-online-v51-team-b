@@ -74,7 +74,9 @@
   // ---------- Stil (bir kez) ----------
   var CSS = '.yapit-satir{margin:6px 0 0;font:11px/1.35 system-ui,-apple-system,sans-serif;color:#e9dcc0;opacity:.88;text-align:center;letter-spacing:0;text-shadow:0 1px 2px #000}' +
     '.yapit-satir button{font:inherit;color:#ffd98a;background:none;border:0;border-bottom:1px dotted #ffd98a;padding:2px 0;margin-left:6px;cursor:pointer;min-height:24px}' +
-    '#loading .yapit-satir{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 4px);z-index:3;pointer-events:auto}' +
+    // Giriş ekranında sol üst köşe: alt kenarda "Oyuna gir" düğmesinin üstüne biniyordu (667×375'te tıklamayı yutuyordu)
+    '#loading .yapit-satir{position:absolute;left:calc(var(--sal,0px) + 8px);top:calc(var(--sat,0px) + 4px);max-width:34%;margin:0;z-index:3;text-align:left;font-size:10px;pointer-events:none}' +
+    '#loading .yapit-satir span{display:block}#loading .yapit-satir button{margin-left:0;pointer-events:auto}' +
     '.aypage .yapit-satir{text-align:left;margin:14px 2px 2px;opacity:.8}' +
     '.yapit-not{margin:0 12px 4px;padding:5px 10px;border-radius:8px;background:#2a1d0bcc;border:1px solid #b9893d88;color:#f3e3c3;font:12px/1.35 system-ui,-apple-system,sans-serif}' +
     '.yapit-not b{color:#ffd98a}' +
