@@ -5,8 +5,8 @@ let coz = null;
 /** Karakter ekranının kritik görselleri indi (ya da beklemeye gerek kalmadı). */
 export const kritik = new Promise(r => { coz = r; });
 export const kritikTamam = () => coz?.();
-/** Tarayıcı boştayken (ya da en geç `azami` ms sonra) çalıştırır. */
-export const bosta = (fn, azami = 2000) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => fn(), { timeout: azami }) : setTimeout(fn, 200));
+/** Tarayıcı boştayken (ya da en geç `azami` ms sonra; azami = 0: zorlamadan, yalnız gerçekten boşken) çalıştırır. */
+export const bosta = (fn, azami = 2000) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => fn(), azami ? { timeout: azami } : undefined) : setTimeout(fn, 200));
 /** Kritik iş bitince (ardından boşta) çalıştırır. */
 export const kritiktenSonra = fn => kritik.then(() => bosta(fn));
 let coz2 = null;
@@ -14,4 +14,4 @@ let coz2 = null;
  *  görselleri) bundan sonra iner — başkente giden yolda bant genişliği paylaşmasınlar. */
 export const sonraki = new Promise(r => { coz2 = r; });
 export const sonrakiTamam = () => coz2?.();
-export const sonrakindenSonra = fn => sonraki.then(() => bosta(fn));
+export const sonrakindenSonra = fn => sonraki.then(() => bosta(fn, 0)); // ana iş parçacığı gerçekten boşken (görünen ekranın işiyle yarışmasın)

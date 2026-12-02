@@ -123,8 +123,12 @@ function yuklenemedi(e) {
   const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle, karakterEkraniOnYukle, baskentOnYukle, savasOnYukleKarakter } = M;
   // 2. tur: başkent ilk kez göründükten ve kendi gerekleri (yukleme-sira sonraki) + görünen görselleri bittikten sonra boşta, ilk savaşın
   // gerekleri (kahraman parçası, yaratıklar, VFX, VS görselleri) önden iner — başkentin kendi indirmeleriyle yarışmaz.
-  { const mo = new MutationObserver(() => { if (document.documentElement.dataset.hub2d) { mo.disconnect(); sonraki.then(() => ekranBitti(6000)).then(() => setTimeout(() => bosta(() => savasOnYukleKarakter?.(), 3000), 1500)); } });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-hub2d'] }); }
+  // Başkent "giyinik" sayılır: hub2d + HUD V2.1 parçaları uygulandı (html.h21; ui-hub.js iki paketi birlikte bekler) ya da en geç 20 sn.
+  { const R = document.documentElement, giyinik = () => R.dataset.hub2d && R.classList.contains('h21');
+    const mo = new MutationObserver(() => { if (giyinik()) { mo.disconnect(); clearTimeout(tm); basla(); } });
+    let tm = 0; const basla = () => sonraki.then(() => ekranBitti(6000)).then(() => setTimeout(() => bosta(() => savasOnYukleKarakter?.(), 0), 4000));
+    mo.observe(R, { attributes: true, attributeFilter: ['data-hub2d', 'class'] });
+    new MutationObserver((_, o) => { if (R.dataset.hub2d && !tm) { tm = setTimeout(() => { mo.disconnect(); basla(); }, 20000); o.disconnect(); } }).observe(R, { attributes: true, attributeFilter: ['data-hub2d'] }); }
   const hd = new URLSearchParams(location.search).get('hd');
   const low = !gfx.T.rigged; // engine3d açılışta kademeyi belirledi (kayıt, ?gfx ya da cihaz ipuçları)
   // window.DD_LOCAL: sunucusuz derleme. Deneme linki model taşımaz; uygulama derlemesi (DD_MODELS) taşır.
@@ -162,5 +166,8 @@ function yuklenemedi(e) {
   // Sonra gerekecekler (Kül ve Demir kabuğu, diğer ekran görselleri; ui-ses.js ses kümesi) başkentin gerekleri inince — oyuncu başkente
   // erken girse de önce başkentinkiler iner (aynı dosyalar; bant genişliği paylaşılmaz)
   sonrakindenSonra(() => Promise.all([kdGorsel(), ertelenenCss()]));
+  // Bir pencere/modal/savaş açılırsa bunlar hemen gerekir (boşluk beklenmez; zaten indiyse hemen döner)
+  { const ac = () => { kdGorsel(); ertelenenCss(); }, el = ['win', 'modal', 'battleUI'].map(id => document.getElementById(id)).filter(Boolean);
+    const mo = new MutationObserver(() => { if (el.some(e => !e.hidden)) { mo.disconnect(); ac(); } }); for (const e of el) mo.observe(e, { attributes: true, attributeFilter: ['hidden'] }); }
   if (LOCAL) console.info('[korant] yerel deneme modu');
 })();
