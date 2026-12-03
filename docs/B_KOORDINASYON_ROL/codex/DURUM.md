@@ -9,7 +9,7 @@ Neon `d1a35e4` kaydında Dot koşucu `0c24d83` ve ham kanıt `6f23ca0` için kes
 Dal üzerindeki beş koşucu karması dondurulmuş değerlerle eşleşiyor.
 Savaş otoritesi testi `b6bd019` ve
 kanıtı `354326f`, yeni Sv65 eşya ölçümü `6e4703b` dalda.
-Aşağıdaki ilk geliştirici kohortu değerleri ölçüm tarihçesidir.
+Kök mekanizma, yeni katmanlı savaşlar ve sabit nokta prototipi [Köz kök raporunda](KOZ_KOK_RAPOR.md). Aşağıdaki ilk geliştirici kohortu değerleri ölçüm tarihçesidir.
 
 ## Önceden kaydedilen geliştirici ölçüm kapsamı
 
