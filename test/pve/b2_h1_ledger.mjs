@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { yukle } from './ortak.mjs';
 import { grantAll } from '../../oyun-son/shared/util.js';
+import { merchantStock, npcLeft } from '../../oyun-son/shared/npc.js';
 import { KOZ_MILLI_UNITS } from '../../oyun-son/shared/katki.js';
 
 const sources = ['personal','raid_mail','monthly','akin','depth','nobet','drops'];
@@ -24,7 +25,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
   const ids=new Map();
   const paid=new Set();
   const values=Object.fromEntries(sources.map(k=>[k,0]));
-  const otherFeatures={nobet_attempted:0, nobet_won:0, akin_attempted:0, depth_attempted:0};
+  const otherFeatures={nobet_attempted:0, nobet_won:0, akin_attempted:0, depth_attempted:0, arena_attempted:0};
   const costs={ember:0,stones:0,akce:0,charms:0,level_loss:0,attempts:0};
   const reached={};
   let first=null, fraction=0, events=[];
@@ -62,6 +63,46 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       action.type==='battle.finish'?({baskin:'personal',akin:'akin',depth:'depth',stage:'drops'}[mode]):null;
     assert(source && difference>0,`Etiketlenmemiş Köz: ${action.type}/${mode}`);
     add(source,difference,now,{stage:result.stage,level:p.lvl});
+  }
+
+  function reconcile(next) {
+    // EKONOMI_65 references the original hero objects while following its gear policy.
+    const heroes=Object.fromEntries(Object.entries(next.heroes).map(([id,h])=>[id,Object.assign(p.heroes[id]??{},h)]));
+    Object.assign(p,{...next,heroes});
+  }
+
+  async function monthlyArena(M,at,day,fight) {
+    if ((p.monthly?.q?.arena??0)>=50) return;
+    const store=new M.MemoryStore(), {id}=await store.create('focus',p);
+    const act=(pid,action)=>M.dispatch(store,pid,action,{now:at,rand:M.rng(seedOffset+1000000+day),bots:false,dev:false});
+    for(let i=0;i<3;i++) {
+      const peer=structuredClone(p);
+      peer.faction=p.faction==='sancak'?'ocak':'sancak';
+      peer.name=`Meydan katılımcısı ${i+1}`;
+      const created=await store.create(`peer-${i}`,peer);
+      await act(created.id,{type:'arena.list'});
+    }
+    const listed=await act(id,{type:'arena.list',refresh:true});
+    reconcile(listed.state);
+    for(let i=0;i<2 && p.arena.opp.length && M.ticketsLeft(p,at)>0;i++) {
+      otherFeatures.arena_attempted++;
+      fight('arena',{opp:0},1040000+day*13+i,true);
+    }
+  }
+
+  function monthlyWorkshop(M,run){
+    const needed=(id,n)=>((p.monthly?.q?.[id])??0)<n;
+    const shop=merchantStock(p);
+    for (let i=0;i<5 && (needed('up',80)||needed('break',120));i++) {
+      const stock=shop[i%shop.length];
+      if (p.akce<stock.price+2000 || npcLeft(p,stock.id)<1) break;
+      const purchase=run('h1_workshop_buy',{type:'npc.buy',id:stock.id});
+      const item=p.items.find(it=>it.id===purchase.item);
+      const g=M.stoneGrade(item);
+      if (needed('up',80) && p.stones[g]>=M.UP_STONES[item.p] && p.akce>=M.upFee(item,p)+1000)
+        run('h1_workshop_upgrade',{type:'anvil.upgrade',id:item.id});
+      run('h1_workshop_sell',{type:'item.sell',ids:[item.id]});
+    }
   }
 
   // Nöbet tekli rotası gerçek kayıt, zaman ve sonuç koşullarını kullanır.
@@ -104,7 +145,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       add('nobet',claimed.state.embers-before,close,{chest:claimed.result.chest});
       otherFeatures.nobet_won++;
     }
-    Object.assign(p,(await store.byId(id)).state);
+    reconcile((await store.byId(id)).state);
     return close;
   }
 
@@ -157,6 +198,10 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     if (p.lvl===65 && item && item.p<M.maxPlusOf(item) && p.akce>=M.upFee(item,p)+1000
         && p.stones[M.stoneGrade(item)]>=M.UP_STONES[item.p]) {
       run('h1_anvil',{type:'anvil.upgrade',id:item.id,charm:item.p>=6&&p.charms>0,ember:item.p>=6&&p.embers>0});
+    }
+    if (scenario!=='low' && p.lvl===65) {
+      await monthlyArena(M,startAt,day,fight);
+      monthlyWorkshop(M,run);
     }
     if (scenario!=='low' && p.lvl>=60 && day%14===0) {
       const close=await nobet(M,startAt,day);

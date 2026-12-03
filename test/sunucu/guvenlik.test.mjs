@@ -10,7 +10,7 @@ import { FileStore } from '../../sunucu/store-file.mjs';
 import { QUESTS, PREMIUM, MARKET, WHEEL } from '../../oyun-son/shared/content.js';
 import { STONES } from '../../oyun-son/shared/items.js';
 import { BOT_MARKET } from '../../oyun-son/shared/world.js';
-import { katkiSink, kozPay, KATKI } from '../../oyun-son/shared/katki.js';
+import { katkiSink, kozPay, KOZ_MILLI_UNITS, KOZ_WHOLE_UNITS, KATKI } from '../../oyun-son/shared/katki.js';
 
 const kodlar = rs => [...new Set(rs.map(x => `${x.status}:${x.j.code ?? 'ok'}`))].sort();
 const DAY = 86400000;
@@ -557,7 +557,11 @@ test('e) statik dosya sunumu: dizin dışına çıkma, gizli dosya ve tasarım k
 test('f) Köz katkısı sunucu otoritelidir: istemcinin katkı / pay / birikim alanları yok sayılır, yinelenen bitiş pay yazmaz', async () => {
   const T0 = saat.T; const K = await kur(); try {
     saat.T = Date.parse('2026-11-28T12:00:00+03:00'); // cumartesi: Dünya Baskını açık
-    const A = await K.oyuncu('kozcu', { yama: zengin({ lvl: 30 }) });
+    const A = await K.oyuncu('kozcu', { yama: state => {
+      zengin({ lvl: 30 })(state);
+      state.kozp = 999;
+      delete state.kozr;
+    } });
     const s0 = await A.kayit();
     let r = await A.act('battle.start', { mode: 'baskin', kz: 0, opts: { kz: 0 }, katki: { D: 1e12 }, kozp: 999 });
     assert.equal(r.j.ok, true, JSON.stringify(r.j));
@@ -566,14 +570,18 @@ test('f) Köz katkısı sunucu otoritelidir: istemcinin katkı / pay / birikim a
     const bt = new Battle(setupOf(b)), sink = katkiSink(); let rr = bt.advance(), i = 0; sink.feed(bt, rr.events);
     while (!rr.over) { const c = bt.autoChoice(); const a = await A.act('battle.act', { id: b.id, i, c }); assert.equal(a.j.ok, true, JSON.stringify(a.j)); rr = bt.advance(c, a.j.result.nz); sink.feed(bt, rr.events); i++; saat.T += 2500; }
     const exp = sink.done(); saat.T += 60000;
-    r = await A.act('battle.finish', { id: b.id, actions: [], katki: { D: 1e12, H: 1e12, A: 1e12, ok: true, pay: 99999 }, kozp: 99999, embers: 99, kz: 1, pay: 99999 });
+    r = await A.act('battle.finish', { id: b.id, actions: [], katki: { D: 1e12, H: 1e12, A: 1e12, ok: true, pay: 99999 }, kozp: 99999, kozr: 99999, embers: 99, kz: 1, pay: 99999, payUnits: 9e12 });
     assert.equal(r.j.ok, true, JSON.stringify(r.j));
     const R = r.j.result.katki;
     for (const k of ['D', 'H', 'A', 'M', 'C', 'Cn', 'acts', 'eff', 'bHp']) assert.equal(R[k], exp[k], 'katkı alanı sunucu tekrarından: ' + k);
     assert.equal(R.pay, kozPay(exp).pay); assert.ok(R.pay <= KATKI.base + KATKI.bonusCap);
-    const s = await A.kayit(); assert.equal(s.kozp, R.pay % 1000); assert.equal(s.embers - s0.embers, Math.floor(R.pay / 1000));
+    const s = await A.kayit();
+    const expected = s0.kozp * KOZ_MILLI_UNITS + (s0.kozr ?? 0) + kozPay(exp).payUnits;
+    assert.equal(R.payUnits, kozPay(exp).payUnits);
+    assert.equal(s.kozp * KOZ_MILLI_UNITS + s.kozr, expected % KOZ_WHOLE_UNITS);
+    assert.equal(s.embers - s0.embers, Math.floor(expected / KOZ_WHOLE_UNITS));
     r = await A.act('battle.finish', { id: b.id, actions: [], katki: { pay: 99999 } }); assert.equal(r.j.ok, false);
-    const s2 = await A.kayit(); assert.equal(s2.kozp, s.kozp); assert.equal(s2.embers, s.embers);
+    const s2 = await A.kayit(); assert.equal(s2.kozp, s.kozp); assert.equal(s2.kozr, s.kozr); assert.equal(s2.embers, s.embers);
   } finally { await K.close(); saat.T = T0; }
 });
 
