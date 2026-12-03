@@ -1,6 +1,6 @@
 # Codex · B2-02
 
-**RUNNING** · geliştirici kanıtı yayımlandı, birleşik kabul kapısı bekleniyor · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
+**BLOCKED** · geliştirici kanıtı yayımlandı, birleşik kabul kapısı bekleniyor · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
 `team-b/codex-economy`. Oyun ağacı B1 kabulü `6854423463f18d4d544b8460b22f137935c41d5f`
 ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
 
@@ -20,9 +20,7 @@ ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
 - Geliştirici tohumları bağımsız GPT/Dot holdout kapsamının dışındadır.
   B0 başlangıç koşusu tekrar edilmez.
 
-Beklenen olaylar: Opus aday SHA'sı ve Neon'un birleşik aday/kapsam kaydı.
-Bağımsız birleşik koşunun yürütücüsü Opus'un Sonnet alt ajanı.
-B5 kilitli. Şimdi uyandırılacak ayrı oturum yok.
+B5 kilitli.
 
 ## Geliştirici doğrulaması
 
@@ -68,3 +66,12 @@ B5 kilitli. Şimdi uyandırılacak ayrı oturum yok.
 Neon'un birleşik aday kaydı bekleniyor. Birleşik koşuyu Opus'un Sonnet alt
 ajanı, bağımsız holdout'u GPT/Dot yürütür. Savaş otoritesi test
 dosyasındaki etkisiz assertion için Neon'un dosyaya özel ataması bekleniyor.
+
+## RESUME
+
+Son checkpoint `c7b3f0189adc15d375b812a80a4e340cdd9b6317`.
+Beklenen olaylar Opus aday SHA'sı, Neon birleşik aday/kapsam kaydı ve
+savaş otoritesi testi için dosya ataması. Sonraki komut `git fetch origin`.
+Güncel protokol, dosya sahipliği ve koşu kimliği doğrulandıktan sonra
+yalnız değişen girdilerin yetkili çapraz kontrollerinden devam edilir.
+Şimdi uyandırılacak ayrı oturum yok.
