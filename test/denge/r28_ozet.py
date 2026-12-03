@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """R28 özeti: actual.mjs ham çıktılarından uzmanlık, eşleşme, beraberlik, taraf ve halk dengesi. Hedefler özgün R28_HEDEFLERI.json."""
 import json,sys,math,collections,pathlib
-R=json.loads(pathlib.Path(sys.argv[1]).read_text()); files=sys.argv[2:]
+R=json.loads(pathlib.Path(sys.argv[1]).read_text()); files=[f for f in sys.argv[2:] if f != '--json']
 rows=[]
 for f in files:
-    try: rows+=json.loads(pathlib.Path(f).read_text())['rows']
-    except Exception as e: print('OKUNAMADI',f,e,file=sys.stderr)
+    rows+=json.loads(pathlib.Path(f).read_text())['rows']
 def wil(k,n,z=1.96):
     if n==0: return (0,0)
     p=k/n; d=1+z*z/n; c=(p+z*z/(2*n))/d; h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d; return (100*(c-h),100*(c+h))
