@@ -32,6 +32,7 @@ STRATA = ('standard4', 'rare7')
 ROLES = tuple(json.loads(TARGETS.read_text())['roles'])
 PROFILES = ('default', 'alt', 'offense')
 PROGRESS = re.compile(rb'DENGE_ILERLEME ([0-9]+)')
+AFFIX_SCHEME = 'ni2a/sha256-level-sample-slot/v1'
 ENV = {'PATH': os.defpath, 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC'}
 
 
@@ -149,7 +150,8 @@ def validate_tournament(tournament, builds, level, seed, nt):
 def validate(data, kind, level, seed, n, nt):
     expected_pairs = set(itertools.combinations(ROLES, 2))
     expected_count = len(expected_pairs) * len(STRATA) * n * 4
-    if data['N'] != n or data['off'] != seed or not isinstance(data['engine'], int):
+    if (data['N'] != n or data['off'] != seed or not isinstance(data['engine'], int)
+            or data.get('affixScheme') != AFFIX_SCHEME):
         raise ValueError('Koşu kimliği uyuşmuyor')
     identity = set()
     for row in data['rows']:
@@ -318,7 +320,7 @@ def main():
         'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'environ': ENV, 'inputs': source, 'levels': levels, 'protocols': protocols,
         'N': options.n, 'NT': options.nt, 'r28_seed': options.r28_seed, 'r29_seed': options.r29_seed,
-        'mode': 'acceptance' if options.pilot is None else 'pilot',
+        'mode': 'acceptance' if options.pilot is None else 'pilot', 'affix_scheme': AFFIX_SCHEME,
     }
     options.output = options.output.resolve()
     options.output.mkdir(parents=True, exist_ok=True)

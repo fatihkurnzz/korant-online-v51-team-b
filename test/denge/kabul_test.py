@@ -5,7 +5,7 @@ import tempfile
 import threading
 import unittest
 
-from kabul import ROLES, STRATA, supervise, validate
+from kabul import AFFIX_SCHEME, ROLES, STRATA, supervise, validate
 
 
 class WatchdogTest(unittest.TestCase):
@@ -49,7 +49,7 @@ class CoverageTest(unittest.TestCase):
                 itertools.combinations(ROLES, 2), STRATA, (False, True), (False, True),
             )
         ]
-        self.raw = {'engine': 91, 'off': 982000000, 'N': 1, 'actual': 224, 'rows': self.rows,
+        self.raw = {'engine': 91, 'affixScheme': AFFIX_SCHEME, 'off': 982000000, 'N': 1, 'actual': 224, 'rows': self.rows,
                     'fixtureSeeds': 2, 'reuseAcrossSeeds': 0}
 
     def test_complete_grid(self):
@@ -63,6 +63,11 @@ class CoverageTest(unittest.TestCase):
     def test_reused_seed(self):
         self.raw['reuseAcrossSeeds'] = 1
         with self.assertRaises(ValueError):
+            validate(self.raw, 'r28', 12, 982000000, 1, 1)
+
+    def test_obsolete_affix_scheme(self):
+        del self.raw['affixScheme']
+        with self.assertRaisesRegex(ValueError, 'Koşu kimliği'):
             validate(self.raw, 'r28', 12, 982000000, 1, 1)
 
     def test_turn_cap(self):
