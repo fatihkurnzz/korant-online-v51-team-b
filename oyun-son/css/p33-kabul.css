@@ -323,3 +323,29 @@ html.lang-en[data-faction] #win .kb-sub { white-space: normal !important; text-o
 /* Savaş öncesi kart adı ve seviye satırı: İngilizce adlar ('Elite Small bandicoot') 2 satıra sığmıyordu → 11 px, 3 satıra kadar */
 html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl b { font-size: 11px !important; letter-spacing: 0 !important; -webkit-line-clamp: 3 !important; }
 html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl small { -webkit-line-clamp: 3 !important; max-height: 3.8em !important; }
+
+/* ---- B1-01 (H-1, H-2, H-5): Çanta düğme taşması, ≥44×44 CSS px dokunma hedefleri, Başarım/Zafer çakışması ---- */
+/* H-1: Çanta sol paneli görünür pencere yüksekliğine sığar; eylem düğmeleri (Kuşan, Örs'te bas, Parçala, Sat) alt kenarda sabitlenir */
+#win[data-scr="canta"] #page { display: flex !important; flex-direction: column; overflow: hidden !important; min-height: 0; }
+#win[data-scr="canta"] .ivbag { flex: 1 1 0; min-height: 0; height: 100%; align-items: stretch !important; overflow: hidden; }
+#win[data-scr="canta"] .ivside { display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow: hidden; }
+#win[data-scr="canta"] .ivside .ivinfo { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 0; }
+#win[data-scr="canta"] .ivside .ivacts { position: sticky; bottom: 0; z-index: 3; margin-top: auto; background: var(--a5-bg, #18110c); padding: 6px 0 2px; border-top: 1px solid var(--a5-line, #5e4434); }
+#win[data-scr="canta"] .ivmain { display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow-y: auto; }
+@media (max-width: 520px) {
+  #win[data-scr="canta"] .ivbag { flex-direction: column; }
+  #win[data-scr="canta"] .ivside { flex: 0 1 56%; }
+  #win[data-scr="canta"] .ivmain { flex: 1 1 44%; }
+}
+/* H-2: Çanta, Örs ve pencere üst çubuğu dokunma hedefleri en az 44×44 CSS px */
+#win[data-scr="canta"] .ivacts .btn, #win[data-scr="canta"] .ivbulk { min-height: 44px !important; min-width: 44px !important; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+#win > .frame > header .wclose, #win .wclose { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; box-sizing: border-box; }
+#win.icm-var > .frame > header .icm-goz, html.k24[data-faction] #p28bina .icm-goz { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
+html.k24[data-faction] #win .ors-grid { width: 156px !important; height: 156px !important; padding: 9px !important; gap: 3px !important; }
+html.k24[data-faction] #win button.ors-c { min-width: 44px !important; min-height: 44px !important; box-sizing: border-box; }
+html[data-faction] #win #anv .ors-btns > .btn.abtn, html[data-faction] #win #anv .ors-pair .btn { min-height: 44px !important; height: 44px !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+html.k24[data-faction] #win .ors-r .ivg { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important; }
+html.k24[data-faction] #win .ors-r .ivc { min-width: 44px !important; min-height: 44px !important; }
+/* H-5: Savaş sonuç ekranında Başarım/Seviye şeridi ZAFER başlığının üstüne binmez, alt kenara alınır */
+.p33-serit.savas-altta { top: auto !important; bottom: calc(var(--sab, 0px) + 12px); }
+
