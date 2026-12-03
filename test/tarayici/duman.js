@@ -19,7 +19,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
   p.on('response', async r => { if (r.status() >= 400 && /\/api\//.test(r.url())) { let b = ''; try { b = (await r.text()).slice(0, 160); } catch { } err.push('API ' + r.status() + ' ' + r.url().replace(/^.*\/api/, '/api') + ' ' + (r.request().postData() || '').slice(0, 80) + ' → ' + b); } });
   p.on('requestfailed', r => { if (/favicon/.test(r.url()) || (/\/audio\//.test(r.url()) && /ERR_ABORTED/.test(r.failure()?.errorText || ''))) return; /* ses akışını oyun bilinçli keser (müzik değişimi): hata değil */ err.push('AĞ: ' + r.url().slice(-80) + ' ' + (r.failure()?.errorText || '')); });
   // akış adımı: hedef öğe YA DA akışın sonraki durumlarından biri gelene dek ilerleme tabanlı bekle; hedef geldiyse tıkla
-  const tkI = async (sel, sonraki, durgunSn = 30) => { const r = await IL.secici(p, I, [sel, ...sonraki], { durgunSn, tavanSn: 600 }); if (!r.tamam) { (adim.askilar ||= []).push(r); return false; } if (r.deger !== sel) return false; await p.evaluate(s => document.querySelector(s)?.click(), sel); return true; };
+  const tkI = async (sel, sonraki, durgunSn = 30) => { const r = await IL.secici(p, I, [sel, ...sonraki], { durgunSn }); if (!r.tamam) { (adim.askilar ||= []).push(r); return false; } if (r.deger !== sel) return false; await p.evaluate(s => document.querySelector(s)?.click(), sel); return true; };
   const tk = async (sel, ms = 8000) => { try { /* yalnız İSTEĞE BAĞLI öğe yoklaması (yokluğu ilerlemeyle kanıtlanamaz) */ await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
   const t0 = Date.now(); const adim = {};
   await p.goto('http://localhost:' + (process.env.PORT || 8765) + '/' + (gfx ? '?gfx=' + gfx : '')); await p.waitForTimeout(2500);
@@ -32,9 +32,9 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     await p.evaluate(() => document.querySelector('#giris .gr-go').click()); await p.waitForTimeout(2000);
     adim.sunucuGiris = !(await p.$('#giris')); await tk('.ld-go', 4000); await tk('.sv-go', 4000);
   }
-  adim.olustur = (await IL.secici(p, I, '[data-o="race"]', { durgunSn: 30, tavanSn: 600 })).tamam;
+  adim.olustur = (await IL.secici(p, I, '[data-o="race"]', { durgunSn: 30 })).tamam;
   // ırk düğmesi: ekran yeniden çizilirken bulunamayabilir; tıklama başarılı olana dek ilerleme tabanlı dene
-  await IL.bekle({ ad: 'ırk seçimi', tavanSn: 300, kosul: () => p.evaluate(r => { const b = [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0]; if (!b) return false; b.click(); return true; }, race), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } } });
+  await IL.bekle({ ad: 'ırk seçimi', kosul: () => p.evaluate(r => { const b = [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0]; if (!b) return false; b.click(); return true; }, race), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } } });
   await p.fill('#olzname', 'Duman' + (race === 'ocak' ? 'O' : 'S')); await tk('#olzgo'); await p.waitForTimeout(2500);
   await tkI('#tkenter', ['#hud', 'html[data-hub2d]']); await p.waitForTimeout(2000);
   await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(1500);
@@ -42,7 +42,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
   for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
   await p.evaluate(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); });
   await p.waitForTimeout(+(process.env.BEKLE_MS || 4000)); // başkent sahnesi ve tembel paketler otursun (F-013 uzun ölçüm: BEKLE_MS=30000)
-  const hubB = await IL.bekle({ ad: 'başkent', tavanSn: 600, kosul: () => p.evaluate(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud') ? 'hud' : null)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } }, kanit: () => I.ekran() });
+  const hubB = await IL.bekle({ ad: 'başkent', kosul: () => p.evaluate(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud') ? 'hud' : null)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } }, kanit: () => I.ekran() });
   adim.hub = hubB.tamam ? hubB.deger : null; if (!hubB.tamam) adim.hub_bekleme = hubB;
   olcuyor = false;
   const CEK = process.env.CEKIM_DIZIN; const cek = async ad => { if (CEK) { fs.mkdirSync(CEK, { recursive: true }); await p.screenshot({ path: `${CEK}/${race}_${W}x${H}_${ad}.png` }).catch(() => {}); } }; await cek('00_hub'); // Fable: isteğe bağlı ekran görüntüsü
@@ -65,12 +65,12 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     await p.evaluate(() => { localStorage.setItem('dd_oto', '1'); localStorage.setItem('dd_speed', '3'); });
     const once = err.length;
     const r = await p.evaluate(async () => { const C = await import('/js/ui-core.js'); try { await C.ACT.stage({ id: '1-1' }); return 'ok'; } catch (x) { return 'istisna: ' + x.message; } });
-    const vsB = await IL.secici(p, I, '#win .vs2', { ad: 'VS ekranı', durgunSn: 30, tavanSn: 300 });
+    const vsB = await IL.secici(p, I, '#win .vs2', { ad: 'VS ekranı', durgunSn: 30 });
     const vs = vsB.tamam;
     await p.evaluate(async () => { const C = await import('/js/ui-core.js'); C.ACT.vsStart(); });
     await p.waitForTimeout(1000); const hiz = await p.evaluate(async () => (await import('/js/engine3d.js')).clock.scale).catch(() => null); // savaşta etkin hız (dd_speed)
     if (process.env.YAPAY_ASKI) { await p.waitForTimeout(3000); await IL.yapayAski(p); }
-    // savaş sonucu: kare sayacı 30 sn ya da motor saati 60 sn ilerlemezse ASKI; ilerliyorsa bekle (tavan 900 sn yalnız yedek)
+    // savaş sonucu: kare sayacı 30 sn ya da motor saati 60 sn ilerlemezse ASKI; ilerliyorsa sabit toplam tavan olmadan bekle
     const bek = await IL.savasSonu(p, I, { ad: 'savaş 1-1' }); const son = bek.tamam;
     savasVs = vs;
     savas = { r, vs: savasVs, sonuc: son, sure_sn: bek.sure_sn, bekleme: son ? undefined : bek, hiz, zafer: await p.evaluate(() => !!document.querySelector('.p25bres.zafer')), yeniHata: err.slice(once) };

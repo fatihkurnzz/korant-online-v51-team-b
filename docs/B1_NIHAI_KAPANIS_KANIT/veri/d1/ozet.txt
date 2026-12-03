@@ -45,5 +45,3 @@ Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021) GECTI
 Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act) GECTI
 Tarayıcı ses grafiği (kısma+süzgeç, 9) GECTI
 Tarayıcı ses döngüsü (çözme, dikiş)  GECTI
-
-SONUC: 46/46 gercek kabul kapisi GECTI (0 KALDI) + 1 bilgilendirme raporu (icerik/en_anahtar) + guvenlik.test 1 PG SKIP (PG ayri 7/7 GECTI)

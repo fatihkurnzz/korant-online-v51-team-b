@@ -81,7 +81,7 @@ const KOK = path.resolve(__dirname, '..', '..'); const IL = require('./ilerleme.
       await tk('#tkenter', 30000); await p.waitForTimeout(6000); await kapat(); await p.waitForTimeout(3000);
       for (let i = 0; i < ARENA_N; i++) {
         await C(`async C => { C.ACT.meydan({ tab: 'fight' }); }`).catch(() => {});
-        const rb = await IL.bekle({ ad: 'arena rakip listesi', tavanSn: 900, kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length`), sinyaller: { sunucu: { oku: async () => `${sunucuCpu()}|${apiYanit}`, esikSn: 45 } }, kanit: () => I.ekran() });
+        const rb = await IL.bekle({ ad: 'arena rakip listesi', kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length`), sinyaller: { sunucu: { oku: async () => `${sunucuCpu()}|${apiYanit}`, esikSn: 45 } }, kanit: () => I.ekran() });
         if (!rb.tamam) { R.savaslar.push({ ad: 'arena' + (i + 1), bitti: false, neden: 'rakip listesi gelmedi', bekleme: rb }); continue; }
         await uiSavas('arena' + (i + 1), `C => C.ACT.arenaVs({ i: 0 })`);
       }

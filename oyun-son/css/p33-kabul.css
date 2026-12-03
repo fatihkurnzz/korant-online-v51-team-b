@@ -343,13 +343,16 @@ html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl small { -webkit-line-
 #win header .x, #win > .frame > header .x { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; box-sizing: border-box; }
 #win.icm-var > .frame > header .icm-goz, html.k24[data-faction] #p28bina .icm-goz { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
 [data-a="kxEquip"], #modal .kx-card .ivacts .btn { min-height: 44px !important; min-width: 44px !important; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
-/* Y1: Örs düğmeleri akışta (position:static) — .ors-line/.ors-cost/.arisk asla düğme arkasına girmez; Önizleme kesilmez; tüm hedefler ≥44×44 */
-html.k24[data-faction] #win .ors-l { max-height: 100%; overflow-y: auto; padding-top: 2px !important; padding-bottom: 2px !important; }
-html.k24[data-faction] #win .ors-l .anvil { gap: 1px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+/* Y1: Örs düğmeleri akışta (position:static) ve kaydırmasız tam görünür (667/880/412 TR+EN); orta satır 44×44 korunur, .ors-line/.ors-cost/.arisk asla düğme arkasına girmez */
+html.k24[data-faction] #win .ors-l { max-height: 100%; overflow-y: auto; border-width: 8px !important; border-image-width: 8px !important; padding: 2px 4px !important; }
+html.k24[data-faction] #win .ors-l .anvil { gap: 2px !important; padding: 0 !important; }
 html.k24[data-faction] #win .ors-top { gap: 6px !important; }
 html.k24[data-faction] #win .ors-tgt, html.k24[data-faction] #win .ors-prv { width: 46px !important; height: 46px !important; }
-html.k24[data-faction] #win .ors-grid { width: 140px !important; height: 140px !important; padding: 2px !important; gap: 2px !important; }
-html.k24[data-faction] #win .ors-line, html.k24[data-faction] #win .ors-cost, html.k24[data-faction] #win .arisk { margin: 0 !important; line-height: 1.15 !important; }
+html.k24[data-faction] #win .ors-grid { width: 140px !important; height: 76px !important; grid-template-rows: 14px 44px 14px !important; padding: 2px !important; gap: 2px !important; }
+html.k24[data-faction] #win .ors-line { margin: 0 !important; font-size: 11px !important; line-height: 1.15 !important; }
+html.k24[data-faction] #win .ors-cost { margin: 0 !important; font-size: 9.5px !important; line-height: 1.15 !important; display: flex !important; flex-wrap: nowrap !important; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
+html.k24[data-faction] #win .ors-cost img { width: 13px !important; height: 13px !important; flex: none; }
+html.k24[data-faction] #win .arisk { margin: 0 !important; font-size: 9.5px !important; line-height: 1.12 !important; }
 html.k24[data-faction] #win button.ors-c { min-width: 44px !important; min-height: 44px !important; box-sizing: border-box; }
 html.k24[data-faction] #win .ors-l .anvil .ors-btns { position: static !important; background: none !important; padding: 2px 0 0 !important; gap: 4px !important; width: 100% !important; max-width: 100%; box-sizing: border-box; }
 html[data-faction] #win #anv .ors-btns > .btn.abtn { flex: 1.15 1 0 !important; width: auto !important; min-width: 72px !important; min-height: 44px !important; height: 44px !important; padding: 0 6px !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }

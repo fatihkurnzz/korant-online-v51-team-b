@@ -121,7 +121,7 @@ const KOK = path.resolve(__dirname, '..', '..'); const IL = require('./ilerleme.
     if (process.env.YAPAY_ASKI) process.kill(cocuk.pid, 'SIGSTOP');
     await C(`async C => { C.ACT.meydan({ tab: 'fight' }); }`).catch(() => {});
     // rakip listesi istemci durumuna gelene dek bekle; ilerleme = sunucu CPU sayacı ya da yeni /api yanıtı (45 sn ikisi de durursa ASKI)
-    const rb = await IL.bekle({ ad: 'arena rakip listesi', tavanSn: 900, kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length`),
+    const rb = await IL.bekle({ ad: 'arena rakip listesi', kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length`),
       sinyaller: { sunucu: { oku: async () => `${sunucuCpu()}|${apiYanit}`, esikSn: 45 } }, kanit: () => I.ekran({ sunucu_durum: sunucuDurum(), sunucu_cpu_tik: sunucuCpu(), api_yanit: apiYanit }) });
     if (process.env.YAPAY_ASKI) try { process.kill(cocuk.pid, 'SIGCONT'); } catch { }
     R.arena_liste_bekleme = rb.tamam ? { sure_sn: rb.sure_sn } : rb; const rakip = rb.tamam ? rb.deger : 0; ok('arena_rakip_listesi', rakip > 0);

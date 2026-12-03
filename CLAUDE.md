@@ -1,7 +1,8 @@
 > **B Ekibi Protokol Notu (2026-12-03):** Bu dosyanın 28.11 tarihli bölümleri önceki depodaki tarihsel kayıttır. **B Ekibi aktif yetki ve görev dağılımı `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` ile yönetilir:**
-> - **Neon:** Tek entegratör (`team-b/integration` tek yazarı) ve B1/B3/B4-01b geliştiricisi.
-> - **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B5-01` (Yapıt paketleme) tek yazarı. **Sonnet**, Opus'un alt ajanı ve bağımsız doğrulayıcıdır.
-> - **Codex:** `B1-03`, `B2-02` (ekonomi/Köz) ve `B4-01a` (paket/performans ölçümü) tek yazarı.
+> - **Neon:** Tek entegratör (`team-b/integration` tek yazarı) ve `B1`, `B3`, `B5-01b` (istemci optimizasyonu) geliştiricisi.
+> - **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarı.
+> - **Sonnet (ayrı oturum):** B ekibinde Opus'tan ayrı oturumda çalışan bağımsız doğrulayıcı ve kabul denetçisidir.
+> - **Codex:** `B1-03`, `B2-02` (ekonomi/Köz) ve `B5-01a` (paket/performans ölçümü) tek yazarı.
 > - **Gemini:** Bağımsız varlık üreticisi. **Dot ve GPT-6.2:** Koordinasyon ve denetim.
 > - **A ve B ekipleri tamamen bağımsızdır.**
 
@@ -18,23 +19,23 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 ## KORANT ONLINE — KALICI VE GENEL KULLANICI KARARI (03.12): SÜRE KISITI KALDIRILDI
 1. Üç dakika (180 sn) çalışma ve test süresi kısıtı tamamen kaldırıldı; geçmiş, mevcut ve gelecekteki tüm kapsam içi işlerde geçerlidir ve yeniden uygulanmaz. Alt ajanlara aktarılır.
 2. Süre nedeniyle atlanan/küçültülen/başarısız sayılan işler tespit edilip tamamlanır. Uzun işlemlerde kayıt noktası ve kaldığı yerden devam kullanılır (`docs/DEVAM_DURUMU.md`).
-3. Test koşucularında (`test/calistir.sh`, `test/bekci.mjs`, `test/denge/kabul.py`) yapay duvar saati tavanı ve sabit CPU sınırı yoktur (`--cpu 0 --tavan 0`); yalnızca gerçek kilitlenmeleri yakalayan ilerleme/durgunluk bekçisi (`--durgun` / `--stall`) korunur.
-4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı (Sv12–65, 54 seviye), tohum sayıları (200 bağımsız tohum), kabul ölçütleri; A ve B ekiplerinin bağımsızlığı; diğer görev/faz onay kuralları.
+3. Test koşucularında (`test/calistir.sh`, `test/bekci.mjs`, `test/denge/kabul.py`, `test/tarayici/ilerleme.js`) yapay duvar saati tavanı ve sabit CPU sınırı yoktur (`--cpu 0 --tavan 0`, `tavanSn = 0`); yalnızca gerçek kilitlenmeleri yakalayan ilerleme/durgunluk bekçisi (`--durgun` / `--stall` / `durgunSn`) korunur.
+4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı (Sv12–65, 54 seviye), tohum sayıları (200 bağımsız tohum), kabul ölçütleri; A ve B ekiplerinin bağımsızlığı.
 
-## B EKİBİ FAZ PLANI — YENİ KALICI KULLANICI KARARI (2026-12-03, YALNIZCA B EKİBİ)
+## B EKİBİ FAZ PLANI — KALICI KULLANICI KARARI (2026-12-03, YALNIZCA B EKİBİ)
 - **B0–B3:** Mevcut plan korunur.
-- **B4:** Oynanabilir özel Yapıt teslimi, kullanıcının oyunu deneyimlemesi ve istediği düzeltmeler.
-- **B5:** Performans ve optimizasyon (kullanıcı B4'ü onaylamadan kapsamlı optimizasyon başlamaz; oynanabilirlik için zorunlu performans düzeltmeleri istisnadır).
-- **B6:** Nihai bağımsız denetim ve kabul.
+- **B4:** Oynanabilir özel Yapıt teslimi ve ekip oynanabilirlik kabulü (`B4-01`).
+- **B5:** Performans ve optimizasyon (`B5-01a` Codex, `B5-01b` Neon). **B4'ten B5'e geçiş için kullanıcı onayı şartı kaldırılmıştır; teknik bağımsız kabul yeterlidir.**
+- **B6:** Nihai bağımsız denetim ve kabul (`B6-01`).
 - A takımının planına dokunulmaz.
 
 ## B EKİBİ YETKİ VE ÇALIŞMA KURALLARI (2026-12-03 — TARİHSEL 28.11 A/OPUS KURALLARI B EKİBİNDE GEÇERLİ DEĞİLDİR)
 - **Tek Entegratör (Neon):** B Ekibinin tek entegratörü ve `team-b/integration` tek yazarı **Neon**'dur. Nihai entegrasyon, dal birleştirme ve matris güncellemesi Neon sorumluluğundadır.
-- **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4/B6` Yapıt paketleme tek yazarıdır.
-- **Sonnet:** Opus'un alt ajanı ve bağımsız doğrulayıcıdır. Ana oyun deposunu doğrudan değiştiremez; bağımsız denetim raporları, ham verileri ve ekran görüntüleri Neon tarafından `team-b/integration`'a alınır.
-- **Codex:** `B1-03`, `B2-02` ve `B5` paket/performans tek yazarıdır.
+- **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarıdır.
+- **Sonnet (ayrı oturum):** B ekibinde ayrı oturumda çalışan bağımsız doğrulayıcı ve kabul denetçisidir. Ana oyun deposunu doğrudan değiştiremez; bağımsız denetim raporları, ham verileri ve ekran görüntüleri Neon tarafından `team-b/integration`'a alınır.
+- **Codex:** `B1-03`, `B2-02` ve `B5-01a` paket/performans ölçümü tek yazarıdır.
 - **Gemini:** Bağımsız varlık üreticisidir. **Dot ve GPT-6.2:** Koordinasyon ve denetim görevindedir.
-- **Kullanıcı onayı gerekenler:** faz geçişleri, yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler ve onaylanmış ürün kararlarının değiştirilmesi.
+- **Kullanıcı onayı gerekenler:** kamuya yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler ve onaylanmış ürün kararlarının değiştirilmesi. (B1 bağımsız kapanışı sonrası B2–B6 faz geçişlerinde teknik bağımsız kabul yeterlidir.)
 - **Kayıt ve süreklilik:** Tamamlanan işler, değişiklikler, test sonuçları ve devam noktaları `docs/DEVAM_DURUMU.md` ve `docs/B_GOREV_MATRISI.md` dosyalarına kaydedilir. Kota tasarrufu için kalite, güvenlik, test kapsamı veya kabul standartları düşürülemez.
 - **Çelişki kuralı:** Bu belgenin aşağısındaki 28.11 tarihli eski A/Opus notları yalnızca tarihsel kayıttır ve B Ekibinde geçerli değildir; her çelişkide `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` geçerlidir.
 
