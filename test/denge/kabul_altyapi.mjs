@@ -50,3 +50,20 @@ export function reportProgress(battles) {
     process.stderr.write(`DENGE_ILERLEME ${battles}\n`);
   }
 }
+
+export function seedAudit() {
+  const owners = new Map();
+  return {
+    record(series, index, ...seeds) {
+      const owner = `${series}:${index}`;
+      for (const seed of seeds) {
+        assert(!owners.has(seed) || owners.get(seed) === owner,
+          `Fikstür tohumu tekrar kullanıldı: ${seed}, ${owners.get(seed)} ve ${owner}`);
+        owners.set(seed, owner);
+      }
+    },
+    result() {
+      return { fixtureSeeds: owners.size, reuseAcrossSeeds: 0 };
+    },
+  };
+}

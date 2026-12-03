@@ -49,7 +49,8 @@ class CoverageTest(unittest.TestCase):
                 itertools.combinations(ROLES, 2), STRATA, (False, True), (False, True),
             )
         ]
-        self.raw = {'engine': 91, 'off': 982000000, 'N': 1, 'actual': 224, 'rows': self.rows}
+        self.raw = {'engine': 91, 'off': 982000000, 'N': 1, 'actual': 224, 'rows': self.rows,
+                    'fixtureSeeds': 2, 'reuseAcrossSeeds': 0}
 
     def test_complete_grid(self):
         self.assertEqual(validate(self.raw, 'r28', 12, 982000000, 1, 1), 224)
@@ -57,6 +58,11 @@ class CoverageTest(unittest.TestCase):
     def test_duplicate_cannot_replace_missing_result(self):
         self.rows[-1] = self.rows[0]
         with self.assertRaisesRegex(ValueError, 'Yinelenen'):
+            validate(self.raw, 'r28', 12, 982000000, 1, 1)
+
+    def test_reused_seed(self):
+        self.raw['reuseAcrossSeeds'] = 1
+        with self.assertRaises(ValueError):
             validate(self.raw, 'r28', 12, 982000000, 1, 1)
 
     def test_turn_cap(self):

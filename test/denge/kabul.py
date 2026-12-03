@@ -60,7 +60,7 @@ def inputs():
     return {str(file.relative_to(ROOT)): digest(file) for file in sorted(files)}
 
 
-def supervise(command, env, raw, log, stall, cancelled):
+def supervise(command, env, raw, log, stall, cancelled, report=None):
     """Only completed battle counts renew the watchdog, even at high CPU usage."""
     with raw.open('wb') as output, log.open('wb') as error, selectors.DefaultSelector() as selector:
         with subprocess.Popen(
@@ -69,6 +69,7 @@ def supervise(command, env, raw, log, stall, cancelled):
         ) as child:
             selector.register(child.stderr, selectors.EVENT_READ)
             last_progress = time.monotonic()
+            last_report = last_progress - 15
             count, pending = -1, b''
             try:
                 while selector.get_map() or child.poll() is None:
@@ -84,6 +85,9 @@ def supervise(command, env, raw, log, stall, cancelled):
                             match = PROGRESS.fullmatch(line)
                             if match and int(match[1]) > count:
                                 count, last_progress = int(match[1]), time.monotonic()
+                                if report and last_progress - last_report >= 15:
+                                    report(count)
+                                    last_report = last_progress
                     elapsed = time.monotonic() - last_progress
                     if cancelled.is_set() or elapsed >= stall:
                         reason = 'KESINTI' if cancelled.is_set() else 'ASKI'
@@ -130,14 +134,19 @@ def validate(data, kind, level, seed, n, nt):
     if len(identity) != expected_count:
         raise ValueError(f'Savaş kapsamı: {len(identity)}/{expected_count}')
     if kind == 'r28':
-        if data['actual'] != expected_count:
+        if (
+            data['actual'] != expected_count or data['fixtureSeeds'] != 2 * n
+            or data['reuseAcrossSeeds'] != 0
+        ):
             raise ValueError('R28 gerçek savaş sayısı uyuşmuyor')
     else:
         selections = data['secimler'][str(level)]
         tournament = data['turnuvalar'][str(level)]
+        audit = data['tohumDogrulama'][str(level)]
         builds = [(role, profile) for role in ROLES for profile in PROFILES]
         if (
-            data['NT'] != nt or data['battles'] != expected_count + len(expected_pairs) * 9 * 2 * nt * 4
+            data['NT'] != nt or audit['reuseAcrossSeeds'] != 0
+            or audit['fixtureSeeds'] != 2 * (n + nt) or data['battles'] != expected_count + len(expected_pairs) * 9 * 2 * nt * 4
             or set(selections) != set(ROLES) or not set(selections.values()) <= set(PROFILES)
             or [tuple(build) for build in tournament['B']] != builds
             or len(tournament['M']) != len(builds)
@@ -174,7 +183,8 @@ def checkpoint(options, command, manifest_id, cancelled, job):
     started = datetime.now(timezone.utc).isoformat()
     tick = time.monotonic()
     args = [command, str(SCRIPTS[kind]), str(ROOT / 'oyun-son')]
-    rc = supervise(args, env, raw, log, options.stall, cancelled)
+    rc = supervise(args, env, raw, log, options.stall, cancelled,
+                   lambda count: print(f'{name}: {count} savaş işlendi', flush=True))
     result = {
         'manifest': manifest_id, 'kind': kind, 'level': level, 'started': started,
         'seconds': round(time.monotonic() - tick, 3), 'exit': rc, 'command': args,
@@ -280,6 +290,9 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             parser.error('Bu dizinde bir koşu zaten çalışıyor')
+        invalid = options.output / 'invalid.json'
+        if invalid.exists():
+            parser.error('Önceki koşuda girdiler değişti; yeni çıktı dizini kullan')
         path = options.output / 'manifest.json'
         if path.exists() and read(path) != manifest:
             parser.error('Girdiler veya protokol değişti; yeni çıktı dizini kullan')
@@ -296,6 +309,8 @@ def main():
             ))
         missing = [f'{kind}-L{level:02}' for (kind, level), path in completed.items() if path is None]
         changed = source != inputs()
+        if changed:
+            write(invalid, {'manifest': manifest_id, 'girdi_degisikligi': True})
         if missing or changed:
             write(options.output / 'sonuc.json', {
                 'durum': 'incomplete', 'eksik': missing, 'girdi_degisikligi': changed,
