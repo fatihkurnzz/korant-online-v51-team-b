@@ -61,6 +61,11 @@ export function toast(msg) {
   el.textContent = msg; el.style.bottom = `${toastBottom()}px`; el.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), TOAST.ms);
 }
+export function clearToast() {
+  clearTimeout(toastT); toastT = 0;
+  const el = document.getElementById('toastAlt'); if (el) { el.classList.remove('on'); el.textContent = ''; }
+  const t = $('#toast'); if (t) t.textContent = '';
+}
 export const hooks = { hud() {} }; // sfx(tür, ad): ses paketi buraya bağlanır (ui-ses.js) · ana üs kendi çizimini buraya bağlar · err(e): hatayı kendi kutusuyla gösteren modül true döner (ui-pvp.js: çanta dolu)
 export async function run(type, payload) { try { return await act(type, payload); } catch (e) { if (!hooks.err?.(e)) toast(hooks.errText?.(e) ?? e.message); return null; } }
 
@@ -251,7 +256,7 @@ export function energyNow() {
   const n = Math.floor((now() - S.energyAt) / ENERGY.regenMs), e = Math.min(ENERGY.max, S.energy + n);
   return { e, left: e >= ENERGY.max ? 0 : ENERGY.regenMs - ((now() - S.energyAt) % ENERGY.regenMs) };
 }
-export function openWin(cfg) { hooks.sfx?.('win'); W = cfg; win.hidden = false; drawWin(); reload(); }
+export function openWin(cfg) { if (W?.title !== cfg?.title) clearToast(); hooks.sfx?.('win'); W = cfg; win.hidden = false; drawWin(); reload(); }
 export async function reload() { const w = W; if (!w?.load) return; w.data = await w.load(w.tab); if (W === w) redraw(); }
 const tabsHtml = () => `${W.tabs.map(t => `<button data-a="tab" data-id="${t.id}" class="${t.id === W.tab ? 'on' : ''}" ${t.off ? 'disabled style="opacity:.5"' : ''}>${t.pre || tabPre(t)}<span>${t.label}${t.small ? `<small>${t.small}</small>` : ''}</span>${t.dot ? '<i class="tdot" aria-label="Bekleyen puan"></i>' : ''}</button>`).join('')}`;
 // GPT Paket 5 (21 Kas): pencere başlığında işlevin nesnesi (örs, defter, mektup, fener, makara, pusula)

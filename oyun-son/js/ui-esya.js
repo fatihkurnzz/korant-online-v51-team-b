@@ -52,7 +52,7 @@ const upCalc = it => { const g = stoneGrade(it), max = it.p >= maxPlusOf(it), c 
   const need = max ? 0 : UP_STONES[it.p], fee = max ? 0 : upFee(it, S); return { g, max, c, nxt, f, need, fee, ok: !max && S.stones[g] >= need && S.akce >= fee, risky: it.p > SAFE_PLUS, sure: !max && UP_CHANCE[it.p] >= 1 }; };
 export function anvilUp() {
   const items = sorted();
-  if (!itemOf(S, UP.id)) UP.id = items[0]?.id ?? null;
+  if (!itemOf(S, UP.id)) UP.id = items.find(x => upCalc(x).ok)?.id ?? items[0]?.id ?? null;
   const it = itemOf(S, UP.id);
   const list = invGrid(items, { act: 'pickUp', sel: UP.id, empty: 'Çantanda eşya yok.', fill: Math.max(25, Math.ceil(items.length / 5) * 5) });
   let panel = '<p class="mut">Basılacak eşya yok.</p>';
@@ -68,6 +68,10 @@ export function anvilUp() {
       cells[5] = mat('m3', 'ember', 'Tav Közü', f.ember ? '1×' : (S.embers || 0), f.ember, 'ember', sure || !(S.embers > 0), sure ? 'Başarı zaten kesin' : !(S.embers > 0) ? 'Elinde yok' : `Başarı şansı ×${String(EMBER_MULT).replace('.', ',')}`);
     }
     const okPct = max ? 0 : upOdds(it, { ...f, fog: fogNow(now()) }).ok;
+    const altOk = !max && S.stones[g] < need && items.some(x => x.id !== it.id && upCalc(x).ok);
+    const riskTxt = altOk
+      ? 'Bu kademe için gereken taş elinde yok; sağdaki listeden elindeki taşla basılabilen bir eşya seçebilirsin.'
+      : !risky ? 'Başarısız olursa yalnızca taş ve akçe gider.' : f.charm ? 'Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.' : `+${SAFE_PLUS + 1} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.`;
     panel = `<div class="anvil ors ${L ? 'o-' + L.out : ''}" id="anv">
       <div class="ors-top">
         <div class="ors-tgt"><div class="up2-core"><div class="up2-rays">${rays}</div><div class="up2-slot">${ico(it, 'lg')}</div><div class="up2-smoke"><i></i><i></i><i></i></div><div class="up2-crack"></div><div class="up2-shield"></div></div></div>
@@ -76,7 +80,7 @@ export function anvilUp() {
       </div>
       <p class="ors-line"><span class="gn g${it.g}${plusCls(it.p)}">${esc(itemName(it))}</span>${max ? ' · <b>En yüksek seviye</b>' : ` → <b class="up">+${it.p + 1}</b> · <b class="orsok">%${Math.round(okPct * 1000) / 10} Başarı</b>`}</p>
       ${max ? '' : `<p class="ors-cost"><span class="nw">${ri('stone' + g)} ${need}× ${STONES[g].name.replace(' Bileği Taşı', ' Taş')} <span class="${S.stones[g] >= need ? 'mut' : 'warn'}">(elinde ${S.stones[g]})</span></span><i> · </i><span class="nw">${ri('akce')} ${fmt(fee)} <span class="${S.akce >= fee ? 'mut' : 'warn'}">akçe</span></span></p>`}
-      ${L ? `<p class="ares ${L.out}">${ri(OUT_ICON[L.out])}<b>${OUT[L.out](L)}</b></p>` : max ? '' : `<p class="mut arisk">${!risky ? 'Başarısız olursa yalnızca taş ve akçe gider.' : f.charm ? 'Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.' : `+${SAFE_PLUS + 1} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.`}</p>`}
+      ${L ? `<p class="ares ${L.out}">${ri(OUT_ICON[L.out])}<b>${OUT[L.out](L)}</b></p>` : max ? '' : `<p class="mut arisk">${riskTxt}</p>`}
       <div class="ors-btns"><button class="btn green abtn" data-a="upgrade" ${ok && !UP.busy ? '' : 'disabled'}>Onayla</button><div class="ors-pair"><button class="btn" data-a="upClear" ${UP.busy ? 'disabled' : ''}>İptal</button><button class="btn" data-a="upPrev" ${max || UP.busy ? 'disabled' : ''}>Önizleme</button></div></div><div class="tens"><i></i></div></div>`;
   }
   return `<div class="forge up ors-wrap"><div class="ors-l">${panel}</div><div class="ivpick ors-r"><h3 class="ors-rt">Çanta / Basılacak Eşyalar</h3>${list}</div></div>`;
