@@ -1,0 +1,139 @@
+KORANT ONLINE — V51 FABLE NİHAİ TAMAMLAMA VE DÜZELTME GÖREVİ
+
+Şartlı kabul raporunu inceledim. Başarılı entegrasyonları ve doğrulanmış düzeltmeleri koruyarak mevcut Motor 90 birleşik kaynağından devam et. Önceki 18 ZIP'i yeniden birleştirme ve tamamlanan işleri tekrarlama.
+
+İlk ana görev belgesindeki bütün tamamlanmamış yükümlülükler geçerlidir.
+
+1. Yetki ve çalışma yöntemi
+
+Korant Online'ın bağımsız başdenetçisi, nihai teknik sorumlusu ve kabul yetkilisisin.
+
+- GPT, Astra, Gemini, Opus ve benim önceki kararlarımı sorgulanamaz doğrular olarak kabul etme. Daha doğru çözümleri gerekçeleri ve test kanıtlarıyla uygula.
+- Onaylanmış oyun kurallarını ve özgün tasarım kimliğini koru.
+- Yalnızca sorunları raporlama; kaynak üzerinde çöz.
+- Bağımsız işleri paralelleştir, teknik bağımlılıkları gözet.
+- Her aşamada onay bekleme.
+
+2. Savaş dengesi
+
+- Özgün R28 kriterlerini değiştirme. R29'u tamamlayıcı ölçüm olarak kullan.
+- Dört sınıf, sekiz uzmanlık ve 12–65 arasındaki 54 seviyenin tamamını dengele.
+- Eşit bütçeli anlamlı yasal ekipman kombinasyonlarını incele.
+- Sur Bekçisi, Zırh Yaran, büyücü üstünlüğü ve can ağırlıklı ekipmanların baskınlığı dahil bütün dengesizlikleri gider.
+- Eşleşme bazlı denge tablosunu sorgula; temel mekanik sorunlarını yapay avantajlarla gizleme.
+- Yetenek, hasar, savunma, şifa, mana, kontrol, direnç, yapay zekâ ve taraf avantajlarını birlikte değerlendir.
+- 45 aktör hamlesi sınırını ve sınıf kimliklerini koru.
+- Kazanma oranlarını, sert eşleşme ihlallerini, beraberlikleri, savaş sürelerini ve ekipman çeşitliliğini değerlendir.
+- Kalibrasyon ve nihai doğrulama tohumlarını ayır. Nihai testlerde eşleşme başına 200 bağımsız tohum kullan.
+
+Önceki başarısız deneyleri gerekçesiz tekrarlama.
+
+3. PvE ve toplu savaşlar
+
+Normal PvE, zindanlar, Avcı Seferi, bosslar, dünya baskınları, Sancak Savaşı, Anıt Savaşı, Hisar Kuşatması ve Kristal Nöbeti sistemlerinin tamamını denetle ve dengele.
+
+Sınıf, uzmanlık, ekipman, takım kompozisyonu, taraf, yapay zekâ, yerleşim, zorluk ve ödül erişimini gerçek testlerle doğrula. Bir sistemi düzeltirken diğerlerini bozma.
+
+4. Güvenlik ve sunucu
+
+Hamle arama istismarı başta olmak üzere bütün P0 ve P1 kusurlarını kapat.
+
+Gerekli sunucu otoriteli savaş mimarisini uygula. Değiştirilmiş istemci, tohum manipülasyonu, kazanan hamle dizisi araması, tekrar gönderim ve paralel istek istismarlarını engelle.
+
+Oturum, yetkilendirme, ekonomi, ödül, premium işlemleri, eşzamanlı işlemler ve veri bütünlüğünü gerçek güvenlik testleriyle doğrula. Eski savaş kayıtlarının uyumluluğunu koru.
+
+5. Ekonomi ve gelişim
+
+65. seviyeye ulaşma hedefleri:
+
+- Normal: 40 gün
+- Bronz: 36 gün
+- Gümüş: 32 gün
+- Platin: 28 gün
+
+Hedefleri çoklu bağımsız simülasyonlarla doğrula.
+
+XP, eşya düşürme, ödül erişimi, altın, Yakut, premium, Örs, ekipman geliştirme ve ekonomik istismarları denetle.
+
++5 yükseltme korumasını, başarısız yükseltmede bir alt kademeye düşme kuralını, 65 seviye sınırını ve diğer onaylı mekanikleri koru. Gerçek para veya ödeme sistemi ekleme.
+
+6. Görsel kalite, HUD ve UI/UX
+
+108 P35 referansının tamamını gerçek oyun ekranlarıyla karşılaştır.
+
+28 parçalı HUD V2.1 sisteminin reddedilmesine neden olan boş ikonları, yanlış etiketleri, işlevsiz bağlantıları ve tasarım uyumsuzluklarını gider. Hatalı teslimi zorla entegre etme ancak HUD dönüşümünü iptal etme.
+
+Elentha ve Kragmir aynı profesyonel HUD tasarım dilini kullanmalıdır. Irksal renkler, armalar, portreler ve özgün kimlikler korunmalıdır.
+
+Kompakt, işlev odaklı menü yaklaşımını koru. Gereksiz tam ekran menüler oluşturma.
+
+Bütün oyun ekranlarını ve anlamlı ekran durumlarını gerçek tarayıcıda incele. Mobil ve masaüstü uyumluluğunu doğrula.
+
+Onaylı görselleri gerekçesiz değiştirme. Görsel hedef AAA kalitesinde, tutarlı ve profesyonel bir dark-fantasy RPG'dir.
+
+7. Hikâye ve içerik
+
+Hikâye, NPC diyalogları, görevler, bölgeler, binalar, zindanlar, bosslar ve etkinliklerin tamamını denetle.
+
+Mantık, kronoloji, erişim, seviye, ödül, görev bağlantısı ve yerelleştirme kusurlarını düzelt. İngilizce arayüzdeki 39 metni unutma.
+
+Onaylı hikâyenin özgün kimliğini, 498 içerik ismini ve Ares sunucu adını koru.
+
+8. Müzik, ses, animasyon ve efektler
+
+18 müzik, 70 ortam ve savaş sesi, 36 NPC ses bağlantısı ile bütün animasyon ve efektleri denetle.
+
+Sahne eşleşmeleri, geçişler, döngüler, miksaj, ses seviyeleri, NPC öncelikleri, iç mekân akustiği, tetikleyiciler, senkronizasyon, mobil uyumluluk, performans ve kullanım haklarını doğrula.
+
+Özgün açılış müziğini ve master kaydını koru.
+
+Gerçek dinleme kabulü gerçekleştir. Teknik ölçümleri dinleme kabulü olarak gösterme. Dinleme imkânın yoksa yalnızca bu kabul maddesini açık bırak.
+
+9. Performans ve paketleme
+
+Kaynak tüketimi, yükleme süreleri, bellek, sunucu performansı, kullanılmayan kodlar, dosya tekrarları ve çalışma zamanı hatalarını denetle.
+
+601 dosyalık yapıyı yayın ortamının 511 dosya sınırına, görsel, işitsel veya işlevsel kaliteyi düşürmeden uygun hale getir.
+
+Git geçmişi olmadan engellenen replay testlerini yeniden üretilebilir hale getir.
+
+10. Nihai bağımsız kabul
+
+Bütün düzeltmelerden sonra son birleşik kaynak üzerinde:
+
+- Temiz kurulum ve kaynak bütünlüğü.
+- R28 ve tamamlayıcı R29 savaş matrisleri.
+- 54 seviye ve bağımsız 200 tohumlu doğrulama.
+- PvE ve toplu savaş regresyonları.
+- Ekonomi, gelişim ve premium işlemleri.
+- Tam sunucu regresyonu, güvenlik ve istismar testleri.
+- Görsel, HUD, hikâye ve içerik kabulü.
+- Ses, animasyon ve efekt kabulü.
+- Mobil ve masaüstü performansı.
+- Eski kayıt uyumluluğu.
+
+Bütün kusurları FABLE_TUM_HATALAR.json ve FABLE_DENETIM_DURUMU.json üzerinden takip et.
+
+Testlerin kaynak sürümünü, hash değerlerini, koşullarını, tohumlarını ve ham sonuçlarını kaydet.
+
+Kabul kriterlerini sonuca göre değiştirme. Yapılmamış, başarısız veya engellenmiş testleri geçmiş gösterme.
+
+Açık P0/P1 kusuru veya karşılanmamış zorunlu kabul kriteri varken tam kabul verme.
+
+11. Nihai teslim
+
+Gereksiz ara teslimler, yeni fazlar ve tekrarlanan raporlar oluşturma.
+
+Bütün yapılabilir çalışmaları tamamladıktan sonra tek birleşik nihai teslim hazırla. Bölmek gerekirse her ZIP en fazla 30 MB olsun.
+
+Teslim; eksiksiz oyun kaynağını, varlıkları, değişiklik kayıtlarını, bütünlük manifestini, test kanıtlarını, kurulum talimatlarını ve bağımsız nihai kabul raporunu içermelidir.
+
+Gerçek dış bağımlılıklar nedeniyle tamamlanamayan işleri gerekçeleriyle açık bırak; diğer bütün yapılabilir işleri bitir.
+
+Oyunu yayınlama, mağaza başvurusu yapma veya gerçek oyunculara açma.
+
+Hedef yeni bir şartlı kabul raporu hazırlamak değil, şartlı kabulün bütün giderilebilir nedenlerini ortadan kaldırarak Korant Online'ı teknik, mekanik, görsel, işitsel ve içerik açısından tamamlamaktır.
+
+Planlama ve raporlamayı gereksiz uzatmadan doğrudan uygulamaya geç. Gerektiğinde Opus'u kullan, nihai bağımsız kabul sorumluluğunu kendinde tut.
+
+Motor 90 üzerinden kaldığın yerden devam et.

@@ -1,0 +1,268 @@
+KORANT ONLINE — V51 SON KARARLAR VE NİHAİ TESLİM
+
+Öncelikle şu anda yürüttüğün bütün çalışmaları ve kabul testlerini tamamla. Devam eden süreci kesme.
+
+6d5eab1 üzerindeki kabul sonuçlarını karşılaştırma tabanı olarak arşivle. Sonraki değişikliklerden etkilenen alanlarda bu sonuçları nihai kabul olarak kullanma.
+
+GPT 6.2, Gemini Neon ve Claude Opus ile mevcut durumunu, kalan sorunları ve tasarım kararlarını değerlendirdik.
+
+Aşağıdaki teknik önerileri koşulsuz uygulama emri olarak değil, bağımsız uzman görüşleri olarak değerlendir. Güncel kaynak kodunu, mimariyi, önceki deneyleri ve gerçek test sonuçlarını en iyi bilen ana sorumlu sensin.
+
+Gerekli ve faydalı gördüğün önerileri uygula. Gereksiz, hatalı, çelişkili veya mevcut dengeyi bozabilecek önerileri gerekçeli olarak reddet. Daha iyi bir çözümün varsa uygula.
+
+1. KARAR BEKLEDİĞİN KONULAR
+
+Iron Impact ve ekipman dengesi
+
+Eşyaların sayısal özelliklerini düzenleme yetkin vardır. Bütün eşyaları inceleyebilirsin ancak yalnızca dengesizliği kanıtlananları değiştir.
+
+Yuva, kademe, nadirlik, el sayısı, stat bütçesi, ekonomik maliyet ve yetenek etkileşimlerini birlikte değerlendir.
+
+Iron Impact'i doğrudan 80 saldırıya düşürme. Doğru değerini mekanik analiz ve testlerle belirle.
+
+Yapay ekipman cezaları yerine doğal mekanik dengeyi tercih et. Sur Bekçisi'nin çift el topuz üstünlüğünün geri dönmediğini doğrula.
+
+Eşya isimleri, görselleri, kimlikleri ve kullanım amaçları korunsun. Değiştirilen eşyaların önce/sonra değerlerini kaydet.
+
+Köz ödülleri
+
+Rol bazlı adil katkı sistemi korunsun. Güçlü ekipman ve karakter gelişimi anlamlı ödül avantajı sağlamalıdır.
+
+Adil taban ödülü ve azalan verimli performans bonusu yaklaşımını değerlendir.
+
+Güçlü ekipmanın orta ekipmana göre %15–30 fazla ödül alması önerilen hedeftir. Avantaj mümkün olduğunca gerçek savaş katkısından doğmalı; yalnızca ekipman puanına sahip olmayı ödüllendiren yapay bonus ekleme.
+
+Toplam Köz üretimi ekonomi hedefiyle uyumlu kalmalı. AFK, sahte katkı, boş şifa, gereksiz hasar alma ve kendi kendine katkı üretme gibi istismarlar ödül kazandırmamalı.
+
+Nihai formülü ekonomi, sınıf dengesi ve istismar testlerine göre sen belirle.
+
+Şaman Yashka
+
+Kesinlikle yaşlı ork kadın olacak.
+
+Çarşı ve savaş görselleri dahil bütün varlıkları, portreleri ve karakter tanımlarını tutarlı hale getir.
+
+Yanlış kimlikli sakallı erkek ork görselini nihai oyunda bırakma.
+
+Gereken iki yeni görseli hazırlayabiliyorsan hazırla. Hazırlayamıyorsan GPT veya Gemini için onaylı referansları, ölçüleri, dosya biçimini, saydamlık gereksinimlerini, pozları, ışık yönünü ve diğer teknik özellikleri sun.
+
+Dışarıdan üretilen yeni görseller benim görsel onayımdan sonra entegre edilsin. Bu bağımlılık diğer çalışmalarını durdurmasın.
+
+İngilizce yerelleştirme
+
+Eksik 100 NPC repliğini, 28 yükleme metnini ve diğer bütün yazılı içerikleri çevir.
+
+Türkçe özgün hikâyeyi ve kanonik isimleri koru. Mevcut İngilizce isim sözlüğünü kullan.
+
+Mobil ekranlarda metin taşması ve kesilmesi olmadığını doğrula.
+
+NPC seslendirmeleri Türkçe kalabilir; İngilizce seçildiğinde İngilizce altyazı kullan. Yeni İngilizce seslendirme zorunluluğu yoktur.
+
+Mobil performans
+
+Karakter seçimine geçişteki 46 saniyelik yükleme sorununu çöz. İlk açılıştaki 4,8 saniyelik başarıyı koru.
+
+Önerilen performans hedefleri:
+
+- İlk etkileşimli ekran: 5 saniye.
+- Karakter seçimi: 5–10 saniye.
+- Ana şehre toplam erişim: 12–20 saniye.
+- İlk savaşın açılması: 5 saniye ek süre.
+- Önbellekli ekran geçişleri: 3 saniye.
+
+Bu değerleri teknik koşullara göre değerlendir. Ağ hızını, gecikmeyi ve CPU yavaşlatma profilini kaydet. Soğuk ve sıcak açılışı ayrı ölç.
+
+Yükleme sorununu başka ekranlara aktarma. Görsel ve işitsel kaliteyi düşürme.
+
+Yerel oyun ve mümkünse nihai Artifact üzerinde performansı ayrı doğrula.
+
+511 dosya sınırını yalnızca gerçekten geçerli olduğu dağıtım ortamında uygula.
+
+Karakter gelişimi
+
+Son 160 simülasyonda ölçülen sonuçları kabul ediyorum:
+
+- Normal: 39,2 gün.
+- Bronz: 36,7 gün.
+- Gümüş: 31,3 gün.
+- Platin: 27,7 gün.
+
+40/36/32/28 günlük hedeflerde ±1 günlük ortalama sapma kabul edilebilir.
+
+Gereksiz XP değişikliği yapma. Önceki simülasyonlarla oluşan farkın nedenini kısaca açıkla.
+
+Ekipman veya Köz değişiklikleri gelişim hızını etkilerse yeniden simüle et. Ortalama, medyan ve P10/P90 sonuçlarını kaydet.
+
+PvE ve toplu savaş dengesi
+
+Avcı Seferi'ndeki düşük ekipman farklarını ve Kül Kulesi'ndeki Boran–Alazcı farkını incele.
+
+Doğal sınıf farklılıkları kabul edilebilir ancak mekanik kusurları ve zorunlu kriter ihlallerini gider.
+
+Zorunlu kabul ölçütü karşılanmıyorsa sınıf kimliğini gerekçe göstererek kusuru kapatma.
+
+Yapay dengeleme çarpanları yerine kök mekanik sorunlarını çözmeyi tercih et.
+
+Ekipman değişikliklerinden sonra etkilenen PvE ve toplu savaş ölçümlerini yeniden doğrula.
+
+R28 ve R29
+
+Özgün kriterler geçerlidir. İhlallerden kendiliğinden feragat etme.
+
+İstatistiksel gürültü nedeniyle gereksiz kalibrasyon yapma. Sınırdaki sonuçları uygun güven aralıkları ve gerektiğinde 1000–2000 bağımsız tohumlu ek testlerle değerlendir.
+
+Ek incelemeleri özgün kabul protokolünün yerine geçirme.
+
+Mekanik değişiklik gerekiyorsa etkilenen testleri yeni, daha önce kullanılmamış bağımsız tohumlarla doğrula.
+
+Kalibrasyon ve kabul tohumlarını karıştırma.
+
+Regresyon süre aşımları
+
+Önceki koşuda süre aşımı nedeniyle başarısız olan dört regresyon adımının kök nedenini doğrula.
+
+Sorunun test aracından mı, gerçek performans probleminden mi veya oyun içi kilitlenmeden mi kaynaklandığını belirle ve gerektiğinde düzelt.
+
+Yalnızca testi tekrar çalıştırarak veya süre sınırını artırarak kusuru kapatma.
+
+2. TEKNİK YETKİ VE GÖREV DAĞILIMI
+
+Korant Online'ın ana sorumlusu, başmimarı, başdenetçisi ve tek nihai entegratörü sensin.
+
+- Önceki yapay zekâların ve kendi teknik kararlarını sorgulayabilirsin.
+- Tamamlanmış ve doğrulanmış çalışmaları gereksiz yere değiştirme.
+- Zorunlu kabul kriterlerini gevşetme.
+- Gereksiz simülasyon tekrarları ve geliştirme döngüleri oluşturma.
+- Değişikliklerden etkilenmeyen geçerli test sonuçlarını koru ve neden geçerli kaldıklarını belirt.
+- Değişiklik yapılan alanları nihai kaynakta yeniden doğrula.
+- Nihai bağımsız kabul koşularını mümkünse değişiklikleri gerçekleştirmemiş ayrı bir ajana yaptır. Sonuçlarını değiştirme.
+- Sonnet'in Opus ile eşdeğer kalitede yapabileceği görevleri Sonnet'e, Opus'un seninle eşdeğer kalitede yapabileceği görevleri Opus'a devret.
+- Sonnet araştırma, inceleme, test, simülasyon, ölçüm ve denetim yapabilir; oyun kodunu ve verilerini değiştiremez.
+
+Nihai teknik karar, uygulama yöntemi, görev dağılımı, entegrasyon ve kabul sorumluluğu sana aittir.
+
+Her aşamada onay bekleme.
+
+3. KESİN KULLANICI KARARLARI
+
+- Oyundaki hiçbir kanonik isim değişmeyecek.
+- Onaylı oyun kuralları ve özgün tasarım kimliği korunacak.
+- Şaman Yashka yaşlı ork kadın olacak.
+- Özgün açılış müziği korunacak.
+- İngilizce yazılı içerikler tamamlanacak.
+- Yeni ve kapsam dışı oyun sistemleri eklenmeyecek.
+- Görsel ve işitsel kalite düşürülmeyecek.
+- Önceki ana görevlerdeki tamamlanmamış zorunlu yükümlülükler geçerlidir.
+
+4. NİHAİ TESLİM SIRASI
+
+Bütün gerekli çalışmalar ve teknik kabul testleri tamamlandığında aşağıdaki sırayla ilerle.
+
+BİRİNCİ TESLİM — OYNANABİLİR CLAUDE ARTIFACT
+
+Korant Online'ı mümkün olan en kapsamlı oynanabilir Claude Artifact (Yapıt) olarak bana sun.
+
+Nihai kaynağı dondur. Derleme kimliğini ve SHA-256 manifestini oluştur. Artifact'ı bu kaynak üzerinden üret.
+
+Artifact uyumluluğu için yapılan değişiklikler ana kaynakta kayıtlı olmalıdır. Artifact'ta kaynakta bulunmayan ayrı düzeltmeler veya farklı oyun mekanikleri oluşturma.
+
+Derleme kimliği oyun içerisinde görünür olsun.
+
+Mevcut gerçek yerel oyun kipini kullanabilirsin. Artifact ortamının desteklemediği sunucu özelliklerini çalışıyormuş gibi gösterme. Sahte sunucular, sahte çevrimiçi oyuncular veya sahte çalışan sistemler oluşturma.
+
+Her özelliğin durumunu belirt:
+
+- Tam çalışıyor.
+- Yerel kipte çalışıyor.
+- Artifact ortamında desteklenmiyor.
+
+Her iki ırk, karakterler, şehirler, menüler, HUD, görevler, savaşlar, animasyonlar, efektler, müzikler ve diğer mevcut içerikleri ortamın desteklediği ölçüde eksiksiz sun.
+
+Artifact ortamının güncel dosya, boyut ve diğer teknik sınırlarını doğrula.
+
+Bu sınırlar nedeniyle dahil edilemeyen bütün varlıkları, özellikleri ve sistemleri açıkça listele.
+
+Platform sınırlarını zorlayarak gereksiz zaman kaybetme. Artifact'a sığdırmak için oyunun özgün kalitesini düşürme veya ana oyunu yeniden tasarlama.
+
+Artifact ortamındaki teknik kısıtlar eksiksiz nihai ZIP teslimini geciktirmemelidir.
+
+Artifact'ın sınırlamaları ana oyun kaynağına yansıtılmamalıdır.
+
+Eski Artifact'ları silme veya üzerlerine yazma. Yeni Yapıt kişisel kullanıcı incelemem için hazırlanacaktır. Özel erişimi koru ve gizli bilgi taraması gerçekleştir.
+
+İKİNCİ TESLİM — KULLANICI KABUL PAKETİ
+
+Mevcut inceleme.html paketini nihai kaynak üzerinden güncelle.
+
+Ekran görüntülerini her iki ırk için mobil cihazıma uygun çözünürlükte oluştur ve derleme kimliğini belirt.
+
+İnceleme paketinde:
+
+- Bütün oyun ekranları ve HUD.
+- Karakterler, NPC'ler ve portreler.
+- Müzikler ve ses efektleri.
+- Animasyonlar ve savaş efektleri.
+- Önemli değişikliklerin önce/sonra karşılaştırmaları.
+- Nihai savaş dengesi, ekonomi ve performans sonuçları.
+- Gerçek telefon testi için kısa kontrol listesi.
+- Kişisel onayımı gerektiren bütün konular.
+
+Artifact üzerinde incelenemeyen içerikleri kullanıcı kabul paketinde mümkün olduğunca erişilebilir hale getir.
+
+Teknik kabul ile kişisel kullanıcı kabulünü birbirinden ayır.
+
+ÜÇÜNCÜ TESLİM — EKSİKSİZ NİHAİ ZIP
+
+Oynanabilir Artifact'ı sunduktan sonra aynı nihai kaynak üzerinden eksiksiz birleşik ZIP hazırla.
+
+Önceki 30 MB ZIP sınırını kaldırıyorum.
+
+Mümkünse bütün projeyi tek ZIP olarak teslim et. Yalnızca platformun gerçek dosya iletim sınırı gerektiriyorsa en az sayıda parçaya böl.
+
+Bu sınırı tahminle değil, mevcut teslim kanalının gerçek kapasitesine göre belirle.
+
+Teslim içerisinde:
+
+- Eksiksiz oyun ve sunucu kaynakları.
+- Bütün görsel ve işitsel varlıklar.
+- Kurulum ve derleme talimatları.
+- Kullanıcı kabul paketi.
+- Nihai teknik kabul raporu.
+- Bağımsız doğrulama kanıtları.
+- Ham test sonuçları ve kullanılan tohum listeleri.
+- Yeniden üretilebilir test betikleri.
+- Dosya ve ZIP SHA-256 bütünlük manifestleri.
+- Değişiklik kayıtları ve gerekli Git geçmişi, tercihen git bundle.
+- Artifact ile tam sunuculu oyun arasındaki teknik farkların listesi.
+
+Gereksiz kopyaları, geçici önbellekleri, gizli anahtarları ve kişisel erişim bilgilerini teslime dahil etme.
+
+Temiz dizinde yeniden kurulum yaparak teslimi doğrula. ZIP'i aç, kurulum talimatlarını uygula, oyunu ve sunucuyu çalıştır, en az bir gerçek savaş gerçekleştir.
+
+Artifact ve ZIP aynı nihai kaynak sürümünden üretilmelidir.
+
+Kullanıcı kabulüm sonrasında zorunlu bir düzeltme yapılırsa her iki teslimi de aynı güncel kaynak üzerinden yeniden oluştur.
+
+Oyunu halka, mağazalara veya ticari kullanıma açma.
+
+5. NİHAİ KABUL VE SON TALİMAT
+
+Hedefimiz sonsuz iyileştirme döngüsü değil, Korant Online V51'in mümkün olan en yüksek kaliteyle tamamlanmasıdır.
+
+Önce elindeki bütün çalışmaları bitir. Ardından yukarıdaki karar ve önerileri değerlendir; yalnızca gerçekten gerekli düzeltmeleri uygula.
+
+Gerekli değişiklikleri mümkün olduğunca tek kontrollü düzeltme turunda birleştir. Sonuç alınamayan yöntemleri gereksiz yere tekrarlama; daha sağlıklı alternatiflere geç.
+
+Katı tur sınırları nedeniyle giderilebilir zorunlu kusurları açık bırakma ancak gereksiz mükemmelleştirme döngüleri de oluşturma.
+
+Açık P0/P1 kusuru veya karşılanmamış zorunlu teknik kabul kriteri varken tam teknik kabul verme.
+
+Yapılmamış, başarısız veya engellenmiş testleri başarılı gösterme.
+
+Giderilebilir teknik kusurları sonraki aşamalara bırakma. Bana yalnızca gerçekten kişisel onayımı gerektiren konuları ve mevcut imkânlarla çözülemeyen dış bağımlılıkları sun.
+
+Gereksiz ara teslimler, tekrar eden raporlar ve yeni geliştirme fazları oluşturma.
+
+Önce teknik tamamlanma ve kabul, ardından oynanabilir Artifact ve kullanıcı kabul paketi, sonrasında eksiksiz nihai ZIP teslimi.
+
+Kaldığın yerden devam et ve Korant Online V51'i tamamla.

@@ -45,7 +45,7 @@ Kanıt dosyaları: `duzeltme_kanit/` (bekçi/PvP askı çıktıları, A01 CPU ö
   - **N=500: 500/500 bayt bayt eşit.**
   - CPU (çağrı başına, ms): önce ort 72,1 / p50 13,4 / p95 227,5 / maks 370,6 → sonra ort **37,5** / p50 6,9 / p95 **119,1** / maks 222,3. Yaklaşık %48 azalma: atılan yarı artık kurulmuyor.
   - Hedef "≲ 50 ms"e en kötü durumda ulaşılamadı. Kalan maliyet ırkı uyan adayların tam kurulması; bu, tohum akışını değiştirmeden azaltılamaz.
-  - calistir.sh birim döngüsünde varsayılan N=60 (süre sınırına sığsın diye).
+  - calistir.sh birim döngüsünde varsayılan artık N=500 (03.12 kararı: yapay süre sınırı kaldırıldı; önceki N=60 yalnız süre sınırı içindi).
 - Meydan savaşları etkilenmedi: `node test/uyum/replay_kayit.mjs` **1024/1024**.
 - Paketler `tools/paket/paketle.mjs` ile yeniden üretildi (pk-oyun); paket tazeliği GEÇTİ.
 

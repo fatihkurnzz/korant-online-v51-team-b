@@ -1,0 +1,198 @@
+{
+ "tarih": "2026-12-02",
+ "commit": "3a070cd",
+ "gorevler": [
+  {
+   "gorev": "Sunucu-otoriteli savaş, hamle arama açığı",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/GUVENLIK_DENETIMI.md",
+   "not": ""
+  },
+  {
+   "gorev": "Güvenlik/istismar testleri",
+   "durum": "Tamamlandı",
+   "kanit": "test/sunucu/guvenlik.test.mjs",
+   "not": ""
+  },
+  {
+   "gorev": "Özgün R28 kabulü (54×200)",
+   "durum": "Devam ediyor",
+   "kanit": "docs/fable/denge/kapanis/",
+   "not": "bileşik sayım 3453/3456; 3 hücre istatistikle gürültü"
+  },
+  {
+   "gorev": "R28 istatistik incelemesi",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/istatistik/",
+   "not": ""
+  },
+  {
+   "gorev": "R29 tamamlayıcı (54×200)",
+   "durum": "Başarısız",
+   "kanit": "docs/fable/denge/kapanis/r29_YARIM_1004M_3367b9e_24seviye.txt",
+   "not": "24/54 koştu; 67+36 ihlal"
+  },
+  {
+   "gorev": "Sur Bekçisi / silah kök mekaniği",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/SUR_VE_R29_KOK_MEKANIK.md",
+   "not": ""
+  },
+  {
+   "gorev": "Eşya dengesi (Iron Impact vb.)",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/ESYA_DENGESI.md",
+   "not": "KO nadirlik kuralı karar bekliyor"
+  },
+  {
+   "gorev": "Köz katkı sistemi",
+   "durum": "Devam ediyor",
+   "kanit": "docs/fable/KOZ_KATKI_SISTEMI.md",
+   "not": "toplam ±%5 doğrulanmadı"
+  },
+  {
+   "gorev": "XP 40/36/32/28",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/XP_VE_EKONOMI.md",
+   "not": ""
+  },
+  {
+   "gorev": "Ekonomi doğrulaması",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/XP_VE_EKONOMI.md",
+   "not": ""
+  },
+  {
+   "gorev": "PvE ve toplu savaş",
+   "durum": "Devam ediyor",
+   "kanit": "docs/fable/PVE_TOPLU_SAVAS_5.md",
+   "not": "Avcı Seferi Sv35/45 ve Ağu Sv60–62: f4/t_son"
+  },
+  {
+   "gorev": "Hisar tur sınırı",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/PVE_TOPLU_SAVAS_4.md",
+   "not": ""
+  },
+  {
+   "gorev": "Sancak/Anıt grup kapısı",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/PVE_TOPLU_SAVAS_4.md",
+   "not": ""
+  },
+  {
+   "gorev": "Kül Kulesi Boran",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/PVE_TOPLU_SAVAS_5.md",
+   "not": "±5 kat içinde"
+  },
+  {
+   "gorev": "HUD V2.1",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/HUD_V21.md",
+   "not": ""
+  },
+  {
+   "gorev": "108 P35 referansı",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/P35_KARSILASTIRMA.md",
+   "not": ""
+  },
+  {
+   "gorev": "Derli toplu menüler",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/MENU_DUZENI.md",
+   "not": ""
+  },
+  {
+   "gorev": "Şaman Yashka tutarlılığı",
+   "durum": "Devam ediyor",
+   "kanit": "docs/fable/YASHKA_GORSEL_SARTNAME.md",
+   "not": "iki yeni görsel dış üretim + onay"
+  },
+  {
+   "gorev": "İngilizce yazılı içerik",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/INGILIZCE_TAMAMLAMA.md",
+   "not": "giriş paneli görseli hariç"
+  },
+  {
+   "gorev": "Ses manifesti ve lisans",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/ses/SES_VE_LISANS_RAPORU.md",
+   "not": ""
+  },
+  {
+   "gorev": "Dinleme kabulü",
+   "durum": "Engellendi",
+   "kanit": "docs/fable/ses/DINLEME_KONTROL_LISTESI.md",
+   "not": ""
+  },
+  {
+   "gorev": "Gerçek telefon testi",
+   "durum": "Engellendi",
+   "kanit": "kullanici_kabul/inceleme.html",
+   "not": ""
+  },
+  {
+   "gorev": "Mobil performans",
+   "durum": "Devam ediyor",
+   "kanit": "docs/fable/PERFORMANS.md",
+   "not": "çanta açılışı: f4/t_son"
+  },
+  {
+   "gorev": "Regresyon süre aşımları",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/regresyon/DUZELTME.md",
+   "not": ""
+  },
+  {
+   "gorev": "Tam regresyon (dondurulan commit)",
+   "durum": "Başlanmadı",
+   "kanit": "00_KALDIGIM_YER.md",
+   "not": ""
+  },
+  {
+   "gorev": "Bağımsız nihai doğrulama",
+   "durum": "Devam ediyor",
+   "kanit": "f3/v_dogrula: docs/fable/bagimsiz/",
+   "not": "son kaynakta yapılmadı"
+  },
+  {
+   "gorev": "Kullanıcı kabul paketi",
+   "durum": "Devam ediyor",
+   "kanit": "kullanici_kabul/",
+   "not": "son kaynakla yenilenmedi"
+  },
+  {
+   "gorev": "Oynanabilir Yapıt",
+   "durum": "Devam ediyor",
+   "kanit": "docs/fable/YAPIT_DERLEMESI.md",
+   "not": "derleme hazır; yayım durumu 00 dosyasında"
+  },
+  {
+   "gorev": "Eksiksiz ZIP + git bundle",
+   "durum": "Tamamlandı",
+   "kanit": "MANIFEST_TUM.json",
+   "not": ""
+  },
+  {
+   "gorev": "Uzak depoya push",
+   "durum": "Engellendi",
+   "kanit": "—",
+   "not": "uzak depo tanımlı değil"
+  },
+  {
+   "gorev": "Eski kayıt uyumu",
+   "durum": "Tamamlandı",
+   "kanit": "test/uyum/replay_kayit.mjs",
+   "not": ""
+  },
+  {
+   "gorev": "İçerik yükümlülükleri",
+   "durum": "Tamamlandı",
+   "kanit": "docs/fable/ICERIK_KAPANIS.md",
+   "not": ""
+  }
+ ]
+}

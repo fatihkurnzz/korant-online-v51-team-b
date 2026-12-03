@@ -12,6 +12,12 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 - Kullanıcının beğenisi: tek parça boyanmış sahneler (ayrı sprite + boş zemin BEĞENİLMEDİ); sade, gerçekçi, az altın.
 - KULLANICININ TELEFONU: 2340×1080, Claude uygulamasında dik tutuluyor, oyun döndürülüyor → mantıksal ölçü **880×406** (dpr 2.66). Eski notlardaki 722×411 ve 846×412 yanlıştı.
 
+## KORANT ONLINE — KALICI VE GENEL KULLANICI KARARI (03.12): SÜRE KISITI KALDIRILDI
+1. Üç dakika (180 sn) çalışma ve test süresi kısıtı tamamen kaldırıldı; geçmiş, mevcut ve gelecekteki tüm kapsam içi işlerde geçerlidir ve yeniden uygulanmaz. Alt ajanlara aktarılır.
+2. Süre nedeniyle atlanan/küçültülen/başarısız sayılan işler tespit edilip tamamlanır. Uzun işlemlerde kayıt noktası ve kaldığı yerden devam kullanılır (`docs/DEVAM_DURUMU.md`).
+3. Test koşucusunda yalnız askıya karşı geniş yedek tavan kalır (`TEST_TAVAN`, varsayılan 7200 sn) ve ilerleme bekçisi (`test/bekci.mjs`); bunlar süre kısıtı değildir.
+4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı, tohum sayıları, kabul ölçütleri; A ve B ekiplerinin bağımsızlığı; diğer görev/faz onay kuralları.
+
 ## KALICI GÖREV VE YETKİ DAĞILIMI (28.11, kullanıcı kararı; bütün oyun geliştirme çalışmalarında geçerli)
 **Opus:** proje yöneticisi, başmimar, başdenetçi, nihai entegratör ve ana geliştirici. Sonnet'e devredildiğinde kalite, doğruluk veya güvenilirlik kaybı oluşabilecek işleri bizzat yapar: kodlama, algoritma, teknik problem çözme, optimizasyon, hata düzeltme, yoğun proje bağlamı gerektiren işler. Devretmenin daha maliyetli olacağı işleri kendisi yapar.
 **Sonnet:** Opus ile eşdeğer kalitede yapabileceği risksiz işler: araştırma, dosya inceleme, hata tespiti, test, simülasyon, görsel denetim, ekran görüntüsü, performans ölçümü, karşılaştırma, dokümantasyon, raporlama. **Oyun kodunu ve verilerini değiştiremez**; yalnız izole çalışma ortamında (scratchpad) geçici test/ölçüm betikleri yazabilir.
@@ -28,7 +34,7 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 - Model kimlikleri her görev başında doğrulanır (`get_session`). Belirtilen model yerine kullanıcıdan habersiz başka model kullanılmaz. Hedef model kota/erişim nedeniyle kullanılamıyorsa sessizce başka modele geçilmez: görev durdurulur, kullanıcıya bildirilir; etkilenmeyen bağımsız görevler sürer.
 - Tamamlanan işler, değişiklikler, test sonuçları ve devam noktaları `docs/DEVAM_DURUMU.md` dosyasına kaydedilir; limit sonrası gereksiz tekrar yapılmadan oradaki son noktadan devam edilir.
 - Kota tasarrufu için kalite, güvenlik, test kapsamı veya kabul standartları düşürülemez.
-- Eski kurallarla çelişkide BU BÖLÜM geçerlidir ("ajanları yalnız kullanıcı isterse kullan", "onaysız test yapma / TEST YAPMA", "Sonnet'le riskli iş yapma", "iş bitince yayımla", Fable'a ait notlar tarihsel kayıttır). Devam eden işler gereksiz kesilmez. "Hiçbir testi 3 dk'dan uzun yapma" korunur.
+- Eski kurallarla çelişkide BU BÖLÜM geçerlidir ("ajanları yalnız kullanıcı isterse kullan", "onaysız test yapma / TEST YAPMA", "Sonnet'le riskli iş yapma", "iş bitince yayımla", Fable'a ait notlar tarihsel kayıttır). Devam eden işler gereksiz kesilmez. Üç dakika (180 sn) süre kısıtı KALDIRILDI (aşağıdaki KALICI KULLANICI KARARI).
 - Temel ilke: Sonnet'in Opus kadar iyi yapabileceği risksiz işleri Sonnet, kalan her şeyi Opus yapar; Opus süreci yönetir, doğrular, entegre eder.
 
 ## SON DURUM (28.11, 25. oturum) — SÜRÜM 42'YE DÖNÜŞ + DEPO TEMİZLİĞİ
@@ -44,7 +50,7 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 - **Sürüm 43 YAYINDA** (472 dosya; yayın commit'i bu notun commit'i; sonraki yayında `git diff --name-status <o commit> HEAD -- oyun-son`, `_tasarim` hariç). **3B savaş artık VARSAYILAN AÇIK** (Orta/Yüksek grafik; kapatma `?b3d=0`/`dd_b3d='0'`; Düşük grafik, kayıtsız birim, model inmezse 2B).
 - Yeni modüller `js/savas3d/`: arena3d (Gemini arenaları, InstancedMesh, dokular `models/b3d/doku/arena/*.webp`), sunum3d (kip+dizilim her N için), vfx3d (vuruş/büyü/şifa/kalkan/güçlendirme/ölüm), zemin3d (R3 kalça uyarlaması + taban kaldırma eğrisi; ölçümler R3 ile birebir). Opus-01 yaması (combat/models/engine3d/savas-kamera/world/daylight) uygulandı. Manifest üretici `_tasarim/3d-faz1b/arac/manifest_uret.py` (7 Mixamo gövdesi → 42 birim; mage/dk/orc special → cast/attack). Ağ birleştirme (dark_knight 24→1), silah 1-2 çizim; 4v4 363→66 çizim çağrısı, 115k üçgen.
 - Testler: 2B↔3B eşitlik (1v3, aynı tohum) GEÇTİ; bellek 3 tur sabit; kayıtsız birim → 2B; Düşük grafik → 2B. Model indirilemez testi YAPILMADI (servis çalışanı engeli aşıyor). Telefon FPS ölçülmedi. Kanıt/ekran `_tasarim/3d-faz1b/kanit/`, rehber `MODEL_EKLEME_REHBERI.md`.
-- Kullanıcı belgeleri/ZIP'leri/kalan testleri ATLATTI ("işini bitir, yayınla"). Fable için tek ZIP istenmişti → yapılmadı (kullanıcı vazgeçti). Kural: hiçbir testi 3 dk'dan uzun yapma.
+- Kullanıcı belgeleri/ZIP'leri/kalan testleri ATLATTI ("işini bitir, yayınla"). Fable için tek ZIP istenmişti → yapılmadı (kullanıcı vazgeçti). [03.12: 3 dk kuralı KALDIRILDI — bkz. KALICI KULLANICI KARARI.]
 
 ## ÖNCEKİ DURUM (27.11, 23. oturum) — 3B SAVAŞ FAZ 1 (Opus teknik entegrasyon)
 - **[28.11'den beri GEÇERSİZ: risksiz testler için genel izin var]** ~~KULLANICI KURALI: ONAYI OLMADAN TEST YAPMA~~ (Playwright, savaş turları dahil; sözdizimi denetimi hariç).

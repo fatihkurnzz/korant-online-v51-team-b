@@ -1,0 +1,11 @@
+L14: savaş 44800 tohum 200 ber %0.13 ilk-hamle 49.07 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 2
+   sur:50.4(z50/b0)  yaran:52.0(z52/b0)  agu:50.7(z51/b0)  nisanci:51.0(z51/b0)  otaci:39.8(z40/b0)  bozan:47.3(z47/b0)  alaz:53.5(z53/b0)  boran:55.3(z55/b0)
+L53: savaş 44800 tohum 200 ber %0.08 ilk-hamle 49.31 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 7
+   sur:48.3(z48/b0)  yaran:53.3(z53/b0)  agu:51.3(z51/b0)  nisanci:53.5(z53/b0)  otaci:43.2(z43/b0)  bozan:47.8(z48/b0)  alaz:54.2(z54/b0)  boran:48.5(z48/b0)
+L60: savaş 44800 tohum 200 ber %0.04 ilk-hamle 48.2 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 4
+   sur:46.9(z47/b0)  yaran:51.6(z52/b0)  agu:52.3(z52/b0)  nisanci:52.1(z52/b0)  otaci:43.7(z44/b0)  bozan:46.5(z47/b0)  alaz:52.7(z53/b0)  boran:54.1(z54/b0)
+L61: savaş 44800 tohum 200 ber %0.05 ilk-hamle 46.77 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 2
+   sur:50.2(z50/b0)  yaran:54.3(z54/b0)  agu:52.9(z53/b0)  nisanci:52.3(z52/b0)  otaci:43.2(z43/b0)  bozan:47.5(z47/b0)  alaz:52.1(z52/b0)  boran:47.4(z47/b0)
+L62: savaş 44800 tohum 200 ber %0.04 ilk-hamle 46.2 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 5
+   sur:50.5(z50/b0)  yaran:53.0(z53/b0)  agu:55.6(z56/b0)  nisanci:53.8(z54/b0)  otaci:40.5(z40/b0)  bozan:46.2(z46/b0)  alaz:50.9(z51/b0)  boran:49.6(z50/b0)
+ihlal 0

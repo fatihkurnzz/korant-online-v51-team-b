@@ -1,0 +1,20 @@
+L12 seçim: sur:def yaran:def agu:alt nisanci:def otaci:def bozan:def alaz:alt boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:30 yaran:38 agu:36 nisanci:28 otaci:17 bozan:23 alaz:20 boran:9
+L30 seçim: sur:off yaran:def agu:alt nisanci:alt otaci:def bozan:alt alaz:def boran:alt
+    baskınlık (seçili − en zayıf profil, puan): sur:36 yaran:9 agu:36 nisanci:10 otaci:26 bozan:16 alaz:43 boran:41
+L50 seçim: sur:off yaran:alt agu:alt nisanci:alt otaci:def bozan:alt alaz:alt boran:def
+    baskınlık (seçili − en zayıf profil, puan): sur:16 yaran:43 agu:34 nisanci:14 otaci:39 bozan:32 alaz:37 boran:27
+L65 seçim: sur:def yaran:def agu:def nisanci:alt otaci:def bozan:def alaz:alt boran:off
+    baskınlık (seçili − en zayıf profil, puan): sur:31 yaran:22 agu:7 nisanci:32 otaci:16 bozan:6 alaz:12 boran:4
+L12: savaş 44800 tohum 200 ber %0.16 ilk-hamle 47.88 elentha 50.0 sert-ihlal 1/56 tercih-ihlal 9
+   sur:48.4(z48/b0)  yaran:50.1(z50/b0)  agu:61.3!(z61/b0)  nisanci:52.2(z52/b0)  otaci:43.6(z44/b0)  bozan:45.2(z45/b0)  alaz:51.6(z52/b0)  boran:47.5(z47/b0)
+   sert dışı: agu-otaci/rare=78.9
+L30: savaş 44800 tohum 200 ber %0.11 ilk-hamle 46.25 elentha 50.0 sert-ihlal 0/56 tercih-ihlal 8
+   sur:47.6(z48/b0)  yaran:51.2(z51/b0)  agu:59.3!(z59/b0)  nisanci:50.4(z50/b0)  otaci:40.9(z41/b0)  bozan:47.1(z47/b0)  alaz:53.8(z54/b0)  boran:49.6(z50/b0)
+L50: savaş 44800 tohum 200 ber %0.05 ilk-hamle 49.17 elentha 50.0 sert-ihlal 4/56 tercih-ihlal 10
+   sur:47.1(z47/b0)  yaran:47.0!(z47/b0)  agu:51.1(z51/b0)  nisanci:62.9!(z63/b0)  otaci:43.2(z43/b0)  bozan:46.2(z46/b0)  alaz:53.5(z53/b0)  boran:49.1(z49/b0)
+   sert dışı: agu-boran/rare=75.8 agu-nisanci/rare=18.5 nisanci-otaci/rare=79.1 yaran-nisanci/rare=17.5
+L65: savaş 44800 tohum 200 ber %0.04 ilk-hamle 45.75 elentha 50.0 sert-ihlal 6/56 tercih-ihlal 13
+   sur:48.1(z48/b0)  yaran:48.7(z49/b0)  agu:52.6(z53/b0)  nisanci:46.8!(z47/b0)  otaci:39.1(z39/b0)  bozan:51.4(z51/b0)  alaz:63.5!(z63/b0)  boran:49.9(z50/b0)
+   sert dışı: agu-boran/stan=76.5 nisanci-otaci/stan=76.2 otaci-alaz/stan=19.8 otaci-boran/stan=19.5 sur-alaz/stan=20.5 yaran-alaz/stan=22.2
+ihlal 17
