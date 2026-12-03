@@ -1,6 +1,9 @@
-> **Fable notu (2026-11-30):** Bu dosya Opus'un önceki depodaki oturum hafızasıdır ve TARİHSEL kayıttır (commit numaraları, yayın
-> kimlikleri ve 'shared/ dosyalarına dokunma' gibi kurallar o depoya aittir). Güncel durum, kararlar ve devam noktası:
-> `docs/fable/` ve `KURULUM.md`. Bu depo teslim paketlerinden temiz kurulmuş bağımsız yerel Git geçmişi taşır.
+> **B Ekibi Protokol Notu (2026-12-03):** Bu dosyanın 28.11 tarihli bölümleri önceki depodaki tarihsel kayıttır. **B Ekibi aktif yetki ve görev dağılımı `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` ile yönetilir:**
+> - **Neon:** Tek entegratör (`team-b/integration` tek yazarı) ve B1/B3/B4-01b geliştiricisi.
+> - **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B5-01` (Yapıt paketleme) tek yazarı. **Sonnet**, Opus'un alt ajanı ve bağımsız doğrulayıcıdır.
+> - **Codex:** `B1-03`, `B2-02` (ekonomi/Köz) ve `B4-01a` (paket/performans ölçümü) tek yazarı.
+> - **Gemini:** Bağımsız varlık üreticisi. **Dot ve GPT-6.2:** Koordinasyon ve denetim.
+> - **A ve B ekipleri tamamen bağımsızdır.**
 
 # Demir Diyarı · Oturum hafızası
 
@@ -15,12 +18,12 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 ## KORANT ONLINE — KALICI VE GENEL KULLANICI KARARI (03.12): SÜRE KISITI KALDIRILDI
 1. Üç dakika (180 sn) çalışma ve test süresi kısıtı tamamen kaldırıldı; geçmiş, mevcut ve gelecekteki tüm kapsam içi işlerde geçerlidir ve yeniden uygulanmaz. Alt ajanlara aktarılır.
 2. Süre nedeniyle atlanan/küçültülen/başarısız sayılan işler tespit edilip tamamlanır. Uzun işlemlerde kayıt noktası ve kaldığı yerden devam kullanılır (`docs/DEVAM_DURUMU.md`).
-3. Test koşucusunda yalnız askıya karşı geniş yedek tavan kalır (`TEST_TAVAN`, varsayılan 7200 sn) ve ilerleme bekçisi (`test/bekci.mjs`); bunlar süre kısıtı değildir.
-4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı, tohum sayıları, kabul ölçütleri; A ve B ekiplerinin bağımsızlığı; diğer görev/faz onay kuralları.
+3. Test koşucularında (`test/calistir.sh`, `test/bekci.mjs`, `test/denge/kabul.py`) yapay duvar saati tavanı ve sabit CPU sınırı yoktur (`--cpu 0 --tavan 0`); yalnızca gerçek kilitlenmeleri yakalayan ilerleme/durgunluk bekçisi (`--durgun` / `--stall`) korunur.
+4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı (Sv12–65, 54 seviye), tohum sayıları (200 bağımsız tohum), kabul ölçütleri; A ve B ekiplerinin bağımsızlığı; diğer görev/faz onay kuralları.
 
-## KALICI GÖREV VE YETKİ DAĞILIMI (28.11, kullanıcı kararı; bütün oyun geliştirme çalışmalarında geçerli)
-**Opus:** proje yöneticisi, başmimar, başdenetçi, nihai entegratör ve ana geliştirici. Sonnet'e devredildiğinde kalite, doğruluk veya güvenilirlik kaybı oluşabilecek işleri bizzat yapar: kodlama, algoritma, teknik problem çözme, optimizasyon, hata düzeltme, yoğun proje bağlamı gerektiren işler. Devretmenin daha maliyetli olacağı işleri kendisi yapar.
-**Sonnet:** Opus ile eşdeğer kalitede yapabileceği risksiz işler: araştırma, dosya inceleme, hata tespiti, test, simülasyon, görsel denetim, ekran görüntüsü, performans ölçümü, karşılaştırma, dokümantasyon, raporlama. **Oyun kodunu ve verilerini değiştiremez**; yalnız izole çalışma ortamında (scratchpad) geçici test/ölçüm betikleri yazabilir.
+## KALICI GÖREV VE YETKİ DAĞILIMI (28.11 — TARİHSEL A/OPUS KAYDI; B EKİBİNDE `docs/B_GOREV_MATRISI.md` GEÇERLİDİR)
+**Opus:** B Ekibinde `B2-01` ve `B5-01` tek yazarıdır (ana entegrasyon yetkisi B Ekibinde tek entegratör **Neon**'dadır; bkz. `docs/B_GOREV_MATRISI.md`). Sonnet'e devredildiğinde kalite, doğruluk veya güvenilirlik kaybı oluşabilecek işleri bizzat yapar.
+**Sonnet:** Opus'un alt ajanı ve bağımsız doğrulayıcıdır: araştırma, dosya inceleme, hata tespiti, test, simülasyon, görsel denetim, ekran görüntüsü, performans ölçümü, karşılaştırma, dokümantasyon, raporlama. **Oyun kodunu ve verilerini değiştiremez**; yalnız izole çalışma ortamında geçici test/ölçüm betikleri yazabilir.
 
 Çalışma kuralları:
 - Her görev, kalite ve doğrulama maliyeti dikkate alınarak işi eşdeğer kalitede yapabilecek en düşük maliyetli modele atanır.

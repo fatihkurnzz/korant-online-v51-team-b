@@ -19,9 +19,11 @@
 
 ## Kalan Ertelenmiş / Açık Maddeler (Yapılmamış Testler Başarılı Sayılmaz)
 1. **Gerçek Android Cihaz ve iOS/Safari Testi (H-7 — YAPILMADI, Nihai Kabule Ertelendi):** Canlı Yapıt 458/511 dosya ve Chromium 880×406/667×375/412×915 öykünmesiyle doğrulandı; gerçek Android telefon indirme/kalıcılık ve WebView `.mp4`/`.wasm` testi nihai kabul aşamasına ertelendi.
-2. **B1 Durumu (B2 Henüz Başlamadı):**
-   - `B1-01` (`cb4d435`) ve `B1-02` (`968a6ca`) `team-b/integration`'a birleştirildi — **Sonnet bağımsız doğrulaması bekleniyor**.
-   - `B1-03` (`team-b/codex-tests`, `47c30ae`) bağımsız altyapı testlerinden geçerek `team-b/integration`'a birleştirildi; Codex'in tam 54×200 başlangıç ölçümü devam ediyor (kesilmedi). Opus için B2 girdi paketi hazırlandı (`docs/B2_01_OPUS_DENGE_GIRDILERI.md`).
+2. **B1 Durumu (Sonnet Bağımsız Tekrar Denetimine Hazır — B2 Henüz Başlamadı):**
+   - **Birleşik Regresyon (`test/calistir.sh` + 9 tarayıcı testi):** **47/47 GEÇTİ** (`0` başarısız; `birim/arena_liste_esit` `N=500` 500/500 bayt eşitliği ve `v51_ses_yaratik` iki halk EN altyazı dahil — ham kayıtlar: `docs/B1_DOGRULAMA_KANIT/regresyon/`).
+   - **B1 Gerçek Tarayıcı Doğrulaması (`test/tarayici/b1_dogrula.js` → `docs/B1_DOGRULAMA_KANIT/b1_dogrula_sonuc.json`):** **`allOk: true`** — gerçek 1-1 savaş zaferinde H-5 (`h5OverlapHead: 0`, `h5OverlapBtns: 0`, iki halk ekran görüntüleri), `bt.victory` ve `bt.defeat` erken çıkış fade-out (iki halk `true → false`), Kragmir EN kuşanma + Örs `+1→+2` + kalıcılık (ekran görüntüleri dahil).
+   - `CLAUDE.md` yetki/süre protokolü çelişkileri ve `docs/B1_03_CODEX_GOREV.md` seviye aralığı (`Sv12–65`) düzeltildi.
+   - `B1-03` (`team-b/codex-tests`, `47c30ae`) `team-b/integration`'a birleştirildi; Codex'in tam 54×200 başlangıç ölçümü devam ediyor (kesilmedi). Opus için B2 girdi paketi hazır (`docs/B2_01_OPUS_DENGE_GIRDILERI.md`).
 
 
 

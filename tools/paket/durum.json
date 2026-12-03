@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "25f3a4f1aec5046dce693c714bbeb57257e1bbc214e87e436f3e571503f5ce60",
+ "kaynak_karmasi": "9fca4a759de264ef5dd7cf3ea24bda5548aa35cd5ca7c4c63190ec673536f6f2",
  "girdiler": [
   "css/arayuz.css",
   "css/d23-pencere.css",
@@ -465,13 +465,13 @@
   "css/pk-stil-ab70c7fbdd.css": "ab70c7fbddbc5f521d95ebb7a5cf4f8dadc444ed885e846ab8e86702fa920e13",
   "css/pk-gorsel-6e73246f00.css": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-9e25d5957c.js": "9e25d5957c9a741dd67e8664debc8ce813ef6cdeceb9cb1058a4475c44e0148f",
-  "js/pk-oyun-045c84d46a.js": "045c84d46aceb0d29de2e4dbb06dc8529a743ed21dc0ff67f63a7d1bbaa7551d",
-  "index.html": "ffbac63ce20124a845a513a5fdea0b13c1fdd7bae823d73d1eb607e6f35b94d4"
+  "js/pk-giris-cb14cfc739.js": "cb14cfc739617b289fa186036acbd74eaa37f11fadd95f83bdade9ee072311b2",
+  "js/pk-oyun-a0f7efc5f3.js": "a0f7efc5f32775d978a7167e4ccc6734a3ace1a3b8bfb6c2ddc941c0db2f1579",
+  "index.html": "f60317386fcfd862e76c7667a515bcfbeca47a2ba8bbcc09e714c53b68cbce0e"
  },
  "paketler": {
-  "giris": "js/pk-giris-9e25d5957c.js",
-  "oyun": "js/pk-oyun-045c84d46a.js",
+  "giris": "js/pk-giris-cb14cfc739.js",
+  "oyun": "js/pk-oyun-a0f7efc5f3.js",
   "stil": "css/pk-stil-ab70c7fbdd.css",
   "gorsel": "css/pk-gorsel-6e73246f00.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -514,7 +514,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-9e25d5957c.js": [
+  "js/pk-giris-cb14cfc739.js": [
    "js/api-temel.js",
    "js/audio.js",
    "js/gfx.js",
@@ -528,7 +528,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-045c84d46a.js": [
+  "js/pk-oyun-a0f7efc5f3.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -848,7 +848,8 @@
    "js/ui-battle.js",
    "js/ui-core.js",
    "js/yaratik2d.js",
-   "shared/battle.js"
+   "shared/battle.js",
+   "shared/hero.js"
   ],
   "erisilemez": []
  },

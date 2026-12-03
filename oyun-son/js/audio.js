@@ -645,7 +645,7 @@ export function mute(on, bus) { return bus === undefined ? setAudio({ on: !on })
 export const isMuted = () => !S.on;
 export function onAudio(fn) { subs.add(fn); return () => subs.delete(fn); }
 // Durum özeti (denemeler ve hata ayıklama): bağlam var mı, kaç ses çaldı/atıldı, tanımsız istenen adlar, ana iş parçacığında harcanan süre
-export const audioState = () => ({ ctx: !!ac, state: ac ? ac.state : 'none', opened, hidden: hiddenPage, holds: [...holds], voices: gate.voices.length, loops: [...loops.keys()], wanted: [...wanted.keys()], played: stats.played, dropped: stats.dropped, ticks: stats.ticks, ms: stats.ms, unknown: [...unknown], recent: ring.filter(Boolean), sampleRate: ac ? ac.sampleRate : 0, baseLatency: ac ? ac.baseLatency || 0 : 0, time: ac ? ac.currentTime : 0, media: MEDIA.map(m => ({ url: m.url, busy: m.busy, paused: m.el.paused, t: m.el.currentTime, ready: m.el.readyState, src: m.el.getAttribute('src') || '' })) });
+export const audioState = () => ({ ctx: !!ac, state: ac ? ac.state : 'none', opened, hidden: hiddenPage, holds: [...holds], voices: gate.voices.length, active: ac ? freeList.filter(v => v.end > ac.currentTime).map(v => v.name) : [], loops: [...loops.keys()], wanted: [...wanted.keys()], played: stats.played, dropped: stats.dropped, ticks: stats.ticks, ms: stats.ms, unknown: [...unknown], recent: ring.filter(Boolean), sampleRate: ac ? ac.sampleRate : 0, baseLatency: ac ? ac.baseLatency || 0 : 0, time: ac ? ac.currentTime : 0, media: MEDIA.map(m => ({ url: m.url, busy: m.busy, paused: m.el.paused, t: m.el.currentTime, ready: m.el.readyState, src: m.el.getAttribute('src') || '' })) });
 export const audioContext = () => ac;
 
 // ---------- Çevrimdışı ölçüm ----------

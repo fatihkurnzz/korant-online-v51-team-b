@@ -14,7 +14,7 @@ B2 (Opus savaş/denge ve Codex ekonomi) öncesinde R28/R29 denge simülasyonlar�
 
 ## 2. Zorunlu Kriterler (DEĞİŞTİRİLEMEZ)
 - **3 dakika (180 sn) kısıtı kaldırılmıştır** (`docs/B_SURE_KISITI_KALICI_KARAR.md`). Yapay süre sınırı veya küçültülmüş test kabul edilmez.
-- **54 seviye** tam kapsam (`1..54`).
+- **54 seviye** tam kapsam (**Sv12–65**, koşu sıra numarası 1–54).
 - **200 bağımsız tohum** (`N=200`, `reuseAcrossSeeds === 0`).
 - **45 aktör hamlesi sınırı** ve mevcut R28 (`test/denge/R28_HEDEFLERI.json`) / R29 (`test/denge/R29_META_OLCUTU.json`) kabul kriterleri aynen korunur.
 - A ekibinden bağımsız kalın; oyun isimlerini ve mekaniklerini değiştirmeyin.

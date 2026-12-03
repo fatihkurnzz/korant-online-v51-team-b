@@ -12,7 +12,14 @@ if (!fs.existsSync(join(onceKok, 'shared/pvpops.js'))) {
   if (!rev) try { rev = execSync('git log -1 --format=%H --grep=botInBand -- oyun-son/shared/pvpops.js', { cwd: kok0 }).toString().trim() + '~'; } catch { rev = 'HEAD~'; }
   const d = fs.mkdtempSync(join(os.tmpdir(), 'arena-once-')); onceKok = join(d, 'oyun-son');
   const kok = resolve(yeniKok, '..');
-  for (const r of [rev]) { try { execSync(`git archive ${r} oyun-son/shared | tar -x -C ${d}`, { cwd: kok, stdio: 'ignore' }); if (fs.existsSync(join(onceKok, 'shared/pvpops.js'))) { kaynak = 'git ' + r; break; } } catch { } }
+  for (const r of [rev]) {
+    try {
+      const oldPvpops = execSync(`git show ${r}:oyun-son/shared/pvpops.js`, { cwd: kok, stdio: ['ignore', 'pipe', 'ignore'] });
+      fs.cpSync(join(yeniKok, 'shared'), join(onceKok, 'shared'), { recursive: true });
+      fs.writeFileSync(join(onceKok, 'shared/pvpops.js'), oldPvpops);
+      if (fs.existsSync(join(onceKok, 'shared/pvpops.js'))) { kaynak = 'git ' + r + ' (pvpops.js)'; break; }
+    } catch { }
+  }
 }
 const onceVar = fs.existsSync(join(onceKok, 'shared/pvpops.js'));
 const yukle = async kok => { const L = n => import(pathToFileURL(join(kok, 'shared', n + '.js')).href); const [W, M, B, R, C] = await Promise.all([L('world'), L('memstore'), L('bots'), L('rng'), L('content')]); return { dispatch: W.dispatch, MemoryStore: M.MemoryStore, botPlayer: B.botPlayer, rng: R.rng, UNLOCK: C.UNLOCK }; };
