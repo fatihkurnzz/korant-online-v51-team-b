@@ -8,7 +8,9 @@ kararı ve B1 kaynak tabanı esas. B0 ve B1 çalıştırılmadı.
   halka dağıtılan 5.184 kurulum, 112.023 kontrol. Sv55 geliştirici koşusunda
   R28/R29 ayrı 1.792 savaş ve R29 20.160 seçim savaşı. R28 tekrarı bayt
   düzeyinde aynı. Bozuk afiks tohumu ve turnuva matrisi reddedildi. Dot
-  dondurması ve Sonnet'in tam 54×200 koşusu bekleniyor.
+  dondurması ve Sonnet'in tam 54×200 koşusu bekleniyor. Normal
+  `kabul.py --pilot 12` R28/R29 kayıt noktalarının iki tekrar kullanılabilir
+  parçasını üretti. R28 15, R29 28 pilot ihlali ham pakette kayıtlı.
 - NI-1 `b6bd019`. İlk sonuç ile aynı ID'ye tekrar yanıtındaki `info.done`
   bire bir eşleşir. Başka ID için `info` yok. Depo sürümü ve ödül anlık
   görüntüsü eşit kalır. HTTP 4/4, gerçek PostgreSQL paketi 8/8, SKIP 0.
