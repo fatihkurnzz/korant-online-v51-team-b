@@ -1,0 +1,57 @@
+{
+ "race": "sancak",
+ "W": 412,
+ "H": 915,
+ "lang": "tr",
+ "ok": true,
+ "pick": "all",
+ "olc": {
+  "rot": true,
+  "acts": [
+   {
+    "t": "Kuşan",
+    "w": 68.7,
+    "h": 44,
+    "inVp": true,
+    "tik": true
+   },
+   {
+    "t": "Örs'te bas",
+    "w": 68.7,
+    "h": 44,
+    "inVp": true,
+    "tik": true
+   },
+   {
+    "t": "Pazara koy",
+    "w": 68.7,
+    "h": 44,
+    "inVp": true,
+    "tik": true
+   },
+   {
+    "t": "Parçala",
+    "w": 68.7,
+    "h": 44,
+    "inVp": true,
+    "tik": true
+   },
+   {
+    "t": "Sat",
+    "w": 68.7,
+    "h": 44,
+    "inVp": true,
+    "tik": true
+   }
+  ],
+  "x": {
+   "w": 44,
+   "h": 44,
+   "inVp": true
+  },
+  "infoVisible": true,
+  "infoSeritKesisim": 0,
+  "seritVar": true
+ },
+ "errs": []
+}
