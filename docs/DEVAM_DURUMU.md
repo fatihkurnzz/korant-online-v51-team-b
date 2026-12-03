@@ -18,6 +18,8 @@
 - GitHub kaynak aktarımı (`fatihkurnzz/korant-online-v51-team-b`, herkese açık, 36 aktarım dalı + test dalı, 205+ commit) ve eksik `v51-kapanis-2026-12-02` etiketi (`3a070cd4a05a554b57648dc18035d46169951b74`) tamamlandı.
 - Neon (`v51-kapanis-2026-12-02` etiketi + `team-b/integration`) ve Codex (`team-b/codex-connection-test`, commit `4e419be3cd5e3f49f8ab28472963936d85e3cd82`) GitHub yazma erişimleri fiilen doğrulandı.
 - Ekip rolleri netleştirildi: Opus (Claude Code üzerinden hazır), Sonnet (Opus alt ajanı), Gemini (bağımsız varlık üreticisi), Dot ve GPT-6.2 (koordinasyon ve denetim).
+- **3 dakika test süresi kısıtı kullanıcı onayıyla kaldırıldı** (Neon, Codex, Opus ve Sonnet için geçerli; R28/R29, 54 seviye, 200 bağımsız tohum, 45 aktör hamlesi sınırı aynen korunur; kayıt noktalı/devam ettirilebilir test altyapısı kullanılacak).
+- B0 başlangıç regresyonu (`45/47 GEÇTİ`, `2/47 KALDI`) ham kayıtlarla yeniden üretilip doğrulandı (`docs/B0_REGRESYON_HAM_KANIT.md`).
 
 ## Yeniden Çalıştırma Komutları
 - Başlangıç regresyonu (parça 1 + 2): `NODE_PATH=/home/antigravity/b0_tools/node_modules bash test/calistir.sh tarayici` (VM ~600 sn tavanı nedeniyle tarayıcı bölümü ayrı çalıştırılabilir).
@@ -26,6 +28,7 @@
 
 ## Kalan Açık Engeller ve Bekleyen Kullanıcı Kararları
 1. **Canlı Yapıt Pilotu ve Telefondan İndirme Kalıcılık Testi (AÇIK):** Yerel derleme ölçüldü ancak canlı Claude Artifact yayın sınırları (`511/255` dosya, `256 MB/16 MB`) ve Android/telefon indirme-kalıcılık testi henüz yapılmadı.
-2. **Doğrulanmamış Uzun Testler ve 3 Dakika Kısıtı (AÇIK):** Tam 54 seviye × 200 tohum R28/R29 koşuları henüz çalıştırılmadı; checkpoint'li parçalama önerisi için kullanıcı onayı bekleniyor.
-3. **B1 İzni (AÇIK):** Oyun kaynakları değiştirilmedi, `main` dalına dokunulmadı; B1 için açık kullanıcı onayı bekleniyor.
+2. **Süre Sınırı Nedeniyle Geçmişte Eksik Kalan Uzun Testler (AÇIK — B1/B2/B4 Kapsamında Kayıt Noktalı Koşulacak):** Tam 54 seviye × 200 tohum R28/R29 koşuları, Yavaş 4G / 4× CPU performans medyanları ve 108/108 P35 ekran doğrulaması.
+3. **B1 İzni (AÇIK):** Oyun kaynakları değiştirilmedi, `main` dalına dokunulmadı; B1 geliştirme izni ayrıca verilecektir.
+
 

@@ -4,7 +4,8 @@
 **Ana Entegrasyon Dalı:** `team-b/integration` (tek yazar: Neon)  
 **Koordinasyon ve Denetim:** Dot ve GPT-6.2  
 **Varlık Üretimi:** Gemini (bağımsız varlık üreticisi)  
-**Opus / Sonnet:** Opus (Claude Code üzerinden hazır); Sonnet, Opus'un alt ajanıdır.
+**Opus / Sonnet:** Opus (Claude Code üzerinden hazır); Sonnet, Opus'un alt ajanıdır.  
+**Test Süresi Protokolü (2026-12-03, Kullanıcı Onaylı):** 3 dakika test süresi kısıtı **Neon, Codex, Opus ve Sonnet** için kaldırılmıştır. R28/R29 kriterleri, **54 seviye**, **200 bağımsız tohum**, **45 aktör hamlesi sınırı** ve diğer tüm oyun kabul kriterleri aynen korunur; uzun koşular **kayıt noktalı (checkpoint'li) ve devam ettirilebilir** test altyapısıyla yürütülür.
 
 | Görev ID | Faz | Tek Yazar | Dal | Dosya Sınırı | Bağımlılıklar / Yeniden Test Kapsamı | Bağımsız Doğrulayıcı | Durum |
 |---|---|---|---|---|---|---|---|

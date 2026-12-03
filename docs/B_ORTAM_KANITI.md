@@ -49,10 +49,12 @@
   - `manifest_sha256`: `c51920c476c253c80cf28db341a1ccbabd0c76eaee5d7ef52535e8852f26b4c6`
   - Not: Canlı Claude Artifact yayın aracı bu VM'de mevcut değildir; `511/255` dosya ve `256 MB/16 MB` yayın sınırları ile telefon/Android kalıcılık testi canlı Opus/Claude Artifact oturumu üzerinden ayrıca doğrulanmalıdır (**AÇIK** B0 maddesi).
 
-## 4. R28 Simülasyon Süre Ölçümü ve Performans Profili
+## 4. R28 Simülasyon Süre Ölçümü, 3 Dakika Kısıtının Kaldırılması ve Performans Profili
 
+- **Kullanıcı Kararı (2026-12-03):** **3 dakika test süresi kısıtı kaldırıldı.** Bu karar **Neon, Codex, Opus ve Sonnet** için geçerlidir.
+- **Değişmeyen Kabul Kriterleri:** R28/R29 kriterleri, **54 seviye**, **200 bağımsız tohum**, **45 aktör hamlesi sınırı** ve diğer tüm oyun kabul kriterleri aynen korunur.
 - **Ölçülen Alt Küme:** `LEVEL=12 N=10 OFF=100000 node r28_actual.mjs ../../oyun-son` (2 çekirdekli VM, arka plan yükü altında) → **`34,49 sn`** (`rc=0`, `fixtureSeeds: 20`, `reuseAcrossSeeds: 0`).
-- **Açıkça Etiketlenmiş Tahmin (tam test geçti sayılmaz — DOĞRULANMADI):** Tek seviye `N=200` ≈ ~11,5 dk (yük altında); 54 seviye `N=200` (2 çekirdekte paralel) ≈ ~5 saat. 3 dakikalık tarihsel tek test kısıtı ile tek seferde 54 seviye × 200 tohum çalıştırılamaz; seviye bazlı checkpoint'li parçalama gereklidir (kullanıcı kararı **AÇIK**).
+- **Kayıt Noktalı Altyapı Gereksinimi (Tam Koşu Henüz Yapılmadı):** Tek seviye `N=200` ≈ ~11,5 dk; 54 seviye `N=200` (2 çekirdekte paralel) ≈ ~5 saat tahmin edilmektedir. Tüm uzun testler **kayıt noktalı (checkpoint'li) ve devam ettirilebilir** altyapıyla yürütülecektir.
 - **Performans Ağ/CPU Profili (`docs/fable/PERFORMANS.md` içinde bulundu):**
   - Ağ ("Yavaş 4G"): iniş `1,6 Mbit/sn` (`200.000 B/sn`), çıkış `750 kbit/sn` (`93.750 B/sn`), `150 ms` gecikme (CDP `Network.emulateNetworkConditions`)
   - İşlemci: CDP `4×` yavaşlatma (`Emulation.setCPUThrottlingRate`)

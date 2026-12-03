@@ -69,21 +69,34 @@ Değiştirilmemiş `3a070cd` üzerinde Elentha (`sancak`) ve Kragmir (`ocak`) i�
 
 ---
 
-## 5. Kapatılan B0 Aktarım ve Bağlantı Engelleri
+## 5. Kapatılan B0 Aktarım, Bağlantı ve Süre Kısıtı Maddeleri
 
 1. **GitHub Kaynak Aktarımı ve Etiket (KAPATILDI):** `fatihkurnzz/korant-online-v51-team-b` (herkese açık) aktarım tamamlandı (`36` aktarım dalı + test dalı, `205+` commit). Eksik `v51-kapanis-2026-12-02` etiketi `3a070cd4a05a554b57648dc18035d46169951b74` (Motor 91) üzerine oluşturularak `origin`'e gönderildi.
 2. **Neon ve Codex Yazma Erişimi (FİİLEN DOĞRULANDI — KAPATILDI):**
-   - **Neon:** `v51-kapanis-2026-12-02` etiketi ve `team-b/integration` B0 kapanış güncellemesi `origin`'e başarıyla gönderildi (önceki `HTTP 403` engeli kapandı).
+   - **Neon:** `v51-kapanis-2026-12-02` etiketi ve `team-b/integration` B0 kapanış güncellemeleri `origin`'e başarıyla gönderildi (önceki `HTTP 403` engeli kapandı).
    - **Codex:** `team-b/codex-connection-test` dalında `4e419be3cd5e3f49f8ab28472963936d85e3cd82` (`chore: test Codex GitHub connection`) commit'i ile yazma erişimi fiilen doğrulandı.
 3. **Ekip ve Ajan Hazırlığı (KAPATILDI):**
    - **Opus:** Claude Code üzerinden hazır.
    - **Sonnet:** Opus'un alt ajanı olarak yapılandırıldı.
    - **Gemini:** Bağımsız varlık üreticisi.
    - **Dot ve GPT-6.2:** Koordinasyon ve denetim görevinde.
+4. **3 Dakika Test Süresi Kısıtı (KULLANICI ONAYIYLA KALDIRILDI — KAPATILDI):**
+   - Kullanıcı **3 dakika test süresi kısıtının kaldırılmasını** onayladı. Bu karar **Neon, Codex, Opus ve Sonnet** için geçerlidir.
+   - **Oyun kabul kriterleri aynen korunur:** R28/R29 kriterleri, **54 seviye**, **200 bağımsız tohum**, **45 aktör hamlesi sınırı** ve diğer tüm oyun kabul kriterleri değiştirilmeden uygulanır.
+   - Uzun koşular **kayıt noktalı (checkpoint'li) ve devam ettirilebilir** test altyapısıyla yürütülür.
+5. **B0 Başlangıç Regresyonu Ham Kayıt Doğrulaması (KAPATILDI):**
+   - Değiştirilmemiş `3a070cd` üzerinde **45/47 GEÇTİ**, **2/47 KALDI** (`v51_ses_yaratik` `sancak` ve `ocak` — `npcEn: {"dil":"en","acik":true,"degisti":true}`) ham kayıtlarla yeniden üretilip doğrulandı (bkz. `docs/B0_REGRESYON_HAM_KANIT.md`).
 
-## 6. Kalan Açık B0 Maddeleri ve Kullanıcı Kararı Gerektiren Konular
+## 6. Geçmişte Süre Sınırı Nedeniyle Eksik Kalan Kapsam İçi Testler ve Kalan Açık B0 Maddeleri
 
+### Süre Sınırı Nedeniyle Geçmişte Eksik Kalan Kapsam İçi Testler / Görevler (Kayıt Noktalı Altyapıyla Tamamlanacak)
+- **R28/R29 Tam Denge Koşuları (B1-03 / B2-01):** 54 seviye × 200 bağımsız tohum + 45 aktör hamlesi sınırı (B0'da yalnızca `LEVEL=12, N=10` alt kümesi `34,49 sn` ölçüldü; tam koşu henüz yapılmadı).
+- **Tam Tarayıcı Regresyon Paketi (`test/calistir.sh tarayici`):** Tek seferde ~600 sn VM komut tavanına takıldığı için bölüm 1 (38 test) + bölüm 2 (9 tarayıcı testi) şeklinde kayıt noktalı/parçalı koşulmalıdır.
+- **Yavaş 4G / 4× CPU Performans Ölçüm Turu (B4-01a/b):** 3 tekrar medyanı (soğuk/sıcak önbellek, `667×375`) henüz tam koşulmadı.
+- **108/108 P35 Ekran ve 17 Doğru Durum Çekimi (B3-01):** İki halkta tam ekran doğrulama turu kayıt noktalı yürütülecektir.
+
+### Kalan Açık B0 Maddeleri ve Kullanıcı Kararı Gerektiren Konular
 1. **Canlı Yapıt (Claude Artifact) Pilotu ve Telefondan İndirme Kalıcılık Testi (AÇIK):** Yerel `tools/yapit/uret.mjs` derlemesi ölçüldü (`458` dosya, `128,74 MiB`, `manifest_sha256: c51920c4...`), ancak canlı Claude Artifact yükleme/yayın sınırları (`511/255` dosya, `256 MB/16 MB`) ve telefondan/Android indirme-kalıcılık testi henüz fiilen yürütülmedi.
-2. **Doğrulanmamış Uzun Testler ve 3 Dakika Kısıtı (AÇIK):** Bulut VM tek komut tavanı ~10 dakika; R28 `LEVEL=12, N=10` alt kümesi `34,49 sn` ölçüldü. Tam 54 seviye × 200 tohum R28/R29 koşuları henüz çalıştırılmadı; checkpoint'li parçalama ve 3 dakikanın tek test kabul üst sınırı olmaması (B-03 Bölüm 14) için kullanıcı kararı açık.
-3. **B1 Başlangıç İzni (AÇIK):** Oyun kaynak kodunda hiçbir değişiklik yapılmadı ve `main` dalına dokunulmadı; B1 fazına geçmek için açık kullanıcı onayı bekleniyor.
+2. **B1 Başlangıç İzni (AÇIK):** Oyun kaynak kodunda hiçbir değişiklik yapılmadı ve `main` dalına dokunulmadı; B1 geliştirme izni ayrıca verilecektir. A ekibinden tamamen bağımsız kalınmaktadır.
+
 
