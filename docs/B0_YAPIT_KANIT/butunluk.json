@@ -1,0 +1,71 @@
+{
+ "hata": [],
+ "uyari": [],
+ "manifest": {
+  "dosya_say": 458,
+  "disk_say": 458,
+  "sha256": "61b3109d7ce2f0c8b8bf7d34269a3ad9bca6e2a349eba2fb1bddf2c50adbe86e"
+ },
+ "ham": {
+  "dosya": 458,
+  "yeniden_adlandirilan": 60,
+  "icerik_degisen": [
+   "MANIFEST_SHA256.json",
+   "js/pk-giris-9e25d5957c.js",
+   "js/pk-oyun-7f1ef4c67a.js"
+  ]
+ },
+ "sinir": {
+  "dosya": 458,
+  "dosya_sinir": 511,
+  "bayt": 134992799,
+  "MB": 134.99,
+  "MiB": 128.74,
+  "bayt_sinir": "256 MB",
+  "en_buyuk": [
+   4627831,
+   "js/esya2.js"
+  ],
+  "sinir_asan": []
+ },
+ "uzanti": {
+  ".json": 6,
+  ".mp3": 4,
+  ".ogg": 47,
+  ".mp4": 43,
+  ".css": 3,
+  ".txt": 1,
+  ".woff2": 10,
+  ".png": 15,
+  ".wasm": 17,
+  ".webp": 231,
+  ".jpg": 1,
+  ".html": 1,
+  ".js": 79
+ },
+ "basvuru": {
+  "m4a_bin_kalan": [],
+  "mp4_wasm_cozulmeyen": []
+ },
+ "parti": [
+  {
+   "f": "parti_1.json",
+   "dosya": 244,
+   "MB": 62.76,
+   "ilk": "index.html"
+  },
+  {
+   "f": "parti_2.json",
+   "dosya": 181,
+   "MB": 61.91,
+   "ilk": "img/ik/p24/map_klan_sancak.webp"
+  },
+  {
+   "f": "parti_3.json",
+   "dosya": 33,
+   "MB": 10.33,
+   "ilk": "models/glb-paket.js"
+  }
+ ],
+ "gecti": true
+}

@@ -27,7 +27,7 @@
 - Yapıt yerel derleme: `node tools/yapit/uret.mjs oyun-son /home/antigravity/b0_pilot_out/yapit_pilot`
 
 ## Kalan Açık Engeller ve Bekleyen Kullanıcı Kararları
-1. **Canlı Yapıt Pilotu ve Telefondan İndirme Kalıcılık Testi (AÇIK):** Yerel derleme ölçüldü ancak canlı Claude Artifact yayın sınırları (`511/255` dosya, `256 MB/16 MB`) ve Android/telefon indirme-kalıcılık testi henüz yapılmadı.
+1. **Canlı Yapıt Pilotu (03.12 Opus: ÖZEL YAPIT HAZIR, https://claude.ai/artifact/TNpaaZZK5QkHpi9cH3qSxF, 458 dosya/128,74 MiB, iki halk 8/8 akış GEÇTİ; rapor `docs/B0_YAPIT_PILOTU.md`; gerçek Android testi kullanıcıda) — eski not:** Yerel derleme ölçüldü ancak canlı Claude Artifact yayın sınırları (`511/255` dosya, `256 MB/16 MB`) ve Android/telefon indirme-kalıcılık testi henüz yapılmadı.
 2. **Süre Sınırı Nedeniyle Geçmişte Eksik Kalan Uzun Testler (AÇIK — B1/B2/B4 Kapsamında Kayıt Noktalı Koşulacak):** Tam 54 seviye × 200 tohum R28/R29 koşuları, Yavaş 4G / 4× CPU performans medyanları ve 108/108 P35 ekran doğrulaması.
 3. **B1 İzni (AÇIK):** Oyun kaynakları değiştirilmedi, `main` dalına dokunulmadı; B1 geliştirme izni ayrıca verilecektir.
 
