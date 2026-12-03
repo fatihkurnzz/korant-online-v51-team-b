@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": 20763,
+  "migrations": 3584,
+  "levelups": 512,
+  "energyCases": 12,
+  "totalXpTo65": 7391077,
+  "scope": "local XP curve, migration, level-up/energy boundary and configured premium rates; not leveling-day acceptance"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "bases": 698,
+  "representativeTypes": 19,
+  "oddsCases": 162984,
+  "actual": 5408,
+  "rejected": 4768,
+  "checks": 555626,
+  "scope": "All item bases odds; representative item types/rarities/caps actual handler, both factions, fog/dry, all legal plus values, both consumables and exact probability boundaries; local JS only."
+}

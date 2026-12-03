@@ -23,3 +23,32 @@ ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
 Beklenen olaylar: Opus aday SHA'sı ve Neon'un birleşik aday/kapsam kaydı.
 Bağımsız birleşik koşunun yürütücüsü Opus'un Sonnet alt ajanı.
 B5 kilitli. Şimdi uyandırılacak ayrı oturum yok.
+
+## Geliştirici doğrulaması
+
+- **Sv65 ekonomisi**: `974600001` geliştirici kohortunda sekiz uzmanlık ×
+  dört kademe × iki halk, 64/64 yörünge. Ortalama günler sırasıyla 39,50 /
+  36,875 / 31,25 / 27,50. Dört gözlenen ortalama ±1 aralığında. Bu ölçüm
+  bağımsız kabul değildir.
+- **Premium ve Örs**: İki halkta 48 gerçek dispatch/replay/ödül senaryosu.
+  Maden tahsili, XP/akçe/drop, aktif/süresi dolmuş üyelik, Bronz alımı,
+  uzatma ve hak sınırı denetlendi. PostgreSQL/HTTP 8/8, ayrıca PG içeren
+  hedefli sözleşme seçimi 5/5, yapay alıcı ve bakiye 3/3. Örs V22 ve V36
+  ekonomi kontrolleri geçti. 1.024 replay eşleşti.
+- **R29 koşucu**: Yeni ham kayıtta seçim turnuvasının satırları ve ara
+  matrisi birlikte tutuluyor. Sv12 teknik örneğinde 10 seçim tohumu ve
+  20.160 tekil turnuva savaşı doğrulandı, değiştirilmiş tohum ve matris
+  negatif kontrolleri reddedildi. Tam birleşik kabul koşusu yapılmadı.
+- **Köz eşya kalibrasyonu**: `975600001` ve `975600002` ile 9.216 gerçek
+  savaş. Nadir +7/+5 %95 GA Sv30 1,257–1,280, Sv50 1,221–1,243,
+  Sv65 1,141–1,159. Sv65 hedefin alt sınırını kesiyor. Toplam Köz için
+  `977600001` tohumlu oyuncu yörüngesi karşılaştırması ayrı kayıtlıdır.
+- **B3 hazırlığı**: Ayrı yerel `team-b/b3-test` dalında ekran kimliği,
+  aday SHA, çözünürlük, dil, durum ve kanıt karmasıyla checkpoint prototipi.
+  N1 dış süre tavanları yerine durgunluk izleme. B3 kapsam kaydı ve
+  teknik kapı olmadan üretim veya entegrasyon yapılmaz.
+
+[Ham kanıt, komut ve SHA-256 manifesti](kanit/). B0/B1 sonuçları yeniden
+üretilmedi. B2 için Opus aday SHA'sı, Neon'un birleşik aday kaydı ve GPT/Dot
+holdout istemciden ayrı kalır. Savaş otoritesi test dosyasındaki etkisiz
+assertion için Neon'un dosyaya özel ataması bekleniyor.

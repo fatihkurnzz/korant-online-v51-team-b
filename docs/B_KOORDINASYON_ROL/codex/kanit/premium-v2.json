@@ -1,0 +1,359 @@
+{
+  "status": "PASS",
+  "outcomes": [
+    {
+      "faction": "sancak",
+      "bronzeCost": 500,
+      "extensionDays": 60,
+      "accepted99": true,
+      "rejected100": true,
+      "rewardBattles": [
+        {
+          "tier": 0,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 71,
+          "items": 8
+        },
+        {
+          "tier": 1,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 71,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 71,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 78,
+          "items": 8
+        },
+        {
+          "tier": 2,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 78,
+          "items": 8
+        },
+        {
+          "tier": 2,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 78,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 3,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 84,
+          "items": 8
+        },
+        {
+          "tier": 3,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 84,
+          "items": 8
+        },
+        {
+          "tier": 3,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 84,
+          "items": 8
+        },
+        {
+          "tier": 3,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 3,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 65,
+          "items": 1
+        },
+        {
+          "tier": 3,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 65,
+          "items": 1
+        }
+      ]
+    },
+    {
+      "faction": "ocak",
+      "bronzeCost": 500,
+      "extensionDays": 60,
+      "accepted99": true,
+      "rejected100": true,
+      "rewardBattles": [
+        {
+          "tier": 0,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 0,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 66,
+          "items": 8
+        },
+        {
+          "tier": 1,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 66,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 66,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 1,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 72,
+          "items": 8
+        },
+        {
+          "tier": 2,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 72,
+          "items": 8
+        },
+        {
+          "tier": 2,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 72,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 2,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 3,
+          "expired": false,
+          "threshold": 0.031,
+          "akce": 78,
+          "items": 8
+        },
+        {
+          "tier": 3,
+          "expired": false,
+          "threshold": 0.032,
+          "akce": 78,
+          "items": 8
+        },
+        {
+          "tier": 3,
+          "expired": false,
+          "threshold": 0.034,
+          "akce": 78,
+          "items": 8
+        },
+        {
+          "tier": 3,
+          "expired": true,
+          "threshold": 0.031,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 3,
+          "expired": true,
+          "threshold": 0.032,
+          "akce": 60,
+          "items": 1
+        },
+        {
+          "tier": 3,
+          "expired": true,
+          "threshold": 0.034,
+          "akce": 60,
+          "items": 1
+        }
+      ]
+    }
+  ]
+}
