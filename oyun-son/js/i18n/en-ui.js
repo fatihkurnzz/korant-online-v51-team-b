@@ -3763,6 +3763,7 @@ export const EN_EXTRA = {
   "Seviye kaybı yok": "No level loss",
   "İptal": "Cancel",
   "Başarısız olursa yalnızca taş ve akçe gider.": "If it fails, only the stones and akçe are lost.",
+  "Bu kademe için gereken taş elinde yok; sağdaki listeden elindeki taşla basılabilen bir eşya seçebilirsin.": "You don't have the stone required for this tier; select an item on the right that matches your stones.",
   "Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.": "A Lucky Charm is used; if it fails, the item stays the same.",
   "+{0} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.": "At +{0} and above a failed attempt drops one plus. The item is never destroyed.",
   "Aşama:": "Stage:",
