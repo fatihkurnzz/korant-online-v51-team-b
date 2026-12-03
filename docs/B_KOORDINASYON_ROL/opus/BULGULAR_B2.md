@@ -79,3 +79,18 @@ ve `tools/denge/meydan_kalibre.mjs` (Codex sahipliğinde; yalnız çalıştırı
 - Sonuç: MEYDAN_UZMAN nadir katsayıları (yR, gR, X rare) her uzmanlığın sabit zar şansını telafi edecek biçimde kalibre. Gerçek oyunda
   (rastgele yan stat) nadir katman dengesi B0'ın gösterdiğinden çok kötü. NI-2 (a) kabul edilirse nadir katsayılar 54 seviyede yeniden
   kalibre edilmeli (standart katman etkilenmez).
+
+## K8 · Uçurum duyarlılığı: bazı eşleşmeler ~%2 çarpan değişimiyle 25 puan oynuyor
+- Sv13 standart Sur–Otacı (`ayristir.mjs`, N=100, OFF 318000000): orijinal tablo %47,8; YALNIZ Sur yS +0,04 (çarpan 1,051 → 1,071) %72,3.
+- Nadir katsayılar `duelMultSpec` içinde g (log can×saldırı) ile standart↔nadir arasında ara değerlenir; standart birimlerin t'si 0 değil
+  (Sv13 Sur 0,08, Otacı 0,16) → yalnız nadir satırı değiştirmek standart katmana sızar ve uçurumdaki eşleşmeleri kırar.
+- Sonuç: katmanlar ayrı ayarlanamaz; iki katman aynı ölçümde birlikte kalibre edilmeli. Eşleşmelerin uçurum davranışı (düşük varyans,
+  eşik etkisi) tabloyu kırılgan yapıyor; holdout'ta da sapma riski. Mekanik kök (ör. şifa/hasar eşiği) ayrıca incelenmeli.
+
+## K9 · Hazırlık adayı B2-A4 (NI-2 (a) tanımıyla): MEYDAN_UZMAN iki katman yeniden kalibre
+- Kalibrasyon: `meydan_kalibre.mjs SPEC=1 START=1 N=100 OFF=322000000` + `arac/subrnd_kanca.mjs` (SUBRND=1); 54 seviye. Örneklem içi nadir
+  rmse ~0,15 → ≤0,03, bant dışı eşleşme 0–16 → 0. Satırlar `aday/B2-A4_uzman_subrnd.json` (kaynağa commit EDİLMEDİ).
+- Örneklem dışı R28 (OFF 318000000, zar tuzu `dogrula`, N=50, 54 seviye; `kanit/k9_adayB_r28_subrnd.tar.gz`): sert 7, uzmanlık 18
+  (çoğu sınıra ≤1,5 puan; N=50'de uzmanlık skoru SE ≈1,3), ilk hamle 47,2–51,4 (hepsi 45–55), beraberlik ≤0,2.
+  Karşılaştırma: orijinal tablo örneklenen zarla Sv20/30/40/50/57/61'de sert 53, uzmanlık 26 (K7).
+- Sonraki: B2-A4'ten başlayıp N=200 inceltme (OFF 323000000), sonra örneklenen zarla KUR (fren) ve R29 OLCUM doğrulaması.
