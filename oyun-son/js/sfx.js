@@ -487,7 +487,7 @@ export const BUILDING_SFX = { gate: 'hub.gate', anvil: 'anvil.strike', mine: 'hu
 export const buildingSound = id => tbl(BUILDING_SFX, id, 'hub.knock');
 // Örs sonucu → sesler. +7 ve üstündeki başarıda yükselen parıltı eklenir (çeşidi artıya göre).
 export const ANVIL_OUT = { ok: 'anvil.ok', fail: 'anvil.fail', drop: 'anvil.drop', break: 'anvil.break', safe: 'anvil.safe' };
-export const ANVIL_TENSION_MS = 2000; // ui-esya.js'teki gerilim süresiyle aynı
+export const ANVIL_TENSION_MS = 2400; // ui-esya.js TENSION_MS ile birebir aynı (B1-02: 400 ms fark giderildi)
 export function anvilSounds(r) {
   const out = [[tbl(ANVIL_OUT, r?.out, 'anvil.fail')]];
   if (r?.out === 'ok' && r.plus >= 7) out.push(['anvil.sparkle', { v: Math.min(3, r.plus - 7), delay: 0.25 }]);

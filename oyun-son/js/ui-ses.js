@@ -34,13 +34,26 @@ function closeLater(name) {
   queueMicrotask(() => { const n = closing; closing = null; if (n) ui(n, 1); });
 }
 
-// ---------- Örs: gerilim (çekiç darbeleri) dokunuşta başlar, sonuç sesi gerilim bitince çalar ----------
-let anvilAt = -1e9;
+// ---------- Örs: gerilim (çekiç darbeleri) dokunuşta başlar, sonuç sesi UI sonuç olayıyla tek seferde eşzamanlı çalar ----------
+let anvilAt = -1e9, anvilSeq = 0, anvilPlayedSeq = 0, anvilTimer = 0;
 const anvilLeft = () => Math.max(0, ANVIL_TENSION_MS - (performance.now() - anvilAt)) / 1000;
+function playAnvilResult(r, seq) {
+  if (!r || (seq && seq <= anvilPlayedSeq)) return;
+  anvilPlayedSeq = Math.max(anvilPlayedSeq, seq || ++anvilSeq);
+  clearTimeout(anvilTimer); anvilTimer = 0;
+  stop('anvil.tension', 0.05);
+  for (const [n, o] of anvilSounds(r)) play(n, o);
+}
+hooks.anvilResult = r => playAnvilResult(r, anvilSeq);
 
 hooks.sfx = (kind, a) => {
   if (kind === 'tap') {
-    if (a === 'upgrade') { anvilAt = performance.now(); ui('anvil.tension', 3); return; }
+    if (a === 'upgrade') {
+      if (performance.now() - anvilAt < ANVIL_TENSION_MS - 100) return; // tek olay koruması
+      anvilAt = performance.now(); anvilSeq++;
+      clearTimeout(anvilTimer); anvilTimer = 0;
+      ui('anvil.tension', 3); return;
+    }
     ui(tapSound(a), 0);
   } else if (kind === 'toast') ui('ui.toast', 1);
   else if (kind === 'win') ui('ui.open', 2);
@@ -53,7 +66,13 @@ hooks.sfx = (kind, a) => {
 let unread = null;
 taps.add((type, payload, p) => {
   p.then(r => {
-    if (type === 'anvil.upgrade') { const left = anvilLeft(); for (const [n, o] of anvilSounds(r)) play(n, { ...o, delay: left + (o?.delay || 0) }); return; }
+    if (type === 'anvil.upgrade') {
+      const seq = anvilSeq || ++anvilSeq;
+      const ms = Math.round(anvilLeft() * 1000) + 40; // UI hooks.anvilResult önce gelmezse yedek tetikleyici
+      clearTimeout(anvilTimer);
+      anvilTimer = setTimeout(() => playAnvilResult(r, seq), ms);
+      return;
+    }
     if (type === 'notif.peek') { // zil: okunmamış sayısı arttıysa (pazar satışı kendi sesiyle çalar; yeni başarımın sesi ayrıca gelir)
       if (r && Number.isInteger(r.unread)) { if (unread !== null && r.unread > unread && r.top && r.top.k !== 'ach') ui(r.top.k === 'sale' ? 'ui.sale' : 'ui.bell', 3); unread = r.unread; }
       return;
@@ -61,7 +80,7 @@ taps.add((type, payload, p) => {
     if (type === 'notif.read') { unread = 0; return; }
     for (const [n, o] of actionSounds(type, r, payload)) ui(n, 3, o);
   }, () => {
-    if (type === 'anvil.upgrade') stop('anvil.tension', 0.05);
+    if (type === 'anvil.upgrade') { clearTimeout(anvilTimer); anvilTimer = 0; anvilAt = -1e9; stop('anvil.tension', 0.05); }
     ui(errorSound(type), 3);
   }).catch(() => { }); // ses kancasındaki bir hata oyuna "yakalanmamış hata" olarak yansımaz
 });
@@ -125,8 +144,10 @@ function scene() {
   return root.dataset.faction ? { place: 'hub', faction: root.dataset.faction, ...wx } : { place: 'title' }; // açılış: dokunulan tarafın havası önizlenir
 }
 function refresh() {
+  const prevBattle = wasBattle;
   const sc = scene();
   if (!sc) return;
+  if (prevBattle && !wasBattle) { stop('bt.victory', 0.35); stop('bt.defeat', 0.35); } // B1-02: zafer/yenilgi ekranından erken çıkışta temiz fade-out
   setIndoorAudio(sc.place === 'icm'); // V51: iç mekânda ezgi süzgeçten geçer (audio.js)
   const list = sceneLoops(sc), key = list.join(), place = (sc.ust || sc.place) + (sc.faction || ''); // P33: iç mekâna girince ezgi baştan başlamasın (yalnız ortam değişir)
   if (key !== sceneKey || place !== scenePlace) { const moved = !!scenePlace && place !== scenePlace; sceneKey = key; scenePlace = place; setLoops(list, moved); } // yer değişince ezgi baştan
