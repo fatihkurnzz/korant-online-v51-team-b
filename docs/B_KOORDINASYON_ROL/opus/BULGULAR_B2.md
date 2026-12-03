@@ -70,3 +70,12 @@ ve `tools/denge/meydan_kalibre.mjs` (Codex sahipliğinde; yalnız çalıştırı
 - OLCUM=1, N=50, NT=10, OFF 331000000; Sv20/26/34/40/46/50/55/57; taban = FREN=0 (bu seviyelerde kaynak tablo boştu).
 - Toplam: sert ihlal 28 → 23, uzmanlık ihlali 14 → 10; Sv20 3→0 sert, Sv40 tercih dışı 14→7; Sv50–57 değişmedi (Nişancı arbalet zarı).
 - K5 nedeniyle ADAY ÜRETİME ÖNERİLMİYOR (sabit zara kalibre); ölçüm tanımı kararından sonra yeniden üretilecek.
+
+## K7 · R28 olağan kurulumu da sabit zara bağlı (örneklemede çöker)
+- `r28_actual.mjs` + `arac/subrnd_kanca.mjs` (süreç içi yükleme kancası; koşucu dosyası değişmez), N=50, OFF 316000000, Sv20/30/40/50/57/61.
+- Negatif kontrol: standard4 satırları (yan statsız) SUBRND=0 ve 1'de BİREBİR aynı (6/6 seviye); rare7'de ~4.400–4.900/5.600 satır farklı.
+- Sert ihlal (R28 olağan kurulum) sabit zar → örneklenen zar: Sv20 0→8, Sv30 1→4, Sv40 1→8, Sv50 0→13, Sv57 0→11, Sv61 0→9
+  (hepsi rare7). Uzmanlık ihlali 3→26. Örnek: Sv20 Ağu nadir 72,0 (rakiplerine %88–94), Sv50/57 Otacı nadir ~31.
+- Sonuç: MEYDAN_UZMAN nadir katsayıları (yR, gR, X rare) her uzmanlığın sabit zar şansını telafi edecek biçimde kalibre. Gerçek oyunda
+  (rastgele yan stat) nadir katman dengesi B0'ın gösterdiğinden çok kötü. NI-2 (a) kabul edilirse nadir katsayılar 54 seviyede yeniden
+  kalibre edilmeli (standart katman etkilenmez).
