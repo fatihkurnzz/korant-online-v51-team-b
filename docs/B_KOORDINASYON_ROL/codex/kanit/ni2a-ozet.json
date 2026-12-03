@@ -1,0 +1,26 @@
+{
+  "r28_measured": 1792,
+  "r29_measured": 1792,
+  "r29_selection": 20160,
+  "r28_byte_identical_replay": true,
+  "r28_affix_evidence": {
+    "fixtures": 448,
+    "standard_items": 2688,
+    "rare_items": 2688,
+    "distinct_affix_seeds": 192
+  },
+  "r29_affix_evidence": {
+    "fixtures": 2128,
+    "standard_items": 12768,
+    "rare_items": 12768,
+    "distinct_affix_seeds": 432
+  },
+  "all_levels_fixture_validation": {
+    "engine": 91,
+    "off": 984300001,
+    "checks": 112023,
+    "plans": 2592,
+    "fixtures": 5184,
+    "affixScheme": "ni2a/sha256-level-sample-slot/v1"
+  }
+}
