@@ -1,12 +1,13 @@
 # Korant Online V51 — B Ekibi Devam Durumu
 
 **Son Güncelleme:** 2026-12-03 (UTC)  
-**Aktif Faz:** **B1 (Başlatıldı — B0 Koşullu Kapandı)**  
+**Aktif Faz:** **B2 (READY — B0 ve B1 Kapandı; V4.2 Etkin)**  
 **Temel Oyun Commit'i:** `3a070cd` (`v51-kapanis-2026-12-02`, Motor 91)  
-**Aktif Dal:** `team-b/integration` (B1 geliştirme dalları: `team-b/b1-canta-ors-pilot`, `team-b/b1-kritik-ses`, `team-b/codex-tests`)  
+**B1 Kabul Edilen Dondurulmuş Kaynak Tabanı:** `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet kapanış raporu `c92b0b4b72c651fae004bff822f56007be89c23f` + GPT onayı)  
+**Aktif Dal:** `team-b/integration` (Ortak koordinasyon: `docs/B_KOORDINASYON/PROTOKOL.md`, `DURUM.md`, `DOSYA_SAHIPLIK.csv`, `FAZ_KAPILARI.md`, `KOSU_KAYDI.csv`)  
 **Yürütücü / Tek Entegratör:** Neon
 
-## Tamamlananlar (B0 — Koşullu Kapandı)
+## Tamamlananlar (B0 — Kapandı; Fiziksel Cihaz Testleri V4.2 ile Kapsam Dışı)
 - 22/22 zorunlu dosya (21 ZIP + `KORANT_V51_B_EKIBI_DENETIM_PLANI_B03.md`) boyut, SHA-256 ve ZIP bütünlüğü doğrulandı.
 - `EK_MANIFEST.json` (212/212), `TESLIM_MANIFEST.json` / `geri_kur.py` (4 özgün arşiv), `MANIFEST_SHA256.txt` ve `korant_v51.bundle` (`git fsck --full`) doğrulandı.
 - `ffmpeg 6.1.1`, `postgresql`, Node `playwright` Chromium kuruldu ve doğrulandı.
@@ -18,20 +19,21 @@
 - Codex için `B1-03` deterministik test altyapısı görevi hazırlandı (`docs/B1_03_CODEX_GOREV.md`).
 
 ## Nihai Çalışma Planı V4.2 (2026-12-03, Yalnızca B Ekibi)
-- **B0–B3:** Mevcut plan korunur.
-- **B4:** Oynanabilir özel Yapıt teslimi ve ekip oynanabilirlik kabulü (`B4-01`). **B4 tamamlanınca ekip durur; kullanıcı açıkça "B5'e geç" demeden B5 başlamaz.**
+- **Tek Etkin Protokol:** `docs/B_KOORDINASYON/PROTOKOL.md` (SHA-256: `f870f13b5e5493dc1602b229bb5fd2a946a5f93ad6bae4e0d27a0966eace7268`).
+- **B0–B3:** Mevcut plan korunur (B0 ve B1 KAPANDI; B2 READY).
+- **B4:** Oynanabilir özel Yapıt teslimi ve ekip oynanabilirlik kabulü (`B4-01`). **B4 tamamlanınca ekip durur (`WAIT_USER_B5`); kullanıcı açıkça "B5'e geç" demeden B5 başlamaz.**
 - **B5:** Performans ve optimizasyon — yalnızca kullanıcının açık **"B5'e geç"** onayı ile başlar.
 - **B6:** Nihai bağımsız denetim ve kabul. **Fiziksel Android ve iOS/Safari testleri tamamen kapsam dışıdır.**
-- Ayrı Sonnet oturumu olmayacaktır; **Opus, Sonnet'i kendi alt ajanı olarak yönetir**. A ekibine dokunulmaz.
+- Ayrı Sonnet oturumu olmayacaktır; **Opus, Sonnet'i kendi alt ajanı olarak yönetir**; nihai bağımsız karar GPT ve Dot tarafından ham kanıtlar üzerinden verilir. A ekibine dokunulmaz.
 
-## Kapsam Dışı / Açık Maddeler (Yapılmamış Testler Başarılı Sayılmaz)
-1. **Fiziksel Android ve iOS/Safari Testleri (H-7 — KAPSAM DIŞI):** Kullanıcı kararıyla fiziksel Android ve iOS/Safari testleri tamamen kapsam dışıdır (yapılmamıştır ve başarılı sayılmaz). Canlı Yapıt 458/511 dosya ve Chromium 880×406/667×375/412×915 öykünmesiyle doğrulandı.
-2. **Codex B0 R28/R29 Başlangıç Ölçümü (`d2c80dd` — TAMAMLANDI ve ENTEGRE EDİLDİ):** `docs/B0_R28_R29_KANIT/` değiştirilmeden `team-b/integration` dalına alındı. 5.927.040 savaş (4.838.400 ölçüm + 1.088.640 turnuva sayacı), 320 zorunlu ihlal (R28: 1, R29: 319), 108/108 ham `.json.gz` SHA doğrulaması Sonnet tarafından teyit edildi (`docs/B1_NIHAI_KAPANIS_DENETIMI.md`); turnuva tekil satırları saklanmamıştır. Bu koşu yeniden başlatılmaz.
-3. **B1 Durumu (Y1 12/12 Bağımsız KABUL; Kalan O2 Tavanları ve Kanıt Notları Kapatıldı — B2 Başlamadı):**
-   - Sonnet'in 4 bağımsız denetim raporu ve ham kanıtları değiştirilmeden `team-b/integration` dalına alındı (`docs/B1_SONNET_BAGIMSIZ_DENETIM.md`, `docs/B1_SON_KABUL_DENETIMI.md`, `docs/B1_NIHAI_KAPANIS_DENETIMI.md`, `docs/B1_SON_KABUL_085db86_DENETIMI.md`).
-   - **Y1 12/12 bağımsız KABUL (`299bb86`)**; O3 ve V4.2 kullanıcı kararları `1ebdb7a` üzerinde düzeltildi. Kalan O2 yapay süre tavanları (`test/tarayici/sunucu_kip.js` içindeki `UI_SAVAS_S` ve `tools/yapit/sandbox_test.js` içindeki `tavanSn` sabitleri) ilerleme/durgunluk temelli bekçilere dönüştürüldü; tarihsel `docs/B0_YAPIT_KANIT/arac/b0_rota.js` değiştirilmedi (yeniden kullanım için `tools/yapit/b0_rota_guncel.js` güncel kopyası oluşturuldu). Kanıtı bulunmayan `1057/1057` ses denetimi beyanı doğrulanmamış olarak işaretlendi.
-   - **D1 Regresyon Kanıtı:** Elle düzenlenmiş `OZET_46_46.txt` kaldırıldı. Neon'un `tam_regresyon.log` ve `tarayici_kalan.log` dosyaları `.gitignore` (`*.log`) kuralı nedeniyle **GitHub deposunda bulunmamaktadır** (depoda yalnızca `docs/B1_FINAL_KANIT/regresyon/` altındaki `.json` ve `.txt` çıktıları yer alır); ilk `sunucu_kip KALDI` özgün logu da aynı dosya adına yapılan sonraki başarılı tekrar tarafından üzerine yazıldığı için erişilememektedir. **Sonnet'in bağımsız tek koşuluk 46/46 koşusu (`docs/B1_NIHAI_KAPANIS_KANIT/veri/d1/ozet.txt`, RC=0, PostgreSQL 7/7) esas alınır**; etkilenen testler (`sunucu_kip.js`, sözdizimi) yeni değişiklik üzerinde tekrar doğrulandı.
-   - `B1-03` (`team-b/codex-tests`, `47c30ae`) ve `d2c80dd` B0 kanıtları entegredir; Opus için B2 girdi paketi hazır (`docs/B2_01_OPUS_DENGE_GIRDILERI.md`). B2 uygulaması B1 kapanışından sonra **Nihai Çalışma Planı V4.2** ile başlatılacaktır.
+## Tamamlanan Fazlar, Kapsam Dışı Maddeler ve Aktif Durum
+1. **Fiziksel Android ve iOS/Safari Testleri (H-7 — KAPSAM DIŞI):** Kullanıcı kararıyla fiziksel Android ve iOS/Safari testleri tamamen kapsam dışıdır (yapılmamıştır ve başarılı sayılmaz). Tarihsel B0 raporlarındaki eski "açık/ertelendi" notları (N2) değiştirilmeden korunur ve bu V4.2 hükmüyle geçersiz kılınır.
+2. **Codex B0 R28/R29 Başlangıç Ölçümü (`d2c80dd` — TAMAMLANDI ve ENTEGRE EDİLDİ):** `docs/B0_R28_R29_KANIT/` değiştirilmeden `team-b/integration` dalına alındı. 5.927.040 savaş (4.838.400 ölçüm + 1.088.640 turnuva sayacı), 320 zorunlu ihlal (R28: 1, R29: 319), 108/108 ham `.json.gz` SHA doğrulaması Sonnet tarafından teyit edildi; turnuva tekil satırları saklanmamıştır. Bu koşu yeniden başlatılmaz.
+3. **B1 — KAPANDI (`6854423463f18d4d544b8460b22f137935c41d5f` / Sonnet `c92b0b4b72c651fae004bff822f56007be89c23f` + GPT onayı):**
+   - Sonnet'in 5 bağımsız denetim raporu ve ham kanıtları değiştirilmeden `team-b/integration` dalına alındı (`docs/B1_SONNET_BAGIMSIZ_DENETIM.md`, `docs/B1_SON_KABUL_DENETIMI.md`, `docs/B1_NIHAI_KAPANIS_DENETIMI.md`, `docs/B1_SON_KABUL_085db86_DENETIMI.md`, `docs/B1_KAPANIS_6854423_DENETIMI.md` — `SHA256_KANIT.txt` 12/12 OK). B1 yeniden açılmaz.
+   - **Notlar (N1–N5):** N1 dış süreç yedek tavanları (`dogrula.mjs` Opus B4, `uret.mjs` Codex B3), N2/N4 tarihsel kayıtlar değiştirilmeden V4.2'ye bağlandı, N3 bu dosyada giderildi, N5 `sunucu_kip_uisavas.json` commit kimliği eksikliği not edildi ve B4'te `sandbox_test.js`/`b0_rota_guncel.js` gerçek uçtan uca koşulacak. `1057/1057` doğrulanmadı.
+   - **D1 Regresyon Kanıtı:** `tam_regresyon.log` ve `tarayici_kalan.log` `.gitignore` (`*.log`) nedeniyle GitHub deposunda bulunmamaktadır; **Sonnet'in bağımsız tek koşuluk 46/46 koşusu (`docs/B1_NIHAI_KAPANIS_KANIT/veri/d1/ozet.txt`, RC=0, PostgreSQL 7/7) esas alınır**.
+4. **B2 — READY (V4.2 Etkin):** Protokol ve ortak kayıtlar `docs/B_KOORDINASYON/` altında yayımlandı. Opus (`team-b/opus-balance`) ve Codex (`team-b/codex-economy`) aynı dondurulmuş `6854423` kaynak tabanından başlar; Neon paralel olarak `team-b/b3-hazirlik` dalında 86/48 varlık bayt doğrulaması ve Çekirdek prototipini yürütür.
 
 
 

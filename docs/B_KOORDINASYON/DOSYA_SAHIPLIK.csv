@@ -1,0 +1,15 @@
+faz,alan,dosya_deseni,tek_sahip,dal,not
+B2-B6,Entegrasyon ve ortak koordinasyon,team-b/integration; docs/B_KOORDINASYON/*,Neon,team-b/integration,Yalnız Neon integration'a merge/push yapar ve ortak koordinasyon kayıtlarını yazar
+B2-B6,Üretilmiş tarayıcı paketleri,oyun-son/js/pk-*.js; oyun-son/css/pk-*.css; oyun-son/index.html (sürüm karmaları); tools/paket/durum.json,Neon,team-b/integration,Alt dallar pk-* ve index.html paket karması commit etmez; yalnız Neon birleşimde üretir
+B2-01,Savaş motoru / AI / denge,oyun-son/shared/battle.js; oyun-son/shared/skills.js; oyun-son/shared/bots.js; oyun-son/shared/paths.js,Opus,team-b/opus-balance,Ortak dosya (content/state/game/world/hero/modes) gerekirse önce Neon sahiplik ataması
+B2-02,Ekonomi / eşya / premium / Köz,oyun-son/shared/items.js; oyun-son/shared/katki.js; oyun-son/shared/economy*; oyun-son/shared/premium*; sunucu ekonomi uçları (atanan),Codex,team-b/codex-economy,Opus savaş kaynaklarına yazmaz; savas_otorite.test.mjs sözleşme güçlendirmesi Codex (Neon onayıyla)
+B2-TEST,Denge koşucu ve fikstürleri,test/denge/*; tools/denge/*; test/pve/*; test/sunucu/*,Codex,team-b/codex-economy,B2 adayında çapraz kontrol ve koşucu desteği; nihai birleşik 54x200 kabul koşusu Sonnet alt ajanı
+B3-HAZIRLIK,86/48 varlık doğrulaması ve Çekirdek prototipi,docs/B_KOORDINASYON_ROL/neon/*; oyun-son/css/*; oyun-son/js/ui-*.js (yalnız hazırlık dalı),Neon,team-b/b3-hazirlik,B2 kabulü olmadan integration'a birleştirilmez
+B3-01,Görsel HUD / UI / CSS (108 ekran),oyun-son/css/*; oyun-son/js/ui-*.js; oyun-son/img/*,Neon,team-b/b3-108-ekran,UI/CSS tek sahibi Neon
+B3-01-SES,Animasyon / efekt / ses olay bağlantıları,oyun-son/js/audio*.js; oyun-son/js/sfx.js; oyun-son/js/p33-canli.js; savaş sahnesi efekt dosyaları (atanan),Opus,team-b/b3-ses-anim,Yalnız Neon tarafından atanan ayrı dosyalarda
+B3-01-TEST,108 ekran gerçek durum fikstür ve otomasyon testleri,test/tarayici/*; tools/kabul/* (N1: uret.mjs uyumu dahil),Codex,team-b/b3-test,Neon'un atadığı test dosyaları; B3 ekran bazlı checkpoint zorunlu
+B4-01,Özel Yapıt paketleme ve H-4 araç düzeltmesi,tools/yapit/* (uzanti_uyarla.py; dogrula.mjs N1 uyumu; sandbox_test.js; b0_rota_guncel.js),Opus,team-b/artifact,B2 sonrası hazırlık serbest; B4 sonrası WAIT_USER_B5 durma kapısı
+B5-01a,Performans ölçümü ve paketleme,tools/paket/*; test/perf/*,Codex,team-b/codex-perf-paket,Yalnız kullanıcının açık 'B5'e geç' komutu sonrası başlar
+B5-01b,İstemci açılış ve çizim optimizasyonu,oyun-son/js/*; oyun-son/css/* (shared/battle.js hariç),Neon,team-b/neon-perf-istemci,Yalnız kullanıcının açık 'B5'e geç' komutu sonrası başlar
+B2-B6-DENETIM,Salt-okunur bağımsız denetim kanıtları,docs/B*_KANIT/* (kendi denetim dalı),Sonnet (Opus alt ajanı),claude/opus-55-developer-prep-5qkdws,Oyun kaynaklarına ve integration'a yazmaz; nihai karar GPT/Dot
+B2-B6-ROL,Rol durum/kanıt kayıtları,docs/B_KOORDINASYON_ROL/<rol>/*,İlgili Rol,Kendi dalı,Ortak DURUM.md'ye eşzamanlı yazma yok; Neon okuyup DURUM.md'yi günceller
