@@ -1,0 +1,185 @@
+{
+ "adimlar": [],
+ "err": [],
+ "s0": {
+  "eqIds": [],
+  "akce": 10101500,
+  "stones": [
+   468,
+   460,
+   460
+  ],
+  "n": 120
+ },
+ "denemeler": [
+  {
+   "id": 1,
+   "box": {
+    "t": "Equip",
+    "w": 72.3,
+    "h": 38
+   },
+   "once": 0,
+   "sonra": 1,
+   "toast": "Equipped."
+  }
+ ],
+ "eqBtn": {
+  "t": "Equip",
+  "w": 72.3,
+  "h": 38
+ },
+ "hedefId": "1",
+ "kusan": {
+  "sonra": [
+   1
+  ],
+  "hedefKusanildi": true
+ },
+ "orsTabs": [],
+ "yuk": [
+  {
+   "i": 0,
+   "sonuc": "Success! The item is now +2.",
+   "stones": [
+    [
+     468,
+     460,
+     460
+    ],
+    [
+     468,
+     459,
+     460
+    ]
+   ],
+   "akce": [
+    10101500,
+    10101212
+   ],
+   "pSum": [
+    316,
+    317
+   ]
+  },
+  {
+   "i": 1,
+   "sonuc": "Success! The item is now +3.",
+   "stones": [
+    [
+     468,
+     459,
+     460
+    ],
+    [
+     468,
+     458,
+     460
+    ]
+   ],
+   "akce": [
+    10101212,
+    10100564
+   ],
+   "pSum": [
+    317,
+    318
+   ]
+  },
+  {
+   "i": 2,
+   "sonuc": "Success! The item is now +4.",
+   "stones": [
+    [
+     468,
+     458,
+     460
+    ],
+    [
+     468,
+     457,
+     460
+    ]
+   ],
+   "akce": [
+    10100564,
+    10099412
+   ],
+   "pSum": [
+    318,
+    319
+   ]
+  }
+ ],
+ "lsOnce": {
+  "n": 9,
+  "keys": [
+   "dd_local_world_v2",
+   "dd_fragman:Deneto",
+   "dd_server",
+   "dd_local_world_v2_yedek",
+   "dd_session_v1_local",
+   "dd_kar_onyukle",
+   "dd_lang",
+   "dd_oto_intro",
+   "dd_ntoast"
+  ],
+  "world": 29280
+ },
+ "sonrasiDom": {
+  "btns": [
+   "tkPick:DenetoOrc · Wa",
+   "charCreate:New characterE",
+   "charCreate:New characterE",
+   "tkenter:Enter game"
+  ],
+  "S": false
+ },
+ "birebir": {
+  "lvl": true,
+  "akce": true,
+  "stones": true,
+  "charms": true,
+  "embers": true,
+  "items": true,
+  "heroes": true,
+  "stats": true,
+  "faction": true,
+  "eqIds": true
+ },
+ "farklar": [],
+ "itemSayisi": [
+  120,
+  120
+ ],
+ "eqIds": [
+  [
+   1
+  ],
+  [
+   1
+  ]
+ ],
+ "degerler": [
+  {
+   "id": 1,
+   "p": 4,
+   "b": "a:warrior:0:helm",
+   "g": 1
+  }
+ ],
+ "infoAyni": true,
+ "info": {
+  "A": "+4\nLeather Cap +4 Rare\nLv. 1 · Defense 8\nEquipped by Deneto\nWarrior\n 160\n Bound\n 20\nSub-stats 2\nHP\n+5.7%\n▲\nstrengthened at +3\nCritical\n+2%\n—\n\nOne sub-stat is strengthened at +6\n+3 ✓\n+6\n+9\n\nSet: Leathe",
+  "B": "+4\nLeather Cap +4 Rare\nLv. 1 · Defense 8\nEquipped by Deneto\nWarrior\n 160\n Bound\n 20\nSub-stats 2\nHP\n+5.7%\n▲\nstrengthened at +3\nCritical\n+2%\n—\n\nOne sub-stat is strengthened at +6\n+3 ✓\n+6\n+9\n\nSet: Leathe",
+  "langA": "lang-en",
+  "langB": "lang-en"
+ },
+ "hedefDegisimi": {
+  "eq_once_kusanilan": 1,
+  "pToplamS0": 316,
+  "pToplamA": 319
+ },
+ "lsSonra": 9,
+ "tumuAyni": true
+}

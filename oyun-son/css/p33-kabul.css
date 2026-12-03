@@ -324,28 +324,42 @@ html.lang-en[data-faction] #win .kb-sub { white-space: normal !important; text-o
 html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl b { font-size: 11px !important; letter-spacing: 0 !important; -webkit-line-clamp: 3 !important; }
 html.lang-en.p23[data-faction] #win[data-scr="vs"] .vs2-pl small { -webkit-line-clamp: 3 !important; max-height: 3.8em !important; }
 
-/* ---- B1-01 (H-1, H-2, H-5): Çanta düğme taşması, ≥44×44 CSS px dokunma hedefleri, Başarım/Zafer çakışması ---- */
-/* H-1: Çanta sol paneli görünür pencere yüksekliğine sığar; eylem düğmeleri (Kuşan, Örs'te bas, Parçala, Sat) alt kenarda sabitlenir */
+/* ---- B1-01 (Y1, Y2, Y3, Y4, Y5): Örs yerleşim, H-5 0 çakışma, Çanta bilgi alanı, gerçek .x ≥44, kxEquip ≥44 ---- */
+/* Y3 + H-1: Çanta sol paneli görünür pencere yüksekliğine sığar; .ivbody kayar, .ivacts altta sabit kardeş (metin asla düğme arkasına girmez) */
 #win[data-scr="canta"] #page { display: flex !important; flex-direction: column; overflow: hidden !important; min-height: 0; }
 #win[data-scr="canta"] .ivbag { flex: 1 1 0; min-height: 0; height: 100%; align-items: stretch !important; overflow: hidden; }
-#win[data-scr="canta"] .ivside { display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow: hidden; }
-#win[data-scr="canta"] .ivside .ivinfo { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 0; }
-#win[data-scr="canta"] .ivside .ivacts { position: sticky; bottom: 0; z-index: 3; margin-top: auto; background: var(--a5-bg, #18110c); padding: 6px 0 2px; border-top: 1px solid var(--a5-line, #5e4434); }
+#win[data-scr="canta"] .ivside { display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow: hidden; padding: 6px !important; }
+#win[data-scr="canta"] .ivside .ivinfo { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; overflow: hidden !important; padding: 4px 6px !important; }
+#win[data-scr="canta"] .ivside .ivbody { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 4px; }
+#win[data-scr="canta"] .ivside .ivacts { flex: none; position: static !important; display: grid !important; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 3px !important; padding: 4px 0 0 !important; margin-top: 2px; background: var(--a5-bg, #18110c); border-top: 1px solid var(--a5-line, #5e4434); }
 #win[data-scr="canta"] .ivmain { display: flex; flex-direction: column; min-height: 0; max-height: 100%; overflow-y: auto; }
 @media (max-width: 520px) {
   #win[data-scr="canta"] .ivbag { flex-direction: column; }
   #win[data-scr="canta"] .ivside { flex: 0 1 56%; }
   #win[data-scr="canta"] .ivmain { flex: 1 1 44%; }
 }
-/* H-2: Çanta, Örs ve pencere üst çubuğu dokunma hedefleri en az 44×44 CSS px */
-#win[data-scr="canta"] .ivacts .btn, #win[data-scr="canta"] .ivbulk { min-height: 44px !important; min-width: 44px !important; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
-#win > .frame > header .wclose, #win .wclose { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; box-sizing: border-box; }
+/* H-2 + Y4 + Y5: Çanta, Örs, gerçek #win header .x ve Karakter [data-a="kxEquip"] dokunma hedefleri ≥44×44 CSS px */
+#win[data-scr="canta"] .ivacts .btn, #win[data-scr="canta"] .ivbulk { min-height: 44px !important; min-width: 44px !important; padding: 0 4px !important; font-size: 10px !important; line-height: 1.1; display: inline-flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; }
+#win header .x, #win > .frame > header .x { min-width: 44px !important; min-height: 44px !important; width: 44px !important; height: 44px !important; box-sizing: border-box; }
 #win.icm-var > .frame > header .icm-goz, html.k24[data-faction] #p28bina .icm-goz { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; }
-html.k24[data-faction] #win .ors-grid { width: 156px !important; height: 156px !important; padding: 9px !important; gap: 3px !important; }
+[data-a="kxEquip"], #modal .kx-card .ivacts .btn { min-height: 44px !important; min-width: 44px !important; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+/* Y1: Örs düğmeleri akışta (position:static) — .ors-line/.ors-cost/.arisk asla düğme arkasına girmez; Önizleme kesilmez; tüm hedefler ≥44×44 */
+html.k24[data-faction] #win .ors-l { max-height: 100%; overflow-y: auto; padding-top: 2px !important; padding-bottom: 2px !important; }
+html.k24[data-faction] #win .ors-l .anvil { gap: 1px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+html.k24[data-faction] #win .ors-top { gap: 6px !important; }
+html.k24[data-faction] #win .ors-tgt, html.k24[data-faction] #win .ors-prv { width: 46px !important; height: 46px !important; }
+html.k24[data-faction] #win .ors-grid { width: 140px !important; height: 140px !important; padding: 2px !important; gap: 2px !important; }
+html.k24[data-faction] #win .ors-line, html.k24[data-faction] #win .ors-cost, html.k24[data-faction] #win .arisk { margin: 0 !important; line-height: 1.15 !important; }
 html.k24[data-faction] #win button.ors-c { min-width: 44px !important; min-height: 44px !important; box-sizing: border-box; }
-html[data-faction] #win #anv .ors-btns > .btn.abtn, html[data-faction] #win #anv .ors-pair .btn { min-height: 44px !important; height: 44px !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+html.k24[data-faction] #win .ors-l .anvil .ors-btns { position: static !important; background: none !important; padding: 2px 0 0 !important; gap: 4px !important; width: 100% !important; max-width: 100%; box-sizing: border-box; }
+html[data-faction] #win #anv .ors-btns > .btn.abtn { flex: 1.15 1 0 !important; width: auto !important; min-width: 72px !important; min-height: 44px !important; height: 44px !important; padding: 0 6px !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
+html[data-faction] #win #anv .ors-pair { flex: 1.85 1 0 !important; display: flex; gap: 4px !important; min-width: 0; }
+html[data-faction] #win #anv .ors-pair .btn { flex: 1 1 0 !important; width: auto !important; min-width: 54px !important; min-height: 44px !important; height: 44px !important; padding: 0 4px !important; font-size: 10.5px !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
 html.k24[data-faction] #win .ors-r .ivg { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important; }
 html.k24[data-faction] #win .ors-r .ivc { min-width: 44px !important; min-height: 44px !important; }
-/* H-5: Savaş sonuç ekranında Başarım/Seviye şeridi ZAFER başlığının üstüne binmez, alt kenara alınır */
-.p33-serit.savas-altta { top: auto !important; bottom: calc(var(--sab, 0px) + 12px); }
+/* Y2 + Y3: Başarım/Seviye şeridi savaş sonuç ekranında sol-üst boş köşede sabit (880/667/412 animasyon dahil 0 çakışma); açık pencerede alt kenarda (zaten açık şeritler dahil) */
+@keyframes p33-serit-sabit { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+.p33-serit.savas-altta, body:has(.p25bres) .p33-serit { top: calc(var(--sat, 0px) + 4px) !important; left: calc(var(--sal, 0px) + 10px) !important; right: auto !important; bottom: auto !important; translate: none !important; padding: 4px 14px !important; animation: p33-serit-sabit 2.3s ease forwards !important; }
+.p33-serit.pencere-altta, body:has(#win:not([hidden])) .p33-serit:not(.savas-altta) { top: auto !important; bottom: calc(var(--sab, 0px) + 4px) !important; padding: 3px 18px !important; animation: p33-serit-sabit 2.3s ease forwards !important; }
+
 

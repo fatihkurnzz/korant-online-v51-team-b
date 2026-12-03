@@ -1,14 +1,13 @@
-// Test bekçisi (docs/fable/regresyon/DUZELTME.md): duvar saati sınırı YERİNE CPU süresi sınırı + ilerleme bekçisi.
-// Kullanım: node test/bekci.mjs --cpu <CPU-sn> [--durgun <sn>=120] [--tavan <sn>=3600] [--ad <ad>] -- komut arg...
-//  - CPU sınırı: komut bir alt kabukta `ulimit -t <CPU-sn>` ile çalışır (RLIMIT_CPU; yükten bağımsız, sonsuz döngüyü yakalar).
+// Test bekçisi (docs/B_SURE_KISITI_KALICI_KARAR.md): sabit toplam süre ve sabit CPU sınırı varsayılan kapalıdır (--cpu 0 --tavan 0).
+// Kullanım: node test/bekci.mjs [--cpu <CPU-sn>=0] [--durgun <sn>=120] [--tavan <sn>=0] [--ad <ad>] -- komut arg...
 //  - Bekçi: komutun ÇIKTISI (bayt) VE süreç grubunun CPU sayacı (/proc/*/stat utime+stime) birlikte <durgun> sn ilerlemezse
 //    "ASKI" der; kanıt yazar (son ilerleme anı, son çıktı satırları, süreçlerin durum/wchan'ı, node süreçlerinden JS yığını
 //    raporu: --report-on-signal SIGUSR2) ve grubu öldürür (çıkış 124).
 //  - Yavaş ama ilerleyen test öldürülmez: yükte CPU payı düşük olsa da CPU sayacı ilerler.
-//  - <tavan> yalnız yedek duvar saati sınırıdır (çok geniş); aşılırsa "TAVAN (yedek)" (çıkış 124).
+//  - --cpu ve --tavan yalnızca açıkça > 0 verilirse etkinleşir.
 // Komutun stdout/stderr'i olduğu gibi aktarılır; bekçi kendi satırlarını stderr'e "BEKCI " önekiyle yazar.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
-const a = process.argv.slice(2), ayrac = a.indexOf('--'); if (ayrac < 0) { console.error('kullanım: bekci.mjs --cpu N [--durgun S] [--tavan T] [--ad AD] -- komut ...'); process.exit(2); }
+const a = process.argv.slice(2), ayrac = a.indexOf('--'); if (ayrac < 0) { console.error('kullanım: bekci.mjs [--cpu 0] [--durgun S] [--tavan 0] [--ad AD] -- komut ...'); process.exit(2); }
 const opt = {}; for (let i = 0; i < ayrac; i += 2) opt[a[i].replace(/^--/, '')] = a[i + 1];
 const komut = a.slice(ayrac + 1), CPU = opt.cpu !== undefined ? +opt.cpu : 0, DURGUN = +(opt.durgun || 120), TAVAN = opt.tavan !== undefined ? +opt.tavan : 0, AD = opt.ad || path.basename(komut.at(-2) || komut[0] || '?');
 const HZ = 100; // /proc stat saat tıkı (Linux varsayılan USER_HZ)

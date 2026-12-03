@@ -21,24 +21,22 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 3. Test koşucularında (`test/calistir.sh`, `test/bekci.mjs`, `test/denge/kabul.py`) yapay duvar saati tavanı ve sabit CPU sınırı yoktur (`--cpu 0 --tavan 0`); yalnızca gerçek kilitlenmeleri yakalayan ilerleme/durgunluk bekçisi (`--durgun` / `--stall`) korunur.
 4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı (Sv12–65, 54 seviye), tohum sayıları (200 bağımsız tohum), kabul ölçütleri; A ve B ekiplerinin bağımsızlığı; diğer görev/faz onay kuralları.
 
-## KALICI GÖREV VE YETKİ DAĞILIMI (28.11 — TARİHSEL A/OPUS KAYDI; B EKİBİNDE `docs/B_GOREV_MATRISI.md` GEÇERLİDİR)
-**Opus:** B Ekibinde `B2-01` ve `B5-01` tek yazarıdır (ana entegrasyon yetkisi B Ekibinde tek entegratör **Neon**'dadır; bkz. `docs/B_GOREV_MATRISI.md`). Sonnet'e devredildiğinde kalite, doğruluk veya güvenilirlik kaybı oluşabilecek işleri bizzat yapar.
-**Sonnet:** Opus'un alt ajanı ve bağımsız doğrulayıcıdır: araştırma, dosya inceleme, hata tespiti, test, simülasyon, görsel denetim, ekran görüntüsü, performans ölçümü, karşılaştırma, dokümantasyon, raporlama. **Oyun kodunu ve verilerini değiştiremez**; yalnız izole çalışma ortamında geçici test/ölçüm betikleri yazabilir.
+## B EKİBİ FAZ PLANI — YENİ KALICI KULLANICI KARARI (2026-12-03, YALNIZCA B EKİBİ)
+- **B0–B3:** Mevcut plan korunur.
+- **B4:** Oynanabilir özel Yapıt teslimi, kullanıcının oyunu deneyimlemesi ve istediği düzeltmeler.
+- **B5:** Performans ve optimizasyon (kullanıcı B4'ü onaylamadan kapsamlı optimizasyon başlamaz; oynanabilirlik için zorunlu performans düzeltmeleri istisnadır).
+- **B6:** Nihai bağımsız denetim ve kabul.
+- A takımının planına dokunulmaz.
 
-Çalışma kuralları:
-- Her görev, kalite ve doğrulama maliyeti dikkate alınarak işi eşdeğer kalitede yapabilecek en düşük maliyetli modele atanır.
-- Sonnet ana oyun deposunu doğrudan değiştiremez. Nihai değişiklik, entegrasyon, düzeltme, geri alma, kabul ve ret yetkisi yalnız Opus'tadır.
-- Opus, Sonnet'e gerekli bağlamı, görev tanımını, ilgili dosyaları, kullanıcı kararlarını, kabul ölçütlerini ve yetki sınırlarını eksiksiz aktarır.
-- Bağımsız görevler paralel yürütülür; dosya, veri ve işlem çakışması önlenir.
-- Sonnet'in sonuçları Opus doğrulamadan kabul edilmez.
-- Aynı görevde en fazla 2 ret/düzeltme turu. İkinci turda da ölçütler karşılanmazsa Opus işi bizzat devralır ya da gerekirse kullanıcıya bildirir.
-- Alt ajan kullanımı ve risksiz testler için GENEL İZİN vardır; her seferinde onay istenmez.
-- **Kullanıcı onayı gerekenler:** yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler, onaylanmış ürün kararlarının değiştirilmesi. Kullanıcının dış araçlarla onayladığı görsel, ses, tasarım ve bağımsız denetim çıktıları da onaylanmış ürün kararıdır; onaysız değiştirilmez.
-- Model kimlikleri her görev başında doğrulanır (`get_session`). Belirtilen model yerine kullanıcıdan habersiz başka model kullanılmaz. Hedef model kota/erişim nedeniyle kullanılamıyorsa sessizce başka modele geçilmez: görev durdurulur, kullanıcıya bildirilir; etkilenmeyen bağımsız görevler sürer.
-- Tamamlanan işler, değişiklikler, test sonuçları ve devam noktaları `docs/DEVAM_DURUMU.md` dosyasına kaydedilir; limit sonrası gereksiz tekrar yapılmadan oradaki son noktadan devam edilir.
-- Kota tasarrufu için kalite, güvenlik, test kapsamı veya kabul standartları düşürülemez.
-- Eski kurallarla çelişkide BU BÖLÜM geçerlidir ("ajanları yalnız kullanıcı isterse kullan", "onaysız test yapma / TEST YAPMA", "Sonnet'le riskli iş yapma", "iş bitince yayımla", Fable'a ait notlar tarihsel kayıttır). Devam eden işler gereksiz kesilmez. Üç dakika (180 sn) süre kısıtı KALDIRILDI (aşağıdaki KALICI KULLANICI KARARI).
-- Temel ilke: Sonnet'in Opus kadar iyi yapabileceği risksiz işleri Sonnet, kalan her şeyi Opus yapar; Opus süreci yönetir, doğrular, entegre eder.
+## B EKİBİ YETKİ VE ÇALIŞMA KURALLARI (2026-12-03 — TARİHSEL 28.11 A/OPUS KURALLARI B EKİBİNDE GEÇERLİ DEĞİLDİR)
+- **Tek Entegratör (Neon):** B Ekibinin tek entegratörü ve `team-b/integration` tek yazarı **Neon**'dur. Nihai entegrasyon, dal birleştirme ve matris güncellemesi Neon sorumluluğundadır.
+- **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4/B6` Yapıt paketleme tek yazarıdır.
+- **Sonnet:** Opus'un alt ajanı ve bağımsız doğrulayıcıdır. Ana oyun deposunu doğrudan değiştiremez; bağımsız denetim raporları, ham verileri ve ekran görüntüleri Neon tarafından `team-b/integration`'a alınır.
+- **Codex:** `B1-03`, `B2-02` ve `B5` paket/performans tek yazarıdır.
+- **Gemini:** Bağımsız varlık üreticisidir. **Dot ve GPT-6.2:** Koordinasyon ve denetim görevindedir.
+- **Kullanıcı onayı gerekenler:** faz geçişleri, yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler ve onaylanmış ürün kararlarının değiştirilmesi.
+- **Kayıt ve süreklilik:** Tamamlanan işler, değişiklikler, test sonuçları ve devam noktaları `docs/DEVAM_DURUMU.md` ve `docs/B_GOREV_MATRISI.md` dosyalarına kaydedilir. Kota tasarrufu için kalite, güvenlik, test kapsamı veya kabul standartları düşürülemez.
+- **Çelişki kuralı:** Bu belgenin aşağısındaki 28.11 tarihli eski A/Opus notları yalnızca tarihsel kayıttır ve B Ekibinde geçerli değildir; her çelişkide `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` geçerlidir.
 
 ## SON DURUM (28.11, 25. oturum) — SÜRÜM 42'YE DÖNÜŞ + DEPO TEMİZLİĞİ
 - **Kullanıcı kararı: temel = https://claude.ai/artifact/Xgt9b5UzmwMEXw6U9TVL21** (sürüm 1795763872-a968, 450 dosya) = git'teki v42 (`866dc4d`) ile birebir. `oyun-son/` o duruma döndürüldü: `js/savas3d/` ve `models/b3d/` silindi, combat/world/savas-kamera/savas-birim2d/daylight/engine3d/models.js + p33-kabul.css v42 hâli. **3B savaş Faz 1b artık oyunda YOK** (geçmişte `e9c9b0c`'de; geri istenirse oradan).

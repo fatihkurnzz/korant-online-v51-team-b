@@ -21,8 +21,8 @@ export const KORUNAN = ['Akçe', 'Yakut', 'Başbuğu', 'Başbuğ', 'Otağı', 'O
   'Çavuş', 'Yüzbaşı', 'Binbaşı', 'Şaman Yashka', 'Ugrath', 'Volgar', 'Edran', 'Marven', 'Yashka', 'Korant', 'Ares', 'Kağan', 'Hatun'];
 const AD = new RegExp(KORUNAN.sort((a, b) => b.length - a.length).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gu');
 const TRH = /[çğıöşüÇĞİÖŞÜ]/;
-// Türkçe harfi olmayan Türkçe sözcükler de kalıntıdır ("Seviye ve Statlar" → "Level ve Statlar"): sık bağlaç/terim listesi
-const TRS = /(^|[^\p{L}])(ve|ile|bir|daha|veya|gibi|kadar|sonra|yok|olur|yani|ama|en çok|seviye|seviyede|akçe|savaş|tur|dalga|hak|puan|dakika|dakikada|saat|saatte|kez|kat|raunt|kademe)(?=$|[^\p{L}])/iu;
+// Türkçe harfi olmayan Türkçe sözcükler de kalıntıdır ("Seviye ve Statlar", "Pazara koy"): sık bağlaç/terim listesi
+const TRS = /(^|[^\p{L}_-])(ve|ile|bir|daha|veya|gibi|kadar|sonra|yok|olur|yani|ama|en çok|seviye|seviyede|akçe|savaş|tur|dalga|hak|puan|dakika|dakikada|saat|saatte|kez|kat|raunt|kademe|pazar|pazara|koy)(?=$|[^\p{L}_-])/iu;
 
 const KACIS = { n: '\n', t: '\t', r: '' };
 // ---------- küçük JS sözcük çözümleyici: dizgi, şablon (iç içe), yorum, düzenli ifade ----------
@@ -125,6 +125,15 @@ for (const [p, k] of kayit) {
   const n = KD.dizgi[p] || (k.yer.every(y => dosyaNeden(y.split(':')[0])) ? dosyaNeden(k.yer[0].split(':')[0]) : null);
   if (n) { (sonuc.kapsamDisi[n] ||= []).push(p); continue; }
   sonuc.cevrilmemis.push({ p, yer: k.yer.slice(0, 3), en: k.o });
+}
+// O1: Türkçe sayı eki dizilerinin (DAT/LOC: "+6'ya", "+5'te") dil denetimi olmadan doğrudan şablonlara gömülmesi EN'de Türkçe ek sızdırır
+for (const f of dosyalar('js')) {
+  if (f.startsWith('js/i18n')) continue;
+  const src = readFileSync(join(R, f), 'utf8');
+  for (const m of src.matchAll(/\$\{\s*(DAT|LOC)\s*\[[^\]]+\]\s*\}/g)) {
+    const satir = src.slice(0, m.index).split('\n').length;
+    sonuc.cevrilmemis.push({ p: m[0], yer: [`${f}:${satir}`], en: 'Türkçe ek dizisi (DAT/LOC) dil koruması olmadan şablonda kullanılmış' });
+  }
 }
 const ozet = { toplamParca: toplam, turkceKalan: kayit.size, kapsamDisi: Object.values(sonuc.kapsamDisi).reduce((a, b) => a + b.length, 0),
   kapsamDisiGerekce: Object.fromEntries(Object.entries(sonuc.kapsamDisi).map(([k, v]) => [k, v.length])), cevrilmemis: sonuc.cevrilmemis.length };

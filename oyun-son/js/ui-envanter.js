@@ -28,10 +28,10 @@ export function invGrid(items, { act, sel = null, fill = 0, note = null, empty =
 export function itemCard(it, actions = '', extra = '') {
   if (!it) return '<div class="ivinfo nil"><p class="mut">Bir eşyaya dokun: bilgileri burada açılır.</p></div>';
   const B = itemBase(it.b), eq = equippedIds(S).has(it.id), o = eq ? ownerOf(S, it.id) : null;
-  return `<div class="ivinfo"><div class="ivhead">${ico(it, 'lg')}<div class="grow">${itemLine(it)}</div></div>
+  return `<div class="ivinfo"><div class="ivbody"><div class="ivhead">${ico(it, 'lg')}<div class="grow">${itemLine(it)}</div></div>
     <div class="ivmeta">${o ? `<span class="chip up">${esc(heroName(o))} kuşandı</span>` : '<span class="chip">Boşta</span>'}${B.cls ? `<span class="chip">${B.cls.map(c => CLASSES[c]?.name || c).join(', ')}</span>` : ''}<span class="chip">${ri('akce')} ${fmt(sellPrice(it))}</span>${it.nt ? `<span class="chip ntc" title="Bağlı eşya (görev ödülü ya da hediye): Pazar'a konamaz, başka oyuncuya devredilemez; yalnız Tüccar'a satılır">${ri('lock')} Bağlı</span>` : ''}<span class="chip">${ri('toz')} ${fmt(dustYield(it))}</span></div>
     <div class="esx">${subSection(it)}${setSection(S, it, o, ownIds(S))}</div>
-    ${extra}${actions ? `<div class="ivacts">${actions}</div>` : ''}</div>`;
+    ${extra}</div>${actions ? `<div class="ivacts">${actions}</div>` : ''}</div>`;
 }
 
 // Kuşanılıya göre kıyas (esya-parts.js cmpLine; eski Parti ekranındaki kıyas satırı): ana kahramanın aynı yuvadaki eşyası

@@ -9,7 +9,7 @@ async function zamanli(pr, ms) { let t; try { return await Promise.race([Promise
 
 // bekle({ ad, kosul: async () => truthy, sinyaller: { ad: { oku: async () => sayı|dizgi, esikSn } }, tavanSn, aralikMs, kanit: async () => obje })
 // Dönüş: { tamam, aski, tavan, ad, sure_sn, deger (koşulun son değeri), son_ilerleme: { sinyal: { deger, once_sn } }, iz: [...son 20 örnek], kanit }
-async function bekle({ ad, kosul, sinyaller = {}, tavanSn = 900, aralikMs = 1000, kanit }) {
+async function bekle({ ad, kosul, sinyaller = {}, tavanSn = 0, aralikMs = 1000, kanit }) {
   const t0 = Date.now(), sn = () => +((Date.now() - t0) / 1000).toFixed(1), S = {};
   for (const [k, s] of Object.entries(sinyaller)) S[k] = { deger: undefined, son: Date.now(), esik: s.esikSn, oku: s.oku };
   const iz = []; let deger;
@@ -25,10 +25,10 @@ async function bekle({ ad, kosul, sinyaller = {}, tavanSn = 900, aralikMs = 1000
     }
     iz.push(ornek); if (iz.length > 20) iz.shift();
     const durgun = Object.entries(S).find(([, s]) => (Date.now() - s.son) / 1000 > s.esik);
-    const tavan = sn() > tavanSn;
+    const tavan = tavanSn > 0 && sn() > tavanSn;
     if (durgun || tavan) {
       const son_ilerleme = Object.fromEntries(Object.entries(S).map(([k, s]) => [k, { deger: s.deger ?? null, once_sn: +((Date.now() - s.son) / 1000).toFixed(1), esik_sn: s.esik }]));
-      const r = { tamam: false, aski: !!durgun, tavan: !durgun && tavan, ad, sure_sn: sn(), hukum: durgun ? `ASKI: '${durgun[0]}' ${durgun[1].esik} sn ilerlemedi` : `TAVAN (yedek ${tavanSn} sn) aşıldı; ilerleme sürüyordu`, son_ilerleme, iz };
+      const r = { tamam: false, aski: !!durgun, tavan: !durgun && tavan, ad, sure_sn: sn(), hukum: durgun ? `ASKI: '${durgun[0]}' ${durgun[1].esik} sn ilerlemedi` : `TAVAN (${tavanSn} sn) aşıldı; ilerleme sürüyordu`, son_ilerleme, iz };
       if (kanit) r.kanit = await zamanli(kanit(), 30000).then(v => v === YANITSIZ ? 'kanıt okunamadı (sayfa yanıtsız)' : v);
       return r;
     }
@@ -53,9 +53,8 @@ function kur(p) {
   return I;
 }
 
-// Seçici/koşul beklemesi: sayfa etkinliği (ağ+DOM+kare) durgunSn ilerlemezse askı. Oyun sahnesi sürekli çizdiği için "öğe hiç gelmedi"
-// durumunu ancak tavan yakalar; bu yüzden isteğe bağlı öğeler için seciciler bir LİSTE verilir (akışın olası sonraki durumlarından biri).
-async function secici(p, I, seciciler, { ad, durgunSn = 30, tavanSn = 300 } = {}) {
+// Seçici/koşul beklemesi: sayfa etkinliği (ağ+DOM+kare) durgunSn ilerlemezse askı. Sabit toplam süre tavanı yoktur (tavanSn=0).
+async function secici(p, I, seciciler, { ad, durgunSn = 30, tavanSn = 0 } = {}) {
   const l = [].concat(seciciler);
   const r = await bekle({ ad: ad || l.join(' | '), tavanSn, kosul: () => p.evaluate(l => l.find(s => document.querySelector(s)) || null, l), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: durgunSn } }, kanit: () => I.ekran() });
   return r;
@@ -64,9 +63,8 @@ async function secici(p, I, seciciler, { ad, durgunSn = 30, tavanSn = 300 } = {}
 async function tikla(p, I, seciciler, opt = {}) { const r = await secici(p, I, seciciler, opt); I.son = r; if (!r.tamam) { (I.askilar ||= []).push(r); return null; } await p.evaluate(s => document.querySelector(s)?.click(), r.deger); return r.deger; }
 
 // Savaş sonucu beklemesi (duman, ses+yaratık, kapanış): .p25bres gelene dek; kare sayacı 30 sn YA DA motor saati (engine3d clock.time,
-// oyun saati) 60 sn ilerlemezse ASKI. Motor kare başına en çok 0,05 sn ilerler (engine3d.js realDt tavanı): düşük kare hızında savaş
-// uzun sürer ama ikisi de ilerler — bu yavaşlıktır, askı değil.
-async function savasSonu(p, I, { ad = 'savaş', kareEsik = 30, saatEsik = 60, tavanSn = 900 } = {}) {
+// oyun saati) 60 sn ilerlemezse ASKI. Sabit toplam süre tavanı yoktur (tavanSn=0).
+async function savasSonu(p, I, { ad = 'savaş', kareEsik = 30, saatEsik = 60, tavanSn = 0 } = {}) {
   return bekle({ ad, tavanSn, kosul: () => p.evaluate(() => !!document.querySelector('.p25bres')),
     sinyaller: { kare: { oku: I.kare, esikSn: kareEsik }, motor_saati: { oku: () => p.evaluate(async () => +(await import('/js/engine3d.js')).clock.time.toFixed(2)), esikSn: saatEsik } },
     kanit: () => I.ekran() });

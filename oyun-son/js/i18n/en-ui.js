@@ -1498,6 +1498,8 @@ export const EN_UI = {
   'Sisli hava: başarı şansı {0} yerine {1}.': 'Misty weather: success chance is {1} instead of {0}.',
   'kuşanılı': 'equipped',
   'Basılacak eşya yok.': 'No item to upgrade.',
+  'Pazara koy': 'List on Market',
+  'Pazar yeri': 'Marketplace',
   'En yüksek seviye': 'Max level',
   '+{0} ve üstünde gerekir': 'Needs +{0} or higher',
   'Elinde yok': 'You have none',

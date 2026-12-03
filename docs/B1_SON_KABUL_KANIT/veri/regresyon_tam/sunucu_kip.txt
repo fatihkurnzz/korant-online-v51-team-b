@@ -1,0 +1,108 @@
+{
+ "gecti": true,
+ "kalan": [],
+ "savas": {
+  "ogretici_penceresi": "✕\nOTO savaş\n\nSavaşta sağ alttaki Otomatik düğmesine dokunursan kahramanın yetene",
+  "ogretici_bitti": true,
+  "pve_surucu": {
+   "kor": true,
+   "hamle": 8,
+   "sonuc": "A",
+   "sunucu_sonuc": true,
+   "akce": 137
+  },
+  "pve": {
+   "battle_start": 1,
+   "battle_act": 8,
+   "battle_act_ok": 8,
+   "battle_finish": 1,
+   "battle_finish_ok": 1,
+   "once": {
+    "akce": 1500,
+    "xp": 0,
+    "lvl": 3,
+    "battles": 0,
+    "rating": 1000,
+    "battle": null
+   },
+   "sonra": {
+    "akce": 1637,
+    "xp": 104,
+    "lvl": 3,
+    "battles": 1,
+    "rating": 1000,
+    "battle": null
+   },
+   "sunucu_akce": 1637,
+   "sunucu_xp": 104,
+   "sunucu_savas": 1
+  },
+  "arena_surucu": {
+   "kor": true,
+   "hamle": 14,
+   "sonuc": "B",
+   "sunucu_sonuc": false,
+   "akce": 0
+  },
+  "arena": {
+   "battle_act": 14,
+   "battle_act_ok": 14,
+   "battle_finish": 1,
+   "battle_finish_ok": 1,
+   "puan_once": 1000,
+   "puan_sonra": 1000,
+   "sunucu_puan": 1000,
+   "sunucu_savas_kapandi": true,
+   "sonuc": "B"
+  },
+  "nobet": {
+   "view": {
+    "durum": "reg",
+    "anahtar": [
+     "br",
+     "start",
+     "key",
+     "regAt",
+     "end",
+     "phase",
+     "minute",
+     "waves",
+     "of",
+     "buffs",
+     "boss",
+     "bossReady"
+    ]
+   },
+   "join": [
+    "ok",
+    "start"
+   ],
+   "join_ag": {
+    "n": 1,
+    "ok": 1,
+    "red": []
+   },
+   "savas_hamlesi": "denenmedi (nöbet zamanlanmış başlar; test süresi içinde ortak oda savaşı açılmadı)"
+  }
+ },
+ "ag": {
+  "auth/register": "1/1",
+  "me": "2/2",
+  "nufus": "1/1",
+  "char.create": "1/1",
+  "char.list": "3/3",
+  "support.badge": "2/2",
+  "online.tick": "2/2",
+  "char.select": "2/2",
+  "notif.peek": "5/5",
+  "tut.skip": "1/1",
+  "chat.peek": "10/10",
+  "battle.start": "2/2",
+  "battle.act": "22/22",
+  "battle.finish": "2/2",
+  "arena.list": "1/1",
+  "nobet.view": "1/1",
+  "nobet.join": "1/1"
+ },
+ "err": []
+}

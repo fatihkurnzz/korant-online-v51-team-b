@@ -1,0 +1,8823 @@
+{
+ "race": "ocak",
+ "W": "412",
+ "H": "915",
+ "lang": "tr",
+ "checks": [
+  {
+   "ad": "Çanta penceresi açıldı",
+   "ok": true,
+   "ek": "canta"
+  },
+  {
+   "ad": "Çantada eşya hücresi var",
+   "ok": true,
+   "ek": 120
+  },
+  {
+   "ad": "Eşya seçimi eylem düğmesi gösterdi",
+   "ok": true,
+   "ek": [
+    "Kuşan",
+    "Örs'te bas",
+    "Parçala",
+    "Sat"
+   ]
+  },
+  {
+   "ad": "Çanta eylem düğmeleri ≥44×44",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Çanta eylem düğmeleri (Kuşan/Örs/Sat…) görünür alanda",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Kapat düğmesi ≥44×44 ve görünür",
+   "ok": true,
+   "ek": [
+    {
+     "t": "✕",
+     "w": 44,
+     "h": 44,
+     "x": 341,
+     "y": 836,
+     "b": 880,
+     "r": 385
+    }
+   ]
+  },
+  {
+   "ad": "Kuşan düğmesi dokunulabilir (viewport içinde)",
+   "ok": true,
+   "ek": {
+    "x": 59,
+    "y": 61.3046875,
+    "width": 44,
+    "height": 68.671875
+   }
+  },
+  {
+   "ad": "Kuşanma durumu değişti",
+   "ok": true
+  },
+  {
+   "ad": "Örs \"Bas\" paneli (#anv) açıldı",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Örs düğmeleri ≥44×44",
+   "ok": true,
+   "ek": [
+    {
+     "t": "Onayla",
+     "w": 131,
+     "h": 44,
+     "x": 48,
+     "y": 62,
+     "b": 193,
+     "r": 92
+    },
+    {
+     "t": "İptal",
+     "w": 71.2,
+     "h": 44,
+     "x": 48,
+     "y": 197,
+     "b": 268,
+     "r": 92
+    },
+    {
+     "t": "Önizleme",
+     "w": 71.2,
+     "h": 44,
+     "x": 48,
+     "y": 272,
+     "b": 343,
+     "r": 92
+    }
+   ]
+  },
+  {
+   "ad": "Örs düğmeleri görünür alanda",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Örs eşya hücreleri ≥44×44",
+   "ok": true,
+   "ek": {
+    "n": 110,
+    "kucuk": []
+   }
+  },
+  {
+   "ad": "Örs kapat ≥44×44",
+   "ok": true,
+   "ek": [
+    {
+     "t": "✕",
+     "w": 44,
+     "h": 44,
+     "x": 341,
+     "y": 642,
+     "b": 686,
+     "r": 385
+    }
+   ]
+  },
+  {
+   "ad": "Örs: başarı/maliyet satırları düğmelerin altında kalmıyor",
+   "ok": true,
+   "ek": [
+    {
+     "sel": ".ors-line",
+     "top": 111,
+     "bottom": 295,
+     "h": 184,
+     "btnTop": 62,
+     "kesisir": false,
+     "panelDisi": false,
+     "scrollH": 274,
+     "clientH": 274
+    },
+    {
+     "sel": ".ors-cost",
+     "top": 86,
+     "bottom": 320,
+     "h": 234,
+     "btnTop": 62,
+     "kesisir": false,
+     "panelDisi": false,
+     "scrollH": 274,
+     "clientH": 274
+    },
+    {
+     "sel": ".arisk",
+     "top": 92,
+     "bottom": 314,
+     "h": 222,
+     "btnTop": 62,
+     "kesisir": false,
+     "panelDisi": false,
+     "scrollH": 274,
+     "clientH": 274
+    }
+   ]
+  }
+ ],
+ "err": [],
+ "durum0": {
+  "lvl": 18,
+  "akce": 5051500,
+  "stones": [
+   238,
+   230,
+   230
+  ],
+  "charms": 14,
+  "embers": 13,
+  "inv": [
+   {
+    "id": 1,
+    "b": "a:warrior:0:helm",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 2,
+    "b": "w:sword:0",
+    "p": 1,
+    "g": 0
+   },
+   {
+    "id": 3,
+    "b": "w:sword:1",
+    "p": 5,
+    "g": 1
+   },
+   {
+    "id": 4,
+    "b": "w:axe2:1",
+    "p": 6,
+    "g": 1
+   },
+   {
+    "id": 5,
+    "b": "w:lance:1",
+    "p": 7,
+    "g": 1
+   },
+   {
+    "id": 6,
+    "b": "w:dagger:1",
+    "p": 7,
+    "g": 1
+   },
+   {
+    "id": 7,
+    "b": "w:staff:1",
+    "p": 8,
+    "g": 1
+   },
+   {
+    "id": 8,
+    "b": "w:mace:1",
+    "p": 9,
+    "g": 0
+   },
+   {
+    "id": 9,
+    "b": "w:shield:1",
+    "p": 3,
+    "g": 1
+   },
+   {
+    "id": 10,
+    "b": "a:warrior:1:chest",
+    "p": 4,
+    "g": 1
+   },
+   {
+    "id": 11,
+    "b": "a:rogue:1:gloves",
+    "p": 1,
+    "g": 0
+   },
+   {
+    "id": 12,
+    "b": "j:ear:1",
+    "p": 0,
+    "g": 1
+   },
+   {
+    "id": 13,
+    "b": "j:belt:1",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 14,
+    "b": "j:ring:1",
+    "p": 0,
+    "g": 0
+   },
+   {
+    "id": 15,
+    "b": "j:neck:1",
+    "p": 0,
+    "g": 1
+   },
+   {
+    "id": 16,
+    "b": "u:bataklikmuhru",
+    "p": 8,
+    "g": 2
+   },
+   {
+    "id": 17,
+    "b": "u:seraptigi",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 18,
+    "b": "u:devcekic",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 19,
+    "b": "u:lobocekici",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 20,
+    "b": "u:karakanat",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 21,
+    "b": "u:kitinsiper",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 22,
+    "b": "u:ayazsiperi",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 23,
+    "b": "u:capulcudisi",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 24,
+    "b": "w:mace2:7:1",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 25,
+    "b": "w:mace2:7",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 26,
+    "b": "w:dagger:6",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 27,
+    "b": "w:staff:0",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 28,
+    "b": "w:staff:7",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 29,
+    "b": "w:staff:7:1",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 30,
+    "b": "u:kurtcekici",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 31,
+    "b": "u:bozkurtcekici",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 32,
+    "b": "u:kamtokmagi",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 33,
+    "b": "w:bow:7",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 34,
+    "b": "u:kitinyayi",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 35,
+    "b": "u:tolunyayi",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 36,
+    "b": "w:xbow:7",
+    "p": 1,
+    "g": 1
+   },
+   {
+    "id": 37,
+    "b": "u:lugias",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 38,
+    "b": "u:hanguk",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 39,
+    "b": "u:kutsalasa",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 40,
+    "b": "u:helenid",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 41,
+    "b": "u:erenion",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 42,
+    "b": "u:kanasa",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 43,
+    "b": "u:garp",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 44,
+    "b": "u:lycaonstaff",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 45,
+    "b": "u:lupusstaff",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 46,
+    "b": "u:lobostaff",
+    "p": 1,
+    "g": 2
+   },
+   {
+    "id": 47,
+    "b": "u:ironneck",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 48,
+    "b": "u:ironbelt",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 49,
+    "b": "u:glassbelt",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 50,
+    "b": "u:rol",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 51,
+    "b": "u:rom",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 52,
+    "b": "u:roc",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 53,
+    "b": "u:flamering",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 54,
+    "b": "u:imirring",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 55,
+    "b": "u:warear",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 56,
+    "b": "u:rogear",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 57,
+    "b": "u:mageear",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 58,
+    "b": "u:clericear",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 59,
+    "b": "j:neck:4:2",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 60,
+    "b": "j:neck:5:2",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 61,
+    "b": "j:neck:6:1",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 62,
+    "b": "u:aos",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 63,
+    "b": "u:aod",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 64,
+    "b": "u:aoh",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 65,
+    "b": "u:aomp",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 66,
+    "b": "u:lupuspend",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 67,
+    "b": "u:lobopend",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 68,
+    "b": "u:lycaonpend",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 69,
+    "b": "u:buzkolyesi",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 70,
+    "b": "u:iskolyesi",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 71,
+    "b": "j:neck:6",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 72,
+    "b": "j:neck:7",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 73,
+    "b": "u:sos",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 74,
+    "b": "u:sirtlankupesi",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 75,
+    "b": "u:coc",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 76,
+    "b": "u:kartalkupesi",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 77,
+    "b": "u:lkp",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 78,
+    "b": "u:lillime",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 79,
+    "b": "j:ear:1",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 80,
+    "b": "j:ear:5",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 81,
+    "b": "j:ear:7",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 82,
+    "b": "j:ear:0",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 83,
+    "b": "u:goldear",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 84,
+    "b": "u:eme",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 85,
+    "b": "j:ear:6",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 86,
+    "b": "u:agate",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 87,
+    "b": "j:ear:3:1",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 88,
+    "b": "u:mezarkupesi",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 89,
+    "b": "u:foverin",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 90,
+    "b": "u:kekuri",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 91,
+    "b": "u:elfring",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 92,
+    "b": "j:ring:7",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 93,
+    "b": "u:elfbelt",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 94,
+    "b": "u:judbelt",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 95,
+    "b": "u:beykemeri",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 96,
+    "b": "u:lbol",
+    "p": 2,
+    "g": 2
+   },
+   {
+    "id": 97,
+    "b": "j:belt:2:1",
+    "p": 2,
+    "g": 1
+   },
+   {
+    "id": 98,
+    "b": "u:chitin_w_helm",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 99,
+    "b": "u:chitin_w_chest",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 100,
+    "b": "u:chitin_w_legs",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 101,
+    "b": "u:chitin_w_gloves",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 102,
+    "b": "u:chitin_w_boots",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 103,
+    "b": "u:fplate_w_helm",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 104,
+    "b": "u:fplate_w_chest",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 105,
+    "b": "u:fplate_w_legs",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 106,
+    "b": "u:fplate_w_gloves",
+    "p": 7,
+    "g": 2
+   },
+   {
+    "id": 107,
+    "b": "u:fplate_w_boots",
+    "p": 7,
+    "g": 2
+   }
+  ],
+  "eq": "{\"h0\":{\"cls\":\"warrior\",\"name\":\"Deneto\",\"pts\":{\"str\":0,\"vit\":0,\"dex\":0,\"int\":0,\"mp\":0},\"tree\":{},\"act\":[\"w_k1\"],\"pas\":null,\"eq\":{},\"path\":null,\"pn\":0,\"ppas\":null}}",
+  "hk": [
+   "h0"
+  ]
+ },
+ "canta": {
+  "win": "canta",
+  "hucre": 120,
+  "baslangicKilic": [
+   "Kuşan",
+   "Örs'te bas",
+   "Parçala",
+   "Sat"
+  ],
+  "dugmeler": [
+   "Kuşan",
+   "Örs'te bas",
+   "Parçala",
+   "Sat"
+  ],
+  "act": [
+   {
+    "t": "Kuşan",
+    "w": 68.7,
+    "h": 44,
+    "x": 59,
+    "y": 61,
+    "b": 130,
+    "r": 103
+   },
+   {
+    "t": "Örs'te bas",
+    "w": 68.7,
+    "h": 44,
+    "x": 59,
+    "y": 133,
+    "b": 202,
+    "r": 103
+   },
+   {
+    "t": "Parçala",
+    "w": 68.7,
+    "h": 44,
+    "x": 59,
+    "y": 205,
+    "b": 273,
+    "r": 103
+   },
+   {
+    "t": "Sat",
+    "w": 68.7,
+    "h": 44,
+    "x": 59,
+    "y": 276,
+    "b": 345,
+    "r": 103
+   },
+   {
+    "t": "Toplu sat / parçala",
+    "w": 162.8,
+    "h": 44,
+    "x": 1053,
+    "y": 694,
+    "b": 857,
+    "r": 1097
+   }
+  ],
+  "kucukHedef": [],
+  "sayfaKay": {
+   "sw": 412,
+   "cw": 412
+  },
+  "kusSonrasiPencere": "karakter",
+  "kxCell": true,
+  "eqBtnVar": true,
+  "eqBtnBox": {
+   "x": 89.171875,
+   "y": 247.5,
+   "width": 44,
+   "height": 77
+  },
+  "kus": {
+   "once": "{\"h0\":{\"cls\":\"warrior\",\"name\":\"Deneto\",\"pts\":{\"str\":0,\"vit\":0,\"dex\":0,\"int\":0,\"mp\":0},\"tree\":{},\"act\":[\"w_k1\"],\"pas\":null,\"eq\":{},\"path\":null,\"pn\":0,\"ppas\":null}}",
+   "sonra": "{\"h0\":{\"cls\":\"warrior\",\"name\":\"Deneto\",\"pts\":{\"str\":0,\"vit\":0,\"dex\":0,\"int\":0,\"mp\":0},\"tree\":{},\"act\":[\"w_k1\"],\"pas\":null,\"eq\":{\"wr\":2},\"path\":null,\"pn\":0,\"ppas\":null}}"
+  }
+ },
+ "ors": {
+  "win": "genel",
+  "tabs": [],
+  "anv": true,
+  "grid": [
+   {
+    "t": "14",
+    "w": 44,
+    "h": 44,
+    "x": 209,
+    "y": 135,
+    "b": 179,
+    "r": 253
+   },
+   {
+    "t": "13",
+    "w": 44,
+    "h": 44,
+    "x": 209,
+    "y": 227,
+    "b": 271,
+    "r": 253
+   }
+  ],
+  "gridKucuk": 0,
+  "bindirme": [
+   {
+    "sel": ".ors-line",
+    "top": 111,
+    "bottom": 295,
+    "h": 184,
+    "btnTop": 62,
+    "kesisir": false,
+    "panelDisi": false,
+    "scrollH": 274,
+    "clientH": 274
+   },
+   {
+    "sel": ".ors-cost",
+    "top": 86,
+    "bottom": 320,
+    "h": 234,
+    "btnTop": 62,
+    "kesisir": false,
+    "panelDisi": false,
+    "scrollH": 274,
+    "clientH": 274
+   },
+   {
+    "sel": ".arisk",
+    "top": 92,
+    "bottom": 314,
+    "h": 222,
+    "btnTop": 62,
+    "kesisir": false,
+    "panelDisi": false,
+    "scrollH": 274,
+    "clientH": 274
+   }
+  ],
+  "kucukHedef": [],
+  "risk": "Başarısız olursa yalnızca taş ve akçe gider.",
+  "onayDis": false,
+  "line": "Kısa Kılıç +1 → +2 · %100 Başarı",
+  "listeN": 110,
+  "yukselt": [
+   {
+    "i": 0,
+    "stones": [
+     [
+      238,
+      230,
+      230
+     ],
+     [
+      237,
+      230,
+      230
+     ]
+    ],
+    "akce": [
+     5051500,
+     5051356
+    ],
+    "inv0": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ],
+    "inv1": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 2,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ]
+   },
+   {
+    "i": 1,
+    "stones": [
+     [
+      237,
+      230,
+      230
+     ],
+     [
+      236,
+      230,
+      230
+     ]
+    ],
+    "akce": [
+     5051356,
+     5051032
+    ],
+    "inv0": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 2,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ],
+    "inv1": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 3,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ]
+   },
+   {
+    "i": 2,
+    "stones": [
+     [
+      236,
+      230,
+      230
+     ],
+     [
+      235,
+      230,
+      230
+     ]
+    ],
+    "akce": [
+     5051032,
+     5050456
+    ],
+    "inv0": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 3,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ],
+    "inv1": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 4,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ]
+   },
+   {
+    "i": 3,
+    "stones": [
+     [
+      235,
+      230,
+      230
+     ],
+     [
+      234,
+      230,
+      230
+     ]
+    ],
+    "akce": [
+     5050456,
+     5049556
+    ],
+    "inv0": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 4,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ],
+    "inv1": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 5,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ]
+   },
+   {
+    "i": 4,
+    "stones": [
+     [
+      234,
+      230,
+      230
+     ],
+     [
+      232,
+      230,
+      230
+     ]
+    ],
+    "akce": [
+     5049556,
+     5048260
+    ],
+    "inv0": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 5,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ],
+    "inv1": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 6,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ]
+   },
+   {
+    "i": 5,
+    "stones": [
+     [
+      232,
+      230,
+      230
+     ],
+     [
+      229,
+      230,
+      230
+     ]
+    ],
+    "akce": [
+     5048260,
+     5046496
+    ],
+    "inv0": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 6,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ],
+    "inv1": [
+     {
+      "id": 1,
+      "b": "a:warrior:0:helm",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 2,
+      "b": "w:sword:0",
+      "p": 7,
+      "g": 0
+     },
+     {
+      "id": 3,
+      "b": "w:sword:1",
+      "p": 5,
+      "g": 1
+     },
+     {
+      "id": 4,
+      "b": "w:axe2:1",
+      "p": 6,
+      "g": 1
+     },
+     {
+      "id": 5,
+      "b": "w:lance:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 6,
+      "b": "w:dagger:1",
+      "p": 7,
+      "g": 1
+     },
+     {
+      "id": 7,
+      "b": "w:staff:1",
+      "p": 8,
+      "g": 1
+     },
+     {
+      "id": 8,
+      "b": "w:mace:1",
+      "p": 9,
+      "g": 0
+     },
+     {
+      "id": 9,
+      "b": "w:shield:1",
+      "p": 3,
+      "g": 1
+     },
+     {
+      "id": 10,
+      "b": "a:warrior:1:chest",
+      "p": 4,
+      "g": 1
+     },
+     {
+      "id": 11,
+      "b": "a:rogue:1:gloves",
+      "p": 1,
+      "g": 0
+     },
+     {
+      "id": 12,
+      "b": "j:ear:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 13,
+      "b": "j:belt:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 14,
+      "b": "j:ring:1",
+      "p": 0,
+      "g": 0
+     },
+     {
+      "id": 15,
+      "b": "j:neck:1",
+      "p": 0,
+      "g": 1
+     },
+     {
+      "id": 16,
+      "b": "u:bataklikmuhru",
+      "p": 8,
+      "g": 2
+     },
+     {
+      "id": 17,
+      "b": "u:seraptigi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 18,
+      "b": "u:devcekic",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 19,
+      "b": "u:lobocekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 20,
+      "b": "u:karakanat",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 21,
+      "b": "u:kitinsiper",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 22,
+      "b": "u:ayazsiperi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 23,
+      "b": "u:capulcudisi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 24,
+      "b": "w:mace2:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 25,
+      "b": "w:mace2:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 26,
+      "b": "w:dagger:6",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 27,
+      "b": "w:staff:0",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 28,
+      "b": "w:staff:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 29,
+      "b": "w:staff:7:1",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 30,
+      "b": "u:kurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 31,
+      "b": "u:bozkurtcekici",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 32,
+      "b": "u:kamtokmagi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 33,
+      "b": "w:bow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 34,
+      "b": "u:kitinyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 35,
+      "b": "u:tolunyayi",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 36,
+      "b": "w:xbow:7",
+      "p": 1,
+      "g": 1
+     },
+     {
+      "id": 37,
+      "b": "u:lugias",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 38,
+      "b": "u:hanguk",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 39,
+      "b": "u:kutsalasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 40,
+      "b": "u:helenid",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 41,
+      "b": "u:erenion",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 42,
+      "b": "u:kanasa",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 43,
+      "b": "u:garp",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 44,
+      "b": "u:lycaonstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 45,
+      "b": "u:lupusstaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 46,
+      "b": "u:lobostaff",
+      "p": 1,
+      "g": 2
+     },
+     {
+      "id": 47,
+      "b": "u:ironneck",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 48,
+      "b": "u:ironbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 49,
+      "b": "u:glassbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 50,
+      "b": "u:rol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 51,
+      "b": "u:rom",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 52,
+      "b": "u:roc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 53,
+      "b": "u:flamering",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 54,
+      "b": "u:imirring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 55,
+      "b": "u:warear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 56,
+      "b": "u:rogear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 57,
+      "b": "u:mageear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 58,
+      "b": "u:clericear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 59,
+      "b": "j:neck:4:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 60,
+      "b": "j:neck:5:2",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 61,
+      "b": "j:neck:6:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 62,
+      "b": "u:aos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 63,
+      "b": "u:aod",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 64,
+      "b": "u:aoh",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 65,
+      "b": "u:aomp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 66,
+      "b": "u:lupuspend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 67,
+      "b": "u:lobopend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 68,
+      "b": "u:lycaonpend",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 69,
+      "b": "u:buzkolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 70,
+      "b": "u:iskolyesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 71,
+      "b": "j:neck:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 72,
+      "b": "j:neck:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 73,
+      "b": "u:sos",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 74,
+      "b": "u:sirtlankupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 75,
+      "b": "u:coc",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 76,
+      "b": "u:kartalkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 77,
+      "b": "u:lkp",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 78,
+      "b": "u:lillime",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 79,
+      "b": "j:ear:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 80,
+      "b": "j:ear:5",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 81,
+      "b": "j:ear:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 82,
+      "b": "j:ear:0",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 83,
+      "b": "u:goldear",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 84,
+      "b": "u:eme",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 85,
+      "b": "j:ear:6",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 86,
+      "b": "u:agate",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 87,
+      "b": "j:ear:3:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 88,
+      "b": "u:mezarkupesi",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 89,
+      "b": "u:foverin",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 90,
+      "b": "u:kekuri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 91,
+      "b": "u:elfring",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 92,
+      "b": "j:ring:7",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 93,
+      "b": "u:elfbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 94,
+      "b": "u:judbelt",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 95,
+      "b": "u:beykemeri",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 96,
+      "b": "u:lbol",
+      "p": 2,
+      "g": 2
+     },
+     {
+      "id": 97,
+      "b": "j:belt:2:1",
+      "p": 2,
+      "g": 1
+     },
+     {
+      "id": 98,
+      "b": "u:chitin_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 99,
+      "b": "u:chitin_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 100,
+      "b": "u:chitin_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 101,
+      "b": "u:chitin_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 102,
+      "b": "u:chitin_w_boots",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 103,
+      "b": "u:fplate_w_helm",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 104,
+      "b": "u:fplate_w_chest",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 105,
+      "b": "u:fplate_w_legs",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 106,
+      "b": "u:fplate_w_gloves",
+      "p": 7,
+      "g": 2
+     },
+     {
+      "id": 107,
+      "b": "u:fplate_w_boots",
+      "p": 7,
+      "g": 2
+     }
+    ]
+   }
+  ]
+ }
+}

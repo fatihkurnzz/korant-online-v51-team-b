@@ -3,11 +3,11 @@
 **Tarih:** 2026-12-03 (UTC)  
 **Doğrulanan Kaynak:** Motor 91 / `3a070cd4a05a554b57648dc18035d46169951b74` (`v51-kapanis-2026-12-02`, değiştirilmemiş oyun kaynağı)  
 **Ortam:** Ubuntu 24.04 bulut VM (`Node v22.23.5`, `Python 3.12.16`, `ffmpeg 6.1.1-3ubuntu5`, `PostgreSQL 16`, Playwright Chromium)  
-**Sonuç:** **45/47 GEÇTİ**, **2/47 KALDI** (`v51_ses_yaratik` `sancak` ve `ocak`)
+**Sonuç:** **44/46 gerçek kabul kapısı GEÇTİ**, **2/46 KALDI** (`v51_ses_yaratik` `sancak` ve `ocak`); ek olarak **1 bilgilendirme raporu** (`icerik/en_anahtar (rapor)` — başarısızlık kapısı değildir, önceki "45/47" sayımında satır olarak dahil edilmişti). Not: `guvenlik.test` içinde `DATABASE_URL` tanımlı olmadığında 1 PostgreSQL alt testi `SKIP` olur; PostgreSQL katmanı `Sunucu + PostgreSQL (7 test)` ile ayrı doğrulanmıştır.
 
 ---
 
-## 1. Bölüm 1 — Tarayıcı Dışı Tam Paket (`bash test/calistir.sh`, 38/38 GEÇTİ)
+## 1. Bölüm 1 — Tarayıcı Dışı Tam Paket (`bash test/calistir.sh`, 37/37 gerçek kabul kapısı GEÇTİ + 1 bilgilendirme raporu)
 
 ```text
 Sözdizimi (240 dosya)                       GECTI

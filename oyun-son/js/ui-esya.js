@@ -17,27 +17,30 @@ import { ZONES, MOBS, zoneMobs, mobStages, mobClass, mobElements, mobRes, MOB_RE
 import { equippedIds, itemOf, ownerOf } from '../shared/hero.js';
 import { ri } from './icons.js';
 import { RULES } from '../shared/rules.js';
+import { lang } from './i18n.js';
 
 // ======================= Örs: Bas =======================
 const UP = { id: null, charm: false, ember: false, busy: false, last: null };
 export const resetUp = () => { UP.last = null; };
 const sorted = () => { const eq = equippedIds(S); return [...S.items].sort((a, b) => (eq.has(b.id) - eq.has(a.id)) || (b.g - a.g) || (itemBase(b.b).tier - itemBase(a.b).tier) || (b.p - a.p)); };
-// Türkçe ekler: "+6'ya düşer", "+5'te kalır"
+// Türkçe ekler yalnız TR'de uygulanır; EN'de yalın sayı (+6, +5) döner (O1)
 const DAT = ["0'a", "1'e", "2'ye", "3'e", "4'e", "5'e", "6'ya", "7'ye", "8'e", "9'a", "10'a"], LOC = ["0'da", "1'de", "2'de", "3'te", "4'te", "5'te", "6'da", "7'de", "8'de", "9'da", "10'da"];
+const dat = n => (lang() === 'tr' ? (DAT[n] ?? String(n)) : String(n));
+const loc = n => (lang() === 'tr' ? (LOC[n] ?? String(n)) : String(n));
 // Seçili sarf malzemelerinden bu denemede gerçekten kullanılabilecek olanlar (sunucu da aynı koşulları arar)
 const flags = it => ({ charm: UP.charm && S.charms > 0 && it.p > SAFE_PLUS, ember: UP.ember && (S.embers || 0) > 0 && UP_CHANCE[it.p] < 1 });
 const OUT = {
   ok: r => `Başarılı! Eşya +${r.plus} oldu.`,
-  fail: r => `Başarısız. Eşyan +${LOC[r.plus]} duruyor; yalnızca taş ve akçe gitti.`,
-  drop: r => `Başarısız: eşya +${r.from} seviyesinden +${DAT[r.plus]} düştü.`,
-  break: r => `Kırılma! Eşya +${r.from} seviyesinden +${DAT[r.plus]} döndü.`,
-  safe: r => `Başarısız, ama Uğur Muskası korudu: eşyan +${LOC[r.plus]} kaldı.`,
+  fail: r => `Başarısız. Eşyan +${loc(r.plus)} duruyor; yalnızca taş ve akçe gitti.`,
+  drop: r => `Başarısız: eşya +${r.from} seviyesinden +${dat(r.plus)} düştü.`,
+  break: r => `Kırılma! Eşya +${r.from} seviyesinden +${dat(r.plus)} döndü.`,
+  safe: r => `Başarısız, ama Uğur Muskası korudu: eşyan +${loc(r.plus)} kaldı.`,
 };
 const OUT_ICON = { ok: 'forge', fail: 'shatter', drop: 'shatter', break: 'shatter', safe: 'charm' };
 function oddsHtml(it, f) {
   const fog = fogNow(now()), o = upOdds(it, { ...f, fog }), p = it.p; // sisli havada başarı şansı artar (realm.js; sunucu da aynı tabloyu kullanır)
   const cell = (cls, v, name, note) => v > 0 ? `<div class="od ${cls}" style="flex-grow:${Math.max(0.1, v)}"><b>${pct(v)}</b><small>${name}</small><em>${note}</em></div>` : '';
-  return `<div class="odds">${cell('ok', o.ok, 'Başarı', `+${p + 1} olur`)}${cell(o.safe ? 'safe' : 'stay', o.stay, o.safe ? 'Korunur' : 'Başarısız', `+${LOC[p]} kalır`)}${cell('drop', o.drop, 'Seviye kaybı', `+${DAT[Math.max(SAFE_PLUS, p - 1)]} düşer`)}${cell('brk', o.brk, 'Kırılma', `+${DAT[SAFE_PLUS]} döner`)}</div>${fog && o.ok > upOdds(it, f).ok ? `<p class="fogn">Sisli hava: başarı şansı ${pct(upOdds(it, f).ok)} yerine ${pct(o.ok)}.</p>` : ''}`;
+  return `<div class="odds">${cell('ok', o.ok, 'Başarı', `+${p + 1} olur`)}${cell(o.safe ? 'safe' : 'stay', o.stay, o.safe ? 'Korunur' : 'Başarısız', `+${loc(p)} kalır`)}${cell('drop', o.drop, 'Seviye kaybı', `+${dat(Math.max(SAFE_PLUS, p - 1))} düşer`)}${cell('brk', o.brk, 'Kırılma', `+${dat(SAFE_PLUS)} döner`)}</div>${fog && o.ok > upOdds(it, f).ok ? `<p class="fogn">Sisli hava: başarı şansı ${pct(upOdds(it, f).ok)} yerine ${pct(o.ok)}.</p>` : ''}`;
 }
 
 

@@ -27,8 +27,8 @@ node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && s
 # 3) V49/A01 kabul testleri (tek kök)
 # Süre sınırı DUVAR SAATİ DEĞİL (docs/fable/regresyon/SURE_ASIMI_KOK_NEDEN.md, DUZELTME.md): test/bekci.mjs komutu alt kabukta
 # `ulimit -t <CPU-sn>` ile koşturur (yükten bağımsız; sonsuz döngüyü yakalar) ve çıktı VE CPU sayacı BEKCI_DURGUN sn (varsayılan 120)
-# birlikte ilerlemezse "ASKI" der (kanıt: son ilerleme anı, son çıktı, süreç durumu/wchan, JS yığını) ve öldürür. Duvar saati tavanı
-# (3600 sn) yalnız yedektir. CPU sınırları ölçülen CPU'nun ≥ 3 katı: PvP matrisi 125 CPU-sn → 400; diğerleri ≤ 3 CPU-sn → 60.
+# birlikte ilerlemezse "ASKI" der (kanıt: son ilerleme anı, son çıktı, süreç durumu/wchan, JS yığını) ve öldürür.
+# Kalıcı kullanıcı kararı (docs/B_SURE_KISITI_KALICI_KARAR.md): sabit duvar saati ve sabit CPU sınırı yoktur (--cpu 0 --tavan 0).
 BEKCI="node $KOK/test/bekci.mjs"; BD="${BEKCI_DURGUN:-120}"
 for t in KORANT_V22_ORS_TEST KORANT_V23_XP_RULE_TEST KORANT_V23_XP_BATTLE_TEST KORANT_V32_HISAR_SINIR_TEST KORANT_V33_KRISTAL_TEST KORANT_V34_KRISTAL_TEKNIK_TEST KORANT_V35_KRISTAL_MULTI_ROOM_TEST KORANT_V36_EKONOMI_TEST KORANT_V11_PVP_DISPATCH; do
   FIXED=1 $BEKCI --cpu 0 --durgun $BD --tavan 0 --ad $t -- $NODE "$KOK/test/kabul/a01/TESTLER/$t.mjs" "$OYUN" >"$LOG/$t.log" 2>&1 && sonuc "$t" GECTI || sonuc "$t" KALDI
