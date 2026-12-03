@@ -1,7 +1,6 @@
-> **B Ekibi Protokol Notu (2026-12-03):** Bu dosyanın 28.11 tarihli bölümleri önceki depodaki tarihsel kayıttır. **B Ekibi aktif yetki ve görev dağılımı `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` ile yönetilir:**
+> **B Ekibi Protokol Notu (2026-12-03 — Nihai Çalışma Planı V4.2):** Bu dosyanın 28.11 tarihli bölümleri önceki depodaki tarihsel kayıttır. **B Ekibi aktif yetki ve görev dağılımı `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` ile yönetilir:**
 > - **Neon:** Tek entegratör (`team-b/integration` tek yazarı) ve `B1`, `B3`, `B5-01b` (istemci optimizasyonu) geliştiricisi.
-> - **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarı.
-> - **Sonnet (ayrı oturum):** B ekibinde Opus'tan ayrı oturumda çalışan bağımsız doğrulayıcı ve kabul denetçisidir.
+> - **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarı. **Sonnet**, Opus tarafından kendi alt ajanı olarak yönetilen bağımsız doğrulayıcıdır (ayrı Sonnet oturumu yoktur).
 > - **Codex:** `B1-03`, `B2-02` (ekonomi/Köz) ve `B5-01a` (paket/performans ölçümü) tek yazarı.
 > - **Gemini:** Bağımsız varlık üreticisi. **Dot ve GPT-6.2:** Koordinasyon ve denetim.
 > - **A ve B ekipleri tamamen bağımsızdır.**
@@ -22,22 +21,22 @@ Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı**
 3. Test koşucularında (`test/calistir.sh`, `test/bekci.mjs`, `test/denge/kabul.py`, `test/tarayici/ilerleme.js`) yapay duvar saati tavanı ve sabit CPU sınırı yoktur (`--cpu 0 --tavan 0`, `tavanSn = 0`); yalnızca gerçek kilitlenmeleri yakalayan ilerleme/durgunluk bekçisi (`--durgun` / `--stall` / `durgunSn`) korunur.
 4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı (Sv12–65, 54 seviye), tohum sayıları (200 bağımsız tohum), kabul ölçütleri; A ve B ekiplerinin bağımsızlığı.
 
-## B EKİBİ FAZ PLANI — KALICI KULLANICI KARARI (2026-12-03, YALNIZCA B EKİBİ)
+## B EKİBİ FAZ PLANI — NİHAİ ÇALIŞMA PLANI V4.2 (2026-12-03, YALNIZCA B EKİBİ)
 - **B0–B3:** Mevcut plan korunur.
-- **B4:** Oynanabilir özel Yapıt teslimi ve ekip oynanabilirlik kabulü (`B4-01`).
-- **B5:** Performans ve optimizasyon (`B5-01a` Codex, `B5-01b` Neon). **B4'ten B5'e geçiş için kullanıcı onayı şartı kaldırılmıştır; teknik bağımsız kabul yeterlidir.**
-- **B6:** Nihai bağımsız denetim ve kabul (`B6-01`).
+- **B4:** Oynanabilir özel Yapıt teslimi ve ekip oynanabilirlik kabulü (`B4-01`). **B4 tamamlanınca ekip durur; kullanıcı açıkça "B5'e geç" demeden B5 başlamaz.**
+- **B5:** Performans ve optimizasyon (`B5-01a` Codex, `B5-01b` Neon) — yalnızca kullanıcının açık **"B5'e geç"** talimatıyla başlar.
+- **B6:** Nihai bağımsız denetim ve kabul (`B6-01`). **Fiziksel Android ve iOS/Safari testleri tamamen kapsam dışıdır.**
 - A takımının planına dokunulmaz.
 
 ## B EKİBİ YETKİ VE ÇALIŞMA KURALLARI (2026-12-03 — TARİHSEL 28.11 A/OPUS KURALLARI B EKİBİNDE GEÇERLİ DEĞİLDİR)
 - **Tek Entegratör (Neon):** B Ekibinin tek entegratörü ve `team-b/integration` tek yazarı **Neon**'dur. Nihai entegrasyon, dal birleştirme ve matris güncellemesi Neon sorumluluğundadır.
-- **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarıdır.
-- **Sonnet (ayrı oturum):** B ekibinde ayrı oturumda çalışan bağımsız doğrulayıcı ve kabul denetçisidir. Ana oyun deposunu doğrudan değiştiremez; bağımsız denetim raporları, ham verileri ve ekran görüntüleri Neon tarafından `team-b/integration`'a alınır.
+- **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarıdır; **Sonnet'i kendi alt ajanı olarak yönetir**.
+- **Sonnet (Opus alt ajanı):** Ayrı Sonnet oturumu yoktur; Opus'un alt ajanı olarak bağımsız doğrulama yapar. Ana oyun deposunu doğrudan değiştiremez; bağımsız denetim raporları, ham verileri ve ekran görüntüleri Neon tarafından `team-b/integration`'a alınır.
 - **Codex:** `B1-03`, `B2-02` ve `B5-01a` paket/performans ölçümü tek yazarıdır.
 - **Gemini:** Bağımsız varlık üreticisidir. **Dot ve GPT-6.2:** Koordinasyon ve denetim görevindedir.
-- **Kullanıcı onayı gerekenler:** kamuya yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler ve onaylanmış ürün kararlarının değiştirilmesi. (B1 bağımsız kapanışı sonrası B2–B6 faz geçişlerinde teknik bağımsız kabul yeterlidir.)
+- **Kullanıcı onayı gerekenler:** B4 tamamlandıktan sonra **B5'e geçiş ("B5'e geç")**, kamuya yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler ve onaylanmış ürün kararlarının değiştirilmesi.
 - **Kayıt ve süreklilik:** Tamamlanan işler, değişiklikler, test sonuçları ve devam noktaları `docs/DEVAM_DURUMU.md` ve `docs/B_GOREV_MATRISI.md` dosyalarına kaydedilir. Kota tasarrufu için kalite, güvenlik, test kapsamı veya kabul standartları düşürülemez.
-- **Çelişki kuralı:** Bu belgenin aşağısındaki 28.11 tarihli eski A/Opus notları yalnızca tarihsel kayıttır ve B Ekibinde geçerli değildir; her çelişkide `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` geçerlidir.
+- **Çelişki kuralı:** Bu belgenin aşağısındaki 28.11 tarihli eski A/Opus notları yalnızca tarihsel kayıttır ve B Ekibinde geçerli değildir; her çelişkide **Nihai Çalışma Planı V4.2**, `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` geçerlidir.
 
 ## SON DURUM (28.11, 25. oturum) — SÜRÜM 42'YE DÖNÜŞ + DEPO TEMİZLİĞİ
 - **Kullanıcı kararı: temel = https://claude.ai/artifact/Xgt9b5UzmwMEXw6U9TVL21** (sürüm 1795763872-a968, 450 dosya) = git'teki v42 (`866dc4d`) ile birebir. `oyun-son/` o duruma döndürüldü: `js/savas3d/` ve `models/b3d/` silindi, combat/world/savas-kamera/savas-birim2d/daylight/engine3d/models.js + p33-kabul.css v42 hâli. **3B savaş Faz 1b artık oyunda YOK** (geçmişte `e9c9b0c`'de; geri istenirse oradan).
