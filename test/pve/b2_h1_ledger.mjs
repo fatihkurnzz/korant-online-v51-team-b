@@ -1,0 +1,176 @@
+import assert from 'node:assert/strict';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { yukle } from './ortak.mjs';
+import { grantAll } from '../../oyun-son/shared/util.js';
+import { KOZ_MILLI_UNITS } from '../../oyun-son/shared/katki.js';
+
+const sources = ['personal','raid_mail','monthly','akin','depth','nobet','drops'];
+const scenarios = {
+  low:{ population:40, attendees:0 }, middle:{ population:60, attendees:19 },
+  high:{ population:80, attendees:64 },
+};
+const scenario = process.env.H1_SERVER;
+const model = scenarios[scenario];
+assert(model);
+const oneMinute = 60000;
+const background = model.attendees
+  ? JSON.parse(readFileSync(process.env.H1_HUMANS, 'utf8')).rows
+  : [];
+assert(!model.attendees || background.length>=64);
+
+export function createLedger({root,p,path,tier,seedOffset,race}) {
+  const ready = yukle(root);
+  const input = process.env.H1_LEDGER;
+  const ids=new Map();
+  const paid=new Set();
+  const values=Object.fromEntries(sources.map(k=>[k,0]));
+  const otherFeatures={nobet_attempted:0, nobet_won:0, akin_attempted:0, depth_attempted:0};
+  const costs={ember:0,stones:0,akce:0,charms:0,level_loss:0,attempts:0};
+  const reached={};
+  let first=null, fraction=0, events=[];
+  const mark=()=>({embers:p.embers??0,kozp:p.kozp??0,kozr:p.kozr??0,charms:p.charms??0});
+  const write = row => appendFileSync(input,JSON.stringify(row)+'\n');
+
+  function add(source,count,at,extra={}) {
+    assert(Object.hasOwn(values,source) && Number.isSafeInteger(count) && count>=0);
+    values[source]+=count;
+    if (count>0) events.push({source,count,at,...extra});
+    if (first===null && count>0) first={at,source,...extra};
+  }
+
+  function trace(action,result,before,now,mode) {
+    const difference=(p.embers??0)-before.embers;
+    if (action.type==='anvil.upgrade') {
+      costs.attempts++;
+      costs.ember-=difference;
+      costs.stones+=result.stones;
+      costs.akce+=result.fee;
+      costs.charms+=before.charms-(p.charms??0);
+      costs.level_loss+=result.out==='drop'?1:0;
+      if (result.plus>=7) reached[result.plus]??=now;
+      events.push({source:'anvil',at:now,result:result.out,from:result.from,to:result.plus,
+        spent:{ember:-difference,stones:result.stones,akce:result.fee,charm:before.charms-(p.charms??0)}});
+      return;
+    }
+    if (mode==='baskin' && result.katki) {
+      const expected=difference*1024000+(p.kozp-before.kozp)*KOZ_MILLI_UNITS+p.kozr-before.kozr;
+      assert.equal(expected,result.katki.payUnits);
+      fraction+=expected;
+    }
+    if (!difference) return;
+    const source=action.type==='monthly.bonus'?'monthly':
+      action.type==='battle.finish'?({baskin:'personal',akin:'akin',depth:'depth',stage:'drops'}[mode]):null;
+    assert(source && difference>0,`Etiketlenmemiş Köz: ${action.type}/${mode}`);
+    add(source,difference,now,{stage:result.stage,level:p.lvl});
+  }
+
+  // Nöbet tekli rotası gerçek kayıt, zaman ve sonuç koşullarını kullanır.
+  // Ayakta kalamayan ya da kotayı doldurmayan katılımcı için gelir sıfırdır.
+  async function nobet(M,at,day) {
+    const bracket=M.brOf(p.lvl);
+    if (!bracket || p.akce<M.NOBET.fee) return;
+    const reg=M.slotOf(bracket,at+30*oneMinute);
+    const enter=reg.start-oneMinute;
+    if (M.dayKey(enter)!==M.dayKey(at)) return;
+    const store=new M.MemoryStore(), {id}=await store.create('fixture-h1',p);
+    const people=[id];
+    for (let i=0;i<2;i++) {
+      const partner=structuredClone(p);
+      partner.name=`Katılımcı ${i+1}`;
+      people.push((await store.create(`human-${i}`,partner)).id);
+    }
+    const act=(pid,action,now,index)=>M.dispatch(store,pid,action,{now,rand:M.rng((seedOffset+1800000+day*301+index)>>>0),bots:false,dev:false});
+    otherFeatures.nobet_attempted++;
+    for (const pid of people) await act(pid,{type:'nobet.join'},enter,0);
+    for (let i=0,minutes=1;minutes<15;i++,minutes+=1) {
+      const now=reg.start+minutes*oneMinute;
+      const view=(await act(id,{type:'nobet.view'},now,i*8+1)).result;
+      if (view.over) break;
+      for (const [j,pid] of people.entries()) {
+        try {
+          const b=(await act(pid,{type:'battle.start',mode:'nobet'},now+j*300,i*8+j*2+1)).result.battle;
+          const result=M.autoPlay(M.setupOf(b));
+          await act(pid,{type:'battle.finish',id:b.id,actions:result.actions},now+(j+1)*300,i*8+j*2+2);
+        } catch (error) {
+          if (!['closed','not-joined'].includes(error.code)) throw error;
+        }
+      }
+    }
+    const close=reg.end+1000;
+    const view=(await act(id,{type:'nobet.view'},close,190)).result;
+    if (view.chest?.chest) {
+      const before=(await store.byId(id)).state.embers;
+      const claimed=await act(id,{type:'nobet.claim'},close,191);
+      add('nobet',claimed.state.embers-before,close,{chest:claimed.result.chest});
+      otherFeatures.nobet_won++;
+    }
+    Object.assign(p,(await store.byId(id)).state);
+    return close;
+  }
+
+  async function day({day,at,run,sync,fight,claim}) {
+    const M=await ready;
+    const startAt=at;
+    sync(at);
+    const week=M.weekKey(at);
+    const previous=ids.get(week-1);
+    if (previous && !paid.has(week-1)) {
+      paid.add(week-1);
+      const reward=M.payout(previous,false);
+      const mail=reward.mails.find(row=>row.to==='focus');
+      if (mail) {
+        const before=p.embers??0;
+        grantAll(p,mail.give);
+        add('raid_mail',p.embers-before,at,{raid_week:week-1,barrier:reward.tier});
+      }
+      events.push({source:'raid_week',at,week:week-1,barrier:reward.tier,target:previous.target,
+        human_damage:M.total(previous)});
+    }
+    if (M.raidOpen(at) && p.lvl>=M.BASKIN.lvl) {
+      let doc=ids.get(week);
+      if (!doc) {
+        doc=M.newRaid(week,model.population);
+        ids.set(week,doc);
+      }
+      for (let k=0;k<M.BASKIN.tries;k++) {
+        const result=fight('baskin',{},400000+day*200+k,true);
+        M.addHit(doc,'focus',p.name,race,result.raid.d);
+        // Use measured, legal battle outcomes from the no-bot population pool.
+        const select=M.rng((seedOffset+1130000+day*701+k)>>>0);
+        for (let j=0;j<model.attendees;j++) {
+          const row=background[Math.floor(select()*background.length)];
+          M.addHit(doc,`player-${j}`,`Participant ${j}`,j%2?'sancak':'ocak',row.damage);
+        }
+      }
+    }
+    if (p.lvl>=M.UNLOCK.arena && p.lvl>=50 && day%3===0) {
+      otherFeatures.akin_attempted++;
+      fight('akin',{},600000+day*200,true);
+    }
+    if (p.lvl>=M.UNLOCK.depth && p.lvl>=55 && day%2===0) {
+      for (let i=0;i<4 && p.depth<M.CLIMB.floors && p.energy>=M.CLIMB.energy && M.farmRuns(p)<70;i++) {
+        otherFeatures.depth_attempted++;
+        if (!fight('depth',{},800000+day*200+i)) break;
+      }
+    }
+    const item=p.items.find(it=>it.id===p.heroes.h0.eq.wr);
+    if (p.lvl===65 && item && item.p<M.maxPlusOf(item) && p.akce>=M.upFee(item,p)+1000
+        && p.stones[M.stoneGrade(item)]>=M.UP_STONES[item.p]) {
+      run('h1_anvil',{type:'anvil.upgrade',id:item.id,charm:item.p>=6&&p.charms>0,ember:item.p>=6&&p.embers>0});
+    }
+    if (scenario!=='low' && p.lvl>=60 && day%14===0) {
+      const close=await nobet(M,startAt,day);
+      if (close) sync(close);
+    }
+    claim();
+    const income=Object.values(values).reduce((sum,x)=>sum+x,0);
+    assert.equal(p.embers??0,income-costs.ember);
+    assert.equal(fraction,values.personal*1024000+(p.kozp??0)*KOZ_MILLI_UNITS+(p.kozr??0));
+    write({day,at:startAt,path,tier,race,scenario,seed:seedOffset,rules:model,
+      source:{...values},spent:{...costs},balance:p.embers??0,
+      personalUnits:fraction,fracUnits:fraction%1024000,first,reached:{...reached},
+      supply:{akce:p.akce,stones:p.stones,charms:p.charms},features:{...otherFeatures},events});
+    events=[];
+  }
+  return {mark,trace,day};
+}
