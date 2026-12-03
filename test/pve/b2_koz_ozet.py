@@ -34,16 +34,16 @@ def status(ci, lower, upper):
 
 
 def reads(files):
-    for file in files:
+    for cohort, file in enumerate(files):
         with file.open() as stream:
             for line in stream:
-                yield json.loads(line)
+                yield {**json.loads(line), 'cohort': cohort}
 
 
 def gear(rows, seed, repeats):
     groups = defaultdict(dict)
     for row in rows:
-        key = (row['L'], row['path'], row['k'])
+        key = (row['L'], row['path'], row['cohort'], row['k'])
         if row['gear'] in groups[key]:
             raise ValueError(f'Yinelenen eşya ölçümü: {key}')
         groups[key][row['gear']] = row['pay']
@@ -51,7 +51,7 @@ def gear(rows, seed, repeats):
     rnd = random.Random(seed)
     for level in sorted({key[0] for key in groups}):
         paths = defaultdict(list)
-        for (lv, path, _), values in groups.items():
+        for (lv, path, _, _), values in groups.items():
             if lv != level:
                 continue
             if set(values) != {'standard4', 'rare5', 'rare7'}:
