@@ -72,12 +72,13 @@ def main():
         'node': subprocess.check_output([node, '--version'], text=True).strip(),
         'seed': args.calibration_seed, 'horizon': 65, 'battles_per_snapshot': 64,
         'inputs': {str(file.relative_to(ROOT)): sha(file) for file in sorted(files)},
-        'trajectory_labels': labels,
+        'trajectory_labels': labels, 'raid_seed_scheme': 'traj-day-repeat-uint32-v1',
     }
     # Normalize tuples before comparing against the JSON on disk.
     manifest = json.loads(json.dumps(manifest))
 
-    def run(label):
+    def run(task):
+        seed_index, label = task
         folder = output/label
         folder.mkdir(exist_ok=True)
         original, original_sha = source_snapshot(label)
@@ -105,7 +106,8 @@ def main():
         command = [node, '--experimental-default-type=module', str(code),
                    str(ROOT/'oyun-son'), str(folder), str(raw)]
         env = {'PATH': os.defpath, 'TZ': 'UTC', 'LC_ALL': 'C.UTF-8',
-               'OFF': str(args.calibration_seed), 'N': str(manifest['battles_per_snapshot'])}
+               'OFF': str(args.calibration_seed), 'N': str(manifest['battles_per_snapshot']),
+               'SEED_INDEX': str(seed_index)}
         with (folder/'stderr.txt').open('ab') as log:
             rc = subprocess.run(command, cwd=ROOT, env=env, stderr=log).returncode
         if rc or not raw.exists():
@@ -114,7 +116,14 @@ def main():
             records = [json.loads(line) for line in stream]
         if not records or len({r['day'] for r in records}) != len(records) or any(
             r['dosya'] != snapshot.name or not 1 <= r['day'] <= 65
-            or len(r['savas']) != 64 for r in records
+            or len(r['savas']) != 64
+            or any(
+                battle.get('seed') !=
+                (args.calibration_seed + ((seed_index * 128 + r['day'] - 1) * 1024 + k)
+                 * 0x9e3779b1) % 2**32
+                for k, battle in enumerate(r['savas'])
+            )
+            for r in records
         ):
             raise ValueError(f'Geçersiz Köz ham sonucu: {label}')
         save(proof, {'command': command, 'env': env, 'exit': rc, 'snapshot_sha256': snap_sha,
@@ -132,7 +141,7 @@ def main():
             parser.error('Girdiler değişti. Ayrı çıktı dizini kullan.')
         save(path, manifest)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            raw_files = list(pool.map(run, labels))
+            raw_files = list(pool.map(run, enumerate(labels)))
         command = [sys.executable, str(HERE/'b2_koz_ozet.py'), 'trajectories', *map(str, raw_files),
                    '--bootstrap-seed', str(args.calibration_seed + 1)]
         summary = json.loads(subprocess.check_output(command))
