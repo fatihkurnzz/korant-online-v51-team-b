@@ -12,7 +12,7 @@ from statistics import mean
 def interval(draws, count):
     valid = sorted(value for value in draws if value is not None)
     zero = count - len(valid)
-    if not valid or zero >= math.ceil(0.025 * count):
+    if not valid or zero:
         return None, zero
     lo = valid[int(0.025 * (len(valid) - 1))]
     hi = valid[math.ceil(0.975 * (len(valid) - 1))]
