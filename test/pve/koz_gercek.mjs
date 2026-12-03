@@ -28,7 +28,7 @@ for (const f of readdirSync(dir).filter(x => x.startsWith('snap_') && x.endsWith
         ? (OFF + S.day * 7919 + k * 104729 + hs(f)) >>> 0
         : (OFF + Math.imul(((seedIndex * 128 + S.day - 1) * 1024 + k), 0x9e3779b1)) >>> 0;
       const r = savas(M, p, { mode: 'baskin' }, now, seed);
-      const kt = r.res.katki || {}; rows.push({ bd: +r.sum.bossDamage.toFixed(4), eski: r.sum.bossDamage >= 0.5 ? 1 : 0, pay: kt.pay ?? null, ok: kt.ok ? 1 : 0, sc: kt.sc ?? null, D: kt.D, H: kt.H, A: kt.A, M: kt.M, C: kt.C, acts: kt.acts, eff: kt.eff, bHp: kt.bHp, ...(seedIndex === null ? {} : { seed }) });
+      const kt = r.res.katki || {}; rows.push({ bd: +r.sum.bossDamage.toFixed(4), eski: r.sum.bossDamage >= 0.5 ? 1 : 0, pay: kt.pay ?? null, ...(kt.payUnits === undefined ? {} : { payUnits: kt.payUnits }), ok: kt.ok ? 1 : 0, sc: kt.sc ?? null, D: kt.D, H: kt.H, A: kt.A, M: kt.M, C: kt.C, acts: kt.acts, eff: kt.eff, bHp: kt.bHp, ...(seedIndex === null ? {} : { seed }) });
     }
     appendFileSync(out, JSON.stringify({ dosya: f, path: S.path, tier: S.tier, day: S.day, lvl: S.p.lvl, esya: eq.map(i => [i.b, i.g, i.p]), savas: rows }) + '\n');
   }

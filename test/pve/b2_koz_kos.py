@@ -24,9 +24,12 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--calibration-seed', type=int, required=True)
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--battles-per-snapshot', type=int, default=64)
     parser.add_argument('--follow-economy', action='store_true',
                         help='Ekonomi koşusu aktifken doğrulanmış oyuncuları sırayla işle')
     args = parser.parse_args()
+    if not 1 <= args.battles_per_snapshot <= 1024:
+        parser.error('--battles-per-snapshot 1–1024 olmalı')
     if args.jobs < 1:
         parser.error('--jobs pozitif olmalı')
     economy = args.economy.resolve()
@@ -70,7 +73,7 @@ def main():
         'classification': 'developer calibration only', 'economy_manifest_sha256': econ_identity,
         'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'node': subprocess.check_output([node, '--version'], text=True).strip(),
-        'seed': args.calibration_seed, 'horizon': 65, 'battles_per_snapshot': 64,
+        'seed': args.calibration_seed, 'horizon': 65, 'battles_per_snapshot': args.battles_per_snapshot,
         'inputs': {str(file.relative_to(ROOT)): sha(file) for file in sorted(files)},
         'trajectory_labels': labels, 'raid_seed_scheme': 'traj-day-repeat-uint32-v1',
     }
@@ -116,7 +119,7 @@ def main():
             records = [json.loads(line) for line in stream]
         if not records or len({r['day'] for r in records}) != len(records) or any(
             r['dosya'] != snapshot.name or not 1 <= r['day'] <= 65
-            or len(r['savas']) != 64
+            or len(r['savas']) != args.battles_per_snapshot
             or any(
                 battle.get('seed') !=
                 (args.calibration_seed + ((seed_index * 128 + r['day'] - 1) * 1024 + k)
@@ -128,7 +131,7 @@ def main():
             raise ValueError(f'Geçersiz Köz ham sonucu: {label}')
         save(proof, {'command': command, 'env': env, 'exit': rc, 'snapshot_sha256': snap_sha,
                      'source_sha256': original_sha, 'raw_sha256': sha(raw), 'stderr_sha256': sha(folder/'stderr.txt')})
-        print(f'{label}: {len(records)} gün, {len(records) * 64} savaş', flush=True)
+        print(f'{label}: {len(records)} gün, {len(records) * args.battles_per_snapshot} savaş', flush=True)
         return raw
 
     with (output/'run.lock').open('a') as lock:
