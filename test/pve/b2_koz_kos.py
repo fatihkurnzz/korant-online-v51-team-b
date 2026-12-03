@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 
 from b2_ekonomi import HERE, ROOT, save, sha
 
@@ -23,6 +24,8 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--calibration-seed', type=int, required=True)
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--follow-economy', action='store_true',
+                        help='Ekonomi koşusu aktifken doğrulanmış oyuncuları sırayla işle')
     args = parser.parse_args()
     if args.jobs < 1:
         parser.error('--jobs pozitif olmalı')
@@ -36,15 +39,30 @@ def main():
     node = shutil.which('node')
     if not node:
         parser.error('Node.js gerekli')
-    jobs = {}
-    for job in econ['jobs']:
-        path, tier, swapped, seed = job
-        label = f'{seed}-{path}-{tier}-{swapped}'
-        checkpoint = read(economy/f'{label}.json')
-        snapshots, = [name for name in checkpoint['files'] if name.endswith('/snapshots.jsonl')]
-        if checkpoint['manifest'] != econ_identity or sha(economy/snapshots) != checkpoint['files'][snapshots]:
+    labels = [f'{seed}-{path}-{tier}-{swapped}' for path, tier, swapped, seed in econ['jobs']]
+    if len(set(labels)) != len(labels):
+        raise ValueError('Ekonomi manifestinde yinelenen oyuncu var')
+
+    def source_snapshot(label):
+        path = economy/f'{label}.json'
+        while args.follow_economy and not path.is_file():
+            with (economy/'run.lock').open('rb') as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    active = True
+                else:
+                    active = False
+            if not active:
+                break
+            time.sleep(2)
+        checkpoint = read(path)
+        name, = [name for name in checkpoint['files'] if name.endswith('/snapshots.jsonl')]
+        original = economy/name
+        digest = checkpoint['files'][name]
+        if checkpoint['manifest'] != econ_identity or sha(original) != digest:
             raise ValueError(f'Doğrulanamayan ekonomi girdisi: {label}')
-        jobs[label] = (snapshots, checkpoint['files'][snapshots])
+        return original, digest
 
     files = [Path(__file__), code, HERE/'ortak.mjs', HERE/'b2_koz_ozet.py',
              *[file for file in (ROOT/'oyun-son/shared').rglob('*') if file.is_file()]]
@@ -54,7 +72,7 @@ def main():
         'node': subprocess.check_output([node, '--version'], text=True).strip(),
         'seed': args.calibration_seed, 'horizon': 65, 'battles_per_snapshot': 64,
         'inputs': {str(file.relative_to(ROOT)): sha(file) for file in sorted(files)},
-        'snapshots': jobs,
+        'trajectory_labels': labels,
     }
     # Normalize tuples before comparing against the JSON on disk.
     manifest = json.loads(json.dumps(manifest))
@@ -62,13 +80,15 @@ def main():
     def run(label):
         folder = output/label
         folder.mkdir(exist_ok=True)
-        original = economy/jobs[label][0]
+        original, original_sha = source_snapshot(label)
         snapshot = folder/f'snap_{label}.jsonl'
-        if not snapshot.exists():
-            with original.open() as source, snapshot.with_suffix('.tmp').open('w') as sink:
-                for line in source:
-                    if json.loads(line)['day'] <= manifest['horizon']:
-                        sink.write(line)
+        with original.open() as source:
+            projected = ''.join(line for line in source if json.loads(line)['day'] <= manifest['horizon'])
+        if snapshot.exists():
+            if snapshot.read_text() != projected:
+                raise ValueError(f'Bozuk Köz girdi kaydı: {label}')
+        else:
+            snapshot.with_suffix('.tmp').write_text(projected)
             snapshot.with_suffix('.tmp').replace(snapshot)
 
         raw = folder/'raw.jsonl'
@@ -76,7 +96,9 @@ def main():
         snap_sha = sha(snapshot)
         if proof.exists():
             prior = read(proof)
-            if prior['raw_sha256'] == sha(raw) and prior['snapshot_sha256'] == snap_sha:
+            if (prior['raw_sha256'] == sha(raw) and prior['snapshot_sha256'] == snap_sha
+                    and prior['source_sha256'] == original_sha
+                    and prior['stderr_sha256'] == sha(folder/'stderr.txt')):
                 return raw
             raise ValueError(f'Bozuk Köz kayıt noktası: {label}')
 
@@ -96,7 +118,7 @@ def main():
         ):
             raise ValueError(f'Geçersiz Köz ham sonucu: {label}')
         save(proof, {'command': command, 'env': env, 'exit': rc, 'snapshot_sha256': snap_sha,
-                     'raw_sha256': sha(raw), 'stderr_sha256': sha(folder/'stderr.txt')})
+                     'source_sha256': original_sha, 'raw_sha256': sha(raw), 'stderr_sha256': sha(folder/'stderr.txt')})
         print(f'{label}: {len(records)} gün, {len(records) * 64} savaş', flush=True)
         return raw
 
@@ -110,7 +132,7 @@ def main():
             parser.error('Girdiler değişti. Ayrı çıktı dizini kullan.')
         save(path, manifest)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            raw_files = list(pool.map(run, jobs))
+            raw_files = list(pool.map(run, labels))
         command = [sys.executable, str(HERE/'b2_koz_ozet.py'), 'trajectories', *map(str, raw_files),
                    '--bootstrap-seed', str(args.calibration_seed + 1)]
         summary = json.loads(subprocess.check_output(command))
