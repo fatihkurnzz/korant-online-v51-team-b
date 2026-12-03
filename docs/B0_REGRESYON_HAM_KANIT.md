@@ -84,6 +84,12 @@ Tarayıcı ses döngüsü (çözme, dikiş) GECTI
 
 ---
 
-## 4. Çelişki / Eksik Kanıt Notları
-- `45/47 GEÇTİ` ve `2/47 KALDI` sonucu bu VM'de ham çıktılarla birebir yeniden üretilerek doğrulandı; önceki B0 raporuyla çelişki yok.
-- `docs/B_TAKIP/32_KAPANIS_TAKIP.csv` dosyasında `kaynak_id` ve `baslik` sütunlarının boş olduğu tespit edildi (B1 öncesinde/sırasında kaynak JSON'dan doldurulacak eksik metadata notu).
+## 4. Ham Dosya Eşleştirmesi, Yeniden Deneme Kaydı ve Altyapı Doğrulaması
+
+- **Ham Kayıt Dizini:** `docs/B0_REGRESYON_HAM_KAYITLAR/` (`ozet_bolum1.txt`, `ozet_bolum2.txt`, `duman_sancak.json`, `duman_ocak.json`, `v51_sancak.json`, `v51_ocak.json`, `kayit.json`, `sunucu_kip.json`, `ses_grafik.json`, `ses_dongu.json`, `stil_esdeger.json`, `yayin_kopya.json`).
+- **`ses_dongu.js` Yeniden Deneme İlişkilendirmesi:** Bölüm 2 ilk koşusu 8/9 test tamamlandıktan sonra VM tek komut tavanı (~600 sn) nedeniyle `ses_dongu.js` sırasında kesildi; ilk yeniden denemede önceki süreç port `8775`'i tuttuğu için `EADDRINUSE` alındı. Temiz port `8776` üzerinde yapılan yeniden denemede `ses_dongu.js` `rc=0` ile **GEÇTİ** (`docs/B0_REGRESYON_HAM_KAYITLAR/ses_dongu.json`); `ozet_bolum2.txt` bu temiz koşunun sonucunu yansıtır.
+- **Yeni Test Altyapısı Gerçek Çalışma Doğrulaması (`test/bekci.mjs` `--cpu 0 --tavan 0 --durgun`):**
+  - *Sağlıklı ilerleyen test:* `FIXED=1 node test/bekci.mjs --cpu 0 --tavan 0 --durgun 3 --ad ors_real -- node --experimental-default-type=module test/kabul/a01/TESTLER/KORANT_V22_ORS_TEST.mjs oyun-son` → `rc=0`, `555.626` kontrol, `duvar=1.3s`, `cpu=1.3s (sınır 0)`.
+  - *Gerçek kilitlenme/durgunluk tespiti:* `node test/bekci.mjs --cpu 0 --tavan 0 --durgun 2 --ad stall_test -- node -e "setInterval(()=>{}, 60000)"` → `ASKI` yakalandı (`wchan=do_epoll_wait` + Node.js JS yığını raporu yazıldı), `rc=124` ile sonlandırıldı.
+- **`32_KAPANIS_TAKIP.csv` Eksik Alanları Tamamlandı:** `korant_v51/03_GOREV_TAKIP.json` özgün kaynağından `KAPANIS-01`..`KAPANIS-32` kimlikleri, görev başlıkları ve kanıt yolları dolduruldu (`32/32`).
+

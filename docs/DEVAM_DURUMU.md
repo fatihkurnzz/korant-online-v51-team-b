@@ -18,8 +18,10 @@
 - GitHub kaynak aktarımı (`fatihkurnzz/korant-online-v51-team-b`, herkese açık, 36 aktarım dalı + test dalı, 205+ commit) ve eksik `v51-kapanis-2026-12-02` etiketi (`3a070cd4a05a554b57648dc18035d46169951b74`) tamamlandı.
 - Neon (`v51-kapanis-2026-12-02` etiketi + `team-b/integration`) ve Codex (`team-b/codex-connection-test`, commit `4e419be3cd5e3f49f8ab28472963936d85e3cd82`) GitHub yazma erişimleri fiilen doğrulandı.
 - Ekip rolleri netleştirildi: Opus (Claude Code üzerinden hazır), Sonnet (Opus alt ajanı), Gemini (bağımsız varlık üreticisi), Dot ve GPT-6.2 (koordinasyon ve denetim).
-- **3 dakika test süresi kısıtı kullanıcı onayıyla kaldırıldı** (Neon, Codex, Opus ve Sonnet için geçerli; R28/R29, 54 seviye, 200 bağımsız tohum, 45 aktör hamlesi sınırı aynen korunur; kayıt noktalı/devam ettirilebilir test altyapısı kullanılacak).
-- B0 başlangıç regresyonu (`45/47 GEÇTİ`, `2/47 KALDI`) ham kayıtlarla yeniden üretilip doğrulandı (`docs/B0_REGRESYON_HAM_KANIT.md`).
+- **3 dakika test süresi kısıtı kullanıcı onayıyla kaldırıldı** (`docs/B_SURE_KISITI_KALICI_KARAR.md`; Neon, Codex, Opus ve Sonnet için geçerli; R28/R29, 54 seviye, 200 bağımsız tohum, 45 aktör hamlesi sınırı aynen korunur).
+- Tüm test koşucularından (`test/calistir.sh`, `test/css/dosya.sh`, `test/ses/yeniden_uret.sh`, `test/bekci.mjs`) yapay duvar saati ve sabit CPU süresi sınırları (`--cpu 0 --tavan 0`) kaldırıldı; gerçek kilitlenme bekçisi (`--durgun`) gerçek çalışma testleriyle (`ors_real rc=0`, `stall_test ASKI rc=124`) doğrulandı.
+- B0 başlangıç regresyonu (`45/47 GEÇTİ`, `2/47 KALDI`) ham kayıtlarla doğrulandı (`docs/B0_REGRESYON_HAM_KANIT.md` ve `docs/B0_REGRESYON_HAM_KAYITLAR/`).
+- `docs/B_TAKIP/32_KAPANIS_TAKIP.csv` dosyasındaki `32/32` eksik `kaynak_id`, `baslik` ve `kanit_yolu` alanları özgün `03_GOREV_TAKIP.json` kaynağından tamamlandı.
 
 ## Yeniden Çalıştırma Komutları
 - Başlangıç regresyonu (parça 1 + 2): `NODE_PATH=/home/antigravity/b0_tools/node_modules bash test/calistir.sh tarayici` (VM ~600 sn tavanı nedeniyle tarayıcı bölümü ayrı çalıştırılabilir).

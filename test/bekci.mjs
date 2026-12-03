@@ -10,13 +10,15 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const a = process.argv.slice(2), ayrac = a.indexOf('--'); if (ayrac < 0) { console.error('kullanım: bekci.mjs --cpu N [--durgun S] [--tavan T] [--ad AD] -- komut ...'); process.exit(2); }
 const opt = {}; for (let i = 0; i < ayrac; i += 2) opt[a[i].replace(/^--/, '')] = a[i + 1];
-const komut = a.slice(ayrac + 1), CPU = +(opt.cpu || 600), DURGUN = +(opt.durgun || 120), TAVAN = opt.tavan !== undefined ? +opt.tavan : 0, AD = opt.ad || path.basename(komut.at(-2) || komut[0] || '?');
+const komut = a.slice(ayrac + 1), CPU = opt.cpu !== undefined ? +opt.cpu : 0, DURGUN = +(opt.durgun || 120), TAVAN = opt.tavan !== undefined ? +opt.tavan : 0, AD = opt.ad || path.basename(komut.at(-2) || komut[0] || '?');
 const HZ = 100; // /proc stat saat tıkı (Linux varsayılan USER_HZ)
 const RAPOR = fs.mkdtempSync(path.join(os.tmpdir(), 'bekci-'));
 const env = { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --report-on-signal --report-signal=SIGUSR2 --report-directory=${RAPOR}`.trim() };
 const t0 = Date.now(), sn = () => +((Date.now() - t0) / 1000).toFixed(1), load = () => fs.readFileSync('/proc/loadavg', 'utf8').split(' ').slice(0, 3).join(' ');
 const yaz = s => process.stderr.write(`BEKCI ${AD}: ${s}\n`);
-const c = spawn('bash', ['-c', 'ulimit -t "$0" || exit 97; exec "$@"', String(CPU), ...komut], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env });
+const c = CPU > 0
+  ? spawn('bash', ['-c', 'ulimit -t "$0" || exit 97; exec "$@"', String(CPU), ...komut], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env })
+  : spawn(komut[0], komut.slice(1), { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env });
 let bayt = 0, son = []; const al = (hedef) => d => { bayt += d.length; hedef.write(d); son = son.concat(String(d).split('\n').filter(Boolean)).slice(-6); };
 c.stdout.on('data', al(process.stdout)); c.stderr.on('data', al(process.stderr));
 // süreç grubunun (pgid = c.pid) süreçleri ve CPU'su; ölen süreçlerin CPU'su son okunan değerle korunur (sayaç geri gitmesin)
