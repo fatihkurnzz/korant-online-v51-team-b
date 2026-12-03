@@ -38,3 +38,35 @@ ve `tools/denge/meydan_kalibre.mjs` (Codex sahipliğinde; yalnız çalıştırı
   1,68 / 1,73, zayıflatma isabeti 0,08 / 0,20.
 - B0 R29 Sv12–19'daki 6 sert ihlalin tamamı `agu-otaci/rare7` (jamadar profili seçildiğinde).
 - Eşya tablosu `items.js` Codex'e ait (DOSYA_SAHIPLIK B2-02). Opus yazmaz → **Codex'e çapraz bulgu** (CODEX_CAPRAZ.md).
+
+## K4 · Kurulum freni Sv12–59 üretildi; kalan baskınlıklar eşya kaynaklı
+- KUR=1 (N=40, ITER=4, NQ=24, OFF 321000000), 48 seviye × 53.760 savaş. Frenlenen ana hücre Nişancı-offense (Sv45 −0,08/−0,05,
+  Sv57 −0,10; Sv57 %68,2 → %52,5 / %68,4 → %55,7). Yaran-offense nadir Sv23/26 tavana (−0,2) dayandı.
+- Fren SIFIR kalan baskınlıklar imzası olağanla aynı kurulumlar (eşya planı farkı): Ağu-alt nadir (jamadar) Sv12–39, Nişancı-alt nadir
+  (arbalet) Sv50–59 (%70–78), Sur-offense nadir Sv20–39 (+4…+11). İlk ikisi Codex'e CX-1/CX-2.
+
+## K5 · KRİTİK: ölçüm düzeneği nadir yan statları ÖRNEKLEMİYOR (R28/R29/kalibrasyonun ortak kökü)
+- `items.js subsOf`: nadir eşyada 2 yan stat, tohumu `it.x` ya da `hash(taban#kimlik)`. Oyunda düşen eşyanın tohumu rastgele (`newSeed`).
+- Düzenek (`r28_actual.mjs`, `meydan_kalibre.mjs build`, `arac/ayristir.mjs`): `{ id: p.nextItem++, b, g, p }`, `x` yok → kimlik yol başına
+  sabit (ör. Nişancı sağ el 26, Ağu 27, Sur 25; OFF 313000000…400000000 arasında değişmiyor). Her (uzmanlık, taban, yuva) TEK bir zar
+  sonucuna kilitli; 200 "bağımsız tohum" yan statları hiç örneklemiyor.
+- Sağ el zarları (kimlik 26, nadir+7): arbalet K5 güç+savunma / yay K5 direnç+isabet; jamadar K1 güç+can / hançer K1 can+kritik hasarı;
+  çift el topuz K6 güç+direnç / kılıç K6 isabet+direnç. Alt/offense eşya planları olağandan YALNIZ sağ el silahında ayrılıyor
+  (Sv30/40/50: Sur offense kılıç→çift el topuz, Ağu alt hançer→jamadar, Nişancı alt yay→arbalet, Yaran alt balta→çift el kılıç).
+- Karşı-olgusal (yalnız ölçüm, `ayristir.mjs SUBRND=1`: `it.x` örnek×yuva başına; Sv55 nadir, N=30×4, OFF 315000000):
+  | Nişancı → | sabit zar alt / olağan | örneklenen zar alt / olağan |
+  |---|---|---|
+  | Otacı | 90 / 55 | 93,3 / 90 |
+  | Ağu | 88,3 / 55 | 43,3 / 45 |
+  | Sur | 76,7 / 51,7 | 46,7 / 46,7 |
+  | Bozan | 58,3 / 55 | 80 / 80 |
+  Kurulum baskınlığı örneklemede KAYBOLUYOR (alt ≈ olağan); fakat uzmanlıklar arası eşleşmeler büyük ölçüde değişiyor
+  (Nişancı–Otacı olağan 55 → 90). Sonuç: MEYDAN_UZMAN (v91) ve MEYDAN_KURULUM (Sv60–65 ve benim Sv12–59 adayım) sabit zar
+  gerçekleşmesine kalibre; gerçek oyundaki rastgele yan stat dağılımını temsil etmiyor.
+- Etki: B0 320 ihlalin önemli kısmı (R29 kurulum baskınlığı) düzenek yapıntısı; ölçüm tanımı netleşmeden katsayı kalibrasyonu
+  yanlış hedefe oturur. → NEON_ISTEK NI-2, CODEX_CAPRAZ CX-3.
+
+## K6 · Sv12–59 fren adayı geliştirici doğrulaması (sabit zar düzeneğinde)
+- OLCUM=1, N=50, NT=10, OFF 331000000; Sv20/26/34/40/46/50/55/57; taban = FREN=0 (bu seviyelerde kaynak tablo boştu).
+- Toplam: sert ihlal 28 → 23, uzmanlık ihlali 14 → 10; Sv20 3→0 sert, Sv40 tercih dışı 14→7; Sv50–57 değişmedi (Nişancı arbalet zarı).
+- K5 nedeniyle ADAY ÜRETİME ÖNERİLMİYOR (sabit zara kalibre); ölçüm tanımı kararından sonra yeniden üretilecek.

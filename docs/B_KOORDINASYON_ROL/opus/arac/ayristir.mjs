@@ -5,6 +5,7 @@
 //   LEVEL=57 N=40 OFF=313000000 A=nisanci:offense B=otaci:alt [GEAR=rare7] [EV=1] node ayristir.mjs ../../oyun-son
 // Taraf tanımı: yol:plan[:stats[:kit]]  plan ∈ default|alt|offense (eşya planı),
 //   stats ∈ default|vital|offense (yoksa planın profiline göre), kit ∈ default|control|damage (yoksa planın profiline göre).
+// SUBRND=1: nadir yan stat zarı örnek (k) ve yuvaya göre değişir (it.x); yalnız karşı-olgusal ölçüm.
 // Çıktı: JSON { rows:[{st,n,swap,fs,w,turns,first,dmg:{a,b},heal:{a,b},sk:{a:{},b:{}}}], ozet }
 import assert from 'node:assert/strict'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 import { loadPlans } from '../../../../test/denge/kabul_altyapi.mjs';
@@ -25,7 +26,7 @@ function bot(path, k, fac) { const cls = CLASS_KEYS.indexOf(PATHS[path].cls); fo
 const side = s => { const [path, plan = 'default', stats, kit] = s.split(':'); return { path, plan, stats: stats || (plan === 'alt' ? 'vital' : plan === 'offense' ? 'offense' : 'default'), kit: kit || (plan === 'alt' ? 'control' : plan === 'offense' ? 'damage' : 'default') }; };
 function build(S, st, k, fac) {
   const p = bot(S.path, k, fac), h = p.heroes.h0, plan = planMap.get([S.plan, L, st.id, S.path].join(':'));
-  h.eq = {}; const arr = plan.items.map(x => ({ slot: x.slot, it: { id: p.nextItem++, b: x.b, g: x.g, p: x.p } })); p.items = arr.map(x => x.it);
+  h.eq = {}; const arr = plan.items.map(x => ({ slot: x.slot, it: { id: p.nextItem++, b: x.b, g: x.g, p: x.p, ...(process.env.SUBRND === '1' ? { x: (Math.imul(k + 1, 2654435761) ^ Math.imul(x.slot.split('').reduce((h, c) => h * 31 + c.charCodeAt(0), 7), 40503)) >>> 0 } : {}) } })); p.items = arr.map(x => x.it);
   const req = {}; for (const { it } of arr) for (const [key, v] of Object.entries(rqOf(it) || {})) req[key] = Math.max(req[key] || 0, v);
   for (const { slot, it } of arr.filter(x => !rqOf(x.it))) apply(p, { type: 'item.equip', slot, id: it.id }, { now: 0 });
   if (S.stats !== 'default') h.pts = Object.fromEntries(Object.keys(h.pts).map(k => [k, 0]));
@@ -47,6 +48,7 @@ function build(S, st, k, fac) {
 const now = Date.parse('2026-11-27T13:15:00+03:00');
 function real(p0, foe, seed) { const p = structuredClone(p0); p.createdAt = now - 10 * 86400000; p.daily.day = dayKey(now); p.weekly.week = weekKey(now); p.daily.arena = 0; p.arena.opp = [{ id: 'bot:123:30:100', name: 'F', rating: 1000, faction: foe.faction, units: [heroUnit(foe, 'h0')] }]; const b = apply(p, { type: 'battle.start', mode: 'arena', opp: 0 }, { now, rand: rng(seed), dev: false }).battle; eq(b.turnCap, 45); const s = setupOf(b); return { s, r: autoPlay(s) }; }
 const A = side(process.env.A), B = side(process.env.B), EV = process.env.EV === '1', rows = [];
+if (process.env.PROBE === '2') { const H = await load('hero'), I = await load('items'); for (const st of strata) for (const S of [A, B]) { const p = build(S, st, off + L * 100000, 'sancak'), it = H.gearItems ? H.gearItems(p, 'h0') : null; console.log(st.id, S.path + ':' + S.plan, JSON.stringify({ g: H.gearStats(p, 'h0'), pas: H.passiveMods(p, 'h0'), set: it ? I.setMods(it) : null, wr: p.items.find(x => x.id === p.heroes.h0.eq.wr) })); } process.exit(0); }
 if (process.env.PROBE === '1') { for (const st of strata) for (const S of [A, B]) { const u = heroUnit(build(S, st, off + L * 100000, 'sancak'), 'h0'); console.log(st.id, S.path + ':' + S.plan, JSON.stringify({ atk: u.atk, mag: u.mag, def: u.def, hp: u.maxHp, mp: u.maxMp, crit: +(+u.crit).toFixed(3), cd: u.critDmg, pen: u.pen, wt: u.wt, wty: u.wty, wfx: u.wfx, res: u.res, mods: u.mods, sk: u.skills })); } process.exit(0); }
 for (const st of strata) for (let n = 0; n < N; n++) for (const swap of [false, true]) for (const fs of [false, true]) {
   const ka = off + L * 100000 + 2 * n, kb = ka + 1, p = build(A, st, ka, fs ? 'ocak' : 'sancak'), q = build(B, st, kb, fs ? 'sancak' : 'ocak');
