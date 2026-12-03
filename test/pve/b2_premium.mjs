@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
-import { ENERGY, PREMIUM } from '../../oyun-son/shared/content.js';
+import { ENERGY, PREMIUM, factionBonus, withPct } from '../../oyun-son/shared/content.js';
 import { newPlayer, perks } from '../../oyun-son/shared/state.js';
 import { apply, tick } from '../../oyun-son/shared/game.js';
 import { applyPurchase, productOf } from '../../oyun-son/shared/pay.js';
+import { setupOf } from '../../oyun-son/shared/modes.js';
+import { autoPlay, replay } from '../../oyun-son/shared/battle.js';
+import { stageAkcePct } from '../../oyun-son/shared/realm.js';
+import { mobAkce } from '../../oyun-son/shared/zones.js';
 import { rng } from '../../oyun-son/shared/rng.js';
 
 const DAY = 86_400_000;
@@ -66,7 +70,57 @@ for (const faction of ['sancak', 'ocak']) {
   tick(capped, now + DAY);
   assert.equal(capped.daily.farmRuns || 0, 0);
   assert(apply(capped, stage, { ...env, now: now + DAY }).battle);
-  outcomes.push({ faction, bronzeCost: 500, extensionDays: 60, accepted99: true, rejected100: true });
+  const threshold = [0.031, 0.032, 0.034];
+  const battles = [];
+  const mines = [];
+  for (const tier of [0, 1, 2, 3]) {
+    for (const expired of [false, true]) {
+      const mining = make();
+      mining.lvl = 20;
+      mining.tut.end = 'skip';
+      mining.mine.at = now - 6 * 3_600_000;
+      mining.premium = { tier, until: now + (expired ? -1 : DAY) };
+      const ore = mining.ore;
+      const collected = apply(mining, { type: 'mine.collect' }, env).ore;
+      assert(collected > 0);
+      assert.equal(mining.ore - ore, collected);
+      if (tier === 0 && !expired) mines.push(collected);
+      const mineFactor = expected[expired ? 0 : tier][2];
+      assert(Math.abs(collected - mines[0] * mineFactor) <= 1);
+
+      for (const r of threshold) {
+        const player = make();
+        player.lvl = 20;
+        player.tut.end = 'skip';
+        player.stages['1-1'] = 3;
+        player.premium = { tier, until: now + (expired ? -1 : DAY) };
+        const started = apply(player, stage, { ...env, rand: rng(123) }).battle;
+        const setup = setupOf(started);
+        const played = autoPlay(setup);
+        assert.equal(played.summary.winner, 'A');
+        assert(replay(setup, played.actions).ok);
+        const money = player.akce;
+        const reward = apply(player, { type: 'battle.finish', id: started.id, actions: played.actions },
+          { ...env, rand: () => r });
+        assert.equal(player.akce - money, reward.akce);
+        const actual = reward.loot.filter(item => item.t === 'item').length;
+        const activeTier = expired ? 0 : tier;
+        const chance = .03 * (1 + expected[activeTier][3]);
+        // This fixed stage/replay has seven normal kills and one elite kill.
+        assert.equal(actual, r < chance ? 8 : 1);
+        assert.equal(reward.zone, undefined);
+        const base = played.summary.kills.reduce(
+          (sum, kill) => sum + mobAkce(kill.lvl, kill.rank) * (kill.xr > 0 ? kill.xr : 1), 0,
+        );
+        const premiumCoins = Math.round(base * (1 + expected[activeTier][1]));
+        const weatherCoins = Math.round(withPct(premiumCoins, stageAkcePct(now)));
+        assert.equal(reward.akce, Math.round(withPct(weatherCoins, factionBonus(faction).battleAkce)));
+        battles.push({ tier, expired, threshold: r, akce: reward.akce, items: actual });
+      }
+    }
+  }
+  outcomes.push({ faction, bronzeCost: 500, extensionDays: 60,
+    accepted99: true, rejected100: true, rewardBattles: battles });
 }
 
 console.log(JSON.stringify({ status: 'PASS', outcomes }, null, 2));
