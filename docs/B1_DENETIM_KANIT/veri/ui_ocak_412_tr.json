@@ -1,0 +1,210 @@
+{
+ "race": "ocak",
+ "W": "412",
+ "H": "915",
+ "checks": [
+  {
+   "ad": "Çanta penceresi açıldı",
+   "ok": true,
+   "ek": "canta"
+  },
+  {
+   "ad": "Çantada eşya hücresi var",
+   "ok": true,
+   "ek": 120
+  },
+  {
+   "ad": "Eşya seçimi eylem düğmesi gösterdi",
+   "ok": true,
+   "ek": [
+    "Kuşan",
+    "Örs'te bas",
+    "Parçala",
+    "Sat"
+   ]
+  },
+  {
+   "ad": "Çanta eylem düğmeleri ≥44×44",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Çanta eylem düğmeleri (Kuşan/Örs/Sat…) görünür alanda",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Kapat düğmesi ≥44×44 ve görünür",
+   "ok": true,
+   "ek": [
+    {
+     "t": "✕",
+     "w": 44,
+     "h": 44,
+     "x": 341,
+     "y": 836,
+     "b": 880,
+     "r": 385
+    }
+   ]
+  },
+  {
+   "ad": "Kuşan düğmesi dokunulabilir (viewport içinde)",
+   "ok": true,
+   "ek": {
+    "x": 108,
+    "y": 65.3046875,
+    "width": 44,
+    "height": 76.34375
+   }
+  },
+  {
+   "ad": "Kuşanma durumu değişti",
+   "ok": true
+  },
+  {
+   "ad": "Örs \"Bas\" paneli (#anv) açıldı",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Örs düğmeleri ≥44×44",
+   "ok": true,
+   "ek": [
+    {
+     "t": "Onayla",
+     "w": 104,
+     "h": 44,
+     "x": 59,
+     "y": 62,
+     "b": 166,
+     "r": 103
+    },
+    {
+     "t": "İptal",
+     "w": 80,
+     "h": 44,
+     "x": 59,
+     "y": 174,
+     "b": 254,
+     "r": 103
+    },
+    {
+     "t": "Önizleme",
+     "w": 80,
+     "h": 44,
+     "x": 59,
+     "y": 254,
+     "b": 334,
+     "r": 103
+    }
+   ]
+  },
+  {
+   "ad": "Örs düğmeleri görünür alanda",
+   "ok": true,
+   "ek": []
+  },
+  {
+   "ad": "Örs eşya hücreleri ≥44×44",
+   "ok": true,
+   "ek": {
+    "n": 110,
+    "kucuk": []
+   }
+  },
+  {
+   "ad": "Örs kapat ≥44×44",
+   "ok": true,
+   "ek": [
+    {
+     "t": "✕",
+     "w": 44,
+     "h": 44,
+     "x": 341,
+     "y": 642,
+     "b": 686,
+     "r": 385
+    }
+   ]
+  },
+  {
+   "ad": "Örs: başarı/maliyet satırları düğmelerin altında kalmıyor",
+   "ok": false,
+   "ek": [
+    {
+     "sel": ".ors-line",
+     "top": 108,
+     "bottom": 298,
+     "h": 190,
+     "btnTop": 62,
+     "kesisir": false,
+     "panelDisi": false,
+     "scrollH": 294,
+     "clientH": 294
+    },
+    {
+     "sel": ".ors-cost",
+     "top": 83,
+     "bottom": 322,
+     "h": 239,
+     "btnTop": 62,
+     "kesisir": true,
+     "panelDisi": false,
+     "scrollH": 294,
+     "clientH": 294
+    },
+    {
+     "sel": ".arisk",
+     "top": 92,
+     "bottom": 314,
+     "h": 222,
+     "btnTop": 62,
+     "kesisir": true,
+     "panelDisi": false,
+     "scrollH": 294,
+     "clientH": 294
+    }
+   ]
+  }
+ ],
+ "ors": {
+  "bindirme": [
+   {
+    "sel": ".ors-line",
+    "top": 108,
+    "bottom": 298,
+    "h": 190,
+    "btnTop": 62,
+    "kesisir": false,
+    "panelDisi": false,
+    "scrollH": 294,
+    "clientH": 294
+   },
+   {
+    "sel": ".ors-cost",
+    "top": 83,
+    "bottom": 322,
+    "h": 239,
+    "btnTop": 62,
+    "kesisir": true,
+    "panelDisi": false,
+    "scrollH": 294,
+    "clientH": 294
+   },
+   {
+    "sel": ".arisk",
+    "top": 92,
+    "bottom": 314,
+    "h": 222,
+    "btnTop": 62,
+    "kesisir": true,
+    "panelDisi": false,
+    "scrollH": 294,
+    "clientH": 294
+   }
+  ],
+  "risk": "Başarısız olursa yalnızca taş ve akçe gider."
+ },
+ "err": []
+}
