@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Korant tek komutluk kabul/regresyon koşucusu.
-#   bash test/calistir.sh            → statik + birim/kabul (tarayıcısız, ~3 dk)
+#   bash test/calistir.sh            → statik + birim/kabul (tarayıcısız; süre sınırı yok)
 #   bash test/calistir.sh tarayici   → + Playwright duman turu (iki halk, 880×406)
 # Çıkış kodu: herhangi bir test başarısızsa 1. Kayıtlar: test/son-kosu/
 set -u
@@ -9,6 +9,8 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"; [ -n "${SRV:-}" ] && kill $SRV 2>/dev/n
 HATA=0; sonuc(){ printf '%-44s %s\n' "$1" "$2" | tee -a "$LOG/ozet.txt"; [ "$2" = GECTI ] || HATA=1; }
 : > "$LOG/ozet.txt"; : > "$LOG/atlanan.txt"
 NODE="node --experimental-default-type=module"
+# Yapay süre sınırı YOKTUR (kalıcı kullanıcı kararı, 03.12): TAVAN yalnız askıya karşı çok geniş yedek tavandır; asıl koruma ilerleme bekçisidir.
+TAVAN="${TEST_TAVAN:-7200}"
 
 # 1) Sözdizimi: her JS'i .mjs kopyası üzerinden denetle (.js'te sessiz geçebiliyor)
 n=0; bad=0; while IFS= read -r f; do n=$((n+1)); cp "$f" "$TMP/x.mjs"; node --check "$TMP/x.mjs" 2>>"$LOG/sozdizimi.txt" || { echo "HATA $f" >>"$LOG/sozdizimi.txt"; bad=$((bad+1)); }; done < <(find "$OYUN/js" "$OYUN/shared" -name '*.js' -not -name '*-png.js' -not -path '*/vendor/*')
@@ -44,27 +46,27 @@ $BEKCI --cpu 60 --durgun $BD --tavan 3600 --ad r5_kabul -- $NODE "$KOK/test/kabu
 
 # 5) V51 entegrasyon birim testleri (kayıt göçü, i18n, Şatom eşlemesi …; ses_denetim: sahne/tetikleyici/düzey/dikiş/bellek, ffmpeg gerekir)
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
-  timeout 170 $NODE "$t" "$OYUN" >"$LOG/$b.log" 2>&1 && sonuc "birim/$b" GECTI || sonuc "birim/$b" KALDI; done
+  timeout "$TAVAN" $NODE "$t" "$OYUN" >"$LOG/$b.log" 2>&1 && sonuc "birim/$b" GECTI || sonuc "birim/$b" KALDI; done
 
 # 5a) İçerik verisi denetimi (test/icerik): referans bütünlüğü, iki halk için görev/Destan ulaşılabilirliği, metin↔kural tutarlılığı, ad koruması,
 #     Şaman Yashka görsel kimliği (yashka_kimlik: yalnız onaylı yaşlı ork kadın varlıkları; erkek görsel yayında yok).
 #     en_anahtar.mjs yalnız rapordur (js/i18n başka işçinin; bayat EN anahtarları sayılır, başarısızlık sayılmaz).
 for t in butunluk ilerleme metin adlar efekt_animasyon yashka_kimlik; do
-  timeout 170 $NODE "$KOK/test/icerik/$t.mjs" "$OYUN" >"$LOG/icerik_$t.log" 2>&1 && sonuc "icerik/$t" GECTI || sonuc "icerik/$t" KALDI; done
-timeout 170 $NODE "$KOK/test/icerik/en_anahtar.mjs" "$OYUN" >"$LOG/icerik_en_anahtar.log" 2>&1; printf '%-44s %s\n' "icerik/en_anahtar (rapor)" "$(tail -1 "$LOG/icerik_en_anahtar.log" | cut -c1-120)" | tee -a "$LOG/ozet.txt"
+  timeout "$TAVAN" $NODE "$KOK/test/icerik/$t.mjs" "$OYUN" >"$LOG/icerik_$t.log" 2>&1 && sonuc "icerik/$t" GECTI || sonuc "icerik/$t" KALDI; done
+timeout "$TAVAN" $NODE "$KOK/test/icerik/en_anahtar.mjs" "$OYUN" >"$LOG/icerik_en_anahtar.log" 2>&1; printf '%-44s %s\n' "icerik/en_anahtar (rapor)" "$(tail -1 "$LOG/icerik_en_anahtar.log" | cut -c1-120)" | tee -a "$LOG/ozet.txt"
 
 # 5a2) EN kaynak dizgi taraması (İÇERİK KAPANIŞI): korunan adlar ve test/dil/EN_KAPSAM_DISI.json dışında EN'de Türkçe kalan arayüz dizgisi olmamalı
-timeout 170 $NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" >"$LOG/en_kaynak.log" 2>&1 && sonuc "EN kaynak dizgi taraması" GECTI || sonuc "EN kaynak dizgi taraması" KALDI
+timeout "$TAVAN" $NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" >"$LOG/en_kaynak.log" 2>&1 && sonuc "EN kaynak dizgi taraması" GECTI || sonuc "EN kaynak dizgi taraması" KALDI
 
 # 5b) Kayıt/replay uyumu (git GEREKMEZ): V11/V19/V82/V90 motorlarıyla gerçek battle.start dispatch'iyle başlamış 1024 savaş kaydı
 #     (test/uyum/kayitlar/*.json.gz) güncel motorda kendi setup.v'leriyle yeniden oynatılır; özet ve olay akışı sha256'sı aynı olmalı.
-timeout 170 $NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" >"$LOG/replay_kayit.json" 2>&1 && sonuc "Replay kayıtları V11/V19/V82/V90 → güncel motor" GECTI || sonuc "Replay kayıtları → güncel motor" KALDI
+timeout "$TAVAN" $NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" >"$LOG/replay_kayit.json" 2>&1 && sonuc "Replay kayıtları V11/V19/V82/V90 → güncel motor" GECTI || sonuc "Replay kayıtları → güncel motor" KALDI
 
 # 5c) İsteğe bağlı ek: git geçmişi varsa eski kaynaktan CANLI üretilen savaşlarla aynı karşılaştırma (yoksa sessizce atlanır)
 for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}; c=${cift#*:}
   [ -n "$c" ] || c=$(cd "$KOK" && git log --format=%h --grep='ortak mekanik tabani TUR38' -1 2>/dev/null)
   mkdir -p "$TMP/$ad"; if [ -n "$c" ] && (cd "$KOK" && git cat-file -e "$c^{commit}" 2>/dev/null && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
-    timeout 170 $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu (git, canlı) $ad → güncel motor" GECTI || sonuc "Replay uyumu (git, canlı) $ad" KALDI
+    timeout "$TAVAN" $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu (git, canlı) $ad → güncel motor" GECTI || sonuc "Replay uyumu (git, canlı) $ad" KALDI
   else echo "replay_uyum $ad: git geçmişi/commit yok, isteğe bağlı adım atlandı" >>"$LOG/atlanan.txt"; fi; done
 
 # 5d) Sunucu otoriteli savaş (v91 kör tohum): hamle kaydı, arama/tekrar/paralel istismar; bellek deposu, gerçek HTTP
@@ -76,7 +78,7 @@ for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 [ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
 if DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt"); then
-  (cd "$KOK/sunucu" && DATABASE_URL="$DBU" timeout 170 node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && sonuc "Sunucu + PostgreSQL (7 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
+  (cd "$KOK/sunucu" && DATABASE_URL="$DBU" timeout "$TAVAN" node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && sonuc "Sunucu + PostgreSQL (7 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
 else printf '%-44s %s\n' "Sunucu + PostgreSQL" "ATLANDI (PostgreSQL yok)" | tee -a "$LOG/ozet.txt"; HATA=1; fi
 
 # 7) İsteğe bağlı tarayıcı turu
@@ -88,16 +90,16 @@ if [ "${1:-}" = tarayici ]; then
   else curl -sf "http://localhost:$PORT/index.html" | cmp -s - "$OYUN/index.html" || sonuc "Kapı $PORT bu ağacı sunmuyor (index.html farklı)" KALDI; fi
   # Stil eşdeğerliği: kaynak.html'in 45 stil dosyası + satır içi stilleri ile paket (pk-stil + ertelenen pk-gorsel) CSSOM'da kural kural aynı mı
   SPORT2="${STIL_PORT:-8879}"; python3 -m http.server "$SPORT2" -d "$OYUN" >/dev/null 2>&1 & SRV2=$!; sleep 1
-  PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 170 node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
+  PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout "$TAVAN" node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
   kill $SRV2 2>/dev/null
   # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
   # Buradaki timeout değerleri yalnız yedek tavandır (Chromium sürekli CPU harcadığı için bekci.mjs CPU/çıktı bekçisi burada anlamsız).
   for r in sancak ocak; do timeout 900 node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
     node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 900 node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
-  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 175 node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
+  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout "$TAVAN" node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" SPORT="${SPORT:-8896}" timeout 1200 node "$KOK/test/tarayici/sunucu_kip.js" "$LOG/sunucu_kip.json" >"$LOG/sunucu_kip.txt" 2>&1 && sonuc "Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act)" GECTI || sonuc "Tarayıcı sunucu kipi" KALDI
-  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout 120 node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
+  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" timeout "$TAVAN" node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
   # V51 ses denetimi: tarayıcının çözücüsüyle 22 ortam + kısa ezgi + sprite (.ogg/.m4a) ve motorun dikiş yumuşatması; müzik akışı döngü boşluğu ölçülür (kendi Range sunucusu)
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" PORT=8775 timeout 600 node "$KOK/test/tarayici/ses_dongu.js" "$LOG/ses_dongu.json" 4 >"$LOG/ses_dongu.txt" 2>&1 && sonuc "Tarayıcı ses döngüsü (çözme, dikiş)" GECTI || sonuc "Tarayıcı ses döngüsü" KALDI
 fi
