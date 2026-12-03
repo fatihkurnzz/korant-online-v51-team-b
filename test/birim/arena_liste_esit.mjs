@@ -4,8 +4,8 @@
 // Önceki kaynak bulunamazsa test yalnız yeni kaynağın kendi içinde iki kez aynı sonucu verdiğini denetler ve bunu açıkça yazar.
 // Kullanım: node --experimental-default-type=module test/birim/arena_liste_esit.mjs oyun-son [N=500]
 import { resolve, join } from 'node:path'; import { pathToFileURL } from 'node:url'; import fs from 'node:fs'; import { execSync } from 'node:child_process'; import os from 'node:os';
-// N: kanıt koşusu 500 (DUZELTME.md); test/calistir.sh birim döngüsünde varsayılan 60 (önceki kaynakla ~0,3 sn CPU/çağrı, süre sınırına sığsın)
-const yeniKok = resolve(process.argv[2] || 'oyun-son'), N = +(process.argv[3] || process.env.ARENA_ESIT_N || 60);
+// N: kanıt koşusu 500 (DUZELTME.md); varsayılan 500 (önceki kaynakla ~0,3 sn CPU/çağrı; artık sınırsız: varsayılan 500)
+const yeniKok = resolve(process.argv[2] || 'oyun-son'), N = +(process.argv[3] || process.env.ARENA_ESIT_N || 500);
 let onceKok = process.env.ONCE_KOK || '/tmp/r_once/oyun-son', kaynak = 'ONCE_KOK';
 if (!fs.existsSync(join(onceKok, 'shared/pvpops.js'))) {
   kaynak = 'git'; const kok0 = resolve(yeniKok, '..'); let rev = process.env.ONCE_REV; // varsayılan: botInBand değişikliğinden önceki sürüm (pvpops.js'e dokunan son commit'in ebeveyni)

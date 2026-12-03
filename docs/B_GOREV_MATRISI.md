@@ -9,14 +9,27 @@
 
 | Görev ID | Faz | Tek Yazar | Dal | Dosya Sınırı | Bağımlılıklar / Yeniden Test Kapsamı | Bağımsız Doğrulayıcı | Durum |
 |---|---|---|---|---|---|---|---|
-| B0-01 | B0 | Neon | `team-b/integration` | `docs/B0_*`, `docs/B_ORTAM_KANITI.md`, `docs/B_TAKIP/*`, `docs/B_GOREV_MATRISI.md`, `docs/DEVAM_DURUMU.md` | 22/22 alım, geri kurulum, başlangıç regresyonu, 2 halk rota pilotu, GitHub aktarımı + `v51-kapanis-2026-12-02` etiketi, Neon & Codex yazma doğrulaması | Dot / GPT-6.2 | Tamamlandı (canlı Yapıt pilotu ve tam R28/R29 açık) |
-| B1-01 | B1 | Neon | `team-b/b1-canta-ors-pilot` | `oyun-son/js/ui-*.js`, `oyun-son/css/*.css` (yalnız Çanta/Örs/dokunma hedefi) | İki halk 880×406 & 667×375, Çanta düğme taşması, 44×44 px, Örs +5 koruma + kayıt kalıcılığı | Sonnet (Opus alt ajanı) / Katkısız oturum | B1 izni bekleniyor |
-| B1-02 | B1 | Neon | `team-b/b1-kritik-ses` | `oyun-son/js/audio*.js`, `oyun-son/js/ui-battle.js` | `v51_ses_yaratik` (`npcEn` EN susturma), Örs 2400/2000 ms tek olay, zafer ezgisi | Sonnet (Opus alt ajanı) / Katkısız oturum | B1 izni bekleniyor |
-| B1-03 | B1 | Codex | `team-b/codex-tests` | `test/denge/*`, `tools/denge/*` (sürümlü koşucu ve fikstür) | Eşit bütçe fikstürleri ve deterministik koşucu dondurma | Neon + Katkısız oturum | B1 izni bekleniyor (Codex yazma doğrulandı) |
+| B0-01 | B0 | Neon | `team-b/integration` | `docs/B0_*`, `docs/B_ORTAM_KANITI.md`, `docs/B_TAKIP/*`, `docs/B_GOREV_MATRISI.md`, `docs/DEVAM_DURUMU.md` | 22/22 alım, geri kurulum, 45/47 ham regresyon, 2 halk rota pilotu, GitHub aktarımı + `v51-kapanis-2026-12-02` etiketi, Opus özel Yapıt pilotu (`docs/B0_YAPIT_PILOTU.md`), 3 dk kısıtı kaldırma | Dot / GPT-6.2 | **Koşullu Kapandı** (gerçek Android cihaz testi nihai kabule ertelendi — yapılmadı) |
+| B1-01 | B1 | Neon | `team-b/b1-canta-ors-pilot` | `oyun-son/js/ui-*.js`, `oyun-son/css/*.css` (Çanta/Örs/dokunma hedefi/bildirim akışı) | İki halk 880×406 & 667×375 & 412×915, H-1 (Çanta düğme taşması), H-2 (≥44×44 px), H-3 (Örs ilk deneyim), H-5 (Başarım/Zafer çakışması), H-6 (Öğretici hediye bildirimi), Örs +5 koruma + kayıt kalıcılığı | Sonnet (Opus alt ajanı) / Katkısız oturum | **Aktif (Başlatıldı)** |
+| B1-02 | B1 | Neon | `team-b/b1-kritik-ses` | `oyun-son/js/audio*.js`, `oyun-son/js/ui-battle.js` | `v51_ses_yaratik` (`npcEn` EN susturma), Örs 2400/2000 ms tek olay, zafer ezgisi | Sonnet (Opus alt ajanı) / Katkısız oturum | **Aktif (Başlatıldı)** |
+| B1-03 | B1 | Codex | `team-b/codex-tests` | `test/denge/*`, `tools/denge/*` (sürümlü koşucu ve fikstür) | Eşit bütçe fikstürleri, kayıt noktalı/devam ettirilebilir R28/R29 (54×200, 45 aktör hamlesi) deterministik koşucu — bkz. `docs/B1_03_CODEX_GOREV.md` | Neon + Katkısız oturum | **Görev Hazır (Codex'e Aktarıldı)** |
 | B2-01 | B2 | Opus (Claude Code) | `team-b/opus-balance` | `oyun-son/shared/battle.js`, `skills.js`, `bots.js`, `paths.js` (savaş/AI/denge) | R28/R29 54 seviye, 200 bağımsız tohum, PvE/Avcı, boss, toplu savaş | Codex (bağımsız tohum) + Sonnet | B1 çıkışı bekleniyor (Opus hazır) |
 | B2-02 | B2 | Codex | `team-b/codex-economy` | `oyun-son/shared/items.js`, `economy*`, `premium*`, `koz*` | Ekonomi/premium (40/36/32/28 gün), Köz ±%5, eşit bütçe PvP/PvE geri etkisi | Sonnet / Katkısız oturum | B1 çıkışı bekleniyor |
 | B3-01 | B3 | Neon | `team-b/b3-108-ekran` | `oyun-son/js/ui-*.js`, `oyun-son/css/*`, `oyun-son/img/*` (Gemini varlıkları entegre edilir) | Çekirdek rota → 108/108 P35 (90–95 sadakat), 17 doğru durum, 9 Yashka | Sonnet / Katkısız oturum | B2 çıkışı bekleniyor |
 | B4-01a | B4 | Codex | `team-b/codex-perf-paket` | `tools/paket/*`, `test/perf/*` | Yavaş 4G / 4× CPU (<10 sn, ideal <6 sn) ölçüm/paketleme, 445/511 dosya bütçesi | Neon + Sonnet | B3 çıkışı bekleniyor |
 | B4-01b | B4 | Neon | `team-b/neon-perf-istemci` | `oyun-son/js/*`, `oyun-son/css/*` (`shared/battle.js` hariç; savaş dosyası gerekirse Opus incelemeli) | İstemci açılış/çizim performans yamaları ve birleşik regresyon | Codex + Sonnet | B3 çıkışı bekleniyor |
-| B5-01 | B5 | Opus (Claude Code) | `team-b/artifact` | `tools/yapit/*` (mekanik değiştirmeden) | Yeni özel Yapıt 3'lü kanıt (manifest SHA, Chromium 880×406, Android) | Neon + Kullanıcı | B4 dondurması bekleniyor |
+| B5-01 | B5 | Opus (Claude Code) | `team-b/artifact` | `tools/yapit/*` (mekanik değiştirmeden, H-4 dahil) | Yeni özel Yapıt 3'lü kanıt (manifest SHA, Chromium 880×406, gerçek Android nihai kabul) | Neon + Kullanıcı | B4 dondurması bekleniyor |
+
+## Opus B0 Yapıt Pilotu Bulguları Takip Tablosu (H-1 – H-7)
+
+| Bulgu Kodu | Önem | Özet | Hedef Görev / Faz | Tek Yazar | Durum | Kanıt |
+|---|---|---|---|---|---|---|
+| **H-1** | Yüksek | Çanta eylem düğmeleri (`Kuşan`, `Örs'te bas`, `Parçala`, `Sat`) 880×406 / 667×375 / 412×915 ekranlarında viewport dışında kalıyor | `B1-01` (B1) | Neon | Açık (B1-01'de çözülüyor) | `docs/B0_YAPIT_KANIT/rota/rota_*.json` |
+| **H-2** | Orta | Çanta ve Örs dokunma hedefleri `<44×44 CSS px` (38 px düğmeler, 36×36 Mekânı gör, 32×32 `upOpt`, 80×35 İptal/Önizleme, 34×34 ✕, 43×43 `pickUp`) | `B1-01` (B1) | Neon | Açık (B1-01'de çözülüyor) | `docs/B0_YAPIT_KANIT/rota/rota_*.json` |
+| **H-3** | Orta | Öğretici hediyesi +1 miğfer & 5× Kaba Taş; +1→+2 İnce Taş istediği için Örs ilk denemede pasif (kullanıcı/tasarım notu ve açık yönlendirme) | `B1-01` (B1) | Neon | Açık (inceleniyor — mekanik değişmeden akış kontrolü) | `docs/B0_YAPIT_KANIT/ekran/*_05_ors.jpg` |
+| **H-4** | Orta | `tools/yapit/uzanti_uyarla.py` `MANIFEST_SHA256.json` biçimini bozuyor (`kimlik`/`toplam` kayboluyor) ve `dogrula.mjs` `.m4a` arıyor | `B5-01` (B5) | Opus | Açık (B5 araç kapsamı) | `docs/B0_YAPIT_KANIT/butunluk.json` |
+| **H-5** | Düşük | 667×375 sonuç ekranında "BAŞARIM 1" bildirimi "ZAFER" başlığının üstüne biniyor | `B1-01` (B1) | Neon | Açık (B1-01'de çözülüyor) | `docs/B0_YAPIT_KANIT/ekran/ocak_667x375_08_sonuc.jpg` |
+| **H-6** | Düşük | Öğretici hediye bildirimi Örs ekranına geçince de açık kalıyor | `B1-01` (B1) | Neon | Açık (B1-01'de çözülüyor) | `docs/B0_YAPIT_KANIT/rota/rota_*.json` |
+| **H-7** | Risk | `.mp4` (AAC) sesler ve `.wasm` ikili dosyalar iOS/Safari ve gerçek Android WebView'de test edilmedi | `B5-01` (Nihai Kabul) | Kullanıcı + Opus | **Açık (Nihai kabule ertelendi — yapılmadı)** | `docs/B0_YAPIT_PILOTU.md` |
+
 
