@@ -3,7 +3,7 @@
 // içindeki upOdds'tan (sunucunun kullandığı tablo), drop oranları sunucudan (codex.get, codex.item) gelir.
 import { S, now } from './api.js';
 import { fogNow } from '../shared/realm.js';
-import { ACT, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, DEF_W, heroImg, handText } from './ui-core.js';
+import { ACT, hooks, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, DEF_W, heroImg, handText } from './ui-core.js';
 import { plusCls } from './kaplama-parts.js';
 import { sico } from './ui-party.js';
 import { fmtRate, oneIn, coefName, subSection, setSection } from './esya-parts.js';
@@ -104,7 +104,7 @@ ACT.upgrade = async () => {
   UP.busy = false; UP.last = r;
   if (S.charms < 1) UP.charm = false;
   if (!(S.embers > 0)) UP.ember = false;
-  if (r) { const fl = document.createElement('div'); fl.className = 'flash af-' + r.out; document.body.appendChild(fl); setTimeout(() => fl.remove(), r.out === 'break' ? 900 : 550); }
+  if (r) { hooks.anvilResult?.(r); const fl = document.createElement('div'); fl.className = 'flash af-' + r.out; document.body.appendChild(fl); setTimeout(() => fl.remove(), r.out === 'break' ? 900 : 550); }
   redraw();
 };
 
