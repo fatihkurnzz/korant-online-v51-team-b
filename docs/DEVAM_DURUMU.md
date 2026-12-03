@@ -15,14 +15,17 @@
 - `tools/yapit/uret.mjs` yerel Yapıt derlemesi ölçüldü (`458` dosya, `128,74 MiB`, `manifest_sha256: c51920c4...`).
 - R28 alt küme süre ölçümü (`LEVEL=12, N=10, OFF=100000`) = `34,49 sn` ölçüldü.
 - `docs/B_TAKIP/` altında 32/108(17)/115 sürümlü takip kopyaları oluşturuldu.
+- GitHub kaynak aktarımı (`fatihkurnzz/korant-online-v51-team-b`, herkese açık, 36 aktarım dalı + test dalı, 205+ commit) ve eksik `v51-kapanis-2026-12-02` etiketi (`3a070cd4a05a554b57648dc18035d46169951b74`) tamamlandı.
+- Neon (`v51-kapanis-2026-12-02` etiketi + `team-b/integration`) ve Codex (`team-b/codex-connection-test`, commit `4e419be3cd5e3f49f8ab28472963936d85e3cd82`) GitHub yazma erişimleri fiilen doğrulandı.
+- Ekip rolleri netleştirildi: Opus (Claude Code üzerinden hazır), Sonnet (Opus alt ajanı), Gemini (bağımsız varlık üreticisi), Dot ve GPT-6.2 (koordinasyon ve denetim).
 
 ## Yeniden Çalıştırma Komutları
 - Başlangıç regresyonu (parça 1 + 2): `NODE_PATH=/home/antigravity/b0_tools/node_modules bash test/calistir.sh tarayici` (VM ~600 sn tavanı nedeniyle tarayıcı bölümü ayrı çalıştırılabilir).
 - İki halk rota pilotu: `NODE_PATH=/home/antigravity/b0_tools/node_modules node /home/antigravity/b0_tools/b0_rota_pilot.mjs`
 - Yapıt yerel derleme: `node tools/yapit/uret.mjs oyun-son /home/antigravity/b0_pilot_out/yapit_pilot`
 
-## Açık Engeller ve Bekleyen Kullanıcı Kararları
-1. **`korant-online-v51-team-b` Push Yetkisi (`HTTP 403`):** Bağlı GitHub eklentisine yazma yetkisi verilmesi gerekiyor. Yerel dallar (`main`, `team-b/integration`, `v51-kapanis-2026-12-02`) push'a hazır.
-2. **Harici Ajanlar ve Canlı Yapıt Pilotu:** Codex, izole B Opus, Sonnet ve canlı Claude Artifact yükleme aracı bu VM'de bağlı değil; ayrı oturum erişimleri açıldığında doğrulanacak.
-3. **3 Dakika Kısıtı:** Checkpoint'li parçalama önerisi için kullanıcı onayı bekleniyor.
-4. **B1 İzni:** Geliştirme başlatılmadı; kullanıcı B1 onayı bekleniyor.
+## Kalan Açık Engeller ve Bekleyen Kullanıcı Kararları
+1. **Canlı Yapıt Pilotu ve Telefondan İndirme Kalıcılık Testi (AÇIK):** Yerel derleme ölçüldü ancak canlı Claude Artifact yayın sınırları (`511/255` dosya, `256 MB/16 MB`) ve Android/telefon indirme-kalıcılık testi henüz yapılmadı.
+2. **Doğrulanmamış Uzun Testler ve 3 Dakika Kısıtı (AÇIK):** Tam 54 seviye × 200 tohum R28/R29 koşuları henüz çalıştırılmadı; checkpoint'li parçalama önerisi için kullanıcı onayı bekleniyor.
+3. **B1 İzni (AÇIK):** Oyun kaynakları değiştirilmedi, `main` dalına dokunulmadı; B1 için açık kullanıcı onayı bekleniyor.
+

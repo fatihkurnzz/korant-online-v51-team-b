@@ -69,9 +69,21 @@ Değiştirilmemiş `3a070cd` üzerinde Elentha (`sancak`) ve Kragmir (`ocak`) i�
 
 ---
 
-## 5. B0 Açık Engeller ve Kullanıcı Kararı Gerektiren Maddeler
+## 5. Kapatılan B0 Aktarım ve Bağlantı Engelleri
 
-1. **GitHub Push Yetkisi (P0 Engel):** `fatihkurnzz/korant-online-v51-team-b` deposuna push `HTTP 403 (Permission denied)` döndü. Bağlı GitHub eklentisine bu depo için yazma yetkisi verilmesi veya yerel dalın (`main`, `team-b/integration`, `v51-kapanis-2026-12-02`) yetkilendirme sonrası push edilmesi gerekiyor.
-2. **Harici Ajan ve Canlı Yapıt Erişimi (Açık B0 Maddesi):** Bu VM'de Codex (GPT-6.2 Sol), izole B Opus 5.5, Sonnet 5.5 ve canlı Claude Artifact yükleme aracı bulunmuyor. Yerel `tools/yapit/uret.mjs` derlemesi başarıyla doğrulandı (`458` dosya, `128,74 MiB`, `manifest_sha256: c51920c4...`), ancak canlı Yapıt yükleme/telefon testi ve ayrı oturum pilot dalı birleştirmesi bu erişimler sağlandığında tamamlanabilir.
-3. **3 Dakika Kısıtı ve Checkpoint'li Koşu Kararı:** Bulut VM tek komut tavanı ~10 dakika ve R28 `LEVEL=12, N=10` alt kümesi `34,49 sn` ölçüldü. B-03 Bölüm 14 önerisi (3 dakikanın tek test kabul üst sınırı olmaması, uzun simülasyonların checkpoint'li parçalara bölünmesi) için kullanıcı onayı bekleniyor.
-4. **B1 İzni:** Kaynak kodunda değişiklik yapılmamıştır; B1 fazına (iki halkta çalışan Çanta/Büyük Örs + kayıt pilotu ve kritik kusurlar) geçmek için açık kullanıcı izni beklenmektedir.
+1. **GitHub Kaynak Aktarımı ve Etiket (KAPATILDI):** `fatihkurnzz/korant-online-v51-team-b` (herkese açık) aktarım tamamlandı (`36` aktarım dalı + test dalı, `205+` commit). Eksik `v51-kapanis-2026-12-02` etiketi `3a070cd4a05a554b57648dc18035d46169951b74` (Motor 91) üzerine oluşturularak `origin`'e gönderildi.
+2. **Neon ve Codex Yazma Erişimi (FİİLEN DOĞRULANDI — KAPATILDI):**
+   - **Neon:** `v51-kapanis-2026-12-02` etiketi ve `team-b/integration` B0 kapanış güncellemesi `origin`'e başarıyla gönderildi (önceki `HTTP 403` engeli kapandı).
+   - **Codex:** `team-b/codex-connection-test` dalında `4e419be3cd5e3f49f8ab28472963936d85e3cd82` (`chore: test Codex GitHub connection`) commit'i ile yazma erişimi fiilen doğrulandı.
+3. **Ekip ve Ajan Hazırlığı (KAPATILDI):**
+   - **Opus:** Claude Code üzerinden hazır.
+   - **Sonnet:** Opus'un alt ajanı olarak yapılandırıldı.
+   - **Gemini:** Bağımsız varlık üreticisi.
+   - **Dot ve GPT-6.2:** Koordinasyon ve denetim görevinde.
+
+## 6. Kalan Açık B0 Maddeleri ve Kullanıcı Kararı Gerektiren Konular
+
+1. **Canlı Yapıt (Claude Artifact) Pilotu ve Telefondan İndirme Kalıcılık Testi (AÇIK):** Yerel `tools/yapit/uret.mjs` derlemesi ölçüldü (`458` dosya, `128,74 MiB`, `manifest_sha256: c51920c4...`), ancak canlı Claude Artifact yükleme/yayın sınırları (`511/255` dosya, `256 MB/16 MB`) ve telefondan/Android indirme-kalıcılık testi henüz fiilen yürütülmedi.
+2. **Doğrulanmamış Uzun Testler ve 3 Dakika Kısıtı (AÇIK):** Bulut VM tek komut tavanı ~10 dakika; R28 `LEVEL=12, N=10` alt kümesi `34,49 sn` ölçüldü. Tam 54 seviye × 200 tohum R28/R29 koşuları henüz çalıştırılmadı; checkpoint'li parçalama ve 3 dakikanın tek test kabul üst sınırı olmaması (B-03 Bölüm 14) için kullanıcı kararı açık.
+3. **B1 Başlangıç İzni (AÇIK):** Oyun kaynak kodunda hiçbir değişiklik yapılmadı ve `main` dalına dokunulmadı; B1 fazına geçmek için açık kullanıcı onayı bekleniyor.
+
