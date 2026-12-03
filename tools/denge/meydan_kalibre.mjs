@@ -1,3 +1,4 @@
+import { loadPlans, reportProgress } from '../../test/denge/kabul_altyapi.mjs';
 import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 const root=resolve(process.argv[2]),load=n=>import(pathToFileURL(resolve(root,'shared',n+'.js')));
 const {botPlayer,soloPvpSkill}=await load('bots'),{PATHS}=await load('paths'),{CLASS_KEYS,ARENA}=await load('content'),{heroUnit,statTotals,statPointsFree,gearItems,unlockedSkills}=await load('hero'),{itemBase,subsOf,equipSlots,minPlus,maxPlusOf,upOdds,upFee,UP_STONES,STONES,stoneGrade,refPrice,rqOf,meetsRq,itemScore,gradeOf}=await load('items'),{apply}=await load('game'),{autoPlay,replay,ENGINE_V,Battle}=await load('battle'),{rng}=await load('rng'),{SKILLS}=await load('skills');
@@ -12,9 +13,8 @@ function match(list,target,seed){const random=rng(seed),options=list.map(x=>{let
  const base=options.map((o,i)=>o.findIndex(x=>x.p===list[i].v));tryIt(base);for(let k=0;k<12000;k++){const ps=[...base];let edits=1+Math.floor(random()*7);for(let j=0;j<edits;j++){let i=Math.floor(random()*ps.length);ps[i]=Math.floor(random()*options[i].length);}tryIt(ps);}
  for(let k=0;k<5;k++){const old=best.loss;for(let i=0;i<list.length;i++)for(let j=i;j<list.length;j++)for(let a=0;a<options[i].length;a++)for(let b=0;b<options[j].length;b++){let ps=[...best.ps];ps[i]=a;ps[j]=b;tryIt(ps);}if(best.loss===old)break;}
  return {...best,items:list.map((x,i)=>({...x,p:options[i][best.ps[i]].p}))};}
-const plans=[],planMap=new Map();
-const profiles=['default','alt','offense'];
-for(const profile of profiles){const d=JSON.parse(readFileSync(resolve('evidence',`fixtures_${profile}.json`),'utf8'));for(const p of d.plans){if(!lvls.includes(p.L))continue;const c=sum(p.items.map(x=>cost(x.b,x.g,x.p)));for(const key of ['a','s','dust'])ok(Math.abs(c[key]-p.c[key])<1e-7);const ref=planMap.get(['default',p.L,p.stratum,'sur'].join(':'));if(ref)for(const key of ['a','s','dust'])ok(Math.abs(c[key]-ref.c[key])<1e-7);eq([...new Set(p.items.map(i=>stoneGrade({b:i.b,g:i.g,p:minPlus(i.b)})))],[strata.find(x=>x.id===p.stratum).g]);const row={...p,profile};plans.push(row);planMap.set([profile,p.L,p.stratum,p.path].join(':'),row);}}
+const {plans,planMap}=loadPlans(lvls,strata,paths,{cost,sum,stoneGrade,minPlus,ok,eq});
+reportProgress(0);
 let profile='default';
 const cache=new Map(),fixtures=[];function build(path,L,st,k,fac){const ck=[profile,path,L,st.id,k,fac].join(':');if(cache.has(ck))return structuredClone(cache.get(ck));const pf=profile.split('~')[0];process.env.STATS=process.env.STAT_OVERRIDE||(pf==='alt'?'vital':pf==='offense'?'offense':'default');process.env.KIT=process.env.KIT_OVERRIDE||(pf==='alt'?'control':pf==='offense'?'damage':'default');const p=bot(path,L,k,fac),h=p.heroes.h0,plan=planMap.get([profile,L,st.id,path].join(':'));h.eq={};p.items=[];
  const arr=plan.items.map(x=>({slot:x.slot,it:{id:p.nextItem++,b:x.b,g:x.g,p:x.p,...(Number.isInteger(x.x)?{x:x.x}:{})}}));p.items=arr.map(x=>x.it);const req={};for(const {it} of arr)for(const [key,v] of Object.entries(rqOf(it)||{}))req[key]=Math.max(req[key]||0,v);
@@ -34,6 +34,19 @@ const cache=new Map(),fixtures=[];function build(path,L,st,k,fac){const ck=[prof
   const act=open.sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id)).slice(0,5).map(x=>x.id);apply(p,{type:'loadout.set',act,pas:h.pas??null,ppas:h.ppas??null},{now:0});eq(h.act,act);
  }
  eq(gearItems(p,'h0').length,arr.length);eq(statPointsFree(p,'h0'),0);ok(h.act.every(id=>unlockedSkills(p,'h0').includes(id)&&soloPvpSkill(SKILLS[id])));ok(arr.every(({slot,it})=>equipSlots(it,h.cls,L).includes(slot)&&meetsRq(it,statTotals(p,'h0'))&&it.p>=minPlus(it.b)&&it.p<=maxPlusOf(it)));const u=heroUnit(p,'h0');u.ai=true;fixtures.push({path,L,stratum:st.id,k,fac,score:p.items.reduce((a,it)=>a+itemScore(it),0),atk:u.atk,mag:u.mag,def:u.def,hp:u.maxHp,mp:u.maxMp,act:h.act,pts:h.pts});cache.set(ck,p);return structuredClone(p);}
+// B1-03: validate the complete fixture matrix using the same game equip/loadout operations.
+if (process.env.DENGE_FIKSTUR === '1') {
+  for (const plan of plans) {
+    profile = plan.profile;
+    const stratum = strata.find(item => item.id === plan.stratum);
+    for (const faction of ['sancak', 'ocak']) {
+      build(plan.path, plan.L, stratum, off, faction);
+    }
+  }
+  eq(fixtures.length, plans.length * 2);
+  console.log(JSON.stringify({ engine: ENGINE_V, off, checks, plans: plans.length, fixtures: fixtures.length }));
+  process.exit(0);
+}
 const {setupOf}=await load('modes'),{dayKey,weekKey,UNLOCK}=await load('content'),{ARENA_PTS}=await load('pvp');
 const now=Date.parse('2026-11-27T13:15:00+03:00');const env=seed=>({now,rand:rng(seed),dev:false});
 const traces=[];const usedK=new Set();const rows=[];let actual=0,equal=0,smartOld=0,smartFixed=0,settled=0,live=0;let policy='normal';
@@ -61,7 +74,7 @@ function pairedSmart(setup){
 function real(p0,foe,mode,seed){const p=structuredClone(p0);delete p.bot;p.tut.end='skip';p.createdAt=now-10*86400000;p.daily.day=dayKey(now);p.weekly.week=weekKey(now);p.daily.arena=0;const o={id:'bot:123:30:100',name:'Fixture',rating:1000,faction:foe.faction,units:[heroUnit(foe,'h0')]};if(mode==='arena')p.arena.opp=[o];else p.arena.liveOpp=o;const rating=mode==='arena'?'rating':'live',before=p.arena[rating]??1000;const b=apply(p,{type:'battle.start',mode,opp:0},env(seed)).battle;eq(b.party.length,1);eq(b.waves.length,1);eq(b.waves[0].length,1);eq(b.eng,ENGINE_V);eq(b.turnCap,45);eq(b.opts.drawOnCap,true);eq(p.daily.arena,1);eq(b.party[0].skills,heroUnit(p0,'h0').skills);eq(b.waves[0][0].skills,heroUnit(foe,'h0').skills);const s=setupOf(b);const r=autoPlay(s);ok(r.summary.turns<=45);actual++;
  if(process.env.TRACE==='1'&&mode==='arena'){const events=[];const rr=replay(s,r.actions,(bb,ev)=>events.push(...structuredClone(ev)));eq(rr.summary,r.summary);traces.push({seed,party:s.party,waves:s.waves,events,winner:r.summary.winner});}
  if(process.env.SETTLE==='1'){const rr=replay(s,r.actions);ok(rr.ok);eq(rr.summary,r.summary);const out=apply(p,{type:'battle.finish',id:b.id,actions:r.actions},env(seed+1));eq(p.battle,null);eq(out.win,r.summary.winner==='A');eq(!!out.draw,r.summary.winner==='D');eq(p.arena[rating]??1000,Math.max(0,before+out.rating));if(out.draw){eq(out.rating,0);eq(out.loot,[]);}else if(out.win)eq(out.rating,ARENA_PTS.win);const prev=JSON.stringify(p);assert.throws(()=>apply(p,{type:'battle.finish',id:b.id,actions:r.actions},env(seed+1)),e=>e.code==='no-battle');checks++;eq(JSON.stringify(p),prev);settled++;}
- return {s,r};}
+ reportProgress(actual); return {s,r};}
 
 // ===== Meydan eşleşme dengesi kalibrasyonu (Fable) =====
 // Kullanım (çalışma dizininde evidence/fixtures_*.json olmalı):
@@ -202,14 +215,14 @@ function enIyiYanit(B,M,bas){let cur={...bas},val={};for(let it=0;it<8;it++){con
 // ----- OLCUM=1: R29-meta ölçümü (tabloya DOKUNMAZ; kaynaktaki tablo geçerlidir) -----
 // 1) turnuva (NT tohum, tohum tabanı OFF) → en iyi yanıt kurulumları · 2) seçili kurulumlar arasında N tohum (tohum tabanı OFF+50000000)
 // Çıktı satırları r28_ozet.py ile aynı biçimdedir (rows) + seçimler ve kurulum baskınlığı.
-if(process.env.OLCUM==='1'){const NT=Number(process.env.NT||10),rows=[],sec={},bask={};
-  for(const L of lvls){const t=turnuva(L,NT,off+L*100000),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;
+if(process.env.OLCUM==='1'){const NT=Number(process.env.NT||10),rows=[],sec={},bask={},turnuvalar={};
+  for(const L of lvls){const t=turnuva(L,NT,off+L*100000),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;if(process.env.DENGE_KABUL==='1')turnuvalar[L]=t;
     // kurulum baskınlığı: her uzmanlığın üç profilinin, rakiplerin seçili kurulumlarına karşı skoru
     bask[L]={};for(const a of paths){bask[L][a]={};for(let i=0;i<t.B.length;i++){if(t.B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<t.B.length;j++)if(t.B[j][0]!==a&&t.B[j][1]===br.cur[t.B[j][0]]){s+=t.M[i][j];c++;}bask[L][a][t.B[i][1]]=Math.round(1000*s/c)/10;}}
     const offM=off+50000000+L*100000;
     for(const st of strata)for(let i=0;i<paths.length;i++)for(let j=i+1;j<paths.length;j++)for(let m=0;m<N;m++)for(const swap of [false,true])for(const fs of [false,true]){const a=paths[i],b=paths[j],ka=offM+2*m,kb=offM+2*m+1;profile=br.cur[a];const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=br.cur[b];const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offM+m)*9173)>>>0;const ar=real(x,y,'arena',seed);const z=ar.r.summary;rows.push({L,stratum:st.id,a,b,n:m,swap,fs,actual:z.winner==='D'?'D':(z.winner==='A')!==swap?'a':'b',turns:z.turns,first:new Battle(ar.s).nextActor().side});}
     process.stderr.write('L'+L+' '+JSON.stringify(br.cur)+'\n');}
-  console.log(JSON.stringify({engine:ENGINE_V,N,NT,off,battles:actual,checks,secimler:sec,baskinlik:bask,rows}));process.exit(0);}
+  console.log(JSON.stringify({engine:ENGINE_V,N,NT,off,battles:actual,checks,secimler:sec,baskinlik:bask,...(process.env.DENGE_KABUL==='1'?{turnuvalar}:{}),rows}));process.exit(0);}
 if(process.env.META==='1'){const ROUND=Number(process.env.ROUND||3),NT=Number(process.env.NT||3),LIM=Number(process.env.LIM||0.8);const out={};
   const tgt=PAIRS.map(([a,b])=>(50+7/8*(R28.roles[a].center-R28.roles[b].center))/100);
   for(const L of lvls){const x=new Array(PAIRS.length).fill(0),T={};T[L]=x;setMeydanDenge(T);let picks=Object.fromEntries(paths.map(a=>[a,'alt'])),log=[];
