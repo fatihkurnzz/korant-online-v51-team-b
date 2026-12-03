@@ -1,0 +1,263 @@
+{
+ "canta_dugmeler": [
+  "Kuşan",
+  "Örs'te bas",
+  "Pazara koy",
+  "Parçala",
+  "Sat"
+ ],
+ "canta": {
+  "info": {
+   "top": 88,
+   "bottom": 352,
+   "h": 264,
+   "left": 54,
+   "right": 339
+  },
+  "infoScroll": {
+   "sh": 262,
+   "ch": 262
+  },
+  "acts": {
+   "top": 251,
+   "bottom": 347,
+   "h": 96,
+   "left": 61,
+   "right": 332
+  },
+  "side": {
+   "top": 81,
+   "bottom": 365,
+   "h": 284,
+   "left": 47,
+   "right": 346
+  },
+  "sideScroll": {
+   "sh": 282,
+   "ch": 282
+  },
+  "win": {
+   "top": 0,
+   "bottom": 406,
+   "h": 406,
+   "left": 0,
+   "right": 880
+  },
+  "header": {
+   "top": 30,
+   "bottom": 70,
+   "h": 40,
+   "left": 36,
+   "right": 844
+  },
+  "cocuklar": [
+   {
+    "c": "ivbody",
+    "t": "+7Kabuk Savaşçı Miğfer +",
+    "top": 93,
+    "bottom": 249,
+    "h": 156,
+    "left": 61,
+    "right": 332
+   },
+   {
+    "c": "ivacts",
+    "t": "KuşanÖrs'te basPazara ko",
+    "top": 251,
+    "bottom": 347,
+    "h": 96,
+    "left": 61,
+    "right": 332
+   }
+  ],
+  "infoActsKesisim": 96,
+  "infoGorunenYuzde": 100
+ },
+ "wclose_var": 0,
+ "kapat_hepsi": [
+  {
+   "a": "closeWin",
+   "cls": "x",
+   "w": 44,
+   "h": 44
+  }
+ ],
+ "kus_sonrasi": "karakter",
+ "kx_hucre": 107,
+ "kxEquipVar": true,
+ "kxEquipBox": {
+  "w": 76.3,
+  "h": 44,
+  "x": 230,
+  "y": 290,
+  "r": 306,
+  "b": 334,
+  "cls": "btn sm green",
+  "txt": "Kuşan"
+ },
+ "kusanDegisti": false,
+ "karakter_kucuk": [
+  {
+   "a": "kxSlot",
+   "t": "Baş",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Gövde",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Bacak",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "El",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Ayak",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Kemer",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Sağ El",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Sol El",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Kolye",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Küpe",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Küpe",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Yüzük",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "kxSlot",
+   "t": "Yüzük",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "a": "sp",
+   "t": "+",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "a": "sp",
+   "t": "+",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "a": "sp",
+   "t": "+",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "a": "sp",
+   "t": "+",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "a": "sp",
+   "t": "+",
+   "w": 22,
+   "h": 22
+  },
+  {
+   "a": "statReset",
+   "t": "Sıfırla",
+   "w": 87,
+   "h": 28
+  },
+  {
+   "a": "kxF",
+   "t": "Hepsi",
+   "w": 53,
+   "h": 28
+  },
+  {
+   "a": "kxF",
+   "t": "Silah",
+   "w": 49,
+   "h": 28
+  },
+  {
+   "a": "kxF",
+   "t": "Zırh",
+   "w": 45,
+   "h": 28
+  },
+  {
+   "a": "kxF",
+   "t": "Takı",
+   "w": 45,
+   "h": 28
+  },
+  {
+   "a": "kxF",
+   "t": "Boşta",
+   "w": 53,
+   "h": 28
+  },
+  {
+   "a": "breakWin",
+   "t": "Toplu",
+   "w": 84,
+   "h": 28
+  }
+ ],
+ "serit_kare": {
+  "n": 143,
+  "maks": {},
+  "serit": {
+   "t": 56,
+   "b": 106,
+   "l": 352,
+   "r": 528
+  },
+  "sinif": "p33-serit seviye"
+ },
+ "err": []
+}
