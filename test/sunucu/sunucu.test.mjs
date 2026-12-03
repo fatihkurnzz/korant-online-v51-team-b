@@ -160,3 +160,57 @@ test('Güvenlik: X-Forwarded-For ile fren aşılamaz; kayıt, oturum ve istek s�
     const n429 = rs.filter(x => x === 429).length; assert.ok(n429 >= 30 && n429 <= 40, '429 sayısı ' + n429);
   } finally { B.close(); }
 });
+
+test('PostgreSQL + HTTP: Bronz alımı, paralel sipariş ve uzatma muhasebesi', { skip }, async () => {
+  const store = await freshPg();
+  const peer = await new PgStore(URL_).init();
+  const day = 86_400_000;
+  let now = Date.parse('2026-12-01T00:00:00+03:00');
+  const opened = now;
+  const options = { static: false, bots: false, sweepMs: 0, build: 'b2-premium', now: () => now };
+  const primary = createServer(store, options);
+  const secondary = createServer(peer, options);
+  const portA = await listen(primary);
+  const portB = await listen(secondary);
+
+  try {
+    const user = await call(portA, '/api/auth/register', { user: 'premium.test', pass: 'local-test-1234' });
+    assert.equal(user.j.ok, true);
+    const token = user.j.token;
+    const sid = 'premium-test';
+    const create = await call(portA, '/api/char', { type: 'char.create', ...LOOK }, token, sid);
+    assert.equal(create.j.ok, true);
+    const id = create.j.result.id;
+    const setTestBalance = async value => {
+      const { state, ver } = await store.byId(id);
+      state.yakut = value;
+      assert.equal(await store.save(id, state, ver), true);
+    };
+    const buy = (port) => call(port, '/api/act', { type: 'premium.buy', tier: 1 }, token, sid);
+
+    await setTestBalance(499);
+    assert.equal((await buy(portB)).j.code, 'no-yakut');
+    assert.equal((await store.byId(id)).state.yakut, 499);
+
+    await setTestBalance(500);
+    const attempts = await Promise.all([buy(portA), buy(portB)]);
+    assert.equal(attempts.filter(({ j }) => j.ok).length, 1);
+    assert.ok(attempts.some(({ j }) => ['no-yakut', 'conflict'].includes(j.code)));
+    let { state } = await peer.byId(id);
+    assert.equal(state.yakut, 0);
+    assert.deepEqual(state.premium, { tier: 1, until: opened + 30 * day });
+
+    now += day;
+    await setTestBalance(500);
+    const renewed = await buy(portB);
+    assert.equal(renewed.j.ok, true);
+    ({ state } = await store.byId(id));
+    assert.equal(state.yakut, 0);
+    assert.deepEqual(state.premium, { tier: 1, until: opened + 60 * day });
+  } finally {
+    primary.close();
+    secondary.close();
+    await store.close();
+    await peer.close();
+  }
+});
