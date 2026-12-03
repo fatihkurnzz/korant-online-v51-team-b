@@ -1,6 +1,6 @@
 # B2-02 · Neon 80d2632
 
-**RUNNING** · Codex dalı `team-b/codex-economy`. Neon `80d2632` ortak
+**BLOCKED** · Codex dalı `team-b/codex-economy`. Neon `80d2632` ortak
 kararı ve B1 kaynak tabanı esas. B0 ve B1 çalıştırılmadı.
 
 - NI-2(a) koşucu adayı `0c24d83`, Dot kanıt teslimi `6f23ca0`. Etkin girdi
@@ -22,21 +22,17 @@ kararı ve B1 kaynak tabanı esas. B0 ve B1 çalıştırılmadı.
   1,1635 (%95 GA 1,1545–1,1726). Sv30 ve Sv50 aralıkları da özgün bandın
   içinde. 58 adayı önceki toplam yörüngelerde 1,0023 (%95 GA
   0,5212–3,6881). Bu toplam Köz kapısını karşılamıyor.
-- Toplam Köz için dört ayrı ilerleme tohumu ve 256 yörünge ile yeni
-  kalibrasyon: `991300001/993300001/995300001/997300001`. Baskın tohumu
-  tabanı `999300001`, yörünge × gün × tekrar 32 bit bire-bir eşlemesi.
-  İlk pilotun yakın ilerleme tohumlarında başlangıç/bitiş akışları
-  çakışabiliyordu. İlk uygun tohumdan tamamlanan ekonomi checkpoint'leri
-  doğrulandı ve kopyalandı. Pilot baskın çıktısı yeni kanıta alınmadı.
-  Ne mevcut katsayı ne eşya tablosu geliştirici aday dalına değiştirilerek
-  yazıldı. Eşya ve toplam Köz'ün birleşik kabulü ayrı kapı.
+- Toplam Köz dört ayrı gelişim grubunda 256/256 yörünge, 294.912
+  doğrulanmış savaş. Mevcut 2,6377, 58 adayı 1,0624 (%95 GA
+  0,5462–3,2996). İkinci aday ayrılan grupta 2,0755. [Tam rapor ve
+  yeniden üretim komutları](KOZ_TOPLAM_RAPOR.md).
 
 ## RESUME
 
-Son koşucu checkpoint'i `7b99629`. Yerel çalışma dizini
-`/workspace/scratch/korant-b2-evidence/koz-ni2`. İlerleme ve yoklama
-logları `ekonomi-disjoint.stdout` ve `raid-disjoint.stdout`.
-Yoklama başlamışsa mevcut çıktı dizininden devam et. Motor ve koşucu
-girdileri değiştirilirse geçerli ham kanıtı koru ve yeni dizin kullan.
-Önce `git fetch origin`, Neon kaydı, dondurulmuş koşucu karmaları ve
-Opus aday SHA'sını denetle. Şimdi uyandırılacak ayrı oturum yok.
+Dört ham parça ve tam doğrulama `kanit/` altında. Son kaynak koşucu SHA
+`7b99629`. Verilen katılım kapısı ve pozitif taban altında mevcut yörünge
+kanıtının %95 aralığıyla toplam Köz hedefini kapatan güvenilir aday
+bulunamadı. Bağımlılıklar toplam Köz teknik kararı, Opus mühürlü adayı
+ve Neon birleşik aday kaydı. Sonraki komut `git fetch origin`. Güncel
+protokolü ve son teknik kararı okuyarak geçerli kayıt noktalarından
+devam edilir. Şimdi uyandırılacak ayrı oturum yok.

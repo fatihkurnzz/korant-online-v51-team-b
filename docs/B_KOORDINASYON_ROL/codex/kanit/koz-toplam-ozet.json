@@ -1,0 +1,156 @@
+{
+  "classification": "developer candidate only",
+  "parameters": {
+    "bonusCap": 58,
+    "lo": 0.26,
+    "kap": 5.0
+  },
+  "bootstrap_seed": 999300002,
+  "repeats": 4000,
+  "baseline": {
+    "trajectory_count": 256,
+    "snapshot_count": 4608,
+    "battles": 294912,
+    "old_reward_events": 699,
+    "old_total": 32.765625,
+    "new_total": 86.426203125,
+    "ratio": 2.6377095851216024,
+    "ratio_ci95": [
+      1.3617148120854827,
+      8.189763157894737
+    ],
+    "zero_denominator_draws": 0,
+    "status": "kalibrasyon_aralik_disinda"
+  },
+  "candidate": {
+    "trajectory_count": 256,
+    "snapshot_count": 4608,
+    "battles": 294912,
+    "old_reward_events": 699,
+    "old_total": 32.765625,
+    "new_total": 34.8088125,
+    "ratio": 1.0623576537911303,
+    "ratio_ci95": [
+      0.5462351233671988,
+      3.2996383928571427
+    ],
+    "zero_denominator_draws": 0,
+    "status": "belirsiz"
+  },
+  "baseline_cohort_interval": {
+    "cohorts": {
+      "991300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 519,
+        "old_total": 24.328125,
+        "new_total": 21.9241875,
+        "ratio": 0.9011868978805394,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      },
+      "993300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 21,
+        "old_total": 0.984375,
+        "new_total": 21.552515625,
+        "ratio": 21.89461904761905,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      },
+      "995300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 68,
+        "old_total": 3.1875,
+        "new_total": 21.92746875,
+        "ratio": 6.879205882352941,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      },
+      "997300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 91,
+        "old_total": 4.265625,
+        "new_total": 21.02203125,
+        "ratio": 4.928241758241758,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      }
+    },
+    "ratio_ci95": [
+      1.151344,
+      11.869032467532469
+    ],
+    "zero_denominator_draws": 0,
+    "status": "kalibrasyon_aralik_disinda"
+  },
+  "candidate_cohort_interval": {
+    "cohorts": {
+      "991300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 519,
+        "old_total": 24.328125,
+        "new_total": 8.845125000000001,
+        "ratio": 0.3635761078998074,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      },
+      "993300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 21,
+        "old_total": 0.984375,
+        "new_total": 8.675953125,
+        "ratio": 8.813666666666666,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      },
+      "995300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 68,
+        "old_total": 3.1875,
+        "new_total": 8.690859375,
+        "ratio": 2.726544117647059,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      },
+      "997300001": {
+        "trajectory_count": 64,
+        "snapshot_count": 1152,
+        "battles": 73728,
+        "old_reward_events": 91,
+        "old_total": 4.265625,
+        "new_total": 8.596875,
+        "ratio": 2.0153846153846153,
+        "ratio_ci95": null,
+        "zero_denominator_draws": 0,
+        "status": "belirsiz"
+      }
+    },
+    "ratio_ci95": [
+      0.46245723076923084,
+      4.7965
+    ],
+    "zero_denominator_draws": 0,
+    "status": "belirsiz"
+  }
+}

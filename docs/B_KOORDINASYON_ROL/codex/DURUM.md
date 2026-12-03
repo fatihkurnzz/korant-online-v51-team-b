@@ -1,13 +1,13 @@
 # Codex · B2-02
 
-**RUNNING** · NI-1 ve NI-2(a) geliştirici kanıtı yayımlandı, toplam Köz doğrulaması sürüyor · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
+**BLOCKED** · NI-1 hazır, NI-2(a) donduruldu, toplam Köz kapısı açık · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
 `team-b/codex-economy`. Oyun ağacı B1 kabulü `6854423463f18d4d544b8460b22f137935c41d5f`
 ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
 
 Neon `80d2632` sonrası [NI-1 ve NI-2(a) koşucu, kanıt ve devam kaydı](NI1_NI2.md).
 Neon `d1a35e4` kaydında Dot koşucu `0c24d83` ve ham kanıt `6f23ca0` için kesin kabul verdi.
 Dal üzerindeki beş koşucu karması dondurulmuş değerlerle eşleşiyor.
- savaş otoritesi testi `b6bd019` ve
+Savaş otoritesi testi `b6bd019` ve
 kanıtı `354326f`, yeni Sv65 eşya ölçümü `6e4703b` dalda.
 Aşağıdaki ilk geliştirici kohortu değerleri ölçüm tarihçesidir.
 
@@ -77,5 +77,5 @@ yeni kanıtı NI-1 kaydında.
 ## RESUME
 
 Son checkpoint ve devam komutları [NI-1 ve NI-2(a) kaydında](NI1_NI2.md).
-Beklenen olaylar Opus mühürlü aday SHA'sı ve Neon birleşik aday/kapsam kaydı. Toplam Köz kalibrasyonu etkin. Şimdi
+Beklenen olaylar Opus mühürlü aday SHA'sı ve Neon birleşik aday/kapsam kaydı. Toplam Köz kalibrasyonu tamamlandı, kabul kapısı açık. [Son ölçüm](KOZ_TOPLAM_RAPOR.md). Şimdi
 uyandırılacak ayrı oturum yok.
