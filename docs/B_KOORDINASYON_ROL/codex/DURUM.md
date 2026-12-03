@@ -1,6 +1,6 @@
 # Codex · B2-02
 
-**RUNNING** · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
+**RUNNING** · geliştirici kanıtı yayımlandı, birleşik kabul kapısı bekleniyor · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
 `team-b/codex-economy`. Oyun ağacı B1 kabulü `6854423463f18d4d544b8460b22f137935c41d5f`
 ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
 
@@ -41,14 +41,30 @@ B5 kilitli. Şimdi uyandırılacak ayrı oturum yok.
   negatif kontrolleri reddedildi. Tam birleşik kabul koşusu yapılmadı.
 - **Köz eşya kalibrasyonu**: `975600001` ve `975600002` ile 9.216 gerçek
   savaş. Nadir +7/+5 %95 GA Sv30 1,257–1,280, Sv50 1,221–1,243,
-  Sv65 1,141–1,159. Sv65 hedefin alt sınırını kesiyor. Toplam Köz için
-  `977600001` tohumlu oyuncu yörüngesi karşılaştırması ayrı kayıtlıdır.
+  Sv65 1,141–1,159. Sv65 hedefin alt sınırını kesiyor.
+- **Toplam Köz**: `977600001` girdisiyle 64 oyuncu yörüngesi, 1.152 anlık
+  görüntü ve 73.728 gerçek baskın. 185 eski ödül olayı. Eski toplam 8,671875,
+  yeni toplam 21,706265625. Yeni/eski 2,5031, %95 GA 1,3216–9,9810.
+  Kabul bandı 0,95–1,05. Ölçüm aralık dışında.
+- **Köz katsayı taraması**: Mevcut 82.944 ham ödeme bire bir yeniden
+  hesaplandı. 825 toplam nokta adayı, 44 birleşik eşya ve toplam nokta adayı.
+  En yüksek eşya marjlı örnek `bonusCap=32, lo=0.27, kap=2.5`. Toplam
+  nokta tahmini 0,9941, %95 GA 0,5178–3,6528. Sv30 ekipman %95 GA
+  1,2720–1,3012. Katsayı için yeterli güven yok. `katki.js` değişmedi.
+- **Opus CX-1**: `1f5c20d` aracı, `976600001` tohumuyla Sv12/15/19,
+  iki rakip ve 6.144 gerçek savaş. Jamadar ve hançer karşılaştırmasında
+  stat/kit sabit. Silah ek özellik tohumları eşlenmeden Jamadar farkı
+  5,47–17,97 yüzde puan. Eşlendiğinde altı eşleşmenin beşinde %95
+  aralık sıfırı kesiyor. Sv15 Boran farkı +4,69 yp (%95 GA 0,78–9,38).
+  Üretim silah tablosu korunuyor. Neon/Opus için kanıt, R29
+  fikstürlerindeki varsayılan ek özellik eşlemesini ayrı incelemeye açar.
 - **B3 hazırlığı**: Ayrı yerel `team-b/b3-test` dalında ekran kimliği,
   aday SHA, çözünürlük, dil, durum ve kanıt karmasıyla checkpoint prototipi.
   N1 dış süre tavanları yerine durgunluk izleme. B3 kapsam kaydı ve
   teknik kapı olmadan üretim veya entegrasyon yapılmaz.
 
 [Ham kanıt, komut ve SHA-256 manifesti](kanit/). B0/B1 sonuçları yeniden
-üretilmedi. B2 için Opus aday SHA'sı, Neon'un birleşik aday kaydı ve GPT/Dot
-holdout istemciden ayrı kalır. Savaş otoritesi test dosyasındaki etkisiz
-assertion için Neon'un dosyaya özel ataması bekleniyor.
+üretilmedi. B2 birleşik kabulü için Opus'un mühürlü aday SHA'sı ve
+Neon'un birleşik aday kaydı bekleniyor. Birleşik koşuyu Opus'un Sonnet alt
+ajanı, bağımsız holdout'u GPT/Dot yürütür. Savaş otoritesi test
+dosyasındaki etkisiz assertion için Neon'un dosyaya özel ataması bekleniyor.

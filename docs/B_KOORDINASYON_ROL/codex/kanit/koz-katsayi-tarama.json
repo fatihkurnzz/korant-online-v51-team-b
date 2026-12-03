@@ -1,0 +1,298 @@
+{
+  "base": 2,
+  "total_candidates": 825,
+  "gear_point_candidates": 44,
+  "top": [
+    {
+      "bonusCap": 32,
+      "lo": 0.27,
+      "kap": 2.5,
+      "total": 0.9940540540540541,
+      "ratio_ci95": null,
+      "ratios": [
+        1.285806869734284,
+        1.2508099352051836,
+        1.1680085882984435
+      ],
+      "margin": 0.014193130265716114
+    },
+    {
+      "bonusCap": 58,
+      "lo": 0.26,
+      "kap": 5,
+      "total": 1.0023027027027027,
+      "ratio_ci95": null,
+      "ratios": [
+        1.2635609444798979,
+        1.240475547149419,
+        1.1633969363074443
+      ],
+      "margin": 0.01339693630744443
+    },
+    {
+      "bonusCap": 25,
+      "lo": 0.27,
+      "kap": 2,
+      "total": 0.9870378378378378,
+      "ratio_ci95": null,
+      "ratios": [
+        1.2723709993468322,
+        1.234956236323851,
+        1.1631147540983606
+      ],
+      "margin": 0.013114754098360715
+    },
+    {
+      "bonusCap": 38,
+      "lo": 0.27,
+      "kap": 3,
+      "total": 0.9934486486486486,
+      "ratio_ci95": null,
+      "ratios": [
+        1.2878001297858532,
+        1.2541824069077172,
+        1.1714592851384036
+      ],
+      "margin": 0.012199870214146813
+    },
+    {
+      "bonusCap": 56,
+      "lo": 0.26,
+      "kap": 5,
+      "total": 0.9952324324324324,
+      "ratio_ci95": null,
+      "ratios": [
+        1.2555591363196905,
+        1.2346827133479212,
+        1.162162162162162
+      ],
+      "margin": 0.012162162162162149
+    },
+    {
+      "bonusCap": 26,
+      "lo": 0.27,
+      "kap": 2,
+      "total": 0.9949567567567567,
+      "ratio_ci95": null,
+      "ratios": [
+        1.283220174587779,
+        1.246693657219973,
+        1.1621114683815648
+      ],
+      "margin": 0.01211146838156485
+    },
+    {
+      "bonusCap": 59,
+      "lo": 0.26,
+      "kap": 5,
+      "total": 1.005816216216216,
+      "ratio_ci95": null,
+      "ratios": [
+        1.2657142857142858,
+        1.2451111706402358,
+        1.1620111731843576
+      ],
+      "margin": 0.012011173184357737
+    },
+    {
+      "bonusCap": 27,
+      "lo": 0.27,
+      "kap": 2,
+      "total": 1.0023837837837837,
+      "ratio_ci95": null,
+      "ratios": [
+        1.2868093260938998,
+        1.2507936507936508,
+        1.161594963273872
+      ],
+      "margin": 0.011594963273872105
+    }
+  ],
+  "zero_old_numpy_bootstrap_draws": 1,
+  "matching_current_raw_rewards": 82944,
+  "best_gear_intervals": {
+    "30": {
+      "per_gear_mean": {
+        "standard4": 2,
+        "rare5": 3.013671875,
+        "rare7": 3.875
+      },
+      "ratio": 1.285806869734284,
+      "ratio_ci95": [
+        1.2719948436996455,
+        1.3011811023622046
+      ],
+      "zero_denominator_draws": 0,
+      "status": "belirsiz",
+      "role_means": {
+        "sur": {
+          "standard4": 2,
+          "rare5": 2.90625,
+          "rare7": 3.796875
+        },
+        "yaran": {
+          "standard4": 2,
+          "rare5": 2.7109375,
+          "rare7": 3.5625
+        },
+        "agu": {
+          "standard4": 2,
+          "rare5": 3.03125,
+          "rare7": 3.8203125
+        },
+        "nisanci": {
+          "standard4": 2,
+          "rare5": 3.2578125,
+          "rare7": 4.1796875
+        },
+        "otaci": {
+          "standard4": 2,
+          "rare5": 3.0546875,
+          "rare7": 3.7578125
+        },
+        "bozan": {
+          "standard4": 2,
+          "rare5": 2.9140625,
+          "rare7": 3.71875
+        },
+        "alaz": {
+          "standard4": 2,
+          "rare5": 2.9453125,
+          "rare7": 4.03125
+        },
+        "boran": {
+          "standard4": 2,
+          "rare5": 3.2890625,
+          "rare7": 4.1328125
+        }
+      }
+    },
+    "50": {
+      "per_gear_mean": {
+        "standard4": 2,
+        "rare5": 3.6171875,
+        "rare7": 4.5244140625
+      },
+      "ratio": 1.2508099352051836,
+      "ratio_ci95": [
+        1.2377378718842134,
+        1.264314789687924
+      ],
+      "zero_denominator_draws": 0,
+      "status": "kalibrasyon_aralik_icinde",
+      "role_means": {
+        "sur": {
+          "standard4": 2,
+          "rare5": 3.15625,
+          "rare7": 4.078125
+        },
+        "yaran": {
+          "standard4": 2,
+          "rare5": 3.359375,
+          "rare7": 4.1015625
+        },
+        "agu": {
+          "standard4": 2,
+          "rare5": 4.015625,
+          "rare7": 4.34375
+        },
+        "nisanci": {
+          "standard4": 2,
+          "rare5": 3.296875,
+          "rare7": 4.171875
+        },
+        "otaci": {
+          "standard4": 2,
+          "rare5": 4.09375,
+          "rare7": 4.984375
+        },
+        "bozan": {
+          "standard4": 2,
+          "rare5": 3.8515625,
+          "rare7": 5.1953125
+        },
+        "alaz": {
+          "standard4": 2,
+          "rare5": 3.421875,
+          "rare7": 4.484375
+        },
+        "boran": {
+          "standard4": 2,
+          "rare5": 3.7421875,
+          "rare7": 4.8359375
+        }
+      }
+    },
+    "65": {
+      "per_gear_mean": {
+        "standard4": 2,
+        "rare5": 3.638671875,
+        "rare7": 4.25
+      },
+      "ratio": 1.1680085882984435,
+      "ratio_ci95": [
+        1.1565426812951565,
+        1.1801825993555317
+      ],
+      "zero_denominator_draws": 0,
+      "status": "kalibrasyon_aralik_icinde",
+      "role_means": {
+        "sur": {
+          "standard4": 2,
+          "rare5": 3.921875,
+          "rare7": 4.7265625
+        },
+        "yaran": {
+          "standard4": 2,
+          "rare5": 3.0078125,
+          "rare7": 3.4765625
+        },
+        "agu": {
+          "standard4": 2,
+          "rare5": 3.65625,
+          "rare7": 3.859375
+        },
+        "nisanci": {
+          "standard4": 2,
+          "rare5": 3.1328125,
+          "rare7": 3.9296875
+        },
+        "otaci": {
+          "standard4": 2,
+          "rare5": 3.8671875,
+          "rare7": 4.2265625
+        },
+        "bozan": {
+          "standard4": 2,
+          "rare5": 3.6484375,
+          "rare7": 4.0703125
+        },
+        "alaz": {
+          "standard4": 2,
+          "rare5": 4.1953125,
+          "rare7": 5.359375
+        },
+        "boran": {
+          "standard4": 2,
+          "rare5": 3.6796875,
+          "rare7": 4.3515625
+        }
+      }
+    }
+  },
+  "best_trajectory_interval": {
+    "trajectory_count": 64,
+    "snapshot_count": 1152,
+    "battles": 73728,
+    "old_reward_events": 185,
+    "old_total": 8.671875,
+    "new_total": 8.6203125,
+    "ratio": 0.9940540540540541,
+    "ratio_ci95": [
+      0.5177637362637363,
+      3.6528000000000005
+    ],
+    "zero_denominator_draws": 0,
+    "status": "belirsiz"
+  }
+}

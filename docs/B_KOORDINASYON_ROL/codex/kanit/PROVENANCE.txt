@@ -41,3 +41,12 @@ Git archive SHA-256, B2 R29 runner, fixture and criteria paths
 d5f01b73cc0ee58edd24a21d16480886e21c46d0895cd1a0c627d381c3e3d6cd  -
 0271e89899fe0fa2a01b3bff716c539802ebd7ba
 node --test --test-concurrency=1 --test-name-pattern 'yapay alıcı|çift harcama: premium' test/sunucu/guvenlik.test.mjs
+b63129b2e5498681827a1efa4a7ad42f61462bc0
+Köz yörünge ölçümü: ekonomi ham arşivinin doğrulanmış snapshot'ları;
+64 yörünge, 18 gün/yörünge, 64 savaş/gün. Koşu seçenekleri, giriş ve çıkış
+karmaları koz-yörünge-manifest.json ve yörünge proof.json dosyalarında.
+Katsayı taraması: Köz yörünge arşivini yerel TRAJ dizinine aç. Repo kökünde
+Python 3 + NumPy ile çalıştır:
+python3 "$PROOF/koz-katsayi-tarama.py" . "$PROOF/koz-esya-975600001.jsonl.gz" "$PROOF/koz-esya-975600002.jsonl.gz" "$TRAJ"
+Opus 1f5c20dcbc418dd3a4d4a6ac15777d5c45cfec56, CX-1 çapraz kontrolü.
+Tam komut, 24 ham parça, kaynak farkı ve parça SHA-256 değerleri cx-1-ham.tar.gz içinde.
