@@ -1,0 +1,40 @@
+{
+  "classification": "developer candidate only",
+  "parameters": {
+    "bonusCap": 58,
+    "lo": 0.26,
+    "kap": 5.0
+  },
+  "bootstrap_seed": 977600002,
+  "repeats": 4000,
+  "baseline": {
+    "trajectory_count": 64,
+    "snapshot_count": 1152,
+    "battles": 73728,
+    "old_reward_events": 185,
+    "old_total": 8.671875,
+    "new_total": 21.706265625,
+    "ratio": 2.503064864864865,
+    "ratio_ci95": [
+      1.3110263157894737,
+      9.208755102040817
+    ],
+    "zero_denominator_draws": 0,
+    "status": "kalibrasyon_aralik_disinda"
+  },
+  "candidate": {
+    "trajectory_count": 64,
+    "snapshot_count": 1152,
+    "battles": 73728,
+    "old_reward_events": 185,
+    "old_total": 8.671875,
+    "new_total": 8.69184375,
+    "ratio": 1.0023027027027027,
+    "ratio_ci95": [
+      0.5211587743732591,
+      3.6881000000000004
+    ],
+    "zero_denominator_draws": 0,
+    "status": "belirsiz"
+  }
+}
