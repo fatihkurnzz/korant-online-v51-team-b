@@ -1,0 +1,50 @@
+test/tarayici/duman.js:28:  if (await p.waitForSelector('#giris form', { timeout: 4000 }).catch(() => null)) {
+test/tarayici/v51_ses_yaratik.js:21:  R.adim.olustur = !!(await p.waitForSelector('[data-o="race"]', { timeout: 20000 }).catch(() => null));
+test/tarayici/kapanis.js:47:  await p.waitForSelector('[data-o="race"]', { timeout: 90000 });
+test/tarayici/kapanis.js:136:    await p.waitForTimeout(4000); await cek('4a_destan7_vs'); await C(`C => C.ACT.vsStart?.()`); await p.waitForTimeout(12000);
+test/tarayici/b1_son_dogrula.js:35:  await p.waitForSelector('[data-o="race"]', { timeout: 20000 });
+test/tarayici/b1_son_dogrula.js:90:      await btn.tap({ timeout: 4000 });
+test/tarayici/kapanis_dil3.js:68:  await p.waitForSelector('#loading .ld-ipucu', { timeout: 30000 }).catch(() => {});
+test/tarayici/kapanis_dil3.js:69:  await p.waitForSelector('.ld-go', { timeout: 90000 }).catch(() => {});
+test/tarayici/b1_ors_12.js:36:  await p.waitForSelector('[data-o="race"]', { timeout: 20000 });
+test/tarayici/b1_ors_12.js:131:      await abtn.tap({ timeout: 4000 });
+test/tarayici/sunucu_kip.js:51:    // B-28 + O2: arayüz savaşı sabit toplam süre tavanı (UI_SAVAS_S) olmadan yalnız gerçek ilerleme/durgunluk bekçisiyle (IL.savasSonu) beklenir.
+test/tarayici/sunucu_kip.js:57:    ok('giris_ekrani', await p.waitForSelector('#giris form', { timeout: 20000 }).catch(() => null));
+test/tarayici/sunucu_kip.js:62:    ok('hesap_acildi', await p.waitForSelector('#giris', { state: 'detached', timeout: 15000 }).then(() => true).catch(() => false));
+test/tarayici/sunucu_kip.js:64:    await p.waitForSelector('[data-o="race"]', { timeout: 30000 });
+test/tarayici/ag_hatalari.js:27:    adim.olustur = !!(await p.waitForSelector('[data-o="race"]', { timeout: 20000 }).catch(() => null));
+test/tarayici/kayit.js:13:  await ac(p); await p.waitForSelector('[data-o="race"]', { timeout: 20000 });
+test/tarayici/kayit.js:21:  ok('kart_gorundu', await p.waitForSelector('#kayit-kurtar', { timeout: 10000 }).catch(() => null));
+test/tarayici/kayit.js:28:  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }).catch(() => null), p.evaluate(() => document.querySelector('#kayit-kurtar [data-k="aktar"]')?.click())]);
+test/tarayici/kayit.js:31:  await Promise.all([p.waitForNavigation({ timeout: 10000 }).catch(() => null), p.evaluate(() => document.querySelector('#kayit-kurtar [data-k="yedek"]')?.click())]);
+test/tarayici/kayit.js:41:  ok('v99_kart', await p.waitForSelector('#kayit-kurtar', { timeout: 10000 }).catch(() => null));
+test/tarayici/sunucu_kip_arayuz.js:40:    await p.waitForSelector('#giris form', { timeout: 20000 });
+test/tarayici/sunucu_kip_arayuz.js:43:    await p.click('#giris .gr-go'); await p.waitForSelector('#giris', { state: 'detached', timeout: 15000 });
+test/tarayici/sunucu_kip_arayuz.js:44:    await p.waitForSelector('[data-o="race"]', { timeout: 30000 });
+test/tarayici/b1_dogrula.js:27:  await p.waitForSelector('[data-o="race"]', { timeout: 20000 });
+test/tarayici/olcu.js:25:  if (await p.waitForSelector('#giris form', { timeout: 4000 }).catch(() => null)) {
+test/tarayici/olcu.js:32:  adim.olustur = !!(await p.waitForSelector('[data-o="race"]', { timeout: 20000 }).catch(() => null));
+test/tarayici/dil.js:26:  if (await p.waitForSelector('#giris form', { timeout: 4000 }).catch(() => null)) {
+test/tarayici/dil.js:33:  adim.olustur = !!(await p.waitForSelector('[data-o="race"]', { timeout: 20000 }).catch(() => null));
+test/css/anlik.js:18:  await p.waitForSelector('[data-o="race"]', { timeout: 20000 }); await p.evaluate(r => [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0].click(), race);
+tools/kabul/denetle.mjs:44:      await p.goto(taban + sayfa, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(800);
+tools/kabul/denetle.mjs:49:      await p.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 60000 }).catch(() => k.hata.push('görseller zamanında yüklenmedi'));
+tools/kabul/denetle.mjs:62:        const dl = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#indir')]); k.indirme = dl[0] ? dl[0].suggestedFilename() : null; if (!k.indirme) k.hata.push('indirme başlamadı');
+tools/kabul/cek_video.js:27:      await p.waitForSelector('[data-o="race"]', { timeout: 90000 });
+tools/kabul/uret.mjs:34:    for (const h of ['sancak', 'ocak']) for (let deneme = 1; deneme <= 2; deneme++) { if (adim(`ekran çekimi ${h} (deneme ${deneme})`, 'node', ['tools/kabul/cek_ekran.js', h, HAM], { timeout: 1800000 })) break; }
+tools/kabul/uret.mjs:35:    if (!var_('videosuz')) for (const h of ['sancak', 'ocak']) for (let deneme = 1; deneme <= 2; deneme++) { if (adim(`video çekimi ${h} (deneme ${deneme})`, 'node', ['tools/kabul/cek_video.js', h, HAMV], { timeout: 1500000 })) break; }
+tools/kabul/cek_ekran.js:36:  await p.waitForSelector('.ld-go', { timeout: 90000 }).catch(() => {});
+tools/kabul/cek_ekran.js:41:  await p.waitForSelector('[data-o="race"]', { timeout: 90000 });
+tools/kabul/cek_ekran.js:46:  await p.waitForSelector('#tkenter', { timeout: 30000 }).catch(() => {});
+tools/perf/kullanim_olc.js:39:  await p.waitForSelector('#tkenter', { timeout: 30000 }); await kaydet('secim');
+tools/perf/akis_olc.js:28:  await p0.goto(URL0, { timeout: 120000 });
+tools/perf/akis_olc.js:30:  await p0.fill('#olzname', 'Olcer', { timeout: 120000 }); await p0.evaluate(() => document.querySelector('#olzgo')?.click()); await p0.waitForTimeout(3000);
+tools/perf/akis_olc.js:68:  await p.goto(URL0, { timeout: 300000, waitUntil: 'commit' });
+tools/perf/akis_olc.js:76:  await p.click('.sv-go, .ld-go', { timeout: 5000 }).catch(() => {});
+tools/perf/akis_olc.js:82:  await p.click('#tkenter', { timeout: 5000 }).catch(() => p.evaluate(() => document.querySelector('#tkenter')?.click()));
+tools/perf/oturum_olc.js:25:  await p.goto(URL0, { timeout: 180000 });
+tools/perf/acilis_olc.js:22:  await p0.goto(URL0, { timeout: 120000 });
+tools/perf/acilis_olc.js:44:  await p.goto(URL0, { timeout: 300000, waitUntil: 'commit' });
+tools/perf/acilis_olc.js:55:  if (process.env.GERCEK_TIK === '1') await p.click('.sv-go, .ld-go', { timeout: 5000 }).catch(() => {});
+tools/yapit/dogrula.mjs:151:  const r = spawnSync(process.execPath, [path.join(ARAC, 'sandbox_test.js'), race, boy, kip, out, path.join(KANIT, 'ekran')], { env, encoding: 'utf8', timeout: 1500000 });
+tools/yapit/b0_rota_guncel.js:1:// Güncel Yapıt rota testi (tarihsel docs/B0_YAPIT_KANIT/arac/b0_rota.js dosyasının tavanSn'siz güncel kopyası): iki halk rota testi (Artifact benzetimi: iframe alt yol /a/b/, sıkı CSP, sorgusuz, servis çalışanı engelli).
