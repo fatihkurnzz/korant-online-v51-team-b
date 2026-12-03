@@ -7,7 +7,7 @@ import { KOZ_MILLI_UNITS } from '../../oyun-son/shared/katki.js';
 
 const sources = ['personal','raid_mail','monthly','akin','depth','nobet','drops'];
 const scenarios = {
-  low:{ population:40, attendees:0 }, middle:{ population:60, attendees:19 },
+  low:{ population:40, attendees:0 }, middle:{ population:60, attendees:6 },
   high:{ population:80, attendees:64 },
 };
 const scenario = process.env.H1_SERVER;
