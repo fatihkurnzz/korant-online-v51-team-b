@@ -1,0 +1,77 @@
+# Korant Online V51 — B0 Alım ve Ortam Raporu
+
+**Tarih:** 2026-12-03 (UTC)  
+**Yürütücü:** Neon Medium (kullanıcı onaylı)  
+**Yetkili Temel:** Motor 91 / `3a070cd` (`v51-kapanis-2026-12-02`)  
+**Durum:** B0 alım, temiz geri kurulum, başlangıç regresyonu, iki halk rota pilotu, Yapıt yerel derleme ölçümü ve 32/108(17)/115 takip envanteri tamamlandı. **B1 geliştirme başlatılmadı; kullanıcı B1 izni bekleniyor.**
+
+---
+
+## 1. 22/22 Zorunlu Girdi ve Manifest Doğrulaması
+
+- **22/22 Zorunlu Dosya:** Tamamı `fatihkurnzz/korant-v51-transfer` (`v51-transfer` Release) üzerinden indirildi; boyut, SHA-256 ve 21/21 ZIP CRC bütünlüğü **GEÇTİ** (`0` eksik, `0` bozuk).
+  - `KORANT_V51_B_EKIBI_DENETIM_PLANI_B03.4.md` → SHA-256 doğrulandı (`d40a80c914c0c806a5a4959f4faf88a18e4623a4f2dc9f4ecae592c9905148fd`), özgün adı `KORANT_V51_B_EKIBI_DENETIM_PLANI_B03.md` geri yüklendi.
+  - 20 temel ZIP alt toplamı: `574.427.927` bayt (eşleşti).
+  - Nihai ek ZIP: `26.156.777` bayt (eşleşti).
+  - 21 ZIP toplamı: `600.584.704` bayt (eşleşti).
+- **Güvenli Açılım ve Manifestler:**
+  - Yol kaçışı: `0`, dosya çakışması: `0`.
+  - `EK_MANIFEST.json`: **212/212** doğrulandı (`0` hata).
+  - `geri_kur.py` / `TESLIM_MANIFEST.json`: 4 özgün arşiv SHA-256 ve açılım **OK**.
+  - `korant_v51/MANIFEST_SHA256.txt`: tüm dosyalar **OK**.
+  - `korant_v51.bundle`: `git bundle verify` **okay** (71 ref), `git fsck --full` hatasız, `v51-kapanis-2026-12-02` = **`3a070cd`**.
+
+---
+
+## 2. Başlangıç Regresyonu Sonuçları (`3a070cd`, Değiştirilmemiş Kaynak)
+
+Tam regresyon paketi (`test/calistir.sh tarayici`) iki parça halinde (VM'nin ~600 sn tek komut tavanı nedeniyle) yürütüldü.
+
+| Grup | Sonuç | Not |
+|---|---:|---|
+| Statik (Sözdizimi 240 dosya, Göreli import, Dosya sınırı `445/511`, Paket tazeliği) | **4/4 GEÇTİ** | Eksik başvuru 0 |
+| A01 Kabul Testleri (`V22_ORS` … `V36_EKONOMI`, `V11_PVP_DISPATCH`) | **9/9 GEÇTİ** | `FIXED=1` |
+| P35 Görev (274) ve R5 Dönem Politikası (40) | **2/2 GEÇTİ** | — |
+| Birim Testleri (`arena_liste_esit` … `xp_goc`, `ses_denetim` dahil) | **9/9 GEÇTİ** | `ffmpeg 6.1.1` ile |
+| İçerik Testleri (`butunluk`, `ilerleme`, `metin`, `adlar`, `efekt_animasyon`, `yashka_kimlik`) | **6/6 GEÇTİ** | `en_anahtar` rapor: 827 bayat (0 yeni) |
+| EN Kaynak Dizgi Taraması | **1/1 GEÇTİ** | — |
+| Replay Uyumu (`V11/V19/V82/V90` kayıt + canlı `v11` ve `v19`) | **3/3 GEÇTİ** | 1024/1024 |
+| Sunucu Otoriteli Savaş (4), Güvenlik (`guvenlik.test`), **Sunucu + PostgreSQL (7)** | **3/3 GEÇTİ** | Gerçek PostgreSQL üzerinde |
+| Tarayıcı Stil Eşdeğerliği (CSSOM) | **1/1 GEÇTİ** | — |
+| Tarayıcı Duman (`sancak` ve `ocak`, açılış+savaş) | **2/2 GEÇTİ** | — |
+| Tarayıcı Kayıt Kurtarma/Göç/Sekme, Sunucu Kipi, Ses Grafiği (9), Ses Döngüsü | **4/4 GEÇTİ** | — |
+| **Tarayıcı Ses+Yaratık (`sancak` ve `ocak`)** | **0/2 KALDI** | Bkz. aşağıda |
+| **TOPLAM** | **45/47 GEÇTİ** | **2 başarısızlık B1 listesine alındı** |
+
+### Başlangıç Regresyonunda Yakalanan Gerçek Kusurlar (B1 İş Listesine Aktarıldı)
+1. **`v51_ses_yaratik` (`sancak` ve `ocak`):** Testin tüm diğer adımları (başkent müziği, NPC karşılama/veda, yaratık sprite'ları, savaş 1-1 zafer, 0 JS hatası) geçti; ancak EN diline geçildiğinde NPC sesinin kapanması beklenirken `npcEn: { dil: "en", acik: true, degisti: true }` dönerek her iki halkta da **KALDI**.
+
+---
+
+## 3. İki Halk Erken Oynanış Rota Pilotu (`3a070cd`, `880×406 @ DPR 2,66`)
+
+Değiştirilmemiş `3a070cd` üzerinde Elentha (`sancak`) ve Kragmir (`ocak`) için `Başkent → Çanta → Büyük Örs → İlk Savaş (1-1) → Zafer → Yeniden Açılış ve Kayıt Kalıcılığı` rotası gerçek Playwright Chromium ile çalıştırıldı:
+
+- **Elentha (`sancak`):** Başkent OK, Çanta açıldı, Büyük Örs açıldı, Savaş 1-1 Zafer (`45,8 sn`), Yeniden açılışta kayıt kalıcı (`10/10` localStorage anahtarı, `0` JS hatası).
+- **Kragmir (`ocak`):** Başkent OK, Çanta açıldı, Büyük Örs açıldı, Savaş 1-1 Zafer (`50,6 sn`), Yeniden açılışta kayıt kalıcı (`11/11` localStorage anahtarı, `0` JS hatası).
+- **Yeniden Üretilen Opus Kabul 01 Kusurları (her iki halkta, B1 listesine aktarıldı):**
+  - `880×406` ekran boyutunda Çanta içindeki **`Kuşan`**, **`Örs'te bas`**, **`Parçala`**, **`Sat`** düğmeleri viewport dışına taşıyor (`outOfView`).
+  - Çanta içinde **5 görünür düğme** `44×44 CSS px` dokunma hedefi sınırının altında.
+
+---
+
+## 4. Eksik İş Envanteri ve Sürümlü Takip Kopyaları (`docs/B_TAKIP/`)
+
+Özgün girdiler değiştirilmeden sürümlü takip kopyaları oluşturuldu:
+- `docs/B_TAKIP/32_KAPANIS_TAKIP.csv` — **32/32** kapanış kalemi (tamamı `acik`, kaynak ID korunmuş)
+- `docs/B_TAKIP/108_EKRAN_TAKIP.csv` — **108/108** P35 hedefi (53 Elentha + 53 Kragmir + 2 Ortak; **17** açık doğru durum çekimi işaretli)
+- `docs/B_TAKIP/115_SES_ANIM_TAKIP.csv` — **115/115** Gemini ses/animasyon bulgusu (özgün CSV ID korunmuş)
+
+---
+
+## 5. B0 Açık Engeller ve Kullanıcı Kararı Gerektiren Maddeler
+
+1. **GitHub Push Yetkisi (P0 Engel):** `fatihkurnzz/korant-online-v51-team-b` deposuna push `HTTP 403 (Permission denied)` döndü. Bağlı GitHub eklentisine bu depo için yazma yetkisi verilmesi veya yerel dalın (`main`, `team-b/integration`, `v51-kapanis-2026-12-02`) yetkilendirme sonrası push edilmesi gerekiyor.
+2. **Harici Ajan ve Canlı Yapıt Erişimi (Açık B0 Maddesi):** Bu VM'de Codex (GPT-6.2 Sol), izole B Opus 5.5, Sonnet 5.5 ve canlı Claude Artifact yükleme aracı bulunmuyor. Yerel `tools/yapit/uret.mjs` derlemesi başarıyla doğrulandı (`458` dosya, `128,74 MiB`, `manifest_sha256: c51920c4...`), ancak canlı Yapıt yükleme/telefon testi ve ayrı oturum pilot dalı birleştirmesi bu erişimler sağlandığında tamamlanabilir.
+3. **3 Dakika Kısıtı ve Checkpoint'li Koşu Kararı:** Bulut VM tek komut tavanı ~10 dakika ve R28 `LEVEL=12, N=10` alt kümesi `34,49 sn` ölçüldü. B-03 Bölüm 14 önerisi (3 dakikanın tek test kabul üst sınırı olmaması, uzun simülasyonların checkpoint'li parçalara bölünmesi) için kullanıcı onayı bekleniyor.
+4. **B1 İzni:** Kaynak kodunda değişiklik yapılmamıştır; B1 fazına (iki halkta çalışan Çanta/Büyük Örs + kayıt pilotu ve kritik kusurlar) geçmek için açık kullanıcı izni beklenmektedir.
