@@ -11,7 +11,19 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const A = process.argv.slice(2), var_ = k => A.includes('--' + k), deg = k => { const i = A.indexOf('--' + k); return i >= 0 ? A[i + 1] : null; };
 const ONB = path.join(KOK, 'tools/kabul/.onbellek'), HAM = path.join(ONB, 'ham_ekran'), HAMV = path.join(ONB, 'ham_video'), YAYIN = path.join(ONB, 'yayin');
 const PORT = process.env.PORT || '8811', NODE_PATH = process.env.NODE_PATH || '/opt/npm-tools/node_modules';
-const adim = (ad, cmd, args, o = {}) => { console.log(`\n▶ ${ad}`); const r = spawnSync(cmd, args, { cwd: KOK, stdio: 'inherit', env: { ...process.env, PORT, NODE_PATH }, timeout: o.timeout || 0 }); if (r.status !== 0) { console.log(`  ✗ ${ad}: çıkış ${r.status}${r.signal ? ' ' + r.signal : ''}`); if (o.zorunlu) process.exit(1); return false; } return true; };
+const adim = (ad, cmd, args, { zorunlu = false, izle = false } = {}) => {
+  console.log(`\n▶ ${ad}`);
+  const child = izle
+    ? ['test/bekci.mjs', '--cpu', '0', '--tavan', '0', '--durgun', '120', '--ad', ad, '--', cmd, ...args]
+    : args;
+  const result = spawnSync(izle ? process.execPath : cmd, child, {
+    cwd: KOK, stdio: 'inherit', env: { ...process.env, PORT, NODE_PATH },
+  });
+  if (result.status === 0) return true;
+  console.log(`  ✗ ${ad}: çıkış ${result.status}${result.signal ? ' ' + result.signal : ''}`);
+  if (zorunlu) process.exit(1);
+  return false;
+};
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 async function sunucu() {
   const dene = async () => { try { const r = await fetch(`http://localhost:${PORT}/index.html`); return r.ok ? await r.text() : null; } catch { return null; } };
@@ -31,8 +43,8 @@ async function sunucu() {
   let srv = null;
   if (!var_('cekimsiz')) {
     srv = await sunucu();
-    for (const h of ['sancak', 'ocak']) for (let deneme = 1; deneme <= 2; deneme++) { if (adim(`ekran çekimi ${h} (deneme ${deneme})`, 'node', ['tools/kabul/cek_ekran.js', h, HAM], { timeout: 1800000 })) break; }
-    if (!var_('videosuz')) for (const h of ['sancak', 'ocak']) for (let deneme = 1; deneme <= 2; deneme++) { if (adim(`video çekimi ${h} (deneme ${deneme})`, 'node', ['tools/kabul/cek_video.js', h, HAMV], { timeout: 1500000 })) break; }
+    for (const h of ['sancak', 'ocak']) for (let deneme = 1; deneme <= 2; deneme++) { if (adim(`ekran çekimi ${h} (deneme ${deneme})`, 'node', ['tools/kabul/cek_ekran.js', h, HAM], { izle: true })) break; }
+    if (!var_('videosuz')) for (const h of ['sancak', 'ocak']) for (let deneme = 1; deneme <= 2; deneme++) { if (adim(`video çekimi ${h} (deneme ${deneme})`, 'node', ['tools/kabul/cek_video.js', h, HAMV], { izle: true })) break; }
     if (srv) srv.kill();
   }
   const dg = []; if (deg('r28')) dg.push('--r28', deg('r28')); if (deg('r29')) dg.push('--r29', deg('r29'));

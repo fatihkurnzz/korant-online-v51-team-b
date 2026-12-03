@@ -57,7 +57,7 @@ export async function saveCheckpoint(rootPath, request, files) {
   if (!Array.isArray(files) || !files.length || new Set(files).size !== files.length) {
     throw new TypeError('Benzersiz ham kanıt dosyaları gerekli');
   }
-  const artifacts = {};
+  const artifacts = Object.create(null);
   for (const artifact of [...files].sort()) {
     artifacts[artifact] = await artifactHash(root, artifact);
   }

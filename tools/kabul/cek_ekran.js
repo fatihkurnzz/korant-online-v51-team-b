@@ -25,6 +25,7 @@ const var_ = ad => SIZES.every(([W, H]) => fs.existsSync(dosya(ad, W, H)));
       if (hazir) await hazir().catch(() => {});
       await p.screenshot({ path: dosya(ad, W, H), type: 'jpeg', quality: 90 }).catch(x => err.push('çekim ' + x.message));
     }
+    console.log(`ekran kaydı: ${race}/${ad}`);
     rap.cekilen.push(ad); await p.setViewportSize({ width: SIZES[0][0], height: SIZES[0][1] }); await p.waitForTimeout(600);
   };
   const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
