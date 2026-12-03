@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: PgStore = MemoryStore (aynı işlem dizisi, aynı sonuç)
+ok 1 - PgStore = MemoryStore (aynı işlem dizisi, aynı sonuç)
+  ---
+  duration_ms: 169.492841
+  type: 'test'
+  ...
+# Subtest: PgStore: aynı sürümle 25 eşzamanlı yazımdan tam biri kazanır
+ok 2 - PgStore: aynı sürümle 25 eşzamanlı yazımdan tam biri kazanır
+  ---
+  duration_ms: 178.371434
+  type: 'test'
+  ...
+# Subtest: JSON metni bayt bayt korunur (anahtar sırası, büyük sayı, Türkçe)
+ok 3 - JSON metni bayt bayt korunur (anahtar sırası, büyük sayı, Türkçe)
+  ---
+  duration_ms: 61.597299
+  type: 'test'
+  ...
+# Subtest: İki sunucu örneği + PostgreSQL: hesap, karakter, oturum devri, çift harcama yok
+ok 4 - İki sunucu örneği + PostgreSQL: hesap, karakter, oturum devri, çift harcama yok
+  ---
+  duration_ms: 1447.259912
+  type: 'test'
+  ...
+# Subtest: Eski sürüm sekmesi: derleme değişince işlem stale kilidi alır
+ok 5 - Eski sürüm sekmesi: derleme değişince işlem stale kilidi alır
+  ---
+  duration_ms: 253.000916
+  type: 'test'
+  ...
+# Subtest: Dosya deposu: kayıt → karakter → işlem → yeniden açılışta kayıt korunur; bozuk dosya ezilmez
+ok 6 - Dosya deposu: kayıt → karakter → işlem → yeniden açılışta kayıt korunur; bozuk dosya ezilmez
+  ---
+  duration_ms: 182.229159
+  type: 'test'
+  ...
+# Subtest: Güvenlik: X-Forwarded-For ile fren aşılamaz; kayıt, oturum ve istek sınırları
+ok 7 - Güvenlik: X-Forwarded-For ile fren aşılamaz; kayıt, oturum ve istek sınırları
+  ---
+  duration_ms: 2026.154231
+  type: 'test'
+  ...
+# Subtest: PostgreSQL + HTTP: Bronz alımı, paralel sipariş ve uzatma muhasebesi
+ok 8 - PostgreSQL + HTTP: Bronz alımı, paralel sipariş ve uzatma muhasebesi
+  ---
+  duration_ms: 171.7566
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4995.031213
