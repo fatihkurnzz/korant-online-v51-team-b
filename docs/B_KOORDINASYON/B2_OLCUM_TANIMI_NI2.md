@@ -39,8 +39,11 @@
 
 ## 4. Bağımsız Holdout Taahhüdü ve Etkin Girdi Kimlikleri
 
-- **Bağımsız Holdout Taahhüdü (Commitment SHA-256, `KOSU_KAYDI.csv`):**
+- **Eski Holdout Taahhüdü (`B2_BIRLESIK_HOLDOUT_NI2A` — GEÇERSİZ, silinmedi):**
   `83c6ca1bf0302362ebfd142b9dbfd9b9c0dc4f179cafae2ba9294ced48e2e0ef`
+  *(Dot'un tespitine göre `kabul.py` tohum aralığıyla uyumsuz olduğu için `KOSU_KAYDI.csv` içinde silinmeden `GEÇERSİZ` olarak işaretlendi.)*
+- **Etkin İkame Bağımsız Holdout Taahhüdü (`B2_BIRLESIK_HOLDOUT_NI2A_V2` — SHA-256, `KOSU_KAYDI.csv`):**
+  `ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75`
   *(Tohumların kendisi istenmez ve repoya yazılmaz; yalnızca taahhüt karması kaydedilir.)*
 
 ### Etkin Girdi Kimlikleri (Taban `6854423463f18d4d544b8460b22f137935c41d5f` / Belge HEAD `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba`)
