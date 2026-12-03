@@ -135,7 +135,26 @@ if(process.env.KOK==='1'){
 // ----- TURNUVA=1: kurulum (uzmanlık × profil) düzeyinde tam skor matrisi; kalibrasyon yapmaz, tabloya dokunmaz -----
 // Çıktı: her seviye için M[i][j] = i kurulumunun j kurulumuna karşı skoru (0–1), iki ekipman katmanı ortalaması.
 const ROT=process.env.ROT==='1'; // ROT=1: tohum başına tek taraf/halk bileşimi (m ile döner): aynı bütçeyle 4 kat fazla farklı bot kurulumu örneklenir (kurulumlar arası fark zar gürültüsünden büyük)
-function duel(L,a,pa,b,pb,st,m,offK,audit){let w=0,n=0;for(const swap of (ROT?[!!(m&1)]:[false,true]))for(const fs of (ROT?[!!(m&2)]:[false,true])){const ka=offK+2*m,kb=offK+2*m+1;audit?.record('turnuva',m,ka,kb);profile=pa;const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=pb;const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offK+m)*9173+(pa.length*31+pb.length)*7919)>>>0;const r=real(x,y,'arena',seed).r.summary;w+=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);n++;}return [w,n];}
+function duel(L, a, pa, b, pb, st, m, offK, audit, emit) {
+  let w = 0, n = 0;
+  const ka = offK + 2 * m, kb = ka + 1;
+  const seed = (0x7654321 + (offK + m) * 9173 + (pa.length * 31 + pb.length) * 7919) >>> 0;
+  audit?.record('turnuva', m, ka, kb);
+  for (const swap of ROT ? [!!(m & 1)] : [false, true]) {
+    for (const fs of ROT ? [!!(m & 2)] : [false, true]) {
+      profile = pa;
+      const p = build(a, L, st, ka, fs ? 'ocak' : 'sancak');
+      profile = pb;
+      const q = build(b, L, st, kb, fs ? 'sancak' : 'ocak');
+      const summary = real(swap ? q : p, swap ? p : q, 'arena', seed).r.summary;
+      const winner = summary.winner === 'D' ? 'D' : (summary.winner === 'A') !== swap ? 'i' : 'j';
+      w += winner === 'D' ? 0.5 : Number(winner === 'i');
+      n++;
+      emit?.({ stratum: st.id, n: m, swap, fs, seed, winner, turns: summary.turns });
+    }
+  }
+  return [w, n];
+}
 if(process.env.TURNUVA==='1'){const B=[];for(const a of paths)for(const pr of PROF)B.push([a,pr]);const res={};
   for(const L of lvls){const W=B.map(()=>B.map(()=>0)),C=B.map(()=>B.map(()=>0));
     for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<N;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,off+L*100000);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
@@ -208,15 +227,32 @@ const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
 // (ör. Sv30'da "alt" profil alaz %90, "default" alaz %47). Sabit "default" kurulumlara göre ayar gerçek oyuncu metasını temsil etmez.
 // Yöntem: (1) geçerli tabloyla turnuva matrisi, (2) her uzmanlık rakiplerin seçili kurulumlarına karşı en iyi kurulumunu seçer
 // (sabit noktaya kadar), (3) seçili kurulumlar arasında eşleşme düzeltmesi yinelenir; ROUND kez tekrarlanır.
-function turnuva(L,Nt,offK,audit){const B=[];for(const a of paths)for(const pr of PROF)B.push([a,pr]);const W=B.map(()=>B.map(()=>0)),C=B.map(()=>B.map(()=>0));
-  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<Nt;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,offK,audit);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
-  return {B,M:W.map((r,i)=>r.map((w,j)=>C[i][j]?w/C[i][j]:null))};}
+function turnuva(L, Nt, offK, audit, capture = false) {
+  const B = paths.flatMap(path => PROF.map(profile => [path, profile]));
+  const W = B.map(() => B.map(() => 0));
+  const C = B.map(() => B.map(() => 0));
+  const matches = capture ? [] : null;
+  for (let i = 0; i < B.length; i++) {
+    for (let j = i + 1; j < B.length; j++) {
+      if (B[i][0] === B[j][0]) continue;
+      const emit = matches ? row => matches.push({ i, j, ...row }) : undefined;
+      for (const st of strata) {
+        for (let m = 0; m < Nt; m++) {
+          const [w, n] = duel(L, ...B[i], ...B[j], st, m, offK, audit, emit);
+          W[i][j] += w; C[i][j] += n; W[j][i] += n - w; C[j][i] += n;
+        }
+      }
+    }
+  }
+  const M = W.map((row, i) => row.map((w, j) => C[i][j] ? w / C[i][j] : null));
+  return matches ? { B, M, matches } : { B, M };
+}
 function enIyiYanit(B,M,bas){let cur={...bas},val={};for(let it=0;it<8;it++){const nw={};let deg=false;for(const a of paths){let best=null;for(let i=0;i<B.length;i++){if(B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<B.length;j++)if(B[j][0]!==a&&B[j][1]===cur[B[j][0]]){s+=M[i][j];c++;}const sc=s/c;if(!best||sc>best[0]+1e-9)best=[sc,B[i][1]];}nw[a]=best[1];val[a]=best[0];if(best[1]!==cur[a])deg=true;}cur=nw;if(!deg)break;}return {cur,val};}
 // ----- OLCUM=1: R29-meta ölçümü (tabloya DOKUNMAZ; kaynaktaki tablo geçerlidir) -----
 // 1) turnuva (NT tohum, tohum tabanı OFF) → en iyi yanıt kurulumları · 2) seçili kurulumlar arasında N tohum (tohum tabanı OFF+50000000)
 // Çıktı satırları r28_ozet.py ile aynı biçimdedir (rows) + seçimler ve kurulum baskınlığı.
 if(process.env.OLCUM==='1'){const NT=Number(process.env.NT||10),rows=[],sec={},bask={},turnuvalar={},tohumDogrulama={};
-  for(const L of lvls){const audit=seedAudit(),t=turnuva(L,NT,off+L*100000,audit),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;if(process.env.DENGE_KABUL==='1')turnuvalar[L]=t;
+  for(const L of lvls){const audit=seedAudit(),t=turnuva(L,NT,off+L*100000,audit,process.env.DENGE_KABUL==='1'),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;if(process.env.DENGE_KABUL==='1')turnuvalar[L]=t;
     // kurulum baskınlığı: her uzmanlığın üç profilinin, rakiplerin seçili kurulumlarına karşı skoru
     bask[L]={};for(const a of paths){bask[L][a]={};for(let i=0;i<t.B.length;i++){if(t.B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<t.B.length;j++)if(t.B[j][0]!==a&&t.B[j][1]===br.cur[t.B[j][0]]){s+=t.M[i][j];c++;}bask[L][a][t.B[i][1]]=Math.round(1000*s/c)/10;}}
     const offM=off+50000000+L*100000;
