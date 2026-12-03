@@ -1,9 +1,8 @@
 # B2-02 Mutlak Köz Arz Hedefi — Düzeltilmiş Sayısal Ekonomik Gerekçe, 8×4 Erişim ve Güç Doğrulaması
 
-- **Tarih:** 2026-12-03 (Rev. 2 — erişim gün hesabı, 8×4 gerçek yörünge dağılımı, tüm oyun içi Köz kaynakları ve kesin Monte Carlo güç doğrulaması eklendi)
-- **Durum:** **H1 (`0,30` Köz/oyuncu/65 gün) TERCİH EDİLEN ADAY; NİHAİ ÜRÜN ONAYI HENÜZ VERİLMEDİ.**
-  - Codex sabit nokta geliştirmesine (`katki.js`, hedefli `modes.js` L542–548 ve `state.js` L30) ve H1 aday kalibrasyonuna devam edebilir.
-  - **Nihai hedef kullanıcı onayından önce dondurulmayacak; özgün kabul kapısı açık kalacak; B2 erken kapatılmayacaktır.**
+- **Tarih:** 2026-12-03 (Rev. 2 — **KESİN KARAR İLE YERİNE GEÇİLDİ:** Etkin karar belgesi `docs/B_KOORDINASYON/B2_KOZ_URUN_KARARI_H1.md`)
+- **Durum:** **H1 (`0,30` Köz/oyuncu/65 gün) KESİN ÜRÜN KARARI OLARAK ONAYLANDI (H2 reddedildi); B2-02 ve B2 kabulü AÇIK kalır.**
+  - **Düzeltme notu:** Aşağıdaki §3'te yer alan `~28–100+ Köz` kaba tahmini **doğrulanmış oyuncu arzı değildir** (ortak baraj sıfır kalabilir, Akın ödülü haftalık sabit değildir; geliştirici hibeleri hariçtir). Kesin kabul kapıları (Kapı 1 `[0,285; 0,315]`, Kapı 2 uzmanlık `≤ 1,50` + Nadir `+7/+5` `[1,15; 1,30]` + XP `40/36/32/28 ± 1`, Kapı 3 `65/180/365` gün kaynak–harcama–bakiye defteri ve tekrarlanabilir Normal oyuncu rotası) ile Sonnet `16 blok × 64 = 1.024` yörünge bağımsız doğrulaması için `B2_KOZ_URUN_KARARI_H1.md` esastır.
 - **Zorunlu Raporlama Şartı:** Eski `%50` basamak kuralı ile karşılaştırma tüm doğrulama ve kabul raporlarında **korunmaya devam eder** (rapordan kaldırılmaz).
 
 ## 1. Korunan Ürün ve Mekanik Değişmezler
