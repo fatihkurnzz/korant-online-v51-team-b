@@ -19,7 +19,10 @@
 
 ## Kalan Ertelenmiş / Açık Maddeler (Yapılmamış Testler Başarılı Sayılmaz)
 1. **Gerçek Android Cihaz ve iOS/Safari Testi (H-7 — YAPILMADI, Nihai Kabule Ertelendi):** Canlı Yapıt 458/511 dosya ve Chromium 880×406/667×375/412×915 öykünmesiyle doğrulandı; gerçek Android telefon indirme/kalıcılık ve WebView `.mp4`/`.wasm` testi nihai kabul aşamasına ertelendi.
-2. **Aktif B1 Geliştirme:** `B1-01` (`team-b/b1-canta-ors-pilot`), `B1-02` (`team-b/b1-kritik-ses`) ve `B1-03` (`team-b/codex-tests`) yürütülmektedir.
+2. **B1 Durumu (B2 Henüz Başlamadı):**
+   - `B1-01` (`cb4d435`) ve `B1-02` (`968a6ca`) `team-b/integration`'a birleştirildi — **Sonnet bağımsız doğrulaması bekleniyor**.
+   - `B1-03` (`team-b/codex-tests`, `47c30ae`) bağımsız altyapı testlerinden geçerek `team-b/integration`'a birleştirildi; Codex'in tam 54×200 başlangıç ölçümü devam ediyor (kesilmedi). Opus için B2 girdi paketi hazırlandı (`docs/B2_01_OPUS_DENGE_GIRDILERI.md`).
+
 
 
 
