@@ -1,0 +1,90 @@
+[
+  {
+    "ad": "Elentha_ana_cerceve_9slice_v2.png",
+    "kaynak_sha256": "265283e16bf1ba2ea5785b6f2c4e8e2cadfaf35577d089b4fb23b253a425a8b6",
+    "kaynak_bayt": 547356,
+    "webp_yol": "oyun-son/img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp",
+    "webp_bayt": 30618,
+    "webp_sha256": "4a76dff0ca75787e3694c301951aea9fda4fb1e118802a275e26c33de8b0d77f"
+  },
+  {
+    "ad": "Kragmir_ana_cerceve_9slice_v2.png",
+    "kaynak_sha256": "c2d3bcd54bff13c2b93bf8b1612540bdbada5a00ae11e7199549b7739399fc2a",
+    "kaynak_bayt": 567483,
+    "webp_yol": "oyun-son/img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp",
+    "webp_bayt": 32896,
+    "webp_sha256": "762c0a51e2b76117d9b8d57cc0015959efb3c5fd854d18f9ed54a4f22b145a67"
+  },
+  {
+    "ad": "Elentha_kose_susu_v3.png",
+    "kaynak_sha256": "7a806d1c8f9e2163d2ec1ef3f352e6a05e01c0fee01281b3e5577b3a5d553f31",
+    "kaynak_bayt": 16490,
+    "webp_yol": "oyun-son/img/p35/b3/Elentha_kose_susu_v3.webp",
+    "webp_bayt": 3042,
+    "webp_sha256": "4bc14497497f8e244f13cfd0e8976c6d56f145a99961a250715aa47434d2ff53"
+  },
+  {
+    "ad": "Kragmir_kose_susu_v3.png",
+    "kaynak_sha256": "ef591a63852570921310dd17405e0b7efba79d079976c4bf333b693c2d01e196",
+    "kaynak_bayt": 15100,
+    "webp_yol": "oyun-son/img/p35/b3/Kragmir_kose_susu_v3.webp",
+    "webp_bayt": 2104,
+    "webp_sha256": "daabf7dbf446785e48dabba2ab01ee843be01b48ef2edbf4192baf078c45285b"
+  },
+  {
+    "ad": "Ortak_canta_pazar_rozet_ikon.png",
+    "kaynak_sha256": "e50d3b8a39aa1a59729743ea2c6967a21793c372e99b0773dcf65433a2c3d88a",
+    "kaynak_bayt": 62041,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_canta_pazar_rozet_ikon.webp",
+    "webp_bayt": 12838,
+    "webp_sha256": "aa0c6c552ed47a71d72ee5772d3c8f217e15332fed4508e6895f3b00c742ccce"
+  },
+  {
+    "ad": "Ortak_ors_ocak_sahne_zemin.png",
+    "kaynak_sha256": "83f722e1204056698884acbb52eaf49c20e074a3d7dea4b71cc52c240599ceb6",
+    "kaynak_bayt": 876425,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_ors_ocak_sahne_zemin.webp",
+    "webp_bayt": 64754,
+    "webp_sha256": "b337730c029c8d33a56c982c33a79b8c1ca297bcfc93c4c4835cd8bae0bc2839"
+  },
+  {
+    "ad": "Ortak_ors_malzeme_yuvasi.png",
+    "kaynak_sha256": "2209decce892ece32e242081b367f3defeb7a9655d5fddc38c68e67022ec5014",
+    "kaynak_bayt": 86480,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_ors_malzeme_yuvasi.webp",
+    "webp_bayt": 11254,
+    "webp_sha256": "a516b1e937c861b16ba5a8bd9e90e5df54640dcc1cf8842b2abc211e04646c01"
+  },
+  {
+    "ad": "Ortak_ors_koruma_yuvasi.png",
+    "kaynak_sha256": "e3834b3e3e6f30a9a4599510c9d85c94983da8d52eeb5e6ce7a6354c0fc9ffc6",
+    "kaynak_bayt": 106019,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_ors_koruma_yuvasi.webp",
+    "webp_bayt": 16826,
+    "webp_sha256": "69f07b41f6cc81562cabd788f3639234f8b9c5d4ea8ad4ae2aa2ae330ff8f9d3"
+  },
+  {
+    "ad": "Ortak_odul_karti_cerceve.png",
+    "kaynak_sha256": "9ecd024d6c00505c791417b4618046abbf745a1f193dd866ff3380e0a5912931",
+    "kaynak_bayt": 141747,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_odul_karti_cerceve.webp",
+    "webp_bayt": 15954,
+    "webp_sha256": "e341aa2695298cdfe9e805d2d5e774de98446c8eb5c9f23fe4bd00abc094ca7a"
+  },
+  {
+    "ad": "Ortak_zafer_yildiz_dolu.png",
+    "kaynak_sha256": "419f8966d321226731dcc4b281a0aaaf7ad2efd0e595c7d9eb798c308631f48a",
+    "kaynak_bayt": 36838,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_zafer_yildiz_dolu.webp",
+    "webp_bayt": 8444,
+    "webp_sha256": "b04290f1f5319f1ab20be89ee53b82c8c6c41bf6e3033dffe7036ebc12ea2355"
+  },
+  {
+    "ad": "Ortak_zafer_yildiz_bos.png",
+    "kaynak_sha256": "10184ab23068de732fd114dbe4d2a487c5e59857249d42e956a646af55d676d6",
+    "kaynak_bayt": 32249,
+    "webp_yol": "oyun-son/img/p35/b3/Ortak_zafer_yildiz_bos.webp",
+    "webp_bayt": 6042,
+    "webp_sha256": "a8184f23d74da6bb65aaf427e6b135022ea5168ef7732c33d9e8a4f3b1f80921"
+  }
+]
