@@ -19,7 +19,7 @@ sapmaya göre seçilen 88 / 0,255 / 7, ayar grubunda birleşik 0,9507 ve
 ayrılan dördüncü grupta 2,0755 ölçüldü. Aday doğrulamadan geçmedi.
 
 Mevcut katılım kapılarıyla pozitif bir taban ve sıfır ya da daha yüksek
-bonusun alt sınırı, geçerli başına 1 binde Köz'dür. Aynı 4.000 eşlenmiş
+bonusun alt sınırı, geçerli savaş başına 1 binde Köz'dür. Aynı 4.000 eşlenmiş
 bootstrap örneğinde yalnız bu alt sınırın %95 aralık üst ucu oyuncu
 yörüngesinde 1,3166, ilerleme tohumunu birlikte tutan bloklarda 1,9150.
 Daha büyük taban ve herhangi bir pozitif bonus, her çekilişin oranını
