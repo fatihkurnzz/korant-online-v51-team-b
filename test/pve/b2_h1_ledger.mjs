@@ -84,7 +84,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     }
     const listed=await act(id,{type:'arena.list',refresh:true});
     reconcile(listed.state);
-    for(let i=0;i<2 && p.arena.opp.length && M.ticketsLeft(p,at)>0;i++) {
+    for(let i=0;i<2 && p.arena.opp.length;i++) {
       otherFeatures.arena_attempted++;
       fight('arena',{opp:0},1040000+day*13+i,true);
     }
