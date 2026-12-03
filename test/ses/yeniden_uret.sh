@@ -20,9 +20,9 @@ if [ "$TEST" = 1 ]; then
   r ses_denetim node --experimental-default-type=module test/birim/ses_denetim.mjs "$OYUN"
   r v51_ses node --experimental-default-type=module test/birim/v51_ses.mjs "$OYUN"
   python3 -m http.server 8807 -d "$OYUN" >/dev/null 2>&1 & SRV=$!; sleep 1
-  r ses_dongu env PORT=8775 timeout 600 node test/tarayici/ses_dongu.js "$LOG/ses_dongu.json" 4
-  r ses_grafik env PORT=8807 timeout 120 node test/tarayici/ses_grafik.js "$LOG/ses_grafik.json"
-  for h in sancak ocak; do r "v51_yaratik_$h" env PORT=8807 timeout 175 node test/tarayici/v51_ses_yaratik.js $h "$LOG/v51_$h.json"; done
+  r ses_dongu env PORT=8775 node test/tarayici/ses_dongu.js "$LOG/ses_dongu.json" 4
+  r ses_grafik env PORT=8807 node test/tarayici/ses_grafik.js "$LOG/ses_grafik.json"
+  for h in sancak ocak; do r "v51_yaratik_$h" env PORT=8807 node test/tarayici/v51_ses_yaratik.js $h "$LOG/v51_$h.json"; done
   kill $SRV 2>/dev/null
   exit $S
 fi

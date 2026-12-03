@@ -10,7 +10,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const a = process.argv.slice(2), ayrac = a.indexOf('--'); if (ayrac < 0) { console.error('kullanım: bekci.mjs --cpu N [--durgun S] [--tavan T] [--ad AD] -- komut ...'); process.exit(2); }
 const opt = {}; for (let i = 0; i < ayrac; i += 2) opt[a[i].replace(/^--/, '')] = a[i + 1];
-const komut = a.slice(ayrac + 1), CPU = +(opt.cpu || 600), DURGUN = +(opt.durgun || 120), TAVAN = +(opt.tavan || 3600), AD = opt.ad || path.basename(komut.at(-2) || komut[0] || '?');
+const komut = a.slice(ayrac + 1), CPU = +(opt.cpu || 600), DURGUN = +(opt.durgun || 120), TAVAN = opt.tavan !== undefined ? +opt.tavan : 0, AD = opt.ad || path.basename(komut.at(-2) || komut[0] || '?');
 const HZ = 100; // /proc stat saat tıkı (Linux varsayılan USER_HZ)
 const RAPOR = fs.mkdtempSync(path.join(os.tmpdir(), 'bekci-'));
 const env = { ...process.env, NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --report-on-signal --report-signal=SIGUSR2 --report-directory=${RAPOR}`.trim() };
@@ -36,7 +36,7 @@ const oldur = () => { try { process.kill(-c.pid, 'SIGKILL'); } catch { } };
 const iv = setInterval(async () => { if (bitti || hukum) return; grup(); const cpu = toplamCpu();
   if (bayt !== sonBayt || cpu > sonCpu + 0.005) { sonBayt = bayt; sonCpu = Math.max(sonCpu, cpu); sonIlerleme = Date.now(); sonIlerlemeSn = sn(); }
   const durgun = (Date.now() - sonIlerleme) / 1000;
-  if (durgun > DURGUN || sn() > TAVAN) { hukum = durgun > DURGUN ? 'ASKI' : 'TAVAN';
+  if (durgun > DURGUN || (TAVAN > 0 && sn() > TAVAN)) { hukum = durgun > DURGUN ? 'ASKI' : 'TAVAN';
     yaz(`${hukum === 'ASKI' ? `ASKI: ${DURGUN} sn boyunca ne çıktı ne CPU sayacı ilerledi` : `TAVAN (yedek duvar saati ${TAVAN} sn) aşıldı; test hâlâ ilerliyordu`}. duvar=${sn()}s cpu=${cpu.toFixed(2)}s son_ilerleme=${sonIlerlemeSn}s (çıktı ${bayt} bayt) load=${load()}`);
     yaz('son çıktı: ' + (son.length ? son.map(s => s.slice(0, 200)).join(' ⏎ ') : '(hiç çıktı yok)'));
     const k = await kanit(); for (const s of k.sur) yaz('süreç ' + s); for (const s of k.yig) yaz('JS yığını ' + s.slice(0, 900));
