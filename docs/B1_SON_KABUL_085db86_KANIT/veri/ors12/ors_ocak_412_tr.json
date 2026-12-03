@@ -1,0 +1,332 @@
+{
+ "race": "ocak",
+ "W": 412,
+ "H": 915,
+ "lang": "tr",
+ "ok": true,
+ "sel0": {
+  "abtnDis": false,
+  "tgt": true,
+  "line": "Kabuk Savaşçı Miğfer +7 → +8 · %36.8 Başarı"
+ },
+ "olc": {
+  "rot": true,
+  "vw": 412,
+  "vh": 915,
+  "panel": {
+   "scrollTop": 0,
+   "scrollHeight": 201,
+   "clientHeight": 201,
+   "scrollWidth": 315,
+   "clientWidth": 315,
+   "overflowY": "auto",
+   "kaydirmaGerekli": false
+  },
+  "btns": [
+   {
+    "ad": "btn",
+    "t": "14",
+    "cls": "up2-mat ors-c m2 ",
+    "w": 44,
+    "h": 44,
+    "fs": 14,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "[object SVGAnimatedString]",
+    "icerikTasma": 0,
+    "metinKesik": false,
+    "sw": [
+     42,
+     42,
+     43,
+     42
+    ]
+   },
+   {
+    "ad": "btn",
+    "t": "13",
+    "cls": "up2-mat ors-c m3 ",
+    "w": 44,
+    "h": 44,
+    "fs": 14,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "[object SVGAnimatedString]",
+    "icerikTasma": 0,
+    "metinKesik": false,
+    "sw": [
+     42,
+     42,
+     43,
+     42
+    ]
+   },
+   {
+    "ad": "btn",
+    "t": "Onayla",
+    "cls": "btn green abtn",
+    "w": 140.2,
+    "h": 44,
+    "fs": 15,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "btn green abtn",
+    "icerikTasma": 0,
+    "metinKesik": false,
+    "sw": [
+     112,
+     112,
+     30,
+     16
+    ]
+   },
+   {
+    "ad": "btn",
+    "t": "İptal",
+    "cls": "btn",
+    "w": 78.6,
+    "h": 44,
+    "fs": 10.5,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "btn",
+    "icerikTasma": 0,
+    "metinKesik": false,
+    "sw": [
+     59,
+     59,
+     34,
+     24
+    ]
+   },
+   {
+    "ad": "btn",
+    "t": "Önizleme",
+    "cls": "btn",
+    "w": 78.6,
+    "h": 44,
+    "fs": 10.5,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "btn",
+    "icerikTasma": 0,
+    "metinKesik": false,
+    "sw": [
+     59,
+     59,
+     34,
+     24
+    ]
+   }
+  ],
+  "txt": [
+   {
+    "ad": "txt",
+    "t": "+7\n        145×13\n      ",
+    "cls": "ors-top",
+    "w": 305.4,
+    "h": 76,
+    "fs": 14,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "gi gpng",
+    "icerikTasma": 0,
+    "metinKesik": false,
+    "sw": [
+     305,
+     305,
+     78,
+     76
+    ]
+   },
+   {
+    "ad": "txt",
+    "t": "+7",
+    "cls": "ors-tgt",
+    "w": 46,
+    "h": 46,
+    "fs": 14,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "ig",
+    "icerikTasma": 6.4,
+    "metinKesik": true,
+    "sw": [
+     47,
+     42,
+     47,
+     42
+    ]
+   },
+   {
+    "ad": "txt",
+    "t": "145×13",
+    "cls": "ors-grid k-ring",
+    "w": 140,
+    "h": 76,
+    "fs": 14,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "gi gpng",
+    "icerikTasma": 2,
+    "metinKesik": true,
+    "sw": [
+     140,
+     140,
+     78,
+     76
+    ]
+   },
+   {
+    "ad": "txt",
+    "t": "+8",
+    "cls": "ors-prv ",
+    "w": 46,
+    "h": 46,
+    "fs": 14,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "ig",
+    "icerikTasma": 5,
+    "metinKesik": true,
+    "sw": [
+     46,
+     42,
+     44,
+     42
+    ]
+   },
+   {
+    "ad": "txt",
+    "t": "Kabuk Savaşçı Miğfer +7 ",
+    "cls": "ors-line",
+    "w": 260,
+    "h": 12.6,
+    "fs": 11,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "gn g2 p7 q7",
+    "icerikTasma": 1,
+    "metinKesik": true,
+    "sw": [
+     260,
+     260,
+     13,
+     13
+    ]
+   },
+   {
+    "ad": "txt",
+    "t": "5× Usta Taş (elinde 230)",
+    "cls": "ors-cost",
+    "w": 241.9,
+    "h": 20,
+    "fs": 9.5,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "mut",
+    "icerikTasma": 0.5,
+    "metinKesik": false,
+    "sw": [
+     242,
+     242,
+     20,
+     20
+    ]
+   },
+   {
+    "ad": "txt",
+    "t": "+6 ve üstünde başarısız ",
+    "cls": "mut arisk",
+    "w": 305.4,
+    "h": 21.3,
+    "fs": 9.5,
+    "kirpDikey": 0,
+    "kirpYatay": 0,
+    "kirpAta": "",
+    "vpDikey": 0,
+    "vpYatay": 0,
+    "tiklanabilir": true,
+    "hit": "mut arisk",
+    "icerikTasma": 1,
+    "metinKesik": true,
+    "sw": [
+     305,
+     305,
+     21,
+     21
+    ]
+   }
+  ],
+  "inter": [],
+  "kapat": {
+   "ad": "x",
+   "t": "✕",
+   "cls": "x",
+   "w": 44,
+   "h": 44,
+   "fs": 0,
+   "kirpDikey": 0,
+   "kirpYatay": 0,
+   "kirpAta": "",
+   "vpDikey": 0,
+   "vpYatay": 0,
+   "tiklanabilir": true,
+   "hit": "x",
+   "icerikTasma": 0,
+   "metinKesik": false,
+   "sw": [
+    51,
+    44,
+    51,
+    44
+   ]
+  },
+  "btnSayisi": 5
+ },
+ "errs": []
+}

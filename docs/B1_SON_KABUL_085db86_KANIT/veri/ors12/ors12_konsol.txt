@@ -1,0 +1,13 @@
+OK   sancak 880x406 tr rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   sancak 880x406 en rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   sancak 667x375 tr rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   sancak 667x375 en rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   sancak 412x915 tr rot=true btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   sancak 412x915 en rot=true btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   ocak 880x406 tr rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   ocak 880x406 en rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   ocak 667x375 tr rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   ocak 667x375 en rot=false btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   ocak 412x915 tr rot=true btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+OK   ocak 412x915 en rot=true btn=5 scrollH=201/201 kaydirma=false kirpD=0 kirpY=0 vpD=0 vpY=0 minW=44 minH=44 inter=0 tik=true sel=false err=0
+TOPLAM 12/12

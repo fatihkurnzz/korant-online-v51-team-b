@@ -32,15 +32,15 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
   const t0 = Date.now(); const sn = () => +((Date.now() - t0) / 1000).toFixed(1);
   await p.goto(TABAN + (kip === 'kati' ? '/kati.html' : '/'));
   const fr = () => p.frames().find(x => /\/a\/b\/index\.html/.test(x.url()));
-  await IL.bekle({ ad: 'çerçeve', tavanSn: 60, kosul: async () => !!fr() });
+  await IL.bekle({ ad: 'çerçeve', kosul: async () => !!fr(), sinyaller: { ag: { oku: () => yanit, esikSn: 60 } } });
   const F = fr();
   const ev = (f, a) => F.evaluate(f, a);
   // Not: sayfa içinde new Function/eval CSP'ye takılır (unsafe-eval yok); ifade Playwright/CDP ile değerlendirilir (sayfanın CSP'si uygulanmaz, oyunu etkilemez)
   const C = (src, arg) => F.evaluate(`(async () => { const C = await import('./js/ui-core.js'); const A = await import('./js/api.js'); return await (${src})(C, A, ${JSON.stringify(arg ?? null)}); })()`);
   const I = { etkinlik: async () => `${yanit}|${await ev(() => `${globalThis.__ddMut || 0}|${window.DD_GFX?.frameNo?.() ?? '-'}`)}`, kare: () => ev(() => window.DD_GFX?.frameNo?.() ?? null),
     ekran: () => ev(() => ({ yer: document.documentElement.dataset.place || '', hub: document.documentElement.dataset.hub2d || '', pencere: document.querySelector('#win:not([hidden]) h2')?.innerText?.slice(0, 60) || '', modal: document.querySelector('#modal:not([hidden])')?.innerText?.slice(0, 100) || '', sonuc: !!document.querySelector('.p25bres'), kare: window.DD_GFX?.frameNo?.() ?? null })).catch(e => ({ hata: e.message.slice(0, 100) })) };
-  const bekleSec = (sel, opt = {}) => IL.bekle({ ad: opt.ad || String(sel), tavanSn: opt.tavanSn || 300, kosul: () => ev(l => l.find(s => document.querySelector(s)) || null, [].concat(sel)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: opt.durgunSn || 30 } }, kanit: I.ekran });
-  const savasSonu = ad => IL.bekle({ ad, tavanSn: 900, kosul: () => ev(() => !!document.querySelector('.p25bres')),
+  const bekleSec = (sel, opt = {}) => IL.bekle({ ad: opt.ad || String(sel), kosul: () => ev(l => l.find(s => document.querySelector(s)) || null, [].concat(sel)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: opt.durgunSn || 30 } }, kanit: I.ekran });
+  const savasSonu = ad => IL.bekle({ ad, kosul: () => ev(() => !!document.querySelector('.p25bres')),
     sinyaller: { kare: { oku: I.kare, esikSn: 30 }, motor_saati: { oku: () => ev(async () => +(await import('./js/engine3d.js')).clock.time.toFixed(2)), esikSn: 60 } }, kanit: I.ekran });
   const KAN = ekranDiz ? path.resolve(ekranDiz) : ''; if (KAN) fs.mkdirSync(KAN, { recursive: true });
   // Kanıt bütçesi (docs/fable/kanit/yapit/ ≤ 2 MB): ana koşu (Elentha 1280×800) seçili ekranlar, diğerleri başkent + savaş; YAPIT_EKRAN_HEPSI=1 hepsi
@@ -58,7 +58,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     await F.click(g.deger || '.sv-go', { force: true }); // gerçek tıklama (kullanıcı etkileşimi: ses kilidi açılır). force: düğme nabız canlandırmasıyla sürekli hareket eder (Playwright 'kararlı değil' der)
     // ---- 2) karakter oluşturma ----
     const ol = await bekleSec('[data-o="race"]', { ad: 'karakter oluşturma' }); R.adim.olustur = ol.tamam;
-    await IL.bekle({ ad: 'ırk seçimi', tavanSn: 120, kosul: () => ev(r => { const b = [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0]; if (!b) return false; b.click(); return true; }, race) });
+    await IL.bekle({ ad: 'ırk seçimi', kosul: () => ev(r => { const b = [...document.querySelectorAll('[data-o="race"]')][r === 'ocak' ? 1 : 0]; if (!b) return false; b.click(); return true; }, race), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } }, kanit: I.ekran });
     await p.waitForTimeout(700); await F.fill('#olzname', 'Yapit' + (race === 'ocak' ? 'O' : 'S')); await cek('02_olustur');
     await ev(() => document.querySelector('#olzgo')?.click());
     const tk = await bekleSec(['#tkenter', '#hud', 'html[data-hub2d]'], { ad: 'tanıtım/başkent' }); if (tk.deger === '#tkenter') await ev(() => document.querySelector('#tkenter')?.click());
@@ -67,7 +67,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     await ev(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(800);
     for (let i = 0; i < 4; i++) { await ev(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1200); }
     await ev(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); });
-    const hub = await IL.bekle({ ad: 'başkent', tavanSn: 600, kosul: () => ev(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud:not([hidden])') ? 'hud' : null)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } }, kanit: I.ekran });
+    const hub = await IL.bekle({ ad: 'başkent', kosul: () => ev(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud:not([hidden])') ? 'hud' : null)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } }, kanit: I.ekran });
     R.adim.baskent = hub.tamam ? hub.deger : hub; await p.waitForTimeout(2500);
     // gerçek dokunuş (ses bağlamı + müzik): sahnenin boş köşesine
     await F.click('body', { position: { x: 4, y: Math.max(4, Math.min(W, H) - 6) }, force: true }).catch(() => {}); await p.waitForTimeout(3500);
@@ -107,7 +107,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     R.savas.seviye = await C(`async C => { await C.run('dev.level', { lvl: 15 }); return (await import('./js/api.js')).S.lvl; }`).catch(e => 'hata: ' + e.message);
     const m0 = await durum();
     await C(`async C => { await C.ACT.meydan({ tab: 'fight' }); }`).catch(() => {});
-    const op = await IL.bekle({ ad: 'Meydan rakipleri', tavanSn: 300, kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length || null`).catch(() => null), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 60 } }, kanit: I.ekran });
+    const op = await IL.bekle({ ad: 'Meydan rakipleri', kosul: () => C(`(C, A) => (A.S.arena?.opp || []).length || null`).catch(() => null), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 60 } }, kanit: I.ekran });
     R.savas.meydan_rakip = op.tamam ? op.deger : op; await p.waitForTimeout(1200);
     R.savas.meydan_not = await ev(() => document.querySelector('#win:not([hidden]) .yapit-not')?.innerText || null);
     await cek('08_meydan');

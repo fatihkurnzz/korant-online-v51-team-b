@@ -48,9 +48,8 @@ const KOK = path.resolve(__dirname, '..', '..'); const IL = require('./ilerleme.
     const tk = async (sel, ms = 8000) => { try { await p.waitForSelector(sel, { timeout: ms }); await p.evaluate(s => document.querySelector(s).click(), sel); return true; } catch { return false; } };
     const C = (src, arg) => p.evaluate(async ([src, arg]) => { const C = await import('/js/ui-core.js'); const A = await import('/js/api.js'); return await (new Function('C', 'A', 'arg', 'return (' + src + ')(C, A, arg)'))(C, A, arg); }, [src, arg]);
     const durum = () => C(`(C, A) => ({ akce: A.S.akce, xp: A.S.xp, lvl: A.S.lvl, battles: A.S.stats?.battles, rating: A.S.arena?.rating, battle: A.S.battle ? A.S.battle.mode || 'pve' : null })`);
-    // B-28: sn SANİYEDİR. Eskiden `i < ms / 1000` yazılıydı ve çağıran saniye (150) verdiği için döngü bir kez dönüyordu: arayüz savaşı
-    // için toplam ~18 sn bekleniyor, yüklü makinede ~45 sn süren 8 hamlelik savaş "askıda" sanılıyordu (B-28'in kök nedeni).
-    const sonuc = async (sn) => { await p.waitForTimeout(+(process.env.ILK_BEKLE || 12000)); for (let i = 0; i < sn; i++) { await p.waitForTimeout(1000); if (await p.evaluate(() => !!document.querySelector('.p25bres'))) return true; } return false; };
+    // B-28 + O2: arayüz savaşı sabit toplam süre tavanı (UI_SAVAS_S) olmadan yalnız gerçek ilerleme/durgunluk bekçisiyle (IL.savasSonu) beklenir.
+    const sonuc = async (ad = 'arayüz savaşı') => (await IL.savasSonu(p, I, { ad })).tamam;
 
     // 1) açılış → sunucu seç → hesap aç
     await p.goto(base + '/' + (process.env.GFX ? '?gfx=' + process.env.GFX : '')); await p.waitForTimeout(2500);
@@ -92,7 +91,7 @@ const KOK = path.resolve(__dirname, '..', '..'); const IL = require('./ilerleme.
     }, args);
     const uiSavas = async (hazirla) => { await C(hazirla); await p.waitForTimeout(2500); await C(`C => C.ACT.vsStart()`); await p.waitForTimeout(5000);
       await p.evaluate(async () => { const { BT } = await import('/js/combat.js'); if (!BT.auto) document.querySelector('#bauto')?.click(); });
-      return await sonuc(+(process.env.UI_SAVAS_S || 150)); };
+      return await sonuc('arayüz savaşı'); };
 
     // 4) PvE savaşı (Vahran Ovası 1-1)
     const d0 = await durum(); const a0 = JSON.parse(JSON.stringify(R.ag.act));
