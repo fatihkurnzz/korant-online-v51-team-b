@@ -1,0 +1,315 @@
+{
+ "adimlar": [],
+ "err": [],
+ "s0": {
+  "eqIds": [],
+  "akce": 10101500,
+  "stones": [
+   468,
+   460,
+   460
+  ],
+  "n": 120
+ },
+ "denemeler": [
+  {
+   "id": 1,
+   "equipDugmesi": false
+  },
+  {
+   "id": 2,
+   "equipDugmesi": false
+  },
+  {
+   "id": 3,
+   "equipDugmesi": false
+  },
+  {
+   "id": 4,
+   "equipDugmesi": false
+  },
+  {
+   "id": 5,
+   "equipDugmesi": false
+  },
+  {
+   "id": 6,
+   "equipDugmesi": false
+  },
+  {
+   "id": 7,
+   "equipDugmesi": false
+  },
+  {
+   "id": 8,
+   "equipDugmesi": false
+  },
+  {
+   "id": 9,
+   "equipDugmesi": false
+  },
+  {
+   "id": 10,
+   "equipDugmesi": false
+  },
+  {
+   "id": 11,
+   "equipDugmesi": false
+  },
+  {
+   "id": 12,
+   "equipDugmesi": false
+  },
+  {
+   "id": 13,
+   "equipDugmesi": false
+  },
+  {
+   "id": 14,
+   "equipDugmesi": false
+  },
+  {
+   "id": 15,
+   "equipDugmesi": false
+  },
+  {
+   "id": 16,
+   "equipDugmesi": false
+  },
+  {
+   "id": 17,
+   "equipDugmesi": false
+  },
+  {
+   "id": 18,
+   "equipDugmesi": false
+  },
+  {
+   "id": 19,
+   "equipDugmesi": false
+  },
+  {
+   "id": 20,
+   "equipDugmesi": false
+  },
+  {
+   "id": 21,
+   "equipDugmesi": false
+  },
+  {
+   "id": 22,
+   "equipDugmesi": false
+  },
+  {
+   "id": 23,
+   "equipDugmesi": false
+  },
+  {
+   "id": 24,
+   "equipDugmesi": false
+  },
+  {
+   "id": 25,
+   "equipDugmesi": false
+  },
+  {
+   "id": 26,
+   "equipDugmesi": false
+  },
+  {
+   "id": 27,
+   "equipDugmesi": false
+  },
+  {
+   "id": 28,
+   "equipDugmesi": false
+  },
+  {
+   "id": 29,
+   "equipDugmesi": false
+  },
+  {
+   "id": 30,
+   "equipDugmesi": false
+  },
+  {
+   "id": 31,
+   "equipDugmesi": false
+  },
+  {
+   "id": 32,
+   "equipDugmesi": false
+  },
+  {
+   "id": 33,
+   "equipDugmesi": false
+  },
+  {
+   "id": 34,
+   "equipDugmesi": false
+  },
+  {
+   "id": 35,
+   "equipDugmesi": false
+  },
+  {
+   "id": 36,
+   "equipDugmesi": false
+  },
+  {
+   "id": 37,
+   "equipDugmesi": false
+  },
+  {
+   "id": 38,
+   "equipDugmesi": false
+  },
+  {
+   "id": 39,
+   "equipDugmesi": false
+  },
+  {
+   "id": 40,
+   "equipDugmesi": false
+  }
+ ],
+ "hedefId": null,
+ "kusan": {
+  "sonra": [],
+  "hedefKusanildi": false
+ },
+ "orsTabs": [],
+ "yuk": [
+  {
+   "i": 0,
+   "sonuc": "Başarısız: eşya +7 seviyesinden +6'ya düştü.",
+   "stones": [
+    [
+     468,
+     460,
+     460
+    ],
+    [
+     468,
+     460,
+     455
+    ]
+   ],
+   "akce": [
+    10101500,
+    9978620
+   ],
+   "pSum": [
+    316,
+    315
+   ]
+  },
+  {
+   "i": 1,
+   "sonuc": "Başarılı! Eşya +8 oldu.",
+   "stones": [
+    [
+     468,
+     460,
+     455
+    ],
+    [
+     468,
+     460,
+     450
+    ]
+   ],
+   "akce": [
+    9978620,
+    9855740
+   ],
+   "pSum": [
+    315,
+    316
+   ]
+  },
+  {
+   "i": 2,
+   "sonuc": "Başarısız: eşya +8 seviyesinden +7'ye düştü.",
+   "stones": [
+    [
+     468,
+     460,
+     450
+    ],
+    [
+     468,
+     460,
+     442
+    ]
+   ],
+   "akce": [
+    9855740,
+    9700220
+   ],
+   "pSum": [
+    316,
+    315
+   ]
+  }
+ ],
+ "lsOnce": {
+  "n": 8,
+  "keys": [
+   "dd_local_world_v2",
+   "dd_server",
+   "dd_local_world_v2_yedek",
+   "dd_session_v1_local",
+   "dd_fragman:Denets",
+   "dd_kar_onyukle",
+   "dd_oto_intro",
+   "dd_ntoast"
+  ],
+  "world": 29826
+ },
+ "sonrasiDom": {
+  "btns": [
+   "tkPick:Denetsİnsan · ",
+   "charCreate:Yeni karakterB",
+   "charCreate:Yeni karakterB",
+   "tkenter:Oyuna gir"
+  ],
+  "S": false
+ },
+ "birebir": {
+  "lvl": true,
+  "akce": true,
+  "stones": true,
+  "charms": true,
+  "embers": true,
+  "items": true,
+  "heroes": true,
+  "stats": true,
+  "faction": true,
+  "eqIds": true
+ },
+ "farklar": [],
+ "itemSayisi": [
+  120,
+  120
+ ],
+ "eqIds": [
+  [],
+  []
+ ],
+ "degerler": [],
+ "infoAyni": false,
+ "info": {
+  "A": "+1\nKartal Arbaleti +1 Eşsiz\nGerekli DEX 192, HP 80 · Çift el · Saldırı 89 · Buzul Hasarı 40\n❄ Buzul: isabette hasarın %1'i + 40 kadar buzul hasarı\nBoşta\nSuikastçı\n 2.800\n 320\nYan Statlar 3\nKritik hasa",
+  "B": "+7\nKabuk Savaşçı Gövdelik +7 Eşsiz\nGerekli STR 172, HP 90 · Savunma 155 · STR 15\nBoşta\nSavaşçı\n 22.400\n 1.440\nYan Statlar 3\nKritik hasarı\n+%21\n▲\n+6'te güçlendi\nGüç\n+%11,5\n▲\n+3'te güçlendi\nDirenç\n+%8,4",
+  "langA": "lang-tr",
+  "langB": "lang-tr"
+ },
+ "hedefDegisimi": {
+  "eq_once_kusanilan": 0,
+  "pToplamS0": 316,
+  "pToplamA": 315
+ },
+ "lsSonra": 8,
+ "tumuAyni": false
+}
