@@ -1,0 +1,22 @@
+{
+  "r28": {
+    "seviye": 54,
+    "olcum": 2419200,
+    "turnuva": 0,
+    "ihlaller": {
+      "uzmanlik": 1
+    },
+    "tercih_disi": 266
+  },
+  "r29": {
+    "seviye": 54,
+    "olcum": 2419200,
+    "turnuva": 1088640,
+    "ihlaller": {
+      "uzmanlik": 108,
+      "sert_esleme": 210,
+      "ilk_hamle_skor": 1
+    },
+    "tercih_disi": 712
+  }
+}
