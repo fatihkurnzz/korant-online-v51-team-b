@@ -12,3 +12,14 @@ Ortam: Claude bulut konteyneri, 4 çekirdek, Node (sistem), cwd `test/denge`, ka
 | 6 | Fren adayı doğrulama (R29) | `OLCUM=1 N=50 NT=10` aday vs `FREN=0` taban | 331000000 | Sv20/26/34/40/46/50/55/57 | `kanit/k6_olcum_ham.tar.gz`, BULGULAR K6 |
 | 7 | Yan stat zarı karşı-olgusal | `arac/ayristir.mjs SUBRND=0/1 GEAR=rare7 N=30` | 315000000 | Sv55 Nişancı × 4 rakip | BULGULAR K5 |
 | 8 | R28 olağan, sabit vs örneklenen zar | `node --import arac/subrnd_kanca.mjs r28_actual.mjs`, SUBRND=0/1, N=50 | 316000000 | Sv20/30/40/50/57/61 | `kanit/k7_r28_subrnd.tar.gz`, BULGULAR K7 |
+| 9 | B2-A3 örneklem dışı R28 (kanca) | `--import arac/subrnd_kanca.mjs r28_actual.mjs`, SUBRND_TUZ=dogrula, N=50 | 318000000 | 54 seviye | BASARISIZ B2-A3, BULGULAR K8 |
+| 10 | B2-A4 kalibrasyon (iki katman) | `SPEC=1 N=100` + kanca | 322000000 | 54 seviye | `aday/B2-A4_uzman_subrnd.json`, K9 |
+| 11 | B2-A4 örneklem dışı R28 (kanca) | r28 + kanca, tuz dogrula, N=50 | 318000000 | 54 seviye | `kanit/k9_adayB_r28_subrnd.tar.gz`, K9 |
+| 12 | B2-A5 inceltme | `SPEC=1 START=1 N=200` + kanca tuz kal2 | 323000000 | 54 seviye | `aday/B2-A5_uzman_n200.json` |
+| 13 | Dondurulmuş koşucu alındı | `git checkout 0c24d83 -- <5 koşucu>`; SHA-256'lar d1a35e4 tablosuyla birebir | — | — | — |
+| 14 | K8 zar genişliği (B2-A6) | `ayristir.mjs DW=… DY=…` geçici kopya | 304000000 | Sv13/15/28 std | K10, BASARISIZ B2-A6 |
+| 15 | B2-A5 örneklem dışı R28 (dondurulmuş, kanca yok) | `r28_actual.mjs`, N=50 | 336000000 | 54 seviye | `kanit/k11_crn_ham.tar.gz`, K11 |
+| 16 | Kalibratör↔R28 farkı teşhisi | `SPEC=1 START=1 KOR=1` Sv55 N=50; `r28` OFF 341500500 | 336000000 (**aralık dışı taşma, yalnız teşhis**) | Sv55 | K11 |
+| 17 | Kilit etkisi / B2-A7 | `ayristir.mjs EV=1 CCV=…` geçici kopya | 304000000 | Sv55 | K11, BASARISIZ B2-A7 |
+| 18 | KUR freni B2-A5 | `KUR=1 N=40 ITER=4 NQ=24` | 325000000 | 4/54 (durduruldu) | kullanılmadı |
+| 19 | Bağımsız ikinci inceltme (B2-A8 için) | `SPEC=1 START=1 N=200`, dondurulmuş şema | 307000000 | 54 seviye (sürüyor) | — |

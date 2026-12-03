@@ -5,16 +5,18 @@
 //   LEVEL=57 N=40 OFF=313000000 A=nisanci:offense B=otaci:alt [GEAR=rare7] [EV=1] node ayristir.mjs ../../oyun-son
 // Taraf tanımı: yol:plan[:stats[:kit]]  plan ∈ default|alt|offense (eşya planı),
 //   stats ∈ default|vital|offense (yoksa planın profiline göre), kit ∈ default|control|damage (yoksa planın profiline göre).
-// SUBRND=1: nadir yan stat zarı örnek (k) ve yuvaya göre değişir (it.x); yalnız karşı-olgusal ölçüm.
-// Çıktı: JSON { rows:[{st,n,swap,fs,w,turns,first,dmg:{a,b},heal:{a,b},sk:{a:{},b:{}}}], ozet }
+// SUBRND=1: nadir/eşsiz yan stat zarı dondurulmuş 0c24d83 şemasıyla (kabul_altyapi fixtureItems = affixSeed(L, k, yuva)).
+// DY=yol:delta[:s|r],...: MEYDAN_UZMAN y katsayısına (Sv LEVEL) yalnız bu ölçümde delta ekler (uçurum taraması).
+// Çıktı: JSON { rows:[{st,n,swap,fs,w,turns,first,dmg:{a,b},heal:{a,b},sk:{a:{},b:{}},cc:{a,b} (tutan sersemletme/dondurma),ccTry:{a,b}}], ozet }
 import assert from 'node:assert/strict'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
-import { loadPlans } from '../../../../test/denge/kabul_altyapi.mjs';
+import { loadPlans, fixtureItems } from '../../../../test/denge/kabul_altyapi.mjs';
 const root = resolve(process.argv[2]), load = n => import(pathToFileURL(resolve(root, 'shared', n + '.js')));
 const { botPlayer, soloPvpSkill } = await load('bots'), { PATHS } = await load('paths'), { CLASS_KEYS } = await load('content');
 const { heroUnit, statTotals, statPointsFree, unlockedSkills } = await load('hero');
-const { minPlus, upOdds, upFee, UP_STONES, STONES, stoneGrade, refPrice, rqOf } = await load('items');
+const { subCount, minPlus, upOdds, upFee, UP_STONES, STONES, stoneGrade, refPrice, rqOf } = await load('items');
 const { apply } = await load('game'), { autoPlay, replay, Battle } = await load('battle'), { SKILLS } = await load('skills');
 const { setupOf } = await load('modes'), { dayKey, weekKey } = await load('content'), { rng } = await load('rng');
+if (process.env.DY) { const M = await load('meydan-denge'), row = M.MEYDAN_UZMAN.S[Number(process.env.LEVEL)]; for (const kv of process.env.DY.split(',')) { const [pth, d, tier] = kv.split(':'), i = M.DENGE_PATHS.indexOf(pth); for (const r of tier === 'r' ? [1] : tier === 's' ? [0] : [0, 1]) row[r][i] += Number(d); } }
 if (process.env.FREN === '0') { const { setMeydanKurulum } = await load('meydan-denge'); setMeydanKurulum({}); }
 const ok = (v, m) => assert(v, m), eq = (a, b) => assert.deepEqual(a, b);
 const paths = Object.keys(PATHS), L = Number(process.env.LEVEL), N = Number(process.env.N || 20), off = Number(process.env.OFF || 313000000);
@@ -26,7 +28,7 @@ function bot(path, k, fac) { const cls = CLASS_KEYS.indexOf(PATHS[path].cls); fo
 const side = s => { const [path, plan = 'default', stats, kit] = s.split(':'); return { path, plan, stats: stats || (plan === 'alt' ? 'vital' : plan === 'offense' ? 'offense' : 'default'), kit: kit || (plan === 'alt' ? 'control' : plan === 'offense' ? 'damage' : 'default') }; };
 function build(S, st, k, fac) {
   const p = bot(S.path, k, fac), h = p.heroes.h0, plan = planMap.get([S.plan, L, st.id, S.path].join(':'));
-  h.eq = {}; const arr = plan.items.map(x => ({ slot: x.slot, it: { id: p.nextItem++, b: x.b, g: x.g, p: x.p, ...(process.env.SUBRND === '1' ? { x: (Math.imul(k + 1, 2654435761) ^ Math.imul(x.slot.split('').reduce((h, c) => h * 31 + c.charCodeAt(0), 7), 40503)) >>> 0 } : {}) } })); p.items = arr.map(x => x.it);
+  h.eq = {}; const arr = plan.items.map(x => ({ slot: x.slot, it: { id: p.nextItem++, b: x.b, g: x.g, p: x.p,  } })); if (process.env.SUBRND === '1') arr.splice(0, arr.length, ...fixtureItems({ nextItem: arr[0]?.it.id ?? 1 }, plan.items, L, k, subCount)); p.items = arr.map(x => x.it);
   const req = {}; for (const { it } of arr) for (const [key, v] of Object.entries(rqOf(it) || {})) req[key] = Math.max(req[key] || 0, v);
   for (const { slot, it } of arr.filter(x => !rqOf(x.it))) apply(p, { type: 'item.equip', slot, id: it.id }, { now: 0 });
   if (S.stats !== 'default') h.pts = Object.fromEntries(Object.keys(h.pts).map(k => [k, 0]));
@@ -55,9 +57,9 @@ for (const st of strata) for (let n = 0; n < N; n++) for (const swap of [false, 
   const ka = off + L * 100000 + 2 * n, kb = ka + 1, p = build(A, st, ka, fs ? 'ocak' : 'sancak'), q = build(B, st, kb, fs ? 'sancak' : 'ocak');
   const x = swap ? q : p, y = swap ? p : q, seed = (0x7654321 + (off + L * 100000 + n) * 9173) >>> 0, { s, r } = real(x, y, seed), z = r.summary;
   const aSide = swap ? 'B' : 'A', row = { st: st.id, n, swap, fs, w: z.winner === 'D' ? 'D' : (z.winner === 'A') !== swap ? 'a' : 'b', turns: z.turns, first: new Battle(s).nextActor().side === aSide ? 'a' : 'b' };
-  if (EV) { const dmg = { a: 0, b: 0 }, heal = { a: 0, b: 0 }, sk = { a: {}, b: {} }; const bb = new Battle(s); const id2 = id => (bb.units.find(u => u.id === id)?.side === aSide ? 'a' : 'b');
-    replay(s, r.actions, (bt, evs) => { for (const e of evs) { if (e.t === 'skill') { const me = id2(e.u); sk[me][e.skill] = (sk[me][e.skill] || 0) + 1; for (const f of e.fx || []) { if (f.k === 'dmg') dmg[me] += f.amt - (f.abs || 0); if (f.k === 'heal') heal[id2(f.u)] += f.amt; } } if (e.t === 'turn') for (const t of e.ticks || []) if (t.s !== 'regen') dmg[id2(e.u) === 'a' ? 'b' : 'a'] += t.amt; } });
-    Object.assign(row, { dmg, heal, sk }); }
+  if (EV) { const dmg = { a: 0, b: 0 }, heal = { a: 0, b: 0 }, sk = { a: {}, b: {} }, cc = { a: 0, b: 0 }, ccTry = { a: 0, b: 0 }; const bb = new Battle(s); const id2 = id => (bb.units.find(u => u.id === id)?.side === aSide ? 'a' : 'b');
+    replay(s, r.actions, (bt, evs) => { for (const e of evs) { if (e.t === 'skill') { const me = id2(e.u); sk[me][e.skill] = (sk[me][e.skill] || 0) + 1; for (const f of e.fx || []) { if (f.k === 'dmg') dmg[me] += f.amt - (f.abs || 0); if (f.k === 'heal') heal[id2(f.u)] += f.amt; if ((f.k === 'st' || f.k === 'resist') && (f.s === 'stun' || f.s === 'freeze') && id2(f.u) !== me) { ccTry[me]++; if (f.k === 'st') cc[me]++; } } } if (e.t === 'turn') for (const t of e.ticks || []) if (t.s !== 'regen') dmg[id2(e.u) === 'a' ? 'b' : 'a'] += t.amt; } });
+    Object.assign(row, { dmg, heal, sk, cc, ccTry }); }
   rows.push(row);
 }
 const sc = rs => rs.length ? Math.round(1000 * rs.reduce((t, r) => t + (r.w === 'a' ? 1 : r.w === 'D' ? 0.5 : 0), 0) / rs.length) / 10 : null;

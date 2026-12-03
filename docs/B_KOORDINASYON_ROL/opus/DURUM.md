@@ -1,11 +1,14 @@
 # Opus · DURUM
 
-- **Durum: BLOCKED (B2-01 üretim adayı) — NI-2 ölçüm tanımı kararı bekleniyor; hazırlık RUNNING**
-- Taban: `team-b/integration` 22b8db8546becc6d4d3f4bd49bd1dcd4f718beba · dal `team-b/opus-balance` · motor v91.
-- Model doğrulaması: get_session → yapılandırılan ve son sunulan model hedef Opus modeli (03.12).
-- Son checkpoint: BULGULAR K1–K6. K5: R28/R29 koşucuları nadir yan statları örneklemiyor (sabit zar); katsayılar ve fren adayı
-  (B2-A2, `aday/B2-A2_kurulum_12_59.json`, kaynağa yazılmadı) bu yapıntıya kalibre. Codex CX-1..3, Neon NI-1 (sahiplik), NI-2 (ölçüm tanımı).
-- Sonraki komut (karar beklerken, yalnız geliştirici araçları): örneklenen zar (SUBRND) ile R28 olağan kurulum ölçümü ve etki büyüklüğü;
-  ilk hamle (K2) ve Sv61 Boran kökleri; NI-2 (a) kararı gelirse SUBRND tanımıyla MEYDAN_UZMAN + MEYDAN_KURULUM yeniden kalibrasyonu.
-- Beklenen olay: Neon NI-1 + NI-2 kararı (GPT/Dot onaylı ölçüm tanımı), Codex koşucu değişikliği.
-- ŞİMDİ UYANDIRILACAK OTURUMLAR: **Neon** (NI-1 sahiplik, NI-2 ölçüm tanımı kararı; GPT/Dot onayı ile), **Codex** (CX-3 koşucu).
+- **Durum: RUNNING (B2-01 kalibrasyon; NI-2(a) DONDURULDU, `meydan-denge.js` sahipliği Opus — Neon `d1a35e4`, ortak kayıt `e13eead`)**
+- Taban: `team-b/integration` 22b8db8 (oyun kaynağı 6854423 ile aynı) · dal `team-b/opus-balance` · motor v91 (mekanik değişiklik YOK).
+- Koşucu: dondurulmuş `0c24d83` (5 dosya, SHA-256'lar `B2_OLCUM_TANIMI_NI2.md` tablosuyla birebir; daldaki kopyalar değiştirilmeden alındı).
+  Eski `arac/subrnd_kanca.mjs` artık kullanılmaz (dondurulmuş koşucuda örüntü yok → kanca hata verir; tasarım gereği).
+- Model doğrulaması: get_session → hedef Opus modeli (03.12).
+- Son checkpoint: K10 (K8 kökü: kritik+kilit varyansı, mekanik uçurum yok; B2-A6 RED), K11 (R28 koşucusu ortak tohum → N=50 seviye boyunca
+  bağıntılı hata; B2-A7 kilit birikimi RED). B2-A5 (`aday/B2-A5_uzman_n200.json`) örneklem dışı N=50: sert 5, uzmanlık 41, ilk hamle 54/54.
+- Sürüyor: bağımsız ikinci N=200 inceltme (OFF 307000000) → B2-A8 = iki inceltmenin ortalaması.
+- Sonraki: B2-A8 → KUR freni (Sv12–65, dondurulmuş şema) → örneklem dışı R28 N=200 + R29 OLCUM (NT≥10) geliştirici doğrulaması →
+  PvE/Avcı/boss/grup/1024 replay/meydan_degismez → mühürlü aday SHA → Neon dondurursa Sonnet bağımsız denetim alt ajanı (holdout GPT/Dot).
+- Başarısız adaylar üretime alınmaz: B2-A0, A1, A2, A3, A6, A7 (`BASARISIZ_ADAYLAR.md`).
+- ŞİMDİ UYANDIRILACAK OTURUMLAR: yok (Opus kendi içinde ilerliyor; Neon'a bir sonraki olay = mühürlü B2-01 aday SHA).

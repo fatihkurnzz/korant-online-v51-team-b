@@ -1,8 +1,48 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const profiles = ['default', 'alt', 'offense'];
+
+export const AFFIX_SCHEME = 'ni2a/sha256-level-sample-slot/v1';
+
+export function affixSeed(level, sample, slot) {
+  // The live item seed range is [0, 2147483647). Rejection keeps each value equally likely.
+  const range = 2147483647;
+  for (let attempt = 0; ; attempt++) {
+    const word = createHash('sha256')
+      .update(JSON.stringify([AFFIX_SCHEME, level, sample, slot, attempt]))
+      .digest().readUInt32BE(0);
+    if (word < 2 * range) return word % range;
+  }
+}
+
+export function fixtureItems(player, items, level, sample, subCount, allowOverride = false) {
+  return items.map(({ slot, b, g, p, x }) => {
+    const it = { id: player.nextItem++, b, g, p };
+    if (subCount(it)) {
+      it.x = allowOverride && Number.isInteger(x) ? x : affixSeed(level, sample, slot);
+    }
+    return { slot, it };
+  });
+}
+
+export function affixEvidence(subsOf) {
+  const present = process.env.NI2_AFFIX_EVIDENCE === '1';
+  const rows = [];
+  return {
+    record(level, sample, path, profile, stratum, faction, items) {
+      if (present) rows.push({
+        level, sample, path, profile, stratum, faction,
+        items: items.map(({ slot, it }) => ({ slot, ...it, subs: subsOf(it) })),
+      });
+    },
+    result() {
+      return { affixScheme: AFFIX_SCHEME, ...(present ? { affixFixtures: rows } : {}) };
+    },
+  };
+}
 
 export function loadPlans(levels, strata, paths, { cost, sum, stoneGrade, minPlus, ok, eq }) {
   const plans = [];

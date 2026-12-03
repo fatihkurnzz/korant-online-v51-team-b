@@ -94,3 +94,50 @@ ve `tools/denge/meydan_kalibre.mjs` (Codex sahipliğinde; yalnız çalıştırı
   (çoğu sınıra ≤1,5 puan; N=50'de uzmanlık skoru SE ≈1,3), ilk hamle 47,2–51,4 (hepsi 45–55), beraberlik ≤0,2.
   Karşılaştırma: orijinal tablo örneklenen zarla Sv20/30/40/50/57/61'de sert 53, uzmanlık 26 (K7).
 - Sonraki: B2-A4'ten başlayıp N=200 inceltme (OFF 323000000), sonra örneklenen zarla KUR (fren) ve R29 OLCUM doğrulaması.
+
+## K10 · K8 kök mekanizması: kritik vuruşa dayalı yarış varyansı + katmanlar arası ara değerleme sızıntısı (zar genişliği değil)
+Ölçüm `arac/ayristir.mjs` (dondurulmuş `0c24d83` yan stat şeması `SUBRND=1` = `kabul_altyapi.fixtureItems`; `DY=yol:delta` yalnız ölçüm içi katsayı
+kaydırması), standart katman, N=50 (200 savaş/nokta), OFF 304000000, tablo B2-A4. Ham: `kanit/k10_ucurum_ham.tar.gz`.
+- Sv13 Sur–Otacı saf hasar yarışı: savaşların %81'i 18 hamlede (taraf başına 9 vuruş) KO ile biter, beraberlik/45 sınırı 0; Otacı şifayı
+  neredeyse hiç seçmez (200 savaşta 6 `sifa1`). Sur yS taraması (±%5 zar): −0,06→31 · −0,03→38 · 0→42 · +0,03→69 · +0,06→89.
+- Hipotez "dar hasar zarı (±%5) + tam sayı vuruş eşiği → kesintili uçurum" geçici kopyada (`oyun-son` değişmedi) solo PvP zarı ±%10/±%15 ile sınandı;
+  eğim (skor(+0,02)−skor(−0,02)):
+
+| Zar | Sv13 Sur–Otacı | Sv15 Sur–Otacı | Sv28 Sur–Ağu | Ortalama |
+|---|---|---|---|---|
+| ±%5 (üretim) | 18 | 24 | 18 | 20 |
+| ±%10 | 17 | 19 | 25 | 20 |
+| ±%15 | 17,5 | 14,5 | 20 | 17 |
+
+  → **RED**: zar genişliği eğimi anlamlı azaltmıyor (N=50 fark gürültüsü ≈5 puan). B2-A6 (BASARISIZ_ADAYLAR) üretime alınmadı.
+- Kök: 9 vuruşluk simetrik yarışta toplam hasar varyansını kritik vuruş belirler (Sur kritik %8 × 1,64: vuruş başına σ≈0,17, toplamda ≈%5,8;
+  iki taraf farkı ≈%8) → kazanma olasılığı çarpanın her %1'i için ≈5 puan değişir (ölçülen 17–24 puan/%4 ile uyumlu). Bu düzgün ve doğal
+  bir eğim; kesintili mekanik uçurum yok. Eğimi kökten düşürmenin tek kaldıracı kritik/şans payını büyütmek olur = genel oyun hissi değişikliği,
+  neden kanıtı yok → yapılmadı.
+- K8'deki "~%2'ye 25 puan" sıçramanın büyütücüsü `duelMultSpec` katman ara değerlemesiydi: standart birimin t'si 0 değil (0,08–0,16), yalnız nadir
+  satırı oynatmak standart eşleşmeyi doğal eğimle kaydırır. Yapısal çözüm: iki katman AYNI ölçümde birlikte kalibre edilir (B2-A4 → B2-A5);
+  tek katmanlı aday (B2-A3) yasak. Sağlamlık örneklem dışı tohumlarla (R28/R29) doğrulanır.
+
+## K11 · Ölçüm tasarımı: ortak rastgele sayılar → seviye boyunca bağıntılı hata; sersemletme şansı; B2-A7 red
+Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), dondurulmuş `0c24d83` koşucusu (kanca yok).
+- **Örneklem dışı R28, N=50, OFF 336000000, 54 seviye:** sert 5 (Sv28 Otacı–Alaz nadir 23, Sv37 Ağu–Boran std 77, Sv47 Ağu–Otacı std 78,
+  Sv59 Nişancı–Otacı nadir 76; tek tek eşleşme), uzmanlık 41, ilk hamle 54/54 içinde (49,6–53,5), beraberlik ≤%0,3.
+  Uzmanlık ihlali sistematik: standart Boran kalibrasyona göre ortalama −5,0, Ağu +3,6, Nişancı +2,6 puan.
+- **Neden ekipman/zar değil:** standart katmanda yan stat yok (`subCount`=0); Boran botu 3 farklı tohum tabanında birebir aynı kurulum.
+  Aynı tablo, aynı seviye (Sv55), yalnız yapı tohumu kalibratörünkiyle hizalanınca Boran standart 44,0→54,6, nadir 37,6→51,2.
+- **Kök:** `r28_actual.mjs` savaş tohumu `0x7654321+(off+n)·9173` yalnız n'ye bağlı → aynı n, 28 eşleşme × 4 taraf/halk × 2 katman × 54 seviyede
+  aynı zar akışını kullanır. Boran'ın örnek başına (7 rakip × 4 kombinasyon) sonuç σ'sı 0,221 (bağımsız olsaydı 0,094); aynı n'nin Sv55/Sv50
+  bağıntısı 0,81 (Ağu 0,89). Etkin örneklem ≈ N → N=50'de rol skoru σ≈3 puan ve komşu seviyelerde aynı yönde. Bu kabul ölçüm tanımının bir
+  özelliğidir (dondurulmuş; değiştirilmez); sonuç: tek N=50 tohum kümesi karar için yetersiz, karar N=200 ile verilir.
+- **Mekanik kaynak:** Boran'ın sonucunu sersemletme belirler (deneme başına ≈%25, savaşta 4,5–5,5 deneme). Sv55 Boran–Otacı: 0/1/2 kilit →
+  %14/%62/%77; Boran–Sur %11/%37/%81; Boran–Alaz %29/%80/%71. Ağu'da kilit yok; varyans kritik (nadir %66) kaynaklı.
+- **B2-A7 (solo PvP v92 kilit birikimi: rastgele faz + her denemede c kadar dolar, 1'de tutar; beklenen tutma oranı korunur)**, geçici kopyada:
+  kilit sayısı σ 1,23→0,83 / 0,99→0,61 / 0,72→0,58; örnek başı sonuç dağılımı değişmedi (0,27→0,27); ortalama Boran +7–9; **eğim artar**
+  (Sv55 Boran–Sur ±0,02: 12 → 20,5). Varyansı azaltmak uçurumu dikleştirir → RED.
+- **K8 nihai sonuç:** dik eğim, savaş içi varyansın (kritik + kilit) doğal sonucudur; kesintili mekanik uçurum yok. İki mekanik kaldıraç
+  (B2-A6 zar genişliği, B2-A7 kilit birikimi) ölçüldü ve reddedildi. Kırılganlığın giderilebilir kökleri: (1) katman sızıntısı → iki katman birlikte
+  kalibrasyon (B2-A4/A5); (2) kalibrasyon gürültüsü → bağımsız tohumlu iki N=200 inceltmenin ortalaması (B2-A8, sürüyor); (3) karar ölçümleri
+  N≥200. Çarpan duyarlılığı ≈5 puan/%1 olduğundan N=200 kalibrasyon gürültüsü (rol σ≈1,6) tek başına ≈±0,3 çarpan hatası verir.
+- **Tohum aralığı sapması (kendi hatam, kayıt):** kalibratör yapı tohumunu `off+L·100000+500` kaydırır; OFF 336000000 ile yapılan iki
+  teşhis ölçümü (KOR Sv55, r28 OFF 341500500) 340–342M'ye taştı (geliştirici aralığı 300–339,9M). B0/holdout değil; yalnız teşhis, kanıt/kabul
+  için KULLANILMADI. Sonraki bütün kalibratör koşularında `off + 6,6M ≤ 339,9M`.
