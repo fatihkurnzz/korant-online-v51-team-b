@@ -5,7 +5,9 @@
 ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
 
 Neon `80d2632` sonrası [NI-1 ve NI-2(a) koşucu, kanıt ve devam kaydı](NI1_NI2.md).
-Dot için ölçüm koşucusu `6f23ca0`, savaş otoritesi testi `b6bd019` ve
+Neon `d1a35e4` kaydında Dot koşucu `0c24d83` ve ham kanıt `6f23ca0` için kesin kabul verdi.
+Dal üzerindeki beş koşucu karması dondurulmuş değerlerle eşleşiyor.
+ savaş otoritesi testi `b6bd019` ve
 kanıtı `354326f`, yeni Sv65 eşya ölçümü `6e4703b` dalda.
 Aşağıdaki ilk geliştirici kohortu değerleri ölçüm tarihçesidir.
 
@@ -75,6 +77,5 @@ yeni kanıtı NI-1 kaydında.
 ## RESUME
 
 Son checkpoint ve devam komutları [NI-1 ve NI-2(a) kaydında](NI1_NI2.md).
-Beklenen olaylar Dot koşucu dondurması, Opus mühürlü aday SHA'sı ve Neon
-birleşik aday/kapsam kaydı. Toplam Köz kalibrasyonu etkin. Şimdi
+Beklenen olaylar Opus mühürlü aday SHA'sı ve Neon birleşik aday/kapsam kaydı. Toplam Köz kalibrasyonu etkin. Şimdi
 uyandırılacak ayrı oturum yok.

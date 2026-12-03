@@ -8,7 +8,9 @@ kararı ve B1 kaynak tabanı esas. B0 ve B1 çalıştırılmadı.
   halka dağıtılan 5.184 kurulum, 112.023 kontrol. Sv55 geliştirici koşusunda
   R28/R29 ayrı 1.792 savaş ve R29 20.160 seçim savaşı. R28 tekrarı bayt
   düzeyinde aynı. Bozuk afiks tohumu ve turnuva matrisi reddedildi. Dot
-  dondurması ve Sonnet'in tam 54×200 koşusu bekleniyor. Normal
+  tarafından `d1a35e4` ile beş koşucu SHA-256'sı kesin kabul edilip
+  donduruldu. `02835df` ikame holdout taahhüdü kayda girdi. Sonnet'in tam
+  54×200 koşusu birleşik adaydan sonra. Normal
   `kabul.py --pilot 12` R28/R29 kayıt noktalarının iki tekrar kullanılabilir
   parçasını üretti. R28 15, R29 28 pilot ihlali ham pakette kayıtlı.
 - NI-1 `b6bd019`. İlk sonuç ile aynı ID'ye tekrar yanıtındaki `info.done`
@@ -36,5 +38,5 @@ Son koşucu checkpoint'i `7b99629`. Yerel çalışma dizini
 logları `ekonomi-disjoint.stdout` ve `raid-disjoint.stdout`.
 Yoklama başlamışsa mevcut çıktı dizininden devam et. Motor ve koşucu
 girdileri değiştirilirse geçerli ham kanıtı koru ve yeni dizin kullan.
-Önce `git fetch origin`, Neon kaydı, Dot koşucu dondurması ve Opus aday
-SHA'sını denetle. Şimdi uyandırılacak ayrı oturum yok.
+Önce `git fetch origin`, Neon kaydı, dondurulmuş koşucu karmaları ve
+Opus aday SHA'sını denetle. Şimdi uyandırılacak ayrı oturum yok.
