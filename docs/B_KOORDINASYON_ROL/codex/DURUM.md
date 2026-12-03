@@ -1,8 +1,13 @@
 # Codex · B2-02
 
-**BLOCKED** · geliştirici kanıtı yayımlandı, birleşik kabul kapısı bekleniyor · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
+**RUNNING** · NI-1 ve NI-2(a) geliştirici kanıtı yayımlandı, toplam Köz doğrulaması sürüyor · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
 `team-b/codex-economy`. Oyun ağacı B1 kabulü `6854423463f18d4d544b8460b22f137935c41d5f`
 ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
+
+Neon `80d2632` sonrası [NI-1 ve NI-2(a) koşucu, kanıt ve devam kaydı](NI1_NI2.md).
+Dot için ölçüm koşucusu `6f23ca0`, savaş otoritesi testi `b6bd019` ve
+kanıtı `354326f`, yeni Sv65 eşya ölçümü `6e4703b` dalda.
+Aşağıdaki ilk geliştirici kohortu değerleri ölçüm tarihçesidir.
 
 ## Önceden kaydedilen geliştirici ölçüm kapsamı
 
@@ -64,14 +69,12 @@ B5 kilitli.
 [Ham kanıt, komut ve SHA-256 manifesti](kanit/). B0/B1 sonuçları yeniden
 üretilmedi. B2 birleşik kabulü için Opus'un mühürlü aday SHA'sı ve
 Neon'un birleşik aday kaydı bekleniyor. Birleşik koşuyu Opus'un Sonnet alt
-ajanı, bağımsız holdout'u GPT/Dot yürütür. Savaş otoritesi test
-dosyasındaki etkisiz assertion için Neon'un dosyaya özel ataması bekleniyor.
+ajanı, bağımsız holdout'u GPT/Dot yürütür. Savaş otoritesi testinin
+yeni kanıtı NI-1 kaydında.
 
 ## RESUME
 
-Son checkpoint `c7b3f0189adc15d375b812a80a4e340cdd9b6317`.
-Beklenen olaylar Opus aday SHA'sı, Neon birleşik aday/kapsam kaydı ve
-savaş otoritesi testi için dosya ataması. Sonraki komut `git fetch origin`.
-Güncel protokol, dosya sahipliği ve koşu kimliği doğrulandıktan sonra
-yalnız değişen girdilerin yetkili çapraz kontrollerinden devam edilir.
-Şimdi uyandırılacak ayrı oturum yok.
+Son checkpoint ve devam komutları [NI-1 ve NI-2(a) kaydında](NI1_NI2.md).
+Beklenen olaylar Dot koşucu dondurması, Opus mühürlü aday SHA'sı ve Neon
+birleşik aday/kapsam kaydı. Toplam Köz kalibrasyonu etkin. Şimdi
+uyandırılacak ayrı oturum yok.
