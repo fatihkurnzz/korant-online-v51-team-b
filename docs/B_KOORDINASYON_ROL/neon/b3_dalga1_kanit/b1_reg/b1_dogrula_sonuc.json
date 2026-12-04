@@ -1,0 +1,106 @@
+{
+  "tarih": "2026-12-04T02:44:27.416Z",
+  "h5_ve_erken_cikis": [
+    {
+      "race": "sancak",
+      "ok": true,
+      "errs": [],
+      "savasSureSn": 36.2,
+      "h5OverlapHead": 0,
+      "h5OverlapBtns": 0,
+      "seritCls": "p33-serit basarim savas-altta",
+      "seritRect": {
+        "left": 10,
+        "top": 4,
+        "right": 124,
+        "bottom": 44
+      },
+      "headRect": {
+        "left": 272,
+        "top": 83,
+        "right": 400,
+        "bottom": 118
+      },
+      "btnsRect": {
+        "left": 52,
+        "top": 273,
+        "right": 621,
+        "bottom": 317
+      },
+      "victoryActiveOnResult": true,
+      "victoryActiveAfterExit": false,
+      "defeatActiveOnResult": true,
+      "defeatActiveAfterExit": false
+    },
+    {
+      "race": "ocak",
+      "ok": true,
+      "errs": [],
+      "savasSureSn": 41.4,
+      "h5OverlapHead": 0,
+      "h5OverlapBtns": 0,
+      "seritCls": "p33-serit basarim savas-altta",
+      "seritRect": {
+        "left": 10,
+        "top": 4,
+        "right": 124,
+        "bottom": 44
+      },
+      "headRect": {
+        "left": 272,
+        "top": 93,
+        "right": 400,
+        "bottom": 128
+      },
+      "btnsRect": {
+        "left": 52,
+        "top": 263,
+        "right": 621,
+        "bottom": 307
+      },
+      "victoryActiveOnResult": true,
+      "victoryActiveAfterExit": false,
+      "defeatActiveOnResult": true,
+      "defeatActiveAfterExit": false
+    }
+  ],
+  "kragmir_en": {
+    "ok": true,
+    "errs": [],
+    "langInfo": {
+      "lang": "en",
+      "htmlCls": "p23 giris2 short gfx-low p35 roller sehir2 amblemli glifli sahneli h21 k24 lang-en"
+    },
+    "bagStep": {
+      "freeItemId": 1,
+      "freeItemPlus": 1,
+      "btns": [
+        "Equip",
+        "Forge at the Anvil",
+        "Salvage",
+        "Sell"
+      ],
+      "eqCountBefore": 0
+    },
+    "equipStep": {
+      "ok": true,
+      "eqBefore": false,
+      "eqAfter": true,
+      "winTitle": "Character"
+    },
+    "forgeStep": {
+      "btnText": "Confirm",
+      "enabled": true,
+      "upgraded": true,
+      "beforeSum": 2,
+      "afterSum": 3,
+      "plusIncreased": true,
+      "resText": "Success! The item is now +2."
+    },
+    "persisted": {
+      "lang": "en",
+      "ddKeys": 8
+    }
+  },
+  "allOk": true
+}

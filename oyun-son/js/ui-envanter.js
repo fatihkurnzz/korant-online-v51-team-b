@@ -59,7 +59,7 @@ function bagHtml() {
       ${invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0, empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' })}</div></div>`;
 }
 const redrawBag = () => { const pg = $('#page'); if (pg) { const y = pg.querySelector('.ivmain')?.scrollTop || 0; pg.innerHTML = bagHtml(); const m = pg.querySelector('.ivmain'); if (m) m.scrollTop = y; } };
-ACT.bag = () => openWin({ title: 'Çanta', render: bagHtml });
+ACT.bag = () => openWin({ title: 'Çanta', scr: 'canta', render: bagHtml });
 ACT.bagF = d => { BAGV.f = d.id; redrawBag(); };
 ACT.bagPick = d => { BAGV.sel = +d.id; redrawBag(); };
 // Eşyayı ilgili ekranda seçili açar

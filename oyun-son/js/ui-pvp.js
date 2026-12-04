@@ -200,5 +200,5 @@ function seasonHist() {
 
 // Seviye atlayınca sonuç kutusunda gösterilen satır (dönüm noktaları kaldırıldı: yalnızca seviye ve kazanç)
 export function levelUpNote(from, to, gain = '') {
-  return `<p class="up"><b>Seviye atladın! Seviye ${to}</b>${gain ? ` · ${gain}` : ''}</p>`;
+  return `<p class="up"><b>Seviye atladın! Seviye ${to}</b>${gain ? ` · <span>${gain}</span>` : ''}</p>`;
 }

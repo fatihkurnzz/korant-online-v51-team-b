@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "race": "sancak",
+      "W": 667,
+      "H": 375,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "bag": {
+        "frameSlice": "112 fill",
+        "ivfH": 32,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "enLevelUp": {
+        "txt": "Level up! Level 2 · +30 energy, +3 stat points",
+        "hasNitelikPuani": false
+      }
+    },
+    {
+      "race": "ocak",
+      "W": 667,
+      "H": 375,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "bag": {
+        "frameSlice": "112 fill",
+        "ivfH": 32,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "enLevelUp": {
+        "txt": "Level up! Level 2 · +30 energy, +3 stat points",
+        "hasNitelikPuani": false
+      }
+    },
+    {
+      "race": "sancak",
+      "W": 880,
+      "H": 406,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "bag": {
+        "frameSlice": "112 fill",
+        "ivfH": 36,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "enLevelUp": null
+    },
+    {
+      "race": "ocak",
+      "W": 880,
+      "H": 406,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "bag": {
+        "frameSlice": "112 fill",
+        "ivfH": 36,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "enLevelUp": null
+    }
+  ],
+  "rollback": {
+    "query": true,
+    "storage": true
+  }
+}
