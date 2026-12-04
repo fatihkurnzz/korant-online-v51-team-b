@@ -29,3 +29,8 @@ Ortam: Claude bulut konteyneri, 4 çekirdek, Node (sistem), cwd `test/denge`, ka
 | 23 | Oto kararı teşhisi / B2-A9 | `ayristir.mjs EV=1 DY=…` geçici kopya (aiFork) | 305000000 | Sv53, Sv13 std | K12 |
 | 24 | v92 replay | `test/uyum/replay_kayit.mjs oyun-son` | kayıtlı | 1024 | 1024/1024 eşit |
 | 25 | v92 yeniden kalibrasyon (iki inceltme) | `SPEC=1 START=1 N=200` | 341000000 / 351000000 | 54×2 (sürüyor) | — |
+| 26 | B2-A10 (spec92a/b ort.) + KUR92 | `KUR=1 N=40` | 361000000 | 54 | `aday/B2-A10_*.json` |
+| 27 | B2-A10 örneklem dışı R28 | `r28_actual.mjs N=200` | 371000000 | 54 | K13 |
+| 28 | K13 ilk hamle teşhisi (B2-A11) | `r28_actual.mjs N=50`, geçici kopya | 380000000 | Sv12/24/26/50 | K13 |
+| 29 | v92 (K12+K13) replay | `replay_kayit.mjs` | kayıtlı | 1024 | 1024/1024 |
+| 30 | B2-A12 iki inceltme | `SPEC=1 START=1 N=200` | 411000000 / 421000000 | 54×2 (sürüyor) | — |

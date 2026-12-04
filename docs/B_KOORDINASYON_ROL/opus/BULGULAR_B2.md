@@ -157,3 +157,15 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
 - Sonuç: v92 altında MEYDAN_UZMAN + MEYDAN_KURULUM yeniden kalibre ediliyor (B2-A8+KUR3'ten başlayan iki bağımsız N=200 inceltme,
   OFF 341000000 / 351000000 → ortalama → KUR → R28 N=200 + R29). Not: `oyun-son/js/pk-*` paketleri battle.js'i içerir; paketler bu dalda
   yeniden üretilmez (kural: pk-*/index.html karmaları commit edilmez) — birleşimde Neon `tools/paket/paketle.mjs` ile tazeler.
+
+## K13 · v92 aday B2-A10 doğrulaması; ilk hamle K2 kökü (oto aşırı hasarı görmüyor) → B2-A11
+- **B2-A10** = v92 (K12) altında B2-A8+KUR3'ten iki bağımsız N=200 inceltmenin ortalaması (OFF 341000000 / 351000000; satır farkı ort. 0,0083)
+  + **KUR92** freni (Sv12–65, N=40, OFF 361000000). Örneklem dışı R28 **N=200**, OFF 371000000: **sert 0, uzmanlık 0**, tercih dışı 100,
+  beraberlik ≤%0,2, ilk hamle 45,4–49,5 (54/54 bant içinde) — ancak bütün seviyeler 50'nin altında; seviye başı SE ≈1,0 (örnek bloklarından)
+  → Sv12 45,3 / Sv24 45,5 / Sv13 45,7 ile holdout'ta en az bir ilk hamle ihlali olasılığı yüksek. Kabul edilmedi, kök çözüldü.
+- **Kök (K2'nin devamı):** `worth()` son karşılığa düşen rakibi sabit 1,95 ile değerler; ilk oynayanın öldürücü vuruşu aşırı hasardan
+  bağımsız seçilir. Son karşılıktaki ikinci oynayan ise hamlesini sonucun (aşırı hasar kıyasının) benzetimiyle seçer → kıyas asimetrik.
+- **B2-A11 (v92'ye eklendi):** soloPvp v≥92'de son karşılıktaki rakip için `1,95 + 0,2·min(1, lsOverkill/maxHp)`; iki taraf da kıyası
+  gözetir. Geçici kopya, r28 N=50 OFF 380000000: ilk hamle Sv12 45,6→49,9 · Sv24 45,3→48,9 · Sv26 46,9→49,4 · Sv50 47,3→49,6.
+  Uzmanlık skorları kayar → yeniden kalibrasyon (B2-A12). v92 replay (K12+K13) 1024/1024 eşit.
+- B2-A1 (K2 için kıyas kuralı değişikliği) ile fark: kural (aşırı hasar kıyası) aynen korunur, yalnız oto değerlemesi simetrik yapılır.
