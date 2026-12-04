@@ -31,4 +31,32 @@ B3_JOBS=3 bash test/tarayici/b3/matris.sh /mutlak/aday-agaci /mutlak/kanit /usr/
 
 Paketleyici bağlam başına `<bağlam>.stdout`, `<bağlam>.stderr` ve `<bağlam>.exit` kayıtlarını arşivler. 96 ölçümün her birinin aday, girdi, DOM, PNG, Playwright trace ve kaynak karmalarını bağlam arşivinde bulabilirsiniz. Teknik eşiği geçemeyen ölçüm çıkış kodu 1 verir ve ham dosyaları saklanır. Altyapı hatası oluşursa eksik bağlam birleşik rapora giremez.
 
-Adayı karşılaştırmak için her bağlamda aynı koşucuyla `--base /mutlak/taban/summary.json` ekleyin. Teknik rapor yeni ve giderilen ihlalleri eşler. Rubrik yerleşim 35, sahne 20, malzeme 20, tipografi 15, halk kimliği 10. Asgari ekran puanı 90, hedef 95. Puan görsel bağımsız incelemede verilmelidir. Fiziksel cihaz testi kapsam dışıdır.
+## Kaynak adayı için ayrı paket
+
+Neon'un aday dalında üretilen paketler bilerek commit edilmez. Kaynak
+adayından ayrı ve boş bir dizinde test paketi üretin. Etkin tarayıcı
+giriş yolu `index.html` kalır. Kaynak adayının worktree'si temiz kalır.
+
+```bash
+aday=3f943b735f71eb454501f3ca4470adc5fbabff3e
+paket=/mutlak/yeni-ve-bos-test-paketi
+git worktree add --detach /mutlak/aday-agaci "$aday"
+mkdir -p "$paket"
+git archive "$aday" oyun-son tools/paket test/statik | tar -xf - -C "$paket"
+(
+  cd "$paket"
+  NODE_PATH=/mutlak/paket-bagimliliklari/node_modules node tools/paket/paketle.mjs > build.json
+  node test/statik/paket_taze.mjs oyun-son > package-check.json
+  find oyun-son -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > PUBLICATION.sha256
+  printf '%s\n' "$aday" > SOURCE_SHA
+)
+B3_PUBLICATION="$paket" bash test/tarayici/b3/matris.sh \
+  /mutlak/aday-agaci /mutlak/aday-kaniti /usr/bin/chromium
+```
+
+Adayla tabanı karşılaştırmak için iki doğrulanmış özet ve açılmış ham
+bağlam dosyalarıyla `karsilastir.py` kullanın. Ölçülen bir ihlal yalnız
+aynı denetim adayda çalışıp geçtiğinde giderilmiş sayılır. Rubrik
+yerleşim 35, sahne 20, malzeme 20, tipografi 15, halk kimliği 10.
+Asgari ekran puanı 90, hedef 95. Puan görsel bağımsız incelemede
+verilmelidir. Fiziksel cihaz testi kapsam dışıdır.
