@@ -223,7 +223,7 @@ export const MEYDAN_KURULUM = { K: {
   65: {"s":[[[-1.388,-1.687,-0.919,-1.369,-1.594,-1.594,-1.238,-1.238],[-1.38,-1.662,-0.928,-1.418,-1.556,-1.556,-1.233,-1.233],[0.167,0,0.333,0.5,0.5,0.167,0.5,0.833],[0.167,0,0.333,0.5,0.5,0.167,0.5,0.833],["sword","axe2","dagger","bow","mace","mace","staff","staff"]],[[-1.587,-2.194,-2.032,-1.547,-2.486,-2.486,-1.371,-1.371],[-1.587,-2.146,-2.001,-1.519,-2.403,-2.403,-1.265,-1.265],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]],[[-1.277,-1.382,-0.94,-0.855,-1.594,-1.594,-0.978,-0.978],[-1.309,-1.374,-0.959,-0.905,-1.556,-1.556,-0.985,-0.985],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]]],"d":[[[0,0,-0.066,-0.011,-0.022,0,-0.2,-0.2],[0,0,-0.093,0,0,0,0,0]],[[-0.2,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]]}
 }, wq: 0.35, wc: 0.3, ww: 0, cap: 0.2 };
 export function setMeydanKurulum(K) { MEYDAN_KURULUM.K = K; }
-function kurulumFreni(lv, k, t, sig) {
+function kurulumFreni(lv, k, t, sig, o) {
   const R = MEYDAN_KURULUM.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
   const tc = Math.max(0, Math.min(1, t)), M = MEYDAN_KURULUM;
   // Ham değer bir imza için hesaplanır; OLAĞAN kurulumun kendi imzasındaki ham değer çıkarılır: olağan kurulum HİÇ frenlenmez
@@ -235,7 +235,19 @@ function kurulumFreni(lv, k, t, sig) {
       top += w; if (p) { const D = R.d[p - 1]; pay += w * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k])); }
     }
     return top > 1e-9 ? pay / top : 0; };
-  const S0 = R.s[0], v = ham(sig[0], sig[1], sig[2]) - ham(S0[0][k] + tc * (S0[1][k] - S0[0][k]), S0[4][k], S0[2][k] + tc * (S0[3][k] - S0[2][k]));
+  const S0 = R.s[0], q0 = S0[0][k] + tc * (S0[1][k] - S0[0][k]), c0 = S0[2][k] + tc * (S0[3][k] - S0[2][k]);
+  let v = ham(sig[0], sig[1], sig[2]) - ham(q0, S0[4][k], c0);
+  // R.z (isteğe bağlı; v92 B2-01 K15): KURULUM × RAKİP UZMANLIĞI freni. z[p-1][katman][k*8+o] ≤ 0: 'alt' (p=1) / 'offense' (p=2) imzasına
+  // yakın kurulum, o uzmanlığına karşı ayrıca frenlenir. Üyelik payı olağan imzanınki çıkarılarak hesaplanır: olağan × olağan eşleşmede 0
+  // (R28 değişmez). Yalnız aşağı; toplam fren aynı tavanla (cap) sınırlı.
+  if (R.z && o !== undefined && o >= 0) {
+    const pay = (sq, sw, sc) => { const w = [0, 0, 0]; let top = 0;
+      for (let p = 0; p < 3; p++) { const S = R.s[p], q = S[0][k] + tc * (S[1][k] - S[0][k]), c = S[2][k] + tc * (S[3][k] - S[2][k]);
+        const dist = Math.abs(sq - q) / M.wq + Math.abs((sc || 0) - c) / M.wc + (sw !== S[4][k] ? M.ww : 0); w[p] = Math.exp(-3 * dist * dist); top += w[p]; }
+      return top > 1e-9 ? w.map(x => x / top) : [0, 0, 0]; };
+    const m = pay(sig[0], sig[1], sig[2]), m0 = pay(q0, S0[4][k], c0);
+    for (let p = 1; p < 3; p++) { const Z = R.z[p - 1], mp = Math.max(0, m[p] - m0[p]); if (mp > 0 && Z) v += mp * Math.min(0, Z[0][k * 8 + o] + tc * (Z[1][k * 8 + o] - Z[0][k * 8 + o])); }
+  }
   return Math.max(-(M.cap ?? Infinity), Math.min(0, v)); // cap: oyuncuya açık üst sınır (Rehber › Meydan › Kurulum dengesi)
 }
 export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
@@ -246,10 +258,10 @@ export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
   if (typeof row[0] === 'number') return Math.exp((c(row[i]) - c(row[j])) / 2);
   const tOf = (k, g) => { const d = row[3][k] - row[2][k]; return d > 0.05 && Number.isFinite(g) ? Math.max(-0.5, Math.min(1.5, (g - row[2][k]) / d)) : 0.5; };
   const lvK = Math.max(12, Math.min(65, Math.round(lvl)));
-  const y = (k, g, sig) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig); };
+  const y = (k, g, sig, o) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig, o); };
   // row[4] (isteğe bağlı, 28 sayı, PAIRS sırası): SERT KARŞI-ÜSTÜNLÜK FRENİ. Yalnız kalibrasyonda skoru %30–70 dışına çıkan
   // eşleşmelerde sıfırdan farklıdır ve skoru bandın KENARINA çeker (ortasına değil): hangi uzmanlığın hangisine üstün olduğu
   // değişmez, yalnız "neredeyse hiç kazanılamayan" eşleşme kalmaz. Sınır ±MEYDAN_UZMAN.xlim.
   let x = 0; if (row[4]) { let k = IDX.get(a + '>' + b), sg = 1; if (k === undefined) { k = IDX.get(b + '>' + a); sg = -1; } const XL = MEYDAN_UZMAN.xlim; if (k !== undefined) { let xv; if (typeof row[4][0] === 'number') xv = row[4][k]; else { const tm = (Math.max(0, Math.min(1, tOf(i, ga))) + Math.max(0, Math.min(1, tOf(j, gb)))) / 2; xv = row[4][0][k] + tm * (row[4][1][k] - row[4][0][k]); } x = sg * Math.max(-XL, Math.min(XL, xv || 0)); } } // row[4] = [28 sayı] ya da [standart[28], nadir[28]] (ekipman kademesine göre ara değer)
-  return Math.exp((y(i, ga, sa) - y(j, gb, sb) + x) / 2);
+  return Math.exp((y(i, ga, sa, j) - y(j, gb, sb, i) + x) / 2);
 }

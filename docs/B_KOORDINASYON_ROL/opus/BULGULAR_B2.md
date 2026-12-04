@@ -193,3 +193,22 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
 - **Kök (K15):** KUR freni bir kurulumu OLAĞAN rakiplere karşı ORTALAMADA eşitler (ör. Sv60 Nişancı:offense 82,5 → 51,1; Sv36 Otacı:alt
   71,8 → 42,1) — ama R29 kapısı seçili kurulumların İKİLİ eşleşmesidir; kurulum başına tek fren + uzmanlık çifti X'i ikisini birden
   karşılayamaz. Gerekli: kurulum×rakip uzmanlığı düzeyinde (aşağı yönlü, tavanlı) fren; olağan×olağan eşleşmede sıfır (R28 değişmez).
+
+## K15 · Kurulum × rakip uzmanlığı freni (MEYDAN_KURULUM.K[L].z) — kod ve kalibrasyon
+- **Kod** (`meydan-denge.js kurulumFreni(lv,k,t,sig,o)`): `R.z[p-1][katman][k*8+o]`; üyelik payı imzanın 'alt'/'offense' profil
+  imzalarına yakınlığından, OLAĞAN imzanınki çıkarılarak hesaplanır → olağan × olağan eşleşmede 0 (R28 değişmez). Toplam fren
+  [−cap, 0] (Rehber: "en çok yaklaşık %10", "zayıf kurulumlar güçlendirilmez" korunur; z > 0 yalnız frenin o rakibe karşı geri alınması).
+  `z` yokken davranış birebir eskisi. Rehber metni için Neon'a NI-3.
+- **Yöntem 1 (seçili meta kurulumlarla; `arac/cift_fren.py`) — B2-A13a RED:** R29 OLCUM N=100 NT=10 her tur yeni tohum
+  (460/470/480M): sert 55 → 35 → 30 → **42**, uzmanlık 16 → 15 → 12 → 20. Tur 3 ihlallerinin 30/42'si önceki turlarda hiç görülmemiş
+  hücreler: fren en iyi yanıtı değiştirir, ölçülmemiş kurulum çiftleri seçilir (meta kayması). Tavan sorunu değil (164 negatif z
+  hücresinin 4'ü tavanda).
+- **Yöntem 2 (tam turnuva matrisi; `arac/cift_fren2.py`):** `DENGE_KABUL=1 OLCUM=1 NT=25 N=1` ile katman başına 24×24 kurulum matrisi
+  (hücre başına 100 savaş); her olağan dışı (uzmanlık, profil) × rakip uzmanlığı için rakibin ÜÇ profiline karşı en yüksek skor HI=0,70
+  üstündeyse fren, en düşük skor LO=0,30 altındaysa (ve frenliyse) fren geri alma. 3 tur (OFF 610/620/630M) → R29 doğrulama (OFF 650M)
+  → R28 N=200 (OFF 660M). Sürüyor.
+- **Yöntem 2 ilk tur düzeltmesi:** tam matrisin TÜM hücrelerinde (hiç seçilmeyecek zayıf kurulumlar dahil) sert hücre 6.931; "rakibin
+  bütün profillerine karşı en yüksek skor" kuralı zayıf kurulumlara karşı alınan skorlar yüzünden 4.689 gereksiz fren üretti → o güncelleme
+  (mdM2) KULLANILMADI. Düzeltme: yalnız uygulanabilir kurulum kümesi V (ortalaması uzmanlığın en iyi profiline 6 puan yakın; turnuva en
+  iyi yanıtının küme değerli hâli) × V. Aynı tur-1 matrisinde V×V sert hücre **447** → 442 fren + 4 geri alma (mdN2 = tur 2 tablosu).
+  Ham: `kanit/k15_matris_tur1.tar.gz` (54 seviye `turnuvalar` maçları).

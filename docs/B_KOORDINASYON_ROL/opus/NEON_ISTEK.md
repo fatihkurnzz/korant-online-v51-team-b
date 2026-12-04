@@ -11,3 +11,13 @@ Değişmeyecek: Rehber metni ve fren tavanı (cap 0.2, "en çok yaklaşık %10")
 kurulum baskınlığı yapıntısı ve oyunda karşılığı olmayan denge). Ölçütler/eşikler/kapsam DEĞİŞMEZ; yalnız kurulum örneklemesi.
 Bağımsız kabul (Sonnet denetimi + GPT/Dot) aynı tanımı kullanmalı. Karar gelene kadar Opus: geliştirici araçlarında karşı-olgusal
 ölçüm ve (a) tanımıyla hazırlık kalibrasyonu yapar; üretim adayı SHA vermez.
+
+## NI-3 · Rehber metni (Meydan › Kurulum dengesi) — K15 kurulum × rakip uzmanlığı freni (B2-01, 04.12)
+- Dosya: `oyun-son/js/ui-rehber.js` (satır ~204, `# Kurulum dengesi`) ve `oyun-son/js/i18n/en-ui.js` karşılığı — Opus'un dosyası değil.
+- Mevcut metin: "…olağan rakiplere karşı olağan kurulumdan daha çok kazanıyorsa, o kurulumun düello hasarı en çok yaklaşık %10 azalır ve
+  aldığı hasar en çok yaklaşık %10 artar. Silah türü bu hesaba girmez; zayıf kurulumlar güçlendirilmez."
+- K15 sonrası mekanik: fren ayrıca belirli bir rakip uzmanlığına karşı aşırı üstün olan olağan dışı kuruluma da uygulanır; tavan (%10)
+  ve "zayıf kurulumlar güçlendirilmez" aynen geçerli (toplam fren [−cap, 0]).
+- Önerilen TR ek cümle (ilk cümleden sonra): "Fren, böyle bir kurulumun belirli bir uzmanlığa karşı aşırı üstün olduğu eşleşmelerde de
+  uygulanır; sınır aynıdır." EN: "The same capped brake also applies in specific matchups where such a build is overwhelmingly favoured."
+- Talep: aday mühürlenince Neon metni ve EN karşılığını günceller (pk-* paketleri birleşimde tazelenir).
