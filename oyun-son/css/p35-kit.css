@@ -915,18 +915,18 @@ html.p35[data-faction] #modal:has(> .box.p25r) {
 html.p35[data-faction] #modal .box.p25bres.p25r {
   position: relative;
   margin-top: 0 !important;
-  max-height: calc(var(--lh, 100vh) - 16px) !important;
+  max-height: calc(var(--lh, 100vh) - 12px) !important;
   width: min(748px, calc(var(--lw, 100vw) - 28px));
   min-height: 0;
-  padding: 4px 14px 6px;
+  padding: 2px 14px 4px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: visible;
-  border: 16px solid transparent;
+  border: 14px solid transparent;
   border-image-source: var(--v6-res-frame);
   border-image-slice: 112 fill;
-  border-image-width: 24px;
+  border-image-width: 22px;
   border-image-repeat: stretch;
   background:
     radial-gradient(64% 48% at 50% 10%, rgba(255, 206, 98, 0.20), transparent 68%),
@@ -946,7 +946,7 @@ html.p35[data-faction] #modal .box.p25bres.p25r::before {
   left: 50%;
   transform: translateX(-50%);
   width: min(320px, 74%);
-  height: 104px;
+  height: 100px;
   background: var(--v6-res-halo) center / contain no-repeat;
   pointer-events: none;
   z-index: 0;
@@ -956,26 +956,26 @@ html.p35[data-faction] #modal .box.p25bres.p25r > * {
   z-index: 1;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ust {
-  margin-top: calc(var(--u) * -28);
+  margin-top: calc(var(--u) * -30);
   flex: 0 0 auto;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-arma {
-  width: calc(var(--u) * 144) !important;
-  height: calc(var(--u) * 64) !important;
+  width: calc(var(--u) * 138) !important;
+  height: calc(var(--u) * 58) !important;
   filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, 0.88))
           drop-shadow(0 0 calc(var(--u) * 18) rgba(255, 206, 98, 0.68));
 }
 html.p35.narrow[data-faction] #modal .box.p25bres.p25r .p25r-arma {
-  width: calc(var(--u) * 124) !important;
-  height: calc(var(--u) * 56) !important;
+  width: calc(var(--u) * 120) !important;
+  height: calc(var(--u) * 52) !important;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-t {
-  font-size: calc(var(--u) * 34);
+  font-size: calc(var(--u) * 32);
   margin-top: calc(var(--u) * -3);
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i {
-  width: calc(var(--u) * 26);
-  height: calc(var(--u) * 26);
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
   background: var(--b3-star-off) center / contain no-repeat;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
 }
@@ -987,8 +987,8 @@ html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i svg {
   opacity: 0;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-alt {
-  margin: 1px 0 4px;
-  font-size: max(11.5px, calc(var(--u) * 13));
+  margin: 0 0 2px;
+  font-size: max(11.5px, calc(var(--u) * 12.5));
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-in {
   flex: 1 1 auto;
@@ -997,7 +997,7 @@ html.p35[data-faction] #modal .box.p25bres.p25r .p25r-in {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 3px;
+  gap: 2px;
 }
 /* 3 dikey V6 ödül plakası + geniş .loot okuma alanı */
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-cards {
@@ -1009,11 +1009,11 @@ html.p35[data-faction] #modal .box.p25bres.p25r .p25r-cards {
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card {
   flex: 1 1 0;
   max-width: 212px;
-  min-height: 112px;
-  padding: 4px 6px;
+  min-height: 98px;
+  padding: 3px 6px;
   border-image-source: var(--v6-res-plaque);
   border-image-slice: 48 44 52 44 fill;
-  border-image-width: 14px;
+  border-image-width: 13px;
   border-image-repeat: stretch;
   background: radial-gradient(92% 84% at 50% 24%, var(--b3-card-tint), rgba(8, 10, 16, 0.94)) padding-box;
   box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.56), 0 8px 22px rgba(0, 0, 0, 0.65);
@@ -1022,13 +1022,13 @@ html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card {
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card .loot {
   flex: 1 1 auto;
-  min-height: 76px;
-  max-height: 92px;
+  min-height: 74px;
+  max-height: 88px;
   overflow-y: auto;
   overscroll-behavior: contain;
   justify-content: flex-start;
   font-size: 10.5px;
-  line-height: 1.18;
+  line-height: 1.16;
   gap: 2px;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card .loot > div {
@@ -1039,12 +1039,12 @@ html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek {
   flex: 0 0 auto;
   max-height: none;
   overflow: visible;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek p {
-  font-size: max(11px, calc(var(--u) * 11.5));
-  line-height: 1.18;
-  margin: 1px 0;
+  font-size: max(11px, calc(var(--u) * 11));
+  line-height: 1.12;
+  margin: 0;
 }
 /* Yenilgi kimliği: V6 arduvaz-çelik çerçeve, ışık halesi kapalı, Zone control korunur */
 html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi {
