@@ -1,0 +1,73 @@
+{
+ "giris": [
+  "js/pk-giris-53f77b1fd1.js",
+  "78 KB",
+  "12 modül"
+ ],
+ "oyun": [
+  "js/pk-oyun-0340632a1d.js",
+  "2163 KB",
+  "184 modül (25 tembel)"
+ ],
+ "stil": [
+  "css/pk-stil-1f06091abc.css",
+  "988 KB"
+ ],
+ "gorsel": [
+  "css/pk-gorsel-6e73246f00.css",
+  "694 KB"
+ ],
+ "karakter": [
+  "css/pk-karakter-87dfed2f6d.css",
+  "143 KB"
+ ],
+ "ikili": {
+  "KAR": {
+   "kaynak": "js/karakter-png-veri.js",
+   "gorsel": 36,
+   "bayt": 1327368
+  },
+  "PORTRE": {
+   "kaynak": "js/portre-png.js",
+   "gorsel": 24,
+   "bayt": 501668
+  },
+  "KD": {
+   "kaynak": "js/kd-png.js",
+   "gorsel": 188,
+   "bayt": 1426658
+  },
+  "GORSEL": {
+   "kaynak": "js/gorsel-png.js",
+   "gorsel": 241,
+   "bayt": 3265152
+  },
+  "P24": {
+   "kaynak": "js/p24-ekran-png.js",
+   "gorsel": 43,
+   "bayt": 1271440
+  }
+ },
+ "index": "21 KB",
+ "dis_surumlu": 28,
+ "yuzler": {
+  "giris": [],
+  "oyun": [],
+  "erisilemez": []
+ },
+ "kaynak_yalniz": 250,
+ "css": {
+  "gomulu": 166,
+  "ertelenen": 130,
+  "ertelenen_bayt": 855318,
+  "ertelenen_bayt_tum": 977349,
+  "yerinde_ilk_ekran": 0,
+  "yerinde_kucuk": 36,
+  "yerinde_fontface": 0,
+  "url_yeniden_yazilan": 0,
+  "benzersiz_ertelenen": 117,
+  "karakter_ekrani": 28,
+  "karakter_ekrani_bayt": 145996
+ },
+ "uyari": []
+}
