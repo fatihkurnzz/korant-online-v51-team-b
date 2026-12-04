@@ -1,0 +1,27 @@
+# B3 Dalga 1 teknik ölçümü
+
+Dot başlangıç kaydı `eec4c9377f079f1deac18bf1021dc0c0fed30d53`, Neon hazırlık tabanı `8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda`. Ekranlar P35-009/010 Çanta, P35-019/020 Örs ve P35-089/090 savaş sonucu. Her iki halk, 880×406, 667×375 ve 412×915 emülasyonu ve TR/EN kullanılır. Bunlar 36 temel ekran ölçümü, 12 ayrı yenilgi ve geri alma anahtarının her iki yazımı için 24 ek akıştır. Zaferde canlı başarım animasyonu ile savaş dökümü ayrı PNG ve ölçümlerle kayda girer.
+
+Koşucu tarayıcı giriş sayfasını açar. Yerel kayıt fikstürü öğretici sonrası kahramanı, Çanta/Örs için yasal donanım ve kaynakları, yenilgi senaryosu için 1-25 önkoşulunu tanımlar. Savaşı başlatma, savaş sonucu, eşya kuşanma ve Örs ödemesi canlı oyun kodundan gelir. Savaş ve ödül sonucu DOM'a yazılmaz. Çanta karşılaştırmasının erişilebilirliği izinli kaydırma sonrası ölçülür. Örs'ün temel alanları kaydırmadan görünmelidir. Savaşta kare ve oynanış ilerlemesi izlenir. Toplam süre ve CPU bütçesi yoktur.
+
+## Koşu
+
+Node, Playwright ve Chromium gerekir. Adaya ayrı ve temiz bir worktree açın. Varsayılan giriş üretim `index.html` dosyasıdır. Yalnız kaynak adayında açıkça `--entry kaynak.html` kullanılabilir. Kaynak ve paket kiplerini ayrı ölçüm olarak saklayın. Örnekte `NODE_PATH` yerel Playwright kurulum yoludur.
+
+```bash
+export NODE_PATH=/mutlak/playwright/node_modules
+node test/tarayici/b3/dalga1.mjs --tree /mutlak/aday-agaci \
+  --browser /usr/bin/chromium --out /mutlak/kanit/sancak-880x406-tr \
+  --context sancak-880x406-tr
+```
+
+Her bağlam için komutu o bağlamın çıktı diziniyle çalıştırın. Birden çok bağlamın farklı çıktı dizinlerinde paralel çalışması desteklenir. `--state bag|anvil|win|loss|rollback-query|rollback-storage` geliştirme teşhisi içindir. Varsayılan her bağlamın altı akışını çalıştırır. Doğrulanmış ekran/durum kayıt noktaları, başarısız ölçümler dahil, aynı giriş kimliğiyle yeniden kullanılabilir. Aday, fixture, emülasyon ortamı veya koşucu değişince yeni kimlik oluşur. Aynı dizine eşzamanlı iki süreç yazmayın.
+
+```bash
+python3 test/tarayici/b3/topla.py /mutlak/kanit /mutlak/yayin
+(cd /mutlak/yayin && sha256sum -c SHA256SUMS)
+```
+
+Paketleyici bağlam başına `<bağlam>.stdout`, `<bağlam>.stderr` ve `<bağlam>.exit` kayıtlarını arşivler. 72 ölçümün her birinin aday, girdi, DOM, PNG, Playwright trace ve kaynak karmalarını bağlam arşivinde bulabilirsiniz. Teknik eşiği geçemeyen ölçüm çıkış kodu 1 verir ve ham dosyaları saklanır. Altyapı hatası oluşursa eksik bağlam birleşik rapora giremez.
+
+Adayı karşılaştırmak için her bağlamda aynı koşucuyla `--base /mutlak/taban/summary.json` ekleyin. Teknik rapor yeni ve giderilen ihlalleri eşler. Rubrik yerleşim 35, sahne 20, malzeme 20, tipografi 15, halk kimliği 10. Asgari ekran puanı 90, hedef 95. Puan görsel bağımsız incelemede verilmelidir. Fiziksel cihaz testi kapsam dışıdır.
