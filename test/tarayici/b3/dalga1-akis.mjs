@@ -154,9 +154,9 @@ export function ui(page, tracker, evidence, identity) {
     if (!progressResult.tamam) throw new Error(progressResult.hukum);
     const winner = await page.locator(result + '.zafer').count() > 0;
     check('battle/outcome', win === winner, { expected: win, actual: winner, stage });
-    await text(result + ' .p25r-t', win ? /Zafer/i : /Yenilgi/i, win ? /Victory/i : /Defeat/i);
+    await text(result + ' .p25r-t', win ? /Zafer/i : /yen[İi]lg[İi]/iu, win ? /Victory/i : /Defeat/i);
     await inspect(win ? 'victory' : 'defeat', { root: result,
-      targets: [result + ' [data-a="repLog"]', result + (win ? ' [data-a="next"]' : ' [data-a="hub"]')],
+      targets: [result + ' [data-a="repLog"]', result + (win ? ' .mbtns [data-a="next"]' : ' .mbtns [data-a="hub"]')],
       text: [result + ' .p25r-t', result + ' .p25r-card'], notices: ['.p33-serit'], exclusive: true });
     const after = await save(page);
     check('battle/persisted', after.stats.battles === before.stats.battles + 1 && after.battle === null
@@ -180,7 +180,7 @@ export function ui(page, tracker, evidence, identity) {
     await tap(action('repBack', '#modal'));
     if (win && await page.locator('.p33-serit.basarim').first().isVisible()) check('achievement/next-live', true);
     else if (win) check('achievement/next-live', false);
-    await tap(action(win ? 'next' : 'hub', result));
+    await tap(action(win ? 'next' : 'hub', result + ' .mbtns'));
     await wait(result, 'hidden');
     if (win) {
       const samples = await page.evaluate(() => window.__b3Frames);
