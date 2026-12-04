@@ -1,0 +1,1395 @@
+{
+  "identity": {
+    "mode": "anvil",
+    "faction": "ocak",
+    "viewport": [
+      667,
+      375
+    ],
+    "language": "en",
+    "screen": "P35-020"
+  },
+  "metadata": {
+    "candidate": "3092e1cbd12829c1bcfb8f3c4077fbc9c635b2ea",
+    "publication": "1aae2b27c64d167be028b8a70f64da15add55a37f1924a3204f19de1349bde67",
+    "code": {
+      "son-hedefli.mjs": "652a206966250ae45b7e888919e3aaef2f02e65e7ace468d38bec9a6f56a3361",
+      "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+      "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+      "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+    },
+    "node": "v24.22.3",
+    "chromium": "156.0.8078.79",
+    "playwright": "1.65.2",
+    "command": [
+      "/tmp/b3probe/delta/son-hedefli.mjs",
+      "/workspace/korant-b3-aday",
+      "/tmp/b3public",
+      "http://127.0.0.1:36823",
+      "/tmp/b3out/live",
+      "^(anvil/ocak/667x375/en|loss/(sancak/(667x375|412x915)|ocak/.*)/tr|win/(sancak|ocak)/(880x406|412x915)/.*)$"
+    ],
+    "mode": "Chromium CDP touch emulation, DPR 1"
+  },
+  "checks": [
+    {
+      "name": "p35",
+      "ok": true,
+      "actual": null
+    },
+    {
+      "name": "identity",
+      "ok": true,
+      "actual": {
+        "faction": "ocak",
+        "language": "en",
+        "viewport": [
+          667,
+          375
+        ]
+      }
+    },
+    {
+      "name": "visible-english-gold",
+      "ok": true,
+      "actual": {
+        "cost": {
+          "selector": "#win .ors-cost",
+          "text": "5× Fine Stone (you have 230)\n·\n 18,432 Gold",
+          "rect": {
+            "x": 50,
+            "y": 193.640625,
+            "width": 281.46875,
+            "height": 42,
+            "top": 193.640625,
+            "right": 331.46875,
+            "bottom": 235.640625,
+            "left": 50
+          },
+          "bounds": {
+            "left": 37,
+            "top": 90,
+            "right": 344.46875,
+            "bottom": 328.890625
+          },
+          "lines": [
+            {
+              "x": 116.453125,
+              "y": 195.140625,
+              "width": 74.75,
+              "height": 13,
+              "top": 195.140625,
+              "right": 191.203125,
+              "bottom": 208.140625,
+              "left": 116.453125
+            },
+            {
+              "x": 191.203125,
+              "y": 193.140625,
+              "width": 85.78125,
+              "height": 15,
+              "top": 193.140625,
+              "right": 276.984375,
+              "bottom": 208.140625,
+              "left": 191.203125
+            },
+            {
+              "x": 281.984375,
+              "y": 196.609375,
+              "width": 3.03125,
+              "height": 13,
+              "top": 196.609375,
+              "right": 285.015625,
+              "bottom": 209.609375,
+              "left": 281.984375
+            },
+            {
+              "x": 167.953125,
+              "y": 219.4375,
+              "width": 39.140625,
+              "height": 13,
+              "top": 219.4375,
+              "right": 207.09375,
+              "bottom": 232.4375,
+              "left": 167.953125
+            },
+            {
+              "x": 207.09375,
+              "y": 217.4375,
+              "width": 26.40625,
+              "height": 15,
+              "top": 217.4375,
+              "right": 233.5,
+              "bottom": 232.4375,
+              "left": 207.09375
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<p class=\"ors-cost\"><span class=\"nw\"><span class=\"ri ri-stone1 rk\" style=\"--ic:#4aa3ff\"><img class=\"gi gpng\" src=\"blob:http://127.0.0.1:36823/2d217e78-31de-45f6-a291-e832b5bc1fc4\" ",
+          "visible": true,
+          "scroll": [
+            0,
+            42,
+            42,
+            281,
+            281
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        },
+        "tip": {
+          "selector": "#tut,#tutorial,#tutLayer",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375
+          },
+          "lines": [],
+          "clipped": [],
+          "hit": false,
+          "hitTarget": "<div class=\"icm-sahne\"><img class=\"icm-bg\" src=\"interiors/yemin-pazari/ors/bg.webp\" alt=\"\" decoding=\"async\" draggable=\"false\"><i class=\"icm-fx icm-ates\" style=\"left:23.0%;top:60.0%",
+          "visible": false,
+          "scroll": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        },
+        "unobscured": true
+      }
+    },
+    {
+      "name": "preview-touch",
+      "ok": true
+    },
+    {
+      "name": "anvil-settled",
+      "ok": true,
+      "actual": {
+        "gold": [
+          5051500,
+          5033068
+        ],
+        "levels": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "name": "opening-music-played",
+      "ok": true,
+      "actual": [
+        {
+          "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+          "event": "kPlay"
+        },
+        {
+          "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+          "event": "kLoad",
+          "url": "http://127.0.0.1:36823/audio/intro.ogg"
+        },
+        {
+          "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+          "event": "kPlay"
+        },
+        {
+          "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+          "event": "kPlay"
+        }
+      ]
+    },
+    {
+      "name": "browser-errors",
+      "ok": true,
+      "actual": []
+    }
+  ],
+  "steps": [
+    ".sv-go",
+    "#tkenter",
+    {
+      "action": "touch tap",
+      "selector": "button[data-a=\"bag\"]:visible",
+      "rect": {
+        "x": 325,
+        "y": 297.953125,
+        "width": 50,
+        "height": 55.046875
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#win:not([hidden]) .ivbag [data-a=\"bagPick\"][data-id=\"3\"]",
+      "rect": {
+        "x": 471.921875,
+        "y": 225,
+        "width": 62.859375,
+        "height": 62.859375
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#win:not([hidden]) .ivbag [data-to=\"anvil\"]",
+      "rect": {
+        "x": 138.296875,
+        "y": 210.4375,
+        "width": 75.953125,
+        "height": 55.5625
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#win [data-a=\"upPrev\"]",
+      "rect": {
+        "x": 260.25,
+        "y": 264.890625,
+        "width": 71.21875,
+        "height": 44
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#modal [data-a=\"closeModal\"]",
+      "rect": {
+        "x": 511.5,
+        "y": 33.171875,
+        "width": 30,
+        "height": 30
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#win [data-a=\"upgrade\"]",
+      "rect": {
+        "x": 50,
+        "y": 264.890625,
+        "width": 131.03125,
+        "height": 44
+      }
+    }
+  ],
+  "dom": {
+    "anvil": [
+      [
+        {
+          "selector": "#win .ors-cost",
+          "text": "5× Fine Stone (you have 230)\n·\n 18,432 Gold",
+          "rect": {
+            "x": 50,
+            "y": 193.640625,
+            "width": 281.46875,
+            "height": 42,
+            "top": 193.640625,
+            "right": 331.46875,
+            "bottom": 235.640625,
+            "left": 50
+          },
+          "bounds": {
+            "left": 37,
+            "top": 90,
+            "right": 344.46875,
+            "bottom": 328.890625
+          },
+          "lines": [
+            {
+              "x": 116.453125,
+              "y": 195.140625,
+              "width": 74.75,
+              "height": 13,
+              "top": 195.140625,
+              "right": 191.203125,
+              "bottom": 208.140625,
+              "left": 116.453125
+            },
+            {
+              "x": 191.203125,
+              "y": 193.140625,
+              "width": 85.78125,
+              "height": 15,
+              "top": 193.140625,
+              "right": 276.984375,
+              "bottom": 208.140625,
+              "left": 191.203125
+            },
+            {
+              "x": 281.984375,
+              "y": 196.609375,
+              "width": 3.03125,
+              "height": 13,
+              "top": 196.609375,
+              "right": 285.015625,
+              "bottom": 209.609375,
+              "left": 281.984375
+            },
+            {
+              "x": 167.953125,
+              "y": 219.4375,
+              "width": 39.140625,
+              "height": 13,
+              "top": 219.4375,
+              "right": 207.09375,
+              "bottom": 232.4375,
+              "left": 167.953125
+            },
+            {
+              "x": 207.09375,
+              "y": 217.4375,
+              "width": 26.40625,
+              "height": 15,
+              "top": 217.4375,
+              "right": 233.5,
+              "bottom": 232.4375,
+              "left": 207.09375
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<p class=\"ors-cost\"><span class=\"nw\"><span class=\"ri ri-stone1 rk\" style=\"--ic:#4aa3ff\"><img class=\"gi gpng\" src=\"blob:http://127.0.0.1:36823/2d217e78-31de-45f6-a291-e832b5bc1fc4\" ",
+          "visible": true,
+          "scroll": [
+            0,
+            42,
+            42,
+            281,
+            281
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        }
+      ],
+      [
+        {
+          "selector": "#tut,#tutorial,#tutLayer",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 667,
+            "bottom": 375
+          },
+          "lines": [],
+          "clipped": [],
+          "hit": false,
+          "hitTarget": "<div class=\"icm-sahne\"><img class=\"icm-bg\" src=\"interiors/yemin-pazari/ors/bg.webp\" alt=\"\" decoding=\"async\" draggable=\"false\"><i class=\"icm-fx icm-ates\" style=\"left:23.0%;top:60.0%",
+          "visible": false,
+          "scroll": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        }
+      ],
+      [
+        {
+          "selector": "#win .ors-l",
+          "text": "+7\n0\n5×\n0\n+8\n\nDagger of Novice Assassin +7 → +8 · 35% Success\n\n 5× Fine Stone (you have 230)\n·\n 18,432 Gold\n\nAt +6 and above a failed attempt drops one plus. The item is never destroyed.\n\nConfirm\nCancel\nPreview",
+          "rect": {
+            "x": 37,
+            "y": 90,
+            "width": 307.46875,
+            "height": 238.890625,
+            "top": 90,
+            "right": 344.46875,
+            "bottom": 328.890625,
+            "left": 37
+          },
+          "bounds": {
+            "left": 26,
+            "top": 79,
+            "right": 640,
+            "bottom": 345
+          },
+          "lines": [
+            {
+              "x": 99.92109680175781,
+              "y": 109.5999984741211,
+              "width": 14.913276672363281,
+              "height": 14.700004577636719,
+              "top": 109.5999984741211,
+              "right": 114.8343734741211,
+              "bottom": 124.30000305175781,
+              "left": 99.92109680175781
+            },
+            {
+              "x": 155.046875,
+              "y": 145.5,
+              "width": 9.6875,
+              "height": 17,
+              "top": 145.5,
+              "right": 164.734375,
+              "bottom": 162.5,
+              "left": 155.046875
+            },
+            {
+              "x": 192.25,
+              "y": 145.5,
+              "width": 18.484375,
+              "height": 17,
+              "top": 145.5,
+              "right": 210.734375,
+              "bottom": 162.5,
+              "left": 192.25
+            },
+            {
+              "x": 247.046875,
+              "y": 145.5,
+              "width": 9.6875,
+              "height": 17,
+              "top": 145.5,
+              "right": 256.734375,
+              "bottom": 162.5,
+              "left": 247.046875
+            },
+            {
+              "x": 297.53125,
+              "y": 111,
+              "width": 14.203125,
+              "height": 14,
+              "top": 111,
+              "right": 311.734375,
+              "bottom": 125,
+              "left": 297.53125
+            },
+            {
+              "x": 51.53125,
+              "y": 178,
+              "width": 162.5,
+              "height": 14,
+              "top": 178,
+              "right": 214.03125,
+              "bottom": 192,
+              "left": 51.53125
+            },
+            {
+              "x": 214.03125,
+              "y": 178,
+              "width": 17.1875,
+              "height": 14,
+              "top": 178,
+              "right": 231.21875,
+              "bottom": 192,
+              "left": 214.03125
+            },
+            {
+              "x": 231.21875,
+              "y": 178,
+              "width": 14.859375,
+              "height": 14,
+              "top": 178,
+              "right": 246.078125,
+              "bottom": 192,
+              "left": 231.21875
+            },
+            {
+              "x": 246.078125,
+              "y": 178,
+              "width": 9.359375,
+              "height": 14,
+              "top": 178,
+              "right": 255.4375,
+              "bottom": 192,
+              "left": 246.078125
+            },
+            {
+              "x": 255.4375,
+              "y": 178,
+              "width": 74.5,
+              "height": 14,
+              "top": 178,
+              "right": 329.9375,
+              "bottom": 192,
+              "left": 255.4375
+            },
+            {
+              "x": 116.453125,
+              "y": 195.140625,
+              "width": 74.75,
+              "height": 13,
+              "top": 195.140625,
+              "right": 191.203125,
+              "bottom": 208.140625,
+              "left": 116.453125
+            },
+            {
+              "x": 191.203125,
+              "y": 193.140625,
+              "width": 85.78125,
+              "height": 15,
+              "top": 193.140625,
+              "right": 276.984375,
+              "bottom": 208.140625,
+              "left": 191.203125
+            },
+            {
+              "x": 281.984375,
+              "y": 196.609375,
+              "width": 3.03125,
+              "height": 13,
+              "top": 196.609375,
+              "right": 285.015625,
+              "bottom": 209.609375,
+              "left": 281.984375
+            },
+            {
+              "x": 167.953125,
+              "y": 219.4375,
+              "width": 39.140625,
+              "height": 13,
+              "top": 219.4375,
+              "right": 207.09375,
+              "bottom": 232.4375,
+              "left": 167.953125
+            },
+            {
+              "x": 207.09375,
+              "y": 217.4375,
+              "width": 26.40625,
+              "height": 15,
+              "top": 217.4375,
+              "right": 233.5,
+              "bottom": 232.4375,
+              "left": 207.09375
+            },
+            {
+              "x": 55.75,
+              "y": 236.640625,
+              "width": 269.953125,
+              "height": 11,
+              "top": 236.640625,
+              "right": 325.703125,
+              "bottom": 247.640625,
+              "left": 55.75
+            },
+            {
+              "x": 152.953125,
+              "y": 247.265625,
+              "width": 75.5625,
+              "height": 11,
+              "top": 247.265625,
+              "right": 228.515625,
+              "bottom": 258.265625,
+              "left": 152.953125
+            },
+            {
+              "x": 78.921875,
+              "y": 276.390625,
+              "width": 73.1875,
+              "height": 21,
+              "top": 276.390625,
+              "right": 152.109375,
+              "bottom": 297.390625,
+              "left": 78.921875
+            },
+            {
+              "x": 199.671875,
+              "y": 279.890625,
+              "width": 41.9375,
+              "height": 14,
+              "top": 279.890625,
+              "right": 241.609375,
+              "bottom": 293.890625,
+              "left": 199.671875
+            },
+            {
+              "x": 272.921875,
+              "y": 279.890625,
+              "width": 45.875,
+              "height": 14,
+              "top": 279.890625,
+              "right": 318.796875,
+              "bottom": 293.890625,
+              "left": 272.921875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<span class=\"nw\"><span class=\"ri ri-stone1 rk\" style=\"--ic:#4aa3ff\"><img class=\"gi gpng\" src=\"blob:http://127.0.0.1:36823/2d217e78-31de-45f6-a291-e832b5bc1fc4\" alt=\"\" draggable=\"fa",
+          "visible": true,
+          "scroll": [
+            0,
+            223,
+            223,
+            291,
+            291
+          ],
+          "opacity": 1,
+          "overflow": [
+            "auto",
+            "auto"
+          ],
+          "disabled": false
+        }
+      ],
+      [],
+      [
+        {
+          "selector": "#win .ors-btns button",
+          "text": "Confirm",
+          "rect": {
+            "x": 50,
+            "y": 264.890625,
+            "width": 131.03125,
+            "height": 44,
+            "top": 264.890625,
+            "right": 181.03125,
+            "bottom": 308.890625,
+            "left": 50
+          },
+          "bounds": {
+            "left": 37,
+            "top": 90,
+            "right": 344.46875,
+            "bottom": 328.890625
+          },
+          "lines": [
+            {
+              "x": 78.921875,
+              "y": 276.390625,
+              "width": 73.1875,
+              "height": 21,
+              "top": 276.390625,
+              "right": 152.109375,
+              "bottom": 297.390625,
+              "left": 78.921875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"btn green abtn\" data-a=\"upgrade\">Confirm</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            30,
+            16,
+            103,
+            103
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        },
+        {
+          "selector": "#win .ors-btns button",
+          "text": "Cancel",
+          "rect": {
+            "x": 185.03125,
+            "y": 264.890625,
+            "width": 71.21875,
+            "height": 44,
+            "top": 264.890625,
+            "right": 256.25,
+            "bottom": 308.890625,
+            "left": 185.03125
+          },
+          "bounds": {
+            "left": 37,
+            "top": 90,
+            "right": 344.46875,
+            "bottom": 328.890625
+          },
+          "lines": [
+            {
+              "x": 199.671875,
+              "y": 279.890625,
+              "width": 41.9375,
+              "height": 14,
+              "top": 279.890625,
+              "right": 241.609375,
+              "bottom": 293.890625,
+              "left": 199.671875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"btn\" data-a=\"upClear\">Cancel</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            34,
+            24,
+            51,
+            51
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        },
+        {
+          "selector": "#win .ors-btns button",
+          "text": "Preview",
+          "rect": {
+            "x": 260.25,
+            "y": 264.890625,
+            "width": 71.21875,
+            "height": 44,
+            "top": 264.890625,
+            "right": 331.46875,
+            "bottom": 308.890625,
+            "left": 260.25
+          },
+          "bounds": {
+            "left": 37,
+            "top": 90,
+            "right": 344.46875,
+            "bottom": 328.890625
+          },
+          "lines": [
+            {
+              "x": 272.921875,
+              "y": 279.890625,
+              "width": 45.875,
+              "height": 14,
+              "top": 279.890625,
+              "right": 318.796875,
+              "bottom": 293.890625,
+              "left": 272.921875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"btn\" data-a=\"upPrev\">Preview</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            34,
+            24,
+            51,
+            51
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        }
+      ]
+    ],
+    "preview": [
+      [
+        {
+          "selector": "#modal:not([hidden]) h2",
+          "text": "Preview",
+          "rect": {
+            "x": 121.5,
+            "y": 29.171875,
+            "width": 157.90625,
+            "height": 32,
+            "top": 29.171875,
+            "right": 279.40625,
+            "bottom": 61.171875,
+            "left": 121.5
+          },
+          "bounds": {
+            "left": 103.5,
+            "top": 11.171875,
+            "right": 563.5,
+            "bottom": 363.84375
+          },
+          "lines": [
+            {
+              "x": 173.890625,
+              "y": 34.171875,
+              "width": 75.515625,
+              "height": 22,
+              "top": 34.171875,
+              "right": 249.40625,
+              "bottom": 56.171875,
+              "left": 173.890625
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<h2>Preview</h2>",
+          "visible": true,
+          "scroll": [
+            0,
+            32,
+            32,
+            106,
+            106
+          ],
+          "opacity": 1,
+          "overflow": [
+            "hidden",
+            "hidden"
+          ],
+          "disabled": false
+        }
+      ]
+    ]
+  },
+  "assets": {
+    "/": 200,
+    "/css/pk-stil-550c14cc12.css": {
+      "status": 200,
+      "sha256": "550c14cc12e6fbcb84ed9f5db90fe2f33113b0e7dc9ecc2d7b5c1dd895c37171"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/js/i18n/en-ui.js": {
+      "status": 200,
+      "sha256": "9df28ea8deaf01387d525e6ec8247e2f3e9db933303f163fdd58709c25d0059b"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/js/i18n/en-content.js": {
+      "status": 200,
+      "sha256": "2f8bbfb876b70f38887d647536749e1058a49ee48defb412f9cb2c71ecb4a847"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    },
+    "/js/hub2d-grafik5-veri.js": {
+      "status": 200,
+      "sha256": "9b5dd0533f87b7cb714e86c3b86f19d6f59b60d53c5c9a5aaf9a0c87ebac44ab"
+    },
+    "/js/p23-anaekran-png.js": {
+      "status": 200,
+      "sha256": "bb4bf222fc2e7641ef35877cf9fbdceac1f5d989c7aacffc975e23f7c053e875"
+    },
+    "/js/p23-giris-png.js": {
+      "status": 200,
+      "sha256": "11b874b4dc0c857f1c643d21f265740d325368ddb62d78ebdcf98cde6771cdb5"
+    },
+    "/vendor/three/build/three.module.min.js": {
+      "status": 200,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    "/js/pk-oyun-ef64b7020c.js": {
+      "status": 200,
+      "sha256": "ef64b7020ce2bd3e872a62eead0cf2eb9bb5080e12db372e6cb835774019c08f"
+    },
+    "/js/amblem-glif-png.js": {
+      "status": 200,
+      "sha256": "294fa16e603ed1fcef6cfc020c9ffdc82b18b9fb536a643009d37f5a3cad1672"
+    },
+    "/css/pk-karakter-87dfed2f6d.css": {
+      "status": 200,
+      "sha256": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d"
+    },
+    "/img/ik/kar/sancak.warrior.f.webp": {
+      "status": 200,
+      "sha256": "9f08d6f7e728967b4c80410783e0efa489d3632a39dd608c760e7879a0dc5131"
+    },
+    "/img/ik/kar/yuz.sancak.f.0.webp": {
+      "status": 200,
+      "sha256": "d137d7812a1012b78061b9d4556d51a004249fcde1faa262bbf80cb1d96ee1dd"
+    },
+    "/img/ik/kar/yuz.sancak.f.1.webp": {
+      "status": 200,
+      "sha256": "1514c7e759defa86945c094a1876efe046771b2c6bbdb26b43cdba0c0dab62ec"
+    },
+    "/img/ik/kar/yuz.sancak.f.2.webp": {
+      "status": 200,
+      "sha256": "527c06132988a464e3d4304ecdfaa9e07b14aa3aba3d71c3c09408b2e6645576"
+    },
+    "/img/ik/kar/yuz.sancak.f.3.webp": {
+      "status": 200,
+      "sha256": "c9dd19354bde688da9edb1d73f14449edcfbba4282f0c38808dd8bae538638d7"
+    },
+    "/img/ik/kar/yuz.sancak.f.4.webp": {
+      "status": 200,
+      "sha256": "00daf6f409bf180cba9a7a992433d0dd3fcc007775a38aa5d0fb7706025cffa8"
+    },
+    "/sahneler/karakter_secim_elentha.webp": {
+      "status": 200,
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b"
+    },
+    "/fonts/cinzel-latin-ext-900-normal.woff2": {
+      "status": 200,
+      "sha256": "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0"
+    },
+    "/fonts/cinzel-latin-900-normal.woff2": {
+      "status": 200,
+      "sha256": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+    },
+    "/js/p25-a-png.js": {
+      "status": 200,
+      "sha256": "71ffca181155b61afeb1393c61d697bb01f8ca8e0e386af134d513e343aa7685"
+    },
+    "/img/ik/kar/ocak.rogue.m.webp": {
+      "status": 200,
+      "sha256": "81e6c54023179ba5fce03a3eb47bc152eac1049558b4c2711a9b288df9bd90be"
+    },
+    "/img/ik/kar/yuz.ocak.m.1.webp": {
+      "status": 200,
+      "sha256": "10c05484398ee5e7be2cdf66b99ebf0e021f67f46cd6947a30e13e6bc61a8b47"
+    },
+    "/sahneler/karakter_secim_kragmir.webp": {
+      "status": 200,
+      "sha256": "0df90ae89617a4bbbb7be534d1f4cc8c5222801cef090eb1ca935f73fe830802"
+    },
+    "/img/portraits.json": {
+      "status": 200,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "http://127.0.0.1:36823/3cb438d9-e8cd-47f1-9a2d-47a51d8b5b73": 206,
+    "/audio/intro.ogg": {
+      "status": 200,
+      "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9"
+    },
+    "http://127.0.0.1:36823/392e22d9-3737-4d50-bdb9-c927c7817b85": 200,
+    "/audio/v51/amb/amb_kragmir_gunduz.ogg": {
+      "status": 200,
+      "sha256": "6edccb6e0291f2b964b4b162a18aba43bafadaa3c38b4bade44e0f3b220fbde5"
+    },
+    "/audio/v51/amb/amb_hava_yagmur.ogg": {
+      "status": 200,
+      "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b"
+    },
+    "/audio/v51/muzik/m02_kragmir_baskent.ogg": {
+      "status": 200,
+      "sha256": "3c7cb8a28f607bdd7aa0129ce83da91d985ec73682dafc77adc41fa45246dea8"
+    },
+    "/sahneler/baskent_kragmir.webp": {
+      "status": 200,
+      "sha256": "9cd882fd7ce2973d9fc60b87fffcfdcd0b62d8eef556def695e0c3bb08915e6a"
+    },
+    "/img/ik/portre/rogue.ocak.webp": {
+      "status": 200,
+      "sha256": "32b742b68d8a84ac3eae163c47f6ccb57d2402f3ac1fab0f9bd8134eb611920f"
+    },
+    "/js/p23-sehir2-ocak.js": {
+      "status": 200,
+      "sha256": "43143d6fdb5c151d4b4f2ccd9a5e82397f4bdc995272f5cdc6c3442d5b39bd24"
+    },
+    "/js/v51-hud21-ocak.js": {
+      "status": 200,
+      "sha256": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f"
+    },
+    "/js/p34-katman-png.js": {
+      "status": 200,
+      "sha256": "b47ee7440b60016e7a94da6953fdf7eebe8ce702144aaf0fd11f60c6c7cd82ae"
+    },
+    "/fonts/inter-latin-600-normal.woff2": {
+      "status": 200,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "/fonts/inter-latin-ext-800-normal.woff2": {
+      "status": 200,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e"
+    },
+    "/fonts/inter-latin-ext-600-normal.woff2": {
+      "status": 200,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "/img/ik/kd-ortak.bin": {
+      "status": 200,
+      "sha256": "c48f87d8d8f2e5acf13ba5f91e4c3fb3890777d91d7f98ec9f9608043e796d3b"
+    },
+    "/img/ik/kd-ocak.bin": {
+      "status": 200,
+      "sha256": "6743280845387a8c60d96c237344fe84ead34c93e1ed8446afdeddd0491fb536"
+    },
+    "/css/pk-gorsel-6e73246f00.css": {
+      "status": 200,
+      "sha256": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71"
+    },
+    "http://127.0.0.1:36823/c98e7e7c-8755-4251-b9f2-72e9f163031b": 200,
+    "/audio/v51/sfx.ogg": {
+      "status": 200,
+      "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8"
+    },
+    "/img/p35/btn_close_kragmir.webp": {
+      "status": 200,
+      "sha256": "8ea0f88694350a98fc3f37554bcfa3033500d17ed7ef9cfc76244b9333731741"
+    },
+    "/img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp": {
+      "status": 200,
+      "sha256": "762c0a51e2b76117d9b8d57cc0015959efb3c5fd854d18f9ed54a4f22b145a67"
+    },
+    "/img/p35/b3/Kragmir_ic_kart_cerceve_v5_9slice.webp": {
+      "status": 200,
+      "sha256": "a21bc715d8b869e791e8386ae3ee6d10a8f747764ade5eed3ec71ceaf816522b"
+    },
+    "/img/p35/b3/Kragmir_baslik_ayirici.webp": {
+      "status": 200,
+      "sha256": "be536b92ce5852979993c8ee8b9d9744edd7bd641d78320e00736d6e6082cb1a"
+    },
+    "http://127.0.0.1:36823/04f3375a-0415-4ba5-91cd-b7f99051355a": 200,
+    "http://127.0.0.1:36823/6407e699-34c1-4669-8231-0b6e84f99089": 200,
+    "/img/p35/b3/Ortak_buton_altin_cta_9slice.webp": {
+      "status": 200,
+      "sha256": "734193f2a6dc72fb4d28a6f0288dabeb0ce401445733ffbc2bb74162a6d843f2"
+    },
+    "/img/p35/slot_rarity_standart.webp": {
+      "status": 200,
+      "sha256": "9ea853d26ed9792353a76e07a5458aa87e20981d906ab5907052cb177889f98c"
+    },
+    "/img/p35/b3/Kragmir_buton_birincil_9slice.webp": {
+      "status": 200,
+      "sha256": "176f04958c88cc541ee56d7822e0ab41d3e89fc413032e68791d3672fc08a593"
+    },
+    "/img/p35/b3/Ortak_canta_pazar_rozet_ikon.webp": {
+      "status": 200,
+      "sha256": "aa0c6c552ed47a71d72ee5772d3c8f217e15332fed4508e6895f3b00c742ccce"
+    },
+    "/img/p35/btn_neutral_secondary.webp": {
+      "status": 200,
+      "sha256": "60f9d2bbbcbff76941c51719ed95831d642934e6be2f23cd78fce4d52a8e3f79"
+    },
+    "/img/p35/tab_kragmir_active.webp": {
+      "status": 200,
+      "sha256": "55161826201b6167e7df8df48b715a2604f4791e0d3c2a94cd2add32bb385944"
+    },
+    "/img/p35/tab_inactive.webp": {
+      "status": 200,
+      "sha256": "bfc23ba783add095955447916b0e2e6e827096e37e6b5f75c9b7b6025de1ec31"
+    },
+    "/img/p35/b3/Ortak_yuva_secili_halka.webp": {
+      "status": 200,
+      "sha256": "1c552c19057a3b43fc8fff060bcd88809f52143fd01e19b6d5073d37113a96b6"
+    },
+    "/img/p35/slot_rarity_nadir.webp": {
+      "status": 200,
+      "sha256": "2ab08240acdc484d53f9900c8621b71a1d829edce2a8d40d8baf7d82bd34795b"
+    },
+    "/img/p35/b3/Kragmir_kose_susu_v3.webp": {
+      "status": 200,
+      "sha256": "daabf7dbf446785e48dabba2ab01ee843be01b48ef2edbf4192baf078c45285b"
+    },
+    "/img/p35/kragmir_header_ribbon.webp": {
+      "status": 200,
+      "sha256": "23e31f45b4133fbc2da0b25f35f70ebcaaa26cb09eafa68075d2338fe19752ef"
+    },
+    "/img/p35/hud_nameplate_pill.webp": {
+      "status": 200,
+      "sha256": "71011737f6ced255fe68480e12543145ab954e73ebefbf7e57b438dae630e224"
+    },
+    "/img/p35/btn_kragmir_primary.webp": {
+      "status": 200,
+      "sha256": "6a0f3792b78ecfd2a4ea36d7e5cc97105b124ce9a817f5bf7cfcdeba59dce547"
+    },
+    "/js/esya-png-veri.js": {
+      "status": 200,
+      "sha256": "7c14b64567376b05720d43eec1d4bc9ec346f70b4fecf47a19affa0356f65015"
+    },
+    "/js/esya2.js": {
+      "status": 200,
+      "sha256": "c22c9842f225e29e554e6c0782c613ca7bb96b1dc5e4d05cfe1bd27f01d37dd9"
+    },
+    "/fonts/cinzel-latin-ext-700-normal.woff2": {
+      "status": 200,
+      "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+    },
+    "http://127.0.0.1:36823/ebcc21bf-f393-46c2-b714-366cc6fba852": 200,
+    "http://127.0.0.1:36823/e072b7fe-59e1-4a5b-9cf7-7eb45e4408fe": 200,
+    "http://127.0.0.1:36823/9fb423a9-40cf-4a60-8908-37ab65978c06": 200,
+    "http://127.0.0.1:36823/3e84f9d3-8ee6-44c0-81bb-885b1d101e4f": 200,
+    "/img/p27/vs_bg_ally.webp": {
+      "status": 200,
+      "sha256": "26bfe68458e1bac4cc81fca2acc8df5d9ac97d9721fea39a34179a95f9732dd5"
+    },
+    "/img/p27/vs_bg_enemy.webp": {
+      "status": 200,
+      "sha256": "66061e15153dd527a76c2d7b7ad2eba8cc6f0318b74d934613e2eee67dc8e229"
+    },
+    "/img/p27/vs_amblem.webp": {
+      "status": 200,
+      "sha256": "5c4c56d7c5fc0678d03e86751863e2659eb5a6b8d57e62c5ed6d368eb089bda6"
+    },
+    "/js/b2d-ocak-k-suikastci-erkek.js": {
+      "status": 200,
+      "sha256": "ce5a2bac49dd272f0f972e54f5f1890fa009a1c6e29593c16f539020edeaf01f"
+    },
+    "/js/b2d-ocak-y.js": {
+      "status": 200,
+      "sha256": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c"
+    },
+    "/js/p26-savas-png.js": {
+      "status": 200,
+      "sha256": "29a7b5abeaf0a7e4a28cfcb549781afe41e6e3bdf9e544aefd7085a9c1e5a218"
+    },
+    "/img/ik/p24/k_ocak_card_frame_1.webp": {
+      "status": 200,
+      "sha256": "1f36c540b16f8f93732549d7e65409475312a5ab98bf7f5eba21c850fccc4566"
+    },
+    "/img/p35/b3/Kragmir_ors_dovu_platformu.webp": {
+      "status": 200,
+      "sha256": "9112eb125f26dd875828c1d0235c788bc17dad38af2051bfa273b1930bb15582"
+    },
+    "/img/p35/b3/Ortak_ors_ocak_sahne_zemin.webp": {
+      "status": 200,
+      "sha256": "b337730c029c8d33a56c982c33a79b8c1ca297bcfc93c4c4835cd8bae0bc2839"
+    },
+    "/img/ik/p24/k_ocak_anvil_ring.webp": {
+      "status": 200,
+      "sha256": "38099a4c06659938db64bcdd4ad7ba41bed583cd64d581d51445932933ec0668"
+    },
+    "/img/p35/b3/Ortak_ors_koruma_yuvasi.webp": {
+      "status": 200,
+      "sha256": "69f07b41f6cc81562cabd788f3639234f8b9c5d4ea8ad4ae2aa2ae330ff8f9d3"
+    },
+    "/img/p35/b3/Ortak_ors_malzeme_yuvasi.webp": {
+      "status": 200,
+      "sha256": "a516b1e937c861b16ba5a8bd9e90e5df54640dcc1cf8842b2abc211e04646c01"
+    },
+    "http://127.0.0.1:36823/8c70e543-963a-4584-be2c-6878a74c5953": 200,
+    "http://127.0.0.1:36823/581d3f09-cbc7-4ac7-9b42-18e9146c1244": 200,
+    "http://127.0.0.1:36823/2d217e78-31de-45f6-a291-e832b5bc1fc4": 200,
+    "http://127.0.0.1:36823/4fe939f2-d0c2-4b57-8e11-34cc401ef597": 200,
+    "/interiors/yemin-pazari/ors/bg.webp": {
+      "status": 200,
+      "sha256": "5c7ef09ca270660ce2c863c6441d5fb10a0db3d4e7bea4cc3aff35b8c87879f3"
+    },
+    "/audio/v51/amb/amb_ors.ogg": {
+      "status": 200,
+      "sha256": "c07fb6ed50d79039936ddcbfb0e70fcd3cdf24c308bcf7a06e336558e1b28aad"
+    },
+    "/img/p35/kragmir_panel_frame_9slice.webp": {
+      "status": 200,
+      "sha256": "3d0cd7226154577114c642d9e8ed6e60fb5fec5a27d9c1e0e73efd378e5a357a"
+    }
+  },
+  "errors": [],
+  "media": [
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "created": "2026-12-04 13:57:40.021738 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kLoad",
+      "url": "blob:http://127.0.0.1:36823/3cb438d9-e8cd-47f1-9a2d-47a51d8b5b73"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "duration": 0.05,
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "412B32DB24D6199D1B6EFF69E3569C5C",
+      "event": "kPause"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "created": "2026-12-04 13:57:40.068299 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kLoad",
+      "url": "http://127.0.0.1:36823/audio/intro.ogg"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "created": "2026-12-04 13:57:40.683757 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "event": "kLoad",
+      "url": "http://127.0.0.1:36823/audio/v51/muzik/m02_kragmir_baskent.ogg"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "2CA14A6ED3D2F5AC206D4598E9628BDD",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kPause"
+    },
+    {
+      "playerId": "2C6209B31CBD9CE163B14E5606F073BC",
+      "event": "kWebMediaPlayerDestroyed"
+    }
+  ],
+  "started": "2026-12-04T13:57:35.614Z",
+  "inputSha": "d9b25fee37a7140eb393aa2e898625d9b4f8d3e4a76121dc5d846fc687e32fc9",
+  "ok": true,
+  "finished": "2026-12-04T13:57:56.895Z"
+}

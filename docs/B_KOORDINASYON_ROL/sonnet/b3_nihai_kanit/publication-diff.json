@@ -1,0 +1,13 @@
+{
+  "codexCount": 481,
+  "neonCount": 991,
+  "currentCount": 487,
+  "same": 485,
+  "changed": [
+    "index.html"
+  ],
+  "currentOnly": [
+    "js/pk-oyun-ef64b7020c.js"
+  ],
+  "neonOnlyCount": 505
+}

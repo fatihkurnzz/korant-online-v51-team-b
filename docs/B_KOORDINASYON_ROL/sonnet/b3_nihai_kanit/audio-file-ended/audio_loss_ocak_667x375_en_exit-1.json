@@ -1,0 +1,1377 @@
+{
+ "out": {
+  "mode": "loss",
+  "race": "ocak",
+  "W": 667,
+  "H": 375,
+  "lang": "en",
+  "exitAfterMs": -1,
+  "errs": [],
+  "chromium": "156.0.8078.79",
+  "publication": "1aae2b27c64d167be028b8a70f64da15add55a37f1924a3204f19de1349bde67",
+  "autoOn": "true",
+  "resultAfterMs": 15803,
+  "resultClass": "box p25bres p25r yenilgi",
+  "exitBtn": "hub",
+  "nodes": [
+   {
+    "event": "start",
+    "t": 42003.09999999963,
+    "context": 28.400907029478457,
+    "args": [
+     28.40490702947846,
+     0
+    ],
+    "duration": 9.499977324263039,
+    "rate": 1
+   },
+   {
+    "event": "ended",
+    "t": 54658.39999999991,
+    "context": 37.990748299319726
+   }
+  ],
+  "preloadedSeconds": 9.499977324263039,
+  "terminal": {
+   "before": {
+    "gold": 500,
+    "xp": 0,
+    "level": 1,
+    "items": [
+     {
+      "id": 1,
+      "b": "w:dagger:0"
+     },
+     {
+      "id": 2,
+      "b": "w:dagger:0"
+     }
+    ],
+    "stages": {
+     "1-24": 1
+    },
+    "lastStage": "1-1",
+    "battle": null,
+    "wins": 0,
+    "battles": 0
+   },
+   "after": {
+    "gold": 500,
+    "xp": 0,
+    "level": 1,
+    "items": [
+     {
+      "id": 1,
+      "b": "w:dagger:0"
+     },
+     {
+      "id": 2,
+      "b": "w:dagger:0"
+     }
+    ],
+    "stages": {
+     "1-24": 1
+    },
+    "lastStage": "1-25",
+    "battle": null,
+    "wins": 0,
+    "battles": 1
+   }
+  },
+  "exitEvents": [],
+  "resultTime": 43793,
+  "cueFirstMs": -1594,
+  "exitBtnMs": null,
+  "cueLastActiveMsFromResult": 10976,
+  "cueStoppedMsAfterExitTap": null,
+  "sampleCount": 166,
+  "cueSamples": 61,
+  "cueActiveAtExitTap": false
+ },
+ "timeline": [
+  {
+   "t": 13937,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 13947,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 13986,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14037,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14468,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14537,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14546,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14596,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14637,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14666,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14706,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14747,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14786,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14839,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14871,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14942,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14946,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 14986,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15026,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15067,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15137,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15146,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15367,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15387,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15470,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15538,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15550,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15589,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15636,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15679,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15744,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15746,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 15786,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 17937,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 21539,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 22942,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 24886,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 24980,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 24986,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 25387,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27166,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27191,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27268,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27337,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27346,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27389,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27570,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 27586,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+  },
+  {
+   "t": 29537,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m05_pve_farm"
+  },
+  {
+   "t": 30189,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 30669,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 30869,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 31185,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 31662,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 31796,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 32092,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 32449,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 32793,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 33142,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 33377,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 33639,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 33784,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 33866,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34160,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34352,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34440,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34568,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34679,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34751,
+   "a": [],
+   "all": 0,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 34867,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35011,
+   "a": [],
+   "all": 4,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35168,
+   "a": [],
+   "all": 4,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35242,
+   "a": [],
+   "all": 4,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35358,
+   "a": [],
+   "all": 4,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35401,
+   "a": [],
+   "all": 3,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35751,
+   "a": [],
+   "all": 3,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35899,
+   "a": [],
+   "all": 3,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 35986,
+   "a": [],
+   "all": 4,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 36199,
+   "a": [],
+   "all": 3,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 36369,
+   "a": [],
+   "all": 5,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 36494,
+   "a": [],
+   "all": 4,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 36675,
+   "a": [],
+   "all": 3,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 36778,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 36947,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 37079,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 37377,
+   "a": [],
+   "all": 3,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 37664,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 37955,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 38151,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 38361,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 38782,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 39486,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 39750,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 39998,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 40370,
+   "a": [],
+   "all": 1,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 40550,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 40660,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 40666,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m07_boss"
+  },
+  {
+   "t": 41071,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 41169,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 41380,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 41584,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 41673,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 41763,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 41850,
+   "a": [],
+   "all": 2,
+   "res": false,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 42199,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 2,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 42390,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 2,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 42763,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 2,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 43186,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 43378,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 43792,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 44089,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 44241,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 44486,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 44662,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 44794,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 44956,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 45240,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 45452,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 45696,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 45948,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 46200,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 46300,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 46549,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 46847,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 47041,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 47354,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 47790,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 48079,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 48450,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 48647,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 48742,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 48799,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 48971,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 49153,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 49366,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 49558,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 49747,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 49895,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50080,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50264,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50444,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50496,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50671,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50844,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 50983,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 51158,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 51338,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 51482,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 51658,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 51788,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 51949,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 52100,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 52279,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 52459,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 52660,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 52799,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 53042,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 53146,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 53379,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 53646,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 53769,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 53867,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 54210,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 54494,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  },
+  {
+   "t": 54769,
+   "a": [
+    "bt.defeat"
+   ],
+   "all": 1,
+   "res": true,
+   "scene": "amb.battle,amb.wx.rain"
+  }
+ ]
+}

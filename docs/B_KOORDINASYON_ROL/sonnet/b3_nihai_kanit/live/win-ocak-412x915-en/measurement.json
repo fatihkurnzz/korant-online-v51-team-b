@@ -1,0 +1,2309 @@
+{
+  "identity": {
+    "mode": "win",
+    "faction": "ocak",
+    "viewport": [
+      412,
+      915
+    ],
+    "language": "en",
+    "screen": "P35-090"
+  },
+  "metadata": {
+    "candidate": "3092e1cbd12829c1bcfb8f3c4077fbc9c635b2ea",
+    "publication": "1aae2b27c64d167be028b8a70f64da15add55a37f1924a3204f19de1349bde67",
+    "code": {
+      "son-hedefli.mjs": "652a206966250ae45b7e888919e3aaef2f02e65e7ace468d38bec9a6f56a3361",
+      "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+      "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+      "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+    },
+    "node": "v24.22.3",
+    "chromium": "156.0.8078.79",
+    "playwright": "1.65.2",
+    "command": [
+      "/tmp/b3probe/delta/son-hedefli.mjs",
+      "/workspace/korant-b3-aday",
+      "/tmp/b3public",
+      "http://127.0.0.1:36823",
+      "/tmp/b3out/live",
+      "^(anvil/ocak/667x375/en|loss/(sancak/(667x375|412x915)|ocak/.*)/tr|win/(sancak|ocak)/(880x406|412x915)/.*)$"
+    ],
+    "mode": "Chromium CDP touch emulation, DPR 1"
+  },
+  "checks": [
+    {
+      "name": "p35",
+      "ok": true,
+      "actual": null
+    },
+    {
+      "name": "identity",
+      "ok": true,
+      "actual": {
+        "faction": "ocak",
+        "language": "en",
+        "viewport": [
+          412,
+          915
+        ]
+      }
+    },
+    {
+      "name": "terminal-stage-and-reward",
+      "ok": true,
+      "actual": {
+        "stage": "1-1",
+        "before": {
+          "gold": 500,
+          "xp": 0,
+          "level": 1,
+          "items": [
+            {
+              "id": 1,
+              "b": "w:dagger:0"
+            },
+            {
+              "id": 2,
+              "b": "w:dagger:0"
+            }
+          ]
+        },
+        "after": {
+          "gold": 607,
+          "xp": 32,
+          "level": 2,
+          "items": [
+            {
+              "id": 1,
+              "b": "w:dagger:0"
+            },
+            {
+              "id": 2,
+              "b": "w:dagger:0"
+            },
+            {
+              "id": 3,
+              "b": "j:simsek_ear:0"
+            }
+          ]
+        },
+        "earned": [
+          {
+            "id": 3,
+            "b": "j:simsek_ear:0"
+          }
+        ],
+        "lastStage": "1-1",
+        "battle": null
+      }
+    },
+    {
+      "name": "battle-real-settlement",
+      "ok": true,
+      "actual": {
+        "stage": "1-1",
+        "before": 0,
+        "after": 1,
+        "wins": [
+          0,
+          1
+        ],
+        "last": "1-1",
+        "battle": null,
+        "resultClass": "box p25bres p25r zafer"
+      }
+    },
+    {
+      "name": "result-music-played",
+      "ok": true,
+      "actual": {
+        "beforeAudio": {
+          "ctx": true,
+          "state": "running",
+          "active": [
+            "ui.ach"
+          ],
+          "recent": [
+            "hero.hit",
+            "swing.dagger",
+            "hit.dagger",
+            "mob.death",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "swing.dagger",
+            "hit.dagger",
+            "mob.death",
+            "ui.levelup",
+            "ui.ach",
+            "bt.victory",
+            "rar.0",
+            "hit.dagger",
+            "mob.death",
+            "bt.wave",
+            "bt.special",
+            "mob.attack",
+            "hit.dagger",
+            "bt.crit",
+            "hero.hit",
+            "swing.dagger",
+            "hit.dagger",
+            "mob.death",
+            "bt.special",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "swing.dagger",
+            "hit.dagger",
+            "mob.death",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "swing.dagger",
+            "hit.dagger",
+            "mob.death",
+            "bt.wave",
+            "bt.special",
+            "mob.attack",
+            "hit.dagger",
+            "bt.crit",
+            "hero.hit",
+            "bt.special",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "bt.special",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "swing.dagger",
+            "hit.dagger",
+            "bt.crit",
+            "mob.death",
+            "mob.attack",
+            "hit.dagger",
+            "hero.hit",
+            "mob.attack",
+            "hit.dagger"
+          ],
+          "time": 34.380045351473925,
+          "scene": "amb.battle,amb.wx.rain"
+        },
+        "timeline": [
+          {
+            "at": 6341,
+            "active": [],
+            "result": false,
+            "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+          },
+          {
+            "at": 39423.40000000037,
+            "active": [
+              "bt.victory"
+            ],
+            "result": true,
+            "scene": "amb.battle,amb.wx.rain"
+          },
+          {
+            "at": 42896.40000000037,
+            "active": [],
+            "result": true,
+            "scene": "amb.battle,amb.wx.rain"
+          }
+        ],
+        "media": false
+      }
+    },
+    {
+      "name": "breakdown-touch",
+      "ok": true
+    },
+    {
+      "name": "breakdown-return",
+      "ok": true
+    },
+    {
+      "name": "continue-real-next",
+      "ok": true,
+      "actual": {
+        "ref": "1-2",
+        "battle": true
+      }
+    },
+    {
+      "name": "result-music-after-exit",
+      "ok": true,
+      "actual": {
+        "before": [
+          "ui.ach"
+        ],
+        "after": [
+          "hit.dagger",
+          "mob.death"
+        ],
+        "exitScene": "amb.battle,amb.wx.rain,mus.v51.m05_pve_farm",
+        "timeline": [
+          {
+            "at": 6341,
+            "active": [],
+            "result": false,
+            "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+          },
+          {
+            "at": 39423.40000000037,
+            "active": [
+              "bt.victory"
+            ],
+            "result": true,
+            "scene": "amb.battle,amb.wx.rain"
+          },
+          {
+            "at": 42896.40000000037,
+            "active": [],
+            "result": true,
+            "scene": "amb.battle,amb.wx.rain"
+          },
+          {
+            "at": 44976.10000000009,
+            "active": [],
+            "result": false,
+            "scene": "amb.battle,amb.wx.rain"
+          },
+          {
+            "at": 47789.200000000186,
+            "active": [],
+            "result": true,
+            "scene": "amb.battle,amb.wx.rain"
+          },
+          {
+            "at": 47977.5,
+            "active": [],
+            "result": false,
+            "scene": "amb.battle,amb.wx.rain"
+          }
+        ]
+      }
+    },
+    {
+      "name": "opening-music-played",
+      "ok": true,
+      "actual": [
+        {
+          "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+          "event": "kPlay"
+        },
+        {
+          "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+          "event": "kLoad",
+          "url": "http://127.0.0.1:36823/audio/intro.ogg"
+        },
+        {
+          "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+          "event": "kPlay"
+        },
+        {
+          "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+          "event": "kPlay"
+        },
+        {
+          "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+          "event": "kPlay"
+        },
+        {
+          "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+          "event": "kPlay"
+        }
+      ]
+    },
+    {
+      "name": "browser-errors",
+      "ok": true,
+      "actual": []
+    }
+  ],
+  "steps": [
+    ".sv-go",
+    "#tkenter",
+    {
+      "action": "touchscreen coordinates",
+      "selector": "[data-a=\"savas\"]",
+      "x": 46.2421875,
+      "y": 837.1171875,
+      "at": 6323.800000000279
+    },
+    {
+      "action": "touchscreen coordinates",
+      "selector": "#modal [data-a=\"svGo\"]",
+      "x": 238.3984375,
+      "y": 342.75,
+      "at": 7129.100000000093
+    },
+    {
+      "action": "existing stage UI action",
+      "stage": "1-1"
+    },
+    {
+      "action": "touchscreen coordinates",
+      "selector": "[data-a=\"vsStart\"]",
+      "x": 77,
+      "y": 776.6953125,
+      "at": 11775.900000000373
+    },
+    {
+      "action": "touch tap",
+      "selector": "#modal:not([hidden]) .p25bres [data-a=\"repLog\"]",
+      "rect": {
+        "x": 14.375,
+        "y": 438.90625,
+        "width": 44,
+        "height": 168.40625
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#modal [data-a=\"repBack\"]",
+      "rect": {
+        "x": -103.984375,
+        "y": 418.046875,
+        "width": 47,
+        "height": 78.90625
+      }
+    },
+    {
+      "action": "touch tap",
+      "selector": "#modal:not([hidden]) .p25bres .mbtns [data-a=\"next\"]",
+      "rect": {
+        "x": 14.375,
+        "y": 262.734375,
+        "width": 44,
+        "height": 168.40625
+      }
+    }
+  ],
+  "dom": {
+    "result-actions": [
+      [
+        {
+          "selector": "#modal:not([hidden]) .p25bres .mbtns button",
+          "text": "Again",
+          "rect": {
+            "x": 14.375,
+            "y": 86.5625,
+            "width": 44,
+            "height": 168.40625,
+            "top": 86.5625,
+            "right": 58.375,
+            "bottom": 254.96875,
+            "left": 14.375
+          },
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 412,
+            "bottom": 915
+          },
+          "lines": [
+            {
+              "x": 28.671875,
+              "y": 152.9375,
+              "width": 16,
+              "height": 35.640625,
+              "top": 152.9375,
+              "right": 44.671875,
+              "bottom": 188.578125,
+              "left": 28.671875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"p25b k-btn2\" data-a=\"again\">Again</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            16,
+            16,
+            140,
+            140
+          ],
+          "opacity": 1,
+          "overflow": [
+            "hidden",
+            "hidden"
+          ],
+          "disabled": false
+        },
+        {
+          "selector": "#modal:not([hidden]) .p25bres .mbtns button",
+          "text": "Continue",
+          "rect": {
+            "x": 14.375,
+            "y": 262.734375,
+            "width": 44,
+            "height": 168.40625,
+            "top": 262.734375,
+            "right": 58.375,
+            "bottom": 431.140625,
+            "left": 14.375
+          },
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 412,
+            "bottom": 915
+          },
+          "lines": [
+            {
+              "x": 28.671875,
+              "y": 320.203125,
+              "width": 16,
+              "height": 53.453125,
+              "top": 320.203125,
+              "right": 44.671875,
+              "bottom": 373.65625,
+              "left": 28.671875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"p25b k-btn2 k-btn1 on\" data-a=\"next\">Continue</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            16,
+            16,
+            140,
+            140
+          ],
+          "opacity": 1,
+          "overflow": [
+            "hidden",
+            "hidden"
+          ],
+          "disabled": false
+        },
+        {
+          "selector": "#modal:not([hidden]) .p25bres .mbtns button",
+          "text": "Battle breakdown",
+          "rect": {
+            "x": 14.375,
+            "y": 438.90625,
+            "width": 44,
+            "height": 168.40625,
+            "top": 438.90625,
+            "right": 58.375,
+            "bottom": 607.3125,
+            "left": 14.375
+          },
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 412,
+            "bottom": 915
+          },
+          "lines": [
+            {
+              "x": 28.671875,
+              "y": 471.484375,
+              "width": 16,
+              "height": 103.234375,
+              "top": 471.484375,
+              "right": 44.671875,
+              "bottom": 574.71875,
+              "left": 28.671875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"p25b k-btn2\" data-a=\"repLog\">Battle breakdown</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            16,
+            16,
+            140,
+            140
+          ],
+          "opacity": 1,
+          "overflow": [
+            "hidden",
+            "hidden"
+          ],
+          "disabled": false
+        },
+        {
+          "selector": "#modal:not([hidden]) .p25bres .mbtns button",
+          "text": "Mountain Halls of Kragmir",
+          "rect": {
+            "x": 14.375,
+            "y": 615.078125,
+            "width": 44,
+            "height": 213.359375,
+            "top": 615.078125,
+            "right": 58.375,
+            "bottom": 828.4375,
+            "left": 14.375
+          },
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 412,
+            "bottom": 915
+          },
+          "lines": [
+            {
+              "x": 28.671875,
+              "y": 641.78125,
+              "width": 16,
+              "height": 159.9375,
+              "top": 641.78125,
+              "right": 44.671875,
+              "bottom": 801.71875,
+              "left": 28.671875
+            }
+          ],
+          "clipped": [],
+          "hit": true,
+          "hitTarget": "<button class=\"p25b k-btn2\" data-a=\"hub\">Mountain Halls of Kragmir</button>",
+          "visible": true,
+          "scroll": [
+            0,
+            16,
+            16,
+            185,
+            185
+          ],
+          "opacity": 1,
+          "overflow": [
+            "hidden",
+            "hidden"
+          ],
+          "disabled": false
+        }
+      ]
+    ],
+    "breakdown": [
+      [
+        {
+          "selector": "#modal:not([hidden]) .dokum",
+          "text": "Vahran Plain 1 · Small bandicoot\n\nTIME\n18 turns · 3 waves\nDAMAGE DEALT\n432\nDAMAGE TAKEN\n101\nHEALING\n0\nCRITICAL HITS\n2 / 8\nKILLS\n8\nBIGGEST HIT\n74 · Dagger Strike\nSkills used\nDagger Strike ×8 · 432 damage\nDamage dealt\nDamage taken\nHealing\nYou\nDalga Bir\nLv. 1 · 8 kills\n432\n101\n0\nEnemy\nSmall bandicoot ×7\nFell\n88\n358\n0\nElite Small bandicoot\nFell\n13\n74\n0\nDetailed log (turn by turn)\nBack",
+          "rect": {
+            "x": -110.984375,
+            "y": 115.5,
+            "width": 458.984375,
+            "height": 684,
+            "top": 115.5,
+            "right": 348,
+            "bottom": 799.5,
+            "left": -110.984375
+          },
+          "bounds": {
+            "left": 8,
+            "top": 97.5,
+            "right": 404,
+            "bottom": 817.5
+          },
+          "lines": [
+            {
+              "x": 324,
+              "y": 341.21875,
+              "width": 15,
+              "height": 183.546875,
+              "top": 341.21875,
+              "right": 339,
+              "bottom": 524.765625,
+              "left": 324
+            },
+            {
+              "x": 294,
+              "y": 169.078125,
+              "width": 17,
+              "height": 39.21875,
+              "top": 169.078125,
+              "right": 311,
+              "bottom": 208.296875,
+              "left": 294
+            },
+            {
+              "x": 275.15625,
+              "y": 150.75,
+              "width": 17,
+              "height": 75.890625,
+              "top": 150.75,
+              "right": 292.15625,
+              "bottom": 226.640625,
+              "left": 275.15625
+            },
+            {
+              "x": 258.359375,
+              "y": 166.28125,
+              "width": 17,
+              "height": 44.8125,
+              "top": 166.28125,
+              "right": 275.359375,
+              "bottom": 211.09375,
+              "left": 258.359375
+            },
+            {
+              "x": 294,
+              "y": 288.75,
+              "width": 17,
+              "height": 68.671875,
+              "top": 288.75,
+              "right": 311,
+              "bottom": 357.421875,
+              "left": 294
+            },
+            {
+              "x": 276.5,
+              "y": 297.796875,
+              "width": 17,
+              "height": 50.578125,
+              "top": 297.796875,
+              "right": 293.5,
+              "bottom": 348.375,
+              "left": 276.5
+            },
+            {
+              "x": 258,
+              "y": 309.203125,
+              "width": 17,
+              "height": 27.765625,
+              "top": 309.203125,
+              "right": 275,
+              "bottom": 336.96875,
+              "left": 258
+            },
+            {
+              "x": 294,
+              "y": 423.15625,
+              "width": 17,
+              "height": 68.671875,
+              "top": 423.15625,
+              "right": 311,
+              "bottom": 491.828125,
+              "left": 294
+            },
+            {
+              "x": 276.5,
+              "y": 430.703125,
+              "width": 17,
+              "height": 53.578125,
+              "top": 430.703125,
+              "right": 293.5,
+              "bottom": 484.28125,
+              "left": 276.5
+            },
+            {
+              "x": 258,
+              "y": 446.46875,
+              "width": 17,
+              "height": 22.046875,
+              "top": 446.46875,
+              "right": 275,
+              "bottom": 468.515625,
+              "left": 258
+            },
+            {
+              "x": 294,
+              "y": 556.90625,
+              "width": 17,
+              "height": 69.96875,
+              "top": 556.90625,
+              "right": 311,
+              "bottom": 626.875,
+              "left": 294
+            },
+            {
+              "x": 266.75,
+              "y": 587.046875,
+              "width": 17,
+              "height": 9.6875,
+              "top": 587.046875,
+              "right": 283.75,
+              "bottom": 596.734375,
+              "left": 266.75
+            },
+            {
+              "x": 294,
+              "y": 689.375,
+              "width": 17,
+              "height": 73.828125,
+              "top": 689.375,
+              "right": 311,
+              "bottom": 763.203125,
+              "left": 294
+            },
+            {
+              "x": 276.5,
+              "y": 707.734375,
+              "width": 17,
+              "height": 37.09375,
+              "top": 707.734375,
+              "right": 293.5,
+              "bottom": 744.828125,
+              "left": 276.5
+            },
+            {
+              "x": 258,
+              "y": 711.3125,
+              "width": 17,
+              "height": 29.953125,
+              "top": 711.3125,
+              "right": 275,
+              "bottom": 741.265625,
+              "left": 258
+            },
+            {
+              "x": 220.203125,
+              "y": 166.484375,
+              "width": 17,
+              "height": 44.421875,
+              "top": 166.484375,
+              "right": 237.203125,
+              "bottom": 210.90625,
+              "left": 220.203125
+            },
+            {
+              "x": 193.3125,
+              "y": 184.046875,
+              "width": 17,
+              "height": 9.296875,
+              "top": 184.046875,
+              "right": 210.3125,
+              "bottom": 193.34375,
+              "left": 193.3125
+            },
+            {
+              "x": 220.203125,
+              "y": 273.328125,
+              "width": 17,
+              "height": 99.53125,
+              "top": 273.328125,
+              "right": 237.203125,
+              "bottom": 372.859375,
+              "left": 220.203125
+            },
+            {
+              "x": 201.703125,
+              "y": 283.765625,
+              "width": 17,
+              "height": 78.65625,
+              "top": 283.765625,
+              "right": 218.703125,
+              "bottom": 362.421875,
+              "left": 201.703125
+            },
+            {
+              "x": 184.90625,
+              "y": 302.65625,
+              "width": 17,
+              "height": 40.859375,
+              "top": 302.65625,
+              "right": 201.90625,
+              "bottom": 343.515625,
+              "left": 184.90625
+            },
+            {
+              "x": 154.109375,
+              "y": 425.4375,
+              "width": 15,
+              "height": 64.109375,
+              "top": 425.4375,
+              "right": 169.109375,
+              "bottom": 489.546875,
+              "left": 154.109375
+            },
+            {
+              "x": 129.109375,
+              "y": 134.5,
+              "width": 17,
+              "height": 94.46875,
+              "top": 134.5,
+              "right": 146.109375,
+              "bottom": 228.96875,
+              "left": 129.109375
+            },
+            {
+              "x": 129.109375,
+              "y": 228.96875,
+              "width": 17,
+              "height": 117.25,
+              "top": 228.96875,
+              "right": 146.109375,
+              "bottom": 346.21875,
+              "left": 129.109375
+            },
+            {
+              "x": 103.109375,
+              "y": 137.5,
+              "width": 14,
+              "height": 74.828125,
+              "top": 137.5,
+              "right": 117.109375,
+              "bottom": 212.328125,
+              "left": 103.109375
+            },
+            {
+              "x": 103.109375,
+              "y": 235.328125,
+              "width": 14,
+              "height": 77.734375,
+              "top": 235.328125,
+              "right": 117.109375,
+              "bottom": 313.0625,
+              "left": 103.109375
+            },
+            {
+              "x": 103.109375,
+              "y": 336.0625,
+              "width": 14,
+              "height": 41.671875,
+              "top": 336.0625,
+              "right": 117.109375,
+              "bottom": 377.734375,
+              "left": 103.109375
+            },
+            {
+              "x": 76.109375,
+              "y": 276.25,
+              "width": 16,
+              "height": 24.484375,
+              "top": 276.25,
+              "right": 92.109375,
+              "bottom": 300.734375,
+              "left": 76.109375
+            },
+            {
+              "x": 56.765625,
+              "y": 201.046875,
+              "width": 15,
+              "height": 52.90625,
+              "top": 201.046875,
+              "right": 71.765625,
+              "bottom": 253.953125,
+              "left": 56.765625
+            },
+            {
+              "x": 39.96875,
+              "y": 187.359375,
+              "width": 17,
+              "height": 80.28125,
+              "top": 187.359375,
+              "right": 56.96875,
+              "bottom": 267.640625,
+              "left": 39.96875
+            },
+            {
+              "x": 58.109375,
+              "y": 416.375,
+              "width": 17,
+              "height": 27.125,
+              "top": 416.375,
+              "right": 75.109375,
+              "bottom": 443.5,
+              "left": 58.109375
+            },
+            {
+              "x": 47.109375,
+              "y": 416.375,
+              "width": 17,
+              "height": 27.125,
+              "top": 416.375,
+              "right": 64.109375,
+              "bottom": 443.5,
+              "left": 47.109375
+            },
+            {
+              "x": 36.109375,
+              "y": 434.453125,
+              "width": 17,
+              "height": 9.046875,
+              "top": 434.453125,
+              "right": 53.109375,
+              "bottom": 443.5,
+              "left": 36.109375
+            },
+            {
+              "x": 76.109375,
+              "y": 604.578125,
+              "width": 16,
+              "height": 43.84375,
+              "top": 604.578125,
+              "right": 92.109375,
+              "bottom": 648.421875,
+              "left": 76.109375
+            },
+            {
+              "x": 56.765625,
+              "y": 508.734375,
+              "width": 15,
+              "height": 113.53125,
+              "top": 508.734375,
+              "right": 71.765625,
+              "bottom": 622.265625,
+              "left": 56.765625
+            },
+            {
+              "x": 39.96875,
+              "y": 553.390625,
+              "width": 17,
+              "height": 24.203125,
+              "top": 553.390625,
+              "right": 56.96875,
+              "bottom": 577.59375,
+              "left": 39.96875
+            },
+            {
+              "x": 58.109375,
+              "y": 763.421875,
+              "width": 17,
+              "height": 18.078125,
+              "top": 763.421875,
+              "right": 75.109375,
+              "bottom": 781.5,
+              "left": 58.109375
+            },
+            {
+              "x": 47.109375,
+              "y": 754.375,
+              "width": 17,
+              "height": 27.125,
+              "top": 754.375,
+              "right": 64.109375,
+              "bottom": 781.5,
+              "left": 47.109375
+            },
+            {
+              "x": 36.109375,
+              "y": 772.453125,
+              "width": 17,
+              "height": 9.046875,
+              "top": 772.453125,
+              "right": 53.109375,
+              "bottom": 781.5,
+              "left": 36.109375
+            },
+            {
+              "x": 20.109375,
+              "y": 534.828125,
+              "width": 15,
+              "height": 61.328125,
+              "top": 534.828125,
+              "right": 35.109375,
+              "bottom": 596.15625,
+              "left": 20.109375
+            },
+            {
+              "x": 6.3125,
+              "y": 535.453125,
+              "width": 15,
+              "height": 60.09375,
+              "top": 535.453125,
+              "right": 21.3125,
+              "bottom": 595.546875,
+              "left": 6.3125
+            },
+            {
+              "x": -10.484375,
+              "y": 553.390625,
+              "width": 17,
+              "height": 24.203125,
+              "top": 553.390625,
+              "right": 6.515625,
+              "bottom": 577.59375,
+              "left": -10.484375
+            },
+            {
+              "x": 14.5625,
+              "y": 763.421875,
+              "width": 17,
+              "height": 18.078125,
+              "top": 763.421875,
+              "right": 31.5625,
+              "bottom": 781.5,
+              "left": 14.5625
+            },
+            {
+              "x": 3.5625,
+              "y": 763.421875,
+              "width": 17,
+              "height": 18.078125,
+              "top": 763.421875,
+              "right": 20.5625,
+              "bottom": 781.5,
+              "left": 3.5625
+            },
+            {
+              "x": -7.4375,
+              "y": 772.453125,
+              "width": 17,
+              "height": 9.046875,
+              "top": 772.453125,
+              "right": 9.5625,
+              "bottom": 781.5,
+              "left": -7.4375
+            },
+            {
+              "x": -46.984375,
+              "y": 137.203125,
+              "width": 15,
+              "height": 152.109375,
+              "top": 137.203125,
+              "right": -31.984375,
+              "bottom": 289.3125,
+              "left": -46.984375
+            },
+            {
+              "x": -75.984375,
+              "y": 388.59375,
+              "width": 14,
+              "height": 137.796875,
+              "top": 388.59375,
+              "right": -61.984375,
+              "bottom": 526.390625,
+              "left": -75.984375
+            },
+            {
+              "x": -99.5,
+              "y": 142.5,
+              "width": 15,
+              "height": 447.640625,
+              "top": 142.5,
+              "right": -84.5,
+              "bottom": 590.140625,
+              "left": -99.5
+            },
+            {
+              "x": -120.6875,
+              "y": 142.5,
+              "width": 15,
+              "height": 416.703125,
+              "top": 142.5,
+              "right": -105.6875,
+              "bottom": 559.203125,
+              "left": -120.6875
+            },
+            {
+              "x": -144.875,
+              "y": 388.515625,
+              "width": 14,
+              "height": 137.96875,
+              "top": 388.515625,
+              "right": -130.875,
+              "bottom": 526.484375,
+              "left": -144.875
+            },
+            {
+              "x": -168.390625,
+              "y": 142.5,
+              "width": 15,
+              "height": 384.375,
+              "top": 142.5,
+              "right": -153.390625,
+              "bottom": 526.875,
+              "left": -168.390625
+            },
+            {
+              "x": -189.578125,
+              "y": 142.5,
+              "width": 15,
+              "height": 417.34375,
+              "top": 142.5,
+              "right": -174.578125,
+              "bottom": 559.84375,
+              "left": -189.578125
+            },
+            {
+              "x": -210.765625,
+              "y": 142.5,
+              "width": 15,
+              "height": 343.65625,
+              "top": 142.5,
+              "right": -195.765625,
+              "bottom": 486.15625,
+              "left": -210.765625
+            },
+            {
+              "x": -231.953125,
+              "y": 142.5,
+              "width": 15,
+              "height": 329.890625,
+              "top": 142.5,
+              "right": -216.953125,
+              "bottom": 472.390625,
+              "left": -231.953125
+            },
+            {
+              "x": -253.140625,
+              "y": 142.5,
+              "width": 15,
+              "height": 418.296875,
+              "top": 142.5,
+              "right": -238.140625,
+              "bottom": 560.796875,
+              "left": -253.140625
+            },
+            {
+              "x": -274.328125,
+              "y": 142.5,
+              "width": 15,
+              "height": 329.890625,
+              "top": 142.5,
+              "right": -259.328125,
+              "bottom": 472.390625,
+              "left": -274.328125
+            },
+            {
+              "x": -295.515625,
+              "y": 142.5,
+              "width": 15,
+              "height": 419.375,
+              "top": 142.5,
+              "right": -280.515625,
+              "bottom": 561.875,
+              "left": -295.515625
+            },
+            {
+              "x": -319.703125,
+              "y": 388.40625,
+              "width": 14,
+              "height": 138.1875,
+              "top": 388.40625,
+              "right": -305.703125,
+              "bottom": 526.59375,
+              "left": -319.703125
+            },
+            {
+              "x": -343.21875,
+              "y": 142.5,
+              "width": 15,
+              "height": 388.078125,
+              "top": 142.5,
+              "right": -328.21875,
+              "bottom": 530.578125,
+              "left": -343.21875
+            },
+            {
+              "x": -364.40625,
+              "y": 142.5,
+              "width": 15,
+              "height": 346.296875,
+              "top": 142.5,
+              "right": -349.40625,
+              "bottom": 488.796875,
+              "left": -364.40625
+            },
+            {
+              "x": -385.59375,
+              "y": 142.5,
+              "width": 15,
+              "height": 368.546875,
+              "top": 142.5,
+              "right": -370.59375,
+              "bottom": 511.046875,
+              "left": -385.59375
+            },
+            {
+              "x": -406.78125,
+              "y": 142.5,
+              "width": 15,
+              "height": 473.09375,
+              "top": 142.5,
+              "right": -391.78125,
+              "bottom": 615.59375,
+              "left": -406.78125
+            },
+            {
+              "x": -427.96875,
+              "y": 142.5,
+              "width": 15,
+              "height": 332.875,
+              "top": 142.5,
+              "right": -412.96875,
+              "bottom": 475.375,
+              "left": -427.96875
+            },
+            {
+              "x": -449.15625,
+              "y": 142.5,
+              "width": 15,
+              "height": 334.625,
+              "top": 142.5,
+              "right": -434.15625,
+              "bottom": 477.125,
+              "left": -449.15625
+            },
+            {
+              "x": -470.34375,
+              "y": 142.5,
+              "width": 15,
+              "height": 422.296875,
+              "top": 142.5,
+              "right": -455.34375,
+              "bottom": 564.796875,
+              "left": -470.34375
+            },
+            {
+              "x": -491.53125,
+              "y": 142.5,
+              "width": 15,
+              "height": 333.796875,
+              "top": 142.5,
+              "right": -476.53125,
+              "bottom": 476.296875,
+              "left": -491.53125
+            },
+            {
+              "x": -512.71875,
+              "y": 142.5,
+              "width": 15,
+              "height": 424.703125,
+              "top": 142.5,
+              "right": -497.71875,
+              "bottom": 567.203125,
+              "left": -512.71875
+            },
+            {
+              "x": -536.90625,
+              "y": 408.859375,
+              "width": 14,
+              "height": 97.265625,
+              "top": 408.859375,
+              "right": -522.90625,
+              "bottom": 506.125,
+              "left": -536.90625
+            },
+            {
+              "x": -89.984375,
+              "y": 438.046875,
+              "width": 19,
+              "height": 38.90625,
+              "top": 438.046875,
+              "right": -70.984375,
+              "bottom": 476.953125,
+              "left": -89.984375
+            }
+          ],
+          "clipped": [
+            {
+              "x": 6.3125,
+              "y": 535.453125,
+              "width": 15,
+              "height": 60.09375,
+              "top": 535.453125,
+              "right": 21.3125,
+              "bottom": 595.546875,
+              "left": 6.3125
+            },
+            {
+              "x": -10.484375,
+              "y": 553.390625,
+              "width": 17,
+              "height": 24.203125,
+              "top": 553.390625,
+              "right": 6.515625,
+              "bottom": 577.59375,
+              "left": -10.484375
+            },
+            {
+              "x": 3.5625,
+              "y": 763.421875,
+              "width": 17,
+              "height": 18.078125,
+              "top": 763.421875,
+              "right": 20.5625,
+              "bottom": 781.5,
+              "left": 3.5625
+            },
+            {
+              "x": -7.4375,
+              "y": 772.453125,
+              "width": 17,
+              "height": 9.046875,
+              "top": 772.453125,
+              "right": 9.5625,
+              "bottom": 781.5,
+              "left": -7.4375
+            },
+            {
+              "x": -46.984375,
+              "y": 137.203125,
+              "width": 15,
+              "height": 152.109375,
+              "top": 137.203125,
+              "right": -31.984375,
+              "bottom": 289.3125,
+              "left": -46.984375
+            },
+            {
+              "x": -75.984375,
+              "y": 388.59375,
+              "width": 14,
+              "height": 137.796875,
+              "top": 388.59375,
+              "right": -61.984375,
+              "bottom": 526.390625,
+              "left": -75.984375
+            },
+            {
+              "x": -99.5,
+              "y": 142.5,
+              "width": 15,
+              "height": 447.640625,
+              "top": 142.5,
+              "right": -84.5,
+              "bottom": 590.140625,
+              "left": -99.5
+            },
+            {
+              "x": -120.6875,
+              "y": 142.5,
+              "width": 15,
+              "height": 416.703125,
+              "top": 142.5,
+              "right": -105.6875,
+              "bottom": 559.203125,
+              "left": -120.6875
+            },
+            {
+              "x": -144.875,
+              "y": 388.515625,
+              "width": 14,
+              "height": 137.96875,
+              "top": 388.515625,
+              "right": -130.875,
+              "bottom": 526.484375,
+              "left": -144.875
+            },
+            {
+              "x": -168.390625,
+              "y": 142.5,
+              "width": 15,
+              "height": 384.375,
+              "top": 142.5,
+              "right": -153.390625,
+              "bottom": 526.875,
+              "left": -168.390625
+            },
+            {
+              "x": -189.578125,
+              "y": 142.5,
+              "width": 15,
+              "height": 417.34375,
+              "top": 142.5,
+              "right": -174.578125,
+              "bottom": 559.84375,
+              "left": -189.578125
+            },
+            {
+              "x": -210.765625,
+              "y": 142.5,
+              "width": 15,
+              "height": 343.65625,
+              "top": 142.5,
+              "right": -195.765625,
+              "bottom": 486.15625,
+              "left": -210.765625
+            },
+            {
+              "x": -231.953125,
+              "y": 142.5,
+              "width": 15,
+              "height": 329.890625,
+              "top": 142.5,
+              "right": -216.953125,
+              "bottom": 472.390625,
+              "left": -231.953125
+            },
+            {
+              "x": -253.140625,
+              "y": 142.5,
+              "width": 15,
+              "height": 418.296875,
+              "top": 142.5,
+              "right": -238.140625,
+              "bottom": 560.796875,
+              "left": -253.140625
+            },
+            {
+              "x": -274.328125,
+              "y": 142.5,
+              "width": 15,
+              "height": 329.890625,
+              "top": 142.5,
+              "right": -259.328125,
+              "bottom": 472.390625,
+              "left": -274.328125
+            },
+            {
+              "x": -295.515625,
+              "y": 142.5,
+              "width": 15,
+              "height": 419.375,
+              "top": 142.5,
+              "right": -280.515625,
+              "bottom": 561.875,
+              "left": -295.515625
+            },
+            {
+              "x": -319.703125,
+              "y": 388.40625,
+              "width": 14,
+              "height": 138.1875,
+              "top": 388.40625,
+              "right": -305.703125,
+              "bottom": 526.59375,
+              "left": -319.703125
+            },
+            {
+              "x": -343.21875,
+              "y": 142.5,
+              "width": 15,
+              "height": 388.078125,
+              "top": 142.5,
+              "right": -328.21875,
+              "bottom": 530.578125,
+              "left": -343.21875
+            },
+            {
+              "x": -364.40625,
+              "y": 142.5,
+              "width": 15,
+              "height": 346.296875,
+              "top": 142.5,
+              "right": -349.40625,
+              "bottom": 488.796875,
+              "left": -364.40625
+            },
+            {
+              "x": -385.59375,
+              "y": 142.5,
+              "width": 15,
+              "height": 368.546875,
+              "top": 142.5,
+              "right": -370.59375,
+              "bottom": 511.046875,
+              "left": -385.59375
+            },
+            {
+              "x": -406.78125,
+              "y": 142.5,
+              "width": 15,
+              "height": 473.09375,
+              "top": 142.5,
+              "right": -391.78125,
+              "bottom": 615.59375,
+              "left": -406.78125
+            },
+            {
+              "x": -427.96875,
+              "y": 142.5,
+              "width": 15,
+              "height": 332.875,
+              "top": 142.5,
+              "right": -412.96875,
+              "bottom": 475.375,
+              "left": -427.96875
+            },
+            {
+              "x": -449.15625,
+              "y": 142.5,
+              "width": 15,
+              "height": 334.625,
+              "top": 142.5,
+              "right": -434.15625,
+              "bottom": 477.125,
+              "left": -449.15625
+            },
+            {
+              "x": -470.34375,
+              "y": 142.5,
+              "width": 15,
+              "height": 422.296875,
+              "top": 142.5,
+              "right": -455.34375,
+              "bottom": 564.796875,
+              "left": -470.34375
+            },
+            {
+              "x": -491.53125,
+              "y": 142.5,
+              "width": 15,
+              "height": 333.796875,
+              "top": 142.5,
+              "right": -476.53125,
+              "bottom": 476.296875,
+              "left": -491.53125
+            },
+            {
+              "x": -512.71875,
+              "y": 142.5,
+              "width": 15,
+              "height": 424.703125,
+              "top": 142.5,
+              "right": -497.71875,
+              "bottom": 567.203125,
+              "left": -512.71875
+            },
+            {
+              "x": -536.90625,
+              "y": 408.859375,
+              "width": 14,
+              "height": 97.265625,
+              "top": 408.859375,
+              "right": -522.90625,
+              "bottom": 506.125,
+              "left": -536.90625
+            },
+            {
+              "x": -89.984375,
+              "y": 438.046875,
+              "width": 19,
+              "height": 38.90625,
+              "top": 438.046875,
+              "right": -70.984375,
+              "bottom": 476.953125,
+              "left": -89.984375
+            }
+          ],
+          "hit": true,
+          "hitTarget": "<div class=\"in dokum\"><p class=\"mut\">Vahran Plain 1 · Small bandicoot</p><div class=\"dk-tiles\"><div class=\"dk-t\"><small>Time</small><b>18 turns · 3 waves</b></div><div class=\"dk-t\"",
+          "visible": true,
+          "scroll": [
+            0,
+            457,
+            457,
+            682,
+            682
+          ],
+          "opacity": 1,
+          "overflow": [
+            "visible",
+            "visible"
+          ],
+          "disabled": false
+        }
+      ]
+    ]
+  },
+  "assets": {
+    "/": 200,
+    "/css/pk-stil-550c14cc12.css": {
+      "status": 200,
+      "sha256": "550c14cc12e6fbcb84ed9f5db90fe2f33113b0e7dc9ecc2d7b5c1dd895c37171"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/js/i18n/en-ui.js": {
+      "status": 200,
+      "sha256": "9df28ea8deaf01387d525e6ec8247e2f3e9db933303f163fdd58709c25d0059b"
+    },
+    "/js/i18n/en-content.js": {
+      "status": 200,
+      "sha256": "2f8bbfb876b70f38887d647536749e1058a49ee48defb412f9cb2c71ecb4a847"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/hub2d-grafik5-veri.js": {
+      "status": 200,
+      "sha256": "9b5dd0533f87b7cb714e86c3b86f19d6f59b60d53c5c9a5aaf9a0c87ebac44ab"
+    },
+    "/js/p23-anaekran-png.js": {
+      "status": 200,
+      "sha256": "bb4bf222fc2e7641ef35877cf9fbdceac1f5d989c7aacffc975e23f7c053e875"
+    },
+    "/js/p23-giris-png.js": {
+      "status": 200,
+      "sha256": "11b874b4dc0c857f1c643d21f265740d325368ddb62d78ebdcf98cde6771cdb5"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    },
+    "/vendor/three/build/three.module.min.js": {
+      "status": 200,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    "/js/pk-oyun-ef64b7020c.js": {
+      "status": 200,
+      "sha256": "ef64b7020ce2bd3e872a62eead0cf2eb9bb5080e12db372e6cb835774019c08f"
+    },
+    "/js/amblem-glif-png.js": {
+      "status": 200,
+      "sha256": "294fa16e603ed1fcef6cfc020c9ffdc82b18b9fb536a643009d37f5a3cad1672"
+    },
+    "/css/pk-karakter-87dfed2f6d.css": {
+      "status": 200,
+      "sha256": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d"
+    },
+    "/img/ik/kar/sancak.warrior.f.webp": {
+      "status": 200,
+      "sha256": "9f08d6f7e728967b4c80410783e0efa489d3632a39dd608c760e7879a0dc5131"
+    },
+    "/img/ik/kar/yuz.sancak.f.0.webp": {
+      "status": 200,
+      "sha256": "d137d7812a1012b78061b9d4556d51a004249fcde1faa262bbf80cb1d96ee1dd"
+    },
+    "/img/ik/kar/yuz.sancak.f.1.webp": {
+      "status": 200,
+      "sha256": "1514c7e759defa86945c094a1876efe046771b2c6bbdb26b43cdba0c0dab62ec"
+    },
+    "/img/ik/kar/yuz.sancak.f.2.webp": {
+      "status": 200,
+      "sha256": "527c06132988a464e3d4304ecdfaa9e07b14aa3aba3d71c3c09408b2e6645576"
+    },
+    "/img/ik/kar/yuz.sancak.f.3.webp": {
+      "status": 200,
+      "sha256": "c9dd19354bde688da9edb1d73f14449edcfbba4282f0c38808dd8bae538638d7"
+    },
+    "/img/ik/kar/yuz.sancak.f.4.webp": {
+      "status": 200,
+      "sha256": "00daf6f409bf180cba9a7a992433d0dd3fcc007775a38aa5d0fb7706025cffa8"
+    },
+    "/sahneler/karakter_secim_elentha.webp": {
+      "status": 200,
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b"
+    },
+    "/js/p25-a-png.js": {
+      "status": 200,
+      "sha256": "71ffca181155b61afeb1393c61d697bb01f8ca8e0e386af134d513e343aa7685"
+    },
+    "/fonts/cinzel-latin-900-normal.woff2": {
+      "status": 200,
+      "sha256": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+    },
+    "/fonts/cinzel-latin-ext-900-normal.woff2": {
+      "status": 200,
+      "sha256": "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0"
+    },
+    "/img/ik/kar/ocak.rogue.m.webp": {
+      "status": 200,
+      "sha256": "81e6c54023179ba5fce03a3eb47bc152eac1049558b4c2711a9b288df9bd90be"
+    },
+    "/img/ik/kar/yuz.ocak.m.1.webp": {
+      "status": 200,
+      "sha256": "10c05484398ee5e7be2cdf66b99ebf0e021f67f46cd6947a30e13e6bc61a8b47"
+    },
+    "/sahneler/karakter_secim_kragmir.webp": {
+      "status": 200,
+      "sha256": "0df90ae89617a4bbbb7be534d1f4cc8c5222801cef090eb1ca935f73fe830802"
+    },
+    "/img/portraits.json": {
+      "status": 200,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "http://127.0.0.1:36823/a06cc9c4-34f1-42bb-bd0d-7368ca1c977b": 206,
+    "/audio/intro.ogg": {
+      "status": 200,
+      "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9"
+    },
+    "http://127.0.0.1:36823/d093754c-95f0-4708-b656-52d1a14102a2": 200,
+    "/audio/v51/amb/amb_kragmir_gunduz.ogg": {
+      "status": 200,
+      "sha256": "6edccb6e0291f2b964b4b162a18aba43bafadaa3c38b4bade44e0f3b220fbde5"
+    },
+    "/audio/v51/amb/amb_hava_yagmur.ogg": {
+      "status": 200,
+      "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b"
+    },
+    "/audio/v51/muzik/m02_kragmir_baskent.ogg": {
+      "status": 200,
+      "sha256": "3c7cb8a28f607bdd7aa0129ce83da91d985ec73682dafc77adc41fa45246dea8"
+    },
+    "/sahneler/baskent_kragmir.webp": {
+      "status": 200,
+      "sha256": "9cd882fd7ce2973d9fc60b87fffcfdcd0b62d8eef556def695e0c3bb08915e6a"
+    },
+    "/img/ik/portre/rogue.ocak.webp": {
+      "status": 200,
+      "sha256": "32b742b68d8a84ac3eae163c47f6ccb57d2402f3ac1fab0f9bd8134eb611920f"
+    },
+    "/js/p23-sehir2-ocak.js": {
+      "status": 200,
+      "sha256": "43143d6fdb5c151d4b4f2ccd9a5e82397f4bdc995272f5cdc6c3442d5b39bd24"
+    },
+    "/js/v51-hud21-ocak.js": {
+      "status": 200,
+      "sha256": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f"
+    },
+    "/js/p34-katman-png.js": {
+      "status": 200,
+      "sha256": "b47ee7440b60016e7a94da6953fdf7eebe8ce702144aaf0fd11f60c6c7cd82ae"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/fonts/inter-latin-600-normal.woff2": {
+      "status": 200,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "/fonts/inter-latin-ext-800-normal.woff2": {
+      "status": 200,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e"
+    },
+    "/fonts/inter-latin-ext-600-normal.woff2": {
+      "status": 200,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "/img/ik/kd-ocak.bin": {
+      "status": 200,
+      "sha256": "6743280845387a8c60d96c237344fe84ead34c93e1ed8446afdeddd0491fb536"
+    },
+    "/img/ik/kd-ortak.bin": {
+      "status": 200,
+      "sha256": "c48f87d8d8f2e5acf13ba5f91e4c3fb3890777d91d7f98ec9f9608043e796d3b"
+    },
+    "/css/pk-gorsel-6e73246f00.css": {
+      "status": 200,
+      "sha256": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71"
+    },
+    "http://127.0.0.1:36823/29726c74-ab1e-4557-9051-9e8b2742036f": 200,
+    "/img/p35/kragmir_panel_frame_9slice.webp": {
+      "status": 200,
+      "sha256": "3d0cd7226154577114c642d9e8ed6e60fb5fec5a27d9c1e0e73efd378e5a357a"
+    },
+    "/img/p35/btn_close_kragmir.webp": {
+      "status": 200,
+      "sha256": "8ea0f88694350a98fc3f37554bcfa3033500d17ed7ef9cfc76244b9333731741"
+    },
+    "/img/p27/card_hizli_av.webp": {
+      "status": 200,
+      "sha256": "a7a13a17fcb872a401a7cf1c049aaca21babaa5b267c9413dde9ef707b40843c"
+    },
+    "/img/p27/card_sefer.webp": {
+      "status": 200,
+      "sha256": "b2a23e8a6c55103c2889c6ec8943ff2628b907dc5f1d22b58c23cec85a103f63"
+    },
+    "/img/p27/card_meydan.webp": {
+      "status": 200,
+      "sha256": "98a8bb2015b2c89db70077bf1cce2c036934d54aba7a444df38584ae416ceeae"
+    },
+    "/img/p27/card_san_divani.webp": {
+      "status": 200,
+      "sha256": "bedae92200a8e99bc0948c8f81a13c342ad486670022888bf414ca3a87392d29"
+    },
+    "/audio/v51/sfx.ogg": {
+      "status": 200,
+      "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8"
+    },
+    "http://127.0.0.1:36823/d2677607-d633-4f3c-9060-6650c5dd8cf5": 200,
+    "http://127.0.0.1:36823/9f05a581-c2b9-4ab6-b438-ae177690865f": 200,
+    "http://127.0.0.1:36823/50875ec8-2f43-401b-8a06-9f805001e333": 200,
+    "/img/p35/kragmir_header_ribbon.webp": {
+      "status": 200,
+      "sha256": "23e31f45b4133fbc2da0b25f35f70ebcaaa26cb09eafa68075d2338fe19752ef"
+    },
+    "/img/p35/tab_kragmir_active.webp": {
+      "status": 200,
+      "sha256": "55161826201b6167e7df8df48b715a2604f4791e0d3c2a94cd2add32bb385944"
+    },
+    "/img/p35/tab_inactive.webp": {
+      "status": 200,
+      "sha256": "bfc23ba783add095955447916b0e2e6e827096e37e6b5f75c9b7b6025de1ec31"
+    },
+    "/sahneler/diyar_haritasi.webp": {
+      "status": 200,
+      "sha256": "8cce56a4e6ade4c93a29f79fa7a532642b261be23f2796f61e0a39f438d1ced6"
+    },
+    "http://127.0.0.1:36823/8e298118-ca08-489e-a48b-ca145564038e": 200,
+    "http://127.0.0.1:36823/9918dfc6-9f27-465f-b3ac-92b9e4f366e6": 200,
+    "/img/p35/hud_nameplate_pill.webp": {
+      "status": 200,
+      "sha256": "71011737f6ced255fe68480e12543145ab954e73ebefbf7e57b438dae630e224"
+    },
+    "http://127.0.0.1:36823/46fb7d2f-fc1a-4627-9b7a-aaa37ce36923": 200,
+    "http://127.0.0.1:36823/35602b53-e45c-4dbf-b38f-22ca4a3d7fe2": 200,
+    "/js/p26-savas-png.js": {
+      "status": 200,
+      "sha256": "29a7b5abeaf0a7e4a28cfcb549781afe41e6e3bdf9e544aefd7085a9c1e5a218"
+    },
+    "/fonts/cinzel-latin-ext-700-normal.woff2": {
+      "status": 200,
+      "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+    },
+    "/js/b2d-y1.js": {
+      "status": 200,
+      "sha256": "8273610d523067323383b6fa121c021ef31ded3ea6517a829dd88a8dd483aa54"
+    },
+    "/models/glb-paket.js": {
+      "status": 200,
+      "sha256": "b9196c9c4bebe13278dacce2a86a52ffe8905fde7fac44f861340b37689a7f58"
+    },
+    "http://127.0.0.1:36823/f5476528-eb05-4755-ae15-ceaf821b935f": 200,
+    "/img/p27/vs_bg_ally.webp": {
+      "status": 200,
+      "sha256": "26bfe68458e1bac4cc81fca2acc8df5d9ac97d9721fea39a34179a95f9732dd5"
+    },
+    "http://127.0.0.1:36823/968a8ca8-ea6a-4059-bf76-1cc6278d6d94": 200,
+    "/img/ik/p24/k_ocak_card_frame_1.webp": {
+      "status": 200,
+      "sha256": "1f36c540b16f8f93732549d7e65409475312a5ab98bf7f5eba21c850fccc4566"
+    },
+    "http://127.0.0.1:36823/823c1bc0-dbed-410b-8a70-9efa957d4067": 200,
+    "http://127.0.0.1:36823/dea2ace6-8638-4f4f-b142-62932fae7322": 200,
+    "/img/p27/vs_bg_enemy.webp": {
+      "status": 200,
+      "sha256": "66061e15153dd527a76c2d7b7ad2eba8cc6f0318b74d934613e2eee67dc8e229"
+    },
+    "/img/ik/p24/k_ocak_card_frame_2.webp": {
+      "status": 200,
+      "sha256": "3f9b797e849e5946c021e5ffc3772a152b68dfa8ddd700cc26358990954a169f"
+    },
+    "/img/p35/btn_neutral_secondary.webp": {
+      "status": 200,
+      "sha256": "60f9d2bbbcbff76941c51719ed95831d642934e6be2f23cd78fce4d52a8e3f79"
+    },
+    "/img/p35/btn_kragmir_primary.webp": {
+      "status": 200,
+      "sha256": "6a0f3792b78ecfd2a4ea36d7e5cc97105b124ce9a817f5bf7cfcdeba59dce547"
+    },
+    "/img/p27/vs_amblem.webp": {
+      "status": 200,
+      "sha256": "5c4c56d7c5fc0678d03e86751863e2659eb5a6b8d57e62c5ed6d368eb089bda6"
+    },
+    "/sahneler/savas_vahran_ovasi.webp": {
+      "status": 200,
+      "sha256": "3be7d7e6eb8b2ce0a36b68f5e777819e6458f236f39ad8214f8489cdf07949e4"
+    },
+    "/js/b2d-ocak-y.js": {
+      "status": 200,
+      "sha256": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c"
+    },
+    "/js/b2d-ocak-k-suikastci-erkek.js": {
+      "status": 200,
+      "sha256": "ce5a2bac49dd272f0f972e54f5f1890fa009a1c6e29593c16f539020edeaf01f"
+    },
+    "/js/b2d-ocak-k-suikastci-kadin.js": {
+      "status": 200,
+      "sha256": "3458b7fa1d402f47943626e8d5c85a4a51294cfc4890a567b851fef530967355"
+    },
+    "/img/ik/p24/k_ocak_anvil_ring.webp": {
+      "status": 200,
+      "sha256": "38099a4c06659938db64bcdd4ad7ba41bed583cd64d581d51445932933ec0668"
+    },
+    "http://127.0.0.1:36823/3d2f4672-01fd-4d86-a387-10098d7f420e": 200,
+    "http://127.0.0.1:36823/4b9424ba-2d69-4001-b1b3-7f8803d33fee": 200,
+    "http://127.0.0.1:36823/bf1c1d8b-ff4f-45cc-810f-d0a285711bc4": 200,
+    "/img/ik/gorsel-y-temel.bin": {
+      "status": 200,
+      "sha256": "382de3a339e1e62af915607a42d079689ac654cc4165264bb90928d7f877610b"
+    },
+    "/audio/v51/amb/amb_acik_dunya_kesif.ogg": {
+      "status": 200,
+      "sha256": "18d6b0c51f0e70826e60a70b199e5269b7f34ff33e3335f57d24421e3fc949fd"
+    },
+    "/js/esya-png-veri.js": {
+      "status": 200,
+      "sha256": "7c14b64567376b05720d43eec1d4bc9ec346f70b4fecf47a19affa0356f65015"
+    },
+    "/audio/v51/muzik/m05_pve_farm.ogg": {
+      "status": 200,
+      "sha256": "c37ff931c6dc66429fa186b006a7d185621d241e730dafa479cea64b53732b5e"
+    },
+    "http://127.0.0.1:36823/ef9c45c1-465e-43d3-8c67-1535740c755e": 200,
+    "http://127.0.0.1:36823/29e07600-cc85-4404-8ff7-631d73dc8da5": 200,
+    "http://127.0.0.1:36823/c4f0024b-049f-4d23-a35b-35f04af807fd": 200,
+    "http://127.0.0.1:36823/634b570b-9945-44e2-a0ad-4146db3fad64": 200,
+    "http://127.0.0.1:36823/e2416c76-7e50-45db-a41e-0d28afd35a60": 200,
+    "http://127.0.0.1:36823/17e02819-c19f-4114-8e92-02d3f3108d8d": 200,
+    "/sahneler/savas_sonuc_arkaplan.webp": {
+      "status": 200,
+      "sha256": "bd6acfc8c13337b076939042c780552390c087eaecd0b8ea38fcddfb76e89de7"
+    },
+    "/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp": {
+      "status": 200,
+      "sha256": "d0d4ca42e62875b89062b338cfda5f20f34b23a67364e374659bcd9ee3c2bcd9"
+    },
+    "/img/p35/b3/Ortak_zafer_yildiz_dolu.webp": {
+      "status": 200,
+      "sha256": "b04290f1f5319f1ab20be89ee53b82c8c6c41bf6e3033dffe7036ebc12ea2355"
+    },
+    "/img/p35/b3/Kragmir_odul_karti_v5_9slice.webp": {
+      "status": 200,
+      "sha256": "de436e0fa8d0c097cda0c402e779123ceedb07e635efcd0840db1a05df088c12"
+    },
+    "/img/p35/slot_rarity_standart.webp": {
+      "status": 200,
+      "sha256": "9ea853d26ed9792353a76e07a5458aa87e20981d906ab5907052cb177889f98c"
+    },
+    "/audio/v51/muzik/s03_seviye_atlama.ogg": {
+      "status": 200,
+      "sha256": "7c9064c85ec7d99bf81057703b4258d2ac24f08e5e785f10d8f36ec4b0a22c7c"
+    },
+    "/audio/v51/muzik/s01_zafer.ogg": {
+      "status": 200,
+      "sha256": "968ba2a95cfccd667cd9438e1990e39b3675c89e4dde6b847229c7d540ef8bc3"
+    },
+    "/js/esya2.js": {
+      "status": 200,
+      "sha256": "c22c9842f225e29e554e6c0782c613ca7bb96b1dc5e4d05cfe1bd27f01d37dd9"
+    }
+  },
+  "errors": [],
+  "media": [
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "created": "2026-12-04 14:02:01.617244 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kLoad",
+      "url": "blob:http://127.0.0.1:36823/a06cc9c4-34f1-42bb-bd0d-7368ca1c977b"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "duration": 0.05,
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "66E16DD87D02DE5FB5F8FAF4BBABE2D3",
+      "event": "kPause"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "created": "2026-12-04 14:02:01.618745 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kLoad",
+      "url": "http://127.0.0.1:36823/audio/intro.ogg"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "created": "2026-12-04 14:02:02.743902 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kLoad",
+      "url": "http://127.0.0.1:36823/audio/v51/muzik/m02_kragmir_baskent.ogg"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kPause"
+    },
+    {
+      "playerId": "AFCA1C06E3B1AE0A90C0A34625E88E81",
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "created": "2026-12-04 14:02:10.462703 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kLoad",
+      "url": "http://127.0.0.1:36823/audio/v51/muzik/m05_pve_farm.ogg"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kPlay"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kPause"
+    },
+    {
+      "playerId": "E3C01B27BC45EC8B6F36394D1BB46FA8",
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kPause"
+    },
+    {
+      "playerId": "F5971438060F23EF6EDFB8B463FDEB54",
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "created": "2026-12-04 14:02:46.591815 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:36823/"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "event": "kLoad",
+      "url": "http://127.0.0.1:36823/audio/v51/muzik/m05_pve_farm.ogg"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "6E224BCBBE46E5BF9EEF87D6AB3B9D39",
+      "event": "kPlay"
+    }
+  ],
+  "started": "2026-12-04T14:01:58.063Z",
+  "battleProgress": [
+    {
+      "t": 12420.100000000093,
+      "wave": "Wave 1 / 3Wave1/3",
+      "hp": []
+    },
+    {
+      "t": 16328.600000000093,
+      "wave": "Wave 2 / 3Wave2/3",
+      "hp": []
+    },
+    {
+      "t": 26887.900000000373,
+      "wave": "Wave 3 / 3Wave3/3",
+      "hp": []
+    }
+  ],
+  "audioTimeline": [
+    {
+      "at": 6341,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    {
+      "at": 39423.40000000037,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    {
+      "at": 42896.40000000037,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    {
+      "at": 44976.10000000009,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    {
+      "at": 47789.200000000186,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    {
+      "at": 47977.5,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    }
+  ],
+  "inputSha": "e6a648586ebfe588902bece7260e19e291ab950bba856aa5401028a3ced36a6c",
+  "ok": true,
+  "finished": "2026-12-04T14:02:48.582Z"
+}

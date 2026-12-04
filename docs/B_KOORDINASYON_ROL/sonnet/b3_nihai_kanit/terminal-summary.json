@@ -1,0 +1,702 @@
+[
+  {
+    "context": "loss-ocak-412x915-tr",
+    "pass_": true,
+    "lastStage": "1-25",
+    "battle": null,
+    "deltaGold": 0,
+    "deltaXP": 0,
+    "deltaLevel": 0,
+    "gainedItems": [],
+    "progressSamples": 1,
+    "breakdown": "Vahran Ovası 25 · Kurtadam\n\nSÜRE\n5 tur\nVERİLEN HASAR\n85\nALINAN HASAR\n370\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n0 / 2\nÖLDÜRME\n0\nEN BÜYÜK VURUŞ\n43 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×2 · 85 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nDüştü\n85\n370\n0\nDüşman\nAzılı Kurt Tazısı\nSv. 20\n0\n0\n0\nKurtadam\nSv. 20\n0\n0\n0\nAzılı Kasvet Tazısı\nSv. 20 · 1 öldürme\n370\n85\n85\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Savaş dökümü",
+        "w": 44,
+        "h": 190.5625,
+        "onScreen": [
+          44.0,
+          190.5625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Kragmir Dağ Salonları",
+        "w": 44,
+        "h": 229.453125,
+        "onScreen": [
+          44.0,
+          229.453125
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/loss-ocak-412x915-tr/measurement.json"
+  },
+  {
+    "context": "loss-ocak-667x375-tr",
+    "pass_": true,
+    "lastStage": "1-25",
+    "battle": null,
+    "deltaGold": 0,
+    "deltaXP": 0,
+    "deltaLevel": 0,
+    "gainedItems": [],
+    "progressSamples": 1,
+    "breakdown": "Vahran Ovası 25 · Kurtadam\n\nSÜRE\n7 tur\nVERİLEN HASAR\n127\nALINAN HASAR\n869\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n0 / 3\nÖLDÜRME\n0\nEN BÜYÜK VURUŞ\n43 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×3 · 127 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nDüştü\n127\n869\n0\nDüşman\nAzılı Kurt Tazısı\nSv. 20\n0\n0\n0\nKurtadam\nSv. 20 · 1 öldürme\n519\n0\n0\nAzılı Kasvet Tazısı\nSv. 20\n350\n127\n84\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [
+      "result-music-after-exit"
+    ],
+    "buttons": [
+      {
+        "text": "Savaş dökümü",
+        "w": 148.5,
+        "h": 44,
+        "onScreen": [
+          148.5,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Kragmir Dağ Salonları",
+        "w": 178.8125,
+        "h": 44,
+        "onScreen": [
+          178.8125,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/loss-ocak-667x375-tr/measurement.json"
+  },
+  {
+    "context": "loss-ocak-880x406-tr",
+    "pass_": true,
+    "lastStage": "1-25",
+    "battle": null,
+    "deltaGold": 0,
+    "deltaXP": 0,
+    "deltaLevel": 0,
+    "gainedItems": [],
+    "progressSamples": 1,
+    "breakdown": "Vahran Ovası 25 · Kurtadam\n\nSÜRE\n2 tur\nVERİLEN HASAR\n65\nALINAN HASAR\n359\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n1 / 1\nÖLDÜRME\n0\nEN BÜYÜK VURUŞ\n65 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×1 · 65 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nDüştü\n65\n359\n0\nDüşman\nAzılı Kurt Tazısı\nSv. 20\n0\n0\n0\nKurtadam\nSv. 20\n0\n0\n0\nAzılı Kasvet Tazısı\nSv. 20 · 1 öldürme\n359\n65\n65\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Savaş dökümü",
+        "w": 187.796875,
+        "h": 44,
+        "onScreen": [
+          187.796875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Kragmir Dağ Salonları",
+        "w": 226.125,
+        "h": 44,
+        "onScreen": [
+          226.125,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/loss-ocak-880x406-tr/measurement.json"
+  },
+  {
+    "context": "loss-sancak-412x915-tr",
+    "pass_": true,
+    "lastStage": "1-25",
+    "battle": null,
+    "deltaGold": 0,
+    "deltaXP": 0,
+    "deltaLevel": 0,
+    "gainedItems": [],
+    "progressSamples": 1,
+    "breakdown": "Vahran Ovası 25 · Kurtadam\n\nSÜRE\n2 tur\nVERİLEN HASAR\n40\nALINAN HASAR\n363\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n0 / 1\nÖLDÜRME\n0\nEN BÜYÜK VURUŞ\n40 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×1 · 40 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nDüştü\n40\n363\n0\nDüşman\nAzılı Kurt Tazısı\nSv. 20\n0\n0\n0\nKurtadam\nSv. 20\n0\n0\n0\nAzılı Kasvet Tazısı\nSv. 20 · 1 öldürme\n363\n40\n40\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Savaş dökümü",
+        "w": 44,
+        "h": 190.5625,
+        "onScreen": [
+          44.0,
+          190.5625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Elentha Ak Kuleleri",
+        "w": 44,
+        "h": 229.453125,
+        "onScreen": [
+          44.0,
+          229.453125
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/loss-sancak-412x915-tr/measurement.json"
+  },
+  {
+    "context": "loss-sancak-667x375-tr",
+    "pass_": true,
+    "lastStage": "1-25",
+    "battle": null,
+    "deltaGold": 0,
+    "deltaXP": 0,
+    "deltaLevel": 0,
+    "gainedItems": [],
+    "progressSamples": 1,
+    "breakdown": "Vahran Ovası 25 · Kurtadam\n\nSÜRE\n7 tur\nVERİLEN HASAR\n145\nALINAN HASAR\n518\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n1 / 3\nÖLDÜRME\n0\nEN BÜYÜK VURUŞ\n63 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×3 · 145 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nDüştü\n145\n518\n0\nDüşman\nAzılı Kurt Tazısı\nSv. 20\n0\n0\n0\nKurtadam\nSv. 20\n0\n0\n0\nAzılı Kasvet Tazısı\nSv. 20 · 1 öldürme\n518\n145\n104\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Savaş dökümü",
+        "w": 148.5,
+        "h": 44,
+        "onScreen": [
+          148.5,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Elentha Ak Kuleleri",
+        "w": 178.8125,
+        "h": 44,
+        "onScreen": [
+          178.8125,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/loss-sancak-667x375-tr/measurement.json"
+  },
+  {
+    "context": "win-ocak-412x915-en",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 107,
+    "deltaXP": 32,
+    "deltaLevel": 1,
+    "gainedItems": [
+      {
+        "id": 3,
+        "b": "j:simsek_ear:0"
+      }
+    ],
+    "progressSamples": 3,
+    "breakdown": "Vahran Plain 1 · Small bandicoot\n\nTIME\n18 turns · 3 waves\nDAMAGE DEALT\n432\nDAMAGE TAKEN\n101\nHEALING\n0\nCRITICAL HITS\n2 / 8\nKILLS\n8\nBIGGEST HIT\n74 · Dagger Strike\nSkills used\nDagger Strike ×8 · 432 damage\nDamage dealt\nDamage taken\nHealing\nYou\nDalga Bir\nLv. 1 · 8 kills\n432\n101\n0\nEnemy\nSmall bandicoot ×7\nFell\n88\n358\n0\nElite Small bandicoot\nFell\n13\n74\n0\nDetailed log (turn by turn)\nBack",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Again",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Continue",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Battle breakdown",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Mountain Halls of Kragmir",
+        "w": 44,
+        "h": 213.359375,
+        "onScreen": [
+          44.0,
+          213.359375
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-ocak-412x915-en/measurement.json"
+  },
+  {
+    "context": "win-ocak-412x915-tr",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 107,
+    "deltaXP": 32,
+    "deltaLevel": 1,
+    "gainedItems": [
+      {
+        "id": 3,
+        "b": "a:rogue:0:legs"
+      }
+    ],
+    "progressSamples": 3,
+    "breakdown": "Vahran Ovası 1 · Küçük Bandikut\n\nSÜRE\n19 tur · 3 dalga\nVERİLEN HASAR\n421\nALINAN HASAR\n104\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n2 / 8\nÖLDÜRME\n8\nEN BÜYÜK VURUŞ\n71 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×8 · 421 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nSv. 1 · 8 öldürme\n421\n104\n0\nDüşman\nKüçük Bandikut ×7\nDüştü\n90\n376\n0\nAzılı Küçük Bandikut\nDüştü\n14\n45\n0\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Tekrar",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Devam",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Savaş dökümü",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Kragmir Dağ Salonları",
+        "w": 44,
+        "h": 213.359375,
+        "onScreen": [
+          44.0,
+          213.359375
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-ocak-412x915-tr/measurement.json"
+  },
+  {
+    "context": "win-ocak-880x406-en",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 107,
+    "deltaXP": 32,
+    "deltaLevel": 1,
+    "gainedItems": [],
+    "progressSamples": 3,
+    "breakdown": "Vahran Plain 1 · Small bandicoot\n\nTIME\n18 turns · 3 waves\nDAMAGE DEALT\n383\nDAMAGE TAKEN\n86\nHEALING\n0\nCRITICAL HITS\n0 / 8\nKILLS\n8\nBIGGEST HIT\n50 · Dagger Strike\nSkills used\nDagger Strike ×8 · 383 damage\nDamage dealt\nDamage taken\nHealing\nYou\nDalga Bir\nLv. 1 · 8 kills\n383\n86\n0\nEnemy\nSmall bandicoot ×7\nFell\n65\n338\n0\nElite Small bandicoot\nFell\n21\n45\n0\nDetailed log (turn by turn)\nBack",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Again",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Continue",
+        "w": 165.890625,
+        "h": 44,
+        "onScreen": [
+          165.890625,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Battle breakdown",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Mountain Halls of Kragmir",
+        "w": 209.9375,
+        "h": 44,
+        "onScreen": [
+          209.9375,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-ocak-880x406-en/measurement.json"
+  },
+  {
+    "context": "win-ocak-880x406-tr",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 107,
+    "deltaXP": 32,
+    "deltaLevel": 1,
+    "gainedItems": [
+      {
+        "id": 3,
+        "b": "j:ear:0"
+      }
+    ],
+    "progressSamples": 3,
+    "breakdown": "Vahran Ovası 1 · Küçük Bandikut\n\nSÜRE\n19 tur · 3 dalga\nVERİLEN HASAR\n380\nALINAN HASAR\n116\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n0 / 8\nÖLDÜRME\n8\nEN BÜYÜK VURUŞ\n49 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×8 · 380 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nSv. 1 · 8 öldürme\n380\n116\n0\nDüşman\nKüçük Bandikut ×7\nDüştü\n87\n334\n0\nAzılı Küçük Bandikut\nDüştü\n29\n46\n0\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Tekrar",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Devam",
+        "w": 165.890625,
+        "h": 44,
+        "onScreen": [
+          165.890625,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Savaş dökümü",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Kragmir Dağ Salonları",
+        "w": 209.9375,
+        "h": 44,
+        "onScreen": [
+          209.9375,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-ocak-880x406-tr/measurement.json"
+  },
+  {
+    "context": "win-sancak-412x915-en",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 137,
+    "deltaXP": 46,
+    "deltaLevel": 1,
+    "gainedItems": [],
+    "progressSamples": 3,
+    "breakdown": "Vahran Plain 1 · Small bandicoot\n\nTIME\n16 turns · 3 waves\nDAMAGE DEALT\n427\nDAMAGE TAKEN\n85\nHEALING\n0\nCRITICAL HITS\n2 / 8\nKILLS\n8\nBIGGEST HIT\n73 · Dagger Strike\nSkills used\nDagger Strike ×8 · 427 damage\nDamage dealt\nDamage taken\nHealing\nYou\nDalga Bir\nLv. 1 · 8 kills\n427\n85\n0\nEnemy\nSmall bandicoot ×7\nFell\n85\n378\n0\nElite Small bandicoot\nFell\n0\n49\n0\nDetailed log (turn by turn)\nBack",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Again",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Continue",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Battle breakdown",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          44.0,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "White Towers of Elentha",
+        "w": 44,
+        "h": 213.359375,
+        "onScreen": [
+          44.0,
+          213.359375
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-sancak-412x915-en/measurement.json"
+  },
+  {
+    "context": "win-sancak-412x915-tr",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 137,
+    "deltaXP": 46,
+    "deltaLevel": 1,
+    "gainedItems": [
+      {
+        "id": 3,
+        "b": "a:rogue:0:boots"
+      },
+      {
+        "id": 4,
+        "b": "a:warrior:0:legs"
+      }
+    ],
+    "progressSamples": 3,
+    "breakdown": "Vahran Ovası 1 · Küçük Bandikut\n\nSÜRE\n21 tur · 3 dalga\nVERİLEN HASAR\n421\nALINAN HASAR\n129\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n2 / 8\nÖLDÜRME\n8\nEN BÜYÜK VURUŞ\n68 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×8 · 421 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nSv. 1 · 8 öldürme\n421\n129\n0\nDüşman\nKüçük Bandikut ×7\nDüştü\n116\n353\n0\nAzılı Küçük Bandikut\nDüştü\n13\n68\n0\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Tekrar",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          34.703125,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Devam",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          34.703125,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Savaş dökümü",
+        "w": 44,
+        "h": 168.40625,
+        "onScreen": [
+          34.703125,
+          168.40625
+        ],
+        "hit": true
+      },
+      {
+        "text": "Elentha Ak Kuleleri",
+        "w": 44,
+        "h": 213.359375,
+        "onScreen": [
+          34.703125,
+          213.359375
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-sancak-412x915-tr/measurement.json"
+  },
+  {
+    "context": "win-sancak-880x406-en",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 137,
+    "deltaXP": 46,
+    "deltaLevel": 1,
+    "gainedItems": [
+      {
+        "id": 3,
+        "b": "a:mage:0:boots"
+      }
+    ],
+    "progressSamples": 3,
+    "breakdown": "Vahran Plain 1 · Small bandicoot\n\nTIME\n17 turns · 3 waves\nDAMAGE DEALT\n422\nDAMAGE TAKEN\n82\nHEALING\n0\nCRITICAL HITS\n2 / 8\nKILLS\n8\nBIGGEST HIT\n72 · Dagger Strike\nSkills used\nDagger Strike ×8 · 422 damage\nDamage dealt\nDamage taken\nHealing\nYou\nDalga Bir\nLv. 1 · 8 kills\n422\n82\n0\nEnemy\nSmall bandicoot ×7\nFell\n60\n377\n0\nElite Small bandicoot\nFell\n22\n45\n0\nDetailed log (turn by turn)\nBack",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Again",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          41.828125
+        ],
+        "hit": true
+      },
+      {
+        "text": "Continue",
+        "w": 165.890625,
+        "h": 44,
+        "onScreen": [
+          165.890625,
+          41.828125
+        ],
+        "hit": true
+      },
+      {
+        "text": "Battle breakdown",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          41.828125
+        ],
+        "hit": true
+      },
+      {
+        "text": "White Towers of Elentha",
+        "w": 209.9375,
+        "h": 44,
+        "onScreen": [
+          209.9375,
+          41.828125
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-sancak-880x406-en/measurement.json"
+  },
+  {
+    "context": "win-sancak-880x406-tr",
+    "pass_": true,
+    "lastStage": "1-1",
+    "battle": null,
+    "deltaGold": 137,
+    "deltaXP": 46,
+    "deltaLevel": 1,
+    "gainedItems": [
+      {
+        "id": 3,
+        "b": "j:belt:0"
+      }
+    ],
+    "progressSamples": 3,
+    "breakdown": "Vahran Ovası 1 · Küçük Bandikut\n\nSÜRE\n20 tur · 3 dalga\nVERİLEN HASAR\n403\nALINAN HASAR\n119\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n1 / 8\nÖLDÜRME\n8\nEN BÜYÜK VURUŞ\n71 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×8 · 403 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nSv. 1 · 8 öldürme\n403\n119\n0\nDüşman\nKüçük Bandikut ×7\nDüştü\n99\n354\n0\nAzılı Küçük Bandikut\nDüştü\n20\n49\n0\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Tekrar",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Devam",
+        "w": 165.890625,
+        "h": 44,
+        "onScreen": [
+          165.890625,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Savaş dökümü",
+        "w": 165.875,
+        "h": 44,
+        "onScreen": [
+          165.875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Elentha Ak Kuleleri",
+        "w": 209.9375,
+        "h": 44,
+        "onScreen": [
+          209.9375,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "live/win-sancak-880x406-tr/measurement.json"
+  },
+  {
+    "context": "loss-sancak-880x406-tr",
+    "pass_": true,
+    "lastStage": "1-25",
+    "battle": null,
+    "deltaGold": 0,
+    "deltaXP": 0,
+    "deltaLevel": 0,
+    "gainedItems": [],
+    "progressSamples": 0,
+    "breakdown": "Vahran Ovası 25 · Kurtadam\n\nSÜRE\n4 tur\nVERİLEN HASAR\n40\nALINAN HASAR\n375\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n0 / 1\nÖLDÜRME\n0\nEN BÜYÜK VURUŞ\n40 · Hançer Darbesi\nKullanılan yetenekler\nHançer Darbesi ×1 · 40 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen\nDalga Bir\nDüştü\n40\n375\n0\nDüşman\nAzılı Kurt Tazısı\nSv. 20\n0\n0\n0\nKurtadam\nSv. 20\n0\n0\n0\nAzılı Kasvet Tazısı\nSv. 20 · 1 öldürme\n375\n40\n40\nAyrıntılı kayıt (tur tur)\nGeri",
+    "failedChecks": [],
+    "buttons": [
+      {
+        "text": "Savaş dökümü",
+        "w": 187.796875,
+        "h": 44,
+        "onScreen": [
+          187.796875,
+          44.0
+        ],
+        "hit": true
+      },
+      {
+        "text": "Elentha Ak Kuleleri",
+        "w": 226.125,
+        "h": 44,
+        "onScreen": [
+          226.125,
+          44.0
+        ],
+        "hit": true
+      }
+    ],
+    "raw": "delta/loss-sancak-880x406-tr/measurement.json"
+  }
+]

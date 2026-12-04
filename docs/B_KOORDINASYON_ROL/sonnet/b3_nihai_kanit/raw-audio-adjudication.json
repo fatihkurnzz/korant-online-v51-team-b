@@ -1,0 +1,753 @@
+[
+  {
+    "context": "loss-ocak-412x915-en",
+    "cue": "bt.defeat",
+    "firstActive": {
+      "at": 30930.40000000596,
+      "active": [
+        "bt.defeat"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 38327.30000000447,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 38090.30000000447,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 34357.40000000596,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 35243,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "loss-ocak-667x375-en",
+    "cue": "bt.defeat",
+    "firstActive": {
+      "at": 23557.10000000149,
+      "active": [
+        "bt.defeat"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 28884.20000000298,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 28665.20000000298,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 26965.70000000298,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 26627.5,
+        "active": [
+          "bt.defeat"
+        ],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "loss-ocak-880x406-en",
+    "cue": "bt.defeat",
+    "firstActive": {
+      "at": 32604.39999999851,
+      "active": [
+        "bt.defeat"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 39102.10000000149,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 38873.20000000298,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 36032.39999999851,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 36160.80000000447,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "loss-sancak-412x915-en",
+    "cue": "bt.defeat",
+    "firstActive": {
+      "at": 31594.79999999702,
+      "active": [
+        "bt.defeat"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 39595.39999999851,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 39352.19999999553,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 35018.10000000149,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 36304.69999999553,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "loss-sancak-667x375-en",
+    "cue": "bt.defeat",
+    "firstActive": {
+      "at": 25313,
+      "active": [
+        "bt.defeat"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 30925.10000000149,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 30638.89999999851,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 28701.89999999851,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 28444.60000000149,
+        "active": [
+          "bt.defeat"
+        ],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "loss-sancak-880x406-en",
+    "cue": "bt.defeat",
+    "firstActive": {
+      "at": 29405,
+      "active": [
+        "bt.defeat"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 36166.10000000149,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 35934.10000000149,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 32845.19999999553,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 32992.10000000149,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-412x915-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 54443,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 56090.5,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 54443,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 56664.5,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-ocak-412x915-tr",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 53556.60000000149,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 55359.29999999702,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 53556.60000000149,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 55903.5,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-ocak-667x375-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 47516.39999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 48856.60000000149,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 47516.39999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 49500.39999999851,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-ocak-667x375-tr",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 41338.19999999553,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 42725.69999999553,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 41338.19999999553,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 43245.39999999851,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-ocak-880x406-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 53099.79999999702,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 54892.79999999702,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 53099.79999999702,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 55408.69999999553,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-ocak-880x406-tr",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 51959.89999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 53496.20000000298,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "previous": {
+      "at": 51959.89999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 53839.20000000298,
+      "active": [],
+      "result": false,
+      "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-sancak-412x915-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 56824.30000000447,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 58498.90000000596,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 56824.30000000447,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 58811.5,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-sancak-412x915-tr",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 58861.39999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 60709.60000000149,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 58861.39999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 61338.39999999851,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-sancak-667x375-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 46381.39999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 47735,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 46381.39999999851,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 48376.19999999553,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-sancak-880x406-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 52119,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 53842.29999999702,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 52119,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 54377.5,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "notice-sancak-880x406-tr",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 52215,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 53846.60000000149,
+      "active": [
+        "bt.victory"
+      ],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "previous": {
+      "at": 52215,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 54172.10000000149,
+      "active": [],
+      "result": false,
+      "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+    },
+    "activeThroughExit": true,
+    "earlierResultHides": []
+  },
+  {
+    "context": "win-ocak-667x375-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 44496.79999999702,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 50827.69999999553,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "previous": {
+      "at": 50619.5,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 47295.69999999553,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 48724.79999999702,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "win-ocak-667x375-tr",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 42858,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 49227.40000000596,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "previous": {
+      "at": 48882.20000000298,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 45666.90000000596,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 46963.40000000596,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  },
+  {
+    "context": "win-sancak-667x375-en",
+    "cue": "bt.victory",
+    "firstActive": {
+      "at": 44774.70000000298,
+      "active": [
+        "bt.victory"
+      ],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "finalResultTransition": {
+      "at": 51407.89999999851,
+      "active": [],
+      "result": false,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "previous": {
+      "at": 51230,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "firstInactive": {
+      "at": 47575.60000000149,
+      "active": [],
+      "result": true,
+      "scene": "amb.battle,amb.wx.rain"
+    },
+    "activeThroughExit": false,
+    "earlierResultHides": [
+      {
+        "at": 49217.39999999851,
+        "active": [],
+        "result": false,
+        "scene": "amb.battle,amb.wx.rain"
+      }
+    ]
+  }
+]

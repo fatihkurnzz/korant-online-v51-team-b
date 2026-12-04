@@ -1,0 +1,97 @@
+{
+  "trees": {
+    "25da3a3": "25da3a33c1b6d2a02043a99a5cc525d34cd2c2b5",
+    "3092e1c": "3092e1cbd12829c1bcfb8f3c4077fbc9c635b2ea",
+    "bc7ed84": "bc7ed849da75c11cd44b7c2ebd238917b8d7a57b",
+    "7a9b13a": "7a9b13a3ff81725f439935faf9e9c883f209a013",
+    "918a80d": "918a80d1ef7ebbf73aaec5f2d72746eff1149e93",
+    "origin/team-b/integration": "42547f4b4a53c59fa896ad1279d9b020995ad5a1"
+  },
+  "uniqueImageBlobs": 1868,
+  "entries": [
+    {
+      "id": "P35-009",
+      "jpg": "Bagimsiz_Canta_Elentha.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "jpgSha256": "8aaf63a3088aab2d45ef9fa717557d6a764b5606ddaadbc8a0f2ec7fd475cd0f",
+      "handoffMatch": true,
+      "csvPNG": "Referanslar/Elentha/Bagimsiz_Canta.png",
+      "pngSha256": "ed9c078f44b94720c5fbd7febde22aa5de2d159f6a0a02ff3d948f5f2e7d4a12",
+      "matches": []
+    },
+    {
+      "id": "P35-010",
+      "jpg": "Bagimsiz_Canta_Kragmir.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "jpgSha256": "ce320084c9ab10c0cb20237e542a1edb24a720a5e7b4d9b0fb72afae6f895e02",
+      "handoffMatch": true,
+      "csvPNG": "Referanslar/Kragmir/Bagimsiz_Canta.png",
+      "pngSha256": "29f9ba010b4ec4a270c5f3599826a14622012e17ba388f403f79b16390cc77af",
+      "matches": []
+    },
+    {
+      "id": "P35-019",
+      "jpg": "Buyuk_Ors_Elentha.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "jpgSha256": "e4880667dc1ec072155cf211892bd6429a9e721c8100f0782604fb514552fe8a",
+      "handoffMatch": true,
+      "csvPNG": "Referanslar/Elentha/Buyuk_Ors.png",
+      "pngSha256": "4c855de3602b4f9222d66477194c4fb96a8fabb45d409cd53e72ea59d1c817b1",
+      "matches": []
+    },
+    {
+      "id": "P35-020",
+      "jpg": "Buyuk_Ors_Kragmir.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "jpgSha256": "ea419c2cab7e75a415d0915c7b85c780ac832540eeceed9c1df6ca1d460228b6",
+      "handoffMatch": true,
+      "csvPNG": "Referanslar/Kragmir/Buyuk_Ors.png",
+      "pngSha256": "24df31118c044e4a29df2a3cebe339759d26aced1ccfe4b98cf65c6e6366ca95",
+      "matches": []
+    },
+    {
+      "id": "P35-089",
+      "jpg": "Savas_Sonucu_Zafer_Elentha.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "jpgSha256": "f593fb530b2c65be8bb9c60ba88968b9129dcee40fc6ed244a74bad768266e81",
+      "handoffMatch": true,
+      "csvPNG": "Referanslar/Elentha/Savas_Sonucu_Zafer.png",
+      "pngSha256": "9a4f5417510b047e0fc8c933a2ee83ad2d5ca50de2cb2b0f45d1b7b34a28eebd",
+      "matches": []
+    },
+    {
+      "id": "P35-090",
+      "jpg": "Savas_Sonucu_Zafer_Kragmir.jpg",
+      "format": "JPEG",
+      "dimensions": [
+        1536,
+        864
+      ],
+      "jpgSha256": "20c04296c3f17e0f528973367ba113e611eb2272e6b6cc897bb9c2d844785c54",
+      "handoffMatch": true,
+      "csvPNG": "Referanslar/Kragmir/Savas_Sonucu_Zafer.png",
+      "pngSha256": "ba3e88e256c306f9067c797e75a1eb250d7c09ada00b20e48d210622f15caaa3",
+      "matches": []
+    }
+  ]
+}

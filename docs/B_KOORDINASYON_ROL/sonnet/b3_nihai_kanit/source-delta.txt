@@ -1,0 +1,7 @@
+-	-	oyun-son/img/p35/b3/Elentha_kompakt_baslik_9slice.webp
+-	-	oyun-son/img/p35/b3/Elentha_liste_satir_9slice.webp
+-	-	oyun-son/img/p35/b3/Kragmir_kompakt_baslik_9slice.webp
+-	-	oyun-son/img/p35/b3/Kragmir_liste_satir_9slice.webp
+-	-	oyun-son/img/p35/b3/Ortak_ilerleme_dolgu_altin_9slice.webp
+-	-	oyun-son/img/p35/b3/Ortak_ilerleme_ray_9slice.webp
+1	1	oyun-son/js/i18n.js

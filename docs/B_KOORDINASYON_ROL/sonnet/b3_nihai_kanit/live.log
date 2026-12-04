@@ -1,0 +1,15 @@
+loss-sancak-667x375-tr PASS 
+win-sancak-880x406-tr PASS 
+win-sancak-880x406-en PASS 
+win-sancak-412x915-tr PASS 
+loss-sancak-412x915-tr PASS 
+win-sancak-412x915-en PASS 
+anvil-ocak-667x375-en PASS 
+loss-ocak-667x375-tr FAIL result-music-after-exit
+win-ocak-880x406-tr PASS 
+loss-ocak-880x406-tr PASS 
+win-ocak-880x406-en PASS 
+win-ocak-412x915-tr PASS 
+loss-ocak-412x915-tr PASS 
+win-ocak-412x915-en PASS 
+{"count":14,"passed":13,"failed":1}

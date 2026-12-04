@@ -1,0 +1,321 @@
+[
+  {
+    "context": "anvil-ocak-412x915-en",
+    "pairs": [
+      {
+        "playerId": "CE29BB9D82D75F6CF344D3BF46D085F5",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "anvil-ocak-880x406-en",
+    "pairs": [
+      {
+        "playerId": "38F79134FEFA3D67DB762DE57BFFD7E3",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "anvil-sancak-412x915-en",
+    "pairs": [
+      {
+        "playerId": "90C39979014B8EA2D1928BA068EB175A",
+        "load": 6,
+        "play": 14,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "anvil-sancak-880x406-en",
+    "pairs": [
+      {
+        "playerId": "5B05738475F4862263FABC3705EF1CEF",
+        "load": 12,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "bag-ocak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "B687D794135965740E7610EEF1169379",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "bag-ocak-667x375-tr",
+    "pairs": [
+      {
+        "playerId": "BB6B9D2B2E9BAC2D7940C5DF64E51826",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "bag-sancak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "82438683B94F1DF97B83EFC91A12D061",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "loss-ocak-412x915-en",
+    "pairs": [
+      {
+        "playerId": "3C6A3451E69F8A1BAF03156DEB475315",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "loss-ocak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "025CB83055BA9D168BA78EBD23B22548",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "loss-ocak-880x406-en",
+    "pairs": [
+      {
+        "playerId": "CBDD114B111D51A85188A0F7BAC8C52E",
+        "load": 14,
+        "play": 20,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "loss-sancak-412x915-en",
+    "pairs": [
+      {
+        "playerId": "369034BFB8CE8632F94D920F1A675BA2",
+        "load": 15,
+        "play": 21,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "loss-sancak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "AD4C8472EDBE0352DC04F0FAEF0F647D",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "loss-sancak-880x406-en",
+    "pairs": [
+      {
+        "playerId": "760D0E5B4591D9B733C8900DAF38214A",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-412x915-en",
+    "pairs": [
+      {
+        "playerId": "93B9BEECF7EA15F0A70F34F455504472",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-412x915-tr",
+    "pairs": [
+      {
+        "playerId": "287F7230A1BDE857D2A6DFEDCFCFD4F0",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "75DEB006545DB3C3B9A017E5537DDBEF",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-667x375-tr",
+    "pairs": [
+      {
+        "playerId": "8C04EEA07C2DFB7964325F9572DA8081",
+        "load": 14,
+        "play": 20,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-880x406-en",
+    "pairs": [
+      {
+        "playerId": "BCC4CDC43CC528C64BE302B9340A0F11",
+        "load": 15,
+        "play": 21,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-ocak-880x406-tr",
+    "pairs": [
+      {
+        "playerId": "18134CD437565BF376DB49C1D33DC37C",
+        "load": 10,
+        "play": 16,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-sancak-412x915-en",
+    "pairs": [
+      {
+        "playerId": "C82B1C8BBEA756ED496103E729E211DF",
+        "load": 6,
+        "play": 12,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-sancak-412x915-tr",
+    "pairs": [
+      {
+        "playerId": "021DD369529883455DC750747C118645",
+        "load": 12,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-sancak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "F671BE5D4CEAD4D267D45F7F5164FA93",
+        "load": 6,
+        "play": 22,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-sancak-880x406-en",
+    "pairs": [
+      {
+        "playerId": "9930906D6ABB4D7DEC355FCC019992E1",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "notice-sancak-880x406-tr",
+    "pairs": [
+      {
+        "playerId": "4E06BCFB0E2534CF5ED7BF634DC18518",
+        "load": 6,
+        "play": 12,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "storage-ocak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "63BF875D92CA723319617BC6A3FDE079",
+        "load": 14,
+        "play": 20,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "storage-sancak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "89F678551260E6F8E4C0B9DF49296EFD",
+        "load": 13,
+        "play": 31,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "win-ocak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "A14C94F90394510A5F24CAE68FE7DEDD",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "win-ocak-667x375-tr",
+    "pairs": [
+      {
+        "playerId": "3992BDB2D92D3635F7F099EF8B0363D1",
+        "load": 10,
+        "play": 16,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  },
+  {
+    "context": "win-sancak-667x375-en",
+    "pairs": [
+      {
+        "playerId": "6CBEED52E779184E9A39304CB759F8A1",
+        "load": 13,
+        "play": 19,
+        "url": "http://127.0.0.1:8777/audio/intro.ogg"
+      }
+    ]
+  }
+]

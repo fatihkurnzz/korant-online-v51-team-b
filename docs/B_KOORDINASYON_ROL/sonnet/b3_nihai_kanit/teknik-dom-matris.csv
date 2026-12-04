@@ -1,0 +1,25 @@
+Ekran,Halk,Viewport,Dil,Durum,Tam kutu <44,Kısmi hedef,Metin kırpılması,EN sızıntı,Bağlı eylem,Bağsız eylem,Scroll yükseklik,Scroll görünüm,Negatif kontrol,Ölçüm
+P35-010,ocak,412x915,en,canta,0,1,Forge at the Anvil,,4,5,459,93,PASS,dom/vis_ocak_412x915_en.json
+P35-020,ocak,412x915,en,ors,0,0,0; 230,,,,,,,dom/vis_ocak_412x915_en.json
+P35-010,ocak,412x915,tr,canta,0,0,,,4,5,443,93,PASS,dom/vis_ocak_412x915_tr.json
+P35-020,ocak,412x915,tr,ors,0,0,0; 230,,,,,,,dom/vis_ocak_412x915_tr.json
+P35-010,ocak,667x375,en,canta,0,1,Forge at the Anvil,,4,5,446,96,,dom/vis_ocak_667x375_en.json
+P35-020,ocak,667x375,en,ors,0,0,,,,,,,,dom/vis_ocak_667x375_en.json
+P35-010,ocak,667x375,tr,canta,0,0,Pazara koy; Örs'te bas,,4,5,373,108,,dom/vis_ocak_667x375_tr.json
+P35-020,ocak,667x375,tr,ors,0,0,,,,,,,,dom/vis_ocak_667x375_tr.json
+P35-010,ocak,880x406,en,canta,0,1,Forge at the Anvil,,4,5,459,87,,dom/vis_ocak_880x406_en.json
+P35-020,ocak,880x406,en,ors,0,0,,,,,,,,dom/vis_ocak_880x406_en.json
+P35-010,ocak,880x406,tr,canta,0,0,,,4,5,443,87,,dom/vis_ocak_880x406_tr.json
+P35-020,ocak,880x406,tr,ors,0,0,,,,,,,,dom/vis_ocak_880x406_tr.json
+P35-009,sancak,412x915,en,canta,0,1,Forge at the Anvil,,4,5,459,93,PASS,dom/vis_sancak_412x915_en.json
+P35-019,sancak,412x915,en,ors,0,0,0; 230,,,,,,,dom/vis_sancak_412x915_en.json
+P35-009,sancak,412x915,tr,canta,0,0,,,4,5,443,93,PASS,dom/vis_sancak_412x915_tr.json
+P35-019,sancak,412x915,tr,ors,0,0,0; 230,,,,,,,dom/vis_sancak_412x915_tr.json
+P35-009,sancak,667x375,en,canta,0,1,Forge at the Anvil,,4,5,446,96,,dom/vis_sancak_667x375_en.json
+P35-019,sancak,667x375,en,ors,0,0,,,,,,,,dom/vis_sancak_667x375_en.json
+P35-009,sancak,667x375,tr,canta,0,0,Pazara koy; Örs'te bas,,4,5,373,108,,dom/vis_sancak_667x375_tr.json
+P35-019,sancak,667x375,tr,ors,0,0,,,,,,,,dom/vis_sancak_667x375_tr.json
+P35-009,sancak,880x406,en,canta,0,1,Forge at the Anvil,,4,5,459,87,,dom/vis_sancak_880x406_en.json
+P35-019,sancak,880x406,en,ors,0,0,,,,,,,,dom/vis_sancak_880x406_en.json
+P35-009,sancak,880x406,tr,canta,0,0,,,4,5,443,87,,dom/vis_sancak_880x406_tr.json
+P35-019,sancak,880x406,tr,ors,0,0,,,,,,,,dom/vis_sancak_880x406_tr.json

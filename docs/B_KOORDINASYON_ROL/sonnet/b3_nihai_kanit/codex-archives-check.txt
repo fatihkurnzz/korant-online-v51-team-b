@@ -1,0 +1,4 @@
+PUBLICATION.sha256: OK
+final-checkpoint.tar.gz: OK
+pilot-checkpoint.tar.gz: OK
+retry-pilot-checkpoint.tar.gz: OK

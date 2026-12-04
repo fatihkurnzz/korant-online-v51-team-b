@@ -1,0 +1,1497 @@
+{
+  "newWebps": {
+    "img/p35/b3/Elentha_kompakt_baslik_9slice.webp": [],
+    "img/p35/b3/Elentha_liste_satir_9slice.webp": [],
+    "img/p35/b3/Kragmir_kompakt_baslik_9slice.webp": [],
+    "img/p35/b3/Kragmir_liste_satir_9slice.webp": [],
+    "img/p35/b3/Ortak_ilerleme_dolgu_altin_9slice.webp": [],
+    "img/p35/b3/Ortak_ilerleme_ray_9slice.webp": []
+  },
+  "oldManifestSha": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+  "newManifestSha": "2a2dc4c4b54a304d325c39d4000fa3d5686d037d7d8d2e12ca0217c84d236f88",
+  "contexts": [
+    {
+      "context": "notice-sancak-667x375-tr",
+      "sha": "017dc47274e91b2098e73d0f6818882addfd9abd6948da106ba84543796c40c0",
+      "inputSha": "ffc4bbdef1169276317d59a441c22330b0233c117bc89d40b9e14947ca0388ac",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "ea8519986d0b37236ddee4f85c05eaa96a4c1cea06ccb76801974fd0d85c8123",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/retry-pilot",
+          "^(notice/sancak/667x375/tr)$"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": null
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "sancak",
+            "language": "tr",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "battle-real-settlement",
+          "ok": true,
+          "actual": {
+            "stage": "1-1",
+            "before": 0,
+            "after": 1,
+            "wins": [
+              0,
+              1
+            ],
+            "last": "1-1",
+            "battle": null,
+            "resultClass": "box p25bres p25r zafer"
+          }
+        },
+        {
+          "name": "victory-cue-played",
+          "ok": true,
+          "actual": [
+            {
+              "at": 8690.700000000186,
+              "active": [],
+              "result": false,
+              "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+            },
+            {
+              "at": 69555.80000000028,
+              "active": [
+                "bt.victory"
+              ],
+              "result": true,
+              "scene": "amb.battle,amb.wx.rain"
+            },
+            {
+              "at": 71394.70000000019,
+              "active": [
+                "bt.victory"
+              ],
+              "result": false,
+              "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+            },
+            {
+              "at": 72184.1000000001,
+              "active": [],
+              "result": false,
+              "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+            }
+          ]
+        },
+        {
+          "name": "victory-cue-after-hub",
+          "ok": true,
+          "actual": {
+            "before": [
+              "ui.levelup",
+              "ui.ach",
+              "bt.victory",
+              "rar.0"
+            ],
+            "after": [
+              "ui.levelup",
+              "ui.ach",
+              "ui.open"
+            ]
+          }
+        },
+        {
+          "name": "live-achievement-and-bag",
+          "ok": true,
+          "actual": {
+            "ribbon": "Başarım\n1",
+            "head": "Çanta",
+            "grow": "Kısa Hançer +1 Standart\nSv. 1 · Tek el (sol el boşken iki elle kavranır: saldırı ve büyü ×1,5) · Saldırı 5 · Kritik %1",
+            "actions": 2
+          }
+        },
+        {
+          "name": "live-geometry",
+          "ok": true,
+          "actual": {
+            "sampled": 86,
+            "count": 430,
+            "maxOverlap": 0,
+            "blockedFrames": 0
+          }
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "4B548117C2849E078344676CB8B97C50",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "4B548117C2849E078344676CB8B97C50",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "20C47952082217EAD63BE17FEFB103AA",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "F700B535C3EDC1EEDEF219CBA184DC6D",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "8D4127974A8673B7F3A4856C2AB1984C",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    },
+    {
+      "context": "bag-sancak-667x375-tr",
+      "sha": "e2c6d4285d2d3de57f15d9366c250cfb90067bcfeda7c2eb00b9bc58c879a7df",
+      "inputSha": "65ab173ec6e953db1bbf4b2502a6f12443695e4ff3d89b9ccf836cdf3062cd57",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "dc35e25337fcf0a9631bfcf4cdd47ec4e71d6eb355c87db8277ad6cdceb8e2f2",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/final"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": null
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "sancak",
+            "language": "tr",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "bag-layout-4",
+          "ok": true,
+          "actual": {
+            "overlap": [
+              0,
+              0
+            ],
+            "unclippedHeadOverlap": 538.907958984375,
+            "actions": [
+              [
+                "Kuşan",
+                true
+              ],
+              [
+                "Örs'te bas",
+                true
+              ],
+              [
+                "Parçala",
+                true
+              ],
+              [
+                "Sat",
+                true
+              ]
+            ],
+            "market": 0
+          }
+        },
+        {
+          "name": "bag-bound-state-4",
+          "ok": true
+        },
+        {
+          "name": "touch-scroll-down-4",
+          "ok": true,
+          "actual": {
+            "before": [
+              0,
+              396,
+              108,
+              235,
+              234
+            ],
+            "bottom": [
+              288,
+              396,
+              108,
+              235,
+              234
+            ],
+            "last": {
+              "selector": "#win:not([hidden]) .ivbag .ivbody .cmpl",
+              "text": "Kuşanılıya göre:\n▲ Saldırı +33\n▲ Kritik +%2,4\n▼ Hız -1\n▲ Güç +%12,9\n\n\nYeni yan stat: Kritik, Güç",
+              "rect": {
+                "x": 59.34375,
+                "y": 123.390625,
+                "width": 233.859375,
+                "height": 84.390625,
+                "top": 123.390625,
+                "right": 293.203125,
+                "bottom": 207.78125,
+                "left": 59.34375
+              },
+              "bounds": {
+                "left": 59.34375,
+                "top": 105,
+                "right": 293.34375,
+                "bottom": 213
+              },
+              "lines": [
+                {
+                  "x": 68.34375,
+                  "y": 131.390625,
+                  "width": 92.046875,
+                  "height": 14,
+                  "top": 131.390625,
+                  "right": 160.390625,
+                  "bottom": 145.390625,
+                  "left": 68.34375
+                },
+                {
+                  "x": 172.390625,
+                  "y": 131.390625,
+                  "width": 75.703125,
+                  "height": 14,
+                  "top": 131.390625,
+                  "right": 248.09375,
+                  "bottom": 145.390625,
+                  "left": 172.390625
+                },
+                {
+                  "x": 68.34375,
+                  "y": 150.0625,
+                  "width": 86.515625,
+                  "height": 14,
+                  "top": 150.0625,
+                  "right": 154.859375,
+                  "bottom": 164.0625,
+                  "left": 68.34375
+                },
+                {
+                  "x": 170.859375,
+                  "y": 150.0625,
+                  "width": 45.46875,
+                  "height": 14,
+                  "top": 150.0625,
+                  "right": 216.328125,
+                  "bottom": 164.0625,
+                  "left": 170.859375
+                },
+                {
+                  "x": 68.34375,
+                  "y": 168.734375,
+                  "width": 82.84375,
+                  "height": 14,
+                  "top": 168.734375,
+                  "right": 151.1875,
+                  "bottom": 182.734375,
+                  "left": 68.34375
+                },
+                {
+                  "x": 68.34375,
+                  "y": 186.40625,
+                  "width": 132.3125,
+                  "height": 14,
+                  "top": 186.40625,
+                  "right": 200.65625,
+                  "bottom": 200.40625,
+                  "left": 68.34375
+                }
+              ],
+              "clipped": [],
+              "hit": true,
+              "hitTarget": "<span class=\"dn\">▼ Hız -1</span>",
+              "visible": true,
+              "scroll": [
+                0,
+                82,
+                82,
+                232,
+                232
+              ],
+              "opacity": 1,
+              "overflow": [
+                "visible",
+                "visible"
+              ],
+              "disabled": false
+            }
+          }
+        },
+        {
+          "name": "touch-scroll-return-4",
+          "ok": true,
+          "actual": [
+            0,
+            396,
+            108,
+            235,
+            234
+          ]
+        },
+        {
+          "name": "bag-layout-5",
+          "ok": true,
+          "actual": {
+            "overlap": [
+              0,
+              0
+            ],
+            "unclippedHeadOverlap": 538.907958984375,
+            "actions": [
+              [
+                "Kuşan",
+                true
+              ],
+              [
+                "Örs'te bas",
+                true
+              ],
+              [
+                "Pazara koy",
+                true
+              ],
+              [
+                "Parçala",
+                true
+              ],
+              [
+                "Sat",
+                true
+              ]
+            ],
+            "market": 1
+          }
+        },
+        {
+          "name": "bag-bound-state-5",
+          "ok": true
+        },
+        {
+          "name": "touch-scroll-down-5",
+          "ok": true,
+          "actual": {
+            "before": [
+              0,
+              373,
+              108,
+              234,
+              234
+            ],
+            "bottom": [
+              265,
+              373,
+              108,
+              234,
+              234
+            ],
+            "last": {
+              "selector": "#win:not([hidden]) .ivbag .ivbody .cmpl",
+              "text": "Kuşanılıya göre:\n▲ Saldırı +33\n▲ Kritik +%8,9\n▼ Hız -1\n▲ Savunma +%3,8\n\n\nYeni yan stat: Savunma, Kritik",
+              "rect": {
+                "x": 59.34375,
+                "y": 123.390625,
+                "width": 233.859375,
+                "height": 84.390625,
+                "top": 123.390625,
+                "right": 293.203125,
+                "bottom": 207.78125,
+                "left": 59.34375
+              },
+              "bounds": {
+                "left": 59.34375,
+                "top": 105,
+                "right": 293.34375,
+                "bottom": 213
+              },
+              "lines": [
+                {
+                  "x": 68.34375,
+                  "y": 131.390625,
+                  "width": 92.046875,
+                  "height": 14,
+                  "top": 131.390625,
+                  "right": 160.390625,
+                  "bottom": 145.390625,
+                  "left": 68.34375
+                },
+                {
+                  "x": 172.390625,
+                  "y": 131.390625,
+                  "width": 75.703125,
+                  "height": 14,
+                  "top": 131.390625,
+                  "right": 248.09375,
+                  "bottom": 145.390625,
+                  "left": 172.390625
+                },
+                {
+                  "x": 68.34375,
+                  "y": 150.0625,
+                  "width": 86.109375,
+                  "height": 14,
+                  "top": 150.0625,
+                  "right": 154.453125,
+                  "bottom": 164.0625,
+                  "left": 68.34375
+                },
+                {
+                  "x": 170.453125,
+                  "y": 150.0625,
+                  "width": 45.46875,
+                  "height": 14,
+                  "top": 150.0625,
+                  "right": 215.921875,
+                  "bottom": 164.0625,
+                  "left": 170.453125
+                },
+                {
+                  "x": 68.34375,
+                  "y": 168.734375,
+                  "width": 108.0625,
+                  "height": 14,
+                  "top": 168.734375,
+                  "right": 176.40625,
+                  "bottom": 182.734375,
+                  "left": 68.34375
+                },
+                {
+                  "x": 68.34375,
+                  "y": 186.40625,
+                  "width": 160.609375,
+                  "height": 14,
+                  "top": 186.40625,
+                  "right": 228.953125,
+                  "bottom": 200.40625,
+                  "left": 68.34375
+                }
+              ],
+              "clipped": [],
+              "hit": true,
+              "hitTarget": "<span class=\"dn\">▼ Hız -1</span>",
+              "visible": true,
+              "scroll": [
+                0,
+                82,
+                82,
+                232,
+                232
+              ],
+              "opacity": 1,
+              "overflow": [
+                "visible",
+                "visible"
+              ],
+              "disabled": false
+            }
+          }
+        },
+        {
+          "name": "touch-scroll-return-5",
+          "ok": true,
+          "actual": [
+            0,
+            373,
+            108,
+            234,
+            234
+          ]
+        },
+        {
+          "name": "bag-filter-touch",
+          "ok": true
+        },
+        {
+          "name": "bag-anvil-touch",
+          "ok": true
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "02BD01B061EB41A0578AE37564D9403D",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "5A2737CF12CF10361729194F4E98B45C",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "5A2737CF12CF10361729194F4E98B45C",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "045C83671EABF823981247D8C809E14B",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    },
+    {
+      "context": "anvil-sancak-667x375-en",
+      "sha": "0a541273ae9c5cc842ddd4dcdec71e14ec24d556b685714c10eb1884ca1712df",
+      "inputSha": "dc064406ea29224afaab25126eda6425bdd8c183e01a6e8179394f464168c443",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "dc35e25337fcf0a9631bfcf4cdd47ec4e71d6eb355c87db8277ad6cdceb8e2f2",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/final"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": null
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "sancak",
+            "language": "en",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "visible-english-gold",
+          "ok": true,
+          "actual": {
+            "cost": {
+              "selector": "#win .ors-cost",
+              "text": "5× Fine Stone (you have 230)\n·\n 20,480 Gold",
+              "rect": {
+                "x": 50,
+                "y": 193.640625,
+                "width": 281.46875,
+                "height": 42,
+                "top": 193.640625,
+                "right": 331.46875,
+                "bottom": 235.640625,
+                "left": 50
+              },
+              "bounds": {
+                "left": 45,
+                "top": 98,
+                "right": 336,
+                "bottom": 321
+              },
+              "lines": [
+                {
+                  "x": 116.453125,
+                  "y": 195.140625,
+                  "width": 74.75,
+                  "height": 13,
+                  "top": 195.140625,
+                  "right": 191.203125,
+                  "bottom": 208.140625,
+                  "left": 116.453125
+                },
+                {
+                  "x": 191.203125,
+                  "y": 193.140625,
+                  "width": 85.78125,
+                  "height": 15,
+                  "top": 193.140625,
+                  "right": 276.984375,
+                  "bottom": 208.140625,
+                  "left": 191.203125
+                },
+                {
+                  "x": 281.984375,
+                  "y": 196.609375,
+                  "width": 3.03125,
+                  "height": 13,
+                  "top": 196.609375,
+                  "right": 285.015625,
+                  "bottom": 209.609375,
+                  "left": 281.984375
+                },
+                {
+                  "x": 166.71875,
+                  "y": 219.4375,
+                  "width": 41.609375,
+                  "height": 13,
+                  "top": 219.4375,
+                  "right": 208.328125,
+                  "bottom": 232.4375,
+                  "left": 166.71875
+                },
+                {
+                  "x": 208.328125,
+                  "y": 217.4375,
+                  "width": 26.40625,
+                  "height": 15,
+                  "top": 217.4375,
+                  "right": 234.734375,
+                  "bottom": 232.4375,
+                  "left": 208.328125
+                }
+              ],
+              "clipped": [],
+              "hit": true,
+              "hitTarget": "<p class=\"ors-cost\"><span class=\"nw\"><span class=\"ri ri-stone1 rk\" style=\"--ic:#4aa3ff\"><img class=\"gi gpng\" src=\"blob:http://127.0.0.1:8776/786022a5-1fa9-4265-ab92-9ca7798ef87c\" a",
+              "visible": true,
+              "scroll": [
+                0,
+                42,
+                42,
+                281,
+                281
+              ],
+              "opacity": 1,
+              "overflow": [
+                "visible",
+                "visible"
+              ],
+              "disabled": false
+            },
+            "tip": {
+              "selector": "#tut,#tutorial,#tutLayer",
+              "text": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "bounds": {
+                "left": 0,
+                "top": 0,
+                "right": 667,
+                "bottom": 375
+              },
+              "lines": [],
+              "clipped": [],
+              "hit": false,
+              "hitTarget": "<div class=\"icm-sahne\"><img class=\"icm-bg\" src=\"interiors/yemin-pazari/ors/bg.webp\" alt=\"\" decoding=\"async\" draggable=\"false\"><i class=\"icm-fx icm-ates\" style=\"left:23.0%;top:60.0%",
+              "visible": false,
+              "scroll": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "opacity": 1,
+              "overflow": [
+                "visible",
+                "visible"
+              ],
+              "disabled": false
+            },
+            "unobscured": true
+          }
+        },
+        {
+          "name": "preview-touch",
+          "ok": true
+        },
+        {
+          "name": "anvil-settled",
+          "ok": true,
+          "actual": {
+            "gold": [
+              5051500,
+              5031020
+            ],
+            "levels": [
+              7,
+              6
+            ]
+          }
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "D4554B6B520E685B78DB6664E31B5C99",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "601D266137440CFBF1589B8AF7B4A834",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "601D266137440CFBF1589B8AF7B4A834",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "8CB4DD901B27A1D745E1F1F700C96264",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    },
+    {
+      "context": "anvil-ocak-667x375-en",
+      "sha": "4bee09d1370816d2e466f901bf495b97b8d5642b9d4cbf5c04b12118a66d679b",
+      "inputSha": "0086c19e11746c1713901b2ee9f1c45d1a15c026d2da966ffc4e672ddabc3191",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "14282061aa8e2bcc19a8cb81a01765b4614ab0ce4751b3cfd6f11fc14853b695",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/pilot",
+          "^(bag/sancak/667x375/tr|notice/sancak/667x375/tr|anvil/ocak/667x375/en|loss/ocak/667x375/en|win/sancak/667x375/tr|query/ocak/667x375/tr)$"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": null
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "ocak",
+            "language": "en",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "visible-english-gold",
+          "ok": true,
+          "actual": {
+            "cost": {
+              "selector": "#win .ors-cost",
+              "text": "5× Fine Stone (you have 230)\n·\n 18,432 Gold",
+              "rect": {
+                "x": 50,
+                "y": 193.640625,
+                "width": 281.46875,
+                "height": 42,
+                "top": 193.640625,
+                "right": 331.46875,
+                "bottom": 235.640625,
+                "left": 50
+              },
+              "bounds": {
+                "left": 45,
+                "top": 98,
+                "right": 336,
+                "bottom": 321
+              },
+              "lines": [
+                {
+                  "x": 116.453125,
+                  "y": 195.140625,
+                  "width": 74.75,
+                  "height": 13,
+                  "top": 195.140625,
+                  "right": 191.203125,
+                  "bottom": 208.140625,
+                  "left": 116.453125
+                },
+                {
+                  "x": 191.203125,
+                  "y": 193.140625,
+                  "width": 85.78125,
+                  "height": 15,
+                  "top": 193.140625,
+                  "right": 276.984375,
+                  "bottom": 208.140625,
+                  "left": 191.203125
+                },
+                {
+                  "x": 281.984375,
+                  "y": 196.609375,
+                  "width": 3.03125,
+                  "height": 13,
+                  "top": 196.609375,
+                  "right": 285.015625,
+                  "bottom": 209.609375,
+                  "left": 281.984375
+                },
+                {
+                  "x": 167.953125,
+                  "y": 219.4375,
+                  "width": 39.140625,
+                  "height": 13,
+                  "top": 219.4375,
+                  "right": 207.09375,
+                  "bottom": 232.4375,
+                  "left": 167.953125
+                },
+                {
+                  "x": 207.09375,
+                  "y": 217.4375,
+                  "width": 26.40625,
+                  "height": 15,
+                  "top": 217.4375,
+                  "right": 233.5,
+                  "bottom": 232.4375,
+                  "left": 207.09375
+                }
+              ],
+              "clipped": [],
+              "hit": true,
+              "hitTarget": "<p class=\"ors-cost\"><span class=\"nw\"><span class=\"ri ri-stone1 rk\" style=\"--ic:#4aa3ff\"><img class=\"gi gpng\" src=\"blob:http://127.0.0.1:8776/bcb342fa-37c0-4c93-9987-adff8cfd5c0a\" a",
+              "visible": true,
+              "scroll": [
+                0,
+                42,
+                42,
+                281,
+                281
+              ],
+              "opacity": 1,
+              "overflow": [
+                "visible",
+                "visible"
+              ],
+              "disabled": false
+            },
+            "tip": {
+              "selector": "#tut,#tutorial,#tutLayer",
+              "text": "",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "bounds": {
+                "left": 0,
+                "top": 0,
+                "right": 667,
+                "bottom": 375
+              },
+              "lines": [],
+              "clipped": [],
+              "hit": false,
+              "hitTarget": "<div class=\"icm-sahne\"><img class=\"icm-bg\" src=\"interiors/yemin-pazari/ors/bg.webp\" alt=\"\" decoding=\"async\" draggable=\"false\"><i class=\"icm-fx icm-ates\" style=\"left:23.0%;top:60.0%",
+              "visible": false,
+              "scroll": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "opacity": 1,
+              "overflow": [
+                "visible",
+                "visible"
+              ],
+              "disabled": false
+            },
+            "unobscured": true
+          }
+        },
+        {
+          "name": "preview-touch",
+          "ok": true
+        },
+        {
+          "name": "anvil-settled",
+          "ok": true,
+          "actual": {
+            "gold": [
+              5051500,
+              5033068
+            ],
+            "levels": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "7A0D622A942871EDBCF9E55C15CB17C4",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "AD64A038661AC7A747CBC2F9C425806B",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "AD64A038661AC7A747CBC2F9C425806B",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "83EAAB183CC7F5CD6828A1D60FE24801",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    },
+    {
+      "context": "win-sancak-667x375-tr",
+      "sha": "edac7ef3366e0b5b61fa6c11aecbff316e61afbfcaca393c791bdb91bd788455",
+      "inputSha": "7de4540cff2a4becd0f126dba491bd78d2e400ff82a7d0b15d05a6cb75649dbe",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "dc35e25337fcf0a9631bfcf4cdd47ec4e71d6eb355c87db8277ad6cdceb8e2f2",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/final"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": null
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "sancak",
+            "language": "tr",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "battle-real-settlement",
+          "ok": true,
+          "actual": {
+            "stage": "1-1",
+            "before": 0,
+            "after": 1,
+            "wins": [
+              0,
+              1
+            ],
+            "last": "1-1"
+          }
+        },
+        {
+          "name": "result-music-played",
+          "ok": true,
+          "actual": {
+            "beforeAudio": {
+              "ctx": true,
+              "state": "running",
+              "active": [
+                "ui.levelup",
+                "ui.ach",
+                "bt.victory"
+              ],
+              "recent": [
+                "hero.hit",
+                "swing.dagger",
+                "hit.dagger",
+                "mob.death",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "swing.dagger",
+                "hit.dagger",
+                "mob.death",
+                "ui.levelup",
+                "ui.ach",
+                "bt.victory",
+                "swing.dagger",
+                "hit.dagger",
+                "bt.crit",
+                "mob.death",
+                "bt.wave",
+                "bt.special",
+                "mob.attack",
+                "hit.dagger",
+                "bt.crit",
+                "hero.hit",
+                "bt.special",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "swing.dagger",
+                "hit.dagger",
+                "mob.death",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "swing.dagger",
+                "hit.dagger",
+                "bt.crit",
+                "mob.death",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "swing.dagger",
+                "hit.dagger",
+                "mob.death",
+                "bt.wave",
+                "bt.special",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "bt.special",
+                "mob.attack",
+                "hit.dagger",
+                "hero.hit",
+                "swing.dagger",
+                "hit.dagger",
+                "mob.death",
+                "mob.attack",
+                "hit.dagger",
+                "bt.crit",
+                "hero.hit",
+                "mob.attack",
+                "hit.dagger"
+              ],
+              "time": 45.850702947845804,
+              "scene": "amb.battle,amb.wx.rain"
+            },
+            "timeline": [
+              {
+                "at": 8544.5,
+                "active": [],
+                "result": false,
+                "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+              },
+              {
+                "at": 58732,
+                "active": [
+                  "bt.victory"
+                ],
+                "result": true,
+                "scene": "amb.battle,amb.wx.rain"
+              }
+            ],
+            "media": false
+          }
+        },
+        {
+          "name": "breakdown-touch",
+          "ok": true
+        },
+        {
+          "name": "breakdown-return",
+          "ok": true
+        },
+        {
+          "name": "continue-real-next",
+          "ok": true,
+          "actual": {
+            "ref": "1-2",
+            "battle": true
+          }
+        },
+        {
+          "name": "result-music-after-exit",
+          "ok": true,
+          "actual": {
+            "before": [
+              "ui.levelup",
+              "ui.ach",
+              "bt.victory"
+            ],
+            "after": [
+              "hit.dagger",
+              "bt.crit",
+              "mob.death"
+            ],
+            "exitScene": "amb.battle,amb.wx.rain,mus.v51.m05_pve_farm",
+            "timeline": [
+              {
+                "at": 8544.5,
+                "active": [],
+                "result": false,
+                "scene": "amb.sancak.day,amb.portal,amb.wx.rain,mus.v51.m01_elentha_baskent"
+              },
+              {
+                "at": 58732,
+                "active": [
+                  "bt.victory"
+                ],
+                "result": true,
+                "scene": "amb.battle,amb.wx.rain"
+              },
+              {
+                "at": 62519,
+                "active": [],
+                "result": true,
+                "scene": "amb.battle,amb.wx.rain"
+              },
+              {
+                "at": 63856.09999999963,
+                "active": [],
+                "result": false,
+                "scene": "amb.battle,amb.wx.rain"
+              },
+              {
+                "at": 66143.3999999999,
+                "active": [],
+                "result": true,
+                "scene": "amb.battle,amb.wx.rain"
+              },
+              {
+                "at": 69001,
+                "active": [],
+                "result": false,
+                "scene": "amb.battle,amb.wx.rain"
+              }
+            ]
+          }
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "1CF773A83D85F800CB60FA5EF15CE263",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "348314BD2C6ED072A5F794228F3556C6",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "348314BD2C6ED072A5F794228F3556C6",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "A9AC917D249CEC838B305B17D8A92C49",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "A190C2111CF879E468A1F8D98B9483D6",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "05C6BD10853E4CA1AFE9B7370CF2B7E0",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    },
+    {
+      "context": "query-sancak-667x375-tr",
+      "sha": "bb4c350240b819bbf52afb78aa26a33429cd0abb70daf22873e987604e7c3034",
+      "inputSha": "cf174135e768512e1b118da2248ee6093d81e158db66555bfd7ebfc71c54eab2",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "dc35e25337fcf0a9631bfcf4cdd47ec4e71d6eb355c87db8277ad6cdceb8e2f2",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/final"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": "query"
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "sancak",
+            "language": "tr",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "rollback-bag",
+          "ok": true,
+          "actual": {
+            "p35": false,
+            "query": "?lang=tr&p35=0",
+            "storage": null
+          }
+        },
+        {
+          "name": "rollback-return",
+          "ok": true
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "A2BD1A0D2BB6FB40CC6226F175082457",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "A2BD1A0D2BB6FB40CC6226F175082457",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "258B530746708237A98F01A7B47B1E0D",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    },
+    {
+      "context": "query-ocak-667x375-tr",
+      "sha": "e9aac5e94db37970fb6948519d8d9583199db29a1287ef6a748712ca9f1bc910",
+      "inputSha": "21d52b5023cd37b6e31950007fecb77f75338a98fa7b37c1b86cc32cf2ab29fb",
+      "metadata": {
+        "candidate": "a739719a1415e52b65b4fc8a04cabbd32044dae1",
+        "publication": "a9ee79580f39656f1bfe12bf92bc1f351521d169de7026576f4f67496ccde1ed",
+        "code": {
+          "son-hedefli.mjs": "14282061aa8e2bcc19a8cb81a01765b4614ab0ce4751b3cfd6f11fc14853b695",
+          "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+          "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+          "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+          "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9"
+        },
+        "node": "v24.22.3",
+        "chromium": "156.0.8078.79",
+        "playwright": "1.58.2",
+        "command": [
+          "/workspace/scratch/b3-final/audit/test/tarayici/b3/son-hedefli.mjs",
+          "/workspace/scratch/b3-final/candidate",
+          "/workspace/scratch/b3-final/public",
+          "http://127.0.0.1:8776",
+          "/workspace/scratch/b3-final/pilot",
+          "^(bag/sancak/667x375/tr|notice/sancak/667x375/tr|anvil/ocak/667x375/en|loss/ocak/667x375/en|win/sancak/667x375/tr|query/ocak/667x375/tr)$"
+        ],
+        "mode": "Chromium CDP touch emulation, DPR 1"
+      },
+      "newWebpRequested": [],
+      "nonbundledAssetDiff": [],
+      "checks": [
+        {
+          "name": "p35",
+          "ok": true,
+          "actual": "query"
+        },
+        {
+          "name": "identity",
+          "ok": true,
+          "actual": {
+            "faction": "ocak",
+            "language": "tr",
+            "viewport": [
+              667,
+              375
+            ]
+          }
+        },
+        {
+          "name": "rollback-bag",
+          "ok": true,
+          "actual": {
+            "p35": false,
+            "query": "?lang=tr&p35=0",
+            "storage": null
+          }
+        },
+        {
+          "name": "rollback-return",
+          "ok": true
+        },
+        {
+          "name": "opening-music-played",
+          "ok": true,
+          "actual": [
+            {
+              "playerId": "4703373346FAD48EFBAA8AF4550AB231",
+              "event": "kLoad",
+              "url": "http://127.0.0.1:8776/audio/intro.ogg"
+            },
+            {
+              "playerId": "4703373346FAD48EFBAA8AF4550AB231",
+              "event": "kPlay"
+            },
+            {
+              "playerId": "70C6ECCB39DD430345997A755BB3A618",
+              "event": "kPlay"
+            }
+          ]
+        },
+        {
+          "name": "browser-errors",
+          "ok": true,
+          "actual": []
+        }
+      ]
+    }
+  ]
+}

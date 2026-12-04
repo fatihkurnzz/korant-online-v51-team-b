@@ -1,0 +1,1833 @@
+{
+ "race": "ocak",
+ "W": 880,
+ "H": 406,
+ "lang": "en",
+ "errs": [],
+ "screens": {
+  "bound": {
+   "found": true,
+   "rot": false,
+   "viewport": {
+    "left": 0,
+    "top": 0,
+    "right": 880,
+    "bottom": 406
+   },
+   "actions": [
+    {
+     "action": "bagGo",
+     "to": "party",
+     "text": "Equip",
+     "rect": {
+      "x": 78,
+      "y": 250.625,
+      "width": 124.265625,
+      "height": 44.375,
+      "top": 250.625,
+      "right": 202.265625,
+      "bottom": 295,
+      "left": 78
+     },
+     "w": 124.265625,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "anvil",
+     "text": "Forge at the Anvil",
+     "rect": {
+      "x": 205.265625,
+      "y": 250.625,
+      "width": 124.28125,
+      "height": 44.375,
+      "top": 250.625,
+      "right": 329.546875,
+      "bottom": 295,
+      "left": 205.265625
+     },
+     "w": 124.28125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Salvage",
+     "rect": {
+      "x": 78,
+      "y": 298,
+      "width": 124.265625,
+      "height": 44,
+      "top": 298,
+      "right": 202.265625,
+      "bottom": 342,
+      "left": 78
+     },
+     "w": 124.265625,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Sell",
+     "rect": {
+      "x": 205.265625,
+      "y": 298,
+      "width": 124.28125,
+      "height": 44,
+      "top": 298,
+      "right": 329.546875,
+      "bottom": 342,
+      "left": 205.265625
+     },
+     "w": 124.28125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    }
+   ],
+   "textClipped": [
+    {
+     "value": "Forge at the Anvil",
+     "rect": {
+      "x": 231.828125,
+      "y": 259.625,
+      "width": 71.140625,
+      "height": 14,
+      "top": 259.625,
+      "right": 302.96875,
+      "bottom": 273.625,
+      "left": 231.828125
+     },
+     "bounds": {
+      "left": 216.2905745967742,
+      "top": 261.71875,
+      "right": 318.5219254032258,
+      "bottom": 283.90625
+     },
+     "clips": [
+      "btn sm",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    }
+   ],
+   "offscreenScrollText": [],
+   "clippedOutOfViewport": [],
+   "smallTargets": [],
+   "clippedTargets": [],
+   "leak": []
+  },
+  "canta": {
+   "found": true,
+   "rot": false,
+   "viewport": {
+    "left": 0,
+    "top": 0,
+    "right": 880,
+    "bottom": 406
+   },
+   "actions": [
+    {
+     "action": "closeWin",
+     "text": "",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 880,
+      "height": 406,
+      "top": 0,
+      "right": 880,
+      "bottom": 406,
+      "left": 0
+     },
+     "w": 880,
+     "h": 406,
+     "hit": false,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "closeWin",
+     "text": "✕",
+     "rect": {
+      "x": 743,
+      "y": 27,
+      "width": 44,
+      "height": 44,
+      "top": 27,
+      "right": 787,
+      "bottom": 71,
+      "left": 743
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "party",
+     "text": "Equip",
+     "rect": {
+      "x": 78,
+      "y": 203.625,
+      "width": 124.265625,
+      "height": 44.375,
+      "top": 203.625,
+      "right": 202.265625,
+      "bottom": 248,
+      "left": 78
+     },
+     "w": 124.265625,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "anvil",
+     "text": "Forge at the Anvil",
+     "rect": {
+      "x": 205.265625,
+      "y": 203.625,
+      "width": 124.28125,
+      "height": 44.375,
+      "top": 203.625,
+      "right": 329.546875,
+      "bottom": 248,
+      "left": 205.265625
+     },
+     "w": 124.28125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "market",
+     "text": "List on Market",
+     "rect": {
+      "x": 78,
+      "y": 251,
+      "width": 124.265625,
+      "height": 44,
+      "top": 251,
+      "right": 202.265625,
+      "bottom": 295,
+      "left": 78
+     },
+     "w": 124.265625,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Salvage",
+     "rect": {
+      "x": 205.265625,
+      "y": 251,
+      "width": 124.28125,
+      "height": 44,
+      "top": 251,
+      "right": 329.546875,
+      "bottom": 295,
+      "left": 205.265625
+     },
+     "w": 124.28125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Sell",
+     "rect": {
+      "x": 78,
+      "y": 298,
+      "width": 251.546875,
+      "height": 44,
+      "top": 298,
+      "right": 329.546875,
+      "bottom": 342,
+      "left": 78
+     },
+     "w": 251.546875,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "breakWin",
+     "text": "Bulk sell / salvage",
+     "rect": {
+      "x": 652.25,
+      "y": 99,
+      "width": 157.75,
+      "height": 44,
+      "top": 99,
+      "right": 810,
+      "bottom": 143,
+      "left": 652.25
+     },
+     "w": 157.75,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagF",
+     "text": "All",
+     "rect": {
+      "x": 365.546875,
+      "y": 160,
+      "width": 49.703125,
+      "height": 44,
+      "top": 160,
+      "right": 415.25,
+      "bottom": 204,
+      "left": 365.546875
+     },
+     "w": 49.703125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Weapon",
+     "rect": {
+      "x": 418.25,
+      "y": 160,
+      "width": 85.109375,
+      "height": 44,
+      "top": 160,
+      "right": 503.359375,
+      "bottom": 204,
+      "left": 418.25
+     },
+     "w": 85.109375,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Armor",
+     "rect": {
+      "x": 506.359375,
+      "y": 160,
+      "width": 74.765625,
+      "height": 44,
+      "top": 160,
+      "right": 581.125,
+      "bottom": 204,
+      "left": 506.359375
+     },
+     "w": 74.765625,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Jewelry",
+     "rect": {
+      "x": 584.125,
+      "y": 160,
+      "width": 83.640625,
+      "height": 44,
+      "top": 160,
+      "right": 667.765625,
+      "bottom": 204,
+      "left": 584.125
+     },
+     "w": 83.640625,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Unequipped",
+     "rect": {
+      "x": 670.765625,
+      "y": 160,
+      "width": 101.375,
+      "height": 44,
+      "top": 160,
+      "right": 772.140625,
+      "bottom": 204,
+      "left": 670.765625
+     },
+     "w": 101.375,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Equipped",
+     "rect": {
+      "x": 775.140625,
+      "y": 160,
+      "width": 86.484375,
+      "height": 44,
+      "top": 160,
+      "right": 861.625,
+      "bottom": 204,
+      "left": 775.140625
+     },
+     "w": 34.859375,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+1\nE",
+     "rect": {
+      "x": 376.546875,
+      "y": 225,
+      "width": 56.0625,
+      "height": 56.0625,
+      "top": 225,
+      "right": 432.609375,
+      "bottom": 281.0625,
+      "left": 376.546875
+     },
+     "w": 56.0625,
+     "h": 56.0625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+1\nE",
+     "rect": {
+      "x": 437.609375,
+      "y": 225,
+      "width": 56.0625,
+      "height": 56.0625,
+      "top": 225,
+      "right": 493.671875,
+      "bottom": 281.0625,
+      "left": 437.609375
+     },
+     "w": 56.0625,
+     "h": 56.0625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+7",
+     "rect": {
+      "x": 498.671875,
+      "y": 225,
+      "width": 56.0625,
+      "height": 56.0625,
+      "top": 225,
+      "right": 554.734375,
+      "bottom": 281.0625,
+      "left": 498.671875
+     },
+     "w": 56.0625,
+     "h": 56.0625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+7",
+     "rect": {
+      "x": 559.734375,
+      "y": 225,
+      "width": 56.0625,
+      "height": 56.0625,
+      "top": 225,
+      "right": 615.796875,
+      "bottom": 281.0625,
+      "left": 559.734375
+     },
+     "w": 56.0625,
+     "h": 56.0625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    }
+   ],
+   "textClipped": [
+    {
+     "value": "Forge at the Anvil",
+     "rect": {
+      "x": 231.828125,
+      "y": 212.625,
+      "width": 71.140625,
+      "height": 14,
+      "top": 212.625,
+      "right": 302.96875,
+      "bottom": 226.625,
+      "left": 231.828125
+     },
+     "bounds": {
+      "left": 216.2905745967742,
+      "top": 214.71875,
+      "right": 318.5219254032258,
+      "bottom": 236.90625
+     },
+     "clips": [
+      "btn sm",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    }
+   ],
+   "offscreenScrollText": [
+    {
+     "value": "+7",
+     "rect": {
+      "x": 120.796875,
+      "y": 100,
+      "width": 14.203125,
+      "height": 14,
+      "top": 100,
+      "right": 135,
+      "bottom": 114,
+      "left": 120.796875
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Lv. 30 · One-handed (gripped with both hands while the off hand is empty: attack and magic ×1.5) · Attack 38 · Critical 0.5% · Speed -1",
+     "rect": {
+      "x": 142,
+      "y": 192.1875,
+      "width": 181.78125,
+      "height": 15,
+      "top": 192.1875,
+      "right": 323.78125,
+      "bottom": 207.1875,
+      "left": 142
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Lv. 30 · One-handed (gripped with both hands while the off hand is empty: attack and magic ×1.5) · Attack 38 · Critical 0.5% · Speed -1",
+     "rect": {
+      "x": 142,
+      "y": 208.984375,
+      "width": 50.171875,
+      "height": 15,
+      "top": 208.984375,
+      "right": 192.171875,
+      "bottom": 223.984375,
+      "left": 142
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Defense pierce 0.9%",
+     "rect": {
+      "x": 148,
+      "y": 228.78125,
+      "width": 103.609375,
+      "height": 12,
+      "top": 228.78125,
+      "right": 251.609375,
+      "bottom": 240.78125,
+      "left": 148
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "☠ Poison: on hit, 1% of the damage as extra poison damage",
+     "rect": {
+      "x": 148,
+      "y": 246.78125,
+      "width": 174.71875,
+      "height": 12,
+      "top": 246.78125,
+      "right": 322.71875,
+      "bottom": 258.78125,
+      "left": 148
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "☠ Poison: on hit, 1% of the damage as extra poison damage",
+     "rect": {
+      "x": 148,
+      "y": 257.78125,
+      "width": 117.265625,
+      "height": 12,
+      "top": 257.78125,
+      "right": 265.265625,
+      "bottom": 269.78125,
+      "left": 148
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Unequipped",
+     "rect": {
+      "x": 87,
+      "y": 289.78125,
+      "width": 82.609375,
+      "height": 17,
+      "top": 289.78125,
+      "right": 169.609375,
+      "bottom": 306.78125,
+      "left": 87
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Assassin",
+     "rect": {
+      "x": 191.609375,
+      "y": 289.78125,
+      "width": 61.125,
+      "height": 17,
+      "top": 289.78125,
+      "right": 252.734375,
+      "bottom": 306.78125,
+      "left": 191.609375
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "1,120",
+     "rect": {
+      "x": 102,
+      "y": 316.78125,
+      "width": 36.546875,
+      "height": 17,
+      "top": 316.78125,
+      "right": 138.546875,
+      "bottom": 333.78125,
+      "left": 102
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "80",
+     "rect": {
+      "x": 175.546875,
+      "y": 316.78125,
+      "width": 21.734375,
+      "height": 17,
+      "top": 316.78125,
+      "right": 197.28125,
+      "bottom": 333.78125,
+      "left": 175.546875
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Sub-stats",
+     "rect": {
+      "x": 88,
+      "y": 351.6875,
+      "width": 65.046875,
+      "height": 15,
+      "top": 351.6875,
+      "right": 153.046875,
+      "bottom": 366.6875,
+      "left": 88
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "2",
+     "rect": {
+      "x": 157.046875,
+      "y": 351.6875,
+      "width": 8.015625,
+      "height": 15,
+      "top": 351.6875,
+      "right": 165.0625,
+      "bottom": 366.6875,
+      "left": 157.046875
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Defense",
+     "rect": {
+      "x": 88,
+      "y": 372.6875,
+      "width": 49.5,
+      "height": 15,
+      "top": 372.6875,
+      "right": 137.5,
+      "bottom": 387.6875,
+      "left": 88
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3.8%",
+     "rect": {
+      "x": 185,
+      "y": 372.6875,
+      "width": 40.015625,
+      "height": 15,
+      "top": 372.6875,
+      "right": 225.015625,
+      "bottom": 387.6875,
+      "left": 185
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "—",
+     "rect": {
+      "x": 232.015625,
+      "y": 372.6875,
+      "width": 12,
+      "height": 15,
+      "top": 372.6875,
+      "right": 244.015625,
+      "bottom": 387.6875,
+      "left": 232.015625
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Critical",
+     "rect": {
+      "x": 88,
+      "y": 392.6875,
+      "width": 43.09375,
+      "height": 15,
+      "top": 392.6875,
+      "right": 131.09375,
+      "bottom": 407.6875,
+      "left": 88
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+9.4%",
+     "rect": {
+      "x": 185,
+      "y": 392.6875,
+      "width": 40.640625,
+      "height": 15,
+      "top": 392.6875,
+      "right": 225.640625,
+      "bottom": 407.6875,
+      "left": 185
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲▲",
+     "rect": {
+      "x": 232.640625,
+      "y": 393.6875,
+      "width": 19.78125,
+      "height": 14,
+      "top": 393.6875,
+      "right": 252.421875,
+      "bottom": 407.6875,
+      "left": 232.640625
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "strengthened at +3 +6",
+     "rect": {
+      "x": 259.421875,
+      "y": 392.6875,
+      "width": 75.484375,
+      "height": 15,
+      "top": 392.6875,
+      "right": 334.90625,
+      "bottom": 407.6875,
+      "left": 259.421875
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "strengthened at +3 +6",
+     "rect": {
+      "x": 259.421875,
+      "y": 407.6875,
+      "width": 48.015625,
+      "height": 15,
+      "top": 407.6875,
+      "right": 307.4375,
+      "bottom": 422.6875,
+      "left": 259.421875
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "One sub-stat is strengthened at +9",
+     "rect": {
+      "x": 88,
+      "y": 429.6875,
+      "width": 79.328125,
+      "height": 14,
+      "top": 429.6875,
+      "right": 167.328125,
+      "bottom": 443.6875,
+      "left": 88
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "One sub-stat is strengthened at +9",
+     "rect": {
+      "x": 88,
+      "y": 443.6875,
+      "width": 99.25,
+      "height": 14,
+      "top": 443.6875,
+      "right": 187.25,
+      "bottom": 457.6875,
+      "left": 88
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3 ✓",
+     "rect": {
+      "x": 232.15625,
+      "y": 429.6875,
+      "width": 14.734375,
+      "height": 14,
+      "top": 429.6875,
+      "right": 246.890625,
+      "bottom": 443.6875,
+      "left": 232.15625
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3 ✓",
+     "rect": {
+      "x": 232.15625,
+      "y": 443.6875,
+      "width": 9.21875,
+      "height": 14,
+      "top": 443.6875,
+      "right": 241.375,
+      "bottom": 457.6875,
+      "left": 232.15625
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+6 ✓",
+     "rect": {
+      "x": 264.890625,
+      "y": 429.6875,
+      "width": 14.828125,
+      "height": 14,
+      "top": 429.6875,
+      "right": 279.71875,
+      "bottom": 443.6875,
+      "left": 264.890625
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+6 ✓",
+     "rect": {
+      "x": 264.890625,
+      "y": 443.6875,
+      "width": 9.21875,
+      "height": 14,
+      "top": 443.6875,
+      "right": 274.109375,
+      "bottom": 457.6875,
+      "left": 264.890625
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+9",
+     "rect": {
+      "x": 297.71875,
+      "y": 429.6875,
+      "width": 14.828125,
+      "height": 14,
+      "top": 429.6875,
+      "right": 312.546875,
+      "bottom": 443.6875,
+      "left": 297.71875
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Versus equipped:",
+     "rect": {
+      "x": 87,
+      "y": 484.6875,
+      "width": 100.609375,
+      "height": 14,
+      "top": 484.6875,
+      "right": 187.609375,
+      "bottom": 498.6875,
+      "left": 87
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲ Attack +33",
+     "rect": {
+      "x": 199.609375,
+      "y": 484.6875,
+      "width": 76.96875,
+      "height": 14,
+      "top": 484.6875,
+      "right": 276.578125,
+      "bottom": 498.6875,
+      "left": 199.609375
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲ Critical +8.9%",
+     "rect": {
+      "x": 87,
+      "y": 503.359375,
+      "width": 96.328125,
+      "height": 14,
+      "top": 503.359375,
+      "right": 183.328125,
+      "bottom": 517.359375,
+      "left": 87
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▼ Speed -1",
+     "rect": {
+      "x": 199.328125,
+      "y": 503.359375,
+      "width": 62.984375,
+      "height": 14,
+      "top": 503.359375,
+      "right": 262.3125,
+      "bottom": 517.359375,
+      "left": 199.328125
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲ Defense +3.8%",
+     "rect": {
+      "x": 87,
+      "y": 522.03125,
+      "width": 102.203125,
+      "height": 14,
+      "top": 522.03125,
+      "right": 189.203125,
+      "bottom": 536.03125,
+      "left": 87
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "New sub-stat: Defense, Critical",
+     "rect": {
+      "x": 87,
+      "y": 539.703125,
+      "width": 169.515625,
+      "height": 14,
+      "top": 539.703125,
+      "right": 256.515625,
+      "bottom": 553.703125,
+      "left": 87
+     },
+     "bounds": {
+      "left": 78,
+      "top": 107,
+      "right": 329.546875,
+      "bottom": 193.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Equipped",
+     "rect": {
+      "x": 802.140625,
+      "y": 174.671875,
+      "width": 51.484375,
+      "height": 14,
+      "top": 174.671875,
+      "right": 853.625,
+      "bottom": 188.671875,
+      "left": 802.140625
+     },
+     "bounds": {
+      "left": 365.546875,
+      "top": 160,
+      "right": 810,
+      "bottom": 204
+     },
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    }
+   ],
+   "clippedOutOfViewport": [],
+   "smallTargets": [],
+   "clippedTargets": [
+    {
+     "action": "bagF",
+     "text": "Equipped",
+     "rect": {
+      "x": 775.140625,
+      "y": 160,
+      "width": 86.484375,
+      "height": 44,
+      "top": 160,
+      "right": 861.625,
+      "bottom": 204,
+      "left": 775.140625
+     },
+     "w": 34.859375,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    }
+   ],
+   "leak": []
+  },
+  "cantaScroll": {
+   "cls": "ivbody",
+   "sh": 459,
+   "ch": 87,
+   "oy": "auto"
+  },
+  "ors": {
+   "found": true,
+   "rot": false,
+   "viewport": {
+    "left": 0,
+    "top": 0,
+    "right": 880,
+    "bottom": 406
+   },
+   "actions": [
+    {
+     "action": "icmGizle",
+     "text": "",
+     "rect": {
+      "x": 512.796875,
+      "y": 30,
+      "width": 44,
+      "height": 44,
+      "top": 30,
+      "right": 556.796875,
+      "bottom": 74,
+      "left": 512.796875
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "closeWin",
+     "text": "✕",
+     "rect": {
+      "x": 569.796875,
+      "y": 27,
+      "width": 44,
+      "height": 44,
+      "top": 27,
+      "right": 613.796875,
+      "bottom": 71,
+      "left": 569.796875
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "upgrade",
+     "text": "Confirm",
+     "rect": {
+      "x": 50,
+      "y": 264.890625,
+      "width": 134.828125,
+      "height": 44,
+      "top": 264.890625,
+      "right": 184.828125,
+      "bottom": 308.890625,
+      "left": 50
+     },
+     "w": 134.828125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ors-l",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "upClear",
+     "text": "Cancel",
+     "rect": {
+      "x": 188.828125,
+      "y": 264.890625,
+      "width": 74.28125,
+      "height": 44,
+      "top": 264.890625,
+      "right": 263.109375,
+      "bottom": 308.890625,
+      "left": 188.828125
+     },
+     "w": 74.28125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ors-l",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "upPrev",
+     "text": "Preview",
+     "rect": {
+      "x": 267.109375,
+      "y": 264.890625,
+      "width": 74.28125,
+      "height": 44,
+      "top": 264.890625,
+      "right": 341.390625,
+      "bottom": 308.890625,
+      "left": 267.109375
+     },
+     "w": 74.28125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ors-l",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+1\nE",
+     "rect": {
+      "x": 386.390625,
+      "y": 132,
+      "width": 44.671875,
+      "height": 44.671875,
+      "top": 132,
+      "right": 431.0625,
+      "bottom": 176.671875,
+      "left": 386.390625
+     },
+     "w": 44.671875,
+     "h": 44.671875,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+1\nE",
+     "rect": {
+      "x": 435.0625,
+      "y": 132,
+      "width": 44.6875,
+      "height": 44.6875,
+      "top": 132,
+      "right": 479.75,
+      "bottom": 176.6875,
+      "left": 435.0625
+     },
+     "w": 44.6875,
+     "h": 44.6875,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+7",
+     "rect": {
+      "x": 483.75,
+      "y": 132,
+      "width": 44.671875,
+      "height": 44.671875,
+      "top": 132,
+      "right": 528.421875,
+      "bottom": 176.671875,
+      "left": 483.75
+     },
+     "w": 44.671875,
+     "h": 44.671875,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+7",
+     "rect": {
+      "x": 532.421875,
+      "y": 132,
+      "width": 44.6875,
+      "height": 44.6875,
+      "top": 132,
+      "right": 577.109375,
+      "bottom": 176.6875,
+      "left": 532.421875
+     },
+     "w": 44.6875,
+     "h": 44.6875,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    }
+   ],
+   "textClipped": [],
+   "offscreenScrollText": [],
+   "clippedOutOfViewport": [],
+   "smallTargets": [],
+   "clippedTargets": [],
+   "leak": []
+  }
+ },
+ "chromium": "156.0.8078.79",
+ "page": {
+  "viewport": [
+   880,
+   406
+  ],
+  "faction": "ocak",
+  "language": "en",
+  "rot": false,
+  "p35": true
+ }
+}

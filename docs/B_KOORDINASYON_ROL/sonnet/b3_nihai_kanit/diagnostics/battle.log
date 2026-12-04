@@ -1,0 +1,100 @@
+loss-sancak-667x375-tr FAIL flow,browser-errors
+win-sancak-880x406-tr FAIL flow,opening-music-played,browser-errors
+win-sancak-880x406-en FAIL flow,browser-errors
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserContext.newPage: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-0ztGPj --remote-debugging-pipe --no-startup-window
+<launched> pid=9776
+[pid=9776][err] [9776:9807:1204/135052.588471:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=9776][err] [9776:9807:1204/135052.600671:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135052.600748:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=9776][err] [9776:9807:1204/135052.600768:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=9776][err] [9776:9807:1204/135052.600786:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=9776][err] [9776:9807:1204/135052.600795:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135052.600803:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135052.779915:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9776:1204/135052.908590:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9807:1204/135052.908689:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9776:1204/135052.908738:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9807:1204/135052.908766:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9776:1204/135052.924214:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9807:1204/135052.955401:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135052.961735:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=9776][err] [9776:9807:1204/135052.961811:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[pid=9776][err] [9776:9776:1204/135052.961892:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9776:1204/135052.961912:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9807:1204/135052.961946:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9776:1204/135052.962871:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9776:1204/135052.964797:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[pid=9776][err] [9776:9776:1204/135052.964965:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9807:1204/135052.967277:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9776:1204/135052.999672:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9776:9807:1204/135053.009572:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9776:1204/135053.019335:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[pid=9776][err] [9819:9819:1204/135058.100829:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x454001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=9776][err] [9819:9819:1204/135058.482794:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x454001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=9776][err] [9819:9819:1204/135058.676446:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x454001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=9776][err] [9819:9819:1204/135059.091074:ERROR:gpu/command_buffer/service/gl_utils.cc:431] [.WebGL-0x454001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=9776][err] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[pid=9776][err] ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+[pid=9776][err] ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[pid=9776][err] [10059:10059:1204/135100.378041:ERROR:media/audio/alsa/alsa_util.cc:204] PcmOpen: default,No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[pid=9776][err] ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+[pid=9776][err] ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[pid=9776][err] [10059:10059:1204/135100.378126:ERROR:media/audio/alsa/alsa_util.cc:204] PcmOpen: plug:default,No such file or directory
+[pid=9776][err] [9776:9807:1204/135103.498469:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498579:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498587:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498617:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498625:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498632:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498640:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498648:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498656:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498664:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498672:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498679:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498686:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] [9776:9807:1204/135103.498693:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[pid=9776][err] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[pid=9776][err] ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+[pid=9776][err] ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[pid=9776][err] [10059:10059:1204/135117.484643:ERROR:media/audio/alsa/alsa_util.cc:204] PcmOpen: default,No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[pid=9776][err] ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+[pid=9776][err] ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[pid=9776][err] ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+[pid=9776][err] ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[pid=9776][err] [10059:10059:1204/135117.484743:ERROR:media/audio/alsa/alsa_util.cc:204] PcmOpen: plug:default,No such file or directory
+[pid=9776] <gracefully close start>
+    at run (/tmp/b3probe/delta/son-hedefli.mjs:101:24)
+    at async file:///tmp/b3probe/delta/son-hedefli.mjs:462:37
+    at async file:///tmp/b3probe/delta/son-hedefli.mjs:461:3 {
+  log: []
+}
+
+Node.js v24.22.3
