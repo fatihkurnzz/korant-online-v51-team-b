@@ -1,6 +1,0 @@
-sur30_on sur default sword mace2 30
-sur30_off sur default sword mace2 30 FREN=0
-sur50_on sur default sword mace2 50
-sur50_off sur default sword mace2 50 FREN=0
-sur65_on sur default sword mace2 65
-sur65_off sur default sword mace2 65 FREN=0

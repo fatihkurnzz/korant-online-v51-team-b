@@ -1,2 +1,0 @@
-sur65_on sur default sword mace2 65
-sur65_off sur default sword mace2 65 FREN=0

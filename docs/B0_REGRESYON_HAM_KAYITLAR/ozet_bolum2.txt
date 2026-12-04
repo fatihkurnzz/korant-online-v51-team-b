@@ -1,9 +1,0 @@
-Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM) GECTI
-Tarayıcı duman sancak (açılış+savaş)  GECTI
-Tarayıcı duman ocak (açılış+savaş)    GECTI
-Tarayıcı ses+yaratık sancak               KALDI
-Tarayıcı ses+yaratık ocak                 KALDI
-Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021) GECTI
-Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act) GECTI
-Tarayıcı ses grafiği (kısma+süzgeç, 9) GECTI
-Tarayıcı ses döngüsü (çözme, dikiş) GECTI

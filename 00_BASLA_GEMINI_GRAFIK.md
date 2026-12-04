@@ -1,0 +1,12 @@
+# KORANT ONLINE V51 — Gemini grafik desteği | 4 Aralık 2026
+İlk olarak bu dosyayı ve docs/B_KOORDINASYON_ROL/gpt/B3_DALGA1_NIHAI_RET_VE_TOPLU_DUZELTME.md dosyasını oku. Kaynak kodu geliştirme veya birleştirme yok.
+Aday: 3092e1cbd12829c1bcfb8f3c4077fbc9c635b2ea; bağımsız denetim: 1a9b3d95f4b34f64c433e1c13f75422453547cd5; hazırlık: 2b09488ebbae855ccb7f0b495e5de31b09daec01.
+Altı ekran: P35-009/010 Çanta, P35-019/020 Büyük Örs, P35-089/090 Savaş Sonucu. Puanlar 69/69/62/62/75/80; hedef 95, minimum 90.
+- Özgün 6 JPEG ve referans levhası: docs/B_KOORDINASYON_ROL/sonnet/b3_devir_kanit/referans_p35_orijinal/.
+- 12 karşılaştırma levhası, 60 görsel bağlam: docs/B_KOORDINASYON_ROL/sonnet/b3_nihai_kanit/boards/. Seçilmiş canlı kareler, 12 Çanta, 12 Örs, savaş sonucu ve DOM kanıtları aynı ağaçta. Eski Neon arşivindeki bazı kareler yalnız levhada yer alır. Yenilgi için ayrı özgün P35 referansı yok; gerçek yenilgi karelerini kullan, zafer referansını yenilgi diye sunma.
+- Hazırlık CSS, 92 WebP (26 temel, 42 çekirdek, 24 yeni) ve 667x375 pilot seçkisi: oyun-son/ ve docs/B_KOORDINASYON_ROL/neon/. aday_3092e1c/ altında denetlenen CSS sürümü ayrıca var; hazırlık CSS ile karıştırma.
+- KAYNAK_ENVANTERI.csv: dosyaların Git blob kimliği, commit, byte, SHA256 ve hash kaynağı. VARLIK_ENVANTERI.csv: 92 P35 varlığının gerçek yolları, boyutları, hash ve grup bilgisi; kullanım eşleşmesini CSS/manifest üzerinden kontrol et.
+- Kök SHA256SUMS seçilmiş 208 özgün kaynak dosyasını kapsar; bu üç ek yönlendirme/envanter belgesi kapsam dışıdır. Alt dizinlerdeki eski manifestler tüm kaynak teslimini kapsar; seçki dışındaki dosyalar bu pakette yoktur. 6 JPG devir manifestine eşleşiyor; eski CSV PNG SHA'larıyla piksel eşdeğerliği doğrulanmadı.
+## Görev
+Mevcut grafikleri yeniden kullan, yalnız gerçek eksikliği kanıtlanan parçaları üret. Çanta: sol ızgara ve sağ seçili eşya/işlem hiyerarşisi; metal/taş köşe ve yuva; okunur etiketler. Örs: gerçek iç mekânı koru, önizleme/ücret/malzeme odaklarını ayır. Sonuç: güçlü arma, üç ödül odağı, güvenli alt eylemler. Elentha altın/lacivert/taş, Kragmir koyu demir/bordo/gölge. Tam ekran raster yok; metin görsele gömülmez; alfa, 9-slice kesit bilgisi, saydam kenarlar. 44×44 etkin hedef, kırpılma sıfır. Her yeni varlığı ekran ID, dosya adı, boyut, TRBL, mevcut varlığın neden yetersiz olduğu ile eşle. Mevcut isimleri, mekanikleri, armaları, hikâyeyi değiştirme.
+Tek birleşik tasarım desteği teslimi; her ZIP <=30.000.000 bayt, SHA-256. Kod değişikliği yok. Neon entegrasyon yapacak; nihai kabul GPT.

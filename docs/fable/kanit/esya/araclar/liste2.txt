@@ -1,7 +1,0 @@
-a61_jam_dag agu default jamadar dagger 61
-a57_jam_dag agu default jamadar dagger 57
-n64_xbow_bow nisanci default xbow bow 64
-n61_xbow_bow nisanci default xbow bow 61
-s64_mace2_hb sur offense mace2 w:mace2:7:1 64
-s61_sword2_raptor sur offense sword2 w:lance:0 61
-z64_st6_st7 alaz default w:staff:6 staff 64

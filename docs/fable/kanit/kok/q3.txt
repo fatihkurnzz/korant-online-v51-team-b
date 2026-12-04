@@ -1,2 +1,0 @@
-tur_L30_mevcut_fren0|../../oyun-son|TURNUVA=1 FREN=0 LEVEL=30 N=10 OFF=352200000
-spec_L30_sx|/home/claude/scratch/os_sx|SPEC=1 START=1 FREN=0 LEVEL=30 N=5 OFF=352300000

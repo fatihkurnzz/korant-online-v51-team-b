@@ -1,9 +1,0 @@
-m01_elentha_baskent.ogg {"sure":134.406,"kayit_ornek":143360,"ilk_ses":0,"en_uzun_sessiz_ms":17.2,"sessiz_konum_sn":1.194,"donus_gercek_sn":1.201}
-m01_elentha_baskent.m4a {"sure":134.4,"kayit_ornek":143360,"ilk_ses":0,"en_uzun_sessiz_ms":12.2,"sessiz_konum_sn":1.2,"donus_gercek_sn":1.2002000000011175}
-m02_kragmir_baskent.ogg {"sure":136.207,"kayit_ornek":143360,"ilk_ses":0,"en_uzun_sessiz_ms":9.2,"sessiz_konum_sn":1.188,"donus_gercek_sn":1.2002000000011175}
-m02_kragmir_baskent.m4a {"sure":136.2,"kayit_ornek":143360,"ilk_ses":514,"en_uzun_sessiz_ms":20,"sessiz_konum_sn":1.208,"donus_gercek_sn":1.2102000000011175}
-m03_acik_dunya_kesif.ogg {"sure":131.156,"kayit_ornek":143360,"ilk_ses":512,"en_uzun_sessiz_ms":6.5,"sessiz_konum_sn":1.204,"donus_gercek_sn":1.210199999999255}
-m03_acik_dunya_kesif.m4a {"sure":131.157,"kayit_ornek":143360,"ilk_ses":0,"en_uzun_sessiz_ms":20.1,"sessiz_konum_sn":1.2,"donus_gercek_sn":1.2102000000011175}
-m04_acik_dunya_karanlik.ogg {"sure":133.806,"kayit_ornek":143360,"ilk_ses":0,"en_uzun_sessiz_ms":6.5,"sessiz_konum_sn":1.191,"donus_gercek_sn":1.200199999999255}
-m04_acik_dunya_karanlik.m4a {"sure":133.802,"kayit_ornek":143360,"ilk_ses":384,"en_uzun_sessiz_ms":12,"sessiz_konum_sn":1.205,"donus_gercek_sn":1.2100999999996274}
-{"canPlay":{"opus":"probably","aac":"probably"},"cozHata":[],"dikisKotu":[],"err":[],"akisBosluk_ms":{"m01_elentha_baskent.ogg":17.2,"m01_elentha_baskent.m4a":12.2,"m02_kragmir_baskent.ogg":9.2,"m02_kragmir_baskent.m4a":20,"m03_acik_dunya_kesif.ogg":6.5,"m03_acik_dunya_kesif.m4a":20.1,"m04_acik_dunya_karanlik.ogg":6.5,"m04_acik_dunya_karanlik.m4a":12}}

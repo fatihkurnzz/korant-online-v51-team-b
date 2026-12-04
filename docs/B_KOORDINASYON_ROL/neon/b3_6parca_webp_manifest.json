@@ -1,0 +1,86 @@
+{
+  "source_zip": "KORANT_B3_GEMINI_TEK_BIRLESIK_TESLIM_6PARCA.zip",
+  "source_zip_sha256": "94e38657913297ec9d4d91331ff083d7e44597cbf2768d0da220be99ea350911",
+  "libwebp": "1.6.0",
+  "method": "Pillow lossless WebP, exact=True, decoded RGBA bytes compared",
+  "records": [
+    {
+      "png": "Elentha_liste_satir_9slice.png",
+      "png_sha256": "266dd0fcd6264d3adb95eae9103bd419f4cd84a9595c1fd0a8fb0652d64c8f36",
+      "png_bytes": 5899,
+      "webp": "Elentha_liste_satir_9slice.webp",
+      "webp_sha256": "76c1d53bfaf7a4eb9be4bd54a01b68f243d17f1a9a797419ee62872d061cae52",
+      "webp_bytes": 4272,
+      "width": 640,
+      "height": 96,
+      "source_TRBL": "18/28/18/28",
+      "RGBA_pixel_exact": true,
+      "alpha_exact": true
+    },
+    {
+      "png": "Kragmir_liste_satir_9slice.png",
+      "png_sha256": "edc39b9c7d06378a1a0c0711101e5638a3255c4146c5445458e0f0cae4b02409",
+      "png_bytes": 5711,
+      "webp": "Kragmir_liste_satir_9slice.webp",
+      "webp_sha256": "f4b54630139090c70fe5ee79902f5715b0f4d66dcd66460dc352c58b0800c6e5",
+      "webp_bytes": 3934,
+      "width": 640,
+      "height": 96,
+      "source_TRBL": "18/28/18/28",
+      "RGBA_pixel_exact": true,
+      "alpha_exact": true
+    },
+    {
+      "png": "Ortak_ilerleme_ray_9slice.png",
+      "png_sha256": "2796e672fa64ef7452e5cf0ea4f596169a01cddf8505c01cb19a40f5adff408a",
+      "png_bytes": 2480,
+      "webp": "Ortak_ilerleme_ray_9slice.webp",
+      "webp_sha256": "ca54149051d130aa47fb8068bddcb6e46ee46ad971bbc0a5d2db234bcdfa694b",
+      "webp_bytes": 1792,
+      "width": 512,
+      "height": 40,
+      "source_TRBL": "8/16/8/16",
+      "RGBA_pixel_exact": true,
+      "alpha_exact": true
+    },
+    {
+      "png": "Ortak_ilerleme_dolgu_altin_9slice.png",
+      "png_sha256": "b3926d6935c6e3be9b16fa285408c4613a40c328a77313c801087fa375ab1892",
+      "png_bytes": 1928,
+      "webp": "Ortak_ilerleme_dolgu_altin_9slice.webp",
+      "webp_sha256": "f4be9704c6bd5a1dfa38bf96cd3cc41635b671d088431fa809ab051a28553af0",
+      "webp_bytes": 1444,
+      "width": 512,
+      "height": 40,
+      "source_TRBL": "8/16/8/16",
+      "RGBA_pixel_exact": true,
+      "alpha_exact": true
+    },
+    {
+      "png": "Elentha_kompakt_baslik_9slice.png",
+      "png_sha256": "e9f9a3de951ec1c11ba2e1768092a0bffe28671caa54056b509426c3cde82770",
+      "png_bytes": 17353,
+      "webp": "Elentha_kompakt_baslik_9slice.webp",
+      "webp_sha256": "6296156e89173ca7aca20db9e731be4d6736e6d4791c3deb8e18975139c2f07c",
+      "webp_bytes": 13020,
+      "width": 640,
+      "height": 84,
+      "source_TRBL": "16/64/16/64",
+      "RGBA_pixel_exact": true,
+      "alpha_exact": true
+    },
+    {
+      "png": "Kragmir_kompakt_baslik_9slice.png",
+      "png_sha256": "31e857d00863eaf4430c6bee67ae9f657ec571457ebb32a1db8f9f4d937a8865",
+      "png_bytes": 16824,
+      "webp": "Kragmir_kompakt_baslik_9slice.webp",
+      "webp_sha256": "18ac12f06e733cb7bddfd1b96592e137ceffce4dd6e2ccd513da9036ac7e73cc",
+      "webp_bytes": 12084,
+      "width": 640,
+      "height": 84,
+      "source_TRBL": "16/64/16/64",
+      "RGBA_pixel_exact": true,
+      "alpha_exact": true
+    }
+  ]
+}

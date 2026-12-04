@@ -1,4 +1,0 @@
-Neon mevcut dosyaları önce kontrol et. Eksikse yalnız bir defa şu iki ZIP yüklenir.
-KORANT_B3_VARLIK_GIRDISI_TEK_PAKET.zip 22335325 bayt SHA256 8709119db6b70907e42489c186446cdc46f3178e8a16380d8d956417f1283464
-KORANT_P35_108_ORIJINAL_1536x864_GEMINI_GORSEL.zip 28147352 bayt SHA256 f14c9326b03c50e990853d1af9452ad2d114b7a6c833d355a2e17e1c8876c157
-Varlık girdisi yalnız ortak B3 tarihsel/aday malzemeler; canlı kabul değildir.

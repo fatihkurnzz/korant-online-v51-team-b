@@ -1,8 +1,0 @@
-BAYAT (en-content, bu değişiklikle): "Savaşçı ve Rahibe saldırı. Öbür sınıflara etkisi yok."
-BAYAT (en-content, bu değişiklikle): "Bütün sınıflara mana; Rahibe ayrıca büyü gücü."
-BAYAT (en-ui, bu değişiklikle): "6 aktif"
-BAYAT (en-ui, bu değişiklikle): "Karakterin savaşa temel saldırı, "
-BAYAT (en-ui, bu değişiklikle): " ve 1 pasif yetenekle girer; altı temel yetenek 1, 2, 4, 6, 9 ve 12. seviyede açılır. 10. seviyeden sonra gelen puanları ağaçlara dağıtır, güçlü yetenekleri yuvalara koyarsın."
-BAYAT (en-ui, bu değişiklikle): "Divan, kuyu ve çark"
-BAYAT (en-ui, bu değişiklikle): "Mühürlü Oda’yı bir kez kazan (Kapı → Zindanlar)."
-{"betik":"en_anahtar","rapor":{"en-content":{"anahtar":2283,"bayat":824,"buDegisiklikleBayatlayan":2},"en-ui":{"anahtar":3465,"bayat":505,"buDegisiklikleBayatlayan":5}}}

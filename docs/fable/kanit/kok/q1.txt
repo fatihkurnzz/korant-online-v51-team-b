@@ -1,4 +1,0 @@
-kok_sur_L30_shield_vs_mace2|KOK=1 FREN=0 WSEED=7001 LEVEL=30 N=40 OFF=352000000 FAC=none WA=sword+shield WB=mace2
-kok_sur_L30_sword2_vs_mace2|KOK=1 FREN=0 WSEED=7001 LEVEL=30 N=40 OFF=352000000 FAC=none WA=sword2 WB=mace2
-kok_sur_L40|KOK=1 FREN=0 LEVEL=40 N=30 OFF=352000000 FAC=atk,def,crit,wt,res,mods,all
-kok_agu_L30|KOK=1 FREN=0 SUBJ=agu WA=dagger WB=jamadar LEVEL=30 N=30 OFF=352000000 FAC=atk,crit,pen,mods,all

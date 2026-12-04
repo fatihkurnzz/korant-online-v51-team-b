@@ -1,6 +1,0 @@
-y65_swsh_mace2 yaran default sword+shield mace2 65
-y63_axe2_mace2 yaran default axe2 mace2 63
-y63_swsh_mace2 yaran default sword+shield mace2 63
-s63_swsh_mace2 sur offense sword+shield mace2 63
-y64_axe2_mace2 yaran default axe2 mace2 64
-s64_axe2_mace2 sur offense axe2 mace2 64

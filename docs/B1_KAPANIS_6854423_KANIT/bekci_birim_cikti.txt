@@ -1,5 +1,0 @@
-1 ilerleyen (7 sn, esik 2 sn): {"tamam":true,"sure_sn":7}
-2 askida: {"tamam":false,"aski":true,"tavan":false,"sure_sn":2,"hukum":"ASKI: 's' 2 sn ilerlemedi"}
-3 yanitsiz sayfa: {"tamam":false,"aski":true,"sure_sn":3,"hukum":"ASKI: 's' 3 sn ilerlemedi"}
-4a savasSonu ilerliyor: {"tamam":true,"sure_sn":5}
-4b savasSonu donuk: {"tamam":false,"aski":true,"sure_sn":2,"hukum":"ASKI: 'kare' 2 sn ilerlemedi"}

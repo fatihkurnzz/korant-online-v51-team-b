@@ -1,3 +1,0 @@
-kok_sur_L45|KOK=1 FREN=0 LEVEL=45 N=30 OFF=352000000 FAC=atk,def,crit,wt,res,mods,all
-kok_yaran_L30|KOK=1 FREN=0 SUBJ=yaran WA=axe2 WB=sword2 LEVEL=30 N=30 OFF=352000000 FAC=atk,crit,pen,mods,all
-kok_nisanci_L50|KOK=1 FREN=0 SUBJ=nisanci WA=bow WB=xbow LEVEL=50 N=30 OFF=352000000 FAC=atk,spd,pen,crit,mods,all

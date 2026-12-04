@@ -1,4 +1,0 @@
-xp_70_968000001_sur_0 XP_POLICY.mjs ↔ XP_POLICY_HIZLI.mjs: AYNI (checks 6127 / 3289 ) first65 40
-xp_70_968000001_agu_1 XP_POLICY.mjs ↔ XP_POLICY_HIZLI.mjs: AYNI (checks 5821 / 3125 ) first65 38
-xp_70_968000001_otaci_2 XP_POLICY.mjs ↔ XP_POLICY_HIZLI.mjs: AYNI (checks 5056 / 2715 ) first65 33
-xp_70_968000001_boran_3 XP_POLICY.mjs ↔ XP_POLICY_HIZLI.mjs: AYNI (checks 4138 / 2223 ) first65 27

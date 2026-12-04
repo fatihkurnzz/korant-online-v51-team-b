@@ -1,7 +1,0 @@
-y65_axe2_mace2 yaran default axe2 mace2 65
-y63_axe2_mace2 yaran default axe2 mace2 63
-s63_axe2_mace2 sur offense axe2 mace2 63
-a61_jam_dag agu default jamadar dagger 61
-a62_jam_dag agu default jamadar dagger 62
-s61_sword2_raptor sur offense sword2 w:lance:0 61
-s64_axe2_hb sur offense axe2 w:mace2:7:1 64

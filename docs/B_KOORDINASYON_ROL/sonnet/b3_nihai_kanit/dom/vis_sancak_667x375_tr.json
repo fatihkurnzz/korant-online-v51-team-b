@@ -1,0 +1,1700 @@
+{
+ "race": "sancak",
+ "W": 667,
+ "H": 375,
+ "lang": "tr",
+ "errs": [],
+ "screens": {
+  "bound": {
+   "found": true,
+   "rot": false,
+   "viewport": {
+    "left": 0,
+    "top": 0,
+    "right": 667,
+    "bottom": 375
+   },
+   "actions": [
+    {
+     "action": "bagGo",
+     "to": "party",
+     "text": "Kuşan",
+     "rect": {
+      "x": 59.34375,
+      "y": 221.625,
+      "width": 75.953125,
+      "height": 44.375,
+      "top": 221.625,
+      "right": 135.296875,
+      "bottom": 266,
+      "left": 59.34375
+     },
+     "w": 75.953125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "anvil",
+     "text": "Örs'te bas",
+     "rect": {
+      "x": 138.296875,
+      "y": 221.625,
+      "width": 75.953125,
+      "height": 44.375,
+      "top": 221.625,
+      "right": 214.25,
+      "bottom": 266,
+      "left": 138.296875
+     },
+     "w": 75.953125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Parçala",
+     "rect": {
+      "x": 217.25,
+      "y": 221.625,
+      "width": 75.953125,
+      "height": 44.375,
+      "top": 221.625,
+      "right": 293.203125,
+      "bottom": 266,
+      "left": 217.25
+     },
+     "w": 75.953125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Sat",
+     "rect": {
+      "x": 59.34375,
+      "y": 269,
+      "width": 75.953125,
+      "height": 44,
+      "top": 269,
+      "right": 135.296875,
+      "bottom": 313,
+      "left": 59.34375
+     },
+     "w": 75.953125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    }
+   ],
+   "textClipped": [
+    {
+     "value": "Örs'te bas",
+     "rect": {
+      "x": 160.078125,
+      "y": 230.625,
+      "width": 32.390625,
+      "height": 14,
+      "top": 230.625,
+      "right": 192.46875,
+      "bottom": 244.625,
+      "left": 160.078125
+     },
+     "bounds": {
+      "left": 149.2900904605263,
+      "top": 232.71875,
+      "right": 203.2567845394737,
+      "bottom": 254.90625
+     },
+     "clips": [
+      "btn sm",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    }
+   ],
+   "offscreenScrollText": [],
+   "clippedOutOfViewport": [],
+   "smallTargets": [],
+   "clippedTargets": [],
+   "leak": []
+  },
+  "canta": {
+   "found": true,
+   "rot": false,
+   "viewport": {
+    "left": 0,
+    "top": 0,
+    "right": 667,
+    "bottom": 375
+   },
+   "actions": [
+    {
+     "action": "closeWin",
+     "text": "",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 667,
+      "height": 375,
+      "top": 0,
+      "right": 667,
+      "bottom": 375,
+      "left": 0
+     },
+     "w": 667,
+     "h": 375,
+     "hit": false,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "closeWin",
+     "text": "✕",
+     "rect": {
+      "x": 546.65625,
+      "y": 27,
+      "width": 44,
+      "height": 44,
+      "top": 27,
+      "right": 590.65625,
+      "bottom": 71,
+      "left": 546.65625
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "party",
+     "text": "Kuşan",
+     "rect": {
+      "x": 59.34375,
+      "y": 221.625,
+      "width": 75.953125,
+      "height": 44.375,
+      "top": 221.625,
+      "right": 135.296875,
+      "bottom": 266,
+      "left": 59.34375
+     },
+     "w": 75.953125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "anvil",
+     "text": "Örs'te bas",
+     "rect": {
+      "x": 138.296875,
+      "y": 221.625,
+      "width": 75.953125,
+      "height": 44.375,
+      "top": 221.625,
+      "right": 214.25,
+      "bottom": 266,
+      "left": 138.296875
+     },
+     "w": 75.953125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagGo",
+     "to": "market",
+     "text": "Pazara koy",
+     "rect": {
+      "x": 217.25,
+      "y": 221.625,
+      "width": 75.953125,
+      "height": 44.375,
+      "top": 221.625,
+      "right": 293.203125,
+      "bottom": 266,
+      "left": 217.25
+     },
+     "w": 75.953125,
+     "h": 44.375,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Parçala",
+     "rect": {
+      "x": 59.34375,
+      "y": 269,
+      "width": 75.953125,
+      "height": 44,
+      "top": 269,
+      "right": 135.296875,
+      "bottom": 313,
+      "left": 59.34375
+     },
+     "w": 75.953125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagOne",
+     "text": "Sat",
+     "rect": {
+      "x": 138.296875,
+      "y": 269,
+      "width": 75.953125,
+      "height": 44,
+      "top": 269,
+      "right": 214.25,
+      "bottom": 313,
+      "left": 138.296875
+     },
+     "w": 75.953125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "breakWin",
+     "text": "Toplu sat / parçala",
+     "rect": {
+      "x": 451.71875,
+      "y": 99,
+      "width": 161.9375,
+      "height": 44,
+      "top": 99,
+      "right": 613.65625,
+      "bottom": 143,
+      "left": 451.71875
+     },
+     "w": 161.9375,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "bagF",
+     "text": "Hepsi",
+     "rect": {
+      "x": 325.203125,
+      "y": 160,
+      "width": 44.65625,
+      "height": 44,
+      "top": 160,
+      "right": 369.859375,
+      "bottom": 204,
+      "left": 325.203125
+     },
+     "w": 44.65625,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Silah",
+     "rect": {
+      "x": 371.859375,
+      "y": 160,
+      "width": 44,
+      "height": 44,
+      "top": 160,
+      "right": 415.859375,
+      "bottom": 204,
+      "left": 371.859375
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Zırh",
+     "rect": {
+      "x": 417.859375,
+      "y": 160,
+      "width": 44,
+      "height": 44,
+      "top": 160,
+      "right": 461.859375,
+      "bottom": 204,
+      "left": 417.859375
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Takı",
+     "rect": {
+      "x": 463.859375,
+      "y": 160,
+      "width": 44,
+      "height": 44,
+      "top": 160,
+      "right": 507.859375,
+      "bottom": 204,
+      "left": 463.859375
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Boşta",
+     "rect": {
+      "x": 509.859375,
+      "y": 160,
+      "width": 44.546875,
+      "height": 44,
+      "top": 160,
+      "right": 554.40625,
+      "bottom": 204,
+      "left": 509.859375
+     },
+     "w": 44.546875,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagF",
+     "text": "Kuşanılı",
+     "rect": {
+      "x": 556.40625,
+      "y": 160,
+      "width": 57.25,
+      "height": 44,
+      "top": 160,
+      "right": 613.65625,
+      "bottom": 204,
+      "left": 556.40625
+     },
+     "w": 57.25,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "sub ivf",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+1\nE",
+     "rect": {
+      "x": 336.203125,
+      "y": 225,
+      "width": 62.859375,
+      "height": 62.859375,
+      "top": 225,
+      "right": 399.0625,
+      "bottom": 287.859375,
+      "left": 336.203125
+     },
+     "w": 62.859375,
+     "h": 62.859375,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+1\nE",
+     "rect": {
+      "x": 404.0625,
+      "y": 225,
+      "width": 62.859375,
+      "height": 62.859375,
+      "top": 225,
+      "right": 466.921875,
+      "bottom": 287.859375,
+      "left": 404.0625
+     },
+     "w": 62.859375,
+     "h": 62.859375,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+7",
+     "rect": {
+      "x": 471.921875,
+      "y": 225,
+      "width": 62.859375,
+      "height": 62.859375,
+      "top": 225,
+      "right": 534.78125,
+      "bottom": 287.859375,
+      "left": 471.921875
+     },
+     "w": 62.859375,
+     "h": 62.859375,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "bagPick",
+     "text": "+7",
+     "rect": {
+      "x": 539.78125,
+      "y": 225,
+      "width": 62.875,
+      "height": 62.875,
+      "top": 225,
+      "right": 602.65625,
+      "bottom": 287.875,
+      "left": 539.78125
+     },
+     "w": 62.875,
+     "h": 62.875,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivmain",
+      "ivbag",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    }
+   ],
+   "textClipped": [
+    {
+     "value": "Örs'te bas",
+     "rect": {
+      "x": 160.078125,
+      "y": 230.625,
+      "width": 32.390625,
+      "height": 14,
+      "top": 230.625,
+      "right": 192.46875,
+      "bottom": 244.625,
+      "left": 160.078125
+     },
+     "bounds": {
+      "left": 149.2900904605263,
+      "top": 232.71875,
+      "right": 203.2567845394737,
+      "bottom": 254.90625
+     },
+     "clips": [
+      "btn sm",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Pazara koy",
+     "rect": {
+      "x": 237.1875,
+      "y": 230.625,
+      "width": 36.078125,
+      "height": 14,
+      "top": 230.625,
+      "right": 273.265625,
+      "bottom": 244.625,
+      "left": 237.1875
+     },
+     "bounds": {
+      "left": 228.2432154605263,
+      "top": 232.71875,
+      "right": 282.2099095394737,
+      "bottom": 254.90625
+     },
+     "clips": [
+      "btn sm",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    }
+   ],
+   "offscreenScrollText": [
+    {
+     "value": "+7",
+     "rect": {
+      "x": 80.140625,
+      "y": 98,
+      "width": 14.203125,
+      "height": 14,
+      "top": 98,
+      "right": 94.34375,
+      "bottom": 112,
+      "left": 80.140625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "☠ Zehir: isabette hasarın %1'i kadar zehir hasarı",
+     "rect": {
+      "x": 104.34375,
+      "y": 205.390625,
+      "width": 58.078125,
+      "height": 12,
+      "top": 205.390625,
+      "right": 162.421875,
+      "bottom": 217.390625,
+      "left": 104.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Boşta",
+     "rect": {
+      "x": 68.34375,
+      "y": 231.390625,
+      "width": 30.25,
+      "height": 14,
+      "top": 231.390625,
+      "right": 98.59375,
+      "bottom": 245.390625,
+      "left": 68.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Suikastçı",
+     "rect": {
+      "x": 118.59375,
+      "y": 231.390625,
+      "width": 48.453125,
+      "height": 14,
+      "top": 231.390625,
+      "right": 167.046875,
+      "bottom": 245.390625,
+      "left": 118.59375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "1.120",
+     "rect": {
+      "x": 202.046875,
+      "y": 231.484375,
+      "width": 28.71875,
+      "height": 14,
+      "top": 231.484375,
+      "right": 230.765625,
+      "bottom": 245.484375,
+      "left": 202.046875
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "80",
+     "rect": {
+      "x": 265.765625,
+      "y": 231.484375,
+      "width": 17.078125,
+      "height": 14,
+      "top": 231.484375,
+      "right": 282.84375,
+      "bottom": 245.484375,
+      "left": 265.765625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Yan Statlar",
+     "rect": {
+      "x": 69.34375,
+      "y": 263.390625,
+      "width": 71.671875,
+      "height": 15,
+      "top": 263.390625,
+      "right": 141.015625,
+      "bottom": 278.390625,
+      "left": 69.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "2",
+     "rect": {
+      "x": 145.015625,
+      "y": 263.390625,
+      "width": 8.015625,
+      "height": 15,
+      "top": 263.390625,
+      "right": 153.03125,
+      "bottom": 278.390625,
+      "left": 145.015625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Savunma",
+     "rect": {
+      "x": 69.34375,
+      "y": 284.390625,
+      "width": 55.578125,
+      "height": 15,
+      "top": 284.390625,
+      "right": 124.921875,
+      "bottom": 299.390625,
+      "left": 69.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+%3,8",
+     "rect": {
+      "x": 166.34375,
+      "y": 284.390625,
+      "width": 40.0625,
+      "height": 15,
+      "top": 284.390625,
+      "right": 206.40625,
+      "bottom": 299.390625,
+      "left": 166.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "—",
+     "rect": {
+      "x": 213.40625,
+      "y": 284.390625,
+      "width": 12,
+      "height": 15,
+      "top": 284.390625,
+      "right": 225.40625,
+      "bottom": 299.390625,
+      "left": 213.40625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Kritik",
+     "rect": {
+      "x": 69.34375,
+      "y": 304.390625,
+      "width": 32.421875,
+      "height": 15,
+      "top": 304.390625,
+      "right": 101.765625,
+      "bottom": 319.390625,
+      "left": 69.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+%9,4",
+     "rect": {
+      "x": 166.34375,
+      "y": 304.390625,
+      "width": 40.640625,
+      "height": 15,
+      "top": 304.390625,
+      "right": 206.984375,
+      "bottom": 319.390625,
+      "left": 166.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲▲",
+     "rect": {
+      "x": 213.984375,
+      "y": 305.390625,
+      "width": 19.78125,
+      "height": 14,
+      "top": 305.390625,
+      "right": 233.765625,
+      "bottom": 319.390625,
+      "left": 213.984375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3 +6'te güçlendi",
+     "rect": {
+      "x": 240.765625,
+      "y": 304.390625,
+      "width": 48.375,
+      "height": 15,
+      "top": 304.390625,
+      "right": 289.140625,
+      "bottom": 319.390625,
+      "left": 240.765625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3 +6'te güçlendi",
+     "rect": {
+      "x": 240.765625,
+      "y": 319.390625,
+      "width": 48.5625,
+      "height": 15,
+      "top": 319.390625,
+      "right": 289.328125,
+      "bottom": 334.390625,
+      "left": 240.765625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+9'te bir yan stat güçlenir",
+     "rect": {
+      "x": 69.34375,
+      "y": 341.390625,
+      "width": 88.171875,
+      "height": 14,
+      "top": 341.390625,
+      "right": 157.515625,
+      "bottom": 355.390625,
+      "left": 69.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+9'te bir yan stat güçlenir",
+     "rect": {
+      "x": 69.34375,
+      "y": 355.390625,
+      "width": 41.921875,
+      "height": 14,
+      "top": 355.390625,
+      "right": 111.265625,
+      "bottom": 369.390625,
+      "left": 69.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3 ✓",
+     "rect": {
+      "x": 193.640625,
+      "y": 341.390625,
+      "width": 14.734375,
+      "height": 14,
+      "top": 341.390625,
+      "right": 208.375,
+      "bottom": 355.390625,
+      "left": 193.640625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+3 ✓",
+     "rect": {
+      "x": 193.640625,
+      "y": 355.390625,
+      "width": 9.21875,
+      "height": 14,
+      "top": 355.390625,
+      "right": 202.859375,
+      "bottom": 369.390625,
+      "left": 193.640625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+6 ✓",
+     "rect": {
+      "x": 227.484375,
+      "y": 341.390625,
+      "width": 14.828125,
+      "height": 14,
+      "top": 341.390625,
+      "right": 242.3125,
+      "bottom": 355.390625,
+      "left": 227.484375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+6 ✓",
+     "rect": {
+      "x": 227.484375,
+      "y": 355.390625,
+      "width": 9.21875,
+      "height": 14,
+      "top": 355.390625,
+      "right": 236.703125,
+      "bottom": 369.390625,
+      "left": 227.484375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "+9",
+     "rect": {
+      "x": 261.375,
+      "y": 341.390625,
+      "width": 14.828125,
+      "height": 14,
+      "top": 341.390625,
+      "right": 276.203125,
+      "bottom": 355.390625,
+      "left": 261.375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Kuşanılıya göre:",
+     "rect": {
+      "x": 68.34375,
+      "y": 396.390625,
+      "width": 92.046875,
+      "height": 14,
+      "top": 396.390625,
+      "right": 160.390625,
+      "bottom": 410.390625,
+      "left": 68.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲ Saldırı +33",
+     "rect": {
+      "x": 172.390625,
+      "y": 396.390625,
+      "width": 75.703125,
+      "height": 14,
+      "top": 396.390625,
+      "right": 248.09375,
+      "bottom": 410.390625,
+      "left": 172.390625
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲ Kritik +%8,9",
+     "rect": {
+      "x": 68.34375,
+      "y": 415.0625,
+      "width": 86.109375,
+      "height": 14,
+      "top": 415.0625,
+      "right": 154.453125,
+      "bottom": 429.0625,
+      "left": 68.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▼ Hız -1",
+     "rect": {
+      "x": 170.453125,
+      "y": 415.0625,
+      "width": 45.46875,
+      "height": 14,
+      "top": 415.0625,
+      "right": 215.921875,
+      "bottom": 429.0625,
+      "left": 170.453125
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "▲ Savunma +%3,8",
+     "rect": {
+      "x": 68.34375,
+      "y": 433.734375,
+      "width": 108.0625,
+      "height": 14,
+      "top": 433.734375,
+      "right": 176.40625,
+      "bottom": 447.734375,
+      "left": 68.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    },
+    {
+     "value": "Yeni yan stat: Savunma, Kritik",
+     "rect": {
+      "x": 68.34375,
+      "y": 451.40625,
+      "width": 160.609375,
+      "height": 14,
+      "top": 451.40625,
+      "right": 228.953125,
+      "bottom": 465.40625,
+      "left": 68.34375
+     },
+     "bounds": {
+      "left": 59.34375,
+      "top": 105,
+      "right": 293.203125,
+      "bottom": 212.625
+     },
+     "clips": [
+      "ivbody",
+      "ivinfo",
+      "ivside",
+      "ivbag",
+      "page",
+      "game"
+     ]
+    }
+   ],
+   "clippedOutOfViewport": [],
+   "smallTargets": [],
+   "clippedTargets": [],
+   "leak": []
+  },
+  "cantaScroll": {
+   "cls": "ivbody",
+   "sh": 373,
+   "ch": 108,
+   "oy": "auto"
+  },
+  "ors": {
+   "found": true,
+   "rot": false,
+   "viewport": {
+    "left": 0,
+    "top": 0,
+    "right": 667,
+    "bottom": 375
+   },
+   "actions": [
+    {
+     "action": "icmGizle",
+     "text": "",
+     "rect": {
+      "x": 494,
+      "y": 30,
+      "width": 44,
+      "height": 44,
+      "top": 30,
+      "right": 538,
+      "bottom": 74,
+      "left": 494
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "closeWin",
+     "text": "✕",
+     "rect": {
+      "x": 551,
+      "y": 27,
+      "width": 44,
+      "height": 44,
+      "top": 27,
+      "right": 595,
+      "bottom": 71,
+      "left": 551
+     },
+     "w": 44,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "game"
+     ],
+     "scroll": false
+    },
+    {
+     "action": "upgrade",
+     "text": "Onayla",
+     "rect": {
+      "x": 50,
+      "y": 242.890625,
+      "width": 131.03125,
+      "height": 44,
+      "top": 242.890625,
+      "right": 181.03125,
+      "bottom": 286.890625,
+      "left": 50
+     },
+     "w": 131.03125,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ors-l",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "upClear",
+     "text": "İptal",
+     "rect": {
+      "x": 185.03125,
+      "y": 242.890625,
+      "width": 71.21875,
+      "height": 44,
+      "top": 242.890625,
+      "right": 256.25,
+      "bottom": 286.890625,
+      "left": 185.03125
+     },
+     "w": 71.21875,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ors-l",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "upPrev",
+     "text": "Önizleme",
+     "rect": {
+      "x": 260.25,
+      "y": 242.890625,
+      "width": 71.21875,
+      "height": 44,
+      "top": 242.890625,
+      "right": 331.46875,
+      "bottom": 286.890625,
+      "left": 260.25
+     },
+     "w": 71.21875,
+     "h": 44,
+     "hit": true,
+     "clips": [
+      "ors-l",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+1\nE",
+     "rect": {
+      "x": 376.46875,
+      "y": 132,
+      "width": 54.625,
+      "height": 54.625,
+      "top": 132,
+      "right": 431.09375,
+      "bottom": 186.625,
+      "left": 376.46875
+     },
+     "w": 54.625,
+     "h": 54.625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+1\nE",
+     "rect": {
+      "x": 435.09375,
+      "y": 132,
+      "width": 54.640625,
+      "height": 54.640625,
+      "top": 132,
+      "right": 489.734375,
+      "bottom": 186.640625,
+      "left": 435.09375
+     },
+     "w": 54.640625,
+     "h": 54.640625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+7",
+     "rect": {
+      "x": 493.734375,
+      "y": 132,
+      "width": 54.625,
+      "height": 54.625,
+      "top": 132,
+      "right": 548.359375,
+      "bottom": 186.625,
+      "left": 493.734375
+     },
+     "w": 54.625,
+     "h": 54.625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    },
+    {
+     "action": "pickUp",
+     "text": "+7",
+     "rect": {
+      "x": 552.359375,
+      "y": 132,
+      "width": 54.640625,
+      "height": 54.640625,
+      "top": 132,
+      "right": 607,
+      "bottom": 186.640625,
+      "left": 552.359375
+     },
+     "w": 54.640625,
+     "h": 54.640625,
+     "hit": true,
+     "clips": [
+      "ivg",
+      "ivpick ors-r",
+      "page",
+      "game"
+     ],
+     "scroll": true
+    }
+   ],
+   "textClipped": [],
+   "offscreenScrollText": [],
+   "clippedOutOfViewport": [],
+   "smallTargets": [],
+   "clippedTargets": [],
+   "leak": []
+  }
+ },
+ "chromium": "156.0.8078.79",
+ "page": {
+  "viewport": [
+   667,
+   375
+  ],
+  "faction": "sancak",
+  "language": "tr",
+  "rot": false,
+  "p35": true
+ }
+}

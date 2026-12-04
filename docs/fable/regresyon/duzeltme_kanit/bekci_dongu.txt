@@ -1,3 +1,0 @@
-BEKCI yapay_dongu: CPU SINIRI AŞILDI (ulimit -t 4): cpu=3.6s duvar=26.1s — sonsuz döngü ya da beklenmedik iş artışı. son çıktı: 
-BEKCI yapay_dongu: bitti rc=152 duvar=26.1s cpu=3.6s (sınır 4) load=14.61 17.48 21.36
-rc=152

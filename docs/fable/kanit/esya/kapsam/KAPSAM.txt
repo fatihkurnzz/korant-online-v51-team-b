@@ -1,2 +1,0 @@
-r28 etkilenen: [60, 61, 62] | karsilastirilan seviye: 54
-r29 etkilenen: [60, 61, 62, 63, 64, 65] | karsilastirilan seviye: 54
