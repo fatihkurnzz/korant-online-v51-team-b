@@ -59,7 +59,7 @@ try {
     os: process.platform, arch: process.arch, browser: browser.version(),
     playwright: require('playwright/package.json').version, mode: 'Chromium touch emulation', deviceScaleFactor: 1, trace: 'Playwright action and network events; PNG and DOM stored separately' };
   const origin = 'http://127.0.0.1:' + server.address().port;
-  const scopes = ['bag', 'anvil', 'win', 'loss', 'rollback-query', 'rollback-storage'];
+  const scopes = ['bag', 'anvil', 'win', 'loss', 'win-continue', 'bag-notice', 'rollback-query', 'rollback-storage'];
   if (options.state) assert(scopes.includes(options.state), 'Unknown --state');
   const cases = [];
   for (const faction of ['sancak', 'ocak']) for (const viewport of [[880, 406], [667, 375], [412, 915]]) {
@@ -67,8 +67,8 @@ try {
       const context = [faction, viewport.join('x'), language].join('-');
       if ((options.context && context !== options.context) || (options.state && state !== options.state)) continue;
       const screen = (faction === 'sancak'
-        ? { bag: 'P35-009', anvil: 'P35-019', win: 'P35-089', loss: 'P35-089' }
-        : { bag: 'P35-010', anvil: 'P35-020', win: 'P35-090', loss: 'P35-090' })[state] ?? 'P35';
+        ? { bag: 'P35-009', anvil: 'P35-019', win: 'P35-089', loss: 'P35-089', 'win-continue': 'P35-089', 'bag-notice': 'P35-009' }
+        : { bag: 'P35-010', anvil: 'P35-020', win: 'P35-090', loss: 'P35-090', 'win-continue': 'P35-090', 'bag-notice': 'P35-010' })[state] ?? 'P35';
       cases.push({ context, identity: { screen, faction, viewport, language, state, candidate } });
     }
   }
@@ -120,6 +120,8 @@ try {
       await flow.enter(origin, initial, state.startsWith('rollback-') ? state.slice(9) : null);
       if (state === 'bag') await flow.bagFlow(initial.itemId);
       else if (state === 'anvil') await flow.anvilFlow(initial.itemId);
+      else if (state === 'win-continue') await flow.battleFlow(true, 'continue');
+      else if (state === 'bag-notice') await flow.battleFlow(true, 'bag', initial.itemId);
       else if (state === 'win' || state === 'loss') await flow.battleFlow(state === 'win');
       else await flow.rollbackFlow();
       const intro = Object.keys(evidence.responseAssets).filter(file => /^\/audio\/intro\.(ogg|mp3)$/.test(file));
@@ -135,6 +137,17 @@ try {
       names.push(trace);
       await ctx.close();
     }
+    const media = new Map();
+    for (const { playerId, events } of evidence.mediaEvents) {
+      if (!media.has(playerId)) media.set(playerId, []);
+      for (const event of events) {
+        try { media.get(playerId).push(JSON.parse(event.value)); } catch { /* CDP can report a non-JSON event. */ }
+      }
+    }
+    const introPlayback = [...media.values()].filter(events =>
+      events.some(e => /\/audio\/intro\.(ogg|mp3)$/.test(e.url || ''))
+      && events.some(e => e.event === 'kPlay'));
+    flow.check('opening-music-played', introPlayback.length > 0, introPlayback.length);
     const unexpected = evidence.errors.filter(r => r.error !== 'net::ERR_ABORTED');
     flow.check('browser-errors', unexpected.length === 0, unexpected);
     const assetHashes = {};

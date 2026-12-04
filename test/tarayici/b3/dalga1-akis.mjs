@@ -40,7 +40,7 @@ export function ui(page, tracker, evidence, identity) {
     }
     check(name + '/overlap', !data.overlap.length, data.overlap);
     if (identity.language === 'en') {
-      const translated = data.text.replace(/Akçe|Yakut|Başbuğ\p{L}*|Otağ\p{L}*|Elentha|Kragmir|Vahran|Demirdiş|Tepegöz|Türkçe|Dağ Salonları|Ak Kuleleri|Ak Kuleler|Yerkıran|Ovası|Kül Geçidi|Kızıl Bahar Meydanı|Sisli Çukur|Yalın|Onbaşı|Çavuş|Yüzbaşı|Binbaşı|Yashka|Ugrath|Edran|Volgar|Marven|Korant|Ares|Kağan|Hatun|Thrak|Ardanver/gu, '');
+      const translated = data.text.replace(/Akçe|Yakut|Başbuğ\p{L}*|Otağ\p{L}*|Elentha|Kragmir|Vahran|Demirdiş|Tepegöz|Türkçe|Dağ Salonları|Ak Kuleleri|Ak Kuleler|Yerkıran|Ovası|Kül Geçidi|Kızıl Bahar Meydanı|Sisli Çukur|Yalın|Onbaşı|Çavuş|Yüzbaşı|Binbaşı|Yashka|Ugrath|Edran|Volgar|Marven|Korant|Ares|Kağan|Hatun|Thrak|Ardanver/giu, '');
       check(name + '/mixed-language', !/[çğıöşüÇĞİÖŞÜ]/.test(translated),
         translated.split('\n').filter(line => /[çğıöşüÇĞİÖŞÜ]/.test(line)));
     }
@@ -132,7 +132,7 @@ export function ui(page, tracker, evidence, identity) {
       { before: before.stats, after: after.stats, item: after.items.find(i => i.id === itemId) });
     await screenshot('upgrade');
   }
-  async function battleFlow(win) {
+  async function battleFlow(win, follow, itemId) {
     const stage = win ? '1-1' : '1-25';
     await tap(action('savas'));
     await tap(action('svGo', '#modal'));
@@ -166,22 +166,35 @@ export function ui(page, tracker, evidence, identity) {
       : !after.stages[stage] && after.items.length === before.items.length && await page.locator(result + ' .p25r-yil').count() === 0,
     { stars: after.stages[stage], coin: [before.akce, after.akce], inventory: [before.items, after.items] });
     if (win) {
-      try {
-        await wait('.p33-serit.basarim.savas-altta');
-        await screenshot('achievement');
-      } catch (error) {
-        check('achievement/visible', false, error.message);
-      }
+      await wait('.p33-serit.basarim.savas-altta');
+      await screenshot('achievement');
     }
-    if (win) check('achievement/report-live', await page.locator('.p33-serit.basarim').first().isVisible());
-    await tap(action('repLog', result));
-    await wait('#modal .dokum');
-    await screenshot('report');
-    await tap(action('repBack', '#modal'));
-    if (win && await page.locator('.p33-serit.basarim').first().isVisible()) check('achievement/next-live', true);
-    else if (win) check('achievement/next-live', false);
-    await tap(action(win ? 'next' : 'hub', result + ' .mbtns'));
-    await wait(result, 'hidden');
+    if (follow === 'continue') {
+      check('achievement/next-live', await page.locator('.p33-serit.basarim').first().isVisible());
+      await tap(action('next', result + ' .mbtns'));
+      await wait(result, 'hidden');
+      await wait('#battleUI:not([hidden])');
+      check('achievement/next-started-battle', true);
+    } else if (follow === 'bag') {
+      await tap(action('hub', result + ' .mbtns'));
+      await wait(result, 'hidden');
+      await pickBag(itemId);
+      const notice = '.p33-serit.basarim';
+      await wait(notice);
+      await inspect('bag-notice', {
+        root: bag, targets: [close],
+        text: ['#win header h2', '#win .ivinfo .ivhead .grow'],
+        notices: [notice], obstacles: ['#win .ivacts'],
+      });
+    } else {
+      if (win) check('achievement/report-live', await page.locator('.p33-serit.basarim').first().isVisible());
+      await tap(action('repLog', result));
+      await wait('#modal .dokum');
+      await screenshot('report');
+      await tap(action('repBack', '#modal'));
+      await tap(action('hub', result + ' .mbtns'));
+      await wait(result, 'hidden');
+    }
     if (win) {
       const samples = await page.evaluate(() => window.__b3Frames);
       evidence.animation = samples;

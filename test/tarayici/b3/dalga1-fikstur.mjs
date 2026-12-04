@@ -11,8 +11,8 @@ export async function fixture(root, faction, state) {
   player.tut.end = now; // Saved post-tutorial character, no prior battle outcomes for the target encounter.
   player.pots = { hp: 0, mp: 0 };
   let itemId = null;
-  if (state === 'bag' || state === 'anvil') {
-    player.lvl = 16;
+  if (['bag', 'anvil', 'bag-notice'].includes(state)) {
+    if (state !== 'bag-notice') player.lvl = 16;
     player.akce = 20000;
     player.stones = [30, 30, 30];
     itemId = addItem(player, 'w:dagger:0', 0).id;

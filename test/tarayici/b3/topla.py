@@ -30,7 +30,7 @@ def main():
     runs = args.runs.resolve()
     out = args.out.resolve()
     assert not out.is_relative_to(runs), 'Choose a separate publication directory'
-    expected_states = {'bag', 'anvil', 'win', 'loss', 'rollback-query', 'rollback-storage'}
+    expected_states = {'bag', 'anvil', 'win', 'loss', 'win-continue', 'bag-notice', 'rollback-query', 'rollback-storage'}
     all_cases, metadata, deltas = [], None, []
     scopes = itertools.product(('sancak', 'ocak'), ('880x406', '667x375', '412x915'), ('tr', 'en'))
     written = []
