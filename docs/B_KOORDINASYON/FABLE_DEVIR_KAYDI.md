@@ -9,7 +9,7 @@
 
 ## 1. Nihai Yönetim Kararı (Fiilî Devir Sonrası)
 
-- **Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online, tarayıcı tabanlı mobil RPG'dir; MMORPG değildir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez. Güncel geliştirme hedefi 2B'dir; 3B askıdadır.
+- **Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online bir mobil RPG'dir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez.
 
 - **Tek sorumluluk:** Fiilî devirden sonra **Fable tek sorumludur**. GPT, Dot, Codex, Opus, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu veya onayını beklemez.
 - **Güncel faz sırası (fiilî devir sonrası):**
