@@ -161,6 +161,23 @@
     5. **İngilizce Yenilgi (`667×375 EN`, gerçek `1-25`):** `isDefeat: true`, `Zone control: Gold +15%` (`hasGoldZone: true`, `hasAkce: false`), `ekClipped: false` (`58/58`), `ekBtnsOverlap: 0`, `2/2` paragraf `clipped: false`.
     6. **`Savaş dökümü` ve `Devam` gerçek etkileşimleri:** `Savaş dökümü` (`repLog`) gerçek `tap()` ile açıldı (`title: "Savaş Dökümü"`); `Devam` (`next`) gerçek `tap()` ile `Vahran Ovası 2` (`1-2`) savaşına temiz geçiş yaptı (`openedNextStage: true`, `hasStage2Text: true`).
 
+### 6.6. Codex Devir Delta Kapanışı (`3092e1c` · `29` Yeni Neon Ölçümü + `7` Devredilen Codex PASS = `36/36 PASS`)
+
+GPT `b25d3e1a5bd98b65c6fc15ca3182c3e0eff4ef2c` devir raporu ve `KORANT_B3_NEON_TEK_BIRLESIK_DEVIR.zip` (`SHA-256: 6a449e7daf6a7e47898f6f986dff7637b4d96650228b4b67bb0eba861faa1e4b`) doğrultusunda:
+
+- **Kaynak Güncellemesi (`3092e1cbd12829c1bcfb8f3c4077fbc9c635b2ea`):**
+  1. **EN Çanta Kıyaslama Stat Sızıntısı (`oyun-son/js/i18n.js:218`):** `RE_AFFIX` lider simge kümesine `▲▼` eklendi; `Versus equipped` altındaki `Saldırı`, `Hız`, `Savunma +%3,8` sızıntısı (`Attack`, `Speed`, `Defense +3.8%`) giderildi ve `bag-sancak-667x375-en` canlı DOM'unda `Saldırı|Savunma|Hız = false` olarak doğrulandı.
+  2. **6 Onaylı Kayıpsız WebP (`oyun-son/img/p35/b3/*.webp`):** GPT girdi ön kabulü (`d6f8d834`) alan 6 kayıpsız WebP yeniden dönüştürülmeden birebir SHA-256 eşleşmesiyle çalışma zamanı yoluna alındı (`docs/B_KOORDINASYON_ROL/neon/b3_6parca_webp_manifest.json`).
+- **36/36 Hedefli Bağlam Kapanışı (`b3_dalga1_kanit/v5_devir_delta/`):**
+  - Codex'in `7a9b13a` üzerindeki değişmeyen **`7` PASS** bağlamı (`notice/sancak/667x375/tr`, `bag/sancak/667x375/tr`, `anvil/sancak,ocak/667x375/en`, `win/sancak/667x375/tr`, `query/sancak,ocak/667x375/tr`) devredildi (eski 96 akış tekrar edilmedi, Codex dalına/kanıtına dokunulmadı).
+  - Kalan ve etkilenen **`29/29`** hedefli bağlam (EN Çanta delta `bag/sancak/667x375/en` + `bag/ocak/667x375/tr,en`, eksik `4` Örs, `6` Yenilgi, `3` Zafer, `2` Storage ve `11` Notice) izole `3092e1c` paketinde (`PUBLICATION.sha256`: `2a2dc4c4b54a304d325c39d4000fa3d5686d037d7d8d2e12ca0217c84d236f88`) **`29/29 PASS`** olarak tamamlandı.
+  - **Koşucu Teknik Düzeltmeleri (Ölçüt Gevşetmeden):** `son-hedefli.mjs` (`SHA-256: 7f81e625cd7fd321bba59e6a68aacccbc7d89be373e8790965609e340db198de`) içinde yalnız (a) statik `#btitle` yerine dinamik savaş tur/HP/kare sinyali, (b) `412×915` 90° dönmüş `#game` kabında `r.left/r.right/r.top/r.bottom` gerçek bounding rect sınırları, (c) `after.battle == null` terminal `localStorage` yazımı için `waitForFunction` beklemesi uygulandı.
+  - **Ham Kanıt Kimlikleri:**
+    - `v5_devir_delta/neon_devir_29_ham_kanit.tar.gz` (`16 MB`, `SHA-256: 4e1627f71fdc0ddbac234f065effd87a466ecf3dc92a8a029aef92ab4385d573`)
+    - `v5_devir_delta/neon_devir_36_ozet.json` (`allOk: true`, `SHA-256: 5d1656032a5c2addda3577cf826ed70bee038915f507bf94f408eaee2f1d08f5`)
+  - **Bağımsız Kabul Kapısı Korundu:** Neon bu testlerde geliştirici/yürütücüdür; bağımsız çekirdek ACCEPT kararı Sonnet/GPT/Dot'a aittir. Dalga 2 canlı yayılımı bağımsız ACCEPT sonrası başlayacaktır.
+
+
 
 
 

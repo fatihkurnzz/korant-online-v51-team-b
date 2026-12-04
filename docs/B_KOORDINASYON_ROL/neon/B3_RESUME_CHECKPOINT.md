@@ -2,24 +2,20 @@
 
 - **Tarih:** 4 Aralık 2026
 - **Aktif Dal:** `team-b/b3-dalga1`
-- **Son Çekirdek Kaynak SHA (Kod Değişmedi):** `a739719a1415e52b65b4fc8a04cabbd32044dae1` (`6/6` hedefli kapanış `allOk: true`)
+- **Son Çekirdek Kaynak SHA:** `3092e1cbd12829c1bcfb8f3c4077fbc9c635b2ea` (`i18n.js` EN Çanta `▲▼` stat düzeltmesi + 6 onaylı kayıpsız WebP + `36/36` hedefli bağlam **`allOk: true`**)
 - **Dayanaklar:**
   - `team-b/integration`: `42547f4b4a53c59fa896ad1279d9b020995ad5a1`
-  - `team-b/gpt-b3-rapor`: `6d7dc517931c6686c3f9fbb8307120c7d6aa7275` (`B3_108_TEK_SEFER_UYGULAMA_PLANI.md`)
-  - `team-b/b3-test`: `727a3e8` (Codex `a739719` bağımsız hedefli teknik denetimi sürüyor)
+  - `team-b/gpt-b3-rapor`: `b25d3e1a5bd98b65c6fc15ca3182c3e0eff4ef2c` (`B3_CODEX_HAM_KANIT_DELTA_VE_NEON_DEVIR.md`) · `6d7dc51` (`B3_108_TEK_SEFER_UYGULAMA_PLANI.md`) · `d6f8d834` (6 parça ön kabul)
+  - `team-b/b3-test`: `7a9b13a3ff81725f439935faf9e9c883f209a013` (`7` değişmeyen PASS devredildi; kalan `29/29` Neon tarafından tamamlandı)
 
-## 1. Tamamlanan İzinli Hazırlıklar
-1. GPT `6d7dc51` planı tamamen okundu ve [B3_TEK_SEFER_ANA_UYGULAMA_PLANI.md](./B3_TEK_SEFER_ANA_UYGULAMA_PLANI.md) belgesine işlendi.
-2. Tüm `41` `ACT.*` rotası `oyun-son/js/` kaynak koduyla doğrulandı; **4 işlevsel eşleştirme çelişkisi** (`Taş Yemini` `ACT.monument` vs `Zafer Anıtı` `ACT.zaferAniti`, `Karakter` kaldırılmış `mst → eq`, `Meydan Şan Divanı` podyumsuz kalıcı güçlendirme, `Oyuncu Pazarı` `ACT.pazar = ACT.market({tab:'pazar'})`) kaynak koda göre kesinleştirildi.
-3. Madde 9 Savaş HUD başlangıç çakışma kusuru (`oyun-son/js/combat.js:202` bölge başlığı ↔ `oyun-son/js/combat.js:719` `showBanner('Açılış turu', ...)`, kanıt: `v5_hedefli_kapanis/m6_devam_sonrasi_667x375_tr.png`) `P35-085/086` Dalga 2 kapsamına kaydedildi.
-4. Mevcut `62` WebP + `57` Gemini PNG + `13` iç mekân + `42` sahne korunarak, gereksiz üretim yapılmadan yalnızca kanıtlı `6` adet ortak 9-slice bileşeni için **Tek Birleşik Gemini Üretim Paketi** hazırlandı ve Google Drive'a yüklendi:
-   - **Dosya:** `KORANT_B3_GEMINI_TEK_BIRLESIK_URETIM_PAKETI.zip`
-   - **Drive ID:** `18PHrIPHf5btigSiBI9ksgZuG5qQRupj2`
-   - **Boyut:** `3.165.724` bayt (`< 30.000.000` bayt)
-   - **SHA-256:** `e883fce057c1d85629a84510253986f9dd701b11ac361dbaa22ec16c83940860`
+## 1. Tamamlanan İzinli Hazırlıklar ve Devir Kapanışı
+1. GPT `6d7dc51` planı ve `b25d3e1` devir raporu işlendi ([B3_TEK_SEFER_ANA_UYGULAMA_PLANI.md](./B3_TEK_SEFER_ANA_UYGULAMA_PLANI.md)).
+2. `4` işlevsel rota çelişkisi kaynak koda göre kesinleştirildi; `P35-085/086` Savaş HUD açılış çakışması (`combat.js:202` ↔ `combat.js:719`) Dalga 2 kapsamına kaydedildi.
+3. GPT onaylı `6` kayıpsız WebP (`WEBP_HAZIR/`) birebir SHA-256 eşleşmesiyle `oyun-son/img/p35/b3/` yoluna alındı (`b3_6parca_webp_manifest.json`).
+4. EN Çanta kıyaslama stat sızıntısı (`▲▼` `i18n.js:218`) giderildi ve Codex'ten devralınan kalan `29/29` hedefli bağlam **`29/29 PASS`** (toplam **`36/36 PASS`**) ile `b3_dalga1_kanit/v5_devir_delta/` altına yayımlandı (`neon_devir_29_ham_kanit.tar.gz`, `neon_devir_36_ozet.json`).
 
 ## 2. Mevcut Durum ve Beklenen Bağımsız Kapılar
-- **Dalga 1 Çekirdek (`a739719`):** Codex bağımsız hedefli teknik denetimi ve GPT/Dot bağımsız ACCEPT bekleniyor. **Dalga 2 canlı uygulamasına erken geçilmedi.**
+- **Dalga 1 Çekirdek (`3092e1c`):** `36/36` hedefli kanıt tamamlandı; **Sonnet/GPT/Dot bağımsız Dalga 1 ACCEPT** bekleniyor. **Dalga 2 canlı uygulamasına erken geçilmedi.**
 - **B2 Birleşim Kapısı:** B2 kabulünden önce B3 `team-b/integration` dalına birleştirilmez.
 - **B4/B5 Kapısı:** `WAIT_USER_B5` korunuyor; B2'ye ve A ekibine müdahale edilmedi.
 
