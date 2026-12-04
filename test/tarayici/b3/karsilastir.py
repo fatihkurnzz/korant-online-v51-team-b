@@ -67,6 +67,8 @@ def main():
     parser.add_argument('base_raw', type=Path)
     parser.add_argument('candidate_summary', type=Path)
     parser.add_argument('candidate_raw', type=Path)
+    parser.add_argument('--allow-touch-watcher-change', action='store_true',
+                        help='Permit the documented transport change in dalga1-akis.mjs')
     args = parser.parse_args()
     base, candidate = load(args.base_summary), load(args.candidate_summary)
     before = measurements(args.base_raw, base)
@@ -75,7 +77,8 @@ def main():
     a, b = base['metadata'], candidate['metadata']
     shared = {'dalga1-akis.mjs', 'dalga1-olcum.mjs', 'dalga1-fikstur.mjs',
               '../ilerleme.js', '../../../tools/kabul/ekran_checkpoint.mjs'}
-    assert all(a['runner'][f] == b['runner'][f] for f in shared), 'Measurement logic changed'
+    changed = sorted(f for f in shared if a['runner'][f] != b['runner'][f])
+    assert not changed or (args.allow_touch_watcher_change and changed == ['dalga1-akis.mjs']), 'Measurement logic changed'
     assert all(a[field] == b[field] for field in ('entry', 'browser', 'playwright', 'mode', 'node'))
     assets = {path: sha for _, record in after.values()
               for path, sha in record['assetHashes'].items() if path.startswith('/img/p35/b3/')}
@@ -84,6 +87,7 @@ def main():
         'candidate': b['candidate'],
         'publicationSha': b['publicationSha'],
         'paired': len(matches),
+        'changedMeasurementInputs': {f: {'baseline': a['runner'][f], 'candidate': b['runner'][f]} for f in changed},
         'baselineOnly': sorted(before.keys() - after.keys()),
         'candidateOnly': sorted(after.keys() - before.keys()),
         'candidateAssetsLoaded': assets,
