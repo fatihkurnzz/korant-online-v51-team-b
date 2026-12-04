@@ -125,7 +125,13 @@ html.p35[data-faction] {
   --b3-slot-sel: url(../img/p35/b3/Ortak_yuva_secili_halka.webp);
 }
 
-/* 1. Çanta & Örs ortak pencere çerçevesi v2 (640×640 9-slice) ve köşe süsleri v3 (kapatma düğmesi .x üstte kalır) */
+/* 1. Çanta & Örs ortak pencere çerçevesi v2 (640×640 9-slice) ve işlenmiş metal köşe süsleri v3 */
+html.p35[data-faction] #win:has(.ivbag) {
+  background: rgba(5, 8, 15, 0.42);
+}
+html.p35[data-faction] #win:has(.ors-wrap) {
+  background: rgba(6, 8, 14, 0.28);
+}
 html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame {
   --k-frame: var(--b3-frame-v2);
   --k-frame-sl: 112;
@@ -136,27 +142,46 @@ html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame {
   border-color: transparent;
   border-image-source: var(--b3-frame-v2);
   border-image-slice: 112 fill;
-  border-image-width: 18px;
+  border-image-width: 20px;
   border-image-repeat: stretch;
   background: var(--neon-surface);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.82);
   position: relative;
 }
-/* Çanta penceresini geniş ekranlarda gerçekten kompakt ve ortalanmış tut */
+/* Çanta penceresi kompakt ve ortalanmış: etrafta gerçek başkent sahnesi nefes alır */
 html.p35[data-faction] #win:has(.ivbag) .frame {
-  max-width: min(820px, calc(var(--lw, 100vw) - 20px));
-  max-height: min(440px, calc(var(--lh, 100vh) - 16px));
+  max-width: min(800px, calc(var(--lw, 100vw) - 24px));
+  max-height: min(382px, calc(var(--lh, 100vh) - 20px));
+}
+/* Örs penceresi gerçek iç mekânı koruyarak dengeli oturur */
+html.p35[data-faction] #win:has(.ors-wrap) .frame {
+  max-width: min(824px, calc(var(--lw, 100vw) - 20px));
+  max-height: min(386px, calc(var(--lh, 100vh) - 18px));
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  background: var(--b3-corner-v3) center / contain no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 2;
 }
 html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame::after {
   content: '';
   position: absolute;
-  left: 3px;
-  bottom: 3px;
-  width: 24px;
-  height: 24px;
+  left: 2px;
+  bottom: 2px;
+  width: 26px;
+  height: 26px;
   background: var(--b3-corner-v3) center / contain no-repeat;
   pointer-events: none;
-  opacity: 0.78;
-  z-index: 1;
+  opacity: 0.85;
+  z-index: 2;
 }
 html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame > header {
   position: relative;
@@ -169,7 +194,9 @@ html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame > header .x {
   z-index: 4;
 }
 
-/* 2. Bağımsız Çanta (P35-009 Elentha / P35-010 Kragmir): kompakt kabuk, V5 keskin iç kart, tüm düğme/sekmelerde >=44×44 ve 0 kelime kırılması */
+/* 2. Bağımsız Çanta (P35-009 Elentha / P35-010 Kragmir):
+   Referans hiyerarşisi: SOLDA eşya ızgarası (.ivmain), SAĞDA seçili eşya + 2 sütunlu eylemler (.ivside).
+   Tüm ölçülerde 0 etiket kırpılması/taşması, 6 filtre sekmesi tam görünür ve gerçek >=44×44. */
 html.p35[data-faction] #win:has(.ivbag) #page {
   display: flex;
   flex-direction: column;
@@ -181,18 +208,29 @@ html.p35[data-faction] #win .ivbag {
   min-height: 0;
   height: 100%;
   display: grid;
-  grid-template-columns: 38% minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.46fr) minmax(248px, 1fr);
   align-items: stretch;
   overflow: hidden;
-  gap: 6px;
+  gap: 7px;
 }
-html.p35[data-faction] #win .ivbag .ivside {
+html.p35[data-faction] #win .ivbag .ivmain {
+  order: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: 4px;
+}
+html.p35[data-faction] #win .ivbag .ivside {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   min-height: 0;
   max-height: 100%;
   overflow: hidden;
-  padding: 2px;
+  padding: 0;
 }
 html.p35[data-faction] #win .ivbag .ivinfo {
   display: flex;
@@ -200,16 +238,19 @@ html.p35[data-faction] #win .ivbag .ivinfo {
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
-  padding: 4px 6px;
-  gap: 3px;
-  border: 6px solid transparent;
+  padding: 5px 7px;
+  gap: 4px;
+  border: 7px solid transparent;
   border-image-source: var(--b3-card-9s);
   border-image-slice: 36 fill;
-  border-image-width: 9px;
+  border-image-width: 10px;
   border-image-repeat: stretch;
-  background: transparent;
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0.84), rgba(6, 10, 18, 0.92)) padding-box;
   border-radius: 0;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55), 0 8px 22px rgba(0, 0, 0, 0.54);
+}
+html.p35[data-faction="ocak"] #win .ivbag .ivinfo {
+  background: linear-gradient(180deg, rgba(28, 12, 12, 0.86), rgba(14, 8, 8, 0.94)) padding-box;
 }
 html.p35[data-faction] #win .ivbag .ivinfo .ivbody {
   flex: 1 1 0;
@@ -217,44 +258,46 @@ html.p35[data-faction] #win .ivbag .ivinfo .ivbody {
   overflow-y: auto;
   overflow-x: hidden;
   padding-bottom: 3px;
+  font-size: 11.5px;
+  line-height: 1.28;
 }
 html.p35[data-faction] #win .ivbag .ivinfo .ivhead {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   min-width: 0;
-  padding-bottom: 8px;
+  padding: 2px 2px 8px;
   background: var(--b3-divider) center bottom / 100% 8px no-repeat;
 }
 html.p35[data-faction] #win .ivbag .ivinfo .ivhead .grow {
   min-width: 0;
   overflow-wrap: break-word;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 html.p35[data-faction] #win .ivbag .ivinfo .ivacts {
   flex: 0 0 auto;
   position: static;
   margin-top: 2px;
   padding-top: 4px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 4px !important;
   border-top: 1px solid var(--neon-border-dim);
   background: transparent;
   z-index: 2;
 }
 html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn {
-  min-width: 44px;
+  min-width: 44px !important;
   width: 100%;
-  min-height: 44px;
+  min-height: 44px !important;
   height: auto;
-  padding: 3px 5px;
-  font-size: 11px;
+  padding: 3px 6px !important;
+  font-size: 11px !important;
   font-weight: 700;
   line-height: 1.12;
-  white-space: normal;
+  white-space: normal !important;
   word-break: keep-all;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   hyphens: none;
   overflow: hidden;
   display: inline-flex;
@@ -278,13 +321,6 @@ html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn.red::before {
   border-image-source: var(--b3-btn-danger);
   border-image-slice: 18 28 fill;
 }
-html.p35[data-faction] #win .ivbag .ivmain {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-  gap: 4px;
-}
 html.p35[data-faction] #win .ivbag .ivtop {
   min-height: 44px;
   display: flex;
@@ -293,10 +329,10 @@ html.p35[data-faction] #win .ivbag .ivtop {
   gap: 6px;
 }
 html.p35[data-faction] #win .ivbag .ivtop .btn {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 10px;
-  font-size: 11px;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 10px !important;
+  font-size: 11px !important;
   word-break: keep-all;
   overflow-wrap: normal;
   hyphens: none;
@@ -305,6 +341,7 @@ html.p35[data-faction] #win .ivbag .ivtop > b {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-size: 12px;
 }
 html.p35[data-faction] #win .ivbag .ivtop > b::after {
   content: '';
@@ -323,7 +360,7 @@ html.p35[data-faction] #win .ivbag .sub.ivf {
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
-  gap: 3px;
+  gap: 2px;
   padding: 0;
   scrollbar-width: none;
 }
@@ -331,16 +368,17 @@ html.p35[data-faction] #win .ivbag .sub.ivf::-webkit-scrollbar {
   display: none;
 }
 html.p35[data-faction] #win .ivbag .sub.ivf button {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   min-width: 44px;
   min-height: 44px;
   height: 44px;
-  padding: 0 8px;
+  padding: 0 5px;
   font-size: 11px;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 3px;
   border: 5px solid transparent;
   border-image-source: var(--b3-tab-off);
   border-image-slice: 14 22 fill;
@@ -349,6 +387,9 @@ html.p35[data-faction] #win .ivbag .sub.ivf button {
   background: transparent;
   color: var(--neon-ink-muted);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.90);
+}
+html.p35[data-faction] #win .ivbag .sub.ivf button .ri {
+  display: none;
 }
 html.p35[data-faction] #win .ivbag .sub.ivf button.on {
   border-image-source: var(--b3-tab-on);
@@ -359,13 +400,18 @@ html.p35[data-faction] #win .ivbag .ivg {
   flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
-  padding: 5px;
-  border: 6px solid transparent;
+  padding: 6px;
+  gap: 5px;
+  border: 7px solid transparent;
   border-image-source: var(--b3-card-9s);
   border-image-slice: 36 fill;
-  border-image-width: 8px;
+  border-image-width: 10px;
   border-image-repeat: stretch;
-  background: transparent;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.78), rgba(5, 8, 16, 0.88)) padding-box;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.62);
+}
+html.p35[data-faction="ocak"] #win .ivbag .ivg {
+  background: linear-gradient(180deg, rgba(22, 10, 10, 0.80), rgba(12, 6, 6, 0.90)) padding-box;
 }
 html.p35[data-faction] #win .ivc.sel {
   position: relative;
@@ -379,28 +425,122 @@ html.p35[data-faction] #win .ivc.sel::after {
   z-index: 3;
 }
 @media (max-width: 740px), (max-height: 400px) {
-  html.p35[data-faction] #win .ivbag { grid-template-columns: 46% minmax(0, 1fr); gap: 4px; }
-  html.p35[data-faction] #win .ivbag .ivinfo { border-width: 4px; border-image-width: 6px; padding: 2px 3px; gap: 2px; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivhead { padding-bottom: 4px; gap: 5px; background-size: 100% 4px; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivhead .ico.lg { width: 34px; height: 34px; flex: none; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivmeta { gap: 2px; margin-top: 1px; font-size: 11px; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivacts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-top: 2px; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn { padding: 1px 1px; letter-spacing: -0.03em; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn:last-child:nth-child(odd) { grid-column: auto; }
-  html.p35[data-faction] #win .ivbag .sub.ivf { min-height: 44px; gap: 2px; }
-  html.p35[data-faction] #win .ivbag .sub.ivf button { min-height: 44px; height: 44px; min-width: 44px; padding: 0 5px; font-size: 11px; }
-  html.p35[data-faction] #win .ivbag .sub.ivf button .ri { display: none; }
+  html.p35[data-faction] #win .ivbag {
+    grid-template-columns: minmax(0, 1.28fr) minmax(234px, 1fr);
+    gap: 5px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo {
+    border-width: 5px;
+    border-image-width: 7px;
+    padding: 3px 5px;
+    gap: 2px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivhead {
+    padding-bottom: 4px;
+    gap: 5px;
+    background-size: 100% 4px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivhead .ico.lg {
+    width: 34px;
+    height: 34px;
+    flex: none;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivmeta {
+    gap: 2px;
+    margin-top: 1px;
+    font-size: 11px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    padding-top: 3px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn {
+    padding: 2px 4px !important;
+    font-size: 10.5px !important;
+    line-height: 1.1;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  html.p35[data-faction] #win .ivbag .sub.ivf {
+    min-height: 44px;
+    gap: 2px;
+  }
+  html.p35[data-faction] #win .ivbag .sub.ivf button {
+    min-height: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 3px;
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
 }
 
-/* 3. Büyük Örs (P35-019 Elentha / P35-020 Kragmir): gerçekçi ocak sahnesi + V5 netleştirilmiş örtü + halk aurası + 12/12 sıfır kaydırma */
+/* 3. Büyük Örs (P35-019 Elentha / P35-020 Kragmir):
+   Gerçek iç mekân + Mekânı gör korunur; portrait/dar üst .wres kaynak sayaçları 0 kesilme;
+   ocak sahnesi, önce/sonra eşya, başarı oranı, malzeme, ücret ve açıklama net ayrışır. */
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header {
+  gap: 4px;
+  padding-right: 2px;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header h2 {
+  min-width: 158px !important;
+  width: auto;
+  flex: 0 0 auto;
+  height: 48px;
+  margin-top: -14px;
+  margin-bottom: -4px;
+  font-size: 15px;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  overflow: visible !important;
+  margin-right: 4px !important;
+  justify-content: flex-end;
+  gap: 3px !important;
+  flex-wrap: nowrap;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres > span {
+  flex: 0 0 auto !important;
+  padding: 0 6px !important;
+  gap: 2px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+html.p35[data-faction="sancak"] #win:has(.ors-wrap) .frame > header .wres > span {
+  padding-left: 18px !important;
+}
+html.p35[data-faction="sancak"] #win:has(.ors-wrap) .frame > header .wres > span > .ri:first-child {
+  margin-left: -14px !important;
+}
+html.p35[data-faction] #win .ors-wrap {
+  gap: 7px;
+}
 html.p35[data-faction] #win .ors-wrap .ors-l {
   background:
-    var(--b3-ors-platform) center 58% / 88% auto no-repeat,
-    linear-gradient(180deg, var(--b3-ors-tint) 0%, rgba(8, 10, 16, 0.28) 54%, rgba(6, 8, 14, 0.86) 100%),
+    var(--b3-ors-platform) center 48% / 90% auto no-repeat,
+    linear-gradient(180deg, var(--b3-ors-tint) 0%, rgba(8, 10, 16, 0.22) 48%, rgba(6, 8, 14, 0.78) 100%),
     var(--b3-ors-bg) center top / cover no-repeat;
   background-clip: padding-box;
-  border-radius: 8px;
-  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.45);
+  border: 7px solid transparent !important;
+  border-image-source: var(--b3-card-9s) !important;
+  border-image-slice: 36 fill !important;
+  border-image-width: 9px !important;
+  border-radius: 0;
+  padding: 4px 6px !important;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.42), 0 8px 20px rgba(0, 0, 0, 0.50);
+}
+html.p35[data-faction] #win .ors-wrap .ors-l .anvil {
+  gap: 4px !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-tgt,
+html.p35[data-faction] #win .ors-wrap .ors-prv {
+  width: 50px !important;
+  height: 50px !important;
+  box-shadow: 0 0 12px rgba(255, 198, 92, 0.28), 0 4px 10px rgba(0, 0, 0, 0.72);
 }
 html.p35[data-faction] #win .ors-wrap .ors-c.m1,
 html.p35[data-faction] #win .ors-wrap .ors-c.m3 {
@@ -413,9 +553,53 @@ html.p35[data-faction] #win .ors-wrap .ors-c.m2 {
   border-color: transparent;
   box-shadow: none;
 }
+html.p35[data-faction] #win .ors-wrap .ors-line {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(8, 12, 22, 0.74);
+  border: 1px solid rgba(212, 175, 90, 0.34);
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+}
+html.p35[data-faction="ocak"] #win .ors-wrap .ors-line {
+  background: rgba(24, 10, 10, 0.76);
+  border-color: rgba(214, 112, 72, 0.38);
+}
+html.p35[data-faction] #win .ors-wrap .ors-cost {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(6, 10, 18, 0.68);
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+}
+html.p35[data-faction] #win .ors-wrap .ors-cost .nw {
+  white-space: nowrap;
+}
+html.p35[data-faction] #win .ors-wrap .arisk,
+html.p35[data-faction] #win .ors-wrap .ares {
+  font-size: 10.5px !important;
+  line-height: 1.2;
+  color: #e4d6b8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+}
 html.p35[data-faction] #win .ors-wrap .ors-btns .btn {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  font-size: 11px !important;
+  font-weight: 700;
   word-break: keep-all;
   overflow-wrap: normal;
   hyphens: none;
@@ -424,64 +608,173 @@ html.p35[data-faction] #win .ors-wrap .ors-btns .btn:first-child::before {
   border-image-source: var(--b3-btn-confirm);
   border-image-slice: 18 28 fill;
 }
-html.p35[data-faction] #win .ors-wrap .ors-cost {
-  max-width: 100%;
-  box-sizing: border-box;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  white-space: normal !important;
-  justify-content: center;
-  align-items: center;
-  gap: 2px 5px;
-  padding: 0 4px;
-  font-size: clamp(10.5px, 1.5vw, 12.5px) !important;
-  line-height: 1.15 !important;
+html.p35[data-faction] #win .ors-wrap .ors-r {
+  border: 7px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 9px;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.80), rgba(5, 8, 16, 0.90)) padding-box;
+  padding: 4px;
 }
-html.p35[data-faction] #win .ors-wrap .ors-cost .nw {
-  white-space: nowrap;
+html.p35[data-faction="ocak"] #win .ors-wrap .ors-r {
+  background: linear-gradient(180deg, rgba(22, 10, 10, 0.82), rgba(12, 6, 6, 0.92)) padding-box;
 }
-html.p35[data-faction] #win .ors-wrap .ors-line,
-html.p35[data-faction] #win .ors-wrap .ors-cost,
-html.p35[data-faction] #win .ors-wrap .arisk,
-html.p35[data-faction] #win .ors-wrap .ares {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+html.p35[data-faction] #win .ors-wrap .ors-rt {
+  margin: 0 0 4px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #f4dfab;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 90, 0.16), transparent);
+  border-bottom: 1px solid rgba(212, 175, 90, 0.34);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+}
+@media (max-width: 740px), (max-height: 400px) {
+  html.p35[data-faction] #win:has(.ors-wrap) .frame {
+    max-height: calc(var(--lh, 100vh) - 6px);
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-l {
+    border-width: 5px !important;
+    border-image-width: 7px !important;
+    padding: 2px 5px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-l .anvil {
+    gap: 2px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-tgt,
+  html.p35[data-faction] #win .ors-wrap .ors-prv {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-line {
+    padding: 2px 5px;
+    font-size: 10.5px !important;
+    line-height: 1.12 !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-cost {
+    padding: 1px 5px;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+    gap: 1px 4px;
+  }
+  html.p35[data-faction] #win .ors-wrap .arisk,
+  html.p35[data-faction] #win .ors-wrap .ares {
+    font-size: 9.5px !important;
+    line-height: 1.1;
+    margin: 0 !important;
+  }
 }
 
-/* 4. Gerçek Savaş Sonucu (P35-089 Elentha / P35-090 Kragmir): mevcut kaliteli arma korunur, V5 Zafer ≠ Yenilgi çerçeve/kart ayrımı, >=44×44 */
+/* 4. Gerçek Savaş Sonucu (P35-089 Elentha / P35-090 Kragmir):
+   Sıfır ekran taşması, etkin tüm dokunma hedefleri >=44×44, büyük arma + çevre ışığı,
+   dikey ödül kartları, dekoratif malzeme ve güçlü Zafer ≠ Yenilgi ayrımı. */
+html.p35[data-faction] #modal:has(> .box.p25r) {
+  background: radial-gradient(ellipse at 50% 44%, rgba(6, 10, 18, 0.36), rgba(4, 6, 12, 0.74));
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  overflow: hidden;
+}
 html.p35[data-faction] #modal .box.p25bres.p25r {
-  border: 18px solid transparent;
+  margin-top: 0 !important;
+  max-height: calc(var(--lh, 100vh) - 10px) !important;
+  width: min(calc(var(--u) * 828), calc(var(--lw, 100vw) - 18px));
+  min-height: 0;
+  padding: 0 calc(var(--u) * 24) calc(var(--u) * 8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: visible;
+  border: 16px solid transparent;
   border-image-source: var(--b3-res-frame);
   border-image-slice: 96 fill;
   border-image-width: 24px;
   border-image-repeat: stretch;
-  background: transparent;
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.88);
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(255, 206, 98, 0.24), transparent 68%),
+    linear-gradient(180deg, rgba(16, 24, 42, 0.90), rgba(8, 12, 22, 0.95)) padding-box;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.88);
+}
+html.p35[data-faction="ocak"] #modal .box.p25bres.p25r {
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(242, 118, 56, 0.24), transparent 68%),
+    linear-gradient(180deg, rgba(38, 18, 16, 0.92), rgba(16, 8, 8, 0.96)) padding-box;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ust {
+  margin-top: calc(var(--u) * -32);
+  flex: 0 0 auto;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-arma {
-  filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, 0.86))
-          drop-shadow(0 0 calc(var(--u) * 14) rgba(255, 206, 98, 0.58));
+  width: calc(var(--u) * 156) !important;
+  height: calc(var(--u) * 76) !important;
+  filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, 0.88))
+          drop-shadow(0 0 calc(var(--u) * 18) rgba(255, 206, 98, 0.68));
+}
+html.p35.narrow[data-faction] #modal .box.p25bres.p25r .p25r-arma {
+  width: calc(var(--u) * 140) !important;
+  height: calc(var(--u) * 68) !important;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-t {
+  font-size: calc(var(--u) * 38);
+  margin-top: calc(var(--u) * -4);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-alt {
+  margin: calc(var(--u) * 1) 0 calc(var(--u) * 4);
+  font-size: max(12px, calc(var(--u) * 14));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-in {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-cards {
+  gap: calc(var(--u) * 12);
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card {
+  flex: 0 1 calc(var(--u) * 188);
+  min-height: calc(var(--u) * 84);
+  padding: calc(var(--u) * 2) calc(var(--u) * 5);
   border-image-source: var(--b3-res-card);
   border-image-slice: 46 38 fill;
-  border-image-width: calc(var(--u) * 14);
+  border-image-width: calc(var(--u) * 13);
   border-image-repeat: stretch;
   background: radial-gradient(92% 84% at 50% 24%, var(--b3-card-tint), rgba(8, 10, 16, 0.94)) padding-box;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.56), 0 8px 22px rgba(0, 0, 0, 0.65);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card .loot {
+  max-height: calc(var(--u) * 52);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  margin-top: calc(var(--u) * 2);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek p {
+  font-size: max(11px, calc(var(--u) * 11.5));
+  line-height: 1.18;
+  margin: 1px 0;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi {
   border-image-source: var(--b3-def-frame);
   border-image-slice: 96 fill;
   border-image-width: 24px;
-  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.92);
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(140, 158, 180, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(22, 28, 38, 0.92), rgba(10, 13, 18, 0.96)) padding-box;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.92);
 }
-html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek {
-  max-height: none;
-  overflow: visible;
+html.p35[data-faction="ocak"] #modal .box.p25bres.p25r.yenilgi {
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(164, 136, 124, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(30, 22, 22, 0.92), rgba(14, 10, 10, 0.96)) padding-box;
 }
-html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek p {
-  line-height: 1.24;
-  margin: 2px 0;
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-ek {
+  max-height: calc(var(--u) * 60);
 }
 html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-arma {
   filter: grayscale(1) brightness(0.72) contrast(1.18)
@@ -490,7 +783,7 @@ html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-arma {
 html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-card {
   border-image-source: var(--b3-def-card);
   border-image-slice: 46 38 fill;
-  border-image-width: calc(var(--u) * 14);
+  border-image-width: calc(var(--u) * 15);
   background: radial-gradient(92% 84% at 50% 28%, rgba(34, 40, 50, 0.84), rgba(10, 12, 16, 0.96)) padding-box;
   filter: saturate(0.58) brightness(0.92);
 }
@@ -510,23 +803,31 @@ html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i svg {
   opacity: 0;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .mbtns {
+  flex: 0 0 auto;
   gap: max(6px, calc(var(--u) * 8));
-  margin-top: max(6px, calc(var(--u) * 8));
+  margin-top: calc(var(--u) * 5);
+  margin-bottom: 0;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r .p25b {
-  min-height: 44px;
+  min-height: 44px !important;
   height: max(44px, calc(var(--u) * 44));
   min-width: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: max(12px, calc(var(--u) * 15));
+  font-size: max(12px, calc(var(--u) * 14.5));
   word-break: keep-all;
   overflow-wrap: normal;
   hyphens: none;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25b.on {
+  border-image-source: var(--b3-btn-hero);
+  border-image-slice: 18 28 fill;
+  filter: drop-shadow(var(--b3-cta-glow));
 }
 html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25b.on {
   border-image-source: var(--b3-btn-hero);
   filter: drop-shadow(var(--b3-def-glow));
 }
+
 
