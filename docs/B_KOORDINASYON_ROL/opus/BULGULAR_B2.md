@@ -137,7 +137,23 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
 - **K8 nihai sonuç:** dik eğim, savaş içi varyansın (kritik + kilit) doğal sonucudur; kesintili mekanik uçurum yok. İki mekanik kaldıraç
   (B2-A6 zar genişliği, B2-A7 kilit birikimi) ölçüldü ve reddedildi. Kırılganlığın giderilebilir kökleri: (1) katman sızıntısı → iki katman birlikte
   kalibrasyon (B2-A4/A5); (2) kalibrasyon gürültüsü → bağımsız tohumlu iki N=200 inceltmenin ortalaması (B2-A8, sürüyor); (3) karar ölçümleri
-  N≥200. Çarpan duyarlılığı ≈5 puan/%1 olduğundan N=200 kalibrasyon gürültüsü (rol σ≈1,6) tek başına ≈±0,3 çarpan hatası verir.
-- **Tohum aralığı sapması (kendi hatam, kayıt):** kalibratör yapı tohumunu `off+L·100000+500` kaydırır; OFF 336000000 ile yapılan iki
-  teşhis ölçümü (KOR Sv55, r28 OFF 341500500) 340–342M'ye taştı (geliştirici aralığı 300–339,9M). B0/holdout değil; yalnız teşhis, kanıt/kabul
-  için KULLANILMADI. Sonraki bütün kalibratör koşularında `off + 6,6M ≤ 339,9M`.
+  N≥200. Çarpan duyarlılığı ≈5 puan/%1 olduğundan N=200 kalibrasyon gürültüsü (rol σ≈1,6) tek başına ≈±%0,3 çarpan hatası verir.
+- **Tohum aralığı notu (düzeltildi):** kalibratör yapı tohumunu `off+L·100000+500` kaydırır; OFF 336000000 ile iki teşhis ölçümü 340–342M'ye
+  taştı. Benim önceki iç sınırım 300–339,9M idi; bağlayıcı kural `kabul.py`: kabul/holdout tabanı ≥ 900000000 (B0 982M/987M). Geliştirici
+  koşuları 300M–899M aralığında tutulur; taşma holdout/B0 ile çakışmaz. Bu iki teşhis yine de kabul kanıtı olarak kullanılmadı.
+## K12 · Gerçek mekanik uçurum: akıllı oto, denge çarpanıyla değerlendirdiği için karar değiştiriyor → v92 düzeltmesi (B2-A9)
+- **B2-A8** (spec2+spec3 ortalaması, `aday/B2-A8_uzman_ort.json`) + **KUR3 freni** (Sv12–65, N=40, OFF 326000000, `aday/B2-A8_kurulum_12_65.json`)
+  örneklem dışı R28 **N=200**, OFF 334000000 (dondurulmuş koşucu): **uzmanlık 0**, sert 2 (Sv44 nadir Otacı–Boran 24, Sv53 std Sur–Yaran 77),
+  tercih dışı 129, ilk hamle 54/54 bant içinde. (Önceki N=50 sonucuna göre büyük düzelme: K11 gürültü teşhisi doğrulandı.)
+- Hedefli X düzeltmesi (±0,02, ≈%1) Sv53 std Sur–Yaran'ı 81,8 → 23,2'ye savurdu (OFF 335000000, N=200). `ayristir.mjs EV=1` (Sv53, N=50,
+  OFF 305000000): Sur yS −0,01'de oto seçimi `w_k3` → `w_k1`'e döner (586 kez) ve skor 80 → 26 düşer; 0 / +0,01'de `w_k3` (80 / 85).
+- **Kök:** `smart()` her adayı savaşın kopyasında (`fork`) dener; kopyadaki `hurt` → `duelM` denge çarpanını da uygular. Çarpan,
+  neredeyse eşit iki seçeneğin beklenen değerini kesip oto kararını tüm savaş boyunca çevirir (1 hamlelik bakışla zayıf olan seçenek).
+  Denge tablosu böylece dengelemeye çalıştığı yapay zekânın davranışını kesintili değiştiriyor → kalibrasyon kararsız, holdout riski.
+- **B2-A9 (üretime aday):** motor v92; `fork()` kopyası `aiFork` taşır ve `duelM` v≥92 kopyada 1 döner. Oto kararı çarpansız (gerçek stat)
+  değerlendirilir; çarpan yalnız gerçek hasarı ölçekler. Etki yalnız soloPvp (PvE'de `duelM` zaten 1). Geçici kopyada Sv53 Sur–Yaran taraması
+  −0,02…+0,02: 66/75/80/85/88 (düzgün, seçim hep `w_k3`). Sv13 Sur–Otacı değişmedi (44/51/73; oradaki diklik K10 yarış varyansı).
+- v92 eski kayıtlar: `test/uyum/replay_kayit.mjs` 1024/1024 eşit, hata 0 (her kayıt kendi `setup.v`'siyle oynar).
+- Sonuç: v92 altında MEYDAN_UZMAN + MEYDAN_KURULUM yeniden kalibre ediliyor (B2-A8+KUR3'ten başlayan iki bağımsız N=200 inceltme,
+  OFF 341000000 / 351000000 → ortalama → KUR → R28 N=200 + R29). Not: `oyun-son/js/pk-*` paketleri battle.js'i içerir; paketler bu dalda
+  yeniden üretilmez (kural: pk-*/index.html karmaları commit edilmez) — birleşimde Neon `tools/paket/paketle.mjs` ile tazeler.

@@ -23,3 +23,9 @@ Ortam: Claude bulut konteyneri, 4 çekirdek, Node (sistem), cwd `test/denge`, ka
 | 17 | Kilit etkisi / B2-A7 | `ayristir.mjs EV=1 CCV=…` geçici kopya | 304000000 | Sv55 | K11, BASARISIZ B2-A7 |
 | 18 | KUR freni B2-A5 | `KUR=1 N=40 ITER=4 NQ=24` | 325000000 | 4/54 (durduruldu) | kullanılmadı |
 | 19 | Bağımsız ikinci inceltme (B2-A8 için) | `SPEC=1 START=1 N=200`, dondurulmuş şema | 307000000 | 54 seviye (sürüyor) | — |
+| 20 | B2-A8 (spec2+spec3 ortalaması) + KUR3 freni | `KUR=1 N=40 ITER=4 NQ=24` | 326000000 | 54 seviye | `aday/B2-A8_*.json` |
+| 21 | B2-A8 örneklem dışı R28 (dondurulmuş) | `r28_actual.mjs N=200` | 334000000 | 54 seviye | K12 |
+| 22 | Hedefli X (Sv44, Sv53) + kontrol | `r28_actual.mjs N=200` | 335000000 | Sv44, Sv53 | K12 |
+| 23 | Oto kararı teşhisi / B2-A9 | `ayristir.mjs EV=1 DY=…` geçici kopya (aiFork) | 305000000 | Sv53, Sv13 std | K12 |
+| 24 | v92 replay | `test/uyum/replay_kayit.mjs oyun-son` | kayıtlı | 1024 | 1024/1024 eşit |
+| 25 | v92 yeniden kalibrasyon (iki inceltme) | `SPEC=1 START=1 N=200` | 341000000 / 351000000 | 54×2 (sürüyor) | — |

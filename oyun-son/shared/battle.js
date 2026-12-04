@@ -30,7 +30,7 @@ const TM_FULL = 1000;     // sıra çubuğu dolunca birim oynar
 export let MAGE_AC_IGNORE = 0.8; // 19 Kas testi: 1 → Büyücü %64–96 (fazla), 0,8 → oyun sonu %50–64
 export const setMageAcIgnore = v => { MAGE_AC_IGNORE = v; };
 const A55_SKILL_DAMAGE = Object.freeze({"hucum6":0.67,"hucum7":0.775,"hucum8":0.775,"hucum9":0.775,"hucum10":0.475,"hucum11":0.7,"hucum12":0.58,"hucum13":0.43,"hucum14":0.43,"yaran_um1":0.4,"yaran_um2":0.67,"yaran_um3":0.4,"hancer1":0.8,"hancer2":0.85,"hancer3":0.9,"hancer7":1.18,"hancer8":1.2,"hancer10":1.2,"hancer13":1.2,"agu_um3":1.15,"yay1":0.85,"yay5":0.85,"yay11":0.85,"yay13":0.85,"nisanci_um1":0.8,"ates8":1.15,"ates9":1.12,"ates13":1.12,"alaz_um1":1.12,"alaz_um2":1.08,"yildirim11":0.88,"yildirim13":0.92,"boran_um2":0.9});
-export const ENGINE_V = 91; // 91: kör tohum (hamle başına sunucu nonce'u; advance(choice, nz)) — nonce verilmezse davranış 90 ile aynıdır. 90: 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
+export const ENGINE_V = 92; // 92: B2-01 (K12) akıllı oto kopyası (fork) düello denge çarpanını (duelM) uygulamaz: denge tablosu yalnız gerçek hasarı ölçekler, oto kararını değiştirmez (yalnız soloPvp'de etkili; PvE'de duelM zaten 1). 91: kör tohum (hamle başına sunucu nonce'u; advance(choice, nz)) — nonce verilmezse davranış 90 ile aynıdır. 90: 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
 // 13: // 13: düşük can değerlendirmesinde kesintisiz eşik.
 // 12: saf arındırma hedefi.
 // 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
@@ -486,7 +486,7 @@ export class Battle {
   // calm her iki taraf için fiilen yapılan hamleyle (manuel dahil) güncellenir. Eski sürüm kayıtları değişmez.
   soloPvp() { return this.v >= 31 && this.drawOnCap && !this.bdw && !this.bannerResults && this.waves.length === 1 && this.units.length === 2 && this.units.every(x => !!x.cls); }
   duelFoe(u) { return this.units.length === 2 ? this.units.find(x => x !== u) : null; }
-  duelM(u, t) { return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? (this.v >= 91 ? duelMultSpec : duelMult)(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2, u.gx, t.gx, [u.gq, u.gw, u.gc], [t.gq, t.gw, t.gc]) : 1; } // v90: eşleşme tablosu (yalnız v90 kayıtları) · v91+: uzmanlık düello katsayısı
+  duelM(u, t) { if (this.aiFork && this.v >= 92) return 1; return u && t && u !== t && u.specPath && t.specPath && this.soloPvp() ? (this.v >= 91 ? duelMultSpec : duelMult)(u.specPath, t.specPath, ((u.lvl || 1) + (t.lvl || 1)) / 2, u.gx, t.gx, [u.gq, u.gw, u.gc], [t.gq, t.gw, t.gc]) : 1; } // v90: eşleşme tablosu (yalnız v90 kayıtları) · v91+: uzmanlık düello katsayısı
   soloChoice(u) { return this.smart(u) || this.ai(u, () => 0.5); }
   // [GEMINI-A53-D7-PORT] Savunma uzmanlıkları (sur/otaci/bozan) solo PvP mekanik yardımcısı (yalnız soloPvp)
   defSpec(u) {
@@ -687,6 +687,7 @@ export class Battle {
     Object.assign(b, this);
     b.units = this.units.map(x => ({ ...x, st: x.st.map(y => ({ ...y })), skills: x.skills.map(k => ({ ...k })) }));
     b.events = []; b.kills = [...this.kills]; b.rand = () => 0.5; b.pending = null;
+    b.aiFork = true; // v92: değerlendirme kopyası (duelM bu kopyada 1)
     if (this.bannerResults) b.bannerResults = [...this.bannerResults];
     if (this.bdw) b.bdw = { ...this.bdw, pts: { ...this.bdw.pts }, dmg: { ...this.bdw.dmg }, ...(this.v >= 16 ? { remaining: [...this.bdw.remaining] } : {}) };
     return b;
