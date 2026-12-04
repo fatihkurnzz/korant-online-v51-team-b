@@ -23,22 +23,167 @@
   },
   "mainContexts": 12,
   "mainMeasurements": 36,
-  "selected": 8,
-  "passed": 1,
+  "selected": 24,
+  "passed": 5,
   "missingContexts": [
     "sancak-880x406-tr",
     "sancak-880x406-en",
-    "sancak-667x375-tr",
     "sancak-412x915-tr",
     "sancak-412x915-en",
     "ocak-880x406-tr",
     "ocak-880x406-en",
-    "ocak-667x375-tr",
     "ocak-667x375-en",
     "ocak-412x915-tr",
     "ocak-412x915-en"
   ],
   "cases": [
+    {
+      "screen": "P35-009",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "bag",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "2a7a6ae3e772d236efcfe0aea69e87b526d6e684a0d646ff1ac8a7703127a56e",
+      "ok": false,
+      "failed": [
+        "bag/field/#win .ivinfo .ivhead .grow",
+        "bag/overlap"
+      ],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/bag-b30af378-4d12-4531-b7b0-3dff374867b8/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-019",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "anvil",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "e996ad3e696879425e5097646e018b49a882c420b586d7a9ec17dde65bdd5714",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/anvil-53d3a179-ec72-4440-b94f-2fb371aecddd/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "win",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "76e5a7227193d7434b9e34fffe070093ef1b1eb81431b1229c23a32dadc64422",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/win-3aa2103e-bf2b-485f-ae72-594d8d42d6bb/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "loss",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "2b52ee5a2f2cfb574a6c2ef783944dac572d4c3ffd92f9ac0400e5a7b3b28039",
+      "ok": false,
+      "failed": [
+        "defeat/touch/#modal .p25bres [data-a=\"repLog\"]",
+        "defeat/touch/#modal .p25bres .mbtns [data-a=\"hub\"]",
+        "opening-music-played"
+      ],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/loss-4d8f47cc-7561-4bab-9dd9-1ad8720a940b/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "win-continue",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "58c814a0bed18753b45cd6b3f5349c3e070aa098fcbd6cf85352952c19c56abd",
+      "ok": false,
+      "failed": [
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "opening-music-played"
+      ],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/win-continue-494faa5c-bf7d-4215-9e15-8191cf5d4455/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-009",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "bag-notice",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "48db0d5730b532eec24fb56818129ce9eb733d91d4a9f21c786ae4df3f34c3f8",
+      "ok": false,
+      "failed": [
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "flow"
+      ],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/bag-notice-1f735861-3e59-4a9e-9f6e-1abe80068c5e/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "rollback-query",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "14776597d1119f9d754c64a86ac5e2fe7432e974e3105a43cd0b2a975863cd39",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/rollback-query-178aad5b-2659-46d1-8a4b-1496eb42823f/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "sancak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "rollback-storage",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "7cee438e044c409b39ea2e57053166a0592c4c9c250f8df498696d049fa80834",
+      "ok": false,
+      "failed": [
+        "opening-music-played"
+      ],
+      "record": "sancak-667x375-tr/raw/sancak-667x375-tr/rollback-storage-bfbe5289-d6e0-4445-8d4a-dd5be035695e/measurement.json",
+      "resumed": false
+    },
     {
       "screen": "P35-009",
       "faction": "sancak",
@@ -185,6 +330,151 @@
         "opening-music-played"
       ],
       "record": "sancak-667x375-en/raw/sancak-667x375-en/rollback-storage-544501ad-f5b1-46e0-be74-7a2169d0d199/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-010",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "bag",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "49690bc0658dad6951ecb2565d811f5d5ecc23f8795e5b68a10c566e4346a58b",
+      "ok": false,
+      "failed": [
+        "bag/field/#win .ivinfo .ivhead .grow",
+        "bag/overlap"
+      ],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/bag-49b73042-58f2-45f5-86d7-40562182d117/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-020",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "anvil",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "4fe969f87531fe9907c0f7de9daefe8c19b1f7834028df36334a3706bca586d4",
+      "ok": true,
+      "failed": [],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/anvil-1016d465-8afd-4c3c-9980-477af7b9f94b/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-090",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "win",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "396e33ad9062cd31098096f2dd8d499837f8fbde2ba5423aeb925f751c481788",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/win-718e22c3-aae5-4d2c-93de-9a6b97bd3209/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-090",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "loss",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "25801c2fbdb40c0782a2e1e31f9de45ac0ea27c39e3e6143094e2f131d31bcf8",
+      "ok": false,
+      "failed": [
+        "defeat/touch/#modal .p25bres [data-a=\"repLog\"]",
+        "defeat/touch/#modal .p25bres .mbtns [data-a=\"hub\"]"
+      ],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/loss-7296c179-c8eb-4ed0-9934-5498eff7d5e1/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-090",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "win-continue",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "c0058b56ab28dbbdb6a518eb76c3952fed3cfc06b658425f5b30adaa1028457a",
+      "ok": false,
+      "failed": [
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "achievement/next-live"
+      ],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/win-continue-3fa79e5a-8fcc-4bb6-ad37-1a3787240772/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-010",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "bag-notice",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "e629a2741f5d219450b26ad02ac2d19d7da6d9c29fc33f0ab423e4163f1ae2ce",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/bag-notice-c60da6a2-eb5a-4183-8e5e-25e4c372ee50/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "rollback-query",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "d8a7f6c6db89824adf9b659bca908c481f0f90f23df062d03b1f0ffe1dca1f69",
+      "ok": false,
+      "failed": [
+        "flow",
+        "opening-music-played"
+      ],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/rollback-query-c3ea0555-59b1-469b-b6b2-e4d71ee6c19f/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "ocak",
+      "viewport": [
+        667,
+        375
+      ],
+      "language": "tr",
+      "state": "rollback-storage",
+      "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+      "inputSha": "eb2545001cdffe80e0fc92dfb59ae3ac3a57ad7d98ed89c255e26009009b8755",
+      "ok": true,
+      "failed": [],
+      "record": "ocak-667x375-tr/raw/ocak-667x375-tr/rollback-storage-a27bb8ed-1ee1-4794-a772-afec1d47603f/measurement.json",
       "resumed": false
     }
   ]
