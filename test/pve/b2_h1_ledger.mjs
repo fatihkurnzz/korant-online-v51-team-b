@@ -71,7 +71,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     Object.assign(p,{...next,heroes});
   }
 
-  async function monthlyArena(M,at,day,fight) {
+  async function monthlyArena(M,at,day,fight,external) {
     if ((p.monthly?.q?.arena??0)>=50) return;
     const store=new M.MemoryStore(), {id}=await store.create('focus',p);
     const act=(pid,action)=>M.dispatch(store,pid,action,{now:at,rand:M.rng(seedOffset+1000000+day),bots:false,dev:false});
@@ -83,7 +83,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       await act(created.id,{type:'arena.list'});
     }
     const listed=await act(id,{type:'arena.list',refresh:true});
-    reconcile(listed.state);
+    external('h1_arena_list',()=>reconcile(listed.state));
     for(let i=0;i<2 && p.arena.opp.length;i++) {
       otherFeatures.arena_attempted++;
       fight('arena',{opp:0},1040000+day*13+i,true);
@@ -107,7 +107,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
 
   // Nöbet tekli rotası gerçek kayıt, zaman ve sonuç koşullarını kullanır.
   // Ayakta kalamayan ya da kotayı doldurmayan katılımcı için gelir sıfırdır.
-  async function nobet(M,at,day) {
+  async function nobet(M,at,day,external) {
     const bracket=M.brOf(p.lvl);
     if (!bracket || p.akce<M.NOBET.fee) return;
     const reg=M.slotOf(bracket,at+30*oneMinute);
@@ -145,11 +145,12 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       add('nobet',claimed.state.embers-before,close,{chest:claimed.result.chest});
       otherFeatures.nobet_won++;
     }
-    reconcile((await store.byId(id)).state);
+    const next=(await store.byId(id)).state;
+    external('h1_nobet',()=>reconcile(next));
     return close;
   }
 
-  async function day({day,at,run,sync,fight,claim}) {
+  async function day({day,at,run,sync,fight,claim,external}) {
     const M=await ready;
     const startAt=at;
     sync(at);
@@ -161,7 +162,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       const mail=reward.mails.find(row=>row.to==='focus');
       if (mail) {
         const before=p.embers??0;
-        grantAll(p,mail.give);
+        external('h1_raid_mail',()=>grantAll(p,mail.give));
         add('raid_mail',p.embers-before,at,{raid_week:week-1,barrier:reward.tier});
       }
       events.push({source:'raid_week',at,week:week-1,barrier:reward.tier,target:previous.target,
@@ -200,11 +201,11 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       run('h1_anvil',{type:'anvil.upgrade',id:item.id,charm:item.p>=6&&p.charms>0,ember:item.p>=6&&p.embers>0});
     }
     if (scenario!=='low' && p.lvl===65) {
-      await monthlyArena(M,startAt,day,fight);
+      await monthlyArena(M,startAt,day,fight,external);
       monthlyWorkshop(M,run);
     }
     if (scenario!=='low' && p.lvl>=60 && day%14===0) {
-      const close=await nobet(M,startAt,day);
+      const close=await nobet(M,startAt,day,external);
       if (close) sync(close);
     }
     claim();
@@ -214,7 +215,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     write({day,at:startAt,path,tier,race,scenario,seed:seedOffset,rules:model,
       source:{...values},spent:{...costs},balance:p.embers??0,
       personalUnits:fraction,fracUnits:fraction%1024000,first,reached:{...reached},
-      supply:{akce:p.akce,stones:p.stones,charms:p.charms},features:{...otherFeatures},events});
+      supply:{akce:p.akce,stones:p.stones,charms:p.charms},monthlyProgress:{...(p.monthly?.q??{})},features:{...otherFeatures},events});
     events=[];
   }
   return {mark,trace,day};

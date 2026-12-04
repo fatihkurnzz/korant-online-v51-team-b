@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { applyPurchase, PRODUCTS } from '../../oyun-son/shared/pay.js';
+import { premTier } from '../../oyun-son/shared/state.js';
 import { fixtureItems } from '../denge/kabul_altyapi.mjs';
 import { botOf, HAFTASONU, PATHS8, savas, yukle } from './ortak.mjs';
 
@@ -50,7 +51,7 @@ for (const L of [30,50,65]) {
         } else if(tier===2||tier===3) {
           applyPurchase(p,PRODUCTS.find(x=>x.sku===`prem${tier}`),HAFTASONU);
         }
-        assert.equal(M.premTier(p,HAFTASONU),tier);
+        assert.equal(premTier(p,HAFTASONU),tier);
         const seed=(1855000001+Math.imul(L*131072+k*2+Number(faction==='ocak')*2048,0x9e3779b1))>>>0;
         const r=savas(M,p,{mode:'baskin'},HAFTASONU,seed,{kontrolReplay:k===0});
         console.log(JSON.stringify({level:L,stratum,path:row.path,tier,faction,k,seed,cost:row.c,

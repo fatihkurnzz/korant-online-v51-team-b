@@ -122,7 +122,7 @@ export function kozCredit(legacyMilli, remainder, payUnits) {
   const parsed = Math.floor(Number(legacyMilli) || 0);
   const milli = Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : 0;
   const carry = Number.isInteger(remainder) && remainder >= 0 && remainder < KOZ_MILLI_UNITS ? remainder : 0;
-  if (!Number.isSafeInteger(payUnits) || payUnits < 0) throw new RangeError('Geçersiz Köz birimi');
+  if (!Number.isSafeInteger(payUnits) || payUnits < 0) throw new RangeError('Invalid Ember credit units');
   // Bölerek taşı: eski güvenli tamsayıyı 1024 ile çarpıp güvenli aralığı aşma.
   const combined = (milli % 1000) * KOZ_MILLI_UNITS + carry + payUnits % KOZ_WHOLE_UNITS;
   const units = combined % KOZ_WHOLE_UNITS;
