@@ -1,43 +1,16 @@
 {
   "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
   "publicationManifestSha256": "7b4e04676162d0a5158f177788ac5f729511e8dcbc0a057480f728e19b33366f",
-  "measured": 10,
-  "passed": 8,
-  "completedContexts": [],
+  "measured": 35,
+  "passed": 26,
+  "completedContexts": [
+    "sancak-880x406-tr",
+    "sancak-880x406-en",
+    "sancak-667x375-tr",
+    "sancak-667x375-en"
+  ],
   "missingStates": {
-    "sancak-880x406-tr": [
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
-    "sancak-880x406-en": [
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
-    "sancak-667x375-tr": [
-      "bag",
-      "anvil",
-      "win",
-      "loss",
-      "win-continue",
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
-    "sancak-667x375-en": [
-      "bag",
-      "anvil",
-      "win",
-      "loss",
-      "win-continue",
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
     "sancak-412x915-tr": [
-      "bag",
-      "anvil",
       "win",
       "loss",
       "win-continue",
@@ -46,7 +19,6 @@
       "rollback-storage"
     ],
     "sancak-412x915-en": [
-      "bag",
       "anvil",
       "win",
       "loss",

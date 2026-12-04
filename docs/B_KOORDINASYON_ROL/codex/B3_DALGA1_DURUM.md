@@ -1,6 +1,7 @@
 # Codex · B3 Dalga 1
 
-**RESUME · Kullanıcı isteğiyle ölçüm checkpoint’te durduruldu.**
+**RUNNING · V5 teknik ölçümü.** [Güncel aday ve devam kaydı](B3_DALGA1_V5.md).
+Aşağıdaki bilgiler ilk adayın dondurulmuş durum kaydıdır.
 Dot başlangıç kaydı `eec4c9377f079f1deac18bf1021dc0c0fed30d53`.
 Neon hazırlık tabanı `8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda`.
 Ölçüm dalı `team-b/b3-test`, taban koşucu sürümü `1386710205502c1d43bac8da9834007d73a3d1e2`.
@@ -36,15 +37,11 @@ koşucu ölçüm, ham kanıt ve kayıt noktalarını saklar. [Komut ve ölçütl
   `border-image` değerini `!important` ile tanımlıyor. Kullanılan varlık
   sürümleri tam matrisin ağ kayıtlarından sayılacak.
 
-## RESUME
+## İlk adayın duraklatıldığı kayıt
 
 Taban 96/96 kayıt. Aday 45/96 doğrulanmış kayıt, 51 bekleyen akış.
 Dört 667×375 bağlamı tamamlandı. Eksik ekran durumları ve aday SHA'sı
 [durum kaydında](b3-dalga1-checkpoint/durum.json), biten ham dosyalar ve
 kayıt noktaları [arşivde](b3-dalga1-checkpoint/ham-checkpoint.tar.gz).
 [SHA-256 manifesti](b3-dalga1-checkpoint/SHA256SUMS).
-Taban ve adayın ek teşhisinden ikişer kayıt da arşivde. Aktif koşucu yok.
-
-```bash
-bash test/tarayici/b3/devam.sh
-```
+Taban ve adayın ek teşhisinden ikişer kayıt da arşivde. İlk adayın koşusu durduruldu.

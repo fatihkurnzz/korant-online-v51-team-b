@@ -2,7 +2,7 @@
   "baseline": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
   "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
   "publicationSha": "7b4e04676162d0a5158f177788ac5f729511e8dcbc0a057480f728e19b33366f",
-  "paired": 16,
+  "paired": 32,
   "changedMeasurementInputs": {
     "dalga1-akis.mjs": {
       "baseline": "489e6b4d669ab668fdf1cef9b48cf9b69495c8522b43719277ec074d0491c364",
@@ -73,23 +73,7 @@
     "sancak/412x915/tr/P35-089/win",
     "sancak/412x915/tr/P35-089/win-continue",
     "sancak/412x915/tr/P35/rollback-query",
-    "sancak/412x915/tr/P35/rollback-storage",
-    "sancak/667x375/en/P35-009/bag",
-    "sancak/667x375/en/P35-009/bag-notice",
-    "sancak/667x375/en/P35-019/anvil",
-    "sancak/667x375/en/P35-089/loss",
-    "sancak/667x375/en/P35-089/win",
-    "sancak/667x375/en/P35-089/win-continue",
-    "sancak/667x375/en/P35/rollback-query",
-    "sancak/667x375/en/P35/rollback-storage",
-    "sancak/667x375/tr/P35-009/bag",
-    "sancak/667x375/tr/P35-009/bag-notice",
-    "sancak/667x375/tr/P35-019/anvil",
-    "sancak/667x375/tr/P35-089/loss",
-    "sancak/667x375/tr/P35-089/win",
-    "sancak/667x375/tr/P35-089/win-continue",
-    "sancak/667x375/tr/P35/rollback-query",
-    "sancak/667x375/tr/P35/rollback-storage"
+    "sancak/412x915/tr/P35/rollback-storage"
   ],
   "candidateOnly": [],
   "candidateAssetsLoaded": {
@@ -126,11 +110,626 @@
     "bag/overlap": 2
   },
   "afterFailureCounts": {
-    "achievement/geometry": 2,
-    "flow": 1,
-    "bag-notice/overlap": 1
+    "achievement/geometry": 4,
+    "flow": 2,
+    "bag-notice/overlap": 2,
+    "bag/field/#win .ivinfo .ivhead .grow": 1,
+    "bag/overlap": 1,
+    "bag-notice/field/#win .ivinfo .ivhead .grow": 1
   },
   "cases": {
+    "sancak/667x375/en/P35-009/bag": {
+      "before": false,
+      "after": false,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/bag-b5e6979d-0b1a-48b3-94e3-c40113acdfdb/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/bag-f0c8d79d-27ec-4c41-af19-df4fab3342f5/measurement.json",
+      "cleared": [],
+      "newFailures": [],
+      "remaining": [
+        "bag/field/#win .ivinfo .ivhead .grow",
+        "bag/overlap"
+      ],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "bag-comparison/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "bag/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "equip/#modal [data-a=\"kxEquip\"]": [
+            44,
+            44
+          ]
+        },
+        "after": {
+          "bag-comparison/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "bag/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "equip/#modal [data-a=\"kxEquip\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/en/P35-009/bag-notice": {
+      "before": false,
+      "after": false,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/bag-notice-a2a96045-dcfa-4234-badb-4e62bbbd0221/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/bag-notice-a71e3cbd-046e-450f-a073-053d0ba37672/measurement.json",
+      "cleared": [
+        "victory/mixed-language",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [
+        "flow"
+      ],
+      "unmeasuredInBaseline": [
+        "bag-notice/field/#win .ivinfo .ivhead .grow",
+        "bag-notice/overlap"
+      ],
+      "touchPx": {
+        "before": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            34,
+            34
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "bag-notice/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/en/P35-019/anvil": {
+      "before": true,
+      "after": true,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/anvil-1be3c598-ca04-40b1-a59a-07ff123ad067/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/anvil-c0a2cf34-8f5d-4a3c-b8b6-475896292a86/measurement.json",
+      "cleared": [],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "anvil/#win #anv .ors-btns button": [
+            44,
+            44
+          ],
+          "anvil/#win #anv button.ors-c": [
+            44,
+            44
+          ],
+          "anvil/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ]
+        },
+        "after": {
+          "anvil/#win #anv .ors-btns button": [
+            44,
+            44
+          ],
+          "anvil/#win #anv button.ors-c": [
+            44,
+            44
+          ],
+          "anvil/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/en/P35-089/loss": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/loss-04ad10c2-28d0-4bd8-b494-c07de4f79a40/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/loss-9fc9eb99-295a-4d60-8de7-68a24ccb57ad/measurement.json",
+      "cleared": [
+        "defeat/touch/#modal .p25bres .mbtns [data-a=\"hub\"]",
+        "defeat/touch/#modal .p25bres [data-a=\"repLog\"]",
+        "opening-music-played"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "defeat/#modal .p25bres .mbtns [data-a=\"hub\"]": [
+            34,
+            34
+          ],
+          "defeat/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "defeat/#modal .p25bres .mbtns [data-a=\"hub\"]": [
+            44,
+            44
+          ],
+          "defeat/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/en/P35-089/win": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-d5a85737-faf5-47bc-ab1c-766890c44414/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-80f7ba0d-9a31-481b-a6be-41d7904d9b9f/measurement.json",
+      "cleared": [
+        "achievement/report-live",
+        "victory/mixed-language",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            34,
+            34
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/en/P35-089/win-continue": {
+      "before": false,
+      "after": false,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-continue-edd22a73-a132-4aa8-aff7-a8c3a760f654/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-continue-a0348282-f30d-4d5f-bc77-ee2a41da679b/measurement.json",
+      "cleared": [
+        "achievement/next-live",
+        "opening-music-played",
+        "victory/mixed-language",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [
+        "achievement/geometry"
+      ],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            34,
+            34
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/en/P35/rollback-query": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/rollback-query-8a8ff969-7a0b-4e41-884d-a86979aff8d7/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/rollback-query-0b9ca54e-86c7-4683-b75c-b2e3b22be6f8/measurement.json",
+      "cleared": [
+        "p35"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {},
+        "after": {}
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/en/P35/rollback-storage": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/rollback-storage-43ead778-f2af-46b4-8568-f2e081da98ed/measurement.json",
+      "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/rollback-storage-f2d6e471-b58f-49ed-a60f-b2fd875a7d12/measurement.json",
+      "cleared": [
+        "p35"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {},
+        "after": {}
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/tr/P35-009/bag": {
+      "before": true,
+      "after": true,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/bag-a1300f46-7491-4fc0-9371-7b1fb63bc5a4/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/bag-9bbf383d-a90d-4304-afe5-770cfa8279d2/measurement.json",
+      "cleared": [],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "bag-comparison/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "bag/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "equip/#modal [data-a=\"kxEquip\"]": [
+            44,
+            44
+          ]
+        },
+        "after": {
+          "bag-comparison/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "bag/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ],
+          "equip/#modal [data-a=\"kxEquip\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/tr/P35-009/bag-notice": {
+      "before": false,
+      "after": false,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/bag-notice-48e69a5c-966e-4e17-ac62-f76383d2b59a/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/bag-notice-31a5d486-a99b-444a-bee2-f2c809eab1c3/measurement.json",
+      "cleared": [
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [],
+      "remaining": [
+        "flow"
+      ],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            34,
+            34
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/tr/P35-019/anvil": {
+      "before": true,
+      "after": true,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/anvil-8b11588b-2480-4519-93fc-8d2d94ca93cb/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/anvil-f0a69db0-a150-4cbd-baaf-bb61ebe5a7c5/measurement.json",
+      "cleared": [],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "anvil/#win #anv .ors-btns button": [
+            44,
+            44
+          ],
+          "anvil/#win #anv button.ors-c": [
+            44,
+            44
+          ],
+          "anvil/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ]
+        },
+        "after": {
+          "anvil/#win #anv .ors-btns button": [
+            44,
+            44
+          ],
+          "anvil/#win #anv button.ors-c": [
+            44,
+            44
+          ],
+          "anvil/#win header .x[data-a=\"closeWin\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/tr/P35-089/loss": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/loss-e0d3f0c8-7263-4836-b409-e105417a8a24/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/loss-53da1a7d-278f-4f8f-827c-a21489a60a69/measurement.json",
+      "cleared": [
+        "defeat/touch/#modal .p25bres .mbtns [data-a=\"hub\"]",
+        "defeat/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "defeat/#modal .p25bres .mbtns [data-a=\"hub\"]": [
+            34,
+            34
+          ],
+          "defeat/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "defeat/#modal .p25bres .mbtns [data-a=\"hub\"]": [
+            44,
+            44
+          ],
+          "defeat/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/tr/P35-089/win": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/win-08a4086d-0e61-4836-b10f-21a7ff59c497/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/win-e540e1a8-bf9b-45a9-8887-93bfaf4c9f13/measurement.json",
+      "cleared": [
+        "achievement/report-live",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            34,
+            34
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/tr/P35-089/win-continue": {
+      "before": false,
+      "after": false,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/win-continue-8e8f342f-c0e2-4a34-b7b5-23681894925b/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/win-continue-ce88001d-014b-4e3a-805f-da3d83b40660/measurement.json",
+      "cleared": [
+        "achievement/next-live",
+        "opening-music-played",
+        "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
+        "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "newFailures": [
+        "achievement/geometry"
+      ],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            34,
+            34
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            34,
+            34
+          ]
+        },
+        "after": {
+          "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
+            44,
+            44
+          ],
+          "victory/#modal .p25bres [data-a=\"repLog\"]": [
+            44,
+            44
+          ]
+        }
+      },
+      "battleOutcomeExpected": {
+        "before": true,
+        "after": true
+      }
+    },
+    "sancak/667x375/tr/P35/rollback-query": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/rollback-query-d3d622f6-3f95-47a0-a17a-038b09551148/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/rollback-query-771c4aeb-f420-4d73-8ec6-ddac2722f007/measurement.json",
+      "cleared": [
+        "p35"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {},
+        "after": {}
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
+    "sancak/667x375/tr/P35/rollback-storage": {
+      "before": false,
+      "after": true,
+      "oldRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/rollback-storage-f64d40d7-4ae2-4a95-85c7-c146470aa32d/measurement.json",
+      "newRecord": "sancak-667x375-tr/raw/sancak-667x375-tr/rollback-storage-4c67a293-579a-4c6e-a672-340b55511c2e/measurement.json",
+      "cleared": [
+        "p35"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
+      "touchPx": {
+        "before": {},
+        "after": {}
+      },
+      "battleOutcomeExpected": {
+        "before": null,
+        "after": null
+      }
+    },
     "sancak/880x406/en/P35-009/bag": {
       "before": true,
       "after": true,
