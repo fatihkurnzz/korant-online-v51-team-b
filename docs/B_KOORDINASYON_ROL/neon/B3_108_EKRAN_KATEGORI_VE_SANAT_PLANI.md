@@ -62,7 +62,7 @@
 | 59–60 | `Vahran_Destani_{Elentha,Kragmir}` | Parşömen + bölüm kartı **İYİLEŞTİR** | Bölüm ilerleme şeridi + anı kilitleri |
 | 61–62 | `Takvim_Yedi_Gun_{Elentha,Kragmir}` | 7 günlük ödül kartı **İYİLEŞTİR** | 7. gün büyük ödül vurgusu + alındı mührü |
 | 63–64 | `Cevrimici_Oduller_{Elentha,Kragmir}` | Ödül kartı **YENİDEN KULLAN** | Süre sayacı + al düğmesi `44×44` |
-| 65–66 | `Premium_{Elentha,Kragmir}` | 4 kademe (Bronz/Gümüş/Altın/Kraliyet) kartı **İYİLEŞTİR** | Net avantaj tablosu + zümrüt satın al CTA |
+| 65–66 | `Premium_{Elentha,Kragmir}` | 4 kademe (`Üyelik yok` / `Bronz` / `Gümüş` / `Platin` — `shared/content.js` `PREMIUM`) kartı **İYİLEŞTİR** | Net avantaj tablosu + zümrüt satın al CTA |
 | 67–68 | `Yakut_Al_{Elentha,Kragmir}` | Paket kartı + vitrin parıltısı **İYİLEŞTİR** | Yasal fiyat/paket hiyerarşisi |
 | 69–70 | `Ayarlar_Grafik_Onizleme_{Elentha,Kragmir}` | Ortak kit **YENİDEN KULLAN** | Grafik/ses/dil (TR/EN) kontrolleri `44×44` |
 | 71–72 | `Promosyon_Kodu_{Elentha,Kragmir}` | `data-compact="true"` **KORU** | Tek giriş alanı + onayla CTA |

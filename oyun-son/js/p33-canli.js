@@ -123,12 +123,22 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { to
 setInterval(tonKur, 60000); // evre değişimi (geçiş CSS'te 4 sn)
 
 // ---------------- 3. Geri bildirimler ----------------
-function serit(ust, alt, tur) { // seviye / başarım şeridi: 2,2 sn, dokunulmaz, işlem sonucunu örtmez (savaş sonuç: sol üst köşe Y2; açık pencere: alt bant Y3)
+const seritKuyruk = [];
+let seritAktif = false;
+function seritSiradaki() {
+  if (seritAktif || !seritKuyruk.length) return;
+  const { ust, alt, tur } = seritKuyruk.shift();
+  seritAktif = true;
   const savasta = document.getElementById('battleUI')?.hidden === false || !!document.querySelector('.p25bres');
   const pencerede = !savasta && !!document.querySelector('#win:not([hidden])');
   const d = document.createElement('div'); d.className = 'p33-serit ' + tur + (savasta ? ' savas-altta' : pencerede ? ' pencere-altta' : ''); d.setAttribute('role', 'status');
   d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = ust; d.lastChild.textContent = alt;
-  document.body.appendChild(d); setTimeout(() => d.remove(), 2400);
+  document.body.appendChild(d);
+  setTimeout(() => { d.remove(); seritAktif = false; seritSiradaki(); }, 2400);
+}
+function serit(ust, alt, tur) { // seviye / başarım şeridi: sırayla 2,4 sn, birbirini ve işlem sonucunu örtmez (savaş sonuç: sol üst köşe Y2; açık pencere: alt bant Y3)
+  seritKuyruk.push({ ust, alt, tur });
+  seritSiradaki();
 }
 // G2-02 (P34): sonuç yalnız işlemin başlatıldığı pencerede gösterilir; pencere kapandı/değiştiyse (başka ekran) çizilmez
 const orsPencere = () => { const w = document.querySelector('#win:not([hidden])'); return w ? { w, scr: w.dataset.scr || '' } : null; };

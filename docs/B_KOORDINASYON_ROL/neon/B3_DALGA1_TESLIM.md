@@ -104,10 +104,27 @@
 
 | Doğrulama | Kapsam | Sonuç | Kanıt |
 |---|---|---|---|
-| **Sancak + Ocak 12 Bağlam (`verify_v5_faction.js`)** | `880×406`, `667×375`, `412×915` × `sancak/ocak` × `TR/EN` + 4 gerçek Yenilgi (`1-25`) + 12 gerçek Zafer (`1-1`): `errs=[]`, `introLoaded=true`, `bodyActsOverlap=0`, `growActsOverlap=0`, tüm hedefler `≥44×44`, `zafer_cerceve_v5` ≠ `yenilgi_cerceve_v5`, EN `GOLD` + İngilizce başkent düğmeleri, `rollback={query:true, storage:true}` | **`12/12` bağlam doğrulandı** (`42` PNG + `2` JSON) | `b3_dalga1_kanit/v5_nihai_kanit/` |
+| **Sancak + Ocak 12 Bağlam (`verify_v5_faction.js`)** | `880×406`, `667×375`, `412×915` × `sancak/ocak` × `TR/EN` + 4 gerçek Yenilgi (`1-25`) + 12 gerçek Zafer (`1-1`) (`2d74f60` tarihsel kanıt — ham JSON'da `667×375` için `3` `actOverflow=true` [Sancak TR/EN, Ocak TR] ve eşzamanlı `.p33-serit` çakışması GPT incelemesinde tespit edildi; bkz. §6.3) | Tarihsel kanıt korundu (`42` PNG + `2` JSON) | `b3_dalga1_kanit/v5_nihai_kanit/` |
 | **Örs 12 Kombinasyon (`b1_ors_12.js`)** | `2 halk × 3 çözünürlük × TR/EN` | **`12/12 allOk=true`** (`kaydirma=false`, `maxDikey=0`, `maxYatay=0`, `tap=true`) | `b3_dalga1_kanit/v5_ors_12/` (`12 PNG + 13 JSON`) |
 | **B1 Regresyon (`b1_dogrula.js`)** | Gerçek 1-1 zafer + başarım şeridi (`0` çakışma), zafer/yenilgi ezgi erken çıkış durdurma, Kragmir EN Çanta→Kuşan→Örs `+2` + kalıcılık | **`allOk=true`**, `errs=[]` | `b3_dalga1_kanit/v5_b1_reg/` |
-| **108 Ekran Kategorizasyon ve Sanat Planı** | 108 P35 referansı, `ic-mekan.js` 8 iç mekân, 6 kategori, 3 pilot adayı, Gemini kalan 102 ekran üretim organizasyonu | Hazır (bağımsız hazırlık; Dalga 2/Pilot canlı uygulama çekirdek kabulü bekler) | `docs/B_KOORDINASYON_ROL/neon/B3_108_EKRAN_KATEGORI_VE_SANAT_PLANI.md` |
-| **Kanıt Bütünlüğü** | Tüm v1 + v2 + v3 + v5 kanıt dosyaları | **`SHA256SUMS` 100% OK** | `b3_dalga1_kanit/SHA256SUMS` |
+| **108 Ekran Kategorizasyon ve Sanat Planı** | 108 P35 referansı, `ic-mekan.js` 8 iç mekân, 6 kategori, 3 pilot adayı, Gemini kalan 102 ekran üretim organizasyonu (`PREMIUM` kademeleri §6.3'te onaylı kaynakla eşleştirildi) | Hazır (bağımsız hazırlık; Dalga 2/Pilot canlı uygulama çekirdek kabulü bekler) | `docs/B_KOORDINASYON_ROL/neon/B3_108_EKRAN_KATEGORI_VE_SANAT_PLANI.md` |
+| **Kanıt Bütünlüğü** | Tüm v1 + v2 + v3 + v5 + v5_fix kanıt dosyaları | **`SHA256SUMS` 100% OK** | `b3_dalga1_kanit/SHA256SUMS` |
+
+### 6.3. GPT İnceleme Düzeltmeleri (`v5_fix_kanit/` · Kök Neden Giderimi ve Birebir Ham Kanıt Uyumu)
+
+`2d74f60` adayının GPT incelemesinde tespit edilen üç bulgu, Gemini'ye tekrar çekirdek revizyonu verilmeden doğrudan kaynak kodda giderildi ve eski `v5_nihai_kanit/` kanıtları bozulmadan yeni `v5_fix_kanit/` dizininde yeniden doğrulandı:
+
+1. **`667×375` Çanta `actOverflow=true` Kök Neden Giderimi (`oyun-son/css/p35-kit.css`):**
+   - `@media (max-width: 740px), (max-height: 400px)` kuralında `#win .ivbag` sol panel genişliği `43% → 46%`, `.ivbag` aralığı `5px → 4px`, `.ivinfo` yatay iç boşluğu `4px → 3px`, `.ivacts` aralığı `3px → 2px` ve `.ivacts .btn` iç boşluğu `padding: 1px 1px; letter-spacing: -0.03em` yapıldı (`font-size: 11px`, `44×44` dokunma hedefleri ve `word-break: keep-all; overflow-wrap: normal` korundu).
+   - **Sonuç (`v5_fix_kanit/v5_fix_ozet.json`):** Etkilenen **4/4** `667×375` bağlamında (`sancak TR`, `sancak EN`, `ocak TR`, `ocak EN`) **`actOverflow: false`**, tüm 5 eylem düğmesinde **`sw === cw === 54`** (`over: false`), `bodyActsOverlap: 0`, `growActsOverlap: 0`, `xMin: 44`, `minTabDim: 44`, `minActDim: 44`, `topBtnMin: 44`, `frameSlice: "112 fill"`, `errs: []`.
+2. **Savaş Sonucu Üst Bildirim Örtülmesi Kök Neden Giderimi (`oyun-son/js/p33-canli.js`):**
+   - `serit()` fonksiyonuna sıralı kuyruk (`seritKuyruk`, `seritAktif`, `seritSiradaki`) eklendi; aynı anda tetiklenen `.p33-serit` bildirimleri (ör. zaferde `600ms` Başarım + `1300ms` Seviye) üst üste binmek yerine sırayla `2400ms` gösterilir.
+   - **Sonuç (`v5_fix_kanit/v5_fix_ozet.json`):** `3/3` gerçek Zafer bağlamında (`sancak 667×375 EN`, `sancak 880×406 TR`, `ocak 880×406 TR`) **`maxConcurrentSerit: 1`**, **`maxSeritPairOverlap: 0`**, **`maxSeritHeadOverlap: 0`**, `errs: []`.
+   - **B1 Regresyon (`v5_fix_kanit/b1_reg/b1_dogrula_sonuc.json`):** **`allOk: true`**, `errs: []` (`sancak/ocak` gerçek 1-1 zafer `h5OverlapHead: 0`, `h5OverlapBtns: 0`, zafer/yenilgi ezgisi erken çıkışta durur, Kragmir EN Çanta→Kuşan→Örs `+2` + kalıcılık OK).
+3. **108 Ekran Planı `PREMIUM` Kademe İsimleri (`docs/B_KOORDINASYON_ROL/neon/B3_108_EKRAN_KATEGORI_VE_SANAT_PLANI.md`):**
+   - Onaylı oyun kaynağı `oyun-son/shared/content.js` `PREMIUM` tanımıyla birebir eşleştirildi: **`Üyelik yok` / `Bronz` / `Gümüş` / `Platin`** (`Altın` / `Kraliyet` kaldırıldı). Mevcut `ic-mekan.js` 8 iç mekân / şehir üstü kompakt menü ayrımı korundu.
+
+- **Bağımsız Kabul Kapıları Korundu:** Çekirdek bağımsız kabulü verilmeden Dalga 2/Pilot canlı üretime geçilmez; düzeltilmiş Codex Köz adayı (#2) ve mühürlü Opus B2-01 adayı olmadan B2 birleştirilmez; B2 kabulünden önce B3 `team-b/integration` dalına birleştirilmez; B4/B5 kullanıcı izin kapısı (`WAIT_USER_B5`) korunur.
+
 
 

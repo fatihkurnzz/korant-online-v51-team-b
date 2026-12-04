@@ -379,13 +379,13 @@ html.p35[data-faction] #win .ivc.sel::after {
   z-index: 3;
 }
 @media (max-width: 740px), (max-height: 400px) {
-  html.p35[data-faction] #win .ivbag { grid-template-columns: 43% minmax(0, 1fr); gap: 5px; }
-  html.p35[data-faction] #win .ivbag .ivinfo { border-width: 4px; border-image-width: 6px; padding: 2px 4px; gap: 2px; }
+  html.p35[data-faction] #win .ivbag { grid-template-columns: 46% minmax(0, 1fr); gap: 4px; }
+  html.p35[data-faction] #win .ivbag .ivinfo { border-width: 4px; border-image-width: 6px; padding: 2px 3px; gap: 2px; }
   html.p35[data-faction] #win .ivbag .ivinfo .ivhead { padding-bottom: 4px; gap: 5px; background-size: 100% 4px; }
   html.p35[data-faction] #win .ivbag .ivinfo .ivhead .ico.lg { width: 34px; height: 34px; flex: none; }
   html.p35[data-faction] #win .ivbag .ivinfo .ivmeta { gap: 2px; margin-top: 1px; font-size: 11px; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivacts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding-top: 2px; }
-  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn { padding: 2px 2px; letter-spacing: -0.02em; }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-top: 2px; }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn { padding: 1px 1px; letter-spacing: -0.03em; }
   html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn:last-child:nth-child(odd) { grid-column: auto; }
   html.p35[data-faction] #win .ivbag .sub.ivf { min-height: 44px; gap: 2px; }
   html.p35[data-faction] #win .ivbag .sub.ivf button { min-height: 44px; height: 44px; min-width: 44px; padding: 0 5px; font-size: 11px; }
