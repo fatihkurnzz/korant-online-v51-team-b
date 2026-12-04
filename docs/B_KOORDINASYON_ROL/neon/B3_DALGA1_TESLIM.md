@@ -143,6 +143,25 @@
    - **`b1_reg/b1_dogrula_sonuc.json` (`b1_dogrula.js`):** **`allOk: true`**, `errs: []` (`sancak/ocak` `btnsRect` `44px`, `h5OverlapHead: 0`, `h5OverlapBtns: 0`, zafer/yenilgi ezgi erken çıkış durdurma OK, Kragmir EN Çanta→Kuşan→Örs `+2` + kalıcılık OK).
    - **Ham Kanıt / Rapor Tutarlılığı:** `v5_nihai_kanit/` (tarihsel `2d74f60` kanıtı: `v5_ozet_sancak.json`'da `2` [`667×375 TR/EN`], `v5_ozet_ocak.json`'da `1` [`667×375 TR`] = toplam `3` `actOverflow: true`), `v5_fix_kanit/` (`4/4` `667×375` `actOverflow: false`) ve `v5_medium_denetim/` (`12/12` Çanta `actOverflow: false` + `4/4` Zafer `0` çakışma + `b1_dogrula.js allOk: true`) bozulmadan korunmuş ve `SHA256SUMS` ile doğrulanmıştır.
 
+### 6.5. 6 Maddelik Hedefli Kapanış Doğrulaması (`v5_hedefli_kapanis/` · Kaynak, Koşucu ve Ham Kanıt Kimlikleri)
+
+`36333a7` sonrası açık kalan 6 madde hedefli olarak giderildi ve yalnızca etkilenen akışlar izole paketlenmiş kaynak üzerinden yeniden doğrulandı:
+
+- **Değiştirilen Kaynak Dosyaları:**
+  - `oyun-son/js/p33-canli.js`: `seritTemizle()` ve `seritPlanla()` eklendi; oturum çıkışı (`!s`) ve karakter değişiminde (`ad && ad !== s.name`) aktif `.p33-serit` DOM öğesi, aktif `seritTimer`, bekleyen tüm zamanlanmış çağrılar (`seritBekleyenler`) ve `seritKuyruk` eksiksiz temizlenir.
+  - `oyun-son/js/i18n/en-ui.js` (`EN_CTX`): Örs maliyet satırı (`'akçe': [['.ors-cost', 'Gold']]`) ve savaş sonucu bölge hâkimiyeti (`'akçe +%15': [['.p25r-ek', 'Gold +15%']]`) İngilizce `Gold` olarak eşleştirildi.
+  - `oyun-son/css/p35-kit.css`: `.ors-cost` üzerinde `p33-kabul.css` `nowrap !important` ezmesi kaldırılarak satır sarmalı ve kesilmesiz görünüm sağlandı; `.p25bres.p25r .p25r-ek` üzerinde kısıtlayıcı `max-height` kaldırılarak Zafer ve Yenilgi açıklama metinlerinin kesilmesi giderildi.
+- **Koşucu ve Ham Kanıt Kimlikleri (`b3_dalga1_kanit/v5_hedefli_kapanis/`):**
+  - **Koşucu:** `v5_hedefli_kapanis/hedefli_kapanis_dogrula.js` (`SHA-256: c81a41f03c94858e71531bd7ce7d3ae82e8b2a0bf660a9580969bed34b12fdd1`)
+  - **Ham Kanıt:** `v5_hedefli_kapanis/hedefli_kapanis_sonuc.json` (**`allOk: true`** — `6/6` madde geçti; `7` doğrulama ekran görüntüsü ekli):
+    1. **Gerçek `.ivhead .grow` seçicisi:** `domFound: { grow: true, body: true, acts: true }` (eksik elemanda `null` / başarısız), `growActsOverlap: 0`, `bodyActsOverlap: 0`.
+    2. **Bağlı (4) / Bağlanmamış (5) düğme + gerçek dokunma + `.ivbody` kaydırılabilirliği:** `bound4` (`4/4` düğme, `actOverflow: false`, `bodyScroll: { overflowY: "auto", scrollHeight: 406, clientHeight: 108, scrolled: true, maxScrollTop: 298 }`), `unbound5` (`5/5` düğme, `actOverflow: false`, `bodyScroll: { scrollHeight: 415, clientHeight: 108, scrolled: true, maxScrollTop: 307 }`), gerçek `tap()` ile sekme geçişi (`tabActivated: true`) ve Örs'e geçiş (`tappedToAnvil: true`).
+    3. **Canlı başarım bildirimi görünürken Çanta açılışı + tam temizlik:** Gerçek `1-1` zaferde canlı `.p33-serit.basarim` (`"Başarım1"`) görünürken Çanta açıldı (`seritVisibleInBag: true`, `bagOpen: true`, `seritCloseOverlap: 0`, `seritGrowOverlap: 0`); aktif şerit + zamanlanmış çağrı varken gerçek `char.create` (`IkinciH`) karakter değişiminde `activeBeforeSwitch: 1 → immediateAfterSwitch: 0 → afterScheduledWindow: 0` (1500 ms sonra sıfır sızıntı).
+    4. **İngilizce Örs maliyet satırı (`667×375 EN`, Sancak & Ocak):** `hasGold: true`, `hasAkce: false`, `costOverflow: false` (`277/277`, `281/281`), `rightClip: false`, `wrapOverflowY: false`, `wrapOverflowX: false`.
+    5. **İngilizce Yenilgi (`667×375 EN`, gerçek `1-25`):** `isDefeat: true`, `Zone control: Gold +15%` (`hasGoldZone: true`, `hasAkce: false`), `ekClipped: false` (`58/58`), `ekBtnsOverlap: 0`, `2/2` paragraf `clipped: false`.
+    6. **`Savaş dökümü` ve `Devam` gerçek etkileşimleri:** `Savaş dökümü` (`repLog`) gerçek `tap()` ile açıldı (`title: "Savaş Dökümü"`); `Devam` (`next`) gerçek `tap()` ile `Vahran Ovası 2` (`1-2`) savaşına temiz geçiş yaptı (`openedNextStage: true`, `hasStage2Text: true`).
+
+
 
 
 

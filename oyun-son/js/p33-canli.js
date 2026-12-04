@@ -124,7 +124,23 @@ setInterval(tonKur, 60000); // evre değişimi (geçiş CSS'te 4 sn)
 
 // ---------------- 3. Geri bildirimler ----------------
 const seritKuyruk = [];
+const seritBekleyenler = new Set();
 let seritAktif = false;
+let seritTimer = null;
+let seritEl = null;
+function seritTemizle() {
+  for (const id of seritBekleyenler) clearTimeout(id);
+  seritBekleyenler.clear();
+  if (seritTimer) { clearTimeout(seritTimer); seritTimer = null; }
+  if (seritEl) { seritEl.remove(); seritEl = null; }
+  document.querySelectorAll('.p33-serit').forEach(el => el.remove());
+  seritAktif = false;
+  seritKuyruk.length = 0;
+}
+function seritPlanla(ust, alt, tur, ms) {
+  const id = setTimeout(() => { seritBekleyenler.delete(id); serit(ust, alt, tur); }, ms);
+  seritBekleyenler.add(id);
+}
 function seritSiradaki() {
   if (seritAktif || !seritKuyruk.length) return;
   const { ust, alt, tur } = seritKuyruk.shift();
@@ -133,8 +149,9 @@ function seritSiradaki() {
   const pencerede = !savasta && !!document.querySelector('#win:not([hidden])');
   const d = document.createElement('div'); d.className = 'p33-serit ' + tur + (savasta ? ' savas-altta' : pencerede ? ' pencere-altta' : ''); d.setAttribute('role', 'status');
   d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = ust; d.lastChild.textContent = alt;
+  seritEl = d;
   document.body.appendChild(d);
-  setTimeout(() => { d.remove(); seritAktif = false; seritSiradaki(); }, 2400);
+  seritTimer = setTimeout(() => { d.remove(); if (seritEl === d) seritEl = null; seritTimer = null; seritAktif = false; seritSiradaki(); }, 2400);
 }
 function serit(ust, alt, tur) { // seviye / başarım şeridi: sırayla 2,4 sn, birbirini ve işlem sonucunu örtmez (savaş sonuç: sol üst köşe Y2; açık pencere: alt bant Y3)
   seritKuyruk.push({ ust, alt, tur });
@@ -156,7 +173,7 @@ const SERIT = { 'quest.claim': ['Görev tamamlandı', 'Ödülün alındı', 'gor
   'season.title': ['Unvan kazanıldı', 'Sezon unvanı', 'unvan'] };
 taps.add((type, payload, p) => {
   const T = SERIT[type]; if (!T) return;
-  p.then(r => { if (r && r.ok !== false && !r.error) setTimeout(() => serit(T[0], T[1], T[2]), 250); }).catch(() => { });
+  p.then(r => { if (r && r.ok !== false && !r.error) seritPlanla(T[0], T[1], T[2], 250); }).catch(() => { });
 });
 taps.add((type, payload, p) => {
   if (type !== 'anvil.upgrade') return;
@@ -165,11 +182,11 @@ taps.add((type, payload, p) => {
 });
 let lv = null, ad = null, ach = null;
 onState(s => {
-  if (!s) { lv = ad = ach = null; seritKuyruk.length = 0; return; }
-  if (ad && ad !== s.name) seritKuyruk.length = 0;
-  if (ad === s.name && lv !== null && s.lvl > lv) { const n = s.lvl; setTimeout(() => serit(`Seviye ${n}`, 'Yeni güç kazandın', 'seviye'), document.getElementById('battleUI')?.hidden === false ? 1300 : 150); }
+  if (!s) { lv = ad = ach = null; seritTemizle(); return; }
+  if (ad && ad !== s.name) seritTemizle();
+  if (ad === s.name && lv !== null && s.lvl > lv) { const n = s.lvl; seritPlanla(`Seviye ${n}`, 'Yeni güç kazandın', 'seviye', document.getElementById('battleUI')?.hidden === false ? 1300 : 150); }
   const last = s.notif?.list?.at?.(-1), key = last ? `${last.a}:${last.n}:${last.at}` : '';
-  if (ad === s.name && ach !== null && key && key !== ach && last?.k === 'ach') setTimeout(() => serit('Başarım', String(last.n || last.a || ''), 'basarim'), 600);
+  if (ad === s.name && ach !== null && key && key !== ach && last?.k === 'ach') seritPlanla('Başarım', String(last.n || last.a || ''), 'basarim', 600);
   lv = s.lvl; ad = s.name; ach = key;
 });
 

@@ -1,0 +1,224 @@
+{
+  "tarih": "2026-12-04T09:48:43.144Z",
+  "runner": {
+    "path": "hedefli_kapanis_dogrula.js",
+    "sha256": "c81a41f03c94858e71531bd7ce7d3ae82e8b2a0bf660a9580969bed34b12fdd1"
+  },
+  "m1_m2_canta": {
+    "ok": true,
+    "errs": [],
+    "bound4": {
+      "ok": true,
+      "domFound": {
+        "grow": true,
+        "body": true,
+        "acts": true
+      },
+      "expectedActCount": 4,
+      "actualActCount": 4,
+      "growActsOverlap": 0,
+      "bodyActsOverlap": 0,
+      "actOverflow": false,
+      "actDetails": [
+        {
+          "t": "Kuşan",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Örs'te bas",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Parçala",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Sat",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        }
+      ],
+      "bodyScroll": {
+        "overflowY": "auto",
+        "scrollHeight": 406,
+        "clientHeight": 108,
+        "needsScroll": true,
+        "scrolled": true,
+        "maxScrollTop": 298,
+        "ok": true
+      }
+    },
+    "unbound5": {
+      "ok": true,
+      "domFound": {
+        "grow": true,
+        "body": true,
+        "acts": true
+      },
+      "expectedActCount": 5,
+      "actualActCount": 5,
+      "growActsOverlap": 0,
+      "bodyActsOverlap": 0,
+      "actOverflow": false,
+      "actDetails": [
+        {
+          "t": "Kuşan",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Örs'te bas",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Pazara koy",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Parçala",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Sat",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        }
+      ],
+      "bodyScroll": {
+        "overflowY": "auto",
+        "scrollHeight": 415,
+        "clientHeight": 108,
+        "needsScroll": true,
+        "scrolled": true,
+        "maxScrollTop": 307,
+        "ok": true
+      }
+    },
+    "realTap": {
+      "tabActivated": true,
+      "tappedToAnvil": true
+    }
+  },
+  "m3_canli_serit_ve_temizlik": {
+    "ok": true,
+    "liveAchOnVictory": true,
+    "liveBagSerit": {
+      "seritVisibleInBag": true,
+      "seritCls": "p33-serit basarim savas-altta",
+      "seritText": "Başarım1",
+      "seritRect": {
+        "left": 10,
+        "top": 4,
+        "right": 124,
+        "bottom": 44
+      },
+      "seritCloseOverlap": 0,
+      "seritGrowOverlap": 0,
+      "bagOpen": true
+    },
+    "switchCleanup": {
+      "activeBeforeSwitch": 1,
+      "switchedToName": "IkinciH",
+      "immediateAfterSwitch": 0,
+      "afterScheduledWindow": 0,
+      "ok": true
+    }
+  },
+  "m4_en_ors_maliyet": {
+    "sancak": {
+      "text": "5× Fine Stone (you have 230) ·  5,120 Gold",
+      "hasGold": true,
+      "hasAkce": false,
+      "costScrollW": 277,
+      "costClientW": 277,
+      "costOverflow": false,
+      "rightClip": false,
+      "wrapOverflowY": false,
+      "wrapOverflowX": false,
+      "ok": true
+    },
+    "ocak": {
+      "text": "5× Fine Stone (you have 230) ·  4,608 Gold",
+      "hasGold": true,
+      "hasAkce": false,
+      "costScrollW": 281,
+      "costClientW": 281,
+      "costOverflow": false,
+      "rightClip": false,
+      "wrapOverflowY": false,
+      "wrapOverflowX": false,
+      "ok": true
+    },
+    "ok": true
+  },
+  "m5_en_yenilgi": {
+    "isDefeat": true,
+    "ekText": "Zone control: Gold +15%\n    \n    Strengthen your character and try again: upgrade at the Anvil, spend your stat and skill points, buy potions from the Potions & Scrolls shop.",
+    "hasZoneLine": true,
+    "hasGoldZone": true,
+    "hasAkce": false,
+    "ekClipped": false,
+    "ekScrollH": 58,
+    "ekClientH": 58,
+    "ekBtnsOverlap": 0,
+    "paragraphs": [
+      {
+        "text": "Zone control: Gold +15%",
+        "clipped": false
+      },
+      {
+        "text": "Strengthen your character and try again: upgrade at the Anvil, spend your stat and skill points, buy potions from the Potions & Scrolls shop.",
+        "clipped": false
+      }
+    ],
+    "ok": true
+  },
+  "m6_devam_ve_dokum": {
+    "ok": true,
+    "repBtnVisible": true,
+    "breakdownCheck": {
+      "opened": true,
+      "title": "Savaş Dökümü"
+    },
+    "continueBtnVisible": true,
+    "continueCheck": {
+      "clicked": true,
+      "openedNextStage": true,
+      "hasStage2Text": true
+    }
+  },
+  "allOk": true
+}

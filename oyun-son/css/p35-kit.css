@@ -427,13 +427,18 @@ html.p35[data-faction] #win .ors-wrap .ors-btns .btn:first-child::before {
 html.p35[data-faction] #win .ors-wrap .ors-cost {
   max-width: 100%;
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  white-space: normal !important;
   justify-content: center;
   align-items: center;
-  gap: 2px 6px;
-  padding: 0 6px;
-  font-size: clamp(11px, 1.55vw, 13px);
+  gap: 2px 5px;
+  padding: 0 4px;
+  font-size: clamp(10.5px, 1.5vw, 12.5px) !important;
+  line-height: 1.15 !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-cost .nw {
+  white-space: nowrap;
 }
 html.p35[data-faction] #win .ors-wrap .ors-line,
 html.p35[data-faction] #win .ors-wrap .ors-cost,
@@ -469,6 +474,14 @@ html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi {
   border-image-slice: 96 fill;
   border-image-width: 24px;
   box-shadow: 0 20px 52px rgba(0, 0, 0, 0.92);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek {
+  max-height: none;
+  overflow: visible;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek p {
+  line-height: 1.24;
+  margin: 2px 0;
 }
 html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-arma {
   filter: grayscale(1) brightness(0.72) contrast(1.18)
