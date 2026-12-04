@@ -55,3 +55,18 @@
 
 - `DOSYA_SAHIPLIK.csv` hedefli atamaları (`katki.js`, `modes.js` L542–548, `state.js` L30 → Codex; `meydan-denge.js` → Opus) geçerlidir.
 - NI-2(a) `0c24d83` dondurulmuş koşucuları, ikame holdout `02835df`, B4/B5 kullanıcı izin kapısı ve diğer tüm V4.2 hükümleri aynen geçerlidir.
+
+## 5. Codex B2-02 Geliştirici Adayı Neon İnceleme ve Birleşim Kaydı (`516f610` / `c3e0bed`)
+
+- **Mühürlü kaynak commit'i:** `516f61017790711528f212aa52b144ef6d45434e` (`ADAY_DOSYALARI.sha256`: **`1.071/1.071 OK`**)
+  - `oyun-son/shared/katki.js`: `7f279ebe2af4327487a41c8e861700b42d6cb3a2fb492f6e52e3e1fe8e3d63f8`
+  - `oyun-son/shared/modes.js`: `b39a0999fd178229061b92e9c11ce862a25047a1cb3b1083742501a02aed95c8` (yalnız Dünya Baskını `settle` L542–548)
+  - `oyun-son/shared/state.js`: `6e93f0fd40edaa015ed99eab4080aefe3ddb162c50c6e9b608282ad1ca9fd411` (yalnız `kozr: 0` L30)
+  - Dosya sahipliği ihlali yok; `pk-*`, `index.html`, `durum.json` ve Opus savaş dosyalarına dokunulmadı.
+- **Kanıt ve rapor commit'i:** `c3e0bed1cac6c2a8faaf628712fe609d063ae1cc` (`koz-h1-kanit/SHA256SUMS`: **`57/57 OK`**; `516f610..c3e0bed` arası kod farkı `0`).
+- **İki Eski Birim Testi Uyarlaması Denetimi (`NEON_H1_BIRIM_UYUM.patch`, SHA-256 `402e7be3b89f319dbba3a80ec67fe48757d2abf6b94067b5a7a0268a17750edf`):**
+  1. `test/birim/katki.mjs`: Eski binde tam sayı (`pay % 1000`) beklentisini yeni sabit-nokta ölçeğine (`p.kozp * 1024 + p.kozr === payUnits % 1024000`, bozuk `kozp`/`kozr` sıfırlama koruması) uyarlar ve 6 katkı noktasında bağımsız H1 formül doğrulaması ekler. **Kabul şartı gevşetmesi yok — birleşimde Neon tarafından uygulanacak.**
+  2. `test/birim/xp_goc.mjs`: Eski kayıt göçünde `xp/xpCurve` dışında yalnız yeni `kozr: 0` varsayılan alanına izin verir (`eq(p.kozr, eski.kozr ?? 0)`). **İdempotency ve tüm diğer alan değişmezliği korunuyor — birleşimde Neon tarafından uygulanacak.**
+- **PostgreSQL Tam Regresyon Kaydı:** Codex'in geçici geliştirici ağacındaki standart tam regresyon koşusu sistem PostgreSQL atlaması nedeniyle çıkış kodu `1` döndürmüştür (gömülü gerçek PG hedefli koşusu `48/48`, atlama `0` geçmiştir). **Birleşik adayda gerçek PostgreSQL dahil eksiksiz standart tam regresyon (`0` atlama, `RC=0`) zorunludur.**
+- **Birleşik Kabul Kilidi:** Opus (`team-b/opus-balance`, `0dd53d9`) mühürlü adayını teslim edene kadar birleşik kabul başlatılmaz; H1 bağımsız `16×64 = 1.024` doğrulaması ve diğer tüm V4.2 kabul kapıları açık kalır.
+
