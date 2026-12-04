@@ -35,7 +35,7 @@ A13a (seçili meta ile çift fren, yakınsamadı), A14 (`son_duzelt.py` y/X son 
 ## 5. Son durum ve açık riskler (DURUM.md'de güncel sayılar)
 - Mühürlü aday B2-A15 (= `kanit/k17_dogrulama_ham.tar.gz` içindeki `mdM9.mjs`), geliştirici doğrulaması (dondurulmuş 0c24d83, yeni tohumlar):
   R28 N=200 (660M): sert 0 · uzmanlık 1 (Sv50 Sur 54,6) · ilk hamle dışı 1 (Sv39 55,1). R29 N=200 NT=10: 650M → sert 5 · uzmanlık 7 · ilk 1;
-  670M → sert 30 · uzmanlık 17 · ilk 1 (K17 tohum duyarlılığı). B0: R28 1, R29 sert 210 / uzmanlık 108. PvE/Avcı/boss/grup/akın birebir,
+  670M → sert 30 · uzmanlık 17 · ilk 2 (K17 tohum duyarlılığı). B0: R28 1, R29 sert 210 / uzmanlık 108. PvE/Avcı/boss/grup/akın birebir,
   1024 replay eşit. **Özgün R29 kapısı (sert 0, uzmanlık 0) geliştirici ölçümünde KARŞILANMIYOR**; kalanlar ürün kuralı sınırında (aşağıda).
 - Ürün kuralı sınırındaki R29 hücreleri: fren tavanında (−0,2) kalan ve zayıf Otacı:alt'ın taraf olduğu eşleşmeler (Sv20/44/45 vb.);
   ancak tavanı yükseltmek ya da zayıf kurulumu güçlendirmek (ürün kararı) ile kapanır → Neon/kullanıcı kararı.

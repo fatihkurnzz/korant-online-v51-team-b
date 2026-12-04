@@ -253,7 +253,7 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
 |---|---|---|---|---|
 | R28 N=200, OFF 660M | **0** | 1 (Sv50 Sur 54,6 / üst 54) | 1 (Sv39 55,1) | ≤ %0,3 |
 | R29 OLCUM N=200 NT=10, OFF 650M | **5** | 7 | 1 (Sv36 56,0) | ≤ %0,3 |
-| R29 OLCUM N=200 NT=10, OFF 670M | **30** | 17 | 1 | ≤ %0,3 |
+| R29 OLCUM N=200 NT=10, OFF 670M | **30** | 17 | 2 (Sv40 55,04 · Sv41 55,70; özet sayacı yuvarlanmış 55,0'ı kaçırmıştı — bağımsız denetimle düzeltildi) | ≤ %0,3 |
 | (karşılaştırma) B0 d2c80dd | R28 1 · R29 210 | R29 108 | R29 1 | — |
 - **Tohum duyarlılığı (K17):** aynı tabloda R29 sert 5 ↔ 30. Kök: turnuva seçimi (NT=10, hücre başına 40 savaş) yakın profilleri tohuma
   göre farklı seçer (650M ↔ 670M seçimleri 432'nin ~190'ında farklı) ve V dışında kalan / fren tavanındaki birkaç aşırı karşı-üstünlük
