@@ -1,0 +1,8 @@
+# V4.2 ek kullanıcı kararı: B3 paralel geliştirme
+Karar: 4 Aralık 2026, 04:24 TSİ. Kullanıcı B2 sürerken ayrı dalda B3 Dalga 1 geliştirmesini başlattı. Bu kayıt B3 için yalnız geliştirme başlangıç zamanını değiştirir; B2 kabul veya birleşim izni değildir.
+
+- B3 Dalga 1: `team-b/b3-dalga1`, hazırlık tabanı `8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda` (B1 kabul kaynak tabanı `6854423463f18d4d544b8460b22f137935c41d5f`). B2 adaylarına, dondurulmuş ölçüm koşucularına ve A ekibine dokunulmaz.
+- Neon tek entegratör ve B3 UI/CSS sahibi. Codex B3 teknik test, otomasyon ve kanıt toplama sahibi. Gemini yalnız doğrulanmış teknik/varlık açığı bulunursa; ortak tarihsel varlık ve referanslar dışında malzeme aktarılmaz. Mevcut 64 dosya kanıtsız yeniden üretilmez.
+- Girdiler: 108 onaylı orijinal P35 referansı ve 86 doğrulanmış görsel varlık, `docs/B_KOORDINASYON_ROL/neon/B3_HAZIRLIK_ENVANTER.md` ve ilgili manifestler. Özgün mekanikler, hikâye, adlar, açılış müziği, kompakt menüler ve halk kimlikleri korunur.
+- İlk teslim yalnız iki halkta Çanta (P35-009/010), Örs (P35-019/020) ve gerçek savaş sonucu (P35-089/090; zafer, yenilgi, başarım bildirimi). Her ekran hedef 95/100, asgari 90/100; `RUBRIK.md` ve mevcut zorunlu ret koşulları değişmez. Önizleme gerçek oyun akışından, mockup veya tarihsel ekran görüntüsü değil. Dalga 1 çekirdek görsel kabulü kayda alınmadan Dalga 2 yok.
+- B2 bağımsız kabulü olmadan B3 `team-b/integration` dalına birleşmez. B2 kabulünden sonra kabul tabanına taşıma ve etkilenen testlerin tekrarı Neon'a ait. B4 teknik kabulü + özel Yapıt/geri bildirim ve açık “B5'e geç” şartı, H-7 kapsam dışı ve diğer V4.2 kapıları aynen yürürlükte.
