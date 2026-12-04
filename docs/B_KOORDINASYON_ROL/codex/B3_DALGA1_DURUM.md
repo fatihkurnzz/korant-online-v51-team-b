@@ -10,6 +10,19 @@ P35-009/010 Çanta, P35-019/020 Örs, P35-089/090 savaş sonucunun 36 temel
 Çanta bildirimi ve her iki geri alma yöntemi için 24 akış var. Teknik
 koşucu ölçüm, ham kanıt ve kayıt noktalarını saklar. [Komut ve ölçütler](../../../test/tarayici/b3/README.md).
 
+## İlk taban bulguları
+
+- 667×375 savaş sonucunda Devam ve Savaş dökümü 34 CSS piksel yüksekliğe
+  kadar düşüyor. 44×44 gereksinimi korunuyor. Ham tap izi ve ölçümler
+  bağlam arşivinde.
+- Sancak 667×375 EN Çanta bilgi metni eylem alanına taşıyor. İngilizce
+  zafer sonucu seviye metninde “nitelik puanı” görünüyor.
+- Her iki P35 geri alma yöntemi de denendi. `sahne.js:69` ayarları okuyor.
+  Paketli girişte `v51-neon-ui-hooks.js:37` sınıfı koşulsuz ekliyor.
+  [Taban kaynak satırı](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda/oyun-son/js/v51-neon-ui-hooks.js#L36-L38).
+- Tamamlanan bağlamlar [taban kanıt dizininde](b3-dalga1-taban/).
+  Yayınlanan ara özet, eksik bağlamları açıkça listeliyor.
+
 ## RESUME
 
 Neon ilk oynanabilir Dalga 1 aday SHA'sını bildirdiğinde o SHA'nın temiz
