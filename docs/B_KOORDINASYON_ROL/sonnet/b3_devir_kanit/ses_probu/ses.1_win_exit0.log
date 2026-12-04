@@ -1,0 +1,6 @@
+tap [data-a="savas"]
+tap #modal [data-a="svGo"]
+tap [data-a="stage"][data-id="1-1"]
+tap [data-a="vsAuto"]
+tap [data-a="vsStart"]
+{"mode":"win","race":"sancak","W":880,"H":406,"lang":"tr","exitAfterMs":0,"errs":[],"autoOn":"true","resultAfterMs":68856,"resultClass":"box p25bres p25r zafer","exitBtn":"hub","cueFirstMs":-586,"exitBtnMs":175,"cueLastActiveMsFromResult":1831,"cueStoppedMsAfterExitTap":1656,"sampleCount":685,"cueSamples":18,"cueActiveAtExitTap":false}

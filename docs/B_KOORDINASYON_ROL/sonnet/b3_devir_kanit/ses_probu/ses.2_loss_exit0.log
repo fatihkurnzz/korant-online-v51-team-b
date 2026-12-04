@@ -1,0 +1,7 @@
+tap [data-a="savas"]
+tap #modal [data-a="svGo"]
+tap [data-a="stage"][data-id="1-25"]
+HATA locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-a="vsAuto"]:visible').first()
+
