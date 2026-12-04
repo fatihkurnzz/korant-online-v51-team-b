@@ -1,0 +1,4145 @@
+{
+  "input": {
+    "cell": {
+      "id": "P35-107",
+      "family": "Yetenekler_Agac",
+      "wave": 2,
+      "faction": "sancak",
+      "size": "667x375",
+      "language": "en",
+      "state": "special",
+      "kind": "OZEL",
+      "dpr": 1,
+      "history": null
+    },
+    "route": {
+      "action": "party",
+      "title": "Karakter",
+      "args": {
+        "tab": "skill"
+      },
+      "root": "#win:not([hidden])",
+      "marker": ".yt-det .yt-dh",
+      "fixture": "warrior53",
+      "after": "skill"
+    },
+    "mode": "PILOT",
+    "av": false,
+    "avSeconds": 0,
+    "candidate": "2b09488ebbae855ccb7f0b495e5de31b09daec01",
+    "sourceTree": "0a78302ad301b5aeda7c78d28c68ee616074c6c0",
+    "publication": "da0efcc65d3353d82f4f75af5199363b7b2b4908261f626f3cf513f78aad9246",
+    "fixture": "3822b23400162962e1676c17123761358eb7529b47312eb2097c23c719541bb5",
+    "runtime": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "binary": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "platform": "linux",
+      "arch": "x64",
+      "chromium": "156.0.8078.79"
+    },
+    "code": {
+      "av.mjs": "53920623845f59f0f4d21e21e6ee953eeaa17c836e3971195b451db48f776038",
+      "browser-flow.mjs": "1c1af5b81a7e1c78bfea5f1543347ff589552c3f1b9dea3ed4cb9b5c20593f49",
+      "fixtures.mjs": "2236aae1e36208e3e483453e8cd16d88ce44c0de233fcfb16650e626e24d4c41",
+      "ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9",
+      "kapsam.json": "8551105130c08bded65ec1b57b7f91686bb351734a021c7a4e1942309c06d9a3",
+      "measure.mjs": "59a09b4c2b06f2fde5b3a2b78e1b7328cc10a1be3c2040c2d3ef4c65830af307",
+      "routes.mjs": "40f67468e8b14971dd8af421f10971e81d659fb1ed761c34f8f2f7c5362277c1",
+      "run.mjs": "c0ad3327a04af6eeaea2b3c5b1eb09a1993d95c19a04828b6ff52dbca3e19283",
+      "transport.mjs": "8815c0c57f506757b1a589109532be6ca74965144f61f17d2a91eaf3aa6c817b",
+      "upstream/dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "upstream/geometry.cjs": "63e87619f9a984591d45db1fa233c0708b6bae06bee4d40ebc5b5db07c634e89"
+    }
+  },
+  "inputSha": "972bca92a4d80f8383f7ee074515c13a302293c12e04a852f74444c13f946d11",
+  "checks": {
+    "portraitNegative": true,
+    "hitArea44": false,
+    "mandatoryTargetsClipped": false,
+    "relevantTextUncut": false,
+    "actionOverlap": false,
+    "imagesLoaded": true,
+    "scrollResponded": true,
+    "languageNeedsReview": false,
+    "viewportRotation": true,
+    "effectiveActionsObserved": true,
+    "realTouchAfterLaunch": true,
+    "trustedTouch": true,
+    "observedLanguage": true,
+    "routeHasComparison": true
+  },
+  "steps": [
+    {
+      "type": "touch",
+      "selector": ".sv-go",
+      "x": 333.5,
+      "y": 346.640625,
+      "hit": true,
+      "at": 4059,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 333.5,
+          "y": 346.640625,
+          "at": 4067
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#tkenter",
+      "x": 571,
+      "y": 344,
+      "hit": true,
+      "at": 4535,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 571,
+          "y": 344,
+          "action": {
+            "a": "tkEnter"
+          },
+          "at": 4812
+        }
+      ]
+    },
+    {
+      "type": "state-setup",
+      "action": "party",
+      "args": {
+        "tab": "skill"
+      }
+    },
+    {
+      "type": "touch",
+      "selector": "#win [data-a=\"skv\"][data-id=\"tree\"]",
+      "x": 83.0546875,
+      "y": 257.390625,
+      "hit": true,
+      "at": 7190,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 83.0546875,
+          "y": 257.390625,
+          "action": {
+            "a": "skv",
+            "id": "tree"
+          },
+          "at": 7386
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#win .yt-base .yt-b.on[data-a=\"ytSel\"], #win .yt-n.on[data-a=\"ytSel\"]",
+      "x": 46.6796875,
+      "y": 300.859375,
+      "hit": true,
+      "at": 7690,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 46.6796875,
+          "y": 300.859375,
+          "action": {
+            "a": "ytSel",
+            "id": "w_k1"
+          },
+          "at": 7753
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#win:not([hidden]) header .x",
+      "x": 622.9921875,
+      "y": 42,
+      "hit": true,
+      "at": 9500,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 622.9921875,
+          "y": 42,
+          "action": {
+            "a": "closeWin"
+          },
+          "at": 9534
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "assets": {
+    "/index.html": {
+      "status": 200,
+      "sha256": "6fd124bb9d6c4fa9c9395e09c4dacf5eefc48b5302cc6df6feb3f55c3721d88f"
+    },
+    "/css/pk-stil-2e783a9591.css": {
+      "status": 200,
+      "sha256": "2e783a9591e4748db71d5dbe2bf3fda3ca501e7f5837f7f1340035da3c184e3c"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/js/i18n/en-ui.js": {
+      "status": 200,
+      "sha256": "9df28ea8deaf01387d525e6ec8247e2f3e9db933303f163fdd58709c25d0059b"
+    },
+    "/js/i18n/en-content.js": {
+      "status": 200,
+      "sha256": "2f8bbfb876b70f38887d647536749e1058a49ee48defb412f9cb2c71ecb4a847"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    },
+    "/js/hub2d-grafik5-veri.js": {
+      "status": 200,
+      "sha256": "9b5dd0533f87b7cb714e86c3b86f19d6f59b60d53c5c9a5aaf9a0c87ebac44ab"
+    },
+    "/js/p23-anaekran-png.js": {
+      "status": 200,
+      "sha256": "bb4bf222fc2e7641ef35877cf9fbdceac1f5d989c7aacffc975e23f7c053e875"
+    },
+    "/js/p23-giris-png.js": {
+      "status": 200,
+      "sha256": "11b874b4dc0c857f1c643d21f265740d325368ddb62d78ebdcf98cde6771cdb5"
+    },
+    "/vendor/three/build/three.module.min.js": {
+      "status": 200,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    "/js/pk-oyun-3a74461a7f.js": {
+      "status": 200,
+      "sha256": "3a74461a7f4154dcd467867c52324c470738bf2f0eb7e618568c824966d99578"
+    },
+    "/js/amblem-glif-png.js": {
+      "status": 200,
+      "sha256": "294fa16e603ed1fcef6cfc020c9ffdc82b18b9fb536a643009d37f5a3cad1672"
+    },
+    "/css/pk-karakter-87dfed2f6d.css": {
+      "status": 200,
+      "sha256": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d"
+    },
+    "/img/ik/kar/sancak.warrior.f.webp": {
+      "status": 200,
+      "sha256": "9f08d6f7e728967b4c80410783e0efa489d3632a39dd608c760e7879a0dc5131"
+    },
+    "/img/ik/kar/yuz.sancak.f.0.webp": {
+      "status": 200,
+      "sha256": "d137d7812a1012b78061b9d4556d51a004249fcde1faa262bbf80cb1d96ee1dd"
+    },
+    "/img/ik/kar/yuz.sancak.f.1.webp": {
+      "status": 200,
+      "sha256": "1514c7e759defa86945c094a1876efe046771b2c6bbdb26b43cdba0c0dab62ec"
+    },
+    "/img/ik/kar/yuz.sancak.f.2.webp": {
+      "status": 200,
+      "sha256": "527c06132988a464e3d4304ecdfaa9e07b14aa3aba3d71c3c09408b2e6645576"
+    },
+    "/img/ik/kar/yuz.sancak.f.3.webp": {
+      "status": 200,
+      "sha256": "c9dd19354bde688da9edb1d73f14449edcfbba4282f0c38808dd8bae538638d7"
+    },
+    "/img/ik/kar/yuz.sancak.f.4.webp": {
+      "status": 200,
+      "sha256": "00daf6f409bf180cba9a7a992433d0dd3fcc007775a38aa5d0fb7706025cffa8"
+    },
+    "/sahneler/karakter_secim_elentha.webp": {
+      "status": 200,
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b"
+    },
+    "/js/p25-a-png.js": {
+      "status": 200,
+      "sha256": "71ffca181155b61afeb1393c61d697bb01f8ca8e0e386af134d513e343aa7685"
+    },
+    "/fonts/cinzel-latin-900-normal.woff2": {
+      "status": 200,
+      "sha256": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+    },
+    "/fonts/cinzel-latin-ext-900-normal.woff2": {
+      "status": 200,
+      "sha256": "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0"
+    },
+    "/img/ik/kar/sancak.warrior.m.webp": {
+      "status": 200,
+      "sha256": "fd74f04d6d43995d78326f1712a7a70362d5eb1a2f1f5405b18704dd6ad52953"
+    },
+    "/img/ik/kar/yuz.sancak.m.0.webp": {
+      "status": 200,
+      "sha256": "a1de97131254f706411a1c6dcd1f72a3bcac20b8da74517a532cd021a20abadc"
+    },
+    "/img/portraits.json": {
+      "status": 200,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "/audio/intro.ogg": {
+      "status": 200,
+      "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9"
+    },
+    "/audio/v51/amb/amb_elentha_gunduz.ogg": {
+      "status": 200,
+      "sha256": "a06783f6e35773642115180d7651f56b544d41eedff48568765d9b4992e5b519"
+    },
+    "/audio/v51/amb/amb_hava_yagmur.ogg": {
+      "status": 200,
+      "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b"
+    },
+    "/audio/v51/muzik/m01_elentha_baskent.ogg": {
+      "status": 200,
+      "sha256": "b096ad2dade827a1f0836316f232b6342c5cd5d7a73f56541689a9ec422dd1a0"
+    },
+    "/sahneler/baskent_elentha.webp": {
+      "status": 200,
+      "sha256": "7254788313ccad49995d854d2b3563e334f042e7b6d5d41123124955b816171e"
+    },
+    "/img/ik/portre/warrior.sancak.webp": {
+      "status": 200,
+      "sha256": "776e3758e7d70a27e65e8b02a0acd6c1dcc9484f527fbcd22312f9830cf973ba"
+    },
+    "/js/p23-sehir2-sancak.js": {
+      "status": 200,
+      "sha256": "f0b855e461e5cab8e2eda7cc493fca6194c62005cc523b5acd34d3e19076196b"
+    },
+    "/js/v51-hud21-sancak.js": {
+      "status": 200,
+      "sha256": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb"
+    },
+    "/js/p34-katman-png.js": {
+      "status": 200,
+      "sha256": "b47ee7440b60016e7a94da6953fdf7eebe8ce702144aaf0fd11f60c6c7cd82ae"
+    },
+    "/fonts/inter-latin-600-normal.woff2": {
+      "status": 200,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "/fonts/inter-latin-ext-800-normal.woff2": {
+      "status": 200,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e"
+    },
+    "/fonts/inter-latin-ext-600-normal.woff2": {
+      "status": 200,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "/img/p35/btn_close_elentha.webp": {
+      "status": 200,
+      "sha256": "53737287a91a679190f55610c11cdd39fa111fd7eef1d4559edb917d7a77626c"
+    },
+    "/img/p35/tab_inactive.webp": {
+      "status": 200,
+      "sha256": "bfc23ba783add095955447916b0e2e6e827096e37e6b5f75c9b7b6025de1ec31"
+    },
+    "/img/p35/tab_elentha_active.webp": {
+      "status": 200,
+      "sha256": "2706ade9922843f42b083c89e8a4e6d0ed4cee98e4423c3ad38ceefe600c7328"
+    },
+    "/fonts/cinzel-latin-ext-700-normal.woff2": {
+      "status": 200,
+      "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+    },
+    "/img/p35/btn_elentha_primary.webp": {
+      "status": 200,
+      "sha256": "ad701d39cd7e55d796a496d15a94815c24bbb1ef54fad2233022c8d607ae51f1"
+    },
+    "/img/p35/elentha_header_ribbon.webp": {
+      "status": 200,
+      "sha256": "6769b37e8c4f9b4e38b7073f2caf9a31180cfc835768851594d581d40ab37c35"
+    },
+    "/img/ik/kd-ortak.bin": {
+      "status": 200,
+      "sha256": "c48f87d8d8f2e5acf13ba5f91e4c3fb3890777d91d7f98ec9f9608043e796d3b"
+    },
+    "/img/ik/kd-sancak.bin": {
+      "status": 200,
+      "sha256": "ad86caff640149409bc55e5a874abbaf9e3031b2ecec80e013b807338b3bf0a6"
+    },
+    "/css/pk-gorsel-6e73246f00.css": {
+      "status": 200,
+      "sha256": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71"
+    },
+    "/audio/v51/sfx.ogg": {
+      "status": 200,
+      "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8"
+    },
+    "/img/ik/gorsel-y-temel.bin": {
+      "status": 200,
+      "sha256": "382de3a339e1e62af915607a42d079689ac654cc4165264bb90928d7f877610b"
+    },
+    "/img/ik/gorsel-y-ofke.bin": {
+      "status": 200,
+      "sha256": "d71c2bd39ce9579966797673e0d880a8c7aa04eaeb63c8ab332da6d0924c6a2b"
+    },
+    "/img/ik/gorsel-y-siper.bin": {
+      "status": 200,
+      "sha256": "41be6ca533282c3550f3cf15d0e319b7dd93ac7527cff074ccfa521f167e3d80"
+    },
+    "/img/ik/gorsel-y-hucum.bin": {
+      "status": 200,
+      "sha256": "4c6c6f71538fcf663fe88ad035351c08e5ad4efd36688ba16c84186c36ec7d01"
+    },
+    "/img/p35/b3/d2/Ortak_yetenek_dugum_kilitli_v2.webp": {
+      "status": 200,
+      "sha256": "efe8c8dfac883c473c0c9f58f4257437f3f734c0b1ebc50086fa046da886249a"
+    },
+    "/img/p35/btn_neutral_secondary.webp": {
+      "status": 200,
+      "sha256": "60f9d2bbbcbff76941c51719ed95831d642934e6be2f23cd78fce4d52a8e3f79"
+    }
+  },
+  "blockedRequests": [],
+  "opened": {
+    "identity": {
+      "title": "Karakter",
+      "tab": "skill",
+      "heading": ""
+    }
+  },
+  "identity": {
+    "faction": "sancak",
+    "language": "en",
+    "viewport": [
+      667,
+      375
+    ],
+    "rot": false,
+    "place": "",
+    "time": 8006
+  },
+  "measurement": {
+    "report": {
+      "found": true,
+      "rot": false,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 667,
+        "bottom": 375
+      },
+      "actions": [
+        {
+          "action": "closeWin",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 667,
+            "height": 375,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "left": 0
+          },
+          "w": 667,
+          "h": 375,
+          "hit": false,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "closeWin",
+          "text": "✕",
+          "rect": {
+            "x": 600.9921875,
+            "y": 20,
+            "width": 44,
+            "height": 44,
+            "top": 20,
+            "right": 644.9921875,
+            "bottom": 64,
+            "left": 600.9921875
+          },
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tab",
+          "text": "Character",
+          "rect": {
+            "x": 31.0078125,
+            "y": 26,
+            "width": 83.890625,
+            "height": 44,
+            "top": 26,
+            "right": 114.8984375,
+            "bottom": 70,
+            "left": 31.0078125
+          },
+          "w": 83.890625,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tab",
+          "text": "Skill (83)",
+          "rect": {
+            "x": 117.8984375,
+            "y": 26,
+            "width": 72.109375,
+            "height": 44,
+            "top": 26,
+            "right": 190.0078125,
+            "bottom": 70,
+            "left": 117.8984375
+          },
+          "w": 72.109375,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tab",
+          "text": "Title",
+          "rect": {
+            "x": 193.0078125,
+            "y": 26,
+            "width": 48.046875,
+            "height": 44,
+            "top": 26,
+            "right": 241.0546875,
+            "bottom": 70,
+            "left": 193.0078125
+          },
+          "w": 48.046875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytCls",
+          "text": "Warrior\nLv. 53",
+          "rect": {
+            "x": 31.0078125,
+            "y": 71,
+            "width": 100,
+            "height": 44,
+            "top": 71,
+            "right": 131.0078125,
+            "bottom": 115,
+            "left": 31.0078125
+          },
+          "w": 100,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytCls",
+          "text": "Assassin\nPreview",
+          "rect": {
+            "x": 31.0078125,
+            "y": 119,
+            "width": 100,
+            "height": 44,
+            "top": 119,
+            "right": 131.0078125,
+            "bottom": 163,
+            "left": 31.0078125
+          },
+          "w": 100,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytCls",
+          "text": "Healer\nPreview",
+          "rect": {
+            "x": 31.0078125,
+            "y": 167,
+            "width": 100,
+            "height": 44,
+            "top": 167,
+            "right": 131.0078125,
+            "bottom": 211,
+            "left": 31.0078125
+          },
+          "w": 100,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytCls",
+          "text": "Mage\nPreview",
+          "rect": {
+            "x": 31.0078125,
+            "y": 215,
+            "width": 100,
+            "height": 44,
+            "top": 215,
+            "right": 131.0078125,
+            "bottom": 259,
+            "left": 31.0078125
+          },
+          "w": 100,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "3",
+          "rect": {
+            "x": 31.0078125,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 62.3515625,
+            "bottom": 316.53125,
+            "left": 31.0078125
+          },
+          "w": 31.34375,
+          "h": 31.34375,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 65.3515625,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 96.6953125,
+            "bottom": 316.53125,
+            "left": 65.3515625
+          },
+          "w": 31.34375,
+          "h": 31.34375,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "8",
+          "rect": {
+            "x": 99.6953125,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 131.0390625,
+            "bottom": 316.53125,
+            "left": 99.6953125
+          },
+          "w": 31.34375,
+          "h": 31.34375,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 31.0078125,
+            "y": 319.53125,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 319.53125,
+            "right": 62.3515625,
+            "bottom": 350.875,
+            "left": 31.0078125
+          },
+          "w": 31.34375,
+          "h": 24.46875,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "0",
+          "rect": {
+            "x": 137.9453125,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 181.9453125,
+            "bottom": 138.890625,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 167.8359375,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 211.8359375,
+            "bottom": 138.890625,
+            "left": 167.8359375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 197.7109375,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 241.7109375,
+            "bottom": 138.890625,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "15",
+          "rect": {
+            "x": 197.7109375,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 241.7109375,
+            "bottom": 168.6875,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "20",
+          "rect": {
+            "x": 167.8359375,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 211.8359375,
+            "bottom": 168.6875,
+            "left": 167.8359375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "25",
+          "rect": {
+            "x": 137.9453125,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 181.9453125,
+            "bottom": 168.6875,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "30",
+          "rect": {
+            "x": 137.9453125,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 181.9453125,
+            "bottom": 198.5,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "35",
+          "rect": {
+            "x": 167.8359375,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 211.8359375,
+            "bottom": 198.5,
+            "left": 167.8359375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "40",
+          "rect": {
+            "x": 197.7109375,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 241.7109375,
+            "bottom": 198.5,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "45",
+          "rect": {
+            "x": 197.7109375,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 241.7109375,
+            "bottom": 228.296875,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "50",
+          "rect": {
+            "x": 167.8359375,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 211.8359375,
+            "bottom": 228.296875,
+            "left": 167.8359375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "55",
+          "rect": {
+            "x": 137.9453125,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 181.9453125,
+            "bottom": 228.296875,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "57",
+          "rect": {
+            "x": 137.9453125,
+            "y": 214.09375,
+            "width": 44,
+            "height": 44,
+            "top": 214.09375,
+            "right": 181.9453125,
+            "bottom": 258.09375,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "60",
+          "rect": {
+            "x": 167.8359375,
+            "y": 214.09375,
+            "width": 44,
+            "height": 44,
+            "top": 214.09375,
+            "right": 211.8359375,
+            "bottom": 258.09375,
+            "left": 167.8359375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 238.6015625,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 282.6015625,
+            "bottom": 148.828125,
+            "left": 238.6015625
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 268.4921875,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 312.4921875,
+            "bottom": 148.828125,
+            "left": 268.4921875
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "15",
+          "rect": {
+            "x": 298.3671875,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 342.3671875,
+            "bottom": 148.828125,
+            "left": 298.3671875
+          },
+          "w": 38.956705729166686,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "20",
+          "rect": {
+            "x": 298.3671875,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 342.3671875,
+            "bottom": 198.5,
+            "left": 298.3671875
+          },
+          "w": 38.956705729166686,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "30",
+          "rect": {
+            "x": 268.4921875,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 312.4921875,
+            "bottom": 198.5,
+            "left": 268.4921875
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "35",
+          "rect": {
+            "x": 238.6015625,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 282.6015625,
+            "bottom": 198.5,
+            "left": 238.6015625
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "45",
+          "rect": {
+            "x": 238.6015625,
+            "y": 204.15625,
+            "width": 44,
+            "height": 44,
+            "top": 204.15625,
+            "right": 282.6015625,
+            "bottom": 248.15625,
+            "left": 238.6015625
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "60",
+          "rect": {
+            "x": 268.4921875,
+            "y": 204.15625,
+            "width": 44,
+            "height": 44,
+            "top": 204.15625,
+            "right": 312.4921875,
+            "bottom": 248.15625,
+            "left": 268.4921875
+          },
+          "w": 44,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 339.2578125,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 383.2578125,
+            "bottom": 161.25,
+            "left": 339.2578125
+          },
+          "w": 38.94091796875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "8",
+          "rect": {
+            "x": 369.1484375,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 413.1484375,
+            "bottom": 161.25,
+            "left": 369.1484375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 399.0390625,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 443.0390625,
+            "bottom": 161.25,
+            "left": 399.0390625
+          },
+          "w": 38.95654296875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "15",
+          "rect": {
+            "x": 399.0390625,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 443.0390625,
+            "bottom": 235.75,
+            "left": 399.0390625
+          },
+          "w": 38.95654296875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "20",
+          "rect": {
+            "x": 369.1484375,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 413.1484375,
+            "bottom": 235.75,
+            "left": 369.1484375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "28",
+          "rect": {
+            "x": 339.2578125,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 383.2578125,
+            "bottom": 235.75,
+            "left": 339.2578125
+          },
+          "w": 38.94091796875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tp",
+          "text": "+1",
+          "rect": {
+            "x": 348.3203125,
+            "y": 255,
+            "width": 41.328125,
+            "height": 20,
+            "top": 255,
+            "right": 389.6484375,
+            "bottom": 275,
+            "left": 348.3203125
+          },
+          "w": 41.328125,
+          "h": 20,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tp",
+          "text": "+5",
+          "rect": {
+            "x": 392.6484375,
+            "y": 255,
+            "width": 41.34375,
+            "height": 20,
+            "top": 255,
+            "right": 433.9921875,
+            "bottom": 275,
+            "left": 392.6484375
+          },
+          "w": 41.34375,
+          "h": 20,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytAuto",
+          "text": "AUTO LAYOUT",
+          "rect": {
+            "x": 148.0078125,
+            "y": 308,
+            "width": 92.984375,
+            "height": 33,
+            "top": 308,
+            "right": 240.9921875,
+            "bottom": 341,
+            "left": 148.0078125
+          },
+          "w": 92.984375,
+          "h": 33,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "skv",
+          "text": "SPECIALIZATION",
+          "rect": {
+            "x": 243.9921875,
+            "y": 308,
+            "width": 93,
+            "height": 33,
+            "top": 308,
+            "right": 336.9921875,
+            "bottom": 341,
+            "left": 243.9921875
+          },
+          "w": 93,
+          "h": 33,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "skillReset",
+          "text": "RESET",
+          "rect": {
+            "x": 339.9921875,
+            "y": 308,
+            "width": 93,
+            "height": 33,
+            "top": 308,
+            "right": 432.9921875,
+            "bottom": 341,
+            "left": 339.9921875
+          },
+          "w": 93,
+          "h": 33,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "skill",
+          "text": "REMOVE FROM LOADOUT",
+          "rect": {
+            "x": 455.9921875,
+            "y": 298.359375,
+            "width": 172,
+            "height": 54,
+            "top": 298.359375,
+            "right": 627.9921875,
+            "bottom": 352.359375,
+            "left": 455.9921875
+          },
+          "w": 172,
+          "h": 45.640625,
+          "hit": true,
+          "clips": [
+            "yt-det",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "textClipped": [
+        {
+          "value": "Ares · Lv. 53",
+          "rect": {
+            "x": 493.2421875,
+            "y": 32.171875,
+            "width": 66.75,
+            "height": 15,
+            "top": 32.171875,
+            "right": 559.9921875,
+            "bottom": 47.171875,
+            "left": 493.2421875
+          },
+          "bounds": {
+            "left": 491.2421875,
+            "top": 34.171875,
+            "right": 561.9921875,
+            "bottom": 46.8125
+          },
+          "clips": [
+            "wctx",
+            "wres wtag",
+            "game"
+          ]
+        },
+        {
+          "value": "Assault",
+          "rect": {
+            "x": 170.0078125,
+            "y": 74.5,
+            "width": 57.78125,
+            "height": 19,
+            "top": 74.5,
+            "right": 227.7890625,
+            "bottom": 93.5,
+            "left": 170.0078125
+          },
+          "bounds": {
+            "left": 170.0078125,
+            "top": 74.5,
+            "right": 195.4296875,
+            "bottom": 93.5
+          },
+          "clips": [
+            "",
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "10",
+          "rect": {
+            "x": 228.2421875,
+            "y": 127.890625,
+            "width": 12.46875,
+            "height": 14,
+            "top": 127.890625,
+            "right": 240.7109375,
+            "bottom": 141.890625,
+            "left": 228.2421875
+          },
+          "bounds": {
+            "left": 143.00423177083334,
+            "top": 71,
+            "right": 236.66764322916666,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "15",
+          "rect": {
+            "x": 228.8828125,
+            "y": 157.6875,
+            "width": 11.828125,
+            "height": 14,
+            "top": 157.6875,
+            "right": 240.7109375,
+            "bottom": 171.6875,
+            "left": 228.8828125
+          },
+          "bounds": {
+            "left": 143.00423177083334,
+            "top": 71,
+            "right": 236.66764322916666,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "40",
+          "rect": {
+            "x": 225.5234375,
+            "y": 187.5,
+            "width": 15.1875,
+            "height": 14,
+            "top": 187.5,
+            "right": 240.7109375,
+            "bottom": 201.5,
+            "left": 225.5234375
+          },
+          "bounds": {
+            "left": 143.00423177083334,
+            "top": 71,
+            "right": 236.66764322916666,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "45",
+          "rect": {
+            "x": 226.1640625,
+            "y": 217.296875,
+            "width": 14.546875,
+            "height": 14,
+            "top": 217.296875,
+            "right": 240.7109375,
+            "bottom": 231.296875,
+            "left": 226.1640625
+          },
+          "bounds": {
+            "left": 143.00423177083334,
+            "top": 71,
+            "right": 236.66764322916666,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "Assault specialization only",
+          "rect": {
+            "x": 163.5859375,
+            "y": 169.5,
+            "width": 76.28125,
+            "height": 14,
+            "top": 169.5,
+            "right": 239.8671875,
+            "bottom": 183.5,
+            "left": 163.5859375
+          },
+          "bounds": {
+            "left": 143.00423177083334,
+            "top": 71,
+            "right": 236.66764322916666,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "Bulwark",
+          "rect": {
+            "x": 270.6640625,
+            "y": 74.5,
+            "width": 64.59375,
+            "height": 19,
+            "top": 74.5,
+            "right": 335.2578125,
+            "bottom": 93.5,
+            "left": 270.6640625
+          },
+          "bounds": {
+            "left": 270.6640625,
+            "top": 74.5,
+            "right": 296.0859375,
+            "bottom": 93.5
+          },
+          "clips": [
+            "",
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "15",
+          "rect": {
+            "x": 329.5390625,
+            "y": 137.828125,
+            "width": 11.828125,
+            "height": 14,
+            "top": 137.828125,
+            "right": 341.3671875,
+            "bottom": 151.828125,
+            "left": 329.5390625
+          },
+          "bounds": {
+            "left": 243.66048177083334,
+            "top": 71,
+            "right": 337.3238932291667,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "20",
+          "rect": {
+            "x": 326.7265625,
+            "y": 187.5,
+            "width": 14.640625,
+            "height": 14,
+            "top": 187.5,
+            "right": 341.3671875,
+            "bottom": 201.5,
+            "left": 326.7265625
+          },
+          "bounds": {
+            "left": 243.66048177083334,
+            "top": 71,
+            "right": 337.3238932291667,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "Tank specialization only",
+          "rect": {
+            "x": 264.2421875,
+            "y": 169.5,
+            "width": 76.28125,
+            "height": 14,
+            "top": 169.5,
+            "right": 340.5234375,
+            "bottom": 183.5,
+            "left": 264.2421875
+          },
+          "bounds": {
+            "left": 243.66048177083334,
+            "top": 71,
+            "right": 337.3238932291667,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "Rage",
+          "rect": {
+            "x": 371.3203125,
+            "y": 74.5,
+            "width": 36.90625,
+            "height": 19,
+            "top": 74.5,
+            "right": 408.2265625,
+            "bottom": 93.5,
+            "left": 371.3203125
+          },
+          "bounds": {
+            "left": 371.3203125,
+            "top": 74.5,
+            "right": 397.5703125,
+            "bottom": 93.5
+          },
+          "clips": [
+            "",
+            "yt-tree ",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "10",
+          "rect": {
+            "x": 429.5703125,
+            "y": 150.25,
+            "width": 12.46875,
+            "height": 14,
+            "top": 150.25,
+            "right": 442.0390625,
+            "bottom": 164.25,
+            "left": 429.5703125
+          },
+          "bounds": {
+            "left": 344.31689453125,
+            "top": 71,
+            "right": 437.99560546875,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ]
+        },
+        {
+          "value": "15",
+          "rect": {
+            "x": 430.2109375,
+            "y": 224.75,
+            "width": 11.828125,
+            "height": 14,
+            "top": 224.75,
+            "right": 442.0390625,
+            "bottom": 238.75,
+            "left": 430.2109375
+          },
+          "bounds": {
+            "left": 344.31689453125,
+            "top": 71,
+            "right": 437.99560546875,
+            "bottom": 279
+          },
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ]
+        }
+      ],
+      "offscreenScrollText": [
+        {
+          "value": "10",
+          "rect": {
+            "x": 47.8828125,
+            "y": 335.875,
+            "width": 12.46875,
+            "height": 14,
+            "top": 335.875,
+            "right": 60.3515625,
+            "bottom": 349.875,
+            "left": 47.8828125
+          },
+          "bounds": {
+            "left": 31.0078125,
+            "top": 71,
+            "right": 133.0078125,
+            "bottom": 344
+          },
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ]
+        }
+      ],
+      "clippedOutOfViewport": [],
+      "smallTargets": [
+        {
+          "action": "ytSel",
+          "text": "3",
+          "rect": {
+            "x": 31.0078125,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 62.3515625,
+            "bottom": 316.53125,
+            "left": 31.0078125
+          },
+          "w": 31.34375,
+          "h": 31.34375,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 65.3515625,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 96.6953125,
+            "bottom": 316.53125,
+            "left": 65.3515625
+          },
+          "w": 31.34375,
+          "h": 31.34375,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "8",
+          "rect": {
+            "x": 99.6953125,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 131.0390625,
+            "bottom": 316.53125,
+            "left": 99.6953125
+          },
+          "w": 31.34375,
+          "h": 31.34375,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 31.0078125,
+            "y": 319.53125,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 319.53125,
+            "right": 62.3515625,
+            "bottom": 350.875,
+            "left": 31.0078125
+          },
+          "w": 31.34375,
+          "h": 24.46875,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "tp",
+          "text": "+1",
+          "rect": {
+            "x": 348.3203125,
+            "y": 255,
+            "width": 41.328125,
+            "height": 20,
+            "top": 255,
+            "right": 389.6484375,
+            "bottom": 275,
+            "left": 348.3203125
+          },
+          "w": 41.328125,
+          "h": 20,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tp",
+          "text": "+5",
+          "rect": {
+            "x": 392.6484375,
+            "y": 255,
+            "width": 41.34375,
+            "height": 20,
+            "top": 255,
+            "right": 433.9921875,
+            "bottom": 275,
+            "left": 392.6484375
+          },
+          "w": 41.34375,
+          "h": 20,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytAuto",
+          "text": "AUTO LAYOUT",
+          "rect": {
+            "x": 148.0078125,
+            "y": 308,
+            "width": 92.984375,
+            "height": 33,
+            "top": 308,
+            "right": 240.9921875,
+            "bottom": 341,
+            "left": 148.0078125
+          },
+          "w": 92.984375,
+          "h": 33,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "skv",
+          "text": "SPECIALIZATION",
+          "rect": {
+            "x": 243.9921875,
+            "y": 308,
+            "width": 93,
+            "height": 33,
+            "top": 308,
+            "right": 336.9921875,
+            "bottom": 341,
+            "left": 243.9921875
+          },
+          "w": 93,
+          "h": 33,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "skillReset",
+          "text": "RESET",
+          "rect": {
+            "x": 339.9921875,
+            "y": 308,
+            "width": 93,
+            "height": 33,
+            "top": 308,
+            "right": 432.9921875,
+            "bottom": 341,
+            "left": 339.9921875
+          },
+          "w": 93,
+          "h": 33,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": false
+        }
+      ],
+      "clippedTargets": [
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 31.0078125,
+            "y": 319.53125,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 319.53125,
+            "right": 62.3515625,
+            "bottom": 350.875,
+            "left": 31.0078125
+          },
+          "w": 31.34375,
+          "h": 24.46875,
+          "hit": true,
+          "clips": [
+            "yt-left",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "ytSel",
+          "text": "0",
+          "rect": {
+            "x": 137.9453125,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 181.9453125,
+            "bottom": 138.890625,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 197.7109375,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 241.7109375,
+            "bottom": 138.890625,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "15",
+          "rect": {
+            "x": 197.7109375,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 241.7109375,
+            "bottom": 168.6875,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "25",
+          "rect": {
+            "x": 137.9453125,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 181.9453125,
+            "bottom": 168.6875,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "30",
+          "rect": {
+            "x": 137.9453125,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 181.9453125,
+            "bottom": 198.5,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "40",
+          "rect": {
+            "x": 197.7109375,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 241.7109375,
+            "bottom": 198.5,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "45",
+          "rect": {
+            "x": 197.7109375,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 241.7109375,
+            "bottom": 228.296875,
+            "left": 197.7109375
+          },
+          "w": 38.95670572916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "55",
+          "rect": {
+            "x": 137.9453125,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 181.9453125,
+            "bottom": 228.296875,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "57",
+          "rect": {
+            "x": 137.9453125,
+            "y": 214.09375,
+            "width": 44,
+            "height": 44,
+            "top": 214.09375,
+            "right": 181.9453125,
+            "bottom": 258.09375,
+            "left": 137.9453125
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 238.6015625,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 282.6015625,
+            "bottom": 148.828125,
+            "left": 238.6015625
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "15",
+          "rect": {
+            "x": 298.3671875,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 342.3671875,
+            "bottom": 148.828125,
+            "left": 298.3671875
+          },
+          "w": 38.956705729166686,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "20",
+          "rect": {
+            "x": 298.3671875,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 342.3671875,
+            "bottom": 198.5,
+            "left": 298.3671875
+          },
+          "w": 38.956705729166686,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "35",
+          "rect": {
+            "x": 238.6015625,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 282.6015625,
+            "bottom": 198.5,
+            "left": 238.6015625
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "45",
+          "rect": {
+            "x": 238.6015625,
+            "y": 204.15625,
+            "width": 44,
+            "height": 44,
+            "top": 204.15625,
+            "right": 282.6015625,
+            "bottom": 248.15625,
+            "left": 238.6015625
+          },
+          "w": 38.94108072916666,
+          "h": 44,
+          "hit": false,
+          "clips": [
+            "yt-tree shut",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "5",
+          "rect": {
+            "x": 339.2578125,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 383.2578125,
+            "bottom": 161.25,
+            "left": 339.2578125
+          },
+          "w": 38.94091796875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "10",
+          "rect": {
+            "x": 399.0390625,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 443.0390625,
+            "bottom": 161.25,
+            "left": 399.0390625
+          },
+          "w": 38.95654296875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "15",
+          "rect": {
+            "x": 399.0390625,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 443.0390625,
+            "bottom": 235.75,
+            "left": 399.0390625
+          },
+          "w": 38.95654296875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "ytSel",
+          "text": "28",
+          "rect": {
+            "x": 339.2578125,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 383.2578125,
+            "bottom": 235.75,
+            "left": 339.2578125
+          },
+          "w": 38.94091796875,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "yt-tree ",
+            "page",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "skill",
+          "text": "REMOVE FROM LOADOUT",
+          "rect": {
+            "x": 455.9921875,
+            "y": 298.359375,
+            "width": 172,
+            "height": 54,
+            "top": 298.359375,
+            "right": 627.9921875,
+            "bottom": 352.359375,
+            "left": 455.9921875
+          },
+          "w": 172,
+          "h": 45.640625,
+          "hit": true,
+          "clips": [
+            "yt-det",
+            "page",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "leak": []
+    },
+    "extra": {
+      "targets": [
+        {
+          "index": 0,
+          "text": [],
+          "id": "",
+          "a": "closeWin",
+          "label": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 667,
+            "height": 375,
+            "top": 0,
+            "right": 667,
+            "bottom": 375,
+            "left": 0
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 1,
+          "text": [
+            {
+              "x": 622.9921875,
+              "y": 42,
+              "width": 0,
+              "height": 0,
+              "top": 42,
+              "right": 622.9921875,
+              "bottom": 42,
+              "left": 622.9921875
+            }
+          ],
+          "id": "",
+          "a": "closeWin",
+          "label": "✕",
+          "rect": {
+            "x": 600.9921875,
+            "y": 20,
+            "width": 44,
+            "height": 44,
+            "top": 20,
+            "right": 644.9921875,
+            "bottom": 64,
+            "left": 600.9921875
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 2,
+          "text": [],
+          "id": "",
+          "a": "tab",
+          "label": "Character",
+          "rect": {
+            "x": 31.0078125,
+            "y": 26,
+            "width": 83.890625,
+            "height": 44,
+            "top": 26,
+            "right": 114.8984375,
+            "bottom": 70,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 3,
+          "text": [],
+          "id": "",
+          "a": "tab",
+          "label": "Skill (83)",
+          "rect": {
+            "x": 117.8984375,
+            "y": 26,
+            "width": 72.109375,
+            "height": 44,
+            "top": 26,
+            "right": 190.0078125,
+            "bottom": 70,
+            "left": 117.8984375
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 4,
+          "text": [],
+          "id": "",
+          "a": "tab",
+          "label": "Title",
+          "rect": {
+            "x": 193.0078125,
+            "y": 26,
+            "width": 48.046875,
+            "height": 44,
+            "top": 26,
+            "right": 241.0546875,
+            "bottom": 70,
+            "left": 193.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 5,
+          "text": [],
+          "id": "",
+          "a": "ytCls",
+          "label": "Warrior\nLv. 53",
+          "rect": {
+            "x": 31.0078125,
+            "y": 71,
+            "width": 100,
+            "height": 44,
+            "top": 71,
+            "right": 131.0078125,
+            "bottom": 115,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 6,
+          "text": [],
+          "id": "",
+          "a": "ytCls",
+          "label": "Assassin\nPreview",
+          "rect": {
+            "x": 31.0078125,
+            "y": 119,
+            "width": 100,
+            "height": 44,
+            "top": 119,
+            "right": 131.0078125,
+            "bottom": 163,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 7,
+          "text": [],
+          "id": "",
+          "a": "ytCls",
+          "label": "Healer\nPreview",
+          "rect": {
+            "x": 31.0078125,
+            "y": 167,
+            "width": 100,
+            "height": 44,
+            "top": 167,
+            "right": 131.0078125,
+            "bottom": 211,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 8,
+          "text": [],
+          "id": "",
+          "a": "ytCls",
+          "label": "Mage\nPreview",
+          "rect": {
+            "x": 31.0078125,
+            "y": 215,
+            "width": 100,
+            "height": 44,
+            "top": 215,
+            "right": 131.0078125,
+            "bottom": 259,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 9,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "3",
+          "rect": {
+            "x": 31.0078125,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 62.3515625,
+            "bottom": 316.53125,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 10,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "5",
+          "rect": {
+            "x": 65.3515625,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 96.6953125,
+            "bottom": 316.53125,
+            "left": 65.3515625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 11,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "8",
+          "rect": {
+            "x": 99.6953125,
+            "y": 285.1875,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 285.1875,
+            "right": 131.0390625,
+            "bottom": 316.53125,
+            "left": 99.6953125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 12,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "10",
+          "rect": {
+            "x": 31.0078125,
+            "y": 319.53125,
+            "width": 31.34375,
+            "height": 31.34375,
+            "top": 319.53125,
+            "right": 62.3515625,
+            "bottom": 350.875,
+            "left": 31.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 13,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "0",
+          "rect": {
+            "x": 137.9453125,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 181.9453125,
+            "bottom": 138.890625,
+            "left": 137.9453125
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 14,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "5",
+          "rect": {
+            "x": 167.8359375,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 211.8359375,
+            "bottom": 138.890625,
+            "left": 167.8359375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 15,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "10",
+          "rect": {
+            "x": 197.7109375,
+            "y": 94.890625,
+            "width": 44,
+            "height": 44,
+            "top": 94.890625,
+            "right": 241.7109375,
+            "bottom": 138.890625,
+            "left": 197.7109375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 16,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "15",
+          "rect": {
+            "x": 197.7109375,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 241.7109375,
+            "bottom": 168.6875,
+            "left": 197.7109375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 17,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "20",
+          "rect": {
+            "x": 167.8359375,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 211.8359375,
+            "bottom": 168.6875,
+            "left": 167.8359375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 18,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "25",
+          "rect": {
+            "x": 137.9453125,
+            "y": 124.6875,
+            "width": 44,
+            "height": 44,
+            "top": 124.6875,
+            "right": 181.9453125,
+            "bottom": 168.6875,
+            "left": 137.9453125
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 19,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "30",
+          "rect": {
+            "x": 137.9453125,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 181.9453125,
+            "bottom": 198.5,
+            "left": 137.9453125
+          },
+          "hit": false,
+          "coveredBy": "SPAN"
+        },
+        {
+          "index": 20,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "35",
+          "rect": {
+            "x": 167.8359375,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 211.8359375,
+            "bottom": 198.5,
+            "left": 167.8359375
+          },
+          "hit": false,
+          "coveredBy": "SPAN"
+        },
+        {
+          "index": 21,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "40",
+          "rect": {
+            "x": 197.7109375,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 241.7109375,
+            "bottom": 198.5,
+            "left": 197.7109375
+          },
+          "hit": false,
+          "coveredBy": "SPAN"
+        },
+        {
+          "index": 22,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "45",
+          "rect": {
+            "x": 197.7109375,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 241.7109375,
+            "bottom": 228.296875,
+            "left": 197.7109375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 23,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "50",
+          "rect": {
+            "x": 167.8359375,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 211.8359375,
+            "bottom": 228.296875,
+            "left": 167.8359375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 24,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "55",
+          "rect": {
+            "x": 137.9453125,
+            "y": 184.296875,
+            "width": 44,
+            "height": 44,
+            "top": 184.296875,
+            "right": 181.9453125,
+            "bottom": 228.296875,
+            "left": 137.9453125
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 25,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "57",
+          "rect": {
+            "x": 137.9453125,
+            "y": 214.09375,
+            "width": 44,
+            "height": 44,
+            "top": 214.09375,
+            "right": 181.9453125,
+            "bottom": 258.09375,
+            "left": 137.9453125
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 26,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "60",
+          "rect": {
+            "x": 167.8359375,
+            "y": 214.09375,
+            "width": 44,
+            "height": 44,
+            "top": 214.09375,
+            "right": 211.8359375,
+            "bottom": 258.09375,
+            "left": 167.8359375
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 27,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "5",
+          "rect": {
+            "x": 238.6015625,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 282.6015625,
+            "bottom": 148.828125,
+            "left": 238.6015625
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 28,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "10",
+          "rect": {
+            "x": 268.4921875,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 312.4921875,
+            "bottom": 148.828125,
+            "left": 268.4921875
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 29,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "15",
+          "rect": {
+            "x": 298.3671875,
+            "y": 104.828125,
+            "width": 44,
+            "height": 44,
+            "top": 104.828125,
+            "right": 342.3671875,
+            "bottom": 148.828125,
+            "left": 298.3671875
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 30,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "20",
+          "rect": {
+            "x": 298.3671875,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 342.3671875,
+            "bottom": 198.5,
+            "left": 298.3671875
+          },
+          "hit": false,
+          "coveredBy": "SPAN"
+        },
+        {
+          "index": 31,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "30",
+          "rect": {
+            "x": 268.4921875,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 312.4921875,
+            "bottom": 198.5,
+            "left": 268.4921875
+          },
+          "hit": false,
+          "coveredBy": "SPAN"
+        },
+        {
+          "index": 32,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "35",
+          "rect": {
+            "x": 238.6015625,
+            "y": 154.5,
+            "width": 44,
+            "height": 44,
+            "top": 154.5,
+            "right": 282.6015625,
+            "bottom": 198.5,
+            "left": 238.6015625
+          },
+          "hit": false,
+          "coveredBy": "SPAN"
+        },
+        {
+          "index": 33,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "45",
+          "rect": {
+            "x": 238.6015625,
+            "y": 204.15625,
+            "width": 44,
+            "height": 44,
+            "top": 204.15625,
+            "right": 282.6015625,
+            "bottom": 248.15625,
+            "left": 238.6015625
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 34,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "60",
+          "rect": {
+            "x": 268.4921875,
+            "y": 204.15625,
+            "width": 44,
+            "height": 44,
+            "top": 204.15625,
+            "right": 312.4921875,
+            "bottom": 248.15625,
+            "left": 268.4921875
+          },
+          "hit": false,
+          "coveredBy": "yt-shut"
+        },
+        {
+          "index": 35,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "5",
+          "rect": {
+            "x": 339.2578125,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 383.2578125,
+            "bottom": 161.25,
+            "left": 339.2578125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 36,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "8",
+          "rect": {
+            "x": 369.1484375,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 413.1484375,
+            "bottom": 161.25,
+            "left": 369.1484375
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 37,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "10",
+          "rect": {
+            "x": 399.0390625,
+            "y": 117.25,
+            "width": 44,
+            "height": 44,
+            "top": 117.25,
+            "right": 443.0390625,
+            "bottom": 161.25,
+            "left": 399.0390625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 38,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "15",
+          "rect": {
+            "x": 399.0390625,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 443.0390625,
+            "bottom": 235.75,
+            "left": 399.0390625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 39,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "20",
+          "rect": {
+            "x": 369.1484375,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 413.1484375,
+            "bottom": 235.75,
+            "left": 369.1484375
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 40,
+          "text": [],
+          "id": "",
+          "a": "ytSel",
+          "label": "28",
+          "rect": {
+            "x": 339.2578125,
+            "y": 191.75,
+            "width": 44,
+            "height": 44,
+            "top": 191.75,
+            "right": 383.2578125,
+            "bottom": 235.75,
+            "left": 339.2578125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 41,
+          "text": [
+            {
+              "x": 362.7734375,
+              "y": 258,
+              "width": 12.40625,
+              "height": 14,
+              "top": 258,
+              "right": 375.1796875,
+              "bottom": 272,
+              "left": 362.7734375
+            }
+          ],
+          "id": "",
+          "a": "tp",
+          "label": "+1",
+          "rect": {
+            "x": 348.3203125,
+            "y": 255,
+            "width": 41.328125,
+            "height": 20,
+            "top": 255,
+            "right": 389.6484375,
+            "bottom": 275,
+            "left": 348.3203125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 42,
+          "text": [
+            {
+              "x": 406.0546875,
+              "y": 258,
+              "width": 14.515625,
+              "height": 14,
+              "top": 258,
+              "right": 420.5703125,
+              "bottom": 272,
+              "left": 406.0546875
+            }
+          ],
+          "id": "",
+          "a": "tp",
+          "label": "+5",
+          "rect": {
+            "x": 392.6484375,
+            "y": 255,
+            "width": 41.34375,
+            "height": 20,
+            "top": 255,
+            "right": 433.9921875,
+            "bottom": 275,
+            "left": 392.6484375
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 43,
+          "text": [
+            {
+              "x": 153.0703125,
+              "y": 317,
+              "width": 82.875,
+              "height": 15,
+              "top": 317,
+              "right": 235.9453125,
+              "bottom": 332,
+              "left": 153.0703125
+            }
+          ],
+          "id": "",
+          "a": "ytAuto",
+          "label": "AUTO LAYOUT",
+          "rect": {
+            "x": 148.0078125,
+            "y": 308,
+            "width": 92.984375,
+            "height": 33,
+            "top": 308,
+            "right": 240.9921875,
+            "bottom": 341,
+            "left": 148.0078125
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 44,
+          "text": [
+            {
+              "x": 242.2578125,
+              "y": 317,
+              "width": 96.484375,
+              "height": 15,
+              "top": 317,
+              "right": 338.7421875,
+              "bottom": 332,
+              "left": 242.2578125
+            }
+          ],
+          "id": "",
+          "a": "skv",
+          "label": "SPECIALIZATION",
+          "rect": {
+            "x": 243.9921875,
+            "y": 308,
+            "width": 93,
+            "height": 33,
+            "top": 308,
+            "right": 336.9921875,
+            "bottom": 341,
+            "left": 243.9921875
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 45,
+          "text": [
+            {
+              "x": 368.6796875,
+              "y": 317,
+              "width": 35.625,
+              "height": 15,
+              "top": 317,
+              "right": 404.3046875,
+              "bottom": 332,
+              "left": 368.6796875
+            }
+          ],
+          "id": "",
+          "a": "skillReset",
+          "label": "RESET",
+          "rect": {
+            "x": 339.9921875,
+            "y": 308,
+            "width": 93,
+            "height": 33,
+            "top": 308,
+            "right": 432.9921875,
+            "bottom": 341,
+            "left": 339.9921875
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 46,
+          "text": [
+            {
+              "x": 498.5078125,
+              "y": 310.359375,
+              "width": 86.953125,
+              "height": 15,
+              "top": 310.359375,
+              "right": 585.4609375,
+              "bottom": 325.359375,
+              "left": 498.5078125
+            },
+            {
+              "x": 512.4765625,
+              "y": 325.359375,
+              "width": 59.015625,
+              "height": 15,
+              "top": 325.359375,
+              "right": 571.4921875,
+              "bottom": 340.359375,
+              "left": 512.4765625
+            }
+          ],
+          "id": "",
+          "a": "skill",
+          "label": "REMOVE FROM LOADOUT",
+          "rect": {
+            "x": 455.9921875,
+            "y": 298.359375,
+            "width": 172,
+            "height": 54,
+            "top": 298.359375,
+            "right": 627.9921875,
+            "bottom": 352.359375,
+            "left": 455.9921875
+          },
+          "hit": true,
+          "coveredBy": null
+        }
+      ],
+      "overlap": [
+        {
+          "a": "ytSel",
+          "b": "ytSel",
+          "labels": [
+            "5",
+            "8"
+          ],
+          "action": 620.8125,
+          "label": 0
+        },
+        {
+          "a": "ytSel",
+          "b": "ytSel",
+          "labels": [
+            "8",
+            "10"
+          ],
+          "action": 620.8125,
+          "label": 0
+        },
+        {
+          "a": "ytSel",
+          "b": "ytSel",
+          "labels": [
+            "15",
+            "20"
+          ],
+          "action": 620.8125,
+          "label": 0
+        },
+        {
+          "a": "ytSel",
+          "b": "ytSel",
+          "labels": [
+            "20",
+            "28"
+          ],
+          "action": 620.8125,
+          "label": 0
+        }
+      ],
+      "scroll": [
+        {
+          "index": 0,
+          "id": "",
+          "cls": "yt-left",
+          "rect": {
+            "x": 30.0078125,
+            "y": 70,
+            "width": 104,
+            "height": 275,
+            "top": 70,
+            "right": 134.0078125,
+            "bottom": 345,
+            "left": 30.0078125
+          },
+          "top": 0,
+          "left": 0,
+          "scrollWidth": 102,
+          "width": 102,
+          "scrollHeight": 280,
+          "height": 273,
+          "axis": "y"
+        },
+        {
+          "index": 1,
+          "id": "",
+          "cls": "yt-det",
+          "rect": {
+            "x": 446.9921875,
+            "y": 70,
+            "width": 190,
+            "height": 275,
+            "top": 70,
+            "right": 636.9921875,
+            "bottom": 345,
+            "left": 446.9921875
+          },
+          "top": 0,
+          "left": 0,
+          "scrollWidth": 188,
+          "width": 188,
+          "scrollHeight": 289,
+          "height": 273,
+          "axis": "y"
+        }
+      ],
+      "images": [
+        {
+          "src": "blob:http://127.0.0.1:37545/ee3f8831-5ef0-402e-8215-89d2fea254ba",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/0d9ccabc-1808-467c-ae95-4026bebcbf27",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/4b8db521-acb6-4d0e-9364-edeb10e5f3c3",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/39b4ce45-42bb-47a6-bfb8-0cbd509056c2",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/2d785515-3478-4e41-8eb5-d96cee73eb66",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/2d785515-3478-4e41-8eb5-d96cee73eb66",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/85efeb05-3aa0-43bb-8ace-49c81d3d37d4",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/e5276306-2b5c-4457-b118-5807e7ae3d64",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/c0b95d66-5eae-4929-9a79-77d9f5667ef1",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/84eb1b1c-29b9-45d4-b202-dfd4232e733a",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/79247e88-644f-4761-bf63-02f59e4e7a47",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/3dc6c75e-206e-43ec-93c1-01c4d7dc6f06",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/86d3159e-fa86-4a16-97fe-6bcfd51771cf",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/86fe9d06-357e-49af-85ea-0f74a88e0196",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/c7069e8e-83a2-43f0-988b-8374a89eb57c",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/506a497c-59bd-43d4-8b34-74ae85004abf",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/d3183744-20ca-4447-bf17-0272ea5dbd49",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/1f362351-eae9-4672-bfc1-010158e7256f",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/515b75fd-8ed2-41bd-82b0-07484c45ddc8",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/c944c58d-30d1-487a-b952-85f5308f994e",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/c944c58d-30d1-487a-b952-85f5308f994e",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/5232ecc5-cf9f-4361-829e-b26a3f41c88d",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/87eeb13b-d695-4fc9-8e29-1208258a7b22",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/32dad252-e6a3-41c4-8538-ece09035cb81",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/572188fb-b18c-4ccd-8bcd-feee644294d5",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/b53e6436-17cd-4076-99f3-1756310233b7",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/fd6140a0-b02e-4efa-a888-b7f977bbaa75",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/b341f894-8238-4348-9c8b-ea1b0b8fd067",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/32e5ba5c-cf2c-4e27-bdb6-8b6f5bc9a4e6",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/32e5ba5c-cf2c-4e27-bdb6-8b6f5bc9a4e6",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/072af5dc-fa65-46ae-bba0-f8c9a1c5a1c6",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/eebb9586-c6f4-429f-a3c8-7eea43a6959c",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/e1b1dfcf-0dd1-4f39-a5ef-0f2eb39d5868",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/8791f9a3-2215-4547-8b31-31b720d5db94",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/2e2407f6-a005-4eed-a886-2956f4e444c2",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/0100d19c-5ad8-4ea7-b3e1-ee6c106e5ba2",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/32e5ba5c-cf2c-4e27-bdb6-8b6f5bc9a4e6",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/ee3f8831-5ef0-402e-8215-89d2fea254ba",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/0d9ccabc-1808-467c-ae95-4026bebcbf27",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/4b8db521-acb6-4d0e-9364-edeb10e5f3c3",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/39b4ce45-42bb-47a6-bfb8-0cbd509056c2",
+          "complete": true,
+          "w": 112
+        },
+        {
+          "src": "blob:http://127.0.0.1:37545/ee3f8831-5ef0-402e-8215-89d2fea254ba",
+          "complete": true,
+          "w": 112
+        }
+      ],
+      "rot": false,
+      "headline": "Skill",
+      "text": "Skill\nAres · Lv. 53\n✕\nCharacter\nSkill (83)\nTitle\nWarrior\nLv. 53\nAssassin\nPreview\nHealer\nPreview\nMage\nPreview\nBasic skills\n3\n5\n8\n10\nAssault\n0/60\n0\n5\n10\n15\n20\n25\n30\n35\n40\n45\n50\n55\n57\n60\nAssault specialization only\n+1\n+5\nBulwark\n0/60\n5\n10\n15\n20\n30\n35\n45\n60\nTank specialization only\n+1\n+5\nRage\n5/60\n5\n8\n10\n15\n20\n28\n+1\n+5\nSkill Points:\n83\nAUTO LAYOUT\nSPECIALIZATION\nRESET\nStroke\nIn loadout\n\nOne enemy: Attack × 0.7 damage; 20% chance of Stun for 1 turn. Cooldown 2 turns.\n\nInfo\nType\nActive\nTarget\nOne enemy\nMana Cost\n40\nCooldown\n2 turns\nOpening\nlevel 3\nREMOVE FROM LOADOUT",
+      "tab": "skill"
+    },
+    "scroll": {
+      "applicable": true,
+      "pane": {
+        "index": 0,
+        "id": "",
+        "cls": "yt-left",
+        "rect": {
+          "x": 30.0078125,
+          "y": 70,
+          "width": 104,
+          "height": 275,
+          "top": 70,
+          "right": 134.0078125,
+          "bottom": 345,
+          "left": 30.0078125
+        },
+        "top": 0,
+        "left": 0,
+        "scrollWidth": 102,
+        "width": 102,
+        "scrollHeight": 280,
+        "height": 273,
+        "axis": "y"
+      },
+      "after": {
+        "index": 0,
+        "id": "",
+        "cls": "yt-left",
+        "rect": {
+          "x": 30.0078125,
+          "y": 70,
+          "width": 104,
+          "height": 275,
+          "top": 70,
+          "right": 134.0078125,
+          "bottom": 345,
+          "left": 30.0078125
+        },
+        "top": 6,
+        "left": 0,
+        "scrollWidth": 102,
+        "width": 102,
+        "scrollHeight": 280,
+        "height": 273,
+        "axis": "y"
+      },
+      "back": {
+        "index": 0,
+        "id": "",
+        "cls": "yt-left",
+        "rect": {
+          "x": 30.0078125,
+          "y": 70,
+          "width": 104,
+          "height": 275,
+          "top": 70,
+          "right": 134.0078125,
+          "bottom": 345,
+          "left": 30.0078125
+        },
+        "top": 0,
+        "left": 0,
+        "scrollWidth": 102,
+        "width": 102,
+        "scrollHeight": 280,
+        "height": 273,
+        "axis": "y"
+      },
+      "moved": true,
+      "returned": true
+    },
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": false,
+      "mandatoryTargetsClipped": false,
+      "relevantTextUncut": false,
+      "actionOverlap": false,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false
+    },
+    "effectiveBelow44": [
+      {
+        "action": "ytSel",
+        "text": "5",
+        "rect": {
+          "x": 339.2578125,
+          "y": 117.25,
+          "width": 44,
+          "height": 44,
+          "top": 117.25,
+          "right": 383.2578125,
+          "bottom": 161.25,
+          "left": 339.2578125
+        },
+        "w": 38.94091796875,
+        "h": 44,
+        "hit": true,
+        "clips": [
+          "yt-tree ",
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "ytSel",
+        "text": "10",
+        "rect": {
+          "x": 399.0390625,
+          "y": 117.25,
+          "width": 44,
+          "height": 44,
+          "top": 117.25,
+          "right": 443.0390625,
+          "bottom": 161.25,
+          "left": 399.0390625
+        },
+        "w": 38.95654296875,
+        "h": 44,
+        "hit": true,
+        "clips": [
+          "yt-tree ",
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "ytSel",
+        "text": "15",
+        "rect": {
+          "x": 399.0390625,
+          "y": 191.75,
+          "width": 44,
+          "height": 44,
+          "top": 191.75,
+          "right": 443.0390625,
+          "bottom": 235.75,
+          "left": 399.0390625
+        },
+        "w": 38.95654296875,
+        "h": 44,
+        "hit": true,
+        "clips": [
+          "yt-tree ",
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "ytSel",
+        "text": "28",
+        "rect": {
+          "x": 339.2578125,
+          "y": 191.75,
+          "width": 44,
+          "height": 44,
+          "top": 191.75,
+          "right": 383.2578125,
+          "bottom": 235.75,
+          "left": 339.2578125
+        },
+        "w": 38.94091796875,
+        "h": 44,
+        "hit": true,
+        "clips": [
+          "yt-tree ",
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "tp",
+        "text": "+1",
+        "rect": {
+          "x": 348.3203125,
+          "y": 255,
+          "width": 41.328125,
+          "height": 20,
+          "top": 255,
+          "right": 389.6484375,
+          "bottom": 275,
+          "left": 348.3203125
+        },
+        "w": 41.328125,
+        "h": 20,
+        "hit": true,
+        "clips": [
+          "yt-tree ",
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "tp",
+        "text": "+5",
+        "rect": {
+          "x": 392.6484375,
+          "y": 255,
+          "width": 41.34375,
+          "height": 20,
+          "top": 255,
+          "right": 433.9921875,
+          "bottom": 275,
+          "left": 392.6484375
+        },
+        "w": 41.34375,
+        "h": 20,
+        "hit": true,
+        "clips": [
+          "yt-tree ",
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "ytAuto",
+        "text": "AUTO LAYOUT",
+        "rect": {
+          "x": 148.0078125,
+          "y": 308,
+          "width": 92.984375,
+          "height": 33,
+          "top": 308,
+          "right": 240.9921875,
+          "bottom": 341,
+          "left": 148.0078125
+        },
+        "w": 92.984375,
+        "h": 33,
+        "hit": true,
+        "clips": [
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "skv",
+        "text": "SPECIALIZATION",
+        "rect": {
+          "x": 243.9921875,
+          "y": 308,
+          "width": 93,
+          "height": 33,
+          "top": 308,
+          "right": 336.9921875,
+          "bottom": 341,
+          "left": 243.9921875
+        },
+        "w": 93,
+        "h": 33,
+        "hit": true,
+        "clips": [
+          "page",
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "action": "skillReset",
+        "text": "RESET",
+        "rect": {
+          "x": 339.9921875,
+          "y": 308,
+          "width": 93,
+          "height": 33,
+          "top": 308,
+          "right": 432.9921875,
+          "bottom": 341,
+          "left": 339.9921875
+        },
+        "w": 93,
+        "h": 33,
+        "hit": true,
+        "clips": [
+          "page",
+          "game"
+        ],
+        "scroll": false
+      }
+    ]
+  },
+  "av": {
+    "events": 31,
+    "timeline": 0,
+    "frames": 0,
+    "audio": null,
+    "matchedIntro": 1
+  },
+  "effectiveCaptureSha": "9387ae21085e3355e00141a449805b55f818513a987e1f1a32fe8ec2c7c8dae3",
+  "status": "REVIEW"
+}

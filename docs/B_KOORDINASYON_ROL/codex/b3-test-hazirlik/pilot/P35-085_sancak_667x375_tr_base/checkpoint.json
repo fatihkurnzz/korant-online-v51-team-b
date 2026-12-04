@@ -1,0 +1,11 @@
+{
+  "inputSha": "f27a1acc2ee9d7027d3b2683afaecea1ecbd3c09fdecaee927ed3a6b6503195b",
+  "mode": "PILOT",
+  "status": "REVIEW",
+  "files": {
+    "av.json": "84398cd745ced2f5a457687edfa1048ffb80a870dba08dd28ebd570826780bd1",
+    "battle-banner.png": "7077238d448a9a022bb7709c75700f3772b70685023bc680174c14d6ec15f2ac",
+    "measurement.json": "0bbe59ce338caa8bab28283c11788339c91ac10ed36185e5dfa70f3b37e71c2b",
+    "screen.png": "caf5b9f2be3049bf201693fe1890a6441b124fbba336bbc5b2de541566f0bbcb"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "inputSha": "439eb59f3861b9036f757dcb359504ff76d5e95c0708e55b46625f1559f47b2b",
+  "mode": "PILOT",
+  "status": "REVIEW",
+  "files": {
+    "av.json": "801bd2f2dc6bd01b1d88092081f6eec317f25cee014a43bc14eafa9019db136f",
+    "measurement.json": "ef7052eb53a5d32ad93c71e533c14d89045a83635105978ffed7c81b3610f1ce",
+    "screen.png": "570760cbe4163dafdb7b978a3289292578503dc53385da8feca88ac6d4f504a5"
+  }
+}

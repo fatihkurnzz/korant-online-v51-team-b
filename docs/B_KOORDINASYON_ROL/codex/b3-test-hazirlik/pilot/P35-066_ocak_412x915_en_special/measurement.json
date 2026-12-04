@@ -1,0 +1,316 @@
+{
+  "input": {
+    "cell": {
+      "id": "P35-066",
+      "family": "Ortak_Yukleme",
+      "wave": 3,
+      "faction": "ocak",
+      "size": "412x915",
+      "language": "en",
+      "state": "special",
+      "kind": "OZEL",
+      "dpr": 1,
+      "history": null
+    },
+    "route": {
+      "opening": "loading",
+      "root": "#loading:not(.ready)",
+      "marker": ".ld-bar"
+    },
+    "mode": "PILOT",
+    "av": false,
+    "avSeconds": 0,
+    "candidate": "2b09488ebbae855ccb7f0b495e5de31b09daec01",
+    "sourceTree": "0a78302ad301b5aeda7c78d28c68ee616074c6c0",
+    "publication": "da0efcc65d3353d82f4f75af5199363b7b2b4908261f626f3cf513f78aad9246",
+    "fixture": "72dbfa219be9b856dc4ff2a180c61db7fae7784fa1b327ce1973fccf6859a28b",
+    "runtime": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "binary": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "platform": "linux",
+      "arch": "x64",
+      "chromium": "156.0.8078.79"
+    },
+    "code": {
+      "av.mjs": "53920623845f59f0f4d21e21e6ee953eeaa17c836e3971195b451db48f776038",
+      "browser-flow.mjs": "f7a3f10ddbab1592c13c6a346f869e405089d0002359a60297360b9751fec412",
+      "fixtures.mjs": "2236aae1e36208e3e483453e8cd16d88ce44c0de233fcfb16650e626e24d4c41",
+      "ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9",
+      "kapsam.json": "8551105130c08bded65ec1b57b7f91686bb351734a021c7a4e1942309c06d9a3",
+      "measure.mjs": "59a09b4c2b06f2fde5b3a2b78e1b7328cc10a1be3c2040c2d3ef4c65830af307",
+      "routes.mjs": "9a6365126b777a2386172e73f0de038ede078bd7a38bbe4fc7462489a3e4b286",
+      "run.mjs": "59b5e92d87ef0bea402e16a9a51bbe38572f6b18bd5117a6ca97d6005859cb91",
+      "transport.mjs": "8815c0c57f506757b1a589109532be6ca74965144f61f17d2a91eaf3aa6c817b",
+      "upstream/dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "upstream/geometry.cjs": "63e87619f9a984591d45db1fa233c0708b6bae06bee4d40ebc5b5db07c634e89"
+    }
+  },
+  "inputSha": "439eb59f3861b9036f757dcb359504ff76d5e95c0708e55b46625f1559f47b2b",
+  "checks": {
+    "portraitNegative": true,
+    "hitArea44": true,
+    "mandatoryTargetsClipped": true,
+    "relevantTextUncut": true,
+    "actionOverlap": true,
+    "imagesLoaded": true,
+    "scrollResponded": true,
+    "languageNeedsReview": false,
+    "viewportRotation": true,
+    "effectiveActionsObserved": true,
+    "realTouchAfterLaunch": false,
+    "trustedTouch": false,
+    "observedLanguage": false,
+    "routeHasComparison": true
+  },
+  "steps": [],
+  "errors": [],
+  "assets": {
+    "/index.html": {
+      "status": 200,
+      "sha256": "6fd124bb9d6c4fa9c9395e09c4dacf5eefc48b5302cc6df6feb3f55c3721d88f"
+    },
+    "/css/pk-stil-2e783a9591.css": {
+      "status": 200,
+      "sha256": "2e783a9591e4748db71d5dbe2bf3fda3ca501e7f5837f7f1340035da3c184e3c"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/js/i18n/en-ui.js": {
+      "status": 200,
+      "sha256": "9df28ea8deaf01387d525e6ec8247e2f3e9db933303f163fdd58709c25d0059b"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/js/i18n/en-content.js": {
+      "status": 200,
+      "sha256": "2f8bbfb876b70f38887d647536749e1058a49ee48defb412f9cb2c71ecb4a847"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    }
+  },
+  "blockedRequests": [],
+  "opened": {},
+  "identity": {
+    "language": "",
+    "viewport": [
+      412,
+      915
+    ],
+    "rot": true,
+    "place": "",
+    "time": 891
+  },
+  "measurement": {
+    "report": {
+      "found": true,
+      "rot": true,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 412,
+        "bottom": 915
+      },
+      "actions": [],
+      "textClipped": [],
+      "offscreenScrollText": [],
+      "clippedOutOfViewport": [],
+      "smallTargets": [],
+      "clippedTargets": [],
+      "leak": [],
+      "negativeControl": {
+        "bodyTransform": "matrix(0, 1, -1, 0, 412, 0)",
+        "inside": {
+          "rect": {
+            "x": 285,
+            "y": 105,
+            "width": 10,
+            "height": 4,
+            "top": 105,
+            "right": 295,
+            "bottom": 109,
+            "left": 285
+          },
+          "bounds": {
+            "left": 0,
+            "top": 102,
+            "right": 412,
+            "bottom": 220
+          },
+          "clips": [
+            {
+              "element": "",
+              "ox": "clip",
+              "oy": "visible",
+              "border": {
+                "x": 220,
+                "y": 90,
+                "width": 102,
+                "height": 142,
+                "top": 90,
+                "right": 322,
+                "bottom": 232,
+                "left": 220
+              },
+              "pad": {
+                "left": 232,
+                "right": 310,
+                "top": 102,
+                "bottom": 220
+              }
+            },
+            {
+              "element": "game",
+              "ox": "hidden",
+              "oy": "hidden",
+              "border": {
+                "x": 0,
+                "y": 0,
+                "width": 412,
+                "height": 915,
+                "top": 0,
+                "right": 412,
+                "bottom": 915,
+                "left": 0
+              },
+              "pad": {
+                "left": 0,
+                "right": 412,
+                "top": 0,
+                "bottom": 915
+              }
+            }
+          ],
+          "padHit": true,
+          "borderHit": true,
+          "browserHit": true
+        },
+        "border": {
+          "rect": {
+            "x": 285,
+            "y": 96,
+            "width": 10,
+            "height": 4,
+            "top": 96,
+            "right": 295,
+            "bottom": 100,
+            "left": 285
+          },
+          "bounds": {
+            "left": 0,
+            "top": 102,
+            "right": 412,
+            "bottom": 220
+          },
+          "clips": [
+            {
+              "element": "",
+              "ox": "clip",
+              "oy": "visible",
+              "border": {
+                "x": 220,
+                "y": 90,
+                "width": 102,
+                "height": 142,
+                "top": 90,
+                "right": 322,
+                "bottom": 232,
+                "left": 220
+              },
+              "pad": {
+                "left": 232,
+                "right": 310,
+                "top": 102,
+                "bottom": 220
+              }
+            },
+            {
+              "element": "game",
+              "ox": "hidden",
+              "oy": "hidden",
+              "border": {
+                "x": 0,
+                "y": 0,
+                "width": 412,
+                "height": 915,
+                "top": 0,
+                "right": 412,
+                "bottom": 915,
+                "left": 0
+              },
+              "pad": {
+                "left": 0,
+                "right": 412,
+                "top": 0,
+                "bottom": 915
+              }
+            }
+          ],
+          "padHit": false,
+          "borderHit": true,
+          "browserHit": false
+        }
+      }
+    },
+    "extra": {
+      "targets": [],
+      "overlap": [],
+      "scroll": [],
+      "images": [],
+      "rot": true,
+      "headline": "",
+      "text": "READY\n100%\nShield absorbs incoming damage.",
+      "tab": null
+    },
+    "scroll": {
+      "applicable": false,
+      "measured": false
+    },
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": true,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": true,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false
+    },
+    "effectiveBelow44": []
+  },
+  "av": {
+    "events": 0,
+    "timeline": 0,
+    "frames": 0,
+    "audio": null,
+    "matchedIntro": 0
+  },
+  "effectiveCaptureSha": "336223ecaee7bb36c3649f770b1bcb717306324597a3d3570b1203bf0bdd558d",
+  "status": "REVIEW"
+}

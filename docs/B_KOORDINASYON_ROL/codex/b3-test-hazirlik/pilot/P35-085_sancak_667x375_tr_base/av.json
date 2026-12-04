@@ -1,0 +1,269 @@
+{
+  "players": [
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.232563,
+      "created": "2026-12-04 14:39:36.288526 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.233616,
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:37545/"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.234113,
+      "event": "kLoad",
+      "url": "blob:http://127.0.0.1:37545/509f1d9b-07c0-4bdd-bd19-cdc24ef617e2"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.26446,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.269718,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.274098,
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.26632,
+      "duration": 0.05,
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.27272,
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.273656,
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.26844,
+      "event": "kPlay"
+    },
+    {
+      "playerId": "DCABD8B18223CF82EA06C725180DAA63",
+      "cdpTime": 4848.273945,
+      "event": "kPause"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.235921,
+      "created": "2026-12-04 14:39:36.291885 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.236313,
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:37545/"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.236548,
+      "event": "kLoad",
+      "url": "http://127.0.0.1:37545/audio/intro.ogg"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.265735,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.272403,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.2693,
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.28104,
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.282636,
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.272091,
+      "event": "kPlay"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.451848,
+      "created": "2026-12-04 14:39:36.507811 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.452045,
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:37545/"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.452147,
+      "event": "kLoad",
+      "url": "http://127.0.0.1:37545/audio/v51/muzik/m01_elentha_baskent.ogg"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.816825,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.83549,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.834922,
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.878587,
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.941657,
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "50F457F6EE02077376E00D37042C3CBD",
+      "cdpTime": 4848.837042,
+      "event": "kPlay"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4852.531262,
+      "event": "kPause"
+    },
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4852.531439,
+      "event": "kWebMediaPlayerDestroyed"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.335618,
+      "created": "2026-12-04 14:39:44.391581 UTC",
+      "event": "kMediaLogCreated"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.336089,
+      "event": "kWebMediaPlayerCreated",
+      "origin_url": "http://127.0.0.1:37545/"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.336256,
+      "event": "kLoad",
+      "url": "http://127.0.0.1:37545/audio/v51/muzik/m05_pve_farm.ogg"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.644097,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kStarting"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.64648,
+      "event": "kPipelineStateChange",
+      "pipeline_state": "kPlaying"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.645703,
+      "duration": "unknown",
+      "event": "kDurationChanged"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.651274,
+      "audio_buffering_state": {
+        "state": "BUFFERING_HAVE_ENOUGH"
+      },
+      "event": "kBufferingStateChanged"
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4857.107404,
+      "event": "kBufferingStateChanged",
+      "pipeline_buffering_state": {
+        "for_suspended_start": false,
+        "state": "BUFFERING_HAVE_ENOUGH"
+      }
+    },
+    {
+      "playerId": "E7ECE76F39EF05045ED590FA703E382D",
+      "cdpTime": 4856.658056,
+      "event": "kPlay"
+    }
+  ],
+  "timeline": [],
+  "frames": [],
+  "recording": null,
+  "intro": [
+    {
+      "playerId": "391AED6698F3304C9735293551E7A6E3",
+      "cdpTime": 4848.236548,
+      "event": "kLoad",
+      "url": "http://127.0.0.1:37545/audio/intro.ogg"
+    }
+  ],
+  "timebase": null,
+  "review": "BEKLIYOR"
+}

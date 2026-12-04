@@ -1,0 +1,954 @@
+{
+  "input": {
+    "cell": {
+      "id": "P35-076",
+      "family": "Posta",
+      "wave": 3,
+      "faction": "ocak",
+      "size": "880x406",
+      "language": "tr",
+      "state": "special",
+      "kind": "OZEL",
+      "dpr": 1,
+      "history": null
+    },
+    "route": {
+      "action": "mail",
+      "title": "Posta",
+      "args": {
+        "tab": "sys"
+      },
+      "root": "#win:not([hidden])",
+      "marker": "",
+      "fixture": "reward-mail",
+      "after": "reward-mail"
+    },
+    "mode": "PILOT",
+    "av": false,
+    "avSeconds": 0,
+    "candidate": "2b09488ebbae855ccb7f0b495e5de31b09daec01",
+    "sourceTree": "0a78302ad301b5aeda7c78d28c68ee616074c6c0",
+    "publication": "da0efcc65d3353d82f4f75af5199363b7b2b4908261f626f3cf513f78aad9246",
+    "fixture": "629280ffbcaeaefc0ca57d91efe74354cca72d326a3d2887a5a2740dcad1c7cf",
+    "runtime": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "binary": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "platform": "linux",
+      "arch": "x64",
+      "chromium": "156.0.8078.79"
+    },
+    "code": {
+      "av.mjs": "53920623845f59f0f4d21e21e6ee953eeaa17c836e3971195b451db48f776038",
+      "browser-flow.mjs": "f7a3f10ddbab1592c13c6a346f869e405089d0002359a60297360b9751fec412",
+      "fixtures.mjs": "2236aae1e36208e3e483453e8cd16d88ce44c0de233fcfb16650e626e24d4c41",
+      "ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9",
+      "kapsam.json": "8551105130c08bded65ec1b57b7f91686bb351734a021c7a4e1942309c06d9a3",
+      "measure.mjs": "59a09b4c2b06f2fde5b3a2b78e1b7328cc10a1be3c2040c2d3ef4c65830af307",
+      "routes.mjs": "9a6365126b777a2386172e73f0de038ede078bd7a38bbe4fc7462489a3e4b286",
+      "run.mjs": "59b5e92d87ef0bea402e16a9a51bbe38572f6b18bd5117a6ca97d6005859cb91",
+      "transport.mjs": "8815c0c57f506757b1a589109532be6ca74965144f61f17d2a91eaf3aa6c817b",
+      "upstream/dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "upstream/geometry.cjs": "63e87619f9a984591d45db1fa233c0708b6bae06bee4d40ebc5b5db07c634e89"
+    }
+  },
+  "inputSha": "93f456556eb208ee57ddf76feffd1a2f6d26a63c5e4f6d7de9e7061e06e27ab0",
+  "checks": {
+    "portraitNegative": true,
+    "hitArea44": false,
+    "mandatoryTargetsClipped": true,
+    "relevantTextUncut": false,
+    "actionOverlap": true,
+    "imagesLoaded": true,
+    "scrollResponded": true,
+    "languageNeedsReview": false,
+    "viewportRotation": true,
+    "effectiveActionsObserved": true,
+    "realTouchAfterLaunch": true,
+    "trustedTouch": true,
+    "observedLanguage": true,
+    "routeHasComparison": true
+  },
+  "steps": [
+    {
+      "type": "touch",
+      "selector": ".sv-go",
+      "x": 440,
+      "y": 375.2890625,
+      "hit": true,
+      "disabled": false,
+      "at": 3867,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 440,
+          "y": 375.2890625,
+          "at": 3885
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#tkenter",
+      "x": 745.203125,
+      "y": 375,
+      "hit": true,
+      "disabled": false,
+      "at": 6007,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 745.203125,
+          "y": 375,
+          "action": {
+            "a": "tkEnter"
+          },
+          "at": 6092
+        }
+      ]
+    },
+    {
+      "type": "state-setup",
+      "action": "mail",
+      "args": {
+        "tab": "sys"
+      }
+    },
+    {
+      "type": "touch",
+      "selector": "#win [data-a=\"mailOpen\"][data-id=\"audit-reward\"]",
+      "x": 526.5,
+      "y": 150.484375,
+      "hit": true,
+      "disabled": false,
+      "at": 7745,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 526.5,
+          "y": 150.484375,
+          "action": {
+            "a": "mailOpen",
+            "id": "audit-reward"
+          },
+          "at": 7801
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#win:not([hidden]) header .x",
+      "x": 735.3984375,
+      "y": 87.484375,
+      "hit": true,
+      "disabled": false,
+      "at": 9493,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 735.3984375,
+          "y": 87.484375,
+          "action": {
+            "a": "closeWin"
+          },
+          "at": 9517
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "assets": {
+    "/index.html": {
+      "status": 200,
+      "sha256": "6fd124bb9d6c4fa9c9395e09c4dacf5eefc48b5302cc6df6feb3f55c3721d88f"
+    },
+    "/css/pk-stil-2e783a9591.css": {
+      "status": 200,
+      "sha256": "2e783a9591e4748db71d5dbe2bf3fda3ca501e7f5837f7f1340035da3c184e3c"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    },
+    "/js/hub2d-grafik5-veri.js": {
+      "status": 200,
+      "sha256": "9b5dd0533f87b7cb714e86c3b86f19d6f59b60d53c5c9a5aaf9a0c87ebac44ab"
+    },
+    "/js/p23-anaekran-png.js": {
+      "status": 200,
+      "sha256": "bb4bf222fc2e7641ef35877cf9fbdceac1f5d989c7aacffc975e23f7c053e875"
+    },
+    "/js/p23-giris-png.js": {
+      "status": 200,
+      "sha256": "11b874b4dc0c857f1c643d21f265740d325368ddb62d78ebdcf98cde6771cdb5"
+    },
+    "/vendor/three/build/three.module.min.js": {
+      "status": 200,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    "/js/pk-oyun-3a74461a7f.js": {
+      "status": 200,
+      "sha256": "3a74461a7f4154dcd467867c52324c470738bf2f0eb7e618568c824966d99578"
+    },
+    "/js/amblem-glif-png.js": {
+      "status": 200,
+      "sha256": "294fa16e603ed1fcef6cfc020c9ffdc82b18b9fb536a643009d37f5a3cad1672"
+    },
+    "/css/pk-karakter-87dfed2f6d.css": {
+      "status": 200,
+      "sha256": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d"
+    },
+    "/img/ik/kar/sancak.warrior.f.webp": {
+      "status": 200,
+      "sha256": "9f08d6f7e728967b4c80410783e0efa489d3632a39dd608c760e7879a0dc5131"
+    },
+    "/img/ik/kar/yuz.sancak.f.0.webp": {
+      "status": 200,
+      "sha256": "d137d7812a1012b78061b9d4556d51a004249fcde1faa262bbf80cb1d96ee1dd"
+    },
+    "/img/ik/kar/yuz.sancak.f.1.webp": {
+      "status": 200,
+      "sha256": "1514c7e759defa86945c094a1876efe046771b2c6bbdb26b43cdba0c0dab62ec"
+    },
+    "/img/ik/kar/yuz.sancak.f.2.webp": {
+      "status": 200,
+      "sha256": "527c06132988a464e3d4304ecdfaa9e07b14aa3aba3d71c3c09408b2e6645576"
+    },
+    "/img/ik/kar/yuz.sancak.f.3.webp": {
+      "status": 200,
+      "sha256": "c9dd19354bde688da9edb1d73f14449edcfbba4282f0c38808dd8bae538638d7"
+    },
+    "/img/ik/kar/yuz.sancak.f.4.webp": {
+      "status": 200,
+      "sha256": "00daf6f409bf180cba9a7a992433d0dd3fcc007775a38aa5d0fb7706025cffa8"
+    },
+    "/sahneler/karakter_secim_elentha.webp": {
+      "status": 200,
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b"
+    },
+    "/js/p25-a-png.js": {
+      "status": 200,
+      "sha256": "71ffca181155b61afeb1393c61d697bb01f8ca8e0e386af134d513e343aa7685"
+    },
+    "/fonts/cinzel-latin-900-normal.woff2": {
+      "status": 200,
+      "sha256": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+    },
+    "/fonts/cinzel-latin-ext-900-normal.woff2": {
+      "status": 200,
+      "sha256": "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0"
+    },
+    "/img/portraits.json": {
+      "status": 200,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "/img/ik/kar/ocak.rogue.m.webp": {
+      "status": 200,
+      "sha256": "81e6c54023179ba5fce03a3eb47bc152eac1049558b4c2711a9b288df9bd90be"
+    },
+    "/img/ik/kar/yuz.ocak.m.1.webp": {
+      "status": 200,
+      "sha256": "10c05484398ee5e7be2cdf66b99ebf0e021f67f46cd6947a30e13e6bc61a8b47"
+    },
+    "/sahneler/karakter_secim_kragmir.webp": {
+      "status": 200,
+      "sha256": "0df90ae89617a4bbbb7be534d1f4cc8c5222801cef090eb1ca935f73fe830802"
+    },
+    "/audio/intro.ogg": {
+      "status": 200,
+      "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9"
+    },
+    "/fonts/cinzel-latin-ext-700-normal.woff2": {
+      "status": 200,
+      "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+    },
+    "/audio/v51/amb/amb_kragmir_gunduz.ogg": {
+      "status": 200,
+      "sha256": "6edccb6e0291f2b964b4b162a18aba43bafadaa3c38b4bade44e0f3b220fbde5"
+    },
+    "/audio/v51/amb/amb_hava_yagmur.ogg": {
+      "status": 200,
+      "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b"
+    },
+    "/audio/v51/muzik/m02_kragmir_baskent.ogg": {
+      "status": 200,
+      "sha256": "3c7cb8a28f607bdd7aa0129ce83da91d985ec73682dafc77adc41fa45246dea8"
+    },
+    "/sahneler/baskent_kragmir.webp": {
+      "status": 200,
+      "sha256": "9cd882fd7ce2973d9fc60b87fffcfdcd0b62d8eef556def695e0c3bb08915e6a"
+    },
+    "/img/ik/portre/rogue.ocak.webp": {
+      "status": 200,
+      "sha256": "32b742b68d8a84ac3eae163c47f6ccb57d2402f3ac1fab0f9bd8134eb611920f"
+    },
+    "/js/p23-sehir2-ocak.js": {
+      "status": 200,
+      "sha256": "43143d6fdb5c151d4b4f2ccd9a5e82397f4bdc995272f5cdc6c3442d5b39bd24"
+    },
+    "/js/v51-hud21-ocak.js": {
+      "status": 200,
+      "sha256": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f"
+    },
+    "/js/p34-katman-png.js": {
+      "status": 200,
+      "sha256": "b47ee7440b60016e7a94da6953fdf7eebe8ce702144aaf0fd11f60c6c7cd82ae"
+    },
+    "/img/ik/kd-ortak.bin": {
+      "status": 200,
+      "sha256": "c48f87d8d8f2e5acf13ba5f91e4c3fb3890777d91d7f98ec9f9608043e796d3b"
+    },
+    "/img/ik/kd-ocak.bin": {
+      "status": 200,
+      "sha256": "6743280845387a8c60d96c237344fe84ead34c93e1ed8446afdeddd0491fb536"
+    },
+    "/css/pk-gorsel-6e73246f00.css": {
+      "status": 200,
+      "sha256": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71"
+    },
+    "/audio/v51/sfx.ogg": {
+      "status": 200,
+      "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8"
+    },
+    "/fonts/inter-latin-600-normal.woff2": {
+      "status": 200,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "/fonts/inter-latin-ext-800-normal.woff2": {
+      "status": 200,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e"
+    },
+    "/fonts/inter-latin-ext-600-normal.woff2": {
+      "status": 200,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "/img/p35/btn_close_kragmir.webp": {
+      "status": 200,
+      "sha256": "8ea0f88694350a98fc3f37554bcfa3033500d17ed7ef9cfc76244b9333731741"
+    },
+    "/img/p35/tab_kragmir_active.webp": {
+      "status": 200,
+      "sha256": "55161826201b6167e7df8df48b715a2604f4791e0d3c2a94cd2add32bb385944"
+    },
+    "/img/p35/tab_inactive.webp": {
+      "status": 200,
+      "sha256": "bfc23ba783add095955447916b0e2e6e827096e37e6b5f75c9b7b6025de1ec31"
+    },
+    "/img/p35/kragmir_header_ribbon.webp": {
+      "status": 200,
+      "sha256": "23e31f45b4133fbc2da0b25f35f70ebcaaa26cb09eafa68075d2338fe19752ef"
+    },
+    "/js/p25-b-png.js": {
+      "status": 200,
+      "sha256": "038109f609486457003a90c1d2efb5407de39e2c06ffc4d7330b3a3f782b7d0f"
+    },
+    "/img/p35/btn_neutral_secondary.webp": {
+      "status": 200,
+      "sha256": "60f9d2bbbcbff76941c51719ed95831d642934e6be2f23cd78fce4d52a8e3f79"
+    },
+    "/img/p35/btn_kragmir_primary.webp": {
+      "status": 200,
+      "sha256": "6a0f3792b78ecfd2a4ea36d7e5cc97105b124ce9a817f5bf7cfcdeba59dce547"
+    },
+    "/js/esya-png-veri.js": {
+      "status": 200,
+      "sha256": "7c14b64567376b05720d43eec1d4bc9ec346f70b4fecf47a19affa0356f65015"
+    }
+  },
+  "blockedRequests": [],
+  "opened": {
+    "identity": {
+      "title": "Posta",
+      "tab": "sys",
+      "heading": ""
+    }
+  },
+  "identity": {
+    "faction": "ocak",
+    "language": "tr",
+    "viewport": [
+      880,
+      406
+    ],
+    "rot": false,
+    "place": "",
+    "time": 8043
+  },
+  "measurement": {
+    "report": {
+      "found": true,
+      "rot": false,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 880,
+        "bottom": 406
+      },
+      "actions": [
+        {
+          "action": "closeWin",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 880,
+            "height": 406,
+            "top": 0,
+            "right": 880,
+            "bottom": 406,
+            "left": 0
+          },
+          "w": 880,
+          "h": 406,
+          "hit": false,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "closeWin",
+          "text": "✕",
+          "rect": {
+            "x": 713.3984375,
+            "y": 65.484375,
+            "width": 44,
+            "height": 44,
+            "top": 65.484375,
+            "right": 757.3984375,
+            "bottom": 109.484375,
+            "left": 713.3984375
+          },
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "tab",
+          "text": "Gelen\n2 posta",
+          "rect": {
+            "x": 123.6015625,
+            "y": 108.484375,
+            "width": 168,
+            "height": 49.75,
+            "top": 108.484375,
+            "right": 291.6015625,
+            "bottom": 158.234375,
+            "left": 123.6015625
+          },
+          "w": 168,
+          "h": 49.75,
+          "hit": true,
+          "clips": [
+            "tabs",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "tab",
+          "text": "Posta Yaz\nOyuncu, klan, ulus",
+          "rect": {
+            "x": 123.6015625,
+            "y": 164.234375,
+            "width": 168,
+            "height": 49.75,
+            "top": 164.234375,
+            "right": 291.6015625,
+            "bottom": 213.984375,
+            "left": 123.6015625
+          },
+          "w": 168,
+          "h": 49.75,
+          "hit": true,
+          "clips": [
+            "tabs",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "tab",
+          "text": "Raporlar\nSavaş kayıtları",
+          "rect": {
+            "x": 123.6015625,
+            "y": 219.984375,
+            "width": 168,
+            "height": 49.75,
+            "top": 219.984375,
+            "right": 291.6015625,
+            "bottom": 269.734375,
+            "left": 123.6015625
+          },
+          "w": 168,
+          "h": 49.75,
+          "hit": true,
+          "clips": [
+            "tabs",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "mailBack",
+          "text": "‹ Geri",
+          "rect": {
+            "x": 307.6015625,
+            "y": 119.484375,
+            "width": 71.6875,
+            "height": 38,
+            "top": 119.484375,
+            "right": 379.2890625,
+            "bottom": 157.484375,
+            "left": 307.6015625
+          },
+          "w": 71.6875,
+          "h": 38,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "mailClaim",
+          "text": "Ekleri al",
+          "rect": {
+            "x": 426.4921875,
+            "y": 325.484375,
+            "width": 200,
+            "height": 49,
+            "top": 325.484375,
+            "right": 626.4921875,
+            "bottom": 374.484375,
+            "left": 426.4921875
+          },
+          "w": 200,
+          "h": 47.0311320754717,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "textClipped": [
+        {
+          "value": "Sunucu: Ares",
+          "rect": {
+            "x": 591.9765625,
+            "y": 77.65625,
+            "width": 80.421875,
+            "height": 15,
+            "top": 77.65625,
+            "right": 672.3984375,
+            "bottom": 92.65625,
+            "left": 591.9765625
+          },
+          "bounds": {
+            "left": 589.9765625,
+            "top": 79.65625,
+            "right": 674.3984375,
+            "bottom": 92.296875
+          },
+          "clips": [
+            "wctx",
+            "wres wtag",
+            "game"
+          ]
+        }
+      ],
+      "offscreenScrollText": [],
+      "clippedOutOfViewport": [],
+      "smallTargets": [
+        {
+          "action": "mailBack",
+          "text": "‹ Geri",
+          "rect": {
+            "x": 307.6015625,
+            "y": 119.484375,
+            "width": 71.6875,
+            "height": 38,
+            "top": 119.484375,
+            "right": 379.2890625,
+            "bottom": 157.484375,
+            "left": 307.6015625
+          },
+          "w": 71.6875,
+          "h": 38,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "clippedTargets": [
+        {
+          "action": "mailClaim",
+          "text": "Ekleri al",
+          "rect": {
+            "x": 426.4921875,
+            "y": 325.484375,
+            "width": 200,
+            "height": 49,
+            "top": 325.484375,
+            "right": 626.4921875,
+            "bottom": 374.484375,
+            "left": 426.4921875
+          },
+          "w": 200,
+          "h": 47.0311320754717,
+          "hit": true,
+          "clips": [
+            "page",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "leak": []
+    },
+    "extra": {
+      "targets": [
+        {
+          "index": 0,
+          "text": [],
+          "id": "",
+          "a": "closeWin",
+          "label": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 880,
+            "height": 406,
+            "top": 0,
+            "right": 880,
+            "bottom": 406,
+            "left": 0
+          },
+          "hit": false,
+          "coveredBy": "P"
+        },
+        {
+          "index": 1,
+          "text": [
+            {
+              "x": 735.3984375,
+              "y": 87.484375,
+              "width": 0,
+              "height": 0,
+              "top": 87.484375,
+              "right": 735.3984375,
+              "bottom": 87.484375,
+              "left": 735.3984375
+            }
+          ],
+          "id": "",
+          "a": "closeWin",
+          "label": "✕",
+          "rect": {
+            "x": 713.3984375,
+            "y": 65.484375,
+            "width": 44,
+            "height": 44,
+            "top": 65.484375,
+            "right": 757.3984375,
+            "bottom": 109.484375,
+            "left": 713.3984375
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 2,
+          "text": [],
+          "id": "",
+          "a": "tab",
+          "label": "Gelen\n2 posta",
+          "rect": {
+            "x": 123.6015625,
+            "y": 108.484375,
+            "width": 168,
+            "height": 49.75,
+            "top": 108.484375,
+            "right": 291.6015625,
+            "bottom": 158.234375,
+            "left": 123.6015625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 3,
+          "text": [],
+          "id": "",
+          "a": "tab",
+          "label": "Posta Yaz\nOyuncu, klan, ulus",
+          "rect": {
+            "x": 123.6015625,
+            "y": 164.234375,
+            "width": 168,
+            "height": 49.75,
+            "top": 164.234375,
+            "right": 291.6015625,
+            "bottom": 213.984375,
+            "left": 123.6015625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 4,
+          "text": [],
+          "id": "",
+          "a": "tab",
+          "label": "Raporlar\nSavaş kayıtları",
+          "rect": {
+            "x": 123.6015625,
+            "y": 219.984375,
+            "width": 168,
+            "height": 49.75,
+            "top": 219.984375,
+            "right": 291.6015625,
+            "bottom": 269.734375,
+            "left": 123.6015625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 5,
+          "text": [
+            {
+              "x": 324.6015625,
+              "y": 130.484375,
+              "width": 37.6875,
+              "height": 16,
+              "top": 130.484375,
+              "right": 362.2890625,
+              "bottom": 146.484375,
+              "left": 324.6015625
+            }
+          ],
+          "id": "",
+          "a": "mailBack",
+          "label": "‹ Geri",
+          "rect": {
+            "x": 307.6015625,
+            "y": 119.484375,
+            "width": 71.6875,
+            "height": 38,
+            "top": 119.484375,
+            "right": 379.2890625,
+            "bottom": 157.484375,
+            "left": 307.6015625
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 6,
+          "text": [
+            {
+              "x": 494.8515625,
+              "y": 339.484375,
+              "width": 63.28125,
+              "height": 20,
+              "top": 339.484375,
+              "right": 558.1328125,
+              "bottom": 359.484375,
+              "left": 494.8515625
+            }
+          ],
+          "id": "",
+          "a": "mailClaim",
+          "label": "Ekleri al",
+          "rect": {
+            "x": 426.4921875,
+            "y": 325.484375,
+            "width": 200,
+            "height": 49,
+            "top": 325.484375,
+            "right": 626.4921875,
+            "bottom": 374.484375,
+            "left": 426.4921875
+          },
+          "hit": true,
+          "coveredBy": null
+        }
+      ],
+      "overlap": [],
+      "scroll": [
+        {
+          "index": 0,
+          "id": "page",
+          "cls": "page",
+          "rect": {
+            "x": 296.6015625,
+            "y": 108.484375,
+            "width": 459.796875,
+            "height": 265.03125,
+            "top": 108.484375,
+            "right": 756.3984375,
+            "bottom": 373.515625,
+            "left": 296.6015625
+          },
+          "top": 0,
+          "left": 0,
+          "scrollWidth": 458,
+          "width": 458,
+          "scrollHeight": 275,
+          "height": 263,
+          "axis": "y"
+        }
+      ],
+      "images": [
+        {
+          "src": "blob:http://127.0.0.1:40211/0654821b-4ada-4808-81d7-230f555db8ed",
+          "complete": true,
+          "w": 192
+        },
+        {
+          "src": "blob:http://127.0.0.1:40211/41a33b41-1457-46c5-bf40-dd84a7e621c0",
+          "complete": true,
+          "w": 128
+        }
+      ],
+      "rot": false,
+      "headline": "Posta",
+      "text": "Posta\nSunucu: Ares\n✕\nGelen\n2 posta\nPosta Yaz\nOyuncu, klan, ulus\nRaporlar\nSavaş kayıtları\n‹ Geri\n4 Aralık\n\nSezon ödülün.\n\nEKLER\n1× Kaba Bileği Taşı\nEkleri al",
+      "tab": "sys"
+    },
+    "scroll": {
+      "applicable": true,
+      "pane": {
+        "index": 0,
+        "id": "page",
+        "cls": "page",
+        "rect": {
+          "x": 296.6015625,
+          "y": 108.484375,
+          "width": 459.796875,
+          "height": 265.03125,
+          "top": 108.484375,
+          "right": 756.3984375,
+          "bottom": 373.515625,
+          "left": 296.6015625
+        },
+        "top": 0,
+        "left": 0,
+        "scrollWidth": 458,
+        "width": 458,
+        "scrollHeight": 275,
+        "height": 263,
+        "axis": "y"
+      },
+      "after": {
+        "index": 0,
+        "id": "page",
+        "cls": "page",
+        "rect": {
+          "x": 296.6015625,
+          "y": 108.484375,
+          "width": 459.796875,
+          "height": 265.03125,
+          "top": 108.484375,
+          "right": 756.3984375,
+          "bottom": 373.515625,
+          "left": 296.6015625
+        },
+        "top": 12,
+        "left": 0,
+        "scrollWidth": 458,
+        "width": 458,
+        "scrollHeight": 275,
+        "height": 263,
+        "axis": "y"
+      },
+      "back": {
+        "index": 0,
+        "id": "page",
+        "cls": "page",
+        "rect": {
+          "x": 296.6015625,
+          "y": 108.484375,
+          "width": 459.796875,
+          "height": 265.03125,
+          "top": 108.484375,
+          "right": 756.3984375,
+          "bottom": 373.515625,
+          "left": 296.6015625
+        },
+        "top": 0,
+        "left": 0,
+        "scrollWidth": 458,
+        "width": 458,
+        "scrollHeight": 275,
+        "height": 263,
+        "axis": "y"
+      },
+      "moved": true,
+      "returned": true
+    },
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": false,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": false,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false
+    },
+    "effectiveBelow44": []
+  },
+  "av": {
+    "events": 31,
+    "timeline": 0,
+    "frames": 0,
+    "audio": null,
+    "matchedIntro": 1
+  },
+  "effectiveCaptureSha": "3c9110364da036dc6cc53bbb84c496230bb09dd12638ad7f393f518f3b85d496",
+  "status": "REVIEW"
+}
