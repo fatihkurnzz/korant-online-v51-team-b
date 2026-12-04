@@ -32,6 +32,7 @@ STRATA = ('standard4', 'rare7')
 ROLES = tuple(json.loads(TARGETS.read_text())['roles'])
 PROFILES = ('default', 'alt', 'offense')
 PROGRESS = re.compile(rb'DENGE_ILERLEME ([0-9]+)')
+AFFIX_SCHEME = 'ni2a/sha256-level-sample-slot/v1'
 ENV = {'PATH': os.defpath, 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC'}
 
 
@@ -110,10 +111,47 @@ def supervise(command, env, raw, log, stall, cancelled, report=None):
                         pass
 
 
+def validate_tournament(tournament, builds, level, seed, nt):
+    pairs = {(i, j) for i, j in itertools.combinations(range(len(builds)), 2)
+             if builds[i][0] != builds[j][0]}
+    points = dict.fromkeys(pairs, 0)
+    seen = set()
+    for row in tournament['matches']:
+        i, j = row['i'], row['j']
+        match = (i, j)
+        n = row['n']
+        turns = row['turns']
+        if (
+            type(i) is not int or type(j) is not int or match not in pairs
+            or row['stratum'] not in STRATA or type(n) is not int or not 0 <= n < nt
+            or type(row['swap']) is not bool or type(row['fs']) is not bool
+            or row['winner'] not in ('i', 'j', 'D')
+            or type(turns) is not int or not 0 <= turns <= 45
+        ):
+            raise ValueError('Geçersiz R29 turnuva savaşı')
+        key = (*match, row['stratum'], n, row['swap'], row['fs'])
+        wanted = (0x7654321 + (seed + level * 100000 + n) * 9173
+                  + (len(builds[i][1]) * 31 + len(builds[j][1])) * 7919) % 2**32
+        if key in seen or row['seed'] != wanted:
+            raise ValueError('Yinelenen R29 turnuva savaşı veya yanlış tohum')
+        seen.add(key)
+        points[match] += 1 if row['winner'] == 'D' else 2 * int(row['winner'] == 'i')
+    cells = len(STRATA) * nt * 4
+    if len(seen) != len(pairs) * cells:
+        raise ValueError('Eksik R29 turnuva savaşı')
+    matrix = [[None] * len(builds) for _ in builds]
+    for (i, j), score in points.items():
+        matrix[i][j] = score / (2 * cells)
+        matrix[j][i] = (2 * cells - score) / (2 * cells)
+    if tournament['M'] != matrix:
+        raise ValueError('R29 ara matrisi ham savaşlarla uyuşmuyor')
+
+
 def validate(data, kind, level, seed, n, nt):
     expected_pairs = set(itertools.combinations(ROLES, 2))
     expected_count = len(expected_pairs) * len(STRATA) * n * 4
-    if data['N'] != n or data['off'] != seed or not isinstance(data['engine'], int):
+    if (data['N'] != n or data['off'] != seed or not isinstance(data['engine'], int)
+            or data.get('affixScheme') != AFFIX_SCHEME):
         raise ValueError('Koşu kimliği uyuşmuyor')
     identity = set()
     for row in data['rows']:
@@ -153,6 +191,7 @@ def validate(data, kind, level, seed, n, nt):
             or any(len(row) != len(builds) for row in tournament['M'])
         ):
             raise ValueError('R29 turnuva kapsamı uyuşmuyor')
+        validate_tournament(tournament, builds, level, seed, nt)
     return expected_count
 
 
@@ -281,7 +320,7 @@ def main():
         'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'environ': ENV, 'inputs': source, 'levels': levels, 'protocols': protocols,
         'N': options.n, 'NT': options.nt, 'r28_seed': options.r28_seed, 'r29_seed': options.r29_seed,
-        'mode': 'acceptance' if options.pilot is None else 'pilot',
+        'mode': 'acceptance' if options.pilot is None else 'pilot', 'affix_scheme': AFFIX_SCHEME,
     }
     options.output = options.output.resolve()
     options.output.mkdir(parents=True, exist_ok=True)

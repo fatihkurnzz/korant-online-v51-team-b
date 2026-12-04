@@ -1,7 +1,7 @@
-import { loadPlans, reportProgress, seedAudit } from '../../test/denge/kabul_altyapi.mjs';
+import { affixEvidence, fixtureItems, loadPlans, reportProgress, seedAudit } from '../../test/denge/kabul_altyapi.mjs';
 import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 const root=resolve(process.argv[2]),load=n=>import(pathToFileURL(resolve(root,'shared',n+'.js')));
-const {botPlayer,soloPvpSkill}=await load('bots'),{PATHS}=await load('paths'),{CLASS_KEYS,ARENA}=await load('content'),{heroUnit,statTotals,statPointsFree,gearItems,unlockedSkills}=await load('hero'),{itemBase,subsOf,equipSlots,minPlus,maxPlusOf,upOdds,upFee,UP_STONES,STONES,stoneGrade,refPrice,rqOf,meetsRq,itemScore,gradeOf}=await load('items'),{apply}=await load('game'),{autoPlay,replay,ENGINE_V,Battle}=await load('battle'),{rng}=await load('rng'),{SKILLS}=await load('skills');
+const {botPlayer,soloPvpSkill}=await load('bots'),{PATHS}=await load('paths'),{CLASS_KEYS,ARENA}=await load('content'),{heroUnit,statTotals,statPointsFree,gearItems,unlockedSkills}=await load('hero'),{itemBase,subsOf,subCount,equipSlots,minPlus,maxPlusOf,upOdds,upFee,UP_STONES,STONES,stoneGrade,refPrice,rqOf,meetsRq,itemScore,gradeOf}=await load('items'),{apply}=await load('game'),{autoPlay,replay,ENGINE_V,Battle}=await load('battle'),{rng}=await load('rng'),{SKILLS}=await load('skills');
 const paths=Object.keys(PATHS),lvls=process.env.LEVEL?[Number(process.env.LEVEL)]:Array.from({length:54},(_,i)=>i+12),strata=[{id:'standard4',g:0,plus:4},{id:'rare7',g:1,plus:7}],N=Number(process.env.N||8),off=Number(process.env.OFF||33000);let checks=0;const ok=(v,m)=>{assert(v,m);checks++},eq=(a,b)=>{assert.deepEqual(a,b);checks++};eq(ARENA.turnCap,45);
 function bot(path,L,k,fac){const cls=CLASS_KEYS.indexOf(PATHS[path].cls);for(let j=0;j<100;j++){const p=botPlayer((100000+k*400+4*j+cls)>>>0,L,1,fac,'pvpSolo');if(p.heroes.h0.path===path){delete p.bot;p.tut.end='skip';return p;}}throw Error('no path');}
 // Expected first-passage cost for i -> i+1: (attempt cost + downgrade probability * previous crossing cost) / success probability.
@@ -16,8 +16,8 @@ function match(list,target,seed){const random=rng(seed),options=list.map(x=>{let
 const {plans,planMap}=loadPlans(lvls,strata,paths,{cost,sum,stoneGrade,minPlus,ok,eq});
 reportProgress(0);
 let profile='default';
-const cache=new Map(),fixtures=[];function build(path,L,st,k,fac){const ck=[profile,path,L,st.id,k,fac].join(':');if(cache.has(ck))return structuredClone(cache.get(ck));const pf=profile.split('~')[0];process.env.STATS=process.env.STAT_OVERRIDE||(pf==='alt'?'vital':pf==='offense'?'offense':'default');process.env.KIT=process.env.KIT_OVERRIDE||(pf==='alt'?'control':pf==='offense'?'damage':'default');const p=bot(path,L,k,fac),h=p.heroes.h0,plan=planMap.get([profile,L,st.id,path].join(':'));h.eq={};p.items=[];
- const arr=plan.items.map(x=>({slot:x.slot,it:{id:p.nextItem++,b:x.b,g:x.g,p:x.p,...(Number.isInteger(x.x)?{x:x.x}:{})}}));p.items=arr.map(x=>x.it);const req={};for(const {it} of arr)for(const [key,v] of Object.entries(rqOf(it)||{}))req[key]=Math.max(req[key]||0,v);
+const cache=new Map(),fixtures=[],affixes=affixEvidence(subsOf);function build(path,L,st,k,fac){const ck=[profile,path,L,st.id,k,fac].join(':');if(cache.has(ck))return structuredClone(cache.get(ck));const pf=profile.split('~')[0];process.env.STATS=process.env.STAT_OVERRIDE||(pf==='alt'?'vital':pf==='offense'?'offense':'default');process.env.KIT=process.env.KIT_OVERRIDE||(pf==='alt'?'control':pf==='offense'?'damage':'default');const p=bot(path,L,k,fac),h=p.heroes.h0,plan=planMap.get([profile,L,st.id,path].join(':'));h.eq={};p.items=[];
+ const arr=fixtureItems(p,plan.items,L,k,subCount,pf!==profile&&process.env.DENGE_KABUL!=='1');p.items=arr.map(x=>x.it);const req={};for(const {it} of arr)for(const [key,v] of Object.entries(rqOf(it)||{}))req[key]=Math.max(req[key]||0,v);
  for(const {slot,it} of arr.filter(x=>!rqOf(x.it))){apply(p,{type:'item.equip',slot,id:it.id},{now:0});eq(h.eq[slot],it.id);}
  if(process.env.STATS==='vital'||process.env.STATS==='offense') h.pts=Object.fromEntries(Object.keys(h.pts).map(k=>[k,0]));
  const T=statTotals(p,'h0');
@@ -33,7 +33,7 @@ const cache=new Map(),fixtures=[];function build(path,L,st,k,fac){const ck=[prof
   const score=s=>s.fx.reduce((v,f)=>v+(f.k==='dmg'?(f.m||0)*(f.hits||1):f.k==='det'?1.1:f.k==='heal'?(process.env.KIT==='control'?1.6:0.55):f.k==='st'?(process.env.KIT==='control'?0.9:0.25):f.k==='strip'||f.k==='cleanse'||f.k==='shield'?(process.env.KIT==='control'?1.2:0.15):0),0)/(1+.12*(s.cd||0));
   const act=open.sort((a,b)=>score(b)-score(a)||a.id.localeCompare(b.id)).slice(0,5).map(x=>x.id);apply(p,{type:'loadout.set',act,pas:h.pas??null,ppas:h.ppas??null},{now:0});eq(h.act,act);
  }
- eq(gearItems(p,'h0').length,arr.length);eq(statPointsFree(p,'h0'),0);ok(h.act.every(id=>unlockedSkills(p,'h0').includes(id)&&soloPvpSkill(SKILLS[id])));ok(arr.every(({slot,it})=>equipSlots(it,h.cls,L).includes(slot)&&meetsRq(it,statTotals(p,'h0'))&&it.p>=minPlus(it.b)&&it.p<=maxPlusOf(it)));const u=heroUnit(p,'h0');u.ai=true;fixtures.push({path,L,stratum:st.id,k,fac,score:p.items.reduce((a,it)=>a+itemScore(it),0),atk:u.atk,mag:u.mag,def:u.def,hp:u.maxHp,mp:u.maxMp,act:h.act,pts:h.pts});cache.set(ck,p);return structuredClone(p);}
+ eq(gearItems(p,'h0').length,arr.length);eq(statPointsFree(p,'h0'),0);ok(h.act.every(id=>unlockedSkills(p,'h0').includes(id)&&soloPvpSkill(SKILLS[id])));ok(arr.every(({slot,it})=>equipSlots(it,h.cls,L).includes(slot)&&meetsRq(it,statTotals(p,'h0'))&&it.p>=minPlus(it.b)&&it.p<=maxPlusOf(it)));const u=heroUnit(p,'h0');u.ai=true;fixtures.push({path,L,stratum:st.id,k,fac,score:p.items.reduce((a,it)=>a+itemScore(it),0),atk:u.atk,mag:u.mag,def:u.def,hp:u.maxHp,mp:u.maxMp,act:h.act,pts:h.pts});affixes.record(L,k,path,profile,st.id,fac,arr);cache.set(ck,p);return structuredClone(p);}
 // B1-03: validate the complete fixture matrix using the same game equip/loadout operations.
 if (process.env.DENGE_FIKSTUR === '1') {
   for (const plan of plans) {
@@ -44,7 +44,7 @@ if (process.env.DENGE_FIKSTUR === '1') {
     }
   }
   eq(fixtures.length, plans.length * 2);
-  console.log(JSON.stringify({ engine: ENGINE_V, off, checks, plans: plans.length, fixtures: fixtures.length }));
+  console.log(JSON.stringify({ engine: ENGINE_V, off, checks, plans: plans.length, fixtures: fixtures.length, ...affixes.result() }));
   process.exit(0);
 }
 const {setupOf}=await load('modes'),{dayKey,weekKey,UNLOCK}=await load('content'),{ARENA_PTS}=await load('pvp');
@@ -135,7 +135,26 @@ if(process.env.KOK==='1'){
 // ----- TURNUVA=1: kurulum (uzmanlık × profil) düzeyinde tam skor matrisi; kalibrasyon yapmaz, tabloya dokunmaz -----
 // Çıktı: her seviye için M[i][j] = i kurulumunun j kurulumuna karşı skoru (0–1), iki ekipman katmanı ortalaması.
 const ROT=process.env.ROT==='1'; // ROT=1: tohum başına tek taraf/halk bileşimi (m ile döner): aynı bütçeyle 4 kat fazla farklı bot kurulumu örneklenir (kurulumlar arası fark zar gürültüsünden büyük)
-function duel(L,a,pa,b,pb,st,m,offK,audit){let w=0,n=0;for(const swap of (ROT?[!!(m&1)]:[false,true]))for(const fs of (ROT?[!!(m&2)]:[false,true])){const ka=offK+2*m,kb=offK+2*m+1;audit?.record('turnuva',m,ka,kb);profile=pa;const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=pb;const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offK+m)*9173+(pa.length*31+pb.length)*7919)>>>0;const r=real(x,y,'arena',seed).r.summary;w+=r.winner==='D'?0.5:((r.winner==='A')!==swap?1:0);n++;}return [w,n];}
+function duel(L, a, pa, b, pb, st, m, offK, audit, emit) {
+  let w = 0, n = 0;
+  const ka = offK + 2 * m, kb = ka + 1;
+  const seed = (0x7654321 + (offK + m) * 9173 + (pa.length * 31 + pb.length) * 7919) >>> 0;
+  audit?.record('turnuva', m, ka, kb);
+  for (const swap of ROT ? [!!(m & 1)] : [false, true]) {
+    for (const fs of ROT ? [!!(m & 2)] : [false, true]) {
+      profile = pa;
+      const p = build(a, L, st, ka, fs ? 'ocak' : 'sancak');
+      profile = pb;
+      const q = build(b, L, st, kb, fs ? 'sancak' : 'ocak');
+      const summary = real(swap ? q : p, swap ? p : q, 'arena', seed).r.summary;
+      const winner = summary.winner === 'D' ? 'D' : (summary.winner === 'A') !== swap ? 'i' : 'j';
+      w += winner === 'D' ? 0.5 : Number(winner === 'i');
+      n++;
+      emit?.({ stratum: st.id, n: m, swap, fs, seed, winner, turns: summary.turns });
+    }
+  }
+  return [w, n];
+}
 if(process.env.TURNUVA==='1'){const B=[];for(const a of paths)for(const pr of PROF)B.push([a,pr]);const res={};
   for(const L of lvls){const W=B.map(()=>B.map(()=>0)),C=B.map(()=>B.map(()=>0));
     for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<N;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,off+L*100000);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
@@ -208,22 +227,39 @@ const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
 // (ör. Sv30'da "alt" profil alaz %90, "default" alaz %47). Sabit "default" kurulumlara göre ayar gerçek oyuncu metasını temsil etmez.
 // Yöntem: (1) geçerli tabloyla turnuva matrisi, (2) her uzmanlık rakiplerin seçili kurulumlarına karşı en iyi kurulumunu seçer
 // (sabit noktaya kadar), (3) seçili kurulumlar arasında eşleşme düzeltmesi yinelenir; ROUND kez tekrarlanır.
-function turnuva(L,Nt,offK,audit){const B=[];for(const a of paths)for(const pr of PROF)B.push([a,pr]);const W=B.map(()=>B.map(()=>0)),C=B.map(()=>B.map(()=>0));
-  for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){if(B[i][0]===B[j][0])continue;for(const st of strata)for(let m=0;m<Nt;m++){const [w,n]=duel(L,B[i][0],B[i][1],B[j][0],B[j][1],st,m,offK,audit);W[i][j]+=w;C[i][j]+=n;W[j][i]+=n-w;C[j][i]+=n;}}
-  return {B,M:W.map((r,i)=>r.map((w,j)=>C[i][j]?w/C[i][j]:null))};}
+function turnuva(L, Nt, offK, audit, capture = false) {
+  const B = paths.flatMap(path => PROF.map(profile => [path, profile]));
+  const W = B.map(() => B.map(() => 0));
+  const C = B.map(() => B.map(() => 0));
+  const matches = capture ? [] : null;
+  for (let i = 0; i < B.length; i++) {
+    for (let j = i + 1; j < B.length; j++) {
+      if (B[i][0] === B[j][0]) continue;
+      const emit = matches ? row => matches.push({ i, j, ...row }) : undefined;
+      for (const st of strata) {
+        for (let m = 0; m < Nt; m++) {
+          const [w, n] = duel(L, ...B[i], ...B[j], st, m, offK, audit, emit);
+          W[i][j] += w; C[i][j] += n; W[j][i] += n - w; C[j][i] += n;
+        }
+      }
+    }
+  }
+  const M = W.map((row, i) => row.map((w, j) => C[i][j] ? w / C[i][j] : null));
+  return matches ? { B, M, matches } : { B, M };
+}
 function enIyiYanit(B,M,bas){let cur={...bas},val={};for(let it=0;it<8;it++){const nw={};let deg=false;for(const a of paths){let best=null;for(let i=0;i<B.length;i++){if(B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<B.length;j++)if(B[j][0]!==a&&B[j][1]===cur[B[j][0]]){s+=M[i][j];c++;}const sc=s/c;if(!best||sc>best[0]+1e-9)best=[sc,B[i][1]];}nw[a]=best[1];val[a]=best[0];if(best[1]!==cur[a])deg=true;}cur=nw;if(!deg)break;}return {cur,val};}
 // ----- OLCUM=1: R29-meta ölçümü (tabloya DOKUNMAZ; kaynaktaki tablo geçerlidir) -----
 // 1) turnuva (NT tohum, tohum tabanı OFF) → en iyi yanıt kurulumları · 2) seçili kurulumlar arasında N tohum (tohum tabanı OFF+50000000)
 // Çıktı satırları r28_ozet.py ile aynı biçimdedir (rows) + seçimler ve kurulum baskınlığı.
 if(process.env.OLCUM==='1'){const NT=Number(process.env.NT||10),rows=[],sec={},bask={},turnuvalar={},tohumDogrulama={};
-  for(const L of lvls){const audit=seedAudit(),t=turnuva(L,NT,off+L*100000,audit),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;if(process.env.DENGE_KABUL==='1')turnuvalar[L]=t;
+  for(const L of lvls){const audit=seedAudit(),t=turnuva(L,NT,off+L*100000,audit,process.env.DENGE_KABUL==='1'),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;if(process.env.DENGE_KABUL==='1')turnuvalar[L]=t;
     // kurulum baskınlığı: her uzmanlığın üç profilinin, rakiplerin seçili kurulumlarına karşı skoru
     bask[L]={};for(const a of paths){bask[L][a]={};for(let i=0;i<t.B.length;i++){if(t.B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<t.B.length;j++)if(t.B[j][0]!==a&&t.B[j][1]===br.cur[t.B[j][0]]){s+=t.M[i][j];c++;}bask[L][a][t.B[i][1]]=Math.round(1000*s/c)/10;}}
     const offM=off+50000000+L*100000;
     for(const st of strata)for(let i=0;i<paths.length;i++)for(let j=i+1;j<paths.length;j++)for(let m=0;m<N;m++)for(const swap of [false,true])for(const fs of [false,true]){const a=paths[i],b=paths[j],ka=offM+2*m,kb=offM+2*m+1;audit.record('olcum',m,ka,kb);profile=br.cur[a];const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=br.cur[b];const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offM+m)*9173)>>>0;const ar=real(x,y,'arena',seed);const z=ar.r.summary;rows.push({L,stratum:st.id,a,b,n:m,swap,fs,actual:z.winner==='D'?'D':(z.winner==='A')!==swap?'a':'b',turns:z.turns,first:new Battle(ar.s).nextActor().side});}
     tohumDogrulama[L]=audit.result();
     process.stderr.write('L'+L+' '+JSON.stringify(br.cur)+'\n');}
-  console.log(JSON.stringify({engine:ENGINE_V,N,NT,off,battles:actual,checks,secimler:sec,baskinlik:bask,...(process.env.DENGE_KABUL==='1'?{turnuvalar,tohumDogrulama}:{}),rows}));process.exit(0);}
+  console.log(JSON.stringify({engine:ENGINE_V,N,NT,off,battles:actual,checks,...affixes.result(),secimler:sec,baskinlik:bask,...(process.env.DENGE_KABUL==='1'?{turnuvalar,tohumDogrulama}:{}),rows}));process.exit(0);}
 if(process.env.META==='1'){const ROUND=Number(process.env.ROUND||3),NT=Number(process.env.NT||3),LIM=Number(process.env.LIM||0.8);const out={};
   const tgt=PAIRS.map(([a,b])=>(50+7/8*(R28.roles[a].center-R28.roles[b].center))/100);
   for(const L of lvls){const x=new Array(PAIRS.length).fill(0),T={};T[L]=x;setMeydanDenge(T);let picks=Object.fromEntries(paths.map(a=>[a,'alt'])),log=[];
