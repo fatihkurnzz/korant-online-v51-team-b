@@ -122,6 +122,8 @@
         "bag/field/#win .ivinfo .ivhead .grow",
         "bag/overlap"
       ],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
       "touchPx": {
         "before": {
           "bag-comparison/#win header .x[data-a=\"closeWin\"]": [
@@ -172,6 +174,8 @@
         "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
         "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
       ],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
       "touchPx": {
         "before": {
           "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
@@ -209,6 +213,8 @@
         "opening-music-played"
       ],
       "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
       "touchPx": {
         "before": {
           "anvil/#win #anv .ors-btns button": [
@@ -250,14 +256,17 @@
       "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/loss-04ad10c2-28d0-4bd8-b494-c07de4f79a40/measurement.json",
       "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/loss-dc235339-d8ba-4fe9-88c8-de969920428b/measurement.json",
       "cleared": [
-        "defeat/touch/#modal .p25bres .mbtns [data-a=\"hub\"]",
-        "defeat/touch/#modal .p25bres [data-a=\"repLog\"]",
         "opening-music-played"
       ],
-      "newFailures": [
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [
+        "defeat/touch/#modal .p25bres .mbtns [data-a=\"hub\"]",
+        "defeat/touch/#modal .p25bres [data-a=\"repLog\"]"
+      ],
+      "unmeasuredInBaseline": [
         "flow"
       ],
-      "remaining": [],
       "touchPx": {
         "before": {
           "defeat/#modal .p25bres .mbtns [data-a=\"hub\"]": [
@@ -281,17 +290,20 @@
       "after": false,
       "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-d5a85737-faf5-47bc-ab1c-766890c44414/measurement.json",
       "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-44e57129-b1b0-43a7-a56e-90fa5015c8a4/measurement.json",
-      "cleared": [
+      "cleared": [],
+      "newFailures": [
+        "opening-music-played"
+      ],
+      "remaining": [],
+      "unmeasuredInCandidate": [
         "achievement/report-live",
         "victory/mixed-language",
         "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
         "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
       ],
-      "newFailures": [
-        "flow",
-        "opening-music-played"
+      "unmeasuredInBaseline": [
+        "flow"
       ],
-      "remaining": [],
       "touchPx": {
         "before": {
           "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
@@ -316,16 +328,19 @@
       "oldRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-continue-edd22a73-a132-4aa8-aff7-a8c3a760f654/measurement.json",
       "newRecord": "sancak-667x375-en/raw/sancak-667x375-en/win-continue-a32d8a86-9eb6-4f31-9b0a-4bc2ead81f85/measurement.json",
       "cleared": [
+        "opening-music-played"
+      ],
+      "newFailures": [],
+      "remaining": [],
+      "unmeasuredInCandidate": [
         "achievement/next-live",
-        "opening-music-played",
         "victory/mixed-language",
         "victory/touch/#modal .p25bres .mbtns [data-a=\"next\"]",
         "victory/touch/#modal .p25bres [data-a=\"repLog\"]"
       ],
-      "newFailures": [
+      "unmeasuredInBaseline": [
         "flow"
       ],
-      "remaining": [],
       "touchPx": {
         "before": {
           "victory/#modal .p25bres .mbtns [data-a=\"next\"]": [
@@ -354,6 +369,8 @@
       ],
       "newFailures": [],
       "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
       "touchPx": {
         "before": {},
         "after": {}
@@ -375,6 +392,8 @@
         "opening-music-played"
       ],
       "remaining": [],
+      "unmeasuredInCandidate": [],
+      "unmeasuredInBaseline": [],
       "touchPx": {
         "before": {},
         "after": {}

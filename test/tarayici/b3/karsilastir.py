@@ -43,13 +43,16 @@ def numbers(record):
 def paired(base, candidate):
     previous, old_evidence = base
     current, new_evidence = candidate
-    old_checks = set(previous['failed'])
-    new_checks = set(current['failed'])
+    old_checks = {r['name']: r['ok'] for r in old_evidence['checks']}
+    new_checks = {r['name']: r['ok'] for r in new_evidence['checks']}
     return {
         'before': previous['ok'], 'after': current['ok'],
         'oldRecord': previous['record'], 'newRecord': current['record'],
-        'cleared': sorted(old_checks - new_checks), 'newFailures': sorted(new_checks - old_checks),
-        'remaining': sorted(new_checks & old_checks),
+        'cleared': sorted(k for k, ok in old_checks.items() if not ok and new_checks.get(k) is True),
+        'newFailures': sorted(k for k, ok in new_checks.items() if not ok and old_checks.get(k) is True),
+        'remaining': sorted(k for k, ok in new_checks.items() if not ok and old_checks.get(k) is False),
+        'unmeasuredInCandidate': sorted(k for k, ok in old_checks.items() if not ok and k not in new_checks),
+        'unmeasuredInBaseline': sorted(k for k, ok in new_checks.items() if not ok and k not in old_checks),
         'touchPx': {'before': numbers(old_evidence), 'after': numbers(new_evidence)},
         'battleOutcomeExpected': {
             'before': next((c['ok'] for c in old_evidence['checks'] if c['name'] == 'battle/outcome'), None),
