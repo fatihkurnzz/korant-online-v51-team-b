@@ -1,0 +1,5 @@
+v24.22.3
+Python 3.12.14
+NumPy 2.3.5 / SciPy 1.17.0
+Linux x86_64
+postgres (PostgreSQL) 16.16

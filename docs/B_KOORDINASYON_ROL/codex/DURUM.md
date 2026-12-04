@@ -1,9 +1,16 @@
 # Codex · B2-02
 
-**Geliştirici adayı mühürlü · birleşik ve bağımsız kabul açık.**
+**BLOCKED / REVIEW · B2-02 H1 düzeltmesi · `B2-H1-20261204`.**
+Kaynak `33982bff01aad4227860c38392795d9cd4610d2a` · `team-b/codex-economy`.
+Tam aralık sözleşmesi, Kapı 1 ve Kapı 3 geliştirici verisinde geçti. Kapı 2 Sv65 Nadir +7/+5 açık.
+[Geçerli geliştirici raporu](koz-h1-duzeltme/README.md) · [Neon devri](koz-h1-duzeltme/NEON.md) · [Devam kaydı](koz-h1-duzeltme/CHECKPOINT.md).
+
+## Önceki H1 kaydı (tarihsel)
+
+**516f610 · REVISION_REQUIRED, GitHub Issue #2.**
 `516f61017790711528f212aa52b144ef6d45434e` · `team-b/codex-economy`.
 [H1 geliştirici raporu](KOZ_H1_RAPOR.md) ve [ham kanıt](koz-h1-kanit/).
-Üç H1 kapısı geliştirici verisinde sağlandı. Neon'un sahipliğindeki iki test
+Önceki rapor üç H1 kapısını geliştirici verisinde geçmiş olarak kaydetti. Neon'un sahipliğindeki iki test
 uyarlaması ve paket üretimi için ayrı birleşim kaydı raporda. Sonnet doğrulamasının
 yürütücüsü Opus. Ortak kayıt ve birleştirme Neon'a ait.
 
@@ -79,9 +86,8 @@ Neon'un birleşik aday kaydı bekleniyor. Birleşik koşuyu Opus'un Sonnet alt
 ajanı, bağımsız holdout'u GPT/Dot yürütür. Savaş otoritesi testinin
 yeni kanıtı NI-1 kaydında.
 
-## RESUME
+## Tarihsel devam bağlantıları
 
-H1 kayıt noktaları, geliştirici tohumları, komutlar ve karmalar
-[H1 kanıt dizininde](koz-h1-kanit/README.md). H1 için çalışan geliştirici koşusu
-kalmadı. Birleşik SHA ve bağımsız doğrulama Neon/Opus kaydını bekliyor.
+Önceki H1 kayıt noktaları, geliştirici tohumları, komutlar ve karmalar
+[H1 kanıt dizininde](koz-h1-kanit/README.md). Güncel devam bilgisi yukarıdaki düzeltme kaydındadır.
 NI-1 ve NI-2(a) devam kaydı [ayrı dosyada](NI1_NI2.md).

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b2-h1-20261204/initial-analysis/b2_h1_ledger_ozet.py", line 135, in <module>
+    main()
+  File "/workspace/scratch/b2-h1-20261204/initial-analysis/b2_h1_ledger_ozet.py", line 121, in main
+    route=normal_route(args.directory) if route_complete else None
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b2-h1-20261204/initial-analysis/b2_h1_ledger_ozet.py", line 75, in normal_route
+    summary,first=analyze(raw,'low',0,(65,))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/b2-h1-20261204/initial-analysis/b2_h1_ledger_ozet.py", line 34, in analyze
+    assert event['count'] in (2,7) and event['barrier'] in (2,3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

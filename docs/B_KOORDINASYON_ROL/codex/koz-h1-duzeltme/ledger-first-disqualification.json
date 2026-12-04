@@ -1,0 +1,22 @@
+{
+  "seed": 1449000001,
+  "events": [
+    {
+      "day": 63,
+      "source": "raid_mail",
+      "count": 2,
+      "at": 1801501200000,
+      "raid_week": 2978,
+      "barrier": 1
+    },
+    {
+      "day": 63,
+      "source": "raid_week",
+      "at": 1801501200000,
+      "week": 2978,
+      "barrier": 1,
+      "target": 3200000,
+      "human_damage": 1119545
+    }
+  ]
+}
