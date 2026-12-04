@@ -2,6 +2,8 @@
 
 05.12.2026 · Fiilî devir ile etkin. Bu belge dış ajan görevi veya yeni kabul kapısı değildir. Fable fiilî devirden sonra tek sorumludur. Bulgular Dot, Codex, Opus, Antigravity ve Gemini'nin salt okunur danışmanlık kayıtlarından derlenmiştir; aşağıdaki önerilerin uygulama/ölçüm başarısı henüz kanıtlanmamıştır. Bağlayıcı kurallar PROTOKOL.md ve FAZ_KAPILARI.md'dedir.
 
+**Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online, tarayıcı tabanlı mobil RPG'dir; MMORPG değildir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez. Güncel geliştirme hedefi 2B'dir; 3B askıdadır.
+
 ## 0. İlk oturum — yanlış başlangıcı önle
 - main değil, kullanıcı mesajındaki tam etkin devir SHA'sı ile team-b/integration; tüm gerekli dalları fetch et. Hazırlık tabanı 2235208fcb3b30064f33865f882571e2dde39be1, önceki V4.2 tabanı c5397e2e6a58aa620aa3202246a7a879ee9b11f4. Son hazırlık SHA 4a11193d17b8ec0c9533ac418e07cc66642b7ba5; etkinleştirme commit'i kullanıcı başlangıç mesajında sabittir.
 - Kendi ortamında yetkili B dalına yazma ve P35/V13/V14 ile gereken kanıt ZIP'lerini gerçekten indirme/okuma yeteneğini doğrula. Drive 303 veya anyone:reader tek başına indirme kanıtı değildir. İlk kullanımda kayıtlı boyut ve SHA-256; erişilemeyen dosyayı adıyla kaydet. Gizli tohumlar ayrı. Fable ortamı erişimi ve yalıtılmış holdout henüz doğrulanmadı.

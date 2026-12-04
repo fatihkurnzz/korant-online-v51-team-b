@@ -1,5 +1,7 @@
 # Kızıl Şafak
 
+> Güncel B ekibi ürünü **Korant Online — mobil RPG**. Bu README'nin tarihsel başlığı ve araç kurulum bilgileri korunmuştur. Yetkili ürün ve geliştirme kaydı: [FABLE_BASLA.md](FABLE_BASLA.md).
+
 ## Claude Code skill'leri
 
 Aşağıdaki repolar `vendor/` altında git submodule olarak eklidir; skill ve agent'lar

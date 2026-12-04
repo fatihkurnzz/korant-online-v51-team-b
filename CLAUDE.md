@@ -1,4 +1,5 @@
 > **B Ekibi Protokol Notu (V5-FABLE — Fable Tek Yetkili Yönetim, `team-b/integration`):** Fiilî devir sonrasında **Fable tek yetkili ve tek sorumludur**. GPT, Dot, Neon, Opus, Codex, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu ya da onayını beklemez. Tek başlangıç noktası kök [`FABLE_BASLA.md`](FABLE_BASLA.md) ve yetkili protokol [`docs/B_KOORDINASYON/PROTOKOL.md`](docs/B_KOORDINASYON/PROTOKOL.md) (`V5-FABLE`) belgeleridir.
+> **Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online, tarayıcı tabanlı mobil RPG'dir; MMORPG değildir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez. Güncel geliştirme hedefi 2B'dir; 3B askıdadır.
 > **Önce oku:** [FABLE_SON_STRATEJI.md](docs/B_KOORDINASYON/FABLE_SON_STRATEJI.md) ve PROTOKOL.md §4. 05.12.2026 etkinleştirme kaydı ile fiilî yetki Fable'a devredildi. Aşağıdaki eski sürüm/rol/izin/3B notları tarihsel; güncel 2B, B-faz ve ürün kurallarının yerine geçmez.
 > - **Faz sırası:** **B0/B1 (KAPALI)** → **B2** (Savaş/ekonomi açıkları) → **B3** (108 ekran, grafik, ses, animasyon, efektler) → **B4** (Performans ve optimizasyon) → **B5** (Oynanabilir Yapıt ve uçtan uca doğrulama) → **B6** (Fable yönetiminde nihai doğrulama ve anahtar teslim).
 > - **Ara onaylar kaldırılmıştır (`WAIT_USER_B5` yok):** Oynanabilir ara sürüm bırakılabilir ancak kullanıcı geri bildirimi beklenerek çalışma durdurulmaz. Sayısal kabul kriterleri, zorunlu testler, kanıt zorunluluğu, fren tavanı, ürün kararları, yayın/harcama sınırları ve gizli holdout tohum ayrılığı (`BLOCKED` kuralı) korunur.
@@ -6,7 +7,7 @@
 
 # Demir Diyarı · Oturum hafızası
 
-Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı** (sayfa başlığı "Korant Online"). Tarayıcıda çalışan, YALNIZCA YATAY çizilen 3B mobil RPG: vanilla ES modülleri, three.js r160 gömülü, sıra tabanlı belirlenimci savaş. Hikâye: **Vahran: Tarihin Külleri** (`_tasarim/VAHRAN_destan.txt`).
+Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı** (sayfa başlığı "Korant Online"). Tarihsel teknik tanım (önceki 3B sürümü; güncel hedef değildir): tarayıcıda çalışan mobil RPG; vanilla ES modülleri, three.js r160 gömülü, sıra tabanlı belirlenimci savaş. Hikâye: **Vahran: Tarihin Külleri** (`_tasarim/VAHRAN_destan.txt`).
 
 ## Çalışma şekli
 - Özgün Korant kimliği, 42 sahne, karakterler, eşya ikonları, sesler, açılış müziği ve mevcut mekanikler korunur; P35 referanslarına mümkün olduğunca birebir yaklaşılır.

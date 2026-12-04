@@ -4,6 +4,8 @@
 > **UYARI — KULLANMA:** `main` dalını, tarihsel `fable/*`, `f3/*`, `f4/*` dallarını, `[TARİHSEL]` işaretli [PR #1](https://github.com/fatihkurnzz/korant-online-v51-team-b/pull/1)'i ve eski `90/95` / eski Gemini talimatlarını güncel başlangıç kaynağı olarak **kullanma**. Geçmiş ve kaynaklar silinmemiştir; arşiv olarak korunur.
 > **FİİLÎ DEVİR — V5-FABLE ETKİN (05.12.2026):** Kullanıcının devam yetkisiyle hazırlık SHA `4a11193d17b8ec0c9533ac418e07cc66642b7ba5` temelinde bu etkinleştirme commit'i `team-b/integration` dalına alınır. Bu commit'in integration üzerinde yayımlanmasıyla Fable tek yetkili ve tek sorumludur. V4.2'nin rol/onay ve eski faz sırası hükümleri tarihsel; değişmez teknik şartları korunur. [Devir kaydı](docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md).
 
+> **Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online, tarayıcı tabanlı mobil RPG'dir; MMORPG değildir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez. Güncel geliştirme hedefi 2B'dir; 3B askıdadır.
+
 ---
 
 ## 1. Nihai Yetki Düzeni ve Değişmez Koşullar (Fiilî Devir Sonrası)

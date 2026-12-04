@@ -17,8 +17,9 @@
 - **B6 — Fable yönetiminde nihai doğrulama ve anahtar teslim:** Dondurulmuş final SHA, değişmeyen kanıtların etkin girdi SHA eşitliğiyle devri + etkilenenlerin tekrarı, final özel Yapıt, kaynak, Git bundle, SHA manifesti, kapanış matrisi, performans ve lisans şerhleri.
 
 ## 3. Değişmez Koşullar ve Sınırlar
+- **Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online, tarayıcı tabanlı mobil RPG'dir; MMORPG değildir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez. Güncel geliştirme hedefi 2B'dir; 3B askıdadır.
 - **A/B ayrımı:** A ekibine dokunulmaz.
-- **Özgün Korant kimliği ve P35 sadakati:** Hedef genel MMORPG estetiği değil, Korant'ın özgün kimliğini (42 özgün sahne, karakterler, eşya ikonları, sesler, özgün açılış müziği, 6 arma, yeşil Kragmir, hikâye, halk kimlikleri, mevcut mekanikler) koruyarak P35'e mümkün olduğunca birebir yaklaşmaktır.
+- **Özgün Korant kimliği ve P35 sadakati:** Hedef Korant'a özgü mobil RPG estetiğidir; Korant'ın özgün kimliğini (42 özgün sahne, karakterler, eşya ikonları, sesler, özgün açılış müziği, 6 arma, yeşil Kragmir, hikâye, halk kimlikleri, mevcut mekanikler) koruyarak P35'e mümkün olduğunca birebir yaklaşmaktır.
 - **Fren tavanı ve ürün kararları:** `cap 0,2` ("en çok yaklaşık %10"), zayıf kurulumları güçlendirme yasağı, `ww = 0`, 45 aktör hamlesi, `NI-2(a)` (`0c24d83`), `H1 = 0,30` (`B2_KOZ_URUN_KARARI_H1.md`) korunur.
 - **Kapsam dışı (`H-7`):** Fiziksel Android ve iOS/Safari testleri tamamen **KAPSAM_DISI**dır.
 - **Yayın ve harcama sınırları:** Kamusal yayın, ücretli işlem, gerçek oyuncu verisine müdahale ve geri döndürülemez işlem yapılmaz.

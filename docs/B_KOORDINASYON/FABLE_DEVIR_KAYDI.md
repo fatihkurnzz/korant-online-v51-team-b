@@ -9,6 +9,8 @@
 
 ## 1. Nihai Yönetim Kararı (Fiilî Devir Sonrası)
 
+- **Ürün türü (05.12.2026 kullanıcı düzeltmesi): Korant Online, tarayıcı tabanlı mobil RPG'dir; MMORPG değildir.** Mevcut çevrimiçi/sosyal özellikler, savaş modları ve mekanikler korunur; bu tanım yeni çok oyunculu altyapı veya kapsam genişletme yetkisi vermez. Güncel geliştirme hedefi 2B'dir; 3B askıdadır.
+
 - **Tek sorumluluk:** Fiilî devirden sonra **Fable tek sorumludur**. GPT, Dot, Codex, Opus, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu veya onayını beklemez.
 - **Güncel faz sırası (fiilî devir sonrası):**
   - **B2 / B3 kapanışı** (mevcut açıkların kapatılması — açık işler devre engel değildir)
@@ -67,7 +69,7 @@ Fable, V13 ve V14 entegrasyonu sırasında aşağıdaki mevcut başarılı varl�
 - **Özgün 42 sahne:** `oyun-son/sahneler/` (`29` dosya) + `oyun-son/interiors/` (`13` dosya) = **`42` sahne**; ek başkent/çarşı/klan sahne+atlas `oyun-son/img/kd/` (`10`), `oyun-son/img/korant-acilis.jpg`, `oyun-son/img/p28/bg_zafer_aniti.webp`.
 - **Karakterler, portreler, eşya ikonları ve 3B modeller:** `oyun-son/img/ik/kar/` (`36`), `oyun-son/img/ik/portre/` (`24`), `oyun-son/img/ik/gorsel/` (`38` + `14` `.bin`), `oyun-son/img/ik/p24/` (`43`), `oyun-son/img/items3d/` (`13`), `oyun-son/models/` (`5`), `oyun-son/img/v51_armalar/` (`2`), `oyun-son/img/p27/` (`9`), `oyun-son/img/portraits.json`.
 - **Sesler ve özgün açılış müziği:** `oyun-son/audio/` (`94` dosya — özgün açılış müziği değiştirilmez).
-- **Korant kimliği ve mekanikler:** İsimler, hikâye, altı arma, yeşil Kragmir, Elentha (altın/lacivert/taş) ve Kragmir (koyu demir/bordo/gölge) halk kimlikleri, 9 Yashka pozu ve mevcut mekanikler korunur. Hedef genel MMORPG estetiği değil, Korant kimliğini koruyarak P35'e mümkün olduğunca birebir yaklaşmaktır (menüleri tam ekrana yayma; Zafer/Yenilgi ayrı).
+- **Korant kimliği ve mekanikler:** İsimler, hikâye, altı arma, yeşil Kragmir, Elentha (altın/lacivert/taş) ve Kragmir (koyu demir/bordo/gölge) halk kimlikleri, 9 Yashka pozu ve mevcut mekanikler korunur. Hedef özgün mobil RPG estetiğidir; Korant kimliğini koruyarak P35'e mümkün olduğunca birebir yaklaşmaktır (menüleri tam ekrana yayma; Zafer/Yenilgi ayrı).
 
 ---
 
