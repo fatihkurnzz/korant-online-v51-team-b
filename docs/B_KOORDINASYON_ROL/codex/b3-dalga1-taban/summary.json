@@ -22,12 +22,11 @@
   },
   "mainContexts": 12,
   "mainMeasurements": 36,
-  "selected": 32,
-  "passed": 7,
+  "selected": 40,
+  "passed": 8,
   "missingContexts": [
     "sancak-412x915-tr",
     "sancak-412x915-en",
-    "ocak-880x406-tr",
     "ocak-880x406-en",
     "ocak-667x375-tr",
     "ocak-667x375-en",
@@ -618,6 +617,148 @@
         "p35"
       ],
       "record": "sancak-667x375-en/raw/sancak-667x375-en/rollback-storage-43ead778-f2af-46b4-8568-f2e081da98ed/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-010",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "bag",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "8c4f0c3ad01d8d87786d53a42ed8665c4f1fe558232df8ddfd9fd904fc346c2a",
+      "ok": false,
+      "failed": [
+        "opening-music-played"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/bag-43abece5-52c9-4945-a7e0-8f050466b759/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-020",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "anvil",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "531faa0c3b377e20581c36e360e5fb68e9be02d01e89821cddadf5e25ea216ac",
+      "ok": true,
+      "failed": [],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/anvil-20da5e28-e336-4f72-8f84-f9e4e692a8bb/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-090",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "win",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "a55d837f3f0d0d01b40dc8daee48e10e8f67589fca1c2a055546f336b209b53d",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/win-f923e08f-d9da-47d7-a3fb-a4d2978a6abd/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-090",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "loss",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "d5e7fa27a3710f0b8b5c5b75127bea692c73663169df68c82aa45ce9b4260333",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/loss-883f3823-2785-40dc-bdf9-0d414d501ef7/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-090",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "win-continue",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "41e9fd4fb0a879a982075b5efccd5dc73c44a5ddda1ec3f71a745acde1289462",
+      "ok": false,
+      "failed": [
+        "achievement/next-live"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/win-continue-a0d6317c-f23a-425e-ace6-97c887fe3af5/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-010",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "bag-notice",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "c17b887b6dab38906e3e5ee88f77947b1a03f972834e62a61558d07f87415044",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/bag-notice-bd1d7258-7559-4fbd-a774-8a7d657d9ef9/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "rollback-query",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "66878d3ed95da5a5e207b845c82f009a5494f60bc8022a4b6a2eeb638b21c4f3",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/rollback-query-ac39821b-8e75-4bdf-8814-f39b4f32f8ab/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "ocak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "rollback-storage",
+      "candidate": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+      "inputSha": "5a228d6faf4e8efc634a2dcb2dd9e14011b5fb84643dc8328f4e503520eb6bec",
+      "ok": false,
+      "failed": [
+        "p35"
+      ],
+      "record": "ocak-880x406-tr/raw/ocak-880x406-tr/rollback-storage-e9963603-26ce-4f79-a630-db13b43ae020/measurement.json",
       "resumed": false
     }
   ]
