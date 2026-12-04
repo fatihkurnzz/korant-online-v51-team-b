@@ -16,11 +16,12 @@ const require = createRequire(import.meta.url);
 const options = parseArgs({ options: {
   tree: { type: 'string', default: '.' }, out: { type: 'string' }, browser: { type: 'string' },
   context: { type: 'string' }, state: { type: 'string' }, base: { type: 'string' },
-  entry: { type: 'string', default: 'index.html' },
+  entry: { type: 'string', default: 'index.html' }, publication: { type: 'string' },
 } }).values;
 assert(options.out, '--out is required');
 assert(['index.html', 'kaynak.html'].includes(options.entry));
-const root = resolve(options.tree, 'oyun-son');
+const publication = options.publication ? resolve(options.publication) : null;
+const root = resolve(publication || options.tree, 'oyun-son');
 const output = resolve(options.out);
 const git = (...args) => execFileSync('git', ['-C', resolve(options.tree), ...args]);
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -28,6 +29,15 @@ const candidate = git('rev-parse', 'HEAD').toString().trim();
 const tree = git('ls-tree', '-r', 'HEAD', '--', 'oyun-son');
 const treeSha = sha(tree);
 assert.equal(git('status', '--porcelain', '--', 'oyun-son').toString(), '', 'Candidate game tree must be clean');
+let publicationSha = null;
+if (publication) {
+  const source = (await readFile(join(publication, 'SOURCE_SHA'), 'utf8')).trim();
+  assert.equal(source, candidate, 'Publication does not identify this candidate');
+  const manifest = await readFile(join(publication, 'PUBLICATION.sha256'));
+  execFileSync('sha256sum', ['--quiet', '-c', 'PUBLICATION.sha256'], { cwd: publication });
+  publicationSha = sha(manifest);
+}
+
 const files = ['dalga1.mjs', 'dalga1-akis.mjs', 'dalga1-olcum.mjs', 'dalga1-fikstur.mjs',
   '../ilerleme.js', '../../../tools/kabul/ekran_checkpoint.mjs'];
 const runner = Object.fromEntries(await Promise.all(files.map(async file =>
@@ -55,7 +65,7 @@ let browser;
 try {
   browser = await chromium.launch({ executablePath: options.browser, headless: true,
     args: ['--no-sandbox', '--enable-unsafe-swiftshader'] });
-  const metadata = { candidate, treeSha, runner, entry: options.entry, node: process.version,
+  const metadata = { candidate, treeSha, publicationSha, runner, entry: options.entry, node: process.version,
     os: process.platform, arch: process.arch, browser: browser.version(),
     playwright: require('playwright/package.json').version, mode: 'Chromium touch emulation', deviceScaleFactor: 1, trace: 'Playwright action and network events; PNG and DOM stored separately' };
   const origin = 'http://127.0.0.1:' + server.address().port;
