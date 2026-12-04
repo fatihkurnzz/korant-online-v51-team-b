@@ -165,7 +165,8 @@ taps.add((type, payload, p) => {
 });
 let lv = null, ad = null, ach = null;
 onState(s => {
-  if (!s) { lv = ad = ach = null; return; }
+  if (!s) { lv = ad = ach = null; seritKuyruk.length = 0; return; }
+  if (ad && ad !== s.name) seritKuyruk.length = 0;
   if (ad === s.name && lv !== null && s.lvl > lv) { const n = s.lvl; setTimeout(() => serit(`Seviye ${n}`, 'Yeni güç kazandın', 'seviye'), document.getElementById('battleUI')?.hidden === false ? 1300 : 150); }
   const last = s.notif?.list?.at?.(-1), key = last ? `${last.a}:${last.n}:${last.at}` : '';
   if (ad === s.name && ach !== null && key && key !== ach && last?.k === 'ach') setTimeout(() => serit('Başarım', String(last.n || last.a || ''), 'basarim'), 600);

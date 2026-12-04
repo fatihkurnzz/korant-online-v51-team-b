@@ -126,5 +126,23 @@
 
 - **Bağımsız Kabul Kapıları Korundu:** Çekirdek bağımsız kabulü verilmeden Dalga 2/Pilot canlı üretime geçilmez; düzeltilmiş Codex Köz adayı (#2) ve mühürlü Opus B2-01 adayı olmadan B2 birleştirilmez; B2 kabulünden önce B3 `team-b/integration` dalına birleştirilmez; B4/B5 kullanıcı izin kapısı (`WAIT_USER_B5`) korunur.
 
+### 6.4. Neon Medium Yeniden Denetimi (`v5_medium_denetim/` · Kalan Kenar Durumu + Tam 12 Bağlam Doğrulaması)
+
+`8efdbe1` düzeltmeleri Neon Medium tarafından bağımsız olarak yeniden denetlendi:
+
+1. **Korunan Başarılı Düzeltmeler:**
+   - `oyun-son/css/p35-kit.css` (`667×375` Çanta `@media (max-width: 740px), (max-height: 400px)` kuralı): `4/4` `667×375` bağlamında `actOverflow: false`, tüm hedefler `≥44×44`.
+   - `oyun-son/js/p33-canli.js` `.p33-serit` sıralı kuyruk mekanizması: savaş sonucunda eşzamanlı şerit çakışmasını kökünden giderdi (`maxConcurrentSerit: 1`, `maxSeritPairOverlap: 0`).
+   - `docs/B_KOORDINASYON_ROL/neon/B3_108_EKRAN_KATEGORI_VE_SANAT_PLANI.md` (`L65`): `oyun-son/shared/content.js:218-223` `PREMIUM` kademeleriyle (`Üyelik yok` / `Bronz` / `Gümüş` / `Platin`) ve `oyun-son/js/ic-mekan.js:22-47` 8 iç mekân ayrımıyla (`ors`, `han`, `ahir`, `taht`, `karaborsa`, `maden`, `klan`, `zafer`) %100 uyumlu olduğu doğrulandı.
+2. **Denetimde Bulunan ve Giderilen Kenar Durumu (`oyun-son/js/p33-canli.js:167-170`):**
+   - `onState` içinde oturum kapanışı (`!s`) veya karakter değişimi (`ad && ad !== s.name`) sırasında `seritKuyruk.length = 0` temizliği eklendi; önceki oturumdan kuyrukta bekleyen şeritlerin yeni karaktere sızması engellendi.
+3. **Güncel Kaynak Üzerinden İzole Paketleme (`paketle.mjs`, `uyari: []`) + Tam Kapsamlı Yeniden Doğrulama (`v5_medium_denetim/`):**
+   - **`medium_denetim_ozet.json` (`12/12` Çanta bağlamı + `4/4` gerçek Zafer):**
+     - `3 çözünürlük` (`880×406`, `667×375`, `412×915` mobil `hasTouch+isMobile`) × `2 halk` (`sancak`, `ocak`) × `2 dil` (`tr`, `en`) = **`12/12`** Çanta bağlamında **`bagActOverflowTrueCount: 0`** (`actOverflow: false`), `bodyActsOverlap: 0`, `growActsOverlap: 0`, `xMin/minTabDim/minActDim/topBtnMin = 44`, `frameSlice: "112 fill"`, `errs: []`. *(Ham JSON notu: `ocak 880×406 en` satırında `setLang('en')` yenilemesi sonrası başlangıç eşyası `nt: true` kaldığı için `actCount: 4` nedeniyle betiğin `actCount === 5` savı `ok: false` üretmiştir; 4/4 düğmede `actOverflow: false`, `bodyActsOverlap: 0`, `growActsOverlap: 0`, `44×44` tamdır.)*
+     - `4/4` gerçek 1-1 Zafer bağlamında (`sancak/ocak` × `667×375` & `880×406`): **`maxConcurrentSerit: 1`**, **`maxSeritPairOverlap: 0`**, **`maxSeritHeadOverlap: 0`**.
+   - **`b1_reg/b1_dogrula_sonuc.json` (`b1_dogrula.js`):** **`allOk: true`**, `errs: []` (`sancak/ocak` `btnsRect` `44px`, `h5OverlapHead: 0`, `h5OverlapBtns: 0`, zafer/yenilgi ezgi erken çıkış durdurma OK, Kragmir EN Çanta→Kuşan→Örs `+2` + kalıcılık OK).
+   - **Ham Kanıt / Rapor Tutarlılığı:** `v5_nihai_kanit/` (tarihsel `2d74f60` kanıtı: `v5_ozet_sancak.json`'da `2` [`667×375 TR/EN`], `v5_ozet_ocak.json`'da `1` [`667×375 TR`] = toplam `3` `actOverflow: true`), `v5_fix_kanit/` (`4/4` `667×375` `actOverflow: false`) ve `v5_medium_denetim/` (`12/12` Çanta `actOverflow: false` + `4/4` Zafer `0` çakışma + `b1_dogrula.js allOk: true`) bozulmadan korunmuş ve `SHA256SUMS` ile doğrulanmıştır.
+
+
 
 
