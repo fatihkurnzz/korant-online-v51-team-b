@@ -1,0 +1,306 @@
+{
+  "metadata": {
+    "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+    "treeSha": "d9bb381adb46178e38872ca2f3ea8bc3ea9bcda119ec4f4d90f08dcb29ec8acf",
+    "publicationSha": "7b4e04676162d0a5158f177788ac5f729511e8dcbc0a057480f728e19b33366f",
+    "runner": {
+      "dalga1.mjs": "56443acca63dc0c54e8b900ced062022fb6682b515c1af43359db215a8ec038b",
+      "dalga1-akis.mjs": "8672b8660765af38182b6345b19e164542c7f0708f82020f057db9b5706c29cc",
+      "dalga1-olcum.mjs": "2cf18137f25e25d444558c380c8eb64c073ecc9132278713bb07cfb32de4fdc1",
+      "dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "../ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9",
+      "../../../tools/kabul/ekran_checkpoint.mjs": "12a90f2bebe9a8b5c4c10e07bb718cd52ea1e16879b2bd156225997905263b26"
+    },
+    "entry": "index.html",
+    "node": "v24.22.3",
+    "os": "linux",
+    "arch": "x64",
+    "browser": "156.0.8078.79",
+    "playwright": "1.62.1",
+    "mode": "Chromium touch emulation",
+    "deviceScaleFactor": 1,
+    "trace": "Playwright action and network events; PNG and DOM stored separately"
+  },
+  "mainContexts": 12,
+  "mainMeasurements": 36,
+  "selected": 16,
+  "passed": 12,
+  "missingContexts": [
+    "sancak-667x375-tr",
+    "sancak-667x375-en",
+    "sancak-412x915-tr",
+    "sancak-412x915-en",
+    "ocak-880x406-tr",
+    "ocak-880x406-en",
+    "ocak-667x375-tr",
+    "ocak-667x375-en",
+    "ocak-412x915-tr",
+    "ocak-412x915-en"
+  ],
+  "cases": [
+    {
+      "screen": "P35-009",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "bag",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "7e9fee8314101d79fd5c250b530b4871d78e5118755226a8853bb6da121fb924",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/bag-0ad4e4c3-dba5-46a2-97a2-8ecf96c6b099/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-019",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "anvil",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "08615097673ba77a27d9199dbddc74c15db4b767d4c156b21216e8eef7e5adc5",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/anvil-bc228c7b-99e8-40e3-a59e-e84a40e981fe/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "win",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "3bb31182224031588cacd0627c15db93b38eb78f82af8ff7263d96108e8f8888",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/win-fb38047e-23a4-42e1-af00-33d3bbfe840a/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "loss",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "c04b8ccd1145704586449d2a637e974d9bef883820394fb12f5db4e8fba5dadf",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/loss-a23c1cb7-2ca9-4612-a239-525772f98691/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "win-continue",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "508c2b41f628faa1a3cd2a34f0c251342c7841996ff2830af1c310a0c7142a30",
+      "ok": false,
+      "failed": [
+        "achievement/geometry"
+      ],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/win-continue-35ae8fbd-dd36-4acb-908c-648b4c18697e/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-009",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "bag-notice",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "c66a7cbec38d4e529fc01819f49f97d4ff5526e158fe56b4175e43139d4c4440",
+      "ok": false,
+      "failed": [
+        "flow"
+      ],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/bag-notice-272d6941-9c91-4597-b8c9-fcafe4f9a4e7/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "rollback-query",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "3b53fd5504edc5c979c1a3239520f0e291c4f660719c6031b86f8a527be1300e",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/rollback-query-5e008e21-924a-4bdf-9d0c-d6dc798367e5/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "tr",
+      "state": "rollback-storage",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "724922831a879178b20114a3f194c7f5d49d5d321242bdb9a8f9e3e590767a7a",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-tr/raw/sancak-880x406-tr/rollback-storage-aba83b77-596d-4b76-be78-41ffd9d67d4a/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-009",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "bag",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "eb82722ecb8fcfb15edd4b98476893144da767cb245e40a82f85676cae6e1e67",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/bag-3c0d3d59-3e99-40e1-8860-82460d40b0a8/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-019",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "anvil",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "91da5a6eff52a4010f2aed561cecefe2da38a998a750b1c0ca644d29b24bcf71",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/anvil-99a87279-33ef-4a24-b55c-6cd0ef93550c/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "win",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "78c999920d7d8e5cf20bedb4cdbada763bf55b00585c00c72b7af353edf1758f",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/win-a0b2044a-7a62-4d8c-a422-3fac24e0869d/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "loss",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "e5b75e96a600bfea00af6264b1ed3b79eacf5b6e8bdb13714b556831e29dd193",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/loss-e2f4a081-7358-4916-a713-14a6ec1edcc3/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-089",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "win-continue",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "71714ad5bc82e58c5dd897c76e7e49e8107632b4b371740cec51f1e786f65ad1",
+      "ok": false,
+      "failed": [
+        "achievement/geometry"
+      ],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/win-continue-06116e2d-fbcd-420f-a6fa-ac64a1fd9bdf/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35-009",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "bag-notice",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "4f7e83eccc71b6d68b2bc2b08f68bdbce5b12174a374191c90954f098d968f76",
+      "ok": false,
+      "failed": [
+        "bag-notice/overlap"
+      ],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/bag-notice-87ed5de8-2620-4aaf-81b7-73a2cb7d7f0b/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "rollback-query",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "f338e1ec62f4193b44a38f01ef54e38fc7315f97829773652f4441fd446876e6",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/rollback-query-783eec73-f69a-4463-be77-8fc6f9f8eae6/measurement.json",
+      "resumed": false
+    },
+    {
+      "screen": "P35",
+      "faction": "sancak",
+      "viewport": [
+        880,
+        406
+      ],
+      "language": "en",
+      "state": "rollback-storage",
+      "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
+      "inputSha": "3fd03c96ec05bac2e7d887cb9a50c11d708047dbf57d631509353e1a49526dac",
+      "ok": true,
+      "failed": [],
+      "record": "sancak-880x406-en/raw/sancak-880x406-en/rollback-storage-0fdd3b9b-e170-4fad-8bf3-f439017481ad/measurement.json",
+      "resumed": false
+    }
+  ]
+}
