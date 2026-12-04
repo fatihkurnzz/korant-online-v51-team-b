@@ -1,6 +1,6 @@
 # Codex · B3 Dalga 1
 
-**RUNNING · Chromium taban/aday karşılaştırması.**
+**RESUME · Kullanıcı isteğiyle ölçüm checkpoint’te durduruldu.**
 Dot başlangıç kaydı `eec4c9377f079f1deac18bf1021dc0c0fed30d53`.
 Neon hazırlık tabanı `8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda`.
 Ölçüm dalı `team-b/b3-test`, taban koşucu sürümü `1386710205502c1d43bac8da9834007d73a3d1e2`.
@@ -38,13 +38,13 @@ koşucu ölçüm, ham kanıt ve kayıt noktalarını saklar. [Komut ve ölçütl
 
 ## RESUME
 
-Taban ve adayda aynı 12 bağlam doğrulanmış ekran kayıtlarından devam ediyor.
-Adayın üretim girişini çalıştıran test paketi temiz kaynak adayından geçici
-dizinde üretildi. Oyun kaynakları ve koordinasyon dosyaları Neon dalında kalır.
-İki ölçüm tamamlanınca `karsilastir.py` ile aynı ekran/dil/ölçü/durum
-kayıtlarını eşleştir.
-Görsel puanlama bağımsız denetimde, ortak rubrikle yapılır. Asgari 90 ve
-hedef 95 korunur. B2 bağımsız kabulünden önce B3 integration birleşimi
-yapılmaz. Dalga 2 açık değildir.
+Taban 96/96 kayıt. Aday 45/96 doğrulanmış kayıt, 51 bekleyen akış.
+Dört 667×375 bağlamı tamamlandı. Eksik ekran durumları ve aday SHA'sı
+[durum kaydında](b3-dalga1-checkpoint/durum.json), biten ham dosyalar ve
+kayıt noktaları [arşivde](b3-dalga1-checkpoint/ham-checkpoint.tar.gz).
+[SHA-256 manifesti](b3-dalga1-checkpoint/SHA256SUMS).
+Taban ve adayın ek teşhisinden ikişer kayıt da arşivde. Aktif koşucu yok.
 
-Testler kullanılabilir. Şimdi ölçüm süreci dışında uyandırılacak oturum yok.
+```bash
+bash test/tarayici/b3/devam.sh
+```

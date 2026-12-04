@@ -1,0 +1,86 @@
+{
+  "baseline": "8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda",
+  "candidate": "3f943b735f71eb454501f3ca4470adc5fbabff3e",
+  "publicationManifestSha256": "42fe2ffd0a7773f31bccc8d72aeee857461499d0bf4d0c847970c85a9a2a2316",
+  "baselineOriginalVerified": 96,
+  "checkpointCounts": {
+    "aday": 45,
+    "taban-teshis": 2,
+    "aday-teshis": 2
+  },
+  "completedCandidateContexts": [
+    "sancak-667x375-tr",
+    "sancak-667x375-en",
+    "ocak-667x375-tr",
+    "ocak-667x375-en"
+  ],
+  "missingCandidateStates": {
+    "sancak-880x406-tr": [
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "sancak-880x406-en": [
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "sancak-412x915-tr": [
+      "bag",
+      "anvil",
+      "win",
+      "loss",
+      "win-continue",
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "sancak-412x915-en": [
+      "bag",
+      "anvil",
+      "win",
+      "loss",
+      "win-continue",
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "ocak-880x406-tr": [
+      "bag",
+      "anvil",
+      "win",
+      "loss",
+      "win-continue",
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "ocak-880x406-en": [
+      "loss",
+      "win-continue",
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "ocak-412x915-tr": [
+      "bag",
+      "anvil",
+      "win",
+      "loss",
+      "win-continue",
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ],
+    "ocak-412x915-en": [
+      "bag",
+      "anvil",
+      "win",
+      "loss",
+      "win-continue",
+      "bag-notice",
+      "rollback-query",
+      "rollback-storage"
+    ]
+  }
+}
