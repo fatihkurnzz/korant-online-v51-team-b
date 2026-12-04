@@ -1,0 +1,2800 @@
+{
+  "gear": {
+    "profiles": 18432,
+    "role_means_equal_gear_budget": {
+      "agu": 0.006557431115044488,
+      "alaz": 0.006577335781521267,
+      "boran": 0.0067033572726779515,
+      "bozan": 0.006803761376274957,
+      "nisanci": 0.006438905080159505,
+      "otaci": 0.006764024098714193,
+      "sur": 0.006524490780300564,
+      "yaran": 0.0062172605726453995
+    },
+    "role_ratio": 1.0943342806331833,
+    "role_pass": true,
+    "rare7_over_rare5": {
+      "30": {
+        "per_gear_mean": {
+          "standard4": 0.0044990887641906735,
+          "rare5": 0.0065363626480102535,
+          "rare7": 0.007549880504608154
+        },
+        "ratio": 1.155058388155135,
+        "ratio_ci95": [
+          1.1505344546879046,
+          1.1594255483038454
+        ],
+        "zero_denominator_draws": 0,
+        "status": "kalibrasyon_aralik_icinde",
+        "role_means": {
+          "sur": {
+            "standard4": 0.00448175048828125,
+            "rare5": 0.00633462142944336,
+            "rare7": 0.007469837188720703
+          },
+          "yaran": {
+            "standard4": 0.0046820068359375,
+            "rare5": 0.006111003875732422,
+            "rare7": 0.007162120819091797
+          },
+          "agu": {
+            "standard4": 0.004647933959960938,
+            "rare5": 0.006573429107666015,
+            "rare7": 0.007471096038818359
+          },
+          "nisanci": {
+            "standard4": 0.0043530120849609374,
+            "rare5": 0.00687948989868164,
+            "rare7": 0.007945980072021484
+          },
+          "otaci": {
+            "standard4": 0.004593269348144531,
+            "rare5": 0.006479251861572266,
+            "rare7": 0.007380416870117187
+          },
+          "bozan": {
+            "standard4": 0.004600238800048828,
+            "rare5": 0.006388168334960938,
+            "rare7": 0.007370819091796875
+          },
+          "alaz": {
+            "standard4": 0.004079582214355469,
+            "rare5": 0.006506824493408203,
+            "rare7": 0.0076502876281738285
+          },
+          "boran": {
+            "standard4": 0.004554916381835938,
+            "rare5": 0.007018112182617188,
+            "rare7": 0.007948486328125
+          }
+        }
+      },
+      "50": {
+        "per_gear_mean": {
+          "standard4": 0.0046660943031311035,
+          "rare5": 0.007286109924316406,
+          "rare7": 0.008445793628692628
+        },
+        "ratio": 1.1591636300333508,
+        "ratio_ci95": [
+          1.1543738841649154,
+          1.1641698079486595
+        ],
+        "zero_denominator_draws": 0,
+        "status": "kalibrasyon_aralik_icinde",
+        "role_means": {
+          "sur": {
+            "standard4": 0.004818939208984375,
+            "rare5": 0.006728359222412109,
+            "rare7": 0.007829391479492187
+          },
+          "yaran": {
+            "standard4": 0.004594512939453125,
+            "rare5": 0.006968666076660157,
+            "rare7": 0.007844470977783203
+          },
+          "agu": {
+            "standard4": 0.004733989715576172,
+            "rare5": 0.007724037170410156,
+            "rare7": 0.008257476806640626
+          },
+          "nisanci": {
+            "standard4": 0.004840286254882813,
+            "rare5": 0.006996257781982422,
+            "rare7": 0.007883522033691406
+          },
+          "otaci": {
+            "standard4": 0.004871753692626953,
+            "rare5": 0.007804058074951172,
+            "rare7": 0.00910718536376953
+          },
+          "bozan": {
+            "standard4": 0.005419170379638672,
+            "rare5": 0.007526546478271484,
+            "rare7": 0.009533649444580078
+          },
+          "alaz": {
+            "standard4": 0.004041797637939453,
+            "rare5": 0.006967006683349609,
+            "rare7": 0.008292098999023438
+          },
+          "boran": {
+            "standard4": 0.004008304595947265,
+            "rare5": 0.00757394790649414,
+            "rare7": 0.008818553924560548
+          }
+        }
+      },
+      "65": {
+        "per_gear_mean": {
+          "standard4": 0.004816774845123291,
+          "rare5": 0.007292777538299561,
+          "rare7": 0.008067004680633545
+        },
+        "ratio": 1.1061635485612946,
+        "ratio_ci95": [
+          1.1019924972540995,
+          1.1104526523127258
+        ],
+        "zero_denominator_draws": 0,
+        "status": "kalibrasyon_aralik_disinda",
+        "role_means": {
+          "sur": {
+            "standard4": 0.004755577087402344,
+            "rare5": 0.007642726898193359,
+            "rare7": 0.00865921401977539
+          },
+          "yaran": {
+            "standard4": 0.00492474365234375,
+            "rare5": 0.006559593200683594,
+            "rare7": 0.0071082267761230465
+          },
+          "agu": {
+            "standard4": 0.004868583679199219,
+            "rare5": 0.00721536636352539,
+            "rare7": 0.007524967193603516
+          },
+          "nisanci": {
+            "standard4": 0.004659698486328125,
+            "rare5": 0.006802574157714843,
+            "rare7": 0.007589324951171875
+          },
+          "otaci": {
+            "standard4": 0.005049331665039063,
+            "rare5": 0.00745867919921875,
+            "rare7": 0.008132270812988281
+          },
+          "bozan": {
+            "standard4": 0.005356613159179687,
+            "rare5": 0.007269245147705078,
+            "rare7": 0.007769401550292969
+          },
+          "alaz": {
+            "standard4": 0.004150520324707032,
+            "rare5": 0.008041759490966797,
+            "rare7": 0.009466144561767578
+          },
+          "boran": {
+            "standard4": 0.00476913070678711,
+            "rare5": 0.007352275848388672,
+            "rare7": 0.008286487579345704
+          }
+        }
+      }
+    },
+    "gear_pass": false
+  },
+  "equal_budget": {
+    "n": 3072,
+    "equal_budget_cells": 6,
+    "pay_per_role": {
+      "sur": 0.00605914306640625,
+      "agu": 0.006157969156901042,
+      "otaci": 0.006719899495442708,
+      "alaz": 0.006268503824869791,
+      "yaran": 0.006120249430338542,
+      "nisanci": 0.006303304036458333,
+      "bozan": 0.006901753743489583,
+      "boran": 0.005870595296223958
+    },
+    "role_ratio": 1.1756480212371103,
+    "role_ratio_by_level_stratum": {
+      "30/rare7": 1.270648041808,
+      "30/standard4": 1.1379525770268348,
+      "50/rare7": 1.305458441411977,
+      "50/standard4": 1.496341442995161,
+      "65/rare7": 1.2051766673635793,
+      "65/standard4": 1.2142050662168085
+    },
+    "role_pass": true,
+    "role_tier_faction": {
+      "30/rare7/agu/0/ocak": 0.007529541015625,
+      "30/rare7/agu/0/sancak": 0.0074658203125000005,
+      "30/rare7/agu/1/ocak": 0.007529541015625,
+      "30/rare7/agu/1/sancak": 0.0074658203125000005,
+      "30/rare7/agu/2/ocak": 0.007529541015625,
+      "30/rare7/agu/2/sancak": 0.0074658203125000005,
+      "30/rare7/agu/3/ocak": 0.007529541015625,
+      "30/rare7/agu/3/sancak": 0.0074658203125000005,
+      "30/rare7/alaz/0/ocak": 0.008552734375,
+      "30/rare7/alaz/0/sancak": 0.008869506835937499,
+      "30/rare7/alaz/1/ocak": 0.008552734375,
+      "30/rare7/alaz/1/sancak": 0.008869506835937499,
+      "30/rare7/alaz/2/ocak": 0.008552734375,
+      "30/rare7/alaz/2/sancak": 0.008869506835937499,
+      "30/rare7/alaz/3/ocak": 0.008552734375,
+      "30/rare7/alaz/3/sancak": 0.008869506835937499,
+      "30/rare7/boran/0/ocak": 0.0067406005859375,
+      "30/rare7/boran/0/sancak": 0.0070146484375,
+      "30/rare7/boran/1/ocak": 0.0067406005859375,
+      "30/rare7/boran/1/sancak": 0.0070146484375,
+      "30/rare7/boran/2/ocak": 0.0067406005859375,
+      "30/rare7/boran/2/sancak": 0.0070146484375,
+      "30/rare7/boran/3/ocak": 0.0067406005859375,
+      "30/rare7/boran/3/sancak": 0.0070146484375,
+      "30/rare7/bozan/0/ocak": 0.0079842529296875,
+      "30/rare7/bozan/0/sancak": 0.007441162109375,
+      "30/rare7/bozan/1/ocak": 0.0079842529296875,
+      "30/rare7/bozan/1/sancak": 0.007441162109375,
+      "30/rare7/bozan/2/ocak": 0.0079842529296875,
+      "30/rare7/bozan/2/sancak": 0.007441162109375,
+      "30/rare7/bozan/3/ocak": 0.0079842529296875,
+      "30/rare7/bozan/3/sancak": 0.007441162109375,
+      "30/rare7/nisanci/0/ocak": 0.0078115234375000005,
+      "30/rare7/nisanci/0/sancak": 0.007994384765625,
+      "30/rare7/nisanci/1/ocak": 0.0078115234375000005,
+      "30/rare7/nisanci/1/sancak": 0.007994384765625,
+      "30/rare7/nisanci/2/ocak": 0.0078115234375000005,
+      "30/rare7/nisanci/2/sancak": 0.007994384765625,
+      "30/rare7/nisanci/3/ocak": 0.0078115234375000005,
+      "30/rare7/nisanci/3/sancak": 0.007994384765625,
+      "30/rare7/otaci/0/ocak": 0.0078941650390625,
+      "30/rare7/otaci/0/sancak": 0.0073397216796875,
+      "30/rare7/otaci/1/ocak": 0.0078941650390625,
+      "30/rare7/otaci/1/sancak": 0.0073397216796875,
+      "30/rare7/otaci/2/ocak": 0.0078941650390625,
+      "30/rare7/otaci/2/sancak": 0.0073397216796875,
+      "30/rare7/otaci/3/ocak": 0.0078941650390625,
+      "30/rare7/otaci/3/sancak": 0.0073397216796875,
+      "30/rare7/sur/0/ocak": 0.0069024658203125,
+      "30/rare7/sur/0/sancak": 0.006808837890625,
+      "30/rare7/sur/1/ocak": 0.0069024658203125,
+      "30/rare7/sur/1/sancak": 0.006808837890625,
+      "30/rare7/sur/2/ocak": 0.0069024658203125,
+      "30/rare7/sur/2/sancak": 0.006808837890625,
+      "30/rare7/sur/3/ocak": 0.0069024658203125,
+      "30/rare7/sur/3/sancak": 0.006808837890625,
+      "30/rare7/yaran/0/ocak": 0.0069008789062500004,
+      "30/rare7/yaran/0/sancak": 0.0071152343750000005,
+      "30/rare7/yaran/1/ocak": 0.0069008789062500004,
+      "30/rare7/yaran/1/sancak": 0.0071152343750000005,
+      "30/rare7/yaran/2/ocak": 0.0069008789062500004,
+      "30/rare7/yaran/2/sancak": 0.0071152343750000005,
+      "30/rare7/yaran/3/ocak": 0.0069008789062500004,
+      "30/rare7/yaran/3/sancak": 0.0071152343750000005,
+      "30/standard4/agu/0/ocak": 0.0045064697265625,
+      "30/standard4/agu/0/sancak": 0.0044345703125,
+      "30/standard4/agu/1/ocak": 0.0045064697265625,
+      "30/standard4/agu/1/sancak": 0.0044345703125,
+      "30/standard4/agu/2/ocak": 0.0045064697265625,
+      "30/standard4/agu/2/sancak": 0.0044345703125,
+      "30/standard4/agu/3/ocak": 0.0045064697265625,
+      "30/standard4/agu/3/sancak": 0.0044345703125,
+      "30/standard4/alaz/0/ocak": 0.0042562255859375005,
+      "30/standard4/alaz/0/sancak": 0.0043411865234375,
+      "30/standard4/alaz/1/ocak": 0.0042562255859375005,
+      "30/standard4/alaz/1/sancak": 0.0043411865234375,
+      "30/standard4/alaz/2/ocak": 0.0042562255859375005,
+      "30/standard4/alaz/2/sancak": 0.0043411865234375,
+      "30/standard4/alaz/3/ocak": 0.0042562255859375005,
+      "30/standard4/alaz/3/sancak": 0.0043411865234375,
+      "30/standard4/boran/0/ocak": 0.0048923339843749995,
+      "30/standard4/boran/0/sancak": 0.00489111328125,
+      "30/standard4/boran/1/ocak": 0.0048923339843749995,
+      "30/standard4/boran/1/sancak": 0.00489111328125,
+      "30/standard4/boran/2/ocak": 0.0048923339843749995,
+      "30/standard4/boran/2/sancak": 0.00489111328125,
+      "30/standard4/boran/3/ocak": 0.0048923339843749995,
+      "30/standard4/boran/3/sancak": 0.00489111328125,
+      "30/standard4/bozan/0/ocak": 0.004493408203125,
+      "30/standard4/bozan/0/sancak": 0.004424560546875,
+      "30/standard4/bozan/1/ocak": 0.004493408203125,
+      "30/standard4/bozan/1/sancak": 0.004424560546875,
+      "30/standard4/bozan/2/ocak": 0.004493408203125,
+      "30/standard4/bozan/2/sancak": 0.004424560546875,
+      "30/standard4/bozan/3/ocak": 0.004493408203125,
+      "30/standard4/bozan/3/sancak": 0.004424560546875,
+      "30/standard4/nisanci/0/ocak": 0.0044133300781249996,
+      "30/standard4/nisanci/0/sancak": 0.0044638671875,
+      "30/standard4/nisanci/1/ocak": 0.0044133300781249996,
+      "30/standard4/nisanci/1/sancak": 0.0044638671875,
+      "30/standard4/nisanci/2/ocak": 0.0044133300781249996,
+      "30/standard4/nisanci/2/sancak": 0.0044638671875,
+      "30/standard4/nisanci/3/ocak": 0.0044133300781249996,
+      "30/standard4/nisanci/3/sancak": 0.0044638671875,
+      "30/standard4/otaci/0/ocak": 0.0048077392578125,
+      "30/standard4/otaci/0/sancak": 0.0047608642578125,
+      "30/standard4/otaci/1/ocak": 0.0048077392578125,
+      "30/standard4/otaci/1/sancak": 0.0047608642578125,
+      "30/standard4/otaci/2/ocak": 0.0048077392578125,
+      "30/standard4/otaci/2/sancak": 0.0047608642578125,
+      "30/standard4/otaci/3/ocak": 0.0048077392578125,
+      "30/standard4/otaci/3/sancak": 0.0047608642578125,
+      "30/standard4/sur/0/ocak": 0.00465869140625,
+      "30/standard4/sur/0/sancak": 0.0046751708984375,
+      "30/standard4/sur/1/ocak": 0.00465869140625,
+      "30/standard4/sur/1/sancak": 0.0046751708984375,
+      "30/standard4/sur/2/ocak": 0.00465869140625,
+      "30/standard4/sur/2/sancak": 0.0046751708984375,
+      "30/standard4/sur/3/ocak": 0.00465869140625,
+      "30/standard4/sur/3/sancak": 0.0046751708984375,
+      "30/standard4/yaran/0/ocak": 0.00467529296875,
+      "30/standard4/yaran/0/sancak": 0.0046361083984375,
+      "30/standard4/yaran/1/ocak": 0.00467529296875,
+      "30/standard4/yaran/1/sancak": 0.0046361083984375,
+      "30/standard4/yaran/2/ocak": 0.00467529296875,
+      "30/standard4/yaran/2/sancak": 0.0046361083984375,
+      "30/standard4/yaran/3/ocak": 0.00467529296875,
+      "30/standard4/yaran/3/sancak": 0.0046361083984375,
+      "50/rare7/agu/0/ocak": 0.0077510986328125,
+      "50/rare7/agu/0/sancak": 0.0075438232421875,
+      "50/rare7/agu/1/ocak": 0.0077510986328125,
+      "50/rare7/agu/1/sancak": 0.0075438232421875,
+      "50/rare7/agu/2/ocak": 0.0077510986328125,
+      "50/rare7/agu/2/sancak": 0.0075438232421875,
+      "50/rare7/agu/3/ocak": 0.0077510986328125,
+      "50/rare7/agu/3/sancak": 0.0075438232421875,
+      "50/rare7/alaz/0/ocak": 0.008152587890625,
+      "50/rare7/alaz/0/sancak": 0.0080235595703125,
+      "50/rare7/alaz/1/ocak": 0.008152587890625,
+      "50/rare7/alaz/1/sancak": 0.0080235595703125,
+      "50/rare7/alaz/2/ocak": 0.008152587890625,
+      "50/rare7/alaz/2/sancak": 0.0080235595703125,
+      "50/rare7/alaz/3/ocak": 0.008152587890625,
+      "50/rare7/alaz/3/sancak": 0.0080235595703125,
+      "50/rare7/boran/0/ocak": 0.00774658203125,
+      "50/rare7/boran/0/sancak": 0.007890625,
+      "50/rare7/boran/1/ocak": 0.00774658203125,
+      "50/rare7/boran/1/sancak": 0.007890625,
+      "50/rare7/boran/2/ocak": 0.00774658203125,
+      "50/rare7/boran/2/sancak": 0.007890625,
+      "50/rare7/boran/3/ocak": 0.00774658203125,
+      "50/rare7/boran/3/sancak": 0.007890625,
+      "50/rare7/bozan/0/ocak": 0.0098231201171875,
+      "50/rare7/bozan/0/sancak": 0.009959228515625,
+      "50/rare7/bozan/1/ocak": 0.0098231201171875,
+      "50/rare7/bozan/1/sancak": 0.009959228515625,
+      "50/rare7/bozan/2/ocak": 0.0098231201171875,
+      "50/rare7/bozan/2/sancak": 0.009959228515625,
+      "50/rare7/bozan/3/ocak": 0.0098231201171875,
+      "50/rare7/bozan/3/sancak": 0.009959228515625,
+      "50/rare7/nisanci/0/ocak": 0.007992919921875,
+      "50/rare7/nisanci/0/sancak": 0.007953125,
+      "50/rare7/nisanci/1/ocak": 0.007992919921875,
+      "50/rare7/nisanci/1/sancak": 0.007953125,
+      "50/rare7/nisanci/2/ocak": 0.007992919921875,
+      "50/rare7/nisanci/2/sancak": 0.007953125,
+      "50/rare7/nisanci/3/ocak": 0.007992919921875,
+      "50/rare7/nisanci/3/sancak": 0.007953125,
+      "50/rare7/otaci/0/ocak": 0.0085833740234375,
+      "50/rare7/otaci/0/sancak": 0.009213623046875,
+      "50/rare7/otaci/1/ocak": 0.0085833740234375,
+      "50/rare7/otaci/1/sancak": 0.009213623046875,
+      "50/rare7/otaci/2/ocak": 0.0085833740234375,
+      "50/rare7/otaci/2/sancak": 0.009213623046875,
+      "50/rare7/otaci/3/ocak": 0.0085833740234375,
+      "50/rare7/otaci/3/sancak": 0.009213623046875,
+      "50/rare7/sur/0/ocak": 0.0077821044921875,
+      "50/rare7/sur/0/sancak": 0.0074798583984375,
+      "50/rare7/sur/1/ocak": 0.0077821044921875,
+      "50/rare7/sur/1/sancak": 0.0074798583984375,
+      "50/rare7/sur/2/ocak": 0.0077821044921875,
+      "50/rare7/sur/2/sancak": 0.0074798583984375,
+      "50/rare7/sur/3/ocak": 0.0077821044921875,
+      "50/rare7/sur/3/sancak": 0.0074798583984375,
+      "50/rare7/yaran/0/ocak": 0.0075828857421875,
+      "50/rare7/yaran/0/sancak": 0.0075706787109375,
+      "50/rare7/yaran/1/ocak": 0.0075828857421875,
+      "50/rare7/yaran/1/sancak": 0.0075706787109375,
+      "50/rare7/yaran/2/ocak": 0.0075828857421875,
+      "50/rare7/yaran/2/sancak": 0.0075706787109375,
+      "50/rare7/yaran/3/ocak": 0.0075828857421875,
+      "50/rare7/yaran/3/sancak": 0.0075706787109375,
+      "50/standard4/agu/0/ocak": 0.00462744140625,
+      "50/standard4/agu/0/sancak": 0.004653564453125,
+      "50/standard4/agu/1/ocak": 0.00462744140625,
+      "50/standard4/agu/1/sancak": 0.004653564453125,
+      "50/standard4/agu/2/ocak": 0.00462744140625,
+      "50/standard4/agu/2/sancak": 0.004653564453125,
+      "50/standard4/agu/3/ocak": 0.00462744140625,
+      "50/standard4/agu/3/sancak": 0.004653564453125,
+      "50/standard4/alaz/0/ocak": 0.004075439453125,
+      "50/standard4/alaz/0/sancak": 0.00385302734375,
+      "50/standard4/alaz/1/ocak": 0.004075439453125,
+      "50/standard4/alaz/1/sancak": 0.00385302734375,
+      "50/standard4/alaz/2/ocak": 0.004075439453125,
+      "50/standard4/alaz/2/sancak": 0.00385302734375,
+      "50/standard4/alaz/3/ocak": 0.004075439453125,
+      "50/standard4/alaz/3/sancak": 0.00385302734375,
+      "50/standard4/boran/0/ocak": 0.0036063232421875,
+      "50/standard4/boran/0/sancak": 0.00368408203125,
+      "50/standard4/boran/1/ocak": 0.0036063232421875,
+      "50/standard4/boran/1/sancak": 0.00368408203125,
+      "50/standard4/boran/2/ocak": 0.0036063232421875,
+      "50/standard4/boran/2/sancak": 0.00368408203125,
+      "50/standard4/boran/3/ocak": 0.0036063232421875,
+      "50/standard4/boran/3/sancak": 0.00368408203125,
+      "50/standard4/bozan/0/ocak": 0.0054659423828125,
+      "50/standard4/bozan/0/sancak": 0.0054429931640625,
+      "50/standard4/bozan/1/ocak": 0.0054659423828125,
+      "50/standard4/bozan/1/sancak": 0.0054429931640625,
+      "50/standard4/bozan/2/ocak": 0.0054659423828125,
+      "50/standard4/bozan/2/sancak": 0.0054429931640625,
+      "50/standard4/bozan/3/ocak": 0.0054659423828125,
+      "50/standard4/bozan/3/sancak": 0.0054429931640625,
+      "50/standard4/nisanci/0/ocak": 0.0049044189453125,
+      "50/standard4/nisanci/0/sancak": 0.00499658203125,
+      "50/standard4/nisanci/1/ocak": 0.0049044189453125,
+      "50/standard4/nisanci/1/sancak": 0.00499658203125,
+      "50/standard4/nisanci/2/ocak": 0.0049044189453125,
+      "50/standard4/nisanci/2/sancak": 0.00499658203125,
+      "50/standard4/nisanci/3/ocak": 0.0049044189453125,
+      "50/standard4/nisanci/3/sancak": 0.00499658203125,
+      "50/standard4/otaci/0/ocak": 0.0049249267578125,
+      "50/standard4/otaci/0/sancak": 0.0050185546875,
+      "50/standard4/otaci/1/ocak": 0.0049249267578125,
+      "50/standard4/otaci/1/sancak": 0.0050185546875,
+      "50/standard4/otaci/2/ocak": 0.0049249267578125,
+      "50/standard4/otaci/2/sancak": 0.0050185546875,
+      "50/standard4/otaci/3/ocak": 0.0049249267578125,
+      "50/standard4/otaci/3/sancak": 0.0050185546875,
+      "50/standard4/sur/0/ocak": 0.0049953613281250005,
+      "50/standard4/sur/0/sancak": 0.004883056640625,
+      "50/standard4/sur/1/ocak": 0.0049953613281250005,
+      "50/standard4/sur/1/sancak": 0.004883056640625,
+      "50/standard4/sur/2/ocak": 0.0049953613281250005,
+      "50/standard4/sur/2/sancak": 0.004883056640625,
+      "50/standard4/sur/3/ocak": 0.0049953613281250005,
+      "50/standard4/sur/3/sancak": 0.004883056640625,
+      "50/standard4/yaran/0/ocak": 0.0047114257812500004,
+      "50/standard4/yaran/0/sancak": 0.0046981201171875,
+      "50/standard4/yaran/1/ocak": 0.0047114257812500004,
+      "50/standard4/yaran/1/sancak": 0.0046981201171875,
+      "50/standard4/yaran/2/ocak": 0.0047114257812500004,
+      "50/standard4/yaran/2/sancak": 0.0046981201171875,
+      "50/standard4/yaran/3/ocak": 0.0047114257812500004,
+      "50/standard4/yaran/3/sancak": 0.0046981201171875,
+      "65/rare7/agu/0/ocak": 0.008067749023437501,
+      "65/rare7/agu/0/sancak": 0.0080509033203125,
+      "65/rare7/agu/1/ocak": 0.008067749023437501,
+      "65/rare7/agu/1/sancak": 0.0080509033203125,
+      "65/rare7/agu/2/ocak": 0.008067749023437501,
+      "65/rare7/agu/2/sancak": 0.0080509033203125,
+      "65/rare7/agu/3/ocak": 0.008067749023437501,
+      "65/rare7/agu/3/sancak": 0.0080509033203125,
+      "65/rare7/alaz/0/ocak": 0.007738525390625,
+      "65/rare7/alaz/0/sancak": 0.0078524169921875,
+      "65/rare7/alaz/1/ocak": 0.007738525390625,
+      "65/rare7/alaz/1/sancak": 0.0078524169921875,
+      "65/rare7/alaz/2/ocak": 0.007738525390625,
+      "65/rare7/alaz/2/sancak": 0.0078524169921875,
+      "65/rare7/alaz/3/ocak": 0.007738525390625,
+      "65/rare7/alaz/3/sancak": 0.0078524169921875,
+      "65/rare7/boran/0/ocak": 0.0073260498046875,
+      "65/rare7/boran/0/sancak": 0.0072705078125,
+      "65/rare7/boran/1/ocak": 0.0073260498046875,
+      "65/rare7/boran/1/sancak": 0.0072705078125,
+      "65/rare7/boran/2/ocak": 0.0073260498046875,
+      "65/rare7/boran/2/sancak": 0.0072705078125,
+      "65/rare7/boran/3/ocak": 0.0073260498046875,
+      "65/rare7/boran/3/sancak": 0.0072705078125,
+      "65/rare7/bozan/0/ocak": 0.00801220703125,
+      "65/rare7/bozan/0/sancak": 0.0086158447265625,
+      "65/rare7/bozan/1/ocak": 0.00801220703125,
+      "65/rare7/bozan/1/sancak": 0.0086158447265625,
+      "65/rare7/bozan/2/ocak": 0.00801220703125,
+      "65/rare7/bozan/2/sancak": 0.0086158447265625,
+      "65/rare7/bozan/3/ocak": 0.00801220703125,
+      "65/rare7/bozan/3/sancak": 0.0086158447265625,
+      "65/rare7/nisanci/0/ocak": 0.00802734375,
+      "65/rare7/nisanci/0/sancak": 0.007892333984375,
+      "65/rare7/nisanci/1/ocak": 0.00802734375,
+      "65/rare7/nisanci/1/sancak": 0.007892333984375,
+      "65/rare7/nisanci/2/ocak": 0.00802734375,
+      "65/rare7/nisanci/2/sancak": 0.007892333984375,
+      "65/rare7/nisanci/3/ocak": 0.00802734375,
+      "65/rare7/nisanci/3/sancak": 0.007892333984375,
+      "65/rare7/otaci/0/ocak": 0.0086260986328125,
+      "65/rare7/otaci/0/sancak": 0.00896533203125,
+      "65/rare7/otaci/1/ocak": 0.0086260986328125,
+      "65/rare7/otaci/1/sancak": 0.00896533203125,
+      "65/rare7/otaci/2/ocak": 0.0086260986328125,
+      "65/rare7/otaci/2/sancak": 0.00896533203125,
+      "65/rare7/otaci/3/ocak": 0.0086260986328125,
+      "65/rare7/otaci/3/sancak": 0.00896533203125,
+      "65/rare7/sur/0/ocak": 0.0068094482421875,
+      "65/rare7/sur/0/sancak": 0.007910888671875,
+      "65/rare7/sur/1/ocak": 0.0068094482421875,
+      "65/rare7/sur/1/sancak": 0.007910888671875,
+      "65/rare7/sur/2/ocak": 0.0068094482421875,
+      "65/rare7/sur/2/sancak": 0.007910888671875,
+      "65/rare7/sur/3/ocak": 0.0068094482421875,
+      "65/rare7/sur/3/sancak": 0.007910888671875,
+      "65/rare7/yaran/0/ocak": 0.00783154296875,
+      "65/rare7/yaran/0/sancak": 0.007891357421875,
+      "65/rare7/yaran/1/ocak": 0.00783154296875,
+      "65/rare7/yaran/1/sancak": 0.007891357421875,
+      "65/rare7/yaran/2/ocak": 0.00783154296875,
+      "65/rare7/yaran/2/sancak": 0.007891357421875,
+      "65/rare7/yaran/3/ocak": 0.00783154296875,
+      "65/rare7/yaran/3/sancak": 0.007891357421875,
+      "65/standard4/agu/0/ocak": 0.0045721435546875,
+      "65/standard4/agu/0/sancak": 0.0046925048828125,
+      "65/standard4/agu/1/ocak": 0.0045721435546875,
+      "65/standard4/agu/1/sancak": 0.0046925048828125,
+      "65/standard4/agu/2/ocak": 0.0045721435546875,
+      "65/standard4/agu/2/sancak": 0.0046925048828125,
+      "65/standard4/agu/3/ocak": 0.0045721435546875,
+      "65/standard4/agu/3/sancak": 0.0046925048828125,
+      "65/standard4/alaz/0/ocak": 0.0047779541015625,
+      "65/standard4/alaz/0/sancak": 0.0047288818359375,
+      "65/standard4/alaz/1/ocak": 0.0047779541015625,
+      "65/standard4/alaz/1/sancak": 0.0047288818359375,
+      "65/standard4/alaz/2/ocak": 0.0047779541015625,
+      "65/standard4/alaz/2/sancak": 0.0047288818359375,
+      "65/standard4/alaz/3/ocak": 0.0047779541015625,
+      "65/standard4/alaz/3/sancak": 0.0047288818359375,
+      "65/standard4/boran/0/ocak": 0.00468603515625,
+      "65/standard4/boran/0/sancak": 0.0046982421875,
+      "65/standard4/boran/1/ocak": 0.00468603515625,
+      "65/standard4/boran/1/sancak": 0.0046982421875,
+      "65/standard4/boran/2/ocak": 0.00468603515625,
+      "65/standard4/boran/2/sancak": 0.0046982421875,
+      "65/standard4/boran/3/ocak": 0.00468603515625,
+      "65/standard4/boran/3/sancak": 0.0046982421875,
+      "65/standard4/bozan/0/ocak": 0.0055794677734375,
+      "65/standard4/bozan/0/sancak": 0.005578857421875,
+      "65/standard4/bozan/1/ocak": 0.0055794677734375,
+      "65/standard4/bozan/1/sancak": 0.005578857421875,
+      "65/standard4/bozan/2/ocak": 0.0055794677734375,
+      "65/standard4/bozan/2/sancak": 0.005578857421875,
+      "65/standard4/bozan/3/ocak": 0.0055794677734375,
+      "65/standard4/bozan/3/sancak": 0.005578857421875,
+      "65/standard4/nisanci/0/ocak": 0.0046553955078125,
+      "65/standard4/nisanci/0/sancak": 0.004534423828125,
+      "65/standard4/nisanci/1/ocak": 0.0046553955078125,
+      "65/standard4/nisanci/1/sancak": 0.004534423828125,
+      "65/standard4/nisanci/2/ocak": 0.0046553955078125,
+      "65/standard4/nisanci/2/sancak": 0.004534423828125,
+      "65/standard4/nisanci/3/ocak": 0.0046553955078125,
+      "65/standard4/nisanci/3/sancak": 0.004534423828125,
+      "65/standard4/otaci/0/ocak": 0.0052005615234375,
+      "65/standard4/otaci/0/sancak": 0.0053038330078125,
+      "65/standard4/otaci/1/ocak": 0.0052005615234375,
+      "65/standard4/otaci/1/sancak": 0.0053038330078125,
+      "65/standard4/otaci/2/ocak": 0.0052005615234375,
+      "65/standard4/otaci/2/sancak": 0.0053038330078125,
+      "65/standard4/otaci/3/ocak": 0.0052005615234375,
+      "65/standard4/otaci/3/sancak": 0.0053038330078125,
+      "65/standard4/sur/0/ocak": 0.00489794921875,
+      "65/standard4/sur/0/sancak": 0.0049058837890625,
+      "65/standard4/sur/1/ocak": 0.00489794921875,
+      "65/standard4/sur/1/sancak": 0.0049058837890625,
+      "65/standard4/sur/2/ocak": 0.00489794921875,
+      "65/standard4/sur/2/sancak": 0.0049058837890625,
+      "65/standard4/sur/3/ocak": 0.00489794921875,
+      "65/standard4/sur/3/sancak": 0.0049058837890625,
+      "65/standard4/yaran/0/ocak": 0.0049094238281249996,
+      "65/standard4/yaran/0/sancak": 0.0049200439453125,
+      "65/standard4/yaran/1/ocak": 0.0049094238281249996,
+      "65/standard4/yaran/1/sancak": 0.0049200439453125,
+      "65/standard4/yaran/2/ocak": 0.0049094238281249996,
+      "65/standard4/yaran/2/sancak": 0.0049200439453125,
+      "65/standard4/yaran/3/ocak": 0.0049094238281249996,
+      "65/standard4/yaran/3/sancak": 0.0049200439453125
+    }
+  },
+  "personal": {
+    "n_blocks": 8,
+    "n_trajectories": 512,
+    "battles": 73728,
+    "block_means": {
+      "1210000001": 0.2958061981201172,
+      "1212000001": 0.2909047508239746,
+      "1214000001": 0.3110769138336182,
+      "1216000001": 0.3026990833282471,
+      "1218000001": 0.2955574264526367,
+      "1220000001": 0.30082419204711913,
+      "1222000001": 0.3030506401062012,
+      "1224000001": 0.3000820255279541
+    },
+    "personal_mean": 0.3000001537799835,
+    "ci95": [
+      0.2949047991499189,
+      0.3050955084100481
+    ],
+    "cv": 0.020315887183998273,
+    "gate1": true,
+    "matched_old_by_block": {
+      "1210000001": 0.05859375,
+      "1212000001": 0.017578125,
+      "1214000001": 0.216796875,
+      "1216000001": 0.205078125,
+      "1218000001": 0.029296875,
+      "1220000001": 0.240234375,
+      "1222000001": 0.046875,
+      "1224000001": 0.041015625
+    },
+    "whole_and_remainder_start_zero": {
+      "1210000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 348626
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 348121
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 369876
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 369860
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 385874
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 384121
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 381856
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 380269
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 321831
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 323620
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 343195
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 339239
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 297713
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 302033
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 353429
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 355453
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 340767
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 335668
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 343744
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 347045
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 323553
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 317387
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 331219
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 334765
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 208993
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 212220
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 209048
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 212227
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 213956
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 211800
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 257630
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 255205
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 295768
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 295596
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 261917
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 262032
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 284361
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 285000
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 282338
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 284371
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 281989
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 283030
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 269064
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 274681
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 302714
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 299257
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 359467
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 353496
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 342172
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 344782
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 356682
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 360730
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 346943
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 354003
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 345506
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 346030
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 223316
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 220525
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 223544
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 223430
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 215765
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 219662
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 247061
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 242799
+        }
+      },
+      "1212000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 333121
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 334661
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 345994
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 345321
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 374071
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 381294
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 360799
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 360152
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 278516
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 277398
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 286812
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 288901
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 316336
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 318693
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 263270
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 263141
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 354565
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 358799
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 340578
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 341381
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 327314
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 327907
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 347653
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 349706
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 250541
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 252285
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 230863
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 229199
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 278223
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 282684
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 236131
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 239188
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 238507
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 233929
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 239126
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 236469
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 280279
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 284473
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 263267
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 262669
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 286621
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 290997
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 296829
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 295200
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 298815
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 293199
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 320788
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 316841
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 332722
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 331045
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 334812
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 335705
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 331812
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 336017
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 336264
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 341076
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 273344
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 270702
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 260058
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 257637
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 238142
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 243174
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 264537
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 270488
+        }
+      },
+      "1214000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 363071
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 362794
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 354087
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 358050
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 383166
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 383079
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 380431
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 385140
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 270169
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 266114
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 332373
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 332556
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 348729
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 348438
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 325976
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 322206
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 361159
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 360589
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 374372
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 372861
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 362935
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 372520
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 348874
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 352682
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 239823
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 237881
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 244754
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 238274
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 250313
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 247262
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 270989
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 268559
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 273300
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 273664
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 303860
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 300265
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 265219
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 265508
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 287350
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 291047
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 344598
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 343385
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 320194
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 322838
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 310353
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 313357
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 360520
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 357103
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 332737
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 325866
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 362059
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 358004
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 352774
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 351007
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 360840
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 363392
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 281482
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 280641
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 276959
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 277870
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 292966
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 290357
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 274588
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 275525
+        }
+      },
+      "1216000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 375132
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 376258
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 398133
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 387835
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 374678
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 370263
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 373720
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 367203
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 287114
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 286205
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 300884
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 302836
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 313899
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 318406
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 275406
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 275163
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 327008
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 329484
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 326557
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 333083
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 357870
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 356339
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 351238
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 350453
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 225210
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 225331
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 228129
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 228590
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 231940
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 231345
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 295867
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 295034
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 264359
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 266871
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 259116
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 260246
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 297018
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 295257
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 254036
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 251352
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 335644
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 335890
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 302788
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 306068
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 338693
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 330961
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 298423
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 293606
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 345922
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 343716
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 356517
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 353237
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 337959
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 340188
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 361706
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 357493
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 303027
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 298366
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 282787
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 286963
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 263546
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 260794
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 286962
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 285087
+        }
+      },
+      "1218000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 352460
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 351665
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 329671
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 325206
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 328878
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 326488
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 378332
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 385742
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 311134
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 315820
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 293549
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 293289
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 311413
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 305349
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 357725
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 357866
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 317881
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 316116
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 354588
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 354492
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 334641
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 334014
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 344653
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 346154
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 243345
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 237049
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 226782
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 227292
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 258654
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 259710
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 229584
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 227321
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 266084
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 266524
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 272958
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 269603
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 235307
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 233157
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 271386
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 270159
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 285028
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 283106
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 256523
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 257866
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 296883
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 292861
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 318841
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 316044
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 352617
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 365364
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 324601
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 321294
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 376368
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 374141
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 331322
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 335168
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 275628
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 276237
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 277141
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 278387
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 306750
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 299417
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 273661
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 274196
+        }
+      },
+      "1220000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 381668
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 376203
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 370085
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 371328
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 374370
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 369278
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 368468
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 379437
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 363715
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 366079
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 306465
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 307579
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 369792
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 366956
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 287205
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 285427
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 313487
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 318561
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 329422
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 326906
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 343974
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 341912
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 333883
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 334265
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 262683
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 259467
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 239449
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 240823
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 241787
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 247114
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 283810
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 289196
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 264560
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 262481
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 290652
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 288419
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 255700
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 253237
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 282273
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 286244
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 283281
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 280462
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 313820
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 310210
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 265554
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 265492
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 317030
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 313583
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 354960
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 356992
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 328884
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 330099
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 349910
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 351170
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 351375
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 355439
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 268511
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 273443
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 247106
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 250350
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 230482
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 232894
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 277535
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 272930
+        }
+      },
+      "1222000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 369500
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 365693
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 339964
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 337574
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 369173
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 366377
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 359605
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 356514
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 352717
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 352181
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 367074
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 365364
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 311424
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 306178
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 272642
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 275189
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 372726
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 373520
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 340650
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 345185
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 327530
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 331248
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 317643
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 318230
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 214123
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 211883
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 241081
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 240869
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 273669
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 272092
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 266498
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 269995
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 258271
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 256893
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 277437
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 279030
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 269991
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 275318
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 275004
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 276819
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 293852
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 290674
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 272264
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 271483
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 322075
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 324540
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 315260
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 312632
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 338352
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 335717
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 360037
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 361056
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 356570
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 352940
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 384249
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 380164
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 275513
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 277812
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 266885
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 261605
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 285156
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 286951
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 289952
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 286754
+        }
+      },
+      "1224000001": {
+        "sur/0/0": {
+          "whole": 0,
+          "remaining_units": 315837
+        },
+        "sur/0/1": {
+          "whole": 0,
+          "remaining_units": 315348
+        },
+        "sur/1/0": {
+          "whole": 0,
+          "remaining_units": 340566
+        },
+        "sur/1/1": {
+          "whole": 0,
+          "remaining_units": 338735
+        },
+        "sur/2/0": {
+          "whole": 0,
+          "remaining_units": 356589
+        },
+        "sur/2/1": {
+          "whole": 0,
+          "remaining_units": 356890
+        },
+        "sur/3/0": {
+          "whole": 0,
+          "remaining_units": 372457
+        },
+        "sur/3/1": {
+          "whole": 0,
+          "remaining_units": 382330
+        },
+        "agu/0/0": {
+          "whole": 0,
+          "remaining_units": 312608
+        },
+        "agu/0/1": {
+          "whole": 0,
+          "remaining_units": 314155
+        },
+        "agu/1/0": {
+          "whole": 0,
+          "remaining_units": 305711
+        },
+        "agu/1/1": {
+          "whole": 0,
+          "remaining_units": 302747
+        },
+        "agu/2/0": {
+          "whole": 0,
+          "remaining_units": 354144
+        },
+        "agu/2/1": {
+          "whole": 0,
+          "remaining_units": 352133
+        },
+        "agu/3/0": {
+          "whole": 0,
+          "remaining_units": 325759
+        },
+        "agu/3/1": {
+          "whole": 0,
+          "remaining_units": 325226
+        },
+        "otaci/0/0": {
+          "whole": 0,
+          "remaining_units": 332586
+        },
+        "otaci/0/1": {
+          "whole": 0,
+          "remaining_units": 332056
+        },
+        "otaci/1/0": {
+          "whole": 0,
+          "remaining_units": 334400
+        },
+        "otaci/1/1": {
+          "whole": 0,
+          "remaining_units": 330744
+        },
+        "otaci/2/0": {
+          "whole": 0,
+          "remaining_units": 342784
+        },
+        "otaci/2/1": {
+          "whole": 0,
+          "remaining_units": 343203
+        },
+        "otaci/3/0": {
+          "whole": 0,
+          "remaining_units": 354739
+        },
+        "otaci/3/1": {
+          "whole": 0,
+          "remaining_units": 356118
+        },
+        "alaz/0/0": {
+          "whole": 0,
+          "remaining_units": 262244
+        },
+        "alaz/0/1": {
+          "whole": 0,
+          "remaining_units": 259592
+        },
+        "alaz/1/0": {
+          "whole": 0,
+          "remaining_units": 260536
+        },
+        "alaz/1/1": {
+          "whole": 0,
+          "remaining_units": 258696
+        },
+        "alaz/2/0": {
+          "whole": 0,
+          "remaining_units": 242362
+        },
+        "alaz/2/1": {
+          "whole": 0,
+          "remaining_units": 245285
+        },
+        "alaz/3/0": {
+          "whole": 0,
+          "remaining_units": 261477
+        },
+        "alaz/3/1": {
+          "whole": 0,
+          "remaining_units": 262061
+        },
+        "yaran/0/0": {
+          "whole": 0,
+          "remaining_units": 263830
+        },
+        "yaran/0/1": {
+          "whole": 0,
+          "remaining_units": 263710
+        },
+        "yaran/1/0": {
+          "whole": 0,
+          "remaining_units": 269771
+        },
+        "yaran/1/1": {
+          "whole": 0,
+          "remaining_units": 269943
+        },
+        "yaran/2/0": {
+          "whole": 0,
+          "remaining_units": 234253
+        },
+        "yaran/2/1": {
+          "whole": 0,
+          "remaining_units": 230621
+        },
+        "yaran/3/0": {
+          "whole": 0,
+          "remaining_units": 226014
+        },
+        "yaran/3/1": {
+          "whole": 0,
+          "remaining_units": 225942
+        },
+        "nisanci/0/0": {
+          "whole": 0,
+          "remaining_units": 329793
+        },
+        "nisanci/0/1": {
+          "whole": 0,
+          "remaining_units": 330943
+        },
+        "nisanci/1/0": {
+          "whole": 0,
+          "remaining_units": 340442
+        },
+        "nisanci/1/1": {
+          "whole": 0,
+          "remaining_units": 338986
+        },
+        "nisanci/2/0": {
+          "whole": 0,
+          "remaining_units": 314800
+        },
+        "nisanci/2/1": {
+          "whole": 0,
+          "remaining_units": 312584
+        },
+        "nisanci/3/0": {
+          "whole": 0,
+          "remaining_units": 338956
+        },
+        "nisanci/3/1": {
+          "whole": 0,
+          "remaining_units": 345426
+        },
+        "bozan/0/0": {
+          "whole": 0,
+          "remaining_units": 358660
+        },
+        "bozan/0/1": {
+          "whole": 0,
+          "remaining_units": 357633
+        },
+        "bozan/1/0": {
+          "whole": 0,
+          "remaining_units": 322089
+        },
+        "bozan/1/1": {
+          "whole": 0,
+          "remaining_units": 323495
+        },
+        "bozan/2/0": {
+          "whole": 0,
+          "remaining_units": 362621
+        },
+        "bozan/2/1": {
+          "whole": 0,
+          "remaining_units": 360714
+        },
+        "bozan/3/0": {
+          "whole": 0,
+          "remaining_units": 332342
+        },
+        "bozan/3/1": {
+          "whole": 0,
+          "remaining_units": 333833
+        },
+        "boran/0/0": {
+          "whole": 0,
+          "remaining_units": 267972
+        },
+        "boran/0/1": {
+          "whole": 0,
+          "remaining_units": 267698
+        },
+        "boran/1/0": {
+          "whole": 0,
+          "remaining_units": 259766
+        },
+        "boran/1/1": {
+          "whole": 0,
+          "remaining_units": 259410
+        },
+        "boran/2/0": {
+          "whole": 0,
+          "remaining_units": 280012
+        },
+        "boran/2/1": {
+          "whole": 0,
+          "remaining_units": 280285
+        },
+        "boran/3/0": {
+          "whole": 0,
+          "remaining_units": 268797
+        },
+        "boran/3/1": {
+          "whole": 0,
+          "remaining_units": 269025
+        }
+      }
+    },
+    "role_tier_faction": {
+      "agu/0/0": 0.30462194824218747,
+      "agu/0/1": 0.3054657897949219,
+      "agu/1/0": 0.3093972473144531,
+      "agu/1/1": 0.30969950866699214,
+      "agu/2/0": 0.32034027099609375,
+      "agu/2/1": 0.3203303375244141,
+      "agu/3/0": 0.29991160583496096,
+      "agu/3/1": 0.30003689575195314,
+      "alaz/0/0": 0.2318770294189453,
+      "alaz/0/1": 0.23174139404296873,
+      "alaz/1/0": 0.23037721252441407,
+      "alaz/1/1": 0.22973597717285157,
+      "alaz/2/0": 0.24324623107910154,
+      "alaz/2/1": 0.2436570739746094,
+      "alaz/3/0": 0.2562966156005859,
+      "alaz/3/1": 0.2566798095703125,
+      "boran/0/0": 0.264708984375,
+      "boran/0/1": 0.2636889038085938,
+      "boran/1/0": 0.25499285888671874,
+      "boran/1/1": 0.2552978668212891,
+      "boran/2/0": 0.25803675842285156,
+      "boran/2/1": 0.2578124084472656,
+      "boran/3/0": 0.2668897705078125,
+      "boran/3/1": 0.26664752197265623,
+      "bozan/0/0": 0.3360445861816406,
+      "bozan/0/1": 0.3364496612548828,
+      "bozan/1/0": 0.33533894348144533,
+      "bozan/1/1": 0.33499758911132815,
+      "bozan/2/0": 0.3430544128417969,
+      "bozan/2/1": 0.3440944519042969,
+      "bozan/3/0": 0.34210098266601563,
+      "bozan/3/1": 0.3424898071289062,
+      "nisanci/0/0": 0.29755796813964847,
+      "nisanci/0/1": 0.2978916778564453,
+      "nisanci/1/0": 0.2887021179199219,
+      "nisanci/1/1": 0.28979237365722654,
+      "nisanci/2/0": 0.2990888671875,
+      "nisanci/2/1": 0.29841746520996093,
+      "nisanci/3/0": 0.32073316955566405,
+      "nisanci/3/1": 0.31905670166015626,
+      "otaci/0/0": 0.33183979797363283,
+      "otaci/0/1": 0.3325864562988281,
+      "otaci/1/0": 0.3356759033203125,
+      "otaci/1/1": 0.3363987121582031,
+      "otaci/2/0": 0.331842041015625,
+      "otaci/2/1": 0.3332167510986328,
+      "otaci/3/0": 0.3345347442626953,
+      "otaci/3/1": 0.33404859924316405,
+      "sur/0/0": 0.34620510864257814,
+      "sur/0/1": 0.34631259155273436,
+      "sur/1/0": 0.34699301147460937,
+      "sur/1/1": 0.34678825378417966,
+      "sur/2/0": 0.35914810180664064,
+      "sur/2/1": 0.3589817047119141,
+      "sur/3/0": 0.36446681213378906,
+      "sur/3/1": 0.3644257965087891,
+      "yaran/0/0": 0.25970393371582035,
+      "yaran/0/1": 0.2589067840576172,
+      "yaran/1/0": 0.2646920928955078,
+      "yaran/1/1": 0.26457504272460936,
+      "yaran/2/0": 0.25912152099609376,
+      "yaran/2/1": 0.2591048583984375,
+      "yaran/3/0": 0.2614310302734375,
+      "yaran/3/1": 0.26170939636230467
+    }
+  },
+  "xp": {
+    "groups": [
+      {
+        "tier": 0,
+        "target": 40,
+        "completed": 128,
+        "reached": 128,
+        "days_mean": 39.078125,
+        "goal_in_observed_mean": true
+      },
+      {
+        "tier": 1,
+        "target": 36,
+        "completed": 128,
+        "reached": 128,
+        "days_mean": 36.703125,
+        "goal_in_observed_mean": true
+      },
+      {
+        "tier": 2,
+        "target": 32,
+        "completed": 128,
+        "reached": 128,
+        "days_mean": 31.5,
+        "goal_in_observed_mean": true
+      },
+      {
+        "tier": 3,
+        "target": 28,
+        "completed": 128,
+        "reached": 128,
+        "days_mean": 27.671875,
+        "goal_in_observed_mean": true
+      }
+    ],
+    "failures": 0,
+    "pass": true
+  }
+}

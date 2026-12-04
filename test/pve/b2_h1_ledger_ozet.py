@@ -79,7 +79,8 @@ def normal_route(directory):
         race='ocak' if i%2 else 'sancak'
         daily=read_rows(raw)
         assert all(row['seed']==seed and row['race']==race and row['path']=='sur' for row in daily)
-        attempts=[{'day':row['day'],**event} for row in daily for event in row['events']
+        attempts=[{'day':row['day'],'prior_ember_spend':daily[i-1]['spent']['ember'] if i else 0,**event}
+                  for i,row in enumerate(daily) for event in row['events']
                   if event['source']=='akin_attempt']
         assert all(a['level']>=50 and a['day']%3==0 for a in attempts)
         successes=[a for a in attempts if a['score']>=500]
@@ -93,10 +94,12 @@ def normal_route(directory):
                        'balance':end['balance'],'spendable_received':sum(end['sources'].values())})
     n=len(routes)
     successes=sum(r['akin_embers']>=1 for r in routes)
+    unassisted=sum(r['first_akin'] is not None and r['first_akin']['prior_ember_spend']==0 for r in routes)
     return {'observed':n,'received_one_any':sum(r['spendable_received']>=1 for r in routes),
             'received_one_from_akin_alone':successes,
+            'received_one_from_akin_before_any_ember_spend':unassisted,
             'held_one_at_day_65':sum(r['balance']>=1 for r in routes),
-            'gate':n>1 and successes==n,'rows':routes}
+            'gate':n>1 and unassisted==n,'rows':routes}
 
 
 def main():
