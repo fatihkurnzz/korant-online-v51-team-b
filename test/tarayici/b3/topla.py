@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify and package the twelve Wave 1 Chromium context shards."""
 import argparse
+import gzip
 import hashlib
 import itertools
 import json
@@ -65,7 +66,9 @@ def main():
             assert measured['identity'] == checkpoint['id'] and measured['ok'] == case['ok']
             assert case['failed'] == [r['name'] for r in measured['checks'] if not r['ok']]
         archive_path = out / (tag + '.tar.gz')
-        with tarfile.open(archive_path, 'w:gz', compresslevel=5) as archive:
+        with (archive_path.open('wb') as target,
+              gzip.GzipFile(filename='', fileobj=target, mode='wb', compresslevel=5, mtime=0) as stream,
+              tarfile.open(fileobj=stream, mode='w|') as archive):
             for name in sorted([*by_path, 'SHA256SUMS']):
                 add(archive, folder / name, f'{tag}/{name}')
             for suffix in ('stdout', 'stderr', 'exit'):
