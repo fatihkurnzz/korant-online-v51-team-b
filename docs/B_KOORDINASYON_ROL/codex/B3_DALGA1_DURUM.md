@@ -25,6 +25,17 @@ koşucu ölçüm, ham kanıt ve kayıt noktalarını saklar. [Komut ve ölçütl
 - Tamamlanan bağlamlar [taban kanıt dizininde](b3-dalga1-taban/).
   Yayınlanan ara özet, eksik bağlamları açıkça listeliyor.
 
+## İlk aday karşılaştırması
+
+- Sancak 667×375 EN Çanta eşya bilgisi/eylem kutusu kesişimi tabanda
+  1.272,66 ve adayda 2.418,05 CSS px². Aynı adayın TR ölçümünde de
+  254,53 CSS px² bulundu. Bu değerler kutu geometrisinden gelir.
+- Çanta ve Örs ilk canlı aday kayıtlarında yeni köşe, rozet ve Örs
+  varlıkları ağda görüldü. Yeni ana pencere çerçevelerinin kullanımı
+  şüpheli. `p35-kit.css:99` atamasına karşı `v32-p2340.css:24`
+  `border-image` değerini `!important` ile tanımlıyor. Kullanılan varlık
+  sürümleri tam matrisin ağ kayıtlarından sayılacak.
+
 ## RESUME
 
 Taban ve adayda aynı 12 bağlam doğrulanmış ekran kayıtlarından devam ediyor.
