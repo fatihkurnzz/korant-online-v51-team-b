@@ -15,12 +15,38 @@ export function ui(page, tracker, evidence, identity) {
   const wait = async (s, state = 'visible') => page.locator(s).first().waitFor({ state, timeout: 12000 });
   const tap = async s => {
     evidence.steps.push(s);
-    if (s.includes('#modal') || s.includes('.p25bres')) {
-      // The production modal drops taps during its 400 ms ghost-click guard.
-      await page.waitForFunction(() => performance.now() - (window.__b3ModalOpened || 0) >= 410,
-        undefined, { timeout: 12000 });
+    let latest = null;
+    const modalTarget = s.includes('#modal') || s.includes('.p25bres');
+    const next = await progress.bekle({
+      ad: 'touch ' + s, aralikMs: 120,
+      kosul: async () => {
+        latest = await page.locator(s).evaluateAll((nodes, modalTarget) => {
+          const e = nodes[0];
+          if (!e) return 'absent';
+          if (modalTarget && performance.now() - (window.__b3ModalOpened || 0) < 410) return 'modal guard';
+          if (e.disabled) return 'disabled';
+          const point = () => {
+            const r = e.getBoundingClientRect();
+            return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
+          };
+          let p = point();
+          if (!e.contains(document.elementFromPoint(p.x, p.y))) {
+            e.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+            p = point();
+          }
+          const hit = document.elementFromPoint(p.x, p.y);
+          return e.contains(hit) ? p : `occluded at ${Math.round(p.x)},${Math.round(p.y)} by ${hit?.outerHTML.slice(0, 120) || 'viewport'}`;
+        }, modalTarget);
+        return typeof latest === 'object' && latest;
+      },
+      sinyaller: { hedef: { oku: () => JSON.stringify(latest), esikSn: 30 } },
+      kanit: tracker.ekran,
+    });
+    if (!next.tamam) {
+      evidence.touchFailure = next;
+      throw new Error(next.hukum);
     }
-    await page.locator(s).first().tap({ timeout: 12000 });
+    await page.touchscreen.tap(next.deger.x, next.deger.y);
   };
   const screenshot = async name => evidence.capture(name, await page.screenshot({ timeout: 12000 }));
   const inspect = async (name, options) => {
