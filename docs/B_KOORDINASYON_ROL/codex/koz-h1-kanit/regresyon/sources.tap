@@ -1,0 +1,29 @@
+TAP version 13
+# {"successful_final_floor":["sur","agu","otaci","bozan","alaz","boran","nisanci","yaran"]}
+# Subtest: aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+ok 1 - aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+  ---
+  duration_ms: 24.729021
+  type: 'test'
+  ...
+# Subtest: son Yeraltı Ocağı katı ve gerçek nihaî ödül
+ok 2 - son Yeraltı Ocağı katı ve gerçek nihaî ödül
+  ---
+  duration_ms: 389.032767
+  type: 'test'
+  ...
+# Subtest: botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+ok 3 - botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+  ---
+  duration_ms: 26.859229
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1016.313286

@@ -1,8 +1,13 @@
 # Codex · B2-02
 
-**BLOCKED** · NI-1 hazır, NI-2(a) donduruldu, toplam Köz kapısı açık · taban `22b8db8546becc6d4d3f4bd49bd1dcd4f718beba` ·
-`team-b/codex-economy`. Oyun ağacı B1 kabulü `6854423463f18d4d544b8460b22f137935c41d5f`
-ile aynı. Ortak kayıt ve birleştirme Neon'a ait.
+**Geliştirici adayı mühürlü · birleşik ve bağımsız kabul açık.**
+`516f61017790711528f212aa52b144ef6d45434e` · `team-b/codex-economy`.
+[H1 geliştirici raporu](KOZ_H1_RAPOR.md) ve [ham kanıt](koz-h1-kanit/).
+Üç H1 kapısı geliştirici verisinde sağlandı. Neon'un sahipliğindeki iki test
+uyarlaması ve paket üretimi için ayrı birleşim kaydı raporda. Sonnet doğrulamasının
+yürütücüsü Opus. Ortak kayıt ve birleştirme Neon'a ait.
+
+## Önceki denetimler
 
 Neon `80d2632` sonrası [NI-1 ve NI-2(a) koşucu, kanıt ve devam kaydı](NI1_NI2.md).
 Neon `d1a35e4` kaydında Dot koşucu `0c24d83` ve ham kanıt `6f23ca0` için kesin kabul verdi.
@@ -76,6 +81,7 @@ yeni kanıtı NI-1 kaydında.
 
 ## RESUME
 
-Son checkpoint ve devam komutları [NI-1 ve NI-2(a) kaydında](NI1_NI2.md).
-Beklenen olaylar Opus mühürlü aday SHA'sı ve Neon birleşik aday/kapsam kaydı. Toplam Köz kalibrasyonu tamamlandı, kabul kapısı açık. [Son ölçüm](KOZ_TOPLAM_RAPOR.md). Şimdi
-uyandırılacak ayrı oturum yok.
+H1 kayıt noktaları, geliştirici tohumları, komutlar ve karmalar
+[H1 kanıt dizininde](koz-h1-kanit/README.md). H1 için çalışan geliştirici koşusu
+kalmadı. Birleşik SHA ve bağımsız doğrulama Neon/Opus kaydını bekliyor.
+NI-1 ve NI-2(a) devam kaydı [ayrı dosyada](NI1_NI2.md).
