@@ -27,8 +27,8 @@ export const KATKI = {
   cap: { H: 0.1, A: 0.1, M: 0.1, C: 0.05, sup: 0.15 },
   // kontrol: aynı hedefte son `ccWin` kendi turunda sayılmış her kontrol bir sonrakinin değerini yarıya indirir
   ccWin: 6,
-  // H1 geliştirici kalibrasyonu. Taban 5248, bonus asimptotu 60223 alt birim.
-  base: 5248 / KOZ_MILLI_UNITS, bonusCap: 60223 / KOZ_MILLI_UNITS, lo: 0.32, kap: 2.5,
+  // H1 geliştirici kalibrasyonu. Taban 1960, bonus asimptotu 441944 alt birim.
+  base: 1960 / KOZ_MILLI_UNITS, bonusCap: 441944 / KOZ_MILLI_UNITS, kap: 30,
 };
 
 /**
@@ -94,7 +94,8 @@ export function katkiSink() {
 /** Azalan verimli (içbükey) katkı bonusu, yuvarlamasız (binde Köz). Yalnız katkı puanına bağlıdır; puanla artar, her ek puanın
  *  getirisi azalır, bonusCap'e yalnız yaklaşır. */
 export function kozBonusHam(sc, K = KATKI) {
-  const x = Math.max(0, sc - K.lo);
+  // Başlangıç noktası katılım sınırıdır. Geçerli aralıkta ayrı bir bonus eşiği yoktur.
+  const x = Math.max(0, sc - K.minSc);
   return K.bonusCap * -Math.expm1(-x / K.kap);
 }
 /**

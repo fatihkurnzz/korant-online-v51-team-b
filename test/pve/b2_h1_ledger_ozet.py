@@ -5,6 +5,7 @@ from collections import Counter
 import itertools
 import json
 from pathlib import Path
+from b2_h1_ledger_run import ROUTE_SEEDS
 
 
 SOURCE_NAMES = ('personal','raid_mail','monthly','akin','depth','nobet','drops')
@@ -17,9 +18,9 @@ def read_rows(raw):
         return [json.loads(line) for line in source]
 
 
-def analyze(raw, scenario, tier):
+def analyze(raw, scenario, tier, horizons=HORIZONS):
     daily = read_rows(raw)
-    assert [r['day'] for r in daily] == list(range(1,366))
+    assert [r['day'] for r in daily] == list(range(1,max(horizons)+1))
     incoming, spent, credited = Counter(), Counter(), 0
     first = None
     for row in daily:
@@ -51,7 +52,7 @@ def analyze(raw, scenario, tier):
             assert not row['source']['raid_mail'] and not row['source']['nobet']
             assert not any(e['barrier'] for e in row['events'] if e['source']=='raid_week')
     summary={}
-    for h in HORIZONS:
+    for h in horizons:
         x=daily[h-1]
         day_by_plus={}
         for plus,ts in sorted(x['reached'].items(),key=lambda k:int(k[0])):
@@ -66,27 +67,55 @@ def analyze(raw, scenario, tier):
     return summary,first
 
 
+def normal_route(directory):
+    routes=[]
+    for i,seed in enumerate(ROUTE_SEEDS):
+        stem=directory/f'route-{seed}'
+        raw=stem.with_suffix('.jsonl')
+        summary,first=analyze(raw,'low',0,(65,))
+        receipt=json.loads(stem.with_suffix('.receipt.json').read_bytes())
+        assert len(receipt['rows'])==1 and receipt['rows'][0]['paid']==0
+        assert receipt['rows'][0]['bronzeDays']==0 and receipt['seedOffset']==seed
+        race='ocak' if i%2 else 'sancak'
+        daily=read_rows(raw)
+        assert all(row['seed']==seed and row['race']==race and row['path']=='sur' for row in daily)
+        attempts=[{'day':row['day'],**event} for row in daily for event in row['events']
+                  if event['source']=='akin_attempt']
+        assert all(a['level']>=50 and a['day']%3==0 for a in attempts)
+        successes=[a for a in attempts if a['score']>=500]
+        end=summary[65]
+        assert len(successes)==end['sources']['akin']
+        assert not end['sources']['nobet'] and not end['sources']['raid_mail']
+        routes.append({'seed':seed,'faction':race,'first_any':first,
+                       'first_akin':successes[0] if successes else None,
+                       'attempts':len(attempts),'akin_embers':len(successes),
+                       'drop_embers':end['sources']['drops'],
+                       'balance':end['balance'],'spendable_received':sum(end['sources'].values())})
+    n=len(routes)
+    successes=sum(r['akin_embers']>=1 for r in routes)
+    return {'observed':n,'received_one_any':sum(r['spendable_received']>=1 for r in routes),
+            'received_one_from_akin_alone':successes,
+            'held_one_at_day_65':sum(r['balance']>=1 for r in routes),
+            'gate':n>1 and successes==n,'rows':routes}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('directory',type=Path)
     p.add_argument('--partial',action='store_true')
     args=p.parse_args()
     out={}
-    normal_route=None
     for scenario,tier in itertools.product(SCENARIOS,range(4)):
         key=f'{scenario}-{tier}'
         raw=args.directory/(key+'.jsonl')
         if not raw.is_file() and args.partial:
             continue
-        summary,first=analyze(raw,scenario,tier)
+        summary,_=analyze(raw,scenario,tier)
         out[key]=summary
-        if key=='low-0':
-            receipt=json.loads((args.directory/(key+'.receipt.json')).read_bytes())
-            assert receipt['rows'][0]['paid']==0
-            assert summary[65]['sources']['raid_mail']==0
-            assert summary[65]['sources']['nobet']==0
-            normal_route={'first':first,'gate':bool(first and first[0]<=65 and first[1]['source']
-                                                   not in ('raid_mail','nobet'))}
+    route_complete=all((args.directory/f'route-{seed}.jsonl').is_file() for seed in ROUTE_SEEDS)
+    if not route_complete and not args.partial:
+        p.error('Normal rota kayıtları eksik.')
+    route=normal_route(args.directory) if route_complete else None
     zero={}
     for scenario in SCENARIOS:
         for h in HORIZONS:
@@ -95,8 +124,8 @@ def main():
                 zero[f'{scenario}/{kind}/{h}']={'zero':sum(x['first_spendable_day'] is None for x in rows),
                                                'observed':len(rows)}
     print(json.dumps({'horizons':HORIZONS,'scenarios':out,'zero_received':zero,
-                      'normal_route':normal_route,'complete':len(out)==12,
-                      'gate3':len(out)==12 and bool(normal_route and normal_route['gate'])},indent=2))
+                      'normal_route':route,'complete':len(out)==12 and route_complete,
+                      'gate3':len(out)==12 and bool(route and route['gate'])},indent=2))
 
 
 if __name__=='__main__':

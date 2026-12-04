@@ -54,8 +54,9 @@ for (const L of [30,50,65]) {
         assert.equal(premTier(p,HAFTASONU),tier);
         const seed=(1855000001+Math.imul(L*131072+k*2+Number(faction==='ocak')*2048,0x9e3779b1))>>>0;
         const r=savas(M,p,{mode:'baskin'},HAFTASONU,seed,{kontrolReplay:k===0});
+        const {D,H,A,M: mitigation,C,acts,eff,bHp,payUnits,ok}=r.res.katki;
         console.log(JSON.stringify({level:L,stratum,path:row.path,tier,faction,k,seed,cost:row.c,
-          payUnits:r.res.katki.payUnits,valid:r.res.katki.ok}));
+          contribution:{D,H,A,M:mitigation,C,acts,eff,bHp},payUnits,valid:ok}));
       }
     }
   }

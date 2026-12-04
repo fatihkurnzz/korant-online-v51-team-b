@@ -190,7 +190,8 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     }
     if (p.lvl>=M.UNLOCK.arena && p.lvl>=50 && day%3===0) {
       otherFeatures.akin_attempted++;
-      fight('akin',{},600000+day*200,true);
+      const result=fight('akin',{},600000+day*200,true);
+      events.push({source:'akin_attempt',at,level:p.lvl,score:result.score});
     }
     if (p.lvl>=M.UNLOCK.depth && p.lvl>=55 && (scenario!=='low' || day%2===0)) {
       for (let i=0;i<4 && p.depth<M.CLIMB.floors && p.energy>=M.CLIMB.energy && M.farmRuns(p)<70;i++) {
@@ -219,7 +220,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     const income=Object.values(values).reduce((sum,x)=>sum+x,0);
     assert.equal(p.embers??0,income-costs.ember);
     assert.equal(fraction,values.personal*1024000+(p.kozp??0)*KOZ_MILLI_UNITS+(p.kozr??0));
-    write({day,at:startAt,path,tier,race,scenario,seed:seedOffset,rules:model,
+    write({day,at:startAt,path,tier,race,level:p.lvl,scenario,seed:seedOffset,rules:model,
       source:{...values},spent:{...costs},balance:p.embers??0,
       personalUnits:fraction,fracUnits:fraction%1024000,first,reached:{...reached},
       supply:{akce:p.akce,stones:p.stones,charms:p.charms},monthlyProgress:{...(p.monthly?.q??{})},depth:p.depth,features:{...otherFeatures},events});

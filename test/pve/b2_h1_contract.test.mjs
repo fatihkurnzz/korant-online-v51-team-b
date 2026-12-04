@@ -19,21 +19,60 @@ test('H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir',()=>{
   assert.equal(KOZ_MILLI_UNITS,1024);
   assert.throws(()=>kozCredit(0,0,-1),RangeError);
 });
-test('H1 eşit katkı, pozitif taban ve azalan getiri',()=>{
+test('H1 eşit katkı ve geçerli katılımın pozitif tabanı',()=>{
   const eq1=kozPay(contribution(42000));
   const eq2=kozPay(contribution(32000,{H:10000}));
   assert.equal(eq1.payUnits,eq2.payUnits);
   assert.equal(kozPay(contribution(42000,{gear:'rare7',power:900000})).payUnits,eq1.payUnits);
-  assert(kozPay(contribution(4000)).payUnits>0);
+  const boundary=KATKI.minSc*100000;
+  const base=kozPay(contribution(boundary,{acts:5,eff:3}));
+  assert(base.ok && base.payUnits>0);
+  assert.equal(base.bonus,0);
+  assert.equal(kozPay(contribution(boundary-1)).payUnits,0);
+  assert.equal(kozPay(contribution(boundary,{acts:5,eff:2})).payUnits,0);
   assert.equal(kozPay(contribution(40000,{eff:1})).payUnits,0);
   assert.equal(kozPay(contribution(40000,{acts:2,eff:2})).payUnits,0);
   assert.equal(kozPay(contribution(0,{H:10000})).payUnits,0);
-  let previous=Infinity;
-  for(let i=0;i<10;i++){
-    const x=KATKI.lo+i*.03;
-    const marginal=kozBonusHam(x+.03)-kozBonusHam(x);
-    assert(marginal>0 && marginal<previous);
-    previous=marginal;
+});
+
+function assertFormerThreshold(bonus) {
+  const left=bonus(.32)-bonus(.31);
+  const right=bonus(.33)-bonus(.32);
+  assert(right<=left+1e-12,'0,32 eşiğinde marjinal artış');
+}
+
+test('H1 eski eşik negatif kontrolü',()=>{
+  const legacy=sc=>60223/KOZ_MILLI_UNITS * -Math.expm1(-Math.max(0,sc-.32)/2.5);
+  assert.throws(()=>assertFormerThreshold(legacy),/0,32 eşiğinde marjinal artış/);
+  assert.deepEqual([.31,.32,.33].map(sc=>5248+Math.round(legacy(sc)*KOZ_MILLI_UNITS)),[5248,5248,5488]);
+});
+
+test('H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey',()=>{
+  assertFormerThreshold(kozBonusHam);
+  for (const step of [1,10,100,1000]) {
+    let previous=Infinity;
+    const start=Math.round(KATKI.minSc*100000);
+    // Bir boss canı + ortak destek tavanı. Formül bunun üzerinde de aynı şekilde işler.
+    const end=Math.round((1+KATKI.cap.sup)*100000);
+    for(let i=start;i+step<=end;i+=step){
+      const marginal=kozBonusHam((i+step)/100000)-kozBonusHam(i/100000);
+      assert(marginal>0 && marginal<=previous+1e-12,`puan ${i/100000}, adım ${step/100000}`);
+      previous=marginal;
+    }
+  }
+});
+
+test('H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı',()=>{
+  const rounded=sc=>kozPay(contribution(Math.round(sc*100000))).payUnits;
+  assertFormerThreshold(rounded);
+  let previous=0;
+  for(let i=Math.round(KATKI.minSc*100000);i<=Math.round((1+KATKI.cap.sup)*100000);i++){
+    const sc=i/100000;
+    const units=rounded(sc);
+    const exact=(KATKI.base+kozBonusHam(sc))*KOZ_MILLI_UNITS;
+    assert(Number.isSafeInteger(units) && units>=previous);
+    assert(Math.abs(exact-units)<=.5+1e-9);
+    previous=units;
   }
 });
 test('gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş',()=>{
