@@ -1,5 +1,5 @@
-# B EKİBİ DURUM — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE — DEVİR HAZIRLIK)
-Protokol: bu commit içindeki sürüm; etkinleştirilen tam SHA fiilî devirde kaydedilir (`docs/B_KOORDINASYON/PROTOKOL.md`, `V5-FABLE`)
+# B EKİBİ DURUM — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE — ETKİN)
+Protokol: bu etkinleştirme commit'indeki sürüm; hazırlık SHA `4a11193d17b8ec0c9533ac418e07cc66642b7ba5` (`docs/B_KOORDINASYON/PROTOKOL.md`, `V5-FABLE`)
 Tek Başlangıç Kaydı: kök `FABLE_BASLA.md` · Tam Devir Kaydı: `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md`
 B1 Kabul SHA / Taban: `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet `c92b0b4b`, **B1 KAPALI**) · **B0 KAPALI** (`d2c80ddd`)
 
@@ -17,4 +17,4 @@ B1 Kabul SHA / Taban: `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet `c92b0b
 | **B6 — Nihai Doğrulama ve Anahtar Teslim** | Fable yönetiminde | — | Dondurulmuş final SHA, final özel Yapıt, kaynak, Git bundle, SHA manifesti, kapanış matrisi, lisans şerhleri (`H-7` kapsam dışı) |
 
 
-Son strateji: [FABLE_SON_STRATEJI.md](FABLE_SON_STRATEJI.md). Hazırlık tamamlanınca da fiilî devir öncesi integration V4.2 aktiftir. Fable ortam erişimi ve holdout ayrımı henüz doğrulanmadı.
+Son strateji: [FABLE_SON_STRATEJI.md](FABLE_SON_STRATEJI.md). Fiilî devir etkinleştirildi; integration V5-FABLE. Fable oturumu henüz kullanıcı tarafından başlatılacak. Fable ortam erişimi ve holdout ayrımı henüz doğrulanmadı.

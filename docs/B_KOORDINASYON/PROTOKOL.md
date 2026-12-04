@@ -1,6 +1,6 @@
-# KORANT ONLINE V51 — FABLE TEK YETKİLİ YÖNETİM PROTOKOLÜ (V5-FABLE — DEVİR HAZIRLIK)
+# KORANT ONLINE V51 — FABLE TEK YETKİLİ YÖNETİM PROTOKOLÜ (V5-FABLE — ETKİN)
 
-> **YÜRÜRLÜK NOTU:** Bu protokol `team-b/fable-devir-hazirlik` dalında hazırlanmıştır. Fiilî devir gerçekleşene kadar `team-b/integration` üzerindeki V4.2 ve Neon yetkileri geçerlidir. Fiilî devir onaylanıp bu dal `team-b/integration` dalına alındığında aşağıdakiler tek yetkili yönetim kuralı olur.
+> **YÜRÜRLÜK NOTU (05.12.2026):** Kullanıcı fiilî devri başlattı. Hazırlık SHA `4a11193d17b8ec0c9533ac418e07cc66642b7ba5` temelindeki bu etkinleştirme commit'i `team-b/integration` üzerinde yayımlandığında V5-FABLE yürürlüktedir. Neon'un ve diğer dış ajanların görev/yetkileri sona erer. V4.2 yalnız dondurulmuş teknik dayanak ve tarihsel kayıttır. B0/B1 kapalı; B2–B6 Fable sorumluluğunda.
 
 ## 1. Tek Yetki ve Sorumluluk
 - **Fable tek yetkili ve tek sorumludur.** Fiilî devir sonrasında GPT, Dot, Neon, Opus, Codex, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu, incelemesini veya onayını beklemez.

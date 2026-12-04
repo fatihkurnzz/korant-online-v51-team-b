@@ -1,4 +1,4 @@
-# Korant Online V51 — B Ekibi Görev ve Dosya Sahipliği Matrisi (V5-FABLE — DEVİR HAZIRLIK)
+# Korant Online V51 — B Ekibi Görev ve Dosya Sahipliği Matrisi (V5-FABLE — ETKİN)
 
 **Temel Commit:** `3a070cd` (`v51-kapanis-2026-12-02`, Motor 91) · **B1 Dondurulmuş Taban:** `6854423463f18d4d544b8460b22f137935c41d5f`
 **Tek Yetkili ve Tek Sorumlu (Fiilî Devir Sonrası):** **Fable** (dış ajan koordinasyonu/onayı ve ara kullanıcı onayları kaldırılmıştır; bkz. `FABLE_BASLA.md` ve `docs/B_KOORDINASYON/PROTOKOL.md` `V5-FABLE`).
@@ -15,7 +15,7 @@
 | B5 | B5 | **Fable** | Fable çalışma dalı | `tools/yapit/*` (`H-4` dahil), uçtan uca oynanabilirlik | **Oynanabilir Yapıt ve uçtan uca doğrulama:** `H-4`, özel Yapıt, `sandbox_test.js` + `b0_rota_guncel.js`, iki halkta E2E | Fable doğrulaması | **AÇIK (`WAIT_USER_B5` yok)** |
 | B6 | B6 | **Fable** | `team-b/integration` | Nihai doğrulama ve teslim kanıtları | **Fable yönetiminde nihai doğrulama ve anahtar teslim:** Dondurulmuş final SHA, final özel Yapıt, kaynak, Git bundle, SHA manifesti, kapanış matrisi, lisans şerhleri (`H-7` kapsam dışı) | Fable nihai doğrulaması | **AÇIK** |
 
-> **V5-FABLE Notu (`team-b/fable-devir-hazirlik`):** Fiilî devir sonrasında Fable tek yetkili ve tek sorumludur; dış ajan onayı ve `WAIT_USER_B5` kaldırılmıştır. Faz sırası **B2 → B3 → B4 (Optimizasyon) → B5 (Oynanabilir Yapıt + E2E) → B6 (Nihai doğrulama ve anahtar teslim)** şeklindedir. Fiziksel Android ve iOS/Safari testleri (`H-7`) kapsam dışıdır; A ekibine dokunulmaz.
+> **V5-FABLE Notu (`team-b/integration`):** Fiilî devir sonrasında Fable tek yetkili ve tek sorumludur; dış ajan onayı ve `WAIT_USER_B5` kaldırılmıştır. Faz sırası **B2 → B3 → B4 (Optimizasyon) → B5 (Oynanabilir Yapıt + E2E) → B6 (Nihai doğrulama ve anahtar teslim)** şeklindedir. Fiziksel Android ve iOS/Safari testleri (`H-7`) kapsam dışıdır; A ekibine dokunulmaz.
 
 ## Opus B0 Yapıt Pilotu Bulguları Takip Tablosu (H-1 – H-7)
 

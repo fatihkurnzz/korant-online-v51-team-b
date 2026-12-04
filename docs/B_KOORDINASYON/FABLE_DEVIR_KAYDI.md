@@ -3,7 +3,7 @@
 **Tarih:** 4 Aralık 2026  
 **Hazırlayan:** Neon (B Teknik Yönetici / Tek Entegratör — V4.2 kapsamında)  
 **Hedef:** Fable'ın geçmiş çalışmaları tekrarlamadan doğrudan devam edebileceği tek, eksiksiz ve doğrulanmış devir kaydı.  
-**Protokol Durumu:** Fiilî devre kadar **V4.2** (`docs/B_KOORDINASYON/PROTOKOL.md`, SHA-256 `8253d3349c5b8b5f58ff6016a1a9825c2ae5d880bf087cc582358a3fb116f768`) yürürlüktedir. Bu kayıt entegrasyon yetkisini kendiliğinden devretmez; fiilî devir kullanıcı tarafından başlatıldığında aşağıdaki nihai yönetim kararı geçerli olur.
+**Protokol Durumu:** **V5-FABLE etkin** (05.12.2026). Kullanıcı fiilî devre devam yetkisi verdi. Eski integration SHA `c5397e2e6a58aa620aa3202246a7a879ee9b11f4`; onaylanan hazırlık SHA `4a11193d17b8ec0c9533ac418e07cc66642b7ba5`. Bu dosyayı içeren etkinleştirme commit'i integration üzerinde yayımlandığında devir gerçekleşir; tam etkinleştirme SHA'sı Git commit kimliği ve kullanıcı başlangıç mesajıyla sabittir. Diğer ajanların yönetim/uygulama/onay görevleri sona erer; teknik kurallar PROTOKOL.md §4 ile korunur.
 
 ---
 
@@ -79,7 +79,7 @@ Fable, V13 ve V14 entegrasyonu sırasında aşağıdaki mevcut başarılı varl�
 | `team-b/b3-dalga1-rev3` | `0c20fbab08112530ac134fbd84b7d8a4697ba04e` | B3 Dalga 1 Rev3 (6 çekirdek ekran, `oyun-son` tree `35d15460`, `PUBLICATION.sha256` `40f6cf70...`) | Dondurulmuş B3 tabanı; bağımsız görsel kabul AÇIK |
 | `team-b/codex-economy` (kaynak / kanıt / devir) | kaynak `33982bff01aad4227860c38392795d9cd4610d2a` · kanıt `6e773152899264699884f5347c337ad31a7b2849` · nihai devir `293528b9f66a38036508b3fa074b4b5a87c91675` | B2 H1 Köz düzeltmesi + `docs/B_KOORDINASYON_ROL/codex/FABLE_DEVIR.md` | `0,32` kırılması düzeltildi; Kapı 1 `0,30`, Sv30/Sv50, Normal rota, PG `55/55`, replay `1024/1024` OK. **Açık:** Sv65 Nadir +7/+5 oranı `1,10616` (< `1,15`); ödeme eğrisi taramasını tekrarlama, ham katkı ayrımını izle |
 | `team-b/opus-balance` (mühürlü aday / devir) | mühürlü B2-A15 `ca728f7f3fa24b56ac02e8caa11ed21af3eba9c0` · düzeltilmiş devir ve dal başı `c00ad7db17c1f572fb36dc49928e595a084d58d7` | B2-01 savaş dengesi (v92 K12+K13, K15 kurulum × rakip freni) | **Mühürlü aday teknik kabul almış DEĞİLDİR.** Açıklar: R28 uzmanlık `1` (Sv50 Sur `54,6`) ve ilk hamle `1` (Sv39 `55,1`), R29 (`650M`: 5/7/1; `670M`: 30/17/2), `NI-3` Rehber metni, `pk-*` paket tazeliği, `H-4`, B3 ses/animasyon |
-| `team-b/fable-devir-hazirlik` | ayrı hazırlık dalı `HEAD` | Fable yeni yönetim protokolü hazırlık dalı | `CLAUDE.md`, `PROTOKOL.md`, `FAZ_KAPILARI.md`, `DURUM.md`, `B_GOREV_MATRISI.md` yetki çelişkileri giderildi; fiilî devir öncesi `integration`'a birleştirilmez |
+| `team-b/fable-devir-hazirlik` | `4a11193d17b8ec0c9533ac418e07cc66642b7ba5` | Fable yeni yönetim protokolü hazırlık dalı | `CLAUDE.md`, `PROTOKOL.md`, `FAZ_KAPILARI.md`, `DURUM.md`, `B_GOREV_MATRISI.md` yetki çelişkileri giderildi; son hazırlık donduruldu; etkinleştirme commit'i integration'a alınır |
 | `team-b/b3-dalga2-hazirlik` | `2b09488ebbae855ccb7f0b495e5de31b09daec01` | B3 Dalga 2–3 hazırlık (24 WebP + 3 pilot + Savaş HUD açılış) | Tarihsel hazırlık; canlıya alınmadı (V13/V14 ile değerlendirilecek) |
 | `team-b/b3-test-hazirlik` | `ba76062a3d91b9335b7a4d7357e817aa0c48afaf` | Codex B3 Dalga 1–3 otomatik ölçüm koşucusu | Test aracı kaynağı (`run.mjs`, `measure.mjs`, `kapsam.json`) |
 | `team-b/b0-r28-r29-evidence` | `d2c80ddd39ad4111e647144ed78b75573396147c` | B0 taban kanıtı (4.838.400 ölçüm) | **KAPALI** — yeniden koşma |
@@ -107,7 +107,7 @@ Fable, V13 ve V14 entegrasyonu sırasında aşağıdaki mevcut başarılı varl�
 | Kategori | Belgeler / Kaynaklar | Hüküm |
 |---|---|---|
 | **GÜNCEL (Esas Alınacak)** | `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md` (bu belge), `docs/B_KOORDINASYON/DURUM.md`, `docs/B_KOORDINASYON/RUBRIK.md` (`85/90`, `232ed920...`), `docs/B_KOORDINASYON/B2_OLCUM_TANIMI_NI2.md`, `docs/B_KOORDINASYON/B2_KOZ_URUN_KARARI_H1.md`, `origin/team-b/codex-economy:docs/B_KOORDINASYON_ROL/codex/FABLE_DEVIR.md` (`293528b`), Drive `01_FABLE_ANA_SANAT_VE_P35_REFERANS/` (V13 + V14 + 108 P35) | Doğrudan geçerli; sayısal eşikler ve test kapsamı korunur. |
-| **DEVİR SONRASI GEÇERSİZLEŞEN KURALLAR** | Çok-ajanlı onay/bekleme kuralları (GPT/Dot/Sonnet onayı bekleme), eski `B4 = Yapıt / B5 = Optimizasyon` sırası, `WAIT_USER_B5` ara kullanıcı onayı (`PROTOKOL.md`, `FAZ_KAPILARI.md` ve `ROLLER/*.txt` içindeki ilgili maddeler) | Fiilî devre kadar V4.2 geçerlidir; **fiilî devirden sonra** Fable tek sorumlu olur, sıra `B4 Optimizasyon → B5 Yapıt/E2E → B6 Nihai doğrulama/teslim` olur ve ara kullanıcı onayları kalkar. |
+| **DEVİR SONRASI GEÇERSİZLEŞEN KURALLAR** | Çok-ajanlı onay/bekleme kuralları (GPT/Dot/Sonnet onayı bekleme), eski `B4 = Yapıt / B5 = Optimizasyon` sırası, `WAIT_USER_B5` ara kullanıcı onayı (`PROTOKOL.md`, `FAZ_KAPILARI.md` ve `ROLLER/*.txt` içindeki ilgili maddeler) | V4.2 rol/onay hükümleri tarihsel; bu etkinleştirme sonrası Fable tek sorumlu olur, sıra `B4 Optimizasyon → B5 Yapıt/E2E → B6 Nihai doğrulama/teslim` olur ve ara kullanıcı onayları kalkar. |
 | **GEÇERSİZ / TARİHSEL (Silinmez)** | Eski `90/95` B3 görsel eşikleri (`ROLLER/*.txt`), `99_TARIHSEL_ESKI_GEMINI_TESLIMLERI/` (8 eski ZIP), `00_BASLA_GEMINI_GRAFIK.md` (`0a69aa95`), eski `516f610` Köz adayı ve elenen eğri taramaları | Yalnız arşiv/izlenebilirlik içindir; yeni üretimde esas alınmaz. |
 
 ---
@@ -120,4 +120,4 @@ Fable, V13 ve V14 entegrasyonu sırasında aşağıdaki mevcut başarılı varl�
 4. **B4 → B5 → B6:** B4 performans/optimizasyon → B5 oynanabilir Yapıt + uçtan uca doğrulama → B6 Fable yönetiminde nihai doğrulama ve anahtar teslim.
 
 
-**Son cila eki:** [FABLE_SON_STRATEJI.md](FABLE_SON_STRATEJI.md) ve PROTOKOL.md §4; bağlayıcı teknik kapılar korunur. Fiilî devir öncesi V4.2 aktiftir. Fable ortamında gerçek indirme/yazma ve holdout ayrımı henüz doğrulanmamıştır.
+**Son cila eki:** [FABLE_SON_STRATEJI.md](FABLE_SON_STRATEJI.md) ve PROTOKOL.md §4; bağlayıcı teknik kapılar korunur. V5-FABLE etkin; eski V4.2 teknik şartları korunur. Fable ortamında gerçek indirme/yazma ve holdout ayrımı henüz doğrulanmamıştır.

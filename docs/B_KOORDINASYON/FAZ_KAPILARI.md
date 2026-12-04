@@ -1,6 +1,6 @@
-# Korant Online V51 — B Ekibi Faz Kapıları ve Kapanış Notları (V5-FABLE — DEVİR HAZIRLIK)
+# Korant Online V51 — B Ekibi Faz Kapıları ve Kapanış Notları (V5-FABLE — ETKİN)
 
-- **Etkin Protokol (`team-b/fable-devir-hazirlik`):** `docs/B_KOORDINASYON/PROTOKOL.md` (bu commit içindeki sürüm; fiilî devir SHA'sına bağlanır)
+- **Etkin Protokol (`team-b/integration`):** `docs/B_KOORDINASYON/PROTOKOL.md` (bu etkinleştirme commit'i içindeki sürüm)
 - **Tek Yetkili (Fiilî Devir Sonrası):** **Fable** (dış ajan onayı ve ara kullanıcı onayı yok; teknik doğrulama ve ham kanıt zorunluluğu aynen korunur).
 - **B1 Kabul Edilen Kaynak Tabanı (Dondurulmuş):** `6854423463f18d4d544b8460b22f137935c41d5f`
 - **B1 Kapanış Denetim Raporu:** `c92b0b4b72c651fae004bff822f56007be89c23f` (`docs/B1_KAPANIS_6854423_DENETIMI.md`, `SHA256_KANIT.txt` 12/12 OK) — **B1 KAPANDI**.

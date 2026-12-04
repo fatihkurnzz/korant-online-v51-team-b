@@ -1,11 +1,11 @@
 # Korant Online V51 — B Ekibi Devam Durumu
 
-**Son Güncelleme:** 2026-12-05 (devir hazırlığı; tarihsel B0/B1 kanıtları korunur)  
-**Aktif Faz:** **B2 açık — fiilî devir bekleniyor; integration üzerinde V4.2 etkin**  
+**Son Güncelleme:** 2026-12-05 (fiilî devir; tarihsel B0/B1 kanıtları korunur)  
+**Aktif Faz:** **B2 açık — integration üzerinde V5-FABLE etkin**  
 **Temel Oyun Commit'i:** `3a070cd` (`v51-kapanis-2026-12-02`, Motor 91)  
 **B1 Kabul Edilen Dondurulmuş Kaynak Tabanı:** `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet kapanış raporu `c92b0b4b72c651fae004bff822f56007be89c23f` + GPT onayı)  
 **Aktif Dal:** `team-b/integration` (Ortak koordinasyon: `docs/B_KOORDINASYON/PROTOKOL.md`, `DURUM.md`, `DOSYA_SAHIPLIK.csv`, `FAZ_KAPILARI.md`, `KOSU_KAYDI.csv`)  
-**Yürütücü / Tek Entegratör:** Fiilî devre kadar Neon; sonra yalnız Fable.
+**Yürütücü / Tek Entegratör:** Fable (tek yetkili ve tek sorumlu).
 
 ## Tamamlananlar (B0 — Kapandı; Fiziksel Cihaz Testleri V4.2 ile Kapsam Dışı)
 - 22/22 zorunlu dosya (21 ZIP + `KORANT_V51_B_EKIBI_DENETIM_PLANI_B03.md`) boyut, SHA-256 ve ZIP bütünlüğü doğrulandı.
@@ -20,7 +20,7 @@
 
 ## Nihai çalışma planı (V5-FABLE — fiilî devir sonrası)
 - [FABLE_BASLA.md](../FABLE_BASLA.md), [PROTOKOL.md](B_KOORDINASYON/PROTOKOL.md), [FAZ_KAPILARI.md](B_KOORDINASYON/FAZ_KAPILARI.md) ve [son strateji](B_KOORDINASYON/FABLE_SON_STRATEJI.md) geçerli. B0/B1 kapalı; B2 → B3 → B4 optimizasyon → B5 özel Yapıt/E2E → B6 Fable nihai doğrulama. Ara kullanıcı/dış ajan onayı yok. B2 ve dalga teknik kapıları, gizli holdout ve diğer değişmez şartlar korunur.
-- Eski V4.2 sıra ve rol/onay hükümleri yalnız tarihsel; integration üzerinde fiilî devre kadar yürürlükte.
+- Eski V4.2 sıra ve rol/onay hükümleri yalnız tarihsel; teknik şartlar korunur.
 
 ## Tamamlanan Fazlar, Kapsam Dışı Maddeler ve Aktif Durum
 1. **Fiziksel Android ve iOS/Safari Testleri (H-7 — KAPSAM DIŞI):** Kullanıcı kararıyla fiziksel Android ve iOS/Safari testleri tamamen kapsam dışıdır (yapılmamıştır ve başarılı sayılmaz). Tarihsel B0 raporlarındaki eski "açık/ertelendi" notları (N2) değiştirilmeden korunur ve bu V4.2 hükmüyle geçersiz kılınır.
@@ -29,4 +29,4 @@
    - Sonnet'in 5 bağımsız denetim raporu ve ham kanıtları değiştirilmeden `team-b/integration` dalına alındı (`docs/B1_SONNET_BAGIMSIZ_DENETIM.md`, `docs/B1_SON_KABUL_DENETIMI.md`, `docs/B1_NIHAI_KAPANIS_DENETIMI.md`, `docs/B1_SON_KABUL_085db86_DENETIMI.md`, `docs/B1_KAPANIS_6854423_DENETIMI.md` — `SHA256_KANIT.txt` 12/12 OK). B1 yeniden açılmaz.
    - **Notlar (N1–N5):** N1 dış süreç yedek tavanları (`dogrula.mjs` Opus B4, `uret.mjs` Codex B3), N2/N4 tarihsel kayıtlar değiştirilmeden V4.2'ye bağlandı, N3 bu dosyada giderildi, N5 `sunucu_kip_uisavas.json` commit kimliği eksikliği not edildi ve yeni sırada B5'te `sandbox_test.js`/`b0_rota_guncel.js` gerçek uçtan uca koşulacak. `1057/1057` doğrulanmadı.
    - **D1 Regresyon Kanıtı:** `tam_regresyon.log` ve `tarayici_kalan.log` `.gitignore` (`*.log`) nedeniyle GitHub deposunda bulunmamaktadır; **Sonnet'in bağımsız tek koşuluk 46/46 koşusu (`docs/B1_NIHAI_KAPANIS_KANIT/veri/d1/ozet.txt`, RC=0, PostgreSQL 7/7) esas alınır**.
-4. **B2 — AÇIK:** Son adaylar ve açıklar DURUM.md ve FABLE_BASLA.md içinde. Fiilî devre kadar eski rol yetkileri geçerli; sonra Fable tek sorumlu.
+4. **B2 — AÇIK:** Son adaylar ve açıklar DURUM.md ve FABLE_BASLA.md içinde. Fable tek sorumlu; dış veya ara onay yok.
