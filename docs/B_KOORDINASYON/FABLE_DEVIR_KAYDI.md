@@ -1,0 +1,119 @@
+# KORANT ONLINE V51 — B EKİBİ → FABLE NİHAİ DEVİR KAYDI
+
+**Tarih:** 4 Aralık 2026  
+**Hazırlayan:** Neon (B Teknik Yönetici / Tek Entegratör — V4.2 kapsamında)  
+**Hedef:** Fable'ın geçmiş çalışmaları tekrarlamadan doğrudan devam edebileceği tek, eksiksiz ve doğrulanmış devir kaydı.  
+**Protokol Durumu:** Fiilî devre kadar **V4.2** (`docs/B_KOORDINASYON/PROTOKOL.md`, SHA-256 `8253d3349c5b8b5f58ff6016a1a9825c2ae5d880bf087cc582358a3fb116f768`) yürürlüktedir. Bu kayıt entegrasyon yetkisini kendiliğinden devretmez; fiilî devir kullanıcı tarafından başlatıldığında aşağıdaki nihai yönetim kararı geçerli olur.
+
+---
+
+## 1. Nihai Yönetim Kararı (Fiilî Devir Sonrası)
+
+- **Tek sorumluluk:** Fiilî devirden sonra **Fable tek sorumludur**. GPT, Dot, Codex, Opus, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu veya onayını beklemez.
+- **Güncel faz sırası (fiilî devir sonrası):**
+  - **B2 / B3 kapanışı** (mevcut açıkların kapatılması — açık işler devre engel değildir)
+  - **B4 — Performans ve optimizasyon**
+  - **B5 — Oynanabilir Yapıt ve uçtan uca doğrulama**
+  - **B6 — Fable yönetiminde nihai doğrulama ve anahtar teslim**
+- **Onay ve ölçütler:** **Ara kullanıcı onayları kaldırılmıştır** (eski `WAIT_USER_B5` durma kapısı fiilî devir sonrası uygulanmaz). Tüm sayısal kabul kriterleri ve zorunlu testler korunur:
+  - **B3 görsel/teknik:** 3 dalgada 108/108 ekran, ekran başına asgari **85/100**, hedef **90/100** (ortalama 85 altı ekranı telafi etmez), Rubrik ağırlıkları `35/20/20/15/10`, 44×44 CSS px hedef, 0 kritik çakışma/kırpılma.
+  - **B2 denge/ekonomi:** `H1 = 0,30`, R28/R29 ayrı `54×200`, 45 solo aktör, PvE/Avcı/boss/grup, XP `40/36/32/28 ± 1`, Köz `16×64 = 1.024`, +5 Örs/Muska, 1024 replay, gerçek PostgreSQL dahil tam regresyon (`0` atlama, `RC=0`).
+  - **Kapsam dışı:** Fiziksel Android ve iOS/Safari testleri (`H-7`) **KAPSAM_DISI**dır.
+- **Gizli holdout tohumları:** Gizli holdout tohumları normal devir paketine **konmaz** ve aday SHA dondurulmadan açıklanmaz. Tohum ayrılığı güvenilir biçimde sağlanamazsa bağımsız holdout **başarılı gösterilmeyecek** (`BLOCKED`/açık kaydedilecek).
+- **Değişmez sınırlar:** **B0** (`d2c80ddd`) ve **B1** (`68544234` / Sonnet `c92b0b4b`) kapalıdır (yeniden açılmaz/koşulmaz). **A/B ekibi ayrımı**, **kamusal yayın yasağı** ve **harcama sınırları** aynen korunur.
+
+---
+
+## 2. Google Drive Varlık ve Kanıt Düzeni (Ana Klasör: `KORANT_V51_TEAM_B`)
+
+- **Ana Drive Klasörü:** https://drive.google.com/drive/folders/17LHSD4I12NiGar6LpX1q0A1c86LxbIgT
+
+### A) Fable Ana Sanat ve Referans Girdileri (`01_FABLE_ANA_SANAT_VE_P35_REFERANS`)
+- **Klasör:** https://drive.google.com/drive/folders/1rdDL9r5onSRxB6teSUEdMGm9BOs4B86Y
+- **V13 — Nihai sanat ve tasarım kütüphanesi (ANA SANAT GİRDİSİ):**
+  - Dosya: `KORANT_P35_108_MASTER_V13_FABLE_NIHAI_TESLIM.zip` (`26.956.749` bayt)
+  - Bağlantı: https://drive.google.com/file/d/1wOcv_cRaE8x031T_o6EzMdZ2LohCwqqM/view
+  - SHA-256 (GPT doğrulamalı): `0f8625846f9138e8d08cbf9d9e270ec86affe4c45a47a6cb8f134d69a7390ab1`
+- **V14 — Savaş ve ortam animasyonları (ANA ANİMASYON GİRDİSİ):**
+  - Dosya: `KORANT_P35_V14_SAVAS_VE_ORTAM_ANIMASYON_PAKETI.zip` (`10.915.066` bayt)
+  - Bağlantı: https://drive.google.com/file/d/1LpAYOiwLcKtaCtyK-1KE3wkyIv17X_-k/view
+  - SHA-256 (GPT doğrulamalı): `6e119f0fdfaf261616e5e19d3fa369ca1f2a60f2691b5857f47ab8030b00afd7`
+- **Özgün 108 P35 Referans Görselleri (1536×864):**
+  - Dosya: `KORANT_P35_108_ORIJINAL_1536x864_GEMINI_GORSEL.zip` (`28.147.352` bayt)
+  - Bağlantı: https://drive.google.com/file/d/1eWGmXdwdrf8fiN0VoEWdj4nMrn0TYVAu/view
+  - Repo takip matrisleri: `docs/B_TAKIP/108_EKRAN_TAKIP.csv`, `docs/B_KOORDINASYON/B3_KAPSAM.csv`
+
+### B) Dondurulmuş Rev3 (`0c20fba`) ve Codex Son Teknik Doğrulama Klasörü
+- **Klasör (`KORANT_B3_REV3_0c20fba`):** https://drive.google.com/drive/folders/1nQQkWEYkjvCI9hxk2B6tY4J1dvWfoDgC
+  - Kaynak + Git bundle + `build.json` (`1,4 MB`): https://drive.google.com/file/d/1YATNH2Rl2TxXtYkCawQTiujkJyGu1OhS/view
+  - Neon `0c20fba` ham kanıt + 6 pafta + tüm test betikleri (`10,1 MB`, SHA-256 `aca2e4c3e97dc98dc9c2e19fcecbdcc46f27a677865716e71c814f43c5a5c203`): https://drive.google.com/file/d/1z68XLy3xjQAU6r31Y014xPJlQ5teZSak/view
+  - `1b7361e` etkin girdi eşitliği ham kanıtları (`19,0 MB`, SHA-256 `4e9d2c0937af51c9e1ababa2a69c03777f681564095be6ce2158d87fc33d57e3`): https://drive.google.com/file/d/1fQAELgth7RjUuHIL06qv_oY1gz8g9LII/view
+  - 502 dosyalık çalıştırılabilir yayın (6 parça + `PARCALAR.json`): aynı klasörde (`parca01of06`..`parca06of06`)
+  - **Codex Son Teknik Doğrulama Alt Klasörü (`KORANT_B3_REV3_0c20fba_SON_TEKNIK_DOGRULAMA`):** https://drive.google.com/drive/folders/1lgi3cb5zN6Zqn0Us3xefG1ZS7IS-McvA
+    - `01_RAPOR_VE_EKRANLAR.zip` (`23.165.796` bayt, SHA-256 `aaf11092a10fc1b093caed4b3552aa6af95d8e9ff228e2a22659413025d32fde`): https://drive.google.com/file/d/1P3uRa2h9MbCZTtOXMNHaIxhUCZpNnvZX/view
+    - `02_HEDEFLI_VE_HAM_SES.zip` (`20.643.188` bayt, SHA-256 `7e2392fab0c197c04b7e892177deb420d2f6d00dab28472d961b9d55a05debc3`): https://drive.google.com/file/d/1tqfTBdCdKO58t4XiqMoOznNHDUogtcAU/view
+    - `TESLIM_MANIFEST.json`: https://drive.google.com/file/d/1sefpvSf50j4driYxtRnZypfqU5ru_2Xi/view
+
+### C) Tarihsel Kaynaklar (Silinmedi — Yeni Üretimde Ana Girdi Değildir)
+- **`99_TARIHSEL_ESKI_GEMINI_TESLIMLERI` (8 eski Gemini ZIP'i):** https://drive.google.com/drive/folders/1d0guBTQBqbbMZhToyuUiPHRhX3NRDHN9 *(V13 ve V14 ana girdilerdir; eski paketler yalnız izlenebilirlik içindir.)*
+- **`KORANT_B3_REV3_1b7361e`:** https://drive.google.com/drive/folders/1YKNYjDUOLfNM-_3_IiAVJY19qjS3juLI *(ara Rev3 yayını)*
+- **`KORANT_B3_REV2_DENETIM_RAPOR.zip`:** https://drive.google.com/file/d/1SAqYWh7sEa2Pl4RrySC_YWZC0oAX5K2M/view *(Rev2 birleşik denetim arşivi)*
+
+---
+
+## 3. Korunacak Özgün Oyun Varlıkları ve Kimlik
+
+Fable, V13 ve V14 entegrasyonu sırasında aşağıdaki mevcut başarılı varlıkları **korur** (silmez/bozmaz):
+- **Özgün 42 sahne:** `oyun-son/sahneler/` (`29` dosya) + `oyun-son/interiors/` (`13` dosya) = **`42` sahne**; ek başkent/çarşı/klan sahne+atlas `oyun-son/img/kd/` (`10`), `oyun-son/img/korant-acilis.jpg`, `oyun-son/img/p28/bg_zafer_aniti.webp`.
+- **Karakterler, portreler, eşya ikonları ve 3B modeller:** `oyun-son/img/ik/kar/` (`36`), `oyun-son/img/ik/portre/` (`24`), `oyun-son/img/ik/gorsel/` (`38` + `14` `.bin`), `oyun-son/img/ik/p24/` (`43`), `oyun-son/img/items3d/` (`13`), `oyun-son/models/` (`5`), `oyun-son/img/v51_armalar/` (`2`), `oyun-son/img/p27/` (`9`), `oyun-son/img/portraits.json`.
+- **Sesler ve özgün açılış müziği:** `oyun-son/audio/` (`94` dosya — özgün açılış müziği değiştirilmez).
+- **Korant kimliği ve mekanikler:** İsimler, hikâye, altı arma, yeşil Kragmir, Elentha (altın/lacivert/taş) ve Kragmir (koyu demir/bordo/gölge) halk kimlikleri, 9 Yashka pozu ve mevcut mekanikler korunur. Hedef genel MMORPG estetiği değil, Korant kimliğini koruyarak P35'e mümkün olduğunca birebir yaklaşmaktır (menüleri tam ekrana yayma; Zafer/Yenilgi ayrı).
+
+---
+
+## 4. GitHub Dalları, Kaynak SHA'ları ve Kanıt Haritası
+
+| Dal (`origin/...`) | Güncel SHA | Rol / Kapsam | Durum ve Fable Notu |
+|---|---|---|---|
+| `team-b/integration` | bu commit (`HEAD`) | Koordinasyon belgeleri (`oyun-son` B1 tabanı `68544234` / tree `f13dbf27`) | Tek koordinasyon kaynağı; B2/B3 oyun kodu henüz birleştirilmedi |
+| `team-b/b3-dalga1-rev3` | `0c20fbab08112530ac134fbd84b7d8a4697ba04e` | B3 Dalga 1 Rev3 (6 çekirdek ekran, `oyun-son` tree `35d15460`, `PUBLICATION.sha256` `40f6cf70...`) | Dondurulmuş B3 tabanı; bağımsız görsel kabul AÇIK |
+| `team-b/codex-economy` | `293528b9f66a38036508b3fa074b4b5a87c91675` (kod: `6e773152`) | B2 H1 Köz düzeltmesi + `docs/B_KOORDINASYON_ROL/codex/FABLE_DEVIR.md` | `0,32` kırılması düzeltildi; Kapı 1 `0,30`, Sv30/Sv50, Normal rota, PG `55/55`, replay `1024/1024` OK. **Açık:** Sv65 Nadir +7/+5 oranı `1,10616` (< `1,15`); ödeme eğrisi taramasını tekrarlama, ham katkı ayrımını izle |
+| `team-b/opus-balance` | `4d035dc39cbffc882ed6bea373fff5dd11848531` | B2-01 savaş dengesi (K15 kurulum × rakip uzmanlığı freni) | Ara checkpoint (mühürlü değil); B2-A12 R28 sert `0`, R29 K15 açık; `NI-3` Rehber metni (`ui-rehber.js` + `en-ui.js`) birleşimde güncellenecek |
+| `team-b/b3-dalga2-hazirlik` | `2b09488ebbae855ccb7f0b495e5de31b09daec01` | B3 Dalga 2–3 hazırlık (24 WebP + 3 pilot + Savaş HUD açılış) | Tarihsel hazırlık; canlıya alınmadı (V13/V14 ile değerlendirilecek) |
+| `team-b/b3-test-hazirlik` | `ba76062a3d91b9335b7a4d7357e817aa0c48afaf` | Codex B3 Dalga 1–3 otomatik ölçüm koşucusu | Test aracı kaynağı (`run.mjs`, `measure.mjs`, `kapsam.json`) |
+| `team-b/b0-r28-r29-evidence` | `d2c80ddd39ad4111e647144ed78b75573396147c` | B0 taban kanıtı (4.838.400 ölçüm) | **KAPALI** — yeniden koşma |
+| `claude/opus-55-developer-prep-5qkdws` | `55940769` (B1 kapanış: `c92b0b4b`) | B1 kapanış kanıtı (`68544234` tabanı) | **KAPALI** — yeniden açma |
+| `team-b/b3-dalga1-rev2` / `sonnet-b3-audit` / `gpt-b3-rapor` / `gpt-gemini-grafik-paket` / `dot-b3-p35-gorsel-karar` | `52494082` / `1a9b3d95` / `72f6b8f1` / `0a69aa95` / `2f04cbd5` | Tarihsel B3 Rev2, denetim ve karar kayıtları | Tarihsel arşiv (silinmez) |
+
+---
+
+## 5. Rev3 (`0c20fba`) Açık Kusurları ve `511` Yayın Dosyası Sınırı
+
+### Kritik Kapasite Sınırı — `511` Yayın Dosyası
+- `0c20fba` yayını **`502 / 511`** dosyadır (`node test/statik/dosya_siniri.mjs`: `gecti: true`, `hata: []`; `node --experimental-vm-modules test/statik/importlar.mjs`: `267/267` modül, `0` hata).
+- **Kalan boş yuva: yalnız `9` dosya.** V13 ve V14 varlıkları entegre edilirken `oyun-son/img/p35/b3/` içindeki kullanılmayan eski v2/v5 varlıkları temizlenmeden veya sprite/atlas paketi yapılmadan yeni dosya eklenirse `511` yayın dosyası sınırı aşılır. (B5'te gerçek dağıtım bütçesi ayrıca ölçülecektir.)
+
+### Gerçek Ürün / Çekirdek Kod Açıkları
+1. **Ses P2-11 (`bt.victory` doğrudan şehre çıkışta kalan ezgi kuyruğu):** `oyun-son/js/ui-ses.js:150` (`stop('bt.victory', 0.35)`) → `oyun-son/js/audio.js:325-329` (`killVoice`: `v.end = t + fade + 0.05` = `+400 ms` `freeList` penceresi) + `scene()` mikro-görev yarışı.
+2. **Çekirdek `oyun-son/js/orient.js:149-151` (`412x915` `html.rot` 350 ms global tıklama susturucu):** ≥10 px sürükleme sonrası hedef ayrımı olmadan `window` yakalama evresinde `350 ms` `stop` kurar; ilk 350 ms içinde `✕` düğmesine basıldığında ilk dokunuşu yutar (2. dokunuş `#win`'i kapatır).
+3. **Dar Yatay Örs (`sancak 667x375`):** Çerçeve `650/667 px` genişlik kapladığından sağa hizalama `880x406`'daki kadar ayrışmaz (`sahneLeft: 54%` sahneyi yine sağa kaydırır).
+4. **Rev3 Açık Doğrulamalar:** Neon koşusunda `16/60` doğrudan `0c20fba` `CAPTURED` (`0` `REVIEW`, `0` `rejected`), `31/60` `1b7361e` etkin eşitlik, `9` değişen Sonuç bağlamı + `4` portrait `notice` + `5` tarihsel satır + `rev3_0c20fba_fixchecks.mjs` açık bırakıldı; Codex son teknik doğrulaması `1lgi3cb5zN6Zqn0Us3xefG1ZS7IS-McvA` klasöründedir. Bağımsız görsel kabul (`85/90`) henüz verilmedi.
+
+---
+
+## 6. Güncel Talimatlar vs Geçersiz / Tarihsel Talimatlar
+
+| Kategori | Belgeler / Kaynaklar | Hüküm |
+|---|---|---|
+| **GÜNCEL (Esas Alınacak)** | `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md` (bu belge), `docs/B_KOORDINASYON/DURUM.md`, `docs/B_KOORDINASYON/RUBRIK.md` (`85/90`, `232ed920...`), `docs/B_KOORDINASYON/B2_OLCUM_TANIMI_NI2.md`, `docs/B_KOORDINASYON/B2_KOZ_URUN_KARARI_H1.md`, `origin/team-b/codex-economy:docs/B_KOORDINASYON_ROL/codex/FABLE_DEVIR.md` (`293528b`), Drive `01_FABLE_ANA_SANAT_VE_P35_REFERANS/` (V13 + V14 + 108 P35) | Doğrudan geçerli; sayısal eşikler ve test kapsamı korunur. |
+| **DEVİR SONRASI GEÇERSİZLEŞEN KURALLAR** | Çok-ajanlı onay/bekleme kuralları (GPT/Dot/Sonnet onayı bekleme), eski `B4 = Yapıt / B5 = Optimizasyon` sırası, `WAIT_USER_B5` ara kullanıcı onayı (`PROTOKOL.md`, `FAZ_KAPILARI.md` ve `ROLLER/*.txt` içindeki ilgili maddeler) | Fiilî devre kadar V4.2 geçerlidir; **fiilî devirden sonra** Fable tek sorumlu olur, sıra `B4 Optimizasyon → B5 Yapıt/E2E → B6 Nihai doğrulama/teslim` olur ve ara kullanıcı onayları kalkar. |
+| **GEÇERSİZ / TARİHSEL (Silinmez)** | Eski `90/95` B3 görsel eşikleri (`ROLLER/*.txt`), `99_TARIHSEL_ESKI_GEMINI_TESLIMLERI/` (8 eski ZIP), `00_BASLA_GEMINI_GRAFIK.md` (`0a69aa95`), eski `516f610` Köz adayı ve elenen eğri taramaları | Yalnız arşiv/izlenebilirlik içindir; yeni üretimde esas alınmaz. |
+
+---
+
+## 7. Fable Başlangıç Kontrol Listesi (Tekrar İş Yapmadan)
+
+1. **Tekrarlama:** B0 (`d2c80ddd`), B1 (`68544234`), `6e77315` geçerli Köz/PG/replay sonuçları ve elenen eğri taramalarını yeniden koşma.
+2. **B2 kapanışı:** `opus-balance` (`4d035dc` — K15/R29 + `NI-3` Rehber metni) ile `codex-economy` (`6e77315` + `293528b` Sv65 +7/+5 ayrım kökü) tek birleşik adayda birleştir; tam regresyon (gerçek PG) + R28/R29 + H1 çalıştır (holdout tohum ayrılığı sağlanamazsa bağımsız holdout'u başarılı gösterme).
+3. **B3 kapanışı:** `0c20fba` tabanında V13 + V14 + 108 P35 ile 3 dalgayı (`511` dosya sınırını koruyarak, 42 özgün sahneyi ve mevcut başarılı varlıkları koruyarak) tamamla; `ui-ses.js:150`/`audio.js:325-329` ve `orient.js:149-151` açıklarını kapat.
+4. **B4 → B5 → B6:** B4 performans/optimizasyon → B5 oynanabilir Yapıt + uçtan uca doğrulama → B6 Fable yönetiminde nihai doğrulama ve anahtar teslim.

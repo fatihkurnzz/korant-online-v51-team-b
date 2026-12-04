@@ -3,6 +3,13 @@ Protokol SHA: `8253d3349c5b8b5f58ff6016a1a9825c2ae5d880bf087cc582358a3fb116f768`
 B1 kabul SHA / güncel faz: Kabul edilen B1 kaynak tabanı `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet kapanış raporu `c92b0b4b72c651fae004bff822f56007be89c23f`, GPT onayı ile B1 KAPANDI) / Güncel Faz: **B2 (READY)**
 Integration HEAD / aday: Belge-only V4.2 başlangıç commit'i `team-b/integration` HEAD (oyun kaynakları `6854423463f18d4d544b8460b22f137935c41d5f` ile birebir dondurulmuştur; Opus ve Codex aynı tabandan başlar)
 
+## Fable nihai devir hazırlığı (4 Aralık 2026)
+
+- **Tam devir kaydı:** `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md` (GitHub dalları, SHA'lar, Drive varlık/kanıt haritası, Rev3 açık kusurları, `511` yayın dosyası sınırı [`502/511`], güncel/geçersiz talimat ayrımı ve Fable başlangıç sırası).
+- **Ana sanat ve referans girdileri (Drive `01_FABLE_ANA_SANAT_VE_P35_REFERANS`, klasör `1rdDL9r5onSRxB6teSUEdMGm9BOs4B86Y`):**
+  - **V13** (`1wOcv_cRaE8x031T_o6EzMdZ2LohCwqqM`, SHA-256 `0f8625846f9138e8d08cbf9d9e270ec86affe4c45a47a6cb8f134d69a7390ab1`), **V14** (`1LpAYOiwLcKtaCtyK-1KE3wkyIv17X_-k`, SHA-256 `6e119f0fdfaf261616e5e19d3fa369ca1f2a60f2691b5857f47ab8030b00afd7`), **108 Orijinal P35** (`1eWGmXdwdrf8fiN0VoEWdj4nMrn0TYVAu`). Eski 8 Gemini teslimi `99_TARIHSEL_ESKI_GEMINI_TESLIMLERI` (`1d0guBTQBqbbMZhToyuUiPHRhX3NRDHN9`) klasörüne ayrıldı (silinmedi).
+- **Son ekip durumları:** Dot, Codex (`team-b/codex-economy` @ `293528b` + Rev3 son teknik doğrulama `1lgi3cb5zN6Zqn0Us3xefG1ZS7IS-McvA`) ve Gemini (V13/V14) son görevlerini tamamladı; Opus son checkpoint `team-b/opus-balance` @ `4d035dc`; dondurulmuş Rev3 `team-b/b3-dalga1-rev3` @ `0c20fba`.
+- **Nihai yönetim kararı:** Fiilî devirden sonra Fable tek sorumludur (GPT/Dot dahil dış ajan onayı beklemez); faz sırası **B4 (Performans/Optimizasyon) → B5 (Oynanabilir Yapıt + Uçtan Uca Doğrulama) → B6 (Fable yönetiminde nihai doğrulama ve anahtar teslim)**; ara kullanıcı onayları kaldırılır; sayısal kabul kriterleri, zorunlu testler, B0/B1 kapanışları, A/B ayrımı, yayın/harcama sınırları ve gizli holdout tohum ayrılığı kuralı korunur. **Fiilî devre kadar V4.2 geçerlidir; entegrasyon yetkisi bu kayıtla kendiliğinden devredilmemiştir.**
 
 ## B3 Dalga 1 — P35 görsel uygulama kararı (4 Aralık 2026)
 
