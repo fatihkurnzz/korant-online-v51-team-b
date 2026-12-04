@@ -12,7 +12,8 @@ Kural (her katman t, her olağan dışı saldıran kurulum (a, pa ∈ {alt, offe
   * Yalnız uygulanabilir kurulumlar (V: ortalaması uzmanlığın en iyi profiline DELTA=6 puan yakın; turnuva en iyi yanıtının küme
     değerli hâli, iki katman birlikte, yinelemeli). (a,pa) ∈ V; s_pb = (a,pa)'nın (b,pb)'ye karşı skoru, pb ∈ V_b. Üst/alt = max/min.
   * Üst > HI → z += SIG·(probit(HEDEF) − probit(Üst))  (aşağı, |adım| ≤ ADIM_MAX).
-  * Değilse, z < 0 ve alt < LO ise fren geri alınır: z += min(−z, SIG·(probit(1−HEDEF) − probit(alt))), yalnız tahmini Üst ≤ HEDEF kalırsa.
+  * Değilse, etkin fren (ortalama d + z) < 0 ve alt < LO ise o rakibe karşı geri alınır: z += min(−(d+z), SIG·(probit(1−HEDEF) − probit(alt))),
+    yalnız tahmini Üst ≤ HEDEF kalırsa (tur 1–3'te koşul yalnız z < 0 idi: ortalama frenden kaynaklanan durumlar geri alınmıyordu).
   * −CAP ≤ z ≤ +CAP; motor toplam freni [−cap, 0] tutar (olağan kurulum frenlenmez, hiçbir kurulum güçlendirilmez).
 """
 import gzip, json, os, re, sys
@@ -23,7 +24,7 @@ PROF = ['default', 'alt', 'offense']
 ST = ['standard4', 'rare7']
 HI, LO, HEDEF = 0.70, 0.30, 0.65
 DELTA = float(os.environ.get('CF_DELTA', 0.06))
-SIG = float(os.environ.get('CF_SIG', 0.08)); ADIM_MAX = float(os.environ.get('CF_ADIM', 0.10)); CAP = 0.2
+SIG = float(os.environ.get('CF_SIG', 0.12)); ADIM_MAX = float(os.environ.get('CF_ADIM', 0.12)); CAP = 0.2  # tur 1–3: 0,08 / 0,10
 nd = NormalDist(); probit = lambda p: nd.inv_cdf(min(0.97, max(0.03, p))); cdf = nd.cdf
 
 src, mdir, out = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -68,8 +69,8 @@ for L in range(12, 66):
                     ust, alt = max(ss), min(ss); k = ai * 8 + bi; old = z[pi][ti][k]
                     if ust > HI:
                         step = max(-ADIM_MAX, SIG * (probit(HEDEF) - probit(ust))); rapor['fren'] += 1
-                    elif old < 0 and alt < LO:
-                        step = min(-old, ADIM_MAX, SIG * (probit(1 - HEDEF) - probit(alt)))
+                    elif row['d'][pi][ti][ai] + old < 0 and alt < LO:  # etkin fren (ortalama d + çift z) varsa o rakibe karşı geri al
+                        step = min(-(row['d'][pi][ti][ai] + old), ADIM_MAX, SIG * (probit(1 - HEDEF) - probit(alt)))
                         if cdf(probit(ust) + step / SIG) > HEDEF: step = max(0.0, SIG * (probit(HEDEF) - probit(ust)))
                         if step <= 0: continue
                         rapor['geri'] += 1

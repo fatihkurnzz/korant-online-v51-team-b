@@ -34,3 +34,10 @@ Ortam: Claude bulut konteyneri, 4 çekirdek, Node (sistem), cwd `test/denge`, ka
 | 28 | K13 ilk hamle teşhisi (B2-A11) | `r28_actual.mjs N=50`, geçici kopya | 380000000 | Sv12/24/26/50 | K13 |
 | 29 | v92 (K12+K13) replay | `replay_kayit.mjs` | kayıtlı | 1024 | 1024/1024 |
 | 30 | B2-A12 iki inceltme | `SPEC=1 START=1 N=200` | 411000000 / 421000000 | 54×2 (sürüyor) | — |
+| 31 | K15 yöntem 1 (seçili meta) | `OLCUM=1 N=100 NT=10` + `cift_fren.py` | 460/470/480M | 3 tur | B2-A13a RED |
+| 32 | K15 tam matris tur 1–2 | `DENGE_KABUL=1 OLCUM=1 NT=25 N=1` | 610M / 620M | 54×2 | K15 |
+| 33 | K15 artımlı tur 3–9 | `arac/hucre_olc.mjs` (dondurulmuş duel kopyası) + `artimli.py` | 620M (sabit) | değişen hücreler | eşitlik 286.000+ maç, 0 fark |
+| 34 | mdM9 R29 / R28 doğrulama | `OLCUM=1 N=200 NT=10` / `r28_actual.mjs N=200` | 650M / 660M | 54 | K17 |
+| 35 | K13 ağırlık taraması | r28 N=50 geçici kopya | 690M | Sv12/36/39/50 | K16 |
+| 36 | B2-A14 (mdS1→mdS2) | `son_duzelt.py` + artımlı + R29 | 620M / 670M | 54 | B2-A14 |
+| 37 | mdM9 R29 aynı tohum | `OLCUM=1 N=200 NT=10` | 670M | 54 | K17 |

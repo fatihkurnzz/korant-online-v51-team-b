@@ -12,3 +12,4 @@
 | B2-A10 | v92 (K12) + iki N=200 inceltme ortalaması + KUR92 | R28 N=200 OFF 371000000 | ÜRETİME ALINMADI (geçti ama marj yok) | Sert 0, uzmanlık 0; ilk hamle 45,4–49,5, SE≈1 → holdout ihlal riski yüksek; K13 kökü çözülüp B2-A12 olarak yeniden kalibre. |
 | — | B2-A10 R29 OLCUM (N=100 NT=10, OFF 400000000) | — | DURDURULDU | K13 sonrası aday değişti; tamamlanmamış ham çıktı kullanılmadı. |
 | B2-A13a | K15 z freni, yalnız seçili meta kurulumlardan güncelleme (`cift_fren.py`, 3 tur) | R29 OLCUM N=100 NT=10, OFF 460/470/480M | RED | Yakınsamadı: sert 55→35→30→42 (meta kayması; yeni ihlallerin 30/42'si ölçülmemiş hücrelerde). Yöntem 2 (tam matris) ile değiştirildi. |
+| B2-A14 | `son_duzelt.py`: R28 kısıtlı y (83+105) ve X (58+27) son düzeltmesi (mdS2) | R29 N=200 NT=10 OFF 670M (mdM9 ile aynı tohum) | ÜRETİME ALINMADI | 24/12/3 vs mdM9 30/17/1: kazanç tohum gürültüsü içinde, ilk hamle kötü, R28 doğrulanmadı; seçim tohuma duyarlı (K17). |

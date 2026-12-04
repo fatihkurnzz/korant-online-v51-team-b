@@ -199,6 +199,7 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
   imzalarına yakınlığından, OLAĞAN imzanınki çıkarılarak hesaplanır → olağan × olağan eşleşmede 0 (R28 değişmez). Toplam fren
   [−cap, 0] (Rehber: "en çok yaklaşık %10", "zayıf kurulumlar güçlendirilmez" korunur; z > 0 yalnız frenin o rakibe karşı geri alınması).
   `z` yokken davranış birebir eskisi. Rehber metni için Neon'a NI-3.
+- **Sızıntı ölçümü (düzeltme):** olağan × olağan eşleşmede z payı TASARIMDA 0'dır, ancak örnek başına imza (özellikle nadir yan statlar) olağan ortalamasından saptığında olağan kurulum küçük bir üyelik payı alır. Aynı tohumla R28 Sv39 (OFF 441M, N=200): z'siz B2-A12 ile mdM9 arasında 44.800 savaşın **20'si (%0,045)** farklı; hepsi nadir katman, en büyük hücre etkisi 0,8 puan (Ağu–Otacı 63,2→64,0). "R28 değişmez" ifadesi bu ölçümle "R28 pratikte değişmez (≤%0,05 savaş, ≤1 puan)" olarak düzeltildi; R28 yine tam doğrulamayla sınanır.
 - **Yöntem 1 (seçili meta kurulumlarla; `arac/cift_fren.py`) — B2-A13a RED:** R29 OLCUM N=100 NT=10 her tur yeni tohum
   (460/470/480M): sert 55 → 35 → 30 → **42**, uzmanlık 16 → 15 → 12 → 20. Tur 3 ihlallerinin 30/42'si önceki turlarda hiç görülmemiş
   hücreler: fren en iyi yanıtı değiştirir, ölçülmemiş kurulum çiftleri seçilir (meta kayması). Tavan sorunu değil (164 negatif z
@@ -212,3 +213,53 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
   (mdM2) KULLANILMADI. Düzeltme: yalnız uygulanabilir kurulum kümesi V (ortalaması uzmanlığın en iyi profiline 6 puan yakın; turnuva en
   iyi yanıtının küme değerli hâli) × V. Aynı tur-1 matrisinde V×V sert hücre **447** → 442 fren + 4 geri alma (mdN2 = tur 2 tablosu).
   Ham: `kanit/k15_matris_tur1.tar.gz` (54 seviye `turnuvalar` maçları).
+- **Artımlı kalibrasyon (kullanıcı onaylı, 04.12):** `arac/hucre_olc.mjs` = dondurulmuş `tools/denge/meydan_kalibre.mjs` + yalnız `HUCRE` bloğu
+  (blok çıkarılınca SHA-256 `82376710…48bb` = d1a35e4 tablosu; aynı `duel()`, aynı tohum `off+L·100000`, aynı katman/m sırası;
+  `/tmp` ayna dizininde `../../test/denge` göreli yoluyla koşar). **Ampirik eşdeğerlik:** tur-2 matrisinden (OFF 620M) rastgele 6 hücre,
+  aynı tablo ve tohumla yeniden → 1.200/1.200 maç birebir (tohum, kazanan, tur). `arac/artimli.py`: hücre başına **etkin girdi parmak izi**
+  (MEYDAN_UZMAN.S[L], lim/xlim, K[L].s/.d, z'nin a→b ve b→a vektörleri iki profil × iki katman, wq/wc/ww/cap); oto kararı v92'de
+  çarpandan bağımsız (K12) → tablo yalnız bu çiftin hasarına girer. Parmak izi eşit hücre devralınır, değişen yeniden ölçülür; her turda
+  devralınanların ~%2'si ayrıca yeniden ölçülür ve bayt eşitliği denetlenir. Meta kayması: uygulanabilir küme V ve en iyi yanıtlar her
+  turda BİRLEŞİK (tam matrise eşdeğer) matristen yeniden hesaplanır.
+
+| Tur | Ölçülen / devralınan hücre | Eşitlik denetimi | V×V sert hücre (güncelleme öncesi) | Fren / geri alma |
+|---|---|---|---|---|
+| 1 (tam) | 13.608 / 0 | — | 447 | 442 / 4 |
+| 2 (tam) | 13.608 / 0 | — | 329 | 387 / 4 |
+| 3 | 3.024 / 10.584 | 36.400 maç eşit, 0 fark | 255 | 296 / 2 |
+| 4 | 2.367 / 11.241 | 39.200 eşit, 0 fark | 235 | 279 / 63 |
+| 5 | 2.331 / 11.277 | 39.800 eşit, 0 fark | 227 | 268 / 35 |
+| 6 | 2.115 / 11.493 | 41.000 eşit, 0 fark | 226 | 264 / 16 |
+| 7 | 1.818 / 11.790 | 42.400 eşit, 0 fark | 224 | 262 / 8 |
+| 8 | 1.539 / 12.069 | 43.200 eşit, 0 fark | 224 | 261 / 5 → 2 turdur ilerleme yok, durdu |
+
+  Toplam eşitlik denetimi tur 3–8: **242.000 maç, 0 fark**. Tur 4'ten itibaren düzeltme: geri alma koşulu etkin freni (ortalama d + z) görür (tur 1–3'te yalnız z < 0; B sınıfı geri alınmıyordu);
+  adım SIG 0,08 → 0,12. **Kalan V×V sert hücre sınıfları (tur 5):** A fren yapılabilir 81 · A tavanda (d+z ≤ −0,2) 37 · B olağan baskın /
+  zayıf frenli (geri alınabilir) 36 · C olağan baskın / zayıf FRENSİZ (yalnız güçlendirmeyle düzelir; Rehber "zayıf kurulumlar
+  güçlendirilmez") 51 · D olağan × olağan (R28 alanı; NT=25 hücre gürültüsü, R28 N=200'de 0) 22. Tavan (%10) ve güçlendirme yasağı
+  ürün kuralıdır; değiştirilmedi. V, seçilebilir profilleri (en iyiye 6 puan) kapsar; R29 yalnız turnuvada SEÇİLEN kurulumu ölçer.
+
+## K16 · İlk hamle payı (R28/R29) — risk notu
+- Dağılım (54 seviye): B2-A12 R28 (441M) ort. 51,25, 48,6–54,1 · mdM9 R28 (660M) ort. 52,21, 49,7–**55,1** (Sv39) · B2-A12 R29 (450M)
+  ort. 52,16, 46,5–55,2 · mdM9 R29 (650M) ort. 51,92, 48,8–**56,0** (Sv36). Seviye başı SE ≈1,0 (örnek blokları), seviyeler arası
+  sapma ≈1,4 → holdout'ta tek tük >55 olasılığı yüksek.
+- K13 ağırlığı taraması (geçici kopya, r28 N=50, OFF 690M): 0,10 → Sv12/36/39/50 = 48,1/53,1/53,7/51,6 · 0,15 → 50,4/53,9/54,1/52,1 ·
+  0,20 → 50,9/54,3/54,2/52,7. Ağırlık ortalamayı ~1,4 puan kaydırır ama yüksek seviyeleri (Sv36/39 ≈53,5) merkeze çekmez, düşük
+  seviyeleri (Sv12) 48'e iter: seviyeye özgü etki ağırlıkla çözülmez; ağırlık değişikliği tam yeniden kalibrasyon ister → 0,2 korundu.
+  Açık risk olarak Neon'a raporlanır (Sv36/39 ilk hamle kökü ayrıca incelenmeli).
+
+## K17 · Mühürlenen aday B2-A15 = mdM9 (v92 K12+K13 + B2-A12 uzmanlık/KURJ + K15 z, artımlı tur 8 sonrası) — son geliştirici doğrulaması
+| Ölçüm (dondurulmuş 0c24d83, yeni tohumlar) | Sert | Uzmanlık | İlk hamle dışı | Beraberlik |
+|---|---|---|---|---|
+| R28 N=200, OFF 660M | **0** | 1 (Sv50 Sur 54,6 / üst 54) | 1 (Sv39 55,1) | ≤ %0,3 |
+| R29 OLCUM N=200 NT=10, OFF 650M | **5** | 7 | 1 (Sv36 56,0) | ≤ %0,3 |
+| R29 OLCUM N=200 NT=10, OFF 670M | **30** | 17 | 1 | ≤ %0,3 |
+| (karşılaştırma) B0 d2c80dd | R28 1 · R29 210 | R29 108 | R29 1 | — |
+- **Tohum duyarlılığı (K17):** aynı tabloda R29 sert 5 ↔ 30. Kök: turnuva seçimi (NT=10, hücre başına 40 savaş) yakın profilleri tohuma
+  göre farklı seçer (650M ↔ 670M seçimleri 432'nin ~190'ında farklı) ve V dışında kalan / fren tavanındaki birkaç aşırı karşı-üstünlük
+  (Sv59 Bozan kurulumu %94–100, Sv65 Otacı kurulumu %1–25, Sv36 Otacı:alt) seçilince çok sayıda sert hücre birden doğar. Bu hücrelerin
+  kapanması ürün kararına bağlı: fren tavanı (%10) ya da "zayıf kurulumlar güçlendirilmez" kuralı (K15 sınıf A-tavan / C).
+- **B2-A14 (`arac/son_duzelt.py`, y/X son düzeltmesi, mdS1→mdS2)** üretime alınmadı: aynı 670M tohumda R29 24/12/**3** (mdM9: 30/17/1);
+  sert/uzmanlıkta küçük, tohum gürültüsü içinde kazanç; ilk hamlede kötüleşme; R28 doğrulanmadı (koşu durduruldu). Kör tekrar yapılmadı.
+- Regresyon (aday ağacı = `oyFIN` kökü, bayt aynı): PvE/Avcı/boss/grup/akın değişmezliği ve 1024 replay K14'te (battle.js K13'ten beri,
+  meydan-denge yalnız soloPvp); son `calistir.sh` + replay → DURUM.md.
