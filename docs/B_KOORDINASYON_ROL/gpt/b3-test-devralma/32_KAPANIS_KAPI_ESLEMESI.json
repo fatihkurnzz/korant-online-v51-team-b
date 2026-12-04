@@ -1,0 +1,294 @@
+{
+  "source": "ba76062a3d91b9335b7a4d7357e817aa0c48afaf",
+  "method": "historical path inspection and V4.2 phase assignment; no acceptance",
+  "records": [
+    {
+      "id": "KAPANIS-01",
+      "title": "Sunucu-otoriteli savaş, hamle arama açığı",
+      "historicalPath": "docs/fable/GUVENLIK_DENETIMI.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Sunucu otoritesi, gerçek dispatch; hamle arama negatif testi ve aday SHA",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-02",
+      "title": "Güvenlik/istismar testleri",
+      "historicalPath": "test/sunucu/guvenlik.test.mjs",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Güvenlik/istismar tam test çıktısı, gerçek PG dahil",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-03",
+      "title": "Özgün R28 kabulü (54×200)",
+      "historicalPath": "docs/fable/denge/kapanis/",
+      "pathExistsInPrep": false,
+      "gate": "B2",
+      "requiredEvidence": "Bağımsız R28 54×200, mühürlü birleşik aday",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-04",
+      "title": "R28 istatistik incelemesi",
+      "historicalPath": "docs/fable/istatistik/",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "R28 kabul istatistikleri, özgün eşikler ve holdout",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-05",
+      "title": "R29 tamamlayıcı (54×200)",
+      "historicalPath": "docs/fable/denge/kapanis/r29_YARIM_1004M_3367b9e_24seviye.txt",
+      "pathExistsInPrep": false,
+      "gate": "B2",
+      "requiredEvidence": "R29 54×200, >=10 seçim tohumu, 45 aktör; A12 ara koşusu kabul değil",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-06",
+      "title": "Sur Bekçisi / silah kök mekaniği",
+      "historicalPath": "docs/fable/SUR_VE_R29_KOK_MEKANIK.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Sur Bekçisi kök mekanik ve ilgili eşit bütçeli R29 kanıtı",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-07",
+      "title": "Eşya dengesi (Iron Impact vb.)",
+      "historicalPath": "docs/fable/ESYA_DENGESI.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Eşit bütçeli yasal ekipman, uzmanlık ve nadirlik testleri",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-08",
+      "title": "Köz katkı sistemi",
+      "historicalPath": "docs/fable/KOZ_KATKI_SISTEMI.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "H1 Sv65 1.10616 <1.15 açık; 16×64 holdout ve 3 kapı",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-09",
+      "title": "XP 40/36/32/28",
+      "historicalPath": "docs/fable/XP_VE_EKONOMI.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "XP Normal/Bronz/Gümüş/Platin 40/36/32/28 ±1",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-10",
+      "title": "Ekonomi doğrulaması",
+      "historicalPath": "docs/fable/XP_VE_EKONOMI.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Ekonomi, ödül ve istismar, +5 Örs/Muska, H1 ayrı",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-11",
+      "title": "PvE ve toplu savaş",
+      "historicalPath": "docs/fable/PVE_TOPLU_SAVAS_5.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "PvE/Avcı/boss/grup özgün hedefleri",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-12",
+      "title": "Hisar tur sınırı",
+      "historicalPath": "docs/fable/PVE_TOPLU_SAVAS_4.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Hisar gerçek tur sınırı ve grup koşusu",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-13",
+      "title": "Sancak/Anıt grup kapısı",
+      "historicalPath": "docs/fable/PVE_TOPLU_SAVAS_4.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Sancak/Anıt gerçek grup kapısı ve motor koşusu",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-14",
+      "title": "Kül Kulesi Boran",
+      "historicalPath": "docs/fable/PVE_TOPLU_SAVAS_5.md",
+      "pathExistsInPrep": true,
+      "gate": "B2",
+      "requiredEvidence": "Kül Kulesi Boran gerçek boss koşusu",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-15",
+      "title": "HUD V2.1",
+      "historicalPath": "docs/fable/HUD_V21.md",
+      "pathExistsInPrep": true,
+      "gate": "B3-D2",
+      "requiredEvidence": "P35-085/086 HUD gerçek bağlam, iki açılış katmanı ve etkin 44px, p35=0",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-16",
+      "title": "108 P35 referansı",
+      "historicalPath": "docs/fable/P35_KARSILASTIRMA.md",
+      "pathExistsInPrep": true,
+      "gate": "B3",
+      "requiredEvidence": "108/108 bağımsız rubrik, >=90; 813 bağlam matrisi ve ek zorunlular",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-17",
+      "title": "Derli toplu menüler",
+      "historicalPath": "docs/fable/MENU_DUZENI.md",
+      "pathExistsInPrep": true,
+      "gate": "B3",
+      "requiredEvidence": "DOM/tap/44px, gerçek kaydırma, metin kırpılması, kompakt menü",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-18",
+      "title": "Şaman Yashka tutarlılığı",
+      "historicalPath": "docs/fable/YASHKA_GORSEL_SARTNAME.md",
+      "pathExistsInPrep": true,
+      "gate": "B3",
+      "requiredEvidence": "Yashka kimlik/poz/gerçek NPC ve animasyon/ses kaydı",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-19",
+      "title": "İngilizce yazılı içerik",
+      "historicalPath": "docs/fable/INGILIZCE_TAMAMLAMA.md",
+      "pathExistsInPrep": true,
+      "gate": "B3",
+      "requiredEvidence": "TR/EN dil matrisi; gerçek Akçe sızıntıları ve korunan özel ad ayrımı",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-20",
+      "title": "Ses manifesti ve lisans",
+      "historicalPath": "docs/fable/ses/SES_VE_LISANS_RAPORU.md",
+      "pathExistsInPrep": true,
+      "gate": "B3",
+      "requiredEvidence": "94/94 statik hash ve lisans kayıtları; eksik hak/provenans açık",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-21",
+      "title": "Dinleme kabulü",
+      "historicalPath": "docs/fable/ses/DINLEME_KONTROL_LISTESI.md",
+      "pathExistsInPrep": true,
+      "gate": "B3",
+      "requiredEvidence": "115 A/V gerçek olay/loop/transition 1× dinleme; otomatik hash yeterli değil",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-22",
+      "title": "Gerçek telefon testi",
+      "historicalPath": "kullanici_kabul/inceleme.html",
+      "pathExistsInPrep": true,
+      "gate": "KAPSAM_DISI",
+      "requiredEvidence": "H7 fiziksel Android/iOS/Safari kapsam dışı",
+      "verdict": "KAPSAM_DISI"
+    },
+    {
+      "id": "KAPANIS-23",
+      "title": "Mobil performans",
+      "historicalPath": "docs/fable/PERFORMANS.md",
+      "pathExistsInPrep": true,
+      "gate": "B5",
+      "requiredEvidence": "Yalnız açık B5 izninden sonra gerçek CDP performans medyanı",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-24",
+      "title": "Regresyon süre aşımları",
+      "historicalPath": "docs/fable/regresyon/DUZELTME.md",
+      "pathExistsInPrep": true,
+      "gate": "B2/B3",
+      "requiredEvidence": "Durgunluk ve checkpoint/resume gerçek logu; sonraki faz etkin girdi devri",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-25",
+      "title": "Tam regresyon (dondurulan commit)",
+      "historicalPath": "00_KALDIGIM_YER.md",
+      "pathExistsInPrep": false,
+      "gate": "B2/B6",
+      "requiredEvidence": "Dondurulmuş birleşik tam regresyon, gerçek PostgreSQL, 0 atlama RC=0",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-26",
+      "title": "Bağımsız nihai doğrulama",
+      "historicalPath": "f3/v_dogrula: docs/fable/bagimsiz/",
+      "pathExistsInPrep": false,
+      "gate": "B6",
+      "requiredEvidence": "Bağımsız nihai rapor ve GPT/Dot kabulü",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-27",
+      "title": "Kullanıcı kabul paketi",
+      "historicalPath": "kullanici_kabul/",
+      "pathExistsInPrep": true,
+      "gate": "B4",
+      "requiredEvidence": "Özel kullanıcı kabul paketi ve gerçek akışlar",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-28",
+      "title": "Oynanabilir Yapıt",
+      "historicalPath": "docs/fable/YAPIT_DERLEMESI.md",
+      "pathExistsInPrep": true,
+      "gate": "B4",
+      "requiredEvidence": "H-4 Yapıt ve gerçek uçtan uca; kullanıcı geri bildirimi",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-29",
+      "title": "Eksiksiz ZIP + git bundle",
+      "historicalPath": "MANIFEST_TUM.json",
+      "pathExistsInPrep": false,
+      "gate": "B6",
+      "requiredEvidence": "Son kaynak/ZIP <=30MB, Git bundle ve SHA-256",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-30",
+      "title": "Uzak depoya push",
+      "historicalPath": "—",
+      "pathExistsInPrep": false,
+      "gate": "B6",
+      "requiredEvidence": "Yetkili uzak final ref ve SHA teyidi",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-31",
+      "title": "Eski kayıt uyumu",
+      "historicalPath": "test/uyum/replay_kayit.mjs",
+      "pathExistsInPrep": true,
+      "gate": "B2/B6",
+      "requiredEvidence": "1024 kayıt replay; birleşik aday etkin girdi eşitliği",
+      "verdict": "BEKLIYOR"
+    },
+    {
+      "id": "KAPANIS-32",
+      "title": "İçerik yükümlülükleri",
+      "historicalPath": "docs/fable/ICERIK_KAPANIS.md",
+      "pathExistsInPrep": true,
+      "gate": "B3/B6",
+      "requiredEvidence": "Özgün içerik, isim/hikâye ve kalan kapsamın doğrulanması",
+      "verdict": "BEKLIYOR"
+    }
+  ]
+}
