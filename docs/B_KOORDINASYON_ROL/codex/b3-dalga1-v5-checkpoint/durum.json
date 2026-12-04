@@ -1,8 +1,8 @@
 {
   "candidate": "2d74f60bc902307092f99d7dd5aee6c25af19ca6",
   "publicationManifestSha256": "7b4e04676162d0a5158f177788ac5f729511e8dcbc0a057480f728e19b33366f",
-  "measured": 69,
-  "passed": 51,
+  "measured": 96,
+  "passed": 71,
   "completedContexts": [
     "sancak-880x406-tr",
     "sancak-880x406-en",
@@ -11,43 +11,11 @@
     "sancak-412x915-tr",
     "sancak-412x915-en",
     "ocak-880x406-tr",
-    "ocak-880x406-en"
+    "ocak-880x406-en",
+    "ocak-667x375-tr",
+    "ocak-667x375-en",
+    "ocak-412x915-tr",
+    "ocak-412x915-en"
   ],
-  "missingStates": {
-    "ocak-667x375-tr": [
-      "loss",
-      "win-continue",
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
-    "ocak-667x375-en": [
-      "win",
-      "loss",
-      "win-continue",
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
-    "ocak-412x915-tr": [
-      "bag",
-      "anvil",
-      "win",
-      "loss",
-      "win-continue",
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ],
-    "ocak-412x915-en": [
-      "bag",
-      "anvil",
-      "win",
-      "loss",
-      "win-continue",
-      "bag-notice",
-      "rollback-query",
-      "rollback-storage"
-    ]
-  }
+  "missingStates": {}
 }

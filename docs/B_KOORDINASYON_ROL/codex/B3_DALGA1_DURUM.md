@@ -1,6 +1,6 @@
 # Codex · B3 Dalga 1
 
-**RUNNING · V5 teknik ölçümü.** [Güncel aday ve devam kaydı](B3_DALGA1_V5.md).
+**REVIEW · V5 teknik ölçümü tamamlandı.** [Güncel aday ve devam kaydı](B3_DALGA1_V5.md).
 Aşağıdaki bilgiler ilk adayın dondurulmuş durum kaydıdır.
 Dot başlangıç kaydı `eec4c9377f079f1deac18bf1021dc0c0fed30d53`.
 Neon hazırlık tabanı `8cc953d4b9b1fed1841ff127f6fdbc8c99fe9eda`.
