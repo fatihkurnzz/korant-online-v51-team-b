@@ -46,8 +46,37 @@
 - **SHA-256:** `29c5a34aca4aced54f022543c54680c5f00d5ecb3f8b84434bd6d480eb29f428`
 - **İçerik:** 4 orijinal 1536×864 P35 referansı (`Bagimsiz_Canta_{Elentha,Kragmir}.jpg`, `Buyuk_Ors_{Elentha,Kragmir}.jpg`), 8 güncel canlı ekran görüntüsü, 10 şeffaf RGBA PNG kaynak, 11 WebP varlık, ilgili CSS/JS kaynakları ve `GOREV_GEMINI_NEON.md`.
 
-## 4. Sonraki Adım ve Sınırlar
+## 4. Sonraki Adım ve Sınırlar (v2 Kaydı)
 
-- Codex (`team-b/b3-test`) ve GPT (`team-b/gpt-b3-rapor`) bu v2 kaynak SHA'sı üzerinde tam matris ve bağımsız görsel inceleme yürütebilir.
-- **Dalga 2'ye Çekirdek bağımsız kabulü verilmeden geçilmeyecektir.**
-- **B3, B2 bağımsız kabulünden önce `team-b/integration` dalına birleştirilmeyecektir.**
+- `e24f778` v2 adayı GPT teknik ön kabulünü aldı; bağımsız çekirdek kabulü henüz verilmedi.
+
+---
+
+## 5. B3 Dalga 1 Çekirdek `v3` Adayı (Gemini İki Teslim Entegrasyonu + EN Karma Dil Temizliği)
+
+### 5.1. Girdi Paketleri (Google Drive `KORANT_V51_TEAM_B` · SHA-256 Doğrulandı)
+- **`KORANT_B3_GEMINI_TESLIM_4EKRAN.zip`** (`9,8 MB`, SHA-256: `c47812d6c69a41f235faead91d950f9ad403c03650badaf83099369968312435`): `16` şeffaf RGBA PNG, `10` hedef yerleşim/karşılaştırma önizlemesi, `CSS_VE_ENTEGRASYON_NOTU.md`, `p35_b3_dalga1_patch.css` (`SHA256SUMS.txt` 100% OK).
+- **`KORANT_B3_GEMINI_BILESEN_VE_PAFTALAR...zip`** (`1,5 MB`, SHA-256: `18aea82840c22de496069d804762816bfabe42c67c5c54d2f807458d28d077f4`): `8` bileşen RGBA PNG, `4` uygulama paftası (PAFTA 01–04), `TASARIM_TOKENLARI.css`, `DIGER_EKRANLAR_UYGULAMA_KILAVUZU.md` (`SHA256SUMS.txt` 100% OK).
+
+### 5.2. `v3` Kaynak Değişiklikleri (Sıfır `pk-*` / `index.html` / `durum.json` · Eski Kanıtlar Korundu)
+1. **15 Seçili Gemini RGBA → WebP (`oyun-son/img/p35/b3/*.webp`, toplam `+98,4 KB`):**
+   - `Elentha/Kragmir_ic_kart_cerceve_9slice.webp`, `Elentha/Kragmir_baslik_ayirici.webp`, `Elentha/Kragmir_sekme_aktif_9slice.webp`, `Ortak_sekme_pasif_9slice.webp`, `Elentha/Kragmir_buton_birincil_9slice.webp`, `Ortak_buton_altin_cta_9slice.webp`, `Ortak_buton_zumrut_onay_9slice.webp`, `Ortak_buton_ikincil_9slice.webp`, `Elentha/Kragmir_ors_dovu_platformu.webp`, `Ortak_yuva_secili_halka.webp`.
+2. **Seçilmiş Yerleşim ve Görsel İyileştirmeler (`oyun-son/css/p35-kit.css`):**
+   - Çanta (`P35-009/010`): `880×406`'da `37% / 1fr` + iç kart 9-slice çerçevesi + başlık ayırıcısı + 2 sütunlu CTA hiyerarşisi (son tek düğme tam genişlik) + seçili yuva halkası + tek satır 9-slice sekmeler; `667×375`'te `42% / 1fr` + 3 sütun 2 satır `44×44` dokunma güvenli düğmeler + `overflow-wrap: normal` (kelime içi bölünme yok, `growActsOverlap=0`, `bodyActsOverlap=0`).
+   - Büyük Örs (`P35-019/020`): Halk bazlı dövme platformu aurası + Onayla CTA çerçevesi bağlandı; `b1_ors_12.js` `12/12` sıfır kaydırma ve `44×44` düğme hedefi bozulmadan korundu (`p35_b3_dalga1_patch.css` içindeki `36px` `.ors-btns` önerisi `44×44` kuralı gereği bilinçli olarak reddedildi).
+3. **EN Savaş Sonucu Karma Dil Giderimi (`oyun-son/js/i18n/en-ui.js` — `EN_CTX`):**
+   - `.p25r-card.ak small`: `Akçe` → **`Gold`** (TR'de `AKÇE`, EN'de `GOLD`).
+   - `.p25bres .mbtns button`: `Elentha Ak Kuleleri` → **`White Towers of Elentha`**, `Kragmir Dağ Salonları` → **`Mountain Halls of Kragmir`**.
+
+### 5.3. `v3` İzole Chromium Emülasyon Doğrulaması (Eski `onizleme/`, `v2_onizleme/`, `ors_12/`, `b1_reg/` Korundu)
+
+| Doğrulama | Kapsam | Sonuç | Kanıt |
+|---|---|---|---|
+| **`verify_v3.js`** | `sancak/ocak` × `667×375 EN` & `880×406 TR`: `112 fill` + yeni v3 WebP varlıkları HTTP 200, `bodyActsOverlap=0`, `growActsOverlap=0`, `actOverflow=false`, `ivfH=32/34`, EN `akCardTitle="GOLD"`, EN başkent düğmeleri İngilizce, `minBtnH=44`, `introLoaded=true`, `rollback={query:true, storage:true}` | **RC=0**, `errs=[]` | `b3_dalga1_kanit/v3_onizleme/` (`12 PNG + v3_ozet.json`) |
+| **Örs 12 Kombinasyon (`b1_ors_12.js`)** | `2 halk × 3 viewport × TR/EN` | **`12/12 allOk=true`** (`kaydirma=false`, `maxDikey=0`, `maxYatay=0`, `tap=true`) | `b3_dalga1_kanit/v3_ors_12/` (`12 PNG + 13 JSON`) |
+| **B1 Regresyon (`b1_dogrula.js`)** | Gerçek 1-1 zafer + başarım şeridi (`0` çakışma), ezgi erken çıkış durdurma, Kragmir EN Çanta→Kuşan→Örs `+2` + kalıcılık | **`allOk=true`**, `errs=[]` | `b3_dalga1_kanit/v3_b1_reg/` |
+| **Kanıt Bütünlüğü** | Tüm eski + v3 kanıt dosyaları | **`SHA256SUMS` 100% OK** | `b3_dalga1_kanit/SHA256SUMS` |
+
+- **Dalga 2 kabul kapısı değiştirilmemiştir; çekirdek bağımsız kabulü olmadan Dalga 2'ye geçilmez.**
+- **B3, B2 bağımsız kabulünden önce `team-b/integration` dalına birleştirilmez.**
+

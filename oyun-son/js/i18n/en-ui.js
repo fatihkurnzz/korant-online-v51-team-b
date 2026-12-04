@@ -4747,6 +4747,10 @@ export const EN_CTX = {
   // İNGİLİZCE TAMAMLAMA (2 Ara 2026): ana görev haritası düğümü 3 satıra sığan kısa ad (ayrıntı panelinde tam ad kalır)
   'Yemin Pazarı’nda Fısıltı': [['.mq-n', 'Oath Market Whispers']], 'Ateşsiz Kazanın Kokusu': [['.mq-n', 'Fireless Cauldron']],
   'Al': [['[data-a="mineTrade"], [data-a="marketBuy"], [data-a="premBuy"], [data-a="shopBuy"], [data-a="klBuy"], [data-a="payBuy"]', 'Buy']], // satın alma düğmesi · başka yerde ödül almak (Claim)     // hava durumu · başka yerde açık / kapalı
+  // B3 Dalga 1 v3: İngilizce savaş sonucu ödül kartı başlığı (AKÇE → GOLD) ve başkent düğmeleri
+  'Akçe': [['.p25r-card.ak small', 'Gold']],
+  'Elentha Ak Kuleleri': [['.p25bres .mbtns button', 'White Towers of Elentha']],
+  'Kragmir Dağ Salonları': [['.p25bres .mbtns button', 'Mountain Halls of Kragmir']],
 };
 
 export const EN_CODES = {
