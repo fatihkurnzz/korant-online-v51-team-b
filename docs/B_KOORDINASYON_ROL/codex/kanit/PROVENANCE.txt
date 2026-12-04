@@ -1,0 +1,52 @@
+Node v22.23.5, Python 3.12, PostgreSQL 16 (isolated loopback), local-only synthetic accounts
+159e7a892161590b668452bfbe4124343920975c
+node --experimental-default-type=module test/kabul/a01/TESTLER/KORANT_V22_ORS_TEST.mjs oyun-son
+0458f89a146ca3c25bbd8be8c3c56030e99ccf3c0f8e9b19b755129d19dbe5a3  test/kabul/a01/TESTLER/KORANT_V22_ORS_TEST.mjs
+159e7a892161590b668452bfbe4124343920975c
+node --experimental-default-type=module test/kabul/a01/TESTLER/KORANT_V23_XP_RULE_TEST.mjs oyun-son
+b5eea11ab972cf901d6da2a99cbcb06b21975ff2ac9779657c3865ac1c6ff56c  test/kabul/a01/TESTLER/KORANT_V23_XP_RULE_TEST.mjs
+159e7a892161590b668452bfbe4124343920975c
+node --experimental-default-type=module test/kabul/a01/TESTLER/KORANT_V23_XP_BATTLE_TEST.mjs oyun-son
+b98e96249afc1e70ab726049d0f9bc19a91bb34258272a2dbbdf29e6f1417abf  test/kabul/a01/TESTLER/KORANT_V23_XP_BATTLE_TEST.mjs
+159e7a892161590b668452bfbe4124343920975c
+node --experimental-default-type=module test/kabul/a01/TESTLER/KORANT_V36_EKONOMI_TEST.mjs oyun-son
+5626ae5454ff997f2dfee46870d10b41bfa529a10f15857b6c3c86b5c0da6429  test/kabul/a01/TESTLER/KORANT_V36_EKONOMI_TEST.mjs
+132468f36041e8cafd9aa0885191ec77149f3882
+node test/pve/b2_premium.mjs; RNG=123, 974700101
+b55ba1342c378ab99c3e6b441156f27cd6823f52305c32d4e6baeb55ba04c632  test/pve/b2_premium.mjs
+04586ae902f3c919f93081215f467576b9c5387e
+node --test --test-concurrency=1 test/sunucu/sunucu.test.mjs; disposable DB
+0a70e42fd3c6eaf78cd08c4ab1cad16b4aa0b0c46f863067f2369725692d8fd0  test/sunucu/sunucu.test.mjs
+132468f36041e8cafd9aa0885191ec77149f3882
+node --test --test-concurrency=1 --test-name-pattern 'PostgreSQL deposu|süre dolunca bonus|TAM BİR artı|iki alıcı|klan hazinesi' test/sunucu/guvenlik.test.mjs; disposable DB
+9def54a3a98c1f676ae1143f87948ca4e17439441fc2a6f84520833993a1252d  test/sunucu/guvenlik.test.mjs
+159e7a892161590b668452bfbe4124343920975c
+node --experimental-default-type=module test/uyum/replay_kayit.mjs oyun-son; archived replay seeds
+834ae053a42c47806403e780eba41815246b117ef3c8994856050e7894cf5af5  test/uyum/replay_kayit.mjs
+5dad81cd125feb8fb040eeab79fa8d693664789f
+node --experimental-default-type=module test/birim/katki.mjs oyun-son
+411eedc63035102ed8d39aa1c4a9f6418f3bcbb6541f67475b768f6ec9613f81  test/birim/katki.mjs
+5dad81cd125feb8fb040eeab79fa8d693664789f
+python3 test/denge/kabul_test.py
+dcce59c9602f48a28b733eb56cc15777f796d47f1bf5abd8acf6d3bb20971f36  test/denge/kabul_test.py
+132468f36041e8cafd9aa0885191ec77149f3882
+node tools/denge/esya_tarama.mjs oyun-son json
+adde97841b80b5e380259095bd3ac5064a2c9b7f54ac34e99374746f1e90406b  tools/denge/esya_tarama.mjs
+5dad81cd125feb8fb040eeab79fa8d693664789f
+DENGE_KABUL=1 OLCUM=1 LEVEL=12 N=2 NT=10 OFF=980600001 node ../../tools/denge/meydan_kalibre.mjs ../../oyun-son (cwd test/denge)
+dacc65abd8ab048c7426cba98c06487ed6872b0ea34bcc7be508172664ad72d0  tools/denge/meydan_kalibre.mjs
+Git archive SHA-256, frozen shared and server paths
+6bb6192260e315c3661ed5cab6c5daa01a53f9e6178a611b3edafff152a06a4f  -
+Git archive SHA-256, B2 R29 runner, fixture and criteria paths
+d5f01b73cc0ee58edd24a21d16480886e21c46d0895cd1a0c627d381c3e3d6cd  -
+0271e89899fe0fa2a01b3bff716c539802ebd7ba
+node --test --test-concurrency=1 --test-name-pattern 'yapay alıcı|çift harcama: premium' test/sunucu/guvenlik.test.mjs
+b63129b2e5498681827a1efa4a7ad42f61462bc0
+Köz yörünge ölçümü: ekonomi ham arşivinin doğrulanmış snapshot'ları;
+64 yörünge, 18 gün/yörünge, 64 savaş/gün. Koşu seçenekleri, giriş ve çıkış
+karmaları koz-yörünge-manifest.json ve yörünge proof.json dosyalarında.
+Katsayı taraması: Köz yörünge arşivini yerel TRAJ dizinine aç. Repo kökünde
+Python 3 + NumPy ile çalıştır:
+python3 "$PROOF/koz-katsayi-tarama.py" . "$PROOF/koz-esya-975600001.jsonl.gz" "$PROOF/koz-esya-975600002.jsonl.gz" "$TRAJ"
+Opus 1f5c20dcbc418dd3a4d4a6ac15777d5c45cfec56, CX-1 çapraz kontrolü.
+Tam komut, 24 ham parça, kaynak farkı ve parça SHA-256 değerleri cx-1-ham.tar.gz içinde.

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: d) pazar: iki alıcı + satıcının iptali yarışı → eşya tek yerde; Karaborsa rafı bir kez
+ok 1 - d) pazar: iki alıcı + satıcının iptali yarışı → eşya tek yerde; Karaborsa rafı bir kez
+  ---
+  duration_ms: 1870.199314
+  type: 'test'
+  ...
+# Subtest: d) klan hazinesi: iki üyenin eşzamanlı bağışında kayıp güncelleme yok
+ok 2 - d) klan hazinesi: iki üyenin eşzamanlı bağışında kayıp güncelleme yok
+  ---
+  duration_ms: 714.884698
+  type: 'test'
+  ...
+# Subtest: g) premium: Yakut olmadan alınamaz; Gümüş/Platin yakutla alınamaz; süre dolunca bonus biter; alt kademe yok
+ok 3 - g) premium: Yakut olmadan alınamaz; Gümüş/Platin yakutla alınamaz; süre dolunca bonus biter; alt kademe yok
+  ---
+  duration_ms: 306.685132
+  type: 'test'
+  ...
+# Subtest: i) PostgreSQL deposu: aynı eşzamanlı yazım senaryosu
+ok 4 - i) PostgreSQL deposu: aynı eşzamanlı yazım senaryosu
+  ---
+  duration_ms: 1581.377846
+  type: 'test'
+  ...
+# Subtest: k) Örs: +5'e kadar başarısızlık zararsız, +6 ve üstü TAM BİR artı düşer (+5 altına inmez); +10 tavan; Muska/Köz boşa harcanmaz
+ok 5 - k) Örs: +5'e kadar başarısızlık zararsız, +6 ve üstü TAM BİR artı düşer (+5 altına inmez); +10 tavan; Muska/Köz boşa harcanmaz
+  ---
+  duration_ms: 1358.569052
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7040.676648

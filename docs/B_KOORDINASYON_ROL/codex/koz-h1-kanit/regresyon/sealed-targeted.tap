@@ -1,0 +1,251 @@
+TAP version 13
+# Subtest: H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir
+ok 1 - H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir
+  ---
+  duration_ms: 3.102586
+  type: 'test'
+  ...
+# Subtest: H1 eşit katkı, pozitif taban ve azalan getiri
+ok 2 - H1 eşit katkı, pozitif taban ve azalan getiri
+  ---
+  duration_ms: 1.090932
+  type: 'test'
+  ...
+# Subtest: gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş
+ok 3 - gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş
+  ---
+  duration_ms: 76.032807
+  type: 'test'
+  ...
+# {"successful_final_floor":["sur","agu","otaci","bozan","alaz","boran","nisanci","yaran"]}
+# Subtest: aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+ok 4 - aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+  ---
+  duration_ms: 18.912657
+  type: 'test'
+  ...
+# Subtest: son Yeraltı Ocağı katı ve gerçek nihaî ödül
+ok 5 - son Yeraltı Ocağı katı ve gerçek nihaî ödül
+  ---
+  duration_ms: 284.154947
+  type: 'test'
+  ...
+# Subtest: botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+ok 6 - botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+  ---
+  duration_ms: 17.682304
+  type: 'test'
+  ...
+# Subtest: a) sahte alanlar (akçe, yakut, xp, seviye, tohum, sonuç, ödül, envanter) yok sayılır
+ok 7 - a) sahte alanlar (akçe, yakut, xp, seviye, tohum, sonuç, ödül, envanter) yok sayılır
+  ---
+  duration_ms: 306.524374
+  type: 'test'
+  ...
+# Subtest: b) tohum alışverişi: başlat/terk her seferinde yeni tohum, bedel geri verilmez; puanlı kipte terk yenilgidir
+ok 8 - b) tohum alışverişi: başlat/terk her seferinde yeni tohum, bedel geri verilmez; puanlı kipte terk yenilgidir
+  ---
+  duration_ms: 230.493115
+  type: 'test'
+  ...
+# Subtest: b) kör tohum: nonce hamle kaydından önce öğrenilemez, adım kilitlenir, 24 paralel farklı hamleden tek kayıt
+ok 9 - b) kör tohum: nonce hamle kaydından önce öğrenilemez, adım kilitlenir, 24 paralel farklı hamleden tek kayıt
+  ---
+  duration_ms: 551.493163
+  type: 'test'
+  ...
+# Subtest: b) savaş kimliği yeniden kullanımı ve başka oyuncunun savaşı
+ok 10 - b) savaş kimliği yeniden kullanımı ve başka oyuncunun savaşı
+  ---
+  duration_ms: 281.41635
+  type: 'test'
+  ...
+# Subtest: c) günlük ödül, görev, sandık, çark, posta eki, karşılama postası, promosyon, takvim: 24 paralel → tam bir kez
+ok 11 - c) günlük ödül, görev, sandık, çark, posta eki, karşılama postası, promosyon, takvim: 24 paralel → tam bir kez
+  ---
+  duration_ms: 653.793448
+  type: 'test'
+  ...
+# Subtest: c) promosyon kodu ve haftalık Baskın ödülü: eşzamanlı istekte tek ödeme
+ok 12 - c) promosyon kodu ve haftalık Baskın ödülü: eşzamanlı istekte tek ödeme
+  ---
+  duration_ms: 342.262598
+  type: 'test'
+  ...
+# Subtest: c) savaş sonucu: aynı battle.finish 24 paralel → tek ödül; terk + bitir yarışı
+ok 13 - c) savaş sonucu: aynı battle.finish 24 paralel → tek ödül; terk + bitir yarışı
+  ---
+  duration_ms: 170.374246
+  type: 'test'
+  ...
+# Subtest: d) çift harcama: premium, dükkân, parşömen, Örs taşı üretimi, Örs yükseltmesi; bakiye eksiye düşmez
+ok 14 - d) çift harcama: premium, dükkân, parşömen, Örs taşı üretimi, Örs yükseltmesi; bakiye eksiye düşmez
+  ---
+  duration_ms: 295.120444
+  type: 'test'
+  ...
+# Subtest: d) kopyalama: sat/parçala/pazara koy/kuşan yarışında eşya tek yere gider
+ok 15 - d) kopyalama: sat/parçala/pazara koy/kuşan yarışında eşya tek yere gider
+  ---
+  duration_ms: 234.126322
+  type: 'test'
+  ...
+# Subtest: d) pazar: iki alıcı + satıcının iptali yarışı → eşya tek yerde; Karaborsa rafı bir kez
+ok 16 - d) pazar: iki alıcı + satıcının iptali yarışı → eşya tek yerde; Karaborsa rafı bir kez
+  ---
+  duration_ms: 361.785312
+  type: 'test'
+  ...
+# Subtest: d) klan hazinesi: iki üyenin eşzamanlı bağışında kayıp güncelleme yok
+ok 17 - d) klan hazinesi: iki üyenin eşzamanlı bağışında kayıp güncelleme yok
+  ---
+  duration_ms: 201.413254
+  type: 'test'
+  ...
+# Subtest: d) G-01: yapay satıcıdan ucuza alıp yapay alıcıya pahalıya satma döngüsü akçe üretmez
+ok 18 - d) G-01: yapay satıcıdan ucuza alıp yapay alıcıya pahalıya satma döngüsü akçe üretmez
+  ---
+  duration_ms: 346.47195
+  type: 'test'
+  ...
+# Subtest: e) eksi/sıfır/kesirli/NaN/Infinity/büyük/dize/dizi/null miktarlar reddedilir; bakiye değişmez
+ok 19 - e) eksi/sıfır/kesirli/NaN/Infinity/büyük/dize/dizi/null miktarlar reddedilir; bakiye değişmez
+  ---
+  duration_ms: 573.69698
+  type: 'test'
+  ...
+# Subtest: e) prototip kirletme, aşırı büyük gövde, derin iç içe JSON, bozuk JSON, yanlış yöntem
+ok 20 - e) prototip kirletme, aşırı büyük gövde, derin iç içe JSON, bozuk JSON, yanlış yöntem
+  ---
+  duration_ms: 123.337426
+  type: 'test'
+  ...
+# Subtest: f) geçersiz/süresi dolmuş/çıkış yapılmış/başkasının jetonu; başka hesabın karakteri; oturum devri
+ok 21 - f) geçersiz/süresi dolmuş/çıkış yapılmış/başkasının jetonu; başka hesabın karakteri; oturum devri
+  ---
+  duration_ms: 388.117479
+  type: 'test'
+  ...
+# Subtest: f) kaba kuvvet frenleri, kayıt seli, kullanıcı adı sayımı, parola saklama
+ok 22 - f) kaba kuvvet frenleri, kayıt seli, kullanıcı adı sayımı, parola saklama
+  ---
+  duration_ms: 903.538663
+  type: 'test'
+  ...
+# Subtest: f) B-25: 413 gövde sınırı, hesap sahibi kilitlenmez (IP+ad kilidi), kayıtta ad sayımı freni ve eşit maliyet, checkShape kaldırıldı
+ok 23 - f) B-25: 413 gövde sınırı, hesap sahibi kilitlenmez (IP+ad kilidi), kayıtta ad sayımı freni ve eşit maliyet, checkShape kaldırıldı
+  ---
+  duration_ms: 8169.504432
+  type: 'test'
+  ...
+# Subtest: g) premium: Yakut olmadan alınamaz; Gümüş/Platin yakutla alınamaz; süre dolunca bonus biter; alt kademe yok
+ok 24 - g) premium: Yakut olmadan alınamaz; Gümüş/Platin yakutla alınamaz; süre dolunca bonus biter; alt kademe yok
+  ---
+  duration_ms: 73.411264
+  type: 'test'
+  ...
+# Subtest: g) geliştirici/deneme kapıları sunucuda kapalı: dev.*, ödüllü reklam, yönetici işlemleri
+ok 25 - g) geliştirici/deneme kapıları sunucuda kapalı: dev.*, ödüllü reklam, yönetici işlemleri
+  ---
+  duration_ms: 91.771101
+  type: 'test'
+  ...
+# Subtest: h) istemci saatine güvenilmez; sunucu saati geri alınsa da günlük ödül/enerji/sandık çoğalmaz
+ok 26 - h) istemci saatine güvenilmez; sunucu saati geri alınsa da günlük ödül/enerji/sandık çoğalmaz
+  ---
+  duration_ms: 136.929174
+  type: 'test'
+  ...
+# Subtest: i) eşzamanlı yazım: bellek ve dosya deposunda kayıp güncelleme yok, bayat sürüm reddedilir; bozuk dosya ezilmez
+ok 27 - i) eşzamanlı yazım: bellek ve dosya deposunda kayıp güncelleme yok, bayat sürüm reddedilir; bozuk dosya ezilmez
+  ---
+  duration_ms: 221.628312
+  type: 'test'
+  ...
+# Subtest: i) PostgreSQL deposu: aynı eşzamanlı yazım senaryosu
+ok 28 - i) PostgreSQL deposu: aynı eşzamanlı yazım senaryosu # SKIP DATABASE_URL yok
+  ---
+  duration_ms: 0.148314
+  type: 'test'
+  ...
+# Subtest: j) G-02: kör öncesi (v<91) bekleyen savaş istemci hamle listesiyle kazanılamaz; yeni savaş her zaman kör
+ok 29 - j) G-02: kör öncesi (v<91) bekleyen savaş istemci hamle listesiyle kazanılamaz; yeni savaş her zaman kör
+  ---
+  duration_ms: 179.242828
+  type: 'test'
+  ...
+# Subtest: b) G-03: ortak savaş odasında tohum açık olsa da sıradaki hamlenin sonucu çevrimdışı öngörülemez (kör oda)
+ok 30 - b) G-03: ortak savaş odasında tohum açık olsa da sıradaki hamlenin sonucu çevrimdışı öngörülemez (kör oda)
+  ---
+  duration_ms: 334.830143
+  type: 'test'
+  ...
+# Subtest: e) statik dosya sunumu: dizin dışına çıkma, gizli dosya ve tasarım klasörü sunulmaz
+ok 31 - e) statik dosya sunumu: dizin dışına çıkma, gizli dosya ve tasarım klasörü sunulmaz
+  ---
+  duration_ms: 4026.724727
+  type: 'test'
+  ...
+# Subtest: f) Köz katkısı sunucu otoritelidir: istemcinin katkı / pay / birikim alanları yok sayılır, yinelenen bitiş pay yazmaz
+ok 32 - f) Köz katkısı sunucu otoritelidir: istemcinin katkı / pay / birikim alanları yok sayılır, yinelenen bitiş pay yazmaz
+  ---
+  duration_ms: 128.669621
+  type: 'test'
+  ...
+# Subtest: k) Örs: +5'e kadar başarısızlık zararsız, +6 ve üstü TAM BİR artı düşer (+5 altına inmez); +10 tavan; Muska/Köz boşa harcanmaz
+ok 33 - k) Örs: +5'e kadar başarısızlık zararsız, +6 ve üstü TAM BİR artı düşer (+5 altına inmez); +10 tavan; Muska/Köz boşa harcanmaz
+  ---
+  duration_ms: 311.387572
+  type: 'test'
+  ...
+# Subtest: k) günlük sınırlar paralel istekte aşılmaz: Tüccar malı, Kervan, parşömen, klan bağışı, oyuncu postası
+ok 34 - k) günlük sınırlar paralel istekte aşılmaz: Tüccar malı, Kervan, parşömen, klan bağışı, oyuncu postası
+  ---
+  duration_ms: 297.66174
+  type: 'test'
+  ...
+# Subtest: k) döngü taraması (gerçek HTTP): Tüccar → Tüccar / parçala, Tüccar → yapay alıcı akçe üretmez
+ok 35 - k) döngü taraması (gerçek HTTP): Tüccar → Tüccar / parçala, Tüccar → yapay alıcı akçe üretmez
+  ---
+  duration_ms: 93.24736
+  type: 'test'
+  ...
+# Subtest: k) XP eğrisi göçü (R20 → R21) gerçek HTTP'de: ilk istekte seviye aynı, çubuk oranı korunur, ikinci istek değiştirmez
+ok 36 - k) XP eğrisi göçü (R20 → R21) gerçek HTTP'de: ilk istekte seviye aynı, çubuk oranı korunur, ikinci istek değiştirmez
+  ---
+  duration_ms: 216.574327
+  type: 'test'
+  ...
+# Subtest: motor 91 ve savaş kor (sunucu otoriteli) başlar
+ok 37 - motor 91 ve savaş kor (sunucu otoriteli) başlar
+  ---
+  duration_ms: 143.491731
+  type: 'test'
+  ...
+# Subtest: hamle kaydı: sıra, kilit, yineleme, geçersiz girdi; dürüst akış sunucuyla aynı sonucu verir
+ok 38 - hamle kaydı: sıra, kilit, yineleme, geçersiz girdi; dürüst akış sunucuyla aynı sonucu verir
+  ---
+  duration_ms: 168.009064
+  type: 'test'
+  ...
+# Subtest: eksik hamleyle bitirme ve paralel bitirme: tek ödül
+ok 39 - eksik hamleyle bitirme ve paralel bitirme: tek ödül
+  ---
+  duration_ms: 167.410142
+  type: 'test'
+  ...
+# Subtest: nonce sonucu gerçekten değiştirir (tohumdan çevrimdışı öngörü tutmaz)
+ok 40 - nonce sonucu gerçekten değiştirir (tohumdan çevrimdışı öngörü tutmaz)
+  ---
+  duration_ms: 159.757866
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 22571.08804

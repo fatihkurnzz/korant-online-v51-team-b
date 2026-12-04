@@ -1,0 +1,175 @@
+{
+  "classification": "developer calibration",
+  "bootstrap_seed": 975610001,
+  "repeats": 4000,
+  "results": {
+    "30": {
+      "per_gear_mean": {
+        "standard4": 3.794921875,
+        "rare5": 8.419921875,
+        "rare7": 10.6328125
+      },
+      "ratio": 1.2628160519601022,
+      "ratio_ci95": [
+        1.2467741935483871,
+        1.2794014496142156
+      ],
+      "zero_denominator_draws": 0,
+      "status": "kalibrasyon_aralik_icinde",
+      "role_means": {
+        "sur": {
+          "standard4": 3.78125,
+          "rare5": 8.046875,
+          "rare7": 10.359375
+        },
+        "yaran": {
+          "standard4": 4.125,
+          "rare5": 7.53125,
+          "rare7": 9.9375
+        },
+        "agu": {
+          "standard4": 4.25,
+          "rare5": 8.640625,
+          "rare7": 10.453125
+        },
+        "nisanci": {
+          "standard4": 3.390625,
+          "rare5": 9.28125,
+          "rare7": 11.265625
+        },
+        "otaci": {
+          "standard4": 3.90625,
+          "rare5": 8.53125,
+          "rare7": 10.40625
+        },
+        "bozan": {
+          "standard4": 4.09375,
+          "rare5": 7.875,
+          "rare7": 10.09375
+        },
+        "alaz": {
+          "standard4": 2.859375,
+          "rare5": 8.21875,
+          "rare7": 11.25
+        },
+        "boran": {
+          "standard4": 3.953125,
+          "rare5": 9.234375,
+          "rare7": 11.296875
+        }
+      }
+    },
+    "50": {
+      "per_gear_mean": {
+        "standard4": 4.166015625,
+        "rare5": 9.98046875,
+        "rare7": 12.33984375
+      },
+      "ratio": 1.236399217221135,
+      "ratio_ci95": [
+        1.2210567210567211,
+        1.2520181138019295
+      ],
+      "zero_denominator_draws": 0,
+      "status": "kalibrasyon_aralik_icinde",
+      "role_means": {
+        "sur": {
+          "standard4": 4.46875,
+          "rare5": 8.828125,
+          "rare7": 11.359375
+        },
+        "yaran": {
+          "standard4": 4.078125,
+          "rare5": 9.15625,
+          "rare7": 11.15625
+        },
+        "agu": {
+          "standard4": 4.453125,
+          "rare5": 11.078125,
+          "rare7": 12.0625
+        },
+        "nisanci": {
+          "standard4": 4.4375,
+          "rare5": 9.53125,
+          "rare7": 11.25
+        },
+        "otaci": {
+          "standard4": 4.53125,
+          "rare5": 11.21875,
+          "rare7": 13.28125
+        },
+        "bozan": {
+          "standard4": 5.828125,
+          "rare5": 10.4375,
+          "rare7": 14.390625
+        },
+        "alaz": {
+          "standard4": 2.765625,
+          "rare5": 9.453125,
+          "rare7": 12.28125
+        },
+        "boran": {
+          "standard4": 2.765625,
+          "rare5": 10.140625,
+          "rare7": 12.9375
+        }
+      }
+    },
+    "65": {
+      "per_gear_mean": {
+        "standard4": 4.486328125,
+        "rare5": 10.037109375,
+        "rare7": 11.58203125
+      },
+      "ratio": 1.1539209963027826,
+      "ratio_ci95": [
+        1.1412081569834551,
+        1.1673189823874754
+      ],
+      "zero_denominator_draws": 0,
+      "status": "belirsiz",
+      "role_means": {
+        "sur": {
+          "standard4": 4.421875,
+          "rare5": 10.875,
+          "rare7": 12.859375
+        },
+        "yaran": {
+          "standard4": 4.875,
+          "rare5": 8.359375,
+          "rare7": 9.546875
+        },
+        "agu": {
+          "standard4": 4.5625,
+          "rare5": 9.75,
+          "rare7": 10.5625
+        },
+        "nisanci": {
+          "standard4": 3.9375,
+          "rare5": 8.9375,
+          "rare7": 10.4375
+        },
+        "otaci": {
+          "standard4": 5.140625,
+          "rare5": 10.5625,
+          "rare7": 11.6875
+        },
+        "bozan": {
+          "standard4": 5.765625,
+          "rare5": 9.90625,
+          "rare7": 11
+        },
+        "alaz": {
+          "standard4": 2.828125,
+          "rare5": 11.5625,
+          "rare7": 14.515625
+        },
+        "boran": {
+          "standard4": 4.359375,
+          "rare5": 10.34375,
+          "rare7": 12.046875
+        }
+      }
+    }
+  }
+}

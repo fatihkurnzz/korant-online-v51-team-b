@@ -1,0 +1,62 @@
+--- a/test/birim/katki.mjs
++++ b/test/birim/katki.mjs
+@@ -3,7 +3,7 @@
+ //    getirisi, güçlendirme yığma / boş hamle, az hamle; 2) tavanlar; 2b) koz2: içbükey bonus, yumuşak doygunluk, yalnız taban,
+ //    rol adaleti, eşya alanları yok sayılır, güçlü eşyayla AFK; 3) gerçek dispatch (+ güçlü eşya az/tam katkı, zayıf eşya): katkı sunucu tekrarından gelir, istemci
+ //    alanları yok sayılır, eski (kz'siz) kayıt eski kuralla kapanır, birikim; 4) KATKI sabitleri ayar betiğiyle aynı.
+-import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { resolve, dirname } from 'node:path'; import { pathToFileURL, fileURLToPath } from 'node:url';
++import assert from 'node:assert/strict'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+ const K = resolve(process.argv[2] || 'oyun-son'), L = n => import(pathToFileURL(resolve(K, 'shared', n + '.js')));
+ const { katkiSink, kozPay, kozBonusHam, KATKI } = await L('katki'), { botPlayer } = await L('bots'), { apply } = await L('game'), { rng } = await L('rng');
+ const { setupOf } = await L('modes'), { autoPlay, replay, Battle } = await L('battle'), C = await L('content'), { SKILLS } = await L('skills');
+@@ -80,11 +80,12 @@
+ t(b.opts.kz === 1 && b.kor === 1, 'kurulumdaki katkı kaydı sunucunundur (istemcinin opts/kz alanı yok sayılır)');
+ t(res.katki && res.katki.D === exp.D && res.katki.H === exp.H && res.katki.A === exp.A && res.katki.M === exp.M && res.katki.C === exp.C && res.katki.acts === exp.acts, 'katkı = sunucu tekrarının olay akışı (istemci değerleri yok)');
+ t(res.katki.pay === kozPay(exp).pay && res.katki.pay <= KATKI.base + KATKI.bonusCap, 'pay sunucu formülünden, tavanlı');
+-t(p.kozp === res.katki.pay % 1000 && p.embers === e0 + Math.floor(res.katki.pay / 1000), 'birikim: yalnız hesaplanan pay eklenir');
++t(p.kozp * 1024 + p.kozr === res.katki.payUnits % 1024000 && p.embers === e0 + Math.floor(res.katki.payUnits / 1024000), 'birikim: yalnız hesaplanan pay eklenir');
+ // birikim eşiği: 1000'i aşınca 1 Köz, artan birikimde kalır
+-p.kozp = 990; const e1 = p.embers; const o2 = oyna(p, 78);
+-t(p.embers === e1 + (990 + o2.res.katki.pay >= 1000 ? 1 : 0) && p.kozp === (990 + o2.res.katki.pay) % 1000, 'birikim 1000\'de bir Köz verir, kalan saklanır');
+-p.kozp = 'x'; const o3 = oyna(p, 79); t(p.kozp === o3.res.katki.pay % 1000, 'bozuk birikim değeri 0 sayılır');
++p.kozp = 990; p.kozr = 777; const e1 = p.embers; const o2 = oyna(p, 78);
++const units = 990 * 1024 + 777 + o2.res.katki.payUnits;
++t(p.embers === e1 + Math.floor(units / 1024000) && p.kozp * 1024 + p.kozr === units % 1024000, 'birikim 1000\'de bir Köz verir, kalan saklanır');
++p.kozp = 'x'; delete p.kozr; const o3 = oyna(p, 79); t(p.kozp * 1024 + p.kozr === o3.res.katki.payUnits % 1024000, 'bozuk birikim değeri 0 sayılır');
+ // koz2: aynı güçlü eşya, az katkı (her üç hamleden birinde temel vuruş) < tam katkı; zayıf eşya da aynı formülle (eşya terimi yok)
+ const hurts = id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det');
+ const azPol = j => j % 3 === 0 ? id => /_basic$/.test(id) : j % 3 === 1 ? id => !hurts(id) && SKILLS[id].fx.some(f => f.k === 'st') : id => SKILLS[id].fx.some(f => f.k === 'heal');
+@@ -108,7 +109,9 @@
+ const a3 = autoPlay(s3), a4 = autoPlay({ ...s3, kz: false });
+ t(JSON.stringify(a3.summary) === JSON.stringify(a4.summary) && JSON.stringify(a3.actions) === JSON.stringify(a4.actions), 'katkı kaydı zar/sonuç değiştirmez');
+ 
+-// ---- 4) KATKI sabitleri ayar betiğiyle aynı
+-const py = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../pve/koz_ayar.py'), 'utf8'), m = /K0 = dict\(([\s\S]*?)\)\n/.exec(py)[1];
+-for (const k of ['minActs', 'minEff', 'minSc', 'base', 'bonusCap', 'lo', 'kap']) t(+new RegExp(`${k}=([\\d.]+)`).exec(m)[1] === KATKI[k], `koz_ayar.py ${k} = katki.js`);
++// ---- 4) H1 geliştirici sabitleri ve bağımsız yuvarlama denetimi.
++for (const sc of [.03,.25,.32,.4,.65,1.15]) {
++  const expected = 5248 + Math.round(60223 * (1 - Math.exp(-Math.max(0,sc-.32)/2.5)));
++  t(kozPay(rec(Math.round(sc*10000))).payUnits === expected, `H1 alt birimi ${sc}`);
++}
+ console.log(JSON.stringify({ gecti: n, kaldi: 0 }));
+--- a/test/birim/xp_goc.mjs
++++ b/test/birim/xp_goc.mjs
+@@ -1,7 +1,7 @@
+ // XP eğrisi göçü (R20 → R21 ve daha eski etiketler → R21): ESKİ SÜRÜM kayıt örnekleri (test/birim/veri/xp_eski_kayitlar.json.gz;
+ // R21 öncesi kodla üretildi: veri/xp_goc_uret.mjs) güncel upgradeState'ten ve gerçek dispatch'ten (MemoryStore + world.dispatch 'ping')
+ // geçirilir. Ölçüt: seviye DEĞİŞMEZ (asla düşmez); çubuk oranı korunur (yeni = ⌊eski × yeniGereken / eskiGereken⌋, en çok gereken − 1;
+-// 65'te tavana kırpılır); Sv 1–20'de geçerli XP aynen kalır; xp/xpCurve dışında hiçbir alan değişmez; ikinci göç hiçbir şeyi değiştirmez
++// 65'te tavana kırpılır); Sv 1–20'de geçerli XP aynen kalır; xp/xpCurve dışında yalnız yeni kozr varsayılanı eklenebilir; ikinci göç hiçbir şeyi değiştirmez
+ // (idempotent); geçersiz eski XP'ye ve bilinmeyen etikete dokunulmaz; göçen kayıt yeni eğriyle oynamaya devam eder.
+ import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { pathToFileURL, fileURLToPath } from 'node:url';
+ const K = path.resolve(process.argv[2] || 'oyun-son'), imp = f => import(pathToFileURL(path.join(K, 'shared', f + '.js')));
+@@ -30,7 +30,8 @@
+   eq(p.xp, beklenen, r.ad + ' çubuk oranı');
+   if (L < 65) { ok(p.xp < C.xpNeed(L)); ok(Math.abs(p.xp / C.xpNeed(L) - eski.xp / need(L)) <= 1 / C.xpNeed(L) + 1e-12, r.ad + ' oran'); }
+   if (r.etiket === 'p35-r20' && L <= 20 && eski.xp < need(L)) eq(p.xp, eski.xp, r.ad + ' Sv1–20 aynen');
+-  eq(strip(p), strip(eski), r.ad + ' başka alan değişmedi');
++  eq(p.kozr, eski.kozr ?? 0, r.ad + ' Köz artığı korunur veya sıfırla başlar');
++  eq(strip(p), strip({ ...eski, kozr: eski.kozr ?? 0 }), r.ad + ' başka alan değişmedi');
+   const q = JSON.parse(JSON.stringify(p)); S.upgradeState(q, now + 1000); eq(q, p, r.ad + ' idempotent');
+   if (L < 65 && L > 1) ozet.toplamIlerleme.push([r.ad, +(cum(need, L, eski.xp) / cum(need, 65, 0)).toFixed(4), +(cum(C.xpNeed, L, p.xp) / cum(C.xpNeed, 65, 0)).toFixed(4)]);
+   ozet[r.tur]++;

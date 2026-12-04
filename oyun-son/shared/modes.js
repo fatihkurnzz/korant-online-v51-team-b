@@ -32,7 +32,7 @@ import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
 import { hisarOpen, hisarWin } from './hisar.js';
 import { HISAR } from './content.js';
 import { BASKIN, raidOpen } from './baskin.js';
-import { kozPay } from './katki.js';
+import { kozCredit, kozPay } from './katki.js';
 import { NOBET, nobetLocked, minuteOf, nobetUnit } from './nobet.js';
 import { ANIT, bracketOf, monUnit } from './anit.js';
 import { grupUnit } from './grup.js'; // A32: uzmanlık payı (yalnız Sancak, Anıt ve Hisar kurulumu)
@@ -541,10 +541,11 @@ export const MODES = {
       // Köz: katkı kaydı olan savaşta (v91, opts.kz) rol katkısı → Köz payı birikimi (katki.js); kayıtsız eski savaşta eski %50 hasar eşiği
       if (b.opts?.kz === 1 && kat) {
         const K = kozPay(kat);
-        p.kozp = Math.max(0, Math.floor(+p.kozp || 0)) + K.pay;
-        const n = Math.floor(p.kozp / 1000);
-        if (n > 0) { p.kozp -= 1000 * n; grant(p, out.loot, { t: 'ember', n }); }
-        out.katki = { ...kat, ok: K.ok, why: K.why, sc: K.sc, d: K.d, sup: K.sup, parts: K.parts, effR: K.effR, base: K.base, bonus: K.bonus, pay: K.pay, kozp: p.kozp };
+        const credit = kozCredit(p.kozp, p.kozr, K.payUnits);
+        p.kozp = credit.kozp;
+        p.kozr = credit.kozr;
+        if (credit.ember > 0) grant(p, out.loot, { t: 'ember', n: credit.ember });
+        out.katki = { ...kat, ...K, kozp: p.kozp, kozr: p.kozr };
       } else if (sum.bossDamage >= 0.5) grant(p, out.loot, { t: 'ember', n: 1 });
       out.win = true; out.stars = 0; // süre dolana kadar hasar verilir
       return finish(p, out);

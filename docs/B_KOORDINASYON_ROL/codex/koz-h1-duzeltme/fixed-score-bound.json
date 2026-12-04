@@ -1,0 +1,10 @@
+{
+  "classification": "empirical, fixed score and frozen developer fixtures",
+  "rare5": 2048,
+  "rare7": 2048,
+  "raid_battles": 73728,
+  "knots_checked": 67181,
+  "unrounded_ratio_upper": 1.1450506197913068,
+  "rare5_vs_raid_lower": 1,
+  "rounded_ratio_upper_if_gate1": 1.1452491089811048
+}

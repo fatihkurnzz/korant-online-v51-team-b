@@ -13,10 +13,10 @@
 //                        vuruşu. Aynı hedefe yinelenen kontrol azalan getiriyle sayılır (bağışıklık penceresi).
 // Güçlendirme ayrıca sayılmaz: tek kahramanlı baskında kendine verdiğin güçlendirme zaten D / A / M olarak görünür (çift sayım yok).
 //
-// Köz payı (binde Köz): geçerli katılım → adil TABAN + AZALAN VERİMLİ katkı bonusu bonusCap · x / (x + kap), x = max(0, puan − lo).
-// Bonus yalnız sunucu tekrarındaki katkı puanının içbükey işlevidir (eşya/güç girdisi yok): güçlü eşya ancak savaşta gerçekten daha
-// çok katkı üretirse daha çok pay getirir; her ek katkı puanının getirisi azalır, pay yumuşakça bonusCap'e yaklaşır, onu aşmaz.
-// Payı oyuncunun birikimine (p.kozp) eklenir, her 1000'de bir Köz verilir. Ayrıntı ve ölçümler: docs/fable/KOZ_KATKI_SISTEMI.md §10.
+// Köz payı: geçerli katılım için pozitif taban ve katkı puanından azalan getirili bonus.
+// Eşya ve uzmanlık kimliği ödeme fonksiyonuna girmez. İç ölçek tam sayı birimleridir.
+export const KOZ_MILLI_UNITS = 1024;
+export const KOZ_WHOLE_UNITS = 1000 * KOZ_MILLI_UNITS;
 export const KATKI = {
   v: 1,
   // geçerli katılım: en az bu kadar kendi hamlesi ve etkin hamle oranı (AFK / boş hamle koruması)
@@ -27,11 +27,8 @@ export const KATKI = {
   cap: { H: 0.1, A: 0.1, M: 0.1, C: 0.05, sup: 0.15 },
   // kontrol: aynı hedefte son `ccWin` kendi turunda sayılmış her kontrol bir sonrakinin değerini yarıya indirir
   ccWin: 6,
-  // pay (binde Köz) = base + round(bonusCap · x / (x + kap)), x = max(0, puan − lo); puan = D/Bcan + destek.
-  // koz2 son ayar (2026-12-02; KOZ_KATKI_SISTEMI.md §10): basamaklı rampa (lo 0,30 → hi 0,80) yerine içbükey, yumuşak doygun bonus.
-  // Biçim (lo, kap) Nadir +7 / Nadir +5 oranına, bonusCap 65 günlük gerçek eşya dağılımında toplam Köz = eski kural koşuluna göre
-  // (test/pve/koz2_ayar.py; ayar tohumları 971000001–2, doğrulama 972000001–2). Önceki: pve4 20/200, xp3 2/29 (rampa).
-  base: 2, bonusCap: 90, lo: 0.16, kap: 2.5,
+  // H1 geliştirici kalibrasyonu. Taban 1960, bonus asimptotu 441944 alt birim.
+  base: 1960 / KOZ_MILLI_UNITS, bonusCap: 441944 / KOZ_MILLI_UNITS, kap: 30,
 };
 
 /**
@@ -95,14 +92,15 @@ export function katkiSink() {
 }
 
 /** Azalan verimli (içbükey) katkı bonusu, yuvarlamasız (binde Köz). Yalnız katkı puanına bağlıdır; puanla artar, her ek puanın
- *  getirisi azalır, bonusCap'e yalnız yaklaşır. test/pve/koz_ayar.py bonusHam ile aynı işlem sırası. */
+ *  getirisi azalır, bonusCap'e yalnız yaklaşır. */
 export function kozBonusHam(sc, K = KATKI) {
-  const x = Math.max(0, sc - K.lo);
-  return K.bonusCap * x / (x + K.kap);
+  // Başlangıç noktası katılım sınırıdır. Geçerli aralıkta ayrı bir bonus eşiği yoktur.
+  const x = Math.max(0, sc - K.minSc);
+  return K.bonusCap * -Math.expm1(-x / K.kap);
 }
 /**
  * Katkı özetinden Köz payı (binde). Döner: { ok, why, sc, d, sup, parts, base, bonus, pay }
- * ok: geçerli katılım · sc: katkı puanı (boss canının oranı) · pay = base + bonus (binde Köz; bonus = round(kozBonusHam(sc)))
+ * ok: geçerli katılım · sc: katkı puanı (boss canının oranı) · pay = base + bonus (binde gösterim); payUnits: tam sayı birikim
  */
 export function kozPay(r, K = KATKI) {
   const B = Math.max(1, r.bHp || 1), acts = r.acts || 0, effR = acts ? (r.eff || 0) / acts : 0;
@@ -112,7 +110,25 @@ export function kozPay(r, K = KATKI) {
   const sup = Math.min(K.cap.sup, parts.H + parts.A + parts.M + parts.C);
   const sc = d + sup;
   const why = acts < K.minActs ? 'acts' : effR < K.minEff ? 'eff' : !(r.D > 0) || sc < K.minSc ? 'low' : null;
-  if (why) return { ok: false, why, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: 0, bonus: 0, pay: 0 };
-  const bonus = Math.round(kozBonusHam(sc, K));
-  return { ok: true, why: null, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: K.base, bonus, pay: K.base + bonus };
+  if (why) return { ok: false, why, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: 0, bonus: 0, pay: 0, payUnits: 0 };
+  const bonusUnits = Math.round(kozBonusHam(sc, K) * KOZ_MILLI_UNITS);
+  const payUnits = Math.round(K.base * KOZ_MILLI_UNITS) + bonusUnits;
+  const bonus = bonusUnits / KOZ_MILLI_UNITS;
+  return { ok: true, why: null, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: K.base, bonus, pay: payUnits / KOZ_MILLI_UNITS, payUnits };
+}
+
+// Eski kayıt kozp'yi binde saklar. kozr yalnız bir bindenin altındaki kalandır.
+export function kozCredit(legacyMilli, remainder, payUnits) {
+  const parsed = Math.floor(Number(legacyMilli) || 0);
+  const milli = Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : 0;
+  const carry = Number.isInteger(remainder) && remainder >= 0 && remainder < KOZ_MILLI_UNITS ? remainder : 0;
+  if (!Number.isSafeInteger(payUnits) || payUnits < 0) throw new RangeError('Invalid Ember credit units');
+  // Bölerek taşı: eski güvenli tamsayıyı 1024 ile çarpıp güvenli aralığı aşma.
+  const combined = (milli % 1000) * KOZ_MILLI_UNITS + carry + payUnits % KOZ_WHOLE_UNITS;
+  const units = combined % KOZ_WHOLE_UNITS;
+  return {
+    ember: Math.floor(milli / 1000) + Math.floor(payUnits / KOZ_WHOLE_UNITS) + Math.floor(combined / KOZ_WHOLE_UNITS),
+    kozp: Math.floor(units / KOZ_MILLI_UNITS),
+    kozr: units % KOZ_MILLI_UNITS,
+  };
 }

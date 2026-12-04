@@ -1,0 +1,40 @@
+Sözdizimi (240 dosya)                       GECTI
+Göreli importlar                            GECTI
+Dosya sınırı (445/511 yayın) + başvurular GECTI
+Paket tazeliği (BAYAT: node tools/paket/paketle.mjs) KALDI
+KORANT_V22_ORS_TEST                          GECTI
+KORANT_V23_XP_RULE_TEST                      GECTI
+KORANT_V23_XP_BATTLE_TEST                    GECTI
+KORANT_V32_HISAR_SINIR_TEST                  GECTI
+KORANT_V33_KRISTAL_TEST                      GECTI
+KORANT_V34_KRISTAL_TEKNIK_TEST               GECTI
+KORANT_V35_KRISTAL_MULTI_ROOM_TEST           GECTI
+KORANT_V36_EKONOMI_TEST                      GECTI
+KORANT_V11_PVP_DISPATCH                      GECTI
+P35 görev kabulü (274)                     GECTI
+R5 dönem politikası (40)                   GECTI
+birim/arena_liste_esit                       GECTI
+birim/cekilme_yenilgi                        GECTI
+birim/en_tamamlama                           GECTI
+birim/f002_dev_kapisi                        GECTI
+birim/katki                                  KALDI
+birim/ses_denetim                            GECTI
+birim/v51_ses                                GECTI
+birim/v51_yaratik                            GECTI
+birim/xp_goc                                 KALDI
+icerik/butunluk                              GECTI
+icerik/ilerleme                              GECTI
+icerik/metin                                 GECTI
+icerik/adlar                                 GECTI
+icerik/efekt_animasyon                       GECTI
+icerik/yashka_kimlik                         GECTI
+icerik/en_anahtar (rapor)                    {"betik":"en_anahtar","rapor":{"en-content":{"anahtar":2479,"bayat":827,"buDegisiklikleBayatlayan":0},"en-ui":{"anahtar"
+EN kaynak dizgi taraması                    KALDI
+Replay kayıtları V11/V19/V82/V90 → güncel motor GECTI
+Replay uyumu (git, canlı) v11 → güncel motor GECTI
+Replay uyumu (git, canlı) v19 → güncel motor GECTI
+Sunucu otoriteli savaş güvenliği (4 test) GECTI
+Güvenlik denetimi (guvenlik.test)           GECTI
+Sunucu + PostgreSQL                          ATLANDI (PostgreSQL yok)
+
+BAŞARISIZ VAR (ayrıntı /workspace/scratch/korant-h1-regression/test/son-kosu)

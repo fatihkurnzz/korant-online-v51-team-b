@@ -1,0 +1,10 @@
+Commit b6bd019, Node v22.23.5.
+node --test --test-concurrency=1 test/sunucu/savas_otorite.test.mjs
+4/4 HTTP kontrolü, bellek deposu.
+node --test --test-concurrency=1 test/sunucu/sunucu.test.mjs
+8/8 gerçek PostgreSQL ve HTTP, geçici loopback PostgreSQL, sıfır SKIP.
+Negatif kontrol: b6bd019 salt adayının ayrı geçici kopyasında game.js
+yalnız e.info={done:f.r} satırı çıkarıldı. Dürüst akışın yeniden bitirme
+testi 1 ile çıktı ve eksik done alanında AssertionError verdi.
+İlk test taslağı yanlış alandan karakter kimliği okudu, 3/4. Doğru
+char.create sonuç kimliği ile düzeltildi ve 4/4 yeniden doğrulandı.

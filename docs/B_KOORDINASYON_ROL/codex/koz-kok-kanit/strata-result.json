@@ -1,0 +1,33 @@
+{
+  "battles": 54618,
+  "old_events_unweighted": 1310,
+  "battles_by_band": {
+    "low": 5882,
+    "middle": 23520,
+    "high": 25216
+  },
+  "events_by_band": {
+    "low": 0,
+    "middle": 11,
+    "high": 1299
+  },
+  "old_weighted_by_block": {
+    "991300001": 23.1796875,
+    "993300001": 1.2421875,
+    "995300001": 4.1484375,
+    "997300001": 3.9375
+  },
+  "new_weighted_by_block": {
+    "991300001": 21.88893750000012,
+    "993300001": 21.579398437500142,
+    "995300001": 21.96775781250016,
+    "997300001": 20.98514062500013
+  },
+  "block_ci95": [
+    1.1892732188295236,
+    11.010279761904837
+  ],
+  "paired_conditional_difference_se": 0.9806927017273284,
+  "old_conditional_design_se_jeffreys": 30.67464228697489,
+  "approx_required_blocks_for_5pct_halfwidth": 2384
+}

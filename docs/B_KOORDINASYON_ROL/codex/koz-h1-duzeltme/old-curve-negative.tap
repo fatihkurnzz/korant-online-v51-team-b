@@ -1,0 +1,54 @@
+✔ H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir (3.300428ms)
+✔ H1 eşit katkı ve geçerli katılımın pozitif tabanı (0.739833ms)
+✔ H1 eski eşik negatif kontrolü (0.738081ms)
+✖ H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey (0.347132ms)
+✖ H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı (0.297328ms)
+✔ gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş (64.407153ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83.598422
+
+✖ failing tests:
+
+test at test/pve/b2_h1_contract.test.mjs:50:1
+✖ H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey (0.347132ms)
+  AssertionError [ERR_ASSERTION]: 0,32 eşiğinde marjinal artış
+      at assertFormerThreshold (file:///workspace/korant-online-v51-team-b/test/pve/b2_h1_contract.test.mjs:41:3)
+      at TestContext.<anonymous> (file:///workspace/korant-online-v51-team-b/test/pve/b2_h1_contract.test.mjs:51:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/pve/b2_h1_contract.test.mjs:65:1
+✖ H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı (0.297328ms)
+  AssertionError [ERR_ASSERTION]: 0,32 eşiğinde marjinal artış
+      at assertFormerThreshold (file:///workspace/korant-online-v51-team-b/test/pve/b2_h1_contract.test.mjs:41:3)
+      at TestContext.<anonymous> (file:///workspace/korant-online-v51-team-b/test/pve/b2_h1_contract.test.mjs:67:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

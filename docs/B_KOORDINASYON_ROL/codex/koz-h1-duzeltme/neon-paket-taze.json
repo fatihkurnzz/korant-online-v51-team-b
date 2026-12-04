@@ -1,0 +1,15 @@
+{
+ "gecti": true,
+ "girdi": 278,
+ "kaynak_karmasi": "0ec5d02ce74d3c0f",
+ "ikili_dosya": 158,
+ "surumlu_basvuru": 404,
+ "paketler": {
+  "giris": "js/pk-giris-cb14cfc739.js",
+  "oyun": "js/pk-oyun-bd355622f8.js",
+  "stil": "css/pk-stil-bc0772880f.css",
+  "gorsel": "css/pk-gorsel-6e73246f00.css",
+  "karakter": "css/pk-karakter-87dfed2f6d.css"
+ },
+ "hata": []
+}

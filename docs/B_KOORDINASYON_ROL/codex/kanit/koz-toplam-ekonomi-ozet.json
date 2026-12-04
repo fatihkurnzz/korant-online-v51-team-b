@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "tier": 0,
+      "target": 40,
+      "completed": 64,
+      "reached": 64,
+      "days_mean": 39.125,
+      "goal_in_observed_mean": true
+    },
+    {
+      "tier": 1,
+      "target": 36,
+      "completed": 64,
+      "reached": 64,
+      "days_mean": 36.5,
+      "goal_in_observed_mean": true
+    },
+    {
+      "tier": 2,
+      "target": 32,
+      "completed": 64,
+      "reached": 64,
+      "days_mean": 31.625,
+      "goal_in_observed_mean": true
+    },
+    {
+      "tier": 3,
+      "target": 28,
+      "completed": 64,
+      "reached": 64,
+      "days_mean": 27.5,
+      "goal_in_observed_mean": true
+    }
+  ],
+  "failures": 0
+}

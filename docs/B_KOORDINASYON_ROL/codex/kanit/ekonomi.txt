@@ -1,0 +1,1716 @@
+{
+  "status": "PASS",
+  "checks": 1867,
+  "scenarios": 208,
+  "rows": [
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": false,
+      "l": 1,
+      "stock": 245,
+      "akce": 735
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": false,
+      "l": 5,
+      "stock": 1230,
+      "akce": 3690
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": false,
+      "l": 10,
+      "stock": 2460,
+      "akce": 7380
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": true,
+      "l": 1,
+      "stock": 245,
+      "akce": 735
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": true,
+      "l": 5,
+      "stock": 1230,
+      "akce": 3690
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": true,
+      "l": 10,
+      "stock": 2460,
+      "akce": 7380
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": false,
+      "l": 1,
+      "stock": 258,
+      "akce": 774
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": false,
+      "l": 5,
+      "stock": 1291,
+      "akce": 3873
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": false,
+      "l": 10,
+      "stock": 2583,
+      "akce": 7749
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": true,
+      "l": 1,
+      "stock": 245,
+      "akce": 735
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": true,
+      "l": 5,
+      "stock": 1230,
+      "akce": 3690
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": true,
+      "l": 10,
+      "stock": 2460,
+      "akce": 7380
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": false,
+      "l": 1,
+      "stock": 270,
+      "akce": 810
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": false,
+      "l": 5,
+      "stock": 1352,
+      "akce": 4056
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": false,
+      "l": 10,
+      "stock": 2705,
+      "akce": 8115
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": true,
+      "l": 1,
+      "stock": 245,
+      "akce": 735
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": true,
+      "l": 5,
+      "stock": 1230,
+      "akce": 3690
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": true,
+      "l": 10,
+      "stock": 2460,
+      "akce": 7380
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": false,
+      "l": 1,
+      "stock": 282,
+      "akce": 846
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": false,
+      "l": 5,
+      "stock": 1414,
+      "akce": 4242
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": false,
+      "l": 10,
+      "stock": 2828,
+      "akce": 8484
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": true,
+      "l": 1,
+      "stock": 245,
+      "akce": 735
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": true,
+      "l": 5,
+      "stock": 1230,
+      "akce": 3690
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": true,
+      "l": 10,
+      "stock": 2460,
+      "akce": 7380
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": false,
+      "l": 1,
+      "stock": 270,
+      "akce": 810
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": false,
+      "l": 5,
+      "stock": 1352,
+      "akce": 4056
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": false,
+      "l": 10,
+      "stock": 2705,
+      "akce": 8115
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": true,
+      "l": 1,
+      "stock": 270,
+      "akce": 810
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": true,
+      "l": 5,
+      "stock": 1352,
+      "akce": 4056
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": true,
+      "l": 10,
+      "stock": 2705,
+      "akce": 8115
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": false,
+      "l": 1,
+      "stock": 284,
+      "akce": 852
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": false,
+      "l": 5,
+      "stock": 1420,
+      "akce": 4260
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": false,
+      "l": 10,
+      "stock": 2841,
+      "akce": 8523
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": true,
+      "l": 1,
+      "stock": 270,
+      "akce": 810
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": true,
+      "l": 5,
+      "stock": 1352,
+      "akce": 4056
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": true,
+      "l": 10,
+      "stock": 2705,
+      "akce": 8115
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": false,
+      "l": 1,
+      "stock": 297,
+      "akce": 891
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": false,
+      "l": 5,
+      "stock": 1488,
+      "akce": 4464
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": false,
+      "l": 10,
+      "stock": 2976,
+      "akce": 8928
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": true,
+      "l": 1,
+      "stock": 270,
+      "akce": 810
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": true,
+      "l": 5,
+      "stock": 1352,
+      "akce": 4056
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": true,
+      "l": 10,
+      "stock": 2705,
+      "akce": 8115
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": false,
+      "l": 1,
+      "stock": 311,
+      "akce": 933
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": false,
+      "l": 5,
+      "stock": 1555,
+      "akce": 4665
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": false,
+      "l": 10,
+      "stock": 3111,
+      "akce": 9333
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": true,
+      "l": 1,
+      "stock": 270,
+      "akce": 810
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": true,
+      "l": 5,
+      "stock": 1352,
+      "akce": 4056
+    },
+    {
+      "kind": "mine_collect_trade_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": true,
+      "l": 10,
+      "stock": 2705,
+      "akce": 8115
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 1,
+      "balance": "exact",
+      "success": 1
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 1,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 5,
+      "balance": "exact",
+      "success": 1
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 5,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 9,
+      "balance": "exact",
+      "success": 1
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 9,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 10,
+      "balance": "exact",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "sancak",
+      "l": 10,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 1,
+      "balance": "exact",
+      "success": 1
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 1,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 5,
+      "balance": "exact",
+      "success": 1
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 5,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 9,
+      "balance": "exact",
+      "success": 1
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 9,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 10,
+      "balance": "exact",
+      "success": 0
+    },
+    {
+      "kind": "mine_upgrade_race",
+      "f": "ocak",
+      "l": 10,
+      "balance": "short",
+      "success": 0
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "akce",
+      "n": 1
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "akce",
+      "n": 100
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "akce",
+      "n": 100000
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "stone0",
+      "n": 1
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "stone0",
+      "n": 100
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "stone0",
+      "n": 100000
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "stone1",
+      "n": 1
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "stone1",
+      "n": 100
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "sancak",
+      "k": "stone1",
+      "n": 100000
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "akce",
+      "n": 1
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "akce",
+      "n": 100
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "akce",
+      "n": 100000
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "stone0",
+      "n": 1
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "stone0",
+      "n": 100
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "stone0",
+      "n": 100000
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "stone1",
+      "n": 1
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "stone1",
+      "n": 100
+    },
+    {
+      "kind": "mine_conversion_race",
+      "f": "ocak",
+      "k": "stone1",
+      "n": 100000
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "__proto__",
+        "n": 1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "constructor",
+        "n": 1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "akce",
+        "n": 0
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "akce",
+        "n": -1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "akce",
+        "n": 1.1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "akce",
+        "n": "1"
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "sancak",
+      "args": {
+        "k": "akce",
+        "n": 100001
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "__proto__",
+        "n": 1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "constructor",
+        "n": 1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "akce",
+        "n": 0
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "akce",
+        "n": -1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "akce",
+        "n": 1.1
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "akce",
+        "n": "1"
+      }
+    },
+    {
+      "kind": "invalid_trade",
+      "f": "ocak",
+      "args": {
+        "k": "akce",
+        "n": 100001
+      }
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "daily",
+      "id": "win"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "daily",
+      "id": "up"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "daily",
+      "id": "break"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "daily",
+      "id": "boss"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "daily",
+      "id": "arena"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "daily",
+      "id": "collect"
+    },
+    {
+      "kind": "period_bonus_race",
+      "f": "sancak",
+      "period": "daily"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "win"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "up"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "break"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "boss"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "arena"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "collect"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "weekly",
+      "id": "daily"
+    },
+    {
+      "kind": "period_bonus_race",
+      "f": "sancak",
+      "period": "weekly"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "monthly",
+      "id": "win"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "monthly",
+      "id": "up"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "monthly",
+      "id": "break"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "monthly",
+      "id": "arena"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "monthly",
+      "id": "collect"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "sancak",
+      "period": "monthly",
+      "id": "daily"
+    },
+    {
+      "kind": "period_bonus_race",
+      "f": "sancak",
+      "period": "monthly"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "daily",
+      "id": "win"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "daily",
+      "id": "up"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "daily",
+      "id": "break"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "daily",
+      "id": "boss"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "daily",
+      "id": "arena"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "daily",
+      "id": "collect"
+    },
+    {
+      "kind": "period_bonus_race",
+      "f": "ocak",
+      "period": "daily"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "win"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "up"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "break"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "boss"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "arena"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "collect"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "weekly",
+      "id": "daily"
+    },
+    {
+      "kind": "period_bonus_race",
+      "f": "ocak",
+      "period": "weekly"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "monthly",
+      "id": "win"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "monthly",
+      "id": "up"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "monthly",
+      "id": "break"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "monthly",
+      "id": "arena"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "monthly",
+      "id": "collect"
+    },
+    {
+      "kind": "period_claim_race",
+      "f": "ocak",
+      "period": "monthly",
+      "id": "daily"
+    },
+    {
+      "kind": "period_bonus_race",
+      "f": "ocak",
+      "period": "monthly"
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "sancak",
+      "t": 0
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "sancak",
+      "t": 1
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "sancak",
+      "t": 2
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "sancak",
+      "t": 3
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "ocak",
+      "t": 0
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "ocak",
+      "t": 1
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "ocak",
+      "t": 2
+    },
+    {
+      "kind": "daily_gift_day_boundary",
+      "f": "ocak",
+      "t": 3
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": false,
+      "repeat": false,
+      "akce": 119,
+      "raw": 60,
+      "expected": 119,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": false,
+      "repeat": true,
+      "akce": 65,
+      "raw": 60,
+      "expected": 65,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": true,
+      "repeat": false,
+      "akce": 119,
+      "raw": 60,
+      "expected": 119,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 0,
+      "exp": true,
+      "repeat": true,
+      "akce": 65,
+      "raw": 60,
+      "expected": 65,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": false,
+      "repeat": false,
+      "akce": 125,
+      "raw": 60,
+      "expected": 125,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": false,
+      "repeat": true,
+      "akce": 71,
+      "raw": 60,
+      "expected": 71,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": true,
+      "repeat": false,
+      "akce": 119,
+      "raw": 60,
+      "expected": 119,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 1,
+      "exp": true,
+      "repeat": true,
+      "akce": 65,
+      "raw": 60,
+      "expected": 65,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": false,
+      "repeat": false,
+      "akce": 132,
+      "raw": 60,
+      "expected": 132,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": false,
+      "repeat": true,
+      "akce": 78,
+      "raw": 60,
+      "expected": 78,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": true,
+      "repeat": false,
+      "akce": 119,
+      "raw": 60,
+      "expected": 119,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 2,
+      "exp": true,
+      "repeat": true,
+      "akce": 65,
+      "raw": 60,
+      "expected": 65,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": false,
+      "repeat": false,
+      "akce": 138,
+      "raw": 60,
+      "expected": 138,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": false,
+      "repeat": true,
+      "akce": 84,
+      "raw": 60,
+      "expected": 84,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": true,
+      "repeat": false,
+      "akce": 119,
+      "raw": 60,
+      "expected": 119,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "sancak",
+      "t": 3,
+      "exp": true,
+      "repeat": true,
+      "akce": 65,
+      "raw": 60,
+      "expected": 65,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": false,
+      "repeat": false,
+      "akce": 110,
+      "raw": 60,
+      "expected": 110,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": false,
+      "repeat": true,
+      "akce": 60,
+      "raw": 60,
+      "expected": 60,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": true,
+      "repeat": false,
+      "akce": 110,
+      "raw": 60,
+      "expected": 110,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 0,
+      "exp": true,
+      "repeat": true,
+      "akce": 60,
+      "raw": 60,
+      "expected": 60,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": false,
+      "repeat": false,
+      "akce": 116,
+      "raw": 60,
+      "expected": 116,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": false,
+      "repeat": true,
+      "akce": 66,
+      "raw": 60,
+      "expected": 66,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": true,
+      "repeat": false,
+      "akce": 110,
+      "raw": 60,
+      "expected": 110,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 1,
+      "exp": true,
+      "repeat": true,
+      "akce": 60,
+      "raw": 60,
+      "expected": 60,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": false,
+      "repeat": false,
+      "akce": 122,
+      "raw": 60,
+      "expected": 122,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": false,
+      "repeat": true,
+      "akce": 72,
+      "raw": 60,
+      "expected": 72,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": true,
+      "repeat": false,
+      "akce": 110,
+      "raw": 60,
+      "expected": 110,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 2,
+      "exp": true,
+      "repeat": true,
+      "akce": 60,
+      "raw": 60,
+      "expected": 60,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": false,
+      "repeat": false,
+      "akce": 128,
+      "raw": 60,
+      "expected": 128,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": false,
+      "repeat": true,
+      "akce": 78,
+      "raw": 60,
+      "expected": 78,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": true,
+      "repeat": false,
+      "akce": 110,
+      "raw": 60,
+      "expected": 110,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "battle_reward_race",
+      "f": "ocak",
+      "t": 3,
+      "exp": true,
+      "repeat": true,
+      "akce": 60,
+      "raw": 60,
+      "expected": 60,
+      "rejections": [
+        "no-battle",
+        "no-battle"
+      ]
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "sancak",
+      "plus": 1,
+      "side": "low",
+      "price": 480,
+      "fee": 5,
+      "tax": 19,
+      "net": 461
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "sancak",
+      "plus": 1,
+      "side": "high",
+      "price": 2880,
+      "fee": 29,
+      "tax": 115,
+      "net": 2765
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "sancak",
+      "plus": 5,
+      "side": "low",
+      "price": 11826,
+      "fee": 119,
+      "tax": 473,
+      "net": 11353
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "sancak",
+      "plus": 5,
+      "side": "high",
+      "price": 70953,
+      "fee": 710,
+      "tax": 3257,
+      "net": 67696
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "sancak",
+      "plus": 8,
+      "side": "low",
+      "price": 153307,
+      "fee": 1534,
+      "tax": 8198,
+      "net": 145109
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "sancak",
+      "plus": 8,
+      "side": "high",
+      "price": 919842,
+      "fee": 9199,
+      "tax": 66786,
+      "net": 853056
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "ocak",
+      "plus": 1,
+      "side": "low",
+      "price": 480,
+      "fee": 5,
+      "tax": 24,
+      "net": 456
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "ocak",
+      "plus": 1,
+      "side": "high",
+      "price": 2880,
+      "fee": 29,
+      "tax": 144,
+      "net": 2736
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "ocak",
+      "plus": 5,
+      "side": "low",
+      "price": 11826,
+      "fee": 119,
+      "tax": 591,
+      "net": 11235
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "ocak",
+      "plus": 5,
+      "side": "high",
+      "price": 70953,
+      "fee": 710,
+      "tax": 3967,
+      "net": 66986
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "ocak",
+      "plus": 8,
+      "side": "low",
+      "price": 153307,
+      "fee": 1534,
+      "tax": 9731,
+      "net": 143576
+    },
+    {
+      "kind": "market_sale_race",
+      "f": "ocak",
+      "plus": 8,
+      "side": "high",
+      "price": 919842,
+      "fee": 9199,
+      "tax": 75984,
+      "net": 843858
+    },
+    {
+      "kind": "welcome_mail_race",
+      "f": "sancak"
+    },
+    {
+      "kind": "calendar_claim_race",
+      "f": "sancak",
+      "k": "n7"
+    },
+    {
+      "kind": "calendar_claim_race",
+      "f": "sancak",
+      "k": "m28"
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "sancak",
+      "i": 0
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "sancak",
+      "i": 1
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "sancak",
+      "i": 2
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "sancak",
+      "i": 3
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "sancak",
+      "i": 4
+    },
+    {
+      "kind": "welcome_mail_race",
+      "f": "ocak"
+    },
+    {
+      "kind": "calendar_claim_race",
+      "f": "ocak",
+      "k": "n7"
+    },
+    {
+      "kind": "calendar_claim_race",
+      "f": "ocak",
+      "k": "m28"
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "ocak",
+      "i": 0
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "ocak",
+      "i": 1
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "ocak",
+      "i": 2
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "ocak",
+      "i": 3
+    },
+    {
+      "kind": "online_claim_race",
+      "f": "ocak",
+      "i": 4
+    }
+  ],
+  "scope": "actual dispatch MemoryStore; parallel 3 requests; fixture-funded resources and seeded quest completion; 32 real stage replays; no live PostgreSQL or net economy balancing"
+}

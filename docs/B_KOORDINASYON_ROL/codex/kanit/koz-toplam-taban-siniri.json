@@ -1,0 +1,152 @@
+{
+  "1": {
+    "paired_player": {
+      "trajectory_count": 256,
+      "snapshot_count": 4608,
+      "battles": 294912,
+      "old_reward_events": 699,
+      "old_total": 32.765625,
+      "new_total": 13.824000000000003,
+      "ratio": 0.42190557939914175,
+      "ratio_ci95": [
+        0.21432558139534888,
+        1.316571428571429
+      ],
+      "zero_denominator_draws": 0,
+      "status": "belirsiz"
+    },
+    "paired_progression_block": {
+      "cohorts": {
+        "991300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 519,
+          "old_total": 24.328125,
+          "new_total": 3.456000000000001,
+          "ratio": 0.14205780346820812,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        },
+        "993300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 21,
+          "old_total": 0.984375,
+          "new_total": 3.456000000000001,
+          "ratio": 3.5108571428571436,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        },
+        "995300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 68,
+          "old_total": 3.1875,
+          "new_total": 3.456000000000001,
+          "ratio": 1.0842352941176474,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        },
+        "997300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 91,
+          "old_total": 4.265625,
+          "new_total": 3.456000000000001,
+          "ratio": 0.8101978021978024,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        }
+      },
+      "ratio_ci95": [
+        0.18148430769230775,
+        1.9150129870129875
+      ],
+      "zero_denominator_draws": 0,
+      "status": "belirsiz"
+    }
+  },
+  "2": {
+    "paired_player": {
+      "trajectory_count": 256,
+      "snapshot_count": 4608,
+      "battles": 294912,
+      "old_reward_events": 699,
+      "old_total": 32.765625,
+      "new_total": 27.648000000000007,
+      "ratio": 0.8438111587982835,
+      "ratio_ci95": [
+        0.42865116279069776,
+        2.633142857142858
+      ],
+      "zero_denominator_draws": 0,
+      "status": "belirsiz"
+    },
+    "paired_progression_block": {
+      "cohorts": {
+        "991300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 519,
+          "old_total": 24.328125,
+          "new_total": 6.912000000000002,
+          "ratio": 0.28411560693641624,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        },
+        "993300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 21,
+          "old_total": 0.984375,
+          "new_total": 6.912000000000002,
+          "ratio": 7.021714285714287,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        },
+        "995300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 68,
+          "old_total": 3.1875,
+          "new_total": 6.912000000000002,
+          "ratio": 2.168470588235295,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        },
+        "997300001": {
+          "trajectory_count": 64,
+          "snapshot_count": 1152,
+          "battles": 73728,
+          "old_reward_events": 91,
+          "old_total": 4.265625,
+          "new_total": 6.912000000000002,
+          "ratio": 1.6203956043956047,
+          "ratio_ci95": null,
+          "zero_denominator_draws": 0,
+          "status": "belirsiz"
+        }
+      },
+      "ratio_ci95": [
+        0.3629686153846155,
+        3.830025974025975
+      ],
+      "zero_denominator_draws": 0,
+      "status": "belirsiz"
+    }
+  }
+}

@@ -13,7 +13,7 @@ async function kur(ad) {
   const tok = (await call('/api/auth/register', { user: ad, pass: 'gizli1234' })).j.token;
   const c = await call('/api/char', { type: 'char.create', name: ad[0].toUpperCase() + ad.slice(1, 8), race: 'sancak', cls: 'warrior', gender: 'm' }, tok); assert.equal(c.j.ok, true, JSON.stringify(c.j));
   const act = (type, a = {}) => call('/api/act', { type, ...a }, tok);
-  return { S, st, act, close: () => S.close() };
+  return { S, st, act, stored: () => st.byId(Number(c.j.result.id)), close: () => S.close() };
 }
 const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true });
 // dürüst istemci: her hamleyi önce kaydeder, nonce'u alır, sonra yerelde oynatır
@@ -51,8 +51,22 @@ test('hamle kaydı: sıra, kilit, yineleme, geçersiz girdi; dürüst akış sun
   const f = await K.act('battle.finish', { id: b2.id, actions: [['yalan', 0]] }); assert.equal(f.j.ok, true, JSON.stringify(f.j)); // gönderilen liste yok sayılır
   assert.equal(f.j.result.win, o.sum.winner === 'A'); assert.equal(f.j.result.mode, 'stage');
   // tekrar gönderim: ödül ikinci kez verilmez, aynı sonuç bilgisi döner
-  const akce = f.j.state.akce; const f2 = await K.act('battle.finish', { id: b2.id, actions: [] }); assert.equal(f2.j.code, 'no-battle'); assert.ok(f2.j.info?.done || f2.j.done || true);
-  const p = await K.act('ping'); assert.equal(p.j.state.akce, akce);
+  const { report, ...recordedResult } = f.j.result;
+  assert.ok(report);
+  const settled = await K.stored();
+  assert.equal(settled.state.fin.id, b2.id);
+  assert.deepEqual(settled.state.fin.r, recordedResult);
+
+  const retry = await K.act('battle.finish', { id: b2.id, actions: [] });
+  assert.equal(retry.j.ok, false);
+  assert.equal(retry.j.code, 'no-battle');
+  assert.deepEqual(retry.j.info, { done: recordedResult });
+
+  const unrelated = await K.act('battle.finish', { id: b2.id + 1, actions: [] });
+  assert.equal(unrelated.j.ok, false);
+  assert.equal(unrelated.j.code, 'no-battle');
+  assert.equal(unrelated.j.info, undefined);
+  assert.deepEqual(await K.stored(), settled, 'yeniden bitirme kayıt sürümünü veya ödülü değiştirmemeli');
 } finally { K.close(); } });
 
 test('eksik hamleyle bitirme ve paralel bitirme: tek ödül', async () => { const K = await kur('otorite3'); try {

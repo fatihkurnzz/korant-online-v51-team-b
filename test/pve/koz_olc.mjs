@@ -25,7 +25,7 @@ for (const L of levels) for (const gear of gears) for (const path of paths) {
     const r = savas(M, p, { mode: 'baskin' }, HAFTASONU, seed, { kontrolReplay: k === 0 });
     const kt = r.res.katki || null, ember = (r.res.loot || []).filter(x => x.t === 'ember').reduce((a, x) => a + x.n, 0);
     lines.push(JSON.stringify({ L, gear, path, k, bd: +r.sum.bossDamage.toFixed(5), old: r.sum.bossDamage >= 0.5 ? 1 : 0, ember, turns: r.sum.turns, deaths: r.sum.deaths,
-      ...(kt ? { D: kt.D, H: kt.H, A: kt.A, M: kt.M, C: kt.C, Cn: kt.Cn, acts: kt.acts, eff: kt.eff, bHp: kt.bHp, ok: kt.ok ? 1 : 0, why: kt.why, sc: kt.sc, pay: kt.pay } : {}) }));
+      ...(kt ? { D: kt.D, H: kt.H, A: kt.A, M: kt.M, C: kt.C, Cn: kt.Cn, acts: kt.acts, eff: kt.eff, bHp: kt.bHp, ok: kt.ok ? 1 : 0, why: kt.why, sc: kt.sc, pay: kt.pay, ...(kt.payUnits === undefined ? {} : { payUnits: kt.payUnits }) } : {}) }));
     n++;
   }
   if (lines.length) appendFileSync(outPath, lines.join('\n') + '\n');

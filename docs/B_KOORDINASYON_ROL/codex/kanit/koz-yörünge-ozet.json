@@ -1,0 +1,20 @@
+{
+  "classification": "developer calibration",
+  "bootstrap_seed": 977600002,
+  "repeats": 4000,
+  "results": {
+    "trajectory_count": 64,
+    "snapshot_count": 1152,
+    "battles": 73728,
+    "old_reward_events": 185,
+    "old_total": 8.671875,
+    "new_total": 21.706265625,
+    "ratio": 2.503064864864865,
+    "ratio_ci95": [
+      1.3216420765027324,
+      9.98104255319149
+    ],
+    "zero_denominator_draws": 0,
+    "status": "kalibrasyon_aralik_disinda"
+  }
+}

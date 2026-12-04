@@ -1,0 +1,2 @@
+ls: cannot access '/usr/lib/postgresql/*/bin': No such file or directory
+bash: line 1: /initdb: No such file or directory
