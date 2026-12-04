@@ -1,5 +1,5 @@
 # B EKİBİ DURUM — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE — DEVİR HAZIRLIK)
-Protokol SHA: `f0de9268375d475b87dfd779c432235ea348bb354aef6f0616ab1e90d8f7b513` (`docs/B_KOORDINASYON/PROTOKOL.md`, `V5-FABLE`)
+Protokol: bu commit içindeki sürüm; etkinleştirilen tam SHA fiilî devirde kaydedilir (`docs/B_KOORDINASYON/PROTOKOL.md`, `V5-FABLE`)
 Tek Başlangıç Kaydı: kök `FABLE_BASLA.md` · Tam Devir Kaydı: `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md`
 B1 Kabul SHA / Taban: `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet `c92b0b4b`, **B1 KAPALI**) · **B0 KAPALI** (`d2c80ddd`)
 
@@ -15,3 +15,6 @@ B1 Kabul SHA / Taban: `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet `c92b0b
 | **B4 — Performans ve Optimizasyon** | Fable yönetiminde | — | 667×375, CDP 4× CPU, 1.6Mbit/750kbit/150ms, `<10 sn` (ideal `<6 sn`), gerçek paket bütçesi |
 | **B5 — Oynanabilir Yapıt ve Uçtan Uca Doğrulama** | Fable yönetiminde | — | `H-4` (`uzanti_uyarla.py`, `dogrula.mjs` + N1), özel Yapıt, `sandbox_test.js` + `b0_rota_guncel.js` |
 | **B6 — Nihai Doğrulama ve Anahtar Teslim** | Fable yönetiminde | — | Dondurulmuş final SHA, final özel Yapıt, kaynak, Git bundle, SHA manifesti, kapanış matrisi, lisans şerhleri (`H-7` kapsam dışı) |
+
+
+Son strateji: [FABLE_SON_STRATEJI.md](FABLE_SON_STRATEJI.md). Hazırlık tamamlanınca da fiilî devir öncesi integration V4.2 aktiftir. Fable ortam erişimi ve holdout ayrımı henüz doğrulanmadı.

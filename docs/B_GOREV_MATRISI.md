@@ -52,3 +52,6 @@ Kaynak raporlar (değiştirilmeden `team-b/integration` dalına alındı): [`doc
 
 
 
+
+
+Teknik kapılar ve çalışma yöntemi: [PROTOKOL.md](B_KOORDINASYON/PROTOKOL.md) §4; [FABLE_SON_STRATEJI.md](B_KOORDINASYON/FABLE_SON_STRATEJI.md). B2 kabulü öncesi B3 üretim entegrasyonu yok; dalga 6→46→56 teknik kabul zinciri korunur. R29 NT≥10, yeni turnuva tekil maç/ara matris kanıtları zorunlu.

@@ -118,3 +118,6 @@ Fable, V13 ve V14 entegrasyonu sırasında aşağıdaki mevcut başarılı varl�
 2. **B2 kapanışı:** `opus-balance` (`ca728f7` mühürlü B2-A15 [teknik kabul almış değil] / `c00ad7d` devir belgesi — R28 uzmanlık/ilk hamle, R29, `NI-3`, `pk-*` paket tazeliği) ile `codex-economy` (`33982bf` kaynak / `6e77315` kanıt / `293528b` Sv65 +7/+5 ayrım kökü) tek birleşik adayda kapat; tam regresyon (gerçek PG) + R28/R29 + H1 çalıştır (holdout tohum ayrılığı sağlanamazsa bağımsız holdout'u `BLOCKED` bırak).
 3. **B3 kapanışı:** `0c20fba` tabanında V13 + V14 + 108 P35 ile 3 dalgayı (`511` dosya sınırını koruyarak, 42 özgün sahneyi ve mevcut başarılı varlıkları koruyarak) tamamla; `ui-ses.js:150`/`audio.js:325-329` ve `orient.js:149-151` açıklarını kapat.
 4. **B4 → B5 → B6:** B4 performans/optimizasyon → B5 oynanabilir Yapıt + uçtan uca doğrulama → B6 Fable yönetiminde nihai doğrulama ve anahtar teslim.
+
+
+**Son cila eki:** [FABLE_SON_STRATEJI.md](FABLE_SON_STRATEJI.md) ve PROTOKOL.md §4; bağlayıcı teknik kapılar korunur. Fiilî devir öncesi V4.2 aktiftir. Fable ortamında gerçek indirme/yazma ve holdout ayrımı henüz doğrulanmamıştır.
