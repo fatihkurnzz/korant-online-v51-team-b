@@ -12,7 +12,9 @@ const scenarios = {
 };
 const scenario = process.env.H1_SERVER;
 const model = scenarios[scenario];
+const routeOnly = process.env.H1_ROUTE_ONLY === '1';
 assert(model);
+assert(!routeOnly || scenario==='low');
 const oneMinute = 60000;
 const background = model.attendees
   ? JSON.parse(readFileSync(process.env.H1_HUMANS, 'utf8')).rows
@@ -171,7 +173,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       events.push({source:'raid_week',at,week:week-1,barrier:reward.tier,target:previous.target,
         human_damage:M.total(previous)});
     }
-    if (M.raidOpen(at) && p.lvl>=M.BASKIN.lvl) {
+    if (!routeOnly && M.raidOpen(at) && p.lvl>=M.BASKIN.lvl) {
       let doc=ids.get(week);
       if (!doc) {
         doc=M.newRaid(week,model.population);

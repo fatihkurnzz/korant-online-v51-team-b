@@ -31,7 +31,7 @@ def analyze(raw, scenario, tier, horizons=HORIZONS):
                 incoming[event['source']]+=event['count']
                 if first is None: first=(row['day'],event)
                 if event['source']=='raid_mail':
-                    assert event['count'] in (2,7) and event['barrier'] in (2,3)
+                    assert (event['barrier'],event['count']) in ((1,2),(2,2),(3,7))
             if event['source']=='anvil':
                 spent.update(event['spent'])
                 spent['attempts']+=1
@@ -87,6 +87,8 @@ def normal_route(directory):
         end=summary[65]
         assert len(successes)==end['sources']['akin']
         assert not end['sources']['nobet'] and not end['sources']['raid_mail']
+        assert end['personal_collected_exact']==0
+        assert not any(event['source']=='raid_week' for row in daily for event in row['events'])
         routes.append({'seed':seed,'faction':race,'first_any':first,
                        'first_akin':successes[0] if successes else None,
                        'attempts':len(attempts),'akin_embers':len(successes),
@@ -105,6 +107,7 @@ def normal_route(directory):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('directory',type=Path)
+    p.add_argument('--routes',type=Path,help='Normal rota için ayrı kayıt dizini')
     p.add_argument('--partial',action='store_true')
     args=p.parse_args()
     out={}
@@ -115,10 +118,11 @@ def main():
             continue
         summary,_=analyze(raw,scenario,tier)
         out[key]=summary
-    route_complete=all((args.directory/f'route-{seed}.jsonl').is_file() for seed in ROUTE_SEEDS)
+    route_directory=args.routes or args.directory
+    route_complete=all((route_directory/f'route-{seed}.jsonl').is_file() for seed in ROUTE_SEEDS)
     if not route_complete and not args.partial:
         p.error('Normal rota kayıtları eksik.')
-    route=normal_route(args.directory) if route_complete else None
+    route=normal_route(route_directory) if route_complete else None
     zero={}
     for scenario in SCENARIOS:
         for h in HORIZONS:

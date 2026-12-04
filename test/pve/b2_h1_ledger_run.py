@@ -30,6 +30,7 @@ def run(output, humans, identity, job):
     ledger, receipt, stderr = (attempt / f'{label}.{ext}' for ext in ('jsonl','receipt.json','stderr'))
     command = ['node','test/pve/EKONOMI_65.mjs','oyun-son']
     settings = {'H1_HUMANS': str(humans), 'H1_SERVER':server, 'H1_LEDGER':str(ledger),
+                'H1_ROUTE_ONLY':str(int(label.startswith('route-'))),
                 'PATHS':'sur','TIERS':str(tier),'DAYS':str(days),'POLICY_CAP':'70',
                 'SEED_OFFSET':str(seed),'SWAP_FACTION':str(swapped),'TZ':'UTC','LC_ALL':'C.UTF-8'}
     with receipt.open('wb') as out, stderr.open('wb') as err:
@@ -54,6 +55,9 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('humans', type=Path)
     parser.add_argument('--jobs', type=int, default=3)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--route-only', action='store_true')
+    mode.add_argument('--profiles-only', action='store_true')
     args = parser.parse_args()
     output, humans = args.output.resolve(), args.humans.resolve()
     output.mkdir(parents=True,exist_ok=True)
@@ -62,7 +66,8 @@ def main():
     routes = [(f'route-{seed}','low',0,65,seed,i%2) for i,seed in enumerate(ROUTE_SEEDS)]
     source = [*ROOT.joinpath('oyun-son/shared').glob('*.js'),
               HERE/'EKONOMI_65.mjs', HERE/'b2_h1_ledger.mjs', Path(__file__).resolve()]
-    manifest = {'jobs':[list(job) for job in profiles+routes],
+    jobs = routes if args.route_only else profiles if args.profiles_only else profiles+routes
+    manifest = {'jobs':[list(job) for job in jobs],
                 'human_pool_sha256':sha(humans),
                 'node':subprocess.check_output(['node','--version'],text=True).strip(),
                 'inputs':{str(p.relative_to(ROOT)):sha(p) for p in sorted(source)}}
@@ -74,7 +79,7 @@ def main():
         save(record,manifest)
         identity = sha(record)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            passed = list(pool.map(lambda job:run(output,humans,identity,job), profiles+routes))
+            passed = list(pool.map(lambda job:run(output,humans,identity,job), jobs))
     return int(not all(passed))
 
 
