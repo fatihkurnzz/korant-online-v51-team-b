@@ -34,11 +34,11 @@
 | 19–20 | `Tuccar_Halvor_{Elentha,Kragmir}` | Tüccar dükkânı | `data-compact="true"` **KORU**; ortak kit **YENİDEN KULLAN** | Kompakt pencere + zümrüt satın alma CTA |
 | 21–22 | `Balik_Tut_{Elentha,Kragmir}` | Balık tutma mini etkinliği | Mevcut görsel/mekanik **KORU**; ilerleme çubuğu **İYİLEŞTİR** | Kompakt panel + zamanlama çubuğu 9-slice |
 | 23–24 | `Kader_Carki_{Elentha,Kragmir}` | Günlük çark çevirme | `Ortak_kader_carki_disk/ibresi` **KORU** | Kompakt çark sahnesi + çevir CTA `44×44` |
-| 25–26 | `Tas_Yemini_{Elentha,Kragmir}` | Taş Yemini etkinliği | Ana çerçeve v2 **YENİDEN KULLAN**; özel mühür **ÜRET (opsiyonel)** | Kompakt görev/ödül akışı |
+| 25–26 | `Tas_Yemini_{Elentha,Kragmir}` | Taş Yemini (`ACT.monument` şehir üstü; `Zafer Anıtı` `ACT.zaferAniti` ayrı iç mekân) | Ana çerçeve v2 **YENİDEN KULLAN** | Şampiyon/klan/başbuğ/sefer sekmeleri |
 | 27–28 | `Kristal_Nobeti_{Elentha,Kragmir}` | Grup savunma girişi | Ana çerçeve v2 **YENİDEN KULLAN**; dalga rozeti **KORU** | Parti durumu + sandık önizleme kompakt pencere |
 | 29–30 | `Meydan_Dovus_{Elentha,Kragmir}` | PvP Meydan eşleşme | Ana çerçeve v2 **YENİDEN KULLAN**; rakip kartı **İYİLEŞTİR** | 3 rakip kartı kompakt hizalama + Dövüş CTA |
 | 31–32 | `Meydan_Marketi_{Elentha,Kragmir}` | Şan dükkânı | Ortak kit **YENİDEN KULLAN** | Ürün ızgarası + Şan bakiyesi hapı |
-| 33–34 | `Meydan_San_Divani_{Elentha,Kragmir}` | Şan sıralama divanı | Ortak kit + liste satırı 9-slice **YENİDEN KULLAN** | İlk 3 podyum vurgusu + temiz satır hizası |
+| 33–34 | `Meydan_San_Divani_{Elentha,Kragmir}` | Kalıcı Şan güçlendirmesi (`ACT.meydan {tab:san}` — sıralama/podyum YOK) | Ortak kit + liste satırı 9-slice **YENİDEN KULLAN** | Kalıcı stat bonusu satırları, maliyet ve seviye |
 | 35–36 | `Meydan_Sezonu_{Elentha,Kragmir}` | Sezon ödül yolu | Tek satır sol sekme (`F-007`) **KORU**; ilerleme çubuğu **İYİLEŞTİR** | Ödül düğüm şeridi + kademe rozeti |
 
 ---
