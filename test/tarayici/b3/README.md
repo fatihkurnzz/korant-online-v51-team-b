@@ -22,6 +22,13 @@ python3 test/tarayici/b3/topla.py /mutlak/kanit /mutlak/yayin
 (cd /mutlak/yayin && sha256sum -c SHA256SUMS)
 ```
 
+Matris komutu her bağlam için üç koşu günlüğünü oluşturur ve ayrıntılı sonuçları
+ayrı dizinlere yazar. `B3_JOBS` eşzamanlı bağlam sayısıdır.
+
+```bash
+B3_JOBS=3 bash test/tarayici/b3/matris.sh /mutlak/aday-agaci /mutlak/kanit /usr/bin/chromium
+```
+
 Paketleyici bağlam başına `<bağlam>.stdout`, `<bağlam>.stderr` ve `<bağlam>.exit` kayıtlarını arşivler. 96 ölçümün her birinin aday, girdi, DOM, PNG, Playwright trace ve kaynak karmalarını bağlam arşivinde bulabilirsiniz. Teknik eşiği geçemeyen ölçüm çıkış kodu 1 verir ve ham dosyaları saklanır. Altyapı hatası oluşursa eksik bağlam birleşik rapora giremez.
 
 Adayı karşılaştırmak için her bağlamda aynı koşucuyla `--base /mutlak/taban/summary.json` ekleyin. Teknik rapor yeni ve giderilen ihlalleri eşler. Rubrik yerleşim 35, sahne 20, malzeme 20, tipografi 15, halk kimliği 10. Asgari ekran puanı 90, hedef 95. Puan görsel bağımsız incelemede verilmelidir. Fiziksel cihaz testi kapsam dışıdır.
