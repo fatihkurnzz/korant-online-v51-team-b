@@ -1,42 +1,38 @@
-> **B Ekibi Protokol Notu (2026-12-03 — Nihai Çalışma Planı V4.2):** Bu dosyanın 28.11 tarihli bölümleri önceki depodaki tarihsel kayıttır. **B Ekibi aktif yetki ve görev dağılımı `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` ile yönetilir:**
-> - **Neon:** Tek entegratör (`team-b/integration` tek yazarı) ve `B1`, `B3`, `B5-01b` (istemci optimizasyonu) geliştiricisi.
-> - **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarı. **Sonnet**, Opus tarafından kendi alt ajanı olarak yönetilen bağımsız doğrulayıcıdır (ayrı Sonnet oturumu yoktur).
-> - **Codex:** `B1-03`, `B2-02` (ekonomi/Köz) ve `B5-01a` (paket/performans ölçümü) tek yazarı.
-> - **Gemini:** Bağımsız varlık üreticisi. **Dot ve GPT-6.2:** Koordinasyon ve denetim.
-> - **A ve B ekipleri tamamen bağımsızdır.**
+> **B Ekibi Protokol Notu (V5-FABLE — Fable Tek Yetkili Yönetim, `team-b/fable-devir-hazirlik`):** Fiilî devir sonrasında **Fable tek yetkili ve tek sorumludur**. GPT, Dot, Neon, Opus, Codex, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu ya da onayını beklemez. Tek başlangıç noktası kök [`FABLE_BASLA.md`](FABLE_BASLA.md) ve yetkili protokol [`docs/B_KOORDINASYON/PROTOKOL.md`](docs/B_KOORDINASYON/PROTOKOL.md) (`V5-FABLE`) belgeleridir.
+> - **Faz sırası:** **B0/B1 (KAPALI)** → **B2** (Savaş/ekonomi açıkları) → **B3** (108 ekran, grafik, ses, animasyon, efektler) → **B4** (Performans ve optimizasyon) → **B5** (Oynanabilir Yapıt ve uçtan uca doğrulama) → **B6** (Fable yönetiminde nihai doğrulama ve anahtar teslim).
+> - **Ara onaylar kaldırılmıştır (`WAIT_USER_B5` yok):** Oynanabilir ara sürüm bırakılabilir ancak kullanıcı geri bildirimi beklenerek çalışma durdurulmaz. Sayısal kabul kriterleri, zorunlu testler, kanıt zorunluluğu, fren tavanı, ürün kararları, yayın/harcama sınırları ve gizli holdout tohum ayrılığı (`BLOCKED` kuralı) korunur.
+> - **A ve B ekipleri tamamen bağımsızdır.** Bu dosyanın 28.11 tarihli bölümleri önceki depodaki tarihsel kayıttır ve geçerli değildir.
 
 # Demir Diyarı · Oturum hafızası
 
 Kullanıcı Türkçe konuşur; yanıtlar Türkçe olsun. Oyun: **Demir Diyarı** (sayfa başlığı "Korant Online"). Tarayıcıda çalışan, YALNIZCA YATAY çizilen 3B mobil RPG: vanilla ES modülleri, three.js r160 gömülü, sıra tabanlı belirlenimci savaş. Hikâye: **Vahran: Tarihin Külleri** (`_tasarim/VAHRAN_destan.txt`).
 
 ## Çalışma şekli
-- Kullanıcı görselleri GPT'ye yaptırıp ZIP olarak gönderiyor, ben oyuna yerleştiriyorum. **Oyun mekaniklerine dokunma** (`shared/` = mekanik); yalnız grafik, arayüz, yerleşim.
-- İş bitince yapıtı hazırla ve yayımlamayı öner; **yayınlama kullanıcı onayına tabidir** (aşağıdaki protokol; eski "iş bitince yayımla" kuralı bununla güncellendi).
+- Özgün Korant kimliği, 42 sahne, karakterler, eşya ikonları, sesler, açılış müziği ve mevcut mekanikler korunur; P35 referanslarına mümkün olduğunca birebir yaklaşılır.
+- **Kamusal yayın ve ücretli/geri döndürülemez işlemler yasaktır** (aşağıdaki değişmez sınırlar).
 - Kullanıcının beğenisi: tek parça boyanmış sahneler (ayrı sprite + boş zemin BEĞENİLMEDİ); sade, gerçekçi, az altın.
 - KULLANICININ TELEFONU: 2340×1080, Claude uygulamasında dik tutuluyor, oyun döndürülüyor → mantıksal ölçü **880×406** (dpr 2.66). Eski notlardaki 722×411 ve 846×412 yanlıştı.
 
 ## KORANT ONLINE — KALICI VE GENEL KULLANICI KARARI (03.12): SÜRE KISITI KALDIRILDI
-1. Üç dakika (180 sn) çalışma ve test süresi kısıtı tamamen kaldırıldı; geçmiş, mevcut ve gelecekteki tüm kapsam içi işlerde geçerlidir ve yeniden uygulanmaz. Alt ajanlara aktarılır.
+1. Üç dakika (180 sn) çalışma ve test süresi kısıtı tamamen kaldırıldı; geçmiş, mevcut ve gelecekteki tüm kapsam içi işlerde geçerlidir ve yeniden uygulanmaz.
 2. Süre nedeniyle atlanan/küçültülen/başarısız sayılan işler tespit edilip tamamlanır. Uzun işlemlerde kayıt noktası ve kaldığı yerden devam kullanılır (`docs/DEVAM_DURUMU.md`).
 3. Test koşucularında (`test/calistir.sh`, `test/bekci.mjs`, `test/denge/kabul.py`, `test/tarayici/ilerleme.js`) yapay duvar saati tavanı ve sabit CPU sınırı yoktur (`--cpu 0 --tavan 0`, `tavanSn = 0`); yalnızca gerçek kilitlenmeleri yakalayan ilerleme/durgunluk bekçisi (`--durgun` / `--stall` / `durgunSn`) korunur.
 4. DEĞİŞMEZ: oyun içi süreler, 45 aktör hamlesi sınırı, simülasyon kapsamı (Sv12–65, 54 seviye), tohum sayıları (200 bağımsız tohum), kabul ölçütleri; A ve B ekiplerinin bağımsızlığı.
 
-## B EKİBİ FAZ PLANI — NİHAİ ÇALIŞMA PLANI V4.2 (2026-12-03, YALNIZCA B EKİBİ)
-- **B0–B3:** Mevcut plan korunur.
-- **B4:** Oynanabilir özel Yapıt teslimi ve ekip oynanabilirlik kabulü (`B4-01`). **B4 tamamlanınca ekip durur; kullanıcı açıkça "B5'e geç" demeden B5 başlamaz.**
-- **B5:** Performans ve optimizasyon (`B5-01a` Codex, `B5-01b` Neon) — yalnızca kullanıcının açık **"B5'e geç"** talimatıyla başlar.
-- **B6:** Nihai bağımsız denetim ve kabul (`B6-01`). **Fiziksel Android ve iOS/Safari testleri tamamen kapsam dışıdır.**
+## B EKİBİ FAZ PLANI — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE)
+- **B0–B1:** **KAPALI** — yeniden açılmaz, yeniden koşulmaz.
+- **B2:** Savaş ve ekonomi açıklarının kapatılması.
+- **B3:** 108 ekran, grafik (V13), ses, animasyon (V14) ve efektler (`≥85/100`, hedef `90/100`).
+- **B4:** Performans ve optimizasyon (`<10 sn`, ideal `<6 sn`, gerçek paket bütçesi).
+- **B5:** Oynanabilir Yapıt (`H-4` dahil) ve uçtan uca doğrulama.
+- **B6:** Fable yönetiminde nihai doğrulama ve anahtar teslim. **Fiziksel Android ve iOS/Safari testleri (`H-7`) tamamen kapsam dışıdır.**
 - A takımının planına dokunulmaz.
 
-## B EKİBİ YETKİ VE ÇALIŞMA KURALLARI (2026-12-03 — TARİHSEL 28.11 A/OPUS KURALLARI B EKİBİNDE GEÇERLİ DEĞİLDİR)
-- **Tek Entegratör (Neon):** B Ekibinin tek entegratörü ve `team-b/integration` tek yazarı **Neon**'dur. Nihai entegrasyon, dal birleştirme ve matris güncellemesi Neon sorumluluğundadır.
-- **Opus (Claude Code):** `B2-01` (savaş/AI/denge) ve `B4-01` (özel Yapıt paketleme) tek yazarıdır; **Sonnet'i kendi alt ajanı olarak yönetir**.
-- **Sonnet (Opus alt ajanı):** Ayrı Sonnet oturumu yoktur; Opus'un alt ajanı olarak bağımsız doğrulama yapar. Ana oyun deposunu doğrudan değiştiremez; bağımsız denetim raporları, ham verileri ve ekran görüntüleri Neon tarafından `team-b/integration`'a alınır.
-- **Codex:** `B1-03`, `B2-02` ve `B5-01a` paket/performans ölçümü tek yazarıdır.
-- **Gemini:** Bağımsız varlık üreticisidir. **Dot ve GPT-6.2:** Koordinasyon ve denetim görevindedir.
-- **Kullanıcı onayı gerekenler:** B4 tamamlandıktan sonra **B5'e geçiş ("B5'e geç")**, kamuya yayınlama, ücretli işlemler, gerçek oyuncu verilerine müdahale, geri döndürülemez işlemler ve onaylanmış ürün kararlarının değiştirilmesi.
-- **Kayıt ve süreklilik:** Tamamlanan işler, değişiklikler, test sonuçları ve devam noktaları `docs/DEVAM_DURUMU.md` ve `docs/B_GOREV_MATRISI.md` dosyalarına kaydedilir. Kota tasarrufu için kalite, güvenlik, test kapsamı veya kabul standartları düşürülemez.
-- **Çelişki kuralı:** Bu belgenin aşağısındaki 28.11 tarihli eski A/Opus notları yalnızca tarihsel kayıttır ve B Ekibinde geçerli değildir; her çelişkide **Nihai Çalışma Planı V4.2**, `docs/B_GOREV_MATRISI.md` ve `docs/B_SURE_KISITI_KALICI_KARAR.md` geçerlidir.
+## B EKİBİ YETKİ VE ÇALIŞMA KURALLARI (V5-FABLE — TARİHSEL 28.11 VE V4.2 ÇOK-AJANLI ONAY KURALLARI GEÇERSİZDİR)
+- **Tek Yetkili (Fable):** Fiilî devir sonrasında tüm geliştirme, entegrasyon, doğrulama ve teslim sorumluluğu **Fable**'dadır; GPT, Dot, Neon, Opus, Codex, Sonnet veya Gemini dahil hiçbir dış ajanın onayı veya koordinasyonu beklenmez.
+- **Ara kullanıcı onayları yok:** `WAIT_USER_B5` kaldırılmıştır. Oynanabilir ara sürüm bırakılabilir ancak kullanıcı geri bildirimi beklenerek çalışma durdurulmaz. Kamuya yayınlama, ücretli işlemler, gerçek oyuncu verisine müdahale ve onaylanmış ürün kararlarının bozulması yasaktır.
+- **Kanıt ve holdout disiplini:** Dış ajan onayı kaldırılmıştır ancak doğrulama ve ham kanıt zorunluluğu kaldırılmamıştır. Gizli holdout tohumları normal devir paketine veya geliştirme oturumuna konmaz; aday SHA dondurulmadan açıklanmaz; Fable kendi geliştirici testlerini bağımsız holdout olarak gösteremez; güvenilir tohum ayrılığı sağlanamazsa ilgili kabul kapısı **`BLOCKED`** kalır.
+- **Çelişki kuralı:** Bu belgenin aşağısındaki 28.11 tarihli eski A/Opus notları yalnızca tarihsel kayıttır; her çelişkide **`FABLE_BASLA.md`**, **`docs/B_KOORDINASYON/PROTOKOL.md` (`V5-FABLE`)** ve **`docs/B_KOORDINASYON/FAZ_KAPILARI.md`** geçerlidir.
 
 ## SON DURUM (28.11, 25. oturum) — SÜRÜM 42'YE DÖNÜŞ + DEPO TEMİZLİĞİ
 - **Kullanıcı kararı: temel = https://claude.ai/artifact/Xgt9b5UzmwMEXw6U9TVL21** (sürüm 1795763872-a968, 450 dosya) = git'teki v42 (`866dc4d`) ile birebir. `oyun-son/` o duruma döndürüldü: `js/savas3d/` ve `models/b3d/` silindi, combat/world/savas-kamera/savas-birim2d/daylight/engine3d/models.js + p33-kabul.css v42 hâli. **3B savaş Faz 1b artık oyunda YOK** (geçmişte `e9c9b0c`'de; geri istenirse oradan).

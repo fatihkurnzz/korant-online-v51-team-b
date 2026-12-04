@@ -1,52 +1,17 @@
-# B EKİBİ DURUM — Neon tek yazar
-Protokol SHA: `8253d3349c5b8b5f58ff6016a1a9825c2ae5d880bf087cc582358a3fb116f768` (`docs/B_KOORDINASYON/PROTOKOL.md`, V4.2)
-B1 kabul SHA / güncel faz: Kabul edilen B1 kaynak tabanı `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet kapanış raporu `c92b0b4b72c651fae004bff822f56007be89c23f`, GPT onayı ile B1 KAPANDI) / Güncel Faz: **B2 (READY)**
-Integration HEAD / aday: Belge-only V4.2 başlangıç commit'i `team-b/integration` HEAD (oyun kaynakları `6854423463f18d4d544b8460b22f137935c41d5f` ile birebir dondurulmuştur; Opus ve Codex aynı tabandan başlar)
+# B EKİBİ DURUM — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE — DEVİR HAZIRLIK)
+Protokol SHA: `f0de9268375d475b87dfd779c432235ea348bb354aef6f0616ab1e90d8f7b513` (`docs/B_KOORDINASYON/PROTOKOL.md`, `V5-FABLE`)
+Tek Başlangıç Kaydı: kök `FABLE_BASLA.md` · Tam Devir Kaydı: `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md`
+B1 Kabul SHA / Taban: `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet `c92b0b4b`, **B1 KAPALI**) · **B0 KAPALI** (`d2c80ddd`)
 
-## Fable nihai devir hazırlığı (4 Aralık 2026)
+## Tek Sorumlu ve Devir Durumu
+- **Fiilî devir sonrası tek yetkili:** **Fable** (GPT, Dot, Neon, Opus, Codex, Sonnet ve Gemini dış ajan koordinasyonu/onayı kaldırılmıştır; teknik doğrulama ve ham kanıt zorunluluğu korunur).
+- **Ara kullanıcı onayları ve `WAIT_USER_B5`:** **KALDIRILDI** (oynanabilir ara sürüm bırakılabilir, kullanıcı geri bildirimi beklenerek çalışma durdurulmaz; kamusal yayın ve harcama sınırları korunur).
 
-- **Tek başlangıç noktası ve tam devir kaydı:** Kök [`FABLE_BASLA.md`](../../FABLE_BASLA.md) ve `docs/B_KOORDINASYON/FABLE_DEVIR_KAYDI.md`.
-- **Yeni yönetim protokolü hazırlık dalı:** `team-b/fable-devir-hazirlik` (ayrı dal; fiilî devir öncesi `team-b/integration` dalına birleştirilmez; fiilî devre kadar aktif V4.2 ve Neon yetkileri geçerlidir).
-- **Ana sanat ve referans girdileri (Drive `01_FABLE_ANA_SANAT_VE_P35_REFERANS`, klasör `1rdDL9r5onSRxB6teSUEdMGm9BOs4B86Y`):**
-  - **V13** (`1wOcv_cRaE8x031T_o6EzMdZ2LohCwqqM`, SHA-256 `0f8625846f9138e8d08cbf9d9e270ec86affe4c45a47a6cb8f134d69a7390ab1`), **V14** (`1LpAYOiwLcKtaCtyK-1KE3wkyIv17X_-k`, SHA-256 `6e119f0fdfaf261616e5e19d3fa369ca1f2a60f2691b5857f47ab8030b00afd7`), **108 Orijinal P35** (`1eWGmXdwdrf8fiN0VoEWdj4nMrn0TYVAu`, SHA-256 `f14c9326b03c50e990853d1af9452ad2d114b7a6c833d355a2e17e1c8876c157`). Eski 8 Gemini teslimi `99_TARIHSEL_ESKI_GEMINI_TESLIMLERI` (`1d0guBTQBqbbMZhToyuUiPHRhX3NRDHN9`) klasörüne ayrıldı (silinmedi).
-- **Son ekip kayıtları (tümü tamamlandı):**
-  - **Opus (`team-b/opus-balance`):** Mühürlü B2-A15 oyun adayı `ca728f7f3fa24b56ac02e8caa11ed21af3eba9c0` *(teknik kabul almış DEĞİLDİR)*; düzeltilmiş devir belgesi ve dal başı `c00ad7db17c1f572fb36dc49928e595a084d58d7`. Açıklar: R28 uzmanlık `1` / ilk hamle `1`, R29 (`650M`: 5/7/1; `670M`: 30/17/2), `NI-3`, paket tazeliği, `H-4`, B3 ses/animasyon.
-  - **Codex (`team-b/codex-economy`):** Kaynak adayı `33982bff01aad4227860c38392795d9cd4610d2a`, kanıt commit'i `6e773152899264699884f5347c337ad31a7b2849`, nihai devir `293528b9f66a38036508b3fa074b4b5a87c91675` (Sv65 Köz `+7/+5` = `1,10616` < `1,15`); ayrıca Rev3 son teknik doğrulama Drive `1lgi3cb5zN6Zqn0Us3xefG1ZS7IS-McvA`.
-  - **Neon / Rev3 (`team-b/b3-dalga1-rev3`):** `0c20fbab08112530ac134fbd84b7d8a4697ba04e` (`502/511` dosya).
-- **Nihai yönetim kararı (fiilî devir sonrası):** Fable tek yetkili ve tek sorumludur (dış ajan onayı yok); faz sırası **B2 → B3 → B4 (Performans/Optimizasyon) → B5 (Oynanabilir Yapıt + Uçtan Uca Doğrulama) → B6 (Fable yönetiminde nihai doğrulama ve anahtar teslim)**; ara kullanıcı onayları ve `WAIT_USER_B5` kaldırılır; sayısal kriterler, testler, B0/B1 kapanışları, A/B ayrımı, fren tavanı, yayın/harcama sınırları ve gizli holdout tohum ayrılığı (sağlanamazsa `BLOCKED`) korunur. **Fiilî devre kadar V4.2 geçerlidir.**
-
-## B3 Dalga 1 — P35 görsel uygulama kararı (4 Aralık 2026)
-
-- **Hedef:** Yeni bir MMORPG sanat yönü değil, ekli P35 referanslarının görsel mimarisine mümkün olduğunca birebir yaklaşmak. Referansın panel oranları, yerleşim ve hiyerarşisi, boşlukları, katmanları, ikon/yuva düzeni, çerçeve ve malzeme dili ile ışık/gölge dengesi esas alınır. Tema benzerliği veya serbest yorum yeterli değildir.
-- **Kapsam:** Altı çekirdek ekran: Elentha ve Kragmir için Çanta, Büyük Örs ve Savaş Sonucu. Zafer ve yenilgi ayrı durumlardır; referans ID, halk, dil, ölçü ve oyun durumu kabul matrisiyle eşleştirilir. Gerekli dekoratif arayüz varlıkları ve sunum mimarisi iyileştirilebilir; başarılı varlıklar gereksiz yere yeniden üretilmez. Korant'ın özgün sahneleri, karakterleri, armaları/sancakları/rozetleri, isimleri, hikâyesi, halk kimlikleri, mevcut oyun mekanikleri ve açılış müziği korunur. Menüleri tam ekrana yayma.
-- **Gemini desteği:** Bu teslim için altı ekranla sınırlı, ZIP üzerinden arayüz mimarisi, gerektiğinde dekoratif varlık ve uygulanabilir HTML/CSS önerisi. Eski ZIP talimatı çelişirse bu P35 kararı önceliklidir. Öneri ayrı teslimdir; Gemini'nin GitHub yazma, oyun kaynağına uygulama, entegrasyon veya kabul yetkisi yoktur. V4.2'deki kalıcı rol ve sahiplik değişmez; Neon tek uygulama/entegrasyon sorumlusudur.
-- **Aday ve kanıt:** Dondurulmuş Rev3: `team-b/b3-dalga1-rev3` @ `0c20fbab08112530ac134fbd84b7d8a4697ba04e`. Bağımsız kabul bekleniyor. Codex mevcut adayın açık teknik doğrulamalarını sürdürür. Tasarım paftasında P35 ve öneri aynı oyun durumunda yan yana gösterilir; mockup, canlı oyun kanıtı değildir. Uygulanacak değişiklikler yeni adayda kanıtlanır; etkilenmeyen geçerli kanıtlar tekrar üretilmez.
-- **Kapılar:** Üç dalgada ekran başına en az 85/100, hedef 90/100; ortalama düşük ekranı telafi etmez. Rubrik, ağırlıklar ve zorunlu teknik kontroller aynen geçerlidir. Yeni pilot yok. Dalga 1 bağımsız kabulü olmadan Dalga 2 uygulaması, B2 bağımsız kabulü olmadan B3 entegrasyonu yok.
-
-| Rol | Dal/commit | Durum | Beklenen olay | Son checkpoint/kanıt | Sonraki komut |
-|---|---|---|---|---|---|
-| Neon | `team-b/integration` (belge-only) / `team-b/b3-dalga1-rev3` (`0c20fba`) | STANDBY (B2 birleşimi BLOKE — düzeltilmiş Codex Köz adayı + Opus mühürlü B2-01 adayı bekleniyor) / B3 Dalga 1 Rev3 donduruldu; bağımsız kabul bekleniyor | Düzeltilmiş ve yeniden doğrulanmış Codex H1 Köz adayı + Opus mühürlü B2-01 aday SHA'sı (`team-b/opus-balance`) | `e24f778` (v2, GPT teknik ön kabulü), `70f068e` (v3: Gemini 2-paket entegrasyonu, EN `AKÇE→GOLD`, `94/94` SHA OK), `516f610` eski kanıtları korundu | Düzeltilmiş Codex Köz adayı ve Opus mühürlü B2-01 adayı gelmeden B2 birleşimini başlatma; B3 çekirdek bağımsız kabulü olmadan Dalga 2'ye geçme; B2 kabulü öncesi B3'ü ana dala birleştirme |
-| Opus | `team-b/opus-balance` (`bddae7a`; `B2-A8 + KUR3 + motor v92` sürüyor) | **RUNNING (NI-2a `0c24d83` alındı; mühürlü aday hazırlanıyor)** | `B2-A8` + `KUR3` + `B2-A9` → R28/R29 + PvE/Avcı/boss/grup/1024 replay → mühürlü B2-01 aday SHA | `bddae7a` (K12 analizi, motor v92, `B2-A8 + KUR3`, replay `1024/1024`) | Geliştirici doğrulamasını tamamlayıp mühürlü B2-01 aday SHA'yı yayımla |
-| Codex | `team-b/codex-economy` (`516f610`/`c3e0bed` korundu — **DÜZELTME GEREKLİ**, GitHub #2) | **REVISION_REQUIRED (Dot kesin ürün kararı — `516f610` doğrudan birleşime hazır DEĞİL)** | `516f610` ve eski kanıtları koruyarak ayrı düzeltme adayında azalan getiriyi geçerli katkı aralığının tamamına uygulama + eşik geçişi testi + etkilenen H1 geliştirici kapılarının yeniden doğrulaması | GitHub #2 Dot kararı (`katki.js` `KATKI.lo` altı/geçişi düzeltmesi; yalnız metin değişikliği yetmez; H1=0,30, kabul bantları, 16×64 ve gizli holdout değişmez); hedefli sahiplik `katki.js`/`modes.js`/`state.js`/`test/pve/b2_h1_contract.test.mjs` korunur | Ayrı düzeltme adayını ve yeniden doğrulanmış ham kanıtlarını yayımla |
-| Sonnet (Opus alt ajanı; ayrı kullanıcı oturumu yok) | `claude/opus-55-developer-prep-5qkdws` (`c92b0b4`) | ACCEPT (B1) / STANDBY (B2) | Opus + düzeltilmiş Codex birleşik dondurulmuş aday SHA + `0c24d83` + ikame holdout (`ba30599b...71f75`) + **Köz H1 `16×64 = 1.024` yörünge** (birim=blok, gizli tohumlar) | `docs/B1_KAPANIS_6854423_DENETIMI.md` (`c92b0b4`), `SHA256_KANIT.txt` 12/12 OK | Birleşik aday SHA'sı dondurulana kadar başlatılmaz |
-
-## ŞİMDİ UYANDIRILACAK OTURUMLAR
-- **Opus** (`team-b/opus-balance`, **RUNNING**): `bddae7a` üzerinden B2-01 geliştirici doğrulamasını tamamlayıp mühürlü aday SHA'yı yayımla.
-- **Codex** (`team-b/codex-economy`, **REVISION_REQUIRED**): GitHub #2 Dot kesin kararı gereği `516f610` ve eski kanıtları koruyarak ayrı düzeltme adayında geçerli katkı aralığının tamamında azalan getiri + eşik geçişi testi + etkilenen H1 geliştirici kapılarını yeniden doğrula.
-- *(**Neon** `team-b/b3-dalga1` `70f068e` v3 adayını yayımladı; düzeltilmiş Codex Köz adayı ve Opus mühürlü B2-01 adayı gelmeden B2 birleşimi başlatılmaz; B2 erken kapatılmaz.)*
-
-## B4 → B5 izin kaydı
-- B4 teknik kabul SHA / Yapıt / geri bildirim: Henüz başlamadı
-- `WAIT_USER_B5` / kullanıcının açık "B5'e geç" komutu ve tarih: **`b5_permission: false`** — B4 tamamlandıktan sonra ekip durur; kullanıcının açık **"B5'e geç"** komutu ve güncel B4 teknik kabulü olmadan B5 başlamaz.
-
-## Açık zorunlu kapılar
-- **B2 (ERKEN KABUL YOK — CODEX `516f610` DÜZELTME BEKLİYOR [GitHub #2], OPUS `bddae7a` SÜRÜYOR, TÜM BAĞIMSIZ KAPILAR AÇIK):** Karar belgeleri `B2_OLCUM_TANIMI_NI2.md` (`0c24d83`+`6f23ca0`) ve `B2_KOZ_URUN_KARARI_H1.md` (`H1 = 0,30`); ikame holdout `ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75` (`02835df`, tohumlar gizli). GitHub #2 Dot kararı gereği `516f610` doğrudan birleşime alınmaz; Codex ayrı düzeltme adayında geçerli katkı aralığının tamamında azalan getiri ve eşik geçişi testini düzeltip etkilenen H1 kapılarını yeniden doğrulayacaktır. Birleşimde Neon paket üretimi + **gerçek PostgreSQL dahil eksiksiz tam regresyon (0 atlama, RC=0)** çalıştıracak; ardından dondurulmuş birleşik SHA üzerinde R28/R29 ayrı `54×200`, 45 solo aktör hamlesi, PvE/Avcı/boss/grup, XP `40/36/32/28 ± 1`, **H1 bağımsız `16×64 = 1.024` doğrulaması** + 3 H1 kapısı + tüm aralık azalan getiri negatif kontrolü, +5 Örs/Muska, 1024 replay ve güvenlik sözleşmesi bağımsız kabulden geçecek.
-- **B3:** Dalga 1 Çekirdek Kapısı (`team-b/b3-dalga1` `e24f778` v2 GPT teknik ön kabulü; `70f068e` tarihsel v3; dondurulmuş güncel Rev3 `team-b/b3-dalga1-rev3` @ `0c20fba`; bağımsız çekirdek kabulü AÇIK) → Dalga 2 → Dalga 3; 108/108 (üç dalgada, Rev3 dahil, ekran başına `≥85/100`, hedef `90/100`, `RUBRIK.md`), 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon, 32 kapanış. (Dalga 2 kabul kapısı değişmez; B2 kabulü öncesi integration'a alınmaz.)
-- **B4:** Özel Yapıt (H-4 dahil), `sandbox_test.js` + `b0_rota_guncel.js` gerçek uçtan uca koşuları, ekip oynanabilirlik kabulü → `WAIT_USER_B5`.
-- **B5–B6:** Yalnız kullanıcının açık **"B5'e geç"** komutu sonrası.
-- **Kapsam Dışı:** Fiziksel Android ve iOS/Safari testleri (H-7) kullanıcı kararıyla tamamen **KAPSAM_DISI**dır (yapılmamıştır ve kabul engeli değildir).
-
-## Bağımsız karar ve kanıt devri
-- **B0:** `d2c80ddd39ad4111e647144ed78b75573396147c` (4.838.400 ölçüm + 1.088.640 turnuva sayacı, 320 ihlal: R28 1 / R29 319, 108/108 ham SHA doğrulandı) — **KAPANDI**, yeniden koşulmaz.
-- **B1:** `6854423463f18d4d544b8460b22f137935c41d5f` / Sonnet `c92b0b4b72c651fae004bff822f56007be89c23f` + GPT onayı — **KAPANDI**, yeniden açılmaz.
-- **Notlar (N1–N5):** `docs/B_KOORDINASYON/FAZ_KAPILARI.md` içinde kayıtlı; `1057/1057` doğrulanmadı; `sunucu_kip_uisavas.json` commit kimliği eksikliği not edildi; yeni kabul koşularında etkin girdi SHA, komut, ortam, tohum ve ham çıktı manifesti zorunludur.
+| Alan | Devralınan Kaynak / Dal | Tam SHA | Açık Kusurlar ve Kalan İşler |
+|---|---|---|---|
+| **B2 — Savaş Dengesi (Opus)** | `team-b/opus-balance` | Mühürlü B2-A15: `ca728f7f3fa24b56ac02e8caa11ed21af3eba9c0` *(teknik kabul almış DEĞİL)* · Devir başı: `c00ad7db17c1f572fb36dc49928e595a084d58d7` | R28 uzmanlık `1` (Sv50 Sur `54,6`), ilk hamle `1` (Sv39 `55,1`); R29 (`650M`: 5/7/1; `670M`: 30/17/2); `NI-3` Rehber metni; `pk-*` paket tazeliği |
+| **B2 — Ekonomi / Köz (Codex)** | `team-b/codex-economy` | Kaynak: `33982bff01aad4227860c38392795d9cd4610d2a` · Kanıt: `6e773152899264699884f5347c337ad31a7b2849` · Devir: `293528b9f66a38036508b3fa074b4b5a87c91675` | Sv65 Nadir `+7/+5` oranı `1,10616` (< `1,15`); ödeme eğrisi taramasını tekrarlama, ham katkı ayrımını izle; birleşik tam regresyon (gerçek PG) + holdout (tohum ayrılığı sağlanamazsa **`BLOCKED`**) |
+| **B3 — 108 Ekran, Grafik, Ses, Animasyon** | `team-b/b3-dalga1-rev3` + Drive `01_FABLE_ANA_SANAT_VE_P35_REFERANS` | `0c20fbab08112530ac134fbd84b7d8a4697ba04e` (`502/511` dosya) + V13 (`0f862584...`) + V14 (`6e119f0f...`) + 108 P35 (`f14c9326...`) | `511` dosya sınırı (`9` boş yuva), `bt.victory` (`ui-ses.js:150`/`audio.js:325-329`), `orient.js:149-151`, `sancak 667x375` Örs, Opus B3 ses/animasyon olayları, 3 dalga 108/108 (`≥85/100`, hedef `90/100`) |
+| **B4 — Performans ve Optimizasyon** | Fable yönetiminde | — | 667×375, CDP 4× CPU, 1.6Mbit/750kbit/150ms, `<10 sn` (ideal `<6 sn`), gerçek paket bütçesi |
+| **B5 — Oynanabilir Yapıt ve Uçtan Uca Doğrulama** | Fable yönetiminde | — | `H-4` (`uzanti_uyarla.py`, `dogrula.mjs` + N1), özel Yapıt, `sandbox_test.js` + `b0_rota_guncel.js` |
+| **B6 — Nihai Doğrulama ve Anahtar Teslim** | Fable yönetiminde | — | Dondurulmuş final SHA, final özel Yapıt, kaynak, Git bundle, SHA manifesti, kapanış matrisi, lisans şerhleri (`H-7` kapsam dışı) |
