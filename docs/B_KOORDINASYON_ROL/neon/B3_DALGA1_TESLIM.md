@@ -80,3 +80,34 @@
 - **Dalga 2 kabul kapısı değiştirilmemiştir; çekirdek bağımsız kabulü olmadan Dalga 2'ye geçilmez.**
 - **B3, B2 bağımsız kabulünden önce `team-b/integration` dalına birleştirilmez.**
 
+---
+
+## 6. B3 Dalga 1 Nihai Çekirdek Adayı (V1–V5 Seçici Birleşim · 12 Bağlam + Gerçek Zafer/Yenilgi)
+
+### 6.1. Gemini V5 Girdi Doğrulaması ve Seçici Entegrasyon Kararları
+- **Google Drive Dosya ID:** `1MtCPNS8diqSArW5_hcgfunpybvPqxGp8` (`18,2 MB`)
+- **ZIP SHA-256:** `038b7ef1fd4cd37e834fd22be8766b783540a9b10cb8bb5b6c1c4175dfdee2c1` (**OK** · iç `SHA256SUMS.txt` `33/33 OK`)
+- **Alınan 10 Seçili V5 Varlık → WebP (`oyun-son/img/p35/b3/*.webp`, `+222,4 KB`):**
+  - `Elentha/Kragmir_ic_kart_cerceve_v5_9slice.webp`
+  - `Elentha/Kragmir_zafer_cerceve_v5_9slice.webp`, `Elentha/Kragmir_yenilgi_cerceve_v5_9slice.webp`
+  - `Elentha/Kragmir_odul_karti_v5_9slice.webp`, `Ortak_yenilgi_karti_v5_9slice.webp`, `Ortak_buton_hero_v5_9slice.webp`
+- **Bilinçli Olarak Reddedilen / Korunan Öğeler:**
+  - Prosedürel `Elentha/Kragmir_ors_sahne_v5.png` ve `ors_donusum_yuvasi_v5.png` **alınmadı**; yerine mevcut gerçekçi boyalı `Ortak_ors_ocak_sahne_zemin.webp` + `Ortak_ors_malzeme/koruma_yuvasi.webp` korundu ve V5'in görünürlük avantajı (`--b3-ors-tint: 0.18 / 0.16`, alt perde `0.28`) ile birleştirildi.
+  - Mevcut yüksek kaliteli zafer arması (`var(--p25d-zafer)`), `Elentha/Kragmir_ana_cerceve_9slice_v2.webp` (`112 fill`), `kose_susu_v3` ve başlık arma şeritleri **korundu**.
+  - V5 CSS yamasındaki `667×375` 2-sütun `.ivacts` (3 satır taşma riski) ve `@media (orientation: portrait)` 1-sütun `.ors-wrap` (oyunun `orient.js` 90° döndürmesiyle çelişir) kuralları **doğrudan uygulanmadı**.
+- **Eklenen İyileştirmeler (`oyun-son/css/p35-kit.css`, `oyun-son/css/v32-p2340.css`):**
+  - Çanta penceresi kompakt boyut sınırına (`max-width: min(820px, ...)`, `max-height: min(440px, ...)`) alındı.
+  - Tüm düğmeler, filtre sekmeleri, üst toplu işlem düğmesi, Örs düğmeleri, savaş sonucu düğmeleri ve kapatma `.x` hedefleri **3 çözünürlüğün tamamında `≥44×44` CSS px** olarak doğrulandı; kelime içi bölünme (`word-break: keep-all; overflow-wrap: normal; hyphens: none`) engellendi.
+  - `v32-p2340.css:24` `#modal .box` kuralı `.p35` altında `.p25bres` hariç tutulacak biçimde daraltılarak V5 Zafer (`zafer_cerceve_v5`) ve Yenilgi (`yenilgi_cerceve_v5` + mat gümüş arma + sönük demir kartlar) ayrımı canlıya alındı (`?p35=0` tam geri alma korundu).
+
+### 6.2. 12 Bağlam (`3 Çözünürlük × 2 Halk × 2 Dil`) + Gerçek Zafer/Yenilgi Doğrulaması (Eski Kanıtlar Korundu)
+
+| Doğrulama | Kapsam | Sonuç | Kanıt |
+|---|---|---|---|
+| **Sancak + Ocak 12 Bağlam (`verify_v5_faction.js`)** | `880×406`, `667×375`, `412×915` × `sancak/ocak` × `TR/EN` + 4 gerçek Yenilgi (`1-25`) + 12 gerçek Zafer (`1-1`): `errs=[]`, `introLoaded=true`, `bodyActsOverlap=0`, `growActsOverlap=0`, tüm hedefler `≥44×44`, `zafer_cerceve_v5` ≠ `yenilgi_cerceve_v5`, EN `GOLD` + İngilizce başkent düğmeleri, `rollback={query:true, storage:true}` | **`12/12` bağlam doğrulandı** (`42` PNG + `2` JSON) | `b3_dalga1_kanit/v5_nihai_kanit/` |
+| **Örs 12 Kombinasyon (`b1_ors_12.js`)** | `2 halk × 3 çözünürlük × TR/EN` | **`12/12 allOk=true`** (`kaydirma=false`, `maxDikey=0`, `maxYatay=0`, `tap=true`) | `b3_dalga1_kanit/v5_ors_12/` (`12 PNG + 13 JSON`) |
+| **B1 Regresyon (`b1_dogrula.js`)** | Gerçek 1-1 zafer + başarım şeridi (`0` çakışma), zafer/yenilgi ezgi erken çıkış durdurma, Kragmir EN Çanta→Kuşan→Örs `+2` + kalıcılık | **`allOk=true`**, `errs=[]` | `b3_dalga1_kanit/v5_b1_reg/` |
+| **108 Ekran Kategorizasyon ve Sanat Planı** | 108 P35 referansı, `ic-mekan.js` 8 iç mekân, 6 kategori, 3 pilot adayı, Gemini kalan 102 ekran üretim organizasyonu | Hazır (bağımsız hazırlık; Dalga 2/Pilot canlı uygulama çekirdek kabulü bekler) | `docs/B_KOORDINASYON_ROL/neon/B3_108_EKRAN_KATEGORI_VE_SANAT_PLANI.md` |
+| **Kanıt Bütünlüğü** | Tüm v1 + v2 + v3 + v5 kanıt dosyaları | **`SHA256SUMS` 100% OK** | `b3_dalga1_kanit/SHA256SUMS` |
+
+
