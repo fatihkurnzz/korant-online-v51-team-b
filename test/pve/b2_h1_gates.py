@@ -103,9 +103,34 @@ def equipment(file):
                 in_band(v['ratio_ci95'],1.15,1.30) for v in result.values())}
 
 
+def exact_role_budget(file):
+    cells = defaultdict(dict)
+    budgets = defaultdict(set)
+    for row in read(file):
+        key = row['level'],row['stratum'],row['path'],row['tier'],row['faction']
+        k = row['k']
+        assert row['valid'] and k not in cells[key]
+        cells[key][k] = row['payUnits']/UNITS
+        budgets[key[:2]].add(tuple(row['cost'][x] for x in ('a','s','dust')))
+    assert {len(v) for v in budgets.values()} == {1}
+    grid = set(itertools.product((30,50,65),('standard4','rare7'),PATHS,range(4),('sancak','ocak')))
+    assert set(cells) == grid and {frozenset(v) for v in cells.values()} == {frozenset(range(8))}
+    path_pay = {path:mean(mean(v.values()) for key,v in cells.items() if key[2]==path) for path in PATHS}
+    by_level = {}
+    for L,group in sorted(budgets):
+        values = [mean(mean(v.values()) for key,v in cells.items() if key[:3]==(L,group,path)) for path in PATHS]
+        by_level[f'{L}/{group}'] = max(values)/min(values)
+    ratio = max(path_pay.values())/min(path_pay.values())
+    return {'n':sum(map(len,cells.values())), 'equal_budget_cells':len(budgets),
+            'pay_per_role':path_pay,'role_ratio':ratio,'role_ratio_by_level_stratum':by_level,
+            'role_pass':ratio<=1.50 and all(value<=1.50 for value in by_level.values()),
+            'role_tier_faction':{'/'.join(map(str,key)):mean(v.values()) for key,v in sorted(cells.items())}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gear',type=Path)
+    parser.add_argument('--equal',type=Path)
     parser.add_argument('--raids',type=Path)
     parser.add_argument('--economy',type=Path)
     parser.add_argument('--samples',type=int,default=8)
@@ -115,6 +140,8 @@ def main():
     out={}
     if args.gear:
         out['gear']=equipment(args.gear)
+    if args.equal:
+        out['equal_budget'] = exact_role_budget(args.equal)
     if args.raids:
         out['personal']=raid(args.raids,args.economy,args.samples)
         xp=json.loads((args.economy/'summary.json').read_bytes())

@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { kozPay, KOZ_WHOLE_UNITS } from '../../oyun-son/shared/katki.js';
 
 const root=process.argv[2];
+const manifest=JSON.parse(readFileSync(join(root,'manifest.json')));
+const expected=manifest.battles_per_snapshot;
+assert(Number.isInteger(expected)&&expected>=3);
 const hash=s=>createHash('sha256').update(s).digest('hex');
 for (const label of readdirSync(root).filter(name=>/^\d+-/.test(name)).sort()) {
   const file=join(root,label,'raw.jsonl');
@@ -16,8 +19,12 @@ for (const label of readdirSync(root).filter(name=>/^\d+-/.test(name)).sort()) {
   assert.equal(days.length,18);
   let units=0, campaign=0, old=0, wars=0;
   for (const day of days) {
-    assert.equal(day.savas.length,64);
-    const scores=day.savas.map(b=>kozPay(b).payUnits);
+    assert.equal(day.savas.length,expected);
+    const scores=day.savas.map(b=>{
+      const units=kozPay(b).payUnits;
+      if(b.payUnits!==undefined) assert.equal(b.payUnits,units);
+      return units;
+    });
     units+=scores.reduce((a,b)=>a+b,0)*3/scores.length;
     campaign+=scores[0]+scores[1]+scores[2];
     old+=3*day.savas.reduce((a,b)=>a+b.eski,0)/scores.length;

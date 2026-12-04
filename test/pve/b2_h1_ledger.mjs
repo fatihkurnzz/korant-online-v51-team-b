@@ -72,7 +72,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
   }
 
   async function monthlyArena(M,at,day,fight,external) {
-    if ((p.monthly?.q?.arena??0)>=50) return;
+    if ((p.monthly?.q?.arena??0)>=50 && (p.monthly?.q?.dailyBonus??0)>=20) return;
     const store=new M.MemoryStore(), {id}=await store.create('focus',p);
     const act=(pid,action)=>M.dispatch(store,pid,action,{now:at,rand:M.rng(seedOffset+1000000+day),bots:false,dev:false});
     for(let i=0;i<3;i++) {
@@ -91,15 +91,18 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
   }
 
   function monthlyWorkshop(M,run){
-    const needed=(id,n)=>((p.monthly?.q?.[id])??0)<n;
+    const monthly=(id,n)=>((p.monthly?.q?.[id])??0)<n;
+    const daily=(id,n)=>monthly('dailyBonus',20)&&((p.daily?.q?.[id])??0)<n;
     const shop=merchantStock(p);
-    for (let i=0;i<5 && (needed('up',80)||needed('break',120));i++) {
+    const needUp=()=>monthly('up',80)||daily('up',3);
+    const needBreak=()=>monthly('break',120)||daily('break',5);
+    for (let i=0;i<5 && (needUp()||needBreak());i++) {
       const stock=shop[i%shop.length];
       if (p.akce<stock.price+2000 || npcLeft(p,stock.id)<1) break;
       const purchase=run('h1_workshop_buy',{type:'npc.buy',id:stock.id});
       const item=p.items.find(it=>it.id===purchase.item);
       const g=M.stoneGrade(item);
-      if (needed('up',80) && p.stones[g]>=M.UP_STONES[item.p] && p.akce>=M.upFee(item,p)+1000)
+      if (needUp() && p.stones[g]>=M.UP_STONES[item.p] && p.akce>=M.upFee(item,p)+1000)
         run('h1_workshop_upgrade',{type:'anvil.upgrade',id:item.id});
       run('h1_workshop_sell',{type:'item.sell',ids:[item.id]});
     }
@@ -189,7 +192,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
       otherFeatures.akin_attempted++;
       fight('akin',{},600000+day*200,true);
     }
-    if (p.lvl>=M.UNLOCK.depth && p.lvl>=55 && day%2===0) {
+    if (p.lvl>=M.UNLOCK.depth && p.lvl>=55 && (scenario!=='low' || day%2===0)) {
       for (let i=0;i<4 && p.depth<M.CLIMB.floors && p.energy>=M.CLIMB.energy && M.farmRuns(p)<70;i++) {
         otherFeatures.depth_attempted++;
         if (!fight('depth',{},800000+day*200+i)) break;
@@ -203,6 +206,10 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     if (scenario!=='low' && p.lvl===65) {
       await monthlyArena(M,startAt,day,fight,external);
       monthlyWorkshop(M,run);
+      const boss='1-25';
+      if ((p.monthly?.q?.dailyBonus??0)<20 && !(p.daily?.q?.boss)
+          && p.stages[boss] && p.energy>=M.stageDef(boss).energy && M.farmRuns(p)<70)
+        fight('stage',{stage:boss},1050000+day);
     }
     if (scenario!=='low' && p.lvl>=60 && day%14===0) {
       const close=await nobet(M,startAt,day,external);
@@ -215,7 +222,7 @@ export function createLedger({root,p,path,tier,seedOffset,race}) {
     write({day,at:startAt,path,tier,race,scenario,seed:seedOffset,rules:model,
       source:{...values},spent:{...costs},balance:p.embers??0,
       personalUnits:fraction,fracUnits:fraction%1024000,first,reached:{...reached},
-      supply:{akce:p.akce,stones:p.stones,charms:p.charms},monthlyProgress:{...(p.monthly?.q??{})},features:{...otherFeatures},events});
+      supply:{akce:p.akce,stones:p.stones,charms:p.charms},monthlyProgress:{...(p.monthly?.q??{})},depth:p.depth,features:{...otherFeatures},events});
     events=[];
   }
   return {mark,trace,day};
