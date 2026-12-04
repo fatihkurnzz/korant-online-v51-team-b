@@ -92,7 +92,7 @@ export function katkiSink() {
 }
 
 /** Azalan verimli (içbükey) katkı bonusu, yuvarlamasız (binde Köz). Yalnız katkı puanına bağlıdır; puanla artar, her ek puanın
- *  getirisi azalır, bonusCap'e yalnız yaklaşır. test/pve/koz_ayar.py bonusHam ile aynı işlem sırası. */
+ *  getirisi azalır, bonusCap'e yalnız yaklaşır. */
 export function kozBonusHam(sc, K = KATKI) {
   const x = Math.max(0, sc - K.lo);
   return K.bonusCap * -Math.expm1(-x / K.kap);
@@ -115,7 +115,6 @@ export function kozPay(r, K = KATKI) {
   const bonus = bonusUnits / KOZ_MILLI_UNITS;
   return { ok: true, why: null, sc: +sc.toFixed(4), d: +d.toFixed(4), sup: +sup.toFixed(4), parts, effR: +effR.toFixed(3), base: K.base, bonus, pay: payUnits / KOZ_MILLI_UNITS, payUnits };
 }
-
 
 // Eski kayıt kozp'yi binde saklar. kozr yalnız bir bindenin altındaki kalandır.
 export function kozCredit(legacyMilli, remainder, payUnits) {
