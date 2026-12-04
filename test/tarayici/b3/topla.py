@@ -25,6 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('runs', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--partial', action='store_true', help='Package only completed context shards')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     runs = args.runs.resolve()
@@ -33,10 +34,13 @@ def main():
     expected_states = {'bag', 'anvil', 'win', 'loss', 'win-continue', 'bag-notice', 'rollback-query', 'rollback-storage'}
     all_cases, metadata, deltas = [], None, []
     scopes = itertools.product(('sancak', 'ocak'), ('880x406', '667x375', '412x915'), ('tr', 'en'))
-    written = []
+    written, missing = [], []
     for faction, viewport, language in scopes:
         tag = f'{faction}-{viewport}-{language}'
         folder = runs / tag
+        if args.partial and not (runs / f'{tag}.exit').is_file():
+            missing.append(tag)
+            continue
         summary = json.loads((folder / 'summary.json').read_bytes())
         if metadata is None:
             metadata = summary['metadata']
@@ -72,11 +76,12 @@ def main():
         if 'delta' in summary:
             deltas.append(summary['delta'])
     if deltas:
-        assert len(deltas) == 12
+        assert len(deltas) == 12 - len(missing)
         assert len({(d['baseline'], d['sameRunner']) for d in deltas}) == 1
+    assert all_cases, 'No completed context shards'
     result = {
         'metadata': metadata, 'mainContexts': 12, 'mainMeasurements': 36, 'selected': len(all_cases),
-        'passed': sum(r['ok'] for r in all_cases), 'cases': all_cases,
+        'passed': sum(r['ok'] for r in all_cases), 'missingContexts': missing, 'cases': all_cases,
     }
     if deltas:
         result['delta'] = {**deltas[0], 'cases': [case for d in deltas for case in d['cases']]}
