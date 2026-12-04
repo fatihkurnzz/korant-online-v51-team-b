@@ -126,7 +126,13 @@ hooks.icmWin = (win, W) => {
   icmKur(win, tur, fr);
   const M = MEKAN[tur], st = (k, v) => fr.style.setProperty(k, v, 'important');
   if (M.alt) { st('top', 'auto'); st('bottom', 'max(8px, var(--sab, 0px))'); st('height', `calc(${M.alt}% - 12px)`); st('transform', 'translate(-50%, 0)'); }
-  else { const w = `max(${M.pan}%, min(${M.min || 0}px, 100% - 16px))`; st('left', 'max(8px, var(--sal, 0px))'); st('width', w); st('max-width', w); st('transform', 'translate(0, -50%)'); }
+  else {
+    const w = `max(${M.pan}%, min(${M.min || 0}px, 100% - 16px))`;
+    const sagOrs = tur === 'ors' && document.documentElement.classList.contains('p35') && document.documentElement.dataset.faction === 'sancak';
+    if (sagOrs) { st('left', 'auto'); st('right', 'max(8px, var(--sar, 0px))'); }
+    else { st('left', 'max(8px, var(--sal, 0px))'); st('right', 'auto'); }
+    st('width', w); st('max-width', w); st('transform', 'translate(0, -50%)');
+  }
   fr.querySelector('header .x:not(.bk)')?.insertAdjacentHTML('beforebegin', gozHtml);
 };
 /** Pencere kapanırken (ui-core.js closeWin): mekân sahnesi GECIS_MS içinde solarak haritaya döner. */
