@@ -169,3 +169,27 @@ Ham: `kanit/k11_crn_ham.tar.gz`. Tablo B2-A5 (`aday/B2-A5_uzman_n200.json`), don
   gözetir. Geçici kopya, r28 N=50 OFF 380000000: ilk hamle Sv12 45,6→49,9 · Sv24 45,3→48,9 · Sv26 46,9→49,4 · Sv50 47,3→49,6.
   Uzmanlık skorları kayar → yeniden kalibrasyon (B2-A12). v92 replay (K12+K13) 1024/1024 eşit.
 - B2-A1 (K2 için kıyas kuralı değişikliği) ile fark: kural (aşırı hasar kıyası) aynen korunur, yalnız oto değerlemesi simetrik yapılır.
+
+## K14 · Aday B2-A12 (v92: K12 + K13) — geliştirici doğrulaması
+- **Tablo:** v92 (K12 + K13) altında B2-A10+KUR92'den iki bağımsız N=200 inceltme (OFF 411000000 / 421000000; satır farkı ort. 0,0082,
+  en çok 0,061) ortalaması (`aday/B2-A12_uzman_v92_ort.json`) + KURJ freni Sv12–65 (N=40, OFF 431000000, `aday/B2-A12_kurulum_v92_12_65.json`).
+  Fren tavanı `cap 0,2`, `wq 0,35`, `wc 0,3`, `ww 0` korundu; Rehber metni değişmedi.
+- **R28 örneklem dışı N=200, OFF 441000000 (dondurulmuş 0c24d83):** sert **0**, uzmanlık 1 (Sv51 Boran 57,1; sınır 57), tercih dışı 181,
+  ilk hamle **48,6–54,1** (54/54), beraberlik ≤%0,3. Sv51 bağımsız tohumla (OFF 445000000, N=200): Boran std 53,9 / nadir 51,6, ihlal 0 →
+  57,1 tohum kümesi gürültüsü (K11); hedefli düzeltme yapılmadı (aşırı uyum olurdu).
+- **PvE değişmezliği** (`test/pve/dogrula.sh`, taban = 0dd53d9 shared [v91, özgün tablo], aday = çalışma ağacı): stage, tier, depth, kule,
+  seal, rift, well (Avcı Seferi), baskın (Dünya Baskını/boss), clanboss, merdiven kule, akın → kök yolu ve süre alanı dışında **birebir aynı**.
+- **Grup** (`test/pve/grup_rol.mjs`, N=100, OFF 7300000): aday ile taban 56/56 satır bayt bayt aynı (rol 42/56, taraf 50/56 — B1 tabanının
+  kendi durumu; B2-01 grup savaşlarına dokunmaz: `duelM` yalnız soloPvp).
+- **Eski kayıtlar:** `test/uyum/replay_kayit.mjs` 1024/1024 eşit (v92).
+- **Tam regresyon** `test/calistir.sh` (aday ağacı): 36 GEÇTİ, 1 KALDI = paket tazeliği (battle.js/meydan-denge.js değişti; `pk-*` bu dalda
+  üretilmez). Commit edilmeyen kopyada `NODE_PATH=<esbuild 0.28.2, acorn, acorn-walk> node tools/paket/paketle.mjs` → `paket_taze` GEÇTİ;
+  birleşimde Neon paketleri tazeler.
+- **İşlem hatası (kayıt):** ilk `calistir.sh` ve ilk `grup_rol` koşusu arka plan kabuğunda yanlış dizinde (ana depo, v91) çalıştı; bu iki
+  sonuç geçersiz sayıldı ve doğru ağaçta yeniden koşuldu (yukarıdaki değerler yeniden koşudan).
+- **R29 geliştirici ölçümü** (`OLCUM=1 N=100 NT=10`, OFF 450000000; dondurulmuş koşucu): sert **55** (B0: 210), uzmanlık **16** (B0: 108),
+  ilk hamle 1 dışı (Sv36 55,2), beraberlik ≤%0,4. Sert hücreler Sv34–40 ve Sv55–61'de, standart katman, seçili meta kurulumlar arasında:
+  Nişancı:offense > Alaz/Otacı/Bozan/Yaran, Sur:offense > Otacı:alt, Otacı:alt < Boran/Bozan:alt.
+- **Kök (K15):** KUR freni bir kurulumu OLAĞAN rakiplere karşı ORTALAMADA eşitler (ör. Sv60 Nişancı:offense 82,5 → 51,1; Sv36 Otacı:alt
+  71,8 → 42,1) — ama R29 kapısı seçili kurulumların İKİLİ eşleşmesidir; kurulum başına tek fren + uzmanlık çifti X'i ikisini birden
+  karşılayamaz. Gerekli: kurulum×rakip uzmanlığı düzeyinde (aşağı yönlü, tavanlı) fren; olağan×olağan eşleşmede sıfır (R28 değişmez).
