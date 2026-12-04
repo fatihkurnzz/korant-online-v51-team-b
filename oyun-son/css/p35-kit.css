@@ -530,3 +530,330 @@ html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25b.on {
   filter: drop-shadow(var(--b3-def-glow));
 }
 
+/* ==========================================================================
+   KORANT ONLINE V51 — B3 DALGA 2 & DALGA 3 + 3 PİLOT PROTOTİPİ TASARIM KİTİ
+   Kapsam: 6 Onaylı Kayıpsız WebP + 24 Onaylı Dalga 2-3 WebP · Han / Oyuncu
+   Pazarı / Karakter Pilotları · Kalan 102 Ekran Ortak & Özgün Stiller
+   Tam geri alınabilir: yalnız html.p35[data-faction] altında etkin (?p35=0 ok)
+   ========================================================================== */
+
+/* 1. Ortak & Halk Token'ları (6 Kayıpsız WebP + 24 Dalga 2-3 WebP) */
+html.p35[data-faction] {
+  --b3-prog-track: url("../img/p35/b3/Ortak_ilerleme_ray_9slice.webp");
+  --b3-prog-fill: url("../img/p35/b3/Ortak_ilerleme_dolgu_altin_9slice.webp");
+  --b3-skill-on: url("../img/p35/b3/d2/Ortak_yetenek_dugum_aktif_v2.webp");
+  --b3-skill-off: url("../img/p35/b3/d2/Ortak_yetenek_dugum_kilitli_v2.webp");
+  --b3-pve-boss: url("../img/p35/b3/d2/Ortak_pve_boss_dugum_cerceve.webp");
+  --b3-dialog-9s: url("../img/p35/b3/d2/Ortak_diyalog_kutusu_9slice.webp");
+  --b3-mail-parch: url("../img/p35/b3/d2/Ortak_posta_parsomen_v2.webp");
+  --b3-guide-parch: url("../img/p35/b3/d2/Ortak_rehber_parsomen_v2.webp");
+  --b3-wave-badge: url("../img/p35/b3/d2/Ortak_savas_dalga_rozeti.webp");
+  --b3-srv-panel: url("../img/p35/b3/d2/Ortak_sunucu_paneli_9slice_v2.webp");
+  --b3-srv-row: url("../img/p35/b3/d2/Ortak_sunucu_satir_normal.webp");
+  --b3-srv-row-on: url("../img/p35/b3/d2/Ortak_sunucu_satir_secili.webp");
+}
+html.p35[data-faction="sancak"] {
+  --b3-row-9s: url("../img/p35/b3/Elentha_liste_satir_9slice.webp");
+  --b3-head-compact: url("../img/p35/b3/Elentha_kompakt_baslik_9slice.webp");
+  --b3-hud-bar: url("../img/p35/b3/d2/Elentha_yetenek_seridi_9slice_v2.webp");
+  --b3-d2-accent: #e5c372;
+  --b3-d2-surface: rgba(14, 24, 44, 0.86);
+  --b3-d2-glow: rgba(96, 152, 232, 0.28);
+}
+html.p35[data-faction="ocak"] {
+  --b3-row-9s: url("../img/p35/b3/Kragmir_liste_satir_9slice.webp");
+  --b3-head-compact: url("../img/p35/b3/Kragmir_kompakt_baslik_9slice.webp");
+  --b3-hud-bar: url("../img/p35/b3/d2/Kragmir_yetenek_seridi_9slice_v2.webp");
+  --b3-d2-accent: #e59a58;
+  --b3-d2-surface: rgba(30, 14, 14, 0.88);
+  --b3-d2-glow: rgba(212, 82, 42, 0.28);
+}
+
+/* 2. Ortak 9-Slice Bileşenleri: Liste Satırı, İlerleme Çubuğu, Kompakt Başlık */
+html.p35[data-faction] #win .row,
+html.p35[data-faction] #win .ach-card,
+html.p35[data-faction] #win .rk-row,
+html.p35[data-faction] #win .hall-row {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-row-9s);
+  border-image-slice: 18 28 18 28 fill;
+  border-image-width: 8px 12px;
+  border-image-repeat: stretch;
+  background: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+}
+
+/* İlerleme çubuğu: tam genişlik ray + yüzdeyle clip/width dolgu (%0 görünmez, min-width sapması yok) */
+html.p35[data-faction] :is(#win, #modal) :is(.bar, .prog, .ach-bar, .sea-bar, .raid-bar) {
+  border: 4px solid transparent;
+  border-image-source: var(--b3-prog-track);
+  border-image-slice: 8 16 8 16 fill;
+  border-image-width: 4px 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+  overflow: hidden;
+  min-height: 12px;
+}
+html.p35[data-faction] :is(#win, #modal) :is(.bar, .prog, .ach-bar, .sea-bar, .raid-bar) > :is(i, b, span, .fill) {
+  border-image-source: var(--b3-prog-fill);
+  border-image-slice: 8 16 8 16 fill;
+  border-image-width: 3px 6px;
+  border-image-repeat: stretch;
+  min-width: 0;
+}
+html.p35[data-faction] :is(#win, #modal) :is(.bar, .prog, .ach-bar, .sea-bar, .raid-bar) > :is(i, b, span, .fill)[style*="width:0"],
+html.p35[data-faction] :is(#win, #modal) :is(.bar, .prog, .ach-bar, .sea-bar, .raid-bar) > :is(i, b, span, .fill)[style*="width: 0"] {
+  opacity: 0;
+}
+
+/* Kompakt başlık şeridi: kaynak TRBL 16/64/16/64 sabit, hedef dilim dar ekranda ölçekli */
+html.p35[data-faction] #win[data-compact="true"] header,
+html.p35[data-faction] .korant-modal .kb-top {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-head-compact);
+  border-image-slice: 16 64 16 64 fill;
+  border-image-width: 10px 32px;
+  border-image-repeat: stretch;
+  background: transparent;
+}
+
+/* ==========================================================================
+   3. PİLOT-1: HAN (P35-029 Elentha / P35-030 Kragmir · İç Mekân pan: 46%)
+   Özgün şömine/fener/NPC sahnesi ve "Mekânı gör" (.icm-goz) %100 korunur.
+   ========================================================================== */
+html.p35[data-faction] .korant-modal-tavern .kb-pan,
+html.p35[data-faction] .korant-modal-stable .kb-pan,
+html.p35[data-faction] .korant-modal-monument .kb-pan {
+  border: 14px solid transparent;
+  border-image-source: var(--b3-panel-9s);
+  border-image-slice: 112 fill;
+  border-image-width: 18px;
+  border-image-repeat: stretch;
+  background: var(--b3-d2-surface) padding-box;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.82), 0 0 18px var(--b3-d2-glow);
+}
+html.p35[data-faction] .korant-modal-tavern .kh-hanci {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+  padding: 6px 8px;
+}
+html.p35[data-faction] .korant-modal-tavern .kh-card {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-row-9s);
+  border-image-slice: 18 28 18 28 fill;
+  border-image-width: 8px 12px;
+  border-image-repeat: stretch;
+  background: transparent;
+  gap: 8px;
+  padding: 6px 8px;
+  align-items: center;
+}
+html.p35[data-faction] .korant-modal-tavern .kh-card.on {
+  box-shadow: 0 0 0 1px var(--b3-d2-accent), 0 0 14px var(--b3-d2-glow);
+}
+html.p35[data-faction] .korant-modal-tavern .kh-tx h3 {
+  color: var(--b3-d2-accent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+}
+html.p35[data-faction] .korant-modal-tavern .kb-btn,
+html.p35[data-faction] .korant-modal-stable .kb-btn,
+html.p35[data-faction] .korant-modal-monument .kb-btn,
+html.p35[data-faction] .korant-modal .kb-top button {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+html.p35[data-faction] .korant-modal-tavern .kb-kapat,
+html.p35[data-faction] .korant-modal-stable .kb-kapat,
+html.p35[data-faction] .korant-modal-monument .kb-kapat {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+/* ==========================================================================
+   4. PİLOT-2: OYUNCU PAZARI (P35-067 Elentha / P35-068 Kragmir · Şehir Üstü)
+   Şehir arka planı korunur; kompakt filtre, 9-slice ilan kartı, >=44×44 CTA
+   ========================================================================== */
+html.p35[data-faction] #win .pz-sub {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+html.p35[data-faction] #win .pz-sub button {
+  min-height: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 5px solid transparent;
+  border-image-source: var(--b3-tab-off);
+  border-image-slice: 14 22 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  background: transparent;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+html.p35[data-faction] #win .pz-sub button.on {
+  border-image-source: var(--b3-tab-on);
+  color: #fff8e6;
+  font-weight: 700;
+}
+html.p35[data-faction] #win .pz-filters {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+  padding: 4px 6px;
+}
+html.p35[data-faction] #win .pz-filters .pz-sel,
+html.p35[data-faction] #win .pz-filters #pzq {
+  min-height: 36px;
+  background: rgba(8, 12, 20, 0.82);
+  border: 1px solid rgba(212, 180, 114, 0.36);
+  color: #f4ead6;
+  border-radius: 4px;
+}
+html.p35[data-faction] #win .pz-card {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+html.p35[data-faction] #win .pz-card.g1 { box-shadow: inset 0 0 0 1px rgba(90, 168, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.45); }
+html.p35[data-faction] #win .pz-card.g2 { box-shadow: inset 0 0 0 1px rgba(242, 196, 86, 0.65), 0 4px 16px rgba(242, 196, 86, 0.16); }
+html.p35[data-faction] #win .pz-card .btn,
+html.p35[data-faction] #win .pz-sellbox .btn,
+html.p35[data-faction] #win .pz-range button {
+  min-height: 44px;
+  min-width: 44px;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+html.p35[data-faction] #win .pz-sellbox {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-row-9s);
+  border-image-slice: 18 28 18 28 fill;
+  border-image-width: 8px 12px;
+  border-image-repeat: stretch;
+  background: transparent;
+}
+
+/* ==========================================================================
+   5. PİLOT-3: KARAKTER (P35-041/042) + YETENEKLER AĞACI (P35-107/108)
+   10 ekipman yuvası, stat kartları, 192x192 şeffaf merkezli v2 yetenek düğümü
+   ========================================================================== */
+html.p35[data-faction] #win .kx-card,
+html.p35[data-faction] #win .kx-stats,
+html.p35[data-faction] #win .kx-bag {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+}
+html.p35[data-faction] #win .kx-slot.sel {
+  position: relative;
+}
+html.p35[data-faction] #win .kx-slot.sel::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--b3-slot-sel) center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+html.p35[data-faction] #win .kx-plus,
+html.p35[data-faction] #win .kx-rot,
+html.p35[data-faction] #win .kx-ftabs button,
+html.p35[data-faction] #win .kx-reset {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Yetenekler Ağacı (P35-107/108): Devam06 Rev1 v2 şeffaf merkezli düğüm çerçeveleri */
+html.p35[data-faction] #win .yt-n {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--b3-skill-on) center / 100% 100% no-repeat;
+  border-color: transparent;
+}
+html.p35[data-faction] #win .yt-n.lock {
+  background-image: var(--b3-skill-off);
+}
+html.p35[data-faction] #win .yt-n.sel {
+  box-shadow: 0 0 14px var(--b3-d2-accent);
+}
+html.p35[data-faction] #win .yt-det {
+  border: 6px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+}
+html.p35[data-faction] #win .yt-btn,
+html.p35[data-faction] #win .yt-cls,
+html.p35[data-faction] #win .yt-bb {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ==========================================================================
+   6. KALAN DALGA 2 & DALGA 3 EKRAN GRUPLARI (Parşömen, Diyalog, PvE, Savaş)
+   ========================================================================== */
+/* Posta & Ansiklopedi parşömen yüzeyleri (süs metni örtmez) */
+html.p35[data-faction] #win[data-scr="posta"] .mail-read,
+html.p35[data-faction] #win .rehber-body {
+  background: var(--b3-guide-parch) center / 100% 100% no-repeat;
+  color: #24180c;
+  padding: 14px 18px;
+}
+/* NPC / Öğretici alt diyalog kutusu (TRBL 32/48/32/48) */
+html.p35[data-faction] .tut-box,
+html.p35[data-faction] .yashka-dlg {
+  border: 10px solid transparent;
+  border-image-source: var(--b3-dialog-9s);
+  border-image-slice: 32 48 32 48 fill;
+  border-image-width: 14px 20px;
+  border-image-repeat: stretch;
+  background: transparent;
+}
+/* PvE Boss düğümü */
+html.p35[data-faction] #win .pve-st.boss {
+  background-image: var(--b3-pve-boss);
+  background-size: 100% 100%;
+  background-position: center;
+}
+/* Genel 44×44 etkileşim ve kelime bölünme koruması (tüm kalan Dalga 2-3 pencereleri) */
+html.p35[data-faction] #win .mbtns .btn,
+html.p35[data-faction] #win .tabs button,
+html.p35[data-faction] #win .sub button,
+html.p35[data-faction] #win > .frame > header .x {
+  min-height: 44px;
+  min-width: 44px;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
