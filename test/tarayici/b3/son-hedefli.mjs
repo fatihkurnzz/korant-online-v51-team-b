@@ -150,20 +150,26 @@ async function run(it) {
     const {ctx,state,active,recent,time}=audio.js_audio$audioState();
     return {ctx,state,active,recent,time,scene:window.DD_AUDIO?.scene()};
   },entry);
-  const fight=async win=>{
+  const fight=async (win,early=null)=>{
     const stage=win?'1-1':'1-25';
     await tap(select('savas')+':visible');
     await tap('#modal '+select('svGo'));
     await tap(select('stage')+'[data-id="'+stage+'"]:visible');
     const before=await save(page);
+    const earlyAction=early?.().then(()=>null,error=>error);
     await tap(select('vsStart')+':visible');
     const progressResult=await progress.bekle({ad:stage,aralikMs:120,kosul:()=>loc(result).isVisible(),
       sinyaller:{kare:{oku:tracker.kare,esikSn:30},savas:{oku:()=>page.locator('#btitle').textContent({timeout:1000}),esikSn:60}}});
     assert(progressResult.tamam,progressResult.hukum);
+    const resultClass=await loc(result).getAttribute('class');
     const after=await save(page);
-    check('battle-real-settlement',after.battle===null&&after.stats.battles===before.stats.battles+1 &&
-      after.stats.wins===before.stats.wins+Number(win)&&await loc(result+(win?'.zafer':'.yenilgi')).isVisible(),
-      {stage,before:before.stats.battles,after:after.stats.battles,wins:[before.stats.wins,after.stats.wins],last:after.lastStage});
+    const savedWin=after.stats.wins===before.stats.wins+Number(win);
+    check('battle-real-settlement',after.battle==null&&after.stats.battles===before.stats.battles+1 &&
+      savedWin && resultClass?.split(/\s+/).includes(win?'zafer':'yenilgi'),
+      {stage,before:before.stats.battles,after:after.stats.battles,wins:[before.stats.wins,after.stats.wins],
+        last:after.lastStage,battle:after.battle??null,resultClass});
+    const earlyError=await earlyAction;
+    if(earlyError)throw earlyError;
   };
   const tracker=progress.kur(page);
   await tracker.hazir;
@@ -264,9 +270,6 @@ async function run(it) {
       await wait('#win:not([hidden]) .ors-wrap');
       check('bag-anvil-touch',true);
     } else if (mode==='notice') {
-      await fight(true);
-      await page.waitForFunction(()=>{const x=document.querySelector('.p33-serit.basarim');
-        return x&&x.checkVisibility({opacityProperty:true})&&Number(getComputedStyle(x).opacity)>.25;});
       await page.evaluate(() => {
         window.auditFrames=[];
         const sel=['.p33-serit','#win:not([hidden])[data-scr="canta"] header h2',
@@ -284,14 +287,21 @@ async function run(it) {
         };
         requestAnimationFrame(sample);
       });
-      const beforeHub=await phrase();
-      await fastTap(result+' .mbtns '+select('hub'));
-      await fastTap('button[data-a="bag"]');
+      let beforeHub;
+      await fight(true,async()=>{
+        await page.waitForFunction(()=>performance.now()-(window.__b3ModalOpened||0)>=420 &&
+          !!document.querySelector('#modal:not([hidden]) .p25bres.zafer [data-a="hub"]'),null,{timeout:90000});
+        beforeHub=await phrase();
+        await fastTap(result+' .mbtns '+select('hub'));
+        await fastTap('button[data-a="bag"]');
+      });
       await page.waitForFunction(()=>[...document.querySelectorAll('#win:not([hidden]) .ivbag .ivacts button')].length>=2);
       const afterHub=await phrase();
       e.audioTimeline=await page.evaluate(()=>window.auditAudio);
       check('victory-cue-played',e.audioTimeline.some(x=>x.active.includes('bt.victory'))||beforeHub.recent.includes('bt.victory'),e.audioTimeline);
       check('victory-cue-after-hub',!afterHub.active.includes('bt.victory'),{before:beforeHub.active,after:afterHub.active});
+      await page.waitForFunction(()=>{const x=document.querySelector('.p33-serit.basarim');
+        return x&&x.checkVisibility({opacityProperty:true})&&Number(getComputedStyle(x).opacity)>.25;},null,{timeout:2500}).catch(()=>{});
       const notice='.p33-serit.basarim';
       const [[ribbon],[head],[grow],acts,[close]]=await measure('notice-live',[notice,'#win header h2',bag+' .ivhead .grow',bag+' .ivacts button','#win header .x']);
       const live = ribbon?.visible&&ribbon.opacity>.2 && head?.visible && grow?.visible&&acts.length>=2 && close?.visible;

@@ -1,0 +1,359 @@
+{
+  "pilot": [
+    {
+      "path": "anvil-ocak-667x375-en/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "anvil",
+        "faction": "ocak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-020"
+      },
+      "inputSha": "0086c19e11746c1713901b2ee9f1c45d1a15c026d2da966ffc4e672ddabc3191",
+      "failed": []
+    },
+    {
+      "path": "bag-sancak-667x375-tr/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "bag",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "6e0c57d2a86aba7fdf36411b03fd7c45bacfaafc13bd6907b2f9780fca7d3ce1",
+      "failed": [
+        "bag-layout-4",
+        "bag-layout-5"
+      ]
+    },
+    {
+      "path": "loss-ocak-667x375-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "loss",
+        "faction": "ocak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-090"
+      },
+      "inputSha": "8b11b28da067cf074ada4d9f4871c7d94b4d2575be5088dd0d63841827b34b3f",
+      "failed": [
+        "battle-real-settlement",
+        "result-music-stopped"
+      ]
+    },
+    {
+      "path": "notice-sancak-667x375-tr/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "notice",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "f0b0e462dd363b1eaca54a66ad47a203a54bf2cd8da78d34154cd71a489863a7",
+      "failed": [
+        "live-achievement-and-bag",
+        "live-geometry"
+      ]
+    },
+    {
+      "path": "query-ocak-667x375-tr/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "query",
+        "faction": "ocak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-010"
+      },
+      "inputSha": "21d52b5023cd37b6e31950007fecb77f75338a98fa7b37c1b86cc32cf2ab29fb",
+      "failed": []
+    },
+    {
+      "path": "win-sancak-667x375-tr/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "win",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-089"
+      },
+      "inputSha": "95fa6ea8df98b40f2329c2e6a6b4295c2ce9feda3e84383c8c6b393cf79ebbb5",
+      "failed": [
+        "result-music-active",
+        "result-music-stopped"
+      ]
+    }
+  ],
+  "final": [
+    {
+      "path": "anvil-sancak-667x375-en/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "anvil",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-019"
+      },
+      "inputSha": "dc064406ea29224afaab25126eda6425bdd8c183e01a6e8179394f464168c443",
+      "failed": []
+    },
+    {
+      "path": "anvil-sancak-880x406-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "anvil",
+        "faction": "sancak",
+        "viewport": [
+          880,
+          406
+        ],
+        "language": "en",
+        "screen": "P35-019"
+      },
+      "inputSha": "9a44becc1be93f2f63b6a48d4e8f46285f172ee73f6dec216140bfd47637003d",
+      "failed": [
+        "opening-music-played"
+      ]
+    },
+    {
+      "path": "bag-sancak-667x375-en/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "bag",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-009"
+      },
+      "inputSha": "f023364d6a38f105b0d5d69a7ef8de536fb54deb100ff435970a0f94cc1023aa",
+      "failed": []
+    },
+    {
+      "path": "bag-sancak-667x375-tr/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "bag",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "65ab173ec6e953db1bbf4b2502a6f12443695e4ff3d89b9ccf836cdf3062cd57",
+      "failed": []
+    },
+    {
+      "path": "loss-sancak-667x375-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "loss",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-089"
+      },
+      "inputSha": "c32f056edff5af226ec2564d9c200249ef23f6c7cd60ba782b1d08e2163cc5ee",
+      "failed": [
+        "battle-real-settlement",
+        "opening-music-played"
+      ]
+    },
+    {
+      "path": "notice-sancak-667x375-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "notice",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-009"
+      },
+      "inputSha": "78d3fcf439644abbe1e0cae0d1f5ff929f544592ee7a826b73c75e9fadf07913",
+      "failed": [
+        "live-achievement-and-bag",
+        "live-geometry"
+      ]
+    },
+    {
+      "path": "notice-sancak-667x375-tr/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "notice",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "161e48773d8f1802f71e68b599adcca2bfa88bc9360b70f642c4aa1dc94f335f",
+      "failed": [
+        "live-achievement-and-bag",
+        "live-geometry"
+      ]
+    },
+    {
+      "path": "notice-sancak-880x406-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "notice",
+        "faction": "sancak",
+        "viewport": [
+          880,
+          406
+        ],
+        "language": "en",
+        "screen": "P35-009"
+      },
+      "inputSha": "5111cd4a415be4e1655f13082ba007bc1647a9d7359cd911a06288439524c801",
+      "failed": [
+        "flow"
+      ]
+    },
+    {
+      "path": "notice-sancak-880x406-tr/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "notice",
+        "faction": "sancak",
+        "viewport": [
+          880,
+          406
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "7dc7ba1b02cd68b98e3779f1beb89aa148d07f92292ed346e8dfdb312882cac1",
+      "failed": [
+        "flow"
+      ]
+    },
+    {
+      "path": "query-sancak-667x375-tr/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "query",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "cf174135e768512e1b118da2248ee6093d81e158db66555bfd7ebfc71c54eab2",
+      "failed": []
+    },
+    {
+      "path": "storage-sancak-667x375-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "storage",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-009"
+      },
+      "inputSha": "82301a633b04989ea25341ef34b4100c75e6c169e8b673735c9b4c34bf132895",
+      "failed": [
+        "opening-music-played"
+      ]
+    },
+    {
+      "path": "win-sancak-667x375-en/measurement.json",
+      "ok": false,
+      "identity": {
+        "mode": "win",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "en",
+        "screen": "P35-089"
+      },
+      "inputSha": "f024c1ba10f8e4f4a139169e6202a04a21813e950f3cb5339aade5cffb673be7",
+      "failed": [
+        "flow"
+      ]
+    },
+    {
+      "path": "win-sancak-667x375-tr/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "win",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-089"
+      },
+      "inputSha": "7de4540cff2a4becd0f126dba491bd78d2e400ff82a7d0b15d05a6cb75649dbe",
+      "failed": []
+    }
+  ],
+  "retry-pilot": [
+    {
+      "path": "notice-sancak-667x375-tr/measurement.json",
+      "ok": true,
+      "identity": {
+        "mode": "notice",
+        "faction": "sancak",
+        "viewport": [
+          667,
+          375
+        ],
+        "language": "tr",
+        "screen": "P35-009"
+      },
+      "inputSha": "ffc4bbdef1169276317d59a441c22330b0233c117bc89d40b9e14947ca0388ac",
+      "failed": []
+    }
+  ]
+}
