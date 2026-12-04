@@ -1,5 +1,5 @@
 # B EKİBİ DURUM — Neon tek yazar
-Protokol SHA: `f870f13b5e5493dc1602b229bb5fd2a946a5f93ad6bae4e0d27a0966eace7268` (`docs/B_KOORDINASYON/PROTOKOL.md`, V4.2)
+Protokol SHA: `8253d3349c5b8b5f58ff6016a1a9825c2ae5d880bf087cc582358a3fb116f768` (`docs/B_KOORDINASYON/PROTOKOL.md`, V4.2)
 B1 kabul SHA / güncel faz: Kabul edilen B1 kaynak tabanı `6854423463f18d4d544b8460b22f137935c41d5f` (Sonnet kapanış raporu `c92b0b4b72c651fae004bff822f56007be89c23f`, GPT onayı ile B1 KAPANDI) / Güncel Faz: **B2 (READY)**
 Integration HEAD / aday: Belge-only V4.2 başlangıç commit'i `team-b/integration` HEAD (oyun kaynakları `6854423463f18d4d544b8460b22f137935c41d5f` ile birebir dondurulmuştur; Opus ve Codex aynı tabandan başlar)
 
@@ -21,7 +21,7 @@ Integration HEAD / aday: Belge-only V4.2 başlangıç commit'i `team-b/integrati
 
 ## Açık zorunlu kapılar
 - **B2 (ERKEN KABUL YOK — CODEX `516f610` DÜZELTME BEKLİYOR [GitHub #2], OPUS `bddae7a` SÜRÜYOR, TÜM BAĞIMSIZ KAPILAR AÇIK):** Karar belgeleri `B2_OLCUM_TANIMI_NI2.md` (`0c24d83`+`6f23ca0`) ve `B2_KOZ_URUN_KARARI_H1.md` (`H1 = 0,30`); ikame holdout `ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75` (`02835df`, tohumlar gizli). GitHub #2 Dot kararı gereği `516f610` doğrudan birleşime alınmaz; Codex ayrı düzeltme adayında geçerli katkı aralığının tamamında azalan getiri ve eşik geçişi testini düzeltip etkilenen H1 kapılarını yeniden doğrulayacaktır. Birleşimde Neon paket üretimi + **gerçek PostgreSQL dahil eksiksiz tam regresyon (0 atlama, RC=0)** çalıştıracak; ardından dondurulmuş birleşik SHA üzerinde R28/R29 ayrı `54×200`, 45 solo aktör hamlesi, PvE/Avcı/boss/grup, XP `40/36/32/28 ± 1`, **H1 bağımsız `16×64 = 1.024` doğrulaması** + 3 H1 kapısı + tüm aralık azalan getiri negatif kontrolü, +5 Örs/Muska, 1024 replay ve güvenlik sözleşmesi bağımsız kabulden geçecek.
-- **B3:** Dalga 1 Çekirdek Kapısı (`team-b/b3-dalga1` `e24f778` v2 GPT teknik ön kabulü; `70f068e` v3 Gemini 2-paket + EN `AKÇE→GOLD` güncel aday; bağımsız çekirdek kabulü AÇIK) → Dalga 2 → Dalga 3; 108/108 (`≥90/100`, hedef 95, `RUBRIK.md`), 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon, 32 kapanış. (Dalga 2 kabul kapısı değişmez; B2 kabulü öncesi integration'a alınmaz.)
+- **B3:** Dalga 1 Çekirdek Kapısı (`team-b/b3-dalga1` `e24f778` v2 GPT teknik ön kabulü; `70f068e` v3 Gemini 2-paket + EN `AKÇE→GOLD` güncel aday; bağımsız çekirdek kabulü AÇIK) → Dalga 2 → Dalga 3; 108/108 (üç dalgada, Rev3 dahil, ekran başına `≥85/100`, hedef `90/100`, `RUBRIK.md`), 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon, 32 kapanış. (Dalga 2 kabul kapısı değişmez; B2 kabulü öncesi integration'a alınmaz.)
 - **B4:** Özel Yapıt (H-4 dahil), `sandbox_test.js` + `b0_rota_guncel.js` gerçek uçtan uca koşuları, ekip oynanabilirlik kabulü → `WAIT_USER_B5`.
 - **B5–B6:** Yalnız kullanıcının açık **"B5'e geç"** komutu sonrası.
 - **Kapsam Dışı:** Fiziksel Android ve iOS/Safari testleri (H-7) kullanıcı kararıyla tamamen **KAPSAM_DISI**dır (yapılmamıştır ve kabul engeli değildir).

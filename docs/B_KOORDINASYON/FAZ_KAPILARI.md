@@ -1,6 +1,6 @@
 # Korant Online V51 — B Ekibi Faz Kapıları ve Kapanış Notları (V4.2)
 
-- **Etkin Protokol:** `docs/B_KOORDINASYON/PROTOKOL.md` (SHA-256: `f870f13b5e5493dc1602b229bb5fd2a946a5f93ad6bae4e0d27a0966eace7268`)
+- **Etkin Protokol:** `docs/B_KOORDINASYON/PROTOKOL.md` (SHA-256: `8253d3349c5b8b5f58ff6016a1a9825c2ae5d880bf087cc582358a3fb116f768`)
 - **B1 Kabul Edilen Kaynak Tabanı (Dondurulmuş):** `6854423463f18d4d544b8460b22f137935c41d5f`
 - **B1 Kapanış Denetim Raporu:** `c92b0b4b72c651fae004bff822f56007be89c23f` (`docs/B1_KAPANIS_6854423_DENETIMI.md`, `SHA256_KANIT.txt` 12/12 OK) — GPT onayı ile **B1 KAPANDI**.
 
@@ -11,7 +11,7 @@
 | **B0** | **KAPANDI** | 22/22 alım, geri kurulum | `d2c80dd` (5.927.040 savaş, 320 ihlal, 108/108 ham SHA) + B0 pilotu (`docs/B0_R28_R29_KANIT/`). Yeniden koşulmaz. | Yok |
 | **B1** | **KAPANDI** | B0 kapanışı | `6854423` + Sonnet `c92b0b4` + GPT onayı (Y1 12/12, Y2–Y5, O1–O3, D1 46/46 RC=0 PG 7/7). Yeniden açılmaz. | Yok |
 | **B2** | **RUNNING (NI-2a DONDURULDU; KÖZ H1 KESİN KARAR; B2-02 VE B2 AÇIK)** | B1 kapanışı + V4.2 + Dot NI-2(a) (`0c24d83`+`6f23ca0`) + H1 kesin ürün kararı (`B2_KOZ_URUN_KARARI_H1.md`) | Birleşik aday SHA üzerinde dondurulmuş `0c24d83` ile R28/R29 ayrı `54×200` (ikame holdout `ba30599b...71f75`), 45 solo aktör hamlesi, PvE/Avcı/boss/grup, Premium `40/36/32/28 ± 1`, **Köz H1 (`[0,285; 0,315]` blok `%95 GA`, uzmanlık `≤1,50`, Sv30/50/65 Nadir `+7/+5` `[1,15; 1,30]`, `65/180/365` defter + baraj=0 Normal 65g `≥1` Köz rotası, Sonnet `16×64=1.024` yörünge; eski `%50` eşlenmiş raporda kalır)**, +5 Örs/Muska, 1024 replay, PG+`savas_otorite.test.mjs`, tam regresyon. | Yok |
-| **B3** | **HAZIRLIK TAMAM (`team-b/b3-hazirlik` `8cc953d`)** | B2 teknik kabulü (üretim entegrasyonu için) | 3 iç dalga (Dalga 1 Çekirdek → Dalga 2 → Dalga 3); 108/108 (`≥90/100`, hedef 95, `RUBRIK.md`), 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon, 32 kapanış, 86/48 bayt doğrulaması (tamamlandı). | Yok |
+| **B3** | **HAZIRLIK TAMAM (`team-b/b3-hazirlik` `8cc953d`)** | B2 teknik kabulü (üretim entegrasyonu için) | 3 iç dalga (Dalga 1 Çekirdek → Dalga 2 → Dalga 3); 108/108 (üç dalgada ekran başına `≥85/100`, hedef `90/100`, `RUBRIK.md`), 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon, 32 kapanış, 86/48 bayt doğrulaması (tamamlandı). | Yok |
 | **B4** | **BEKLİYOR (H-4 hazırlığı B2 sonrası ayrı dalda serbest)** | B3 teknik kabulü | Özel Yapıt (H-4 dahil), `sandbox_test.js` + `b0_rota_guncel.js` gerçek uçtan uca koşuları, ekip oynanabilirlik teknik kabulü → **`WAIT_USER_B5` DURMA KAPISI**. | **ZORUNLU: Kullanıcı oyunu oynar ve açıkça "B5'e geç" der.** |
 | **B5** | **KİLİTLİ (`b5_permission: false`)** | Güncel B4 teknik kabulü + kullanıcının açık **"B5'e geç"** komutu | 667×375, CDP 4× CPU, 1.6Mbit/750kbit/150ms, 3 soğuk / 3 sıcak medyan `<10 sn` (ideal `<6 sn`), gerçek sağlayıcı paket bütçesi + işlev regresyonu. | Yok (B5 içi) |
 | **B6** | **KİLİTLİ** | B5 teknik kabulü | Dondurulmuş final SHA, değişmeyen kanıtların etkin girdi SHA eşitliğiyle devri + etkilenenlerin tekrarı, final özel Yapıt, kaynak, Git bundle, SHA manifesti, lisans şerhleri, H-7 kapsam dışı notu. | Yok (kamuya yayın yetkisi yok) |
