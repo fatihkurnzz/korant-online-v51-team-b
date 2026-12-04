@@ -68,3 +68,127 @@ html.p35[data-faction="sancak"] { --k-title-bg: url(../img/p35/elentha_header_ri
 html.p35[data-faction="ocak"] { --k-title-bg: url(../img/p35/kragmir_header_ribbon.webp) center top / auto 100% no-repeat; }
 html.p35[data-faction] { --k-title: none; }
 html.p35[data-faction] #win .frame > header h2 { min-width: 260px; height: 54px; margin-top: -16px; margin-bottom: -6px; display: flex; align-items: flex-end; justify-content: center; text-align: center; white-space: nowrap; }
+
+/* ===== V51 B3 Dalga 1 Çekirdek (yalnız 6 ekran: Çanta P35-009/010, Örs P35-019/020, Savaş Sonucu P35-089/090) =====
+   11 onaylı Gemini RGBA → img/p35/b3/*.webp (SHA-256 manifest: docs/B_KOORDINASYON_ROL/neon/b3_cekirdek_varlik_manifest.json).
+   Geri alma anahtarı: ?p35=0 / localStorage.dd_p35='0'. !important kullanılmaz. B1 44×44 / 0-kırpılma / 0-örtülme korunur. */
+html.p35[data-faction="sancak"] {
+  --b3-frame-v2: url(../img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp);
+  --b3-corner-v3: url(../img/p35/b3/Elentha_kose_susu_v3.webp);
+  --b3-ors-tint: rgba(10, 22, 38, 0.72);
+  --b3-card-tint: rgba(14, 28, 46, 0.84);
+}
+html.p35[data-faction="ocak"] {
+  --b3-frame-v2: url(../img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp);
+  --b3-corner-v3: url(../img/p35/b3/Kragmir_kose_susu_v3.webp);
+  --b3-ors-tint: rgba(28, 12, 10, 0.74);
+  --b3-card-tint: rgba(34, 16, 14, 0.86);
+}
+html.p35[data-faction] {
+  --b3-bag-market: url(../img/p35/b3/Ortak_canta_pazar_rozet_ikon.webp);
+  --b3-ors-bg: url(../img/p35/b3/Ortak_ors_ocak_sahne_zemin.webp);
+  --b3-ors-mat: url(../img/p35/b3/Ortak_ors_malzeme_yuvasi.webp);
+  --b3-ors-guard: url(../img/p35/b3/Ortak_ors_koruma_yuvasi.webp);
+  --b3-res-card: url(../img/p35/b3/Ortak_odul_karti_cerceve.webp);
+  --b3-star-on: url(../img/p35/b3/Ortak_zafer_yildiz_dolu.webp);
+  --b3-star-off: url(../img/p35/b3/Ortak_zafer_yildiz_bos.webp);
+}
+
+/* 1. Çanta & Örs ortak pencere çerçevesi v2 (640×640 9-slice) ve köşe süsleri v3 (kapatma düğmesi .x üstte kalır) */
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame {
+  border-image-source: var(--b3-frame-v2);
+  border-image-slice: 112 fill;
+  border-image-repeat: stretch;
+  position: relative;
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 24px;
+  height: 24px;
+  background: var(--b3-corner-v3) center / contain no-repeat;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame > header {
+  position: relative;
+  z-index: 3;
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame > header .x {
+  min-width: 44px;
+  min-height: 44px;
+  position: relative;
+  z-index: 4;
+}
+
+/* 2. Bağımsız Çanta (P35-009 Elentha / P35-010 Kragmir): bilgi-eylem ayrımı korunur, Pazar rozeti eklenir */
+html.p35[data-faction] #win .ivbag .ivinfo {
+  background: linear-gradient(180deg, var(--b3-card-tint), rgba(9, 14, 24, 0.94));
+  border: 1px solid var(--neon-border-dim);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.16), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+html.p35[data-faction] #win .ivbag .ivtop > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html.p35[data-faction] #win .ivbag .ivtop > b::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: var(--b3-bag-market) center / contain no-repeat;
+  opacity: 0.92;
+}
+
+/* 3. Büyük Örs (P35-019 Elentha / P35-020 Kragmir): ocak sahne zemini, malzeme ve koruma yuvaları */
+html.p35[data-faction] #win .ors-wrap .ors-l {
+  background:
+    linear-gradient(180deg, var(--b3-ors-tint) 0%, rgba(10, 12, 18, 0.88) 62%, rgba(8, 10, 16, 0.96) 100%),
+    var(--b3-ors-bg) center top / cover no-repeat;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c.m1,
+html.p35[data-faction] #win .ors-wrap .ors-c.m3 {
+  background: var(--b3-ors-mat) center / 100% 100% no-repeat;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c.m2 {
+  background: var(--b3-ors-guard) center / 100% 100% no-repeat;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.p35[data-faction] #win .ors-wrap .ors-line,
+html.p35[data-faction] #win .ors-wrap .ors-cost,
+html.p35[data-faction] #win .ors-wrap .arisk,
+html.p35[data-faction] #win .ors-wrap .ares {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+}
+
+/* 4. Gerçek Savaş Sonucu (P35-089 Elentha / P35-090 Kragmir + Gerçek Yenilgi): ödül kartı çerçevesi ve yıldızlar */
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card {
+  border-image-source: var(--b3-res-card);
+  border-image-slice: 46 38 fill;
+  border-image-width: calc(var(--u) * 14);
+  border-image-repeat: stretch;
+  background: radial-gradient(92% 84% at 50% 28%, var(--b3-card-tint), rgba(10, 12, 18, 0.94)) padding-box;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i {
+  background: var(--b3-star-off) center / contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i.on {
+  background-image: var(--b3-star-on);
+  filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 4) rgba(0, 0, 0, 0.78)) drop-shadow(0 0 calc(var(--u) * 8) rgba(255, 206, 96, 0.55));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i svg {
+  opacity: 0;
+}
+

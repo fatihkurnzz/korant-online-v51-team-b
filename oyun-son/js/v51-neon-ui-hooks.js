@@ -34,7 +34,10 @@ export function setActiveScreen(screenKey) {
 }
 
 export function initNeonUi() {
-  document.documentElement.classList.add('p35');
+  let p35Off = false;
+  try { p35Off = localStorage.getItem('dd_p35') === '0' || /[?&]p35=0/.test(location.search); } catch {}
+  if (!p35Off) document.documentElement.classList.add('p35');
+  else document.documentElement.classList.remove('p35');
   applyA11y(document);
   const mo = new MutationObserver(() => { applyA11y(document); });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-faction'] });
