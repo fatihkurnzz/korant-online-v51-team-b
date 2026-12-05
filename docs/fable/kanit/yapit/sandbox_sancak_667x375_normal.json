@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Ares Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 92 · 98bb2df+değişik · SHA-256 e7be8dd92fd9 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": false
     }
    },
-   "kayit": 31882
+   "kayit": 31830
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "5f487a75a18fac8e5559b7c34e21c9c90a5517afd8b25aad0039b3496c3a1d43 · 505 dosya · 134.8 MiB",
+   "manifest": "71709749714d2b4dc53331537b36e9aadf2ecf28901704ef36cdd20697ded647 · 505 dosya · 134.8 MiB",
    "depo": "kalici"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 11.9,
+   "sure_sn": 12.7,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,7 +126,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 45.9,
+   "sure_sn": 35.5,
    "zafer": true,
    "once": {
     "lvl": 15,
@@ -151,7 +151,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m01_elentha_baskent.ogg",
-     "t": 14.76,
+     "t": 14.74,
      "paused": false
     }
    ],
@@ -159,6 +159,7 @@
     "ui.tap",
     "ui.tap",
     "ui.toast",
+    "ui.tap",
     "anvil.strike",
     "ui.toast",
     "ui.levelup",
@@ -177,7 +178,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
-     "t": 3.38,
+     "t": 3.23,
      "paused": false
     }
    ],
@@ -212,7 +213,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 92 · 98bb2df+değişik · SHA-256 e7be8dd92fd9 · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -229,17 +230,17 @@
   "dis": [],
   "http": []
  },
- "kesilen_ses_akisi": 1,
+ "kesilen_ses_akisi": 0,
  "ekran": [
   "sancak_667x375_normal_03_baskent.jpg",
   "sancak_667x375_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 121,
+  "istek": 120,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 121.3,
+ "sure_sn": 110.8,
  "gecti": true
 }

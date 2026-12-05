@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Ares Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 92 · 98bb2df+değişik · SHA-256 e7be8dd92fd9 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": false
     }
    },
-   "kayit": 30975
+   "kayit": 31148
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "5f487a75a18fac8e5559b7c34e21c9c90a5517afd8b25aad0039b3496c3a1d43 · 505 dosya · 134.8 MiB",
+   "manifest": "71709749714d2b4dc53331537b36e9aadf2ecf28901704ef36cdd20697ded647 · 505 dosya · 134.8 MiB",
    "depo": "kalici"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 27.8,
+   "sure_sn": 33.4,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,7 +126,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 51.1,
+   "sure_sn": 47.6,
    "zafer": false,
    "once": {
     "lvl": 15,
@@ -151,7 +151,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.ogg",
-     "t": 14.75,
+     "t": 14.74,
      "paused": false
     }
    ],
@@ -178,7 +178,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
-     "t": 2.81,
+     "t": 2.78,
      "paused": false
     }
    ],
@@ -194,14 +194,15 @@
     "bt.start",
     "swing.sword",
     "hit.sword",
+    "bt.crit",
     "mob.death",
-    "bt.wave",
+    "bt.special",
     "mob.attack",
     "hit.dagger",
     "hero.hit",
     "ui.ach",
     "bt.victory",
-    "bt.special"
+    "bt.wave"
    ],
    "sfxDosya": [
     "audio/v51/sfx.ogg"
@@ -212,7 +213,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 92 · 98bb2df+değişik · SHA-256 e7be8dd92fd9 · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -229,7 +230,7 @@
   "dis": [],
   "http": []
  },
- "kesilen_ses_akisi": 0,
+ "kesilen_ses_akisi": 1,
  "ekran": [
   "ocak_1280x800_normal_03_baskent.jpg",
   "ocak_1280x800_normal_09_meydan_savas.jpg"
@@ -240,6 +241,6 @@
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 142.1,
+ "sure_sn": 145.3,
  "gecti": true
 }

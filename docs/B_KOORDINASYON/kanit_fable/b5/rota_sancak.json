@@ -1,0 +1,317 @@
+{
+ "race": "sancak",
+ "boyut": "880x406",
+ "dpr": 2.66,
+ "adim": {
+  "acilis": {
+   "sn": 3.2,
+   "sec": ".sv-go"
+  },
+  "ortam": {
+   "ortam": "yapit",
+   "local": true,
+   "depo": {
+    "localStorage": {
+     "durum": "kalici",
+     "bellek": false
+    },
+    "sessionStorage": {
+     "durum": "kalici",
+     "bellek": false
+    }
+   },
+   "kimlik": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Yapıt derlemesi Bu derleme hakkında",
+   "html": {
+    "lang": "tr",
+    "yon": null
+   }
+  },
+  "olustur_ekran": true,
+  "baskent": {
+   "yer": "sancak",
+   "sn": 12.7
+  },
+  "baskent_durum": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 0,
+   "akce": 1500,
+   "toz": 0,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
+   "savas": 0,
+   "enerji": 160,
+   "tamam": 0
+  }
+ },
+ "canta": {
+  "pencere": "Çanta",
+  "esya": 2,
+  "secili": "1",
+  "eylem": [
+   "Kuşan",
+   "Örs'te bas",
+   "Parçala",
+   "Sat"
+  ],
+  "olcum": {
+   "vw": 880,
+   "vh": 406,
+   "toplam": 14,
+   "disari": [],
+   "kucuk": []
+  },
+  "bosta": {
+   "id": "1",
+   "eylem": [
+    "Kuşan",
+    "Örs'te bas",
+    "Parçala",
+    "Sat"
+   ],
+   "olcum": {
+    "vw": 880,
+    "vh": 406,
+    "toplam": 14,
+    "disari": [],
+    "kucuk": []
+   }
+  },
+  "kaydirinca": [
+   {
+    "ad": "Kuşan",
+    "gorunur": true,
+    "x": 535,
+    "y": 245,
+    "w": 123,
+    "h": 44
+   },
+   {
+    "ad": "Örs'te bas",
+    "gorunur": true,
+    "x": 662,
+    "y": 245,
+    "w": 123,
+    "h": 44
+   },
+   {
+    "ad": "Parçala",
+    "gorunur": true,
+    "x": 535,
+    "y": 293,
+    "w": 123,
+    "h": 44
+   },
+   {
+    "ad": "Sat",
+    "gorunur": true,
+    "x": 662,
+    "y": 293,
+    "w": 123,
+    "h": 44
+   }
+  ]
+ },
+ "ors": {
+  "pencere": "Örs",
+  "canta_dugmesiyle": true,
+  "olcum": {
+   "vw": 880,
+   "vh": 406,
+   "toplam": 9,
+   "disari": [],
+   "kucuk": []
+  },
+  "bas_dugmesi": {
+   "var": true,
+   "disabled": true,
+   "metin": "Onayla"
+  },
+  "maliyet": {
+   "satir": "Meşin Savaşçı Miğfer +1 → +2 · %100 Başarı",
+   "maliyet": " 1× İnce Taş (elinde 0) · 320 akçe",
+   "risk": "Bu kademe için gereken taş elinde yok; sağdaki listeden elindeki taşla basılabilen bir eşya seçebilirsin."
+  },
+  "depo": {
+   "taslar": [
+    8,
+    0,
+    0
+   ],
+   "akce": 1500,
+   "muska": 1,
+   "koz": 0
+  },
+  "sonuc_metni": "",
+  "once": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 0,
+   "akce": 1500,
+   "toz": 0,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
+   "savas": 0,
+   "enerji": 160,
+   "tamam": 0
+  },
+  "sonra": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 0,
+   "akce": 1500,
+   "toz": 0,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
+   "savas": 0,
+   "enerji": 160,
+   "tamam": 0
+  }
+ },
+ "savas": {
+  "vs": true,
+  "sonuc": true,
+  "sure_sn": 29.9,
+  "zafer": true,
+  "once": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 0,
+   "akce": 1500,
+   "toz": 0,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
+   "savas": 0,
+   "enerji": 160,
+   "tamam": 0
+  },
+  "sonra": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 104,
+   "akce": 1640,
+   "toz": 4,
+   "esya": 3,
+   "esya_arti": "1:1,2:1,3:1",
+   "savas": 1,
+   "enerji": 154,
+   "tamam": 1
+  }
+ },
+ "kayit": {
+  "durum": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 104,
+   "akce": 1640,
+   "toz": 4,
+   "esya": 3,
+   "esya_arti": "1:1,2:1,3:1",
+   "savas": 1,
+   "enerji": 154,
+   "tamam": 1
+  },
+  "depo": {
+   "dd_local_world_v2": 26294,
+   "dd_server": 4,
+   "dd_local_world_v2_yedek": 26026,
+   "dd_session_v1_local": 12,
+   "dd_fragman:B0Elentha": 1,
+   "dd_kar_onyukle": 160,
+   "dd_oto_hint": 1,
+   "dd_hatirlat": 2,
+   "dd_oto_intro": 1,
+   "dd_oto": 1,
+   "dd_ntoast": 10
+  },
+  "yapit_depo": {
+   "localStorage": {
+    "durum": "kalici",
+    "bellek": false
+   },
+   "sessionStorage": {
+    "durum": "kalici",
+    "bellek": false
+   }
+  }
+ },
+ "yeniden": {
+  "acilis": true,
+  "ilk_ekran": "#tkenter",
+  "kartlar": [
+   "B0Elentha İnsan · Savaşçı Sv. 3"
+  ],
+  "baskent": "sancak",
+  "durum": {
+   "ad": "B0Elentha",
+   "irk": "sancak",
+   "lvl": 3,
+   "xp": 104,
+   "akce": 1640,
+   "toz": 4,
+   "esya": 3,
+   "esya_arti": "1:1,2:1,3:1",
+   "savas": 1,
+   "enerji": 154,
+   "tamam": 1
+  },
+  "farklar": [],
+  "kalici": true
+ },
+ "hata": {
+  "konsol": [],
+  "js": [],
+  "csp": [],
+  "ag": [],
+  "dis": [],
+  "http": []
+ },
+ "ekran": [
+  "sancak_880x406_01_acilis.jpg",
+  "sancak_880x406_02_olustur.jpg",
+  "sancak_880x406_03_baskent.jpg",
+  "sancak_880x406_04_canta.jpg",
+  "sancak_880x406_04b_canta_bosta.jpg",
+  "sancak_880x406_04c_canta_kaydirma.jpg",
+  "sancak_880x406_05_ors.jpg",
+  "sancak_880x406_05b_ors_sonrasi.jpg",
+  "sancak_880x406_06_vs.jpg",
+  "sancak_880x406_07_savas.jpg",
+  "sancak_880x406_08_sonuc.jpg",
+  "sancak_880x406_09_yeniden_acilis.jpg",
+  "sancak_880x406_10_karakter_secimi.jpg",
+  "sancak_880x406_11_yeniden_baskent.jpg"
+ ],
+ "sunucu": {
+  "istek": 148,
+  "hata": [],
+  "sorgu": 0,
+  "kok_disi": []
+ },
+ "sure_sn": 70.3,
+ "akis": {
+  "acilis": true,
+  "olusturma": true,
+  "baskent": true,
+  "canta": true,
+  "ors": true,
+  "ilk_savas": true,
+  "kayit": true,
+  "yeniden_yukleme": true
+ },
+ "temiz": {
+  "konsol": 0,
+  "js": 0,
+  "csp": 0,
+  "ag": 0,
+  "dis": 0,
+  "http": 0
+ },
+ "gecti": true
+}
