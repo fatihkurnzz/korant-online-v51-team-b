@@ -46,6 +46,10 @@ $BEKCI --cpu 0 --durgun $BD --tavan 0 --ad r5_kabul -- $NODE "$KOK/test/kabul/a0
 for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" .mjs)
   $NODE "$t" "$OYUN" >"$LOG/$b.log" 2>&1 && sonuc "birim/$b" GECTI || sonuc "birim/$b" KALDI; done
 
+# 5-B2) B2 birleşik aday sözleşmeleri: Köz H1 ödeme/kaynak/sabit puan sözleşmeleri (Codex 33982bf) ve Meydan kabul altyapısı birim testi
+node --test "$KOK"/test/pve/*.test.mjs >"$LOG/b2_koz_sozlesme.log" 2>&1 && sonuc "B2 Köz H1 sözleşmeleri (node --test)" GECTI || sonuc "B2 Köz H1 sözleşmeleri" KALDI
+(cd "$KOK/test/denge" && python3 kabul_test.py >"$LOG/b2_kabul_test.log" 2>&1) && sonuc "B2 Meydan kabul altyapısı (kabul_test.py)" GECTI || sonuc "B2 Meydan kabul altyapısı" KALDI
+
 # 5a) İçerik verisi denetimi (test/icerik): referans bütünlüğü, iki halk için görev/Destan ulaşılabilirliği, metin↔kural tutarlılığı, ad koruması,
 #     Şaman Yashka görsel kimliği (yashka_kimlik: yalnız onaylı yaşlı ork kadın varlıkları; erkek görsel yayında yok).
 #     en_anahtar.mjs yalnız rapordur (js/i18n başka işçinin; bayat EN anahtarları sayılır, başarısızlık sayılmaz).

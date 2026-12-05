@@ -11,7 +11,7 @@ const V = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'veri/xp_es
 const now = Date.parse('2026-12-01T12:00:00+03:00');
 const NEED = { legacy: C.legacyXpNeed, 'p35-r7': C.r7XpNeed, 'p35-r16': C.r16XpNeed, 'p35-r20': C.r20XpNeed };
 let n = 0; const eq = (a, b, m) => { assert.deepEqual(a, b, m); n++; }, ok = (x, m) => { assert.ok(x, m); n++; };
-const strip = p => { const q = JSON.parse(JSON.stringify(p)); delete q.xp; delete q.xpCurve; return q; };
+const strip = p => { const q = JSON.parse(JSON.stringify(p)); delete q.xp; delete q.xpCurve; if (q.kozr === 0) delete q.kozr; /* H1: yeni varsayılan alan (Köz alt birim kalanı) */ return q; };
 // eğrinin kendisi: R21 ile R20 Sv 1–20'de ve 65'te aynı; 21–64 artan; 65 tavanı değişmedi
 for (let l = 1; l <= 20; l++) eq(C.xpNeed(l), C.r20XpNeed(l), 'Sv ' + l);
 eq(C.xpNeed(65), C.r20XpNeed(65)); for (let l = 21; l < 65; l++) { ok(C.xpNeed(l) >= C.r20XpNeed(l)); ok(C.xpNeed(l) > C.xpNeed(l - 1)); }

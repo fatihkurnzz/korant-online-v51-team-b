@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "abf0820be6c8c222d50ffdc1bc28bcc096425bd80627a6bda78b4b2190112752",
+ "kaynak_karmasi": "83099537563f747f2e7416a9b8d1bebd27325401e0b55b455994440a78b40bb3",
  "girdiler": [
   "css/arayuz.css",
   "css/d23-pencere.css",
@@ -466,12 +466,12 @@
   "css/pk-gorsel-6e73246f00.css": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-cb14cfc739.js": "cb14cfc739617b289fa186036acbd74eaa37f11fadd95f83bdade9ee072311b2",
-  "js/pk-oyun-3153fde6e4.js": "3153fde6e43fe8f123a8d92dc81da35d553c5b2692e34c010946ab1d11066317",
-  "index.html": "27223a3880b1319819d8c4322c1e1166592a0f39c42a94f16667dfc92b6c62cc"
+  "js/pk-oyun-2b4a0550bb.js": "2b4a0550bb53724b670adb62e4c8d765838c523c14b553798e17365a10dd6f10",
+  "index.html": "9204a612d082dd3f972ccc049e131a4c31e9e5b10933155985699a12ee200b58"
  },
  "paketler": {
   "giris": "js/pk-giris-cb14cfc739.js",
-  "oyun": "js/pk-oyun-3153fde6e4.js",
+  "oyun": "js/pk-oyun-2b4a0550bb.js",
   "stil": "css/pk-stil-bc0772880f.css",
   "gorsel": "css/pk-gorsel-6e73246f00.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -528,7 +528,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-3153fde6e4.js": [
+  "js/pk-oyun-2b4a0550bb.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -1119,6 +1119,10 @@
    119232
   ],
   [
+   "shared/meydan-denge.js",
+   113774
+  ],
+  [
    "js/models.js",
    66944
   ],
@@ -1128,7 +1132,7 @@
   ],
   [
    "shared/battle.js",
-   47763
+   47869
   ],
   [
    "shared/items.js",
@@ -1147,12 +1151,8 @@
    42151
   ],
   [
-   "shared/meydan-denge.js",
-   39667
-  ],
-  [
    "js/ui-rehber.js",
-   36090
+   36223
   ],
   [
    "js/combat.js",
@@ -1204,7 +1204,7 @@
   ],
   [
    "shared/modes.js",
-   23177
+   23068
   ]
  ],
  "css": {
