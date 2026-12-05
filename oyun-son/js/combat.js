@@ -187,18 +187,12 @@ export function perdeKaldir() {
   setTimeout(kaldir, 4000); // güvenlik: kare gelmese de perde takılı kalmaz
 }
 function showBanner(text, small, side = 'A') {
-  const tok = world.token;
-  const run = () => {
-    if (tok !== world.token) return;
-    const b = document.createElement('div');
-    b.className = 'banner ' + side;
-    b.innerHTML = `<small></small><b></b>`;
-    b.firstChild.textContent = small; b.lastChild.textContent = text;
-    overlay.appendChild(b);
-    setTimeout(() => b.remove(), 1450);
-  };
-  if (overlay.querySelector('.bopen')) setTimeout(run, 1200);
-  else run();
+  const b = document.createElement('div');
+  b.className = 'banner ' + side;
+  b.innerHTML = `<small></small><b></b>`;
+  b.firstChild.textContent = small; b.lastChild.textContent = text;
+  overlay.appendChild(b);
+  setTimeout(() => b.remove(), 1500);
 }
 
 // 19 Kas: açılış ve bitiş kartları (sinematik; yalnızca sunum)
@@ -206,7 +200,7 @@ const escH = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<':
 function openCard(title, waves) {
   const b = document.createElement('div'); b.className = 'bopen';
   b.innerHTML = `<i class="l"></i><small>${waves > 1 ? `${waves} dalga` : 'Tek dalga'}</small><b>${escH(title)}</b><em>Savaş başlıyor</em><i class="r"></i>`;
-  overlay.appendChild(b); setTimeout(() => b.remove(), 1150);
+  overlay.appendChild(b); setTimeout(() => b.remove(), 2100);
 }
 function endCard(won, draw = false) {
   const b = document.createElement('div'); b.className = 'bend ' + (draw ? 'draw' : won ? 'win' : 'lose');
