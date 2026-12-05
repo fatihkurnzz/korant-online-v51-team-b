@@ -67,5 +67,7 @@ if (!glifKapali) AMBLEM_GLIF.then(({ glif: m }) => {
 try { if (!(localStorage.getItem('dd_rol') === '0' || /[?&]rol=0/.test(location.search))) root.classList.add('roller'); } catch { root.classList.add('roller'); }
 // V51 P35: onaylı v2 UI parça kiti (css/p35-kit.css). Kapatma: dd_p35='0' / ?p35=0
 try { if (!(localStorage.getItem('dd_p35') === '0' || /[?&]p35=0/.test(location.search))) root.classList.add('p35'); } catch { root.classList.add('p35'); }
+// V51 B3: P35 V13 kiti (img/p35/v13-*.bin → --v13-*; css/p35-v13.css). html.p35 atandıktan SONRA yüklenir. Kapatma: dd_v13='0' / ?v13=0
+import('./p35-v13.js').catch(() => {});
 // 23 Kas (C8): pencere başlıklarındaki küçük NPC başı — G4 yüzü hazırsa <img>, değilse eski SVG çizimi
 export const npcBas = (k, yedek = '') => { const u = npcYuz(k); return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : yedek; };

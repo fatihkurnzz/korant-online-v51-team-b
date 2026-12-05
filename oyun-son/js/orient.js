@@ -146,7 +146,11 @@ const release = e => {
   drag = null;
   if (d.moved < 10) return;
   // sürüklemenin sonundaki dokunuş tıklama sayılmasın
-  const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+  // V51 B3: yalnız BU sürüklemenin kendi tıklaması yutulur. Eski hâl 350 ms boyunca gelen ilk tıklamayı hedef ayırmadan
+  // yutuyordu → kaydırmadan hemen sonra ✕'e basınca ilk dokunuş kayboluyordu. Dokunmada tıklama aynı pointerId'yi taşır;
+  // pointerId yoksa (fare / eski tarayıcı) yalnız bırakma anına bitişik (≤80 ms) tıklama sürüklemeye aittir.
+  const upT = e?.timeStamp ?? performance.now(), dokunma = e?.pointerType === 'touch' || e?.pointerType === 'pen';
+  const stop = ev => { if (dokunma && typeof ev.pointerId === 'number' && ev.pointerId > 0 ? ev.pointerId !== d.id : ev.timeStamp - upT > 80) return; ev.stopPropagation(); ev.preventDefault(); };
   window.addEventListener('click', stop, { capture: true, once: true });
   setTimeout(() => window.removeEventListener('click', stop, true), 350);
   const step = () => { d.vx *= 0.94; d.vy *= 0.94; d.el.scrollLeft -= d.vx; d.el.scrollTop -= d.vy; if (Math.abs(d.vx) + Math.abs(d.vy) > 0.6) glide = requestAnimationFrame(step); };

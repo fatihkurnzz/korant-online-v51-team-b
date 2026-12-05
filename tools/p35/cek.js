@@ -35,12 +35,15 @@ async function gir(p) {
     await p.evaluate(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); document.querySelector('.p26o-x')?.click(); });
     fs.mkdirSync(a2, { recursive: true }); const fac = await p.evaluate(() => document.documentElement.dataset.faction);
     const liste = a3.startsWith('@') ? require(require('path').resolve(a3.slice(1))) : a3.split(',').map(e => ({ ad: e, act: e }));
+    const olcum = {};
     for (const e of liste) {
       await p.evaluate(async () => { const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } const C = await import('/js/ui-core.js'); try { C.closeWin(true); } catch { } }); await bekle(p, 250);
       if (e.act && e.act !== 'hub') await p.evaluate(async e => { const C = await import('/js/ui-core.js'); try { await C.ACT[e.act](e.arg || {}); } catch (x) { console.error(x); } }, e);
       if (e.js) await p.evaluate(e.js).catch(x => err.push('js ' + x.message.slice(0, 100)));
-      await bekle(p, e.bekle || 900); await p.screenshot({ path: `${a2}/${fac}_${W}x${H}_${e.ad}.png` });
+      await bekle(p, e.bekle || 900); if (!process.env.CEKME) await p.screenshot({ path: `${a2}/${fac}_${W}x${H}_${e.ad}.png` });
+      if (process.env.OLCE) olcum[e.ad] = await p.evaluate(process.env.OLCE).catch(x => 'hata ' + x.message.slice(0, 80)); // her ekranda ölçüm
     }
+    if (process.env.OLCE) fs.writeFileSync(`${a2}/${fac}_${W}x${H}_olcum.json`, JSON.stringify(olcum));
     if (process.env.OLC) console.log(JSON.stringify(await p.evaluate(process.env.OLC)));
     if (err.length) console.error('HATALAR', err);
   }

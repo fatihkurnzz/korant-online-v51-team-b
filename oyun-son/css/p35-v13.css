@@ -1,0 +1,61 @@
+/* ===== V51 B3 — P35 V13 arayüz kiti (Fable). Parçalar js/p35-v13.js ile --v13-* olarak gelir (img/p35/v13-*.bin).
+   html.v13 yalnız parçalar yüklendiğinde eklenir; öncesinde ve ?v13=0 / dd_v13='0' ile eski P35 kiti görünür.
+   Yalnız görünüş: data-a eylemleri, DOM, oyun kuralları ve metinler aynı. Dilimler VARLIK_KUTUPHANESI_88_V13.csv'den. ===== */
+html.v13[data-faction] {
+  --u-pb: var(--v13-ana-cerceve); --p35-pb-slice: 168 148 136 148;
+  --k-frame: var(--v13-ana-cerceve); --k-frame-sl: 168 148 136 148;
+  --u-xn: var(--v13-kapatma-dugmesi); --u-xps: var(--v13-kapatma-dugmesi); --k-close: var(--v13-kapatma-dugmesi);
+  --u-b1n: var(--v13-buton-birincil); --u-b1p: var(--v13-buton-secili-basili); --u-b1x: var(--v13-buton-devre-disi);
+  --u-b2n: var(--v13-buton-ikincil); --u-b2p: var(--v13-buton-secili-basili); --u-b2x: var(--v13-buton-devre-disi);
+  --u-b3n: var(--v13-buton-parcala); --u-b3p: var(--v13-buton-secili-basili); --u-b3x: var(--v13-buton-devre-disi);
+  --k-btn1: var(--v13-buton-birincil); --k-btn2: var(--v13-buton-ikincil); --k-btn-sl: 34 88;
+  --p35-cta: var(--v13-buton-kusan-altin);
+  --u-tv: var(--v13-sekme-pasif); --u-th: var(--v13-sekme-pasif); --u-tvs: var(--v13-sekme-aktif); --u-ths: var(--v13-sekme-aktif);
+  --k-tab-off: var(--v13-sekme-pasif); --k-tab-on: var(--v13-sekme-aktif); --k-tab-sl: 22 64;
+  --u-se: var(--v13-oyma-yuva-slot); --u-ses: var(--v13-oyma-yuva-slot);
+}
+
+/* --- 1. Pencere ve modal kabuğu: V13 ana çerçeve (9 dilim 168 148 136 148). Yerleşim kenarı (18 px) aynı kalır;
+   çizim dışa taşar (outset), böylece içerik ölçüleri değişmez. Eski kural: v32-p2340.css:24 (!important). --- */
+html.v13[data-faction][data-faction][data-faction] #win.win .frame {
+  border: 18px solid transparent !important; background: none !important;
+  border-image: var(--v13-ana-cerceve) 168 148 136 148 fill / 38px 33px 30px 33px / 16px 11px 9px 11px stretch !important;
+  box-shadow: none !important; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .7));
+}
+html.v13[data-faction][data-faction][data-faction] #modal .box:not(.p25bres) {
+  border-image: var(--v13-ana-cerceve) 168 148 136 148 fill / 30px 26px 24px 26px / 10px 6px 5px 6px stretch !important; background: none !important;
+}
+/* --- 2. Başlık kemeri (9 dilim 96 220 36 220): başlık P35 referansındaki gibi üst ortada; taç/boynuz çerçevenin üstüne taşar,
+   yazı kadife plakaya oturur. Başlık satırının yüksekliği değişmez (h2 akıştan çıkar; sol arma ve sağ bağlam yerinde). --- */
+html.v13[data-faction][data-faction][data-faction] #win .frame > header { position: relative; overflow: visible; }
+html.v13[data-faction][data-faction][data-faction] #win .frame > header h2 {
+  position: absolute !important; left: 50% !important; top: -39px !important; transform: translateX(-50%) !important; margin: 0 !important; z-index: 3;
+  background: none !important; min-width: 0 !important; height: auto !important; min-height: 0 !important; padding: 0 4px !important; box-sizing: content-box !important;
+  border-style: solid !important; border-color: transparent !important; border-width: 35px 62px 11px 62px !important;
+  border-image: var(--v13-baslik-kemer) 96 220 36 220 fill / 35px 80px 13px 80px / 0 stretch !important;
+  line-height: 24px !important; display: flex !important; align-items: center; justify-content: center; white-space: nowrap; text-align: center;
+  color: #f3dfa6 !important; text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .8) !important; pointer-events: none;
+}
+html.v13[data-faction="ocak"][data-faction][data-faction] #win .frame > header h2 { color: #f1d9b4 !important; }
+/* üst kenardaki kemer motifi geniş pencerede esnemesin: yatay kenarlar döşenir, dikey kenarlar esner */
+html.v13[data-faction][data-faction][data-faction] #win.win .frame { border-image-repeat: round stretch !important; }
+/* tam ekran pencereler (derli olmayan): çerçeve ekran kenarına dayanır → taşma yok, kemer içeride kalır */
+html.v13[data-faction][data-faction][data-faction] #win.win.full:not(.derli) .frame { border-image-width: 30px 26px 22px 26px !important; border-image-outset: 4px 2px 2px 2px !important; }
+html.v13[data-faction][data-faction][data-faction] #win.win.full:not(.derli) .frame > header h2 { top: -13px !important; border-width: 26px 50px 8px 50px !important; border-image-width: 26px 60px 10px 60px !important; }
+/* eski B3 köşe filigranı ve çift çerçeve artıkları (Çanta/Örs) V13 çerçevesiyle gereksiz */
+html.v13[data-faction][data-faction] #win:has(.ivbag, .ors-wrap) .frame::before, html.v13[data-faction][data-faction] #win:has(.ivbag, .ors-wrap) .frame::after { content: none !important; }
+
+/* --- 3. İç panel: sayfa yüzeyi V13 iç kartı (9 dilim 68) --- */
+html.v13[data-faction][data-faction][data-faction] #win .frame section.page {
+  border-style: solid !important; border-color: transparent !important; border-radius: 0 !important; box-shadow: none !important;
+  border-image: var(--v13-ic-kart) 68 fill / 14px / 3px stretch !important; background: none !important;
+}
+/* --- 4. Düğmeler: ikincil (480×160, uç 60), birincil (512×160, uç 88), yıkıcı, pasif, basılı --- */
+html.v13[data-faction][data-faction] .btn::before { border-image-slice: 50% 60 fill; border-image-width: 50% 14px; }
+html.v13[data-faction][data-faction] .btn.green::before, html.v13.roller[data-faction][data-faction] .btn.red:not(.tehlike)::before { border-image-slice: 50% 88 fill; border-image-width: 50% 20px; }
+html.v13[data-faction][data-faction] .btn:disabled::before, html.v13[data-faction][data-faction] .btn:not(:disabled):active::before { border-image-slice: 50% 44 fill !important; border-image-width: 50% 12px !important; }
+/* --- 5. Liste satırları (768×144, 9 dilim 18 48) --- */
+html.v13[data-faction][data-faction][data-faction] #win .page .row:not([class*="ty-"]):not(.ae-scale) {
+  border-style: solid !important; border-color: transparent !important; border-radius: 0 !important;
+  border-image: var(--v13-liste-satiri) 18 48 fill / 6px 16px / 1px stretch !important; background: none !important; box-shadow: none !important;
+}
