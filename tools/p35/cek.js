@@ -30,6 +30,7 @@ async function gir(p) {
     await ctx.storageState({ path: a2 }); console.log('durum kaydedildi', a2, await p.evaluate(() => !!document.querySelector('#hud')));
   } else {
     const ctx = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: +DPR, storageState: a1, hasTouch: true }), p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message.slice(0, 160)));
+    if (process.env.GFX) await ctx.addInitScript(g => { try { localStorage.setItem('dd_gfx', g); } catch { } }, process.env.GFX); // grafik kademesi (başsız tarayıcı 'low' seçer → şerit efekti yok)
     if (LANG !== 'tr') await ctx.addInitScript(l => { try { localStorage.setItem('dd_lang', l); } catch { } }, LANG);
     const ok = await gir(p); if (!ok) { console.error('başkente girilemedi'); process.exit(1); } await bekle(p, +(process.env.BEKLE || 3500));
     await p.evaluate(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); document.querySelector('.p26o-x')?.click(); });

@@ -11,6 +11,7 @@ import { taps, onState, now } from './api.js';
 import { phaseOf } from '../shared/realm.js';
 import { S2 } from './hub2d.js';
 import { ANVIL_TENSION_MS } from './sfx.js';
+import { fxOynat } from './p35-fx.js'; // V13/V14 arayüz efekt şeritleri (yalnız görünüş)
 import { katmanKur, katmanKaldir } from './p34-katman.js'; // P34: sahne hareket katmanları (aynı aç/kapa kuralları)
 
 const LS = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { } } };
@@ -151,6 +152,7 @@ function seritSiradaki() {
   d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = ust; d.lastChild.textContent = alt;
   seritEl = d;
   document.body.appendChild(d);
+  if (tur === 'seviye') fxOynat(d, 'seviye', { boyut: 150 }); else if (tur === 'sandik') fxOynat(d, 'cark', { boyut: 130 });
   seritTimer = setTimeout(() => { d.remove(); if (seritEl === d) seritEl = null; seritTimer = null; seritAktif = false; seritSiradaki(); }, 2400);
 }
 function serit(ust, alt, tur) { // seviye / başarım şeridi: sırayla 2,4 sn, birbirini ve işlem sonucunu örtmez (savaş sonuç: sol üst köşe Y2; açık pencere: alt bant Y3)
@@ -166,6 +168,7 @@ function orsSonuc(r, P0) {
   const f = document.createElement('div'); f.className = 'p33-ors ' + k; f.setAttribute('aria-hidden', 'true');
   if (r.out === 'ok' && !sakin()) for (let i = 0; i < (AYAR.efektAz ? 8 : 16); i++) { const s = document.createElement('i'); s.style.setProperty('--a', `${Math.round(R(0, 360))}deg`); s.style.setProperty('--d', `${Math.round(R(40, 110))}px`); s.style.animationDelay = `${Math.round(R(0, 120))}ms`; f.appendChild(s); }
   w.appendChild(f); setTimeout(() => f.remove(), 1300);
+  if (r.out === 'ok') fxOynat(w, 'ors', { boyut: r.plus >= 7 ? 260 : 200 });
 }
 // Görev tamamlama, sandık/ödül paketi, unvan: gerçek başarılı sonuçtan sonra kısa şerit (ödül miktarı ve içerik değişmez; ganimet penceresi kendi ekranında)
 const SERIT = { 'quest.claim': ['Görev tamamlandı', 'Ödülün alındı', 'gorev'], 'weekly.claim': ['Haftalık görev tamamlandı', 'Ödülün alındı', 'gorev'], 'clan.quest': ['Klan görevi tamamlandı', 'Katkın yazıldı', 'gorev'],
@@ -179,6 +182,10 @@ taps.add((type, payload, p) => {
   if (type !== 'anvil.upgrade') return;
   const t0 = performance.now(), P0 = orsPencere();
   p.then(r => setTimeout(() => orsSonuc(r, P0), Math.max(0, ANVIL_TENSION_MS - (performance.now() - t0)))).catch(() => { });
+});
+taps.add((type, payload, p) => { // Kader Çarkı: mücevher kırılınca ödül parlaması (ui-town ACT.spin 1350 ms bekler)
+  if (type !== 'wheel.spin') return; const t0 = performance.now();
+  p.then(r => { if (r && !r.error) setTimeout(() => fxOynat(document.querySelector('#win:not([hidden]) .gem-stage'), 'cark', { boyut: 200 }), Math.max(0, 1400 - (performance.now() - t0))); }).catch(() => { });
 });
 let lv = null, ad = null, ach = null;
 onState(s => {

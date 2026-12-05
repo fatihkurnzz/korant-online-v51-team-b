@@ -105,16 +105,32 @@ onUpdate(dt => {
 // kullanımda çözülür (yalnız kullanılan şeritler GPU'ya yüklenir). Levha havuzu efekt levhalarıyla aynı kademeye bağlıdır:
 // en düşük kademede (sprites 0) şerit de yoktur. Süreler oyun saatine bağlı (onUpdate dt).
 const SV = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-const SF = `varying vec2 vUv; uniform sampler2D map; uniform float fr; uniform float alpha; uniform float gain; uniform vec3 tint; uniform float tk;
-  void main(){ vec4 c = texture2D(map, vec2((fr + clamp(vUv.x, 0.002, 0.998)) / 12.0, vUv.y)); c.a *= alpha * smoothstep(0.5, 0.34, length(vUv - 0.5)); if (c.a < 0.01) discard; // kare kenarında kalan duman yuvarlak söner
+const SF = `varying vec2 vUv; uniform sampler2D map; uniform float fr; uniform float nf; uniform float alpha; uniform float gain; uniform vec3 tint; uniform float tk;
+  void main(){ vec4 c = texture2D(map, vec2((fr + clamp(vUv.x, 0.002, 0.998)) / nf, vUv.y)); c.a *= alpha * smoothstep(0.5, 0.34, length(vUv - 0.5)); if (c.a < 0.01) discard; // kare kenarında kalan duman yuvarlak söner
     float l = dot(c.rgb, vec3(0.299, 0.587, 0.114)); vec3 t = mix(tint * l * 1.7, vec3(1.0), smoothstep(0.75, 1.0, l)); // boyama: parlak çekirdek beyaz kalır
     gl_FragColor = vec4(mix(c.rgb, t, tk) * gain, c.a);
     #include <colorspace_fragment>
   }`;
 let VFX = null, vfxLoading = null;
 const vtex = {};
-function vfxLoad() { if (!vfxLoading) vfxLoading = import('./vfx-png.js').then(m => (VFX = m)).catch(e => console.warn('[fx] şeritler yüklenemedi', e)); return vfxLoading; }
+function vfxLoad() { if (!vfxLoading) vfxLoading = import('./vfx-png.js').then(m => (VFX = m)).catch(e => console.warn('[fx] şeritler yüklenemedi', e)); v14Load(); return vfxLoading; }
+// V51 B3: P35 V13/V14 savaş şeritleri (js/p35-fx.js; 6–8 kare, kendi süresiyle). Ad: 'v:<anahtar>'. Yüklenene dek null → çağıran eski çizimi kullanır.
+let P35FX = null, v14Loading = null;
+function v14Load() { if (!v14Loading) v14Loading = import('./p35-fx.js').then(m => m.fxPaket('savas').then(() => (P35FX = m))).catch(() => {}); return v14Loading; }
+function v14Tex(name) {
+  if (vtex[name] !== undefined) return vtex[name];
+  if (!P35FX) { v14Load(); return null; }
+  const k = name.slice(2), u = P35FX.fxUrl(k), meta = P35FX.fxMeta(k); if (!u || !meta) return (vtex[name] = null);
+  const img = new Image(), t = new THREE.Texture(img);
+  t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.userData = { n: meta.n, fps: meta.n / (meta.ms / 1000) };
+  vtex[name] = null; img.onload = () => { t.needsUpdate = true; vtex[name] = t; }; img.src = u;
+  return null;
+}
+// Eşzamanlı V14 şeridi en çok 4 (katalog kuralı); doluysa çizilmez (çağıran eski efektle yetinir).
+const V14_MAX = 4;
+function v14(k, x, y, z, o = {}) { if (strips.reduce((a, s) => a + (s.on && s.v14 ? 1 : 0), 0) >= V14_MAX) return null; const s = strip('v:' + k, x, y, z, o); if (s) s.v14 = true; return s; }
 function vfxTex(name) {
+  if (name.charCodeAt(1) === 58 && name[0] === 'v') return v14Tex(name);
   if (vtex[name] !== undefined) return vtex[name];
   if (!VFX) { vfxLoad(); return null; }
   const u = VFX.url(name); if (!u) return (vtex[name] = null);
@@ -132,7 +148,7 @@ function rebuildStrips() {
   const n = gfx.T.sprites ? Math.max(6, Math.round(gfx.T.sprites / 2)) : 0;
   for (let i = 0; i < n; i++) {
     const mat = new THREE.ShaderMaterial({ vertexShader: SV, fragmentShader: SF, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { map: { value: null }, fr: { value: 0 }, alpha: { value: 1 }, gain: { value: 1.25 }, tint: { value: new THREE.Color() }, tk: { value: 0 } } });
+      uniforms: { map: { value: null }, fr: { value: 0 }, nf: { value: 12 }, alpha: { value: 1 }, gain: { value: 1.25 }, tint: { value: new THREE.Color() }, tk: { value: 0 } } });
     const mesh = new THREE.Mesh(GEO, mat); mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 10;
     strips.push({ mesh, u: mat.uniforms, on: false, t: 0, dur: 0.5, loop: false, s: 1, sy: 1, bill: 1, rot: 0, follow: null, fadeIn: 0 });
   }
@@ -146,6 +162,7 @@ function strip(name, x, y, z, o = {}) {
   let s = strips.find(q => !q.on); if (!s) { s = strips.reduce((a, b) => (a.t > b.t ? a : b)); }
   const m = s.mesh; if (m.parent !== scene) scene.add(m);
   s.on = true; s.t = -(o.delay || 0); s.loop = !!o.loop; s.dur = o.dur || 0.5; s.s = o.size || 1; s.sy = o.sy || 1; s.bill = o.bill ?? 1; s.rot = o.rot || 0;
+  s.v14 = false; s.n = tex.userData?.n || 12; s.fps = tex.userData?.fps || 24; s.u.nf.value = s.n;
   s.a0 = o.alpha ?? 1; s.u.map.value = tex; s.u.gain.value = o.gain ?? 1.25; s.u.fr.value = 0;
   if (o.tint) { s.u.tint.value.setHex(o.tint); s.u.tk.value = o.tk ?? 0.85; } else s.u.tk.value = 0; s.u.alpha.value = 0;
   m.position.set(x, y, z); m.scale.set(s.s, s.s * s.sy, 1); m.visible = false;
@@ -156,10 +173,10 @@ onUpdate(dt => {
   for (let i = 0; i < strips.length; i++) {
     const s = strips[i]; if (!s.on) continue;
     s.t += dt; if (s.t < 0) continue;
-    const m = s.mesh, f = Math.floor(s.t * 24);
-    if (!s.loop && f >= 12) { stripOff(s); continue; }
+    const m = s.mesh, f = Math.floor(s.t * s.fps);
+    if (!s.loop && f >= s.n) { stripOff(s); continue; }
     if (s.loop && s.t >= s.dur) { stripOff(s); continue; }
-    m.visible = true; s.u.fr.value = f % 12;
+    m.visible = true; s.u.fr.value = f % s.n;
     // döngüde son 0.2 sn söner; tek oynatımda şeridin kendi sönmesi kullanılır
     s.u.alpha.value = s.a0 * (s.loop ? Math.min(1, s.t * 8, (s.dur - s.t) / 0.2) : 1);
     if (s.bill === 1) { m.quaternion.copy(camera.quaternion); if (s.rot) m.rotateZ(s.rot); }
@@ -268,6 +285,7 @@ export function elementCast(pos, el, color) {
   }
   if (E.cast === 'charge') sprite(K.zap, pos.x, pos.y + 0.5, pos.z, { color: E.color, core: E.core, s0: 1.4, sy: 0.6, dur: 0.22, alpha: 0.9, rot: Math.PI / 2, flick: true });
 }
+const V14_EL = { fire: 'ates', ice: 'buz', bolt: 'yildirim', poison: 'zehir' };
 // Çarpma: ateş patlar, buz kırılır, yıldırım dallanır, efsun saçılır
 export function elementImpact(pos, el, color, big = true) {
   const E = elOf(el, color), k = big ? 1 : 0.6;
@@ -277,6 +295,7 @@ export function elementImpact(pos, el, color, big = true) {
   // C10 son: kutsal ışın hedefin üstünden iner (şeridin alt kenarı göğüse oturur), gölge çöküşü hedefin önünde döner
   const drawn2 = E.impact === 'holy' ? strip('holy', pos.x, pos.y + 0.55 * k, pos.z, { size: 3.0 * k, sy: 1.25, gain: 1.15 })
     : E.impact === 'shadow' ? strip('shadow', pos.x, pos.y, pos.z, { size: 2.8 * k, gain: 1.2, rot: rnd(0, 6.28) }) : null;
+  { const vk = V14_EL[el]; if (vk) v14(vk, pos.x, pos.y + (vk === 'yildirim' ? 0.5 * k : 0), pos.z, { size: (vk === 'yildirim' ? 3.4 : 3.0) * k, gain: 1.15 }); } // V51 B3: V14 element çarpması (ateş/buz/yıldırım/zehir)
   sprite(K.glow, pos.x, pos.y, pos.z, { color: E.color, core: E.core, s0: 0.6 * k, s1: (drawn ? 1.6 : 2.6) * k, dur: 0.22, alpha: drawn ? 0.6 : 1 });
   if (E.impact === 'blast') {
     burst(pos, { color: E.color, count: N(22 * k), speed: 4.2, size: 0.09, life: 0.55, gravity: -2, drag: 1.2 });
@@ -456,38 +475,38 @@ export function statusHold(char, st, dt, acc) {
 const head = (c, out = v0) => c.headTo(out), chest = (c, out = v0) => c.chestTo(out);
 const IMPL = {
   // dmg: vuranın silahına ve yeteneğin elementine göre kıvılcım. o: { from, weaponKind, wt, el, color, heavy }
-  hit(c, o = {}) { if (!o.crit) hitStop(o.heavy ? 0.05 : 0.028); chest(c, v2); hitSpark(v2.clone(), o.from || c.pos, o.weaponKind, o.wt, o); }, // her vuruşta kısa donma (kritikte critHit daha uzun durdurur)
+  hit(c, o = {}) { if (!o.crit) hitStop(o.heavy ? 0.05 : 0.028); chest(c, v2); hitSpark(v2.clone(), o.from || c.pos, o.weaponKind, o.wt, o); if (slots.length && !o.crit && (!o.el || o.el === 'phys')) v14('darbe', v2.x, v2.y, v2.z, { size: (o.heavy ? 2.6 : 2.0) * (c.scale || 1), rot: rnd(-0.5, 0.5) }); }, // her vuruşta kısa donma (kritikte critHit daha uzun durdurur)
   // kritik: kısa duraklama, hedefe doğru küçük kamera itişi, parlak halka
   critHit(c, o = {}) {
     const C = o.special ? CRIT_FX.special : CRIT_FX;
     hitStop(C.stop); camRig.shake = Math.max(camRig.shake, C.shake);
     chest(c, v2); v1.copy(v2).sub(camRig.pos).normalize().multiplyScalar(C.nudge); nudgeCam(v1.x, v1.y, v1.z);
     if (!slots.length) return;
-    strip('critHit', v2.x, v2.y, v2.z, { size: 3.0 * (c.scale || 1), rot: rnd(-0.4, 0.4) });
+    v14('kritik', v2.x, v2.y, v2.z, { size: 3.2 * (c.scale || 1), rot: rnd(-0.3, 0.3), gain: 1.2 }) || strip('critHit', v2.x, v2.y, v2.z, { size: 3.0 * (c.scale || 1), rot: rnd(-0.4, 0.4) });
     sprite(K.ring, v2.x, v2.y, v2.z, { color: 0xffd23a, core: 0xffffff, s0: 0.5, s1: 3.4, dur: 0.3, alpha: 1, q: 0.02 });
     for (let i = 0; i < 4; i++) sprite(K.streak, v2.x, v2.y, v2.z, { color: 0xffe9a0, s0: 0.6, s1: 3.6, sy: 0.14, dur: 0.24, alpha: 1, rot: i * 0.785 + 0.3, q: 6 });
     flashLight(v2.x, v2.y, v2.z, 0xffe0a0, 10, 0.25);
   },
   weakHit(c) { if (!slots.length) return; chest(c, v2); sprite(K.chev, v2.x, v2.y + 0.7 * (c.scale || 1), v2.z, { color: 0xffe066, s0: 1.1, s1: 1.1, sy: 1.3, dur: 0.5, alpha: 0.9, p0: 0, p1: 0.8, q: 1, rise: 0.8 }); },
-  shieldHit(c) { shieldHit(c); },
+  shieldHit(c) { shieldHit(c); if (slots.length) { chest(c, v2); v14('kalkan', v2.x, v2.y, v2.z, { size: 3.0 * (c.scale || 1) }); } },
   // ölüm: gövde erir (malzemedeki erime değeri), kül ve kor yükselir
   dissolve(c) {
     const k = c.scale || 1, n = N(18);
-    chest(c, v2); strip('dissolve', v2.x, v2.y, v2.z, { size: 2.6 * k, gain: 1.1 });
+    chest(c, v2); strip('dissolve', v2.x, v2.y, v2.z, { size: 2.6 * k, gain: 1.1 }); v14('yenilgi', v2.x, v2.y + 0.2 * k, v2.z, { size: 3.0 * k, alpha: 0.9 });
     for (let i = 0; i < n; i++) particle(c.pos.x + rnd(-0.5, 0.5) * k, rnd(0.1, 1.6) * k, c.pos.z + rnd(-0.4, 0.4) * k, rnd(-0.3, 0.3), rnd(0.5, 1.6), rnd(-0.3, 0.3), i % 3 ? 0xff8a3a : 0xffd9a0, 0.09, rnd(0.6, 1.2), 0.6, 0.8);
     burst(v0.set(c.pos.x, 0.5 * k, c.pos.z), { color: 0x3a342e, count: N(8), speed: 0.9, size: 0.24, life: 1.2, gravity: 0.7, up: 1.2, smoke: true, grow: 1.4, drag: 1 });
   },
-  heal(c, o = {}) { healAura(c, o.color || 0x6dff8a); },
+  heal(c, o = {}) { healAura(c, o.color || 0x6dff8a); if (slots.length) { chest(c, v2); v14('sifa', v2.x, v2.y + 0.2 * (c.scale || 1), v2.z, { size: 3.0 * (c.scale || 1) }); } },
   status(c, o = {}) { statusMark(c, o.s); },
-  resist(c) { if (!slots.length) return; chest(c, v2); sprite(K.ring, v2.x, v2.y, v2.z, { color: 0xc8d2e0, s0: 2.2, s1: 1.2, dur: 0.3, alpha: 0.7, q: 0.02 }); sprite(K.streak, v2.x, v2.y, v2.z, { color: 0xffffff, s0: 1, s1: 2.2, sy: 0.2, dur: 0.2, alpha: 0.8, rot: 0.8, q: 4 }); },
+  resist(c) { if (!slots.length) return; chest(c, v2); v14('blok', v2.x, v2.y, v2.z, { size: 2.4 * (c.scale || 1), rot: rnd(-0.4, 0.4) }); sprite(K.ring, v2.x, v2.y, v2.z, { color: 0xc8d2e0, s0: 2.2, s1: 1.2, dur: 0.3, alpha: 0.7, q: 0.02 }); sprite(K.streak, v2.x, v2.y, v2.z, { color: 0xffffff, s0: 1, s1: 2.2, sy: 0.2, dur: 0.2, alpha: 0.8, rot: 0.8, q: 4 }); },
   // sıra çubuğu: ileri alındıysa hız çizgileri öne, geri itildiyse arkaya
   tempo(c, o = {}) { if (!slots.length) return; chest(c, v2); const up = (o.v || 0) >= 0; for (let i = 0; i < 2; i++) sprite(K.chev, v2.x, v2.y + (up ? 0 : 0.4), v2.z, { color: up ? 0x8fffd0 : 0x9a8aa8, s0: 0.9, s1: 0.9, sy: 1.5, dur: 0.5, alpha: 0.8, p0: 0, p1: 0.9, q: up ? 1 : -1, rise: up ? 0.7 : -0.5, delay: i * 0.1 }); },
   cleanse(c) { chest(c, v2); burst(v2, { color: 0xeafaff, count: N(14), speed: 2.2, size: 0.06, life: 0.6, gravity: 1, drag: 1.5 }); if (slots.length) sprite(K.ring, c.pos.x, 0.16, c.pos.z, { bill: 2, color: 0xbfe6ff, core: 0xffffff, s0: 0.5, s1: 3 * (c.scale || 1), dur: 0.5, alpha: 0.8, q: 0.02 }); },
   revive(c) { healAura(c, 0xfff0a0); if (slots.length) sprite(K.beam, c.pos.x, 3, c.pos.z, { color: 0xfff0a0, core: 0xffffff, s0: 0.5, s1: 1.8 * (c.scale || 1), sy: 4, dur: 0.9, alpha: 0.7 }); },
   // boss evre değiştirdi: kızıl dalga
-  phase(c) { const k = c.scale || 1; camRig.shake = Math.max(camRig.shake, 0.5); shockwave(c.pos, 0xff5a3a, 3 * k); chest(c, v2); burst(v2, { color: 0xff5a3a, count: N(20), speed: 3.4, size: 0.08, life: 0.7, gravity: 1 }); flashLight(v2.x, v2.y, v2.z, 0xff5a3a, 14, 0.6); },
+  phase(c) { const k = c.scale || 1; camRig.shake = Math.max(camRig.shake, 0.5); if (slots.length) { chest(c, v2); v14('bossdalga', v2.x, v2.y, v2.z, { size: 5.0 * k, gain: 1.2 }); } shockwave(c.pos, 0xff5a3a, 3 * k); chest(c, v2); burst(v2, { color: 0xff5a3a, count: N(20), speed: 3.4, size: 0.08, life: 0.7, gravity: 1 }); flashLight(v2.x, v2.y, v2.z, 0xff5a3a, 14, 0.6); },
   burnTick(c) { chest(c, v2); burst(v2, { color: 0xff6a1a, count: N(8), speed: 1.4, size: 0.08, life: 0.5, gravity: 3, up: 1.4, spread: 0.5 }); if (slots.length) sprite(K.glow, v2.x, v2.y, v2.z, { color: 0xff6a1a, core: 0xffe08a, s0: 0.6, s1: 1.6, dur: 0.3, alpha: 0.7 }); },
-  poisonTick(c) { chest(c, v2); burst(v2, { color: 0x8aff3a, count: N(7), speed: 1, size: 0.08, life: 0.8, gravity: 1, up: 1, spread: 0.5, drag: 1.5 }); burst(v2, { color: 0x3a5a1e, count: N(3), speed: 0.6, size: 0.2, life: 0.9, gravity: 0.5, smoke: true, grow: 1.2 }); },
+  poisonTick(c) { chest(c, v2); if (slots.length) v14('zehir', v2.x, v2.y, v2.z, { size: 2.4 * (c.scale || 1), alpha: 0.85 }); burst(v2, { color: 0x8aff3a, count: N(7), speed: 1, size: 0.08, life: 0.8, gravity: 1, up: 1, spread: 0.5, drag: 1.5 }); burst(v2, { color: 0x3a5a1e, count: N(3), speed: 0.6, size: 0.2, life: 0.9, gravity: 0.5, smoke: true, grow: 1.2 }); },
   bleedTick(c) { chest(c, v2); burst(v2, { color: 0xd0202a, count: N(7), speed: 1.2, size: 0.06, life: 0.6, gravity: 5, up: 0.4, spread: 0.6 }); },
   // patlatma: kalan süren hasar bir anda işler. o.s: patlatılan etkiler (ilkinin rengi)
   detonate(c, o = {}) {
@@ -504,7 +523,7 @@ const IMPL = {
   wardOff(c) { shieldHit(c, STATUS_FX.ward.color); },
   regenTick(c) { burst(v0.set(c.pos.x, 0.4, c.pos.z), { color: 0x7dff8a, count: N(8), speed: 1.2, size: 0.05, life: 0.9, gravity: 1.2, up: 2.4, spread: 0.5 }); },
   skipTurn(c, o = {}) { statusMark(c, o.s === 'freeze' ? 'freeze' : 'stun'); },
-  enrage(c) { const k = c.scale || 1; chest(c, v2); burst(v2, { color: 0xff3a2a, count: N(16), speed: 2.4, size: 0.08, life: 0.7, gravity: 2.5, up: 1.6 }); if (slots.length) sprite(K.ring, c.pos.x, 0.16, c.pos.z, { bill: 2, color: 0xff3a2a, s0: 1, s1: 3.4 * k, dur: 0.5, alpha: 0.9, q: 0.06 }); },
+  enrage(c) { const k = c.scale || 1; chest(c, v2); if (slots.length) v14('bossofke', v2.x, v2.y, v2.z, { size: 4.2 * k, loop: true, dur: 1.44, gain: 1.2 }); burst(v2, { color: 0xff3a2a, count: N(16), speed: 2.4, size: 0.08, life: 0.7, gravity: 2.5, up: 1.6 }); if (slots.length) sprite(K.ring, c.pos.x, 0.16, c.pos.z, { bill: 2, color: 0xff3a2a, s0: 1, s1: 3.4 * k, dur: 0.5, alpha: 0.9, q: 0.06 }); },
   // yeni düşman sahneye girdi: ayak altında toz
   waveIn(c) { burst(v0.set(c.pos.x, 0.25, c.pos.z), { color: 0x8a7a66, count: N(5), speed: 1.4, size: 0.2, life: 0.7, gravity: 0.3, up: 0.5, smoke: true, grow: 1.5, drag: 1.5 }); },
   // sıra bu birimde: ayak altında kısa bir halka (kimin oynadığı uzaktan da okunsun)
@@ -518,7 +537,7 @@ const IMPL = {
     burst(v0.set(x, 0.3, z), { color: 0x6a5a4a, count: N(14), speed: 2.6, size: 0.3, life: 1.1, gravity: 0.3, up: 0.5, smoke: true, grow: 1.6, drag: 1.6 });
     burst(v0.set(x, 0.4, z), { color: c.fx || 0xff5a3a, count: N(22), speed: 3, size: 0.07, life: 0.9, gravity: 1.5, up: 1.8 });
     if (!slots.length) return;
-    strip('bossEntrance', x, 1.6 * k, z, { size: 4.4 * k, dur: 0.5 });
+    strip('bossEntrance', x, 1.6 * k, z, { size: 4.4 * k, dur: 0.5 }); v14('bossyer', x, 0.9 * k, z, { size: 5.2 * k, gain: 1.15 });
     for (let i = 0; i < 3; i++) sprite(K.ring, x, 0.16, z, { bill: 2, color: c.fx || 0xff5a3a, core: 0xffe0c0, s0: 0.8, s1: (3 + i * 1.6) * k, dur: 0.7, alpha: 0.9, q: 0.05, delay: i * 0.14 });
     sprite(K.beam, x, 2.2 * k, z, { color: c.fx || 0xff5a3a, core: 0xffffff, s0: 2.4 * k, s1: 0.8 * k, sy: 2.6, dur: 0.8, alpha: 0.6 });
     flashLight(x, 1.5 * k, z, c.fx || 0xff5a3a, 16, 0.9);

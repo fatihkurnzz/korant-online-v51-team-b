@@ -1,0 +1,887 @@
+{
+  "paket": "KORANT_P35_V14_SAVAS_VE_ORTAM_ANIMASYON_PAKETI",
+  "surum": "V14 (Tamamlayıcı Bağımsız Animasyon Teslimi — Gemini Sanat Kapanışı)",
+  "kaynak_dogrulama": [
+    "oyun-son/js/combat.js (EVENT_FX, ELEMENT_FX, ANIM_FX, .p26vfx, .flash.p26-faz, #bboss)",
+    "oyun-son/js/ui-yetenek.js (4 sınıf, 12 ağaç)",
+    "oyun-son/js/ui-sinif.js (8 uzmanlık yolu)",
+    "oyun-son/js/ui-baskin.js (Dünya Baskını · Kül Ağası)",
+    "oyun-son/js/ui-zindan.js (Yeraltı Ocağı, Kül Kulesi, Gök Yarığı, Mühürlü Oda)",
+    "oyun-son/js/i18n/en-content.js (Gerçek sınıf, uzmanlık, yetenek, durum ve boss adları)"
+  ],
+  "v14_yeni_efekt_sayisi": 16,
+  "v13_mevcut_efekt_referanslari_tekrarlanmadi": [
+    {
+      "id": "fx_ors_kivilcim_ve_parlama_v13",
+      "paket": "V13",
+      "kullanim": "Örs (+basma, su verme, parçalama)"
+    },
+    {
+      "id": "fx_zafer_altin_isik_halesi_v13",
+      "paket": "V13",
+      "kullanim": "Savaş Zafer ekranı (EVENT_FX.victory)"
+    },
+    {
+      "id": "fx_nadirlik_parilti_v13",
+      "paket": "V13",
+      "kullanim": "Nadir/Eşsiz eşya yuvası parıltısı"
+    },
+    {
+      "id": "fx_savas_darbe_ve_kesik_v13",
+      "paket": "V13",
+      "kullanim": "Temel fiziksel kılıç/hançer darbesi (.p26vfx-kilic, EVENT_FX.dmg phys)"
+    },
+    {
+      "id": "fx_buton_isik_tarama_v13",
+      "paket": "V13",
+      "kullanim": "Öne çıkan CTA düğme taraması"
+    },
+    {
+      "id": "fx_kader_carki_ve_sandik_parlama_v13",
+      "paket": "V13",
+      "kullanim": "Kader Çarkı ve ödül sandığı açılışı"
+    }
+  ],
+  "v14_efekt_listesi": [
+    {
+      "id": "fx_ates_patlama_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 75,
+      "total_duration_ms": 600,
+      "motion": "burst",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_ates_patlama_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_ates_patlama_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_ates_patlama_v14/",
+      "strip_bytes": 70346,
+      "anim_bytes": 106666,
+      "kategori": "Savaş / Element",
+      "element": "fire",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.dmg(fire), ELEMENT_FX.fire, .p26vfx-alev",
+      "css_class": ".kp35-v14-ates-patlama"
+    },
+    {
+      "id": "fx_buz_kristal_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 80,
+      "total_duration_ms": 640,
+      "motion": "shatter",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_buz_kristal_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_buz_kristal_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_buz_kristal_v14/",
+      "strip_bytes": 196054,
+      "anim_bytes": 241044,
+      "kategori": "Savaş / Element",
+      "element": "ice",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.dmg(ice), ELEMENT_FX.ice, STATUS.freeze/slow",
+      "css_class": ".kp35-v14-buz-kristal"
+    },
+    {
+      "id": "fx_yildirim_carpmasi_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 6,
+      "strip_w": 1536,
+      "strip_h": 256,
+      "frame_duration_ms": 60,
+      "total_duration_ms": 360,
+      "motion": "strike",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_yildirim_carpmasi_v14_strip_6f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_yildirim_carpmasi_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_yildirim_carpmasi_v14/",
+      "strip_bytes": 45480,
+      "anim_bytes": 64074,
+      "kategori": "Savaş / Element",
+      "element": "bolt",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.dmg(bolt), ELEMENT_FX.bolt, STATUS.stun",
+      "css_class": ".kp35-v14-yildirim-carpmasi"
+    },
+    {
+      "id": "fx_zehir_bulutu_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 95,
+      "total_duration_ms": 760,
+      "motion": "swirl",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_zehir_bulutu_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_zehir_bulutu_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_zehir_bulutu_v14/",
+      "strip_bytes": 102248,
+      "anim_bytes": 143356,
+      "kategori": "Savaş / Durum",
+      "element": "poison",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "fxOfTick('poison'), EVENT_FX.det(poison), EVENT_FX.st(poison)",
+      "css_class": ".kp35-v14-zehir-bulutu"
+    },
+    {
+      "id": "fx_sifa_isigi_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 85,
+      "total_duration_ms": 680,
+      "motion": "rise",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_sifa_isigi_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_sifa_isigi_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_sifa_isigi_v14/",
+      "strip_bytes": 41470,
+      "anim_bytes": 73170,
+      "kategori": "Savaş / Destek",
+      "element": "holy",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.heal, fxOfTick('regen'), EVENT_FX.revive, EVENT_FX.cleanse",
+      "css_class": ".kp35-v14-sifa-isigi"
+    },
+    {
+      "id": "fx_kalkan_bariyer_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 90,
+      "total_duration_ms": 720,
+      "motion": "pulse_ring",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_kalkan_bariyer_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_kalkan_bariyer_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_kalkan_bariyer_v14/",
+      "strip_bytes": 138252,
+      "anim_bytes": 200480,
+      "kategori": "Savaş / Savunma",
+      "element": "shield",
+      "blend_mode": "screen",
+      "iteration_count": "infinite",
+      "combat_hook": "EVENT_FX.absorb, EVENT_FX.st(shield), .p26vfx-kalkan",
+      "css_class": ".kp35-v14-kalkan-bariyer"
+    },
+    {
+      "id": "fx_bloklama_kivilcim_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 6,
+      "strip_w": 1536,
+      "strip_h": 256,
+      "frame_duration_ms": 65,
+      "total_duration_ms": 390,
+      "motion": "impact",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_bloklama_kivilcim_v14_strip_6f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_bloklama_kivilcim_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_bloklama_kivilcim_v14/",
+      "strip_bytes": 44270,
+      "anim_bytes": 69572,
+      "kategori": "Savaş / Savunma",
+      "element": "phys",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.guard, EVENT_FX.ward, EVENT_FX.resist",
+      "css_class": ".kp35-v14-bloklama-kivilcim"
+    },
+    {
+      "id": "fx_kritik_vurus_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 6,
+      "strip_w": 1536,
+      "strip_h": 256,
+      "frame_duration_ms": 65,
+      "total_duration_ms": 390,
+      "motion": "slash_burst",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_kritik_vurus_v14_strip_6f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_kritik_vurus_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_kritik_vurus_v14/",
+      "strip_bytes": 120258,
+      "anim_bytes": 152346,
+      "kategori": "Savaş / Darbe",
+      "element": "crit",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.crit, .p26vfx-kritik",
+      "css_class": ".kp35-v14-kritik-vurus"
+    },
+    {
+      "id": "fx_yenilgi_golge_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 100,
+      "total_duration_ms": 800,
+      "motion": "descend",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_yenilgi_golge_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_yenilgi_golge_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_yenilgi_golge_v14/",
+      "strip_bytes": 80468,
+      "anim_bytes": 121710,
+      "kategori": "Savaş / Sonuç",
+      "element": "dark",
+      "blend_mode": "normal",
+      "iteration_count": "1",
+      "combat_hook": "EVENT_FX.defeat, EVENT_FX.kill, ui-zafer yenilgi",
+      "css_class": ".kp35-v14-yenilgi-golge"
+    },
+    {
+      "id": "fx_seviye_atlama_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 85,
+      "total_duration_ms": 680,
+      "motion": "pillar_rise",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_seviye_atlama_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_seviye_atlama_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_seviye_atlama_v14/",
+      "strip_bytes": 93616,
+      "anim_bytes": 111438,
+      "kategori": "İlerleme / Ödül",
+      "element": "holy",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "Seviye atlama, Usta Sınavı tamamlama, rütbe yükselişi",
+      "css_class": ".kp35-v14-seviye-atlama"
+    },
+    {
+      "id": "fx_ortam_portal_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 95,
+      "total_duration_ms": 760,
+      "motion": "vortex_loop",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_ortam_portal_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_ortam_portal_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_ortam_portal_v14/",
+      "strip_bytes": 177080,
+      "anim_bytes": 194156,
+      "kategori": "Ortam / Sahne",
+      "element": "arcane",
+      "blend_mode": "screen",
+      "iteration_count": "infinite",
+      "combat_hook": "Gök Yarığı, Mühürlü Oda, Kapı zindan geçişi",
+      "css_class": ".kp35-v14-ortam-portal"
+    },
+    {
+      "id": "fx_ortam_sancak_dalga_v14",
+      "frame_w": 192,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 1536,
+      "strip_h": 256,
+      "frame_duration_ms": 110,
+      "total_duration_ms": 880,
+      "motion": "banner_wave",
+      "mode": "magenta",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_ortam_sancak_dalga_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_ortam_sancak_dalga_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_ortam_sancak_dalga_v14/",
+      "strip_bytes": 45746,
+      "anim_bytes": 44796,
+      "kategori": "Ortam / Sahne",
+      "element": "banner",
+      "blend_mode": "normal",
+      "iteration_count": "infinite",
+      "combat_hook": "Elentha/Kragmir şehir avlusu, Sancak Savaşı, Klan Karargâhı, Hisar",
+      "css_class": ".kp35-v14-ortam-sancak-dalga"
+    },
+    {
+      "id": "fx_ortam_mesale_alevi_v14",
+      "frame_w": 192,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 1536,
+      "strip_h": 256,
+      "frame_duration_ms": 85,
+      "total_duration_ms": 680,
+      "motion": "flame_flicker",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_ortam_mesale_alevi_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_ortam_mesale_alevi_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_ortam_mesale_alevi_v14/",
+      "strip_bytes": 34302,
+      "anim_bytes": 44794,
+      "kategori": "Ortam / Sahne",
+      "element": "fire",
+      "blend_mode": "screen",
+      "iteration_count": "infinite",
+      "combat_hook": "Kragmir Dağ Salonları, Yeraltı Ocağı, Kül Kulesi, Han duvar meşaleleri",
+      "css_class": ".kp35-v14-ortam-mesale-alevi"
+    },
+    {
+      "id": "fx_boss_yer_sarsintisi_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 80,
+      "total_duration_ms": 640,
+      "motion": "quake_burst",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_boss_yer_sarsintisi_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_boss_yer_sarsintisi_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_boss_yer_sarsintisi_v14/",
+      "strip_bytes": 125754,
+      "anim_bytes": 168054,
+      "kategori": "Boss Yeteneği",
+      "element": "fire",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "Boss ağır alan saldırısı (Yer Sarsıntısı, Tuggor, Kocur, Gurrath, Tepegöz)",
+      "css_class": ".kp35-v14-boss-yer-sarsintisi"
+    },
+    {
+      "id": "fx_boss_karanlik_dalga_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 85,
+      "total_duration_ms": 680,
+      "motion": "void_wave",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_boss_karanlik_dalga_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_boss_karanlik_dalga_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_boss_karanlik_dalga_v14/",
+      "strip_bytes": 166556,
+      "anim_bytes": 228910,
+      "kategori": "Boss Yeteneği",
+      "element": "dark",
+      "blend_mode": "screen",
+      "iteration_count": "1",
+      "combat_hook": "Boss karanlık/kül dalgası (Adsız, Marven, Kül Ağası, Kaelra, Dorran)",
+      "css_class": ".kp35-v14-boss-karanlik-dalga"
+    },
+    {
+      "id": "fx_boss_ofke_aurasi_v14",
+      "frame_w": 256,
+      "frame_h": 256,
+      "frames": 8,
+      "strip_w": 2048,
+      "strip_h": 256,
+      "frame_duration_ms": 90,
+      "total_duration_ms": 720,
+      "motion": "enrage_loop",
+      "mode": "black",
+      "strip_file": "SPRITE_SERITLERI_WEBP/fx_boss_ofke_aurasi_v14_strip_8f.webp",
+      "anim_file": "HAREKETLI_ONIZLEMELER_WEBP/fx_boss_ofke_aurasi_v14_anim.webp",
+      "frames_dir": "SEFFAF_KARELER_PNG/fx_boss_ofke_aurasi_v14/",
+      "strip_bytes": 158116,
+      "anim_bytes": 237194,
+      "kategori": "Boss Evre/Öfke",
+      "element": "fire",
+      "blend_mode": "screen",
+      "iteration_count": "infinite",
+      "combat_hook": "EVENT_FX.phase, EVENT_FX.enrage, .flash.p26-faz, #bboss evre geçişi",
+      "css_class": ".kp35-v14-boss-ofke-aurasi"
+    }
+  ],
+  "sinif_ve_uzmanlik_eslemeleri": [
+    {
+      "sinif_id": "warrior",
+      "sinif_adi": "Savaşçı",
+      "agaclar": [
+        "Hücum",
+        "Siper",
+        "Öfke"
+      ],
+      "uzmanliklar": [
+        {
+          "uzmanlik_adi": "Sur Bekçisi",
+          "rol": "Koruyucu / Tank",
+          "ana_efektler": [
+            "fx_kalkan_bariyer_v14",
+            "fx_bloklama_kivilcim_v14",
+            "fx_boss_yer_sarsintisi_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Kalkan Çarpması / Kalkan Darbesi / Kalkan Hücumu",
+              "efekt": "fx_bloklama_kivilcim_v14",
+              "ek_efekt": "fx_savas_darbe_ve_kesik_v13 (V13)"
+            },
+            {
+              "yetenek": "Demir Duvar / Son Kale / Sağlam Kalkan / Çelik Çember / Sur Duvarı / Kol Kanat",
+              "efekt": "fx_kalkan_bariyer_v14",
+              "ek_efekt": "fx_bloklama_kivilcim_v14"
+            },
+            {
+              "yetenek": "Karşı Koy / Sarsılmaz / Dik Duruş / Yılmaz",
+              "efekt": "fx_bloklama_kivilcim_v14",
+              "ek_efekt": "fx_kalkan_bariyer_v14"
+            },
+            {
+              "yetenek": "Sancak Dik",
+              "efekt": "fx_ortam_sancak_dalga_v14",
+              "ek_efekt": "fx_kalkan_bariyer_v14"
+            },
+            {
+              "yetenek": "Toprak Yaran / Yer Yaran",
+              "efekt": "fx_boss_yer_sarsintisi_v14",
+              "ek_efekt": "fx_savas_darbe_ve_kesik_v13 (V13)"
+            }
+          ]
+        },
+        {
+          "uzmanlik_adi": "Zırh Yaran",
+          "rol": "Yıkıcı / Ağır Hasar",
+          "ana_efektler": [
+            "fx_kritik_vurus_v14",
+            "fx_savas_darbe_ve_kesik_v13 (V13)",
+            "fx_boss_ofke_aurasi_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Kılıç Darbesi / Çifte Vuruş / Yarma / Yarım Ay / Teber Savur / Kasırga Dönüşü",
+              "efekt": "fx_savas_darbe_ve_kesik_v13 (V13)",
+              "ek_efekt": "fx_kritik_vurus_v14"
+            },
+            {
+              "yetenek": "Zırh Delen / Yarık Aç / Delici Ağız / Kırık Hat / Zırh Tanımaz / Son Yarma / Yıkım Teberi / İnfaz / Kıyamet Baltası",
+              "efekt": "fx_kritik_vurus_v14",
+              "ek_efekt": "fx_savas_darbe_ve_kesik_v13 (V13)"
+            },
+            {
+              "yetenek": "Savaş Narası / Kızgın Kan / Gözü Dönmüş / Kükreme / Kıyım",
+              "efekt": "fx_boss_ofke_aurasi_v14",
+              "ek_efekt": "fx_kritik_vurus_v14"
+            },
+            {
+              "yetenek": "İkinci Soluk",
+              "efekt": "fx_sifa_isigi_v14",
+              "ek_efekt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sinif_id": "rogue",
+      "sinif_adi": "Suikastçı",
+      "agaclar": [
+        "Hançer",
+        "Yay",
+        "İz"
+      ],
+      "uzmanliklar": [
+        {
+          "uzmanlik_adi": "Ağu Ustası",
+          "rol": "Zehirci / Süren Hasar Patlatma",
+          "ana_efektler": [
+            "fx_zehir_bulutu_v14",
+            "fx_kritik_vurus_v14",
+            "fx_savas_darbe_ve_kesik_v13 (V13)"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Zehirli Bıçak / Ağulu Kesik / Ağu Bulutu / Kara Ağu / Kana İşleyen",
+              "efekt": "fx_zehir_bulutu_v14",
+              "ek_efekt": "fx_savas_darbe_ve_kesik_v13 (V13)"
+            },
+            {
+              "yetenek": "Hançer Darbesi / Bilek Kesiği / Bıçak Yelpazesi / Sinsi Vuruş / Böğür Deşen / Yedi Kesik",
+              "efekt": "fx_savas_darbe_ve_kesik_v13 (V13)",
+              "ek_efekt": "fx_kritik_vurus_v14"
+            },
+            {
+              "yetenek": "Ölümcül Kesinlik / Zayıf Nokta / Son Perde / Arkadan Dolan",
+              "efekt": "fx_kritik_vurus_v14",
+              "ek_efekt": "fx_zehir_bulutu_v14"
+            },
+            {
+              "yetenek": "Duman Perdesi / Gölge Dansı / Gölge Sıçrayışı / Gölge Perdesi / Gölge Fırtınası",
+              "efekt": "fx_boss_karanlik_dalga_v14",
+              "ek_efekt": "fx_bloklama_kivilcim_v14"
+            },
+            {
+              "yetenek": "Yara Sar / Kan Emen",
+              "efekt": "fx_sifa_isigi_v14",
+              "ek_efekt": ""
+            }
+          ]
+        },
+        {
+          "uzmanlik_adi": "Keskin Nişancı",
+          "rol": "Okçu / Nişan & Yıldırım Oku",
+          "ana_efektler": [
+            "fx_yildirim_carpmasi_v14",
+            "fx_kritik_vurus_v14",
+            "fx_ates_patlama_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Yıldırım Oku / Fırtına Tüyü",
+              "efekt": "fx_yildirim_carpmasi_v14",
+              "ek_efekt": "fx_kritik_vurus_v14"
+            },
+            {
+              "yetenek": "Alev Oku",
+              "efekt": "fx_ates_patlama_v14",
+              "ek_efekt": "fx_kritik_vurus_v14"
+            },
+            {
+              "yetenek": "İkiz Ok / Ok Yağmuru / Ok Seli / Gök Yağmuru / Sakatlayan Ok / Delici Ok / Gök Delen / Tek Atış / Nişan Al",
+              "efekt": "fx_kritik_vurus_v14",
+              "ek_efekt": "fx_savas_darbe_ve_kesik_v13 (V13)"
+            },
+            {
+              "yetenek": "Çevik Adım / Rüzgâr Adımı / Rüzgâr Koşusu / Kaygan / Göz Boyama",
+              "efekt": "fx_bloklama_kivilcim_v14",
+              "ek_efekt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sinif_id": "priest",
+      "sinif_adi": "Şifacı (Kragmir: Şaman)",
+      "agaclar": [
+        "Şifa",
+        "Rün Mührü",
+        "Kara Rün"
+      ],
+      "uzmanliklar": [
+        {
+          "uzmanlik_adi": "Otacı",
+          "rol": "Şifacı / Arındırma & Kalkan",
+          "ana_efektler": [
+            "fx_sifa_isigi_v14",
+            "fx_kalkan_bariyer_v14",
+            "fx_seviye_atlama_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Şifa Rünü / Büyük Şifa / Şifalı Eller / Topluca Şifa / Hayat Pınarı / Merhem / Ot Demeti / Can Suyu / Toplu Merhem / Hayat Otu",
+              "efekt": "fx_sifa_isigi_v14",
+              "ek_efekt": ""
+            },
+            {
+              "yetenek": "Diriliş / Mucize / Kadim Işık / Bereket",
+              "efekt": "fx_seviye_atlama_v14",
+              "ek_efekt": "fx_sifa_isigi_v14"
+            },
+            {
+              "yetenek": "Zırh Rünü / Koruma Bağı / Koruyucu Hale / Kadim Zırh / Yüce Rün Mührü / Dokunulmazlık / Taşın Kalkanı",
+              "efekt": "fx_kalkan_bariyer_v14",
+              "ek_efekt": "fx_bloklama_kivilcim_v14"
+            }
+          ]
+        },
+        {
+          "uzmanlik_adi": "Büyübozan",
+          "rol": "Bozucu / Sökme, Kara Rün & Yıldırım",
+          "ana_efektler": [
+            "fx_yildirim_carpmasi_v14",
+            "fx_boss_karanlik_dalga_v14",
+            "fx_bloklama_kivilcim_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Yıldırım Topuzu / Gök Gürlemesi / Yıldırım Damarı / Gök Tokmağı",
+              "efekt": "fx_yildirim_carpmasi_v14",
+              "ek_efekt": "fx_kritik_vurus_v14"
+            },
+            {
+              "yetenek": "Zırh Çürüten / Kara Bilgi / Güç Kıran / Ağır Zincir / Kara Mühür / Hüküm / Büyük Bozgun",
+              "efekt": "fx_boss_karanlik_dalga_v14",
+              "ek_efekt": "fx_zehir_bulutu_v14"
+            },
+            {
+              "yetenek": "Büyü Söken / Düzen Bozan / Bozucu Bakış / Sarsıntı Halkası / Sert Topuz / Gürz Darbesi",
+              "efekt": "fx_bloklama_kivilcim_v14",
+              "ek_efekt": "fx_yildirim_carpmasi_v14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sinif_id": "mage",
+      "sinif_adi": "Büyücü",
+      "agaclar": [
+        "Ateş",
+        "Buz",
+        "Yıldırım"
+      ],
+      "uzmanliklar": [
+        {
+          "uzmanlik_adi": "Alazcı",
+          "rol": "Ateşçi / Alan Yanık & Patlatma",
+          "ana_efektler": [
+            "fx_ates_patlama_v14",
+            "fx_boss_yer_sarsintisi_v14",
+            "fx_kritik_vurus_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Alev Topu / Kor Mızrağı / Alev Dalgası / Tutuştur / Yangın / Ateş Yağmuru / Kıvılcım Saç / Harlı Ateş / Körük / Kavuran",
+              "efekt": "fx_ates_patlama_v14",
+              "ek_efekt": ""
+            },
+            {
+              "yetenek": "Ateş Sütunu / Kızıl Kıyamet / Kor Patlaması / Yakıp Geçen / Kül Et / Alaz Kasırgası",
+              "efekt": "fx_ates_patlama_v14",
+              "ek_efekt": "fx_boss_yer_sarsintisi_v14"
+            },
+            {
+              "yetenek": "Büyü Kalkanı",
+              "efekt": "fx_kalkan_bariyer_v14",
+              "ek_efekt": ""
+            }
+          ]
+        },
+        {
+          "uzmanlik_adi": "Boran Bilgesi",
+          "rol": "Fırtınacı / Buz & Yıldırım Kontrol",
+          "ana_efektler": [
+            "fx_buz_kristal_v14",
+            "fx_yildirim_carpmasi_v14",
+            "fx_kalkan_bariyer_v14"
+          ],
+          "gercek_yetenek_eslemeleri": [
+            {
+              "yetenek": "Buz Oku / Buz Halkası / Buz Kıymığı / Don Halkası / Buz Hapsi / Tipi / Mutlak Sıfır / Ayaz Zinciri / Keskin Ayaz / Buz Tutan",
+              "efekt": "fx_buz_kristal_v14",
+              "ek_efekt": ""
+            },
+            {
+              "yetenek": "Kırağı Zırhı",
+              "efekt": "fx_kalkan_bariyer_v14",
+              "ek_efekt": "fx_buz_kristal_v14"
+            },
+            {
+              "yetenek": "Çatal Şimşek / Zincir Şimşek / Sersemleten Çarpma / Fırtına Çağrısı / Gök Gürültüsü / Yıldırım Hükmü / Yıldız Çöküşü / Donduran Şimşek / Boran / Boran Soluğu / Çifte Akım",
+              "efekt": "fx_yildirim_carpmasi_v14",
+              "ek_efekt": "fx_buz_kristal_v14"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "boss_ve_evre_eslemeleri": [
+    {
+      "bolge": "Vahran Ovası",
+      "boss": "Yağmacıbaşı Grisk",
+      "yetenek_ve_evre": "Pusu / Ezici Darbe",
+      "ana_efekt": "fx_kritik_vurus_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Vahran Ovası",
+      "boss": "Bataklık Şamanı Oruk",
+      "yetenek_ve_evre": "Bataklık Bedduası / Çamur Merhemi",
+      "ana_efekt": "fx_zehir_bulutu_v14",
+      "evre_efekti": "fx_sifa_isigi_v14"
+    },
+    {
+      "bolge": "Vahran Ovası",
+      "boss": "Taşkıran Reisi Borak",
+      "yetenek_ve_evre": "Yer Sarsıntısı / Ezici Darbe",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Vahran Ovası",
+      "boss": "Mezar Bekçisi Dorran",
+      "yetenek_ve_evre": "Mezar Soğuğu / Kemik Siperi",
+      "ana_efekt": "fx_boss_karanlik_dalga_v14",
+      "evre_efekti": "fx_kalkan_bariyer_v14"
+    },
+    {
+      "bolge": "Vahran Ovası (Bölge Bossu)",
+      "boss": "Ova Beyi Gurrath",
+      "yetenek_ve_evre": "Gurrath öfkeyle kükrüyor! / Bey Yumruğu / Akın Çığlığı",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Kül Geçidi",
+      "boss": "Pasdiş Grukk",
+      "yetenek_ve_evre": "Geniş Savuruş / Kan Öfkesi",
+      "ana_efekt": "fx_kritik_vurus_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Kül Geçidi",
+      "boss": "Kül Ana Veyra",
+      "yetenek_ve_evre": "Kor Topu / Kül Fırtınası",
+      "ana_efekt": "fx_ates_patlama_v14",
+      "evre_efekti": "fx_boss_karanlik_dalga_v14"
+    },
+    {
+      "bolge": "Kül Geçidi",
+      "boss": "Korbaşı Alazar",
+      "yetenek_ve_evre": "Alazar alev alıyor! / Kor Topu",
+      "ana_efekt": "fx_ates_patlama_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Kül Geçidi",
+      "boss": "Cüruf Kralı Tuggor",
+      "yetenek_ve_evre": "Tuggor yeri dövüyor! / Yer Sarsıntısı",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Kül Geçidi (Bölge Bossu)",
+      "boss": "Geçit Efendisi Karak",
+      "yetenek_ve_evre": "Karak miğferini indiriyor! / Kelle Alan / Kemik Siperi",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_kalkan_bariyer_v14"
+    },
+    {
+      "bolge": "Kızıl Bahar Meydanı",
+      "boss": "Çapulcu Beyi Sarn",
+      "yetenek_ve_evre": "Sarn gölgeye karışıyor! / Pusu",
+      "ana_efekt": "fx_boss_karanlik_dalga_v14",
+      "evre_efekti": "fx_kritik_vurus_v14"
+    },
+    {
+      "bolge": "Kızıl Bahar Meydanı",
+      "boss": "Ulu Kam Kaelra",
+      "yetenek_ve_evre": "Kaelra ataları çağırıyor! / Ata Rünü / Kem Göz",
+      "ana_efekt": "fx_boss_karanlik_dalga_v14",
+      "evre_efekti": "fx_sifa_isigi_v14"
+    },
+    {
+      "bolge": "Kızıl Bahar Meydanı",
+      "boss": "Balta Hatun Ysolde",
+      "yetenek_ve_evre": "Ysolde baltasını çift elle kavrıyor! / Kelle Alan",
+      "ana_efekt": "fx_kritik_vurus_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Kızıl Bahar Meydanı",
+      "boss": "Yay Ustası Tolvan",
+      "yetenek_ve_evre": "Tolvan üç oku birden geriyor! / Ok Sağanağı / Nişanlı Atış",
+      "ana_efekt": "fx_kritik_vurus_v14",
+      "evre_efekti": "fx_yildirim_carpmasi_v14"
+    },
+    {
+      "bolge": "Kızıl Bahar Meydanı (Bölge Bossu)",
+      "boss": "Meydan Beyi Kordath",
+      "yetenek_ve_evre": "Kordath tuğunu yere saplıyor! / Tuğ Gölgesi / Yıldıran Nara",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_ortam_sancak_dalga_v14"
+    },
+    {
+      "bolge": "Sisli Çukur",
+      "boss": "Kazan Bekçisi Tugrak",
+      "yetenek_ve_evre": "Tugrak kalkanını buzla/külle kaplıyor!",
+      "ana_efekt": "fx_kalkan_bariyer_v14",
+      "evre_efekti": "fx_buz_kristal_v14"
+    },
+    {
+      "bolge": "Sisli Çukur",
+      "boss": "Kül Kâhini Aysel",
+      "yetenek_ve_evre": "Aysel tipiyi/kül fırtınasını çağırıyor! / Yayla Tipisi / Ayaz Oku",
+      "ana_efekt": "fx_buz_kristal_v14",
+      "evre_efekti": "fx_boss_karanlik_dalga_v14"
+    },
+    {
+      "bolge": "Sisli Çukur",
+      "boss": "Kemik Devi Kocur",
+      "yetenek_ve_evre": "Kocur çığ gibi geliyor! / Yer Sarsıntısı",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Sisli Çukur",
+      "boss": "Mareşal Marven",
+      "yetenek_ve_evre": "Marven mezarları uyandırıyor! / Can Sömüren",
+      "ana_efekt": "fx_boss_karanlik_dalga_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Sisli Çukur (Son Boss)",
+      "boss": "Adsız, Tarikat Lideri",
+      "yetenek_ve_evre": "Adsız gürzünü kaldırıyor! / Kül yağmaya başlıyor! / Son gücünü topluyor!",
+      "ana_efekt": "fx_boss_karanlik_dalga_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Dünya Baskını",
+      "boss": "Kül Ağası (Küllerin Tarikatı)",
+      "yetenek_ve_evre": "Baskın küresel kül dalgası ve öfke evresi",
+      "ana_efekt": "fx_boss_karanlik_dalga_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    },
+    {
+      "bolge": "Oba Avı (Klan Bossu)",
+      "boss": "Tepegöz",
+      "yetenek_ve_evre": "Ezici Darbe / Yer Sarsıntısı / Öfke ×N",
+      "ana_efekt": "fx_boss_yer_sarsintisi_v14",
+      "evre_efekti": "fx_boss_ofke_aurasi_v14"
+    }
+  ],
+  "ortam_ve_olay_eslemeleri": [
+    {
+      "ortam": "Gök Yarığı / Mühürlü Oda / Kapı Zindan Geçişi",
+      "efekt": "fx_ortam_portal_v14",
+      "css": ".kp35-v14-ortam-portal",
+      "dongu": "Sürekli (infinite)"
+    },
+    {
+      "ortam": "Elentha & Kragmir Şehir / Sancak Savaşı / Klan Karargâhı / Hisar",
+      "efekt": "fx_ortam_sancak_dalga_v14",
+      "css": ".kp35-v14-ortam-sancak-dalga",
+      "dongu": "Sürekli (infinite)"
+    },
+    {
+      "ortam": "Kragmir Dağ Salonları / Yeraltı Ocağı / Kül Kulesi / Han Meşaleleri",
+      "efekt": "fx_ortam_mesale_alevi_v14",
+      "css": ".kp35-v14-ortam-mesale-alevi",
+      "dongu": "Sürekli (infinite)"
+    },
+    {
+      "ortam": "Seviye Atlama / Usta Sınavı Tamamlama / Şan Rütbesi",
+      "efekt": "fx_seviye_atlama_v14",
+      "css": ".kp35-v14-seviye-atlama",
+      "dongu": "Tek sefer (1)"
+    },
+    {
+      "ortam": "Savaş Yenilgi Ekranı / Kahraman Düşüşü (EVENT_FX.defeat)",
+      "efekt": "fx_yenilgi_golge_v14",
+      "css": ".kp35-v14-yenilgi-golge",
+      "dongu": "Tek sefer (1)"
+    }
+  ]
+}

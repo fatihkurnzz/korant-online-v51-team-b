@@ -1,0 +1,125 @@
+{
+  "version": "V13",
+  "reduced_motion_supported": true,
+  "effects": [
+    {
+      "id": "fx_ors_kivilcim_ve_parlama_v13",
+      "strip": "SPRITE_SERITLERI_WEBP/fx_ors_kivilcim_ve_parlama_v13_strip_8f.webp",
+      "frames": 8,
+      "frame_px": [
+        256,
+        256
+      ],
+      "fps": 12,
+      "duration_ms": 640,
+      "blend_mode": "screen",
+      "css_class": ".p35-fx-ors-burst",
+      "trigger": "Buyuk_Ors basarili yukseltme / donusum",
+      "screens": [
+        "P35-019",
+        "P35-020"
+      ]
+    },
+    {
+      "id": "fx_zafer_altin_isik_halesi_v13",
+      "strip": "SPRITE_SERITLERI_WEBP/fx_zafer_altin_isik_halesi_v13_strip_8f.webp",
+      "frames": 8,
+      "frame_px": [
+        256,
+        256
+      ],
+      "fps": 6,
+      "duration_ms": 1800,
+      "blend_mode": "screen",
+      "css_class": ".p35-fx-victory-halo",
+      "trigger": "Savas_Sonucu_Zafer ve buyuk odul acilisi",
+      "screens": [
+        "P35-089",
+        "P35-090",
+        "P35-013",
+        "P35-014"
+      ]
+    },
+    {
+      "id": "fx_nadirlik_parilti_v13",
+      "strip": "SPRITE_SERITLERI_WEBP/fx_nadirlik_parilti_v13_strip_8f.webp",
+      "frames": 8,
+      "frame_px": [
+        192,
+        192
+      ],
+      "fps": 6,
+      "duration_ms": 1400,
+      "blend_mode": "screen",
+      "css_class": ".p35-fx-rarity",
+      "trigger": "Nadir/Destansi/Efsanevi esya yuvasi vurgusu",
+      "screens": [
+        "P35-009",
+        "P35-010",
+        "P35-019",
+        "P35-020",
+        "P35-067",
+        "P35-068"
+      ]
+    },
+    {
+      "id": "fx_savas_darbe_ve_kesik_v13",
+      "strip": "SPRITE_SERITLERI_WEBP/fx_savas_darbe_ve_kesik_v13_strip_6f.webp",
+      "frames": 6,
+      "frame_px": [
+        256,
+        256
+      ],
+      "fps": 16,
+      "duration_ms": 360,
+      "blend_mode": "screen",
+      "css_class": ".p35-fx-slash",
+      "trigger": "Savas saldiri / kritik vurus",
+      "screens": [
+        "P35-085",
+        "P35-086",
+        "P35-055",
+        "P35-056"
+      ]
+    },
+    {
+      "id": "fx_buton_isik_tarama_v13",
+      "strip": "SPRITE_SERITLERI_WEBP/fx_buton_isik_tarama_v13_strip_8f.webp",
+      "frames": 8,
+      "frame_px": [
+        384,
+        96
+      ],
+      "fps": 12,
+      "duration_ms": 680,
+      "blend_mode": "screen",
+      "css_class": ".p35-fx-sheen",
+      "trigger": "Birincil CTA dugme hover / aktif sekme pariltisi",
+      "screens": [
+        "TUM_108_EKRAN"
+      ]
+    },
+    {
+      "id": "fx_kader_carki_ve_sandik_parlama_v13",
+      "strip": "SPRITE_SERITLERI_WEBP/fx_kader_carki_ve_sandik_parlama_v13_strip_8f.webp",
+      "frames": 8,
+      "frame_px": [
+        256,
+        256
+      ],
+      "fps": 9,
+      "duration_ms": 900,
+      "blend_mode": "screen",
+      "css_class": ".p35-fx-chest-burst",
+      "trigger": "Kader Carki ikramiye ve odul sandigi acilisi",
+      "screens": [
+        "P35-033",
+        "P35-034",
+        "P35-021",
+        "P35-022",
+        "P35-095",
+        "P35-096"
+      ]
+    }
+  ]
+}

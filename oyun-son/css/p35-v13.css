@@ -22,7 +22,7 @@ html.v13[data-faction][data-faction][data-faction] #win.win .frame {
   border-image: var(--v13-ana-cerceve) 168 148 136 148 fill / 38px 33px 30px 33px / 16px 11px 9px 11px stretch !important;
   box-shadow: none !important; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .7));
 }
-html.v13[data-faction][data-faction][data-faction] #modal .box:not(.p25bres) {
+html.v13[data-faction][data-faction][data-faction] #modal .box:not(.p25bres):not(.dlgbox) {
   border-image: var(--v13-ana-cerceve) 168 148 136 148 fill / 30px 26px 24px 26px / 10px 6px 5px 6px stretch !important; background: none !important;
 }
 /* --- 2. Başlık kemeri (9 dilim 96 220 36 220): başlık P35 referansındaki gibi üst ortada; taç/boynuz çerçevenin üstüne taşar,
@@ -100,3 +100,50 @@ html.v13[data-faction][data-faction][data-faction] #win:has(.ors-wrap) .frame > 
 /* dar yatay telefon: çerçeve inceltilir (içerik alanı korunur) */
 html.v13.narrow[data-faction][data-faction][data-faction] #win.win .frame { border-image-width: 26px 22px 20px 22px !important; border-image-outset: 5px 3px 2px 3px !important; }
 html.v13.narrow[data-faction][data-faction][data-faction] #win.win.full:not(.derli) .frame > header h2, html.v13.narrow[data-faction][data-faction][data-faction] #win .frame > header h2 { top: -12px !important; border-width: 22px 44px 7px 44px !important; border-image-width: 22px 52px 9px 52px !important; line-height: 20px !important; }
+
+/* ===== 8. Efektler (V13/V14 arayüz şeritleri; js/p35-fx.js --fx-*; html.fxui) — yalnız görünüş, 8 kare ===== */
+@keyframes p35fx-serit { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+html.fxui #modal .box.p25bres.p25r.zafer .p25r-arma { position: relative; }
+html.fxui #modal .box.p25bres.p25r.zafer .p25r-arma::before { content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 190); height: calc(var(--u) * 190); transform: translate(-50%, -54%); z-index: -1; pointer-events: none;
+  background: var(--fx-zafer) 0 0 / 800% 100% no-repeat; mix-blend-mode: screen; opacity: .85; animation: p35fx-serit 960ms steps(8, jump-none) infinite; }
+html.fxui #modal .box.p25bres.p25r .p25b.on { position: relative; overflow: hidden; }
+html.fxui #modal .box.p25bres.p25r .p25b.on::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--fx-tarama) 0 0 / 800% 100% no-repeat; mix-blend-mode: screen; opacity: .7; animation: p35fx-serit 680ms steps(8, jump-none) 3 both; animation-delay: 500ms; }
+html.fxui #modal .box.p25bres.p25r .p25r-card.es { position: relative; }
+html.fxui #modal .box.p25bres.p25r .p25r-card.es::after { content: ''; position: absolute; left: 50%; top: 42%; width: calc(var(--u) * 96); height: calc(var(--u) * 96); transform: translate(-50%, -50%); pointer-events: none; background: var(--fx-nadir) 0 0 / 800% 100% no-repeat; mix-blend-mode: screen; opacity: .6; animation: p35fx-serit 1400ms steps(8, jump-none) infinite; }
+html.fxui.motion-less #modal .box.p25bres .p25r-arma::before, html.fxui.motion-less #modal .box.p25bres .p25b.on::after, html.fxui.motion-less #modal .box.p25bres .p25r-card.es::after,
+html.fxui.p33-pil #modal .box.p25bres .p25r-card.es::after { animation: none !important; }
+html.fxui.motion-less #modal .box.p25bres .p25b.on::after, html.fxui.motion-less #modal .box.p25bres .p25r-card.es::after { display: none; }
+@media (prefers-reduced-motion: reduce) { html.fxui #modal .box.p25bres .p25r-arma::before { animation: none !important; } html.fxui #modal .box.p25bres .p25b.on::after, html.fxui #modal .box.p25bres .p25r-card.es::after { display: none; } }
+
+/* ===== 9. Diyalog (görsel roman): sahne görünür kalır, sağ altta V13 diyalog paneli + halk isimliği ===== */
+html.v13 #modal:has(> .box.dlgbox) { background: linear-gradient(180deg, rgba(6, 6, 10, .18) 0%, rgba(6, 6, 10, .30) 55%, rgba(6, 6, 10, .62) 100%) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.v13[data-faction][data-faction][data-faction] #modal .box.dlgbox { border: 0 !important; border-image: none !important; background: none !important; filter: none !important; }
+html.v13ek #modal .dlg-serit { left: 36.5%; right: 1.6%; top: 62%; bottom: 4.5%; background: none; border: 26px solid transparent; border-image: var(--v13-diyalog-paneli) 60 fill / 26px / 4px stretch; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .7)); box-shadow: none; }
+html.v13ek #modal .dlg-ad { left: 38.2% !important; top: 55.6%; height: 40px; min-width: 0 !important; padding: 0 44px; background: none; border: 0; border-image: var(--v13-npc-isimlik) 0 150 fill / 0 40px stretch; box-shadow: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .7)); }
+html.v13ek #modal .dlg-ad b { font-size: 14px; color: #f3e6c4; text-shadow: 0 1px 2px #000; }
+html.v13ek #modal .dlg-ad small { color: #d8cdb6; }
+html.v13ek #modal .dlg-txt { left: 40.6%; top: 70.5%; width: 39%; height: auto; bottom: 9.5%; font-size: 15.5px; color: #efe6d2; }
+html.v13ek #modal .dlg-say { right: 5%; top: 67.5%; color: #b9ad94; }
+html.v13ek #modal .dlg-btns { right: 4.6%; bottom: 9.5%; }
+html.v13ek.narrow #modal .dlg-serit { left: 34%; border-width: 20px; border-image-width: 20px; }
+html.v13ek.narrow #modal .dlg-ad { left: 35.5% !important; height: 34px; border-image-width: 0 34px; padding: 0 36px; }
+html.v13ek.narrow #modal .dlg-txt { left: 38%; width: 40%; font-size: 14.5px; }
+html.v13[data-faction][data-faction] #modal .dlg-btns .btn.dlg-b { background: none !important; box-shadow: none !important; border-radius: 0 !important; font: 700 13px/1 Cinzel, Georgia, serif; letter-spacing: .06em; min-width: 132px; height: 42px; padding: 0 8px;
+  border: solid transparent !important; border-width: 0 16px !important; border-image: var(--v13-buton-ikincil) 50% 60 fill / 21px 16px stretch !important; }
+html.v13[data-faction][data-faction] #modal .dlg-btns .btn.dlg-b::before { content: none !important; }
+html.v13[data-faction][data-faction] #modal .dlg-btns .btn.dlg-b.ana { color: #fff4d8; border-width: 0 22px !important; border-image: var(--v13-buton-birincil) 50% 88 fill / 21px 22px stretch !important; }
+html.v13 #modal:has(> .box.dlgbox) { background: linear-gradient(180deg, rgba(6, 6, 10, .34) 0%, rgba(6, 6, 10, .40) 55%, rgba(6, 6, 10, .66) 100%) !important; }
+
+/* ===== 10. Girdi kutusu (V13 9-dilim): pencere ve modal içi metin/sayı girdileri ===== */
+html.v13ek[data-faction][data-faction] :is(#win, #modal) :is(input[type="text"], input[type="number"], input[type="search"], input:not([type]), textarea):not(.p35-ham) {
+  background: none !important; border: solid transparent !important; border-width: 8px 12px !important; border-radius: 0 !important; box-shadow: none !important;
+  border-image: var(--v13-girdi-kutusu) 18 24 fill / 10px 14px stretch !important; color: #efe6d2; caret-color: #f1cf7a; }
+html.v13ek[data-faction][data-faction] :is(#win, #modal) :is(input[type="text"], input[type="number"], input[type="search"], input:not([type]), textarea):not(.p35-ham):focus-visible { outline: 2px solid #f1cf7a; outline-offset: 1px; }
+html.v13ek[data-faction][data-faction] :is(#win, #modal) :is(input, textarea)::placeholder { color: #9d9382; opacity: 1; }
+
+/* ===== 11. Premium: kademe armaları (taç çizimi yerine V13 kanatlı arma) ===== */
+html.v13ek[data-faction] #win .tier > h4 > svg { display: none !important; }
+html.v13ek[data-faction] #win .tier > h4::before { content: ''; display: block; width: 58px; height: 58px; margin: -6px auto 2px; background: var(--v13-premium-bronz-arma) center / contain no-repeat; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .7)); }
+html.v13ek[data-faction] #win .tier.t2 > h4::before { background-image: var(--v13-premium-gumus-arma); }
+html.v13ek[data-faction] #win .tier.t3 > h4::before { background-image: var(--v13-premium-platin-arma); }
+html.v13ek.narrow[data-faction] #win .tier > h4::before { width: 46px; height: 46px; }

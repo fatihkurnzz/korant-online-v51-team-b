@@ -21,7 +21,7 @@ async function kur() {
   try {
     await Promise.all([paket(h), paket('ortak')]); if (no !== sira) return;
     yaz('ortak'); yaz(h, h); root.dataset.v13 = h; root.classList.add('v13');
-    const ek = () => paket('ek').then(() => { if (no === sira) { yaz('ek', h); root.classList.add('v13ek'); } }).catch(() => {});
+    const ek = () => paket('ek').then(() => { if (no === sira) { yaz('ek', h); root.classList.add('v13ek'); import('./p35-fx.js').then(m => m.fxUiKur()).catch(() => {}); } }).catch(() => {});
     (window.requestIdleCallback || (f => setTimeout(f, 600)))(ek, { timeout: 4000 });
   } catch { /* eski kit kalır */ }
 }
