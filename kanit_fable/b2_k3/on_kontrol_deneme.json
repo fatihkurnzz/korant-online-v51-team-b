@@ -1,0 +1,159 @@
+{
+ "baslik": "B2 K3 holdout ön kontrol aracı — AÇIK DENEME kanıt özeti (holdout DEĞİLDİR)",
+ "tarih": "2026-12-05",
+ "aday_head": "18a29e9de3073b956c266604b027c6a4ac218691",
+ "uyari": "Buradaki tüm tohumlar açıktır ve test/denge/TOHUM_KAYDI.json içinde acik_deneme_yanmis olarak kayıtlıdır. Gizli holdout tohumları kullanılmadı, aranmadı, üretilmedi. K3 kapısı BLOCKED kalır.",
+ "arac": {
+  "tools/kabul/holdout_on_kontrol.py": "b58fbfa7e99c835478a9474290aed15a64239d12d2646b393e117da78924873d",
+  "tools/kabul/holdout_on_kontrol_test.py": "a28ee1b5317b143b18bc8f2e5ffaf54765dc86e091c494b2745ef1e474f0c432"
+ },
+ "birim_testi": "python3 tools/kabul/holdout_on_kontrol_test.py → 18 test OK",
+ "deneme_1_gercek_depo": {
+  "komut": "holdout_on_kontrol.py --aday <HEAD> --deneme --kayda-ekle --r28-seed 1901000000 --r29-seed 1905000000 --h1-blok-tohumu 2001000001(+2M×i, 16 adet) --koz-seed 2091000001 --jobs 1",
+  "tohumlar": {
+   "r28_seed": 1901000000,
+   "r29_seed": 1905000000,
+   "h1_blok_tohumlari": [
+    2001000001,
+    2003000001,
+    2005000001,
+    2007000001,
+    2009000001,
+    2011000001,
+    2013000001,
+    2015000001,
+    2017000001,
+    2019000001,
+    2021000001,
+    2023000001,
+    2025000001,
+    2027000001,
+    2029000001,
+    2031000001
+   ],
+   "koz_seed": 2091000001,
+   "koz_savas": null
+  },
+  "denetimler": {
+   "a_agac_ve_aday": "KALDI",
+   "b_dondurulmus_sha256": "GECTI",
+   "c_sabitler": "GECTI",
+   "d_kabul_araligi": "GECTI",
+   "e_aralar_ayrik": "GECTI",
+   "f_kayitla_cakisma": "GECTI",
+   "g_taahhut": "BILINMIYOR"
+  },
+  "ozet": {
+   "GECTI": 5,
+   "KALDI": 1,
+   "BILINMIYOR": 1
+  },
+  "a_kaldi_nedeni": [
+   " M tools/denge/olay_muhasebe.mjs",
+   "?? test/denge/TOHUM_KAYDI.json",
+   "?? tools/kabul/holdout_on_kontrol.py",
+   "?? tools/kabul/holdout_on_kontrol_test.py"
+  ],
+  "a_notu": "Beklenen: araç dosyaları henüz commit edilmemişti (izlenmeyen) ve tools/denge/olay_muhasebe.mjs başka bir işçe değiştirilmişti.",
+  "kayda_eklenen": 19
+ },
+ "deneme_2_scratch_temiz_klon": {
+  "aciklama": "Aynı HEAD + araç dosyaları scratch'teki paylaşımlı seyrek klonda commit edilip (depoya girmedi) --tohumlari-gizle ile koşuldu; simülasyon koşulmadı.",
+  "tohumlar": {
+   "r28_seed": 2401000000,
+   "r29_seed": 2405000000,
+   "h1_blok_tohumlari": "2501000001 + 2000000×i (i=0..15)",
+   "koz_seed": 2595000001,
+   "not": "2591000001 ve 2593000001 Köz kafes denetiminde KALDI verdi (korumalı kafes; kayıtlı 2091000001 ve 999300001 ile); üçü de yanmış kaydedildi."
+  },
+  "denetimler": {
+   "a_agac_ve_aday": "GECTI",
+   "b_dondurulmus_sha256": "GECTI",
+   "c_sabitler": "GECTI",
+   "d_kabul_araligi": "GECTI",
+   "e_aralar_ayrik": "GECTI",
+   "f_kayitla_cakisma": "GECTI",
+   "g_taahhut": "BILINMIYOR"
+  },
+  "ozet": {
+   "GECTI": 6,
+   "KALDI": 0,
+   "BILINMIYOR": 1
+  },
+  "kosuya_hazir": true,
+  "holdout_sayilir": false,
+  "ciktida_tohum_degeri_gecti_mi": false,
+  "komutlar": {
+   "ortam": "export NODE_PATH=/opt/korant-tools/node_modules:/opt/node22/lib/node_modules",
+   "r28": "python3 test/denge/kabul.py '<ÇIKTI>/r28' --protocol r28 --r28-seed $R28_TOHUM --r29-seed $R29_TOHUM --jobs 2",
+   "r29": "python3 test/denge/kabul.py '<ÇIKTI>/r29' --protocol r29 --r28-seed $R28_TOHUM --r29-seed $R29_TOHUM --jobs 2",
+   "h1": [
+    "python3 test/pve/b2_ekonomi.py '<ÇIKTI>/h1/ekonomi' --jobs 2 --calibration-seed $H1_BLOK_1 --calibration-seed $H1_BLOK_2 --calibration-seed $H1_BLOK_3 --calibration-seed $H1_BLOK_4 --calibration-seed $H1_BLOK_5 --calibration-seed $H1_BLOK_6 --calibration-seed $H1_BLOK_7 --calibration-seed $H1_BLOK_8 --calibration-seed $H1_BLOK_9 --calibration-seed $H1_BLOK_10 --calibration-seed $H1_BLOK_11 --calibration-seed $H1_BLOK_12 --calibration-seed $H1_BLOK_13 --calibration-seed $H1_BLOK_14 --calibration-seed $H1_BLOK_15 --calibration-seed $H1_BLOK_16",
+    "python3 test/pve/b2_koz_kos.py '<ÇIKTI>/h1/ekonomi' '<ÇIKTI>/h1/baskin' --calibration-seed $KOZ_TOHUM --jobs 2",
+    "python3 test/pve/b2_h1_gates.py --raids '<ÇIKTI>/h1/baskin' --economy '<ÇIKTI>/h1/ekonomi' --samples 16 > '<ÇIKTI>/h1/gates.json'"
+   ],
+   "h1_notu": "b2_ekonomi.py ve b2_koz_kos.py manifestlerine sabit \"developer calibration only\" yazar; holdout kipleri yoktur. Anlık görüntü başına savaş sayısının kabul değeri belgede yazmıyor (koşucu varsayılanı 64). Ekipman/eşit bütçe kapıları (--gear/--equal) ayrı girdidir."
+  }
+ },
+ "pilot": {
+  "komut": "python3 test/denge/kabul.py <scratch>/k3/pilot44 --pilot 44 --r28-seed 1901000000 --r29-seed 1905000000 --jobs 1",
+  "cikis_kodu": 0,
+  "sure_sn": 18,
+  "manifest_sha256": "750fc3a0362207d4dee7881a4224a1fb24d41041c8fd23be4f3e6f3cb92ed6e1",
+  "manifest": {
+   "commit": "18a29e9de3073b956c266604b027c6a4ac218691",
+   "mode": "pilot",
+   "N": 2,
+   "NT": 1,
+   "r28_seed": 1901000000,
+   "r29_seed": 1905000000,
+   "levels": [
+    44
+   ],
+   "protocols": [
+    "r28",
+    "r29"
+   ],
+   "affix_scheme": "ni2a/sha256-level-sample-slot/v1",
+   "node": "v22.23.5",
+   "python": "3.13.18"
+  },
+  "manifest_girdi_sayisi": 88,
+  "manifest_girdileri_dondurulmus_tabloyla_esit": true,
+  "dosyalar": {
+   "manifest.json": "750fc3a0362207d4dee7881a4224a1fb24d41041c8fd23be4f3e6f3cb92ed6e1",
+   "r28-L44.json": "1da3948e16375cc9216cbcd8ff8d58db2d6377b2b411b6fd50ffecf464f4bf5e",
+   "r28-L44.proof.json": "39a09f1cc041f5044005307efc8218ccf79f6e44c3ce46162f9d36f64eba625f",
+   "r29-L44.json": "46c0c30448bcc515ad786e798fc0f6144a4c78f64cd910f251b89da24d8dc5eb",
+   "r29-L44.proof.json": "f07b091547f1e7ee8d12e66ffc9ca4148185ded38fb2ec33f464f8890a93f96d",
+   "sonuc.json": "95bbd55aeb37f742546939aff8bc7c697f463db367d24db88d8eee9d43e5e4fe"
+  },
+  "proof": {
+   "r28": {
+    "manifest": "750fc3a0362207d4dee7881a4224a1fb24d41041c8fd23be4f3e6f3cb92ed6e1",
+    "kind": "r28",
+    "level": 44,
+    "exit": 0
+   },
+   "r29": {
+    "manifest": "750fc3a0362207d4dee7881a4224a1fb24d41041c8fd23be4f3e6f3cb92ed6e1",
+    "kind": "r29",
+    "level": 44,
+    "exit": 0
+   }
+  },
+  "sonuc_durum": "pilot",
+  "sonuc_ihlal_sayaci": {
+   "r28": 14,
+   "r29": 9
+  },
+  "not": "Pilot N=2/NT=1 tek seviye; kabul sonucu VERMEZ. İhlal sayacı 2 tohumluk gürültüdür, ölçüm değildir."
+ },
+ "dogrulanmadi": [
+  "Taahhüt ba30599b…71f75 hangi bayt dizisinden hesaplandı: depoda YAZMIYOR; araç dosya-SHA-256 varsayar (g = BILINMIYOR).",
+  "Taahhüdün H1/Köz tohumlarını da kapsayıp kapsamadığı.",
+  "H1 16×64 zinciri (b2_ekonomi → b2_koz_kos → b2_h1_gates) bu denemede KOŞULMADI; komutlar yalnız kaynak koddan türetildi.",
+  "b2_koz_kos --battles-per-snapshot kabul değeri (varsayılan 64; Codex geliştirici koşusu 8).",
+  "TOHUM_KAYDI.json eksiksizliği (belge taraması; ham arşiv içleri taranmadı)."
+ ]
+}

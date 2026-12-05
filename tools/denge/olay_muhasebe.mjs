@@ -74,7 +74,8 @@ for (const st of strata) for (let n = 0; n < N; n++) for (const swap of [false, 
         else if (f.k === 'cleanse') { x.arindir++; etki++; } else if (f.k === 'strip') { x.sok += (f.s || []).length; if ((f.s || []).length) etki++; } else if (f.k === 'mpBurn') { x.mpYak += f.n || 0; if (f.n) etki++; } else etki++; }
       if (!etki) x.etkisiz++; }
       if (e.t === 'turn') for (const t of e.ticks || []) { if (t.s === 'regen') m[id2(e.u)].sifa += t.amt; else m[id2(e.u) === 'a' ? 'b' : 'a'].tik += t.amt; } } });
-    Object.assign(row, { m, sk, hpFrac: z.hpFrac }); }
+    let ls = null, son = null; const iz = []; replay(s, r.actions, (bt, evs) => { for (const e of evs) { if (process.env.IZ === '1') { if (e.t === 'skill') iz.push(id2(e.u) + ':' + e.skill + ' ' + (e.fx || []).map(f => f.k + (f.amt !== undefined ? '=' + f.amt + (f.crit ? '!' : '') + (f.hp !== undefined ? '>hp' + f.hp : '') : f.s ? '=' + f.s : '')).join(',')); else if (e.t === 'lastStand') iz.push('SONKARSILIK ' + id2(e.u) + ' ok=' + e.overkill); else if (e.t === 'turn' && (e.ticks || []).length) iz.push('tik ' + id2(e.u) + ' ' + e.ticks.map(t => t.s + '=' + t.amt).join(',')); else if (e.t === 'end') iz.push('SON'); } if (e.t === 'lastStand') ls = { kim: id2(e.u), ok: e.overkill }; if (e.t === 'end') { const ua = bt.units.find(u => u.side === aSide), ub = bt.units.find(u => u.side !== aSide); son = { hpA: ua.hp, hpB: ub.hp, actsA: ua.acts || 0, actsB: ub.acts || 0, okA: ub.lsOverkill || 0, okB: ua.lsOverkill || 0 }; } } });
+    Object.assign(row, { m, sk, hpFrac: z.hpFrac, ls, son, ...(process.env.IZ === '1' ? { iz } : {}) }); }
   rows.push(row);
 }
 const sc = rs => rs.length ? Math.round(1000 * rs.reduce((t, r) => t + (r.w === 'a' ? 1 : r.w === 'D' ? 0.5 : 0), 0) / rs.length) / 10 : null;
