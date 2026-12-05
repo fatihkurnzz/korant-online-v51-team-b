@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Ares Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 92 · 75d5f7c+değişik · SHA-256 52c2a884af4d · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": false
     }
    },
-   "kayit": 30933
+   "kayit": 31344
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "71709749714d2b4dc53331537b36e9aadf2ecf28901704ef36cdd20697ded647 · 505 dosya · 134.8 MiB",
+   "manifest": "eaa7b163a0b547fd524c8a97ef8221eae7c7237ef4f66f41b2f09d17a92e91ec · 505 dosya · 134.8 MiB",
    "depo": "kalici"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 27.3,
+   "sure_sn": 31.3,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,8 +126,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 59.8,
-   "zafer": false,
+   "sure_sn": 30,
+   "zafer": true,
    "once": {
     "lvl": 15,
     "akce": 1640,
@@ -139,19 +139,19 @@
     "lvl": 15,
     "akce": 1640,
     "battles": 2,
-    "rating": 1000,
-    "san": 8
+    "rating": 1003,
+    "san": 30
    }
   }
  },
  "ses": {
   "baskent": {
    "ctx": "running",
-   "scene": "amb.sancak.night,amb.portal,mus.v51.m01_elentha_baskent",
+   "scene": "amb.sancak.day,amb.portal,mus.v51.m01_elentha_baskent",
    "media": [
     {
      "src": "audio/v51/muzik/m01_elentha_baskent.ogg",
-     "t": 14.76,
+     "t": 14.77,
      "paused": false
     }
    ],
@@ -173,12 +173,12 @@
    "akiyor": true
   },
   "savas": {
-   "scene": "amb.battle,mus.v51.m04_acik_dunya_karanlik",
+   "scene": "amb.battle,mus.v51.m05_pve_farm",
    "ctx": "running",
    "media": [
     {
-     "src": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
-     "t": 3.08,
+     "src": "audio/v51/muzik/m05_pve_farm.ogg",
+     "t": 3.52,
      "paused": false
     }
    ],
@@ -194,15 +194,15 @@
     "bt.start",
     "swing.sword",
     "hit.sword",
-    "bt.crit",
     "mob.death",
-    "bt.wave",
+    "bt.special",
     "mob.attack",
     "hit.dagger",
+    "bt.crit",
     "hero.hit",
     "ui.ach",
     "bt.victory",
-    "bt.special"
+    "bt.wave"
    ],
    "sfxDosya": [
     "audio/v51/sfx.ogg"
@@ -213,7 +213,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 92 · 75d5f7c · SHA-256 52c2a884af4d · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 92 · 75d5f7c+değişik · SHA-256 52c2a884af4d · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -242,11 +242,11 @@
   "sancak_1280x800_normal_11_ingilizce.jpg"
  ],
  "sunucu": {
-  "istek": 120,
+  "istek": 121,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 155.1,
+ "sure_sn": 128.2,
  "gecti": true
 }
