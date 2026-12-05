@@ -31,3 +31,15 @@ Hiçbir ürün kuralı, eşik veya ölçüm tanımı değiştirilmemiştir.
 - Drive bağlayıcısı buradan en çok **10 MB** dosya yüklüyor; 25 ZIP (11–28 MB) ve bundle (619 MB) aktarılamadı ("over the 10 MB limit").
   **Engel kayıtlı.** Klasöre yalnız SHA-256 manifesti kondu. Dosyalar oturumun geçici dizininde; oturum kapanınca silinir, sabit SHA'lardan
   yeniden üretilir (`kanit_fable/b6/TESLIM.json`). Depo geçmişinin tamamı ayrıca GitHub'daki teslim dalındadır.
+
+## Kullanıcı kararları (05.12.2026, "B2 TEKNİK KARARLARI" mesajı) — bağlayıcı
+- **K1:** Resmî fikstür, H1 ve kabul aralığı KORUNUR. Yapılacak: sekiz uzmanlıkta resmî ↔ tekdüze +5/+7 kuşanımının gerçek ekonomik maliyet karşılaştırması
+  (yasal kuşanım, akçe, malzeme, başarısızlık riski, kalan bütçe); aynı savaş rastlantısıyla eşlenmiş tek yuva değişimli nedensel teşhis
+  (stat → savaş olayı → ham katkı → ödeme). Gerçek mekanik kusur bulunursa düzeltilir; ödeme eğrisi yeniden taranmaz. K-Fikstür v2 yalnız alternatif
+  teşhistir; ekonomik adalet kanıtlanmadan resmî tanım değişmez.
+- **K2:** Sıra: (1) NT=10/25/50 seçim kararlılığı, (2) Sv36–41 ilk hamle ve 45 hamle sınırı olay sırası, (3) Sv44/45 Otacı–Bozan kontrol/arındırma/şifa/kalkan/
+  periyodik hasar muhasebesi, (4) otomatik savaşta etkisiz/hatalı eylem seçimi, (5) kanıt gerektirirse solo PvP etki katsayıları, (6) fren imza eşiği ve profil
+  ayrıştırması. Önce mekanik doğruluk, sonra katsayı. `cap 0,2`, `ww=0`, eşit yasal bütçe, 45 hamle, güçlendirme yasağı korunur. Ürün kuralı değişikliği
+  onaysız uygulanmaz.
+- **K3:** Gizli tohum muhafazası kullanıcıda. Fable doğrulama altyapısını açık deneme girdileriyle çalışır hâle getirir (aday SHA, NT, koşucu, fikstür, ölçüt,
+  tohum çakışma denetimi); R28, R29, H1 girdileri ayrı tutulur; gizli tohum geliştirme ortamına alınmaz.
