@@ -79,16 +79,12 @@ html.p35[data-faction] #win .frame > header h2 { min-width: 260px; height: 54px;
    Geri alma anahtarı: ?p35=0 / localStorage.dd_p35='0' (tüm kurallar html.p35[data-faction] kapsamındadır). */
 html.p35[data-faction="sancak"] {
   --b3-frame-v2: url(../img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp);
-  --b3-corner-v3: url(../img/p35/b3/Elentha_kose_susu_v3.webp);
   --b3-card-9s: url(../img/p35/b3/Elentha_ic_kart_cerceve_v5_9slice.webp);
   --b3-divider: url(../img/p35/b3/Elentha_baslik_ayirici.webp);
   --b3-tab-on: url(../img/p35/b3/Elentha_sekme_aktif_9slice.webp);
   --b3-btn-pri: url(../img/p35/b3/Elentha_buton_birincil_9slice.webp);
   --b3-btn-confirm: url(../img/p35/b3/Elentha_buton_birincil_9slice.webp);
   --b3-ors-platform: url(../img/p35/b3/Elentha_ors_dovu_platformu.webp);
-  --b3-res-frame: url(../img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp);
-  --b3-def-frame: url(../img/p35/b3/Elentha_yenilgi_cerceve_v5_9slice.webp);
-  --b3-res-card: url(../img/p35/b3/Elentha_odul_karti_v5_9slice.webp);
   --v6-corner-filigran: url(../img/p35/b3/Elentha_kose_filigran_v6.webp);
   --v6-ors-stage: url(../img/p35/b3/Elentha_ors_ocak_sahne_v6.webp);
   --v6-ors-slot: url(../img/p35/b3/Elentha_ors_donusum_yuvasi_v6.webp);
@@ -102,16 +98,12 @@ html.p35[data-faction="sancak"] {
 }
 html.p35[data-faction="ocak"] {
   --b3-frame-v2: url(../img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp);
-  --b3-corner-v3: url(../img/p35/b3/Kragmir_kose_susu_v3.webp);
   --b3-card-9s: url(../img/p35/b3/Kragmir_ic_kart_cerceve_v5_9slice.webp);
   --b3-divider: url(../img/p35/b3/Kragmir_baslik_ayirici.webp);
   --b3-tab-on: url(../img/p35/b3/Kragmir_sekme_aktif_9slice.webp);
   --b3-btn-pri: url(../img/p35/b3/Kragmir_buton_birincil_9slice.webp);
   --b3-btn-confirm: url(../img/p35/b3/Ortak_buton_zumrut_onay_9slice.webp);
   --b3-ors-platform: url(../img/p35/b3/Kragmir_ors_dovu_platformu.webp);
-  --b3-res-frame: url(../img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp);
-  --b3-def-frame: url(../img/p35/b3/Kragmir_yenilgi_cerceve_v5_9slice.webp);
-  --b3-res-card: url(../img/p35/b3/Kragmir_odul_karti_v5_9slice.webp);
   --v6-corner-filigran: url(../img/p35/b3/Kragmir_kose_filigran_v6.webp);
   --v6-ors-stage: url(../img/p35/b3/Kragmir_ors_ocak_sahne_v6.webp);
   --v6-ors-slot: url(../img/p35/b3/Kragmir_ors_donusum_yuvasi_v6.webp);
