@@ -28,7 +28,7 @@ kapanmamıştır. Bu belge, oynanabilir özel ara sürümü ve her kapının kan
 | B5 | `sandbox_test.js` iki halk × üç boyut + depo kapalı | **GEÇTİ 7/7** (konsol/JS/CSP/ağ hatası 0) | `docs/fable/kanit/yapit/dogrulama_tarayici.json` |
 | B5 | `b0_rota_guncel.js` iki halk rota (kayıt/yeniden yükleme) | **GEÇTİ 2/2** (açılış→oluşturma→başkent→çanta→Örs→savaş→kayıt→yeniden yükleme) | `kanit_fable/b5/` |
 | B5 | H-4 uzantı uyarlaması (.m4a→.mp4, .bin→.wasm) | ÇÖZÜLDÜ | `tools/yapit/uret.mjs` 5b; ilk yayın 439/505 ile eksik kalmıştı, düzeltildi. Kimlik dosyasında commit `75d5f7c+değişik` yazar (derleme anında araç değişikliği commit'sizdi; oyun kaynağı özeti aynı) |
-| B5 | Özel Yapıt (yalnız sahibine görünür) | **YAYINDA (özel, yalnız sahibi)** — 505 dosya, sunucu SHA-256'ları yerel derlemeyle aynı; sürüm `1796438238-6332`. Canlı Yapıt claude.ai üzerinde elle OYNANMADI; doğrulama sandbox benzetimiyledir | Kamuya açılmadı |
+| B5 | Özel Yapıt (yalnız sahibine görünür) | **YAYINDA (özel, yalnız sahibi)** — 505 dosya, sunucu SHA-256'ları yerel derlemeyle aynı; güncel sürüm `1796469843-de94` (temiz `cb5b8f1`). Canlı Yapıt claude.ai üzerinde elle OYNANMADI; doğrulama sandbox benzetimiyledir | Kamuya açılmadı |
 | B6 | Final SHA, kaynak, Git bundle, SHA manifesti | ÜRETİLDİ (ara sürüm; anahtar teslim değil) | `kanit_fable/b6/` |
 | B6 | H-7 fiziksel Android / iOS-Safari | KAPSAM DIŞI | Kullanıcı kararı |
 

@@ -161,6 +161,6 @@
   "oyun_kodu_commit": "cb5b8f1",
   "oyun_kaynak_sha256": "c21e2dc809c92d0fefa8339fe8f5ce1869f1b3ea5bdc4daef7da5fb7dfd34f33",
   "yapit_manifest_sha256": "2ef749f56e7c640c49aae8d453145019ce5387a1b591d5ccf27c838b4847c57d",
-  "yapit_surum": "yeniden yayın sürüyor (bkz. sonraki commit)"
+  "yapit_surum": "1796469843-de94 (505 dosya, sunucu SHA-256 = yerel derleme; yalnız sahibi)"
  }
 }
