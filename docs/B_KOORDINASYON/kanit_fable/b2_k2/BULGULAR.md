@@ -54,6 +54,27 @@ Durum: **teşhis**. Motor, tablo, koşucu, fikstür ve eşiklerde hiçbir deği�
   Bu, Meydan rakiplerinin (ürün) kuşandığı yetenekleri ve dondurulmuş koşucuyu değiştirir → karar kaydına öneri olarak işlendi,
   uygulanmadı.
 
-## 3. Adım 1 — NT=10/25 seçim kararlılığı
-İki geliştirici tabanında (650M, 670M) NT=25, 54 seviye, maç satırlarıyla koşuda. Sonuç `secim_kararlilik_650_670.json` ve bu
-belgenin ekinde verilecek. Ön doğrulama: Sv44 650M NT=10 seçimi güncel adayda arşivle birebir yeniden üretildi.
+## 3. Adım 1 — NT=10/25 seçim kararlılığı: kararsızlık örneklemle giderilemiyor (yapısal)
+Koşu: iki geliştirici tabanı (650M, 670M), NT=25, 54 seviye, maç satırlarıyla (`DENGE_KABUL=1 OLCUM=1 N=0`); NT=5…25 alt kümeleri
+aynı satırlardan kuruldu (koşucunun iç içe tohum yapısı), `enIyiYanit()` birebir uygulandı ve NT=25 seçimi koşucunun kendi çıktısıyla
+her seviyede doğrulandı. Ham özet: `secim_kararlilik_650_670.json`. Birim: 54 seviye × 8 uzmanlık = 432 seçim.
+
+| Ölçü | NT=10 | NT=25 |
+|---|---|---|
+| İki bağımsız taban arasında farklı seçim | 195 / 432 | 173 / 432 |
+| Aynı tabanda NT=10 ↔ NT=25 farklı seçim | 126 (650M), 132 (670M) | — |
+| Aynı tabanda NT=20 ↔ NT=25 farklı seçim | — | 92 (650M), 80 (670M) |
+| Aynı tabanda ayrık iki NT=10 parçası (m 0–9 ↔ 10–19) | 174, 170 | — |
+| En iyi yanıt yinelemesi 8 adımda **yakınsamayan** seviye | 31 ve 32 / 54 | 31 ve 26 / 54 |
+| Seçim marjı < 1 puan / < 2,5 puan | %25 / %48–53 | %31–35 / %62–65 |
+| Tohum özyüklemesinde (200 tekrar) en sık seçimin payı < 0,8 | 299–300 / 432 | 231–234 / 432 |
+
+Hüküm:
+- NT=10 → 25 iki taban arası uyuşmazlığı yalnız 195 → 173'e indiriyor; NT=20 ↔ 25 arasında bile 80–92 seçim değişiyor. **NT=50
+  koşulmadı**: gözlenen eğilimle kararlılık getirmesi beklenmiyor; gerekçe aşağıdaki iki yapısal neden.
+- (i) Seviyelerin yarısından fazlasında en iyi yanıt yinelemesi sabit noktaya varmıyor (saf dengesi olmayan döngü); koşucu 8. adımdaki
+  döngü evresini "seçim" olarak alıyor. Bu örneklem büyüklüğünden bağımsız. (ii) Seçimlerin yaklaşık yarısında birinci ile ikinci
+  profil arasındaki marj 2,5 puanın altında.
+- Sonuç: R29 `0/0` kapısındaki sayımlar (650M 5/7/1 ↔ 670M 30/17/2) büyük ölçüde hangi döngü evresinin ve hangi kıl payı profilin
+  seçildiğine bağlı; §2'deki rahip kit bozukluğu seçilen profile göre hücreleri %8 ↔ %98 arasında savuruyor. Ölçüm tanımı (seçim
+  kuralı) dondurulmuştur; değiştirilmedi. Öneri karar kaydında.

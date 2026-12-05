@@ -43,3 +43,44 @@ Hiçbir ürün kuralı, eşik veya ölçüm tanımı değiştirilmemiştir.
   onaysız uygulanmaz.
 - **K3:** Gizli tohum muhafazası kullanıcıda. Fable doğrulama altyapısını açık deneme girdileriyle çalışır hâle getirir (aday SHA, NT, koşucu, fikstür, ölçüt,
   tohum çakışma denetimi); R28, R29, H1 girdileri ayrı tutulur; gizli tohum geliştirme ortamına alınmaz.
+
+## 05.12.2026 — K1/K2/K3 çalışma sonuçları (Fable; teşhis, resmî ölçüm değil)
+Kanıt: `kanit_fable/b2_k2/BULGULAR.md`, `kanit_fable/b2_koz_sv65/MALIYET_KARSILASTIRMA.md`, `kanit_fable/b2_k3/`.
+Motor, tablo, dondurulmuş koşucu, fikstür, eşik ve ürün kuralı DEĞİŞTİRİLMEDİ. Kapılar: R28/R29 AÇIK, Köz Sv65 AÇIK, holdout BLOCKED.
+
+### K1
+- Tekdüze +7/+5 kuşanımı resmî fikstürle ekonomik olarak eşit değil; altı uzmanlıkta takı Örs tavanları (+5/+2) nedeniyle yasal da
+  değil. Yasal tavana kırpılmış tekdüze +7: Yaran/Nişancı 1,00×, Sur/Ağu/Otacı/Bozan 1,13×, Alaz/Boran 1,61× resmî bütçe.
+  **Resmî tanım değişmez**; teşhisteki ≈1,216 oranı eşit yasal bütçe koşulunu sağlamaz.
+- Yan bulgu: `item.equip` artı tavanını denetlemiyor, `itemStats` tavan üstünde stat veriyor (Örs tavan üstünü reddettiği için
+  oyuncu üretemez). Eşlenmiş tek yuva değişimli nedensel teşhis henüz yapılmadı.
+
+### K2 (kullanıcının sırasıyla)
+1. Seçim kararlılığı: kararsızlık yapısal (54 seviyenin 26–32'sinde en iyi yanıt yakınsamıyor; seçimlerin yarısı < 2,5 puan marj).
+   NT=25 iki taban arası farkı 195 → 173/432 yapıyor. NT=50 koşulmadı (gerekçe bulgularda).
+2. Sv34–41 ilk hamle: 45 hamle sınırı etken değil. "Son karşılık" kıyasında ilk oynayan lehine iki muhasebe bakışımsızlığı var
+   (çok vuruşlu yeteneğin kalan vuruşları; bir fazla periyodik hasar turu).
+3–4. Otacı/Bozan: oto eylem seçimi doğru; kusur kit seçicisinde (şifa büyüklüğüne kör). R29 sert ihlallerinin 4/5 ve 28/30'u bu iki
+   uzmanlıkta.
+
+### Karar bekleyen öneriler (uygulanmadı; "onaysız uygulanmaz" gereği)
+- **Ö1 — Son karşılık simetrisi (motor v93, sürüm kapılı):** `aday_son_karsilik_simetri.diff`. Etki: ilk hamle skoru seviye genelinde
+  1–2 puan iner (Sv36 54,96 → 53,47; Sv39 56,87 → 54,76; Sv41 56,56 → 55,25; 710M, N=50). Bedel: Boran eşleşme skorları kayar
+  (Sv36 Bozan–Boran 39,5 → 28,5) → ilgili tablo satırları yeniden kalibre edilir, R28/R29 yeniden ölçülür. Oyuncuya görünen kural
+  ("eşit raunt, aşırı hasar kıyası") değişmez; yalnız sayımı iki taraf için aynı olur.
+- **Ö2 — Rahip kit kuralı:** kit puanlayıcısında şifanın büyüklüğe göre puanlanması tek başına yetmez (hücreler yön değiştirir).
+  En küçük tutarlı değişiklik: (a) `bots.js botDuelBuild` ve koşucudaki eş puanlayıcıda şifa puanı büyüklüğe orantılanır,
+  (b) rahip uzmanlıkları için solo şifa çarpanları ve tablo yeniden kalibre edilir. Bu, Meydan rakiplerinin kuşandığı yetenekleri ve
+  dondurulmuş koşucu SHA'sını değiştirir → yeni ölçüm tanımı sürümü ve holdout taahhüdünün yenilenmesi gerekir.
+- **Ö3 — R29 seçim kuralı:** döngüde kalan seviyelerde 8. adım evresi yerine döngünün tüm üyelerinin (ya da karışık stratejinin)
+  ölçülmesi. Ölçüm tanımı değişikliğidir; sonuç görüldükten sonra önerildiği açıkça kaydedilir.
+- Fren imza eşiği / profil ayrıştırması (adım 6) ve solo PvP etki katsayıları (adım 5), Ö1–Ö2 kararı olmadan anlamlı ölçülemez
+  (tablo bozuk kitlere ve bakışımsız kurala göre ayarlı); bu yüzden başlatılmadı.
+
+### K3
+- `tools/kabul/holdout_on_kontrol.py` + `test/denge/TOHUM_KAYDI.json`: aday SHA/temiz ağaç, dondurulmuş SHA tablosu, N/NT sabitleri,
+  kabul aralığı, R28/R29/H1/Köz tohum aralıklarının ayrıklığı ve kullanılmış tohumlarla çakışma denetimi; R28, R29, H1 komutları ayrı.
+  Açık deneme tohumlarıyla denetimler ve Sv44 pilotu çalıştı (kanıt `kanit_fable/b2_k3/on_kontrol_deneme.json`).
+- Açık: taahhüt özetinin (`ba30599b…`) hangi bayt dizisinden hesaplandığı ve H1/Köz tohumlarını kapsayıp kapsamadığı depoda yazmıyor;
+  H1/Köz koşucuları manifestine sabit "developer calibration only" yazıyor (holdout kipi yok); Köz kabulünde
+  `--battles-per-snapshot` değeri belgelenmemiş. Gizli tohumlar kullanıcıdadır; kapı BLOCKED.
