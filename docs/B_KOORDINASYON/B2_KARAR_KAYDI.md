@@ -84,3 +84,14 @@ Motor, tablo, dondurulmuş koşucu, fikstür, eşik ve ürün kuralı DEĞİŞT�
 - Açık: taahhüt özetinin (`ba30599b…`) hangi bayt dizisinden hesaplandığı ve H1/Köz tohumlarını kapsayıp kapsamadığı depoda yazmıyor;
   H1/Köz koşucuları manifestine sabit "developer calibration only" yazıyor (holdout kipi yok); Köz kabulünde
   `--battles-per-snapshot` değeri belgelenmemiş. Gizli tohumlar kullanıcıdadır; kapı BLOCKED.
+
+## 05.12.2026 — Kullanıcı kararı REV02 (bağlayıcı; tam metin `B2_KARAR_REV02.md`, inceleme tabanı `e05d5f8` = dal başı, fark yok)
+- **Sıra:** önce B3 (altı çekirdek ekranın canlı doğrulaması, 108/108 rubrik puanı ≥85, kanıt ve dondurulmuş B3 SHA). B2'ye B3
+  tesliminden sonra, ara onay beklemeden dönülür: H1 altyapısı + tam açık 1.024 prova → Sv65 nedensel teşhis ve artı tavanı →
+  Ö1 (A/B/C ayrı, tek öldürücü olay adayı, motor v93, replay/fork testleri) → Ö2 (`shared/` altında sürümlü tek kaynak kit seçici,
+  v1 korunur, `smart` dokunulmaz, solo şifa katsayıları ilk aşamada sabit) → birleşik aday ve kalibrasyon → R29 seçime dayanıklı
+  kalibrasyon → geliştirici kabul koşuları → dondurma → ayrı ortamda bağımsız doğrulama.
+- **Ö1:** mevcut A+B diff'i olduğu gibi birleştirilmez. **Ö2:** kontrollü ürün geliştirme izni var; dondurulmuş resmî koşucu ve
+  resmî ölçüm tanımı yetkili karar olmadan değişmez. **Ö3:** döngü ortalaması/karma strateji resmî kabul için reddedildi; sekizinci
+  adım kuralı, NT=10 ve NI-2(a) korunur.
+- **Sv65:** tekdüze +7/+5 resmî kabulde reddedildi; fikstür, H1, bant, tavanlar korunur. Holdout BLOCKED; mevcut taahhüt silinmez.
