@@ -37,7 +37,7 @@ async function gir(p) {
     const liste = a3.startsWith('@') ? require(require('path').resolve(a3.slice(1))) : a3.split(',').map(e => ({ ad: e, act: e }));
     const olcum = {};
     for (const e of liste) {
-      await p.evaluate(async () => { const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } const C = await import('/js/ui-core.js'); try { C.closeWin(true); } catch { } }); await bekle(p, 250);
+      if (!e.kapatma) { await p.evaluate(async () => { const m = document.querySelector('#modal'); if (m && !m.hidden) { m.hidden = true; m.innerHTML = ''; } const C = await import('/js/ui-core.js'); try { C.closeWin(true); } catch { } }); await bekle(p, 250); }  // kapatma:true → önceki ekranın üstünde devam (savaş akışı)
       if (e.act && e.act !== 'hub') await p.evaluate(async e => { const C = await import('/js/ui-core.js'); try { await C.ACT[e.act](e.arg || {}); } catch (x) { console.error(x); } }, e);
       if (e.js) await p.evaluate(e.js).catch(x => err.push('js ' + x.message.slice(0, 100)));
       await bekle(p, e.bekle || 900); if (!process.env.CEKME) await p.screenshot({ path: `${a2}/${fac}_${W}x${H}_${e.ad}.png` });

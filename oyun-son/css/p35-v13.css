@@ -59,3 +59,44 @@ html.v13[data-faction][data-faction][data-faction] #win .page .row:not([class*="
   border-style: solid !important; border-color: transparent !important; border-radius: 0 !important;
   border-image: var(--v13-liste-satiri) 18 48 fill / 6px 16px / 1px stretch !important; background: none !important; box-shadow: none !important;
 }
+
+/* --- 6. Eski P24 ortak kit değişkenleri V13 parçalarına bağlanır (kart 9 dilim: kurallardaki 48 dilim V13 iç kartının
+   köşe süsünü kapsar; kenar çizgisi ince olduğundan uzama bozulmaz) --- */
+html.v13[data-faction] { --k-card: var(--v13-ic-kart); }
+
+/* --- 7. Savaş Sonucu (P35-089/090): V13 ana çerçeve (saydam koyu zemin), kanatlı zafer/kırık yenilgi arması,
+   kalkan biçimli halk ödül plakaları, V13 yıldız madalyonları. Kanatlı arma "ek" pakettedir (html.v13ek). --- */
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r, html.v13[data-faction][data-faction] #modal .box.p25bres.p25r.yenilgi {
+  border-image: var(--v13-ana-cerceve) 168 148 136 148 / 30px 26px 24px 26px / 9px 6px 5px 6px stretch;
+  box-shadow: none; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .8));
+}
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r.yenilgi { border-image-source: var(--v13-ana-cerceve); }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-ust { margin-top: calc(var(--u) * -58); }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-arma {
+  width: calc(var(--u) * 216) !important; height: calc(var(--u) * 108) !important; margin-bottom: calc(var(--u) * -26);
+  background: var(--v13-zafer-kanatli-arma) center / contain no-repeat !important;
+}
+html.v13ek.narrow[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-arma { width: calc(var(--u) * 176) !important; height: calc(var(--u) * 88) !important; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-arma { background-image: var(--v13-yenilgi-kanatli-arma) !important; filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, .88)); }
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-t { font-size: calc(var(--u) * 36); letter-spacing: .04em; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-yil i { width: calc(var(--u) * 30); height: calc(var(--u) * 30); background-image: var(--v13-zafer-yildiz-bos); }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-yil i.on { background-image: var(--v13-zafer-yildiz-dolu); }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-cards { gap: 14px; justify-content: center; max-width: 560px; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card, html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-card {
+  flex: 0 1 150px; max-width: 150px; min-height: 122px; padding: 10px 14px 28px; border: 0; border-image: none; box-shadow: none; justify-content: flex-start; gap: 2px;
+  background: var(--v13-odul-plakasi) center / 100% 100% no-repeat;
+}
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es { flex-basis: 170px; max-width: 170px; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card .loot { min-height: 0; max-height: 66px; }
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r .mbtns { border: 0; border-image: none; padding: 2px 10px 0; }
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r .p25b { border-image: var(--v13-buton-ikincil) 28 60 fill / 9px 18px / 0 stretch !important; }
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r .p25b.on { border-image: var(--v13-buton-birincil) 34 88 fill / 10px 24px / 0 stretch !important; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--u-tsel) 70%, transparent)); }
+html.v13[data-faction][data-faction] #modal .box.p25bres.p25r { border-image-repeat: round stretch; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card em { font-size: 11px; line-height: 1.1; white-space: normal; text-align: center; max-width: 100%; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card .loot > div { max-width: 100%; box-sizing: border-box; font-size: 11px; line-height: 1.1; background: none; border: 0; padding: 1px 2px; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card .loot > div * { white-space: normal; }
+/* Örs: başlık satırının ortasında kaynak sayaçları durur → kemer sola alınır (sayaçlarla çakışmasın) */
+html.v13[data-faction][data-faction][data-faction] #win:has(.ors-wrap) .frame > header h2 { left: 30px !important; transform: none !important; }
+/* dar yatay telefon: çerçeve inceltilir (içerik alanı korunur) */
+html.v13.narrow[data-faction][data-faction][data-faction] #win.win .frame { border-image-width: 26px 22px 20px 22px !important; border-image-outset: 5px 3px 2px 3px !important; }
+html.v13.narrow[data-faction][data-faction][data-faction] #win.win.full:not(.derli) .frame > header h2, html.v13.narrow[data-faction][data-faction][data-faction] #win .frame > header h2 { top: -12px !important; border-width: 22px 44px 7px 44px !important; border-image-width: 22px 52px 9px 52px !important; line-height: 20px !important; }
