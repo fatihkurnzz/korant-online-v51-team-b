@@ -33,7 +33,8 @@ function page() {
   return `<div class="kb">
     <header class="kb-head${ban ? ' kb-ban' : ''}"${ban ? ` style="--ban:url(${ban})"` : ''}><div><small>Yemin Pazarı'nın gölgesinde</small><h3>Karaborsa</h3><p>Raf her 8 saatte bir değişir. Her ürün bu dönemde yalnız bir kez alınır; fiyatlar %5–25 indirimlidir.</p></div>
       <div class="kb-clock"><small>Yeni raf</small><b id="kbleft">${clockText(left)}</b><span class="kb-wal">${GEM}${fmt(S.yakut)}</span></div></header>
-    <div class="kb-grid">${D.offers.map(o => card(o, D.got.includes(o.i))).join('')}</div></div>`;
+    <div class="kb-grid">${D.offers.map(o => card(o, D.got.includes(o.i))).join('')}</div>
+    <footer class="kb-foot"><span>Kaçak teklifler · <b>Yakut</b> ile</span>${D.offers.length > 3 ? `<span class="kb-more">${D.offers.length} teklif · kaydır ▾</span>` : ''}</footer></div>`;
 }
 ACT.karaborsa = () => {
   clearInterval(tick);

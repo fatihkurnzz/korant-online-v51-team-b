@@ -3,7 +3,7 @@
 // bitiş sahnesi. Bitmiş bölümde öteki halkın anlatısı "kilitli anı" olarak açılır.
 // Giriş: Kapı → Destan, kralın konuşması → Destan.
 import { S } from './api.js';
-import { ACT, esc, openWin, showModal, closeModal, redraw, toast, lootToast, run } from './ui-core.js';
+import { ACT, esc, openWin, showModal, closeModal, redraw, toast, lootToast, lootChip, run } from './ui-core.js';
 import { FACTIONS } from '../shared/content.js';
 import { DESTAN, DESTAN_BY, chapterOpen, chapterDone, otherFaction, needsBattle } from '../shared/destan.js';
 import { startBattle } from './ui-battle.js';
@@ -13,15 +13,29 @@ import { gorselYukle } from './sahne.js';
 const KIND = { battle: 'Savaş', puzzle: 'Arşiv bulmacası', trail: 'İz sürme', runes: 'Rün okuma + boss' };
 const fac = f => FACTIONS[f]?.name || f;
 const done = id => chapterDone(S, id);
+// B3: ana–ayrıntı düzeni (P35 Vahran Destanı): solda 8 bölümlük kısa liste, sağda seçili bölümün resmi, özeti, ödülü ve eylemi.
+// Yalnız görünüm: bölüm verisi, kilit kuralı ve eylemler (destanPlay / destanMemory) aynıdır. Resim: destanMedia (mevcut sahneler).
+const DS = { sel: 0 };
+const dsHall = f => `interiors/${f === 'ocak' ? 'kragmir' : 'elentha'}/taht-salonu/bg.webp`;
 function listHtml() {
   const n = DESTAN.filter(c => done(c.id)).length;
-  return `<div class="ds-head"><b>VAHRAN: Tarihin Külleri</b><span class="mut">${n}/${DESTAN.length} bölüm · ${fac(S.faction)} anlatısı</span></div>
-    <div class="ds-list">${DESTAN.map(C => { const open = chapterOpen(S, C.id), ok = done(C.id);
-      return `<div class="ds-ch ${ok ? 'ok' : open ? 'open' : 'lock'}"><span class="ds-rom">${C.roman}</span><div class="grow"><b>${esc(C.name)}</b><span class="ds-kind">${KIND[C.kind]}</span><br><span class="mut">${esc(C.play)}</span>
-        <div class="chips">${ok ? '<span class="chip up">Tamam</span>' : open ? '<span class="chip">Açık</span>' : `<span class="chip">Kilitli · Sv. ${C.lvl}${C.id > 1 && !done(C.id - 1) ? ' · önceki bölüm' : ''}</span>`}${ok ? `<span class="chip">Kilitli anı açıldı: ${fac(otherFaction(S.faction))}</span>` : ''}</div></div>
-        <div class="ds-btns">${open ? `<button class="btn ${ok ? '' : 'red'}" data-a="destanPlay" data-id="${C.id}">${ok ? 'Yeniden oyna' : 'Oyna'}</button>` : ''}${ok ? `<button class="btn sm" data-a="destanMemory" data-id="${C.id}">Anı</button>` : ''}</div></div>`; }).join('')}</div>`;
+  if (!DESTAN_BY[DS.sel]) DS.sel = (DESTAN.find(c => chapterOpen(S, c.id) && !done(c.id)) || DESTAN.find(c => !done(c.id)) || DESTAN[0]).id;
+  const C = DESTAN_BY[DS.sel], open = chapterOpen(S, C.id), ok = done(C.id), a = destanMedia(C.id, S.faction, 'intro', ok);
+  const art = a?.type === 'file' ? `<img src="${esc(a.key)}" alt="" decoding="async">` : `<img src="${dsHall(S.faction)}" alt="" decoding="async"${a?.type === 'embedded' ? ` data-ds-key="${esc(a.key)}"` : ''}>`;
+  if (a?.type === 'embedded') queueMicrotask(() => { const img = document.querySelector('#win .dsx-art img[data-ds-key]'); if (!img) return; const key = img.dataset.dsKey;
+    gorselYukle().then(m => { const u = m?.url(key); if (u && img.isConnected && img.dataset.dsKey === key) img.src = u; }).catch(() => {}); });
+  const st = c => (done(c.id) ? ['ok', '✓', 'Tamamlandı'] : chapterOpen(S, c.id) ? ['open', '◆', 'Açık'] : ['lock', '', 'Kilitli']);
+  return `<div class="dsx"><aside class="dsx-l"><div class="ds-head"><b>VAHRAN: Tarihin Külleri</b><span class="mut">${n}/${DESTAN.length} bölüm · ${fac(S.faction)} anlatısı</span></div>
+    <div class="dsx-list" role="listbox" aria-label="Destan bölümleri">${DESTAN.map(c => { const [k, g, lab] = st(c);
+      return `<button class="dsx-it ${k}${c.id === C.id ? ' on' : ''}" data-a="destanSel" data-id="${c.id}" role="option" aria-selected="${c.id === C.id}" aria-label="${c.roman} · ${esc(c.name)} · ${lab}"><i class="dsx-rom">${c.roman}</i><b>${esc(c.name)}</b><em class="dsx-st" aria-hidden="true">${g}</em></button>`; }).join('')}</div></aside>
+    <section class="dsx-r ${ok ? 'ok' : open ? 'open' : 'lock'}"><figure class="dsx-art">${art}<figcaption><small>Bölüm ${C.roman} · ${KIND[C.kind]}</small><b>${esc(C.name)}</b></figcaption></figure>
+      <div class="dsx-info"><p class="dsx-play">${esc(C.play)}</p>
+        <div class="dsx-odul"><b>${ok ? 'İlk bitiriş ödülü alındı' : 'İlk bitiriş ödülü'}</b><div class="chips">${C.reward.map(lootChip).join('')}</div></div>
+        <div class="dsx-ft"><div class="chips">${ok ? `<span class="chip up">Tamam</span><span class="chip">Kilitli anı açıldı: ${fac(otherFaction(S.faction))}</span>` : open ? '<span class="chip">Açık</span>' : `<span class="chip">Kilitli · Sv. ${C.lvl}${C.id > 1 && !done(C.id - 1) ? ' · önceki bölüm' : ''}</span>`}</div>
+          <div class="ds-btns">${ok ? `<button class="btn sm" data-a="destanMemory" data-id="${C.id}">Anı</button>` : ''}${open ? `<button class="btn ${ok ? '' : 'red'}" data-a="destanPlay" data-id="${C.id}">${ok ? 'Yeniden oyna' : 'Oyna'}</button>` : ''}</div></div></div></section></div>`;
 }
-ACT.destan = () => openWin({ title: 'Destan', render: listHtml });
+ACT.destanSel = d => { if (DESTAN_BY[+d?.id]) { DS.sel = +d.id; redraw(); } };
+ACT.destan = () => { DS.sel = 0; openWin({ title: 'Destan', scr: 'destan', render: listHtml }); };
 // P35-01: dekoratif, mevcut kaynaklı illüstrasyon; oyun verisine dokunmaz.
 function destanArt(C, f, phase) {
   const a = destanMedia(C.id, f, phase, done(C.id));

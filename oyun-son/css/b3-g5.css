@@ -1,1 +1,282 @@
-/* B3 grup 5 ekran düzeltmeleri (b3-fable.css'ten sonra yüklenir) */
+/* B3 grup 5 ekran düzeltmeleri (b3-fable.css'ten sonra yüklenir)
+   Ekranlar: Ahır, Han, Balık Tut, Maden, Kader Çarkı, Çevrimiçi Ödüller, Takvim (Yedi Gün), Diyar Haritası, Diyarın Hâli,
+   Şaman Yashka diyaloğu, Başkent / Yemin Pazarı / Klan Obası HUD. Seçiciler ekrana özgüdür. */
+
+/* ================= 1. Ahır + Han (#p28bina iç mekân katmanı; Zafer Anıtı hariç) ================= */
+html[data-faction][data-faction] #p28bina.icm-var:is(.korant-modal-stable, .korant-modal-tavern) { --kb-pan: max(58%, min(460px, 100% - 16px)); }
+/* başlık: ad plakası solda (halk arması ile), sayaçlar sağda, kapat 44×44 */
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) > .kb-top { min-height: 44px; gap: 6px; padding-left: 22px; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-h { margin: 0 auto 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 17px; line-height: 26px; border-width: 0 30px; border-image-width: 0 30px; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-h::before { content: ''; flex: none; width: 24px; height: 24px; background: center / contain no-repeat; filter: drop-shadow(0 1px 2px #000); }
+html[data-faction="sancak"][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-h::before { background-image: var(--amb-sancak); }
+html[data-faction="ocak"][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-h::before { background-image: var(--amb-ocak); }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-x { width: 44px !important; height: 44px !important; min-width: 44px; flex: none; background-size: 36px 36px; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-x:focus { outline: none; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-x:focus-visible { filter: brightness(1.25) drop-shadow(0 0 4px #ffe2a8); }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .icm-goz { border: 0; background: #0006; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .icm-goz svg { width: 18px; height: 18px; opacity: .8; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-res { height: 26px; font: 700 12px/1 Inter, Georgia, serif; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) > .kb-body { padding: 4px 4px 2px; scrollbar-width: thin; }
+/* kit düğmesi */
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-btn { min-height: 44px; border: solid transparent; border-width: 0 16px; border-image: var(--v13-buton-ikincil) 50% 60 fill / 22px 16px stretch; background: none; box-shadow: none; border-radius: 0; padding: 4px 2px; font: 700 13px/1.1 Cinzel, Georgia, serif; letter-spacing: .02em; color: #f0e4c8; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-btn.gold { border-width: 0 22px; border-image: var(--v13-buton-birincil) 50% 88 fill / 22px 22px stretch; color: #fff4d8; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-btn.on { filter: hue-rotate(0deg) drop-shadow(0 0 6px #7fd08f); color: #d9ffd9; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-btn:disabled { border-image-source: var(--v13-buton-devre-disi); opacity: .8; color: #b9b2a4; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .kb-btn:active:not(:disabled) { filter: brightness(1.2); }
+/* kit kartı */
+html[data-faction][data-faction] #p28bina :is(.ka-card, .kh-card) { border: solid transparent; border-width: 8px 12px; border-image: var(--v13-ic-kart) 68 fill / 12px / 2px stretch; background: none; border-radius: 0; padding: 0 2px; box-shadow: none; }
+html[data-faction][data-faction] #p28bina :is(.ka-card.act, .kh-card.on) { filter: drop-shadow(0 0 5px #7fd08f99); }
+
+/* ---- Ahır: sıkı kart (portre | ad + nitelik | eylem) ---- */
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-grid { gap: 6px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'top bt' 'sk bt' 'xp bt'; column-gap: 8px; row-gap: 3px; align-items: start; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-top { grid-area: top; gap: 8px; align-items: center; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-por { width: 64px; border-radius: 4px; border-color: #c9a45a; box-shadow: 0 0 0 1px #000, 0 2px 5px #000a; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-lv { font: 700 11px/15px Inter, Georgia, serif; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-inf h3 { font-size: 15px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-st { display: flex; flex-wrap: wrap; gap: 1px 12px; font: 600 12.5px/1.25 Inter, Georgia, serif; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-st span { min-width: 0; color: #cdbf9f; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-st b { color: #fff1cf; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-sk { grid-area: sk; font: 500 11.5px/1.25 Inter, Georgia, serif; color: #d6cbb3; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-xp { grid-area: xp; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-xp small { font: 600 11px/1.2 Inter, Georgia, serif; color: #e0d2b0; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card.kapali .ka-xp > span { display: none; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card.kapali .ka-xp small { padding: 1px 8px; border-radius: 8px; background: #0007; border: 1px solid #c9a45a66; color: #f3d9a0; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-bt { grid-area: bt; align-self: center; flex-direction: column; gap: 4px; margin: 0; min-width: 132px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-bt .kb-btn { flex: none; font-size: 12px; }
+html[data-faction="ocak"] #p28bina.korant-modal-stable .ka-inf h3, html[data-faction="ocak"] #p28bina.korant-modal-tavern .kh-tx h3 { color: #ffcf9a; }
+html[data-faction="sancak"] #p28bina.korant-modal-stable .ka-inf h3, html[data-faction="sancak"] #p28bina.korant-modal-tavern .kh-tx h3 { color: #ffe9b0; }
+
+/* ---- Han: hancı sözü ince şerit, dört içecek ilk görünümde ---- */
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci { padding: 0 4px 2px; margin: 0 0 3px; gap: 6px; border: 0; background: none; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci img { display: none; } /* sahnedeki hancı zaten görünür; insan portresi Kragmir hanıyla çelişiyordu */
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci p { font: italic 500 11.5px/1.2 Inter, Georgia, serif; color: #e6d7b4; text-shadow: 0 1px 2px #000; text-align: center; flex: 1; text-wrap: balance; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-grid { gap: 3px; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-card { gap: 8px; border-width: 5px 12px; border-image-width: 12px; min-height: 0; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-ic { width: 44px; height: 44px; filter: drop-shadow(0 2px 3px #000); }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx { gap: 0; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx h3 { font-size: 13.5px; line-height: 1.15; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx p { font: 600 12px/1.2 Inter, Georgia, serif; color: #f1e6cc; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx small { font: 500 11px/1.2 Inter, Georgia, serif; color: #cdbf9f; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-card .kb-btn { max-width: none; min-width: 108px; font-size: 12.5px; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-onay { margin-bottom: 3px; padding: 2px 4px 2px 10px; font: 600 12px/1.2 Inter, Georgia, serif; }
+/* sahne sözü: serif diyalog kutusu */
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .icm-soz { font: italic 600 13px/1.3 Inter, Georgia, serif; color: #fff1cf; background: #0c0a10e6; border: 1px solid #c9a45a; border-radius: 4px; padding: 7px 12px; max-width: min(30cqw, 260px); opacity: 1; }
+
+/* ================= 2. Balık Tut (#modal .box.blkw) ================= */
+html[data-faction][data-faction] #modal .box.blkw { display: flex; flex-direction: column; overflow: hidden !important; width: min(600px, 96%) !important; max-height: calc(100% - 12px) !important; height: calc(100% - 12px); }
+html[data-faction][data-faction] #modal .box.blkw > h2 { align-self: center; margin: 0 auto 4px !important; float: none; text-align: center; flex: none; }
+html[data-faction][data-faction] #modal .box.blkw > .x.mx { position: absolute !important; right: 14px !important; left: auto !important; top: 3px !important; width: 44px !important; height: 44px !important; min-width: 44px; background-size: 36px 36px !important; background-position: center !important; background-repeat: no-repeat !important; z-index: 3; float: none; margin: 0 !important; }
+html[data-faction][data-faction] #modal .box.blkw > .in.blk { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-rows: auto minmax(84px, 1fr) auto auto; gap: 5px 6px; align-items: center;
+  padding: 6px 10px 8px !important; background: linear-gradient(#0a1424e6, #0a1220f2) !important; border-radius: 4px; }
+html[data-faction="ocak"][data-faction] #modal .box.blkw > .in.blk { background: linear-gradient(#1c0f0de6, #140b0af2) !important; }
+html[data-faction][data-faction] #modal .box.blkw .blk-head { grid-column: 1 / 4; grid-row: 1; min-width: 0; }
+html[data-faction][data-faction] #modal .box.blkw .blk-top { margin: 0; gap: 6px; flex-wrap: nowrap; align-items: center; min-height: 30px; }
+html[data-faction][data-faction] #modal .box.blkw .blk-top .chip { height: 26px; display: inline-flex; align-items: center; gap: 4px; padding: 0 14px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: var(--k-pill) center / 100% 100% no-repeat !important; font: 700 12.5px/1 Inter, Georgia, serif; color: #f3e8d2 !important; text-shadow: 0 1px 1px #000; white-space: nowrap; }
+html[data-faction][data-faction] #modal .box.blkw .blk-scene { grid-column: 1 / -1; grid-row: 2; height: 100% !important; min-height: 0; border-radius: 3px; border: 1px solid #c9a45a99; box-shadow: 0 0 0 1px #000, inset 0 0 22px #000a; background-position: 50% 58% !important; }
+html[data-faction][data-faction] #modal .box.blkw .blk-rod { stroke: #2b1a0c; stroke-width: 2; }
+html[data-faction][data-faction] #modal .box.blkw .s-idle .blk-rod, html[data-faction][data-faction] #modal .box.blkw .s-res .blk-rod { opacity: 0; }
+html[data-faction][data-faction] #modal .box.blkw .blk-body { grid-column: 1 / -1; grid-row: 3; margin: 0; min-height: 22px; }
+html[data-faction][data-faction] #modal .box.blkw .blk-msg { margin: 0; font: 600 13.5px/1.3 Inter, Georgia, serif; color: #f1e6cc; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #modal .box.blkw .blk-msg.hot { color: #ff9a5a; font-size: 17px; }
+html[data-faction][data-faction] #modal .box.blkw .blk-msg.bad { color: #ff9a8a; }
+html[data-faction][data-faction] #modal .box.blkw .blk-got { color: #f1e6cc; font: 600 13px/1.3 Inter, Georgia, serif; }
+html[data-faction][data-faction] #modal .box.blkw .blk-got .blk-fish { width: 64px; height: 32px; }
+html[data-faction][data-faction] #modal .box.blkw .in.blk > .mbtns { grid-column: 2; grid-row: 4; margin: 0 !important; padding: 0 !important; position: static; background: none !important; border: 0 !important; min-height: 0; }
+html[data-faction][data-faction] #modal .box.blkw .blk-go { min-width: 150px; min-height: 46px !important; height: 46px; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; }
+html[data-faction][data-faction] #modal .box.blkw .blk-side:not([hidden]), html[data-faction][data-faction] #modal .box.blkw .blk-side:not([hidden]) > .blk-acts { display: contents; }
+html[data-faction][data-faction] #modal .box.blkw .blk-bag { grid-column: 1; grid-row: 4; min-height: 44px; max-height: 46px; overflow: hidden; gap: 4px; padding: 0 8px; border: 1px solid #c9a45a55; border-radius: 3px; background: #0006; align-content: center; }
+html[data-faction][data-faction] #modal .box.blkw .blk-bag .mut { font: 600 13px/1 Inter, Georgia, serif; color: #d9cba8 !important; }
+html[data-faction][data-faction] #modal .box.blkw .blk-bag .blk-b { background: #ffffff14; color: #f1e6cc; padding: 1px 5px; }
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn { min-height: 44px !important; height: 44px; margin: 0; font-size: 12px; white-space: nowrap; padding-inline: 4px; }
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > [data-a="balikDefter"] { grid-column: 3; grid-row: 4; min-width: 64px; }
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > [data-a="balikSat"] { grid-column: 4; grid-row: 4; }
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > :is([data-a="balikRod"], .mut) { grid-column: 4; grid-row: 1; justify-self: end; }
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > .mut { font: 600 12px/1 Inter, Georgia, serif; color: #d9cba8 !important; }
+html[data-faction][data-faction] #modal .box.blkw .in.blk:has(.blk-side[hidden]) > .mbtns { grid-column: 1 / -1; justify-self: center; }
+html[data-faction][data-faction] #modal .box.blkw .blk-bar { height: 24px; }
+
+/* modal ekranlarımda (Balık, Çevrimiçi Ödüller, Diyarın Hâli, Yashka) HUD pencere arkasından sızmasın */
+body:has(#modal:not([hidden]) .box:is(.blkw, .onl, .wx, .dlgbox:has(.dlg-por img[alt*="Yashka"]))) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels) { visibility: hidden !important; }
+
+/* ================= 3. Maden (#win[data-icm="maden"]) ================= */
+/* başlık: ad solda, sayaçlar sağda; üst üste binme yok */
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header { min-height: 44px !important; height: 44px !important; padding-right: 50px !important; gap: 6px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > h2 { position: relative !important; left: auto !important; top: auto !important; transform: none !important; translate: none !important; margin: 0 !important; flex: none; order: 1; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > .wemb { order: 0; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > .wres { order: 2; flex: 1 1 0; min-width: 0; justify-content: flex-end; overflow: visible !important; margin: 0 !important; position: static !important; width: auto !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > .wres > span { flex: none; font-size: 12px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > .icm-goz { order: 3; margin: 0 !important; border: 0; background: #0006; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > .icm-goz svg { opacity: .8; }
+html[data-faction="ocak"][data-faction] #win#win.icm-var[data-icm="maden"] .ri-ore { --ic: #ff6a4a !important; color: #ff6a4a !important; }
+/* gövde: iki ana satır (Topla, Büyüt) ilk görünümde tam; takas satırları kaydırmayla */
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] #page { padding: 3px 6px 4px !important; scrollbar-width: thin; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { padding: 0 !important; margin: 0 !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row.k-card2 { margin: 0 0 3px !important; min-height: 48px; border: solid transparent !important; border-width: 2px 14px !important; border-image: var(--v13-liste-satiri) 18 48 fill / 6px 16px / 1px stretch !important; padding: 0 !important; gap: 8px; align-items: center; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .med, html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .ico { width: 36px !important; height: 36px !important; flex: none; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .grow { line-height: 1.15; min-width: 0; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .grow > b { font: 700 14px/1.15 Cinzel, Georgia, serif; color: #ffe2a8; letter-spacing: .02em; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .grow > br { display: none; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .grow > .mut { display: block; font: 500 12px/1.2 Inter, Georgia, serif; color: #dccfb0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar { position: relative; height: 13px !important; margin-top: 2px !important; border-radius: 3px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar > i { height: 100% !important; margin: 0 !important; top: 0; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .mn-say { position: absolute; inset: 0; display: grid; place-items: center; font: 700 10.5px/1 Inter, Georgia, serif; font-style: normal; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; letter-spacing: .03em; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row > .btn { min-height: 44px !important; height: 44px !important; flex: none; margin: 0 !important; white-space: nowrap; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row > .btn.sm { min-width: 52px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { margin: 4px 0 3px !important; font-size: 13px; letter-spacing: 1px; }
+/* sahne ile panel arası sert kesik yerine yumuşak geçiş */
+html[data-faction][data-faction] #win.icm-var[data-icm="maden"] .icm-maden .icm-on::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(#0000, #0b0a0dee); pointer-events: none; }
+
+/* ================= 4. Kader Çarkı (#win:has(.g2-cark)) ================= */
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header { padding-right: 50px !important; gap: 6px; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > h2 { position: relative !important; left: auto !important; top: auto !important; transform: none !important; translate: none !important; margin: 0 0 0 6px !important; flex: none; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres { flex: 1 1 0; min-width: 0; justify-content: flex-end; overflow: visible !important; margin: 0 !important; position: static !important; width: auto !important; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span { flex: none; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) #page { padding: 4px 8px 5px !important; overflow: hidden !important; display: flex; flex-direction: column; }
+html[data-faction][data-faction] #win#win .g2-cark { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: 0 !important; margin: 0 !important; }
+html[data-faction][data-faction] #win#win .g2-cark > .hint { flex: none; margin: 0 !important; padding: 3px 12px !important; font: 500 12px/1.25 Inter, Georgia, serif !important; text-align: center; text-wrap: balance; color: #eadfc6 !important; }
+html[data-faction][data-faction] #win#win .g2-cark > .gem-stage { flex: 1; min-height: 0 !important; margin: 0 !important; padding: 2px 0 0 !important; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
+html[data-faction][data-faction] #win#win .g2-cark > .ad-wheel { flex: none; margin: 0; }
+html[data-faction][data-faction] #win#win .g2-cark > .ad-wheel:empty { display: none; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-row { height: 100%; min-height: 0; flex-wrap: nowrap; gap: 10px; align-items: stretch; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card.k-card { flex: 1 1 0; width: auto !important; max-width: 230px; min-width: 0; min-height: 0; height: auto; display: grid !important; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: 1px; padding: 0 2px 2px !important; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-art.gem-p24 { width: 100% !important; height: auto !important; min-height: 0; margin: 0 !important; align-self: stretch; position: relative; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-art.gem-p24 img { position: absolute; inset: 0; object-fit: cover; object-position: 50% 42%; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card > b { font: 700 14px/1.2 Cinzel, Georgia, serif; white-space: nowrap; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card > small { font: 700 14px/1.2 Inter, Georgia, serif; display: inline-flex; align-items: center; gap: 4px; color: #fff1cf; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card > em { justify-self: stretch; min-height: 30px; display: grid; place-items: center; margin: 2px 6px 0; border: solid transparent; border-width: 0 20px; border-image: var(--v13-buton-birincil) 50% 88 fill / 15px 20px stretch; font: 700 12.5px/1 Cinzel, Georgia, serif; letter-spacing: .06em; text-transform: uppercase; color: #fff4d8; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card.off > em { border-image-source: var(--v13-buton-devre-disi); color: #b9b2a4; }
+
+/* ================= 5. Çevrimiçi Ödüller (#modal .box.onl) ================= */
+html[data-faction][data-faction] #modal:has(> .box:is(.onl, .wx)) { background: rgba(4, 4, 8, .45) !important; backdrop-filter: none !important; }
+html[data-faction][data-faction] #modal .box.onl.p25b > .x.mx { position: absolute !important; right: 14px !important; left: auto !important; top: 6px !important; width: 44px !important; height: 44px !important; min-width: 44px; background-size: 36px 36px !important; background-position: center !important; background-repeat: no-repeat !important; z-index: 3; float: none; margin: 0 !important; }
+html[data-faction][data-faction] #modal .box.onl.p25b > h2 { margin: 0 auto 2px !important; text-align: center; float: none; width: fit-content; max-width: 60%; }
+html[data-faction][data-faction] #modal .box.onl.p25b > .mctx { right: 64px !important; top: 14px !important; left: auto !important; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onl-tip { font: 500 13px/1.25 Inter, Georgia, serif; margin-bottom: 6px; }
+html[data-faction="sancak"][data-faction] #modal .box.onl.p25b .onx-c:not(.ok) { background-color: #101a2e; background-image: linear-gradient(#17284a, #0c1424); border-color: #6f8cc0; }
+html[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-c:not(.ok) { background-color: #24100c; background-image: linear-gradient(#3a1612, #170a08); border-color: #9a5a40; }
+html[data-faction="sancak"][data-faction] #modal .box.onl.p25b .onx-c.run { border-color: #ffd36a; box-shadow: 0 0 10px #4aa2ff88; }
+html[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-c.run { border-color: #ffb36a; box-shadow: 0 0 10px #f2622a88; }
+html[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-no { background: linear-gradient(#7a2a1c, #32100a); color: #ffe2c8; }
+html[data-faction="sancak"][data-faction] #modal .box.onl.p25b .onx-no { background: linear-gradient(#2a4a8a, #101c3a); color: #e6f0ff; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-loot .chip { font: 600 13px/1.25 Inter, Georgia, serif; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-foot { min-height: 46px; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-foot .onx-al { min-height: 44px !important; height: 44px; font: 700 15px/1 Cinzel, Georgia, serif; letter-spacing: .06em; text-transform: uppercase; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-st:is(.lock, .run) { flex-direction: row; gap: 5px; width: 100%; min-height: 32px; justify-content: center; border: solid transparent; border-width: 0 14px; border-image: var(--v13-buton-devre-disi) 50% 60 fill / 16px 14px stretch; font: 700 13px/1 Inter, Georgia, serif; color: #d6ccb6; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-st.run { border-image-source: var(--v13-buton-ikincil); color: #ffe6a0; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-st svg { width: 14px; height: 14px; }
+
+/* ================= 6. Takvim · Yedi Gün (#win .calx-n7) ================= */
+html[data-faction][data-faction] #win#win:has(.calx-n7) > .scrim { background: rgba(4, 4, 8, .45) !important; backdrop-filter: none !important; }
+html[data-faction][data-faction] #win#win:has(.calx-n7) #page { padding: 6px 8px !important; }
+html[data-faction="sancak"][data-faction] #win#win:has(.calx-n7) #page { background: radial-gradient(120% 90% at 50% 0%, #1c2c50 0%, #111a30 55%, #0a0f1c 100%) !important; }
+html[data-faction="ocak"][data-faction] #win#win:has(.calx-n7) #page { background: radial-gradient(120% 90% at 50% 0%, #3a1a14 0%, #1e0f0c 55%, #120908 100%) !important; }
+html[data-faction][data-faction] #win#win .calx-n7 { display: flex; flex-direction: column; gap: 5px; min-height: 100%; box-sizing: border-box; }
+html[data-faction][data-faction] #win#win .calx-n7 > .calx-band { display: none !important; } /* başlık ve sekme aynı bilgiyi veriyor */
+html[data-faction][data-faction] #win#win .calx-n7 > .hint { flex: none; margin: 0 !important; padding: 4px 10px 4px 40px !important; min-height: 30px; display: flex; align-items: center; position: relative; font: 500 12px/1.25 Inter, Georgia, serif !important; border-radius: 3px !important; background: #0005 !important; box-shadow: none !important; }
+html[data-faction][data-faction] #win#win .calx-n7 > .hint > b { margin-right: 4px; }
+html[data-faction][data-faction] #win#win .calx-n7 > .hint { display: block; }
+html[data-faction][data-faction] #win#win .calx-n7 > .hint::before { content: ''; position: absolute; left: 8px; top: 50%; width: 26px; height: 26px; translate: 0 -50%; background: var(--amb-sancak) center / contain no-repeat; filter: drop-shadow(0 1px 2px #000); }
+html[data-faction="ocak"][data-faction] #win#win .calx-n7 > .hint::before { background-image: var(--amb-ocak); }
+html[data-faction][data-faction] #win#win .calx-n7 > .cal7 { flex: 1 1 auto; margin: 0 !important; gap: 6px !important; grid-auto-rows: minmax(58px, 1fr); }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc { border-radius: 4px !important; padding: 3px 4px !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; }
+html[data-faction="sancak"][data-faction] #win#win .calx-n7 .cal7 .kc { background: linear-gradient(#1d2f56, #0f1930) !important; border: 1px solid #6f8cc0 !important; }
+html[data-faction="ocak"][data-faction] #win#win .calx-n7 .cal7 .kc { background: linear-gradient(#42201a, #1c0d0a) !important; border: 1px solid #a8664a !important; }
+html[data-faction][data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.now { border: 2px solid #ffd36a !important; box-shadow: 0 0 10px #ffd36a88, inset 0 0 12px #ffd36a22 !important; }
+html[data-faction][data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big { background: linear-gradient(#5a3c14, #2a1a0a) !important; border: 2px solid #e7c75a !important; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.got { filter: saturate(.5) brightness(.75); }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc > small { font: 700 14px/1 Cinzel, Georgia, serif !important; color: #ffe2a8 !important; letter-spacing: .03em; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kr { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: nowrap; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font: 700 13.5px/1 Inter, Georgia, serif !important; color: #fff6e0 !important; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd :is(.ri, svg, img) { width: 19px !important; height: 19px !important; flex: none; filter: drop-shadow(0 1px 2px #000); }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd .ri svg { width: 100% !important; height: 100% !important; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row { flex: none; margin: 0 !important; padding: 3px 8px !important; min-height: 50px; gap: 8px; align-items: center; border-radius: 3px !important; position: sticky; bottom: 0; z-index: 2; }
+html[data-faction="sancak"][data-faction] #win#win .calx-n7 > .row { background: linear-gradient(#16264a, #0c1428) !important; border: 1px solid #c9a45a88 !important; }
+html[data-faction="ocak"][data-faction] #win#win .calx-n7 > .row { background: linear-gradient(#3a1812, #170a08) !important; border: 1px solid #c9a45a88 !important; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .med { width: 36px !important; height: 36px !important; flex: none; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .grow { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .grow > b { font: 700 14px/1.1 Cinzel, Georgia, serif; white-space: nowrap; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .chips { margin: 0 !important; gap: 4px; flex-wrap: nowrap !important; max-width: 100%; overflow: hidden; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .chip { font: 600 12px/1 Inter, Georgia, serif; padding: 3px 6px; white-space: nowrap; flex: none; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row > .btn { min-height: 44px !important; height: 44px; min-width: 96px; flex: none; margin: 0 !important; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ================= 7. Diyarın Hâli (#modal .box.wx) ================= */
+html[data-faction][data-faction] #modal .box.wx { display: flex; flex-direction: column; overflow: hidden !important; width: min(680px, 94%) !important; max-height: calc(100% - 14px) !important; }
+html[data-faction][data-faction] #modal .box.wx > .x.mx { position: absolute !important; right: 14px !important; left: auto !important; top: 4px !important; width: 44px !important; height: 44px !important; min-width: 44px; background-size: 36px 36px !important; background-position: center !important; background-repeat: no-repeat !important; z-index: 3; float: none; margin: 0 !important; }
+html[data-faction][data-faction] #modal .box.wx > h2 { align-self: center; margin: 0 auto 2px !important; text-align: center; float: none; flex: none; }
+html[data-faction][data-faction] #modal .box.wx > .in.wxin { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow: hidden; padding: 4px 8px 4px !important; }
+html[data-faction][data-faction] #modal .box.wx .wxg { flex: 1; min-height: 0; display: grid !important; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: minmax(0, 1fr); gap: 10px; margin: 0; }
+html[data-faction][data-faction] #modal .box.wx .wxg > div { min-height: 0 !important; height: 100%; max-height: 100%; overflow: hidden auto !important; scrollbar-width: thin; padding-right: 2px; box-sizing: border-box; }
+html[data-faction][data-faction] #modal .box.wx .whead { display: flex; align-items: center; gap: 10px; padding: 4px 10px; margin: 0 0 4px; min-height: 48px; border: 0; border-radius: 3px; background: radial-gradient(120% 140% at 12% 50%, #ffd36a2e, #0000 60%), #0006; box-shadow: inset 0 0 0 1px #c9a45a66; }
+html[data-faction][data-faction] #modal .box.wx .whead .wph { width: 40px; height: 40px; flex: none; display: grid; place-items: center; color: #ffd36a; filter: drop-shadow(0 0 6px #ffd36a99); }
+html[data-faction][data-faction] #modal .box.wx .whead .wph.night { color: #cfe0ff; filter: drop-shadow(0 0 6px #9fc0ff99); }
+html[data-faction][data-faction] #modal .box.wx .whead .wph svg { width: 36px; height: 36px; fill: currentColor; }
+html[data-faction][data-faction] #modal .box.wx .whead > div { flex: 1; min-width: 0; }
+html[data-faction][data-faction] #modal .box.wx .whead b { display: block; font: 700 19px/1.15 Cinzel, Georgia, serif; color: #ffe9b0 !important; letter-spacing: .03em; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #modal .box.wx .whead span { display: block; font: 600 13px/1.2 Inter, Georgia, serif; color: #eadfc6 !important; }
+html[data-faction][data-faction] #modal .box.wx .whead .wwx { width: 30px; height: 30px; flex: none; color: #ffe9b0; }
+html[data-faction][data-faction] #modal .box.wx .whead .wwx svg { width: 28px; height: 28px; fill: currentColor; }
+html[data-faction][data-faction] #modal .box.wx .wxg h3 { margin: 2px 0 3px; font: 700 13px/1.2 Cinzel, Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: #ffe2a8; text-align: center; }
+html[data-faction][data-faction] #modal .box.wx .wxg h3 .mut { font: 600 11px/1 Inter, Georgia, serif; letter-spacing: 0; text-transform: none; color: #cdbf9f !important; }
+html[data-faction][data-faction] #modal .box.wx .wrow { display: flex; align-items: center; gap: 8px; margin: 0 0 3px; padding: 0 !important; min-height: 40px; border: solid transparent !important; border-width: 3px 12px !important; border-image: var(--v13-liste-satiri) 18 48 fill / 6px 16px / 1px stretch !important; background: none !important; border-radius: 0 !important; box-shadow: none !important; }
+html[data-faction][data-faction] #modal .box.wx .wrow > i { width: 26px; height: 26px; flex: none; display: grid; place-items: center; color: #ffd36a; opacity: 1; }
+html[data-faction][data-faction] #modal .box.wx .wrow > i svg { width: 24px; height: 24px; fill: currentColor; opacity: 1; filter: drop-shadow(0 1px 2px #000); }
+html[data-faction][data-faction] #modal .box.wx .wrow.c > i { color: #ff9a8a; } html[data-faction][data-faction] #modal .box.wx .wrow.w > i { color: #9fd0ff; } html[data-faction][data-faction] #modal .box.wx .wrow.g > i { color: #9fe08a; }
+html[data-faction][data-faction] #modal .box.wx .wrow > div { min-width: 0; flex: 1; }
+html[data-faction][data-faction] #modal .box.wx .wrow b { display: block; font: 700 12.5px/1.2 Inter, Georgia, serif; color: #ffe9b0 !important; }
+html[data-faction][data-faction] #modal .box.wx .wrow span { display: block; font: 500 12px/1.2 Inter, Georgia, serif; color: #eadfc6 !important; }
+html[data-faction][data-faction] #modal .box.wx .wfc { margin: 0 0 3px; }
+html[data-faction][data-faction] #modal .box.wx .wfc > em { display: block; font: 700 12.5px/1.3 Cinzel, Georgia, serif; font-style: normal; letter-spacing: .06em; color: #ffe2a8 !important; margin: 0 0 1px 2px; }
+html[data-faction][data-faction] #modal .box.wx .wslot { display: grid !important; grid-template-columns: 74px 18px auto minmax(0, 1fr); align-items: center; gap: 5px; min-height: 22px; padding: 1px 8px !important; margin: 0 0 2px; border-radius: 2px !important; background: #0005 !important; border: 1px solid #c9a45a33 !important; box-shadow: none !important; }
+html[data-faction][data-faction] #modal .box.wx .wslot.now { border-color: #ffd36a !important; background: #ffd36a1f !important; box-shadow: 0 0 6px #ffd36a55 !important; }
+html[data-faction][data-faction] #modal .box.wx .wslot time { font: 600 11.5px/1 Inter, Georgia, serif; color: #eadfc6 !important; white-space: nowrap; }
+html[data-faction][data-faction] #modal .box.wx .wslot > i { width: 18px; height: 18px; display: grid; place-items: center; color: #ffd36a; }
+html[data-faction][data-faction] #modal .box.wx .wslot > i svg { width: 17px; height: 17px; fill: currentColor; stroke: currentColor; }
+html[data-faction][data-faction] #modal .box.wx .wslot:is(.rain, .wind, .fog, .storm, .snow) > i { color: #9fd0ff; }
+html[data-faction][data-faction] #modal .box.wx .wslot > b { font: 700 12.5px/1 Inter, Georgia, serif; color: #fff1cf !important; white-space: nowrap; }
+html[data-faction][data-faction] #modal .box.wx .wslot > span { font: 500 11px/1.1 Inter, Georgia, serif !important; color: #d9cba8 !important; text-align: right; white-space: normal !important; height: auto !important; }
+html[data-faction][data-faction] #modal .box.wx .wxg p.mut { margin: 3px 0 0; font: italic 500 11px/1.25 Inter, Georgia, serif; color: #cdbf9f !important; text-align: center; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns { flex: none; position: static !important; margin: 0 !important; padding: 2px 0 0 !important; min-height: 0; background: none !important; border: 0 !important; box-shadow: none !important; display: flex; justify-content: center; align-items: center; gap: 12px; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns > .btn { min-height: 44px !important; height: 44px; min-width: 150px; margin: 0 !important; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns::before, html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns::after { content: ''; width: 34px; height: 34px; flex: none; background: var(--amb-sancak) center / contain no-repeat; filter: drop-shadow(0 1px 3px #000); }
+html[data-faction="ocak"][data-faction] #modal .box.wx .in.wxin > .mbtns::before, html[data-faction="ocak"][data-faction] #modal .box.wx .in.wxin > .mbtns::after { background-image: var(--amb-ocak); }
+
+/* ================= 8. Diyar Haritası (Otağ penceresi · Harita sekmesi: #win:has(.dmw)) ================= */
+html[data-faction][data-faction] #win#win:has(.dmw) > .frame > header .wres.wtag { visibility: hidden; } /* "Sunucu: Ares" başlık plakasının arkasında kalıyordu */
+html[data-faction][data-faction] #win#win:has(.dmw) #page { padding: 4px 8px 4px !important; scrollbar-width: thin; container-type: inline-size; }
+html[data-faction][data-faction] #win#win #page:has(> .dmw) { position: relative; }
+html[data-faction][data-faction] #win#win #page > .dm-sum { display: flex; align-items: baseline; align-content: flex-end; justify-content: center; gap: 0 6px; flex-wrap: wrap; position: absolute; z-index: 2; left: 8px; right: 8px; top: 4px; box-sizing: border-box; height: calc(100cqw * 768 / 1376); margin: 0 !important; padding: 0 8px 3px !important; min-height: 0; border: 0 !important; border-image: none !important; background: linear-gradient(to top, #0b0a0df2 0, #0b0a0db3 30px, #0000 46px) !important; box-shadow: none !important; border-radius: 0 !important; pointer-events: none; }
+html[data-faction][data-faction] #win#win #page > .dm-sum .dm-big { font: 700 15px/1.3 Cinzel, Georgia, serif !important; color: #ffe2a8; white-space: nowrap; }
+html[data-faction][data-faction] #win#win #page > .dm-sum .dm-big b { font: inherit !important; color: var(--fc, #ffe2a8); filter: brightness(1.5); }
+html[data-faction][data-faction] #win#win #page > .dm-sum > span:last-child { font: 600 12px/1.3 Inter, Georgia, serif; color: #f1e6cc; min-width: 0; text-align: center; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #win#win #page > .dm-sum > span:last-child > b { font: inherit; }
+html[data-faction][data-faction] #win#win #page > .dm-sum br, html[data-faction][data-faction] #win#win #page > .dm-sum .dm-uz { display: none; }
+html[data-faction][data-faction] #win#win #page > .dm-sum .mut { font: 500 11px/1.3 Inter, Georgia, serif; color: #d9cba8 !important; }
+html[data-faction][data-faction] #win#win #page > .dm-sum .mut::before { content: ' · '; }
+html[data-faction][data-faction] #win#win #page > .dmw { gap: 4px !important; }
+html[data-faction][data-faction] #win#win #page > .dmw > .dml { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+html[data-faction][data-faction] #win#win #page > .dmw .dmap.img { display: block; aspect-ratio: 1376 / 768 !important; border-radius: 2px; box-shadow: 0 0 0 1px #000, 0 0 0 2px #c9a45a, 0 4px 10px #000a; }
+html[data-faction][data-faction] #win#win #page > .dmw .dmap .mlab { font: 700 15px/1 Cinzel, Georgia, serif; letter-spacing: .3px; fill: #fff3d2; stroke: #120c08; stroke-width: 3.2px; paint-order: stroke fill; stroke-linejoin: round; pointer-events: none; }
+html[data-faction][data-faction] #win#win #page > .dmw > .dmr.zcards { gap: 4px !important; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard { border-width: 5px 12px !important; border-image-width: 12px !important; display: grid; gap: 1px; padding: 0 !important; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-name b { font: 700 13.5px/1.25 Cinzel, Georgia, serif; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-own { font: 700 11.5px/1.3 Inter, Georgia, serif; white-space: nowrap; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-bon { font: 500 11.5px/1.25 Inter, Georgia, serif; margin: 0; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-war { margin: 0; align-items: center; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-war b { font: 700 11.5px/1.2 Inter, Georgia, serif; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-foot { margin: 0; min-height: 0; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard .zc-next { font: 500 11px/1.25 Inter, Georgia, serif; }
+html[data-faction][data-faction] #win#win #page:has(> .dmw) > p { font: 500 12px/1.35 Inter, Georgia, serif; margin: 6px 2px; }
+html[data-faction][data-faction] #win#win #page:has(> .dmw) > .hint { font: 500 11.5px/1.35 Inter, Georgia, serif !important; }
+
+/* ================= 9. Şaman Yashka diyaloğu (#modal .box.dlgbox; yalnız Yashka portresiyle) ================= */
+html[data-faction][data-faction] #modal:has(> .box.dlgbox .dlg-por img[alt*="Yashka"]) { background: linear-gradient(180deg, rgba(6, 6, 10, .06) 0%, rgba(6, 6, 10, .16) 55%, rgba(6, 6, 10, .55) 100%) !important; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) > .x.mx { width: 44px !important; height: 44px !important; min-width: 44px; top: max(8px, var(--sat, 0px)) !important; right: max(10px, var(--sar, 0px)) !important; background-size: 38px 38px !important; background-position: center !important; background-repeat: no-repeat !important; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-por { left: 1%; -webkit-mask-image: linear-gradient(#000 82%, #0000 99%); mask-image: linear-gradient(#000 82%, #0000 99%); }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-por img { filter: drop-shadow(0 6px 14px #000a) brightness(1.06); }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-ad small { font: 600 13px/1 Inter, Georgia, serif; text-transform: capitalize; color: #e6d9bc; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-ad small::before { content: '· '; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-txt { font-family: Inter, Georgia, serif; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-btns .btn.dlg-b { height: 44px !important; min-height: 44px !important; }

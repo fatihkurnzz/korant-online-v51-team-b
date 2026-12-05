@@ -1,1 +1,268 @@
-/* B3 grup 1 ekran düzeltmeleri (b3-fable.css'ten sonra yüklenir) */
+/* B3 grup 1 ekran düzeltmeleri (b3-fable.css'ten sonra yüklenir)
+   Ekranlar: Çanta, Büyük Örs, Karaborsa, Tüccar Halvor, İksirci Maelis, Oyuncu Pazarı, Yakut Al, Premium, Promosyon Kodu.
+   Yalnız yerleşim/kit; yeni görsel yok. Seçiciler ekrana özgüdür. */
+
+/* ============ 1. ÇANTA (#win[data-scr="canta"]) ============
+   Hedef (P35-009/010): 9×4 yuva tek bakışta, sayaç + toplu işlem başlık bandında, sağda seçili eşya. */
+html.p35[data-faction][data-faction] #win[data-scr="canta"] #page { padding: 4px 6px 6px !important; position: static !important; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivbag { position: static !important; grid-template-columns: minmax(0, 1fr) clamp(236px, 34%, 272px) !important; gap: 6px !important; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivmain { position: static !important; container-type: size; padding: 4px 6px 6px !important; gap: 4px !important; overflow: hidden !important; }
+/* sayaç + "Toplu sat / parçala": başlık bandının sol boşluğuna (ızgaraya dikey yer açar) */
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) { position: absolute; left: 6px; top: 2px; z-index: 6; height: 46px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; gap: 8px; justify-content: flex-start; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) > b { font-size: 13px; white-space: nowrap; color: #f4e7c6; text-shadow: 0 1px 2px #000; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) .btn { min-height: 44px !important; height: 44px; padding: 0 10px !important; font-size: 10.5px !important; white-space: nowrap; max-width: 168px; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .frame > header { min-height: 49px; }
+/* ızgara: sabit 4 tam satır (kısmi satır yok), yuvalar ≥44 px */
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivg { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important; grid-auto-rows: max(44px, calc((100cqh - 48px - 16px - 12px) / 4)) !important; gap: 4px !important; padding: 3px !important; border-width: 5px !important; align-content: start; scroll-snap-type: y proximity; overscroll-behavior: contain; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivg > .ivc { width: auto !important; height: auto !important; min-width: 44px !important; min-height: 44px !important; aspect-ratio: auto !important; scroll-snap-align: start; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivg > .ivc .ico { width: 100% !important; height: 100% !important; }
+/* seçili eşya paneli: kompakt başlık, tek satır çip, eylemler hep görünür */
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivside { padding: 0 !important; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivhead .ico.lg { width: 52px !important; height: 52px !important; flex: none; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivhead .grow { font-size: 11.5px; line-height: 1.25; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivhead .grow .gn { font-family: var(--kd-font-title, 'Cinzel', serif); font-size: 13px; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivhead .grow .mut > .bad { display: block; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivmeta { display: flex; flex-wrap: nowrap !important; gap: 3px; overflow-x: auto; scrollbar-width: none; padding: 3px 0; margin: 0; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivmeta .chip { flex: none; white-space: nowrap; font-size: 10.5px !important; padding: 2px 5px !important; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivbody { -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); padding-bottom: 12px !important; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivhead .grow .mut:has(> .bad) { display: flex; flex-direction: column; text-indent: -0.58em; overflow: hidden; }
+html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivhead .grow .mut:has(> .bad) > .bad { text-indent: 0; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] #page { padding: 2px 6px 3px !important; }
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivmain { padding: 2px 4px !important; gap: 3px !important; }
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivg { padding: 1px !important; border-width: 4px !important; gap: 3px !important; grid-auto-rows: max(44px, calc((100cqh - 47px - 10px - 9px) / 4)) !important; }
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) { gap: 5px; left: 2px; }
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) > b::after { display: none; }
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) .btn { padding: 0 7px !important; font-size: 9.5px !important; }
+  html.p35[data-faction][data-faction] #win[data-scr="canta"] .ivtop:not(:has(.mut)) .btn .ri { display: none; }
+}
+
+/* ============ 2. BÜYÜK ÖRS (#win:has(.ors-wrap)) ============
+   Hedef (P35 Büyük Örs): ocak sahneli dövme paneli, büyük +N → +N+1 çifti, ortada başarı madalyonu, etiketli 3 malzeme yuvası. */
+/* başlık plakası ↔ kaynak sayaçları çakışmasın: plaka solda sabit, sayaç bandı plakanın sağından başlar (sığmayan .wx'i fitRes gizler) */
+html.p35[data-faction][data-faction] #win:has(.ors-wrap) .frame > header .wres { margin-left: 184px !important; flex: 1 1 0 !important; }
+/* dövme paneli: mevcut ocak sahnesi (Ortak_ors_ocak_sahne_zemin) görünür, altı okunurluk için kararır */
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-l { background: linear-gradient(180deg, rgba(6, 8, 14, 0) 0%, rgba(6, 8, 14, .18) 44%, rgba(6, 8, 14, .84) 64%, rgba(6, 8, 14, .94) 100%), var(--b3-ors-bg) center 100% / auto 135% no-repeat !important; background-clip: padding-box !important; }
+html.p35[data-faction="sancak"][data-faction] #win .ors-wrap .ors-l { background: linear-gradient(180deg, rgba(10, 22, 48, .10) 0%, rgba(8, 16, 34, .26) 44%, rgba(6, 10, 22, .86) 64%, rgba(5, 8, 18, .95) 100%), var(--b3-ors-bg) center 100% / auto 135% no-repeat !important; background-clip: padding-box !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-l .anvil { justify-content: flex-start !important; gap: 3px !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-top { display: grid !important; grid-template-columns: auto 86px auto; grid-template-areas: "tgt med prv" "mats mats mats"; justify-content: center; align-items: center; gap: 4px 6px !important; column-gap: 6px !important; position: relative; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-tgt { grid-area: tgt; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-prv { grid-area: prv; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-tgt, html.p35[data-faction][data-faction] #win .ors-wrap .ors-prv { width: 64px !important; height: 64px !important; padding: 5px !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-prv { box-shadow: 0 0 16px rgba(255, 198, 92, .55), 0 4px 10px rgba(0, 0, 0, .72) !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-top::before { left: 50% !important; top: 32px !important; width: 96px !important; height: 16px !important; z-index: 0; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-med { grid-area: med; justify-self: center; position: relative; z-index: 1; width: 54px; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: var(--v6-ors-medallion) center / 100% 100% no-repeat; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8)); }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-med b { font: 800 13px/1 var(--kd-font-title, 'Cinzel', Georgia, serif); color: #ffe7a6; text-shadow: 0 1px 2px #000; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-med small { font: 700 8px/1.1 Georgia, serif; color: #e9d6a8; letter-spacing: .02em; text-shadow: 0 1px 2px #000; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-line .ors-oks { display: none; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-grid { grid-area: mats; flex: none !important; gap: 30px !important; padding: 0 0 14px !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat { position: relative; overflow: visible !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 1px; white-space: nowrap; font: 600 10px/1.2 Georgia, 'Source Serif 4', serif; font-style: normal; color: #f3e3bd; text-shadow: 0 1px 2px #000, 0 0 4px #000; pointer-events: none; }
+html.p35[data-faction][data-faction] #win .ors-wrap button.ors-c.up2-mat:disabled { opacity: .62 !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-line { font-size: 11.5px !important; padding: 3px 6px !important; text-align: center; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-cost { font-size: 11px !important; color: #f1e6c9; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-cost .mut { color: #cfc3a4 !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap :is(.arisk, .ares) { font-size: 11px !important; line-height: 1.18 !important; color: #f0e4c4 !important; text-align: center; }
+/* çanta ızgarası: 4 tam satır, kısmi satır yok */
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-r { container-type: size; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-r .ivg { grid-auto-rows: max(44px, calc((100cqh - 30px - 4px - 12px) / 4)) !important; scroll-snap-type: y proximity; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-r .ivg > .ivc { aspect-ratio: auto !important; height: auto !important; scroll-snap-align: start; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-r .ivg > .ivc .ico { width: 100% !important; height: 100% !important; }
+/* NPC söz balonu: dar 4 satırlık kutu yerine geniş 2 satır */
+html.p35[data-faction][data-faction] #win.icm-var:has(.ors-wrap):not(.icm-kapali) .icm-soz { width: auto !important; max-width: 186px !important; min-width: 150px; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.p35[data-faction][data-faction] #win:has(.ors-wrap) .frame > header .wres { margin-left: 196px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-l { padding: 2px 4px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-l .anvil { gap: 2px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-tgt, html.p35[data-faction][data-faction] #win .ors-wrap .ors-prv { width: 52px !important; height: 52px !important; padding: 4px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-top { gap: 3px 6px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-top::before { top: 26px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-med { width: 48px; height: 48px; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-med b { font-size: 12px; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-grid { padding-bottom: 12px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-line { font-size: 11px !important; padding: 1px 5px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap .ors-cost { font-size: 10.5px !important; padding: 1px 5px !important; }
+  html.p35[data-faction][data-faction] #win .ors-wrap :is(.arisk, .ares) { font-size: 10.5px !important; line-height: 1.1 !important; }
+  html.p35[data-faction][data-faction] #win #anv .ors-btns .btn { height: 44px !important; min-height: 44px !important; }
+  html.p35[data-faction][data-faction] #win #anv .ors-btns { padding: 0 !important; margin-top: auto !important; }
+}
+/* 9-dilim çerçevenin opak "fill" ortası ocak sahnesini örtüyordu → dolgu kapatılır, sahne görünür */
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-l { border-image-slice: 36 !important; }
+html.p35[data-faction][data-faction] #win .ors-wrap .ors-l .anvil { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+
+/* ============ 3. KARABORSA (#win:has(.kb)) ============
+   Hedef: ince afiş + 3 tam kart (simge odakta, SATIN AL ≥44 px ilk görünümde); 9 teklif satır satır yapışarak kayar. */
+html[data-faction][data-faction] #win:has(.kb) .frame > header .wres { display: none !important; } /* yakut bakiyesi afişte (kb-wal); başlık plakasına binmesin */
+html[data-faction][data-faction] #win:has(.kb) #page { overflow: hidden !important; display: flex !important; flex-direction: column; padding: 4px 6px !important; }
+html[data-faction][data-faction] #win .kb { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; container-type: size; }
+html.k24[data-faction][data-faction] #win .kb-head { flex: none; min-height: 0 !important; height: 46px; box-sizing: border-box; margin: 0 !important; padding: 0 6px !important; border-width: 6px !important; border-image-width: 8px !important; display: flex; align-items: center; gap: 8px; }
+html.k24[data-faction][data-faction] #win .kb-head > div:first-child { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+html.k24[data-faction][data-faction] #win .kb-head small { font: 700 8.5px/1 Georgia, serif !important; letter-spacing: .12em !important; color: #e3cf9c !important; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+html.k24[data-faction][data-faction] #win .kb-head h3 { margin: 0 !important; font-size: 17px !important; line-height: 1 !important; letter-spacing: .06em !important; }
+html.k24[data-faction][data-faction] #win .kb-head.kb-ban .kb-clock { display: flex !important; flex-direction: row; align-items: center; gap: 7px; padding: 3px 8px !important; white-space: nowrap; }
+html.k24[data-faction][data-faction] #win .kb-clock small { color: #e3cf9c !important; }
+html.k24[data-faction][data-faction] #win .kb-clock b { font-size: 13px !important; }
+html.k24[data-faction][data-faction] #win .kb-grid { flex: 1 1 0; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc(100cqh - 46px - 22px - 8px); gap: 6px !important; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+html.k24[data-faction][data-faction] #win .kb-card { scroll-snap-align: start; display: flex !important; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px !important; border-width: 9px !important; border-image-width: 11px !important; padding: 2px 3px 1px !important; min-height: 0; }
+html.k24[data-faction][data-faction] #win .kb-pic { flex: 1 1 0; min-height: 44px; max-height: 84px; width: auto !important; height: auto !important; aspect-ratio: 1; }
+html.k24[data-faction][data-faction] #win .kb-pic .ico { width: 100% !important; height: 100% !important; }
+html.k24[data-faction][data-faction] #win .kb-pic .kb-gico { width: 100%; height: 100%; box-sizing: border-box; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-name { flex: none; font: 700 12px/1.12 Georgia, 'Source Serif 4', serif !important; color: #fff4dc; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-sub { flex: none; font: 600 10.5px/1.1 Georgia, serif !important; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-price { flex: none; margin: 0 !important; align-items: center; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-price span { font-size: 13.5px !important; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-buy { flex: none; width: 100%; min-height: 44px !important; height: 44px; margin: 0 !important; padding: 0 4px !important; font-size: 11.5px !important; white-space: nowrap; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-seal { flex: none; margin: 8px 0 12px; }
+html.k24[data-faction][data-faction] #win .kb-card .kb-off { right: 2px !important; top: 2px !important; font-family: Georgia, serif !important; }
+html[data-faction][data-faction] #win .kb-foot { flex: none; height: 22px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px; font: 600 11px/1 Georgia, 'Source Serif 4', serif; color: #e9dcbd; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #win .kb-foot b { color: #ff8fa0; }
+html[data-faction][data-faction] #win .kb-foot .kb-more { color: #ffd98a; }
+
+/* ============ 4. TÜCCAR HALVOR (#win:has(.tc-iki)) ============
+   Hedef: solda NPC + raf (satır kartlar, AL ≥44 px), sağda ÇANTA ızgarası + satış; alt not panel içinde. */
+html[data-faction][data-faction] #win:has(.tc-iki) #page { overflow: hidden !important; display: flex !important; flex-direction: column; padding: 4px 6px 6px !important; }
+html[data-faction][data-faction] #win .tc-iki { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 6px; }
+html[data-faction][data-faction] #win .tc-sol { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head { flex: none; display: flex; align-items: center; gap: 8px; min-height: 0; margin: 0 !important; padding: 2px 6px !important; border-width: 7px !important; border-image-width: 9px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { flex: none; width: 56px !important; height: 56px !important; border: 2px solid #b8903f; outline: 1px solid #000; box-shadow: 0 0 0 2px #3a2a12, 0 3px 6px #000c; border-radius: 4px; overflow: hidden; padding: 0; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor :is(img, svg) { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow { display: block; min-width: 0; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow > b { display: none; } /* ad artık pencere başlığında: "Tüccar Halvor" */
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow > p { margin: 0; font: italic 400 12px/1.25 Georgia, 'Source Serif 4', serif; color: #efe3c6; white-space: normal; overflow: visible; text-shadow: 0 1px 2px #000; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow > p.mut { display: none; }
+html.k24[data-faction][data-faction] #win .tc-sol .sub.pz-sub { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .sub.pz-sub > button { min-width: 0; min-height: 44px; height: 44px; padding: 0 4px !important; font: 700 11px/1.1 Georgia, 'Source Serif 4', serif; white-space: normal; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-grid { flex: none; display: grid !important; grid-template-columns: 1fr !important; gap: 4px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card { display: flex !important; flex-direction: row; align-items: center; gap: 6px; border-width: 8px !important; border-image-width: 10px !important; padding: 0 2px !important; min-height: 0; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-top { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 7px; margin: 0; padding: 0; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-top > :first-child { flex: none; width: 44px !important; height: 44px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-nm { min-width: 0; font: 400 10.5px/1.2 Georgia, 'Source Serif 4', serif; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-nm b { font: 700 12.5px/1.15 Georgia, 'Source Serif 4', serif; color: #fff1d2; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-nm .mut { color: #cfc4a8 !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-bot { flex: none; display: grid; grid-template-columns: auto 52px; grid-template-areas: "price buy" "stok buy"; align-items: center; justify-items: end; gap: 0 8px; margin: 0; padding: 0; border: 0; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-bot .price { grid-area: price; font-size: 13px; white-space: nowrap; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-bot > .mut { grid-area: stok; font: 400 10.5px/1 Georgia, serif; color: #cfc4a8 !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card .pz-bot .btn { grid-area: buy; width: 52px; min-width: 52px !important; height: 44px; min-height: 44px !important; padding: 0 !important; font-size: 12px !important; }
+html[data-faction][data-faction] #win .tc-sol > p.mut { flex: none; margin: 0; padding: 2px 4px; font: 400 10.5px/1.25 Georgia, 'Source Serif 4', serif; color: #d9cfb4 !important; }
+html[data-faction][data-faction] #win .tc-canta { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; container-type: size; border: 7px solid transparent; border-image: var(--b3-card-9s, var(--k-card)) 36 fill / 9px stretch; padding: 2px 4px 4px; box-sizing: border-box; }
+html[data-faction][data-faction] #win .tc-canta > h3 { flex: none; margin: 0; padding: 3px 6px; text-align: center; font: 700 12px/1.2 var(--kd-font-title, 'Cinzel', Georgia, serif); letter-spacing: .08em; text-transform: uppercase; color: #f4dfab; border-bottom: 1px solid rgba(212, 175, 90, .34); background: linear-gradient(90deg, transparent, rgba(212, 175, 90, .16), transparent); }
+html[data-faction][data-faction] #win .tc-canta > .ivg { flex: 1 1 0; min-height: 0; overflow-y: auto; display: grid !important; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important; grid-auto-rows: max(44px, calc((100cqh - 79.5px) / 3)) !important; gap: 3px !important; padding: 0 !important; align-content: start; scroll-snap-type: y proximity; scrollbar-width: none; }
+html[data-faction][data-faction] #win .tc-canta > .ivg > .ivc { width: auto !important; height: auto !important; min-width: 44px !important; min-height: 44px !important; aspect-ratio: auto !important; scroll-snap-align: start; }
+html[data-faction][data-faction] #win .tc-canta > .ivg > .ivc .ico { width: 100% !important; height: 100% !important; }
+html[data-faction][data-faction] #win .tc-canta > p.mut { flex: 1; margin: 0; padding: 12px; text-align: center; font-size: 11.5px; }
+html[data-faction][data-faction] #win .tc-canta .tc-sat { flex: none; display: grid; grid-template-columns: 1fr 1.25fr; gap: 4px; }
+html[data-faction][data-faction] #win .tc-canta .tc-sat .btn { min-width: 0 !important; min-height: 44px !important; height: 44px; padding: 0 4px !important; font-size: 10.5px !important; line-height: 1.1; white-space: normal; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head { padding: 1px 5px !important; border-width: 6px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { width: 46px !important; height: 46px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow { display: block !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow > p { font-size: 11.5px !important; line-height: 1.2 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block !important; -webkit-line-clamp: unset !important; max-height: none !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow > p.mut { display: none !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card { border-width: 6px !important; border-image-width: 9px !important; padding: 0 3px !important; }
+html[data-faction][data-faction] #win .tc-sol > p.mut { font-size: 10px; line-height: 1.2; padding: 0 4px; }
+html[data-faction][data-faction] #win .tc-canta > .ivg > .ivc { overflow: hidden; }
+html[data-faction][data-faction] #win .tc-canta > .ivg > .ivc .ico em { top: 1px !important; right: 1px !important; }
+html[data-faction][data-faction] #win .tc-canta > .ivg > .ivc > small { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; font: 700 9.5px/1.3 Georgia, serif !important; color: #ffe9a8; text-align: center; background: rgba(0, 0, 0, .62); text-shadow: 0 1px 1px #000; pointer-events: none; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { width: 40px !important; height: 40px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-head { border-width: 5px !important; padding: 1px 5px !important; }
+html.k24[data-faction][data-faction] #win .tc-sol .pz-card { border-width: 4px !important; border-image-width: 8px !important; padding: 0 5px !important; }
+@media (max-width: 760px), (max-height: 390px) {
+  html[data-faction][data-faction] #win .tc-sol { gap: 2px; }
+  html.k24[data-faction][data-faction] #win .tc-sol .pz-grid { gap: 2px !important; }
+  html.k24[data-faction][data-faction] #win .tc-sol .pz-head > .grow > p { font-size: 11px !important; }
+}
+
+/* ============ 5. İKSİRCİ MAELİS (#win:has(.g2-iksir)) ============
+   Hedef: solda iksir kartları (dikey, büyük şişe, ×1/×5/×10 ≥44 px), sağda büyük Maelis (mevcut img/ik/gorsel/maelis.webp) + söz kutusu. */
+html[data-faction][data-faction] #win:has(.g2-iksir) #page { overflow: hidden !important; display: flex !important; flex-direction: column; padding: 4px 6px 6px !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; container-type: size; display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 33%, 270px); grid-auto-rows: min-content; column-gap: 8px; align-content: start; }
+html.p23[data-faction][data-faction] #win .g2-iksir > * { grid-column: 1; }
+html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head { grid-column: 2; grid-row: 1 / span 8; position: sticky; top: 0; align-self: start; height: 100cqh; box-sizing: border-box; margin: 0 !important; padding: 0 !important; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 0; overflow: hidden;
+  border-width: 7px !important; border-image-width: 9px !important;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(6, 8, 14, .88) 78%), url(../img/ik/gorsel/maelis.webp) center top / auto 118% no-repeat, radial-gradient(120% 90% at 50% 20%, #3a4a44 0%, #1a2420 55%, #0c1210 100%) !important; background-clip: padding-box !important; }
+html.k24[data-faction="ocak"][data-faction] #win .g2-iksir > .ik-head { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(14, 8, 8, .9) 78%), url(../img/ik/gorsel/maelis.webp) center top / auto 118% no-repeat, radial-gradient(120% 90% at 50% 20%, #4a3028 0%, #241612 55%, #100a08 100%) !important; background-clip: padding-box !important; }
+html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head > .ik-por, html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head > .chip.rw { display: none !important; } /* yüz küçük karesi yerine büyük figür; akçe zaten başlıkta */
+html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head > .grow { flex: none; display: block; padding: 4px 8px 6px; text-align: center; min-width: 0; }
+html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head > .grow > b { display: inline-block; padding: 1px 12px; font: 700 12.5px/1.3 var(--kd-font-title, 'Cinzel', Georgia, serif); letter-spacing: .06em; text-transform: uppercase; color: #ffe7b0; border-bottom: 1px solid rgba(212, 175, 90, .5); text-shadow: 0 1px 2px #000; }
+html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head > .grow > p { margin: 3px 0 0; font: italic 400 11.5px/1.25 Georgia, 'Source Serif 4', serif; color: #f1e6cb; white-space: normal; text-shadow: 0 1px 2px #000; }
+html.k24[data-faction][data-faction] #win .g2-iksir .ik-grp { margin: 0 0 3px !important; padding: 2px 0; font-size: 11.5px; line-height: 1.2; }
+html.k24[data-faction][data-faction] #win .g2-iksir .ik-grp ~ .ik-grp { margin-top: 6px !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card { display: flex; flex-direction: column; align-items: stretch; gap: 3px; margin: 0; padding: 2px 4px 3px !important; border-width: 9px !important; border-image-width: 11px !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-top { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0 !important; text-align: center; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potico { width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(255, 226, 168, .20), rgba(0, 0, 0, .45) 68%); box-shadow: inset 0 0 0 2px rgba(212, 175, 90, .65), 0 2px 6px #000a; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potico svg { width: 40px; height: 40px; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-nm { font: 400 11px/1.22 Georgia, 'Source Serif 4', serif; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-nm b { font: 700 14px/1.2 Georgia, 'Source Serif 4', serif; color: #fff1d2; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-nm br { display: none; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-nm .mut { display: block; color: #ddd2b6 !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .ik-stok { position: static !important; font: 600 11px/1.2 Georgia, serif; color: #f0d898 !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potbuy { margin: 0; gap: 3px; }
+html.k24[data-faction][data-faction] #win .g2-iksir .ik-card .potbuy .btn.sm { min-height: 44px !important; height: 44px; min-width: 44px !important; padding: 0 !important; border-width: 0 9px !important; white-space: normal !important; line-height: 1.05; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potbuy:not(.one) .btn .ri { display: none; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potbuy .btn > span { display: block; font: 700 11px/1.1 Georgia, 'Source Serif 4', serif; text-align: center; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potbuy .btn .ik-n { display: block; font-size: 12px; color: #ffe9a8; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .potbuy .btn .ik-sep { display: none; }
+html[data-faction][data-faction] #win .g2-iksir > p.mut { margin: 4px 0 0; padding: 0 2px; font: 400 10.5px/1.3 Georgia, 'Source Serif 4', serif; color: #d9cfb4 !important; }
+html.k24[data-faction][data-faction] #win .g2-iksir > .ik-head { border-image-slice: 48 !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-grid { grid-template-columns: 1fr 1fr !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-nm b { font-size: 14px !important; }
+html.p23[data-faction][data-faction] #win .g2-iksir .ik-card .pz-nm .mut { font-size: 11px !important; }
+
+/* ============ 6. OYUNCU PAZARI — Satın al (#page:has(> .pz-filters)) ============
+   Hedef: 1. satır sekmeler + arama/sıralama, 2. satır süzgeçler, altında sütunlu ilan satırları (Eşya | Satıcı | Fiyat | AL ≥44). */
+html[data-faction][data-faction] #win #page:has(> .pz-filters) { position: relative; overflow: hidden !important; display: flex !important; flex-direction: column; gap: 3px; padding: 4px 6px 6px !important; }
+html.k24[data-faction][data-faction] #win #page:has(> .pz-filters) > .sub.pz-sub { flex: none; display: flex; flex-wrap: nowrap; gap: 4px; margin: 0 !important; padding: 0 43% 0 0 !important; }
+html.k24[data-faction][data-faction] #win #page:has(> .pz-filters) > .sub.pz-sub > button { flex: 1 1 0; min-width: 0; min-height: 44px; height: 44px; padding: 0 4px !important; font: 700 11px/1.1 Georgia, 'Source Serif 4', serif; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; overflow: hidden; }
+html.k24[data-faction][data-faction] #win #page:has(> .pz-filters) > .sub.pz-sub > button .ri { display: none; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters { position: static !important; flex: none; display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 4px !important; height: 44px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; overflow: visible !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters > .sub.pz-sub { flex: 1 1 0 !important; display: flex; gap: 3px; min-width: 0; padding: 0 !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters > .sub.pz-sub > button { flex: 1 1 0; min-width: 44px; min-height: 44px; height: 44px; padding: 0 4px !important; font: 700 11px/1 Georgia, 'Source Serif 4', serif; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+html[data-faction][data-faction] #win #page:has(> .pz-filters) .pz-sel { flex: 0 0 auto; height: 44px; min-width: 0; max-width: 150px; padding: 0 6px; font: 600 12px/1 Georgia, 'Source Serif 4', serif; color: #f4e6c4; color-scheme: dark; background: linear-gradient(#18203a, #0c1222); border: 1px solid #b08a4a; border-radius: 4px; box-shadow: inset 0 0 0 1px #0009, inset 0 1px 0 #ffffff14; }
+html[data-faction="ocak"][data-faction] #win #page:has(> .pz-filters) .pz-sel { background: linear-gradient(#2a1614, #150b0a); border-color: #a8623c; }
+html[data-faction][data-faction] #win #page > .pz-filters > .pz-find { position: absolute; top: 4px; right: 6px; width: calc(43% - 10px); height: 44px; display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 4px !important; }
+html[data-faction][data-faction] #win #page > .pz-filters > .pz-find input { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; height: 44px; box-sizing: border-box; padding: 0 10px !important; font: 400 13px/1 Georgia, 'Source Serif 4', serif !important; color: #f4e6c4 !important; background: linear-gradient(#0b101c, #121a2c) !important; border: 1px solid #b08a4a !important; border-radius: 4px !important; box-shadow: inset 0 2px 6px #000a; }
+html[data-faction="ocak"][data-faction] #win #page > .pz-filters > .pz-find input { background: linear-gradient(#120a09, #1f1210) !important; border-color: #a8623c !important; }
+html[data-faction][data-faction] #win #page > .pz-filters > .pz-find input::placeholder { color: #b9ad90; opacity: 1; }
+html[data-faction][data-faction] #win #page:has(> .pz-filters) > #pzlist { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 3px !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card { position: relative; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(70px, 16%) auto 52px; grid-template-rows: auto auto; align-items: center; gap: 0 8px; min-height: 0; border-width: 5px 8px !important; border-image-width: 9px !important; padding: 0 2px 0 4px !important; filter: none !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card::before { content: ''; display: block !important; position: absolute; left: -3px; top: 3px; bottom: 3px; width: 3px; border-radius: 2px; background: var(--rg, transparent); opacity: .9; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-top { grid-column: 1; grid-row: 1 / span 2; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; padding: 0; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-top > .ico { flex: none; width: 44px !important; height: 44px !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm { min-width: 0; font: 400 11px/1.25 Georgia, 'Source Serif 4', serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm .gn { font: 700 13px/1.2 Georgia, 'Source Serif 4', serif; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > .mut { color: #d6cbb0 !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm .cfs { display: flex; flex-wrap: nowrap; gap: 3px; overflow: hidden; margin-top: 1px; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm .cfs .cf { flex: none; padding: 0 5px; font: 600 10px/1.45 Georgia, serif !important; border-radius: 3px; white-space: nowrap; }
+html[data-faction="ocak"][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm .cfs .cf { border-color: #a8623c99 !important; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot { display: contents; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot > .mut { grid-column: 2; grid-row: 1; align-self: end; min-width: 0; font: 600 11.5px/1.3 Georgia, 'Source Serif 4', serif; color: #e6dcc0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card:not(:has(.pz-bd > *)) .pz-bot > .mut { grid-row: 1 / span 2; align-self: center; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bd { grid-column: 2; grid-row: 2; align-self: start; display: flex; flex-wrap: nowrap; gap: 3px; min-width: 0; overflow: hidden; margin: 0; padding: 0; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bd .pz-b { flex: none; padding: 0 4px; font: 400 9.5px/1.4 Georgia, serif; white-space: nowrap; background: none; border: 0; color: #cdbf9c; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot > .price { grid-column: 3; grid-row: 1 / span 2; justify-self: end; font-size: 13.5px; white-space: nowrap; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot > .price::after { content: ' Akçe'; font: 400 10px/1 Georgia, serif; color: #d6cbb0; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot > .btn { grid-column: 4; grid-row: 1 / span 2; width: 52px; min-width: 52px !important; height: 44px; min-height: 44px !important; padding: 0 !important; font-size: 12px !important; }
+@media (max-width: 760px) {
+  html.k24[data-faction][data-faction] #win #page:has(> .pz-filters) > .sub.pz-sub { padding-right: 40% !important; }
+  html.k24[data-faction][data-faction] #win #page:has(> .pz-filters) > .sub.pz-sub > button { font-size: 9.5px; letter-spacing: 0; }
+  html[data-faction][data-faction] #win #page > .pz-filters > .pz-find { width: calc(40% - 10px); }
+  html[data-faction][data-faction] #win #page:has(> .pz-filters) .pz-sel { max-width: 112px; font-size: 11px; padding: 0 3px; }
+  html.k24[data-faction][data-faction] #win #page > .pz-filters > .sub.pz-sub > button { font-size: 10px; }
+  html.k24[data-faction][data-faction] #win #page > .pz-filters > .sub.pz-sub > button .ri { display: none; }
+}
+/* ilan satırı iki satıra iner: [ad · nadirlik · temel stat] / [yan stat çipleri] */
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 6px; white-space: nowrap; overflow: hidden; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > br { display: none; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > .gn { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > .rar { flex: none; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > .mut { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm::before { content: ''; order: 1; flex: 0 0 100%; height: 0; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > :is(.cfs, .subs) { order: 2; flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 3px; overflow: hidden; margin: 0; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > .subs > * { flex: none; font-size: 10px !important; line-height: 1.45 !important; padding: 0 5px !important; white-space: nowrap; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card { min-height: 54px; box-sizing: border-box; }
+html[data-faction][data-faction] #win #page:has(> .pz-filters) > #pzlist { container-type: size; scroll-snap-type: y proximity; }
+html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card { min-height: max(48px, calc((100cqh - 9px) / 4)); scroll-snap-align: start; border-width: 3px 8px !important; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.k24[data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card { min-height: max(48px, calc((100cqh - 6px) / 3)); }
+}

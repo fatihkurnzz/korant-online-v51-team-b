@@ -77,7 +77,7 @@ ACT.mine = () => openWin({ title: 'Maden', render: () => {
   if (locked('mine')) return lockPage('mine');
   const M = S.mine, stock = mineStock(S, now()), rate = mineRate(S, now()), cap = rate * MINE.capHours, cost = MINE.upCost(M.lvl);
   const sahne = mineScene(stock / cap, S.faction); // P30: iç mekân açıksa madenci katmanı sahnenin üstünde çalışır, sayfada şerit çizilmez
-  return `<div class="g2-maden">${icmMaden(sahne) ? '' : sahne}<div class="row k-card2">${med('mine')}<div class="grow"><b>Maden seviyesi ${M.lvl}/${MINE.max}</b><br><span class="mut">Saatte ${fmt(rate)} cevher · depo ${MINE.capHours} saatte dolar${weatherAt(now()) === 'rain' ? ` · <b class="up">yağmur: +%${WEATHER.rain.minePct}</b>` : ''}</span><div class="pbar" style="margin-top:4px"><i style="width:${Math.min(100, 100 * stock / cap)}%"></i></div></div><button class="btn green k-btn-ok" data-a="mineCollect" ${stock >= 1 ? '' : 'disabled'}>${ri('ore')} Topla (${fmt(stock)})</button></div>
+  return `<div class="g2-maden">${icmMaden(sahne) ? '' : sahne}<div class="row k-card2">${med('mine')}<div class="grow"><b>Maden seviyesi ${M.lvl}/${MINE.max}</b><br><span class="mut">Saatte ${fmt(rate)} cevher · depo ${MINE.capHours} saatte dolar${weatherAt(now()) === 'rain' ? ` · <b class="up">yağmur: +%${WEATHER.rain.minePct}</b>` : ''}</span><div class="pbar" style="margin-top:4px"><i style="width:${Math.min(100, 100 * stock / cap)}%"></i><em class="mn-say">${fmt(Math.min(stock, cap))} / ${fmt(cap)}</em></div></div><button class="btn green k-btn-ok" data-a="mineCollect" ${stock >= 1 ? '' : 'disabled'}>${ri('ore')} Topla (${fmt(stock)})</button></div>
     ${M.lvl < MINE.max ? `<div class="row k-card2">${med('grow', 'green')}<div class="grow"><b>Madeni büyüt</b><br><span class="mut">Seviye ${M.lvl + 1}: saatte ${fmt(mineRate(S, now(), M.lvl + 1))} cevher · seviye ${M.lvl * 6} gerekli</span></div><button class="btn" data-a="mineUp" ${S.akce >= cost && S.lvl >= M.lvl * 6 ? '' : 'disabled'}>${ri('akce')} ${fmt(cost)} akçe</button></div>` : ''}
     <h3>Madenci takası <span class="mut">· elinde ${ri('ore')} ${fmt(S.ore)} cevher</span></h3>
     <div class="row k-card2">${resTile('akce')}<div class="grow"><b>Akçe</b><br><span class="mut">${ri('ore')} ${MINE.trade.akce.ore} cevher → ${ri('akce')} ${MINE.trade.akce.give.n} akçe</span></div><button class="btn sm" data-a="mineTrade" data-k="akce" data-n="100" ${S.ore >= 100 ? '' : 'disabled'}>100 cevher</button><button class="btn sm" data-a="mineTrade" data-k="akce" data-n="${S.ore}" ${S.ore >= 1 ? '' : 'disabled'}>Hepsi</button></div>
@@ -110,7 +110,7 @@ export function p25bImg() {
 // P25-b: sekme simgesi (kabartmalı altın; p25-b-png.js anahtarı)
 const p25Tab = k => `<span class="tico p25b-ic" style="--ic:var(--p25b-${k})" aria-hidden="true"></span>`;
 const SHOPS = {
-  halvor: { title: 'Tüccar', name: NPC.merchant.name, face: 'halvor', tabs: [['mats', 'Erzak ve Örs Malzemeleri', 'toz'], ['sell', 'Genel satış', 'akce']], say: 'Yemin Pazarı’nın en dürüst tezgâhı! Erzak, Örs malzemesi; raflar her gün yenilenir.', sellSay: 'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.' },
+  halvor: { title: NPC.merchant.name, name: NPC.merchant.name, face: 'halvor', tabs: [['mats', 'Erzak ve Örs Malzemeleri', 'toz'], ['sell', 'Genel satış', 'akce']], say: 'Yemin Pazarı’nın en dürüst tezgâhı! Erzak, Örs malzemesi; raflar her gün yenilenir.', sellSay: 'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.' },
   silah: { title: 'Silah ve Kalkan', name: 'Silah Ustası Demirhan', face: 'npc_silahci', tabs: [['weapons', 'Silahlar', 'atk'], ['shields', 'Kalkanlar', 'armor'], ['sell', 'Tüccara sat', 'akce']], say: 'Çeliğin hakkını veren savaşçıya en keskin bıçaklar burada.', sellSay: 'Fazla silahını getir, peşin akçeyle alırım.' },
   zirh: { title: 'Zırh', name: 'Zırhçı Korhan', face: 'npc_zirhci', tabs: [['armors', 'Zırhlar', 'armor'], ['sell', 'Tüccara sat', 'akce']], say: 'Baştan ayağa sağlam zırh; raf her gün değişir.', sellSay: 'Eskiyen zırhını bırak, akçeni al.' },
   taki: { title: 'Takı', name: 'Mücevherci Selin', face: 'npc_takici', tabs: [['jewels', 'Takılar', 'jewel'], ['sell', 'Tüccara sat', 'akce']], say: 'Yüzük, kolye, kemer, tılsım… Parlayan her şeyin bir hikâyesi var.', sellSay: 'Fazla takını göster, adil fiyat veririm.' },
@@ -217,7 +217,7 @@ function pazarPage() {
 const nextDay = () => (dayKey(now()) + 1) * 86400000 - 3 * 3600000;
 function tuccarPage() {
   const first = tutorialBuy(), SH = merchantShelves(S, now()), C = shopOf(), subs = pzSub(TV.sub, C.tabs, 'tcSub');
-  const head = `<div class="pz-head k-card2"><div class="pz-bigpor">${shopFace(C)}</div><div class="grow"><b>${C.name}</b><p>${TV.soz ? esc(TV.soz) : TV.sub === 'sell' ? C.sellSay : C.say}</p>${!TV.soz && TV.greet ? `<p class="mut">${esc(TV.greet)}</p>` : ''}</div>${TV.shop === 'silah' || TV.shop === 'zirh' ? '<i class="dk-ocak" aria-hidden="true"></i>' : ''}</div>`;
+  const head = `<div class="pz-head k-card2 tc-${TV.shop}"><div class="pz-bigpor">${shopFace(C)}</div><div class="grow"><b>${C.name}</b><p>${TV.soz ? esc(TV.soz) : TV.sub === 'sell' ? C.sellSay : C.say}</p>${!TV.soz && TV.greet ? `<p class="mut">${esc(TV.greet)}</p>` : ''}</div>${TV.shop === 'silah' || TV.shop === 'zirh' ? '<i class="dk-ocak" aria-hidden="true"></i>' : ''}</div>`;
   const ware = x => { const it = { b: x.b, g: 0, p: 0 }, B = itemBase(x.b), left = npcLeft(S, x.id), ok = S.akce >= x.price && left > 0;
     // P25-b: 2'li ızgarada perçinli kart; solda büyük simge kuyusu, sağda ad / nitelik · stok / fiyat + Al
     return `<div class="pz-card dk-card g0"><div class="dk-well">${ico(it, 'lg')}</div><div class="dk-body"><div class="pz-nm">${itemLine(it)}</div><div class="pz-bd">${B.cls ? `<span class="pz-b">${B.cls.map(c => CLASSES[c].name).join(' · ')}</span>` : ''}${B.set ? `<span class="pz-b pz-st">Set: ${esc(B.set)}</span>` : ''}<span class="dk-stok">Stok: ${left}</span></div><div class="pz-bot"><b class="price">${ri('akce')} ${fmt(x.price)} <small>Akçe</small></b><button class="btn sm ${ok ? 'red' : ''}" data-a="${first && CLASSES[x.id] ? 'npcBuy' : 'tcBuy'}" data-id="${x.id}" ${ok ? '' : 'disabled'}>Al</button></div></div></div>`; };
@@ -232,7 +232,12 @@ function tuccarPage() {
     const c = TV.cls, rows = SH.armors.filter(x => c === 'all' || x.cls === c);
     return `${head}${subs}${pzSub(c, [['all', 'Hepsi'], ...CLASS_KEYS.map(k => [k, CLASSES[k].name])], 'tcCls')}<div class="dk-grid">${rows.length ? rows.map(ware).join('') : '<p class="mut">Bu sınıfın bugünkü rafı boş; yarın yenilenir.</p>'}</div><p class="mut">Zırh rafı her gün farklı 12 parçaya döner. Yenilenmeye ${clockText(nextDay() - now())} var.</p>`;
   }
-  if (TV.sub === 'mats') return `${head}${subs}<div class="pz-grid">${SH.mats.map(x => { const left = npcLeft(S, x.id, x.max), ok = S.akce >= x.price && left > 0; return `<div class="pz-card g0"><div class="pz-top">${resTile(x.icon, 'lg')}<div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div></div><div class="pz-bot"><span class="mut">Stok ${left}</span><b class="price">${ri('akce')} ${fmt(x.price)}</b><button class="btn sm ${ok ? 'green' : ''}" data-a="tcBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>Al</button></div></div>`; }).join('')}</div><p class="mut">Örs malzemeleri burada pahalıdır: ucuzu Maden takasında ve parçalamadadır. Her üründen günde ${SH.mats[0].max} tane.</p>`;
+  if (TV.sub === 'mats') { // B3: solda raf, sağda çanta + satış (P35 Tüccar Halvor düzeni); eylemler aynı (tcPick / tcSell / tcPlain)
+    const its = shopSellable(); for (const id of [...TV.pick]) if (!its.some(x => x.id === id)) TV.pick.delete(id);
+    const sl = its.filter(x => TV.pick.has(x.id)), tot = sl.reduce((a, x) => a + sellPrice(x), 0), pl = its.filter(x => x.g === 0 && !x.p && !x.r);
+    return `<div class="tc-iki"><div class="tc-sol">${head}${subs}<div class="pz-grid">${SH.mats.map(x => { const left = npcLeft(S, x.id, x.max), ok = S.akce >= x.price && left > 0; return `<div class="pz-card g0"><div class="pz-top">${resTile(x.icon, 'lg')}<div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div></div><div class="pz-bot"><span class="mut">Stok ${left}</span><b class="price">${ri('akce')} ${fmt(x.price)}</b><button class="btn sm ${ok ? 'green' : ''}" data-a="tcBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>Al</button></div></div>`; }).join('')}</div><p class="mut">Örs malzemeleri burada pahalıdır: ucuzu Maden takasında ve parçalamadadır. Her üründen günde ${SH.mats[0].max} tane.</p></div>
+      <aside class="tc-canta"><h3>Çanta · ${S.items.length}/${BAG_LIMIT}</h3>${invGrid(its, { act: 'tcPick', sel: TV.pick, note: x => `${fmt(sellPrice(x))}`, empty: 'Satılabilecek (kuşanılmamış) eşyan yok.' })}
+        <div class="tc-sat"><button class="btn sm" data-a="tcPlain" ${pl.length ? '' : 'disabled'}>Sıradanları sat (${pl.length})</button><button class="btn sm green" data-a="tcSell" ${sl.length ? '' : 'disabled'}>${ri('akce')} Seçiliyi sat${sl.length ? ` (+${fmt(tot)})` : ''}</button></div></aside></div>`; }
   const items = shopSellable();
   for (const id of [...TV.pick]) if (!items.some(x => x.id === id)) TV.pick.delete(id);
   const sel = items.filter(x => TV.pick.has(x.id)), total = sel.reduce((a, x) => a + sellPrice(x), 0), plain = items.filter(x => x.g === 0 && !x.p && !x.r);
@@ -243,7 +248,7 @@ ACT.tcSub = d => { TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { c
 ACT.tcCls = d => { TV.cls = d.k; redraw(); };
 ACT.tcBuy = async d => { const r = await run('npc.buy', { id: d.id }); tezgahSoz(!!r); if (!r) return redraw(); toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`); redraw(); };
 ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
-ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; redraw(); };
+ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; const y = $('#win .tc-canta .ivg')?.scrollTop || 0; redraw(); const g = $('#win .tc-canta .ivg'); if (g) g.scrollTop = y; };
 ACT.tcPickG = d => { const g = +d.g; TV.pick = new Set(g < 0 ? [] : shopSellable().filter(x => x.g <= g && !x.p && !x.r).map(x => x.id)); redraw(); };
 ACT.tcSell = async () => { const r = await run('npc.sell', { ids: [...TV.pick] }); tezgahSoz(!!r); if (!r) redraw(); if (r) { TV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 ACT.tcPlain = () => { const ids = shopSellable().filter(x => x.g === 0 && !x.p && !x.r).map(x => x.id), total = ids.reduce((a, id) => a + sellPrice(itemOf(S, id)), 0);
@@ -267,7 +272,7 @@ const ikHead = t => `<div class="pz-head ik-head k-card2"><div class="ik-por">${
 // P23 K9: tek kaydırılabilir sayfa: Maelis şeridi + İKSİRLER + PARŞÖMENLER (Gemini N7). Sekme menüsü yok.
 function iksirPage23() {
   const pots = npcPots(S).map(x => `<div class="pz-card potcard ik-card k-card"><div class="pz-top"><span class="potico">${potSvg(x.k)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.k === 'hp' ? 'Azami canının' : 'Azami mananın'} %${Math.round(x.pct * 100)}’ini hemen yeniler.</span></div><span class="ik-stok">Elinde ${x.have}/${POT.max}</span></div>
-    <div class="potbuy">${POT_PACKS.map(n => { const ok = S.akce >= x.price * n && x.have + n <= POT.max; return `<button class="btn sm ${ok ? 'green' : ''}" data-a="tcPot" data-k="${x.k}" data-n="${n}" ${ok ? '' : 'disabled'}>${ri('akce')}<span>×${n} · ${fmt(x.price * n)}</span></button>`; }).join('')}</div></div>`).join('');
+    <div class="potbuy">${POT_PACKS.map(n => { const ok = S.akce >= x.price * n && x.have + n <= POT.max; return `<button class="btn sm ${ok ? 'green' : ''}" data-a="tcPot" data-k="${x.k}" data-n="${n}" ${ok ? '' : 'disabled'}>${ri('akce')}<span><b class="ik-n">×${n}</b><i class="ik-sep"> · </i>${fmt(x.price * n)}</span></button>`; }).join('')}</div></div>`).join('');
   const scr = npcScrolls(S).map(x => { const ok = !x.lock && x.left > 0 && S.akce >= x.price;
     return `<div class="pz-card potcard ik-card k-card ${x.lock ? 'dim' : ''}"><div class="pz-top"><span class="potico">${scrollSvg(x.icon)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div><span class="ik-stok">${x.lock ? `${ri('lock')} Sv. ${x.lock}` : `Bugün ${x.left}/${x.max}`}</span></div>
       <div class="potbuy one"><button class="btn sm ${ok ? 'green' : ''}" data-a="ikScroll" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('akce')}<span>Al · ${fmt(x.price)}</span></button></div></div>`; }).join('');
@@ -309,14 +314,16 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     if (tab === 'yaz') return writeTab();
     if (!D.mail.length) return '<p class="mut">Postan boş. Pazarda satılan eşyalarının akçesi buraya düşer.</p>';
     // 19 Kas: posta listesi kapalı zarflar; dokununca içerik aynı yerde açılır (Geri ile listeye dönülür)
-    const open = MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open));
+    // B3 (P35 Posta): solda liste, sağda seçili postanın parşömeni yan yana; seçim yoksa ilk posta gösterilir (yalnız görünüm, okundu/silme yan etkisi yok)
+    const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
     const gift = m => m.give.length || m.item, subj = m => { const t = m.from ? String(m.text || '') : String(trText(m.text || '')); return t.length > 54 ? t.slice(0, 53) + '…' : t; }; // sistem postası kırpılmadan önce çevrilir (kırpılmış metin sözlükte bulunmaz); oyuncu postasına dokunulmaz
     const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
-    if (open) return `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button><span class="mlx-when">${open.from ? `${esc(fromLine(open))} · ` : ''}${esc(when(open))}</span></header>
+    const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button><span class="mlx-when">${open.from ? `${esc(fromLine(open))} · ` : ''}${esc(when(open))}</span></header>
       <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><p>${esc(open.text)}</p>
       ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(lootChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
       <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
-    return `<div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>`;
+    const ekli = D.mail.filter(gift).length;
+    return `<div class="mlx-2"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli > 1 ? '<button class="btn mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
   } }); };
 const MAILV = { open: null, to: null, who: null, friends: null };
 // 19 Kas: posta yazma. Alıcı: arkadaş listesi ya da oyuncu kartındaki "Posta yaz"; klan lideri bütün klana, kral bütün ulusa yazabilir
@@ -342,6 +349,8 @@ ACT.mailSend = async () => {
 };
 ACT.mailOpen = d => { MAILV.open = d.id; redraw(); };
 ACT.mailBack = () => { MAILV.open = null; redraw(); };
+// B3: ekli postaların hepsini sırayla alır (her biri ayrı mail.claim; biri reddedilirse — ör. çanta dolu — durur)
+ACT.mailClaimAll = async () => { const D = cur().data; if (!D) return; const loot = []; for (const m of D.mail.filter(m => m.give.length || m.item)) { const r = await run('mail.claim', { id: m.id }); if (!r) break; loot.push(...(r.loot || [])); } if (loot.length) lootToast(loot); MAILV.open = null; reload(); };
 ACT.mailClaim = async d => { const r = await run('mail.claim', { id: d.id }); if (r) { lootToast(r.loot); MAILV.open = null; } reload(); };
 
 // ---------- Şan Divanı ----------

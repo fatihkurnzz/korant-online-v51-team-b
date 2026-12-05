@@ -1,1 +1,300 @@
-/* B3 grup 3 ekran düzeltmeleri (b3-fable.css'ten sonra yüklenir) */
+/* B3 grup 3 ekran düzeltmeleri (b3-fable.css'ten sonra yüklenir)
+   Ekranlar: Meydan (Savaş, Market, Şan Dükkânı), Meydan Sezonu, Sıralama, Klan, Kral Otağı, Arkadaşlar, Sohbet, Posta, Profil.
+   Seçiciler ekran sınıflarına özgüdür (.mz-*, .sz-*, .rk-*, .board.faces, .cand, .fr-*, .chat, .mlx-*, .pq-*). */
+html[data-faction="sancak"] { --g3a:#8fc1ff; --g3b:#f1d58a; --g3bg:#101c33; --g3bg2:#0a1324; --g3ln:#3d5e96; --g3gem:#3f8cff; }
+html[data-faction="ocak"]   { --g3a:#ff9a78; --g3b:#f0c98a; --g3bg:#2a1512; --g3bg2:#160b0a; --g3ln:#7a3d2c; --g3gem:#e2412e; }
+
+/* ---------- ortak: grup ekranlarında küçük düğmelerin dokunma alanı ---------- */
+html[data-faction] #win :is(.mz, .sz-top, .cand, .rk-bar) .btn,
+html[data-faction] #win .row > .btn.sm:is([data-a="clanApply"], [data-a="clanJoin"], [data-a="rVote"]) { min-height:44px !important; }
+
+/* ================= Meydan · Savaş ================= */
+html.k24[data-faction] #win .mz-fight { display:flex; flex-direction:column; gap:6px; }
+html.k24[data-faction] #win .mz-fight > .mz-head { order:1; display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:10px; align-items:center; border-width:10px; border-image-width:10px; padding:0 2px; margin:0; }
+html.k24[data-faction] #win .mz-fight .mz-crest { width:34px; } html.k24[data-faction] #win .mz-fight .mz-crest svg { width:34px; height:38px; display:block; } html.k24[data-faction] #win .mz-fight .mz-crest > b { display:none; }
+html.k24[data-faction] #win .mz-fight .mz-rate { overflow:visible; gap:3px; }
+html.k24[data-faction] #win .mz-fight .mz-rate > b { white-space:normal !important; font-size:15px; line-height:1.1; overflow:visible; text-overflow:clip; }
+html.k24[data-faction] #win .mz-fight .mz-rate > b small { font-size:10px; white-space:nowrap; }
+html.k24[data-faction] #win .mz-fight .mz-rate .pbar { height:6px; }
+html.k24[data-faction] #win .mz-fight .mz-rate > .mut { font-size:11px; color:#d8ccb0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.k24[data-faction] #win .mz-fight .mz-tok { display:grid; justify-items:center; gap:1px; } html.k24[data-faction] #win .mz-fight .mz-tok b { font-size:14px; line-height:1; }
+html.k24[data-faction] #win .mz-fight .mz-hbtn { display:flex; gap:6px; grid-column:auto; }
+html.k24[data-faction] #win .mz-fight .mz-hbtn .btn.sm { min-width:88px; min-height:44px !important; }
+html.k24[data-faction] #win .mz-fight > .mz-list { order:2; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+html.k24[data-faction] #win .mz-fight > .mz-list > p { grid-column:1 / -1; }
+html.k24[data-faction] #win .mz-fight .mz-opp { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"who" "team" "pow" "go"; justify-items:center; align-content:start; text-align:center; gap:3px; padding:2px 4px 4px; }
+html.k24[data-faction] #win .mz-fight .mz-who { grid-area:who; display:block; min-width:0; max-width:100%; }
+html.k24[data-faction] #win .mz-fight .mz-who > img, html.k24[data-faction] #win .mz-fight .mz-who > .avf { display:none; }
+html.k24[data-faction] #win .mz-fight .mz-who > span { display:grid; justify-items:center; gap:1px; min-width:0; }
+html.k24[data-faction] #win .mz-fight .mz-who b { font:800 14px/1.15 Cinzel, Georgia, serif; color:#f6e7c0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+html.k24[data-faction] #win .mz-fight .mz-who small { font-size:11px; color:#d9cfb6; }
+html.k24[data-faction] #win .mz-fight .mz-fac { font:700 11px/1.2 'Source Serif 4', Georgia, serif; font-style:normal; color:var(--fc); filter:brightness(1.45) saturate(.8); letter-spacing:.3px; }
+html.k24[data-faction] #win .mz-fight .mz-who .chips { justify-content:center; } html.k24[data-faction] #win .mz-fight .mz-who .chip { font-size:9.5px; padding:0 4px; }
+html.k24[data-faction] #win .mz-fight .mz-team { grid-area:team; display:flex; justify-content:center; gap:4px; order:0; grid-column:auto; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u { position:relative; display:block; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u img { width:72px !important; height:72px !important; border-radius:8px; border:2px solid var(--fc); box-shadow:0 0 0 1px #000, 0 4px 10px #000a; object-fit:cover; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u small { display:none; }
+html.k24[data-faction] #win .mz-fight .mz-pow { grid-area:pow; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:0 5px; order:0; }
+html.k24[data-faction] #win .mz-fight .mz-pow small { font-size:11px; text-transform:none; letter-spacing:0; color:#d9cfb6; }
+html.k24[data-faction] #win .mz-fight .mz-pow b { font:800 15px/1.1 Cinzel, Georgia, serif; color:#ffe2a0; }
+html.k24[data-faction] #win .mz-fight .mz-pow em { flex-basis:100%; font-style:normal; font-size:11.5px; color:#f1e6c8; }
+html.k24[data-faction] #win .mz-fight .mz-go { grid-area:go; order:0; grid-column:auto; width:100%; max-width:170px; min-height:44px !important; font-size:15px; letter-spacing:1px; }
+html.k24[data-faction] #win .mz-fight > .mz-bar { order:3; margin:0; min-height:44px; }
+html.k24[data-faction] #win .mz-fight > .mz-bar .btn { min-height:44px !important; }
+html.k24[data-faction] #win .mz-fight > .mz-bar .mz-cd { font-size:12px; color:#e2d6b8; }
+html.k24[data-faction] #win .mz-fight > .mz-race { order:4; margin:0; }
+html.k24[data-faction] #win .mz-fight > .mz-more { order:5; } html.k24[data-faction] #win .mz-fight > .mz-modes { order:6; }
+html.k24[data-faction] #win .mz-fight .mz-more summary { min-height:44px; display:flex; align-items:center; }
+html.k24[data-faction] #win .mz-fight .mz-rtrack { height:10px; border-radius:6px; overflow:hidden; border:1px solid #000; box-shadow:0 0 0 1px var(--g3ln); }
+html.k24[data-faction] #win .mz-fight .mz-rfoot { color:#d9cfb6; font-size:11.5px; } html.k24[data-faction] #win .mz-fight .mz-rfoot .mut { color:#cfc4a8 !important; }
+html.narrow[data-faction] #win .mz-fight .mz-tk { display:none; }
+html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn.sm { min-width:0; padding-inline:4px; }
+html.narrow[data-faction] #win .mz-fight .mz-team .mz-u img { width:56px !important; height:56px !important; }
+html.narrow[data-faction] #win .mz-fight .mz-rate > b { font-size:13px; }
+
+/* ================= Meydan Marketi ================= */
+html.k24[data-faction] #win .mz-shop.kv-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+html.k24[data-faction] #win :is(.mz-shop, .mz-san) > .mz-wallet { padding:0 4px; margin:0 0 6px; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.k24[data-faction] #win :is(.mz-shop, .mz-san) > .mz-wallet .mut { font-size:11.5px; color:#d9cfb6 !important; }
+html.k24[data-faction] #win .mz-shop .kv-card { display:grid; grid-template-rows:auto auto 1fr auto auto; justify-items:center; align-content:start; gap:3px; padding:2px 2px 4px; min-height:0; text-align:center; }
+html.k24[data-faction] #win .mz-shop .kv-ico { width:46px !important; height:46px !important; margin-top:6px; }
+html.k24[data-faction] #win .mz-shop .kv-name { font:800 12.5px/1.15 Cinzel, Georgia, serif; color:#f6e7c0; }
+html.k24[data-faction] #win .mz-shop .kv-desc { font:400 11.5px/1.25 'Source Serif 4', Georgia, serif; color:#ded3b8 !important; }
+html.k24[data-faction] #win .mz-shop .kv-card > .chip { font-size:11px; padding:0 6px; }
+html.k24[data-faction] #win .mz-shop .kv-buy { width:100%; max-width:150px; min-height:44px !important; font-size:14px; white-space:nowrap; }
+html.narrow[data-faction] #win .mz-shop .kv-desc { display:none; }
+html.narrow[data-faction] #win .mz-shop .kv-name { font-size:11px; }
+html.narrow[data-faction] #win .mz-shop .kv-buy { font-size:12px; padding-inline:2px; }
+
+/* ================= Şan Dükkânı ================= */
+html.k24[data-faction] #win .mz-san { display:flex; flex-direction:column; min-height:100%; box-sizing:border-box; }
+html.k24[data-faction] #win .mz-san .mz-hall { flex:1; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)) !important; gap:8px; align-items:stretch; }
+html.k24[data-faction] #win .mz-san .mz-hc { display:grid; grid-template-rows:auto auto auto 1fr auto; justify-items:center; align-content:stretch; gap:6px; padding:4px 4px 6px; }
+html.k24[data-faction] #win .mz-san .mz-hi .med { width:64px; height:64px; filter:drop-shadow(0 0 8px color-mix(in srgb, var(--g3gem) 60%, transparent)); }
+html.k24[data-faction] #win .mz-san .mz-hc > b { font:800 16px/1.1 Cinzel, Georgia, serif; color:#f6e7c0; }
+html.k24[data-faction] #win .mz-san .mz-pips { display:flex; gap:3px; justify-content:center; }
+html.k24[data-faction] #win .mz-san .mz-pips i { width:11px; height:11px; transform:rotate(45deg); background:#0b0b0e; border:1px solid #6b624e; box-shadow:none; border-radius:1px; }
+html.k24[data-faction] #win .mz-san .mz-pips i.on { background:linear-gradient(135deg, #fff1b8, #e2a52e); border-color:#fff3c4; box-shadow:0 0 5px #f2c24a; }
+html.k24[data-faction] #win .mz-san .mz-hv { font:600 13px/1.2 'Source Serif 4', Georgia, serif; color:#f3ead2 !important; align-self:start; }
+html.k24[data-faction] #win .mz-san .mz-hup { width:100%; max-width:190px; min-height:44px !important; font-size:13px; white-space:nowrap; border-image-source:var(--k-btn) ; }
+html.k24[data-faction] #win .mz-san .mz-hup span { font-weight:800; margin-right:4px; }
+html.narrow[data-faction] #win .mz-san .mz-hi .med { width:48px; height:48px; }
+html.narrow[data-faction] #win .mz-san .mz-hc > b { font-size:12px; }
+html.narrow[data-faction] #win .mz-san .mz-hup { font-size:11px; padding-inline:2px; } html.narrow[data-faction] #win .mz-san .mz-hup span { display:block; margin:0; }
+html.narrow[data-faction] #win .mz-san .mz-pips i { width:7px; height:7px; } html.narrow[data-faction] #win .mz-san .mz-pips { gap:2px; }
+
+/* ================= Meydan Sezonu ================= */
+html[data-faction] #win .sz-top { display:grid; grid-template-columns:minmax(150px, .8fr) minmax(0, 1.6fr); gap:10px; align-items:stretch; margin-bottom:8px; }
+html[data-faction] #win .sz-l { display:grid; justify-items:center; align-content:center; gap:2px; padding:8px 8px 10px; border:1px solid var(--g3ln); border-radius:8px; background:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--g3gem) 22%, transparent), transparent 70%), linear-gradient(var(--g3bg), var(--g3bg2)); text-align:center; }
+html[data-faction] #win .sz-crest svg { width:62px; height:70px; display:block; filter:drop-shadow(0 3px 5px #000c); } html[data-faction] #win .sz-gem { fill:var(--g3gem); stroke:#fff8; stroke-width:1.5; }
+html[data-faction] #win .sz-lg { font:800 13px/1 Cinzel, Georgia, serif; letter-spacing:2px; text-transform:uppercase; color:var(--g3b); }
+html[data-faction] #win .sz-pt { font:900 30px/1 Cinzel, Georgia, serif; color:#fff1c9; text-shadow:0 2px 4px #000; }
+html[data-faction] #win .sz-pl { font:600 11px/1.1 'Source Serif 4', Georgia, serif; letter-spacing:1px; text-transform:uppercase; color:#d9cfb6; }
+html[data-faction] #win .sz-l .pbar { width:100%; max-width:170px; height:8px; margin-top:4px; }
+html[data-faction] #win .sz-l .mut, html[data-faction] #win .sz-rec { font:400 11.5px/1.25 'Source Serif 4', Georgia, serif; color:#e6dcc2 !important; }
+html[data-faction] #win .sz-r { display:grid; align-content:space-between; gap:6px; min-width:0; }
+html[data-faction] #win .sz-hd { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; } html[data-faction] #win .sz-hd b { font:800 15px/1.1 Cinzel, Georgia, serif; color:var(--g3b); } html[data-faction] #win .sz-hd .mut { font-size:11.5px; color:#d9cfb6 !important; }
+html[data-faction] #win .sz-h { margin:0; font:800 13px/1.2 Cinzel, Georgia, serif; letter-spacing:.5px; color:#f6e7c0; } html[data-faction] #win .sz-h .mut { font-weight:400; font-size:11.5px; }
+html[data-faction] #win .sz-rw { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px; border:1px solid var(--g3ln); border-radius:8px; background:linear-gradient(var(--g3bg), var(--g3bg2)); }
+html[data-faction] #win .sz-rw .chip { font-size:13px; padding:4px 9px; }
+html[data-faction] #win .sz-rw .sz-all { margin-left:auto; min-height:44px !important; font-size:12px; }
+html[data-faction] #win .sz-lad { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:3px; }
+html[data-faction] #win .sz-lad span { display:grid; justify-items:center; gap:1px; padding:4px 2px; border-radius:4px; border:1px solid #ffffff22; border-top:3px solid var(--lc); background:#0006; opacity:.75; }
+html[data-faction] #win .sz-lad span b { font:800 11.5px/1.1 Cinzel, Georgia, serif; color:#efe3c2; } html[data-faction] #win .sz-lad span small { font-size:10.5px; color:#cfc4a8; }
+html[data-faction] #win .sz-lad span.done { opacity:.95; }
+html[data-faction] #win .sz-lad span.on { opacity:1; border-color:var(--g3b); border-top-color:var(--lc); background:color-mix(in srgb, var(--lc) 26%, #0008); box-shadow:0 0 8px color-mix(in srgb, var(--lc) 60%, transparent); }
+html[data-faction] #win .sz-how { margin:8px 0; font-size:12px; } html[data-faction] #win .sz-how summary { min-height:44px; display:flex; align-items:center; cursor:pointer; list-style:none; } html[data-faction] #win .sz-how summary::after { content:'▾'; margin-left:6px; }
+html[data-faction] #win .sz-top ~ .pv-kv > div { font:800 14px/1.2 Cinzel, Georgia, serif; } html[data-faction] #win .sz-top ~ .pv-kv small { font:400 10.5px/1.2 'Source Serif 4', Georgia, serif; color:#d9cfb6; display:block; }
+html[data-faction] #win .sz-top ~ .pv-cols { padding-bottom:12px; }
+html.narrow[data-faction] #win .sz-top { grid-template-columns:minmax(120px, .7fr) minmax(0, 1.6fr); gap:6px; }
+html.narrow[data-faction] #win .sz-crest svg { width:44px; height:50px; } html.narrow[data-faction] #win .sz-pt { font-size:24px; }
+html.narrow[data-faction] #win .sz-rw .chip { font-size:11.5px; padding:2px 6px; }
+
+/* ================= Sıralama ================= */
+html[data-faction] #win .board.faces > button { min-height:44px; padding-block:2px; }
+html[data-faction] #win .board.faces > button > b { font:700 14px/1.15 'Source Serif 4', Georgia, serif !important; filter:brightness(1.5) saturate(.55); text-decoration:none; letter-spacing:.2px; }
+html[data-faction] #win .board.faces > button > span:last-child { font:400 12px/1.2 'Source Serif 4', Georgia, serif; color:#e6dcc2; }
+html[data-faction] #win .board.faces .ilv { background:none !important; border:0 !important; padding:0 !important; color:#d9cfb6 !important; font:inherit !important; } html[data-faction] #win .board.faces .ilv b { color:var(--g3b) !important; font:inherit; font-weight:700; }
+html[data-faction] #win .board.faces .rk-pt { font-style:normal; font-weight:700; color:#fff1c9; }
+html[data-faction] #win .rk-bar + p.mut { margin:4px 0; font-size:11.5px; }
+html[data-faction="ocak"] #win .board > button { background:linear-gradient(#2b1714, #170c0b) !important; border-color:#6e3a2b !important; }
+html[data-faction="ocak"] #win .board > button.me { background:linear-gradient(#4a2318, #24100c) !important; border-color:#d9a05a !important; }
+html[data-faction="ocak"] #win .rk-seg { border-color:#6e3a2b !important; background:#170c0b !important; }
+html[data-faction="ocak"] #win .rk-seg button { color:#ecd9b8; border-color:#6e3a2b !important; }
+html[data-faction="ocak"] #win .rk-seg button.on { background:linear-gradient(#7a2a1c, #3d130d) !important; color:#fff1c9 !important; box-shadow:inset 0 0 0 1px #e2a05a !important; }
+
+/* ================= Klan (liste) ================= */
+html[data-faction] #win[data-scr="klan"] .row #cname { height:40px; min-height:40px; border-width:1px !important; border-image:none !important; border:1px solid var(--g3ln) !important; border-radius:6px; background:#05080dcc !important; box-shadow:inset 0 2px 6px #000a; padding:0 10px; font:400 14px 'Source Serif 4', Georgia, serif; margin-top:4px; max-width:260px; }
+html[data-faction] #win[data-scr="klan"] .row > .grow > .mut { color:#d5cab0 !important; font-size:12px; }
+html[data-faction] #win[data-scr="klan"] .row > .btn.sm { min-width:84px; }
+html[data-faction] #win[data-scr="klan"] #page > .hint { font-size:12px; line-height:1.3; padding-block:6px; }
+
+/* ================= Kral Otağı ================= */
+html[data-faction] #win .row.cand .cslo { font:italic 400 12.5px/1.25 'Source Serif 4', Georgia, serif; color:#e6dcc2; }
+html[data-faction] #win .row.cand > .grow > b { font:800 14px/1.2 Cinzel, Georgia, serif; }
+html[data-faction] #win .p23-okart ~ h3 .mut { font:400 11.5px/1.2 'Source Serif 4', Georgia, serif !important; letter-spacing:0 !important; text-transform:none !important; color:#e0d5ba !important; }
+html[data-faction] #win .row.cand > .btn { min-height:44px !important; }
+html[data-faction] #win .row.runrow #rslogan { min-height:44px; }
+
+/* ================= Arkadaşlar ================= */
+html[data-faction] #win[data-scr="arkadas"] .fr-empty { border-width:8px !important; border-image-width:8px !important; max-width:420px; margin-inline:auto; padding:6px 12px 8px; gap:4px; }
+html.narrow[data-faction] #win[data-scr="arkadas"] .fr-empty .fr-med { width:52px !important; height:52px !important; }
+html.narrow[data-faction] #win[data-scr="arkadas"] .fr-empty p { font-size:12px; line-height:1.25; margin:0; }
+html.narrow[data-faction] #win[data-scr="arkadas"] .fr-top { margin:0 0 4px; }
+
+/* ================= Sohbet ================= */
+html[data-faction] #win .chat .cm { min-height:46px; align-items:center; }
+html[data-faction] #win .chat .cm .cav { min-width:44px; min-height:44px; display:grid; place-items:center; }
+html[data-faction] #win .chat .cm .cn { min-height:44px; display:inline-flex; align-items:center; gap:3px; font:700 14px/1.1 'Source Serif 4', Georgia, serif !important; text-decoration:none !important; filter:brightness(1.45) saturate(.6); padding-inline:2px 6px; }
+html[data-faction] #win .chat .cm .cbody > span { font:400 14px/1.3 'Source Serif 4', Georgia, serif !important; color:#f1e8d2; }
+html[data-faction] #win .chat .cm .cmore { min-width:44px !important; width:44px !important; min-height:44px !important; height:44px !important; display:grid; place-items:center; font-size:18px; }
+html[data-faction] #win .chat .chpin.annpin { border:1px solid var(--g3ln) !important; border-left:3px solid var(--g3b) !important; border-radius:6px; background:linear-gradient(90deg, color-mix(in srgb, var(--g3b) 16%, var(--g3bg2)), var(--g3bg2)) !important; font:400 13px/1.3 'Source Serif 4', Georgia, serif; color:#f3e9cf; }
+html[data-faction] #win .chat .chin .btn { min-height:44px !important; }
+
+/* ================= Posta ================= */
+html[data-faction] #win[data-scr="posta"] .mlx-2 { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.2fr); gap:8px; height:100%; min-height:0; }
+html[data-faction] #win[data-scr="posta"] .mlx-sol { display:flex; flex-direction:column; gap:6px; min-height:0; min-width:0; }
+html[data-faction] #win[data-scr="posta"] .mlx-say { font:400 12px/1.2 'Source Serif 4', Georgia, serif; color:#d9cfb6; } html[data-faction] #win[data-scr="posta"] .mlx-say b { color:var(--g3b); }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-list { flex:1; min-height:0; overflow-y:auto; display:grid; align-content:start; gap:5px; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-row { min-height:48px; padding:2px 4px; gap:6px; text-align:left; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-row .med, html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-row .ico { width:30px; height:30px; flex:none; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-row b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:normal; font:600 12.5px/1.2 'Source Serif 4', Georgia, serif; color:#f3e9cf; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-row small { font:400 11px/1.2 'Source Serif 4', Georgia, serif; color:#cfc4a8; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-row.on { box-shadow:0 0 0 1px var(--g3b), 0 0 10px color-mix(in srgb, var(--g3b) 40%, transparent); filter:brightness(1.15); }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-go { display:none; }
+html[data-faction] #win[data-scr="posta"] .mlx-hepsi { min-height:44px !important; flex:none; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open { display:flex; flex-direction:column; gap:6px; min-height:0; min-width:0; margin:0; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open > header { display:flex; align-items:center; min-height:0; padding:0; background:none; border:0; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open > header [data-a="mailBack"] { display:none; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-when { font:400 12px/1.2 'Source Serif 4', Georgia, serif; color:#d9cfb6; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-paper { flex:1; min-height:0; overflow-y:auto; margin:0; padding:10px 14px; border-radius:4px; border:1px solid #8a6a3a; background:linear-gradient(#efe0b8, #dcc592); color:#33240f; box-shadow:inset 0 0 22px #7a5a2a66, 0 3px 8px #000a; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-paper p { font:400 13.5px/1.4 'Source Serif 4', Georgia, serif; color:#33240f; margin:0 0 6px; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-seal { float:right; margin:0 0 4px 8px; } html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-seal .med { width:34px; height:34px; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att { clear:both; border-top:1px solid #8a6a3a88; padding-top:6px; } html[data-faction] #win[data-scr="posta"] .mlx-2 .pst-ekler { color:#5a3f18; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open > .mbtns { flex:none; display:flex; gap:8px; justify-content:flex-end; margin:0; } html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open > .mbtns .btn { min-height:44px !important; min-width:120px; }
+html[data-faction] #win[data-scr="posta"] header > .wemb { display:none !important; }
+
+/* ================= Profil (kendi profilin; test araçları yalnız geliştirici kipinde: dd_dev='0' / ?dev=0 / mağaza derlemesinde gizli) ================= */
+html.p23[data-faction][data-faction] #modal .box.p23p.pq-box { width:min(770px, 96vw) !important; max-width:none !important; max-height:calc(100% - 12px) !important; box-sizing:border-box; display:block !important; padding:6px 14px 10px !important; overflow:visible !important; }
+html.p23[data-faction][data-faction] #modal .box.p23p.pq-box > .x { right:4px !important; top:4px !important; width:44px !important; height:44px !important; min-width:44px !important; min-height:44px !important; }
+html.p23[data-faction] #modal .box.pq-box .pp-gear { right:52px !important; top:4px !important; width:44px !important; height:44px !important; display:grid; place-items:center; box-sizing:border-box; }
+html.p23[data-faction] #modal .box.pq-box .pp-gear i { width:18px !important; height:18px !important; }
+html.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl { margin:0 0 6px !important; padding:4px 0 6px !important; text-align:center; font:900 20px/1.1 Cinzel, Georgia, serif !important; letter-spacing:4px !important; text-transform:uppercase; color:var(--g3b) !important; text-shadow:0 2px 4px #000; border-bottom:1px solid color-mix(in srgb, var(--g3b) 45%, transparent) !important; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--g3gem) 18%, transparent), transparent) !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-srv { position:absolute; left:16px; top:14px; font:600 10.5px/1 'Source Serif 4', Georgia, serif; letter-spacing:1.5px; text-transform:uppercase; color:#d9cfb6; }
+html.p23[data-faction] #modal .box.pq-box .pq { display:grid; grid-template-columns:200px minmax(0, 1fr); gap:14px; align-items:start; }
+html.p23[data-faction] #modal .box.pq-box .pq-l { display:grid; justify-items:center; align-content:start; gap:4px; min-width:0; }
+html.p23[data-faction] #modal .box.pq-box .pq-por { position:relative; width:150px; height:164px; box-sizing:border-box; border:3px solid #c9a45c; border-radius:4px; overflow:hidden; background:radial-gradient(90% 70% at 50% 20%, color-mix(in srgb, var(--g3gem) 38%, transparent), transparent 75%), linear-gradient(var(--g3bg), var(--g3bg2)); box-shadow:0 0 0 1px #000, inset 0 0 18px #000a, 0 4px 12px #000a; }
+html.p23[data-faction] #modal .box.pq-box .pq-img { display:block; object-fit:fill; }
+html.p23[data-faction] #modal .box.pq-box .pq-por > img.pt, html.p23[data-faction] #modal .box.pq-box .pq-por > .avf { width:100% !important; height:100% !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-por .pp-ava { position:absolute; right:2px; bottom:2px; width:44px; height:44px; }
+html.p23[data-faction] #modal .box.pq-box .pq-por .pp-lv { left:auto; right:-2px; bottom:-2px; transform:none; width:16px; height:16px; padding:0; display:grid; place-items:center; border-radius:50%; font-size:10px; }
+html.p23[data-faction] #modal .box.pq-box .pq-nm { display:flex; align-items:center; gap:6px; max-width:100%; } html.p23[data-faction] #modal .box.pq-box .pq-nm b { font:900 20px/1.1 Cinzel, Georgia, serif; color:var(--g3b); text-transform:uppercase; letter-spacing:.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 2px 3px #000; }
+html.p23[data-faction] #modal .box.pq-box .pq-sub { font:400 13px/1.2 'Source Serif 4', Georgia, serif; color:#efe6cf; white-space:nowrap; } html.p23[data-faction] #modal .box.pq-box .pq-sub .pp-fac { background:none; border:0; padding:0; color:var(--g3a); font:inherit; font-weight:700; }
+html.p23[data-faction] #modal .box.pq-box :is(.pq-un, .pq-kl) { width:100%; max-width:200px; min-height:44px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 8px; border:1px solid color-mix(in srgb, var(--g3b) 60%, transparent); border-radius:4px; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--g3b) 16%, #0008), transparent), #0006; font:400 13px/1.15 'Source Serif 4', Georgia, serif; color:#efe6cf; cursor:pointer; }
+html.p23[data-faction] #modal .box.pq-box :is(.pq-un, .pq-kl) b { color:var(--g3b); font-weight:700; } html.p23[data-faction] #modal .box.pq-box .pq-kl svg, html.p23[data-faction] #modal .box.pq-box .pq-kl .ri { width:18px; height:18px; flex:none; }
+html.p23[data-faction] #modal .box.pq-box .pq-r { display:grid; gap:5px; min-width:0; }
+html.p23[data-faction] #modal .box.pq-box .pq-rows { display:grid; gap:4px; }
+html.p23[data-faction] #modal .box.pq-box .pq-rows > div { text-align:center; padding:3px 8px; border:1px solid color-mix(in srgb, var(--g3b) 55%, transparent); border-radius:4px; background:#0007; font:400 14px/1.2 'Source Serif 4', Georgia, serif; color:#efe6cf; }
+html.p23[data-faction] #modal .box.pq-box .pq-rows b { font:800 15px/1.1 Cinzel, Georgia, serif; color:#fff1c9; }
+html.p23[data-faction] #modal .box.pq-box .pq-rk { display:flex; align-items:center; gap:8px; font:400 11.5px/1.2 'Source Serif 4', Georgia, serif; color:#e0a030; } html.p23[data-faction] #modal .box.pq-box .pq-rk > span:first-child { flex:none; }
+html.p23[data-faction] #modal .box.pq-box .pq-rk .pp-xp { flex:1; display:flex; align-items:center; gap:6px; min-width:0; } html.p23[data-faction] #modal .box.pq-box .pq-rk .pp-bar { flex:1; height:6px; } html.p23[data-faction] #modal .box.pq-box .pq-rk small { display:inline; margin:0; font:400 11px/1 'Source Serif 4', Georgia, serif; color:#d9cfb6; white-space:nowrap; }
+html.p23[data-faction] #modal .box.pq-box .pq-eqh { display:flex; align-items:baseline; justify-content:center; gap:8px; } html.p23[data-faction] #modal .box.pq-box .pq-eqh b { font:800 12px/1 Cinzel, Georgia, serif; letter-spacing:2px; text-transform:uppercase; color:#efe6cf; } html.p23[data-faction] #modal .box.pq-box .pq-eqh small { font:400 11px/1 'Source Serif 4', Georgia, serif; color:var(--g3b); }
+html.p23[data-faction] #modal .box.pq-box .pq-eq { display:grid; grid-template-columns:repeat(13, minmax(0, 1fr)); gap:3px; }
+html.p23[data-faction] #modal .box.pq-box .pq-eq .ico { width:100% !important; height:auto !important; aspect-ratio:1; min-width:0; max-width:40px; justify-self:center; }
+html.p23[data-faction] #modal .box.pq-box .pq-eq .ico.empty { opacity:.5; }
+html.p23[data-faction] #modal .box.pq-box .pq-st { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; }
+html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile { height:auto !important; min-height:0; border:1px solid #ffffff22 !important; border-image:none !important; border-radius:4px; background:#0006 !important; padding:3px 2px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile small { font:400 10.5px/1.15 'Source Serif 4', Georgia, serif !important; color:#d9cfb6 !important; text-align:center; } html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile b { font:800 14px/1.15 Cinzel, Georgia, serif !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-bon { text-align:center; font:400 11.5px/1.25 'Source Serif 4', Georgia, serif; color:#e6dcc2; } html.p23[data-faction] #modal .box.pq-box .pq-bon small { color:var(--g3b); font-weight:700; margin-right:6px; font-size:11.5px; } html.p23[data-faction] #modal .box.pq-box .pq-bon b { font-weight:400; }
+html.p23[data-faction] #modal .box.pq-box .pq-acts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; } html.p23[data-faction] #modal .box.pq-box .pq-acts .btn { min-height:44px !important; font-size:12.5px; white-space:nowrap; padding-inline:4px; }
+html.p23[data-faction] #modal .box.pq-box .pp-dev { margin-top:6px; } html.p23[data-faction] #modal .box.pq-box .pp-dev .btn.sm { min-height:44px !important; height:44px !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq { grid-template-columns:170px minmax(0, 1fr); gap:10px; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-por { width:128px; height:132px; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-rows { grid-template-columns:repeat(3, minmax(0, 1fr)); } html.narrow.p23[data-faction] #modal .box.pq-box .pq-rows > div { font-size:11.5px; padding:2px 3px; } html.narrow.p23[data-faction] #modal .box.pq-box .pq-rows b { display:block; font-size:14px; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-nm b { font-size:17px; }
+/* profil açıkken ana ekran HUD'u kutunun arkasından sızmasın */
+body:has(#modal:not([hidden]) .box.pq-box) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels) { visibility:hidden !important; }
+
+/* ---- 2. tur ince ayar ---- */
+/* Meydan · Savaş: kartlar ilk görünümde tam (DÖVÜŞ düğmesi dahil) */
+html.k24[data-faction] #win .mz-fight > .mz-head { border-width:8px; border-image-width:8px; }
+html.k24[data-faction] #win .mz-fight .mz-opp { border-width:10px !important; border-image-width:10px !important; padding:0 2px 2px; gap:2px; }
+html.k24[data-faction] #win .mz-fight .mz-who > span { display:block; line-height:1.1; }
+html.k24[data-faction] #win .mz-fight .mz-who b { display:block; }
+html.k24[data-faction] #win .mz-fight .mz-who small { display:inline; } html.k24[data-faction] #win .mz-fight .mz-fac::before { content:' · '; color:#d9cfb6; filter:none; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u img { width:60px !important; height:60px !important; }
+html.k24[data-faction] #win .mz-fight .mz-pow em { line-height:1.1; }
+/* Sohbet: satırlar 44 px, duyuru tek satır */
+html[data-faction] #win .chat .cm { min-height:44px; margin:0 !important; padding-block:0 !important; }
+html[data-faction] #win .chat .chlist { gap:2px !important; }
+html[data-faction] #win .chat .chpin.annpin { padding:4px 8px !important; margin:0 0 4px !important; min-height:0; font-size:12px; }
+html[data-faction] #win .chat .chpin.annpin span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* Kral Otağı: taht kartı kısa, adaylar tek satırlık sıkı satırlar (üçü ilk görünümde), başlık şeridinde sıkışan etiket gizli (aynı bilgi alt başlıkta) */
+html[data-faction] #win:has(.p23-okart) header .wres.wtag { display:none !important; }
+html[data-faction] #win .okart.p23-okart { display:grid; grid-template-columns:64px minmax(0,1fr); gap:8px; align-items:center; padding:2px 6px !important; min-height:0 !important; }
+html[data-faction] #win .okart.p23-okart .p23-taht { width:64px !important; height:64px !important; min-height:0 !important; }
+html[data-faction] #win .okart.p23-okart h3 { margin:0 !important; font-size:14px !important; } html[data-faction] #win .okart.p23-okart p { margin:0 !important; font:400 12px/1.25 'Source Serif 4', Georgia, serif !important; }
+html[data-faction] #win .p23-okart ~ h3 { margin:4px 0 2px !important; font-size:13px !important; }
+html[data-faction] #win .row.cand { display:grid !important; grid-template-columns:36px minmax(0,1fr) auto; gap:6px; align-items:center; padding:0 4px !important; margin:0 0 3px !important; min-height:48px; border-width:6px !important; border-image-width:6px !important; }
+html[data-faction] #win .row.cand > img, html[data-faction] #win .row.cand > .avf { width:36px !important; height:36px !important; }
+html[data-faction] #win .row.cand > .tag { display:none !important; }
+html[data-faction] #win .row.cand > .grow { min-width:0; line-height:1.15; } html[data-faction] #win .row.cand > .grow br { display:none; }
+html[data-faction] #win .row.cand .cslo { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11.5px; }
+html[data-faction] #win .row.cand .pbar { height:4px !important; margin:2px 0 0 !important; }
+html[data-faction] #win .row.cand > .btn { min-width:76px; padding-inline:6px; }
+
+/* ---- 3. tur: 667×375 sığdırma ve taşma düzeltmeleri ---- */
+html.narrow[data-faction] #win .mz-fight > .mz-head { gap:6px; grid-template-columns:auto minmax(0,1fr) auto auto; }
+html.narrow[data-faction] #win .mz-fight .mz-crest, html.narrow[data-faction] #win .mz-fight .mz-crest svg { width:26px; height:30px; }
+html.narrow[data-faction] #win .mz-fight .mz-rate > b { white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis; }
+html.narrow[data-faction] #win .mz-fight .mz-rate > b small { display:none !important; }
+html.narrow[data-faction] #win .mz-fight .mz-tok small { font-size:8.5px; letter-spacing:.3px; white-space:nowrap; }
+html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn.sm { font-size:10.5px; min-width:72px; }
+html.narrow[data-faction] #win .mz-fight .mz-team .mz-u img { width:48px !important; height:48px !important; }
+html.narrow[data-faction] #win .mz-fight .mz-who b { font-size:12.5px; } html.narrow[data-faction] #win .mz-fight .mz-who small, html.narrow[data-faction] #win .mz-fight .mz-fac { font-size:10.5px; }
+html.narrow[data-faction] #win .mz-fight .mz-pow em { font-size:10.5px; } html.narrow[data-faction] #win .mz-fight .mz-pow b { font-size:13.5px; }
+html.narrow[data-faction] #win .mz-fight .mz-go { min-height:44px !important; height:44px; font-size:13px; }
+html.k24[data-faction] #win .mz-shop .kv-card, html.k24[data-faction] #win .mz-shop .kv-card > * { min-width:0; max-width:100%; }
+html.k24[data-faction] #win .mz-shop .kv-card { overflow:hidden; } html.k24[data-faction] #win .mz-shop .kv-name { overflow-wrap:anywhere; }
+html.k24[data-faction] #win .mz-shop .kv-buy { min-width:0 !important; }
+html.narrow[data-faction] #win .mz-shop.kv-grid { gap:3px; } html.narrow[data-faction] #win .mz-shop .kv-card { border-width:8px !important; border-image-width:8px !important; }
+html.narrow[data-faction] #win .mz-shop .kv-ico { width:38px !important; height:38px !important; }
+html.narrow[data-faction] #win .mz-san .mz-hi .med { width:40px; height:40px; }
+html.narrow[data-faction] #win .mz-san .mz-hv { font-size:10.5px; white-space:nowrap; }
+html.narrow[data-faction] #win .mz-san .mz-hc { gap:3px; padding:0 2px 2px; border-width:10px !important; border-image-width:10px !important; }
+html.narrow[data-faction] #win .mz-san .mz-hup { line-height:1.1; min-height:44px !important; padding-block:0 !important; }
+/* Sezon: ödül kutusu sıkı; lig şeridi ilk görünümde */
+html[data-faction] #win .sz-rw { padding:6px; gap:5px; } html[data-faction] #win .sz-rw .chip { font-size:12px; padding:2px 8px; }
+html[data-faction] #win .sz-l { padding:4px 6px 6px; } html[data-faction] #win .sz-crest svg { width:52px; height:58px; } html[data-faction] #win .sz-pt { font-size:26px; }
+/* Sohbet: ad + mesaj aynı satırda, mesaj kendi kutusunda kırılır */
+html[data-faction] #win .chat .cm .cbody { display:flex; align-items:center; gap:4px; flex-wrap:nowrap; min-width:0; }
+html[data-faction] #win .chat .cm .cbody > .cn { flex:none; } html[data-faction] #win .chat .cm .cbody > span { flex:1; min-width:0; line-height:1.2 !important; }
+html[data-faction] #win:has(.chat) header > .wemb { display:none !important; }
+/* Klan listesi: dar ekranda giriş ve kurma satırı sıkı → ilk klan satırı tam görünür */
+html.narrow[data-faction] #win[data-scr="klan"] #page > .hint { font-size:11px; line-height:1.25; padding:0 4px; margin-bottom:4px; }
+html.narrow[data-faction] #win[data-scr="klan"] #page > .row { padding-block:0 !important; margin-bottom:4px; min-height:0; }
+html.narrow[data-faction] #win[data-scr="klan"] #page > h3 { margin:2px 0 !important; }
+html[data-faction] #win[data-scr="klan"] .row #cname { height:44px; min-height:44px; }
+/* Posta: dar ekranda parşömen sıkı */
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-paper { padding:6px 10px; } html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-paper p { font-size:12.5px; line-height:1.3; margin-bottom:4px; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-seal { display:none; } html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip { font-size:11.5px; padding:2px 6px; }
+/* Profil: sol sütun kutuya tam sığar */
+html.p23[data-faction] #modal .box.pq-box .pq-por { height:138px; }
+html.p23[data-faction] #modal .box.pq-box .pq-l { gap:3px; }
+html.p23[data-faction] #modal .box.pq-box .pq-eq .ico.empty { opacity:.8; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-por { height:118px; }
+
+/* ---- 4. tur ---- */
+html.narrow[data-faction] #win .mz-fight .mz-tok small, html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn .ri { display:none !important; }
+html.narrow[data-faction] #win .mz-fight .mz-tok b::after { content:' hak'; font:600 10px 'Source Serif 4', Georgia, serif; color:#d9cfb6; }
+html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn.sm { min-width:0; padding-inline:2px; border-width:8px !important; border-image-width:8px !important; }
+html.narrow[data-faction] #win .mz-shop .kv-buy { font-size:11px; letter-spacing:0; }
+html.narrow[data-faction] #win .mz-shop .kv-card > .chip { font-size:10px; }
+html[data-faction] #win .sz-r { position:relative; }
+html[data-faction] #win .sz-rw .sz-all { position:absolute; top:0; right:0; margin:0; min-width:104px; }
+html[data-faction] #win .sz-hd, html[data-faction] #win .sz-h { padding-right:112px; }
+html[data-faction] #win .sz-r { align-content:start; } html[data-faction] #win .sz-lad { margin-top:auto; }
+html[data-faction] #win .sz-rw { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); } html[data-faction] #win .sz-rw .chip { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html[data-faction] #win .sz-rw .chip.pv-tt { grid-column:1 / -1; }
+/* geliştirici kipinde (test araçları görünürken) kutu ekrana sığmazsa kendi içinde kayar */
+html.p23[data-faction][data-faction] #modal .box.p23p.pq-box:not(.nodev) { overflow-y:auto !important; }

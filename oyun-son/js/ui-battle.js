@@ -65,7 +65,7 @@ function gateZones() {
   }).join('');
   // Bölgeler en üstte, tek satırda; seçili bölgenin manzarası sayfanın arka planı olur (index.html: .zbg)
   const mapBg = new URL(GATE_MAP, location.href).href; // P28: seçili bölgenin coğrafyası ortada (GATE_MX); mutlak adres (değişken css/ altından çözülmesin)
-  return `<div class="zbg z${Z.id}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span></button>`).join('')}</div>${tierBar()}${bagNote()}
+  return `<div class="zbg z${Z.id}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span>${zoneOpen(z.id) ? `<em class="zr-yil">${zoneStages(z.id, T).reduce((n, x) => n + (SS[x.id] || 0), 0)}/${stages.length * 3} ★</em>` : ''}</button>`).join('')}</div>${tierBar()}${bagNote()}
     <h3>${Z.name}${T ? ` (${STAGE_TIERS[T].name})` : ''} <span class="mut">· Sv. ${T ? STAGE_TIERS[T].lvl : `${Z.lv[0]}-${Z.lv[1]}`} · ${total}/${stages.length * 3} ★</span></h3>${T ? tierNote(T) : `<p class="mut">${Z.desc}</p>`}${hooks.zoneInfo?.(Z.id) || ''}
     <div class="stg wide">${tiles}</div><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p></div>`;
 }
@@ -136,6 +136,8 @@ const rankTxt = u => u.boss ? 'Boss' : u.captain ? 'Dalga Lideri' : u.elite ? 'S
 const waveCard = (w, i) => { const g = {}; w.forEach((u, j) => { const k = u.cls ? 'h' + j : u.mob + (u.captain && u.elite ? ':avci-c' : u.elite ? ':e' : ''); (g[k] || (g[k] = { u, n: 0 })).n++; }); const m = vsMain(w), lead = m.boss || m.captain;
   const txt = Object.values(g).map(x => x.u === m && lead ? 'Lider' : `×${x.n} ${esc(x.u.name)}`).join(' + ');
   return `<div class="vs2-wv${lead ? ' lead' : ''}">${unitImg(m, 'vs2-wp')}<span><b>${i + 1}. Dalga</b><small>${txt}</small></span></div>`; };
+// B3: VS kartı karşılaştırma satırları (Can / Saldırı; birimin savaşta kullanılan gerçek değerleri — yalnız görünüm)
+const vsStat = u => u && u.maxHp ? `<div class="vs2-st"><span>Can</span><b>${fmt(u.maxHp)}</b><span>Saldırı</span><b>${fmt(Math.max(u.atk || 0, u.mag || 0))}</b></div>` : '';
 const p23 = () => document.documentElement.classList.contains('p23');
 // Savaşın yapılacağı yerin boyalı arka planı (pickBg ile aynı seçim); resim inince yerinde dolar
 function vsBg(c) {
@@ -153,9 +155,9 @@ function renderVs() {
   const meName = mine ? esc(S.name) : esc(me?.name || 'Senin tarafın'), meSub = me ? [me.lvl ? `Sv. ${me.lvl}` : '', FACTIONS[me.faction || S.faction]?.name, me.cls ? CLASSES[me.cls]?.name : ''].filter(Boolean).join(' · ') : '';
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
-  return `<div class="vs vs2">${vsBg(c)}<div class="vside a">${vsArt(me, mine)}${others}<div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span><em>Güç ${fmt(pw)}</em></div>${mine ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div>
+  return `<div class="vs vs2">${vsBg(c)}<div class="vside a">${vsArt(me, mine)}${others}<div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span><em><i>Güç</i> ${fmt(pw)}</em></div>${vsStat(me)}${mine ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div>
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}</div>
-    <div class="vside b">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}<div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span>${fpw ? `<em>Güç ${fmt(fpw)}</em>` : ''}</div></div></div>
+    <div class="vside b">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}<div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span>${fpw ? `<em><i>Güç</i> ${fmt(fpw)}</em>` : ''}</div>${vsStat(foe)}</div></div>
     ${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}
     ${c.extra ? `<div class="vs2-extra">${c.extra}</div>` : ''}
     <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : '<span class="sp"></span>'}

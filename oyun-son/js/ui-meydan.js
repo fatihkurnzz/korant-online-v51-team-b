@@ -42,7 +42,7 @@ function fightPage() {
   const opp = A.opp.map((o, i) => {
     const pw = o.power;
     return `<div class="mz-opp" style="--fc:${FACTIONS[o.faction].color}">
-      <div class="mz-who">${unitImg(o.units[0], 'sm')}<span><b>${tName(o.name, o.ti, o.rk)}</b><small>Sv. ${o.lvl} · ${o.rating} puan</small>${oppTags(o)}</span></div>
+      <div class="mz-who">${unitImg(o.units[0], 'sm')}<span><b>${tName(o.name, o.ti, o.rk)}</b><small>Sv. ${o.lvl} · ${o.rating} puan</small><i class="mz-fac">${FACTIONS[o.faction].name}</i>${oppTags(o)}</span></div>
       <div class="mz-team">${soloUnits(o.units).map(u => `<span class="mz-u">${unitImg(u, '')}<small>Sv.${u.lvl || o.lvl}</small></span>`).join('')}</div>
       <div class="mz-pow"><small>Güç</small><b>${fmt(pw)}</b><em>+${RULES.arena.san[0]} ${ri('san')} · +${ARENA_PTS.win} puan</em></div>
       <button class="btn red mz-go" data-a="arenaVs" data-i="${i}" ${left > 0 ? '' : 'disabled'}>Savaş</button></div>`;
@@ -105,7 +105,7 @@ function shopPage() {
     <div class="kv-grid mz-shop">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = S.san >= x.cost && n < x.max; return `<div class="kv-card ${n >= x.max ? 'sold' : ''}">
       <span class="kv-badge">Günde ${x.max}</span>${resTile(x.give ? lootKind(x.give) : 'ticket', 'kv-ico')}
       <b class="kv-name">${x.name}</b><span class="mut kv-desc">${x.desc}</span><span class="chip">Bugün ${n}/${x.max}</span>
-      <button class="btn kv-buy" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('san')} ${fmt(x.cost)}</button></div>`; }).join('')}</div>`;
+      <button class="btn kv-buy" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('san')} ${fmt(x.cost)} Şan</button></div>`; }).join('')}</div>`;
 }
 ACT.mzBuy = async d => { const r = await doAct('arena.shop', { id: d.id }); if (r) { if (r.loot?.length) lootToast(r.loot); else toast('+2 meydan hakkı'); } };
 
@@ -116,8 +116,8 @@ function sanPage() {
     <div class="mz-hall">${Object.entries(HALL.stats).map(([k, n]) => { const l = S.hall[k], cost = HALL.cost(l); return `<div class="mz-hc ${k}">
       <span class="mz-hi">${med(k, k === 'hp' ? 'red' : k === 'atk' ? '' : 'blue')}</span><b>${n}</b>
       <div class="mz-pips">${Array.from({ length: HALL.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</div>
-      <span class="mut">+%${Math.round(l * HALL.pct * 100)}${l < HALL.max ? ` → +%${Math.round((l + 1) * HALL.pct * 100)}` : ''}</span>
-      ${l < HALL.max ? `<button class="btn" data-a="hallUp" data-k="${k}" ${S.san >= cost ? '' : 'disabled'}>${ri('san')} ${fmt(cost)}</button>` : '<span class="chip up">En yüksek</span>'}</div>`; }).join('')}</div>`;
+      <span class="mut mz-hv">Sv. ${l}/${HALL.max} · +%${Math.round(l * HALL.pct * 100)}${l < HALL.max ? ` → +%${Math.round((l + 1) * HALL.pct * 100)}` : ''}</span>
+      ${l < HALL.max ? `<button class="btn mz-hup" data-a="hallUp" data-k="${k}" ${S.san >= cost ? '' : 'disabled'}><span>Yükselt</span> ${ri('san')} ${fmt(cost)} Şan</button>` : '<span class="chip up">En yüksek</span>'}</div>`; }).join('')}</div>`;
 }
 
 // ---------- Eski Meydan yollarını buraya yönlendir ----------

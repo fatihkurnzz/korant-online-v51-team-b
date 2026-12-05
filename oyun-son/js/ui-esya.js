@@ -63,7 +63,7 @@ export function anvilUp() {
     const { g, max, nxt, f, need, fee, ok, risky, sure } = upCalc(it), L = UP.last;
     const rays = Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg"></i>`).join('');
     // Izgara yuvaları: orta = bileği taşı; sol = Uğur Muskası, sağ = Tav Közü (dokununca açılır/kapanır); kalanlar boş yuva
-    const mat = (cls, icon, name, n, on, k, off, note) => `<${k ? 'button' : 'div'} class="up2-mat ors-c ${cls} ${on ? 'on' : ''}" ${k ? `data-a="upOpt" data-k="${k}" ${off || UP.busy ? 'disabled' : ''}` : ''} title="${name}${note ? ': ' + note : ''}">${ri(icon)}<small>${n}</small></${k ? 'button' : 'div'}>`;
+    const mat = (cls, icon, name, n, on, k, off, note) => `<${k ? 'button' : 'div'} class="up2-mat ors-c ${cls} ${on ? 'on' : ''}" ${k ? `data-a="upOpt" data-k="${k}" ${off || UP.busy ? 'disabled' : ''}` : ''} title="${name}${note ? ': ' + note : ''}">${ri(icon)}<small>${n}</small><em class="ors-ml">${name.replace('Bileği taşı', STONES[g].name.replace(' Bileği Taşı', ' Taş'))}</em></${k ? 'button' : 'div'}>`;
     const cells = Array.from({ length: 9 }, () => '<span class="ors-c nil"></span>');
     if (!max) {
       cells[4] = mat('m1', 'stone' + g, 'Bileği taşı', need + '×', true);
@@ -78,10 +78,10 @@ export function anvilUp() {
     panel = `<div class="anvil ors ${L ? 'o-' + L.out : ''}" id="anv">
       <div class="ors-top">
         <div class="ors-tgt"><div class="up2-core"><div class="up2-rays">${rays}</div><div class="up2-slot">${ico(it, 'lg')}</div><div class="up2-smoke"><i></i><i></i><i></i></div><div class="up2-crack"></div><div class="up2-shield"></div></div></div>
-        <div class="ors-grid k-ring">${cells.join('')}</div>
+        ${max ? '' : `<div class="ors-med" aria-hidden="true"><b>%${Math.round(okPct * 1000) / 10}</b><small>Başarı</small></div>`}<div class="ors-grid k-ring">${cells.join('')}</div>
         <div class="ors-prv ${max ? 'off' : ''}">${max ? '<small>En yüksek</small>' : `${ico({ ...it, p: it.p + 1 }, 'lg')}`}</div>
       </div>
-      <p class="ors-line"><span class="gn g${it.g}${plusCls(it.p)}">${esc(itemName(it))}</span>${max ? ' · <b>En yüksek seviye</b>' : ` → <b class="up">+${it.p + 1}</b> · <b class="orsok">%${Math.round(okPct * 1000) / 10} Başarı</b>`}</p>
+      <p class="ors-line"><span class="gn g${it.g}${plusCls(it.p)}">${esc(itemName(it))}</span>${max ? ' · <b>En yüksek seviye</b>' : ` → <b class="up">+${it.p + 1}</b><span class="ors-oks"> · <b class="orsok">%${Math.round(okPct * 1000) / 10} Başarı</b></span>`}</p>
       ${max ? '' : `<p class="ors-cost"><span class="nw">${ri('stone' + g)} ${need}× ${STONES[g].name.replace(' Bileği Taşı', ' Taş')} <span class="${S.stones[g] >= need ? 'mut' : 'warn'}">(elinde ${S.stones[g]})</span></span><i> · </i><span class="nw">${ri('akce')} ${fmt(fee)} <span class="${S.akce >= fee ? 'mut' : 'warn'}">akçe</span></span></p>`}
       ${L ? `<p class="ares ${L.out}">${ri(OUT_ICON[L.out])}<b>${OUT[L.out](L)}</b></p>` : max ? '' : `<p class="mut arisk">${riskTxt}</p>`}
       <div class="ors-btns"><button class="btn green abtn" data-a="upgrade" ${ok && !UP.busy ? '' : 'disabled'}>Onayla</button><div class="ors-pair"><button class="btn" data-a="upClear" ${UP.busy ? 'disabled' : ''}>İptal</button><button class="btn" data-a="upPrev" ${max || UP.busy ? 'disabled' : ''}>Önizleme</button></div></div><div class="tens"><i></i></div></div>`;

@@ -70,7 +70,8 @@ ACT.tierInfo = d => {
 };
 export function tierBar() {
   // üst kademeler son bölgeye gelene kadar hiç gösterilmez (yeni oyuncunun bölge ekranı sade kalsın)
-  if (!tierOpen(S, 1) && !PV.tier) return !stageOpen(S, `${ZONES.length}-1`) ? '' : `<div class="pv-tiers one"><span class="mut">${ri('lock')} <b>${STAGE_TIERS[1].name}</b> ve <b>${STAGE_TIERS[2].name}</b> kademeler: ${ZONES.at(-1).name} son Boss’u geçip 65. seviyeye ulaşınca bütün bölgeler daha sert yaratıklar ve daha iyi ganimetle yeniden açılır.</span></div>`;
+  if (!tierOpen(S, 1) && !PV.tier && !stageOpen(S, `${ZONES.length}-1`)) return '';
+  // B3: son bölge açıldıktan sonra kademeler kilitli de olsa üç çip olarak görünür (kilit şartı çipin altında; dokununca ACT.tier açıklamayı gösterir)
   return `<div class="pv-tiers">${STAGE_TIERS.map(T => { const open = tierOpen(S, T.id); return `<button data-a="tier" data-t="${T.id}" class="t${T.id} ${T.id === PV.tier ? 'on' : ''} ${open ? '' : 'lock'}">${open ? '' : ri('lock')}<b>${T.name}</b><small>${open ? `${tierStars(T.id)}/${ZONES.length * STAGES_PER_ZONE * 3} ★` : `${STAGE_TIERS[T.id - 1].name} + Sv.65`}</small></button>`; }).join('')}</div>`;
 }
 ACT.tier = d => {
@@ -175,12 +176,20 @@ function seasonNow() {
   const A = S.arena, l = leagueIndex(A.rating), g = seasonGames(), weeksLeft = SEASON.weeks - 1 - seasonWeek(now());
   // hiç dövüşmezse: sezonun kalan pazartesilerinde haftalık sıfırlama, sonra sezon sıfırlaması (sunucuyla aynı işlevler)
   let fin = A.rating; for (let i = 0; i < weeksLeft; i++) fin = softWeek(fin);
-  return `<div class="row pv-szn">${leagueBadge(l)}<div class="grow"><b>Sezon ${D.no}</b> <span class="mut">· ${dateText(D.start)} – ${dateText(D.end - 1)} · bitişine ${left(D.end - now())}</span><br>
-      <span>${A.rating} puan · ${D.rank ? `<b>${D.rank}. sıra</b>` : g < SEASON.minGames ? `sıralama için ${SEASON.minGames - g} dövüş daha` : 'ilk 200’ün dışında'} · ${A.sw || 0} galibiyet / ${A.sl || 0} yenilgi</span></div></div>
+  // B3 (P35 Meydan Sezonu): solda lig arması + puan + ilerleme, sağda bu ligin sezon sonu ödülleri ve lig basamak şeridi; "Nasıl işler?" açılır bilgiye alındı
+  const next = LEAGUES[l + 1], base = LEAGUES[l].min, prog = next ? Math.max(0, Math.min(1, (A.rating - base) / (next.min - base))) : 1, LC = ['#b07a4a', '#c9d2dc', '#f2c24a', '#e0563c'];
+  const crest = `<span class="sz-crest" style="--lc:${LC[l] || LC[0]}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v24c0 18-12 28-28 34C16 64 4 54 4 36V12z" fill="var(--lc)" stroke="#1a0f06" stroke-width="3"/><path d="M32 10 52 17v19c0 13-8 21-20 26-12-5-20-13-20-26V17z" fill="#0005"/><circle class="sz-gem" cx="32" cy="34" r="9"/><circle cx="29" cy="31" r="3" fill="#fff6"/></svg></span>`;
+  return `<div class="sz-top"><div class="sz-l">${crest}<b class="sz-lg">${LEAGUES[l].name}</b><b class="sz-pt">${fmt(A.rating)}</b><small class="sz-pl">Meydan Puanı</small>
+        <div class="pbar"><i style="width:${prog * 100}%"></i></div><span class="mut">${next ? `${next.name} ligine ${next.min - A.rating} puan` : 'En üst lig'}</span>
+        <span class="sz-rec">${D.rank ? `<b>${D.rank}. sıra</b>` : g < SEASON.minGames ? `sıralama için ${SEASON.minGames - g} dövüş daha` : 'ilk 200’ün dışında'} · ${A.sw || 0} galibiyet / ${A.sl || 0} yenilgi</span></div>
+      <div class="sz-r"><div class="sz-hd"><b>Sezon ${D.no}</b><span class="mut">${dateText(D.start)} – ${dateText(D.end - 1)} · bitişine ${left(D.end - now())}</span></div>
+        <h3 class="sz-h">Sezon Sonu Ödülleri <span class="mut">· ${LEAGUES[l].name} ligi</span></h3>
+        <div class="sz-rw">${seasonGive(l, 0).map(lootChip).join('')}${LEAGUE_REWARD[l].title ? `<span class="chip rw pv-tt">Unvan ve çerçeve: ${SEASON_TITLES[LEAGUE_REWARD[l].title]}</span>` : ''}<button class="btn sz-all" data-a="season" data-tab="rew">Tüm ödüller</button></div>
+        <div class="sz-lad">${LEAGUES.map((L, i) => `<span class="${i === l ? 'on' : i < l ? 'done' : ''}" style="--lc:${LC[i] || LC[0]}"><b>${L.name}</b><small>${L.min ? `${fmt(L.min)}+` : 'başlangıç'}</small></span>`).join('')}</div></div></div>
     <div class="kv pv-kv"><div><small>Pazartesi puanın</small>${weeksLeft ? softWeek(A.rating) : 'sezon biter'}</div><div><small>Dövüşmezsen sezon sonu</small>${fin} · ${LEAGUES[leagueIndex(fin)].name}</div><div><small>Yeni sezona başlangıç</small>${softSeason(fin)}</div><div><small>Ödül için dövüş</small>${Math.min(g, SEASON.minGames)}/${SEASON.minGames}</div></div>
     ${titleRows()}
-    <div class="hint"><b>Nasıl işler?</b> Sezon ${SEASON.days} gündür. Her pazartesi 1000’in üstündeki puanının ${pc(1 - SEASON.weekKeep)}’si silinir; sezon bitince ödül postana gelir ve yeni sezona 1000’in üstünün ${pc(SEASON.seasonKeep)}’ıyla başlarsın.
-      Her zafer ve yenilmeden savunma +${ARENA_PTS.win} puandır; aynı oyuncuyu tekrar yenmek de tam puan verir.</div>
+    <details class="hint sz-how"><summary><b>Nasıl işler?</b></summary>Sezon ${SEASON.days} gündür. Her pazartesi 1000’in üstündeki puanının ${pc(1 - SEASON.weekKeep)}’si silinir; sezon bitince ödül postana gelir ve yeni sezona 1000’in üstünün ${pc(SEASON.seasonKeep)}’ıyla başlarsın.
+      Her zafer ve yenilmeden savunma +${ARENA_PTS.win} puandır; aynı oyuncuyu tekrar yenmek de tam puan verir.</details>
     <div class="pv-cols"><div><h3>Bu sezonun ilk onu</h3>${D.top.length ? `<div class="board">${boardRows(D.top)}</div>` : `<p class="mut">Henüz ${SEASON.minGames} dövüşü tamamlayan yok.</p>`}</div>
       <div><h3>Geçen sezon${D.last ? ` (${D.last.no})` : ''}</h3>${D.last?.top.length ? `<div class="board">${boardRows(D.last.top)}</div>` : '<p class="mut">Geçen sezonun dökümü yok.</p>'}</div></div>`;
 }
