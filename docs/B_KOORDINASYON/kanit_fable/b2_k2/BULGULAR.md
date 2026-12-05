@@ -29,8 +29,17 @@ Durum: **teşhis**. Motor, tablo, koşucu, fikstür ve eşiklerde hiçbir deği�
   | Sv36 tüm seviye (R28 biçimi, N=50, 11.200 savaş) | 54,96 | 54,21 | 53,47 |
 
   Aynı düzeltme eşleşme skorlarını da kaydırır (Sv36 Bozan–Boran 39,5 → 28,5): tablo güncel bakışımsız kuralla kalibre edildiği için
-  düzeltme alınırsa Boran satırları yeniden kalibre edilmelidir. Tüm seviye R28 karşılaştırması (660M, N=200, arşivdeki `vFIN` ile
-  eşli) koşuda; sonucu `r28_AB_660M_ozet.txt` olarak eklenecek.
+  düzeltme alınırsa Boran satırları yeniden kalibre edilmelidir. Tüm seviye R28 karşılaştırması (660M, N=200, 54 seviye; arşivdeki `vFIN` ile aynı tohumlar; ham özet
+  `r28_AB_660M_ozet.txt`), **tablo yeniden kalibre edilmeden**:
+
+  | R28 (660M) | sert | tercih | uzmanlık | ilk hamle ort. | en yüksek | >55 | >54 |
+  |---|---|---|---|---|---|---|---|
+  | güncel aday | 0 | 95 | 1 | 52,21 | 55,1 | 1 (Sv39) | 7 |
+  | A+B | 17 | 166 | 3 | 50,94 | 53,3 | 0 | 0 |
+
+  Düzeltme ilk hamle ölçütünü bütün seviyelerde kapatıyor (en yüksek 53,3) ama mevcut tabloyla 17 sert ve 3 uzmanlık ihlali
+  açıyor (Nişancı Sv20–21, Boran Sv38; sertler Sv15, 20–21, 34–40, 62, 65). Yani düzeltme ancak tablo yeniden kalibrasyonuyla
+  birlikte alınabilir; tek başına alınmaz.
 - Kalan üstünlük (A+B sonrası ≈ +3,5 puan) aynı uzmanlık ayna eşleşmelerinde tek yönlü değil (Sv36, N=100: Boran 48, Nişancı 44,5,
   Ağu 42, Sur 53, Yaran 61): genel bir "koltuk" kusuru değil, eşleşmeye özgü tempo (ilk vuranın zayıflatma/sersemletmesinin bir hamle
   erken işlemesi). Kökü henüz ayrıştırılmadı.

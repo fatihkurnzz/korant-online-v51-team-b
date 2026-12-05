@@ -1,0 +1,54 @@
+L12.json         L12 sert 0 tercih 0 uzman 0 [] ilk 51.5 ber 0.3 | [] | sec 
+L13.json         L13 sert 0 tercih 2 uzman 0 [] ilk 51.6 ber 0.1 | [] | sec 
+L14.json         L14 sert 0 tercih 6 uzman 0 [] ilk 52.2 ber 0.2 | [] | sec 
+L15.json         L15 sert 2 tercih 6 uzman 0 [] ilk 51.8 ber 0.2 | ['nisanci-otaci/stan=78', 'otaci-alaz/stan=23'] | sec 
+L16.json         L16 sert 0 tercih 4 uzman 0 [] ilk 51.9 ber 0.2 | [] | sec 
+L17.json         L17 sert 0 tercih 1 uzman 0 [] ilk 52.3 ber 0.2 | [] | sec 
+L18.json         L18 sert 0 tercih 2 uzman 0 [] ilk 52.6 ber 0.2 | [] | sec 
+L19.json         L19 sert 0 tercih 1 uzman 0 [] ilk 52.0 ber 0.2 | [] | sec 
+L20.json         L20 sert 1 tercih 5 uzman 1 ['nisanci:60.4'] ilk 49.4 ber 0.1 | ['nisanci-bozan/stan=76'] | sec 
+L21.json         L21 sert 1 tercih 7 uzman 1 ['nisanci:59.1'] ilk 48.9 ber 0.2 | ['nisanci-bozan/stan=82'] | sec 
+L22.json         L22 sert 0 tercih 3 uzman 0 [] ilk 49.8 ber 0.2 | [] | sec 
+L23.json         L23 sert 0 tercih 2 uzman 0 [] ilk 48.9 ber 0.1 | [] | sec 
+L24.json         L24 sert 0 tercih 4 uzman 0 [] ilk 49.0 ber 0.2 | [] | sec 
+L25.json         L25 sert 0 tercih 5 uzman 0 [] ilk 49.3 ber 0.1 | [] | sec 
+L26.json         L26 sert 0 tercih 2 uzman 0 [] ilk 48.7 ber 0.1 | [] | sec 
+L27.json         L27 sert 0 tercih 5 uzman 0 [] ilk 49.7 ber 0.1 | [] | sec 
+L28.json         L28 sert 0 tercih 4 uzman 0 [] ilk 49.3 ber 0.1 | [] | sec 
+L29.json         L29 sert 0 tercih 2 uzman 0 [] ilk 50.0 ber 0.1 | [] | sec 
+L30.json         L30 sert 0 tercih 2 uzman 0 [] ilk 51.1 ber 0.1 | [] | sec 
+L31.json         L31 sert 0 tercih 2 uzman 0 [] ilk 51.7 ber 0.1 | [] | sec 
+L32.json         L32 sert 0 tercih 1 uzman 0 [] ilk 51.9 ber 0.1 | [] | sec 
+L33.json         L33 sert 0 tercih 0 uzman 0 [] ilk 51.6 ber 0.1 | [] | sec 
+L34.json         L34 sert 1 tercih 4 uzman 0 [] ilk 52.6 ber 0.1 | ['bozan-boran/stan=22'] | sec 
+L35.json         L35 sert 2 tercih 5 uzman 0 [] ilk 52.2 ber 0.1 | ['bozan-boran/stan=22', 'otaci-boran/stan=25'] | sec 
+L36.json         L36 sert 1 tercih 6 uzman 0 [] ilk 52.7 ber 0.1 | ['bozan-boran/stan=22'] | sec 
+L37.json         L37 sert 1 tercih 5 uzman 0 [] ilk 51.2 ber 0.1 | ['bozan-boran/stan=9'] | sec 
+L38.json         L38 sert 2 tercih 7 uzman 1 ['boran:58.3'] ilk 51.0 ber 0.1 | ['bozan-boran/stan=8', 'yaran-boran/stan=24'] | sec 
+L39.json         L39 sert 2 tercih 6 uzman 0 [] ilk 53.3 ber 0.1 | ['bozan-boran/stan=17', 'yaran-boran/stan=20'] | sec 
+L40.json         L40 sert 1 tercih 3 uzman 0 [] ilk 53.1 ber 0.1 | ['bozan-boran/stan=11'] | sec 
+L41.json         L41 sert 0 tercih 1 uzman 0 [] ilk 52.9 ber 0.1 | [] | sec 
+L42.json         L42 sert 0 tercih 2 uzman 0 [] ilk 52.4 ber 0.1 | [] | sec 
+L43.json         L43 sert 0 tercih 5 uzman 0 [] ilk 51.4 ber 0.0 | [] | sec 
+L44.json         L44 sert 0 tercih 2 uzman 0 [] ilk 51.5 ber 0.0 | [] | sec 
+L45.json         L45 sert 0 tercih 1 uzman 0 [] ilk 51.9 ber 0.0 | [] | sec 
+L46.json         L46 sert 0 tercih 2 uzman 0 [] ilk 51.5 ber 0.1 | [] | sec 
+L47.json         L47 sert 0 tercih 6 uzman 0 [] ilk 51.4 ber 0.1 | [] | sec 
+L48.json         L48 sert 0 tercih 3 uzman 0 [] ilk 50.8 ber 0.1 | [] | sec 
+L49.json         L49 sert 0 tercih 1 uzman 0 [] ilk 51.0 ber 0.1 | [] | sec 
+L50.json         L50 sert 0 tercih 3 uzman 0 [] ilk 50.8 ber 0.0 | [] | sec 
+L51.json         L51 sert 0 tercih 4 uzman 0 [] ilk 50.0 ber 0.1 | [] | sec 
+L52.json         L52 sert 0 tercih 4 uzman 0 [] ilk 50.0 ber 0.1 | [] | sec 
+L53.json         L53 sert 0 tercih 7 uzman 0 [] ilk 50.3 ber 0.1 | [] | sec 
+L54.json         L54 sert 0 tercih 1 uzman 0 [] ilk 50.4 ber 0.1 | [] | sec 
+L55.json         L55 sert 0 tercih 3 uzman 0 [] ilk 50.1 ber 0.0 | [] | sec 
+L56.json         L56 sert 0 tercih 2 uzman 0 [] ilk 50.5 ber 0.0 | [] | sec 
+L57.json         L57 sert 0 tercih 0 uzman 0 [] ilk 49.3 ber 0.1 | [] | sec 
+L58.json         L58 sert 0 tercih 1 uzman 0 [] ilk 49.8 ber 0.0 | [] | sec 
+L59.json         L59 sert 0 tercih 1 uzman 0 [] ilk 49.5 ber 0.0 | [] | sec 
+L60.json         L60 sert 0 tercih 0 uzman 0 [] ilk 49.9 ber 0.2 | [] | sec 
+L61.json         L61 sert 0 tercih 1 uzman 0 [] ilk 50.8 ber 0.1 | [] | sec 
+L62.json         L62 sert 1 tercih 3 uzman 0 [] ilk 51.0 ber 0.1 | ['otaci-boran/stan=24'] | sec 
+L63.json         L63 sert 0 tercih 4 uzman 0 [] ilk 50.4 ber 0.1 | [] | sec 
+L64.json         L64 sert 0 tercih 2 uzman 0 [] ilk 51.3 ber 0.1 | [] | sec 
+L65.json         L65 sert 2 tercih 5 uzman 0 [] ilk 50.5 ber 0.1 | ['bozan-alaz/stan=23', 'otaci-alaz/stan=24'] | sec 
