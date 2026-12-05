@@ -215,7 +215,7 @@ function splitTop(s, sep) {
 }
 const WRAP = [['(', ')'], ['“', '”'], ['"', '"'], ['‘', '’'], ['[', ']'], ['«', '»']];
 // Baştaki ve sondaki sayı / simge takıları: "3× Bileği Taşı", "Kılıç +7", "Akçe ×500", "✓ Tamam", "Kapı ›"
-const RE_AFFIX = /^((?:[·•✓✔★☆›‹»«→←↑↓⚑]\s?)?(?:[\d.,]+\s?[×x]\s?|[+−-]?[\d.,/%]+\s|[+×✕-]\s?)?)([\s\S]*?)((?:\s?[×x]\s?[\d.,]+|\s\+\d+|\s?\([\d.,/%\s]+\)|\s?[›‹»«→←↑↓✓✔…:!?.·+]+|\s[+−-]?%?[\d.,/%]+)?)$/u;
+const RE_AFFIX = /^((?:[·•✓✔★☆›‹»«→←↑↓▲▼⚑]\s?)?(?:[\d.,]+\s?[×x]\s?|[+−-]?[\d.,/%]+\s|[+×✕-]\s?)?)([\s\S]*?)((?:\s?[×x]\s?[\d.,]+|\s\+\d+|\s?\([\d.,/%\s]+\)|\s?[›‹»«→←↑↓✓✔…:!?.·+]+|\s[+−-]?%?[\d.,/%]+)?)$/u;
 // D: sözlük · s: metin · depth: iç içe çağrı sınırı. Çevrilemeyen metin aynen döner.
 function one(D, s, depth = 0) {
   const core = norm(s);

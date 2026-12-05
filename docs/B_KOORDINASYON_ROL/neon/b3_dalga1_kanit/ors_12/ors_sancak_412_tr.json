@@ -1,0 +1,70 @@
+{
+  "race": "sancak",
+  "W": 412,
+  "H": 915,
+  "lang": "tr",
+  "ok": true,
+  "tapOk": true,
+  "tapErr": null,
+  "olcum": {
+    "found": true,
+    "scrollTop": 0,
+    "scrollH": 201,
+    "clientH": 201,
+    "kaydirmaGerekli": false,
+    "btnRes": [
+      {
+        "t": "Onayla",
+        "w": 140.2,
+        "h": 44,
+        "dikeyTasma": 0,
+        "yatayTasma": 0,
+        "vpDisi": false,
+        "disabled": false
+      },
+      {
+        "t": "İptal",
+        "w": 78.6,
+        "h": 44,
+        "dikeyTasma": 0,
+        "yatayTasma": 0,
+        "vpDisi": false,
+        "disabled": false
+      },
+      {
+        "t": "Önizleme",
+        "w": 78.6,
+        "h": 44,
+        "dikeyTasma": 0,
+        "yatayTasma": 0,
+        "vpDisi": false,
+        "disabled": false
+      }
+    ],
+    "cellRes": [
+      {
+        "w": 44,
+        "h": 44
+      },
+      {
+        "w": 44,
+        "h": 44
+      }
+    ],
+    "metinCakisma": [
+      {
+        "sel": ".ors-line",
+        "maxAlan": 0
+      },
+      {
+        "sel": ".ors-cost",
+        "maxAlan": 0
+      },
+      {
+        "sel": ".arisk",
+        "maxAlan": 0
+      }
+    ]
+  },
+  "errs": []
+}

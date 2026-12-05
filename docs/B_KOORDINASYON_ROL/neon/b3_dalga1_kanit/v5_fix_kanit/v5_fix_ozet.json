@@ -1,0 +1,272 @@
+[
+  {
+    "race": "sancak",
+    "W": 667,
+    "H": 375,
+    "lang": "tr",
+    "errs": [],
+    "bag": {
+      "frameSlice": "112 fill",
+      "xMin": 44,
+      "minTabDim": 44,
+      "minActDim": 44,
+      "topBtnMin": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "actOverflow": false,
+      "actDetails": [
+        {
+          "t": "Kuşan",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Örs'te bas",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Pazara koy",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Parçala",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Sat",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        }
+      ]
+    },
+    "victory": null
+  },
+  {
+    "race": "sancak",
+    "W": 667,
+    "H": 375,
+    "lang": "en",
+    "errs": [],
+    "bag": {
+      "frameSlice": "112 fill",
+      "xMin": 44,
+      "minTabDim": 44,
+      "minActDim": 44,
+      "topBtnMin": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "actOverflow": false,
+      "actDetails": [
+        {
+          "t": "Equip",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 56,
+          "over": false
+        },
+        {
+          "t": "Forge at the Anvil",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 56,
+          "over": false
+        },
+        {
+          "t": "List on Market",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 56,
+          "over": false
+        },
+        {
+          "t": "Salvage",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Sell",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        }
+      ]
+    },
+    "victory": {
+      "maxConcurrentSerit": 1,
+      "maxSeritPairOverlap": 0,
+      "maxSeritHeadOverlap": 0
+    }
+  },
+  {
+    "race": "ocak",
+    "W": 667,
+    "H": 375,
+    "lang": "tr",
+    "errs": [],
+    "bag": {
+      "frameSlice": "112 fill",
+      "xMin": 44,
+      "minTabDim": 44,
+      "minActDim": 44,
+      "topBtnMin": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "actOverflow": false,
+      "actDetails": [
+        {
+          "t": "Kuşan",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Örs'te bas",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Pazara koy",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Parçala",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Sat",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        }
+      ]
+    },
+    "victory": null
+  },
+  {
+    "race": "ocak",
+    "W": 667,
+    "H": 375,
+    "lang": "en",
+    "errs": [],
+    "bag": {
+      "frameSlice": "112 fill",
+      "xMin": 44,
+      "minTabDim": 44,
+      "minActDim": 44,
+      "topBtnMin": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "actOverflow": false,
+      "actDetails": [
+        {
+          "t": "Equip",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 56,
+          "over": false
+        },
+        {
+          "t": "Forge at the Anvil",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 56,
+          "over": false
+        },
+        {
+          "t": "List on Market",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 56,
+          "over": false
+        },
+        {
+          "t": "Salvage",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        },
+        {
+          "t": "Sell",
+          "sw": 54,
+          "cw": 54,
+          "w": 76,
+          "h": 44,
+          "over": false
+        }
+      ]
+    },
+    "victory": null
+  },
+  {
+    "race": "sancak",
+    "W": 880,
+    "H": 406,
+    "lang": "tr",
+    "errs": [],
+    "bag": null,
+    "victory": {
+      "maxConcurrentSerit": 1,
+      "maxSeritPairOverlap": 0,
+      "maxSeritHeadOverlap": 0
+    }
+  },
+  {
+    "race": "ocak",
+    "W": 880,
+    "H": 406,
+    "lang": "tr",
+    "errs": [],
+    "bag": null,
+    "victory": {
+      "maxConcurrentSerit": 1,
+      "maxSeritPairOverlap": 0,
+      "maxSeritHeadOverlap": 0
+    }
+  }
+]

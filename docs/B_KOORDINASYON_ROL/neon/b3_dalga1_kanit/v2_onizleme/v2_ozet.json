@@ -1,0 +1,254 @@
+[
+  {
+    "race": "sancak",
+    "W": 667,
+    "H": 375,
+    "lang": "en",
+    "errs": [],
+    "netAssets": [
+      "Elentha_ana_cerceve_9slice_v2.webp",
+      "Elentha_kose_susu_v3.webp",
+      "Ortak_canta_pazar_rozet_ikon.webp",
+      "Ortak_odul_karti_cerceve.webp",
+      "Ortak_ors_koruma_yuvasi.webp",
+      "Ortak_ors_malzeme_yuvasi.webp",
+      "Ortak_ors_ocak_sahne_zemin.webp",
+      "Ortak_zafer_yildiz_dolu.webp"
+    ],
+    "bag": {
+      "scr": "canta",
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill",
+      "xW": 44,
+      "xH": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "growVisible": true
+    },
+    "anvil": {
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill"
+    },
+    "win": {
+      "isWin": true,
+      "btns": [
+        {
+          "a": "again",
+          "t": "Again",
+          "w": 130,
+          "h": 44
+        },
+        {
+          "a": "next",
+          "t": "Continue",
+          "w": 130,
+          "h": 44
+        },
+        {
+          "a": "repLog",
+          "t": "Battle breakdown",
+          "w": 130,
+          "h": 44
+        },
+        {
+          "a": "hub",
+          "t": "Elentha Ak Kuleleri",
+          "w": 161,
+          "h": 44
+        }
+      ],
+      "minBtnH": 44,
+      "hasNitelikPuani": false,
+      "upLine": "Akçe +15%"
+    }
+  },
+  {
+    "race": "ocak",
+    "W": 667,
+    "H": 375,
+    "lang": "en",
+    "errs": [],
+    "netAssets": [
+      "Kragmir_ana_cerceve_9slice_v2.webp",
+      "Kragmir_kose_susu_v3.webp",
+      "Ortak_canta_pazar_rozet_ikon.webp",
+      "Ortak_odul_karti_cerceve.webp",
+      "Ortak_ors_koruma_yuvasi.webp",
+      "Ortak_ors_malzeme_yuvasi.webp",
+      "Ortak_ors_ocak_sahne_zemin.webp",
+      "Ortak_zafer_yildiz_dolu.webp"
+    ],
+    "bag": {
+      "scr": "canta",
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill",
+      "xW": 44,
+      "xH": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "growVisible": true
+    },
+    "anvil": {
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill"
+    },
+    "win": {
+      "isWin": true,
+      "btns": [
+        {
+          "a": "again",
+          "t": "Again",
+          "w": 130,
+          "h": 44
+        },
+        {
+          "a": "next",
+          "t": "Continue",
+          "w": 130,
+          "h": 44
+        },
+        {
+          "a": "repLog",
+          "t": "Battle breakdown",
+          "w": 130,
+          "h": 44
+        },
+        {
+          "a": "hub",
+          "t": "Kragmir Dağ Salonları",
+          "w": 161,
+          "h": 44
+        }
+      ],
+      "minBtnH": 44,
+      "hasNitelikPuani": false,
+      "upLine": ""
+    }
+  },
+  {
+    "race": "sancak",
+    "W": 880,
+    "H": 406,
+    "lang": "tr",
+    "errs": [],
+    "netAssets": [
+      "Elentha_ana_cerceve_9slice_v2.webp",
+      "Elentha_kose_susu_v3.webp",
+      "Ortak_canta_pazar_rozet_ikon.webp",
+      "Ortak_odul_karti_cerceve.webp",
+      "Ortak_ors_koruma_yuvasi.webp",
+      "Ortak_ors_malzeme_yuvasi.webp",
+      "Ortak_ors_ocak_sahne_zemin.webp",
+      "Ortak_zafer_yildiz_dolu.webp"
+    ],
+    "bag": {
+      "scr": "canta",
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill",
+      "xW": 44,
+      "xH": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "growVisible": true
+    },
+    "anvil": {
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill"
+    },
+    "win": {
+      "isWin": true,
+      "btns": [
+        {
+          "a": "again",
+          "t": "Tekrar",
+          "w": 166,
+          "h": 44
+        },
+        {
+          "a": "next",
+          "t": "Devam",
+          "w": 166,
+          "h": 44
+        },
+        {
+          "a": "repLog",
+          "t": "Savaş dökümü",
+          "w": 166,
+          "h": 44
+        },
+        {
+          "a": "hub",
+          "t": "Elentha Ak Kuleleri",
+          "w": 211,
+          "h": 44
+        }
+      ],
+      "minBtnH": 44,
+      "hasNitelikPuani": false,
+      "upLine": "akçe +%15"
+    }
+  },
+  {
+    "race": "ocak",
+    "W": 880,
+    "H": 406,
+    "lang": "tr",
+    "errs": [],
+    "netAssets": [
+      "Kragmir_ana_cerceve_9slice_v2.webp",
+      "Kragmir_kose_susu_v3.webp",
+      "Ortak_canta_pazar_rozet_ikon.webp",
+      "Ortak_odul_karti_cerceve.webp",
+      "Ortak_ors_koruma_yuvasi.webp",
+      "Ortak_ors_malzeme_yuvasi.webp",
+      "Ortak_ors_ocak_sahne_zemin.webp",
+      "Ortak_zafer_yildiz_dolu.webp"
+    ],
+    "bag": {
+      "scr": "canta",
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill",
+      "xW": 44,
+      "xH": 44,
+      "bodyActsOverlap": 0,
+      "growActsOverlap": 0,
+      "growVisible": true
+    },
+    "anvil": {
+      "frameSrc": "url(\"http://localhost:33671/img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp\")",
+      "frameSlice": "112 fill"
+    },
+    "win": {
+      "isWin": true,
+      "btns": [
+        {
+          "a": "again",
+          "t": "Tekrar",
+          "w": 166,
+          "h": 44
+        },
+        {
+          "a": "next",
+          "t": "Devam",
+          "w": 166,
+          "h": 44
+        },
+        {
+          "a": "repLog",
+          "t": "Savaş dökümü",
+          "w": 166,
+          "h": 44
+        },
+        {
+          "a": "hub",
+          "t": "Kragmir Dağ Salonları",
+          "w": 211,
+          "h": 44
+        }
+      ],
+      "minBtnH": 44,
+      "hasNitelikPuani": false,
+      "upLine": ""
+    }
+  }
+]

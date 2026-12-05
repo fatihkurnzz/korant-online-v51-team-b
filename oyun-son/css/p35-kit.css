@@ -68,3 +68,1093 @@ html.p35[data-faction="sancak"] { --k-title-bg: url(../img/p35/elentha_header_ri
 html.p35[data-faction="ocak"] { --k-title-bg: url(../img/p35/kragmir_header_ribbon.webp) center top / auto 100% no-repeat; }
 html.p35[data-faction] { --k-title: none; }
 html.p35[data-faction] #win .frame > header h2 { min-width: 260px; height: 54px; margin-top: -16px; margin-bottom: -6px; display: flex; align-items: flex-end; justify-content: center; text-align: center; white-space: nowrap; }
+
+/* ===== V51 B3 Dalga 1 Rev3 Nihai Çekirdek Adayı (6 Çekirdek Ekran + Zafer/Yenilgi/Bildirim) =====
+   Korunan: Elentha/Kragmir_ana_cerceve_9slice_v2, başlık arma şeritleri, mevcut zafer arması (var(--p25d-zafer)),
+   gerçekçi Ortak_ors_ocak_sahne_zemin + malzeme/koruma yuvaları, 24+6 onaylı varlık.
+   Rev3 eklentiler: 15 kayıpsız V6 WebP parçası (köşe filigranı, Örs ocak sahnesi/dönüşüm yuvası/oran madalyonu,
+   zafer/yenilgi yüksek rölyef çerçeve, dikey ödül plakaları, ışık halesi, alt düğme rayı), Çanta 2+3 kompakt eylem
+   düzeni (bilgi alanı 49px→150+px), Elentha Örs sağ hiza + sol sancak kadrajı, 7/7 yatay kaynak sayacı,
+   boş siyah yuva şeritlerinin kaldırılması, Savaş Sonucu .loot görünürlüğü ve uzun EN oransal alt ray.
+   Geri alma anahtarı: ?p35=0 / localStorage.dd_p35='0' (tüm kurallar html.p35[data-faction] kapsamındadır). */
+html.p35[data-faction="sancak"] {
+  --b3-frame-v2: url(../img/p35/b3/Elentha_ana_cerceve_9slice_v2.webp);
+  --b3-corner-v3: url(../img/p35/b3/Elentha_kose_susu_v3.webp);
+  --b3-card-9s: url(../img/p35/b3/Elentha_ic_kart_cerceve_v5_9slice.webp);
+  --b3-divider: url(../img/p35/b3/Elentha_baslik_ayirici.webp);
+  --b3-tab-on: url(../img/p35/b3/Elentha_sekme_aktif_9slice.webp);
+  --b3-btn-pri: url(../img/p35/b3/Elentha_buton_birincil_9slice.webp);
+  --b3-btn-confirm: url(../img/p35/b3/Elentha_buton_birincil_9slice.webp);
+  --b3-ors-platform: url(../img/p35/b3/Elentha_ors_dovu_platformu.webp);
+  --b3-res-frame: url(../img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp);
+  --b3-def-frame: url(../img/p35/b3/Elentha_yenilgi_cerceve_v5_9slice.webp);
+  --b3-res-card: url(../img/p35/b3/Elentha_odul_karti_v5_9slice.webp);
+  --v6-corner-filigran: url(../img/p35/b3/Elentha_kose_filigran_v6.webp);
+  --v6-ors-stage: url(../img/p35/b3/Elentha_ors_ocak_sahne_v6.webp);
+  --v6-ors-slot: url(../img/p35/b3/Elentha_ors_donusum_yuvasi_v6.webp);
+  --v6-res-frame: url(../img/p35/b3/Elentha_zafer_cerceve_v6_9slice.webp);
+  --v6-res-plaque: url(../img/p35/b3/Elentha_odul_plakasi_v6_9slice.webp);
+  --v6-res-halo: url(../img/p35/b3/Elentha_zafer_isik_halesi_v6.webp);
+  --b3-ors-tint: rgba(10, 22, 44, 0.14);
+  --b3-card-tint: rgba(18, 40, 72, 0.78);
+  --b3-cta-glow: 0 0 14px rgba(74, 162, 255, 0.65);
+  --b3-def-glow: 0 0 10px rgba(132, 154, 182, 0.42);
+}
+html.p35[data-faction="ocak"] {
+  --b3-frame-v2: url(../img/p35/b3/Kragmir_ana_cerceve_9slice_v2.webp);
+  --b3-corner-v3: url(../img/p35/b3/Kragmir_kose_susu_v3.webp);
+  --b3-card-9s: url(../img/p35/b3/Kragmir_ic_kart_cerceve_v5_9slice.webp);
+  --b3-divider: url(../img/p35/b3/Kragmir_baslik_ayirici.webp);
+  --b3-tab-on: url(../img/p35/b3/Kragmir_sekme_aktif_9slice.webp);
+  --b3-btn-pri: url(../img/p35/b3/Kragmir_buton_birincil_9slice.webp);
+  --b3-btn-confirm: url(../img/p35/b3/Ortak_buton_zumrut_onay_9slice.webp);
+  --b3-ors-platform: url(../img/p35/b3/Kragmir_ors_dovu_platformu.webp);
+  --b3-res-frame: url(../img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp);
+  --b3-def-frame: url(../img/p35/b3/Kragmir_yenilgi_cerceve_v5_9slice.webp);
+  --b3-res-card: url(../img/p35/b3/Kragmir_odul_karti_v5_9slice.webp);
+  --v6-corner-filigran: url(../img/p35/b3/Kragmir_kose_filigran_v6.webp);
+  --v6-ors-stage: url(../img/p35/b3/Kragmir_ors_ocak_sahne_v6.webp);
+  --v6-ors-slot: url(../img/p35/b3/Kragmir_ors_donusum_yuvasi_v6.webp);
+  --v6-res-frame: url(../img/p35/b3/Kragmir_zafer_cerceve_v6_9slice.webp);
+  --v6-res-plaque: url(../img/p35/b3/Kragmir_odul_plakasi_v6_9slice.webp);
+  --v6-res-halo: url(../img/p35/b3/Kragmir_zafer_isik_halesi_v6.webp);
+  --b3-ors-tint: rgba(34, 12, 10, 0.14);
+  --b3-card-tint: rgba(46, 20, 16, 0.80);
+  --b3-cta-glow: 0 0 14px rgba(242, 98, 42, 0.65);
+  --b3-def-glow: 0 0 10px rgba(154, 114, 98, 0.42);
+}
+html.p35[data-faction] {
+  --b3-bag-market: url(../img/p35/b3/Ortak_canta_pazar_rozet_ikon.webp);
+  --b3-ors-bg: url(../img/p35/b3/Ortak_ors_ocak_sahne_zemin.webp);
+  --b3-ors-mat: url(../img/p35/b3/Ortak_ors_malzeme_yuvasi.webp);
+  --b3-ors-guard: url(../img/p35/b3/Ortak_ors_koruma_yuvasi.webp);
+  --b3-def-card: url(../img/p35/b3/Ortak_yenilgi_karti_v5_9slice.webp);
+  --b3-btn-hero: url(../img/p35/b3/Ortak_buton_hero_v5_9slice.webp);
+  --b3-star-on: url(../img/p35/b3/Ortak_zafer_yildiz_dolu.webp);
+  --b3-star-off: url(../img/p35/b3/Ortak_zafer_yildiz_bos.webp);
+  --b3-tab-off: url(../img/p35/b3/Ortak_sekme_pasif_9slice.webp);
+  --b3-btn-gold: url(../img/p35/b3/Ortak_buton_altin_cta_9slice.webp);
+  --b3-btn-sec: url(../img/p35/b3/Ortak_buton_ikincil_9slice.webp);
+  --b3-btn-danger: url(../img/p35/b3/Kragmir_buton_birincil_9slice.webp);
+  --b3-slot-sel: url(../img/p35/b3/Ortak_yuva_secili_halka.webp);
+  --v6-ors-medallion: url(../img/p35/b3/Ortak_ors_oran_madalyonu_v6.webp);
+  --v6-def-frame: url(../img/p35/b3/Ortak_yenilgi_cerceve_v6_9slice.webp);
+  --v6-res-dock: url(../img/p35/b3/Ortak_sonuc_alt_bordur_v6_9slice.webp);
+}
+
+/* 1. Çanta & Örs ortak pencere çerçevesi v2 (640×640 9-slice) ve V6 barok/perçinli köşe filigranları */
+html.p35[data-faction="sancak"] #win:has(.ivbag) {
+  background: transparent;
+}
+html.p35[data-faction="ocak"] #win:has(.ivbag) {
+  background: transparent;
+}
+html.p35[data-faction="sancak"] #win:has(.ivbag) > .scrim {
+  background: rgba(6, 10, 18, 0.22) !important;
+}
+html.p35[data-faction="ocak"] #win:has(.ivbag) > .scrim {
+  background: rgba(16, 8, 8, 0.26) !important;
+}
+html.p35[data-faction] #win:has(.ors-wrap) {
+  background: rgba(6, 8, 14, 0.18);
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame {
+  --k-frame: var(--b3-frame-v2);
+  --k-frame-sl: 112;
+  --neon-frame: var(--b3-frame-v2);
+  --neon-frame-slice: 112;
+  border-width: 16px;
+  border-style: solid;
+  border-color: transparent;
+  border-image-source: var(--b3-frame-v2);
+  border-image-slice: 112 fill;
+  border-image-width: 20px;
+  border-image-repeat: stretch;
+  background: var(--neon-surface);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78);
+  position: relative;
+}
+/* Çanta penceresi kompakt ve ortalanmış: etrafta gerçek başkent sahnesi nefes alır */
+html.p35[data-faction] #win:has(.ivbag) .frame {
+  max-width: min(788px, calc(var(--lw, 100vw) - 34px));
+  max-height: min(374px, calc(var(--lh, 100vh) - 26px));
+}
+/* V6 Barok / Perçinli Köşe Filigranları (kapatma .x düğmesini örtmez) */
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 38px;
+  height: 38px;
+  background: var(--v6-corner-filigran) top left / contain no-repeat;
+  transform: none;
+  pointer-events: none;
+  opacity: 0.94;
+  z-index: 2;
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  bottom: -3px;
+  width: 38px;
+  height: 38px;
+  background: var(--v6-corner-filigran) top left / contain no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+  opacity: 0.94;
+  z-index: 2;
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame > header {
+  position: relative;
+  z-index: 3;
+}
+html.p35[data-faction] #win:has(.ivbag, .ors-wrap) .frame > header .x {
+  min-width: 44px;
+  min-height: 44px;
+  position: relative;
+  z-index: 4;
+}
+/* Başlık solundaki boş/fazla dikdörtgen artığını kaldır */
+html.p35[data-faction] #win:has(.ivbag) .frame > header .wemb,
+html.p35[data-faction] #win:has(.ivbag) .frame > header .icm-bos,
+html.p35[data-faction] #win:has(.ivbag) .frame > header > span:empty {
+  display: none !important;
+}
+
+/* 2. Bağımsız Çanta (P35-009 Elentha / P35-010 Kragmir):
+   SOLDA eşya ızgarası (.ivmain), SAĞDA seçili eşya + 2+3 kompakt eylem düzeni (.ivside).
+   667×375 EN/TR ve 880×406 EN'de .ivbody geniş okuma alanı, 0 etiket kırpılması, 6 filtre sekmesi tam görünür, >=44×44. */
+html.p35[data-faction] #win:has(.ivbag) #page {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+html.p35[data-faction] #win .ivbag {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) clamp(264px, 42%, 290px);
+  align-items: stretch;
+  overflow: hidden;
+  gap: 6px;
+}
+html.p35[data-faction] #win .ivbag .ivmain {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  gap: 4px;
+}
+html.p35[data-faction] #win .ivbag .ivside {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  padding: 0;
+}
+html.p35[data-faction] #win .ivbag .ivinfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 6px;
+  gap: 3px;
+  border: 7px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 10px;
+  border-image-repeat: stretch;
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0.84), rgba(6, 10, 18, 0.92)) padding-box;
+  border-radius: 0;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55), 0 8px 22px rgba(0, 0, 0, 0.54);
+}
+html.p35[data-faction="ocak"] #win .ivbag .ivinfo {
+  background: linear-gradient(180deg, rgba(28, 12, 12, 0.86), rgba(14, 8, 8, 0.94)) padding-box;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivbody {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 4px 4px 0;
+  font-size: 11px;
+  line-height: 1.24;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivhead {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 1px 2px 6px;
+  background: var(--b3-divider) center bottom / 100% 6px no-repeat;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivhead .grow {
+  min-width: 0;
+  overflow-wrap: break-word;
+  line-height: 1.18;
+}
+/* 2+3 Kompakt eylem ızgarası: 4 düğmede 2×2 (span 3), 5 düğmede üstte 2 (span 3) + altta 3 (span 2) */
+html.p35[data-faction] #win .ivbag .ivinfo .ivacts {
+  flex: 0 0 auto;
+  position: static;
+  margin-top: 2px;
+  padding-top: 3px;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  border-top: 1px solid var(--neon-border-dim);
+  background: transparent;
+  z-index: 2;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn {
+  grid-column: span 3;
+  min-width: 44px !important;
+  width: 100%;
+  min-height: 44px !important;
+  height: auto;
+  padding: 2px 4px !important;
+  font-size: 10.5px !important;
+  font-weight: 700;
+  line-height: 1.12;
+  white-space: normal !important;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  hyphens: none;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.94);
+  border-image-source: var(--b3-btn-sec) !important;
+  border-image-slice: 18 28 fill !important;
+  border-image-width: 10px !important;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivacts:has(.btn:nth-child(5)) .btn:nth-child(n+3) {
+  grid-column: span 2;
+  font-size: 10px !important;
+  padding: 2px 3px !important;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn.green {
+  border-image-source: var(--b3-btn-gold) !important;
+  border-image-slice: 18 28 fill !important;
+  color: #fff8e2 !important;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn[data-to="anvil"] {
+  border-image-source: var(--b3-btn-pri) !important;
+  border-image-slice: 18 28 fill !important;
+  color: #fff6e0 !important;
+}
+html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn.red {
+  border-image-source: var(--b3-btn-danger) !important;
+  border-image-slice: 18 28 fill !important;
+  color: #fff2ec !important;
+}
+html.p35[data-faction] #win .ivbag .ivtop {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+html.p35[data-faction] #win .ivbag .ivtop .btn {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+  border-image-source: var(--b3-btn-sec) !important;
+  border-image-slice: 18 28 fill !important;
+}
+html.p35[data-faction] #win .ivbag .ivtop > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+html.p35[data-faction] #win .ivbag .ivtop > b::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: var(--b3-bag-market) center / contain no-repeat;
+  opacity: 0.92;
+}
+html.p35[data-faction] #win .ivbag .sub.ivf {
+  flex: 0 0 auto;
+  min-height: 44px;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 2px;
+  padding: 0;
+  scrollbar-width: none;
+}
+html.p35[data-faction] #win .ivbag .sub.ivf::-webkit-scrollbar {
+  display: none;
+}
+html.p35[data-faction] #win .ivbag .sub.ivf button {
+  flex: 1 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 5px solid transparent;
+  border-image-source: var(--b3-tab-off);
+  border-image-slice: 14 22 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  background: transparent;
+  color: var(--neon-ink-muted);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.90);
+}
+html.p35[data-faction] #win .ivbag .sub.ivf button .ri {
+  display: none;
+}
+html.p35[data-faction] #win .ivbag .sub.ivf button.on {
+  border-image-source: var(--b3-tab-on);
+  color: #fff8e6;
+  font-weight: 700;
+}
+html.p35[data-faction] #win .ivbag .ivg {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+  gap: 5px;
+  border: 7px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 10px;
+  border-image-repeat: stretch;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.78), rgba(5, 8, 16, 0.88)) padding-box;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.62);
+}
+html.p35[data-faction="ocak"] #win .ivbag .ivg {
+  background: linear-gradient(180deg, rgba(22, 10, 10, 0.80), rgba(12, 6, 6, 0.90)) padding-box;
+}
+html.p35[data-faction] #win .ivc.nil {
+  background: var(--u-se) center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.p35[data-faction] #win .ivc.sel {
+  position: relative;
+}
+html.p35[data-faction] #win .ivc.sel::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--b3-slot-sel) center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 740px), (max-height: 400px) {
+  html.p35[data-faction] #win .ivbag {
+    grid-template-columns: minmax(318px, 1.32fr) minmax(242px, 258px);
+    gap: 5px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo {
+    border-width: 5px;
+    border-image-width: 7px;
+    padding: 3px 5px;
+    gap: 2px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivhead {
+    padding-bottom: 4px;
+    gap: 5px;
+    background-size: 100% 4px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivhead .ico.lg {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivmeta {
+    gap: 2px;
+    margin-top: 1px;
+    font-size: 10.5px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts {
+    gap: 3px !important;
+    padding-top: 2px;
+  }
+  html.p35[data-faction] #win .ivbag .ivinfo .ivacts .btn {
+    padding: 2px 3px !important;
+    font-size: 10px !important;
+    line-height: 1.08;
+  }
+  html.p35[data-faction] #win .ivbag .sub.ivf {
+    min-height: 44px;
+    gap: 2px;
+  }
+  html.p35[data-faction] #win .ivbag .sub.ivf button {
+    min-height: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 2px;
+    border-width: 4px;
+    border-image-width: 5px;
+    font-size: 9.5px;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* 3. Büyük Örs (P35-019 Elentha / P35-020 Kragmir):
+   Elentha paneli sağda + .icm-sahne left:60% (sol Elentha kartal sancağı açık, Mekânı gör'de 50% merkez);
+   Kragmir paneli solda (sağ Kragmir göz sancağı açık); 7/7 yatay ve portrait sayaç; V6 ocak ve dönüşüm yuvaları;
+   boş siyah yuva şeritleri ve halka arkasında kalan sayaçlar kaldırıldı; +7/+8 rozeti 0 taşma; Kragmir X kontrastı. */
+html.p35[data-faction="sancak"] #win:has(.ors-wrap) {
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+html.p35[data-faction="sancak"] #win.icm-var:has(.ors-wrap):not(.icm-kapali) .icm-sahne {
+  left: 54%;
+  transition: left 260ms ease;
+}
+html.p35[data-faction="sancak"] #win.icm-var.icm-kapali:has(.ors-wrap) .icm-sahne {
+  left: 50%;
+}
+html.p35[data-faction="sancak"] #win.icm-var:has(.ors-wrap):not(.icm-kapali) .icm-soz {
+  left: 10px;
+  right: auto;
+}
+html.p35[data-faction="ocak"] #win:has(.ors-wrap) {
+  justify-content: flex-start;
+  padding-left: 10px;
+}
+html.p35[data-faction] #win:has(.ors-wrap) #page {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame {
+  position: absolute;
+  max-width: min(728px, calc(var(--lw, 100vw) - 134px));
+  max-height: min(380px, calc(var(--lh, 100vh) - 16px));
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header {
+  gap: 3px;
+  padding-right: 46px;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wemb {
+  display: none !important;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header h2 {
+  min-width: 112px !important;
+  width: auto;
+  flex: 0 0 auto;
+  height: 46px;
+  margin-top: -14px;
+  margin-bottom: -4px;
+  padding: 2px 10px !important;
+  border-width: 0 14px !important;
+  font-size: 14px;
+}
+/* 7/7 yatay ve dikey kaynak sayacı: fitRes() sola taşma görmeden 7/7 sığar */
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  overflow: visible !important;
+  margin-right: 2px !important;
+  justify-content: flex-end;
+  gap: 2px !important;
+  flex-wrap: nowrap;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres > span {
+  flex: 0 0 auto !important;
+  padding: 0 4px !important;
+  gap: 2px !important;
+  height: 22px;
+  font-size: 10.5px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+html.p35[data-faction="sancak"] #win:has(.ors-wrap) .frame > header .wres > span {
+  padding-left: 5px !important;
+}
+html.p35[data-faction="sancak"] #win:has(.ors-wrap) .frame > header .wres > span > .ri:first-child {
+  margin-left: 0 !important;
+}
+html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres .ri {
+  width: 12px !important;
+  height: 12px !important;
+}
+html.p35[data-faction="ocak"] #win:has(.ors-wrap) .frame > header > .x:not(.bk) {
+  filter: brightness(1.24) contrast(1.18) drop-shadow(0 0 5px rgba(255, 174, 96, 0.52));
+}
+html.p35[data-faction] #win .ors-wrap {
+  flex: 1 1 0;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+}
+html.p35[data-faction] #win .ors-wrap .ors-l {
+  background:
+    var(--v6-ors-stage) center top / cover no-repeat,
+    linear-gradient(180deg, var(--b3-ors-tint) 0%, rgba(8, 10, 16, 0.18) 54%, rgba(6, 8, 14, 0.80) 100%),
+    var(--b3-ors-bg) center top / cover no-repeat;
+  background-clip: padding-box;
+  border: 6px solid transparent !important;
+  border-image-source: var(--b3-card-9s) !important;
+  border-image-slice: 36 fill !important;
+  border-image-width: 8px !important;
+  border-radius: 0;
+  padding: 3px 5px !important;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.42), 0 8px 20px rgba(0, 0, 0, 0.50);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-l .anvil {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px !important;
+  min-height: 0;
+}
+/* Üst sıra: +7 (ors-tgt) — +8 (ors-prv) dönüşüm yuvaları; alt sıra: 3 malzeme yuvası (boş siyah şerit yok) */
+html.p35[data-faction] #win .ors-wrap .ors-top {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 16px !important;
+  width: 100%;
+}
+html.p35[data-faction] #win .ors-wrap .ors-tgt {
+  order: 1;
+}
+html.p35[data-faction] #win .ors-wrap .ors-prv {
+  order: 2;
+}
+html.p35[data-faction] #win .ors-wrap .ors-tgt,
+html.p35[data-faction] #win .ors-wrap .ors-prv {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 4px !important;
+  box-sizing: border-box;
+  background: var(--v6-ors-slot) center / 100% 100% no-repeat !important;
+  border: 0 !important;
+  box-shadow: 0 0 12px rgba(255, 198, 92, 0.28), 0 4px 10px rgba(0, 0, 0, 0.72);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+html.p35[data-faction] #win .ors-wrap .ors-tgt .up2-core,
+html.p35[data-faction] #win .ors-wrap .ors-tgt .up2-slot {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-tgt .ico,
+html.p35[data-faction] #win .ors-wrap .ors-prv .ico {
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  box-sizing: border-box;
+}
+/* +7/+8 rozeti 0 px scrollWidth taşması */
+html.p35[data-faction] #win .ors-wrap .ico em {
+  right: 2px !important;
+  top: 2px !important;
+  padding: 0 3px !important;
+  max-width: calc(100% - 4px) !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+html.p35[data-faction] #win .ors-wrap .ors-grid {
+  order: 3;
+  flex: 0 0 100% !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px !important;
+  background: none !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c.nil {
+  display: none !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c.m1,
+html.p35[data-faction] #win .ors-wrap .ors-c.m2,
+html.p35[data-faction] #win .ors-wrap .ors-c.m3 {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c.m1,
+html.p35[data-faction] #win .ors-wrap .ors-c.m3 {
+  background: var(--b3-ors-mat) center / 100% 100% no-repeat;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c.m2 {
+  background: var(--b3-ors-guard) center / 100% 100% no-repeat;
+}
+html.p35[data-faction] #win .ors-wrap .ors-c small {
+  right: 3px !important;
+  bottom: 2px !important;
+  font-size: 10px !important;
+  line-height: 1;
+}
+html.p35[data-faction] #win .ors-wrap .ors-line {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 2px 6px;
+  margin: 0 !important;
+  border-radius: 4px;
+  background: rgba(8, 12, 22, 0.78);
+  border: 1px solid rgba(212, 175, 90, 0.36);
+  font-size: 10.5px !important;
+  line-height: 1.15 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+}
+html.p35[data-faction="ocak"] #win .ors-wrap .ors-line {
+  background: rgba(24, 10, 10, 0.78);
+  border-color: rgba(214, 112, 72, 0.40);
+}
+html.p35[data-faction] #win .ors-wrap .ors-line .orsok {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  margin-left: 2px;
+  border-radius: 999px;
+  background: rgba(255, 206, 98, 0.16);
+  border: 1px solid rgba(255, 206, 98, 0.42);
+  color: #ffe8a8;
+  white-space: nowrap;
+}
+html.p35[data-faction] #win .ors-wrap .ors-cost {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  justify-content: center;
+  align-items: center;
+  gap: 1px 6px;
+  padding: 2px 6px;
+  margin: 0 !important;
+  border-radius: 4px;
+  background: rgba(6, 10, 18, 0.74);
+  font-size: 10.5px !important;
+  line-height: 1.15 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+}
+html.p35[data-faction] #win .ors-wrap .ors-cost .nw {
+  white-space: nowrap;
+}
+html.p35[data-faction] #win .ors-wrap .arisk,
+html.p35[data-faction] #win .ors-wrap .ares {
+  font-size: 10px !important;
+  line-height: 1.12;
+  color: #e8dbb8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94);
+  margin: 0 !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-btns {
+  margin-top: auto;
+  width: 100%;
+  position: static !important;
+  padding: 0 !important;
+  background: none !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-btns .btn {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+  border-image-source: var(--b3-btn-sec) !important;
+  border-image-slice: 18 28 fill !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-btns .btn:first-child {
+  border-image-source: var(--b3-btn-confirm) !important;
+  border-image-slice: 18 28 fill !important;
+  color: #fff8e6 !important;
+}
+html.p35[data-faction] #win .ors-wrap .ors-r {
+  border: 7px solid transparent;
+  border-image-source: var(--b3-card-9s);
+  border-image-slice: 36 fill;
+  border-image-width: 9px;
+  background: linear-gradient(180deg, rgba(8, 12, 22, 0.80), rgba(5, 8, 16, 0.90)) padding-box;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+html.p35[data-faction="ocak"] #win .ors-wrap .ors-r {
+  background: linear-gradient(180deg, rgba(22, 10, 10, 0.82), rgba(12, 6, 6, 0.92)) padding-box;
+}
+html.p35[data-faction] #win .ors-wrap .ors-r .ivg {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px;
+  gap: 4px !important;
+  align-content: start;
+}
+html.p35[data-faction] #win .ors-wrap .ors-rt {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: #f4dfab;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 90, 0.16), transparent);
+  border-bottom: 1px solid rgba(212, 175, 90, 0.34);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
+}
+@media (max-width: 740px), (max-height: 400px) {
+  html.p35[data-faction] #win:has(.ors-wrap) .frame {
+    max-width: calc(var(--lw, 100vw) - 120px);
+    max-height: calc(var(--lh, 100vh) - 10px);
+  }
+  html.p35[data-faction] #win:has(.ors-wrap) .frame > header h2 {
+    min-width: 86px !important;
+    font-size: 12.5px;
+    padding: 2px 6px !important;
+    border-width: 0 10px !important;
+  }
+  html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres > span {
+    padding: 0 3px !important;
+    font-size: 9.5px !important;
+    gap: 1px !important;
+  }
+  html.p35[data-faction] #win:has(.ors-wrap) .frame > header .wres .ri {
+    width: 11px !important;
+    height: 11px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-l {
+    border-width: 5px !important;
+    border-image-width: 7px !important;
+    padding: 2px 4px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-l .anvil {
+    gap: 2px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-top {
+    gap: 3px 14px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-tgt,
+  html.p35[data-faction] #win .ors-wrap .ors-prv {
+    width: 48px !important;
+    height: 48px !important;
+    padding: 4px !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-line {
+    padding: 2px 5px;
+    font-size: 10.5px !important;
+    line-height: 1.14 !important;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-cost {
+    padding: 2px 5px;
+    font-size: 10.5px !important;
+    line-height: 1.12 !important;
+    gap: 1px 4px;
+  }
+  html.p35[data-faction] #win .ors-wrap .arisk,
+  html.p35[data-faction] #win .ors-wrap .ares {
+    font-size: 10px !important;
+    line-height: 1.12;
+  }
+  html.p35[data-faction] #win .ors-wrap .ors-r .ivg {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* 4. Gerçek Savaş Sonucu (P35-089 Elentha / P35-090 Kragmir):
+   V6 yüksek rölyef çerçeve, kontrollü ışık halesi, dikey ödül plakaları (.loot >=76px),
+   oransal 4 sütunlu V6 alt ray (Mountain Halls of Kragmir 0 kırpılma), seviye bildirimi iç güvenli alanda,
+   yenilgide arduvaz-çelik çerçeve ve Zone control korunur. */
+html.p35[data-faction] #modal:has(> .box.p25r) {
+  background: radial-gradient(ellipse at 50% 44%, rgba(6, 10, 18, 0.24), rgba(4, 6, 12, 0.58));
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r {
+  position: relative;
+  margin-top: 0 !important;
+  max-height: calc(var(--lh, 100vh) - 12px) !important;
+  width: min(748px, calc(var(--lw, 100vw) - 28px));
+  min-height: 0;
+  padding: 2px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: visible;
+  border: 14px solid transparent;
+  border-image-source: var(--v6-res-frame);
+  border-image-slice: 112 fill;
+  border-image-width: 22px;
+  border-image-repeat: stretch;
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(255, 206, 98, 0.20), transparent 68%),
+    linear-gradient(180deg, rgba(16, 24, 42, 0.88), rgba(8, 12, 22, 0.94)) padding-box;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.84);
+}
+html.p35[data-faction="ocak"] #modal .box.p25bres.p25r {
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(242, 118, 56, 0.22), transparent 68%),
+    linear-gradient(180deg, rgba(38, 18, 16, 0.90), rgba(16, 8, 8, 0.95)) padding-box;
+}
+/* Mevcut zafer armasının arkasında kontrollü V6 ışık halesi */
+html.p35[data-faction] #modal .box.p25bres.p25r::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 74%);
+  height: 100px;
+  background: var(--v6-res-halo) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r > * {
+  position: relative;
+  z-index: 1;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ust {
+  margin-top: calc(var(--u) * -30);
+  flex: 0 0 auto;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-arma {
+  width: calc(var(--u) * 138) !important;
+  height: calc(var(--u) * 58) !important;
+  filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, 0.88))
+          drop-shadow(0 0 calc(var(--u) * 18) rgba(255, 206, 98, 0.68));
+}
+html.p35.narrow[data-faction] #modal .box.p25bres.p25r .p25r-arma {
+  width: calc(var(--u) * 120) !important;
+  height: calc(var(--u) * 52) !important;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-t {
+  font-size: calc(var(--u) * 32);
+  margin-top: calc(var(--u) * -3);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i {
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  background: var(--b3-star-off) center / contain no-repeat;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i.on {
+  background-image: var(--b3-star-on);
+  filter: drop-shadow(0 calc(var(--u) * 2) calc(var(--u) * 4) rgba(0, 0, 0, 0.78)) drop-shadow(0 0 calc(var(--u) * 8) rgba(255, 206, 96, 0.55));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-yil i svg {
+  opacity: 0;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-alt {
+  margin: 0 0 2px;
+  font-size: max(11.5px, calc(var(--u) * 12.5));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-in {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+/* 3 dikey V6 ödül plakası + geniş .loot okuma alanı */
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-cards {
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 640px;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card {
+  flex: 1 1 0;
+  max-width: 212px;
+  min-height: 98px;
+  padding: 3px 6px;
+  border-image-source: var(--v6-res-plaque);
+  border-image-slice: 48 44 52 44 fill;
+  border-image-width: 13px;
+  border-image-repeat: stretch;
+  background: radial-gradient(92% 84% at 50% 24%, var(--b3-card-tint), rgba(8, 10, 16, 0.94)) padding-box;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.56), 0 8px 22px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card .loot {
+  flex: 1 1 auto;
+  min-height: 74px;
+  max-height: 88px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  justify-content: flex-start;
+  font-size: 10.5px;
+  line-height: 1.16;
+  gap: 2px;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-card .loot > div {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  margin-top: 1px;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25r-ek p {
+  font-size: max(11px, calc(var(--u) * 11));
+  line-height: 1.12;
+  margin: 0;
+}
+/* Yenilgi kimliği: V6 arduvaz-çelik çerçeve, ışık halesi kapalı, Zone control korunur */
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi {
+  border-image-source: var(--v6-def-frame);
+  border-image-slice: 112 fill;
+  border-image-width: 24px;
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(140, 158, 180, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(22, 28, 38, 0.90), rgba(10, 13, 18, 0.95)) padding-box;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.90);
+}
+html.p35[data-faction="ocak"] #modal .box.p25bres.p25r.yenilgi {
+  background:
+    radial-gradient(64% 48% at 50% 10%, rgba(164, 136, 124, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(30, 22, 22, 0.90), rgba(14, 10, 10, 0.95)) padding-box;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi::before {
+  display: none;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-ek {
+  max-height: calc(var(--u) * 60);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-arma {
+  filter: grayscale(1) brightness(0.72) contrast(1.18)
+          drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 8) rgba(0, 0, 0, 0.88));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-card {
+  border-image-source: var(--b3-def-card);
+  border-image-slice: 46 38 fill;
+  border-image-width: calc(var(--u) * 14);
+  background: radial-gradient(92% 84% at 50% 28%, rgba(34, 40, 50, 0.84), rgba(10, 12, 16, 0.96)) padding-box;
+  filter: saturate(0.58) brightness(0.92);
+}
+html.p35[data-faction] #modal .box.p25bres.p25r > .x.mx {
+  min-width: 44px;
+  min-height: 44px;
+  z-index: 4;
+}
+/* Oransal V6 alt düğme rayı: Mountain Halls of Kragmir 0 textClipped */
+html.p35[data-faction] #modal .box.p25bres.p25r .mbtns {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 3px;
+  margin-bottom: 0;
+  padding: 4px 10px;
+  border: 6px solid transparent;
+  border-image-source: var(--v6-res-dock);
+  border-image-slice: 20 48 20 48 fill;
+  border-image-width: 10px 22px;
+  border-image-repeat: stretch;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .mbtns:has(> .p25b:nth-child(4)) {
+  grid-template-columns: 0.78fr 0.96fr 1.06fr 1.40fr;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .mbtns:has(> .p25b:nth-child(3)):not(:has(> .p25b:nth-child(4))) {
+  grid-template-columns: 0.90fr 1.05fr 1.45fr;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25b {
+  max-width: none !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  min-width: 44px;
+  padding: 2px 6px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px !important;
+  line-height: 1.12 !important;
+  white-space: normal !important;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: clip;
+}
+html.p35[data-faction] #modal .box.p25bres.p25r .p25b.on {
+  border-image-source: var(--b3-btn-hero) !important;
+  border-image-slice: 18 28 fill !important;
+  filter: drop-shadow(var(--b3-cta-glow));
+}
+html.p35[data-faction] #modal .box.p25bres.p25r.yenilgi .p25b.on {
+  border-image-source: var(--b3-btn-hero) !important;
+  filter: drop-shadow(var(--b3-def-glow));
+}
+/* Seviye atlama ve başarım şeridi (.p33-serit): üst kenardan kesilmez, etkileşim hedeflerini örtmez */
+html.p35[data-faction] .p33-serit.savas-altta,
+html.p35[data-faction] body:has(.p25bres) .p33-serit {
+  top: max(14px, calc(var(--sat, 0px) + 14px)) !important;
+  left: max(14px, calc(var(--sal, 0px) + 14px)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  translate: none !important;
+  padding: 4px 12px !important;
+  max-width: min(210px, 38vw);
+  border-radius: 6px;
+}
+html.p35[data-faction] .p33-serit.savas-altta b,
+html.p35[data-faction] body:has(.p25bres) .p33-serit b {
+  font-size: 14px !important;
+  letter-spacing: 1px;
+}
+html.p35[data-faction] .p33-serit.savas-altta small,
+html.p35[data-faction] body:has(.p25bres) .p33-serit small {
+  font-size: 10.5px !important;
+}
+
+
+

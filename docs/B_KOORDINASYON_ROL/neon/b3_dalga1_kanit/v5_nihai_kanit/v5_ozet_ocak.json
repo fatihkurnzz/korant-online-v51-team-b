@@ -1,0 +1,294 @@
+{
+  "faction": "ocak",
+  "results": [
+    {
+      "race": "ocak",
+      "W": 880,
+      "H": 406,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_v5_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_odul_karti_v5_9slice.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Kragmir_yenilgi_cerceve_v5_9slice.webp",
+        "Kragmir_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yenilgi_karti_v5_9slice.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "39601/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Kragmir Dağ Salonları",
+        "minBtnDim": 44,
+        "hasNitelikPuani": true
+      },
+      "defeat": {
+        "isDefeat": true,
+        "frameSrc": "601/img/p35/b3/Kragmir_yenilgi_cerceve_v5_9slice.webp\")",
+        "minBtnDim": 44
+      }
+    },
+    {
+      "race": "ocak",
+      "W": 880,
+      "H": 406,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_v5_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_odul_karti_v5_9slice.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Kragmir_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "39601/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "GOLD",
+        "hubBtnText": "Mountain Halls of Kragmir",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    },
+    {
+      "race": "ocak",
+      "W": 667,
+      "H": 375,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_v5_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_odul_karti_v5_9slice.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Kragmir_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": true
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "39601/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Kragmir Dağ Salonları",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    },
+    {
+      "race": "ocak",
+      "W": 667,
+      "H": 375,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_v5_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_odul_karti_v5_9slice.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Kragmir_yenilgi_cerceve_v5_9slice.webp",
+        "Kragmir_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yenilgi_karti_v5_9slice.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "39601/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "GOLD",
+        "hubBtnText": "Mountain Halls of Kragmir",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": {
+        "isDefeat": true,
+        "frameSrc": "601/img/p35/b3/Kragmir_yenilgi_cerceve_v5_9slice.webp\")",
+        "minBtnDim": 44
+      }
+    },
+    {
+      "race": "ocak",
+      "W": 412,
+      "H": 915,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_v5_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_odul_karti_v5_9slice.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Kragmir_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "39601/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Kragmir Dağ Salonları",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    },
+    {
+      "race": "ocak",
+      "W": 412,
+      "H": 915,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_v5_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_odul_karti_v5_9slice.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Kragmir_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "39601/img/p35/b3/Kragmir_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "GOLD",
+        "hubBtnText": "Mountain Halls of Kragmir",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    }
+  ],
+  "rollback": null
+}

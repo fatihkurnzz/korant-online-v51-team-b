@@ -280,7 +280,8 @@ const yuzIstek = new Set();
 const ara = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name);
   if (e.isDirectory()) { if (!['node_modules', 'son-kosu', '.git'].includes(e.name)) ara(p); continue; }
   if (!/\.(m?js|cjs)$/.test(e.name)) continue; const s = fs.readFileSync(p, 'utf8'); for (const m of s.matchAll(/import\(\s*['"`]\/((?:js|shared)\/[\w./-]+\.js)['"`]/g)) yuzIstek.add(m[1]); } };
-for (const d of ['test', 'tools', 'docs']) if (fs.existsSync(path.join(KOK, '..', d))) ara(path.join(KOK, '..', d));
+// Yalnız test/ ve tools/ taranır; docs/ altındaki kanıt/denetim dosyaları ürün paketi hash'ini değiştirmemelidir
+for (const d of ['test', 'tools']) if (fs.existsSync(path.join(KOK, '..', d))) ara(path.join(KOK, '..', d));
 const yuz2 = [...yuzIstek].filter(m => s2Statik.has(m) && !s1.has(m)).sort();
 const yuz1 = [...yuzIstek].filter(m => s1.has(m)).sort();
 const yuzYok = [...yuzIstek].filter(m => !s1.has(m) && !s2Statik.has(m)).sort();

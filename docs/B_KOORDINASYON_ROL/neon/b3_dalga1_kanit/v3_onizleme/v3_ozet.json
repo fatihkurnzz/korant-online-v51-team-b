@@ -1,0 +1,284 @@
+{
+  "results": [
+    {
+      "race": "sancak",
+      "W": 667,
+      "H": 375,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_odul_karti_cerceve.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "scr": "canta",
+        "frameSlice": "112 fill",
+        "xW": 44,
+        "xH": 44,
+        "ivfH": 32,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "growVisible": true,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill"
+      },
+      "win": {
+        "isWin": true,
+        "akCardTitle": "GOLD",
+        "hubBtnText": "White Towers of Elentha",
+        "btns": [
+          {
+            "a": "again",
+            "t": "Again",
+            "w": 130,
+            "h": 44
+          },
+          {
+            "a": "next",
+            "t": "Continue",
+            "w": 130,
+            "h": 44
+          },
+          {
+            "a": "repLog",
+            "t": "Battle breakdown",
+            "w": 130,
+            "h": 44
+          },
+          {
+            "a": "hub",
+            "t": "White Towers of Elentha",
+            "w": 161,
+            "h": 44
+          }
+        ],
+        "minBtnH": 44,
+        "hasNitelikPuani": false
+      }
+    },
+    {
+      "race": "ocak",
+      "W": 667,
+      "H": 375,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_odul_karti_cerceve.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "scr": "canta",
+        "frameSlice": "112 fill",
+        "xW": 44,
+        "xH": 44,
+        "ivfH": 32,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "growVisible": true,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill"
+      },
+      "win": {
+        "isWin": true,
+        "akCardTitle": "GOLD",
+        "hubBtnText": "Mountain Halls of Kragmir",
+        "btns": [
+          {
+            "a": "again",
+            "t": "Again",
+            "w": 130,
+            "h": 44
+          },
+          {
+            "a": "next",
+            "t": "Continue",
+            "w": 130,
+            "h": 44
+          },
+          {
+            "a": "repLog",
+            "t": "Battle breakdown",
+            "w": 130,
+            "h": 44
+          },
+          {
+            "a": "hub",
+            "t": "Mountain Halls of Kragmir",
+            "w": 161,
+            "h": 44
+          }
+        ],
+        "minBtnH": 44,
+        "hasNitelikPuani": false
+      }
+    },
+    {
+      "race": "sancak",
+      "W": 880,
+      "H": 406,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_odul_karti_cerceve.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "scr": "canta",
+        "frameSlice": "112 fill",
+        "xW": 44,
+        "xH": 44,
+        "ivfH": 34,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "growVisible": true,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill"
+      },
+      "win": {
+        "isWin": true,
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Elentha Ak Kuleleri",
+        "btns": [
+          {
+            "a": "again",
+            "t": "Tekrar",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "a": "next",
+            "t": "Devam",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "a": "repLog",
+            "t": "Savaş dökümü",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "a": "hub",
+            "t": "Elentha Ak Kuleleri",
+            "w": 211,
+            "h": 44
+          }
+        ],
+        "minBtnH": 44,
+        "hasNitelikPuani": false
+      }
+    },
+    {
+      "race": "ocak",
+      "W": 880,
+      "H": 406,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Kragmir_ana_cerceve_9slice_v2.webp",
+        "Kragmir_baslik_ayirici.webp",
+        "Kragmir_ic_kart_cerceve_9slice.webp",
+        "Kragmir_kose_susu_v3.webp",
+        "Kragmir_ors_dovu_platformu.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_odul_karti_cerceve.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "scr": "canta",
+        "frameSlice": "112 fill",
+        "xW": 44,
+        "xH": 44,
+        "ivfH": 34,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "growVisible": true,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill"
+      },
+      "win": {
+        "isWin": true,
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Kragmir Dağ Salonları",
+        "btns": [
+          {
+            "a": "again",
+            "t": "Tekrar",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "a": "next",
+            "t": "Devam",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "a": "repLog",
+            "t": "Savaş dökümü",
+            "w": 166,
+            "h": 44
+          },
+          {
+            "a": "hub",
+            "t": "Kragmir Dağ Salonları",
+            "w": 211,
+            "h": 44
+          }
+        ],
+        "minBtnH": 44,
+        "hasNitelikPuani": false
+      }
+    }
+  ],
+  "rollback": {
+    "query": true,
+    "storage": true
+  }
+}

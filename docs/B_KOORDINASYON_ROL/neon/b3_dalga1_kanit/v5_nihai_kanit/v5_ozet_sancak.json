@@ -1,0 +1,297 @@
+{
+  "faction": "sancak",
+  "results": [
+    {
+      "race": "sancak",
+      "W": 880,
+      "H": 406,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_v5_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_odul_karti_v5_9slice.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Elentha_yenilgi_cerceve_v5_9slice.webp",
+        "Elentha_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yenilgi_karti_v5_9slice.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "38349/img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Elentha Ak Kuleleri",
+        "minBtnDim": 44,
+        "hasNitelikPuani": true
+      },
+      "defeat": {
+        "isDefeat": true,
+        "frameSrc": "349/img/p35/b3/Elentha_yenilgi_cerceve_v5_9slice.webp\")",
+        "minBtnDim": 44
+      }
+    },
+    {
+      "race": "sancak",
+      "W": 880,
+      "H": 406,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_v5_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_odul_karti_v5_9slice.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Elentha_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "38349/img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "GOLD",
+        "hubBtnText": "White Towers of Elentha",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    },
+    {
+      "race": "sancak",
+      "W": 667,
+      "H": 375,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_v5_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_odul_karti_v5_9slice.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Elentha_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": true
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "38349/img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Elentha Ak Kuleleri",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    },
+    {
+      "race": "sancak",
+      "W": 667,
+      "H": 375,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_v5_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_odul_karti_v5_9slice.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Elentha_yenilgi_cerceve_v5_9slice.webp",
+        "Elentha_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yenilgi_karti_v5_9slice.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": true
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "38349/img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "GOLD",
+        "hubBtnText": "White Towers of Elentha",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": {
+        "isDefeat": true,
+        "frameSrc": "349/img/p35/b3/Elentha_yenilgi_cerceve_v5_9slice.webp\")",
+        "minBtnDim": 44
+      }
+    },
+    {
+      "race": "sancak",
+      "W": 412,
+      "H": 915,
+      "lang": "tr",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_v5_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_odul_karti_v5_9slice.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Elentha_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "38349/img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "AKÇE",
+        "hubBtnText": "Elentha Ak Kuleleri",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    },
+    {
+      "race": "sancak",
+      "W": 412,
+      "H": 915,
+      "lang": "en",
+      "errs": [],
+      "introLoaded": true,
+      "netAssets": [
+        "Elentha_ana_cerceve_9slice_v2.webp",
+        "Elentha_baslik_ayirici.webp",
+        "Elentha_ic_kart_cerceve_v5_9slice.webp",
+        "Elentha_kose_susu_v3.webp",
+        "Elentha_odul_karti_v5_9slice.webp",
+        "Elentha_ors_dovu_platformu.webp",
+        "Elentha_zafer_cerceve_v5_9slice.webp",
+        "Ortak_canta_pazar_rozet_ikon.webp",
+        "Ortak_ors_koruma_yuvasi.webp",
+        "Ortak_ors_malzeme_yuvasi.webp",
+        "Ortak_ors_ocak_sahne_zemin.webp",
+        "Ortak_yuva_secili_halka.webp",
+        "Ortak_zafer_yildiz_dolu.webp"
+      ],
+      "bag": {
+        "frameSlice": "112 fill",
+        "xMin": 44,
+        "minTabDim": 44,
+        "minActDim": 44,
+        "topBtnMin": 44,
+        "bodyActsOverlap": 0,
+        "growActsOverlap": 0,
+        "actOverflow": false
+      },
+      "anvil": {
+        "frameSlice": "112 fill",
+        "minBtnDim": 44
+      },
+      "win": {
+        "isWin": true,
+        "frameSrc": "38349/img/p35/b3/Elentha_zafer_cerceve_v5_9slice.webp\")",
+        "akCardTitle": "GOLD",
+        "hubBtnText": "White Towers of Elentha",
+        "minBtnDim": 44,
+        "hasNitelikPuani": false
+      },
+      "defeat": null
+    }
+  ],
+  "rollback": {
+    "query": true,
+    "storage": true
+  }
+}

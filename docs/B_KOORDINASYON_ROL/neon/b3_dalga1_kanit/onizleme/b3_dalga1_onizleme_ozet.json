@@ -1,0 +1,55 @@
+{
+  "tarih": "2026-12-04T01:56:29.885Z",
+  "ortam": "Chromium Playwright (emülasyon; fiziksel cihaz testi yok)",
+  "sonuclar": [
+    {
+      "race": "sancak",
+      "errs": [],
+      "webpsOk": 11,
+      "webpsTotal": 11,
+      "bagMetrics": {
+        "xW": 44,
+        "xH": 44,
+        "hasV2Frame": false,
+        "infoActsOverlap": 0
+      },
+      "winMetrics": {
+        "isWin": true,
+        "hasB3Card": true,
+        "hasB3Star": true,
+        "btns": [
+          "Tekrar",
+          "Devam",
+          "Savaş dökümü",
+          "Elentha Ak Kuleleri"
+        ]
+      }
+    },
+    {
+      "race": "ocak",
+      "errs": [],
+      "webpsOk": 11,
+      "webpsTotal": 11,
+      "bagMetrics": {
+        "xW": 44,
+        "xH": 44,
+        "hasV2Frame": false,
+        "infoActsOverlap": 0
+      },
+      "winMetrics": {
+        "isWin": true,
+        "hasB3Card": true,
+        "hasB3Star": true,
+        "btns": [
+          "Tekrar",
+          "Devam",
+          "Savaş dökümü",
+          "Kragmir Dağ Salonları"
+        ]
+      }
+    }
+  ],
+  "geriAlma": {
+    "p35DisabledOnQuery": true
+  }
+}
