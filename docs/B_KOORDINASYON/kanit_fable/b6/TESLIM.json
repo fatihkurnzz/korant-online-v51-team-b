@@ -1,0 +1,149 @@
+{
+ "durum": "ARA SURUM - anahtar teslim DEGIL (B2/B3 kapilari acik; bkz. B6_KAPANIS_MATRISI.md)",
+ "bundle_commit": "f63687a0875a96d0a646697d37cb2dae950cbc17",
+ "oyun_kodu_commit": "75d5f7c18fba51d218e8d4240f896e572a8f0141",
+ "oyun_kaynak_sha256": "52c2a884af4d60482476939f023f7b0e092674bbc497ac64ef3c2770c666bff9",
+ "git_bundle": {
+  "ad": "korant-v51-b-f63687a.bundle",
+  "bayt": 618701326,
+  "sha256": "cafe97899576670df2ad5b160a7e309e211516ded82c743f1b67e56509c1fff4",
+  "dogrulama": "git bundle verify: gecti",
+  "yeniden_uretim": "git bundle create <ad> HEAD"
+ },
+ "kaynak_zip": [
+  {
+   "ad": "KORANT_V51_TESLIM_01of25.zip",
+   "bayt": 25634541,
+   "sha256": "ff6672d57a1e76358cb4cf68497c2cdd4c1dbcd5cd89816bb3efe140ac952f43"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_02of25.zip",
+   "bayt": 26542764,
+   "sha256": "d971c40a7def3df2fe6536d0241d5cf562b78a03676f16130a2c74a882e71572"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_03of25.zip",
+   "bayt": 26238984,
+   "sha256": "8c2c07f297cfa1063ae1864df9957e5bd8ba52e8fbc39aa8201b5705a98c7ec4"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_04of25.zip",
+   "bayt": 21464014,
+   "sha256": "b73fca7e637039643b7a618825f0d2dbeb8e145554f1815090340db0c9b1f68c"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_05of25.zip",
+   "bayt": 26181335,
+   "sha256": "780ebb902c15561c226262bdf6f6b7cccd69621213b98ecb82ed7c0833a7d5bb"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_06of25.zip",
+   "bayt": 24222792,
+   "sha256": "d8e6a6144ab29293c06c210f9fa364f3b7c3fdcfbe5164157a9bd7c448d6f8b8"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_07of25.zip",
+   "bayt": 27772853,
+   "sha256": "ad57630aca214dd69b59e8e0118e0ba9f99fbc69b1636dca3300fc10d2499372"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_08of25.zip",
+   "bayt": 19971046,
+   "sha256": "bca4885fdd85c649d05d9c152cb3b2ff1deb907ac21c55ca248d08a873911ef4"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_09of25.zip",
+   "bayt": 28000733,
+   "sha256": "15d390fcc7e2e32ee7cd3d788fa04463a52a99368f0ae66027c4b57ca05e5de7"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_10of25.zip",
+   "bayt": 28004330,
+   "sha256": "971349e5b4386431a84207027c289c40e8e57954288ea48f0ba50fddbe039ffa"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_11of25.zip",
+   "bayt": 23155053,
+   "sha256": "8310907b8b3008a0631b1108f09d6c6bf8e59fe154dad82c31d1fc32f71d37bc"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_12of25.zip",
+   "bayt": 24863364,
+   "sha256": "8b32abc8b450b395dd8692a29bee10b8157ed21df54c64189f86f4086ce7f587"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_13of25.zip",
+   "bayt": 29381323,
+   "sha256": "684ca7094436d38edca9969c46cd77fa5dec3ad6fefc16ad607e60c0e5a7a891"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_14of25.zip",
+   "bayt": 26683316,
+   "sha256": "739f917a5300c9977c217944613cc027af20c1c29479ffa0d873550a196db361"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_15of25.zip",
+   "bayt": 16088011,
+   "sha256": "e68acbe4b548b8c193477372277422b5e0168838c27025698263909740196090"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_16of25.zip",
+   "bayt": 28504167,
+   "sha256": "f4db55e7e912b823d1669bb59b40ef88a6a7e3145b89a5928c356e80eef45e34"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_17of25.zip",
+   "bayt": 23527848,
+   "sha256": "b0a44d47881c95befa1f0e421a95487e54c60685ecd99929dd388f720caf9180"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_18of25.zip",
+   "bayt": 24894719,
+   "sha256": "60fc09efaab393b56e23577d00c52830f0c3384587401aad4fcf06d4ab0d123f"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_19of25.zip",
+   "bayt": 21664163,
+   "sha256": "5241053bc18c7915bf60d20f4b41f6e8eabf76efd6b3c2834617fe13f8adde95"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_20of25.zip",
+   "bayt": 26979588,
+   "sha256": "a7c059465db0b1df5ec9a516ee8a3d2e687e7a0ef7483759cf0e508a18b90793"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_21of25.zip",
+   "bayt": 25983919,
+   "sha256": "389d1ed9a0421594514be442f66874b9a84a7be0a6f6c78c964333798f70d0da"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_22of25.zip",
+   "bayt": 24450793,
+   "sha256": "912f7cfb9e116c5545468b03094c505bf03d09f1fb85daea1a62fad7d54b02cd"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_23of25.zip",
+   "bayt": 21182367,
+   "sha256": "672d62966bda7a276d8892d84fcc52be50f1d338cc947e8229d75f5aa2bfc310"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_24of25.zip",
+   "bayt": 17524837,
+   "sha256": "e388be5ab84d9ddeb3fb83b0120e802b1f97149b8f0038ffb49ed7fe1f03990c"
+  },
+  {
+   "ad": "KORANT_V51_TESLIM_25of25.zip",
+   "bayt": 11069323,
+   "sha256": "736a1659e18be3f0c687a11ab8c6deb0c4745311d4eb44ed9fc5f7c7552fa697"
+  }
+ ],
+ "yapit": {
+  "slug": "db178be3-61fa-45d2-8a47-78678327dd78",
+  "surum": "1796438238-6332",
+  "gorunurluk": "owner",
+  "dosya": 505,
+  "manifest_sha256": "eaa7b163a0b547fd524c8a97ef8221eae7c7237ef4f66f41b2f09d17a92e91ec"
+ },
+ "geri_donus": "git checkout 7e4ead2 (uzanti uyarlamasi oncesi) ya da ?v13=0 / dd_v13=0 ile V13 katmani kapatilir",
+ "not": "Bundle ve ZIP parcalari depoya konmadi (boyut); oturum scratchpad dizinindedir ve oturum kapaninca silinir. Yeniden uretim: yukaridaki komut + python3 -I tools/teslim_paketle.py . <cikti>."
+}
