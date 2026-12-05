@@ -17,7 +17,10 @@ kapanmamıştır. Bu belge, oynanabilir özel ara sürümü ve her kapının kan
 | B3 | 511 yayın dosya sınırı | TAMAM | yayın 491; Yapıt 506 |
 | B3 | `orient.js` ilk dokunma | ÇÖZÜLDÜ | `tools/p35/dokunma_test.js` 4/4 |
 | B3 | `bt.victory` kuyruğu | İNCELENDİ — kusur sayılmadı | 0,35 sn bilinçli fade-out (B1-02) |
-| B3 | Dar Elentha Örs hizası, eksik mikrovarlıklar | AÇIK | — |
+| B3 | Dar Elentha Örs (667×375) | KONTROL EDİLDİ — kusur yeniden üretilemedi | V13 düğme/ok sonrası çekim; rubrik puanı yok |
+| B3 | Gravity bulguları (fxOynat yönelim, V13 başlatma, dört kapatma bayrağı) | ÇÖZÜLDÜ | `tools/p35/fx_yon_test.js`, `tools/p35/bayrak_test.js` (paketlenmiş oyun) |
+| B3 | Savaş Sonucu 3+ ganimet kırpılması | ÇÖZÜLDÜ | `css/p35-v13.css` §13; 880×406 ve 667×375 |
+| B3 | Eksik mikrovarlıklar, tooltip | AÇIK | — |
 | B4 | 667×375, 4× CPU, 1,6 Mbit/750 kbit/150 ms, 3 soğuk/3 sıcak medyan | **GEÇTİ (ilk etkileşimli ekran)** | brotli: soğuk 4,82 sn / sıcak 3,59 sn; sıkıştırmasız: soğuk 9,59 sn / sıcak 3,66 sn (`kanit_fable/b4/`, SHA `98bb2df`). Tarayıcı emülasyonudur |
 | B4 | Başkente kadar soğuk süre | ŞERH | brotli 23,3 sn, sıkıştırmasız 40,5 sn (en hızlı kullanıcı; 3,25 MB / 200 kB/sn bant sınırı). Sıcak 5,9 sn |
 | B4 | İşlev regresyonu | **RC=0** (`75d5f7c`, gerçek PG, 0 atlama) | `bash test/calistir.sh` |
@@ -42,7 +45,14 @@ Fren tavanı `cap 0,2`, `ww=0`, 45 aktör hamlesi, NI-2(a) `0c24d83`, `H1=0,30`,
 açılış müziği, armalar ve yeşil Kragmir değiştirilmedi. Kamuya yayın, harcama, A/B birleşimi yapılmadı. `team-b/integration` dalına birleştirme yapılmadı.
 
 ## Bilinen kusurlar (açık)
-- Savaş Sonucu: üç ve üzeri eşya düşünce "Eşya" plakasında üçüncü satır kırpılıyor (880×406).
 - Destan, Kader Çarkı, yetenek ağacı yerleşimi P35 referansındaki ana-ayrıntı düzenine taşınmadı.
-- N1: `tools/yapit/dogrula.mjs` dış süreç yedek tavanı (1 500 000 ms) durgunluk bekçisiyle hizalanmadı.
+- N1: `tools/yapit/dogrula.mjs` tavanı kaldırıldı (çözüldü); `tools/kabul/uret.mjs:34-35` tavanları duruyor.
 - Yapıt bağlantısı: https://claude.ai/artifact/U4A3LiBZJ67aEJzw9UHTf5 (yalnız sahibine açık).
+
+## 05.12 güncellemesi (nihai teknik öneriler sonrası)
+- Güncel aday: oyun kodu `cb5b8f1` (kaynak özeti `c21e2dc809c9…`), tam regresyon RC=0, Yapıt manifesti `2ef749f5…`, tarayıcı 7/7, rota 2/2.
+- B2 kapıları için tek karar kaydı: `B2_KARAR_KAYDI.md` (Sv65 ölçüm tanımı, R28/R29, holdout). R29 NT=10/25 kararlılık çalışması bu oturumda YAPILMADI.
+- B4 başkente kadar soğuk süre: incelendi; `three` 14 modülden durağan içe aktarılıyor (tembel yükleme paket yeniden bölmesi ister), açılış müziği ilk
+  dokunuşta akışla başlar (korunan davranış), açılış görseli kullanıcı kararıyla değişmez. Bant sınırı (3,25 MB / 200 kB/sn ≈ 16 sn) alt sınırdır; iyileştirme yapılmadı.
+- Teslim arşivi: Drive bağlayıcısının 10 MB yükleme sınırı nedeniyle ZIP/bundle aktarılamadı (engel `B2_KARAR_KAYDI.md` sonunda).
+- Canlı Yapıt bağlantısı bu oturumdan açılamaz (kimlik doğrulamalı claude.ai); canlı doğrulama YAPILMADI, sandbox benzetimi canlı doğrulama yerine geçmez.

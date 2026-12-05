@@ -8,7 +8,8 @@
   "bayt": 618701326,
   "sha256": "cafe97899576670df2ad5b160a7e309e211516ded82c743f1b67e56509c1fff4",
   "dogrulama": "git bundle verify: gecti",
-  "yeniden_uretim": "git bundle create <ad> HEAD"
+  "yeniden_uretim": "git branch -f teslim-f63687a f63687a0875a96d0a646697d37cb2dae950cbc17 && git bundle create korant-v51-b-f63687a.bundle teslim-f63687a && git bundle verify korant-v51-b-f63687a.bundle",
+  "kaynak_sha": "f63687a0875a96d0a646697d37cb2dae950cbc17"
  },
  "kaynak_zip": [
   {
@@ -145,5 +146,21 @@
   "manifest_sha256": "eaa7b163a0b547fd524c8a97ef8221eae7c7237ef4f66f41b2f09d17a92e91ec"
  },
  "geri_donus": "git checkout 7e4ead2 (uzanti uyarlamasi oncesi) ya da ?v13=0 / dd_v13=0 ile V13 katmani kapatilir",
- "not": "Bundle ve ZIP parcalari depoya konmadi (boyut); oturum scratchpad dizinindedir ve oturum kapaninca silinir. Yeniden uretim: yukaridaki komut + python3 -I tools/teslim_paketle.py . <cikti>."
+ "not": "Bundle ve ZIP parcalari depoya konmadi (boyut); oturum scratchpad dizinindedir ve oturum kapaninca silinir. Yeniden uretim: yukaridaki komut + python3 -I tools/teslim_paketle.py . <cikti>.",
+ "kaynak_zip_girdisi": {
+  "kaynak_sha": "f63687a0875a96d0a646697d37cb2dae950cbc17",
+  "komut": "git worktree yerine temiz klon: git checkout f63687a && python3 -I tools/teslim_paketle.py . <cikti>",
+  "kapsam": "oyun-son (_tasarim yalniz araclar/arsiv), sunucu, test, tools, docs, CLAUDE.md, README.md; ZIP basina < 30.000.000 bayt"
+ },
+ "kalici_depolama": {
+  "drive_klasor": "KORANT_V51_B_ARA_TESLIM_f63687a (özel) — yalniz sahibi",
+  "durum": "ENGEL: baglayici 10 MB ustu dosya yuklemiyor; yalniz bu manifest yuklendi",
+  "zip_bundle_konumu": "oturum gecici dizini (kalici degil)"
+ },
+ "guncel_aday": {
+  "oyun_kodu_commit": "cb5b8f1",
+  "oyun_kaynak_sha256": "c21e2dc809c92d0fefa8339fe8f5ce1869f1b3ea5bdc4daef7da5fb7dfd34f33",
+  "yapit_manifest_sha256": "2ef749f56e7c640c49aae8d453145019ce5387a1b591d5ccf27c838b4847c57d",
+  "yapit_surum": "yeniden yayın sürüyor (bkz. sonraki commit)"
+ }
 }

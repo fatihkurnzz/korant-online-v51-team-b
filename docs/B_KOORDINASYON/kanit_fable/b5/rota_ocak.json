@@ -4,7 +4,7 @@
  "dpr": 2.66,
  "adim": {
   "acilis": {
-   "sn": 3.2,
+   "sn": 3.1,
    "sec": ".sv-go"
   },
   "ortam": {
@@ -20,7 +20,7 @@
      "bellek": false
     }
    },
-   "kimlik": "Korant Online V51 · motor 92 · 75d5f7c+değişik · SHA-256 52c2a884af4d · Yapıt derlemesi Bu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 92 · cb5b8f1 · SHA-256 c21e2dc809c9 · Yapıt derlemesi Bu derleme hakkında",
    "html": {
     "lang": "tr",
     "yon": null
@@ -29,7 +29,7 @@
   "olustur_ekran": true,
   "baskent": {
    "yer": "ocak",
-   "sn": 12.8
+   "sn": 12.4
   },
   "baskent_durum": {
    "ad": "B0Kragmir",
@@ -174,7 +174,7 @@
  "savas": {
   "vs": true,
   "sonuc": true,
-  "sure_sn": 34.6,
+  "sure_sn": 29.2,
   "zafer": true,
   "once": {
    "ad": "B0Kragmir",
@@ -193,11 +193,11 @@
    "ad": "B0Kragmir",
    "irk": "ocak",
    "lvl": 3,
-   "xp": 90,
+   "xp": 95,
    "akce": 1610,
-   "toz": 3,
-   "esya": 4,
-   "esya_arti": "1:1,2:1,3:1,4:0",
+   "toz": 1,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
    "savas": 1,
    "enerji": 154,
    "tamam": 1
@@ -208,21 +208,22 @@
    "ad": "B0Kragmir",
    "irk": "ocak",
    "lvl": 3,
-   "xp": 90,
+   "xp": 95,
    "akce": 1610,
-   "toz": 3,
-   "esya": 4,
-   "esya_arti": "1:1,2:1,3:1,4:0",
+   "toz": 1,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
    "savas": 1,
    "enerji": 154,
    "tamam": 1
   },
   "depo": {
-   "dd_local_world_v2": 26491,
+   "dd_local_world_v2": 26183,
    "dd_fragman:B0Kragmir": 1,
    "dd_server": 4,
-   "dd_local_world_v2_yedek": 26223,
+   "dd_local_world_v2_yedek": 25913,
    "dd_session_v1_local": 12,
+   "dd_hatirlat": 2,
    "dd_kar_onyukle": 160,
    "dd_oto_hint": 1,
    "dd_oto_intro": 1,
@@ -251,11 +252,11 @@
    "ad": "B0Kragmir",
    "irk": "ocak",
    "lvl": 3,
-   "xp": 90,
+   "xp": 95,
    "akce": 1610,
-   "toz": 3,
-   "esya": 4,
-   "esya_arti": "1:1,2:1,3:1,4:0",
+   "toz": 1,
+   "esya": 2,
+   "esya_arti": "1:1,2:1",
    "savas": 1,
    "enerji": 154,
    "tamam": 1
@@ -288,12 +289,12 @@
   "ocak_880x406_11_yeniden_baskent.jpg"
  ],
  "sunucu": {
-  "istek": 165,
+  "istek": 164,
   "hata": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 75.7,
+ "sure_sn": 69.4,
  "akis": {
   "acilis": true,
   "olusturma": true,
