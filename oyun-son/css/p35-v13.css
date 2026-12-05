@@ -147,3 +147,12 @@ html.v13ek[data-faction] #win .tier > h4::before { content: ''; display: block; 
 html.v13ek[data-faction] #win .tier.t2 > h4::before { background-image: var(--v13-premium-gumus-arma); }
 html.v13ek[data-faction] #win .tier.t3 > h4::before { background-image: var(--v13-premium-platin-arma); }
 html.v13ek.narrow[data-faction] #win .tier > h4::before { width: 46px; height: 46px; }
+
+/* ===== 12. Örs: dönüşüm oku (hedef → sonuç yuvaları arasında; yalnız süs) ===== */
+html.v13ek.p35[data-faction] #win .ors-wrap .ors-top { column-gap: 66px !important; position: relative; }
+html.v13ek.p35[data-faction] #win .ors-wrap .ors-top::before { content: ''; position: absolute; left: 50%; top: 24px; width: 60px; height: 15px; transform: translate(-50%, -50%); pointer-events: none;
+  background: var(--v13-ors-donusum-oku) center / 100% 100% no-repeat; filter: drop-shadow(0 0 6px rgba(255, 176, 64, .55)); }
+html.v13.p35[data-faction][data-faction] #win#win .ors-wrap .ors-btns .ors-pair .btn, html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns .btn { background-color: transparent !important; background-image: none !important; border-image: var(--v13-buton-ikincil) 50% 60 fill / 22px 14px stretch !important; background: none !important; box-shadow: none !important; }
+html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns .btn::before { content: none !important; }
+html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns > .btn:first-child { border-image: var(--v13-buton-birincil) 50% 88 fill / 22px 20px stretch !important; color: #fff4d8 !important; }
+html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns .btn:disabled { border-image: var(--v13-buton-devre-disi) 50% 44 fill / 22px 12px stretch !important; }
