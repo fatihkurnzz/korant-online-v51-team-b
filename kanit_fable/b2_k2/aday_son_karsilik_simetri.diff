@@ -1,0 +1,47 @@
+--- oyun-son/shared/battle.js	2026-12-04 23:57:57.340057069 +0000
++++ aday/shared/battle.js	2026-12-05 12:23:40.019201853 +0000
+@@ -663,8 +663,14 @@
+     t.lsOverkill = Math.max(t.lsOverkill || 0, Math.max(0, Math.round(overDmg || 0)));
+     this.events.push({ t: 'lastStand', u: t.id, overkill: t.lsOverkill });
+   }
++  lsPendDot(t) { let n = 0; for (const x of t.st) if (x.s === 'burn' || x.s === 'poison' || x.s === 'bleed') n += Math.max(1, Math.round(x.v * this.duelM(this.duelFoe(t), t))); return n; }
+   resolveLastStandEnd(u) {
+     if (!this.lsActive() || !u || !u.lastStand || this.over) return;
++    const foe = this.units.find(x => x.id !== u.id), pend = foe && foe.alive ? this.lsPendDot(foe) : 0;
++    if (foe && foe.alive && pend >= foe.hp) {
++      const okOnFoe = pend - foe.hp, okOnU = u.lsOverkill || 0; u.lastStand = false; u.alive = false; u.hp = 0; foe.alive = false; foe.hp = 0;
++      return this.finish(okOnFoe === okOnU ? 'D' : okOnFoe > okOnU ? u.side : foe.side);
++    }
+     u.lastStand = false;
+     u.alive = false; u.hp = 0;
+     this.settle();
+@@ -1015,13 +1021,13 @@
+       const hits = f.hits || 1;
+       if (S.target === 'random') {
+         for (let i = 0; i < hits; i++) {
+-          const foes = this.foesFor(u, S);
+-          if (!foes.length) break;
++          let foes = this.foesFor(u, S);
++          if (!foes.length) { const tl = this.units.find(x => x.lsTail && x.side !== u.side); if (!tl) break; foes = [tl]; }
+           const t = foes[Math.floor(this.rand() * foes.length)];
+           hit.add(t);
+           this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
+         }
+-      } else for (const t of targets) for (let i = 0; i < hits && t.alive; i++) this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
++      } else for (const t of targets) for (let i = 0; i < hits && (t.alive || t.lsTail); i++) this.damage(u, t, damagePower, S.sc === 'mag' ? { ...f, magic: 1 } : f, ev);
+     } else if (f.k === 'st') {
+       const info = STATUS[f.s];
+       const kutN = this.grp && S?.tree === 'kutsama' && (f.s === 'armorUp' || f.s === 'hpUp') ? kutShare(group.filter(x => x.alive).length) : 1; // v91 grup takım güçlendirmesi payı (pve3: KUT_GRP_N 0,8; tek alıcı tam)
+@@ -1190,10 +1196,11 @@
+     if (sh) { abs = Math.min(sh.v, dmg); sh.v -= abs; if (sh.v <= 0) t.st = t.st.filter(x => x !== sh); }
+     const prevHp = t.hp, netDmg = Math.max(0, dmg - abs), taken = Math.min(t.hp, netDmg), overDmg = Math.max(0, netDmg - prevHp);
+     t.hp -= taken;
++    if (t.lsTail) { t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)); ev.fx.push({ k: 'dmg', u: t.id, amt: dmg, abs, crit, killed: false, hp: 0, tail: true }); return; }
+     let killed = t.hp <= 0;
+     if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)); killed = false; }
+     else if (killed && this.canLastStand(t)) { this.triggerLastStand(t, overDmg); killed = false; }
+-    else if (killed && this.lsActive()) { t.lsOverkill = Math.max(t.lsOverkill || 0, overDmg); }
++    else if (killed && this.lsActive()) { t.lsOverkill = Math.max(t.lsOverkill || 0, overDmg); if (u.lastStand) { t.lsTail = true; t.lsOverkill += this.lsPendDot(t); } }
+     ev.fx.push({ k: 'dmg', u: t.id, amt: dmg, abs, crit, killed, hp: t.hp, weak, ...(cut > 0 ? { cut } : {}), ...(combo ? { combo: true } : {}), ...(mit > 0 ? { mit } : {}) });
+     if (moved) {
+       const g = moved.G, gs = g.st.find(x => x.s === 'shield');
