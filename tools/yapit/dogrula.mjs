@@ -149,7 +149,7 @@ const MATRIS = (process.env.YAPIT_MATRIS || 'sancak:1280x800:normal,ocak:1280x80
 const T = [];
 for (const m of MATRIS) {
   const [race, boy, kip] = m.split(':'); const out = path.join(KANIT, `sandbox_${race}_${boy}_${kip}.json`);
-  const r = spawnSync(process.execPath, [path.join(ARAC, 'sandbox_test.js'), race, boy, kip, out, path.join(KANIT, 'ekran')], { env, encoding: 'utf8', timeout: 1500000 });
+  const r = spawnSync(process.execPath, [path.join(ARAC, 'sandbox_test.js'), race, boy, kip, out, path.join(KANIT, 'ekran')], { env, encoding: 'utf8', timeout: 0 } /* N1: duvar saati tavanı yok; sandbox_test.js kendi durgunluk bekçisini (test/tarayici/ilerleme.js) kullanır */);
   let j = null; try { j = JSON.parse(fs.readFileSync(out, 'utf8')); } catch { }
   T.push({ race, boyut: boy, kip, gecti: r.status === 0, sure_sn: j?.sure_sn, pve: j?.savas?.pve?.sonuc, meydan: j?.savas?.meydan?.sonuc, hata: j && Object.fromEntries(Object.entries(j.hata).map(([k, v]) => [k, v.length])), istisna: j?.istisna?.slice(0, 200) });
   console.log(JSON.stringify(T[T.length - 1]));

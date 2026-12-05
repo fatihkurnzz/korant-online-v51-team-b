@@ -4,3 +4,4 @@ sunucu/veri/
 *.log
 yapit_cikti/
 __pycache__/
+*.pyc

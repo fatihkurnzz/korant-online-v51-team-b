@@ -109,7 +109,7 @@ html.fxui #modal .box.p25bres.p25r.zafer .p25r-arma::before { content: ''; posit
 html.fxui #modal .box.p25bres.p25r .p25b.on { position: relative; overflow: hidden; }
 html.fxui #modal .box.p25bres.p25r .p25b.on::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--fx-tarama) 0 0 / 800% 100% no-repeat; mix-blend-mode: screen; opacity: .7; animation: p35fx-serit 680ms steps(8, jump-none) 3 both; animation-delay: 500ms; }
 html.fxui #modal .box.p25bres.p25r .p25r-card.es { position: relative; }
-html.fxui #modal .box.p25bres.p25r .p25r-card.es::after { content: ''; position: absolute; left: 50%; top: 42%; width: calc(var(--u) * 96); height: calc(var(--u) * 96); transform: translate(-50%, -50%); pointer-events: none; background: var(--fx-nadir) 0 0 / 800% 100% no-repeat; mix-blend-mode: screen; opacity: .6; animation: p35fx-serit 1400ms steps(8, jump-none) infinite; }
+html.fxui #modal .box.p25bres.p25r .p25r-card.es:has(.loot)::after { content: ''; position: absolute; left: 50%; top: 42%; width: calc(var(--u) * 96); height: calc(var(--u) * 96); transform: translate(-50%, -50%); pointer-events: none; background: var(--fx-nadir) 0 0 / 800% 100% no-repeat; mix-blend-mode: screen; opacity: .6; animation: p35fx-serit 1400ms steps(8, jump-none) infinite; }
 html.fxui.motion-less #modal .box.p25bres .p25r-arma::before, html.fxui.motion-less #modal .box.p25bres .p25b.on::after, html.fxui.motion-less #modal .box.p25bres .p25r-card.es::after,
 html.fxui.p33-pil #modal .box.p25bres .p25r-card.es::after { animation: none !important; }
 html.fxui.motion-less #modal .box.p25bres .p25b.on::after, html.fxui.motion-less #modal .box.p25bres .p25r-card.es::after { display: none; }
@@ -156,3 +156,9 @@ html.v13.p35[data-faction][data-faction] #win#win .ors-wrap .ors-btns .ors-pair 
 html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns .btn::before { content: none !important; }
 html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns > .btn:first-child { border-image: var(--v13-buton-birincil) 50% 88 fill / 22px 20px stretch !important; color: #fff4d8 !important; }
 html.v13.p35[data-faction][data-faction] #win .ors-wrap .ors-btns .btn:disabled { border-image: var(--v13-buton-devre-disi) 50% 44 fill / 22px 12px stretch !important; }
+
+/* ===== 13. Savaş Sonucu: 3+ ganimet — plakanın iç alanında kayan liste (satır kırpılmaz, plaka dışına taşmaz) ===== */
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot { display: flex !important; flex-direction: column; gap: 2px; width: 100%; max-height: 62px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; padding: 0 6px; box-sizing: border-box; touch-action: pan-y; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot::-webkit-scrollbar { display: none; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot > * { flex: 0 0 19px; min-height: 19px; max-height: 19px; display: flex; align-items: center; gap: 4px; margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 19px; }
+html.v13ek[data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot:has(> :nth-child(4)) { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }

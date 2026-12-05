@@ -1,10 +1,11 @@
 // V51 B3 — P35 V13 arayüz kiti yükleyicisi. Parçalar img/p35/v13-*.bin içinde (tools/p35/v13_paketle.mjs);
 // burada Blob URL'ye çevrilip --v13-<anahtar> CSS değişkeni olarak yazılır (css/p35-v13.css bunları kullanır).
 // Sıra: etkin halk + ortak (html.v13) → boşta "ek" (html.v13ek). Yüklenemezse eski P35 kiti görünür kalır.
-// Kapatma: dd_v13='0' / ?v13=0 (ya da P35 kapalıysa).
+// Kapatma: dd_v13='0' / ?v13=0, dd_p35='0' / ?p35=0.
 import { V13 } from './p35-v13-dizin.js';
 const root = document.documentElement, URLS = new Map(), bekleyen = new Map();
-const kapali = (() => { try { return localStorage.getItem('dd_v13') === '0' || /[?&]v13=0/.test(location.search) || !root.classList.contains('p35'); } catch { return false; } })();
+// Bayraklar doğrudan okunur (html.p35 sınıfının bu modülden önce/sonra atanmasına bağlı değildir): V13 ya da P35 kapalıysa eski kit kalır
+const kapali = (() => { try { return localStorage.getItem('dd_v13') === '0' || localStorage.getItem('dd_p35') === '0' || /[?&](v13|p35)=0(&|$)/.test(location.search); } catch { return false; } })();
 function paket(p) {
   if (!bekleyen.has(p)) bekleyen.set(p, fetch(V13[p].u).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.arrayBuffer(); }).then(b => {
     for (const [k, o, n] of V13[p].v) URLS.set(p + ':' + k, URL.createObjectURL(new Blob([new Uint8Array(b, o, n)], { type: 'image/webp' })));
