@@ -1,0 +1,247 @@
+{
+  "count": 24,
+  "total_png_bytes": 3513351,
+  "total_webp_bytes": 488554,
+  "records": [
+    {
+      "png": "Ortak_kader_carki_disk.png",
+      "png_sha256": "43c681d8fd061b95c831b0f78d78cdc97e6b4ae1c5b17f8f48961fe573862b5d",
+      "png_bytes": 453909,
+      "webp": "img/p35/b3/d2/Ortak_kader_carki_disk.webp",
+      "webp_sha256": "28a5e11338f32f79270034aabc6408c80b2dc6cd7ca2c09a4d9b49d3bdb7460c",
+      "webp_bytes": 79346,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "png": "Ortak_kader_carki_ibresi.png",
+      "png_sha256": "2847eefb04cdb3e2ba36139bec8231a6adf93ab8028c0b6f7c5483aa26ef5ec4",
+      "png_bytes": 9040,
+      "webp": "img/p35/b3/d2/Ortak_kader_carki_ibresi.webp",
+      "webp_sha256": "ad36a6300be2b3f931bd14eaf1a4caffed4ecc83c864e6273f154f15493fa2df",
+      "webp_bytes": 3160,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "png": "Ortak_yetenek_dugum_aktif_v2.png",
+      "png_sha256": "e8efe577577d7dd5f214e5dc83e76b1a7c914ebe57bba90cb35b191570faa56e",
+      "png_bytes": 10017,
+      "webp": "img/p35/b3/d2/Ortak_yetenek_dugum_aktif_v2.webp",
+      "webp_sha256": "23dfa6e8dc3c9bf97704cea4278850d3540151f75f7836f2cbe0d58d6b2ca8ab",
+      "webp_bytes": 2284,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "png": "Ortak_yetenek_dugum_kilitli_v2.png",
+      "png_sha256": "44ed4f8f76a5afa6bcbba3b778be946b66257ee4bc6149a86ecd81f028d6c6d7",
+      "png_bytes": 8910,
+      "webp": "img/p35/b3/d2/Ortak_yetenek_dugum_kilitli_v2.webp",
+      "webp_sha256": "efe8c8dfac883c473c0c9f58f4257437f3f734c0b1ebc50086fa046da886249a",
+      "webp_bytes": 1780,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "png": "Ortak_pve_boss_dugum_cerceve.png",
+      "png_sha256": "b4e5244f7ce18baf7bf4a690ecb9a04dc6342e32eefdd0b7ebe476b99d88ba89",
+      "png_bytes": 36930,
+      "webp": "img/p35/b3/d2/Ortak_pve_boss_dugum_cerceve.webp",
+      "webp_sha256": "22f2893a8e085acdb2fa86193efa9d2128e2059c71925365f123f77b364d101f",
+      "webp_bytes": 11296,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "png": "Ortak_diyalog_kutusu_9slice.png",
+      "png_sha256": "b564b62bf198e1a80fddbe605e585eb36b1680633634e82384f3987c4350163a",
+      "png_bytes": 1821,
+      "webp": "img/p35/b3/d2/Ortak_diyalog_kutusu_9slice.webp",
+      "webp_sha256": "3d402781e207f1f21992ccb9d545707869eea75406875337e7de5efef8a85804",
+      "webp_bytes": 2570,
+      "width": 640,
+      "height": 200
+    },
+    {
+      "png": "Ortak_diyar_haritasi_cerceve_seffaf.png",
+      "png_sha256": "e66c6cd3f71f8b614ed5c3d0c4f64306ac9a278573236088e6d36b6214c8bbed",
+      "png_bytes": 441226,
+      "webp": "img/p35/b3/d2/Ortak_diyar_haritasi_cerceve_seffaf.webp",
+      "webp_sha256": "0c24d81e8671064c62cf0401c5b1d5b63940f732bdb46fa42c5d5b66b5e686e8",
+      "webp_bytes": 67068,
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "png": "Ortak_harita_isaret_catisma.png",
+      "png_sha256": "fcfb6ddbc218917f22e2ad848ed03ded0b4103b6f8f47bb9c69d33bfa0f4460f",
+      "png_bytes": 30531,
+      "webp": "img/p35/b3/d2/Ortak_harita_isaret_catisma.webp",
+      "webp_sha256": "705fbc6071d49ebdab4bc4c96a592f2ce8c11c0796e65e317737ee9a647546ee",
+      "webp_bytes": 7954,
+      "width": 144,
+      "height": 160
+    },
+    {
+      "png": "Ortak_harita_isaret_elentha.png",
+      "png_sha256": "a5c7375a484eb7fd680988a0fdda1f698b48ce42c5ac96f8ebe20506f61f5c50",
+      "png_bytes": 21722,
+      "webp": "img/p35/b3/d2/Ortak_harita_isaret_elentha.webp",
+      "webp_sha256": "ad091dbea4966215cddfd8395170abbdd13bdc3745cb82d3e70a80762f4aedc3",
+      "webp_bytes": 5686,
+      "width": 128,
+      "height": 160
+    },
+    {
+      "png": "Ortak_harita_isaret_kragmir.png",
+      "png_sha256": "e06385a897467db9f0612412019858aa1a817181b12284a70a290af8b5a1e697",
+      "png_bytes": 23356,
+      "webp": "img/p35/b3/d2/Ortak_harita_isaret_kragmir.webp",
+      "webp_sha256": "83e9029732ec5be8c5dd5ed0cb9325b9b5acc4f1b53a3030a0a5d39b00eae4a7",
+      "webp_bytes": 5494,
+      "width": 128,
+      "height": 160
+    },
+    {
+      "png": "Ortak_posta_parsomen_v2.png",
+      "png_sha256": "4cfad4612310f8c3c90c2c624170611642b6d8b17c6d51862dfcdf393c904b7b",
+      "png_bytes": 209320,
+      "webp": "img/p35/b3/d2/Ortak_posta_parsomen_v2.webp",
+      "webp_sha256": "b75d5430d83f033c0e3a53a5416d229abf6d3533b570a7df237f720614a3a700",
+      "webp_bytes": 18190,
+      "width": 349,
+      "height": 509
+    },
+    {
+      "png": "Ortak_posta_muhur_ikon.png",
+      "png_sha256": "392cc4604a61d1c40d8fc71846d473ac2771fdc8478280e28777ffd2c4f65219",
+      "png_bytes": 52250,
+      "webp": "img/p35/b3/d2/Ortak_posta_muhur_ikon.webp",
+      "webp_sha256": "cb0a99a1bd8afade915e5048b01d37c82eab7fd1e373799aa637b283feefb7ea",
+      "webp_bytes": 10152,
+      "width": 192,
+      "height": 192
+    },
+    {
+      "png": "Ortak_rehber_parsomen_v2.png",
+      "png_sha256": "1830e45de3def721209374106bbceb04dd0c3faab4d2802c94c87bf60967fcdc",
+      "png_bytes": 399346,
+      "webp": "img/p35/b3/d2/Ortak_rehber_parsomen_v2.webp",
+      "webp_sha256": "28b44a19e2c1c65e99d2a7a337eabf5a8ea68ad3cdfb9361f27d895864f06368",
+      "webp_bytes": 31914,
+      "width": 699,
+      "height": 484
+    },
+    {
+      "png": "Elentha_savas_portre_hud.png",
+      "png_sha256": "d30bd44661ab0adbd2ac4d7b43d841c42afac1831c9478eade27590e2bee11dd",
+      "png_bytes": 218549,
+      "webp": "img/p35/b3/d2/Elentha_savas_portre_hud.webp",
+      "webp_sha256": "02283bdc135f9b632768f133c9aa7901d99399ba317f257b3f8ac2ca40d05308",
+      "webp_bytes": 25782,
+      "width": 629,
+      "height": 252
+    },
+    {
+      "png": "Kragmir_savas_portre_hud.png",
+      "png_sha256": "4d180d3bcf2d8b387c614aca0052d85b4842a3443db902fc33d31681bac39123",
+      "png_bytes": 239343,
+      "webp": "img/p35/b3/d2/Kragmir_savas_portre_hud.webp",
+      "webp_sha256": "a0e4b51c0a94071ca9028c270cc91df5478151e12a76e46f35359743dfede5ea",
+      "webp_bytes": 30436,
+      "width": 647,
+      "height": 273
+    },
+    {
+      "png": "Elentha_yetenek_seridi_9slice_v2.png",
+      "png_sha256": "2a2b8c74a4bf85b6b0a183cf88e76bb0de9c82358c82399a1345fa31ca9d7696",
+      "png_bytes": 105104,
+      "webp": "img/p35/b3/d2/Elentha_yetenek_seridi_9slice_v2.webp",
+      "webp_sha256": "0a6cfa998c67f4c6f3103c529535c3ae1f57a7828455b9a29c9887239ab12d06",
+      "webp_bytes": 9324,
+      "width": 641,
+      "height": 135
+    },
+    {
+      "png": "Kragmir_yetenek_seridi_9slice_v2.png",
+      "png_sha256": "1388957146f9074a5b61653881fabd014583a7528bb52b37eeb32d66d3b0ec45",
+      "png_bytes": 145271,
+      "webp": "img/p35/b3/d2/Kragmir_yetenek_seridi_9slice_v2.webp",
+      "webp_sha256": "bd5a3e8e8c8f431aa6140f49b16e56681c7443eaab5f7fc53299eea303269909",
+      "webp_bytes": 17874,
+      "width": 676,
+      "height": 170
+    },
+    {
+      "png": "Ortak_savas_dalga_rozeti.png",
+      "png_sha256": "34bcc2baeabcc04c0378c7803a82276aa068f7a3b49a96a5d2a3f54072b0939c",
+      "png_bytes": 204653,
+      "webp": "img/p35/b3/d2/Ortak_savas_dalga_rozeti.webp",
+      "webp_sha256": "4d9633aca2edbe07a4f674bf0e6ad31384f55358069c6bfd269ee9ab07e91317",
+      "webp_bytes": 27550,
+      "width": 730,
+      "height": 226
+    },
+    {
+      "png": "Ortak_vs_arma_yazisiz_taban.png",
+      "png_sha256": "07708ba7ebb811d54a474434b9ac246ed41466d352affbc4c9fb5c2707246434",
+      "png_bytes": 343269,
+      "webp": "img/p35/b3/d2/Ortak_vs_arma_yazisiz_taban.webp",
+      "webp_sha256": "98a3093e5a0f290dda7b26a0efb8ae61a817684f80f40af2cd88f52c5d82e057",
+      "webp_bytes": 82758,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "png": "Ortak_vs_yazi_plakasi.png",
+      "png_sha256": "266e1fbc8008a3e9e3402253471fa1ef2bfd97b5de2059efcbf1e63923891f81",
+      "png_bytes": 85002,
+      "webp": "img/p35/b3/d2/Ortak_vs_yazi_plakasi.webp",
+      "webp_sha256": "cf0941e4a7b628ccc696e8897e62f96c18c867b7195c1074552a2bced6532dd4",
+      "webp_bytes": 14644,
+      "width": 256,
+      "height": 256
+    },
+    {
+      "png": "Ortak_sunucu_paneli_9slice_v2.png",
+      "png_sha256": "0f0343c543cbe5f5d00c2675d52ef5fafa6bd51ef4d0fd40b871ccc7907db28d",
+      "png_bytes": 271632,
+      "webp": "img/p35/b3/d2/Ortak_sunucu_paneli_9slice_v2.webp",
+      "webp_sha256": "6bb438d6bdca58836701d3bd226eb3d63dafa576cdea82b224a2bc871d65b224",
+      "webp_bytes": 15680,
+      "width": 528,
+      "height": 717
+    },
+    {
+      "png": "Ortak_sunucu_satir_normal.png",
+      "png_sha256": "d7c9c6128b23ea90d9e1a4b957e9b3afcd909adbe571831defbe87ddfd8b2890",
+      "png_bytes": 80637,
+      "webp": "img/p35/b3/d2/Ortak_sunucu_satir_normal.webp",
+      "webp_sha256": "22042b41ccf0ea4cd38cb0c7d663575e595bde93ca64aa5c6643b211dcea04b8",
+      "webp_bytes": 5536,
+      "width": 727,
+      "height": 131
+    },
+    {
+      "png": "Ortak_sunucu_satir_secili.png",
+      "png_sha256": "f8a65a3ccbbac7073a120335449c696601bebd1af1a820eefe9ad3fcd3f254a8",
+      "png_bytes": 92478,
+      "webp": "img/p35/b3/d2/Ortak_sunucu_satir_secili.webp",
+      "webp_sha256": "e68f388f367a303958dea57d29c3cddb6ed4ee78a79943f0c35988b7dd973270",
+      "webp_bytes": 6906,
+      "width": 727,
+      "height": 130
+    },
+    {
+      "png": "Ortak_dil_secici_rozet.png",
+      "png_sha256": "81e73320ab9103edd8f8334ef14e404023da85ac725d6e4837836a7e78f7c166",
+      "png_bytes": 29035,
+      "webp": "img/p35/b3/d2/Ortak_dil_secici_rozet.webp",
+      "webp_sha256": "3944c813c2874ce5b8b547a1b7f372699269a292ba3964ff3a84b15fc58fe5e6",
+      "webp_bytes": 5170,
+      "width": 227,
+      "height": 84
+    }
+  ]
+}

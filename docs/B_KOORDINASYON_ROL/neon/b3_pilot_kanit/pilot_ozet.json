@@ -1,0 +1,152 @@
+{
+  "tarih": "2026-12-04T12:12:13.088Z",
+  "allOk": true,
+  "results": [
+    {
+      "race": "sancak",
+      "W": 880,
+      "H": 406,
+      "ok": true,
+      "errs": [],
+      "han": {
+        "cards": 4,
+        "minBtn": 44,
+        "hasInterior": true,
+        "hasEye": true,
+        "panelSlice": "42 fill",
+        "ok": true
+      },
+      "pazar": {
+        "tabs": 7,
+        "minTab": 44,
+        "xMin": 44,
+        "noInterior": true,
+        "ok": true
+      },
+      "karakter": {
+        "slots": 13,
+        "xMin": 44,
+        "ok": true
+      },
+      "yetenek": {
+        "nodes": 28,
+        "minNode": 44,
+        "hasV2Asset": true,
+        "ok": true
+      },
+      "battleStart": null
+    },
+    {
+      "race": "sancak",
+      "W": 667,
+      "H": 375,
+      "ok": true,
+      "errs": [],
+      "han": {
+        "cards": 4,
+        "minBtn": 44,
+        "hasInterior": true,
+        "hasEye": true,
+        "panelSlice": "42 fill",
+        "ok": true
+      },
+      "pazar": {
+        "tabs": 7,
+        "minTab": 44,
+        "xMin": 44,
+        "noInterior": true,
+        "ok": true
+      },
+      "karakter": {
+        "slots": 13,
+        "xMin": 44,
+        "ok": true
+      },
+      "yetenek": {
+        "nodes": 28,
+        "minNode": 44,
+        "hasV2Asset": true,
+        "ok": true
+      },
+      "battleStart": {
+        "sawBopen": true,
+        "sawBanner": true,
+        "maxOverlap": 0,
+        "ok": true
+      }
+    },
+    {
+      "race": "ocak",
+      "W": 880,
+      "H": 406,
+      "ok": true,
+      "errs": [],
+      "han": {
+        "cards": 4,
+        "minBtn": 44,
+        "hasInterior": true,
+        "hasEye": true,
+        "panelSlice": "42 fill",
+        "ok": true
+      },
+      "pazar": {
+        "tabs": 7,
+        "minTab": 44,
+        "xMin": 44,
+        "noInterior": true,
+        "ok": true
+      },
+      "karakter": {
+        "slots": 13,
+        "xMin": 44,
+        "ok": true
+      },
+      "yetenek": {
+        "nodes": 28,
+        "minNode": 44,
+        "hasV2Asset": true,
+        "ok": true
+      },
+      "battleStart": null
+    },
+    {
+      "race": "ocak",
+      "W": 667,
+      "H": 375,
+      "ok": true,
+      "errs": [],
+      "han": {
+        "cards": 4,
+        "minBtn": 44,
+        "hasInterior": true,
+        "hasEye": true,
+        "panelSlice": "42 fill",
+        "ok": true
+      },
+      "pazar": {
+        "tabs": 7,
+        "minTab": 44,
+        "xMin": 44,
+        "noInterior": true,
+        "ok": true
+      },
+      "karakter": {
+        "slots": 13,
+        "xMin": 44,
+        "ok": true
+      },
+      "yetenek": {
+        "nodes": 28,
+        "minNode": 44,
+        "hasV2Asset": true,
+        "ok": true
+      },
+      "battleStart": {
+        "sawBopen": true,
+        "sawBanner": true,
+        "maxOverlap": 0,
+        "ok": true
+      }
+    }
+  ]
+}

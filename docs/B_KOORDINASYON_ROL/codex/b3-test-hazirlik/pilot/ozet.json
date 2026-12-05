@@ -1,0 +1,454 @@
+[
+  {
+    "case": {
+      "id": "P35-029",
+      "family": "Han",
+      "wave": 3,
+      "faction": "sancak",
+      "size": "412x915",
+      "language": "en",
+      "state": "base",
+      "kind": "PORTRAIT",
+      "dpr": 1,
+      "history": null
+    },
+    "status": "REVIEW",
+    "inputSha": "8919340fb737b6e05b31c8e43ef4c40aeb07811e51cad3a438c0cbb243916a93",
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": true,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": true,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": true,
+      "viewportRotation": true,
+      "effectiveActionsObserved": true,
+      "realTouchAfterLaunch": true,
+      "trustedTouch": true,
+      "observedLanguage": true,
+      "routeHasComparison": true
+    },
+    "intro": 1,
+    "directory": "P35-029_sancak_412x915_en_base",
+    "priorAttempts": []
+  },
+  {
+    "case": {
+      "id": "P35-066",
+      "family": "Ortak_Yukleme",
+      "wave": 3,
+      "faction": "ocak",
+      "size": "412x915",
+      "language": "en",
+      "state": "special",
+      "kind": "OZEL",
+      "dpr": 1,
+      "history": null
+    },
+    "status": "REVIEW",
+    "inputSha": "439eb59f3861b9036f757dcb359504ff76d5e95c0708e55b46625f1559f47b2b",
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": true,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": true,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false,
+      "viewportRotation": true,
+      "effectiveActionsObserved": true,
+      "realTouchAfterLaunch": false,
+      "trustedTouch": false,
+      "observedLanguage": false,
+      "routeHasComparison": true
+    },
+    "intro": 0,
+    "directory": "P35-066_ocak_412x915_en_special",
+    "priorAttempts": []
+  },
+  {
+    "case": {
+      "id": "P35-076",
+      "family": "Posta",
+      "wave": 3,
+      "faction": "ocak",
+      "size": "880x406",
+      "language": "tr",
+      "state": "special",
+      "kind": "OZEL",
+      "dpr": 1,
+      "history": null
+    },
+    "status": "REVIEW",
+    "inputSha": "93f456556eb208ee57ddf76feffd1a2f6d26a63c5e4f6d7de9e7061e06e27ab0",
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": false,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": false,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false,
+      "viewportRotation": true,
+      "effectiveActionsObserved": true,
+      "realTouchAfterLaunch": true,
+      "trustedTouch": true,
+      "observedLanguage": true,
+      "routeHasComparison": true
+    },
+    "intro": 1,
+    "directory": "P35-076_ocak_880x406_tr_special",
+    "priorAttempts": []
+  },
+  {
+    "case": {
+      "id": "P35-085",
+      "family": "Savas_Ici_Minimum_HUD",
+      "wave": 2,
+      "faction": "sancak",
+      "size": "667x375",
+      "language": "tr",
+      "state": "base",
+      "kind": "TEMEL",
+      "dpr": 1,
+      "history": null
+    },
+    "status": "REVIEW",
+    "inputSha": "f27a1acc2ee9d7027d3b2683afaecea1ecbd3c09fdecaee927ed3a6b6503195b",
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": false,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": false,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false,
+      "battleOpeningOverlap": true,
+      "viewportRotation": true,
+      "effectiveActionsObserved": true,
+      "realTouchAfterLaunch": true,
+      "trustedTouch": true,
+      "observedLanguage": true,
+      "routeHasComparison": true
+    },
+    "intro": 1,
+    "directory": "P35-085_sancak_667x375_tr_base",
+    "priorAttempts": [
+      {
+        "inputSha": "afcb4dc9ef70f77ab8f172397f55f5449eadfe47730b8171bdbec29dcbe5ef24",
+        "exception": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#modal [data-a=\"vsStart\"]').visible().first() to be visible\u001b[22m\n\n    at wait (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:12:70)\n    at tap (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:14:11)\n    at Object.battle (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:125:11)\n    at async openScreen (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:62:27)\n    at async run (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:170:14)\n    at async file:///workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:237:15",
+        "steps": [
+          {
+            "type": "touch",
+            "selector": ".sv-go",
+            "x": 333.5,
+            "y": 354.640625,
+            "hit": true,
+            "at": 3735,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 333.5,
+                "y": 354.640625,
+                "at": 3826
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "#tkenter",
+            "x": 571,
+            "y": 344,
+            "hit": true,
+            "at": 5005,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 571,
+                "y": 344,
+                "action": {
+                  "a": "tkEnter"
+                },
+                "at": 5501
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "#hud [data-a=\"savas\"]",
+            "x": 596,
+            "y": 328.390625,
+            "hit": true,
+            "at": 6897,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 596,
+                "y": 328.390625,
+                "action": {
+                  "a": "savas"
+                },
+                "at": 7219
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "#modal [data-a=\"svGo\"]",
+            "x": 230.5,
+            "y": 159.5,
+            "hit": true,
+            "at": 8174,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 230.5,
+                "y": 159.5,
+                "action": {
+                  "a": "svGo"
+                },
+                "at": 8243
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "[data-a=\"stage\"][data-id=\"1-1\"]:not(.lock)",
+            "x": 203.15625,
+            "y": 270,
+            "hit": true,
+            "at": 9561,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 203.15625,
+                "y": 270,
+                "action": {
+                  "a": "stage",
+                  "id": "1-1",
+                  "t": "0"
+                },
+                "at": 10408
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "inputSha": "749c698d4be6e0f674e9cbce98738ecd5f4e3470cae3093e0dfd243abdd79b2c",
+        "exception": "locator.scrollIntoViewIfNeeded: Element is not attached to the DOM\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n\n    at tap (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:15:18)\n    at async Object.battle (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:90:5)\n    at async openScreen (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:62:27)\n    at async run (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:168:14)\n    at async file:///workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:235:15",
+        "steps": [
+          {
+            "type": "touch",
+            "selector": ".sv-go",
+            "x": 333.5,
+            "y": 346.640625,
+            "hit": true,
+            "disabled": false,
+            "at": 3744,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 333.5,
+                "y": 346.640625,
+                "at": 3750
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "#tkenter",
+            "x": 558.8908538818359,
+            "y": 344,
+            "hit": true,
+            "disabled": false,
+            "at": 4601,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 558.890869140625,
+                "y": 344,
+                "action": {
+                  "a": "tkEnter"
+                },
+                "at": 4709
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "id": "P35-107",
+      "family": "Yetenekler_Agac",
+      "wave": 2,
+      "faction": "sancak",
+      "size": "667x375",
+      "language": "en",
+      "state": "special",
+      "kind": "OZEL",
+      "dpr": 1,
+      "history": null
+    },
+    "status": "REVIEW",
+    "inputSha": "972bca92a4d80f8383f7ee074515c13a302293c12e04a852f74444c13f946d11",
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": false,
+      "mandatoryTargetsClipped": false,
+      "relevantTextUncut": false,
+      "actionOverlap": false,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false,
+      "viewportRotation": true,
+      "effectiveActionsObserved": true,
+      "realTouchAfterLaunch": true,
+      "trustedTouch": true,
+      "observedLanguage": true,
+      "routeHasComparison": true
+    },
+    "intro": 1,
+    "directory": "P35-107_sancak_667x375_en_special",
+    "priorAttempts": [
+      {
+        "inputSha": "2d3666c4e44f426ce240c9e7570010795bb3cb6e06746bdd52b9f5479a20bed2",
+        "exception": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#win .node:not(.lock)[data-a=\"skill\"]').visible().first() to be visible\u001b[22m\n\n    at wait (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:12:70)\n    at Object.tap (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:14:24)\n    at openScreen (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:83:18)\n    at async run (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:168:14)\n    at async file:///workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:235:15",
+        "steps": [
+          {
+            "type": "touch",
+            "selector": ".sv-go",
+            "x": 333.5,
+            "y": 346.640625,
+            "hit": true,
+            "disabled": false,
+            "at": 3965,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 333.5,
+                "y": 346.640625,
+                "at": 3970
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "#tkenter",
+            "x": 553.8359985351562,
+            "y": 344,
+            "hit": true,
+            "disabled": false,
+            "at": 4917,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 553.8359985351562,
+                "y": 344,
+                "action": {
+                  "a": "tkEnter"
+                },
+                "at": 5076
+              }
+            ]
+          },
+          {
+            "type": "state-setup",
+            "action": "party",
+            "args": {
+              "tab": "skill"
+            }
+          },
+          {
+            "type": "touch",
+            "selector": "#win [data-a=\"skv\"][data-id=\"tree\"]",
+            "x": 83.0546875,
+            "y": 257.390625,
+            "hit": true,
+            "disabled": false,
+            "at": 7968,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 83.0546875,
+                "y": 257.390625,
+                "action": {
+                  "a": "skv",
+                  "id": "tree"
+                },
+                "at": 8032
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "inputSha": "9afd81c6fe53359b42a5343615a7f1bca32b585a5f400939db03f5390e7b8a0f",
+        "exception": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#win [data-a=\"ytSel\"], #win .node[data-a=\"skill\"]').visible().first() to be visible\u001b[22m\n\n    at Object.wait (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/browser-flow.mjs:12:70)\n    at openScreen (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:76:29)\n    at async run (/workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:170:14)\n    at async file:///workspace/korant-b3-hazirlik/docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/run.mjs:237:15",
+        "steps": [
+          {
+            "type": "touch",
+            "selector": ".sv-go",
+            "x": 333.5,
+            "y": 346.640625,
+            "hit": true,
+            "at": 3833,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 333.5,
+                "y": 346.640625,
+                "at": 3841
+              }
+            ]
+          },
+          {
+            "type": "touch",
+            "selector": "#tkenter",
+            "x": 571,
+            "y": 344,
+            "hit": true,
+            "at": 4369,
+            "events": [
+              {
+                "trusted": true,
+                "pointerType": "touch",
+                "x": 571,
+                "y": 344,
+                "action": {
+                  "a": "tkEnter"
+                },
+                "at": 4567
+              }
+            ]
+          },
+          {
+            "type": "state-setup",
+            "action": "party",
+            "args": {
+              "tab": "skill"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

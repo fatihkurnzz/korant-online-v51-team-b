@@ -1,0 +1,1435 @@
+{
+  "input": {
+    "cell": {
+      "id": "P35-085",
+      "family": "Savas_Ici_Minimum_HUD",
+      "wave": 2,
+      "faction": "sancak",
+      "size": "667x375",
+      "language": "tr",
+      "state": "base",
+      "kind": "TEMEL",
+      "dpr": 1,
+      "history": null
+    },
+    "route": {
+      "battle": "hud",
+      "root": "#battleUI:not([hidden])",
+      "marker": "#bwave",
+      "fixture": "win"
+    },
+    "mode": "PILOT",
+    "av": false,
+    "avSeconds": 0,
+    "candidate": "2b09488ebbae855ccb7f0b495e5de31b09daec01",
+    "sourceTree": "0a78302ad301b5aeda7c78d28c68ee616074c6c0",
+    "publication": "da0efcc65d3353d82f4f75af5199363b7b2b4908261f626f3cf513f78aad9246",
+    "fixture": "573a60e70ee8300f0f2f857fe8f9cf02281a265fa5a8795fba1e2e8e1cbb3c45",
+    "runtime": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "binary": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "platform": "linux",
+      "arch": "x64",
+      "chromium": "156.0.8078.79"
+    },
+    "code": {
+      "av.mjs": "53920623845f59f0f4d21e21e6ee953eeaa17c836e3971195b451db48f776038",
+      "browser-flow.mjs": "1c1af5b81a7e1c78bfea5f1543347ff589552c3f1b9dea3ed4cb9b5c20593f49",
+      "fixtures.mjs": "2236aae1e36208e3e483453e8cd16d88ce44c0de233fcfb16650e626e24d4c41",
+      "ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9",
+      "kapsam.json": "8551105130c08bded65ec1b57b7f91686bb351734a021c7a4e1942309c06d9a3",
+      "measure.mjs": "59a09b4c2b06f2fde5b3a2b78e1b7328cc10a1be3c2040c2d3ef4c65830af307",
+      "routes.mjs": "40f67468e8b14971dd8af421f10971e81d659fb1ed761c34f8f2f7c5362277c1",
+      "run.mjs": "c0ad3327a04af6eeaea2b3c5b1eb09a1993d95c19a04828b6ff52dbca3e19283",
+      "transport.mjs": "8815c0c57f506757b1a589109532be6ca74965144f61f17d2a91eaf3aa6c817b",
+      "upstream/dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "upstream/geometry.cjs": "63e87619f9a984591d45db1fa233c0708b6bae06bee4d40ebc5b5db07c634e89"
+    }
+  },
+  "inputSha": "f27a1acc2ee9d7027d3b2683afaecea1ecbd3c09fdecaee927ed3a6b6503195b",
+  "checks": {
+    "portraitNegative": true,
+    "hitArea44": false,
+    "mandatoryTargetsClipped": true,
+    "relevantTextUncut": false,
+    "actionOverlap": true,
+    "imagesLoaded": true,
+    "scrollResponded": true,
+    "languageNeedsReview": false,
+    "battleOpeningOverlap": true,
+    "viewportRotation": true,
+    "effectiveActionsObserved": true,
+    "realTouchAfterLaunch": true,
+    "trustedTouch": true,
+    "observedLanguage": true,
+    "routeHasComparison": true
+  },
+  "steps": [
+    {
+      "type": "touch",
+      "selector": ".sv-go",
+      "x": 333.5,
+      "y": 350.7324523925781,
+      "hit": true,
+      "at": 3633,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 333.5,
+          "y": 350.7324523925781,
+          "at": 3662
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#tkenter",
+      "x": 571,
+      "y": 344,
+      "hit": true,
+      "at": 4431,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 571,
+          "y": 344,
+          "action": {
+            "a": "tkEnter"
+          },
+          "at": 4589
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#hud [data-a=\"savas\"]",
+      "x": 596,
+      "y": 328.390625,
+      "hit": true,
+      "at": 5793,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 596,
+          "y": 328.390625,
+          "action": {
+            "a": "savas"
+          },
+          "at": 6012
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#modal [data-a=\"svGo\"]",
+      "x": 230.5,
+      "y": 159.5,
+      "hit": true,
+      "at": 6868,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 230.5,
+          "y": 159.5,
+          "action": {
+            "a": "svGo"
+          },
+          "at": 6893
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "[data-a=\"stage\"][data-id=\"1-1\"]:not(.lock)",
+      "x": 203.15625,
+      "y": 270,
+      "hit": true,
+      "at": 8632,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 203.15625,
+          "y": 270,
+          "action": {
+            "a": "stage",
+            "id": "1-1",
+            "t": "0"
+          },
+          "at": 10360
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "[data-a=\"vsStart\"]",
+      "x": 533.65625,
+      "y": 324,
+      "hit": true,
+      "at": 11665,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 533.65625,
+          "y": 324,
+          "action": {
+            "a": "vsStart"
+          },
+          "at": 11725
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "assets": {
+    "/index.html": {
+      "status": 200,
+      "sha256": "6fd124bb9d6c4fa9c9395e09c4dacf5eefc48b5302cc6df6feb3f55c3721d88f"
+    },
+    "/css/pk-stil-2e783a9591.css": {
+      "status": 200,
+      "sha256": "2e783a9591e4748db71d5dbe2bf3fda3ca501e7f5837f7f1340035da3c184e3c"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    },
+    "/js/p23-giris-png.js": {
+      "status": 200,
+      "sha256": "11b874b4dc0c857f1c643d21f265740d325368ddb62d78ebdcf98cde6771cdb5"
+    },
+    "/js/p23-anaekran-png.js": {
+      "status": 200,
+      "sha256": "bb4bf222fc2e7641ef35877cf9fbdceac1f5d989c7aacffc975e23f7c053e875"
+    },
+    "/js/hub2d-grafik5-veri.js": {
+      "status": 200,
+      "sha256": "9b5dd0533f87b7cb714e86c3b86f19d6f59b60d53c5c9a5aaf9a0c87ebac44ab"
+    },
+    "/vendor/three/build/three.module.min.js": {
+      "status": 200,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    "/js/pk-oyun-3a74461a7f.js": {
+      "status": 200,
+      "sha256": "3a74461a7f4154dcd467867c52324c470738bf2f0eb7e618568c824966d99578"
+    },
+    "/js/amblem-glif-png.js": {
+      "status": 200,
+      "sha256": "294fa16e603ed1fcef6cfc020c9ffdc82b18b9fb536a643009d37f5a3cad1672"
+    },
+    "/css/pk-karakter-87dfed2f6d.css": {
+      "status": 200,
+      "sha256": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d"
+    },
+    "/img/ik/kar/sancak.warrior.f.webp": {
+      "status": 200,
+      "sha256": "9f08d6f7e728967b4c80410783e0efa489d3632a39dd608c760e7879a0dc5131"
+    },
+    "/img/ik/kar/yuz.sancak.f.0.webp": {
+      "status": 200,
+      "sha256": "d137d7812a1012b78061b9d4556d51a004249fcde1faa262bbf80cb1d96ee1dd"
+    },
+    "/img/ik/kar/yuz.sancak.f.1.webp": {
+      "status": 200,
+      "sha256": "1514c7e759defa86945c094a1876efe046771b2c6bbdb26b43cdba0c0dab62ec"
+    },
+    "/img/ik/kar/yuz.sancak.f.2.webp": {
+      "status": 200,
+      "sha256": "527c06132988a464e3d4304ecdfaa9e07b14aa3aba3d71c3c09408b2e6645576"
+    },
+    "/img/ik/kar/yuz.sancak.f.3.webp": {
+      "status": 200,
+      "sha256": "c9dd19354bde688da9edb1d73f14449edcfbba4282f0c38808dd8bae538638d7"
+    },
+    "/img/ik/kar/yuz.sancak.f.4.webp": {
+      "status": 200,
+      "sha256": "00daf6f409bf180cba9a7a992433d0dd3fcc007775a38aa5d0fb7706025cffa8"
+    },
+    "/sahneler/karakter_secim_elentha.webp": {
+      "status": 200,
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b"
+    },
+    "/js/p25-a-png.js": {
+      "status": 200,
+      "sha256": "71ffca181155b61afeb1393c61d697bb01f8ca8e0e386af134d513e343aa7685"
+    },
+    "/fonts/cinzel-latin-ext-900-normal.woff2": {
+      "status": 200,
+      "sha256": "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0"
+    },
+    "/fonts/cinzel-latin-900-normal.woff2": {
+      "status": 200,
+      "sha256": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+    },
+    "/img/ik/kar/sancak.rogue.m.webp": {
+      "status": 200,
+      "sha256": "9fa7d17ab511d33dadc360045579b47bc15a7adb1170f3d297c0579737095006"
+    },
+    "/img/ik/kar/yuz.sancak.m.1.webp": {
+      "status": 200,
+      "sha256": "5d44cbfc60f9681cd437984a93b5cb5e4761440a997ece2eaae880efc835da0d"
+    },
+    "/img/portraits.json": {
+      "status": 200,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "/audio/intro.ogg": {
+      "status": 200,
+      "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9"
+    },
+    "/fonts/cinzel-latin-ext-700-normal.woff2": {
+      "status": 200,
+      "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+    },
+    "/audio/v51/amb/amb_elentha_gunduz.ogg": {
+      "status": 200,
+      "sha256": "a06783f6e35773642115180d7651f56b544d41eedff48568765d9b4992e5b519"
+    },
+    "/audio/v51/amb/amb_hava_yagmur.ogg": {
+      "status": 200,
+      "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b"
+    },
+    "/audio/v51/muzik/m01_elentha_baskent.ogg": {
+      "status": 200,
+      "sha256": "b096ad2dade827a1f0836316f232b6342c5cd5d7a73f56541689a9ec422dd1a0"
+    },
+    "/sahneler/baskent_elentha.webp": {
+      "status": 200,
+      "sha256": "7254788313ccad49995d854d2b3563e334f042e7b6d5d41123124955b816171e"
+    },
+    "/img/ik/portre/rogue.sancak.webp": {
+      "status": 200,
+      "sha256": "87240f83f136d19ec946227719efb0d711fb24933ff8c79f61780e1283b397f1"
+    },
+    "/js/p23-sehir2-sancak.js": {
+      "status": 200,
+      "sha256": "f0b855e461e5cab8e2eda7cc493fca6194c62005cc523b5acd34d3e19076196b"
+    },
+    "/js/v51-hud21-sancak.js": {
+      "status": 200,
+      "sha256": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb"
+    },
+    "/js/p34-katman-png.js": {
+      "status": 200,
+      "sha256": "b47ee7440b60016e7a94da6953fdf7eebe8ce702144aaf0fd11f60c6c7cd82ae"
+    },
+    "/fonts/inter-latin-600-normal.woff2": {
+      "status": 200,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "/fonts/inter-latin-ext-800-normal.woff2": {
+      "status": 200,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e"
+    },
+    "/fonts/inter-latin-ext-600-normal.woff2": {
+      "status": 200,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "/img/ik/kd-ortak.bin": {
+      "status": 200,
+      "sha256": "c48f87d8d8f2e5acf13ba5f91e4c3fb3890777d91d7f98ec9f9608043e796d3b"
+    },
+    "/img/ik/kd-sancak.bin": {
+      "status": 200,
+      "sha256": "ad86caff640149409bc55e5a874abbaf9e3031b2ecec80e013b807338b3bf0a6"
+    },
+    "/css/pk-gorsel-6e73246f00.css": {
+      "status": 200,
+      "sha256": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71"
+    },
+    "/img/p35/elentha_panel_frame_9slice.webp": {
+      "status": 200,
+      "sha256": "2e60a200b6b923b8afe6fd539f5d7aaf5806e5b1a56829b842024c544e7a872d"
+    },
+    "/img/p35/btn_close_elentha.webp": {
+      "status": 200,
+      "sha256": "53737287a91a679190f55610c11cdd39fa111fd7eef1d4559edb917d7a77626c"
+    },
+    "/img/p27/card_sefer.webp": {
+      "status": 200,
+      "sha256": "b2a23e8a6c55103c2889c6ec8943ff2628b907dc5f1d22b58c23cec85a103f63"
+    },
+    "/img/p27/card_hizli_av.webp": {
+      "status": 200,
+      "sha256": "a7a13a17fcb872a401a7cf1c049aaca21babaa5b267c9413dde9ef707b40843c"
+    },
+    "/img/p27/card_meydan.webp": {
+      "status": 200,
+      "sha256": "98a8bb2015b2c89db70077bf1cce2c036934d54aba7a444df38584ae416ceeae"
+    },
+    "/img/p27/card_san_divani.webp": {
+      "status": 200,
+      "sha256": "bedae92200a8e99bc0948c8f81a13c342ad486670022888bf414ca3a87392d29"
+    },
+    "/audio/v51/sfx.ogg": {
+      "status": 200,
+      "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8"
+    },
+    "/img/p35/elentha_header_ribbon.webp": {
+      "status": 200,
+      "sha256": "6769b37e8c4f9b4e38b7073f2caf9a31180cfc835768851594d581d40ab37c35"
+    },
+    "/img/p35/tab_elentha_active.webp": {
+      "status": 200,
+      "sha256": "2706ade9922843f42b083c89e8a4e6d0ed4cee98e4423c3ad38ceefe600c7328"
+    },
+    "/img/p35/tab_inactive.webp": {
+      "status": 200,
+      "sha256": "bfc23ba783add095955447916b0e2e6e827096e37e6b5f75c9b7b6025de1ec31"
+    },
+    "/sahneler/diyar_haritasi.webp": {
+      "status": 200,
+      "sha256": "8cce56a4e6ade4c93a29f79fa7a532642b261be23f2796f61e0a39f438d1ced6"
+    },
+    "/img/p35/hud_nameplate_pill.webp": {
+      "status": 200,
+      "sha256": "71011737f6ced255fe68480e12543145ab954e73ebefbf7e57b438dae630e224"
+    },
+    "/js/p26-savas-png.js": {
+      "status": 200,
+      "sha256": "29a7b5abeaf0a7e4a28cfcb549781afe41e6e3bdf9e544aefd7085a9c1e5a218"
+    },
+    "/js/b2d-y1.js": {
+      "status": 200,
+      "sha256": "8273610d523067323383b6fa121c021ef31ded3ea6517a829dd88a8dd483aa54"
+    },
+    "/models/glb-paket.js": {
+      "status": 200,
+      "sha256": "b9196c9c4bebe13278dacce2a86a52ffe8905fde7fac44f861340b37689a7f58"
+    },
+    "/img/p27/vs_bg_ally.webp": {
+      "status": 200,
+      "sha256": "26bfe68458e1bac4cc81fca2acc8df5d9ac97d9721fea39a34179a95f9732dd5"
+    },
+    "/img/ik/p24/k_sancak_card_frame.webp": {
+      "status": 200,
+      "sha256": "a186d926ba3967292cfb999da1e80d2ba2d478f8275a2b5ec64c1d55d1d37a88"
+    },
+    "/img/p27/vs_bg_enemy.webp": {
+      "status": 200,
+      "sha256": "66061e15153dd527a76c2d7b7ad2eba8cc6f0318b74d934613e2eee67dc8e229"
+    },
+    "/img/p35/btn_neutral_secondary.webp": {
+      "status": 200,
+      "sha256": "60f9d2bbbcbff76941c51719ed95831d642934e6be2f23cd78fce4d52a8e3f79"
+    },
+    "/img/p35/btn_elentha_primary.webp": {
+      "status": 200,
+      "sha256": "ad701d39cd7e55d796a496d15a94815c24bbb1ef54fad2233022c8d607ae51f1"
+    },
+    "/img/p27/vs_amblem.webp": {
+      "status": 200,
+      "sha256": "5c4c56d7c5fc0678d03e86751863e2659eb5a6b8d57e62c5ed6d368eb089bda6"
+    },
+    "/sahneler/savas_vahran_ovasi.webp": {
+      "status": 200,
+      "sha256": "3be7d7e6eb8b2ce0a36b68f5e777819e6458f236f39ad8214f8489cdf07949e4"
+    },
+    "/js/b2d-sancak-y.js": {
+      "status": 200,
+      "sha256": "31fb8996fcf8eed52fc551cfd82c81d6d4798175acc5d7efae172a4f9670eba9"
+    },
+    "/js/b2d-sancak-k-suikastci-erkek.js": {
+      "status": 200,
+      "sha256": "e2b34a6f11800d66dabae00cd288623ca67941ee7b46d30e3d20d6378eefe30e"
+    },
+    "/js/b2d-sancak-k-suikastci-kadin.js": {
+      "status": 200,
+      "sha256": "71461d5fe199cc7a8d833d38af99de4bb4393b9231cfcbd40f8fc2826d2510a4"
+    },
+    "/img/ik/p24/k_sancak_anvil_ring.webp": {
+      "status": 200,
+      "sha256": "4de9a68e9578c2847fc6878e5cf9c3e81c584763408c6f1946d0b539da9e46d6"
+    },
+    "/img/ik/gorsel-y-temel.bin": {
+      "status": 200,
+      "sha256": "382de3a339e1e62af915607a42d079689ac654cc4165264bb90928d7f877610b"
+    },
+    "/audio/v51/amb/amb_acik_dunya_kesif.ogg": {
+      "status": 200,
+      "sha256": "18d6b0c51f0e70826e60a70b199e5269b7f34ff33e3335f57d24421e3fc949fd"
+    },
+    "/js/esya-png-veri.js": {
+      "status": 200,
+      "sha256": "7c14b64567376b05720d43eec1d4bc9ec346f70b4fecf47a19affa0356f65015"
+    },
+    "/audio/v51/muzik/m05_pve_farm.ogg": {
+      "status": 200,
+      "sha256": "c37ff931c6dc66429fa186b006a7d185621d241e730dafa479cea64b53732b5e"
+    }
+  },
+  "blockedRequests": [],
+  "opened": {
+    "state": {
+      "ref": "1-1",
+      "before": {
+        "lastStage": "1-1",
+        "lvl": 1,
+        "gold": 500,
+        "xp": 0,
+        "items": [
+          {
+            "id": 1,
+            "b": "w:dagger:0",
+            "p": 1,
+            "nt": 1,
+            "g": 0
+          },
+          {
+            "id": 2,
+            "b": "w:dagger:0",
+            "p": 1,
+            "nt": 1,
+            "g": 0
+          }
+        ],
+        "stats": {
+          "battles": 0,
+          "wins": 0,
+          "upOk": 0,
+          "upFail": 0,
+          "rejected": 0
+        },
+        "battle": null
+      },
+      "active": {
+        "lastStage": "1-1",
+        "lvl": 1,
+        "gold": 500,
+        "xp": 0,
+        "items": [
+          {
+            "id": 1,
+            "b": "w:dagger:0",
+            "p": 1,
+            "nt": 1,
+            "g": 0
+          },
+          {
+            "id": 2,
+            "b": "w:dagger:0",
+            "p": 1,
+            "nt": 1,
+            "g": 0
+          }
+        ],
+        "stats": {
+          "battles": 1,
+          "wins": 0,
+          "upOk": 0,
+          "upFail": 0,
+          "rejected": 0
+        },
+        "battle": {
+          "id": 1,
+          "mode": "stage",
+          "ref": "1-1",
+          "seed": 2270657053,
+          "party": [
+            {
+              "key": "h0",
+              "cls": "rogue",
+              "specPath": null,
+              "name": "Dalga Bir",
+              "lvl": 1,
+              "weak": null,
+              "ccRes": 0,
+              "maxHp": 359,
+              "atk": 52,
+              "mag": 0,
+              "def": 15,
+              "fire": 0,
+              "bolt": 0,
+              "lock": 0,
+              "spd": 110,
+              "crit": 0.19999999999999998,
+              "critDmg": 1.5,
+              "mods": {
+                "dr": 0,
+                "healPct": 0,
+                "steal": 0,
+                "burnPct": 0,
+                "debuffAcc": 0,
+                "ccAcc": 0
+              },
+              "wt": "dagger",
+              "wty": "dagger",
+              "pen": 0,
+              "res": {},
+              "skills": [
+                "r_basic"
+              ],
+              "maxMp": 55,
+              "mpr": 6,
+              "mpc": {},
+              "faction": "sancak",
+              "wm": {
+                "off": "dagger",
+                "fx": null,
+                "weapon": "dagger",
+                "plus": 1,
+                "g": 0,
+                "shield": false,
+                "ap": 0,
+                "ag": 0
+              },
+              "pot": {
+                "hp": 0,
+                "mp": 0
+              }
+            }
+          ],
+          "lead": 1,
+          "eng": 91,
+          "waves": [
+            [
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              },
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              }
+            ],
+            [
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              },
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              },
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              }
+            ],
+            [
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              },
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "e",
+                "name": "Azılı Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": true,
+                "maxHp": 37,
+                "atk": 10,
+                "mag": 10,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.5,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              },
+              {
+                "key": "small_bandicoot",
+                "mob": "small_bandicoot",
+                "rank": "n",
+                "name": "Küçük Bandikut",
+                "lvl": 1,
+                "boss": false,
+                "captain": false,
+                "elite": false,
+                "maxHp": 16,
+                "atk": 8,
+                "mag": 8,
+                "def": 12,
+                "spd": 100,
+                "crit": 0.08,
+                "critDmg": 1.5,
+                "weak": "fire",
+                "ccRes": 0,
+                "focus": 0.35,
+                "mods": {},
+                "skills": [
+                  "x_hit",
+                  "x_stab"
+                ],
+                "phases": null,
+                "wt": "dagger",
+                "pen": 0,
+                "res": {}
+              }
+            ]
+          ],
+          "enrageTurn": 0,
+          "turnCap": 400,
+          "opts": {},
+          "title": "Vahran Ovası 1 · Küçük Bandikut",
+          "env": "meadow",
+          "at": 1796374800000,
+          "kor": 1,
+          "acts": [],
+          "nz": []
+        }
+      }
+    }
+  },
+  "identity": {
+    "faction": "sancak",
+    "language": "tr",
+    "viewport": [
+      667,
+      375
+    ],
+    "rot": false,
+    "place": "",
+    "time": 12911
+  },
+  "measurement": {
+    "report": {
+      "found": true,
+      "rot": false,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 667,
+        "bottom": 375
+      },
+      "actions": [
+        {
+          "text": "✕",
+          "rect": {
+            "x": 371.5,
+            "y": 1,
+            "width": 32,
+            "height": 32,
+            "top": 1,
+            "right": 403.5,
+            "bottom": 33,
+            "left": 371.5
+          },
+          "w": 32,
+          "h": 32,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "text": "1x",
+          "rect": {
+            "x": 617,
+            "y": 324.265625,
+            "width": 42,
+            "height": 42,
+            "top": 324.265625,
+            "right": 659,
+            "bottom": 366.265625,
+            "left": 617
+          },
+          "w": 42,
+          "h": 42,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "text": "Oto İksir",
+          "rect": {
+            "x": 569,
+            "y": 323.53125,
+            "width": 43.46875,
+            "height": 43.46875,
+            "top": 323.53125,
+            "right": 612.46875,
+            "bottom": 367,
+            "left": 569
+          },
+          "w": 43.46875,
+          "h": 43.46875,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "text": "Otomatik",
+          "rect": {
+            "x": 615.3796997070312,
+            "y": 275.91094970703125,
+            "width": 45.2406005859375,
+            "height": 45.2406005859375,
+            "top": 275.91094970703125,
+            "right": 660.6203002929688,
+            "bottom": 321.15155029296875,
+            "left": 615.3796997070312
+          },
+          "w": 45.2406005859375,
+          "h": 45.2406005859375,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        }
+      ],
+      "textClipped": [
+        {
+          "value": "16 / 16",
+          "rect": {
+            "x": 538.953125,
+            "y": 32.703125,
+            "width": 30.5625,
+            "height": 12,
+            "top": 32.703125,
+            "right": 569.515625,
+            "bottom": 44.703125,
+            "left": 538.953125
+          },
+          "bounds": {
+            "left": 494.8419421487603,
+            "top": 32.682291666666664,
+            "right": 613.6268078512396,
+            "bottom": 42.473958333333336
+          },
+          "clips": [
+            "bt-bar",
+            "game"
+          ]
+        }
+      ],
+      "offscreenScrollText": [],
+      "clippedOutOfViewport": [],
+      "smallTargets": [
+        {
+          "text": "✕",
+          "rect": {
+            "x": 371.5,
+            "y": 1,
+            "width": 32,
+            "height": 32,
+            "top": 1,
+            "right": 403.5,
+            "bottom": 33,
+            "left": 371.5
+          },
+          "w": 32,
+          "h": 32,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "text": "1x",
+          "rect": {
+            "x": 617,
+            "y": 324.265625,
+            "width": 42,
+            "height": 42,
+            "top": 324.265625,
+            "right": 659,
+            "bottom": 366.265625,
+            "left": 617
+          },
+          "w": 42,
+          "h": 42,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "text": "Oto İksir",
+          "rect": {
+            "x": 569,
+            "y": 323.53125,
+            "width": 43.46875,
+            "height": 43.46875,
+            "top": 323.53125,
+            "right": 612.46875,
+            "bottom": 367,
+            "left": 569
+          },
+          "w": 43.46875,
+          "h": 43.46875,
+          "hit": true,
+          "clips": [
+            "game"
+          ],
+          "scroll": false
+        }
+      ],
+      "clippedTargets": [],
+      "leak": []
+    },
+    "extra": {
+      "targets": [
+        {
+          "index": 0,
+          "text": [
+            {
+              "x": 387.5,
+              "y": 30.5,
+              "width": 0,
+              "height": 0,
+              "top": 30.5,
+              "right": 387.5,
+              "bottom": 30.5,
+              "left": 387.5
+            }
+          ],
+          "id": "bexit",
+          "label": "✕",
+          "rect": {
+            "x": 371.5,
+            "y": 1,
+            "width": 32,
+            "height": 32,
+            "top": 1,
+            "right": 403.5,
+            "bottom": 33,
+            "left": 371.5
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 1,
+          "text": [
+            {
+              "x": 632.5,
+              "y": 346.6875,
+              "width": 11,
+              "height": 12,
+              "top": 346.6875,
+              "right": 643.5,
+              "bottom": 358.6875,
+              "left": 632.5
+            }
+          ],
+          "id": "bspeed",
+          "label": "1x",
+          "rect": {
+            "x": 617,
+            "y": 324.265625,
+            "width": 42,
+            "height": 42,
+            "top": 324.265625,
+            "right": 659,
+            "bottom": 366.265625,
+            "left": 617
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 2,
+          "text": [
+            {
+              "x": 581.859375,
+              "y": 342.4375,
+              "width": 17.734375,
+              "height": 12,
+              "top": 342.4375,
+              "right": 599.59375,
+              "bottom": 354.4375,
+              "left": 581.859375
+            },
+            {
+              "x": 579.421875,
+              "y": 354.53125,
+              "width": 22.625,
+              "height": 12,
+              "top": 354.53125,
+              "right": 602.046875,
+              "bottom": 366.53125,
+              "left": 579.421875
+            }
+          ],
+          "id": "bapot",
+          "label": "Oto İksir",
+          "rect": {
+            "x": 569,
+            "y": 323.53125,
+            "width": 43.46875,
+            "height": 43.46875,
+            "top": 323.53125,
+            "right": 612.46875,
+            "bottom": 367,
+            "left": 569
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 3,
+          "text": [
+            {
+              "x": 613.6461791992188,
+              "y": 301.98150634765625,
+              "width": 48.7244873046875,
+              "height": 12.9259033203125,
+              "top": 301.98150634765625,
+              "right": 662.3706665039062,
+              "bottom": 314.90740966796875,
+              "left": 613.6461791992188
+            }
+          ],
+          "id": "bauto",
+          "label": "Otomatik",
+          "rect": {
+            "x": 615.3796997070312,
+            "y": 275.91094970703125,
+            "width": 45.2406005859375,
+            "height": 45.2406005859375,
+            "top": 275.91094970703125,
+            "right": 660.6203002929688,
+            "bottom": 321.15155029296875,
+            "left": 615.3796997070312
+          },
+          "hit": true,
+          "coveredBy": null
+        }
+      ],
+      "overlap": [],
+      "scroll": [],
+      "images": [
+        {
+          "src": "http://127.0.0.1:37545/img/ik/kar/yuz.sancak.m.1.webp?v=5d44cbfc60",
+          "complete": true,
+          "w": 176
+        },
+        {
+          "src": "inline",
+          "complete": true,
+          "w": 128
+        }
+      ],
+      "rot": false,
+      "headline": "",
+      "text": "Dalga 1 / 3\n✕\n1x\nOto İksir\nOtomatik\n0\n0\nOtomatik açık! Dokunursan savaşı senin yerine oynar; istediğin an kapatırsın.\nSv.1\nDalga Bir\n359 / 359\n55 / 55\nKüçük Bandikut\n16 / 16\nSv. 1",
+      "tab": null
+    },
+    "scroll": {
+      "applicable": false,
+      "measured": false
+    },
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": false,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": false,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": false,
+      "battleOpeningOverlap": true
+    },
+    "effectiveBelow44": [
+      {
+        "text": "✕",
+        "rect": {
+          "x": 371.5,
+          "y": 1,
+          "width": 32,
+          "height": 32,
+          "top": 1,
+          "right": 403.5,
+          "bottom": 33,
+          "left": 371.5
+        },
+        "w": 32,
+        "h": 32,
+        "hit": true,
+        "clips": [
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "text": "1x",
+        "rect": {
+          "x": 617,
+          "y": 324.265625,
+          "width": 42,
+          "height": 42,
+          "top": 324.265625,
+          "right": 659,
+          "bottom": 366.265625,
+          "left": 617
+        },
+        "w": 42,
+        "h": 42,
+        "hit": true,
+        "clips": [
+          "game"
+        ],
+        "scroll": false
+      },
+      {
+        "text": "Oto İksir",
+        "rect": {
+          "x": 569,
+          "y": 323.53125,
+          "width": 43.46875,
+          "height": 43.46875,
+          "top": 323.53125,
+          "right": 612.46875,
+          "bottom": 367,
+          "left": 569
+        },
+        "w": 43.46875,
+        "h": 43.46875,
+        "hit": true,
+        "clips": [
+          "game"
+        ],
+        "scroll": false
+      }
+    ]
+  },
+  "battleLayers": [
+    {
+      "t": 11206,
+      "intro": [],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 12758,
+      "intro": [
+        {
+          "x": 2.884490966796875,
+          "y": 127.74649810791016,
+          "width": 661.23095703125,
+          "height": 56.506996154785156,
+          "top": 127.74649810791016,
+          "right": 664.1154479980469,
+          "bottom": 184.2534942626953,
+          "left": 2.884490966796875
+        }
+      ],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 12850,
+      "intro": [
+        {
+          "x": 3.367919921875,
+          "y": 127.78781127929688,
+          "width": 660.26416015625,
+          "height": 56.42437744140625,
+          "top": 127.78781127929688,
+          "right": 663.632080078125,
+          "bottom": 184.21218872070312,
+          "left": 3.367919921875
+        }
+      ],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 12897,
+      "intro": [
+        {
+          "x": 3.600433349609375,
+          "y": 127.80767822265625,
+          "width": 659.799072265625,
+          "height": 56.3846435546875,
+          "top": 127.80767822265625,
+          "right": 663.3995056152344,
+          "bottom": 184.19232177734375,
+          "left": 3.600433349609375
+        }
+      ],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 12962,
+      "intro": [
+        {
+          "x": 3.901153564453125,
+          "y": 127.83338165283203,
+          "width": 659.19775390625,
+          "height": 56.333229064941406,
+          "top": 127.83338165283203,
+          "right": 663.0989074707031,
+          "bottom": 184.16661071777344,
+          "left": 3.901153564453125
+        }
+      ],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 13041,
+      "intro": [
+        {
+          "x": 4.261444091796875,
+          "y": 127.86416625976562,
+          "width": 658.47705078125,
+          "height": 56.27166748046875,
+          "top": 127.86416625976562,
+          "right": 662.7384948730469,
+          "bottom": 184.13583374023438,
+          "left": 4.261444091796875
+        }
+      ],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 13085,
+      "intro": [],
+      "banner": [],
+      "overlap": 0
+    },
+    {
+      "t": 13487,
+      "intro": [],
+      "banner": [
+        {
+          "x": -118.18415069580078,
+          "y": 97.5,
+          "width": 667,
+          "height": 64.796875,
+          "top": 97.5,
+          "right": 548.8158493041992,
+          "bottom": 162.296875,
+          "left": -118.18415069580078
+        }
+      ],
+      "overlap": 0
+    },
+    {
+      "t": 13608,
+      "intro": [],
+      "banner": [
+        {
+          "x": 0,
+          "y": 97.5,
+          "width": 667,
+          "height": 64.796875,
+          "top": 97.5,
+          "right": 667,
+          "bottom": 162.296875,
+          "left": 0
+        }
+      ],
+      "overlap": 0
+    }
+  ],
+  "av": {
+    "events": 40,
+    "timeline": 0,
+    "frames": 0,
+    "audio": null,
+    "matchedIntro": 1
+  },
+  "effectiveCaptureSha": "ad4f6fc055e988532326089b921e41d4a6f4ce59bde55fde24059904df240e21",
+  "status": "REVIEW"
+}

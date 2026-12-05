@@ -1,0 +1,1459 @@
+{
+  "input": {
+    "cell": {
+      "id": "P35-029",
+      "family": "Han",
+      "wave": 3,
+      "faction": "sancak",
+      "size": "412x915",
+      "language": "en",
+      "state": "base",
+      "kind": "PORTRAIT",
+      "dpr": 1,
+      "history": null
+    },
+    "route": {
+      "action": "han",
+      "root": "#p28bina.korant-modal-tavern",
+      "probe": ".icm-goz"
+    },
+    "mode": "PILOT",
+    "av": true,
+    "avItem": {
+      "dosya_adi": "01_Muzik_18_ve_ham_donguler.mp3",
+      "kaynak_id": "m14_han",
+      "baslangic_sn": "253.50",
+      "bitis_sn": "265.50",
+      "gozlem": "Sıcak, neşeli, flüt ve akustik telli ağırlıklı ortaçağ taverna/han ezgisi; Han atmosferine çok uygun.",
+      "onem": "-",
+      "oneri": "Tema korunmalı.",
+      "kanit_tipi": "ham ses",
+      "karar": "uygun",
+      "b_sorumlu": "Neon",
+      "bagimsiz_dogrulayici": "Sonnet/Katkisiz",
+      "bulgu_sinifi": "yeniden_olculecek",
+      "b_durum": "acik",
+      "b_commit_derleme": "3a070cd",
+      "b_kanit_yolu": "08_Gemini_Ses_Anim/KORANT_V51_BULGULAR.csv",
+      "id": "AV-028"
+    },
+    "avSeconds": 3,
+    "candidate": "2b09488ebbae855ccb7f0b495e5de31b09daec01",
+    "sourceTree": "0a78302ad301b5aeda7c78d28c68ee616074c6c0",
+    "publication": "da0efcc65d3353d82f4f75af5199363b7b2b4908261f626f3cf513f78aad9246",
+    "fixture": "61407a4ef15a9e838aca9369413c57cd00280de36afa83d4a6eac962dbe3cb1e",
+    "runtime": {
+      "node": "v24.22.3",
+      "playwright": "1.65.2",
+      "binary": "2c8d32d29dc6781c35ae196ea83299d507ac88fc339301abe74672feda299779",
+      "platform": "linux",
+      "arch": "x64",
+      "chromium": "156.0.8078.79"
+    },
+    "code": {
+      "av.mjs": "53920623845f59f0f4d21e21e6ee953eeaa17c836e3971195b451db48f776038",
+      "browser-flow.mjs": "849eb572ddf99f06150ae5fa8dc3bf5c77025a2249500cac1d543f6aeffd6c0f",
+      "fixtures.mjs": "2236aae1e36208e3e483453e8cd16d88ce44c0de233fcfb16650e626e24d4c41",
+      "ilerleme.js": "376cd79a425153f37a8463117327853d244e34e81b15cb8cc98b96dc61915be9",
+      "kapsam.json": "8551105130c08bded65ec1b57b7f91686bb351734a021c7a4e1942309c06d9a3",
+      "measure.mjs": "59a09b4c2b06f2fde5b3a2b78e1b7328cc10a1be3c2040c2d3ef4c65830af307",
+      "routes.mjs": "9a6365126b777a2386172e73f0de038ede078bd7a38bbe4fc7462489a3e4b286",
+      "run.mjs": "1088a7c6f011ec2fdc80be20797883c8e34e96743929b29dd07a29377a3e1ac8",
+      "transport.mjs": "8815c0c57f506757b1a589109532be6ca74965144f61f17d2a91eaf3aa6c817b",
+      "upstream/dalga1-fikstur.mjs": "f82e0f10bcb90fda9df9b441241eb85214084336fefa1bf53a9dc999a1e259ae",
+      "upstream/geometry.cjs": "63e87619f9a984591d45db1fa233c0708b6bae06bee4d40ebc5b5db07c634e89"
+    }
+  },
+  "inputSha": "8919340fb737b6e05b31c8e43ef4c40aeb07811e51cad3a438c0cbb243916a93",
+  "checks": {
+    "portraitNegative": true,
+    "hitArea44": true,
+    "mandatoryTargetsClipped": true,
+    "relevantTextUncut": true,
+    "actionOverlap": true,
+    "imagesLoaded": true,
+    "scrollResponded": true,
+    "languageNeedsReview": true,
+    "viewportRotation": true,
+    "effectiveActionsObserved": true,
+    "realTouchAfterLaunch": true,
+    "trustedTouch": true,
+    "observedLanguage": true,
+    "routeHasComparison": true
+  },
+  "steps": [
+    {
+      "type": "touch",
+      "selector": ".sv-go",
+      "x": 31.1640625,
+      "y": 457.4921875,
+      "hit": true,
+      "at": 4042,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 31.1640625,
+          "y": 457.4921875,
+          "at": 4052
+        }
+      ]
+    },
+    {
+      "type": "touch",
+      "selector": "#tkenter",
+      "x": 31,
+      "y": 795.4765625,
+      "hit": true,
+      "at": 4764,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 31,
+          "y": 795.4765625,
+          "action": {
+            "a": "tkEnter"
+          },
+          "at": 5109
+        }
+      ]
+    },
+    {
+      "type": "state-setup",
+      "action": "han",
+      "args": {}
+    },
+    {
+      "type": "touch",
+      "selector": ".icm-goz",
+      "x": 356,
+      "y": 346.859375,
+      "hit": true,
+      "at": 11600,
+      "events": [
+        {
+          "trusted": true,
+          "pointerType": "touch",
+          "x": 356,
+          "y": 346.859375,
+          "action": {
+            "a": "icmGizle"
+          },
+          "at": 11659
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "assets": {
+    "/index.html": {
+      "status": 200,
+      "sha256": "6fd124bb9d6c4fa9c9395e09c4dacf5eefc48b5302cc6df6feb3f55c3721d88f"
+    },
+    "/css/pk-stil-2e783a9591.css": {
+      "status": 200,
+      "sha256": "2e783a9591e4748db71d5dbe2bf3fda3ca501e7f5837f7f1340035da3c184e3c"
+    },
+    "/js/pk-giris-32f906884d.js": {
+      "status": 200,
+      "sha256": "32f906884d2d887489cc494fc2eab9fcf2b1dae1a825019ffa51165a7bcc5152"
+    },
+    "/fonts/cinzel-latin-700-normal.woff2": {
+      "status": 200,
+      "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263"
+    },
+    "/fonts/inter-latin-400-normal.woff2": {
+      "status": 200,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "/fonts/inter-latin-800-normal.woff2": {
+      "status": 200,
+      "sha256": "a7d0a50f15d389cad679238466bdb5fc9787aa0715719064ce25abaff042820d"
+    },
+    "/fonts/inter-latin-ext-400-normal.woff2": {
+      "status": 200,
+      "sha256": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "/js/i18n/en-ui.js": {
+      "status": 200,
+      "sha256": "9df28ea8deaf01387d525e6ec8247e2f3e9db933303f163fdd58709c25d0059b"
+    },
+    "/js/i18n/en-content.js": {
+      "status": 200,
+      "sha256": "2f8bbfb876b70f38887d647536749e1058a49ee48defb412f9cb2c71ecb4a847"
+    },
+    "/js/p23-acilis-png.js": {
+      "status": 200,
+      "sha256": "c0a9300b00548137d883ca5d0cfbcfb5bfc44c84403d1f3787ee149854e45fde"
+    },
+    "/img/korant-acilis.jpg": {
+      "status": 200,
+      "sha256": "622091df6d36681e52e25b4cea65548f45f39855cf40d11a91f772c13428e96f"
+    },
+    "/js/svg-veri.js": {
+      "status": 200,
+      "sha256": "6f00cfaf31b97e2110857af311a397f0550f05568e98860608f9c372cfac0597"
+    },
+    "/js/hub2d-grafik5-veri.js": {
+      "status": 200,
+      "sha256": "9b5dd0533f87b7cb714e86c3b86f19d6f59b60d53c5c9a5aaf9a0c87ebac44ab"
+    },
+    "/js/p23-anaekran-png.js": {
+      "status": 200,
+      "sha256": "bb4bf222fc2e7641ef35877cf9fbdceac1f5d989c7aacffc975e23f7c053e875"
+    },
+    "/js/p23-giris-png.js": {
+      "status": 200,
+      "sha256": "11b874b4dc0c857f1c643d21f265740d325368ddb62d78ebdcf98cde6771cdb5"
+    },
+    "/vendor/three/build/three.module.min.js": {
+      "status": 200,
+      "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+    },
+    "/js/pk-oyun-3a74461a7f.js": {
+      "status": 200,
+      "sha256": "3a74461a7f4154dcd467867c52324c470738bf2f0eb7e618568c824966d99578"
+    },
+    "/js/amblem-glif-png.js": {
+      "status": 200,
+      "sha256": "294fa16e603ed1fcef6cfc020c9ffdc82b18b9fb536a643009d37f5a3cad1672"
+    },
+    "/css/pk-karakter-87dfed2f6d.css": {
+      "status": 200,
+      "sha256": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d"
+    },
+    "/img/ik/kar/sancak.warrior.f.webp": {
+      "status": 200,
+      "sha256": "9f08d6f7e728967b4c80410783e0efa489d3632a39dd608c760e7879a0dc5131"
+    },
+    "/img/ik/kar/yuz.sancak.f.0.webp": {
+      "status": 200,
+      "sha256": "d137d7812a1012b78061b9d4556d51a004249fcde1faa262bbf80cb1d96ee1dd"
+    },
+    "/img/ik/kar/yuz.sancak.f.1.webp": {
+      "status": 200,
+      "sha256": "1514c7e759defa86945c094a1876efe046771b2c6bbdb26b43cdba0c0dab62ec"
+    },
+    "/img/ik/kar/yuz.sancak.f.2.webp": {
+      "status": 200,
+      "sha256": "527c06132988a464e3d4304ecdfaa9e07b14aa3aba3d71c3c09408b2e6645576"
+    },
+    "/img/ik/kar/yuz.sancak.f.3.webp": {
+      "status": 200,
+      "sha256": "c9dd19354bde688da9edb1d73f14449edcfbba4282f0c38808dd8bae538638d7"
+    },
+    "/img/ik/kar/yuz.sancak.f.4.webp": {
+      "status": 200,
+      "sha256": "00daf6f409bf180cba9a7a992433d0dd3fcc007775a38aa5d0fb7706025cffa8"
+    },
+    "/sahneler/karakter_secim_elentha.webp": {
+      "status": 200,
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b"
+    },
+    "/js/p25-a-png.js": {
+      "status": 200,
+      "sha256": "71ffca181155b61afeb1393c61d697bb01f8ca8e0e386af134d513e343aa7685"
+    },
+    "/fonts/cinzel-latin-ext-900-normal.woff2": {
+      "status": 200,
+      "sha256": "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0"
+    },
+    "/fonts/cinzel-latin-900-normal.woff2": {
+      "status": 200,
+      "sha256": "87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7"
+    },
+    "/img/ik/kar/sancak.rogue.m.webp": {
+      "status": 200,
+      "sha256": "9fa7d17ab511d33dadc360045579b47bc15a7adb1170f3d297c0579737095006"
+    },
+    "/img/ik/kar/yuz.sancak.m.1.webp": {
+      "status": 200,
+      "sha256": "5d44cbfc60f9681cd437984a93b5cb5e4761440a997ece2eaae880efc835da0d"
+    },
+    "/img/portraits.json": {
+      "status": 200,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "/audio/intro.ogg": {
+      "status": 200,
+      "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9"
+    },
+    "/audio/v51/amb/amb_elentha_gunduz.ogg": {
+      "status": 200,
+      "sha256": "a06783f6e35773642115180d7651f56b544d41eedff48568765d9b4992e5b519"
+    },
+    "/audio/v51/amb/amb_hava_yagmur.ogg": {
+      "status": 200,
+      "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b"
+    },
+    "/audio/v51/muzik/m01_elentha_baskent.ogg": {
+      "status": 200,
+      "sha256": "b096ad2dade827a1f0836316f232b6342c5cd5d7a73f56541689a9ec422dd1a0"
+    },
+    "/sahneler/baskent_elentha.webp": {
+      "status": 200,
+      "sha256": "7254788313ccad49995d854d2b3563e334f042e7b6d5d41123124955b816171e"
+    },
+    "/img/ik/portre/rogue.sancak.webp": {
+      "status": 200,
+      "sha256": "87240f83f136d19ec946227719efb0d711fb24933ff8c79f61780e1283b397f1"
+    },
+    "/js/p23-sehir2-sancak.js": {
+      "status": 200,
+      "sha256": "f0b855e461e5cab8e2eda7cc493fca6194c62005cc523b5acd34d3e19076196b"
+    },
+    "/js/v51-hud21-sancak.js": {
+      "status": 200,
+      "sha256": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb"
+    },
+    "/js/p34-katman-png.js": {
+      "status": 200,
+      "sha256": "b47ee7440b60016e7a94da6953fdf7eebe8ce702144aaf0fd11f60c6c7cd82ae"
+    },
+    "/fonts/inter-latin-600-normal.woff2": {
+      "status": 200,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "/fonts/inter-latin-ext-800-normal.woff2": {
+      "status": 200,
+      "sha256": "eade55593308b9e4916dd7f47826929ce3e40cad85a2b338d56e5fd1e7bf8e5e"
+    },
+    "/fonts/inter-latin-ext-600-normal.woff2": {
+      "status": 200,
+      "sha256": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "/img/p35/elentha_panel_frame_9slice.webp": {
+      "status": 200,
+      "sha256": "2e60a200b6b923b8afe6fd539f5d7aaf5806e5b1a56829b842024c544e7a872d"
+    },
+    "/img/p35/b3/Elentha_kompakt_baslik_9slice.webp": {
+      "status": 200,
+      "sha256": "6296156e89173ca7aca20db9e731be4d6736e6d4791c3deb8e18975139c2f07c"
+    },
+    "/img/p35/hud_nameplate_pill.webp": {
+      "status": 200,
+      "sha256": "71011737f6ced255fe68480e12543145ab954e73ebefbf7e57b438dae630e224"
+    },
+    "/img/p35/btn_close_elentha.webp": {
+      "status": 200,
+      "sha256": "53737287a91a679190f55610c11cdd39fa111fd7eef1d4559edb917d7a77626c"
+    },
+    "/img/p35/b3/Elentha_ic_kart_cerceve_v5_9slice.webp": {
+      "status": 200,
+      "sha256": "3378826eb774d62339ce1b7957258c471243af2497d76bebba26d21a1cc44ebf"
+    },
+    "/img/p35/b3/Elentha_liste_satir_9slice.webp": {
+      "status": 200,
+      "sha256": "76c1d53bfaf7a4eb9be4bd54a01b68f243d17f1a9a797419ee62872d061cae52"
+    },
+    "/fonts/cinzel-latin-ext-700-normal.woff2": {
+      "status": 200,
+      "sha256": "55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562"
+    },
+    "/interiors/elentha/han/bg.webp": {
+      "status": 200,
+      "sha256": "e8f1ab82368723d956a6c630c18dccc701323a0f7c82a91cf88c8ea6d0cf7313"
+    },
+    "/js/gp-p28-han.js": {
+      "status": 200,
+      "sha256": "30c7a7970ebc375a9b15890c32866523f171a2dc490bee85fc82b0ef30b545db"
+    },
+    "/audio/v51/amb/amb_han.ogg": {
+      "status": 200,
+      "sha256": "6787c10b16f3c47983a13d6c227236aa54d2705d8a9c1a27787557cd8f36e1e6"
+    },
+    "/audio/v51/muzik/m14_han.ogg": {
+      "status": 200,
+      "sha256": "39f03abc7b9528563ad0f49b578215b4f4c584833fe666430c021d0c3ed7970d"
+    },
+    "/img/ik/kd-ortak.bin": {
+      "status": 200,
+      "sha256": "c48f87d8d8f2e5acf13ba5f91e4c3fb3890777d91d7f98ec9f9608043e796d3b"
+    },
+    "/img/ik/kd-sancak.bin": {
+      "status": 200,
+      "sha256": "ad86caff640149409bc55e5a874abbaf9e3031b2ecec80e013b807338b3bf0a6"
+    },
+    "/css/pk-gorsel-6e73246f00.css": {
+      "status": 200,
+      "sha256": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71"
+    },
+    "/audio/v51/sfx.ogg": {
+      "status": 200,
+      "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8"
+    },
+    "/js/b2d-sancak-y.js": {
+      "status": 200,
+      "sha256": "31fb8996fcf8eed52fc551cfd82c81d6d4798175acc5d7efae172a4f9670eba9"
+    },
+    "/js/b2d-sancak-k-suikastci-erkek.js": {
+      "status": 200,
+      "sha256": "e2b34a6f11800d66dabae00cd288623ca67941ee7b46d30e3d20d6378eefe30e"
+    },
+    "/img/p27/vs_bg_ally.webp": {
+      "status": 200,
+      "sha256": "26bfe68458e1bac4cc81fca2acc8df5d9ac97d9721fea39a34179a95f9732dd5"
+    },
+    "/img/p27/vs_bg_enemy.webp": {
+      "status": 200,
+      "sha256": "66061e15153dd527a76c2d7b7ad2eba8cc6f0318b74d934613e2eee67dc8e229"
+    },
+    "/img/p27/vs_amblem.webp": {
+      "status": 200,
+      "sha256": "5c4c56d7c5fc0678d03e86751863e2659eb5a6b8d57e62c5ed6d368eb089bda6"
+    },
+    "/js/p26-savas-png.js": {
+      "status": 200,
+      "sha256": "29a7b5abeaf0a7e4a28cfcb549781afe41e6e3bdf9e544aefd7085a9c1e5a218"
+    }
+  },
+  "blockedRequests": [],
+  "opened": {},
+  "identity": {
+    "faction": "sancak",
+    "language": "en",
+    "viewport": [
+      412,
+      915
+    ],
+    "rot": true,
+    "place": "",
+    "time": 6731
+  },
+  "measurement": {
+    "report": {
+      "found": true,
+      "rot": true,
+      "viewport": {
+        "left": 0,
+        "top": 0,
+        "right": 412,
+        "bottom": 915
+      },
+      "actions": [
+        {
+          "action": "icmGizle",
+          "text": "",
+          "rect": {
+            "x": 334,
+            "y": 324.859375,
+            "width": 44,
+            "height": 44,
+            "top": 324.859375,
+            "right": 378,
+            "bottom": 368.859375,
+            "left": 334
+          },
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "p28bina",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "binaKapat",
+          "text": "×",
+          "rect": {
+            "x": 334,
+            "y": 374.859375,
+            "width": 44,
+            "height": 44,
+            "top": 374.859375,
+            "right": 378,
+            "bottom": 418.859375,
+            "left": 334
+          },
+          "w": 44,
+          "h": 44,
+          "hit": true,
+          "clips": [
+            "p28bina",
+            "game"
+          ],
+          "scroll": false
+        },
+        {
+          "action": "hanIc",
+          "text": "Drink · 600 Akçe",
+          "rect": {
+            "x": 184,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 228,
+            "bottom": 400.90625,
+            "left": 184
+          },
+          "w": 44,
+          "h": 120,
+          "hit": true,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "hanIc",
+          "text": "Drink · 600 Akçe",
+          "rect": {
+            "x": 91.734375,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 135.734375,
+            "bottom": 400.90625,
+            "left": 91.734375
+          },
+          "w": 44,
+          "h": 120,
+          "hit": true,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "hanIc",
+          "text": "Drink · 750 Akçe",
+          "rect": {
+            "x": -4.8125,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 39.1875,
+            "bottom": 400.90625,
+            "left": -4.8125
+          },
+          "w": 13.1875,
+          "h": 120,
+          "hit": true,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "hanIc",
+          "text": "Drink · 500 Akçe",
+          "rect": {
+            "x": -109.765625,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": -65.765625,
+            "bottom": 400.90625,
+            "left": -109.765625
+          },
+          "w": 0,
+          "h": 120,
+          "hit": false,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "textClipped": [],
+      "offscreenScrollText": [
+        {
+          "value": "+15% XP and +15% Akçe gain",
+          "rect": {
+            "x": 15.65625,
+            "y": 106,
+            "width": 15,
+            "height": 142.421875,
+            "top": 106,
+            "right": 30.65625,
+            "bottom": 248.421875,
+            "left": 15.65625
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "+15% XP and +15% Akçe gain",
+          "rect": {
+            "x": 0.65625,
+            "y": 106,
+            "width": 15,
+            "height": 24.09375,
+            "top": 106,
+            "right": 15.65625,
+            "bottom": 130.09375,
+            "left": 0.65625
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "45 min or 5 battles",
+          "rect": {
+            "x": -14.34375,
+            "y": 106,
+            "width": 14,
+            "height": 97.171875,
+            "top": 106,
+            "right": -0.34375,
+            "bottom": 203.171875,
+            "left": -14.34375
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "Drink · 750 Akçe",
+          "rect": {
+            "x": 17.125,
+            "y": 306.125,
+            "width": 16,
+            "height": 69.5625,
+            "top": 306.125,
+            "right": 33.125,
+            "bottom": 375.6875,
+            "left": 17.125
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "Drink · 750 Akçe",
+          "rect": {
+            "x": 2.1875,
+            "y": 324.421875,
+            "width": 16,
+            "height": 32.96875,
+            "top": 324.421875,
+            "right": 18.1875,
+            "bottom": 357.390625,
+            "left": 2.1875
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "The Innkeeper's Hot Soup",
+          "rect": {
+            "x": -64.09375,
+            "y": 106,
+            "width": 19,
+            "height": 152.515625,
+            "top": 106,
+            "right": -45.09375,
+            "bottom": 258.515625,
+            "left": -64.09375
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "The Innkeeper's Hot Soup",
+          "rect": {
+            "x": -80.890625,
+            "y": 106,
+            "width": 19,
+            "height": 37,
+            "top": 106,
+            "right": -61.890625,
+            "bottom": 143,
+            "left": -80.890625
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "Instant +35 Energy (does not exceed max energy)",
+          "rect": {
+            "x": -97.6875,
+            "y": 106,
+            "width": 15,
+            "height": 164.28125,
+            "top": 106,
+            "right": -82.6875,
+            "bottom": 270.28125,
+            "left": -97.6875
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "Instant +35 Energy (does not exceed max energy)",
+          "rect": {
+            "x": -112.6875,
+            "y": 106,
+            "width": 15,
+            "height": 115.640625,
+            "top": 106,
+            "right": -97.6875,
+            "bottom": 221.640625,
+            "left": -112.6875
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "2 times a day · today 0/2",
+          "rect": {
+            "x": -127.6875,
+            "y": 106,
+            "width": 14,
+            "height": 128.3125,
+            "top": 106,
+            "right": -113.6875,
+            "bottom": 234.3125,
+            "left": -127.6875
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "Drink · 500 Akçe",
+          "rect": {
+            "x": -87.828125,
+            "y": 305.390625,
+            "width": 16,
+            "height": 71.03125,
+            "top": 305.390625,
+            "right": -71.828125,
+            "bottom": 376.421875,
+            "left": -87.828125
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        },
+        {
+          "value": "Drink · 500 Akçe",
+          "rect": {
+            "x": -102.765625,
+            "y": 324.421875,
+            "width": 16,
+            "height": 32.96875,
+            "top": 324.421875,
+            "right": -86.765625,
+            "bottom": 357.390625,
+            "left": -102.765625
+          },
+          "bounds": {
+            "left": 26,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625
+          },
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ]
+        }
+      ],
+      "clippedOutOfViewport": [
+        {
+          "action": "hanIc",
+          "text": "Drink · 750 Akçe",
+          "rect": {
+            "x": -4.8125,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 39.1875,
+            "bottom": 400.90625,
+            "left": -4.8125
+          },
+          "w": 13.1875,
+          "h": 120,
+          "hit": true,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        },
+        {
+          "action": "hanIc",
+          "text": "Drink · 500 Akçe",
+          "rect": {
+            "x": -109.765625,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": -65.765625,
+            "bottom": 400.90625,
+            "left": -109.765625
+          },
+          "w": 0,
+          "h": 120,
+          "hit": false,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "smallTargets": [],
+      "clippedTargets": [
+        {
+          "action": "hanIc",
+          "text": "Drink · 750 Akçe",
+          "rect": {
+            "x": -4.8125,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 39.1875,
+            "bottom": 400.90625,
+            "left": -4.8125
+          },
+          "w": 13.1875,
+          "h": 120,
+          "hit": true,
+          "clips": [
+            "kb-body",
+            "p28bina",
+            "game"
+          ],
+          "scroll": true
+        }
+      ],
+      "leak": [
+        "Drink · 600 Akçe",
+        "+15% XP and +15% Akçe gain",
+        "Drink · 750 Akçe"
+      ],
+      "negativeControl": {
+        "bodyTransform": "matrix(0, 1, -1, 0, 412, 0)",
+        "inside": {
+          "rect": {
+            "x": 285,
+            "y": 105,
+            "width": 10,
+            "height": 4,
+            "top": 105,
+            "right": 295,
+            "bottom": 109,
+            "left": 285
+          },
+          "bounds": {
+            "left": 0,
+            "top": 102,
+            "right": 412,
+            "bottom": 220
+          },
+          "clips": [
+            {
+              "element": "",
+              "ox": "clip",
+              "oy": "visible",
+              "border": {
+                "x": 220,
+                "y": 90,
+                "width": 102,
+                "height": 142,
+                "top": 90,
+                "right": 322,
+                "bottom": 232,
+                "left": 220
+              },
+              "pad": {
+                "left": 232,
+                "right": 310,
+                "top": 102,
+                "bottom": 220
+              }
+            },
+            {
+              "element": "game",
+              "ox": "hidden",
+              "oy": "hidden",
+              "border": {
+                "x": 0,
+                "y": 0,
+                "width": 412,
+                "height": 915,
+                "top": 0,
+                "right": 412,
+                "bottom": 915,
+                "left": 0
+              },
+              "pad": {
+                "left": 0,
+                "right": 412,
+                "top": 0,
+                "bottom": 915
+              }
+            }
+          ],
+          "padHit": true,
+          "borderHit": true,
+          "browserHit": true
+        },
+        "border": {
+          "rect": {
+            "x": 285,
+            "y": 96,
+            "width": 10,
+            "height": 4,
+            "top": 96,
+            "right": 295,
+            "bottom": 100,
+            "left": 285
+          },
+          "bounds": {
+            "left": 0,
+            "top": 102,
+            "right": 412,
+            "bottom": 220
+          },
+          "clips": [
+            {
+              "element": "",
+              "ox": "clip",
+              "oy": "visible",
+              "border": {
+                "x": 220,
+                "y": 90,
+                "width": 102,
+                "height": 142,
+                "top": 90,
+                "right": 322,
+                "bottom": 232,
+                "left": 220
+              },
+              "pad": {
+                "left": 232,
+                "right": 310,
+                "top": 102,
+                "bottom": 220
+              }
+            },
+            {
+              "element": "game",
+              "ox": "hidden",
+              "oy": "hidden",
+              "border": {
+                "x": 0,
+                "y": 0,
+                "width": 412,
+                "height": 915,
+                "top": 0,
+                "right": 412,
+                "bottom": 915,
+                "left": 0
+              },
+              "pad": {
+                "left": 0,
+                "right": 412,
+                "top": 0,
+                "bottom": 915
+              }
+            }
+          ],
+          "padHit": false,
+          "borderHit": true,
+          "browserHit": false
+        }
+      }
+    },
+    "extra": {
+      "targets": [
+        {
+          "index": 0,
+          "text": [],
+          "id": "",
+          "a": "icmGizle",
+          "label": "View the place",
+          "rect": {
+            "x": 334,
+            "y": 324.859375,
+            "width": 44,
+            "height": 44,
+            "top": 324.859375,
+            "right": 378,
+            "bottom": 368.859375,
+            "left": 334
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 1,
+          "text": [
+            {
+              "x": 356,
+              "y": 396.859375,
+              "width": 0,
+              "height": 0,
+              "top": 396.859375,
+              "right": 356,
+              "bottom": 396.859375,
+              "left": 356
+            }
+          ],
+          "id": "",
+          "a": "binaKapat",
+          "label": "×",
+          "rect": {
+            "x": 334,
+            "y": 374.859375,
+            "width": 44,
+            "height": 44,
+            "top": 374.859375,
+            "right": 378,
+            "bottom": 418.859375,
+            "left": 334
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 2,
+          "text": [
+            {
+              "x": 205.9375,
+              "y": 305.203125,
+              "width": 16,
+              "height": 71.40625,
+              "top": 305.203125,
+              "right": 221.9375,
+              "bottom": 376.609375,
+              "left": 205.9375
+            },
+            {
+              "x": 191,
+              "y": 324.421875,
+              "width": 16,
+              "height": 32.96875,
+              "top": 324.421875,
+              "right": 207,
+              "bottom": 357.390625,
+              "left": 191
+            }
+          ],
+          "id": "",
+          "a": "hanIc",
+          "label": "Drink · 600 Akçe",
+          "rect": {
+            "x": 184,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 228,
+            "bottom": 400.90625,
+            "left": 184
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 3,
+          "text": [
+            {
+              "x": 113.671875,
+              "y": 305.203125,
+              "width": 16,
+              "height": 71.40625,
+              "top": 305.203125,
+              "right": 129.671875,
+              "bottom": 376.609375,
+              "left": 113.671875
+            },
+            {
+              "x": 98.734375,
+              "y": 324.421875,
+              "width": 16,
+              "height": 32.96875,
+              "top": 324.421875,
+              "right": 114.734375,
+              "bottom": 357.390625,
+              "left": 98.734375
+            }
+          ],
+          "id": "",
+          "a": "hanIc",
+          "label": "Drink · 600 Akçe",
+          "rect": {
+            "x": 91.734375,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 135.734375,
+            "bottom": 400.90625,
+            "left": 91.734375
+          },
+          "hit": true,
+          "coveredBy": null
+        },
+        {
+          "index": 4,
+          "text": [
+            {
+              "x": 17.125,
+              "y": 306.125,
+              "width": 16,
+              "height": 69.5625,
+              "top": 306.125,
+              "right": 33.125,
+              "bottom": 375.6875,
+              "left": 17.125
+            },
+            {
+              "x": 2.1875,
+              "y": 324.421875,
+              "width": 16,
+              "height": 32.96875,
+              "top": 324.421875,
+              "right": 18.1875,
+              "bottom": 357.390625,
+              "left": 2.1875
+            }
+          ],
+          "id": "",
+          "a": "hanIc",
+          "label": "Drink · 750 Akçe",
+          "rect": {
+            "x": -4.8125,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": 39.1875,
+            "bottom": 400.90625,
+            "left": -4.8125
+          },
+          "hit": false,
+          "coveredBy": "kb-pan"
+        },
+        {
+          "index": 5,
+          "text": [
+            {
+              "x": -87.828125,
+              "y": 305.390625,
+              "width": 16,
+              "height": 71.03125,
+              "top": 305.390625,
+              "right": -71.828125,
+              "bottom": 376.421875,
+              "left": -87.828125
+            },
+            {
+              "x": -102.765625,
+              "y": 324.421875,
+              "width": 16,
+              "height": 32.96875,
+              "top": 324.421875,
+              "right": -86.765625,
+              "bottom": 357.390625,
+              "left": -102.765625
+            }
+          ],
+          "id": "",
+          "a": "hanIc",
+          "label": "Drink · 500 Akçe",
+          "rect": {
+            "x": -109.765625,
+            "y": 280.90625,
+            "width": 44,
+            "height": 120,
+            "top": 280.90625,
+            "right": -65.765625,
+            "bottom": 400.90625,
+            "left": -109.765625
+          },
+          "hit": false,
+          "coveredBy": null
+        }
+      ],
+      "overlap": [],
+      "scroll": [
+        {
+          "index": 0,
+          "id": "",
+          "cls": "kb-body",
+          "rect": {
+            "x": 26,
+            "y": 26,
+            "width": 302,
+            "height": 390.90625,
+            "top": 26,
+            "right": 328,
+            "bottom": 416.90625,
+            "left": 26
+          },
+          "top": 0,
+          "left": 0,
+          "scrollWidth": 391,
+          "width": 391,
+          "scrollHeight": 474,
+          "height": 302,
+          "axis": "y"
+        }
+      ],
+      "images": [
+        {
+          "src": "http://127.0.0.1:35091/interiors/elentha/han/bg.webp",
+          "complete": true,
+          "w": 1584
+        },
+        {
+          "src": "inline",
+          "complete": true,
+          "w": 512
+        },
+        {
+          "src": "inline",
+          "complete": true,
+          "w": 256
+        },
+        {
+          "src": "inline",
+          "complete": true,
+          "w": 256
+        },
+        {
+          "src": "inline",
+          "complete": true,
+          "w": 256
+        },
+        {
+          "src": "inline",
+          "complete": true,
+          "w": 256
+        }
+      ],
+      "rot": true,
+      "headline": "Inn",
+      "text": "Our hearth is open to the weary.\n\nInn\n5,051,500\n120/120\n×\n\nWet your throat before you head to the front, warrior; only one cup takes effect at a time.\n\nBlood Mead\n\n+8% Attack Power\n\n45 min or 5 battles\nDrink · 600 Akçe\nIron Shield Ale\n\n+10% Defence and +10% max HP\n\n45 min or 5 battles\nDrink · 600 Akçe\nSpiced Brew\n\n+15% XP and +15% Akçe gain\n\n45 min or 5 battles\nDrink · 750 Akçe\nThe Innkeeper's Hot Soup\n\nInstant +35 Energy (does not exceed max energy)\n\n2 times a day · today 0/2\nDrink · 500 Akçe",
+      "tab": null
+    },
+    "scroll": {
+      "applicable": true,
+      "pane": {
+        "index": 0,
+        "id": "",
+        "cls": "kb-body",
+        "rect": {
+          "x": 26,
+          "y": 26,
+          "width": 302,
+          "height": 390.90625,
+          "top": 26,
+          "right": 328,
+          "bottom": 416.90625,
+          "left": 26
+        },
+        "top": 0,
+        "left": 0,
+        "scrollWidth": 391,
+        "width": 391,
+        "scrollHeight": 474,
+        "height": 302,
+        "axis": "y"
+      },
+      "after": {
+        "index": 0,
+        "id": "",
+        "cls": "kb-body",
+        "rect": {
+          "x": 26,
+          "y": 26,
+          "width": 302,
+          "height": 390.90625,
+          "top": 26,
+          "right": 328,
+          "bottom": 416.90625,
+          "left": 26
+        },
+        "top": 172,
+        "left": 0,
+        "scrollWidth": 391,
+        "width": 391,
+        "scrollHeight": 474,
+        "height": 302,
+        "axis": "y"
+      },
+      "back": {
+        "index": 0,
+        "id": "",
+        "cls": "kb-body",
+        "rect": {
+          "x": 26,
+          "y": 26,
+          "width": 302,
+          "height": 390.90625,
+          "top": 26,
+          "right": 328,
+          "bottom": 416.90625,
+          "left": 26
+        },
+        "top": 0,
+        "left": 0,
+        "scrollWidth": 391,
+        "width": 391,
+        "scrollHeight": 474,
+        "height": 302,
+        "axis": "y"
+      },
+      "moved": true,
+      "returned": true
+    },
+    "checks": {
+      "portraitNegative": true,
+      "hitArea44": true,
+      "mandatoryTargetsClipped": true,
+      "relevantTextUncut": true,
+      "actionOverlap": true,
+      "imagesLoaded": true,
+      "scrollResponded": true,
+      "languageNeedsReview": true
+    },
+    "effectiveBelow44": []
+  },
+  "afterTouch": {
+    "faction": "sancak",
+    "language": "en",
+    "viewport": [
+      412,
+      915
+    ],
+    "rot": true,
+    "place": "",
+    "time": 11680
+  },
+  "av": {
+    "events": 42,
+    "timeline": 139,
+    "frames": 130,
+    "audio": {
+      "type": "audio/webm;codecs=opus",
+      "bytes": 109173,
+      "started": 4116,
+      "ended": 11968,
+      "file": "game-audio.webm"
+    },
+    "matchedIntro": 1
+  },
+  "effectiveCaptureSha": "6e7447690ca69e9a93dab459788ee762638580846fcd025b3f941bbef10c8a73",
+  "status": "REVIEW"
+}
