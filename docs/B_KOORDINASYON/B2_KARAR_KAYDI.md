@@ -95,3 +95,13 @@ Motor, tablo, dondurulmuş koşucu, fikstür, eşik ve ürün kuralı DEĞİŞT�
   resmî ölçüm tanımı yetkili karar olmadan değişmez. **Ö3:** döngü ortalaması/karma strateji resmî kabul için reddedildi; sekizinci
   adım kuralı, NT=10 ve NI-2(a) korunur.
 - **Sv65:** tekdüze +7/+5 resmî kabulde reddedildi; fikstür, H1, bant, tavanlar korunur. Holdout BLOCKED; mevcut taahhüt silinmez.
+
+## 05.12.2026 — Kullanıcı talimatı: B3 çalışma yöntemi ve sanat desteği (REV02 ile birlikte bağlayıcı; çelişkide REV02 esas)
+- Eksik özel grafik Fable tarafından ÜRETİLMEZ; mevcut V13/V14 ve onaylı varlıklar kullanılır. 108 ekran mevcut kaynaklarla uygulanır
+  ve puanlanır; grafik dışı tasarım/yerleşim/işlev kusurları şimdi giderilir.
+- Grafik eksikliği yüzünden hedefe ulaşamayan ekranlar AÇIK bırakılır, erken kabul verilmez. Eksik grafikler tek listede bildirilir
+  (ekran + P35 referansı, istenen grafik ve amacı, boyut/oran/şeffaflık, Elentha/Kragmir ayrımı, mevcut görüntü, hedef referans,
+  öncelik ve yetersizlik gerekçesi; ortak grafik bir kez). Kullanıcı tek **V15** tamamlayıcı sanat paketi hazırlayacak.
+- Yalnız yeni grafiğe bağımlı işler kaldığında B3 ara teslim SHA'sı dondurulur ve REV02 sırasıyla B2'ye geçilir. V15 beklenerek
+  durulmaz; V15, B2 tamamlandıktan sonra uygulanır, eksik ekranlar yeniden puanlanır, B2'den etkilenen B3 alanları birlikte doğrulanır.
+- 85 asgari, 90+ hedef, P35 benzerliği, gerçek oyun verisi, 511 dosya sınırı korunur.
