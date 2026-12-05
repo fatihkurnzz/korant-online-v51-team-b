@@ -18,7 +18,7 @@ export const CSP = ["default-src 'self' data: blob:", "script-src 'self' 'unsafe
   "worker-src 'self' blob:", "object-src 'none'", "base-uri 'self'"].join('; ');
 const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg',
-  '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.bin': 'application/octet-stream', '.glb': 'model/gltf-binary', '.txt': 'text/plain; charset=utf-8' };
+  '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.mp4': 'audio/mp4', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.bin': 'application/octet-stream', '.glb': 'model/gltf-binary', '.txt': 'text/plain; charset=utf-8' };
 const KATI = `<script>(function(){var f=function(){throw new DOMException("Depolama bu ortamda kapali (yapit katı deneme)","SecurityError")};` +
   `["localStorage","sessionStorage"].forEach(function(k){try{Object.defineProperty(window,k,{configurable:true,get:f})}catch(e){}});` +
   `try{Object.defineProperty(window,"indexedDB",{configurable:true,get:f})}catch(e){}})();</script>`;

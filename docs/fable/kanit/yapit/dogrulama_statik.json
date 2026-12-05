@@ -1,17 +1,17 @@
 {
  "dosya": 505,
- "bayt": 141302740,
+ "bayt": 141302977,
  "MiB": 134.76,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "71709749714d2b4dc53331537b36e9aadf2ecf28901704ef36cdd20697ded647",
+ "manifest_sha256": "eaa7b163a0b547fd524c8a97ef8221eae7c7237ef4f66f41b2f09d17a92e91ec",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 92",
-  "commit": "75d5f7c",
-  "commit_tam": "75d5f7c18fba51d218e8d4240f896e572a8f0141",
+  "commit": "75d5f7c+değişik",
+  "commit_tam": "75d5f7c18fba51d218e8d4240f896e572a8f0141 (işlenmemiş değişiklik var)",
   "kaynak_sha256": "52c2a884af4d60482476939f023f7b0e092674bbc497ac64ef3c2770c666bff9",
   "kaynak_kisa": "52c2a884af4d",
   "kaynak_dosya": 491
@@ -29,7 +29,7 @@
    "dosya": 47,
    "MiB": 19.54
   },
-  "m4a": {
+  "mp4": {
    "dosya": 43,
    "MiB": 26.38
   },
@@ -49,7 +49,7 @@
    "dosya": 15,
    "MiB": 0.21
   },
-  "bin": {
+  "wasm": {
    "dosya": 23,
    "MiB": 6.29
   },

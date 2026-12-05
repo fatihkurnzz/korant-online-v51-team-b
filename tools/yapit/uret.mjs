@@ -102,8 +102,18 @@ const ortamKaynak = fs.readFileSync(path.join(ARAC, 'ortam.js'), 'utf8');
 if (!ortamKaynak.includes('/*__YAPIT_VERI__*/ null')) hata('ortam.js yer tutucusu yok');
 yaz('yapit/ortam.js', ortamKaynak.replace('/*__YAPIT_VERI__*/ null', JSON.stringify(veri)));
 
+// 5b) Uzantı uyarlaması (H-4; eski tools/yapit/uzanti_uyarla.py'nin yerine, manifestten ÖNCE): Yapıt sunucusu .m4a ve .bin sunmaz.
+//     *.m4a → *.mp4 (aynı AAC/MP4 kabı), *.bin → *.wasm (ikili görsel/efekt paketleri); içerik bayt bayt aynı, yalnız ad. Metin dosyalarındaki
+//     uzantı dizgeleri buna göre değişir. YAPIT_UZANTI=0 ile kapatılır (yalnız yerel karşılaştırma için).
+const uz = { m4a: 0, bin: 0, metin: 0 };
+if (process.env.YAPIT_UZANTI !== '0') {
+  const hepsi = []; const gez2 = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez2(r); else hepsi.push(r); } }; gez2('');
+  for (const r of hepsi) { const m = /\.(m4a|bin)$/.exec(r); if (!m) continue; fs.renameSync(path.join(CIK, r), path.join(CIK, r.replace(/\.(m4a|bin)$/, m[1] === 'm4a' ? '.mp4' : '.wasm'))); uz[m[1]]++; }
+  for (const r of hepsi) { if (!/\.(js|html|css|json)$/.test(r) || /^parti_\d+\.json$/.test(r)) continue; const d = path.join(CIK, r), a = fs.readFileSync(d, 'utf8'); const b = a.replace(/\.m4a\b/g, '.mp4').replace(/\.bin(?=["'`?\\)])/g, '.wasm'); if (a !== b) { fs.writeFileSync(d, b); uz.metin++; } }
+}
+
 // 6) Kimlik + manifest (manifest kendisini içermez; kimlik.json dahil)
-yaz('kimlik.json', JSON.stringify({ ...kimlik, uretici: 'tools/yapit/uret.mjs', kaynak_kume: 'tools/paket/yayin.mjs liste (sw.js hariç)', kopru_moduller: kopru, sorgu: say }, null, 1) + '\n');
+yaz('kimlik.json', JSON.stringify({ ...kimlik, uretici: 'tools/yapit/uret.mjs', kaynak_kume: 'tools/paket/yayin.mjs liste (sw.js hariç)', kopru_moduller: kopru, sorgu: say, uzanti_uyarlama: uz }, null, 1) + '\n');
 const tum = []; const gez = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez(r); else tum.push(r); } };
 gez(''); tum.sort();
 const dosyalar = {}; let bayt = 0;

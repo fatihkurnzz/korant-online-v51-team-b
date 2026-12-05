@@ -38,7 +38,7 @@ if (yayin.length > 511) hata(`dosya sayısı ${yayin.length} > 511`);
 B.dosya = yayin.length; B.bayt = bayt; B.MiB = +(bayt / 1048576).toFixed(2); B.en_buyuk = [enBuyuk[0], +(enBuyuk[1] / 1048576).toFixed(2)];
 B.manifest_sha256 = sha(fs.readFileSync(path.join(CIK, 'MANIFEST_SHA256.json'))); B.kimlik = man.kimlik;
 B.tur = {}; for (const r of yayin) { const u = (r.match(/\.([a-z0-9]+)$/i) || [, '?'])[1].toLowerCase(); const t = (B.tur[u] ||= { dosya: 0, MiB: 0 }); t.dosya++; t.MiB = +(t.MiB + fs.statSync(path.join(CIK, r)).size / 1048576).toFixed(2); }
-const ses = yayin.filter(r => /^audio\//.test(r)); const sesKok = {}; for (const r of ses) { const k = r.replace(/\.(mp3|ogg|m4a)$/, ''); (sesKok[k] ||= []).push(r.split('.').pop()); }
+const ses = yayin.filter(r => /^audio\//.test(r)); const sesKok = {}; for (const r of ses) { const k = r.replace(/\.(mp3|ogg|m4a|mp4)$/, ''); (sesKok[k] ||= []).push(r.split('.').pop()); }
 B.ses = { dosya: ses.length, tek_bicimli: Object.entries(sesKok).filter(([, v]) => v.length < 2).map(([k, v]) => k + '.' + v.join('/')) };
 
 // ---- 2) partiler ----
@@ -92,9 +92,10 @@ try {
   const OY = path.join(DEPO, 'oyun-son'); const t = tara(OY, { girisler: ['index.html'] });
   const eksik = t.eksik.filter(e => !/^video\/bolum-\*\.mp4$/.test(e.ref));
   for (const e of eksik) hata(`EKSİK başvuru: ${e.kaynak} → ${e.ref}`);
-  const yayinSet = new Set(yayin); const tasinmayan = t.dosyalar.filter(r => r !== 'sw.js' && !yayinSet.has(r));
+  const yayinSet = new Set(yayin); const uzAd = r => r.replace(/\.m4a$/, '.mp4').replace(/\.bin$/, '.wasm'); /* uret.mjs 5b uzantı uyarlaması */ const tasinmayan = t.dosyalar.filter(r => r !== 'sw.js' && !yayinSet.has(r) && !yayinSet.has(uzAd(r)));
+  for (const r of yayin) if (/\.(m4a|bin)$/.test(r)) hata('Yapıt sunucusunun sunmadığı uzantı: ' + r);
   for (const r of tasinmayan) hata('ana yayın dosyası yapıtta yok: ' + r);
-  const ekstra = yayin.filter(r => !t.dosyalar.includes(r));
+  const uzSet = new Set(t.dosyalar.map(uzAd)); const ekstra = yayin.filter(r => !t.dosyalar.includes(r) && !uzSet.has(r));
   B.basvuru = { ana_yayin_dosya: t.dosyalar.length, eksik: eksik.length, bilincli_istisna: t.eksik.length - eksik.length, yapitta_olmayan_ana_yayin_dosyasi: tasinmayan, yapita_ozgu: ekstra };
   if (ekstra.some(r => !/^(js\/yk\/|yapit\/|MANIFEST_SHA256\.json$|kimlik\.json$)/.test(r))) hata('beklenmeyen yapıta özgü dosya: ' + ekstra.join(', '));
 } catch (e) { hata('başvuru taraması çalışmadı: ' + e.message); }
