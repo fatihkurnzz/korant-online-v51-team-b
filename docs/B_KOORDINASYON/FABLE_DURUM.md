@@ -31,5 +31,16 @@ Araç kurulumu: `npm i esbuild@0.28.2 acorn@8.18.0 acorn-walk@8.3.5` → `NODE_P
   gerçek +7/+5 kuşanımında ödeme kuralı üç seviyede de bandın içinde. Kapının hangi fikstürle ölçüleceği **ürün/ölçüm tanımı kararıdır**;
   Fable tanımı sonuç gördükten sonra tek taraflı değiştirmedi, kapı AÇIK kaydedildi. Ödeme eğrisi, eşya ve Örs kuralları değişmedi.
 
+## B3 — V13/V14 entegrasyonu (bu dalda; geliştirici doğrulaması, 108 ekran puanlaması henüz YAPILMADI)
+- Altyapı: 86 V13 varlığı 4 ikili pakette (`img/p35/v13-*.bin`, `tools/p35/v13_paketle.mjs`), 22 efekt şeridi 2 pakette (`fx-savas.bin`, `fx-ui.bin`,
+  `tools/p35/fx_paketle.mjs`); çalışma zamanında Blob URL → CSS değişkeni. Yayın ağacı **499/511**. Kapatma: `?v13=0` / `dd_v13='0'`.
+- Uygulananlar (`css/p35-v13.css`, iki halk): pencere çerçevesi + başlık kemeri + iç kart + düğmeler + liste satırı + sekmeler, Savaş Sonucu (kanatlı arma,
+  yıldız, ödül plakaları), diyalog paneli + halk isimliği, girdi kutusu, Premium armaları. Efektler: savaş olayları (`js/fx.js` V14 kancaları) ve arayüz
+  olayları (`js/p33-canli.js`; zafer halesi, Örs, seviye, sandık, çark). Azaltılmış harekette efekt yok; oyun zamanlaması/hasar değişmedi.
+- Devir kusurları: `orient.js` sürükleme sonrası ilk dokunma ÇÖZÜLDÜ (`tools/p35/dokunma_test.js` 4/4). `bt.victory` +400 ms: incelendi, erken çıkışta
+  0,35 sn bilinçli fade-out (B1-02), kusur sayılmadı. Dar Elentha Örs hizası AÇIK.
+- Doğrulama: tam regresyon `98bb2df` efekt ağacında RC=0; ekran çekim aracı `tools/p35/cek.js` (880×406, 667×375, 412×915).
+- Açık: Kader Çarkı/Örs/VS/Destan/yetenek ağacı özel varlıkları, tooltip, eksik mikrovarlıklar, EN + dar görünüm taraması, 108 ekran ≥85 puanlaması.
+
 ## Sıradaki
 B3 hazırlığı (Rev3 `0c20fba` + V13/V14 + 108 P35) bu dalda; üretim entegrasyonu (`team-b/integration`) B2 kapıları kapanmadan yapılmaz.
