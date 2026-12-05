@@ -1,0 +1,6856 @@
+{
+ "arac": "tools/denge/koz_sv65_maliyet.mjs",
+ "seviye": 65,
+ "N": 200000,
+ "tohum": 1373000003,
+ "girdi": {
+  "plan": "test/pve/PLANS_R33.json",
+  "planSha256": "fa737548c4f2b6fc142561809f90b410c2ba8fd9473b69ae5f53fe70cfe30627",
+  "items": "oyun-son/shared/items.js",
+  "itemsSha256": "2590d745f8df622f869e4769c526ff73d19d80be5e1213b2eb0c1f1ceab5d74f"
+ },
+ "kurallar": {
+  "UP_CHANCE": [
+   1,
+   1,
+   1,
+   0.9,
+   0.85,
+   0.6,
+   0.45,
+   0.35,
+   0.25,
+   0.15
+  ],
+  "UP_STONES": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   5,
+   8,
+   12
+  ],
+  "SAFE_PLUS": 5,
+  "tasAkce": [
+   200,
+   800,
+   3000
+  ],
+  "tasToz": [
+   10,
+   30,
+   90
+  ],
+  "not": "Köz, Muska, sis, halk/klan Örs indirimi YOK (fikstür maliyet tanımıyla aynı)"
+ },
+ "butce": {
+  "tanim": "PLANS_R33 rare7 targetA/targetS: 12 yuvalı Yaran/Nişancı tam yasal Nadir +7 kuşanımının BEKLENEN maliyeti; öbür uzmanlıkların planı bu hedefe indirilmiş (alan: beforeA→c.a, loss ≤ %1,6)",
+  "a": 1571102.3965141615,
+  "s": 146.10675381263616,
+  "dust": 4383.2026143790845,
+  "uretici": "DOĞRULANMADI: PLANS_R33.json üreten betik depoda yok; bütçe JSON alanlarından (targetA/targetS/beforeA/c) okundu, c alanı bu betikte yeniden hesaplanıp doğrulandı"
+ },
+ "uzmanlik": {
+  "sur": {
+   "yuvaSayisi": 13,
+   "planKaydi": {
+    "c": {
+     "a": 1574070.2396514162,
+     "s": 146.041394335512,
+     "anvil": 1433477.1241830066,
+     "acq": 23760,
+     "craft": 116833.1154684096,
+     "dust": 4381.24183006536
+    },
+    "beforeA": 1781255.2505446626,
+    "beforeS": 164.46840958605662
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 2,
+      "ring2": 1,
+      "belt": 5,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1574070.24,
+      "satinAlma": 23760,
+      "orsUcreti": 1433477.12,
+      "tasAkce": 116833.12,
+      "tas": 146.0414,
+      "toz": 4381.24,
+      "deneme": 89.004,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.99999
+     },
+     "butceFarki": {
+      "akce": -2967.84,
+      "tas": 0.0654,
+      "akceOran": 1.0019,
+      "tasOran": 0.9996
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1573721.9648,
+       "p50": 1530400,
+       "p90": 2030720,
+       "p99": 2554240
+      },
+      "tas": {
+       "ort": 146.01172,
+       "p50": 142,
+       "p90": 185,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 88.992465,
+       "p50": 87,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.54916,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.99644,
+      "pButceAkce": 0.54738,
+      "pButceTas": 0.55727,
+      "pButceIkisi": 0.5472
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1430722.53,
+      "muskaliAkce": 1222722.09,
+      "muskaliTas": 117.5229,
+      "muskaAdedi": 15.556
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 2,
+      "ring2": 1,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 410099.87,
+      "satinAlma": 23760,
+      "orsUcreti": 348321.57,
+      "tasAkce": 38018.3,
+      "tas": 47.5229,
+      "toz": 1425.69,
+      "deneme": 47.523,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.904988
+     },
+     "butceFarki": {
+      "akce": 1161002.53,
+      "tas": 98.5839,
+      "akceOran": 0.261,
+      "tasOran": 0.3253
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 410015.3712,
+       "p50": 408000,
+       "p90": 441600,
+       "p99": 480480
+      },
+      "tas": {
+       "ort": 47.51541,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.51541,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 375267.71,
+      "muskaliAkce": 410099.87,
+      "muskaliTas": 47.5229,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "ear1:j:ear:7(tavan +5)",
+      "ear2:j:ear:7(tavan +5)",
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 2618062.4,
+      "satinAlma": 23760,
+      "orsUcreti": 2398541.18,
+      "tasAkce": 195761.22,
+      "tas": 244.7015,
+      "toz": 7341.05,
+      "deneme": 138.776,
+      "dusme": 15.889,
+      "pEnAzBirDusme": 0.999969,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -1046960,
+      "tas": -98.5948,
+      "akceOran": 1.6664,
+      "tasOran": 1.6748
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2618223.596,
+       "p50": 2577520,
+       "p90": 3210400,
+       "p99": 3835360
+      },
+      "tas": {
+       "ort": 244.71463,
+       "p50": 241,
+       "p90": 297,
+       "p99": 352
+      },
+      "deneme": {
+       "ort": 138.782555,
+       "p50": 137,
+       "p90": 161,
+       "p99": 185
+      },
+      "dusme": {
+       "ort": 15.89381,
+       "p50": 15,
+       "p90": 24,
+       "p99": 32
+      },
+      "pEnAzBirDusme": 0.999965,
+      "pButceAkce": 0.00075,
+      "pButceTas": 0.00018,
+      "pButceIkisi": 0.00018
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 553292.03,
+      "satinAlma": 23760,
+      "orsUcreti": 480141.18,
+      "tasAkce": 49390.85,
+      "tas": 61.7386,
+      "toz": 1852.16,
+      "deneme": 61.739,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.969267
+     },
+     "butceFarki": {
+      "akce": 1017810.37,
+      "tas": 84.3682,
+      "akceOran": 0.3522,
+      "tasOran": 0.4226
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 553288.642,
+       "p50": 549680,
+       "p90": 593040,
+       "p99": 636720
+      },
+      "tas": {
+       "ort": 61.73903,
+       "p50": 62,
+       "p90": 64,
+       "p99": 67
+      },
+      "deneme": {
+       "ort": 61.73903,
+       "p50": 62,
+       "p90": 64,
+       "p99": 67
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1781255.25,
+      "satinAlma": 23760,
+      "orsUcreti": 1625920.52,
+      "tasAkce": 131574.73,
+      "tas": 164.4684,
+      "toz": 4934.05,
+      "deneme": 99.283,
+      "dusme": 9.778,
+      "pEnAzBirDusme": 0.998318,
+      "pEnAzBirBasarisiz": 0.999998
+     },
+     "butceFarki": {
+      "akce": -210152.85,
+      "tas": -18.3617,
+      "akceOran": 1.1338,
+      "tasOran": 1.1257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1781945.392,
+       "p50": 1738640,
+       "p90": 2272640,
+       "p99": 2822560
+      },
+      "tas": {
+       "ort": 164.52789,
+       "p50": 161,
+       "p90": 206,
+       "p99": 252
+      },
+      "deneme": {
+       "ort": 99.30832,
+       "p50": 98,
+       "p90": 117,
+       "p99": 137
+      },
+      "dusme": {
+       "ort": 9.784055,
+       "p50": 9,
+       "p90": 16,
+       "p99": 23
+      },
+      "pEnAzBirDusme": 0.99831,
+      "pButceAkce": 0.3107,
+      "pButceTas": 0.307325,
+      "pButceIkisi": 0.305375
+     },
+     "duyarlilik": {
+      "ocakAkce": 1618663.2,
+      "muskaliAkce": 1379714.51,
+      "muskaliTas": 131.8758,
+      "muskaAdedi": 17.778
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 451003.4,
+      "satinAlma": 23760,
+      "orsUcreti": 385742.75,
+      "tasAkce": 41500.65,
+      "tas": 51.8758,
+      "toz": 1556.27,
+      "deneme": 51.876,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.931354
+     },
+     "butceFarki": {
+      "akce": 1120099,
+      "tas": 94.2309,
+      "akceOran": 0.2871,
+      "tasOran": 0.3551
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 450996.6768,
+       "p50": 447680,
+       "p90": 487040,
+       "p99": 527200
+      },
+      "tas": {
+       "ort": 51.87495,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "deneme": {
+       "ort": 51.87495,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 412429.12,
+      "muskaliAkce": 451003.4,
+      "muskaliTas": 51.8758,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:warrior:7:helm",
+     "ad": "Legendary king's helmet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:warrior:7:chest",
+     "ad": "Legendary king's steel corset",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:warrior:7:legs",
+     "ad": "Legendary king's strong armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:warrior:7:gloves",
+     "ad": "Legendary king's gauntlet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:warrior:7:boots",
+     "ad": "Legendary king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:neck:7",
+     "ad": "Red Dragon Necklace",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 45311.37,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:sword:7",
+     "ad": "Slayer",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "wl",
+     "taban": "w:shield:7",
+     "ad": "Plate Shield",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1.1316,
+     "tas": 1.1262,
+     "p90": 1.1191
+    },
+    "yasal5_resmi5": {
+     "akce": 1.0997,
+     "tas": 1.0916,
+     "p90": 1.1029
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.6632,
+     "tas": 1.6756,
+     "p90": 1.5809
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1.3492,
+     "tas": 1.2991,
+     "p90": 1.3429
+    },
+    "artis5den7ye": {
+     "resmi": 1163970.37,
+     "yasal": 1330251.85,
+     "tekduzeTavansiz": 2064770.37
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "ear1",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:neck:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "ring2",
+      "taban": "j:ring:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "belt",
+      "taban": "j:belt:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     }
+    ]
+   }
+  },
+  "yaran": {
+   "yuvaSayisi": 12,
+   "planKaydi": {
+    "c": {
+     "a": 1571102.3965141615,
+     "s": 146.10675381263616,
+     "anvil": 1432376.9934640522,
+     "acq": 21840,
+     "craft": 116885.40305010894,
+     "dust": 4383.2026143790845
+    },
+    "beforeA": 1571102.3965141615,
+    "beforeS": 146.10675381263616
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1571102.4,
+      "satinAlma": 21840,
+      "orsUcreti": 1432376.99,
+      "tasAkce": 116885.4,
+      "tas": 146.1068,
+      "toz": 4383.2,
+      "deneme": 89.07,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.999991
+     },
+     "butceFarki": {
+      "akce": 0,
+      "tas": 0,
+      "akceOran": 1,
+      "tasOran": 1
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1570726.4632,
+       "p50": 1526400,
+       "p90": 2030400,
+       "p99": 2555040
+      },
+      "tas": {
+       "ort": 146.075605,
+       "p50": 142,
+       "p90": 185,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 89.05844,
+       "p50": 87,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.550545,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.9963,
+      "pButceAkce": 0.55244,
+      "pButceTas": 0.557925,
+      "pButceIkisi": 0.551715
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1427864.7,
+      "muskaliAkce": 1219754.25,
+      "muskaliTas": 117.5882,
+      "muskaAdedi": 15.556
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 407132.03,
+      "satinAlma": 21840,
+      "orsUcreti": 347221.44,
+      "tasAkce": 38070.59,
+      "tas": 47.5882,
+      "toz": 1427.65,
+      "deneme": 47.588,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.910267
+     },
+     "butceFarki": {
+      "akce": 1163970.37,
+      "tas": 98.5185,
+      "akceOran": 0.2591,
+      "tasOran": 0.3257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 407069.7076,
+       "p50": 404000,
+       "p90": 440880,
+       "p99": 479760
+      },
+      "tas": {
+       "ort": 47.585195,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.585195,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 372409.88,
+      "muskaliAkce": 407132.03,
+      "muskaliTas": 47.5882,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "ear1:j:ear:7(tavan +5)",
+      "ear2:j:ear:7(tavan +5)",
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 2407909.54,
+      "satinAlma": 21840,
+      "orsUcreti": 2204997.65,
+      "tasAkce": 181071.9,
+      "tas": 226.3399,
+      "toz": 6790.2,
+      "deneme": 128.562,
+      "dusme": 14.667,
+      "pEnAzBirDusme": 0.999931,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -836807.15,
+      "tas": -80.2331,
+      "akceOran": 1.5326,
+      "tasOran": 1.5491
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2407327.5468,
+       "p50": 2365520,
+       "p90": 2974480,
+       "p99": 3583360
+      },
+      "tas": {
+       "ort": 226.2838,
+       "p50": 223,
+       "p90": 276,
+       "p99": 330
+      },
+      "deneme": {
+       "ort": 128.536785,
+       "p50": 127,
+       "p90": 150,
+       "p99": 173
+      },
+      "dusme": {
+       "ort": 14.660515,
+       "p50": 14,
+       "p90": 22,
+       "p99": 30
+      },
+      "pEnAzBirDusme": 0.9999,
+      "pButceAkce": 0.00706,
+      "pButceTas": 0.003155,
+      "pButceIkisi": 0.003155
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 509420.65,
+      "satinAlma": 21840,
+      "orsUcreti": 441619.87,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1061681.74,
+      "tas": 88.6558,
+      "akceOran": 0.3242,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 509400.9792,
+       "p50": 506240,
+       "p90": 547600,
+       "p99": 588960
+      },
+      "tas": {
+       "ort": 57.451035,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.451035,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1571102.4,
+      "satinAlma": 21840,
+      "orsUcreti": 1432376.99,
+      "tasAkce": 116885.4,
+      "tas": 146.1068,
+      "toz": 4383.2,
+      "deneme": 89.07,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.999991
+     },
+     "butceFarki": {
+      "akce": 0,
+      "tas": 0,
+      "akceOran": 1,
+      "tasOran": 1
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1570659.0112,
+       "p50": 1526560,
+       "p90": 2028000,
+       "p99": 2552960
+      },
+      "tas": {
+       "ort": 146.07116,
+       "p50": 142,
+       "p90": 185,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 89.05158,
+       "p50": 87,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.552865,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.99623,
+      "pButceAkce": 0.552015,
+      "pButceTas": 0.557345,
+      "pButceIkisi": 0.551275
+     },
+     "duyarlilik": {
+      "ocakAkce": 1427864.7,
+      "muskaliAkce": 1219754.25,
+      "muskaliTas": 117.5882,
+      "muskaAdedi": 15.556
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 407132.03,
+      "satinAlma": 21840,
+      "orsUcreti": 347221.44,
+      "tasAkce": 38070.59,
+      "tas": 47.5882,
+      "toz": 1427.65,
+      "deneme": 47.588,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.910267
+     },
+     "butceFarki": {
+      "akce": 1163970.37,
+      "tas": 98.5185,
+      "akceOran": 0.2591,
+      "tasOran": 0.3257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 407214.54,
+       "p50": 404000,
+       "p90": 441040,
+       "p99": 480000
+      },
+      "tas": {
+       "ort": 47.592835,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.592835,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 372409.88,
+      "muskaliAkce": 407132.03,
+      "muskaliTas": 47.5882,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:warrior:7:helm",
+     "ad": "Legendary king's helmet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:warrior:7:chest",
+     "ad": "Legendary king's steel corset",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:warrior:7:legs",
+     "ad": "Legendary king's strong armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:warrior:7:gloves",
+     "ad": "Legendary king's gauntlet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:warrior:7:boots",
+     "ad": "Legendary king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 40176.21,
+      "resmi5": 40176.21,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 40176.21,
+      "resmi5": 40176.21,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:neck:7",
+     "ad": "Red Dragon Necklace",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:axe2:7",
+     "ad": "Blade Axe",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 0.9988
+    },
+    "yasal5_resmi5": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1.0004
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.5326,
+     "tas": 1.5491,
+     "p90": 1.465
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1.2512,
+     "tas": 1.2073,
+     "p90": 1.2421
+    },
+    "artis5den7ye": {
+     "resmi": 1163970.37,
+     "yasal": 1163970.37,
+     "tekduzeTavansiz": 1898488.89
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "ear1",
+      "taban": "j:ear:7",
+      "resmi7": 5,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 0,
+      "tavansizEk": 146903.7
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:ear:7",
+      "resmi7": 5,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 0,
+      "tavansizEk": 146903.7
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:neck:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "ring2",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     }
+    ]
+   }
+  },
+  "agu": {
+   "yuvaSayisi": 13,
+   "planKaydi": {
+    "c": {
+     "a": 1574070.2396514164,
+     "s": 146.041394335512,
+     "anvil": 1433477.1241830066,
+     "acq": 23760,
+     "craft": 116833.1154684096,
+     "dust": 4381.24183006536
+    },
+    "beforeA": 1781255.2505446626,
+    "beforeS": 164.46840958605662
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 5,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 1,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1574070.24,
+      "satinAlma": 23760,
+      "orsUcreti": 1433477.12,
+      "tasAkce": 116833.12,
+      "tas": 146.0414,
+      "toz": 4381.24,
+      "deneme": 89.004,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.99999
+     },
+     "butceFarki": {
+      "akce": -2967.84,
+      "tas": 0.0654,
+      "akceOran": 1.0019,
+      "tasOran": 0.9996
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1573760.0816,
+       "p50": 1530560,
+       "p90": 2029920,
+       "p99": 2553600
+      },
+      "tas": {
+       "ort": 146.01359,
+       "p50": 142,
+       "p90": 184,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 88.993665,
+       "p50": 87,
+       "p90": 106,
+       "p99": 124
+      },
+      "dusme": {
+       "ort": 8.549525,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.996175,
+      "pButceAkce": 0.54718,
+      "pButceTas": 0.557445,
+      "pButceIkisi": 0.54703
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1430722.53,
+      "muskaliAkce": 1222722.09,
+      "muskaliTas": 117.5229,
+      "muskaAdedi": 15.556
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 1,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 410099.87,
+      "satinAlma": 23760,
+      "orsUcreti": 348321.57,
+      "tasAkce": 38018.3,
+      "tas": 47.5229,
+      "toz": 1425.69,
+      "deneme": 47.523,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.904988
+     },
+     "butceFarki": {
+      "akce": 1161002.53,
+      "tas": 98.5839,
+      "akceOran": 0.261,
+      "tasOran": 0.3253
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 410100.724,
+       "p50": 408000,
+       "p90": 441600,
+       "p99": 480480
+      },
+      "tas": {
+       "ort": 47.523845,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.523845,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 375267.71,
+      "muskaliAkce": 410099.87,
+      "muskaliTas": 47.5229,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "ear1:j:ear:7(tavan +5)",
+      "ear2:j:ear:7(tavan +5)",
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 2618062.4,
+      "satinAlma": 23760,
+      "orsUcreti": 2398541.18,
+      "tasAkce": 195761.22,
+      "tas": 244.7015,
+      "toz": 7341.05,
+      "deneme": 138.776,
+      "dusme": 15.889,
+      "pEnAzBirDusme": 0.999969,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -1046960,
+      "tas": -98.5948,
+      "akceOran": 1.6664,
+      "tasOran": 1.6748
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2617348.518,
+       "p50": 2574880,
+       "p90": 3212320,
+       "p99": 3844480
+      },
+      "tas": {
+       "ort": 244.64895,
+       "p50": 241,
+       "p90": 297,
+       "p99": 352
+      },
+      "deneme": {
+       "ort": 138.7562,
+       "p50": 137,
+       "p90": 161,
+       "p99": 185
+      },
+      "dusme": {
+       "ort": 15.877745,
+       "p50": 15,
+       "p90": 24,
+       "p99": 32
+      },
+      "pEnAzBirDusme": 0.99997,
+      "pButceAkce": 0.00079,
+      "pButceTas": 0.000255,
+      "pButceIkisi": 0.000255
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 553292.03,
+      "satinAlma": 23760,
+      "orsUcreti": 480141.18,
+      "tasAkce": 49390.85,
+      "tas": 61.7386,
+      "toz": 1852.16,
+      "deneme": 61.739,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.969267
+     },
+     "butceFarki": {
+      "akce": 1017810.37,
+      "tas": 84.3682,
+      "akceOran": 0.3522,
+      "tasOran": 0.4226
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 553289.2588,
+       "p50": 549680,
+       "p90": 593040,
+       "p99": 635680
+      },
+      "tas": {
+       "ort": 61.738885,
+       "p50": 62,
+       "p90": 64,
+       "p99": 67
+      },
+      "deneme": {
+       "ort": 61.738885,
+       "p50": 62,
+       "p90": 64,
+       "p99": 67
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1781255.25,
+      "satinAlma": 23760,
+      "orsUcreti": 1625920.52,
+      "tasAkce": 131574.73,
+      "tas": 164.4684,
+      "toz": 4934.05,
+      "deneme": 99.283,
+      "dusme": 9.778,
+      "pEnAzBirDusme": 0.998318,
+      "pEnAzBirBasarisiz": 0.999998
+     },
+     "butceFarki": {
+      "akce": -210152.85,
+      "tas": -18.3617,
+      "akceOran": 1.1338,
+      "tasOran": 1.1257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1780135.7172,
+       "p50": 1736800,
+       "p90": 2267360,
+       "p99": 2812000
+      },
+      "tas": {
+       "ort": 164.374095,
+       "p50": 161,
+       "p90": 205,
+       "p99": 251
+      },
+      "deneme": {
+       "ort": 99.243845,
+       "p50": 98,
+       "p90": 117,
+       "p99": 137
+      },
+      "dusme": {
+       "ort": 9.76142,
+       "p50": 9,
+       "p90": 16,
+       "p99": 23
+      },
+      "pEnAzBirDusme": 0.998205,
+      "pButceAkce": 0.31054,
+      "pButceTas": 0.3073,
+      "pButceIkisi": 0.305345
+     },
+     "duyarlilik": {
+      "ocakAkce": 1618663.2,
+      "muskaliAkce": 1379714.51,
+      "muskaliTas": 131.8758,
+      "muskaAdedi": 17.778
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 451003.4,
+      "satinAlma": 23760,
+      "orsUcreti": 385742.75,
+      "tasAkce": 41500.65,
+      "tas": 51.8758,
+      "toz": 1556.27,
+      "deneme": 51.876,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.931354
+     },
+     "butceFarki": {
+      "akce": 1120099,
+      "tas": 94.2309,
+      "akceOran": 0.2871,
+      "tasOran": 0.3551
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 450989.9412,
+       "p50": 447680,
+       "p90": 487040,
+       "p99": 526960
+      },
+      "tas": {
+       "ort": 51.875725,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "deneme": {
+       "ort": 51.875725,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 412429.12,
+      "muskaliAkce": 451003.4,
+      "muskaliTas": 51.8758,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:rogue:7:helm",
+     "ad": "Cool-headed king's do-rag",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 43871.37,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:rogue:7:chest",
+     "ad": "Cool-headed king's chest armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:rogue:7:legs",
+     "ad": "Cool-headed king's leg armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:rogue:7:gloves",
+     "ad": "Cool-headed king's glove",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:rogue:7:boots",
+     "ad": "Cool-headed king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:neck:7",
+     "ad": "Red Dragon Necklace",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:dagger:7",
+     "ad": "Shard",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "wl",
+     "taban": "w:dagger:7",
+     "ad": "Shard",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1.1316,
+     "tas": 1.1262,
+     "p90": 1.117
+    },
+    "yasal5_resmi5": {
+     "akce": 1.0997,
+     "tas": 1.0916,
+     "p90": 1.1029
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.6632,
+     "tas": 1.6756,
+     "p90": 1.5825
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1.3492,
+     "tas": 1.2991,
+     "p90": 1.3429
+    },
+    "artis5den7ye": {
+     "resmi": 1163970.37,
+     "yasal": 1330251.85,
+     "tekduzeTavansiz": 2064770.37
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "helm",
+      "taban": "a:rogue:7:helm",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     },
+     {
+      "yuva": "ear1",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:neck:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:ring:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring2",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     }
+    ]
+   }
+  },
+  "nisanci": {
+   "yuvaSayisi": 12,
+   "planKaydi": {
+    "c": {
+     "a": 1571102.3965141615,
+     "s": 146.10675381263616,
+     "anvil": 1432376.9934640522,
+     "acq": 21840,
+     "craft": 116885.40305010894,
+     "dust": 4383.2026143790845
+    },
+    "beforeA": 1571102.3965141615,
+    "beforeS": 146.10675381263616
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1571102.4,
+      "satinAlma": 21840,
+      "orsUcreti": 1432376.99,
+      "tasAkce": 116885.4,
+      "tas": 146.1068,
+      "toz": 4383.2,
+      "deneme": 89.07,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.999991
+     },
+     "butceFarki": {
+      "akce": 0,
+      "tas": 0,
+      "akceOran": 1,
+      "tasOran": 1
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1569421.744,
+       "p50": 1526320,
+       "p90": 2028240,
+       "p99": 2551760
+      },
+      "tas": {
+       "ort": 145.96603,
+       "p50": 142,
+       "p90": 185,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 89.00606,
+       "p50": 87,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.53661,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.996055,
+      "pButceAkce": 0.55311,
+      "pButceTas": 0.559055,
+      "pButceIkisi": 0.552355
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1427864.7,
+      "muskaliAkce": 1219754.25,
+      "muskaliTas": 117.5882,
+      "muskaAdedi": 15.556
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 407132.03,
+      "satinAlma": 21840,
+      "orsUcreti": 347221.44,
+      "tasAkce": 38070.59,
+      "tas": 47.5882,
+      "toz": 1427.65,
+      "deneme": 47.588,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.910267
+     },
+     "butceFarki": {
+      "akce": 1163970.37,
+      "tas": 98.5185,
+      "akceOran": 0.2591,
+      "tasOran": 0.3257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 407225.4004,
+       "p50": 404000,
+       "p90": 440880,
+       "p99": 480240
+      },
+      "tas": {
+       "ort": 47.594695,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.594695,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 372409.88,
+      "muskaliAkce": 407132.03,
+      "muskaliTas": 47.5882,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "ear1:j:ear:7(tavan +5)",
+      "ear2:j:ear:7(tavan +5)",
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 2407909.54,
+      "satinAlma": 21840,
+      "orsUcreti": 2204997.65,
+      "tasAkce": 181071.9,
+      "tas": 226.3399,
+      "toz": 6790.2,
+      "deneme": 128.562,
+      "dusme": 14.667,
+      "pEnAzBirDusme": 0.999931,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -836807.15,
+      "tas": -80.2331,
+      "akceOran": 1.5326,
+      "tasOran": 1.5491
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2406947.6824,
+       "p50": 2364320,
+       "p90": 2975120,
+       "p99": 3580480
+      },
+      "tas": {
+       "ort": 226.261305,
+       "p50": 223,
+       "p90": 277,
+       "p99": 330
+      },
+      "deneme": {
+       "ort": 128.529675,
+       "p50": 127,
+       "p90": 150,
+       "p99": 173
+      },
+      "dusme": {
+       "ort": 14.65295,
+       "p50": 14,
+       "p90": 22,
+       "p99": 30
+      },
+      "pEnAzBirDusme": 0.99988,
+      "pButceAkce": 0.00689,
+      "pButceTas": 0.002755,
+      "pButceIkisi": 0.002755
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 509420.65,
+      "satinAlma": 21840,
+      "orsUcreti": 441619.87,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1061681.74,
+      "tas": 88.6558,
+      "akceOran": 0.3242,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 509359.6304,
+       "p50": 506240,
+       "p90": 547600,
+       "p99": 588720
+      },
+      "tas": {
+       "ort": 57.447555,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.447555,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1571102.4,
+      "satinAlma": 21840,
+      "orsUcreti": 1432376.99,
+      "tasAkce": 116885.4,
+      "tas": 146.1068,
+      "toz": 4383.2,
+      "deneme": 89.07,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.999991
+     },
+     "butceFarki": {
+      "akce": 0,
+      "tas": 0,
+      "akceOran": 1,
+      "tasOran": 1
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1572439.0384,
+       "p50": 1528320,
+       "p90": 2030480,
+       "p99": 2558080
+      },
+      "tas": {
+       "ort": 146.217125,
+       "p50": 143,
+       "p90": 185,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 89.12369,
+       "p50": 88,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.56703,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.99648,
+      "pButceAkce": 0.54972,
+      "pButceTas": 0.55497,
+      "pButceIkisi": 0.54892
+     },
+     "duyarlilik": {
+      "ocakAkce": 1427864.7,
+      "muskaliAkce": 1219754.25,
+      "muskaliTas": 117.5882,
+      "muskaAdedi": 15.556
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 407132.03,
+      "satinAlma": 21840,
+      "orsUcreti": 347221.44,
+      "tasAkce": 38070.59,
+      "tas": 47.5882,
+      "toz": 1427.65,
+      "deneme": 47.588,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.910267
+     },
+     "butceFarki": {
+      "akce": 1163970.37,
+      "tas": 98.5185,
+      "akceOran": 0.2591,
+      "tasOran": 0.3257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 407096.8828,
+       "p50": 404000,
+       "p90": 440880,
+       "p99": 479760
+      },
+      "tas": {
+       "ort": 47.584825,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.584825,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 372409.88,
+      "muskaliAkce": 407132.03,
+      "muskaliTas": 47.5882,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:rogue:7:helm",
+     "ad": "Cool-headed king's do-rag",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:rogue:7:chest",
+     "ad": "Cool-headed king's chest armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:rogue:7:legs",
+     "ad": "Cool-headed king's leg armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:rogue:7:gloves",
+     "ad": "Cool-headed king's glove",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:rogue:7:boots",
+     "ad": "Cool-headed king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 40176.21,
+      "resmi5": 40176.21,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 40176.21,
+      "resmi5": 40176.21,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:neck:7",
+     "ad": "Red Dragon Necklace",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:bow:7",
+     "ad": "Iron Bow",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 1,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1.0011
+    },
+    "yasal5_resmi5": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.5326,
+     "tas": 1.5491,
+     "p90": 1.4668
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1.2512,
+     "tas": 1.2073,
+     "p90": 1.2421
+    },
+    "artis5den7ye": {
+     "resmi": 1163970.37,
+     "yasal": 1163970.37,
+     "tekduzeTavansiz": 1898488.89
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "ear1",
+      "taban": "j:ear:7",
+      "resmi7": 5,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 0,
+      "tavansizEk": 146903.7
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:ear:7",
+      "resmi7": 5,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 0,
+      "tavansizEk": 146903.7
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:neck:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "ring2",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     }
+    ]
+   }
+  },
+  "otaci": {
+   "yuvaSayisi": 13,
+   "planKaydi": {
+    "c": {
+     "a": 1574070.2396514162,
+     "s": 146.04139433551202,
+     "anvil": 1433477.1241830064,
+     "acq": 23760,
+     "craft": 116833.1154684096,
+     "dust": 4381.24183006536
+    },
+    "beforeA": 1781255.2505446626,
+    "beforeS": 164.46840958605662
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 1,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1574070.24,
+      "satinAlma": 23760,
+      "orsUcreti": 1433477.12,
+      "tasAkce": 116833.12,
+      "tas": 146.0414,
+      "toz": 4381.24,
+      "deneme": 89.004,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.99999
+     },
+     "butceFarki": {
+      "akce": -2967.84,
+      "tas": 0.0654,
+      "akceOran": 1.0019,
+      "tasOran": 0.9996
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1574414.2544,
+       "p50": 1531200,
+       "p90": 2032640,
+       "p99": 2559360
+      },
+      "tas": {
+       "ort": 146.07205,
+       "p50": 142,
+       "p90": 185,
+       "p99": 229
+      },
+      "deneme": {
+       "ort": 89.013415,
+       "p50": 87,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.56302,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.99614,
+      "pButceAkce": 0.546945,
+      "pButceTas": 0.5572,
+      "pButceIkisi": 0.54682
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1430722.53,
+      "muskaliAkce": 1222722.09,
+      "muskaliTas": 117.5229,
+      "muskaAdedi": 15.556
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 1,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 410099.87,
+      "satinAlma": 23760,
+      "orsUcreti": 348321.57,
+      "tasAkce": 38018.3,
+      "tas": 47.5229,
+      "toz": 1425.69,
+      "deneme": 47.523,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.904988
+     },
+     "butceFarki": {
+      "akce": 1161002.53,
+      "tas": 98.5839,
+      "akceOran": 0.261,
+      "tasOran": 0.3253
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 410064.9856,
+       "p50": 408000,
+       "p90": 441600,
+       "p99": 480480
+      },
+      "tas": {
+       "ort": 47.52082,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.52082,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 375267.71,
+      "muskaliAkce": 410099.87,
+      "muskaliTas": 47.5229,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "ear1:j:ear:7(tavan +5)",
+      "ear2:j:ear:7(tavan +5)",
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 2618062.4,
+      "satinAlma": 23760,
+      "orsUcreti": 2398541.18,
+      "tasAkce": 195761.22,
+      "tas": 244.7015,
+      "toz": 7341.05,
+      "deneme": 138.776,
+      "dusme": 15.889,
+      "pEnAzBirDusme": 0.999969,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -1046960,
+      "tas": -98.5948,
+      "akceOran": 1.6664,
+      "tasOran": 1.6748
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2618575.1376,
+       "p50": 2576800,
+       "p90": 3211680,
+       "p99": 3843440
+      },
+      "tas": {
+       "ort": 244.745,
+       "p50": 241,
+       "p90": 297,
+       "p99": 353
+      },
+      "deneme": {
+       "ort": 138.79263,
+       "p50": 137,
+       "p90": 161,
+       "p99": 185
+      },
+      "dusme": {
+       "ort": 15.8991,
+       "p50": 15,
+       "p90": 24,
+       "p99": 32
+      },
+      "pEnAzBirDusme": 0.99997,
+      "pButceAkce": 0.000775,
+      "pButceTas": 0.000165,
+      "pButceIkisi": 0.000165
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 553292.03,
+      "satinAlma": 23760,
+      "orsUcreti": 480141.18,
+      "tasAkce": 49390.85,
+      "tas": 61.7386,
+      "toz": 1852.16,
+      "deneme": 61.739,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.969267
+     },
+     "butceFarki": {
+      "akce": 1017810.37,
+      "tas": 84.3682,
+      "akceOran": 0.3522,
+      "tasOran": 0.4226
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 553355.712,
+       "p50": 549680,
+       "p90": 593040,
+       "p99": 636720
+      },
+      "tas": {
+       "ort": 61.74431,
+       "p50": 62,
+       "p90": 65,
+       "p99": 67
+      },
+      "deneme": {
+       "ort": 61.74431,
+       "p50": 62,
+       "p90": 65,
+       "p99": 67
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1781255.25,
+      "satinAlma": 23760,
+      "orsUcreti": 1625920.52,
+      "tasAkce": 131574.73,
+      "tas": 164.4684,
+      "toz": 4934.05,
+      "deneme": 99.283,
+      "dusme": 9.778,
+      "pEnAzBirDusme": 0.998318,
+      "pEnAzBirBasarisiz": 0.999998
+     },
+     "butceFarki": {
+      "akce": -210152.85,
+      "tas": -18.3617,
+      "akceOran": 1.1338,
+      "tasOran": 1.1257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1781491.0824,
+       "p50": 1738000,
+       "p90": 2272560,
+       "p99": 2816480
+      },
+      "tas": {
+       "ort": 164.488175,
+       "p50": 161,
+       "p90": 206,
+       "p99": 252
+      },
+      "deneme": {
+       "ort": 99.29268,
+       "p50": 98,
+       "p90": 117,
+       "p99": 137
+      },
+      "dusme": {
+       "ort": 9.777165,
+       "p50": 9,
+       "p90": 16,
+       "p99": 23
+      },
+      "pEnAzBirDusme": 0.99831,
+      "pButceAkce": 0.310455,
+      "pButceTas": 0.307275,
+      "pButceIkisi": 0.30528
+     },
+     "duyarlilik": {
+      "ocakAkce": 1618663.2,
+      "muskaliAkce": 1379714.51,
+      "muskaliTas": 131.8758,
+      "muskaAdedi": 17.778
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 451003.4,
+      "satinAlma": 23760,
+      "orsUcreti": 385742.75,
+      "tasAkce": 41500.65,
+      "tas": 51.8758,
+      "toz": 1556.27,
+      "deneme": 51.876,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.931354
+     },
+     "butceFarki": {
+      "akce": 1120099,
+      "tas": 94.2309,
+      "akceOran": 0.2871,
+      "tasOran": 0.3551
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 451076.1072,
+       "p50": 447680,
+       "p90": 487040,
+       "p99": 527200
+      },
+      "tas": {
+       "ort": 51.88147,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "deneme": {
+       "ort": 51.88147,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 412429.12,
+      "muskaliAkce": 451003.4,
+      "muskaliTas": 51.8758,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:priest:7:helm",
+     "ad": "Wise king's helmet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:priest:7:chest",
+     "ad": "Wise king's steel corset",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:priest:7:legs",
+     "ad": "Wise king's strong armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:priest:7:gloves",
+     "ad": "Wise king's gauntlet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:priest:7:boots",
+     "ad": "Wise king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:neck:7",
+     "ad": "Red Dragon Necklace",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:mace:7",
+     "ad": "Impact",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "wl",
+     "taban": "w:shield:7",
+     "ad": "Plate Shield",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 43871.37,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1.1316,
+     "tas": 1.1262,
+     "p90": 1.118
+    },
+    "yasal5_resmi5": {
+     "akce": 1.0997,
+     "tas": 1.0916,
+     "p90": 1.1029
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.6632,
+     "tas": 1.6756,
+     "p90": 1.5801
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1.3492,
+     "tas": 1.2991,
+     "p90": 1.3429
+    },
+    "artis5den7ye": {
+     "resmi": 1163970.37,
+     "yasal": 1330251.85,
+     "tekduzeTavansiz": 2064770.37
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "ear1",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:neck:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:ring:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring2",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "wl",
+      "taban": "w:shield:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     }
+    ]
+   }
+  },
+  "bozan": {
+   "yuvaSayisi": 13,
+   "planKaydi": {
+    "c": {
+     "a": 1574070.2396514162,
+     "s": 146.041394335512,
+     "anvil": 1433477.1241830066,
+     "acq": 23760,
+     "craft": 116833.1154684096,
+     "dust": 4381.24183006536
+    },
+    "beforeA": 1781255.2505446626,
+    "beforeS": 164.46840958605662
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 1,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1574070.24,
+      "satinAlma": 23760,
+      "orsUcreti": 1433477.12,
+      "tasAkce": 116833.12,
+      "tas": 146.0414,
+      "toz": 4381.24,
+      "deneme": 89.004,
+      "dusme": 8.556,
+      "pEnAzBirDusme": 0.996263,
+      "pEnAzBirBasarisiz": 0.99999
+     },
+     "butceFarki": {
+      "akce": -2967.84,
+      "tas": 0.0654,
+      "akceOran": 1.0019,
+      "tasOran": 0.9996
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1574349.208,
+       "p50": 1530560,
+       "p90": 2030720,
+       "p99": 2567840
+      },
+      "tas": {
+       "ort": 146.06549,
+       "p50": 142,
+       "p90": 185,
+       "p99": 230
+      },
+      "deneme": {
+       "ort": 89.011215,
+       "p50": 87,
+       "p90": 106,
+       "p99": 125
+      },
+      "dusme": {
+       "ort": 8.56372,
+       "p50": 8,
+       "p90": 14,
+       "p99": 21
+      },
+      "pEnAzBirDusme": 0.995935,
+      "pButceAkce": 0.54717,
+      "pButceTas": 0.55707,
+      "pButceIkisi": 0.547015
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1430722.53,
+      "muskaliAkce": 1222722.09,
+      "muskaliTas": 117.5229,
+      "muskaAdedi": 15.556
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 4,
+      "ear2": 4,
+      "neck": 1,
+      "ring1": 1,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 410099.87,
+      "satinAlma": 23760,
+      "orsUcreti": 348321.57,
+      "tasAkce": 38018.3,
+      "tas": 47.5229,
+      "toz": 1425.69,
+      "deneme": 47.523,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.904988
+     },
+     "butceFarki": {
+      "akce": 1161002.53,
+      "tas": 98.5839,
+      "akceOran": 0.261,
+      "tasOran": 0.3253
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 410101.4984,
+       "p50": 408000,
+       "p90": 441600,
+       "p99": 480480
+      },
+      "tas": {
+       "ort": 47.522365,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "deneme": {
+       "ort": 47.522365,
+       "p50": 47,
+       "p90": 50,
+       "p99": 52
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 375267.71,
+      "muskaliAkce": 410099.87,
+      "muskaliTas": 47.5229,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "ear1:j:ear:7(tavan +5)",
+      "ear2:j:ear:7(tavan +5)",
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 2618062.4,
+      "satinAlma": 23760,
+      "orsUcreti": 2398541.18,
+      "tasAkce": 195761.22,
+      "tas": 244.7015,
+      "toz": 7341.05,
+      "deneme": 138.776,
+      "dusme": 15.889,
+      "pEnAzBirDusme": 0.999969,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -1046960,
+      "tas": -98.5948,
+      "akceOran": 1.6664,
+      "tasOran": 1.6748
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2617239.3788,
+       "p50": 2574400,
+       "p90": 3210880,
+       "p99": 3839120
+      },
+      "tas": {
+       "ort": 244.6376,
+       "p50": 241,
+       "p90": 297,
+       "p99": 353
+      },
+      "deneme": {
+       "ort": 138.747135,
+       "p50": 137,
+       "p90": 161,
+       "p99": 185
+      },
+      "dusme": {
+       "ort": 15.8761,
+       "p50": 15,
+       "p90": 24,
+       "p99": 32
+      },
+      "pEnAzBirDusme": 0.999935,
+      "pButceAkce": 0.00076,
+      "pButceTas": 0.00023,
+      "pButceIkisi": 0.00023
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": false,
+     "yasalDisiYuvalar": [
+      "neck:j:neck:7(tavan +2)",
+      "ring1:j:ring:7(tavan +2)",
+      "ring2:j:ring:7(tavan +2)"
+     ],
+     "maliyetTuru": "VARSAYIMSAL (Örs tavanı yok sayıldı; oyunda yapılamaz, gerçek maliyet tanımsız)",
+     "beklenen": {
+      "akce": 553292.03,
+      "satinAlma": 23760,
+      "orsUcreti": 480141.18,
+      "tasAkce": 49390.85,
+      "tas": 61.7386,
+      "toz": 1852.16,
+      "deneme": 61.739,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.969267
+     },
+     "butceFarki": {
+      "akce": 1017810.37,
+      "tas": 84.3682,
+      "akceOran": 0.3522,
+      "tasOran": 0.4226
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 553272.5408,
+       "p50": 549680,
+       "p90": 593040,
+       "p99": 635680
+      },
+      "tas": {
+       "ort": 61.73716,
+       "p50": 62,
+       "p90": 65,
+       "p99": 67
+      },
+      "deneme": {
+       "ort": 61.73716,
+       "p50": 62,
+       "p90": 65,
+       "p99": 67
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 7,
+      "wr": 7,
+      "wl": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1781255.25,
+      "satinAlma": 23760,
+      "orsUcreti": 1625920.52,
+      "tasAkce": 131574.73,
+      "tas": 164.4684,
+      "toz": 4934.05,
+      "deneme": 99.283,
+      "dusme": 9.778,
+      "pEnAzBirDusme": 0.998318,
+      "pEnAzBirBasarisiz": 0.999998
+     },
+     "butceFarki": {
+      "akce": -210152.85,
+      "tas": -18.3617,
+      "akceOran": 1.1338,
+      "tasOran": 1.1257
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1780576.0792,
+       "p50": 1736800,
+       "p90": 2270640,
+       "p99": 2825120
+      },
+      "tas": {
+       "ort": 164.41055,
+       "p50": 161,
+       "p90": 206,
+       "p99": 253
+      },
+      "deneme": {
+       "ort": 99.25935,
+       "p50": 98,
+       "p90": 117,
+       "p99": 137
+      },
+      "dusme": {
+       "ort": 9.76638,
+       "p50": 9,
+       "p90": 16,
+       "p99": 23
+      },
+      "pEnAzBirDusme": 0.998235,
+      "pButceAkce": 0.310485,
+      "pButceTas": 0.30714,
+      "pButceIkisi": 0.30517
+     },
+     "duyarlilik": {
+      "ocakAkce": 1618663.2,
+      "muskaliAkce": 1379714.51,
+      "muskaliTas": 131.8758,
+      "muskaAdedi": 17.778
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 2,
+      "ring1": 2,
+      "ring2": 2,
+      "belt": 5,
+      "wr": 5,
+      "wl": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 451003.4,
+      "satinAlma": 23760,
+      "orsUcreti": 385742.75,
+      "tasAkce": 41500.65,
+      "tas": 51.8758,
+      "toz": 1556.27,
+      "deneme": 51.876,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.931354
+     },
+     "butceFarki": {
+      "akce": 1120099,
+      "tas": 94.2309,
+      "akceOran": 0.2871,
+      "tasOran": 0.3551
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 450949.8836,
+       "p50": 447680,
+       "p90": 487040,
+       "p99": 526960
+      },
+      "tas": {
+       "ort": 51.87243,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "deneme": {
+       "ort": 51.87243,
+       "p50": 52,
+       "p90": 54,
+       "p99": 57
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 412429.12,
+      "muskaliAkce": 451003.4,
+      "muskaliTas": 51.8758,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:priest:7:helm",
+     "ad": "Wise king's helmet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:priest:7:chest",
+     "ad": "Wise king's steel corset",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:priest:7:legs",
+     "ad": "Wise king's strong armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:priest:7:gloves",
+     "ad": "Wise king's gauntlet",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:priest:7:boots",
+     "ad": "Wise king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:ear:7",
+     "ad": "Crystal Earring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 5,
+     "resmi7": 4,
+     "resmi5": 4,
+     "yasal7": 5,
+     "yasal5": 5,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 22764.44,
+      "resmi5": 22764.44,
+      "yasal7": 40176.21,
+      "yasal5": 40176.21,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:neck:7",
+     "ad": "Red Dragon Necklace",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 1,
+     "resmi5": 1,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 3040,
+      "resmi5": 3040,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:ring:7",
+     "ad": "Diamond Ring",
+     "derece": 1,
+     "kademe": 6,
+     "sv": 1,
+     "enDusuk": 0,
+     "tavan": 2,
+     "resmi7": 2,
+     "resmi5": 2,
+     "yasal7": 2,
+     "yasal5": 2,
+     "tekduze7Yasal": false,
+     "tekduze5Yasal": false,
+     "maliyet": {
+      "resmi7": 6080,
+      "resmi5": 6080,
+      "yasal7": 6080,
+      "yasal5": 6080,
+      "tekduze7Tavansiz": 187079.91,
+      "tekduze5Tavansiz": 40176.21
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 45311.37,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:mace:7",
+     "ad": "Impact",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "wl",
+     "taban": "w:shield:7",
+     "ad": "Plate Shield",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1.1316,
+     "tas": 1.1262,
+     "p90": 1.1181
+    },
+    "yasal5_resmi5": {
+     "akce": 1.0997,
+     "tas": 1.0916,
+     "p90": 1.1029
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.6632,
+     "tas": 1.6756,
+     "p90": 1.5812
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1.3492,
+     "tas": 1.2991,
+     "p90": 1.3429
+    },
+    "artis5den7ye": {
+     "resmi": 1163970.37,
+     "yasal": 1330251.85,
+     "tekduzeTavansiz": 2064770.37
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "ear1",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:ear:7",
+      "resmi7": 4,
+      "tavan": 5,
+      "yasal7": 5,
+      "yasalEk": 17411.77,
+      "tavansizEk": 164315.47
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:neck:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:ring:7",
+      "resmi7": 1,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 3040,
+      "tavansizEk": 184039.91
+     },
+     {
+      "yuva": "ring2",
+      "taban": "j:ring:7",
+      "resmi7": 2,
+      "tavan": 2,
+      "yasal7": 2,
+      "yasalEk": 0,
+      "tavansizEk": 180999.91
+     },
+     {
+      "yuva": "belt",
+      "taban": "j:belt:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     }
+    ]
+   }
+  },
+  "alaz": {
+   "yuvaSayisi": 12,
+   "planKaydi": {
+    "c": {
+     "a": 1573852.0261437905,
+     "s": 145.22875816993468,
+     "anvil": 1434629.0196078434,
+     "acq": 23040,
+     "craft": 116183.00653594772,
+     "dust": 4356.862745098039
+    },
+    "beforeA": 2530474.248366013,
+    "beforeS": 226.3398692810457
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 5,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 5,
+      "ear2": 7,
+      "neck": 5,
+      "ring1": 6,
+      "ring2": 7,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1573852.03,
+      "satinAlma": 23040,
+      "orsUcreti": 1434629.02,
+      "tasAkce": 116183.01,
+      "tas": 145.2288,
+      "toz": 4356.86,
+      "deneme": 94.673,
+      "dusme": 7.333,
+      "pEnAzBirDusme": 0.991696,
+      "pEnAzBirBasarisiz": 0.999991
+     },
+     "butceFarki": {
+      "akce": -2749.63,
+      "tas": 0.878,
+      "akceOran": 1.0018,
+      "tasOran": 0.994
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1574560.0392,
+       "p50": 1531840,
+       "p90": 1998240,
+       "p99": 2512000
+      },
+      "tas": {
+       "ort": 145.287025,
+       "p50": 142,
+       "p90": 181,
+       "p99": 224
+      },
+      "deneme": {
+       "ort": 94.699115,
+       "p50": 93,
+       "p90": 110,
+       "p99": 129
+      },
+      "dusme": {
+       "ort": 7.33853,
+       "p50": 7,
+       "p90": 13,
+       "p99": 19
+      },
+      "pEnAzBirDusme": 0.99177,
+      "pButceAkce": 0.549735,
+      "pButceTas": 0.571955,
+      "pButceIkisi": 0.549735
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1430389.12,
+      "muskaliAkce": 1272696.47,
+      "muskaliTas": 120.7843,
+      "muskaAdedi": 13.333
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 535096.47,
+      "satinAlma": 23040,
+      "orsUcreti": 466095.69,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1036005.93,
+      "tas": 88.6558,
+      "akceOran": 0.3406,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 535139.8344,
+       "p50": 529440,
+       "p90": 574080,
+       "p99": 618720
+      },
+      "tas": {
+       "ort": 57.453065,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.453065,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 488486.9,
+      "muskaliAkce": 535096.47,
+      "muskaliTas": 57.451,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 2530474.25,
+      "satinAlma": 23040,
+      "orsUcreti": 2326362.35,
+      "tasAkce": 181071.9,
+      "tas": 226.3399,
+      "toz": 6790.2,
+      "deneme": 128.562,
+      "dusme": 14.667,
+      "pEnAzBirDusme": 0.999931,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -959371.85,
+      "tas": -80.2331,
+      "akceOran": 1.6106,
+      "tasOran": 1.5491
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2530137.3392,
+       "p50": 2486880,
+       "p90": 3125120,
+       "p99": 3753760
+      },
+      "tas": {
+       "ort": 226.31493,
+       "p50": 223,
+       "p90": 276,
+       "p99": 329
+      },
+      "deneme": {
+       "ort": 128.5448,
+       "p50": 127,
+       "p90": 150,
+       "p99": 173
+      },
+      "dusme": {
+       "ort": 14.66747,
+       "p50": 14,
+       "p90": 22,
+       "p99": 30
+      },
+      "pEnAzBirDusme": 0.99992,
+      "pButceAkce": 0.00265,
+      "pButceTas": 0.00299,
+      "pButceIkisi": 0.00265
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 535096.47,
+      "satinAlma": 23040,
+      "orsUcreti": 466095.69,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1036005.93,
+      "tas": 88.6558,
+      "akceOran": 0.3406,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 535090.4304,
+       "p50": 529440,
+       "p90": 574080,
+       "p99": 618720
+      },
+      "tas": {
+       "ort": 57.45093,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.45093,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 2530474.25,
+      "satinAlma": 23040,
+      "orsUcreti": 2326362.35,
+      "tasAkce": 181071.9,
+      "tas": 226.3399,
+      "toz": 6790.2,
+      "deneme": 128.562,
+      "dusme": 14.667,
+      "pEnAzBirDusme": 0.999931,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -959371.85,
+      "tas": -80.2331,
+      "akceOran": 1.6106,
+      "tasOran": 1.5491
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2528975.2288,
+       "p50": 2484960,
+       "p90": 3121920,
+       "p99": 3757280
+      },
+      "tas": {
+       "ort": 226.21428,
+       "p50": 223,
+       "p90": 276,
+       "p99": 330
+      },
+      "deneme": {
+       "ort": 128.50397,
+       "p50": 127,
+       "p90": 150,
+       "p99": 173
+      },
+      "dusme": {
+       "ort": 14.654235,
+       "p50": 14,
+       "p90": 22,
+       "p99": 30
+      },
+      "pEnAzBirDusme": 0.999945,
+      "pButceAkce": 0.002515,
+      "pButceTas": 0.00286,
+      "pButceIkisi": 0.002515
+     },
+     "duyarlilik": {
+      "ocakAkce": 2297838.01,
+      "muskaliAkce": 1928163.14,
+      "muskaliTas": 177.451,
+      "muskaAdedi": 26.667
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 535096.47,
+      "satinAlma": 23040,
+      "orsUcreti": 466095.69,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1036005.93,
+      "tas": 88.6558,
+      "akceOran": 0.3406,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 534980.9376,
+       "p50": 529440,
+       "p90": 574080,
+       "p99": 618720
+      },
+      "tas": {
+       "ort": 57.44342,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.44342,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 488486.9,
+      "muskaliAkce": 535096.47,
+      "muskaliTas": 57.451,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:mage:7:helm",
+     "ad": "Intelligent king's head armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:mage:7:chest",
+     "ad": "Intelligent king's robe",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:mage:7:legs",
+     "ad": "Intelligent king's kilt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 43871.37,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:mage:7:gloves",
+     "ad": "Intelligent king's hands armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:mage:7:boots",
+     "ad": "Intelligent king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:kor_ear:7",
+     "ad": "Elmas Kor Küpesi",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 45311.37,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:kor_ear:7",
+     "ad": "Elmas Kor Küpesi",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:kor_neck:7",
+     "ad": "Elmas Kor Kolyesi",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 45311.37,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:kor_ring:7",
+     "ad": "Elmas Kor Yüzüğü",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 6,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 86378.04,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:kor_ring:7",
+     "ad": "Elmas Kor Yüzüğü",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 45311.37,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:staff:7",
+     "ad": "Elixir Staff",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 1,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 43871.37,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1.6078,
+     "tas": 1.5585,
+     "p90": 1.5623
+    },
+    "yasal5_resmi5": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.6078,
+     "tas": 1.5585,
+     "p90": 1.5639
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1
+    },
+    "artis5den7ye": {
+     "resmi": 1038755.56,
+     "yasal": 1995377.78,
+     "tekduzeTavansiz": 1995377.78
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "legs",
+      "taban": "a:mage:7:legs",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     },
+     {
+      "yuva": "ear1",
+      "taban": "j:kor_ear:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:kor_neck:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     },
+     {
+      "yuva": "ring1",
+      "taban": "j:kor_ring:7",
+      "resmi7": 6,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 125214.81,
+      "tavansizEk": 125214.81
+     },
+     {
+      "yuva": "belt",
+      "taban": "j:belt:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     },
+     {
+      "yuva": "wr",
+      "taban": "w:staff:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     }
+    ]
+   }
+  },
+  "boran": {
+   "yuvaSayisi": 12,
+   "planKaydi": {
+    "c": {
+     "a": 1571837.2113289759,
+     "s": 144.48801742919392,
+     "anvil": 1433206.797385621,
+     "acq": 23040,
+     "craft": 115590.41394335512,
+     "dust": 4334.640522875818
+    },
+    "beforeA": 2530474.248366013,
+    "beforeS": 226.3398692810457
+   },
+   "kusanim": {
+    "resmi7": {
+     "artilar": {
+      "helm": 6,
+      "chest": 6,
+      "legs": 6,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 6,
+      "neck": 6,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 1571837.21,
+      "satinAlma": 23040,
+      "orsUcreti": 1433206.8,
+      "tasAkce": 115590.41,
+      "tas": 144.488,
+      "toz": 4334.64,
+      "deneme": 95.414,
+      "dusme": 6.111,
+      "pEnAzBirDusme": 0.981547,
+      "pEnAzBirBasarisiz": 0.999996
+     },
+     "butceFarki": {
+      "akce": -734.81,
+      "tas": 1.6187,
+      "akceOran": 1.0005,
+      "tasOran": 0.9889
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 1571368.2256,
+       "p50": 1530240,
+       "p90": 1967200,
+       "p99": 2437440
+      },
+      "tas": {
+       "ort": 144.44627,
+       "p50": 141,
+       "p90": 178,
+       "p99": 217
+      },
+      "deneme": {
+       "ort": 95.39705,
+       "p50": 94,
+       "p90": 110,
+       "p99": 127
+      },
+      "dusme": {
+       "ort": 6.102525,
+       "p50": 6,
+       "p90": 11,
+       "p99": 17
+      },
+      "pEnAzBirDusme": 0.981975,
+      "pButceAkce": 0.557295,
+      "pButceTas": 0.59007,
+      "pButceIkisi": 0.557295
+     },
+     "planCileUyum": true,
+     "duyarlilik": {
+      "ocakAkce": 1428516.53,
+      "muskaliAkce": 1320874.25,
+      "muskaliTas": 124.1176,
+      "muskaAdedi": 11.111
+     }
+    },
+    "resmi5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 535096.47,
+      "satinAlma": 23040,
+      "orsUcreti": 466095.69,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1036005.93,
+      "tas": 88.6558,
+      "akceOran": 0.3406,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 535034.8368,
+       "p50": 529440,
+       "p90": 574080,
+       "p99": 618720
+      },
+      "tas": {
+       "ort": 57.44915,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.44915,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 488486.9,
+      "muskaliAkce": 535096.47,
+      "muskaliTas": 57.451,
+      "muskaAdedi": 0
+     }
+    },
+    "tekduze7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 2530474.25,
+      "satinAlma": 23040,
+      "orsUcreti": 2326362.35,
+      "tasAkce": 181071.9,
+      "tas": 226.3399,
+      "toz": 6790.2,
+      "deneme": 128.562,
+      "dusme": 14.667,
+      "pEnAzBirDusme": 0.999931,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -959371.85,
+      "tas": -80.2331,
+      "akceOran": 1.6106,
+      "tasOran": 1.5491
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2531325.6152,
+       "p50": 2488640,
+       "p90": 3125280,
+       "p99": 3761440
+      },
+      "tas": {
+       "ort": 226.411395,
+       "p50": 223,
+       "p90": 276,
+       "p99": 330
+      },
+      "deneme": {
+       "ort": 128.59288,
+       "p50": 127,
+       "p90": 150,
+       "p99": 173
+      },
+      "dusme": {
+       "ort": 14.67639,
+       "p50": 14,
+       "p90": 22,
+       "p99": 30
+      },
+      "pEnAzBirDusme": 0.99993,
+      "pButceAkce": 0.00285,
+      "pButceTas": 0.00324,
+      "pButceIkisi": 0.00285
+     }
+    },
+    "tekduze5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 535096.47,
+      "satinAlma": 23040,
+      "orsUcreti": 466095.69,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1036005.93,
+      "tas": 88.6558,
+      "akceOran": 0.3406,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 534979.9776,
+       "p50": 529440,
+       "p90": 574080,
+       "p99": 618720
+      },
+      "tas": {
+       "ort": 57.44326,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.44326,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     }
+    },
+    "yasal7": {
+     "artilar": {
+      "helm": 7,
+      "chest": 7,
+      "legs": 7,
+      "gloves": 7,
+      "boots": 7,
+      "ear1": 7,
+      "ear2": 7,
+      "neck": 7,
+      "ring1": 7,
+      "ring2": 7,
+      "belt": 7,
+      "wr": 7
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 2530474.25,
+      "satinAlma": 23040,
+      "orsUcreti": 2326362.35,
+      "tasAkce": 181071.9,
+      "tas": 226.3399,
+      "toz": 6790.2,
+      "deneme": 128.562,
+      "dusme": 14.667,
+      "pEnAzBirDusme": 0.999931,
+      "pEnAzBirBasarisiz": 1
+     },
+     "butceFarki": {
+      "akce": -959371.85,
+      "tas": -80.2331,
+      "akceOran": 1.6106,
+      "tasOran": 1.5491
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 2531153.1064,
+       "p50": 2487360,
+       "p90": 3128320,
+       "p99": 3759040
+      },
+      "tas": {
+       "ort": 226.397735,
+       "p50": 223,
+       "p90": 277,
+       "p99": 330
+      },
+      "deneme": {
+       "ort": 128.58486,
+       "p50": 127,
+       "p90": 150,
+       "p99": 173
+      },
+      "dusme": {
+       "ort": 14.673865,
+       "p50": 14,
+       "p90": 22,
+       "p99": 30
+      },
+      "pEnAzBirDusme": 0.99994,
+      "pButceAkce": 0.002525,
+      "pButceTas": 0.002825,
+      "pButceIkisi": 0.002525
+     },
+     "duyarlilik": {
+      "ocakAkce": 2297838.01,
+      "muskaliAkce": 1928163.14,
+      "muskaliTas": 177.451,
+      "muskaAdedi": 26.667
+     }
+    },
+    "yasal5": {
+     "artilar": {
+      "helm": 5,
+      "chest": 5,
+      "legs": 5,
+      "gloves": 5,
+      "boots": 5,
+      "ear1": 5,
+      "ear2": 5,
+      "neck": 5,
+      "ring1": 5,
+      "ring2": 5,
+      "belt": 5,
+      "wr": 5
+     },
+     "yasal": true,
+     "yasalDisiYuvalar": [],
+     "maliyetTuru": "gerçek Örs kuralı",
+     "beklenen": {
+      "akce": 535096.47,
+      "satinAlma": 23040,
+      "orsUcreti": 466095.69,
+      "tasAkce": 45960.78,
+      "tas": 57.451,
+      "toz": 1723.53,
+      "deneme": 57.451,
+      "dusme": 0,
+      "pEnAzBirDusme": 0,
+      "pEnAzBirBasarisiz": 0.959827
+     },
+     "butceFarki": {
+      "akce": 1036005.93,
+      "tas": 88.6558,
+      "akceOran": 0.3406,
+      "tasOran": 0.3932
+     },
+     "dagilim": {
+      "n": 200000,
+      "akce": {
+       "ort": 535146.036,
+       "p50": 529440,
+       "p90": 574080,
+       "p99": 618720
+      },
+      "tas": {
+       "ort": 57.454125,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "deneme": {
+       "ort": 57.454125,
+       "p50": 57,
+       "p90": 60,
+       "p99": 63
+      },
+      "dusme": {
+       "ort": 0,
+       "p50": 0,
+       "p90": 0,
+       "p99": 0
+      },
+      "pEnAzBirDusme": 0,
+      "pButceAkce": 1,
+      "pButceTas": 1,
+      "pButceIkisi": 1
+     },
+     "duyarlilik": {
+      "ocakAkce": 488486.9,
+      "muskaliAkce": 535096.47,
+      "muskaliTas": 57.451,
+      "muskaAdedi": 0
+     }
+    }
+   },
+   "yuva": [
+    {
+     "yuva": "helm",
+     "taban": "a:mage:7:helm",
+     "ad": "Intelligent king's head armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 6,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 84938.04,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "chest",
+     "taban": "a:mage:7:chest",
+     "ad": "Intelligent king's robe",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 6,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 84938.04,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "legs",
+     "taban": "a:mage:7:legs",
+     "ad": "Intelligent king's kilt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 6,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 84938.04,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "gloves",
+     "taban": "a:mage:7:gloves",
+     "ad": "Intelligent king's hands armor",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "boots",
+     "taban": "a:mage:7:boots",
+     "ad": "Intelligent king's boots",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 210152.85,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    },
+    {
+     "yuva": "ear1",
+     "taban": "j:simsek_ear:7",
+     "ad": "Elmas Şimşek Küpesi",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "ear2",
+     "taban": "j:simsek_ear:7",
+     "ad": "Elmas Şimşek Küpesi",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 6,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 86378.04,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "neck",
+     "taban": "j:simsek_neck:7",
+     "ad": "Elmas Şimşek Kolyesi",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 6,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 86378.04,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "ring1",
+     "taban": "j:simsek_ring:7",
+     "ad": "Elmas Şimşek Yüzüğü",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "ring2",
+     "taban": "j:simsek_ring:7",
+     "ad": "Elmas Şimşek Yüzüğü",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 7,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 211592.85,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "belt",
+     "taban": "j:belt:7",
+     "ad": "Crystal Belt",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 63,
+     "enDusuk": 0,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 45311.37,
+      "resmi5": 45311.37,
+      "yasal7": 211592.85,
+      "yasal5": 45311.37,
+      "tekduze7Tavansiz": 211592.85,
+      "tekduze5Tavansiz": 45311.37
+     }
+    },
+    {
+     "yuva": "wr",
+     "taban": "w:staff:7",
+     "ad": "Elixir Staff",
+     "derece": 1,
+     "kademe": 7,
+     "sv": 1,
+     "enDusuk": 1,
+     "tavan": 10,
+     "resmi7": 5,
+     "resmi5": 5,
+     "yasal7": 7,
+     "yasal5": 5,
+     "tekduze7Yasal": true,
+     "tekduze5Yasal": true,
+     "maliyet": {
+      "resmi7": 43871.37,
+      "resmi5": 43871.37,
+      "yasal7": 210152.85,
+      "yasal5": 43871.37,
+      "tekduze7Tavansiz": 210152.85,
+      "tekduze5Tavansiz": 43871.37
+     }
+    }
+   ],
+   "karsilastirma": {
+    "yasal7_resmi7": {
+     "akce": 1.6099,
+     "tas": 1.5665,
+     "p90": 1.5902
+    },
+    "yasal5_resmi5": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1
+    },
+    "tekduze7Tavansiz_resmi7": {
+     "akce": 1.6099,
+     "tas": 1.5665,
+     "p90": 1.5887
+    },
+    "tekduze5Tavansiz_resmi5": {
+     "akce": 1,
+     "tas": 1,
+     "p90": 1
+    },
+    "artis5den7ye": {
+     "resmi": 1036740.74,
+     "yasal": 1995377.78,
+     "tekduzeTavansiz": 1995377.78
+    },
+    "farkYaratanYuvalar": [
+     {
+      "yuva": "helm",
+      "taban": "a:mage:7:helm",
+      "resmi7": 6,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 125214.81,
+      "tavansizEk": 125214.81
+     },
+     {
+      "yuva": "chest",
+      "taban": "a:mage:7:chest",
+      "resmi7": 6,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 125214.81,
+      "tavansizEk": 125214.81
+     },
+     {
+      "yuva": "legs",
+      "taban": "a:mage:7:legs",
+      "resmi7": 6,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 125214.81,
+      "tavansizEk": 125214.81
+     },
+     {
+      "yuva": "ear2",
+      "taban": "j:simsek_ear:7",
+      "resmi7": 6,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 125214.81,
+      "tavansizEk": 125214.81
+     },
+     {
+      "yuva": "neck",
+      "taban": "j:simsek_neck:7",
+      "resmi7": 6,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 125214.81,
+      "tavansizEk": 125214.81
+     },
+     {
+      "yuva": "belt",
+      "taban": "j:belt:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     },
+     {
+      "yuva": "wr",
+      "taban": "w:staff:7",
+      "resmi7": 5,
+      "tavan": 10,
+      "yasal7": 7,
+      "yasalEk": 166281.48,
+      "tavansizEk": 166281.48
+     }
+    ]
+   }
+  }
+ },
+ "sonuc": {
+  "tekduze7YasalOlmayanUzmanliklar": [
+   "sur",
+   "yaran",
+   "agu",
+   "nisanci",
+   "otaci",
+   "bozan"
+  ],
+  "yasal7_resmi7_akceOrani": {
+   "sur": 1.1316,
+   "yaran": 1,
+   "agu": 1.1316,
+   "nisanci": 1,
+   "otaci": 1.1316,
+   "bozan": 1.1316,
+   "alaz": 1.6078,
+   "boran": 1.6099
+  },
+  "yasal7UzmanliklarArasiEnYuksekEnDusuk": 1.6106,
+  "resmi7ButceIcindeKalmaOlasiligi": {
+   "sur": 0.5472,
+   "yaran": 0.551715,
+   "agu": 0.54703,
+   "nisanci": 0.552355,
+   "otaci": 0.54682,
+   "bozan": 0.547015,
+   "alaz": 0.549735,
+   "boran": 0.557295
+  },
+  "yasal7ButceIcindeKalmaOlasiligi": {
+   "sur": 0.305375,
+   "yaran": 0.551275,
+   "agu": 0.305345,
+   "nisanci": 0.54892,
+   "otaci": 0.30528,
+   "bozan": 0.30517,
+   "alaz": 0.002515,
+   "boran": 0.002525
+  },
+  "ekonomikEsitlik": false
+ }
+}
