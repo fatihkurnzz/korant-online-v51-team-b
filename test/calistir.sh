@@ -75,12 +75,14 @@ for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}
 (cd "$KOK/sunucu" && node --test --test-concurrency=1 "$KOK/test/sunucu/savas_otorite.test.mjs" >"$LOG/savas_otorite.log" 2>&1) && sonuc "Sunucu otoriteli savaş güvenliği (4 test)" GECTI || sonuc "Sunucu otoriteli savaş güvenliği" KALDI
 
 # 5e) Güvenlik/ekonomi istismarı denetimi (docs/fable/GUVENLIK_DENETIMI.md): gerçek HTTP, bellek+dosya deposu (DATABASE_URL varsa PG de)
-(cd "$KOK/sunucu" && node --test --test-concurrency=1 "$KOK/test/sunucu/guvenlik.test.mjs" >"$LOG/guvenlik.log" 2>&1) && sonuc "Güvenlik denetimi (guvenlik.test)" GECTI || sonuc "Güvenlik denetimi (guvenlik.test)" KALDI
+[ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
+DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt") || DBU=""
+# PG varsa güvenlik denetiminin PostgreSQL adımı da koşar (0 atlama); çıktıda atlanan test kalırsa adım KALDI sayılır
+(cd "$KOK/sunucu" && DATABASE_URL="${DBU%korant_test}korant_test_b" node --test --test-concurrency=1 "$KOK/test/sunucu/guvenlik.test.mjs" >"$LOG/guvenlik.log" 2>&1) && grep -q '^# skipped 0' "$LOG/guvenlik.log" && sonuc "Güvenlik denetimi (guvenlik.test, PG dahil)" GECTI || sonuc "Güvenlik denetimi (guvenlik.test)" KALDI
 
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
-[ -d "$KOK/sunucu/node_modules/pg" ] || (cd "$KOK/sunucu" && npm install --no-audit --no-fund >/dev/null 2>&1)
-if DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt"); then
-  (cd "$KOK/sunucu" && DATABASE_URL="$DBU" node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && sonuc "Sunucu + PostgreSQL (7 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
+if [ -n "$DBU" ]; then
+  (cd "$KOK/sunucu" && DATABASE_URL="$DBU" node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && grep -q '^# skipped 0' "$LOG/sunucu.log" && sonuc "Sunucu + PostgreSQL (7 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
 else printf '%-44s %s\n' "Sunucu + PostgreSQL" "ATLANDI (PostgreSQL yok)" | tee -a "$LOG/ozet.txt"; HATA=1; fi
 
 # 7) İsteğe bağlı tarayıcı turu
