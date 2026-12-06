@@ -60,9 +60,9 @@ N=200; kabul/holdout tohumu kullanılmaz). Sonra aday tablo ile R28 660M tam ko�
 | Tur | Tablo kaynağı | Seviyeler | R28 660M sert / tercih / uzmanlık | Durum |
 |---|---|---|---|---|
 | 0 | cd7997 (v92 kalibrasyonu) | 54 | 107 / 264 / 57 | ölçüldü |
-| 1 | cd7997 + SPEC730 inceltme (ihlalli sv: 14–17, 34–64, 65) | 36 | — | SPEC sürüyor |
+| 1 | cd7997 + SPEC730 inceltme (ihlalli sv: 14–17, 34–64, 65) | 36 | — | SPEC 19/36 (Sv47–65 bitti; hepsinde bant dışı → 0) |
 
-**Ayrıştırma (Ö2 etkisi).** `v92k2` = motor v92 + kit v2 R28 660M (Ö1'i kapatıp yalnız Ö2'yi görmek için); 22/54 seviye bitti, sürüyor.
+**Ayrıştırma (Ö2 etkisi).** `v92k2` = motor v92 + kit v2 R28 660M (Ö1'i kapatıp yalnız Ö2'yi görmek için); 41/54 seviye bitti (checkpoint), sürüyor.
 
 **Devam komutları (kaldığı yerden; yarım seviye yeniden koşulur).**
 ```
