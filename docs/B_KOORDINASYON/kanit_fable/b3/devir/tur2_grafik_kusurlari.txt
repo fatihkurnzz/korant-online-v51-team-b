@@ -1,0 +1,144 @@
+Ahir_Ic_Mekan_Elentha [82] -5 Sahnede seçili binek/yoldaş gösterilmiyor; referanstaki zırhlı at vitrini yerine yalnız seyis NPC'si var, sahne soğuk gri ve mavi sancaklar yok.
+Ahir_Ic_Mekan_Elentha [82] -2 Sahnede Elentha kimliği (mavi-altın sancak, kartal arması) görünmüyor; iç mekân nötr gri taş.
+Ahir_Ic_Mekan_Kragmir [84] -5 Sahnede seçili binek gösterilmiyor; referanstaki zırhlı/alevli savaş bineği vitrini yerine yalnız ork seyis var, meşale/kor ışığı zayıf.
+Basarimlar_Koleksiyon_Elentha [69] -5 Pencere tüm ekranı kaplıyor, arka sahne görünmüyor; koleksiyon kategorileri için referanstaki büyük boyalı görseller (silah, zırh, binek, yadigâr) yok.
+Basarimlar_Koleksiyon_Elentha [69] -2 Liste satırlarındaki eşya simgeleri küçük ve soluk gri siluet; referanstaki renkli, çerçeveli yuvalar gibi durmuyor.
+Basarimlar_Koleksiyon_Kragmir [69] -5 Arka sahne görünmüyor ve kategori görselleri yok.
+Basarimlar_Koleksiyon_Kragmir [69] -2 Eşya simgeleri küçük, soluk gri siluet.
+Diyarin_Hali_Elentha [82] -5 Güneş, hava durumu ve bonus simgeleri tek renk düz glif; referanstaki boyalı güneş ve renkli bonus rozetleri yok.
+Diyarin_Hali_Kragmir [82] -5 Güneş/hava/bonus simgeleri düz tek renk glif.
+Meydan_Sezonu_Elentha [66] -5 Lig rozeti düz, küçük bir kalkan; referanstaki oymalı, taşlı büyük lig amblemi yok.
+Meydan_Sezonu_Elentha [66] -2 Sezon sonu ödülleri simgesiz/çok küçük simgeli metin çipleri; referanstaki boyalı ödül kartları (şan madalyası, yakut, lig sandığı) yok.
+Meydan_Sezonu_Kragmir [66] -5 Lig rozeti düz küçük kalkan; referanstaki dikenli, kızıl taşlı büyük amblem yok.
+Meydan_Sezonu_Kragmir [66] -2 Ödüller simgesiz metin çipleri.
+PVE_Dunya_Baskini_Elentha [81] -5 Afişte Kül Ağası Karadun çok küçük ve silik bir figür; referanstaki afişi dolduran lavlı dev boss kompozisyonu yok, afiş ince şerit.
+PVE_Dunya_Baskini_Kragmir [81] -5 Afişte Karadun küçük ve silik; afiş ince şerit.
+Saman_Yashka_Diyalogu_Elentha [88] -2 Yashka'nın teni referanstaki belirgin yeşil yerine soluk gri-zeytin; ork kimliği (yeşil ten) zayıf okunuyor.
+Saman_Yashka_Diyalogu_Kragmir [88] -2 Yashka'nın teni soluk gri-zeytin; yeşil ork teni zayıf.
+Takvim_Yedi_Gun_Elentha [81] -5 Ödül simgeleri küçük düz glif (enerji, nal, örs, sandık); referanstaki boyalı ödül karoları yok, kartlar düz mavi dolgu.
+Takvim_Yedi_Gun_Kragmir [81] -5 Ödül simgeleri küçük düz glif; kartlar düz kahve-kızıl dolgu.
+Yetenekler_Agac_Elentha [71] -5 Ağaç sütunlarında referanstaki kemerli pano zemini ve tepe arması (kılıç sancağı, kalkan, ruh sancağı) yok; düz koyu zemin, arka sahne de görünmüyor.
+Yetenekler_Agac_Kragmir [71] -5 Ağaç panosu zemini ve tepe armaları yok; düz koyu zemin.
+Ansiklopedi_Rehber_Elentha [83] -2 Pencere üst orta noktasında referanstaki halk arması (altın kartal) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Ansiklopedi_Rehber_Kragmir [83] -2 Pencere üst orta noktasında referanstaki halk arması (kızıl göz) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Duyurular_Elentha [85] -2 Duyuru simgeleri yuvarlak, basit madalyon; referansta kare çerçeveli boyalı illüstrasyon (pusula yıldızı, boru). Boru simgesi düz/çizgisel kalıyor.
+Duyurular_Elentha [85] -2 Pencere üst orta noktasında referanstaki halk arması (altın kartal) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Duyurular_Kragmir [85] -2 Duyuru simgeleri yuvarlak, basit madalyon; referansta kare çerçeveli boyalı illüstrasyon (pusula yıldızı, boru). Boru simgesi düz/çizgisel kalıyor.
+Duyurular_Kragmir [85] -2 Pencere üst orta noktasında referanstaki halk arması (kızıl göz) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Karakter_Secme_Elentha [80] -5 Liste kartları ve bilgi paneli düz koyu dikdörtgen + ince sarı çizgi; referanstaki süslü metal köşeli kit çerçevesi yok, yapıştırma hissi veriyor.
+Karakter_Secme_Elentha [80] -2 Sol üst logo düz gümüş yazı olarak görünüyor; referanstaki taçlı altın 'KORANT ONLINE' logosu değil.
+Karakter_Secme_Kragmir [80] -5 Liste kartları ve bilgi paneli düz koyu dikdörtgen + ince sarı çizgi; referanstaki süslü metal köşeli kit çerçevesi yok, yapıştırma hissi veriyor.
+Karakter_Secme_Kragmir [80] -2 Sol üst logo düz gümüş yazı olarak görünüyor; referanstaki taçlı altın 'KORANT ONLINE' logosu değil.
+Maden_Elentha [75] -10 Sahne tek parça boyalı maden değil: düz koyu zemin üzerinde ayrı duran kristal yığını, küçük madenci ve vagon sprite'ları. Referansta kemerli tünel, raylar, ışık ve büyük
+Maden_Kragmir [73] -10 Sahne tek parça boyalı maden değil: düz koyu zemin üzerinde ayrı duran kristal yığını, küçük madenci ve vagon sprite'ları. Referansta kemerli tünel, raylar, ışık ve büyük
+Ogretici_Orman_Elentha [79] -8 Diyalog kutusu düz yarı saydam koyu şerit; referanstaki rün işlemeli metal çerçeve, ad plakası süsü ve kit düğmesi yok.
+Ogretici_Orman_Kragmir [76] -8 Diyalog kutusu düz yarı saydam koyu şerit; referanstaki rün işlemeli metal çerçeve, ad plakası süsü ve kit düğmesi yok.
+PVE_Zindanlar_Elentha [75] -5 Zindan kartlarındaki görseller ince, karanlık şerit küçük resimler; referanstaki büyük zindan önizlemesi/seçili zindan sahnesi yok, kimlik zayıf.
+PVE_Zindanlar_Elentha [75] -2 Pencere üst orta noktasında referanstaki halk arması (altın kartal) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+PVE_Zindanlar_Kragmir [75] -5 Zindan kartlarındaki görseller ince, karanlık şerit küçük resimler; referanstaki büyük zindan önizlemesi/seçili zindan sahnesi yok, kimlik zayıf.
+PVE_Zindanlar_Kragmir [75] -2 Pencere üst orta noktasında referanstaki halk arması (kızıl göz) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Savas_Ici_Minimum_HUD_Elentha [75] -5 İlk iki yetenek yuvası koyu gri, okunmaz simgeler; referanstaki parlak boyalı yetenek kartları düzeyinde değil.
+Savas_Ici_Minimum_HUD_Kragmir [74] -5 İlk iki yetenek yuvası koyu gri, okunmaz simgeler; referanstaki parlak boyalı yetenek kartları düzeyinde değil.
+Tas_Yemini_Elentha [76] -5 Şampiyon heykeli küçük, gri taş figür ve ince çerçeve içinde; referanstaki kemerli nişte, kaideli, taçlı görkemli heykel kompozisyonu yok.
+Tas_Yemini_Elentha [76] -2 Pencere üst orta noktasında referanstaki halk arması (altın kartal) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Tas_Yemini_Kragmir [76] -5 Şampiyon heykeli küçük, gri taş figür ve ince çerçeve içinde; referanstaki kemerli nişte, kaideli, taçlı görkemli heykel kompozisyonu yok.
+Tas_Yemini_Kragmir [76] -2 Pencere üst orta noktasında referanstaki halk arması (kızıl göz) yok; halk kimliği yalnız renk/çerçeve motifiyle veriliyor.
+Arkadaslar_Elentha [85] -2 Boş durum kartı düz dikdörtgen çerçeve; referanstaki süslü kalkan biçimli kart ve el sıkışma madalyonu yok.
+Arkadaslar_Kragmir [83] -2 Boş durum kartı düz çerçeve; referanstaki dikenli demir kart ve madalyon yok.
+Arkadaslar_Kragmir [83] -2 Başlık plakasındaki turuncu düz 'kişi' glifi boyalı kit ile uyumsuz, yapıştırma gibi duruyor.
+Bildirimler_Elentha [80] -2 Başarım simgesi düz mor yıldız; referanstaki kanatlı başarım rozeti kadar zengin değil.
+Bildirimler_Kragmir [80] -2 Başarım simgesi düz mor yıldız, referans rozetinden zayıf.
+Han_Elentha [72] -5 Hancı sahnede uzak ve küçük; referansta tezgâh arkasında yakın plan, oyuncuya bakan hancı var. Kadraj ve ölçek uyumsuz.
+Han_Elentha [72] -5 İçecek simgeleri küçük ve çerçevesiz (kadeh, kupa, şişe, kâse); referanstaki büyük boyalı çerçeveli içecek görselleri yok.
+Han_Elentha [72] -2 Han penceresi çerçevesi (mavi taşlı telkâri köşeler) diğer pencerelerdeki ortak Elentha kitinden farklı bir aileden.
+Han_Kragmir [72] -5 Ork hancı sahnede küçük ve uzak; referansta yakın plan, zırhlı yeşil ork hancı tezgâhta.
+Han_Kragmir [72] -5 İçecek simgeleri küçük ve çerçevesiz; referanstaki büyük boyalı içecek görselleri yok.
+Han_Kragmir [72] -2 Aşırı iri dikenli köşe süsleri başlık ve içerik alanını kapatıyor; ortak Kragmir pencere kitinden farklı.
+Karakter_Ustalik_Elentha [86] -2 Kuşanım yuvaları boşken düz koyu kareler; yuva türünü gösteren silüet simgeleri (miğfer, zırh, kolye…) yok.
+Karakter_Ustalik_Elentha [86] -2 Çanta hücrelerinin turuncu çerçevesi ve '+7' etiketleri mavi/altın pencere kitine göre çiğ ve doygun.
+Karakter_Ustalik_Kragmir [86] -2 Boş kuşanım yuvaları düz koyu kare; yuva silüetleri yok.
+Karakter_Ustalik_Kragmir [86] -2 Çanta hücrelerinin turuncu çerçevesi demir/kızıl kite göre çiğ.
+Menu_Cekmecesi_Elentha [79] -5 Başlık, ortak pencere kitindeki plaka/kanatlı arma yerine çıplak 'MENÜ —' yazısı ve küçük gri bir amblem; satır simgeleri küçük, düz kare glifler.
+Menu_Cekmecesi_Kragmir [75] -5 Başlık plakası ve kızıl göz arması yok; çıplak 'MENÜ —' yazısı ve küçük kırmızı glif. Satır simgeleri düz kare glifler.
+Menu_Cekmecesi_Kragmir [75] -2 Çerçevenin sol üst köşesinde tek taraflı uzun diken var; sağ köşede karşılığı yok (asimetrik, kesik kenar hissi).
+Ortak_Sunucu_Secimi [78] -2 Açılış resmindeki ork turuncu/kahve tenli görünüyor; halk kuralı yeşil tenli ork (referansta yeşil). Not: açılış resminin korunması kullanıcı kararı olabilir — karar sahi
+Posta_Elentha [73] -5 Ekler parşömen üstünde düz koyu dikdörtgen çipler (30 Enerji, 500 Akçe…); referanstaki çerçeveli büyük ödül simge kartları yok, yapıştırma hissi veriyor.
+Posta_Elentha [73] -2 Parşömen düz bej panel + köşelerde mavi nokta; referanstaki yıpranmış kenarlı, köşe süslü parşömen dokusu yok. Liste zarf simgesi yeşil altıgen, mühürlü zarf değil.
+Posta_Kragmir [73] -5 Ekler düz koyu çipler; çerçeveli ödül kartları yok.
+Posta_Kragmir [73] -2 Parşömen düz bej panel, köşelerde kırmızı nokta; yıpranmış parşömen dokusu ve mühürlü zarf simgesi yok.
+Savas_Oncesi_VS_Elentha [76] -5 Kahraman küçük tam boy figür olarak sol altta; referansta kartı dolduran bel üstü kahraman portresi var. Ölçek/kadraj uyumsuz.
+Savas_Oncesi_VS_Elentha [76] -2 Düşman kartı arka planı düz kızıl-kahve leke; bölgeye özgü sahne hissi yok.
+Savas_Oncesi_VS_Kragmir [71] -5 Ork kahraman küçük tam boy figür; referansta kartı dolduran yeşil ork portresi.
+Savas_Oncesi_VS_Kragmir [71] -2 Düşman kartı arka planı düz leke.
+Tuccar_Halvor_Elentha [73] -5 Ürün simgeleri beyaz zeminli düz küçük resimler (Örs Tozu Kesesi, Kaba Bileği Taşı); koyu pencere içinde yapıştırma gibi duruyor.
+Tuccar_Halvor_Elentha [73] -2 Halvor portresi ≈36 px, kare ve soluk; referansta yuvarlak altın çerçeveli belirgin portre.
+Tuccar_Halvor_Kragmir [71] -5 Ürün simgeleri beyaz zeminli düz resimler; yapıştırma hissi.
+Tuccar_Halvor_Kragmir [71] -2 Halvor portresi çok küçük ve çerçevesiz.
+Ayarlar_Grafik_Onizleme_Elentha [73] -2 Önizleme karesi taht odası iç mekânı; referanstaki aydınlık Elentha salonu + tam boy şövalye vitrin karesi yok.
+Ayarlar_Grafik_Onizleme_Elentha [73] -2 Pencere üst çerçevesinde tekrar eden kemer süsleri yoğun ve ağır; referansta sade köşe süslü ince altın çerçeve.
+Ayarlar_Grafik_Onizleme_Kragmir [71] -2 Referanstaki ateşli Kragmir avlusunda tam boy yeşil ork vitrin karesi yok.
+Ayarlar_Grafik_Onizleme_Kragmir [71] -2 Üst çerçevede tekrar eden kafatası/diken süsleri yoğun; referansta daha sade demir çerçeve.
+Ayarlar_Grafik_Onizleme_Kragmir [71] -2 Önizlemedeki Kragmir karakterinin teni bu ölçekte yeşil okunmuyor (kızıl zırh, ten rengi belirsiz) — doğrulanmalı; referansta açıkça yeşil tenli ork.
+Buyuk_Ors_Elentha [70] -5 Dövme paneli içinde referanstaki örs + ocak kompozisyonu yok; yalnız bulanık turuncu zemin var, malzemeler boşlukta duruyor.
+Buyuk_Ors_Elentha [70] -5 Çanta yuvalarının kalın turuncu-altın çerçeveleri ortak kit ile uyumsuz ve tüm eşyaları aynı (eşsiz gibi) gösteriyor; referansta ince, dereceye göre renkli yuva.
+Buyuk_Ors_Elentha [70] -2 +7 → +8 arasındaki başarı madalyonu ve ok küçük, referanstaki parlak altın ok yok.
+Buyuk_Ors_Kragmir [70] -5 Dövme panelinde örs + ocak kompozisyonu yok.
+Buyuk_Ors_Kragmir [70] -5 Çanta yuvalarının turuncu-altın kalın çerçeveleri Kragmir demir kitiyle uyumsuz, yapıştırma hissi veriyor.
+Buyuk_Ors_Kragmir [70] -2 Yükseltme oku ve madalyon küçük/sönük.
+Iksirci_Maelis_Elentha [74] -5 Maelis düz yeşil fon üzerinde büst olarak duruyor; referanstaki iksir dükkânı sahnesi (tezgâh, imbik, raflar, kurutulmuş otlar) yok.
+Iksirci_Maelis_Elentha [74] -5 Başlıktaki yeşil kare NPC ikonu piksel/yer tutucu görünümlü, ortak kit ile uyumsuz.
+Iksirci_Maelis_Elentha [74] -2 İksir kartlarında kaide/çelenk süsü yok, kartlar düz.
+Iksirci_Maelis_Kragmir [72] -5 Maelis düz fon üzerinde büst; dükkân sahnesi yok.
+Iksirci_Maelis_Kragmir [72] -5 Başlıktaki yeşil kare NPC ikonu yer tutucu görünümlü.
+Iksirci_Maelis_Kragmir [72] -2 İksir kartları düz, kaide/çelenk yok.
+Klan_Elentha [79] -2 Klan satırı ve 'Klan kur' kutusu düz panel; klan amblem simgeleri basit tek renk glif.
+Klan_Elentha [79] -2 Sahnedeki Elentha komutanı koyu/siyah zırhlı; mavi-altın Elentha kimliği zayıf (referansta mavi-altın zırhlı şövalye).
+Klan_Kragmir [83] -2 Klan amblem simgeleri basit glif.
+Meydan_Dovus_Elentha [72] -2 Rakip portreleri uzak tam boy küçük kare; yüz/üst gövde kadrajlı kart portresi yok.
+Meydan_Dovus_Kragmir [72] -2 Rakip portreleri uzak tam boy küçük kare.
+Ortak_Yukleme [83] -2 Yükleme çubuğu düz altın şerit; referanstaki süslü uçlu metal çerçeve yok.
+Premium_Elentha [82] -5 Kademe kartları ayırt edilmiyor: referanstaki bronz/gümüş/platin taçlar ve kademeye özel çerçeveler yerine küçük kalkan rozetleri ve üç özdeş çerçeve var.
+Premium_Kragmir [80] -5 Kademe taçları ve kademeye özel çerçeveler yok; üç özdeş kart.
+Savas_Sonucu_Zafer_Elentha [87] -5 EŞYA ödülünde 'Örs Tozu' ikonu boş/siyah kare olarak görünüyor; eşya simgesi eksik veya çok koyu.
+Savas_Sonucu_Zafer_Kragmir [87] -5 'Örs Tozu' eşya ikonu boş/siyah kare.
+Vahran_Destani_Elentha [81] -5 Referanstaki parşömen bölüm paneli yok; ödül çipleri düz siyah kutu, destan kitabı hissi zayıf.
+Vahran_Destani_Kragmir [81] -5 Parşömen bölüm paneli yok; ödül çipleri düz siyah.
+Cevrimici_Oduller_Elentha [90] -2 İlk dört sandık aynı gümüş sandık çizimi; referansta kademe arttıkça sandık değişiyor (ahşap/demir/gümüş/altın) ve hazır sandık altın parıltılı.
+Cevrimici_Oduller_Kragmir [88] -2 İlk dört sandık aynı çizim; kademe farkı yok.
+Cevrimici_Oduller_Kragmir [88] -2 Sandıklar Elentha ile birebir aynı; referansta Kragmir sandıkları dikenli/kızıl demir kimlikli.
+Kader_Carki_Elentha [84] -5 Ekran adı 'Kader Çarkı' ama hiçbir çark/rün motifi yok; referanstaki süslü çark kompozisyonunun görsel kimliği tümüyle eksik (mekanik farklı olsa da ekran sıradan üç kart
+Kader_Carki_Elentha [84] -2 Parça görselleri keskin kenarlı dikdörtgen resim olarak süslü çerçevenin içine yapıştırılmış; kenar geçişi yok.
+Kader_Carki_Kragmir [84] -5 Çark/rün motifi yok; referanstaki dikenli, göz göbekli Kragmir çarkı kimliği eksik.
+Kader_Carki_Kragmir [84] -2 Parça görselleri keskin kenarlı dikdörtgen olarak yapıştırılmış.
+Klan_Obasi_HUD_Elentha [88] -2 Dock simgeleri küçük ve bulanık/koyu; referanstaki keskin eşkenar plakalı simgelerin netliği yok.
+Klan_Obasi_HUD_Kragmir [88] -2 Dock simgeleri küçük ve koyu; kızıl plakalı net simgeler yok.
+Meydan_Marketi_Elentha [82] -5 Ürün simgeleri küçük (≈44 px) ve koyu; bileği taşı ince koyu bir çizgi, Örs Tozu Kesesi belirsiz bir yığın gibi. Referanstaki büyük boyalı ürün görselleri yok.
+Meydan_Marketi_Kragmir [82] -5 Ürün simgeleri küçük ve koyu, okunmuyor.
+Profil_Elentha [81] -2 Başlıkta kartallı arma plakası yok; 'PROFİL' çıplak yazı olarak duruyor, diğer pencerelerdeki süslü başlık plakasıyla tutarsız.
+Profil_Kragmir [79] -2 Başlıkta Kızıl Göz armalı plaka yok.
+Siralama_Elentha [86] -2 Sıra portreleri çok küçük (≈30 px) ve hepsi benzer zırhlı figür; referanstaki ayırt edilebilir sınıf yüzleri yok.
+Siralama_Kragmir [86] -2 Portreler çok küçük ve birbirine benzer.
+Yakut_Al_Elentha [68] -5 Paket görselleri çok küçük ve ayrıntısız; altı paket birbirinden zor ayrılıyor (referansta avuç, kese, sandık, küp, hazine, hakan hazinesi büyük boyalı).
+Yakut_Al_Kragmir [68] -5 Paket görselleri çok küçük ve ayrıntısız.
+Balik_Tut_Elentha [78] -5 Göl sahnesi ince yatay şerit olarak kırpılmış; referanstaki geniş ay ışıklı göl, iskele ve şamandıra kompozisyonu yok, sahne yeşil-gri ve basık.
+Balik_Tut_Elentha [78] -2 Sahne resminin çerçevesi 1 px ince çizgi; referanstaki süslü iç çerçeve yok.
+Balik_Tut_Kragmir [76] -5 Göl sahnesi ince yatay şerit olarak kırpılmış; referanstaki geniş ay ışıklı göl, iskele ve şamandıra kompozisyonu yok, sahne yeşil-gri ve basık.
+Balik_Tut_Kragmir [76] -2 Sahne resminin çerçevesi 1 px ince çizgi; referanstaki süslü iç çerçeve yok.
+Diyar_Haritasi_Elentha [61] -5 Harita koyu, bulanık ve düşük çözünürlüklü; referanstaki parşömen Vahran Diyarı haritası (karlı Elentha, volkanik Kragmir, pusula) kalitesinde değil.
+Diyar_Haritasi_Elentha [61] -5 Harita iğneleri düz damla simge; referanstaki metal çerçeveli küre iğneler ve etiket plakaları yok, harita üstünde yapıştırma hissi veriyor.
+Diyar_Haritasi_Elentha [61] -5 Taht salonu sahnesi koyu gri taş; referanstaki aydınlık mermer-altın Elentha taht salonu ve yakın kadraj kral ile belirgin ışık/ölçek farkı.
+Diyar_Haritasi_Kragmir [64] -5 Harita koyu, bulanık ve düşük çözünürlüklü; referanstaki parşömen Vahran Diyarı haritası (karlı Elentha, volkanik Kragmir, pusula) kalitesinde değil.
+Diyar_Haritasi_Kragmir [64] -5 Harita iğneleri düz damla simge; referanstaki metal çerçeveli küre iğneler ve etiket plakaları yok, harita üstünde yapıştırma hissi veriyor.
+Kral_Otagi_Elentha [83] -5 Taht salonu koyu gri taş ve kral küçük; referanstaki aydınlık mermer-altın salon ve yakın kadraj kralla belirgin ışık/ölçek uyumsuzluğu.
+Meydan_San_Divani_Elentha [79] -5 Can / Saldırı ve Büyü / Savunma simgeleri düz sekizgen glif; referanstaki parlayan madalyon simgelerin (altın kalp, alevli çapraz kılıç, kule kalkan) yanında ucuz ve yapı
+Meydan_San_Divani_Kragmir [77] -5 Can / Saldırı ve Büyü / Savunma simgeleri düz sekizgen glif; referanstaki parlayan madalyon simgelerin (altın kalp, alevli çapraz kılıç, kule kalkan) yanında ucuz ve yapı
+PVE_Bolgeler_Elentha [77] -5 Dört bölge küçük resmi koyu ve birbirine çok benzer (hepsi sisli gri-kahve); referanstaki ayırt edici bölge manzaraları (yeşil ova, küllü geçit, kızıl meydan, sisli çukur
+PVE_Bolgeler_Elentha [77] -5 Seçili bölgenin büyük manzara şeridi neredeyse görünmüyor (çok koyu, metnin arkasında silik); referansta sağda belirgin bölge illüstrasyonu var.
+PVE_Bolgeler_Elentha [77] -5 Boss aşama kutuları (5, 10, 15, 20, 25) bulanık koyu resimle dolu, boss olduğu anlaşılmıyor; referanstaki kızıl boss madalyonu yok.
+PVE_Bolgeler_Kragmir [77] -5 Dört bölge küçük resmi koyu ve birbirine çok benzer (hepsi sisli gri-kahve); referanstaki ayırt edici bölge manzaraları (yeşil ova, küllü geçit, kızıl meydan, sisli çukur
+PVE_Bolgeler_Kragmir [77] -5 Seçili bölgenin büyük manzara şeridi neredeyse görünmüyor (çok koyu, metnin arkasında silik); referansta sağda belirgin bölge illüstrasyonu var.
+PVE_Bolgeler_Kragmir [77] -5 Boss aşama kutuları (5, 10, 15, 20, 25) bulanık koyu resimle dolu, boss olduğu anlaşılmıyor; referanstaki kızıl boss madalyonu yok.
+Promosyon_Kodu_Elentha [82] -2 Başlık yanındaki küçük amblem bulanık ve belirsiz; referansta pencere üstünde belirgin halk arması var.
+Promosyon_Kodu_Kragmir [82] -2 Başlık yanındaki küçük amblem bulanık ve belirsiz; referansta pencere üstünde belirgin halk arması var.
+Sohbet_Elentha [75] -5 İfade düğmesinde sistem emojisi (😊) kullanılmış; boyalı kitle uyumsuz, yapıştırma hissi.
+Sohbet_Kragmir [73] -5 İfade düğmesinde sistem emojisi (😊) kullanılmış; boyalı kitle uyumsuz, yapıştırma hissi.

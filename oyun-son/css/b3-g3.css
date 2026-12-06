@@ -353,3 +353,35 @@ html.narrow[data-faction] #win .mz-fight .mz-pow > b { grid-column:2; grid-row:3
 html.narrow[data-faction] #win .mz-fight .mz-pow > em { grid-column:1 / -1; grid-row:4; justify-self:center; justify-content:center; flex-wrap:nowrap; white-space:nowrap; align-items:center; font-size:11px; line-height:1.1; margin:0; }
 html.narrow[data-faction] #win .mz-fight .mz-pow > em .ri { width:13px; height:13px; }
 html.narrow[data-faction] #win .mz-fight .mz-go { grid-area:auto; grid-column:1 / -1; grid-row:5; }
+html.k24[data-faction] #win .mz-fight .mz-opp { grid-template-areas:none; grid-template-rows:auto auto auto auto auto; }
+html.k24[data-faction] #win .mz-fight .mz-who { grid-area:auto; grid-column:1 / -1; grid-row:1; }
+html.k24[data-faction] #win .mz-fight .mz-team { grid-area:auto; grid-column:1; grid-row:2 / 4; }
+html.k24[data-faction] #win .mz-fight .mz-pow { display:contents; }
+html.k24[data-faction] #win .mz-fight .mz-pow > small { grid-column:2; grid-row:2; align-self:end; justify-self:start; }
+html.k24[data-faction] #win .mz-fight .mz-pow > b { grid-column:2; grid-row:3; align-self:start; justify-self:start; }
+html.k24[data-faction] #win .mz-fight .mz-pow > em { grid-column:1 / -1; grid-row:4; justify-self:center; justify-content:center; flex-wrap:nowrap; white-space:nowrap; align-items:center; line-height:1.1; margin:0; }
+html.k24[data-faction] #win .mz-fight .mz-pow > em .ri { width:14px; height:14px; }
+html.k24[data-faction] #win .mz-fight .mz-go { grid-area:auto; grid-column:1 / -1; grid-row:5; }
+html.k24[data-faction]:not(.narrow) #win .mz-fight .mz-pow > b { font-size:24px; } html.k24[data-faction]:not(.narrow) #win .mz-fight .mz-pow > small { font-size:12px; }
+/* ---- Meydan Marketi (3. tur): bilgi satırı kesilmez (gerekirse iki satır); 3 sütun, ürün simgesi 68 px ve karartmasız; açıklama dar ekranda da görünür ---- */
+html.k24[data-faction] #win :is(.mz-shop, .mz-san) > .mz-wallet, html.k24[data-faction] #win .mz-wallet:has(+ :is(.mz-shop, .mz-san)) { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; font-size:11.5px; line-height:1.25; height:auto; }
+html.k24[data-faction] #win .mz-shop.kv-grid { grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+html.k24[data-faction] #win .mz-shop .kv-card { grid-template-rows:auto auto 1fr auto auto; gap:2px; border-width:10px !important; border-image-width:10px !important; padding:0 2px 2px !important; }
+html.k24[data-faction] #win .mz-shop .kv-ico { width:68px !important; height:68px !important; margin-top:0; padding:5px !important; filter:none !important; opacity:1 !important; }
+html.k24[data-faction] #win .mz-shop .kv-ico :is(img, svg, canvas, i) { width:100% !important; height:100% !important; filter:none !important; opacity:1 !important; }
+html.k24[data-faction] #win .mz-shop .kv-name { font-size:13px !important; line-height:1.12; letter-spacing:.3px !important; }
+html.narrow[data-faction] #win .mz-shop .kv-desc { display:block; font-size:11px; line-height:1.18; }
+html.narrow[data-faction] #win .mz-shop .kv-name { font-size:11.5px !important; }
+html.narrow[data-faction] #win .mz-shop .kv-ico { width:64px !important; height:64px !important; }
+html.narrow[data-faction] #win .mz-shop .kv-card { border-width:8px !important; border-image-width:8px !important; }
+html.k24[data-faction] #win .mz-shop .kv-card .kv-badge { z-index:2; }
+/* ---- Şan Dükkânı (3. tur): Yükselt = halk birincil düğmesi (Şan yeterliyken); pullar büyük; dar ekranda başlık tek satır, üç kart aynı hizada; Kragmir'de Savunma simgesi mavi değil ---- */
+html.k24[data-faction] #win .mz-san .btn.mz-hup:not(:disabled) { border-image-source:var(--k-btn1) !important; color:#fff6e0 !important; text-shadow:0 1px 2px #000; }
+html.k24[data-faction] #win .mz-san .mz-pips i { width:13px; height:13px; } html.k24[data-faction] #win .mz-san .mz-pips { gap:5px; margin:4px 0; }
+html.k24[data-faction] #win .mz-san .mz-hv { font-size:13.5px; }
+html.k24[data-faction] #win .mz-san .mz-hc > b { white-space:nowrap; }
+html.narrow[data-faction] #win .mz-san .mz-hc > b { font-size:11.5px; letter-spacing:0; }
+html.narrow[data-faction] #win .mz-san .mz-pips i { width:8px; height:8px; } html.narrow[data-faction] #win .mz-san .mz-pips { gap:3.5px; margin:3px 0; }
+html.narrow[data-faction] #win .mz-san .mz-hv { font-size:11.5px; }
+html[data-faction="ocak"].k24 #win .mz-san .mz-hc.def .mz-hi .med { filter:grayscale(1) sepia(1) hue-rotate(-18deg) saturate(2.4) brightness(.95) drop-shadow(0 0 8px color-mix(in srgb, var(--g3gem) 60%, transparent)); }
+html.narrow[data-faction] #win .mz-san .btn.mz-hup { border-width:7px 10px !important; border-image-width:7px 10px !important; line-height:1.15; height:46px; }

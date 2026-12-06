@@ -238,3 +238,44 @@ html[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-auto-r
 /* Öğretici Orman diyaloğu: atla ve İleri ≥44 px, gövde yazısı okunur */
 .p26o-x { min-width: 44px !important; min-height: 44px !important; }
 .p26o-ileri { min-width: 88px !important; min-height: 44px !important; }
+
+/* ==================================================================================================
+   ÜÇÜNCÜ TUR (06.12) — zorunlu retler + kalan yerleşim kusurları. Yukarıdaki kurallar korunur; buradakiler üstüne yazar.
+   ================================================================================================== */
+/* ---- 3T-1. BAŞARIMLAR · KOLEKSİYON ----
+   Başlık özeti kesilmez (alan genişler, 667'de tek satır); süzgeç şeridi taşmaz: dört üst kart (Eşyalar/Yaratıklar/Bosslar/Destan)
+   aynı collectionCat eylemini taşıdığı için çip şeridinde yalnız eşya alt süzgeçleri + "Sadece eksikler" kalır (hepsi ilk görünümde);
+   açıklama notu listenin altına iner (gizlenmez); kayıt satırı alçalır → ilk görünümde 2 tam satır. */
+html[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: calc(50% + 124px) !important; right: 48px !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { overflow: visible !important; text-overflow: clip !important; font-size: 10.5px !important; letter-spacing: 0 !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: calc(50% + 104px) !important; right: 44px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { display: block !important; white-space: nowrap !important; font-size: 9.6px !important; -webkit-line-clamp: none; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) { display: flex !important; flex-direction: column; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > * { flex: none; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page > .b3-kol-not { order: 8; display: block !important; margin: 6px 2px 2px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .mbtns { order: 7; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > p.mut:last-child { order: 9; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats { -webkit-mask-image: none; mask-image: none; padding: 0 !important; margin: 2px 0 4px !important; gap: 5px; overflow: visible !important; flex-wrap: nowrap; min-height: 44px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats > button:is([data-k="all"], [data-k="mob"], [data-k="boss"], [data-k="story"]) { display: none !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats > button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats > [data-a="collectionMissing"] { flex: 1.5 1 0; }
+/* kayıt satırı: 880'de ad üstte + iki kaynak düğmesi (satır ≈70 px); 667'de tek sütun, tek satır (≈54 px) */
+html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr { padding: 2px 6px !important; border-width: 5px 12px !important; }
+html:not(.narrow)[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { min-height: 46px; padding-top: 3px; padding-bottom: 4px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) { padding-top: 4px !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab { gap: 1px 6px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > small { right: 16px; top: 3px; }
+/* kaynak düğmeleri: gri taş kabartma yerine pencere kitinin ince çerçeveli iç düğmesi */
+html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > .btn { border: 1px solid #b89a5c99 !important; border-image: none !important; border-radius: 5px; background: linear-gradient(180deg, #24344e, #131c2c) !important; box-shadow: inset 0 1px 0 #ffffff1c, 0 1px 2px #0008 !important; color: #f1dcab !important; font: 700 11px/1.1 'Source Serif 4', Georgia, serif !important; letter-spacing: .01em; text-transform: none !important; text-shadow: none; }
+html[data-faction="ocak"] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > .btn { border-color: #b0603c99 !important; background: linear-gradient(180deg, #4a2219, #24100c) !important; color: #f3d2ae !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > .btn::before, html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > .btn::after { background: none !important; border: 0 !important; box-shadow: none !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-achs:has(> .b3-kr) { grid-template-columns: minmax(0, 1fr); }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab { grid-template-columns: 44px minmax(0, 1fr) 124px 124px; grid-template-rows: auto auto; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > b { grid-column: 2; grid-row: 1; padding-right: 0; align-self: end; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > small { position: static; grid-column: 2; grid-row: 2; align-self: start; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab > .btn { grid-row: 1 / span 2; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab:not(:has(> .ico)) { grid-template-columns: minmax(0, 1fr) 124px; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr .pa-ab:not(:has(> .ico)) > :is(b, small) { grid-column: 1; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header > h2 { translate: -16px 0; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: calc(50% + 92px) !important; overflow: visible !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .pa-ach.b3-kr.eksik .pa-ab > small { color: #c9b48a !important; }

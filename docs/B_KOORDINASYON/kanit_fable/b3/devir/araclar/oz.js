@@ -1,0 +1,2 @@
+const fs=require('fs');const g={};for(const f of fs.readdirSync('.').filter(x=>/_olcum\.json$/.test(x))){const o=require('./'+f);for(const[k,v]of Object.entries(o)){if(!Array.isArray(v))continue;for(const x of v){const key=x.replace(/^\S+ /,'').replace(/ ".*/,'');const e=(g[key]=g[key]||{b:x.split(' ')[0],t:(x.match(/"(.*)"/)||[])[1],e:new Set()});e.e.add(k)}}}
+const a=Object.entries(g).sort((a,b)=>b[1].e.size-a[1].e.size);console.log(a.length);for(const[k,v]of a)console.log(v.b,k,'"'+v.t+'"',v.e.size>3?v.e.size+' ekran':[...v.e].join(','))

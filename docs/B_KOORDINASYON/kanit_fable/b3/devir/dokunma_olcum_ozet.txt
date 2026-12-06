@@ -1,0 +1,31 @@
+30
+81x35 building|blabel s2 s2y  s2-iksir|BUTTON "İksir ve Parşömen" 14 ekran
+52x40 building|blabel s2 s2y  s2-han|BUTTON "Han" 14 ekran
+28x44 diyarMap|s2-rb s2-rb-harita|BUTTON "Harita" 14 ekran
+44x43 cbTab|on|BUTTON "Genel" 14 ekran
+44x43 cbTab||BUTTON "Irk" 14 ekran
+81x34 building|blabel s2 s2y  s2-clanhq|BUTTON "Kral Otağı" 14 ekran
+81x28 rhSel||BUTTON "Yetenekler ve Uzma" Rehber
+81x41 aySetGfx|pa-opt |BUTTON "YüksekEn keskin gö" Ayarlar
+34x33 kxSlot|kx-slot  |BUTTON "Baş" Karakter
+41x22 sp|kx-plus|BUTTON "+" Karakter
+36x44 kxF|on|BUTTON "Hepsi" Karakter
+36x44 kxF||BUTTON "Silah" Karakter
+81x37 premBuy|btn red|BUTTON "Al" Premium
+81x39 shop|btn red|BUTTON "Yakında" Premium
+37x44 settings|pp-gear|BUTTON "Ayarlar" Profil
+81x42 pfGo|pq-kl|BUTTON "Klan: Klansız" Profil
+72x31 pcard||BUTTON "4.YamanŞahinSv. 60" Siralama
+54x34 pcard|cav|BUTTON "" Sohbet
+81x21 pcard|cn|BUTTON "SarpOzan" Sohbet
+52x29 msgMenu|cmore|BUTTON "⋯" Sohbet
+81x43 settings|p23m-alt|BUTTON "Ayarlar" Menu
+81x43 fullscreen|p23m-alt|BUTTON "Tam Ekran" Menu
+81x43 charSwitchMenu|p23m-alt|BUTTON "Karakter Değiştir" Menu
+81x29 building|blabel s2 s2y  s2-king|BUTTON "Kral Volgar" _k_Balik
+80x28 rVote|btn sm red|BUTTON "Oy ver" Otag
+50x39 kxPick|ivc  |BUTTON "+2" Karakter
+81x43 upgrade|btn green abtn|BUTTON "Onayla" Ors
+76x43 upClear|btn|BUTTON "İptal" Ors
+76x43 upPrev|btn|BUTTON "Önizleme" Ors
+53x38 marketBuy|btn sm green|BUTTON "Al" Pazar

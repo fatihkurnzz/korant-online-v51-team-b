@@ -667,3 +667,134 @@ html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt { ga
 html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .btn.vs2-b2 { background: none !important; border: 0 solid transparent !important; border-width: 4px 12px !important; border-image: var(--v13-buton-ikincil, var(--k-btn2)) 28 60 fill / 9px 18px / 0 stretch !important; border-radius: 0 !important; box-shadow: none !important; color: #f4e9cf !important; text-shadow: 0 1px 2px #000 !important; min-width: 50px !important; padding: 0 2px !important; }
 html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .btn.vs2-b2::before, html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .btn.vs2-b2::after { content: none !important; }
 html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .btn.vs2-b2.on { color: #ffe9a8 !important; filter: brightness(1.18) !important; }
+/* 2c dar ekran: sayılar kırpılmaz (yarı yarıya sütun), Karakter ince plaka + 44 px isabet alanı, dalga metni akar (en çok 3 satır, kesilmez) */
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside { grid-template-columns: minmax(0, 47%) minmax(0, 1fr) !important; padding: 9px 10px 9px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-st > *, html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-pl > em { min-height: 19px !important; padding: 0 5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-st > span { padding-right: 2px !important; font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-pl > em > i { font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-st > b { font-size: 13px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-pl > em { font-size: 14px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-kr { min-height: 24px !important; height: 24px !important; margin: 0 0 2px !important; align-self: start !important; font-size: 12px !important; border-width: 3px 10px !important; border-image-width: 7px 14px !important; overflow: visible !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside > .vs2-kr::after { content: "" !important; position: absolute !important; inset: -13px -10px !important; background: none !important; border: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wvs { align-items: stretch !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv { height: auto !important; min-height: 30px !important; max-height: 42px !important; min-width: 0 !important; flex: 1 1 0 !important; padding: 2px 6px !important; align-items: center !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv > span { display: block !important; line-height: 1.08 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv b { display: inline !important; margin-right: 5px !important; font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv small { display: inline !important; -webkit-line-clamp: none !important; overflow: visible !important; font-size: 11px !important; line-height: 1.08 !important; text-wrap: wrap; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs.vs2 { min-height: 120px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] #page { gap: 4px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+
+/* ---- 4c) Bölgeler: küçük resimler ve seçili bölge manzarası açılır (karartma azaltıldı), kapı/boss aşamaları iki sütunluk portreli karo; satırlar tam dolar (880: 15 sütun, 667: 10 sütun) ---- */
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 62px !important; filter: saturate(1.12) brightness(1.08) !important; border-color: #a88a52 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 52px !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button.on { filter: saturate(1.2) brightness(1.2) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button:disabled { filter: grayscale(1) brightness(.5) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button[data-z="1"] { background-image: linear-gradient(180deg, transparent 46%, rgba(4, 6, 10, .82) 88%), var(--zr1) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button[data-z="2"] { background-image: linear-gradient(180deg, transparent 46%, rgba(4, 6, 10, .82) 88%), var(--zr2) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button[data-z="3"] { background-image: linear-gradient(180deg, transparent 46%, rgba(4, 6, 10, .82) 88%), var(--zr3) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button[data-z="4"] { background-image: linear-gradient(180deg, transparent 46%, rgba(4, 6, 10, .82) 88%), var(--zr4) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { background-position: center 30% !important; background-size: cover !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button > span:not(.ri) { text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 8px #000 !important; font-size: 13px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button > span:not(.ri) { font-size: 11.5px !important; }
+/* seçili bölge manzarası: solda yazı için koyu geçiş, sağda sahne açık; aşama ızgarasının altı koyu */
+html[data-faction][data-faction][data-faction] #win .zbg { background-position: 50% 30% !important; }
+html[data-faction][data-faction][data-faction] #win .zbg::before { background:
+  linear-gradient(180deg, rgba(6, 8, 13, .55) 0, rgba(6, 8, 13, 0) 30%, rgba(6, 8, 13, 0) 44%, rgba(6, 8, 13, .88) 62%, rgba(6, 8, 13, .95)),
+  linear-gradient(90deg, rgba(6, 8, 13, .80) 0, rgba(6, 8, 13, .55) 38%, rgba(6, 8, 13, .08) 72%, rgba(6, 8, 13, .0)) !important; }
+/* aşama karoları */
+html:not(.narrow)[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(15, minmax(0, 1fr)) !important; grid-auto-rows: 48px !important; gap: 4px 2px !important; max-height: none !important; overflow: visible !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; grid-auto-rows: 46px !important; gap: 4px 2px !important; max-height: 96px !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st { min-width: 0 !important; height: auto !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic { grid-column: span 2 !important; padding: 3px 4px 2px 50% !important; border-width: 2px !important; border-radius: 6px 6px 13px 13px !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.gate { border-color: #f0c96a !important; box-shadow: inset 0 0 0 1px #000a, 0 0 7px #f0c96a77 !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.boss { border-color: #ff5a34 !important; box-shadow: inset 0 0 0 1px #000a, 0 0 9px #ff5a34aa !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img { inset: 0 auto 0 0 !important; width: 58% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 18% !important; opacity: 1 !important; filter: brightness(1.3) saturate(1.15) contrast(1.05) !important; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent) !important; mask-image: linear-gradient(90deg, #000 62%, transparent) !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > b { font-size: 16px !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st:not(.pic) > b { font-size: 14px !important; }
+
+/* ---- 5c) Zindanlar: 880'de tam 3 kart, 667'de tam 2 kart (yarım kart yok) + sağda kaydırma oku; yazılar 12 px; çipler/ikincil düğme kit rolünde ---- */
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) { position: relative !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid { scroll-snap-type: x mandatory !important; gap: 8px !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard { flex: 0 0 calc((100% - 16px) / 3) !important; min-width: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard { flex: 0 0 calc((100% - 8px) / 2) !important; min-width: 0 !important; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid)::after { content: "›" !important; position: absolute !important; right: 3px !important; top: 58% !important; z-index: 5 !important; width: 20px !important; height: 34px !important; display: grid !important; place-items: center !important; padding-bottom: 3px !important; box-sizing: border-box !important; font: 700 22px/1 Georgia, serif !important; color: #ffe9a8 !important; background: linear-gradient(180deg, #3a2c12ee, #17110aee) !important; border: 1px solid #d9b46a !important; border-right: 0 !important; border-radius: 6px 0 0 6px !important; box-shadow: -2px 0 6px #000a !important; pointer-events: none !important; }
+@supports (animation-timeline: scroll()) {
+  html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) { timeline-scope: --b3g2zg; }
+  html[data-faction][data-faction][data-faction] #win #page > .zgrid { scroll-timeline: --b3g2zg x; }
+  html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid)::after { animation: b3g2-zok linear both; animation-timeline: --b3g2zg; }
+  @keyframes b3g2-zok { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+}
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .hint { font-size: 12px !important; color: #e6dabc !important; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > .mut { font-size: 12px !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > p { font-size: 12px !important; line-height: 1.2 !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zscene { min-height: 40px !important; flex: 1 1 40px !important; filter: brightness(1.18) saturate(1.1); }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .chips > .chip { background: linear-gradient(180deg, #2a2418, #15110a) !important; border: 1px solid #a8843f !important; border-radius: 3px !important; color: #f3e6c4 !important; box-shadow: inset 0 1px 0 #ffffff1c !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .chips > .chip { background: linear-gradient(180deg, #2e1a15, #160c0a) !important; border-color: #a06a4a !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .zbtns > .btn:not(.red) { background: none !important; border: 0 solid transparent !important; border-width: 4px 12px !important; border-image: var(--v13-buton-ikincil, var(--k-btn2)) 28 60 fill / 9px 18px / 0 stretch !important; border-radius: 0 !important; box-shadow: none !important; color: #f4e9cf !important; text-shadow: 0 1px 2px #000 !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .zbtns > .btn:not(.red)::before, html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .zbtns > .btn:not(.red)::after { content: none !important; }
+
+/* ---- 6c) Dünya Baskını: boss afişi doldurur (mevcut G3 çizimi yakın plan), baraj kartları kit çerçeveli + simgeli ödüller, durum çipleri düğmenin üstünde tek satır, yüzdeler rakam dostu yazıyla ---- */
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene { height: 96px !important; overflow: hidden !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene { height: 70px !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-ban { filter: brightness(1.2) saturate(1.1) !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-mob { left: 1% !important; top: -6% !important; bottom: auto !important; height: 235% !important; max-width: 46% !important; object-position: 50% 0 !important; filter: drop-shadow(0 4px 8px #000) drop-shadow(0 0 16px #ff6a1a88) brightness(1.12) !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene::before { background: linear-gradient(90deg, rgba(8, 6, 6, .05), rgba(8, 6, 6, .05) 30%, rgba(8, 6, 6, .62) 56%, rgba(8, 6, 6, .8)) !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-title { left: 40% !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-clock { left: auto !important; right: 8px !important; bottom: 5px !important; top: auto !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-title { top: 42% !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div { padding: 0 2px 1px !important; min-height: 46px !important; border: 7px solid transparent !important; border-image: var(--k-card) 48 fill / 7px stretch !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win #bkCard .bk-tiers > div { border-image-source: var(--k-card2, var(--k-card)) !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div.on { background: none !important; box-shadow: 0 0 0 1px #f0c96a, 0 0 8px #f0c96a66 !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div > b { font: 700 13.5px/1.15 "Source Serif 4", Georgia, serif !important; font-variant-numeric: lining-nums tabular-nums !important; letter-spacing: .02em !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 0 9px !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i { display: inline-flex !important; align-items: center !important; gap: 3px !important; font: 600 11.5px/1.3 "Source Serif 4", Georgia, serif !important; font-style: normal !important; color: #f1e8d4 !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i > .ri { width: 15px !important; height: 15px !important; flex: none !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i > .ri :is(svg, img) { width: 100% !important; height: 100% !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i { font-size: 11px !important; line-height: 1.2 !important; }
+/* alt satır: ırk katkısı | (çipler üstte tek satır + Saldır) */
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-alt { gap: 14px !important; align-items: end !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem { flex-direction: column !important; align-items: stretch !important; gap: 3px !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips { flex-direction: row !important; justify-content: center !important; align-items: center !important; gap: 5px !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips > .chip { padding: 2px 8px !important; font-size: 11.5px !important; background: linear-gradient(180deg, #2a2418, #15110a) !important; border: 1px solid #a8843f !important; border-radius: 3px !important; color: #f3e6c4 !important; box-shadow: inset 0 1px 0 #ffffff1c !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win #bkCard .bk-eylem > .chips > .chip { background: linear-gradient(180deg, #2e1a15, #160c0a) !important; border-color: #a06a4a !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips > .chip:nth-child(n+3) { display: inline-flex !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub { font-size: 12px !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > h4 { font-size: 12.5px !important; }
+/* 4c düzeltme: 44 px karo için 880'de 13, 667'de 9 sütun; yalnız bölge sonu boss'u geniş karo (satır tam dolar); kapı aşamaları portreli, numara rozetli */
+html:not(.narrow)[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(13, minmax(0, 1fr)) !important; grid-auto-rows: 46px !important; gap: 4px 3px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; gap: 4px 3px !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 52px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 48px !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic { grid-column: auto !important; padding: 2px 1px 2px !important; border-width: 2px !important; border-radius: 5px 5px 12px 12px !important; justify-items: stretch !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img { inset: 0 !important; width: 100% !important; height: 100% !important; object-position: 50% 15% !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > b { justify-self: start !important; align-self: start !important; min-width: 17px !important; padding: 1px 3px 2px !important; margin: -1px 0 0 0 !important; font-size: 13px !important; line-height: 1 !important; text-align: center !important; background: #0b0a0ee0 !important; border: 1px solid #d9b46a !important; border-radius: 3px 3px 7px 3px !important; box-sizing: border-box !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.boss > b { border-color: #ff6a44 !important; color: #ffd9c8 !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > :is(.kstars, span:not(.kstars)) { justify-self: center !important; align-self: end !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic::after { content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; height: 46% !important; background: linear-gradient(180deg, transparent, #05060acc 70%) !important; pointer-events: none !important; z-index: 0 !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.boss:last-child { grid-column: span 2 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.boss:last-child { grid-column: span 3 !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.boss:last-child > img { object-position: 50% 22% !important; }
+
+/* 5c düzeltme: kart içeriği düğmeyi kesmesin */
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .hint { font-size: 11.5px !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zscene { min-height: 26px !important; flex: 1 1 26px !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody { gap: 2px !important; padding: 3px 5px 2px !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .chips { gap: 2px 3px !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > .chips > .chip { padding: 1px 5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > p { font-size: 11.5px !important; line-height: 1.15 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod { min-height: 44px !important; padding: 0 6px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) { gap: 4px !important; padding: 5px 8px 4px !important; }
+
+/* 6c düzeltme: dar ekranda çipler düğmenin solunda (Saldır ilk görünümde), sayaç boss'un altında */
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem { flex-direction: row !important; align-items: center !important; gap: 6px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips { flex-direction: column !important; align-items: flex-end !important; gap: 2px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips > .chip { padding: 1px 6px !important; font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-clock { left: 6px !important; right: auto !important; bottom: 3px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div { border-width: 6px !important; border-image-width: 6px !important; min-height: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od { gap: 0 7px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard > .bk-body { gap: 3px !important; padding: 3px 8px 5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-alt { align-items: center !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > p { -webkit-line-clamp: 4 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub { flex-wrap: wrap !important; white-space: normal !important; overflow: visible !important; gap: 0 10px !important; font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub > span { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > .kstars { background-size: contain !important; background-position: 50% 50% !important; background-repeat: no-repeat !important; z-index: 2 !important; }
