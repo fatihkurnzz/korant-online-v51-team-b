@@ -1,0 +1,16 @@
+{
+ "sema": "korant-h1-durum/1",
+ "kip": "acik_prova",
+ "kosu_bitti": true,
+ "altyapi_gecerli": true,
+ "kapi1": true,
+ "xp": true,
+ "kabul_kaniti": false,
+ "sinif": "açık prova — kabul kanıtı DEĞİL",
+ "yorunge": {
+  "kosuldu": 677,
+  "yeniden_kullanildi": 347,
+  "gecersiz": 0
+ },
+ "hatalar": []
+}

@@ -1,0 +1,34 @@
+{
+ "sema": "korant-h1-girdi/1",
+ "kip": "acik_prova",
+ "aday": "000c82b04a3215f24f51ef8cb1143812abd51a39",
+ "tanim_sha256": "7585f7303580cb047e87eb555063dc91cd9032f31bc94cd739033ee680335851",
+ "kosucu": {
+  "tools/kabul/h1/h1_kos.py": "18230610fad655a040bc49020dd799559913494c6ef48d03b541e5abe4e7746c",
+  "tools/kabul/h1/h1_dogrula.py": "29f52013b9afb34b307e00ecd3fc64765c014f2ed7376acc9d8e22e031eb9810",
+  "tools/kabul/h1/ortak.py": "a2eb749edae0f712262f548292f72e1066f91054f1de83317c9d13793bb63277",
+  "tools/kabul/h1/cikar.mjs": "fe7a4ce094127b1097320bc1cf798c6acb3409d3e29ed4ee6e19cd250072ece9",
+  "tools/kabul/h1/tanim.json": "7585f7303580cb047e87eb555063dc91cd9032f31bc94cd739033ee680335851"
+ },
+ "snapshot_savas": 64,
+ "ekonomi_tohumlari": [
+  810000001,
+  812000001,
+  814000001,
+  816000001,
+  818000001,
+  820000001,
+  822000001,
+  824000001,
+  826000001,
+  828000001,
+  830000001,
+  832000001,
+  834000001,
+  836000001,
+  838000001,
+  840000001
+ ],
+ "baskin_tohumu": 845000001,
+ "not": "B2 Opus H1 tam açık prova (açık geliştirici tohumları; kabul kanıtı değil)"
+}
