@@ -24,7 +24,7 @@ import h1_kos  # noqa: E402
 import h1_dogrula  # noqa: E402
 from ortak import BILIMSEL, DEPO, kosucu_kimligi, sha_dosya  # noqa: E402
 
-TOHUM = {'ekonomi_tohumlari': [880_000_001 + 2_000_000 * i for i in range(16)], 'baskin_tohumu': 897_000_001}
+TOHUM = {'ekonomi_tohumlari': [860_000_001 + 2_000_000 * i for i in range(16)], 'baskin_tohumu': 897_000_001}
 ALT = ['b00-sur-0-0', 'b01-nisanci-2-1', 'b02-otaci-3-0']
 SONUC = []
 

@@ -385,6 +385,12 @@ const gi = it => gradeOf(it.b, it.g);
 export const MAX_PLUS = 10;
 // Eşyanın en yüksek artısı: KO takıları +3 (SPECIAL maxP), öbürleri MAX_PLUS
 export const maxPlusOf = it => SPECIAL[it?.b]?.maxP ?? MAX_PLUS;
+// B2 artı tavanı (REV02 §4): kuşanımda kabul edilen en yüksek artı. Örs maxPlusOf'u aşamaz; aşım yalnız elle düzenlenmiş kayıt ya da
+// geliştirici aracıyla oluşur (itemStats tavan üstünde tabloyu doğrusal sürdürür, PLUS_MULT +10 ötesinde NaN). Yeni yasa dışı kuşanım
+// reddedilir; eski kayıt korunur: KO takılarının tavanı +3'ten +2'ye indirildiği için (yukarıdaki not) eski +3 KO takısı kuşanılabilir.
+// itemStats DEĞİŞMEZ (kuşanılı eşyanın statı sessizce değişmez; savaş tekrarları aynı kalır).
+export const KO_LEGACY_PLUS = 3;
+export const equipPlusCap = it => { const X = SPECIAL[it?.b]; return X?.z && X.maxP === 2 ? KO_LEGACY_PLUS : maxPlusOf(it); };
 export const SAFE_PLUS = 5;                                                           // hiçbir sonuç eşyayı bunun altına düşürmez
 export const UP_CHANCE = [1, 1, 1, 0.9, 0.85, 0.6, 0.45, 0.35, 0.25, 0.15];          // +n → +n+1 başarı
 export const UP_BREAK  = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];                            // uyumluluk: ayrı kırılma kaldırıldı

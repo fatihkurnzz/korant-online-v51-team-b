@@ -4,7 +4,7 @@
 // Başka oyuncularla paylaşılan işlemler (pazar, meydan listesi, klan, sefer) world.js'tedir.
 import { CLASSES, CLASS_KEYS, TREES, STAT_KEYS, TREE_MAX, BAG_LIMIT, RESET_COST, UNLOCK, ENERGY, dayKey, BOSS_PITY, TURN_CAP } from './content.js';
 import { SKILLS } from './skills.js';
-import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, maxPlusOf, SAFE_PLUS, UP_CHANCE, UP_STONES, STONES, GRADES, G_UNIQUE, stoneGrade, upOdds, upFee, dustYield, sellPrice, gradeOf, allBases } from './items.js';
+import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, maxPlusOf, equipPlusCap, SAFE_PLUS, UP_CHANCE, UP_STONES, STONES, GRADES, G_UNIQUE, stoneGrade, upOdds, upFee, dustYield, sellPrice, gradeOf, allBases } from './items.js';
 import { stageDef, MOBS, TUT_FIGHT, tutWaves } from './zones.js';
 import { soloMob } from './solo.js';
 import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, equippedIds, LOADOUT_ACTIVES, statTotals } from './hero.js';
@@ -140,6 +140,7 @@ const HANDLERS = {
   'item.equip'(p, a) {
     const { id, slot } = a, cls = hid(p, a), h = hero(p, cls); busy(p);
     const it = itemOf(p, id) || fail('no-item');
+    if (!(Number.isInteger(it.p ?? 0) && (it.p ?? 0) >= 0 && (it.p ?? 0) <= equipPlusCap(it))) fail('over-plus', 'Bu kahraman bu eşyayı kuşanamaz.');
     const slots = equipSlots(it, clsOf(p, cls), p.lvl);
     if (!slots.length) fail('cant-equip', 'Bu kahraman bu eşyayı kuşanamaz.');
     if (slot !== undefined && !slots.includes(slot)) fail('bad-slot');
