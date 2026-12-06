@@ -26,3 +26,6 @@ python3 tools/denge/b2_tarama.py <dizin> --tur r28 --seviye 12-65 --off 66000000
 python3 tools/denge/r28_karsilastir.py <dizin>
 ```
 Arka plan koşuları harness'ta 30 dk'da kesilir: `run_in_background` + `timeout 7200000` kullan; bütün koşucular kaldığı yerden sürer.
+
+## Kullanıcı kararı (06.12.2026, bu oturum)
+Kota durma/devir noktası **%70 → %90** olarak güncellendi. %90 te tamamlanan işler, ham kanıt, koşu checkpointleri ve kalan görevler GitHub a kaydedilir; Batu tek birleşik teslimden tekrar çalışma yapmadan devralır.
