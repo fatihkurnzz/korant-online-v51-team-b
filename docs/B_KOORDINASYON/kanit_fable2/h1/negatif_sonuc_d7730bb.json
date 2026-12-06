@@ -1,0 +1,516 @@
+{
+ "ozet": {
+  "toplam": 72,
+  "gecti": 71,
+  "kalan": [
+   "prova_girdisi_kabulde"
+  ],
+  "calisma": "/tmp/claude-0/s/402948092461/scratchpad/neg4"
+ },
+ "testler": [
+  {
+   "test": "taban_gelistirici_kosu_gecerli",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": "[]"
+  },
+  {
+   "test": "kesinti_sonrasi_yarim_cikti_reddedilir",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "yarım/gizli deneme dizini kalmış: ['.deneme-b01-nisanci-2-1-oey8x62k'] | b01-nisanci-2-1: yok | b02-otaci-3-0: yok"
+  },
+  {
+   "test": "kesinti_devam_bilimsel_esitlik",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": "{'yarim': ['.deneme-b01-nisanci-2-1-oey8x62k'], 'esit': True, 'son': {'kosuldu': 2, 'yeniden_kullanildi': 1, 'gecersiz': 0}}"
+  },
+  {
+   "test": "kesinti_devam_dogrulayici_gecerli",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "yanlis_taahhut_girdi_bagi",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "taahhüt ↔ gizli paket bağı tutmuyor (paket baytlarının SHA-256'sı taahhütle aynı değil)"
+  },
+  {
+   "test": "taahhut_kaydi_verilmemis",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "bağımsız kabul: --taahhut-kaydi ve --taahhut-kaydi-sha zorunlu (taahhüdün önceden kayıtlı kaynağı)"
+  },
+  {
+   "test": "kabul_taahhutsuz",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "bağımsız kabul: --taahhut zorunlu"
+  },
+  {
+   "test": "yanlis_aday",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "yanlış aday: girdi 000000000000, HEAD d7730bb48e5c"
+  },
+  {
+   "test": "kisa_aday",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "aday tam 40 karakterlik commit SHA olmalı"
+  },
+  {
+   "test": "yanlis_kosucu",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest başka bir koşucuya bağlı (kosucu SHA-256 uyuşmuyor)"
+  },
+  {
+   "test": "yanlis_tanim",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest başka bir ölçüm tanımına bağlı (tanim_sha256 uyuşmuyor)"
+  },
+  {
+   "test": "prova_girdisi_kabulde",
+   "beklenen": "RET",
+   "gozlenen": "rc=3",
+   "gecti": false,
+   "ayrinti": "manifest kipi (acik_prova) komut kipiyle (bagimsiz_kabul) aynı değil"
+  },
+  {
+   "test": "prova_girdisi_kabul_taahhutlu",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest kipi (acik_prova) komut kipiyle (bagimsiz_kabul) aynı değil"
+  },
+  {
+   "test": "kip_uyusmazligi",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest kipi (acik_prova) komut kipiyle (gelistirici) aynı değil"
+  },
+  {
+   "test": "paket_baska_manifeste_bagli",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "gizli paket başka bir aday manifestine bağlı (aday_manifest_sha256 uyuşmuyor)"
+  },
+  {
+   "test": "yanlis_etkin_girdi_ozeti",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest başka etkin girdilere bağlı (etkin_girdi_ozeti uyuşmuyor)"
+  },
+  {
+   "test": "kayit_sha_yanlis",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "taahhüt kaydının SHA-256'sı bildirilen değerle aynı değil (kayıt değişmiş ya da yanlış kayıt)"
+  },
+  {
+   "test": "kayit_sha_bildirilmemis",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "--taahhut-kaydi-sha verilmeli (kaydın SHA-256'sı koşudan önce bildirilir)"
+  },
+  {
+   "test": "eksik_kayit",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "taahhüt kayıtta yok (eksik kayıt)"
+  },
+  {
+   "test": "cift_kayit_belirsiz",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "taahhüt kayıtta yok ya da birden çok kez var (belirsiz taahhüt)"
+  },
+  {
+   "test": "kayit_baska_manifest",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "kayıttaki taahhüt başka bir aday manifesti için (yanlış aday/koşucu)"
+  },
+  {
+   "test": "kayit_yetkisiz",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "taahhüt kaydı girdisi eksik alanlı (yetkili/kayıt tarihi)"
+  },
+  {
+   "test": "kayit_aday_agacinda",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "taahhüt kaydı aday kaynak ağacının içinde; aday dışında korunan kaynak olmalı"
+  },
+  {
+   "test": "gecerli_kayit_resmi_snapshot_yok",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "snapshot başına savaş sayısı resmî tanımla bağlı değil (resmî: None, girdi: 8; durum KARAR_BEKLIYOR)"
+  },
+  {
+   "test": "dongusel_bagimlilik_yok",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "prova_yanlis_snapshot_savas",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "açık prova dondurulmuş prova değeriyle koşulur (tanim.json snapshot_savas.prova_degeri)"
+  },
+  {
+   "test": "snapshot_savas_aralik_disi",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "snapshot_savas 3–1024 tam sayı olmalı"
+  },
+  {
+   "test": "tekrarli_blok_tohumu",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "ekonomi_tohumlari 16 benzersiz, aralıkta tam sayı olmalı"
+  },
+  {
+   "test": "eksik_blok_tohumu",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "ekonomi_tohumlari 16 benzersiz, aralıkta tam sayı olmalı"
+  },
+  {
+   "test": "fazla_alan",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "gizli paket şeması: eksik [], tanınmayan ['gizli_ayar']"
+  },
+  {
+   "test": "eksik_zorunlu_alan",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "gizli paket şeması: eksik ['baskin_tohumu'], tanınmayan []"
+  },
+  {
+   "test": "alt_kume_provada",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "--sadece/--node/--dogrulama-yok yalnız geliştirici kipinde"
+  },
+  {
+   "test": "farkli_girdiyle_ayni_dizin",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "dizindeki koşu farklı aday/girdi/etkin girdi/kip ile başlamış; ayrı dizin kullan"
+  },
+  {
+   "test": "f3_tohum_kaydi_degisti",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest başka etkin girdilere bağlı (etkin_girdi_ozeti uyuşmuyor)"
+  },
+  {
+   "test": "f3_holdout_araci_degisti",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest başka bir koşucuya bağlı (kosucu SHA-256 uyuşmuyor)"
+  },
+  {
+   "test": "f3_kabul_py_degisti",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "manifest başka bir koşucuya bağlı (kosucu SHA-256 uyuşmuyor)"
+  },
+  {
+   "test": "f3_kapsam_listesi",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "f4_gelistirici_kabul_kaniti_false",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "kayitli_taahhut_bag_kabul_edilir",
+   "beklenen": true,
+   "gozlenen": true,
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "kabul_ortak_ornek_bildirimi_eksik",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "bağımsız kabul: ortak_ornekler {r28_seed, r29_seed} bildirilmeli (çakışma denetimi belirsiz kalamaz)"
+  },
+  {
+   "test": "kabul_gelistirici_tohum_cakismasi",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "tohum denetimi kabul kipinde RET: ['aralik', 'kayit']"
+  },
+  {
+   "test": "kabul_yanmis_prova_tohumu",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "tohum denetimi kabul kipinde RET: ['aralik', 'kayit']"
+  },
+  {
+   "test": "kabul_cikti_git_deposunda",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "bağımsız kabul: çıktı dizini bir git deposunun içinde (gizli ham çıktı sızabilir)"
+  },
+  {
+   "test": "kabul_kaynak_yazilabilir",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "bağımsız kabul: dondurulmuş kaynak salt okunur değil (92 yazılabilir dosya)"
+  },
+  {
+   "test": "kabul_resmi_snapshot_yok",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "uretimde_eksik_savas",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "['gün 5: 7 savaş, 8 bekleniyordu (eksik savaş)']"
+  },
+  {
+   "test": "uretimde_yutulmus_istisna",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "['b00-sur-0-0: baskın stderr beklenmeyen çıktı içeriyor (yutulmuş istisna?)']"
+  },
+  {
+   "test": "uretimde_sifir_olmayan_cikis",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "['b00-sur-0-0: baskın çıkış kodu 7']"
+  },
+  {
+   "test": "capraz_kosu_kayit_noktasi_kosucuda",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "['b00-sur-0-0: kayıt noktası başka bir koşuya ait (çapraz commit/girdi/manifest)']"
+  },
+  {
+   "test": "capraz_kosu_kayit_noktasi_dogrulayicida",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: başka koşunun kayıt noktası | b00-sur-0-0: baskın ortamı uyuşmuyor | b00-sur-0-0: gün 5 savaş 0 tohum formülü | b00-sur-0-0: gün 5 savaş 1 tohum formülü | b00-sur-0-0: gün 5 savaş 2 tohum formülü | b00-sur-0-0: gün 5 savaş 3 tohum formülü | b00-sur-0-0: gün 5 savaş 4 tohum formülü | b00"
+  },
+  {
+   "test": "eksik_yorunge",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "yörünge kümesi beklenenle aynı değil: eksik ['b00-sur-0-0'], fazla [] | b00-sur-0-0: yok"
+  },
+  {
+   "test": "fazladan_yorunge",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "yörünge kümesi beklenenle aynı değil: eksik [], fazla ['b00-sur-0-9']"
+  },
+  {
+   "test": "tekrarli_yorunge",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "yörünge kümesi beklenenle aynı değil: eksik [], fazla ['b03-sur-0-0']"
+  },
+  {
+   "test": "yarim_deneme_dizini",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "yarım/gizli deneme dizini kalmış: ['.deneme-b00-sur-0-0-x']"
+  },
+  {
+   "test": "bozuk_ham_karma",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: ham karma bozuk (baskin.jsonl) | b00-sur-0-0: gün 62 kimlik/seviye"
+  },
+  {
+   "test": "eksik_baskin_gunu",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: baskın günleri takvimle uyuşmuyor"
+  },
+  {
+   "test": "yanlis_baskin_gunu",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: baskın günleri takvimle uyuşmuyor | b00-sur-0-0: gün 7 kimlik/seviye | b00-sur-0-0: gün 7 baskın eşyası anlık görüntüyle uyuşmuyor | b00-sur-0-0: gün 7 savaş 0 tohum formülü | b00-sur-0-0: gün 7 savaş 1 tohum formülü | b00-sur-0-0: gün 7 savaş 2 tohum formülü | b00-sur-0-0: gün 7 savaş "
+  },
+  {
+   "test": "eksik_savas_ham",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: gün 5 7 savaş (beklenen 8)"
+  },
+  {
+   "test": "degistirilmis_odeme",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: gün 5 savaş 0 ödeme yeniden hesapla uyuşmuyor (5159 ↔ 4135)"
+  },
+  {
+   "test": "yanlis_tohum_formulu",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: gün 5 savaş 0 tohum formülü"
+  },
+  {
+   "test": "yasa_disi_kusanim",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: gün 5 baskın eşyası anlık görüntüyle uyuşmuyor | b00-sur-0-0: yasa dışı kuşanım a:warrior:2:helm:1+15"
+  },
+  {
+   "test": "degistirilmis_ozet_first65",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: first65 uyuşmuyor"
+  },
+  {
+   "test": "ekonomi_tohum_uyusmazligi",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "b00-sur-0-0: ekonomi sonucu kimliği uyuşmuyor"
+  },
+  {
+   "test": "farkli_etkin_girdi_manifesti",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "etkin girdi uyuşmuyor: oyun-son/shared/katki.js | aday manifestinin etkin girdi özeti koşunun etkin girdileriyle uyuşmuyor | b00-sur-0-0: başka koşunun kayıt noktası | b01-nisanci-2-1: başka koşunun kayıt noktası | b02-otaci-3-0: başka koşunun kayıt noktası"
+  },
+  {
+   "test": "girdi_taahhut_bagi_dogrulayicida",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "gizli paket baytları koşu kaydındaki taahhütle uyuşmuyor | b00-sur-0-0: baskın ortamı uyuşmuyor | b00-sur-0-0: gün 5 savaş 0 tohum formülü | b00-sur-0-0: gün 5 savaş 1 tohum formülü | b00-sur-0-0: gün 5 savaş 2 tohum formülü | b00-sur-0-0: gün 5 savaş 3 tohum formülü | b00-sur-0-0: gün 5 savaş 4 toh"
+  },
+  {
+   "test": "aday_manifesti_dogrulayicida",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "aday manifesti koşu kaydındaki SHA-256 ile uyuşmuyor | aday manifesti alanları koşu kaydıyla uyuşmuyor"
+  },
+  {
+   "test": "yabanci_kok_dosyasi",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "çıktı kökünde beklenmeyen dosya: ['eski_stderr.txt']"
+  },
+  {
+   "test": "gelistirici_cikti_kabul_iddiasi",
+   "beklenen": "GECERSIZ",
+   "gozlenen": "GECERSIZ",
+   "gecti": true,
+   "ayrinti": "['çıktı \"bagimsiz_kabul\" olarak sunuldu ama koşu kipi \"gelistirici\" (açık prova/geliştirici kabul sayılamaz)']"
+  },
+  {
+   "test": "bilinen_kabul_ihlali_reddedilir",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "[0.2504824821134693, 0.25139251788653066]"
+  },
+  {
+   "test": "ga_bant_ortasi_kabul",
+   "beklenen": "GECTI",
+   "gozlenen": "GECTI",
+   "gecti": true,
+   "ayrinti": "[0.29969235175777686, 0.3003076482422232]"
+  },
+  {
+   "test": "ga_kismen_disarida_reddedilir",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": "[0.2879864837513797, 0.3320135162486203]"
+  },
+  {
+   "test": "kapsam_eksikken_kapi_gecmez",
+   "beklenen": "RET",
+   "gozlenen": "RET",
+   "gecti": true,
+   "ayrinti": ""
+  }
+ ]
+}
