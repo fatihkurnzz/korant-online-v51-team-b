@@ -45,7 +45,7 @@ bütçe savaş paketinde ölçülmesi (ölçüm tanımı değişikliği; sonuç 
 
 ---
 
-## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: SÜRÜYOR (Tur 1)
+## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: R28 geliştirici 0/0 (Tur 2); R29 SÜRÜYOR
 
 **Problem.** Aday (motor v93 + ürün kiti v2) tablo yeniden kalibre edilmeden R28 660M (54 sv × N=200): sert 107, tercih 264,
 uzmanlık 57 (temel vFIN: 0 / 95 / 1). İlk hamle ölçütü düzeldi (ort. 52,21 → 50,86; >55: 1 → 0). İhlaller Sv14–17 (alaz/bozan
@@ -61,7 +61,7 @@ N=200; kabul/holdout tohumu kullanılmaz). Sonra aday tablo ile R28 660M tam ko�
 |---|---|---|---|---|
 | 0 | cd7997 (v92 kalibrasyonu) | 54 | 107 / 264 / 57 | ölçüldü |
 | 1 | T1 = cd7997 + SPEC730 (730M, N=200; Sv14–17, 34–65) | 36 | **0 / 114 / 1** (Sv48 Boran 46,42) | ölçüldü (`kalibrasyon/tur1/`) |
-| 2 | T2 = T1 + SPEC740 (740M, N=400; marj <1: Sv13,14,18–21,23,42,44,45,48,57) | 12 | — | SPEC sürüyor |
+| 2 | T2 = T1 + SPEC740 (740M, N=400; Sv13,14,18–21,23,42,44,45,48,57) | 12 | **0 / 112 / 0** (en dar marj +1,17) | ölçüldü (`kalibrasyon/tur2/`); R29 650M sürüyor |
 
 **Ayrıştırma (TAMAM, `kalibrasyon/r28_660M_ayrisim/`).** v92k2 (yalnız Ö2): 103 / 241 / 40 → sert ihlallerin 103/107'si kit v2'den; v93 Boran/Alaz uzmanlığı ve ilk hamle düzeltmesi.
 
