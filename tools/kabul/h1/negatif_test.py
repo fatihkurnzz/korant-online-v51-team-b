@@ -201,7 +201,10 @@ def main():
     kos_bozuk['tools/kabul/h1/h1_dogrula.py'] = '0' * 64
     ret('yanlis_kosucu', yaz(W / 'g_kosucu.json', girdi(kosucu=kos_bozuk)), icerik='başka bir koşucu')
     ret('yanlis_tanim', yaz(W / 'g_tanim.json', girdi(tanim_sha256='1' * 64)), icerik='ölçüm tanımı')
+    # katmanlı mimaride ilk bağ manifest kipidir: prova manifesti kabul komutunda taahhüt denetiminden ÖNCE reddedilir
     ret('prova_girdisi_kabulde', yaz(W / 'g_prova.json', girdi('acik_prova', n=64)), kip='bagimsiz_kabul',
+        icerik='manifest kipi')
+    ret('kabul_taahhutsuz', yaz(W / 'g_kabul_taahhutsuz.json', girdi('bagimsiz_kabul', n=64)), kip='bagimsiz_kabul',
         icerik='--taahhut zorunlu')
     gp = W / 'g_prova.json'
     ret('prova_girdisi_kabul_taahhutlu', gp, '--taahhut', sha_dosya(gp), kip='bagimsiz_kabul', icerik='manifest kipi')
