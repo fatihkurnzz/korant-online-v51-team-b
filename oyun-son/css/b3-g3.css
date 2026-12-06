@@ -14,7 +14,7 @@ html.k24[data-faction] #win .mz-fight > .mz-head { order:1; display:grid; grid-t
 html.k24[data-faction] #win .mz-fight .mz-crest { width:34px; } html.k24[data-faction] #win .mz-fight .mz-crest svg { width:34px; height:38px; display:block; } html.k24[data-faction] #win .mz-fight .mz-crest > b { display:none; }
 html.k24[data-faction] #win .mz-fight .mz-rate { overflow:visible; gap:3px; }
 html.k24[data-faction] #win .mz-fight .mz-rate > b { white-space:normal !important; font-size:15px; line-height:1.1; overflow:visible; text-overflow:clip; }
-html.k24[data-faction] #win .mz-fight .mz-rate > b small { font-size:10px; white-space:nowrap; }
+html.k24[data-faction] #win .mz-fight .mz-rate > b small { font-size:11px; white-space:nowrap; }
 html.k24[data-faction] #win .mz-fight .mz-rate .pbar { height:6px; }
 html.k24[data-faction] #win .mz-fight .mz-rate > .mut { font-size:11px; color:#d8ccb0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 html.k24[data-faction] #win .mz-fight .mz-tok { display:grid; justify-items:center; gap:1px; } html.k24[data-faction] #win .mz-fight .mz-tok b { font-size:14px; line-height:1; }
@@ -29,7 +29,7 @@ html.k24[data-faction] #win .mz-fight .mz-who > span { display:grid; justify-ite
 html.k24[data-faction] #win .mz-fight .mz-who b { font:800 14px/1.15 Cinzel, Georgia, serif; color:#f6e7c0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 html.k24[data-faction] #win .mz-fight .mz-who small { font-size:11px; color:#d9cfb6; }
 html.k24[data-faction] #win .mz-fight .mz-fac { font:700 11px/1.2 'Source Serif 4', Georgia, serif; font-style:normal; color:var(--fc); filter:brightness(1.45) saturate(.8); letter-spacing:.3px; }
-html.k24[data-faction] #win .mz-fight .mz-who .chips { justify-content:center; } html.k24[data-faction] #win .mz-fight .mz-who .chip { font-size:9.5px; padding:0 4px; }
+html.k24[data-faction] #win .mz-fight .mz-who .chips { justify-content:center; } html.k24[data-faction] #win .mz-fight .mz-who .chip { font-size:11px; padding:0 4px; }
 html.k24[data-faction] #win .mz-fight .mz-team { grid-area:team; display:flex; justify-content:center; gap:4px; order:0; grid-column:auto; }
 html.k24[data-faction] #win .mz-fight .mz-team .mz-u { position:relative; display:block; }
 html.k24[data-faction] #win .mz-fight .mz-team .mz-u img { width:72px !important; height:72px !important; border-radius:8px; border:2px solid var(--fc); box-shadow:0 0 0 1px #000, 0 4px 10px #000a; object-fit:cover; }
@@ -100,11 +100,11 @@ html[data-faction] #win .sz-rw .chip { font-size:13px; padding:4px 9px; }
 html[data-faction] #win .sz-rw .sz-all { margin-left:auto; min-height:44px !important; font-size:12px; }
 html[data-faction] #win .sz-lad { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:3px; }
 html[data-faction] #win .sz-lad span { display:grid; justify-items:center; gap:1px; padding:4px 2px; border-radius:4px; border:1px solid #ffffff22; border-top:3px solid var(--lc); background:#0006; opacity:.75; }
-html[data-faction] #win .sz-lad span b { font:800 11.5px/1.1 Cinzel, Georgia, serif; color:#efe3c2; } html[data-faction] #win .sz-lad span small { font-size:10.5px; color:#cfc4a8; }
+html[data-faction] #win .sz-lad span b { font:800 11.5px/1.1 Cinzel, Georgia, serif; color:#efe3c2; } html[data-faction] #win .sz-lad span small { font-size:11px; color:#cfc4a8; }
 html[data-faction] #win .sz-lad span.done { opacity:.95; }
 html[data-faction] #win .sz-lad span.on { opacity:1; border-color:var(--g3b); border-top-color:var(--lc); background:color-mix(in srgb, var(--lc) 26%, #0008); box-shadow:0 0 8px color-mix(in srgb, var(--lc) 60%, transparent); }
 html[data-faction] #win .sz-how { margin:8px 0; font-size:12px; } html[data-faction] #win .sz-how summary { min-height:44px; display:flex; align-items:center; cursor:pointer; list-style:none; } html[data-faction] #win .sz-how summary::after { content:'▾'; margin-left:6px; }
-html[data-faction] #win .sz-top ~ .pv-kv > div { font:800 14px/1.2 Cinzel, Georgia, serif; } html[data-faction] #win .sz-top ~ .pv-kv small { font:400 10.5px/1.2 'Source Serif 4', Georgia, serif; color:#d9cfb6; display:block; }
+html[data-faction] #win .sz-top ~ .pv-kv > div { font:800 14px/1.2 Cinzel, Georgia, serif; } html[data-faction] #win .sz-top ~ .pv-kv small { font:400 11px/1.2 'Source Serif 4', Georgia, serif; color:#d9cfb6; display:block; }
 html[data-faction] #win .sz-top ~ .pv-cols { padding-bottom:12px; }
 html.narrow[data-faction] #win .sz-top { grid-template-columns:minmax(120px, .7fr) minmax(0, 1.6fr); gap:6px; }
 html.narrow[data-faction] #win .sz-crest svg { width:44px; height:50px; } html.narrow[data-faction] #win .sz-pt { font-size:24px; }
@@ -180,14 +180,14 @@ html.p23[data-faction][data-faction] #modal .box.p23p.pq-box > .x { right:4px !i
 html.p23[data-faction] #modal .box.pq-box .pp-gear { right:52px !important; top:4px !important; width:44px !important; height:44px !important; display:grid; place-items:center; box-sizing:border-box; }
 html.p23[data-faction] #modal .box.pq-box .pp-gear i { width:18px !important; height:18px !important; }
 html.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl { margin:0 0 6px !important; padding:4px 0 6px !important; text-align:center; font:900 20px/1.1 Cinzel, Georgia, serif !important; letter-spacing:4px !important; text-transform:uppercase; color:var(--g3b) !important; text-shadow:0 2px 4px #000; border-bottom:1px solid color-mix(in srgb, var(--g3b) 45%, transparent) !important; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--g3gem) 18%, transparent), transparent) !important; }
-html.p23[data-faction] #modal .box.pq-box .pq-srv { position:absolute; left:16px; top:14px; font:600 10.5px/1 'Source Serif 4', Georgia, serif; letter-spacing:1.5px; text-transform:uppercase; color:#d9cfb6; }
+html.p23[data-faction] #modal .box.pq-box .pq-srv { position:absolute; left:16px; top:14px; font:600 11px/1 'Source Serif 4', Georgia, serif; letter-spacing:1.5px; text-transform:uppercase; color:#d9cfb6; }
 html.p23[data-faction] #modal .box.pq-box .pq { display:grid; grid-template-columns:200px minmax(0, 1fr); gap:14px; align-items:start; }
 html.p23[data-faction] #modal .box.pq-box .pq-l { display:grid; justify-items:center; align-content:start; gap:4px; min-width:0; }
 html.p23[data-faction] #modal .box.pq-box .pq-por { position:relative; width:150px; height:164px; box-sizing:border-box; border:3px solid #c9a45c; border-radius:4px; overflow:hidden; background:radial-gradient(90% 70% at 50% 20%, color-mix(in srgb, var(--g3gem) 38%, transparent), transparent 75%), linear-gradient(var(--g3bg), var(--g3bg2)); box-shadow:0 0 0 1px #000, inset 0 0 18px #000a, 0 4px 12px #000a; }
 html.p23[data-faction] #modal .box.pq-box .pq-img { display:block; object-fit:fill; }
 html.p23[data-faction] #modal .box.pq-box .pq-por > img.pt, html.p23[data-faction] #modal .box.pq-box .pq-por > .avf { width:100% !important; height:100% !important; }
 html.p23[data-faction] #modal .box.pq-box .pq-por .pp-ava { position:absolute; right:2px; bottom:2px; width:44px; height:44px; }
-html.p23[data-faction] #modal .box.pq-box .pq-por .pp-lv { left:auto; right:-2px; bottom:-2px; transform:none; width:16px; height:16px; padding:0; display:grid; place-items:center; border-radius:50%; font-size:10px; }
+html.p23[data-faction] #modal .box.pq-box .pq-por .pp-lv { left:auto; right:-2px; bottom:-2px; transform:none; width:16px; height:16px; padding:0; display:grid; place-items:center; border-radius:50%; font-size:11px; }
 html.p23[data-faction] #modal .box.pq-box .pq-nm { display:flex; align-items:center; gap:6px; max-width:100%; } html.p23[data-faction] #modal .box.pq-box .pq-nm b { font:900 20px/1.1 Cinzel, Georgia, serif; color:var(--g3b); text-transform:uppercase; letter-spacing:.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 2px 3px #000; }
 html.p23[data-faction] #modal .box.pq-box .pq-sub { font:400 13px/1.2 'Source Serif 4', Georgia, serif; color:#efe6cf; white-space:nowrap; } html.p23[data-faction] #modal .box.pq-box .pq-sub .pp-fac { background:none; border:0; padding:0; color:var(--g3a); font:inherit; font-weight:700; }
 html.p23[data-faction] #modal .box.pq-box :is(.pq-un, .pq-kl) { width:100%; max-width:200px; min-height:44px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 8px; border:1px solid color-mix(in srgb, var(--g3b) 60%, transparent); border-radius:4px; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--g3b) 16%, #0008), transparent), #0006; font:400 13px/1.15 'Source Serif 4', Georgia, serif; color:#efe6cf; cursor:pointer; }
@@ -204,7 +204,7 @@ html.p23[data-faction] #modal .box.pq-box .pq-eq .ico { width:100% !important; h
 html.p23[data-faction] #modal .box.pq-box .pq-eq .ico.empty { opacity:.5; }
 html.p23[data-faction] #modal .box.pq-box .pq-st { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px; }
 html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile { height:auto !important; min-height:0; border:1px solid #ffffff22 !important; border-image:none !important; border-radius:4px; background:#0006 !important; padding:3px 2px !important; }
-html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile small { font:400 10.5px/1.15 'Source Serif 4', Georgia, serif !important; color:#d9cfb6 !important; text-align:center; } html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile b { font:800 14px/1.15 Cinzel, Georgia, serif !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile small { font:400 11px/1.15 'Source Serif 4', Georgia, serif !important; color:#d9cfb6 !important; text-align:center; } html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile b { font:800 14px/1.15 Cinzel, Georgia, serif !important; }
 html.p23[data-faction] #modal .box.pq-box .pq-bon { text-align:center; font:400 11.5px/1.25 'Source Serif 4', Georgia, serif; color:#e6dcc2; } html.p23[data-faction] #modal .box.pq-box .pq-bon small { color:var(--g3b); font-weight:700; margin-right:6px; font-size:11.5px; } html.p23[data-faction] #modal .box.pq-box .pq-bon b { font-weight:400; }
 html.p23[data-faction] #modal .box.pq-box .pq-acts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; } html.p23[data-faction] #modal .box.pq-box .pq-acts .btn { min-height:44px !important; font-size:12.5px; white-space:nowrap; padding-inline:4px; }
 html.p23[data-faction] #modal .box.pq-box .pp-dev { margin-top:6px; } html.p23[data-faction] #modal .box.pq-box .pp-dev .btn.sm { min-height:44px !important; height:44px !important; }
@@ -248,11 +248,11 @@ html.narrow[data-faction] #win .mz-fight > .mz-head { gap:6px; grid-template-col
 html.narrow[data-faction] #win .mz-fight .mz-crest, html.narrow[data-faction] #win .mz-fight .mz-crest svg { width:26px; height:30px; }
 html.narrow[data-faction] #win .mz-fight .mz-rate > b { white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis; }
 html.narrow[data-faction] #win .mz-fight .mz-rate > b small { display:none !important; }
-html.narrow[data-faction] #win .mz-fight .mz-tok small { font-size:8.5px; letter-spacing:.3px; white-space:nowrap; }
-html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn.sm { font-size:10.5px; min-width:72px; }
+html.narrow[data-faction] #win .mz-fight .mz-tok small { font-size:11px; letter-spacing:.3px; white-space:nowrap; }
+html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn.sm { font-size:11px; min-width:72px; }
 html.narrow[data-faction] #win .mz-fight .mz-team .mz-u img { width:48px !important; height:48px !important; }
-html.narrow[data-faction] #win .mz-fight .mz-who b { font-size:12.5px; } html.narrow[data-faction] #win .mz-fight .mz-who small, html.narrow[data-faction] #win .mz-fight .mz-fac { font-size:10.5px; }
-html.narrow[data-faction] #win .mz-fight .mz-pow em { font-size:10.5px; } html.narrow[data-faction] #win .mz-fight .mz-pow b { font-size:13.5px; }
+html.narrow[data-faction] #win .mz-fight .mz-who b { font-size:12.5px; } html.narrow[data-faction] #win .mz-fight .mz-who small, html.narrow[data-faction] #win .mz-fight .mz-fac { font-size:11px; }
+html.narrow[data-faction] #win .mz-fight .mz-pow em { font-size:11px; } html.narrow[data-faction] #win .mz-fight .mz-pow b { font-size:13.5px; }
 html.narrow[data-faction] #win .mz-fight .mz-go { min-height:44px !important; height:44px; font-size:13px; }
 html.k24[data-faction] #win .mz-shop .kv-card, html.k24[data-faction] #win .mz-shop .kv-card > * { min-width:0; max-width:100%; }
 html.k24[data-faction] #win .mz-shop .kv-card { overflow:hidden; } html.k24[data-faction] #win .mz-shop .kv-name { overflow-wrap:anywhere; }
@@ -260,7 +260,7 @@ html.k24[data-faction] #win .mz-shop .kv-buy { min-width:0 !important; }
 html.narrow[data-faction] #win .mz-shop.kv-grid { gap:3px; } html.narrow[data-faction] #win .mz-shop .kv-card { border-width:8px !important; border-image-width:8px !important; }
 html.narrow[data-faction] #win .mz-shop .kv-ico { width:38px !important; height:38px !important; }
 html.narrow[data-faction] #win .mz-san .mz-hi .med { width:40px; height:40px; }
-html.narrow[data-faction] #win .mz-san .mz-hv { font-size:10.5px; white-space:nowrap; }
+html.narrow[data-faction] #win .mz-san .mz-hv { font-size:11px; white-space:nowrap; }
 html.narrow[data-faction] #win .mz-san .mz-hc { gap:3px; padding:0 2px 2px; border-width:10px !important; border-image-width:10px !important; }
 html.narrow[data-faction] #win .mz-san .mz-hup { line-height:1.1; min-height:44px !important; padding-block:0 !important; }
 /* Sezon: ödül kutusu sıkı; lig şeridi ilk görünümde */
@@ -286,10 +286,10 @@ html.narrow.p23[data-faction] #modal .box.pq-box .pq-por { height:118px; }
 
 /* ---- 4. tur ---- */
 html.narrow[data-faction] #win .mz-fight .mz-tok small, html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn .ri { display:none !important; }
-html.narrow[data-faction] #win .mz-fight .mz-tok b::after { content:' hak'; font:600 10px 'Source Serif 4', Georgia, serif; color:#d9cfb6; }
+html.narrow[data-faction] #win .mz-fight .mz-tok b::after { content:' hak'; font:600 11px 'Source Serif 4', Georgia, serif; color:#d9cfb6; }
 html.narrow[data-faction] #win .mz-fight .mz-hbtn .btn.sm { min-width:0; padding-inline:2px; border-width:8px !important; border-image-width:8px !important; }
 html.narrow[data-faction] #win .mz-shop .kv-buy { font-size:11px; letter-spacing:0; }
-html.narrow[data-faction] #win .mz-shop .kv-card > .chip { font-size:10px; }
+html.narrow[data-faction] #win .mz-shop .kv-card > .chip { font-size:11px; }
 html[data-faction] #win .sz-r { position:relative; }
 html[data-faction] #win .sz-rw .sz-all { position:absolute; top:0; right:0; margin:0; min-width:104px; }
 html[data-faction] #win .sz-hd, html[data-faction] #win .sz-h { padding-right:112px; }
