@@ -204,8 +204,7 @@ def main():
     # katmanlı mimaride ilk bağ manifest kipidir: prova manifesti kabul komutunda taahhüt denetiminden ÖNCE reddedilir
     ret('prova_girdisi_kabulde', yaz(W / 'g_prova.json', girdi('acik_prova', n=64)), kip='bagimsiz_kabul',
         icerik='manifest kipi')
-    ret('kabul_taahhutsuz', yaz(W / 'g_kabul_taahhutsuz.json', girdi('bagimsiz_kabul', n=64)), kip='bagimsiz_kabul',
-        icerik='--taahhut zorunlu')
+    # (taahhütsüz kabul: yukarıdaki kabul_taahhutsuz)
     gp = W / 'g_prova.json'
     ret('prova_girdisi_kabul_taahhutlu', gp, '--taahhut', sha_dosya(gp), kip='bagimsiz_kabul', icerik='manifest kipi')
     ret('kip_uyusmazligi', yaz(W / 'g_kip.json', girdi('acik_prova', n=64)), icerik='manifest kipi')

@@ -17,5 +17,16 @@ Ek (P2-H): EKONOMI_65 Köz geri beslemesi yok (`koz_geribesleme.py`, `koz_geribe
 (`SNAPSHOT_VARSAYIM_VE_KOZ_GERIBESLEME.md`); doğrulayıcıdaki ön ek çözümlemesi kaldırıldı. 000c82b üzerindeki 1.024 yörüngelik koşu
 yalnız ESKİ mimari altyapı provasıdır; nihai adayda yeni mimariyle tam açık koşu yenilenecek.
 
-## Sonuçlar
-(koşu bitince doldurulur)
+## Sonuçlar (geliştirici testi; bağımsız kabul değil)
+Ortam: Python 3.13.18, Node 22.23.5, scipy 1.18.1; temiz ayrı çalışma ağacı (`git worktree add --detach <dizin> <commit>`), 4 çekirdek.
+
+| Commit | Komut | Sonuç | Ham |
+|---|---|---|---|
+| `02265bf` | `python3 tools/kabul/h1/negatif_test.py --calisma <dizin>` | **Takıldı**: kesinti testi koşucuyu `--manifest` vermeden başlatıyordu; koşucu hemen RET verdi, test ilk yörüngeyi sonsuz bekledi (test hatası, koşucu doğru). Düzeltme `d7730bb` (manifest verilir; erken çıkış = başarısız) | — |
+| `d7730bb` | aynı | 71/72; `prova_girdisi_kabulde` RET doğru, fakat katmanlı mimaride ilk ret nedeni manifest kipi (test eski nedeni bekliyordu). Düzeltme `3ae0c61` | `negatif_sonuc_d7730bb.json` |
+| `d7730bb` | `python3 tools/kabul/h1/sentetik_kabul_test.py --calisma <git dışı dizin>` | **10/10** | `sentetik_sonuc_d7730bb.json` |
+| `3ae0c61` | negatif paket | **73/73** (F1 `dongusel_bagimlilik_yok`; F2 `gecerli_kayit_resmi_snapshot_yok`; F3 dört test; F4 `f4_gelistirici_kabul_kaniti_false`, `bilinen_kabul_ihlali_reddedilir`; F5 sekiz kayıt testi — hepsi geçti) | `negatif_sonuc_3ae0c61.json` (SHA-256 `7fee831e…4fe9`) |
+| `3ae0c61` | sentetik kabul | **10/10**: kabul kipi gerçek CLI; SIGKILL kesintisi koşu sırasında (`erken_cikis_rc: null`) ve aynı komutla devam (15 koşuldu + 1 yeniden kullanıldı, 0 geçersiz); `hesaplama_tamam=true`; `kabul_kaniti=false` = Kapı 1 sonucu (sentetik küçültülmüş tanım; değer çözümlenmez); gizli paket çıktıda yok; dışarı özeti tohumsuz; doğrulayıcı paketle geçerli, paketsiz GEÇERSİZ; sentetik commit `a40563fb…` ana daldan ayrı | `sentetik_sonuc_3ae0c61.json` (`5cebd315…f0b1`), `sentetik_bilimsel_sha256_3ae0c61.json` |
+
+Not: `3ae0c61` paketinde ayrıca eklenen `kabul_taahhutsuz` ikinci kopyası var olan aynı adlı testle (satır 197) yinelenmişti
+(ikisi de geçti); fazlalık sonraki commit'te kaldırıldı. Negatif ve sentetik paket nihai adayda yeniden koşulacak.
