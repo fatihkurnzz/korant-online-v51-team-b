@@ -1,15 +1,28 @@
 # B2 (Opus) — DEVAM
 
-Güncel dal: `claude/opus-55-developer-prep-5qkdws` (ağaç tabanı `57b04f1`). Yetki: `YETKI_KAYDI.md`.
-Dal geçmişi notu: dal önceden B1 denetim commit'lerini taşıyordu; zorla push kullanılmadan, eski uzak baş (`5594076`) `-s ours`
-birleştirmesiyle geçmişe bağlandı. Ağaç içeriği 57b04f1 + B2 commit'leridir (`git diff 57b04f1 HEAD` yalnız B2 değişikliklerini gösterir).
+Güncel dal: `claude/opus-55-developer-prep-5qkdws` (ağaç tabanı `57b04f1`). Yetki: `YETKI_KAYDI.md`. Tohumlar: `TOHUM_KAYDI.json`.
+Dal geçmişi notu: eski uzak baş (`5594076`) zorla push yerine `-s ours` birleştirmesiyle bağlandı; `git diff 57b04f1 HEAD` yalnız B2.
 
-## Durum (06.12.2026)
-1. H1 altyapısı — `tools/kabul/h1/` yazıldı (tanım, koşucu, bağımsız doğrulayıcı, negatif testler). Tam 16×64 açık prova SÜRÜYOR.
-2–8. Başlamadı.
+## Durum (06.12.2026, güncel)
+| # | Görev | Durum | Kanıt |
+|---|---|---|---|
+| 1 | H1 altyapısı + negatif testler + 1.024 açık prova | Altyapı TAMAM; negatif 55/55 (temiz ağaç `ab45f39`); tam prova SÜRÜYOR (2 gerçek kesinti + devam) | `h1/H1_ALTYAPI.md`, `h1/negatif_sonuc_ab45f39.json` |
+| 2 | Sv65 Köz tek yuva nedensel teşhis | TAMAM (teşhis); kapı AÇIK (izinli düzeltmeyle kapanmıyor) | `sv65/NEDENSEL_TESHIS.md` |
+| 3 | Artı tavanı | TAMAM (kuşanım reddi, eski +3 KO korunur, `itemStats` değişmez) | `sv65/NEDENSEL_TESHIS.md`, `test/birim/arti_tavani.mjs` |
+| 4 | Ö1 v93 | Mekanik + 11 olay testi + kapsam ayrımı TAMAM; denge ölçümü SÜRÜYOR | `o1/O1_V93_RAPOR.md` |
+| 5 | Ö2 kit seçici | Tek kaynak v1/v2 + testler + koşucu bayt eşitliği TAMAM; R29 resmî koşucu kararı AÇIK | `o2/O2_KIT_RAPOR.md` |
+| 6 | R28/R29 birleşik kalibrasyon | BAŞLAMADI (Ö1/Ö2 etki ölçümü sürüyor) | — |
+| 7 | Geliştirici kabul + tam regresyon | Taban (57b04f1) TÜMÜ GEÇTİ RC=0 | `taban_regresyon/` |
+| 8 | Teslim | — | `tools/kabul/b2_girdi_esitligi.py` hazır |
+| — | O-1…O-4 | O-2, O-3 UYGULANDI; O-1 Fable 1 dosyası; O-4 sunucu RED | `ORTAK_DOSYA_ISTEKLERI.md` |
 
 ## Doğrudan devam
 ```
-python3 tools/kabul/h1/negatif_test.py --calisma <dizin> [--prova <prova dizini>]
-python3 tools/kabul/h1/h1_kos.py <çıktı> --kip acik_prova --girdi <girdi.json> --jobs 4   # kesintide aynı komut kaldığı yerden sürer
+# H1 tam prova (kaldığı yerden): ayrı temiz çalışma ağacı 000c82b, girdi: açık tohumlar (TOHUM_KAYDI.json)
+python3 tools/kabul/h1/h1_kos.py <prova> --kip acik_prova --girdi <girdi_prova.json> --jobs 4
+python3 tools/kabul/h1/negatif_test.py --calisma <boş> --prova <prova>
+# Ö1/Ö2 etki ölçümü (geliştirici tohumu, varyant kökleri):
+python3 tools/denge/b2_tarama.py <dizin> --tur r28 --seviye 12-65 --off 660000000 --jobs 4 --varyant "aday=" --varyant "v92k1=ENGINE_V=92;KIT_URUN=1"
+python3 tools/denge/r28_karsilastir.py <dizin>
 ```
+Arka plan koşuları harness'ta 30 dk'da kesilir: `run_in_background` + `timeout 7200000` kullan; bütün koşucular kaldığı yerden sürer.
