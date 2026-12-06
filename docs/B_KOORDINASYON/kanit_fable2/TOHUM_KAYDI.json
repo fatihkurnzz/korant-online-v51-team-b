@@ -2,18 +2,110 @@
  "sema": 1,
  "aciklama": "B2 Opus oturumunda (06.12.2026) kullanılan bütün açık geliştirici tohumları. Gizli holdout tohumu İÇERMEZ. Hepsi açıklanmıştır; holdout olarak KULLANILAMAZ.",
  "kayitlar": [
-  {"taban": 555000001, "protokol": "ekonomi", "sinif": "gelistirici", "amac": "H1 zamanlama denemesi (tek yörünge)"},
-  {"taban": 555000002, "protokol": "koz_kafes", "sinif": "gelistirici", "amac": "H1 zamanlama denemesi", "yorunge": 1, "savas": 8},
-  {"taban": 810000001, "adim": 2000000, "adet": 16, "protokol": "ekonomi", "sinif": "gelistirici", "amac": "H1 tam açık prova (acik_prova) ve geliştirici duman koşusu"},
-  {"taban": 845000001, "protokol": "koz_kafes", "sinif": "gelistirici", "amac": "H1 tam açık prova baskın tohumu", "yorunge": 1024, "savas": 64},
-  {"taban": 850000001, "protokol": "ozel", "sinif": "gelistirici", "amac": "Sv65 tek yuva teşhisi: (OFF + (uzmanlık*4096 + k) * 0x9e3779b1) mod 2^32, k<200"},
-  {"taban": 860000001, "adim": 2000000, "adet": 16, "protokol": "ekonomi", "sinif": "gelistirici", "amac": "H1 negatif testleri (son koşu, ab45f39)"},
-  {"taban": 880000001, "adim": 2000000, "adet": 16, "protokol": "ekonomi", "sinif": "acik_deneme_yanmis", "amac": "H1 negatif testleri ilk geliştirme koşusu (girdi dosyası 16 blok bildirdi, 900000001–910000001 kabul aralığına taşıyordu; yalnız b00–b02 = 880000001/882000001/884000001 koşuldu, ≥900M hiç koşulmadı). Bildirildikleri için hepsi yanmış sayılır; holdout olamaz. Düzeltme: negatif testler 860000001+ kullanır"},
-  {"taban": 897000001, "protokol": "koz_kafes", "sinif": "gelistirici", "amac": "H1 negatif testleri", "yorunge": 1024, "savas": 8},
-  {"taban": 898000001, "protokol": "koz_kafes", "sinif": "gelistirici", "amac": "H1 negatif testleri (çapraz koşu)", "yorunge": 1024, "savas": 8},
-  {"taban": 861000000, "protokol": "r28", "sinif": "gelistirici", "amac": "R28 Sv36 zamanlama"},
-  {"taban": 862000000, "protokol": "r29", "sinif": "gelistirici", "amac": "R29 Sv44 dondurulmuş ↔ deneysel kit koşucusu bayt eşitliği"},
-  {"taban": 863000000, "protokol": "r28", "sinif": "gelistirici", "amac": "Ö1 hedefli R28 Sv34–41 (v92 / v93 / yalnız A / B / C)"}
+  {
+   "taban": 555000001,
+   "protokol": "ekonomi",
+   "sinif": "gelistirici",
+   "amac": "H1 zamanlama denemesi (tek yörünge)"
+  },
+  {
+   "taban": 555000002,
+   "protokol": "koz_kafes",
+   "sinif": "gelistirici",
+   "amac": "H1 zamanlama denemesi",
+   "yorunge": 1,
+   "savas": 8
+  },
+  {
+   "taban": 810000001,
+   "adim": 2000000,
+   "adet": 16,
+   "protokol": "ekonomi",
+   "sinif": "gelistirici",
+   "amac": "H1 tam açık prova (acik_prova) ve geliştirici duman koşusu"
+  },
+  {
+   "taban": 845000001,
+   "protokol": "koz_kafes",
+   "sinif": "gelistirici",
+   "amac": "H1 tam açık prova baskın tohumu",
+   "yorunge": 1024,
+   "savas": 64
+  },
+  {
+   "taban": 850000001,
+   "protokol": "ozel",
+   "sinif": "gelistirici",
+   "amac": "Sv65 tek yuva teşhisi: (OFF + (uzmanlık*4096 + k) * 0x9e3779b1) mod 2^32, k<200"
+  },
+  {
+   "taban": 860000001,
+   "adim": 2000000,
+   "adet": 16,
+   "protokol": "ekonomi",
+   "sinif": "gelistirici",
+   "amac": "H1 negatif testleri (son koşu, ab45f39)"
+  },
+  {
+   "taban": 880000001,
+   "adim": 2000000,
+   "adet": 16,
+   "protokol": "ekonomi",
+   "sinif": "acik_deneme_yanmis",
+   "amac": "H1 negatif testleri ilk geliştirme koşusu (girdi dosyası 16 blok bildirdi, 900000001–910000001 kabul aralığına taşıyordu; yalnız b00–b02 = 880000001/882000001/884000001 koşuldu, ≥900M hiç koşulmadı). Bildirildikleri için hepsi yanmış sayılır; holdout olamaz. Düzeltme: negatif testler 860000001+ kullanır"
+  },
+  {
+   "taban": 897000001,
+   "protokol": "koz_kafes",
+   "sinif": "gelistirici",
+   "amac": "H1 negatif testleri",
+   "yorunge": 1024,
+   "savas": 8
+  },
+  {
+   "taban": 898000001,
+   "protokol": "koz_kafes",
+   "sinif": "gelistirici",
+   "amac": "H1 negatif testleri (çapraz koşu)",
+   "yorunge": 1024,
+   "savas": 8
+  },
+  {
+   "taban": 861000000,
+   "protokol": "r28",
+   "sinif": "gelistirici",
+   "amac": "R28 Sv36 zamanlama"
+  },
+  {
+   "taban": 862000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R29 Sv44 dondurulmuş ↔ deneysel kit koşucusu bayt eşitliği"
+  },
+  {
+   "taban": 863000000,
+   "protokol": "r28",
+   "sinif": "gelistirici",
+   "amac": "Ö1 hedefli R28 Sv34–41 (v92 / v93 / yalnız A / B / C)"
+  },
+  {
+   "taban": 660000000,
+   "protokol": "r28",
+   "sinif": "gelistirici",
+   "amac": "R28 54×200 geliştirici karşılaştırma tabanı (vFIN, aday, v92k1 L36, v92k2, Tur 1+ kalibrasyon doğrulaması)"
+  },
+  {
+   "taban": 730000000,
+   "protokol": "r28_spec",
+   "sinif": "gelistirici",
+   "amac": "MEYDAN_UZMAN SPEC=1 START=1 inceltme Tur 1 (N=200; seed = OFF + L*100000 + …)"
+  },
+  {
+   "taban": 740000000,
+   "protokol": "r28_spec",
+   "sinif": "gelistirici",
+   "amac": "MEYDAN_UZMAN SPEC=1 START=1 inceltme Tur 2 (N=400; marjı <1 puan seviyeler)"
+  }
  ],
  "birim_testleri": "test/birim/ls93_olay.mjs savaş tohumları 7000–7399 ve 9100–9399 yapay birimlerle (örneklem değil); kurIlk 1000+"
 }
