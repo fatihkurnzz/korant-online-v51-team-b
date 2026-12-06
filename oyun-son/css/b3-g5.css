@@ -48,7 +48,7 @@ html[data-faction="ocak"] #p28bina.korant-modal-stable .ka-inf h3, html[data-fac
 html[data-faction="sancak"] #p28bina.korant-modal-stable .ka-inf h3, html[data-faction="sancak"] #p28bina.korant-modal-tavern .kh-tx h3 { color: #ffe9b0; }
 
 /* ---- Han: hancı sözü ince şerit, dört içecek ilk görünümde ---- */
-html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci { padding: 0 4px 2px; margin: 0 0 3px; gap: 6px; border: 0; background: none; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci { padding: 2px 4px 2px; margin: 4px 0 3px; gap: 6px; border: 0; background: none; }
 html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci img { display: none; } /* sahnedeki hancı zaten görünür; insan portresi Kragmir hanıyla çelişiyordu */
 html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci p { font: italic 500 11.5px/1.2 Inter, Georgia, serif; color: #e6d7b4; text-shadow: 0 1px 2px #000; text-align: center; flex: 1; text-wrap: balance; }
 html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-grid { gap: 3px; }
@@ -98,7 +98,8 @@ html[data-faction][data-faction] #modal .box.blkw .in.blk:has(.blk-side[hidden])
 html[data-faction][data-faction] #modal .box.blkw .blk-bar { height: 24px; }
 
 /* modal ekranlarımda (Balık, Çevrimiçi Ödüller, Diyarın Hâli, Yashka) HUD pencere arkasından sızmasın */
-body:has(#modal:not([hidden]) .box:is(.blkw, .onl, .wx, .dlgbox:has(.dlg-por img[alt*="Yashka"]))) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels) { visibility: hidden !important; }
+body:has(#modal:not([hidden]) .box:is(.blkw, .onl, .wx)) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels),
+body:has(#modal:not([hidden]) .box.dlgbox .dlg-por img[alt*="Yashka"]) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels) { visibility: hidden !important; }
 
 /* ================= 3. Maden (#win[data-icm="maden"]) ================= */
 /* başlık: ad solda, sayaçlar sağda; üst üste binme yok */
@@ -246,7 +247,7 @@ html[data-faction="ocak"][data-faction] #modal .box.wx .in.wxin > .mbtns::before
 html[data-faction][data-faction] #win#win:has(.dmw) > .frame > header .wres.wtag { visibility: hidden; } /* "Sunucu: Ares" başlık plakasının arkasında kalıyordu */
 html[data-faction][data-faction] #win#win:has(.dmw) #page { padding: 4px 8px 4px !important; scrollbar-width: thin; container-type: inline-size; }
 html[data-faction][data-faction] #win#win #page:has(> .dmw) { position: relative; }
-html[data-faction][data-faction] #win#win #page > .dm-sum { display: flex; align-items: baseline; align-content: flex-end; justify-content: center; gap: 0 6px; flex-wrap: wrap; position: absolute; z-index: 2; left: 8px; right: 8px; top: 4px; box-sizing: border-box; height: calc(100cqw * 768 / 1376); margin: 0 !important; padding: 0 8px 3px !important; min-height: 0; border: 0 !important; border-image: none !important; background: linear-gradient(to top, #0b0a0df2 0, #0b0a0db3 30px, #0000 46px) !important; box-shadow: none !important; border-radius: 0 !important; pointer-events: none; }
+html[data-faction][data-faction] #win#win #page > .dm-sum { display: flex; align-items: flex-end; justify-content: center; gap: 6px; flex-wrap: nowrap; position: absolute; z-index: 2; left: 8px; right: 8px; top: 4px; box-sizing: border-box; height: calc(100cqw * 768 / 1376); margin: 0 !important; padding: 0 8px 3px !important; min-height: 0; border: 0 !important; border-image: none !important; background: linear-gradient(to top, #0b0a0df2 0, #0b0a0db3 30px, #0000 46px) !important; box-shadow: none !important; border-radius: 0 !important; pointer-events: none; }
 html[data-faction][data-faction] #win#win #page > .dm-sum .dm-big { font: 700 15px/1.3 Cinzel, Georgia, serif !important; color: #ffe2a8; white-space: nowrap; }
 html[data-faction][data-faction] #win#win #page > .dm-sum .dm-big b { font: inherit !important; color: var(--fc, #ffe2a8); filter: brightness(1.5); }
 html[data-faction][data-faction] #win#win #page > .dm-sum > span:last-child { font: 600 12px/1.3 Inter, Georgia, serif; color: #f1e6cc; min-width: 0; text-align: center; text-shadow: 0 1px 2px #000; }
@@ -280,3 +281,25 @@ html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashk
 html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-ad small::before { content: '· '; }
 html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-txt { font-family: Inter, Georgia, serif; }
 html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-btns .btn.dlg-b { height: 44px !important; min-height: 44px !important; }
+body:has(#modal:not([hidden]) .box.dlgbox .dlg-por img[alt*="Yashka"]) #hud::before { visibility: hidden !important; }
+
+/* ================= 10. Ana HUD (Başkent / Yemin Pazarı / Klan Obası): dokunma hedefleri ve okunurluk ================= */
+/* sohbet kanal sekmeleri: görünür şerit aynı, dokunma kutusu 44×44 (saydam üst kenar) */
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-tabs { align-items: flex-end; }
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-tabs > button { box-sizing: border-box !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; border-top: 26px solid transparent !important; border-image: none !important; background-clip: padding-box !important; margin-top: -26px; display: inline-flex; align-items: center; justify-content: center; padding-block: 0 !important; }
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-tabs > button.on::after { top: 0; }
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-tabs > button::before { content: none !important; }
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-msgs { height: 44px !important; min-height: 44px !important; }
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-msgs > :last-child { height: 44px !important; line-height: 44px !important; top: 0 !important; }
+/* Premium çipi, kaynak hapları, hava/sunucu: kutu 44 px (görünür hap aynı; saydam kenar) */
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-prem { --b3p: calc((44px - max(24px, var(--s2u) * 38)) / 2); box-sizing: border-box !important; height: 44px !important; border: solid transparent !important; border-width: var(--b3p) 0 !important; border-image: none !important; background-clip: padding-box !important; margin-top: calc(-1 * var(--b3p)); }
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-caps > .s2-cap { --b3b: max(var(--e), calc(44px - var(--h21-cap) - var(--e))); box-sizing: border-box !important; height: calc(var(--h21-cap) + var(--e) + var(--b3b)) !important; border: solid transparent !important; border-width: var(--e) 0 var(--b3b) !important; border-image: none !important; background-clip: padding-box !important; margin: calc(-1 * var(--e)) 0 calc(-1 * var(--b3b)) !important; }
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-caps > .s2-cap::after { inset: 0 !important; }
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-hv { align-items: flex-start; }
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-hv > :is(.ph-main, .ph-srv) { box-sizing: border-box !important; height: 44px !important; min-height: 44px !important; margin-top: -2px !important; margin-bottom: calc(var(--hh) - 42px) !important; padding-top: 2px !important; padding-bottom: calc(42px - var(--hh)) !important; align-self: flex-start; }
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-hv > .ph-srv { border-image: linear-gradient(transparent 18%, var(--h21-gold2) 18% 50%, transparent 50%) 1 !important; }
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-hv > :is(.ph-main, .ph-srv)::after { inset: 0 !important; }
+/* DENEME rozeti (yalnız geliştirici kipi): bina etiketlerinin ve saat çipinin üstünden, SAVAŞ düğmesinin üstündeki boşluğa */
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .dev { top: auto !important; bottom: calc(var(--sab, 0px) + 78px) !important; right: calc(var(--sar, 0px) + 8px) !important; left: auto !important; }
+/* bina etiketleri: en az 11 px */
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y .s2t { font-size: max(11px, calc(var(--s2u) * 19)) !important; }

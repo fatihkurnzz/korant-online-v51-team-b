@@ -568,7 +568,7 @@ ACT.chatMenu = () => { closeModal(); ACT.chatOpen(); };
 ACT.premiumMenu = () => { closeModal(); ACT.premium(); };
 // Promosyon kodu: hesap başına bir kez; ödül hemen verilir (shared/promo.js)
 ACT.promoMenu = () => showModal(`<h2>Promosyon kodu</h2><div class="in"><p class="mut">Etkinliklerde ve duyurularda paylaşılan kodu yaz. Her kod hesap başına bir kez kullanılır.</p>
-  <div class="crow"><input type="text" id="promo" maxlength="32" placeholder="Kod" autocomplete="off" data-enter="promoDo" style="text-transform:uppercase"></div>
+  <div class="crow"><input type="text" id="promo" maxlength="32" placeholder="Kodu giriniz" aria-label="Promosyon kodu" autocomplete="off" data-enter="promoDo" style="text-transform:uppercase"></div>
   <div class="mbtns"><button class="btn green" data-a="promoDo">Kullan</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
 ACT.promoDo = async () => { const code = ($('#promo')?.value || '').trim(); if (!code) return toast('Önce kodu yaz.'); const r = await run('promo.redeem', { code }); if (r) { closeModal(); lootToast(r.loot); toast('Kod kullanıldı, ödülün çantanda.'); } };
 // Profil: kahraman kartı. Üstte avatar, ad, ırk, seviye, güç ve deneyim; sağ üstte ayarlar simgesi;

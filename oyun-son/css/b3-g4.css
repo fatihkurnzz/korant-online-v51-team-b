@@ -191,7 +191,7 @@ html[data-faction] #win#win#win[data-scr="karakter"] .yt-n { width: 44px !import
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-n em { right: -2px; bottom: -3px; font-size: 9px; }
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-add { position: sticky; bottom: 0; z-index: 4; flex: none; gap: 4px; padding: 3px 4px 4px !important; background: linear-gradient(transparent, #0a0806 30%); }
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-add button { min-height: 44px !important; font: 700 13px/1 Cinzel, Georgia, serif !important; border-radius: 4px; }
-html[data-faction] #win#win#win[data-scr="karakter"] .yt-shut { position: sticky !important; inset: auto !important; top: 34px; margin: -120px 6px 0 !important; height: auto; padding: 6px 8px !important; font: 600 11px/1.25 'Source Serif 4', Georgia, serif !important; }
+html[data-faction] #win#win#win[data-scr="karakter"] .yt-shut { inset: 34px 6px auto !important; height: auto; padding: 6px 8px !important; font: 600 11px/1.25 'Source Serif 4', Georgia, serif !important; }
 /* sol sütun: sınıf düğmeleri ve temel yetenekler ≥44 px */
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-cls { flex: none; min-height: 44px !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-cls b small { font: 600 9.5px/1.2 'Source Serif 4', Georgia, serif !important; }
@@ -202,25 +202,40 @@ html[data-faction] #win#win#win[data-scr="karakter"] .yt-left { scrollbar-width:
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-bar .yt-bb { min-height: 44px !important; height: 44px; overflow: hidden; text-overflow: ellipsis; justify-content: center; }
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-btn { min-height: 44px !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .yt-desc, html[data-faction] #win#win#win[data-scr="karakter"] .yt-kv div { font-family: 'Source Serif 4', Georgia, serif !important; }
-/* 880: şerit tek satır (ağaçlara dikey yer açar) */
-html:not(.narrow)[data-faction] #win#win#win[data-scr="karakter"] .yt-bar { flex-wrap: nowrap !important; gap: 5px !important; padding: 3px 6px !important; }
-html:not(.narrow)[data-faction] #win#win#win[data-scr="karakter"] .yt-bar .yt-pts { flex: 0 0 auto !important; order: 1; }
-html:not(.narrow)[data-faction] #win#win#win[data-scr="karakter"] .yt-bar .yt-load { order: 2; margin: 0 4px !important; }
-html:not(.narrow)[data-faction] #win#win#win[data-scr="karakter"] .yt-bar .yt-bb { flex: 1 1 0 !important; font-size: 10px !important; padding: 0 !important; }
 /* 667: üç ağaç yatay kayar (her sütun 3×44 px düğüm alır) */
 html.narrow[data-faction] #win#win#win[data-scr="karakter"] .yt { grid-template-columns: 100px minmax(0, 1fr) 176px !important; gap: 5px !important; }
 html.narrow[data-faction] #win#win#win[data-scr="karakter"] .yt-trees { grid-template-columns: repeat(3, minmax(150px, 1fr)) !important; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); padding-right: 14px; }
 html.narrow[data-faction] #win#win#win[data-scr="karakter"] .yt-tree { scroll-snap-align: start; }
 html.narrow[data-faction] #win#win#win[data-scr="karakter"] .yt-th b { overflow: visible !important; text-overflow: clip !important; font-size: 12px !important; }
 html.narrow[data-faction] #win#win#win[data-scr="karakter"] .yt-bar .yt-bb { font: 700 10px/1 'Source Serif 4', Georgia, serif !important; text-transform: none !important; letter-spacing: 0 !important; padding: 0 !important; border-width: 7px !important; border-image-width: 7px !important; }
-/* --- Karakter sekmesi (.kx): nitelik "+" 44×44, süzgeç ve toplu düğme 44 px, çanta yuvaları ≥44 px --- */
+/* --- Karakter sekmesi (.kx): "Dağıtılabilir Puan" Nitelikler başlığının hemen altında (altta kesilmez); süzgeç ve toplu düğme 44 px, çanta yuvaları ≥44 px.
+   Nitelik "+" düğmeleri: p33-kabul.css G2-07 kararı (22 px görsel, 44 px genişlik dokunma) korunur. --- */
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats { scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent); mask-image: linear-gradient(#000 calc(100% - 14px), transparent); padding-bottom: 14px !important; }
-html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats .kx-a { min-height: 44px !important; }
-html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats .kx-plus { width: 30px !important; height: 30px !important; min-width: 30px !important; font-size: 17px !important; }
-html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats .kx-plus::after { inset: -7px !important; }
+html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats { display: flex !important; flex-direction: column; }
+html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats > * { flex: none; }
+html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats > .kx-free { order: 1; margin: 0 0 2px !important; text-align: right; font-size: 11px; }
+html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats > .kx-a { order: 2; }
+html[data-faction] #win#win#win[data-scr="karakter"] .kx-stats > .kx-reset { order: 3; align-self: flex-end; }
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-ftabs { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px !important; min-height: 44px !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-ftabs > button { min-height: 44px !important; height: 44px !important; min-width: 0 !important; width: auto !important; padding: 0 !important; font-size: 10.5px !important; letter-spacing: 0 !important; grid-column: auto !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-ftabs > button::after { inset: 0 !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-bulk { min-height: 44px !important; height: 44px !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)) !important; }
 html[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg > * { min-width: 44px; min-height: 44px; }
+html.narrow[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { gap: 2px !important; padding: 0 !important; }
+html[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-auto-rows: minmax(44px, auto) !important; }
+
+/* ============ 7. AÇILIŞ AKIŞI: Yükleme, Sunucu Seçimi, Öğretici Orman ============ */
+/* Yükleme (#loading, .ready olmadan): durum yazısı ve yüzde okunur boyda, çubuk biraz kalın */
+#loading:not(.ready) .ld-txt { font-size: 12.5px !important; letter-spacing: .08em; text-shadow: 0 1px 3px #000; }
+#loading:not(.ready) .ld-bar { height: 14px !important; }
+#loading:not(.ready) .ld-bar b { font-size: 10.5px !important; line-height: 12px !important; }
+#loading:not(.ready) .ld-ipucu { font-size: 12.5px !important; text-shadow: 0 1px 3px #000; }
+/* Sunucu Seçimi: sunucu satırı ≥44 px; durum/nüfus renkleri kit paletine (zümrüt / kehribar) */
+#loading.ready .sv-list .sv-row { min-height: 44px !important; align-items: center; }
+#loading.ready .sv-row .sv-st { color: #9fd9a0 !important; text-shadow: 0 1px 2px #000 !important; }
+#loading.ready .sv-row .sv-pop.yuksek { color: #f0b46a !important; text-shadow: 0 1px 2px #000 !important; }
+#loading.ready .sv-go { min-height: 46px !important; }
+/* Öğretici Orman diyaloğu: atla ve İleri ≥44 px, gövde yazısı okunur */
+.p26o-x { min-width: 44px !important; min-height: 44px !important; }
+.p26o-ileri { min-width: 88px !important; min-height: 44px !important; }
