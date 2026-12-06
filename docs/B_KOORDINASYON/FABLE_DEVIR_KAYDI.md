@@ -1,5 +1,9 @@
 # KORANT ONLINE V51 — B EKİBİ → FABLE NİHAİ DEVİR KAYDI
 
+> **06.12.2026 — Tarihsel görev paketi:** V4.2'nin yedi geçersiz rol/gönderim mesajı güncel ağaçtan kaldırıldı. Özgün dosyalar ve eski manifest [önceki commit'te](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/b1ef931c6a2a5205c40c0eefb364db82f78a5a57/docs/B_KOORDINASYON/ROLLER) korunur. Kalan dört kayıt yalnız tarihsel izlenebilirlik içindir; `ROLLER/SHA256SUMS.txt` güncel klasörü değil eski paketi tarif eder. Yeni görev için yalnız REV03 mesajları kullanılır.
+
+> Bu belge 04–05.12 tarihli devir kanıtıdır. Güncel uygulama ve yetki için [REV03](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/KORANT_ONLINE_V51_NIHAI_PLAN_VE_PROMPTLAR_REV03.md); tarihsel teknik kayıtlar korunur.
+
 **Tarih:** 4 Aralık 2026  
 **Hazırlayan:** Neon (B Teknik Yönetici / Tek Entegratör — V4.2 kapsamında)  
 **Hedef:** Fable'ın geçmiş çalışmaları tekrarlamadan doğrudan devam edebileceği tek, eksiksiz ve doğrulanmış devir kaydı.  
