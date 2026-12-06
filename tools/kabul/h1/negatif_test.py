@@ -159,10 +159,13 @@ def main():
 
     # --- 1. kesinti/devam eşitliği: SIGKILL ortası, sonra devam; bilimsel dosyalar kesintisizle bayt bayt aynı
     kes = W / 'kesinti'
-    pr = subprocess.Popen([sys.executable, str(H1 / 'h1_kos.py'), str(kes), '--kip', 'gelistirici', '--girdi', str(G),
+    pr = subprocess.Popen([sys.executable, str(H1 / 'h1_kos.py'), str(kes), '--kip', 'gelistirici', '--manifest',
+                           str(G.parent / (G.name + '.man.json')), '--girdi', str(G),
                            '--sadece', ','.join(ALT), '--jobs', '1'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     import time
     while not (kes / 'yorunge').is_dir() or not any((kes / 'yorunge').glob('*/tamam.json')):
+        if pr.poll() is not None:                   # koşucu erken çıktıysa sonsuz bekleme yok: test başarısız sayılır
+            raise SystemExit(f'kesinti testi: koşucu ilk yörüngeden önce çıktı (rc={pr.returncode})')
         time.sleep(0.5)
     time.sleep(4)                                   # ikinci yörünge yarıdayken
     pr.kill()

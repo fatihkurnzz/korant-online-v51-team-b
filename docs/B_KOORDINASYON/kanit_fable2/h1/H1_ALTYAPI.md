@@ -1,8 +1,12 @@
 # H1 bağımsız doğrulama altyapısı (REV02 §5) · B2 Opus
 
-Kod: `tools/kabul/h1/` — `tanim.json` (dondurulmuş ölçüm tanımı), `h1_kos.py` (koşucu), `h1_dogrula.py` (koşucudan bağımsız doğrulayıcı
-ve kapı analizi), `cikar.mjs` (dondurulmuş ağaçtan yalnız veri: katkı sabitleri, Örs tavanları), `ortak.py` (karma/kanonik JSON),
-`girdi_yap.py` (girdi dosyası; tohum üretmez), `negatif_test.py`. Koşucu SHA'ları girdi dosyasına ve koşu manifestine bağlanır.
+Kod: `tools/kabul/h1/` — `tanim.json` (dondurulmuş ölçüm tanımı; taahhüt listesi İÇERMEZ), `h1_kos.py` (koşucu), `h1_dogrula.py`
+(koşucudan bağımsız doğrulayıcı ve kapı analizi), `cikar.mjs` (dondurulmuş ağaçtan yalnız veri), `ortak.py` (karma/kanonik JSON, etkin
+girdi ve koşucu kimliği listeleri), `manifest_yap.py` (katman 2), `girdi_yap.py` (katman 3; tohum üretmez), `taahhut_kaydi_yap.py`
+(katman 4, muhafız aracı), `negatif_test.py`, `sentetik_kabul_test.py` (gerçek CLI ile pozitif uçtan uca kabul testi, açık sentetik
+tohumlar). **Gereksinim: Python ≥ 3.11** (`hashlib.file_digest`; koşucu ve doğrulayıcı denetler, `kosu.json surumler.python_gerekli`),
+Node ≥ 22, doğrulayıcıda isteğe bağlı scipy (t değeri çapraz denetimi). Bu ortam: Python 3.13.18, Node 22.23.5, scipy 1.18.1.
+Grok Build bulgularının (F1–F5, E1) kaydı: `GROK_BULGULARI.md`.
 
 ## 1. Kipler
 | Kip | Amaç | Bağlar | Kabul kanıtı |
@@ -11,16 +15,22 @@ ve kapı analizi), `cikar.mjs` (dondurulmuş ağaçtan yalnız veri: katkı sabi
 | `acik_prova` | açık geliştirici girdileriyle tam 16×64 uçtan uca prova | temiz ağaç, aday = HEAD, tanım/koşucu SHA'ları, prova değeri | HAYIR (`durum.json` sınıfı "açık prova — kabul kanıtı DEĞİL") |
 | `bagimsiz_kabul` | ayrı, salt okunur ortamda gizli girdi | yukarıdakiler + önceden kayıtlı taahhüt, resmî snapshot değeri, ortak örneklem bildirimi, tohum ayrıklığı (yoğun bant dahil RET), çıktı git dışında, kaynak salt okunur | yalnız her şey geçerse |
 
-## 2. Girdi şeması (`korant-h1-girdi/1`; fazla/eksik alan RET)
-```json
-{"sema":"korant-h1-girdi/1","kip":"acik_prova|gelistirici|bagimsiz_kabul","aday":"<40 hex>","tanim_sha256":"<tanim.json>",
- "kosucu":{"tools/kabul/h1/h1_kos.py":"…","h1_dogrula.py":"…","ortak.py":"…","cikar.mjs":"…","tanim.json":"…"},
- "snapshot_savas":64,"ekonomi_tohumlari":[16 benzersiz tam sayı],"baskin_tohumu":n,
- "ortak_ornekler":{"r28_seed":n,"r29_seed":n},   // bağımsız kabulde zorunlu (çakışma denetimi)
- "not":"…"}
-```
-Taahhüt = girdi dosyası ham baytlarının SHA-256'sı. Koşucu dosyayı **bir kez** okur, SHA'sını taahhütle karşılaştırır ve **aynı
-baytları** ayrıştırır. Kabulde taahhüt `tanim.json kabul_taahhutleri` listesinde önceden kayıtlı olmalıdır.
+## 2. Katmanlar (P2-H; döngüsel bağımlılık yok)
+| Katman | Şema | Nerede | İçerik | Bağ |
+|---|---|---|---|---|
+| 1 tanım | `korant-h1-tanim/1` | aday ağacı `tools/kabul/h1/tanim.json` | sabit ölçüm tanımı | SHA'sı koşucu kimliğinde |
+| 2 aday manifesti | `korant-h1-aday/1` (açık) | aday ağacı DIŞI | kip, aday commit (40 hex), `tanim_sha256`, `kosucu` (KOSUCU_DOSYALARI SHA'ları), `etkin_girdi_ozeti`, `snapshot_savas` | aday = HEAD, ağaçtan yeniden hesap |
+| 3 gizli paket | `korant-h1-gizli/1` | muhafız ortamı; koşu çıktısına KOPYALANMAZ | `aday_manifest_sha256`, 16 ekonomi tohumu, baskın tohumu, `ortak_ornekler` | taahhüt = paket ham baytlarının SHA-256'sı |
+| 4 taahhüt kaydı | `korant-h1-taahhut-kaydi/1` | aday ağacı ve çıktı DIŞI | tek kayıt `{taahhut, aday_manifest_sha256, kayit_tarihi, yetkili}` | kaydın SHA-256'sı koşudan önce bildirilir (`--taahhut-kaydi-sha`) |
+
+Sıra: tanım → koşucu kimliği → manifest → gizli paket → taahhüt → kayıt; hiçbir katman sonrakini okumaz. Etkin girdi kümesi
+(`ortak.ETKIN_DOSYALAR` + `oyun-son/shared/**`) F3 ile `tools/kabul/holdout_on_kontrol.py`, `test/denge/kabul.py`,
+`test/denge/TOHUM_KAYDI.json`'u da içerir; ilk ikisi ayrıca koşucu kimliğindedir. Koşucu her dosyayı **bir kez** okur, SHA'sını
+karşılaştırır ve aynı baytları ayrıştırır; fazla/eksik alan RET.
+Bağımsız kabulde fail-closed: `--taahhut`, `--taahhut-kaydi`, `--taahhut-kaydi-sha` zorunlu; kayıt aday ağacı ve çıktı dışında;
+kayıt SHA'sı bildirilenle aynı; taahhüt kayıtta tek; kayıt bu manifest için; resmî `snapshot_savas` dolu; `ortak_ornekler` zorunlu ve
+çakışma/yoğun bant RET; çıktı git deposu dışında; kaynak salt okunur. `hesaplama_tamam` (altyapı geçerli + tam kapsam) ile
+`kabul_kaniti` (yalnız bağımsız kabul kipi + hesaplama tamam + Kapı 1 + XP) ayrı alanlardır (F4).
 
 ## 3. Sabit örnekleme parametreleri ve gerekçesi
 - 16 blok × (8 uzmanlık × 4 kademe × 2 halk) = 1.024 yörünge; blok içinde tek ekonomi tohumu (b2_ekonomi.py ile aynı);
@@ -30,8 +40,8 @@ baytları** ayrıştırır. Kabulde taahhüt `tanim.json kabul_taahhutleri` list
 - Baskın tohumu: `(OFF + ((tohum_indisi*128 + gün − 1)*1024 + k) * 0x9e3779b1) mod 2^32` (koz_gercek.mjs `SEED_INDEX` şeması).
 - **Snapshot başına savaş (N): resmî değer YOK** → `tanim.json snapshot_savas.resmi = null`, `KARAR_BEKLIYOR`. Kabul kipi başlamaz.
   Açık prova dondurulmuş prova değeri **64** ile koşulur (koşucu varsayılanı; adayların en büyüğü). Tohum formülü N'den bağımsız
-  olduğundan (k. savaşın tohumu N'ye bağlı değil) aynı ham kanıt **ön ek** olarak N=3 ve N=8 için de çözümlenir (`analiz.json onek`);
-  bu bilgi amaçlıdır, resmî değer seçimi değildir.
+  olduğundan ham kanıt ön ek özelliğini taşır; ancak P2-H gereği doğrulayıcıdaki ön ek (N=3/8) çözümlemesi KALDIRILDI ve prova
+  sonuçları N seçimi için çözümlenmez (varsayımlar: `SNAPSHOT_VARSAYIM_VE_KOZ_GERIBESLEME.md`).
 - Kapı 1: yörünge başına `Σ_gün 3·ortalama(payUnits)/1.024.000`; birim = blok ortalaması; 16 blok ortalamasından Student-t (15 sd)
   %95 GA; aralığın tamamı [0,285; 0,315]. XP: kademe başına 65. seviye günü ortalaması 40/36/32/28 ±1 (tüm yörüngeler ulaşmalı).
 
@@ -53,19 +63,28 @@ yeniden hesabı (katki.js sabitleri veri olarak); ortam değişkenleri ve komutl
 
 ## 6. Komutlar (gizli değer yok)
 ```
-python3 tools/kabul/h1/girdi_yap.py --kip acik_prova --snapshot-savas 64 --tohumlar <açık tohum dosyası> > girdi.json
-python3 tools/kabul/h1/h1_kos.py <çıktı> --kip acik_prova --girdi girdi.json --jobs 4        # kesintide aynı komut
+# açık prova / geliştirici (temiz ağaç, aday = HEAD)
+python3 tools/kabul/h1/manifest_yap.py --kip acik_prova --snapshot-savas 64 > <ağaç dışı>/aday_manifest.json
+python3 tools/kabul/h1/girdi_yap.py --manifest <…>/aday_manifest.json --tohumlar <açık tohum dosyası> > <…>/paket.json
+python3 tools/kabul/h1/h1_kos.py <çıktı> --kip acik_prova --manifest <…>/aday_manifest.json --girdi <…>/paket.json --jobs 4   # kesintide aynı komut
 python3 tools/kabul/h1/h1_dogrula.py <çıktı> --kaynak <dondurulmuş ağaç> --iddia acik_prova --cikti <çıktı>/analiz.json
-python3 tools/kabul/h1/negatif_test.py --calisma <boş dizin> --prova <çıktı>
-# bağımsız kabul (ayrı ortam; çıktı git dışında; kaynak chmod -R a-w):
-python3 tools/kabul/h1/h1_kos.py <çıktı> --kip bagimsiz_kabul --girdi <gizli girdi> --taahhut <kayıtlı SHA-256>
+# testler
+python3 tools/kabul/h1/negatif_test.py --calisma <boş dizin>
+python3 tools/kabul/h1/sentetik_kabul_test.py --calisma <git dışı boş dizin>     # ana ağaç temiz olmalı
+# bağımsız kabul (ayrı ortam; muhafız katman 3–4'ü hazırlar; kaynak chmod -R a-w; çıktı git dışında)
+python3 tools/kabul/h1/manifest_yap.py --kip bagimsiz_kabul --snapshot-savas <resmî N> > aday_manifest.json
+python3 tools/kabul/h1/girdi_yap.py --manifest aday_manifest.json --tohumlar <gizli> > gizli_paket.json         # muhafız
+python3 tools/kabul/h1/taahhut_kaydi_yap.py --kayit <kayıt> --taahhut <sha256(gizli_paket)> --manifest aday_manifest.json --yetkili <ad>  # muhafız; çıktı = kayıt SHA'sı
+python3 tools/kabul/h1/h1_kos.py <çıktı> --kip bagimsiz_kabul --manifest aday_manifest.json --girdi gizli_paket.json \
+        --taahhut <sha256> --taahhut-kaydi <kayıt> --taahhut-kaydi-sha <bildirilen SHA>
+python3 tools/kabul/h1/h1_dogrula.py <çıktı> --kaynak <ağaç> --iddia bagimsiz_kabul --girdi gizli_paket.json
 ```
 
 ## 7. Bağımsız doğrulama için kalan engeller
-1. `snapshot_savas` resmî değeri (kullanıcı/ölçüm kararı; adaylar 3 / 8 / 64).
-2. Taahhüt kaydı: `ba30599b…` ön-görüntü biçimi ve kapsamı belgesiz; H1 için yeni taahhüt ayrı muhafaza ortamında, aday ve koşucu
-   dondurulduktan sonra (`tanim.json kabul_taahhutleri`'ne eklenmesi tanım dosyası değişikliğidir → koşucu kimliği değişir; bu nedenle
-   kayıt dondurma sırasında yapılmalıdır).
+1. `snapshot_savas` resmî değeri (kullanıcı/ölçüm kararı; adaylar 3 / 8 / 64). Doluncaya kadar kabul kipi fail-closed RET.
+2. Taahhüt kaydı: H1 için yeni taahhüt ve kayıt yalnız yetkili muhafız tarafından, aday dondurulduktan ve manifest üretildikten sonra
+   (katman 4 aday ağacına yazılmaz; döngü yok). `ba30599b…` DEĞİŞMEDİ; ön-görüntü biçimi belgesiz olduğundan H1 için kullanılmaz.
 3. Ayrı ortam (salt okunur kaynak, git dışı çıktı) — doğrulayıcı (Neon/Grok Build) tarafından sağlanmalı.
 4. Kapı 2/3 (eşit bütçe uzmanlık oranı, Sv30/50/65 eşya oranı, 65/180/365 defter) bu koşucunun kapsamı dışında; mevcut
    `b2_h1_gates.py --gear/--equal` ve defter araçlarıyla ayrıca.
+5. `test/denge/TOHUM_KAYDI.json` etkin girdidir: yanmış tohum kaydı güncellemesi manifesti değiştirir → nihai aday dondurulmadan önce yapılır.

@@ -87,7 +87,13 @@ def main():
             time.sleep(0.5)
             if pr.poll() is not None:
                 break
-        os.killpg(pr.pid, signal.SIGKILL); pr.wait()
+        erken = pr.poll()
+        try:
+            os.killpg(pr.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        pr.wait()
+        kaydet('sentetik_kesinti_kosu_sirasinda', erken is None, {'erken_cikis_rc': erken})
         r = sh(*komut)
         durum = json.loads(r.stdout.strip().splitlines()[-1]) if r.stdout.strip() else {'stderr': r.stderr[-400:]}
         kaydet('sentetik_kabul_kosu_bitti_ve_gecerli', r.returncode == 0 and durum.get('kosu_bitti') and durum.get('altyapi_gecerli'), durum)
