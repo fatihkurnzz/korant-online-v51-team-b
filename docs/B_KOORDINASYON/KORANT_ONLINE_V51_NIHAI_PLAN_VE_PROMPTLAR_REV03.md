@@ -1,0 +1,340 @@
+# KORANT ONLINE V51 — Güncel uygulama planı ve gönderilecek mesajlar
+
+> **06.12.2026 — Kaynak ağacı temizliği:** Yayın dışında kalan `oyun-son/_tasarim/arsiv/` dizinindeki 117 özgün kaynak (13.921.850 bayt) kullanıcı kararıyla güncel integration ağacından kaldırılmıştır. Tam ve değişmemiş kaynaklar önceki Git commit'i [`b1ef931c6a2a5205c40c0eefb364db82f78a5a57`](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/b1ef931c6a2a5205c40c0eefb364db82f78a5a57/oyun-son/_tasarim/arsiv) içinde, arşiv ağaç SHA'sı `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` ile erişilebilir; geçmiş yeniden yazılmaz. `tools/dosya/{esya2_birlestir,gorsel_paketle,model_paketle,vendor_paketle,veri_birlestir}.mjs` için, özgün bayt eşitliği denetimi ve eksiksiz kaynak teslimi için gerekirse ayrı, geçici çalışma ağacında depo kökünden `git archive b1ef931c6a2a5205c40c0eefb364db82f78a5a57 oyun-son/_tasarim/arsiv | tar -xf -` ile özgünleri geri getir. Önce `git rev-parse b1ef931c6a2a5205c40c0eefb364db82f78a5a57:oyun-son/_tasarim/arsiv` değerinin `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` olduğunu kontrol et. Restore edilmiş kaynakları yeniden commit etme veya yayına alma. Aday kaynak SHA'sı ve tarihsel arşiv SHA'sı ayrı manifestte kayıtlı olmalı; `test/statik/dosya_siniri.mjs` arşivsiz koşulduğunda özgün bayt eşitliği doğrulanmış sayılmaz. Final kaynak ZIP'i/Git bundle için gerekli özgünler ve erişilebilir geçmiş korunur. Mevcut `fonts/OFL.txt` ve `vendor/three/addons.js` içindeki tam lisanslar korunmuştur.
+
+> **06.12.2026 — Tarihsel görev paketi:** V4.2'nin yedi geçersiz rol/gönderim mesajı güncel ağaçtan kaldırıldı. Özgün dosyalar ve eski manifest [önceki commit'te](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/b1ef931c6a2a5205c40c0eefb364db82f78a5a57/docs/B_KOORDINASYON/ROLLER) korunur. Kalan dört kayıt yalnız tarihsel izlenebilirlik içindir; `ROLLER/SHA256SUMS.txt` güncel klasörü değil eski paketi tarif eder. Yeni görev için yalnız REV03 mesajları kullanılır.
+
+**Plan REV03 — güncellenmiş uygulama metni · 6 Aralık 2026.** Tek güncel uygulama belgesi budur; ayrı REV03 arşiv kopyası tutulmaz. Teknik `B2_KARAR_REV02.md` ve bağlayıcı teknik kararlar değişmez. Yeni danışmanlık turu açılmaz. Bu belge plan ve görev mesajlarıdır; kendi başına GitHub yazma, ürün/ölçüm değişikliği, gizli girdi erişimi, tam entegratör devri veya kamuya yayın yetkisi vermez. Kullanıcının son kararları: B2 Opus, Grok doğrudan teknik destek, A→B yalnız B geliştirme tesliminden sonra, görsel hedef 90. Neon High ve Opus High raporları teknik girdi olarak işlenmiştir; aktif B2 yürütücüsü Opus Medium, Opus High ayrı danışmanlık/denetim oturumudur; açık ürün/ölçüm kararları aşağıda beklemededir.
+
+**Tek ana hat B.** Sarı B3 ve mevcut ana entegratör; Opus 5.5 Medium ayrı B2 geliştiricisi; Batu A'nın sahibi ve gerekirse çözülemeyen B2 işlerinin/tam B entegrasyonunun devralanı. Sarı %70 kullanımda güvenli tek kayıt bırakır; son kullanıcı talimatı gereği Sarı'dan yanıt gelene kadar P4 bekletilir, mevcut çalışması kesilmez. Tam devir ancak kullanıcı P5'i açıkça verir. A özgün kaynakları ayrı korunur; A→B aktarımı B6-Ara sonrasına bırakılır.
+
+**Dört nihai denetçi:** GPT 6.2, Neon, Opus ve doğrudan Grok Build. Grok teknik destek sağlayabilir; yazma yetkisi ancak sınırlı açık kullanıcı talimatıyla, aksi halde salt okunur. Astra, Codex, Dot yeni görev almaz; geçerli eski kanıtları korunur. Gemini yalnız onaylı V15 varlıkları. Hiçbir kişi kendi ürettiği veya değiştirdiği bileşene bağımsız kabul vermez; tasarım tavsiyesi ve önceki danışmanlık hükmü beyan edilir, tek başına diskalifiye etmez (§6).
+
+## 0. Bekleyen karar kutusu — sonuçtan önce kesinleştir
+
+| Karar | Durum / uygulanacak kural |
+|---|---|
+| H1 snapshot başına savaş sayısı | **AÇIK.** 3 / 8 / 64 seçenekleri kaydedildi; oyun günlük hakkı 3, ölçümde örnekleme sayısı ayrı kavram. Resmî değer `null`. Yetkili tarihsel kayıt önce; yoksa kullanıcı istatistiksel gerekçeyle, sonuç seçmeksizin belirler. 64'lük açık prova yalnız mühendislik provası; karar prova analizleri ve 3/8 ön ek sonuçları açılmadan verilir. 64 önerisi, sabit ekonomi anlık görüntüleri üzerinde Köz geri beslemesinin olmadığı varsayımı kaynak ve hedefli testle doğrulanırsa istatistiksel olarak savunulabilir; kullanıcı henüz seçmedi. Önceden görülmüş sonuçlar beyan edilir, sonuca göre seçim yapılmaz. |
+| Ö2 resmî koşucu sürümü | **AÇIK.** Ürün v2 aday, resmî dondurulmuş koşucu ve deneysel v2 ayrı. Ürünün default profili üzerinden değişen etkin girdiler ayrıca kaydedilir; alt/offense resmî değişimi açık ölçüm yetkisine bağlı. Görülmüş deneysel sonuçlar beyan edilir; eşik/örneklem veya sürüm sonuç avcılığı için seçilmez. |
+| Bağımsız holdout muhafızı/ortamı ve H1 taahhüdü | **BLOCKED.** Kullanıcı yetkili muhafızı ve gerçekten izole, salt okunur kaynakla hesap çalıştıran ortamı seçer. Mevcut R28/R29 taahhüdü korunur; H1 kapsamı ve özgün bayt bağı doğrulanmazsa ayrı H1 taahhüdü gerekir. Kullanıcı mevcut R28/R29 taahhüdünü kendi özel muhafazasında şimdi doğrular; tohumları paylaşmaz. Doğrulanamazsa yeni yetkili taahhüt gereksinimi kaydedilir, eskisi sessizce değiştirilmez. Grok olası teknik destek; muhafız veya gizli yürütücü olarak otomatik atanmaz. |
+
+Ek açık operasyon kararları: A paylaşım kapsamı/gerçek özgün SHA, B6-Ara ve final özel kalıcı teslim hedefi, yetkili nihai dal, gerçek kota değerleri. H1/Sv65 açık zorunlu kapıysa sonraki fazlarda yalnız geliştirme/test hazırlığı; nihai kabul yok. Hiçbir gizli tohum geliştiriciye veya genel denetçiye gönderilmez.
+
+**Şu anda:** P0 ve P2 zaten gönderildi; tekrar gönderme. Sarı'nın yanıtı bekleniyor; P4 şu anda gönderilmez. Opus Medium geçerli checkpoint'inden devam eder. H1 taahhüt kusuru için odaklı P2-H ve Grok P-G şimdi kullanıcıya gönderilmek üzere hazırdır; P2'nin tamamını yeniden başlatma.
+
+## 1. Fiilî durum ve başlatma koşulları
+
+6 Aralık 2026 GitHub salt okunur dal kontrolü: Neon High'ın ilettiği `413b03c` ve `4ac0ebf` uçları GPT tarafından da doğrulandı. Aşağıdaki test hükümleri yayımlanmış geliştirici/Neon raporlarıdır; GPT bu güncellemede simülasyon çalıştırmadı. Oturum içindeki push edilmemiş ilerleme ve gerçek kotalar bilinmez.
+
+| Alan | Son doğrulanmış SHA / durum |
+|---|---|
+| Sarı `claude/korant-online-v51-delivery-ix3sco` | `413b03c0e5801351d7e0b280c5a98f3af36618d3` (06:09 TSİ; 3. tur ara kaydı, paket üretilmedi) |
+| Opus `claude/opus-55-developer-prep-5qkdws` | `4ac0ebf61fecfec8ba9d15465ea85a311af673a3` (12:55 TSİ; Ö1 hedefli R28 etki ölçümü) |
+| B2 temiz taban | `57b04f14297ac4a2966186547ca8a80b53b74eb1`; mevcut Opus dalından devam, tabana sıfırlama yok |
+| `team-b/integration` | `799231e2ca955db5a6791d0089114dfa689a3142` |
+| B0/B1 | Kapalı; yeniden açılmaz |
+| A arşivi | Güncel özgün SHA/paylaşım kapsamı henüz doğrulanmadı |
+
+- Sarı B3: ilk ort. 66,73; ikinci ort. 78,71/100; ≥85: 21/108; ≥90: 2/108; zorunlu ret 28; yanlış durum 2; grafik 144, yerleşim 652. İlk tur: 88 ret, 13 yanlış, 196 grafik, 715 yerleşim. Önceki paket 492/511, son ara kaynakta tazelik doğrulanmadı. Üçüncü puanlama ve birleşik V15 listesi bekleniyor. Sarı'nın durmuş olduğu yalnız commit sessizliğinden çıkarılamaz.
+- Opus: H1 negatif 55/55 (ağaç `ab45f39`), 1.024 açık prova sürüyor (daha eski ağaç `000c82b`, kesinti/devam); bu yalnız altyapı provasıdır. H1 koşucu düzeltmesi ve shared/ değişiklikleri etkin girdileri değiştirdiğinden nihai geliştirici adayında 1.024 yörüngelik açık koşu yeniden yapılır; gerekli hesap bütçesine dahil edilir. Ara ham kanıtlar altyapı teşhisi için korunur. Sv65 15.000 savaş, oran 1,106; ≥1,15 kapısı açık. Artı tavanı 5/5; Ö1 v93 11/11; Ö2 6/6; eski replay 1024/1024 ve solo dışı 208/208 aday raporları. `4ac0ebf` Sv34–41 hedefli R28 ilk hamle 8/8 aşım kapanışı; Boran kalibrasyon bekliyor. Bu tam R28/R29 geçişi değildir. Birleşik kalibrasyon ve nihai aday regresyonu açık.
+- O-1 Sarı'nın çizim/kamera alanı; O-2 ve O-3 Opus'ta uygulandı, birleşik canlı ekran doğrulaması gerekir; O-4 sunucu presence yeni kapsam olduğundan RED, yerelde sahte çevrimiçi gösterme yok. Neon'un raporunda iki sabit dal farkı arasında 0 ortak dosya; sonraki birleşimde yeniden kontrol edilir. B-1 protokol §5 yetki atfı integration koordinasyon kaydında işlendi; aktif Sarı/Opus dalları değiştirilmedi, birleşimde korunmalı.
+- H1 üçlü döngüsel hash kusuru: `h1_kos.py`, `h1_dogrula.py`, `ortak.py`, `tanim.json`. §6 ve P2-H uygulanmadan gizli koşu yok. 55/55 negatif test, pozitif bağımsız kabul kipinin çalışabilirliğini kanıtlamaz.
+- Önceki kaba iş yükü tahmini %61 (B0 100, B1 100, B2 65, B3 40, B4 40, B5 70, B6 25); kabul yüzdesi veya kota değildir. Yeni ölçülmüş genel tahmin yok.
+
+Bağlantılar: [Sarı](https://github.com/fatihkurnzz/korant-online-v51-team-b/commit/413b03c0e5801351d7e0b280c5a98f3af36618d3), [Opus](https://github.com/fatihkurnzz/korant-online-v51-team-b/commit/4ac0ebf61fecfec8ba9d15465ea85a311af673a3), [B2 yetki kaydı](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/4ac0ebf61fecfec8ba9d15465ea85a311af673a3/docs/B_KOORDINASYON/kanit_fable2/YETKI_KAYDI.md), [B2 devam](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/4ac0ebf61fecfec8ba9d15465ea85a311af673a3/docs/B_KOORDINASYON/kanit_fable2/DEVAM.md).
+
+## 2. Rol ve yetki modeli
+
+| Rol | Şu an | Sonraki yetki/görev |
+|---|---|---|
+| Sarı Fable (B) | B3, V15 listesi, ana B entegratörü | %70 veya kullanıcı açık devir kararıyla P4; P5 gerçekleşince devredilen alanda yazmayı bırakır |
+| Opus 5.5 Medium | Yetkili ayrı B2 dalı; REV02 geliştirme, H1 altyapısı | B2 aday teslimi; çözülemeyenleri `B2_BATU_DEVIR.md` ile kaydet; kendi B2/H1 katkısında bağımsız hüküm yok; P8 B3/oynanabilirlik (çıkar çatışması olmayan alanlar) |
+| Opus High (ayrı oturum) | Son danışmanlık tamam; yeni danışmanlık turu yok | P8 B3/oynanabilirlik, yalnız katkısız alanlar; B2/H1 katkı ve erişim beyanı, Medium ile birlikte beşinci denetçi sayılmaz |
+| Batu Fable (A) | A kaynağını koru; yedek | Açık P2-B ile kalan B2, açık P5 ile tek B entegratörlüğü; B6-Ara sonrası P6 seçici aktarım; P9/P10 yetkili entegratör sıfatıyla |
+| GPT 6.2 | Koordinasyon, kanıt, V15 yönetimi/üretim | P8 bütünsel kalite, A→B ve ürün tutarlılığı; kendi katkısında çapraz bağımsızlık |
+| Neon | Hedefli bağımsız savaş/ekonomi ve teknik denetim | P8; kendi eski/yeni katkılarına bağımsız kabul vermez |
+| Grok Build | Doğrudan teknik destek, P0 tamam | P-G hedefli H1/kanıt denetimi, P8 teknik yeniden üretim; yazma yalnız açık sınırlı yetki, kendi katkısında başka doğrulayıcı |
+| Gemini | Onaylı V15 ayrık ID üretimi | Sanat manifesti, nihai denetçi değil |
+| Kullanıcı | Yetki, ölçüm, kapsam, devir, nihai karar | Aktarım ID'leri, bağımsız muhafaza ve özel teslim/yayın yetkisi |
+
+V5-FABLE tek ana entegratör ilkesi ve sınırlı paralel B2 geliştirici istisnası korunur. Opus'un B2 yetkisi `kanit_fable2/YETKI_KAYDI.md` içinde kayıtlı; `PROTOKOL.md §5` B-1 atfı Sarı veya yetkili halefi tarafından eklenir. `CLAUDE.md`, B2 devir belgesi ve gerekirse faz kapısı belgelerine güncel yetki atfı; tarihsel teknik REV02 metnini yeniden yazma. A kökeni gizlenmez. Astra, Codex ve Dot yeni görev almaz. Opus, Grok, Neon veya GPT kendi kendine entegratörlük yetkisi edinmez.
+
+## 3. Yol haritası ve geçişler
+
+Prompt kimlikleri geriye dönük izlenebilirlik için korunur; **P7-A artık P6'dan önce**, P7 ise P6'dan sonra. B6-Ara ile B6-Final ayrıdır; yeni gizli koşu açılmaz.
+
+| Sıra | İş | Geçiş kuralı |
+|---|---|---|
+| 0 | P0 Grok | Tamamlandı, tekrar yok |
+| 1 | P2 Opus B2; Sarı B3 | Başladı, ayrı sahiplik; yalnız hedefli ek P2-H/P-G gerektiğinde |
+| 2 | P3 A arşivini koru | İzinli arşivleme paralel olabilir; yalnız açık B2 kusuruna yönelik salt okunur teşhis istisnası (§5), aktarım yok |
+| 3 | P2-B/P4/P5 gerekirse devir | Opus çözümsüzleri kaydeder; %70 gerçek kota checkpoint, açık kullanıcı yetkisi |
+| 4 | P5-V V15; B2+B3 birleşik geliştirici adayı | Yetkili entegratör, etkin girdi eşitliği; bağımlı açık kapı korunur |
+| 5 | P7-A erken oynanabilirlik provası → B4 → B5 → B6-Ara | B ekibinin geliştirici teslimi, gizli holdout HARİÇ; açık zorunlu kusur varsa bitmiş/başarılı gösterme |
+| 6 | P6a/b/c A/B kıyası ve seçici aktarım | A ve B6-Ara sabit SHA, kanıt, çapraz örnekleme ve kullanıcı ID yetkisi; B ana taban |
+| 7 | P7 birleşik temiz aday | Aktarım sonrası etkilenen kanıtlar ve zorunlu geliştirici testleri güncel; aynı SHA dört denetçiye |
+| 8 | P8 ve P8-T | Dört bağımsız rapor; katkı bazlı çapraz atama, tek bulgu listesi |
+| 9 | P9, P9-R, P9-D | Son düzeltmeler, hedefli yeniden kontrol, dondurma, ayrı yetkili ortamda nihai gizli holdout |
+| 10 | P10 B6-Final | B tabanlı birleşik nihai kabul, tüm zorunlu kapılar, kalıcı erişilebilir teslim |
+
+**B6-Ara tanımı:** B0–B6 geliştirme işlerinin ve gereken geliştirici kanıtlarının tamamlanmış ara sürümü; bağımsız son holdout ve birleşik final kabul hariç. B2'nin bağımsız kapısı açıkken sonraki fazlar üretim açısından resmen kapanmış sayılmaz; test/hazırlık ve ara teslim olarak işaretlenir. Bilinen Sv65 gibi zorunlu geliştirici başarısızlığını holdout hariç kapsamına sokarak tamamlanmış sayma. Kullanıcının B bitince A→B kararına göre erken aktarım yok. P6'dan önce gerekiyorsa bu açıklar yetkili geliştirici tarafından çözülür; çözülemezse (özellikle Sv65) geliştirici kanıtını ve Batu devir kaydını tamamla; kullanıcı karar noktası aç: (a) izinli çözüm/devir; (b) açıkça yetkilendirilmiş ürün/ölçüm kararı; (c) tüm B geliştirme işleri tamamlanmışsa, kullanıcı açık onayıyla zorunlu FAIL/BLOCKED kapısı korunarak şerhli B6-Ara teslimi ve P6 izni. Şerhli teslim başarılı kabul değildir; kullanıcı izni olmadan P6 başlamaz. Hiçbir eşik kendiliğinden değişmez; B6-Final için tüm zorunlu kapılar geçmelidir.
+
+### %70 karar ağacı
+
+- Şimdiki talimat: Sarı'dan yanıt gelene kadar P4/P5 gönderme, kota tahmin etme. Sarı aktifse ve %70 altındaysa B3 sürer, Opus B2 sürer; P2 tekrar gönderilmez. Sarı durmuşsa son doğrulanmış checkpoint ve gerçek durum alınır; gerekiyorsa P4, ardından kullanıcı P5.
+- Opus %70'te güvenli checkpoint ve tek devir kaydı bırakır; üç karşılaştırılabilir turda geçerli ilerleme yoksa kör tekrar yapmaz, açık kalanı `B2_BATU_DEVIR.md` ile kaydeder. Opus'un çözemediği görevi Batu ancak açık P2-B yetkisiyle ve kayıtlı tek sahiplikle devralır. Opus devredilen alanda yazmayı bırakır. Tam B yetkisi ayrı P5'tir.
+- Sarı %70 veya üzerinde P4 tek birleşik kayıt; P1'i tekrarlama. Kullanıcı P5 ile Batu'yu tek entegratör yapar; Opus'un mevcut B2 dalı/kanıtları korunur, çakışan görev yetkisi yazılı bölünür. Batu'nun gerçek kotası bilinmez; %70'te PY hazırlığı, otomatik yeni entegratör yok. Kota yenilenirse kullanıcı mevcut oturumu sürdürebilir.
+- Kabul kriteri, örneklem, zaman veya kalite sınırı kota yüzünden düşürülmez. %70 kullanım proje tamamlanma oranı değildir.
+
+## 4. Teknik değişmezler ve dosya sahipliği
+
+**Bağlayıcı dayanaklar:** [B2_KARAR_REV02.md](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/57b04f14297ac4a2966186547ca8a80b53b74eb1/docs/B_KOORDINASYON/B2_KARAR_REV02.md), [B2_KARAR_KAYDI.md](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/57b04f14297ac4a2966186547ca8a80b53b74eb1/docs/B_KOORDINASYON/B2_KARAR_KAYDI.md), [V5-FABLE](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/57b04f14297ac4a2966186547ca8a80b53b74eb1/docs/B_KOORDINASYON/PROTOKOL.md), `FAZ_KAPILARI.md`, `B6_KAPANIS_MATRISI.md`, `B2_KOZ_URUN_KARARI_H1.md`, `B2_OLCUM_TANIMI_NI2.md`, `kanit_fable/b2_k2/BULGULAR.md`, `kanit_fable/b2_koz_sv65/MALIYET_KARSILASTIRMA.md` ve kullanıcı kararları. Bu planın REV03 sürümü, teknik B2 REV02'nin yerine geçmez. Çelişki varsa belge/madde belirtilir; teknik eşik tahmin edilmez.
+
+- B2: H1 altyapısı ve tam açık 16×64=1.024 yörünge provası, Sv65 yasal fikstür ve tek-yuva nedensel teşhis, Ö1 ayrı deney/sürüm kapısı ve gerçek olay simetrisi, Ö2 ortak yasal kit seçicisinin ürün/ölçüm sürümlemesi, eski bot kimliğinden eski kit ve 1.024 replay uyumu, Ö3 yalnız teşhis (resmî ölçüme alınmaz). R28/R29 ayrı 54×200, NI-2(a), NT=10, 5.184 eşit bütçe fikstürü, 45 solo aktör hamlesi, cap=0,2, ww=0, zayıf kurulumları yapay güçlendirmeme; özgün eşikler değişmez. H1=0,30, blok %95 GA tamamı [0,285;0,315]; uzmanlık oranı ≤1,50, Sv30/50/65 +7/+5 %95 GA'larının tamamı [1,15;1,30]. XP 40/36/32/28 ±1 gün, 65/180/365 defter, Köz/Örs, eşit bütçe, gerçek PvE/PvP ve eski kayıt kuralları teknik REV02'deki haliyle geçerli. Başarısız v93 kapısız A+B, tekdüze yasal olmayan +7/+5, ödeme eğrisi taraması, KITFIX tek başına çözüm, resmî döngü ortalaması/karma strateji tekrarlanmaz. Aday/koşucu sürümünü sonuçlara göre değiştirme.
+- B3: 108 özgün ekran ID'sinin her biri ≥85/100, hedef ≥90/100 (90 kalite hedefi, 95 zorunlu değildir; yalnız 95 için yeni tur yok); 35/20/20/15/10 rubrik. 6→46→56 teknik kapıları; 108 ID × 2 çözünürlük × 2 dil = 432 temel kombinasyon (880×406 ve 667×375 TR/EN), ek 412×915 portrait, gerekli halk/durum kontrolleri, 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon bulgusu, 32 kapanış ve onaylı varlık kanıtları korunur. Kapsam içi 44×44 CSS px, sıfır kritik çakışma/kırpılma, doğru oyun verisi ve canlı çekim; ortalama, mockup veya yanlış durum kabul değildir. P35'e mümkün olduğunca birebir sadakat, 42 özgün sahne, özgün karakter/armalar, yeşil Kragmir, mevcut hikâye/isim/mekanik, açılış müziği korunur. V15 yalnız kanıtlanmış yeni grafik ihtiyacı; geliştirici sanat üretmez. Gerekirse GPT/Gemini destekler. V15 ulaşmadıysa bağımlı ekran açık; erken B3 kabul yok.
+- B3 puanlama girdileri: geçici scratchpad tek kanıt olamaz. Çekim/çift referans üretim betiği, kaynak ve referans kimliği, gerçek durum/dil/çözünürlük/ID, aday SHA, rubrik, dosya SHA-256 ve kalıcı erişim yolu korunur. Güvenli paylaşım yetkisi olan uygun boyutlu kanıt repo içinde; diğerleri özel kalıcı depoda. Ham görüntüler yoksa eski puanın yeniden üretilebilirliği açık eksik sayılır, doğru durumdan yeniden çekilir. İlk turdaki 13 yanlış durum ve güncel kalan yanlış durumlar (ikinci tur 2) UI/veri/test fikstürü olarak sınıflandırılır; yeni turdan gerçek sayı doğrulanır.
+- B4: 667×375, CDP 4× CPU, 1.6Mbit/750kbit/150ms, 3 soğuk/3 sıcak medyan <10 sn (ideal <6), gerçek dağıtım paketi ve işlev regresyonu. Önce oynanabilirlik provası, sonra optimizasyon; resmî kapanış B4→B5→B6. B6-Ara geliştirici teslimi, B6-Final birleşik kabul. B5 H-4/N1, özel Yapıt, 7/7 sandbox ve iki halkta uçtan uca rota, kayıt/yükleme ve diğer bağlayıcı testler. B6 final sabit SHA, kaynak/Git bundle, özel Yapıt, kapanış matrisi, manifest. Gerçek PostgreSQL dahil RC=0, sıfır atlama, 1.024 eski replay birebir, PvE/Avcı/boss/grup, etkinlikler, TR/EN, güvenlik/otorite, paket tazeliği. H-7 fiziksel Android ve iOS/Safari KAPSAM_DISI; Chromium mobil emülasyonu zorunlu. Erişilemeyen canlı Yapıt kontrolü yapılmış sayılmaz.
+
+| Alan | Tam devir öncesi tek yazan |
+|---|---|
+| `oyun-son/shared/`, `oyun-son/js/combat.js`, `oyun-son/js/world.js`, ilgili sunucu kaynakları, `tools/denge/`, B2'ye ait `tools/kabul/`, `test/denge/`, `test/pve/`, B2 birim testleri | Opus; açık P2-B devrinde Batu (devredilen kapsam) |
+| `oyun-son/css/`, `fonts/`, `img/`, `js/ui-*`, `fx.js`, `p35-fx.js`, görsel/ses/animasyon, `kaynak.html` | Sarı |
+| `test/calistir.sh`, i18n, ortak sunucu/istemci sözleşmesi | Tek yazan kayıtla belirlenir; B2 testleri ayrı dosya ve sınırlı blok; zorunlu arayüz farkı belgelenir |
+| Üretilmiş `pk-*`, `index.html`, `tools/paket/durum.json` | Yerel test veya ayrı atılabilir üretim commit'i; kaynak merge'ine taşınmaz, birleşik kaynaktan yeniden üretilir |
+| Koordinasyon durum/matris belgeleri | Sarı (tam devir sonrası Batu); Opus `docs/B_KOORDINASYON/kanit_fable2/DEVAM.md` ve kanıtları; Batu devirde mevcut kanıtları korur |
+
+combat.js içindeki applyFx/playSkill ve ses/animasyon ihtiyaçları O-x sözleşmesiyle mevcut tek sahibine iletilir; Sarı doğrudan yazmaz. P5 anında combat.js sahibi açıkça kaydedilir: Opus B2 aktifse Opus; yazılı P2-B veya B2 teslimi sonrası tam yetkili Batu. Eşzamanlı iki yazan yok. O-1 Sarı; O-2/O-3 Opus tarafından uygulanmış; O-4 sunucuda kapsam dışı; B-1 protokol atfı açık. Dosya listesi mutlak mekanik engel değildir: zorunlu çapraz değişiklik gerekirse önce olay/alan/sürüm sözleşmesi ve tek sahip kaydı, sonra hedefli test. B2 yeni yayın dosyası eklememeyi varsayılan alır; kanıtlanmış zorunlu istisna kayıtlıdır. ≤511 yayın dosyası sınırı ve V15 bütçesi birlikte yeniden ölçülür (önceki 506/511 Yapıt ölçümü güncel aday sayısı değildir). Onaylı varlıklar sırf yer açmak için silinmez. Pakete dahil olmayan ham kanıtlar yayın dizinine eklenmez.
+
+**Kanıt disiplini:** aday SHA, transitive etkin kod/veri/fikstür/koşucu/ölçüt/paket çalışma yolu SHA-256, ortam, kapsam, N/NT, tohum kimliği/taahhüt, komut, çıkış kodu, ham manifest ve atlama/kabul. `artimli.py` gibi cache/etkin girdi denetimlerinde motor/kit ve diğer gerçek bağımlılıklar dahil. Sadece bütün etkin girdiler, kapsam ve bağımsızlık eşitse kanıt taşınabilir. Değişenler yenilenir; tam birleşik zorunlu kabul kapsamı azaltılmaz. Entegrasyon test dalında mümkündür; önceki teknik kapı geçmeden sonraki fazın üretim entegrasyonu ve kapanışı yasaktır. Birleşik dal bir süre yalnız TEST_ADAYI olabilir.
+
+## 5. A arşivi, karşılaştırması ve bağımsızlık
+
+A'nın sabit özgün SHA/ağaç/manifesti önce mevcut yetkili konumda korunur. Ortak GitHub herkese açıktır. A'yı ortak repoya göndermek ayrı paylaşım işlemidir; A/B karşılaştırması ve ürüne aktarma da farklı yetkilerdir. Kullanıcının paylaşım kapsamı, repo/dal yazma erişimi, token/şifre/.env/gizli tohum/kişisel veri, özel ve üçüncü taraf varlık/lisans, geçmiş ve büyük dosya taraması önkoşuldur. Varsayılan: izinli kaynakların geçmişsiz temiz snapshot'ı + özgün SHA ve ağaç/hash manifesti; özgün geçmiş ancak ayrıca yetkili ve tüm gönderilen geçmiş taranmışsa. ZIP/bundle/geçici büyük ikili arşivleri açık kaynak dalına push etme. Gerekli ve paylaşımı izinli oyun varlıkları boyut sınırlarıyla kalır. A özgün arşivinin bütünlüğü ayrıca özel kalıcı yerde korunur. Erişim veya paylaşım engeli varsa A arşivi özel konumda sabitlenir, B2 beklemez. Dal adını oturumun yetkisi belirler; `team-a/*` ancak izinliyse; gerçek dal ve SHA kaydedilir. B/main üzerine force push yok.
+
+**A→B yalnız B6-Ara sonrası:** A kaynaklarını şimdi arşivlemek mümkündür. İstisna: yetkili erişimle yalnız açık B2 kusurları (Sv65, R28/R29) için salt okunur A teşhis kıyası yapılabilir; kaynak SHA, karşılaştırılabilir kanıt ve öneri kaydedilir, kod/varlık aktarılmaz, B2 bekletilmez. Tam kıyas ve üretim aktarımı B geliştirme tesliminden sonra P6a/b/c ile; şerhli B6-Ara için §3 açık kullanıcı kararı gerekir. B ana tabandır. A'nın yazarı Batu kendi AL önerisine bağımsız hüküm veremez. Önce aday ID'leri, kaynak SHA ve haklar, somut B eksiği, karşılaştırılabilir yarar, yan etki, yeniden test maliyeti ve geri dönüş belirlenir. Kapanmış B2 matematiğini, B3 108 ekran rubriğini veya geçerli kanıtı bozacak aktarım varsayılan ALMA. Yalnız kanıtlı açık kusur çözümü veya ortogonal performans/güvenlik/araç/UX iyileştirmesi; etkileri ölçülmeden ortogonal varsayma. Zorunlu kapıyı düşüren hiçbir parça alınmaz. Onaylı her ID ayrı geri alınabilir commit; hiç parça alınmaması geçerli. P6c yalnız kullanıcı kapsam yetkisiyle. Gizli holdout B6-Ara öncesi/sırasında harcanmaz.
+
+## 6. Bağımsız doğrulama, kararlar ve kalıcı teslim
+
+### H1 taahhüt kusuru — bağlayıcı teknik engel, önerilen düzeltme
+
+Girdi dosyasının SHA-256'sı `tanim.json[kabul_taahhutleri]` içine yazılıyor; aynı girdi, `tanim.json` hash'ini, onu içeren koşucu kimliğini ve taahhüt listesiyle değişecek aday Git SHA'sını içeriyor. Üç iç içe öz başvuru, pozitif bağımsız kabul koşusunun geçerli kurulmasını engeller. `h1_kos.py:74–105`, `h1_dogrula.py` taahhüt denetimi, `ortak.py` koşucu kimliği ve `tanim.json` referansları kontrol edildi (Neon raporu + GPT önceki kaynak incelemesi). 55 negatif testin geçmesi bu kusuru kapatmaz.
+
+- Önerilen çözüm (P2-H): değişken kabul taahhüt listesini `tanim.json` ve aday/koşucu hash alanından çıkar; sabit tanım ve koşucu kodu hash'i korunur, **tanim.json'ın ölçüm tanımı olarak hash'lenmesi kaldırılmaz**. İki ayrı katman: (A) gizli tohum paketi — önceden dondurulmuş örnekleme, snapshot, protokol tanımı hash'i, tohumlar/ayrıklık için zorunlu özel girdiler; aday SHA ve kendi commitment hash'i yok; (B) bağımsız koşu manifesti — dondurulmuş aday SHA, gerçek koşucu/analiz/fikstür/etkin girdi hash'leri ve A paketinin doğrulanmış commitment'i. Taahhüt kaydı aday ağacı dışında, muhafızın doğrulanabilir ve değiştirilmesine karşı korunan önceden yetkilendirilmiş kaydında. Koşucu ve bağımsız doğrulayıcı aynı doğrulanmış girdi baytlarını ve yetkili kayıt bağını kontrol eder; kullanıcı girdisi tek başına yetki sayılmaz.
+- Testler: açık/sentetik, gerçek holdout olmayan bir örnekle pozitif uçtan uca bağımsız kip testi (kabul kanıtı DEĞİL); yanlış taahhüt/aday/tanım/koşucu, kayıt yok/değişmiş, kapsam/çakışma, eksik/tekrar, kirli kaynak, resume bağları negatif testleri; önceki 55'i koru ve yeni kapsamla güncelle. Dondurulmuş tanım/adayla döngüsüz kurulum gösterilmeden hazır sayma. Örneklem ve kabul eşiklerini değiştirme.
+- Grok Build odaklı salt okunur teknik denetim/öneri ve test desteği verir; Opus yetkili B2 geliştirici olarak uygular. Grok'a kod yazma gerekiyorsa ayrı sınırlı kullanıcı yetkisi ve tek dosya sahibi. Opus kendi ilk H1 altyapısını veya düzeltmesini bağımsız kabul edemez; Grok kendi ürettiği düzeltmeye bağımsız hüküm veremez. Tasarım önerisi tek başına diskalifiye etmez; öneri beyan edilir ve kabul sabit ölçütler ile ham kanıta dayanır. Neon iki katmanlı H1 tasarımına katkısını beyan eder ve H1'de tek bağımsız onaylayıcı olmaz. Bağlayıcı teknik kontrol P9-D ortamındaki pozitif sentetik ve negatif testlerin yeniden üretimi, ardından yetkili gizli koşudur. Neon/GPT veya katkısı olmayan yetkili denetçi gerçek çapraz doğrulama yapar. Neon'un geçmiş H1 kararlarına/araçlarına dokunan kısım başka katkısız denetçiye. Yazarın geliştirici testi bağımsız onay değil.
+
+### Gizli holdout ve örnekleme
+
+H1 16×64=1.024 yörünge, 18 baskın günü, 16 blok ortalaması ve df15 Student-t %95 GA, REV02 bütün kapıları, kesinti/devam, negatif test ve bağımsız yeniden hesap korunur. §0 snapshot/Ö2 kararları yetkili kayıt veya kullanıcı tarafından ölçüm seçimi sonuçtan önce kesinleşmeli; açık prova sonuçları görüldüyse bunu beyan et, en iyi sonucu veren parametreyi seçme. 64 açık provası resmî kabul değildir; mevcut 000c82b altyapı provası nihai aday kanıtı değildir. Dondurulmuş geliştirici adayında 1.024 açık yörünge yeniden koşulur. 3/8 ön ek analizleri ancak snapshot kararı kaydedildikten sonra ve doğrulanmış ham kanıtla; parametre seçimi için sonuç açılmaz. Sv30/50/65 ve 65/180/365 defter, XP, uzmanlık oranı gibi ayrı kapılar H1 tek koşucusu dışında ayrıca doğrulanır.
+
+R28/R29 özgün taahhüt `ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75` korunur. Kapsamı, özgün serileştirme, kullanım geçmişi ve gerçek bayt bağı doğrulanmadan yeni biçime bağlandığı varsayılmaz. H1 ayrı yetkili taahhüt gerekirse muhafız ortamında yöntem kesinleşince, sonuç görülmeden kaydedilir. Gizli tohum kamuya açık hash'ten türetilmez. B6-Ara'da ve P8'de gizli holdout YOK. P9-D yalnız A→B aktarımı, dört denetim, düzeltmeler, geliştirici kapıları ve son dondurma sonrası. Yetkili salt okunur ortam, çıktı git dışında, muhafız ayrı; geliştiriciler gizli girdiyi görmez/istemez/üretmez; geçmiş erişim beyanı zorunlu. RC=0 hesap tamamlandı demektir; PASS ayrı. Açığa çıkan/kullanılan holdout ayar girdisi yapılamaz; etkilenmiş bağımsızlık kapsamı kaydedilir. Gerekli şart eksikse BLOCKED, final kabul yok. Kamuya yalnız güvenli özet/commitment/manifest, özel ham kanıt yetkili konumda.
+
+### P8 çapraz bağımsızlık matrisi
+
+Dört denetçi aynı temiz P7 SHA ve erişilebilir kanıt indeksiyle ayrı oturumlarda başlar. Önce geçmiş ve yeni katkılar beyan edilir, raporlar teslim edilene kadar birbirine gösterilmez. Aşağıdaki isimler odak/aday çapraz atamadır, koşulsuz üç imza veya oy çokluğu değildir; her bulguda gerçek katkı/erişim durumu belirleyicidir.
+
+| Alan | Ana denetçi ve çapraz kapsam |
+|---|---|
+| B2 savaş/ekonomi, Ö1/Ö2, Sv65, R28/R29 | Neon; Grok teknik yeniden üretim, GPT ürün/kanıt tutarlılığı. Opus geliştirici, kendi B2'sine bağımsız kabul yok. Neon kendi geçmiş entegrasyon/araçlarına hükmetmez. |
+| H1 altyapı/taahhüt | Neon ve katkısız GPT/Grok bileşen bazında; Opus geliştirici testi yapabilir, kendi H1 altyapısına bağımsız kabul veremez. Grok kod/düzeltme ürettiyse o bileşen başka katkısız denetçiye gider; yalnız teknik tavsiye beyan edilir. Neon tek H1 onaylayıcısı değildir; P9-D gerçek pozitif/negatif yeniden üretimi bağlayıcıdır. |
+| B3/V15, iki halk, TR/EN, dar/portrait, canlı durum, ses | Opus görsel/oynanış ana denetçisi; Neon/Grok hedefli çapraz denetim. Opus kendi B2/O-2/O-3/ses katkılarını, Neon kendi B3 katkılarını bağımsız onaylamaz. GPT/Gemini kendi V15 üretimine bağımsız hüküm vermez. |
+| A→B, ürün, köken, kapsam ve kapanış | GPT ana; kendi önerdiği aktarımı katkısız Neon/Grok doğrular. Batu geliştirici, kendi A/B seçiminde bağımsız hüküm yok. |
+| B4/B5, paket, manifest, geri kurulum | Grok ana; Neon/GPT/Opus yalnız katkısız alanlarda çapraz; kendi P0 makbuzu final kabul değildir. |
+
+Erişim yoksa adını yaz; gerçek koşuyu katkısız ve yeteneği doğrulanmış denetçiye kaydır. Hiçbir denetçi kendi yazdığı kodun, yaptığı kalibrasyonun, ürettiği varlığın veya uyguladığı düzeltmenin bağımsız onaylayıcısı değildir. Tasarım tavsiyesi, önceki danışmanlık hükmü veya ölçütlerin belgelenmesi beyan edilir ancak tek başına diskalifiye etmez; sabit eşikler, ham kanıt ve gerçek yeniden üretim esastır. Neon H1 tasarım tavsiyesini beyan eder ve tek H1 onaylayıcısı olmaz. Aynı kişinin yeni oturumu çatışmayı kaldırmaz. Dört ürün raporu ve ayrı gizli teknik koşu farklı iş; oy çokluğu zorunlu kapıyı kapatmaz. Çatışmasız doğrulayıcı bulunamazsa açık kalır, kullanıcı yetkilendirmesi gerekir. P8 SHA → bulgu ID → düzeltme commit → hedefli kanıt → final SHA. Tek liste, kör tekrar yok.
+
+Kalıcı teslim hedefi B6-Ara ve final için ayrı SHA/manifest ile erişim ve kapasite bakımından doğrulanır. Açık repo büyük arşiv deposu değildir; Drive 10 MB eski engeli çözülmüş sayılmaz. ZIP başına ≤30.000.000 bayt, tek mantıksal final, SHA-256 manifesti, gerçek temiz geri kurulum/erişim. Kaynak, Git bundle, özel oynanabilir Yapıt, skill/kurulum ve geri dönüş; kamuya oyun yayını ayrı kullanıcı yetkisi. B6-Ara paketleri final diye adlandırılmaz; final aynı nihai SHA'dan üretilir.
+
+### Risk sahipleri ve durma noktaları
+
+| Tetikleyici | Sorumlu | Bir sonraki işlem |
+|---|---|---|
+| Sarı, Opus veya Batu beklenmedik biçimde kota/erişim kaybeder | Kullanıcı ve devam edecek oturum | Son push edilmiş SHA, temiz/yarım iş listesi, kalıcı manifest ve ilk komutla PY. Geçici ortamda kalan işi teslim sayma; geçersiz hücreleri seçerek yeniden üret. Aynı alanda iki oturumun yazmasını engelle. |
+| Paket kaynağı ile çekim SHA’sı farklı; yanlış durumdan puan verilmiş | B3 sahibi | Ekran, referans ve etkin girdi bağını düzelt. Yanlış durumlu görüntünün puanını taşıma; doğru oyun yolundan etkilenen kanıtı yenile. |
+| V15, A paylaşımı veya H1 parametresi gecikir | İlgili sahip | Yalnız bağımlı ekranı/aktarımı/koşuyu açık tut. Ortak engelleri tek kısa karar kaydında topla. Dış danışman görüşü için rutin işi durdurma. |
+| Denetçi kendi alanının yazarıdır veya yürütme erişimi yoktur | Kullanıcı | §6’daki çapraz atamayı uygula, hedefli yeniden koşuyu doğrulanmış bağımsız ortama ver. Dört görüşün ve gizli teknik koşunun durumunu ayrı tut. |
+| P8 veya holdout sonrası ürün kaynağı değişir | Batu ve muhafız | Değişen etkin girdileri belirle. İlgili kanıtları güncelle ve yeni aday kimliğini kaydet. Açılmış holdout bağımsızlığının kaybolduğu kapsamda eski sonucu taşıma. |
+
+## 7. Her devir için zorunlu kayıt (gerçek envanter)
+
+Kısa SHA'lı devir belgesi; dal, tam commit, yapılmış/kalan görev, açık kapı, tekrarlanmayacak deney, komut/test/ham kanıt, sahiplik, erişim, paket durumu, geri dönüş, sonraki tek prompt ve gerçek kapasite. B2 kısa ek en çok yaklaşık 70–80 satır; tam devir yaklaşık 120 satır + bağlantılı makine okunur manifest/tablo. Gereken ayrıntı dış kanıt dosyalarına konur; satır hedefi kritik bilgiyi atma gerekçesi değildir. Gerçek kullanılan skill'lerin adı, sağlayıcısı, sürümü veya sabit commit SHA’sı, kaynak adresi, gereken izinleri, kurulum ve doğrulama komutları, gerçek araçlar/ortam; varsa zaten kurulu olanı doğrula, tekrar kurma. Var olmayan skill uydurma, sırf tahmini araç listesi hazırlama. Yeni oturum başlamadan önce yalnız gerekli eksikleri güvenilir kaynaklardan kurup doğrular. Gizli girdi/token/şifre yok. Geçici scratchpad dosyaları kalıcı teslim değildir. Erişilemeyen kanıt açık işaretlenir. A/B arşiv ve doğrulayıcı için de aynı disiplin.
+
+---
+
+# 8. GÖNDERİLECEK PROMPTLAR — koşula bağlı
+
+Kimlikler korunur; yürütme sırası P0 (bitti) → P2 (gönderildi) → şimdi P2-H/P-G; gerektiğinde P2-B; Sarı yanıtı sonrası P4/P5; P3 arşiv paralel olabilir; V15 listesinde P5-V → P7-A → P6a/b/c → P7 → P8 → P8-T → P9/P9-R → P9-D → P10. Tek ilgili mesajı gönder; köşeli alanlar doğrulanmış değerlerle doldurulur. Yetki gerektiren mesajlar otomatik gönderilmiş sayılmaz.
+
+## P0 — Grok Build erişim sınaması — TAMAMLANDI
+
+`57b04f14297ac4a2966186547ca8a80b53b74eb1`, temiz checkout, Node v22.23.3, 491/511, RC=0 (kullanıcı aktardığı P0 raporu). Yeniden gönderme. P8'de gerçek final aday ve ortam doğrulanır.
+
+## P1 — Sarı B2 devir eki — MEVCUT
+
+B2_DEVIR_TESLIM.md ve Opus YETKI_KAYDI mevcut. Ayrı devir araştırması açma. B-1 yetki atfını Sarı ortak protokol §5'e eklesin; yalnız eksik zorunlu bilgi varsa kısa ek.
+
+## P2 — Opus 5.5 Medium B2 — GÖNDERİLDİ, tekrarlama
+
+```text
+Sen Opus 5.5 Medium, B2 yürütücüsüsün. Repo https://github.com/fatihkurnzz/korant-online-v51-team-b. Mevcut dalın claude/opus-55-developer-prep-5qkdws, son doğrulanan 4ac0ebf61fecfec8ba9d15465ea85a311af673a3; daha yeni geçerli checkpoint varsa ondan devam et. 57b04f1 yalnız başlangıç tabanıdır; sıfırlama yok. docs/B_KOORDINASYON/B2_DEVIR_TESLIM.md, B2_KARAR_REV02.md, B2_KARAR_KAYDI.md, kanit_fable2/DEVAM.md, YETKI_KAYDI.md ve mevcut kanıtlar bağlayıcı. H1 altyapısı/negatifler/açık prova; Sv65 tek yuva, artı tavanı; Ö1 v93, Ö2 sürümlü kit, birleşik kalibrasyon, ayrı özgün R28/R29 ve geliştirici kapıları, gerçek PostgreSQL RC=0 sıfır atlama, 1024 eski replay, paket tazeliği. Yapılmış geçerli işi tekrar etme. Açık snapshot/Ö2/holdout kararlarını tahmin etme; bağımlı kapıyı açık tut, diğer işleri sürdür. Ö3 teşhis dışında yok; REV02 eşikleri ve fikstürler değişmez. H1 döngüsel taahhüt kusuru P2-H ile hedefli ele alınır. B2 sahibi shared/, combat.js, world.js, ilgili sunucu/B2 test ve koşucuları; Sarı'nın UI, CSS, görsel, ses ve animasyonlarına dokunma. Ortak dosya taleplerini kayıtlı sözleşmeyle; O-2/O-3 mevcut, O-1 Sarı, O-4 sunucu RED. Ortak protokol sahibi Sarı, B-1 atfı bekliyor. Üretilmiş paket commit'lerini kaynak birleştirmesine taşıma. Kanıtlar kanit_fable2/; aday SHA, komut, ham manifest, etkili girdi eşitliği, açık kapı ve entegrasyon sözleşmesi. Üç karşılaştırılabilir sonuçsuz turda kör tekrar yok; %70 kota checkpoint. Çözülemediği konuları B2_BATU_DEVIR.md (neden, deney, ham veri, SHA, sonraki komut) ile teslim et. Batu ancak açık yetkiyle devralır. B0/B1, A arşivi, gizli holdout ve nihai kabul kapsam dışı.
+```
+
+## P2-H — Opus Medium'a hedefli H1 teknik ek (şimdi gönderilecek)
+
+```text
+Mevcut B2 işini yeniden başlatma. H1 koşucu/bağımsız doğrulayıcıdaki üçlü döngüsel hash bağımlılığını incele: girdi hash'i tanim.json kabul_taahhutleri içinde, girdi tanim hash'i, koşucu kimliği ve aday SHA içeriyor. §6 iki katman önerisini uygula: değişken taahhüt kaydı aday ağacının dışında doğrulanabilir yetkili kayıt; sabit ölçüm tanımı/koşucu hash'leri korunur; önceden taahhütlü gizli paket aday SHA içermez; bağımsız koşu manifesti gerçek aday/koşucu/analiz/fikstür/etkin girdi hash'leri ve paket commitment'ini ayrı bağlar. Yetkili muhafız doğrulaması olmadan fail-closed. Gerçek gizli girdi yok. Sentetik açık pozitif uçtan uca kip testi ve geniş negatif kontroller (önceki 55 dahil), kesinti/devam; testler kabul kanıtı değil. Var olan R28/R29 commitment'ine dokunma. Snapshot ve Ö2 resmî kararları açık. Snapshot analiz sonuçlarını seçim öncesi açma; EKONOMI_65.mjs Köz geri beslemesini kaynak ve hedefli testle doğrula, 64 önerisinin varsayımını raporla. 000c82b açık koşusu yalnız altyapı provası; ham kanıtı sakla, dondurulmuş adayda tam 1024 açık koşuyu yenile. Sv65 çözülmezse B2_BATU_DEVIR.md; A kodu aktarımı yok. combat.js B3 talepleri O-x tek sahip sözleşmesiyle. Düzeltme SHA, komutlar, kapsam ve ham test kanıtı bırak; kendi H1 koduna bağımsız kabul verme. Grok/katkısız denetçi çapraz kontrol eder. Diğer B2 işlerini sürdür.
+```
+
+## P-G — Grok Build'e hedefli teknik destek (şimdi gönderilecek)
+
+```text
+Doğrudan Grok Build, P0 tamamlandı. Yetkili repo ve güncel Opus SHA [SHA] üzerinden salt okunur H1 denetimi yap. REV03 §6'daki üç döngüsel hash bağını, dış doğrulanabilir commitment kaydını, pozitif sentetik kabul kipini, negatif testleri, etkin girdi/fail-closed/ayrıklık/resume ve gizlilik sınırlarını kontrol et. Gerçek gizli girdi veya taahhüt üretme/isteme; kod değiştirme, push etme. Her bulguya dosya/komut/kanıt ve öneri ver; Opus tek B2 dosya sahibi olarak düzeltir. Düzeltme commit’i varsa gerçek sentetik pozitif/negatif testleri temiz checkout’ta yeniden koş; yoksa kusuru ve beklenen kontrol listesini raporla, düzeltilmiş gibi gösterme. Tavsiyelerini beyan et; kendi ürettiğin kod veya uyguladığın düzeltmeye bağımsız kabul verme. Erişemediğin testi açık bildir. Genel yeniden planlama veya tam test matrisi yok.
+```
+
+## P2-B — Batu'ya yalnız çözülemeyen B2 devri (açık kullanıcı yetkisi)
+
+```text
+Opus'un B2_BATU_DEVIR.md [SHA/YOL] ve geçerli son dal/SHA [SHA] üzerinden yalnız [DEVREDİLEN GÖREVLER] için B2 geliştirme yetkisi veriyorum. Opus bu dosya/görev kapsamına artık yazmayacak; diğer alanların tek sahipliğini kayıtla. Tam B entegratörü değilsin, P5 ayrı. A kaynaklarına dokunma, A→B kıyası/aktarımı B6-Ara sonrasına. Özgün REV02 eşikleri, kanıtlar, gerçek test/PG/replay, H1 fail-closed ve gizli girdi yasağı korunur. Başarısız deneyleri tekrarlama. Çözümsüz kapıyı kanıtla açık bırak; son aday ve ham kanıtı yetkili entegratöre teslim et. %70 kullanımda güvenli checkpoint.
+```
+
+## P3 — Batu'ya A sürümünün korunması ve izinli ortak repo aktarımı
+**Opus B2 çalışmasını durdurmadan, kaynak erişimi ve paylaşım kapsamı doğrulandığında; P6 öncesi yalnız arşiv.**
+
+```text
+Mevcut A ekibi kaynaklarını değiştirmeden özgün SHA/ağaç/manifest ile mevcut yetkili konumunda sabitle. Ortak depo herkese açık; izin kapsamı [KAYNAK/VARLIK/KANIT/GEÇMİŞ], yazma erişimi [YETKİ] doğrulanmadan push yapma. Token, .env, şifre, gizli tohum, kişisel veri, özel/üçüncü taraf varlık ve lisans, büyük dosya ile gönderilecek geçmişi tara. Varsayılan izinli kaynakların temiz, geçmişsiz snapshot'ı + özgün SHA ve ağaç/hash bağı; özgün geçmiş yalnız ayrıca yetkili ve taranmışsa. ZIP/bundle/geçici büyük ikili arşivi açık dala yükleme; gerekli izinli oyun varlıklarını koru. Kendi oturumunda izin verilen A olarak tanımlı ayrı dalı kullan (team-a/snapshot-* ancak mümkünse); B2/B3 veya main'e yazma/force push yapma. A_SNAPSHOT.md ile gerçek dal, SHA, arşiv manifesti, test durumu/açık kusur, kapsam ve erişim kanıtını bildir. Özel kaynaklar güvenli kalıcı yerde korunur. Yetki veya erişim yoksa A arşivini özel sabit SHA ile bırak; Opus B2 çalışmasına devam eder. Bu arşiv işlemidir, A→B entegrasyon yetkisi değildir.
+```
+
+## P4 — Sarı'ya %70 kullanımda TEK TAM DEVİR
+**Sarı %70'e ulaştığında veya kullanıcı bu devri açıkça istediğinde. P1 yapılmadıysa B2 eki bu kayda dahil; ayrı ikinci rapor yok.**
+
+```text
+Sarı Fable, güvenli kayıt noktasında dur. Kalan B ekibi çalışmalarını Batu'ya devredeceğiz. Opus B2 devir kayıtlarına ve güncel SHA'ya atıf ver; Opus'un yetkili dalını sıfırlama veya onun adına yazma. B-1 §5 yetki atfını kaydet. B2 bölümünde geçerli checkpoint, açık kapılar ve sahiplik; gereksiz ikinci rapor yok. B3 için son temiz kaynak SHA/dal, beş grubun tamam/yarım durumu, 108 ID'nin puan/ret/doğru durum ve ilk turdaki 13 ve güncel kalan yanlış durumların UI/shared/test ayrımı, mevcut grafiklerle kalan işler ve kısmi olsa bile tek V15 ihtiyaç listesi, B4/B5/B6 kalan kapıları, paket tazeliği durumunu kaydet. Kalıcı çekim/çift üretim betiği, ekran/ref/çözünürlük/dil/durum ve SHA-256 manifestini GitHub'a yetkili kapsamda koy; büyük/özel ham kanıtların doğrulanmış özel kalıcı konumunu yaz. Geçici scratchpad kanıtı teslim sayma; eksik görüntüyü açık işaretle. B0/B1 kapalı. Gerçek kullanılan skill adı/sürümü/kaynağı/kurulum/doğrulama komutu, araç ve ortam, ilk devam komutu, erişim engeli, açık kullanıcı kararları ve geri dönüş yolu zorunlu. Gizli girdi/token koyma. Yaklaşık 120 satırlık kısa ana belge + makine okunur manifest ve SHA'lı atıf; geçmişi yeniden anlatma. GitHub'da yetkili dalına checkpoint ve devir belgesi gönder. Yeni geliştirme açma; dal/tam SHA/belge/eksik/limit ve Batu'nun tek başlangıç promptunu bildir. Tam yetki ancak kullanıcı P5'i verince geçer; o anda Sarı yazmayı bırakır.
+```
+
+## P5 — Batu'ya tam B ekibi yetkisi ve B geliştirici adayı
+**P4 kaydı ve kullanıcı açık tam devir yetkisinden sonra; B2 veya A arşivi henüz bitmemiş olabilir.**
+
+```text
+Sana B ekibinin tam geliştirme ve tek entegrasyon yetkisini veriyorum. Sarı'nın dondurulmuş B3 SHA/dalı [SHA/DAL], B_TAM_DEVIR.md [SHA/YOL], Opus B2 son checkpoint'i veya donmuş aday [SHA/DURUM] ve varsa Batu'ya devredilmiş B2 kapsamı [KAPSAM], varsa A arşivin [SHA/YOL/DURUM]. Sarı artık yazmayacak. A arşivi yok diye B'yi durdurma. Gerçek skill ve ortam kayıtlarını doğrula, gerekli eksikleri kur. B2'yi baştan yapma. Opus aktifse onun B2 sahipliğini koru; yalnız açık kullanıcı devriyle devralınan B2 görevlerini tamamla. Opus devrettiği alana yazmaz. B3 kaynak adayını koruyarak B2 kaynak commit'lerini geçici entegrasyon/test dalında merge et (rebase ile kanıt SHA'larını değiştirme); üretilmiş paket commit'lerini kaynak birleştirmesine taşıma. Birleşik kaynaklardan paket üret, ≤511 sınırını ve etkin simülasyon girdi eşitliğini doğrula; değişen kanıtlar ve zorunlu birleşik koşular yenilensin. B2 teknik kabulü öncesinde birleşik dal yalnız TEST_ADAYI; B3 üretim entegrasyonu/kapanışı ilan etme. Etkilenen savaş, Örs, Meydan, Rehber, FX/ses ekranlarında hedefli regresyon yap.
+Sarı'nın yarım B3 işlerini ve ilk turdaki 13 yanlış durumdan güncel kalanları tamamla. combat.js sahibi Opus aktifken Opus olarak kalır; B2 teslimi veya açık P2-B yetkisiyle Batu'ya geçer; sahipliği protokolde yazılı belirle, A/V taleplerini O-x üzerinden yönet. V15 ihtiyaçlarını kullanıcı/GPT'ye ver; yeni özel grafik üretme. Onaylı V15 gelince uygula, eski kullanılmayan varlığı ancak güvenle doğrulanırsa temizle; dosya bütçesi ve özgün kimliği koru. V15'e bağlı açıkları açık tut, beklerken izinli B4/B5 hazırlığı yap; resmî faz kapıları değişmez. 6→46→56, 108 doğru durum, rubrik, TR/EN ve çözünürlük/44px/0 kritik, 115 A/V ve diğer kapıları koru. B2/B3/V15 geliştirici adayını ve açık kapıları sabitle; bağımsız kabul henüz değil. P7-A ile önce oynanabilirlik provası ve B4→B5→B6-Ara geliştirici teslimini tamamla; A kıyası ancak B6-Ara sonrası. %70 kullanımda veya Durak A'da gerçek kapasiteyi bildir, gerekirse tek devir kaydı; kullanıcı yetki kararı olmadan yeni entegratör yaratma. A'yı toplu merge etme; B0/B1 kapalı, gizli holdout yok.
+```
+
+**P5 ek kaydı (06.12.2026 — uygulandı):** Kullanıcı açık P5 başlangıç mesajıyla "Batu Fable tek P5 devir ve devam belgesi" ekini (Neon High + Grok Build devir denetimleri birleşimi; yalnız devir ve iş sırasını netleştirir, teknik eşik değiştirmez) yürürlüğe koydu. Sabit kayıtlar: Sarı B3 checkpoint `4aa1993d30dbdf68185f1d814609cbcabba74e9a`, Opus B2 `c534283b1ec0e4ac766f598034386814363a60fe` (ek tarihindeki baş), koordinasyon `92381c1a5006abfd0b391b7d8205cd2295f881a0`. Batu tek B ana entegratörü ve B3 geliştiricisi; Sarı artık yazmıyor; Opus Medium B2 sahibi olarak ayrı dalda sürer; **P2-B verilmedi**. Yeni yetkili B dalı `team-b/batu-devam` (`4aa1993` tabanlı). **Erken B2 merge ertelendi:** yukarıdaki istemdeki "B2 kaynak commit'lerini geçici entegrasyon/test dalında merge et" cümlesi bu ekle ertelenmiştir; Batu önce B3/V15 işine başlar, Opus'un donmuş adayı ve tam teslimi (güncel `DEVAM.md`, etkin girdi manifesti, ham kanıt, regresyon, açık kusur/devir, sahiplik) gelmeden hareketli B2 dalı birleştirilmez; teslimde baş/merge-base/dosya farkı ve etkin girdi kesişimi yeniden ölçülür, çakışmada yazılı tek sahiplik ve elle çözüm. Tek dosya sahipliği: [PROTOKOL.md §6](PROTOKOL.md). Teknik [B2 REV02](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/57b04f14297ac4a2966186547ca8a80b53b74eb1/docs/B_KOORDINASYON/B2_KARAR_REV02.md) değişmez.
+
+## P5-V — V15 üretimi; liste hazır olur olmaz GPT 6.2’ye
+
+```text
+Sarı veya devirden sonra Batu tarafından dondurulan [B SHA + V15 LİSTE BAĞLANTISI] ile P35, V13 ve V14 kimliklerini doğrula. Mevcut varlıkla çözülen kayıtları ele. Her istek için tek varlık ID, gerçek ekran/durum ve referans çifti, iki halk varyantı, gerekli boyut/format/şeffaflık, atlas veya hareket gereksinimi ve bütçe belirt. Yalnız onaylı listeyi üret; aynı varlığı iki kez üretme. Gemini gerekiyorsa aşağıdaki mesajla ayrık ID’leri kullanıcı üzerinden ilet. Kaynak/kullanım hakkı, dosya/atlas eşlemesi, bayt, SHA-256 ve örnek görünüm içeren tek V15 manifestiyle yetkili özel konumda teslim et. B deposuna yazma. Entegratör, doğru gerçek sahnelerde güncel puanlama ve 511 kontrolünü yapacak; sanat teslimi ekran kabulü değildir.
+```
+
+**Gerekirse kullanıcı → Gemini, GPT 6.2’nin ayırdığı alt liste için:**
+
+```text
+V15 desteği: yalnız [VARLIK ID’LERİ], [P35 REFERANSLARI], [FORMAT/BOYUT] ve [YETKİLİ HEDEF] kapsamında üret. Elentha/Kragmir kimlikleri ile özgün tasarıma uy. Her çıktının ID, kaynak/kullanım bilgisi, ölçü, bayt ve SHA-256 kaydını GPT 6.2’nin birleşik manifestine geri ver. Yeni istek veya repo değişikliği açma.
+```
+
+## P7-A — Yetkili B entegratörüne B6-Ara geliştirme teslimi (P6'dan önce)
+
+```text
+B2+B3+V15 birleşik geliştirici adayında önce iki halkın gerçek oynanabilirlik provasını yap. Sonra resmî B4 performans → B5 özel Yapıt → B6-Ara geliştirme teslimi hazırlığı. REV02 bütün geliştirici kapıları, 108 ayrı ≥85 ve ≥90 hedefi, 6→46→56, TR/EN/çözünürlük/44px, doğru durum/0 kritik, 115 A/V, 511, paket tazeliği, gerçek PG RC=0 sıfır atlama, 1024 replay, iki halk rota/sandbox, performans ve özel erişim kanıtları. H7 fiziksel cihaz kapsam dışı. Gerekli açık kusurları tamamla; Sv65 gibi açık zorunlu geliştirici kapıyı başarılı gösterme. Bağımsız holdout HARİÇ; B2 bağımsız kapısı açıkken resmî üretim kabulü yok. B6-Ara kaynak SHA, özel oynanabilir sürüm, kanıt/ham manifest ve geri kurulum; ZIP ≤30.000.000 bayt. A kaynaklarından hiçbir aktarım yapma. B geliştirici işleri tamamlanınca sabit B6-Ara SHA bildir. Sv65 veya başka zorunlu kapı çözülemezse §3 kullanıcı karar noktasına başvur; şerhli teslim ve P6 ancak açık kullanıcı onayıyla, FAIL/BLOCKED korunarak mümkündür. Salt okunur açık B2 teşhisi dışında erken A kıyası yok; erken kod/varlık aktarımı kesinlikle yok. Gizli holdout yok, kamuya yayın yok, final kabul yok.
+```
+
+## P6a — Yetkili entegratöre (Batu devraldıysa Batu) A/B kıyası ve seçici A→B aktarımı
+**A sabit SHA ve B6-Ara geliştirme teslimi tamamlandığında. İlk tur yalnız kıyas; ardından kullanıcı kapsam yetkisi.**
+
+```text
+A arşivi [A SHA/YOL] ve B6-Ara geliştirme teslimi [B SHA] karşılaştır. B tek ana hat. A'nın yazarı olduğun için kendi A çalışmana aynı teknik/ürün ölçütlerini uygula. A'da gerçek B kusurunu veya ölçülmüş eksiği gideren adayları seç; her dosyayı gereksiz raporlama. Mekanik/denge, ekonomi, PvE/PvP, içerik, P35/UI, ses/animasyon, performans, güvenlik, replay/veri, TR/EN ve paketleme kanıtlarına bak. Tablo: aday ID | kaynak SHA/dosya | somut B eksiği | A/B karşılaştırılabilir kanıt | yarar/yan etki | geçersiz kılınacak kanıt ve yeniden test maliyeti | hedefli test | geri dönüş | AL/ALMA/ARAŞTIR. Kapanmış B2 matematiğini veya B3 108 ekran rubriğini/kanıtını bozacak aktarım varsayılan ALMA; yalnız kanıtlı açık B kusuru veya ortogonal iyileştirme, etkili girdiler ve yeniden test maliyetiyle değerlendir; eşikler sabit. A'dan hiçbir parça alınmaması geçerli sonuç. Önce öneri listesini teslim et; AL örneklerinin çapraz danışman incelemesine izin ver. Öneri listesiyle dur; aktarım yetkisi P6c ile gelir.
+```
+
+## P6b — Kullanıcı → Neon, Batu’nun AL önerilerini çapraz örnekleme
+
+```text
+[A SHA], [B SHA] ve [AKTARIM ÖNERİ LİSTESİ] için yüksek etkili AL maddelerinde karşılaştırmanın aynı koşullarda yapıldığını, kaynak hakkını, yararı ve geçersizleşecek kanıtları kontrol et. Kendi geçmiş katkınla çakışan maddeyi işaretle; kullanıcı o maddeyi P0 erişimi uygun Grok’a aynı mesajla devreder. Kod veya aday değiştirme. Kanıtlı AL/ALMA ve belirsiz ID’leri tek kısa listeyle kullanıcıya ver. Bu görüşünü P8’de beyan et; tasarım tavsiyesi tek başına diskalifiye etmez. Kendi uyguladığın kod/kalibrasyon/varlık/düzeltmeye bağımsız hüküm verme; önerinin ham kanıtı gerektiğinde başka denetçiyle çapraz kontrol edilir.
+```
+
+## P6c — Kullanıcı → yetkili entegratör, yalnız kapsam kararı sonrasında
+
+```text
+Onaylanan aktarım ID’leri [LİSTE veya BOŞ]. B’yi taban al; her onaylı parçayı ayrı geri alınabilir commit’te taşı. Kaynak A SHA/dosya, B kusuru, bağımlılık, izin, test ve geri dönüşü manifestte eşle. Değişen etkin girdileri doğrula. A’yı topluca merge etme. Liste boşsa B referans SHA’sını koru ve P7’ye geç. Nihai birleşik aday SHA’sını bildir.
+```
+
+## P7 — Yetkili entegratöre dört AI denetimine hazır aday
+**B6-Ara ve P6 onaylı aktarımı tamamlandıktan sonra; dört denetçiye tek temiz SHA.**
+
+```text
+B6-Ara tabanlı birleşik adayda A→B sonrası değişen etkin girdileri belirle; etkilenen B4/B5/B6 kanıtlarını ve zorunlu birleşik kontrolleri yenile. B6-Ara kapılarını geriye dönük başarılı ilan etme; bağımsız son kabul P9-D/P10. Güncel paket ve ≤511, gerçek PG sıfır atlamalı tam regresyon, 1.024 eski replay, R28/R29/H1 geliştirici kapıları, TR/EN, 108 P35 doğru durum ve A/V, güvenlik, ekonomi, iki halkın sandbox/rota kanıtı, performans ortamı ve canlı Yapıt erişim şerhini raporla. H-7 fiziksel cihaz KAPSAM_DISI. Teknik kabulü geçmeyen fazı test adayı/hazırlık olarak açık yaz. A→B manifesti, kapanış matrisi, test komutları, ham manifest, gerçek kanıt erişimi ve açık kusurları tek temiz SHA'ya bağla. Dört denetçiye aynı aday verilecek. Henüz gizli holdout veya final kabul/yayın yok. Durak B'de gerçek limitini bildir; %70 veya üstünde devir kaydı ve kapasite kararı, aksi halde yetkili görevine devam.
+```
+
+## P8 — Kullanıcı → dört denetçi, ayrı ve eşzamanlı
+
+Her alıcıya aşağıdaki ortak mesajı ve hemen altındaki kendisine ait tek odak satırını gönder. Köşeli alanlar P7 tesliminden gelir. Kendi katkısı başka bir denetçiye atanan kişi, o bulguda ilk bağımsız hükmü vermez.
+
+```text
+Korant Online V51 bağımsız ürün denetimi. Temiz aday [TAM SHA], izinli depo [URL], A→B manifesti [YOL], teknik kapılar ve ham kanıt indeksi [YOL]. Bu mesajla birlikte verilen odakta V5-FABLE ve teknik B2 REV02’ye göre incele. Önce geçmiş katkı ve yeteneklerini bildir. Yalnız kapsamındaki hedefli kontrolleri yerel/izole ortamında yürüt. Okunan kayıt, yeniden çalıştırılan test ve erişilemeyen kontrolü ayır. Diğer raporları isteme; geliştiriciye veya GitHub’a yazma; holdout isteme. Her bulgu için benzersiz ID, önem P0–P3, aday ve dosya/kanıt, beklenen ve gözlenen davranış, tekrar komutu, önerilen düzeltme ve doğrulama ver. Sonunda uygun / şartlı uygun / ret, açık kapılar ve bağımsız hüküm veremediğin alanları bildir. Kendi yazdığın kod, kalibrasyon, varlık veya uyguladığın düzeltmeye bağımsız kabul verme. Tasarım tavsiyesi ve önceki danışmanlık hükümlerini beyan et; bunlar tek başına diskalifiye etmez. Sabit ölçüt ve ham kanıt esas; Neon H1 için tek onaylayıcı olamaz.
+```
+
+- **GPT 6.2’ye ekle:** “A→B kökeni ve kararları, ürün kuralları, iki halkın kullanıcı rotası ve kapanış tutarlılığına bak. Kendi V15/P35 katkılarını Opus’a bırak.”
+- **Neon’a ekle:** “Ö1, Ö2, R28/R29, H1/Sv65, PG ve replay kanıtlarını hedefli denetle. P6b’de bizzat önerdiğin aktarım ve geçmişte yaptığın B3/koordinasyon alanlarını bildir; onların son kontrolü ilgisiz denetçiye gider.”
+- **Opus’a ekle:** “Gerçek B3 durumu ve ekran/rubrik örnekleri, iki halk, TR/EN, dar/portrait, V15 ve özel Yapıt rotalarını incele. Kendi tüm B2/Ö1/Ö2/H1/Sv65/O-2/O-3, artımlı kalibrasyon ve ses katkılarını bağımsız hüküm kapsamı dışında işaretle.”
+- **Grok Build’a ekle:** “P0 makbuzuna ve varsa P-G desteğine ek olarak bu adayın gerçek checkout ve komut çıktısını bildir. Paket tazeliği/511, manifest ve temiz geri kurulum, B4/B5, açık H1 provası ile kanıt/taahhüt bağının teknik tasarımını denetle. Gerçek gizli girdi kullanma. Yürütülemeyen testi adıyla kaydet. H1/test tavsiyelerini beyan et; kendi kod veya düzeltme katkına bağımsız kabul verme.”
+
+## P8-T — Kullanıcı → GPT 6.2, dört rapor tesliminden sonra
+
+```text
+[Aday SHA] üzerindeki dört ayrı rapor [LİNKLER] için tek bulgu matrisi hazırla. Yinelenenleri tek ID altında kaynaklarıyla birleştir; farklı sonuçları ham kanıtla yan yana koy. Kendi raporuna üstünlük verme. Kritik çelişkiyi katkısı olmayan denetçiye yalnız hedefli tekrar için yönlendir. Her kayıtta yetkili geliştirici/entegratör, bağımsız yeniden doğrulayıcı, beklenen kanıt ve açık karar alanı olsun. Zorunlu kapı ihlalini oy çokluğuyla kapatma. Onaylı ölçüleri değiştirmeden P9’a girecek tek listeyi ver.
+```
+
+
+## P9 — Yetkili entegratöre son düzeltme ve teslim hazırlığı
+**Dört raporun birleşik bulgu listesi hazır olduğunda. Rutin izinli düzeltmeler ayrı onay beklemez; kullanıcı yetki/ürün/ölçüm değişikliği gerekiyorsa yalnız ilgili karar.**
+
+```text
+Dört denetim raporunun tekleştirilmiş bulgu listesi [SHA/YOL], P8 aday SHA [SHA] esas. Kusurları öncelik sırasıyla düzelt, yeni kapsam açma. Kapanış matrisinde P8 SHA → bulgu ID → düzeltme commit'i → hedefli doğrulama kanıtı → final SHA zincirini kur. Kritik etkilenen bulgular yeni adayda çapraz doğrulansın; dört tam denetimi körlemesine yeniden yapma. B2 geliştirici kapıları, B3 rubriği ve resmî B4→B5→B6 kontrolleri, gerçek PG RC=0 0 atlama, 1.024 replay, paket tazeliği ve ≤511 güncel adayda doğrulansın; yalnız bütün etkin girdileri eşit geçmiş kanıtı devral. Son aday ve koşucu, yöntem/örnekleme (NT/snapshot), fikstür, analiz ve etkin girdi hash'lerini dondur; H1 dış taahhüt kaydı ile iki katmanlı bağın döngüsüz ve pozitif sentetik testle doğrulandığını kontrol et; bağımsız holdout ayrı yetkili ortamda P9-D ile yapılacak. Gizli girdi görme. Taahhüt veya bağımsız ortam eksikse BLOCKED yaz, diğer izinli hazırlıkları sürdür, nihai kabul ilan etme. Final kaynak/özel Yapıt/Git bundle/ZIP parçaları/manifest, kurulum-gerçek skill kaydı ve kapanış matrisi aynı son SHA'dan üretilmeli. Hedef [YETKİLİ DAL], özel kalıcı teslim [HEDEF] erişim ve kapasite doğrulanmadan hazır sayma. ZIP başına ≤30.000.000 bayt; tek mantıksal final ve SHA-256 manifesti. Erişilebilir parçaları boyut/hash/yeniden kurulumla doğrula. Sadece manifest veya geçici arşiv final değildir. Bağımsız kabul geçmeden, açık zorunlu kapı varken anahtar teslim başarılı deme. Kamuya yayın ayrı kullanıcı kararı. %70 kullanımda kayıt ve yedek devir hazırlığı.
+```
+
+## P9-R — Kullanıcı → bulgunun bağımsız doğrulayıcısı, düzeltmeden sonra
+
+```text
+[ÖNCEKİ SHA/BULGU ID] için [DÜZELTME COMMIT’İ] ile [SON ADAY SHA] arasındaki değişikliği ve [HEDEFLİ KANIT]ı doğrula. Etkilenen davranışı yeniden ölç, önceki ve sonraki sonucu kaydet. Başarılı, açık veya erişim nedeniyle doğrulanamadı hükmünü kapanış matrisine ilet. Kaynak değiştirme; ilgisiz tam denetimi veya holdout’u tekrarlama.
+```
+
+## P9-D — Ayrı yetkili doğrulama ortamına teknik koşu (dört denetçiden ayrı iş)
+**Yalnız geliştirici kapıları geçtiğinde, son düzeltmeler bitip aday ve yöntem donduğunda, kullanıcı muhafaza/ortamı yetkilendirdiğinde.**
+
+```text
+Sen bağımsız teknik doğrulama ortamısın; geliştirici bağlamını veya gizli girdileri Sarı/Batu'ya taşıma. Yetkili salt okunur final SHA [SHA], koşucu/ölçüm/analiz/fikstür hash'leri [MANIFEST], aday dışı önceden yetkilendirilmiş commitment kaydı ve özel girdi [yalnız izole ortamda çözümlenen yetkili yerel başvuru; mesaja gizli değer koyma]; gizli paket ve aday/koşucu bağını ayrı manifestte doğrula ile çalış. Mevcut R28/R29 taahhüdü ve ayrı H1 kapsamının gerçek bayt/girdi bağı, önceden dondurulmuş NT ve snapshot, gizlilik ve kullanılmamış kapsam doğrulanmadan çalışmaya hazır/kabul yazma. Gizli koşudan önce gerçek tohum kullanmadan pozitif sentetik kip ve negatif kontrol testlerini temiz ortamda yeniden üret; başarısızsa BLOCKED. R28/R29 ayrı özgün 54×200 ve H1 16×64 tam doğrulama, bütün bağlayıcı kapılar; ham hash, 18 gün/satır ve benzersiz yörünge, blok t güven aralığı, eksik/tekrarlı/veri bağı doğrulaması. Girdi/aday/koşucu hatasında fail-closed. Kabul sonucunu geliştirme için ayar girdisine dönüştürme. Kamuya yalnız güvenli sonuç/commitment/manifest; ham kanıt yetkili özel hedefte. Gizli tohum, yeniden türetilebilir bilgi ve özel veriyi Git/Drive/devir belgesine koyma. RC=0 hesap tamamlandı demektir, kapı geçişi ayrıca. Son SHA ile kanıt bağı, gerçek komut/ortam, açık kapılar ve PASS/FAIL/BLOCKED durumlarını bildir. Kaynak değişikliği yapma.
+```
+
+## P10 — Yetkili entegratöre B6-Final nihai kapanış (koşullar gerçekten sağlandığında)
+
+```text
+B6-Final: son dondurulmuş B tabanlı birleşik aday [SHA], B6-Ara SHA ve A→B manifesti, dört denetim bulgu kapanış matrisi, B4/B5/B6 ve bağımsız doğrulama sonuçlarını birlikte doğrula. Açık zorunlu kapı varsa final kabul verme; ara teslim olarak açık şerhle bildir. Hepsi geçtiyse aynı SHA'dan özel oynanabilir oyun, kaynak/Git bundle, yeniden üretim/kurulum komutları, gerçek skill kaydı, ZIP parçaları (her biri ≤30.000.000 bayt) ve tek SHA-256 manifesti, performans/lisans/kapsam dışı şerhler, nihai kapanış matrisi ve geri dönüş yöntemi teslim et. Kalıcı hedefe erişimi ve tüm dosyaların hash'ini doğrula. Yetkili nihai dalı kullanıcı kararına göre güncelle; force push/kamusal oyun yayını yok. B ana hattır, A arşivi referans olarak korunur. Yalnız kanıtla desteklenen kabul durumunu bildir.
+```
+
+---
+
+## PY — Kullanıcı → yetkilendirilen yedek oturum (Sarı / Opus / Batu), yalnız kapasite devri gerekirse
+
+```text
+[ÖNCEKİ SORUMLU] güvenli kaydını bıraktı ve devredilen alanda yazmayı durdurdu. Yetkin [B2 YÜRÜTÜCÜSÜ veya TEK B ENTEGRATÖRÜ]. [DAL/TAM SHA], [DEVİR KAYDI], [HAM MANİFEST], [AÇIK KAPILAR] üzerinden önce kaynağı, kalıcı kanıtı ve gerçek araç/skill sürümlerini doğrula. Kayıttaki ilk devam komutunu uygula. Bitmiş araştırmayı ve geçerli kanıtı yeniden üretme. Yetki dışı alanları değiştirme; gizli girdi isteme. Geri yüklenemeyen kanıtı veya açık kararı adıyla kaydet ve izinli diğer işlere devam et.
+```
+
+## 9. Açık kararların uygulanması ve geçiş kuralı
+
+§0 karar kutusu yetkili kayıt veya kullanıcı kararıyla güncellenir; ölçüm kararını sonuçtan sonra seçme. P2'nin tamamını yeniden gönderme. P7-A B6-Ara geliştirici teslimi P6'dan önce; P7 birleşik aday P6'dan sonra. B2 bağımsız kapısı açıkken B3/B4/B5/B6 için resmî üretim kabulü yok; B6-Ara bir geliştirici teslimi ve holdout hariç kanıt paketidir. P9-D geçince P10'da aynı temiz SHA üzerinde bağımlı kapılar B2 → B3 → B4 → B5 → B6-Final sırasıyla kapanır. Aday değiştiğinde etkin girdi eşitliği ve etkilenen kanıtlar doğrulanır. Sırf statü değişti diye aynı testi tekrar etme. %70 kullanım veya gerçek erişim engelinde güvenli checkpoint; kullanıcı yetkisi olmadan tam devir yok.
+
+## 10. Nihai kabul ve teslim kontrol listesi
+
+Yetkili entegratör her madde için kapsam, aday SHA, ham manifest ve hüküm kaydeder. PASS, FAIL, BLOCKED ve kapsam dışı ayrı tutulur. Testin tamamlanması ve teknik eşiğin geçilmesi iki ayrı kayıttır.
+
+- [ ] Tek B entegratörü, gerçekleşmiş Opus/Sarı/Batu devirlerinin SHA’ları ve sahiplik doğrulandı. A snapshot gizlilik/lisans kontrolü, A→B kapsam kararı ve her aktarıma ait geri dönüş kaydı mevcut.
+- [ ] H1 nihai geliştirici adayında 1.024 açık yörünge provası (000c82b altyapı provası yerine), negatif testler, kesinti/devam ve bağımsız yeniden hesaplama geçti; üçlü hash kusuru giderildi, dış taahhüt kaydı ve pozitif sentetik kip doğrulandı. Gerçek ölçüm tanımı ve snapshot değeri önceden sabitlendi. B2’nin tüm geliştirici ve ayrı bağımsız kapılarında bağlayıcı sonuçlar mevcut.
+- [ ] Sekiz uzmanlık, bütçe, XP, eşya, Köz/Örs, Normal rota ve 65/180/365 günlük defter; solo ve diğer modlar, 1.024 tarihsel replay ve sunucu otoritesi doğrulandı.
+- [ ] B3’te 6/46/56 dalga sırasıyla doğru durum, iki halk ve zorunlu bağlamlar doğrulandı. Son geçerli puanlama her ID için kayıtlı. 108/108 ayrı ≥85, hedef ≥90 (95 zorunlu değil); 17 durum, 21 tarihsel karşılık, 115 A/V ve 32 kapanış kontrolü; referans ve ham görüntüler kalıcı, manifestten bulunabilir.
+- [ ] V15 talepleri ve kullanılan onaylı varlıklar karşılıklı izlenebilir. Pakette kullanılmayan varlıklar otomatik silinmedi. Son yayın ve özel Yapıt sayımı ≤511.
+- [ ] B6-Ara SHA ve geliştirici teslimi P6 öncesi; A→B sonrası etkilenen kanıtlar yenilendi. B4 gerçek dağıtım koşullarındaki ölçüleri, B5 sandbox ve iki halk rotası, canlı özel bağlantı erişimi/şerhi, H-4/N1, B6 temiz derleme ve gerçek PostgreSQL RC=0 / sıfır atlama kanıtları bağlı.
+- [ ] Dört doğru denetçinin P7/P8 SHA’sına bağlı ayrı raporu mevcut; Opus B2/H1, Grok teknik katkısı, GPT/Gemini V15 ve Neon geçmiş katkıları için bağımsız çapraz atama kayıtlı. Kendi katkısında çapraz hüküm ve kritik düzeltmelerin final SHA’da yeniden doğrulanması kayıtlı.
+- [ ] B6-Ara gizli holdout tüketmeden tamamlandı; gizli girdisiz geliştirici teslimi ve kontrollü P9-D bağımsız sonuç makbuzu ayrı. Yetkili doğrulayıcı kapsamı, girdi bağı ve nihai SHA eşleşiyor; açık zorunlu kapı yok.
+- [ ] Özel oynanabilir Yapıt sürümü, temiz kaynak SHA’sı, Git bundle, lisans/ortam/skill kayıtları, yeniden üretim ve geri dönüş komutları tek manifestte. Her ZIP ≤30.000.000 bayt; hedefte boyut/hash doğrulaması ve temiz geri kurulum tamamlandı. Yetkili hedef kullanıcıdan erişilebilir. Kamuya yayın ayrı yetki gerektirir.
+
+**Kapanış:** Kullanıcıya tek teslim bağlantısı, tam final SHA, özel Yapıt erişimi, kabul matrisi ve geri kurulum komutu verilir. Bir zorunlu madde kanıtsızsa mevcut çıktı, engeli belirtilmiş ara teslim olarak korunur.

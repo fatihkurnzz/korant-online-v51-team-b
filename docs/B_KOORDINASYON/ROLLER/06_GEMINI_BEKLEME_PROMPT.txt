@@ -1,2 +1,0 @@
-Gemini Korant Online V51: Devam 06 Rev1 koşullu teknik ön kabul aldı. Şu anda yeni üretim görevi yok. Mevcut 64 varlığı, Devam05 ve Devam06/Rev1'i koru, özgün 108 referansı ve manifestleri sakla. GitHub'a bağlanma; B ekibinin kaynak kodunu ve A ekibini kullanma. B3'te Neon somut varlık açığı kanıtlar ve sana tek toplu ZIP görevi iletilirse yalnız o kapsamı üret; kullanıcı onaylı özgün görsel ve isimleri değiştirme, yeni sistem veya kapsam açma. Her ZIP <=30.000.000 bayt. Canlı kabul yapmış sayma. Şimdilik beklemede; bu mesajı göndermek zorunlu değildir.
-
