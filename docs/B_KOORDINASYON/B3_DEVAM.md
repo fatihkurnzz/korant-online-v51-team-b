@@ -1,4 +1,52 @@
-# B3 devam kaydı (Fable 1) — 06.12.2026
+# B3 devam kaydı — Batu (P5 sonrası tek B entegratörü) — 06.12.2026
+
+Dal: `team-b/batu-devam` (taban `4aa1993`). Yetki ve Checkpoint 0: `BATU_DEVIR_MAKBUZU.md`. Aşağıdaki "Fable 1" bölümü tarihsel devir kaydıdır.
+
+## Güncel durum (Batu)
+| Aşama | SHA | Sonuç |
+|---|---|---|
+| Checkpoint 0 (temizlik + makbuz) | `e6646e2`, `9ba4d57` | tamam |
+| Tur 3 başlangıç paketi | `20a7bd8` | taze; taban regresyon 45 geçti + 1 ortam kaynaklı (yeniden koşuda geçti); taban dokunma 27 tekil ihlal |
+| Tur 3 kaynak (5 grup + entegrasyon + O-1 kamera) | `9e673bb`, `ab86fc0` | — |
+| Tur 3 dondurulmuş paket | `4c570dc` (kaynak karması `82d254e73c0af2df`) | `bash test/calistir.sh tarayici` RC=0, 48 geçti, kalan/atlanan 0, gerçek PG; yayın 492/511; EN çevrilmemiş 0 |
+| Tur 3 bağımsız puanlama (6 ayrı puanlayıcı) | `d40f544` → `kanit_fable/b3/tur3_puan.json` | ortalama **82,35** (tur 2: 78,71); ≥85: **43**; ≥90: 6; zorunlu ret: **25**; ≥85 ve retsiz: 39/108; yerleşim 400 / grafik 166 kusur |
+| V15 listesi | `7215968` | TASLAK (20 satır; 35 kusur için kullanılmayan mevcut varlık adayı var) |
+| Tur 4 ortak katman | `67cfb19` | `b3-fable.css`: arka sahne, başlık plakası, halk arması, Kragmir panel, kaydırma ipucu |
+| Tur 4 grup düzeltmeleri | sürüyor | girdi: tur 3 puanları; öncelik 23 zorunlu ret (Ustalık hariç) |
+
+**B3 kabulü VERİLMEDİ.** Tur 3 puanı geliştirici ara değerlendirmesidir (P8 bağımsız nihai kabulü değil).
+
+## Açık FAIL / BLOCKED
+- 25 zorunlu ret (`tur3_puan.json`): çoğu 667×375'te kesilme; Karakter_Ustalik (P35-041/042) kullanıcı kararı U-1'e bağlı, dokunulmadı.
+- Paketlenmiş oyunda 44×44: yalnız Karakter_Ustalik ve Sohbet (667) ihlalli (`tur3/kabul/dokunma_OZET.md`).
+- EN: bazı ekranlarda Türkçe kalan metin ("Akçe", sunucu seçimi başlıkları, "Otağ", "Kral Volgar"…) ve 667'de EN kesilmeleri (`tur3/kabul/OZET.md`). 412×915 dikey: döndürme uyarısı yok, düzen sıkışıyor.
+- Yükleme ekranı: çubuk yarı doluyken etiket "%100".
+- BLOCKED: özgün 1536×864 P35 ve V13/V14 (Drive erişimi yok) → referans yalnız `devir/cift2` üst yarıları; özgüne bağlı nihai kabul yapılamaz.
+- Arşivsiz ağaçta `dosya_siniri` özgün bayt eşitliği ölçülemiyor (PASS sayılmaz).
+- Ses/animasyon/efekt gerçek 1× A/V denetimi (115 bulgu), 21 tarihsel çekim, 17 doğru durum listesi bu turda YAPILMADI.
+- B2'ye bağlı (Opus; yazılmadı): savaş birim ölçeği 1,6× (kamera ile yalnız ~%7–10 kazanıldı), boss konum/ölçeği (O-1a, `combat.js`), dalga arası düşman kartı, VS olası ganimet verisi, O-2/O-3 birleşik canlı doğrulama.
+- Ürün kararı bekleyen: pencere adları ("Örs/Destan/Kapı"), Örs sekmeleri, Karaborsa Elentha tüccarı, ork teni yeşil olmayan özgün görseller, özgün iç mekân sahnelerinin değiştirilmesi.
+
+## Kanıt
+- Depoda: `kanit_fable/b3/tur3/` (grup raporları, taban ölçümü, kabul özeti, regresyon logu, puanlama eki), `tur3_puan.json`, `DEVIR_MANIFEST_SHA256.csv`.
+- Depo DIŞI (büyük ham görüntüler; kamuya açık depoya konmadı, oturum geçici dizininde): kabul çekimleri TR/EN, 108 çift `cift3`, dikey çekimler. Yetkili özel teslim yeri tanımlı değil → açık.
+
+## Komutlar
+```
+export NODE_PATH=/opt/korant-tools/node_modules:/usr/local/lib/node_modules_global
+node tools/paket/paketle.mjs && node test/statik/paket_taze.mjs oyun-son
+env -u DATABASE_URL PORT=8795 bash test/calistir.sh tarayici        # DATABASE_URL verilmez; PG'yi betik kurar
+python3 -m http.server 8781 -d oyun-son &
+PORT=8781 [DIL=en] [OLCE="$(cat docs/B_KOORDINASYON/kanit_fable/b3/devir/araclar/olce.js)"] node tools/p35/b3_cek.js <sancak|ocak> <çıktı> 880x406,667x375
+python3 tools/p35/b3_cift.py <ref kökü> <çekim> <çıktı>
+```
+
+## Kaldığım yer
+Tur 4 grup düzeltmeleri → entegrasyon → paket → regresyon → kabul çekimi → bağımsız puanlama (`tur4_puan.json`) → V15 listesini dondur → B3 geliştirici ara SHA.
+
+---
+
+# TARİHSEL — B3 devam kaydı (Fable 1 / Sarı) — 06.12.2026
 
 Dal: `claude/korant-online-v51-delivery-ix3sco`. Bu dosya her anlamlı aşamada güncellenir; yeni oturum buradan sürer.
 
