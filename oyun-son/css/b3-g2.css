@@ -538,3 +538,4 @@ html[data-faction][data-faction][data-faction] #win #page > .mon > .minfo > .mbt
 html[data-faction][data-faction][data-faction] #win #page > .mon > .minfo > .mbtns .btn { flex: 1 1 0 !important; min-width: 0 !important; min-height: 44px !important; height: 44px !important; white-space: nowrap !important; font-size: 13.5px !important; margin: 0 !important; }
 html[data-faction][data-faction][data-faction] #win #page > .mon > .statue .sped { width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; left: auto !important; margin-left: 0 !important; margin-right: 0 !important; transform: none !important; }
 html[data-faction][data-faction][data-faction] #win #page > .mon > .statue .sped b { padding: 1px 4px !important; font-size: 13px !important; letter-spacing: .06em !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .mon > .minfo > p.mut { -webkit-line-clamp: 3 !important; }

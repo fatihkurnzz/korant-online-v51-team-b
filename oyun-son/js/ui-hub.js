@@ -221,6 +221,9 @@ function h21Yerlesim() {
   const it = L.map(el => { const p = posOf(el.dataset.id); return { el, w: el.offsetWidth, x0: p.x, x: p.x, y: Math.max(p.y, top) }; });
   const sinir = t => { t.x = Math.min(Math.max(t.x, t.x0 - MAX, t.w / 2 + GAP), t.x0 + MAX, W - t.w / 2 - GAP);
     for (const k of keep) if (t.y + ph / 2 > k.top && t.y - ph / 2 < k.bottom && t.x - t.w / 2 < k.right + GAP) t.x = k.right + GAP + t.w / 2; };
+  // B3: sağ üst kaynak/saat/sunucu kutularının altında kalan levha (Klan Obası "Hisar") kutuların altına iner
+  const res = hud.querySelector('.s2hud > .s2-res')?.getBoundingClientRect();
+  if (res && res.width) for (const t of it) if (t.x + t.w / 2 > res.left - GAP && t.y - ph / 2 < res.bottom + GAP) t.y = res.bottom + GAP + ph / 2;
   it.forEach(sinir);
   for (let tur = 0; tur < 3; tur++) { it.sort((a, b) => a.x - b.x);
     for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], b = it[j];
