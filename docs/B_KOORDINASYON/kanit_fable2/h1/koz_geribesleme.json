@@ -1,0 +1,91 @@
+{
+ "statik": {
+  "eylemler": [
+   "anvil.upgrade",
+   "battle.finish",
+   "battle.start",
+   "daily.gift",
+   "item.equip",
+   "item.sell",
+   "mine.collect",
+   "mine.trade",
+   "mine.upgrade",
+   "npc.pot",
+   "path.choose",
+   "premium.buy",
+   "quest.bonus",
+   "quest.claim",
+   "skill.add",
+   "stat.add",
+   "tut.skip"
+  ],
+  "savas_kipleri": [
+   "stage",
+   "well"
+  ],
+  "ors_cagrisi": [
+   "{type:'anvil.upgrade',id:it.id}"
+  ],
+  "ember_bayragi_ors": false
+ },
+ "dinamik": [
+  {
+   "yol": "sur",
+   "kademe": 0,
+   "gun": 70,
+   "en_yuksek_koz": {
+    "temel": 1,
+    "sifir": 0,
+    "bol": 1000
+   },
+   "koz_alanlari_disinda_esit": {
+    "sifir": true,
+    "bol": true
+   }
+  },
+  {
+   "yol": "sur",
+   "kademe": 3,
+   "gun": 70,
+   "en_yuksek_koz": {
+    "temel": 2,
+    "sifir": 0,
+    "bol": 2000
+   },
+   "koz_alanlari_disinda_esit": {
+    "sifir": true,
+    "bol": true
+   }
+  },
+  {
+   "yol": "otaci",
+   "kademe": 0,
+   "gun": 70,
+   "en_yuksek_koz": {
+    "temel": 19,
+    "sifir": 0,
+    "bol": 19000
+   },
+   "koz_alanlari_disinda_esit": {
+    "sifir": true,
+    "bol": true
+   }
+  },
+  {
+   "yol": "otaci",
+   "kademe": 3,
+   "gun": 70,
+   "en_yuksek_koz": {
+    "temel": 0,
+    "sifir": 0,
+    "bol": 0
+   },
+   "koz_alanlari_disinda_esit": {
+    "sifir": true,
+    "bol": true
+   }
+  }
+ ],
+ "tohum": 871000001,
+ "geri_besleme_yok": true
+}

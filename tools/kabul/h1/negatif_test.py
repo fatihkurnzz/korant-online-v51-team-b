@@ -22,7 +22,7 @@ H1 = Path(__file__).resolve().parent
 sys.path.insert(0, str(H1))
 import h1_kos  # noqa: E402
 import h1_dogrula  # noqa: E402
-from ortak import BILIMSEL, DEPO, kosucu_kimligi, sha_dosya  # noqa: E402
+from ortak import BILIMSEL, DEPO, etkin_girdiler, kanonik, kosucu_kimligi, sha_bayt, sha_dosya  # noqa: E402
 
 TOHUM = {'ekonomi_tohumlari': [860_000_001 + 2_000_000 * i for i in range(16)], 'baskin_tohumu': 897_000_001}
 ALT = ['b00-sur-0-0', 'b01-nisanci-2-1', 'b02-otaci-3-0']
@@ -44,14 +44,43 @@ def girdi(kip='gelistirici', n=8, **degis):
     return g
 
 
+MAN = ('kip', 'aday', 'tanim_sha256', 'kosucu', 'snapshot_savas', 'etkin_girdi_ozeti')
+
+
 def yaz(yol, veri):
-    Path(yol).write_text(json.dumps(veri, ensure_ascii=False, indent=1) + '\n')
-    return Path(yol)
+    """Birleşik test girdisini iki katmana böler: <yol>.man.json (aday manifesti) ve <yol> (gizli paket, manifest SHA'sına bağlı).
+    `_manifest_sha` gizli paketin bağlandığı manifest SHA'sını ezer (yanlış bağ testi). Bilinmeyen alanlar pakete gider."""
+    yol = Path(yol)
+    if veri.get('sema') != 'korant-h1-girdi/1':
+        yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + '\n')
+        return yol
+    v = dict(veri)
+    m = {'sema': 'korant-h1-aday/1', **{k: v.pop(k) for k in MAN if k in v}}
+    m.setdefault('etkin_girdi_ozeti', sha_bayt(kanonik(etkin_girdiler(DEPO))))
+    v.pop('sema')
+    mb = (json.dumps(m, ensure_ascii=False, indent=1) + '\n').encode()
+    (yol.parent / (yol.name + '.man.json')).write_bytes(mb)
+    g = {'sema': 'korant-h1-gizli/1', 'aday_manifest_sha256': v.pop('_manifest_sha', sha_bayt(mb)), **v}
+    yol.write_text(json.dumps(g, ensure_ascii=False, indent=1) + '\n')
+    return yol
+
+
+def kayit_yaz(yol, girdi_yolu, **degis):
+    """Aday dışı taahhüt kaydı (korant-h1-taahhut-kaydi/1); döner: (yol, kaydın SHA-256'sı)."""
+    girdi_yolu = Path(girdi_yolu)
+    e = {'taahhut': sha_dosya(girdi_yolu), 'aday_manifest_sha256': sha_dosya(girdi_yolu.parent / (girdi_yolu.name + '.man.json')),
+         'kayit_tarihi': '2026-12-06T00:00:00+00:00', 'yetkili': 'test-muhafiz', **degis}
+    k = {'sema': 'korant-h1-taahhut-kaydi/1', 'kayitlar': [e] * (2 if degis.pop('_cift', False) else 1)}
+    if '_cift' in e:
+        del e['_cift']
+    Path(yol).write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n')
+    return Path(yol), sha_dosya(yol)
 
 
 def kos(cikti, girdi_yolu, *ek, kip='gelistirici'):
-    r = subprocess.run([sys.executable, str(H1 / 'h1_kos.py'), str(cikti), '--kip', kip, '--girdi', str(girdi_yolu),
-                        *ek], capture_output=True, text=True)
+    g = Path(girdi_yolu)
+    r = subprocess.run([sys.executable, str(H1 / 'h1_kos.py'), str(cikti), '--kip', kip, '--manifest', str(g.parent / (g.name + '.man.json')),
+                        '--girdi', str(girdi_yolu), *ek], capture_output=True, text=True)
     try:
         son = json.loads(r.stdout.strip().splitlines()[-1])
     except (IndexError, ValueError):
@@ -159,9 +188,9 @@ def main():
             kaydet(ad + '_bos_kalir', True, not any((W / ('ret_' + ad) / 'yorunge').iterdir()))
 
     ret('yanlis_taahhut_girdi_bagi', yaz(W / 'g_kabul.json', girdi('bagimsiz_kabul', ortak_ornekler={'r28_seed': 1, 'r29_seed': 2})),
-        '--taahhut', '0' * 64, kip='bagimsiz_kabul', icerik='taahhüt ↔ girdi')
+        '--taahhut', '0' * 64, kip='bagimsiz_kabul', icerik='taahhüt ↔ gizli paket')
     gk = W / 'g_kabul.json'
-    ret('belirsiz_taahhut_kayitsiz', gk, '--taahhut', sha_dosya(gk), kip='bagimsiz_kabul', icerik='önceden kayıtlı değil')
+    ret('taahhut_kaydi_verilmemis', gk, '--taahhut', sha_dosya(gk), kip='bagimsiz_kabul', icerik='--taahhut-kaydi')
     ret('kabul_taahhutsuz', gk, kip='bagimsiz_kabul', icerik='--taahhut zorunlu')
     ret('yanlis_aday', yaz(W / 'g_aday.json', girdi(aday='0' * 40)), icerik='yanlış aday')
     ret('kisa_aday', yaz(W / 'g_kisa.json', girdi(aday='57b04f1')), icerik='40 karakter')
@@ -172,8 +201,48 @@ def main():
     ret('prova_girdisi_kabulde', yaz(W / 'g_prova.json', girdi('acik_prova', n=64)), kip='bagimsiz_kabul',
         icerik='--taahhut zorunlu')
     gp = W / 'g_prova.json'
-    ret('prova_girdisi_kabul_taahhutlu', gp, '--taahhut', sha_dosya(gp), kip='bagimsiz_kabul', icerik='önceden kayıtlı')
-    ret('kip_uyusmazligi', yaz(W / 'g_kip.json', girdi('acik_prova', n=64)), icerik='girdi kipi')
+    ret('prova_girdisi_kabul_taahhutlu', gp, '--taahhut', sha_dosya(gp), kip='bagimsiz_kabul', icerik='manifest kipi')
+    ret('kip_uyusmazligi', yaz(W / 'g_kip.json', girdi('acik_prova', n=64)), icerik='manifest kipi')
+    # --- yeni mimari: katman bağları ve aday dışı taahhüt kaydı
+    ret('paket_baska_manifeste_bagli', yaz(W / 'g_bag.json', girdi(_manifest_sha='e' * 64)), icerik='başka bir aday manifestine')
+    ret('yanlis_etkin_girdi_ozeti', yaz(W / 'g_etkin.json', girdi(etkin_girdi_ozeti='d' * 64)), icerik='etkin girdilere')
+    gkk = yaz(W / 'g_kk.json', girdi('bagimsiz_kabul', n=8, ortak_ornekler={'r28_seed': 1, 'r29_seed': 2}))
+    kd_dis = Path(tempfile.mkdtemp(prefix='h1-muhafiz-'))
+    ky, ksha = kayit_yaz(kd_dis / 'kayit.json', gkk)
+    ret('kayit_sha_yanlis', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky), '--taahhut-kaydi-sha', 'f' * 64,
+        kip='bagimsiz_kabul', icerik='bildirilen değerle')
+    ret('kayit_sha_bildirilmemis', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky), kip='bagimsiz_kabul',
+        icerik='--taahhut-kaydi-sha')
+    ky2, ksha2 = kayit_yaz(kd_dis / 'bos.json', gkk, taahhut='a' * 64)
+    ret('eksik_kayit', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky2), '--taahhut-kaydi-sha', ksha2,
+        kip='bagimsiz_kabul', icerik='eksik kayıt')
+    ky3, ksha3 = kayit_yaz(kd_dis / 'cift.json', gkk, _cift=True)
+    ret('cift_kayit_belirsiz', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky3), '--taahhut-kaydi-sha', ksha3,
+        kip='bagimsiz_kabul', icerik='birden çok')
+    ky4, ksha4 = kayit_yaz(kd_dis / 'baska.json', gkk, aday_manifest_sha256='c' * 64)
+    ret('kayit_baska_manifest', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky4), '--taahhut-kaydi-sha', ksha4,
+        kip='bagimsiz_kabul', icerik='başka bir aday manifesti')
+    ky5, ksha5 = kayit_yaz(kd_dis / 'yetkisiz.json', gkk, yetkili='')
+    ret('kayit_yetkisiz', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky5), '--taahhut-kaydi-sha', ksha5,
+        kip='bagimsiz_kabul', icerik='yetkili')
+    ky6, ksha6 = kayit_yaz(DEPO / 'tools/kabul/h1/_kayit_test.json', gkk)
+    try:
+        ret('kayit_aday_agacinda', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky6), '--taahhut-kaydi-sha', ksha6,
+            kip='bagimsiz_kabul', icerik='aday kaynak ağacının içinde')
+    finally:
+        ky6.unlink()
+    # geçerli kayıt + bütün bağlar: kabul yine de resmî snapshot değeri yokken BAŞLAMAZ (fail-closed); kayıt denetiminden geçtiği kanıtlanır
+    ret('gecerli_kayit_resmi_snapshot_yok', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky), '--taahhut-kaydi-sha', ksha,
+        kip='bagimsiz_kabul', icerik='resmî tanımla bağlı değil')
+    # döngü yokluğu: kayıt ve paket değişince tanım, koşucu kimliği, etkin girdi özeti ve aday commit'i aynı kalır
+    once = (sha_dosya(H1 / 'tanim.json'), kosucu_kimligi(DEPO), sha_bayt(kanonik(etkin_girdiler(DEPO))),
+            subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=DEPO, text=True))
+    kayit_yaz(kd_dis / 'yeni.json', yaz(W / 'g_yeni.json', girdi('bagimsiz_kabul', baskin_tohumu=1)))
+    sonra = (sha_dosya(H1 / 'tanim.json'), kosucu_kimligi(DEPO), sha_bayt(kanonik(etkin_girdiler(DEPO))),
+             subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=DEPO, text=True))
+    etkin = set(etkin_girdiler(DEPO))
+    kaydet('dongusel_bagimlilik_yok', True, once == sonra and not any('kayit' in k or 'gizli' in k for k in etkin)
+           and 'kabul_taahhutleri' not in json.loads((H1 / 'tanim.json').read_text()))
     ret('prova_yanlis_snapshot_savas', yaz(W / 'g_p8.json', girdi('acik_prova', n=8)), kip='acik_prova',
         icerik='prova değeriyle')
     ret('snapshot_savas_aralik_disi', yaz(W / 'g_n2.json', girdi(n=2)), icerik='3–1024')
@@ -191,18 +260,15 @@ def main():
     ret('farkli_girdiyle_ayni_dizin', yaz(W / 'g_n3.json', girdi(n=3)), '--sadece', ','.join(ALT), icerik='farklı aday/girdi',
         dizin=taban)
 
-    # Kabul kipinin iç denetimleri (kayıtlı taahhüt varsayımıyla, bellek içi tanım)
-    t2 = copy.deepcopy(tanim)
-    gb = json.dumps(girdi('bagimsiz_kabul', n=8)).encode()
-    gy = W / 'g_kayitli.json'
-    gy.write_bytes(gb)
-    t2['kabul_taahhutleri'] = [sha_dosya(gy)]
+    # Kabul kipinin iç denetimleri: geçerli kayıt bağı kabul edilir (kayit_oku), tohum ve ortam denetimleri
+    gb = yaz(W / 'g_kayitli.json', girdi('bagimsiz_kabul', n=8))
+    kyy, kshh = kayit_yaz(kd_dis / 'gecerli.json', gb)
     try:
-        g, _, _ = h1_kos.girdi_oku(gy, sha_dosya(gy), 'bagimsiz_kabul', t2, tsha)
+        h1_kos.kayit_oku(kyy, kshh, sha_dosya(gb), sha_dosya(Path(str(gb) + '.man.json')), 'bagimsiz_kabul', W / 'cikti_yok')
         kaydet('kayitli_taahhut_bag_kabul_edilir', True, True)
     except h1_kos.Ret as hata:
         kaydet('kayitli_taahhut_bag_kabul_edilir', True, False, hata)
-        g = json.loads(gb)
+    g = {**girdi('bagimsiz_kabul', n=8)}
     for ad, gg, icerik in (
             ('kabul_ortak_ornek_bildirimi_eksik', g, 'ortak_ornekler'),
             ('kabul_gelistirici_tohum_cakismasi', {**g, 'ortak_ornekler': {'r28_seed': 950_000_000, 'r29_seed': 960_000_000},
@@ -295,6 +361,12 @@ def main():
         g2['baskin_tohumu'] += 1
         yeniden_yaz(d / 'girdi.json', json.dumps(g2).encode())
     vaka('girdi_taahhut_bagi_dogrulayicida', girdi_tahrif, 'taahhütle')
+
+    def manifest_tahrif(d):
+        m = json.loads((d / 'aday_manifest.json').read_text())
+        m['snapshot_savas'] = 64
+        yeniden_yaz(d / 'aday_manifest.json', json.dumps(m).encode())
+    vaka('aday_manifesti_dogrulayicida', manifest_tahrif, 'aday manifesti')
     vaka('yabanci_kok_dosyasi', lambda d: (d / 'eski_stderr.txt').write_text('x'), 'beklenmeyen dosya')
     s = dogrula(taban, iddia='bagimsiz_kabul')
     kaydet('gelistirici_cikti_kabul_iddiasi', 'GECERSIZ', 'GECERSIZ' if not s['altyapi_gecerli'] else 'GECERLI', s['hatalar'][:2])

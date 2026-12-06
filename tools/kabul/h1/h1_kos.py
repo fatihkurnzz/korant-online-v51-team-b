@@ -6,8 +6,9 @@ Kipler (tools/kabul/h1/tanim.json "kipler"):
   acik_prova      açık girdilerle tam 1.024 yörünge; bütün bağlar kabul kipindeki gibi; kabul kanıtı DEĞİL
   bagimsiz_kabul  ayrı salt okunur ortam, önceden kayıtlı taahhüt; her belirsizlikte BAŞLAMAZ (fail-closed)
 
-Girdi: --girdi DOSYA (şema korant-h1-girdi/1). Dosyanın baytları bir kez okunur; SHA-256'sı taahhütle karşılaştırılır
-ve AYNI baytlar ayrıştırılır (taahhüt ↔ çalışan girdi bağı). Tohumlar komut satırında yer almaz.
+Girdi katmanları (döngüsüz): tanim.json (sabit, ağaçta) → --manifest (aday/koşucu, açık, ağaç dışı) → --girdi (gizli tohum
+paketi; taahhüt = baytlarının SHA-256'sı; baytlar bir kez okunur ve AYNI baytlar ayrıştırılır) → --taahhut-kaydi (aday dışı,
+SHA-256'sı --taahhut-kaydi-sha ile önceden bildirilen kayıt). Tohumlar komut satırında yer almaz.
 
 Kayıt noktası: her yörünge `yorunge/<etiket>/` dizinine yalnız TAMAMLANINCA atomik olarak taşınır (`.deneme-*` geçici
 dizini). Yeniden çalıştırmada yarım denemeler silinir ve baştan koşulur; tamamlanmış yörünge, koşu kimliği ve dosya
@@ -37,9 +38,6 @@ from ortak import (BILIMSEL, DEPO, ISLETIM, VARSAYILAN_HALK, etkin_girdiler, gz_
                    sha_bayt, sha_dosya, yorungeler)
 
 KIPLER = ('gelistirici', 'acik_prova', 'bagimsiz_kabul')
-GIRDI_ALANLARI = {'sema', 'kip', 'aday', 'tanim_sha256', 'kosucu', 'snapshot_savas', 'ekonomi_tohumlari',
-                  'baskin_tohumu'}
-GIRDI_ISTEGE = {'ortak_ornekler', 'not'}
 U32 = 2 ** 32
 KAPAT = 3
 
@@ -70,48 +68,112 @@ def git(*komut):
     return subprocess.run(['git', *komut], cwd=DEPO, text=True, capture_output=True)
 
 
-# --------------------------------------------------------------------------- girdi
-def girdi_oku(yol, taahhut, kip, tanim, tanim_sha):
-    bayt = Path(yol).read_bytes()             # tek okuma: aşağıdaki her şey bu baytlardan
-    ozet = sha_bayt(bayt)
-    if kip == 'bagimsiz_kabul':
-        if not taahhut:
-            raise Ret('bağımsız kabul: --taahhut zorunlu')
-        if taahhut != ozet:
-            raise Ret('taahhüt ↔ girdi bağı tutmuyor (girdi baytlarının SHA-256\'sı taahhütle aynı değil)')
-        if taahhut not in tanim['kabul_taahhutleri']:
-            raise Ret('taahhüt tanim.json kabul_taahhutleri listesinde önceden kayıtlı değil (belirsiz taahhüt)')
-    elif taahhut and taahhut != ozet:
-        raise Ret('verilen --taahhut girdi baytlarıyla eşleşmiyor')
+# --------------------------------------------------------------------------- girdi katmanları
+# 1 tanım (aday ağacında, sabit) → 2 aday manifesti (açık, ağaç dışı) → 3 gizli paket (taahhüt = SHA-256) → 4 taahhüt kaydı (aday dışı).
+# Hiçbir katman sonrakini okumaz: kayıt ya da paket değişince tanım, koşucu kimliği ve aday commit'i DEĞİŞMEZ (döngü yok).
+MANIFEST_ALANLARI = {'sema', 'kip', 'aday', 'tanim_sha256', 'kosucu', 'etkin_girdi_ozeti', 'snapshot_savas'}
+PAKET_ALANLARI = {'sema', 'aday_manifest_sha256', 'ekonomi_tohumlari', 'baskin_tohumu'}
+PAKET_ISTEGE = {'ortak_ornekler', 'not'}
+
+
+def _json(bayt, ad):
     try:
-        girdi = json.loads(bayt)
+        x = json.loads(bayt)
     except ValueError as hata:
-        raise Ret(f'girdi JSON değil: {hata}') from None
-    if not isinstance(girdi, dict):
-        raise Ret('girdi nesne olmalı')
-    eksik, fazla = GIRDI_ALANLARI - set(girdi), set(girdi) - GIRDI_ALANLARI - GIRDI_ISTEGE
-    if eksik or fazla:
-        raise Ret(f'girdi şeması: eksik {sorted(eksik)}, tanınmayan {sorted(fazla)}')
-    if girdi['sema'] != 'korant-h1-girdi/1':
-        raise Ret('girdi şeması korant-h1-girdi/1 değil')
-    if girdi['kip'] != kip:
-        raise Ret(f'girdi kipi ({girdi["kip"]}) komut kipiyle ({kip}) aynı değil')
-    if not re.fullmatch(r'[0-9a-f]{40}', str(girdi['aday'])):
+        raise Ret(f'{ad} JSON değil: {hata}') from None
+    if not isinstance(x, dict):
+        raise Ret(f'{ad} nesne olmalı')
+    return x
+
+
+def etkin_ozet():
+    return sha_bayt(kanonik(etkin_girdiler(DEPO)))
+
+
+def manifest_oku(yol, kip, tanim, tanim_sha):
+    bayt = Path(yol).read_bytes()
+    m = _json(bayt, 'aday manifesti')
+    if set(m) != MANIFEST_ALANLARI:
+        raise Ret(f'aday manifesti şeması: eksik {sorted(MANIFEST_ALANLARI - set(m))}, tanınmayan {sorted(set(m) - MANIFEST_ALANLARI)}')
+    if m['sema'] != 'korant-h1-aday/1':
+        raise Ret('aday manifesti şeması korant-h1-aday/1 değil')
+    if m['kip'] != kip:
+        raise Ret(f'manifest kipi ({m["kip"]}) komut kipiyle ({kip}) aynı değil')
+    if not re.fullmatch(r'[0-9a-f]{40}', str(m['aday'])):
         raise Ret('aday tam 40 karakterlik commit SHA olmalı')
-    if girdi['tanim_sha256'] != tanim_sha:
-        raise Ret('girdi başka bir ölçüm tanımına bağlı (tanim_sha256 uyuşmuyor)')
-    if girdi['kosucu'] != kosucu_kimligi(DEPO):
-        raise Ret('girdi başka bir koşucuya bağlı (kosucu SHA-256 uyuşmuyor)')
-    n = girdi['snapshot_savas']
+    if m['tanim_sha256'] != tanim_sha:
+        raise Ret('manifest başka bir ölçüm tanımına bağlı (tanim_sha256 uyuşmuyor)')
+    if m['kosucu'] != kosucu_kimligi(DEPO):
+        raise Ret('manifest başka bir koşucuya bağlı (kosucu SHA-256 uyuşmuyor)')
+    if m['etkin_girdi_ozeti'] != etkin_ozet():
+        raise Ret('manifest başka etkin girdilere bağlı (etkin_girdi_ozeti uyuşmuyor)')
+    n = m['snapshot_savas']
     if type(n) is not int or not 3 <= n <= 1024:
         raise Ret('snapshot_savas 3–1024 tam sayı olmalı')
-    tohumlar = girdi['ekonomi_tohumlari']
+    return m, bayt, sha_bayt(bayt)
+
+
+def paket_oku(yol, taahhut, kip, tanim, manifest_sha):
+    bayt = Path(yol).read_bytes()             # tek okuma: aşağıdaki her şey bu baytlardan
+    ozet = sha_bayt(bayt)
+    if kip == 'bagimsiz_kabul' and not taahhut:
+        raise Ret('bağımsız kabul: --taahhut zorunlu')
+    if taahhut and taahhut != ozet:
+        raise Ret('taahhüt ↔ gizli paket bağı tutmuyor (paket baytlarının SHA-256\'sı taahhütle aynı değil)')
+    g = _json(bayt, 'gizli paket')
+    eksik, fazla = PAKET_ALANLARI - set(g), set(g) - PAKET_ALANLARI - PAKET_ISTEGE
+    if eksik or fazla:
+        raise Ret(f'gizli paket şeması: eksik {sorted(eksik)}, tanınmayan {sorted(fazla)}')
+    if g['sema'] != 'korant-h1-gizli/1':
+        raise Ret('gizli paket şeması korant-h1-gizli/1 değil')
+    if g['aday_manifest_sha256'] != manifest_sha:
+        raise Ret('gizli paket başka bir aday manifestine bağlı (aday_manifest_sha256 uyuşmuyor)')
+    tohumlar = g['ekonomi_tohumlari']
     if (type(tohumlar) is not list or len(tohumlar) != tanim['bloklar'] or len(set(tohumlar)) != len(tohumlar)
             or any(type(t) is not int or not 0 <= t <= U32 - tanim['ekonomi']['tohum_genisligi'] for t in tohumlar)):
         raise Ret(f'ekonomi_tohumlari {tanim["bloklar"]} benzersiz, aralıkta tam sayı olmalı')
-    if type(girdi['baskin_tohumu']) is not int or not 0 <= girdi['baskin_tohumu'] <= U32 - 2:
+    if type(g['baskin_tohumu']) is not int or not 0 <= g['baskin_tohumu'] <= U32 - 2:
         raise Ret('baskin_tohumu aralıkta tam sayı olmalı')
-    return girdi, bayt, ozet
+    return g, bayt, ozet
+
+
+def kayit_oku(yol, beklenen_sha, taahhut, manifest_sha, kip, cikti):
+    """Aday dışı, önceden kayıtlı taahhüt kaynağı. Kabulde zorunlu; diğer kiplerde verilirse aynı denetim."""
+    if yol is None:
+        if kip == 'bagimsiz_kabul':
+            raise Ret('bağımsız kabul: --taahhut-kaydi ve --taahhut-kaydi-sha zorunlu (taahhüdün önceden kayıtlı kaynağı)')
+        return None, None, None
+    yol = Path(yol).resolve()
+    if not beklenen_sha:
+        raise Ret('--taahhut-kaydi-sha verilmeli (kaydın SHA-256\'sı koşudan önce bildirilir)')
+    if yol == DEPO or DEPO in yol.parents:
+        raise Ret('taahhüt kaydı aday kaynak ağacının içinde; aday dışında korunan kaynak olmalı')
+    if yol == cikti or cikti in yol.parents:
+        raise Ret('taahhüt kaydı koşu çıktı dizininin içinde olamaz')
+    bayt = yol.read_bytes()
+    if sha_bayt(bayt) != beklenen_sha:
+        raise Ret('taahhüt kaydının SHA-256\'sı bildirilen değerle aynı değil (kayıt değişmiş ya da yanlış kayıt)')
+    k = _json(bayt, 'taahhüt kaydı')
+    if k.get('sema') != 'korant-h1-taahhut-kaydi/1' or not isinstance(k.get('kayitlar'), list):
+        raise Ret('taahhüt kaydı şeması korant-h1-taahhut-kaydi/1 değil')
+    es = [x for x in k['kayitlar'] if isinstance(x, dict) and x.get('taahhut') == taahhut]
+    if len(es) != 1:
+        raise Ret('taahhüt kayıtta yok ya da birden çok kez var (belirsiz taahhüt)' if es else 'taahhüt kayıtta yok (eksik kayıt)')
+    e = es[0]
+    if set(e) != {'taahhut', 'aday_manifest_sha256', 'kayit_tarihi', 'yetkili'} or not e['yetkili'] or not e['kayit_tarihi']:
+        raise Ret('taahhüt kaydı girdisi eksik alanlı (yetkili/kayıt tarihi)')
+    if e['aday_manifest_sha256'] != manifest_sha:
+        raise Ret('kayıttaki taahhüt başka bir aday manifesti için (yanlış aday/koşucu)')
+    return k, bayt, sha_bayt(bayt)
+
+
+def girdiler_oku(a, tanim, tanim_sha, cikti):
+    m, m_bayt, m_sha = manifest_oku(a.manifest, a.kip, tanim, tanim_sha)
+    g, g_bayt, g_sha = paket_oku(a.girdi, a.taahhut, a.kip, tanim, m_sha)
+    k, k_bayt, k_sha = kayit_oku(a.taahhut_kaydi, a.taahhut_kaydi_sha, g_sha, m_sha, a.kip, cikti)
+    birlesik = {**g, 'kip': m['kip'], 'aday': m['aday'], 'tanim_sha256': m['tanim_sha256'], 'kosucu': m['kosucu'],
+                'snapshot_savas': m['snapshot_savas']}
+    return birlesik, {'manifest': (m_bayt, m_sha), 'paket': (g_bayt, g_sha), 'kayit': (k_bayt, k_sha)}
 
 
 def tohum_denetimi(girdi, kip):
@@ -278,8 +340,11 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('cikti', type=Path)
     p.add_argument('--kip', choices=KIPLER, required=True)
-    p.add_argument('--girdi', type=Path, required=True)
-    p.add_argument('--taahhut', help='bağımsız kabulde zorunlu: girdi dosyası baytlarının SHA-256\'sı')
+    p.add_argument('--manifest', type=Path, required=True, help='aday/koşucu manifesti (korant-h1-aday/1; aday ağacı dışında)')
+    p.add_argument('--girdi', type=Path, required=True, help='gizli tohum paketi (korant-h1-gizli/1)')
+    p.add_argument('--taahhut', help='bağımsız kabulde zorunlu: gizli paket baytlarının SHA-256\'sı')
+    p.add_argument('--taahhut-kaydi', type=Path, help='bağımsız kabulde zorunlu: aday dışı taahhüt kaydı (korant-h1-taahhut-kaydi/1)')
+    p.add_argument('--taahhut-kaydi-sha', help='taahhüt kaydının önceden bildirilen SHA-256\'sı')
     p.add_argument('--jobs', type=int, default=4)
     p.add_argument('--sadece', help='yalnız geliştirici kipinde: virgüllü etiket listesi (alt küme)')
     p.add_argument('--node', help='yalnız geliştirici kipinde: node yolu (test sarmalayıcısı için)')
@@ -293,7 +358,7 @@ def main(argv=None):
             raise Ret('--jobs pozitif olmalı')
         tanim_bayt = (DEPO / 'tools/kabul/h1/tanim.json').read_bytes()
         tanim, tanim_sha = json.loads(tanim_bayt), sha_bayt(tanim_bayt)
-        girdi, girdi_bayt, girdi_sha = girdi_oku(a.girdi, a.taahhut, a.kip, tanim, tanim_sha)
+        girdi, katman = girdiler_oku(a, tanim, tanim_sha, cikti)
         resmi = tanim['snapshot_savas']['resmi']
         if a.kip == 'bagimsiz_kabul' and (resmi is None or girdi['snapshot_savas'] != resmi):
             raise Ret(f'snapshot başına savaş sayısı resmî tanımla bağlı değil (resmî: {resmi}, girdi: '
@@ -320,7 +385,8 @@ def main(argv=None):
             print(json.dumps({'durum': 'RET', 'neden': 'bilinmeyen etiket'}, ensure_ascii=False))
             return KAPAT
     kosu = {'sema': 'korant-h1-kosu/1', 'kip': a.kip, 'aday': girdi['aday'], 'agac_temiz': ortam['agac_temiz'],
-            'tanim_sha256': tanim_sha, 'girdi_sha256': girdi_sha, 'kosucu': girdi['kosucu'],
+            'tanim_sha256': tanim_sha, 'aday_manifest_sha256': katman['manifest'][1], 'gizli_paket_sha256': katman['paket'][1],
+            'taahhut_kaydi_sha256': katman['kayit'][1], 'kosucu': girdi['kosucu'],
             'etkin_girdiler': etkin_girdiler(DEPO), 'surumler': surum, 'snapshot_savas': girdi['snapshot_savas'],
             'alt_kume': sorted(y['etiket'] for y in hedef) if a.sadece else None, 'tohum_denetimi': tohum}
     cikti.mkdir(parents=True, exist_ok=True)
@@ -339,8 +405,11 @@ def main(argv=None):
                 return KAPAT
         else:
             yaz_atomik(kayitli, kanonik(kosu))
-        if a.kip != 'bagimsiz_kabul':                   # gizli girdi çıktı dizinine kopyalanmaz
-            yaz_atomik(cikti / 'girdi.json', girdi_bayt)
+        yaz_atomik(cikti / 'aday_manifest.json', katman['manifest'][0])     # açık katman
+        if katman['kayit'][0] is not None:
+            yaz_atomik(cikti / 'taahhut_kaydi.json', katman['kayit'][0])   # açık: yalnız taahhüt özetleri
+        if a.kip != 'bagimsiz_kabul':                   # gizli paket çıktı dizinine kopyalanmaz
+            yaz_atomik(cikti / 'girdi.json', katman['paket'][0])
         kimlik = sha_dosya(kayitli)
         isletim_kilit = __import__('threading').Lock()
 

@@ -7,15 +7,40 @@
   "test/pve/b2_h1_gates.py raid() (blok ortalaması, Student-t, 3 × ortalama ödeme)"
  ],
  "bloklar": 16,
- "uzmanliklar": ["sur", "agu", "otaci", "alaz", "yaran", "nisanci", "bozan", "boran"],
- "kademeler": [0, 1, 2, 3],
- "halk_takasi": [0, 1],
+ "uzmanliklar": [
+  "sur",
+  "agu",
+  "otaci",
+  "alaz",
+  "yaran",
+  "nisanci",
+  "bozan",
+  "boran"
+ ],
+ "kademeler": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "halk_takasi": [
+  0,
+  1
+ ],
  "yorunge_sirasi": "blok içinde j = (uzmanlik_sirasi*4 + kademe)*2 + halk_takasi; tohum_indisi = blok*64 + j",
  "ekonomi": {
   "kosucu": "test/pve/EKONOMI_65.mjs",
   "gun": 70,
   "politika_tavani": 70,
-  "ortam": ["PATHS", "TIERS", "SWAP_FACTION", "SEED_OFFSET", "POLICY_CAP", "DAYS", "SNAP"],
+  "ortam": [
+   "PATHS",
+   "TIERS",
+   "SWAP_FACTION",
+   "SEED_OFFSET",
+   "POLICY_CAP",
+   "DAYS",
+   "SNAP"
+  ],
   "tohum": "SEED_OFFSET = ekonomi_tohumlari[blok] (blok içindeki 64 yörünge aynı tohumu kullanır; b2_ekonomi.py ile aynı)",
   "tohum_genisligi": 2000000
  },
@@ -24,7 +49,26 @@
   "ufuk_gun": 65,
   "gunluk_hak": 3,
   "baslangic": "2026-12-01T00:00:00+03:00",
-  "beklenen_baskin_gunleri": [5, 6, 12, 13, 19, 20, 26, 27, 33, 34, 40, 41, 47, 48, 54, 55, 61, 62],
+  "beklenen_baskin_gunleri": [
+   5,
+   6,
+   12,
+   13,
+   19,
+   20,
+   26,
+   27,
+   33,
+   34,
+   40,
+   41,
+   47,
+   48,
+   54,
+   55,
+   61,
+   62
+  ],
   "tohum_formulu": "seed_k = (baskin_tohumu + ((tohum_indisi*128 + gun - 1)*1024 + k) * 0x9e3779b1) mod 2^32",
   "on_ek_ozelligi": "k. savaşın tohumu snapshot_savas'tan bağımsızdır: N savaşlık koşunun ilk n savaşı, n savaşlık koşunun ham satırlarıyla aynıdır"
  },
@@ -32,23 +76,40 @@
   "kisisel_birikim": "yörünge başına Σ_gün 3 × ortalama(payUnits) / 1.024.000",
   "birim": "blok (64 yörüngenin ortalaması); tekil savaş bağımsız gözlem sayılmaz",
   "guven": "16 blok ortalamasının ortalaması ± t(0,975; 15) × s / √16",
-  "kapi1_bandi": [0.285, 0.315],
+  "kapi1_bandi": [
+   0.285,
+   0.315
+  ],
   "kapi1_kosulu": "güven aralığının TAMAMI bandın içinde",
-  "xp_hedefleri": [40, 36, 32, 28],
+  "xp_hedefleri": [
+   40,
+   36,
+   32,
+   28
+  ],
   "xp_toleransi": 1
  },
  "snapshot_savas": {
   "resmi": null,
   "durum": "KARAR_BEKLIYOR",
-  "gerekce": "Resmî kayıtlarda kesin değer yok: B2_KOZ_URUN_KARARI_H1.md ve NI-2 belgesi yazmıyor; koşucu varsayılanı 64, Codex H1 geliştirici koşusu 8, oyunda günlük hak 3. REV02 §5.4 gereği değer kendiliğinden seçilmez; bağımsız kabul kipi bu alan dolmadan başlamaz (fail-closed). Açık prova 64 ile koşulur; ön ek özelliği sayesinde aynı ham kanıt 3 ve 8 için de çözümlenir.",
-  "adaylar": [3, 8, 64],
+  "gerekce": "Resmî kayıtlarda kesin değer yok: B2_KOZ_URUN_KARARI_H1.md ve NI-2 belgesi yazmıyor; koşucu varsayılanı 64, Codex H1 geliştirici koşusu 8, oyunda günlük hak 3. REV02 §5.4 gereği değer kendiliğinden seçilmez; bağımsız kabul kipi bu alan dolmadan başlamaz (fail-closed). Açık prova (yalnız altyapı provası) koşucu varsayılanı 64 ile koşulur; prova sonuçları parametre seçimi için çözümlenmez.",
+  "adaylar": [
+   3,
+   8,
+   64
+  ],
   "prova_degeri": 64
  },
- "kabul_taahhutleri": [],
- "kabul_taahhutleri_notu": "Bağımsız kabul yalnız burada ÖNCEDEN kayıtlı bir taahhütle başlar (taahhüt = girdi dosyasının ham baytlarının SHA-256'sı). ba30599b… taahhüdünün ön-görüntü biçimi ve H1'i kapsayıp kapsamadığı depoda yazmıyor; bu yüzden kayda alınmadı (BLOCKED).",
  "kipler": {
   "gelistirici": "kalibrasyon/hata ayıklama; alt küme (--sadece) serbest; kabul kanıtı DEĞİL",
   "acik_prova": "açık geliştirici girdileriyle tam 16×64 uçtan uca prova; bağlar ve denetimler kabul kipiyle aynı; kabul kanıtı DEĞİL",
   "bagimsiz_kabul": "ayrı, salt okunur ortamda önceden kayıtlı taahhütlü gizli girdi; fail-closed"
+ },
+ "katmanlar": {
+  "1_tanim": "bu dosya (sabit ölçüm tanımı; taahhüt listesi İÇERMEZ). SHA-256'sı koşucu kimliğindedir.",
+  "2_aday_manifesti": "korant-h1-aday/1 (açık): aday commit, tanım ve koşucu SHA'ları, etkin girdi özeti, kip, snapshot_savas. Aday ağacının DIŞINDA tutulur (manifest_yap.py).",
+  "3_gizli_paket": "korant-h1-gizli/1: aday_manifest_sha256 + tohumlar (+ ortak örneklem bildirimi). Taahhüt = paket ham baytlarının SHA-256'sı.",
+  "4_taahhut_kaydi": "korant-h1-taahhut-kaydi/1 (aday DIŞI, muhafız elinde): {taahhut, aday_manifest_sha256, kayit_tarihi, yetkili}. Kaydın kendi SHA-256'sı koşudan önce bildirilir (--taahhut-kaydi-sha).",
+  "dongu_yok": "tanım → koşucu kimliği → manifest → gizli paket → taahhüt → kayıt; hiçbir katman sonrakini okumaz, aday ağacı 2–4'ün hiçbirini içermez."
  }
 }

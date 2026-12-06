@@ -3,7 +3,7 @@
 
 Bu dosya koşucuyu ve onun yardımcılarını import ETMEZ. Ham kanıttan yeniden kurar ve denetler:
   - koşu kimliği (kosu.json SHA-256), etkin girdi SHA'ları ↔ dondurulmuş kaynak ağacı, koşucu/tanım SHA'ları
-  - girdi ↔ taahhüt (girdi baytlarının SHA-256'sı = kosu.json girdi_sha256)
+  - katmanlar: aday manifesti (kosu.json aday_manifest_sha256) ↔ gizli paket (gizli_paket_sha256 = taahhüt) ↔ taahhüt kaydı (kabulde)
   - beklenen 1.024 yörüngenin tamamı; eksik / tekrarlı / fazladan / yarım (.deneme-*) kayıt yok
   - her dosyanın karması; anlık görüntü ↔ baskın satırı bağı (seviye, kuşanılan eşyalar)
   - takvim (başlangıç tarihinden bağımsız hesaplanan cumartesi/pazar günleri), gün başına savaş sayısı
@@ -31,8 +31,8 @@ T975_15 = 2.131449545559323   # t(0,975; 15); scipy varsa onunla çapraz doğrul
 U32 = 2 ** 32
 HALK = {'sur': 'sancak', 'agu': 'ocak', 'otaci': 'ocak', 'alaz': 'sancak',
         'yaran': 'ocak', 'nisanci': 'sancak', 'bozan': 'sancak', 'boran': 'ocak'}
-KOK_DOSYALARI = {'kosu.json', 'kosu.kilit', 'girdi.json', 'isletim.jsonl', 'durum.json', 'analiz.json',
-                 'ozet_disari.json', 'yorunge'}
+KOK_DOSYALARI = {'kosu.json', 'kosu.kilit', 'girdi.json', 'aday_manifest.json', 'taahhut_kaydi.json', 'isletim.jsonl', 'durum.json',
+                 'analiz.json', 'ozet_disari.json', 'yorunge'}
 
 
 def sha(veri):
@@ -150,19 +150,32 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
     if kip != 'gelistirici':
         D.bak(kosu['agac_temiz'] is True, 'aday ağacı temiz değildi')
         D.bak(kosu['alt_kume'] is None, 'alt küme yalnız geliştirici kipinde olabilir')
-    # girdi ↔ taahhüt
+    # katman 2: aday manifesti (açık) — koşu manifestiyle ve etkin girdilerle bağ
+    m_bayt = (dizin / 'aday_manifest.json').read_bytes()
+    D.bak(sha(m_bayt) == kosu['aday_manifest_sha256'], 'aday manifesti koşu kaydındaki SHA-256 ile uyuşmuyor')
+    man = json.loads(m_bayt)
+    D.bak(man.get('sema') == 'korant-h1-aday/1' and man['kip'] == kip and man['aday'] == kosu['aday']
+          and man['tanim_sha256'] == kosu['tanim_sha256'] and man['kosucu'] == kosu['kosucu']
+          and man['snapshot_savas'] == kosu['snapshot_savas'], 'aday manifesti alanları koşu kaydıyla uyuşmuyor')
+    ozet = sha(json.dumps(kosu['etkin_girdiler'], ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode())
+    D.bak(man['etkin_girdi_ozeti'] == ozet, 'aday manifestinin etkin girdi özeti koşunun etkin girdileriyle uyuşmuyor')
+    # katman 3: gizli paket ↔ taahhüt ↔ manifest
     girdi_yolu = Path(girdi_yolu) if girdi_yolu else dizin / 'girdi.json'
     girdi_bayt = girdi_yolu.read_bytes()
-    D.bak(sha(girdi_bayt) == kosu['girdi_sha256'], 'girdi baytları koşu manifestindeki taahhütle uyuşmuyor')
+    D.bak(sha(girdi_bayt) == kosu['gizli_paket_sha256'], 'gizli paket baytları koşu kaydındaki taahhütle uyuşmuyor')
     girdi = json.loads(girdi_bayt)
-    D.bak(girdi['kip'] == kip and girdi['aday'] == kosu['aday'] and girdi['tanim_sha256'] == kosu['tanim_sha256']
-          and girdi['kosucu'] == kosu['kosucu'] and girdi['snapshot_savas'] == kosu['snapshot_savas'],
-          'girdi alanları koşu manifestiyle uyuşmuyor')
+    D.bak(girdi.get('sema') == 'korant-h1-gizli/1' and girdi['aday_manifest_sha256'] == kosu['aday_manifest_sha256'],
+          'gizli paket başka bir aday manifestine bağlı')
     N = kosu['snapshot_savas']
     resmi = tanim['snapshot_savas']['resmi']
     if kip == 'bagimsiz_kabul':
         D.bak(resmi is not None and N == resmi, f'snapshot savaş sayısı resmî tanımla uyuşmuyor ({N} ↔ {resmi})')
-        D.bak(kosu['girdi_sha256'] in tanim['kabul_taahhutleri'], 'taahhüt önceden kayıtlı değil')
+        # katman 4: aday dışı taahhüt kaydı (açık kopya koşu dizininde)
+        kd = dizin / 'taahhut_kaydi.json'
+        if D.bak(kd.is_file() and kosu.get('taahhut_kaydi_sha256') == sha(kd.read_bytes()), 'taahhüt kaydı yok ya da SHA-256 uyuşmuyor'):
+            es = [x for x in json.loads(kd.read_bytes()).get('kayitlar', []) if x.get('taahhut') == kosu['gizli_paket_sha256']]
+            D.bak(len(es) == 1 and es[0].get('aday_manifest_sha256') == kosu['aday_manifest_sha256'] and es[0].get('yetkili'),
+                  'taahhüt kayıtta tek ve bu aday manifesti için değil')
     elif kip == 'acik_prova':
         D.bak(N == tanim['snapshot_savas']['prova_degeri'], 'açık prova dondurulmuş prova değeriyle koşulmamış')
     D.bak(type(N) is int and N >= tanim['baskin']['gunluk_hak'], 'snapshot savaş sayısı günlük haktan küçük')
@@ -198,9 +211,9 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
         except (OSError, ValueError, KeyError, TypeError) as hata:
             D.bak(False, f'{y["etiket"]}: okunamadı ({type(hata).__name__}: {hata})')
     sonuc = {'sema': 'korant-h1-analiz/1', 'kip': kip, 'kosu_kimligi': kimlik, 'aday': kosu['aday'],
-             'girdi_sha256': kosu['girdi_sha256'], 'tanim_sha256': kosu['tanim_sha256'], 'snapshot_savas': N,
+             'aday_manifest_sha256': kosu['aday_manifest_sha256'], 'gizli_paket_sha256': kosu['gizli_paket_sha256'], 'tanim_sha256': kosu['tanim_sha256'], 'snapshot_savas': N,
              'denetim_sayaclari': dict(D.sayac), 'yorunge_sayisi': len(yorunge)}
-    tam_kapsam = kosu['alt_kume'] is None and len(yorunge) == len(beklenen) == tanim['bloklar'] * 64
+    tam_kapsam = kosu['alt_kume'] is None and len(yorunge) == len(beklenen) == len(beklenen_yorungeler(tanim))
     sonuc['altyapi_gecerli'] = not D.hatalar and len(yorunge) == len(beklenen)
     sonuc['hatalar'] = D.hatalar[:50]
     sonuc['hata_sayisi'] = len(D.hatalar)
@@ -284,8 +297,7 @@ def yorunge_dogrula(D, hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, 
             D.bak(s.get('payUnits') == pu and bool(s.get('ok')) == bool(ok) and s.get('pay') == pu / milli,
                   f'{et}: gün {k["day"]} savaş {i} ödeme yeniden hesapla uyuşmuyor ({s.get("payUnits")} ↔ {pu})', 'odeme')
             odeme.append(pu)
-        for n in sorted({N, *[a for a in tanim['snapshot_savas']['adaylar'] if a <= N]}):
-            birikim[n] += Fraction(3 * sum(odeme[:n]), n * tam)
+        birikim[N] += Fraction(3 * sum(odeme), N * tam)
         eski += Fraction(3 * sum(s['eski'] for s in k['savas']), N)
         gozlenen += sum(odeme[:3])
     return {'kisisel': birikim, 'eski': eski, 'harcanabilir': gozlenen // tam, 'kalan_birim': gozlenen % tam,
@@ -310,11 +322,6 @@ def analiz(yorunge, beklenen, tanim, N, tam, tam_kapsam, kip):
     out['kapi1'] = kapi(N)
     out['kapi1']['eski_kural_eslenmis_blok'] = [float(sum(r['eski'] for r in rs) / len(rs))
                                                for _, rs in sorted(bloklar.items())]
-    if kip != 'bagimsiz_kabul':
-        out['onek'] = {str(n): kapi(n) for n in sorted({*[a for a in tanim['snapshot_savas']['adaylar'] if a <= N]})
-                       if n != N}
-        out['onek_notu'] = ('Ön ek çözümlemesi bilgi içindir: aynı ham satırların ilk n savaşı = n savaşlık koşu '
-                            '(tohum formülü N\'den bağımsız). Resmî değer seçimi DEĞİLDİR.')
     hucre = defaultdict(list)
     for y in beklenen:
         hucre[(y['yol'], y['kademe'], y['takas'])].append(float(yorunge[y['etiket']]['kisisel'][N]))
@@ -339,7 +346,7 @@ def analiz(yorunge, beklenen, tanim, N, tam, tam_kapsam, kip):
 
 def disari_ozet(sonuc):
     """Dışarı çıkabilecek izinli özet: tohum, komut, ortam ve ham satır içermez."""
-    alan = ('sema', 'kip', 'aday', 'girdi_sha256', 'tanim_sha256', 'snapshot_savas', 'altyapi_gecerli', 'durum',
+    alan = ('sema', 'kip', 'aday', 'aday_manifest_sha256', 'gizli_paket_sha256', 'tanim_sha256', 'snapshot_savas', 'altyapi_gecerli', 'durum',
             'kabul_kaniti', 'hata_sayisi', 'yorunge_sayisi')
     ozet = {k: sonuc.get(k) for k in alan}
     if 'kapi1' in sonuc:
