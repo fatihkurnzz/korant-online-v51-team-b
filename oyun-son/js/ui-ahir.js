@@ -93,11 +93,34 @@ function cardHtml([id, C]) {
   </article>`;
 }
 const ahirHead = () => `<h2 class="kb-h">Ahır</h2><div class="kb-rs">${kbRes('akce', 'Akçe', fmt(S.akce))}${kbRes('gem', 'Yakut', fmt(S.yakut))}</div>`;
-const ahirBody = () => `<div class="ka-grid">${mine().map(cardHtml).join('')}</div>`;
-const ahirRedraw = () => { if (binaAcik() === 'korant-modal-stable') binaCiz(ahirHead(), ahirBody()); };
+// B3 T4: referans hiyerarşisi — solda sıkı yoldaş listesi (dokun: seç), altında SEÇİLİ yoldaşın ayrıntısı ve tek eylem yeri;
+// sahnede seçili yoldaşın büyük vitrini (mevcut 512² portre) ve ad levhası. Eski kart (cardHtml) yedek olarak durur.
+let ahirSec = null;
+const secId = () => { const L = mine(); if (ahirSec && L.some(([id]) => id === ahirSec)) return ahirSec; const a = S.ahir?.active; if (a && L.some(([id]) => id === a)) return a; const o = L.find(([id]) => S.ahir?.own?.[id]); return (o || L[0])?.[0] || null; };
+function rowHtml([id, C], sel) {
+  const o = S.ahir?.own?.[id], act = S.ahir?.active === id, lockLv = !o && S.lvl < C.lvReq;
+  const durum = o ? `Sv. ${o.lv || 1}${act ? ' · Aktif' : ''}` : lockLv ? `Sv. ${C.lvReq}+ · Kilitli` : 'Açılmadı';
+  return `<button class="ka-row${sel ? ' sec' : ''}${act ? ' act' : ''}${o ? '' : ' kapali'}${lockLv ? ' kilit' : ''}" data-a="ahirSec" data-id="${id}" aria-pressed="${sel}">
+    <span class="ka-por"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"></span><span class="ka-inf"><b>${esc(C.name)}</b>${statsHtml(id, o?.lv || 1, false)}</span><em class="ka-dr">${durum}</em></button>`;
+}
+function detHtml(id) {
+  const C = COMPANIONS[id]; if (!C) return '';
+  const full = cardHtml([id, C]), bt = full.match(/<div class="ka-bt">([\s\S]*?)<\/div>\s*<\/article>/)?.[1] || '', xp = full.match(/<div class="ka-xp"[\s\S]*?<\/small><\/div>/)?.[0] || '';
+  const o = S.ahir?.own?.[id], lv = o?.lv || 1;
+  return `<div class="ka-det"><div class="ka-dtx"><p class="ka-sk">${esc(C.skill.desc)}</p>${o ? statsHtml(id, lv, true) + xp : ''}</div><div class="ka-bt">${bt}</div></div>`;
+}
+function vitHtml(id) {
+  const C = COMPANIONS[id]; if (!C) return '';
+  return `<div class="ka-vit" aria-hidden="true"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"><span class="ka-vad"><b>${esc(C.name)}</b>${statsHtml(id, S.ahir?.own?.[id]?.lv || 1, false)}</span></div>`;
+}
+const ahirBody = () => { const sid = secId(); return `<div class="ka-list">${mine().map(e => rowHtml(e, e[0] === sid)).join('')}</div>${detHtml(sid)}${vitHtml(sid)}`; };
+ACT.ahirSec = d => { ahirSec = d.id; ahirRedraw(); };
+// vitrin kaydırılan gövdenin dışında, katmanın kökünde durur (sahne alanında; gövdenin kırpmasından etkilenmez)
+const vitTasi = () => { if (!ov) return; ov.querySelector(':scope > .ka-vit')?.remove(); const v = ov.querySelector('.kb-body .ka-vit'); if (v) ov.appendChild(v); };
+const ahirRedraw = () => { if (binaAcik() === 'korant-modal-stable') { binaCiz(ahirHead(), ahirBody()); vitTasi(); } };
 
 /** Ahır penceresini açar (başkent hotspot'u `ahir`). */
-ACT.ahir = () => binaAc('korant-modal-stable', 'Ahır', ahirHead(), ahirBody());
+ACT.ahir = () => { binaAc('korant-modal-stable', 'Ahır', ahirHead(), ahirBody()); vitTasi(); };
 /** Yoldaş aç (Akçe ya da Yakut). */
 ACT.ahirAc = async d => { const r = await run('ahir.unlock', { id: d.id, pay: d.pay }); icmSoz(r ? 'basari' : 'basarisizlik'); if (r) toast(`${COMPANIONS[d.id].name} artık ahırında.`); ahirRedraw(); };
 /** Kuşan; etkin yoldaşa yeniden basmak onu çıkarır. */

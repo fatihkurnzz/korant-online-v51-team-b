@@ -2,8 +2,8 @@
 // alınınca "Alındı" mührü. Raf 8 saatte bir yenilenir (shared/karaborsa.js); geri sayım başlıkta.
 import { icmSoz } from './ic-mekan.js'; // P33: kaçakçı başarı/başarısızlık satırı (GPT)
 import { S, now } from './api.js';
-import { ACT, esc, fmt, run, openWin, redraw, cur, reload, clockText, ico, lootToast, toast, confirmBox } from './ui-core.js';
-import { itemBase, GRADES, gradeOf } from '../shared/items.js';
+import { ACT, esc, fmt, run, openWin, redraw, cur, reload, clockText, ico, lootToast, toast, confirmBox, statText } from './ui-core.js';
+import { itemBase, GRADES, gradeOf, mainStats, isCoef } from '../shared/items.js';
 import { svg } from './icons.js';
 // P29: üst afiş düz dosya sahneler/banner_karaborsa.webp (p24 ban_karaborsa kalktı; pencere açılınca iner)
 const BAN = new URL('sahneler/banner_karaborsa.webp', document.baseURI).href; // tam adres: --ban p24-ekranlar.css'te çözülür (göreli yol css/ altına düşerdi)
@@ -17,10 +17,12 @@ function card(o, got) {
   const g = it ? gradeOf(it.b, it.g) : null, gc = g != null ? GRADES[g].color : '#c9b8ff';
   const name = it ? B.name : o.name, sub = it ? `${GRADES[g].name} · ${B.req > 1 ? `Sv. ${B.req}` : 'şartsız'}` : 'Malzeme';
   const pic = it ? ico(it, 'kb-ico') : `<span class="kb-gico">${goodsIcon(o.give)}</span>`;
+  // B3 (P35 Karaborsa): kartta eşyanın ana niteliği (ör. "Saldırı 48"); malzemede satır yok
+  const st0 = it ? Object.entries(mainStats(it)).find(([k]) => !isCoef(k)) : null, stat = st0 ? statText({ [st0[0]]: st0[1] }, it) : '';
   return `<article class="kb-card k-card2${got ? ' got' : ''}" style="--gc:${gc}">
     <span class="kb-off">−%${o.disc}</span>
     <div class="kb-pic">${pic}</div>
-    <b class="kb-name" title="${esc(name)}">${esc(name)}</b><small class="kb-sub">${esc(sub)}</small>
+    <b class="kb-name" title="${esc(name)}">${esc(name)}</b><small class="kb-sub">${esc(sub)}</small>${stat ? `<small class="kb-stat">${esc(stat)}</small>` : ''}
     <div class="kb-price"><s>${fmt(o.base)}</s><span>${GEM}${fmt(o.price)}</span></div>
     ${got ? '<span class="kb-seal">Alındı</span>' : `<button class="kb-buy k-btn1" data-a="kbBuy" data-i="${o.i}" ${S.yakut < o.price ? 'data-poor="1"' : ''}>Satın al</button>`}
   </article>`;

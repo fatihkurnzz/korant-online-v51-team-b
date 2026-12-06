@@ -247,9 +247,9 @@ html[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-auto-r
    aynı collectionCat eylemini taşıdığı için çip şeridinde yalnız eşya alt süzgeçleri + "Sadece eksikler" kalır (hepsi ilk görünümde);
    açıklama notu listenin altına iner (gizlenmez); kayıt satırı alçalır → ilk görünümde 2 tam satır. */
 html[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: calc(50% + 124px) !important; right: 48px !important; }
-html[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { overflow: visible !important; text-overflow: clip !important; font-size: 10.5px !important; letter-spacing: 0 !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { overflow: visible !important; text-overflow: clip !important; font-size: 11px !important; letter-spacing: 0 !important; }
 html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: calc(50% + 104px) !important; right: 44px !important; }
-html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { display: block !important; white-space: nowrap !important; font-size: 9.6px !important; -webkit-line-clamp: none; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { display: block !important; white-space: nowrap !important; font-size: 11px !important; -webkit-line-clamp: none; }
 html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) { display: flex !important; flex-direction: column; }
 html[data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > * { flex: none; }
 html[data-faction] #win#win#win#win[data-scr="basarim"] #page > .b3-kol-not { order: 8; display: block !important; margin: 6px 2px 2px; }
@@ -495,12 +495,12 @@ html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh { con
 html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-nav { align-self: start; height: calc(round(down, 100cqh + 3px, 47px) - 3px); padding: 0 3px 0 1px !important; gap: 3px !important; -webkit-mask-image: none !important; mask-image: none !important; scroll-snap-type: y mandatory; }
 html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-nav > button { height: 44px; scroll-snap-align: start; box-sizing: border-box; }
 html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-page { align-self: stretch; }
-html.narrow[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag > .wctx { white-space: nowrap !important; display: block !important; font-size: 10px !important; letter-spacing: 0 !important; }
+html.narrow[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag > .wctx { white-space: nowrap !important; display: block !important; font-size: 11px !important; letter-spacing: 0 !important; }
 /* Bildirimler: süre ve okunmamış noktası tek satırda dikey ortalı; liste altında solma (kaydırma ipucu) */
 html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow .pa-nm { display: flex !important; flex-direction: row !important; align-items: center; gap: 7px; align-self: center; }
 html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow .pa-nm time { font-size: 12px; line-height: 1; }
 html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow .pa-nm .pa-dot { margin: 0 !important; position: static !important; }
-html[data-faction] #win#win#win#win:is([data-scr="bildirim"], [data-scr="duyuru"]) #page { -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), #0008 calc(100% - 6px), #0003); mask-image: linear-gradient(#000 calc(100% - 20px), #0008 calc(100% - 6px), #0003); }
+/* (tur 4: Bildirimler/Duyurular sabit alt maskesi kaldırıldı — ortak katmanın kaydırma ipucuyla çakışıyordu) */
 /* Rehber 667: başlık özeti kesilmez (plaka sola kayar, özet tek satır) */
 html.narrow[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header > h2 { translate: -22px 0; }
 html.narrow[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag { left: calc(50% + 82px) !important; right: 46px !important; overflow: visible !important; }
@@ -540,3 +540,170 @@ html[data-faction] #win#win#win#win[data-scr="destan"] .dsx-l .ds-head { overflo
 #tksel#tksel.ks .ks-list { top: calc(var(--pad-t) + 74px) !important; }
 #tksel#tksel.ks .ks-brand .srv-tag { position: relative; font: 600 11px/14px 'Source Serif 4', Georgia, serif; padding: 0 8px; }
 #tksel#tksel.ks .ks-brand .srv-tag::after { content: ''; position: absolute; inset: -15px -12px; }
+
+/* ==================================================================================================
+   DÖRDÜNCÜ TUR (06.12) — tur 3 bağımsız puanlamasının zorunlu retleri + 85 altı yerleşim kusurları. Önceki kurallar korunur.
+   ================================================================================================== */
+/* ---- 4T-1. YETENEK · AĞAÇ: kilit yazısı ilk düğüm satırının ÜSTÜNDE ayrı şerit (çakışma yok) ----
+   Kilitli ağaçta harita 32 px aşağı iner, "Yalnız … uzmanlığında" bu boşlukta durur; ağaç yüksekliği yine tam satıra yuvarlanır
+   (başlık 22 + şerit 32 + n×44 + alt şerit 45). Gri/karartma süzgeci şeride değil yalnız düğümlere/çizgilere uygulanır.
+   Düğüm seviye sayıları 12 px; bağlantı çizgileri belirgin. */
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut { height: calc(101px + round(down, 100cqh - 101px, 44px)); }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut .yt-map { margin-top: 32px !important; filter: none !important; }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut .yt-map > :not(.yt-shut) { filter: grayscale(.6) brightness(.72); }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut .yt-shut { inset: -31px 2px auto !important; height: 29px; box-sizing: border-box; display: flex !important; align-items: center; justify-content: center; padding: 0 4px !important; border: 1px solid #ffffff22; background: #000c !important; color: #ffe2a0 !important; font: 600 11px/13px 'Source Serif 4', Georgia, serif !important; z-index: 2; }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-n em { min-width: 16px; font: 800 12px/14px 'Source Serif 4', Georgia, serif !important; right: -3px; bottom: -4px; }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-map line { stroke: #8c7448; stroke-width: 2.2; }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-map line.lit { stroke-width: 3; }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-th small { font-size: 12px !important; }
+html[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut { scroll-padding-top: 54px; }
+
+/* ---- 4T-2. BAŞARIMLAR · KOLEKSİYON: dört büyük koleksiyon kartı (P35: görsel + başlık + sayaç + ilerleme + simge sırası) ----
+   2×2 kart; simge sırası gerçek kayıtlardan (ui-kalicilik.js .b3-kol-ic), eksikler soluk. Altında süzgeç + kayıt listesi (sayfa içi kaydırma). */
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px 8px !important; margin: 0 0 6px !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { grid-template-columns: 62px minmax(0, 1fr) auto !important; grid-template-rows: 17px 13px 9px 34px !important; gap: 3px 10px !important; min-height: 0 !important; padding: 7px 14px 7px 9px !important; align-items: center; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g { grid-column: 1 !important; grid-row: 1 / -1 !important; display: grid !important; width: 62px !important; height: 62px !important; border-radius: 6px; background: radial-gradient(circle at 50% 40%, #ffffff1a, #0000 70%), #00000059; box-shadow: inset 0 0 0 1px #c9a86a66, inset 0 0 12px #000a; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g :is(svg, img) { width: 38px !important; height: 38px !important; filter: drop-shadow(0 2px 2px #000); }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > b { grid-column: 2 !important; grid-row: 1 !important; font-size: 14px !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > span { grid-column: 2 !important; grid-row: 2 !important; font: 700 12px/13px 'Source Serif 4', Georgia, serif !important; color: #e8d7b0 !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-p { grid-column: 3; grid-row: 1 / span 2; align-self: center; font: 700 15px/1 Cinzel, Georgia, serif; font-style: normal; color: #f6dc94; text-shadow: 0 1px 2px #000; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar { grid-column: 2 / span 2 !important; grid-row: 3 !important; height: 8px !important; border-radius: 4px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-ic { grid-column: 2 / span 2; grid-row: 4; display: flex; gap: 6px; align-items: center; min-width: 0; overflow: hidden; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > * { flex: none; width: 34px !important; height: 34px !important; margin: 0 !important; box-sizing: border-box; border-radius: 4px; overflow: hidden; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > .ico .ig :is(svg, img) { width: 26px; height: 26px; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > .b3-kol-m { display: block; border: 1px solid #c9a86a88; background: #0008; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > .b3-kol-m > img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > .b3-kol-d { display: grid; place-items: center; border: 1px solid #c9a86a88; background: linear-gradient(180deg, #3a2c18, #1a120a); font: 700 13px/1 Cinzel, Georgia, serif; font-style: normal; color: #f6dc94; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > .eksik { filter: grayscale(1) brightness(.5); opacity: .8; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { grid-template-columns: 52px minmax(0, 1fr) auto !important; grid-template-rows: 15px 13px 8px 30px !important; gap: 2px 8px !important; padding: 5px 12px 5px 7px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g { width: 52px !important; height: 52px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g :is(svg, img) { width: 32px !important; height: 32px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > b { font-size: 12.5px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-p { font-size: 13px; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > * { width: 30px !important; height: 30px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > .ico .ig :is(svg, img) { width: 22px; height: 22px; }
+/* başlık özeti (.wctx) ≥11 px (ortak özet 6. madde) */
+html[data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { font-size: 11px !important; }
+/* kart sıkı: başlık · sayaç · yüzde aynı satırda; altında çubuk ve simge sırası → süzgeç şeridi ilk görünümde tam */
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { grid-template-columns: 56px minmax(0, 1fr) auto auto !important; grid-template-rows: 16px 8px 32px !important; gap: 4px 8px !important; padding: 6px 14px 6px 8px !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g { width: 56px !important; height: 56px !important; place-items: center !important; color: #e9c877 !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g > * { width: 36px !important; height: 36px !important; margin: 0 !important; position: static !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > span { grid-column: 3 !important; grid-row: 1 !important; align-self: center; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-p { grid-column: 4 !important; grid-row: 1 !important; font-size: 14px !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar { grid-column: 2 / -1 !important; grid-row: 2 !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-ic { grid-column: 2 / -1 !important; grid-row: 3 !important; }
+html[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > * { width: 32px !important; height: 32px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { grid-template-columns: 50px minmax(0, 1fr) auto auto !important; grid-template-rows: 15px 7px 28px !important; gap: 3px 7px !important; padding: 5px 12px 5px 7px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g { width: 50px !important; height: 50px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g > * { width: 30px !important; height: 30px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-ic > * { width: 28px !important; height: 28px !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kols { gap: 4px 6px !important; margin-bottom: 4px !important; }
+
+/* ---- 4T-3. YÜKLEME (#loading:not(.ready)) ----
+   880'de iki yandaki siyah şerit: açılış görselinin kendisi (img/korant-acilis.jpg, mevcut varlık) kaplayan, bulanık ve koyu bir alt katman
+   olarak yanlara uzar; önde görsel yine tam (contain) ve P27 kenar maskesiyle bu katmana yumuşak geçer. 667'de (≈16:9) fark görünmez.
+   Çubuk/yüzde tutarlılığı: dolgu genişliği geçişsiz (temel.css .35s geçiş yüzde yazısından geri kalıyordu: "%100" iken çubuk yarım). */
+html.giris2:not(.ld-bekle) #loading:not(.ready) .ld-blur { display: block !important; position: absolute; inset: -6%; background: url(../img/korant-acilis.jpg) center / cover no-repeat; filter: blur(16px) brightness(.5) saturate(1.1); transform: none; }
+html.giris2 #loading:not(.ready) .ld-bar i { transition: none !important; }
+/* yüzde çubuğun sağında, 13 px altın (çubuğun parlak dolgusu üstünde beyaz 11 px okunmuyordu); durum yazısı çubuktan 14 px ayrık */
+html.giris2 #loading:not(.ready) .ld-foot { column-gap: 14px !important; }
+html.giris2 #loading:not(.ready) .ld-foot > .ld-bar { margin-right: 48px !important; overflow: visible !important; }
+html.giris2 #loading:not(.ready) .ld-foot > .ld-bar b { inset: 50% auto auto calc(100% + 8px) !important; translate: 0 -50%; display: block !important; width: max-content; font: 700 13px/1 Cinzel, Georgia, serif !important; color: #f6dc94 !important; letter-spacing: .02em; text-shadow: 0 1px 2px #000, 0 0 6px #000 !important; }
+html.giris2 #loading:not(.ready) .ld-foot { grid-template-columns: max-content minmax(0, 1fr) !important; }
+html.giris2 #loading:not(.ready) .ld-foot > .ld-txt::after { width: 2.2em; letter-spacing: .1em; }
+html.giris2 #loading:not(.ready) .ld-foot > .ld-bar { width: auto !important; justify-self: stretch !important; }
+
+/* ---- 4T-4. AYARLAR · GRAFİK: kademe satırı referans gibi iki satır (üstte ad, altında açıklama; ortalı) ----
+   Yan yana "ad | 3 satır açıklama" yoğundu. Satır 48 px (ad 13 px + açıklama 11,5 px en çok 2 satır), liste sütunu genişler, önizleme daralır.
+   Liste görünür yüksekliği tam satıra yuvarlanır (yarım satır yok); sığmayan satır liste içinde kayar (satıra oturur) + alt kenarda ▾ ipucu. */
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx { container-type: size; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important; align-items: start; }
+html.narrow[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) !important; height: calc(var(--wc-h) - 140px) !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-gfx { position: relative; box-sizing: border-box; gap: 2px !important; height: calc(round(down, 100cqh + 2px, 52px) - 2px); max-height: 100cqh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-gfx::-webkit-scrollbar { display: none; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx > .b3-onz { align-self: stretch; height: 100cqh; box-sizing: border-box; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt { flex: none !important; box-sizing: border-box; height: 50px !important; min-height: 50px !important; scroll-snap-align: start; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px !important; padding: 2px 14px !important; text-align: center !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt > b { font: 700 13px/15px Cinzel, Georgia, serif !important; letter-spacing: .05em; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt > small { font: 500 11.5px/13.5px 'Source Serif 4', Georgia, serif !important; text-align: center !important; letter-spacing: 0 !important; color: #e3d6b8 !important; max-width: 100%; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt .pa-ok { position: static !important; transform: none !important; display: inline; margin: 0 4px 0 0 !important; font-size: 13px !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt:has(> .pa-ok) > b { display: inline-flex; align-items: center; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt.on { box-shadow: inset 0 0 0 1px #f0d58a, 0 0 8px #f0d58a55 !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-gfx:not(:has(> .pa-opt:last-child:is(:only-child))) { padding-bottom: 0; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-gfx { height: calc(round(down, 100cqh + 2px, 47px) - 2px) !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt { height: 45px !important; min-height: 45px !important; gap: 1px !important; padding: 1px 14px !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt > b { line-height: 14px !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt > small { line-height: 12.6px !important; }
+/* satır çerçevesi (border-image) kalın: satır 54 px, adım 56; liste/önizleme sayfanın görünür yüksekliğinde (pencere alt çerçevesine binmez) */
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx { height: calc(var(--wc-h) - 140px) !important; box-sizing: border-box; }
+html.narrow[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx { height: calc(var(--wc-h) - 131px) !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-gfx { height: calc(round(down, 100cqh + 2px, 56px) - 2px) !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt { height: 54px !important; min-height: 54px !important; }
+html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt.on { box-shadow: none !important; }
+@supports (animation-timeline: scroll()) and (mask-clip: no-clip) {
+  html[data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-gfx { mask-clip: no-clip; mask-repeat: repeat; animation: b3-kaydir-ipucu linear both; animation-timeline: scroll(self y); }
+}
+
+/* ---- 4T-5. ANSİKLOPEDİ · REHBER ----
+   Bölüm listesi: düğme 44 px + 1 px ara (adım 45) → 880'de 5 tam bölüm (önce 4 + boşluk), 667'de 4; liste satıra oturur, altta kaydırma ipucu.
+   Parşömen: alttaki yarım satır kesik görünmesin diye son 40 px tamamen solar (sona inince kalkar). */
+html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-nav { height: calc(round(down, 100cqh + 1px, 45px) - 1px) !important; gap: 1px !important; }
+@keyframes b3g4-ipucu-guclu {
+  0%, 96% { -webkit-mask-image: linear-gradient(#000 calc(100% - 42px), transparent calc(100% - 4px)); mask-image: linear-gradient(#000 calc(100% - 42px), transparent calc(100% - 4px)); }
+  100% { -webkit-mask-image: none; mask-image: none; }
+}
+@supports (animation-timeline: scroll()) and (mask-clip: no-clip) {
+  html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-nav { mask-clip: no-clip; mask-repeat: repeat; animation: b3-kaydir-ipucu linear both; animation-timeline: scroll(self y); }
+  html[data-faction][data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame .rh-page { mask-clip: no-clip; mask-repeat: repeat; animation: b3g4-ipucu-guclu linear both; animation-timeline: scroll(self y); }
+}
+/* başlık özeti (.wctx) 11 px; 667'de sağa yaslı (Kragmir plakası daha geniş: soldaki rakam plakanın altında kalıyordu) */
+html.narrow[data-faction] #win#win#win#win:is([data-scr="basarim"], :has(nav.tabs > [data-id="rehber"])) .frame > header .wres.wtag { justify-content: flex-end !important; text-align: right !important; }
+html.narrow[data-faction] #win#win#win#win:is([data-scr="basarim"], :has(nav.tabs > [data-id="rehber"])) .frame > header .wres.wtag > .wctx { text-align: right !important; margin-left: auto !important; }
+
+/* ---- 4T-6. DUYURULAR: süre ("1 gün •") başlık satırının sağına → kart ≈20 px alçalır; 667'de iki duyuru da tam görünür ---- */
+html[data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news { min-height: 80px !important; }
+html[data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb { position: static; gap: 3px !important; }
+html[data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > .pa-nm { position: absolute; top: 12px; right: 16px; width: auto !important; }
+html[data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > h3 { padding-right: 62px; }
+html[data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > h3 { font-size: 16px !important; }
+html[data-faction] #win#win#win#win[data-scr="duyuru"] .frame > header .wres.wtag > .wctx { font-size: 11px !important; color: #e8d7b0 !important; }
+html.narrow[data-faction] #win#win#win#win:is([data-scr="basarim"], :has(nav.tabs > [data-id="rehber"])) .frame > header .wres.wtag > .wctx { white-space: normal !important; display: block !important; line-height: 13px !important; max-width: 100% !important; overflow: visible !important; }
+html.narrow[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag { left: calc(50% + 104px) !important; }
+
+/* ---- 4T-7. MENÜ ÇEKMECESİ: başlık simetrik (arma · MENÜ · arma; tek yana uzanan çizgi kalktı) ---- */
+html.p23[data-faction][data-faction][data-faction] #modal .box.p23m .p23m-hd h2::after { width: 30px !important; height: 30px !important; background: var(--amb-sancak) center / contain no-repeat !important; filter: drop-shadow(0 2px 3px #000b); }
+html.p23[data-faction="ocak"][data-faction][data-faction] #modal .box.p23m .p23m-hd h2::after { background-image: var(--amb-ocak) !important; }
+html.narrow.p23[data-faction][data-faction][data-faction] #modal .box.p23m .p23m-hd h2::after { width: 26px !important; height: 26px !important; }
+html.p23[data-faction][data-faction][data-faction] #modal .box.p23m .p23m-hd h2 { gap: 14px !important; }
+
+/* ---- 4T-8. ÖĞRETİCİ ORMAN: "Atla" yazılı düğme (P35: "Atla ▸") ----
+   Atla düğmesinin zaten var olan erişilebilir etiketi ("Öğreticiyi atla", .p26o-sr) görünür yapılır: sağ üstte ince çerçeveli hap, dokunma alanı 44 px yüksek;
+   sayfa sayacı onun soluna, metin sağ sütuna binmez. Yeni dizgi yok. */
+html[data-faction] #p26orman .p26o-x { right: calc(1.6cqw + 4px) !important; top: 4px !important; width: auto !important; min-width: 44px; height: 44px !important; padding: 0 !important; display: flex !important; align-items: center; background: none !important; color: #f1dcab !important; font-size: 12px !important; }
+html[data-faction] #p26orman .p26o-x .p26o-sr { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip-path: none !important; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 12px; border: 1px solid #c9a45a99; border-radius: 15px; background: linear-gradient(180deg, #1d2a44, #0e1526); box-shadow: inset 0 1px 0 #ffffff1a, 0 1px 3px #000a; font: 600 12px/1 var(--o-serif, 'Source Serif 4'), Georgia, serif; color: #f1dcab; letter-spacing: .02em; white-space: nowrap; }
+html[data-faction] #p26orman .p26o-x .p26o-sr::after { content: '›'; font-size: 15px; line-height: 1; color: #e9c877; }
+html[data-faction="ocak"] #p26orman .p26o-x .p26o-sr { border-color: #b4522e; background: linear-gradient(180deg, #3a1a12, #1c0c08); }
+html[data-faction] #p26orman .p26o-say { right: calc(1.6cqw + 140px) !important; }
+html[data-faction] #p26orman .p26o-txt { right: calc(1.6cqw + 132px) !important; }
+
+/* ---- 4T-9. BİLDİRİMLER: özet bandı ve satırlar alçalır → 880'de 3 bildirim (referans gibi), 667'de 2 tam + kaydırma ipucu ---- */
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-band { min-height: 46px !important; height: 46px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; margin-bottom: 4px !important; align-items: center; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-band .pa-env { height: 28px !important; width: 42px !important; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-band > .btn { height: 44px !important; min-height: 44px !important; margin: -2px 0 !important; align-self: center; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-grp > h4 { margin: 0 0 2px !important; line-height: 14px !important; min-height: 0 !important; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list { gap: 3px !important; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { min-height: 50px !important; height: 50px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; margin: 0 !important; align-items: center !important; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-band { min-height: 44px !important; height: 44px; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list { gap: 2px !important; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { min-height: 46px !important; height: auto !important; padding-top: 1px !important; padding-bottom: 1px !important; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow .pa-nic { margin-top: 0 !important; margin-bottom: 0 !important; }
+html:not(.narrow)[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { height: 46px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { padding-top: 0 !important; padding-bottom: 0 !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow .pa-nb { padding-top: 2px; padding-bottom: 2px; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { border-top-width: 1px !important; border-bottom-width: 1px !important; }
+html:not(.narrow)[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { height: auto !important; }
+/* görünür yükseklik tam satıra yuvarlanır (yarım satır yok → dokunma alanı kesik satır kalmaz): sayfa = dolgu + bant + ayraç + n × satır adımı.
+   880: satır 46 px (adım 48) → 3 bildirim; 667: başlıklar iki satıra sarabildiği için satır 54 px (adım 56) → 2 bildirim; gerisi kaydırmayla (ortak ipucu). */
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .wbody:has(> #page > .pa-band) { container-type: size; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .wbody > #page:has(> .pa-band) { --b4-st: 48px; flex: none !important; box-sizing: border-box; height: calc(82px + round(down, 100cqh - 130px, var(--b4-st))) !important; }
+html.narrow[data-faction] #win#win#win#win[data-scr="bildirim"] .wbody > #page:has(> .pa-band) { --b4-st: 56px; }
+html[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { height: 46px !important; min-height: 46px !important; overflow: hidden; }
+html.narrow[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { height: 54px !important; min-height: 54px !important; }

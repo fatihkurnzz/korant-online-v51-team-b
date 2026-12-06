@@ -64,6 +64,7 @@ ACT.clanhq = () => { if (S.clan && !locked('clan')) return ACT.goKlan(); K.fromH
 async function loadLobby() {
   const r = await run('clan.search');
   if (S.clan) { setTimeout(() => ACT.clan(), 0); return null; } // bekleyen başvuru onaylanmış
+  await p25cLoad(); // B3 t4: kilitli tesis önizlemesi aynı tesis görsellerini kullanır
   return r;
 }
 async function loadHome(tab) {
@@ -88,6 +89,7 @@ function lobby() {
   return `${K.fromHq ? hqJoin() : ''}<div class="hint">Klan, aynı taraftan oyuncuların birliğidir: birlikte <b>Oba Avı</b>'na çıkar, klan görevlerini tamamlar, bağışla klanı büyütür. Klan seviyesi üye sınırını ve <b>pelerininin boyunu</b> belirler: klana girince karakterin klanın pelerinini kuşanır.</div>
     ${D.invites.length ? `<h3>Davetler</h3>${D.invites.map(c => row(c, `<button class="btn sm green" data-a="clanJoin" data-id="${esc(c.id)}" ${c.members < c.max ? '' : 'disabled'}>Katıl</button><button class="btn sm" data-a="clanDecline" data-id="${esc(c.id)}">Reddet</button>`, ` · davet eden: ${esc(c.by)}`)).join('')}` : ''}
     <div class="row">${med('clan', 'red')}<div class="grow"><b>Klan kur</b> <span class="mut">(${ri('akce')} ${fmt(CLAN.cost)} akçe)</span><br><input type="text" id="cname" maxlength="16" placeholder="Klan adı (3-16 harf)" autocomplete="off" data-enter="clanCreate" style="width:100%;margin-top:4px"></div><button class="btn red" data-a="clanCreate">Kur</button></div>
+    <div class="kl-tpre">${HQ_KEYS.map(id => `<span class="kl-tp" title="${HQ_FAC[id].desc}"><span class="p25c-fi" data-ic="${FAC_IMG[id] || 'ic_hq'}" aria-hidden="true"></span><small>${HQ_FAC[id].name}</small><i class="kl-tl">${ri('lock')}</i></span>`).join('')}</div>
     <h3>${FACTIONS[S.faction].name} klanları</h3>${D.clans.map(c => row(c, join(c))).join('') || '<p class="mut">Henüz klan yok. İlkini sen kur.</p>'}`;
 }
 ACT.clanCreate = async () => { if (await run('clan.create', { name: $('#cname').value })) { toast('Klan kuruldu. Reis sensin.'); ACT.clan({ tab: 'genel' }); } };

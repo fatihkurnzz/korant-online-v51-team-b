@@ -151,7 +151,23 @@ function paint(stick) {
   const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
   el.innerHTML = listHtml();
   if (stick && atEnd || !el.dataset.init) { el.scrollTop = el.scrollHeight; el.dataset.init = 1; }
+  fitRows(el);
 }
+// B3 t4: liste yüksekliği tam satıra yuvarlanır; sonda dururken en üst satır duyurunun altında yarım kalmaz (her ekran ölçüsünde)
+function fitRows(el = $('#chlist')) {
+  if (!el || cur() !== CH.cfg) return;
+  const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  el.style.flex = el.style.height = el.style.marginTop = '';
+  const rows = [...el.children]; if (rows.length < 2) return;
+  const cs = getComputedStyle(el), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), gap = parseFloat(cs.rowGap) || 0, avail = el.clientHeight;
+  let used = pad, n = 0;
+  for (let i = rows.length - 1; i >= 0; i--) { const h = rows[i].offsetHeight + (n ? gap : 0); if (used + h > avail) break; used += h; n++; }
+  if (n === rows.length || !n) { if (atEnd) el.scrollTop = el.scrollHeight; return; }
+  const edge = el.offsetHeight - el.clientHeight;
+  el.style.flex = 'none'; el.style.height = (cs.boxSizing === 'border-box' ? used + edge : used - pad) + 'px'; el.style.marginTop = (avail - used) + 'px';
+  if (atEnd) el.scrollTop = el.scrollHeight;
+}
+addEventListener('resize', () => requestAnimationFrame(() => fitRows()));
 ACT.chSend = async () => {
   const el = $('#chtext'); if (!el) return;
   const text = el.value.trim(); if (!text) return;

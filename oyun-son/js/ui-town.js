@@ -14,6 +14,9 @@ import { potSvg } from './iksir.js'; // iksir rafı (sürüm 12)
 import { fishBagValue } from '../shared/balik.js'; // Tüccar balık da alır (ui-balik.js: ACT.balikSat)
 import { priceBounds, fairValue } from '../shared/guard.js';
 import { PREMIUM_SKU, storePrice, tl } from '../shared/config/storePrices.js'; // P28 O9: Premium TL fiyatı tek kaynaktan
+import { statText, rarTag } from './ui-core.js'; // B3 Pazar "Seçili Eşya" paneli
+import { subSection } from './esya-parts.js';
+import { mainStats } from '../shared/items.js';
 import { ACT, $, esc, fmt, pct, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, doAct, cur, mobImg, ico, itemLine, lootBox, lootToast, dropText, dropLabel, locked, lockNote, loading, clockText, ELEMENT, myTier, med, resTile, lootChip, lootKind, dropIco } from './ui-core.js';
 import { sico } from './ui-party.js';
 import { p24Img, p24ImgSync } from './ui-kaplama.js'; // P24: Kader Çarkı kristalleri, NPC portreleri
@@ -95,7 +98,7 @@ ACT.mineTrade = async d => { const r = await doAct('mine.trade', { k: d.k, n: +d
 // ---------- Pazar ve Tüccar ----------
 // Sürüm 13: Yemin Pazarı'nda iki ayrı yer ve iki ayrı pencere. Pazar: oyuncudan oyuncuya ilanlar (market.list / sell / mine / cancel / buy).
 // Tüccar: NPC dükkânı (npc.buy / npc.sell; shared/npc.js). İksirler başkentteki İksir ve Parşömen dükkânına taşındı (aşağıda).
-const MV = { sub: 'buy', kind: 'all', rar: 'all', cls: 'all', sort: 'new', q: '', sel: null };
+const MV = { sub: 'buy', kind: 'all', rar: 'all', cls: 'all', sort: 'new', q: '', sel: null, bsel: null, pg: 0 };
 const TV = { sub: 'weapons', shop: 'halvor', cls: 'all', pick: new Set(), last: null, soz: null };
 // P33 (GPT NPC replikleri): tezgâh → GPT eylem adı; satış/alış SONUCUNDAN sonra NPC satırı (TR'de; Kragmir tüccarına Halvor satırı kopyalanmaz)
 const SOZ_TEZGAH = { halvor: 'merchant', silah: 'c_silah', zirh: 'c_zirh', taki: 'c_taki' };
@@ -167,10 +170,13 @@ ACT.npcTaki = d => openShop('taki', d?.sub);
 ACT.tuccarSub = k => { if (tutorialBuy()) return ACT.tuccar(); if (k === 'weapons') return ACT.npcSilah(); if (k === 'armors') return ACT.npcZirh(); if (k === 'jewels') return ACT.npcTaki(); openShop('halvor', k); };
 ACT.marketKindOpen = k => { MV.kind = k; MV.sub = 'buy'; ACT.market({}); };
 ACT.marketSub = d => { MV.sub = d.k; const w = cur(); w.data = null; redraw(); reload(); };
-ACT.marketKind = d => { MV.kind = d.k; redraw(); };
-ACT.marketRar = d => { MV.rar = d.k; redraw(); };
-ACT.marketCls = d => { MV.cls = d.k; redraw(); };
-ACT.marketSort = d => { MV.sort = d.k; redraw(); };
+ACT.marketKind = d => { MV.kind = d.k; MV.pg = 0; redraw(); };
+ACT.marketRar = d => { MV.rar = d.k; MV.pg = 0; redraw(); };
+ACT.marketCls = d => { MV.cls = d.k; MV.pg = 0; redraw(); };
+ACT.marketSort = d => { MV.sort = d.k; MV.pg = 0; redraw(); };
+// B3 (P35 Pazar): satın al listesinde satır seçimi ve sayfa (yalnız görünüm; alım yine marketBuy)
+ACT.pzSec = d => { MV.bsel = +d.id; pzTabloYenile(); };
+ACT.pzSayfa = d => { MV.pg = Math.max(0, +d.pg || 0); MV.bsel = null; pzTabloYenile(); };
 ACT.marketPick = d => { MV.sel = +d.id; redraw(); };
 ACT.pzSet = d => { const el = $('#mprice'); if (el) { el.value = d.v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
 ACT.marketSell = async () => { const el = $('#mprice'), price = Math.floor(+el.value.replace(/\D/g, '')), mn = +el.dataset.min, mx = +el.dataset.max;
@@ -180,15 +186,44 @@ ACT.marketBuy = async d => { const r = await run('market.buy', { id: d.id }); if
 ACT.marketCancel = async d => { if (await run('market.cancel', { id: d.id })) reload(); };
 // Fiyat kutusu bandın dışına çıkamaz: odak kaybında en yakın sınıra çekilir (sunucu ayrıca doğrular: guard.js priceBounds)
 document.addEventListener('change', e => { const el = e.target; if (el?.id !== 'mprice' || !el.dataset.max) return; const v = Math.floor(+el.value.replace(/\D/g, '')), mn = +el.dataset.min, mx = +el.dataset.max; const c = Math.min(mx, Math.max(mn, v || mn)); if (c !== v) { el.value = c; el.dispatchEvent(new Event('input', { bubbles: true })); toast(`Fiyat bandı: ${fmt(mn)} – ${fmt(mx)} akçe.`); } });
-document.addEventListener('input', e => { if (e.target?.id !== 'pzq') return; MV.q = e.target.value; const el = document.getElementById('pzlist'); if (el && cur()?.data?.listings) el.innerHTML = pzListHtml(cur().data.listings); });
+document.addEventListener('input', e => { if (e.target?.id !== 'pzq') return; MV.q = e.target.value; MV.pg = 0; if (document.getElementById('pztablo')) return pzTabloYenile(); const el = document.getElementById('pzlist'); if (el && cur()?.data?.listings) el.innerHTML = pzListHtml(cur().data.listings); });
 
 const pzBadges = it => { const B = itemBase(it.b), n = subCount(it); return `${n ? `<span class="pz-b pz-sb">Yan stat ×${n}</span>` : ''}${B.set ? `<span class="pz-b pz-st">Set: ${esc(B.set)}</span>` : ''}${it.r ? '<span class="pz-b pz-rf">Su verilmiş</span>' : ''}`; };
-function pzListHtml(all) {
+const pzRows = all => {
   const q = MV.q.trim().toLocaleLowerCase('tr');
-  const rows = all.filter(l => {
+  return all.filter(l => {
     const B = itemBase(l.item.b), g = gradeOf(l.item.b, l.item.g);
     return (MV.kind === 'all' || B.kind === MV.kind || (MV.kind === 'weapon' && B.kind === 'shield')) && (MV.rar === 'all' || g === +MV.rar) && (MV.cls === 'all' || !B.cls || B.cls.includes(MV.cls)) && (!q || itemName(l.item).toLocaleLowerCase('tr').includes(q));
   }).sort((a, b) => MV.sort === 'lo' ? a.price - b.price : MV.sort === 'hi' ? b.price - a.price : b.exp - a.exp);
+};
+// B3 (P35-031/032 Pazar): sütun başlıklı ilan tablosu + sayfalama + sağda "Seçili Eşya" paneli. Satır sayısı ekran yüksekliğine göre (tam satır).
+const pzPer = () => innerHeight < 390 ? 3 : innerHeight < 470 ? 4 : 6;
+function pzStatRows(it) {
+  return Object.entries(mainStats(it)).map(([k, v]) => { const val = fmtStat(k, v), t = isCoef(k) ? `${STAT_LABEL[k]} ${val}` : statText({ [k]: v }, it), lb = t.endsWith(val) ? t.slice(0, -val.length).trim() : t;
+    return `<div class="pz-sr"><span>${esc(lb)}</span><b>${t.endsWith(val) ? esc(val) : ''}</b></div>`; }).join('');
+}
+function pzSecili(l) {
+  if (!l) return '<aside class="pz-secili nil"><h3>Seçili Eşya</h3><p class="mut">Bir ilana dokun: eşyanın bilgileri burada açılır.</p></aside>';
+  const it = l.item, B = itemBase(it.b), g = gradeOf(it.b, it.g), ok = !l.mine && S.akce >= l.price;
+  return `<aside class="pz-secili g${g}"><h3>Seçili Eşya</h3><div class="pz-sbody"><div class="pz-sh">${ico(it, 'lg')}<div class="grow"><span class="gn g${g}">${esc(itemName(it))}</span><span class="pz-srar">${rarTag(g)} <span class="mut">Sv. ${B.req}</span></span></div></div>
+    <div class="pz-ss">${pzStatRows(it)}</div>${subCount(it) ? subSection(it) : ''}${B.set || it.r ? `<div class="pz-bd">${B.set ? `<span class="pz-b pz-st">Set: ${esc(B.set)}</span>` : ''}${it.r ? '<span class="pz-b pz-rf">Su verilmiş</span>' : ''}</div>` : ''}
+    <p class="pz-ssat">Satıcı: <b>${esc(l.name)}${l.mine ? ' (sen)' : ''}</b> · <span class="mut">Kalan: ${clockText(l.exp - now())}</span></p></div>
+    <div class="pz-sal"><b class="price">${ri('akce')} ${Number.isFinite(l.price) ? fmt(l.price) : '—'} <small>Akçe</small></b><button class="btn green" data-a="marketBuy" data-id="${l.id}" ${ok ? '' : 'disabled'}>Satın al</button></div><p class="pz-stx mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</p></aside>`;
+}
+function pzTablo(all) {
+  const rows = pzRows(all), per = pzPer(), pn = Math.max(1, Math.ceil(rows.length / per)); MV.pg = Math.min(MV.pg, pn - 1);
+  const pg = rows.slice(MV.pg * per, MV.pg * per + per); if (!pg.some(l => l.id === MV.bsel)) MV.bsel = pg[0]?.id ?? null;
+  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(() => requestAnimationFrame(pzTasma));
+  const body = pg.length ? pg.map(l => { const g = gradeOf(l.item.b, l.item.g); return `<button class="pz-tr g${g}${l.id === MV.bsel ? ' on' : ''}${l.mine ? ' dim' : ''}" data-a="pzSec" data-id="${l.id}"><span class="pz-te">${ico(l.item)}<span class="gn g${g}">${esc(itemName(l.item))}</span></span><span class="pz-tv">${itemBase(l.item.b).req}</span><span class="pz-ts">${esc(l.name)}${l.mine ? ' (sen)' : ''}</span><b class="pz-tf price">${Number.isFinite(l.price) ? fmt(l.price) : '—'} ${ri('akce')}</b></button>`; }).join('') : '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';
+  const pager = `<button data-a="pzSayfa" data-pg="${MV.pg - 1}" ${MV.pg > 0 ? '' : 'disabled'} aria-label="Önceki sayfa">‹</button><span class="pz-sno"><b>${MV.pg + 1} / ${pn}</b><small>${rows.length} ilan</small></span><button data-a="pzSayfa" data-pg="${MV.pg + 1}" ${MV.pg < pn - 1 ? '' : 'disabled'} aria-label="Sonraki sayfa">›</button>`;
+  return { pager, html: `<div class="pz-liste" style="--pz-per:${per}"><div class="pz-th"><span>Eşya</span><span>Sv.</span><span>Satıcı</span><span>Fiyat</span></div><div id="pzlist" class="pz-tbody">${body}</div></div>${pzSecili(sel)}` };
+}
+// Seçili Eşya gövdesi taşıyorsa altta kaydırma işareti (sona inince kalkar)
+const pzTasma = () => { const b = document.querySelector('#win .pz-sbody'); if (b) b.classList.toggle('tasar', b.scrollTop + b.clientHeight < b.scrollHeight - 4); };
+document.addEventListener('scroll', e => { if (e.target?.classList?.contains('pz-sbody')) pzTasma(); }, true);
+function pzTabloYenile() { const el = document.getElementById('pztablo'), sy = document.getElementById('pzsayfa'), L = cur()?.data?.listings; if (!el || !L) return; const T = pzTablo(L); el.innerHTML = T.html; if (sy) sy.innerHTML = T.pager; }
+function pzListHtml(all) {
+  const rows = pzRows(all);
   if (!rows.length) return '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';
   return `<div class="pz-grid">${rows.map(l => `<div class="pz-card g${gradeOf(l.item.b, l.item.g)} ${l.mine ? 'dim' : ''}"><div class="pz-top">${ico(l.item, 'lg')}<div class="pz-nm">${itemLine(l.item)}</div></div>
     <div class="pz-bd">${pzBadges(l.item)}</div>
@@ -207,10 +242,10 @@ function pazarPage() {
   }
   if (!D) return subs + loading;
   if (MV.sub === 'mine') return `${subs}<div class="hint">Yuva: ${D.used}/${D.slots}. Süresi dolan eşya çantana döner; satılanların akçesi <b>Posta</b>'ya düşer.</div>${D.listings.length ? `<div class="pz-grid">${D.listings.map(l => `<div class="pz-card g${gradeOf(l.item.b, l.item.g)}"><div class="pz-top">${ico(l.item, 'lg')}<div class="pz-nm">${itemLine(l.item)}</div></div><div class="pz-bd">${pzBadges(l.item)}</div><div class="pz-bot"><span class="mut">Kalan: ${clockText(l.exp - now())}</span><b class="price">${ri('akce')} ${fmt(l.price)}</b><button class="btn sm" data-a="marketCancel" data-id="${l.id}">Geri çek</button></div></div>`).join('')}</div>` : '<p class="mut">Açık ilanın yok.</p>'}`;
-  const KIND = [['all', 'Tümü', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel']], RAR = [['all', 'Her nadirlik'], ['0', 'Standart'], ['1', 'Nadir'], ['2', 'Eşsiz']];
-  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}
-    <div class="pz-find"><input type="search" id="pzq" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off">${pzSel(MV.sort, [['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']], 'marketSort', 'Sıralama')}<span class="mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</span></div></div>
-    <div id="pzlist">${pzListHtml(D.listings)}</div>`;
+  const KIND = [['all', 'Tümü', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel']], RAR = [['all', 'Her nadirlik'], ['0', 'Standart'], ['1', 'Nadir'], ['2', 'Eşsiz']], T = pzTablo(D.listings);
+  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}<div class="pz-sayfa" id="pzsayfa" aria-label="Sayfa">${T.pager}</div>
+    <div class="pz-find"><input type="search" id="pzq" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off">${pzSel(MV.sort, [['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']], 'marketSort', 'Sıralama')}</div></div>
+    <div id="pztablo" class="pz-tablo">${T.html}</div>`;
 }
 
 // ---- Tüccar ----
@@ -271,14 +306,14 @@ const IK_TITLE = `<span class="pz-tt"><span class="pz-por">${IKSIRCI_SVG}</span>
 const ikHead = t => `<div class="pz-head ik-head k-card2"><div class="ik-por">${npcBas('maelis', IKSIRCI_SVG)}</div><div class="grow"><b>${NPC.apothecary.name}</b><p>${t === 'pots' ? 'Kazanda yeni kaynadı! Savaşta bir yudum, turunu bile bitirmez.' : 'Mühürlü parşömenler: açtığın an etkisi başlar. Her gün yenileri yazılır.'}</p></div><span class="chip rw">${ri('akce')} ${fmt(S.akce)}</span></div>`;
 // P23 K9: tek kaydırılabilir sayfa: Maelis şeridi + İKSİRLER + PARŞÖMENLER (Gemini N7). Sekme menüsü yok.
 function iksirPage23() {
-  const pots = npcPots(S).map(x => `<div class="pz-card potcard ik-card k-card"><div class="pz-top"><span class="potico">${potSvg(x.k)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.k === 'hp' ? 'Azami canının' : 'Azami mananın'} %${Math.round(x.pct * 100)}’ini hemen yeniler.</span></div><span class="ik-stok">Elinde ${x.have}/${POT.max}</span></div>
+  const pots = npcPots(S).map(x => `<div class="pz-card potcard ik-card k-card"><div class="pz-top"><span class="potico">${potSvg(x.k)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="ik-etki ik-${x.k}">+%${Math.round(x.pct * 100)} ${x.k === 'hp' ? 'Anında Can' : 'Anında Mana'}</span><span class="mut">${x.k === 'hp' ? 'Azami canının' : 'Azami mananın'} %${Math.round(x.pct * 100)}’ini hemen yeniler.</span></div><span class="ik-stok">Elinde ${x.have}/${POT.max}</span></div>
     <div class="potbuy">${POT_PACKS.map(n => { const ok = S.akce >= x.price * n && x.have + n <= POT.max; return `<button class="btn sm ${ok ? 'green' : ''}" data-a="tcPot" data-k="${x.k}" data-n="${n}" ${ok ? '' : 'disabled'}>${ri('akce')}<span><b class="ik-n">×${n}</b><i class="ik-sep"> · </i>${fmt(x.price * n)}</span></button>`; }).join('')}</div></div>`).join('');
   const scr = npcScrolls(S).map(x => { const ok = !x.lock && x.left > 0 && S.akce >= x.price;
     return `<div class="pz-card potcard ik-card k-card ${x.lock ? 'dim' : ''}"><div class="pz-top"><span class="potico">${scrollSvg(x.icon)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div><span class="ik-stok">${x.lock ? `${ri('lock')} Sv. ${x.lock}` : `Bugün ${x.left}/${x.max}`}</span></div>
       <div class="potbuy one"><button class="btn sm ${ok ? 'green' : ''}" data-a="ikScroll" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('akce')}<span>Al · ${fmt(x.price)}</span></button></div></div>`; }).join('');
-  return `<div class="g2-iksir">${ikHead('pots')}<h3 class="ik-grp">İksirler</h3><div class="pz-grid ik-grid">${pots}</div>
+  return `<div class="g2-iksir">${ikHead('pots')}<h3 class="ik-grp" id="ik-pots">İksirler<button class="ik-git" data-a="ikGit" data-to="ik-scrolls">Parşömenler ▾</button></h3><div class="pz-grid ik-grid">${pots}</div>
     <p class="mut">İksirler çantada yer kaplamaz, satılamaz ve takas edilemez. Savaşta çubuğun sağındaki iki yuvadan içilir: içmek turunu bitirmez; savaş başına her türden en çok ${POT.cap} tane, aynı türü içtikten sonra ${POT.cd} tur bekleme. Meydan ve kuşatmada iksir yoktur. Fiyat seviyenle artar.</p>
-    <h3 class="ik-grp" id="ik-scrolls">Parşömenler</h3><div class="pz-grid ik-grid">${scr}</div>
+    <h3 class="ik-grp" id="ik-scrolls">Parşömenler<button class="ik-git" data-a="ikGit" data-to="ik-pots">İksirler ▴</button></h3><div class="pz-grid ik-grid">${scr}</div>
     <p class="mut">Parşömenler alındığı anda açılır, çantada yer kaplamaz. Günlük stok 00:00’da yenilenir; fiyat seviyenle artar.</p></div>`;
 }
 function iksirPage(t) {
@@ -294,6 +329,7 @@ const POT_TAB = '<span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true">
 ACT.iksir = d => { if (d?.tab) IV.tab = d.tab === 'scrolls' ? 'scrolls' : 'pots';
   if (document.documentElement.classList.contains('p23')) { openWin({ title: IK_TITLE, render: iksirPage23 }); if (d?.tab === 'scrolls') setTimeout(() => document.getElementById('ik-scrolls')?.scrollIntoView(), 60); return; }
   openWin({ title: IK_TITLE, tab: IV.tab, tabs: [{ id: 'pots', label: 'İksirler', small: 'Can · Mana', pre: POT_TAB }, { id: 'scrolls', label: 'Parşömenler', small: 'Enerji · Meydan', pre: SCROLL_TAB }], onTab: t => { IV.tab = t; }, render: iksirPage }); };
+ACT.ikGit = d => document.getElementById(d.to)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); // B3: iki bölüm arası geçiş (yalnız kaydırma)
 ACT.ikScroll = async d => { const r = await run('npc.scroll', { id: d.id }); if (!r) return; const x = npcScrolls(S).find(s => s.id === r.id); toast(`${x ? x.name : 'Parşömen'} açıldı${r.loot?.length ? '' : ': bugün +1 meydan hakkı'}.`); if (r.loot?.length) lootToast(r.loot); redraw(); };
 
 const MAILTAB = { sys: 'Gelen', rep: 'Raporlar' };

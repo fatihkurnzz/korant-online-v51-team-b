@@ -52,7 +52,7 @@ function fightPage() {
       <div class="mz-tok"><small>Meydan hakkı</small><div class="mz-tk">${tok}</div><b>${left}/${max}</b></div>
       <div class="mz-hbtn"><button class="btn sm" data-a="season">${ri('gift')} Sezon</button><button class="btn sm" data-a="rank">${ri('rank')} Sıralama</button></div></div>
     ${raceBar(D.race, D.defGain)}
-    <div class="mz-bar"><b>Rakipler</b><small class="mut mz-foe">yalnız karşı ırk</small><span class="sp"></span><button class="btn sm ${free ? 'green' : ''}" data-a="mzRefresh">${free ? 'Rakipleri yenile' : `Yenile ${ri('akce')}${ARENA.refreshCost}`}</button>${free ? '' : `<span class="mut mz-cd" data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</span>`}</div>
+    <div class="mz-bar"><b>Rakipler</b><small class="mut mz-foe">yalnız karşı ırk</small><span class="sp"></span><button class="btn sm mz-ref ${free ? 'green' : ''}" data-a="mzRefresh">${free ? 'Rakipleri yenile' : `Yenile ${ri('akce')}${ARENA.refreshCost}`}</button>${free ? '' : `<span class="mut mz-cd" data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</span>`}</div>
     <div class="mz-list">${opp}</div>
     <details class="mz-more"><summary>Sezon ve eşleştirme</summary>${seasonHead()}</details>
     <div class="mz-modes">

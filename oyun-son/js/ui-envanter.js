@@ -44,23 +44,28 @@ export function cmpWith(it, slot = null) {
 }
 
 // ---------- Çanta ----------
-const BAGV = { f: 'all', sel: null };
+const BAGV = { f: 'all', sel: null, srt: 'deger' };
+// B3 (P35 Çanta alt şeridi): yalnız görünüm sırası; eşyaya dokunmaz
+const BAG_SRT = [['deger', 'Değer'], ['sv', 'Seviye'], ['yeni', 'Yeni']];
+const bagSort = list => BAGV.srt === 'yeni' ? [...list].sort((a, b) => b.id - a.id) : BAGV.srt === 'sv' ? [...list].sort((a, b) => (itemBase(b.b).tier - itemBase(a.b).tier) || (b.g - a.g) || (b.p - a.p)) : sortItems(list);
 const BAG_F = [['all', 'Hepsi', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel'], ['free', 'Boşta', 'list'], ['eq', 'Kuşanılı', 'party']];
 const passes = (x, f, eq) => f === 'all' || (f === 'free' ? !eq.has(x.id) : f === 'eq' ? eq.has(x.id) : (itemBase(x.b).kind === f || (f === 'weapon' && itemBase(x.b).kind === 'shield')));
 function bagHtml() {
-  const eq = equippedIds(S), list = sortItems(S.items.filter(x => passes(x, BAGV.f, eq)));
+  const eq = equippedIds(S), list = bagSort(S.items.filter(x => passes(x, BAGV.f, eq)));
   if (!S.items.some(x => x.id === BAGV.sel)) BAGV.sel = list[0]?.id ?? null;
   const it = S.items.find(x => x.id === BAGV.sel), free = it && !eq.has(it.id);
   const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">Kuşan</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
   const full = S.items.length >= BAG_LIMIT;
   return `<div class="ivbag"><div class="ivside">${itemCard(it, acts, cmpWith(it))}</div>
-    <div class="ivmain"><div class="ivtop"><b class="${full ? 'warn' : ''}">${ri('bag')} ${S.items.length}/${BAG_LIMIT}</b>${full ? '<span class="mut">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</span>' : ''}<button class="btn sm ivbulk" data-a="breakWin">${ri('shatter')}Toplu sat / parçala</button></div>
+    <div class="ivmain">${full ? '<div class="ivtop"><span class="mut">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</span></div>' : ''}
       <div class="sub ivf">${BAG_F.map(([k, n, ic]) => `<button data-a="bagF" data-id="${k}" class="${BAGV.f === k ? 'on' : ''}">${ri(ic)}${n}</button>`).join('')}</div>
-      ${invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0, empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' })}</div></div>`;
+      ${invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0, empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' })}
+      <div class="ivalt"><b class="ivsay${full ? ' warn' : ''}">${ri('bag')} ${S.items.length}/${BAG_LIMIT} Yuva</b><button class="btn sm ivsrt" data-a="bagSrt">${ri('list')}Sırala: ${BAG_SRT.find(x => x[0] === BAGV.srt)[1]}</button><button class="btn sm ivbulk" data-a="breakWin">${ri('shatter')}Toplu sat / parçala</button></div></div></div>`;
 }
 const redrawBag = () => { const pg = $('#page'); if (pg) { const y = pg.querySelector('.ivmain')?.scrollTop || 0; pg.innerHTML = bagHtml(); const m = pg.querySelector('.ivmain'); if (m) m.scrollTop = y; } };
 ACT.bag = () => openWin({ title: 'Çanta', scr: 'canta', render: bagHtml });
 ACT.bagF = d => { BAGV.f = d.id; redrawBag(); };
+ACT.bagSrt = () => { const i = BAG_SRT.findIndex(x => x[0] === BAGV.srt); BAGV.srt = BAG_SRT[(i + 1) % BAG_SRT.length][0]; redrawBag(); };
 ACT.bagPick = d => { BAGV.sel = +d.id; redrawBag(); };
 // Eşyayı ilgili ekranda seçili açar
 ACT.bagGo = d => {
