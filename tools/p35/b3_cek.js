@@ -8,6 +8,9 @@ const SIZES = (process.argv[4] || '880x406,667x375,1180x820,1440x900').split(','
 const ONLY = process.env.YALNIZ ? process.env.YALNIZ.split(',') : null;
 fs.mkdirSync(OUT, { recursive: true });
 const PORT = process.env.PORT || 8781;
+// İsteğe bağlı: DIL=en → oyunun kendi ?lang= mekanizması (i18n.js pickLang); OLCE=<js ifadesi> → her çekimde ölçüm (cek.js'teki gibi). Varsayılan: TR, ölçüm yok.
+const Q = process.env.DIL ? '?lang=' + encodeURIComponent(process.env.DIL) : ''; const olcum = {};
+const OLC = async (pg, ad, W, H) => { if (process.env.OLCE) (olcum[ad] ||= {})[W + 'x' + H] = await pg.evaluate(process.env.OLCE).catch(x => 'hata ' + x.message.slice(0, 80)); };
 const AUDIT = () => {
   const vw = innerWidth, vh = innerHeight, o = { tasan: [], kirikResim: [], kucukYazi: 0, kucukYaziOrnek: [], ortulu: [], kesik: [], kucukDokunma: [] };
   const vis = e => { if (!e.getClientRects().length) return false; const s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0; };
@@ -47,7 +50,7 @@ const AUDIT = () => {
       await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(+(process.env.BEKLE || 1800));
       if (hazir) await hazir().catch(() => {});
       await p.screenshot({ path: `${OUT}/${ad}_${race}_${W}x${H}.jpg`, type: 'jpeg', quality: 72 }).catch(x => err.push('çekim ' + x.message));
-      rap[ad][W + 'x' + H] = await p.evaluate(AUDIT).catch(x => ({ hata: x.message }));
+      rap[ad][W + 'x' + H] = await p.evaluate(AUDIT).catch(x => ({ hata: x.message })); await OLC(p, ad, W, H);
     }
     await p.setViewportSize({ width: SIZES[0][0], height: SIZES[0][1] }); await p.waitForTimeout(600);
   };
@@ -57,10 +60,10 @@ const AUDIT = () => {
   // ---- açılış akışı ----
   // Yükleme ekranı kısa ömürlü: her ölçüde taze sayfada, #loading hazır olmadan ve ilerleme çubuğu görünürken çekilir
   if (!ONLY || ONLY.includes('Ortak_Yukleme')) { cur = 'Ortak_Yukleme'; rap[cur] = {}; for (const [W, H] of SIZES) { const c2 = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); const q = await c2.newPage();
-      await q.goto(`http://localhost:${PORT}/`, { waitUntil: 'commit' }); await q.waitForSelector('.ld-bar', { timeout: 15000 }).catch(() => {}); await q.waitForTimeout(+(process.env.YUKLE_MS || 900)); // B3 tur 3 (G4): .ld-bar görünür + 900 ms, .ready'den önce
-      await q.screenshot({ path: `${OUT}/Ortak_Yukleme_${race}_${W}x${H}.jpg`, type: 'jpeg', quality: 72 }); rap[cur][W + 'x' + H] = await q.evaluate(AUDIT).catch(x => ({ hata: x.message }));
+      await q.goto(`http://localhost:${PORT}/${Q}`, { waitUntil: 'commit' }); await q.waitForSelector('.ld-bar', { timeout: 15000 }).catch(() => {}); await q.waitForTimeout(+(process.env.YUKLE_MS || 900)); // B3 tur 3 (G4): .ld-bar görünür + 900 ms, .ready'den önce
+      await q.screenshot({ path: `${OUT}/Ortak_Yukleme_${race}_${W}x${H}.jpg`, type: 'jpeg', quality: 72 }); rap[cur][W + 'x' + H] = await q.evaluate(AUDIT).catch(x => ({ hata: x.message })); await OLC(q, cur, W, H);
       rap[cur][W + 'x' + H].hazir = await q.evaluate(() => !!document.querySelector('#loading.ready')); await c2.close(); } }
-  await p.goto(`http://localhost:${PORT}/`); await p.waitForTimeout(6000);
+  await p.goto(`http://localhost:${PORT}/${Q}`); await p.waitForTimeout(6000);
   await p.waitForSelector('.ld-go, .sv-go', { timeout: 30000 }).catch(() => {});
   await tk('.ld-go', 15000); await p.waitForTimeout(2500);
   await cek('Ortak_Sunucu_Secimi');
@@ -73,11 +76,11 @@ const AUDIT = () => {
   await p.waitForSelector('#tkenter', { timeout: 15000 }).catch(() => {});
   await cek('Karakter_Secme');
   await tk('#tkenter', 12000); await p.waitForTimeout(6000);
-  await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(3500);
+  await p.evaluate(() => [...document.querySelectorAll('button')].find(b => [ 'Geç', globalThis.DD_I18N?.t?.('Geç') ].includes(b.textContent.trim()))?.click()); await p.waitForTimeout(3500);
   await p.waitForSelector('.p26o-ileri', { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700); // B3 tur 3 (G4): Yashka 1/4, .p26o-ileri + ≈2500 ms
   await cek('Ogretici_Orman');
   await p.evaluate(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(1000);
-  for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
+  for (let i = 0; i < 4; i++) { await p.evaluate(() => { const S = new Set(['Atla', 'Evet', 'Tamam', 'Onayla', 'Evet, atla', 'Öğreticiyi atla'].map(w => globalThis.DD_I18N?.t?.(w))); for (const b of document.querySelectorAll('button')) { if ((/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) || S.has(b.textContent.trim())) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
   await kapat(); await p.waitForTimeout(5000);
   // ---- kayıt hazırlığı (yerel deneme komutları; kurallar değişmez) ----
   const hz = await C(`async C => { const out = []; for (const [t, a] of [['dev.level', { lvl: 53 }], ['dev.give'], ['dev.gear'], ['dev.unlock']]) out.push(t + ':' + (await C.run(t, a || {}) ? 'ok' : 'yok')); localStorage.setItem('dd_starter_' + (document.querySelector('.s2-nm')?.textContent.trim()), '1'); return out.join(' '); }`);
@@ -117,11 +120,12 @@ const AUDIT = () => {
     await C(`async C => { await C.ACT.stage({ id: '1-1' }); }`); await p.waitForTimeout(3000); await cek('Savas_Oncesi_VS');
     await C(`C => C.ACT.vsStart()`); await p.waitForTimeout(4500); cur = 'Savas_Ici_Minimum_HUD';
     // savaş içinde boyut değiştirmek savaşı bozmaz; tek tek çek (her boyutta kısa bekleme)
-    for (const [W, H] of SIZES) { await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(1500); await p.screenshot({ path: `${OUT}/Savas_Ici_Minimum_HUD_${race}_${W}x${H}.jpg`, type: 'jpeg', quality: 72 }); (rap.Savas_Ici_Minimum_HUD ||= {})[W + 'x' + H] = await p.evaluate(AUDIT).catch(x => ({ hata: x.message })); }
+    for (const [W, H] of SIZES) { await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(1500); await p.screenshot({ path: `${OUT}/Savas_Ici_Minimum_HUD_${race}_${W}x${H}.jpg`, type: 'jpeg', quality: 72 }); (rap.Savas_Ici_Minimum_HUD ||= {})[W + 'x' + H] = await p.evaluate(AUDIT).catch(x => ({ hata: x.message })); await OLC(p, 'Savas_Ici_Minimum_HUD', W, H); }
     await p.setViewportSize({ width: SIZES[0][0], height: SIZES[0][1] });
     let son = false; for (let i = 0; i < 150 && !son; i++) { await p.waitForTimeout(1000); son = await p.evaluate(() => !!document.querySelector('.p25bres')); }
     console.log('savaş sonucu', son); await p.waitForTimeout(3000); await cek('Savas_Sonucu_Zafer');
   }
   fs.writeFileSync(`${OUT}/denetim_${race}.json`, JSON.stringify({ race, sonuc, err, rap }, null, 1));
+  if (process.env.OLCE) fs.writeFileSync(`${OUT}/olcum_${race}.json`, JSON.stringify(olcum, null, 1));
   console.log('ERR', err.length, JSON.stringify(err.slice(0, 20))); await b.close();
 })().catch(e => { console.error('BETİK HATASI', e); process.exit(1); });
