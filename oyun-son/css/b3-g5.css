@@ -757,3 +757,97 @@ html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > s
 html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > small > .ri { display: none !important; }
 html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > .gem-bar { justify-self: stretch; align-self: start; height: 4px; margin: 3px 0 0; }
 html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > em { min-width: 0; padding-inline: 0; border-width: 0 15px; border-image-width: 15px 15px; font-size: 11px; letter-spacing: .02em; }
+
+/* ================= BEŞİNCİ TUR (G5) ================= */
+/* ---- T5 · Diyarın Hâli (zorunlu ret: hava tahmininde yarım satır; dilim sayısı saate bağlı, 5–8 dilim):
+        tahmin kendi kaydırma alanında (.wfcs), yüksekliği wfcFit() ile tam dilime yuvarlanır, sığmayanlar "N dilim daha ▾";
+        dipnot her zaman altta tam görünür. Saat kutusu: açıklama ikonların altına tam genişlikte iner (667'de 5 satır yerine 2–3) ---- */
+html[data-faction][data-faction] #modal .box.wx .wxg > div:last-child { display: flex; flex-direction: column; overflow: hidden !important; }
+html[data-faction][data-faction] #modal .box.wx .wxg > div:last-child > :is(h3, p.mut) { flex: none; }
+html[data-faction][data-faction] #modal .box.wx .wfcs { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden auto; scrollbar-width: thin; overscroll-behavior: contain; }
+html[data-faction][data-faction] #modal .box.wx .wfcs > .wfc:last-child { margin-bottom: 0; }
+html[data-faction][data-faction] #modal .box.wx .wfcs > .wfc:last-child > .wslot:last-child { margin-bottom: 0; }
+html[data-faction][data-faction] #modal .box.wx .wfc-more { flex: none; display: block; margin: 2px 0 0; font: 700 11.5px/16px Inter, Georgia, serif; color: #ffe2a8; text-align: center; letter-spacing: .02em; text-shadow: 0 1px 2px #000; pointer-events: none; }
+html[data-faction][data-faction] #modal .box.wx .wfc-more[hidden] { display: none; }
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #modal .box.wx .whead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 8px; row-gap: 1px; padding-block: 3px; }
+  html[data-faction][data-faction] #modal .box.wx .whead > div { display: contents; }
+  html[data-faction][data-faction] #modal .box.wx .whead > .wph { grid-column: 1; grid-row: 1; }
+  html[data-faction][data-faction] #modal .box.wx .whead b { grid-column: 2; grid-row: 1; }
+  html[data-faction][data-faction] #modal .box.wx .whead > .wwx { grid-column: 3; grid-row: 1; }
+  html[data-faction][data-faction] #modal .box.wx .whead span { grid-column: 1 / -1; grid-row: 2; font-size: 12px; line-height: 1.2; }
+}
+/* tahmin ve bonus listeleri esnek (taban 0) olduğundan kutu yüksekliği sabit: kullanılabilir yüksekliğin tamamı */
+html[data-faction][data-faction] #modal .box.wx { height: calc(100% - 6px) !important; }
+html[data-faction][data-faction] #modal .box.wx .wxg > div:last-child > p.mut { margin-top: auto; padding-top: 4px; }
+
+/* ---- T5 · Takvim · Yedi Gün (üçlü arma): başlık plakasındaki ortak arma TEK arma kalır; ipucu satırı arması (T2) ve sekme sütunu
+        madalyonu (T4) kaldırıldı ---- */
+html[data-faction][data-faction] #win#win .calx-n7 > .hint::before { content: none !important; display: none !important; }
+html[data-faction][data-faction] #win#win .calx-n7 > .hint { padding-left: 12px !important; }
+html[data-faction][data-faction] #win#win:has(.calx-n7) nav.tabs::after { content: none !important; display: none !important; }
+
+/* ---- T5 · Çevrimiçi Ödüller: açıklamanın ikinci yarısı da tam kontrastlı; kademe sırası görsel parlaklıkla uyumlu
+        (4. altın sandık sönükleşir, 5. süslü sandık en parlak ve hafif ışıltılı) ---- */
+html[data-faction][data-faction] #modal .box.onl.p25b .onl-tip .mut { color: #eadfc6 !important; opacity: 1 !important; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-c:is(.lock, .run)[data-onl="3"] > .onx-ch { filter: brightness(.78) saturate(.7) drop-shadow(0 4px 4px #000b) !important; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-c:is(.lock, .run)[data-onl="4"] > .onx-ch { filter: brightness(1.12) saturate(1.1) drop-shadow(0 0 7px #ffd36a77) drop-shadow(0 4px 4px #000b) !important; }
+
+/* ---- T5 · Diyar Haritası 667×375: Başbuğ (taht) pencerenin arkasında kalıyordu; Harita sekmesindeyken sahne sağa kayar
+        (sahne zaten ekrandan geniş: sol kenar pencerenin arkasında kalır, boşluk açılmaz) ---- */
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #win#win.icm-var:has(#page > .dmw) .icm-sahne { translate: 56px 0; }
+}
+
+/* ---- T5 · Maden: ilerleme çubuğu belirgin (16 px, çerçeveli, halk renginde dolum, sayı ortada); geniş ekranda Akçe takası oranı tek satır
+        (sütun 1.6/1/1) ---- */
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar:has(> .mn-say) { height: 16px !important; min-height: 16px; margin-top: 3px !important; border-radius: 3px; background: #000a !important; box-shadow: inset 0 1px 3px #000, 0 0 0 1px #c9a45aaa !important; overflow: hidden; }
+html[data-faction="sancak"][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar:has(> .mn-say) > i { background: linear-gradient(#7cc4ff, #2a6fc8 55%, #1a4a96) !important; }
+html[data-faction="ocak"][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar:has(> .mn-say) > i { background: linear-gradient(#ffb070, #d0562a 55%, #8a2a14) !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar > .mn-say { font: 700 12px/1 Inter, Georgia, serif !important; color: #fff !important; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > .mut { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 3px; white-space: nowrap !important; }
+}
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > .mut > .ri { flex: none; }
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row > .btn.btn:not(.k-btn-ok) { border-width: 0 9px !important; letter-spacing: 0 !important; min-width: 0 !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row.row { gap: 2px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row .ico { width: 26px !important; height: 26px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row > .btn.btn:not(.k-btn-ok) { font-size: 11.5px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row .grow { margin-left: 3px; }
+}
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar:has(> .mn-say) { height: 14px !important; min-height: 14px; margin-top: 1px !important; }
+}
+
+/* ---- T5 · Ahır: panelin altı boş kalmasın — yoldaş satırları panel yüksekliğine yayılır (en çok 78 px), küçük resim büyür (56 px),
+        nitelikler 13 px; ayrıntı/eylem şeridi altta sabit ---- */
+html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body.kb-body { display: flex !important; flex-direction: column !important; min-height: 0; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body > .ka-list { flex: 1 1 auto !important; min-height: 0; gap: 4px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body > .ka-list > .ka-row { flex: 1 1 0; max-height: 78px; min-height: 50px; grid-template-columns: 58px minmax(0, 1fr) auto; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body > .ka-det { flex: none !important; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-por { width: 56px; height: 56px; max-height: 100%; aspect-ratio: 1; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-inf { gap: 3px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-inf > b { font-size: 14.5px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-st { font-size: 13px !important; }
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body > .ka-list > .ka-row { grid-template-columns: 52px minmax(0, 1fr) auto; }
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-por { width: 50px; height: 50px; }
+}
+
+/* ---- T5 · Kader Çarkı (ORTAK DOSYA İSTEĞİ hazırlığı; ui-town.js g1'de): istenen .wh-pool (WHEEL.pool: 6 ödül simgesi + % oranı) çarkın
+        dilimlerine yerleşir. İşaretleme gelmezse bu kurallar etkisizdir ---- */
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool { grid-column: 1; grid-row: 1 / -1; align-self: stretch; justify-self: center; aspect-ratio: 1; height: auto; max-width: 100%; max-height: 100%; position: relative; margin: 0; padding: 0; list-style: none; z-index: 2; pointer-events: none; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li { position: absolute; translate: -50% -50%; display: grid; justify-items: center; gap: 0; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li:nth-child(1) { left: 36.2%; top: 19%; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li:nth-child(2) { left: 63.8%; top: 19%; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li:nth-child(3) { left: 81%; top: 37%; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li:nth-child(4) { left: 81%; top: 63%; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li:nth-child(5) { left: 19%; top: 63%; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li:nth-child(6) { left: 19%; top: 37%; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri { width: 26px !important; height: 26px !important; display: grid; place-items: center; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #000c); }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri svg { width: 100% !important; height: 100% !important; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool b { font: 700 11px/1 Inter, Georgia, serif; color: #fff1cf; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
+@media (max-height: 390px) { html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri { width: 22px !important; height: 22px !important; } }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri:not(.rk) { color: #ffe2a8; --ic: #ffe2a8; }

@@ -115,28 +115,36 @@ ACT.worldInfo = () => {
     <div><div class="whead"><i class="wph ${p}">${PHASE_ICON[p]}</i><div><b>${clockOf(t)} · ${PHASES[p].name}</b><span>${WEATHER[w].name}${w === 'clear' ? '' : ` · ${WEATHER[w].line}`}</span></div><i class="wwx ${w}">${WX_ICON[w]}</i></div>
       <h3>Etkin bonuslar</h3><div class="wbon">${activeBonuses().map(row).join('')}</div><small class="wbon-more" hidden></small></div>
     <div><h3>Hava tahmini <span class="mut">· herkes için aynı</span></h3>
-      <div class="wfc"><em>Bugün</em>${day(today).map(slot).join('')}</div><div class="wfc"><em>Yarın</em>${day(today + 1).map(slot).join('')}</div>
+      <div class="wfcs"><div class="wfc"><em>Bugün</em>${day(today).map(slot).join('')}</div><div class="wfc"><em>Yarın</em>${day(today + 1).map(slot).join('')}</div></div><small class="wfc-more" hidden></small>
       <p class="mut">Saat sunucu saatidir (UTC+3). Hava altı saatte bir değişir; bonusları sunucu uygular.</p></div></div>
     <div class="mbtns"><button class="btn" data-a="diyarMap">Diyar Haritası</button><button class="btn" data-a="otag">${KINGDOM.court}</button></div></div>`, 'wx');
   wbonFit();
+  wfcFit();
 };
 // B3 T4: Etkin bonuslar listesi kendi kaydırma alanında; ilk görünümde yalnız TAM satırlar görünür (yarım satır yok), sığmayanların sayısı
 // sütunun altında "N bonus daha" ipucuyla yazılır; kaydırdıkça güncellenir.
-function wbonFit() {
-  const L = document.querySelector('#modal .box.wx .wbon'), M = L?.nextElementSibling; if (!L || !M) return;
-  const rows = [...L.children], upd = () => { const lim = L.scrollTop + L.clientHeight + 1, n = rows.filter(r => r.offsetTop + r.offsetHeight > lim).length; M.hidden = !n; M.textContent = n ? `${n} bonus daha ▾` : ''; };
+// B3 T5: Hava tahmini de aynı kuralla: dilim sayısı saate bağlı (şimdiki dilimden yarının sonuna 5–8 dilim). Liste yüksekliği tam
+// dilime yuvarlanır (gün başlığı tek başına sonda kalmaz), sığmayan dilimler "N dilim daha" ipucuyla yazılır. Ölçüm kutu sınırlarıyla.
+const wbonFit = () => fitRows('.wbon', '.wrow', '.wrow', n => `${n} bonus daha ▾`);
+const wfcFit = () => fitRows('.wfcs', '.wfc > em, .wslot', '.wslot', n => `${n} dilim daha ▾`);
+function fitRows(sel, rowSel, cntSel, txt) {
+  const L = document.querySelector(`#modal .box.wx ${sel}`), M = L?.nextElementSibling; if (!L || !M) return;
+  const rows = [...L.querySelectorAll(rowSel)], cnt = rows.filter(r => r.matches(cntSel));
+  // konum offsetTop zinciriyle (kaydırma alanına göre; ölçek/zoom'dan bağımsız, clientHeight ile aynı birim)
+  const bottom = r => { let y = r.offsetHeight; for (let e = r; e && e !== L; e = e.offsetParent) y += e.offsetTop; return y; }; // L konumlu (position: relative)
+  const upd = () => { const lim = L.scrollTop + L.clientHeight + 1, n = cnt.filter(r => bottom(r) > lim).length; M.hidden = !n; M.textContent = n ? txt(n) : ''; };
   const fit = () => {
     if (!L.isConnected) return ro.disconnect();
     L.style.height = ''; L.style.flex = ''; M.hidden = true;
-    const H = L.clientHeight; if (L.scrollHeight <= H + 1) return;
-    M.hidden = false; M.textContent = '0 bonus daha ▾'; const lim = L.clientHeight;
-    let bot = 0; for (const r of rows) { const b = r.offsetTop + r.offsetHeight; if (b > lim) break; bot = b; }
-    if (bot > 0) { L.style.flex = '0 0 auto'; L.style.height = `${bot}px`; }
+    if (L.scrollHeight <= L.clientHeight + 1) return;
+    M.hidden = false; M.textContent = txt(0); const lim = L.clientHeight;
+    let bot = 0; for (const r of rows) { const b = bottom(r); if (b > lim + 0.5) break; if (r.matches(cntSel)) bot = b; }
+    if (bot > 0) { L.style.flex = '0 0 auto'; L.style.height = `${Math.ceil(bot)}px`; }
     upd();
   };
   const ro = new ResizeObserver(() => requestAnimationFrame(fit)); ro.observe(L.parentElement);
   L.addEventListener('scroll', upd, { passive: true });
-  requestAnimationFrame(fit);
+  requestAnimationFrame(fit); L.closest('.box')?.addEventListener('animationend', () => requestAnimationFrame(fit)); setTimeout(fit, 450);
 }
 
 // ---------- Otağ ----------

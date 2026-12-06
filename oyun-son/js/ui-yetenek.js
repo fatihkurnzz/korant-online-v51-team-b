@@ -35,9 +35,11 @@ function treeCol(t, ctx) {
   }).join('');
   const can = ctx.own && ok && ctx.free > 0 && pts < TREE_MAX;
   const head = `<div class="yt-th"><span class="yt-ti">${skillIcon(list[0]?.id) || ri('skills')}</span><b>${esc(t.name)}</b><small>${ctx.own ? `${pts}/${TREE_MAX}` : ''}</small></div>`;
-  const add = ctx.own ? `<div class="yt-add">${[1, 5].map(n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`).join('')}</div>` : '';
   const lock = !ok && ctx.own ? `<div class="yt-shut">${ri('lock')}<span>${own ? `Yalnız ${esc(PATHS[own].role)} uzmanlığında` : `${PATH.level}. seviyede`}</span></div>` : '';
-  return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}${lock}</div>${add}</div>`;
+  // B3 tur 5: kilitli ağaçta puan eklenemez (+1/+5 her zaman pasifti) → alt şeritte pasif düğmeler yerine kilit açıklaması durur;
+  // harita kilit şeridi için aşağı itilmez, üç ağaç aynı sayıda düğüm satırı gösterir (667'de yarım/eksik sütun yok).
+  const add = !ctx.own ? '' : lock ? `<div class="yt-add yt-add-lk">${lock}</div>` : `<div class="yt-add">${[1, 5].map(n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`).join('')}</div>`;
+  return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}</div>${add}</div>`;
 }
 
 function detail(ctx) {

@@ -64,11 +64,27 @@ function gateZones() {
     return `<button class="st ${s.kind} ${s.gate ? 'pic' : ''} ${open ? '' : 'lock'}" data-a="stage" data-id="${s.id}" data-t="${T}">${s.gate ? mobImg(s.gate, false, 'tile') : ''}<b>${s.n}</b>${open ? (s.kind === 'boss' && !bossAvailable(S, s.id, T) ? '<span>YARIN</span>' : stars(st)) : `<span class="ri">${svg('lock')}</span>`}</button>`;
   }).join('');
   // Bölgeler en üstte, tek satırda; seçili bölgenin manzarası sayfanın arka planı olur (index.html: .zbg)
+  requestAnimationFrame(stgSigdir); // B3 tur 5: çizimden sonra ızgara tam satıra (667)
   const mapBg = new URL(GATE_MAP, location.href).href; // P28: seçili bölgenin coğrafyası ortada (GATE_MX); mutlak adres (değişken css/ altından çözülmesin)
   return `<div class="zbg z${Z.id}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span>${zoneOpen(z.id) ? `<em class="zr-yil">${zoneStages(z.id, T).reduce((n, x) => n + (SS[x.id] || 0), 0)}/${stages.length * 3} ★</em>` : ''}</button>`).join('')}</div>${tierBar()}${bagNote()}
     <h3>${Z.name}${T ? ` (${STAGE_TIERS[T].name})` : ''} <span class="mut">· Sv. ${T ? STAGE_TIERS[T].lvl : `${Z.lv[0]}-${Z.lv[1]}`} · ${total}/${stages.length * 3} ★</span></h3>${T ? tierNote(T) : `<p class="mut">${Z.desc}</p>`}${hooks.zoneInfo?.(Z.id) || ''}
     <div class="stg wide">${tiles}</div><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p></div>`;
 }
+// B3 tur 5 (G2): 667×375'te aşama ızgarası (.stg.wide) satır satır kaydırılır; uzun bölge açıklaması (ör. Sisli Çukur, 3 satır) ızgarayı
+// aşağı itince ikinci satır pencerenin altında yarım kalıyordu → ızgara yüksekliği sayfada kalan alana TAM satır olarak yuvarlanır (en az 1).
+function stgSigdir() {
+  const g = document.querySelector('#win .zbg > .stg.wide'), pg = document.getElementById('page');
+  if (!g || !pg) return;
+  g.style.removeProperty('max-height'); g.style.removeProperty('background-size');
+  if (!document.documentElement.classList.contains('narrow') || getComputedStyle(g).overflowY !== 'auto') return;
+  const st = g.querySelector('.st'); if (!st) return;
+  const sat = st.offsetHeight, ara = parseFloat(getComputedStyle(g).rowGap) || 0, kalan = pg.getBoundingClientRect().bottom - g.getBoundingClientRect().top - 2;
+  const mevcut = g.clientHeight; if (mevcut <= kalan + 1 && (mevcut + ara) % (sat + ara) < 2) return;
+  const n = Math.max(1, Math.floor((Math.min(kalan, g.scrollHeight) + ara) / (sat + ara))), h = n * sat + (n - 1) * ara;
+  g.style.setProperty('max-height', h + 'px', 'important');
+  g.style.setProperty('background-size', `6px ${Math.max(18, Math.round(h * h / g.scrollHeight))}px, 6px 100%`, 'important');
+}
+addEventListener('resize', () => requestAnimationFrame(stgSigdir));
 ACT.zone = d => { GV.zone = +d.z; redraw(); };
 ACT.stage = d => { if (!d || !d.id) return; const t = +d.t || 0; if (!stageOpen(S, d.id, t)) return toast(t > 0 && S.lvl < 65 && !S.p35TierLegacy?.[t-1] ? 'Üst kademe 65. seviyede açılır.' : 'Kilitli: önce bir önceki aşama geçilmeli.'); openStageVs(d.id, t); };
 
@@ -322,3 +338,73 @@ new MutationObserver(() => {
   if (!$id('battleUI').hidden || !$id('hud').hidden) { AFTER.on = false; return; }
   if ($id('modal').hidden && $id('win').hidden) { AFTER.on = false; ACT.hub(); }
 }).observe(document.getElementById('modal'), { attributes: true, attributeFilter: ['hidden'] });
+// B3 tur 5 (G2): savaş duyuru bandı (.banner: yetenek adı, dalga, evre, boss uyarısı) yerleşimi. Bant combat.js'te sabit yüzdeyle
+// açılır; dar ekranda (667×375) baş üstü can çubukları/seviye rozetleriyle, açılış kartıyla ya da üst/alt savaş arayüzüyle çakışıp
+// kesilebiliyordu. Bant görünürken yazı parçalarının (küçük satır + büyük başlık) gerçek genişliği ölçülür ve CSS'in önerdiği
+// konuma en yakın BOŞ yere (önce dikey, gerekirse biraz yana) alınır; birimler yer değiştirir ya da ekran boyutu değişirse
+// konum yalnız yeni bir çakışma olduğunda yeniden seçilir. Yalnız sunum: metin, süre ve savaş akışı değişmez.
+{
+  const ov = document.getElementById('overlay'), bui = document.getElementById('battleUI');
+  const PAD = 4, gor = e => e.isConnected && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const kes = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const kutu = e => { const r = e.getBoundingClientRect(); return [r.left - PAD, r.top - PAD, r.right + PAD, r.bottom + PAD]; };
+  // bandın yazı parçaları, bant kutusuna göre (dönüşüm/animasyondan bağımsız): [sol, üst, sağ, alt]
+  const parcalar = bn => [...bn.children].filter(c => c.textContent.trim() && gor(c)).map(c => {
+    let w = c.offsetWidth;
+    if (getComputedStyle(c).display === 'block') { const rg = document.createRange(); rg.selectNodeContents(c); w = Math.min(w, rg.getBoundingClientRect().width + 8); }
+    const cx = c.offsetLeft + c.offsetWidth / 2; return [cx - w / 2, c.offsetTop, cx + w / 2, c.offsetTop + c.offsetHeight];
+  });
+  const engeller = bn => {
+    const L = [], vw = innerWidth, vh = innerHeight;
+    for (const e of ov.children) {
+      if (e === bn || !gor(e)) continue;
+      if (e.classList.contains('hud') || e.classList.contains('bopen')) { const k = kutu(e); if (e.classList.contains('active')) { k[0] -= 24; k[2] += 24; k[1] -= 8; k[3] += 8; } L.push(k); } // sırası gelen (yürüyen) birime pay
+      else if (e.classList.contains('banner') && e.g2Yer) { const o = ov.getBoundingClientRect(); for (const p of parcalar(e)) L.push([o.left + e.g2Yer.x + p[0], o.top + e.g2Yer.y + p[1], o.left + e.g2Yer.x + p[2], o.top + e.g2Yer.y + p[3]]); }
+    }
+    if (bui && !bui.hidden) for (const e of bui.children) {
+      if (e.id === 'bvig' || !gor(e)) continue;
+      const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+      if (r.width > vw * 0.6 || r.height > vh * 0.6) { for (const k of e.children) if (gor(k)) { const q = k.getBoundingClientRect(); if (q.width > 1 && q.width < vw * 0.6 && q.height < vh * 0.6) L.push(kutu(k)); } }
+      else L.push(kutu(e));
+    }
+    return L;
+  };
+  const carp = (P, o, x, y, E) => { let n = 0; for (const p of P) { const a = [o.left + x + p[0], o.top + y + p[1], o.left + x + p[2], o.top + y + p[3]]; for (const e of E) if (kes(a, e)) n += (Math.min(a[2], e[2]) - Math.max(a[0], e[0])) * (Math.min(a[3], e[3]) - Math.max(a[1], e[1])); } return n; };
+  const yerlestir = (bn, zorla) => {
+    const P = parcalar(bn); if (!P.length) return;
+    const o = ov.getBoundingClientRect(), E = engeller(bn);
+    if (!zorla && bn.g2Yer && !carp(P, o, bn.g2Yer.x, bn.g2Yer.y, E)) return;
+    // önerilen konum: CSS'teki top (yüzde) — inline değer yokken ölçülür
+    if (bn.g2Oneri == null) bn.g2Oneri = bn.offsetTop;
+    const y0 = bn.g2Oneri, sol = Math.min(...P.map(p => p[0])), sag = Math.max(...P.map(p => p[2])), ust = Math.min(...P.map(p => p[1])), alt = Math.max(...P.map(p => p[3]));
+    const xMin = 6 - sol, xMax = o.width - 6 - sag, yMin = 4 - ust, yMax = o.height - 4 - alt;
+    let iyi = null;
+    for (let dx = 0; dx <= o.width / 2; dx += 16) for (const sx of dx ? [1, -1] : [1]) {
+      const x = sx * dx; if (x < xMin || x > xMax) continue;
+      for (let dy = 0; dy <= o.height; dy += 4) for (const sy of dy ? [-1, 1] : [1]) {
+        const y = y0 + sy * dy; if (y < yMin || y > yMax) continue;
+        const puan = dy + dx * 1.6; if (iyi && puan >= iyi.puan) continue;
+        if (!carp(P, o, x, y, E)) iyi = { x, y, puan };
+      }
+    }
+    if (!iyi) { // boş yer yok: en az örtüşen dikey konum; bant can çubuklarının üstünde kalır (yazısı kesilmez)
+      let en = null; for (let y = Math.max(yMin, 0); y <= yMax; y += 4) { const n = carp(P, o, 0, y, E) + Math.abs(y - y0) * 0.5; if (!en || n < en.n) en = { n, x: 0, y }; }
+      iyi = en || { x: 0, y: y0 }; bn.classList.add('g2-ust');
+    } else bn.classList.remove('g2-ust');
+    bn.g2Yer = { x: iyi.x, y: iyi.y };
+    bn.style.setProperty('top', iyi.y + 'px', 'important');
+    bn.style.setProperty('left', iyi.x + 'px', 'important'); bn.style.setProperty('right', -iyi.x + 'px', 'important');
+  };
+  let dongu = 0;
+  const izle = () => {
+    const B = [...ov.querySelectorAll(':scope > .banner')];
+    if (!B.length) { dongu = 0; return; }
+    for (const bn of B) yerlestir(bn, false);
+    dongu = requestAnimationFrame(izle);
+  };
+  if (ov) new MutationObserver(ms => {
+    let yeni = false;
+    for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList.contains('banner')) { yerlestir(n, true); yeni = true; }
+    if (yeni && !dongu) dongu = requestAnimationFrame(izle);
+  }).observe(ov, { childList: true });
+}

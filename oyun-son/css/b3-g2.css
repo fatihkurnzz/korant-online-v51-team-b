@@ -983,3 +983,103 @@ html.narrow[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs b
 html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bctl2 button { text-shadow: 0 1px 1px #000, 0 0 3px #000, 0 0 6px #000 !important; }
 html[data-faction][data-faction][data-faction] #win #bkCard .bk-body > p.mut { margin-top: 24px !important; }
 html[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot .li) .loot { margin-top: 3px !important; }
+
+/* ===================== BEŞİNCİ TUR (G2) ===================== */
+/* ---- 5-Savaş HUD) duyuru bandı: yerini ui-battle.js (B3 tur 5) boş alana göre seçer; yandan kayarak girişi (bannerIn, translateX -60%)
+   bandı ilk 0,2 sn'de can çubuklarının üzerinden geçiriyordu → yerinde belirme. Boş yer bulunamazsa (g2-ust) bant can çubuklarının üstünde ---- */
+@keyframes g2BantGir { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+html[data-faction]:root body #game #overlay > .banner { animation: g2BantGir 1.5s ease-out forwards !important; z-index: 3; }
+html[data-faction]:root body #game #overlay > .banner.g2-ust { z-index: 6; }
+/* ---- 5-Baskın 667: geri sayım kutusu afişin solunda boss figürünün üstüne biniyordu → afişin sağ üstüne (880'deki gibi sağda), başlık onun altında ---- */
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-clock { left: auto !important; right: 6px !important; top: 3px !important; bottom: auto !important; padding: 2px 7px !important; z-index: 3 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene > .bk-title { top: auto !important; bottom: 3px !important; transform: none !important; }
+/* ---- 5-Zindanlar: referans hiyerarşisi — üstte zindan seçim şeridi (5 küçük sahne), altta seçili zindanın geniş ayrıntı kartı
+   (sahne solda büyük, açıklama + ilerleme + çipler + Gir sağda). ui-zindan.js (B3 tur 5) .zsec + .zgrid.ztek üretir ---- */
+html[data-faction][data-faction][data-faction] #win #page > .zsec { flex: none !important; display: flex !important; gap: 6px !important; margin: 0 !important; padding: 0 !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k {
+  position: relative !important; flex: 1 1 0 !important; min-width: 0 !important; height: 52px !important; min-height: 44px !important; margin: 0 !important; padding: 0 3px 3px !important; overflow: hidden !important; cursor: pointer;
+  display: flex !important; flex-direction: column !important; justify-content: flex-end !important; align-items: center !important; gap: 0 !important; text-align: center !important;
+  background: #0b0d12 !important; border: 1px solid #8a6e3c !important; border-radius: 3px !important; box-shadow: inset 0 0 0 1px #000a, 0 2px 5px #000a !important; color: #f3e6c4 !important;
+}
+html[data-faction="ocak"][data-faction][data-faction] #win #page > .zsec > .zsec-k { background: #140a08 !important; border-color: #a0603e !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > .p31-zs { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 40% !important; z-index: 0 !important; filter: brightness(1.05) saturate(1.05); }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k::before { content: "" !important; position: absolute !important; inset: 0 !important; z-index: 1 !important; background: linear-gradient(180deg, #0000 15%, #000a 55%, #000e) !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > :is(b, small) { position: relative !important; z-index: 2 !important; max-width: 100% !important; text-shadow: 0 1px 2px #000, 0 0 4px #000 !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { font: 700 12.5px/1.1 Cinzel, Georgia, serif !important; letter-spacing: .02em !important; color: #fbe9b4 !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > small { display: inline-flex !important; align-items: center !important; gap: 2px !important; font: 600 11px/1.15 'Source Serif 4', Georgia, serif !important; color: #e6dabc !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > small > .ri { width: 11px !important; height: 11px !important; flex: none !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k.lock > .p31-zs { filter: grayscale(.7) brightness(.7) !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k.on { border-color: #f0c96a !important; box-shadow: 0 0 0 1px #f0c96a, 0 0 10px #f0c96a88, inset 0 0 0 1px #000a !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win #page > .zsec > .zsec-k.on { border-color: #ff9a5a !important; box-shadow: 0 0 0 1px #ff9a5a, 0 0 10px #ff6a2a88, inset 0 0 0 1px #000a !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zsec { gap: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k { height: 46px !important; padding: 0 2px 2px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { font-size: 11px !important; letter-spacing: 0 !important; white-space: normal !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > small { font-size: 11px !important; white-space: normal !important; }
+/* seçili zindan: tek geniş kart, kaydırma/ok yok */
+html[data-faction][data-faction][data-faction] #win #page > .zgrid.ztek { margin-right: 0 !important; overflow: hidden !important; scroll-snap-type: none !important; padding: 0 !important; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid.ztek)::after { content: none !important; display: none !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard { flex: 1 1 100% !important; min-width: 0 !important; flex-direction: row !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene { flex: 0 0 50% !important; max-height: none !important; min-height: 0 !important; height: auto !important; border-bottom: 0 !important; border-right: 1px solid #8a6e3c88 !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene { border-right-color: #a0503a !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .zname { font-size: 19px !important; left: 10px !important; bottom: 8px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody { flex: 1 1 0 !important; min-width: 0 !important; justify-content: center !important; gap: 6px !important; padding: 6px 10px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > p { font-size: 12.5px !important; line-height: 1.25 !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns > .btn.red { flex: 0 1 200px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns { justify-content: flex-start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene { flex-basis: 40% !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .zname { font-size: 15px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody { gap: 4px !important; padding: 4px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > p { font-size: 12px !important; }
+/* 667: ayrıntı gövdesi iki sütun — açıklama + ilerleme tam genişlik, altta çipler solda / düğmeler sağda (çip satırı düğmenin altında kalmaz) */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-content: center !important; align-items: center !important; gap: 4px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > :is(p, .zt, .zbar) { grid-column: 1 / -1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .chips { grid-column: 1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns { grid-column: 2 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns > .btn.red { flex: 0 0 auto !important; min-width: 76px !important; padding: 0 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns > .btn:not(.red) { flex: 0 0 auto !important; padding: 0 4px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k { height: 54px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { line-height: 1.05 !important; }
+/* 880: haftalık düzen şeridi — "Zaferde deneyim %30 fazla" iki satıra kırılıyordu → 1. satır: düzen adı + kazanç (tek satır), 2. satır: bitiş çipi + kurallar */
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow { display: flex !important; flex-wrap: wrap !important; align-items: center !important; column-gap: 10px !important; row-gap: 2px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > b { order: 1; flex: 0 1 auto !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > .pv-gain { order: 2; flex: 0 0 auto !important; max-width: 100% !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > br { display: block !important; order: 3; flex: 0 0 100% !important; height: 0 !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > .chip { order: 4; flex-basis: auto !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > .mut { order: 5; flex: 1 1 0 !important; min-width: 200px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow { justify-content: flex-start !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > b { margin: 0 !important; }
+/* ---- 5-Baskın: sol sekme sütunu — sekmeler ile alttaki "Baskın ve Köz kuralları" kartı arasında büyük boşluk → sekmeler sütuna eşit aralıkla dağılır
+   (kural kartının yeri, 62 px + 6 px alt pay, sütunun dibinde ayrılır) ---- */
+html[data-faction][data-faction][data-faction] #win .frame:has(#bkCard) nav.tabs { justify-content: space-between !important; gap: 6px !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(#bkCard) nav.tabs::after { content: "" !important; display: block !important; flex: 0 0 68px !important; pointer-events: none !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(#bkCard .bk-info[open]) nav.tabs { justify-content: flex-start !important; }
+/* ---- 5-Kristal Nöbeti: "Sıradaki nöbet" plakası iki satırlı sabit düzen — 1. satır başlık (tek satır), 2. satır solda kayıt geri sayımı,
+   sağda etiketli başlangıç saati ("Başlangıç saati" + 02:20; ui-nobet.js .nb-bas) → saat ile geri sayım karışmaz ---- */
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "t t" "k s" "k z" !important; row-gap: 1px !important; column-gap: 10px !important; align-items: end !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small { grid-area: t !important; white-space: nowrap !important; padding-bottom: 2px; border-bottom: 1px solid #c9a45a55; }
+html[data-faction="ocak"][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small { border-bottom-color: #c9774a55; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira em { grid-area: k !important; align-self: center !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira > .nb-bas { grid-area: s; justify-self: end; font: 600 11px/1.1 "Source Serif 4", Georgia, serif; color: #d8ccb0; white-space: nowrap; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira b { grid-area: z !important; justify-self: end; }
+html.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small { text-transform: none !important; font-size: 11.5px !important; }
+/* 880: sol kural listesi geniş sütunda 11 px'ten 12,5 px'e (boş satır aralığı yerine okunur yazı); 667: 11,5 px */
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page .nb > .nb-rules span { font-size: 12.5px !important; line-height: 1.22 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-rules span { font-size: 11.5px !important; line-height: 1.18 !important; }
+/* ---- 5-Bölgeler: seçili bölge için geniş manzara bandı (referans: bölge adı + açıklama + hâkim satırının arkasında büyük bölge görseli).
+   Mevcut bölge sahnesi (--zr1…4) bölge şeridi ile aşama ızgarası arasındaki bantta parlak ve kırpılmış (cover) çizilir; yazı tarafı (sol) koyu geçişli ---- */
+html[data-faction][data-faction][data-faction] #win .zbg { isolation: isolate; }
+html[data-faction][data-faction][data-faction] #win .zbg.z1 { --g2zr: var(--zr1); }
+html[data-faction][data-faction][data-faction] #win .zbg.z2 { --g2zr: var(--zr2); }
+html[data-faction][data-faction][data-faction] #win .zbg.z3 { --g2zr: var(--zr3); }
+html[data-faction][data-faction][data-faction] #win .zbg.z4 { --g2zr: var(--zr4); }
+html[data-faction][data-faction][data-faction] #win .zbg::after {
+  content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: 54px !important; height: 142px !important; z-index: -1 !important; pointer-events: none !important;
+  background: linear-gradient(90deg, rgba(6, 8, 13, .88) 0, rgba(6, 8, 13, .62) 38%, rgba(6, 8, 13, .14) 68%, rgba(6, 8, 13, 0)), var(--g2zr) 50% 50% / cover no-repeat !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 82%, transparent);
+  filter: brightness(1.3) saturate(1.15);
+}
+html.narrow[data-faction][data-faction][data-faction] #win .zbg::after { top: 44px !important; height: 134px !important; }
+/* ---- 5-VS: oyuncu kartında kahraman büst kadrajı — tam boy çizim 1,8× yerine 2,6× yakınlaştırılır (baş üst üçte birde, gövde kartı doldurur);
+   sağ sütundaki sayı bandı ve Karakter düğmesi çizimin üstünde kalır (kart taşmayı kırpar; yeni görsel yok) ---- */
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img { transform: scale(2.6) !important; transform-origin: 50% 14% !important; clip-path: none !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > :is(.vs2-st, .vs2-kr) { position: relative; z-index: 2; }

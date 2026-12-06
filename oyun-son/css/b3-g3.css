@@ -729,3 +729,46 @@ html.narrow[data-faction] #win:has(nav.tabs > [data-id="feud"]) .mz-fight .mz-ba
 /* B3 T4 entegrasyon: konu artık kırpılmıyor (ui-town.js); uzun konulu kart 667'de liste yüksekliğine sıkışıp yazısı üst/alt komşuya taşıyordu
    (otomatik ızgara satırları kaba sığdırılıyordu) → satır içeriği kadar, liste kayar */
 html[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-list { grid-auto-rows: max-content; }
+/* ================= B3 TUR 5 (G3) ================= */
+/* Kral Otağı (Başbuğ sekmesi, en az 3 aday): ilk görünüm bölüm sınırında biter. Sayfa boyut kabı; görünmez sıfır genişlikli yüzen dikme tam bir görünüm
+   yüksekliğinde (100cqh + alt dolgu) → aday listesinden sonraki bölüm ("Haftada tek oy…", "Aday ol", kurallar) bir sonraki görünümün
+   başından başlar; yarım "Aday ol" başlığı/satırı kalmaz (taht boş/dolu, 880/667, yeniden boyutlama ve taze yüklemede aynı). */
+html[data-faction] #win#win#win[data-icm="taht"] section.page:has(> .p23-okart):has(> .row.cand ~ .row.cand ~ .row.cand) { container-type:size; padding-bottom:10px !important; }
+html[data-faction] #win#win#win[data-icm="taht"] section.page:has(> .p23-okart):has(> .row.cand ~ .row.cand ~ .row.cand)::before { content:""; float:left; width:0; height:calc(100cqh + 12px); }
+html[data-faction] #win#win#win[data-icm="taht"] section.page:has(> .p23-okart):has(> .row.cand ~ .row.cand ~ .row.cand) > :is(.row.cand ~ p.mut, .runrow) { clear:left; }
+/* Taht boş kartı: Başbuğ kartıyla aynı yükseklik, büyük taht (ilk görünüm boşluksuz dolar) */
+html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) { grid-template-columns:88px minmax(0,1fr) !important; min-height:96px !important; gap:12px !important; }
+html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart > .p23-taht.bos { width:88px !important; height:88px !important; }
+html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) h3 { font-size:18px !important; letter-spacing:.06em; margin-bottom:3px !important; }
+html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) p { font-size:13px !important; }
+html.narrow[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) { grid-template-columns:76px minmax(0,1fr) !important; min-height:86px !important; }
+html.narrow[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart > .p23-taht.bos { width:76px !important; height:76px !important; }
+html.narrow[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) p { font-size:12px !important; }
+/* Oy çubuğu yazıdan ayrı: satırın alt kenarında ince çizgi (söz satırına binmez) */
+html[data-faction] #win#win#win[data-icm="taht"] .row.cand { position:relative; grid-template-rows:auto auto !important; }
+html[data-faction] #win#win#win[data-icm="taht"] .row.cand > .grow > .pbar { position:absolute !important; left:44px; right:96px; bottom:-1px; height:2px !important; margin:0 !important; border-radius:1px; background:#0008 !important; box-shadow:none !important; }
+/* Sol sekmeler sütunu doldurur (alt boşluk kalmaz) */
+html[data-faction] #win#win#win[data-icm="taht"] nav.tabs > button { flex:1 1 0 !important; max-height:80px; }
+/* 667: tahttaki hükümdar pencere arkasında kalmasın → sahne sağ şeride kayar */
+@media (max-width:720px) { html[data-faction] #win[data-icm="taht"] .icm-sahne { margin-left:46px; } }
+
+/* Meydan Sezonu: tarih iki anlamlı satır ("16 Kas – 13 Ara ·" / "bitişine 6g 21sa"); ödül adı kalkanın ALTINDA; Tüm ödüller ortada */
+html[data-faction] #win#win#win:has(.sz-top) .sz-hd .mut { text-wrap:balance; }
+html[data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) { justify-content:flex-start !important; min-height:132px !important; padding:24px 0 0 !important; gap:30px !important; background:var(--v13-odul-plakasi) center top / 80px 96px no-repeat !important; font:700 12.5px/1.15 'Source Serif 4', Georgia, serif !important; color:#f6e7c0 !important; text-align:center; text-shadow:0 1px 2px #000; }
+html[data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) .ri { width:44px !important; height:44px !important; flex:none; }
+html[data-faction] #win#win#win .sz-rw { row-gap:6px !important; }
+html[data-faction] #win#win#win .sz-rw .sz-all { justify-self:center !important; min-width:170px; }
+html.narrow[data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) { min-height:104px !important; padding:17px 0 0 !important; gap:22px !important; background-size:64px 76px !important; font-size:11.5px !important; }
+html.narrow[data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) .ri { width:34px !important; height:34px !important; }
+html.narrow[data-faction] #win#win#win .sz-rw .sz-all { min-width:140px; }
+
+/* Meydan Dövüş: rakip halk etiketi okunur (667: kendi satırında 12 px halk tonlu rozet; 880: satır içi, gölgeli) */
+html[data-faction] #win#win#win .mz-opp .mz-fac { text-shadow:0 1px 1px #000, 0 0 4px #000; }
+html.narrow[data-faction] #win#win#win .mz-opp .mz-fac { display:block; width:fit-content; margin:1px auto 0; font:700 12px/1.15 'Source Serif 4', Georgia, serif !important; font-style:normal !important; letter-spacing:.02em; padding:0 7px; border-radius:7px; color:#fff3dc !important; filter:none !important; background:color-mix(in srgb, var(--fc) 58%, #120c08) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fc) 85%, #fff 15%); text-shadow:0 1px 1px #000; }
+/* Posta: liste kartında gövde metni başlık gibi kalın/büyük değil, okuma önizlemesi (normal ağırlık); 667'de zarf simgesi küçülür, metin
+   alanı genişler (kart satır sayısı azalır). Kısa başlık + "Tüm ekleri al"/"Sil" için JS isteği: RAPOR5 §3. */
+html[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .pst-row b { font:500 13px/1.3 'Source Serif 4', Georgia, serif !important; color:#ece1c6 !important; }
+html[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .pst-row small { display:block; margin-top:3px; font:700 11.5px/1.2 'Source Serif 4', Georgia, serif !important; color:var(--g3b, #e8c879) !important; }
+html.narrow[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .pst-row { padding:5px 10px 5px 6px !important; gap:5px !important; }
+html.narrow[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .pst-row > .med { width:30px !important; height:26px !important; flex:none; }
+html.narrow[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .pst-row b { font-size:12px !important; line-height:1.25 !important; }

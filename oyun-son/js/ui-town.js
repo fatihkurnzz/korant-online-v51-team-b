@@ -197,7 +197,10 @@ const pzRows = all => {
   }).sort((a, b) => MV.sort === 'lo' ? a.price - b.price : MV.sort === 'hi' ? b.price - a.price : b.exp - a.exp);
 };
 // B3 (P35-031/032 Pazar): sütun başlıklı ilan tablosu + sayfalama + sağda "Seçili Eşya" paneli. Satır sayısı ekran yüksekliğine göre (tam satır).
-const pzPer = () => innerHeight < 390 ? 3 : innerHeight < 470 ? 4 : 6;
+// B3 T5: ilk çizimde tahmin; çizimden sonra gövde yüksekliği ölçülür ve tam satır sayısına (44 px satır + 2 px ara) yuvarlanır (pzOlc)
+let PZN = 0;
+const pzPer = () => PZN || (innerHeight < 390 ? 3 : innerHeight < 470 ? 4 : 6);
+const pzOlc = () => { const b = document.querySelector('#win #pzlist.pz-tbody'); if (!b || !b.clientHeight) return; const n = Math.max(1, Math.floor((b.clientHeight - 2) / 46)); if (n !== pzPer()) { PZN = n; pzTabloYenile(); } };
 function pzStatRows(it) {
   return Object.entries(mainStats(it)).map(([k, v]) => { const val = fmtStat(k, v), t = isCoef(k) ? `${STAT_LABEL[k]} ${val}` : statText({ [k]: v }, it), lb = t.endsWith(val) ? t.slice(0, -val.length).trim() : t;
     return `<div class="pz-sr"><span>${esc(lb)}</span><b>${t.endsWith(val) ? esc(val) : ''}</b></div>`; }).join('');
@@ -213,7 +216,7 @@ function pzSecili(l) {
 function pzTablo(all) {
   const rows = pzRows(all), per = pzPer(), pn = Math.max(1, Math.ceil(rows.length / per)); MV.pg = Math.min(MV.pg, pn - 1);
   const pg = rows.slice(MV.pg * per, MV.pg * per + per); if (!pg.some(l => l.id === MV.bsel)) MV.bsel = pg[0]?.id ?? null;
-  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(() => requestAnimationFrame(pzTasma));
+  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(() => requestAnimationFrame(() => { pzTasma(); pzOlc(); }));
   const body = pg.length ? pg.map(l => { const g = gradeOf(l.item.b, l.item.g); return `<button class="pz-tr g${g}${l.id === MV.bsel ? ' on' : ''}${l.mine ? ' dim' : ''}" data-a="pzSec" data-id="${l.id}"><span class="pz-te">${ico(l.item)}<span class="gn g${g}">${esc(itemName(l.item))}</span></span><span class="pz-tv">${itemBase(l.item.b).req}</span><span class="pz-ts">${esc(l.name)}${l.mine ? ' (sen)' : ''}</span><b class="pz-tf price">${Number.isFinite(l.price) ? fmt(l.price) : '—'} ${ri('akce')}</b></button>`; }).join('') : '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';
   const pager = `<button data-a="pzSayfa" data-pg="${MV.pg - 1}" ${MV.pg > 0 ? '' : 'disabled'} aria-label="Önceki sayfa">‹</button><span class="pz-sno"><b>${MV.pg + 1} / ${pn}</b><small>${rows.length} ilan</small></span><button data-a="pzSayfa" data-pg="${MV.pg + 1}" ${MV.pg < pn - 1 ? '' : 'disabled'} aria-label="Sonraki sayfa">›</button>`;
   return { pager, html: `<div class="pz-liste" style="--pz-per:${per}"><div class="pz-th"><span>Eşya</span><span>Sv.</span><span>Satıcı</span><span>Fiyat</span></div><div id="pzlist" class="pz-tbody">${body}</div></div>${pzSecili(sel)}` };
@@ -223,7 +226,7 @@ const pzTasma = () => { const b = document.querySelector('#win .pz-sbody'); if (
 document.addEventListener('scroll', e => { if (e.target?.classList?.contains('pz-sbody')) pzTasma(); }, true);
 function pzTabloYenile() { const el = document.getElementById('pztablo'), sy = document.getElementById('pzsayfa'), L = cur()?.data?.listings; if (!el || !L) return; const T = pzTablo(L); el.innerHTML = T.html; if (sy) sy.innerHTML = T.pager; }
 // B3 T4 entegrasyon: satır sayısı ekran yüksekliğine bağlı; pencere açıkken boyut değişince (döndürme, kabul çekiminin 880 → 667 küçültmesi) tablo yeniden kurulur (yarım satır kalmaz)
-addEventListener('resize', () => requestAnimationFrame(() => { const t = document.querySelector('#pztablo .pz-liste'); if (t && +t.style.getPropertyValue('--pz-per') !== pzPer()) pzTabloYenile(); }));
+addEventListener('resize', () => requestAnimationFrame(pzOlc));
 function pzListHtml(all) {
   const rows = pzRows(all);
   if (!rows.length) return '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';

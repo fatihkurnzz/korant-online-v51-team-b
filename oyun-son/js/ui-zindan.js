@@ -3,7 +3,7 @@
 //  Gök Yarığı: haftanın günleri ve günlük haklar · Mühürlü Oda: elindeki mühür taşları.
 // Kural yok: haklar ve kilitler S ve RULES tablolarından okunur; girişler eski "mode" akışını kullanır.
 import { S, now, DEV } from './api.js';
-import { ACT, hooks, fmt, locked } from './ui-core.js';
+import { ACT, hooks, fmt, locked, redraw } from './ui-core.js';
 import { UNLOCK, weekDay } from '../shared/content.js';
 import { CLIMB, seasonEndAt } from '../shared/pvp.js';
 import { RULES } from '../shared/rules.js';
@@ -56,30 +56,38 @@ const riftTrack = () => { const wd = weekDay(now()); return `<div class="zt days
 
 function card(id, name, desc, scene, track, chips, btn, lockKey) {
   const lk = lockKey && locked(lockKey);
-  return `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b></div>
-    <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>`;
+  return { id, name, lk: !!lk || (id === 'kule' && S.lvl < KULE.unlock), sub: lk ? `Sv. ${UNLOCK[lockKey]}` : chips[0] || '', html: `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b></div>
+    <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>` };
 }
 const enter = (m, ok, label = 'Gir') => `<button class="btn red" data-a="mode" data-m="${m}" ${ok ? '' : 'disabled'}>${label}</button>`;
 
 hooks.dungeons = () => {
   const kf = (S.kule || 0) + 1; // Kül Kulesi: sıradaki kat
   const weekend = weekDay(now()) >= 5 || DEV, W = RULES.well, dDone = S.depth >= CLIMB.floors, canSweep = !locked('depth') && S.depth < (S.depthPrev || 0);
-  return `${modBanner()}<div class="hint">Zindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur. Yolu ilerlettikçe ödüller büyür.</div>
-  <div class="zgrid">
-    ${card('well', 'Avcı Seferi', `${W.waves} dalga dayan; geçtiğin her dalga bir bileği taşı verir.`, SCENE.well,
+  const Z = [
+    card('well', 'Avcı Seferi', `${W.waves} dalga dayan; geçtiğin her dalga bir bileği taşı verir.`, SCENE.well,
       pips(W.waves, S.wellBest || 0, 'waves'), [`Bugün ${used('well')}/${W.daily}`, `En iyi ${S.wellBest || 0}/${W.waves}`],
-      enter('well', !locked('well') && used('well') < W.daily), 'well')}
-    ${card('depth', 'Yeraltı Ocağı', 'Kat kat in; her kat ilk geçişte taş ve Nadir eşya verir. Beş katta bir boss.', SCENE.depth, depthTrack(),
+      enter('well', !locked('well') && used('well') < W.daily), 'well'),
+    card('depth', 'Yeraltı Ocağı', 'Kat kat in; her kat ilk geçişte taş ve Nadir eşya verir. Beş katta bir boss.', SCENE.depth, depthTrack(),
       [dDone ? `Dönem tamam ${CLIMB.floors}/${CLIMB.floors}` : `Sıradaki kat ${S.depth + 1}/${CLIMB.floors}`, `${CLIMB.energy} enerji`, `Sıfırlanma ${left(seasonEndAt(now()) - now())}`],
-      `${enter('depth', !locked('depth') && !dDone, 'İn')}${canSweep ? '<button class="btn sm blue" data-a="depthSweep">Seri iniş</button>' : ''}<button class="btn sm" data-a="depthFloors">Katlar</button>`, 'depth')}
-    ${card('kule', 'Kül Kulesi', `Bölgelerin bittiği yerde başlar. Sonsuz kat; her ${KULE.bossEvery} katta Küllerin Tarikatı’nın bir adsızı bekler. Katlar sıfırlanmaz.`, '', '',
+      `${enter('depth', !locked('depth') && !dDone, 'İn')}${canSweep ? '<button class="btn sm blue" data-a="depthSweep">Seri iniş</button>' : ''}<button class="btn sm" data-a="depthFloors">Katlar</button>`, 'depth'),
+    card('kule', 'Kül Kulesi', `Bölgelerin bittiği yerde başlar. Sonsuz kat; her ${KULE.bossEvery} katta Küllerin Tarikatı’nın bir adsızı bekler. Katlar sıfırlanmaz.`, '', '',
       [...(S.lvl < KULE.unlock ? [`Kilitli · Sv. ${KULE.unlock}`] : []), `Sıradaki kat ${kf}`, `${KULE.energy} enerji`, ...(isBossFloor(kf) ? [adsizName(kf)] : [])],
-      enter('kule', S.lvl >= KULE.unlock, 'Tırman'))}
-    ${card('rift', 'Gök Yarığı', 'Yalnızca cumartesi ve pazar açılır; Kader Çarkı için parça verir.', SCENE.rift, riftTrack(),
+      enter('kule', S.lvl >= KULE.unlock, 'Tırman')),
+    card('rift', 'Gök Yarığı', 'Yalnızca cumartesi ve pazar açılır; Kader Çarkı için parça verir.', SCENE.rift, riftTrack(),
       [weekend ? 'Açık' : 'Hafta sonu açılır', `Bugün ${used('rift')}/${RULES.rift.daily}`, `${RULES.rift.waves} dalga`],
-      enter('rift', !locked('rift') && weekend && used('rift') < RULES.rift.daily), 'rift')}
-    ${card('seal', 'Mühürlü Oda', `Bir Mühür Taşı harcar; rastgele bir Boss çıkar. Eşsiz şansı ${RULES.seal.unique} kat.`, SCENE.seal,
+      enter('rift', !locked('rift') && weekend && used('rift') < RULES.rift.daily), 'rift'),
+    card('seal', 'Mühürlü Oda', `Bir Mühür Taşı harcar; rastgele bir Boss çıkar. Eşsiz şansı ${RULES.seal.unique} kat.`, SCENE.seal,
       `<div class="zt seals">${Array.from({ length: Math.min(8, Math.max(S.seals, 1)) }, (_, i) => `<i class="${i < S.seals ? 'on' : ''}">${ri('seal')}</i>`).join('')}${S.seals > 8 ? `<em>+${fmt(S.seals - 8)}</em>` : ''}</div>`,
-      [`${S.seals} Mühür Taşı`, 'Günlük sınır yok'], enter('seal', !locked('seal') && S.seals > 0, 'Mührü kır'), 'seal')}
-  </div>`;
+      [`${S.seals} Mühür Taşı`, 'Günlük sınır yok'], enter('seal', !locked('seal') && S.seals > 0, 'Mührü kır'), 'seal')
+  ];
+  // B3 tur 5 (G2): referans hiyerarşisi — üstte zindan seçim şeridi (sahne küçük resmi + ad + ilk durum çipi), altta seçili zindanın
+  // büyük ayrıntı kartı (geniş sahne, açıklama, ilerleme yolu, durum çipleri, Gir düğmesi). Kart içerikleri aynı (card()).
+  if (!Z.some(z => z.id === ZSEL)) ZSEL = Z[0].id;
+  const sec = Z.find(z => z.id === ZSEL);
+  return `${modBanner()}<div class="hint">Zindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur. Yolu ilerlettikçe ödüller büyür.</div>
+  <div class="zsec" role="tablist">${Z.map(z => `<button type="button" role="tab" class="zsec-k z-${z.id}${z.lk ? ' lock' : ''}${z.id === ZSEL ? ' on' : ''}" aria-selected="${z.id === ZSEL}" data-a="zSec" data-id="${z.id}">${zimg(z.id)}<b>${z.name}</b><small>${z.lk ? `${ri('lock')} ` : ''}${z.sub}</small></button>`).join('')}</div>
+  <div class="zgrid ztek">${sec.html}</div>`;
 };
+let ZSEL = 'well';
+ACT.zSec = d => { if (!d?.id || d.id === ZSEL) return; ZSEL = d.id; redraw(); };
