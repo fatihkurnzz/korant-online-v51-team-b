@@ -43,6 +43,7 @@ def main():
     a.add_argument('--off', type=int, required=True)
     a.add_argument('--n', type=int, default=200)
     a.add_argument('--jobs', type=int, default=4)
+    a.add_argument('--kip', choices=['spec', 'kur'], default='spec', help='spec: SPEC=1 START=1 (varsayılan); kur: KUR=1 kurulum freni (s/d) yeniden ölçümü')
     o = a.parse_args()
     if not 300_000_000 <= o.off <= 899_000_000:
         sys.exit('RET: geliştirici tohumu 300M–899M olmalı')
@@ -52,15 +53,16 @@ def main():
         shutil.copytree(o.kaynak.resolve() / 'shared', kok / 'shared')
     ks = agac_sha(kok / 'shared')
     meta = d / 'tamam.json'
-    t = json.loads(meta.read_text()) if meta.exists() else {'off': o.off, 'n': o.n, 'kalibre_sha256': sha(KAL), 'kok_shared': ks, 'seviye': {}}
-    if (t['off'], t['n'], t['kalibre_sha256'], t['kok_shared']) != (o.off, o.n, sha(KAL), ks):
+    t = json.loads(meta.read_text()) if meta.exists() else {'kip': o.kip, 'off': o.off, 'n': o.n, 'kalibre_sha256': sha(KAL), 'kok_shared': ks, 'seviye': {}}
+    if (t.get('kip', 'spec'), t['off'], t['n'], t['kalibre_sha256'], t['kok_shared']) != (o.kip, o.off, o.n, sha(KAL), ks):
         sys.exit('RET: mevcut çıktı başka tohum/N/koşucu/kök ile üretilmiş')
 
     def kos(L):
         hedef = d / f'L{L}.json'
         if hedef.exists():
             return L, sha(hedef), 'var'
-        env = {**os.environ, 'SPEC': '1', 'START': '1', 'N': str(o.n), 'OFF': str(o.off), 'LEVEL': str(L)}
+        kip = {'SPEC': '1', 'START': '1'} if o.kip == 'spec' else {'KUR': '1'}
+        env = {**os.environ, **kip, 'N': str(o.n), 'OFF': str(o.off), 'LEVEL': str(L)}
         tmp = d / f'.L{L}.json.tmp'
         with tmp.open('w') as f, (d / f'L{L}.err').open('w') as e:
             r = subprocess.run(['node', str(KAL), str(kok)], stdout=f, stderr=e, env=env, cwd=ROOT / 'test/denge')

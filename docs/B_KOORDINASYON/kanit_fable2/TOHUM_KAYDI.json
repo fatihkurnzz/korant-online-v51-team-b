@@ -105,6 +105,12 @@
    "protokol": "r28_spec",
    "sinif": "gelistirici",
    "amac": "MEYDAN_UZMAN SPEC=1 START=1 inceltme Tur 2 (N=400; marjı <1 puan seviyeler)"
+  },
+  {
+   "taban": 750000000,
+   "protokol": "r29_kur",
+   "sinif": "gelistirici",
+   "amac": "MEYDAN_KURULUM KUR=1 kurulum freni yeniden ölçümü Tur 3 (N=40; offK = OFF + L*100000 + 500)"
   }
  ],
  "birim_testleri": "test/birim/ls93_olay.mjs savaş tohumları 7000–7399 ve 9100–9399 yapay birimlerle (örneklem değil); kurIlk 1000+"

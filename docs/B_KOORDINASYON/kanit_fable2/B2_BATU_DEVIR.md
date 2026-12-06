@@ -45,7 +45,7 @@ bütçe savaş paketinde ölçülmesi (ölçüm tanımı değişikliği; sonuç 
 
 ---
 
-## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: R28 geliştirici 0/0 (Tur 2); R29 SÜRÜYOR
+## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: R28 geliştirici 0/0 (Tur 2); R29 650M T2 ile 41/24 (GEÇMEDİ) → Tur 3 (kurulum freni) SÜRÜYOR
 
 **Problem.** Aday (motor v93 + ürün kiti v2) tablo yeniden kalibre edilmeden R28 660M (54 sv × N=200): sert 107, tercih 264,
 uzmanlık 57 (temel vFIN: 0 / 95 / 1). İlk hamle ölçütü düzeldi (ort. 52,21 → 50,86; >55: 1 → 0). İhlaller Sv14–17 (alaz/bozan
@@ -61,7 +61,15 @@ N=200; kabul/holdout tohumu kullanılmaz). Sonra aday tablo ile R28 660M tam ko�
 |---|---|---|---|---|
 | 0 | cd7997 (v92 kalibrasyonu) | 54 | 107 / 264 / 57 | ölçüldü |
 | 1 | T1 = cd7997 + SPEC730 (730M, N=200; Sv14–17, 34–65) | 36 | **0 / 114 / 1** (Sv48 Boran 46,42) | ölçüldü (`kalibrasyon/tur1/`) |
-| 2 | T2 = T1 + SPEC740 (740M, N=400; Sv13,14,18–21,23,42,44,45,48,57) | 12 | **0 / 112 / 0** (en dar marj +1,17) | ölçüldü (`kalibrasyon/tur2/`); R29 650M sürüyor |
+| 2 | T2 = T1 + SPEC740 (740M, N=400; Sv13,14,18–21,23,42,44,45,48,57) | 12 | **0 / 112 / 0** (en dar marj +1,17) | ölçüldü (`kalibrasyon/tur2/`); **R29 650M (NT=10): sert 41 / uzmanlık 24** (eski taban 5/7) |
+| 3 | T3 = T2 + MEYDAN_KURULUM s/d yeniden ölçümü (KUR=1, 750M, N=40, Sv12–65; K15 `z` satırları düşer) | 54 | R28 değişmemeli (fren olağan kurulumu frenlemez) | KUR 750M SÜRÜYOR |
+
+**R29 650M · T2 (`kalibrasyon/tur2/ham_r29_650M/`, özet `r29_650M_ozet.txt`, `r29_ozet_650M.json.gz`).** Sert ihlal 16 seviyede
+(Sv27, 40, 41, 43, 46, 50–53, 58, 60–65), uzmanlık 24 (en ağır Sv63/64 Otacı 67,0 alt profil; Bozan 36,8–41,5; Agu 57–58).
+Seçilen profil ile en zayıf profil arasındaki fark 44 puana çıkıyor (Sur:offense Sv60/63). Kök: kurulum freni (MEYDAN_KURULUM s/d +
+K15 z) v92 motoru + kit v1 ile ölçülmüştü; v93 + kit v2 alt/offense kurulumlarının olağana göre gücünü değiştirdi → Tur 3 yalnız
+freni yeniden ölçer (uzmanlık satırları T2'de sabit, olağan kurulum frenlenmediği için R28 0/0 korunur).
+Not: T2 ile 670M R29 koşulmadı (650M açıkça kaldığından; Tur 3 adayında iki taban koşulacak).
 
 **Ayrıştırma (TAMAM, `kalibrasyon/r28_660M_ayrisim/`).** v92k2 (yalnız Ö2): 103 / 241 / 40 → sert ihlallerin 103/107'si kit v2'den; v93 Boran/Alaz uzmanlığı ve ilk hamle düzeltmesi.
 
@@ -74,4 +82,8 @@ python3 tools/denge/b2_tarama.py $P/r28_660 --tur r28 --seviye 12-65 --off 66000
 python3 tools/denge/b2_tarama.py $P/t1 --tur r28 --seviye 12-65 --off 660000000 --jobs 4 --varyant "t1=TABLO=$PWD/T1.js"
 python3 tools/denge/r28_karsilastir.py $P/t1
 ```
+# Tur 3: kurulum freni (kaynak = T2 kökü; b2_tarama ile kurulur: kok_t2/oyun-son)
+python3 tools/denge/b2_spec.py $P/tur3/kur750 --kip kur --kaynak $P/r29t2/kok_t2/oyun-son --seviye 12-65 --off 750000000 --n 40 --jobs 4
+# T3: cp T2.js T3.js && python3 -I tools/denge/kurulum_satir_yaz.py T3.js $P/tur3/kur750/L*.json
+python3 tools/denge/b2_tarama.py $P/r29t3 --tur r29 --seviye 12-65 --off 650000000 --nt 10 --jobs 4 --varyant "t3=TABLO=$PWD/T3.js"   # sonra 670M (ayrı dizin)
 Not: spec730 kökü (`kok/oyun-son/shared`) `tamam.json kok_shared` SHA'larıyla denetlenir; başka ağaçla RET verir.
