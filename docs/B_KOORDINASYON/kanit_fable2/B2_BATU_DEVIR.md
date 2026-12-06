@@ -45,7 +45,7 @@ bütçe savaş paketinde ölçülmesi (ölçüm tanımı değişikliği; sonuç 
 
 ---
 
-## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: R28 geliştirici 0/0 (Tur 2); R29 650M T2 ile 41/24 (GEÇMEDİ) → Tur 3 (kurulum freni) SÜRÜYOR
+## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: AÇIK — 3 tur sınırı doldu; R28 geliştirici 0/0 (T2), R29 kapanmadı (en iyi T2: 650M 41/24). Ürün tablosu DEĞİŞTİRİLMEDİ
 
 **Problem.** Aday (motor v93 + ürün kiti v2) tablo yeniden kalibre edilmeden R28 660M (54 sv × N=200): sert 107, tercih 264,
 uzmanlık 57 (temel vFIN: 0 / 95 / 1). İlk hamle ölçütü düzeldi (ort. 52,21 → 50,86; >55: 1 → 0). İhlaller Sv14–17 (alaz/bozan
@@ -62,7 +62,7 @@ N=200; kabul/holdout tohumu kullanılmaz). Sonra aday tablo ile R28 660M tam ko�
 | 0 | cd7997 (v92 kalibrasyonu) | 54 | 107 / 264 / 57 | ölçüldü |
 | 1 | T1 = cd7997 + SPEC730 (730M, N=200; Sv14–17, 34–65) | 36 | **0 / 114 / 1** (Sv48 Boran 46,42) | ölçüldü (`kalibrasyon/tur1/`) |
 | 2 | T2 = T1 + SPEC740 (740M, N=400; Sv13,14,18–21,23,42,44,45,48,57) | 12 | **0 / 112 / 0** (en dar marj +1,17) | ölçüldü (`kalibrasyon/tur2/`); **R29 650M (NT=10): sert 41 / uzmanlık 24** (eski taban 5/7) |
-| 3 | T3 = T2 + MEYDAN_KURULUM s/d yeniden ölçümü (KUR=1, 750M, N=40, Sv12–65; K15 `z` satırları düşer) | 54 | R28 değişmemeli (fren olağan kurulumu frenlemez) | KUR 750M SÜRÜYOR |
+| 3 | T3 = T2 + MEYDAN_KURULUM s/d yeniden ölçümü (KUR=1, 750M, N=40, Sv12–65; K15 `z` satırları düşer) | 54 | R28 değişmez (uzmanlık satırları T2 ile birebir) | ölçüldü (`kalibrasyon/tur3/`); **R29 650M: sert 84 / uzmanlık 28 — T2'den KÖTÜ**; 670M koşulmadı |
 
 **R29 650M · T2 (`kalibrasyon/tur2/ham_r29_650M/`, özet `r29_650M_ozet.txt`, `r29_ozet_650M.json.gz`).** Sert ihlal 16 seviyede
 (Sv27, 40, 41, 43, 46, 50–53, 58, 60–65), uzmanlık 24 (en ağır Sv63/64 Otacı 67,0 alt profil; Bozan 36,8–41,5; Agu 57–58).
@@ -70,6 +70,25 @@ Seçilen profil ile en zayıf profil arasındaki fark 44 puana çıkıyor (Sur:o
 K15 z) v92 motoru + kit v1 ile ölçülmüştü; v93 + kit v2 alt/offense kurulumlarının olağana göre gücünü değiştirdi → Tur 3 yalnız
 freni yeniden ölçer (uzmanlık satırları T2'de sabit, olağan kurulum frenlenmediği için R28 0/0 korunur).
 Not: T2 ile 670M R29 koşulmadı (650M açıkça kaldığından; Tur 3 adayında iki taban koşulacak).
+
+**Tur 3 sonucu ve kapanış (üç karşılaştırılabilir tur sınırı).** T3 = T2 + yeni KUR `{s,d}`; K15 `z` (kurulum × rakip freni)
+satırları KUR=1 çıktısında bulunmadığı için düştü. R29 650M: 84 / 28 (T2: 41 / 24); ihlal kümeleri: ortak 38, yalnız T2 27, yalnız T3 74.
+Yeni sert ihlaller ağırlıkla standard4 katmanında Nişancı/Yaran/Agu ↔ Otacı/Bozan çiftleri (Sv36–41, 56–58: ör. yaran-bozan 98–99,
+nisanci-otaci 92). Yorum: KUR yalnız kurulumu OLAĞAN rakiplere karşı ortalamada eşitler (K15 kökü); çift bazlı aşırılıkları `z` taşıyordu.
+`z` olmadan freni yeniden ölçmek ilerleme sağlamadı. **Üç turda R29 ilerlemedi → bu kalem burada AÇIK bırakılır** (geliştirici ölçümü;
+holdout BLOCKED). `oyun-son/shared/meydan-denge.js` cd7997 olarak KALDI; Ö1/Ö2 adayı için T2 üretime ALINMADI; geliştirici kabul
+testleri ve tam regresyon bu yüzden koşulmadı (başarılı aday yok).
+
+**Çözülemeyenler ve önerilen sonraki adımlar (Batu kararı).**
+1. **K15 `z` yeniden kalibrasyonu (4. tur önerisi):** T2'nin KUR `{s,d}` satırları korunarak (T3 değil) yalnız `z` Opus hattıyla
+   (`docs/B_KOORDINASYON_ROL/opus/arac/hucre_olc.mjs` + `artimli.py`, artımlı turlar) v93 + kit v2 kökünde yeniden ölçülmeli. T2'nin
+   `z`'si v92/kit v1'e ölçüldü; R29 T2 ihlallerinin çoğu (Sv50–65 Otacı/Bozan) çift bazlı. Tahmini maliyet: Opus'ta 8 artımlı tur.
+2. **Ürün kararı (K15/K17'den sürüyor):** fren tavanı (cap şimdi 0,2) ya da "zayıf kurulum güçlendirilmez" kuralı; Sv63/64 Otacı:alt
+   67 puan cap ile sınırlanıyor olabilir — `cap` değişikliği ürün kararıdır, bu oturumda yapılmadı.
+3. **Ö3 (yalnız teşhis):** NT=10 turnuva seçimi kararsız (K17: aynı tabloda 650M 5 ↔ 670M 30); R29 0/0 kapısının ölçüm tanımı
+   dondurulmuş olduğundan değiştirilmedi. Ö2 resmî R29 koşucusu kararı AÇIK.
+4. Ö1/Ö2 adayı R28'i T2 ile 0/0'a getirdi; Ö1'in ilk hamle düzeltmesi (ort. 50,86, >55 yok) korunmak isteniyorsa yukarıdaki 1–2
+   kapanmadan aday üretime alınamaz.
 
 **Ayrıştırma (TAMAM, `kalibrasyon/r28_660M_ayrisim/`).** v92k2 (yalnız Ö2): 103 / 241 / 40 → sert ihlallerin 103/107'si kit v2'den; v93 Boran/Alaz uzmanlığı ve ilk hamle düzeltmesi.
 

@@ -11,8 +11,8 @@ Dal geçmişi notu: eski uzak baş (`5594076`) zorla push yerine `-s ours` birle
 | 3 | Artı tavanı | TAMAM (kuşanım reddi, eski +3 KO korunur, `itemStats` değişmez) | `sv65/NEDENSEL_TESHIS.md`, `test/birim/arti_tavani.mjs` |
 | 4 | Ö1 v93 | Mekanik + 11 olay testi + kapsam ayrımı TAMAM; denge ölçümü SÜRÜYOR | `o1/O1_V93_RAPOR.md` |
 | 5 | Ö2 kit seçici | Tek kaynak v1/v2 + testler + koşucu bayt eşitliği TAMAM; R29 resmî koşucu kararı AÇIK | `o2/O2_KIT_RAPOR.md` |
-| 6 | R28/R29 birleşik kalibrasyon | BAŞLAMADI (Ö1/Ö2 etki ölçümü sürüyor) | — |
-| 7 | Geliştirici kabul + tam regresyon | Taban (57b04f1) TÜMÜ GEÇTİ RC=0 | `taban_regresyon/` |
+| 6 | R28/R29 birleşik kalibrasyon | 3 tur TAMAM: R28 0/0 (T2); R29 AÇIK (T2 41/24, T3 84/28); ürün tablosu değişmedi | `B2_BATU_DEVIR.md` D-2, `kalibrasyon/tur1..3/` |
+| 7 | Geliştirici kabul + tam regresyon | Taban (57b04f1) TÜMÜ GEÇTİ RC=0; aday için KOŞULMADI (başarılı aday yok) | `taban_regresyon/` |
 | 8 | Teslim | — | `tools/kabul/b2_girdi_esitligi.py` hazır |
 | — | O-1…O-4 | O-2, O-3 UYGULANDI; O-1 Fable 1 dosyası; O-4 sunucu RED | `ORTAK_DOSYA_ISTEKLERI.md` |
 
