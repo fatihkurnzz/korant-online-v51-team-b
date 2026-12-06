@@ -260,6 +260,22 @@ def main():
     ret('farkli_girdiyle_ayni_dizin', yaz(W / 'g_n3.json', girdi(n=3)), '--sadece', ','.join(ALT), icerik='farklı aday/girdi',
         dizin=taban)
 
+    # F3: koşucunun okuduğu tohum kaydı / çakışma aracı / kabul.py hash kapsamında — manifest sonrası değişirse RET
+    for ad, yol, icerik in (('f3_tohum_kaydi_degisti', DEPO / 'test/denge/TOHUM_KAYDI.json', 'etkin girdilere'),
+                            ('f3_holdout_araci_degisti', DEPO / 'tools/kabul/holdout_on_kontrol.py', 'başka bir koşucu'),
+                            ('f3_kabul_py_degisti', DEPO / 'test/denge/kabul.py', 'başka bir koşucu')):
+        gf3 = yaz(W / f'g_{ad}.json', girdi())
+        eski = yol.read_bytes()
+        try:
+            yol.write_bytes(eski + b'\n')
+            ret(ad, gf3, icerik=icerik)
+        finally:
+            yol.write_bytes(eski)
+    kaydet('f3_kapsam_listesi', True, all(k in etkin_girdiler(DEPO) for k in ('tools/kabul/holdout_on_kontrol.py', 'test/denge/kabul.py',
+                                                                            'test/denge/TOHUM_KAYDI.json')))
+    # F4: geliştirici/prova çıktısı hiçbir koşulda kabul kanıtı değildir
+    s4 = dogrula(taban)
+    kaydet('f4_gelistirici_kabul_kaniti_false', True, s4['kabul_kaniti'] is False and s4['altyapi_gecerli'] is True)
     # Kabul kipinin iç denetimleri: geçerli kayıt bağı kabul edilir (kayit_oku), tohum ve ortam denetimleri
     gb = yaz(W / 'g_kayitli.json', girdi('bagimsiz_kabul', n=8))
     kyy, kshh = kayit_yaz(kd_dis / 'gecerli.json', gb)

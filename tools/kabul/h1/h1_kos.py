@@ -34,7 +34,7 @@ import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ortak import (BILIMSEL, DEPO, ISLETIM, VARSAYILAN_HALK, etkin_girdiler, gz_yaz, kanonik, kosucu_kimligi,  # noqa: E402
+from ortak import (BILIMSEL, DEPO, ISLETIM, PYTHON_EN_AZ, VARSAYILAN_HALK, etkin_girdiler, gz_yaz, kanonik, kosucu_kimligi,  # noqa: E402
                    sha_bayt, sha_dosya, yorungeler)
 
 KIPLER = ('gelistirici', 'acik_prova', 'bagimsiz_kabul')
@@ -225,7 +225,7 @@ def surumler(node):
     except ImportError:
         scipy_surum = None
     return {'node': subprocess.check_output([node, '--version'], text=True).strip(),
-            'python': platform.python_version(), 'scipy': scipy_surum}
+            'python': platform.python_version(), 'python_gerekli': '>=3.11', 'scipy': scipy_surum}
 
 
 # --------------------------------------------------------------------------- yörünge
@@ -352,6 +352,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     cikti = a.cikti.resolve()
     try:
+        if sys.version_info < PYTHON_EN_AZ:
+            raise Ret(f'Python {".".join(map(str, PYTHON_EN_AZ))}+ gerekli (bulunan {platform.python_version()})')
         if a.kip != 'gelistirici' and (a.sadece or a.node or a.dogrulama_yok):
             raise Ret('--sadece/--node/--dogrulama-yok yalnız geliştirici kipinde')
         if a.jobs < 1:
@@ -446,7 +448,9 @@ def main(argv=None):
         durum = {'sema': 'korant-h1-durum/1', 'kip': a.kip, 'kosu_bitti': kosu_bitti, 'altyapi_gecerli': gecerli,
                  'kapi1': dogrulama['kapi1']['gecti'] if gecerli and dogrulama.get('kapi1') else None,
                  'xp': dogrulama['xp']['gecti'] if gecerli and dogrulama.get('xp') else None,
-                 'kabul_kaniti': a.kip == 'bagimsiz_kabul' and gecerli,
+                 'hesaplama_tamam': kosu_bitti and gecerli,
+                 # F4: yalnız bağımsız kabul kipi + geçerli altyapı + tam kapsam + bütün bağlayıcı kapılar (Kapı 1, XP)
+                 'kabul_kaniti': bool(a.kip == 'bagimsiz_kabul' and gecerli and dogrulama.get('kabul_kaniti') is True),
                  'sinif': {'gelistirici': 'geliştirici kalibrasyonu — kabul kanıtı DEĞİL',
                            'acik_prova': 'açık prova — kabul kanıtı DEĞİL',
                            'bagimsiz_kabul': 'bağımsız kabul koşusu'}[a.kip],

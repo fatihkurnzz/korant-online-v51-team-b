@@ -26,6 +26,7 @@ import math
 from pathlib import Path
 import statistics
 import subprocess
+import sys
 
 T975_15 = 2.131449545559323   # t(0,975; 15); scipy varsa onunla çapraz doğrulanır
 U32 = 2 ** 32
@@ -222,7 +223,11 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
     sonuc['durum'] = ('GECERSIZ' if not sonuc['altyapi_gecerli'] else
                       'KAPSAM_EKSIK' if not tam_kapsam else
                       'GECTI' if sonuc['kapi1']['gecti'] else 'RET')
-    sonuc['kabul_kaniti'] = kip == 'bagimsiz_kabul' and sonuc['altyapi_gecerli'] and tam_kapsam
+    # F4: hesaplamanın bitmesi ürün kabulü değildir; kabul kanıtı yalnız bağımsız kabul kipinde, geçerli altyapı, tam kapsam ve
+    # bütün bağlayıcı kapılar (Kapı 1 GA bandı, XP 40/36/32/28 ±1) geçtiğinde
+    sonuc['hesaplama_tamam'] = sonuc['altyapi_gecerli'] and tam_kapsam
+    sonuc['kabul_kaniti'] = bool(kip == 'bagimsiz_kabul' and sonuc['hesaplama_tamam'] and sonuc.get('kapi1', {}).get('gecti')
+                                 and sonuc.get('xp', {}).get('gecti'))
     return sonuc
 
 
@@ -331,7 +336,8 @@ def analiz(yorunge, beklenen, tanim, N, tam, tam_kapsam, kip):
                       'yol': yol_ort, 'yol_en_yuksek_en_dusuk': max(yol_ort.values()) / min(yol_ort.values()),
                       'not': 'H1 baskın kohortu uzmanlık oranı bilgi amaçlıdır; Kapı 2 (≤1,50) eşit bütçe ölçümüyle ayrıca ölçülür.'}
     gruplar = []
-    for kademe, hedef in zip(tanim['kademeler'], tanim['olcut']['xp_hedefleri'], strict=True):
+    for kademe in tanim['kademeler']:
+        hedef = tanim['olcut']['xp_hedefleri'][kademe]
         gun = [yorunge[y['etiket']]['first65'] for y in beklenen if y['kademe'] == kademe]
         ulasan = [g for g in gun if g is not None]
         ort = statistics.fmean(ulasan) if ulasan else None
@@ -347,7 +353,7 @@ def analiz(yorunge, beklenen, tanim, N, tam, tam_kapsam, kip):
 def disari_ozet(sonuc):
     """Dışarı çıkabilecek izinli özet: tohum, komut, ortam ve ham satır içermez."""
     alan = ('sema', 'kip', 'aday', 'aday_manifest_sha256', 'gizli_paket_sha256', 'tanim_sha256', 'snapshot_savas', 'altyapi_gecerli', 'durum',
-            'kabul_kaniti', 'hata_sayisi', 'yorunge_sayisi')
+            'hesaplama_tamam', 'kabul_kaniti', 'hata_sayisi', 'yorunge_sayisi')
     ozet = {k: sonuc.get(k) for k in alan}
     if 'kapi1' in sonuc:
         ozet['kapi1'] = {k: sonuc['kapi1'].get(k) for k in ('n_blok', 'ortalama', 'sd', 'ga95', 'bant', 'gecti')}
@@ -364,6 +370,8 @@ def main(argv=None):
                    help='çıktının hangi kip olarak sunulduğu; koşu kipiyle aynı değilse GEÇERSİZ')
     p.add_argument('--cikti', type=Path)
     a = p.parse_args(argv)
+    if sys.version_info < (3, 11):
+        p.error('Python 3.11+ gerekli')
     try:
         sonuc = dogrula(a.dizin, a.kaynak, a.girdi, a.iddia)
     except (OSError, ValueError, KeyError, TypeError) as hata:

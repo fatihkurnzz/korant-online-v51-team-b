@@ -5,7 +5,7 @@ Yalnız test için: geçerli HEAD'den ayrı bir çalışma ağacı açılır; i�
 halk takası 0) ve `snapshot_savas.resmi` sentetik olarak 3 yapılır; bu ağaçta yerel, dalsız bir "SENTETİK" commit atılır ve ağaç
 salt okunur yapılır. Ardından dört katman kurulur: aday manifesti (ağaç dışı), gizli paket (AÇIK sentetik tohumlar), aday dışı taahhüt
 kaydı (ayrı geçici dizin, SHA'sı koşudan önce hesaplanır) ve kabul kipinde tam akış koşulur. Beklenen: koşu biter, doğrulayıcı geçerli,
-`kabul_kaniti = true` (sentetik), gizli paket çıktı dizinine kopyalanmaz, dışarı özeti tohum içermez; gizli paket olmadan doğrulama
+`hesaplama_tamam = true`, `kabul_kaniti` yalnız Kapı 1 ve XP geçerse true (F4), gizli paket çıktı dizinine kopyalanmaz, dışarı özeti tohum içermez; gizli paket olmadan doğrulama
 GEÇERSİZ; kesinti sonrası aynı komutla devam eşit bilimsel çıktı verir.
 Sentetik tohumlar AÇIKTIR (TOHUM_KAYDI'nda acik_deneme_yanmis); hiçbir gerçek kabul sayılmaz. Ana çalışma ağacı ve dal değişmez.
   python3 tools/kabul/h1/sentetik_kabul_test.py --calisma <boş dizin (git deposu dışında)>
@@ -91,7 +91,13 @@ def main():
         r = sh(*komut)
         durum = json.loads(r.stdout.strip().splitlines()[-1]) if r.stdout.strip() else {'stderr': r.stderr[-400:]}
         kaydet('sentetik_kabul_kosu_bitti_ve_gecerli', r.returncode == 0 and durum.get('kosu_bitti') and durum.get('altyapi_gecerli'), durum)
-        kaydet('sentetik_kabul_kaniti_bayragi', durum.get('kabul_kaniti') is True and durum.get('sinif') == 'bağımsız kabul koşusu', durum.get('sinif'))
+        analiz = json.loads((cikti / 'analiz.json').read_text())
+        kapilar = bool(analiz.get('kapi1', {}).get('gecti') and analiz.get('xp', {}).get('gecti'))
+        # F4: hesaplama tamam ≠ kabul; kabul kanıtı yalnız bütün bağlayıcı kapılar geçerse
+        kaydet('sentetik_hesaplama_tamam', durum.get('hesaplama_tamam') is True and analiz.get('hesaplama_tamam') is True)
+        kaydet('sentetik_kabul_kaniti_kapilara_bagli', durum.get('kabul_kaniti') is kapilar and analiz.get('kabul_kaniti') is kapilar
+               and durum.get('sinif') == 'bağımsız kabul koşusu', {'kapi1': analiz.get('kapi1', {}).get('gecti'), 'xp': analiz.get('xp', {}).get('gecti'),
+                                                                 'kabul_kaniti': durum.get('kabul_kaniti')})
         isletim = (cikti / 'isletim.jsonl').read_text()
         kaydet('sentetik_kesinti_devam', 'yarim_deneme_silindi' in isletim or durum.get('yorunge', {}).get('yeniden_kullanildi', 0) >= 1,
                durum.get('yorunge'))
@@ -101,7 +107,8 @@ def main():
         kaydet('disari_ozet_tohum_icermez', not any(str(x) in disari for x in [*TOHUM['ekonomi_tohumlari'], TOHUM['baskin_tohumu']]))
         dg = [sys.executable, str(H / 'h1_dogrula.py'), str(cikti), '--kaynak', str(wt), '--iddia', 'bagimsiz_kabul']
         r1 = sh(*dg, '--girdi', str(paket))
-        kaydet('dogrulayici_gizli_paketle_gecerli', r1.returncode == 0 and json.loads(r1.stdout)['kabul_kaniti'], r1.stdout[-300:])
+        o1 = json.loads(r1.stdout)
+        kaydet('dogrulayici_gizli_paketle_gecerli', r1.returncode == 0 and o1['altyapi_gecerli'] and o1['kabul_kaniti'] is kapilar, r1.stdout[-300:])
         r2 = sh(*dg)
         kaydet('dogrulayici_gizli_paketsiz_gecersiz', r2.returncode == 1, r2.stdout[-200:])
         kaydet('aday_commit_ayri', aday != sh('git', 'rev-parse', 'HEAD', cwd=DEPO).stdout.strip()

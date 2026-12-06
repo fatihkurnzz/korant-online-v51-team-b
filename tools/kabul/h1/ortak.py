@@ -20,10 +20,14 @@ VARSAYILAN_HALK = {'sur': 'sancak', 'agu': 'ocak', 'otaci': 'ocak', 'alaz': 'san
 ETKIN_DOSYALAR = ('test/pve/EKONOMI_65.mjs', 'test/pve/koz_gercek.mjs', 'test/pve/ortak.mjs',
                   'test/pve/PLANS_R33.json', 'test/pve/b2_h1_ledger.mjs',
                   'tools/kabul/h1/tanim.json', 'tools/kabul/h1/h1_kos.py', 'tools/kabul/h1/h1_dogrula.py',
-                  'tools/kabul/h1/ortak.py', 'tools/kabul/h1/cikar.mjs')
+                  'tools/kabul/h1/ortak.py', 'tools/kabul/h1/cikar.mjs',
+                  # F3: koşucunun gerçekten okuduğu tohum/çakışma denetim girdileri
+                  'tools/kabul/holdout_on_kontrol.py', 'test/denge/kabul.py', 'test/denge/TOHUM_KAYDI.json')
 ETKIN_DIZINLER = ('oyun-son/shared',)
 KOSUCU_DOSYALARI = ('tools/kabul/h1/h1_kos.py', 'tools/kabul/h1/h1_dogrula.py', 'tools/kabul/h1/ortak.py',
-                    'tools/kabul/h1/cikar.mjs', 'tools/kabul/h1/tanim.json')
+                    'tools/kabul/h1/cikar.mjs', 'tools/kabul/h1/tanim.json',
+                    'tools/kabul/holdout_on_kontrol.py', 'test/denge/kabul.py')   # F3: çakışma/aralık mantığı koşucunun parçası
+PYTHON_EN_AZ = (3, 11)   # hashlib.file_digest; yeniden üretim ortamı (kosu.json surumler)
 BILIMSEL = ('ekonomi.json', 'anlik.jsonl.gz', 'baskin.jsonl')       # kesintili/kesintisiz eşitliği bu dosyalarda aranır
 ISLETIM = ('ekonomi_stderr.txt', 'baskin_stderr.txt')               # karma alınır; bilimsel eşitliğe girmez
 
