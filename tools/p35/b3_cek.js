@@ -57,7 +57,7 @@ const AUDIT = () => {
   // ---- açılış akışı ----
   // Yükleme ekranı kısa ömürlü: her ölçüde taze sayfada, #loading hazır olmadan ve ilerleme çubuğu görünürken çekilir
   if (!ONLY || ONLY.includes('Ortak_Yukleme')) { cur = 'Ortak_Yukleme'; rap[cur] = {}; for (const [W, H] of SIZES) { const c2 = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); const q = await c2.newPage();
-      await q.goto(`http://localhost:${PORT}/`, { waitUntil: 'commit' }); await q.waitForSelector('.ld-bar', { timeout: 15000 }).catch(() => {}); await q.waitForTimeout(+(process.env.YUKLE_MS || 700));
+      await q.goto(`http://localhost:${PORT}/`, { waitUntil: 'commit' }); await q.waitForSelector('.ld-bar', { timeout: 15000 }).catch(() => {}); await q.waitForTimeout(+(process.env.YUKLE_MS || 900)); // B3 tur 3 (G4): .ld-bar görünür + 900 ms, .ready'den önce
       await q.screenshot({ path: `${OUT}/Ortak_Yukleme_${race}_${W}x${H}.jpg`, type: 'jpeg', quality: 72 }); rap[cur][W + 'x' + H] = await q.evaluate(AUDIT).catch(x => ({ hata: x.message }));
       rap[cur][W + 'x' + H].hazir = await q.evaluate(() => !!document.querySelector('#loading.ready')); await c2.close(); } }
   await p.goto(`http://localhost:${PORT}/`); await p.waitForTimeout(6000);
@@ -74,7 +74,7 @@ const AUDIT = () => {
   await cek('Karakter_Secme');
   await tk('#tkenter', 12000); await p.waitForTimeout(6000);
   await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(3500);
-  await p.waitForSelector('.p26o-ileri', { timeout: 8000 }).catch(() => {});
+  await p.waitForSelector('.p26o-ileri', { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700); // B3 tur 3 (G4): Yashka 1/4, .p26o-ileri + ≈2500 ms
   await cek('Ogretici_Orman');
   await p.evaluate(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(1000);
   for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
@@ -93,13 +93,18 @@ const AUDIT = () => {
     ['Posta', 'mail'], ['Premium', 'premium'], ['Profil', 'profile'], ['Promosyon_Kodu', 'promoMenu'], ['Saman_Yashka_Diyalogu', 'yashka'], ['Siralama', 'rank'], ['Sohbet', 'chatOpen'],
     ['Takvim_Yedi_Gun', 'calendar', { tab: 'n7' }], ['Tas_Yemini', 'monument'], ['Tuccar_Halvor', 'tuccar'], ['Vahran_Destani', 'destan'], ['Yakut_Al', 'yakutMenu'],
   ];
+  // B3 tur 3 (G3/G5/G1 çekim notları): iç mekân NPC balonu (ic-mekan.js sozHtml) açılıştan ~6,5 sn sonra söner. Tek açılışla yalnız ilk ölçü
+  // balonlu çıkar; bu ekranlar her ölçüde kapatılıp yeniden açılır ve balon görünürken (G3: 1,5–1,8 sn; Örs ≥2,2 sn çizim) çekilir.
+  const BALON = { Klan: 1650, Kral_Otagi: 1650, Diyar_Haritasi: 1650, Han: 1700, Ahir_Ic_Mekan: 1700, Karaborsa: 1800, Buyuk_Ors: 2200 };
   const sonuc = {};
   for (const [ad, act, arg] of EK) {
     if (ONLY && !ONLY.includes(ad)) continue;
     if (ad === 'Profil') await p.evaluate(() => localStorage.setItem('dd_dev', '0')); // oyuncu görünümü: geliştirici test paneli kapalı (api.js devUI)
     cur = ad; const r = await C(`async (C, a) => { if (!C.ACT[a[0]]) return 'tanımsız'; await C.ACT[a[0]](a[1] || {}); }`, [act, arg]);
     if (ad === 'Yetenekler_Agac') await p.evaluate(() => document.querySelector('[data-a="skv"][data-id="tree"]')?.click());
-    await p.waitForTimeout(2500); sonuc[ad] = r; await cek(ad); await kapat();
+    if (ad === 'Kristal_Nobeti') sonuc.Kristal_Nobeti_dakika = await p.evaluate(() => new Date().getMinutes()); // faz saate bağlı (G2: 0–15 sürüyor, 15–20 kayıt açık)
+    const yeniden = BALON[ad] && (async () => { await kapat(); await C(`async (C, a) => { await C.ACT[a[0]](a[1] || {}); }`, [act, arg]); await p.waitForTimeout(BALON[ad]); });
+    await p.waitForTimeout(2500); sonuc[ad] = r; await cek(ad, yeniden || undefined); await kapat();
     if (ad === 'Profil') await p.evaluate(() => localStorage.removeItem('dd_dev'));
     const hub = await p.evaluate(() => document.documentElement.dataset.place || ''); if (hub && hub !== 'baskent' && hub !== 'capital') { await C(`C => C.ACT.hub()`); await p.waitForTimeout(3000); }
   }

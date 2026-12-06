@@ -284,7 +284,7 @@ function friendsHtml(D, tab) {
       ${D.blocked.map(x => `<div class="row frow"><span class="fwho"><b>${esc(x.name)}</b></span><button class="btn sm" data-a="unblock" data-id="${esc(x.id)}">Engeli kaldır</button></div>`).join('') || '<p class="mut">Engellediğin oyuncu yok.</p>'}`;
   }
   const on = D.friends.filter(x => x.online).length;
-  return `<p class="mut fr-top">Arkadaşların: <b>${D.friends.length}/${D.max}</b> · şu an çevrimiçi: <b>${on}</b>${D.in.length ? ` · <button class="flink" data-a="tab" data-id="req">${D.in.length} yeni istek</button>` : ''}</p>
+  return `<p class="mut fr-top">Arkadaşların: <b>${D.friends.length}/${D.max}</b> · Şu an çevrimiçi: <b>${on}</b>${D.in.length ? ` · <button class="flink" data-a="tab" data-id="req">${D.in.length} yeni istek</button>` : ''}</p>
     ${D.friends.map(x => `<div class="row frow"><span class="fface">${faceImg(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span>${whoRich(x, `${x.lvl ? `Sv. ${x.lvl} · ` : ''}${x.il ? `${ilvTag(x.il)} · ` : ''}${x.online ? 'Çevrimiçi' : `Son görülme: ${agoText(x.seen)}`}`)}
       <button class="btn sm red" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button><button class="btn sm" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
       || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Sohbette, sıralamada ya da Taş Yemini\'nde bir oyuncunun adına dokun; açılan karttan “Arkadaş ekle” seç.</p></div>'}`;

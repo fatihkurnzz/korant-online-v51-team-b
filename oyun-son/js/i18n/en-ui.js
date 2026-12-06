@@ -2178,7 +2178,7 @@ export const EN_UI = {
   'Henüz arkadaşın yok.': 'You have no friends yet.',
   'Sohbette, sıralamada ya da Taş Yemini\'nde bir oyuncunun adına dokun; açılan karttan “Arkadaş ekle” seç.': 'Tap a player\'s name in chat, the rankings or at the Oath Stone; choose “Add friend” on the card that opens.',
   'Arkadaşların:': 'Your friends:',
-  '· şu an çevrimiçi:': '· online now:',
+  '· Şu an çevrimiçi:': '· Online now:',
   'Arkadaşlar': 'Friends',
   'Son görülme': 'Last seen',
   'İstekler': 'Requests',
@@ -3437,6 +3437,10 @@ export const EN_UI = {
   'Meydan Puanı:': 'Arena Points:', 'Meydan Puanı': 'Arena Points', 'Sezon Sonu Ödülleri': 'Season-End Rewards', 'Tüm ödüller': 'All rewards',
   '{0} teklif · kaydır ▾': '{0} offers · scroll ▾', 'Kaçak teklifler · ödeme:': 'Smuggled offers · paid in',
   '{0} Puan': '{0} Points', 'Seçiliyi sat': 'Sell selected', '{0} Seçiliyi sat{1}': '{0} Sell selected{1}', 'Tüm ekleri al': 'Claim all attachments',
+  // B3 tur 3 (06.12): Posta türü başlığı ve gönderen satırı (ui-town.js), boş taht (ui-dunya.js), Meydan savunma sekmesi (ui-meydan.js)
+  'Sistem postası': 'System mail', 'Oyuncu postası': 'Player mail', 'Klan postası': 'Clan mail', 'Kral postası': 'King’s mail',
+  'Gönderen: {0} ·': 'From: {0} ·', // ekranda tarihle tek düğüm: EN_EXTRA 'Gönderen: {0} · {1}'
+  "Pazartesi 00:00'da seçilen oturur.": 'Whoever is elected takes the throne on Monday at 00:00.', 'Savunma dizilişi': 'Defense lineup',
 };
 
 export const EN_EXTRA = {
@@ -4742,6 +4746,10 @@ export const EN_EXTRA = {
   // İNGİLİZCE TAMAMLAMA (tarayıcı turu): pencere bağlam etiketi geri sayımı (ui-core.js dayLeft: g/s/dk)
   "{0}g {1}s": "{0}d {1}h",
   "{0}s {1}dk": "{0}h {1}m",
+  // B3 tur 3: Posta parşömeni gönderen satırı tarihle tek metin düğümüdür (ui-town.js: "Gönderen: Ad · 6 Aralık")
+  'Gönderen: {0} · {1}': 'From: {0} · {1}',
+  // Posta liste sayacı ve parşömen ekleri (ui-town.js; Türkçe harfsiz olduğu için en_kaynak taramasına düşmüyordu)
+  'posta · {0} ekli': 'mail · {0} with attachment|mail · {0} with attachments', 'Ekler': 'Attachments', 'Ekleri al': 'Claim attachments', 'Postayı sil': 'Delete mail',
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)

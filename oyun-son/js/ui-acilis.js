@@ -54,7 +54,7 @@ export async function showStart() {
       foot.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => { sel = b.dataset.s; draw(); }));
       foot.querySelector('.ld-go').onclick = () => {
         try { localStorage.setItem(KEY, sel); } catch {}
-        foot.innerHTML = '<div class="ld-txt">Sunucuya bağlanılıyor</div><div class="ld-bar full"><i style="width:100%"></i><b>100%</b></div><div class="ld-note"></div>';
+        foot.innerHTML = '<div class="ld-txt">Sunucuya bağlanılıyor</div><div class="ld-bar full"><i style="width:100%"></i><b>' + (document.documentElement.classList.contains('lang-en') ? '100%' : '%100') + '</b></div><div class="ld-note"></div>'; // yüzde: TR başta, EN sonda (kaynak.html DDLoad)
         resolve(sel);
       };
     };

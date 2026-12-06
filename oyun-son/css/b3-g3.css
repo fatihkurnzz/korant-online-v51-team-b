@@ -387,11 +387,11 @@ html[data-faction="ocak"].k24 #win .mz-san .mz-hc.def .mz-hi .med { filter:grays
 html.narrow[data-faction] #win .mz-san .btn.mz-hup { border-width:7px 10px !important; border-image-width:7px 10px !important; line-height:1.15; height:46px; }
 
 /* ================= ÜÇÜNCÜ TUR · devam (Batu, 06.12) ================= */
-/* ---- Ortak: grubun çerçeveli (derli) pencereleri HUD payı bırakmadan dikeyde ortalı ve yüksekliğe yayılır (üstteki boş siyah şerit kalkar; liste alanı büyür) ---- */
-html[data-faction] #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) { --wc-hud: 0px !important; }
-html[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame {
+/* ---- Ortak: grubun çerçeveli (derli) pencereleri (entegrasyon 06.12: "hist"/"race" sekmesi yalnız Sezon [rew] ve Sıralama [players] ile; Yakut Al ve Taş Yemini'ne sızıyordu) HUD payı bırakmadan dikeyde ortalı ve yüksekliğe yayılır (üstteki boş siyah şerit kalkar; liste alanı büyür) ---- */
+html[data-faction] #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) { --wc-hud: 0px !important; }
+html[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame {
   --wc-w: min(calc(var(--lw) * .9), 940px) !important; --wc-h: min(calc(var(--lh) - 22px), 620px) !important; top: calc(50% + 6px) !important; }
-html.narrow[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame { --wc-w: calc(var(--lw) * .96) !important; --wc-h: calc(var(--lh) - 18px) !important; top: calc(50% + 6px) !important; }
+html.narrow[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame { --wc-w: calc(var(--lw) * .96) !important; --wc-h: calc(var(--lh) - 18px) !important; top: calc(50% + 6px) !important; }
 /* ---- Sıralama: açıklama satırı geniş ekranda süzgeçlerin yanında; liste kendi içinde kayar ve yalnız TAM satır gösterir (880×406'da 5, 667×375'te 4 satır; yarım satır kalmaz); portre 36 px, satır bilgisi 13 px ---- */
 html[data-faction] #win #page:has(> .board.faces) { display:grid; grid-template-columns:auto minmax(0, 1fr); align-content:start; column-gap:12px; row-gap:6px; padding-bottom:4px; }
 html[data-faction] #win #page:has(> .board.faces) > .rk-bar { grid-column:1; min-width:0; } html[data-faction] #win #page:has(> .board.faces) > .rk-bar > .rk-sp { display:none; }
@@ -449,7 +449,7 @@ html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-ph b { font-size:14
 html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip { width:76px; min-height:62px; font-size:11.5px !important; padding:4px 3px !important; }
 html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip :is(.ri, .ico) { width:28px !important; height:28px !important; }
 /* grubun çerçeveli pencerelerinde sekme alt yazısı en az 11 px */
-html[data-faction] #win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) nav.tabs > button small { font-size:11px !important; line-height:1.2 !important; }
+html[data-faction] #win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) nav.tabs > button small { font-size:11px !important; line-height:1.2 !important; }
 /* Otağ aday satırı (880'de dar panel): ad + Sv. üst satır, söz ikinci satır, oy çubuğu + "N oy" çipi üçüncü satır; Oy ver sağda */
 html[data-faction] #win .row.cand { grid-template-columns:34px auto minmax(0,1fr) auto auto !important; grid-template-rows:auto auto auto; row-gap:1px; column-gap:5px; align-items:center; }
 html[data-faction] #win .row.cand > .grow { display:contents; }

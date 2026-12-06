@@ -22,7 +22,7 @@ const K = {
   pos: v(), look: v(), vp: v(), vl: v(), // anlık (yay ile hedefe gider)
   gPos: v(), gLook: v(), st: 0.3, // hedef ve yumuşatma süresi
   idle: { pos: v(), look: v(), d: 14 }, hold: 0, after: null,
-  safe: null,
+  safe: null, bbos: false,
 };
 if (typeof window !== 'undefined') window.DD_CAM = K; // test: durum ve kadraj okunur
 
@@ -37,10 +37,20 @@ function measureSafe() {
     if (e.hidden || e.id === 'skills' || e.id === 'bwho') continue;
     const r = e.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
     if (r.top < H * 0.12 && r.bottom < H * 0.4 && r.width < W * 0.6) top = Math.max(top, Math.min(r.bottom, H * 0.3));
+    // B3 O-1: boss can çubuğu (#bboss) üst ortada ama %12'nin altından başlar; kadraja girmezse kahramanın çubuğu onun altına
+    // itilip (combat.js hudAyir) yüzünü örtüyordu. Görünürse üst sınır onun alt kenarıdır (en çok %34).
+    else if (e.id === 'bboss' && r.top < H * 0.3) top = Math.max(top, Math.min(r.bottom, H * 0.34));
   }
   // alt: sol (parti) yetenek çubuğunun, sağ (düşman) sağ alt düğmelerin üstünde kalır
+  // B3 O-1 (P35 Savas_Ici_Minimum_HUD): sabit %72 alt sınır, yetenek çubuğunun üstünde boş şerit bırakıp birimleri
+  // küçültüyordu. Çubuk ölçülebiliyorsa alt sınır, çubuğun hemen üstündeki yetenek ipucu şeridinin (#bwho; boşken gizli,
+  // yeri CSS'ten okunur) üst kenarıdır: ayaklar ipucunun altına girmez, kadraj dikeyde büyür. Yön/açı ve dünya konumları aynı.
   let botR = bot;
-  { const r = box('#skills'); if (r && r.top > H * 0.5) bot = Math.min(bot, r.top); }
+  { const r = box('#skills'); if (r && r.top > H * 0.5) {
+    let lim = r.top - Math.max(10, 0.035 * H);
+    const w = document.getElementById('bwho');
+    if (w) { const wr = w.getBoundingClientRect(), b = parseFloat(getComputedStyle(w).bottom); const t = wr.height ? wr.top : b >= 0 ? H - b - 26 : NaN; if (t > H * 0.5) lim = Math.min(lim, t); }
+    bot = Math.max(Math.min(bot, r.top), Math.min(lim, r.top)); } }
   { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.86, r.top); else botR = bot; }
   const nd = y => 1 - 2 * y / H;
   return { xl: -0.94, xr: 0.94, yt: nd(top + 4), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };
@@ -106,7 +116,7 @@ function go(pos, look, dur, state) {
 
 // Savaş başı: aktörler (combat.js haritası) ve öngörülen ilk dalga noktaları (projektör için)
 export function begin(actors, predicted) {
-  K.actors = actors; K.on = true; K.hold = 0; K.after = null;
+  K.actors = actors; K.on = true; K.hold = 0; K.after = null; K.bbos = false;
   K.safe = measureSafe();
   const P = predicted?.length ? predicted : [];
   for (const a of actors.values()) pts(a, P);
@@ -157,7 +167,8 @@ export function focusBoss(boss, party) {
   if (!K.on) return;
   K.safe = measureSafe();
   const P = []; pts(boss, P); for (const a of party) pts(a, P);
-  const r = fit(P, VIEW.yaw - 0.12, VIEW.pitch - 0.06, K.safe);
+  // B3 O-1: aşağıdaki bakış kaydırması sahneyi aşağı/yakına iter; alt sınıra pay bırakılır (ayaklar yetenek çubuğuna girmesin)
+  const S = K.safe, r = fit(P, VIEW.yaw - 0.12, VIEW.pitch - 0.06, { ...S, yb: S.yb + 0.12, ybR: (S.ybR ?? S.yb) + 0.12 });
   const look = r.look.clone().lerp(boss.home.clone().setY(r.look.y + 0.4), 0.35);
   go(r.pos.clone().add(look).sub(r.look), look, DUR.boss, 'FOCUS_BOSS');
 }
@@ -173,6 +184,8 @@ function damp(cur, goal, vel, st, dt) {
 export function step(dt) {
   if (!K.on || !(dt > 0)) return;
   dt = Math.min(dt, 0.1);
+  // B3 O-1: boss can çubuğu (#bboss) savaş kurulduktan sonra açılır/kapanır; güvenli alan değişince taban kadraj yenilenir
+  { const b = document.getElementById('bboss'), on = !!b && !b.hidden; if (on !== K.bbos) { K.bbos = on; if (K.actors && K.safe) { const r = computeIdle(); if (K.state === 'IDLE' || K.state === 'RECOMPOSE' || K.state === 'RECOVER') go(r.pos, r.look, DUR.recompose, 'RECOMPOSE'); else if (K.state === 'ESTABLISH') go(r.pos, r.look, DUR.establish * 0.6, 'ESTABLISH'); } } }
   damp(K.pos, K.gPos, K.vp, K.st, dt); damp(K.look, K.gLook, K.vl, K.st, dt);
   if (K.pos.y < 0.6) K.pos.y = 0.6;
   camRig.pos.copy(K.pos); camRig.look.copy(K.look);

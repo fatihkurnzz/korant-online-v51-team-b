@@ -904,3 +904,10 @@ html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem { f
 html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips { flex-direction: row !important; justify-content: center !important; align-items: center !important; gap: 4px !important; }
 html[data-faction][data-faction][data-faction] #win #bkCard > .bk-body > h4 { margin-top: 22px !important; }
 html[data-faction][data-faction][data-faction] #win #page .nb > .nb-pt, html[data-faction][data-faction][data-faction] #win #page .nb > .nb-ch + .nb-foot { margin-top: 22px !important; }
+
+/* ---- Entegrasyon (06.12): Taş Yemini çerçeve boyu. Bu ekran b3-g3.css'teki "derli pencere HUD payı" kuralından (hist/race sekmesi) sızan boyla
+   ayarlanmıştı; o kural Sezon/Sıralama'ya daraltıldı, aynı boy burada G2 kendi ekranına ([data-id="champ"] sekmesi) taşındı ---- */
+html[data-faction] #win#win#win.derli:has(nav.tabs > [data-id="champ"]):not(.icm-var) { --wc-hud: 0px !important; }
+html[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:has(nav.tabs > [data-id="champ"]):not(.icm-var) .frame { --wc-w: min(calc(var(--lw) * .9), 940px) !important; --wc-h: min(calc(var(--lh) - 22px), 620px) !important; top: calc(50% + 6px) !important; }
+html.narrow[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:has(nav.tabs > [data-id="champ"]):not(.icm-var) .frame { --wc-w: calc(var(--lw) * .96) !important; --wc-h: calc(var(--lh) - 18px) !important; top: calc(50% + 6px) !important; }
+html[data-faction] #win.derli:has(nav.tabs > [data-id="champ"]) nav.tabs > button small { font-size:11px !important; line-height:1.2 !important; }

@@ -2310,7 +2310,7 @@ html.gfx-low .ico.uq .ig::after { display:none; }
   <div id="modal" hidden></div>
   <div id="toast"></div>
   <div id="loading" class="ld"><div class="ld-blur" aria-hidden="true"></div><div class="ld-art" role="img" aria-label="Korant Online"></div>
-    <div class="ld-foot"><div class="ld-txt">Oyun dosyaları yükleniyor</div><div class="ld-bar"><i></i><b>0%</b></div><div class="ld-err" hidden></div><button class="ld-retry" type="button" hidden>Tekrar yükle</button></div></div>
+    <div class="ld-foot"><div class="ld-txt">Oyun dosyaları yükleniyor</div><div class="ld-bar"><i></i><b>%0</b></div><div class="ld-err" hidden></div><button class="ld-retry" type="button" hidden>Tekrar yükle</button></div></div>
   </div>
   <script>
     // Açılış ekranı (Korant Online, 19 Kas): altın yükleme çubuğu yüzdeyle dolar; hata ya da 25 sn ilerlemesizlikte
@@ -2329,11 +2329,17 @@ html.gfx-low .ico.uq .ig::after { display:none; }
         e.hidden = false; e.textContent = msg; r.hidden = false; r.onclick = retry;
         var L = document.getElementById('loading'); if (L) L.classList.add('stuck');
       };
+      // B3 tur 3 (Ortak_Yukleme): yüzde Türkçede başta ("%40"), İngilizcede sonda ("40%"). i18n.js henüz yüklenmemiş olabilir:
+      // uygulanan dil sınıfı (lang-en/lang-tr, i18n.js applyDoc) varsa o, yoksa i18n.js pickLang ile aynı sıra (?lang=, sonra dd_lang)
+      var enDil = function () {
+        var R = document.documentElement; if (R.classList.contains('lang-en')) return true; if (R.classList.contains('lang-tr')) return false;
+        try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'tr') return q === 'en'; return localStorage.getItem('dd_lang') === 'en'; } catch (e) { return false; }
+      };
       window.DDLoad = {
         set: function (p, text) {
           p = Math.max(pct, Math.min(100, Math.round(p))); if (p > pct) lastAt = Date.now(); pct = p;
           var i = el('.ld-bar i'), b = el('.ld-bar b'), t = el('.ld-txt');
-          if (i) i.style.width = p + '%'; if (b) b.textContent = p + '%'; if (t && text) t.textContent = text;
+          if (i) i.style.width = p + '%'; if (b) b.textContent = enDil() ? p + '%' : '%' + p; if (t && text) t.textContent = text;
         },
         fail: fail, retry: retry, get pct() { return pct; }, get shownAt() { return shownAt; }
       };

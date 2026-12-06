@@ -572,3 +572,10 @@ html.p35[data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinf
 }
 /* Pazar: başlıkta yan yana iki simge (ortak sandık + pazar simgesi) yerine tek pazar simgesi */
 html[data-faction][data-faction][data-faction] #win:has(#page > .pz-filters, .sub.pz-sub > button[data-a="marketSub"]) .frame > header h2:has(.pz-por) > .kp-hi { display: none !important; }
+
+/* ---- Entegrasyon (06.12): Yakut Al çerçeve boyu. Bu ekran b3-g3.css'teki "derli pencere HUD payı" kuralından (hist/race sekmesi) sızan boyla
+   ayarlanmıştı; o kural Sezon/Sıralama'ya daraltıldı, aynı boy burada G1 kendi ekranına ([data-id="packs"] sekmesi) taşındı ---- */
+html[data-faction] #win#win#win.derli:has(nav.tabs > [data-id="packs"]):not(.icm-var) { --wc-hud: 0px !important; }
+html[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:has(nav.tabs > [data-id="packs"]):not(.icm-var) .frame { --wc-w: min(calc(var(--lw) * .9), 940px) !important; --wc-h: min(calc(var(--lh) - 22px), 620px) !important; top: calc(50% + 6px) !important; }
+html.narrow[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:has(nav.tabs > [data-id="packs"]):not(.icm-var) .frame { --wc-w: calc(var(--lw) * .96) !important; --wc-h: calc(var(--lh) - 18px) !important; top: calc(50% + 6px) !important; }
+html[data-faction] #win.derli:has(nav.tabs > [data-id="packs"]) nav.tabs > button small { font-size:11px !important; line-height:1.2 !important; }
