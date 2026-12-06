@@ -45,5 +45,32 @@ bütçe savaş paketinde ölçülmesi (ölçüm tanımı değişikliği; sonuç 
 
 ---
 
-## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: SÜRÜYOR
-(kalibrasyon turları bitince doldurulacak; 3 tur sınırı)
+## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: SÜRÜYOR (Tur 1)
+
+**Problem.** Aday (motor v93 + ürün kiti v2) tablo yeniden kalibre edilmeden R28 660M (54 sv × N=200): sert 107, tercih 264,
+uzmanlık 57 (temel vFIN: 0 / 95 / 1). İlk hamle ölçütü düzeldi (ort. 52,21 → 50,86; >55: 1 → 0). İhlaller Sv14–17 (alaz/bozan
+uzmanlığı), Sv34–53 Boran uzmanlığı (v93-A) ve Sv40–65 otacı/bozan eşleşmeleri (kit v2) üzerinde yoğun. Ham:
+`kalibrasyon/r28_660M_aday/`.
+
+**Yöntem (REV02 eşikleri değişmez).** Ölçüm tanımı ve dondurulmuş koşucular aynı; yalnız MEYDAN_UZMAN tablo satırları (uzmanlık
+katsayıları + 28 eşleşme düzeltmesi, iki ekipman katmanı) aday üzerinde `SPEC=1 START=1` ile inceltilir (geliştirici tohumu 730M,
+N=200; kabul/holdout tohumu kullanılmaz). Sonra aday tablo ile R28 660M tam koşu → aynı özetleyiciyle karşılaştırma = bir tur.
+
+**Tur kaydı.**
+| Tur | Tablo kaynağı | Seviyeler | R28 660M sert / tercih / uzmanlık | Durum |
+|---|---|---|---|---|
+| 0 | cd7997 (v92 kalibrasyonu) | 54 | 107 / 264 / 57 | ölçüldü |
+| 1 | cd7997 + SPEC730 inceltme (ihlalli sv: 14–17, 34–64, 65) | 36 | — | SPEC sürüyor |
+
+**Ayrıştırma (Ö2 etkisi).** `v92k2` = motor v92 + kit v2 R28 660M (Ö1'i kapatıp yalnız Ö2'yi görmek için); 22/54 seviye bitti, sürüyor.
+
+**Devam komutları (kaldığı yerden; yarım seviye yeniden koşulur).**
+```
+P=<koşu kökü>   # checkpoint: kalibrasyon/checkpoint/ altındaki .gz'leri P'ye açın (gunzip), kok/ dizinleri aynı komutla yeniden kurulur
+python3 tools/denge/b2_spec.py $P/spec730 --kaynak oyun-son --seviye 64,63,…,34,17,16,15,14 --off 730000000 --n 200 --jobs 3
+python3 tools/denge/b2_tarama.py $P/r28_660 --tur r28 --seviye 12-65 --off 660000000 --jobs 1 --varyant "v92k2=ENGINE_V=92"
+# tablo: cp oyun-son/shared/meydan-denge.js T1.js && python3 -I tools/denge/uzman_satir_yaz.py $P/spec730/L65.json T1.js $P/spec730/L*.json
+python3 tools/denge/b2_tarama.py $P/t1 --tur r28 --seviye 12-65 --off 660000000 --jobs 4 --varyant "t1=TABLO=$PWD/T1.js"
+python3 tools/denge/r28_karsilastir.py $P/t1
+```
+Not: spec730 kökü (`kok/oyun-son/shared`) `tamam.json kok_shared` SHA'larıyla denetlenir; başka ağaçla RET verir.
