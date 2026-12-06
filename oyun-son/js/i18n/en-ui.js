@@ -3441,6 +3441,14 @@ export const EN_UI = {
   'Sistem postası': 'System mail', 'Oyuncu postası': 'Player mail', 'Klan postası': 'Clan mail', 'Kral postası': 'King’s mail',
   'Gönderen: {0} ·': 'From: {0} ·', // ekranda tarihle tek düğüm: EN_EXTRA 'Gönderen: {0} · {1}'
   "Pazartesi 00:00'da seçilen oturur.": 'Whoever is elected takes the throne on Monday at 00:00.', 'Savunma dizilişi': 'Defense lineup',
+  // B3 tur 4 (06.12): Çanta alt şeridi (ui-envanter.js), Oyuncu Pazarı tablosu ve Seçili Eşya paneli, Maelis etki çipi ve bölüm düğmesi,
+  // Kader Çarkı parça satırı (ui-town.js), Diyarın Hâli bonus ipucu ve Diyar Haritası okları (ui-dunya.js)
+  '{0}/{1} Yuva': '{0}/{1} Slots', 'Sırala: {0}': 'Sort: {0}', 'Değer': 'Value',
+  'Seçili Eşya': 'Selected Item', 'Bir ilana dokun: eşyanın bilgileri burada açılır.': 'Tap a listing: the item’s details open here.',
+  'Satıcı': 'Seller', 'Satıcı:': 'Seller:', 'Fiyat': 'Price', '{0} ilan': '{0} listing|{0} listings', 'Sayfa': 'Page', 'Önceki sayfa': 'Previous page', 'Sonraki sayfa': 'Next page',
+  'Anında Can': 'Instant Health', 'Anında Mana': 'Instant Mana', 'Parşömenler ▾': 'Scrolls ▾', 'İksirler ▴': 'Potions ▴',
+  '{0} parça · kırma {1}': '{0} shards · break {1}',
+  '{0} bonus daha ▾': '{0} more bonus ▾|{0} more bonuses ▾', '0 bonus daha ▾': '0 more bonuses ▾', 'Önceki bölge': 'Previous zone',
 };
 
 export const EN_EXTRA = {
@@ -4750,6 +4758,9 @@ export const EN_EXTRA = {
   'Gönderen: {0} · {1}': 'From: {0} · {1}',
   // Posta liste sayacı ve parşömen ekleri (ui-town.js; Türkçe harfsiz olduğu için en_kaynak taramasına düşmüyordu)
   'posta · {0} ekli': 'mail · {0} with attachment|mail · {0} with attachments', 'Ekler': 'Attachments', 'Ekleri al': 'Claim attachments', 'Postayı sil': 'Delete mail',
+  // B3 tur 4: ekranda kurulan biçimler (Maelis etki çipi tek düğüm "+%30 Anında Can"; Çanta sayacı ikondan sonra " 107/120 Yuva")
+  '+%{0} Anında Can': '+{0}% Instant Health', '+%{0} Anında Mana': '+{0}% Instant Mana', '{0} Yuva': '{0} Slots',
+  'Sırala: Değer': 'Sort: Value', 'Sırala: Seviye': 'Sort: Level', 'Sırala: Yeni': 'Sort: Newest',
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
@@ -4768,6 +4779,8 @@ export const EN_CTX = {
   'akçe +%15': [['.p25r-ek', 'Gold +15%']],
   'Elentha Ak Kuleleri': [['.p25bres .mbtns button', 'White Towers of Elentha']],
   'Kragmir Dağ Salonları': [['.p25bres .mbtns button', 'Mountain Halls of Kragmir']],
+  // B3 tur 4: Oyuncu Pazarı sütun başlığı tekil (başka yerde 'Eşya' = Items sekmesi)
+  'Eşya': [['.pz-th', 'Item']],
 };
 
 export const EN_CODES = {

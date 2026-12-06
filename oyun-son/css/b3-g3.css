@@ -726,3 +726,6 @@ html.narrow[data-faction] #win#win .board.faces > button > span:last-child { fon
 html.narrow[data-faction] #win#win:has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]) nav.tabs { width:150px !important; min-width:150px !important; max-width:150px !important; flex:0 0 150px !important; }
 html.narrow[data-faction] #win#win:has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]) nav.tabs > button { gap:5px !important; padding-inline:3px !important; }
 html.narrow[data-faction] #win:has(nav.tabs > [data-id="feud"]) .mz-fight .mz-bar .mz-ref { padding:0 9px !important; font-size:11.5px !important; letter-spacing:0 !important; }
+/* B3 T4 entegrasyon: konu artık kırpılmıyor (ui-town.js); uzun konulu kart 667'de liste yüksekliğine sıkışıp yazısı üst/alt komşuya taşıyordu
+   (otomatik ızgara satırları kaba sığdırılıyordu) → satır içeriği kadar, liste kayar */
+html[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-list { grid-auto-rows: max-content; }

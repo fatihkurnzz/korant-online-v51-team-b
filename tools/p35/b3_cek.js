@@ -74,6 +74,7 @@ const AUDIT = () => {
   await cek('Karakter_Olusturma');
   await tk('#olzgo'); await p.waitForTimeout(3500);
   await p.waitForSelector('#tkenter', { timeout: 15000 }).catch(() => {});
+  await p.waitForTimeout(+(process.env.KARSEC_MS || 5000)); // B3 tur 4 (G4): logo/bilgi paneli belirme animasyonu; 2500 ms'de yarım soluk yakalanıyordu (≥5000 ms)
   await cek('Karakter_Secme');
   await tk('#tkenter', 12000); await p.waitForTimeout(6000);
   await p.evaluate(() => [...document.querySelectorAll('button')].find(b => [ 'Geç', globalThis.DD_I18N?.t?.('Geç') ].includes(b.textContent.trim()))?.click()); await p.waitForTimeout(3500);
@@ -92,12 +93,13 @@ const AUDIT = () => {
     ['Diyar_Haritasi', 'diyarMap'], ['Diyarin_Hali', 'worldInfo'], ['Duyurular', 'news'], ['Han', 'han'], ['Iksirci_Maelis', 'iksir'], ['Kader_Carki', 'wheel'], ['Karaborsa', 'karaborsa'],
     ['Karakter_Ustalik', 'party', { tab: 'eq' }], ['Yetenekler_Agac', 'party', { tab: 'skill' }], ['Klan', 'clan'], ['Kral_Otagi', 'otag'], ['Kristal_Nobeti', 'nobet'], ['Maden', 'mine'],
     ['Meydan_Dovus', 'meydan', { tab: 'fight' }], ['Meydan_Marketi', 'meydan', { tab: 'shop' }], ['Meydan_San_Divani', 'meydan', { tab: 'san' }], ['Meydan_Sezonu', 'season'],
-    ['Oyuncu_Pazari', 'pazar'], ['PVE_Bolgeler', 'gate', { tab: 'zones' }], ['PVE_Zindanlar', 'gate', { tab: 'dungeons' }], ['PVE_Dunya_Baskini', 'gate', { tab: 'events' }],
+    ['Oyuncu_Pazari', 'market', { sub: 'buy' }], ['PVE_Bolgeler', 'gate', { tab: 'zones' }], ['PVE_Zindanlar', 'gate', { tab: 'dungeons' }], ['PVE_Dunya_Baskini', 'gate', { tab: 'events' }],
     ['Posta', 'mail'], ['Premium', 'premium'], ['Profil', 'profile'], ['Promosyon_Kodu', 'promoMenu'], ['Saman_Yashka_Diyalogu', 'yashka'], ['Siralama', 'rank'], ['Sohbet', 'chatOpen'],
     ['Takvim_Yedi_Gun', 'calendar', { tab: 'n7' }], ['Tas_Yemini', 'monument'], ['Tuccar_Halvor', 'tuccar'], ['Vahran_Destani', 'destan'], ['Yakut_Al', 'yakutMenu'],
   ];
   // B3 tur 3 (G3/G5/G1 çekim notları): iç mekân NPC balonu (ic-mekan.js sozHtml) açılıştan ~6,5 sn sonra söner. Tek açılışla yalnız ilk ölçü
   // balonlu çıkar; bu ekranlar her ölçüde kapatılıp yeniden açılır ve balon görünürken (G3: 1,5–1,8 sn; Örs ≥2,2 sn çizim) çekilir.
+  // B3 tur 4 (G1): Oyuncu Pazarı her zaman 'Satın al' sekmesinde açılır (ACT.pazar son alt sekmeyi korur); satır sayısı ölçüye göre, küçültmede yeniden kurulur (ui-town.js resize).
   const BALON = { Klan: 1650, Kral_Otagi: 1650, Diyar_Haritasi: 1650, Han: 1700, Ahir_Ic_Mekan: 1700, Karaborsa: 1800, Buyuk_Ors: 2200 };
   const sonuc = {};
   for (const [ad, act, arg] of EK) {

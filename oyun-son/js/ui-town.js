@@ -222,6 +222,8 @@ function pzTablo(all) {
 const pzTasma = () => { const b = document.querySelector('#win .pz-sbody'); if (b) b.classList.toggle('tasar', b.scrollTop + b.clientHeight < b.scrollHeight - 4); };
 document.addEventListener('scroll', e => { if (e.target?.classList?.contains('pz-sbody')) pzTasma(); }, true);
 function pzTabloYenile() { const el = document.getElementById('pztablo'), sy = document.getElementById('pzsayfa'), L = cur()?.data?.listings; if (!el || !L) return; const T = pzTablo(L); el.innerHTML = T.html; if (sy) sy.innerHTML = T.pager; }
+// B3 T4 entegrasyon: satır sayısı ekran yüksekliğine bağlı; pencere açıkken boyut değişince (döndürme, kabul çekiminin 880 → 667 küçültmesi) tablo yeniden kurulur (yarım satır kalmaz)
+addEventListener('resize', () => requestAnimationFrame(() => { const t = document.querySelector('#pztablo .pz-liste'); if (t && +t.style.getPropertyValue('--pz-per') !== pzPer()) pzTabloYenile(); }));
 function pzListHtml(all) {
   const rows = pzRows(all);
   if (!rows.length) return '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';
@@ -352,7 +354,7 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     // 19 Kas: posta listesi kapalı zarflar; dokununca içerik aynı yerde açılır (Geri ile listeye dönülür)
     // B3 (P35 Posta): solda liste, sağda seçili postanın parşömeni yan yana; seçim yoksa ilk posta gösterilir (yalnız görünüm, okundu/silme yan etkisi yok)
     const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
-    const gift = m => m.give.length || m.item, subj = m => { const t = m.from ? String(m.text || '') : String(trText(m.text || '')); return t.length > 54 ? t.slice(0, 53) + '…' : t; }; // sistem postası kırpılmadan önce çevrilir (kırpılmış metin sözlükte bulunmaz); oyuncu postasına dokunulmaz
+    const gift = m => m.give.length || m.item, subj = m => m.from ? String(m.text || '') : String(trText(m.text || '')); // B3 t4: konu kırpılmaz (tam metin; liste kartı sarar, b3-g3.css); sistem postası çevrilmiş verilir, oyuncu postasına dokunulmaz
     const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
     // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
     const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : 'Sistem postası');
@@ -419,7 +421,7 @@ ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_s
   const has = k => (S.shards[k] || 0) >= WHEEL.cost && !wheelAnim;
   const stage = wheelAnim ? crystal(wheelAnim)
     : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${WHEEL.pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
-    : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0}/${WHEEL.cost}</small><em>${has(k) ? 'Dokun: kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
+    : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0} parça · kırma ${WHEEL.cost}</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Dokun: kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
   return `<div class="g2-cark"><div class="hint">Gök Yarığı'ndan gelen parçalar burada mücevhere dönüşür. Bir mücevhere dokun: kırılır ve içinden bir ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
   <div class="gem-stage">${stage}</div>${wheelAnim ? '' : `<div class="ad-wheel">${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
 `; } }); };

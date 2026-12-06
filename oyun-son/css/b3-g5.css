@@ -748,3 +748,12 @@ html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child
 html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) { grid-template-rows: auto auto auto !important; }
 html[data-faction][data-faction] #win#win .g2-cark .gem-card > .gem-bar { grid-column: 2; grid-row: 3; display: block; height: 6px; border-radius: 3px; background: #0009; box-shadow: inset 0 0 0 1px #c9a45a66; overflow: hidden; margin: 2px 0 0; }
 html[data-faction][data-faction] #win#win .g2-cark .gem-card > .gem-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #ffd36a, #fff1c0); }
+/* B3 T4 entegrasyon: gem-bar isteği uygulandı (ui-town.js). Çubuk 0 px genişlikte kalıyordu (sütunda ortalı), "30 parça · kırma 10"
+   dar sütunda iki satıra kırılıp kartın alt kenarına biniyordu → ad / sayı / çubuk üç ince satır, sayı tek satır (parça simgesi
+   soldaki büyük mücevherde zaten var), sütun aralığı ve eylem etiketi biraz daralır */
+html[data-faction][data-faction] #win#win .g2-cark .gem-card.k-card:has(> .gem-bar) { grid-template-columns: 46px minmax(0, 1fr) auto !important; column-gap: 6px !important; align-content: center; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > b { font-size: 13px; line-height: 15px !important; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > small { white-space: nowrap; font-size: 11px; line-height: 14px !important; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > small > .ri { display: none !important; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > .gem-bar { justify-self: stretch; align-self: start; height: 4px; margin: 3px 0 0; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card:has(> .gem-bar) > em { min-width: 0; padding-inline: 0; border-width: 0 15px; border-image-width: 15px 15px; font-size: 11px; letter-spacing: .02em; }
