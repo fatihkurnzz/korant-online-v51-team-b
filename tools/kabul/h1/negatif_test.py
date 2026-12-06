@@ -1,0 +1,348 @@
+#!/usr/bin/env python3
+"""H1 altyapısı negatif testleri ve kesinti/devam eşitliği (REV02 §5 "Zorunlu açık prova ve negatif testler").
+
+  python3 tools/kabul/h1/negatif_test.py [--calisma DİZİN] [--prova PROVA_DİZİNİ]
+
+Küçük geliştirici koşuları (açık geliştirici tohumları, alt küme) üretir; kopyalar üzerinde tahrifat yapar ve
+koşucunun/doğrulayıcının beklendiği gibi RET/GEÇERSİZ verdiğini denetler. --prova verilirse tam 1.024 yörüngelik
+açık prova dizininde de (sabit bağlantılı kopya üzerinde) kapsam/karma tahrifatları denenir.
+Her test JSON satırı basar; sonda özet. Çıkış 0 = bütün negatif testler beklendiği gibi.
+"""
+import argparse
+import copy
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+H1 = Path(__file__).resolve().parent
+sys.path.insert(0, str(H1))
+import h1_kos  # noqa: E402
+import h1_dogrula  # noqa: E402
+from ortak import BILIMSEL, DEPO, kosucu_kimligi, sha_dosya  # noqa: E402
+
+TOHUM = {'ekonomi_tohumlari': [880_000_001 + 2_000_000 * i for i in range(16)], 'baskin_tohumu': 897_000_001}
+ALT = ['b00-sur-0-0', 'b01-nisanci-2-1', 'b02-otaci-3-0']
+SONUC = []
+
+
+def kaydet(ad, beklenen, gozlenen, ayrinti=''):
+    gecti = beklenen == gozlenen
+    SONUC.append({'test': ad, 'beklenen': beklenen, 'gozlenen': gozlenen, 'gecti': gecti, 'ayrinti': str(ayrinti)[:300]})
+    print(json.dumps(SONUC[-1], ensure_ascii=False), flush=True)
+
+
+def girdi(kip='gelistirici', n=8, **degis):
+    g = {'sema': 'korant-h1-girdi/1', 'kip': kip,
+         'aday': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=DEPO, text=True).strip(),
+         'tanim_sha256': sha_dosya(H1 / 'tanim.json'), 'kosucu': kosucu_kimligi(DEPO), 'snapshot_savas': n,
+         **copy.deepcopy(TOHUM)}
+    g.update(degis)
+    return g
+
+
+def yaz(yol, veri):
+    Path(yol).write_text(json.dumps(veri, ensure_ascii=False, indent=1) + '\n')
+    return Path(yol)
+
+
+def kos(cikti, girdi_yolu, *ek, kip='gelistirici'):
+    r = subprocess.run([sys.executable, str(H1 / 'h1_kos.py'), str(cikti), '--kip', kip, '--girdi', str(girdi_yolu),
+                        *ek], capture_output=True, text=True)
+    try:
+        son = json.loads(r.stdout.strip().splitlines()[-1])
+    except (IndexError, ValueError):
+        son = {'durum': 'COKTU', 'stderr': r.stderr[-300:]}
+    return r.returncode, son
+
+
+def dogrula(dizin, **k):
+    return h1_dogrula.dogrula(dizin, DEPO, k.get('girdi'), k.get('iddia'))
+
+
+def kopya(kaynak, hedef):
+    shutil.copytree(kaynak, hedef, copy_function=os.link)    # sabit bağlantı: tahrifatta dosya yeniden YAZILIR
+    return Path(hedef)
+
+
+def yeniden_yaz(yol, veri):
+    yol = Path(yol)
+    yol.unlink()
+    yol.write_bytes(veri)
+
+
+def karma_tazele(tdir, ad):
+    """Tutarlı sahtecilik: tahrif edilen dosyanın karmasını tamam.json'a işle (anlamsal denetimler sınansın)."""
+    tamam = json.loads((tdir / 'tamam.json').read_text())
+    tamam['dosyalar'][ad] = sha_dosya(tdir / ad)
+    yeniden_yaz(tdir / 'tamam.json', json.dumps(tamam, ensure_ascii=False, indent=1).encode() + b'\n')
+
+
+def baskin_tahrif(tdir, fn, tazele=True):
+    satirlar = [json.loads(s) for s in (tdir / 'baskin.jsonl').read_bytes().splitlines()]
+    satirlar = fn(satirlar)
+    yeniden_yaz(tdir / 'baskin.jsonl', ''.join(json.dumps(s) + '\n' for s in satirlar).encode())
+    if tazele:
+        karma_tazele(tdir, 'baskin.jsonl')
+
+
+def bekle_gecersiz(ad, dizin, icerik=None, **k):
+    s = dogrula(dizin, **k)
+    hata = ' | '.join(s['hatalar'])
+    ok = (not s['altyapi_gecerli']) and (icerik is None or icerik in hata)
+    kaydet(ad, 'GECERSIZ', 'GECERSIZ' if ok else ('GECERSIZ(baska neden)' if not s['altyapi_gecerli'] else 'GECERLI'), hata)
+
+
+def node_sarmalayici(dizin, kip):
+    """Gerçek node'u çağırıp sonucu bozan sarmalayıcı (yalnız geliştirici --node)."""
+    gercek = shutil.which('node')
+    yol = Path(dizin) / f'node_{kip}'
+    if kip == 'eksik_savas':
+        govde = (f'"{gercek}" "$@"; rc=$?\ncase "$*" in *koz_gercek.mjs*) out="${{@: -1}}"; python3 -c "\n'
+                 'import json,sys;p=sys.argv[1];L=[json.loads(x) for x in open(p)];L[0][\'savas\'].pop();'
+                 'open(p,\'w\').write(\'\'.join(json.dumps(x)+chr(10) for x in L))" "$out";; esac\nexit $rc\n')
+    elif kip == 'yutulmus':
+        govde = f'"{gercek}" "$@"; rc=$?\ncase "$*" in *koz_gercek.mjs*) echo "Hata yakalandi: TypeError" >&2;; esac\nexit $rc\n'
+    else:
+        govde = f'"{gercek}" "$@"; rc=$?\ncase "$*" in *koz_gercek.mjs*) exit 7;; esac\nexit $rc\n'
+    yol.write_text('#!/bin/bash\n' + govde)
+    yol.chmod(0o755)
+    return yol
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--calisma', type=Path)
+    p.add_argument('--prova', type=Path)
+    a = p.parse_args()
+    W = Path(a.calisma or tempfile.mkdtemp(prefix='h1neg-')).resolve()
+    W.mkdir(parents=True, exist_ok=True)
+    G = yaz(W / 'girdi.json', girdi())
+
+    # --- 0. taban koşu (geçerli olmalı)
+    rc, son = kos(W / 'taban', G, '--sadece', ','.join(ALT), '--jobs', '3')
+    s = dogrula(W / 'taban')
+    kaydet('taban_gelistirici_kosu_gecerli', True, s['altyapi_gecerli'] and rc == 0, s['hatalar'][:3])
+    taban = W / 'taban'
+
+    # --- 1. kesinti/devam eşitliği: SIGKILL ortası, sonra devam; bilimsel dosyalar kesintisizle bayt bayt aynı
+    kes = W / 'kesinti'
+    pr = subprocess.Popen([sys.executable, str(H1 / 'h1_kos.py'), str(kes), '--kip', 'gelistirici', '--girdi', str(G),
+                           '--sadece', ','.join(ALT), '--jobs', '1'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    import time
+    while not (kes / 'yorunge').is_dir() or not any((kes / 'yorunge').glob('*/tamam.json')):
+        time.sleep(0.5)
+    time.sleep(4)                                   # ikinci yörünge yarıdayken
+    pr.kill()
+    pr.wait()
+    yarim = [d.name for d in (kes / 'yorunge').iterdir() if d.name.startswith('.deneme-')]
+    bekle_gecersiz('kesinti_sonrasi_yarim_cikti_reddedilir', kes)
+    rc, son = kos(kes, G, '--sadece', ','.join(ALT), '--jobs', '3')
+    esit = all(sha_dosya(kes / 'yorunge' / e / f) == sha_dosya(taban / 'yorunge' / e / f) for e in ALT for f in BILIMSEL)
+    isletim = (kes / 'isletim.jsonl').read_text()
+    kaydet('kesinti_devam_bilimsel_esitlik', True, bool(yarim) and esit and rc == 0 and 'yarim_deneme_silindi' in isletim
+           and son['yorunge']['yeniden_kullanildi'] >= 1, {'yarim': yarim, 'esit': esit, 'son': son['yorunge']})
+    kaydet('kesinti_devam_dogrulayici_gecerli', True, dogrula(kes)['altyapi_gecerli'])
+
+    # --- 2. girdi / taahhüt / aday / koşucu (koşucu RET, başlamaz)
+    tanim = json.loads((H1 / 'tanim.json').read_text())
+    tsha = sha_dosya(H1 / 'tanim.json')
+
+    def ret(ad, yol, *ek, kip='gelistirici', icerik='', dizin=None):
+        rc, son = kos(dizin or W / ('ret_' + ad), yol, *ek, kip=kip)
+        ok = rc == h1_kos.KAPAT and son.get('durum') == 'RET' and icerik in son.get('neden', '')
+        kaydet(ad, 'RET', 'RET' if ok else f'rc={rc}', son.get('neden') or son)
+        if dizin is None and (W / ('ret_' + ad) / 'yorunge').exists():
+            kaydet(ad + '_bos_kalir', True, not any((W / ('ret_' + ad) / 'yorunge').iterdir()))
+
+    ret('yanlis_taahhut_girdi_bagi', yaz(W / 'g_kabul.json', girdi('bagimsiz_kabul', ortak_ornekler={'r28_seed': 1, 'r29_seed': 2})),
+        '--taahhut', '0' * 64, kip='bagimsiz_kabul', icerik='taahhüt ↔ girdi')
+    gk = W / 'g_kabul.json'
+    ret('belirsiz_taahhut_kayitsiz', gk, '--taahhut', sha_dosya(gk), kip='bagimsiz_kabul', icerik='önceden kayıtlı değil')
+    ret('kabul_taahhutsuz', gk, kip='bagimsiz_kabul', icerik='--taahhut zorunlu')
+    ret('yanlis_aday', yaz(W / 'g_aday.json', girdi(aday='0' * 40)), icerik='yanlış aday')
+    ret('kisa_aday', yaz(W / 'g_kisa.json', girdi(aday='57b04f1')), icerik='40 karakter')
+    kos_bozuk = kosucu_kimligi(DEPO)
+    kos_bozuk['tools/kabul/h1/h1_dogrula.py'] = '0' * 64
+    ret('yanlis_kosucu', yaz(W / 'g_kosucu.json', girdi(kosucu=kos_bozuk)), icerik='başka bir koşucu')
+    ret('yanlis_tanim', yaz(W / 'g_tanim.json', girdi(tanim_sha256='1' * 64)), icerik='ölçüm tanımı')
+    ret('prova_girdisi_kabulde', yaz(W / 'g_prova.json', girdi('acik_prova', n=64)), kip='bagimsiz_kabul',
+        icerik='--taahhut zorunlu')
+    gp = W / 'g_prova.json'
+    ret('prova_girdisi_kabul_taahhutlu', gp, '--taahhut', sha_dosya(gp), kip='bagimsiz_kabul', icerik='önceden kayıtlı')
+    ret('kip_uyusmazligi', yaz(W / 'g_kip.json', girdi('acik_prova', n=64)), icerik='girdi kipi')
+    ret('prova_yanlis_snapshot_savas', yaz(W / 'g_p8.json', girdi('acik_prova', n=8)), kip='acik_prova',
+        icerik='prova değeriyle')
+    ret('snapshot_savas_aralik_disi', yaz(W / 'g_n2.json', girdi(n=2)), icerik='3–1024')
+    ret('tekrarli_blok_tohumu', yaz(W / 'g_tekrar.json', girdi(ekonomi_tohumlari=[TOHUM['ekonomi_tohumlari'][0]] * 16)),
+        icerik='benzersiz')
+    ret('eksik_blok_tohumu', yaz(W / 'g_15.json', girdi(ekonomi_tohumlari=TOHUM['ekonomi_tohumlari'][:15])),
+        icerik='benzersiz')
+    ret('fazla_alan', yaz(W / 'g_fazla.json', {**girdi(), 'gizli_ayar': 1}), icerik='tanınmayan')
+    g_eksik = girdi()
+    del g_eksik['baskin_tohumu']
+    ret('eksik_zorunlu_alan', yaz(W / 'g_eksik.json', g_eksik), icerik='eksik')
+    ret('alt_kume_provada', yaz(W / 'g_p64.json', girdi('acik_prova', n=64)), '--sadece', ALT[0], kip='acik_prova',
+        icerik='yalnız geliştirici')
+    # farklı girdiyle aynı dizine devam (farklı etkin girdi/manifest)
+    ret('farkli_girdiyle_ayni_dizin', yaz(W / 'g_n3.json', girdi(n=3)), '--sadece', ','.join(ALT), icerik='farklı aday/girdi',
+        dizin=taban)
+
+    # Kabul kipinin iç denetimleri (kayıtlı taahhüt varsayımıyla, bellek içi tanım)
+    t2 = copy.deepcopy(tanim)
+    gb = json.dumps(girdi('bagimsiz_kabul', n=8)).encode()
+    gy = W / 'g_kayitli.json'
+    gy.write_bytes(gb)
+    t2['kabul_taahhutleri'] = [sha_dosya(gy)]
+    try:
+        g, _, _ = h1_kos.girdi_oku(gy, sha_dosya(gy), 'bagimsiz_kabul', t2, tsha)
+        kaydet('kayitli_taahhut_bag_kabul_edilir', True, True)
+    except h1_kos.Ret as hata:
+        kaydet('kayitli_taahhut_bag_kabul_edilir', True, False, hata)
+        g = json.loads(gb)
+    for ad, gg, icerik in (
+            ('kabul_ortak_ornek_bildirimi_eksik', g, 'ortak_ornekler'),
+            ('kabul_gelistirici_tohum_cakismasi', {**g, 'ortak_ornekler': {'r28_seed': 950_000_000, 'r29_seed': 960_000_000},
+                                                  'ekonomi_tohumlari': [650_000_000 + 2_000_000 * i for i in range(16)]}, 'RET'),
+            ('kabul_yanmis_prova_tohumu', {**g, 'ortak_ornekler': {'r28_seed': 1_900_000_000, 'r29_seed': 1_950_000_000},
+                                          'ekonomi_tohumlari': [1_210_000_001 + 2_000_000 * i for i in range(16)]}, 'RET')):
+        try:
+            h1_kos.tohum_denetimi(gg, 'bagimsiz_kabul')
+            kaydet(ad, 'RET', 'GECTI')
+        except h1_kos.Ret as hata:
+            kaydet(ad, 'RET', 'RET' if icerik in str(hata) else f'RET(baska): {hata}', hata)
+    for ad, cikti, icerik in (('kabul_cikti_git_deposunda', DEPO / 'tools/kabul/h1/_gecici', 'git deposunun'),
+                              ('kabul_kaynak_yazilabilir', Path(tempfile.mkdtemp(prefix='h1-disari-')), 'salt okunur')):
+        try:
+            h1_kos.ortam_denetimi({**g, 'aday': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=DEPO,
+                                                                        text=True).strip()}, 'bagimsiz_kabul', cikti)
+            kaydet(ad, 'RET', 'GECTI')
+        except h1_kos.Ret as hata:
+            kaydet(ad, 'RET', 'RET' if icerik in str(hata) else f'RET(baska): {hata}', hata)
+    # resmî snapshot değeri yokken kabul başlamaz (koşucu ana akışı)
+    kaydet('kabul_resmi_snapshot_yok', 'RET',
+           'RET' if tanim['snapshot_savas']['resmi'] is None and tanim['snapshot_savas']['durum'] == 'KARAR_BEKLIYOR'
+           else 'TANIM_DOLU')
+
+    # --- 3. üretim sırasında: eksik savaş, yutulmuş istisna, çıkış kodu
+    for kip_s, ad in (('eksik_savas', 'uretimde_eksik_savas'), ('yutulmus', 'uretimde_yutulmus_istisna'),
+                      ('cikis', 'uretimde_sifir_olmayan_cikis')):
+        rc, son = kos(W / ad, G, '--sadece', ALT[0], '--node', str(node_sarmalayici(W, kip_s)))
+        ok = rc == 2 and son.get('yorunge', {}).get('gecersiz') == 1 and not any((W / ad / 'yorunge').glob('b*'))
+        kaydet(ad, 'GECERSIZ', 'GECERSIZ' if ok else f'rc={rc}', son.get('hatalar'))
+
+    # --- 4. çapraz koşu kayıt noktası (başka girdinin yörüngesi bu koşuya taşınırsa)
+    G3 = yaz(W / 'g_baska.json', girdi(n=8, baskin_tohumu=898_000_001))
+    kos(W / 'baska', G3, '--sadece', ALT[0])
+    capraz = kopya(taban, W / 'capraz')
+    shutil.rmtree(capraz / 'yorunge' / ALT[0])
+    shutil.copytree(W / 'baska' / 'yorunge' / ALT[0], capraz / 'yorunge' / ALT[0])
+    rc, son = kos(capraz, G, '--sadece', ','.join(ALT), '--dogrulama-yok')
+    kaydet('capraz_kosu_kayit_noktasi_kosucuda', 'GECERSIZ',
+           'GECERSIZ' if rc == 2 and 'başka bir koşuya' in ' '.join(son.get('hatalar', [])) else f'rc={rc}', son.get('hatalar'))
+    bekle_gecersiz('capraz_kosu_kayit_noktasi_dogrulayicida', capraz, 'başka koşunun')
+
+    # --- 5. doğrulayıcı: ham kanıt tahrifatları (taban kopyaları)
+    def vaka(ad, islem, icerik=None, **k):
+        d = kopya(taban, W / ('v_' + ad))
+        islem(d)
+        bekle_gecersiz(ad, d, icerik, **k)
+
+    t0 = lambda d: d / 'yorunge' / ALT[0]  # noqa: E731
+    vaka('eksik_yorunge', lambda d: shutil.rmtree(t0(d)), 'eksik')
+    vaka('fazladan_yorunge', lambda d: shutil.copytree(t0(d), d / 'yorunge' / 'b00-sur-0-9'), 'fazla')
+    vaka('tekrarli_yorunge', lambda d: shutil.copytree(t0(d), d / 'yorunge' / 'b03-sur-0-0'), 'fazla')
+    vaka('yarim_deneme_dizini', lambda d: (d / 'yorunge' / f'.deneme-{ALT[0]}-x').mkdir(), 'yarım')
+    vaka('bozuk_ham_karma', lambda d: baskin_tahrif(t0(d), lambda L: [*L[:-1], {**L[-1], 'lvl': L[-1]['lvl'] + 1}],
+                                                     tazele=False), 'ham karma bozuk')
+    vaka('eksik_baskin_gunu', lambda d: baskin_tahrif(t0(d), lambda L: L[:-1]), 'takvim')
+    vaka('yanlis_baskin_gunu', lambda d: baskin_tahrif(t0(d), lambda L: [{**L[0], 'day': 7}, *L[1:]]), 'takvim')
+    vaka('eksik_savas_ham', lambda d: baskin_tahrif(t0(d), lambda L: [{**L[0], 'savas': L[0]['savas'][:-1]}, *L[1:]]),
+         'savaş')
+    vaka('degistirilmis_odeme', lambda d: baskin_tahrif(t0(d), lambda L: [
+        {**L[0], 'savas': [{**L[0]['savas'][0], 'payUnits': L[0]['savas'][0]['payUnits'] + 1024,
+                            'pay': L[0]['savas'][0]['pay'] + 1}, *L[0]['savas'][1:]]}, *L[1:]]), 'ödeme')
+    vaka('yanlis_tohum_formulu', lambda d: baskin_tahrif(t0(d), lambda L: [
+        {**L[0], 'savas': [{**L[0]['savas'][0], 'seed': L[0]['savas'][0]['seed'] + 1}, *L[0]['savas'][1:]]}, *L[1:]]),
+         'tohum')
+    vaka('yasa_disi_kusanim', lambda d: baskin_tahrif(t0(d), lambda L: [
+        {**L[0], 'esya': [[L[0]['esya'][0][0], L[0]['esya'][0][1], 15], *L[0]['esya'][1:]]}, *L[1:]]), 'uyuşmuyor')
+
+    def ozet_tahrif(d):
+        tamam = json.loads((t0(d) / 'tamam.json').read_text())
+        tamam['first65'] = (tamam['first65'] or 0) + 3
+        yeniden_yaz(t0(d) / 'tamam.json', json.dumps(tamam).encode())
+    vaka('degistirilmis_ozet_first65', ozet_tahrif, 'first65')
+
+    def ekonomi_tahrif(d):
+        e = json.loads((t0(d) / 'ekonomi.json').read_text())
+        e['seedOffset'] += 1
+        yeniden_yaz(t0(d) / 'ekonomi.json', json.dumps(e).encode())
+        karma_tazele(t0(d), 'ekonomi.json')
+    vaka('ekonomi_tohum_uyusmazligi', ekonomi_tahrif, 'ekonomi')
+
+    def manifest_tahrif(d):
+        k = json.loads((d / 'kosu.json').read_text())
+        k['etkin_girdiler']['oyun-son/shared/katki.js'] = '0' * 64
+        yeniden_yaz(d / 'kosu.json', json.dumps(k, sort_keys=True, separators=(',', ':')).encode())
+    vaka('farkli_etkin_girdi_manifesti', manifest_tahrif, 'etkin girdi')
+
+    def girdi_tahrif(d):
+        g2 = json.loads((d / 'girdi.json').read_text())
+        g2['baskin_tohumu'] += 1
+        yeniden_yaz(d / 'girdi.json', json.dumps(g2).encode())
+    vaka('girdi_taahhut_bagi_dogrulayicida', girdi_tahrif, 'taahhütle')
+    vaka('yabanci_kok_dosyasi', lambda d: (d / 'eski_stderr.txt').write_text('x'), 'beklenmeyen dosya')
+    s = dogrula(taban, iddia='bagimsiz_kabul')
+    kaydet('gelistirici_cikti_kabul_iddiasi', 'GECERSIZ', 'GECERSIZ' if not s['altyapi_gecerli'] else 'GECERLI', s['hatalar'][:2])
+
+    # --- 6. kapı analizi: bilinen ihlal RED, bant içi GEÇER (birim; yalnız istatistik katmanı)
+    from fractions import Fraction
+    bek = h1_kos.yorungeler(tanim)
+
+    def sahte(deger):
+        return {y['etiket']: {'kisisel': {n: Fraction(deger(y)).limit_denominator(10 ** 9) for n in (3, 8, 64)}, 'eski': Fraction(0),
+                              'harcanabilir': 0, 'kalan_birim': 0, 'first65': [40, 36, 32, 28][y['kademe']]} for y in bek}
+    ihlal = h1_dogrula.analiz(sahte(lambda y: 0.25 + 0.001 * (y['blok'] % 3)), bek, tanim, 64, 1024000, True, 'acik_prova')
+    icinde = h1_dogrula.analiz(sahte(lambda y: 0.30 + 0.0005 * ((y['blok'] % 4) - 1.5)), bek, tanim, 64, 1024000, True,
+                               'acik_prova')
+    kenar = h1_dogrula.analiz(sahte(lambda y: 0.31 + 0.08 * ((y['blok'] % 2) - 0.5)), bek, tanim, 64, 1024000, True,
+                              'acik_prova')
+    kaydet('bilinen_kabul_ihlali_reddedilir', 'RET', 'GECTI' if ihlal['kapi1']['gecti'] else 'RET', ihlal['kapi1']['ga95'])
+    kaydet('ga_bant_ortasi_kabul', 'GECTI', 'GECTI' if icinde['kapi1']['gecti'] else 'RET', icinde['kapi1']['ga95'])
+    kaydet('ga_kismen_disarida_reddedilir', 'RET', 'GECTI' if kenar['kapi1']['gecti'] else 'RET', kenar['kapi1']['ga95'])
+    kapsam_eksik = h1_dogrula.analiz(sahte(lambda y: 0.30), bek, tanim, 64, 1024000, False, 'acik_prova')
+    kaydet('kapsam_eksikken_kapi_gecmez', 'RET', 'GECTI' if kapsam_eksik['kapi1'].get('gecti') else 'RET')
+
+    # --- 7. tam açık prova dizininde (varsa) kapsam/karma tahrifatları
+    if a.prova:
+        prova = a.prova.resolve()
+        s = dogrula(prova)
+        kaydet('prova_dogrulayici_gecerli', True, s['altyapi_gecerli'], s['hatalar'][:3])
+        s = dogrula(prova, iddia='bagimsiz_kabul')
+        kaydet('acik_prova_bagimsiz_kabul_olarak_sunulamaz', 'GECERSIZ',
+               'GECERSIZ' if not s['altyapi_gecerli'] and 'açık prova' in ' '.join(s['hatalar']) else 'GECERLI')
+        hedef = sorted(p.name for p in (prova / 'yorunge').iterdir())[517]
+        for ad, islem, icerik in (
+                ('prova_eksik_yorunge', lambda d: shutil.rmtree(d / 'yorunge' / hedef), 'eksik'),
+                ('prova_bozuk_ham_karma', lambda d: baskin_tahrif(d / 'yorunge' / hedef, lambda L: [
+                    {**L[0], 'savas': L[0]['savas'][::-1]}, *L[1:]], tazele=False), 'ham karma'),
+                ('prova_tekrarli_yorunge', lambda d: shutil.copytree(d / 'yorunge' / hedef, d / 'yorunge' / (hedef + 'x')),
+                 'fazla')):
+            d = kopya(prova, W / ad)
+            islem(d)
+            bekle_gecersiz(ad, d, icerik)
+            shutil.rmtree(d)
+
+    ozet = {'toplam': len(SONUC), 'gecti': sum(r['gecti'] for r in SONUC),
+            'kalan': [r['test'] for r in SONUC if not r['gecti']], 'calisma': str(W)}
+    (W / 'negatif_sonuc.json').write_text(json.dumps({'ozet': ozet, 'testler': SONUC}, ensure_ascii=False, indent=1) + '\n')
+    print(json.dumps(ozet, ensure_ascii=False))
+    return 0 if not ozet['kalan'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

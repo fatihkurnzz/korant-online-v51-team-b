@@ -1,0 +1,20 @@
+# B2 (Opus) — ortak dosya istekleri ve B3 isteklerinin değerlendirmesi
+
+Kural (B2_DEVIR_TESLIM §1): sahibi olmayan oturum değişikliği yapmaz; kapsam ve sözleşme buraya yazılır. Ortak
+`docs/B_KOORDINASYON/ORTAK_DOSYA_ISTEKLERI.md` Fable 1'indir; bu dosya B2 tarafının yanıtı ve istekleridir.
+
+## A. B3 → B2 istekleri (O-1…O-4, `413b03c` sürümü) — değerlendirme
+
+| No | Mekanik değişmez etkisi | Kapsam / sahiplik | Karar | Uygulama |
+|---|---|---|---|---|
+| O-1 Savaş ölçeği/kamera | Yok (yalnız çizim). Hasar, sıra, süre, olay akışı aynı. | Ölçek sabitleri `js/savas-birim2d.js` `OLCU` (satır 62–65), kadraj `js/savas-kamera.js`; ikisi de animasyon/çizim modülü → **Fable 1**. `combat.js`/`world.js` sabit konum tutmuyor (22 Kas: kadraj savas-kamera.js'te). | KABUL — B2 itirazı yok; B2 dosyası değişikliği gerekmiyor. | Fable 1 kendi dosyasında `DD_SAVAS_GORUNUM` ile yapabilir. `combat.js` kancası gerekirse sözleşme: `world.js`/`combat.js` yalnız okur, varsayılan = bugünkü değer. |
+| O-2 Dalga arası düşman çerçevesi | Yok (DOM güncellemesi; yeni olay yok). | `js/combat.js` `ev.t === 'wave'` dalı (satır 716–731) → B2 dosyası. | KABUL | Ö1 `combat.js` regresyonuyla aynı turda uygulanır (B2 adayında); B3 ekranı hedefli regresyonla doğrulanır. |
+| O-3 `stageLootPreview(stageId)` | Yok koşuluyla: düşme tablosu ve RNG çağrı sırası değişmez; salt okunur türetme. | `shared/drops.js` → B2. | KABUL | B2 adayında saf işlev + birim testi (tablo ve 1.024 replay değişmez). |
+| O-4 Sohbet "Çevrimiçi" listesi | Sunucu kipinde gerçek varlık (presence) izleme yok → **yeni çok oyunculu altyapı** gerekir. | sunucu + `shared/` | **Sunucu kipi: RED** (istek metnindeki koşul). Yerel kip: gerçek olmayan "çevrimiçi" oyuncu göstermek ürün dürüstlüğü sorunu; ürün kararı gerektirir → B2 uygulamaz, Fable 1'e/kullanıcıya bırakılır. | — |
+
+## B. B2 → B3 istekleri (Opus)
+
+| No | Dosya | İstek | Sözleşme | Neden | Durum |
+|---|---|---|---|---|---|
+| B-1 | `docs/B_KOORDINASYON/PROTOKOL.md` §5 | Tek satır atıf: "06.12.2026 kullanıcı talimatı: ikinci B2 geliştiricisi Fable 2 yerine Opus 5.5; kayıt `kanit_fable2/YETKI_KAYDI.md`; Batu Fable gerektiğinde devralır." | Yalnız yetki atfı; teknik hüküm değişmez. | Kullanıcı: yetki etkin koordinasyon kaydına işlenmeli; ortak dosya sahibi Fable 1. | AÇIK |
+| B-2 | (Ö1/Ö2 sonrası) Rehber metni NI-3 | Ö1 v93 oyuncuya görünen kuralı değiştirmez ("eşit raunt, aşırı hasar kıyası"); metin isteği gerekirse Ö1 tesliminde yazılır. | — | — | BEKLEMEDE |
