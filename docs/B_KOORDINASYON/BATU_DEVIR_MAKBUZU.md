@@ -1,0 +1,55 @@
+# Batu devir makbuzu — Checkpoint 0 (06.12.2026)
+
+Bu makbuz B3 kabulü DEĞİLDİR; yalnız devrin gerçek başlangıç durumunu kaydeder. Dayanak: kullanıcının 06.12.2026 açık P5 mesajı + `KORANT_V51_BATU_NIHAI_DEVIR_P5` belgesi.
+
+## 1. Yetki
+- Batu Fable: P5 ile tek B ana entegratörü + B3 geliştiricisi; B4–B6 sırası gelince sorumlusu.
+- Sarı: kullanıcı beyanıyla artık yazmıyor (Git'ten kanıtlanamaz; uzak başı aşağıda sabit).
+- Opus Medium: B2 sahibi, ayrı dalda sürüyor. **P2-B verilmedi**; B2 alanına yazılmaz, B2 merge ertelendi.
+- Açık kullanıcı kararları U-1…U-7 kapatılmadı.
+
+## 2. Dal ve SHA'lar (fetch: 06.12.2026)
+| Kayıt | Dal | SHA | Durum |
+|---|---|---|---|
+| Yeni yetkili B dalı | `team-b/batu-devam` | taban `4aa1993`, temizlik `e6646e2` | yalnız bu dala push |
+| Sarı B3 checkpoint | `claude/korant-online-v51-delivery-ix3sco` | `4aa1993d30dbdf68185f1d814609cbcabba74e9a` | sabit SHA ile aynı |
+| Opus B2 (belgedeki sabit) | `claude/opus-55-developer-prep-5qkdws` | `c534283b1ec0e4ac766f598034386814363a60fe` | uzak baş İLERLEMİŞ ↓ |
+| Opus B2 (uzak baş) | aynı | `b768b8f6349a4400cf01f386de30c97881f6e346` | +8 commit; kullanıcının bildirdiği `90bd368` bunların içinde |
+| Koordinasyon | `team-b/integration` | `92381c1a5006abfd0b391b7d8205cd2295f881a0` | sabit SHA ile aynı |
+
+- merge-base Sarı–Opus (eski ve yeni baş): `57b04f1…`; Sarı–integration ve Opus–integration: `799231e…` (beklenenle aynı).
+- `57b04f1` tabanından değişen dosya kesişimi Sarı∩Opus: `c534283` için 0, `b768b8f` için 0.
+- Opus'un 8 yeni commit'i (kalibrasyon Tur 1/2 kayıtları, `tools/denge/b2_checkpoint.sh`, devir tablosu): yalnız B2 alanı; incelendi, **alınmadı**.
+- Arşiv ağacı `oyun-son/_tasarim/arsiv`: Sarı, Opus(c534283) ve `b1ef931`'de `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` (üçü eşit).
+
+## 3. Temizlik commit'i `e6646e2`
+- Merge yok. integration'dan 8 belge dosya bazında alındı; `PROTOKOL.md` elle üç yönlü birleştirildi (C §5/B-1 esas, Sarı'nın iki-Fable metni §7'de tarihsel/yürürlükte değil, yeni §6 = P5 atfı + sahiplik tablosu). REV03 eklendi + P5 ek kaydı. `ORTAK_DOSYA_ISTEKLERI.md` O-1…O-4/B-1 eşitlendi.
+- Silinen: 117 `oyun-son/_tasarim/arsiv/**` + 7 `docs/B_KOORDINASYON/ROLLER/0[0-6]_*.txt` = 124 (yalnız `b1ef931→92381c1` listesindekiler). Teknik kaynak/test/kanıt değişmedi.
+- Bilinen kalıntı: C'den aynen alınan belgelerdeki "Sarı tek ana entegratör" ifadeleri P5 öncesi tarihsel durumdur; yürürlükteki yetki PROTOKOL başı + §6.
+
+## 4. Ölçümler
+| Ölçüm | Sonuç |
+|---|---|
+| `node test/statik/dosya_siniri.mjs` — arşivli, `4aa1993` | RC=0, yayın 492/511, `arsivle_bayt_esit=79`, hata 0 |
+| aynı — arşivsiz, `e6646e2` | RC=0, 492/511, hata 0, `arsivle_bayt_esit=0` → özgün bayt eşitliği **doğrulanmadı sayılır** (PASS değil); gerekirse `git archive b1ef931` ile geçici ağaçta ölçülür |
+| `node test/statik/paket_taze.mjs oyun-son` | RC=1 — depodaki `index.html`/`pk-*` tur 2 (`13c32bf`) çıktısı, **bayat**; yeni paket henüz yok |
+| Devir klasörü | 130 dosya, 16.366.740 bayt, 108 JPG + 22; 130/130 blob `4aa1993` ile eşit; `kanit_fable/b3/DEVIR_MANIFEST_SHA256.csv` |
+
+Bu sayılar eski paket/taban ölçüleridir; yeni paketin hedefi değildir.
+
+## 5. Ortam ve erişim
+- Ayrıntı: `docs/BECERI_KAYDI.md` → "Ortam doğrulaması (Batu, 06.12.2026)". Node 22.23.5, Python 3.13.18 + scipy 1.18.1, PostgreSQL 16.15 (`bash test/sunucu/pg-hazirla.sh`, port 55432), Playwright 1.63.0 + Chromium, esbuild 0.28.2 (`/opt/korant-tools`).
+- `export NODE_PATH=/opt/korant-tools/node_modules:/usr/local/lib/node_modules_global` (koşuculardaki `/opt/npm-tools` varsayılanı bu ortamda çalışmaz).
+- Duman testleri geçti: `cek.js` (Çanta, sancak 880×406), geçici kopyada `paketle.mjs` + `b3_cek.js`.
+- **BLOCKED — Drive:** özgün 108 P35 (1536×864) ve V13/V14 klasörüne erişim yok (bağlayıcı "Requested entity was not found"; vekil `drive.google.com` 403). Özgün ZIP SHA doğrulanmadı. Depodaki tek referans `devir/cift2/` (küçültülmüş) → yalnız geliştirme yardımı; özgüne bağlı nihai kabul BLOCKED.
+- G1–G3 tur 3 raporu yok; G4/G5 yarım. Kayıp geçici çıktılar yok sayılır.
+- Gizli holdout tohumu yok/istenmedi. Yapay 115/180 sn tavanı yok.
+- Kota: ölçülemiyor; tahmin yazılmadı.
+
+## 6. Açık görevler (sıra)
+1. Taze paket + Tur 3 başlangıç ölçümü (iki halk, 880×406 ve 667×375, 44×44 isabet).
+2. Tur 3 düzeltmeleri (G1–G5) → kaynak dondurma → paket → `bash test/calistir.sh` → kabul çekimi → ayrı puanlayıcı → `kanit_fable/b3/tur3_puan.json`.
+3. `kanit_fable/b3/V15_IHTIYAC_LISTESI.md` + B3 geliştirici ara SHA.
+
+## 7. Doğrudan devam komutu
+"`docs/B_KOORDINASYON/BATU_DEVIR_MAKBUZU.md`, `B3_DEVAM.md` ve `PROTOKOL.md` §5–§6'yı oku; `team-b/batu-devam` dalında B3 Tur 3'ü sürdür. B2 alanına (`shared/**`, `combat.js`, `world.js`, sunucu, `tools/denge`, `kanit_fable2`) yazma; Opus dalını merge etme."
