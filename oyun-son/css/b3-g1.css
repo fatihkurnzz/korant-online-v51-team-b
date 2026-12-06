@@ -331,3 +331,6 @@ html.v13[data-faction][data-faction] #modal .box:has(#promo) .mbtns .btn { min-w
 html.v13[data-faction][data-faction] #modal .box:has(#promo) .mbtns .btn::before { content: none !important; }
 html.v13[data-faction][data-faction] #modal .box:has(#promo) .mbtns .btn.green { border-image: var(--v13-buton-birincil) 50% 88 fill / 23px 20px stretch !important; color: #fff4d8 !important; }
 html.v13.p35[data-faction][data-faction] #modal#modal .box:has(#promo) .mbtns .btn:not(.green) { border-image: var(--v13-buton-ikincil) 50% 60 fill / 23px 14px stretch !important; background: none !important; border-radius: 0 !important; }
+
+/* Pazar (Sat / İlanlarım) ve Halvor (Genel satış) alt sekmeleri: dokunma hedefi ≥44 px */
+html.k24[data-faction][data-faction] #win .sub.pz-sub > button[data-a="marketSub"], html.k24[data-faction][data-faction] #win .pz-head.tc-halvor ~ .sub.pz-sub > button { min-height: 44px; }
