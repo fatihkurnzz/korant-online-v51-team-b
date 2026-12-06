@@ -1,0 +1,169 @@
+{
+ "v92": {
+  "seviye": 8,
+  "sert": 0,
+  "tercih": 20,
+  "uzmanlik": 0,
+  "ilk_hamle": {
+   "34": 56.24,
+   "35": 56.47,
+   "36": 55.42,
+   "37": 55.61,
+   "38": 55.13,
+   "39": 55.8,
+   "40": 56.34,
+   "41": 55.19
+  },
+  "ilk_hamle_ort": 55.77,
+  "ilk_hamle_max": 56.47,
+  "ilk_hamle_gt55": 8,
+  "ilk_hamle_gt54": 8,
+  "ihlaller": []
+ },
+ "v93": {
+  "seviye": 8,
+  "sert": 1,
+  "tercih": 15,
+  "uzmanlik": 4,
+  "ilk_hamle": {
+   "34": 54.15,
+   "35": 54.35,
+   "36": 53.3,
+   "37": 53.28,
+   "38": 52.78,
+   "39": 53.81,
+   "40": 54.8,
+   "41": 54.01
+  },
+  "ilk_hamle_ort": 53.81,
+  "ilk_hamle_max": 54.8,
+  "ilk_hamle_gt55": 0,
+  "ilk_hamle_gt54": 4,
+  "ihlaller": [
+   [
+    34,
+    "uzmanlik",
+    "boran",
+    44.51
+   ],
+   [
+    35,
+    "uzmanlik",
+    "boran",
+    46.38
+   ],
+   [
+    36,
+    "uzmanlik",
+    "boran",
+    46.77
+   ],
+   [
+    37,
+    "uzmanlik",
+    "boran",
+    44.58
+   ],
+   [
+    37,
+    "sert_esleme",
+    "yaran-boran/standard4",
+    79.5
+   ]
+  ]
+ },
+ "A": {
+  "seviye": 8,
+  "sert": 1,
+  "tercih": 21,
+  "uzmanlik": 4,
+  "ilk_hamle": {
+   "34": 54.81,
+   "35": 54.95,
+   "36": 53.83,
+   "37": 53.7,
+   "38": 53.5,
+   "39": 54.28,
+   "40": 55.21,
+   "41": 54.5
+  },
+  "ilk_hamle_ort": 54.35,
+  "ilk_hamle_max": 55.21,
+  "ilk_hamle_gt55": 1,
+  "ilk_hamle_gt54": 5,
+  "ihlaller": [
+   [
+    34,
+    "uzmanlik",
+    "boran",
+    44.85
+   ],
+   [
+    35,
+    "uzmanlik",
+    "boran",
+    46.13
+   ],
+   [
+    36,
+    "uzmanlik",
+    "boran",
+    46.74
+   ],
+   [
+    37,
+    "uzmanlik",
+    "boran",
+    44.73
+   ],
+   [
+    37,
+    "sert_esleme",
+    "yaran-boran/standard4",
+    79.8
+   ]
+  ]
+ },
+ "B": {
+  "seviye": 8,
+  "sert": 0,
+  "tercih": 13,
+  "uzmanlik": 0,
+  "ilk_hamle": {
+   "34": 55.57,
+   "35": 55.78,
+   "36": 54.63,
+   "37": 55.12,
+   "38": 54.4,
+   "39": 55.35,
+   "40": 55.94,
+   "41": 54.63
+  },
+  "ilk_hamle_ort": 55.18,
+  "ilk_hamle_max": 55.94,
+  "ilk_hamle_gt55": 5,
+  "ilk_hamle_gt54": 8,
+  "ihlaller": []
+ },
+ "C": {
+  "seviye": 8,
+  "sert": 0,
+  "tercih": 20,
+  "uzmanlik": 0,
+  "ilk_hamle": {
+   "34": 56.14,
+   "35": 56.39,
+   "36": 55.33,
+   "37": 55.52,
+   "38": 54.95,
+   "39": 55.8,
+   "40": 56.18,
+   "41": 55.05
+  },
+  "ilk_hamle_ort": 55.67,
+  "ilk_hamle_max": 56.39,
+  "ilk_hamle_gt55": 7,
+  "ilk_hamle_gt54": 8,
+  "ihlaller": []
+ }
+}
