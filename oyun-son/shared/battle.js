@@ -30,7 +30,8 @@ const TM_FULL = 1000;     // sıra çubuğu dolunca birim oynar
 export let MAGE_AC_IGNORE = 0.8; // 19 Kas testi: 1 → Büyücü %64–96 (fazla), 0,8 → oyun sonu %50–64
 export const setMageAcIgnore = v => { MAGE_AC_IGNORE = v; };
 const A55_SKILL_DAMAGE = Object.freeze({"hucum6":0.67,"hucum7":0.775,"hucum8":0.775,"hucum9":0.775,"hucum10":0.475,"hucum11":0.7,"hucum12":0.58,"hucum13":0.43,"hucum14":0.43,"yaran_um1":0.4,"yaran_um2":0.67,"yaran_um3":0.4,"hancer1":0.8,"hancer2":0.85,"hancer3":0.9,"hancer7":1.18,"hancer8":1.2,"hancer10":1.2,"hancer13":1.2,"agu_um3":1.15,"yay1":0.85,"yay5":0.85,"yay11":0.85,"yay13":0.85,"nisanci_um1":0.8,"ates8":1.15,"ates9":1.12,"ates13":1.12,"alaz_um1":1.12,"alaz_um2":1.08,"yildirim11":0.88,"yildirim13":0.92,"boran_um2":0.9});
-export const ENGINE_V = 92; // 92: B2-01 (K12) akıllı oto kopyası (fork) düello denge çarpanını (duelM) uygulamaz: denge tablosu yalnız gerçek hasarı ölçekler, oto kararını değiştirmez (yalnız soloPvp'de etkili; PvE'de duelM zaten 1). (K13) soloPvp oto değerlemesinde son karşılığa düşen rakibin aşırı hasarı da sayılır (ilk hamle dengesi). 91: kör tohum (hamle başına sunucu nonce'u; advance(choice, nz)) — nonce verilmezse davranış 90 ile aynıdır. 90: 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
+export const LS93 = { A: true, B: true, C: true, D: true }; // v93 deney anahtarları: YALNIZ ölçüm betikleri değiştirir (ürün varsayılanı hepsi açık)
+export const ENGINE_V = 93; // 93: B2 Ö1 "tek öldürücü olay" (yalnız soloPvp son karşılık, [A65-V43] kuralı korunur): öldürücü olaydan sonra aynı eylemin kalan vuruşları/etkileri o birime işlemez (A), son karşılık verenin bekleyen süren hasarı işlenmez ve sayılmaz (B), öldürücü vuruşta silah efekti/kritik yanık çalışmaz (C), patlatma da son karşılığı tetikler (D). LS93 yalnız ölçüm deneyleri içindir. 92: 92: B2-01 (K12) akıllı oto kopyası (fork) düello denge çarpanını (duelM) uygulamaz: denge tablosu yalnız gerçek hasarı ölçekler, oto kararını değiştirmez (yalnız soloPvp'de etkili; PvE'de duelM zaten 1). (K13) soloPvp oto değerlemesinde son karşılığa düşen rakibin aşırı hasarı da sayılır (ilk hamle dengesi). 91: kör tohum (hamle başına sunucu nonce'u; advance(choice, nz)) — nonce verilmezse davranış 90 ile aynıdır. 90: 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
 // 13: // 13: düşük can değerlendirmesinde kesintisiz eşik.
 // 12: saf arındırma hedefi.
 // 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
@@ -325,11 +326,13 @@ export class Battle {
     for (const s of u.skills) if (s.cd > 0) s.cd--;
     const ev = { t: 'turn', u: u.id, ticks: [] };
     this.events.push(ev);
+    if (this.v >= 93) this.actN = (this.actN || 0) + 1;
     if (u.maxMp > 0) { u.mp = Math.min(u.maxMp, u.mp + (u.mpr || 0)); ev.mp = u.mp; } // tur başı mana yenilenmesi
     if (u.potHp !== undefined) { if (u.cdHp > 0) u.cdHp--; if (u.cdMp > 0) u.cdMp--; }
     for (const x of u.st) {
       if (!u.alive) break;
       if (x.s === 'burn' || x.s === 'poison' || x.s === 'bleed') {
+        if (u.lastStand && this.ls93('B')) continue; // v93 B: öldürücü olaydan sonra süren hasar işlenmez ve son karşılık kıyasına sayılmaz
         const dv = this.v >= 90 ? Math.max(1, Math.round(x.v * this.duelM(this.duelFoe(u), u))) : x.v; // v90: süren hasar da aynı eşleşme çarpanını alır
         const prevHp = u.hp, amt = Math.min(u.hp, dv);
         u.hp -= amt;
@@ -653,6 +656,9 @@ export class Battle {
   // Aynı rauntta iki taraf da düşerse aşırı hasar (overkill) karşılaştırılır. Açılış kalkanı ve bekleyen DOT ilavesi yoktur.
   // Yalnız v>=43 soloPvp; 45 hamle ve hız kapalı korunur.
   lsActive() { return this.v >= 43 && this.soloPvp(); }
+  // v93 (B2 Ö1): tek öldürücü olay. k: 'A' | 'B' | 'C' | 'D' (LS93 deney anahtarı; ürün varsayılanı hepsi açık)
+  ls93(k) { return this.v >= 93 && LS93[k] && this.lsActive(); }
+  lsCut(t) { return !!t && t.lastStand && t.lsAct === this.actN && this.ls93('A'); } // bu eylemde öldürücü olay yaşamış birim
   canLastStand(t) {
     if (!this.lsActive() || !t || t.lastStand || this.turns >= this.turnCap) return false;
     const foe = this.units.find(x => x.id !== t.id);
@@ -660,6 +666,7 @@ export class Battle {
   }
   triggerLastStand(t, overDmg) {
     t.hp = 1; t.alive = true; t.lastStand = true;
+    if (this.v >= 93) t.lsAct = this.actN;
     t.lsOverkill = Math.max(t.lsOverkill || 0, Math.max(0, Math.round(overDmg || 0)));
     this.events.push({ t: 'lastStand', u: t.id, overkill: t.lsOverkill });
   }
@@ -765,6 +772,7 @@ export class Battle {
   petMove(u) {
     const P = u.pet, ev = { t: 'pet', u: u.id, pet: P.id, name: P.name, tag: `[${P.name}]`, kind: P.kind, fx: [] };
     this.events.push(ev);
+    if (this.v >= 93) this.actN = (this.actN || 0) + 1;
     const pw = Math.max(u.atk || 0, u.mag || 0) * atkMod(u);
     if (P.kind === 'shield') {
       const v = Math.max(1, Math.round(u.maxHp * P.pct / 100));
@@ -795,6 +803,7 @@ export class Battle {
     const S = SKILLS[skillId];
     u.skills.find(s => s.id === skillId).cd = S.cd;
     const ev = { t: 'skill', u: u.id, skill: skillId, target: targetId, fx: [] };
+    if (this.v >= 93) this.actN = (this.actN || 0) + 1;
     if (this.soloPvp()) { const hurts = S.fx.some(f => f.k === 'dmg' || f.k === 'det'); this.calm = { ...this.calm, [u.id]: hurts ? 0 : ((this.calm || {})[u.id] || 0) + 1 }; } // v31: iki taraf, fiilen yapılan hamle
     if (u.maxMp > 0) { u.mp = Math.max(0, u.mp - this.costOf(u, skillId)); ev.mp = u.mp; }
     this.events.push(ev);
@@ -816,7 +825,8 @@ export class Battle {
     // Güç Artışı (strUp): saldırıya düz ekleme · Atak Kırığı (weakP): yalnız fiziksel (saldırı tabanlı) hasarı v kadar kısar
     const E = elemOf(S), ev2 = E ? (u[E] || 0) : 0; // Alev/Yıldırım Hasarı (eşya)
     const power = S.sc === 'mag' ? (E ? 0.8 * u.mag + ev2 : u.mag) * atkMod(u) : (u.atk + stv(u, 'strUp', 0)) * atkMod(u) * (1 - stv(u, 'weakP', 0.2));
-    const group = f.to === 'self' ? [u] : f.to === 'allies' ? this.allies(u) : f.to === 'foes' ? this.foes(u) : [...hit];
+    let group = f.to === 'self' ? [u] : f.to === 'allies' ? this.allies(u) : f.to === 'foes' ? this.foes(u) : [...hit];
+    if (this.v >= 93 && this.lsActive()) { group = group.filter(x => !this.lsCut(x)); targets = targets.filter(x => !this.lsCut(x)); } // v93 A
     if (f.k === 'dmg') {
       // A55 research only: named offensive skill coefficients, solo PvP v32+.
       if (this.v >= 32 && this.soloPvp()) { const m = A55_SKILL_DAMAGE[S.id]; if (m !== undefined) f = { ...f, m: f.m * m }; }
@@ -1015,7 +1025,8 @@ export class Battle {
       const hits = f.hits || 1;
       if (S.target === 'random') {
         for (let i = 0; i < hits; i++) {
-          const foes = this.foesFor(u, S);
+          let foes = this.foesFor(u, S);
+          if (this.v >= 93) foes = foes.filter(x => !this.lsCut(x)); // v93 A: öldürücü olay yaşamış birim aynı eylemde yeniden seçilmez
           if (!foes.length) break;
           const t = foes[Math.floor(this.rand() * foes.length)];
           hit.add(t);
@@ -1097,12 +1108,15 @@ export class Battle {
         if (!t.alive) continue;
         const dots = t.st.filter(x => f.s.includes(x.s));
         if (!dots.length) continue;
-        const amt = Math.min(t.hp, Math.max(1, Math.round(dots.reduce((a, x) => a + x.v * x.t, 0) * f.m)));
+        const raw = Math.max(1, Math.round(dots.reduce((a, x) => a + x.v * x.t, 0) * f.m)), prevHp = t.hp, amt = Math.min(t.hp, raw);
         t.st = t.st.filter(x => !dots.includes(x));
         t.hp -= amt;
         // v18: Patlatma da anıta verilen gerçek hasardır; öldürme kararı öncesi kredilendir.
         if (this.v >= 18 && this.bdw && t.mon) this.bdw.dmg[u.side] += amt;
-        const killed = t.hp <= 0;
+        let killed = t.hp <= 0;
+        if (killed && this.ls93('D')) { // v93 D: patlatma da [A65-V43] son karşılığını tetikler; aşırı hasar vuruşla aynı biçimde sayılır
+          if (this.canLastStand(t)) { this.triggerLastStand(t, raw - prevHp); killed = false; } else t.lsOverkill = Math.max(t.lsOverkill || 0, Math.max(0, raw - prevHp));
+        }
         ev.fx.push({ k: 'det', u: t.id, s: dots.map(x => x.s), amt, killed, hp: t.hp });
         if (killed) { this.kill(t); this.onKill(u, ev); }
       }
@@ -1136,6 +1150,7 @@ export class Battle {
   }
 
   damage(u, t, power, f, ev) {
+    if (this.v >= 93 && this.lsCut(t)) return; // v93 A: öldürücü olaydan sonra aynı eylemin kalan vuruşları işlemez
     if (!this.bdw || !t.mon) return this.hurt(u, t, power, f, ev);
     const h0 = t.hp, r = this.hurt(u, t, power, f, ev);
     this.bdw.dmg[u.side] += Math.max(0, h0 - Math.max(0, t.hp)); // anıta verilen hasar tarafa yazılır
@@ -1194,6 +1209,7 @@ export class Battle {
     if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)); killed = false; }
     else if (killed && this.canLastStand(t)) { this.triggerLastStand(t, overDmg); killed = false; }
     else if (killed && this.lsActive()) { t.lsOverkill = Math.max(t.lsOverkill || 0, overDmg); }
+    const lethal = killed || (t.lastStand && t.lsAct === this.actN && this.ls93('C')); // v93 C: son karşılığı tetikleyen vuruş yan etkiler için öldürücü sayılır
     ev.fx.push({ k: 'dmg', u: t.id, amt: dmg, abs, crit, killed, hp: t.hp, weak, ...(cut > 0 ? { cut } : {}), ...(combo ? { combo: true } : {}), ...(mit > 0 ? { mit } : {}) });
     if (moved) {
       const g = moved.G, gs = g.st.find(x => x.s === 'shield');
@@ -1215,14 +1231,14 @@ export class Battle {
       if (ev.u === u.id) ev.mp = u.mp;
     }
     // Set etkisi (items.js SET_FX): kritik vuruş hedefi yakabilir. Zar yalnızca etkisi olan birimde atılır (eski kayıtlar aynı kalır).
-    if (crit && !killed && u.mods.critBurn > 0 && this.rand() < u.mods.critBurn) {
+    if (crit && !lethal && u.mods.critBurn > 0 && this.rand() < u.mods.critBurn) {
       this.setStatus(t, { s: 'burn', t: 2, v: Math.max(1, Math.round(power * 0.35 * (1 + u.mods.burnPct))), fresh: false });
       ev.fx.push({ k: 'st', u: t.id, s: 'burn', t: 2 });
     }
     // Silah efekti (v5, items.js WEAPON_FX): vurulan hasarın %1'i kadar tek seferlik ek hasar; türü efektin adı, hedefin
     // aynı adlı direnci azaltır. Birikmez, süresi yoktur, zar atılmaz.
     // pdmg: eşyanın sabit zehir hasarı (items.js SPECIAL, ör. Raptor artı başına 10) aynı vuruşa eklenir.
-    if (!killed && taken > 0 && u.wfx && this.v >= 5) {
+    if (!lethal && taken > 0 && u.wfx && this.v >= 5) {
       const rs = Math.min(COEF.resCap, t.res?.[WFX_RES[u.wfx] || u.wfx] || 0), rawEx = Math.max(1, Math.round((taken * WFX_PCT + (u.pdmg || 0)) * (1 - rs))), exPrev = t.hp, extra = Math.min(t.hp, rawEx);
       t.hp -= extra; killed = t.hp <= 0;
       if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(rawEx)); killed = false; }
@@ -1231,13 +1247,13 @@ export class Battle {
       ev.fx.push({ k: 'dmg', u: t.id, amt: extra, abs: 0, crit: false, killed, hp: t.hp, el: u.wfx, efx: true, ...(rs > 0 ? { cut: rs } : {}) });
     }
     // Eski zehirli silah (yalnızca v4 kayıtları): +7 ve üstü silah isabet ettiği hedefi 2 tur zehirlerdi
-    if (!killed && taken > 0 && u.venom && this.v === 4) {
+    if (!lethal && taken > 0 && u.venom && this.v === 4) {
       const v = Math.max(1, Math.round(power * (0.12 + 0.03 * (u.venom - 7)) * (1 + (u.mods.dotPct || 0))));
       this.setStatus(t, { s: 'poison', t: 2, v, fresh: false });
       ev.fx.push({ k: 'st', u: t.id, s: 'poison', t: 2 });
     }
     if (killed) { this.kill(t); this.onKill(u, ev); }
-    else if (t.phases && t.phase < t.phases.length && t.hp / t.maxHp <= t.phases[t.phase].at) {
+    else if (!lethal && t.phases && t.phase < t.phases.length && t.hp / t.maxHp <= t.phases[t.phase].at) {
       const ph = t.phases[t.phase++];
       this.setStatus(t, { s: 'atkUp', t: 99, v: 0, fresh: false });
       t.st = t.st.filter(x => STATUS[x.s].good);

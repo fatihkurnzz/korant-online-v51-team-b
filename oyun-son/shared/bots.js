@@ -6,7 +6,8 @@ import { newPlayer } from './state.js';
 import { CLASS_KEYS, TREE_MAX } from './content.js';
 import { SKILLS } from './skills.js';
 import { tierForLevel, ARMOR_SLOTS, minPlus, maxPlusOf, itemBase, equipSlots, rqOf, meetsRq, gradeOf } from './items.js';
-import { partyUnits, partyPower, itemLevel, statPointsTotal, skillPointsTotal, unlockedSkills, LOADOUT_ACTIVES, bestLoadout, PATH_KIT, statTotals } from './hero.js';
+import { partyUnits, partyPower, itemLevel, statPointsTotal, skillPointsTotal, unlockedSkills, LOADOUT_ACTIVES, bestLoadout, PATH_KIT, statTotals, heroStats } from './hero.js';
+import { duelKit, KIT_URUN } from './kitsecici.js';
 import { rng, pickFrom } from './rng.js';
 import { PATH, pathsOf, pathOf, specTrees } from './paths.js';
 
@@ -83,8 +84,8 @@ function botDuelBuild(p, id = 'h0') {
   if (left < 0) { h.pts = old; return; }
   const vit = Math.round(left * (prof === 'vital' ? 0.7 : 0.1)); h.pts.vit = (h.pts.vit || 0) + vit; h.pts[DUEL_PRIMARY[h.cls]] = (h.pts[DUEL_PRIMARY[h.cls]] || 0) + left - vit;
   const ctl = prof === 'vital', open = unlockedSkills(p, id).map(k => SKILLS[k]).filter(soloPvpSkill);
-  const score = s => s.fx.reduce((v, f) => v + (f.k === 'dmg' ? (f.m || 0) * (f.hits || 1) : f.k === 'det' ? 1.1 : f.k === 'heal' ? (ctl ? 1.6 : 0.55) : f.k === 'st' ? (ctl ? 0.9 : 0.25) : f.k === 'strip' || f.k === 'cleanse' || f.k === 'shield' ? (ctl ? 1.2 : 0.15) : 0), 0) / (1 + 0.12 * (s.cd || 0));
-  const act = open.sort((a, b) => score(b) - score(a) || a.id.localeCompare(b.id)).slice(0, LOADOUT_ACTIVES).map(x => x.id);
+  // B2 Ö2: kit seçimi sürümlü tek kaynaktan (kitsecici.js); v1 eski satır içi puanlayıcıyla birebir aynıdır
+  const st = heroStats(p, id), act = duelKit(open, ctl, KIT_URUN, { yol: h.path, maxHp: st.maxHp, healPct: st.mods.healPct }, LOADOUT_ACTIVES);
   if (act.length) h.act = act;
 }
 
@@ -143,7 +144,7 @@ export function botPlayer(seed, lvl, quality, faction, mode = 'default') {
 }
 export function botParty(seed, lvl, quality, faction, mode = 'default') {
   const p = botPlayer(seed, lvl, quality, faction, mode);
-  return { id: `bot:${seed >>> 0}:${p.lvl}:${Math.round(quality * 100)}`, name: p.name, faction: p.faction, lvl: p.lvl, power: partyPower(p), il: itemLevel(p), units: partyUnits(p), bot: true };
+  return { id: `bot:${seed >>> 0}:${p.lvl}:${Math.round(quality * 100)}`, name: p.name, faction: p.faction, lvl: p.lvl, power: partyPower(p), il: itemLevel(p), units: partyUnits(p), bot: true, ...(mode === 'pvpSolo' ? { kit: KIT_URUN } : {}) }; // kit: Meydan rakibinin kit seçici sürümü (kayıt/otorite izi)
 }
 
 // Yapay oyuncu kimliği (bot:tohum:seviye:kalite) → aynı parti yeniden üretilir (oyuncu kartı, özel mesaj)
