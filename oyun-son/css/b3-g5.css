@@ -303,3 +303,66 @@ html.h21.sehir2[data-sehir2][data-faction] #game #hud > .s2hud .s2-hv > :is(.ph-
 html.h21.sehir2[data-sehir2][data-faction] #game #hud > .dev { top: auto !important; bottom: calc(var(--sab, 0px) + 78px) !important; right: calc(var(--sar, 0px) + 8px) !important; left: auto !important; }
 /* bina etiketleri: en az 11 px */
 html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y .s2t { font-size: max(11px, calc(var(--s2u) * 19)) !important; }
+
+/* ######################## ÜÇÜNCÜ TUR (06.12) ######################## */
+/* ---- T3 · Maden: iki ana satır + "Madenci takası" başlığı + takas satırları ilk görünümde TAM (yarım satır yok) ---- */
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame { min-height: min(248px, 100% - 96px); }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] #page { padding: 2px 6px 2px !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 6px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row.k-card2 { margin: 0 !important; min-height: 44px; border-width: 2px 14px !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row > .btn { margin: -2px 0 !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .grow > b { line-height: 15px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .grow > .mut { line-height: 13.5px; color: #e6dabd !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row .pbar { height: 12px !important; margin-top: 1px !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { margin: 0 !important; font-size: 12.5px; line-height: 18px; height: 18px; }
+/* ikincil düğmeler de ortak kit plakası (Topla ile aynı dil) */
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row > .btn:not(.k-btn-ok) { border: solid transparent !important; border-width: 0 16px !important; border-image: var(--v13-buton-ikincil) 50% 60 fill / 22px 16px stretch !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 2px !important; font: 700 12.5px/1.1 Cinzel, Georgia, serif !important; letter-spacing: .02em; color: #f0e4c8 !important; text-shadow: 0 1px 2px #000; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > .row > .btn:not(.k-btn-ok):disabled { border-image-source: var(--v13-buton-devre-disi) !important; color: #b9b2a4 !important; }
+/* geniş ekran: üç takas tek satırda yan yana; dar ekran: ilk takas satırı tam, kalanlar kaydırmayla (alt kenarda ok ipucu) */
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > :not(.row ~ h3 ~ .row) { grid-column: 1 / -1; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row { gap: 5px; border-width: 2px 10px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .ico { width: 30px !important; height: 30px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > b { font-size: 12.5px; line-height: 13px; display: block; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > .mut { white-space: normal; overflow: visible; font-size: 11.5px; line-height: 13px; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row > .btn.sm { min-width: 46px; border-width: 0 10px !important; }
+}
+@media (max-width: 799.9px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > .wbody { position: relative; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > .wbody::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 26px; height: 12px; margin-left: -13px; background: #f3d9a0; clip-path: polygon(0 0, 50% 100%, 100% 0, 82% 0, 50% 62%, 18% 0); filter: drop-shadow(0 1px 1px #000); pointer-events: none; opacity: .9; }
+}
+/* kısa ekranda sahne katmanı (madenci, cevher, vagon) panelin üst süsünün altında kalmasın */
+html[data-faction][data-faction] #win.icm-var[data-icm="maden"] .icm-maden .mn-stage { translate: 0 -12px; }
+@media (max-height: 380px) { html[data-faction][data-faction] #win.icm-var[data-icm="maden"] .icm-maden .mn-stage { translate: 0 -22px; } }
+/* ---- T3 · Han: alt başlık köşe süslerinin iç payında, düz ve açık krem (zorunlu ret: Kragmir'de süsün altında kalıyordu) ---- */
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci { padding: 3px 72px 2px; margin: 2px 0 3px; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-hanci p { font: 500 12px/1.25 Inter, Georgia, serif; font-style: normal; color: #f4e8c8; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx small { font: 500 11.5px/1.2 Inter, Georgia, serif; color: #e0d3b2; }
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .icm-goz svg { width: 24px; height: 24px; opacity: .95; }
+/* ---- T3 · Ahır: büyük binek portresi kartın bütün yüksekliğinde; 880'de üç kart tam; taşarsa alt kenarda soluk kaydırma ipucu ---- */
+@property --g5-sol { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes g5-sol { from { --g5-sol: 22px; } 96% { --g5-sol: 22px; } to { --g5-sol: 0px; } }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-grid { gap: 4px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card { grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-areas: 'por inf bt' 'por sk bt' 'por xp bt'; grid-template-rows: auto auto 1fr; border-width: 5px 12px; border-image-width: 12px; column-gap: 9px; row-gap: 2px; min-height: 94px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-top { display: contents; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-por { grid-area: por; width: 84px; align-self: center; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-inf { grid-area: inf; min-width: 0; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-sk { font: 500 12px/1.22 Inter, Georgia, serif; color: #e2d7bd; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-xp { align-self: end; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-xp small { font-size: 12px; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-bt { min-width: 124px; }
+@media (max-width: 760px) { /* dar ekran: eylem düğmesi alt satırda, açıklama tam genişlikte */
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card { grid-template-columns: 76px minmax(0, 1fr) auto; grid-template-areas: 'por inf inf' 'por sk sk' 'por xp bt'; }
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-por { width: 76px; align-self: start; }
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-bt { align-self: end; flex-direction: row; }
+}
+@supports (animation-timeline: scroll()) {
+  html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body { -webkit-mask-image: linear-gradient(#000 calc(100% - var(--g5-sol)), #0000); mask-image: linear-gradient(#000 calc(100% - var(--g5-sol)), #0000); animation: g5-sol linear both; animation-timeline: scroll(self); }
+}
+/* NPC söz balonu: düz siyah kutu yerine ortak kit kartı çerçevesi */
+html[data-faction][data-faction] #p28bina:is(.korant-modal-stable, .korant-modal-tavern) .icm-soz { border: solid transparent; border-width: 9px 14px; border-image: var(--v13-ic-kart) 68 fill / 12px / 2px stretch; background: none; border-radius: 0; padding: 0 2px; filter: drop-shadow(0 2px 6px #000c); }
+@media (min-width: 760.1px) { /* "Açılmadı" rozeti nitelik satırının sağında: kart yüksekliği portreye iner, üç kart sığar */
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card.kapali .ka-xp { grid-area: inf; align-self: end; justify-self: end; }
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-card { grid-template-rows: auto 1fr auto; }
+}

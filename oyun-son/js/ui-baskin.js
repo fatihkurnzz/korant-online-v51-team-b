@@ -1,7 +1,8 @@
 // Dünya Baskını (Kapı → Etkinlikler kartı, Menü kısayolu, savaş sonucu satırı). Kurallar shared/baskin.js'tedir.
 // Irk adları ve renkleri FACTIONS'tan okunur; ad değişirse kart kendiliğinden güncellenir.
 import { S, now } from './api.js';
-import { ACT, hooks, esc, fmt, closeModal, mobImg } from './ui-core.js';
+import { ACT, hooks, esc, fmt, closeModal, mobImg, lootKind } from './ui-core.js';
+import { ri } from './icons.js';
 import { FACTIONS } from '../shared/content.js';
 import { MOBS } from '../shared/zones.js';
 import { STONES } from '../shared/items.js';
@@ -28,7 +29,7 @@ function raceShare(D) {
   return `<div class="bk-share">${FK.map(f => `<i style="width:${100 * (D.dmg[f] || 0) / t}%;background:${FACTIONS[f].color}"></i>`).join('')}</div>
     <div class="bk-sub">${FK.map(f => `<span style="color:${FACTIONS[f].color}"><b>${esc(FACTIONS[f].name)}</b> %${Math.round(100 * (D.dmg[f] || 0) / t)} · ${fmt(D.n[f] || 0)} kişi</span>`).join('')}</div>`;
 }
-const tiers = D => `<div class="bk-tiers">${BASKIN.gifts.map((g, i) => `<div class="${D.tier > i ? 'on' : ''}"><b>%${BASKIN.bars[i]}</b><span>${g.map(gName).join(', ')}</span></div>`).join('')}</div>`;
+const tiers = D => `<div class="bk-tiers">${BASKIN.gifts.map((g, i) => `<div class="${D.tier > i ? 'on' : ''}"><b>%${BASKIN.bars[i]}</b><span class="bk-od">${g.map(x => `<i>${ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
 
 hooks.baskinCard = D => {
   if (!D) return '';

@@ -1,7 +1,8 @@
 // Kristal Nöbeti penceresi (Yemin Pazarı → Şaman Yashka). Kurallar shared/nobet.js'tedir.
 // Kayıtlı oyuncu nöbet başlayınca nereden olursa olsun (savaş dışındaysa) ilk dalga savaşına kendiliğinden çekilir.
 import { S, now } from './api.js';
-import { ACT, esc, fmt, toast, run, openWin, reload, cur, confirmBox, closeModal, closeWin, hud } from './ui-core.js';
+import { ACT, esc, fmt, toast, run, openWin, reload, cur, confirmBox, closeModal, closeWin, hud, lootKind } from './ui-core.js';
+import { ri } from './icons.js';
 import { FACTIONS, CLASSES } from '../shared/content.js';
 import { STONES } from '../shared/items.js';
 import { NOBET } from '../shared/nobet.js';
@@ -44,7 +45,7 @@ function html(D) {
     <b style="color:${FACTIONS[g.f]?.color || '#fff'}">${esc(g.name)}</b><span class="nb-mm">${g.members.map(x => `<i class="c-${x.cls}${x.me ? ' me' : ''}" title="${esc(x.name)} · ${esc(CLASSES[x.cls]?.name || x.cls)} · Sv. ${x.lvl}">${CI[x.cls] || '?'}</i>`).join('')}</span>
     <span class="nb-pb"><i style="width:${g.pct}%"></i></span><em>${g.failed ? 'Düştü' : g.ok ? 'Tamam' : `${g.done}/${g.quota}`}</em></div>`).join('')}</div>` : '';
   const top = D.top?.length && (D.phase === 'run' || D.phase === 'done') ? `<div class="nb-top"><small>Hasar sıralaması (iki ırk)</small>${D.top.map((x, i) => `<div class="${x.me ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[x.faction]?.color || '#efe4cc'}">${esc(x.name)}</b><em>${fmt(x.dmg)}</em></div>`).join('')}${D.me && D.me.rank > 10 ? `<div class="me"><span>${D.me.rank}.</span><b>${esc(S.name)}</b><em>${fmt(D.me.dmg)}</em></div>` : ''}</div>` : '';
-  const chests = `<div class="nb-ch">${['blue', 'green'].map(k => `<div class="${k}"><b>${NOBET.chests[k].name}</b><small>${k === 'blue' ? 'Parti hasarında üst yarı' : 'Parti hasarında alt yarı'}</small><span>${NOBET.chests[k].give.map(gName).join(' · ')}</span></div>`).join('')}</div>`;
+  const chests = `<div class="nb-ch">${['blue', 'green'].map(k => `<div class="${k}"><b>${NOBET.chests[k].name}</b><small>${k === 'blue' ? 'Parti hasarında üst yarı' : 'Parti hasarında alt yarı'}</small><span class="nb-od">${NOBET.chests[k].give.map(x => `<i>${ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
   return `<div class="nb">${intro}${body}${parties}${rules}${top}${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p></div>`;
 }
 

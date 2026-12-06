@@ -334,3 +334,87 @@ html.v13.p35[data-faction][data-faction] #modal#modal .box:has(#promo) .mbtns .b
 
 /* Pazar (Sat / İlanlarım) ve Halvor (Genel satış) alt sekmeleri: dokunma hedefi ≥44 px */
 html.k24[data-faction][data-faction] #win .sub.pz-sub > button[data-a="marketSub"], html.k24[data-faction][data-faction] #win .pz-head.tc-halvor ~ .sub.pz-sub > button { min-height: 44px; }
+
+/* ================= ÜÇÜNCÜ TUR (06.12) ================= */
+/* --- 7b. YAKUT AL: kaydırma yok; üst not + 3×2 ızgara + dipnot tam görünür; görsel kartın kahramanı, devre dışı "Yakında" ince kit çubuğu --- */
+html[data-faction][data-faction] #win:has(#page > .ypacks.yp27) .tabs { width: 134px !important; flex: 0 0 134px !important; }
+html[data-faction][data-faction] #win:has(#page > .ypacks.yp27) .tabs > button > span:not(.tico) { font-size: 11.5px; line-height: 1.15; white-space: nowrap; letter-spacing: 0; }
+html[data-faction][data-faction] #win:has(#page > .ypacks.yp27) .tabs > button > span:not(.tico) > small { display: block; font-size: 11px; white-space: nowrap; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .ypacks.yp27) { display: flex !important; flex-direction: column; overflow: hidden !important; padding: 5px 6px 5px !important; gap: 4px; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .ypacks.yp27) > .ynote { flex: none; height: auto !important; max-height: none !important; display: block !important; -webkit-line-clamp: unset; margin: 0 !important; padding: 3px 8px !important; font-size: 11.5px !important; line-height: 1.25 !important; text-align: center; text-wrap: balance; overflow: visible !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 { flex: 1 1 0; min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: 0 !important; margin: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c { grid-template-columns: minmax(44px, 40%) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) auto !important; column-gap: 4px; padding: 3px 5px 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > :is(.yp-art, .ygem) { grid-column: 1; grid-row: 1 / span 4; width: 100% !important; height: 100% !important; min-height: 0; max-height: 72px; padding-top: 9px; box-sizing: border-box; object-fit: contain; align-self: center; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .yname { grid-row: 1; align-self: end; padding-top: 12px; font-size: 11.5px !important; letter-spacing: -.2px; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .yamt { grid-row: 2; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ysub { grid-row: 3 / span 2; align-self: start; white-space: normal !important; text-overflow: clip !important; line-height: 1.12 !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy { grid-row: 5; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { height: 24px; min-height: 24px !important; justify-self: center; width: 78% !important; font: 700 11px/1 var(--kd-font-title, 'Cinzel', Georgia, serif) !important; letter-spacing: .12em; color: #cfc6ae !important; border: 1px solid #7d6a3e !important; border-radius: 12px; background: linear-gradient(#2c2c33, #1a1a1f) !important; box-shadow: inset 0 1px 0 #ffffff14, 0 1px 2px #000a; }
+html[data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 + .mut { flex: none; margin: 0 !important; padding: 0 4px; text-align: center; font: 400 11px/1.25 Georgia, 'Source Serif 4', serif !important; text-wrap: balance; }
+@media (max-width: 760px), (max-height: 390px) {
+  html[data-faction][data-faction] #win:has(#page > .ypacks.yp27) .tabs { width: 120px !important; flex: 0 0 120px !important; }
+  html[data-faction][data-faction] #win:has(#page > .ypacks.yp27) .tabs > button > span:not(.tico) { font-size: 11px; letter-spacing: 0; }
+  html[data-faction][data-faction] #win:has(#page > .ypacks.yp27) .tabs > button > .tico { display: none; }
+  html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c { grid-template-rows: auto auto minmax(0, 1fr) auto auto !important; padding: 2px 4px 3px !important; }
+  html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .yname { align-self: start; padding-top: 13px; font-size: 11.5px !important; }
+  html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { height: 22px; min-height: 22px !important; }
+  html[data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 + .mut { line-height: 1.15 !important; }
+  html[data-faction][data-faction][data-faction] #win #page:has(> .ypacks.yp27) > .ynote { padding: 1px 8px !important; line-height: 1.15 !important; }
+  html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > :is(.yp-art, .ygem) { grid-row: 1 / span 3; }
+  html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ysub { grid-column: 1 / -1; grid-row: 4; text-align: center; white-space: nowrap !important; }
+  html[data-faction][data-faction][data-faction] #win #page:has(> .ypacks.yp27) { gap: 3px; padding: 3px 5px 3px !important; }
+  html[data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c { grid-template-columns: minmax(40px, 34%) minmax(0, 1fr) !important; }
+}
+
+/* --- 6b. OYUNCU PAZARI: sabit yükseklikte TAM satırlar (880'de 4, 667'de 3; üstten/alttan kırpık satır yok), AL isabet alanı 44 px, kit görünümlü açılır kutular --- */
+html[data-faction][data-faction] #win #page:has(> .pz-filters) > #pzlist { scroll-snap-type: y mandatory; scroll-padding: 0; scrollbar-width: none; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-grid { gap: 3px !important; margin: 0 !important; align-content: start; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card { height: calc((100cqh - 9px) / 4); min-height: 46px !important; box-sizing: border-box; border-width: 1px 8px !important; border-image-width: 7px 9px !important; overflow: visible; scroll-snap-align: start; scroll-snap-stop: normal; margin: 0 !important; grid-template-columns: minmax(0, 1fr) minmax(96px, 21%) auto 52px !important; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm { max-height: 36px; align-content: center; row-gap: 2px; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > :is(.cfs, .subs) { flex: 0 1 auto; max-width: 100%; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-nm > .cfs + .subs { flex: 1 1 0; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-top > .ico { width: 42px !important; height: 42px !important; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot > .btn { position: relative; z-index: 1; height: 44px; align-self: center; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bot > .mut { font-size: 12px; color: #f0e6cc !important; }
+html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-bd .pz-b { color: #d8cba6; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .pz-filters) .pz-sel { -webkit-appearance: none; appearance: none; padding: 0 22px 0 9px; font: 700 11.5px/1 Georgia, 'Source Serif 4', serif; color: #f4e6c4; border: 1px solid #c9a35a; border-radius: 3px; outline: 1px solid #000; outline-offset: 0; box-shadow: inset 0 0 0 1px #000a, inset 0 1px 0 1px #ffffff1f, 0 1px 3px #000c;
+  background: linear-gradient(45deg, transparent 50%, #e7c877 50%) right 11px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, #e7c877 50%) right 6px center / 5px 5px no-repeat, linear-gradient(#232c4a, #10172b 55%, #0a0f1d) !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win #page:has(> .pz-filters) .pz-sel { border-color: #b8663c; background: linear-gradient(45deg, transparent 50%, #f0a070 50%) right 11px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, #f0a070 50%) right 6px center / 5px 5px no-repeat, linear-gradient(#3a1c18, #1d0f0d 55%, #120908) !important; }
+html[data-faction][data-faction][data-faction] #win #page > .pz-filters > .pz-find input { border-color: #c9a35a !important; border-radius: 3px !important; outline: 1px solid #000; box-shadow: inset 0 0 0 1px #000a, inset 0 3px 7px #000c !important; font-style: italic; }
+html[data-faction="ocak"][data-faction][data-faction] #win #page > .pz-filters > .pz-find input { border-color: #b8663c !important; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.k24[data-faction][data-faction][data-faction] #win #page > .pz-filters ~ #pzlist .pz-card { height: calc((100cqh - 6px) / 3); }
+  html[data-faction][data-faction][data-faction] #win #page:has(> .pz-filters) .pz-sel { padding: 0 19px 0 5px; font-size: 11px; }
+}
+
+/* --- 9b. PROMOSYON KODU: odak (koyu perde), dengeli açıklama satırları, ikincil düğme aynı çerçeve ailesinde --- */
+html[data-faction][data-faction][data-faction] #modal:has(#promo) { background: rgba(3, 5, 10, .72) !important; }
+html[data-faction][data-faction][data-faction] #modal .box:has(#promo) .in > p.mut { text-wrap: balance; }
+html[data-faction][data-faction][data-faction] #modal .box:has(#promo) #promo::placeholder { letter-spacing: .04em; color: #d2c6a6; font-style: italic; text-transform: none; }
+html.v13.p35[data-faction][data-faction][data-faction] #modal#modal .box:has(#promo) .mbtns .btn:not(.green) { border-image: var(--v13-buton-birincil) 50% 88 fill / 23px 20px stretch !important; filter: saturate(.18) brightness(.82); color: #efe6d0 !important; }
+
+/* --- 4b. TÜCCAR HALVOR: büyük kit çerçeveli portre, tek satır sekme etiketi, ürün simgeleri koyu eşya yuvasında --- */
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-head { border: 0 !important; border-image: none !important; padding: 0 6px 0 0 !important; gap: 8px; align-items: center; background: linear-gradient(90deg, rgba(212, 175, 90, .13), rgba(0, 0, 0, .28) 60%) !important; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(212, 175, 90, .28); }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { width: 58px !important; height: 58px !important; border: 2px solid #d2aa55; border-radius: 5px; outline: 1px solid #000; box-shadow: 0 0 0 2px #3a2a12, inset 0 0 6px #000, 0 2px 5px #000c; background: #151a26; }
+html.k24[data-faction="ocak"][data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { border-color: #b8663c; box-shadow: 0 0 0 2px #2a1410, inset 0 0 6px #000, 0 2px 5px #000c; }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-head > .grow > p { font: 400 12px/1.25 Georgia, 'Source Serif 4', serif !important; font-style: normal !important; color: #f3e8cc; }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .sub.pz-sub { grid-template-columns: 1.45fr 1fr; }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .sub.pz-sub > button { white-space: nowrap; font-size: 11px; letter-spacing: 0; overflow: hidden; }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-card .pz-top > .ico { width: 42px !important; height: 42px !important; box-sizing: border-box; padding: 3px; border: 1px solid color-mix(in srgb, var(--gc, #b9c0c8) 75%, #000); border-radius: 4px; outline: 1px solid #000; background: radial-gradient(circle at 50% 38%, #2c3346, #0c0f18 78%) !important; box-shadow: inset 0 0 8px #000c, 0 1px 3px #000a; color: var(--gc, #d9c9a8); display: grid; place-items: center; overflow: hidden; }
+html.k24[data-faction="ocak"][data-faction][data-faction] #win .tc-sol .pz-card .pz-top > .ico { background: radial-gradient(circle at 50% 38%, #3a2622, #120b0a 78%) !important; }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-card .pz-top > .ico > :is(svg, img) { width: 100% !important; height: 100% !important; object-fit: contain; background: none !important; }
+html[data-faction][data-faction][data-faction] #win .tc-sol > p.mut { font-size: 11.5px; line-height: 1.22; color: #e6dcc0 !important; }
+html[data-faction][data-faction][data-faction] #win .tc-canta > .ivg > .ivc > small { font-size: 11px !important; line-height: 14px !important; background: linear-gradient(transparent, rgba(0, 0, 0, .82) 35%); padding-top: 2px; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.k24[data-faction][data-faction][data-faction] #win .tc-sol .sub.pz-sub > button .ri { display: none; }
+  html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { width: 56px !important; height: 56px !important; }
+  html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-head > .grow > p { font-size: 11.5px !important; line-height: 1.2 !important; }
+  html[data-faction][data-faction][data-faction] #win .tc-sol > p.mut { font-size: 11px; line-height: 1.15; }
+}
+html[data-faction][data-faction][data-faction] #win .tc-sol { gap: 3px; overflow: hidden; }
+html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-grid { gap: 3px !important; }
+@media (max-width: 760px), (max-height: 390px) {
+  html[data-faction][data-faction][data-faction] #win .tc-sol { gap: 2px; }
+  html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-grid { gap: 2px !important; }
+  html.k24[data-faction][data-faction][data-faction] #win .tc-sol .pz-head .pz-bigpor { width: 56px !important; height: 54px !important; }
+}
