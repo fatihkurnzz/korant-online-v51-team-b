@@ -131,7 +131,7 @@ html[data-faction][data-faction] #win.icm-var[data-icm="maden"] .icm-maden .icm-
 
 /* ================= 4. Kader Çarkı (#win:has(.g2-cark)) ================= */
 html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header { padding-right: 50px !important; gap: 6px; }
-html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > h2 { position: relative !important; left: auto !important; top: auto !important; transform: none !important; translate: none !important; margin: 0 0 0 6px !important; flex: none; }
+/* (T3b: başlık plakası artık öbür pencereler gibi ortada; eski "solda" kuralı kaldırıldı) */
 html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres { flex: 1 1 0; min-width: 0; justify-content: flex-end; overflow: visible !important; margin: 0 !important; position: static !important; width: auto !important; }
 html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span { flex: none; }
 html[data-faction][data-faction] #win#win:has(.g2-cark) #page { padding: 4px 8px 5px !important; overflow: hidden !important; display: flex; flex-direction: column; }
@@ -389,3 +389,116 @@ html[data-faction][data-faction] #win#win #page > .dmw { margin-bottom: 10px; }
 html[data-faction][data-faction] #win#win #page > .dmw .dmap .mpin-g[data-zone="3"] .mlab { transform: translate(-46px, 0); }
 html[data-faction][data-faction] #win#win #page > .dmw .dmap .mpin-g[data-zone="1"] .mlab { transform: translate(-16px, 0); }
 html[data-faction][data-faction] #win#win #page > .dmw .dmap .mpin-g[data-zone="2"] .mlab { transform: translate(10px, 0); }
+
+/* ######################## ÜÇÜNCÜ TUR · 2. OTURUM (06.12) ######################## */
+/* ---- T3b · Diyar Haritası: iğne dokunma alanı. Saydam isabet dairesi büyük (g kutusunun ortası = iğne ortası, etiket kaydırılsa da),
+        isabet ise iğne ortalı baklava (köşegen yarısı 54 birim ≈ 24-31 px): komşu iğneler birbirinin 44 px'lik eksenlerini kesmez ---- */
+html[data-faction] #win #page > .dmw .dmap .mpin-g .mhit { r: 170px; clip-path: polygon(50% calc(50% - 54px), calc(50% + 54px) 50%, 50% calc(50% + 54px), calc(50% - 54px) 50%) fill-box; }
+/* bölge kartları yatay kaydırmalı: sağ kenarda soluk geçiş = "devamı var" ipucu (yarım kart kesik görünmesin) */
+html[data-faction][data-faction] #win#win #page > .dmw > .dmr.zcards { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 42px), #0000); mask-image: linear-gradient(90deg, #000 calc(100% - 42px), #0000); }
+/* bölge kartı doğal yüksekliğinde (boş ara satır yok) → harita o kadar büyür */
+html[data-faction][data-faction] #win#win #page > .dmw > .dmr.zcards { align-items: stretch; height: auto !important; min-height: 0 !important; max-height: none !important; }
+html[data-faction][data-faction] #win#win #page > .dmw > .dmr.zcards > .zcard { align-content: space-between; height: auto !important; min-height: 0 !important; row-gap: 2px; }
+
+/* ---- T3b · Modal ekranlarım (Balık Tut, Çevrimiçi Ödüller, Diyarın Hâli): pencere arkası daha az karartılır (sahne okunur) ---- */
+html[data-faction] #modal:has(> .box:is(.blkw, .onl, .wx)) { background: radial-gradient(ellipse at 50% 45%, #0000004d, #0000008c) !important; }
+/* ---- T3b · Balık Tut: ikincil eylemler (Defter, Tüccar'a Sat, olta yükseltme) ortak kit ikincil düğmesi; 44 px korunur ---- */
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn { background: none !important; box-shadow: none !important; border-radius: 0 !important; border: solid transparent !important; border-width: 0 16px !important; border-image: var(--v13-buton-ikincil) 50% 60 fill / 22px 16px stretch !important; color: #f3e6c4 !important; text-shadow: 0 1px 2px #000; padding-inline: 2px !important; }
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn:disabled, html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn.off { border-image-source: var(--v13-buton-devre-disi) !important; color: #c9bfa8 !important; }
+html[data-faction][data-faction] #modal .box.blkw .blk-bag { border-color: #c9a45a88; background: #00000073; box-shadow: inset 0 0 8px #000; }
+html[data-faction="ocak"][data-faction] #modal .box.blkw .blk-bag { border-color: #a8553a88; }
+
+/* ---- T3b · Takvim · Yedi Gün: her ödül kendi yuvasında (ortak kit boş yuva zemini; simge üstte büyük, adet sağ alt köşede);
+        7. gün büyük ödül yuvaları daha iri ---- */
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc { gap: 3px; padding: 4px 4px 5px !important; justify-content: space-evenly; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kr { gap: 5px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd { position: relative; display: grid; place-items: center; width: 42px; height: 42px; box-sizing: border-box; padding: 0 0 7px; border-radius: 3px;
+  background: var(--u-se) center / 100% 100% no-repeat, #0008; box-shadow: inset 0 0 0 1px #c9a45a66, 0 1px 3px #000a; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd :is(.ri, svg, img) { width: 25px !important; height: 25px !important; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > b { position: absolute; right: 3px; bottom: 2px; font: 700 11.5px/1 Inter, Georgia, serif; color: #fff6e0; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd { width: 48px; height: 46px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child { width: 58px; box-shadow: inset 0 0 0 1px #ffd36a, 0 0 8px #ffd36a66; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child :is(.ri, svg, img) { width: 30px !important; height: 30px !important; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > b { left: 0; right: 0; text-align: center; color: #9fd0ff; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc { padding: 3px 4px 4px !important; gap: 2px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd { height: 42px; }
+html[data-faction][data-faction] #win#win .calx-n7 > .hint { padding-block: 2px !important; line-height: 1.22 !important; }
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd { width: 39px; height: 38px; padding-bottom: 6px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd :is(.ri, svg, img) { width: 22px !important; height: 22px !important; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd { width: 44px; height: 38px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child { width: 54px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child :is(.ri, svg, img) { width: 26px !important; height: 26px !important; }
+}
+html[data-faction][data-faction] #win#win .calx-n7 > .row > .btn { min-width: 116px; padding-inline: 10px !important; letter-spacing: .03em; white-space: nowrap; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row { gap: 6px; padding-inline: 6px !important; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .grow { flex: 1 1 auto; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .chips { gap: 3px; overflow: visible; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .chip { font: 600 11.5px/1 Inter, Georgia, serif; padding: 3px 5px; gap: 3px; }
+html[data-faction][data-faction] #win#win .calx-n7 > .row .med { width: 32px !important; height: 32px !important; }
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #win#win .calx-n7 > .row > .btn { min-width: 0; padding-inline: 4px !important; letter-spacing: .01em; }
+  html[data-faction][data-faction] #win#win .calx-n7 > .row .chip { font-size: 11px; padding-inline: 4px; }
+}
+
+/* ---- T3b · Diyarın Hâli: düğmeler kit rolleri (Diyar Haritası birincil, Otağ ikincil), yan madalyonlar kalktı;
+        kaydırılan sütunların alt kenarında soluk geçiş (yarım satır "devamı var" okunur); dar ekranda tahmin notu tek satır ---- */
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns::before, html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns::after { content: none !important; display: none !important; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns { gap: 14px; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns > .btn { background: none !important; box-shadow: none !important; border-radius: 0 !important; border: solid transparent !important; border-width: 0 16px !important; border-image: var(--v13-buton-ikincil) 50% 60 fill / 22px 16px stretch !important; color: #f3e6c4 !important; text-shadow: 0 1px 2px #000; padding-inline: 8px !important; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns > .btn:first-child { border-width: 0 22px !important; border-image: var(--v13-buton-birincil) 50% 88 fill / 22px 22px stretch !important; color: #fff4d8 !important; }
+html[data-faction][data-faction] #modal .box.wx .wxg > div { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), #0000); mask-image: linear-gradient(#000 calc(100% - 22px), #0000); padding-bottom: 14px; }
+html[data-faction][data-faction] #modal .box.wx .wslot > span { color: #e6d9bb !important; }
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #modal .box.wx .wxg { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 8px; }
+  html[data-faction][data-faction] #modal .box.wx .wslot { grid-template-columns: 62px 16px auto minmax(0, 1fr); gap: 4px; padding: 1px 6px !important; }
+  html[data-faction][data-faction] #modal .box.wx .wslot time { font-size: 11px; }
+  html[data-faction][data-faction] #modal .box.wx .wslot > span { white-space: nowrap !important; }
+}
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #modal .box.wx .whead { min-height: 42px; padding-block: 2px; gap: 8px; }
+  html[data-faction][data-faction] #modal .box.wx .whead b { font-size: 16px; white-space: nowrap; letter-spacing: .01em; }
+  html[data-faction][data-faction] #modal .box.wx .whead .wph { width: 32px; height: 32px; }
+}
+
+/* ---- T3b · Çevrimiçi Ödüller: süre başlığı sıra rozetinden ayrık (dar ekranda "51 SAAT" okunmasın); dar ekranda sunucu saati başlığın soluna ---- */
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-c .onx-t { padding-left: 22px; padding-right: 4px; white-space: nowrap; }
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #modal .box.onl.p25b > .mctx { right: auto !important; left: 22px !important; }
+  html[data-faction][data-faction] #modal .box.onl.p25b .onx-c .onx-t { padding-left: 26px; font-size: 14px; }
+}
+
+/* ---- T3b · Kader Çarkı: başlık plakası ortada (öbür pencerelerle aynı bant yüksekliği; kazanılan yer kartlara), parça sayaçları büyük ---- */
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span.wx { height: 30px; min-width: 50px; padding: 0 8px 0 5px; gap: 4px; font: 700 13.5px/1 Inter, Georgia, serif; display: inline-flex; align-items: center; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span.wx .ri { width: 19px !important; height: 19px !important; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span.wx .ri svg { width: 17px !important; height: 17px !important; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres { gap: 4px; }
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres { justify-content: flex-start !important; padding-left: 10px; } /* sayaçlar başlığın solunda: ortadaki plakayla çakışmaz */
+@media (max-width: 720px) {
+  html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres { padding-left: 4px; gap: 3px; }
+  html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span.wx { min-width: 0; height: 28px; padding: 0 6px 0 3px; font-size: 12.5px; }
+}
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame > header > .wres > span.wx .ri { margin: 0 !important; flex: none; }
+
+/* ---- T3b · Ana HUD: sohbet kanal sekmesi dokunma kutusu 46 px (alt sınırdaki 1 px komşuya gitmesin);
+        kısa ekranda sekmeler sol rayın "Harita" düğmesinin sağından başlar (dokunma kutuları çakışmaz) ---- */
+html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-tabs > button { height: 46px !important; min-height: 46px !important; border-top-width: 28px !important; margin-top: -28px; }
+@media (max-height: 390px) {
+  html.sehir2[data-sehir2][data-faction] #game #chatbar .cb-tabs { padding-left: 20px !important; }
+}
+
+/* ---- T3b · Şaman Yashka: replik metni şeridin tam genişliğinde (tek satır); yalnız sağ alttaki düğmenin yeri boş bırakılır (shape-outside);
+        sayfa sayacı rozet; portre biraz daha büyük ve baskın ---- */
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-txt { right: 46px !important; width: auto !important; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-txt::before { content: ''; float: right; width: 150px; height: 100%; shape-outside: polygon(0 calc(100% - 50px), 100% calc(100% - 50px), 100% 100%, 0 100%); }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-say { width: auto !important; height: 20px !important; min-width: 34px; padding: 0 9px; display: grid; place-items: center; box-sizing: border-box; border-radius: 10px;
+  background: #0009; box-shadow: inset 0 0 0 1px #c9a45a99; font: 700 11.5px/1 Inter, Georgia, serif; color: #f1e2bd; translate: 0 -5px; }
+html[data-faction][data-faction] #modal .box.dlgbox:has(.dlg-por img[alt*="Yashka"]) .dlg-por { transform: scale(1.1); transform-origin: 45% 100%; }
+
+/* ---- T3b · Maden: geniş ekranda başlık plakası ortada (öbür pencerelerle aynı); dar ekranda solda kalır (sayaçlarla çakışmasın).
+        İlerleme çubuğu sayısı 12 px, çubuk 14 px ---- */
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame > header > h2 { position: absolute !important; left: 50% !important; top: -9px !important; translate: -50% 0 !important; }
+}
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .mn-say { font-size: 12px; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .pbar:has(> .mn-say) { height: 14px !important; min-height: 14px; }

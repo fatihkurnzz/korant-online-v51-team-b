@@ -20,22 +20,24 @@ const TGT = { enemy: 'Tek düşman', enemies: 'Bütün düşmanlar', self: 'Kend
 const ico = S2 => `<span class="yt-ic ${S2.type === 'passive' ? 'pas' : ''}">${skillIcon(S2.id) || svg(S2.type === 'passive' ? 'passive' : S2.anim)}</span>`;
 
 // Düğüm konumu: COLS sütunlu yılan dizilimi (1. satır soldan sağa, 2. satır sağdan sola …); yüzde olarak
-function pos(i, rows) { const r = Math.floor(i / COLS), c0 = i % COLS, c = r % 2 ? COLS - 1 - c0 : c0; return [(c + 0.5) * 100 / COLS, (r + 0.5) * 100 / rows]; }
+function pos(i, rows, cols = COLS) { const r = Math.floor(i / cols), c0 = i % cols, c = r % 2 ? cols - 1 - c0 : c0; return [(c + 0.5) * 100 / cols, (r + 0.5) * 100 / rows]; }
 
 function treeCol(t, ctx) {
   const list = treeSkills(t.key), rows = Math.ceil(list.length / COLS), pts = ctx.own ? (ctx.h.tree[t.key] || 0) : 0;
   const ok = ctx.trees.includes(t.key), own = pathsOf(ctx.cls).find(k => PATHS[k].tree === t.key);
-  const P = list.map((_, i) => pos(i, rows));
-  const lines = list.slice(1).map((s2, i) => { const a = P[i], b = P[i + 1], lit = ctx.own && ctx.open.includes(s2.id); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${lit ? 'lit' : ''}"/>`; }).join('');
+  // B3: dar ekranda (css/b3-g4.css) ağaç iki sütunlu yılan dizilimine geçer → üç ağaç yan yana sığar; iki konum takımı da yazılır (--l2/--t2, .yt-l2)
+  const rows2 = Math.ceil(list.length / 2), P = list.map((_, i) => pos(i, rows)), P2 = list.map((_, i) => pos(i, rows2, 2));
+  const lineSet = Q => list.slice(1).map((s2, i) => { const a = Q[i], b = Q[i + 1], lit = ctx.own && ctx.open.includes(s2.id); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${lit ? 'lit' : ''}"/>`; }).join('');
+  const lines = lineSet(P), lines2 = lineSet(P2);
   const nodes = list.map((s2, i) => {
     const on = ctx.own && ctx.open.includes(s2.id), inL = ctx.own && ctx.h.act.includes(s2.id);
-    return `<button class="yt-n ${on ? 'on' : 'lock'} ${inL ? 'eq' : ''} ${YV.sel === s2.id ? 'sel' : ''} ${s2.type === 'passive' ? 'pas' : ''}" style="left:${P[i][0]}%;top:${P[i][1]}%" data-a="ytSel" data-id="${s2.id}" title="${esc(s2.name)}">${ico(s2)}${on ? '' : `<i class="yt-lk">${svg('lock')}</i>`}<em>${s2.req}</em></button>`;
+    return `<button class="yt-n ${on ? 'on' : 'lock'} ${inL ? 'eq' : ''} ${YV.sel === s2.id ? 'sel' : ''} ${s2.type === 'passive' ? 'pas' : ''}" style="left:${P[i][0]}%;top:${P[i][1]}%;--l2:${P2[i][0]}%;--t2:${P2[i][1]}%" data-a="ytSel" data-id="${s2.id}" title="${esc(s2.name)}">${ico(s2)}${on ? '' : `<i class="yt-lk">${svg('lock')}</i>`}<em>${s2.req}</em></button>`;
   }).join('');
   const can = ctx.own && ok && ctx.free > 0 && pts < TREE_MAX;
   const head = `<div class="yt-th"><span class="yt-ti">${skillIcon(list[0]?.id) || ri('skills')}</span><b>${esc(t.name)}</b><small>${ctx.own ? `${pts}/${TREE_MAX}` : ''}</small></div>`;
   const add = ctx.own ? `<div class="yt-add">${[1, 5].map(n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`).join('')}</div>` : '';
   const lock = !ok && ctx.own ? `<div class="yt-shut">${ri('lock')}<span>${own ? `Yalnız ${esc(PATHS[own].role)} uzmanlığında` : `${PATH.level}. seviyede`}</span></div>` : '';
-  return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}">${head}<div class="yt-map" style="--rows:${rows}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}${lock}</div>${add}</div>`;
+  return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}${lock}</div>${add}</div>`;
 }
 
 function detail(ctx) {

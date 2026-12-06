@@ -22,7 +22,7 @@ ACT.meydan = d => {
   if (locked('arena')) return toast(`Meydan: ${lockNote('arena')}`);
   MZ.tab = d?.tab || MZ.tab;
   openWin({ title: 'Meydan', tab: MZ.tab, onTab: t => { MZ.tab = t; },
-    tabs: [{ id: 'fight', label: 'Savaş', small: 'Rakip seç', icon: 'arena' }, { id: 'feud', label: 'Kan Davası', small: 'Seni yenenler', icon: 'sword' }, { id: 'def', label: 'Savunma', small: 'Karakterin savunur', icon: 'shield' },
+    tabs: [{ id: 'fight', label: 'Savaş', small: 'Rakip seç', icon: 'arena' }, { id: 'feud', label: 'Kan Davası', small: 'Seni yenenler', icon: 'sword' }, { id: 'def', label: 'Savunma', small: 'Savunma dizilişi', icon: 'shield' },
       { id: 'shop', label: 'Meydan Marketi', small: 'Şan ile', icon: 'market' }, { id: 'san', label: 'Şan Dükkânı', small: 'Kalıcı bonus', icon: 'san', off: locked('hall') }],
     load: t => (t === 'fight' ? run('arena.list') : t === 'feud' ? run('feud.list') : null),
     render: t => `<div class="mz mz-${t}">${t === 'feud' ? feudPage() : t === 'def' ? defPage() : t === 'shop' ? shopPage() : t === 'san' ? sanPage() : fightPage()}</div>` });

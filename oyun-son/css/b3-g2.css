@@ -798,3 +798,109 @@ html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .z
 html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub { flex-wrap: wrap !important; white-space: normal !important; overflow: visible !important; gap: 0 10px !important; font-size: 11.5px !important; }
 html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub > span { overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }
 html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > .kstars { background-size: contain !important; background-position: 50% 50% !important; background-repeat: no-repeat !important; z-index: 2 !important; }
+
+/* ######################## ÜÇÜNCÜ TUR — devam (G2, 06.12 Batu) ######################## */
+/* ---- 7d) Kristal Nöbeti: pencere ekranı doldurur (referans: geniş pencere), sandık koşul yazısı geri görünür (metin gizleme yok),
+   kayıtsızken orta kartta "Sıradaki nöbet" plakası (kayıt yalnız kayıt evresinde açılır; ui-nobet.js) ---- */
+html[data-faction][data-faction][data-faction] #win.derli .frame:has(#page > .nb) { width: min(860px, calc(100vw - 14px)) !important; height: calc(var(--lh, 100vh) - 8px) !important; max-width: none !important; max-height: none !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-ch small { display: block !important; font: italic 500 11px/1.15 "Source Serif 4", Georgia, serif !important; color: #d8ccb0 !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira {
+  order: 3; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 10px; row-gap: 0; width: 100%; box-sizing: border-box; margin-top: 2px; padding: 4px 10px; min-height: 44px;
+  background: linear-gradient(180deg, rgba(30, 44, 74, .92), rgba(12, 18, 32, .94)); border: 1px solid #c9a45a; border-radius: 4px; box-shadow: inset 0 0 0 1px #000a, 0 0 8px #c9a45a44;
+}
+html[data-faction="ocak"][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira { background: linear-gradient(180deg, rgba(70, 30, 20, .92), rgba(30, 12, 9, .94)); border-color: #c9774a; box-shadow: inset 0 0 0 1px #000a, 0 0 8px #d0603a44; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small { grid-column: 1; font: 700 11.5px/1.1 "Source Serif 4", Georgia, serif !important; letter-spacing: 0 !important; color: #e9dcc0 !important; white-space: nowrap; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira b { grid-column: 2; grid-row: 1 / 3; font: 900 22px/1 Cinzel, Georgia, serif !important; color: #f6d98a !important; -webkit-text-fill-color: #f6d98a !important; text-shadow: 0 1px 2px #000 !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira em { grid-column: 1; font: italic 500 11px/1.15 "Source Serif 4", Georgia, serif !important; color: #d8ccb0 !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > p.mut:has(+ .nb-sira) { min-height: 0 !important; order: 3 !important; font: 600 12px/1.2 "Source Serif 4", Georgia, serif !important; color: #f1e2c0 !important; }
+html[data-faction][data-faction][data-faction] #win.derli .frame:has(#page > .nb) { top: 50% !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira { grid-template-columns: minmax(0, 1fr) auto; text-align: left; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small { white-space: normal; min-width: 0; }
+html.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira { column-gap: 6px; padding: 3px 7px; }
+html.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small { font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira b { font-size: 18px !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win #page .nb > .nb-head { background: linear-gradient(90deg, #160806 0%, #2a0f0a 55%, #1a0c0a 100%) !important; border-color: #c9774a88 !important; }
+/* ---- 2d) VS 667: dalgalar ve eylemler tek satır (kartlara ~45 px yer açılır; Saldırı satırı kırpılmaz), dalga yazısı akar ve kesilmez ---- */
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt { flex-wrap: nowrap !important; align-items: center !important; gap: 5px !important; padding: 4px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wvs { flex: 1 1 0 !important; min-width: 0 !important; overflow: visible !important; gap: 4px !important; align-items: stretch !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv { flex: 1 1 0 !important; min-width: 0 !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding: 2px 5px !important; align-items: center !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv b { display: block !important; margin: 0 !important; font-size: 11px !important; line-height: 1.05 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv small { display: block !important; font-size: 11px !important; line-height: 1.04 !important; text-wrap: pretty; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .btn.vs2-b2 { min-width: 44px !important; padding: 0 1px !important; border-width: 4px 9px !important; font-size: 12px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .btn.vs2-b1 { min-width: 104px !important; border-width: 5px 14px !important; font-size: 14px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside { padding-top: 12px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv { flex: 1 1 auto !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv > span { display: block !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv b { display: inline !important; margin-right: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv small { display: inline !important; }
+/* VS kahraman: referanstaki bel üstü kadraja yaklaşmak için tam boy çizim kartın içinde yakınlaştırılır (kart taşmayı kırpar; yeni görsel yok) */
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img { transform: scale(1.5) !important; transform-origin: 50% 8% !important; }
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a { overflow: clip !important; }
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a::after { z-index: 3 !important; pointer-events: none !important; }
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img { clip-path: inset(0 0 9% 0); }
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img { clip-path: inset(0 0 31% 11%) !important; }
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img { transform: scale(1.8) !important; transform-origin: 46% 10% !important; clip-path: inset(0 0 40% 14%) !important; }
+/* ---- 3d) Savaş HUD: çıkış = halk kitinin kapatma düğmesi (--k-close), dalga sayacı = HUD ad plakası (--k-pill); 667'de temel saldırı yuvası 44×44 isabet ---- */
+html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bctl #bexit { background: var(--k-close) center / 100% 100% no-repeat !important; border: 0 !important; box-shadow: 0 2px 5px #000a !important; border-radius: 0 !important; color: transparent !important; }
+html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bctl #bexit::before, html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bctl #bexit::after { background: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bwave { min-width: 132px !important; height: 30px !important; padding: 0 20px !important; justify-content: center !important; background: var(--k-pill) center / 100% 100% no-repeat !important; border: 0 !important; border-image: none !important; box-shadow: none !important; filter: drop-shadow(0 2px 3px #000c); }
+html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bwave .bw-big { font: 700 13px/1 Cinzel, Georgia, serif !important; letter-spacing: .1em !important; color: #f6e3ae !important; text-shadow: 0 1px 2px #000 !important; }
+html.narrow[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #skills .yrow { gap: 5px !important; }
+html.narrow[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #skills { left: calc((100% - 178px) / 2) !important; }
+html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bwave { min-width: 0 !important; padding: 0 16px !important; box-sizing: border-box !important; }
+html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bctl { transform: translateX(8px) !important; }
+/* ---- 8d) Taş Yemini: pencere ekranı doldurur (üstte boş bant kalmaz), heykel nişi yüksek ---- */
+html[data-faction][data-faction][data-faction] #win.derli .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) { width: min(860px, calc(100vw - 14px)) !important; height: calc(var(--lh, 100vh) - 8px) !important; max-width: none !important; max-height: none !important; top: 50% !important; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .mon) { padding-top: 12px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon { grid-template-columns: 210px minmax(0, 1fr) !important; gap: 16px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig .pt.full { height: 176px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .statue { margin-top: 26px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .minfo { justify-content: center !important; gap: 12px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .minfo .kv > div { min-height: 50px !important; font-size: 15px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .minfo .kv > div small { font-size: 12px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .minfo > p.mut { font-size: 12.5px !important; }
+/* ---- 4d) Bölgeler: gizlenmiş yazılar geri (metin gizleme yok). Gövde (.wbody) konum bağlamı olduğundan position:fixed ona göre
+   konumlanır: "Bir aşamaya dokun…" ipucu sol sekme sütununun boş altına kart olarak oturur; bölge açıklaması akışta, kısaltılmaz ---- */
+html[data-faction][data-faction][data-faction] #win .zbg > p.mut { display: block !important; -webkit-line-clamp: none !important; overflow: visible !important; max-width: none !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) .zbg > p.mut:last-child {
+  display: block !important; position: fixed !important; left: 4px !important; bottom: 6px !important; top: auto !important; width: 160px !important; z-index: 3 !important; margin: 0 !important; box-sizing: border-box !important;
+  padding: 4px 6px !important; font: 600 11.5px/1.3 'Source Serif 4', Georgia, serif !important; color: #e9dfc6 !important; text-shadow: 0 1px 2px #000 !important;
+  background: none !important; border: 8px solid transparent !important; border-image: var(--k-card) 48 fill / 8px stretch !important;
+}
+html[data-faction="ocak"][data-faction][data-faction] #win .frame:has(nav.tabs) .zbg > p.mut:last-child { border-image-source: var(--k-card2, var(--k-card)) !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) .zbg > p.mut:last-child { width: 128px !important; padding: 2px 3px !important; font-size: 11px !important; line-height: 1.2 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page:has(> .zbg) { overflow: hidden auto !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > p.mut:not(:last-child) { display: block !important; font-size: 11.5px !important; line-height: 1.2 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 46px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg > .stg { max-height: none !important; overflow: visible !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .zbg { min-height: 0 !important; padding-bottom: 8px !important; }
+/* ---- 5d) Zindanlar: gizlenen/kısaltılan metinler geri. Genel bilgi cümlesi sol sekme sütununun boş altına kit kartı (fixed → .wbody bağlamı),
+   haftanın düzeni etkisi 667'de de görünür, kart açıklamaları kısaltılmaz (sahne şeridi gerekirse incelir) ---- */
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #page:has(> .zgrid) > .hint {
+  display: block !important; position: fixed !important; left: 4px !important; bottom: 6px !important; top: auto !important; width: 160px !important; z-index: 3 !important; margin: 0 !important; box-sizing: border-box !important;
+  padding: 4px 6px !important; font: 600 11.5px/1.3 'Source Serif 4', Georgia, serif !important; color: #e9dfc6 !important; text-shadow: 0 1px 2px #000 !important;
+  background: none !important; border: 8px solid transparent !important; border-image: var(--k-card) 48 fill / 8px stretch !important; box-shadow: none !important;
+}
+html[data-faction="ocak"][data-faction][data-faction] #win .frame:has(nav.tabs) #page:has(> .zgrid) > .hint { border-image-source: var(--k-card2, var(--k-card)) !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #page:has(> .zgrid) > .hint { width: 128px !important; padding: 2px 3px !important; font-size: 11px !important; line-height: 1.22 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > .mut { display: block !important; grid-row: 3 !important; grid-column: 1 / -1 !important; white-space: normal !important; overflow: visible !important; font-size: 11px !important; line-height: 1.15 !important; }
+html[data-faction][data-faction][data-faction] #win #page:has(> .zgrid) > .pv-mod > .grow > .mut { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zbody > p { display: block !important; -webkit-line-clamp: none !important; overflow: visible !important; }
+html[data-faction][data-faction][data-faction] #win #page > .zgrid > .zcard > .zscene { flex: 1 1 26px !important; min-height: 22px !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #page:has(> .zgrid) > .hint { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; height: auto !important; max-height: none !important; -webkit-line-clamp: none !important; }
+/* ---- 6d) Dünya Baskını: "Baskın ve Köz kuralları" açılır kutusu sol sekme sütununun boş altına kit kartı olarak oturur (ilk görünüm alt kenarda
+   yarım satırla bitmez; açılınca kart içinde kaydırılır); 667'de Açık / Bugün çipleri Saldır düğmesinin üstünde tek satır ---- */
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info {
+  position: fixed !important; left: 4px !important; bottom: 6px !important; top: auto !important; width: 160px !important; max-height: 150px !important; overflow: hidden auto !important; z-index: 3 !important; margin: 0 !important; box-sizing: border-box !important;
+  padding: 0 6px 2px !important; background: none !important; border: 8px solid transparent !important; border-image: var(--k-card) 48 fill / 8px stretch !important; scrollbar-width: thin; scrollbar-color: #a8843f #0006;
+}
+html[data-faction="ocak"][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info { border-image-source: var(--k-card2, var(--k-card)) !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info[open] { max-height: calc(100% - 238px) !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info > summary { font-size: 12px !important; line-height: 1.15 !important; }
+html[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info > p { font-size: 11.5px !important; line-height: 1.25 !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info { width: 128px !important; padding: 0 3px 2px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .frame:has(nav.tabs) #bkCard .bk-info > p { font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem { flex-direction: column !important; align-items: stretch !important; gap: 3px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips { flex-direction: row !important; justify-content: center !important; align-items: center !important; gap: 4px !important; }
+html[data-faction][data-faction][data-faction] #win #bkCard > .bk-body > h4 { margin-top: 22px !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-pt, html[data-faction][data-faction][data-faction] #win #page .nb > .nb-ch + .nb-foot { margin-top: 22px !important; }

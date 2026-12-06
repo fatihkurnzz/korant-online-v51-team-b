@@ -153,7 +153,7 @@ function rulerHtml(v) {
   const head = p23On() ? (R ? `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction, `<button class="oface" data-a="pcard" data-id="${esc(R.id)}">${faceImg({ av: R.av, faction: v.faction, title: 'ruler' }, 'lg')}</button>`)}
       <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`
-    : `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction)}<div><h3>Taht boş</h3><p>Taht boş · pazartesi 00:00'da seçilen oturur.</p><p class="mut">Geçen hafta kimse seçilmedi.</p></div></div>`)
+    : `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction)}<div><h3>Taht boş</h3><p>Pazartesi 00:00'da seçilen oturur.</p><p class="mut">Geçen hafta kimse seçilmedi.</p></div></div>`)
     : R ? `<div class="okart" style="--fc:${fcol(v.faction)}"><button class="oface" data-a="pcard" data-id="${esc(R.id)}">${faceImg({ av: R.av, faction: v.faction, title: 'ruler' }, 'lg')}</button>
       <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`

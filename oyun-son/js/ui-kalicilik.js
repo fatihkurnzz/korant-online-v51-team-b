@@ -227,7 +227,7 @@ function cal7Html() {
   const n = S.cal.n7.n, done = n >= CAL7.length, ready = cal7Ready(S, now());
   return `<div class="hint"><b>Hoş geldin takvimi:</b> her gün bir ödül, yedi ödülle tamamlanır. Gün kaçırırsan sıfırlanmaz; kaldığın günden devam edersin.</div>
     <div class="cal7">${CAL7.map((drops, i) => `<button class="kc ${i < n ? 'got' : i === n && ready ? 'now' : ''} ${i === CAL7.length - 1 ? 'big' : ''}" data-a="calInfo" data-k="n7" data-i="${i}"><small>${i + 1}. gün</small><span class="kr">${drops.map(dropMini).join('')}</span>${i < n ? '<em>Alındı</em>' : ''}</button>`).join('')}</div>
-    ${done ? '<p class="mut">Yedi ödülün hepsini aldın. Aylık takvim her gün yeni bir ödül verir.</p>' : `<div class="row">${med('gift', 'gold')}<div class="grow"><b>${n + 1}. gün ödülü</b><div class="chips">${CAL7[n].map(dropChip).join('')}</div></div><button class="btn green" data-a="calClaim" data-k="n7" ${ready ? '' : 'disabled'}>${ready ? 'Al' : `${clockText(nextDayAt(now()) - now())} sonra`}</button></div>`}`;
+    ${done ? '<p class="mut">Yedi ödülün hepsini aldın. Aylık takvim her gün yeni bir ödül verir.</p>' : `<div class="row">${med('gift', 'gold')}<div class="grow"><b>${n + 1}. gün ödülü</b><div class="chips">${CAL7[n].map(dropChip).join('')}</div></div><button class="btn green" data-a="calClaim" data-k="n7" ${ready ? '' : 'disabled'}>${ready ? 'Ödülü Al' : `${clockText(nextDayAt(now()) - now())} sonra`}</button></div>`}`;
 }
 function cal28Html() {
   const t = now(), i = monthDay(t), got = monthGot(S, t), ready = cal28Ready(S, t);

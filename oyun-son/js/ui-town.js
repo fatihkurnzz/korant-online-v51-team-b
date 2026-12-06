@@ -318,8 +318,10 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
     const gift = m => m.give.length || m.item, subj = m => { const t = m.from ? String(m.text || '') : String(trText(m.text || '')); return t.length > 54 ? t.slice(0, 53) + '…' : t; }; // sistem postası kırpılmadan önce çevrilir (kırpılmış metin sözlükte bulunmaz); oyuncu postasına dokunulmaz
     const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
-    const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button><span class="mlx-when">${open.from ? `${esc(fromLine(open))} · ` : ''}${esc(when(open))}</span></header>
-      <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><p>${esc(open.text)}</p>
+    // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
+    const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : 'Sistem postası');
+    const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button></header>
+      <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><div class="mlx-ph"><b>${tur(open)}</b><small>${open.from ? `Gönderen: ${esc(fromLine(open))} · ` : ''}${esc(when(open))}</small></div><p>${esc(open.text)}</p>
       ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(lootChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
       <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
     const ekli = D.mail.filter(gift).length;

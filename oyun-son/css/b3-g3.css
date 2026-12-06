@@ -385,3 +385,183 @@ html.narrow[data-faction] #win .mz-san .mz-pips i { width:8px; height:8px; } htm
 html.narrow[data-faction] #win .mz-san .mz-hv { font-size:11.5px; }
 html[data-faction="ocak"].k24 #win .mz-san .mz-hc.def .mz-hi .med { filter:grayscale(1) sepia(1) hue-rotate(-18deg) saturate(2.4) brightness(.95) drop-shadow(0 0 8px color-mix(in srgb, var(--g3gem) 60%, transparent)); }
 html.narrow[data-faction] #win .mz-san .btn.mz-hup { border-width:7px 10px !important; border-image-width:7px 10px !important; line-height:1.15; height:46px; }
+
+/* ================= ÜÇÜNCÜ TUR · devam (Batu, 06.12) ================= */
+/* ---- Ortak: grubun çerçeveli (derli) pencereleri HUD payı bırakmadan dikeyde ortalı ve yüksekliğe yayılır (üstteki boş siyah şerit kalkar; liste alanı büyür) ---- */
+html[data-faction] #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) { --wc-hud: 0px !important; }
+html[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame {
+  --wc-w: min(calc(var(--lw) * .9), 940px) !important; --wc-h: min(calc(var(--lh) - 22px), 620px) !important; top: calc(50% + 6px) !important; }
+html.narrow[data-faction]:not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame { --wc-w: calc(var(--lw) * .96) !important; --wc-h: calc(var(--lh) - 18px) !important; top: calc(50% + 6px) !important; }
+/* ---- Sıralama: açıklama satırı geniş ekranda süzgeçlerin yanında; liste kendi içinde kayar ve yalnız TAM satır gösterir (880×406'da 5, 667×375'te 4 satır; yarım satır kalmaz); portre 36 px, satır bilgisi 13 px ---- */
+html[data-faction] #win #page:has(> .board.faces) { display:grid; grid-template-columns:auto minmax(0, 1fr); align-content:start; column-gap:12px; row-gap:6px; padding-bottom:4px; }
+html[data-faction] #win #page:has(> .board.faces) > .rk-bar { grid-column:1; min-width:0; } html[data-faction] #win #page:has(> .board.faces) > .rk-bar > .rk-sp { display:none; }
+html[data-faction] #win #page:has(> .board.faces) > p.mut { grid-column:2; align-self:center; margin:0 !important; font:400 11.5px/1.3 'Source Serif 4', Georgia, serif; color:#ddd2b6 !important; }
+html[data-faction] #win #page > .board.faces { grid-column:1 / -1; max-height:calc(5 * 47px - 3px); overflow-y:auto; overscroll-behavior:contain; margin:0; }
+html[data-faction] #win .board.faces > button { height:44px; min-height:44px; box-sizing:border-box; }
+html[data-faction] #win .board.faces > button :is(img.pt, .avf) { width:36px !important; height:36px !important; }
+html[data-faction] #win .board.faces > button > span:last-child { font-size:13px !important; }
+html.narrow[data-faction] #win #page:has(> .board.faces) > p.mut { grid-column:1 / -1; }
+html.narrow[data-faction] #win #page > .board.faces { max-height:calc(4 * 47px - 3px); }
+html.narrow[data-faction] #win .board.faces > button > span:last-child { font-size:12px !important; }
+/* ---- Kral Otağı: oy çipi tek satır (ikinci aday satırı diğerleriyle aynı yükseklikte); 667×375'te üç aday satırı ilk görünümde tam; göz düğmesi sağ üstte kapatmanın yanında ---- */
+html[data-faction] #win .row.cand .p23-oy { white-space:nowrap; }
+html[data-faction] #win .row.cand > .grow > b { white-space:nowrap; }
+html[data-faction] #win .row.cand { height:48px; box-sizing:border-box; }
+html[data-faction] #win .row.cand .cslo { margin-top:1px; }
+html[data-faction] #win .row.cand { grid-template-columns:34px minmax(0,1fr) auto; gap:5px; }
+html[data-faction] #win .row.cand > :is(img, .avf) { width:34px !important; height:34px !important; }
+html[data-faction] #win .row.cand > .grow > b { font-size:13px; letter-spacing:0; }
+html[data-faction] #win .row.cand > .btn { min-width:66px; padding-inline:4px; }
+html[data-faction] #win .okart.p23-okart { grid-template-columns:52px minmax(0,1fr); padding:0 6px !important; }
+html[data-faction] #win .okart.p23-okart .p23-taht { width:52px !important; height:52px !important; }
+html[data-faction] #win .p23-okart ~ h3 { margin:2px 0 2px !important; line-height:1.15 !important; }
+html[data-faction] #win.icm-var[data-icm="taht"] .frame > header > .icm-goz { position:absolute !important; right:50px !important; top:2px !important; margin:0 !important; }
+html.narrow[data-faction] #win .okart.p23-okart { grid-template-columns:52px minmax(0,1fr); padding:0 6px !important; }
+html.narrow[data-faction] #win .okart.p23-okart .p23-taht { width:52px !important; height:52px !important; }
+html.narrow[data-faction] #win .okart.p23-okart p { font-size:11.5px !important; line-height:1.2 !important; }
+html.narrow[data-faction] #win .p23-okart ~ h3 { margin:2px 0 2px !important; line-height:1.15 !important; }
+/* ---- Klan: dar ekranda NPC sözü pencerenin arkasında kalıyordu (çerçeve satır içi stille 600 px; .icm kendi yığın bağlamında olduğundan z-index işe yaramıyor).
+   #win'e saydam sağ kenarlık verilerek çerçevenin kapsayıcı bloğu daraltılır (genişlik formülü aynı kalır → 541 px); sahne kenarlık alanına uzatılır; balon sağda kalan sahne şeridine tam sığar ---- */
+html.narrow[data-faction] #win.icm-var[data-icm="klan"]:not(.icm-kapali) { box-sizing:border-box; border-right:110px solid transparent !important; }
+html.narrow[data-faction] #win.icm-var[data-icm="klan"]:not(.icm-kapali) > .icm { right:-110px !important; width:auto !important; }
+html.narrow[data-faction] #win.icm-var[data-icm="klan"]:not(.icm-kapali) .icm .icm-soz { right:6px !important; max-width:104px !important; padding:4px 8px !important; font-size:12px !important; line-height:1.25 !important; }
+/* Klan: sayaç rozeti başlık süsüne yapışmasın (göz düğmesinin soluna, sağa yaslı) */
+html[data-faction] #win.icm-var[data-icm="klan"] .frame > header > .wres { justify-content:flex-end; padding-right:8px; }
+/* ---- Sohbet: satır 48 px (ad ve ⋯ hedefleri satır arasına taşmaz); avatar çerçeveleri tek tip ---- */
+html[data-faction] #win .chat .cm { min-height:48px !important; }
+html[data-faction] #win .chat .chlist { padding-top:2px; }
+html[data-faction] #win .chat .cm .cav img { width:36px !important; height:36px !important; border-radius:4px; border:1px solid color-mix(in srgb, var(--g3b) 70%, #000) !important; box-shadow:0 0 0 1px #000, 0 2px 4px #000a !important; outline:0 !important; object-fit:cover; }
+/* ---- Posta: parşömenin tepesinde tür başlığı + gönderen/tarih satırı; ekler simgeli kart (çip değil); boş üst şerit kalktı ---- */
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open > header { display:none; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-paper { padding:8px 14px 10px; border:1px solid #8a6a3a; outline:1px solid #3a2a12; outline-offset:2px; background:radial-gradient(130% 90% at 50% 0%, #f6e9c6, #e3cf9c 62%, #c9ad72); }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-ph { display:grid; justify-items:center; gap:2px; margin:0 0 8px; padding:0 0 6px; border-bottom:1px solid #8a6a3a88; text-align:center; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-ph b { font:900 17px/1.15 Cinzel, Georgia, serif; letter-spacing:1px; text-transform:uppercase; color:#3a230c; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-ph small { font:400 12px/1.2 'Source Serif 4', Georgia, serif; color:#5a3f18; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-seal { margin:0 0 2px 6px; } html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-seal .med { width:30px; height:30px; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att { text-align:center; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .pst-ekler { display:block; margin:0 0 6px; font:800 12px/1 Cinzel, Georgia, serif; letter-spacing:2px; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chips { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:8px; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip { display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:4px; width:88px; min-height:74px; box-sizing:border-box; padding:6px 4px !important; border:1px solid #c9a45a !important; border-radius:6px !important; background:radial-gradient(90% 70% at 50% 25%, color-mix(in srgb, var(--g3gem) 26%, #2a2216), #120d07) !important; box-shadow:inset 0 0 0 1px #000, 0 3px 6px #0008; color:#f6ead0 !important; font:600 12px/1.15 'Source Serif 4', Georgia, serif !important; text-align:center; white-space:normal !important; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip :is(.ri, .ico) { width:34px !important; height:34px !important; margin:0 !important; flex:none; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip :is(.ri, .ico) :is(svg, img) { width:100% !important; height:100% !important; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att > .chips > .ico { width:48px !important; height:48px !important; align-self:center; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-ph b { font-size:14.5px; } html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-ph { margin-bottom:5px; padding-bottom:4px; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip { width:76px; min-height:62px; font-size:11.5px !important; padding:4px 3px !important; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip :is(.ri, .ico) { width:28px !important; height:28px !important; }
+/* grubun çerçeveli pencerelerinde sekme alt yazısı en az 11 px */
+html[data-faction] #win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]), :has(nav.tabs > [data-id="race"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) nav.tabs > button small { font-size:11px !important; line-height:1.2 !important; }
+/* Otağ aday satırı (880'de dar panel): ad + Sv. üst satır, söz ikinci satır, oy çubuğu + "N oy" çipi üçüncü satır; Oy ver sağda */
+html[data-faction] #win .row.cand { grid-template-columns:34px auto minmax(0,1fr) auto auto !important; grid-template-rows:auto auto auto; row-gap:1px; column-gap:5px; align-items:center; }
+html[data-faction] #win .row.cand > .grow { display:contents; }
+html[data-faction] #win .row.cand > :is(img, .avf) { grid-column:1; grid-row:1 / 4; }
+html[data-faction] #win .row.cand > .grow > b { grid-column:2; grid-row:1; min-width:0; }
+html[data-faction] #win .row.cand > .grow > .mut { grid-column:3; grid-row:1; justify-self:start; white-space:nowrap; font-size:11.5px; }
+html[data-faction] #win .row.cand > .grow > .cslo { grid-column:2 / 5; grid-row:2; min-width:0; }
+html[data-faction] #win .row.cand > .grow > .pbar { grid-column:2 / 4; grid-row:3; margin:0 !important; align-self:center; }
+html[data-faction] #win .row.cand > .grow > .p23-oy { grid-column:4; grid-row:3; justify-self:end; margin:0; font-size:11px; line-height:14px; padding:0 5px; }
+html[data-faction] #win .row.cand > :is(.btn, .chip.up) { grid-column:5; grid-row:1 / 4; }
+/* ---- Klan listesi: "Klan kur" simgesi Elentha'da mavi (Kragmir kızılı değil); klan adı girişi kitin gömme girdi kutusu (sohbet girdisiyle aynı varlık); Kur düğmesi 44 px ---- */
+html[data-faction="sancak"] #win[data-scr="klan"] #page > .row > .med:first-child { filter:hue-rotate(205deg) saturate(1.15) brightness(1.05); }
+html[data-faction] #win[data-scr="klan"] .row #cname { border-style:solid !important; border-width:8px 12px !important; border-image:var(--v13-girdi-kutusu) 18 24 fill / 10px 14px stretch !important; border-radius:0 !important; background:none !important; box-shadow:none !important; padding:0 6px !important; color:#efe6d2; caret-color:#f1cf7a; box-sizing:border-box; }
+html[data-faction] #win[data-scr="klan"] #page > .row > .btn[data-a="clanCreate"] { min-height:44px !important; min-width:84px; }
+html[data-faction] #win[data-scr="klan"] #page > .row > .grow > b { font:800 15px/1.2 Cinzel, Georgia, serif; }
+html[data-faction] #win .row.runrow #rslogan { border-style:solid !important; border-width:8px 12px !important; border-image:var(--v13-girdi-kutusu) 18 24 fill / 10px 14px stretch !important; border-radius:0 !important; background:none !important; box-sizing:border-box; color:#efe6d2; }
+/* ---- Profil (tur 3): başlıkta iki yanda halk arması (mevcut G8 amblemi); Güç / Meydan / Başarım tek sırada üç plaka; ekipman iki sıra 7'li büyük yuva (≥44 px, boş yuvada oyma yuva silüeti);
+   ayar düğmesi kapatmadan 8 px ayrık; portredeki fotoğraf düğmesi küçük kalem rozeti (dokunma alanı 44 px kalır); rütbe satırı okunur; Kragmir köşe süsü klan kutusuna binmez ---- */
+html.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl { display:flex; align-items:center; justify-content:center; gap:12px; }
+html.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl::before, html.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl::after { content:'' !important; display:block !important; position:static !important; flex:none; width:30px; height:30px; background:var(--amb-sancak) center / contain no-repeat !important; filter:drop-shadow(0 2px 3px #000c); border:0 !important; transform:none !important; }
+html.p23[data-faction="ocak"] #modal .box.p23p.pq-box h2.pq-ttl::before, html.p23[data-faction="ocak"] #modal .box.p23p.pq-box h2.pq-ttl::after { background-image:var(--amb-ocak) !important; }
+html.p23[data-faction] #modal .box.pq-box .pp-gear { right:56px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-rows { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; }
+html.p23[data-faction] #modal .box.pq-box .pq-rows > div { display:grid; align-content:center; justify-items:center; min-height:44px; box-sizing:border-box; padding:2px 4px; font:400 12px/1.15 'Source Serif 4', Georgia, serif; color:#e6dcc2; border:8px solid transparent !important; border-image:var(--v13-liste-satiri) 18 48 fill / 8px 14px stretch !important; background:none !important; border-radius:0; }
+html.p23[data-faction] #modal .box.pq-box .pq-rows b { display:block; font:800 17px/1.1 Cinzel, Georgia, serif; color:#fff1c9; }
+html.p23[data-faction] #modal .box.pq-box .pq-rk { font-size:12.5px; color:#f0c45a; } html.p23[data-faction] #modal .box.pq-box .pq-rk small { font-size:12px; color:#e6dcc2; }
+html.p23[data-faction] #modal .box.pq-box .pq-eqh { gap:14px; margin-top:2px; } html.p23[data-faction] #modal .box.pq-box .pq-eqh small { font-size:12px; }
+html.p23[data-faction] #modal .box.pq-box .pq-eq { grid-template-columns:repeat(7, 46px); justify-content:center; gap:5px 6px; }
+html.p23[data-faction] #modal .box.pq-box .pq-eq .ico { width:46px !important; height:46px !important; max-width:none; opacity:1 !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile { padding:2px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile small { font-size:11px !important; line-height:1.1 !important; } html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile b { font-size:13.5px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-por .pp-ava { right:0; bottom:0; width:44px; height:44px; padding:0; border:0 !important; background:none !important; box-shadow:none !important; display:grid; place-items:end; }
+html.p23[data-faction] #modal .box.pq-box .pq-por .pp-ava > :not(.pp-lv) { display:none !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-por .pp-ava .pp-lv { position:static; width:24px; height:24px; margin:0 3px 3px 0; font-size:13px; border:1px solid #c9a45a; background:#0b0d12e6; color:#f1d58a; box-shadow:0 1px 3px #000; }
+html.p23[data-faction] #modal .box.pq-box .pq-kl:not(:has(svg:not(.ri svg))) > .ri { display:none; }
+html.p23[data-faction] #modal .box.pq-box .pq-kl:not(:has(svg:not(.ri svg)))::before { content:''; width:22px; height:22px; flex:none; background:var(--amb-sancak) center / contain no-repeat; filter:drop-shadow(0 1px 2px #000); }
+html.p23[data-faction="ocak"] #modal .box.pq-box .pq-kl:not(:has(svg:not(.ri svg)))::before { background-image:var(--amb-ocak); }
+html.p23[data-faction] #modal .box.p23p.pq-box { padding-bottom:16px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-acts .btn[data-a="pfGo"][data-to="party"] { border-image-source:var(--k-btn1) !important; color:#fff6e0 !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-eq { grid-template-columns:repeat(7, 40px); gap:4px 5px; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-eq .ico { width:40px !important; height:40px !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-rows > div { min-height:40px; font-size:11.5px; } html.narrow.p23[data-faction] #modal .box.pq-box .pq-rows b { font-size:15px; }
+html.narrow.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl::before, html.narrow.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl::after { width:24px; height:24px; }
+html.p23[data-faction] #modal .box.pq-box .pp-gear { right:64px !important; }
+html.p23[data-faction] #modal .box.p23p.pq-box h2.pq-ttl { margin:0 0 4px !important; padding:2px 0 4px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile small { line-height:1.05 !important; } html.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile b { line-height:1.05 !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-rows > div { min-height:38px; border-width:5px 8px !important; border-image-width:5px 10px !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-eq { grid-template-columns:repeat(7, 36px); gap:3px 5px; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-eq .ico { width:36px !important; height:36px !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-r { gap:4px; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pq-st .pp-tile { padding:1px !important; }
+html.p23[data-faction]:not(.narrow) #modal .box.pq-box .pq-por { height:116px; }
+html.p23[data-faction]:not(.narrow) #modal .box.pq-box :is(.pq-un, .pq-kl) { min-height:44px; max-height:44px; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chips { gap:5px; flex-wrap:nowrap; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip { width:auto; flex:1 1 0; min-width:0; max-width:80px; min-height:56px; gap:2px; font-size:11px !important; line-height:1.1 !important; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .chip :is(.ri, .ico) { width:24px !important; height:24px !important; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-paper p { margin-bottom:3px; }
+html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att { padding-top:4px; } html.narrow[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-att .pst-ekler { margin-bottom:4px; }
+/* ---- Meydan Sezonu (tur 3 devam): ödüller kitin ödül plakası üstünde simgeli kartlar (çip değil, 4'lü sıra); arma büyük; sağ sütun boş kalmaz ---- */
+html[data-faction] #win .sz-r { align-content:stretch; grid-template-rows:auto auto 1fr auto; }
+html[data-faction] #win .sz-rw { grid-template-columns:repeat(auto-fit, minmax(84px, 1fr)) !important; align-content:center; gap:8px !important; padding:6px 4px !important; border:0 !important; background:none !important; }
+html[data-faction] #win .sz-rw .chip:not(.pv-tt) { display:flex !important; flex-direction:column; justify-content:center; align-items:center; gap:4px !important; min-height:96px; padding:10px 6px 14px !important; border:0 !important; border-radius:0 !important; background:var(--v13-odul-plakasi) center / 100% 100% no-repeat !important; box-shadow:none !important; text-align:center; font:700 12.5px/1.15 'Source Serif 4', Georgia, serif !important; color:#f6ead0 !important; text-shadow:0 1px 2px #000; }
+html[data-faction] #win .sz-rw .chip:not(.pv-tt) .ri { width:36px !important; height:36px !important; margin:0 !important; filter:drop-shadow(0 2px 3px #000c); }
+html[data-faction] #win .sz-rw .chip:not(.pv-tt) .ri svg { width:100% !important; height:100% !important; }
+html[data-faction] #win .sz-rw .sz-all { grid-column:1 / -1; justify-self:end; min-width:150px; font-size:12px; }
+html[data-faction] #win .sz-crest svg { width:84px; height:94px; }
+html[data-faction] #win .sz-pt { font-size:32px; }
+html[data-faction] #win .sz-lad span { padding:6px 2px; }
+html.narrow[data-faction] #win .sz-crest svg { width:64px; height:72px; } html.narrow[data-faction] #win .sz-pt { font-size:24px; }
+html.narrow[data-faction] #win .sz-rw { gap:4px !important; padding:2px 0 !important; grid-template-columns:repeat(auto-fit, minmax(64px, 1fr)) !important; }
+html.narrow[data-faction] #win .sz-rw .chip:not(.pv-tt) { min-height:76px; padding:6px 3px 10px !important; font-size:11px !important; gap:2px !important; }
+html.narrow[data-faction] #win .sz-rw .chip:not(.pv-tt) .ri { width:28px !important; height:28px !important; }
+html.narrow[data-faction] #win .sz-rw .sz-all { min-width:120px; }
+html[data-faction] #win .sz-rw { grid-template-columns:repeat(4, minmax(0, 1fr)) !important; }
+html[data-faction] #win .sz-rw .chip:not(.pv-tt) { min-width:0; min-height:84px; white-space:normal !important; padding:8px 4px 12px !important; }
+html[data-faction] #win .sz-rw .chip:not(.pv-tt) .ri { width:32px !important; height:32px !important; }
+html[data-faction] #win .sz-crest svg { width:72px; height:80px; }
+html.narrow[data-faction] #win .sz-rw { grid-template-columns:repeat(4, minmax(0, 1fr)) !important; }
+html.narrow[data-faction] #win .sz-rw .chip:not(.pv-tt) { min-height:72px; padding:6px 2px 10px !important; }
+html[data-faction] #win[data-scr="posta"] .mlx-2 .mlx-open > .mbtns .btn { font:800 14px/1 Cinzel, Georgia, serif; letter-spacing:1px; text-transform:uppercase; }
+/* ---- Meydan · Savaş (tur 3 devam): portre kart genişliğinde yarım boy kadraj (kartın odağı); GÜÇ portrenin alt şeridinde, kazanç satırı altında ---- */
+html.k24[data-faction] #win .mz-fight .mz-opp { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; grid-template-rows:auto auto auto auto !important; }
+html.k24[data-faction] #win .mz-fight .mz-who { grid-column:1 / -1 !important; grid-row:1 !important; }
+html.k24[data-faction] #win .mz-fight .mz-team { grid-column:1 / -1 !important; grid-row:2 !important; justify-self:stretch !important; display:block !important; position:relative; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u { display:block; position:relative; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u::after { content:''; position:absolute; inset:auto 0 0 0; height:34px; border-radius:0 0 6px 6px; background:linear-gradient(transparent, #000d); pointer-events:none; }
+html.k24[data-faction] #win .mz-fight .mz-team .mz-u img { width:100% !important; height:92px !important; object-fit:cover; object-position:50% 16%; display:block; }
+html.k24[data-faction] #win .mz-fight .mz-pow > small { grid-column:1 !important; grid-row:2 !important; align-self:end !important; justify-self:end !important; z-index:1; margin:0 5px 7px 0; color:#f1e6c8 !important; text-shadow:0 1px 2px #000; }
+html.k24[data-faction] #win .mz-fight .mz-pow > b { grid-column:2 !important; grid-row:2 !important; align-self:end !important; justify-self:start !important; z-index:1; margin:0 0 4px; font-size:19px !important; text-shadow:0 2px 3px #000; }
+html.k24[data-faction] #win .mz-fight .mz-pow > em { grid-column:1 / -1 !important; grid-row:3 !important; }
+html.k24[data-faction] #win .mz-fight .mz-go { grid-column:1 / -1 !important; grid-row:4 !important; }
+html.narrow[data-faction] #win .mz-fight .mz-team .mz-u img { height:62px !important; }
+html.narrow[data-faction] #win .mz-fight .mz-pow > b { font-size:15px !important; margin-bottom:2px; } html.narrow[data-faction] #win .mz-fight .mz-pow > small { margin:0 4px 4px 0; font-size:11px !important; }
+/* Şan Dükkânı: dar ekranda iki satırlı Yükselt düğmesi çerçeveye taşmaz */
+html.narrow[data-faction] #win .mz-san .btn.mz-hup { height:56px !important; min-height:56px !important; border-width:8px 10px !important; border-image-width:8px 10px !important; display:grid; align-content:center; justify-items:center; gap:2px; line-height:1.1; padding:0 2px !important; }
+html.narrow[data-faction] #win .mz-san .btn.mz-hup span { display:block; margin:0; }
+/* Sohbet: ad düğmesi zaten 44 px; eski isabet genişletmesi (::after −12 px) komşu satırın adının üstüne biniyordu */
+html[data-faction] #win .chat .cm .cn::after { inset:0 !important; }
+/* ---- Arkadaşlar: boş durum kartı içerik alanında dikeyde ortalı ve büyük (madalyon 84 px); sayaç satırı başlık şeridi gibi; dar ekranda "Engellenenler" sekme kenarına dayanmaz ---- */
+html[data-faction] #win[data-scr="arkadas"] #page:has(> .fr-empty) { display:flex; flex-direction:column; }
+html[data-faction] #win[data-scr="arkadas"] #page > .fr-empty { margin:auto !important; max-width:460px; padding:10px 18px 14px; }
+html[data-faction] #win[data-scr="arkadas"] .fr-empty .fr-med { width:84px !important; height:84px !important; }
+html[data-faction] #win[data-scr="arkadas"] .fr-empty p { font-size:13px; line-height:1.35; }
+html[data-faction] #win[data-scr="arkadas"] .fr-top { flex:none; padding:4px 10px; border-bottom:1px solid color-mix(in srgb, var(--g3b) 35%, transparent); font:400 13px/1.3 'Source Serif 4', Georgia, serif; color:#e6dcc2; }
+html.narrow[data-faction] #win[data-scr="arkadas"] .fr-empty .fr-med { width:60px !important; height:60px !important; }
+html.narrow[data-faction] #win[data-scr="arkadas"] nav.tabs > button > span:not(.tico) { letter-spacing:0 !important; padding-right:4px; }
+html.narrow[data-faction] #win[data-scr="arkadas"] nav.tabs > button > span:not(.tico) { font-size:12.5px !important; }
+html[data-faction] #win[data-scr="arkadas"] #page > .fr-empty { width:min(440px, 92%) !important; box-sizing:border-box; }
+/* ---- Meydan (dar ekran): sol sekmeler iki satır (ad + alt yazı), son sekme alt çerçeveye değmez; Market kart başlığı tek satıra yakın ---- */
+html.narrow[data-faction] #win:has(nav.tabs > [data-id="feud"]) nav.tabs > button { min-height:44px !important; padding-block:3px !important; }
+html.narrow[data-faction] #win:has(nav.tabs > [data-id="feud"]) nav.tabs > button > span:not(.tico) { white-space:nowrap; font-size:12px !important; letter-spacing:0 !important; line-height:1.15 !important; }
+html.narrow[data-faction] #win:has(nav.tabs > [data-id="feud"]) nav.tabs > button small { white-space:nowrap; font-size:11px !important; }
+html.narrow[data-faction] #win .mz-shop .kv-name { font-size:11px !important; letter-spacing:0 !important; }
+/* Klan başlığı: sayaç rozeti sağa (göz düğmesinin yanına) */
+html[data-faction] #win.icm-var[data-icm="klan"] .frame > header > .wres { flex:1 1 auto !important; display:flex !important; justify-content:flex-end !important; }

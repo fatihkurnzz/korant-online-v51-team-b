@@ -224,10 +224,19 @@ function h21Yerlesim() {
   // B3: sağ üst kaynak/saat/sunucu kutularının altında kalan levha (Klan Obası "Hisar") kutuların altına iner
   const res = hud.querySelector('.s2hud > .s2-res')?.getBoundingClientRect();
   if (res && res.width) for (const t of it) if (t.x + t.w / 2 > res.left - GAP && t.y - ph / 2 < res.bottom + GAP) t.y = res.bottom + GAP + ph / 2;
-  it.forEach(sinir);
-  for (let tur = 0; tur < 3; tur++) { it.sort((a, b) => a.x - b.x);
+  // B3 tur 3: dokunma kutusu (levha düğmesi, 44 px; levha ortası = t.y) saat/sunucu kutularına ve sohbet sekmelerine binmesin; komşu levhalar
+  // görünür levha (ph) değil dokunma kutusu yüksekliği (HH) kadar ayrılır: yatay itme pahalıysa dikeyde az aralanır
+  const kr = s => [...document.querySelectorAll(s)].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).filter(k => k.width && k.height);
+  const HH = Math.max(ph + 2, ...L.map(el => el.offsetHeight + 1)), ust = kr('#hud > .s2hud :is(.s2-caps > *, .s2-hv > *, .s2-prem)'), sohbet = kr('#chatbar :is(.cb-tabs > button, .cb-msgs)');
+  const kutu = t => { for (const k of ust) if (t.x + t.w / 2 > k.left && t.x - t.w / 2 < k.right && t.y - HH / 2 < k.bottom && t.y > k.top) t.y = k.bottom + HH / 2;
+    for (const k of sohbet) if (t.x + t.w / 2 > k.left && t.x - t.w / 2 < k.right && t.y + HH / 2 > k.top && t.y < k.bottom) t.y = k.top - HH / 2; };
+  it.forEach(sinir); it.forEach(kutu);
+  for (let tur = 0; tur < 12; tur++) { it.sort((a, b) => a.x - b.x);
     for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], b = it[j];
-      if (Math.abs(a.y - b.y) >= ph + 2) continue; const ov = a.x + a.w / 2 + GAP - (b.x - b.w / 2); if (ov > 0) { a.x -= ov / 2; b.x += ov / 2; sinir(a); sinir(b); } } }
+      const ovy = HH - Math.abs(a.y - b.y); if (ovy <= 0) continue; const ov = a.x + a.w / 2 + GAP - (b.x - b.w / 2); if (ov <= 0) continue;
+      if (ovy < ov || (ph + 2 <= Math.abs(a.y - b.y))) { const [u, d] = a.y <= b.y ? [a, b] : [b, a]; u.y -= ovy / 2 + .5; d.y += ovy / 2 + .5; if (u.y < top) { d.y += top - u.y; u.y = top; } }
+      else { a.x -= ov / 2; b.x += ov / 2; sinir(a); sinir(b); } }
+    it.forEach(kutu); }
   for (const t of it) t.el._h21 = [t.x, t.y];
   return true;
 }
