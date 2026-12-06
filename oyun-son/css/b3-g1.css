@@ -301,7 +301,7 @@ html.k24[data-faction][data-faction] #win #page > .tiers > .tier.t3 > h4 { color
 html.k24[data-faction][data-faction] #win #page > .tiers > .tier > .price { flex: none; display: inline; font: 700 12.5px/1.25 Georgia, 'Source Serif 4', serif !important; white-space: nowrap; }
 html.k24[data-faction][data-faction] #win #page > .tiers > .tier > .price + .mut { flex: none; font: 400 11px/1.2 Georgia, serif; white-space: nowrap; color: #d9cfb4 !important; margin-top: -1px; }
 html.k24[data-faction][data-faction] #win #page > .tiers > .tier > ul { flex: 1 1 0; min-height: 0; overflow: hidden; margin: 2px 0 2px !important; padding: 2px 0 0 15px !important; text-align: left; font: 400 11px/1.22 Georgia, 'Source Serif 4', serif !important; color: #efe5cb; border-top: 1px solid rgba(212, 175, 90, .3); }
-html.k24[data-faction][data-faction] #win #page > .tiers > .tier > ul li .mut { display: none; } /* "(normal 10)" ipucu: satır kırıp düğmeyi itiyordu */
+html.k24[data-faction][data-faction] #win #page > .tiers > .tier > ul li .mut { display: block; font-size: 11px; line-height: 1.15; opacity: .8; } /* "(normal 10)" ipucu kendi satırında, metin korunur */
 html.k24[data-faction][data-faction] #win #page > .tiers > .tier > .btn { flex: none; align-self: center; min-width: 108px; min-height: 44px !important; height: 44px; margin: 0 !important; padding: 0 12px !important; font-size: 12.5px !important; white-space: nowrap; }
 html.k24[data-faction][data-faction] #win #page > .tiers > .tier > br { display: none; }
 html.k24[data-faction][data-faction] #win #page > .tiers > .tier > .warn { flex: none; font: 600 11px/1.1 Georgia, serif !important; }

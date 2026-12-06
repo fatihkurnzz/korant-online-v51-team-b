@@ -1,6 +1,6 @@
 /* B3 (Fable) — P35 108 ekran kabul turu, ortak kök neden düzeltmeleri. Kaynak sırası: en son.
    Kanıt: docs/B_KOORDINASYON/kanit_fable/b3/ */
 
-/* 1. Pencere açıkken ana ekran HUD'u pencere çerçevesinin arkasından sızmasın (üst şerit, raylar, dock, Savaş, XP, deneme rozeti). */
-body:has(#win:not([hidden])) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels),
-body:has(#modal:not([hidden]) .box.p25bres) #hud > :is(.s2hud, .dev, .expbar, .qtrk, #blabels) { visibility: hidden !important; }
+/* 1. Pencere ya da kutu açıkken ana ekran HUD'unun TAMAMI gizlenir (üst şerit, raylar, dock, Savaş, XP, saat, sunucu çipi; eski katmanlar dahil). */
+body:has(#win:not([hidden])) #hud > *,
+body:has(#modal:not([hidden]) .box) #hud > * { visibility: hidden !important; }

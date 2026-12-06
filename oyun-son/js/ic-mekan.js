@@ -32,7 +32,7 @@ export const MEKAN = {
   karaborsa: { ad: 'Karaborsa', pan: 60, min: 520,
     ocak: { np: [0.71, 0.5], fx: [Fn(0.22, 0.19, 7), Fn(0.345, 0.16, 8), Fn(0.575, 0.3, 8), Fn(0.945, 0.2, 9), Ko(0.2, 0.63, 6)] },
     sancak: { np: [0.73, 0.48], fx: [Fn(0.33, 0.15, 9), Fn(0.615, 0.18, 9), Fn(0.3, 0.33, 5), Kr(0.7, 0.5, 5)] } },
-  maden: { ad: 'Maden', alt: 52, // compact_bottom: panel altta; madenci, cevher ve vagon katmanı sahnenin üstünde çalışır
+  maden: { ad: 'Maden', alt: 60, // compact_bottom: panel altta; madenci, cevher ve vagon katmanı sahnenin üstünde çalışır
     ocak: { fx: [Fn(0.165, 0.31, 9), Ko(0.75, 0.52, 22), Ko(0.29, 0.38, 7), Ko(0.67, 0.44, 7), Ko(0.92, 0.4, 7)] },
     sancak: { fx: [Fn(0.185, 0.28, 8), Fn(0.44, 0.33, 6), Fn(0.925, 0.37, 6), Kr(0.52, 0.36, 9), Kr(0.8, 0.2, 10), Kr(0.36, 0.31, 6), Kr(0.83, 0.55, 8)] } },
   klan: { ad: 'Klan Karargâhı', pan: 70, min: 600,

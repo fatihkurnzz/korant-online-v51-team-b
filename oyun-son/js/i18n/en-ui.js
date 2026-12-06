@@ -3430,6 +3430,13 @@ export const EN_UI = {
   // Kristal Nöbeti kuralları (ui-nobet.js): ekli sözcük ("%60'u") ayrı düğümde kalmasın diye kalın kısım tek düğüm yapıldı
   "dalgaların %{0}'u": '{0}% of the waves',
   'Parti hedefi:': 'Party goal:', 'Irkınla otomatik parti · her partide bir {0}': 'Automatic party with your race · one {0} in every party',
+  // B3 düzeltme turu (06.12): yeni arayüz dizgileri
+  'Yoğun': 'Dense', 'Canlı önizleme': 'Live preview', 'Canlı Önizleme · {0}': 'Live Preview · {0}', 'Çözünürlük: ×{0}': 'Resolution: ×{0}', 'Işıma: {0}': 'Bloom: {0}',
+  'Baskın ve Köz kuralları': 'Raid and Ember rules', 'İlk bitiriş ödülü alındı': 'First-clear reward claimed', 'İlk bitiriş ödülü': 'First-clear reward', 'Destan bölümleri': 'Saga chapters',
+  'Hafta {0} sonra biter': 'The week ends in {0}', '; puanı yüksek ırk gelecek hafta bölgeyi alır': '; the race with more points takes the zone next week',
+  'Meydan Puanı:': 'Arena Points:', 'Meydan Puanı': 'Arena Points', 'Sezon Sonu Ödülleri': 'Season-End Rewards', 'Tüm ödüller': 'All rewards',
+  '{0} teklif · kaydır ▾': '{0} offers · scroll ▾', 'Kaçak teklifler · ödeme:': 'Smuggled offers · paid in',
+  '{0} Puan': '{0} Points', 'Seçiliyi sat': 'Sell selected', '{0} Seçiliyi sat{1}': '{0} Sell selected{1}', 'Tüm ekleri al': 'Claim all attachments',
 };
 
 export const EN_EXTRA = {
