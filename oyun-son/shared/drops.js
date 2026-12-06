@@ -2,7 +2,7 @@
 // buradan değil, Ansiklopedi işlemleriyle (codex.get, codex.item) sunucudan öğrenir.
 import { weighted, pickFrom } from './rng.js';
 import { pickGear, gearShare, gearDropTier, tierForLevel, itemBase, G_UNIQUE, UNIQUES, ARMOR_SLOTS, KO_JEWEL_NEW } from './items.js';
-import { MOBS, ZONES, zoneStages } from './zones.js';
+import { MOBS, ZONES, zoneStages, stageDef } from './zones.js';
 import { BOSS_PITY, WHEEL } from './content.js';
 import { CAL7, CAL28 } from './meta.js';
 import { STAGE_TIERS, TIER_MAX } from './pvp.js';
@@ -169,4 +169,28 @@ export function expectedDrops(units, tier = 0) {
     else if (key.startsWith('u:')) out.unique += rate;
   }
   return out;
+}
+
+// B3 isteği O-3 (B2, salt okunur): VS ekranı "Olası Ganimet" önizlemesi. Aşamanın yaratıklarının mevcut düşme tablolarından
+// (dropRows — rollKill ile aynı satırlar) türetilir; OLASILIK DÖNMEZ, tablo ve zar sırası değişmez. En çok 4 kayıt, sabit öncelik:
+// eşsiz eşyalar (kimlik sırası) → kademe eşyası → taşlar (yüksek dereceden) → Köz → mühür → muska → toz → nişan.
+// Dönen: [{ id, tip, derece }] · tip: 'esya' | 'essiz' | 'tas' | 'koz' | 'muhur' | 'muska' | 'toz' | 'nisan' · derece: 0 Standart/1 Nadir/2 Eşsiz.
+const ONIZLEME = [['gear', 'esya'], ['stone2', 'tas', 2], ['stone1', 'tas', 1], ['stone0', 'tas', 0], ['ember', 'koz', 0], ['seal', 'muhur', 0],
+  ['charm', 'muska', 0], ['dust', 'toz', 0], ['mark', 'nisan', 0]];
+export function stageLootPreview(stageId, tier = 0) {
+  const S = stageDef(stageId, tier);
+  if (!S) return [];
+  const T = tierDrop(tier), var_ = new Map(), uniq = new Set();
+  let nadir = 0;
+  for (const u of S.waves.flat()) {
+    if (!u?.mob) continue;
+    for (const [k, r] of dropRows(u.mob, u.rank, tier)) {
+      if (!(r > 0)) continue;
+      if (k.startsWith('u:')) uniq.add(k);
+      else { var_.set(k, true); if (k === 'gear' && share(gradeTable(u.rank, T), 1) > 0) nadir = 1; }
+    }
+  }
+  const out = [...uniq].sort().map(id => ({ id, tip: 'essiz', derece: 2 }));
+  for (const [k, tip, d] of ONIZLEME) if (var_.has(k)) out.push({ id: k, tip, derece: k === 'gear' ? nadir : d });
+  return out.slice(0, 4);
 }

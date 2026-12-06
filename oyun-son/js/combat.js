@@ -714,7 +714,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         showBanner(`Kontrol noktası ${ev.n + 1}`, ev.winner === 'A' ? 'Kazanıldı' : ev.winner === 'B' ? 'Kaybedildi' : 'Berabere', ev.winner === 'A' ? 'A' : 'B');
         await wait(0.5);
       } else if (ev.t === 'wave') {
-        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; a.hud.remove(); a.char.root.visible = false; }
+        // O-2 (B3 isteği): eski dalganın düşman çerçevesi yeni dalganın birimleri yerleşene dek DOM'da kalır (yalnız çizim; savaş mantığı aynı)
+        const eskiHud = [];
+        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; eskiHud.push(a.hud); a.char.root.visible = false; }
         if (ev.n > 0) { showBanner(`${ev.restore ? 'Raunt' : 'Dalga'} ${ev.n + 1}/${ev.of}`, ev.restore ? 'Tarafın yenilendi' : 'Yeni düşmanlar', 'B'); await wait(0.5); }
         else if (setup.lead) showBanner('Açılış turu', 'Önce sen oynarsın', 'A'); // yaratıklara karşı ilk hamleler partinindir (battle.js: lead)
         if (ev.restore) for (const a of actors.values()) if (a.unit.side === 'A') {
@@ -724,6 +726,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         const us = ev.ids.map(id => battle.get(id));
         const rest = us.filter(u => !u.boss); // boss ayrı yerde; kalanlar kendi sayılarına göre dizilir
         const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u)); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
+        for (const h of eskiHud) h.remove();
         KAM.settle(true); // 22 Kas: yeni dalga → kadraj yeniden kurulur
         setTitle(); renderOrder();
         await wait(ev.n > 0 ? 0.6 : 0.1);

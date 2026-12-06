@@ -11,7 +11,7 @@ import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, eq
 import { replay, autoPlay, Battle } from './battle.js';
 import { katkiSink } from './katki.js';
 import { recorder } from './report.js';
-import { dropRows, itemSources, wheelUniqueRate } from './drops.js';
+import { dropRows, itemSources, wheelUniqueRate, stageLootPreview } from './drops.js';
 import { SETTINGS_HANDLERS } from './settings.js';
 import { GameError, fail, int, addItem, removeItems, busy, bump } from './util.js';
 import { newPlayer, validName, regen, tick, STATE_VERSION } from './state.js';
@@ -345,6 +345,11 @@ const HANDLERS = {
     const rows = [...itemSources(b, g)];
     if (g === G_UNIQUE) rows.push({ t: 'wheel', rate: wheelUniqueRate(b, p.lvl), lvl: itemBase(b).req - 5 });
     return { b, g, rows };
+  },
+  // Aşama: VS ekranı "Olası Ganimet" önizlemesi (O-3; salt okunur, olasılık yok, en çok 4 kayıt; drops.js stageLootPreview)
+  'codex.stage'(p, { stage, tier = 0 }) {
+    if (typeof stage !== 'string' || stage.length > 8 || !int(tier, 0, 9)) fail('bad-stage', 'Geçersiz istek.');
+    return { stage, tier, loot: stageLootPreview(stage, tier) };
   },
   ...DAILY_HANDLERS,
   ...AD_HANDLERS, // ödüllü reklam (reklam.js)

@@ -35,7 +35,7 @@ const sirala = (liste, puan) => liste.sort((a, b) => puan(b) - puan(a) || a.id.l
  * @returns {string[]} yetenek kimlikleri
  */
 export function duelKit(acik, ctl, surum, kahraman, n = 5) {
-  if (!KIT_SURUMLERI.includes(surum)) throw new Error(`Bilinmeyen kit sürümü: ${surum}`);
+  if (!KIT_SURUMLERI.includes(surum)) throw new RangeError(`kit-surum ${surum}`);
   const v1 = s => v1Puan(s, ctl);
   if (surum === 1 || !RAHIP.has(kahraman?.yol)) return sirala([...acik], v1).slice(0, n).map(x => x.id);
   const prof = ctl ? 'control' : 'other', can = Math.max(1, kahraman.maxHp || 1), hp = 1 + (kahraman.healPct || 0);
