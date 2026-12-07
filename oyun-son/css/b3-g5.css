@@ -1014,3 +1014,8 @@ html[data-faction][data-faction] #win#win .g2-cark:has(.wbrk) > .wh-pool { anima
 @media (prefers-reduced-motion: reduce) { html[data-faction][data-faction] #win#win .g2-cark:has(.wbrk) > .wh-pool { animation: none; } }
 /* B3 T7 (ortak): Kragmir başkentinde Premium altına taşınan saat/hava/sunucu çipinin (ui-hub.js hvYer) ayrıntı balonu sola hizalı açılır */
 html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv.s2-hv-sol .ph-tip { right: auto !important; left: 0 !important; }
+
+/* ---- B3 T7 · 44×44 ölçüm (olce.js) düzeltmesi, grup 5 ----
+   Başkent / Yemin Pazarı / Klan Obası: "İlk Alım" düğmesinin (.srail, üst 30 px) üst 6 px'ini üst şerit (#hud::before, 36 px, z 19,
+   pointer-events) örtüyordu (51×42; Kragmir başkentte altta sunucu çipiyle 51×38) → ray şeridin üstünde (Premium çipi gibi); düğme 44×44. */
+html.h21.sehir2[data-sehir2][data-faction][data-faction] #game #hud > .srail { z-index: 20 !important; }

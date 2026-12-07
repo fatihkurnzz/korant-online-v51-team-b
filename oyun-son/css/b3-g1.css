@@ -1045,3 +1045,22 @@ html.lang-en.p35[data-faction][data-faction][data-faction][data-faction] #win .o
 html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input { padding: 0 5px !important; font-size: 12px !important; }
 html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input::placeholder { font-size: 11.5px; letter-spacing: 0; }
 @media (min-width: 761px) and (min-height: 391px) { html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-sub > button { letter-spacing: .01em !important; padding-left: 6px !important; padding-right: 6px !important; } }
+
+/* ---- B3 T7 · 44×44 ölçüm (olce.js) düzeltmeleri, grup 1 ----
+   Premium 880: üç kart sabit yükseklikte; AL / YAKINDA düğmesinin alt 14 px'i kartın clip-path'ı dışında kalıyordu (ölçülen 81×30 / 81×32).
+   Taç 64×34 → 53×28 (alt payı 3 → 1), liste satır aralığı 14,2 → 13 px: içerik ≈16 px kısalır, düğme kartın içinde 44 px. Yazı boyu aynı. */
+@media (min-height: 391px) and (min-width: 761px) {
+  html.v13ek.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4::before { width: 53px !important; height: 28px !important; margin-bottom: 1px !important; }
+  html.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > ul { line-height: 13px !important; }
+}
+/* Büyük Örs, EN: maliyet satırı ("5× Master Stone (you have 230) · 122,880 Gold") 2 satıra kırılıp Confirm/Cancel/Preview'u örs panelinin
+   (clip-path) altına itiyordu (27–28 px). Satırın yan dolgusu 0, EN'de soluk ek yazılar 12 → 11 px: tek satıra sığar, düğmeler 44 px. */
+html[data-faction][data-faction][data-faction] #win #anv .ors-cost { padding-left: 0 !important; padding-right: 0 !important; }
+html.lang-en[data-faction][data-faction][data-faction] #win #anv .ors-cost .mut { font-size: 11px !important; }
+/* Karaborsa 667, EN: iki satırlık eşya adı ("Troll Armor: Upper Garment") Buy düğmesini kartın taşma kırpmasına itiyordu (81×39).
+   Kart öğeleri arasındaki sabit 2 px boşluk yerine space-between: tek satırlı kartlarda aralık yine ≈2 px, iki satırlıda düğme kartta kalır. */
+html.k24[data-faction][data-faction][data-faction] #win .kb-card { gap: 0 !important; justify-content: space-between !important; }
+/* Çanta 667: alt eylem satırında "Sat/Sell" (içerik 42 px, kutu 39) ve EN "Forge at the Anvil" (90/88) yazısı 2–3 px kırpılıyordu →
+   dar ekranda düğmelerin yan kenar kalınlığı 11 → 8 px (üst satır), 7 → 5 px (alt satır); çerçeve görseli ve yükseklik aynı. */
+html.narrow.p35[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivacts > .btn { border-left-width: 8px !important; border-right-width: 8px !important; }
+html.narrow.p35[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivacts:has([data-to="market"]) > :is([data-to="market"], [data-op]) { border-left-width: 5px !important; border-right-width: 5px !important; }

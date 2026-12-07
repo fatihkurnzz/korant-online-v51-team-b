@@ -921,3 +921,20 @@ html.v15.k24[data-faction]:not(.narrow) #win#win .mz-fight .mz-opp.v15p .mz-team
 html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi { filter:saturate(.85) brightness(1) drop-shadow(0 2px 3px #000c) !important; }
 /* B3 T7 (ortak): satış postasında Sil devre dışı görünür (ui-town.js pst-dis, aria-disabled; dokununca açıklama). Ölçü/yer aynı. */
 html[data-faction][data-faction] #win#win[data-scr="posta"] .mlx-open > .mbtns > .btn.pst-del.pst-dis { filter: grayscale(1) brightness(.72); color: #b9b2a4 !important; text-shadow: 0 1px 1px #000; }
+
+/* ---- B3 T7 · 44×44 ölçüm (olce.js) düzeltmeleri, grup 3 ----
+   Kral Otağı: üçüncü adayın "Oy ver"/"Vote" düğmesi sayfanın kaydırma kenarında 1–2 px kırpılıyordu (80×43 / 68×43). Üst kart ile başlık
+   arası 4 px sıkılaşır (880: kart alt payı 8 → 4; 667: sayfa üst dolgusu 4 → 1, başlık alt payı 2 → 1) → üç aday satırı tam görünür. */
+html[data-faction][data-faction] #win#win#win[data-icm="taht"] section.page > .p23-okart { margin-bottom: 4px !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-icm="taht"] section.page { padding-top: 1px !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-icm="taht"] section.page > .p23-okart { margin-bottom: 3px !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-icm="taht"] section.page > .p23-okart + h3 { margin-bottom: 1px !important; }
+/* Meydan Savaş: başlıktaki "Yenile" düğmesi (ve saydam ::after alanı) etkin "Savaş · Rakip seç" sekmesinin üst 2 px'ine biniyordu (81×42) →
+   düğme 2 px yukarı, ::after yalnız yukarı/yanlara taşar (aşağı 0). Düğme 44 px kalır; sekmeyle çakışma yok. */
+html[data-faction][data-faction] #win:has(nav.tabs > [data-id="feud"]) .mz-fight .mz-bar .mz-ref { top: -4px !important; }
+html[data-faction][data-faction] #win:has(nav.tabs > [data-id="feud"]) .mz-fight .mz-bar .mz-ref::after { inset: -4px -2px 0 !important; }
+/* Meydan Marketi 667, EN: iki satırlık ad ("MASTERWORK WHETSTONE") satın alma düğmesini kartın alt kenarında 4 px kırpıyordu (81×42) →
+   kart satırları arası 2 → 0 px (esnek açıklama satırı boşluğu alır). */
+html.k24[data-faction][data-faction][data-faction][data-faction] #win .mz-shop .kv-card { row-gap: 0 !important; }
+/* Sıralama: halk süzgecinin kısa düğmesi ("All") 36 px genişlikteydi → en az 44 px. */
+html[data-faction][data-faction] #win .rk-seg > button { min-width: 44px !important; }

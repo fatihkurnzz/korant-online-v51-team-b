@@ -978,3 +978,21 @@ html.v15-giris.amblemli #tksel#tksel.ks .ks-top .ks-brand > span > b { backgroun
 html.v15-giris #tksel#tksel.ks .ks-top .ks-brand .ks-crest { display: none !important; }
 html.v15-giris #tksel#tksel.ks .ks-top .ks-brand { padding-left: 8px !important; }
 html.v15-giris.narrow.amblemli #tksel#tksel.ks .ks-top .ks-brand > span > b { width: 110px !important; height: 41px !important; }
+
+/* ---- B3 T7 · 44×44 ölçüm (olce.js) düzeltmeleri, grup 4 ----
+   Karakter Seçme 880: sunucu etiketinin ("Ares") saydam ::after alanının alt kısmı karakter listesinin altında kalıyordu (64×35) →
+   alan yukarı (logonun boş alt kısmına) büyür: üstte 24 px; listeyle/kartlarla çakışma yok. */
+#tksel#tksel#tksel.ks .ks-brand .srv-tag::after { inset: -24px -12px -15px !important; }
+/* Karakter Seçme 667, EN: "ENTER GAME" (17 px, harf aralığı 1,7) içerik kutusundan 13 px taşıp düğme kenarına değiyordu → 16 px, aralık .5 px. */
+html.lang-en.narrow #tksel#tksel#tksel.ks .ks-enter { letter-spacing: .5px !important; font-size: 16px !important; }
+/* Öğretici Orman: "Öğreticiyi atla ×" düğmesinin alt yarısı sayaç ("1 / 4") yazısının altında kalıyordu (81×35 / 81×32) → düğme üstte;
+   sayaç görünür kalır (düğme kutusu saydam), sayaç bir dokunma hedefi değil. */
+html[data-faction][data-faction] #p26orman .p26o-x { z-index: 3 !important; }
+/* Karakter (Ustalık) 880: çanta ızgarasının 4. satırı kaydırma kutusunun altında yarım (≈34 px) kalıyordu ("+2" 50×39) → hücreler 44×44,
+   satır arası 2 px: dört satır kutuya tam sığar. 667: beş süzgeç sekmesi 186 px'e 36 px genişlikle sığıyordu (Hepsi/Silah 36×44; EN
+   etiketleri kesik) → iki satır (3 + 2), her sekme ≥ 60×44, etiketler tam; ızgarada iki tam satır görünür, kalanı kaydırmayla. */
+html:not(.narrow)[data-faction][data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-template-columns: repeat(5, 44px) !important; grid-auto-rows: 44px !important; justify-content: center !important; padding: 6px 0 0 !important; gap: 2px 3px !important; }
+html:not(.narrow)[data-faction][data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg > * { width: 44px !important; height: 44px !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-scr="karakter"] .kx-ftabs { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-auto-rows: 44px !important; height: auto !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-scr="karakter"] .kx-ftabs > button { grid-column: span 2 !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-scr="karakter"] .kx-ftabs > button:nth-child(n+4) { grid-column: span 3 !important; }
