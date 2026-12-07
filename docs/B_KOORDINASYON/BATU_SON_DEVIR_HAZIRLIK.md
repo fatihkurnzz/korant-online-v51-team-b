@@ -216,3 +216,16 @@ Asıl §15 paketi ve hash'i değişmedi. Aynı mevcut Drive proje klasörüne `K
 [Alım ve risk takip kaydı #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3) yalnız mevcut §15 ve B2 2.1–2.6 işlerinin izlenmesidir. Yeni faz/kapı, görev dağılımı, ara kullanıcı onayı veya yeni ürün yetkisi yok. Batu'nun gerçek makbuzu, yerel-uzak Git uzlaştırması (gerektiğinde), §14 ortak motor arayüz kaydı, kalıcı B5/B6-Ara kaynak/Yapıt geri yükleme kanıtı ve ayrı gizli kabul muhafızı doğrulaması burada izlenir. Gizli tohum veya kanıtı açık issue'ya yazma. Eski yönetim kopyalarıyla yeni kaynak alım kaydı arasındaki fark yalnız bu ekteki teslim takibidir; güncel uzak kayıt esas, ürün tabanı aynı. Asıl paket ve yeni ek GitHub'a kopyalanmadı; mevcut Drive paylaşım izinleri değiştirilmedi. Klasörde mevcut bağlantıyla okuma izni olduğundan kesin özel erişim iddiası yapılmaz; yeni paylaşım yetkisi verilmez.
 
 Bu ek aktif geliştirici dallarına yazmaz. Gerçek alım, tam entegrasyon, ürün PASS veya bağımsız kabul iddiası değildir.
+
+
+### 15.2. TEK GÜNCEL TESLİM — REV02 (07.12.2026)
+
+Kullanıcı talimatı: önceki teknik teslim ve hedefli düzeltmeler tek ZIP içinde mevcut teslim noktasına birleştirildi. **§15 ve §15.1'deki iki ayrı indirme yerine yalnız aşağıdaki REV02 ZIP'i al.** Önceki dosyalar ve hash'ler tarihsel kanıt olarak korunmuştur; ayrı Git kaynak dalı, ek kaynak cherry-pick veya ikinci teslim alma işi yok.
+
+- Dosya: `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV02.zip`
+- Drive: https://drive.google.com/file/d/1fUkXt0BoKWlCtbz2xDKxTSdf3adzFtrS/view
+- 460040 bayt; SHA-256 `b23f6f10dea55c0af23c59542746ea9982614dcd08a58fd080983e3921f9456a`
+- İçerik: önceki birleşik teslim ve düzeltme eki özgün baytlarıyla, doğrudan `UYGULAMA/` altında 01–06 yamaları ve hedefli testler. CRC 13/13 ZIP; 15 manifestte 123/123 SHA-256 kontrolü; 42/42 hedefli test yeniden geçti. Drive metadata SHA-256 eşleşti.
+- Kök `00_BASLA.md` kullanım sırası bakımından önceliklidir. Dış ve iç manifestleri doğrula, mevcut adayda 01–06 için semantik uyumu incele. Aynı yamayı iki kez uygulama. Eski teslimi zaten aldıysan yalnız eksik içeriği işle. Alım makbuzunda güncel dış hash ve iç hash'ler, aday SHA, entegrasyon durumu ve açık kusurlar. Issue #3 aynı takip kaydıdır.
+- Geçerli başarılar, mevcut plan/iş bölümü ve bütün kabul ölçütleri değişmez; ekin yerel altyapı testleri tam motor/H1/ekonomi veya bağımsız ürün kabulü değildir. Aktif çalışma dalları ürün kaynağına dokunulmadı. Drive mevcut bağlantı okuma izinleri değiştirilmedi.
+
