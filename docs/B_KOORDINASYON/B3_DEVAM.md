@@ -30,6 +30,7 @@ Tur 5 ≥90 (12): Baskent_Ana_Ekran_HUD E 94, Ogretici_Orman E/K 94, Han K 92, O
 | Karakter_Ustalik_Elentha (P35-041) | 68 | yanlış oyun durumu (Ustalık sekmesi yok); 44 px altı dokunma (kuşam yuvası, nitelik +, çanta, süzgeç); 667'de nitelik listesi ve rozetler kesik | Kullanıcı kararı U-1; **dokunulmadı** |
 | Karakter_Ustalik_Kragmir (P35-042) | 63 | aynı üç ret | Kullanıcı kararı U-1; **dokunulmadı** |
 | Kristal_Nobeti_Kragmir (P35-050) | 71 | 667×375'te olay bandı ("LAV YÜREK GELDİ") varken alt içerik kesik: sol listede "dalgaların %10'u", "Sıradaki nöbet" kutusunda "04:00" yarım. Bantsız ek çekimde aynı kombinasyon tam (Tur 5 kabul özeti). | Düzeltme sürüyor. **DURUM: Batu güncelleyecek** (sonuç, SHA ve kanıt bu satıra eklenecek) |
+| ↳ Güncelleme (Batu) | — | `46fd24f` ile düzeltildi; ayrı doğrulayıcı paketten gerçek bantlı 667 çekiminde kesik görmedi. Yeniden puanlanmadı. Açık zorunlu ret (puanlanmış): 3; doğrulanmış kalan: 2 (Karakter_Ustalik ×2, U-1). |
 
 Tur 4'te kapanan retler Tur 5 kabul taramasında 667'de yeniden görülmedi: Basarimlar_Koleksiyon, Diyarin_Hali, Karakter_Olusturma, PVE_Dunya_Baskini, Savas_Ici_Minimum_HUD (can çubuğu/rozet çakışması). Ortak_Yukleme'nin Tur 4 reti (arma benzerliği) Tur 5'te not olarak kaldı, puan düşülmedi (bkz. V15 §6 K-11).
 
@@ -126,7 +127,7 @@ node test/dil/en_kaynak.mjs oyun-son                                  # EN çevr
 ```
 
 ## Kaldığım yer
-1. Son ret düzeltmesi: Kristal_Nobeti_Kragmir 667 olay bandı + alt içerik (sürüyor; Batu güncelleyecek).
+1. Son ret düzeltmesi: Kristal_Nobeti_Kragmir 667 olay bandı + alt içerik — YAPILDI (`46fd24f`; paketten hedefli doğrulama: gerçek bantlı çekimde kesik 0, Çanta yarım stat satırı yok, dokunma yalnız Karakter_Ustalik, regresyon 48/48 RC=0; `kanit_fable/b3/tur5/kabul/OZET_son_paket_46fd24f.md`). Not: bu ekran düzeltmeden sonra tam bağımsız puanlamadan geçmedi; Tur 5 puanı (71, retli) JSON'da duruyor.
 2. Paket (`node tools/paket/paketle.mjs` + `paket_taze`).
 3. Regresyon (`bash test/calistir.sh tarayici`).
 4. Hedefli doğrulama: Kristal_Nobeti iki halk × 880/667, bantlı ve bantsız; Tur 5'te iyi olan ekranlarda bozulma olmadığı.
