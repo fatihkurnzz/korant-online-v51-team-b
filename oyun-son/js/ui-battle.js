@@ -3,7 +3,7 @@ import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
 import { capitalOf } from '../shared/content.js';
 import { S, act } from './api.js';
-import { ACT, hud, esc, fmt, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile } from './ui-core.js';
+import { ACT, hud, esc, fmt, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
 import { vsArkaId, vsArkaUrl, arkaAsama } from './savas-arka.js'; // 23 Kas (P23 K11.2): VS arka planı
 import { hisarOpen } from '../shared/hisar.js';
@@ -18,7 +18,8 @@ import { soloWaves } from '../shared/solo.js'; // tek kahramana göre budanmış
 import { itemBase } from '../shared/items.js';
 import { HUNT_DIFF, huntDiffOf } from '../shared/clan.js';
 import { now, DEV } from './api.js';
-import { svg, ri } from './icons.js';
+import { svg, ri, riBuyuk, ribUrl } from './icons.js';
+import { v15Url, v15Yukle } from './p35-v15.js'; // V15 (G2): PVE afiş/küçük resim/zindan kartı/aşama rozeti (pve), VS portresi (portre); yoksa eski görsel
 import { sprUrl } from './karakter-png.js'; // 2B tam boy (VS sol paneli)
 import { t3Mi, t3Resim } from './yaratik2d.js'; // P26 G1: Sv.45+ Savaşçı yüksek kademe görünümü
 import { vsCoefs, vsCoefTable, ilvTag } from './esya-parts.js';
@@ -37,7 +38,7 @@ const used = k => S.daily[k] || 0;
 const zoneOpen = z => stageOpen(S, `${z}-1`, PV.tier); // PV.tier: seçili zorluk kademesi (ui-pvp.js)
 
 // ---------- Kapı ----------
-ACT.gate = d => { savasOnYukle();
+ACT.gate = d => { savasOnYukle(); v15Yukle('pve');
   GV.tab = d?.tab || GV.tab;
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
   openWin({ title: 'Kapı', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
@@ -136,7 +137,7 @@ ACT.arenaRefresh = async () => { const r = await run('arena.list', { refresh: tr
 // Sol taraf: karakterin tek kahramanı (sürüm 12: parti ve dizilim yok)
 let VS = null;
 const vsLeft = () => VS.left || partyUnits(S);
-function openVs(cfg) { savasOnYukle(); VS = { auto: otoPref() && !['arena', 'live', 'banner', 'anit'].includes(cfg.args?.mode), ...cfg }; openWin({ title: cfg.title, back: 'vsBack', scr: 'vs', render: renderVs }); } // 20 Kas: son OTO tercihi hatırlanır (PvP'de kapalı başlar)
+function openVs(cfg) { savasOnYukle(); v15Yukle('portre'); VS = { auto: otoPref() && !['arena', 'live', 'banner', 'anit'].includes(cfg.args?.mode), ...cfg }; openWin({ title: cfg.title, back: 'vsBack', scr: 'vs', render: renderVs }); } // 20 Kas: son OTO tercihi hatırlanır (PvP'de kapalı başlar)
 // Öğretici: Dev Solucan'a karşı (ui-ogretici.js çocuğun diyaloğundan açar)
 ACT.wormGo = () => openVs({ title: 'Dev Solucan', foe: 'Dev Solucan <span class="mut">· Nessa’yı yuttu</span>', waves: soloWaves([[mobUnit('devsolucan', Math.max(2, S.lvl))]], 'worm'), args: { mode: 'worm' }, rules: ['Ateş onu yakar (zayıflığı)', 'Yarı canında topraktan yeniden fırlar', 'Zafer: Nessa kurtulur, 600 akçe ve bileği taşları'] });
 ACT.vsBack = () => (['arena', 'live', 'banner'].includes(VS?.args?.mode) ? ACT.meydan({ tab: 'fight' }) : ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone }));
@@ -146,7 +147,11 @@ const elChips = u => { if (u.cls) return ''; const w = u.weak && EL_TXT[u.weak] 
 // Sağ taraf: yaratıklar türe göre gruplanır; kahraman birimleri tek tek gösterilir (aynı sınıftan iki kahraman olabilir)
 // 23 Kas (M4 maketi, olcu-vs.md): sol tam boy kahraman, orta VS arması + koşul kartı, sağ ana düşman çizimi, altta dalga kartları ve eylem şeridi
 const vsMain = units => units.reduce((m, u) => !m ? u : (u.boss && !m.boss) || (u.captain && !m.boss && !m.captain) || ((!!u.boss === !!m.boss && !!u.captain === !!m.captain) && power(u) > power(m)) ? u : m, null);
-const vsArt = (u, mine) => { if (!u) return ''; if (mine && S.char) { const t3 = t3Mi(S.char.cls || u.cls, S.lvl, S.char.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .vs2')) redraw(); }); if (t3) return `<img class="vs2-img hero2b p26-t3" src="${t3}" alt="" draggable="false">`; const s = sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender); if (s) return `<img class="vs2-img hero2b" src="${s}" alt="" draggable="false">`; }
+// V15-03: VS kahraman kartında göğüs üstü portre (etkin halkın portre paketi; sınıf + cinsiyet). Kragmir'de iki portre bilerek yok
+// (portre-buyucu-erkek, portre-sifaci-kadin): v15Url '' döner → eski tam boy çizim kalır.
+const V15_SINIF = { warrior: 'savasci', rogue: 'suikastci', mage: 'buyucu', priest: 'sifaci' };
+const vsPortre = () => { const c = S.char, k = c && V15_SINIF[c.cls]; return k ? v15Url(`portre-${k}-${c.gender === 'f' ? 'kadin' : 'erkek'}`) : ''; };
+const vsArt = (u, mine) => { if (!u) return ''; if (mine && S.char) { const pv = vsPortre(); if (pv) return `<span class="vs2-img v15p"><img src="${pv}" alt="" draggable="false"></span>`; const t3 = t3Mi(S.char.cls || u.cls, S.lvl, S.char.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .vs2')) redraw(); }); if (t3) return `<img class="vs2-img hero2b p26-t3" src="${t3}" alt="" draggable="false">`; const s = sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender); if (s) return `<img class="vs2-img hero2b" src="${s}" alt="" draggable="false">`; }
   return u.cls ? heroImg(u.cls, true, 'vs2-img', u.faction || S.faction, u.wm || DEF_W[u.cls], u.cape || null, u.v || 0) : mobImg(u.mob, true, 'vs2-img'); };
 const rankTxt = u => u.boss ? 'Boss' : u.captain ? 'Dalga Lideri' : u.elite ? 'Seçkin' : u.cls ? (CLASSES[u.cls]?.name || '') : 'Yaratık';
 const waveCard = (w, i) => { const g = {}; w.forEach((u, j) => { const k = u.cls ? 'h' + j : u.mob + (u.captain && u.elite ? ':avci-c' : u.elite ? ':e' : ''); (g[k] || (g[k] = { u, n: 0 })).n++; }); const m = vsMain(w), lead = m.boss || m.captain;
@@ -173,10 +178,9 @@ function renderVs() {
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
   return `<div class="vs vs2">${vsBg(c)}<div class="vside a">${vsArt(me, mine)}${others}<div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span><em><i>Güç</i> ${fmt(pw)}</em></div>${vsStat(me)}${mine ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div>
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}</div>
-    <div class="vside b">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}<div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span>${fpw ? `<em><i>Güç</i> ${fmt(fpw)}</em>` : ''}</div>${vsStat(foe)}</div></div>
-    ${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}
-    ${c.extra || gnm ? `<div class="vs2-extra${gnm ? ' gnm' : ''}">${c.extra || ''}${gnm}</div>` : ''}
-    <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : '<span class="sp"></span>'}
+    <div class="vside b${c.args?.mode === 'well' ? ' avci' : ''}">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}<div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span>${fpw ? `<em><i>Güç</i> ${fmt(fpw)}</em>` : ''}</div>${vsStat(foe)}</div></div>
+    ${c.extra || (gnm && c.waves) ? `<div class="vs2-extra${gnm && c.waves ? ' gnm' : ''}">${c.extra || ''}${c.waves ? gnm : ''}</div>` : ''}
+    <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : gnm ? gnm.replace('gnm-serit vs2-gnm', 'gnm-serit vs2-gnm alt') : '<span class="sp"></span>'}
       ${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}
       <button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button>
       <button class="btn red big vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Başla'}${c.energy ? ` ${ri('energy', '#fff')} ${c.energy}` : ''}</button></div>`;
@@ -250,10 +254,14 @@ const MODE_VS = {
 };
 function avciChoices(route) {
   const ranges=['1–3','4–5','6–10'];
-  return `<div class="hint" style="text-align:left"><b>Av rotası</b>${ranges.map((r,i)=>`<div><b>${r}. dalgalar</b> ${[0,1].map(j=>{const list=avciPreview(S.lvl,i,j);return `<button class="btn sm ${route[i]===j?'on':''}" aria-pressed="${route[i]===j}" data-a="avciRoute" data-phase="${i}" data-branch="${j}" title="${esc(list.map(x=>x.name).join(', '))}">İz ${j+1}: ${esc(list.slice(0,2).map(x=>x.name).join(', '))}${list.length>2?` +${list.length-2}`:''}${route[i]===j?' ✓':''}</button>`;}).join(' ')}</div>`).join('')}<small>Seçilen havuzdan karşılaşmalar kurulur. Son dalgada seçilen av izinden bir Av Kaptanı çıkar; ödül bütçesi değişmez. Usta seferi kapalı.</small></div>`;
+  return `<div class="hint avci-rota" style="text-align:left"><b>Av rotası</b>${ranges.map((r,i)=>`<div><b>${r}. dalgalar</b> ${[0,1].map(j=>{const list=avciPreview(S.lvl,i,j);return `<button class="btn sm ${route[i]===j?'on':''}" aria-pressed="${route[i]===j}" data-a="avciRoute" data-phase="${i}" data-branch="${j}" title="${esc(list.map(x=>x.name).join(', '))}">İz ${j+1}: ${esc(list.slice(0,2).map(x=>x.name).join(', '))}${list.length>2?` +${list.length-2}`:''}${route[i]===j?' ✓':''}</button>`;}).join(' ')}</div>`).join('')}<small>Seçilen havuzdan karşılaşmalar kurulur. Son dalgada seçilen av izinden bir Av Kaptanı çıkar; ödül bütçesi değişmez. Usta seferi kapalı.</small></div>`;
 }
 ACT.avciRoute = d => { if(VS?.args?.mode!=='well')return;const i=+d.phase,j=+d.branch;if(![0,1,2].includes(i)||![0,1].includes(j))return;VS.args.route[i]=j;redraw(); };
-ACT.mode = d => { const c = MODE_VS[d.m](); openVs({ extra: modVsNote(d.m), ...c, args: { mode: d.m, ...(d.m==='well'?{route:[0,0,0]}:{}) } }); if (c.back) VS.backTo = c.back; };
+// O-9 (G2): zindan kipi VS ekranında da "Olası Ganimet" şeridi (codex.dungeon; anahtar ui-zindan.js zGanimet ile aynı → önbellek ortak).
+const ZG_MOD = new Set(['depth', 'kule', 'well', 'rift', 'seal']);
+const modGanimet = m => { if (!ZG_MOD.has(m)) return {}; const gk = `z:${m}:${m === 'depth' ? S.depth || 0 : m === 'kule' ? S.kule || 0 : ''}:${S.lvl}`;
+  return { gnm: gk, loot: ganimetIste(gk, 'codex.dungeon', { mode: m }, l => { if (VS?.gnm !== gk) return; VS.loot = l; if (cur()?.scr === 'vs') redraw(); }) }; };
+ACT.mode = d => { const c = MODE_VS[d.m](); openVs({ extra: modVsNote(d.m), ...c, ...modGanimet(d.m), args: { mode: d.m, ...(d.m==='well'?{route:[0,0,0]}:{}) } }); if (c.back) VS.backTo = c.back; };
 ACT.arenaVs = d => { const o = S.arena.opp[+d.i]; openVs({ title: `Meydan · ${o.name}`, foe: `${esc(o.name)} <span class="mut">· ${o.rating} puan</span>`, waves: [soloUnits(o.units)], args: { mode: 'arena', opp: +d.i }, rules: ['Rakibi yapay zekâ oynar', `${ARENA.turnCap} tur tamamlandığında kazanan yoksa beraberlik`, `Zafer: +${RULES.arena.san[0]} şan · +${ARENA_PTS.win} puan`, ...oppRule(o)] }); };
 ACT.liveFind = async () => { const r = await run('live.find'); if (!r) return; const o = S.arena.liveOpp; openVs({ title: `Canlı Meydan · ${o.name}`, foe: `${esc(o.name)} <span class="mut">· ${o.rating} puan</span>`, waves: [soloUnits(o.units)], args: { mode: 'live' }, rules: [`Hamle süresi ${RULES.live.timer} sn`, 'Süre dolarsa yapay zekâ oynar', `${ARENA.turnCap} tur tamamlandığında kazanan yoksa beraberlik`, `Zafer: +${RULES.live.san[0]} şan · +${ARENA_PTS.win} puan`] }); };
 
@@ -298,6 +306,11 @@ export function p25dArma() {
   }).catch(() => { p25dYuk = null; }));
 }
 setTimeout(p25dArma, 6000); // savaş bitmeden hazır olsun (küçük paket, ~30 KB)
+// V15-02 (G2): Zafer ödül kalkanlarında büyük ödül simgesi (icons.js riBuyuk; ikon-akce, ikon-xp-kalkani, bileği taşları, muska, toz …).
+// Görsel hazır değilse '' döner ve eski satır içi simge kalır (yer tutucu yok). Tek kaynak ödülü büyük simge + aynı metin (dropText);
+// eşya ya da birden çok ödül eski liste (lootBox) ile gösterilir.
+const rb = k => (ribUrl(k) ? riBuyuk(k) : '');
+const tekOdul = loot => { if (loot?.length !== 1 || loot[0].t === 'item') return ''; const b = rb(lootKind(loot[0])); return b ? `<div class="loot p25r-rb"><div>${b}<span>${esc(dropText(loot[0]))}</span></div></div>` : ''; };
 /** Savaş sonucunu gösterir (PvE/boss/zindan/PvP/klan/baskın; tüm türler aynı ekran). b: battle.start kaydı, r: battle.finish sonucu. */
 export function showResult(b, r, args, auto) {
   const m = r.mode, tier = (m === 'stage' && b.opts.tier) || 0, stage = m === 'stage' ? stageDef(b.ref, tier) : null, next = stage && stageDef(`${stage.zone}-${stage.n + 1}`, tier);
@@ -330,7 +343,7 @@ export function showResult(b, r, args, auto) {
   // Ana üs düğmesi oyuncunun en son bulunduğu yere döner (başkent / Yemin Pazarı / klan toprağı; açılış ormanında Kemikli Koru).
   const home = hooks.ormanOn?.() ? 'Kemikli Koru’ya dön' : (hooks.placeName?.() || capitalOf(S.faction));
   const won = avciResult ? avciResult === 'zafer' : r.win || m === 'clanboss' || m === 'baskin';
-  const loot = lootBox(r.loot);
+  const loot = tekOdul(r.loot) || lootBox(r.loot);
   // P25-d (24 Kas, referans docs/referans/p25-ek-ekranlar/09–10): kendi çerçeveli sonuç ekranı — üstte arma (zafer: kanatlı
   // altın, yenilgi: mat gümüş-demir; p25-d-png.js), büyük başlık, yıldızlar, üç metal ödül kartı, PvP puan şeridi, düğmeler.
   // Sınıf "p25bres" eski .bres/.rz2 kurallarını ve P24 kabuğunu ([class*="bres"] hariç tutulur) devre dışı bırakır; görünüm css/p25-d.css.
@@ -343,7 +356,7 @@ export function showResult(b, r, args, auto) {
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>
     <div class="p25r-in">
-    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${ri('akce')} +${fmt(r.akce || 0)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `<i class="p25r-tp">XP</i>${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}</div><div class="p25r-card es"><small>Eşya</small>${loot || `<b class="p25r-none">${r.win && m === 'stage' ? 'Bu sefer düşmedi' : '—'}</b>`}</div></div>
+    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(r.akce || 0)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}</div><div class="p25r-card es"><small>Eşya</small>${loot || `<b class="p25r-none">${r.win && m === 'stage' ? 'Bu sefer düşmedi' : '—'}</b>`}</div></div>
     ${puan}
     <div class="p25r-ek">${extra.map(x => `<p>${x}</p>`).join('')}
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}

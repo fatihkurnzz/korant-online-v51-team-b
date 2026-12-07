@@ -8,8 +8,25 @@ import { leagueIndex, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
 import { partyUnits, partyPower, power, soloUnits } from '../shared/hero.js';
 import { partyIds } from '../shared/roster.js';
 import { RULES } from '../shared/rules.js';
-import { svg, ri } from './icons.js';
+import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { seasonHead, oppTags } from './ui-pvp.js';
+import { v15Url, v15Yukle } from './p35-v15.js';
+
+// B3 V15-03 (G3): rakip kartı portresi iki halkın portre paketinden (rakip karşı halktan). Botlarda cinsiyet verisi yok → kimlikten
+// belirlenimci seçim; aynı listede aynı portre mümkünse tekrar etmez. Pakette olmayan parça (Kragmir büyücü erkek / şifacı kadın)
+// öbür cinsiyete düşer; hiçbiri yoksa ya da V15 kapalıysa '' → eski portre (unitImg) kalır.
+const V15_SINIF = { warrior: 'savasci', mage: 'buyucu', priest: 'sifaci', rogue: 'suikastci' };
+export function v15OppPortre(list) {
+  v15Yukle('portre', 'sancak'); v15Yukle('portre', 'ocak'); // ikisi de bir kez iner; inince açık pencere yeniden çizilir
+  const used = new Set();
+  return list.map(o => {
+    const c = V15_SINIF[o?.units?.[0]?.cls || o?.cls], h = o?.faction; if (!c || (h !== 'sancak' && h !== 'ocak')) return '';
+    let s = 7; for (const ch of String(o.id ?? o.name ?? '')) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
+    const sira = (s >> 3) & 1 ? ['erkek', 'kadin'] : ['kadin', 'erkek'], var_ = sira.map(g => [h + c + g, v15Url(`portre-${c}-${g}`, h)]).filter(x => x[1]);
+    const x = var_.find(v => !used.has(v[0])) || var_[0]; if (!x) return '';
+    used.add(x[0]); return x[1];
+  });
+}
 
 const MZ = { tab: 'fight' };
 const used = k => S.daily[k] || 0;
@@ -39,11 +56,12 @@ function fightPage() {
   const left = ticketsLeft(), max = ticketsMax(), free = !A.opp.length || now() - A.oppAt >= ARENA.refreshMs;
   const h = hourOf(now()), liveOpen = h === 13 || h === 21 || DEV;
   const tok = Array.from({ length: Math.min(max, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('');
+  const pv = v15OppPortre(A.opp);
   const opp = A.opp.map((o, i) => {
     const pw = o.power;
-    return `<div class="mz-opp" style="--fc:${FACTIONS[o.faction].color}">
+    return `<div class="mz-opp${pv[i] ? ' v15p' : ''}" style="--fc:${FACTIONS[o.faction].color}">
       <div class="mz-who">${unitImg(o.units[0], 'sm')}<span><b>${tName(o.name, o.ti, o.rk)}</b><small>Sv. ${o.lvl} · ${o.rating} puan</small><i class="mz-fac">${FACTIONS[o.faction].name}</i>${oppTags(o)}</span></div>
-      <div class="mz-team">${soloUnits(o.units).map(u => `<span class="mz-u">${unitImg(u, '')}<small>Sv.${u.lvl || o.lvl}</small></span>`).join('')}</div>
+      <div class="mz-team">${soloUnits(o.units).map((u, j) => `<span class="mz-u">${j === 0 && pv[i] ? `<img class="pt hero mz-v15p${pv.indexOf(pv[i]) < i ? ' ayna' : ''}" src="${pv[i]}" alt="" draggable="false" decoding="async">` : unitImg(u, '')}<small>Sv.${u.lvl || o.lvl}</small></span>`).join('')}</div>
       <div class="mz-pow"><small>Güç</small><b>${fmt(pw)}</b><em>+${RULES.arena.san[0]} ${ri('san')} · +${ARENA_PTS.win} puan</em></div>
       <button class="btn red mz-go" data-a="arenaVs" data-i="${i}" ${left > 0 ? '' : 'disabled'}>Savaş</button></div>`;
   }).join('') || '<p class="mut" style="text-align:center">Rakip kalmadı. Listeyi yenile.</p>';
@@ -103,7 +121,7 @@ ACT.mzBackDef = () => ACT.meydan({ tab: 'def' });
 function shopPage() {
   return `<div class="mz-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Şan meydan zaferlerinden, sezon ödüllerinden ve seferden gelir. Ürünler her gün yenilenir.</span></div>
     <div class="kv-grid mz-shop">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = S.san >= x.cost && n < x.max; return `<div class="kv-card ${n >= x.max ? 'sold' : ''}">
-      <span class="kv-badge">Günde ${x.max}</span>${resTile(x.give ? lootKind(x.give) : 'ticket', 'kv-ico')}
+      <span class="kv-badge">Günde ${x.max}</span>${((k) => ribUrl(k) ? `<span class="ico rs kv-ico g3-rb">${riBuyuk(k)}</span>` : resTile(k, 'kv-ico'))(x.give ? lootKind(x.give) : 'ticket')}
       <b class="kv-name">${x.name}</b><span class="mut kv-desc">${x.desc}</span><span class="chip">Bugün ${n}/${x.max}</span>
       <button class="btn kv-buy" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('san')} ${fmt(x.cost)} Şan</button></div>`; }).join('')}</div>`;
 }

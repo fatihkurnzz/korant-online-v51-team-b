@@ -16,7 +16,7 @@ import {
   STAGE_TIERS, starsOf, CLIMB, climbLevel, climbRewards, MOD_MODES, modNow, modById, modLines, modBonusLines, FARM, farmActive,
 } from '../shared/pvp.js';
 import { farmZoneOpen, farmStock, farmCapHours } from '../shared/pvpcalc.js';
-import { svg, ri } from './icons.js';
+import { svg, ri, riBuyuk } from './icons.js';
 import { skillIcon } from './skill-icons.js';
 
 // Ortak durum: Kapı'nın bölgeler sekmesinde seçili zorluk kademesi (ui-battle.js okur)
@@ -170,6 +170,8 @@ function titleRows() {
   return `<h3>Sezon unvanın <span class="mut">· bu sezon boyunca seçilebilir</span></h3>${ids.map(id => `<div class="row">${med('crown', 'gold')}<div class="grow"><b>${SEASON_TITLES[id]}</b><br><span class="mut">Profilinde, sohbette ve sıralamada adının yanında görünür; fotoğrafına sezon çerçevesi takar.</span></div><button class="btn sm ${S.ach?.title === id ? '' : 'green'}" data-a="seasonTitle" data-id="${S.ach?.title === id ? '' : id}">${S.ach?.title === id ? 'Kaldır' : 'Seç'}</button></div>`).join('')}`;
 }
 ACT.seasonTitle = async d => { const r = await run('season.title', { id: d.id || null }); if (r) { toast(r.title ? `Unvanın: ${SEASON_TITLES[r.title]}` : 'Sezon unvanı kaldırıldı.'); redraw(); } };
+// B3 V15 (G3): sezon ödül plakasında büyük boyalı simge (riBuyuk; hazır değilse aynı kutuda kod simgesi) — yalnız boyalı karşılığı olan tür (yakut)
+const szChip = d => (d.t === 'yakut' ? lootChip(d).replace(/<span class="ri ri-gem[^>]*>(?:<svg[^]*?<\/svg>|<img[^>]*>)<\/span>/, riBuyuk('gem')) : lootChip(d));
 function seasonNow() {
   const D = cur().data;
   if (!D) return loading;
@@ -178,13 +180,13 @@ function seasonNow() {
   let fin = A.rating; for (let i = 0; i < weeksLeft; i++) fin = softWeek(fin);
   // B3 (P35 Meydan Sezonu): solda lig arması + puan + ilerleme, sağda bu ligin sezon sonu ödülleri ve lig basamak şeridi; "Nasıl işler?" açılır bilgiye alındı
   const next = LEAGUES[l + 1], base = LEAGUES[l].min, prog = next ? Math.max(0, Math.min(1, (A.rating - base) / (next.min - base))) : 1, LC = ['#b07a4a', '#c9d2dc', '#f2c24a', '#e0563c'];
-  const crest = `<span class="sz-crest" style="--lc:${LC[l] || LC[0]}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v24c0 18-12 28-28 34C16 64 4 54 4 36V12z" fill="var(--lc)" stroke="#1a0f06" stroke-width="3"/><path d="M32 10 52 17v19c0 13-8 21-20 26-12-5-20-13-20-26V17z" fill="#0005"/><circle class="sz-gem" cx="32" cy="34" r="9"/><circle cx="29" cy="31" r="3" fill="#fff6"/></svg></span>`;
+  const crest = `<span class="sz-crest l${l}" style="--lc:${LC[l] || LC[0]}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v24c0 18-12 28-28 34C16 64 4 54 4 36V12z" fill="var(--lc)" stroke="#1a0f06" stroke-width="3"/><path d="M32 10 52 17v19c0 13-8 21-20 26-12-5-20-13-20-26V17z" fill="#0005"/><circle class="sz-gem" cx="32" cy="34" r="9"/><circle cx="29" cy="31" r="3" fill="#fff6"/></svg></span>`;
   return `<div class="sz-top"><div class="sz-l">${crest}<b class="sz-lg">${LEAGUES[l].name}</b><b class="sz-pt">${fmt(A.rating)}</b><small class="sz-pl">Meydan Puanı</small>
         <div class="pbar"><i style="width:${prog * 100}%"></i></div><span class="mut">${next ? `${next.name} ligine ${next.min - A.rating} puan` : 'En üst lig'}</span>
         <span class="sz-rec">${D.rank ? `<b>${D.rank}. sıra</b>` : g < SEASON.minGames ? `sıralama için ${SEASON.minGames - g} dövüş daha` : 'ilk 200’ün dışında'} · ${A.sw || 0} galibiyet / ${A.sl || 0} yenilgi</span></div>
       <div class="sz-r"><div class="sz-hd"><b>Sezon ${D.no}</b><span class="mut">${dateText(D.start)} – ${dateText(D.end - 1)} · bitişine ${left(D.end - now())}</span></div>
         <h3 class="sz-h">Sezon Sonu Ödülleri <span class="mut">· ${LEAGUES[l].name} ligi</span></h3>
-        <div class="sz-rw">${seasonGive(l, 0).map(lootChip).join('')}${LEAGUE_REWARD[l].title ? `<span class="chip rw pv-tt">Unvan ve çerçeve: ${SEASON_TITLES[LEAGUE_REWARD[l].title]}</span>` : ''}<button class="btn sz-all" data-a="season" data-tab="rew">Tüm ödüller</button></div>
+        <div class="sz-rw">${seasonGive(l, 0).map(szChip).join('')}${LEAGUE_REWARD[l].title ? `<span class="chip rw pv-tt">Unvan ve çerçeve: ${SEASON_TITLES[LEAGUE_REWARD[l].title]}</span>` : ''}<button class="btn sz-all" data-a="season" data-tab="rew">Tüm ödüller</button></div>
         <div class="sz-lad">${LEAGUES.map((L, i) => `<span class="${i === l ? 'on' : i < l ? 'done' : ''}" style="--lc:${LC[i] || LC[0]}"><b>${L.name}</b><small>${L.min ? `${fmt(L.min)}+` : 'başlangıç'}</small></span>`).join('')}</div></div></div>
     <div class="kv pv-kv"><div><small>Pazartesi puanın</small>${weeksLeft ? softWeek(A.rating) : 'sezon biter'}</div><div><small>Dövüşmezsen sezon sonu</small>${fin} · ${LEAGUES[leagueIndex(fin)].name}</div><div><small>Yeni sezona başlangıç</small>${softSeason(fin)}</div><div><small>Ödül için dövüş</small>${Math.min(g, SEASON.minGames)}/${SEASON.minGames}</div></div>
     ${titleRows()}

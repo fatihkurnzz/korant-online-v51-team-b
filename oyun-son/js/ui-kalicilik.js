@@ -35,7 +35,7 @@ setInterval(() => { if (S && !hud.hidden) otoIntro(); }, 1500);
 TUTLOCK.hold = () => !!(S?.tut && !S.tut.end && ['battle', 'bar'].includes(TUT_STEPS[S.tut.s])); // K2: ilk iki öğretici savaşında OTO kapalı başlar
 TUTLOCK.pot = () => !!(S?.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'bar' && !S.tut.f?.pot && !BT.pot); // iksir içilmeden savaş sürmez (19 Kas) // savaşta oyuncunun yetenek ve iksir kullandığı (öğretici 'bar' adımı)
 import { POT } from '../shared/mana.js';
-import { svg, ri } from './icons.js';
+import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { CLASSES, FACTIONS, GAME, UNLOCK, QUESTS, IDLE, hourOf, weekDay } from '../shared/content.js';
 import { seasonEndAt } from '../shared/pvp.js';
 import { GRADES, itemBase } from '../shared/items.js';
@@ -179,7 +179,10 @@ const gearName = d => `${GRADES[d.g].name} eşya`;
 const dropFull = d => (d.t === 'gear' ? `${gearName(d)} (seviyene uygun, rastgele)` : dropText(d));
 const dropChip = d => (d.t === 'gear' ? `<span class="chip rw">${ri('gear')}${gearName(d)}</span>` : lootChip(d));
 // Hücredeki kısa gösterim: ikon + sayı (tam metin, hücreye dokununca ve bugünün satırında yazılır)
-const dropMini = d => `<span class="kd">${ri(d.t === 'gear' ? 'gear' : lootKind(d))}<b>${d.t === 'gear' ? GRADES[d.g].name : fmt(d.n)}</b></span>`;
+// B3 G5 (V15-02): takvim kutucuğunda boyalı büyük ödül simgesi (riBuyuk; görsel hazır değilse eski kod simgesi). 7. günün kademe eşyası
+// (rastgele) büyük gün sandığıyla gösterilir; ad ve adet aynı kalır.
+const dropIc = (d, big) => { const k = d.t === 'gear' ? (big ? 'sandik7' : '') : lootKind(d); return k && ribUrl(k) ? riBuyuk(k) : ri(d.t === 'gear' ? 'gear' : lootKind(d)); };
+const dropMini = (d, big) => `<span class="kd">${dropIc(d, big)}<b>${d.t === 'gear' ? GRADES[d.g].name : fmt(d.n)}</b></span>`;
 ACT.calendar = d => openWin({
   // alınacak giriş ödülü varsa o sekme, yoksa etkinlikler açılır
   title: 'Takvim', tab: d?.tab || (calReady(S, now()) ? (S.cal.n7.n < CAL7.length && cal7Ready(S, now()) ? 'n7' : 'm28') : 'ev'),
@@ -226,7 +229,7 @@ ACT.evGo = d => { closeWin(); EVGO[d.id]?.(); };
 function cal7Html() {
   const n = S.cal.n7.n, done = n >= CAL7.length, ready = cal7Ready(S, now());
   return `<div class="hint"><b>Hoş geldin takvimi:</b> her gün bir ödül, yedi ödülle tamamlanır. Gün kaçırırsan sıfırlanmaz; kaldığın günden devam edersin.</div>
-    <div class="cal7">${CAL7.map((drops, i) => `<button class="kc ${i < n ? 'got' : i === n && ready ? 'now' : ''} ${i === CAL7.length - 1 ? 'big' : ''}" data-a="calInfo" data-k="n7" data-i="${i}"><small>${i + 1}. gün${i === CAL7.length - 1 ? '<b class="cal7-buyuk"> · Büyük Ödül</b>' : ''}</small><span class="kr">${drops.map(dropMini).join('')}</span>${i < n ? '<em>Alındı</em>' : ''}</button>`).join('')}</div>
+    <div class="cal7">${CAL7.map((drops, i) => `<button class="kc ${i < n ? 'got' : i === n && ready ? 'now' : ''} ${i === CAL7.length - 1 ? 'big' : ''}" data-a="calInfo" data-k="n7" data-i="${i}"><small>${i + 1}. gün${i === CAL7.length - 1 ? '<b class="cal7-buyuk"> · Büyük Ödül</b>' : ''}</small><span class="kr">${drops.map(x => dropMini(x, i === CAL7.length - 1)).join('')}</span>${i < n ? '<em>Alındı</em>' : ''}</button>`).join('')}</div>
     ${done ? '<p class="mut">Yedi ödülün hepsini aldın. Aylık takvim her gün yeni bir ödül verir.</p>' : `<div class="row">${med('gift', 'gold')}<div class="grow"><b>${n + 1}. gün ödülü</b><div class="chips">${CAL7[n].map(dropChip).join('')}</div></div><button class="btn green" data-a="calClaim" data-k="n7" ${ready ? '' : 'disabled'}>${ready ? 'Ödülü Al' : `${clockText(nextDayAt(now()) - now())} sonra`}</button></div>`}`;
 }
 function cal28Html() {
@@ -663,9 +666,16 @@ function place() {
   let x, y;
   const bw = bub.offsetWidth, bh = bub.offsetHeight, rbox = s => { const e = q1(s); return vis(e) ? lrect(e) : null; };
   if (g.strip === 'battle') { // savaş (19 Kas düzeni): soldaki dikey yetenek çubuğuyla sağ alttaki hız/OTO düğmelerinin arası, altta
-    const a = rbox('#skills'), b = rbox('#bctl2'), x0 = (a ? a.x + a.w : 0) + 8, x1 = (b ? b.x : W) - 8;
-    const mw = `${Math.max(200, x1 - x0)}px`; if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
-    x = Math.max(x0, x0 + (x1 - x0 - bw) / 2); y = H - bh - pad;
+    const a = rbox('#skills'), b = rbox('#bctl2'), x0 = (a ? a.x + a.w : 0) + 8, x1 = (b ? b.x : W) - 8, R0 = document.documentElement;
+    if (x1 - x0 >= 240 || R0.classList.contains('rot')) { // arada yer var (ya da döndürülmüş kip): eski yerleşim
+      const mw = `${Math.max(200, x1 - x0)}px`; if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
+      x = Math.max(x0, x0 + (x1 - x0 - bw) / 2); y = H - bh - pad;
+    } else { // B3 G4: dar ekranda (667) yetenek çubuğu ile OTO arası şeride yetmez (200 px'e açılıp yaratığın ve Otomatik düğmesinin üstüne
+      // biniyordu) → sol üstte, oyuncu çerçevesinin altında dar sütun (yaratıklar sağda, düğmeler altta; metin aynı)
+      const cs = getComputedStyle(R0), sv = k => parseFloat(cs.getPropertyValue(k)) || 0;
+      const mw = `${Math.round(Math.min(250, Math.max(168, W * 0.27)))}px`; if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
+      x = Math.max(8, sv('--sal')); y = sv('--sat') + (R0.classList.contains('narrow') ? 68 : 80);
+    }
   } else if (g.strip) { // açık pencere (savaş sonucu): altında yer varsa altına, yoksa üstüne; ikisi de yoksa en üste
     if (bub.style.maxWidth) bub.style.maxWidth = '';
     const A = rbox('#modal .box'), below = A ? H - (A.y + A.h) : 0;

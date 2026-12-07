@@ -26,6 +26,7 @@ import { hideChatBar } from './ui-social.js';
 import { onView } from './orient.js';
 import { charCreated, p23On, p23Img, p23Fit } from './ui-karakter.js';
 import { svg } from './icons.js';
+import { v15Yukle } from './p35-v15.js'; // B3 G4 V15: oluşturma paneli (olustur paketi; halk = seçili taraf, setMood → data-faction)
 import { LANG_KEYS, lang } from './i18n.js';
 import { sprUrl, sprBox, yuzUrl } from './karakter-png.js';
 
@@ -61,7 +62,7 @@ ACT.charCreate = () => {
 };
 let nameCheck = null;
 function open() {
-  close();
+  close(); v15Yukle('olustur');
   const b = V.box = document.createElement('div');
   b.id = 'olz'; b.className = 'vz';
   const n = (ACC?.chars || []).length;

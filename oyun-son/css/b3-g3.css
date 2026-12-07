@@ -228,7 +228,7 @@ html.k24[data-faction] #win .mz-fight .mz-pow em { line-height:1.1; }
 html[data-faction] #win .chat .cm { min-height:44px; margin:0 !important; padding-block:0 !important; }
 html[data-faction] #win .chat .chlist { gap:2px !important; }
 html[data-faction] #win .chat .chpin.annpin { padding:4px 8px !important; margin:0 0 4px !important; min-height:0; font-size:12px; }
-html[data-faction] #win .chat .chpin.annpin span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html[data-faction] #win .chat .chpin.annpin span { line-height:1.2; } /* V15 (G3): kesilmez; sığmayan dilde (EN 667) iki satıra iner */
 /* Kral Otağı: taht kartı kısa, adaylar tek satırlık sıkı satırlar (üçü ilk görünümde), başlık şeridinde sıkışan etiket gizli (aynı bilgi alt başlıkta) */
 html[data-faction] #win:has(.p23-okart) header .wres.wtag { display:none !important; }
 html[data-faction] #win .okart.p23-okart { display:grid; grid-template-columns:64px minmax(0,1fr); gap:8px; align-items:center; padding:2px 6px !important; min-height:0 !important; }
@@ -782,3 +782,140 @@ html.narrow[data-faction][data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-o
 html[data-faction][data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-open > .mbtns:has(> .pst-del) > .btn { font-size: 12.5px !important; letter-spacing: .5px !important; padding-left: 10px !important; padding-right: 10px !important; padding-top: 0 !important; padding-bottom: 0 !important; height: 46px !important; max-height: 46px !important; }
 html.narrow[data-faction][data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-open > .mbtns > .btn.pst-del { min-width: 72px !important; }
 html.narrow[data-faction][data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-open > .mbtns:has(> .pst-del) > .btn { font-size: 12px !important; letter-spacing: 0 !important; padding-left: 8px !important; padding-right: 8px !important; }
+
+/* ================= B3 V15 bağlama (G3, 07.12) — her kural html.v15… önekli; var(--v15-x, <eski>) yedekli; ?v15=0'da eski görünüş ================= */
+/* ---- Meydan · Savaş: V15-03 rakip portreleri (ui-meydan.js v15OppPortre, iki halk paketi) uzun kart görseli; lig şeridi inceltildi (tek satır başlık); lig arması V15-25 ---- */
+html.v15.k24[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p { height:var(--mzph, 128px) !important; padding-top:var(--mzpt, 24px); box-sizing:border-box; object-fit:cover; object-position:50% 0; background:radial-gradient(ellipse 70% 80% at 50% 38%, color-mix(in srgb, var(--fc, #888) 42%, #241a12) 0%, #0d0907 78%); }
+html.v15.k24.narrow[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p { --mzph:106px; --mzpt:40px; }
+html.v15.k24[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p.ayna { transform:scaleX(-1); } /* aynı portre ikinci kez: aynalanır (Kragmir'de eksik iki parça) */
+html.v15.k24[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u::after { height:42px; background:linear-gradient(transparent, #000e); }
+/* ad satırı portrenin üst kenarına biner (koyu geçişli şerit): portre adın arkasından başlar, kart boyu değişmez */
+html.v15.k24[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-team { grid-row:1 / 3 !important; align-self:start; }
+html.v15.k24[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-who { grid-row:1 !important; z-index:2; align-self:start; margin:0 -2px; padding:2px 4px 10px; border-radius:6px 6px 0 0; background:linear-gradient(#000000e6 0%, #000000b0 62%, transparent); }
+html.v15.k24[data-faction] #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u::before { box-shadow:inset 0 0 14px 2px #000a, inset 0 0 0 1px #fff3; }
+html.v15-halk.k24[data-faction] #win#win .mz-fight .mz-crest { width:46px; height:46px; background:center / contain no-repeat; filter:drop-shadow(0 2px 3px #000c); }
+html.v15-halk.k24[data-faction] #win#win .mz-fight .mz-crest.l0 { background-image:var(--v15-lig-armasi-bronz, none); }
+html.v15-halk.k24[data-faction] #win#win .mz-fight .mz-crest.l1 { background-image:var(--v15-lig-armasi-gumus, none); }
+html.v15-halk.k24[data-faction] #win#win .mz-fight .mz-crest.l2 { background-image:var(--v15-lig-armasi-altin, none); }
+html.v15-halk.k24[data-faction] #win#win .mz-fight .mz-crest.l3 { background-image:var(--v15-lig-armasi-sampiyon, none); }
+html.v15-halk.k24[data-faction] #win#win .mz-fight .mz-crest > svg { visibility:hidden; }
+html.v15-halk.k24.narrow[data-faction] #win#win .mz-fight .mz-crest { width:38px; height:38px; }
+/* ---- Meydan · Şan Dükkânı: V15-15 halk şan madalyonları (Can / Saldırı ve büyü / Savunma) ---- */
+html.v15-halk[data-faction] #win#win .mz-hall .mz-hc .mz-hi { background:center / contain no-repeat; }
+html.v15-halk[data-faction] #win#win .mz-hall .mz-hc.hp .mz-hi { background-image:var(--v15-san-madalyon-can, none); }
+html.v15-halk[data-faction] #win#win .mz-hall .mz-hc.atk .mz-hi { background-image:var(--v15-san-madalyon-saldiri-buyu, none); }
+html.v15-halk[data-faction] #win#win .mz-hall .mz-hc.def .mz-hi { background-image:var(--v15-san-madalyon-savunma, none); }
+html.v15-halk[data-faction] #win#win .mz-hall .mz-hc .mz-hi > * { visibility:hidden; }
+html.v15-halk.k24[data-faction] #win#win .mz-san .mz-hc .mz-hi { width:100px !important; height:100px !important; margin-block:-6px -2px; }
+html.v15-halk.k24.narrow[data-faction] #win#win .mz-san .mz-hc .mz-hi { width:72px !important; height:72px !important; margin-block:-4px -2px; }
+/* ---- Meydan Sezonu: V15-25 halk lig arması (ui-pvp.js .sz-crest.l<lig>); yakut ödülü riBuyuk ---- */
+html.v15-halk[data-faction] #win#win .sz-l .sz-crest { width:132px !important; height:124px !important; background:center / contain no-repeat !important; filter:drop-shadow(0 4px 8px #000c); }
+html.v15-halk.narrow[data-faction] #win#win .sz-l .sz-crest { width:96px !important; height:86px !important; }
+html.v15-halk[data-faction] #win#win .sz-l .sz-crest > svg { visibility:hidden; }
+html.v15-halk[data-faction] #win#win .sz-crest.l0 { background-image:var(--v15-lig-armasi-bronz, none) !important; }
+html.v15-halk[data-faction] #win#win .sz-crest.l1 { background-image:var(--v15-lig-armasi-gumus, none) !important; }
+html.v15-halk[data-faction] #win#win .sz-crest.l2 { background-image:var(--v15-lig-armasi-altin, none) !important; }
+html.v15-halk[data-faction] #win#win .sz-crest.l3 { background-image:var(--v15-lig-armasi-sampiyon, none) !important; }
+html[data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) .rib { --rib:50px; margin-top:-3px; }
+html.narrow[data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) .rib { --rib:38px; margin-top:-2px; }
+/* ---- Klan (klansız): V15-11 kilitli karargâh tesisleri büyük resimli kart (resim üstte, ad altta, kilit resmin ortasında); komutan bindirmesi yok (sahnede NPC var) ---- */
+html.v15-ortak[data-faction] #win#win .kl-tpre { gap:6px !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .kl-tp { flex-direction:column !important; align-items:center; justify-content:flex-start; gap:2px !important; padding:3px 3px 4px !important; text-align:center; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi { width:100% !important; height:62px !important; border:0 !important; border-radius:4px; background-color:transparent !important; background-size:contain !important; box-shadow:none !important; filter:saturate(.7) brightness(.78) drop-shadow(0 2px 3px #000c) !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi[data-ic="f_talim"] { background-image:var(--v15-klan-tesis-talim-meydani, var(--p25c-f_talim)) !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi[data-ic="f_demirhane"] { background-image:var(--v15-klan-tesis-demirhane, var(--p25c-f_demirhane)) !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi[data-ic="f_ambar"] { background-image:var(--v15-klan-tesis-ambar, var(--p25c-f_ambar)) !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi[data-ic="f_gozcu"] { background-image:var(--v15-klan-tesis-gozcu-kulesi, var(--p25c-f_gozcu)) !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi[data-ic="ic_sancak"] { background-image:var(--v15-klan-tesis-sancak-salonu, var(--p25c-ic_sancak)) !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre small { font-size:12px !important; line-height:1.1 !important; white-space:nowrap; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .kl-tl { left:50% !important; top:34px !important; transform:translate(-50%, -50%); width:24px !important; height:24px !important; border:1px solid #c9a45a99; box-shadow:0 1px 4px #000; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .kl-tl :is(.ri, svg) { width:14px !important; height:14px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre .p25c-fi { height:48px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre .kl-tl { top:27px !important; width:20px !important; height:20px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre small { font-size:11px !important; white-space:normal; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .kl-tp { position:relative; padding:2px !important; overflow:hidden; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi { height:60px !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre small { position:absolute; left:0; right:0; bottom:0; padding:8px 2px 2px; background:linear-gradient(transparent, #000000d9 55%); color:#f3e7c6 !important; text-shadow:0 1px 2px #000; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .kl-tl { top:26px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre .p25c-fi { height:50px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre small { white-space:nowrap; letter-spacing:-.02em; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre .kl-tl { top:20px !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi { height:50px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre .p25c-fi { height:42px !important; }
+html.v15-ortak[data-faction] #win#win .kl-tpre .kl-tl { top:21px !important; }
+html.v15-ortak.narrow[data-faction] #win#win .kl-tpre .kl-tl { top:17px !important; }
+html.v15-ortak[data-faction] #win#win:has(.kl-tpre) .page > .hint:first-child { padding-block:3px !important; margin-bottom:3px !important; line-height:1.25; }
+/* ---- Posta: ekler V15-04 ek ödül yuvasında büyük boyalı simge (ui-town.js ekChip → riBuyuk), ad altında; "Tüm ekleri al" etkin (birincil) düğme ---- */
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw { width:92px; min-height:0; padding:0 0 2px !important; gap:3px; background:none !important; border:0 !important; box-shadow:none !important; color:#3b2a12 !important; font-weight:700; line-height:1.12; text-shadow:none; }
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:58px; padding:9px; box-sizing:border-box; background:var(--v15-ek-odul-yuvasi, none) center / 100% 100% no-repeat; filter:drop-shadow(0 2px 2px #0007); }
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib > img { filter:drop-shadow(0 1px 2px #000a); }
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib.rib-yedek > svg { width:62%; height:62%; }
+html.v15-ortak.narrow[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw { max-width:84px; font-size:11px !important; }
+html.v15-ortak.narrow[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:48px; padding:7px; }
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chips { gap:5px !important; flex-wrap:nowrap !important; }
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw { width:auto; flex:1 1 0; min-width:0; max-width:92px; }
+html.v15-ortak[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:52px; padding:8px; }
+html.v15-ortak.narrow[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:46px; padding:7px; }
+/* EN 667: "Claim all attachments" düğmeye sığar (iki satıra kırılabilir, harf aralığı daralır) */
+html.lang-en[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .btn.mlx-hepsi { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; letter-spacing:.02em !important; line-height:1.05 !important; text-wrap:balance; }
+html.lang-en.narrow[data-faction] #win#win#win[data-scr="posta"] .mlx-2 .btn.mlx-hepsi { font-size:12px !important; padding-inline:12px !important; }
+/* ---- Profil: V15-04 boş kuşam yuvasında SOLUK silüet (yuva sırası shared/items.js SLOT_KEYS: wr wl helm chest legs gloves boots ear1 ear2 neck ring1 ring2 belt); gerçek eşya sanılmaz ---- */
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty { position:relative; }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty > :is(svg, img) { visibility:hidden; }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty::after { content:''; position:absolute; inset:16%; background:var(--s) center / contain no-repeat; filter:grayscale(1) brightness(1.15) contrast(.9); opacity:.42; pointer-events:none; } /* soluk ama seçilir: koyu oyma yuvada .55 parlaklık görünmüyordu (B3 t5: "ekipman bölümü ölü") */
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(1) { --s:var(--v15-yuva-siluet-silah, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(2) { --s:var(--v15-yuva-siluet-kalkan, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(3) { --s:var(--v15-yuva-siluet-migfer, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(4) { --s:var(--v15-yuva-siluet-zirh, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(5) { --s:var(--v15-yuva-siluet-pantolon, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(6) { --s:var(--v15-yuva-siluet-eldiven, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(7) { --s:var(--v15-yuva-siluet-cizme, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(8) { --s:var(--v15-yuva-siluet-kupe, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(9) { --s:var(--v15-yuva-siluet-kupe, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(10) { --s:var(--v15-yuva-siluet-kolye, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(11) { --s:var(--v15-yuva-siluet-yuzuk, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(12) { --s:var(--v15-yuva-siluet-yuzuk, none); }
+html.v15-ortak.p23[data-faction] #modal .box.pq-box .pq-eq > .ico.empty:nth-child(13) { --s:var(--v15-yuva-siluet-kemer, none); }
+/* başlık: ayar dişlisi kapatma düğmesinden ayrık; rütbe / XP satırı okunur boyda */
+html.p23[data-faction] #modal .box.pq-box .pp-gear { right:80px !important; }
+html.narrow.p23[data-faction] #modal .box.pq-box .pp-gear { right:74px !important; }
+html.p23[data-faction] #modal .box.pq-box .pq-rk, html.p23[data-faction] #modal .box.pq-box .pq-rk small { font-size:12px !important; }
+/* ---- Sıralama: V15-03 küçük portre (ui-social.js v15Faces; çerçeve aynen), Elentha satır zemini lacivert (ilk üç sıranın madalya tonu korunur) ---- */
+html.v15[data-faction] #win#win .board.faces > button img.v15f, html.v15[data-faction] #win#win .board.faces > button .avf > img.v15f { object-fit:cover !important; object-position:50% 6% !important; background:radial-gradient(circle at 50% 40%, #3a3328, #0d0b09 75%); }
+html.v15[data-faction] #win#win .board.faces img.v15f.ayna { transform:scaleX(-1); }
+html.v15[data-faction] #win#win .board.faces > button :is(img.pt, .avf) { width:38px !important; height:38px !important; }
+html[data-faction="sancak"] #win#win .board.faces > button:nth-child(n+4):not(.me) { background:linear-gradient(#1b2a47, #0e1729) !important; box-shadow:inset 0 0 0 1px #3d5e9666, inset 0 1px 0 #8fc1ff22 !important; }
+html[data-faction] #win#win .board.faces > button > span:last-child { color:#f3ead2 !important; }
+html.v15[data-faction] #win#win .board.faces > button img.v15f, html.v15[data-faction] #win#win .board.faces > button .avf > img.v15f { object-view-box:inset(3% 23% 50% 23%); object-position:50% 30% !important; }
+/* ---- Arkadaşlar: boş durum kartı halkın V15 ana pencere paneli çerçevesinde (9 dilim) ---- */
+html.v15-halk[data-faction] #win#win[data-scr="arkadas"] .fr-empty { border:24px solid transparent !important; border-image:var(--v15-ana-pencere-panel) 70 fill / 24px / 0 stretch !important; background:none !important; box-shadow:0 6px 18px #000a !important; padding:4px 10px 6px !important; }
+html.v15-halk.narrow[data-faction] #win#win[data-scr="arkadas"] .fr-empty { border-width:18px !important; border-image-width:18px !important; }
+/* ---- Grubun çerçeveli pencereleri (Arkadaşlar, Posta, Sıralama, Sohbet, Meydan Sezonu) 880'de daha dar: iki yanda halk sahnesi görünür (B3 t5 sahne −5) ---- */
+html[data-faction]:not(.narrow):not(.kb):not(.vkb) #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)):not(.icm-var) .frame { --wc-w:min(calc(var(--lw) * .8), 900px) !important; } /* Sıralama hariç: 5 tam satır + açıklama yan yana 90%'da sığar */
+/* ---- Grubun pencerelerinde sol sekme sütununun boş alt kısmı: halkın özgün arması soluk filigran (yer varsa; yoksa 0'a büzülür) ---- */
+html[data-faction] #win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) .frame nav.tabs::after,
+html[data-faction] #win#win.full:has(.frame .mz) .frame nav.tabs::after { content:''; display:block; flex:0 1 104px; min-height:0; width:100%; margin-top:auto; margin-bottom:6px; background:var(--amb-sancak) center / contain no-repeat; opacity:.2; filter:drop-shadow(0 2px 4px #000); pointer-events:none; }
+html[data-faction="ocak"] #win#win.derli .frame nav.tabs::after, html[data-faction="ocak"] #win#win.full:has(.frame .mz) .frame nav.tabs::after { background-image:var(--amb-ocak); }
+/* ---- Meydan Marketi: V15-02 boyalı ürün simgesi (riBuyuk) mevcut nadirlik karesinde ---- */
+html.k24[data-faction] #win#win .mz-shop .kv-ico.g3-rb { display:grid; place-items:center; }
+html.k24[data-faction] #win#win .mz-shop .kv-ico.g3-rb > .rib { --rib:100%; width:100% !important; height:100% !important; }
+html.k24[data-faction] #win#win .mz-shop .kv-ico.g3-rb > .rib > img { filter:drop-shadow(0 2px 3px #000c) !important; }
+html.k24[data-faction]:not(.narrow) #win#win .mz-wallet { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.k24[data-faction]:not(.narrow) #win#win .mz-wallet .mut { font-size:12px !important; }
+html.lang-en.k24[data-faction] #win#win .mz-wallet { white-space:normal; }
+html.k24[data-faction] #win#win .mz-shop .kv-desc { color:#ddd3bb !important; }
+/* ---- Kral Otağı (yalnız CSS; ui-dunya.js G5 kilidinde): söz satırı okunur kontrastta, "sandık … · N oy" satırı ayırıcıdan ayrık, liste altında kaydırma ipucu (soluyan alt kenar), 667'de sekme alt başlıkları tek satır ---- */
+html[data-faction] #win#win .row.cand > .grow > .cslo { color:#e9dfc6 !important; opacity:1 !important; }
+html[data-faction] #win#win:has(.row.cand) .p23-okart + h3 { padding-bottom:6px !important; margin-bottom:5px !important; }
+html[data-faction] #win#win:has(.row.cand) .p23-okart + h3 .mut { display:block; margin-top:3px; color:#ddd2b6 !important; }
+html[data-faction] #win#win:has(.row.cand) section.page { -webkit-mask-image:linear-gradient(#000 calc(100% - 22px), #0006); mask-image:linear-gradient(#000 calc(100% - 22px), #0006); padding-bottom:14px !important; }
+html.narrow[data-faction] #win#win:has(.row.cand) nav.tabs > button small { white-space:nowrap !important; letter-spacing:-.015em; }
+html.narrow[data-faction] #win#win:has(.row.cand) nav.tabs > button { padding-right:4px !important; }
+/* Sezon: "Tüm ödüller" düğmesinin süs katmanı (::before/::after, inset 0) konumlu ata bulamayıp bütün pencereyi kaplıyor, geri/kapat/sekmelere dokunuşu yutuyordu → düğme kendi katmanının atası */
+html[data-faction] #win#win#win .sz-rw .btn.sz-all { position:relative !important; }
+/* Meydan rakip kartı: halk etiketi her ölçüde ayrı satırda (B3 t5 tipografi); portre ad şeridinin altından başlar */
+html.k24[data-faction] #win#win#win .mz-fight .mz-opp.v15p .mz-fac { display:block; width:fit-content; margin:1px auto 0; }
+html.k24[data-faction] #win#win#win .mz-fight .mz-opp.v15p .mz-fac::before { content:none !important; }
+html.v15.k24[data-faction]:not(.narrow) #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p { --mzpt:34px; }
+/* V15 (G3, son geçiş): kilitli tesis önizlemesi seçilebilir kalsın — hafif sönük, kararmaz */
+html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi { filter:saturate(.85) brightness(1) drop-shadow(0 2px 3px #000c) !important; }

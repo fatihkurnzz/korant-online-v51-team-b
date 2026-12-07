@@ -27,6 +27,7 @@ import { stageRace, stageHero, stageClose } from './karakter-sahne.js';
 import { IC } from './svg-veri.js'; // eski karakter-simge.js (DOSYA_SINIRI.md)
 import { sprUrl, sprBox, yuzUrl } from './karakter-png.js'; // 22 Kas gece: GPT 'VAHRAN Claude Devir' 2B tam boy + yüz portreleri
 import { onView } from './orient.js';
+import { v15Yukle } from './p35-v15.js'; // B3 G4 V15: bilgi levhası (olustur paketi)
 import { GIRIS as P23 } from './p23-giris-png.js'; // tools/dosya/veri_birlestir.mjs (DOSYA_SINIRI.md, PERFORMANS.md); // 23 Kas P23: A1 işaret, A2 zemin mührü, A3 başlık levhası (tools/p23-giris-paketle.py; ~93 KB, bu yüzden statik)
 
 /** P23 karakter ekranı bayrağı (html.p23; ?p23=0 ya da localStorage dd_p23=0 ile kapanır, eski görünüş döner). */
@@ -96,7 +97,7 @@ function plate(c) {
     <div class="ks-pl-meta"><span>Seviye <em>${c.lvl}</em></span>${c.clan ? `<span>${esc(c.clan)}</span>` : ''}</div>`;
 }
 function drawSel() {
-  closeSel();
+  closeSel(); v15Yukle('olustur');
   box = document.createElement('div');
   box.id = 'tksel'; box.className = 'ks';
   box.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && box?.contains(b) && !b.disabled) { ACT[b.dataset.a]?.(b.dataset, b); hooks.sfx?.('tap', b.dataset.a); } }); // ui-core yalnızca hud/win/modal/chatbar'ı dinler

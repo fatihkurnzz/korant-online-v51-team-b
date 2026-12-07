@@ -2,7 +2,8 @@
 // Kayıtlı oyuncu nöbet başlayınca nereden olursa olsun (savaş dışındaysa) ilk dalga savaşına kendiliğinden çekilir.
 import { S, now } from './api.js';
 import { ACT, esc, fmt, toast, run, openWin, reload, cur, confirmBox, closeModal, closeWin, hud, lootKind } from './ui-core.js';
-import { ri } from './icons.js';
+import { ri, riBuyuk, ribUrl } from './icons.js';
+import { v15Url, v15Yukle } from './p35-v15.js';
 import { FACTIONS, CLASSES } from '../shared/content.js';
 import { STONES } from '../shared/items.js';
 import { NOBET } from '../shared/nobet.js';
@@ -20,11 +21,12 @@ const mmss = ms => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000); retu
 const gName = g => (g.t === 'akce' ? `${fmt(g.n)} akçe` : g.t === 'yakut' ? `${g.n} Yakut` : g.t === 'stone' ? `${g.n} ${STONES[g.g]?.name || 'taş'}` : g.t === 'seal' ? `${g.n} Mühür Taşı` : g.t === 'ember' ? `${g.n} Tav Közü` : `${g.n}`);
 // P29: üst afiş düz dosya (sahneler/banner_kristal_nobeti.webp; pencere açılınca iner). Eski SVG çizim kalktı; img olduğu için duzen.css'in
 // html.sahneli :has(> svg.nb-art) kuralı (eski --sc-kristal-nobeti) artık eşleşmez.
-const ART = '<img class="p29-ban nb-ban" src="sahneler/banner_kristal_nobeti.webp" alt="" decoding="async" draggable="false">';
+// V15-09 (G2): V15 kristal afişi (pve paketi; ACT.nobet açılırken istenir), yoksa eski düz dosya.
+const art = () => { const u = v15Url('kristal-nobeti-afis'); return `<img class="p29-ban nb-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_kristal_nobeti.webp'}" alt="" decoding="async" draggable="false">`; };
 
 function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';
-  const b = NOBET.brackets, intro = `<div class="nb-head">${ART}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
+  const b = NOBET.brackets, intro = `<div class="nb-head">${art()}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
     <p>“Kristal söndüğü gün Tarikat geri döner. İki ırk da olsa, nöbeti birlikte tutacaksınız.”</p></div></div>`;
   const rules = `<div class="nb-rules"><span><b>Her ${NOBET.every} dakikada bir</b></span><span><b>${b.low.name}</b> · <b>${b.high.name}</b> ayrı nöbet</span>
     <span>Ücret <b>${fmt(NOBET.fee)} akçe</b></span><span>${NOBET.runMin} dk · ${NOBET.waves} dalga</span><span>Irkınla otomatik parti · her partide bir ${esc(CLASSES.priest?.name || 'Rahip')}</span><span>Parti hedefi: <b>dalgaların %${Math.round(NOBET.share * 100)}'u</b></span></div>`;
@@ -45,12 +47,14 @@ function html(D) {
     <b style="color:${FACTIONS[g.f]?.color || '#fff'}">${esc(g.name)}</b><span class="nb-mm">${g.members.map(x => `<i class="c-${x.cls}${x.me ? ' me' : ''}" title="${esc(x.name)} · ${esc(CLASSES[x.cls]?.name || x.cls)} · Sv. ${x.lvl}">${CI[x.cls] || '?'}</i>`).join('')}</span>
     <span class="nb-pb"><i style="width:${g.pct}%"></i></span><em>${g.failed ? 'Düştü' : g.ok ? 'Tamam' : `${g.done}/${g.quota}`}</em></div>`).join('')}</div>` : '';
   const top = D.top?.length && (D.phase === 'run' || D.phase === 'done') ? `<div class="nb-top"><small>Hasar sıralaması (iki ırk)</small>${D.top.map((x, i) => `<div class="${x.me ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[x.faction]?.color || '#efe4cc'}">${esc(x.name)}</b><em>${fmt(x.dmg)}</em></div>`).join('')}${D.me && D.me.rank > 10 ? `<div class="me"><span>${D.me.rank}.</span><b>${esc(S.name)}</b><em>${fmt(D.me.dmg)}</em></div>` : ''}</div>` : '';
-  const chests = `<div class="nb-ch">${['blue', 'green'].map(k => `<div class="${k}"><b>${NOBET.chests[k].name}</b><small>${k === 'blue' ? 'Parti hasarında üst yarı' : 'Parti hasarında alt yarı'}</small><span class="nb-od">${NOBET.chests[k].give.map(x => `<i>${ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
+  const chests = `<div class="nb-ch">${['blue', 'green'].map(k => `<div class="${k}"><b>${NOBET.chests[k].name}</b><small>${k === 'blue' ? 'Parti hasarında üst yarı' : 'Parti hasarında alt yarı'}</small><span class="nb-od">${NOBET.chests[k].give.map(x => `<i${rbVar() ? ' class="nb-rb"' : ''}>${rbVar() ? riBuyuk(lootKind(x)) : ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
   return `<div class="nb">${intro}${body}${parties}${rules}${top}${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p></div>`;
 }
 
+// V15-02 (G2): sandık ödüllerinde büyük ödül simgesi (V15 açık ve kit inmişse; Tav Közü / Mühür Taşı riBuyuk kod simgesiyle aynı boyda)
+const rbVar = () => document.documentElement.classList.contains('v15') && !!ribUrl('akce');
 let tick = null;
-ACT.nobet = () => {
+ACT.nobet = () => { v15Yukle('pve');
   openWin({ title: NOBET.name, load: () => run('nobet.view'), render: () => html(cur()?.data) });
   clearInterval(tick); tick = setInterval(() => { if (cur()?.title !== NOBET.name || document.getElementById('win').hidden) { clearInterval(tick); return; } const el = document.querySelector('#page .nb'); if (el) reload(); }, 5000);
 };

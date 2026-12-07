@@ -8,6 +8,7 @@ import { UNLOCK, weekDay } from '../shared/content.js';
 import { CLIMB, seasonEndAt } from '../shared/pvp.js';
 import { RULES } from '../shared/rules.js';
 import { ri } from './icons.js';
+import { v15Url, v15Yukle } from './p35-v15.js';
 import { modBanner } from './ui-pvp.js';
 import { KULE, isBossFloor, adsizName } from '../shared/kule.js';
 import { ganimetSerit, ganimetIste } from './ui-battle.js'; // O-9: Olası Ganimet şeridi (VS ekranıyla aynı görsel dil)
@@ -16,6 +17,10 @@ import { ganimetSerit, ganimetIste } from './ui-battle.js'; // O-9: Olası Ganim
 // Eski SVG çizimleri (SCENE) yalnız görsel inmezse görünen yedektir.
 const ZSAHNE = { well: 'zindan_dipsiz_kuyu', depth: 'zindan_yeralti_ocagi', rift: 'zindan_gok_yarigi', seal: 'zindan_muhurlu_oda', kule: 'zindan_kul_kulesi' };
 const zimg = id => (ZSAHNE[id] ? `<img class="p31-zs" src="sahneler/${ZSAHNE[id]}.webp" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">` : '');
+// V15-08 (G2): seçim şeridindeki küçük resim = V15 zindan kartı (320×120, aydınlık); paket (pve, Kapı açılınca iner) yoksa eski sahne.
+// Büyük ayrıntı sahnesi yüksek çözünürlüklü eski sahnede kalır (kart küçük alan içindir).
+const ZKART = { well: 'zindan-dipsiz-kuyu-kart', depth: 'zindan-yeralti-ocagi-kart', rift: 'zindan-gok-yarigi-kart', seal: 'zindan-muhurlu-oda-kart', kule: 'zindan-kul-kulesi-kart' };
+const zkart = id => { const u = ZKART[id] && v15Url(ZKART[id]); return u ? `<img class="p31-zs v15k" src="${u}" alt="" decoding="async" draggable="false">` : zimg(id); };
 
 const used = k => S.daily[k] || 0;
 const DAY = 86400000, HOUR = 3600000;
@@ -70,7 +75,7 @@ function zGanimet(id) {
 }
 const enter = (m, ok, label = 'Gir') => `<button class="btn red" data-a="mode" data-m="${m}" ${ok ? '' : 'disabled'}>${label}</button>`;
 
-hooks.dungeons = () => {
+hooks.dungeons = () => { v15Yukle('pve'); // ikinci çağrı ucuz; ilk inişte ui-core pencereyi yeniden çizer
   const kf = (S.kule || 0) + 1; // Kül Kulesi: sıradaki kat
   const weekend = weekDay(now()) >= 5 || DEV, W = RULES.well, dDone = S.depth >= CLIMB.floors, canSweep = !locked('depth') && S.depth < (S.depthPrev || 0);
   const Z = [
@@ -95,7 +100,7 @@ hooks.dungeons = () => {
   if (!Z.some(z => z.id === ZSEL)) ZSEL = Z[0].id;
   const sec = Z.find(z => z.id === ZSEL);
   return `${modBanner()}<div class="hint">Zindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur. Yolu ilerlettikçe ödüller büyür.</div>
-  <div class="zsec" role="tablist">${Z.map(z => `<button type="button" role="tab" class="zsec-k z-${z.id}${z.lk ? ' lock' : ''}${z.id === ZSEL ? ' on' : ''}" aria-selected="${z.id === ZSEL}" data-a="zSec" data-id="${z.id}">${zimg(z.id)}<b>${z.name}</b><small>${z.lk ? `${ri('lock')} ` : ''}${z.sub}</small></button>`).join('')}</div>
+  <div class="zsec" role="tablist">${Z.map(z => `<button type="button" role="tab" class="zsec-k z-${z.id}${z.lk ? ' lock' : ''}${z.id === ZSEL ? ' on' : ''}" aria-selected="${z.id === ZSEL}" data-a="zSec" data-id="${z.id}">${zkart(z.id)}<b>${z.name}</b><small>${z.lk ? `${ri('lock')} ` : ''}${z.sub}</small></button>`).join('')}</div>
   <div class="zgrid ztek">${sec.html}</div>`;
 };
 let ZSEL = 'well';

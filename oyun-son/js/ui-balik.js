@@ -64,7 +64,7 @@ function paintSide() {
     <div class="blk-bag">${bag.length ? bag.map(([k, n]) => `<span class="blk-b" title="${esc(FISH[k].name)}">${fishSvg(k, 'xs')}<b>${n}</b></span>`).join('') : '<span class="mut">Kovan boş.</span>'}</div>
     <div class="blk-acts"><button class="btn sm" data-a="balikSat" ${val ? '' : 'disabled'}>Tüccar'a sat (+${fmt(val)})</button>
     ${next ? `<button class="btn sm" data-a="balikRod" ${S.akce >= next.cost ? '' : 'disabled'}>${esc(next.name)}: ${ri('akce')} ${fmt(next.cost)}</button>` : '<span class="mut">Oltan en iyisi.</span>'}
-    <button class="btn sm" data-a="balikDefter">Defter</button></div>`;
+    <button class="btn sm" data-a="balikDefter">Balık Defteri</button></div>`; // B3 G5: tam ad (kısaltma "Defter" yerine)
 }
 
 ACT.balik = () => {

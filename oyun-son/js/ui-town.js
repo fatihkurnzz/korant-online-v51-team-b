@@ -32,7 +32,8 @@ import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, re
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
 import { mineStock, mineRate, marketTax, idleStock, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
-import { svg, ri } from './icons.js';
+import { svg, ri, riBuyuk, ribUrl } from './icons.js';
+import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G1 V15: Maelis dükkânı (mekan paketi), kaideli iksirler ve Halvor malzeme simgeleri (riBuyuk)
 import { WEATHER, weatherAt } from '../shared/realm.js';
 import { RULES } from '../shared/rules.js';
 
@@ -275,7 +276,7 @@ function tuccarPage() {
   if (TV.sub === 'mats') { // B3: solda raf, sağda çanta + satış (P35 Tüccar Halvor düzeni); eylemler aynı (tcPick / tcSell / tcPlain)
     const its = shopSellable(); for (const id of [...TV.pick]) if (!its.some(x => x.id === id)) TV.pick.delete(id);
     const sl = its.filter(x => TV.pick.has(x.id)), tot = sl.reduce((a, x) => a + sellPrice(x), 0), pl = its.filter(x => x.g === 0 && !x.p && !x.r);
-    return `<div class="tc-iki"><div class="tc-sol">${head}${subs}<div class="pz-grid">${SH.mats.map(x => { const left = npcLeft(S, x.id, x.max), ok = S.akce >= x.price && left > 0; return `<div class="pz-card g0"><div class="pz-top">${resTile(x.icon, 'lg')}<div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div></div><div class="pz-bot"><span class="mut">Stok ${left}</span><b class="price">${ri('akce')} ${fmt(x.price)}</b><button class="btn sm ${ok ? 'green' : ''}" data-a="tcBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>Al</button></div></div>`; }).join('')}</div><p class="mut">Örs malzemeleri burada pahalıdır: ucuzu Maden takasında ve parçalamadadır. Her üründen günde ${SH.mats[0].max} tane.</p></div>
+    return `<div class="tc-iki"><div class="tc-sol">${head}${subs}<div class="pz-grid">${SH.mats.map(x => { const left = npcLeft(S, x.id, x.max), ok = S.akce >= x.price && left > 0; return `<div class="pz-card g0"><div class="pz-top">${ribUrl(x.icon) ? `<span class="ico rs lg g1-rb">${riBuyuk(x.icon)}</span>` : resTile(x.icon, 'lg')}<div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div></div><div class="pz-bot"><span class="mut">Stok ${left}</span><b class="price">${ri('akce')} ${fmt(x.price)}</b><button class="btn sm ${ok ? 'green' : ''}" data-a="tcBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>Al</button></div></div>`; }).join('')}</div><p class="mut">Örs malzemeleri burada pahalıdır: ucuzu Maden takasında ve parçalamadadır. Her üründen günde ${SH.mats[0].max} tane.</p></div>
       <aside class="tc-canta"><h3>Çanta · ${S.items.length}/${BAG_LIMIT}</h3>${invGrid(its, { act: 'tcPick', sel: TV.pick, note: x => `${fmt(sellPrice(x))}`, empty: 'Satılabilecek (kuşanılmamış) eşyan yok.' })}
         <div class="tc-sat"><button class="btn sm" data-a="tcPlain" ${pl.length ? '' : 'disabled'}>Sıradanları sat (${pl.length})</button><button class="btn sm green" data-a="tcSell" ${sl.length ? '' : 'disabled'}>${ri('akce')} Seçiliyi sat${sl.length ? ` (+${fmt(tot)})` : ''}</button></div></aside></div>`; }
   const items = shopSellable();
@@ -308,10 +309,23 @@ const IKSIRCI_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64
 export const scrollSvg = (k = 'energy') => { const c = k === 'arena' ? ['#ff8a5a', '#a8341a'] : ['#7fe08a', '#2f8a3a'];
   return `<svg viewBox="0 0 32 32" class="potsvg" aria-hidden="true"><rect x="7" y="6" width="18" height="20" fill="#f1e2bc" stroke="#6a4a24" stroke-width="1.3"/><rect x="4" y="3.5" width="24" height="4.5" rx="2.2" fill="#d9bf86" stroke="#6a4a24" stroke-width="1.3"/><rect x="4" y="24" width="24" height="4.5" rx="2.2" fill="#d9bf86" stroke="#6a4a24" stroke-width="1.3"/><path d="M10.5 11h11M10.5 14.5h9M10.5 18h7" stroke="#a88a52" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="20" r="3.6" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.2"/><path d="M22 18.3v3.4M20.3 20h3.4" stroke="#fff" stroke-width="1" opacity=".85"/></svg>`; };
 const IK_TITLE = `<span class="pz-tt"><span class="pz-por">${IKSIRCI_SVG}</span><span>İksir ve Parşömen</span></span>`;
-const ikHead = t => `<div class="pz-head ik-head k-card2"><div class="ik-por">${npcBas('maelis', IKSIRCI_SVG)}</div><div class="grow"><b>${NPC.apothecary.name}</b><p>${t === 'pots' ? 'Kazanda yeni kaynadı! Savaşta bir yudum, turunu bile bitirmez.' : 'Mühürlü parşömenler: açtığın an etkisi başlar. Her gün yenileri yazılır.'}</p></div><span class="chip rw">${ri('akce')} ${fmt(S.akce)}</span></div>`;
+const ikHead = t => `<div class="pz-head ik-head k-card2"><div class="ik-por">${npcBas('maelis', IKSIRCI_SVG)}</div><div class="grow"><b>${NPC.apothecary.name}</b><p>${ikSoz(t)}</p></div><span class="chip rw">${ri('akce')} ${fmt(S.akce)}</span></div>`;
 // P23 K9: tek kaydırılabilir sayfa: Maelis şeridi + İKSİRLER + PARŞÖMENLER (Gemini N7). Sekme menüsü yok.
+// B3 G1 V15-10: Maelis dükkân sahnesi (v15-mekan) pencerenin arkasında; Maelis (img/ik/gorsel/maelis.webp, mevcut) tezgâhın ardında,
+// adı ve sözü sahnede (referans 081). Paket inmemişse ya da V15 kapalıysa katman kurulmaz → eski düzen (sağ sütunda Maelis).
+const ikSoz = t => t === 'pots' ? 'Kazanda yeni kaynadı! Savaşta bir yudum, turunu bile bitirmez.' : 'Mühürlü parşömenler: açtığın an etkisi başlar. Her gün yenileri yazılır.';
+function ikSahne() {
+  const w = document.getElementById('win'), fr = w?.querySelector(':scope > .frame'), u = v15Url('maelis-dukkan-arkaplan');
+  if (!fr) return; w.classList.toggle('g1-mk-var', !!u); if (!u) { w.querySelector(':scope > .g1-mk')?.remove(); return; }
+  let k = w.querySelector(':scope > .g1-mk');
+  if (!k) { k = document.createElement('div'); k.className = 'g1-mk'; w.insertBefore(k, fr); }
+  const h = `<div class="g1-mk-sahne"><i class="g1-mk-bg"></i><i class="g1-mk-npc"></i><i class="g1-mk-tezgah"></i></div><div class="g1-mk-soz"><b>${NPC.apothecary.name}</b><p>${ikSoz('pots')}</p></div>`;
+  if (k._h !== h) { k._h = h; k.innerHTML = h; }
+}
 function iksirPage23() {
-  const pots = npcPots(S).map(x => `<div class="pz-card potcard ik-card k-card"><div class="pz-top"><span class="potico">${potSvg(x.k)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="ik-etki ik-${x.k}">+%${Math.round(x.pct * 100)} ${x.k === 'hp' ? 'Anında Can' : 'Anında Mana'}</span><span class="mut">${x.k === 'hp' ? 'Azami canının' : 'Azami mananın'} %${Math.round(x.pct * 100)}’ini hemen yeniler.</span></div><span class="ik-stok">Elinde ${x.have}/${POT.max}</span></div>
+  v15Yukle('mekan'); queueMicrotask(ikSahne);
+  const potIco = k => { const r = k === 'hp' ? 'iksir_can' : 'iksir_mana'; return ribUrl(r) ? riBuyuk(r) : potSvg(k); };
+  const pots = npcPots(S).map(x => `<div class="pz-card potcard ik-card k-card"><div class="pz-top"><span class="potico">${potIco(x.k)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="ik-etki ik-${x.k}">+%${Math.round(x.pct * 100)} ${x.k === 'hp' ? 'Anında Can' : 'Anında Mana'}</span><span class="mut">${x.k === 'hp' ? 'Azami canının' : 'Azami mananın'} %${Math.round(x.pct * 100)}’ini hemen yeniler.</span></div><span class="ik-stok">Elinde ${x.have}/${POT.max}</span></div>
     <div class="potbuy">${POT_PACKS.map(n => { const ok = S.akce >= x.price * n && x.have + n <= POT.max; return `<button class="btn sm ${ok ? 'green' : ''}" data-a="tcPot" data-k="${x.k}" data-n="${n}" ${ok ? '' : 'disabled'}>${ri('akce')}<span><b class="ik-n">×${n}</b><i class="ik-sep"> · </i>${fmt(x.price * n)}</span></button>`; }).join('')}</div></div>`).join('');
   const scr = npcScrolls(S).map(x => { const ok = !x.lock && x.left > 0 && S.akce >= x.price;
     return `<div class="pz-card potcard ik-card k-card ${x.lock ? 'dim' : ''}"><div class="pz-top"><span class="potico">${scrollSvg(x.icon)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div><span class="ik-stok">${x.lock ? `${ri('lock')} Sv. ${x.lock}` : `Bugün ${x.left}/${x.max}`}</span></div>
@@ -360,13 +374,15 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     const gift = m => m.give.length || m.item, subj = m => m.from ? String(m.text || '') : String(trText(m.text || '')); // B3 t4: konu kırpılmaz (tam metin; liste kartı sarar, b3-g3.css); sistem postası çevrilmiş verilir, oyuncu postasına dokunulmaz
     const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
     // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
-    const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : 'Sistem postası');
+    // B3 V15 (G3): pazar satış postası (sunucu: gönderensiz "Satıldı: <eşya>" + akçe eki) kendi başlığıyla; ekler büyük boyalı simgeyle (riBuyuk, V15-04 ek yuvasında)
+    const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : !m.from && /^Satıldı: /.test(String(m.text || '')) ? 'Pazar postası' : 'Sistem postası');
+    const ekChip = l => lootChip(l).replace(/^(<span class="chip rw">)<span class="ri [^>]*>(?:<svg[^]*?<\/svg>|<img[^>]*>)<\/span>/, (x, a) => `${a}${riBuyuk(lootKind(l))}`);
     const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button></header>
       <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><div class="mlx-ph"><b>${tur(open)}</b><small>${open.from ? `Gönderen: ${esc(fromLine(open))} · ` : ''}${esc(when(open))}</small></div><p>${esc(open.text)}</p>
-      ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(lootChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
+      ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(ekChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
       <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>` : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
     const ekli = D.mail.filter(gift).length;
-    return `<div class="mlx-2"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
+    return `<div class="mlx-2"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn red mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
   } }); };
 const MAILV = { open: null, to: null, who: null, friends: null };
 // 19 Kas: posta yazma. Alıcı: arkadaş listesi ya da oyuncu kartındaki "Posta yaz"; klan lideri bütün klana, kral bütün ulusa yazabilir

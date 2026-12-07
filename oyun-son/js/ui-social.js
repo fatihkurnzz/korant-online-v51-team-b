@@ -9,6 +9,27 @@ import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
 import { can, RANKS } from '../shared/clan.js';
 import { PERIODS, FRAMES, RANK_REWARDS } from '../shared/rankper.js';
+import { v15Url, v15Yukle } from './p35-v15.js';
+
+// B3 V15-03 (G3): Sıralama satırı küçük portresi iki halkın portre paketinden. Yalnız sınıf portresi (av 'h:<sınıf>') seçmiş oyuncuda;
+// yaratık yüzü seçen kendi yüzünü korur. Kendi satırında kendi cinsiyetin; diğerlerinde cinsiyet verisi yok → kimlikten belirlenimci,
+// listede mümkünse tekrar etmez (tekrarda aynalanır). Parça yoksa (Kragmir büyücü erkek / şifacı kadın öbür cinsiyete düşer) ya da
+// V15 kapalıysa yüz değişmez (faceImg). Çerçeve (unvan/sezon/sıralama) aynen kalır; yalnız <img> değişir.
+const V15_SINIF = { warrior: 'savasci', mage: 'buyucu', priest: 'sifaci', rogue: 'suikastci' };
+function v15Faces(list, size) {
+  v15Yukle('portre', 'sancak'); v15Yukle('portre', 'ocak');
+  const used = new Map();
+  return list.map(x => {
+    const [k, v] = String(x.av || 'h:warrior').split(':'), c = k === 'h' ? V15_SINIF[CLASSES[v] ? v : 'warrior'] : null, h = x.faction;
+    const html = faceImg(x, size); if (!c || (h !== 'sancak' && h !== 'ocak')) return html;
+    let s = 7; for (const ch of String(x.id ?? x.name ?? '')) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
+    const myG = x.me && S.char?.gender ? (S.char.gender === 'f' ? 'kadin' : 'erkek') : null;
+    const sira = myG ? [myG] : (s >> 3) & 1 ? ['erkek', 'kadin'] : ['kadin', 'erkek'], var_ = sira.map(g => [h + c + g, v15Url(`portre-${c}-${g}`, h)]).filter(y => y[1]);
+    const y = var_.find(z => !used.has(z[0])) || var_[0]; if (!y) return html;
+    used.set(y[0], (used.get(y[0]) || 0) + 1);
+    return html.replace(/<img class="pt hero[^>]*>/, `<img class="pt hero ${size} v15f${used.get(y[0]) > 1 ? ' ayna' : ''}" src="${y[1]}" alt="" draggable="false" decoding="async">`);
+  });
+}
 
 const hhmm = t => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 // Sohbet satırı: gönderenin profil fotoğrafı (çerçevesiyle), adı, klan sancağı, unvan simgesi ve mesaj. Fotoğraf ya da ad kartı açar.
@@ -228,7 +249,7 @@ ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{
     if (!D) return loading;
     if (t === 'race') return raceHtml(D);
     const bar = rankBar(D.info), per = R.per !== 'now', rng = per ? ` Dönem kazancı sıralanır (${PERIODS[R.per].toLowerCase()}, UTC).` : '';
-    if (t === 'players') return `${bar}<p class="mut">Bir oyuncuya dokun: kartı açılır. Birinci, <b>${TITLES.champ.name}</b> unvanını taşır.${rng}</p><div class="board faces">${D.top.map((x, i) => `<button class="${x.me ? 'me' : ''}" data-a="pcard" data-id="${esc(x.id)}"><span>${i + 1}.</span>${faceImg(x, 'xs')}<b style="color:${FACTIONS[x.faction].color}">${tName(x.name, x.ti, x.rk)}${per ? '' : titleIcon(x.title)}</b><span>${per ? `Sv. ${x.lvl} · +${fmt(x.score)} puan` : `Sv. ${x.lvl} · ${ilvTag(x.il)} · <em class="rk-pt">${fmt(x.rating)} Puan</em>`}</span></button>`).join('') || '<p class="mut">Henüz kimse yok.</p>'}</div>`;
+    if (t === 'players') return `${bar}<p class="mut">Bir oyuncuya dokun: kartı açılır. Birinci, <b>${TITLES.champ.name}</b> unvanını taşır.${rng}</p><div class="board faces">${((fc) => D.top.map((x, i) => `<button class="${x.me ? 'me' : ''}" data-a="pcard" data-id="${esc(x.id)}"><span>${i + 1}.</span>${fc[i]}<b style="color:${FACTIONS[x.faction].color}">${tName(x.name, x.ti, x.rk)}${per ? '' : titleIcon(x.title)}</b><span>${per ? `Sv. ${x.lvl} · +${fmt(x.score)} puan` : `Sv. ${x.lvl} · ${ilvTag(x.il)} · <em class="rk-pt">${fmt(x.rating)} Puan</em>`}</span></button>`).join(''))(v15Faces(D.top, 'xs')) || '<p class="mut">Henüz kimse yok.</p>'}</div>`;
     return `${bar}<p class="mut">Bir klana dokun: sayfası açılır. Klan gücü, üyelerin güçlerinin toplamıdır.${rng}</p><div class="board">${D.top.map((x, i) => `<button class="${x.mine ? 'me' : ''}" data-a="clanPage" data-id="${esc(x.id)}"><span>${i + 1}.</span>${bannerSvg(x.banner, 'sm')}<b style="color:${FACTIONS[x.faction].color}">${esc(x.name)}${x.lead ? titleIcon('clan') : ''}</b><span>${per ? `Sv. ${x.lvl} · +${fmt(x.score)} güç` : `Sv. ${x.lvl} · ${x.members}/${x.max} üye · ${fmt(x.power)} güç`}</span></button>`).join('') || '<p class="mut">Henüz klan yok.</p>'}</div>`;
   } });
 ACT.rkPer = d => { R.per = d.id; reload(); };

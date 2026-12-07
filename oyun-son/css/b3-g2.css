@@ -1162,3 +1162,190 @@ html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page >
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > .gnm-serit { padding: 1px 6px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > .gnm-serit .gnm-k { padding: 0 5px 0 1px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > .gnm-serit .gnm-k > :is(.ico, img) { width: 20px !important; height: 20px !important; min-width: 20px !important; }
+
+/* ===================== V15 (G2) — PVE afiş/küçük resim/zindan kartı/aşama rozeti, VS portre + dalga kartı, Zafer/baraj ödül simgeleri =====================
+   Kural: her seçici html.v15… önekli, her görsel var(--v15-x, <eski>) yedekli; ?v15=0 → sınıflar konmaz, aşağıdakilerin hiçbiri uymaz (eski görünüş).
+   Paketler: pve (Kapı / Kristal Nöbeti açılırken v15Yukle('pve')), portre (VS açılırken), ortak (boşta; dalga kartı, ödül ikonları). */
+/* -- V15-08 Bölgeler: bölge kartı küçük resmi (400×160) + seçili bölgenin geniş afişi (1600×400) bant olarak (::after, 5. tur bandı) -- */
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg {
+  --zr1: var(--v15-bolge-vahran-ovasi-kucuk, url(../sahneler/savas_vahran_ovasi.webp)); --zr2: var(--v15-bolge-kul-gecidi-kucuk, url(../sahneler/savas_kul_gecidi.webp));
+  --zr3: var(--v15-bolge-kizil-bahar-meydani-kucuk, url(../sahneler/savas_kizil_bahar.webp)); --zr4: var(--v15-bolge-sisli-cukur-kucuk, url(../sahneler/savas_sisli_cukur.webp));
+  background: linear-gradient(180deg, #0b0e16, #07090e) !important;
+}
+html[data-faction="ocak"].v15-pve[data-faction][data-faction] #win .zbg { background: linear-gradient(180deg, #140c0a, #0a0605) !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg.z1 { --g2zr: var(--v15-bolge-vahran-ovasi-afis, var(--zr1)); }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg.z2 { --g2zr: var(--v15-bolge-kul-gecidi-afis, var(--zr2)); }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg.z3 { --g2zr: var(--v15-bolge-kizil-bahar-meydani-afis, var(--zr3)); }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg.z4 { --g2zr: var(--v15-bolge-sisli-cukur-afis, var(--zr4)); }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg::before { background: none !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg::after {
+  background: linear-gradient(90deg, rgba(6, 8, 13, .86) 0, rgba(6, 8, 13, .58) 34%, rgba(6, 8, 13, .08) 62%, rgba(6, 8, 13, 0)), var(--g2zr) 50% 45% / cover no-repeat !important;
+  filter: none !important; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 88%, transparent);
+  border-top: 1px solid #c9a45a55; border-bottom: 1px solid #c9a45a55;
+}
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { filter: saturate(.95) brightness(.95); background-position: center 50% !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button.on { filter: none; }
+/* -- V15 aşama rozeti: normal aşama mavi kalkan, kapı (5/10/15/20) ve boss aşaması kızıl rozet; sayı + yıldız rozetin içinde -- */
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st {
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 1px 1px !important; grid-template-rows: minmax(0, 1fr) auto !important; row-gap: 0 !important;
+  background: var(--v15-asama-rozeti-normal-kalkan) center / contain no-repeat !important; filter: drop-shadow(0 2px 2px #000a);
+}
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st:is(.gate, .boss) { background: var(--v15-asama-rozeti-boss-kizil) center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; filter: drop-shadow(0 0 4px #ff5a2a88) drop-shadow(0 2px 2px #000a); }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic::before { content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important; background: var(--v15-asama-rozeti-boss-kizil) center / contain no-repeat !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic { background: none !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic::after { content: none !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img { inset: 22% 0 0 !important; margin: 0 auto !important; width: 52% !important; height: 46% !important; border-radius: 50% !important; opacity: .7 !important; object-fit: cover !important; object-position: 50% 20% !important; z-index: 0 !important; -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%) !important; mask-image: radial-gradient(circle, #000 55%, transparent 72%) !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > b { justify-self: center !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; font-size: 14px !important; align-self: center !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st > b { align-self: center !important; font-size: 14px !important; margin-top: 2px !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st > .kstars { transform: none !important; width: 30px !important; height: 13px !important; margin: 0 0 1px !important; align-self: end !important; justify-self: center !important; background-color: transparent !important; box-shadow: none !important; filter: drop-shadow(0 1px 1px #000) brightness(1.4) !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st > span:not(.kstars) { align-self: end !important; justify-self: center !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st > span.ri { width: 13px !important; height: 13px !important; margin-bottom: 4px !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.lock { opacity: .6 !important; filter: grayscale(.85) brightness(.75) !important; }
+
+/* -- V15-08 Zindanlar: seçim şeridinde V15 zindan kartı (aydınlık; karartma perdesi yalnız yazı altında) -- */
+html.v15-pve[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > .p31-zs.v15k { object-position: 50% 50% !important; filter: brightness(1.08) saturate(1.05) !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k:has(> .v15k)::before { background: linear-gradient(180deg, #0000 30%, #0008 62%, #000d) !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k.lock > .p31-zs.v15k { filter: grayscale(.75) brightness(.65) !important; }
+
+/* -- V15-09 Dünya Baskını: Karadun afişin solunda büyük → ayrı yaratık çizimi gizli; afiş sola hizalı -- */
+html.v15-pve[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene.v15a > .bk-mob { display: none !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene.v15a > .bk-ban { object-position: 0 30% !important; filter: brightness(1.15) saturate(1.05) !important; }
+html.v15-pve[data-faction][data-faction][data-faction] #win #bkCard > .bk-scene.v15a::before { background: linear-gradient(90deg, rgba(8, 6, 6, 0), rgba(8, 6, 6, 0) 26%, rgba(8, 6, 6, .55) 46%, rgba(8, 6, 6, .72)) !important; }
+/* baraj ödülleri: iki sütunlu ödül kutucukları (büyük simge + metin); yükseklik eski satır listesiyle aynı bütçede */
+html.v15[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od:has(> .bk-rb) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px 3px !important; padding: 0 2px 2px !important; }
+html.v15[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb {
+  display: flex !important; align-items: center !important; gap: 3px !important; min-width: 0 !important; margin: 0 !important; padding: 1px 3px 1px 1px !important; text-align: left !important;
+  font: 600 11px/1.05 'Source Serif 4', Georgia, serif !important; font-style: normal !important; white-space: normal !important; background: #0000004d !important; border: 1px solid #ffffff1a !important; border-radius: 4px !important;
+}
+html.v15[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > .rib { --rib: 24px; flex: none !important; }
+html.v15[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > span { min-width: 0 !important; overflow-wrap: anywhere; }
+/* -- V15-09 Kristal Nöbeti: V15 afişi (1600×420; kristal sağda) -- */
+html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head .nb-ban.v15a {
+  left: 0 !important; right: 0 !important; width: 100% !important; object-position: 50% 42% !important; filter: brightness(1.12) saturate(1.05) !important; -webkit-mask-image: none !important; mask-image: none !important;
+}
+html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head:has(> .nb-ban.v15a)::after { content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important; pointer-events: none !important;
+  background: linear-gradient(90deg, #05080fe6 0%, #05080fb3 30%, #05080f33 52%, #05080f00 64%) !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head:has(> .nb-ban.v15a) > .nb-hd { position: relative !important; z-index: 1 !important; }
+html.v15-pve[data-faction="ocak"][data-faction][data-faction] #win #page .nb > .nb-head:has(> .nb-ban.v15a)::after { background: linear-gradient(90deg, #120604e6 0%, #120604b3 30%, #12060433 52%, #12060400 64%) !important; }
+
+/* -- V15-03 VS: kahraman kartında göğüs üstü portre (640×854) — sol sütunu doldurur, baş üstte; eski 2,6× büst yakınlaştırması kalkar -- */
+html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img.v15p {
+  display: block !important; overflow: hidden !important; transform: none !important; filter: none !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent);
+}
+/* portre görselinde figür ortada ve üstte boşluk var: göğüs üstü kadraj için genişliğin ~1,6 katı, baş üst kenara yakın */
+html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img.v15p > img {
+  position: absolute !important; left: 50% !important; top: -2% !important; width: 118% !important; max-width: none !important; height: auto !important; transform: translateX(-50%) !important; filter: drop-shadow(0 4px 6px #000b) !important;
+}
+/* -- V15-05 dalga kartı (9 dilim 448×144, pay 36): çerçeve border-image-width ile çizilir, kenar kalınlığı 0 → içerik alanı daralmaz -- */
+html.v15[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv {
+  background: none !important; border: 0 solid transparent !important; border-image: var(--v15-dalga-karti) 36 fill / 12px stretch !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 2px 8px 2px 6px !important;
+}
+html.narrow.v15[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt .vs2-wv { border-image-width: 9px !important; padding: 1px 8px !important; }
+/* oyuncu kartı (portreli): Karakter düğmesi portrenin solan alt kenarında (ilk sürümdeki yeri); sağ sütun yalnız sayılar — kart kısa kaldığında da satır yarışı yok */
+html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a:has(> .v15p) {
+  grid-template-areas: "hd hd" "art ." "art guc" "art st" !important; grid-template-rows: auto minmax(0, 1fr) auto auto !important; align-content: stretch !important;
+  grid-template-columns: minmax(0, 52%) minmax(0, 1fr) !important;
+}
+html.v15-portre[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a:has(> .v15p) > .vs2-kr {
+  grid-area: art !important; grid-column: 1 !important; grid-row: 2 / -1 !important; align-self: end !important; justify-self: center !important; position: relative !important; z-index: 3 !important; width: calc(100% - 10px) !important; max-width: 140px !important; min-height: 44px !important; margin: 0 0 3px !important;
+}
+html.v15-portre[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a:has(> .v15p) > .vs2-pl > span { padding-right: 8px !important; align-items: center !important; text-align: center !important; }
+html.v15-portre[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a:has(> .v15p) > .vs2-pl > span > small { justify-content: center !important; }
+html.v15-portre[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img.v15p { grid-area: art !important; grid-row: 2 / -1 !important; height: 100% !important; min-height: 0 !important; }
+/* -- V15-02 Zafer: ödül kalkanlarında büyük ödül simgesi (riBuyuk) -- */
+html.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card > b > .rib { --rib: 50px; }
+html.narrow.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card > b > .rib { --rib: 42px; }
+html.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.xp > b { filter: none !important; }
+html.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot.p25r-rb > div { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2px !important; text-align: center !important; font: 600 12px/1.12 'Source Serif 4', Georgia, serif !important; color: #f3e8cf !important; background: none !important; border: 0 !important; }
+html.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot.p25r-rb .rib { --rib: 50px; }
+html.narrow.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot.p25r-rb .rib { --rib: 40px; }
+html.v15[data-faction][data-faction][data-faction] #win #page .nb > .nb-ch .nb-od > i.nb-rb > .rib { --rib: 22px; flex: none !important; }
+html.narrow.v15[data-faction][data-faction][data-faction] #win #page .nb > .nb-ch .nb-od > i.nb-rb > .rib { --rib: 19px; }
+/* -- V15-18 Taş Yemini vitrini (300×420, ortası saydam; halka özgü): düz gri kutu + kit çerçevesi yerine ışıklı vitrin; figür kemerin içinde.
+   (Ekran ui-social.js'te, G3 kilidi; bağlama yalnız bu CSS ile, DOM değişmez.) -- */
+html.v15-halk[data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig {
+  position: relative !important; border-color: transparent !important; border-image: none !important; box-shadow: none !important;
+  background: radial-gradient(34% 40% at 50% 55%, #33476e, #0a1020 85%) 50% 100% / 86% 90% no-repeat !important;
+}
+html.v15-halk[data-faction="ocak"][data-faction][data-faction] #win #page > .mon > .statue .sfig { background: radial-gradient(34% 40% at 50% 55%, #5a2c18, #140806 85%) 50% 100% / 86% 90% no-repeat !important; }
+/* vitrin çerçevesi figürün ÖNÜNDE (figür çiziminin kendi zemini kemerin içinde kalır, kenarları yumuşak) */
+html.v15-halk[data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig::after {
+  content: "" !important; position: absolute !important; inset: -8% -22% 0 !important; z-index: 2 !important; pointer-events: none !important;
+  background: var(--v15-tas-yemini-vitrin) 50% 100% / contain no-repeat !important; filter: drop-shadow(0 3px 6px #000c);
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig .pt.full {
+  position: relative; z-index: 1; -webkit-mask-image: radial-gradient(40% 50% at 50% 52%, #000 55%, transparent 92%); mask-image: radial-gradient(40% 50% at 50% 52%, #000 55%, transparent 92%);
+}
+/* 667: başlık özeti ("Üstün Irk: … · 364 – 3") kapatma düğmesine kadar sığar (önceden sağdan kesiliyordu) */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag { left: calc(50% + 92px) !important; right: 48px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag,
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag .wctx { font-size: 11.5px !important; }
+
+/* -- (a) Savaş içi öğretici şeridi ("Otomatik açık …", tur ipuçları): yetenek çubuğu ile sağ alt düğmeler arasına sığmayınca (667'de
+   ≈150 px) 200 px'e genişleyip sağdaki yaratığın ve Otomatik düğmesinin üstüne biniyordu. Savaşta sol üstte, oyuncu çerçevesinin
+   altında dar sütun olarak durur (yaratıklar sağda, eylem düğmeleri altta; metin aynı, hedef halkası yok). Döndürülmüş kipte (rot) eski yerleşim. -- */
+html:not(.rot)[data-faction]:has(#battleUI:not([hidden])) #tut .tbub.strip {
+  left: max(8px, var(--sal, 0px)) !important; top: calc(var(--sat, 0px) + 80px) !important; bottom: auto !important; right: auto !important;
+  max-width: clamp(168px, 27vw, 250px) !important; width: max-content !important;
+}
+html.narrow:not(.rot)[data-faction]:has(#battleUI:not([hidden])) #tut .tbub.strip { top: calc(var(--sat, 0px) + 68px) !important; }
+
+/* -- Avcı Seferi VS (ACT.mode well): "Av rotası" seçimi düşman kartının içinde (düşman savaş başlayınca belli olur; kartta yalnız açıklama
+   vardı). Üç sütun = üç evre, evre başına iki ≥44 px düğme. Önceden rota listesi kartların altında durup Başla'yı pencere dışına itiyordu. -- */
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci { grid-template-areas: "hd hd" "bil bil" "ar ar" !important; grid-template-rows: auto auto minmax(0, 1fr) !important; grid-template-columns: 1fr 1fr !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-bilinmez { grid-area: bil !important; grid-column: 1 / -1 !important; grid-row: auto !important; display: block !important; height: auto !important; margin: 0 0 3px !important; padding: 0 !important; font: 600 11.5px/1.2 'Source Serif 4', Georgia, serif !important; color: #e4d8bd !important; text-align: center !important; background: none !important; border: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota {
+  grid-area: ar !important; position: relative !important; z-index: 2 !important; min-height: 0 !important; overflow: hidden auto !important; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; align-content: start !important;
+  gap: 2px 4px !important; margin: 0 !important; padding: 0 6px 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; scrollbar-width: thin; scrollbar-color: #a8843f #0006;
+}
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > b { grid-column: 1 / -1 !important; font: 700 11.5px/1.1 Cinzel, Georgia, serif !important; letter-spacing: .04em !important; color: #f0d58c !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 2px !important; align-content: start !important; min-width: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > b { font: 700 11px/1.1 'Source Serif 4', Georgia, serif !important; color: #eadfc6 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > .btn {
+  width: 100% !important; min-width: 0 !important; min-height: 44px !important; height: auto !important; margin: 0 !important; padding: 1px 3px !important; box-sizing: border-box !important; border-width: 4px 6px !important;
+  white-space: normal !important; text-wrap: balance; overflow-wrap: anywhere; text-transform: none !important; letter-spacing: 0 !important; font: 700 11px/1.08 'Source Serif 4', Georgia, serif !important;
+}
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > small { grid-column: 1 / -1 !important; font: 600 11px/1.2 'Source Serif 4', Georgia, serif !important; color: #d9cdb0 !important; }
+
+/* -- V14 'portal' şeridi (fx-ui, --fx-portal; html.fxui): Gök Yarığı ayrıntı sahnesinde gökteki yarık döner (yalnız süs; azaltılmış hareket/pil kipinde yok) -- */
+html.fxui:not(.motion-less):not(.p33-pil)[data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard.z-rift > .zscene { position: relative !important; }
+html.fxui:not(.motion-less):not(.p33-pil)[data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard.z-rift > .zscene::after {
+  content: "" !important; position: absolute !important; right: 9% !important; top: 4% !important; width: auto !important; height: 46% !important; aspect-ratio: 1 !important; z-index: 1 !important; pointer-events: none !important;
+  background: var(--fx-portal) 0 0 / 800% 100% no-repeat !important; mix-blend-mode: screen; opacity: .75; animation: p35fx-serit 760ms steps(8, jump-none) infinite;
+}
+@media (prefers-reduced-motion: reduce) { #win #page > .zgrid.ztek > .zcard.z-rift > .zscene::after { display: none !important; } }
+html.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.xp > b > .rib { --rib: 58px; margin: -4px 0 -3px; }
+html.narrow.v15[data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.xp > b > .rib { --rib: 48px; }
+/* zindan kiplerinde (dalga önizlemesi yok) Olası Ganimet alt eylem şeridinde, dalga kartlarının yerinde */
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt > .gnm-serit.alt { flex: 1 1 auto !important; min-width: 0 !important; align-self: stretch !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt:has(> .gnm-serit.alt) { flex-wrap: nowrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt > .gnm-serit.alt .gnm-l { flex-wrap: wrap !important; gap: 2px 4px !important; }
+/* Avcı Seferi: düşman kartı (rota seçimi) geniş, oyuncu kartı dar */
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.b.avci) { grid-template-columns: minmax(0, .9fr) 124px minmax(0, 1.3fr) !important; grid-template-rows: minmax(0, 1fr) !important; flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.b.avci) { grid-template-columns: minmax(0, .95fr) 96px minmax(0, 1.25fr) !important; column-gap: 6px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.b.avci) > .vs2-extra { flex: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.b.avci) .vmid .vrules > div { font-size: 11px !important; line-height: 1.1 !important; min-height: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt > .gnm-serit.alt .gnm-l { flex-wrap: nowrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-alt > .gnm-serit.alt .gnm-l > * { font-size: 11px !important; padding-inline: 3px 5px !important; gap: 3px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-bilinmez { font-size: 11px !important; margin-bottom: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { row-gap: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > b { font-size: 10.5px !important; line-height: 1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > b { line-height: 1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > .btn { font-size: 10.5px !important; line-height: 1.05 !important; border-width: 3px 5px !important; padding: 1px 2px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.b.avci) .vmid .vrules > div { font-size: 10.5px !important; line-height: 1.05 !important; }
+/* 667 boyunda rota iki sıra sığmaz: alan kendi içinde kayar; alt kenardaki solma kaydırılabilir olduğunu gösterir */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), #0000); mask-image: linear-gradient(#000 calc(100% - 12px), #0000); scrollbar-width: auto; }
+/* portreli VS: kartlar boş kalan dikey alanı alsın (Gök Yarığı vb. dalga önizlemesiz kiplerde kart kısa kalıyordu) */
+html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.a > .v15p) > .vs2-extra { flex: none !important; }
+html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.a > .v15p) { grid-template-rows: minmax(0, 1fr) !important; }
+/* Kragmir portrelerinde figür kadrajda daha aşağıda: baş, Karakter düğmesinin üstünde kalsın */
+html.v15-portre[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img.v15p > img { top: -22% !important; }
+/* 667: ödül kademesi dar (~120 px) — iki sütun heceden bölüyordu; tek sütun, küçük simge, sözcük sınırında kırılır */
+html.v15[data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od:has(> .bk-rb) { grid-template-columns: minmax(0, 1fr) !important; gap: 1px !important; }
+html.narrow.v15[data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > .rib { --rib: 18px; }
+html.v15[data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > span { overflow-wrap: break-word !important; line-height: 1.1 !important; }
+/* tam genişlik V15 afişte söz satırı sağa uzuyor: "Lav Yürek geldi" bandı (afişin sağ altı) bölgesine girmesin */
+html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb:has(> .nb-st .nb-boss) > .nb-head:has(> .nb-ban.v15a) > .nb-hd p { max-width: 50% !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head:has(> .nb-ban.v15a) > .nb-hd p { text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000c !important; }

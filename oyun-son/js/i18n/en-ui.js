@@ -3439,6 +3439,8 @@ export const EN_UI = {
   '{0} Puan': '{0} Points', 'Seçiliyi sat': 'Sell selected', '{0} Seçiliyi sat{1}': '{0} Sell selected{1}', 'Tüm ekleri al': 'Claim all attachments',
   // B3 tur 3 (06.12): Posta türü başlığı ve gönderen satırı (ui-town.js), boş taht (ui-dunya.js), Meydan savunma sekmesi (ui-meydan.js)
   'Sistem postası': 'System mail', 'Oyuncu postası': 'Player mail', 'Klan postası': 'Clan mail', 'Kral postası': 'King’s mail',
+  'Pazar postası': 'Market mail', // B3 V15 (G3): pazar satış postasının başlığı (ui-town.js)
+  '{0} galibiyet / {1} yenilgi': '{0} wins / {1} losses', '{0} ligi': '{0} league', // B3 V15 (G3): Meydan Sezonu sol plaka ve ödül başlığı (ui-pvp.js)
   'Gönderen: {0} ·': 'From: {0} ·', // ekranda tarihle tek düğüm: EN_EXTRA 'Gönderen: {0} · {1}'
   "Pazartesi 00:00'da seçilen oturur.": 'Whoever is elected takes the throne on Monday at 00:00.', 'Savunma dizilişi': 'Defense lineup',
   // B3 tur 4 (06.12): Çanta alt şeridi (ui-envanter.js), Oyuncu Pazarı tablosu ve Seçili Eşya paneli, Maelis etki çipi ve bölüm düğmesi,
@@ -3459,6 +3461,8 @@ export const EN_UI = {
   '{0} · {1} G / {2} M / {3} B': '{0} · {1} W / {2} L / {3} D',
   // B3 en6 (07.12): Ansiklopedi başlık özeti (ui-core.js TAGS.codex) parça parça çevrilip tekil kalıyordu ("146 Creature")
   '{0} Yaratık · {1} Eşya': '{0} Creature · {1} Items|{0} Creatures · {1} Items',
+  // B3 V15 (G1): Promosyon kodu kutusunun yer tutucusu (ui-hub.js promoMenu)
+  'Kodu giriniz': 'Enter code',
 };
 
 export const EN_EXTRA = {

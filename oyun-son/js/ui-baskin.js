@@ -2,7 +2,8 @@
 // Irk adları ve renkleri FACTIONS'tan okunur; ad değişirse kart kendiliğinden güncellenir.
 import { S, now } from './api.js';
 import { ACT, hooks, esc, fmt, closeModal, mobImg, lootKind } from './ui-core.js';
-import { ri } from './icons.js';
+import { ri, riBuyuk, ribUrl } from './icons.js';
+import { v15Url } from './p35-v15.js';
 import { FACTIONS } from '../shared/content.js';
 import { MOBS } from '../shared/zones.js';
 import { STONES } from '../shared/items.js';
@@ -16,7 +17,11 @@ const gName = g => (g.t === 'akce' ? `${fmt(g.n)} akçe` : g.t === 'stone' ? `${
 const bossName = () => MOBS[BASKIN.boss]?.name || 'Kül Ağası';
 
 // P29: üst afiş düz dosya (sahneler/banner_dunya_baskini.webp; kart açılınca iner). img olduğu için duzen.css'in :has(> svg.bk-boss) kuralı eşleşmez.
-const BOSS_SVG = '<img class="p29-ban bk-ban" src="sahneler/banner_dunya_baskini.webp" alt="" decoding="async" draggable="false">';
+// V15-09 (G2): V15 Karadun afişi (pve paketi; Kapı açılınca iner): boss afişin solunda büyük → ayrı küçük yaratık çizimi (bk-mob) gizlenir (CSS .bk-scene.v15a).
+const bossBan = () => { const u = v15Url('dunya-baskini-karadun-afis'); return `<img class="p29-ban bk-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_dunya_baskini.webp'}" alt="" decoding="async" draggable="false">`; };
+// V15-02 (G2): baraj ödülü kutucuğu: büyük ödül simgesi (riBuyuk; görsel yoksa eski satır içi simge) + metin
+// V15 açıkken (html.v15) aynı kutuda tüm ödüller: V15/V13 büyük simgesi olmayan (Tav Közü, Mühür Taşı) riBuyuk'un kod simgesiyle aynı boyda.
+const odulK = x => { const k = lootKind(x); return document.documentElement.classList.contains('v15') && ribUrl('akce') ? `<i class="bk-rb">${riBuyuk(k)}<span>${gName(x)}</span></i>` : `<i>${ri(k)}${gName(x)}</i>`; };
 
 function poolBar(D) {
   const p = Math.min(100, 100 * D.total / Math.max(1, D.target));
@@ -29,7 +34,7 @@ function raceShare(D) {
   return `<div class="bk-share">${FK.map(f => `<i style="width:${100 * (D.dmg[f] || 0) / t}%;background:${FACTIONS[f].color}"></i>`).join('')}</div>
     <div class="bk-sub">${FK.map(f => `<span style="color:${FACTIONS[f].color}"><b>${esc(FACTIONS[f].name)}</b> %${Math.round(100 * (D.dmg[f] || 0) / t)} · ${fmt(D.n[f] || 0)} kişi</span>`).join('')}</div>`;
 }
-const tiers = D => `<div class="bk-tiers">${BASKIN.gifts.map((g, i) => `<div class="${D.tier > i ? 'on' : ''}"><b>%${BASKIN.bars[i]}</b><span class="bk-od">${g.map(x => `<i>${ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
+const tiers = D => `<div class="bk-tiers">${BASKIN.gifts.map((g, i) => `<div class="${D.tier > i ? 'on' : ''}"><b>%${BASKIN.bars[i]}</b><span class="bk-od">${g.map(odulK).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
 
 hooks.baskinCard = D => {
   if (!D) return '';
@@ -37,7 +42,7 @@ hooks.baskinCard = D => {
   const clock = W.open ? `Bitişe <b class="bk-left" data-end="${W.end}">${left(W.end - t)}</b>` : `Cumartesi 00:00'a <b class="bk-left" data-end="${W.start}">${left(W.start - t)}</b>`;
   const both = FK.map(f => `<b style="color:${FACTIONS[f].color}">${esc(FACTIONS[f].name)}</b>`).join(' ve ');
   return `<div class="bk-card ${W.open ? 'open' : 'shut'}" id="bkCard">
-    <div class="bk-scene">${BOSS_SVG}${MOBS[BASKIN.boss] ? mobImg(BASKIN.boss, true, 'bk-mob') : ''}<div class="bk-title"><small>Dünya Baskını · Küllerin Tarikatı</small><b>${esc(bossName())}</b></div><span class="bk-clock">${clock}</span></div>
+    <div class="bk-scene${v15Url('dunya-baskini-karadun-afis') ? ' v15a' : ''}">${bossBan()}${MOBS[BASKIN.boss] ? mobImg(BASKIN.boss, true, 'bk-mob') : ''}<div class="bk-title"><small>Dünya Baskını · Küllerin Tarikatı</small><b>${esc(bossName())}</b></div><span class="bk-clock">${clock}</span></div>
     <div class="bk-body">
       ${poolBar(D)}${tiers(D)}
       <div class="bk-alt"><div class="bk-irk"><h4>Irk katkısı</h4>${raceShare(D)}</div><div class="bk-eylem"><div class="chips"><span class="chip">${W.open ? 'Açık' : 'Hafta sonu açılır'}</span><span class="chip">Bugün ${usedN}/${BASKIN.tries}</span>${D.me ? `<span class="chip">Katkın ${fmt(D.me.dmg)} · ${D.me.rank}.</span>` : ''}${lk ? `<span class="chip">Kilitli · Sv. ${BASKIN.lvl}</span>` : ''}</div>

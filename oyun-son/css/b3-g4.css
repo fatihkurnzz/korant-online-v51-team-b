@@ -786,3 +786,189 @@ html.narrow[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .r
 #tksel#tksel.ks .ks-top .ks-brand { background: linear-gradient(90deg, #07080ff5, #0a0c14ec 82%, #0a0c14d0) !important; box-shadow: inset 0 0 0 1px #c9a86a40, 0 2px 8px #000a; }
 #tksel#tksel.ks .ks-plate .ks-role { font-size: 12.5px !important; line-height: 16px !important; color: #e6d7b4 !important; }
 #tksel#tksel.ks .ks-card .ks-lv small { font-size: 11px !important; line-height: 11px !important; }
+
+/* ==================================================================================================
+   V15 (B3 görsel tur, G4) — yeni grafiklerin bağlanması. Her kural html.v15… önekli ve var(--v15-x, <eski>) yedekli;
+   ?v15=0 / dd_v15='0' iken hiçbir kural uymaz (eski görünüş). Anahtarlar: js/p35-v15-dizin.js.
+   ================================================================================================== */
+.yt-kok { display: none; }
+/* ---- V15-12. YETENEK · AĞAÇ: sütun panosu (yetenek-pano-*), kök amblem (yetenek-kok-*), düğüm durumu (yetenek-durum-*) ----
+   ui-yetenek.js: .yt-tree[data-v] (saldiri | savunma | savas-ruhu) ve haritanın başında .yt-kok. Kök, ilk düğüm satırının üstünde bir
+   satırlık (44 px) yer alır, altından ilk satırın bağlantı çizgisine inen dal çizilir; sütun yüksekliği yine tam satıra yuvarlı.
+   Kilitli düğümde yeteneğin kendi simgesi soluk ama tanınır kalır, ortadaki büyük kilit yerine köşede küçük kilit rozeti;
+   açık düğüm altın kenarlı + açık rozeti; savaş düzenindeki düğüm "tam" rozeti. */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] {
+  --pano: var(--v15-yetenek-pano-saldiri); --kok: var(--v15-yetenek-kok-saldiri);
+  background: linear-gradient(rgba(4, 6, 12, .02), rgba(4, 6, 12, .3)), var(--pano, none) center / 100% 100% no-repeat, linear-gradient(180deg, color-mix(in srgb, var(--tc2) 55%, #0c0a08), #0a0806 40%) !important;
+  border: 1px solid #c9a86a8c !important; border-radius: 6px !important; box-shadow: inset 0 0 0 1px #000c, inset 0 0 14px #000c, 0 3px 8px #0009 !important;
+}
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v="savunma"] { --pano: var(--v15-yetenek-pano-savunma); --kok: var(--v15-yetenek-kok-savunma); }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v="savas-ruhu"] { --pano: var(--v15-yetenek-pano-savas-ruhu); --kok: var(--v15-yetenek-kok-savas-ruhu); }
+html.v15-halk[data-faction="ocak"] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] { border-color: #b0603c99 !important; background: linear-gradient(rgba(10, 4, 2, .12), rgba(10, 4, 2, .36)), var(--pano, none) center / 100% 100% no-repeat, linear-gradient(180deg, color-mix(in srgb, var(--tc2) 55%, #0c0a08), #0a0806 40%) !important; }
+/* başlık: düz renk bant yerine koyu levha + halk tonlu alt çizgi (yazı okunur, pano görünür) */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th { background: linear-gradient(180deg, #05070ee6, #0a0e18cc) !important; border-bottom: 1px solid color-mix(in srgb, var(--tc) 75%, #000) !important; box-shadow: 0 1px 0 #000, 0 2px 6px #0008; }
+html.v15-halk[data-faction="ocak"] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th { background: linear-gradient(180deg, #0e0504e6, #170806cc) !important; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th .yt-ti { display: none; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th b { color: #f4e2b4 !important; text-align: left; padding-left: 2px; }
+/* kök amblem satırı */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map { margin-top: 44px !important; overflow: visible; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] { height: calc(113px + round(down, 100cqh - 113px, 44px)) !important; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-kok {
+  display: block; position: absolute; left: 50%; top: -42px; width: 30px; height: 38px; translate: -50% 0; scroll-snap-align: start; scroll-margin-top: 1px;
+  background: var(--kok, none) center / contain no-repeat; filter: drop-shadow(0 2px 3px #000) drop-shadow(0 0 5px color-mix(in srgb, var(--tc) 45%, transparent)); pointer-events: none; z-index: 1;
+}
+/* kökten ilk düğüm satırına inen dal (ilk satırın yatay bağlantısına kavuşur) */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-kok::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 10px; translate: -50% 0; background: linear-gradient(#e8c66e, color-mix(in srgb, var(--tc) 60%, #8c7448)); box-shadow: 0 0 4px #e8c66e88; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] .yt-kok::after { background: #8c7448; box-shadow: none; }
+/* bağlantı çizgileri: kemerli panoda belirgin (altın, açık yol parlak) */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map line { stroke: #a88a52; stroke-width: 2.4; filter: drop-shadow(0 0 1px #000); }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map line.lit { stroke: #f0cc72; stroke-width: 3; filter: drop-shadow(0 0 3px #f0cc72aa); }
+/* düğüm: dokunma kutusu 44×44 kalır, görünen yuva 34 px (::before) → düğümler arasında bağlantı çizgisi görünür (referanstaki ağaç).
+   Kilitliyken simge soluk ama renkli/tanınır; köşede kilit rozeti. Açık düğüm altın kenar + açık rozeti; düzendeki düğüm "tam" rozeti. */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n { background: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; filter: none !important; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n::before { content: ''; position: absolute; inset: 5px; border-radius: 5px; border: 1px solid #000; background: radial-gradient(circle at 50% 40%, #1c2232, #07080c 75%); box-shadow: inset 0 0 0 1.5px #c9a86acc, 0 2px 4px #000c; pointer-events: none; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.pas::before { border-radius: 50%; }
+html.v15-halk[data-faction="ocak"] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n::before { background: radial-gradient(circle at 50% 40%, #2a1410, #0a0605 75%); box-shadow: inset 0 0 0 1.5px #c08a52cc, 0 2px 4px #000c; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-ic { inset: 9px; z-index: 1; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.lock::before { box-shadow: inset 0 0 0 1px #7a6744, 0 2px 4px #000c; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.lock > .yt-ic { filter: saturate(.6) brightness(.66); }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] .yt-n.lock > .yt-ic { filter: grayscale(.8) brightness(.5); }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] .yt-map > * { filter: none; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] .yt-map > svg { opacity: .6; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] .yt-kok { filter: grayscale(.45) brightness(.78) drop-shadow(0 2px 3px #000); }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-lk { left: auto; top: 1px; right: 1px; transform: none; width: 15px; height: 15px; background: var(--v15-yetenek-durum-kilitli) center / contain no-repeat; filter: drop-shadow(0 1px 1px #000); z-index: 2; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-lk > svg { display: none; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.on::before { box-shadow: inset 0 0 0 2px #f0cc72, 0 0 8px #f0cc7288, 0 2px 4px #000c; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.on::after { content: ''; position: absolute; top: 1px; right: 1px; width: 15px; height: 15px; background: var(--v15-yetenek-durum-acik) center / contain no-repeat; filter: drop-shadow(0 1px 1px #000); z-index: 2; pointer-events: none; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.on.eq::after { background-image: var(--v15-yetenek-durum-tam); }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.sel::before { outline: 2px solid #fff4cc; outline-offset: 1px; box-shadow: inset 0 0 0 2px #f0cc72, 0 0 12px #f0cc72aa; }
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n em { left: 50% !important; right: auto !important; bottom: -2px !important; translate: -50% 0; min-width: 18px; padding: 0 3px; z-index: 2; font: 700 11px/12px 'Source Serif 4', Georgia, serif !important; text-align: center; background: #05070cee; border-color: #c9a86a99; color: #f4e2b4; }
+/* alt şerit: koyu zemin panoyla kaynaşır; daha aşağıda düğüm varken ortada küçük "▾" kaydırma işareti (sona inince söner) */
+html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add { background: linear-gradient(transparent, #05070ccc 30%, #05070cf2) !important; }
+html.v15-halk[data-faction="ocak"] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add { background: linear-gradient(transparent, #0c0504cc 30%, #0c0504f2) !important; }
+@supports (animation-timeline: scroll()) {
+  @keyframes b3g4-yt-asagi { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  html.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add::before {
+    content: ''; position: absolute; left: 50%; top: -9px; width: 18px; height: 8px; translate: -50% 0; opacity: 0; pointer-events: none;
+    background: #f0cc72; clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 2px #000);
+    animation: b3g4-yt-asagi linear both; animation-timeline: scroll(nearest block);
+  }
+}
+/* 667: kök satırı yerine başlıkta küçük kök amblem (iki sütunlu ağaçta üç düğüm satırı görünür kalır) */
+html.narrow.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map { margin-top: 0 !important; }
+html.narrow.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] { height: calc(69px + round(down, 100cqh - 69px, 44px)) !important; }
+html.narrow.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-kok { display: none; }
+html.narrow.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th::before { content: ''; flex: none; width: 16px; height: 20px; background: var(--kok, none) center / contain no-repeat; filter: drop-shadow(0 1px 1px #000); }
+html.narrow.v15-halk[data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] > .yt-th::before { filter: grayscale(.45) brightness(.78) drop-shadow(0 1px 1px #000); }
+/* ---- V15-05. KARAKTER OLUŞTURMA / SEÇME: halkın süslü oluşturma paneli (olusturma-paneli, 9 dilim 384×512, pay 48) ----
+   ui-olustur.js / ui-karakter.js açılışta v15Yukle('olustur'); halk = seçili taraf (setMood → data-faction). Düz koyu kutu yerine
+   Elentha altın oymalı lacivert / Kragmir dikenli demir çerçeve. Kutu ölçüleri ve iç yerleşim değişmez (dilim genişliği ince). */
+html.v15-olustur #olz#olz.vz :is(.vz-right, .vz-side) {
+  border-image: var(--v15-olusturma-paneli, none) 48 fill / 22px / 3px stretch !important;
+  background: none !important; box-shadow: 0 6px 18px #000a !important;
+}
+html.v15-olustur #olz#olz.vz .vz-faces { border-image: var(--v15-olusturma-paneli, none) 48 fill / 14px / 2px stretch !important; background: none !important; }
+html.v15-olustur[data-faction="ocak"] #olz#olz.vz :is(.vz-right, .vz-side) { border-image: var(--v15-olusturma-paneli, none) 48 fill / 21px / 12px stretch !important; }
+html.v15-olustur[data-faction="ocak"] #olz#olz.vz .vz-right { right: 10px; }
+html.v15-olustur[data-faction="ocak"] #olz#olz.vz .vz-faces { border-image: var(--v15-olusturma-paneli, none) 48 fill / 16px / 4px stretch !important; }
+html.v15-olustur #tksel#tksel.ks .ks-plate { border-image: var(--v15-olusturma-paneli, none) 48 fill / 18px / 6px stretch !important; }
+html.narrow.v15-olustur #tksel#tksel.ks .ks-plate .ks-role { font-size: 11.5px !important; }
+html.v15-olustur[data-faction="ocak"] #tksel#tksel.ks .ks-plate { border-image: var(--v15-olusturma-paneli, none) 48 fill / 24px / 12px stretch !important; }
+/* ---- V15-16. BAŞARIMLAR · KOLEKSİYON: kart simgesi (düz beyaz glif) yerine boyalı koleksiyon kapağı (koleksiyon-kapak-*) ----
+   Glif yalnız V15 kapağı varken gizlenir (html.v15-ortak); ilerleme çubuğuna parlak üst şerit ve uçta ışık (doku). */
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { grid-template-columns: 72px minmax(0, 1fr) auto !important; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g { --kapak: var(--v15-koleksiyon-kapak-esyalar); width: 72px !important; height: 72px !important; align-self: center; border-radius: 6px; background: var(--kapak, none) center / 92% no-repeat, radial-gradient(circle at 50% 42%, #2c3446, #07090f 72%) !important; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #c9a86a99, 0 2px 5px #000b !important; }
+html.v15-ortak[data-faction="ocak"] #win#win#win#win[data-scr="basarim"] .b3-kol-g { background: var(--kapak, none) center / 92% no-repeat, radial-gradient(circle at 50% 42%, #3a1a12, #0c0605 72%) !important; box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #b0603c99, 0 2px 5px #000b !important; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol[data-k="mob"] .b3-kol-g { --kapak: var(--v15-koleksiyon-kapak-yaratiklar); }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol[data-k="boss"] .b3-kol-g { --kapak: var(--v15-koleksiyon-kapak-bosslar); }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol[data-k="story"] .b3-kol-g { --kapak: var(--v15-koleksiyon-kapak-destan); }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g > :is(svg, img, .ri) { display: none !important; }
+html.narrow.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol { grid-template-columns: 62px minmax(0, 1fr) auto !important; }
+html.narrow.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol-g { width: 62px !important; height: 62px !important; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar { position: relative; box-shadow: inset 0 0 0 1px #c9a86a66, inset 0 2px 3px #000c !important; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar > i { position: relative; background-image: linear-gradient(180deg, #ffffff66, #ffffff00 55%), linear-gradient(180deg, var(--b1, #8fc3ff), var(--b2, #2f6fd0)) !important; box-shadow: 0 0 6px var(--b1, #8fc3ff); }
+html.v15-ortak[data-faction="ocak"] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar > i { --b1: #ffa060; --b2: #b8321c; }
+/* ---- V15-24. MENÜ ÇEKMECESİ: satır simgeleri (düz glif kutusu) yerine boyalı menü simgeleri (menu-*); Takvim için menu-takvim bilerek
+   yok (rakam benzeri işaret) → aynı aileden etkinlik sancağı (hud-etkinlik; "Giriş ödülleri ve etkinlikler"). Kutu 40 px, çerçevesiz. ---- */
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc > .mc-g { --v15m: none; width: 40px !important; height: 40px !important; border: 0 !important; border-radius: 0 !important; opacity: 1 !important;
+  background: var(--v15m) center / contain no-repeat !important; filter: drop-shadow(0 2px 2px #000c) !important; }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc > .mc-g > svg { display: none !important; }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="notifs"] > .mc-g { --v15m: var(--v15-menu-bildirimler); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="calendar"] > .mc-g { --v15m: var(--v15-hud-etkinlik); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="achs"] > .mc-g { --v15m: var(--v15-menu-basarimlar); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="onlineOpen"] > .mc-g { --v15m: var(--v15-menu-cevrimici-odul); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="rankMenu"] > .mc-g { --v15m: var(--v15-menu-siralama); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="rehber"] > .mc-g { --v15m: var(--v15-menu-rehber); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="friendsMenu"] > .mc-g { --v15m: var(--v15-menu-arkadaslar); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="promoMenu"] > .mc-g { --v15m: var(--v15-menu-promosyon-kodu); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="supportMenu"] > .mc-g { --v15m: var(--v15-menu-destek); }
+html.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="seriesOpen"] > .mc-g { --v15m: var(--v15-menu-mini-dizi); }
+/* ---- V15-21. BİLDİRİMLER: başarım bildirimi simgesi (düz mor yıldız) → altın başarım rozeti (basarim-rozet-altin); özet bandındaki
+   "Ayarlar" bandın ucuna yapışık koyu blok yerine bant içinde çerçeveli hap düğme (dokunma kutusu 44 px aynen: üst/alt saydam kenar). ---- */
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nic.art-yildiz { background: var(--v15-basarim-rozet-altin, var(--p25a-n_yildiz)) center / contain no-repeat !important; filter: drop-shadow(0 2px 2px #000c); transform: scale(1.12); }
+html[data-faction] #win#win#win#win#win[data-scr="bildirim"] .pa-band > .btn { margin: 0 6px 0 0 !important; padding: 0 16px !important; border: 0 !important; border-top: 5px solid transparent !important; border-bottom: 5px solid transparent !important; border-radius: 9px !important; background-clip: padding-box !important; box-shadow: inset 0 0 0 1px #e2c27a, inset 0 0 0 2px #0009, inset 0 1px 6px #ffffff22, 0 0 0 0 transparent !important; font: 700 12px/1 Cinzel, Georgia, serif !important; letter-spacing: .05em; color: #f6e2b0 !important; text-shadow: 0 1px 2px #000; }
+html[data-faction="sancak"] #win#win#win#win#win[data-scr="bildirim"] .pa-band > .btn { background-image: linear-gradient(180deg, #2f4f86, #182c52) !important; }
+html[data-faction="ocak"] #win#win#win#win#win[data-scr="bildirim"] .pa-band > .btn { background-image: linear-gradient(180deg, #8c2a1c, #4c120c) !important; }
+/* ---- V15-02. VAHRAN DESTANI: ilk bitiriş ödülü küçük çip yerine büyük ödül döşemesi (ui-destan.js rwTile → riBuyuk) ve ayrıntı bölümü
+   parşömen sayfa (V13 parsomen-sayfa; referanstaki parşömen ayrıntı paneli). html.v15 yokken döşeme gizli, eski çip görünür. ---- */
+#win[data-scr="destan"] .dsx-rt > .rib { display: none; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-info { margin: 0 -1px -1px; padding: 7px 12px 7px !important; border-radius: 3px; background: var(--v13-parsomen-sayfa, none) center / 100% 100% no-repeat, linear-gradient(#efe0b8, #d9c193); box-shadow: inset 0 0 0 1px #6b4a2266, 0 -2px 6px #0008; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-info > .dsx-play { color: #2e1c0c !important; text-shadow: none !important; font-weight: 600; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-odul { flex-direction: column; align-items: flex-start; gap: 3px; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-odul > b { color: #6a1f12 !important; text-shadow: none !important; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-odul .chips { gap: 6px; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-odul .chip.rw:not(.dsx-rt) { color: #2e1c0c; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-rt { box-sizing: border-box; display: inline-flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 84px; height: 58px; padding: 3px 4px 2px !important; margin: 0 !important; border-radius: 5px; border: 1px solid #000 !important; background: radial-gradient(circle at 50% 38%, #3a3a46, #12121a 78%) !important; box-shadow: inset 0 0 0 1px #c9a86acc, 0 2px 4px #0009 !important; }
+html.v15[data-faction="ocak"] #win#win#win#win[data-scr="destan"] .dsx-rt { background: radial-gradient(circle at 50% 38%, #4a2a20, #160a07 78%) !important; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-rt > .ri { display: none !important; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-rt > .rib { display: inline-flex; --rib: 36px; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-rt > span:last-child { font: 700 11px/12px 'Source Serif 4', Georgia, serif; color: #f6e6bd; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+html.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-art { min-height: 60px; }
+html.narrow.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-rt { width: 76px; height: 52px; }
+html.narrow.v15[data-faction] #win#win#win#win[data-scr="destan"] .dsx-rt > .rib { --rib: 30px; }
+/* ---- Kaydırma göstergesi (Rehber bölüm listesi + sayfa, Vahran bölüm listesi): aşağıda içerik varken listenin alt kenarında küçük
+   altın "▾" (yapışkan, dokunmayı geçirir), sona inince söner; kaydırılamayan listede hiç görünmez (etkin olmayan zaman çizelgesi). ---- */
+@supports (animation-timeline: scroll()) {
+  @keyframes b3g4-asagi { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) :is(.rh-nav, .rh-page)::after,
+  html[data-faction] #win#win#win#win[data-scr="destan"] .dsx-list::after {
+    content: ''; display: block; flex: none; position: sticky; bottom: 1px; width: 20px; height: 10px; margin: -10px auto 0; align-self: center; opacity: 0; pointer-events: none; z-index: 3;
+    background: #f0cc72; clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 2px #000);
+    animation: b3g4-asagi linear both; animation-timeline: scroll(nearest block);
+  }
+  html[data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-page::after { background: #6a3a14; filter: none; }
+}
+/* Menü: "Sunucu: Ares" başlık satırında orantısız kutu → çerçevesiz yazı (dokunma kutusu 44 px aynen, başlıkla aynı çizgide) */
+html.v15-ortak.p23[data-faction][data-faction][data-faction] #modal .box.p23m .p23m-srv { border: 0 !important; border-image: none !important; background: none !important; box-shadow: none !important; padding: 0 6px !important; color: #e8d3a2 !important; font: 600 12.5px/1 'Source Serif 4', Georgia, serif !important; text-shadow: 0 1px 2px #000; }
+html.v15-ortak.p23[data-faction][data-faction][data-faction] #modal .box.p23m .p23m-srv b { color: #fff0c8 !important; }
+/* ---- V15-05. ÖĞRETİCİ ORMAN: diyalog metin alanı halkın oymalı diyalog bandı (diyalog-bandi, 9 dilim 640×160, pay 48/32/48/32);
+   ad levhasının iki yanında halk arması (--amb-*). Şaman Yashka portresi ve metinler aynen. ---- */
+html.v15-halk[data-faction] #p26orman .p26o-dlg::before { top: 12px !important; border-width: 16px 12px !important; border-image: var(--v15-diyalog-bandi, var(--k-frame)) 48 32 48 32 fill / 16px 12px / 0 stretch !important; opacity: 1 !important; }
+html.v15-halk[data-faction] #p26orman .p26o-dlg { background: linear-gradient(180deg, rgba(6, 10, 20, .55), rgba(6, 10, 20, .82)) !important; }
+html.v15-halk[data-faction="ocak"] #p26orman .p26o-dlg { background: linear-gradient(180deg, rgba(18, 7, 5, .55), rgba(18, 7, 5, .82)) !important; }
+html.v15-halk.amblemli[data-faction] #p26orman .p26o-ad { padding-left: 2.7em !important; padding-right: 2.7em !important; }
+html.v15-halk.amblemli[data-faction] #p26orman .p26o-ad::before, html.v15-halk.amblemli[data-faction] #p26orman .p26o-ad::after { content: ''; position: absolute; top: 50%; width: 2.1em; height: 2.1em; translate: 0 -50%; background: var(--amb-sancak) center / contain no-repeat; filter: drop-shadow(0 1px 2px #000); pointer-events: none; }
+html.v15-halk.amblemli[data-faction="ocak"] #p26orman .p26o-ad::before, html.v15-halk.amblemli[data-faction="ocak"] #p26orman .p26o-ad::after { background-image: var(--amb-ocak); }
+html.v15-halk.amblemli[data-faction] #p26orman .p26o-ad::before { left: .35em; }
+html.v15-halk.amblemli[data-faction] #p26orman .p26o-ad::after { right: .35em; }
+/* ---- V15-04. KARAKTER (Ustalık çekimi): boş kuşam yuvasında soluk kuşam silüeti (yuva-siluet-*; gerçek eşya sanılmasın: gri, %50).
+   Mekanik/sekme yapısı değişmez (Karakter_Ustalik açık karar). ---- */
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .kx-slot:not(.full) > .ico.empty { background: var(--s, none) center / 74% no-repeat !important; filter: grayscale(1) brightness(.78); opacity: .55; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .kx-slot:not(.full) > .ico.empty > * { visibility: hidden; }
+html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .kx-slot:not(.full) > .ico.empty::before, html.v15-ortak[data-faction] #win#win#win#win[data-scr="karakter"] .kx-slot:not(.full) > .ico.empty::after { opacity: 0 !important; }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="wr"] > .ico.empty { --s: var(--v15-yuva-siluet-silah); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="wl"] > .ico.empty { --s: var(--v15-yuva-siluet-kalkan); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="helm"] > .ico.empty { --s: var(--v15-yuva-siluet-migfer); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="chest"] > .ico.empty { --s: var(--v15-yuva-siluet-zirh); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="legs"] > .ico.empty { --s: var(--v15-yuva-siluet-pantolon); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="gloves"] > .ico.empty { --s: var(--v15-yuva-siluet-eldiven); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="boots"] > .ico.empty { --s: var(--v15-yuva-siluet-cizme); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot:is([data-s="ear1"], [data-s="ear2"]) > .ico.empty { --s: var(--v15-yuva-siluet-kupe); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="neck"] > .ico.empty { --s: var(--v15-yuva-siluet-kolye); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot:is([data-s="ring1"], [data-s="ring2"]) > .ico.empty { --s: var(--v15-yuva-siluet-yuzuk); }
+html.v15-ortak #win[data-scr="karakter"] .kx-slot[data-s="belt"] > .ico.empty { --s: var(--v15-yuva-siluet-kemer); }
+/* Yükleme: ipucu satırı ekranın alt kenarına yapışmasın (çubuk + ipucu 6 px yukarı; "Powered by" satırına binmez) */
+html.giris2 #loading:not(.ready) .ld-foot { bottom: calc(var(--sab, 0px) + 7px) !important; }
+/* Öğretici sayacı ("1 / 4"): metin sütununa binmesin; İleri düğmesinin hemen üstüne, ona ortalı */
+html.v15-halk[data-faction] #p26orman .p26o-say { top: auto !important; bottom: 59px; right: calc(1.6cqw + 4px) !important; width: 112px; text-align: center; }
+html.v15-halk.narrow[data-faction] #p26orman .p26o-say { bottom: 54px; }

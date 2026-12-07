@@ -95,25 +95,30 @@ let soon = 0;
 new MutationObserver(() => { if (!hud.hidden && !soon) soon = setTimeout(() => { soon = 0; tickWorld(); }, 80); }).observe(hud, { childList: true, attributes: true, attributeFilter: ['hidden'] });
 
 // ---------- Diyarın Hâli: saat, hava, etkin bonuslar, tahmin ----------
+// B3 G5 (V15-14): boyalı hava/bonus simgeleri (v15-ortak + halk paketi). Simge kutusu V15 değişkenini taşır; css/b3-g5.css yalnız
+// html.v15 varken onu arka plan yapar ve çizgi glifi gizler → paket inmemişse ya da ?v15=0 iken eski glif görünür.
+const V15_WX = { clear: 'gunes', rain: 'yagmur', fog: 'sis', wind: 'poyraz' };
+const v15Wx = (k, t) => k === 'clear' ? ({ night: 'gece', dawn: 'safak', dusk: 'safak' }[phaseOf(t)] || 'gunes') : V15_WX[k];
+const v15At = k => k ? ` g5v" style="--v15:var(--v15-${k})` : '';
 function activeBonuses() {
   const t = now(), out = [], w = weatherAt(t), P = myPerks();
-  out.push({ icon: svg('clan'), src: `${FACTION_BONUS[S.faction].name} (ırk bonusu)`, text: bonusLines(S.faction).join(' · '), tone: 'f' });
-  if (w !== 'clear') { out.push({ icon: WX_ICON[w], src: `Hava bonusu: ${WEATHER[w].name}`, text: WEATHER[w].bonus, tone: 'w' }); out.push({ icon: WX_ICON[w], src: `Hava bedeli: ${WEATHER[w].name}`, text: WEATHER[w].cost, tone: 'c' }); }
-  for (const z of ZONES) if (zoneBonusFor(S, z.id, t)) out.push({ icon: svg('zone' + z.id), src: `Bölge hâkimiyeti: ${z.name}`, text: `${zoneBonusText(z.id)} (o bölgenin aşamalarında)`, tone: 't' });
-  if (S.war?.buffUntil > t) out.push({ icon: svg('crown'), src: WAR_BONUS.name, text: `Eşya düşme oranı +%${WAR_BONUS.drop} (${left(S.war.buffUntil - t)} kaldı)`, tone: 'g' });
+  out.push({ icon: svg('clan'), src: `${FACTION_BONUS[S.faction].name} (ırk bonusu)`, text: bonusLines(S.faction).join(' · '), tone: 'f', v15: S.faction === 'ocak' ? 'bonus-kizil-demir' : 'bonus-ak-tas' });
+  if (w !== 'clear') { out.push({ icon: WX_ICON[w], src: `Hava bonusu: ${WEATHER[w].name}`, text: WEATHER[w].bonus, tone: 'w', v15: 'hava-' + v15Wx(w, t) }); out.push({ icon: WX_ICON[w], src: `Hava bedeli: ${WEATHER[w].name}`, text: WEATHER[w].cost, tone: 'c', v15: 'hava-' + v15Wx(w, t) }); }
+  for (const z of ZONES) if (zoneBonusFor(S, z.id, t)) out.push({ icon: svg('zone' + z.id), src: `Bölge hâkimiyeti: ${z.name}`, text: `${zoneBonusText(z.id)} (o bölgenin aşamalarında)`, tone: 't', v15: 'bonus-diyar-hali' });
+  if (S.war?.buffUntil > t) out.push({ icon: svg('crown'), src: WAR_BONUS.name, text: `Eşya düşme oranı +%${WAR_BONUS.drop} (${left(S.war.buffUntil - t)} kaldı)`, tone: 'g', v15: 'bonus-ustun-irk' });
   if (myTier()) out.push({ icon: svg('san'), src: `${PREMIUM[myTier()].name} Premium`, text: `Savaşta deneyim +%${Math.round(P.xp * 100)}, akçe +%${Math.round(P.akce * 100)}, eşya +%${Math.round(P.drop * 100)}`, tone: 'p' });
   // Öbür paketlerin süreli etkileri de aynı listede: Bakım (Örs) ve haftanın zindan düzeni
   const U = upkeepOf(S, t); if (U) out.push({ icon: svg('forge'), src: `Bakım: ${U.name}`, text: `Eşya düşme oranı +%${U.drop} (${left(U.until - t)} kaldı)`, tone: 'g' });
-  const M = modNow(t); if (M) out.push({ icon: svg('depth'), src: `Zindan düzeni: ${M.name}`, text: [...modLines(M), ...modBonusLines(M)].join(' · '), tone: 'w' });
+  const M = modNow(t); if (M) out.push({ icon: svg('depth'), src: `Zindan düzeni: ${M.name}`, text: [...modLines(M), ...modBonusLines(M)].join(' · '), tone: 'w', v15: M.id === 'kalkan' ? 'bonus-kalkan-duvari' : '' });
   return out;
 }
 ACT.worldInfo = () => {
   const t = now(), w = weatherAt(t), p = phaseOf(t), F = forecast(t), today = Math.floor((t + 3 * HOUR) / DAY);
-  const row = b => `<div class="wrow ${b.tone}"><i>${b.icon}</i><div><b>${b.src}</b><span>${b.text}</span></div></div>`;
-  const slot = f => `<div class="wslot ${f.now ? 'now' : ''} ${f.k}"><time>${hm(f.from)}–${hm(f.to)}</time><i>${WX_ICON[f.k]}</i><b>${WEATHER[f.k].name}</b><span>${WEATHER[f.k].short}</span></div>`;
+  const row = b => `<div class="wrow ${b.tone}"><i class="${v15At(b.v15)}">${b.icon}</i><div><b>${b.src}</b><span>${b.text}</span></div></div>`;
+  const slot = f => `<div class="wslot ${f.now ? 'now' : ''} ${f.k}"><time>${hm(f.from)}–${hm(f.to)}</time><i class="${v15At('hava-' + v15Wx(f.k, f.from))}">${WX_ICON[f.k]}</i><b>${WEATHER[f.k].name}</b><span>${WEATHER[f.k].short}</span></div>`;
   const day = d => F.filter(f => Math.floor((f.from + 3 * HOUR) / DAY) === d);
   showModal(`<h2>Diyarın Hâli</h2><div class="in wxin"><div class="wxg">
-    <div><div class="whead"><i class="wph ${p}">${PHASE_ICON[p]}</i><div><b>${clockOf(t)} · ${PHASES[p].name}</b><span>${WEATHER[w].name}${w === 'clear' ? '' : ` · ${WEATHER[w].line}`}</span></div><i class="wwx ${w}">${WX_ICON[w]}</i></div>
+    <div><div class="whead"><i class="wph ${p}${v15At('hava-buyuk-' + (p === 'night' ? 'ay' : 'gunes'))}">${PHASE_ICON[p]}</i><div><b>${clockOf(t)} · ${PHASES[p].name}</b><span>${WEATHER[w].name}${w === 'clear' ? '' : ` · ${WEATHER[w].line}`}</span></div><i class="wwx ${w}${v15At('hava-' + v15Wx(w, t))}">${WX_ICON[w]}</i></div>
       <h3>Etkin bonuslar</h3><div class="wbon">${activeBonuses().map(row).join('')}</div><small class="wbon-more" hidden></small></div>
     <div><h3>Hava tahmini <span class="mut">· herkes için aynı</span></h3>
       <div class="wfcs"><div class="wfc"><em>Bugün</em>${day(today).map(slot).join('')}</div><div class="wfc"><em>Yarın</em>${day(today + 1).map(slot).join('')}</div></div><small class="wfc-more" hidden></small>

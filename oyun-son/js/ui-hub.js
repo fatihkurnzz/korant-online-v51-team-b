@@ -34,7 +34,8 @@ import { DESTAN, chapterOpen, chapterDone } from '../shared/destan.js'; // 20 Ka
 import { unitFrame, hotbarHtml, expHtml, minimapHtml, drawMinimap, plate, ROLE } from './hud17.js'; // 19 Kas ana merkez arayüzü (css/v17-hub.css)
 import { bannerSvg } from './banner.js';
 import P23IMG from './p23-anaekran-png.js'; // 23 Kas (P23 K4/K5): çerçeveler, hava ve premium simgeleri, menü glifleri (WebP base64)
-import { WEATHER, weatherAt, forecast, clockOf } from '../shared/realm.js';
+import { WEATHER, weatherAt, forecast, clockOf, phaseOf } from '../shared/realm.js';
+import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G5: V15 portre (HUD/Profil) ve hava simgeleri
 import { SERVER } from '../shared/content.js';
 import { seriesNewCount } from '../shared/minidizi.js';
 import { weeklyReady, monthlyReady } from '../shared/meta.js';
@@ -336,6 +337,21 @@ function p23Images() {
   st.textContent = ':root{' + Object.entries(P23IMG).map(([k, v]) => `--p23-${k}:url(data:image/webp;base64,${v})`).join(';') + '}';
   document.head.appendChild(st);
 }
+// B3 G5 (V15-03): oyuncunun kendi sınıf/cinsiyet portresi (v15-portre-<halk>; 640×854). Oyuncu profil fotoğrafı olarak başka bir yüz
+// seçtiyse o kalır. Kragmir'de iki portre bilerek yok (büyücü erkek, şifacı kadın): v15Url '' döner → mevcut portre kalır.
+const V15_SINIF = { warrior: 'savasci', mage: 'buyucu', priest: 'sifaci', rogue: 'suikastci' };
+function v15Portre() {
+  if (!S) return '';
+  const c = S.char?.cls || clsOf(S, mainId(S)), av = String(S.avatar || '').split(':'), k = V15_SINIF[c];
+  if (!k || (S.avatar && !(av[0] === 'h' && av[1] === c))) return '';
+  const u = v15Url(`portre-${k}-${S.char?.gender === 'f' ? 'kadin' : 'erkek'}`);
+  if (!u) v15Yukle('portre'); // inince 'dd-v15' → HUD yeniden çizilir (aşağıda); ikinci çağrı olay yaymaz
+  return u;
+}
+const v15PortreImg = (cls = 'v15por') => { const u = v15Portre(); return u ? `<img class="${cls}" src="${u}" alt="" draggable="false" decoding="async">` : ''; };
+if (typeof window !== 'undefined') window.addEventListener('dd-v15', e => { if (/^portre-/.test(e.detail?.paket || '')) { try { hooks.hud(); } catch { /* HUD yok */ } } });
+// B3 G5 (V15-14): HUD hava simgesi; açık havada gece evresinde ay (hava-gece), şafak/akşamda hava-safak
+const v15Hava = (k, t) => k === 'rain' ? 'yagmur' : k === 'fog' ? 'sis' : k === 'wind' ? 'poyraz' : (p => p === 'night' ? 'gece' : p === 'day' ? 'gunes' : 'safak')(phaseOf(t));
 // Hava kutusu: saat + hava adı + bonus/bedel; dokununca açıklama balonu (WEATHER[k].line) ve sonraki 6 saatlik dilimin tahmini
 let hvOpen = false;
 const HV_ICON = { clear: 'acik', rain: 'yagmur', fog: 'sis', wind: 'poyraz' };
@@ -344,7 +360,7 @@ function havaHtml(s2) {
   const parts = k === 'clear' ? [] : String(W.short).split(' · ');
   const eff = k === 'clear' ? '<span class="n">Hava dingin · Etkisi yok</span>' : parts.map((x, i) => `<span class="${i ? 'c' : 'b'}">${esc(x)}</span>`).join('');
   const nxt = nx ? `Sonraki dilim (${clockOf(nx.from)}): ${WEATHER[nx.k].name}${nx.k === 'clear' ? ' · Etkisi yok' : ' · ' + WEATHER[nx.k].short}` : '';
-  return `<button class="ph-main" data-a="p23Hava" aria-expanded="${hvOpen}"><i class="ph-ico" style="background-image:var(--p23-hava-${HV_ICON[k]})"></i><span class="ph-t"><b>${clockOf(t)} · ${esc(W.name)}</b><span class="ph-e">${eff}</span></span></button>
+  return `<button class="ph-main" data-a="p23Hava" aria-expanded="${hvOpen}"><i class="ph-ico" style="background-image:var(--v15-hava-${v15Hava(k, t)}, var(--p23-hava-${HV_ICON[k]}))"></i><span class="ph-t"><b>${clockOf(t)} · ${esc(W.name)}</b><span class="ph-e">${eff}</span></span></button>
     <button class="ph-srv" data-a="server" title="Sunucu bilgileri">${s2 ? `<span class="s2-sv"><b>${esc(SERVER.name)}</b><small>Sunucu</small></span>` : ''}${s2 ? '' : esc(SERVER.name) + ' '}▾</button>
     <div class="ph-tip" role="tooltip"><b>${esc(W.name.toLocaleUpperCase('tr'))} · ${clockOf(cur.from)}–${clockOf(cur.to)}</b><span>${esc(W.line)}</span><em>${esc(nxt)}</em></div>`;
 }
@@ -461,7 +477,7 @@ function s2Html(u0, pts, qr) {
   const wk = weeklyReady(S) + monthlyReady(S), news = supportBadge().news;
   return `<div class="s2hud">
     <div class="s2-sancak" aria-hidden="true"></div>
-    <button class="s2-pf" data-a="profile" aria-label="Profil"><span class="s2-av">${avatarImg('ava')}</span><b class="s2-lv">Sv.${S.lvl}</b></button>
+    <button class="s2-pf" data-a="profile" aria-label="Profil"><span class="s2-av">${v15PortreImg() || avatarImg('ava')}</span><b class="s2-lv">Sv.${S.lvl}</b></button>
     <div class="s2-nm">${tName(S.name, S.ach?.title, rankIdx(S))}</div>
     <div class="s2-bar s2-hp"><span>${fmt(u0.maxHp || 0)} / ${fmt(u0.maxHp || 0)}</span></div>
     ${u0.maxMp > 0 ? `<div class="s2-bar s2-mp"><span>${fmt(u0.maxMp)} / ${fmt(u0.maxMp)}</span></div>` : ''}
@@ -636,7 +652,7 @@ function p23Profile() {
     <button class="pp-gear" data-a="settings" title="Ayarlar" aria-label="Ayarlar"><i style="--g:var(--p23-glif-ayarlar)"></i></button>
     <div class="pq">
       <div class="pq-l">
-        <div class="pq-por">${por ? `<img class="pq-img" style="${porSt}" src="${por}" alt="${esc(CLASSES[cls].name)}" draggable="false">` : avatarImg('lg')}
+        <div class="pq-por">${v15Portre() ? `<img class="pq-img v15por" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%" src="${v15Portre()}" alt="${esc(CLASSES[cls].name)}" draggable="false">` : por ? `<img class="pq-img" style="${porSt}" src="${por}" alt="${esc(CLASSES[cls].name)}" draggable="false">` : avatarImg('lg')}
           <button class="pp-ava" data-a="avatarPick" title="Fotoğrafı değiştir" aria-label="Fotoğrafı değiştir">${avatarImg('lg')}<span class="pp-lv">✎</span></button></div>
         <div class="pq-nm">${rkBadge(rankIdx(S))}<b>${esc(S.name)}</b></div>
         <div class="pq-sub">Sv. ${S.lvl} · ${esc(CLASSES[cls].name)} · <span class="pp-fac">${F.name}</span></div>

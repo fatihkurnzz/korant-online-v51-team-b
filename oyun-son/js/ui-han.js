@@ -7,6 +7,7 @@ import { DRINKS, tavernBuff } from '../shared/han.js';
 import { ZAFER, zaferBuffActive } from '../shared/zafer.js';
 import { binaAc, binaCiz, binaAcik, kbRes } from './ui-ahir.js';
 import { icmSoz } from './ic-mekan.js'; // P33: hancı başarı/başarısızlık satırı (GPT)
+import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G5 (V15-19): ön plan hancı + Kragmir kızıl sancak (v15-mekan)
 import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 const HANCI = 'Cepheye çıkmadan önce boğazını ıslat savaşçı; tek seferde bir kadeh etki eder.'; // şartname §4.3 (aynen)
@@ -42,8 +43,16 @@ async function drink(id, confirm) {
   if (r) toast(id === 'corba' ? `+${r.energy} Enerji` : `${DRINKS[id].name} etkisi başladı.`);
   hanRedraw(); hooks.hud(); icmSoz(r ? 'basari' : 'basarisizlik');
 }
+/** B3 G5 (V15-19): iç mekân sahnesinin önüne boyalı hancı (halka göre; 900×1100 alfa, altı soluk) ve Kragmir'de armasız kızıl sancak
+ *  (özgün halk arması --amb-ocak CSS ile bindirilir). Paket inmemişse ya da V15 kapalıysa hiçbir şey eklenmez (sahnedeki hancı kalır). */
+function hanV15() {
+  const icm = document.querySelector('#p28bina.korant-modal-tavern > .icm'), u = icm && v15Url('han-hanci');
+  if (!u || icm.querySelector('.g5-hanci')) return;
+  const sn = v15Url('han-kizil-sancak'); // yalnız Kragmir paketinde var
+  icm.querySelector('.icm-sahne')?.insertAdjacentHTML('afterend', `${sn ? `<span class="g5-hsancak" aria-hidden="true"><img src="${sn}" alt="" draggable="false"></span>` : ''}<img class="g5-hanci" src="${u}" alt="" aria-hidden="true" draggable="false" decoding="async">`);
+}
 /** Han penceresini açar (başkent hotspot'u `han`). */
-ACT.han = () => { pending = null; binaAc('korant-modal-tavern', 'Han', hanHead(), hanBody(), () => { pending = null; }); };
+ACT.han = () => { pending = null; binaAc('korant-modal-tavern', 'Han', hanHead(), hanBody(), () => { pending = null; }); hanV15(); v15Yukle('mekan').then(ok => { if (ok) hanV15(); }); };
 /** İç: başka buff etkinse önce tek satırlık onay gösterilir; çorba buff yuvasını ezmez. */
 ACT.hanIc = d => {
   const id = d.id, b = tavernBuff(S, now());

@@ -851,3 +851,133 @@ html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri svg { width: 1
 html[data-faction][data-faction] #win#win .g2-cark > .wh-pool b { font: 700 11px/1 Inter, Georgia, serif; color: #fff1cf; text-shadow: 0 0 2px #000, 0 1px 2px #000; }
 @media (max-height: 390px) { html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri { width: 22px !important; height: 22px !important; } }
 html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri:not(.rk) { color: #ffe2a8; --ic: #ffe2a8; }
+
+/* ######################## B3 V15 (G5) — yeni V15 grafikleri (07.12) ########################
+   Kural: her V15 kuralı html.v15… önekli ve var(--v15-x, <eski>) yedekli; ?v15=0 / dd_v15='0' iken hiçbir sınıf/değişken yok → eski görünüş. */
+
+/* ---- V15-03 · HUD portresi (ui-hub.js v15PortreImg; v15-portre-<halk>): 640×854 göğüs üstü portrenin yüz bölgesi daireye oturur ---- */
+html.v15-portre #game #hud > .s2hud .s2-av > img.v15por { object-fit: cover; object-position: 50% 30%; object-view-box: inset(14% 22% 46% 26%); }
+html.v15-portre[data-faction] #modal .box.pq-box .pq-por > img.v15por { object-view-box: inset(9% 6% 16% 6%); }
+
+/* ---- V15-14 · HUD hava simgesi (ui-hub.js: background-image var(--v15-hava-*, eski)) boyalı simge biraz büyük ---- */
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv .ph-ico { filter: drop-shadow(0 1px 2px #000); }
+
+/* ---- V15-14 · Diyarın Hâli (ui-dunya.js .g5v: --v15 = boyalı simge): büyük güneş/ay, hava ve bonus simgeleri ---- */
+html.v15[data-faction][data-faction] #modal .box.wx .g5v { background: var(--v15) center / contain no-repeat !important; }
+html.v15[data-faction][data-faction] #modal .box.wx .g5v > svg { visibility: hidden !important; }
+html.v15[data-faction][data-faction] #modal .box.wx .whead .wph.g5v { width: 50px; height: 50px; margin-block: -5px; filter: drop-shadow(0 0 8px #ffd36a66) drop-shadow(0 2px 3px #000a); }
+html.v15[data-faction][data-faction] #modal .box.wx .whead .wph.g5v.night { filter: drop-shadow(0 0 8px #9fc0ff66) drop-shadow(0 2px 3px #000a); }
+html.v15[data-faction][data-faction] #modal .box.wx .whead .wwx.g5v { width: 32px; height: 32px; }
+html.v15[data-faction][data-faction] #modal .box.wx .wrow > i.g5v { width: 34px; height: 34px; filter: drop-shadow(0 1px 2px #000); }
+html.v15[data-faction][data-faction] #modal .box.wx .wslot > i.g5v { width: 21px; height: 21px; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.v15[data-faction][data-faction] #modal .box.wx .whead .wph.g5v { width: 44px; height: 44px; margin-block: -4px; }
+  html.v15[data-faction][data-faction] #modal .box.wx .whead .wwx.g5v { width: 28px; height: 28px; }
+  html.v15[data-faction][data-faction] #modal .box.wx .wrow > i.g5v { width: 30px; height: 30px; }
+  html.v15[data-faction][data-faction] #modal .box.wx .wslot > i.g5v { width: 19px; height: 19px; }
+}
+
+/* ---- V15-19 · Han (ui-han.js hanV15; v15-mekan): ön plan hancı sağda, sahnedeki küçük hancının önünde (altı soluk; söz balonu önde kalır);
+        Kragmir'de armasız kızıl sancak duvarda + özgün halk arması (--amb-ocak) canlı bindirili ---- */
+html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hanci { position: absolute; z-index: 1; right: max(1%, var(--sar, 0px)); bottom: 0; height: 94%; width: auto; max-width: 42%;
+  object-fit: contain; object-position: 50% 100%; pointer-events: none; user-select: none; filter: drop-shadow(0 0 16px #000a) drop-shadow(0 4px 6px #0008); animation: g5-hanci 420ms ease-out both; }
+@keyframes g5-hanci { from { opacity: 0; translate: 18px 0; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hanci { animation: none; } }
+html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hsancak { position: absolute; z-index: 1; right: max(.5%, var(--sar, 0px)); top: -3%; height: 64%; aspect-ratio: 2 / 5; pointer-events: none; filter: drop-shadow(0 3px 6px #000a); }
+html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hsancak > img { width: 100%; height: 100%; display: block; }
+html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hsancak::after { content: ''; position: absolute; left: 50%; top: 47%; width: 50%; aspect-ratio: 1; translate: -50% -50%; background: var(--amb-ocak) center / contain no-repeat; filter: drop-shadow(0 1px 2px #000c); }
+/* hancı önde olduğundan söz balonu onun altında (göğüs hizasında değil) */
+html.v15-mekan #p28bina.korant-modal-tavern:has(.g5-hanci) .icm .icm-soz { z-index: 3; }
+
+/* ---- V15-02 · Takvim · Yedi Gün (ui-kalicilik.js dropIc → riBuyuk): boyalı ödül simgesi yuvayı doldurur, adet sağ alt köşede;
+        7. günün kademe eşyası büyük gün sandığı. .rib yalnız görsel hazırsa çizilir (V13 ortak simgeler V15 kapalıyken de) → kural kapısız ---- */
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .rib { --rib: 34px; margin-top: 3px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .rib > img { width: 100% !important; height: 100% !important; filter: drop-shadow(0 2px 2px #000c); }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd > .rib { --rib: 38px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib { --rib: 42px; margin-top: -5px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib > img { width: 100% !important; height: 100% !important; filter: drop-shadow(0 0 6px #ffd36a88) drop-shadow(0 2px 2px #000c); }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd:has(> .rib) > b { z-index: 1; }
+@media (max-width: 760px), (max-height: 390px) {
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .rib { --rib: 31px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd > .rib { --rib: 33px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib { --rib: 36px; }
+}
+
+/* ---- V15-27 · Çevrimiçi Ödüller, Kragmir (v15-ocak odul-sandigi-*): dikenli demir/kızıl sandıklar kademe sırasıyla (1 hazır ışıltılı,
+        2 kara meşe, 3 bronz dikenli, 4 kızıl demir kilitli, 5 altın-kızıl mücevherli); alınan sandık açık sandık (soluk). Elentha: mevcut ---- */
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c > .onx-ch { filter: drop-shadow(0 4px 4px #000b) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c[data-onl="0"] > .onx-ch { --ch: var(--v15-odul-sandigi-kademe1-hazir, var(--p25b-onl_gumus)) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c[data-onl="1"] > .onx-ch { --ch: var(--v15-odul-sandigi-kademe2, var(--p25b-onl_gumus)) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c[data-onl="2"] > .onx-ch { --ch: var(--v15-odul-sandigi-kademe3, var(--p25b-onl_gumus)) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c[data-onl="3"] > .onx-ch { --ch: var(--v15-odul-sandigi-kademe4, var(--p25b-onl_altin)) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c[data-onl="4"] > .onx-ch { --ch: var(--v15-odul-sandigi-kademe5, var(--p25b-onl_suslu)) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c.run > .onx-ch { filter: brightness(.82) drop-shadow(0 4px 4px #000b) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c.ok > .onx-ch { filter: drop-shadow(0 0 12px #ff8a3acc) drop-shadow(0 4px 4px #000b) !important; }
+html.v15-halk[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-row > .onx-c.got > .onx-ch { --ch: var(--v15-odul-sandigi-acik, var(--p25b-onl_altin)) !important; filter: grayscale(.5) brightness(.75) drop-shadow(0 4px 4px #000b) !important; }
+
+/* ---- V15-30 · Kader Çarkı, Kragmir (v15-ocak cark-goz-gobegi): altın göbek yerine dikenli demir göz; çark gövdesi demir tonuna çekilir
+        (göbek çark katmanının (::before) filtresinden etkilenmesin diye dilim simgeleri katmanında, .wh-pool) ---- */
+html.v15-halk[data-faction="ocak"][data-faction] #win#win .g2-cark::before {
+  background: var(--v13-kader-carki-govde) center / contain no-repeat; filter: saturate(.45) brightness(.82) contrast(1.08) drop-shadow(0 4px 10px #000c); }
+html.v15-halk[data-faction="ocak"][data-faction] #win#win .g2-cark > .wh-pool { background: var(--v15-cark-goz-gobegi) center / 36% no-repeat; }
+html.v15-halk[data-faction="ocak"][data-faction] #win#win .g2-cark:not(:has(> .wh-pool))::before {
+  background: var(--v15-cark-goz-gobegi, var(--v13-kader-carki-merkez)) center / 36% no-repeat, var(--v13-kader-carki-govde) center / contain no-repeat; filter: drop-shadow(0 4px 10px #000c); }
+/* Kader Çarkı: parça yetmezken uzun düğme yazısı ("Parça yetmiyor") ad/sayaç satırını kesmesin: düğme yazısı iki satıra kırılabilir */
+html[data-faction][data-faction] #win#win .g2-cark .gem-card > em { white-space: normal; max-width: 118px; line-height: 1.1; text-align: center; }
+html[data-faction][data-faction] #win#win .g2-cark .gem-card > small { white-space: nowrap; overflow: visible; text-overflow: clip; }
+/* dilim ödül simgeleri biraz büyük (dilim içinde yer var) */
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri { width: 31px !important; height: 31px !important; }
+@media (max-height: 390px) { html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri { width: 26px !important; height: 26px !important; } }
+
+/* ---- V15-06 · Modal ekranlarımın başlığında halk tepeliği (Balık Tut, Çevrimiçi Ödüller, Diyarın Hâli): #win pencerelerindeki gibi armasız
+        tepelik + özgün halk arması (--amb-*) bindirili; dairenin merkezi kutunun üst çerçeve çizgisinde. Başlıktaki küçük arma kalkar.
+        Ölçüler css/p35-v15.css §3 ile aynı (E daire 255,76 çap 72; K 253,80 çap ≈78; tuval 512×160) ---- */
+html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box:is(.blkw, .onl, .wx) { overflow: clip !important; overflow-clip-margin: 60px; min-height: 0 !important; }
+html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box:is(.blkw, .onl, .wx) > h2::before { display: none !important; }
+html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box:is(.blkw, .onl, .wx)::after {
+  --tw: 140px; --th: calc(var(--tw) * .3125); --cx: .499; --cy: .475; --ad: .168; --as: calc(var(--tw) * var(--ad)); --yb: -4px;
+  content: '' !important; display: block !important; position: absolute; left: 50%; top: calc(var(--yb) - var(--th) * var(--cy)); translate: -50% 0; width: var(--tw); height: var(--th); pointer-events: none; z-index: 5;
+  background: var(--amb-sancak) calc(var(--tw) * var(--cx) - var(--as) / 2) calc(var(--th) * var(--cy) - var(--as) / 2) / var(--as) var(--as) no-repeat,
+    var(--v15-halk-tepelik-cerceve) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 3px #000c);
+}
+html.v15-halk.amblemli[data-faction="ocak"][data-faction][data-faction] #modal .box:is(.blkw, .onl, .wx)::after {
+  --cx: .494; --cy: .503; --ad: .19;
+  background: var(--amb-ocak) calc(var(--tw) * var(--cx) - var(--as) / 2) calc(var(--th) * var(--cy) - var(--as) / 2) / var(--as) var(--as) no-repeat,
+    var(--v15-halk-tepelik-cerceve) center / 100% 100% no-repeat;
+  filter: brightness(1.3) drop-shadow(0 2px 3px #000c);
+}
+/* Diyarın Hâli kutusu ekranın üst kenarına yakın (11 px): tepelik küçük, tepesi ekranda kalsın */
+html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box.wx::after { --tw: 118px; --yb: 1px; }
+html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box:is(.blkw, .onl, .wx) > h2 { translate: 0 3px; }
+
+/* ---- Ana HUD (Başkent / Yemin Pazarı / Klan Obası): İlk Alım Paketi (.srail) sol rayın yanında tek başına ikinci sütun gibi duruyordu
+        (T4/T5 kusuru) → Premium çipinin sağına, aynı satıra. Premium çipinin sağ kenarı ≈ 38 px + 345·s2u, üstü ≈ −11 px + 76,5·s2u
+        (dar ekranda çipin en küçük genişliği: sağ kenar ≤ 220 px; 667, 880, 915, 1180, 1440 genişlikte ölçüldü) ---- */
+html.h21.sehir2[data-sehir2][data-faction] #game #hud > .srail { left: calc(var(--sal, 0px) + max(226px, 44px + var(--s2u) * 345)) !important; top: calc(var(--sat, 0px) + max(30px, var(--s2u) * 76.5 - 11px)) !important; }
+
+/* ---- Balık Tut alt satırı: Balık Defteri ve Tüccar'a Sat aynı genişlikte (düğme dili tutarlı); devre dışı satış yazısı okunur ---- */
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > :is([data-a="balikDefter"], [data-a="balikSat"]) { width: auto; min-width: 150px; font-size: 12px; }
+html[data-faction][data-faction] #modal .box.blkw { width: min(650px, 96%) !important; } /* alt satırda kovan kutusu ve iki ikincil eylem (EN yazıları uzun) sığsın */
+html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn:disabled { color: #e6dcc4 !important; text-shadow: 0 1px 2px #000; opacity: 1 !important; }
+@media (max-width: 700px) { html[data-faction][data-faction] #modal .box.blkw .blk-acts > :is([data-a="balikDefter"], [data-a="balikSat"]) { min-width: 128px; font-size: 11.5px; } }
+
+/* ---- Çevrimiçi Ödüller (T5 kusuru: pencere ekranın tamamını kaplıyor, çevredeki şehir sahnesi görünmüyor): geniş ekranda kutu biraz daralır,
+        iki yanda pencere arkası (V15 başkent sahnesi) görünür. Dar ekranda (kart yazıları sığsın diye) aynen ---- */
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #modal .box.onl.p25b { width: min(790px, calc(100% - 90px)) !important; max-width: min(790px, calc(100% - 90px)) !important; }
+}
+
+/* ---- Diyar Haritası 667 (T4/T5 kusuru): sol sekme alt başlıkları ("Dağıt, ferman yaz", "Bölge hâkimiyeti") iki satıra kırılıyordu →
+        dar ekranda simge 24 px, boşluk 4 px, sağ iç pay az; alt başlık tek satır (yazı boyu 11 px aynı) ---- */
+@media (max-width: 760px) {
+  html[data-faction][data-faction] #win#win:has(.dmw) nav.tabs > button { gap: 4px !important; padding-right: 0 !important; }
+  html[data-faction][data-faction] #win#win:has(.dmw) nav.tabs > button > .tico { width: 24px !important; height: 24px !important; flex: none; }
+  html[data-faction][data-faction] #win#win:has(.dmw) nav.tabs > button > span:not(.tico) { min-width: 0; }
+  html[data-faction][data-faction] #win#win:has(.dmw) nav.tabs > button small { white-space: nowrap; letter-spacing: -.015em; }
+}
+/* Han, dar ekran: panel genişliğin ~%76'sını kaplar → hancı kutusu sağdaki boşluğa daralır, resim yüzü ortalayarak kırpılır (kol paneli altında kalır) */
+@media (max-width: 760px) {
+  html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hanci { width: 31%; max-width: none; height: 94%; object-fit: cover; object-position: 64% 0; }
+  html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hsancak { height: 46%; top: -2%; }
+}

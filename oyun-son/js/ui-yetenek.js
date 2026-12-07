@@ -12,7 +12,7 @@ import { SKILLS, describe, treeSkills, classSkills, BASIC, mpBase } from '../sha
 import { skillPointsFree, unlockedSkills, LOADOUT_ACTIVES, treeOf } from '../shared/hero.js';
 import { mpCost } from '../shared/mana.js';
 import { clsOf } from '../shared/roster.js';
-import { PATH, PATHS, pathOf, pathsOf, specTrees } from '../shared/paths.js';
+import { PATH, PATHS, pathOf, pathsOf, specTrees, COMMON_TREE } from '../shared/paths.js';
 
 export const YV = { cls: null, sel: null };
 const COLS = 3, CLS_ICON = { warrior: 'atk', rogue: 'crit', priest: 'hp', mage: 'mag' };
@@ -21,6 +21,15 @@ const ico = S2 => `<span class="yt-ic ${S2.type === 'passive' ? 'pas' : ''}">${s
 
 // Düğüm konumu: COLS sütunlu yılan dizilimi (1. satır soldan sağa, 2. satır sağdan sola …); yüzde olarak
 function pos(i, rows, cols = COLS) { const r = Math.floor(i / cols), c0 = i % cols, c = r % 2 ? cols - 1 - c0 : c0; return [(c + 0.5) * 100 / cols, (r + 0.5) * 100 / rows]; }
+
+// B3 V15: ağaç sütununun pano/kök görseli (yetenek-pano-*, yetenek-kok-*). Ortak ağaç → savaş ruhu; Tank/Güçlendirici yolunun ağacı → savunma;
+// kalan → saldırı (iki yol da saldırı rolündeyse ikincisi savunma panosunu alır). Yalnız görünüş; veri ve kurallar değişmez.
+function panoOf(cls, key) {
+  if (key === COMMON_TREE[cls]) return 'savas-ruhu';
+  const nc = CLASSES[cls].trees.filter(k => k !== COMMON_TREE[cls]), role = k => PATHS[pathsOf(cls).find(p => PATHS[p].tree === k)]?.role;
+  const def = nc.find(k => role(k) === 'Tank' || role(k) === 'Güçlendirici') || nc[1];
+  return key === def ? 'savunma' : 'saldiri';
+}
 
 function treeCol(t, ctx) {
   const list = treeSkills(t.key), rows = Math.ceil(list.length / COLS), pts = ctx.own ? (ctx.h.tree[t.key] || 0) : 0;
@@ -39,7 +48,7 @@ function treeCol(t, ctx) {
   // B3 tur 5: kilitli ağaçta puan eklenemez (+1/+5 her zaman pasifti) → alt şeritte pasif düğmeler yerine kilit açıklaması durur;
   // harita kilit şeridi için aşağı itilmez, üç ağaç aynı sayıda düğüm satırı gösterir (667'de yarım/eksik sütun yok).
   const add = !ctx.own ? '' : lock ? `<div class="yt-add yt-add-lk">${lock}</div>` : `<div class="yt-add">${[1, 5].map(n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`).join('')}</div>`;
-  return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}</div>${add}</div>`;
+  return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}" data-v="${panoOf(ctx.cls, t.key)}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><i class="yt-kok" aria-hidden="true"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}</div>${add}</div>`;
 }
 
 function detail(ctx) {
