@@ -3,7 +3,10 @@
 Güncel dal: `claude/opus-55-developer-prep-5qkdws` (ağaç tabanı `57b04f1`). Yetki: `YETKI_KAYDI.md`. Tohumlar: `TOHUM_KAYDI.json`.
 Dal geçmişi notu: eski uzak baş (`5594076`) zorla push yerine `-s ours` birleştirmesiyle bağlandı; `git diff 57b04f1 HEAD` yalnız B2.
 
-## Durum (06.12.2026, güncel)
+## 07.12.2026 — iş bölümü
+Opus: R29 Tur 4 + R28/R29 + mekanik. Antigravity: H1 1.024 açık prova + geliştirici regresyonu. Koşu durumları, checkpoint'ler, karmalar, komutlar: `ANTIGRAVITY_DEVIR.md`. Geçerli aday: HENÜZ YOK (SHA bildirilecek).
+
+## Durum (06.12.2026)
 | # | Görev | Durum | Kanıt |
 |---|---|---|---|
 | 1 | H1 altyapısı + negatif testler + 1.024 açık prova | Altyapı TAMAM; negatif 55/55 (temiz ağaç `ab45f39`); tam prova SÜRÜYOR (2 gerçek kesinti + devam) | `h1/H1_ALTYAPI.md`, `h1/negatif_sonuc_ab45f39.json` |
