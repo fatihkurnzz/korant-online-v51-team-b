@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "dba6e90df19286fbb0d47da4bc88b3104f24a159b853f15468e3a316b44dbb0e",
+ "kaynak_karmasi": "50e9dd58fabe638c96f91f2884df08ad25930adc9461acb2fc279e847f2d0128",
  "girdiler": [
   "css/arayuz.css",
   "css/b3-fable.css",
@@ -249,6 +249,7 @@
   "shared/items.js",
   "shared/karaborsa.js",
   "shared/katki.js",
+  "shared/kitsecici.js",
   "shared/kule.js",
   "shared/mana.js",
   "shared/mastery.js",
@@ -477,12 +478,12 @@
   "css/pk-gorsel-6e73246f00.css": "6e73246f0082051be3ebdc27198f7f278f6f3fa68ea98781e4ec3d6457d6db71",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-65688ddf0f.js": "65688ddf0f2bcc9d175f9c240c687674893d6b00cb20ee127b3fe8c7da57cdd9",
-  "js/pk-oyun-4141632309.js": "414163230959fe713b4dd83dea70ac3e8543a1f967b4ffd058f6736cffac7bc3",
-  "index.html": "497fb2d6f9aaaaed7d920a17b06b6d95618d8d5b2c1d8cd3133fd47b1680882a"
+  "js/pk-oyun-6c3a5fb9cc.js": "6c3a5fb9ccde38091df9db6704a99cec857cc8f1d3eb1081d32b109927817ef3",
+  "index.html": "787a2350c10f52419043f60fec5ade1a5bee08515d8e35fabfe43f85078e25f0"
  },
  "paketler": {
   "giris": "js/pk-giris-65688ddf0f.js",
-  "oyun": "js/pk-oyun-4141632309.js",
+  "oyun": "js/pk-oyun-6c3a5fb9cc.js",
   "stil": "css/pk-stil-339cbf8c05.css",
   "gorsel": "css/pk-gorsel-6e73246f00.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -539,7 +540,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-4141632309.js": [
+  "js/pk-oyun-6c3a5fb9cc.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -686,6 +687,7 @@
    "shared/items.js",
    "shared/karaborsa.js",
    "shared/katki.js",
+   "shared/kitsecici.js",
    "shared/kule.js",
    "shared/mana.js",
    "shared/mastery.js",
@@ -1098,6 +1100,7 @@
   "shared/items.js",
   "shared/karaborsa.js",
   "shared/katki.js",
+  "shared/kitsecici.js",
   "shared/kule.js",
   "shared/mana.js",
   "shared/mastery.js",
@@ -1167,12 +1170,12 @@
    52099
   ],
   [
-   "js/ui-town.js",
-   48200
+   "shared/battle.js",
+   48628
   ],
   [
-   "shared/battle.js",
-   47909
+   "js/ui-town.js",
+   48200
   ],
   [
    "js/ui-hub.js",
@@ -1180,7 +1183,7 @@
   ],
   [
    "shared/items.js",
-   43946
+   44013
   ],
   [
    "js/sfx.js",
@@ -1220,7 +1223,7 @@
   ],
   [
    "shared/world.js",
-   24944
+   25441
   ],
   [
    "js/ikili-dizin.js",
@@ -1236,7 +1239,7 @@
   ],
   [
    "shared/clanrules.js",
-   23302
+   23298
   ],
   [
    "shared/modes.js",
