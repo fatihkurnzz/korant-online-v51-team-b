@@ -224,8 +224,10 @@ const S2_YER = {
   // Işınlanma Kapısı arkadaki merkez taş kapının üstünde. Resimde iskele/göl yok: Balık Tut sol üstteki şelalenin dibine (en yakın su) taşındı.
   // P29: sahneler/yemin_pazari.webp (1600x893, aynı kompozisyon) — noktalar yeni resimde denetlendi; Balık Tut şelalenin altına (x %25, y %30) çekildi:
   // şelale dibi sol üst HUD'un (ad/can/Premium) altında kalıyor, oraya konunca etiket görünmüyor ve Premium düğmesi tıklamayı alıyordu.
+  // B3 T7 (ortak, puanlama notu 'Pazar etiketi yanlış yapıda / orta küme'): Pazar, kapının yanındaki tek arabalı tezgâhtan (620, 392)
+  // soldaki mavi tenteli tezgâh kümesinin üstüne (520, 391) alındı; orta kümede (Kapı/Yashka) yer açılır. Yashka etiketi test korumasında: değişmedi.
   // YASHKA (q_yashka): Şaman Yashka etiketi fotoğraftaki ayrı figürünün (S2_CARSI_FIGUR) başının üstünde; eski nokta (1030, 400) boş meşale önüydü.
-  carsi: { portal: R2(710, 318, 0), c_taki: R2(105, 445, 0), c_sarf: R2(250, 405, 0), merchant: R2(385, 455, 0), pazar: R2(620, 392, 0), child: R2(600, 520, 0),
+  carsi: { portal: R2(710, 318, 0), c_taki: R2(105, 445, 0), c_sarf: R2(250, 405, 0), merchant: R2(385, 455, 0), pazar: R2(520, 391, 0), child: R2(600, 520, 0),
     karaborsa: R2(870, 330, 0), yashka: R2(762, 405, 0), c_silah: R2(870, 470, 0), c_zirh: R2(1230, 455, 0), pier: R2(344, 230, 0) },
   // P29: Klan Obası = yalnız fotoğraf (sahneler/klan_obasi_<halk>.webp, 1376x768; iki halkta aynı yerleşim). Etiketler yalnız yazı (ikon 0).
   // Işınlanma Kapısı üst ortadaki arka sur kapısında (TALIMAT §3), Hazine sol ortadaki sandıklı bina, Karargâh ortadaki büyük çadır,

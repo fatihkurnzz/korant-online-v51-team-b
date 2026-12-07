@@ -79,11 +79,14 @@ export async function run(type, payload) { try { return await act(type, payload)
 const bosMu = d => d == null || (Object.getPrototypeOf(d) === Object.prototype && !Object.keys(d).length);
 const yut = (k, e) => { if (e instanceof TypeError) { console.warn(`ACT.${String(k)}: parametresiz çağrı yok sayıldı (${e.message})`); return null; } throw e; };
 /** Eylemi parametresiz çağrıya karşı korur (bkz. yukarı). İç yardımcı; ACT tablosuna atanan her işleve uygulanır. */
+let eylemAn = null; // B3 T7: şu an (eşzamanlı) çalışan tıklama eylemi → showModal kutuyu hangi eylemin açtığını bilir (dd-v15 yeniden çizimi)
 function korumali(k, f) {
   const g = function (d, ...r) {
-    const bos = bosMu(d);
-    if (!bos) return f.call(this, d, ...r);
-    try { const v = f.call(this, d ?? {}, ...r); return v && typeof v.then === 'function' ? v.catch(e => yut(k, e)) : v; } catch (e) { return yut(k, e); }
+    const bos = bosMu(d), o = eylemAn; eylemAn = { k, d: d ?? {} };
+    try {
+      if (!bos) return f.call(this, d, ...r);
+      try { const v = f.call(this, d ?? {}, ...r); return v && typeof v.then === 'function' ? v.catch(e => yut(k, e)) : v; } catch (e) { return yut(k, e); }
+    } finally { eylemAn = o; }
   };
   g.asil = f;
   return g;
@@ -236,7 +239,15 @@ export const unitImg = (u, cls = 'sm') => u.cls ? heroImg(u.cls, false, cls, u.f
 
 // ---------- Modal ----------
 let modalOpenedAt = 0;
-export function showModal(html, cls = '') { if (modal.hidden) modalOpenedAt = performance.now(); const again = !modal.hidden || performance.now() - modalClosedAt < 120; modal.innerHTML = `<div class="box ${cls}${again ? ' still' : ''}"><button class="x mx" data-a="closeModal" aria-label="Kapat">✕</button>${html}</div>`; modal.hidden = false; modalCtx(); hooks.sfx?.('modal', cls); }
+export function showModal(html, cls = '') { if (modal.hidden) modalOpenedAt = performance.now(); const again = !modal.hidden || performance.now() - modalClosedAt < 120; modal.innerHTML = `<div class="box ${cls}${again ? ' still' : ''}"><button class="x mx" data-a="closeModal" aria-label="Kapat">✕</button>${html}</div>`; modal.hidden = false; modal._acan = eylemAn && !MODAL_YENIDEN_YOK.has(eylemAn.k) ? { k: eylemAn.k, d: { ...eylemAn.d }, box: modal.firstElementChild } : null; modalCtx(); if (!modalSessiz) hooks.sfx?.('modal', cls); }
+let modalSessiz = false;
+// B3 T7 (ortak): V15 paketi inince (dd-v15) açık kutu, onu EŞZAMANLI açan tıklama eylemiyle yeniden çizilir; yalnız kutu o andan beri
+// başka bir kutuyla değişmediyse ve içinde yazı alanı yoksa (oyuncunun girdisi silinmesin). Onay/kapatma gibi yan etkili eylemler hiç yeniden çalışmaz.
+const MODAL_YENIDEN_YOK = new Set(['yes', 'closeModal', 'closeWin', 'tab']);
+function modalYenile() {
+  const a = modal._acan; if (modal.hidden || !a || modal.firstElementChild !== a.box || modal.querySelector('input, textarea, select')) return;
+  modalSessiz = true; try { ACT[a.k]?.(a.d); } catch { /* eylem yok */ } finally { modalSessiz = false; }
+}
 let modalClosedAt = 0; // kapatılıp hemen (aynı dokunuşta) yeniden açılan pencere açılış animasyonunu yeniden oynatmaz
 export function closeModal() { if (!modal.hidden) { hooks.sfx?.('modalClose'); modalClosedAt = performance.now(); } modal.hidden = true; modal.innerHTML = ''; }
 ACT.closeModal = closeModal;
@@ -377,7 +388,19 @@ export function closeWin(silent) { if (!win.hidden) { hooks.sfx?.('winClose', si
 ACT.closeWin = () => closeWin();
 ACT.tab = d => { W.tab = d.id; W.data = null; W.onTab?.(d.id); drawWin(); const pg = $('#page'); if (pg) pg.scrollTop = 0; reload(); };
 // Tembel görsel paketleri yüklendi (P26 O15): eşya simgeleri (item-icons/esya-png), karakter (karakter-png), G4–G6 (sahne.js) → açık pencere yeniden çizilir
-if (typeof window !== 'undefined') for (const ev of ['dd-esya2', 'dd-karakter', 'dd-gorsel', 'dd-v15']) window.addEventListener(ev, () => { try { if (W && !win.hidden) redraw(); } catch { /* pencere yok */ } });
+if (typeof window !== 'undefined') for (const ev of ['dd-esya2', 'dd-karakter', 'dd-gorsel']) window.addEventListener(ev, () => { try { if (W && !win.hidden) redraw(); } catch { /* pencere yok */ } });
+// B3 T7 (ortak): V15 paketi inince açık pencere + HUD + açık kutu bir kez yeniden çizilir (aynı karede gelen olaylar tek çizime toplanır).
+// Döngü yok: p35-v15.js olayı her paket için yalnız İLK inişte yayar; yeniden çizimdeki v15Yukle çağrıları olay üretmez.
+let v15Cizim = 0;
+if (typeof window !== 'undefined') window.addEventListener('dd-v15', () => {
+  if (v15Cizim) return;
+  v15Cizim = requestAnimationFrame(() => {
+    v15Cizim = 0;
+    try { if (W && !win.hidden) redraw(); } catch { /* pencere yok */ }
+    try { const b = document.getElementById('battleUI'); if (!b || b.hidden) hooks.hud(); } catch { /* HUD yok */ }
+    try { modalYenile(); } catch { /* kutu yok */ }
+  });
+});
 export async function doAct(type, payload) { const r = await run(type, payload); if (r) redraw(); return r; }
 export const loading = '<p class="mut" style="text-align:center;padding:20px">Yükleniyor…</p>';
 

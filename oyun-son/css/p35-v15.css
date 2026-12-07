@@ -9,7 +9,7 @@
    AYNEN) "screen" karışımıyla: resmin koyu zemini sahneye açılır, logo ve amblem olduğu gibi parlak kalır. Amblem halkasının
    arkasında V15 dış ışıma (resmin kendi ölçüsüne göre: --ih = görünen resim yüksekliği, contain). Paket inince yumuşak belirir. */
 html.giris2.v15-giris:not(.ld-bekle) #loading#loading:not(.ready) .ld-blur {
-  display: block !important; position: absolute; inset: 0 !important; transform: none !important; filter: brightness(.62) saturate(1.05) !important;
+  display: block !important; position: absolute; inset: 0 !important; transform: none !important; filter: brightness(.78) saturate(1.05) !important; /* B3 T7 (G4): .62 fazla karanlıktı; logo/çubuk okunurluğu ortadaki radyal koyulukla korunur */
   background: radial-gradient(ellipse 30% 42% at 50% 44%, rgba(6, 4, 8, .5), rgba(6, 4, 8, 0) 100%), linear-gradient(rgba(6, 4, 8, .18), rgba(6, 4, 8, .05) 40%, rgba(6, 4, 8, .55)), var(--v15-yukleme-iki-krallik) center 40% / cover no-repeat !important;
   animation: v15Belir .7s ease-out both;
 }

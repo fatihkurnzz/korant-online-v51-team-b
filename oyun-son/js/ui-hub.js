@@ -213,8 +213,21 @@ function planNudges() {
 /** V51 HUD V2.1 (css/v51-hud21.css): bina levhalarının yeri. Levha binanın noktasında kalır; yalnız gerekirse en kısa yoldan kaydırılır:
  *  üst şeridin altına, ekranın içine, sol rayın (ve İlk Alım düğmesinin) sağına; yan yana iki levha birbirinden yatayda ayrılır (en çok 48 px).
  *  Sonuç el._h21 = [x, y] (levha merkezi, binanın noktası gibi). Şerit yoksa (HUD V2.1 kapalı) hiçbir şey yapmaz ve false döner. */
+// B3 T7 (ortak, G5 isteği): Kragmir başkentinde Kader Çarkı binası sağ üst köşede, saat/hava/sunucu çipinin hemen altında; çip binayı
+// kısmen örtüyordu. Yalnız orada çip Premium düğmesinin altına (sol üst, aynı sol hiza) taşınır: yer düzen ölçüsünden (offset*, dönmüş
+// kipte de doğru) hesaplanır ve translate ile uygulanır (yerleşim akışı değişmez; levha kaçınması ölçülen kutuyu kullanır). Başka yerde sıfır.
+function hvYer(s2) {
+  const hv = s2.querySelector(':scope > .s2-res > .s2-hv'), pr = s2.querySelector(':scope > .s2-prem'); if (!hv) return;
+  const sol = !!pr && PLACE.cur === 'capital' && S.faction === 'ocak' && document.documentElement.classList.contains('h21');
+  hv.classList.toggle('s2-hv-sol', sol);
+  if (!sol) { if (hv.style.translate) hv.style.translate = ''; return; }
+  const yer = e => { let x = 0, y = 0; for (let n = e; n && n !== s2; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return [x, y]; };
+  const [hx, hy] = yer(hv), [px, py] = yer(pr), t = `${Math.round(px - hx)}px ${Math.round(py + pr.offsetHeight + 2 - hy)}px`;
+  if (hv.style.translate !== t) hv.style.translate = t;
+}
 function h21Yerlesim() {
   const s2 = hud.querySelector('.s2hud'), st = getComputedStyle(hud, '::before');
+  if (s2) hvYer(s2);
   const L = [...hud.querySelectorAll('#blabels .blabel.s2y')].filter(el => el.getClientRects().length && posOf(el.dataset.id));
   if (!s2 || !L.length || !document.documentElement.classList.contains('h21') || getComputedStyle(s2).display === 'none' || st.content === 'none') { for (const el of L) el._h21 = null; return false; }
   const W = hud.clientWidth, ph = parseFloat(getComputedStyle(L[0], '::before').height) || 24, top = (parseFloat(st.height) || 0) + ph / 2 + 3, MAX = 48, GAP = 4;
@@ -523,6 +536,7 @@ function renderHud() {
     ${questBox()}
     ${devUI() ? `<div class="dev">${LOCAL ? 'DENEME SÜRÜMÜ<span> · kayıt bu cihazda</span>' : 'TEST SUNUCUSU'}</div>` : ''}`;
   mmDirty = true;
+  { const s2 = hud.querySelector('.s2hud'); if (s2) try { hvYer(s2); } catch { /* düzen yok */ } } // B3 T7: Kragmir başkenti çip yeri (titreme olmasın)
   renderEnergy();
 }
 hooks.hud = renderHud;

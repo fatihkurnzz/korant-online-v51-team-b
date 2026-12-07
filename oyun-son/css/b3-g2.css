@@ -1283,14 +1283,7 @@ html.narrow[data-faction][data-faction][data-faction][data-faction] #win .frame:
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag,
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag .wctx { font-size: 11.5px !important; }
 
-/* -- (a) Savaş içi öğretici şeridi ("Otomatik açık …", tur ipuçları): yetenek çubuğu ile sağ alt düğmeler arasına sığmayınca (667'de
-   ≈150 px) 200 px'e genişleyip sağdaki yaratığın ve Otomatik düğmesinin üstüne biniyordu. Savaşta sol üstte, oyuncu çerçevesinin
-   altında dar sütun olarak durur (yaratıklar sağda, eylem düğmeleri altta; metin aynı, hedef halkası yok). Döndürülmüş kipte (rot) eski yerleşim. -- */
-html:not(.rot)[data-faction]:has(#battleUI:not([hidden])) #tut .tbub.strip {
-  left: max(8px, var(--sal, 0px)) !important; top: calc(var(--sat, 0px) + 80px) !important; bottom: auto !important; right: auto !important;
-  max-width: clamp(168px, 27vw, 250px) !important; width: max-content !important;
-}
-html.narrow:not(.rot)[data-faction]:has(#battleUI:not([hidden])) #tut .tbub.strip { top: calc(var(--sat, 0px) + 68px) !important; }
+/* (B3 T7: savaş içi öğretici şeridinin sol üst yerleşimi artık js/ui-kalicilik.js place() içinde (dar ekranda); buradaki CSS kopyası kaldırıldı) */
 
 /* -- Avcı Seferi VS (ACT.mode well): "Av rotası" seçimi düşman kartının içinde (düşman savaş başlayınca belli olur; kartta yalnız açıklama
    vardı). Üç sütun = üç evre, evre başına iki ≥44 px düğme. Önceden rota listesi kartların altında durup Başla'yı pencere dışına itiyordu. -- */
@@ -1335,8 +1328,28 @@ html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-sc
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > b { line-height: 1 !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > .btn { font-size: 10.5px !important; line-height: 1.05 !important; border-width: 3px 5px !important; padding: 1px 2px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.b.avci) .vmid .vrules > div { font-size: 10.5px !important; line-height: 1.05 !important; }
-/* 667 boyunda rota iki sıra sığmaz: alan kendi içinde kayar; alt kenardaki solma kaydırılabilir olduğunu gösterir */
-html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), #0000); mask-image: linear-gradient(#000 calc(100% - 12px), #0000); scrollbar-width: auto; }
+/* B3 T7 (ortak, G2 isteği): 667×375'te rota KAYDIRMASIZ sığar (önce kendi içinde kayıyordu). Dikey yer: sayfa iç payı 7→2 px, alt eylem
+   şeridi 58→50 px (Başla 48 px aynı), haftalık düzen satırı tek satır (−0,25 px harf aralığı; sığmazsa iki satıra kırılır), DÜŞMAN levhası
+   ve kart alt payı sıkı. Yatay: oyuncu kartı en az 204 px (değerler kesilmez), orta sütun 76 px, düşman kartı geniş → İz düğmeleri 83 px
+   (≥44 px yükseklik; metin 3–4 satır, kesilmez). Uzun dilde (EN) yine sığmazsa alan kendi içinde kayar (solma maskesi yok). */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { scrollbar-width: auto; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.b.avci) { padding-top: 2px !important; padding-bottom: 2px !important; row-gap: 3px !important; gap: 3px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.b.avci) > .vs2-alt { padding-block: 0 !important; min-height: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.b.avci) > .vs2-extra { min-height: 0 !important; padding-block: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.b.avci) > .vs2-extra > .pv-modv { margin: 0 -10px !important; padding: 2px 6px !important; letter-spacing: -.25px !important; line-height: 1.2 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci { row-gap: 0 !important; grid-template-rows: auto auto minmax(0, 1fr) !important; padding-bottom: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-pl > span { padding-block: 0 !important; margin-block: 0 0 1px !important; min-height: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-pl small:empty { display: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { -webkit-mask-image: none !important; mask-image: none !important; row-gap: 1px !important; padding-bottom: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div { gap: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.b.avci) { grid-template-columns: minmax(204px, .95fr) 76px minmax(0, 1.38fr) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci { padding-left: 12px !important; padding-right: 9px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { padding-inline: 4px 1px !important; column-gap: 3px !important; }
+/* B3 T7 EN (667): haftalık düzen satırı 10 px ile tek satır; İz düğmeleri 10 px (3 satır, ≥44 px); oyuncu kartındaki "Strength 1,070" 12 px (değer çerçeveye binmiyordu) → rota kaydırmasız sığar. */
+html.narrow[lang="en"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.b.avci) > .vs2-extra > .pv-modv { font-size: 10px !important; letter-spacing: -.3px !important; }
+html.narrow[lang="en"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div > .btn { font-size: 10px !important; letter-spacing: -.2px !important; line-height: 1.3 !important; }
+html.narrow[lang="en"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2:has(> .vside.b.avci) .vs2-pl > em { font-size: 12px !important; letter-spacing: -.2px !important; }
+html.narrow[lang="en"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota > div { gap: 3px !important; }
 /* portreli VS: kartlar boş kalan dikey alanı alsın (Gök Yarığı vb. dalga önizlemesiz kiplerde kart kısa kalıyordu) */
 html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page:has(> .vs.vs2 > .vside.a > .v15p) > .vs2-extra { flex: none !important; }
 html.v15-portre[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page > .vs.vs2:has(> .vside.a > .v15p) { grid-template-rows: minmax(0, 1fr) !important; }

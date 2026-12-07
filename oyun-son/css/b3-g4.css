@@ -972,3 +972,9 @@ html.giris2 #loading:not(.ready) .ld-foot { bottom: calc(var(--sab, 0px) + 7px) 
 /* Öğretici sayacı ("1 / 4"): metin sütununa binmesin; İleri düğmesinin hemen üstüne, ona ortalı */
 html.v15-halk[data-faction] #p26orman .p26o-say { top: auto !important; bottom: 59px; right: calc(1.6cqw + 4px) !important; width: 112px; text-align: center; }
 html.v15-halk.narrow[data-faction] #p26orman .p26o-say { bottom: 54px; }
+/* B3 T7 (ortak, G4 isteği): Karakter Seçme sol üst yazı logosu yerine taçlı KORANT logosu (--sv-logo, sunucu ekranının özgün logosu;
+   ui-acilis.js kökte de yazar). Yalnız V15 açıkken; logo kendi armasını taşıdığı için küçük arma gizlenir. Sunucu etiketi aynen. */
+html.v15-giris.amblemli #tksel#tksel.ks .ks-top .ks-brand > span > b { background: var(--sv-logo, var(--logo-korant)) 0 50% / contain no-repeat !important; width: 134px !important; height: 50px !important; }
+html.v15-giris #tksel#tksel.ks .ks-top .ks-brand .ks-crest { display: none !important; }
+html.v15-giris #tksel#tksel.ks .ks-top .ks-brand { padding-left: 8px !important; }
+html.v15-giris.narrow.amblemli #tksel#tksel.ks .ks-top .ks-brand > span > b { width: 110px !important; height: 41px !important; }

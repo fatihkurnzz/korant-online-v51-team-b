@@ -375,12 +375,12 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
     // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
     // B3 V15 (G3): pazar satış postası (sunucu: gönderensiz "Satıldı: <eşya>" + akçe eki) kendi başlığıyla; ekler büyük boyalı simgeyle (riBuyuk, V15-04 ek yuvasında)
-    const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : !m.from && /^Satıldı: /.test(String(m.text || '')) ? 'Pazar postası' : 'Sistem postası');
+    const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : satisPostasi(m) ? 'Pazar postası' : 'Sistem postası');
     const ekChip = l => lootChip(l).replace(/^(<span class="chip rw">)<span class="ri [^>]*>(?:<svg[^]*?<\/svg>|<img[^>]*>)<\/span>/, (x, a) => `${a}${riBuyuk(lootKind(l))}`);
     const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button></header>
       <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><div class="mlx-ph"><b>${tur(open)}</b><small>${open.from ? `Gönderen: ${esc(fromLine(open))} · ` : ''}${esc(when(open))}</small></div><p>${esc(open.text)}</p>
       ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(ekChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
-      <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>` : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
+      <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? (satisPostasi(open) ? `<button class="btn pst-del pst-dis" data-a="mailDelNo" aria-disabled="true">Sil</button>` : `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>`) : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
     const ekli = D.mail.filter(gift).length;
     return `<div class="mlx-2"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn red mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
   } }); };
@@ -413,6 +413,11 @@ ACT.mailClaimAll = async () => { const D = cur().data; if (!D) return; const loo
 // O-11: ekli postayı ekleri ALMADAN silme (sunucu mail.delete; ekler verilmez, geri alınamaz → onay kutusu). Sistem postasında
 // (hoş geldin, iade: system) düğme yok. mail.list satış postasını işaretlemediği için düğme orada da görünür; sunucu 'mail-listing'
 // ile reddeder. Her hata kodu için açık ileti (Türkçe kaynak; İngilizcesi i18n sözlüğünde).
+// B3 T7 (ortak): satış postası mail.list'te işaretsiz, ama sunucuda "Satıldı: <eşya>" metniyle YALNIZ ilan satışında (listing) ve
+// gönderensiz kurulur (shared/world.js market.mine / market.buy); oyuncu postası hep gönderenlidir → ayırt etmek kesin. O postada Sil
+// düğmesi görünür ama devre dışıdır (aria-disabled); dokununca sunucunun ret gerekçesi gösterilir (istek gönderilmez).
+const satisPostasi = m => !m.from && /^Satıldı: /.test(String(m.text || ''));
+ACT.mailDelNo = () => toast(MAIL_DEL_ERR['mail-listing']);
 const MAIL_DEL_ERR = { 'mail-system': 'Sistem postası silinemez; ödülünü alınca kendiliğinden kalkar.', 'mail-listing': 'Satış postası silinemez; önce akçeyi al.', 'no-mail': 'Bu posta bulunamadı.' };
 ACT.mailDelete = d => {
   const id = d?.id; if (!id) return;
@@ -451,6 +456,12 @@ const gemArt = (k, big) => { const [c, l, d] = SHARD_COL[k] || SHARD_COL.kor, u 
 // bileği taşı kademesine göre stone1/stone2 (İnce/Usta), kademe eşyası kılıç, muska, yakut (gem), eşsiz eşya yıldız. Oran = w / toplam.
 const WH_IC = x => x.give === 'gear' ? 'sword' : x.give === 'unique' ? 'star' : x.give?.t === 'stone' ? 'stone' + x.give.g : x.give?.t === 'yakut' ? 'gem' : x.give?.t || 'passive';
 const whPct = x => Math.round(100 * x.w / WHEEL.pool.reduce((a, y) => a + y.w, 0));
+// B3 T7 (ortak, G1/G5 isteği): çark havuzdaki öğe sayısı kadar dilimle çizilir (--n; dilimler ve ayraçlar b3-g5.css'te CSS ile, ilk dilim
+// ibrenin altında). Simgeler büyük boyalı ödül simgesi (riBuyuk; boyalısı olmayan türde aynı kutuda kod simgesi). Yalnız çizim: oran ve
+// sunucu seçimi (WHEEL.pool, wheel.spin) değişmez. Simge merkezi: dilimin ortası, çark yarıçapının %29'u (göbek ile iç çember arası).
+const whPool = () => { const n = WHEEL.pool.length;
+  return `<ul class="wh-pool" style="--n:${n}" aria-label="Çarkın ödülleri">${WHEEL.pool.map((x, i) => { const a = 2 * Math.PI * i / n;
+    return `<li title="${esc(x.name)}" style="left:${(50 + 29 * Math.sin(a)).toFixed(2)}%;top:${(50 - 29 * Math.cos(a)).toFixed(2)}%">${riBuyuk(WH_IC(x))}<b>%${whPct(x)}</b></li>`; }).join('')}</ul>`; };
 ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_simsek'].map(p24Img)).then(() => { if (cur()?.title === 'Kader Çarkı' && !wheelAnim) redraw(); }); openWin({ title: 'Kader Çarkı', render: () => {
   if (locked('wheel')) return lockPage('wheel');
   const has = k => (S.shards[k] || 0) >= WHEEL.cost && !wheelAnim;
@@ -458,7 +469,7 @@ ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_s
     : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${WHEEL.pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
     : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0} parça · kırma ${WHEEL.cost}</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Dokun: kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
   return `<div class="g2-cark"><div class="hint">Gök Yarığı'ndan gelen parçalar burada mücevhere dönüşür. Bir mücevhere dokun: kırılır ve içinden bir ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
-  <div class="gem-stage">${stage}</div>${wheelAnim || wheelLast ? '' : `<ul class="wh-pool" aria-label="Çarkın ödülleri">${WHEEL.pool.map(x => `<li title="${esc(x.name)}">${ri(WH_IC(x))}<b>%${whPct(x)}</b></li>`).join('')}</ul>`}${wheelAnim ? '' : `<div class="ad-wheel">${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
+  <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
 `; } }); };
 ACT.wheelBack = () => { wheelLast = null; redraw(); };
 ACT.spin = async d => {

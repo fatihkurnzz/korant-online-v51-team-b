@@ -42,7 +42,7 @@ export async function showStart() {
   const L = document.getElementById('loading'), foot = L?.querySelector('.ld-foot');
   if (!foot) return;
   // hata olursa reddedilir → index.html yükleme hatası + "Tekrar yükle". İnince yükleme ekranı görseli de istenebilir (html.ld-bekle, p27-acilis.css)
-  const gorsel = import('./p23-acilis-png.js').then(m => { PNG = m.SUNUCU; document.documentElement.classList.remove('ld-bekle'); v15GirisYukle(); });
+  const gorsel = import('./p23-acilis-png.js').then(m => { PNG = m.SUNUCU; document.documentElement.classList.remove('ld-bekle'); if (PNG?.logo) document.documentElement.style.setProperty('--sv-logo', `url(data:image/webp;base64,${PNG.logo})`); v15GirisYukle(); }); // B3 T7 (G4): --sv-logo kökte de (Karakter Seçme taçlı logo, b3-g4.css)
   // en az 3 sn kuralı: yükleme ekranının ilk boyandığı andan (index.html DDLoad.shownAt) sayılır; +50 ms kare payı
   const shown = window.DDLoad?.shownAt ?? 0;
   await new Promise(r => setTimeout(r, Math.max(0, MIN_LOADING_MS + 50 - (performance.now() - shown))));

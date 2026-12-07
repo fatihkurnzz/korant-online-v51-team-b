@@ -9,6 +9,8 @@
 // ortam geri açılır ve bir sonraki ekran ortamını yeniden kurar (world.env sıfırlanır).
 import { THREE, scene, camera, FPS_CAP, setExposure, setSkyEnv, setKeyLight, gfx, clock, onUpdate, pauseGovernor } from './engine3d.js';
 import { world, spawn, removeActor } from './world.js';
+import { v15Url } from './p35-v15.js';
+if (typeof window !== 'undefined') window.addEventListener('dd-v15', e => { if (e.detail?.paket === 'olustur' && ST.on && ST.g && ST.race) loadBg(ST.race); });
 
 const ST = { on: false, race: null, g: null, hidden: [], actor: null, fires: [], cloth: [], motes: null, off: null, idleA: 0, idleB: 0, frozen: false, enter: 0, t: 0, root: null };
 
@@ -291,16 +293,23 @@ const BG = { sancak: 'sahneler/karakter_secim_elentha.webp', ocak: 'sahneler/kar
 export const SECIM_BG = BG; // 2. tur: karakter ekranı ön yüklemesi (karakter-onyukle.js) aynı adresleri ister
 /** P28/P29: geniş ekranda resmin dikey kırpma odağı (0 = alt kenar, 1 = üst kenar); kaide kadrajın altında kalsın diye halk başına. */
 export const BG_ODAK = { sancak: 0, ocak: 0 }; // P29: yeni sahnede kaide alt-ortada (resim yüksekliğinin %64–88i): en alt kenar görünür, figür kaideye oturur
+// B3 T7 (G4): V15 açıkken (paket 'olustur' inmişse) aday ışık sahnesi; yoksa özgün sahne (yedek). Paket sonradan inerse (dd-v15)
+// açık sahnenin zemini bir kez değiştirilir (aynı adres yeniden yüklenmez; gölge düzlemi bir kez eklenir).
 function loadBg(race) {
-  new THREE.TextureLoader().load(BG[race], t => {
-    if (!ST.on || ST.race !== race || !ST.g) { t.dispose(); return; }
+  const src = v15Url('karakter-secme-isik-aday', race) || BG[race];
+  if (ST.bgSrc === src && ST.bgRace === race && ST.g?.userData.bgOk) return;
+  ST.bgSrc = src; ST.bgRace = race;
+  new THREE.TextureLoader().load(src, t => {
+    if (!ST.on || ST.race !== race || !ST.g || ST.bgSrc !== src) { t.dispose(); return; }
     t.colorSpace = THREE.SRGBColorSpace;
     if (ST.bgTex) ST.bgTex.dispose(); else ST.bg0 = scene.background;
     ST.bgTex = t; scene.background = t; fitBg();
-    for (const o of ST.g.children) if (o.isMesh || o.isSprite) o.visible = false;
+    for (const o of ST.g.children) if ((o.isMesh || o.isSprite) && !o.userData.golge) o.visible = false;
     ST.ring = null; ST.cloth = []; ST.fires.forEach(f => { f.fl.visible = f.fl2.visible = false; });
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: race === 'ocak' ? 0.45 : 0.3 }));
-    sh.receiveShadow = true; sh.position.y = 0.002; ST.g.add(sh);
+    if (!ST.g.userData.bgOk) {
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: race === 'ocak' ? 0.45 : 0.3 }));
+      sh.receiveShadow = true; sh.position.y = 0.002; sh.userData.golge = true; ST.g.add(sh); ST.g.userData.bgOk = true;
+    }
     scene.fog = null; wake();
   }, undefined, () => { });
 }

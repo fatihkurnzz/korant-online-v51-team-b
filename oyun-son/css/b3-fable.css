@@ -98,10 +98,10 @@ html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win[data-scr="basarim"]
 html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag { margin-right: 0 !important; }
 html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag > .wctx { max-width: none !important; overflow: visible !important; text-overflow: clip !important; margin-left: auto !important; text-align: right !important; }
 /* Taş Yemini: "Superior Race: Elentha · 176 – 166" 150 px sınırında kesiliyordu (sayaç görünmüyordu) → 880'de sınır kalkar (kutu 218 px),
-   667'de iki satıra sarar */
-html.lang-en[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag > .wctx { max-width: 100% !important; overflow: visible !important; }
-html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag { top: 12px !important; }
-html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag > .wctx { white-space: normal !important; text-wrap: balance; text-align: right !important; line-height: 1.12 !important; }
+   667'de iki satıra sarar (B3 T7: TR'de de sayaç büyüyünce "Üstün Irk: Elentha · 416 – 393" kesiliyordu → kural dilden bağımsız) */
+html[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag > .wctx { max-width: 100% !important; overflow: visible !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag { top: 12px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag > .wctx { white-space: normal !important; text-wrap: balance; text-align: right !important; line-height: 1.12 !important; }
 /* PVE_Bolgeler 667: sekme "Crimson Spring Field" 1 px taşıyordu; başlık "Vahran Plain · Lv. 1-20 · 75/75 ★" (218 px > 205 px) kesikti
    → harf aralığı daraltılır, başlık 15 → 14 px */
 html.lang-en.narrow[data-faction][data-faction][data-faction] #win#win .zonerow > button > span { letter-spacing: -.4px !important; }
@@ -115,3 +115,33 @@ html.lang-en.narrow[data-faction] #win#win#win#win#win[data-scr="destan"] .dsx-l
    ("King's Pavilion" 81×41, "Inn" 48×41). Levhanın yan iç boşluğu (v51-hud21.css --h21-plq-pad) EN dar ekranda 8 px'e iner → yerleşim
    (ui-hub.js h21Yerlesim) levhaları çakışmasız ayırır. Yazı boyu aynı; dokunma kutusu en az 44 px. */
 html.lang-en.narrow.h21[data-sehir2][data-faction][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) { padding-inline: 8px !important; min-width: 44px !important; }
+
+/* B3 T7 (ortak, G3 isteği) — Kragmir pencere başlık plakası: V13 kemerinin kadife plakası Kragmir'de nötr gri okunuyordu (Elentha mavi).
+   Yeni grafik yok: plakanın iç bölgesine (h2'nin dolgu kutusu, yazının ALTINDA: h2 yığın bağlamı, z-index -1) kızıl-kor tonlu katman
+   'color' karışımıyla biner → plakanın ışık/doku değerleri aynen, yalnız tonu halka uyar. Yazı, tepelik (::after) ve iç mekân pencereleri değişmez. */
+html.v15-halk.v13[data-faction="ocak"][data-faction][data-faction] #win:not(.icm-var) .frame > header h2::before {
+  content: '' !important; display: block !important; position: absolute !important; inset: 3px -6px 1px !important; width: auto !important; height: auto !important;
+  margin: 0 !important; z-index: -1 !important; pointer-events: none; border-radius: 5px; mix-blend-mode: color;
+  background: radial-gradient(ellipse 60% 85% at 50% 50%, #b3301c, #7a1c10 75%, rgba(90, 20, 12, 0)) !important;
+}
+
+/* B3 T7 (ortak, G-isteği 1) — düz kutuların (Onay penceresi confirmBox, sınıfsız/ortak .box) kapatma X'i 30×30 idi; 667×375'te
+   saydam ::after alanı kutu kenarında kırpılıyordu (sağ/üst yönde isabet yok). Düğmenin kendisi 44×44 olur; görsel 30 px, eskisiyle
+   AYNI yerde (sağ üst köşe; background-position right top). Kenar payları (4 4 −10 −4) yüzen kutunun eski kapladığı alanı (44×38)
+   aynen korur → başlık ve içerik yerinden oynamaz; büyüyen alan sola/aşağı açılır (kutu kenarında kırpılmaz). Kendi 44 px kuralı olan
+   kutular (b3-g1 promo, b3-g5 blkw/onl/wx, Yashka) ve konumlu X'li kutular (menü/kapı/p23/diyalog/sonuç) kapsam dışı. */
+html[data-faction][data-faction][data-faction][data-faction] #modal#modal .box:not(.dlgbox, .bres, .p23m, .p23p, .blkw, .onl, .wx, .menu, .gatemenu, .pq-box, :has(#promo)) > .x.mx {
+  width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; margin: 4px 4px -10px -4px !important;
+  background-size: 30px 30px !important; background-position: right top !important; background-repeat: no-repeat !important;
+}
+html[data-faction][data-faction][data-faction][data-faction] #modal#modal .box:not(.dlgbox, .bres, .p23m, .p23p, .blkw, .onl, .wx, .menu, .gatemenu, .pq-box, :has(#promo)) > .x.mx::after { inset: 0 !important; }
+
+/* B3 T7 (ortak, G-isteği 11) — tam ekran pencereleri %92'ye daraltma DENENDİ, UYGULANMADI (içerik kaybı; ölçü 667×375 / 880×406):
+   Pazar 880: EN arama kutusu "Searc…" kesiliyor; 667: "Sat · İlan aç" iki satıra kırılıyor. Meydan 880: EN "BRONZE · 1000" üç satıra
+   kırılıyor; 667: "BRONZ · 1000" kırılıyor. Çanta 667: eşya eylem satırı ("Sat") sağ kenara taşıyor. Yakut Al 667: EN "COMING SOON"
+   düğme yazısı kesiliyor. Sıralama 667: EN birincinin adı "YamanAyaz…" kısalıyor, taç görünmüyor. Çanta/Yakut Al/Sıralama 880'de zaten ≈%90. */
+
+
+/* B3 T7 (ortak): Yakut Al 667, EN — "COMING SOON" (Cinzel, harf aralığı .12em) devre dışı düğme dokusunun 16 px yan kenarları arasında
+   kesiliyordu ("OMING SOO") → EN dar ekranda harf aralığı 0, 10.5 px, düğme %78 → %90 genişlik (yükseklik/doku aynı) */
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { letter-spacing: 0 !important; font-size: 10.5px !important; width: 90% !important; }

@@ -919,3 +919,5 @@ html.k24[data-faction] #win#win#win .mz-fight .mz-opp.v15p .mz-fac::before { con
 html.v15.k24[data-faction]:not(.narrow) #win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p { --mzpt:34px; }
 /* V15 (G3, son geçiş): kilitli tesis önizlemesi seçilebilir kalsın — hafif sönük, kararmaz */
 html.v15-ortak[data-faction] #win#win .kl-tpre .p25c-fi { filter:saturate(.85) brightness(1) drop-shadow(0 2px 3px #000c) !important; }
+/* B3 T7 (ortak): satış postasında Sil devre dışı görünür (ui-town.js pst-dis, aria-disabled; dokununca açıklama). Ölçü/yer aynı. */
+html[data-faction][data-faction] #win#win[data-scr="posta"] .mlx-open > .mbtns > .btn.pst-del.pst-dis { filter: grayscale(1) brightness(.72); color: #b9b2a4 !important; text-shadow: 0 1px 1px #000; }

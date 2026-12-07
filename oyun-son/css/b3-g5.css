@@ -981,3 +981,36 @@ html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn:disabled { co
   html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hanci { width: 31%; max-width: none; height: 94%; object-fit: cover; object-position: 64% 0; }
   html.v15-mekan #p28bina.korant-modal-tavern > .icm > .g5-hsancak { height: 46%; top: -2%; }
 }
+
+/* ---- B3 T7 (ortak) · Kader Çarkı dilimleri havuz kadar (ui-town.js whPool: --n = WHEEL.pool.length, simge konumu satır içi) ----
+   Çark gövdesi resminin (V13 kader-carki-govde) 8 kollu iç dairesi, havuzdaki öğe sayısı kadar dilimli CSS diskiyle örtülür (iç çember
+   çapı resmin %77,5'i → inset %11,4); dış çember/süsler resmin kendisi. Renkler gövdenin kırmızı/lacivert tahtası; Kragmir'de gövdeyle
+   aynı demir tonu. Göbek (V15 göz / V13 merkez) diskin üstünde (::after). Yalnız çizim: oran/sunucu seçimi değişmez. Kırarken disk döner. */
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool { --d: calc(360deg / var(--n, 6)); background: none !important; isolation: isolate; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool::before {
+  content: ''; position: absolute; inset: 11.4%; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, .45) 100%),
+    repeating-conic-gradient(from calc(var(--d) / 2 - .9deg), #c9a45c 0deg 1.8deg, rgba(0, 0, 0, 0) 1.8deg var(--d)),
+    repeating-conic-gradient(from calc(var(--d) / -2), #4b1d1f 0deg var(--d), #1e2842 var(--d) calc(var(--d) * 2));
+  box-shadow: inset 0 0 0 2px #6a4d22, inset 0 0 12px #000d;
+}
+html[data-faction="ocak"][data-faction] #win#win .g2-cark > .wh-pool::before {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, .5) 100%),
+    repeating-conic-gradient(from calc(var(--d) / 2 - .9deg), #8e7a58 0deg 1.8deg, rgba(0, 0, 0, 0) 1.8deg var(--d)),
+    repeating-conic-gradient(from calc(var(--d) / -2), #3e1913 0deg var(--d), #262020 var(--d) calc(var(--d) * 2));
+  box-shadow: inset 0 0 0 2px #4b4036, inset 0 0 12px #000d;
+}
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 33%; aspect-ratio: 1; translate: -50% -50%; z-index: 0; pointer-events: none;
+  background: var(--v13-kader-carki-merkez) center / contain no-repeat; filter: drop-shadow(0 2px 4px #000c);
+}
+html.v15-halk[data-faction="ocak"][data-faction] #win#win .g2-cark > .wh-pool::after { width: 36%; background-image: var(--v15-cark-goz-gobegi, var(--v13-kader-carki-merkez)); }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool > li { z-index: 1; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .rib { --rib: 30px; width: 30px !important; height: 30px !important; display: grid; place-items: center; filter: drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #000c); }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .rib > :is(img, svg) { width: 100% !important; height: 100% !important; object-fit: contain; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .rib.rib-yedek { color: #ffe2a8; --ic: #ffe2a8; }
+@media (max-height: 390px) { html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .rib { --rib: 26px; width: 26px !important; height: 26px !important; } }
+html[data-faction][data-faction] #win#win .g2-cark:has(.wbrk) > .wh-pool { animation: g5-cark 1.3s cubic-bezier(.2, .7, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { html[data-faction][data-faction] #win#win .g2-cark:has(.wbrk) > .wh-pool { animation: none; } }
+/* B3 T7 (ortak): Kragmir başkentinde Premium altına taşınan saat/hava/sunucu çipinin (ui-hub.js hvYer) ayrıntı balonu sola hizalı açılır */
+html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv.s2-hv-sol .ph-tip { right: auto !important; left: 0 !important; }
