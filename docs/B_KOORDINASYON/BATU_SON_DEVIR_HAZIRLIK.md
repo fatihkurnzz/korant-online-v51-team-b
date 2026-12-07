@@ -13,9 +13,17 @@
 |---|---|---|
 | team-b/batu-devam | 002df1592d110c5c4ccae55a7616823a2f80afc6 | Tur 5 devam kaydı, B3 açık |
 | claude/opus-55-developer-prep-5qkdws | 61a62b70022f5642effb034f87d5c79bbf59513e | R29 Tur 4 artımlı koşucu düzeltmesi, nihai aday henüz doğrulanmadı |
-| team-b/neon-o5-o6-o10 | a859c66961488a8e99669f6a1cea1635cedf1252 | Rev2 kanıtı, son ek görev bekleniyor |
+| team-b/neon-o5-o6-o10 | fd27d02f162a9847caf1a769f5816b4fcd5a5e29 | Rev3 kaynak/kanıt teslimi alındı; birleşik doğrulama açık |
+| team-b/neon-test-destek | c085d8d50fcfecd4a4a829eb66567593758a5192 | B2 ortam hazırlığı ve paket teşhisi teslim; nihai aday testi bekliyor |
 
 Son teslimde bunları güncel kesin kaynak/kanıt SHA'larıyla değiştir; hareketli dalı körlemesine birleştirme. Özellikle combat.js, savas-kamera.js, en-content.js ortak değişikliklerini koru. Üretilmiş pk-* ve index çıktıları kaynak birleştirmesi yerine birleşik kaynaktan yeniden üretilir. Özgün 117 arşiv dosyası b1ef931 geçmişinde korunur; gereksiz yeniden commit/yayın yok. Ham kanıtlar, etkin girdi manifesti, checkpoint ve geri yükleme erişimi teslimin parçasıdır; .gitignore nedeniyle geçici loglar otomatik korunmaz.
+
+### 2.1 Orchestrator Rev3 teslim doğrulaması (07.12.2026)
+- Görsel kaynak: [eed9a46](https://github.com/fatihkurnzz/korant-online-v51-team-b/commit/eed9a462de6a1a58cd41d4ac55649507e07da860), 5 oyun dosyası; kanıt: [fd27d02](https://github.com/fatihkurnzz/korant-online-v51-team-b/commit/fd27d02f162a9847caf1a769f5816b4fcd5a5e29), 20 JSON/19 JPG, ölçüm aracı ve manifest. GPT uzaktan commit ve seçili ham JSON'ları okudu; testleri yeniden çalıştırmadı.
+- 14 farklı boss aşaması: 15 örnek (3-10 iki kez); tümünde boss görünür, ön planda, kırpılma yok, HUD 0, dokunma 44px, boyalı yardımcı/yetenek örtüşmesi 0. İlk taramada 6 geometrik boss/bboss kutu kesişimi ve 3-10 sönümünde 8 boyalı piksel var; sonraki 3-10 örneği 0, kalan tarama 7/7 geometrik çakışmasız. Bütün geçişlerde sıfır örtüşme iddiası yapılmaz. O-7 gizlenme 0; O-8 1x/2x/3x örtüşme 0; p33 geniş ekran ve sonuç modalı seçili ham kayıtları uygun. Görsel görev teslimi alındı; birleşik canlı paket kontrolü Batu'ya kalır.
+- Kaynak dalı motor 92, Opus motor 93; combat.js ve diğer ortak değişiklikler kayıpsız birleştirilir. Rev3 paket üretmedi. 1024 replay/EN 0 geliştirici bildirimi, birleşik adayın sonucu değildir.
+- Test desteği [c085d8d](https://github.com/fatihkurnzz/korant-online-v51-team-b/commit/c085d8d50fcfecd4a4a829eb66567593758a5192) yalnız 5 kanıt/belge dosyası. Ortam JSON'u PG16.15, iki test DB, Node pg, SciPy, FFmpeg, H1 CLI ve motor 93 replay 1024/1024 bildiriyor. H1 açık 1024 prova ve gerçek PG tam regresyonu geçerli Opus aday SHA'sından sonra yapılacak; hazırlık tamamlanmış test değildir.
+- Paket teşhisi ham JSON: eksik test/tools kopyası 0 dış yüz data: eşlemesi, ACT.stage undefined, tazelik testi yanlış biçimde true; tam kopya 13 eşleme, ACT.stage function. Üretim kaynakları değişmedi. Batu tam kaynak ağacından paketler; paket tazelik denetimi ve hedef kök/manifest bağını güçlendirir, gerçek dış yüz listesiyle canlı bağları doğrular (13 tarihsel gözlem, yeni sabit kabul eşiği değil). Eksik kopya yanlış PASS vermemeli.
 
 ## 3. Kaynak erişimi
 Özgün P35 108 referans, V13, V14 ve V15 nihai paketi ayrı yetkili teslimde verilecek. V15 üretici bildirimi: 31 kalem, 206 WebP, 366 dosya, 29.013.384 bayt, SHA-256 28b5b8460f36c4a42fead8c1decf63a76ac0f8e7033b15fa2e7a51e034cd4953. Bu kayıt erişim ve canlı entegrasyon kabulü değildir. Batu'nun erişimi henüz doğrulanmadı. Her ZIP ≤30.000.000 bayt; özel kaynak ve büyük ZIP açık depoya yüklenmez. Özel Yapıt/kalıcı teslim erişimi doğrulanmalı.
@@ -60,7 +68,8 @@ B2 kararları (birbirinden bağımsız):
 
 ## 5. Gönderim önkoşulları
 - [ ] Opus son teslimi ve yazma sahipliğinin sona ermesi.
-- [ ] Orchestrator son teslimi ve yazma sahipliğinin sona ermesi.
+- [x] Orchestrator görsel Rev3 ve B2 ortam/teşhis teslimleri GitHub'da doğrulandı.
+- [ ] Opus kesin geçerli adayında Orchestrator'a ayrılmış H1 açık prova ve tam regresyon teslimi; aday çıkmazsa açık engel ve kalan iş kaydı. Tüm devredilen alanlarda yazma sahipliğinin sona ermesi.
 - [ ] Dört kaynak ZIP için Batu'nun gerçek erişimi ve bütünlük kontrolü.
 - [ ] Son SHA/kanıt/eksik listesi, güncel yönetim kayıtları ve önceki kararların uzlaştırılması.
 - [ ] Kullanıcının mevcut Batu oturumuna tek son mesajı. Bu belge gönderildiğini iddia etmez.
