@@ -88,3 +88,8 @@ Kullanıcının mevcut teslimi Batu'ya ulaştırma talimatıyla, yalnız mevcut 
 **Teslim makbuzu:** Mevcut dalındaki devam kaydında veya yeni `docs/B_KOORDINASYON/kanit_fable/b6/GPT_NEON_TEKNIK_ALIM_MAKBUZU.md` belgesinde gerçek erişim sonucu, ZIP SHA-256, manifest sonucu, kendi güncel aday SHA'n ve entegrasyon durumu kaydedilir. Yalnız gerçek baytlar ve doğrulama mevcutsa ALINDI yaz; erişim yoksa BLOCKED ve gerçek hata. Bu durumda yalnız bağımlı iş açık kalır, diğer izinli işler sürer. Makbuz ürün kabulü değildir.
 
 Bu ek yalnız dokümantasyon değişikliğidir. Uzak dalda bu eki içeren commit yerel çalışma sırasında oluşmuşsa kendi commit'lerini ve değişikliklerini koruyarak normal Git uzlaştırması yap; force push, reset veya ürün kodu üzerine yazma yok. B0/B1 kapanışı, §14 dosya sahipliği ve tüm kabul sınırları korunur.
+
+
+### Güncel tek paket — REV02
+
+Yukarıdaki eski asıl ZIP bilgisi tarihsel alım kaydıdır. **Şimdi yalnız tek güncel REV02 ZIP'i al:** [güncel yönetim §15.2](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md) (sabit doğrulama: `fd0af135ebf19e44da777c1b821c7507d632a8eb`). Dosya `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV02.zip`, 460040 bayt, SHA-256 `b23f6f10dea55c0af23c59542746ea9982614dcd08a58fd080983e3921f9456a`. 01–06 yamaları, önceki iki özgün ZIP ve kanıtlar tek arşiv içindedir. Ayrı Git kaynak dalı veya ikinci indirme yok. Kök 00_BASLA.md ile devam et; eski alım makbuzu şartı güncel hash'e uygulanır. [Takip #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3). Mevcut iş ve yerel commit'leri koru; reset/force push yok.
