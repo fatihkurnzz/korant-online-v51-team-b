@@ -1,0 +1,282 @@
+{
+  "race": "sancak",
+  "W": 880,
+  "H": 406,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "results": [
+    {
+      "stage": "1-25",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -5.96
+      ],
+      "bossDistProj": 18.86,
+      "bossInFront": true,
+      "bossHPct": 45.1,
+      "heroHPct": 45.1,
+      "bossPixelVis": true,
+      "bossDiffPx": 5812,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "2-15",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -8.01
+      ],
+      "bossDistProj": 20.12,
+      "bossInFront": true,
+      "bossHPct": 43.8,
+      "heroHPct": 42.9,
+      "bossPixelVis": true,
+      "bossDiffPx": 4222,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "2-20",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -8.01
+      ],
+      "bossDistProj": 20.12,
+      "bossInFront": true,
+      "bossHPct": 43.1,
+      "heroHPct": 42.9,
+      "bossPixelVis": true,
+      "bossDiffPx": 4229,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "2-25",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -8.01
+      ],
+      "bossDistProj": 20.12,
+      "bossInFront": true,
+      "bossHPct": 43.1,
+      "heroHPct": 42.6,
+      "bossPixelVis": true,
+      "bossDiffPx": 3997,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "3-5",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -7.14
+      ],
+      "bossDistProj": 19.57,
+      "bossInFront": true,
+      "bossHPct": 44.1,
+      "heroHPct": 43.1,
+      "bossPixelVis": true,
+      "bossDiffPx": 6461,
+      "bossClipped": false,
+      "hudOverlaps": 1,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "3-10",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -7.14
+      ],
+      "bossDistProj": 19.57,
+      "bossInFront": true,
+      "bossHPct": 43.8,
+      "heroHPct": 43.3,
+      "bossPixelVis": true,
+      "bossDiffPx": 8532,
+      "bossClipped": false,
+      "hudOverlaps": 1,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "3-15",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -6.47
+      ],
+      "bossDistProj": 19.16,
+      "bossInFront": true,
+      "bossHPct": 44.1,
+      "heroHPct": 43.8,
+      "bossPixelVis": true,
+      "bossDiffPx": 5112,
+      "bossClipped": false,
+      "hudOverlaps": 1,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "3-20",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -8.01
+      ],
+      "bossDistProj": 20.12,
+      "bossInFront": true,
+      "bossHPct": 43.6,
+      "heroHPct": 42.6,
+      "bossPixelVis": false,
+      "bossDiffPx": 80,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "3-25",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -5.09
+      ],
+      "bossDistProj": 18.38,
+      "bossInFront": true,
+      "bossHPct": 41.1,
+      "heroHPct": 38.4,
+      "bossPixelVis": true,
+      "bossDiffPx": 10350,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 1
+    },
+    {
+      "stage": "4-5",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -7.41
+      ],
+      "bossDistProj": 19.74,
+      "bossInFront": true,
+      "bossHPct": 43.6,
+      "heroHPct": 42.9,
+      "bossPixelVis": true,
+      "bossDiffPx": 5978,
+      "bossClipped": false,
+      "hudOverlaps": 1,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "4-10",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -6.67
+      ],
+      "bossDistProj": 19.29,
+      "bossInFront": true,
+      "bossHPct": 44.1,
+      "heroHPct": 44.3,
+      "bossPixelVis": true,
+      "bossDiffPx": 5961,
+      "bossClipped": false,
+      "hudOverlaps": 1,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "4-15",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -5.82
+      ],
+      "bossDistProj": 18.79,
+      "bossInFront": true,
+      "bossHPct": 45.8,
+      "heroHPct": 45.1,
+      "bossPixelVis": true,
+      "bossDiffPx": 5277,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "4-20",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -8.01
+      ],
+      "bossDistProj": 20.12,
+      "bossInFront": true,
+      "bossHPct": 43.1,
+      "heroHPct": 43.1,
+      "bossPixelVis": true,
+      "bossDiffPx": 4525,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": 0
+    },
+    {
+      "stage": "4-25",
+      "zemin": "bossmag",
+      "R": 23.38,
+      "bossPos": [
+        -1.8,
+        0.1,
+        -5.2
+      ],
+      "bossDistProj": 18.44,
+      "bossInFront": true,
+      "bossHPct": 45.3,
+      "heroHPct": 44.8,
+      "bossPixelVis": true,
+      "bossDiffPx": 3988,
+      "bossClipped": false,
+      "hudOverlaps": 1,
+      "uiOverlaps": 3
+    }
+  ]
+}
