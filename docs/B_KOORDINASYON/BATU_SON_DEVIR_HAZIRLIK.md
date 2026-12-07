@@ -12,13 +12,24 @@
 | Dal | SHA | Durum |
 |---|---|---|
 | team-b/batu-devam | 002df1592d110c5c4ccae55a7616823a2f80afc6 | Tur 5 devam kaydı, B3 açık |
-| claude/opus-55-developer-prep-5qkdws | b9c79a798bc73e8dd4d9fe1ea172584c0d9ca43d | R29 Tur 4 checkpoint, aday henüz yok |
+| claude/opus-55-developer-prep-5qkdws | 61a62b70022f5642effb034f87d5c79bbf59513e | R29 Tur 4 artımlı koşucu düzeltmesi, nihai aday henüz doğrulanmadı |
 | team-b/neon-o5-o6-o10 | a859c66961488a8e99669f6a1cea1635cedf1252 | Rev2 kanıtı, son ek görev bekleniyor |
 
 Son teslimde bunları güncel kesin kaynak/kanıt SHA'larıyla değiştir; hareketli dalı körlemesine birleştirme. Özellikle combat.js, savas-kamera.js, en-content.js ortak değişikliklerini koru. Üretilmiş pk-* ve index çıktıları kaynak birleştirmesi yerine birleşik kaynaktan yeniden üretilir. Özgün 117 arşiv dosyası b1ef931 geçmişinde korunur; gereksiz yeniden commit/yayın yok. Ham kanıtlar, etkin girdi manifesti, checkpoint ve geri yükleme erişimi teslimin parçasıdır; .gitignore nedeniyle geçici loglar otomatik korunmaz.
 
 ## 3. Kaynak erişimi
 Özgün P35 108 referans, V13, V14 ve V15 nihai paketi ayrı yetkili teslimde verilecek. V15 üretici bildirimi: 31 kalem, 206 WebP, 366 dosya, 29.013.384 bayt, SHA-256 28b5b8460f36c4a42fead8c1decf63a76ac0f8e7033b15fa2e7a51e034cd4953. Bu kayıt erişim ve canlı entegrasyon kabulü değildir. Batu'nun erişimi henüz doğrulanmadı. Her ZIP ≤30.000.000 bayt; özel kaynak ve büyük ZIP açık depoya yüklenmez. Özel Yapıt/kalıcı teslim erişimi doğrulanmalı.
+
+**07.12.2026 GPT yerel ZIP bayt doğrulaması:** Dört dosya kütüphaneden gerçek baytlarıyla alındı. Her birinde CRC hatası ve yinelenen dosya yok; üç paket manifestinin tamamı eşleşti. P35 108/108 JPEG, 1536×864. Bu doğrulama Batu'nun ortamından erişim kanıtı değildir.
+
+| Dosya | Bayt | SHA-256 | Denetim |
+|---|---:|---|---|
+| KORANT_P35_108_ORIJINAL_1536x864_GEMINI_GORSEL.zip | 28147352 | f14c9326b03c50e990853d1af9452ad2d114b7a6c833d355a2e17e1c8876c157 | 108/108 |
+| KORANT_P35_108_MASTER_V13_FABLE_NIHAI_TESLIM.zip | 26956749 | 0f8625846f9138e8d08cbf9d9e270ec86affe4c45a47a6cb8f134d69a7390ab1 | 235/235 |
+| KORANT_P35_V14_SAVAS_VE_ORTAM_ANIMASYON_PAKETI.zip | 10915066 | 6e119f0fdfaf261616e5e19d3fa369ca1f2a60f2691b5857f47ab8030b00afd7 | 161/161 |
+| KORANT_V15_GEMINI_NIHAI_TESLIM (1).zip | 29013384 | 28b5b8460f36c4a42fead8c1decf63a76ac0f8e7033b15fa2e7a51e034cd4953 | 365/365 |
+
+V15'in kütüphanedeki (1) ekli adı son dosyayı tanımlar; 28.589.834 baytlık önceki aynı adlı teslim kullanılmaz. Dosyalar açık repoya konmadı.
 
 ## 4. Karar uzlaştırma kuyruğu (yeni ürün kararı yok)
 - H1 snapshot resmi null (3/8/64), Ö2 resmi koşucu v1/v2, Sv65 mevcut [1,15;1,30] kapısı: yetkili karar veya izinli çözüm gerekli. Mevcut ölçüt ve tohum ayrımı değişmez.
