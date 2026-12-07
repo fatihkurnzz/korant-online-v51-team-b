@@ -18,6 +18,9 @@ def main():
     a = p.parse_args()
     if not 300_000_000 <= a.off <= 899_000_000: raise SystemExit('geliştirici tohumu 300M–899M olmalı')
     H = json.loads(a.hucre.read_text()); a.cikti.mkdir(parents=True, exist_ok=True)
+    for L, v in H.items():  # boş hücre listesi: ölçüm yok, birleştirici için boş çıktı (artimli.py her seviyeyi okur)
+        if not v and not (a.cikti / f'L{L}.json').exists():
+            (a.cikti / f'L{L}.json').write_text(json.dumps({'bos': True, 'hucre': {str(L): []}}))
     isler = sorted((int(L), v) for L, v in H.items() if v)
     # Büyük işleri önce başlat (yük dengesi)
     isler.sort(key=lambda x: -len(x[1]))
