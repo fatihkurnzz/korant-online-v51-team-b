@@ -1,5 +1,13 @@
 # B3 devam kaydı — Batu (P5 sonrası tek B entegratörü) — 07.12.2026
 
+> **07.12.2026 — SON DEVİR (güncel; aşağıdaki bölümler tarihsel checkpoint'tir, aktif görev emri değildir — `BATU_SON_DEVIR_HAZIRLIK.md` §6, yönetim SHA `003f0b879b0f361fc1c2f9aac03bd3053f493914`):**
+> - **Drive BLOCKED kapandı:** dört özgün ZIP (P35 108 ekran 1536×864, V13, V14, V15) Batu ortamında boyut/SHA-256/CRC/manifest ile doğrulandı (`BATU_DEVIR_MAKBUZU.md` "Son birleşik devir" bölümü). Referans kökü özgün 1536×864 P35'tir.
+> - **B3 6/46/56 yalnız kapsam grubudur; 108 ekran tek iş** — ayrı dalga kabul/onay/durma kapısı yok; her ekran ayrı ≥85, hedef 90; 44px, 432 temel kombinasyon, 17 doğru durum, 21 tarihsel çekim, 115 A/V ve diğer teknik zorunluluklar korunur (devir §12 sıra 3; PROTOKOL §4).
+> - **Çevrimiçi oyuncu listesi kaldırılacak** (K-12/U-2/O-4 kullanıcı kararı): liste/sütun/başlık/boş yer ve yalnız ona ait bağlar; sohbet ve Çevrimiçi Ödüller korunur. Liste yokluğu puan düşümü/ret değil (`kanit_fable/b3/PUANLAMA_TALIMATI.md` 07.12 ekleri).
+> - **V15 entegrasyonu sırada:** üretim tamamlandı (31 kalem, 206 WebP); yeni üretim talebi yok, yalnız onaylı son ZIP entegre edilir (`kanit_fable/b3/V15_IHTIYAC_LISTESI.md` yürürlük notu).
+> - **R28/R29 Opus'ta, açık bağımlılık** (§14): R28/R29 açıkken nihai PASS/üretim kabulü ilan edilmez; Batu diğer işlere devam eder. Ürün kit sürümü (`KIT_URUN = 2`) R28/R29 kapanana kadar açık. Alınanlar: Neon Rev3 birleşimi `9b9d54b` (paket `d09c56f`), Opus `859ef66` birleşimi `d66e52f` (paket `2f823dc`).
+> - **Yol haritası (devir §12):** B2/B3 birleşik geliştirme → **P7-A** iki halk kısa smoke (ayrı pilot değil) → **B4** optimizasyon (667×375, CDP 4×, 3 soğuk/3 sıcak medyan <10 sn, hedef <6 sn) → **B5** tam E2E (paket kökü/import yüzeyi fail-closed, ≤511, H-4/N1, özel Yapıt, iki halk tam rota, gerçek PG) → **B6-Ara** geliştirici teslimi. Kalem listesi: `kanit_fable/b6/B6_ARA_YOL_HARITASI.md`.
+
 Dal: `team-b/batu-devam` (taban `4aa1993`), HEAD `a6fab73`. Yetki ve Checkpoint 0: `BATU_DEVIR_MAKBUZU.md`. Bu bölüm Tur 5 sonrası güncel durumdur; altta Batu'nun Tur 3/4 ara kaydı ve Fable 1 devir kaydı tarihsel olarak durur.
 
 **B3 AÇIK — kabul VERİLMEDİ.** Puanlar bağımsız puanlayıcının geliştirici ara değerlendirmesidir; P8 bağımsız nihai kabulü değildir. Grafik bağımlı ekranlar V15 gelene kadar açık kalır.

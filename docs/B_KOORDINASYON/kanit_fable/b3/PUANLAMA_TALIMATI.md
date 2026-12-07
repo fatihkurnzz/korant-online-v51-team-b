@@ -19,6 +19,13 @@ Sen bağımsız bir görsel denetçisin. Yalnız OKU ve PUANLA; depoda hiçbir d
 - Önemli: referanstaki SAYISAL veriler/uydurma içerik (eşya adı, sayı) ile oyunun gerçek verisi farklı olabilir; bu kusur DEĞİL (gerçek oyun verisi korunur). Referansla kıyas: düzen hiyerarşisi, sahne, malzeme/çerçeve kalitesi, tipografi, halk kimliği.
 - Dürüst ve sıkı puanla; şişirme. Emin değilsen düşük yöne yuvarla. 85 altı ret, hedef 90+.
 
+### 07.12.2026 ek maddeler (son birleşik devir; `BATU_SON_DEVIR_HAZIRLIK.md` §3, §4, §6 — yönetim SHA `003f0b879b0f361fc1c2f9aac03bd3053f493914`)
+Bu ekler yukarıdaki rubriği ve eşikleri değiştirmez; önceki turların puanları ve ham kanıtı geriye dönük değiştirilmez.
+- **Sohbet / çevrimiçi liste (kullanıcı kararı 07.12.2026; K-12/U-2/O-4 KAPALI):** Sohbet ekranlarında (P35 093/094, Elentha/Kragmir) çevrimiçi oyuncu listesinin, sütununun, başlığının ya da boş yer tutucusunun YOKLUĞU puan düşümü veya zorunlu ret DEĞİLDİR; "liste ekle" önerisi yazma. Kalan düzen gerçek sohbet verisiyle normal rubrikle puanlanır. Sahte/uydurma çevrimiçi oyuncu görünürse kusurdur (yeni presence/sahte oyuncu yasak). Çevrimiçi Ödüller ayrı özelliktir; kaldırılmaz, normal puanlanır.
+- **Referans kökü:** P35 referansı artık özgün 1536×864 108 ekran paketidir (`KORANT_P35_108_ORIJINAL_1536x864_GEMINI_GORSEL.zip`, SHA-256 `f14c9326b03c50e990853d1af9452ad2d114b7a6c833d355a2e17e1c8876c157`, Batu ortamında 108/108 doğrulandı). `devir/cift2/` küçültülmüş kopyası referans kökü değildir. Yukarıdaki "Girdi" bölümündeki scratchpad yolları Tur 3–5 koşularına aittir (tarihsel); yeni koşuda çift görüntünün üst yarısı özgün referanstan üretilir ve kullanılan referans dosyası/SHA kayda geçer.
+- **Pencere adları (K-5):** Bağlayıcı mevcut oyun adları korunur (ör. "Örs" ↔ referans "Büyük Örs", "Destan" ↔ "Vahran Destanı", "Kapı" ↔ "PVE", "Şan Dükkânı" ↔ "Şan Divanı"). Referansın farklı adı tek başına isim değiştirme izni değildir; mevcut adın kullanılması özgün ad ihlali ya da zorunlu ret değildir, ad değiştirme önerisi yazma; fark açık kayıt olarak not edilir.
+- **Halk armaları (K-11):** Özgün armalar korunan özgün varlıktır; yeni arma tasarımı yok. Sancak/çerçeve grafikleri armasız teslim edildi; doğru özgün halk arması canlı bindirilir. Armanın başka bir oyunun armasına benzediği yönündeki görüş değiştirme/gizleme önerisi olarak yazılmaz; yanlış halkın arması ya da eksik bindirme halk kategorisinde normal kusurdur.
+
 ## Her kusur için tür
 - `grafik`: yalnız YENİ çizilmiş özel grafik (sahne resmi, çerçeve/panel dokusu, ikon, portre, amblem vb.) ile giderilebilir; mevcut varlık yetersiz/eksik.
 - `yerlesim`: CSS/DOM/kod ile giderilebilir (konum, boyut, hizalama, taşma, çakışma, katman, yazı boyutu/kontrast, eksik öğe yerleşimi, yanlış durum).
