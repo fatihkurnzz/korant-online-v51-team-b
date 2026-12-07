@@ -207,3 +207,12 @@ Batu için kaynak alım sırası:
 5. Alım sonucunu kendi dalındaki devam kaydına ZIP hash'i, uygulanan/uygulanmayan yamalar, aday SHA ve açık kusurlarla ekle. Drive erişimi başarısızsa somut hata kaydet; yalnız bağımlı iş açık kalsın. Rutin ara kullanıcı onayı isteme.
 
 Bu kayıt önceki Neon ortam hazırlığı teslimini tamamlayan yeni kaynak teslimidir; eski raporları silmez. Ürün kodu, Opus/Batu aktif çalışma dalları ve kabul eşikleri bu yönetim ekiyle değiştirilmemiştir. Bu belgenin yayınlanması Batu'nun onu okuduğu veya entegrasyona başladığı anlamına gelmez.
+
+
+### 15.1. Hedefli altyapı düzeltme eki ve alım izleme (07.12.2026)
+
+Asıl §15 paketi ve hash'i değişmedi. Aynı mevcut Drive proje klasörüne `KORANT_V51_GPT_NEON_TEKNIK_DUZELTME_EKI.zip` (11688 bayt, SHA-256 `930c0ea154952a07e0155d4446402d31a3edc1e29e469ab7eaddfa9e1672a845`) eklendi. Kaynak alımında mevcut klasörden bu adı bul; ekin manifesti ve 00_BASLA.md'sini doğrula. 05 (Neon 03 sonrası defter koşucusu) ve 06 (rota/özet doğrulayıcısı) yamaları için doğrulanmış izole öncül dosyalarda git apply --check ve 33+9 hedefli yerel test geçti. Bu tam ürün veya H1 kabulü değildir. Yapılmış düzeltmeler tekrarlanmaz; Batu kendi güncel adayında semantik uyum ve ilgili zorunlu doğrulamayı üstlenir. Ek dosya erişilemezse asıl teslimdeki açıkları yetkili adayında giderir; bağımsız işler durmaz.
+
+[Alım ve risk takip kaydı #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3) yalnız mevcut §15 ve B2 2.1–2.6 işlerinin izlenmesidir. Yeni faz/kapı, görev dağılımı, ara kullanıcı onayı veya yeni ürün yetkisi yok. Batu'nun gerçek makbuzu, yerel-uzak Git uzlaştırması (gerektiğinde), §14 ortak motor arayüz kaydı, kalıcı B5/B6-Ara kaynak/Yapıt geri yükleme kanıtı ve ayrı gizli kabul muhafızı doğrulaması burada izlenir. Gizli tohum veya kanıtı açık issue'ya yazma. Eski yönetim kopyalarıyla yeni kaynak alım kaydı arasındaki fark yalnız bu ekteki teslim takibidir; güncel uzak kayıt esas, ürün tabanı aynı. Asıl paket ve yeni ek GitHub'a kopyalanmadı; mevcut Drive paylaşım izinleri değiştirilmedi. Klasörde mevcut bağlantıyla okuma izni olduğundan kesin özel erişim iddiası yapılmaz; yeni paylaşım yetkisi verilmez.
+
+Bu ek aktif geliştirici dallarına yazmaz. Gerçek alım, tam entegrasyon, ürün PASS veya bağımsız kabul iddiası değildir.
