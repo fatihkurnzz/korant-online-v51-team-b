@@ -1,0 +1,24 @@
+{
+ "sema": "korant-h1-gizli/1",
+ "aday_manifest_sha256": "b0b5f4d220736fd88f0bf331cd834475c5ebdaf50741337a218516f2eb8e5f5d",
+ "ekonomi_tohumlari": [
+  510000001,
+  512000001,
+  514000001,
+  516000001,
+  518000001,
+  520000001,
+  522000001,
+  524000001,
+  526000001,
+  528000001,
+  530000001,
+  532000001,
+  534000001,
+  536000001,
+  538000001,
+  540000001
+ ],
+ "baskin_tohumu": 545000001,
+ "not": "Batu B2 H1 N=64 açık prova (açık geliştirici tohumları; kabul kanıtı değil)"
+}

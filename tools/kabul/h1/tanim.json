@@ -4,7 +4,8 @@
  "dayanak": [
   "docs/B_KOORDINASYON/B2_KOZ_URUN_KARARI_H1.md (H1 = 0,30; Kapı 1; §3 16×64)",
   "docs/B_KOORDINASYON/B2_KARAR_REV02.md §5 (12 zorunlu düzeltme)",
-  "test/pve/b2_h1_gates.py raid() (blok ortalaması, Student-t, 3 × ortalama ödeme)"
+  "test/pve/b2_h1_gates.py raid() (blok ortalaması, Student-t, 3 × ortalama ödeme)",
+  "docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md §11.3 (07.12.2026 bağlayıcı karar: resmî snapshot_savas = 64, günlük hak 3)"
  ],
  "bloklar": 16,
  "uzmanliklar": [
@@ -90,9 +91,16 @@
   "xp_toleransi": 1
  },
  "snapshot_savas": {
-  "resmi": null,
-  "durum": "KARAR_BEKLIYOR",
-  "gerekce": "Resmî kayıtlarda kesin değer yok: B2_KOZ_URUN_KARARI_H1.md ve NI-2 belgesi yazmıyor; koşucu varsayılanı 64, Codex H1 geliştirici koşusu 8, oyunda günlük hak 3. REV02 §5.4 gereği değer kendiliğinden seçilmez; bağımsız kabul kipi bu alan dolmadan başlamaz (fail-closed). Açık prova (yalnız altyapı provası) koşucu varsayılanı 64 ile koşulur; prova sonuçları parametre seçimi için çözümlenmez.",
+  "resmi": 64,
+  "durum": "KARAR_KESIN",
+  "karar": {
+   "tarih": "2026-12-07",
+   "kaynak": "docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md §11.3 (kullanıcının karar yetkisi devriyle GPT 6.2; §4 'H1 snapshot — KARAR KAPALI')",
+   "hukum": "Resmî snapshot başına savaş sayısı 64. Günlük oyun hakkı 3, harcanabilir gerçekleşen Köz ilk üç savaş, 18 baskın günü, 1.024 yörünge, 16 blok, Student-t (15 sd) %95 GA ve [0,285; 0,315] bandı DEĞİŞMEZ.",
+   "dayanak": "Beklenen kişisel katkı ortalamasını düşük koşullu MC varyansıyla kestirmek; Köz geri beslemesi yok (kanit_fable2/h1/SNAPSHOT_VARSAYIM_VE_KOZ_GERIBESLEME.md). 3/8/64 için prova sonuçlarına göre seçim yapılmadı. S1 ya da başka kaynak değişikliğinde varsayım yeniden doğrulanır.",
+   "uygulama": "tanım resmi=64; koşucu (h1_kos.py snapshot_denetimi) ve doğrulayıcı (h1_dogrula.py snapshot_beklenen) kabulde resmi, açık provada resmi (yoksa prova_degeri) ile bağlar; resmi≠prova_degeri tanım tutarsızlığı RET."
+  },
+  "gerekce": "Tarihsel: resmî=null / KARAR_BEKLIYOR idi (adaylar 3, 8, 64; koşucu varsayılanı 64, Codex geliştirici koşusu 8, günlük hak 3). 07.12.2026 §11.3 kararıyla 64 resmîleşti. Bu değer kabul kipini kendiliğinden başlatmaz: taahhüt kaydı, ortak örneklem bildirimi, tohum ayrıklığı, salt okunur kaynak ve git dışı çıktı şartları (muhafız) sürer; muhafız yokken kabul BLOCKED.",
   "adaylar": [
    3,
    8,

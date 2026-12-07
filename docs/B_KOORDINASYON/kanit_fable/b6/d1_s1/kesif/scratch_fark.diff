@@ -1,0 +1,21 @@
+--- oyun-son/shared/battle.js	2026-12-07 14:59:30.754367040 +0000
++++ /tmp/claude-0/s/353143847047/scratchpad/kesif/oyun-son/shared/battle.js	2026-12-07 16:37:27.380464671 +0000
+@@ -1184,7 +1184,7 @@
+     if (cut > 0 && u.mods.cutIgnore) cut *= 1 - u.mods.cutIgnore; // saldıranın pasifi hedefin katsayısını kısmen yok sayar
+     if (cut > 0) dmg *= 1 - cut;
+     dmg *= 1 - t.mods.dr;
+-    if (u.enrage) dmg *= 1 + 0.5 * u.enrage;
++    if (u.enrage) { const K = globalThis.__S1K || {}; dmg *= 1 + (K.step ?? 0.5) * Math.min(u.enrage, K.cap ?? Infinity); } // KEŞİF (scratch)
+     dmg = Math.max(1, Math.round(dmg));
+     let mit = 0; // v91 katkı kaydı (this.kz): etkin savunma etkileri olmasaydı gelecek fazladan hasar (karşı-olgusal; pasif savunma ve kalkan hariç)
+     if (this.kz && t.side === 'A') {
+--- oyun-son/shared/skills.js	2026-12-06 16:59:36.741090574 +0000
++++ /tmp/claude-0/s/353143847047/scratchpad/kesif/oyun-son/shared/skills.js	2026-12-07 16:40:32.462490785 +0000
+@@ -320,6 +320,7 @@
+ add('x_hex', { name: 'Bataklık Bedduası', type: 'active', target: 'enemy', cd: 4, anim: 'bolt', sc: 'mag', fx: [d(0.9), st('poison', 2, 0.8)] });
+ add('x_mend', { name: 'Çamur Merhemi', type: 'active', target: 'ally', cd: 4, anim: 'heal', sc: 'mag', fx: [heal(1.8)] });
+ add('x_smash', { name: 'Ezici Darbe', type: 'active', target: 'enemy', cd: 3, anim: 'melee', sc: 'atk', fx: [d(1.7)] });
++add('x_kulcekic', { name: 'Kül Çekici (KEŞİF)', type: 'active', target: 'enemy', cd: (globalThis.__S1H?.cd ?? 6), anim: 'melee', sc: 'atk', fx: [d(globalThis.__S1H?.m ?? 2.5)] }); // KEŞİF scratch
+ add('x_quake', { name: 'Yer Sarsıntısı', type: 'active', target: 'enemies', cd: 4, anim: 'stomp', sc: 'atk', fx: [d(0.75), st('stun', 1, 0.15)] });
+ add('x_guard', { name: 'Kemik Siperi', type: 'active', target: 'self', cd: 4, anim: 'buff', sc: 'atk', fx: [st('defUp', 2, 1, 'self')] });
+ add('x_howl', { name: 'Akın Çığlığı', type: 'active', target: 'allies', cd: 5, anim: 'buff', sc: 'atk', fx: [st('atkUp', 2)] });

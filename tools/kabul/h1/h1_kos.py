@@ -176,6 +176,24 @@ def girdiler_oku(a, tanim, tanim_sha, cikti):
     return birlesik, {'manifest': (m_bayt, m_sha), 'paket': (g_bayt, g_sha), 'kayit': (k_bayt, k_sha)}
 
 
+def snapshot_denetimi(tanim, kip, n):
+    """Snapshot başına savaş sayısının tanıma bağı (§11.3: resmî 64; günlük hak 3 ayrı kavramdır).
+    bagimsiz_kabul: resmî değer dolu ve girdi = resmî; acik_prova: girdi = resmî (resmî yoksa tarihsel prova_degeri);
+    resmî ile prova_degeri ayrışırsa tanım tutarsız (RET). gelistirici serbest (3–1024 manifestte denetlenir)."""
+    s = tanim['snapshot_savas']
+    resmi, prova = s.get('resmi'), s.get('prova_degeri')
+    if resmi is not None and (type(resmi) is not int or resmi < tanim['baskin']['gunluk_hak']):
+        raise Ret(f'tanım: snapshot_savas.resmi geçersiz ({resmi})')
+    if resmi is not None and prova != resmi:
+        raise Ret(f'tanım tutarsız: snapshot_savas.resmi ({resmi}) ≠ prova_degeri ({prova})')
+    if kip == 'bagimsiz_kabul' and (resmi is None or n != resmi):
+        raise Ret(f'snapshot başına savaş sayısı resmî tanımla bağlı değil (resmî: {resmi}, girdi: {n}; durum {s.get("durum")})')
+    if kip == 'acik_prova' and n != (prova if resmi is None else resmi):
+        raise Ret(f'açık prova resmî/dondurulmuş prova değeriyle koşulur (tanim.json snapshot_savas; beklenen '
+                  f'{prova if resmi is None else resmi}, girdi {n})')
+    return resmi
+
+
 def tohum_denetimi(girdi, kip):
     """R28/R29/H1/Köz ayrıklığı ve kullanılmış tohumlarla çakışma (holdout_on_kontrol mantığı). Kabulde her bulgu RET."""
     sys.path.insert(0, str(DEPO / 'tools/kabul'))
@@ -361,12 +379,7 @@ def main(argv=None):
         tanim_bayt = (DEPO / 'tools/kabul/h1/tanim.json').read_bytes()
         tanim, tanim_sha = json.loads(tanim_bayt), sha_bayt(tanim_bayt)
         girdi, katman = girdiler_oku(a, tanim, tanim_sha, cikti)
-        resmi = tanim['snapshot_savas']['resmi']
-        if a.kip == 'bagimsiz_kabul' and (resmi is None or girdi['snapshot_savas'] != resmi):
-            raise Ret(f'snapshot başına savaş sayısı resmî tanımla bağlı değil (resmî: {resmi}, girdi: '
-                      f'{girdi["snapshot_savas"]}; durum {tanim["snapshot_savas"]["durum"]})')
-        if a.kip == 'acik_prova' and girdi['snapshot_savas'] != tanim['snapshot_savas']['prova_degeri']:
-            raise Ret('açık prova dondurulmuş prova değeriyle koşulur (tanim.json snapshot_savas.prova_degeri)')
+        snapshot_denetimi(tanim, a.kip, girdi['snapshot_savas'])
         node = a.node or shutil.which('node')
         if not node:
             raise Ret('Node.js 22 gerekli')

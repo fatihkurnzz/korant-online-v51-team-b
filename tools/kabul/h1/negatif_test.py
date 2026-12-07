@@ -236,9 +236,22 @@ def main():
             kip='bagimsiz_kabul', icerik='aday kaynak ağacının içinde')
     finally:
         ky6.unlink()
-    # geçerli kayıt + bütün bağlar: kabul yine de resmî snapshot değeri yokken BAŞLAMAZ (fail-closed); kayıt denetiminden geçtiği kanıtlanır
-    ret('gecerli_kayit_resmi_snapshot_yok', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky), '--taahhut-kaydi-sha', ksha,
+    # geçerli kayıt + bütün bağlar: snapshot resmî değerden (64) farklıysa kabul BAŞLAMAZ; kayıt denetiminden geçtiği kanıtlanır
+    ret('gecerli_kayit_resmi_disi_snapshot', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky), '--taahhut-kaydi-sha', ksha,
         kip='bagimsiz_kabul', icerik='resmî tanımla bağlı değil')
+    # §11.3: resmî 64 ile kurulmuş geçerli kayıt snapshot kapısını GEÇER ama muhafız şartları (temiz/salt okunur aday, ortak
+    # örneklem ve tohum ayrıklığı) olmadan kabul yine BAŞLAMAZ (BLOCKED); hiçbir yörünge koşulmaz
+    gk64 = yaz(W / 'g_kk64.json', girdi('bagimsiz_kabul', n=tanim['snapshot_savas']['resmi'], ortak_ornekler={'r28_seed': 1, 'r29_seed': 2}))
+    ky64, ksha64 = kayit_yaz(kd_dis / 'kayit64.json', gk64)
+    rc, son = kos(W / 'ret_kabul_resmi64_muhafizsiz', gk64, '--taahhut', sha_dosya(gk64), '--taahhut-kaydi', str(ky64),
+                  '--taahhut-kaydi-sha', ksha64, kip='bagimsiz_kabul')
+    neden = son.get('neden', '')
+    kaydet('kabul_resmi64_snapshot_gecer_muhafizsiz_ret', 'RET',
+           'RET' if rc == h1_kos.KAPAT and son.get('durum') == 'RET' and 'resmî tanımla' not in neden
+           and any(x in neden for x in ('temiz değil', 'salt okunur', 'git deposunun', 'tohum denetimi')) else f'rc={rc}', neden)
+    kaydet('kabul_resmi64_muhafizsiz_yorunge_yok', True,
+           not (W / 'ret_kabul_resmi64_muhafizsiz' / 'yorunge').exists()
+           or not any((W / 'ret_kabul_resmi64_muhafizsiz' / 'yorunge').iterdir()))
     # döngü yokluğu: kayıt ve paket değişince tanım, koşucu kimliği, etkin girdi özeti ve aday commit'i aynı kalır
     once = (sha_dosya(H1 / 'tanim.json'), kosucu_kimligi(DEPO), sha_bayt(kanonik(etkin_girdiler(DEPO))),
             subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=DEPO, text=True))
@@ -309,10 +322,38 @@ def main():
             kaydet(ad, 'RET', 'GECTI')
         except h1_kos.Ret as hata:
             kaydet(ad, 'RET', 'RET' if icerik in str(hata) else f'RET(baska): {hata}', hata)
-    # resmî snapshot değeri yokken kabul başlamaz (koşucu ana akışı)
-    kaydet('kabul_resmi_snapshot_yok', 'RET',
-           'RET' if tanim['snapshot_savas']['resmi'] is None and tanim['snapshot_savas']['durum'] == 'KARAR_BEKLIYOR'
-           else 'TANIM_DOLU')
+    # §11.3 tanım içeriği: resmî 64, karar kesin, günlük hak 3, 16 blok × 64 = 1.024 yörünge, GA bandı ve 15 sd değişmedi
+    s_t = tanim['snapshot_savas']
+    kaydet('tanim_resmi_snapshot_64', True, s_t['resmi'] == 64 and s_t['prova_degeri'] == 64 and s_t['durum'] == 'KARAR_KESIN'
+           and tanim['baskin']['gunluk_hak'] == 3 and tanim['bloklar'] == 16 and len(h1_kos.yorungeler(tanim)) == 1024
+           and tanim['olcut']['kapi1_bandi'] == [0.285, 0.315] and 't(0,975; 15)' in tanim['olcut']['guven']
+           and len(tanim['baskin']['beklenen_baskin_gunleri']) == 18, s_t)
+    # snapshot bağı birim testleri (koşucu snapshot_denetimi + bağımsız doğrulayıcı snapshot_beklenen; tanım varyantları)
+    def t_var(**d):
+        t2 = copy.deepcopy(tanim)
+        t2['snapshot_savas'].update(d)
+        return t2
+    null_t = t_var(resmi=None, durum='KARAR_BEKLIYOR')
+    for ad, tt, kip_s, n, beklenen, icerik in (
+            ('snap_kabul_resmi_null_ret', null_t, 'bagimsiz_kabul', 64, 'RET', 'resmî tanımla'),
+            ('snap_kabul_resmi_disi_ret', tanim, 'bagimsiz_kabul', 8, 'RET', 'resmî tanımla'),
+            ('snap_kabul_3_ret', tanim, 'bagimsiz_kabul', 3, 'RET', 'resmî tanımla'),
+            ('snap_kabul_64_gecer', tanim, 'bagimsiz_kabul', 64, 'GECTI', ''),
+            ('snap_prova_64_gecer', tanim, 'acik_prova', 64, 'GECTI', ''),
+            ('snap_prova_8_ret', tanim, 'acik_prova', 8, 'RET', 'prova değeriyle'),
+            ('snap_prova_null_tarihsel_64_gecer', null_t, 'acik_prova', 64, 'GECTI', ''),
+            ('snap_tanim_tutarsiz_ret', t_var(prova_degeri=8), 'acik_prova', 8, 'RET', 'tutarsız'),
+            ('snap_tanim_resmi_gunluk_haktan_kucuk_ret', t_var(resmi=2, prova_degeri=2), 'bagimsiz_kabul', 2, 'RET', 'geçersiz'),
+            ('snap_gelistirici_serbest', tanim, 'gelistirici', 8, 'GECTI', '')):
+        try:
+            h1_kos.snapshot_denetimi(tt, kip_s, n)
+            g_kos = 'GECTI'
+        except h1_kos.Ret as hata:
+            g_kos = 'RET' if icerik in str(hata) else f'RET(baska): {hata}'
+        bn, th = h1_dogrula.snapshot_beklenen(tt, kip_s)
+        g_dog = ('RET' if th or (kip_s == 'bagimsiz_kabul' and (bn is None or n != bn)) or (kip_s == 'acik_prova' and n != bn)
+                 else 'GECTI')
+        kaydet(ad, beklenen + '/' + beklenen, g_kos + '/' + g_dog)
 
     # --- 3. üretim sırasında: eksik savaş, yutulmuş istisna, çıkış kodu
     for kip_s, ad in (('eksik_savas', 'uretimde_eksik_savas'), ('yutulmus', 'uretimde_yutulmus_istisna'),

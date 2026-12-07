@@ -83,6 +83,22 @@ def takvim(tanim):
             if (bas + timedelta(days=d - 1, hours=19)).astimezone(timezone(timedelta(hours=3))).weekday() >= 5]
 
 
+def snapshot_beklenen(tanim, kip):
+    """Koşucudan bağımsız: kipe göre beklenen snapshot başına savaş sayısı ve tanım tutarlılığı (§11.3 resmî 64).
+    Döner (beklenen N ya da None, tanım hatası ya da None). Kabulde resmî zorunlu; açık provada resmî, yoksa prova_degeri."""
+    s = tanim['snapshot_savas']
+    resmi, prova = s.get('resmi'), s.get('prova_degeri')
+    if resmi is not None and (type(resmi) is not int or resmi < tanim['baskin']['gunluk_hak']):
+        return None, f'snapshot_savas.resmi geçersiz ({resmi})'
+    if resmi is not None and prova != resmi:
+        return None, f'snapshot_savas.resmi ({resmi}) ≠ prova_degeri ({prova})'
+    if kip == 'bagimsiz_kabul':
+        return resmi, None
+    if kip == 'acik_prova':
+        return (prova if resmi is None else resmi), None
+    return None, None
+
+
 def beklenen_yorungeler(tanim):
     cikti = []
     for blok in range(tanim['bloklar']):
@@ -169,6 +185,8 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
           'gizli paket başka bir aday manifestine bağlı')
     N = kosu['snapshot_savas']
     resmi = tanim['snapshot_savas']['resmi']
+    beklenen_n, tanim_hatasi = snapshot_beklenen(tanim, kip)
+    D.bak(tanim_hatasi is None, f'tanım: {tanim_hatasi}')
     if kip == 'bagimsiz_kabul':
         D.bak(resmi is not None and N == resmi, f'snapshot savaş sayısı resmî tanımla uyuşmuyor ({N} ↔ {resmi})')
         # katman 4: aday dışı taahhüt kaydı (açık kopya koşu dizininde)
@@ -178,7 +196,7 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
             D.bak(len(es) == 1 and es[0].get('aday_manifest_sha256') == kosu['aday_manifest_sha256'] and es[0].get('yetkili'),
                   'taahhüt kayıtta tek ve bu aday manifesti için değil')
     elif kip == 'acik_prova':
-        D.bak(N == tanim['snapshot_savas']['prova_degeri'], 'açık prova dondurulmuş prova değeriyle koşulmamış')
+        D.bak(N == beklenen_n, f'açık prova resmî/dondurulmuş prova değeriyle koşulmamış ({N} ↔ {beklenen_n})')
     D.bak(type(N) is int and N >= tanim['baskin']['gunluk_hak'], 'snapshot savaş sayısı günlük haktan küçük')
     # Örs tavanı ve ödeme sabitleri: dondurulmuş ağaçtan veri olarak
     veri = json.loads(subprocess.check_output(['node', '--experimental-default-type=module',
