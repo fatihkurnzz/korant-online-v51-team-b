@@ -1585,3 +1585,12 @@ html[data-faction][data-faction][data-faction][data-faction][data-faction] #win 
 html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before { background-image: var(--amb-ocak) !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before { width: 70px !important; height: 70px !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd { z-index: 1 !important; }
+/* B3 T8 ortak (A-7): PVE_Dunya_Baskini 667 EN — üçüncü kademenin son satırı ("5 Tempering Ember") yapışkan eylem satırının (.bk-alt) altında
+   kalıyordu (kademe kutuları 16 px uzun). Yalnız EN dar ekran: kademe yüzdesi kutunun sağ üst köşesine (ilk ödül satırının yanına) alınır,
+   en çok ödüllü üçüncü kademe biraz genişler. Metin gizlenmez/küçültülmez. */
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers { grid-template-columns: 32fr 32fr 36fr !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div > b { position: absolute !important; top: 1px; right: 3px; z-index: 1; line-height: 18px !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i:first-child { margin-right: 30px !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div:last-child .bk-od > i:first-child { margin-right: 40px !important; }
+/* B3 T8 ortak (ölçüm): VS "Karakter/Character" 880'de 81×40 ölçüldü (olce.js) → 880'de de 44 px yükseklik, üst boşluk 0 (alt kenar aynı yerde) */
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr { min-height: 44px !important; height: 44px !important; margin-top: 0 !important; }

@@ -342,7 +342,7 @@ const dayLeft = ms => (ms >= 86400000 ? `${Math.floor(ms / 86400000)}g ${Math.fl
 const TAGS = {
   server: serverTag,
   clock: serverClock,
-  ach: () => { const held = ACH.reduce((a, A) => a + achHeld(S, A.id), 0), all = ACH.reduce((a, A) => a + A.tiers.length, 0); return `${held}/${all} Kademe · +${pct(achBonus(S).pct.atk)} Güç`; },
+  ach: () => { const held = ACH.reduce((a, A) => a + achHeld(S, A.id), 0), all = ACH.reduce((a, A) => a + A.tiers.length, 0); return `${held}/${all} Kademe · +${pct(achBonus(S).pct.atk)} Saldırı`; }, // NI-3: oran saldırı bonusudur (ACH_STAT.atk); Can/Savunma pencere içi bonus satırında
   codex: () => `${Object.keys(MOBS).length} Yaratık · ${fmt(allBases().reduce((a, b) => a + (itemBase(b).unique ? 1 : 2), 0))} Eşya`, // ui-esya.js ENTRY_COUNT ile aynı sayım
   yemin: w => { const D = w?.data?.war; if (!D?.now) return ''; const h = D.holder ? FACTIONS[D.holder]?.name : null; return `${WAR_BONUS.name}: ${h || 'yok'} · ${fmt(D.now.ocak)} – ${fmt(D.now.sancak)}`; },
   otag: w => { const e = w?.data?.v?.endsAt; return e ? `${SERVER.name} · Seçime ${dayLeft(Math.max(0, e - now()))}` : ''; },

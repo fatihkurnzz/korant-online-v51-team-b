@@ -169,17 +169,32 @@ function savasSeritKonum(el) {
 function seritSiradaki() {
   if (seritAktif || !seritKuyruk.length) return;
   const { ust, alt, tur } = seritKuyruk.shift();
+  if (darPencere()) { seritKuyruk.unshift({ ust, alt, tur }); return; } // pencere kapanınca (aşağıdaki gözlemci)
   seritAktif = true;
   const sonucta = !!document.querySelector('.p25bres');
   const savasta = !sonucta && document.getElementById('battleUI')?.hidden === false;
   const pencerede = !sonucta && !savasta && !!document.querySelector('#win:not([hidden])');
   const d = document.createElement('div'); d.className = 'p33-serit ' + tur + (sonucta ? ' savas-altta' : savasta ? ' savas-ici' : pencerede ? ' pencere-altta' : ''); d.setAttribute('role', 'status');
   d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = ust; d.lastChild.textContent = alt;
+  d._v = { ust, alt, tur };
   if (savasta) savasSeritKonum(d);
   seritEl = d;
   document.body.appendChild(d);
   if (tur === 'seviye') fxOynat(d, 'seviye', { boyut: 150 }); else if (tur === 'sandik') fxOynat(d, 'cark', { boyut: 130 });
   seritTimer = setTimeout(() => { d.remove(); if (seritEl === d) seritEl = null; seritTimer = null; seritAktif = false; seritSiradaki(); }, 2400);
+}
+// B3 T8 ortak: dar ekranda (667×375) açık pencere ekranı kaplar; alt bant şeridi pencere içeriğinin (VS, Kristal Nöbeti alt satırı) üstüne
+// biniyordu → dar ekranda açık pencere varken şerit bekler, pencere kapanınca gösterilir (kaybolmaz). Geniş ekran ve savaş düzeni aynı.
+const darPencere = () => root.classList.contains('narrow') && !document.querySelector('.p25bres') && document.getElementById('battleUI')?.hidden !== false && !!document.querySelector('#win:not([hidden])');
+{
+  const w = document.getElementById('win');
+  const denetle = () => {
+    if (!w || w.hidden) { seritSiradaki(); return; }
+    const d = seritEl;
+    if (d && seritAktif && d._v && darPencere() && !d.matches('.savas-altta, .savas-ici')) { clearTimeout(seritTimer); seritTimer = null; seritKuyruk.unshift(d._v); d.remove(); seritEl = null; seritAktif = false; }
+  };
+  if (w) new MutationObserver(denetle).observe(w, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(denetle).observe(root, { attributes: true, attributeFilter: ['class'] }); // dar ⇄ geniş geçişi (orient.js 'narrow')
 }
 function serit(ust, alt, tur) { // seviye / başarım şeridi: sırayla 2,4 sn, birbirini ve işlem sonucunu örtmez (savaş sonuç: sol üst köşe Y2; açık pencere: alt bant Y3)
   seritKuyruk.push({ ust, alt, tur });

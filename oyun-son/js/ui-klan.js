@@ -9,6 +9,7 @@ import { CLAN, FACTIONS, dayKey } from '../shared/content.js';
 import { CLAN_LEVELS, CLAN_MAX_LEVEL, CLAN_DONATE, CLAN_XP, NISAN, RANKS, RANK_KEYS, PERMS, can, SUCCESSION_DAYS, CLAN_QUESTS, CLAN_SHOP, HUNT_DIFF, HUNT_CHESTS, huntRankReward, donateCap,
   BANNER_PAIRS, CAPE_COLORS, EMBLEMS, EMBLEM_KEYS, CAPE_STEPS, capeStep, capeOf, HQ_FAC, HQ_KEYS, HQ_MAX, hqLvl, hqCost, hqTime } from '../shared/clan.js';
 import { ri } from './icons.js';
+import { SAFE_PLUS } from '../shared/items.js';
 import { bannerSvg, emblemSvg, capeSvg } from './banner.js';
 import { icmArma } from './ic-mekan.js';
 import { hisarTab, HISAR_BAN } from './ui-hisar.js';
@@ -204,12 +205,14 @@ function quests(D) {
 ACT.klQuest = async d => { const r = await run('clan.quest', { id: d.id }); if (r) { lootToast(r.loot); reload(); } };
 
 // ---------- Oba Dükkânı ----------
+// Muska kuralı (game.js: +5 ve altında Muska reddedilir): shared/clan.js açıklamasında koşul yok → ekranda koşullu metin (EN: en-content.js)
+const MUSKA_DESC = `Örste +${SAFE_PLUS + 1} ve üstünde seviye kaybını önler`;
 function shop(D) {
   const C = D.clan, bought = S.weekly.cshop || {};
   return `<div class="row">${resTile('nisan')}<div class="grow"><b>${NISAN.name}: ${fmt(S.nisan || 0)}</b><br><span class="mut">Bağış (${NISAN.donatePer} akçe = 1), Oba Avı saldırısı (+${NISAN.hunt}), kuşatma saldırısı (+${NISAN.siege}), klan görevleri ve av sıralaması kazandırır. Sınırlar haftalıktır.</span></div></div>
     <div class="cards kl-shop">${CLAN_SHOP.map(it => {
       const n = bought[it.id] || 0, lock = C.lvl < it.lvl, ok = !lock && n < it.max && (S.nisan || 0) >= it.cost;
-      return `<div class="card ${lock ? 'soon' : ''}">${resTile(lootKind(it.give))}<b>${it.name}</b><span class="mut">${it.desc || '&nbsp;'}</span>
+      return `<div class="card ${lock ? 'soon' : ''}">${resTile(lootKind(it.give))}<b>${it.name}</b><span class="mut">${it.id === 'muska' ? MUSKA_DESC : it.desc || '&nbsp;'}</span>
         <span class="chip cnt">${lock ? `${ri('lock')} Klan Sv. ${it.lvl}` : `Bu hafta ${n}/${it.max}`}</span>
         <button class="btn sm ${ok ? 'green' : ''}" data-a="klBuy" data-id="${it.id}" ${ok ? '' : 'disabled'}>${ri('nisan')} ${it.cost}</button></div>`;
     }).join('')}</div>`;

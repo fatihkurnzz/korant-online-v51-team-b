@@ -33,14 +33,14 @@ const OUT = {
   ok: r => `Başarılı! Eşya +${r.plus} oldu.`,
   fail: r => `Başarısız. Eşyan +${loc(r.plus)} duruyor; yalnızca taş ve akçe gitti.`,
   drop: r => `Başarısız: eşya +${r.from} seviyesinden +${dat(r.plus)} düştü.`,
-  break: r => `Kırılma! Eşya +${r.from} seviyesinden +${dat(r.plus)} döndü.`,
+  break: r => OUT.drop(r), // NI-3 #7: sunucu ayrı kırılma üretmez (UP_BREAK hep 0); eski "+5'e döndü" kuralı metinden kalktı
   safe: r => `Başarısız, ama Uğur Muskası korudu: eşyan +${loc(r.plus)} kaldı.`,
 };
 const OUT_ICON = { ok: 'forge', fail: 'shatter', drop: 'shatter', break: 'shatter', safe: 'charm' };
 function oddsHtml(it, f) {
   const fog = fogNow(now()), o = upOdds(it, { ...f, fog }), p = it.p; // sisli havada başarı şansı artar (realm.js; sunucu da aynı tabloyu kullanır)
   const cell = (cls, v, name, note) => v > 0 ? `<div class="od ${cls}" style="flex-grow:${Math.max(0.1, v)}"><b>${pct(v)}</b><small>${name}</small><em>${note}</em></div>` : '';
-  return `<div class="odds">${cell('ok', o.ok, 'Başarı', `+${p + 1} olur`)}${cell(o.safe ? 'safe' : 'stay', o.stay, o.safe ? 'Korunur' : 'Başarısız', `+${loc(p)} kalır`)}${cell('drop', o.drop, 'Seviye kaybı', `+${dat(Math.max(SAFE_PLUS, p - 1))} düşer`)}${cell('brk', o.brk, 'Kırılma', `+${dat(SAFE_PLUS)} döner`)}</div>${fog && o.ok > upOdds(it, f).ok ? `<p class="fogn">Sisli hava: başarı şansı ${pct(upOdds(it, f).ok)} yerine ${pct(o.ok)}.</p>` : ''}`;
+  return `<div class="odds">${cell('ok', o.ok, 'Başarı', `+${p + 1} olur`)}${cell(o.safe ? 'safe' : 'stay', o.stay, o.safe ? 'Korunur' : 'Başarısız', `+${loc(p)} kalır`)}${cell('drop', o.drop, 'Seviye kaybı', `+${dat(Math.max(SAFE_PLUS, p - 1))} düşer`)}</div>${fog && o.ok > upOdds(it, f).ok ? `<p class="fogn">Sisli hava: başarı şansı ${pct(upOdds(it, f).ok)} yerine ${pct(o.ok)}.</p>` : ''}`;
 }
 
 

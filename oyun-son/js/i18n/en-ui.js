@@ -1489,7 +1489,6 @@ export const EN_UI = {
   'Başarılı! Eşya +{0} oldu.': 'Success! The item is now +{0}.',
   'Başarısız. Eşyan +{0} duruyor; yalnızca taş ve akçe gitti.': 'Failed. Your item stays at +{0}; only the stone and Akçe were spent.',
   'Başarısız: eşya +{0} seviyesinden +{1} düştü.': 'Failed: the item dropped from +{0} to +{1}.',
-  'Kırılma! Eşya +{0} seviyesinden +{1} döndü.': 'Shattered! The item went from +{0} back to +{1}.',
   'Başarısız, ama Uğur Muskası korudu: eşyan +{0} kaldı.': 'Failed, but the Lucky Charm protected it: your item stays at +{0}.',
   'Başarı': 'Success',
   'Korunur': 'Protected',
@@ -2655,7 +2654,7 @@ export const EN_UI = {
   ', Eşsiz eşya': ', Unique items',
   'taş ister; su verme de Usta taş ister. (Elinde {0} {1} toz)': 'stones; quenching also needs a Master stone. (You have {0} {1} dust)',
   'Örs sarf malzemeleri': 'Anvil consumables',
-  '+{0} ve üstündeki denemede seviye kaybını önler; her denemede bir tane harcanır. Boss\'lardan, Kervan\'dan ve klan sandığından gelir.': 'Prevents level loss on an attempt at +{0} or above; one is spent per attempt. Comes from bosses, the Caravan and the clan chest.',
+  '+{0} ve üstündeki denemede seviye kaybını önler; her denemede bir tane harcanır. Boss\'lardan, Kervan\'dan, Karaborsa\'dan, Meydan Marketi\'nden, Kader Çarkı\'ndan, klandan ve görev, takvim ödüllerinden gelir.': 'Prevents level loss on an attempt at +{0} or above; one is spent per attempt. Comes from bosses, the Caravan, the Black Market, the Arena Market, the Wheel of Fate, your clan, and quest and calendar rewards.',
   'Bir denemede başarı şansını {0} katına çıkarır. Nadirdir: boss ve kaptanlardan düşer, Akın\'da 500 puanı geçene verilir.': 'Multiplies the success chance of one attempt by {0}. It\'s rare: drops from bosses and captains, and is given to those who pass 500 points in a Raid.',
   'yağmur: +%{0}': 'rain: +{0}%',
   'Madeni büyüt': 'Expand the mine',
@@ -3792,7 +3791,6 @@ export const EN_EXTRA = {
   "♪ Örs: başarılı": "♪ Anvil: success",
   "♪ Örs: başarısız": "♪ Anvil: failure",
   "♪ Örs: seviye düştü": "♪ Anvil: level lost",
-  "♪ Örs: kırıldı": "♪ Anvil: broken",
   "♪ Örs: muska korudu": "♪ Anvil: charm protected",
   "♪ Boss öfkelendi": "♪ Boss enraged",
   "♪ Kuşatma borusu": "♪ Siege horn",
@@ -4108,7 +4106,7 @@ export const EN_EXTRA = {
   "Bir artı düşer{0}": "Drops one plus{0}",
   "+{0} ve altında başarısızlık yalnızca taş ve akçeye mal olur. Başarısızlık +{1} üstündeki eşyayı yalnızca bir artı düşürür; ayrı kırılma yoktur, eşya yok olmaz.": "At +{0} and below, failure only costs stones and akçe. Above +{1}, failure only drops the item by one plus; there is no separate breaking and the item is never destroyed.",
   "Uğur Muskası, +{0} ve üstündeki denemede seviye kaybını önler. Tav Közü başarı şansını ×{1} yapar. Sisli havada başarı şansı ×{2} olur (en çok +%{3} puan).": "A Lucky Charm prevents level loss on attempts at +{0} and above. A Tempering Ember makes the success chance ×{1}. In misty weather the success chance becomes ×{2} (at most +{3} points).",
-  '{0}/{1} Kademe · +{2} Güç': '{0}/{1} tiers · +{2} Power', // B3 T8 G4: Başarımlar başlık etiketi (ui-core.js CTX.ach; "Tier · Strength" yerine)
+  '{0}/{1} Kademe · +{2} Saldırı': '{0}/{1} tiers · +{2} Attack', // B3 T8 G4 + ortak NI-3: Başarımlar başlık etiketi (ui-core.js CTX.ach; oran saldırı bonusudur)
   '{0} bölüm': '{0} section|{0} sections', // B3 T8 G4: Ansiklopedi Rehber sekmesi alt yazısı ("23 episode" yerine)
   // B3 T8 G4 (NI-3): Rehber Örs ve Dünya Baskını Köz maddeleri
   "Artı tavanı +{0}; KO takılarında en çok +{1}, Trol Kralı küpelerinde en çok +{2}.": "The plus cap is +{0}; KO jewelry goes up to +{1}, Troll King earrings up to +{2}.",
@@ -4826,6 +4824,7 @@ export const EN_CTX = {
   // B3 T8 (G3): Profil üst plakası parti gücü (Power; Güç niteliği değil) · Posta ek düğmesi kısa
   'Güç:': [['.pq-rows', 'Power: ']],
   'Ekleri al': [['.mlx-open', 'Claim']],
+  'Kır': [['.gem-card em', 'Break']], // B3 T8 ortak: Kader Çarkı kart eylemi (başka yerde Kır = saç rengi Grizzled)
 };
 
 export const EN_CODES = {

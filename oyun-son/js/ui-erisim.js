@@ -54,7 +54,7 @@ document.addEventListener('change', e => { if (e.target?.dataset?.ae === 'scale'
 
 // ---- Görsel karşılıklar: sesli ipucu çalınca ekranın altında kısa yazı ----
 const CAP = {
-  'anvil.ok': '♪ Örs: başarılı', 'anvil.fail': '♪ Örs: başarısız', 'anvil.drop': '♪ Örs: seviye düştü', 'anvil.break': '♪ Örs: kırıldı', 'anvil.safe': '♪ Örs: muska korudu',
+  'anvil.ok': '♪ Örs: başarılı', 'anvil.fail': '♪ Örs: başarısız', 'anvil.drop': '♪ Örs: seviye düştü', 'anvil.break': '♪ Örs: seviye düştü', 'anvil.safe': '♪ Örs: muska korudu',
   'bt.boss': '♪ Boss geliyor', 'bt.victory': '♪ Zafer', 'bt.defeat': '♪ Yenilgi', 'bt.wave': '♪ Yeni dalga', 'bt.enrage': '♪ Boss öfkelendi',
   'id.plus10': '♪ +10!', 'id.siege': '♪ Kuşatma borusu', 'id.ocak': '♪ Ork davulu', 'id.sancak': '♪ İnsan borusu', 'ann.ping': '♪ Sunucu duyurusu', 'ui.horn': '♪ Boru çaldı',
 };

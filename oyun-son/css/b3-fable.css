@@ -36,6 +36,11 @@ html.v13.amblemli[data-faction="ocak"][data-faction][data-faction] #win:not(.icm
 html.v13.amblemli[data-faction][data-faction][data-faction] #win.win.full:not(.derli):not(.icm-var) .frame > header h2::after { top: -27px !important; width: 24px !important; height: 24px !important; }
 html.v13.amblemli[data-faction="ocak"][data-faction][data-faction] #win:not(.icm-var) .frame > header h2::after { filter: brightness(1.25) drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px rgba(255, 70, 30, .55)); }
 
+/* 4b. B3 T8 ORTAK (G2/G3/G4 isteği) — tam ekran pencerelerde (Yetenek, VS "1. Küçük Bandikut", Meydan, İksir…) V15 tepeliğinin (p35-v15.css §3,
+   176 px) madalyon dairesinin alt ucu başlık yazısının üstüne değiyordu (daire alt ucu ≈ yazı üstü). Tepelik 176 → 150 px ve merkez 3 px yukarı:
+   daire ile yazı arasında ≈ 7 px boşluk kalır; arma aynı dairede, oran aynı (iki halk, 880/667, TR/EN; yazı metni ve plaka değişmez). */
+html.v15-halk.v13.amblemli[data-faction][data-faction][data-faction][data-faction] #win.win.full:not(.derli):not(.icm-var) .frame > header h2::after { --tw: 150px; --dy: 15px; }
+
 /* 5. Tur 4 ORTAK — Kragmir iç paneli: V13 iç kartının (ocak) orta dolgusu arduvaz-lacivert okunuyordu (Çanta, Sıralama, Tüccar,
    Arkadaşlar "iç paneller lacivert/nötr gri"). Kart kenarı (V13 parçası) aynı kalır; yalnız dolgu (fill) yerine kızıl-demir koyu zemin.
    Elentha değişmez. */
@@ -89,10 +94,6 @@ html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win
 html.lang-en[data-faction][data-faction][data-faction][data-faction] #win#win #page > .zsec > .zsec-k > b { white-space: normal !important; line-height: 1.02 !important; letter-spacing: 0 !important; }
 /* PVE_Zindanlar 667: ayrıntı kartı sahne başlığı "Hunter Expedit…" (164 px > 148 px) → 15 → 14 px, harf aralığı 0; yine sığmazsa sarar */
 html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win #page > .zgrid.ztek > .zcard > .zscene > .zname { font-size: 14px !important; letter-spacing: 0 !important; white-space: normal !important; text-overflow: clip !important; line-height: 1.05 !important; }
-/* Başarımlar 880: başlık özeti ("20/119 Tier · +2.5% Strength", 163 px) ACHIEVEMENTS plakasının sağ koluna biniyordu → kutu sağa yaslanır,
-   plakadan sonra başlar ve iki satıra sarar */
-html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: auto !important; width: 128px !important; }
-html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { white-space: normal !important; text-wrap: balance; text-align: right !important; line-height: 1.15 !important; margin-left: auto !important; max-width: 100% !important; }
 /* Ansiklopedi 880: "146 Creatures · 1,247 Items" başlık kutusunda (141 px) üç noktayla kesiliyordu → kutunun sağ boşluğu (36 px, kapatma
    düğmesinden önce) kullanılır, yazı sağa yaslı tek satır */
 html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag { margin-right: 0 !important; }

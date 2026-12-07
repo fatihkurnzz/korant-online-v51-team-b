@@ -1164,3 +1164,7 @@ html.lang-en:not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win[d
 }
 /* 8T-9. MENÜ: kapat düğmesi çerçeve köşesine binmez — çerçevenin iç köşesinde (başlık satırı hizası, 44×44 aynen) */
 html.p23[data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal .box.p23m > .x.x { right: 0 !important; top: 0 !important; left: auto !important; }
+/* B3 T8 ortak (göz denetimi): Başarımlar 880 EN "20/119 tiers · +2.5% Attack" ilk rakamı başlık plakasının sağ kolunun ucuna değiyordu
+   → kutu sağa 12 px (kapatma düğmesine değmez), harf aralığı 0 (yazı küçülmez, kesilmez) */
+html.lang-en:not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { right: 38px !important; }
+html.lang-en:not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { letter-spacing: 0 !important; }

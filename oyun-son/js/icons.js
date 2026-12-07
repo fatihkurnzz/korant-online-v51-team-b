@@ -100,6 +100,7 @@ const RIB = {
   kulce: ['v15', 'ikon-kulce'], nal: ['v15', 'ikon-nal'], ors: ['v15', 'ikon-ors'], sandik7: ['v15', 'ikon-yedinci-gun-sandigi'],
   iksir_can: ['v15', 'ikon-can-iksiri-kaideli'], iksir_mana: ['v15', 'ikon-mana-iksiri-kaideli'],
   akce: ['v13', 'ikon-akce'], gem: ['v13', 'ikon-yakut'], energy: ['v13', 'ikon-enerji'], madalya: ['v13', 'ikon-onur-madalyon'], sandik: ['v13', 'odul-sandigi-kapali'],
+  seal: ['v13', 'tas-yemini-muhur'], // B3 T8 ortak: Mühür Taşı = V13 ek paketindeki boyalı rün mühür taşı (başka yerde kullanılmıyor). Tav Közü (ember) için boyalı karşılık yok: kod simgesi kalır
 };
 /** Büyük ödül simgesinin adresi ('' = yok / hazır değil). */
 // V13 parçası kök öğedeki --v13-<anahtar> değişkeninden okunur (p35-v13.js'i burada içe aktarmak onun yüklenme anını öne alırdı)
