@@ -218,9 +218,9 @@ Asıl §15 paketi ve hash'i değişmedi. Aynı mevcut Drive proje klasörüne `K
 Bu ek aktif geliştirici dallarına yazmaz. Gerçek alım, tam entegrasyon, ürün PASS veya bağımsız kabul iddiası değildir.
 
 
-### 15.2. TEK GÜNCEL TESLİM — REV02 (07.12.2026)
+### 15.2. Tarihsel REV02 teslim — alım engeli nedeniyle §15.3 geçerli
 
-Kullanıcı talimatı: önceki teknik teslim ve hedefli düzeltmeler tek ZIP içinde mevcut teslim noktasına birleştirildi. **§15 ve §15.1'deki iki ayrı indirme yerine yalnız aşağıdaki REV02 ZIP'i al.** Önceki dosyalar ve hash'ler tarihsel kanıt olarak korunmuştur; ayrı Git kaynak dalı, ek kaynak cherry-pick veya ikinci teslim alma işi yok.
+Kullanıcı talimatı: önceki teknik teslim ve hedefli düzeltmeler tek ZIP içinde mevcut teslim noktasına birleştirildi. **Bu REV02 alım denemesi artık tarihsel; §15.3 uygulanır.** Önceki dosyalar ve hash'ler tarihsel kanıt olarak korunmuştur; ayrı Git kaynak dalı, ek kaynak cherry-pick veya ikinci teslim alma işi yok.
 
 - Dosya: `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV02.zip`
 - Drive: https://drive.google.com/file/d/1fUkXt0BoKWlCtbz2xDKxTSdf3adzFtrS/view
@@ -229,3 +229,14 @@ Kullanıcı talimatı: önceki teknik teslim ve hedefli düzeltmeler tek ZIP iç
 - Kök `00_BASLA.md` kullanım sırası bakımından önceliklidir. Dış ve iç manifestleri doğrula, mevcut adayda 01–06 için semantik uyumu incele. Aynı yamayı iki kez uygulama. Eski teslimi zaten aldıysan yalnız eksik içeriği işle. Alım makbuzunda güncel dış hash ve iç hash'ler, aday SHA, entegrasyon durumu ve açık kusurlar. Issue #3 aynı takip kaydıdır.
 - Geçerli başarılar, mevcut plan/iş bölümü ve bütün kabul ölçütleri değişmez; ekin yerel altyapı testleri tam motor/H1/ekonomi veya bağımsız ürün kabulü değildir. Aktif çalışma dalları ürün kaynağına dokunulmadı. Drive mevcut bağlantı okuma izinleri değiştirilmedi.
 
+
+
+### 15.3. B2 aşamasına doğrudan monte edilmiş teknik uygulama (REV03, 07.12.2026)
+
+Batu'nun [gerçek alım makbuzu](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/9da483830539864f608bb28aa07594624f314020/docs/B_KOORDINASYON/kanit_fable/b6/GPT_NEON_TEKNIK_ALIM_MAKBUZU.md): Drive 403, bağlayıcı Not Found. Kullanıcı isteğiyle teslim **mevcut REV03 ana plan §3 sıra 4 / Batu B6-Ara yol haritası Sıra 2, 2.1–2.6 içine** doğrudan yerleştirildi. Yeni P görevi, ayrı Git kaynak dalı/cherry-pick veya ikinci teknik teslim işi yok. Aktif dalda yalnız dokümantasyon ve teknik kaynak metni eklendi; bütün ürün/test ağaçları korundu.
+
+- [Batu mevcut B2 aşaması ve güvenli çıkarma komutu](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/f23613a6c4846991ea7cd8d89ba64f28529aa0ee/docs/B_KOORDINASYON/kanit_fable/b6/B6_ARA_YOL_HARITASI.md).
+- [Aynı aşamadaki 01–09 gerçek yama/test kaynak metni](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/f23613a6c4846991ea7cd8d89ba64f28529aa0ee/docs/B_KOORDINASYON/kanit_fable/b6/KORANT_B2_TEKNIK_UYGULAMA.json), 221487 bayt, SHA-256 `414a890505a9b087321c34b3f9f6ef204e4a5a3838eebeda3236928d057c57f6`, blob `51208440b78a21fd699d0d7ae5ad67643ef80945`. Önceki tüm 01–06 baytları korunur; 07 tek kaynak kökü, 08 gerçek adayda kaynak bağlı katkı havuzu üretimi, 09 gerçek argv/boş koşu. 73/73 izole hedefli test. Kaynak metni 15 dosyayı içerir; özel ham arşivler veya gizli tohum yok.
+- Tam arşiv yalnız güncel [REV03 Drive ZIP](https://drive.google.com/file/d/1VJIFlW4iaADIN7QsCk5PP-55-5tURqYy/view): `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV03.zip`, 593808 bayt, SHA-256 `3036e16752de4930c0f81e1bf50c139c8f5f592f9775df5c649f3aa58b02fc20`. Önceki arşivler içeride özgün baytlarıyla; ayrı indirme yok. Drive metadata hash eşleşti, ancak Batu ortamındaki erişim henüz doğrulanmadı.
+
+Batu B2'ye geçerken aynı yol haritasındaki kaynak girdisini kullanır; zaten başladıysa güvenli checkpoint'te uzlaştırır. Kaynak alım makbuzu ve ham ZIP erişimi ayrı kaydedilir. Ham arşiv erişilemezse kaynak/test işi devam eder; ham kanıta bağımlı kapılar açık kalır, alınmış ya da PASS sayılmaz. §14 sahiplik ve tüm kabul koşulları aynı. Geçmiş başarısız S1 statik çarpanları tekrar koşulmaz. Gerçek havuz ve birleşik aday koşuları Batu'da, bağımsız kabul ayrı. [Takip #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3) güncel bu aşamaya bağlıdır.
