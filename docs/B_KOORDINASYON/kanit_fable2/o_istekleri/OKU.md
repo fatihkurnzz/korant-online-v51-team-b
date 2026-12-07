@@ -23,9 +23,11 @@ Kaynak değişikliği paketlere yansımaz: entegrasyonda `node tools/paket/paket
     yeniden koşu GEÇTİ (`regresyon/en_kaynak_duzeltme.json`).
   - **Paket tazeliği KALDI (beklenen, düzeltilmedi):** kaynak değişti, `pk-*`/`index.html` B2 tarafından üretilmez (entegrasyon notu).
     Ayrı kopyada `node tools/paket/paketle.mjs` (esbuild 0.28.2) hatasız üretti ve `paket_taze` GEÇTİ (`regresyon/paket_taze_yeniden_uretilmis_kopya.json`).
-    **Batu için not:** depodaki `index.html` import haritası kaynak modül yollarını (`./js/audio.js` → `data:` yeniden dışa aktarım) pakete
-    bağlıyor; daldaki `paketle.mjs` bu eşlemeyi ÜRETMİYOR. Yeniden üretilmiş pakette `import('/js/ui-core.js')` ayrı (boş) modül döndürdü,
-    test betikleri (`duman.js` vb.) bu yola dayanıyor. Paketler hangi araç sürümüyle üretilmişse entegrasyonda o kullanılmalı; B2 paketli
-    sürümde tarayıcı savaşını bu yüzden koşamadı (kaynak sayfası `kaynak.html` ile koşuldu).
+    **Batu için not (ölçüldü):** depodaki `index.html` import haritasında 230 girdi, bunların 12'si giriş paketinin modüllerini
+    (`./js/audio.js`, `./js/i18n.js`, `./js/api.js` …) `data:` yeniden dışa aktarımla pakete bağlıyor; bu dalın `git archive` kopyasında
+    `paketle.mjs` ile yeniden üretilen haritada 231 girdi var, `data:` eşlemesi **0**. Bu pakette test betiğinin `import('/js/ui-core.js')`
+    yolu oyunun kendi modül örneğine ulaşmadı (`ACT.stage` yok, `run` başarısız). Neden (araç sürümü farkı mı, kopyada eksik girdi mi)
+    araştırılmadı; paketler entegrasyonda depodaki paketleri üreten araçla üretilmeli. B2 bu yüzden paketli sürümde tarayıcı savaşı
+    koşmadı; tarayıcı kanıtları kaynak sayfası `kaynak.html` iledir.
 - Replay 1024/1024 eşit (`test/uyum/replay_kayit.mjs`, güncel motor 93).
 - Birim: `posta_sil` 19, `zindan_onizleme` 388, `ganimet_onizleme` 100 aşama GEÇTİ (koşucunun birim döngüsünde de).
