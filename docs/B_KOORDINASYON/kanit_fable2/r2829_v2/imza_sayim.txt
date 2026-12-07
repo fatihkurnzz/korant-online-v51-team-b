@@ -1,0 +1,4 @@
+/dev/fd/63 toplam 1728 birebir ayni kurulum 408 imza esit/kit farkli 0 Counter()
+[]
+/dev/fd/62 toplam 1728 birebir ayni kurulum 218 imza esit/kit farkli 138 Counter({('bozan', 'alt'): 60, ('otaci', 'alt'): 48, ('otaci', 'offense'): 16, ('bozan', 'offense'): 14})
+[12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 61, 62, 63, 64, 65]
