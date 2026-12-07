@@ -6,7 +6,7 @@ import { ACT, cur, redraw, closeWin, locked, toast, closeModal } from './ui-core
 import { svg } from './icons.js';
 import { GAME, FACTIONS, FACTION_BONUS, CAPITALS, CLASSES, CLASS_KEYS, STATS, STAT_POINTS_PER_LEVEL, SKILL_POINTS_FROM_LEVEL, SKILL_POINTS_PER_LEVEL, TREE_NODES, TREE_MAX, TREES,
   xpNeed, ENERGY, BAG_LIMIT, RESET_COST, STATUS, TURN_CAP, UNLOCK, QUESTS, QUEST_ALL, SHOP, ARENA, ARENA_SHOP, LEAGUES, HALL, MINE, WHEEL, SHARDS, CLAN, PREMIUM, CHAT, WAR_BONUS, bonusLines } from '../shared/content.js';
-import { SLOTS, GRADES, TIERS, MAX_PLUS, SAFE_PLUS, UP_CHANCE, UP_BREAK, UP_STONES, PLUS_MULT, EMBER_MULT, FOG_UP, STONES, REFORGE, SUBS, SUB_N, SUB_UP, COEF, IL, ARMOR_SETS, SET_PIECES,
+import { SLOTS, GRADES, TIERS, MAX_PLUS, SAFE_PLUS, UP_CHANCE, UP_STONES, maxPlusOf, KO_JEWEL_IDS, PLUS_MULT, EMBER_MULT, FOG_UP, STONES, REFORGE, SUBS, SUB_N, SUB_UP, COEF, IL, ARMOR_SETS, SET_PIECES,
   WEAPONS, WEAPON_NAMES, JEWELS, JEWEL_NAMES, setBonus, fmtSetFx, fmtPct, upFee } from '../shared/items.js';
 import { HISAR } from '../shared/content.js';
 import { RANKS as SAN_RANKS } from '../shared/rutbe.js';
@@ -26,6 +26,11 @@ import { baseActives, mpBase, describe } from '../shared/skills.js';
 import { LOADOUT_ACTIVES } from '../shared/hero.js';
 
 const tr = n => Math.round(n).toLocaleString('tr-TR');
+// B3 T8 (G4, NI-3): Örs/Köz kural metinleri koddan okunur. Ondalık virgülle (ui-esya.js ile aynı: ×1,2).
+const dec = v => String(v).replace('.', ',');
+const KO_CAPS = KO_JEWEL_IDS.map(b => maxPlusOf({ b })), KO_CAP = Math.min(...KO_CAPS), KO_CAP_HI = Math.max(...KO_CAPS); // KO takıları +2, Trol Kralı küpeleri +5 (items.js SPECIAL maxP)
+const BASKIN_KOZ = BASKIN.gifts.map((g, i) => [i + 1, g.filter(x => x.t === 'ember').reduce((a, x) => a + x.n, 0)]).filter(([, n]) => n); // baraj ödüllerindeki Tav Közü (kademe, adet)
+const KZ2 = BASKIN_KOZ.length === 2 ? BASKIN_KOZ : null; // metin iki kademeli düzene göre yazıldı (1. kademe 2, 3. kademe 5); düzen değişirse genel cümle
 const pct = v => `%${Math.round(v * 1000) / 10}`.replace('.', ',');
 const tbl = (head, rows) => `<div class="rh-tw"><table class="rh-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const give = g => (g.t === 'energy' ? `${g.n} enerji` : g.t === 'yakut' ? `${g.n} Yakut` : g.t === 'akce' ? `${tr(g.n)} akçe` : g.t === 'san' ? `${tr(g.n)} Şan` : g.t === 'charm' ? `${g.n} Uğur Muskası` : g.t === 'seal' ? `${g.n} Mühür Taşı` : g.t === 'berat' ? `${g.n} Yoldaş Beratı` : g.t === 'stone' ? `${g.n} ${STONES[g.g].name}` : '?');
@@ -125,9 +130,11 @@ export const SECTIONS = [
 
   { id: 'ors', icon: 'anvil', title: 'Örs ve Artı Basma', go: { act: 'anvil', label: 'Örs', key: 'anvil' },
     intro: `Örste eşyaya artı basarsın (en çok +${MAX_PLUS}). Her artı eşyanın statlarını büyütür; deneme başına bileği taşı ve akçe harcanır.`,
-    items: () => ['# Oranlar', tbl(['Basamak', 'Başarı', 'Taş', 'Başarısızlıkta', 'Ücret (1. kademe, Standart)'], UP_CHANCE.map((c, p) => [`+${p} → +${p + 1}`, pct(c), UP_STONES[p], p <= SAFE_PLUS ? 'Eşya değişmez' : `Bir artı düşer${UP_BREAK[p] ? `, %${UP_BREAK[p] * 100} kırılır (+${SAFE_PLUS}’e döner)` : ''}`, tr(upFee({ b: 'w:sword:0', p, g: 0 }))])),
+    items: () => ['# Oranlar', tbl(['Basamak', 'Başarı', 'Taş', 'Başarısızlıkta', 'Ücret (1. kademe, Standart)'], UP_CHANCE.map((c, p) => [`+${p} → +${p + 1}`, pct(c), UP_STONES[p], p <= SAFE_PLUS ? 'Eşya değişmez' : 'Bir artı düşer', tr(upFee({ b: 'w:sword:0', p, g: 0 }))])),
       '# Kurallar', `+${SAFE_PLUS} ve altında başarısızlık yalnızca taş ve akçeye mal olur. Başarısızlık +${SAFE_PLUS} üstündeki eşyayı yalnızca bir artı düşürür; ayrı kırılma yoktur, eşya yok olmaz.`,
-      `Uğur Muskası, +${SAFE_PLUS + 1} ve üstündeki denemede seviye kaybını önler. Tav Közü başarı şansını ×${EMBER_MULT} yapar. Sisli havada başarı şansı ×${1 + FOG_UP.rel} olur (en çok +%${FOG_UP.cap * 100} puan).`,
+      `Artı tavanı +${MAX_PLUS}; KO takılarında en çok +${KO_CAP}, Trol Kralı küpelerinde en çok +${KO_CAP_HI}.`,
+      `Uğur Muskası, +${SAFE_PLUS + 1} ve üstündeki denemede seviye kaybını önler. Tav Közü başarı şansını ×${dec(EMBER_MULT)} yapar. Sisli havada başarı şansı ×${dec(1 + FOG_UP.rel)} olur (en çok +%${FOG_UP.cap * 100} puan).`,
+      '# Tav Közü', `Köz kullanmak zorunlu değildir; Közsüz de artı basılır. Köz şuralardan gelir: Dünya Baskını’nda savaştaki katkın Köz payı biriktirir (her 1,00 pay 1 Tav Közü); ${KZ2 ? `baskın baraj ödüllerinde ${KZ2[0][0]}. kademede ${KZ2[0][1]}, ${KZ2[1][0]}. kademede ${KZ2[1][1]} Tav Közü vardır;` : 'baskın baraj ödüllerinde de Tav Közü vardır;'} Akın’da ${RULES.akin.emberAt} ve üstü puan 1 Tav Közü verir; azılı, kaptan ve Boss yaratıklardan nadiren düşer.`,
       `Artı çarpanları: ${PLUS_MULT.map((m, i) => `+${i} ×${m}`).join(', ')}.`,
       '# Taşlar', tbl(['Taş', 'Örs Tozu', 'Akçe', 'Hangi eşya için'], STONES.map((s, i) => [s.name, s.dust, tr(s.akce), GRADES[i].name])),
       `Eşyayı parçalamak Örs Tozu verir, tozdan bileği taşı üretilir. Kragmir’in örs ücreti %${-FACTION_BONUS.ocak.anvilFee} azdır.`],
@@ -226,6 +233,7 @@ export const SECTIONS = [
         ['Hisar Kuşatması', UNLOCK.siege, 'Klan gerekir; haftada 3 hak'],
         ['Dünya Baskını', BASKIN.lvl, `Cumartesi ve pazar; günde ${BASKIN.tries} hak; iki ırk ortak havuz`]]),
       '# Dünya Baskını', `Hafta sonu (cumartesi 00:00 – pazar 23:59, sunucu saati) Küllerin Tarikatı’nın ${MOBS[BASKIN.boss].name} Boss’u gelir. ${Object.values(FACTIONS).map(f => f.name).join(' ve ')} aynı havuza hasar yazar; havuz %${BASKIN.bars.join(' / %')} barajlarını geçtikçe kademe açılır. Hafta sonu bitince en az bir kez saldırmış herkes, iki ırktan da, açılan kademelerin ödülünü postayla alır. Hedef sunucunun etkin nüfusuna göre ölçeklenir; savaş ${BASKIN.turns} tur sürer, kazanma/kaybetme yoktur.`,
+      `Köz: savaştaki katkın (hasar, cana yazılan şifa, emilen kalkan, önlenen hasar, düşmana kaybettirilen hamle) Köz payı biriktirir; her 1,00 pay 1 Tav Közü olur. ${KZ2 ? `Baraj ödüllerinde de Tav Közü vardır: ${KZ2[0][0]}. kademede ${KZ2[0][1]}, ${KZ2[1][0]}. kademede ${KZ2[1][1]}.` : 'Baraj ödüllerinde de Tav Közü vardır.'}`,
       '# Haftalık düzen', 'Her hafta Avcı Seferi, Yeraltı Ocağı, Gök Yarığı ve Mühürlü Oda’nın yaratıklarına sıradaki düzen uygulanır:',
       tbl(['Düzen', 'Yaratıklara etkisi'], DUNGEON_MODS.map(m => [m.name, [m.mob.hp && `can ×${m.mob.hp}`, m.mob.atk && `saldırı ×${m.mob.atk}`, m.mob.def && `savunma ×${m.mob.def}`, m.mob.spd && `hız +${m.mob.spd}`, m.mob.crit && `kritik +%${m.mob.crit * 100}`, m.mob.res && 'direnç', m.mob.weak && 'yeni zayıflık'].filter(Boolean).join(', ')]))],
     tip: 'Enerji ve haklar boşa gitmesin: günlük hakları sıfırlanmadan önce kullan.' },
@@ -284,7 +292,7 @@ ACT.codex = d => {
   const w = cur();
   if (!w || w.title !== 'Ansiklopedi') return;
   if (!w.tabs.some(t => t.id === 'rehber')) {
-    w.tabs = [{ id: 'rehber', label: 'Rehber', small: `${SECTIONS.length} bölüm`, icon: 'book' }, ...w.tabs.map(t => (t.id === 'mobs' ? { ...t, label: 'Canavarlar' } : t))];
+    w.tabs = [{ id: 'rehber', label: 'Rehber', small: `${SECTIONS.length} bölüm`, icon: 'book' }, ...w.tabs.map(t => (t.id === 'mobs' ? { ...t, label: 'Canavarlar' } : t.id === 'items' ? { ...t, small: String(t.small).replace(/^\d{4,}/, n => Number(n).toLocaleString('tr-TR')) } : t))]; // B3 T8 (G4): "1247 eşya" → "1.247 eşya" (başlıktaki biçimle aynı)
     const r0 = w.render; w.render = t => (t === 'rehber' ? renderRehber() : r0(t));
   }
   if (want === 'rehber') ACT.tab({ id: 'rehber' });

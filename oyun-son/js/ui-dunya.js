@@ -141,11 +141,13 @@ function fitRows(sel, rowSel, cntSel, txt) {
   const upd = () => { const lim = L.scrollTop + L.clientHeight + 1, n = cnt.filter(r => bottom(r) > lim).length; M.hidden = !n; M.textContent = n ? txt(n) : ''; };
   const fit = () => {
     if (!L.isConnected) return ro.disconnect();
-    L.style.height = ''; L.style.flex = ''; M.hidden = true;
+    L.style.height = ''; L.style.flex = ''; L.style.removeProperty('--fit-pad'); M.hidden = true;
     if (L.scrollHeight <= L.clientHeight + 1) return;
     M.hidden = false; M.textContent = txt(0); const lim = L.clientHeight;
-    let bot = 0; for (const r of rows) { const b = bottom(r); if (b > lim + 0.5) break; if (r.matches(cntSel)) bot = b; }
-    if (bot > 0) { L.style.flex = '0 0 auto'; L.style.height = `${Math.ceil(bot)}px`; }
+    let bot = 0, vis = 0; for (const r of rows) { const b = bottom(r); if (b > lim + 0.5) break; if (r.matches(cntSel)) { bot = b; vis++; } }
+    // B3 T8: tam satırlardan artan boşluk satır aralarına dağıtılır (sütunun altında boş alan kalmaz; satır başına en çok 9 px)
+    const pad = vis ? Math.max(0, Math.min(9, Math.floor((lim - bot) / vis))) : 0; if (pad) L.style.setProperty('--fit-pad', pad + 'px');
+    if (bot > 0) { L.style.flex = '0 0 auto'; L.style.height = `${Math.ceil(bot + pad * vis)}px`; }
     upd();
   };
   const ro = new ResizeObserver(() => requestAnimationFrame(fit)); ro.observe(L.parentElement);

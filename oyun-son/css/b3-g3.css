@@ -938,3 +938,92 @@ html[data-faction][data-faction] #win:has(nav.tabs > [data-id="feud"]) .mz-fight
 html.k24[data-faction][data-faction][data-faction][data-faction] #win .mz-shop .kv-card { row-gap: 0 !important; }
 /* Sıralama: halk süzgecinin kısa düğmesi ("All") 36 px genişlikteydi → en az 44 px. */
 html[data-faction][data-faction] #win .rk-seg > button { min-width: 44px !important; }
+
+/* ================= B3 TUR 8 (G3) ================= */
+/* ---- Meydan Marketi (ZORUNLU RET): "Günde N" köşe kurdelesi kartın kırpma kutusunun (overflow:hidden → dolgu kutusu, 10 px çerçeve içi) 6 px dışında başlıyordu → ü noktaları kesikti.
+   Kurdele dolgu kutusunun içine (top/right 0), satır yüksekliği aksanı taşır; ürün simgesi kart üst kenarından ayrık. ---- */
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-shop .kv-card .kv-badge { top:0 !important; right:0 !important; padding:3px 8px 2px 12px !important; line-height:1.25 !important; height:auto !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-shop .kv-card > .kv-ico { margin-top:6px !important; }
+/* bilgi satırı: tek sözcük alt satırda yalnız kalmaz (iki dengeli satır) */
+html.k24[data-faction][data-faction] #win#win#win :is(.mz-shop, .mz-san) > .mz-wallet, html.k24[data-faction][data-faction] #win#win#win .mz-wallet:has(+ :is(.mz-shop, .mz-san)) { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; text-wrap:balance; }
+/* ikinci ürün sırası alt kenarda "kesik" görünmez: sayfa alt kenarı yumuşak solar, kaydırma sonunda son sıra tam açılır */
+html.k24[data-faction][data-faction]:not(.narrow) #win#win#win section.page:has(> .mz-shop) { -webkit-mask-image:linear-gradient(#000 calc(100% - 26px), #0000); mask-image:linear-gradient(#000 calc(100% - 26px), #0000); }
+html.k24[data-faction][data-faction] #win#win#win .mz-shop.kv-grid { padding-bottom:30px; }
+
+/* ---- Meydan (her sekme): başlık yazısı üstteki arma süsünün altından başlar (süs harflere değmez) ---- */
+html[data-faction][data-faction] #win#win.full:has(.frame .mz) .frame > header > h2 { padding-top:7px !important; }
+
+/* ---- Grup pencerelerinin sol sütun filigranı: Kragmir'de Kragmir arması (seçici özgüllüğü yüzünden Elentha kuşu kalıyordu) ---- */
+html[data-faction="ocak"][data-faction] #win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) .frame nav.tabs::after,
+html[data-faction="ocak"][data-faction] #win#win.full:has(.frame .mz) .frame nav.tabs::after { background-image:var(--amb-ocak) !important; }
+
+/* ---- Kral Otağı: 667'de sekme alt yazısı kesilmez (EN "Throne and election" / "Hand out, issue decrees" iki satıra iner); oy çubuğu söz satırının altında çizgi artefaktı gibi duruyordu → gizli (oy sayısı rozette yazılı);
+   taht sahnesi daha aydınlık ---- */
+html.narrow[data-faction][data-faction] #win#win#win:has(.row.cand) nav.tabs > button small { white-space:normal !important; overflow:visible !important; text-overflow:clip !important; letter-spacing:0 !important; line-height:1.15 !important; }
+html[data-faction][data-faction] #win#win#win .row.cand > .grow > .pbar { display:none !important; }
+html[data-faction][data-faction] #win#win#win[data-icm="taht"] > .icm { filter:brightness(1.22) saturate(1.06); }
+/* ---- Meydan · Savaş: rakip portresi kartta büyük ve aydınlık (yarım boy kadraj 1,3×; koyu düz zemin yerine halk tonlu ışık); GÜÇ şeridi koyu bant üstünde ---- */
+html.k24[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u { overflow:hidden; border-radius:6px; }
+html.k24[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p { transform:scale(1.3); transform-origin:50% 34%; filter:brightness(1.16) contrast(1.06) saturate(1.05); }
+html.k24[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p { background:radial-gradient(ellipse 75% 85% at 50% 40%, color-mix(in srgb, var(--fc, #888) 55%, #3a2c1e) 0%, #120d09 80%) !important; }
+html.k24[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u::after { height:38px !important; background:linear-gradient(transparent, #000000f0 70%) !important; z-index:1; }
+
+/* ---- Şan Dükkânı: madalyon büyük; Yükselt yazısı düğme kenarına dayanmaz (harf aralığı dar); dar ekranda bedel satırı tek parça ("★ 100 GLORY" bölünmez, düğmeden taşmaz); EN uzun başlık kart kenarına değmez ---- */
+html.v15-halk.k24[data-faction][data-faction]:not(.narrow) #win#win#win .mz-san .mz-hc .mz-hi { width:112px !important; height:112px !important; margin-block:-8px -4px; }
+html.k24[data-faction][data-faction] #win#win#win .mz-san .btn.mz-hup { letter-spacing:.3px !important; padding-inline:6px !important; font-size:12.5px !important; white-space:nowrap !important; line-height:1.12 !important; height:50px !important; min-height:50px !important; padding-block:0 !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .btn.mz-hup { display:block !important; text-align:center !important; white-space:nowrap !important; border-width:7px 10px !important; border-image-width:7px 10px !important; padding:4px 2px 0 !important; box-sizing:border-box !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .btn.mz-hup > span { display:block !important; margin:0 0 1px !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .btn.mz-hup > .ri { display:inline-grid !important; vertical-align:-2px; width:13px !important; height:13px !important; margin:0 2px 0 0 !important; }
+html.k24.narrow[data-faction][data-faction] #win#win#win .mz-san .btn.mz-hup { white-space:nowrap !important; font-size:11px !important; letter-spacing:0 !important; padding-inline:4px !important; }
+
+html.k24.lang-en[data-faction][data-faction] #win#win#win .mz-san .mz-hc > b { letter-spacing:0 !important; font-size:14px !important; }
+html.k24.lang-en.narrow[data-faction][data-faction] #win#win#win .mz-san .mz-hc > b { font-size:11px !important; }
+
+/* ---- Posta: iki eylem düğmesi aynı boy/punto (birincil "Ekleri al" daha büyük harf aralıklı değil); parşömen altındaki ek adı alt kenara dayanmaz; tek postalı listede boş alan halk filigranıyla ---- */
+html[data-faction][data-faction] #win#win#win[data-scr="posta"] :is(.mlx-hepsi, .mlx-open > .mbtns > .btn) { min-height:44px !important; height:44px; font-size:13.5px !important; letter-spacing:.6px !important; line-height:1.1 !important; padding-inline:10px !important; white-space:nowrap; }
+html[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-paper { padding-bottom:14px !important; }
+html[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att { padding-bottom:4px; }
+html[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-sol > .mlx-hepsi { margin-bottom:6px !important; }
+/* Kragmir filigranı koyu kızıl zeminde görünmüyordu: daha belirgin */
+html[data-faction="ocak"][data-faction] #win#win.derli .frame nav.tabs::after, html[data-faction="ocak"][data-faction] #win#win.full:has(.frame .mz) .frame nav.tabs::after { opacity:.34 !important; filter:drop-shadow(0 2px 4px #000) brightness(1.25) !important; }
+
+/* ---- Profil: boş kuşam yuvaları okunur (yuva içi halk tonlu aydınlık zemin, silüet daha seçik ama hâlâ soluk) ---- */
+html.p23[data-faction][data-faction] #modal .box.pq-box .pq-eq .ico.empty { background:radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--g3gem) 34%, #d8c6a0 30%) 0%, transparent 62%) center / 100% 100% no-repeat, var(--v13-oyma-yuva-slot) center / 100% 100% no-repeat, radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--g3gem) 30%, #5a4f3e), #1f1b15 78%) !important; box-shadow:0 2px 4px #0009, inset 0 0 0 1px #c9a45a55 !important; }
+html.v15-ortak.p23[data-faction][data-faction] #modal .box.pq-box .pq-eq > .ico.empty::after { filter:grayscale(1) brightness(1.55) contrast(.95) !important; opacity:.58 !important; }
+/* Kral Otağı EN: başlık ("King's Pavilion") 667'de göz düğmesine değmez; sekme alt yazısı heceyle bölünmez */
+html.lang-en.narrow[data-faction][data-faction] #win#win#win[data-icm="taht"] .frame > header > h2 { font-size:15px !important; letter-spacing:.3px !important; white-space:nowrap; }
+html[data-faction][data-faction] #win#win#win:has(.row.cand) nav.tabs > button small { -webkit-hyphens:none !important; hyphens:none !important; }
+html.k24[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u img:not(.mz-v15p) { filter:brightness(1.18) contrast(1.05); }
+/* ---- Klan (klansız): kilitli tesis karoları daha yüksek ve aydınlık (bina resmi okunur); kilit resmin ortasında değil sağ üst köşede küçük rozet; Kragmir "Klan kur" kalkanı halk kızılında ---- */
+html.v15-ortak[data-faction][data-faction] #win#win#win .kl-tpre .p25c-fi { height:60px !important; filter:saturate(1) brightness(1.12) contrast(1.04) drop-shadow(0 2px 3px #000c) !important; opacity:1 !important; }
+html.v15-ortak.narrow[data-faction][data-faction] #win#win#win .kl-tpre .p25c-fi { height:48px !important; }
+html.v15-ortak[data-faction][data-faction] #win#win#win .kl-tpre .kl-tp { opacity:1 !important; filter:none !important; }
+html.v15-ortak[data-faction][data-faction] #win#win#win .kl-tpre .kl-tl { left:auto !important; right:3px !important; top:3px !important; transform:none !important; width:20px !important; height:20px !important; background:#000000c0 !important; }
+html.v15-ortak[data-faction][data-faction] #win#win#win .kl-tpre .kl-tl :is(.ri, svg) { width:12px !important; height:12px !important; }
+html.v15-ortak.narrow[data-faction][data-faction] #win#win#win .kl-tpre .kl-tl { width:17px !important; height:17px !important; right:2px !important; top:2px !important; }
+html[data-faction="ocak"][data-faction] #win#win#win[data-scr="klan"] #page > .row > .med:first-child, html[data-faction="ocak"][data-faction] #win#win#win .row:has(#cname) > .med:first-child { filter:hue-rotate(-22deg) saturate(1.25) brightness(.95); }
+
+/* ---- Meydan Sezonu: parça ödül simgeleri (kod simgesi; boyalı karşılığı V15'te yok) kit ödül plakasında ışıltılı ve büyük; sol sütunda sekmeler boş alanı doldurur ---- */
+html[data-faction][data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) > .ri { width:46px !important; height:46px !important; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--ic, #fff) 70%, transparent)) drop-shadow(0 2px 2px #000) brightness(1.1) !important; }
+html.narrow[data-faction][data-faction] #win#win#win .sz-rw .chip:not(.pv-tt) > .ri { width:34px !important; height:34px !important; }
+html[data-faction][data-faction]:not(.narrow) #win#win#win.derli:has(.sz-top) .frame nav.tabs > button { min-height:62px !important; }
+/* Meydan · Savaş 667: portre penceresi ad bloğu ile GÜÇ şeridi arasında yüzü gösterir (üst dolgu az, ölçek küçük, alt şerit ince) */
+html.v15.k24.narrow[data-faction][data-faction] #win#win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p { --mzpt:30px; transform:scale(1.12); transform-origin:50% 0; object-position:50% 4%; }
+html.k24.narrow[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u::after { height:28px !important; }
+/* Meydan Sezonu 667: sekme alt yazıları ("Durum, sıralama" / "Kapanan sezonlar") tek satır — sekme sütunu yazıya göre biraz geniş */
+html.narrow[data-faction][data-faction] #win#win#win.derli:has(.sz-top) .frame nav.tabs { min-width:152px !important; width:152px !important; }
+html.narrow[data-faction][data-faction] #win#win#win.derli:has(.sz-top) .frame nav.tabs > button small { white-space:nowrap !important; letter-spacing:-.01em !important; }
+/* Posta: ek kartları üstten hizalı (iki satırlık ad simgeyi yukarı itmez); simge biraz küçük → iki satırlık ad parşömen alt kenarına dayanmaz */
+html.v15-ortak[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att .chips { align-items:flex-start !important; }
+html.v15-ortak[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw { justify-content:flex-start !important; line-height:1.1 !important; }
+html.v15-ortak[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:46px; padding:7px; }
+html.v15-ortak.narrow[data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:40px; padding:6px; }
+/* Klan: başlıktaki sayaç rozeti başlık plakasının süsüne binmez — göz düğmesinin hemen solunda (plaka ile göz arasındaki boşlukta) */
+html[data-faction][data-faction] #win#win#win.icm-var[data-icm="klan"] .frame > header > .wres { flex:none !important; margin-left:auto !important; margin-right:5px !important; padding:0 !important; position:relative; z-index:3; }
+html.narrow[data-faction][data-faction] #win#win#win.icm-var[data-icm="klan"] .frame > header > .wres { margin-right:-6px !important; }
+/* Meydan · Savaş: büyütülen portrede aynalama korunur (aynı portre ikinci kez geldiğinde) */
+html.v15.k24[data-faction][data-faction] #win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p.ayna { transform:scale(-1.3, 1.3) !important; }
+html.v15.k24.narrow[data-faction][data-faction] #win#win#win .mz-fight .mz-opp.v15p .mz-team .mz-u img.mz-v15p.ayna { transform:scale(-1.12, 1.12) !important; }
+/* Profil: oyma yuva çerçevesi ::before katmanında (zemin onun altında kalıyordu) → boş yuvada çerçeve katmanı aydınlık, ortası halk tonlu hafif ışık */
+html.p23[data-faction][data-faction] #modal .box.pq-box .pq-eq > .ico.empty::before { background-image:radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--g3gem) 16%, #e8dcc0 14%) 0%, transparent 62%), var(--v13-oyma-yuva-slot) !important; background-size:100% 100% !important; background-position:center !important; background-repeat:no-repeat !important; filter:brightness(1.14) !important; }
+html.narrow[data-faction][data-faction] #win#win#win:has(.row.cand) nav.tabs > button small { text-wrap:balance; }

@@ -44,7 +44,7 @@ export const EN_UI = {
   '· {0}/{1} creatures · {2}/8 Destan bölümü': '· {0}/{1} creatures · {2}/8 Saga chapters',
   '· Son {0} kayıt · {1} gün saklanır': '· Last {0} records · kept {1} days',
   'Zone control: {0}': 'Zone control: {0}',
-  '×{0} Kül Kurdu + ×{1} Azılı Kül Kurdu': '×{0} Ash Wolf + ×{1} Savage Ash Wolf',
+  '×{0} Kül Kurdu + ×{1} Azılı Kül Kurdu': '×{0} Ash Wolf + ×{1} Elite Ash Wolf',
   'Canlı Meydan {0}\'da açılıyor! Hakkını hazırla.': 'Live Arena opens at {0}! Get your entries ready.',
   'Canlı Meydan açıldı ({0}). Bir saat boyunca eşleşme var.': 'Live Arena is open ({0}). Matchmaking runs for one hour.',
   'Kare hızı sınırı: {0}': 'Frame rate cap: {0}',
@@ -335,8 +335,8 @@ export const EN_UI = {
   'İksirler çantada yer kaplamaz, satılamaz ve takas edilemez. Savaşta çubuğun sağındaki iki yuvadan içilir: içmek turunu bitirmez; savaş başına her türden en çok 2 tane, aynı türü içtikten sonra 3 tur b': 'Potions take no bag space and cannot be sold or traded. In battle they are drunk from the two slots right of the bar: drinking does not end your turn; at most 2 of each type per battle, and after drinking one type 3 turns of wa',
   'Sol üstte oyuncu kartı, altında Menü, Duyuru ve kasaba kısayolu durur. Sağ üstte Enerji, Akçe ve Yakut görünür. Alttaki çubukta Karakter, Bag, Clan, Rankings, Quests, Mail, Ansiklopedi ve Kervan vardı': 'Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia and Caravan',
   'Aşamalara girmek enerji harcar. En çok 120 enerji birikir, yaklaşık 3 dakika 26 saniyede 1 yenilenir, seviye atlamak 30 enerji verir. Her gün bir giriş ödülü alırsın: 20 energy, 5 Yakut and seviyene g': 'Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 30 energy. Each day you get a login reward: 20 energy, 5 Yakut and, based on your level',
-  'Elentha: Beyaz taştan kuleleri ve mavi sancaklarıyla ovanın insan krallığı; Kral Edran’ın halkı. Irk bonusu "Ak Taş": Battle Akçe +8%, Market tax 4. Başkenti Elentha Ak Kuleleri% instead of 5%.': 'Elentha: the human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus "White Stone": Battle Akçe +8%, Market tax 4% instead of 5%. Capital: the White Towers of Elentha.',
-  'Kragmir: Dağın kalbindeki salonlarda örs başında büyüyen orklar; Kral Volgar Demirdiş’in halkı. Irk bonusu "Körük Soluğu": Anvil upgrade fee −10%, Mine output +10. Başkenti Kragmir Dağ Salonları%.': 'Kragmir: orcs raised at the anvil in halls at the heart of the mountain; King Volgar Ironfang’s people. Race bonus "Bellows Breath": Anvil upgrade fee −10%, Mine output +10%. Capital: the Mountain Halls of Kragmir.',
+  'Elentha: Beyaz taştan kuleleri ve mavi sancaklarıyla ovanın insan krallığı; Kral Edran’ın halkı. Irk bonusu "Ak Taş": Savaş akçesi +%8, Pazar vergisi %5 yerine %4. Başkenti Elentha Ak Kuleleri.': 'Elentha: the human kingdom of the plain with white stone towers and blue banners; King Edran’s people. Race bonus "White Stone": battle Akçe +8%, market tax 4% instead of 5%. Capital: Elentha Ak Kuleleri (the White Towers).', // B3 T8 G4: anahtar gerçek Rehber cümlesine düzeltildi
+  'Kragmir: Dağın kalbindeki salonlarda örs başında büyüyen orklar; Kral Volgar Demirdiş’in halkı. Irk bonusu "Körük Soluğu": Örste basma ücreti −%10, Maden üretimi +%10. Başkenti Kragmir Dağ Salonları.': 'Kragmir: orcs raised at the anvil in halls at the heart of the mountain; King Volgar Demirdiş’s people. Race bonus "Bellows Breath": anvil upgrade fee −10%, mine output +10%. Capital: Kragmir Dağ Salonları (the Mountain Halls).', // B3 T8 G4: anahtar gerçek Rehber cümlesine düzeltildi
   '20 oyuncu postası; klan lideri günde 3 klan postası, kral günde 1 ulus postası gönderebilir. İletişim bilgisi ve küfür gizlenir. per day': '20 player mails per day; a clan leader can send 3 clan mails and a king 1 nation mail per day. Contact details and profanity are hidden.',
   'Welcome, kahraman! Korant Online’a adım attığın iç…': 'Welcome, hero! For stepping into Korant Online…',
   'Write a Postanı…': 'Write your mail…',
@@ -528,7 +528,7 @@ export const EN_UI = {
   'Karakter oluştur': 'Create character', 'Hesapta {0}/{1} karakter': 'Account: {0}/{1} characters', 'Görünüş': 'Appearance', 'İnsan': 'Human', 'Ork': 'Orc', 'Sürükle: döndür · İki parmak ya da tekerlek: yakınlaştır': 'Drag: rotate · Two fingers or wheel: zoom',
   'Geçici model': 'Placeholder model', 'Geçici model · kadın gövdesi geçici': 'Placeholder model · female body is a placeholder', 'Karakter adı': 'Character name', 'Yüz': 'Face',
   'Saç': 'Hair', 'Saç rengi': 'Hair color', 'Göz rengi': 'Eye color', 'Ten rengi': 'Skin tone', 'Deri rengi': 'Hide color', 'Sakal': 'Beard', 'Vücut': 'Build', 'Boy': 'Height', 'Kısa': 'Short',
-  'Uzun': 'Tall', 'Rastgele': 'Random', 'Varsayılan': 'Default', 'Kadın karakterde yok': 'Not available for female characters', 'Geçici model: kafa, yüz, saç ve sakal koddan üretilir. Dokulu gerçek karakter modelleri henüz yok.': 'Placeholder model: head, face, hair and beard are generated in code. Real textured character models don’t exist yet.',
+  'Uzun': 'Long', 'Rastgele': 'Random', 'Varsayılan': 'Default', 'Kadın karakterde yok': 'Not available for female characters', 'Geçici model: kafa, yüz, saç ve sakal koddan üretilir. Dokulu gerçek karakter modelleri henüz yok.': 'Placeholder model: head, face, hair and beard are generated in code. Real textured character models don’t exist yet.',
   'Kadın gövdesi geçici: aynı gövdenin inceltilmiş oranları. Ayrı kadın modeli henüz yok.': 'Female body is a placeholder: slimmer proportions of the same body. A separate female model doesn’t exist yet.',
   'Ad zorunlu.': 'A name is required.', 'Adda boşluk olamaz.': 'The name can’t contain spaces.', 'Ad harfle başlamalı.': 'The name must start with a letter.', 'Yalnızca harf ve rakam kullan (işaret yok).': 'Use only letters and digits (no symbols).',
   'Ad en az {0} harf olmalı.': 'The name must be at least {0} letters.', 'Ad en çok {0} harf olabilir.': 'The name can be at most {0} letters.', 
@@ -601,7 +601,7 @@ export const EN_UI = {
   'Katkın:': 'Your contribution:', 'Hasar': 'Damage', 'Şifa': 'Healing', 'Kalkan': 'Shield', 'Önlenen': 'Prevented', 'Denetim': 'Control',
   'Köz payı': 'Ember share', 'taban': 'base', 'katkı': 'contribution', 'birikim': 'saved',
   'çok az hamle': 'too few moves', 'hamlelerin çoğu etkisiz': 'most moves had no effect', 'katkı çok düşük': 'contribution too low', 'geçersiz katılım': 'invalid participation',
-  'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır. Her ek katkının getirisi biraz daha azdır (sert tavan yok). Eşya tek başına pay getirmez, yalnız savaştaki katkın sayılır. Pay birikir, her 1,00 birikim 1 Tav Közü olur.': 'Ember rule: valid participation gives a base share; damage dealt, healing that restores health, shield damage absorbed, damage prevented and enemy moves lost to your control raise the contribution share. Each extra bit of contribution adds a little less (no hard cap). Gear alone earns nothing; only what you contribute in the fight counts. Shares add up; every 1.00 saved becomes 1 Tempering Ember.',
+  'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır. Her ek katkının getirisi biraz daha azdır. Hasarın sert tavanı yoktur; destek katkısının vardır: şifa, kalkan ve önlenen hasar ayrı ayrı en çok 0,1, denetim en çok 0,05, destek toplamı en çok 0,15 sayılır (boss canına oranla). Eşya tek başına pay getirmez, yalnız savaştaki katkın sayılır. Pay birikir, her 1,00 birikim 1 Tav Közü olur.': 'Ember rule: valid participation gives a base share; damage dealt, healing that restores health, shield damage absorbed, damage prevented and enemy moves lost to your control raise the contribution share. Each extra bit of contribution adds a little less. Damage has no hard cap; support does: healing, shield and damage prevented count up to 0.1 each, control up to 0.05, and all support together up to 0.15 (as a share of the boss\'s health). Gear alone earns nothing; only what you contribute in the fight counts. Shares add up; every 1.00 saved becomes 1 Tempering Ember.',
   'Birikimin {0}/1,00.': 'Saved: {0}/1.00.',
   'BASKIN BİTTİ': 'RAID OVER',
   'Dünya Baskını yalnızca cumartesi ve pazar açılır.': 'The World Raid is open only on Saturday and Sunday.',
@@ -682,7 +682,7 @@ export const EN_UI = {
   'Yeni rekor!': 'New record!',
   'Tüccar {0} akçe verir': 'The Merchant pays {0} akçe',
   'Göletin balıkları iskelenin ucunda. Olta at, şamandıra batınca çek.': 'The pond\'s fish wait at the end of the pier. Cast, and reel in when the float dips.',
-  'Kovan boş.': 'Your bucket is empty.',
+  'Kovan boş.': 'Bucket empty.', // B3 T8 (G5): Balık Tut kova kutusu dar; kısa metin tek/iki satır
   'Tüccar\'a sat (+{0})': 'Sell to Merchant (+{0})',
   '{0}: {1}': '{0}: {1}',
   'Oltan en iyisi.': 'Your rod is the best.',
@@ -826,6 +826,7 @@ export const EN_UI = {
   'Ambar': 'Granary',
   'Gözcü Kulesi': 'Watchtower',
   'Sancak Salonu': 'Banner Hall',
+  'Klan Salonu': 'Clan Lodge', // klan obası haritası bina etiketi (ui-hub.js KLAN; Karargâh = Hall ile karışmasın)
   'Savaşta (yaratıklara karşı) saldırı ve büyü gücü': 'Attack and magic power in battle (against monsters)',
   'Örs akçe maliyeti': 'Anvil akçe cost',
   'Maden üretimi': 'Mine output',
@@ -1278,6 +1279,7 @@ export const EN_UI = {
   '{0} dalga, {1} tur': '{0} waves, {1} turns',
   'Kesilen her yaratık {0} puan': '{0} pts per creature slain',
   '{0}+ puan: İnce taş': '{0}+ pts: Fine stone',
+  '{0}+ puan: +1 Tav Közü': '{0}+ pts: +1 Tempering Ember',
   'Kalabalık ama zayıf yaratıklar.': 'Numerous but weak creatures.',
   '{0} dalga muhafız': '{0} waves of guards',
   'Dalga başına {0} puan': '{0} pts per wave',
@@ -1402,7 +1404,9 @@ export const EN_UI = {
   'Depozito {0} akçe; kazanırsan ya da oyların en az %{1}\'unu alırsan geri döner.': 'Deposit: {0} Akçe; refunded if you win or get at least {1}% of the votes.',
   'Sözün (isteğe bağlı, en çok {0} harf)': 'Your pledge (optional, up to {0} characters)',
   'Gelecek haftanın seçimi': 'Next week\'s election',
-  '· sandık {0} sonra kapanır · {1} oy': '· polls close in {0} · {1} votes',
+  '· sandık {0} sonra kapanır · {1} oy': '· polls close in {0} · {1} vote|· polls close in {0} · {1} votes',
+  '{0} oy': '{0} vote|{0} votes', // B3 T8 (G3): Otağ aday rozeti tekil/çoğul ("1 vote")
+  'Yeni {0} Başbuğu: {1}': 'New {0} Başbuğ: {1}', // B3 T8 (G3): sohbet sabit duyurusu (shared/duyuru.js)
   'Aday ol': 'Run for office',
   'Kurallar:': 'Rules:',
   'aday olmak için seviye {0}, elde {1} Şan ve {2} günlük hesap; oy vermek için seviye {3} ve {4} günlük hesap gerekir. Oylar pazartesi 00:00\'da (UTC+3) sayılır; eşitlikte önce aday olan kazanır.': 'to run you need level {0}, {1} Glory in hand and a {2}-day-old account; to vote you need level {3} and a {4}-day-old account. Votes are counted Monday at 00:00 (UTC+3); in a tie, whoever ran first wins.',
@@ -1569,10 +1573,10 @@ export const EN_UI = {
   'oranlar sunucunun drop tablosundan': 'rates from the server\'s drop table',
   'Pazar Yeri': 'Market',
   'Pazar ve Tüccar': 'Market & Merchant', 'Pazar': 'Market', 'Tüccar': 'Merchant', 'Oyuncu ilanları': 'Player listings', 'Al · Sat': 'Buy · Sell',
-  'Sat · İlan aç': 'Sell · List', 'Her nadirlik': 'Any rarity', 'Her sınıf': 'Any class', 'Eşya ara…': 'Search items…', 'Fiyat ↑': 'Price ↑', 'Fiyat ↓': 'Price ↓',
+  'Sat · İlan aç': 'Sell · List', 'Her nadirlik': 'Any rarity', 'Her sınıf': 'Any class', 'Eşya ara…': 'Search', 'Fiyat ↑': 'Price ↑', 'Fiyat ↓': 'Price ↓',
   'Yan stat ×{0}': 'Sub-stats ×{0}', 'Set: {0}': 'Set: {0}', 'Su verilmiş': 'Quenched', 'En düşük {0}': 'Lowest {0}', 'Önerilen {0}': 'Suggested {0}', 'En yüksek {0}': 'Highest {0}',
   'Bu süzgeçte ilan yok.': 'No listings match these filters.', 'Silahlar': 'Weapons', 'Zırhlar': 'Armor', 'Erzak': 'Supplies', 'Tüccara sat': 'Sell to merchant', 'Stok {0}': 'Stock {0}',
-  'Sıradanları sat': 'Sell the plain ones', 'Sıradanları sat ({0})': 'Sell the plain ones ({0})', 'Standartları seç': 'Select Standard',
+  'Sıradanları sat': 'Sell Standard', 'Sıradanları sat ({0})': 'Sell Standard ({0})', 'Standartları seç': 'Select Standard',
   'Hoş geldin yolcu! İlk silahını benden al; sınıfına uygun olanı ayırdım.': 'Welcome, traveller! Buy your first weapon from me; I set aside one that suits your class.',
   'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.': 'I buy your spare gear for cash. Not as much as a listing, but no waiting.',
   'Yemin Pazarı’nın en dürüst tezgâhı! Kademene göre sağlam mal; raflar her gün yenilenir.': 'The most honest stall in the Oath Market! Sturdy goods for your tier; shelves restock daily.',
@@ -3411,7 +3415,7 @@ export const EN_UI = {
   'Her {0} dakikada bir': 'Every {0} minutes', 'Yemin et': 'Swear the oath', 'En iyi {0}/{1}': 'Best {0}/{1}', 'Gelecek hafta:': 'Next week:',
   'Promosyon kodu': 'Promo code', 'Promosyon Kodu': 'Promo Code', 'Kod': 'Code', 'Kullan': 'Use',
   'Sunucu ve hesap bildirimleri': 'Server and account notifications', 'Oyun sistemleri ve kurallar': 'Game systems and rules', 'Tam Ekran': 'Full Screen', 'Dalgalar': 'Waves',
-  '×{0} Küçük Bandikut + ×{1} Azılı Küçük Bandikut': '×{0} Small bandicoot + ×{1} Savage Small bandicoot', 'Gerekli {0}': 'Required {0}',
+  '×{0} Küçük Bandikut + ×{1} Azılı Küçük Bandikut': '×{0} Small Bandicoot + ×{1} Elite Small Bandicoot', 'Gerekli {0}': 'Required {0}',
   // karakter oluşturma: renk adları ve yüz tarifleri (shared/gorunus.js COLOR_NAMES, FACES)
   'Esmer': 'Tan', 'Koyu': 'Dark', 'Abanoz': 'Ebony', 'Yosun': 'Moss', 'Orman': 'Forest', 'Zeytin': 'Olive', 'Kül': 'Ash', 'Kızıl kahve': 'Russet brown',
   'Bataklık': 'Swamp', 'Siyah': 'Black', 'Kestane': 'Chestnut', 'Sarı': 'Golden', 'Açık sarı': 'Light blond', 'Kır': 'Grizzled', 'Ak': 'White',
@@ -3436,7 +3440,7 @@ export const EN_UI = {
   'Hafta {0} sonra biter': 'The week ends in {0}', '; puanı yüksek ırk gelecek hafta bölgeyi alır': '; the race with more points takes the zone next week',
   'Meydan Puanı:': 'Arena Points:', 'Meydan Puanı': 'Arena Points', 'Sezon Sonu Ödülleri': 'Season-End Rewards', 'Tüm ödüller': 'All rewards',
   '{0} teklif · kaydır ▾': '{0} offers · scroll ▾', 'Kaçak teklifler · ödeme:': 'Smuggled offers · paid in',
-  '{0} Puan': '{0} Points', 'Seçiliyi sat': 'Sell selected', '{0} Seçiliyi sat{1}': '{0} Sell selected{1}', 'Tüm ekleri al': 'Claim all attachments',
+  '{0} Puan': '{0} Points', 'Seçiliyi sat': 'Sell selected', '{0} Seçiliyi sat{1}': '{0} Sell selected{1}', 'Tüm ekleri al': 'Claim all',
   // B3 tur 3 (06.12): Posta türü başlığı ve gönderen satırı (ui-town.js), boş taht (ui-dunya.js), Meydan savunma sekmesi (ui-meydan.js)
   'Sistem postası': 'System mail', 'Oyuncu postası': 'Player mail', 'Klan postası': 'Clan mail', 'Kral postası': 'King’s mail',
   'Pazar postası': 'Market mail', // B3 V15 (G3): pazar satış postasının başlığı (ui-town.js)
@@ -3466,6 +3470,7 @@ export const EN_UI = {
 };
 
 export const EN_EXTRA = {
+  'Vuruş': 'Strike', // B3 T8 G4: Savaşçı temel yeteneği (KO adı "Stroke" yerine anlamca doğru karşılık)
   'Günün Şampiyonu': 'Champion of the Day',
   'Haftanın Şampiyonu': 'Champion of the Week',
   'Ayın Şampiyonu': 'Champion of the Month',
@@ -3886,7 +3891,7 @@ export const EN_EXTRA = {
   "seçersen savaş baştan otomatik başlar. İstediğin an Otomatik’e yeniden dokunup kontrolü geri alırsın.": "on the screen before battle, the battle starts in auto mode. Tap Auto again at any time to take back control.",
   "Anladım": "Got it",
   "Sunucu saatiyle etkinlik programı": "Event schedule in server time",
-  "12 dalgada en çok yaratığı kes; şan ve taş verir. Günde 3 hak.": "Slay as many creatures as you can in 12 waves; gives glory and stones. 3 entries a day.",
+  "{0} dalgada en çok yaratığı kes; şan ve taş verir, {1}+ puanda Tav Közü. Günde 3 hak.": "Slay as many creatures as you can in {0} waves; gives glory and stones, and a Tempering Ember at {1}+ points. 3 entries a day.", // B3 T8 G4 (NI-3)
   "Kader Çarkı parçası verir. Yalnızca cumartesi ve pazar.": "Gives Wheel of Fate shards. Saturdays and Sundays only.",
   "Kazandığın her savaş tarafına puan yazar; kazanan taraf 3 gün fazla eşya düşürür.": "Every battle you win scores for your side; the winning side gets extra item drops for 3 days.",
   "Klanınla muhafızlara saldır; haftalık klan sıralaması.": "Attack the guards with your clan; weekly clan ranking.",
@@ -4103,6 +4108,16 @@ export const EN_EXTRA = {
   "Bir artı düşer{0}": "Drops one plus{0}",
   "+{0} ve altında başarısızlık yalnızca taş ve akçeye mal olur. Başarısızlık +{1} üstündeki eşyayı yalnızca bir artı düşürür; ayrı kırılma yoktur, eşya yok olmaz.": "At +{0} and below, failure only costs stones and akçe. Above +{1}, failure only drops the item by one plus; there is no separate breaking and the item is never destroyed.",
   "Uğur Muskası, +{0} ve üstündeki denemede seviye kaybını önler. Tav Közü başarı şansını ×{1} yapar. Sisli havada başarı şansı ×{2} olur (en çok +%{3} puan).": "A Lucky Charm prevents level loss on attempts at +{0} and above. A Tempering Ember makes the success chance ×{1}. In misty weather the success chance becomes ×{2} (at most +{3} points).",
+  '{0}/{1} Kademe · +{2} Güç': '{0}/{1} tiers · +{2} Power', // B3 T8 G4: Başarımlar başlık etiketi (ui-core.js CTX.ach; "Tier · Strength" yerine)
+  '{0} bölüm': '{0} section|{0} sections', // B3 T8 G4: Ansiklopedi Rehber sekmesi alt yazısı ("23 episode" yerine)
+  // B3 T8 G4 (NI-3): Rehber Örs ve Dünya Baskını Köz maddeleri
+  "Artı tavanı +{0}; KO takılarında en çok +{1}, Trol Kralı küpelerinde en çok +{2}.": "The plus cap is +{0}; KO jewelry goes up to +{1}, Troll King earrings up to +{2}.",
+  "Köz kullanmak zorunlu değildir; Közsüz de artı basılır. Köz şuralardan gelir: Dünya Baskını’nda savaştaki katkın Köz payı biriktirir (her 1,00 pay 1 Tav Közü); {0} Akın’da {1} ve üstü puan 1 Tav Közü verir; azılı, kaptan ve Boss yaratıklardan nadiren düşer.": "Embers are optional; you can forge without one. Embers come from: your battle contribution in the World Raid, which builds an Ember share (each 1.00 share is 1 Tempering Ember); {0} {1}+ points in a Raid give 1 Tempering Ember; elite, captain and Boss creatures rarely drop one.",
+  "baskın baraj ödüllerinde {0}. kademede {1}, {2}. kademede {3} Tav Közü vardır;": "the raid milestone rewards include {1} Tempering Embers at tier {0} and {3} at tier {2};",
+  "baskın baraj ödüllerinde de Tav Közü vardır;": "the raid milestone rewards also include Tempering Embers;",
+  "Köz: savaştaki katkın (hasar, cana yazılan şifa, emilen kalkan, önlenen hasar, düşmana kaybettirilen hamle) Köz payı biriktirir; her 1,00 pay 1 Tav Közü olur. {0}": "Embers: your battle contribution (damage, healing that restores health, shield damage absorbed, damage prevented, enemy moves lost to your control) builds an Ember share; each 1.00 share becomes 1 Tempering Ember. {0}",
+  "Baraj ödüllerinde de Tav Közü vardır: {0}. kademede {1}, {2}. kademede {3}.": "Milestone rewards include Tempering Embers too: {1} at tier {0}, {3} at tier {2}.",
+  "Baraj ödüllerinde de Tav Közü vardır.": "Milestone rewards include Tempering Embers too.",
   "Artı çarpanları: {0}.": "Plus multipliers: {0}.",
   "Taşlar": "Stones",
   "Hangi eşya için": "For which items",
@@ -4260,12 +4275,14 @@ export const EN_EXTRA = {
   "Zırhlı Savaş Atı": "Armoured Warhorse",
   "Her 4 turda sahibine azami canının %8’i kadar kalkan.": "Every 4 turns, shields its owner for 8% of their max HP.",
   "Gümüş Şahin": "Silver Falcon",
+  "Safir Aslan": "Sapphire Lion", // B3 T8 (G5): Ahır yoldaşı (shared/ahir.js elentha_aslan)
   "Her 3 turda düşmana saldırı gücünün %35’i kadar Keskin Dalma.": "Every 3 turns, a Keen Dive at the enemy for 35% of its attack power.",
   "Her 4 turda sahibine %10 can yenileme ve 1 tur +%10 saldırı.": "Every 4 turns, restores 10% HP to its owner and gives +10% attack for 1 turn.",
   "Kara Savaş Kurdu": "Black War Wolf",
   "Her 3 turda düşmana 2 tur süren kanama (tur başına saldırının %20’si).": "Every 3 turns, makes the enemy bleed for 2 turns (20% of attack per turn).",
   "Her 4 turda düşmanı sarsar: %30 hasar ve 1 tur −%10 düşman saldırısı.": "Every 4 turns, staggers the enemy: 30% damage and −10% enemy attack for 1 turn.",
   "Kül Ejderi": "Ash Dragon",
+  "Demir Yaban Domuzu": "Iron Boar", // B3 T8 (G5): Ahır yoldaşı (shared/ahir.js kragmir_domuz); öbür yoldaşlar gibi çevrilir
   "Her 4 turda Kül Alevi: saldırı gücünün %45’i kadar büyü hasarı.": "Every 4 turns, Ash Flame: magic damage equal to 45% of its attack power.",
   "Bu yoldaş henüz açılmadı.": "This companion is not unlocked yet.",
   "Böyle bir yoldaş yok.": "No such companion.",
@@ -4786,22 +4803,29 @@ export const EN_EXTRA = {
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
 export const EN_CTX = {
+  'Açılış': [['.yt-kv span', 'Unlocks at']], // B3 T8 G4: yetenek bilgi satırı ("Opening: level 3" yerine)
   'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
-  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st, .dsx-ft .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
+  'Açık': [['.wclock, .wslot, .whead, .ph-wn', 'Clear'], ['.dsk-st, .dsx-ft .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
   // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
   'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
   // İNGİLİZCE TAMAMLAMA (2 Ara 2026): ana görev haritası düğümü 3 satıra sığan kısa ad (ayrıntı panelinde tam ad kalır)
   'Yemin Pazarı’nda Fısıltı': [['.mq-n', 'Oath Market Whispers']], 'Ateşsiz Kazanın Kokusu': [['.mq-n', 'Fireless Cauldron']],
-  'Al': [['[data-a="mineTrade"], [data-a="marketBuy"], [data-a="premBuy"], [data-a="shopBuy"], [data-a="klBuy"], [data-a="payBuy"]', 'Buy']], // satın alma düğmesi · başka yerde ödül almak (Claim)     // hava durumu · başka yerde açık / kapalı
+  'Al': [['[data-a="mineTrade"], [data-a="tcBuy"], [data-a="marketBuy"], [data-a="premBuy"], [data-a="shopBuy"], [data-a="klBuy"], [data-a="payBuy"]', 'Buy']], // satın alma düğmesi · başka yerde ödül almak (Claim)     // hava durumu · başka yerde açık / kapalı
   // B3 Dalga 1 v3/v5: İngilizce savaş sonucu (AKÇE → GOLD, bölge bonusu, başkent düğmeleri) ve Örs maliyet satırı
-  'Akçe': [['.p25r-card.ak small', 'Gold']],
-  'akçe': [['.ors-cost', 'Gold']],
-  'akçe +%15': [['.p25r-ek', 'Gold +15%']],
+  'akçe': [['.ors-cost', 'Akçe']], // B3 T8 (G1): Örs maliyet satırında da korunan terim Akçe
+  'akçe +%15': [['.p25r-ek', 'Akçe +15%']], // B3 T8 (G2): para birimi korunan terim (Akçe); kart başlığı da Akçe
   'Elentha Ak Kuleleri': [['.p25bres .mbtns button', 'White Towers of Elentha']],
   'Kragmir Dağ Salonları': [['.p25bres .mbtns button', 'Mountain Halls of Kragmir']],
   // B3 tur 4: Oyuncu Pazarı sütun başlığı tekil (başka yerde 'Eşya' = Items sekmesi)
   'Eşya': [['.pz-th', 'Item']],
+  // B3 T8 (G3): Kral Otağı penceresi ana ekrandaki adıyla (Kral Otağı = King's Pavilion); sekme arayüz sözcüğü (Başbuğ unvanı korunur, alt yazıda geçer)
+  'Otağ · Elentha': [['#win header', 'King\'s Pavilion']], 'Otağ · Kragmir': [['#win header', 'King\'s Pavilion']], // başlık plakası göz düğmesine taşmasın: halk adı içerikte yazılı
+  'Başbuğ': [['#win[data-icm="taht"] nav.tabs', 'Throne']], 'Taht ve seçim': [['#win[data-icm="taht"] nav.tabs', 'Başbuğ & election']],
+  'Otağ': [['#modal .box.wx .mbtns', 'King\'s Pavilion']], // B3 T8 (G5): Diyarın Hâli düğmesi Kral Otağı'nı açar (ana ekran ve pencere adıyla aynı)
+  // B3 T8 (G3): Profil üst plakası parti gücü (Power; Güç niteliği değil) · Posta ek düğmesi kısa
+  'Güç:': [['.pq-rows', 'Power: ']],
+  'Ekleri al': [['.mlx-open', 'Claim']],
 };
 
 export const EN_CODES = {

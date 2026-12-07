@@ -54,8 +54,8 @@ export function kxView(hid, tabsHtml = '') {
     st.fire ? row('mag', 'Alev Hasarı', fmt(st.fire)) : '', st.bolt ? row('mag', 'Yıldırım Hasarı', fmt(st.bolt)) : '', row('def', 'Savunma', fmt(st.def)), row('crit', 'Kritik Oran', pct(st.crit)), st.critDmg ? row('crit', 'Kritik Hasar', pct(st.critDmg)) : ''].join('');
   const attrs = STAT_KEYS.map(k => `<div class="kx-a ${C.main === k ? 'main' : ''}" title="${esc(STATS[k].desc)}"><span>${STATS[k].name} <small>${RQ[k]}</small></span><b>${T[k]}</b><button class="kx-plus" data-a="sp" data-k="${k}" data-n="1" ${free >= 1 ? '' : 'disabled'} aria-label="${STATS[k].name} +1">+</button></div>`).join('');
   const stats = `<div class="kx-stats"><div class="kx-pow">${ri('power')}<span><small>Savaş Gücü</small><b>${fmt(power(st))}</b></span></div>
-    <h4>Temel Özellikler</h4><div class="kx-base">${base}</div><h4>Nitelikler</h4>${attrs}
-    <div class="kx-free">Dağıtılabilir Puan: <b class="${free ? 'on' : ''}">${free}</b></div><button class="kx-reset" data-a="statReset">${ri('list')}Sıfırla</button></div>`;
+    <h4>Temel Özellikler</h4><div class="kx-base">${base}</div><h4>Nitelikler</h4>
+    <div class="kx-free">Dağıtılabilir Puan: <b class="${free ? 'on' : ''}">${free}</b></div><div class="kx-attrs">${attrs}<button class="kx-reset" data-a="statReset">${ri('list')}Sıfırla</button></div></div>`; // B3 T8 (G4): nitelikler kendi kaydırma kutusunda (44 px satır)
   const list = sortItems(S.items.filter(x => passes(x, eq, cls)));
   const tabs = KV.slot ? `<div class="kx-ftabs"><button class="on">${SLOTS[KV.slot]}</button><button data-a="kxSlot" data-s="${KV.slot}">✕ Süzgeci kaldır</button></div>`
     : `<div class="kx-ftabs">${FILT.map(([k, n]) => `<button data-a="kxF" data-id="${k}" class="${KV.f === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;

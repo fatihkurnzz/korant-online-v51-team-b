@@ -1019,3 +1019,168 @@ html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv.s2-hv-sol .ph-tip { righ
    Başkent / Yemin Pazarı / Klan Obası: "İlk Alım" düğmesinin (.srail, üst 30 px) üst 6 px'ini üst şerit (#hud::before, 36 px, z 19,
    pointer-events) örtüyordu (51×42; Kragmir başkentte altta sunucu çipiyle 51×38) → ray şeridin üstünde (Premium çipi gibi); düğme 44×44. */
 html.h21.sehir2[data-sehir2][data-faction][data-faction] #game #hud > .srail { z-index: 20 !important; }
+
+/* ######################## SEKİZİNCİ TUR (G5) ######################## */
+/* ---- T8 · Maden (zorunlu ret EN: "COARSE WHETSTONE" BUY düğmesinin altında kesik): geniş ekranda takas sütunları 1.22/1/1 (taş adına yer),
+        taş adı yine sığmazsa sözcük sınırında iki satıra iner (kesilmez). Panel altında 6 px iç boşluk; ayraç başlığı satırın üstünde ayrı.
+        Dar ekranda (667) mevcut iki satırlı takas kalır (TR adları üç sütuna sığmıyor); sahne katmanı küçülüp yukarı alınır → madenci tam boy. ---- */
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 5px; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row { gap: 4px !important; border-width: 2px 10px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .ico { width: 28px !important; height: 28px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > b { font-size: 12px !important; line-height: 13px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > .mut { font: 600 11.5px/13px Inter, Georgia, serif !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] #page { padding-bottom: 6px !important; }
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] > .frame { min-height: min(256px, 100% - 92px) !important; }
+}
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow { min-width: 0; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > b { display: block; white-space: normal !important; overflow-wrap: normal; word-break: normal; text-wrap: balance; letter-spacing: 0 !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > .mut { color: #efe3c4 !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { position: relative; z-index: 1; }
+@media (max-width: 799.9px) and (max-height: 390px) {
+  html[data-faction][data-faction] #win.icm-var[data-icm="maden"] .icm-maden .mn-stage { transform-origin: 50% 0; scale: .62; translate: 0 -8px !important; }
+}
+/* takas başlığı: alttaki satırın üst süs taşı (orta mücevher) yazıya değmesin → yazı bandın üst kısmında */
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { line-height: 13px !important; box-sizing: border-box; padding-top: 1px !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { margin: -3px 12% !important; padding: 3px 0 !important; height: auto !important; line-height: 14px !important; background: radial-gradient(closest-side, #0b0e16 70%, #0b0e1600); }
+html[data-faction="ocak"][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { background: radial-gradient(closest-side, #140c0b 70%, #140c0b00); }
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) !important; }
+  /* Akçe oranı sığmazsa iki satır ("1 cevher →" / "3 akçe"); düğmenin altına girmez */
+  html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row .grow > .mut { flex-wrap: wrap !important; row-gap: 0; line-height: 12.5px !important; }
+}
+/* ---- T8 · Diyar Haritası: harita ana öğe — Harita sekmesinde pencere geniş ekranda 572 px (taht ve kral sağda görünür kalır),
+        harita sütunu genişler; dar ekranda sekme alt başlıkları sözcük sınırında iki satıra iner (kesilmez: "Hand out, issue dec…") ---- */
+@media (min-width: 800px) {
+  html[data-faction][data-faction] #win#win.icm-var:has(#page > .dmw) > .frame { min-width: min(572px, 66%) !important; }
+}
+@media (max-width: 760px) {
+  html[data-faction][data-faction] #win#win:has(.dmw) nav.tabs > button small { white-space: normal !important; letter-spacing: 0; line-height: 12.5px; text-wrap: balance; }
+}
+/* ---- T8 · Han: içecek satırları pencerenin iç çerçevesi içinde (yan ve alt köşe taşları satıra binmez); içecek görselleri büyük ve
+        aydınlık (56 px yuva, resmin boş kenarı kırpılır); açıklama tek satır (11.5 px), alt satır okunur kontrastta ---- */
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-grid { margin: 0 5px 7px; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-ic { width: 50px !important; height: 50px !important; padding: 1px; object-view-box: inset(14%); filter: brightness(1.2) saturate(1.15) contrast(1.05); }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-card { border-top-width: 3px !important; border-bottom-width: 3px !important; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-card .kb-btn { min-width: 0 !important; padding-inline: 0 !important; }
+@media (min-width: 800px) { html[data-faction][data-faction] #p28bina.korant-modal-tavern.icm-var { --kb-pan: 540px; } }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx p { font-size: 11.5px; white-space: nowrap; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-tx small { color: #ece0c2; }
+html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-card { gap: 7px; }
+@media (max-height: 390px) { html[data-faction][data-faction] #p28bina.korant-modal-tavern .kh-grid { margin-bottom: 3px; gap: 2px; } }
+/* Han, Elentha (halk kimliği yoktu): armasız sancak (mevcut V15 parçası) mavi-altına çekilir, üstüne özgün Elentha arması */
+html.v15-mekan[data-faction="sancak"] #p28bina.korant-modal-tavern > .icm > .g5-hsancak > img { filter: hue-rotate(205deg) saturate(.85) brightness(1.08); }
+html.v15-mekan[data-faction="sancak"] #p28bina.korant-modal-tavern > .icm > .g5-hsancak::after { background-image: var(--amb-sancak); }
+/* ---- T8 · Ahır: küçük resimler büyük ve aydınlık (kilitli olan da renkli; durum rozetle okunur), rozet yazısı büyük;
+        vitrin resminin koyu zemini sahneye karışır (koyu disk/vinyet yok); söz balonu vitrin levhasıyla üst üste binmez ---- */
+html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body > .ka-list > .ka-row { grid-template-columns: 70px minmax(0, 1fr) auto !important; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-por { width: 66px !important; height: 66px !important; border-color: #e0bd72; box-shadow: 0 0 0 1px #000, 0 2px 6px #000c; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-por img, html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row.kapali .ka-por img { filter: brightness(1.35) contrast(1.12) saturate(1.25); object-position: 50% 30%; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-dr { font: 700 12.5px/1 Inter, Georgia, serif; padding: 6px 11px; border-radius: 11px; background: #000a; }
+html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-vit > img { -webkit-mask-image: radial-gradient(closest-side, #000 62%, #0000 100%); mask-image: radial-gradient(closest-side, #000 62%, #0000 100%); mix-blend-mode: lighten; filter: brightness(1.12) contrast(1.05); }
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #p28bina.korant-modal-stable > .kb-body > .ka-list > .ka-row { grid-template-columns: 58px minmax(0, 1fr) auto !important; }
+  html[data-faction][data-faction] #p28bina.korant-modal-stable .ka-row .ka-por { width: 54px !important; height: 54px !important; }
+}
+/* ---- T8 · Diyarın Hâli: büyük güneş/ay odak resmi (saat kutusu); iki eşdeğer düğme (aynı birincil plaka); tam satırlardan artan yer satır
+        aralarına dağılır (ui-dunya.js fitRows → --fit-pad; sütun altı boş kalmaz); Kragmir'de başlık ve ayraçlarda kızıl vurgu ---- */
+html.v15[data-faction][data-faction] #modal .box.wx .whead .wph.g5v { width: 66px !important; height: 66px !important; margin-block: -10px -8px !important; }
+@media (max-width: 760px), (max-height: 390px) { html.v15[data-faction][data-faction] #modal .box.wx .whead .wph.g5v { width: 54px !important; height: 54px !important; margin-block: -8px -6px !important; } }
+html[data-faction][data-faction] #modal .box.wx .wfcs .wslot { margin-bottom: var(--fit-pad, 0px) !important; }
+html[data-faction][data-faction] #modal .box.wx .wbon .wrow { margin-bottom: var(--fit-pad, 0px) !important; }
+html[data-faction][data-faction] #modal .box.wx .in.wxin > .mbtns > .btn.btn { border-width: 0 22px !important; border-image: var(--v13-buton-birincil) 50% 88 fill / 22px 22px stretch !important; color: #fff4d8 !important; min-width: 150px; }
+html[data-faction="ocak"][data-faction] #modal .box.wx h3 { color: #ffb08a !important; }
+html[data-faction="ocak"][data-faction] #modal .box.wx .whead { box-shadow: inset 0 0 0 1px #c8643f99, inset 0 0 18px #8a2a1444 !important; }
+html[data-faction="ocak"][data-faction] #modal .box.wx .wslot.now { border-color: #e0784a !important; box-shadow: 0 0 6px #d0562a66; }
+html[data-faction="ocak"][data-faction] #modal .box.wx .wxg > div > h3::after { content: ''; display: block; height: 1px; margin: 2px auto 0; width: 60%; background: linear-gradient(90deg, #0000, #c8643f, #0000); }
+html[data-faction="sancak"][data-faction] #modal .box.wx .wxg > div > h3::after { content: ''; display: block; height: 1px; margin: 2px auto 0; width: 60%; background: linear-gradient(90deg, #0000, #7fb2ff, #0000); }
+/* ---- T8 · Kader Çarkı: çark büyük (pencere ~30 px yüksek → çark ~275 px), dilimler dokulu (iç ışık + kenar parıltısı; Kragmir kor/demir
+        tonları daha canlı), ödül simgeleri büyük; açıklama kutusunda iç boşluk ---- */
+html[data-faction][data-faction] #win#win:has(.g2-cark) > .frame { min-height: min(372px, 100% - 22px) !important; }
+@media (min-width: 800px) { html[data-faction][data-faction] #win#win .g2-cark { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr) !important; } }
+html[data-faction][data-faction] #win#win .g2-cark::before { margin-top: 2px !important; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool::before {
+  background: radial-gradient(circle, #ffd88a26 0 30%, rgba(0, 0, 0, 0) 31% 60%, rgba(0, 0, 0, .42) 100%),
+    repeating-conic-gradient(from calc(var(--d) / 2 - 1.1deg), #e6c27a 0deg 2.2deg, rgba(0, 0, 0, 0) 2.2deg var(--d)),
+    repeating-conic-gradient(from calc(var(--d) / -2), #6a5226 0deg var(--d), #24386a var(--d) calc(var(--d) * 2)) !important;
+  box-shadow: inset 0 0 0 2px #b08a42, inset 0 0 0 4px #0008, inset 0 0 22px #000c !important; }
+html[data-faction="ocak"][data-faction] #win#win .g2-cark > .wh-pool::before {
+  background: radial-gradient(circle, #ff8a4a2e 0 30%, rgba(0, 0, 0, 0) 31% 58%, rgba(0, 0, 0, .45) 100%),
+    repeating-conic-gradient(from calc(var(--d) / 2 - 1.1deg), #c8a066 0deg 2.2deg, rgba(0, 0, 0, 0) 2.2deg var(--d)),
+    repeating-conic-gradient(from calc(var(--d) / -2), #6e2416 0deg var(--d), #3a2e2c var(--d) calc(var(--d) * 2)) !important;
+  box-shadow: inset 0 0 0 2px #8a6a3a, inset 0 0 0 4px #0009, inset 0 0 22px #000c, 0 0 14px #ff5a2a33 !important; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri, html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .rib { width: 36px !important; height: 36px !important; --rib: 36px; }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri { filter: drop-shadow(0 0 5px #ffd36a88) drop-shadow(0 2px 2px #000); }
+html[data-faction][data-faction] #win#win .g2-cark > .wh-pool b { font-size: 13px !important; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+html[data-faction][data-faction] #win#win .g2-cark > .hint { padding: 7px 14px !important; margin-top: 2px !important; }
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .ri, html[data-faction][data-faction] #win#win .g2-cark > .wh-pool .rib { width: 30px !important; height: 30px !important; --rib: 30px; }
+}
+/* ---- T8 · Takvim (Yedi Gün): sekme sütunu dar ve sekmeler sütun boyunca (alt boş kalmaz) → ödül ızgarası geniş, yuvalar ve simgeler büyük;
+        7. gün sandığı iri, "Nadir" yazısı sandığın ALTINDA (simgeye binmez); Mühür Taşı (boyalı simgesi yok) taş madalyon zemininde;
+        sunucu saati başlık plakasının süsünden uzak (sağda) ---- */
+html[data-faction][data-faction] #win#win:has(.calx) nav.tabs { width: 140px !important; min-width: 140px !important; flex-basis: 140px !important; display: flex !important; flex-direction: column; gap: 8px !important; }
+html[data-faction][data-faction] #win#win:has(.calx) nav.tabs > button { flex: 1 1 0 !important; max-height: 82px; min-height: 50px !important; height: auto !important; }
+html[data-faction][data-faction] #win#win:has(.calx) nav.tabs > button small { white-space: normal !important; text-wrap: balance; }
+html[data-faction][data-faction] #win#win:has(.calx) > .frame > header > .wres.wtag { translate: 30px 0; }
+@media (max-width: 760px) {
+  html[data-faction][data-faction] #win#win:has(.calx) nav.tabs { width: 118px !important; min-width: 118px !important; flex-basis: 118px !important; gap: 6px !important; }
+  html[data-faction][data-faction] #win#win:has(.calx) > .frame > header > .wres.wtag { translate: 24px 0; }
+}
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd { width: 46px; height: 46px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .rib { --rib: 38px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > b { font-size: 12.5px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd { width: 50px; height: 46px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child { width: 66px; height: 62px; margin-block: -8px -4px; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; background: none; box-shadow: none; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib { --rib: 48px; margin: 0; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > b { position: static; margin-top: -2px; font: 700 12px/1 Cinzel, Georgia, serif; color: #9fd0ff; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+html[data-faction="ocak"][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > b { color: #ffb08a; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .ri-seal { width: 30px !important; height: 30px !important; border-radius: 50%; padding: 5px; box-sizing: border-box; background: radial-gradient(circle at 40% 35%, #8a7aa8, #3a2c52 70%, #1a1226); box-shadow: inset 0 0 0 1px #d8c6ff99, 0 2px 3px #000c; color: #f0e6ff; --ic: #f0e6ff; filter: drop-shadow(0 0 4px #c06bff66); }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .ri-seal svg { width: 100% !important; height: 100% !important; }
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd { width: 42px; height: 40px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .rib { --rib: 33px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child { width: 60px; height: 54px; margin-block: -6px -3px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib { --rib: 42px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .ri-seal { width: 27px !important; height: 27px !important; }
+}
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child { height: 56px; margin-block: -9px -6px; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib { --rib: 45px; }
+@media (max-height: 390px) {
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd { width: 40px; height: 37px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc .kd > .rib { --rib: 31px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child { width: 58px; height: 47px; margin-block: -9px -6px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > .rib { --rib: 37px; }
+  html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc.big .kd:first-child > b { font-size: 11px; }
+}
+html[data-faction][data-faction] #win#win .calx-n7 > .cal7 { flex: 1 1 0 !important; min-height: 0 !important; grid-auto-rows: minmax(0, 1fr) !important; }
+html[data-faction][data-faction] #win#win .calx-n7 .cal7 .kc { min-height: 0 !important; }
+/* ---- T8 · Çevrimiçi Ödüller: işlemeli kart çerçevesi (iç altın çizgi + süre kartuşu), sıradaki (kilitli) kartlar soluk, işleyen/hazır
+        kart parıltılı; sunucu saati her ölçüde başlığın solunda (tek konum); dar ekranda ödül satırları dengeli kırılır ---- */
+html[data-faction][data-faction] #modal .box.onl.p25b > .mctx { right: auto !important; left: 22px !important; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-c { border-width: 2px !important; box-shadow: inset 0 0 0 3px #0009, inset 0 0 0 4px #c9a45a77, 0 2px 6px #000a; }
+html[data-faction="sancak"][data-faction] #modal .box.onl.p25b .onx-c.run { box-shadow: inset 0 0 0 3px #0009, inset 0 0 0 4px #ffd36aaa, 0 0 14px #ffd36a99, 0 0 4px #4aa2ff; }
+html[data-faction="ocak"][data-faction] #modal .box.onl.p25b .onx-c.run { box-shadow: inset 0 0 0 3px #0009, inset 0 0 0 4px #ffb36aaa, 0 0 14px #ff8a3a99; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-c.lock { filter: brightness(.8) saturate(.8); }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-c .onx-t { background: linear-gradient(90deg, #0000, #0008 20% 80%, #0000); border-bottom: 1px solid; border-image: linear-gradient(90deg, #0000, #c9a45a, #0000) 1; }
+html[data-faction][data-faction] #modal .box.onl.p25b .onx-loot .chip { text-wrap: balance; }
+/* ---- T8 · Ana HUD (Başkent / Yemin Pazarı / Klan Obası): bina etiketleri 1 px büyük ---- */
+html.h21[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y .s2t { font-size: max(12px, calc(var(--s2u) * 20)) !important; }
+/* ---- T8 · Balık Tut: kova kutusu ortak çerçeveli (kova durumu okunur, metin iki satırı geçmez); OLTA AT birincil düğme belirgin (büyük) ---- */
+html[data-faction][data-faction] #modal .box.blkw .blk-bag { min-width: 96px; justify-content: center; text-align: center; border: 0 !important; border-image: var(--v13-ic-kart) 68 fill / 10px / 0 stretch; box-shadow: inset 0 0 0 1px #c9a45a55; background: none !important; }
+html[data-faction][data-faction] #modal .box.blkw .blk-bag .mut { line-height: 1.15 !important; text-wrap: balance; }
+html[data-faction][data-faction] #modal .box.blkw .blk-go { min-width: 168px; font-size: 17px; filter: drop-shadow(0 0 6px #ffd36a55); }
+html[data-faction][data-faction] #modal .box.blkw > .in.blk { grid-template-columns: minmax(96px, 1fr) auto auto auto !important; }
+@media (max-width: 760px) {
+  html[data-faction][data-faction] #modal .box.blkw > .in.blk { grid-template-columns: minmax(86px, 1fr) auto auto auto !important; column-gap: 5px !important; }
+  html[data-faction][data-faction] #modal .box.blkw .blk-bag { min-width: 86px; }
+  html[data-faction][data-faction] #modal .box.blkw .blk-go { min-width: 146px; font-size: 16px; }
+  html[data-faction][data-faction] #modal .box.blkw .blk-acts > .btn { font-size: 11px !important; padding-inline: 0 !important; letter-spacing: 0 !important; }
+}
+@media (min-width: 761px) { html[data-faction][data-faction] #modal .box.blkw { width: min(690px, 96%) !important; } html[data-faction][data-faction] #modal .box.blkw .blk-bag { min-width: 88px; } html[data-faction][data-faction] #modal .box.blkw > .in.blk { grid-template-columns: minmax(88px, 1fr) auto auto auto !important; } }
+/* Diyar Haritası, Elentha: taht salonu sahnesi aydınlık (mavi-altın gün ışığı; karanlık/gri değil) */
+html[data-faction="sancak"][data-faction] #win#win.icm-var:has(#page > .dmw) .icm-sahne { filter: brightness(1.2) saturate(1.12) contrast(1.03); }
+html[data-faction][data-faction] #win#win #page > .dm-sum { margin-top: 4px !important; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard > .zc-foot { border-left: 1px solid #c9a45a66; padding-left: 8px; }
+html[data-faction][data-faction] #win#win #page > .dmw .zcard > :is(.zc-bon, .zc-foot) { font-weight: 600 !important; }
+html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { pointer-events: none; } /* başlık bandı komşu düğmelerin dokunma kutusunu örtmesin (44×44) */

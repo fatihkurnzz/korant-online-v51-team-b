@@ -38,6 +38,7 @@ import { POT } from '../shared/mana.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { CLASSES, FACTIONS, GAME, UNLOCK, QUESTS, IDLE, hourOf, weekDay } from '../shared/content.js';
 import { seasonEndAt } from '../shared/pvp.js';
+import { RULES } from '../shared/rules.js'; // B3 T8 (G4, NI-3): Akın kartı (dalga sayısı, Tav Közü eşiği)
 import { GRADES, itemBase } from '../shared/items.js';
 import { ZONES } from '../shared/zones.js';
 import { idleStock } from '../shared/calc.js';
@@ -199,7 +200,7 @@ function eventList(t) {
   const akinOpen = h % 4 === 0, akinEnd = hourStart(t) + H, akinNext = hourStart(t) + (4 - (h % 4)) * H;
   const riftOpen = wd >= 5, riftNext = dayEnd + (4 - wd) * 24 * H; // cumartesi 00:00
   return [
-    { id: 'akin', icon: 'akin', name: 'Akın', desc: '12 dalgada en çok yaratığı kes; şan ve taş verir. Günde 3 hak.', open: akinOpen, at: akinOpen ? akinEnd : akinNext, every: '4 saatte bir · 1 saat', go: () => ACT.gate({ tab: 'events' }), lock: 'arena' },
+    { id: 'akin', icon: 'akin', name: 'Akın', desc: `${RULES.akin.waves} dalgada en çok yaratığı kes; şan ve taş verir, ${RULES.akin.emberAt}+ puanda Tav Közü. Günde 3 hak.`, open: akinOpen, at: akinOpen ? akinEnd : akinNext, every: '4 saatte bir · 1 saat', go: () => ACT.gate({ tab: 'events' }), lock: 'arena' },
     { id: 'rift', icon: 'rift', name: 'Gök Yarığı', desc: 'Kader Çarkı parçası verir. Yalnızca cumartesi ve pazar.', open: riftOpen, at: riftOpen ? wk : riftNext, every: 'Hafta sonu', go: () => ACT.gate({ tab: 'dungeons' }), lock: 'rift' },
     { id: 'war', icon: 'banner', name: 'Büyük Sefer', desc: 'Kazandığın her savaş tarafına puan yazar; kazanan taraf 3 gün fazla eşya düşürür.', open: true, at: wk, every: 'Haftalık', go: () => ACT.gate({ tab: 'events' }) },
     { id: 'siege', icon: 'siege', name: 'Hisar Kuşatması', desc: 'Klanınla muhafızlara saldır; haftalık klan sıralaması.', open: true, at: wk, every: 'Haftalık · klan', go: () => ACT.gate({ tab: 'events' }), lock: 'siege' },

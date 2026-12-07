@@ -119,7 +119,7 @@ const BOSS_ESCORT = {
 function spot(u, n, idx = u.slot, hasBoss = false) {
   const big = u.boss && u.side !== 'A', mon = !!u.mon;
   const EF = hasBoss && !big && u.side !== 'A' ? BOSS_ESCORT[n] : null;
-  const F = EF || FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, view.w / view.h / 2.17);
+  const F = EF || FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, (view.w / view.h / 2.17) ** 1.4); // B3 T8 (G2, yalnız görünüm): dar ekranda (667×375) iki taraf merkeze daha yakın → düşman kenardan taşmaz
   const yay = !EF && n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
   const bx = F ? F[0][0] + (F[i][0] - F[0][0]) * yay : ((n - 1) / 2 - i) * 1.4 * yay;
   const bz = F ? (F[0][1] + (F[i][1] - F[0][1]) * yay) * (hasBoss && !EF && !big && u.side !== 'A' ? 0.78 : 1) : 3.4;
@@ -159,11 +159,15 @@ const vfx26Tur = (crit, el) => crit ? 'kritik' : ['fire', 'arcane', 'dark'].incl
 // ---- P26 (N2): düşman can çubukları ayrık dursun ----
 // Her karede çubukların hedef yeri (başın üstü) hesaplanır; öndeki (ekranda daha aşağıdaki) birim yerinde kalır, arkadakiler
 // üst üste biniyorsa çubuk yüksekliği kadar yukarı kaydırılır. Sonuç: her çubuk ayrık bir yerde, aynı sıra her karede.
-let engel = null, engelN = 0; // boss can çubuğu (#bboss) dikdörtgeni: kahraman çubuğu onun altına iner
+let engel = null, engelN = 0, ustEngel = []; // boss can çubuğu (#bboss) dikdörtgeni: kahraman çubuğu onun altına iner
+// B3 T8 (G2): HUD sayıları binlik ayırıcılı (dile göre: TR 3.866 · EN 3,866)
+const sayiB = n => n.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'tr-TR');
 function hudAyir(list) {
   list.sort((p, q) => q.py - p.py);
   const yer = [];
-  if (++engelN % 30 === 1) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null; }
+  if (++engelN % 30 === 1) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null;
+    // B3 T8 (G2, yalnız görünüm): üst HUD panelleri (oyuncu çerçevesi, hedef çerçevesi, dalga bandı, çıkış) dünya üstü çubuklar için ek engel → baş üstü rozet/can çubuğu panelin altına iner
+    ustEngel = Math.abs(innerWidth - view.w) < 2 ? ['ystat', 'btgt', 'bwave', 'bctl'].map(id => document.getElementById(id)).filter(e => e && !e.hidden && e.offsetParent !== null).map(e => e.getBoundingClientRect()).filter(r => r.width && r.top < innerHeight * 0.3) : []; }
   const cak = (px, hw, y, hh, b) => Math.abs(b.px - px) < (b.hw + hw) / 2 + 4 && y > b.y - b.hh - 7 && y - hh < b.y + 7;
   const eng = (px, hw, y, hh) => engel && Math.abs(px - (engel.left + engel.right) / 2) < engel.width / 2 + hw / 2 && y - hh < engel.bottom + 2 && y > engel.top - 2;
   for (const a of list) {
@@ -189,6 +193,7 @@ function hudAyir(list) {
       if (!c) break;
       y = c.y + a.hh + 8;
     }
+    for (const r of ustEngel) if (Math.abs(a.px - (r.left + r.right) / 2) < r.width / 2 + a.hw / 2 && y - a.hh < r.bottom + 3) y = r.bottom + a.hh + 4;
     a.y = y; yer.push(a);
   }
 }
@@ -465,8 +470,8 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     const hp = Math.max(0, Math.round(heroA.shown)), mp = Math.max(0, Math.round(heroA.shownMp ?? 0)), k = hp + ':' + mp;
     if (k === SB.k) return;
     SB.k = k;
-    SB.hp.style.width = SB.tr.style.width = (100 * hp / hero.maxHp) + '%'; SB.hpT.textContent = `${hp} / ${hero.maxHp}`; stat.classList.toggle('low', hp < hero.maxHp * 0.3);
-    if (SB.mp) { SB.mp.style.width = (100 * mp / hero.maxMp) + '%'; SB.mpT.textContent = `${mp} / ${hero.maxMp}`; }
+    SB.hp.style.width = SB.tr.style.width = (100 * hp / hero.maxHp) + '%'; SB.hpT.textContent = `${sayiB(hp)} / ${sayiB(hero.maxHp)}`; stat.classList.toggle('low', hp < hero.maxHp * 0.3);
+    if (SB.mp) { SB.mp.style.width = (100 * mp / hero.maxMp) + '%'; SB.mpT.textContent = `${sayiB(mp)} / ${sayiB(hero.maxMp)}`; }
   }
   // ---- Parti rayı (sol) ve hedef çerçevesi (sağ üst): 19 Kas gece, kullanıcının savaş referansı ----
   // Rayda tarafımızın bütün birimleri (portre, seviye, can), hedef çerçevesinde boss ya da sıradaki/son düşman. Veri canlı birimden.
@@ -508,7 +513,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     if (!t) { tgtEl.hidden = true; return; }
     const u = t.unit, p = Math.max(0, Math.min(100, 100 * Math.max(0, t.shown) / u.maxHp));
     tgtEl.hidden = false; tgtEl.className = u.boss ? 'boss' : '';
-    tgtEl.innerHTML = `<div class="bt-info"><b>${escH(u.name)}</b><div class="bt-bar"><s style="width:${p}%"></s><i style="width:${p}%"></i><em>${Math.round(Math.max(0, t.shown)).toLocaleString('tr-TR')} / ${u.maxHp.toLocaleString('tr-TR')}</em></div><small>Sv. ${u.lvl}${u.boss ? ' · Boss' : ''}</small></div><div class="bt-port">${portOf(u)}</div>`;
+    tgtEl.innerHTML = `<div class="bt-info"><b>${escH(u.name)}</b><div class="bt-bar"><s style="width:${p}%"></s><i style="width:${p}%"></i><em>${sayiB(Math.round(Math.max(0, t.shown)))} / ${sayiB(u.maxHp)}</em></div><small>Sv. ${u.lvl}${u.boss ? ' · Boss' : ''}</small></div><div class="bt-port">${portOf(u)}</div>`;
   }
   // usable: sıra oyuncudaysa kullanılabilir yeteneklerin listesi; değilse null (çubuk görünür ama kapalı)
   function drawBar(usable) {

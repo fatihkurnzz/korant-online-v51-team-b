@@ -48,7 +48,7 @@ async function drink(id, confirm) {
 function hanV15() {
   const icm = document.querySelector('#p28bina.korant-modal-tavern > .icm'), u = icm && v15Url('han-hanci');
   if (!u || icm.querySelector('.g5-hanci')) return;
-  const sn = v15Url('han-kizil-sancak'); // yalnız Kragmir paketinde var
+  const sn = v15Url('han-kizil-sancak') || v15Url('han-kizil-sancak', 'ocak'); // yalnız Kragmir parçası var; B3 T8 (G5): Elentha'da aynı armasız sancak CSS ile maviye çekilir + --amb-sancak
   icm.querySelector('.icm-sahne')?.insertAdjacentHTML('afterend', `${sn ? `<span class="g5-hsancak" aria-hidden="true"><img src="${sn}" alt="" draggable="false"></span>` : ''}<img class="g5-hanci" src="${u}" alt="" aria-hidden="true" draggable="false" decoding="async">`);
 }
 /** Han penceresini açar (başkent hotspot'u `han`). */

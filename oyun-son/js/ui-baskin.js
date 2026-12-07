@@ -55,7 +55,7 @@ hooks.baskinCard = D => {
 // Köz katkı dökümü (savaş sonu; kurallar shared/katki.js). Sayılar sunucunun savaş tekrarından gelir.
 const kozK = n => (n / 1000).toFixed(3).replace('.', ','); // binde pay: üç basamak (taban 0,002)
 const KOZ_NEDEN = { acts: 'çok az hamle', eff: 'hamlelerin çoğu etkisiz', low: 'katkı çok düşük' };
-export const KOZ_KURAL = 'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır. Her ek katkının getirisi biraz daha azdır (sert tavan yok). Eşya tek başına pay getirmez, yalnız savaştaki katkın sayılır. Pay birikir, her 1,00 birikim 1 Tav Közü olur.';
+export const KOZ_KURAL = 'Köz kuralı: geçerli katılım taban pay verir; hasar, cana yazılan şifa, emilen kalkan, önlenen hasar ve düşmana kaybettirilen hamle katkı payını artırır. Her ek katkının getirisi biraz daha azdır. Hasarın sert tavanı yoktur; destek katkısının vardır: şifa, kalkan ve önlenen hasar ayrı ayrı en çok 0,1, denetim en çok 0,05, destek toplamı en çok 0,15 sayılır (boss canına oranla). Eşya tek başına pay getirmez, yalnız savaştaki katkın sayılır. Pay birikir, her 1,00 birikim 1 Tav Közü olur.';
 hooks.kozLine = r => {
   const K = r.katki;
   if (!K) return '';

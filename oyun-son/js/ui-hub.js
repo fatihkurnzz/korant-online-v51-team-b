@@ -373,7 +373,7 @@ function havaHtml(s2) {
   const parts = k === 'clear' ? [] : String(W.short).split(' · ');
   const eff = k === 'clear' ? '<span class="n">Hava dingin · Etkisi yok</span>' : parts.map((x, i) => `<span class="${i ? 'c' : 'b'}">${esc(x)}</span>`).join('');
   const nxt = nx ? `Sonraki dilim (${clockOf(nx.from)}): ${WEATHER[nx.k].name}${nx.k === 'clear' ? ' · Etkisi yok' : ' · ' + WEATHER[nx.k].short}` : '';
-  return `<button class="ph-main" data-a="p23Hava" aria-expanded="${hvOpen}"><i class="ph-ico" style="background-image:var(--v15-hava-${v15Hava(k, t)}, var(--p23-hava-${HV_ICON[k]}))"></i><span class="ph-t"><b>${clockOf(t)} · ${esc(W.name)}</b><span class="ph-e">${eff}</span></span></button>
+  return `<button class="ph-main" data-a="p23Hava" aria-expanded="${hvOpen}"><i class="ph-ico" style="background-image:var(--v15-hava-${v15Hava(k, t)}, var(--p23-hava-${HV_ICON[k]}))"></i><span class="ph-t"><b>${clockOf(t)} · <span class="ph-wn">${esc(W.name)}</span></b><span class="ph-e">${eff}</span></span></button>
     <button class="ph-srv" data-a="server" title="Sunucu bilgileri">${s2 ? `<span class="s2-sv"><b>${esc(SERVER.name)}</b><small>Sunucu</small></span>` : ''}${s2 ? '' : esc(SERVER.name) + ' '}▾</button>
     <div class="ph-tip" role="tooltip"><b>${esc(W.name.toLocaleUpperCase('tr'))} · ${clockOf(cur.from)}–${clockOf(cur.to)}</b><span>${esc(W.line)}</span><em>${esc(nxt)}</em></div>`;
 }

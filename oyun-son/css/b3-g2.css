@@ -1362,3 +1362,226 @@ html.v15[data-faction][data-faction][data-faction][data-faction] #win #bkCard .b
 /* tam genişlik V15 afişte söz satırı sağa uzuyor: "Lav Yürek geldi" bandı (afişin sağ altı) bölgesine girmesin */
 html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb:has(> .nb-st .nb-boss) > .nb-head:has(> .nb-ban.v15a) > .nb-hd p { max-width: 50% !important; }
 html.v15-pve[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head:has(> .nb-ban.v15a) > .nb-hd p { text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 8px #000c !important; }
+
+/* ######################## B3 TUR 8 (G2) — önceki kuralların üstüne ######################## */
+/* ---- Dünya Baskını: Irk katkısı + Saldır eylemi her ölçüde görünür (kaydırma kabının altına yapışık şerit); ödül kademeleri daha alçak ---- */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-alt {
+  position: sticky !important; bottom: -8px !important; z-index: 6 !important; margin: 0 -10px !important; padding: 5px 10px 6px !important;
+  background: linear-gradient(180deg, #0b0d14f2, #07080df7) !important; border-top: 1px solid color-mix(in srgb, var(--u-tsel, #c9a45a) 70%, transparent) !important; box-shadow: 0 -6px 10px #0009 !important;
+}
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-alt { background: linear-gradient(180deg, #160b08f2, #0c0605f7) !important; }
+html.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od:has(> .bk-rb) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px 3px !important; }
+html.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb { padding: 1px 2px 1px 1px !important; line-height: 1.08 !important; overflow-wrap: normal !important; hyphens: none !important; }
+html.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > .rib { --rib: 22px; }
+html.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > span { overflow-wrap: normal !important; word-break: normal !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div { min-height: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div > b { font-size: 13px !important; line-height: 1.05 !important; }
+/* 667: kademe ~150 px → ödül tek sütun ama satır daha sık; afiş alçak */
+html.narrow.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od:has(> .bk-rb) { grid-template-columns: minmax(0, 1fr) !important; gap: 1px !important; }
+html.narrow.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > .rib { --rib: 17px; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard > .bk-scene { height: 60px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-alt { padding: 3px 8px 4px !important; margin: 0 -8px !important; }
+
+/* ---- Kristal Nöbeti: sandık başlığı + açıklama tek satır (EN'de Yeşil Sandık son satırı kesilmesin); alt panellere nefes payı ---- */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; align-items: baseline !important; column-gap: 8px !important; row-gap: 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > b { grid-column: 1 !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > small { grid-column: 2 !important; text-align: right !important; line-height: 1.1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > .nb-od { grid-column: 1 / -1 !important; row-gap: 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard { overflow: clip !important; }
+/* eylem şeridi tek sıra: Irk katkısı | durum çipleri (alt alta) | Saldır */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-alt { grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; column-gap: 10px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-eylem { flex-direction: row !important; align-items: center !important; justify-content: flex-end !important; gap: 6px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips { flex-direction: column !important; align-items: stretch !important; justify-content: center !important; gap: 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips > .chip { padding: 1px 7px !important; font-size: 11px !important; line-height: 1.2 !important; justify-content: center !important; }
+html[lang="en"].v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > .rib { --rib: 18px; }
+html.narrow.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb { padding: 0 2px 0 1px !important; line-height: 1.05 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div { padding-bottom: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-alt { padding: 2px 8px 7px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk { row-gap: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub { line-height: 1.12 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-body { gap: 2px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-pool { height: 11px !important; }
+html.narrow.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch .nb-od > i.nb-rb > .rib { --rib: 16px; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch .nb-od { row-gap: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch .nb-od > i { line-height: 1.15 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch { gap: 2px !important; justify-content: flex-start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div + div { padding-top: 2px !important; }
+
+/* ---- Savaş Öncesi VS (Tur 8): figür kartın sol yarısını baştan aşağı doldurur; Karakter düğmesi sağ sütunda sayıların ALTINDA (portreyi örtmez);
+   dalga kartları içeriğe göre genişler, yazı kutuda kalır (en çok 2 satır); VS arması büyük ---- */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside {
+  grid-template-columns: minmax(0, 50%) minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) auto auto auto !important;
+  grid-template-areas: "hd hd" "art ." "art guc" "art st" "art kr" !important; column-gap: 6px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > :is(.vs2-img, .vs2-bilinmez) { grid-area: art !important; grid-row: 2 / -1 !important; grid-column: 1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-bilinmez { grid-column: 1 / -1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-img.v15p { position: relative !important; overflow: hidden !important; display: block !important; border-radius: 3px !important; box-shadow: inset 0 0 0 1px #c9a45a66 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-img.v15p > img { position: absolute !important; inset: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover !important; object-position: 50% 14% !important; transform: none !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-img.v15p > img { object-position: 50% 26% !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr {
+  grid-area: kr !important; align-self: end !important; justify-self: stretch !important; width: auto !important; margin: 4px 0 0 !important;
+  min-height: 40px !important; height: 40px !important; font-size: 13px !important; border-width: 4px 12px !important; border-image-width: 9px 18px !important; position: relative !important; inset: auto !important; transform: none !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr::after { content: "" !important; position: absolute !important; inset: -3px -2px !important; background: none !important; border: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr { min-height: 28px !important; height: 28px !important; margin-top: 3px !important; font-size: 12px !important; border-width: 3px 10px !important; border-image-width: 7px 14px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr::after { inset: -9px -4px -8px !important; }
+/* düşman adı: kısaltma yok — sığmazsa iki satır */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-pl > span > b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-wrap: balance !important; line-height: 1.05 !important; }
+/* VS arması */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .p27-vsa { width: 76px !important; height: 76px !important; margin: -4px auto -6px !important; filter: drop-shadow(0 0 10px #ffb04a88) drop-shadow(0 2px 4px #000) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .p27-vsa { width: 50px !important; height: 50px !important; margin: -2px auto -4px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .p27-vsa > img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+/* dalga kartları */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wvs { gap: 5px !important; align-items: stretch !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv {
+  flex: 1 1 auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding: 3px 7px 3px 4px !important; gap: 5px !important; align-items: center !important; overflow: visible !important; box-sizing: border-box !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv .vs2-wp { display: block !important; width: 24px !important; height: 24px !important; flex: none !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv > span { display: flex !important; flex-direction: column !important; min-width: 0 !important; gap: 1px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv b { display: block !important; margin: 0 !important; font-size: 11.5px !important; line-height: 1.1 !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv small { display: block !important; -webkit-line-clamp: none !important; overflow: visible !important; font-size: 11px !important; line-height: 1.1 !important; white-space: normal !important; text-wrap: balance !important; }
+/* eylemler sıkı: dalgalara yer */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .btn.vs2-b2 { min-width: 46px !important; border-width: 4px 10px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .btn.vs2-b1 { min-width: 118px !important; border-width: 5px 16px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-dl { display: none !important; }
+/* 667: dalgalar kendi satırında (tek/iki satırlık kart, simgesiz), eylemler altında sağda */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt { flex-wrap: wrap !important; justify-content: flex-end !important; row-gap: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wvs { flex: 1 0 100% !important; width: 100% !important; overflow: visible !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv { min-height: 28px !important; padding: 2px 7px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv .vs2-wp { display: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv > span { display: block !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv b { display: inline !important; margin-right: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv small { display: inline !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .btn { height: 44px !important; min-height: 44px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv { border: 1px solid color-mix(in srgb, var(--u-tsel, #c9a45a) 55%, transparent) !important; border-image: none !important; border-radius: 4px !important;
+  background: linear-gradient(180deg, #1a1d28e6, #0b0d14f0) !important; box-shadow: inset 0 0 0 1px #0008, 0 1px 3px #0009 !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv { background: linear-gradient(180deg, #2a1410e6, #120807f0) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv.lead { border-color: #e2734acc !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv::before, html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv::after { content: none !important; }
+/* 667: Karakter ad şeridinin sağında (portre ve sayılar serbest); alt şeritler sıkı */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside { grid-template-rows: auto minmax(0, 1fr) auto auto !important; grid-template-areas: "hd hd" "art ." "art guc" "art st" !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr { grid-area: hd !important; align-self: center !important; justify-self: end !important; width: 92px !important; margin: 0 !important; z-index: 3 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside:has(> .vs2-kr) > .vs2-pl > span { align-items: flex-start !important; text-align: left !important; padding-right: 98px !important; min-height: 32px !important; justify-content: center !important; box-sizing: border-box !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside:has(> .vs2-kr) > .vs2-pl > span > small { justify-content: flex-start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt { padding: 3px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv { min-height: 26px !important; padding: 1px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2-alt .vs2-wv small { line-height: 1.05 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page { gap: 3px !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-pl > span > small { white-space: normal !important; flex-wrap: wrap !important; column-gap: 4px !important; line-height: 1.1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr { width: 84px !important; font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside:has(> .vs2-kr) > .vs2-pl > span { padding-right: 90px !important; padding-left: 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr { min-height: 44px !important; height: 44px !important; margin-top: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside:has(> .vs2-kr) > .vs2-pl > span { min-height: 46px !important; }
+
+/* ---- Savaş Sonucu (Tur 8): çoklu ödüllü eşya kartı genişler; ödül çipleri kartın iç alanında kalır (EN "Coarse Whetstone ×1" taşmıyordu) ---- */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div) { flex: 0 0 214px !important; max-width: 214px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div) { flex-basis: 196px !important; max-width: 196px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div) .loot { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; padding: 0 20px !important; align-items: stretch !important; overflow: hidden !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot > div:not(:only-child) { box-sizing: border-box !important; max-width: 100% !important; min-width: 0 !important; display: flex !important; align-items: center !important; gap: 4px !important; white-space: normal !important; line-height: 1.1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot > div:not(:only-child) > :not(.ri, .ico) { min-width: 0 !important; overflow-wrap: break-word !important; }
+/* alt düğme sırası pencere alt kenarından ayrık */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r > .mbtns, html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:last-child { margin-bottom: 8px !important; }
+/* ödül simgeleri biraz daha parlak */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card :is(.ri, .rib, .ico) { filter: drop-shadow(0 0 6px #ffd27a66) brightness(1.08) !important; }
+
+/* ---- Zindanlar (Tur 8): seçili zindan = kartın tamamını kaplayan büyük sahne (referanstaki geniş zindan bandı); solda koyu geçiş üstünde
+   ad · açıklama · ilerleme · çipler · Olası Ganimet, sağ altta Gir. Sahne kabı ve gövde display:contents (aynı DOM, yalnız yerleşim). ---- */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard {
+  position: relative !important; display: grid !important; grid-template-columns: minmax(0, 60%) minmax(0, 1fr) !important; grid-template-rows: auto auto auto auto auto minmax(0, 1fr) !important;
+  column-gap: 10px !important; row-gap: 3px !important; padding: 8px 12px 8px !important; box-sizing: border-box !important; overflow: hidden !important; isolation: isolate;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > :is(.zscene, .zbody) { display: contents !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > :is(svg, img.p31-zs) { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; object-position: 50% 45% !important; z-index: -2 !important; opacity: 1 !important; filter: brightness(1.12) saturate(1.08) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::before { content: "" !important; position: absolute !important; inset: 0 !important; z-index: -1 !important; pointer-events: none !important;
+  background: linear-gradient(90deg, #06080ef2 0%, #06080ee0 40%, #06080e80 58%, #06080e00 74%), linear-gradient(0deg, #06080e99, #06080e00 30%) !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::before { background: linear-gradient(90deg, #110605f2 0%, #110605e0 40%, #11060580 58%, #11060500 74%), linear-gradient(0deg, #11060599, #11060500 30%) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .zname { grid-column: 1 !important; grid-row: 1 !important; position: relative !important; inset: auto !important; margin: 0 !important; z-index: 1 !important;
+  font: 700 22px/1.1 Cinzel, Georgia, serif !important; letter-spacing: .03em !important; color: #ffe3a0 !important; text-shadow: 0 2px 4px #000, 0 0 10px #000 !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .zlock { grid-column: 2 !important; grid-row: 1 !important; position: relative !important; inset: auto !important; justify-self: end !important; z-index: 1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > p { grid-column: 1 !important; grid-row: 2 !important; margin: 0 !important; font-size: 12.5px !important; line-height: 1.25 !important; color: #efe6d0 !important; text-shadow: 0 1px 2px #000 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zt { grid-column: 1 !important; grid-row: 3 !important; margin: 2px 0 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbar { grid-column: 1 !important; grid-row: 4 !important; margin: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .chips { grid-column: 1 !important; grid-row: 5 !important; margin: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm { grid-column: 1 !important; grid-row: 6 !important; align-self: end !important; position: relative !important; inset: auto !important; z-index: 1 !important; margin: 2px 0 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns { grid-column: 2 !important; grid-row: 6 !important; align-self: end !important; justify-self: end !important; display: flex !important; gap: 6px !important; margin: 0 !important; position: relative !important; z-index: 1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns > .btn.red { flex: none !important; min-width: 150px !important; min-height: 46px !important; height: 46px !important; font: 700 17px/1 Cinzel, Georgia, serif !important; letter-spacing: .05em !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns > .btn:not(.red) { flex: none !important; min-height: 44px !important; height: 44px !important; }
+/* ganimet: büyük kutucuklar (simge 30 px), iki sütun */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm { background: #05070cb3 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > :is(.ico, img) { width: 30px !important; height: 30px !important; min-width: 30px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-ad { font-size: 12px !important; }
+/* 667 */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard { padding: 5px 8px 6px !important; row-gap: 2px !important; grid-template-columns: minmax(0, 66%) minmax(0, 1fr) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .zname { font-size: 17px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > p { font-size: 12px !important; line-height: 1.2 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > :is(.ico, img) { width: 24px !important; height: 24px !important; min-width: 24px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-ad { font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns { flex-direction: column !important; align-items: flex-end !important; gap: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns > .btn.red { min-width: 104px !important; font-size: 15px !important; }
+/* seçim şeridi: ad tek satır, ilk durum tek satır (667'de iki satıra kırılıyordu) */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { white-space: nowrap !important; letter-spacing: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { font-size: 11.5px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > small { font-size: 11px !important; white-space: nowrap !important; letter-spacing: -.1px !important; }
+/* sol alt açıklama kutusu: kenara dayanmasın */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .frame:has(#page > .zgrid) .hint, html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .frame:has(.zbg) nav.tabs ~ .hint { box-sizing: border-box !important; padding: 7px 10px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .chips { grid-column: 2 !important; grid-row: 5 !important; justify-self: end !important; align-self: end !important; justify-content: flex-end !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm { grid-row: 5 / 7 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard { grid-template-rows: auto auto auto auto minmax(0, 1fr) auto !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbtns { flex-direction: row !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard { grid-template-columns: minmax(0, 62%) minmax(0, 1fr) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > :is(.ico, img) { width: 22px !important; height: 22px !important; min-width: 22px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .chips { flex-direction: column !important; align-items: flex-end !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm { padding: 2px 6px 4px !important; gap: 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k { padding: 1px 6px 1px 1px !important; min-height: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > :is(.ico, img) { width: 26px !important; height: 26px !important; min-width: 26px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm > .gnm-l { gap: 2px 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard { padding-top: 5px !important; padding-bottom: 5px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zt { margin: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > :is(.ico, img) { width: 20px !important; height: 20px !important; min-width: 20px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-ad { line-height: 1.05 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zt { grid-column: 2 !important; grid-row: 1 / 3 !important; align-self: center !important; justify-self: end !important; max-width: 100% !important; flex-wrap: wrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .zbar { grid-column: 2 !important; grid-row: 3 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > p { grid-row: 2 / 5 !important; align-self: start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zbody > .chips { flex-direction: row !important; flex-wrap: wrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { text-transform: none !important; white-space: normal !important; line-height: 1.02 !important; text-wrap: balance !important; font-size: 12px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > small { white-space: normal !important; line-height: 1.05 !important; }
+
+/* ---- Taş Yemini (Tur 8): heykelin arkasındaki koyu dikdörtgen kalktı (yumuşak ışık halesi); şampiyon büyük; ad plakası kaideye bitişik ---- */
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig { background: radial-gradient(closest-side at 50% 58%, #ffd58a40, #ffd58a14 55%, transparent 100%) !important; }
+html.v15-halk[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig { background: radial-gradient(closest-side at 50% 58%, #ff9a5a40, #ff9a5a14 55%, transparent 100%) !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue { background: none !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon { grid-template-columns: 236px minmax(0, 1fr) !important; gap: 18px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue { margin-top: 18px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig .pt.full { height: 212px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon { grid-template-columns: 158px minmax(0, 1fr) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue { margin-top: 22px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig .pt.full { height: 168px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sped { margin-top: -4px !important; position: relative !important; z-index: 3 !important; }
+
+/* ---- Bölgeler (Tur 8): açıklama koyu panel üstünde (parlak ova görseli üstünde okunur); aşama kalkanları büyük + satır boyunca zincir çizgisi;
+   kapı/boss düğümlerinde yaratık portresi net (soluk kırmızı leke yerine) ---- */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > h3 { position: relative !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > p.mut:not(:last-child) {
+  padding: 3px 10px 4px !important; margin-left: -4px !important; margin-right: -4px !important; border-radius: 3px !important; color: #f3ead6 !important; text-shadow: 0 1px 2px #000 !important;
+  background: linear-gradient(90deg, #04060cdb 0%, #04060cc4 62%, #04060c8c 100%) !important; box-shadow: inset 0 0 0 1px #ffffff12 !important;
+}
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction] #win .zbg > p.mut:not(:last-child) { background: linear-gradient(90deg, #0e0504db 0%, #0e0504c4 62%, #0e05048c 100%) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > h3 { text-shadow: 0 2px 3px #000, 0 0 8px #000 !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg { grid-auto-rows: 48px !important; row-gap: 4px !important;
+  background: repeating-linear-gradient(180deg, transparent 0 23px, #c9a45a59 23px 25px, transparent 25px 52px) !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st > b { font-size: 16px !important; text-shadow: 0 1px 2px #000, 0 0 4px #000 !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img { opacity: 1 !important; filter: saturate(1.1) contrast(1.08) !important; width: 66% !important; height: 58% !important; inset: 14% 0 0 !important;
+  box-shadow: 0 0 0 2px #ffb07a, 0 0 8px #ff5a2acc !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st:is(.gate, .boss) { filter: drop-shadow(0 0 5px #ff5a2a99) drop-shadow(0 2px 2px #000) !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > b { position: relative !important; z-index: 2 !important; }
+html.narrow.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st > b { font-size: 14px !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img { z-index: 1 !important; border-radius: 50% !important; object-fit: cover !important; object-position: 50% 30% !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > :is(.kstars, span) { position: relative !important; z-index: 2 !important; }
+/* Kristal Nöbeti: afiş yazısının arkasında halk arması filigranı (özgün --amb-* madalyonu; yeni arma yok) */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before {
+  content: "" !important; position: absolute !important; z-index: -1 !important; left: -6px !important; top: 50% !important; width: 92px !important; height: 92px !important; transform: translateY(-50%) !important; pointer-events: none !important;
+  background: var(--amb-sancak) center / contain no-repeat !important; opacity: .5 !important; filter: drop-shadow(0 0 6px #000) !important;
+}
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before { background-image: var(--amb-ocak) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before { width: 70px !important; height: 70px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd { z-index: 1 !important; }
