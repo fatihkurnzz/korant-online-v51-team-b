@@ -64,8 +64,9 @@ const potLock = () => { const u = curHero; return !!u && TUTLOCK.pot() && ((u.po
 const lockMsg = () => { const w = $('#bwho'); if (w) w.innerHTML = '<b style="color:#ffd36a">Önce bir iksir iç!</b> · <span>Sağdaki Can ya da Mana iksirine dokun.</span>'; $('#skills .ypots')?.classList.add('tut-pulse'); };
 
 // 20 Kas (Kül, oynanışta): Tarikat düşmanı (birim `cult`) sahadayken savaş sahnesinin rengi solar (css .kul, v21 §16)
+let openFinish = null;
 const ashScene = on => document.getElementById('stage')?.classList.toggle('kul', !!on);
-export function hideBattleUI() { KAM.end(); ashScene(false); document.getElementById('bdwbar')?.remove(); battleUI.hidden = true; overlay.innerHTML = ''; onTap = null; ui.choose = null; ui.pickSkill = null; ui.primary = null; prim(false); BT.on = false; }
+export function hideBattleUI() { openFinish?.(); openFinish = null; KAM.end(); ashScene(false); document.getElementById('bdwbar')?.remove(); battleUI.hidden = true; overlay.innerHTML = ''; onTap = null; ui.choose = null; ui.pickSkill = null; ui.primary = null; prim(false); BT.on = false; }
 
 // Motor birimi → 3D görünüm. Kahraman birimleri tarafını (faction) ve silah modelini (wm) kendi taşır;
 // böylece meydandaki rakip parti de doğru görünür.
@@ -99,15 +100,34 @@ const FORM = {
   4: [[2.76, 3.04], [1.34, 5.51], [0.29, 2.09], [-1.53, 4.84]],
   5: [[2.83, 2.93], [1.59, 5.38], [0.89, 1.88], [-0.74, 4.66], [-3.10, 3.11]],
 }; // 22 Kas: yandan 3/4 (parti solda, düşman sağda)
+// O-5/O-6/O-10: yalnız çizim/konum sabitleri (mekanik, hasar, sıra ve süre değişmez)
+export const DD_SAVAS_GORUNUM = {
+  birimOlcek: 1.72,
+  mobOlcek: 1.96,
+  bossOlcek: 1.15,
+  bossX: -1.40,
+  bossZ: 12.0,
+  formYay: 1.24,
+};
+if (typeof window !== 'undefined') window.DD_SAVAS_GORUNUM = DD_SAVAS_GORUNUM;
+// O-5: boss dalgasında yardımcı yaratıklar bossun ön-solunda kademelenir (boss ile örtüşmez)
+const BOSS_ESCORT = {
+  1: [[2.85, 1.75]],
+  2: [[3.20, 0.95], [0.55, 3.15]],
+};
 // Birimin sahadaki yeri (yalnız konum; place ve kameranın ilk dalga kestirimi kullanır)
-function spot(u, n, idx = u.slot) {
+function spot(u, n, idx = u.slot, hasBoss = false) {
   const big = u.boss && u.side !== 'A', mon = !!u.mon;
-  const F = FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, view.w / view.h / 2.17);
-  const x = mon ? -4.6 : big ? -5.5 : F ? F[i][0] : ((n - 1) / 2 - i) * 1.4;
-  const z = mon ? 0 : (u.side === 'A' ? 1 : -1) * (big ? 6.2 : F ? F[i][1] : 3.4) * kz;
+  const EF = hasBoss && !big && u.side !== 'A' ? BOSS_ESCORT[n] : null;
+  const F = EF || FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, view.w / view.h / 2.17);
+  const yay = !EF && n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
+  const bx = F ? F[0][0] + (F[i][0] - F[0][0]) * yay : ((n - 1) / 2 - i) * 1.4 * yay;
+  const bz = F ? (F[0][1] + (F[i][1] - F[0][1]) * yay) * (hasBoss && !EF && !big && u.side !== 'A' ? 0.78 : 1) : 3.4;
+  const x = mon ? -4.6 : big ? DD_SAVAS_GORUNUM.bossX : bx;
+  const z = mon ? 0 : (u.side === 'A' ? 1 : -1) * (big ? DD_SAVAS_GORUNUM.bossZ : bz) * kz;
   return { x, z };
 }
-const SCALE_HERO = 1.3, SCALE_MOB = 1.15; // savaşta kahramanlar %30, canavarlar %15 büyük (kullanıcı 19 Kas)
+const SCALE_HERO = 1.3, SCALE_MOB = 1.15; // savaşta kahramanlar %30, canavarlar %15 büyük (kullanıcı 19 Kas); DD_SAVAS_GORUNUM.birimOlcek ile çarpılır
 function slowmo(realSec) { clock.scale = ui.speed * 0.25; setTimeout(() => { clock.scale = ui.speed; }, realSec * 1000); }
 // P26 (N1): boss evre parlaması beyaz değil koyu kızıl (p26-savas.css .flash.p26-faz); tam ekran beyaz kare görünmez
 function flashScreen() { const f = document.createElement('div'); f.className = 'flash p26-faz'; document.body.appendChild(f); setTimeout(() => f.remove(), 450); }
@@ -144,17 +164,31 @@ function hudAyir(list) {
   list.sort((p, q) => q.py - p.py);
   const yer = [];
   if (++engelN % 30 === 1) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null; }
+  const cak = (px, hw, y, hh, b) => Math.abs(b.px - px) < (b.hw + hw) / 2 + 4 && y > b.y - b.hh - 7 && y - hh < b.y + 7;
+  const eng = (px, hw, y, hh) => engel && Math.abs(px - (engel.left + engel.right) / 2) < engel.width / 2 + hw / 2 && y - hh < engel.bottom + 2 && y > engel.top - 2;
   for (const a of list) {
     if (!a.hw || ++a.hudOlc % 90 === 0) { a.hw = a.hud.offsetWidth || 90; a.hh = a.hud.offsetHeight || 20; a.hudOlc = a.hudOlc || 1; } // ölçü ara sıra (yerleşim zorlamasın)
     let y = a.py;
-    for (let n = 0; n < 6; n++) {
+    for (let n = 0; n < 8; n++) {
       // P33 (Gemini N5-01): komşu can çubukları arasında en az 7 px dikey boşluk (önce 2–3 px idi)
-      const c = yer.find(b => Math.abs(b.px - a.px) < (b.hw + a.hw) / 2 + 4 && y > b.y - b.hh - 7 && y - a.hh < b.y + 7);
+      const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
       if (!c) break;
       y = c.y - c.hh - 8;
     }
     y = Math.max(a.hh + 4, y);
-    if (engel && Math.abs(a.px - (engel.left + engel.right) / 2) < engel.width / 2 + a.hw / 2 && y - a.hh < engel.bottom + 2 && y > engel.top - 2) y = engel.bottom + a.hh + 4;
+    if (eng(a.px, a.hw, y, a.hh)) {
+      y = engel.bottom + a.hh + 4;
+      for (let n = 0; n < 8; n++) {
+        const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
+        if (!c) break;
+        y = c.y + a.hh + 8;
+      }
+    }
+    for (let n = 0; n < 8; n++) {
+      const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
+      if (!c) break;
+      y = c.y + a.hh + 8;
+    }
     a.y = y; yer.push(a);
   }
 }
@@ -198,9 +232,20 @@ function showBanner(text, small, side = 'A') {
 // 19 Kas: açılış ve bitiş kartları (sinematik; yalnızca sunum)
 const escH = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function openCard(title, waves) {
+  openFinish?.();
+  overlay.querySelectorAll('.bopen').forEach(el => el.remove());
+  const ms = Math.round(2100 / Math.max(1, ui.speed));
   const b = document.createElement('div'); b.className = 'bopen';
+  b.style.animationDuration = ms + 'ms';
   b.innerHTML = `<i class="l"></i><small>${waves > 1 ? `${waves} dalga` : 'Tek dalga'}</small><b>${escH(title)}</b><em>Savaş başlıyor</em><i class="r"></i>`;
-  overlay.appendChild(b); setTimeout(() => b.remove(), 2100);
+  b.querySelectorAll('i').forEach(el => { el.style.animationDuration = ms + 'ms'; });
+  overlay.appendChild(b);
+  return new Promise(res => {
+    let done = false;
+    const finish = () => { if (done) return; done = true; clearTimeout(tid); b.remove(); if (openFinish === finish) openFinish = null; res(); };
+    openFinish = finish;
+    const tid = setTimeout(finish, ms);
+  });
 }
 function endCard(won, draw = false) {
   const b = document.createElement('div'); b.className = 'bend ' + (draw ? 'draw' : won ? 'win' : 'lose');
@@ -210,6 +255,8 @@ function endCard(won, draw = false) {
 // Boss ad kartı: alttan kayan büyük ad, unvan, seviye ve zayıflık (yalnızca sunum)
 const EL_NAME = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };
 function bossCard(u) {
+  openFinish?.();
+  overlay.querySelectorAll('.bopen').forEach(el => el.remove());
   const M = MOBS[u.mob], b = document.createElement('div');
   b.className = 'bosscard';
   b.innerHTML = `<i></i><small></small><b></b><em></em>`;
@@ -241,18 +288,21 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const actors = new Map(); // birim kimliği → sahne aktörü
   const byId = id => actors.get(id);
 
-  function place(u, n, idx = u.slot) {
+  function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
     // 22 Kas (kullanıcının savaş referansı): YANDAN 3/4 görünüş. Kamera +x yanında; parti solda (z>0) sağa, düşman sağda (z<0) sola bakar.
     // Sıra (slot 0 = öndeki) kameraya en yakın; birimler önlü arkalı kademeli dizilir, yüzleri biraz kameraya döner.
     // Konumlar 880×406 telefonda ekrandaki hedef ayak noktalarından geri hesaplandı (referans: önde büyük, arkada küçük, kademeli);
     // dar ekranda (tablet, masaüstü) yanal açıklık ekran oranına göre daraltılır ki iki hat da kadrajda kalsın.
-    const { x, z } = spot(u, n, idx);
+    const { x, z } = spot(u, n, idx, hasBoss);
     const face = u.side === 'A' ? Math.PI - 0.55 : 0.55;
-    const lk = mon ? { look: u.look || { kind: 'monument' }, model: {} } : unitLook(u); if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO : SCALE_MOB) };
-    if (big) lk.look.scale = Math.min(lk.look.scale, 1.9);
-    const b2 = mon ? null : b2dOf({ ...u, model: lk.model }); if (b2) { lk.b2d = { ...b2, canli: u }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * (u.elite ? 1.2 : 1); } // 2B yaratık: türün kendi çiziminde boyu var (bestiary ölçeği iki kez küçültmesin) // 22 Kas: yan görünüşte boss kadraja sığsın (kahramanın ~1.5 katı)
+    const lk = mon ? { look: u.look || { kind: 'monument' }, model: {} } : unitLook(u);
+    const olc = DD_SAVAS_GORUNUM.birimOlcek, molc = DD_SAVAS_GORUNUM.mobOlcek;
+    if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
+    if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
+    const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
+    if (b2) { lk.b2d = { ...b2, canli: u }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.hitbox.scale.setScalar(Math.max(1, 1.1 / a.char.scale)); // küçük yaratıkların dokunma alanı da yeterince büyük kalsın
     a.unit = u; a.home = new THREE.Vector3(x, 0.1, z); a.face = face; a.shown = u.hp; a.hold = { t: Math.random() * 0.16 };
@@ -273,10 +323,36 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   // 22 Kas: kamera açılışı. İlk dalganın yerleri önceden kestirilir (düşmanlar henüz sahnede değil); taban kadraj
   // arka plan resminin projektörü olur (resim bu bakıştan birebir görünür).
   {
-    const pred = [], w0 = (setup.waves?.[0] || []).filter(u => u.side !== 'A'), rest = w0.filter(u => !u.boss);
-    w0.forEach(u => { const n = u.boss ? 1 : rest.length, { x, z } = spot({ ...u, side: 'B' }, n, u.boss ? 0 : rest.indexOf(u)), M = MOBS[u.mob]?.look || {}, k = (M.scale || 1) * SCALE_MOB * (u.boss ? 1.6 : 1), h = 2.0 * Math.min(u.boss ? 1.9 * 1.6 : 3, k) + 0.5; for (const y of [0, h]) for (const d of [-0.6, 0.6]) pred.push(Object.assign(new THREE.Vector3(x + d * 0.6, y, z + d), { side: "B" })); });
+    const pred = [], w0 = (setup.waves?.[0] || []).filter(u => u.side !== 'A'), rest = w0.filter(u => !u.boss), w0Boss = w0.some(u => u.boss);
+    const olc = DD_SAVAS_GORUNUM.birimOlcek, molc = DD_SAVAS_GORUNUM.mobOlcek;
+    w0.forEach(u => {
+      const n = u.boss ? 1 : rest.length, { x, z } = spot({ ...u, side: 'B' }, n, u.boss ? 0 : rest.indexOf(u), w0Boss);
+      const b2 = !u.mon && b2dOf({ ...u, model: {} });
+      let k, h;
+      if (b2 && !b2.hero) {
+        k = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
+        h = (u.boss ? 4.2 * 0.88 : 1.2) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
+      } else {
+        const M = MOBS[u.mob]?.look || {};
+        k = Math.min(u.boss ? 1.9 * olc : 3 * olc, (M.scale || 1) * SCALE_MOB * molc * (u.boss ? 1.3 : 1));
+        h = 1.9 * k + 0.16 * Math.max(0.8, k * 0.40);
+      }
+      const hw = (w0Boss ? 0.55 : 0.44) * Math.max(0.8, k), xk = w0Boss ? 0.6 : 0.28;
+      for (const y of [0, h]) for (const d of [-hw, hw]) pred.push(Object.assign(new THREE.Vector3(x + d * xk, y, z + d), { side: 'B' }));
+    });
     const r = KAM.begin(actors, pred);
-    setProjector(r.pos, r.look);
+    // O-10: tüm dalgalardaki en uzak birim/bossun projektöre uzaklığını hesapla ve arka plan perdesini arkasına yerleştir
+    let maxD = 0;
+    for (const a of actors.values()) maxD = Math.max(maxD, Math.hypot(a.home.x - r.pos.x, a.home.z - r.pos.z));
+    for (const wv of setup.waves || []) {
+      const wr = wv.filter(u => u.side !== 'A' && !u.boss), wb = wv.some(u => u.side !== 'A' && u.boss);
+      for (const u of wv) {
+        if (u.side === 'A') continue;
+        const { x, z } = spot({ ...u, side: 'B' }, u.boss ? 1 : wr.length, u.boss ? 0 : wr.indexOf(u), wb);
+        maxD = Math.max(maxD, Math.hypot(x - r.pos.x, z - r.pos.z));
+      }
+    }
+    setProjector(r.pos, r.look, maxD + 5);
   }
   // Anıt Savaşı şeridi: iki tarafın puanı, raunt ve anıta verilen hasar payı (battle.bdw; oynatılan olaylarla güncellenir)
   const bdwBar = battle.bdw ? (() => { const el = document.createElement('div'); el.id = 'bdwbar'; battleUI.appendChild(el); return el; })() : null;
@@ -424,7 +500,8 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     const foes = [...actors.values()].filter(a => (a.unit.side === 'B' || a.unit.side === 'N') && !a.gone && a.shown > 0); // 22 Kas: ekranda canlı olan (motor ileride olabilir; OTO'da çerçeve kayboluyordu)
     syncBoss(foes);
     const act = foes.find(a => a.unit.id === ui.active);
-    const t = foes.find(a => a.unit.boss) || act || foes.find(a => a.unit.id === tgtId) || foes[0];
+    // O-7 (B3 isteği): ekranda canlı düşman kalmadığında (dalga arası) son hedef çerçevesi gizlenmez; can 0 ile yeni dalganın ilk hedefi gelene dek kalır
+    const t = foes.find(a => a.unit.boss) || act || foes.find(a => a.unit.id === tgtId) || foes[0] || (tgtId != null && actors.get(tgtId)) || null;
     tgtId = t ? t.unit.id : null;
     const tk = t ? `${t.unit.id}:${Math.round(Math.max(0, t.shown))}:${PORT.get(t.unit.id) ? 1 : 0}` : ''; if (t && !PORT.get(t.unit.id)) portOf(t.unit); // portre henüz çizilmediyse sonra yeniden dene
     if (tk === tgtK) return; tgtK = tk;
@@ -714,7 +791,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         showBanner(`Kontrol noktası ${ev.n + 1}`, ev.winner === 'A' ? 'Kazanıldı' : ev.winner === 'B' ? 'Kaybedildi' : 'Berabere', ev.winner === 'A' ? 'A' : 'B');
         await wait(0.5);
       } else if (ev.t === 'wave') {
-        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; a.hud.remove(); a.char.root.visible = false; }
+        // O-2 (B3 isteği): eski dalganın düşman çerçevesi yeni dalganın birimleri yerleşene dek DOM'da kalır (yalnız çizim; savaş mantığı aynı)
+        const eskiHud = [];
+        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; eskiHud.push(a.hud); a.char.root.visible = false; }
         if (ev.n > 0) { showBanner(`${ev.restore ? 'Raunt' : 'Dalga'} ${ev.n + 1}/${ev.of}`, ev.restore ? 'Tarafın yenilendi' : 'Yeni düşmanlar', 'B'); await wait(0.5); }
         else if (setup.lead) showBanner('Açılış turu', 'Önce sen oynarsın', 'A'); // yaratıklara karşı ilk hamleler partinindir (battle.js: lead)
         if (ev.restore) for (const a of actors.values()) if (a.unit.side === 'A') {
@@ -722,13 +801,16 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
           fx(EVENT_FX.restore, a.char); syncStatus(a);
         }
         const us = ev.ids.map(id => battle.get(id));
-        const rest = us.filter(u => !u.boss); // boss ayrı yerde; kalanlar kendi sayılarına göre dizilir
-        const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u)); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
+        const rest = us.filter(u => !u.boss), hasBoss = us.some(u => u.boss); // boss ayrı yerde; yardımcılar ön-solunda dizilir
+        const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u), hasBoss); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
+        for (const h of eskiHud) h.remove();
         KAM.settle(true); // 22 Kas: yeni dalga → kadraj yeniden kurulur
         setTitle(); renderOrder();
+        let openDone = null;
+        if (ev.n === 0 && !ev.restore) { await wait(0.5); if (token !== world.token) return; openDone = openCard(title, setup.waves.length); } // O-8: düşmanların girişi (0,5 sn) bitti
         await wait(ev.n > 0 ? 0.6 : 0.1);
         const lead = fresh.find(a => a.unit.boss) || fresh.find(a => a.unit.captain);
-        if (lead) { await wait(ev.n > 0 ? 0 : 1.5); if (token !== world.token) return; await bossIntro(lead); } // ilk dalgada açılış kamerası bitsin
+        if (lead) { await wait(ev.n > 0 ? 0 : 1.5); if (openDone) await openDone; if (token !== world.token) return; await bossIntro(lead); } // ilk dalgada açılış kamerası ve açılış kartı bitsin
       } else if (ev.t === 'turn') {
         ui.active = ev.u; renderOrder();
         const a = byId(ev.u);
@@ -776,8 +858,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
 
   (async () => {
     let r = battle.advance();
-    openCard(title, setup.waves.length);
-    await wait(0.5);
+    // O-8 (B3 isteği): açılış kartı ilk dalganın birimleri yerleşip kadraj kurulduktan SONRA çizilir (wave n=0 dalında);
+    // ilk olay grubunda dalga yoksa eskisi gibi hemen çizilir. Olay sırası ve savaş kuralları değişmez.
+    if (!r.events.some(e => e.t === 'wave')) { openCard(title, setup.waves.length); await wait(0.5); }
     await play(r.events);
     while (!r.over) {
       if (token !== world.token) return;

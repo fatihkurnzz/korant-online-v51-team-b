@@ -363,6 +363,7 @@ html.k24[data-faction] #win .ors-r .ivc { min-width: 44px !important; min-height
 /* Y2 + Y3: Başarım/Seviye şeridi savaş sonuç ekranında sol-üst boş köşede sabit (880/667/412 animasyon dahil 0 çakışma); açık pencerede alt kenarda (zaten açık şeritler dahil) */
 @keyframes p33-serit-sabit { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
 .p33-serit.savas-altta, body:has(.p25bres) .p33-serit { top: calc(var(--sat, 0px) + 4px) !important; left: calc(var(--sal, 0px) + 10px) !important; right: auto !important; bottom: auto !important; translate: none !important; padding: 4px 14px !important; animation: p33-serit-sabit 2.3s ease forwards !important; }
-.p33-serit.pencere-altta, body:has(#win:not([hidden])) .p33-serit:not(.savas-altta) { top: auto !important; bottom: calc(var(--sab, 0px) + 4px) !important; padding: 3px 18px !important; animation: p33-serit-sabit 2.3s ease forwards !important; }
+.p33-serit.savas-ici, body:has(#battleUI:not([hidden])):not(:has(.p25bres)) .p33-serit { top: var(--p33-savas-top, clamp(86px, 21vh, 136px)) !important; left: max(14px, calc(var(--sal, 0px) + 14px)) !important; right: auto !important; bottom: auto !important; translate: none !important; padding: 4px 12px !important; max-width: min(210px, 38vw); border-radius: 6px; animation: p33-serit-sabit 2.3s ease forwards !important; }
+.p33-serit.pencere-altta, body:has(#win:not([hidden])) .p33-serit:not(.savas-altta):not(.savas-ici) { top: auto !important; bottom: calc(var(--sab, 0px) + 4px) !important; padding: 3px 18px !important; animation: p33-serit-sabit 2.3s ease forwards !important; }
 
 

@@ -1138,13 +1138,28 @@ html.p35[data-faction] body:has(.p25bres) .p33-serit {
   max-width: min(210px, 38vw);
   border-radius: 6px;
 }
+html.p35[data-faction] .p33-serit.savas-ici,
+html.p35[data-faction] body:has(#battleUI:not([hidden])):not(:has(.p25bres)) .p33-serit {
+  top: var(--p33-savas-top, clamp(86px, 21vh, 136px)) !important;
+  left: max(14px, calc(var(--sal, 0px) + 14px)) !important;
+  right: auto !important;
+  bottom: auto !important;
+  translate: none !important;
+  padding: 4px 12px !important;
+  max-width: min(210px, 38vw);
+  border-radius: 6px;
+}
 html.p35[data-faction] .p33-serit.savas-altta b,
-html.p35[data-faction] body:has(.p25bres) .p33-serit b {
+html.p35[data-faction] .p33-serit.savas-ici b,
+html.p35[data-faction] body:has(.p25bres) .p33-serit b,
+html.p35[data-faction] body:has(#battleUI:not([hidden])):not(:has(.p25bres)) .p33-serit b {
   font-size: 14px !important;
   letter-spacing: 1px;
 }
 html.p35[data-faction] .p33-serit.savas-altta small,
-html.p35[data-faction] body:has(.p25bres) .p33-serit small {
+html.p35[data-faction] .p33-serit.savas-ici small,
+html.p35[data-faction] body:has(.p25bres) .p33-serit small,
+html.p35[data-faction] body:has(#battleUI:not([hidden])):not(:has(.p25bres)) .p33-serit small {
   font-size: 10.5px !important;
 }
 

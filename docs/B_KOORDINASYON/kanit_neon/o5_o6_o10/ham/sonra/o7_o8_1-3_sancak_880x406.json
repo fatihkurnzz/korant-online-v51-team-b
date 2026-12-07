@@ -1,0 +1,68 @@
+{
+  "tag": "o7_o8_1-3_sancak_880x406",
+  "race": "sancak",
+  "stage": "1-3",
+  "W": 880,
+  "H": 406,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "timeline": [
+    {
+      "t": 0.3,
+      "bopen": false,
+      "huds": 4,
+      "foes": 3,
+      "heroHPct": 60.6,
+      "uiOverlaps": []
+    },
+    {
+      "t": 0.9,
+      "bopen": false,
+      "huds": 4,
+      "foes": 3,
+      "heroHPct": 50.2,
+      "uiOverlaps": []
+    },
+    {
+      "t": 1.5,
+      "bopen": false,
+      "huds": 4,
+      "foes": 3,
+      "heroHPct": 51.5,
+      "uiOverlaps": []
+    },
+    {
+      "t": 2.2,
+      "bopen": false,
+      "huds": 4,
+      "foes": 3,
+      "heroHPct": 56.9,
+      "uiOverlaps": []
+    },
+    {
+      "t": 3.5,
+      "bopen": false,
+      "huds": 4,
+      "foes": 3,
+      "heroHPct": 56.9,
+      "uiOverlaps": []
+    }
+  ],
+  "btgtGizliSayisi": 0,
+  "btgtGizliIlk": [],
+  "sonuc": {
+    "t": 54.08,
+    "gizli": false,
+    "txt": "Bandikut31 / 31Sv. 3",
+    "sonuc": false,
+    "ban": "",
+    "foes": 3
+  }
+}

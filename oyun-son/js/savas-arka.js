@@ -122,7 +122,7 @@ Object.assign(LIGHT, { vahran: LIGHT.harabe, kulgecit: LIGHT.volkan, kizilbahar:
   zkuyu: LIGHT.harabe, zyarik: LIGHT.harabe, zmuhur: LIGHT.ocak, zkule: LIGHT.ocak });
 
 // Projektör: resmin "çekildiği" kamera. Savaş kamerası (savas-kamera.js) taban kadrajını kurunca setProjector çağırır.
-const PROJ = { view: new THREE.Matrix4(), pos: new THREE.Vector3(13, 3.4, 0), look: new THREE.Vector3(0, 1.4, 0), set: false };
+const PROJ = { view: new THREE.Matrix4(), pos: new THREE.Vector3(13, 3.4, 0), look: new THREE.Vector3(0, 1.4, 0), minR: 0, set: false };
 const mats = new Set();
 const tmpCam = new THREE.PerspectiveCamera();
 function syncProj() {
@@ -130,8 +130,8 @@ function syncProj() {
   PROJ.view.copy(tmpCam.matrixWorldInverse);
 }
 syncProj();
-export function setProjector(pos, look) {
-  PROJ.pos.copy(pos); PROJ.look.copy(look); PROJ.set = true; syncProj();
+export function setProjector(pos, look, minR = 0) {
+  PROJ.pos.copy(pos); PROJ.look.copy(look); PROJ.minR = Math.max(0, +minR || 0); PROJ.set = true; syncProj();
   for (const m of mats) m.userData.reshape?.();
 }
 export const projector = () => PROJ;
@@ -223,7 +223,8 @@ export function buildBackdrop(group, id) {
     const ny = (1 - 2 * B[2]) / sy; // ufuk satırının projektör NDC'si
     const ang = pitch + Math.atan(ny * Math.tan(vfov / 2));
     const dist = ang < -0.02 ? P.y / Math.tan(-ang) : 60;
-    const R = Math.min(60, Math.max(21, dist));
+    // O-10: perde yarıçapı, en uzak birim/bossun projektöre uzaklığından (PROJ.minR) küçük olamaz; boss perdenin arkasına düşmez
+    const R = Math.min(80, Math.max(21, PROJ.minR || 0, dist));
     // zemin: projektörün ayağı çevresinde geniş daire (perdenin biraz dışına taşar: kenarda boşluk görünmez)
     const g0 = new THREE.CircleGeometry(R + 2, 64).rotateX(-Math.PI / 2).translate(P.x, 0, P.z);
     // perde: projektörün baktığı yönde ±110° yay, yerden 45 birim yükseğe

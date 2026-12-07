@@ -1,0 +1,67 @@
+{
+  "tag": "p33_1-25_1440",
+  "race": "sancak",
+  "stage": "1-25",
+  "W": 1440,
+  "H": 900,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "trig": {
+    "ok": true,
+    "lvl": null
+  },
+  "seritSnap": {
+    "cls": "p33-serit basarim savas-ici",
+    "text": "Başarım2",
+    "cssTopVar": "132px",
+    "serit": {
+      "x": 14,
+      "y": 132,
+      "w": 93,
+      "h": 38
+    },
+    "ystat": {
+      "x": 9,
+      "y": 27,
+      "w": 392,
+      "h": 97
+    },
+    "bboss": null,
+    "btgt": {
+      "x": 1038,
+      "y": 27,
+      "w": 392,
+      "h": 97
+    },
+    "skills": {
+      "x": 599,
+      "y": 828,
+      "w": 243,
+      "h": 66
+    },
+    "bparty": null,
+    "bwave": {
+      "x": 644,
+      "y": 4,
+      "w": 114,
+      "h": 30
+    },
+    "btitle": null,
+    "interYstat": 0,
+    "interBboss": 0,
+    "interBtgt": 0,
+    "interSkills": 0,
+    "interBparty": 0,
+    "interBwave": 0,
+    "interBtitle": 0
+  },
+  "modalSnap": null,
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "err404": []
+}
