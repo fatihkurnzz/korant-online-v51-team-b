@@ -63,3 +63,10 @@ kesin dosya/satır ve kabul ölçütü taşır. Opus kabul/ret/erteleme kararın
   - `modes.js baskin.build` ile parametrelerin bağlanması (yalnız yeni ön kayıt seçerse);
   - S1 tarama/doğrulama araçları (`tools/kabul/d1/`);
   - H1 K3 yeniden ölçümü.
+
+### OA-2 eki (07.12.2026, S1 ikinci deneme) — durum DEĞİŞMEDİ: UYGULAMA İSTENMİYOR
+- `D1_S1_ON_KAYIT_2.md` / `D1_S1_SONUC_2.md`: iki ön kayıtlı aday denendi. C2 "Aşınan Can" motor gerektiriyordu (`battle.js hurt`,
+  `t.hp -= taken` sonrası: boss → kahraman net can hasarının %25'i kadar azami can kalıcı düşer, taban başlangıcın %50'si; scratch farkı
+  `b2_tur2/s1/scratch_fark_tur2.diff`). Tarama sonucu FAIL (Sv65 +7/+5 1,0996 [1,0910; 1,1078]; K2 1,524; K4a %0,4) → **Opus'tan
+  uygulama istenmiyor.** C1 "Kül Yarası" veri düzeyindeydi (mevcut `rot` durumu; Opus dosyası gerekmez) ve o da FAIL.
+- OA-1 bildirim isteği aynen geçerli. Opus tarafında S1 için bekleyen iş yok.

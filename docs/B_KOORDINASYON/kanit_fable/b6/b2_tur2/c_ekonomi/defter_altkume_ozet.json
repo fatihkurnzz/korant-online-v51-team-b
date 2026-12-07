@@ -1,0 +1,633 @@
+{
+ "profiller": {
+  "high-0": {
+   "65": {
+    "kaynak": {
+     "personal": 0,
+     "raid_mail": 63,
+     "monthly": 0,
+     "akin": 15,
+     "depth": 0,
+     "nobet": 3,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 26,
+     "stones": 256,
+     "akce": 1162960,
+     "charms": 10,
+     "level_loss": 10,
+     "attempts": 137
+    },
+    "bakiye": 58,
+    "kisisel_toplanan": 0.3797822265625,
+    "kisisel_kesir": 0.3797822265625,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 41,
+     "9": 43
+    },
+    "ilk_harcanabilir_gun": 7
+   },
+   "180": {
+    "kaynak": {
+     "personal": 1,
+     "raid_mail": 175,
+     "monthly": 8,
+     "akin": 51,
+     "depth": 1,
+     "nobet": 27,
+     "drops": 8
+    },
+    "harcama": {
+     "ember": 29,
+     "stones": 638,
+     "akce": 1768320,
+     "charms": 11,
+     "level_loss": 11,
+     "attempts": 490
+    },
+    "bakiye": 242,
+    "kisisel_toplanan": 1.3838154296875,
+    "kisisel_kesir": 0.3838154296875,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 41,
+     "9": 43,
+     "10": 68
+    },
+    "ilk_harcanabilir_gun": 7
+   },
+   "365": {
+    "kaynak": {
+     "personal": 3,
+     "raid_mail": 364,
+     "monthly": 20,
+     "akin": 112,
+     "depth": 4,
+     "nobet": 69,
+     "drops": 18
+    },
+    "harcama": {
+     "ember": 29,
+     "stones": 1190,
+     "akce": 2474880,
+     "charms": 11,
+     "level_loss": 11,
+     "attempts": 1042
+    },
+    "bakiye": 561,
+    "kisisel_toplanan": 3.0173837890625,
+    "kisisel_kesir": 0.0173837890625,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 41,
+     "9": 43,
+     "10": 68
+    },
+    "ilk_harcanabilir_gun": 7
+   }
+  },
+  "high-3": {
+   "65": {
+    "kaynak": {
+     "personal": 0,
+     "raid_mail": 63,
+     "monthly": 2,
+     "akin": 18,
+     "depth": 0,
+     "nobet": 9,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 33,
+     "stones": 313,
+     "akce": 1505360,
+     "charms": 14,
+     "level_loss": 15,
+     "attempts": 177
+    },
+    "bakiye": 62,
+    "kisisel_toplanan": 0.389765625,
+    "kisisel_kesir": 0.389765625,
+    "arti_ilk_gun": {
+     "7": 30,
+     "8": 36,
+     "9": 43
+    },
+    "ilk_harcanabilir_gun": 2
+   },
+   "180": {
+    "kaynak": {
+     "personal": 1,
+     "raid_mail": 175,
+     "monthly": 10,
+     "akin": 57,
+     "depth": 3,
+     "nobet": 33,
+     "drops": 6
+    },
+    "harcama": {
+     "ember": 66,
+     "stones": 834,
+     "akce": 3264640,
+     "charms": 27,
+     "level_loss": 28,
+     "attempts": 549
+    },
+    "bakiye": 219,
+    "kisisel_toplanan": 1.252927734375,
+    "kisisel_kesir": 0.252927734375,
+    "arti_ilk_gun": {
+     "7": 30,
+     "8": 36,
+     "9": 43,
+     "10": 106
+    },
+    "ilk_harcanabilir_gun": 2
+   },
+   "365": {
+    "kaynak": {
+     "personal": 2,
+     "raid_mail": 364,
+     "monthly": 22,
+     "akin": 118,
+     "depth": 8,
+     "nobet": 75,
+     "drops": 16
+    },
+    "harcama": {
+     "ember": 66,
+     "stones": 1386,
+     "akce": 3971200,
+     "charms": 27,
+     "level_loss": 28,
+     "attempts": 1101
+    },
+    "bakiye": 539,
+    "kisisel_toplanan": 2.6675810546875,
+    "kisisel_kesir": 0.6675810546875,
+    "arti_ilk_gun": {
+     "7": 30,
+     "8": 36,
+     "9": 43,
+     "10": 106
+    },
+    "ilk_harcanabilir_gun": 2
+   }
+  },
+  "low-0": {
+   "65": {
+    "kaynak": {
+     "personal": 0,
+     "raid_mail": 0,
+     "monthly": 0,
+     "akin": 16,
+     "depth": 0,
+     "nobet": 0,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 19,
+     "stones": 108,
+     "akce": 828160,
+     "charms": 2,
+     "level_loss": 11,
+     "attempts": 43
+    },
+    "bakiye": 0,
+    "kisisel_toplanan": 0.3543974609375,
+    "kisisel_kesir": 0.3543974609375,
+    "arti_ilk_gun": {
+     "7": 40
+    },
+    "ilk_harcanabilir_gun": 14
+   },
+   "180": {
+    "kaynak": {
+     "personal": 1,
+     "raid_mail": 0,
+     "monthly": 0,
+     "akin": 55,
+     "depth": 0,
+     "nobet": 0,
+     "drops": 5
+    },
+    "harcama": {
+     "ember": 61,
+     "stones": 551,
+     "akce": 4259840,
+     "charms": 2,
+     "level_loss": 63,
+     "attempts": 158
+    },
+    "bakiye": 0,
+    "kisisel_toplanan": 1.11208984375,
+    "kisisel_kesir": 0.11208984375,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 79,
+     "9": 113
+    },
+    "ilk_harcanabilir_gun": 14
+   },
+   "365": {
+    "kaynak": {
+     "personal": 2,
+     "raid_mail": 0,
+     "monthly": 0,
+     "akin": 116,
+     "depth": 0,
+     "nobet": 0,
+     "drops": 7
+    },
+    "harcama": {
+     "ember": 107,
+     "stones": 1098,
+     "akce": 8345600,
+     "charms": 2,
+     "level_loss": 121,
+     "attempts": 292
+    },
+    "bakiye": 18,
+    "kisisel_toplanan": 2.3535986328125,
+    "kisisel_kesir": 0.3535986328125,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 79,
+     "9": 113,
+     "10": 314
+    },
+    "ilk_harcanabilir_gun": 14
+   }
+  },
+  "low-3": {
+   "65": {
+    "kaynak": {
+     "personal": 0,
+     "raid_mail": 0,
+     "monthly": 0,
+     "akin": 18,
+     "depth": 0,
+     "nobet": 0,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 20,
+     "stones": 176,
+     "akce": 1259760,
+     "charms": 2,
+     "level_loss": 17,
+     "attempts": 63
+    },
+    "bakiye": 1,
+    "kisisel_toplanan": 0.39598046875,
+    "kisisel_kesir": 0.39598046875,
+    "arti_ilk_gun": {
+     "7": 29,
+     "8": 30,
+     "9": 31
+    },
+    "ilk_harcanabilir_gun": 2
+   },
+   "180": {
+    "kaynak": {
+     "personal": 1,
+     "raid_mail": 0,
+     "monthly": 0,
+     "akin": 57,
+     "depth": 0,
+     "nobet": 0,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 61,
+     "stones": 658,
+     "akce": 4802880,
+     "charms": 2,
+     "level_loss": 67,
+     "attempts": 178
+    },
+    "bakiye": 0,
+    "kisisel_toplanan": 1.259708984375,
+    "kisisel_kesir": 0.259708984375,
+    "arti_ilk_gun": {
+     "7": 29,
+     "8": 30,
+     "9": 31
+    },
+    "ilk_harcanabilir_gun": 2
+   },
+   "365": {
+    "kaynak": {
+     "personal": 2,
+     "raid_mail": 0,
+     "monthly": 0,
+     "akin": 118,
+     "depth": 0,
+     "nobet": 0,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 107,
+     "stones": 1228,
+     "akce": 9012400,
+     "charms": 2,
+     "level_loss": 127,
+     "attempts": 313
+    },
+    "bakiye": 16,
+    "kisisel_toplanan": 2.6637724609375,
+    "kisisel_kesir": 0.6637724609375,
+    "arti_ilk_gun": {
+     "7": 29,
+     "8": 30,
+     "9": 31,
+     "10": 315
+    },
+    "ilk_harcanabilir_gun": 2
+   }
+  },
+  "middle-0": {
+   "65": {
+    "kaynak": {
+     "personal": 0,
+     "raid_mail": 18,
+     "monthly": 0,
+     "akin": 15,
+     "depth": 0,
+     "nobet": 3,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 26,
+     "stones": 256,
+     "akce": 1162960,
+     "charms": 10,
+     "level_loss": 10,
+     "attempts": 137
+    },
+    "bakiye": 13,
+    "kisisel_toplanan": 0.3797822265625,
+    "kisisel_kesir": 0.3797822265625,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 41,
+     "9": 43
+    },
+    "ilk_harcanabilir_gun": 7
+   },
+   "180": {
+    "kaynak": {
+     "personal": 1,
+     "raid_mail": 60,
+     "monthly": 8,
+     "akin": 51,
+     "depth": 1,
+     "nobet": 27,
+     "drops": 8
+    },
+    "harcama": {
+     "ember": 29,
+     "stones": 638,
+     "akce": 1768320,
+     "charms": 11,
+     "level_loss": 11,
+     "attempts": 490
+    },
+    "bakiye": 127,
+    "kisisel_toplanan": 1.3838154296875,
+    "kisisel_kesir": 0.3838154296875,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 41,
+     "9": 43,
+     "10": 68
+    },
+    "ilk_harcanabilir_gun": 7
+   },
+   "365": {
+    "kaynak": {
+     "personal": 3,
+     "raid_mail": 129,
+     "monthly": 20,
+     "akin": 112,
+     "depth": 4,
+     "nobet": 69,
+     "drops": 18
+    },
+    "harcama": {
+     "ember": 29,
+     "stones": 1190,
+     "akce": 2474880,
+     "charms": 11,
+     "level_loss": 11,
+     "attempts": 1042
+    },
+    "bakiye": 326,
+    "kisisel_toplanan": 3.0173837890625,
+    "kisisel_kesir": 0.0173837890625,
+    "arti_ilk_gun": {
+     "7": 40,
+     "8": 41,
+     "9": 43,
+     "10": 68
+    },
+    "ilk_harcanabilir_gun": 7
+   }
+  },
+  "middle-3": {
+   "65": {
+    "kaynak": {
+     "personal": 0,
+     "raid_mail": 18,
+     "monthly": 2,
+     "akin": 18,
+     "depth": 0,
+     "nobet": 9,
+     "drops": 3
+    },
+    "harcama": {
+     "ember": 33,
+     "stones": 313,
+     "akce": 1505360,
+     "charms": 14,
+     "level_loss": 15,
+     "attempts": 177
+    },
+    "bakiye": 17,
+    "kisisel_toplanan": 0.389765625,
+    "kisisel_kesir": 0.389765625,
+    "arti_ilk_gun": {
+     "7": 30,
+     "8": 36,
+     "9": 43
+    },
+    "ilk_harcanabilir_gun": 2
+   },
+   "180": {
+    "kaynak": {
+     "personal": 1,
+     "raid_mail": 55,
+     "monthly": 10,
+     "akin": 57,
+     "depth": 3,
+     "nobet": 33,
+     "drops": 6
+    },
+    "harcama": {
+     "ember": 66,
+     "stones": 834,
+     "akce": 3264640,
+     "charms": 27,
+     "level_loss": 28,
+     "attempts": 549
+    },
+    "bakiye": 99,
+    "kisisel_toplanan": 1.252927734375,
+    "kisisel_kesir": 0.252927734375,
+    "arti_ilk_gun": {
+     "7": 30,
+     "8": 36,
+     "9": 43,
+     "10": 106
+    },
+    "ilk_harcanabilir_gun": 2
+   },
+   "365": {
+    "kaynak": {
+     "personal": 2,
+     "raid_mail": 114,
+     "monthly": 22,
+     "akin": 118,
+     "depth": 8,
+     "nobet": 75,
+     "drops": 16
+    },
+    "harcama": {
+     "ember": 66,
+     "stones": 1386,
+     "akce": 3971200,
+     "charms": 27,
+     "level_loss": 28,
+     "attempts": 1101
+    },
+    "bakiye": 289,
+    "kisisel_toplanan": 2.6675810546875,
+    "kisisel_kesir": 0.6675810546875,
+    "arti_ilk_gun": {
+     "7": 30,
+     "8": 36,
+     "9": 43,
+     "10": 106
+    },
+    "ilk_harcanabilir_gun": 2
+   }
+  }
+ },
+ "rota": [
+  {
+   "tohum": 1431000001,
+   "halk": "sancak",
+   "akin_deneme": 16,
+   "akin_koz": 15,
+   "ilk_tam_koz_gunu": 18,
+   "ilk_koz_oncesi_harcama": 0,
+   "damla_koz": 2,
+   "bakiye_65": 0,
+   "harcama_65": {
+    "ember": 17,
+    "stones": 142,
+    "akce": 956080,
+    "charms": 2,
+    "level_loss": 11,
+    "attempts": 48
+   },
+   "arti_ilk_gun": {
+    "7": 44,
+    "8": 45,
+    "9": 56
+   }
+  },
+  {
+   "tohum": 1433000001,
+   "halk": "ocak",
+   "akin_deneme": 16,
+   "akin_koz": 16,
+   "ilk_tam_koz_gunu": 18,
+   "ilk_koz_oncesi_harcama": 0,
+   "damla_koz": 1,
+   "bakiye_65": 0,
+   "harcama_65": {
+    "ember": 17,
+    "stones": 142,
+    "akce": 861912,
+    "charms": 2,
+    "level_loss": 11,
+    "attempts": 44
+   },
+   "arti_ilk_gun": {
+    "7": 41,
+    "8": 47,
+    "9": 52
+   }
+  },
+  {
+   "tohum": 1435000001,
+   "halk": "sancak",
+   "akin_deneme": 16,
+   "akin_koz": 14,
+   "ilk_tam_koz_gunu": 18,
+   "ilk_koz_oncesi_harcama": 0,
+   "damla_koz": 1,
+   "bakiye_65": 0,
+   "harcama_65": {
+    "ember": 15,
+    "stones": 151,
+    "akce": 962680,
+    "charms": 3,
+    "level_loss": 12,
+    "attempts": 50
+   },
+   "arti_ilk_gun": {
+    "7": 41,
+    "8": 42,
+    "9": 43
+   }
+  },
+  {
+   "tohum": 1437000001,
+   "halk": "ocak",
+   "akin_deneme": 16,
+   "akin_koz": 15,
+   "ilk_tam_koz_gunu": 18,
+   "ilk_koz_oncesi_harcama": 0,
+   "damla_koz": 1,
+   "bakiye_65": 0,
+   "harcama_65": {
+    "ember": 16,
+    "stones": 131,
+    "akce": 820692,
+    "charms": 2,
+    "level_loss": 12,
+    "attempts": 46
+   },
+   "arti_ilk_gun": {
+    "7": 41,
+    "8": 45
+   }
+  }
+ ],
+ "rota_ozet": {
+  "gozlenen": 4,
+  "akin_ile_en_az_bir_tam_koz": 4,
+  "harcamasiz_ilk_akin_kozu": 4,
+  "ilk_tam_koz_gunleri": [
+   18,
+   18,
+   18,
+   18
+  ],
+  "not": "16 tohumun 4ü (temsilî alt küme); resmî rota kapısı 16/16 ister"
+ }
+}

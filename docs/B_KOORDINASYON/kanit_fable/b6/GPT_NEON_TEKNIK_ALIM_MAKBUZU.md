@@ -130,3 +130,39 @@ Açık kalan bağımlı iş: REV02 içindeki 01–06 yamalarının semantik uyum
 ## Ek — tam REV03 ZIP alındı (07.12.2026)
 
 Repo sahibinin `e7504f9` commit'iyle depoya eklenen `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV03.zip`: **ALINDI.** 593808 bayt, SHA-256 `3036e16752de4930c0f81e1bf50c139c8f5f592f9775df5c649f3aa58b02fc20` (eşleşti); `unzip -t` hatasız; dış `SHA256SUMS.txt` 25/25 OK. Çalışma ağacı dışına açıldı. 01–09 yamaları yukarıda kayıtlı biçimde zaten uzlaştırıldı (`62e29ce`); iç arşivlerdeki ham sonuçlar ve özgün 05/06 defter fikstürleriyle karşılaştırma bir sonraki B2 adımında yapılacak (AÇIK). Bu makbuz ürün kabulü değildir.
+
+## Ek 2 — iç arşiv doğrulaması, özgün 05/06 fikstürleriyle test ve S1 bulguları (07.12.2026, B2 tur 2)
+
+Kanıt: `b2_tur2/a_rev03/` (`ic_arsiv_dogrulama.log`, `ic_ac.sh`, `test_delta0{5,6}_ozgun_fikstur.log`, `ozgun_fikstur_sha256.txt`,
+`onceki_tur_yeni_defter_sha256.txt`). Arşiv çalışma ağacı dışında açıldı; içindeki eski yönergeler emir olarak alınmadı.
+
+**1. İç arşivler.** Dış REV03 (`3036e167…fc20`) `SHA256SUMS.txt` 25/25 OK. İç içe 13 ZIP (REV02 → birleşik teslim + düzeltme eki →
+GPT S1/H1/ekonomi devir REV02 → devir → S1 ara birleşik destek REV03/REV02/ilk → Köz teknik destek, ham kanıt denetim eki; Neon
+`KORANT_V51_H1_EKONOMI_S1_TESLIM.zip`) her biri ayrı alt klasöre açıldı: 13/13 `unzip -t` hatasız; 15 iç manifest (SHA256SUMS /
+TESLIM_SHA256SUMS) toplam 123 dosya OK, 0 FAIL.
+
+**2. Özgün fikstürle test_delta05/06 (önceki turda yerine yeni fikstür üretilmişti).** Fikstür: Neon `kanit/taban_d91d79e/ledger_smoke/`
+(`route-1431000001.jsonl` `b1fa42ec…b4d1`, `.receipt.json` `3823559c…5585`, `low-0.jsonl` `1e658b70…f341`, `.receipt.json`
+`4cdb6ed6…d2df`); salt okunur kopya. Hedef: depo `test/pve/b2_h1_ledger_run.py` (`46002a97…959a`) ve `b2_h1_ledger_ozet.py`
+(`41101b8e…48ea`) @ `b5c45d7`. Test betikleri REV03 `UYGULAMA/test_delta05.py` (`02a9ff1c…ec5c`), `test_delta06.py` (`1d166cc6…0b54`).
+Komut: `python3 -I test_delta05.py <b2_h1_ledger_run.py> <fikstür>`; `python3 -I test_delta06.py <b2_h1_ledger_ozet.py> <fikstür>`.
+Sonuç: **test_delta05 33/33 OK (RC=0), test_delta06 9/9 OK (RC=0)** — `test_real_route` (65 satır, 15 başarılı Akın, ilk 18. gün, önceki
+Köz harcaması 0, 65. gün bakiye 0) ve `test_real_low` (365. gün bakiye 18) özgün defterle geçti.
+Ek bulgu: önceki turda bu adayın kendi kökünde yeniden üretilen `route-1431000001` ve `low-0` defterleri ile makbuzları özgün Neon
+(`d91d79e`) fikstürleriyle **4/4 bayt eşit** → defter üreticisi `d91d79e` → `b5c45d7` arasında belirlenimci ve değişmemiş. Neon'un
+`humans_d91d79e.json` dosyası 0 bayttır (SHA `e3b0c442…`): Neon gerçek katkı havuzu üretmemişti; bizim önceki duman havuzumuz
+(`0fe60059…`) karşılaştırılacak özgün olmadan kalır (geliştirici dumanı, resmî havuz değil).
+
+**3. S1 için işe yarayan bulgular (Neon 2.400 savaş + GPT matematik; doğrulanmış ham veri).**
+- Neon (`s1_probe_d91d79e/summary.json`, 4/4 manifest OK): Sv65 Karadun atk/mag statik çarpanı f=1,00→2,00: oran 1,1089 → 1,1395;
+  ölmeyen eşli oran 1,1089 → 1,0992 (düşüyor); Nadir+5/+7 ölüm 0→74/128 ve 0→61/128; Std+4 ölüm 58→91/128. Sv30/50 kontrol oranları
+  1,160/1,172. → Baskı arttıkça +7 de ölüyor; tavanda (60 tur) sansürlenen hayatta kalanlar oranı taşımıyor.
+- GPT `MATEMATIK_EK.json` + `00_OKU.md`: ödeme fonksiyonu kap=30 ile pratikte doğrusal; 1,15 için +5 sabitken +7 ödemesinin %4,02
+  (skor +0,0229) artması gerekiyor; tarihsel teşhiste bütçenin %15–71'i gerçekleşen katkı üretmeyen yuvalara gidiyor, destek tavanı
+  doymuyor; uzmanlık oranları Ağu 1,043 … Alaz 1,189. `s1_eslenmis_bootstrap.json`: f=1 GA [1,0992; 1,1186], 1,15'e açık −0,30 mKöz.
+- Bu bulgular `D1_S1_ON_KAYIT_2.md` §1 teşhisine girdi oldu (sabit taban sulandırması, tavan sansürü, Sv65'te +7 farkının savunmaya
+  yığılması). Statik çarpan taraması tekrarlanmadı.
+
+**4. Durum.** Ham REV03 erişimi artık BLOCKED değil (bu ek ile özgün 05/06 fikstür ve iç manifestler doğrulandı). Açık kalanlar: gerçek
+katkı havuzu üretimi, N64 özgün parite dosyalarının (Neon `bench_n64*.json` mevcut; 1.024 yörünge özgün eşliği yok) birleşik adayda
+karşılaştırılması, birleşik aday testleri. Bu ek ürün kabulü değildir.

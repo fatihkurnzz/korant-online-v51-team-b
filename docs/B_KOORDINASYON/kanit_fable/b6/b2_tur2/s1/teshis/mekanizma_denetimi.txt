@@ -1,0 +1,3 @@
+{"S1M":"taban","bossSkills":["x_hit","x_fire","x_firestorm","x_smash","x_roar"],"rotUygulama":0,"azamiCanBas":4672,"azamiCanSon":4672}
+{"S1M":"C1","bossSkills":["x_hit_ky","x_fire_ky","x_firestorm_ky","x_smash_ky","x_roar_ky"],"rotUygulama":29,"azamiCanBas":4672,"azamiCanSon":4672}
+{"S1M":"C2","bossSkills":["x_hit","x_fire","x_firestorm","x_smash","x_roar"],"rotUygulama":0,"azamiCanBas":4672,"azamiCanSon":3861}

@@ -1,0 +1,30 @@
+diff -ru /home/user/korant-online-v51-team-b/oyun-son/shared/battle.js oyun-son/shared/battle.js
+--- /home/user/korant-online-v51-team-b/oyun-son/shared/battle.js	2026-12-07 14:59:30.754367040 +0000
++++ oyun-son/shared/battle.js	2026-12-07 21:16:19.942232773 +0000
+@@ -1205,6 +1205,10 @@
+     if (sh) { abs = Math.min(sh.v, dmg); sh.v -= abs; if (sh.v <= 0) t.st = t.st.filter(x => x !== sh); }
+     const prevHp = t.hp, netDmg = Math.max(0, dmg - abs), taken = Math.min(t.hp, netDmg), overDmg = Math.max(0, netDmg - prevHp);
+     t.hp -= taken;
++    { const S1M = globalThis.__S1M; if (S1M && S1M.asinma && u.boss && t.side === 'A' && taken > 0) { // D1-S1 TUR2 C2 (yalnız scratch)
++      if (t.s1mh0 === undefined) t.s1mh0 = t.maxHp;
++      const taban = Math.round(t.s1mh0 * S1M.asinma.taban), yeni = Math.max(taban, t.maxHp - Math.round(taken * S1M.asinma.oran));
++      if (yeni < t.maxHp) { t.maxHp = yeni; if (t.hp > t.maxHp) t.hp = t.maxHp; } } }
+     let killed = t.hp <= 0;
+     if (killed && (this.v === 44 || this.v >= 55) && t.lastStand) { t.hp = 1; t.alive = true; t.lsOverkill = (t.lsOverkill || 0) + Math.max(0, Math.round(netDmg)); killed = false; }
+     else if (killed && this.canLastStand(t)) { this.triggerLastStand(t, overDmg); killed = false; }
+diff -ru /home/user/korant-online-v51-team-b/oyun-son/shared/skills.js oyun-son/shared/skills.js
+--- /home/user/korant-online-v51-team-b/oyun-son/shared/skills.js	2026-12-06 16:59:36.741090574 +0000
++++ oyun-son/shared/skills.js	2026-12-07 21:16:19.942571341 +0000
+@@ -320,6 +320,12 @@
+ add('x_hex', { name: 'Bataklık Bedduası', type: 'active', target: 'enemy', cd: 4, anim: 'bolt', sc: 'mag', fx: [d(0.9), st('poison', 2, 0.8)] });
+ add('x_mend', { name: 'Çamur Merhemi', type: 'active', target: 'ally', cd: 4, anim: 'heal', sc: 'mag', fx: [heal(1.8)] });
+ add('x_smash', { name: 'Ezici Darbe', type: 'active', target: 'enemy', cd: 3, anim: 'melee', sc: 'atk', fx: [d(1.7)] });
++// D1-S1 TUR2 C1 (yalnız scratch): Kül Yarası — baskın boss'u yeteneklerinin isabet eden her biri hedefe 2 tur Çürüme (rot, alınan şifa yarıya) bırakır
++add('x_hit_ky', { name: 'Saldırı', type: 'basic', target: 'enemy', anim: 'melee', sc: 'atk', fx: [d(1.0), st('rot', 2, 1)] });
++add('x_fire_ky', { name: 'Kor Topu', type: 'active', target: 'enemy', cd: 3, anim: 'bolt', sc: 'mag', fx: [d(1.3, { el: 'fire' }), st('burn', 2, 0.7), st('rot', 2, 1)] });
++add('x_firestorm_ky', { name: 'Kül Fırtınası', type: 'active', target: 'enemies', cd: 5, anim: 'meteor', sc: 'mag', fx: [d(0.75, { el: 'fire' }), st('burn', 2, 0.5), st('rot', 2, 1)] });
++add('x_smash_ky', { name: 'Ezici Darbe', type: 'active', target: 'enemy', cd: 3, anim: 'melee', sc: 'atk', fx: [d(1.7), st('rot', 2, 1)] });
++add('x_roar_ky', { name: 'Yıldıran Nara', type: 'active', target: 'enemies', cd: 5, anim: 'stomp', sc: 'atk', fx: [d(0.5), st('atkDown', 2, 0.7), st('rot', 2, 1)] });
+ add('x_quake', { name: 'Yer Sarsıntısı', type: 'active', target: 'enemies', cd: 4, anim: 'stomp', sc: 'atk', fx: [d(0.75), st('stun', 1, 0.15)] });
+ add('x_guard', { name: 'Kemik Siperi', type: 'active', target: 'self', cd: 4, anim: 'buff', sc: 'atk', fx: [st('defUp', 2, 1, 'self')] });
+ add('x_howl', { name: 'Akın Çığlığı', type: 'active', target: 'allies', cd: 5, anim: 'buff', sc: 'atk', fx: [st('atkUp', 2)] });
