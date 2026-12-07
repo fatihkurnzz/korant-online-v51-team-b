@@ -57,3 +57,27 @@ html.v13[data-faction="ocak"][data-faction][data-faction] #win .frame section.pa
     mask-clip: no-clip; mask-repeat: repeat; animation: b3-kaydir-ipucu linear both; animation-timeline: scroll(self y);
   }
 }
+
+/* 7. Tur 5 ENTEGRASYON — İngilizce kip (html.lang-en, i18n.js applyDoc) dar ekran (html.narrow, 667×375) kesilmeleri.
+   Yalnız EN'de devreye girer; TR görünümü değişmez. Hiçbir metin gizlenmez/kısaltılmaz (Han açıklamasının kısa karşılığı en-ui.js'te). */
+/* Profil: "Membership: None" düğmesi üç eşit sütunda sığmıyordu (yazı 125 px > iç 99 px) — sütunlar yazıya göre (auto), yazı 12,5 → 11,5 px,
+   harf aralığı 0; satır yüksekliği 17 px (düğme TR ile aynı 45 px kalır) */
+html.lang-en.narrow.p23[data-faction][data-faction] #modal .box.pq-box .pq-acts { grid-template-columns: auto auto auto !important; gap: 6px !important; }
+html.lang-en.narrow.p23[data-faction][data-faction] #modal .box.pq-box .pq-acts .btn { font-size: 11.5px !important; line-height: 17px !important; letter-spacing: 0 !important; padding-inline: 4px !important; }
+/* Takvim · Yedi Gün: alt ödül satırında ikinci çip ("3× Coarse Whetstones") "Claim Reward" düğmesinin altına giriyordu */
+html.lang-en[data-faction][data-faction][data-faction] #win#win .calx-n7 > .row { gap: 5px !important; }
+html.lang-en[data-faction][data-faction][data-faction] #win#win .calx-n7 > .row > .btn { min-width: 0 !important; padding-inline: 8px !important; letter-spacing: 0 !important; font-size: 12.5px !important; }
+html.lang-en[data-faction][data-faction][data-faction] #win#win .calx-n7 > .row .chip { font-size: 11px !important; padding-inline: 4px !important; gap: 2px !important; }
+/* Meydan Dövüş 667: lig satırı ("50 pts to the Silver league · 0 W / 0 L / 0 D") sağda kesiliyordu → satır arma sütununun altından
+   başlar (arma ilk iki satırda); hak sayacının ' hak' eki (b3-g3.css ::after) EN karşılığıyla */
+html.lang-en.narrow.k24[data-faction][data-faction] #win .mz-fight .mz-crest { grid-row: 1 / 3; }
+html.lang-en.narrow.k24[data-faction][data-faction] #win .mz-fight .mz-rate > .mut { grid-column: 1 / 4; }
+html.lang-en.narrow[data-faction][data-faction] #win .mz-fight .mz-tok b::after { content: 'tokens'; display: block; text-align: center; margin-top: 1px; } /* sayının altında: lig adı tek satırda kalır */
+/* Kristal Nöbeti 667: EN satırları uzun (Empowerment… / You are not registered… iki satır) → orta sütun sayfanın görünür altını
+   ~11 px aşıyordu ("Start time 03:20" çerçeve altında). Yalnız EN'de dikey aralıklar sıkılır (yazı boyu aynı) */
+html.lang-en.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st { gap: 2px !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > p.mut { line-height: 1.08 !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st > em { line-height: 1.1 !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira { margin-top: 0 !important; }
+/* Kristal Nöbeti 667, kayıt açık evresi: "REGISTRATION OPEN · 12 SENTINELS" orta sütundan taşıyordu → EN'de iki satıra kırılabilir */
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > small { white-space: normal !important; letter-spacing: .04em !important; text-align: center; text-wrap: balance; max-width: 100%; }

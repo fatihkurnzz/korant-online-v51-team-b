@@ -3449,6 +3449,14 @@ export const EN_UI = {
   'Anında Can': 'Instant Health', 'Anında Mana': 'Instant Mana', 'Parşömenler ▾': 'Scrolls ▾', 'İksirler ▴': 'Potions ▴',
   '{0} parça · kırma {1}': '{0} shards · break {1}',
   '{0} bonus daha ▾': '{0} more bonus ▾|{0} more bonuses ▾', '0 bonus daha ▾': '0 more bonuses ▾', 'Önceki bölge': 'Previous zone',
+  // B3 tur 5 (06.12) entegrasyon: Kristal Nöbeti saat etiketi (ui-nobet.js), Diyarın Hâli tahmin ipucu (ui-dunya.js), Kader Çarkı ödül
+  // dilimleri (ui-town.js), Takvim 7. gün (ui-kalicilik.js); Tur 4 EN kabulünde Türkçe kalanlar: Destan düğmesi (ui-destan.js),
+  // Ayarlar önizleme çipleri (ui-ayarlar.js), Meydan galibiyet/mağlubiyet/beraberlik kısaltmaları (ui-meydan.js)
+  'Başlangıç saati': 'Start time', '{0} dilim daha ▾': '{0} more period ▾|{0} more periods ▾', '0 dilim daha ▾': '0 more periods ▾',
+  'Çarkın ödülleri': 'Wheel rewards', 'Büyük Ödül': 'Grand Prize',
+  'Oyna': 'Play', 'Yeniden oyna': 'Play again',
+  'Gölge: {0}': 'Shadow: {0}', 'Zemin lekesi': 'Ground blot', 'Efektler: {0}': 'Effects: {0}', 'Sade': 'Simple',
+  '{0} · {1} G / {2} M / {3} B': '{0} · {1} W / {2} L / {3} D',
 };
 
 export const EN_EXTRA = {
@@ -4344,7 +4352,7 @@ export const EN_EXTRA = {
   "Demir Kalkan Birası": "Iron Shield Ale",
   "Baharatlı Dem": "Spiced Brew",
   "Hancı’nın Sıcak Çorbası": "The Innkeeper's Hot Soup",
-  "Anında +35 Enerji (azami enerjiyi aşmaz)": "Instant +35 Energy (does not exceed max energy)",
+  "Anında +35 Enerji (azami enerjiyi aşmaz)": "Instant +35 Energy (up to max energy)", // B3 tur 5: 667 Han kartına sığan kısa karşılık (anlam aynı)
   "Böyle bir içecek yok.": "No such drink.",
   "Bugünkü çorba hakkın bitti ({0}/{1}).": "No soup left for you today ({0}/{1}).",
   "Savaş sürerken içilmez.": "You cannot drink during a battle.",
@@ -4761,12 +4769,14 @@ export const EN_EXTRA = {
   // B3 tur 4: ekranda kurulan biçimler (Maelis etki çipi tek düğüm "+%30 Anında Can"; Çanta sayacı ikondan sonra " 107/120 Yuva")
   '+%{0} Anında Can': '+{0}% Instant Health', '+%{0} Anında Mana': '+{0}% Instant Mana', '{0} Yuva': '{0} Slots',
   'Sırala: Değer': 'Sort: Value', 'Sırala: Seviye': 'Sort: Level', 'Sırala: Yeni': 'Sort: Newest',
+  // B3 tur 5 entegrasyon: başkent kral etiketi tek düğüm ("Kral " + ad; ui-hub.js), Meydan sayacının ayrı düğümü ("0 G / 0 M / 0 B")
+  'Kral Volgar': 'King Volgar', '{0} G / {1} M / {2} B': '{0} W / {1} L / {2} D',
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
 export const EN_CTX = {
   'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
-  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
+  'Açık': [['.wclock, .wslot, .whead', 'Clear'], ['.dsk-st, .dsx-ft .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
   // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
   'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
