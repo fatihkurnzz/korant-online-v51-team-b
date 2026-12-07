@@ -17,6 +17,8 @@ Kural (her katman t, her olağan dışı saldıran kurulum (a, pa ∈ {alt, offe
   * −CAP ≤ z ≤ +CAP; motor toplam freni [−cap, 0] tutar (olağan kurulum frenlenmez, hiçbir kurulum güçlendirilmez).
 """
 import gzip, json, os, re, sys
+import os as _os
+SEVIYELER = [int(x) for x in _os.environ['ZSEVIYE'].split(',')] if _os.environ.get('ZSEVIYE') else list(range(12, 66))  # küçük set (varsayılan 54 seviye, davranış aynı)
 from statistics import NormalDist
 
 P = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran']
@@ -31,7 +33,7 @@ src, mdir, out = sys.argv[1], sys.argv[2], sys.argv[3]
 rapor_yolu = sys.argv[4] if len(sys.argv) > 4 else None
 s = open(src).read(); a0 = s.index('export const MEYDAN_KURULUM = { K: {')
 rapor = {'sert_hucre_once': 0, 'fren': 0, 'geri': 0, 'ornek': []}
-for L in range(12, 66):
+for L in SEVIYELER:
     f = f'{mdir}/L{L}.json'; t = json.load(gzip.open(f + '.gz') if not os.path.exists(f) else open(f))['turnuvalar'][str(L)]
     B = [tuple(x) for x in t['B']]
     W = {}
