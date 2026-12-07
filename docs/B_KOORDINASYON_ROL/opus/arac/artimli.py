@@ -30,7 +30,7 @@ def tablo(path):
     uz = {int(m.group(1)): json.loads(m.group(2)) for m in re.finditer(r'\n  (\d+): (\[.*?\]),?(?=\n)', s[u0:k0])}
     ku = {int(m.group(1)): json.loads(m.group(2)) for m in re.finditer(r'\n  (\d+): (\{.*?\}),?(?=\n)', s[k0:])}
     sab = re.search(r'export const MEYDAN_UZMAN = \{ lim: ([0-9.]+), xlim: ([0-9.]+)', s).groups()
-    kp = re.search(r'\}, wq: ([0-9.]+), wc: ([0-9.]+), ww: ([0-9.]+), cap: ([0-9.]+) \};', s).groups()
+    kp = tuple(g for g in re.search(r'\}, wq: ([0-9.]+), wc: ([0-9.]+), ww: ([0-9.]+), cap: ([0-9.]+)(?:, norm: (\d+))? \};', s).groups() if g is not None)  # norm (D-2): yoksa eski parmak izi birebir
     return uz, ku, sab, kp
 
 
