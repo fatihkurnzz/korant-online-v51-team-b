@@ -60,3 +60,18 @@ Dal `team-b/batu-devam` (taban HEAD `2f823dcf665a7d494eb1846c7258ab6628ba9eb8`).
 | 5.7 | B6-Ara teslimi: sabit B6-Ara kaynak SHA, özel oynanabilir sürüm, kanıt/ham manifest, geri kurulum; her ZIP ≤30.000.000 bayt; kapanış matrisi yeni SHA ve doğrulanmış kanıtla güncel; gizli holdout HARİÇ | REV03 P7-A L248, §3 B6-Ara tanımı; devir §6 L96, §12 L155 | AÇIK | Açık zorunlu kusur varsa başarılı denmez; şerhli B6-Ara yalnız açık kullanıcı yetkisiyle (REV03 §3) |
 
 Kalem sayısı: tamamlanan ön adım 4; açık iş kalemi 28 (B2 11, B3 8, P7-A/B4 2, B5/B6-Ara 7).
+
+## Ek — KORANT_V51_BATU_NIHAI_DEVIR_2.md alımı (07.12.2026)
+
+Kullanıcı nihai devir belgesini ayrıca gönderdi (`docs/B_KOORDINASYON/KORANT_V51_BATU_NIHAI_DEVIR_2.md`). Önceki plana göre farklar ve uygulanışı:
+
+| Konu | Belge | Uygulama |
+|---|---|---|
+| Neon test desteği `c085d8d` | §3: yalnız beş belge/manifest; eski motor91 ağacı merge edilmez | Beş dosya `kanit_neon/b2_test_destek/` olarak dosya bazında alındı; ağaç birleştirilmedi. `PAKET_IMPORTMAP_TESHIS.md` 5.1 (paket import yüzeyi fail-closed) girdisidir |
+| Neon kaynak `eed9a46` / kanıt `fd27d02`, Opus `859ef66`, Sarı `4aa1993` | §3 | Hepsi HEAD atası (doğrulandı) |
+| S1/H1 için ortak motor değişikliği | §2: SHA'lı yama/arayüz isteği olarak Opus'a kayıt | `kanit_fable/b6/OPUS_ARAYUZ_ISTEKLERI.md`; iletişim otomatik varsayılmaz, kullanıcıya yol bildirilir |
+| Nihai H1 1.024 açık prova ve Sv30/50/65 kapı ölçümleri | §4.2: mümkünse Opus teslimi bütünleşip etkin girdiler sabitlendikten sonra | Şimdiki koşular geliştirme provasıdır; Opus adayı sonrası yenilenecek (2.3, 2.5 AÇIK kalır) |
+| R28/R29, Ö1/Ö2/Ö3/D-2 | §2 kesin ayrım | Batu ve iç ajanları üstlenmez; yalnız teslim alınır ve birleşik adayda doğrulanır |
+| B3 ek kanıt | §5.3: 86/48 varlık kanıtı, KORU/reuse/canlı hedefler, 1x animasyon/ses ölçümü | 3.5 kapsamına eklendi |
+| Her koşu kaydı | §5.5: amaç, SHA, etkin girdi, tohum, komut, ham sonuç, RC | Kanıt klasörlerinde uygulanır |
+| Şerhli B6-Ara | §4.5: yalnız açık yetkilendirmeyle; R28/R29 açıkken zorunlu kapı PASS ilan edilmez | 5.7: Opus adayı gelmeden B6-Ara "başarılı" ilan edilmez; hazırlık sürer |

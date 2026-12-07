@@ -1,0 +1,42 @@
+{
+  "worktree": "/home/antigravity/korant-b2-temiz",
+  "checked_commit": "61a62b70022f5642effb034f87d5c79bbf59513e",
+  "git_status": "",
+  "os": "Ubuntu 24.04.5 LTS",
+  "cpus": 2,
+  "ram": "7.8Gi",
+  "disk_free_home": "81G",
+  "node": "v22.23.5",
+  "python": "Python 3.12.16",
+  "scipy": "1.18.1",
+  "scipy_t975_15": 2.131449545559776,
+  "t975_15_exact_diff": 4.5297099404706387e-13,
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "pg_initdb": "initdb (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "psql": "psql (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "pg_test_db1": "korant_test|16.15",
+  "pg_test_db2": "korant_test_b",
+  "node_pg_check": {
+    "ok": 1,
+    "db": "korant_test"
+  },
+  "npm_tools": {
+    "esbuild": "0.28.2",
+    "acorn": "8.18.0",
+    "acorn-walk": "8.3.5",
+    "playwright": "1.51.1"
+  },
+  "h1_cli_help": [
+    "manifest_yap.py",
+    "girdi_yap.py",
+    "h1_kos.py",
+    "h1_dogrula.py"
+  ],
+  "replay_kayit": {
+    "gecti": true,
+    "guncel_motor": 93,
+    "toplam": 1024,
+    "esit": 1024,
+    "hata_sayisi": 0
+  }
+}
