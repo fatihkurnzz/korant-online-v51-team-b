@@ -49,6 +49,7 @@ def salt_okunur(kok, ac):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--calisma', type=Path, required=True)
+    a.add_argument('--jobs', type=int, default=min(4, os.cpu_count() or 2))
     o = a.parse_args()
     W = o.calisma.resolve(); W.mkdir(parents=True, exist_ok=True)
     assert not any((u / '.git').exists() for u in [W, *W.parents]), 'çalışma dizini git deposu dışında olmalı'
@@ -80,7 +81,7 @@ def main():
         salt_okunur(wt, False)
         cikti = W / 'kosu'
         komut = [sys.executable, str(H / 'h1_kos.py'), str(cikti), '--kip', 'bagimsiz_kabul', '--manifest', str(man), '--girdi', str(paket),
-                 '--taahhut', taahhut, '--taahhut-kaydi', str(kayit), '--taahhut-kaydi-sha', ksha, '--jobs', '4']
+                 '--taahhut', taahhut, '--taahhut-kaydi', str(kayit), '--taahhut-kaydi-sha', ksha, '--jobs', str(o.jobs)]
         # kesinti: ilk yörüngeler tamamlanınca süreç grubu öldürülür, sonra aynı komutla devam
         pr = subprocess.Popen(komut, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         while not (cikti / 'yorunge').is_dir() or not any((cikti / 'yorunge').glob('b*/tamam.json')):

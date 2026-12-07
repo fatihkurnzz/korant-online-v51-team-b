@@ -19,6 +19,8 @@ def read_rows(raw):
 
 
 def analyze(raw, scenario, tier, horizons=HORIZONS):
+    if not __debug__:
+        raise RuntimeError('Defter doğrulaması Python -O altında çalıştırılamaz')
     daily = read_rows(raw)
     assert [r['day'] for r in daily] == list(range(1,max(horizons)+1))
     incoming, spent, credited = Counter(), Counter(), 0
@@ -67,6 +69,23 @@ def analyze(raw, scenario, tier, horizons=HORIZONS):
     return summary,first
 
 
+def route_attempts(daily):
+    """Track actual event order; a same-day spend before Akın must count."""
+    attempts, spent = [], 0
+    for row in daily:
+        for event in row['events']:
+            if event['source'] == 'anvil':
+                count = event['spent']['ember']
+                if type(count) is not int or count < 0:
+                    raise ValueError('Geçersiz Köz harcaması')
+                spent += count
+            elif event['source'] == 'akin_attempt':
+                attempts.append({**event, 'day': row['day'], 'prior_ember_spend': spent})
+        if spent != row['spent']['ember']:
+            raise ValueError('Köz harcaması olay sırasıyla uyuşmuyor')
+    return attempts
+
+
 def normal_route(directory):
     routes=[]
     for i,seed in enumerate(ROUTE_SEEDS):
@@ -79,9 +98,7 @@ def normal_route(directory):
         race='ocak' if i%2 else 'sancak'
         daily=read_rows(raw)
         assert all(row['seed']==seed and row['race']==race and row['path']=='sur' for row in daily)
-        attempts=[{'day':row['day'],'prior_ember_spend':daily[i-1]['spent']['ember'] if i else 0,**event}
-                  for i,row in enumerate(daily) for event in row['events']
-                  if event['source']=='akin_attempt']
+        attempts=route_attempts(daily)
         assert all(a['level']>=50 and a['day']%3==0 for a in attempts)
         successes=[a for a in attempts if a['score']>=500]
         end=summary[65]
@@ -105,6 +122,8 @@ def normal_route(directory):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('Defter doğrulaması Python -O altında çalıştırılamaz')
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('directory',type=Path)
     p.add_argument('--routes',type=Path,help='Normal rota için ayrı kayıt dizini')

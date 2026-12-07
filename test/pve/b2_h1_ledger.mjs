@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { yukle } from './ortak.mjs';
 import { grantAll } from '../../oyun-son/shared/util.js';
 import { merchantStock, npcLeft } from '../../oyun-son/shared/npc.js';
@@ -22,7 +23,11 @@ const background = model.attendees
 assert(!model.attendees || background.length>=64);
 
 export function createLedger({root,p,path,tier,seedOffset,race}) {
-  const ready = yukle(root);
+  // All static helpers above belong to this source tree. Never mix them with a different candidate.
+  const candidateRoot = realpathSync(root);
+  const helperRoot = realpathSync(fileURLToPath(new URL('../../oyun-son/', import.meta.url)));
+  assert.equal(candidateRoot, helperRoot, 'H1 defter kaynak kökü uyuşmuyor; koşucuyu adayın kendi test ağacından çalıştır');
+  const ready = yukle(candidateRoot);
   const input = process.env.H1_LEDGER;
   const ids=new Map();
   const paid=new Set();

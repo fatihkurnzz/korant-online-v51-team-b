@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B2 developer economy trajectories with one checked checkpoint per player."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import fcntl
 import hashlib
 import itertools
@@ -9,15 +9,19 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import statistics
 import subprocess
 import tempfile
+import threading
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PATHS = ('sur', 'agu', 'otaci', 'alaz', 'yaran', 'nisanci', 'bozan', 'boran')
 TARGETS = (40, 36, 32, 28)
 DAYS = 70
+DURAKLATILDI = 4
 
 
 def sha(path):
@@ -43,6 +47,9 @@ def run_job(output, node, identity, job):
             return data['row']
         raise ValueError(f'Bozuk kayıt noktası: {label}')
 
+    for stale in output.glob(f'{label}-*'):
+        if stale.is_dir():
+            shutil.rmtree(stale)
     attempt = Path(tempfile.mkdtemp(prefix=label + '-', dir=output))
     report, snapshots, logs = [attempt / name for name in ('result.json', 'snapshots.jsonl', 'stderr.txt')]
     env = {
@@ -78,10 +85,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--calibration-seed', type=int, action='append', required=True)
-    parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--jobs', type=int, default=2, help='paralel işçi (0 = otomatik CPU)')
+    parser.add_argument('--max-jobs', type=int, default=0, help='bu çağrıda yeni koşulacak en çok yörünge (0 = sınırsız)')
+    parser.add_argument('--time-budget', type=float, default=0.0, help='yumuşak süre bütçesi, sn (0 = sınırsız)')
     args = parser.parse_args()
-    if args.jobs < 1 or len(set(args.calibration_seed)) != len(args.calibration_seed):
-        parser.error('İşçi sayısı pozitif ve kalibrasyon tohumları benzersiz olmalı.')
+    if args.jobs < 0 or args.max_jobs < 0 or args.time_budget < 0 or len(set(args.calibration_seed)) != len(args.calibration_seed):
+        parser.error('İşçi/bütçe sayıları geçerli ve kalibrasyon tohumları benzersiz olmalı.')
+    workers = min(os.cpu_count() or 2, 8) if args.jobs == 0 else args.jobs
     node = shutil.which('node')
     if not node:
         parser.error('Node.js 22 gerekli.')
@@ -106,16 +116,67 @@ def main():
             parser.error('Girdiler değişti. Farklı bir çıktı dizini kullan.')
         save(record, manifest)
         identity = sha(record)
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            rows = list(pool.map(lambda job: run_job(output, node, identity, job), jobs))
+        etiket = lambda j: f'{j[3]}-{j[0]}-{j[1]}-{j[2]}'  # noqa: E731
+        hazir = [j for j in jobs if (output / f'{etiket(j)}.json').is_file()]
+        kalan_isler = [j for j in jobs if not (output / f'{etiket(j)}.json').is_file()]
+        rows = []
+        stop_ev = threading.Event()
+        t0 = time.monotonic()
+
+        def on_sig(_signum, _frame):
+            stop_ev.set()
+
+        old_sig = {}
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                old_sig[sig] = signal.getsignal(sig)
+                signal.signal(sig, on_sig)
+            except ValueError:
+                pass
+        try:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                if hazir:
+                    rows.extend(pool.map(lambda job: run_job(output, node, identity, job), hazir))
+                if None not in rows and kalan_isler:
+                    aktif = {}
+                    idx = 0
+                    started = 0
+                    while idx < len(kalan_isler) or aktif:
+                        while len(aktif) < workers and idx < len(kalan_isler):
+                            if stop_ev.is_set():
+                                break
+                            if args.max_jobs and started >= args.max_jobs:
+                                stop_ev.set()
+                                break
+                            if args.time_budget and (time.monotonic() - t0) >= args.time_budget:
+                                stop_ev.set()
+                                break
+                            job = kalan_isler[idx]
+                            idx += 1
+                            started += 1
+                            aktif[pool.submit(run_job, output, node, identity, job)] = job
+                        if not aktif:
+                            break
+                        done, _ = wait(aktif, return_when=FIRST_COMPLETED)
+                        for fut in done:
+                            aktif.pop(fut)
+                            rows.append(fut.result())
+        finally:
+            for sig, prev in old_sig.items():
+                try:
+                    signal.signal(sig, prev)
+                except ValueError:
+                    pass
+        if len(rows) < len(jobs) and None not in rows and stop_ev.is_set():
+            return DURAKLATILDI
         groups = []
         for tier, target in enumerate(TARGETS):
             group = [row for row in rows if row is not None and row['tier'] == tier]
             days = [row['first65'] for row in group if row['first65'] is not None]
-            mean = statistics.mean(days) if days else None
+            m = statistics.mean(days) if days else None
             groups.append(dict(tier=tier, target=target, completed=len(group), reached=len(days),
-                               days_mean=mean, goal_in_observed_mean=mean is not None
-                               and len(group) == len(days) == len(jobs)//4 and abs(mean-target) <= 1))
+                               days_mean=m, goal_in_observed_mean=m is not None
+                               and len(group) == len(days) == len(jobs)//4 and abs(m-target) <= 1))
         save(output/'summary.json', {'groups': groups, 'failures': rows.count(None)})
         return 2 if None in rows else 0
 

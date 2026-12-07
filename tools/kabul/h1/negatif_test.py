@@ -239,6 +239,11 @@ def main():
     # geçerli kayıt + bütün bağlar: snapshot resmî değerden (64) farklıysa kabul BAŞLAMAZ; kayıt denetiminden geçtiği kanıtlanır
     ret('gecerli_kayit_resmi_disi_snapshot', gkk, '--taahhut', sha_dosya(gkk), '--taahhut-kaydi', str(ky), '--taahhut-kaydi-sha', ksha,
         kip='bagimsiz_kabul', icerik='resmî tanımla bağlı değil')
+    # GPT/Neon 01: n=3 (günlük hak) ile kurulmuş geçerli kayıt da resmî 64'e bağlı olmadığından BAŞLAMAZ
+    gkk3 = yaz(W / 'g_kk3.json', girdi('bagimsiz_kabul', n=3, ortak_ornekler={'r28_seed': 1, 'r29_seed': 2}))
+    ky_3, ksha_3 = kayit_yaz(kd_dis / 'kayit3.json', gkk3)
+    ret('kabul_yanlis_resmi_snapshot_3', gkk3, '--taahhut', sha_dosya(gkk3), '--taahhut-kaydi', str(ky_3), '--taahhut-kaydi-sha', ksha_3,
+        kip='bagimsiz_kabul', icerik='resmî tanımla bağlı değil')
     # §11.3: resmî 64 ile kurulmuş geçerli kayıt snapshot kapısını GEÇER ama muhafız şartları (temiz/salt okunur aday, ortak
     # örneklem ve tohum ayrıklığı) olmadan kabul yine BAŞLAMAZ (BLOCKED); hiçbir yörünge koşulmaz
     gk64 = yaz(W / 'g_kk64.json', girdi('bagimsiz_kabul', n=tanim['snapshot_savas']['resmi'], ortak_ornekler={'r28_seed': 1, 'r29_seed': 2}))
@@ -430,8 +435,69 @@ def main():
         yeniden_yaz(d / 'aday_manifest.json', json.dumps(m).encode())
     vaka('aday_manifesti_dogrulayicida', manifest_tahrif, 'aday manifesti')
     vaka('yabanci_kok_dosyasi', lambda d: (d / 'eski_stderr.txt').write_text('x'), 'beklenmeyen dosya')
+
+    # GPT/Neon 01: tutarlı (karması tazelenmiş) ekonomi first65 sahteciliği, negatif payUnits, kabul iddiasıyla resmî dışı N
+    def ekonomi_first65_tahrif(d):
+        e = json.loads((t0(d) / 'ekonomi.json').read_text())
+        e['rows'][0]['first65'] = (e['rows'][0]['first65'] or 0) + 2
+        yeniden_yaz(t0(d) / 'ekonomi.json', json.dumps(e).encode())
+        karma_tazele(t0(d), 'ekonomi.json')
+    vaka('ekonomi_bozuk_first65_tutarli', ekonomi_first65_tahrif, 'first65')
+
+    vaka('baskin_negatif_payunits', lambda d: baskin_tahrif(t0(d), lambda L: [
+        {**L[0], 'savas': [{**L[0]['savas'][0], 'payUnits': -1, 'pay': -1 / 1024}, *L[0]['savas'][1:]]}, *L[1:]]), 'ödeme')
+
+    def dogrulayici_snapshot_uyusmaz_tahrif(d):
+        m = json.loads((d / 'aday_manifest.json').read_text())
+        m['kip'] = 'bagimsiz_kabul'
+        mb = (json.dumps(m, ensure_ascii=False, indent=1) + '\n').encode()
+        yeniden_yaz(d / 'aday_manifest.json', mb)
+        k = json.loads((d / 'kosu.json').read_text())
+        k['kip'] = 'bagimsiz_kabul'
+        k['aday_manifest_sha256'] = sha_bayt(mb)
+        yeniden_yaz(d / 'kosu.json', json.dumps(k, sort_keys=True, separators=(',', ':')).encode())
+    vaka('dogrulayici_resmi_snapshot_uyusmaz', dogrulayici_snapshot_uyusmaz_tahrif,
+         'resmî tanımla uyuşmuyor', girdi=taban / 'girdi.json', iddia='bagimsiz_kabul')
     s = dogrula(taban, iddia='bagimsiz_kabul')
     kaydet('gelistirici_cikti_kabul_iddiasi', 'GECERSIZ', 'GECERSIZ' if not s['altyapi_gecerli'] else 'GECERLI', s['hatalar'][:2])
+
+    # --- 5b. bozuk tamam.json, zarif duraklatma/devam eşitliği ve paralel doğrulayıcı bayt paritesi
+    bozuk_tamam = kopya(taban, W / 'bozuk_tamam_json')
+    yeniden_yaz(t0(bozuk_tamam) / 'tamam.json', b'{bozuk')
+    rc_bt, son_bt = kos(bozuk_tamam, G, '--sadece', ','.join(ALT), '--dogrulama-yok')
+    kaydet('bozuk_tamam_json_devam', 'GECERSIZ',
+           'GECERSIZ' if rc_bt == 2 and son_bt.get('yorunge', {}).get('gecersiz') == 1
+           and 'bozuk' in ' '.join(son_bt.get('hatalar', [])) else f'rc={rc_bt}', son_bt.get('hatalar'))
+
+    dur_dizin = W / 'duraklat_devam'
+    rc1, s1 = kos(dur_dizin, G, '--sadece', ','.join(ALT), '--jobs', '1', '--en-cok-yorunge', '1')
+    sd1 = dogrula(dur_dizin)
+    kaydet('duraklatilmis_cikti_dogrulayicida_gecersiz', 'GECERSIZ',
+           'GECERSIZ' if not sd1['altyapi_gecerli'] and sd1['hesaplama_tamam'] is False else 'GECERLI', sd1['hatalar'][:2])
+    rc2, s2 = kos(dur_dizin, G, '--sadece', ','.join(ALT), '--jobs', '2', '--en-cok-yorunge', '1')
+    rc3, s3 = kos(dur_dizin, G, '--sadece', ','.join(ALT), '--jobs', '2')
+    esit_dur = all(sha_dosya(dur_dizin / 'yorunge' / e / f) == sha_dosya(taban / 'yorunge' / e / f)
+                   for e in ALT for f in BILIMSEL)
+    dur_ok = (rc1 == h1_kos.DURAKLATILDI and s1.get('duraklatildi') is True and s1.get('tamamlanan_yorunge') == 1
+              and s1.get('kalan_yorunge') == 2 and s1.get('hesaplama_tamam') is False
+              and rc2 == h1_kos.DURAKLATILDI and s2.get('duraklatildi') is True and s2.get('tamamlanan_yorunge') == 2
+              and s2.get('yorunge', {}).get('yeniden_kullanildi') == 1
+              and rc3 == 0 and s3.get('kosu_bitti') is True and s3.get('altyapi_gecerli') is True
+              and s3.get('duraklatildi') is False and s3.get('yorunge', {}).get('yeniden_kullanildi') == 2
+              and esit_dur)
+    kaydet('duraklat_devam_bilimsel_esitlik', True, dur_ok, {'rc': [rc1, rc2, rc3], 'esit': esit_dur})
+
+    par_d = W / 'par_dogrula'
+    par_d.mkdir()
+    for jn in (1, 2):
+        alt_d = par_d / f'j{jn}'
+        alt_d.mkdir()
+        subprocess.run([sys.executable, str(H1 / 'h1_dogrula.py'), str(taban), '--kaynak', str(DEPO),
+                        '--jobs', str(jn), '--cikti', str(alt_d / 'analiz.json')],
+                       check=True, capture_output=True, text=True)
+    par_ok = (sha_dosya(par_d / 'j1' / 'analiz.json') == sha_dosya(par_d / 'j2' / 'analiz.json')
+              and sha_dosya(par_d / 'j1' / 'ozet_disari.json') == sha_dosya(par_d / 'j2' / 'ozet_disari.json'))
+    kaydet('dogrulayici_paralel_esitlik', True, par_ok)
 
     # --- 6. kapı analizi: bilinen ihlal RED, bant içi GEÇER (birim; yalnız istatistik katmanı)
     from fractions import Fraction

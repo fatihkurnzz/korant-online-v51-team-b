@@ -13,6 +13,7 @@ aynı alanlar dışında karşılaştırılır. Fark yoksa Köz ekonomiye geri b
 import argparse
 import itertools
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -44,12 +45,12 @@ def temizle(x):
     return x
 
 
-def kos(k, w, ad, yol, kademe, tohum):
+def kos(k, w, ad, yol, kademe, tohum, node):
     snap = w / f'{ad}_{yol}_{kademe}.jsonl'
     snap.unlink(missing_ok=True)
-    env = {'PATH': '/usr/bin:/bin:/usr/local/bin', 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC', 'PATHS': yol, 'TIERS': str(kademe),
+    env = {'PATH': os.defpath, 'LC_ALL': 'C.UTF-8', 'TZ': 'UTC', 'PATHS': yol, 'TIERS': str(kademe),
            'SWAP_FACTION': '0', 'SEED_OFFSET': str(tohum), 'POLICY_CAP': '70', 'DAYS': '70', 'SNAP': str(snap)}
-    out = subprocess.run(['node', '--experimental-default-type=module', str(DEPO / 'test/pve/EKONOMI_65.mjs'), str(k)],
+    out = subprocess.run([node, '--experimental-default-type=module', str(DEPO / 'test/pve/EKONOMI_65.mjs'), str(k)],
                          env=env, capture_output=True, text=True, check=True)
     gunler = [json.loads(s) for s in snap.read_text().splitlines()]
     return json.loads(out.stdout), gunler
@@ -61,7 +62,11 @@ def main():
     a.add_argument('--tohum', type=int, default=871000001)
     a.add_argument('--yollar', default='sur,otaci')
     a.add_argument('--kademe', default='0,3')
+    a.add_argument('--node', help='Node.js ikili yolu (varsayılan: PATH üzerinden node)')
     o = a.parse_args()
+    node = o.node or shutil.which('node')
+    if not node:
+        raise SystemExit('Node.js 22+ gerekli')
     w = o.calisma.resolve(); w.mkdir(parents=True, exist_ok=True)
     kaynak = (DEPO / 'test/pve/EKONOMI_65.mjs').read_text()
     statik = {'eylemler': sorted(set(re.findall(r"type:'([a-z._]+)'", kaynak))),
@@ -73,7 +78,7 @@ def main():
               'bol': kok(w, 'bol', "  if (drop.t === 'ember') { p.embers = (p.embers || 0) + 1000 * drop.n; loot.push(drop); return; } // DENEY: Köz ×1000")}
     sonuc = []
     for yol, kademe in itertools.product(o.yollar.split(','), map(int, o.kademe.split(','))):
-        r = {ad: kos(k, w, ad, yol, kademe, o.tohum) for ad, k in kokler.items()}
+        r = {ad: kos(k, w, ad, yol, kademe, o.tohum, node) for ad, k in kokler.items()}
         koz_toplam = {ad: max((g['p'].get('embers') or 0) for g in r[ad][1]) for ad in r}
         esit = {ad: json.dumps(temizle(r[ad][1]), sort_keys=True) == json.dumps(temizle(r['temel'][1]), sort_keys=True)
                 and json.dumps(temizle(r[ad][0]['rows']), sort_keys=True) == json.dumps(temizle(r['temel'][0]['rows']), sort_keys=True)

@@ -19,7 +19,7 @@ Değişken işletim verisi (süre, makine) `isletim.jsonl`'dedir; bilimsel dosya
 3 = girdi/ortam reddi (başlamadı).
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import fcntl
 import gzip
 import json
@@ -28,9 +28,11 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,6 +42,7 @@ from ortak import (BILIMSEL, DEPO, ISLETIM, PYTHON_EN_AZ, VARSAYILAN_HALK, etkin
 KIPLER = ('gelistirici', 'acik_prova', 'bagimsiz_kabul')
 U32 = 2 ** 32
 KAPAT = 3
+DURAKLATILDI = 4
 
 
 class Ret(Exception):
@@ -290,13 +293,20 @@ def calistir(komut, ortam, stdout, stderr):
 def yorunge_kos(y, ctx):
     kok, son = ctx['cikti'] / 'yorunge', ctx['cikti'] / 'yorunge' / y['etiket']
     if son.is_dir():
-        kayit = oku_json(son / 'tamam.json')
-        if kayit['kosu_kimligi'] != ctx['kimlik']:
+        try:
+            kayit = oku_json(son / 'tamam.json')
+            kimlik = kayit['kosu_kimligi']
+            dosyalar = kayit['dosyalar']
+        except (OSError, ValueError, KeyError, TypeError) as hata:
+            raise Gecersiz(f'{y["etiket"]}: kayıt noktası bozuk (tamam.json: {hata})') from None
+        if kimlik != ctx['kimlik']:
             raise Gecersiz(f'{y["etiket"]}: kayıt noktası başka bir koşuya ait (çapraz commit/girdi/manifest)')
-        for ad, ozet in kayit['dosyalar'].items():
-            if sha_dosya(son / ad) != ozet:
+        if not isinstance(dosyalar, dict):
+            raise Gecersiz(f'{y["etiket"]}: kayıt noktası dosyaları geçersiz')
+        for ad, ozet in dosyalar.items():
+            if not (son / ad).is_file() or sha_dosya(son / ad) != ozet:
                 raise Gecersiz(f'{y["etiket"]}: kayıt noktası dosyası bozuk ({ad})')
-        if sorted(p.name for p in son.iterdir()) != sorted([*kayit['dosyalar'], 'tamam.json']):
+        if sorted(p.name for p in son.iterdir()) != sorted([*dosyalar, 'tamam.json']):
             raise Gecersiz(f'{y["etiket"]}: kayıt noktasında fazladan/eksik dosya')
         return 'yeniden_kullanildi'
     for eski in kok.glob(f'.deneme-{y["etiket"]}-*'):
@@ -321,8 +331,10 @@ def yorunge_kos(y, ctx):
         raise Gecersiz(f'{y["etiket"]}: ekonomi stderr beklenmeyen çıktı içeriyor (yutulmuş istisna?)')
     with snap.open('rb') as akis:
         ham_satirlar = akis.read().splitlines(keepends=True)
-    denetle_anlik([json.loads(s) for s in ham_satirlar], tohum, tanim, halk)
-    ufuk = b''.join(s for s in ham_satirlar if json.loads(s)['day'] <= tanim['baskin']['ufuk_gun'])
+    anlik_obj = [json.loads(s) for s in ham_satirlar]
+    denetle_anlik(anlik_obj, tohum, tanim, halk)
+    ufuk_gun = tanim['baskin']['ufuk_gun']
+    ufuk = b''.join(s for s, obj in zip(ham_satirlar, anlik_obj) if obj['day'] <= ufuk_gun)
     snap.unlink()
     girdi_dizin = deneme / 'baskin_girdi'
     girdi_dizin.mkdir()
@@ -363,7 +375,10 @@ def main(argv=None):
     p.add_argument('--taahhut', help='bağımsız kabulde zorunlu: gizli paket baytlarının SHA-256\'sı')
     p.add_argument('--taahhut-kaydi', type=Path, help='bağımsız kabulde zorunlu: aday dışı taahhüt kaydı (korant-h1-taahhut-kaydi/1)')
     p.add_argument('--taahhut-kaydi-sha', help='taahhüt kaydının önceden bildirilen SHA-256\'sı')
-    p.add_argument('--jobs', type=int, default=4)
+    p.add_argument('--jobs', type=int, default=4, help='paralel işçi (0 = otomatik CPU)')
+    p.add_argument('--en-cok-yorunge', type=int, default=0, help='bu çağrıda yeni koşulacak en çok yörünge (0 = sınırsız)')
+    p.add_argument('--sure-butcesi', type=float, default=0.0, help='yumuşak süre bütçesi, sn (0 = sınırsız)')
+    p.add_argument('--ilerleme', action='store_true', help='stderr üzerine ilerleme özeti bas')
     p.add_argument('--sadece', help='yalnız geliştirici kipinde: virgüllü etiket listesi (alt küme)')
     p.add_argument('--node', help='yalnız geliştirici kipinde: node yolu (test sarmalayıcısı için)')
     p.add_argument('--dogrulama-yok', action='store_true', help='yalnız geliştirici: sonda doğrulayıcıyı çağırma')
@@ -374,8 +389,12 @@ def main(argv=None):
             raise Ret(f'Python {".".join(map(str, PYTHON_EN_AZ))}+ gerekli (bulunan {platform.python_version()})')
         if a.kip != 'gelistirici' and (a.sadece or a.node or a.dogrulama_yok):
             raise Ret('--sadece/--node/--dogrulama-yok yalnız geliştirici kipinde')
-        if a.jobs < 1:
-            raise Ret('--jobs pozitif olmalı')
+        if a.jobs < 0:
+            raise Ret('--jobs 0 veya pozitif olmalı')
+        if a.en_cok_yorunge < 0:
+            raise Ret('--en-cok-yorunge negatif olamaz')
+        if a.sure_butcesi < 0:
+            raise Ret('--sure-butcesi negatif olamaz')
         tanim_bayt = (DEPO / 'tools/kabul/h1/tanim.json').read_bytes()
         tanim, tanim_sha = json.loads(tanim_bayt), sha_bayt(tanim_bayt)
         girdi, katman = girdiler_oku(a, tanim, tanim_sha, cikti)
@@ -392,6 +411,7 @@ def main(argv=None):
     except Ret as hata:
         print(json.dumps({'durum': 'RET', 'kip': a.kip, 'neden': str(hata)}, ensure_ascii=False))
         return KAPAT
+    isciler = min(os.cpu_count() or 2, 8) if a.jobs == 0 else a.jobs
     hedef = yorungeler(tanim)
     if a.sadece:
         istenen = set(a.sadece.split(','))
@@ -426,31 +446,97 @@ def main(argv=None):
         if a.kip != 'bagimsiz_kabul':                   # gizli paket çıktı dizinine kopyalanmaz
             yaz_atomik(cikti / 'girdi.json', katman['paket'][0])
         kimlik = sha_dosya(kayitli)
-        isletim_kilit = __import__('threading').Lock()
+        isletim_kilit = threading.Lock()
 
         def isletim(olay):
             with isletim_kilit, (cikti / 'isletim.jsonl').open('a') as akis:
                 akis.write(json.dumps({'zaman': time.strftime('%Y-%m-%dT%H:%M:%S'), **olay}, ensure_ascii=False) + '\n')
 
-        isletim({'olay': 'basla', 'kip': a.kip, 'jobs': a.jobs, 'makine': platform.node(), 'pid': os.getpid()})
+        isletim({'olay': 'basla', 'kip': a.kip, 'jobs': isciler, 'makine': platform.node(), 'pid': os.getpid()})
         ctx = {'cikti': cikti, 'kimlik': kimlik, 'girdi': girdi, 'tanim': tanim, 'node': node, 'isletim': isletim}
         hatalar = []
+        dur_olay = threading.Event()
+        dur_neden = None
 
         def is_(y):
             try:
                 return yorunge_kos(y, ctx)
             except Gecersiz as hata:
-                hatalar.append(str(hata))
+                with isletim_kilit:
+                    hatalar.append(str(hata))
                 isletim({'olay': 'gecersiz', 'etiket': y['etiket'], 'neden': str(hata)})
                 return None
 
-        with ThreadPoolExecutor(max_workers=a.jobs) as havuz:
-            sonuc = list(havuz.map(is_, hedef))
-        kosu_bitti = not hatalar and all(sonuc)
+        hazir_hedef = [y for y in hedef if (cikti / 'yorunge' / y['etiket']).is_dir()]
+        kalan_hedef = [y for y in hedef if not (cikti / 'yorunge' / y['etiket']).is_dir()]
+        sonuc = []
+        t_basla = time.monotonic()
+
+        def durdur(signum, _frame):
+            nonlocal dur_neden
+            if dur_neden is None:
+                dur_neden = f'sinyal:{signum}'
+            dur_olay.set()
+
+        onceki_sig = {}
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                onceki_sig[sig] = signal.getsignal(sig)
+                signal.signal(sig, durdur)
+            except ValueError:
+                pass
+        try:
+            with ThreadPoolExecutor(max_workers=isciler) as havuz:
+                if hazir_hedef:
+                    sonuc.extend(havuz.map(is_, hazir_hedef))
+                if not hatalar and kalan_hedef:
+                    aktif = {}
+                    indeks = 0
+                    yeni_baslatilan = 0
+                    while indeks < len(kalan_hedef) or aktif:
+                        while len(aktif) < isciler and indeks < len(kalan_hedef):
+                            if dur_olay.is_set():
+                                break
+                            if a.en_cok_yorunge and yeni_baslatilan >= a.en_cok_yorunge:
+                                dur_neden = 'yorunge_limiti'
+                                dur_olay.set()
+                                break
+                            if a.sure_butcesi and (time.monotonic() - t_basla) >= a.sure_butcesi:
+                                dur_neden = 'sure_butcesi'
+                                dur_olay.set()
+                                break
+                            y = kalan_hedef[indeks]
+                            indeks += 1
+                            yeni_baslatilan += 1
+                            aktif[havuz.submit(is_, y)] = y
+                        if not aktif:
+                            break
+                        biten, _ = wait(aktif, return_when=FIRST_COMPLETED)
+                        for fut in biten:
+                            y = aktif.pop(fut)
+                            r = fut.result()
+                            sonuc.append(r)
+                            if a.ilerleme:
+                                gecen = max(0.01, time.monotonic() - t_basla)
+                                yeni_tam = sum(1 for x in sonuc[len(hazir_hedef):] if x == 'kosuldu')
+                                eta = ((len(kalan_hedef) - len(sonuc) + len(hazir_hedef)) * gecen / max(1, yeni_tam)) if yeni_tam else 0.0
+                                print(f'[h1] {len(sonuc)}/{len(hedef)} (yeni={yeni_tam}, eta={eta:.0f}sn) son={y["etiket"]}',
+                                      file=sys.stderr, flush=True)
+        finally:
+            for sig, eski in onceki_sig.items():
+                try:
+                    signal.signal(sig, eski)
+                except ValueError:
+                    pass
+
+        tamamlanan = sum(1 for r in sonuc if r in ('kosuldu', 'yeniden_kullanildi'))
+        kalan = len(hedef) - tamamlanan
+        duraklatildi = bool(kalan > 0 and not hatalar and dur_olay.is_set())
+        kosu_bitti = not hatalar and kalan == 0
         dogrulama = None
         if kosu_bitti and not a.dogrulama_yok:
             komut = [sys.executable, str(DEPO / 'tools/kabul/h1/h1_dogrula.py'), str(cikti), '--kaynak', str(DEPO),
-                     '--cikti', str(cikti / 'analiz.json'), '--iddia', a.kip]
+                     '--cikti', str(cikti / 'analiz.json'), '--iddia', a.kip, '--jobs', str(isciler)]
             if a.kip == 'bagimsiz_kabul':
                 komut += ['--girdi', str(a.girdi.resolve())]
             r = subprocess.run(komut, capture_output=True, text=True)
@@ -459,6 +545,8 @@ def main(argv=None):
                 hatalar.append(f'doğrulayıcı çalışmadı: {r.stderr[-400:]}')
         gecerli = bool(dogrulama and dogrulama['altyapi_gecerli'])
         durum = {'sema': 'korant-h1-durum/1', 'kip': a.kip, 'kosu_bitti': kosu_bitti, 'altyapi_gecerli': gecerli,
+                 'duraklatildi': duraklatildi, 'duraklatma_nedeni': dur_neden if duraklatildi else None,
+                 'tamamlanan_yorunge': tamamlanan, 'kalan_yorunge': kalan,
                  'kapi1': dogrulama['kapi1']['gecti'] if gecerli and dogrulama.get('kapi1') else None,
                  'xp': dogrulama['xp']['gecti'] if gecerli and dogrulama.get('xp') else None,
                  'hesaplama_tamam': kosu_bitti and gecerli,
@@ -470,8 +558,12 @@ def main(argv=None):
                  'yorunge': {'kosuldu': sonuc.count('kosuldu'), 'yeniden_kullanildi': sonuc.count('yeniden_kullanildi'),
                              'gecersiz': len(hatalar)}, 'hatalar': hatalar[:20]}
         yaz_atomik(cikti / 'durum.json', json.dumps(durum, ensure_ascii=False, indent=1).encode() + b'\n')
-        isletim({'olay': 'bitti', **{k: durum[k] for k in ('kosu_bitti', 'altyapi_gecerli', 'kapi1')}})
+        if duraklatildi:
+            isletim({'olay': 'duraklatildi', 'neden': dur_neden, 'tamamlanan': tamamlanan, 'kalan': kalan})
+        isletim({'olay': 'bitti', **{k: durum[k] for k in ('kosu_bitti', 'altyapi_gecerli', 'kapi1', 'duraklatildi')}})
         print(json.dumps(durum, ensure_ascii=False))
+        if duraklatildi:
+            return DURAKLATILDI
         return 0 if (kosu_bitti and (gecerli or a.dogrulama_yok)) else 2
 
 

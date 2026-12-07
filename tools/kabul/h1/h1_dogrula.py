@@ -17,13 +17,16 @@ Kapı 1: 16 blok ortalaması, Student-t (15 sd) %95 GA, tamamı [0,285; 0,315] i
 """
 import argparse
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timedelta, timezone
 from fractions import Fraction
 import gzip
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
+import shutil
 import statistics
 import subprocess
 import sys
@@ -41,7 +44,8 @@ def sha(veri):
 
 
 def sha_yol(yol):
-    return sha(Path(yol).read_bytes())
+    with Path(yol).open('rb') as akis:
+        return hashlib.file_digest(akis, 'sha256').hexdigest()
 
 
 class Defter:
@@ -120,30 +124,85 @@ def etkin(kaynak, kosu):
     return gercek, paylasilan
 
 
+def _betacf(a, b, x):
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    if abs(d) < 1e-300:
+        d = 1e-300
+    d = 1.0 / d
+    h = d
+    for m in range(1, 201):
+        m2 = 2 * m
+        for aa in (m * (b - m) * x / ((qam + m2) * (a + m2)),
+                   -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))):
+            d = 1.0 + aa * d
+            if abs(d) < 1e-300:
+                d = 1e-300
+            c = 1.0 + aa / c
+            if abs(c) < 1e-300:
+                c = 1e-300
+            d = 1.0 / d
+            delta = d * c
+            h *= delta
+            if abs(delta - 1.0) < 3e-15:
+                return h
+    return h
+
+
+def _betainc(a, b, x):
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    bt = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1.0 - x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return bt * _betacf(a, b, x) / a
+    return 1.0 - bt * _betacf(b, a, 1.0 - x) / b
+
+
+def _t_ppf_975(df):
+    if df == 1:
+        return 1.0 / math.tan(math.pi * 0.025)
+    if df == 2:
+        return math.sqrt(2.0) * 0.95 / math.sqrt(1.0 - 0.95 * 0.95)
+    lo, hi = 1.5, 4.5
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if _betainc(0.5 * df, 0.5, df / (df + mid * mid)) > 0.05:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def t_carpani(n):
+    if n < 2:
+        raise ValueError('GA için en az 2 blok gerekli')
+    saf = _t_ppf_975(n - 1)
     try:
         from scipy.stats import t
         deger = float(t.ppf(.975, n - 1))
     except ImportError:
         deger = None
+    if deger is not None and abs(deger - saf) > 1e-12:
+        raise RuntimeError('scipy t(0,975;df) saf Python hesabıyla uyuşmuyor')
     if n == 16:
-        if deger is not None and abs(deger - T975_15) > 1e-12:
-            raise RuntimeError('scipy t(0,975;15) sabitle uyuşmuyor')
+        if abs(saf - T975_15) > 1e-12:
+            raise RuntimeError('t(0,975;15) sabitle uyuşmuyor')
         return T975_15
-    if deger is None:
-        raise RuntimeError('16 dışı blok sayısında scipy gerekli')
-    return deger
+    return saf
 
 
 def ga(ortalamalar):
     n = len(ortalamalar)
     m = statistics.fmean(ortalamalar)
     s = statistics.stdev(ortalamalar)
-    yari = t_carpani(n) * s / math.sqrt(n)
-    return {'n_blok': n, 'ortalama': m, 'sd': s, 't': t_carpani(n), 'ga95': [m - yari, m + yari]}
+    t_val = t_carpani(n)
+    yari = t_val * s / math.sqrt(n)
+    return {'n_blok': n, 'ortalama': m, 'sd': s, 't': t_val, 'ga95': [m - yari, m + yari]}
 
 
-def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
+def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None, jobs=1):
     D = Defter()
     dizin, kaynak = Path(dizin), Path(kaynak)
     kosu_bayt = (dizin / 'kosu.json').read_bytes()
@@ -199,7 +258,8 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
         D.bak(N == beklenen_n, f'açık prova resmî/dondurulmuş prova değeriyle koşulmamış ({N} ↔ {beklenen_n})')
     D.bak(type(N) is int and N >= tanim['baskin']['gunluk_hak'], 'snapshot savaş sayısı günlük haktan küçük')
     # Örs tavanı ve ödeme sabitleri: dondurulmuş ağaçtan veri olarak
-    veri = json.loads(subprocess.check_output(['node', '--experimental-default-type=module',
+    node = shutil.which('node') or 'node'
+    veri = json.loads(subprocess.check_output([node, '--experimental-default-type=module',
                                                str(kaynak / 'tools/kabul/h1/cikar.mjs'), str(kaynak / 'oyun-son')]))
     K, milli, tam = veri['katki'], veri['birim']['milli'], veri['birim']['tam']
     tavan = veri['max_plus']
@@ -220,15 +280,27 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
     D.bak(var == sorted(y['etiket'] for y in beklenen) or [v for v in var if v.startswith('.')],
           f'yörünge kümesi beklenenle aynı değil: eksik {sorted({y["etiket"] for y in beklenen} - set(var))[:5]}, '
           f'fazla {sorted(set(var) - {y["etiket"] for y in beklenen})[:5]}')
+    if jobs < 0:
+        raise ValueError('--jobs 0 veya pozitif olmalı')
+    isci = min(os.cpu_count() or 2, 8) if jobs == 0 else jobs
+    mevcut_gorevler = [(dizin / 'yorunge' / y['etiket'], y, kimlik, girdi, tanim, N, K, milli, tam, tavan, gunler)
+                       for y in beklenen if (dizin / 'yorunge' / y['etiket']).is_dir()]
+    if isci > 1 and len(mevcut_gorevler) > 1:
+        with ProcessPoolExecutor(max_workers=isci) as havuz:
+            cikti_harita = {et: (res, err, say) for et, res, err, say in havuz.map(_yorunge_is, mevcut_gorevler)}
+    else:
+        cikti_harita = {et: (res, err, say) for et, res, err, say in map(_yorunge_is, mevcut_gorevler)}
     yorunge = {}
     for y in beklenen:
         hedef = dizin / 'yorunge' / y['etiket']
         if not D.bak(hedef.is_dir(), f'{y["etiket"]}: yok'):
             continue
-        try:
-            yorunge[y['etiket']] = yorunge_dogrula(D, hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, gunler)
-        except (OSError, ValueError, KeyError, TypeError) as hata:
-            D.bak(False, f'{y["etiket"]}: okunamadı ({type(hata).__name__}: {hata})')
+        res, err, say = cikti_harita[y['etiket']]
+        D.hatalar.extend(err)
+        for k, v in say.items():
+            D.sayac[k] += v
+        if res is not None:
+            yorunge[y['etiket']] = res
     sonuc = {'sema': 'korant-h1-analiz/1', 'kip': kip, 'kosu_kimligi': kimlik, 'aday': kosu['aday'],
              'aday_manifest_sha256': kosu['aday_manifest_sha256'], 'gizli_paket_sha256': kosu['gizli_paket_sha256'], 'tanim_sha256': kosu['tanim_sha256'], 'snapshot_savas': N,
              'denetim_sayaclari': dict(D.sayac), 'yorunge_sayisi': len(yorunge)}
@@ -249,6 +321,17 @@ def dogrula(dizin, kaynak, girdi_yolu=None, iddia=None):
     return sonuc
 
 
+def _yorunge_is(gorev):
+    hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, gunler = gorev
+    D_y = Defter()
+    try:
+        res = yorunge_dogrula(D_y, hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, gunler)
+    except (OSError, ValueError, KeyError, TypeError) as hata:
+        D_y.bak(False, f'{y["etiket"]}: okunamadı ({type(hata).__name__}: {hata})')
+        res = None
+    return y['etiket'], res, D_y.hatalar, dict(D_y.sayac)
+
+
 def yorunge_dogrula(D, hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, gunler):
     et = y['etiket']
     tamam = json.loads((hedef / 'tamam.json').read_bytes())
@@ -261,8 +344,15 @@ def yorunge_dogrula(D, hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, 
           f'{et}: dizinde fazladan/eksik dosya')
     D.bak(set(tamam['dosyalar']) == {'ekonomi.json', 'anlik.jsonl.gz', 'baskin.jsonl', 'ekonomi_stderr.txt',
                                       'baskin_stderr.txt'}, f'{et}: dosya listesi beklenen değil')
+    icerik = {}
     for ad, ozet in tamam['dosyalar'].items():
-        D.bak((hedef / ad).is_file() and sha_yol(hedef / ad) == ozet, f'{et}: ham karma bozuk ({ad})', 'ham_karma')
+        yol_ad = hedef / ad
+        if yol_ad.is_file():
+            veri_ad = yol_ad.read_bytes()
+            icerik[ad] = veri_ad
+            D.bak(sha(veri_ad) == ozet, f'{et}: ham karma bozuk ({ad})', 'ham_karma')
+        else:
+            D.bak(False, f'{et}: ham karma bozuk ({ad})', 'ham_karma')
     tohum = girdi['ekonomi_tohumlari'][y['blok']]
     env_e = tamam['ekonomi']['ortam']
     beklenen_e = {'PATHS': y['yol'], 'TIERS': str(y['kademe']), 'SWAP_FACTION': str(y['takas']),
@@ -276,25 +366,25 @@ def yorunge_dogrula(D, hedef, y, kimlik, girdi, tanim, N, K, milli, tam, tavan, 
     D.bak(tamam['ekonomi']['komut'][-2].endswith(tanim['ekonomi']['kosucu']) and
           tamam['baskin']['komut'][1].endswith(tanim['baskin']['kosucu']), f'{et}: komut beklenen koşucu değil')
     D.bak(tamam['ekonomi']['cikis'] == 0 and tamam['baskin']['cikis'] == 0, f'{et}: sıfır olmayan çıkış')
-    D.bak((hedef / 'baskin_stderr.txt').read_text() == 'koz_gercek bitti\n', f'{et}: baskın stderr beklenmeyen içerik')
-    hata_e = (hedef / 'ekonomi_stderr.txt').read_text().splitlines()
+    D.bak(icerik['baskin_stderr.txt'].decode('utf-8') == 'koz_gercek bitti\n', f'{et}: baskın stderr beklenmeyen içerik')
+    hata_e = icerik['ekonomi_stderr.txt'].decode('utf-8').splitlines()
     D.bak(len(hata_e) == 1 and hata_e[0].startswith(f'{y["yol"]} {halk} {y["kademe"]} '),
           f'{et}: ekonomi stderr beklenmeyen içerik')
-    ek = json.loads((hedef / 'ekonomi.json').read_bytes())
+    ek = json.loads(icerik['ekonomi.json'])
     D.bak(len(ek['rows']) == 1 and ek['seedOffset'] == tohum and ek['policyCap'] == tanim['ekonomi']['politika_tavani'],
           f'{et}: ekonomi sonucu kimliği uyuşmuyor', 'ekonomi')
     satir = ek['rows'][0]
     D.bak(satir['path'] == y['yol'] and satir['tier'] == y['kademe'] and satir['race'] == halk,
           f'{et}: ekonomi satırı yanlış yörünge')
     D.bak(tamam['first65'] == satir['first65'], f'{et}: first65 uyuşmuyor')
-    anlik_bayt = gzip.decompress((hedef / 'anlik.jsonl.gz').read_bytes())
+    anlik_bayt = gzip.decompress(icerik['anlik.jsonl.gz'])
     D.bak(sha(anlik_bayt) == tamam['anlik_sha256'], f'{et}: anlık görüntü karması bozuk', 'anlik')
     anlik = [json.loads(s) for s in anlik_bayt.splitlines()]
     D.bak([s['day'] for s in anlik] == list(range(1, tanim['baskin']['ufuk_gun'] + 1)),
           f'{et}: anlık görüntü günleri eksik/yanlış')
     D.bak(all(s['p']['faction'] == halk and s['seedOffset'] == tohum for s in anlik), f'{et}: anlık görüntü halk/tohum')
     gun_anlik = {s['day']: s for s in anlik}
-    kayitlar = [json.loads(s) for s in (hedef / 'baskin.jsonl').read_bytes().splitlines()]
+    kayitlar = [json.loads(s) for s in icerik['baskin.jsonl'].splitlines()]
     D.bak([k['day'] for k in kayitlar] == gunler, f'{et}: baskın günleri takvimle uyuşmuyor', 'takvim')
     birikim = defaultdict(Fraction)       # önek → kişisel birikim (tam Köz)
     eski = Fraction(0)
@@ -387,12 +477,13 @@ def main(argv=None):
     p.add_argument('--iddia', choices=('gelistirici', 'acik_prova', 'bagimsiz_kabul'),
                    help='çıktının hangi kip olarak sunulduğu; koşu kipiyle aynı değilse GEÇERSİZ')
     p.add_argument('--cikti', type=Path)
+    p.add_argument('--jobs', type=int, default=1, help='paralel doğrulama işçisi (0 = otomatik)')
     a = p.parse_args(argv)
     if sys.version_info < (3, 11):
         p.error('Python 3.11+ gerekli')
     try:
-        sonuc = dogrula(a.dizin, a.kaynak, a.girdi, a.iddia)
-    except (OSError, ValueError, KeyError, TypeError) as hata:
+        sonuc = dogrula(a.dizin, a.kaynak, a.girdi, a.iddia, jobs=a.jobs)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError) as hata:
         sonuc = {'sema': 'korant-h1-analiz/1', 'altyapi_gecerli': False, 'durum': 'GECERSIZ', 'kabul_kaniti': False,
                  'hatalar': [f'kanıt okunamadı: {type(hata).__name__}: {hata}'], 'hata_sayisi': 1}
     metin = json.dumps(sonuc, ensure_ascii=False, indent=1) + '\n'

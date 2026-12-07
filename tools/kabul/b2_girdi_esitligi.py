@@ -16,11 +16,13 @@ import sys
 
 DIZINLER = ['oyun-son/shared', 'test/uyum/kayitlar', 'tools/kabul/h1', 'test/denge/evidence']
 DOSYALAR = ['test/denge/r28_actual.mjs', 'test/denge/kabul.py', 'test/denge/kabul_altyapi.mjs', 'test/denge/kabul_test.py',
-            'test/denge/r28_ozet.py', 'test/denge/R28_HEDEFLERI.json', 'test/denge/R29_META_OLCUTU.json',
+            'test/denge/r28_ozet.py', 'test/denge/R28_HEDEFLERI.json', 'test/denge/R29_META_OLCUTU.json', 'test/denge/TOHUM_KAYDI.json',
             'tools/denge/meydan_kalibre.mjs', 'tools/denge/meydan_kalibre_kit.mjs',
             'test/pve/EKONOMI_65.mjs', 'test/pve/koz_gercek.mjs', 'test/pve/ortak.mjs', 'test/pve/PLANS_R33.json',
-            'test/pve/b2_h1_ledger.mjs', 'test/pve/b2_ekonomi.py', 'test/pve/b2_koz_kos.py', 'test/pve/b2_h1_gates.py',
+            'test/pve/b2_h1_ledger.mjs', 'test/pve/b2_h1_ledger_run.py', 'test/pve/b2_h1_ledger_ozet.py', 'test/pve/b2_h1_population.mjs',
+            'test/pve/b2_ekonomi.py', 'test/pve/b2_koz_kos.py', 'test/pve/b2_h1_gates.py',
             'test/pve/b2_koz_ozet.py', 'test/pve/b2_koz_kok.py', 'test/pve/koz_olc.mjs', 'test/pve/b2_h1_equal.mjs',
+            'test/pve/b2_h1_contract.test.mjs', 'test/pve/b2_h1_sources.test.mjs', 'test/pve/b2_koz_sabit.mjs', 'test/pve/b2_koz_sabit.test.mjs',
             'test/uyum/replay_kayit.mjs', 'test/uyum/kayit_ortak.mjs', 'tools/kabul/holdout_on_kontrol.py']
 
 

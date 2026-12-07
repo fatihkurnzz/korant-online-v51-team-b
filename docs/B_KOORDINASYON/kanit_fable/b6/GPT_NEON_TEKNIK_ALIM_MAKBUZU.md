@@ -1,4 +1,114 @@
-# GPT + Neon birleşik teknik teslim (REV02) — alım makbuzu
+# GPT + Neon teknik destek — alım makbuzu (REV03 kaynak girdisi)
+
+**Durum: kaynak girdisi ALINDI ve semantik olarak uzlaştırıldı / ham ZIP erişimi ayrı (BLOCKED).** Tarih 07.12.2026.
+Bu makbuz ürün kabulü, H1/ekonomi/S1 aday kabulü ya da bağımsız P8/P9-D değildir; geliştirici altyapısı alımıdır. Kabul kipi BLOCKED
+kalır (muhafız/gizli tohum yok; gizli tohum kullanılmadı).
+
+## 1. Kaynak girdisi
+
+| Alan | Değer |
+|---|---|
+| Dosya | `docs/B_KOORDINASYON/kanit_fable/b6/KORANT_B2_TEKNIK_UYGULAMA.json` |
+| Boyut / SHA-256 | 221487 bayt / `414a890505a9b087321c34b3f9f6ef204e4a5a3838eebeda3236928d057c57f6` (doğrulandı) |
+| Şema | `korant-b2-application-source/1`, 15 dosya (doğrulandı) |
+| Çıkarma | `B6_ARA_YOL_HARITASI.md` "GÜNCEL KAYNAK ALIMI — REV03" betiği aynen (ad deseni, base64 `validate=True`, bayt + SHA-256, 9 yama), `python3 -I`; yalnız çıktı dizini oturum çalışma alanına sabitlendi |
+| Ham ZIP / Drive REV03 (593808 bayt, `3036e167…fc20`) | **ALINMADI — BLOCKED** (ayrı erişim; ham kanıt arşivi alındı iddiası yok). Bağımlı olan: 05/06 testlerinin özgün eski defter fikstürleri, N64 özgün eşlik dosyası |
+| `TEKNIK_DUZELTME_OZETI.json` | sınıf "developer support; not independent product acceptance"; 73 hedefli test (05:33, 06:9, 07:5, 08:19, 09:7); bu revizyonda gerçek oyun savaşı 0; S1 teşhisi 2.400 satır, 5 statik çarpan (1–2) oranları 1,109–1,140 → "FAIL; no blind repetition" |
+
+### 1.1 İçerik SHA-256 (15/15 doğrulandı)
+
+| # | Dosya | Bayt | SHA-256 |
+|---|---|---:|---|
+| 1 | `01_h1_n64_resmi_karar_ve_testler.patch` | 6703 | `0a1b58baa3726e9b64da2cde23704cb913d61dfba6b556a3919b1d88fc99eef8` |
+| 2 | `02_h1_kesinti_paralel_hizlandirma.patch` | 33568 | `c26bda31c929453236d7032bbc673c3e07eb54d516c6e371a3e8bf97d59a7ed3` |
+| 3 | `03_ekonomi_defter_ve_girdi_sertlestirme.patch` | 31565 | `6602d10dc29cdccb35fd21b2850ad67c1d90b2e467f3b1e11edc3f23098ed8a0` |
+| 4 | `04_ekonomi_defter_ve_dogrulayici_testleri.patch` | 44552 | `42d0f4bd4a20ebcd6cc01ed61e2513492dc6fffaca800804d6db7d9ac39ac633` |
+| 5 | `05_defter_checkpoint_ve_is_secimi.patch` | 9970 | `e0ed422db090421b578f8cb99330c3623a7cf0aba535ef1c07b6ef16946397f3` |
+| 6 | `06_rota_olay_sirasi_ve_dogrulayici.patch` | 2486 | `86ea0096efd994afc077a831f3d30f315b46e40d7c2c3914b9188c5b4a4c8abb` |
+| 7 | `07_defter_tek_kaynak_koku.patch` | 1273 | `1bbe7b758470fd37a35bb3a3c286f662c173e96eda507d09a260ef6b4b1bb08d` |
+| 8 | `08_katki_havuzu_kaynak_makbuzu.patch` | 9306 | `19747fcb7bb34bb1d08ac01ee920a864d985a11d0af08be05827d72d38c75a95` |
+| 9 | `09_koz_gercek_argv_ve_bos_kosu.patch` | 2664 | `47a7b48039da5e73399e050bcf1d9e8a7a58a15096b04aa9b52209f49106ee1b` |
+| 10 | `TEKNIK_DUZELTME_OZETI.json` | 1315 | `6639e0d98a878d610a2b0bd523381d4eec2594860f12d5798f3570f0391044cc` |
+| 11 | `test_delta05.py` | 6458 | `02a9ff1c8ffe3a764aae41f3da717ed34d2cf6d5c88957f8a890d96a1c7eec5c` |
+| 12 | `test_delta06.py` | 2356 | `1d166cc6cbd16974a0c9e369d0a15a5c01679a73153004174d22f663479d0b54` |
+| 13 | `test_delta07.mjs` | 2326 | `bb88f212313e4623d72dbe0771f246706c3cb4c1ccb2fb0ab44e22f47e526d2f` |
+| 14 | `test_delta08.py` | 5580 | `1fe1278010cb6c9a34540cabf79ffa3fcf507ba4457aeef30f4aa62f84bf88bb` |
+| 15 | `test_delta09.py` | 3853 | `2797a834f2f5b12e1405ab6e9715ad4fae4cb32c071a3aa5cb7c3281508d7ca6` |
+
+## 2. Yama başına inceleme ve uzlaştırma
+
+Hepsi önce okundu. Hiçbiri ağ erişimi, gizli tohum, eşik/örneklem gevşetme, kabul ölçütü değişikliği, test atlatma ya da kapsam dışı
+ürün değişikliği içermiyor. Hiçbiri Opus sahipliğindeki dosyalara (`shared/battle.js`, `meydan-denge.js`, `kitsecici.js`, `bots.js`,
+`tools/denge/**`, `test/denge/**`), `oyun-son/**` ürün kaynağına (`shared` dahil) ya da `tools/paket/**`'a dokunmuyor → Opus'a yeni istek
+yok, paket yeniden üretimi gerekmiyor. 01/02'nin ön görüntüsü `9da4838` (N=64 oturum işinden önce); 03–09 güncel adaya sırayla temiz
+uygulanıyor ve sonuç blob'ları yamaların son görüntüleriyle aynı (ör. `b2_h1_ledger_run.py` `5fe67ee`, `b2_koz_kos.py` `29d0fdc`,
+`b2_h1_ledger.mjs` `b4286a4`).
+
+| Yama | Hedef | Amaç | `git apply --check` @ `d6f2d1c` | Karar |
+|---|---|---|---|---|
+| 01 | `tools/kabul/h1/tanim.json`, `negatif_test.py` | resmî snapshot=64 + testler | ÇAKIŞIR (ikisi de; `ddd692c` N=64 işi) | **KISMEN.** `tanim.json` hunk'ı UYGULANMADI: aynı karar `ddd692c`'de daha ayrıntılı (`durum KARAR_KESIN`, `karar{}` kaydı, `prova_degeri=64`) zaten var; ikinci kez yazılmadı. `tanim_resmi_snapshot_64` testi UYGULANMADI (mevcut sürüm daha sıkı). Eklenen (elle): `kabul_yanlis_resmi_snapshot_3` (n=3 kabul RET), doğrulayıcı vakaları `ekonomi_bozuk_first65_tutarli`, `baskin_negatif_payunits`, `dogrulayici_resmi_snapshot_uyusmaz`. `kabul_resmi_64_ortam_fail_closed` eşdeğeri mevcut (`kabul_resmi64_snapshot_gecer_muhafizsiz_ret`). |
+| 02 | `h1_kos.py`, `h1_dogrula.py`, `koz_geribesleme.py`, `negatif_test.py`, `sentetik_kabul_test.py`, `test/pve/koz_gercek.mjs` | bozuk `tamam.json` güvenli ret, zarif duraklatma (`--en-cok-yorunge`, `--sure-butcesi`, SIGINT/SIGTERM, çıkış 4), paralel doğrulayıcı (`--jobs`), saf Python t(0,975;df) (scipy varsa çapraz denetim, sapmada hata), node yolu, tek `JSON.stringify` | `h1_dogrula.py` 1 hunk ÇAKIŞIR (bağlam: `ddd692c` `snapshot_beklenen`) | **UYGULANDI** (diğer hunk'lar otomatik; çakışan hunk elle: yalnız `node = shutil.which('node')`, `ddd692c` snapshot bağı korunarak). Duraklatılmış koşu `kosu_bitti=false`, `hesaplama_tamam=false` → kabul gevşemesi yok. |
+| 03 | `b2_ekonomi.py`, `b2_h1_gates.py`, `b2_h1_ledger_run.py`, `b2_koz_kos.py`, `tools/kabul/b2_girdi_esitligi.py` | kayıt noktası sertleştirme (assert → ValueError), bayat deneme temizliği, duraklatma/bütçe, `--only`, temiz ortam (`PATH=os.defpath`), manifest girdilerinin genişletilmesi, scipy'siz t | temiz | **UYGULANDI.** `b2_girdi_esitligi` kümesine `TOHUM_KAYDI.json`, defter/population/sözleşme testleri eklendi (yalnız okuma; kapsam genişler). |
+| 04 | yeni: `test/pve/b2_h1_defter_kaynak.test.mjs`, `test/pve/b2_h1_dogrulayici_test.py`, `tools/kabul/h1/etkin_girdi_denetle.py` | defter/Köz kaynak testleri, kapı/özet/eşlik birim testleri, etkin girdi kapsam denetleyicisi | temiz | **UYGULANDI.** |
+| 05 | `b2_h1_ledger_run.py` | katı JSON, simgesel bağ reddi, kayıt noktası dosya kümesi/çıktı kimlik denetimi, `--only` boş/yinelenen ret, NaN/inf ret, insan havuzu denetimi | 03 sonrası temiz | **UYGULANDI.** |
+| 06 | `b2_h1_ledger_ozet.py` | Normal rota olay sırası (aynı gün Akın'dan önce harcama sayılır), `-O` altında çalışmayı reddet | temiz | **UYGULANDI.** |
+| 07 | `b2_h1_ledger.mjs` | tek kaynak kökü (`realpath` eşitliği) | temiz | **UYGULANDI.** |
+| 08 | `b2_h1_ledger_run.py` | `--prepare-humans`: kaynak bağlı 128 satırlık geliştirici katkı havuzu + makbuz; orta/yüksek profilde makbuz zorunlu | 05 sonrası temiz | **UYGULANDI.** Gerçek havuz üretimi AÇIK (§5). |
+| 09 | `b2_koz_kos.py` | gerçek argv kaydı, boş/geçersiz etiketli ekonomi manifesti reddi, uint32 tohum, NaN/inf | 03 sonrası temiz | **UYGULANDI.** |
+
+Değişen dosyalar (16; hepsi `test/pve/**` ve `tools/kabul/**`; `oyun-son/**`, `tools/paket/**`, Opus dosyası YOK): 13 değişen + 3 yeni
+(`git status`'ta görünen `ses_dongu.json` bu işe ait değil).
+
+## 3. Aday
+
+- Taban `d6f2d1c5d0eb8d250b4989e15565d3c005d3caa5` + çalışma ağacı (henüz commit yok). Aynı ağaç, test için atılabilir klonda
+  `9137ee0` (ağaç `40a9b03b67803f8448d584ab5c9be959a67189bf`) olarak işlendi; çalışma ağacındaki 16 dosya klonla bayt-eşit.
+- Değişiklik farkı (`git diff HEAD -- test tools` + 3 yeni dosya `--no-index`) SHA-256: `df32d68a574a9b97e84ef9a8656ab9b07e8fa8617da49a2fd53f21fe259b28d7`.
+- Etki: `h1_kos.py`, `h1_dogrula.py`, `koz_gercek.mjs`, `b2_h1_ledger.mjs` H1 etkin girdisi/koşucu kimliğindedir → `ddd692c`'deki 1.024
+  açık prova (`h1_n64/`) yeni koşucu kimliğiyle **devralınamaz**; o kanıt tarihsel geliştirme provası olarak kalır. Bilimsel çıktıyı
+  değiştirmesi beklenmez (02 `koz_gercek` değişikliği aynı JSON'un tek seferde serileştirilmesi), ama bu yalnız kod incelemesi ve küçük
+  kesinti/devam eşitliği testine dayanır; tam eşitlik birleşik adayda yeniden koşuyla gösterilecek.
+
+## 4. Test sonuçları (07.12.2026, Node v22.23.5, Python 3)
+
+| Test | Yer | Sonuç |
+|---|---|---|
+| `test_delta05.py` (05) | çalışma kopyası; fikstür = bu adayın yeni `route-1431000001` (65 g) ve `low-0` (365 g) defteri — özgün eski defter ham ZIP'te | 33/33 OK |
+| `test_delta06.py` (06) | aynı fikstür (`low-0` 365. gün bakiye 18 — özgün beklentiyle aynı) | 9/9 OK |
+| `test_delta07.mjs` (07) | | 5/5 OK |
+| `test_delta08.py` (08) | sentetik üretici; üretici blob `c6914751…` adaydakiyle aynı | 19/19 OK |
+| `test_delta09.py` (09) | | 7/7 OK |
+| Toplam hedefli | | **73/73** |
+| `tools/kabul/h1/negatif_test.py` | temiz klon `9137ee0` (`--prova`suz) | **92/92** (01'den 4 + 02'den 4 yeni test dahil). Kirli ağaçta 90/92: `kabul_cikti_git_deposunda`, `kabul_kaynak_yazilabilir` beklenen nedenden önce "çalışma ağacı temiz değil" ile RET — test ortamı gereği; temiz klonda geçti |
+| `tools/kabul/h1/sentetik_kabul_test.py --jobs 3` | temiz klon | **10/10** (kesinti/devam dahil) |
+| `test/birim/*.mjs` | temiz klon | 16/16 RC=0 |
+| `test/pve/b2_h1_contract` / `b2_h1_sources` / `b2_koz_sabit` / `b2_h1_defter_kaynak` (`node --test`) | temiz klon | 6/6, 3/3, 4/4, 7/7 |
+| `test/pve/b2_h1_dogrulayici_test.py` | temiz klon | 8/8 OK |
+| `tools/kabul/h1/etkin_girdi_denetle.py` | çalışma kopyası | 5 mekanizmada eksik 0 |
+| `b2_girdi_esitligi.py uret` + `denetle` (kendi kendine) | temiz klon | 139 dosya, fark 0 |
+| 08 duman: `b2_h1_ledger_run.py <çıktı> <scratch>/humans.json --prepare-humans` | çalışma kopyası, oturum çalışma alanı (depoya konmadı) | RC=0, 3 sn, 128 satır, makbuz `korant-b2-population/1`, ikinci çağrı "mevcut havuz doğrulandı"; havuz SHA-256 `0fe600593beadff0f948c78e95e1dd74fb320f3ebedc482ee7d6b906de24bd0f` — **geliştirici dumanı, resmî havuz DEĞİL** |
+| 08 negatif duman | | orta profil boş havuzla RET ("en az 64"), makbuzsuz 128 satırla RET ("Kaynak bağlı katkı makbuzu yok") |
+
+Koşulmayanlar (bilerek): tam 1.024 H1, 65/180/365 defter tam koşusu (12 profil + 16 rota), `negatif_test.py --prova` (eski prova yeni koşucu
+kimliğiyle bağdaşmaz), tam standart regresyon. Ayrı oturumun `reg_9da4838` regresyonu RC=1 ("Tarayıcı ses döngüsü" KALDI; bu işle ilgisiz,
+B3 ses alanı).
+
+## 5. Açık kalanlar / kusurlar
+
+1. **Ham ZIP / Drive REV03 erişimi BLOCKED:** 05/06 özgün eski defter fikstürleri ve N64 özgün eşlik dosyası doğrulanamadı; 05/06 bu adayın
+   yeni defteriyle doğrulandı.
+2. **Gerçek katkı havuzu üretimi AÇIK:** S1 ve Opus R28/R29 etkin girdileri sabitlenince birleşik adayın kendi kökünde
+   `python3 test/pve/b2_h1_ledger_run.py <çıktı> <havuz>/humans.json --prepare-humans`; sonra orta/yüksek defter profilleri.
+3. **H1 1.024 açık prova birleşik adayda yeniden koşulacak** (koşucu kimliği değişti; `ddd692c` provası tarihsel). Kabul kipi BLOCKED.
+4. Ekonomi/XP, 65/180/365 defter, S1 (FAIL-açık; 5 statik çarpan tekrarlanmaz), §8 zorunlu doğrulamalar, bağımsız P8/P9-D AÇIK.
+5. Küçük kusur (düzeltilmedi, kaynak davranışı): `b2_h1_ledger_run.py` insan havuzu reddinden önce çıktı dizinini oluşturuyor (boş dizin kalır).
+6. `etkin_girdi_denetle.py` sezgisel (regex/AST) bir denetleyicidir; eksik 0 sonucu tam bağımlılık kanıtı değildir.
+
+Kanıt günlükleri oturum çalışma alanındadır (`/tmp/claude-0/s/353143847047/scratchpad/loglar/`); depoya ham kanıt konmadı.
+
+---
+
+## Tarihsel kayıt — REV02 alımı (BLOCKED; artık yukarıdaki REV03 kaynak girdisi geçerli)
 
 **Durum: BLOCKED (gerçek baytlar alınamadı).** Tarih 07.12.2026. Aday SHA (o an): `b2fca23`.
 

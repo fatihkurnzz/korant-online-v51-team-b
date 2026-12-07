@@ -6,9 +6,7 @@ import itertools
 import json
 from pathlib import Path
 from statistics import mean, stdev
-from math import sqrt
-
-from scipy.stats import t
+import math
 
 from b2_ekonomi import PATHS, TARGETS, sha
 from b2_koz_kok import read
@@ -16,6 +14,78 @@ from b2_koz_ozet import gear
 
 UNITS = 1024000
 MILLI = 1024
+T975_15 = 2.131449545559323
+T975_7 = 2.3646242515927844
+
+
+def _betacf(a, b, x):
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    if abs(d) < 1e-300:
+        d = 1e-300
+    d = 1.0 / d
+    h = d
+    for m in range(1, 201):
+        m2 = 2 * m
+        for aa in (m * (b - m) * x / ((qam + m2) * (a + m2)),
+                   -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))):
+            d = 1.0 + aa * d
+            if abs(d) < 1e-300:
+                d = 1e-300
+            c = 1.0 + aa / c
+            if abs(c) < 1e-300:
+                c = 1e-300
+            d = 1.0 / d
+            delta = d * c
+            h *= delta
+            if abs(delta - 1.0) < 3e-15:
+                return h
+    return h
+
+
+def _betainc(a, b, x):
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    bt = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1.0 - x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return bt * _betacf(a, b, x) / a
+    return 1.0 - bt * _betacf(b, a, 1.0 - x) / b
+
+
+def t_crit(df):
+    if df < 1:
+        raise ValueError('En az 2 blok (df >= 1) gerekli')
+    if df == 1:
+        saf = 1.0 / math.tan(math.pi * 0.025)
+    elif df == 2:
+        saf = math.sqrt(2.0) * 0.95 / math.sqrt(1.0 - 0.95 * 0.95)
+    else:
+        lo, hi = 1.5, 4.5
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if _betainc(0.5 * df, 0.5, df / (df + mid * mid)) > 0.05:
+                lo = mid
+            else:
+                hi = mid
+        saf = 0.5 * (lo + hi)
+    try:
+        from scipy.stats import t as scipy_t
+        deger = float(scipy_t.ppf(.975, df))
+    except ImportError:
+        deger = None
+    if deger is not None and abs(deger - saf) > 1e-12:
+        raise RuntimeError('scipy t(0,975;df) saf Python hesabıyla uyuşmuyor')
+    if df == 15:
+        if abs(saf - T975_15) > 1e-12:
+            raise RuntimeError('t(0,975;15) sabitle uyuşmuyor')
+        return T975_15
+    if df == 7:
+        if abs(saf - T975_7) > 1e-12:
+            raise RuntimeError('t(0,975;7) sabitle uyuşmuyor')
+        return T975_7
+    return saf
 
 
 def in_band(ci, lower, upper):
@@ -71,7 +141,7 @@ def raid(raids, economy, samples=8):
     assert all(set(group)==grid for group in cohorts.values())
     block = [mean(r['personal'] for r in group.values()) for group in cohorts.values()]
     avg = mean(block)
-    half = float(t.ppf(.975,len(block)-1))*stdev(block)/sqrt(len(block))
+    half = t_crit(len(block)-1)*stdev(block)/math.sqrt(len(block))
     ci = [avg-half,avg+half]
     return {'n_blocks':len(block),'n_trajectories':len(cohorts)*64,'battles':fights,
             'block_means':dict(zip(cohorts,block)), 'personal_mean':avg,'ci95':ci,

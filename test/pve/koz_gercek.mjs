@@ -21,8 +21,9 @@ for (const f of readdirSync(dir).filter(x => x.startsWith('snap_') && x.endsWith
     if (!M.raidOpen(now) || S.p.lvl < M.BASKIN.lvl || done.has(`${f}:${S.day}`) || (SECIM && !SECIM.has(`${f}:${S.day}`))) continue;
     const eq = Object.values(S.p.heroes.h0.eq).map(id => S.p.items.find(i => i.id === id)).filter(Boolean);
     const rows = [];
+    const pJson = JSON.stringify(S.p);
     for (let k = 0; k < (N || M.BASKIN.tries); k++) {
-      const p = JSON.parse(JSON.stringify(S.p)); p.pots = { hp: Math.max(2, p.pots?.hp || 0), mp: Math.max(2, p.pots?.mp || 0) };
+      const p = JSON.parse(pJson); p.pots = { hp: Math.max(2, p.pots?.hp || 0), mp: Math.max(2, p.pots?.mp || 0) };
       // An odd multiplier permutes uint32 keys. Separate trajectories, dates and repeats occupy disjoint keys.
       const seed = seedIndex === null
         ? (OFF + S.day * 7919 + k * 104729 + hs(f)) >>> 0
