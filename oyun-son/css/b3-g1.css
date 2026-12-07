@@ -887,3 +887,7 @@ html.k24[data-faction][data-faction][data-faction][data-faction] #win #page > .t
 @media (max-width: 760px), (max-height: 390px) {
   html.k24[data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > ul { line-height: 14.1px !important; margin: -5px 0 0 !important; }
 }
+/* son5 ÇANTA 667: "Seçili Eşya" gövdesi tam satıra yuvarlandığında (ui-esya.js ivFit → .ivfit + satır sınırında yükseklik) gövde esnemez,
+   alt solma maskesi kalkar (son tam satır soluklaşmaz), düğmeler panelin dibinde kalır; ▾ ipucu artan boşlukta görünür */
+html.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo > .ivbody.ivfit { flex: 0 0 auto !important; box-sizing: border-box !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo:has(> .ivbody.ivfit) > .ivacts { margin-top: auto !important; }

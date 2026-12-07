@@ -195,3 +195,23 @@ ACT.cxItem = async d => {
     <p class="mut">Yaratık oranları kesim başınadır. Premium üyelik ve Üstün Irk bonusu kademe eşyası oranını artırır.</p>
     </div>`, 'cxbox');
 };
+
+// B3 son5 (Çanta, P35 Bağımsız Çanta): "Seçili Eşya" gövdesi (.ivbody; ui-envanter.js itemCard) tam satıra yuvarlanır — Sohbet fitRows /
+// Pazar pzOlc yaklaşımı. Gövde kendi esnek yüksekliğinde çizilir; taşıyorsa sığan son TAM satırın altında kesilir (yarım satır kalmaz),
+// artan boşluk düğmelerin üstündeki ▾ ipucuna kalır (css/b3-g1.css .ivfit). Yalnız görünüm; eşyaya ve kurallara dokunmaz.
+const IV_SATIR = '.ivhead, .ivmeta, .cmpl, .esx > :not(.sbx):not(.stx), .sbx > *, .stx > *';
+function ivFit() {
+  const b = document.querySelector('#win[data-scr="canta"] .ivside .ivinfo > .ivbody'); if (!b) return;
+  if (b.classList.contains('ivfit')) { b.classList.remove('ivfit'); b.style.removeProperty('height'); }
+  const H = b.clientHeight; if (!H || b.scrollHeight <= H + 1) return; // hepsi sığıyor: yuvarlama gerekmez
+  const t0 = b.getBoundingClientRect().top + b.clientTop - b.scrollTop; let best = 0;
+  for (const e of b.querySelectorAll(IV_SATIR)) { const r = e.getBoundingClientRect(); if (!r.height) continue; const alt = r.bottom - t0; if (alt <= H + 0.5 && alt > best) best = alt; }
+  if (best < 24) return;
+  b.classList.add('ivfit'); b.style.height = `${Math.round(best)}px`; // en yakın piksel: satırların 1 px dikey payı içinde kalır, yazı kesilmez
+}
+let ivRaf = 0; const ivSonra = () => { cancelAnimationFrame(ivRaf); ivRaf = requestAnimationFrame(() => requestAnimationFrame(ivFit)); };
+if (typeof MutationObserver === 'function' && typeof document !== 'undefined') {
+  const kur = () => { const w = document.getElementById('win'); if (!w) return false; new MutationObserver(ivSonra).observe(w, { childList: true, subtree: true, characterData: true }); return true; };
+  if (!kur()) addEventListener('DOMContentLoaded', kur, { once: true });
+  addEventListener('resize', ivSonra);
+}

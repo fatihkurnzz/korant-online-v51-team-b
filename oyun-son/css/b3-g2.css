@@ -1083,3 +1083,21 @@ html.narrow[data-faction][data-faction][data-faction] #win .zbg::after { top: 44
    sağ sütundaki sayı bandı ve Karakter düğmesi çizimin üstünde kalır (kart taşmayı kırpar; yeni görsel yok) ---- */
 html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > .vs2-img { transform: scale(2.6) !important; transform-origin: 50% 14% !important; clip-path: none !important; }
 html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2 .vside.a > :is(.vs2-st, .vs2-kr) { position: relative; z-index: 2; }
+/* ---- 5s-Kristal Nöbeti: "Lav Yürek geldi" olay bandı akıştan çıkar → üst afişin sağ alt köşesine (sahne görselinin üstü) sabitlenir.
+   Bant orta sütunda ~40 px yer alıp 667'de "Sıradaki nöbet" plakasını, sol listedeki son kuralı ve sağ sandık satırını alttan kesiyordu.
+   Afiş yüksekliği sabit (880: 92 px, 667: 78 px); bant afişin içinde kalır, başlık yazısının (sol) yanına taşmaz, gerekirse iki satıra sarılır ---- */
+html[data-faction][data-faction][data-faction] #win #page .nb:has(> .nb-st .nb-boss) { position: relative !important; }
+html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run:has(> .nb-boss) { position: static !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss {
+  position: absolute !important; z-index: 3 !important; right: 10px !important; top: 84px !important; transform: translateY(-100%) !important; margin: 0 !important;
+  width: auto !important; max-width: calc(49% - 18px) !important; align-self: auto !important; order: 0 !important;
+  display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: baseline !important; column-gap: 8px !important; row-gap: 0 !important;
+  padding: 3px 12px !important; box-sizing: border-box !important; white-space: normal !important; overflow: visible !important; text-align: center !important; pointer-events: none !important;
+  background: linear-gradient(180deg, rgba(120, 24, 8, .94), rgba(60, 10, 4, .96)) !important; border: 1px solid #ff8a4c !important; border-radius: 3px !important;
+  box-shadow: 0 0 0 1px #000c, 0 0 12px #ff6a2a77, 0 3px 8px #000c !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss { top: 71px !important; right: 8px !important; max-width: calc(43% - 14px) !important; padding: 2px 9px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss b { font: 800 13px/1.25 Cinzel, Georgia, serif !important; letter-spacing: .04em !important; color: #ffc08a !important; -webkit-text-fill-color: #ffc08a !important; text-shadow: 0 1px 2px #000, 0 0 8px #ff6a2a88 !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss span { font: 600 12px/1.25 "Source Serif 4", Georgia, serif !important; color: #f6e8d2 !important; white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss b { font-size: 12px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss span { font-size: 11.5px !important; }
