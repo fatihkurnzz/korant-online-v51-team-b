@@ -1,12 +1,15 @@
 # KORANT ONLINE V51 — Güncel uygulama planı ve gönderilecek mesajlar
 
+> **07.12.2026 13:58 TSİ — SON DEVİR HAZIRLIĞI (henüz etkinleştirilmedi):** Batu mevcut `team-b/batu-devam` dalında B3 ve tek ana entegratör olarak devam eder. Opus Medium ve Antigravity Orchestrator Neon mevcut son görevlerini sürdürür; nihai teslimleri gelmeden sahiplik değişmez. Kullanıcının son birleşik teslim mesajı, bu iki geliştiricinin yazmayı bırakması ve doğrulanmış teslimleriyle birlikte Batu'ya kalan B2–B6-Ara geliştirme kapsamının tamamını ve ilgili tek dosya sahipliğini devreder; ayrıca eski P2-B/P4/P5 mesajı veya rutin ara onay beklenmez. Birleşik özel geliştirme/test adayı, oynanabilirlik provası, B4, B5 ve B6-Ara çalışmaları tamamlanabilir; resmî bağımsız kabul kapıları ve yayın yetkisi bundan ayrı kalır. Açık ürün/ölçüm kararları, teknik eşikler ve kaynak koruma sınırları değişmez. [Devir hazırlık kaydı](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md) ve [güncel REV03](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/KORANT_ONLINE_V51_NIHAI_PLAN_VE_PROMPTLAR_REV03.md) rol ve uygulama bakımından aşağıdaki eski metinlere üstün gelir.
+
+
 > **06.12.2026 — Kaynak ağacı temizliği:** Yayın dışında kalan `oyun-son/_tasarim/arsiv/` dizinindeki 117 özgün kaynak (13.921.850 bayt) kullanıcı kararıyla güncel integration ağacından kaldırılmıştır. Tam ve değişmemiş kaynaklar önceki Git commit'i [`b1ef931c6a2a5205c40c0eefb364db82f78a5a57`](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/b1ef931c6a2a5205c40c0eefb364db82f78a5a57/oyun-son/_tasarim/arsiv) içinde, arşiv ağaç SHA'sı `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` ile erişilebilir; geçmiş yeniden yazılmaz. `tools/dosya/{esya2_birlestir,gorsel_paketle,model_paketle,vendor_paketle,veri_birlestir}.mjs` için, özgün bayt eşitliği denetimi ve eksiksiz kaynak teslimi için gerekirse ayrı, geçici çalışma ağacında depo kökünden `git archive b1ef931c6a2a5205c40c0eefb364db82f78a5a57 oyun-son/_tasarim/arsiv | tar -xf -` ile özgünleri geri getir. Önce `git rev-parse b1ef931c6a2a5205c40c0eefb364db82f78a5a57:oyun-son/_tasarim/arsiv` değerinin `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` olduğunu kontrol et. Restore edilmiş kaynakları yeniden commit etme veya yayına alma. Aday kaynak SHA'sı ve tarihsel arşiv SHA'sı ayrı manifestte kayıtlı olmalı; `test/statik/dosya_siniri.mjs` arşivsiz koşulduğunda özgün bayt eşitliği doğrulanmış sayılmaz. Final kaynak ZIP'i/Git bundle için gerekli özgünler ve erişilebilir geçmiş korunur. Mevcut `fonts/OFL.txt` ve `vendor/three/addons.js` içindeki tam lisanslar korunmuştur.
 
 > **06.12.2026 — Tarihsel görev paketi:** V4.2'nin yedi geçersiz rol/gönderim mesajı güncel ağaçtan kaldırıldı. Özgün dosyalar ve eski manifest [önceki commit'te](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/b1ef931c6a2a5205c40c0eefb364db82f78a5a57/docs/B_KOORDINASYON/ROLLER) korunur. Kalan dört kayıt yalnız tarihsel izlenebilirlik içindir; `ROLLER/SHA256SUMS.txt` güncel klasörü değil eski paketi tarif eder. Yeni görev için yalnız REV03 mesajları kullanılır.
 
 **Plan REV03 — güncellenmiş uygulama metni · 7 Aralık 2026.** Tek güncel uygulama belgesi budur; ayrı REV03 arşiv kopyası tutulmaz. Teknik `B2_KARAR_REV02.md` ve bağlayıcı teknik kararlar değişmez. Yeni danışmanlık turu açılmaz. Bu belge plan ve görev mesajlarıdır; kendi başına GitHub yazma, ürün/ölçüm değişikliği, gizli girdi erişimi, tam entegratör devri veya kamuya yayın yetkisi vermez. Kullanıcının son kararları: B2 Opus, Grok doğrudan teknik destek, görsel hedef 90. Neon High ve Opus High raporları teknik girdi olarak işlenmiştir; aktif B2 yürütücüsü Opus Medium, Opus High ayrı danışmanlık/denetim oturumudur; açık ürün/ölçüm kararları aşağıda beklemededir.
 
-**Tek ana hat B.** Batu tek ana entegratör ve B3 geliştiricisi; Opus 5.5 Medium ayrı B2 geliştiricisidir. Tam devir ve dosya sahipliği yalnız açık kullanıcı yetkisiyle değişir. Gerçek oturum kesintisinde mevcut çalışma ve kanıtlar güvenli checkpoint ile korunur.
+**Tek ana hat B.** Batu tek ana entegratör ve B3 geliştiricisidir. Opus Medium ve Antigravity Orchestrator Neon kendi son görevlerini tamamlar. Tam geliştirme devri kullanıcı son birleşik teslim mesajını gönderdiğinde ve teslim sahipleri yazmayı bıraktığında etkinleşir; o andan sonra kalan tüm geliştirme, entegrasyon, test ve özel oynanabilir teslim Batu'nundur. Ara onay yok; açık ürün/ölçüm kararları ve mevcut yetki sınırları korunur. [Son devir hazırlığı](BATU_SON_DEVIR_HAZIRLIK.md).
 
 **Dört nihai denetçi:** GPT 6.2, Neon, Opus ve doğrudan Grok Build. Grok teknik destek sağlayabilir; yazma yetkisi ancak sınırlı açık kullanıcı talimatıyla, aksi halde salt okunur. Astra, Codex, Dot yeni görev almaz; geçerli eski kanıtları korunur. Gemini yalnız onaylı V15 varlıkları. Hiçbir kişi kendi ürettiği veya değiştirdiği bileşene bağımsız kabul vermez; tasarım tavsiyesi ve önceki danışmanlık hükmü beyan edilir, tek başına diskalifiye etmez (§6).
 
@@ -49,11 +52,11 @@ Bağlantılar: [Sarı](https://github.com/fatihkurnzz/korant-online-v51-team-b/c
 | Sarı Fable | Devir tamamlandı | Yeni görev yok; tarihsel kanıtlar korunur |
 | Opus 5.5 Medium | Yetkili ayrı B2 dalı; REV02 geliştirme, H1 altyapısı | B2 aday teslimi; çözülemeyenleri `B2_BATU_DEVIR.md` ile kaydet; kendi B2/H1 katkısında bağımsız hüküm yok; P8 B3/oynanabilirlik (çıkar çatışması olmayan alanlar) |
 | Opus High (ayrı oturum) | Son danışmanlık tamam; yeni danışmanlık turu yok | P8 B3/oynanabilirlik, yalnız katkısız alanlar; B2/H1 katkı ve erişim beyanı, Medium ile birlikte beşinci denetçi sayılmaz |
-| Batu Fable | B3 ve tek B entegratörü | Açık P2-B ile yalnız devredilen B2 kapsamı; P7-A/P7/P9/P10 yetkili entegratör sıfatıyla |
+| Batu Fable | B3 ve tek B entegratörü | Son birleşik teslim mesajıyla kalan tüm B2–B6-Ara geliştirme ve tek entegrasyon yetkisi; ayrıca eski devir mesajları gerekmez |
 | GPT 6.2 | Koordinasyon, kanıt, V15 ihtiyaç analizi ve kalite kontrol | P8 bütünsel kalite ve ürün tutarlılığı; kendi katkısında çapraz bağımsızlık |
-| Neon | Hedefli bağımsız savaş/ekonomi ve teknik denetim | P8; kendi eski/yeni katkılarına bağımsız kabul vermez |
+| Neon | Antigravity Orchestrator: son görsel düzeltmeler ve Opus ile paylaşılan açık geliştirici testleri | Son teslimden sonra geliştirme yok; P8 yalnız katkısız alanlarda |
 | Grok Build | Doğrudan teknik destek, P0 tamam | P-G hedefli H1/kanıt denetimi, P8 teknik yeniden üretim; yazma yalnız açık sınırlı yetki, kendi katkısında başka doğrulayıcı |
-| Gemini | Onaylı V15 ayrık ID üretimi | Sanat manifesti, nihai denetçi değil |
+| Gemini | V15 üretim teslimi bildirildi; 31 kalem | Yeni üretim görevi yok; kaynak erişimi ve canlı entegrasyon Batu tarafından doğrulanır |
 | Kullanıcı | Yetki, ölçüm, kapsam, devir, nihai karar | bağımsız muhafaza ve özel teslim/yayın yetkisi |
 
 V5-FABLE tek ana entegratör ilkesi ve sınırlı paralel B2 geliştirici istisnası korunur. Opus'un B2 yetkisi `kanit_fable2/YETKI_KAYDI.md` içinde kayıtlı; `PROTOKOL.md §5` B-1 atfı Sarı veya yetkili halefi tarafından eklenir. `CLAUDE.md`, B2 devir belgesi ve gerekirse faz kapısı belgelerine güncel yetki atfı; tarihsel teknik REV02 metnini yeniden yazma. Kaynak kökeni gizlenmez. Astra, Codex ve Dot yeni görev almaz. Opus, Grok, Neon veya GPT kendi kendine entegratörlük yetkisi edinmez.
@@ -65,8 +68,8 @@ Prompt kimlikleri geriye dönük izlenebilirlik için korunur; P7-A, P7'den önc
 | Sıra | İş | Geçiş kuralı |
 |---|---|---|
 | 0 | P0 Grok | Tamamlandı, tekrar yok |
-| 1 | P2 Opus B2; Sarı B3 | Başladı, ayrı sahiplik; yalnız hedefli ek P2-H/P-G gerektiğinde |
-| 3 | P2-B/P4/P5 gerekirse devir | Opus çözümsüzleri kaydeder; açık kullanıcı yetkisi |
+| 1 | Batu B3, Opus B2, Orchestrator son destek | Mevcut sahiplik ve görevler son teslimlere kadar sürer |
+| 3 | Kullanıcının tek son birleşik devir mesajı | Nihai teslimler ve kaynak erişimi doğrulanır; tüm kalan geliştirme sahipliği Batu'ya geçer; eski P2-B/P4/P5 tekrarlanmaz |
 | 4 | P5-V V15; B2+B3 birleşik geliştirici adayı | Yetkili entegratör, etkin girdi eşitliği; bağımlı açık kapı korunur |
 | 5 | P7-A erken oynanabilirlik provası → B4 → B5 → B6-Ara | B ekibinin geliştirici teslimi, gizli holdout HARİÇ; açık zorunlu kusur varsa bitmiş/başarılı gösterme |
 | 7 | P7 birleşik temiz aday | Etkilenen kanıtlar ve zorunlu geliştirici testleri güncel; aynı SHA dört denetçiye |
@@ -74,7 +77,7 @@ Prompt kimlikleri geriye dönük izlenebilirlik için korunur; P7-A, P7'den önc
 | 9 | P9, P9-R, P9-D | Son düzeltmeler, hedefli yeniden kontrol, dondurma, ayrı yetkili ortamda nihai gizli holdout |
 | 10 | P10 B6-Final | B tabanlı birleşik nihai kabul, tüm zorunlu kapılar, kalıcı erişilebilir teslim |
 
-**B6-Ara tanımı:** B0–B6 geliştirme işlerinin ve gereken geliştirici kanıtlarının tamamlanmış ara sürümü; bağımsız son holdout ve final kabul hariç. B2'nin bağımsız kapısı açıkken sonraki fazlar üretim açısından resmen kapanmış sayılmaz; test/hazırlık ve ara teslim olarak işaretlenir. Bilinen Sv65 gibi zorunlu geliştirici başarısızlığını holdout hariç kapsamına sokarak tamamlanmış sayma. Açıklar yetkili geliştirici tarafından çözülür; çözülemezse geliştirici kanıtını ve devir kaydını tamamla; kullanıcı karar noktası aç: (a) izinli çözüm/devir; (b) açıkça yetkilendirilmiş ürün/ölçüm kararı; (c) tüm B geliştirme işleri tamamlanmışsa, kullanıcı açık onayıyla zorunlu FAIL/BLOCKED kapısı korunarak şerhli B6-Ara teslimi. Şerhli teslim başarılı kabul değildir. Hiçbir eşik kendiliğinden değişmez; B6-Final için tüm zorunlu kapılar geçmelidir.
+**B6-Ara tanımı:** B0–B6 geliştirme işlerinin ve gereken geliştirici kanıtlarının tamamlanmış ara sürümü; bağımsız son holdout ve final kabul hariç. B2'nin bağımsız kapısı açıkken sonraki fazlar üretim açısından resmen kapanmış sayılmaz. Bu durum birleşik özel geliştirme/test adayında B3, oynanabilirlik, B4, B5 ve B6-Ara geliştirici işlerinin fiilen tamamlanmasına engel değildir; yalnız resmî kabul/yayın ayrı kalır. Bilinen Sv65 gibi zorunlu geliştirici başarısızlığını holdout hariç kapsamına sokarak tamamlanmış sayma. Açıklar yetkili geliştirici tarafından çözülür; çözülemezse geliştirici kanıtını ve devir kaydını tamamla; kullanıcı karar noktası aç: (a) izinli çözüm/devir; (b) açıkça yetkilendirilmiş ürün/ölçüm kararı; (c) tüm B geliştirme işleri tamamlanmışsa, kullanıcı açık onayıyla zorunlu FAIL/BLOCKED kapısı korunarak şerhli B6-Ara teslimi. Şerhli teslim başarılı kabul değildir. Hiçbir eşik kendiliğinden değişmez; B6-Final için tüm zorunlu kapılar geçmelidir.
 
 ### Güvenli devam ve görev devri
 
@@ -95,14 +98,14 @@ Prompt kimlikleri geriye dönük izlenebilirlik için korunur; P7-A, P7'den önc
 | Alan | Tam devir öncesi tek yazan |
 |---|---|
 | `oyun-son/shared/`, `oyun-son/js/combat.js`, `oyun-son/js/world.js`, ilgili sunucu kaynakları, `tools/denge/`, B2'ye ait `tools/kabul/`, `test/denge/`, `test/pve/`, B2 birim testleri | Opus; açık P2-B devrinde Batu (devredilen kapsam) |
-| `oyun-son/css/`, `fonts/`, `img/`, `js/ui-*`, `fx.js`, `p35-fx.js`, görsel/ses/animasyon, `kaynak.html` | Sarı |
+| `oyun-son/css/`, `fonts/`, `img/`, `js/ui-*`, `fx.js`, `p35-fx.js`, görsel/ses/animasyon, `kaynak.html` | Batu; Orchestrator yalnız kendisine ayrılmış son hedefli savaş görünümü kapsamını ayrı dalda tamamlar |
 | `test/calistir.sh`, i18n, ortak sunucu/istemci sözleşmesi | Tek yazan kayıtla belirlenir; B2 testleri ayrı dosya ve sınırlı blok; zorunlu arayüz farkı belgelenir |
 | Üretilmiş `pk-*`, `index.html`, `tools/paket/durum.json` | Yerel test veya ayrı atılabilir üretim commit'i; kaynak merge'ine taşınmaz, birleşik kaynaktan yeniden üretilir |
-| Koordinasyon durum/matris belgeleri | Sarı (tam devir sonrası Batu); Opus `docs/B_KOORDINASYON/kanit_fable2/DEVAM.md` ve kanıtları; Batu devirde mevcut kanıtları korur |
+| Koordinasyon durum/matris belgeleri | GPT ortak koordinasyon kaydı; Batu kendi dalı ve birleşik teslim; Opus kendi DEVAM ve kanıtları; Orchestrator kendi teslim ve kanıtları |
 
 combat.js içindeki applyFx/playSkill ve ses/animasyon ihtiyaçları O-x sözleşmesiyle mevcut tek sahibine iletilir; Sarı doğrudan yazmaz. P5 anında combat.js sahibi açıkça kaydedilir: Opus B2 aktifse Opus; yazılı P2-B veya B2 teslimi sonrası tam yetkili Batu. Eşzamanlı iki yazan yok. O-1 Sarı; O-2/O-3 Opus tarafından uygulanmış; O-4 sunucuda kapsam dışı; B-1 protokol atfı açık. Dosya listesi mutlak mekanik engel değildir: zorunlu çapraz değişiklik gerekirse önce olay/alan/sürüm sözleşmesi ve tek sahip kaydı, sonra hedefli test. B2 yeni yayın dosyası eklememeyi varsayılan alır; kanıtlanmış zorunlu istisna kayıtlıdır. ≤511 yayın dosyası sınırı ve V15 bütçesi birlikte yeniden ölçülür (önceki 506/511 Yapıt ölçümü güncel aday sayısı değildir). Onaylı varlıklar sırf yer açmak için silinmez. Pakete dahil olmayan ham kanıtlar yayın dizinine eklenmez.
 
-**Kanıt disiplini:** aday SHA, transitive etkin kod/veri/fikstür/koşucu/ölçüt/paket çalışma yolu SHA-256, ortam, kapsam, N/NT, tohum kimliği/taahhüt, komut, çıkış kodu, ham manifest ve atlama/kabul. `artimli.py` gibi cache/etkin girdi denetimlerinde motor/kit ve diğer gerçek bağımlılıklar dahil. Sadece bütün etkin girdiler, kapsam ve bağımsızlık eşitse kanıt taşınabilir. Değişenler yenilenir; tam birleşik zorunlu kabul kapsamı azaltılmaz. Entegrasyon test dalında mümkündür; önceki teknik kapı geçmeden sonraki fazın üretim entegrasyonu ve kapanışı yasaktır. Birleşik dal bir süre yalnız TEST_ADAYI olabilir.
+**Kanıt disiplini:** aday SHA, transitive etkin kod/veri/fikstür/koşucu/ölçüt/paket çalışma yolu SHA-256, ortam, kapsam, N/NT, tohum kimliği/taahhüt, komut, çıkış kodu, ham manifest ve atlama/kabul. `artimli.py` gibi cache/etkin girdi denetimlerinde motor/kit ve diğer gerçek bağımlılıklar dahil. Sadece bütün etkin girdiler, kapsam ve bağımsızlık eşitse kanıt taşınabilir. Değişenler yenilenir; tam birleşik zorunlu kabul kapsamı azaltılmaz. Birleşik özel TEST_ADAYI üzerinde geliştirme entegrasyonu ve tüm sonraki geliştirici fazları mümkündür; önceki zorunlu teknik kapı geçmeden resmî üretim kabulü ve yayın yasaktır.
 
 ## 5. Kaynak güvenliği ve bağımsızlık
 
@@ -160,7 +163,7 @@ Kısa SHA'lı devir belgesi; dal, tam commit, yapılmış/kalan görev, açık k
 
 # 8. GÖNDERİLECEK PROMPTLAR — koşula bağlı
 
-Kimlikler korunur; yürütme sırası P0 (bitti) → P2 (gönderildi) → şimdi P2-H/P-G; gerektiğinde P2-B; Sarı yanıtı sonrası P4/P5; V15 listesinde P5-V → P7-A → P7 → P8 → P8-T → P9/P9-R → P9-D → P10. Tek ilgili mesajı gönder; köşeli alanlar doğrulanmış değerlerle doldurulur. Yetki gerektiren mesajlar otomatik gönderilmiş sayılmaz.
+Aşağıdaki eski görev şablonları tarihsel izlenebilirlik içindir; tekrar gönderilmez. Güncel yürütme: mevcut Opus ve Orchestrator görevlerinin son teslimi → kullanıcının tek kısa birleşik devir mesajı → Batu tüm kalan geliştirmeyi tamamlar (önce oynanabilirlik provası, ardından B4/B5/B6-Ara) → ayrı nihai doğrulama süreci. Yeni rutin onay veya görev mesajı döngüsü açılmaz. Yetki gerektiren mesajlar otomatik gönderilmiş sayılmaz.
 
 ## P0 — Grok Build erişim sınaması — TAMAMLANDI
 
