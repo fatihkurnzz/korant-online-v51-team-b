@@ -1,0 +1,14 @@
+{
+ "tur": 5,
+ "girdi_tablo": "/tmp/claude-0/s/392693419529/scratchpad/t4/z/tur4/T4_4.js",
+ "tablo": "/tmp/claude-0/s/392693419529/scratchpad/t4/z/tur5/T4_5.js",
+ "tablo_sha256": "0cf3ef7d5528dfd9799f75dbbaf1bea7de6bdce5775851bf3ccfab2672a83b0d",
+ "sert_vxv_once": 319,
+ "fren": 319,
+ "geri": 2,
+ "olculen_hucre": 1521,
+ "kontrol_mac_esit": 42800,
+ "kontrol_mac_fark": 0,
+ "cift_fren2": "sert hücre V×V (önce) 319 · fren 319 · geri 2",
+ "birlestir": "eşitlik denetimi: 42800 maç eşit, 0 fark"
+}
