@@ -201,7 +201,7 @@ export const EN_CONTENT = {
   "Külçe": "Ingot",
   "Pazar parası (Faz 2).": "Market currency (Phase 2).",
   "Yakut": "Yakut",
-  "Premium para (Faz 2).": "Ruby, the Premium currency (Phase 2).",
+  "Premium para (Faz 2).": "Yakut, the Premium currency (Phase 2).", // B3 en6: para adı korunan terim (en-ui.js 'Yakut': 'Yakut'); "Ruby" tek tutarsız yerdi
   "Şan": "Glory",
   "Arena puanı (Faz 2).": "Arena points (Phase 2).",
   // ---- temel: nitelikler ve sınıflar ----

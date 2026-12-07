@@ -3457,6 +3457,8 @@ export const EN_UI = {
   'Oyna': 'Play', 'Yeniden oyna': 'Play again',
   'Gölge: {0}': 'Shadow: {0}', 'Zemin lekesi': 'Ground blot', 'Efektler: {0}': 'Effects: {0}', 'Sade': 'Simple',
   '{0} · {1} G / {2} M / {3} B': '{0} · {1} W / {2} L / {3} D',
+  // B3 en6 (07.12): Ansiklopedi başlık özeti (ui-core.js TAGS.codex) parça parça çevrilip tekil kalıyordu ("146 Creature")
+  '{0} Yaratık · {1} Eşya': '{0} Creature · {1} Items|{0} Creatures · {1} Items',
 };
 
 export const EN_EXTRA = {

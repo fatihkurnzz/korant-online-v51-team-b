@@ -13,6 +13,7 @@ import {
   KINGDOM, GRANT, DECREE, TERR, WEATHER, PHASES, phaseOf, clockOf, weatherAt, forecast, zoneBonusText, zoneBonusFor, zoneOwnerFor, HOUR, DAY,
 } from '../shared/realm.js';
 import { svg, ri } from './icons.js';
+import { tr } from './i18n.js'; // B3 en6: yapay adayın sözü sistem metnidir (shared/realmops.js BOT_SLOGANS) → seçili dile çevrilir; oyuncu sözü .cslo ile çevrilmez (i18n.js SKIP_SEL)
 import { p24Img } from './ui-kaplama.js';
 import { serverEmblem } from './ui-sunucu.js';
 import { SERVER } from '../shared/content.js';
@@ -187,7 +188,7 @@ function rulerHtml(v) {
       <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`
     : `<div class="hint"><b>Taht boş.</b> Geçen hafta kimse seçilmedi. Bu haftanın seçimini kazanan, pazartesi 00:00'da ${KINGDOM.title} olur.</div>`;
-  const cand = c => `<div class="row cand ${c.me ? 'me' : ''}">${faceImg({ av: c.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(c.name)}</b> <span class="mut">Sv. ${c.lvl}${c.me ? ' · sen' : ''}</span>${p23On() ? ` <span class="chip p23-oy">${fmt(c.votes)} oy</span>` : ''}${c.slogan ? `<br><span class="cslo">“${esc(c.slogan)}”</span>` : ''}
+  const cand = c => `<div class="row cand ${c.me ? 'me' : ''}">${faceImg({ av: c.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(c.name)}</b> <span class="mut">Sv. ${c.lvl}${c.me ? ' · sen' : ''}</span>${p23On() ? ` <span class="chip p23-oy">${fmt(c.votes)} oy</span>` : ''}${c.slogan ? `<br><span class="cslo">“${esc(String(c.id).startsWith('bot:') ? tr(c.slogan) : c.slogan)}”</span>` : ''}
       <div class="pbar"><i style="width:${Math.round(100 * c.votes / top)}%"></i></div></div><span class="tag">${fmt(c.votes)}<small>oy</small></span>
       ${E.voted === c.id ? '<span class="chip up">Oyun</span>' : `<button class="btn sm red" data-a="rVote" data-id="${esc(c.id)}" data-name="${esc(c.name)}" ${E.voteBlock ? 'disabled' : ''}>Oy ver</button>`}</div>`;
   return `${head}

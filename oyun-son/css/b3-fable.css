@@ -81,3 +81,37 @@ html.lang-en.narrow[data-faction][data-faction][data-faction] #win #page .nb > .
 html.lang-en.narrow[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira { margin-top: 0 !important; }
 /* Kristal Nöbeti 667, kayıt açık evresi: "REGISTRATION OPEN · 12 SENTINELS" orta sütundan taşıyordu → EN'de iki satıra kırılabilir */
 html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > small { white-space: normal !important; letter-spacing: .04em !important; text-align: center; text-wrap: balance; max-width: 100%; }
+
+/* 8. B3 en6 (Tur 5 kabulünden kalan EN bulguları) — yalnız İngilizce kip (html.lang-en). TR görünümü değişmez; metin gizlenmez/kısaltılmaz.
+   Kaynak sırasında b3-g1..g5'ten ÖNCE yüklendiği için kurallar özgüllükle kazanır. Kanıt: scratchpad b3/en6 (RAPOR.md). */
+/* PVE_Zindanlar 880: seçim şeridinde "Hunter Expedition" tek satırda 110 px'e sığmıyordu (134 px, sağdan kesik) → EN'de iki satıra sarar
+   (667'de zaten sarıyor, b3-g2.css). Düğme yüksekliği 52 px aynı kalır. */
+html.lang-en[data-faction][data-faction][data-faction][data-faction] #win#win #page > .zsec > .zsec-k > b { white-space: normal !important; line-height: 1.02 !important; letter-spacing: 0 !important; }
+/* PVE_Zindanlar 667: ayrıntı kartı sahne başlığı "Hunter Expedit…" (164 px > 148 px) → 15 → 14 px, harf aralığı 0; yine sığmazsa sarar */
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win #page > .zgrid.ztek > .zcard > .zscene > .zname { font-size: 14px !important; letter-spacing: 0 !important; white-space: normal !important; text-overflow: clip !important; line-height: 1.05 !important; }
+/* Başarımlar 880: başlık özeti ("20/119 Tier · +2.5% Strength", 163 px) ACHIEVEMENTS plakasının sağ koluna biniyordu → kutu sağa yaslanır,
+   plakadan sonra başlar ve iki satıra sarar */
+html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { left: auto !important; width: 128px !important; }
+html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { white-space: normal !important; text-wrap: balance; text-align: right !important; line-height: 1.15 !important; margin-left: auto !important; max-width: 100% !important; }
+/* Ansiklopedi 880: "146 Creatures · 1,247 Items" başlık kutusunda (141 px) üç noktayla kesiliyordu → kutunun sağ boşluğu (36 px, kapatma
+   düğmesinden önce) kullanılır, yazı sağa yaslı tek satır */
+html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag { margin-right: 0 !important; }
+html.lang-en:not(.narrow)[data-faction] #win#win#win#win#win:has(nav.tabs > [data-id="rehber"]) .frame > header .wres.wtag > .wctx { max-width: none !important; overflow: visible !important; text-overflow: clip !important; margin-left: auto !important; text-align: right !important; }
+/* Taş Yemini: "Superior Race: Elentha · 176 – 166" 150 px sınırında kesiliyordu (sayaç görünmüyordu) → 880'de sınır kalkar (kutu 218 px),
+   667'de iki satıra sarar */
+html.lang-en[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag > .wctx { max-width: 100% !important; overflow: visible !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag { top: 12px !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction] #win#win .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) > header .wres.wtag > .wctx { white-space: normal !important; text-wrap: balance; text-align: right !important; line-height: 1.12 !important; }
+/* PVE_Bolgeler 667: sekme "Crimson Spring Field" 1 px taşıyordu; başlık "Vahran Plain · Lv. 1-20 · 75/75 ★" (218 px > 205 px) kesikti
+   → harf aralığı daraltılır, başlık 15 → 14 px */
+html.lang-en.narrow[data-faction][data-faction][data-faction] #win#win .zonerow > button > span { letter-spacing: -.4px !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction] #win#win .zbg > h3 { font-size: 14px !important; letter-spacing: .1px !important; }
+/* Kader Çarkı 880: "Wheel of Fate" plakası (TR'den 13 px geniş) üçüncü parça çipinin ("30") üstüne biniyordu → çip iç boşluğu daralır */
+html.lang-en[data-faction][data-faction][data-faction] #win#win#win:has(.g2-cark) > .frame > header > .wres { padding-left: 4px !important; }
+html.lang-en[data-faction][data-faction][data-faction] #win#win#win:has(.g2-cark) > .frame > header > .wres > span.wx { min-width: 0 !important; padding: 0 5px 0 3px !important; gap: 3px !important; }
+/* Vahran Destanı 667: "VAHRAN: ASHES OF HISTORY" (207 px) sol sütunun (200 px) kenarına dayanıyordu → 14 → 12,5 px */
+html.lang-en.narrow[data-faction] #win#win#win#win#win[data-scr="destan"] .dsx-l .ds-head b { font-size: 12.5px !important; }
+/* Başkent 667 (Kragmir): uzun EN levhaları ("King Volgar", "Victory Monument") komşu levhanın dokunma kutusunun üst 3 px'ini örtüyordu
+   ("King's Pavilion" 81×41, "Inn" 48×41). Levhanın yan iç boşluğu (v51-hud21.css --h21-plq-pad) EN dar ekranda 8 px'e iner → yerleşim
+   (ui-hub.js h21Yerlesim) levhaları çakışmasız ayırır. Yazı boyu aynı; dokunma kutusu en az 44 px. */
+html.lang-en.narrow.h21[data-sehir2][data-faction][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) { padding-inline: 8px !important; min-width: 44px !important; }
