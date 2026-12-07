@@ -13,7 +13,8 @@ import { phaseNow, weatherNow } from './daylight.js';
 import { icmTur } from './ic-mekan.js'; // P33: iç mekân ortam sesi (GPT ses bağlamları)
 import { initAudio, play, stop, hold, setLoops, mute, isMuted, onAudio, getAudio, preloadFiles, fileStats , setIndoorAudio } from './audio.js';
 import { sonrakindenSonra } from './yukleme-sira.js';
-import { SFX, tapSound, buildingSound, actionSounds, anvilSounds, errorSound, sceneLoops, ANVIL_TENSION_MS, setRace } from './sfx.js';
+import { SFX, tapSound, buildingSound, actionSounds, anvilSounds, errorSound, sceneLoops, ANVIL_TENSION_MS, setRace, PATCHES } from './sfx.js';
+const SONUC_EZGI = ['bt.victory', 'bt.defeat', 'ui.levelup'].map(n => PATCHES[n]?.file).filter(Boolean);
 
 initAudio();
 
@@ -148,6 +149,8 @@ function refresh() {
   const sc = scene();
   if (!sc) return;
   if (prevBattle && !wasBattle) { stop('bt.victory', 0.35); stop('bt.defeat', 0.35); } // B1-02: zafer/yenilgi ekranından erken çıkışta temiz fade-out
+  // B3 av6: zafer/yenilgi/seviye ezgisi dosyaları (s01–s03) savaş başlarken önden iner; yoksa ilk sonuçta dosya değil sentez yedeği çalıyordu
+  if (sc.place === 'battle' || sc.place === 'boss') preloadFiles(SONUC_EZGI);
   setIndoorAudio(sc.place === 'icm'); // V51: iç mekânda ezgi süzgeçten geçer (audio.js)
   const list = sceneLoops(sc), key = list.join(), place = (sc.ust || sc.place) + (sc.faction || ''); // P33: iç mekâna girince ezgi baştan başlamasın (yalnız ortam değişir)
   if (key !== sceneKey || place !== scenePlace) { const moved = !!scenePlace && place !== scenePlace; sceneKey = key; scenePlace = place; setLoops(list, moved); } // yer değişince ezgi baştan

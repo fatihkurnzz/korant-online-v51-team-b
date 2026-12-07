@@ -585,7 +585,11 @@ export const SFX = {
     for (const m of MOTIONS) {
       const f = c[m];
       if (typeof f !== 'function' || f.sfx) continue;
-      const w = function (...args) { const ns = this.sfxMob && (m === 'swing' || m === 'shoot') ? ['mob.attack'] : motionSounds(m, SFX.ctx); for (let i = 0; i < ns.length; i++) say(ns[i], this.sfxPan, i * 0.22); return f.apply(this, args); };
+      // B3 av6 (A/V senkron): meteor düşüş sesi (bt.meteor) kol kaldırma başında değil, kol kaldırma bitip gökten inen mermi
+      // başladığında çalar (combat.js 'meteor': await raiseArms() → skyStrike). Ölçüm: önceki hâlde ses, düşüş görünmeden ~350 ms önce bitiyordu.
+      const w = function (...args) { const ns = this.sfxMob && (m === 'swing' || m === 'shoot') ? ['mob.attack'] : motionSounds(m, SFX.ctx), pan = this.sfxPan; let sonra = null;
+        for (let i = 0; i < ns.length; i++) { if (m === 'raiseArms' && ns[i] === 'bt.meteor') { sonra = ns[i]; continue; } say(ns[i], pan, i * 0.22); }
+        const r = f.apply(this, args); if (sonra) Promise.resolve(r).then(() => say(sonra, pan), () => { }); return r; };
       w.sfx = true; c[m] = w;
     }
   },
