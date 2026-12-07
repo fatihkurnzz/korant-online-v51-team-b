@@ -4,21 +4,20 @@ Kullanıcı talimatı (07.12): Opus R29 dördüncü kalibrasyonuna, R28/R29 deng
 **H1 1.024 açık prova ve geliştirici regresyon yükü Antigravity'ye** geçer. Başlamış koşular kesilmez; aynı test iki ekipte tekrarlanmaz.
 Bu kayıt geliştirici kaydıdır; bağımsız kabul değildir. Gizli holdout kullanılmadı/başlatılmadı.
 
-## 1. Geçerli aday durumu — HENÜZ YOK
-- Dal başı yazıldığı anda: `03c3e3954667b84ca65a5389d4ee40d41583c6eb` (oyun-son ağacı `323120dc…`, shared ağacı `a3083d1a…`).
-- Bu dal başındaki ürün `shared/` = motor v93 + kit v2 + **eski tablo `cd799760…`** → R28 660M sert 107 (Tur 0) → **geçerli aday DEĞİL**.
-  T2 tablosu (`132f3b74…`) R28'i 0/0 yapar ama R29'u kapatmaz → ürüne alınmadı.
-- R29 Tur 4 başarılı olursa aday = bu dal + `oyun-son/shared/meydan-denge.js` ← Tur 4 tablosu (yalnız `MEYDAN_KURULUM.K[L].z` T2'den
-  farklı) + `pk-*` tazeleme. **Kesin SHA o commit atıldığında bu dosyada ve DEVAM.md'de bildirilecek.** Antigravity H1 provasını ve
-  aday regresyonunu **o SHA'dan önce başlatmamalı** (etkin girdi kümesi `oyun-son/shared/**` içerdiği için manifest değişir; erken
-  koşu yenilenmek zorunda kalır). Tur 4 başarısız olursa bu da burada bildirilir; ürün tablosu değişmez.
+## 1. Geçerli aday durumu — YOK (R29 Tur 4 BAŞARISIZ, 07.12 ~12:00 UTC)
+- Opus'tan yeni B2 birleşik adayı ÇIKMADI: T4_6 R29 650M'de düştü (`kalibrasyon/tur4/OKU.md`); ürün tablosu `cd799760…` değişmedi.
+- Dal ürün `shared/` = v93 + kit v2 + `cd799760…` → R28 660M sert 107 → bu ağaç B2 birleşik adayı DEĞİL. T2 (R28 0/0) R29'u kapatmıyor.
+- Bu nedenle **kesin aday SHA bildirilemiyor**. R28/R29 kapısı D-2'de AÇIK, Batu'ya devredildi (kök neden + önerilen mekanik çözüm).
+- H1 ölçümünün ekonomisi Meydan tablolarından bağımsızdır (yalnız soloPvp), ama etkin girdi kümesi `oyun-son/shared/**` olduğundan
+  kabul adayı değişirse manifest değişir. Antigravity H1 açık provayı şimdi koşarsa bu yalnız altyapı provası niteliğindedir; aday
+  oluştuğunda (D-2 kapanınca) yenilenmesi gerekir. Karar Antigravity/Batu'da.
 
 ## 2. Opus'ta SÜREN koşular (kesilmeyecek)
 | Koşu | Durum (07.12 ~10:00 UTC) | Checkpoint | Komut (kaldığı yerden; tamamlanmış seviye atlanır) |
 |---|---|---|---|
-| Tur 4 tam matris, T2 kökü, `OLCUM=1 NT=25 N=1`, OFF 760M, 54 seviye | 54/54 TAMAM (10:27); T2 V×V sert hücre 446 | `kalibrasyon/tur4/checkpoint/m760/` (L*.json.gz, `HAM_SHA256SUMS`, açık hâl `JSON_SHA256SUMS`) | `python3 tools/denge/b2_tarama.py <P>/m760 --tur r29 --seviye 12-65 --off 760000000 --n 1 --nt 25 --jobs 4 --varyant t2=TABLO=<T2.js>` (önce checkpoint'i `<P>/m760/r29_t2/` altına gunzip) |
-| Tur 4 artımlı z turları (matris bitince kendiliğinden) | tur 1 sürüyor (3.168 hücre) | `<P>/z/tur<k>/bitti.json`, `turlar.json` | `python3 tools/denge/b2_z_turlari.py <P>/z --t0 <T2.js> --m0 <P>/m760/r29_t2 --off 760000000 --tur 8 --jobs 4` |
-| Sonra: R29 650M ve 670M (`--nt 10 --n 200`), R28 660M (`--n 200`) Tur 4 tablosuyla | sırada | `<P>/r29_650`, `<P>/r29_670`, `<P>/r28_660` | `python3 tools/denge/b2_tarama.py <dizin> --tur r29 --seviye 12-65 --off 650000000 --nt 10 --jobs 4 --varyant "t4=TABLO=<T4.js>"` (670M aynı; R28: `--tur r28 --off 660000000`) |
+| (BİTTİ) Tur 4 tam matris, T2 kökü, `OLCUM=1 NT=25 N=1`, OFF 760M, 54 seviye | 54/54 TAMAM (10:27); T2 V×V sert hücre 446 | `kalibrasyon/tur4/checkpoint/m760/` (L*.json.gz, `HAM_SHA256SUMS`, açık hâl `JSON_SHA256SUMS`) | `python3 tools/denge/b2_tarama.py <P>/m760 --tur r29 --seviye 12-65 --off 760000000 --n 1 --nt 25 --jobs 4 --varyant t2=TABLO=<T2.js>` (önce checkpoint'i `<P>/m760/r29_t2/` altına gunzip) |
+| Tur 4 artımlı z turları (matris bitince kendiliğinden) | BİTTİ: 7 tur, V×V sert 446→317 (`kalibrasyon/tur4/z/`) | `<P>/z/tur<k>/bitti.json`, `turlar.json` | `python3 tools/denge/b2_z_turlari.py <P>/z --t0 <T2.js> --m0 <P>/m760/r29_t2 --off 760000000 --tur 8 --jobs 4` |
+| R29 650M T4_6 (riskli seviyeler önce) | DURDURULDU: ilk dalgada kesin ihlal (4 seviye ham `kalibrasyon/tur4/ham_r29_650M/`); 670M, R28 KOŞULMADI | `<P>/r29_650`, `<P>/r29_670`, `<P>/r28_660` | `python3 tools/denge/b2_tarama.py <dizin> --tur r29 --seviye 12-65 --off 650000000 --nt 10 --jobs 4 --varyant "t4=TABLO=<T4.js>"` (670M aynı; R28: `--tur r28 --off 660000000`) |
 
 Geliştirici tohumları: 760M (Tur 4 inceltme, yeni) · 650M/670M (R29 doğrulama) · 660M (R28). Tümü açık geliştirici tohumu (300M–899M);
 `TOHUM_KAYDI.json`'a Tur 4 bitince işlenecek.

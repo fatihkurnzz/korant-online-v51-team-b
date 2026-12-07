@@ -45,7 +45,7 @@ bütçe savaş paketinde ölçülmesi (ölçüm tanımı değişikliği; sonuç 
 
 ---
 
-## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: AÇIK — 3 tur sınırı doldu; R28 geliştirici 0/0 (T2), R29 kapanmadı (en iyi T2: 650M 41/24). Ürün tablosu DEĞİŞTİRİLMEDİ
+## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: AÇIK — 3 tur + izinli 4. tur (K15 z, 07.12) BAŞARISIZ; R28 geliştirici 0/0 (T2), R29 kapanmadı. Kök neden ölçüldü: kurulum imzası 204/864 kurulumu olağandan ayırt etmiyor → fren bu kurulumlara ulaşamıyor. Ürün tablosu DEĞİŞTİRİLMEDİ
 
 **Problem.** Aday (motor v93 + ürün kiti v2) tablo yeniden kalibre edilmeden R28 660M (54 sv × N=200): sert 107, tercih 264,
 uzmanlık 57 (temel vFIN: 0 / 95 / 1). İlk hamle ölçütü düzeldi (ort. 52,21 → 50,86; >55: 1 → 0). İhlaller Sv14–17 (alaz/bozan
@@ -78,6 +78,17 @@ nisanci-otaci 92). Yorum: KUR yalnız kurulumu OLAĞAN rakiplere karşı ortalam
 `z` olmadan freni yeniden ölçmek ilerleme sağlamadı. **Üç turda R29 ilerlemedi → bu kalem burada AÇIK bırakılır** (geliştirici ölçümü;
 holdout BLOCKED). `oyun-son/shared/meydan-denge.js` cd7997 olarak KALDI; Ö1/Ö2 adayı için T2 üretime ALINMADI; geliştirici kabul
 testleri ve tam regresyon bu yüzden koşulmadı (başarılı aday yok).
+
+**Tur 4 (07.12.2026, kullanıcı izinli; ayrıntı ve ham: `kalibrasyon/tur4/OKU.md`).** T2 uzmanlık + `{s,d}` korunarak yalnız K15 `z`
+v93 + kit v2 kökünde Opus hattıyla (tam matris 760M + 7 artımlı tur; eşitlik denetimi 290.800 maç, 0 fark) yeniden ölçüldü: V×V sert
+hücre 446 → 316–317 (tur 3'ten sonra oturdu). Doğrulanan T4_6 (`a43f8f3a…`) R29 650M'de ilk dalgada kesin ihlal verdi (Sv40 1/0, Sv46 1/1,
+Sv58 3/2, Sv64 4/3; T2 aynı tohum 1/0, 1/1, 3/2, 6/3) → kapı düştü; kalan R29/670M/R28 koşuları sonucu değiştiremeyeceği için koşulmadı.
+**Kök neden:** sert eşleşmelerin savaşları T2 ile 800/800 bayt aynı; `kurulumFreni` üyeliği `max(0, m[p] − m0[p])` imza çapalarına
+dayanır ve tablo imzalarında 864 olağan dışı kurulumun 204'ü (Otacı:alt 47/54, Bozan:alt 48/54) olağanla birebir aynı → fren tanım
+gereği 0. Tablo kalibrasyonuyla (s/d/z, hangi tur olursa olsun) kapanmaz.
+**Önerilen sonraki adım (Batu kararı; uygulanmadı):** ayırt edici kurulum imzası (yetenek kümesi/stat dağılımı boyutu) — yeni motor
+sürümü (v94, v93 tekrarları korunur), ardından KUR `{s,d}` + `z` + R28 + R29 tam yeniden kalibrasyon (≈10–14 sa / 4 çekirdek). cap 0,2 ve
+güçlendirme yasağı korunur. Alternatifler ve gerekçeleri `kalibrasyon/tur4/OKU.md` sonunda.
 
 **Çözülemeyenler ve önerilen sonraki adımlar (Batu kararı).**
 1. **K15 `z` yeniden kalibrasyonu (4. tur önerisi):** T2'nin KUR `{s,d}` satırları korunarak (T3 değil) yalnız `z` Opus hattıyla

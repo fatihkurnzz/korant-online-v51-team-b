@@ -111,6 +111,12 @@
    "protokol": "r29_kur",
    "sinif": "gelistirici",
    "amac": "MEYDAN_KURULUM KUR=1 kurulum freni yeniden ölçümü Tur 3 (N=40; offK = OFF + L*100000 + 500)"
+  },
+  {
+   "taban": 760000000,
+   "protokol": "r29_matris",
+   "sinif": "gelistirici",
+   "amac": "Tur 4 K15 z: tam 24×24 matris OLCUM=1 NT=25 N=1 ve artımlı turlar 1–7 (hucre_olc, aynı tohum off+L*100000)"
   }
  ],
  "birim_testleri": "test/birim/ls93_olay.mjs savaş tohumları 7000–7399 ve 9100–9399 yapay birimlerle (örneklem değil); kurIlk 1000+"

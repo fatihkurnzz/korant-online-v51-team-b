@@ -1,0 +1,4 @@
+L40.json         L40 sert 1 tercih 10 uzman 0 [] ilk 51.1 ber 0.0 | ['yaran-otaci/stan=21'] | sec su:o ya:a ag:d ni:o ot:a bo:a al:d bo:d 
+L46.json         L46 sert 1 tercih 4 uzman 1 ['otaci:48.4'] ilk 49.9 ber 0.1 | ['otaci-bozan/stan=91'] | sec su:o ya:a ag:a ni:d ot:a bo:d al:a bo:a 
+L58.json         L58 sert 3 tercih 5 uzman 2 ['agu:58.1', 'bozan:38.6'] ilk 50.7 ber 0.0 | ['agu-bozan/rare=76', 'agu-bozan/stan=90', 'yaran-bozan/stan=98'] | sec su:o ya:d ag:a ni:d ot:d bo:o al:a bo:d 
+L64.json         L64 sert 4 tercih 10 uzman 3 ['agu:46.6', 'otaci:67.2', 'bozan:39.9'] ilk 52.0 ber 0.0 | ['agu-otaci/stan=0', 'nisanci-otaci/stan=4', 'otaci-bozan/stan=94', 'sur-otaci/stan=10'] | sec su:o ya:d ag:d ni:a ot:a bo:d al:d bo:o 

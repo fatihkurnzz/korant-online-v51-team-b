@@ -4,7 +4,7 @@ Güncel dal: `claude/opus-55-developer-prep-5qkdws` (ağaç tabanı `57b04f1`). 
 Dal geçmişi notu: eski uzak baş (`5594076`) zorla push yerine `-s ours` birleştirmesiyle bağlandı; `git diff 57b04f1 HEAD` yalnız B2.
 
 ## 07.12.2026 — iş bölümü
-Opus: R29 Tur 4 + R28/R29 + mekanik. Antigravity: H1 1.024 açık prova + geliştirici regresyonu. Koşu durumları, checkpoint'ler, karmalar, komutlar: `ANTIGRAVITY_DEVIR.md`. Geçerli aday: HENÜZ YOK (SHA bildirilecek).
+Opus: R29 Tur 4 + R28/R29 + mekanik. Antigravity: H1 1.024 açık prova + geliştirici regresyonu. Koşu durumları, checkpoint'ler, karmalar, komutlar: `ANTIGRAVITY_DEVIR.md`. **R29 Tur 4 BAŞARISIZ (07.12 ~12:00 UTC):** T4_6 R29 650M'de ihlal (Sv40/46/58/64); kök neden: kurulum imzası 204/864 kurulumu olağandan ayırt etmiyor → fren ulaşmıyor (`kalibrasyon/tur4/OKU.md`). Ürün tablosu değişmedi. **Geçerli B2 adayı YOK**; D-2 Batu'da (önerilen: ayırt edici imza, v94 + tam yeniden kalibrasyon).
 
 ## Durum (06.12.2026)
 | # | Görev | Durum | Kanıt |
@@ -14,7 +14,7 @@ Opus: R29 Tur 4 + R28/R29 + mekanik. Antigravity: H1 1.024 açık prova + geliş
 | 3 | Artı tavanı | TAMAM (kuşanım reddi, eski +3 KO korunur, `itemStats` değişmez) | `sv65/NEDENSEL_TESHIS.md`, `test/birim/arti_tavani.mjs` |
 | 4 | Ö1 v93 | Mekanik + 11 olay testi + kapsam ayrımı TAMAM; denge ölçümü SÜRÜYOR | `o1/O1_V93_RAPOR.md` |
 | 5 | Ö2 kit seçici | Tek kaynak v1/v2 + testler + koşucu bayt eşitliği TAMAM; R29 resmî koşucu kararı AÇIK | `o2/O2_KIT_RAPOR.md` |
-| 6 | R28/R29 birleşik kalibrasyon | 3 tur TAMAM: R28 0/0 (T2); R29 AÇIK (T2 41/24, T3 84/28); ürün tablosu değişmedi | `B2_BATU_DEVIR.md` D-2, `kalibrasyon/tur1..3/` |
+| 6 | R28/R29 birleşik kalibrasyon | 3 tur + Tur 4 (z) TAMAM: R28 0/0 (T2); R29 AÇIK (T2 41/24, T3 84/28, T4_6 ilk dalgada ihlal; kök neden imza ayırt edilemezliği); ürün tablosu değişmedi | `B2_BATU_DEVIR.md` D-2, `kalibrasyon/tur1..3/` |
 | 7 | Geliştirici kabul + tam regresyon | Taban (57b04f1) TÜMÜ GEÇTİ RC=0; aday için KOŞULMADI (başarılı aday yok) | `taban_regresyon/` |
 | 8 | Teslim | — | `tools/kabul/b2_girdi_esitligi.py` hazır |
 | — | O-5…O-11 (Batu) | O-7, O-8, O-9, O-11 UYGULANDI (gerçek test); O-5, O-6 Neon'a; O-10 kök neden doğrulandı → Neon | `o_istekleri/OKU.md` |
