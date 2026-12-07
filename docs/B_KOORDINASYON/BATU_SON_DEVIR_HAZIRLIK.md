@@ -185,3 +185,25 @@ Kullanıcının son talimatı: R28 ve R29 Batu'nun işinden ayrılarak Opus'la g
 - Dört özgün ZIP yalnız Batu'ya; Opus için yeni grafik/ZIP teslimi yok. Hiçbir A ekibi birleşimi, yeni ürün kapsamı, harcama, gerçek ödeme veya kamuya yayın yetkisi verilmez. B0/B1 idari kapanış, ≥85/90 hedef, 511, ZIP ≤30 MB, bütünsel dört AI P8 denetimi ve diğer kararlar aynen korunur.
 
 Bu yönetim kaydı, kullanıcı mesajları gönderilmeden geliştirmeyi etkinleştirmez; gerçek yazma yetkisi kısıtı varsa geliştirici izinli checkpoint'i korur ve somut engeli bildirir. Ürün dosyaları bu yönetim güncellemesinde değiştirilmedi.
+
+
+## 15. GPT + Neon teknik destek teslimi — mevcut B2 görevlerine kaynak alımı (07.12.2026)
+
+Kullanıcının 07.12.2026 tarihli açık talimatıyla yalnız bu teknik teslimin kalıcı kaynak alım kaydı eklenmiştir. Önceki §11–14, mevcut iş bölümü, yetki etkinleştirme koşulları ve bütün ürün/kabul kuralları aynen geçerlidir. Bu ek yeni bir geliştirici görevi veya bağımsız kabul değildir. Batu mevcut işini kesmeden güvenli checkpoint'ini korur; **ilk uygun B2/S1/H1/ekonomi kaynak alımında ve en geç B6_Ara yol haritası 2.1–2.6 maddelerine geçmeden önce** aşağıdaki tek paketi alır. Bağımlı işler zaten başlamışsa bir sonraki güvenli checkpoint'te mevcut çıktılarla uzlaştırır; geçerli tamamlanmış işleri tekrarlamaz.
+
+- Dosya: `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM.zip`
+- Özel ortak proje klasörü: `KORANT_V51_TEAM_B`
+- Drive bağlantısı: https://drive.google.com/file/d/1k3FON6dgJ8tui9m0LRfEiQqmawmGi_4X/view
+- Bayt: `402668`
+- SHA-256: `95b125a10e8b4474fab139ba0b259bf0343a837187a2b364599332bf3b5b677d`
+- GPT Drive geri indirme kontrolü: yerel özgün ZIP ile bayt-bayt eşit, CRC hatası yok. Bu Batu ortamından erişim kanıtı değildir. Mevcut yetkili Drive erişimini kullan; dosyayı kamuya açma.
+- Neon özgün taban `d91d79e98c518761ddbce17715061489df54967f`; birleşik paketin denetim tabanı Batu `bf958c0ace86e3450824c8c2bd46b061c57e5a81`. Daha yeni geçerli kendi checkpoint'ini koru.
+
+Batu için kaynak alım sırası:
+1. Güncel uzak yönetim kaydını salt okunur al; örneğin `git fetch origin team-b/integration` ve `git show FETCH_HEAD:docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md`. Integration ürün tabanı değildir; merge/reset/force push yapma. Mevcut dalın yol haritası `docs/B_KOORDINASYON/kanit_fable/b6/B6_ARA_YOL_HARITASI.md` 2.1–2.6 ile bu eki ilişkilendir.
+2. ZIP'i çalışma ağacı dışında indir. `sha256sum` ile yukarıdaki hash'i, `unzip -t` ile CRC'yi, ayıklama sonrası `sha256sum -c SHA256SUMS.txt` ile dış manifesti ve iki özgün iç paketin bütün manifestlerini doğrula. `00_BASLA.md` tamamını oku. Aynı hash zaten elindeyse tekrar indirme yok.
+3. Neon'un 01–04 yamalarını kendi güncel temiz adayında sırayla kontrol et, semantik farkları değerlendir ve geçerli değişiklikleri bütünleştir. GPT_DENETIM kayıtlarındaki checkpoint, boş iş seçimi, insan havuzu, kaynak kökü, rota ve kanıt eksiklerini kapat. S1 2.400 gerçek savaşın statik saldırı çarpanı teşhisi başarısızdır; aynı beş faktörü kör tekrarlama. S1 yetkili kontrollü mekanik çözümü açık; ortak motor değişikliği gerekirse §14 uyarınca Opus'a SHA'lı arayüz isteği.
+4. H1 N64, ekonomi, XP ve ilgili zorunlu kapıları mevcut ölçütlerle yürüt; uzun nihai koşular için birleşik etkin girdilerin sabitlenmesini bekle, bağımsız işi durdurma. Gizli tohum yok; bağımsız kabul yok. B0/B1 yeniden açılmaz. Geçerli önceki kanıtı koru, eksik kanıtı PASS sayma.
+5. Alım sonucunu kendi dalındaki devam kaydına ZIP hash'i, uygulanan/uygulanmayan yamalar, aday SHA ve açık kusurlarla ekle. Drive erişimi başarısızsa somut hata kaydet; yalnız bağımlı iş açık kalsın. Rutin ara kullanıcı onayı isteme.
+
+Bu kayıt önceki Neon ortam hazırlığı teslimini tamamlayan yeni kaynak teslimidir; eski raporları silmez. Ürün kodu, Opus/Batu aktif çalışma dalları ve kabul eşikleri bu yönetim ekiyle değiştirilmemiştir. Bu belgenin yayınlanması Batu'nun onu okuduğu veya entegrasyona başladığı anlamına gelmez.
