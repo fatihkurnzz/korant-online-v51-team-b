@@ -70,6 +70,7 @@ def main():
     p.add_argument('--n', type=int, default=200)
     p.add_argument('--nt', type=int, default=10)
     p.add_argument('--jobs', type=int, default=4)
+    p.add_argument('--liste', help='seviye listesi (virgüllü, verilen sırada başlatılır; --seviye yerine). Erken başarısızlık taraması için riskli seviyeler önce.')
     a = p.parse_args()
     if not 300_000_000 <= a.off <= 899_000_000:
         raise SystemExit('geliştirici tohumu 300M–899M olmalı')
@@ -83,7 +84,7 @@ def main():
         opts = dict(y.split('=', 1) for y in yamalar)
         kos = 'r29kit' if a.tur == 'r29' and opts.get('KOSUCU') == 'kit' else a.tur
         d = cikti / f'{a.tur}_{ad}'; d.mkdir(exist_ok=True)
-        for L in range(bas, son + 1):
+        for L in ([int(x) for x in a.liste.split(',')] if a.liste else range(bas, son + 1)):
             isler.append((ad, kok, kos, d, L, opts))
 
     def kos(is_):
@@ -107,7 +108,7 @@ def main():
 
     with ThreadPoolExecutor(max_workers=a.jobs) as h:
         sonuc = list(h.map(kos, isler))
-    kayit = {'tur': a.tur, 'off': a.off, 'n': a.n, 'nt': a.nt, 'seviye': [bas, son], 'varyant': a.varyant,
+    kayit = {'tur': a.tur, 'off': a.off, 'n': a.n, 'nt': a.nt, 'seviye': [bas, son], 'liste': a.liste, 'varyant': a.varyant,
              'kosucu_sha256': {k: sha(v) for k, v in KOSUCU.items()},
              'kok_shared_sha256': {v.split('=', 1)[0]: {str(f.relative_to(cikti)): sha(f) for f in sorted((cikti / f'kok_{v.split("=", 1)[0]}').rglob('*.js'))}
                                    for v in a.varyant},
