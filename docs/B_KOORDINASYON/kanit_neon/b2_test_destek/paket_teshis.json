@@ -1,0 +1,138 @@
+{
+  "source_commit": "61a62b70022f5642effb034f87d5c79bbf59513e",
+  "caseA_oyun_son_plus_paket_only": {
+    "yuzler": {
+      "giris": [],
+      "oyun": [],
+      "erisilemez": []
+    },
+    "importmap": {
+      "totalEntries": 231,
+      "dataEntriesCount": 0,
+      "dataKeys": [],
+      "uiCoreMapping": "./js/ui-core.js#paketli-yayinda-yok"
+    },
+    "paket_taze": {
+      "gecti": true,
+      "girdi": 284,
+      "kaynak_karmasi": "8adf99caa2131979",
+      "ikili_dosya": 158,
+      "surumlu_basvuru": 410,
+      "paketler": {
+        "giris": "js/pk-giris-8a02cf26b5.js",
+        "oyun": "js/pk-oyun-64dc649129.js",
+        "stil": "css/pk-stil-3d7f568dc0.css",
+        "gorsel": "css/pk-gorsel-6e73246f00.css",
+        "karakter": "css/pk-karakter-87dfed2f6d.css"
+      },
+      "hata": []
+    },
+    "browser_import_ui_core": {
+      "imp": {
+        "ok": true,
+        "keys": [
+          "$",
+          "ACT",
+          "DEF_W",
+          "ELEMENT",
+          "SLOT_ICON",
+          "achTag",
+          "avatarImg",
+          "bonusBox",
+          "chatbar",
+          "clearToast",
+          "clockText",
+          "closeModal"
+        ],
+        "hasAct": true,
+        "actStageType": "undefined"
+      },
+      "errs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "paketle_log": "{\n \"giris\": [\n  \"js/pk-giris-8a02cf26b5.js\",\n  \"78 KB\",\n  \"12 modül\"\n ],\n \"oyun\": [\n  \"js/pk-oyun-64dc649129.js\",\n  \"2252 KB\",\n  \"189 modül (27 tembel)\"\n ],\n \"stil\": [\n  \"css/pk-stil-3d7f568dc0.css\",\n  \"1029 KB\"\n ],\n \"gorsel\": [\n  \"css/pk-gorsel-6e73246f00.css\",\n  \"694 KB\"\n ],\n \"karakter\": [\n  \"css/pk-karakter-87dfed2f6d.css\",\n  \"143 KB\"\n ],\n \"ikili\": {\n  \"KAR\": {\n   \"kaynak\": \"js/karakter-png-veri.js\",\n   \"gorsel\": 36,\n   \"bayt\": 1327368\n  },\n  \"PORTRE\": {\n   \"kaynak\": \"js/portre-png.js\",\n   \"gorsel\": 24,\n   \"bayt\": 501668\n  },\n  \"KD\": {\n   \"kaynak\": \"js/kd-png.js\",\n   \"gorsel\": 188,\n   \"bayt\": 1426658\n  },\n  \"GORSEL\": {\n   \"kaynak\": \"js/gorsel-png.js\",\n   \"gorsel\": 241,\n   \"bayt\": 3265152\n  },\n  \"P24\": {\n   \"kaynak\": \"js/p24-ekran-png.js\",\n   \"gorsel\": 43,\n   \"bayt\": 1271440\n  }\n },\n \"index\": \"21 KB\",\n \"dis_surumlu\": 28,\n \"yuzler\": {\n  \"giris\": [],\n  \"oyun\": [],\n  \"erisilemez\": []\n },\n \"kaynak_yalniz\": 256,\n \"css\": {\n  \"gomulu\": 166,\n  \"ertelenen\": 130,\n  \"ertelenen_bayt\": 855318,\n  \"ertelenen_bayt_tum\": 977349,\n  \"yerinde_ilk_ekran\": 0,\n  \"yerinde_kucuk\": 36,\n  \"yerinde_fontface\": 0,\n  \"url_yeniden_yazilan\": 0,\n  \"benzersiz_ertelenen\": 117,\n  \"karakter_ekrani\": 28,\n  \"karakter_ekrani_bayt\": 145996\n },\n \"uyari\": []\n}"
+  },
+  "caseB_full_oyun_son_test_tools": {
+    "yuzler": {
+      "giris": [
+        "js/audio.js",
+        "js/i18n.js"
+      ],
+      "oyun": [
+        "js/api.js",
+        "js/combat.js",
+        "js/engine3d.js",
+        "js/p35-fx.js",
+        "js/savas-birim2d.js",
+        "js/ses-v51-harita.js",
+        "js/ui-battle.js",
+        "js/ui-core.js",
+        "js/yaratik2d.js",
+        "shared/battle.js",
+        "shared/hero.js"
+      ],
+      "erisilemez": []
+    },
+    "importmap": {
+      "totalEntries": 231,
+      "dataEntriesCount": 13,
+      "dataKeys": [
+        "./js/audio.js",
+        "./js/i18n.js",
+        "./js/api.js",
+        "./js/combat.js",
+        "./js/engine3d.js",
+        "./js/p35-fx.js",
+        "./js/savas-birim2d.js",
+        "./js/ses-v51-harita.js",
+        "./js/ui-battle.js",
+        "./js/ui-core.js",
+        "./js/yaratik2d.js",
+        "./shared/battle.js",
+        "./shared/hero.js"
+      ],
+      "uiCoreMapping": "data:text/javascript,export{js_ui_core$$ as $,js_ui_core$ACT as ACT,js_ui_core$D"
+    },
+    "paket_taze": {
+      "gecti": true,
+      "girdi": 284,
+      "kaynak_karmasi": "8adf99caa2131979",
+      "ikili_dosya": 158,
+      "surumlu_basvuru": 410,
+      "paketler": {
+        "giris": "js/pk-giris-8a02cf26b5.js",
+        "oyun": "js/pk-oyun-ffff90c521.js",
+        "stil": "css/pk-stil-3d7f568dc0.css",
+        "gorsel": "css/pk-gorsel-6e73246f00.css",
+        "karakter": "css/pk-karakter-87dfed2f6d.css"
+      },
+      "hata": []
+    },
+    "browser_import_ui_core": {
+      "imp": {
+        "ok": true,
+        "keys": [
+          "$",
+          "ACT",
+          "DEF_W",
+          "ELEMENT",
+          "SLOT_ICON",
+          "achTag",
+          "avatarImg",
+          "bonusBox",
+          "chatbar",
+          "clearToast",
+          "clockText",
+          "closeModal"
+        ],
+        "hasAct": true,
+        "actStageType": "function"
+      },
+      "errs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "paketle_log": "{\n \"giris\": [\n  \"js/pk-giris-8a02cf26b5.js\",\n  \"78 KB\",\n  \"12 modül\"\n ],\n \"oyun\": [\n  \"js/pk-oyun-ffff90c521.js\",\n  \"2258 KB\",\n  \"189 modül (27 tembel)\"\n ],\n \"stil\": [\n  \"css/pk-stil-3d7f568dc0.css\",\n  \"1029 KB\"\n ],\n \"gorsel\": [\n  \"css/pk-gorsel-6e73246f00.css\",\n  \"694 KB\"\n ],\n \"karakter\": [\n  \"css/pk-karakter-87dfed2f6d.css\",\n  \"143 KB\"\n ],\n \"ikili\": {\n  \"KAR\": {\n   \"kaynak\": \"js/karakter-png-veri.js\",\n   \"gorsel\": 36,\n   \"bayt\": 1327368\n  },\n  \"PORTRE\": {\n   \"kaynak\": \"js/portre-png.js\",\n   \"gorsel\": 24,\n   \"bayt\": 501668\n  },\n  \"KD\": {\n   \"kaynak\": \"js/kd-png.js\",\n   \"gorsel\": 188,\n   \"bayt\": 1426658\n  },\n  \"GORSEL\": {\n   \"kaynak\": \"js/gorsel-png.js\",\n   \"gorsel\": 241,\n   \"bayt\": 3265152\n  },\n  \"P24\": {\n   \"kaynak\": \"js/p24-ekran-png.js\",\n   \"gorsel\": 43,\n   \"bayt\": 1271440\n  }\n },\n \"index\": \"31 KB\",\n \"dis_surumlu\": 28,\n \"yuzler\": {\n  \"giris\": [\n   \"js/audio.js\",\n   \"js/i18n.js\"\n  ],\n  \"oyun\": [\n   \"js/api.js\",\n   \"js/combat.js\",\n   \"js/engine3d.js\",\n   \"js/p35-fx.js\",\n   \"js/savas-birim2d.js\",\n   \"js/ses-v51-harita.js\",\n   \"js/ui-battle.js\",\n   \"js/ui-core.js\",\n   \"js/yaratik2d.js\",\n   \"shared/battle.js\",\n   \"shared/hero.js\"\n  ],\n  \"erisilemez\": []\n },\n \"kaynak_yalniz\": 256,\n \"css\": {\n  \"gomulu\": 166,\n  \"ertelenen\": 130,\n  \"ertelenen_bayt\": 855318,\n  \"ertelenen_bayt_tum\": 977349,\n  \"yerinde_ilk_ekran\": 0,\n  \"yerinde_kucuk\": 36,\n  \"yerinde_fontface\": 0,\n  \"url_yeniden_yazilan\": 0,\n  \"benzersiz_ertelenen\": 117,\n  \"karakter_ekrani\": 28,\n  \"karakter_ekrani_bayt\": 145996\n },\n \"uyari\": []\n}"
+  }
+}
