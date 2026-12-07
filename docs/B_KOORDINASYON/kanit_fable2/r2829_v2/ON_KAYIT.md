@@ -54,3 +54,20 @@ yalnız tek tohumda. Ham `mini2/`.
 ## 7. Mini tur 3 — ön kayıt (tur 3 sonucu görülmeden)
 Kod: `kurulumFreniNorm` (`norm: 1`). Kök: TC1 verisi + yeni kod + norm:1 (`tablo_aktar.py`). (a) KUR 800M N=40 → (b) tam matris 805M →
 (c) z turları 805M (en çok 6) → TC3. Sınama tohumları (yeni): **R29 735M ve 745M, R28 735M**; ölçüt §3. Başarı → tam kalibrasyon.
+
+## 8. Sonuç kaydı — mini tur 3 (ara kod e47e625: z terimi min(0,d)+min(0,z) ayrı kırpılıyordu)
+KUR 800M; matris 805M; z turları V×V sert 85→25→22→20→21→20 (son 22). Sınama: **R29 735M 3/2, 745M 5/3, R28 735M 0/0** → GEÇMEDİ,
+mini tur 2'ye göre ilerleme YOK. Sv63 Alaz kapandı; yeni: Sv58 Yaran:alt–Bozan 2,0 (745M). Kök neden (ölçüldü, `mini3/`):
+(1) z rakip UZMANLIĞINA göre: Yaran:alt Bozan:offense'e karşı yüksek olduğundan tüm Bozan'a karşı −0,118 frenlendi; normalize üyelikle tam
+uygulandı ve bıçak sırtı çift Yaran:alt–Bozan:default 54 → 0 (matris turları 1–6). Aynı z ile iki koşul sağlanamaz (yapısal çakışma).
+(2) Motor `Math.min(0, z)` ile pozitif z'yi (cift_fren2 geri alması) baştan beri yok sayıyordu (eski formülde de) → geri alma hiç işlememiş.
+(3) V×V sert 35 hücre sınıfı (`mini3/sert_hucre_sinif.txt`, N=1 matris, gürültülü): 15 z2 ile frenlenebilir, 8 zayıf taraf bizim frenimizle
+ezilmiş (geri alınabilir), 12 kural gereği yapısal (güçlü taraf olağan, zayıf taraf frensiz olağan dışı; birkaçı R28'de geçen olağan×olağan =
+matris gürültüsü). Ayrıca birkaç hücrede net fren tavanda (−0,2) iken skor hâlâ 78–82 (cap yeterliliği teşhisi: yetmeyen hücreler var).
+
+## 9. Mini tur 4 — ön kayıt (tur 4 sonucu görülmeden)
+Kod: `kurulumFreniNorm` son anlam — profil başına net min(0, d + z|z2) (pozitif düzeltme yalnız d'yi geri alır), z2 = rakip KURULUM
+sınıfına (en yakın çapa) göre düzeltme; birim testleri `test/birim/fren_norm.mjs`. Kök: TC1 verisi + yeni kod + norm:1, küçük sette eski z
+satırları silinir (`z_sil.py`; seyreltilmiş dönemde ölçülmüştü). (a) KUR 810M N=40 → (b) matris 815M → (c) `cift_fren3.py` (z2, hücre başına,
+araç kuralları aynı) turları 815M (en çok 6) → TC4. Sınama tohumları (yeni): **R29 755M ve 765M, R28 755M**; ölçüt §3.
+Bu, z yönteminin son biçimidir: TC4 küçük seti geçmezse ve kalan ihlaller yapısal sınıftaysa yöntem bırakılır, kapı BLOCKED (ürün kararı) kaydı.

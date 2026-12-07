@@ -47,6 +47,10 @@ def iz(T, L, a, b):
     d_ = [[[K['d'][p][t][ia], K['d'][p][t][ib]] for t in range(2)] for p in range(2)]
     z = K.get('z'); zz = [[[z[p][t][ia * 8 + ib], z[p][t][ib * 8 + ia]] for t in range(2)] for p in range(2)] if z else None
     yy = [[R[r][ia], R[r][ib]] for r in range(4)]
+    z2 = K.get('z2')
+    if z2 is not None:  # D-2 z2: a→b ve b→a, her rakip sınıfı (yoksa eski parmak izi birebir)
+        zz2 = [[[[z2[p][q][t][ia * 8 + ib], z2[p][q][t][ib * 8 + ia]] for t in range(2)] for q in range(3)] for p in range(2)]
+        return hashlib.sha256(json.dumps([yy, X, sab, s_, d_, zz, kp, zz2], separators=(',', ':')).encode()).hexdigest()
     return hashlib.sha256(json.dumps([yy, X, sab, s_, d_, zz, kp], separators=(',', ':')).encode()).hexdigest()
 
 

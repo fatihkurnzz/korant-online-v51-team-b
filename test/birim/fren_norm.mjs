@@ -29,3 +29,23 @@ assert.ok(Math.abs(ln(-1.35) - -0.15) < 1e-9, 'alt çapasında fren = d_alt');
 assert.ok(Math.abs(ln(-0.99) - -0.2) < 1e-9, 'offense çapasında d=-0,3 → tavan −0,2');
 for (let i = 0; i < 2000; i++) { const v = ln(-3 + rnd() * 3); assert.ok(v <= 1e-12 && v >= -0.2 - 1e-12, 'toplam fren [−cap,0]'); }
 console.log('GECTI norm:1 çapa / tavan / güçlendirme yasağı');
+// 3) z (uzmanlık) ve z2 (rakip kurulum sınıfı): net profil freni min(0, d + z) — pozitif z yalnız d'yi geri alır, artı vermez.
+{
+  const z = [[Array(64).fill(0), Array(64).fill(0)], [Array(64).fill(0), Array(64).fill(0)]];
+  const k = 0, o = 6; z[0][0][k * 8 + o] = 0.1; z[0][1][k * 8 + o] = 0.1; // alt profil, alaz'a karşı +0,1 (d = −0,15 → net −0,05)
+  Y.setMeydanKurulum({ 40: { ...sat, z } });
+  const lnz = q => 2 * Math.log(Y.duelMultSpec('sur', 'alaz', 40, 10, 10, [q, '', 0.5], [-1.2, '', 0.5]));
+  assert.ok(Math.abs(lnz(-1.35) - -0.05) < 1e-9, 'z geri alma: d + z');
+  z[0][0][k * 8 + o] = 0.4; z[0][1][k * 8 + o] = 0.4; Y.setMeydanKurulum({ 40: { ...sat, z } });
+  assert.ok(Math.abs(lnz(-1.35)) < 1e-12, 'z > |d| artı vermez');
+  // z2: rakip sınıfı alaz'ın kendi çapalarına en yakın; alt sınıfına karşı −0,1, olağana karşı 0
+  const z2 = [0, 1].map(() => [0, 1, 2].map(() => [Array(64).fill(0), Array(64).fill(0)]));
+  z2[0][1][0][k * 8 + o] = -0.1; z2[0][1][1][k * 8 + o] = -0.1;
+  Y.setMeydanKurulum({ 40: { ...sat, z2 } });
+  const lz2 = qo => 2 * Math.log(Y.duelMultSpec('sur', 'alaz', 40, 10, 10, [-1.35, '', 0.5], [qo, '', 0.5]));
+  // sur alt (d −0,15) alaz olağanına karşı −0,15; alaz alt'ına karşı −0,2 (−0,25 tavana); alaz'ın kendi freni de oranlara girer → yalnız sur payı karşılaştırılır
+  const surPay = qo => { const yS = lz2(qo); Y.setMeydanKurulum({ 40: { ...sat, z2: [0, 1].map(() => [0, 1, 2].map(() => [Array(64).fill(0), Array(64).fill(0)])) } }); const y0 = lz2(qo); Y.setMeydanKurulum({ 40: { ...sat, z2 } }); return yS - y0; };
+  assert.ok(Math.abs(surPay(-1.2)) < 1e-12, 'z2 olağan rakibe uygulanmaz');
+  assert.ok(Math.abs(surPay(-1.35) - -0.05) < 1e-9, 'z2 alt sınıfı rakibe uygulanır (tavan −0,2)');
+  console.log('GECTI z geri alma / artı yok / z2 rakip kurulum sınıfı');
+}

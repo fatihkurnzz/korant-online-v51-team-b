@@ -223,7 +223,7 @@ export const MEYDAN_KURULUM = { K: {
   65: {"s":[[[-1.388,-1.687,-0.919,-1.369,-1.594,-1.594,-1.238,-1.238],[-1.38,-1.662,-0.928,-1.418,-1.556,-1.556,-1.233,-1.233],[0.167,0,0.333,0.5,0.5,0.167,0.5,0.833],[0.167,0,0.333,0.5,0.5,0.167,0.5,0.833],["sword","axe2","dagger","bow","mace","mace","staff","staff"]],[[-1.587,-2.194,-2.032,-1.547,-2.486,-2.486,-1.371,-1.371],[-1.587,-2.146,-2.001,-1.519,-2.403,-2.403,-1.265,-1.265],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]],[[-1.277,-1.382,-0.94,-0.855,-1.594,-1.594,-0.978,-0.978],[-1.309,-1.374,-0.959,-0.905,-1.556,-1.556,-0.985,-0.985],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]]],"d":[[[0,0,-0.066,-0.011,-0.022,0,-0.2,-0.2],[0,0,-0.093,0,0,0,0,0]],[[-0.2,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]],"z":[[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.056,0.0,0.0,0.0,0.0,0.0,0.066,-0.04,0.0,0.025,-0.03,0.0,-0.04,0.0,0.0,-0.104,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.2,-0.056,0.0,-0.036,0.0,0.0,0.0,0.0,0.0,0.031,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.054,0.0,0.0,-0.016,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.018,0.0,0.0,0.0,0.0,0.0,0.0,-0.021,0.0,-0.056,0.0,0.0,0.0]],[[0.0,0.0,-0.021,0.0,0.0,0.0,-0.026,-0.021,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.094,0.0,-0.031,-0.042,0.0,-0.016,0.0,0.0,0.0,0.0,-0.139,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.056,0.0,0.0,0.0]]]}
 }, wq: 0.35, wc: 0.3, ww: 0, cap: 0.2 };
 export function setMeydanKurulum(K) { MEYDAN_KURULUM.K = K; }
-function kurulumFreni(lv, k, t, sig, o) {
+function kurulumFreni(lv, k, t, sig, o, oq) {
   const R = MEYDAN_KURULUM.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
   const tc = Math.max(0, Math.min(1, t)), M = MEYDAN_KURULUM;
   // Ham değer bir imza için hesaplanır; OLAĞAN kurulumun kendi imzasındaki ham değer çıkarılır: olağan kurulum HİÇ frenlenmez
@@ -236,7 +236,7 @@ function kurulumFreni(lv, k, t, sig, o) {
     }
     return top > 1e-9 ? pay / top : 0; };
   const S0 = R.s[0], q0 = S0[0][k] + tc * (S0[1][k] - S0[0][k]), c0 = S0[2][k] + tc * (S0[3][k] - S0[2][k]);
-  if (M.norm) return kurulumFreniNorm(R, k, tc, sig, o, M);
+  if (M.norm) return kurulumFreniNorm(R, k, tc, sig, o, M, oq);
   let v = ham(sig[0], sig[1], sig[2]) - ham(q0, S0[4][k], c0);
   // R.z (isteğe bağlı; v92 B2-01 K15): KURULUM × RAKİP UZMANLIĞI freni. z[p-1][katman][k*8+o] ≤ 0: 'alt' (p=1) / 'offense' (p=2) imzasına
   // yakın kurulum, o uzmanlığına karşı ayrıca frenlenir. Üyelik payı olağan imzanınki çıkarılarak hesaplanır: olağan × olağan eşleşmede 0
@@ -258,19 +258,34 @@ function kurulumFreni(lv, k, t, sig, o) {
 // e_p = clamp((m_p(imza) − m_p(olağan çapa)) / (m_p(p çapası) − m_p(olağan çapa)), 0, 1). Kurulum kendi çapasında e_p = 1 (fren tam d_p),
 // olağan çapada 0 (olağan kurulum frenlenmez), arada tekdüze. Çapası olağanla ayırt edilemeyen profil (payda ≤ 1e-6) frenlenmez.
 // Toplam fren yine [−cap, 0] (cap, ww, güçlendirme yasağı değişmez); d ve z tabloları aynı anlamı (çapadaki fren) taşır.
-function kurulumFreniNorm(R, k, tc, sig, o, M) {
-  const C = [0, 1, 2].map(p => { const S = R.s[p]; return [S[0][k] + tc * (S[1][k] - S[0][k]), S[4][k], S[2][k] + tc * (S[3][k] - S[2][k])]; });
+function kurulumFreniNorm(R, k, tc, sig, o, M, oq) {
+  const C = capalar(R, k, tc);
   const uye = (sq, sw, sc) => { const w = C.map(([q, wt, c]) => { const d = Math.abs(sq - q) / M.wq + Math.abs((sc || 0) - c) / M.wc + (sw !== wt ? M.ww : 0); return Math.exp(-3 * d * d); });
     const t = w[0] + w[1] + w[2]; return t > 1e-9 ? w.map(x => x / t) : [0, 0, 0]; };
-  const m = uye(sig[0], sig[1], sig[2]), m0 = uye(...C[0]);
+  const m = uye(sig[0], sig[1], sig[2]), m0 = uye(...C[0]), ara = (A, j) => A[0][j] + tc * (A[1][j] - A[0][j]);
   let v = 0;
   for (let p = 1; p < 3; p++) {
     const pay = uye(...C[p])[p] - m0[p]; if (!(pay > 1e-6)) continue;
     const e = Math.max(0, Math.min(1, (m[p] - m0[p]) / pay)); if (!e) continue;
-    const D = R.d[p - 1]; v += e * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k]));
-    if (R.z && o !== undefined && o >= 0 && R.z[p - 1]) { const Z = R.z[p - 1]; v += e * Math.min(0, Z[0][k * 8 + o] + tc * (Z[1][k * 8 + o] - Z[0][k * 8 + o])); }
+    let f = ara(R.d[p - 1], k); // profilin olağan rakiplere karşı freni (çapada)
+    // rakibe özgü düzeltme: z2 (rakip KURULUM sınıfı oq'ya göre) varsa o, yoksa z (rakip uzmanlığına göre). Düzeltme d'yi o rakibe karşı
+    // kısmen/tamamen geri alabilir (z > 0) ya da artırabilir (z < 0); profil başına net fren yine ≤ 0 (hiçbir kurulum güçlendirilmez).
+    if (o !== undefined && o >= 0) {
+      if (R.z2 && oq !== undefined && oq >= 0 && R.z2[p - 1]) f += ara(R.z2[p - 1][oq], k * 8 + o);
+      else if (R.z && R.z[p - 1]) f += ara(R.z[p - 1], k * 8 + o);
+    }
+    v += e * Math.min(0, f);
   }
   return Math.max(-(M.cap ?? Infinity), Math.min(0, v));
+}
+// Çapalar (olağan, alt, offense) k uzmanlığı için, ekipman ara değeri tc'de: [q, silah, c]
+const capalar = (R, k, tc) => [0, 1, 2].map(p => { const S = R.s[p]; return [S[0][k] + tc * (S[1][k] - S[0][k]), S[4][k], S[2][k] + tc * (S[3][k] - S[2][k])]; });
+// z2 için rakibin kurulum sınıfı: imzanın en yakın çapası (eşitlikte küçük sıra; olağanla aynı çapa → 0). Yalnız norm tablolarında, z2 varsa.
+function kurulumSinifi(lv, o, t, sig) {
+  const R = MEYDAN_KURULUM.K[lv], M = MEYDAN_KURULUM; if (!R || !R.z2 || !M.norm || !sig || !Number.isFinite(sig[0])) return -1;
+  const C = capalar(R, o, Math.max(0, Math.min(1, t))); let en = 0, eu = Infinity;
+  for (let p = 0; p < 3; p++) { const [q, wt, c] = C[p], d = Math.abs(sig[0] - q) / M.wq + Math.abs((sig[2] || 0) - c) / M.wc + (sig[1] !== wt ? M.ww : 0); if (d < eu - 1e-12) { eu = d; en = p; } }
+  return en;
 }
 
 export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
@@ -281,10 +296,10 @@ export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
   if (typeof row[0] === 'number') return Math.exp((c(row[i]) - c(row[j])) / 2);
   const tOf = (k, g) => { const d = row[3][k] - row[2][k]; return d > 0.05 && Number.isFinite(g) ? Math.max(-0.5, Math.min(1.5, (g - row[2][k]) / d)) : 0.5; };
   const lvK = Math.max(12, Math.min(65, Math.round(lvl)));
-  const y = (k, g, sig, o) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig, o); };
+  const y = (k, g, sig, o, go, so) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig, o, kurulumSinifi(lvK, o, tOf(o, go), so)); };
   // row[4] (isteğe bağlı, 28 sayı, PAIRS sırası): SERT KARŞI-ÜSTÜNLÜK FRENİ. Yalnız kalibrasyonda skoru %30–70 dışına çıkan
   // eşleşmelerde sıfırdan farklıdır ve skoru bandın KENARINA çeker (ortasına değil): hangi uzmanlığın hangisine üstün olduğu
   // değişmez, yalnız "neredeyse hiç kazanılamayan" eşleşme kalmaz. Sınır ±MEYDAN_UZMAN.xlim.
   let x = 0; if (row[4]) { let k = IDX.get(a + '>' + b), sg = 1; if (k === undefined) { k = IDX.get(b + '>' + a); sg = -1; } const XL = MEYDAN_UZMAN.xlim; if (k !== undefined) { let xv; if (typeof row[4][0] === 'number') xv = row[4][k]; else { const tm = (Math.max(0, Math.min(1, tOf(i, ga))) + Math.max(0, Math.min(1, tOf(j, gb)))) / 2; xv = row[4][0][k] + tm * (row[4][1][k] - row[4][0][k]); } x = sg * Math.max(-XL, Math.min(XL, xv || 0)); } } // row[4] = [28 sayı] ya da [standart[28], nadir[28]] (ekipman kademesine göre ara değer)
-  return Math.exp((y(i, ga, sa, j) - y(j, gb, sb, i) + x) / 2);
+  return Math.exp((y(i, ga, sa, j, gb, sb) - y(j, gb, sb, i, ga, sa) + x) / 2);
 }
