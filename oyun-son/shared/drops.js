@@ -2,10 +2,11 @@
 // buradan değil, Ansiklopedi işlemleriyle (codex.get, codex.item) sunucudan öğrenir.
 import { weighted, pickFrom } from './rng.js';
 import { pickGear, gearShare, gearDropTier, tierForLevel, itemBase, G_UNIQUE, UNIQUES, ARMOR_SLOTS, KO_JEWEL_NEW } from './items.js';
-import { MOBS, ZONES, zoneStages, stageDef } from './zones.js';
+import { MOBS, ZONES, zoneStages, stageDef, zoneForLevel, zoneNormals, allBosses } from './zones.js';
 import { BOSS_PITY, WHEEL } from './content.js';
 import { CAL7, CAL28 } from './meta.js';
-import { STAGE_TIERS, TIER_MAX } from './pvp.js';
+import { STAGE_TIERS, TIER_MAX, climbRewards, CLIMB } from './pvp.js';
+import { kuleRewards, isBossFloor } from './kule.js';
 import { RULES } from './rules.js';
 
 // rank: n sıradan · e azılı · c kaptan · b boss
@@ -177,20 +178,59 @@ export function expectedDrops(units, tier = 0) {
 // Dönen: [{ id, tip, derece }] · tip: 'esya' | 'essiz' | 'tas' | 'koz' | 'muhur' | 'muska' | 'toz' | 'nisan' · derece: 0 Standart/1 Nadir/2 Eşsiz.
 const ONIZLEME = [['gear', 'esya'], ['stone2', 'tas', 2], ['stone1', 'tas', 1], ['stone0', 'tas', 0], ['ember', 'koz', 0], ['seal', 'muhur', 0],
   ['charm', 'muska', 0], ['dust', 'toz', 0], ['mark', 'nisan', 0]];
-export function stageLootPreview(stageId, tier = 0) {
-  const S = stageDef(stageId, tier);
-  if (!S) return [];
+// Yaratık listesinin (mob, rank) olası öldürme düşüşleri: eşsizler + tür satırları (olasılık yok). stageLootPreview ve
+// dungeonLootPreview ortak kullanır; skip: dışlanan satır anahtarları (ör. Mühürlü Oda'da nişan yok).
+function killPreview(units, tier = 0, skip = []) {
   const T = tierDrop(tier), var_ = new Map(), uniq = new Set();
   let nadir = 0;
-  for (const u of S.waves.flat()) {
+  for (const u of units) {
     if (!u?.mob) continue;
     for (const [k, r] of dropRows(u.mob, u.rank, tier)) {
-      if (!(r > 0)) continue;
+      if (!(r > 0) || skip.includes(k)) continue;
       if (k.startsWith('u:')) uniq.add(k);
       else { var_.set(k, true); if (k === 'gear' && share(gradeTable(u.rank, T), 1) > 0) nadir = 1; }
     }
   }
-  const out = [...uniq].sort().map(id => ({ id, tip: 'essiz', derece: 2 }));
-  for (const [k, tip, d] of ONIZLEME) if (var_.has(k)) out.push({ id: k, tip, derece: k === 'gear' ? nadir : d });
-  return out.slice(0, 4);
+  const tur = [];
+  for (const [k, tip, d] of ONIZLEME) if (var_.has(k)) tur.push({ id: k, tip, derece: k === 'gear' ? nadir : d });
+  return { essiz: [...uniq].sort().map(id => ({ id, tip: 'essiz', derece: 2 })), tur };
+}
+export function stageLootPreview(stageId, tier = 0) {
+  const S = stageDef(stageId, tier);
+  if (!S) return [];
+  const { essiz, tur } = killPreview(S.waves.flat(), tier);
+  return [...essiz, ...tur].slice(0, 4);
+}
+
+// O-9 (B3 isteği, B2 uyguladı, 07.12): zindan ganimet önizlemesi — salt okunur, olasılık yok, en çok 4 kayıt, zar çağrılmaz.
+// Önce o zindanın SABİT ödülleri (kat ödülü / dalga taşı / parça; modes.js settle ile aynı kaynak tablolar: climbRewards,
+// kuleRewards, RULES.well, RULES.rift), sonra yalnız öldürme düşüşü açık kiplerde (Kül Kulesi, Mühürlü Oda) dalga
+// kurucusunun olası yaratık havuzundan dropRows satırları. Kipler: depth (floor = girilecek kat), kule (floor), well, rift, seal.
+const SABIT = { stone: g => ({ id: 'stone' + g, tip: 'tas', derece: g }), gear: () => ({ id: 'gear', tip: 'esya', derece: REWARD_GRADE }), // kat ödülü eşyası settle'da REWARD_GRADE ile verilir
+  yakut: () => ({ id: 'yakut', tip: 'yakut', derece: 0 }), shard: () => ({ id: 'shard', tip: 'parca', derece: 0 }),
+  ember: () => ({ id: 'ember', tip: 'koz', derece: 0 }), charm: () => ({ id: 'charm', tip: 'muska', derece: 0 }) };
+const sabitler = rows => rows.filter(d => SABIT[d.t]).map(d => SABIT[d.t](d.g || 0));
+export function dungeonLootPreview(mode, lvl, floor = 1) {
+  lvl = Math.max(1, Math.min(65, Math.floor(Number(lvl) || 1))); floor = Math.max(1, Math.floor(Number(floor) || 1));
+  let fix = [], kill = null;
+  if (mode === 'depth') { if (floor > CLIMB.floors) return []; fix = sabitler(climbRewards(floor)); }
+  else if (mode === 'kule') {
+    fix = sabitler(kuleRewards(floor));
+    const cult = Object.entries(MOBS).filter(([, m]) => m.cult && !m.boss && !m.event).map(([id]) => id);
+    const units = cult.flatMap(mob => [{ mob, rank: 'n' }, { mob, rank: 'e' }]);
+    if (isBossFloor(floor)) units.push({ mob: 'bozdag', rank: 'b' });
+    kill = killPreview(units);
+  } else if (mode === 'well') fix = [0, 1, 2].map(g => SABIT.stone(g)); // dalga taşı: 1–4. dalga Ham, 5–8 Usta, 9–10 Üstat
+  else if (mode === 'rift') fix = [SABIT.shard()];
+  else if (mode === 'seal') {
+    const units = [];
+    for (const b of allBosses().filter(b => ZONES[MOBS[b].zone - 1].lv[0] <= lvl)) {
+      units.push({ mob: b, rank: 'b' }); const add = ZONES[MOBS[b].zone - 1].blocks[4].mob; units.push({ mob: add, rank: MOBS[add].boss ? 'b' : MOBS[add].captain ? 'c' : 'e' });
+    }
+    kill = killPreview(units, 0, ['mark']); // Mühürlü Oda: noMark; odanın amacı boss düşüşü → muska/köz önce
+    const pr = ['gear', 'charm', 'ember']; kill.tur.sort((a, b) => (pr.indexOf(a.id) + 1 || 9) - (pr.indexOf(b.id) + 1 || 9));
+  } else return [];
+  const out = [], seen = new Set(), add = x => { if (!seen.has(x.id) && out.length < 4) { seen.add(x.id); out.push(x); } };
+  fix.forEach(add); if (kill) { kill.tur.forEach(add); kill.essiz.forEach(add); }
+  return out;
 }
