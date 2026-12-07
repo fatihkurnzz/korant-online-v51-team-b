@@ -29,13 +29,17 @@ if (typeof window !== 'undefined') window.DD_CAM = K; // test: durum ve kadraj o
 // Güvenli alan (NDC): üstte oyuncu kartı / hedef / boss çubuğu, altta yetenek çubuğu ve sağ alt düğmeler. Görünür
 // öğelerin kutularından ölçülür; ölçülemezse 880×406 telefondaki değerler.
 function measureSafe() {
-  const W = innerWidth, H = innerHeight;
+  // V51 B3 dikey (412×915): döndürülmüş kipte (html.rot, orient.js) ölçüler ve kutular mantıksal yatay eksene çevrilir;
+  // çevrilmezse güvenli alan yanlış eksenden ölçülüp kadraj yatay 915×412'dekinden dar kalıyordu. Yatayda kutu olduğu gibi kullanılır.
+  const rot = document.documentElement.classList.contains('rot'), iw = innerWidth;
+  const W = rot ? innerHeight : innerWidth, H = rot ? innerWidth : innerHeight;
+  const gbr = e => { const r = e.getBoundingClientRect(); return rot ? { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width } : r; };
   let top = 0.17 * H, bot = 0.72 * H;
-  const box = s => { const e = document.querySelector(s); if (!e || e.hidden || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
+  const box = s => { const e = document.querySelector(s); if (!e || e.hidden || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return null; const r = gbr(e); return r.width && r.height ? r : null; };
   // üst: savaş arayüzünün üst kenara yapışık görünür kutuları (oyuncu kartı, hedef, boss çubuğu, dalga); en çok %30
   for (const e of document.querySelectorAll('#battleUI > *')) {
     if (e.hidden || e.id === 'skills' || e.id === 'bwho') continue;
-    const r = e.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
+    const r = gbr(e); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
     if (r.top < H * 0.12 && r.bottom < H * 0.4 && r.width < W * 0.6) top = Math.max(top, Math.min(r.bottom, H * 0.3));
     // B3 O-1: boss can çubuğu (#bboss) üst ortada ama %12'nin altından başlar; kadraja girmezse kahramanın çubuğu onun altına
     // itilip (combat.js hudAyir) yüzünü örtüyordu. Görünürse üst sınır onun alt kenarıdır (en çok %34).
@@ -49,7 +53,7 @@ function measureSafe() {
   { const r = box('#skills'); if (r && r.top > H * 0.5) {
     let lim = r.top - Math.max(10, 0.035 * H);
     const w = document.getElementById('bwho');
-    if (w) { const wr = w.getBoundingClientRect(), b = parseFloat(getComputedStyle(w).bottom); const t = wr.height ? wr.top : b >= 0 ? H - b - 26 : NaN; if (t > H * 0.5) lim = Math.min(lim, t); }
+    if (w) { const wr = gbr(w), b = parseFloat(getComputedStyle(w).bottom); const t = wr.height ? wr.top : b >= 0 ? H - b - 26 : NaN; if (t > H * 0.5) lim = Math.min(lim, t); }
     bot = Math.max(Math.min(bot, r.top), Math.min(lim, r.top)); } }
   { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.86, r.top); else botR = bot; }
   const nd = y => 1 - 2 * y / H;

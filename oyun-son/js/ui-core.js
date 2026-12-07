@@ -39,7 +39,10 @@ const TOAST = { ms: 1600, gap: 8, freePct: 0.12 };
 let toastT;
 // Satırın alttan uzaklığı (px): savaşta yetenek çubuğunun, açık modal/pencerede kutunun alt kenarının içinde, ana ekranda dock'un üstünde
 function toastBottom() {
-  const vh = window.innerHeight, vis = el => el && el.getClientRects().length ? el.getBoundingClientRect() : null;
+  // V51 B3 dikey (412×915): döndürülmüş kipte (html.rot, orient.js) yükseklik ve kutular mantıksal yatay eksene çevrilir;
+  // çevrilmezse satır ana ekranda ekran dışına (bottom≈510px), pencere/modalda düğme ve başlıkların üstüne düşüyordu.
+  const rot = document.documentElement.classList.contains('rot'), iw = window.innerWidth, vh = rot ? iw : window.innerHeight;
+  const vis = el => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return rot ? { top: iw - r.right, bottom: iw - r.left, height: r.width } : r; };
   const bt = $('#battleUI:not([hidden])') && vis($('#skills'));
   if (bt && bt.height) return vh - bt.top + TOAST.gap;
   const box = (!modal.hidden && vis(modal.querySelector('.box, .frame') || modal.firstElementChild)) || (!win.hidden && vis(win.querySelector('.frame') || win.firstElementChild));

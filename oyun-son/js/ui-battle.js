@@ -347,24 +347,27 @@ new MutationObserver(() => {
   const ov = document.getElementById('overlay'), bui = document.getElementById('battleUI');
   const PAD = 4, gor = e => e.isConnected && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
   const kes = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-  const kutu = e => { const r = e.getBoundingClientRect(); return [r.left - PAD, r.top - PAD, r.right + PAD, r.bottom + PAD]; };
+  // V51 B3 dikey (412×915): döndürülmüş kipte (html.rot, orient.js) kutular mantıksal yatay eksene çevrilir; bant konumu
+  // (top/left) ve yazı parçaları mantıksal eksende olduğundan çevrilmezse çakışma denetimi yanlış eksende yapılıyordu.
+  const gbr = e => { const r = e.getBoundingClientRect(); if (!document.documentElement.classList.contains('rot')) return r; const iw = innerWidth; return { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width }; };
+  const kutu = e => { const r = gbr(e); return [r.left - PAD, r.top - PAD, r.right + PAD, r.bottom + PAD]; };
   // bandın yazı parçaları, bant kutusuna göre (dönüşüm/animasyondan bağımsız): [sol, üst, sağ, alt]
   const parcalar = bn => [...bn.children].filter(c => c.textContent.trim() && gor(c)).map(c => {
     let w = c.offsetWidth;
-    if (getComputedStyle(c).display === 'block') { const rg = document.createRange(); rg.selectNodeContents(c); w = Math.min(w, rg.getBoundingClientRect().width + 8); }
+    if (getComputedStyle(c).display === 'block') { const rg = document.createRange(); rg.selectNodeContents(c); w = Math.min(w, gbr(rg).width + 8); }
     const cx = c.offsetLeft + c.offsetWidth / 2; return [cx - w / 2, c.offsetTop, cx + w / 2, c.offsetTop + c.offsetHeight];
   });
   const engeller = bn => {
-    const L = [], vw = innerWidth, vh = innerHeight;
+    const rot = document.documentElement.classList.contains('rot'), L = [], vw = rot ? innerHeight : innerWidth, vh = rot ? innerWidth : innerHeight;
     for (const e of ov.children) {
       if (e === bn || !gor(e)) continue;
       if (e.classList.contains('hud') || e.classList.contains('bopen')) { const k = kutu(e); if (e.classList.contains('active')) { k[0] -= 24; k[2] += 24; k[1] -= 8; k[3] += 8; } L.push(k); } // sırası gelen (yürüyen) birime pay
-      else if (e.classList.contains('banner') && e.g2Yer) { const o = ov.getBoundingClientRect(); for (const p of parcalar(e)) L.push([o.left + e.g2Yer.x + p[0], o.top + e.g2Yer.y + p[1], o.left + e.g2Yer.x + p[2], o.top + e.g2Yer.y + p[3]]); }
+      else if (e.classList.contains('banner') && e.g2Yer) { const o = gbr(ov); for (const p of parcalar(e)) L.push([o.left + e.g2Yer.x + p[0], o.top + e.g2Yer.y + p[1], o.left + e.g2Yer.x + p[2], o.top + e.g2Yer.y + p[3]]); }
     }
     if (bui && !bui.hidden) for (const e of bui.children) {
       if (e.id === 'bvig' || !gor(e)) continue;
-      const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
-      if (r.width > vw * 0.6 || r.height > vh * 0.6) { for (const k of e.children) if (gor(k)) { const q = k.getBoundingClientRect(); if (q.width > 1 && q.width < vw * 0.6 && q.height < vh * 0.6) L.push(kutu(k)); } }
+      const r = gbr(e); if (r.width < 2 || r.height < 2) continue;
+      if (r.width > vw * 0.6 || r.height > vh * 0.6) { for (const k of e.children) if (gor(k)) { const q = gbr(k); if (q.width > 1 && q.width < vw * 0.6 && q.height < vh * 0.6) L.push(kutu(k)); } }
       else L.push(kutu(e));
     }
     return L;
@@ -372,7 +375,7 @@ new MutationObserver(() => {
   const carp = (P, o, x, y, E) => { let n = 0; for (const p of P) { const a = [o.left + x + p[0], o.top + y + p[1], o.left + x + p[2], o.top + y + p[3]]; for (const e of E) if (kes(a, e)) n += (Math.min(a[2], e[2]) - Math.max(a[0], e[0])) * (Math.min(a[3], e[3]) - Math.max(a[1], e[1])); } return n; };
   const yerlestir = (bn, zorla) => {
     const P = parcalar(bn); if (!P.length) return;
-    const o = ov.getBoundingClientRect(), E = engeller(bn);
+    const o = gbr(ov), E = engeller(bn);
     if (!zorla && bn.g2Yer && !carp(P, o, bn.g2Yer.x, bn.g2Yer.y, E)) return;
     // önerilen konum: CSS'teki top (yüzde) — inline değer yokken ölçülür
     if (bn.g2Oneri == null) bn.g2Oneri = bn.offsetTop;

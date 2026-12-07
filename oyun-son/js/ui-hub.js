@@ -217,16 +217,19 @@ function h21Yerlesim() {
   const L = [...hud.querySelectorAll('#blabels .blabel.s2y')].filter(el => el.getClientRects().length && posOf(el.dataset.id));
   if (!s2 || !L.length || !document.documentElement.classList.contains('h21') || getComputedStyle(s2).display === 'none' || st.content === 'none') { for (const el of L) el._h21 = null; return false; }
   const W = hud.clientWidth, ph = parseFloat(getComputedStyle(L[0], '::before').height) || 24, top = (parseFloat(st.height) || 0) + ph / 2 + 3, MAX = 48, GAP = 4;
-  const keep = [...hud.querySelectorAll('.s2hud > .s2-lr, #hud > .srail')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect());
+  // V51 B3 dikey (412×915): döndürülmüş kipte (html.rot) ekran kutuları mantıksal yatay eksene çevrilir (planNudges ile aynı);
+  // çevrilmezse levhalar ekranın altına (y≈850–990) itilip kayboluyordu. Yatayda kutu olduğu gibi kullanılır.
+  const R = e => { const r = e.getBoundingClientRect(), iw = innerWidth; return view.rot ? { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width } : r; };
+  const keep = [...hud.querySelectorAll('.s2hud > .s2-lr, #hud > .srail')].filter(e => e.getClientRects().length).map(R);
   const it = L.map(el => { const p = posOf(el.dataset.id); return { el, w: el.offsetWidth, x0: p.x, x: p.x, y: Math.max(p.y, top) }; });
   const sinir = t => { t.x = Math.min(Math.max(t.x, t.x0 - MAX, t.w / 2 + GAP), t.x0 + MAX, W - t.w / 2 - GAP);
     for (const k of keep) if (t.y + ph / 2 > k.top && t.y - ph / 2 < k.bottom && t.x - t.w / 2 < k.right + GAP) t.x = k.right + GAP + t.w / 2; };
   // B3: sağ üst kaynak/saat/sunucu kutularının altında kalan levha (Klan Obası "Hisar") kutuların altına iner
-  const res = hud.querySelector('.s2hud > .s2-res')?.getBoundingClientRect();
+  const resEl = hud.querySelector('.s2hud > .s2-res'), res = resEl && R(resEl);
   if (res && res.width) for (const t of it) if (t.x + t.w / 2 > res.left - GAP && t.y - ph / 2 < res.bottom + GAP) t.y = res.bottom + GAP + ph / 2;
   // B3 tur 3: dokunma kutusu (levha düğmesi, 44 px; levha ortası = t.y) saat/sunucu kutularına ve sohbet sekmelerine binmesin; komşu levhalar
   // görünür levha (ph) değil dokunma kutusu yüksekliği (HH) kadar ayrılır: yatay itme pahalıysa dikeyde az aralanır
-  const kr = s => [...document.querySelectorAll(s)].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).filter(k => k.width && k.height);
+  const kr = s => [...document.querySelectorAll(s)].filter(e => e.getClientRects().length).map(R).filter(k => k.width && k.height);
   const HH = Math.max(ph + 2, ...L.map(el => el.offsetHeight + 1)), ust = kr('#hud > .s2hud :is(.s2-caps > *, .s2-hv > *, .s2-prem)'), sohbet = kr('#chatbar :is(.cb-tabs > button, .cb-msgs)');
   const kutu = t => { for (const k of ust) if (t.x + t.w / 2 > k.left && t.x - t.w / 2 < k.right && t.y - HH / 2 < k.bottom && t.y > k.top) t.y = k.bottom + HH / 2;
     for (const k of sohbet) if (t.x + t.w / 2 > k.left && t.x - t.w / 2 < k.right && t.y + HH / 2 > k.top && t.y < k.bottom) t.y = k.top - HH / 2; };
