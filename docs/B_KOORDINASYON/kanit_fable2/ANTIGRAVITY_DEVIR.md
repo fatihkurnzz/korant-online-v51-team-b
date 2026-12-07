@@ -16,8 +16,8 @@ Bu kayıt geliştirici kaydıdır; bağımsız kabul değildir. Gizli holdout ku
 ## 2. Opus'ta SÜREN koşular (kesilmeyecek)
 | Koşu | Durum (07.12 ~10:00 UTC) | Checkpoint | Komut (kaldığı yerden; tamamlanmış seviye atlanır) |
 |---|---|---|---|
-| Tur 4 tam matris, T2 kökü, `OLCUM=1 NT=25 N=1`, OFF 760M, 54 seviye | 26/54 seviye tamam | `kalibrasyon/tur4/checkpoint/m760/` (L*.json.gz, `HAM_SHA256SUMS`, açık hâl `JSON_SHA256SUMS`) | `python3 tools/denge/b2_tarama.py <P>/m760 --tur r29 --seviye 12-65 --off 760000000 --n 1 --nt 25 --jobs 4 --varyant t2=TABLO=<T2.js>` (önce checkpoint'i `<P>/m760/r29_t2/` altına gunzip) |
-| Tur 4 artımlı z turları (matris bitince kendiliğinden) | bekliyor | `<P>/z/tur<k>/bitti.json`, `turlar.json` | `python3 tools/denge/b2_z_turlari.py <P>/z --t0 <T2.js> --m0 <P>/m760/r29_t2 --off 760000000 --tur 8 --jobs 4` |
+| Tur 4 tam matris, T2 kökü, `OLCUM=1 NT=25 N=1`, OFF 760M, 54 seviye | 54/54 TAMAM (10:27); T2 V×V sert hücre 446 | `kalibrasyon/tur4/checkpoint/m760/` (L*.json.gz, `HAM_SHA256SUMS`, açık hâl `JSON_SHA256SUMS`) | `python3 tools/denge/b2_tarama.py <P>/m760 --tur r29 --seviye 12-65 --off 760000000 --n 1 --nt 25 --jobs 4 --varyant t2=TABLO=<T2.js>` (önce checkpoint'i `<P>/m760/r29_t2/` altına gunzip) |
+| Tur 4 artımlı z turları (matris bitince kendiliğinden) | tur 1 sürüyor (3.168 hücre) | `<P>/z/tur<k>/bitti.json`, `turlar.json` | `python3 tools/denge/b2_z_turlari.py <P>/z --t0 <T2.js> --m0 <P>/m760/r29_t2 --off 760000000 --tur 8 --jobs 4` |
 | Sonra: R29 650M ve 670M (`--nt 10 --n 200`), R28 660M (`--n 200`) Tur 4 tablosuyla | sırada | `<P>/r29_650`, `<P>/r29_670`, `<P>/r28_660` | `python3 tools/denge/b2_tarama.py <dizin> --tur r29 --seviye 12-65 --off 650000000 --nt 10 --jobs 4 --varyant "t4=TABLO=<T4.js>"` (670M aynı; R28: `--tur r28 --off 660000000`) |
 
 Geliştirici tohumları: 760M (Tur 4 inceltme, yeni) · 650M/670M (R29 doğrulama) · 660M (R28). Tümü açık geliştirici tohumu (300M–899M);
