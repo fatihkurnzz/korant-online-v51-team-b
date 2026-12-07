@@ -1,4 +1,142 @@
-# B3 devam kaydı — Batu (P5 sonrası tek B entegratörü) — 06.12.2026
+# B3 devam kaydı — Batu (P5 sonrası tek B entegratörü) — 07.12.2026
+
+Dal: `team-b/batu-devam` (taban `4aa1993`), HEAD `a6fab73`. Yetki ve Checkpoint 0: `BATU_DEVIR_MAKBUZU.md`. Bu bölüm Tur 5 sonrası güncel durumdur; altta Batu'nun Tur 3/4 ara kaydı ve Fable 1 devir kaydı tarihsel olarak durur.
+
+**B3 AÇIK — kabul VERİLMEDİ.** Puanlar bağımsız puanlayıcının geliştirici ara değerlendirmesidir; P8 bağımsız nihai kabulü değildir. Grafik bağımlı ekranlar V15 gelene kadar açık kalır.
+
+## Durum (puan JSON'larından yeniden hesaplandı)
+
+| Tur | Kaynak | Ortalama | ≥85 | ≥90 | Zorunlu ret (ekran) | ≥85 ve retsiz | Kusur (yerleşim / grafik) |
+|---|---|---|---|---|---|---|---|
+| 2 | `kanit_fable/b3/tur2_puan.json` | 78,71 | 21 | 2 | 28 | 19 | 652 / 144 |
+| 3 | `tur3_puan.json` (`d40f544`) | 82,35 | 43 | 6 | 25 | 39 | 400 / 166 |
+| 4 | `tur4_puan.json` (`9d49fad`) | 83,94 | 58 | 14 | 12 | 58 | 387 / 163 |
+| 5 | `tur5_puan.json` (**commit edilmedi**: çalışma ağacında izlenmeyen dosya) | 84,29 | 55 | 12 | 3 | 55 | 378 / 170 |
+
+Tur 5 ≥90 (12): Baskent_Ana_Ekran_HUD E 94, Ogretici_Orman E/K 94, Han K 92, Ortak_Sunucu_Secimi 92, Promosyon_Kodu E/K 92, Karaborsa E/K 90, Kral_Otagi K 90, Sohbet E/K 90.
+
+| Aşama | SHA | Sonuç |
+|---|---|---|
+| Checkpoint 0 | `e6646e2`, `9ba4d57` | tamam |
+| Tur 3 | `20a7bd8` → `9e673bb`, `ab86fc0` → paket `4c570dc` → puan `d40f544` | bkz. tablo |
+| V15 taslağı | `7215968` | Tur 5 sonrası DONDURULDU (bu belgeyle aynı değişiklik setinde; commit henüz atılmadı) |
+| Tur 4 | ortak katman `67cfb19` → gruplar `7aa5184` → entegrasyon `3873892` → paket `c677ef3` → B2 istekleri `3c4520e` → puan `9d49fad` | bkz. tablo |
+| Tur 5 | gruplar `07a012a` → entegrasyon `c4cfc18` → paket `a6fab73` (kaynak karması `d18951a2…`) | regresyon RC=0 (depo dışı `t5_kabul` özeti); 4 × 55 TR + 4 × 55 EN çekim ERR 0; 108 çift; puan JSON'u commit bekliyor |
+
+## Tur 5 sonrası açık zorunlu retler (3)
+
+| Ekran | Puan | Ret | Durum |
+|---|---|---|---|
+| Karakter_Ustalik_Elentha (P35-041) | 68 | yanlış oyun durumu (Ustalık sekmesi yok); 44 px altı dokunma (kuşam yuvası, nitelik +, çanta, süzgeç); 667'de nitelik listesi ve rozetler kesik | Kullanıcı kararı U-1; **dokunulmadı** |
+| Karakter_Ustalik_Kragmir (P35-042) | 63 | aynı üç ret | Kullanıcı kararı U-1; **dokunulmadı** |
+| Kristal_Nobeti_Kragmir (P35-050) | 71 | 667×375'te olay bandı ("LAV YÜREK GELDİ") varken alt içerik kesik: sol listede "dalgaların %10'u", "Sıradaki nöbet" kutusunda "04:00" yarım. Bantsız ek çekimde aynı kombinasyon tam (Tur 5 kabul özeti). | Düzeltme sürüyor. **DURUM: Batu güncelleyecek** (sonuç, SHA ve kanıt bu satıra eklenecek) |
+
+Tur 4'te kapanan retler Tur 5 kabul taramasında 667'de yeniden görülmedi: Basarimlar_Koleksiyon, Diyarin_Hali, Karakter_Olusturma, PVE_Dunya_Baskini, Savas_Ici_Minimum_HUD (can çubuğu/rozet çakışması). Ortak_Yukleme'nin Tur 4 reti (arma benzerliği) Tur 5'te not olarak kaldı, puan düşülmedi (bkz. V15 §6 K-11).
+
+## 85 altı ekranlar (Tur 5; 53 ekran) ve neden sınıfı
+
+G = grafik düşüm toplamı, Y = yerleşim düşüm toplamı (`tur5_puan.json`). Sınıf: **V15** (grafik; satır no `V15_IHTIYAC_LISTESI.md`), **B2** (`ORTAK_DOSYA_ISTEKLERI.md` O-5…O-10), **kullanıcı** (V15 §6 K-x), **yerleşim** (B3'te kalan düzen işi).
+
+| Ekran | Puan | G | Y | V15 | B2 / kullanıcı / not |
+|---|---|---|---|---|---|
+| Karakter_Ustalik_Kragmir | 63 | 7 | 30 | — | kullanıcı K-1/U-1 (3 zorunlu ret) |
+| Karakter_Ustalik_Elentha | 68 | 2 | 30 | — | kullanıcı K-1/U-1 (3 zorunlu ret) |
+| Yetenekler_Agac_Elentha | 69 | 10 | 21 | V15-12 | yerleşim + grafik |
+| Yetenekler_Agac_Kragmir | 69 | 10 | 21 | V15-12 | yerleşim + grafik |
+| Kristal_Nobeti_Kragmir | 71 | 5 | 24 | V15-09 | yerleşim: 667 olay bandıyla alt içerik kesik (zorunlu ret, −10) |
+| Savas_Oncesi_VS_Kragmir | 77 | 9 | 14 | V15-03, -05 | B2 O-9 (Olası Ganimet, −5); kullanıcı K-3 (Thrak teni, −2) |
+| Meydan_Dovus_Elentha | 78 | 15 | 7 | V15-03 | grafik ağırlıklı |
+| Bagimsiz_Canta_Elentha | 79 | 5 | 16 | V15-04 | yerleşim + grafik |
+| Bagimsiz_Canta_Kragmir | 79 | 5 | 16 | V15-04 | yerleşim + grafik |
+| Kader_Carki_Elentha | 79 | 5 | 16 | V15-02 | kullanıcı K-7 (Çarkı Çevir, −5) |
+| Kader_Carki_Kragmir | 79 | 5 | 16 | V15-02 | kullanıcı K-7 (Çarkı Çevir, −5) |
+| Klan_Elentha | 79 | 12 | 9 | V15-11 | grafik ağırlıklı (Tur 5'te dokunulmadı; T4 87) |
+| Oyuncu_Pazari_Kragmir | 79 | 7 | 14 | V15-04 | yerleşim + grafik |
+| Savas_Oncesi_VS_Elentha | 79 | 7 | 14 | V15-03, -05 | B2 O-9 (Olası Ganimet, −5) |
+| Basarimlar_Koleksiyon_Kragmir | 80 | 5 | 15 | V15-16 | yerleşim + grafik |
+| Diyar_Haritasi_Elentha | 80 | 7 | 13 | V15-22; EK-A B-20 | yerleşim + grafik |
+| Karakter_Olusturma_Kragmir | 80 | 7 | 13 | V15-05, -03 | yerleşim + grafik |
+| Posta_Kragmir | 80 | 2 | 18 | V15-04 | B2: "SİL" (−5); sunucuda `mail.delete` yok (G3 Tur 5), O listesinde kayıtlı değil |
+| Yemin_Pazari_HUD_Kragmir | 80 | 7 | 13 | V15-07, -03 | yerleşim + grafik (Tur 5'te dokunulmadı; T4 87) |
+| Iksirci_Maelis_Elentha | 81 | 12 | 7 | V15-10 | grafik ağırlıklı |
+| Iksirci_Maelis_Kragmir | 81 | 12 | 7 | V15-10 | grafik ağırlıklı |
+| Klan_Kragmir | 81 | 10 | 9 | V15-11 | grafik ağırlıklı (dokunulmadı; T4 86) |
+| Kristal_Nobeti_Elentha | 81 | 5 | 14 | V15-09 | yerleşim + grafik |
+| Oyuncu_Pazari_Elentha | 81 | 5 | 14 | V15-04 | yerleşim + grafik |
+| PVE_Zindanlar_Elentha | 81 | 5 | 14 | V15-08 | B2 O-9 (Muhtemel Ganimetler, −5) |
+| PVE_Zindanlar_Kragmir | 81 | 5 | 14 | V15-08 | B2 O-9 (Muhtemel Ganimetler, −5) |
+| Basarimlar_Koleksiyon_Elentha | 82 | 5 | 13 | V15-16 | yerleşim + grafik |
+| Bildirimler_Kragmir | 82 | 2 | 16 | V15-21 | yerleşim (dokunulmadı; T4 85) |
+| Buyuk_Ors_Elentha | 82 | 7 | 11 | V15-04, -13 | kullanıcı K-5/K-6 (Örs adı −2, kip sekmeleri −5) |
+| Buyuk_Ors_Kragmir | 82 | 7 | 11 | V15-04, -13 | kullanıcı K-5/K-6 (−2, −5) |
+| Cevrimici_Oduller_Elentha | 82 | 9 | 9 | V15-05, -06; EK-A | yerleşim + grafik |
+| Cevrimici_Oduller_Kragmir | 82 | 9 | 9 | V15-05, -27; EK-A | yerleşim + grafik |
+| Diyar_Haritasi_Kragmir | 82 | 5 | 13 | EK-A B-20 | yerleşim + grafik |
+| Diyarin_Hali_Kragmir | 82 | 12 | 6 | V15-14, -01 | grafik ağırlıklı |
+| Karakter_Secme_Kragmir | 82 | 9 | 9 | V15-23; EK-A A11 | kullanıcı K-3 (ork teni, −2) |
+| PVE_Bolgeler_Elentha | 82 | 7 | 11 | V15-08 | kullanıcı K-5 ("KAPI" adı, −5 kusurun parçası) |
+| PVE_Bolgeler_Kragmir | 82 | 7 | 11 | V15-08 | kullanıcı K-5 |
+| PVE_Dunya_Baskini_Elentha | 82 | 10 | 8 | V15-09, -02 | grafik ağırlıklı |
+| PVE_Dunya_Baskini_Kragmir | 82 | 10 | 8 | V15-09, -02 | grafik ağırlıklı |
+| Posta_Elentha | 82 | 2 | 16 | V15-04 | B2: "SİL" (−5), yukarıdaki gibi |
+| Yemin_Pazari_HUD_Elentha | 82 | 5 | 13 | V15-07 | yerleşim + grafik (dokunulmadı; T4 92) |
+| Meydan_Dovus_Kragmir | 83 | 10 | 7 | V15-03 | grafik ağırlıklı |
+| Ahir_Ic_Mekan_Elentha | 84 | 7 | 9 | V15-26; EK-B | kullanıcı K-8 (Binekler/Yoldaşlar, −5) |
+| Ansiklopedi_Rehber_Kragmir | 84 | 2 | 14 | V15-01 | yerleşim |
+| Ayarlar_Grafik_Onizleme_Elentha | 84 | 7 | 9 | V15-01, -06 | yerleşim + grafik |
+| Ayarlar_Grafik_Onizleme_Kragmir | 84 | 7 | 9 | V15-01, -06 | yerleşim + grafik |
+| Bildirimler_Elentha | 84 | 2 | 14 | V15-21 | yerleşim (dokunulmadı; T4 85) |
+| Diyarin_Hali_Elentha | 84 | 10 | 6 | V15-14, -01 | grafik ağırlıklı |
+| Karakter_Olusturma_Elentha | 84 | 5 | 11 | V15-05 | yerleşim + grafik |
+| Karakter_Secme_Elentha | 84 | 7 | 9 | V15-23; EK-A A11 | yerleşim + grafik |
+| Maden_Kragmir | 84 | 2 | 14 | V15-28 | yerleşim |
+| Ortak_Yukleme | 84 | 12 | 4 | V15-20 | grafik ağırlıklı; kullanıcı K-11 (arma notu, puan düşülmedi) |
+| Savas_Ici_Minimum_HUD_Kragmir | 84 | 4 | 12 | V15-29 | B2 O-5/O-6 (birim ölçeği −5, konum/can çubuğu −5); kullanıcı K-3 (−2) |
+
+B2 bağımlılıkları (Opus'tan bekleniyor, hepsi AÇIK): O-5 boss konum/ölçek, O-6 birim ölçeği ≈1,6×, O-7 dalga arası düşman kartı (`#btgt`), O-8 açılış kartı sırası, O-9 VS/zindan "Olası Ganimet" verisi, O-10 Kurtadam boss sprite'ı (doğrulanmadı). Posta "SİL" için B2 isteği henüz O listesine yazılmadı.
+
+## Açık FAIL / BLOCKED
+- **BLOCKED — Drive:** özgün 108 P35 (1536×864) ve V13/V14 klasörüne erişim yok (`BATU_DEVIR_MAKBUZU.md` §5). Referans yalnız küçültülmüş çiftler (`devir/cift2`, depo dışı `t3_kabul/ref`); özgüne bağlı nihai kabul yapılamaz.
+- **Dikey 412×915:** düzen sıkışık, döndürme/çevirme ipucu yok (Tur 3 kabulünde görüldü; Tur 4/5'te yeniden çekilmedi → güncel durumu doğrulanmadı).
+- **Ses/animasyon/efekt** gerçek 1× A/V denetimi (115 bulgu) YAPILMADI.
+- **21 tarihsel çekim ve 17 doğru durum listesi** YAPILMADI.
+- **Arşivsiz ağaçta özgün bayt eşitliği ölçülemez** (`dosya_siniri` `arsivle_bayt_esit=0`; PASS sayılmaz).
+- **44×44:** paketlenmiş oyunda 55 ekran × 2 ölçü × 2 halk; tek ihlal Karakter_Ustalik (`kxSlot` 38×37 / 34×33, `kx-plus` 42×22 / 41×22, `kxPick` 50×39, `kxF` 36×44) — Tur 4 ile aynı (Tur 5 kabul `dokunma/OZET.md`).
+- **EN kalanları (Tur 5 kabul özeti + `en_notlar.txt` + `entegrasyon_tur5` §3):**
+  - Kesilmeler: PVE_Zindanlar 880 şeritte "HUNTER EXPEDITI(ON)", 667 kartta "HUNTER EXPEDIT…" (YENİ, yapı değişikliğiyle); Başarımlar 880 başlık sağı "20/119 TIER…" plakanın altına biniyor (YENİ, küçük); PVE_Bolgeler 667 "VAHRAN PLAIN · Lv. 1-20 · 75/…" ve "Crimson Spring Fi…"; Ansiklopedi 880 "146 CREATURE · 1,247 I…" (tekil/çoğul da eksik); Tas_Yemini "Superior Race: Elentha · 75" (denetim kesik işaretledi).
+  - Başkent HUD Kragmir 667 EN'de 44 px ihlali: "King's Pavilion" 81×41, "Inn" 48×41 (uzun EN etiketleri komşunun üstünü örtüyor; TR'de boş). Kader Çarkı 880 EN "WHEEL OF FATE" plakası parça çipine biniyor. Vahran 667 EN başlık sütun kenarına dayanıyor (kesik değil).
+  - Türkçe kalan: Otağ aday sözleri (içerik), "Ak Kuleler salutes you.", "Kragmir Dağ Salonları", "Yakut" para adı; Sunucu Seçimi panel görselindeki gömülü başlıklar (V15-31). Korunan terimler Akçe/Otağ/Başbuğ/Demirdiş kullanıcı kararı (V15 §6 K-10). Ayarlar'da "×1,25" ondalık virgül.
+- **TR küçük kalan:** Bagimsiz_Canta 667 detayda 4. stat satırı ▾ altında yarım (kaydırma; Tur 4'te de vardı).
+- **Bilinen durum farkları (hata değil, kabul taraması):** Ortak_Yukleme %100 (ref %78), Ayarlar Otomatik/En Düşük (ref Yüksek), Çevrimiçi ilk sandık sayaçta (ref AL), Karakter_Seçme Sv. 1 (ref Sv. 53), Sohbet Çevrimiçi sütunu yok (U-2), Savaş HUD Dalga 2/3 Küçük Bandikut (ref Dalga 1/3 Kül Şövalyesi).
+- **Ölçüm notu — bağımsız puanlayıcı gürültüsü:** Tur 5'te grup raporlarına göre TR'de dokunulmayan ekranlarda T4→T5 farkı tipik olarak ±3, en çok −8/−10. Örnekler (`tur4_puan.json` ↔ `tur5_puan.json`): Klan_Elentha 87→79 (−8), Klan_Kragmir 86→81 (−5), Yemin_Pazari_HUD_Elentha 92→82 (−10), Yemin_Pazari_HUD_Kragmir 87→80 (−7), Balik_Tut E/K 90→87, Tas_Yemini E/K 89→86, Vahran_Destani E/K 89→86, Saman_Yashka E/K 89→86 (−3); yukarı yönde Ogretici_Orman E/K 91→94, Sohbet E/K 87→90 (+3), Ortak_Yukleme 79→84 (+5). Bütün ekranlarda T4→T5 farkı −10…+12. "Dokunulmadı" grup beyanıdır; Tur 5 entegrasyonunun ortak dosya değişikliklerinin (ör. `b3-fable.css` §7 yalnız EN) bu ekranların TR görünümünü etkilemediği ayrıca doğrulanmadı. Bu yüzden ±3–8 bandındaki tek tur farkları tek başına iyileşme/gerileme kanıtı sayılmaz.
+
+## Kanıt
+- **Depoda:** `kanit_fable/b3/tur3/` (talimat, grup raporları, taban, kabul özeti), `tur4/` (talimat, `ortak_katman_OZET.md`, grup raporları, `kabul/OZET.md`, `kabul/dokunma_OZET.md`, `kabul/regresyon_tam.log`, `kabul/PUANLAMA_EK_TUR4.md`), `tur5/` (`TALIMAT_TUR5_BATU.md`, `raporlar/g1..g5_tur5_RAPOR.md`, `raporlar/entegrasyon_tur5_RAPOR.md`), `tur2_puan.json`, `tur3_puan.json`, `tur4_puan.json`, `tur5_puan.json` (izlenmeyen), `V15_IHTIYAC_LISTESI.md`, `DEVIR_MANIFEST_SHA256.csv`.
+- **Depo DIŞI** (büyük ham görüntüler; kamuya açık depoya konmadı; oturum scratchpad'i `/tmp/claude-0/s/353143847047/scratchpad/b3/`): `t4_kabul/`, `t5_kabul/` (`OZET.md`, `en_notlar.txt`, `dokunma/OZET.md`, `cek/`, `cek_en/`, `cek_kristal/`, `cift5/`, `tarama/`, `tarama_en/`, `hud_kirp/`), grup kanıtları `g1..g5/t5/`, entegrasyon `ent5/`. Tur 5 kabul özeti henüz depoya kopyalanmadı. **Yetkili özel teslim yeri tanımlı değil → açık.** Scratchpad oturum sonunda silinebilir.
+
+## Komutlar
+```
+export NODE_PATH=/opt/korant-tools/node_modules:/usr/local/lib/node_modules_global
+node tools/paket/paketle.mjs && node test/statik/paket_taze.mjs oyun-son
+env -u DATABASE_URL PORT=8795 bash test/calistir.sh tarayici        # DATABASE_URL verilmez; PG'yi betik kurar
+python3 -m http.server 8781 -d oyun-son &
+PORT=8781 [DIL=en] [YALNIZ=<Ekran>] [OLCE="$(cat docs/B_KOORDINASYON/kanit_fable/b3/devir/araclar/olce.js)"] node tools/p35/b3_cek.js <sancak|ocak> <çıktı> 880x406,667x375
+python3 tools/p35/b3_cift.py <ref kökü> <çekim> <çıktı>
+node test/dil/en_kaynak.mjs oyun-son                                  # EN çevrilmemiş dizgi denetimi (Tur 5 sonu: cevrilmemis 0)
+```
+
+## Kaldığım yer
+1. Son ret düzeltmesi: Kristal_Nobeti_Kragmir 667 olay bandı + alt içerik (sürüyor; Batu güncelleyecek).
+2. Paket (`node tools/paket/paketle.mjs` + `paket_taze`).
+3. Regresyon (`bash test/calistir.sh tarayici`).
+4. Hedefli doğrulama: Kristal_Nobeti iki halk × 880/667, bantlı ve bantsız; Tur 5'te iyi olan ekranlarda bozulma olmadığı.
+5. B3 geliştirici ara SHA raporu (+ `tur5_puan.json`, Tur 5 kabul özeti ve bu iki belgenin commit'i).
+
+B3 AÇIK kalır: P8 nihai kabul değildir; bu, geliştirici ara değerlendirmesidir. V15 grafikleri (`V15_IHTIYAC_LISTESI.md`, 31 satır) GPT/Gemini'den gelince entegre edilip yeniden puanlanır; kullanıcı kararları (U-1 ve V15 §6 K-1…K-12) açık.
+
+---
+
+# TARİHSEL — Batu Tur 3/4 ara kaydı (06.12.2026)
 
 Dal: `team-b/batu-devam` (taban `4aa1993`). Yetki ve Checkpoint 0: `BATU_DEVIR_MAKBUZU.md`. Aşağıdaki "Fable 1" bölümü tarihsel devir kaydıdır.
 

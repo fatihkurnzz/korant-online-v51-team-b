@@ -1,0 +1,5886 @@
+[
+ {
+  "ad": "Ahir_Ic_Mekan_Elentha",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki Binekler/Yoldaşlar sekmeleri yok; binek ve yoldaşlar tek listede karışık, ayrım hiyerarşisi kayıp.",
+    "oneri": "Liste üstüne iki sekme (Binekler/Yoldaşlar) ekle, liste filtrelensin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "AHIR başlığı sol üstte küçük; referanstaki merkezi başlık plakası yok.",
+    "oneri": "Başlığı ortak kit başlık plakasıyla pencere üst ortasına al."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Ahır sahnesi soğuk/gri ışıkta; referanstaki sıcak güneşli ahır atmosferi yok.",
+    "istenen_grafik": "1760x812 opak",
+    "boyut": "Elentha",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Liste küçük resimleri ~60px, karanlık ve detaysız; referanstaki geniş önizleme kartları yok.",
+    "istenen_grafik": "280x160 opak, her binek/yoldaş için",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Açılmadı' rozet yazısı küçük ve düşük kontrastlı.",
+    "oneri": "Rozet yazısını 12px+ ve daha açık renk yap."
+   }
+  ],
+  "ozet": "Düzen sağlam ve 667'de taşma yok; sekme ayrımı ve başlık plakası eksik. Sahne ışığı referanstan soğuk.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ahir_Ic_Mekan_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki Binekler/Yoldaşlar sekmeleri yok; binek ve yoldaşlar tek listede karışık, ayrım hiyerarşisi kayıp.",
+    "oneri": "Liste üstüne iki sekme (Binekler/Yoldaşlar) ekle, liste filtrelensin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "AHIR başlığı sol üstte küçük; referanstaki merkezi başlık plakası yok.",
+    "oneri": "Başlığı ortak kit başlık plakasıyla pencere üst ortasına al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Yoldaş portresi sağda yakın kadraj, zemini kesik; referanstaki tam boy sahne yok.",
+    "oneri": "Portreyi biraz küçültüp tam boy göster."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Liste küçük resimleri ~60px, karanlık ve detaysız; referanstaki geniş önizleme kartları yok.",
+    "istenen_grafik": "280x160 opak, her binek/yoldaş için",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Açılmadı' rozet yazısı küçük ve düşük kontrastlı.",
+    "oneri": "Rozet yazısını 12px+ ve daha açık renk yap."
+   }
+  ],
+  "ozet": "Düzen sağlam ve 667'de taşma yok; sekme ayrımı ve başlık plakası eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ansiklopedi_Rehber_Elentha",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Sol bölüm listesi ve sağ metin alt kenarda solma ile kesiliyor; 667'de 6 bölümden yalnız 4'ü görünüyor, kaydırma göstergesi yok.",
+    "oneri": "Liste/metin için görünür kaydırma çubuğu veya 'daha fazla' oku ekle; menü öğe yüksekliğini 667'de azalt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referanstaki pencere çevresinde görünen mekan (saray salonu / ateşli şehir) neredeyse hiç görünmüyor.",
+    "oneri": "Pencereye kenar payı ver (ör. %6-8) ki arka plan sahnesi çerçevenin çevresinde okunsun."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Üstte dişli dış çerçeve + iç başlık şeridi üst üste binerek kalabalık, çift çerçeve hissi.",
+    "oneri": "Dış çerçeveyle başlık şeridini birleştir, tek çerçeve kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sol menü etiketleri referansa göre belirgin küçük (~11-12px); hiyerarşi zayıf.",
+    "oneri": "Menü etiket boyutunu 14-15px'e çıkar."
+   }
+  ],
+  "ozet": "Doğru ekran, kit tutarlı; tam ekran pencere sahneyi örtüyor ve listeler kaydırma ipucu olmadan kesiliyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ansiklopedi_Rehber_Kragmir",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 13,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Sol bölüm listesi ve sağ metin alt kenarda solma ile kesiliyor; 667'de 6 bölümden yalnız 4'ü görünüyor, kaydırma göstergesi yok.",
+    "oneri": "Liste/metin için görünür kaydırma çubuğu veya 'daha fazla' oku ekle; menü öğe yüksekliğini 667'de azalt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referanstaki pencere çevresinde görünen mekan (saray salonu / ateşli şehir) neredeyse hiç görünmüyor.",
+    "oneri": "Pencereye kenar payı ver (ör. %6-8) ki arka plan sahnesi çerçevenin çevresinde okunsun."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Üstte dişli dış çerçeve + iç başlık şeridi üst üste binerek kalabalık, çift çerçeve hissi.",
+    "oneri": "Dış çerçeveyle başlık şeridini birleştir, tek çerçeve kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sol menü etiketleri referansa göre belirgin küçük (~11-12px); hiyerarşi zayıf.",
+    "oneri": "Menü etiket boyutunu 14-15px'e çıkar."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Görünen arka plan koyu kaya; referanstaki lav ışıklı ork şehri hissi yok.",
+    "istenen_grafik": "Kragmir başkent arka planı için pencere arkasında görünecek ateşli şehir/kale kenar bölgeleri içeren arka plan",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Kırmızı kimlik doğru; pencere tüm ekranı örtüyor, Kragmir şehir atmosferi kayıp, liste kesik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Arkadaslar_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol dikey sekme sütununun altında büyük boş alan; boş durum kartı sağda yalnız kalıyor.",
+    "oneri": "Sol sütunu içerik yüksekliğine göre daraltın veya alt kısma 'Oyuncu ara/ekle' gibi eylem yerleştirin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki aydınlık mavi-altın Başkent saray/meydan iç-dış mekânı (sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Boş durum kartı düz dikdörtgen; referanstaki süslü kartuş/kalkan biçimli çerçeve yok.",
+    "istenen_grafik": "Boş durum için süslü kartuş çerçevesi (9-dilim)",
+    "boyut": "~520x260, 9-slice, şeffaf",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt etiketleri ('Son görülme', 'Engel listesi') ve 'SUNUCU: ARES' çok küçük, 667'de zor okunuyor.",
+    "oneri": "Alt etiketleri en az 11px yapın."
+   }
+  ],
+  "ozet": "Doğru ekran, kesilme yok; tam ekran pencere sahneyi kapatıyor ve sol sütun boş.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Arkadaslar_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol dikey sekme sütununun altında büyük boş alan; boş durum kartı sağda yalnız kalıyor.",
+    "oneri": "Sol sütunu içerik yüksekliğine göre daraltın veya alt kısma 'Oyuncu ara/ekle' gibi eylem yerleştirin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki kızıl lav ışıklı demir kale/meydan (kızıl sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Boş durum kartı düz dikdörtgen; referanstaki süslü kartuş/kalkan biçimli çerçeve yok.",
+    "istenen_grafik": "Boş durum için süslü kartuş çerçevesi (9-dilim)",
+    "boyut": "~520x260, 9-slice, şeffaf",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt etiketleri ('Son görülme', 'Engel listesi') ve 'SUNUCU: ARES' çok küçük, 667'de zor okunuyor.",
+    "oneri": "Alt etiketleri en az 11px yapın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Başlık şeridi ve iç panel nötr gri/lacivert; referanstaki kızıl başlık bandı zayıf.",
+    "oneri": "Başlık bandı ve aktif sekme vurgusunu kızıl tona çekin."
+   }
+  ],
+  "ozet": "Doğru ekran, kesilme yok; tam ekran pencere sahneyi kapatıyor ve sol sütun boş.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ayarlar_Grafik_Onizleme_Elentha",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 8,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Kademe açıklamaları 2-3 satıra sarılan küçük (~9-10px) yoğun metin; referanstaki tek satırlık okunaklı alt başlık hiyerarşisi kayboluyor (667'de daha da sıkışık).",
+    "oneri": "Açıklamaları tek satıra kısalt, alt metni 12px+ yap; ayrıntıyı önizleme paneline taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'AYARLAR' başlık plakası ve başlık yazısı referansa göre küçük, ağırlığı zayıf.",
+    "oneri": "Başlık plakasını ve yazı boyutunu büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere arkasında halkın başkent sahnesi (mavi-altın saray içi) yok; jenerik dağ/orman/kaya zemini görünüyor.",
+    "istenen_grafik": "Elentha başkent iç/dış mekan arka plan resmi (pencere arkası, kenarlarda görünür)",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Seçenek kartları arasında boşluk çok az, liste sıkışık.",
+    "oneri": "Kartlar arası 4-6px boşluk ver, yükseklikleri eşitle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Üst çerçeve şeridi tekrarlayan süslerle ağır; referanstaki tek merkezi amblemli tepelik hissi yok.",
+    "istenen_grafik": "Pencere üst tepelik (merkezi halk amblemli) süsü",
+    "boyut": "~900x90 şeffaf PNG",
+    "halk": "Elentha"
+   }
+  ],
+  "ozet": "Düzen ve işlev doğru, 667'de kesilme yok; küçük yoğun açıklama metni ve halk sahnesinin görünmemesi 85 eşiğinin altında tutuyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ayarlar_Grafik_Onizleme_Kragmir",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 8,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Kademe açıklamaları 2-3 satıra sarılan küçük (~9-10px) yoğun metin; referanstaki tek satırlık okunaklı alt başlık hiyerarşisi kayboluyor (667'de daha da sıkışık).",
+    "oneri": "Açıklamaları tek satıra kısalt, alt metni 12px+ yap; ayrıntıyı önizleme paneline taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'AYARLAR' başlık plakası ve başlık yazısı referansa göre küçük, ağırlığı zayıf.",
+    "oneri": "Başlık plakasını ve yazı boyutunu büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere arkasında halkın başkent sahnesi (lavlı ocak şehri) yok; jenerik dağ/orman/kaya zemini görünüyor.",
+    "istenen_grafik": "Kragmir başkent iç/dış mekan arka plan resmi (pencere arkası, kenarlarda görünür)",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Seçenek kartları arasında boşluk çok az, liste sıkışık.",
+    "oneri": "Kartlar arası 4-6px boşluk ver, yükseklikleri eşitle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Üst çerçeve şeridi tekrarlayan süslerle ağır; referanstaki tek merkezi amblemli tepelik hissi yok.",
+    "istenen_grafik": "Pencere üst tepelik (merkezi halk amblemli) süsü",
+    "boyut": "~900x90 şeffaf PNG",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Düzen ve işlev doğru, 667'de kesilme yok; küçük yoğun açıklama metni ve halk sahnesinin görünmemesi 85 eşiğinin altında tutuyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Bagimsiz_Canta_Elentha",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Seçili eşya 'Yan Statlar' kaydırma alanı son satırı ('Hız +6') yarıya kesiyor; 667'de satır yarım görünüyor (▼ ipucu var, kaydırılabilir olduğu için kritik sayılmadı).",
+    "oneri": "Alan yüksekliğini tam satır katına ayarla veya alta solma maskesi ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Pazara koy' düğme metni iki satıra bölünüyor; 667'de eşya adındaki '+7' ayrı satıra düşüyor.",
+    "oneri": "Düğme yazısını tek satıra sığdır, başlıkta +7'yi ada bitişik tut."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Eşya ikonları koyu gri/kahverengi zemin üstünde düşük kontrastlı ve birbirine benzer; referanstaki nadirlik renkli, parlak ikon yuvalarının okunurluğu yok.",
+    "istenen_grafik": "Nadirlik renkli (gri/yeşil/mavi/mor/altın) ortak eşya yuvası arka planı seti ve daha parlak eşya ikonları",
+    "boyut": "~96x96 kare, şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Gerekli STR 167, HP 90' kırmızı küçük yazı ve gri alt satırlar koyu zeminde zayıf kontrastlı.",
+    "oneri": "Yazı boyutunu/kontrastını artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Pencere ağırlıklı altın/kahverengi; Elentha mavisi yalnız 'Örs'te bas' ve yuva hapında var.",
+    "oneri": "Sekme/başlık plakasına mavi vurgu ekle."
+   }
+  ],
+  "ozet": "Yerleşim referans hiyerarşisine uygun ve 667'de kırpılma yok; ancak sahne kapalı, eşya ikonları düşük kontrastlı, stat alanı yarım satırla kesiliyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Bagimsiz_Canta_Kragmir",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Seçili eşya 'Yan Statlar' kaydırma alanı son satırı ('Hız +6') yarıya kesiyor; 667'de satır yarım görünüyor (▼ ipucu var, kaydırılabilir olduğu için kritik sayılmadı).",
+    "oneri": "Alan yüksekliğini tam satır katına ayarla veya alta solma maskesi ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Pazara koy' düğme metni iki satıra bölünüyor; 667'de eşya adındaki '+7' ayrı satıra düşüyor.",
+    "oneri": "Düğme yazısını tek satıra sığdır, başlıkta +7'yi ada bitişik tut."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Eşya ikonları koyu gri/kahverengi zemin üstünde düşük kontrastlı ve birbirine benzer; referanstaki nadirlik renkli, parlak ikon yuvalarının okunurluğu yok.",
+    "istenen_grafik": "Nadirlik renkli (gri/yeşil/mavi/mor/altın) ortak eşya yuvası arka planı seti ve daha parlak eşya ikonları",
+    "boyut": "~96x96 kare, şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Gerekli STR 167, HP 90' kırmızı küçük yazı ve gri alt satırlar koyu zeminde zayıf kontrastlı.",
+    "oneri": "Yazı boyutunu/kontrastını artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Kragmir'de '107/120 Yuva' hapı ve 'Örs'te bas' mavi tonlu; vurgu kızıl yerine turuncu.",
+    "oneri": "Mavi öğeleri kızıl/demir tona çevir."
+   }
+  ],
+  "ozet": "Demir çerçeve Kragmir'e uygun, düzen doğru; sahne kapalı, ikon kontrastı zayıf, mavi kalıntılar ve kesik stat satırı puanı düşürüyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Balik_Tut_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Alt satırda düğme dili tutarsız: 'DEFTER' küçük koyu kare, 'TÜCCAR'A SAT' geniş gri; Kovan alanında kova ikonu yok (referansta var).",
+    "oneri": "Defter/Tüccar düğmelerini aynı yükseklik-genişlik ve ikonlu biçime getir, Kovan kutusuna kova ikonu ekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan Elentha başkent/merkez sahnesi değil; genel dağ köyü/pusula kulesi görünüyor, referanstaki halk şehri ve sancaklar yok.",
+    "istenen_grafik": "Elentha merkezine ait balıkçılık penceresi arka plan sahnesi (şehir silueti + halk sancakları)",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Başlık şeridi düz koyu panel; referanstaki kanatlı/armalı başlık kartuşu yok.",
+    "istenen_grafik": "Pencere başlık kartuşu (kanat/arma süslü)",
+    "boyut": "600x90 şeffaf PNG",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Balık Defteri' etiketi 'DEFTER'e kısaltılmış; 'KAMIŞ OLTA: 800' satış düğmesi bilgi çipleriyle karışıyor.",
+    "oneri": "Tam etiketi kullan, satın alma düğmesini çip sırasından görsel olarak ayır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Pencere ve sahnede mavi/altın halk arması/sancağı belirgin değil; halk kimliği zayıf.",
+    "oneri": "Başlığa halk amblemi ve halk renginde vurgu ekle."
+   }
+  ],
+  "ozet": "Düzen ve 667 sığdırma sağlam; sahne ve halk kimliği referansın gerisinde.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Balik_Tut_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Alt satırda düğme dili tutarsız: 'DEFTER' küçük koyu kare, 'TÜCCAR'A SAT' geniş gri; Kovan alanında kova ikonu yok (referansta var).",
+    "oneri": "Defter/Tüccar düğmelerini aynı yükseklik-genişlik ve ikonlu biçime getir, Kovan kutusuna kova ikonu ekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan Kragmir başkent/merkez sahnesi değil; genel dağ köyü/pusula kulesi görünüyor, referanstaki halk şehri ve sancaklar yok.",
+    "istenen_grafik": "Kragmir merkezine ait balıkçılık penceresi arka plan sahnesi (şehir silueti + halk sancakları)",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Başlık şeridi düz koyu panel; referanstaki kanatlı/armalı başlık kartuşu yok.",
+    "istenen_grafik": "Pencere başlık kartuşu (kanat/arma süslü)",
+    "boyut": "600x90 şeffaf PNG",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Balık Defteri' etiketi 'DEFTER'e kısaltılmış; 'KAMIŞ OLTA: 800' satış düğmesi bilgi çipleriyle karışıyor.",
+    "oneri": "Tam etiketi kullan, satın alma düğmesini çip sırasından görsel olarak ayır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Pencere ve sahnede kızıl/demir halk arması/sancağı belirgin değil; halk kimliği zayıf.",
+    "oneri": "Başlığa halk amblemi ve halk renginde vurgu ekle."
+   }
+  ],
+  "ozet": "Düzen ve 667 sığdırma sağlam; sahne ve halk kimliği referansın gerisinde.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Basarimlar_Koleksiyon_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 15,
+   "malzeme": 13,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Pencere üst süslemesi ekran üst kenarına yapışık; 667'de üst filigran kırpılıyor (kritik değil).",
+    "oneri": "Pencereye 6-8px üst boşluk ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Kategori satırlarındaki eşya küçük resimleri ~26px; okunmuyor.",
+    "oneri": "Küçük resimleri 36px+ yap."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tam ekran; referanstaki başkent arka planı neredeyse hiç görünmüyor.",
+    "oneri": "Pencereyi daralt, kenarlarda sahne görünsün."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Kategori görselleri düz beyaz glif ikon (kalkan/kafatası/taç/kitap); referanstaki boyalı koleksiyon resimleri yok.",
+    "istenen_grafik": "4 adet 256x256 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İlerleme çubukları düz renk, doku/parıltı yok.",
+    "oneri": "Ortak kit doku çubuğunu kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt satırları ve sayaçlar çok küçük.",
+    "oneri": "Alt satırı 11-12px'e çıkar."
+   }
+  ],
+  "ozet": "İşlevsel ve 667'de sığıyor; boyalı kategori görselleri yerine glif ikonlar ve sahnesiz tam ekran pencere.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Basarimlar_Koleksiyon_Kragmir",
+  "puan": 80,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 15,
+   "malzeme": 13,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Pencere üst süslemesi ekran üst kenarına yapışık; 667'de üst filigran kırpılıyor (kritik değil).",
+    "oneri": "Pencereye 6-8px üst boşluk ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Kategori satırlarındaki eşya küçük resimleri ~26px; okunmuyor.",
+    "oneri": "Küçük resimleri 36px+ yap."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tam ekran; referanstaki başkent arka planı neredeyse hiç görünmüyor.",
+    "oneri": "Pencereyi daralt, kenarlarda sahne görünsün."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Kategori görselleri düz beyaz glif ikon (kalkan/kafatası/taç/kitap); referanstaki boyalı koleksiyon resimleri yok.",
+    "istenen_grafik": "4 adet 256x256 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İlerleme çubukları düz renk, doku/parıltı yok.",
+    "oneri": "Ortak kit doku çubuğunu kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt satırları ve sayaçlar çok küçük.",
+    "oneri": "Alt satırı 11-12px'e çıkar."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Eşyalar satırındaki yuva çerçeveleri mavi tonlu (Elentha rengi).",
+    "oneri": "Kragmir'de kızıl/demir yuva çerçevesi kullan."
+   }
+  ],
+  "ozet": "İşlevsel ve 667'de sığıyor; boyalı kategori görselleri yerine glif ikonlar ve sahnesiz tam ekran pencere.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Baskent_Ana_Ekran_HUD_Elentha",
+  "puan": 94,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 20,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'DENEME SÜRÜMÜ' rozeti sahne üstünde SAVAŞ düğmesinin üstünde yüzüyor, Ahır etiketine yakın.",
+    "oneri": "Rozeti üst çubuğa veya köşeye küçük biçimde taşı."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Sol dikey kısayol düğmeleri altın üstüne altın düşük kontrastlı ikonlar; ilk düğme boş disk gibi, işlevler ayırt edilemiyor.",
+    "istenen_grafik": "Sol kısayol çubuğu için 5 ayrı, yüksek kontrastlı simge (posta, bildirim, yardım, etkinlik vb.)",
+    "boyut": "64x64 PNG şeffaf, ortak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de alt menü etiketleri ('Karakter' 'Yetenek') birbirine değecek kadar sıkışık.",
+    "oneri": "667'de etiket punto/aralığını küçült veya ikon arası boşluğu artır."
+   }
+  ],
+  "ozet": "Referansa çok yakın sahne ve HUD; küçük rozet/ikon kontrastı ve 667 etiket sıkışıklığı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Baskent_Ana_Ekran_HUD_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 20,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 5
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'DENEME SÜRÜMÜ' rozeti sahne üstünde SAVAŞ düğmesinin üstünde yüzüyor, Ahır etiketine yakın.",
+    "oneri": "Rozeti üst çubuğa veya köşeye küçük biçimde taşı."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Sol dikey kısayol düğmeleri altın üstüne altın düşük kontrastlı ikonlar; ilk düğme boş disk gibi, işlevler ayırt edilemiyor.",
+    "istenen_grafik": "Sol kısayol çubuğu için 5 ayrı, yüksek kontrastlı simge (posta, bildirim, yardım, etkinlik vb.)",
+    "boyut": "64x64 PNG şeffaf, ortak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de alt menü etiketleri ('Karakter' 'Yetenek') birbirine değecek kadar sıkışık.",
+    "oneri": "667'de etiket punto/aralığını küçült veya ikon arası boşluğu artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Hava/sunucu hapı Kader Çarkı görselinin üstüne biniyor (çark kısmen örtülü).",
+    "oneri": "Hapı sola kaydır veya Kader Çarkı etiketini aşağı al."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 5,
+    "aciklama": "Sol üst karakter portresi bulanık, soluk; yeşil tenli ork olarak okunmuyor.",
+    "istenen_grafik": "Kragmir ork savaşçı portresi, belirgin yeşil ten, kızıl/demir zırh",
+    "boyut": "256x256 PNG, daire maskeli, şeffaf kenar",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Sahne referansla uyumlu; portre ork kimliği taşımıyor, sunucu hapı çarkı örtüyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Bildirimler_Elentha",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 13,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Liste kaydırılabilir olduğu halde kaydırma çubuğu/göstergesi yok; alttaki satır yarım görünüyor.",
+    "oneri": "İnce kaydırma çubuğu ekleyin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki aydınlık mavi-altın Başkent saray/meydan iç-dış mekânı (sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Özet bandındaki 'AYARLAR' düğmesi bandın sağ ucuna yapıştırılmış düz koyu blok; çerçevesiz, ortak düğme kitine ait değil.",
+    "oneri": "Ortak kit düğmesini (çerçeveli, kenar boşluklu) kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Başarım ikonları küçük düz yıldız; referanstaki çerçeveli rozet/kalkan yok.",
+    "istenen_grafik": "Başarım bildirimi rozet ikonu (kalkan+yıldız)",
+    "boyut": "64x64, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt etiketleri çok küçük ve soluk ('Kategori ve cihaz').",
+    "oneri": "Alt etiket boyut/kontrastını artırın."
+   }
+  ],
+  "ozet": "Hiyerarşi referansa yakın; Ayarlar düğmesi yapıştırma hissi veriyor, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Bildirimler_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 13,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Liste kaydırılabilir olduğu halde kaydırma çubuğu/göstergesi yok; alttaki satır yarım görünüyor.",
+    "oneri": "İnce kaydırma çubuğu ekleyin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki kızıl lav ışıklı demir kale/meydan (kızıl sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Özet bandındaki 'AYARLAR' düğmesi bandın sağ ucuna yapıştırılmış düz koyu blok; çerçevesiz, ortak düğme kitine ait değil.",
+    "oneri": "Ortak kit düğmesini (çerçeveli, kenar boşluklu) kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Başarım ikonları küçük düz yıldız; referanstaki çerçeveli rozet/kalkan yok.",
+    "istenen_grafik": "Başarım bildirimi rozet ikonu (kalkan+yıldız)",
+    "boyut": "64x64, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt etiketleri çok küçük ve soluk ('Kategori ve cihaz').",
+    "oneri": "Alt etiket boyut/kontrastını artırın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Başlık bandı gri; kızıl halk vurgusu yalnız aktif sekmede.",
+    "oneri": "Başlık bandını kızıl tona çekin."
+   }
+  ],
+  "ozet": "Hiyerarşi referansa yakın; Ayarlar düğmesi yapıştırma hissi veriyor, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Buyuk_Ors_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki Güçlendir / Su Ver / Parçala sekmeleri yok; dövme ocağının işlev hiyerarşisi eksik.",
+    "oneri": "Sol panel başına üç sekmeyi ekle (yoksa devre dışı göster)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Malzeme/akçe sayaç şeridi başlık satırına sıkışmış, kalabalık.",
+    "oneri": "Sayaçları sekme satırına ya da ayrı ince şeride taşı."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Kaynak (+7) ve hedef (+8) yuvalarındaki miğfer ikonları ve çanta ikonlarının bir kısmı çok koyu/düşük kontrast; eşya zor seçiliyor.",
+    "istenen_grafik": "Yüksek kontrastlı, arka ışıklı eşya ikonları (miğfer vb.) ve yuva içi parıltı",
+    "boyut": "128x128 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'%35 Başarı' rozetinde 'Başarı' yazısı daire kenarına taşıyor/sıkışık.",
+    "oneri": "Rozeti büyüt ya da yazıyı küçült/alt satıra al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Başlık 'ÖRS'; ekranın özgün adı 'BÜYÜK ÖRS' kısaltılmış.",
+    "oneri": "Başlığı 'BÜYÜK ÖRS' yap."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Sol taraftaki demirhane sahnesi iyi ama referanstaki örs başında meşale/kıvılcım atmosferi zayıf.",
+    "istenen_grafik": "Örs paneli arkasına kıvılcım/ateş ışığı katmanı",
+    "boyut": "~600x400 şeffaf PNG",
+    "halk": "Elentha"
+   }
+  ],
+  "ozet": "Ana dövme akışı ve çanta çalışıyor, 667 temiz; eksik sekmeler, koyu eşya ikonları ve kısaltılmış başlık nedeniyle 85 altı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Buyuk_Ors_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki Güçlendir / Su Ver / Parçala sekmeleri yok; dövme ocağının işlev hiyerarşisi eksik.",
+    "oneri": "Sol panel başına üç sekmeyi ekle (yoksa devre dışı göster)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Malzeme/akçe sayaç şeridi başlık satırına sıkışmış, kalabalık.",
+    "oneri": "Sayaçları sekme satırına ya da ayrı ince şeride taşı."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Kaynak (+7) ve hedef (+8) yuvalarındaki miğfer ikonları ve çanta ikonlarının bir kısmı çok koyu/düşük kontrast; eşya zor seçiliyor.",
+    "istenen_grafik": "Yüksek kontrastlı, arka ışıklı eşya ikonları (miğfer vb.) ve yuva içi parıltı",
+    "boyut": "128x128 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'%35 Başarı' rozetinde 'Başarı' yazısı daire kenarına taşıyor/sıkışık.",
+    "oneri": "Rozeti büyüt ya da yazıyı küçült/alt satıra al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Başlık 'ÖRS'; ekranın özgün adı 'BÜYÜK ÖRS' kısaltılmış.",
+    "oneri": "Başlığı 'BÜYÜK ÖRS' yap."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Sol taraftaki demirhane sahnesi iyi ama referanstaki örs başında meşale/kıvılcım atmosferi zayıf.",
+    "istenen_grafik": "Örs paneli arkasına kıvılcım/ateş ışığı katmanı",
+    "boyut": "~600x400 şeffaf PNG",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Ana dövme akışı ve çanta çalışıyor, 667 temiz; eksik sekmeler, koyu eşya ikonları ve kısaltılmış başlık nedeniyle 85 altı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Cevrimici_Oduller_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 13,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Sunucu Saati' 880'de sağda, 667'de solda; ölçüye göre yer değiştiriyor.",
+    "oneri": "Sunucu saatini iki ölçüde aynı konumda tut."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Sandık kartları ince kenarlı düz dikdörtgen; referanstaki süslü kart çerçevesi ve başlık şeridi (1·5 DK plakası) yok, başlık çubuğu da süssüz düz bant.",
+    "istenen_grafik": "Halka göre tonlanabilen süslü ödül kartı çerçevesi (9-dilim) ve kart üstü başlık plakası",
+    "boyut": "kart ~180x280 9-dilim, şeffaf PNG",
+    "halk": "ortak (renk tonlu)"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Kilitli 'Sırada' düğmeleri düz gri kutular.",
+    "oneri": "Ortak kitteki kilitli düğme dokusunu kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kart içi ödül metinleri 667'de üç satıra bölünüyor (ör. '3× Kaba Bileği / Taşı / 900 Akçe').",
+    "oneri": "Satır yüksekliği/yazı boyutunu ayarla, bölünmeyi azalt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Başlıkta Elentha kartal amblemi yerine küçük genel ikon.",
+    "oneri": "Başlık plakasına Elentha kartal amblemi."
+   }
+  ],
+  "ozet": "Doğru durum (ilk sandık geri sayımda); düzen referansa yakın ama kart/çerçeve malzemesi düz, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Cevrimici_Oduller_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 13,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Sunucu Saati' 880'de sağda, 667'de solda; ölçüye göre yer değiştiriyor.",
+    "oneri": "Sunucu saatini iki ölçüde aynı konumda tut."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Sandık kartları ince kenarlı düz dikdörtgen; referanstaki süslü kart çerçevesi ve başlık şeridi (1·5 DK plakası) yok, başlık çubuğu da süssüz düz bant.",
+    "istenen_grafik": "Halka göre tonlanabilen süslü ödül kartı çerçevesi (9-dilim) ve kart üstü başlık plakası",
+    "boyut": "kart ~180x280 9-dilim, şeffaf PNG",
+    "halk": "ortak (renk tonlu)"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Kilitli 'Sırada' düğmeleri düz gri kutular.",
+    "oneri": "Ortak kitteki kilitli düğme dokusunu kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kart içi ödül metinleri 667'de üç satıra bölünüyor (ör. '3× Kaba Bileği / Taşı / 900 Akçe').",
+    "oneri": "Satır yüksekliği/yazı boyutunu ayarla, bölünmeyi azalt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Sandık görselleri Elentha ile birebir aynı; referanstaki dikenli demir/kızıl Kragmir sandıkları yok.",
+    "istenen_grafik": "Kragmir'e özel dikenli demir/kızıl sandık seti (5 kademe)",
+    "boyut": "~160x130, şeffaf PNG",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Kızıl tonlama doğru, düzen işlevsel; kartlar düz, sandıklar halka özel değil, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Diyar_Haritasi_Elentha",
+  "puan": 80,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 16,
+   "malzeme": 15,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Harita referansta pencerenin baskın öğesi; burada bilgi satırı, bölge şeridi ve ilerleme çubuğu arasında sıkışmış küçük bir kutu.",
+    "oneri": "Harita alanını büyüt (pencere içeriğinin ~%60'ı), bilgi metnini tek satıra indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de sol sekme alt başlıkları ('Dağıt, ferman yaz', 'Bölge hâkimiyeti') ve sağ alt söz balonu iki satıra kırılıyor.",
+    "oneri": "Alt başlıkları kısalt ya da 667'de gizle; söz balonunu genişlet."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Diyar haritası görseli bulanık/çamurlu, bölgeler (Elentha karlı, Kragmir volkanik) zor seçiliyor; referanstaki parşömen harita netliği yok.",
+    "istenen_grafik": "Vahran Diyarı parşömen haritası (Elentha/Kragmir/orta bölgeler belirgin, pusula gülü)",
+    "boyut": "1200x720 5:3 opak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "667'de taht sahnesindeki hükümdar ekran kenarında yarıya kesik.",
+    "oneri": "Arka plan odak noktasını 667'de sola kaydır (background-position)."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Taht salonu referanstaki aydınlık beyaz mermer/mavi salona göre karanlık ve donuk.",
+    "istenen_grafik": "Aydınlık Elentha taht salonu arka planı",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Üst bilgi metni iki satır ve küçük punto; 667'de yoğun.",
+    "oneri": "Metni kısalt ('1/4 bölge · 6g 20sa'), ayrıntıyı ipucuna taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Harita üstü bölge etiketleri pinlerle sıkışık, 'Kızıl Bahar Meydanı' etiketi pinle çakışmaya yakın.",
+    "oneri": "Etiketlere ofset ver, harita büyüyünce aralık aç."
+   }
+  ],
+  "ozet": "Doğru ekran ve işlevsel; harita küçük/bulanık ve 667'de yoğun.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Diyar_Haritasi_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Harita referansta pencerenin baskın öğesi; burada bilgi satırı, bölge şeridi ve ilerleme çubuğu arasında sıkışmış küçük bir kutu.",
+    "oneri": "Harita alanını büyüt (pencere içeriğinin ~%60'ı), bilgi metnini tek satıra indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de sol sekme alt başlıkları ('Dağıt, ferman yaz', 'Bölge hâkimiyeti') ve sağ alt söz balonu iki satıra kırılıyor.",
+    "oneri": "Alt başlıkları kısalt ya da 667'de gizle; söz balonunu genişlet."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Diyar haritası görseli bulanık/çamurlu, bölgeler (Elentha karlı, Kragmir volkanik) zor seçiliyor; referanstaki parşömen harita netliği yok.",
+    "istenen_grafik": "Vahran Diyarı parşömen haritası (Elentha/Kragmir/orta bölgeler belirgin, pusula gülü)",
+    "boyut": "1200x720 5:3 opak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "667'de taht sahnesindeki hükümdar ekran kenarında yarıya kesik.",
+    "oneri": "Arka plan odak noktasını 667'de sola kaydır (background-position)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Üst bilgi metni iki satır ve küçük punto; 667'de yoğun.",
+    "oneri": "Metni kısalt ('1/4 bölge · 6g 20sa'), ayrıntıyı ipucuna taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Harita üstü bölge etiketleri pinlerle sıkışık, 'Kızıl Bahar Meydanı' etiketi pinle çakışmaya yakın.",
+    "oneri": "Etiketlere ofset ver, harita büyüyünce aralık aç."
+   }
+  ],
+  "ozet": "Doğru ekran ve işlevsel; harita küçük/bulanık ve 667'de yoğun.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Diyarin_Hali_Elentha",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de tahmin listesi ile dipnot arasında büyük boş alan.",
+    "oneri": "Dipnotu listeye yaklaştır ya da bir dilim daha göster."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Otağ düğmesi gri/düz, Diyar Haritası ile görsel ağırlık tutarsız.",
+    "oneri": "İki düğmeyi aynı kit stilinde ver."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan genel dağ köyü; referanstaki parlak Elentha başkenti yok.",
+    "istenen_grafik": "1760x812 opak",
+    "boyut": "Elentha",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Hava/bonus ikonları düz glif (ay, rüzgâr, kalkan); referanstaki büyük güneş illüstrasyonu ve boyalı bonus ikonları yok.",
+    "istenen_grafik": "hava 128x128, bonus 64x64 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "İtalik dipnot ve alt bilgi küçük, düşük kontrast.",
+    "oneri": "Dipnotu 11px+ ve açık renk yap."
+   }
+  ],
+  "ozet": "Gece durumu geçerli, içerik doğru; ikonlar düz glif ve arka plan halka özgü değil.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Diyarin_Hali_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de tahmin listesi ile dipnot arasında büyük boş alan.",
+    "oneri": "Dipnotu listeye yaklaştır ya da bir dilim daha göster."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Otağ düğmesi gri/düz, Diyar Haritası ile görsel ağırlık tutarsız.",
+    "oneri": "İki düğmeyi aynı kit stilinde ver."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan çok karanlık genel kaya; referanstaki lavlı Kragmir kalesi yok.",
+    "istenen_grafik": "1760x812 opak",
+    "boyut": "Kragmir",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Hava/bonus ikonları düz glif (ay, rüzgâr, kalkan); referanstaki büyük güneş illüstrasyonu ve boyalı bonus ikonları yok.",
+    "istenen_grafik": "hava 128x128, bonus 64x64 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "İtalik dipnot ve alt bilgi küçük, düşük kontrast.",
+    "oneri": "Dipnotu 11px+ ve açık renk yap."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Irk bonusu ikonu Elentha ile aynı altın kalkan; Kragmir'e özgü değil.",
+    "istenen_grafik": "64x64 şeffaf",
+    "boyut": "Kragmir",
+    "halk": null
+   }
+  ],
+  "ozet": "Gece durumu geçerli, içerik doğru; ikonlar düz glif ve arka plan halka özgü değil.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Duyurular_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'DÜN · 2' başlığı altında '1 sa' önceki duyuru listeleniyor; tarih gruplaması tutarsız.",
+    "oneri": "Gruplamayı zaman damgasına göre Bugün/Dün olarak hesapla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referanstaki mekan arka planı görünmüyor.",
+    "oneri": "Pencere çevresine kenar payı ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Üstte dişli dış çerçeve ve başlık şeridi çift çerçeve hissi veriyor.",
+    "oneri": "Tek çerçeveye indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt etiketleri ve sunucu yazısı küçük/soluk.",
+    "oneri": "Alt etiketleri 12px üstüne çıkar, kontrastı artır."
+   }
+  ],
+  "ozet": "Temiz ve okunur; tam ekran pencere ve tarih gruplaması tutarsızlığı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Duyurular_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 13,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'DÜN · 2' başlığı altında '1 sa' önceki duyuru listeleniyor; tarih gruplaması tutarsız.",
+    "oneri": "Gruplamayı zaman damgasına göre Bugün/Dün olarak hesapla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referanstaki mekan arka planı görünmüyor.",
+    "oneri": "Pencere çevresine kenar payı ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Üstte dişli dış çerçeve ve başlık şeridi çift çerçeve hissi veriyor.",
+    "oneri": "Tek çerçeveye indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sekme alt etiketleri ve sunucu yazısı küçük/soluk.",
+    "oneri": "Alt etiketleri 12px üstüne çıkar, kontrastı artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Görünen kenar arka plan düz koyu kaya; Kragmir şehri hissi yok.",
+    "oneri": "Pencere kenar payıyla Kragmir şehir arka planını göster."
+   }
+  ],
+  "ozet": "Kırmızı kit doğru; sahne görünmüyor, tarih gruplaması tutarsız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Han_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Başlık şeridi kalabalık: akçe, enerji, göz ikonu ve kapat yan yana sıkışık; göz ikonunun işlevi belirsiz.",
+    "oneri": "Göz ikonunu kaldırın/etiketleyin, aralıkları açın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Hancı uzak planda küçük; referanstaki yakın plan, kupayla karşılayan NPC kompozisyonu ve konuşma balonu bağı yok.",
+    "istenen_grafik": "Elentha hancısı yakın plan (bel üstü, kupa elinde) han içi sahnesi",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İçecek ikonları küçük (~36px) ve sönük; referanstaki büyük çerçeveli eşya görselleri yok.",
+    "istenen_grafik": "İçecek eşya ikonları (boynuz, kupa, kadeh, çorba)",
+    "boyut": "128x128, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Başlık altı açıklama metni küçük ve süs çerçevesine sıkışık.",
+    "oneri": "Açıklamayı ayrı satır bandına alın, puntoyu artırın."
+   }
+  ],
+  "ozet": "İyi uyum; NPC uzak ve ikonlar küçük.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Han_Kragmir",
+  "puan": 92,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Başlık şeridi kalabalık: akçe, enerji, göz ikonu ve kapat sıkışık.",
+    "oneri": "Göz ikonunu kaldırın/etiketleyin, aralıkları açın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Ork hancı referanstan daha küçük, kızıl sancak yok.",
+    "istenen_grafik": "Han içine kızıl Kragmir sancağı katmanı",
+    "boyut": "200x500, şeffaf",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İçecek ikonları küçük ve sönük.",
+    "istenen_grafik": "İçecek eşya ikonları",
+    "boyut": "128x128, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Başlık altı açıklama küçük ve çerçeveye sıkışık.",
+    "oneri": "Puntoyu artırın."
+   }
+  ],
+  "ozet": "Yeşil ork hancıyla güçlü sahne; küçük ikon/başlık sıkışıklığı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Iksirci_Maelis_Elentha",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 10,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 10,
+    "aciklama": "Referanstaki iksirci dükkânı sahnesi (raflar, imbik, kurutulmuş otlar, tezgâh) yok; Maelis düz renk degrade zemin önünde çerçeveli portre olarak duruyor.",
+    "istenen_grafik": "Maelis'in dükkân sahnesi (tezgâh, raflar, imbik) NPC ile birlikte ya da NPC'siz arka plan",
+    "boyut": "1200x1080 ~10:9 opak (sağ panel) veya 2340x1080 tam sahne",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referansta pencere solda, NPC/dükkân sağda ön planda. NPC ikincil kutuya indirgenmiş.",
+    "oneri": "Pencereyi sola daralt, NPC ve diyaloğu sahneye yerleştir."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İksir şişeleri büyük dairesel yuvalar içinde küçük kalıyor, kaide/parıltı yok.",
+    "istenen_grafik": "Kaideli, parıltılı can/mana iksiri görselleri",
+    "boyut": "256x256 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Açıklama metni küçük; 667'de iki satıra sarılıyor.",
+    "oneri": "Metni kısalt veya punto büyüt."
+   }
+  ],
+  "ozet": "İşlevsel ve okunaklı, 667 temiz; ancak dükkân sahnesi yok, NPC düz zemin üzerinde — sahne kategorisinde ciddi kayıp.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Iksirci_Maelis_Kragmir",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 10,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 10,
+    "aciklama": "Referanstaki iksirci dükkânı sahnesi (raflar, imbik, kurutulmuş otlar, tezgâh) yok; Maelis düz renk degrade zemin önünde çerçeveli portre olarak duruyor.",
+    "istenen_grafik": "Maelis'in dükkân sahnesi (tezgâh, raflar, imbik) NPC ile birlikte ya da NPC'siz arka plan",
+    "boyut": "1200x1080 ~10:9 opak (sağ panel) veya 2340x1080 tam sahne",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referansta pencere solda, NPC/dükkân sağda ön planda. NPC ikincil kutuya indirgenmiş.",
+    "oneri": "Pencereyi sola daralt, NPC ve diyaloğu sahneye yerleştir."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İksir şişeleri büyük dairesel yuvalar içinde küçük kalıyor, kaide/parıltı yok.",
+    "istenen_grafik": "Kaideli, parıltılı can/mana iksiri görselleri",
+    "boyut": "256x256 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Açıklama metni küçük; 667'de iki satıra sarılıyor.",
+    "oneri": "Metni kısalt veya punto büyüt."
+   }
+  ],
+  "ozet": "İşlevsel ve okunaklı, 667 temiz; ancak dükkân sahnesi yok, NPC düz zemin üzerinde — sahne kategorisinde ciddi kayıp.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Kader_Carki_Elentha",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 25,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki birincil 'ÇARKI ÇEVİR' eylemi ve 'Günlük Ücretsiz Hak' yok; çark etkileşimsiz süs gibi duruyor, ana eylem satır içi 'DOKUN: KIR' düğmelerine dağılmış.",
+    "oneri": "Çarkın altına/sağ panel altına tek birincil eylem düğmesi ve hak sayacı ekle (oyun mekaniği izin veriyorsa)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Çarkın 8 diliminden yalnız 6'sında etiket var; alt iki dilim boş görünüyor.",
+    "oneri": "Dilim sayısını ödül sayısına eşitle veya boş dilimlere ödül yerleştir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere sahnenin çoğunu kapatıyor; sağda saat kulesi yarım görünüyor.",
+    "oneri": "Pencere boyutunu dengele."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Çark dilimleri düz koyu renk; ödül ikonları çok küçük (~%15 dilim). Referansta her dilimde büyük parlak ödül ikonu var.",
+    "istenen_grafik": "Çark dilimleri için büyük ödül ikonları (mücevher, nal, sandık, külçe, akçe)",
+    "boyut": "~72x72 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Dilim yüzdeleri (%2, %6...) küçük ve koyu zeminde zayıf.",
+    "oneri": "Yazıyı büyüt, gölge ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Çark dilimleri kırmızı tonlu; Elentha mavi/altın paletinden sapıyor.",
+    "oneri": "Elentha'da dilimleri lacivert/altın yap."
+   }
+  ],
+  "ozet": "Parça listesi temiz, 667 kırpılmasız; ancak çevirme eylemi yok, çarkın iki dilimi boş, ödül ikonları küçük.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Kader_Carki_Kragmir",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 25,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki birincil 'ÇARKI ÇEVİR' eylemi ve 'Günlük Ücretsiz Hak' yok; çark etkileşimsiz süs gibi duruyor, ana eylem satır içi 'DOKUN: KIR' düğmelerine dağılmış.",
+    "oneri": "Çarkın altına/sağ panel altına tek birincil eylem düğmesi ve hak sayacı ekle (oyun mekaniği izin veriyorsa)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Çarkın 8 diliminden yalnız 6'sında etiket var; alt iki dilim boş görünüyor.",
+    "oneri": "Dilim sayısını ödül sayısına eşitle veya boş dilimlere ödül yerleştir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere sahnenin çoğunu kapatıyor; sağda saat kulesi yarım görünüyor.",
+    "oneri": "Pencere boyutunu dengele."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Çark dilimleri düz koyu renk; ödül ikonları çok küçük (~%15 dilim). Referansta her dilimde büyük parlak ödül ikonu var.",
+    "istenen_grafik": "Çark dilimleri için büyük ödül ikonları (mücevher, nal, sandık, külçe, akçe)",
+    "boyut": "~72x72 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Dilim yüzdeleri (%2, %6...) küçük ve koyu zeminde zayıf.",
+    "oneri": "Yazıyı büyüt, gölge ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Kragmir çarkında mavi dilimler ve altın Elentha tarzı çark; referanstaki dikenli demir çark yok.",
+    "oneri": "Dilimleri kızıl/demir tona çevir."
+   }
+  ],
+  "ozet": "Kızıl çerçeve uygun; çevirme eylemi yok, boş dilimler, küçük ikonlar ve mavi dilimler puanı düşürüyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karaborsa_Elentha",
+  "puan": 90,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Referanstaki 'RAFI YENİLE' eylemi ayrı düğme değil; yenileme bilgisi çip içinde, eylem olduğu belirsiz.",
+    "oneri": "Yenileme eylemini belirgin bir düğme olarak alt satıra koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de eşya ikonları büyük yuvalarda çok küçük kalıyor.",
+    "oneri": "İkonu yuvanın ~%75'ine ölçekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tüccar figürü referanstan farklı; 667'de pencere sahneyi neredeyse tamamen örtüyor.",
+    "istenen_grafik": "Karaborsa tüccarı (pencerenin sağında görünür kadraj)",
+    "boyut": "900x1080 şeffaf PNG",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Eşya görselleri yuva içinde küçük ve boşluklu, referanstaki dolu yuva hissi yok.",
+    "oneri": "Eşya ikonunu yuvaya oturt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kart alt bilgi satırları (Nadir · Sv., Savunma) küçük punto.",
+    "oneri": "Bir punto büyüt."
+   }
+  ],
+  "ozet": "Referansa yakın, temiz; küçük ikon ölçeği ve yenile eylemi zayıf.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karaborsa_Kragmir",
+  "puan": 90,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Referanstaki 'RAFI YENİLE' eylemi ayrı düğme değil; yenileme bilgisi çip içinde, eylem olduğu belirsiz.",
+    "oneri": "Yenileme eylemini belirgin bir düğme olarak alt satıra koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de eşya ikonları büyük yuvalarda çok küçük kalıyor.",
+    "oneri": "İkonu yuvanın ~%75'ine ölçekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tüccar figürü referanstan farklı; 667'de pencere sahneyi neredeyse tamamen örtüyor.",
+    "istenen_grafik": "Karaborsa tüccarı (pencerenin sağında görünür kadraj)",
+    "boyut": "900x1080 şeffaf PNG",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Eşya görselleri yuva içinde küçük ve boşluklu, referanstaki dolu yuva hissi yok.",
+    "oneri": "Eşya ikonunu yuvaya oturt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kart alt bilgi satırları (Nadir · Sv., Savunma) küçük punto.",
+    "oneri": "Bir punto büyüt."
+   }
+  ],
+  "ozet": "Referansa yakın, temiz; küçük ikon ölçeği ve yenile eylemi zayıf.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karakter_Olusturma_Elentha",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Sağ seçim paneli ekranın ~%40'ını kaplıyor, karakter sola itiliyor; başlık plakası ortalı değil.",
+    "oneri": "Sınıf/Görünüm panelini daralt, başlığı ortala, karakteri merkeze al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Görünüm satırları sıkışık, sınıf/cinsiyet bloğu altında boşluk.",
+    "oneri": "Satır aralıklarını dengele."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Karakter referansa göre küçük ve merkez dışı.",
+    "oneri": "Karakteri büyütüp ortala."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Sağ panel düz koyu kutu; referanstaki süslü panel çerçevesi yok.",
+    "istenen_grafik": "400x900 şeffaf 9-slice",
+    "boyut": "Elentha",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Karakter Oluştur' başlığı küçük ve düşük kontrastlı.",
+    "oneri": "Başlığı büyüt, kontrastı artır."
+   }
+  ],
+  "ozet": "Tüm işlevler var ve 667'de sığıyor; sağ panel sahneyi eziyor, panel çerçevesi düz.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karakter_Olusturma_Kragmir",
+  "puan": 80,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 6
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Sağ seçim paneli ekranın ~%40'ını kaplıyor, karakter sola itiliyor; başlık plakası ortalı değil.",
+    "oneri": "Sınıf/Görünüm panelini daralt, başlığı ortala, karakteri merkeze al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Görünüm satırları sıkışık, sınıf/cinsiyet bloğu altında boşluk.",
+    "oneri": "Satır aralıklarını dengele."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Karakter referansa göre küçük ve merkez dışı.",
+    "oneri": "Karakteri büyütüp ortala."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Sağ panel düz koyu kutu; referanstaki süslü panel çerçevesi yok.",
+    "istenen_grafik": "400x900 şeffaf 9-slice",
+    "boyut": "Kragmir",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Karakter Oluştur' başlığı küçük ve düşük kontrastlı.",
+    "oneri": "Başlığı büyüt, kontrastı artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Sol portre şeridindeki yüzler küçük ve yeşil ork teni seçilmiyor (kızıl başlıklı figürler).",
+    "istenen_grafik": "5 adet 96x96 opak",
+    "boyut": "Kragmir",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Erkek cinsiyet simgesi mavi (Elentha rengi).",
+    "oneri": "Kragmir'de kızıl/demir vurgu."
+   }
+  ],
+  "ozet": "Tüm işlevler var ve 667'de sığıyor; sağ panel sahneyi eziyor, panel çerçevesi düz.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karakter_Secme_Elentha",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 13,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol üst logo bloğu koyu kutu içinde, karakter listesiyle sıkışık.",
+    "oneri": "Logo kutusunu kaldırıp serbest amblem olarak yerleştir, listeyle boşluk bırak."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Karakter modeli referansa göre belirgin küçük; sahnenin odağı zayıf.",
+    "oneri": "Modeli ekran yüksekliğinin ~%70'ine ölçekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Işık bulutlu/soluk; referanstaki parlak (güneşli dağ) atmosfer zayıf.",
+    "istenen_grafik": "Karakter seçme arka planı, güneşli Elentha balkon/dağ",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "KORANT ONLINE logosu yerine düz metin yazı kutusu kullanılmış; referanstaki taçlı logo yok.",
+    "istenen_grafik": "Korant Online taçlı logo amblemi",
+    "boyut": "512x200 PNG şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Boş yer', 'Ön hat' gibi satırlarda sans-serif font, başlıkların serif kitiyle karışık.",
+    "oneri": "Tüm alt satırlarda kit serif fontunu kullan."
+   }
+  ],
+  "ozet": "Düzen doğru; logo düz metin, model küçük, atmosfer soluk.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karakter_Secme_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 13,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol üst logo bloğu koyu kutu içinde, karakter listesiyle sıkışık.",
+    "oneri": "Logo kutusunu kaldırıp serbest amblem olarak yerleştir, listeyle boşluk bırak."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Karakter modeli referansa göre belirgin küçük; sahnenin odağı zayıf.",
+    "oneri": "Modeli ekran yüksekliğinin ~%70'ine ölçekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Işık bulutlu/soluk; referanstaki parlak (lav ışıklı volkan) atmosfer zayıf.",
+    "istenen_grafik": "Karakter seçme arka planı, lav ışıklı Kragmir volkan avlusu",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "KORANT ONLINE logosu yerine düz metin yazı kutusu kullanılmış; referanstaki taçlı logo yok.",
+    "istenen_grafik": "Korant Online taçlı logo amblemi",
+    "boyut": "512x200 PNG şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Boş yer', 'Ön hat' gibi satırlarda sans-serif font, başlıkların serif kitiyle karışık.",
+    "oneri": "Tüm alt satırlarda kit serif fontunu kullan."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Ork modeli ve yuva portresinde ten yeşili zayıf, kahve/haki okunuyor.",
+    "istenen_grafik": "Belirgin yeşil tenli Kragmir ork modeli ve portresi",
+    "boyut": "model 1024x1536 PNG şeffaf; portre 256x256",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Düzen doğru; logo düz metin, ork yeşili zayıf, atmosfer soluk.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Karakter_Ustalik_Elentha",
+  "puan": 68,
+  "alt": {
+   "yerlesim": 15,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 10,
+   "halk": 10
+  },
+  "zorunlu_ret": [
+   "Yanlış oyun durumu: Ustalık ekranı yerine Karakter sekmesi (Ustalık sekmesi yok)",
+   "44px altı dokunma hedefleri (kuşam yuvası, nitelik +, çanta seçimi, süzgeç sekmeleri)",
+   "667'de nitelik listesi ve rozetler kesik"
+  ],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 10,
+    "aciklama": "İstenen 'Ustalık' sekmesi/ağacı yok: sekmeler yalnız Karakter/Yetenek/Unvan; ekran Karakter sekmesinde açılıyor (yanlış durum).",
+    "oneri": "Ustalık sekmesini ve 6 ustalık dalı + seviye/güç başlığı düzenini ekleyin, ekranı bu sekmede açın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de nitelik listesi kesiliyor (Büyü Gücü satırı yarım), çanta ızgarasında +7/+2 rozetleri hücre/panel kenarında kesik; 'Kritik Oran/Hasar' iki satıra bölünüyor.",
+    "oneri": "Sütunları 667'de yeniden ölçekleyin, rozetleri hücre içine alın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Dokunma hedefleri 44px altı: kuşam yuvası 38×37/34×33, nitelik '+' 42×22, çanta seçimi 50×39, süzgeç sekmeleri 36×44.",
+    "oneri": "Tüm hedefleri ≥44×44 yapın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki aydınlık mavi-altın Başkent saray/meydan iç-dış mekânı (sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Boş kuşam yuvaları düz koyu kareler, yuva ikonları (silah/zırh silüeti) yok.",
+    "istenen_grafik": "Kuşam yuvası silüet ikonları seti",
+    "boyut": "48x48, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Çok yoğun küçük metin (11px altı değer/etiket), 667'de okunurluk zayıf.",
+    "oneri": "Bilgi yoğunluğunu azaltın, puntoyu büyütün."
+   }
+  ],
+  "ozet": "İstenen Ustalık ekranı yok; 44px ihlali ve 667 kesilmesi.",
+  "durum_dogru": false
+ },
+ {
+  "ad": "Karakter_Ustalik_Kragmir",
+  "puan": 63,
+  "alt": {
+   "yerlesim": 15,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 10,
+   "halk": 5
+  },
+  "zorunlu_ret": [
+   "Yanlış oyun durumu: Ustalık ekranı yerine Karakter sekmesi (Ustalık sekmesi yok)",
+   "44px altı dokunma hedefleri (kuşam yuvası, nitelik +, çanta seçimi, süzgeç sekmeleri)",
+   "667'de nitelik listesi ve rozetler kesik"
+  ],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 10,
+    "aciklama": "İstenen 'Ustalık' sekmesi/ağacı yok: sekmeler yalnız Karakter/Yetenek/Unvan; ekran Karakter sekmesinde açılıyor (yanlış durum).",
+    "oneri": "Ustalık sekmesini ve 6 ustalık dalı + seviye/güç başlığı düzenini ekleyin, ekranı bu sekmede açın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de nitelik listesi kesiliyor (Büyü Gücü satırı yarım), çanta ızgarasında +7/+2 rozetleri hücre/panel kenarında kesik; 'Kritik Oran/Hasar' iki satıra bölünüyor.",
+    "oneri": "Sütunları 667'de yeniden ölçekleyin, rozetleri hücre içine alın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Dokunma hedefleri 44px altı: kuşam yuvası 38×37/34×33, nitelik '+' 42×22, çanta seçimi 50×39, süzgeç sekmeleri 36×44.",
+    "oneri": "Tüm hedefleri ≥44×44 yapın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki kızıl lav ışıklı demir kale/meydan (kızıl sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Boş kuşam yuvaları düz koyu kareler, yuva ikonları (silah/zırh silüeti) yok.",
+    "istenen_grafik": "Kuşam yuvası silüet ikonları seti",
+    "boyut": "48x48, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Çok yoğun küçük metin (11px altı değer/etiket), 667'de okunurluk zayıf.",
+    "oneri": "Bilgi yoğunluğunu azaltın, puntoyu büyütün."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 5,
+    "aciklama": "Thrak karakter görseli yeşil tenli ork değil (insan benzeri, kızıl-kahve ten); Kragmir kimliği zayıf.",
+    "istenen_grafik": "Yeşil tenli ork savaşçı Thrak tam boy portre",
+    "boyut": "600x900, şeffaf",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "İstenen Ustalık ekranı yok; 44px ihlali ve 667 kesilmesi.",
+  "durum_dogru": false
+ },
+ {
+  "ad": "Klan_Elentha",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Referanstaki büyük kilitli tesis resimleri (Talim Meydanı, Demirhane, Ambar, Gözcü Kulesi, Sancak Salonu) küçük ikonlu ince çiplere indirgenmiş; ikonlar çok küçük ve koyu.",
+    "istenen_grafik": "5 tesis için kilitli bina illüstrasyonu",
+    "boyut": "5 x 160x120 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Tesis sırası ince çip satırına dönüşmüş, hiyerarşide arka plana itilmiş; çipler ~31px yüksekliğinde (dokunulabilir ise 44px altı riski).",
+    "oneri": "Tesisleri görsel kartlar olarak büyüt; etkileşimliyse en az 44px yükseklik."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol üst köşede bağlamsız tek sancak ikonu duruyor.",
+    "oneri": "Kaldır ya da başlık plakasına bütünleştir."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "NPC uzakta ve koyu deri zırhlı; referanstaki ön planda harita masasına eğilmiş mavi-altın zırhlı şövalye kompozisyonu yok. 667'de NPC neredeyse tamamen kesiliyor.",
+    "istenen_grafik": "Elentha klan komutanı NPC (mavi-altın plaka zırh) harita masası başında",
+    "boyut": "~900x1080 şeffaf PNG",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "NPC zırhı Elentha mavi/altın kimliğini taşımıyor (koyu deri/çelik).",
+    "istenen_grafik": "(yukarıdaki NPC ile aynı)",
+    "boyut": "-",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Üstteki tanıtım paragrafı küçük ve yoğun.",
+    "oneri": "Metni kısalt, punto büyüt."
+   }
+  ],
+  "ozet": "Klan kurma ve klan listesi işlevsel, 667'de kesilme yok; tesis görselleri çiplere indirgenmiş ve NPC sahnesi zayıf.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Klan_Kragmir",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Referanstaki büyük kilitli tesis resimleri (Talim Meydanı, Demirhane, Ambar, Gözcü Kulesi, Sancak Salonu) küçük ikonlu ince çiplere indirgenmiş; ikonlar çok küçük ve koyu.",
+    "istenen_grafik": "5 tesis için kilitli bina illüstrasyonu",
+    "boyut": "5 x 160x120 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Tesis sırası ince çip satırına dönüşmüş, hiyerarşide arka plana itilmiş; çipler ~31px yüksekliğinde (dokunulabilir ise 44px altı riski).",
+    "oneri": "Tesisleri görsel kartlar olarak büyüt; etkileşimliyse en az 44px yükseklik."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol üst köşede bağlamsız tek sancak ikonu duruyor.",
+    "oneri": "Kaldır ya da başlık plakasına bütünleştir."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Ork NPC küçük ve uzakta; referanstaki ön plan ork komutan kompozisyonu yok. 667'de NPC neredeyse görünmüyor.",
+    "istenen_grafik": "Kragmir ork klan komutanı NPC harita masası başında, ön planda",
+    "boyut": "~900x1080 şeffaf PNG",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Üstteki tanıtım paragrafı küçük ve yoğun.",
+    "oneri": "Metni kısalt, punto büyüt."
+   }
+  ],
+  "ozet": "Klan kurma ve klan listesi işlevsel, 667'de kesilme yok; tesis görselleri çiplere indirgenmiş ve NPC sahnesi zayıf.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Klan_Obasi_HUD_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de sol-orta bölgede yapı etiketleri ('Klan Hazinesi','Klan Dükkânı','Kapı','Klan Salonu') sıkışık ve birbirine yakın; okunması/dokunulması güçleşiyor.",
+    "oneri": "Küçük ölçüde etiket konumlarını yeniden dağıt veya ölçekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Hava/sunucu hapında '03:46 · Poyraz' ile ayraç ve 'Ares Sunucu' sıkışık.",
+    "oneri": "Hap genişliğini/iç boşluğunu artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Bazı etiketler yapının üstünde değil (ör. 'Kapı' sandık yığını üstünde, 'Klan Salonu' alt kenarda).",
+    "oneri": "Etiketleri ilgili yapı üstüne hizala."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Sol sütundaki yuvarlak altın madalyon ikonlar birbirine benzer, işlevleri ayırt edilmiyor.",
+    "oneri": "Her işlev için belirgin ikonlu madalyon."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Alt gezinme etiketleri ('Karakter Yetenek') 667'de birbirine değecek kadar yakın.",
+    "oneri": "Etiket aralığını artır."
+   }
+  ],
+  "ozet": "Sahne ve HUD referansa çok yakın, Elentha kimliği doğru; 667'de etiket sıkışıklığı ve küçük hizalama sorunları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Klan_Obasi_HUD_Kragmir",
+  "puan": 85,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de sol-orta bölgede yapı etiketleri ('Klan Hazinesi','Klan Dükkânı','Kapı','Klan Salonu') sıkışık ve birbirine yakın; okunması/dokunulması güçleşiyor.",
+    "oneri": "Küçük ölçüde etiket konumlarını yeniden dağıt veya ölçekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Hava/sunucu hapında '03:46 · Poyraz' ile ayraç ve 'Ares Sunucu' sıkışık.",
+    "oneri": "Hap genişliğini/iç boşluğunu artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Bazı etiketler yapının üstünde değil (ör. 'Kapı' sandık yığını üstünde, 'Klan Salonu' alt kenarda).",
+    "oneri": "Etiketleri ilgili yapı üstüne hizala."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Sol sütundaki yuvarlak altın madalyon ikonlar birbirine benzer, işlevleri ayırt edilmiyor.",
+    "oneri": "Her işlev için belirgin ikonlu madalyon."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Alt gezinme etiketleri ('Karakter Yetenek') 667'de birbirine değecek kadar yakın.",
+    "oneri": "Etiket aralığını artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Sol üst oyuncu portresinde yeşil ork teni küçük ölçüde seçilemiyor.",
+    "oneri": "Kragmir portresinde yeşil teni belirginleştir."
+   }
+  ],
+  "ozet": "Sahne ve HUD referansa çok yakın, kızıl obası doğru; etiket sıkışıklığı ve portrede ork kimliğinin zayıflığı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Kral_Otagi_Elentha",
+  "puan": 88,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 16,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de aday listesinin üçüncü satırı pencere alt çerçevesine dayanıyor; liste kaydırma ipucu yok.",
+    "oneri": "Listeye alt boşluk ve kaydırma göstergesi ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de sol sekme alt başlıkları iki satıra kırılıyor.",
+    "oneri": "Alt başlıkları 667'de gizle veya kısalt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "667'de tahttaki hükümdar ekran kenarında kesik.",
+    "oneri": "Arka plan odağını kaydır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Taht salonu referanstaki aydınlık beyaz-mavi salona göre karanlık.",
+    "istenen_grafik": "Aydınlık Elentha taht salonu",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Aday portreleri çok küçük ve düşük ayrıntılı.",
+    "istenen_grafik": "Aday portre çerçevesi + portreler",
+    "boyut": "96x96 şeffaf",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'sandık 6 gün 20 sa sonra kapanır · 0 oy' satırı küçük ve ayırıcı çizgiyle çakışıyor; aday sloganları düşük kontrast.",
+    "oneri": "Satıra üst/alt boşluk ver, slogan rengini aç."
+   }
+  ],
+  "ozet": "Hiyerarşi referansla uyumlu; 667'de liste sıkışık, ayrıntılar küçük.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Kral_Otagi_Kragmir",
+  "puan": 90,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de aday listesinin üçüncü satırı pencere alt çerçevesine dayanıyor; liste kaydırma ipucu yok.",
+    "oneri": "Listeye alt boşluk ve kaydırma göstergesi ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de sol sekme alt başlıkları iki satıra kırılıyor.",
+    "oneri": "Alt başlıkları 667'de gizle veya kısalt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "667'de tahttaki hükümdar ekran kenarında kesik.",
+    "oneri": "Arka plan odağını kaydır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Aday portreleri çok küçük ve düşük ayrıntılı.",
+    "istenen_grafik": "Aday portre çerçevesi + portreler",
+    "boyut": "96x96 şeffaf",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'sandık 6 gün 20 sa sonra kapanır · 0 oy' satırı küçük ve ayırıcı çizgiyle çakışıyor; aday sloganları düşük kontrast.",
+    "oneri": "Satıra üst/alt boşluk ver, slogan rengini aç."
+   }
+  ],
+  "ozet": "Hiyerarşi referansla uyumlu; 667'de liste sıkışık, ayrıntılar küçük.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Kristal_Nobeti_Elentha",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 13,
+   "malzeme": 18,
+   "tipografi": 10,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Üç sütunlu yoğun metin düzeni; referanstaki büyük afiş + merkez sayaç hiyerarşisi zayıf.",
+    "oneri": "Afişi büyüt, kural listesini katlanır yap, sayaç ortada öne çıksın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Kristal afişi ince şerit, kristal küçük; referanstaki geniş mabet sahnesi yok.",
+    "istenen_grafik": "1600x420 opak",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere tam ekran, arka plan sahnesi görünmüyor.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İç paneller düz koyu kutu.",
+    "oneri": "Ortak kit iç panel dokusu kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Çok sayıda küçük yazı ve karışık boyut; okunurluk düşük.",
+    "oneri": "Metni azalt, gövde 12px+."
+   }
+  ],
+  "ozet": "Durum geçerli (nöbet sürüyor); yoğun metin, küçük afiş. 667'de sığıyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Kristal_Nobeti_Kragmir",
+  "puan": 71,
+  "alt": {
+   "yerlesim": 20,
+   "sahne": 13,
+   "malzeme": 18,
+   "tipografi": 10,
+   "halk": 10
+  },
+  "zorunlu_ret": [
+   "667x375'te alt içerik kesik: 'dalgaların %10'u' ve 'Sıradaki nöbet 04:00' kutusu yarıda kalıyor"
+  ],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 10,
+    "aciklama": "667'de içerik alttan kesiliyor: sol listede 'dalgaların %10'u', orta 'Sıradaki nöbet' kutusunda 'Kayıt … sonra açılır' ve '04:00' yarıda kesik (Lav Yürek satırı içeriği aşağı itiyor).",
+    "oneri": "Orta sütunu 667'de sıkıştır/kaydırma göstergesi ekle ya da olay satırını tek satıra indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Üç sütunlu yoğun metin düzeni; referanstaki büyük afiş + merkez sayaç hiyerarşisi zayıf.",
+    "oneri": "Afişi büyüt, kural listesini katlanır yap, sayaç ortada öne çıksın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Kristal afişi ince şerit, kristal küçük; referanstaki geniş mabet sahnesi yok.",
+    "istenen_grafik": "1600x420 opak",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere tam ekran, arka plan sahnesi görünmüyor.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "İç paneller düz koyu kutu.",
+    "oneri": "Ortak kit iç panel dokusu kullan."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Çok sayıda küçük yazı ve karışık boyut; okunurluk düşük.",
+    "oneri": "Metni azalt, gövde 12px+."
+   }
+  ],
+  "ozet": "Durum geçerli (nöbet sürüyor); yoğun metin, küçük afiş. 667'de alt kesilme zorunlu ret.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Maden_Elentha",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 10,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'MADENCİ TAKASI · ELİNDE' başlığında ayırıcı çizgi metnin taban çizgisine değiyor.",
+    "oneri": "Ayırıcıyı 3-4px aşağı al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Panel ekranın ~%60'ını (667'de ~%75) kaplıyor; maden sahnesi ince bir şeride düşüyor, madenci küçük ve 667'de kesik.",
+    "oneri": "Paneli sıkılaştır veya sahne şeridini yükselt; madenciyi büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Satır kartları düz koyu; referanstaki ikon kutusu ve dolgulu ilerleme çubuğu zayıf.",
+    "oneri": "İlerleme çubuğunu kalınlaştır, satırlara kit iç çerçevesi ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Alt satırlar ('1 cevher → 3 akçe', '60 cevher', 'Saatte 30 cevher') küçük ve gri, koyu zemin üstünde düşük kontrast.",
+    "oneri": "Alt satırları 12px+ ve daha açık renk yap."
+   }
+  ],
+  "ozet": "İşlevsel ve zengin panel; sahne küçülmüş, alt satırlar okunaksız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Maden_Kragmir",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 10,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'MADENCİ TAKASI · ELİNDE' başlığında ayırıcı çizgi metnin taban çizgisine değiyor.",
+    "oneri": "Ayırıcıyı 3-4px aşağı al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Panel ekranın ~%60'ını (667'de ~%75) kaplıyor; maden sahnesi ince bir şeride düşüyor, madenci küçük ve 667'de kesik.",
+    "oneri": "Paneli sıkılaştır veya sahne şeridini yükselt; madenciyi büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Satır kartları düz koyu; referanstaki ikon kutusu ve dolgulu ilerleme çubuğu zayıf.",
+    "oneri": "İlerleme çubuğunu kalınlaştır, satırlara kit iç çerçevesi ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 5,
+    "aciklama": "Alt satırlar ('1 cevher → 3 akçe', '60 cevher', 'Saatte 30 cevher') küçük ve gri, koyu zemin üstünde düşük kontrast.",
+    "oneri": "Alt satırları 12px+ ve daha açık renk yap."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Madenci ork ten rengi yeşil değil, ten/haki okunuyor.",
+    "istenen_grafik": "Yeşil tenli ork madenci sahne figürü",
+    "boyut": "600x800 PNG şeffaf",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Kırmızı kit doğru; sahne küçülmüş, ork yeşili zayıf, alt satırlar okunaksız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Menu_Cekmecesi_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Sunucu: Ares' kutusu başlık satırında orantısız büyük, başlıkla hizasız.",
+    "oneri": "Sunucu etiketini başlık şeridine küçük metin olarak alın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan genel gece köyü/kaya; referanstaki güneşli mavi sancaklı Başkent meydanı yok.",
+    "istenen_grafik": "Elentha Başkent meydanı gündüz arka planı",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Satır ikonları küçük ve düz kutular içinde.",
+    "istenen_grafik": "Menü satır ikonları seti (çerçeveli)",
+    "boyut": "48x48, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Satır alt açıklamaları 667'de çok küçük.",
+    "oneri": "Puntoyu en az 11px yapın."
+   }
+  ],
+  "ozet": "Düzen referansa yakın, sahne genel ve halksız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Menu_Cekmecesi_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Sunucu: Ares' kutusu başlık satırında orantısız büyük, başlıkla hizasız.",
+    "oneri": "Sunucu etiketini başlık şeridine küçük metin olarak alın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan genel gece köyü/kaya; referanstaki kızıl lav ışıklı Kragmir kalesi yok.",
+    "istenen_grafik": "Kragmir lav ışıklı kale meydanı arka planı",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Satır ikonları küçük ve düz kutular içinde.",
+    "istenen_grafik": "Menü satır ikonları seti (çerçeveli)",
+    "boyut": "48x48, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Satır alt açıklamaları 667'de çok küçük.",
+    "oneri": "Puntoyu en az 11px yapın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Pencere başlık bandı gri; kızıl vurgu yalnız alt düğmelerde.",
+    "oneri": "Başlık bandını kızıl tona çekin."
+   }
+  ],
+  "ozet": "Düzen referansa yakın, sahne genel ve halksız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_Dovus_Elentha",
+  "puan": 78,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 5
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Rakip kartlarında portre alanı küçük; üstteki lig/hak şeridi alanı yiyor, referanstaki büyük portreli kart hiyerarşisi zayıf (667'de portreler çok küçük).",
+    "oneri": "Lig şeridini inceltip portre yüksekliğini artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Rakip portreleri küçük, karanlık ve savaşçı duruşu yok (Kragmir görünümünde rakipler yaşlı/soylu kadın büstleri).",
+    "istenen_grafik": "Meydan rakip portreleri: halka göre savaşçı yarım boy portreler",
+    "boyut": "300x360 opak",
+    "halk": "ortak (her halk için set)"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Aynı portre iki rakipte tekrar ediyor; ortadaki portrede sağda bayrak parçası, kırpık kompozisyon.",
+    "istenen_grafik": "Benzersiz rakip portre seti",
+    "boyut": "300x360 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 5,
+    "aciklama": "'Kragmir' etiketli rakiplerin portreleri soluk tenli elf/insan; Kragmir yeşil tenli ork olmalı.",
+    "istenen_grafik": "Yeşil tenli ork rakip portreleri",
+    "boyut": "300x360 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Sv. 3 · 1021 puan' satırı ile halk etiketi sıkışık, küçük.",
+    "oneri": "Halk etiketini ayrı satıra al (667'deki gibi), punto büyüt."
+   }
+  ],
+  "ozet": "Sekmeler ve savaş düğmeleri işlevsel, 667 temiz; küçük/tekrarlı portreler ve ork olmayan Kragmir rakipleri puanı düşürüyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_Dovus_Kragmir",
+  "puan": 83,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Rakip kartlarında portre alanı küçük; üstteki lig/hak şeridi alanı yiyor, referanstaki büyük portreli kart hiyerarşisi zayıf (667'de portreler çok küçük).",
+    "oneri": "Lig şeridini inceltip portre yüksekliğini artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Rakip portreleri küçük, karanlık ve savaşçı duruşu yok (Kragmir görünümünde rakipler yaşlı/soylu kadın büstleri).",
+    "istenen_grafik": "Meydan rakip portreleri: halka göre savaşçı yarım boy portreler",
+    "boyut": "300x360 opak",
+    "halk": "ortak (her halk için set)"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Portreler kartta kırpık, ortadakinde sağ kenarda kesik süs parçası; düşük kontrast.",
+    "istenen_grafik": "Kart çerçevesine oturan rakip portreleri",
+    "boyut": "300x360 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Sv. 3 · 1021 puan' satırı ile halk etiketi sıkışık, küçük.",
+    "oneri": "Halk etiketini ayrı satıra al (667'deki gibi), punto büyüt."
+   }
+  ],
+  "ozet": "Sekmeler ve savaş düğmeleri işlevsel, 667 temiz; küçük/tekrarlı portreler puanı düşürüyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_Marketi_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Bilgi satırında 'yenilenir.' tek başına ikinci satıra düşüyor (880).",
+    "oneri": "Metni kısalt veya genişliği ayarla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol dikey sekme sütununun altında belirgin boş alan.",
+    "oneri": "Sekmeleri dikeyde dağıt veya alta bilgi kutusu koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Eşya ikonları (bileği taşı) basit/düz çizim; referanstaki parlak çerçeveli ikonlardan zayıf.",
+    "oneri": "Daha ayrıntılı ikon seti."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kart açıklama yazıları küçük ve gri, 667'de 2-3 satıra bölünüyor.",
+    "oneri": "Boyut/kontrast artır."
+   }
+  ],
+  "ozet": "Düzen ve kart hiyerarşisi referansa uygun, Elentha paleti doğru, 667 temiz; sahne kapalı ve küçük boşluk/metin sorunları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_Marketi_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Bilgi satırında 'yenilenir.' tek başına ikinci satıra düşüyor (880).",
+    "oneri": "Metni kısalt veya genişliği ayarla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol dikey sekme sütununun altında belirgin boş alan.",
+    "oneri": "Sekmeleri dikeyde dağıt veya alta bilgi kutusu koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Eşya ikonları (bileği taşı) basit/düz çizim; referanstaki parlak çerçeveli ikonlardan zayıf.",
+    "oneri": "Daha ayrıntılı ikon seti."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kart açıklama yazıları küçük ve gri, 667'de 2-3 satıra bölünüyor.",
+    "oneri": "Boyut/kontrast artır."
+   }
+  ],
+  "ozet": "Kızıl/demir kimlik doğru, düzen işlevsel, 667 temiz; sahne kapalı ve küçük boşluk/metin sorunları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_San_Divani_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sekme adı 'Şan Dükkânı'; referans/ekran adı 'Şan Divanı'. 2.000 şan iki yerde tekrar ediyor.",
+    "oneri": "Adı 'Şan Divanı' yap, tekrarlanan şan göstergesini teke indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere halk sahnesini tamamen örtüyor; referansta şehir kenarlardan görünüyor.",
+    "oneri": "Pencere kenar payını artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Can/Saldırı/Savunma madalyonları düz, basit ikonlar; referanstaki parlak altın kalp, alevli kılıçlar, kule madalyonu kalitesinde değil.",
+    "istenen_grafik": "Üç adet nitelik madalyonu (Can kalp, Saldırı-Büyü çapraz alevli kılıç, Savunma kule)",
+    "boyut": "256x256 şeffaf PNG x3",
+    "halk": "halka özel renk varyantı"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sol sekme alt başlıkları ve bilgi şeridi küçük punto.",
+    "oneri": "Bir punto büyüt."
+   }
+  ],
+  "ozet": "Düzen sağlam ve 667'de sığıyor; madalyon grafikleri referansın gerisinde.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_San_Divani_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sekme adı 'Şan Dükkânı'; referans/ekran adı 'Şan Divanı'. 2.000 şan iki yerde tekrar ediyor.",
+    "oneri": "Adı 'Şan Divanı' yap, tekrarlanan şan göstergesini teke indir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere halk sahnesini tamamen örtüyor; referansta şehir kenarlardan görünüyor.",
+    "oneri": "Pencere kenar payını artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Can/Saldırı/Savunma madalyonları düz, basit ikonlar; referanstaki parlak altın kalp, alevli kılıçlar, kule madalyonu kalitesinde değil.",
+    "istenen_grafik": "Üç adet nitelik madalyonu (Can kalp, Saldırı-Büyü çapraz alevli kılıç, Savunma kule)",
+    "boyut": "256x256 şeffaf PNG x3",
+    "halk": "halka özel renk varyantı"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Sol sekme alt başlıkları ve bilgi şeridi küçük punto.",
+    "oneri": "Bir punto büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Kragmir arayüzünde Saldırı madalyonu lacivert; kızıl/demir paletle uyumsuz.",
+    "istenen_grafik": "Kragmir paletinde saldırı madalyonu",
+    "boyut": "256x256 şeffaf",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Düzen sağlam ve 667'de sığıyor; madalyon grafikleri referansın gerisinde.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_Sezonu_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 16,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol sekmelerin altında büyük boş alan.",
+    "oneri": "Sezon kartını yukarı al veya boşluğu daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere, arka plan görünmüyor.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Lig amblemi referansa göre küçük ve sade.",
+    "istenen_grafik": "256x256 şeffaf",
+    "boyut": "Elentha",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Ödül ikonları kalkan içinde düz vektör glif; referanstaki boyalı ödül görselleri (madalya, yakut yığını, sandık) yok.",
+    "istenen_grafik": "128x128 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "İlerleme açıklaması küçük gri yazı.",
+    "oneri": "12px ve açık renk."
+   }
+  ],
+  "ozet": "Hiyerarşi referansa yakın, 667'de temiz; ödül ikonları düz glif.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Meydan_Sezonu_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 16,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol sekmelerin altında büyük boş alan.",
+    "oneri": "Sezon kartını yukarı al veya boşluğu daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere, arka plan görünmüyor.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Lig amblemi referansa göre küçük ve sade.",
+    "istenen_grafik": "256x256 şeffaf",
+    "boyut": "Kragmir",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Ödül ikonları kalkan içinde düz vektör glif; referanstaki boyalı ödül görselleri (madalya, yakut yığını, sandık) yok.",
+    "istenen_grafik": "128x128 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "İlerleme açıklaması küçük gri yazı.",
+    "oneri": "12px ve açık renk."
+   }
+  ],
+  "ozet": "Hiyerarşi referansa yakın, 667'de temiz; ödül ikonları düz glif.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ogretici_Orman_Elentha",
+  "puan": 94,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 15,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Referanstaki kişiselleştirilmiş karşılama satırı (Hoş geldin ...) yok.",
+    "oneri": "Diyalog altına oyuncu adlı karşılama satırı ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Şaman portresi referansa göre küçük (ekranın ~%30'u).",
+    "oneri": "Portreyi ekran yüksekliğinin ~%60'ına büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Diyalog paneli düz; referanstaki rün oymalı üst bant ve amblemler yok.",
+    "istenen_grafik": "Rün oymalı diyalog paneli üst bandı, halk amblemli",
+    "boyut": "1600x60 PNG şeffaf, 9-dilim",
+    "halk": "Elentha"
+   }
+  ],
+  "ozet": "Sahne referansla aynı; küçük portre ve sade diyalog paneli.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ogretici_Orman_Kragmir",
+  "puan": 94,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 15,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Referanstaki kişiselleştirilmiş karşılama satırı (Hoş geldin ...) yok.",
+    "oneri": "Diyalog altına oyuncu adlı karşılama satırı ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Şaman portresi referansa göre küçük (ekranın ~%30'u).",
+    "oneri": "Portreyi ekran yüksekliğinin ~%60'ına büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Diyalog paneli düz; referanstaki rün oymalı üst bant ve amblemler yok.",
+    "istenen_grafik": "Rün oymalı diyalog paneli üst bandı, halk amblemli",
+    "boyut": "1600x60 PNG şeffaf, 9-dilim",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Sahne referansla aynı; küçük portre ve sade diyalog paneli.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ortak_Sunucu_Secimi",
+  "puan": 92,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 20,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sunucu panelinin alt yarısı süs eğrisiyle boş kalıyor.",
+    "oneri": "Paneli tek sunucu için kısaltın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Oyuna Gir' düğmesi referanstan küçük ve alt kenara yakın.",
+    "oneri": "Düğmeyi büyütüp yukarı alın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Logo referanstan küçük; karakterler kadrajda biraz kesik.",
+    "istenen_grafik": "-",
+    "boyut": "-",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Powered by BFS Game' ve sütun başlıkları çok küçük.",
+    "oneri": "Puntoyu artırın."
+   }
+  ],
+  "ozet": "Referansa çok yakın; küçük ölçek farkları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Ortak_Yukleme",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 10,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 10,
+    "aciklama": "Referanstaki iki krallık sahnesi (beyaz Elentha şehri, lavlı Kragmir kalesi, aradaki köprü, iki sancak) yok; karanlık siluet zemin üzerinde büyük logo amblemi.",
+    "istenen_grafik": "İki halk başkentini köprüyle bağlayan yükleme sahnesi",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "İpucu metni ekranın alt kenarına çok yakın.",
+    "oneri": "Çubuk+ipucu bloğunu birkaç px yukarı al."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'HAZIR...' etiketi ve ipucu metni küçük.",
+    "oneri": "Punto büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Amblem halkasının dış kenarında hafif parıltı/hale geçişi sert.",
+    "istenen_grafik": "Amblem için yumuşak dış ışıma katmanı",
+    "boyut": "~600x600 şeffaf PNG",
+    "halk": "ortak"
+   }
+  ],
+  "ozet": "Çubuk ve ipucu doğru, 667 temiz; referans sahnesi yerine logo ağırlıklı karanlık kompozisyon. NOT (kullanıcı kararına): logodaki kızıl sembol üçüncü taraf bir oyunun (World of Warcraft 'Horde') armasına belirgin benzerlik gösteriyor; puan düşülmedi.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Oyuncu_Pazari_Elentha",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Süzgeç satırı sıkışık: 'Her nadirlik▾' yazısı oka değiyor, arama kutusu 667'de çok dar ('Eşya ara...' kesik görünümlü), başlık plakası 'İlanlarım' sekmesine yaslanıyor.",
+    "oneri": "Süzgeçleri iki satıra böl veya açılır menüye topla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Seçili eşya panelinde stat ile fiyat arasında büyük boş alan (880).",
+    "oneri": "Boşluğa set/karşılaştırma bilgisi koy veya paneli daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Liste satırlarındaki eşya ikonları çok küçük ve koyu; referanstaki nadirlik renkli ikon yuvaları yok.",
+    "istenen_grafik": "Nadirlik renkli küçük eşya yuvası arka planı",
+    "boyut": "~48x48 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Süzgeç/açılır menü yazıları küçük; 'Kalan: 45sa 13dk' gri ve zayıf.",
+    "oneri": "Boyut ve kontrast artır."
+   }
+  ],
+  "ozet": "Liste/detay hiyerarşisi doğru, Elentha paleti uygun; süzgeç satırı sıkışık, ikonlar küçük, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Oyuncu_Pazari_Kragmir",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Süzgeç satırı sıkışık: 'Her nadirlik▾' yazısı oka değiyor, arama kutusu 667'de çok dar ('Eşya ara...' kesik görünümlü), başlık plakası 'İlanlarım' sekmesine yaslanıyor.",
+    "oneri": "Süzgeçleri iki satıra böl veya açılır menüye topla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Seçili eşya panelinde stat ile fiyat arasında büyük boş alan (880).",
+    "oneri": "Boşluğa set/karşılaştırma bilgisi koy veya paneli daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Liste satırlarındaki eşya ikonları çok küçük ve koyu; referanstaki nadirlik renkli ikon yuvaları yok.",
+    "istenen_grafik": "Nadirlik renkli küçük eşya yuvası arka planı",
+    "boyut": "~48x48 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Süzgeç/açılır menü yazıları küçük; 'Kalan: 45sa 13dk' gri ve zayıf.",
+    "oneri": "Boyut ve kontrast artır."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Başlıktaki Pazar ikonu mavi tonlu; Kragmir paletine uymuyor.",
+    "oneri": "Kragmir için kızıl/demir tonlu ikon."
+   }
+  ],
+  "ozet": "Liste/detay hiyerarşisi doğru, 667 kırpılmasız; süzgeç satırı sıkışık, ikonlar küçük, sahne kapalı, başlık ikonu mavi.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "PVE_Bolgeler_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki büyük seçili bölge afişi ve 'SAVAŞA GİR' ana eylemi yok; ekran başlığı 'PVE' yerine 'KAPI'; hiyerarşi aşama ızgarasına kaymış.",
+    "oneri": "Seçili bölge için geniş afiş alanı ve belirgin ana eylem düğmesi ekle; başlığı netleştir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de 25 aşama ızgarası sığmıyor, kaydırma gerekiyor; sol bilgi kutusu metni kenara dayanıyor.",
+    "oneri": "Izgarayı referanstaki gibi 10'luk sayfalı şeride çevir."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Bölge açıklaması solgun arka plan üzerinde; referanstaki büyük bölge illüstrasyonu yok, kart görselleri karanlık/çamurlu.",
+    "istenen_grafik": "Her bölge için geniş afiş illüstrasyonu (Vahran Ovası, Kül Geçidi, Kızıl Bahar Meydanı, Sisli Çukur)",
+    "boyut": "1600x400 4:1 opak x4",
+    "halk": "ortak"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Bölge küçük resimleri karanlık ve düşük kontrastlı.",
+    "istenen_grafik": "Bölge kart küçük resimleri",
+    "boyut": "400x160 opak x4",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de açıklama ve sol bilgi kutusu metni çok küçük ve yoğun.",
+    "oneri": "Metni kısalt, punto büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Bölge kartı etiketleri görsel üzerinde düşük kontrast ('Vahran Ovası' kenara sıkışık).",
+    "oneri": "Etiketlere koyu alt degrade ekle."
+   }
+  ],
+  "ozet": "İşlevsel ama referans hiyerarşisinden (afiş + Savaşa Gir) belirgin sapma; 667'de yoğun.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "PVE_Bolgeler_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki büyük seçili bölge afişi ve 'SAVAŞA GİR' ana eylemi yok; ekran başlığı 'PVE' yerine 'KAPI'; hiyerarşi aşama ızgarasına kaymış.",
+    "oneri": "Seçili bölge için geniş afiş alanı ve belirgin ana eylem düğmesi ekle; başlığı netleştir."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de 25 aşama ızgarası sığmıyor, kaydırma gerekiyor; sol bilgi kutusu metni kenara dayanıyor.",
+    "oneri": "Izgarayı referanstaki gibi 10'luk sayfalı şeride çevir."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Bölge açıklaması solgun arka plan üzerinde; referanstaki büyük bölge illüstrasyonu yok, kart görselleri karanlık/çamurlu.",
+    "istenen_grafik": "Her bölge için geniş afiş illüstrasyonu (Vahran Ovası, Kül Geçidi, Kızıl Bahar Meydanı, Sisli Çukur)",
+    "boyut": "1600x400 4:1 opak x4",
+    "halk": "ortak"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Bölge küçük resimleri karanlık ve düşük kontrastlı.",
+    "istenen_grafik": "Bölge kart küçük resimleri",
+    "boyut": "400x160 opak x4",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de açıklama ve sol bilgi kutusu metni çok küçük ve yoğun.",
+    "oneri": "Metni kısalt, punto büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Bölge kartı etiketleri görsel üzerinde düşük kontrast ('Vahran Ovası' kenara sıkışık).",
+    "oneri": "Etiketlere koyu alt degrade ekle."
+   }
+  ],
+  "ozet": "İşlevsel ama referans hiyerarşisinden (afiş + Savaşa Gir) belirgin sapma; 667'de yoğun.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "PVE_Dunya_Baskini_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 13,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol gezinme düğmeleri arasında düzensiz büyük boşluklar.",
+    "oneri": "Düğmeleri üstten eşit aralıkla diz."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Irk katkısı çubuğu dar ve etiketleri altta dağınık; 'Hafta sonu açılır/Bugün' yığılı.",
+    "oneri": "Irk çubuğunu tam genişlik yap, etiketleri çubuk içine al."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Boss afişinde Karadun küçük ve köşede; referanstaki dev boss illüstrasyonu yok.",
+    "istenen_grafik": "1600x400 opak",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere tam ekran, arka plan sahnesi yok.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Baraj ödülleri metin listesi + küçük glif; referanstaki ödül kutucukları/ikonları yok.",
+    "istenen_grafik": "96x96 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Küçük ve yoğun ödül metni.",
+    "oneri": "Ödül kutucuklarına geç, metni kısalt."
+   }
+  ],
+  "ozet": "Doğru durum ve 667'de sığıyor; boss afişi ve ödül sunumu referansın gerisinde.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "PVE_Dunya_Baskini_Kragmir",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 13,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol gezinme düğmeleri arasında düzensiz büyük boşluklar.",
+    "oneri": "Düğmeleri üstten eşit aralıkla diz."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Irk katkısı çubuğu dar ve etiketleri altta dağınık; 'Hafta sonu açılır/Bugün' yığılı.",
+    "oneri": "Irk çubuğunu tam genişlik yap, etiketleri çubuk içine al."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Boss afişinde Karadun küçük ve köşede; referanstaki dev boss illüstrasyonu yok.",
+    "istenen_grafik": "1600x400 opak",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere tam ekran, arka plan sahnesi yok.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Baraj ödülleri metin listesi + küçük glif; referanstaki ödül kutucukları/ikonları yok.",
+    "istenen_grafik": "96x96 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Küçük ve yoğun ödül metni.",
+    "oneri": "Ödül kutucuklarına geç, metni kısalt."
+   }
+  ],
+  "ozet": "Doğru durum ve 667'de sığıyor; boss afişi ve ödül sunumu referansın gerisinde.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "PVE_Zindanlar_Elentha",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Seçili zindan için 'Muhtemel Ganimetler' önizlemesi yok; referans hiyerarşisinde ödül bloğu eksik.",
+    "oneri": "Sağ ayrıntı alanına ödül ikonları satırı ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de zindan kartlarında adlar iki satıra kırılıyor (Yeraltı Ocağı, Mühürlü Oda), kartlar sıkışık.",
+    "oneri": "667'de kart adı puntosunu küçült veya kart sayısını kaydırmalı yap."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; seçili zindan görseli referansa göre küçük.",
+    "oneri": "Zindan görselini ayrıntı alanının tamamına genişlet."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Zindan kartlarının küçük resimleri neredeyse siyah; görsel olarak ayırt edilemiyor.",
+    "istenen_grafik": "Her zindan için ayrı, parlak küçük kart görseli (5 adet)",
+    "boyut": "320x120 opak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de üst düzen satırı ve açıklama metinleri çok küçük/yoğun.",
+    "oneri": "Satır başına bilgi azalt, puntoyu 11px üstünde tut."
+   }
+  ],
+  "ozet": "İşlevsel ama kart görselleri karanlık, ödül önizlemesi eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "PVE_Zindanlar_Kragmir",
+  "puan": 81,
+  "alt": {
+   "yerlesim": 28,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Seçili zindan için 'Muhtemel Ganimetler' önizlemesi yok; referans hiyerarşisinde ödül bloğu eksik.",
+    "oneri": "Sağ ayrıntı alanına ödül ikonları satırı ekle."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "667'de zindan kartlarında adlar iki satıra kırılıyor (Yeraltı Ocağı, Mühürlü Oda), kartlar sıkışık.",
+    "oneri": "667'de kart adı puntosunu küçült veya kart sayısını kaydırmalı yap."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; seçili zindan görseli referansa göre küçük.",
+    "oneri": "Zindan görselini ayrıntı alanının tamamına genişlet."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Zindan kartlarının küçük resimleri neredeyse siyah; görsel olarak ayırt edilemiyor.",
+    "istenen_grafik": "Her zindan için ayrı, parlak küçük kart görseli (5 adet)",
+    "boyut": "320x120 opak",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de üst düzen satırı ve açıklama metinleri çok küçük/yoğun.",
+    "oneri": "Satır başına bilgi azalt, puntoyu 11px üstünde tut."
+   }
+  ],
+  "ozet": "Kırmızı kit doğru; kart görselleri karanlık, ödül önizlemesi eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Posta_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 26,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Ayrıntı panelinde referanstaki 'SİL' düğmesi yok; posta silinemiyor.",
+    "oneri": "Ekleri Al yanına Sil düğmesi ekleyin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Orta liste sütunu ve sol sekme sütununun altı büyük boş alan.",
+    "oneri": "Liste alanını ve sütun genişliklerini dengeleyin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Tüm Ekleri Al' gri/pasif görünüyor ama ekli posta var; durum tutarsız.",
+    "oneri": "Ekli posta varsa etkin stil kullanın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki aydınlık mavi-altın Başkent saray/meydan iç-dış mekânı (sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Ek kutuları çerçevesiz düz koyu karolar; referanstaki çerçeveli ödül yuvaları yok.",
+    "istenen_grafik": "Ödül/ek yuvası çerçevesi",
+    "boyut": "80x80, 9-slice, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'2× Kaba Bileği Taşı' etiketi iki satıra kırılıp kutuya sıkışıyor.",
+    "oneri": "Etiketi kısaltın veya kutuyu genişletin."
+   }
+  ],
+  "ozet": "Sil eylemi eksik, boşluk dengesi zayıf, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Posta_Kragmir",
+  "puan": 80,
+  "alt": {
+   "yerlesim": 26,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Ayrıntı panelinde referanstaki 'SİL' düğmesi yok; posta silinemiyor.",
+    "oneri": "Ekleri Al yanına Sil düğmesi ekleyin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Orta liste sütunu ve sol sekme sütununun altı büyük boş alan.",
+    "oneri": "Liste alanını ve sütun genişliklerini dengeleyin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "'Tüm Ekleri Al' gri/pasif görünüyor ama ekli posta var; durum tutarsız.",
+    "oneri": "Ekli posta varsa etkin stil kullanın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranı neredeyse tamamen kaplıyor; referanstaki kızıl lav ışıklı demir kale/meydan (kızıl sancaklı) arka planı görünmüyor, kenarda yalnız genel orman/kaya şeridi kalıyor.",
+    "oneri": "Pencereyi daraltıp yanlarda halk sahnesini gösterin ya da halkın başkent sahnesini arka plan olarak kullanın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Ek kutuları çerçevesiz düz koyu karolar; referanstaki çerçeveli ödül yuvaları yok.",
+    "istenen_grafik": "Ödül/ek yuvası çerçevesi",
+    "boyut": "80x80, 9-slice, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'2× Kaba Bileği Taşı' etiketi iki satıra kırılıp kutuya sıkışıyor.",
+    "oneri": "Etiketi kısaltın veya kutuyu genişletin."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Başlık bandı gri; kızıl kimlik zayıf.",
+    "oneri": "Başlık bandını kızıl tona çekin."
+   }
+  ],
+  "ozet": "Sil eylemi eksik, boşluk dengesi zayıf, sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Premium_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Kademeleri ayıran bronz/gümüş/platin taçlar ve kademeye özgü kart çerçeveleri yok; üç kart aynı çerçeve, kademe yalnız küçük kalkan amblemiyle ayrılıyor.",
+    "istenen_grafik": "Bronz/gümüş/platin taç ikonları ve kademe renkli kart çerçevesi",
+    "boyut": "3 x 160x110 şeffaf PNG + 9-dilim çerçeve",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Fayda listesi yoğun; '(normal 10)' yetim satır.",
+    "oneri": "Satırı önceki maddeye birleştir, satır aralığını aç."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "AL/YAKINDA düğmeleri referansa göre küçük (667'de ~40px yükseklik sınırda).",
+    "oneri": "Düğmeleri büyüt (≥44px)."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere arkası jenerik köy/kaya zemini; halk başkenti sahnesi değil.",
+    "istenen_grafik": "Halk başkenti arka planı",
+    "boyut": "2340x1080 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Fayda maddeleri küçük punto.",
+    "oneri": "Punto 1-2px büyüt."
+   }
+  ],
+  "ozet": "Temiz ve okunaklı, 667'de kesilme yok; kademe taçları/çerçeveleri eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Premium_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Kademeleri ayıran bronz/gümüş/platin taçlar ve kademeye özgü kart çerçeveleri yok; üç kart aynı çerçeve, kademe yalnız küçük kalkan amblemiyle ayrılıyor.",
+    "istenen_grafik": "Bronz/gümüş/platin taç ikonları ve kademe renkli kart çerçevesi",
+    "boyut": "3 x 160x110 şeffaf PNG + 9-dilim çerçeve",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Fayda listesi yoğun; '(normal 10)' yetim satır.",
+    "oneri": "Satırı önceki maddeye birleştir, satır aralığını aç."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "AL/YAKINDA düğmeleri referansa göre küçük (667'de ~40px yükseklik sınırda).",
+    "oneri": "Düğmeleri büyüt (≥44px)."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere arkası jenerik köy/kaya zemini; halk başkenti sahnesi değil.",
+    "istenen_grafik": "Halk başkenti arka planı",
+    "boyut": "2340x1080 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Fayda maddeleri küçük punto.",
+    "oneri": "Punto 1-2px büyüt."
+   }
+  ],
+  "ozet": "Temiz ve okunaklı, 667'de kesilme yok; kademe taçları/çerçeveleri eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Profil_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Ayar (dişli) düğmesi kapatma düğmesine bitişik, başlık bölgesinde sıkışık.",
+    "oneri": "Aralarına boşluk ver veya dişliyi başka yere taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Boş ekipman yuvalarındaki yer tutucu siluetler çok soluk; ekipman bölümü ölü görünüyor.",
+    "oneri": "Yer tutucu kontrastını artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Çavuş · Yüzbaşı için 1.000 Şan' ve 'XP %0,0' küçük; 667'de 'Başarısız Basma' iki satıra bölünüyor.",
+    "oneri": "Boyut/aralık düzelt."
+   }
+  ],
+  "ozet": "Kendi profil durumu doğru, hiyerarşi ve Elentha kimliği iyi, 667 temiz; sahne kapalı, küçük sıkışıklıklar.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Profil_Kragmir",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Ayar (dişli) düğmesi kapatma düğmesine bitişik, başlık bölgesinde sıkışık.",
+    "oneri": "Aralarına boşluk ver veya dişliyi başka yere taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Boş ekipman yuvalarındaki yer tutucu siluetler çok soluk; ekipman bölümü ölü görünüyor.",
+    "oneri": "Yer tutucu kontrastını artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Çavuş · Yüzbaşı için 1.000 Şan' ve 'XP %0,0' küçük; 667'de 'Başarısız Basma' iki satıra bölünüyor.",
+    "oneri": "Boyut/aralık düzelt."
+   }
+  ],
+  "ozet": "Yeşil tenli ork portresi ve kızıl/demir kimlik doğru, 667 temiz; sahne kapalı, küçük sıkışıklıklar.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Promosyon_Kodu_Elentha",
+  "puan": 92,
+  "alt": {
+   "yerlesim": 35,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Arka plan sahnesi referanstaki halk meydanından farklı.",
+    "istenen_grafik": "Halk meydanı arka planı",
+    "boyut": "2340x1080 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Başlık üstünde referanstaki büyük halk arması (kartal/göz) yok; başlık şeridi sade.",
+    "istenen_grafik": "Pencere üstü halk arması",
+    "boyut": "200x120 şeffaf",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Açıklama metni küçük punto.",
+    "oneri": "Bir punto büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Pencerede halk amblemi küçük/zayıf.",
+    "istenen_grafik": "Halk arması (yukarıdaki ile ortak)",
+    "boyut": "200x120 şeffaf",
+    "halk": "Elentha"
+   }
+  ],
+  "ozet": "Temiz ve referansa yakın; halk arması eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Promosyon_Kodu_Kragmir",
+  "puan": 92,
+  "alt": {
+   "yerlesim": 35,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Arka plan sahnesi referanstaki halk meydanından farklı.",
+    "istenen_grafik": "Halk meydanı arka planı",
+    "boyut": "2340x1080 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Başlık üstünde referanstaki büyük halk arması (kartal/göz) yok; başlık şeridi sade.",
+    "istenen_grafik": "Pencere üstü halk arması",
+    "boyut": "200x120 şeffaf",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Açıklama metni küçük punto.",
+    "oneri": "Bir punto büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Pencerede halk amblemi küçük/zayıf.",
+    "istenen_grafik": "Halk arması (yukarıdaki ile ortak)",
+    "boyut": "200x120 şeffaf",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Temiz ve referansa yakın; halk arması eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Saman_Yashka_Diyalogu_Elentha",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 15,
+   "halk": 5
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Portre sol altta alçak ve kenara itilmiş; diyalog kutusuyla dengesiz.",
+    "oneri": "Portreyi yukarı/sola hizala."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Yashka portresi referansa göre küçük; kadraj belden yukarı ve sahne hâkimiyeti zayıf.",
+    "istenen_grafik": "900x1200 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Portre kenarları arka plana yumuşak geçmiyor, koyu hale var.",
+    "istenen_grafik": "900x1200 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 5,
+    "aciklama": "Yashka teni gri/zeytin, yaşlı insan kadın gibi; referanstaki YEŞİL tenli ork şaman kimliği zayıf.",
+    "istenen_grafik": "900x1200 şeffaf",
+    "boyut": "Kragmir",
+    "halk": null
+   }
+  ],
+  "ozet": "Diyalog kutusu ve sahne iyi, 667'de temiz; Yashka ork yeşili değil ve küçük.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Saman_Yashka_Diyalogu_Kragmir",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 15,
+   "halk": 5
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Portre sol altta alçak ve kenara itilmiş; diyalog kutusuyla dengesiz.",
+    "oneri": "Portreyi yukarı/sola hizala."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Yashka portresi referansa göre küçük; kadraj belden yukarı ve sahne hâkimiyeti zayıf.",
+    "istenen_grafik": "900x1200 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Portre kenarları arka plana yumuşak geçmiyor, koyu hale var.",
+    "istenen_grafik": "900x1200 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 5,
+    "aciklama": "Yashka teni gri/zeytin, yaşlı insan kadın gibi; referanstaki YEŞİL tenli ork şaman kimliği zayıf.",
+    "istenen_grafik": "900x1200 şeffaf",
+    "boyut": "Kragmir",
+    "halk": null
+   }
+  ],
+  "ozet": "Diyalog kutusu ve sahne iyi, 667'de temiz; Yashka ork yeşili değil ve küçük.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Savas_Ici_Minimum_HUD_Elentha",
+  "puan": 88,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 15,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Düşmanlardan biri kahramanın hemen önünde/arkasında konumlanıyor; can çubuğu kahramanın üstüne biniyor, 667'de 'PUSU' afişinin arkasında kalıyor.",
+    "oneri": "Düşman yerleşimini sağ yarıda tut, kahramanla en az 1 gövde boşluk bırak."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Kahraman ve düşmanlar referansa göre çok küçük; sahne kompozisyonu boş.",
+    "oneri": "Birim ölçeğini ~1.5x büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Beceri çubuğu küçük ve ekranın ortasında dar; referanstaki geniş çerçeveli çubuk hissi yok.",
+    "oneri": "Çubuğu genişlet, yuva boyutlarını büyüt."
+   }
+  ],
+  "ozet": "HUD minimal ve temiz; birimler küçük ve bir düşman kahramanla çakışık konumda.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Savas_Ici_Minimum_HUD_Kragmir",
+  "puan": 84,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 15,
+   "halk": 6
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Düşmanlardan biri kahramanın hemen önünde/arkasında konumlanıyor; can çubuğu kahramanın üstüne biniyor, 667'de 'PUSU' afişinin arkasında kalıyor.",
+    "oneri": "Düşman yerleşimini sağ yarıda tut, kahramanla en az 1 gövde boşluk bırak."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Kahraman ve düşmanlar referansa göre çok küçük; sahne kompozisyonu boş.",
+    "oneri": "Birim ölçeğini ~1.5x büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Beceri çubuğu küçük ve ekranın ortasında dar; referanstaki geniş çerçeveli çubuk hissi yok.",
+    "oneri": "Çubuğu genişlet, yuva boyutlarını büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Ork kahramanın teni belirgin yeşil değil.",
+    "istenen_grafik": "Belirgin yeşil tenli ork savaş modeli",
+    "boyut": "1024x1536 PNG şeffaf",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "İlk beceri ikonu mavi zırhlı insan şövalye gösteriyor; Kragmir'e özgü değil.",
+    "istenen_grafik": "Kragmir ork savaşçı beceri ikonu",
+    "boyut": "128x128 PNG",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "HUD temiz; birimler küçük, düşman kahramanın arkasında, ork kimliği zayıf.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Savas_Oncesi_VS_Elentha",
+  "puan": 79,
+  "alt": {
+   "yerlesim": 25,
+   "sahne": 13,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki 'Olası Ganimet' satırı yok; yerine dalga kutuları var, ödül bilgisi görünmüyor.",
+    "oneri": "Ganimet satırını ekleyin (dalgalar ikincil olabilir)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Kahraman kartında 'Karakter' düğmesi ve istatistik kutusu portrenin üstüne biniyor; kahraman sol alta sıkışmış.",
+    "oneri": "Portre ile istatistikleri ayrı bölgeye alın, düğmeyi kart başlığına taşıyın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Kahraman portresi küçük/kesik, referanstaki göğüs üstü kahraman kartı kompozisyonu yok.",
+    "istenen_grafik": "Elentha kahraman VS kart portresi (göğüs üstü)",
+    "boyut": "400x300, opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Arka plan sahnesi pencereyle tamamen kapalı.",
+    "oneri": "Pencere kenarlarında halk sahnesini gösterin."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Dalga kutuları sade düz paneller.",
+    "istenen_grafik": "Dalga kartı çerçevesi",
+    "boyut": "160x60, 9-slice, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de dalga metinleri üç satıra kırılıp sıkışıyor.",
+    "oneri": "Metni kısaltın veya puntoyu ayarlayın."
+   }
+  ],
+  "ozet": "Ganimet bilgisi yok, kahraman kartı sıkışık.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Savas_Oncesi_VS_Kragmir",
+  "puan": 77,
+  "alt": {
+   "yerlesim": 25,
+   "sahne": 13,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Referanstaki 'Olası Ganimet' satırı yok; yerine dalga kutuları var, ödül bilgisi görünmüyor.",
+    "oneri": "Ganimet satırını ekleyin (dalgalar ikincil olabilir)."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Kahraman kartında 'Karakter' düğmesi ve istatistik kutusu portrenin üstüne biniyor; kahraman sol alta sıkışmış ve 880'de görsel kartın alt kenarından taşıyor.",
+    "oneri": "Portre ile istatistikleri ayrı bölgeye alın, düğmeyi kart başlığına taşıyın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Kahraman portresi küçük/kesik, referanstaki göğüs üstü kahraman kartı kompozisyonu yok.",
+    "istenen_grafik": "Kragmir kahraman VS kart portresi (göğüs üstü)",
+    "boyut": "400x300, opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Arka plan sahnesi pencereyle tamamen kapalı.",
+    "oneri": "Pencere kenarlarında halk sahnesini gösterin."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Dalga kutuları sade düz paneller.",
+    "istenen_grafik": "Dalga kartı çerçevesi",
+    "boyut": "160x60, 9-slice, şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de dalga metinleri üç satıra kırılıp sıkışıyor.",
+    "oneri": "Metni kısaltın veya puntoyu ayarlayın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Thrak portresi yeşil ork teni belirgin değil (gri-kahve).",
+    "istenen_grafik": "Yeşil tenli ork Thrak VS portresi",
+    "boyut": "400x300, opak",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Ganimet bilgisi yok, kahraman kartı sıkışık.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Savas_Sonucu_Zafer_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Ödül kalkanlarındaki ikonlar (akçe, XP, eşya) kalkana göre küçük.",
+    "oneri": "İkonları kalkanın ~%50'sine büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Ödül ikonları düşük ayrıntılı; eşya ikonu jenerik küçük şişe, XP kalkanı sade.",
+    "istenen_grafik": "Ayrıntılı akçe yığını, XP kalkanı ve eşya ikonları",
+    "boyut": "160x160 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Referanstaki kıvılcım/kor parçacıklı savaş alanı atmosferi zayıf.",
+    "istenen_grafik": "Kor/kıvılcım parçacık katmanı",
+    "boyut": "2340x1080 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Bölüm alt başlığı küçük.",
+    "oneri": "Punto büyüt."
+   }
+  ],
+  "ozet": "Referansa yakın, halk renkleri doğru, 667 temiz; ödül ikonları küçük/sade.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Savas_Sonucu_Zafer_Kragmir",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Ödül kalkanlarındaki ikonlar (akçe, XP, eşya) kalkana göre küçük.",
+    "oneri": "İkonları kalkanın ~%50'sine büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Ödül ikonları düşük ayrıntılı; eşya ikonu jenerik küçük şişe, XP kalkanı sade.",
+    "istenen_grafik": "Ayrıntılı akçe yığını, XP kalkanı ve eşya ikonları",
+    "boyut": "160x160 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Referanstaki kıvılcım/kor parçacıklı savaş alanı atmosferi zayıf.",
+    "istenen_grafik": "Kor/kıvılcım parçacık katmanı",
+    "boyut": "2340x1080 şeffaf PNG",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Bölüm alt başlığı küçük.",
+    "oneri": "Punto büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Alt düğme sırası pencerenin alt çerçevesine yapışık, nefes payı yok.",
+    "oneri": "Düğmeleri birkaç px yukarı al / ödül alanını daralt."
+   }
+  ],
+  "ozet": "Referansa yakın, halk renkleri doğru, 667 temiz; ödül ikonları küçük/sade.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Siralama_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol dikey sekme sütununun altında geniş boş alan.",
+    "oneri": "Sekmeleri dağıt veya alta oyuncunun kendi sırasını koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Satırlar düz gradyan; portreler küçük.",
+    "oneri": "Satır çerçevesine ortak kit kenarı, portre boyutunu büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Sv. 65 · Eşya Sv. 102' küçük ve gri; 667'de zayıf.",
+    "oneri": "Kontrast artır."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Satırlar kahverengi/altın; referanstaki Elentha mavisi satır zemini yok.",
+    "oneri": "Elentha'da satır zeminini laciverte çevir."
+   }
+  ],
+  "ozet": "Hiyerarşi doğru, 667 kırpılmasız (son satır kaydırma ile soluyor); sahne kapalı, satırlar Elentha mavisi taşımıyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Siralama_Kragmir",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol dikey sekme sütununun altında geniş boş alan.",
+    "oneri": "Sekmeleri dağıt veya alta oyuncunun kendi sırasını koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Satırlar düz gradyan; portreler küçük.",
+    "oneri": "Satır çerçevesine ortak kit kenarı, portre boyutunu büyüt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "'Sv. 65 · Eşya Sv. 102' küçük ve gri; 667'de zayıf.",
+    "oneri": "Kontrast artır."
+   }
+  ],
+  "ozet": "Hiyerarşi ve kızıl kimlik doğru, 667 kırpılmasız; sahne kapalı ve küçük boşluk/kontrast sorunları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Sohbet_Elentha",
+  "puan": 90,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Duyuru şeridi ile mesaj listesi arasında boş bant.",
+    "oneri": "Boşluğu kaldır, mesajları duyurunun altına yasla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "880'de sol sekme sütununun altı büyük boş alan.",
+    "oneri": "Sekme sütununu içerikle dengele veya daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere sahneyi tamamen örtüyor.",
+    "oneri": "Kenar payı bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Oyuncu portre çerçeveleri tutarsız (bir kısmı yeşil bayraklı, biri düz).",
+    "istenen_grafik": "Ortak sohbet portre çerçevesi",
+    "boyut": "64x64 şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Zaman damgası ve sekme alt başlıkları küçük/soluk.",
+    "oneri": "Kontrastı artır."
+   }
+  ],
+  "ozet": "İşlevsel ve 667'de sığıyor; boş alanlar ve tutarsız portre çerçeveleri.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Sohbet_Kragmir",
+  "puan": 90,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Duyuru şeridi ile mesaj listesi arasında boş bant.",
+    "oneri": "Boşluğu kaldır, mesajları duyurunun altına yasla."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "880'de sol sekme sütununun altı büyük boş alan.",
+    "oneri": "Sekme sütununu içerikle dengele veya daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere sahneyi tamamen örtüyor.",
+    "oneri": "Kenar payı bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Oyuncu portre çerçeveleri tutarsız (bir kısmı yeşil bayraklı, biri düz).",
+    "istenen_grafik": "Ortak sohbet portre çerçevesi",
+    "boyut": "64x64 şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Zaman damgası ve sekme alt başlıkları küçük/soluk.",
+    "oneri": "Kontrastı artır."
+   }
+  ],
+  "ozet": "İşlevsel ve 667'de sığıyor; boş alanlar ve tutarsız portre çerçeveleri.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Takvim_Yedi_Gun_Elentha",
+  "puan": 87,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol sekme sütununun altında büyük boş alan.",
+    "oneri": "Boşluğu daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Gün hücreleri sıkışık, ikonlar küçük.",
+    "oneri": "Hücreleri büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Arka plan halka özgü başkent değil (genel köy).",
+    "istenen_grafik": "1760x812 opak",
+    "boyut": "Elentha",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Ödül ikonları küçük/düz; 7. gün sandığı ve örs yerine glif (damga) ikon.",
+    "istenen_grafik": "128x128 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Hücre sayıları ve açıklama küçük.",
+    "oneri": "12px+."
+   }
+  ],
+  "ozet": "Düzen referansa yakın ve 667'de sığıyor; ikonlar küçük/düz.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Takvim_Yedi_Gun_Kragmir",
+  "puan": 85,
+  "alt": {
+   "yerlesim": 31,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 11,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol sekme sütununun altında büyük boş alan.",
+    "oneri": "Boşluğu daralt."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Gün hücreleri sıkışık, ikonlar küçük.",
+    "oneri": "Hücreleri büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Arka plan halka özgü başkent değil (karanlık genel kaya).",
+    "istenen_grafik": "1760x812 opak",
+    "boyut": "Kragmir",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Ödül ikonları küçük/düz; 7. gün sandığı ve örs yerine glif (damga) ikon.",
+    "istenen_grafik": "128x128 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Hücre sayıları ve açıklama küçük.",
+    "oneri": "12px+."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Kızıl 'Ödülü Al' düğmesi koyu, düşük kontrast.",
+    "oneri": "Düğmeyi parlat/kontrast artır."
+   }
+  ],
+  "ozet": "Düzen referansa yakın ve 667'de sığıyor; ikonlar küçük/düz.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Tas_Yemini_Elentha",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol sekme sütununun altında geniş boş alan.",
+    "oneri": "Sekme yüksekliklerini artır veya boş alana bilgi kutusu koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referanstaki meydan/şehir sahnesi görünmüyor.",
+    "oneri": "Pencereye kenar payı ver."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Şampiyon figürü düz gri kutu içine yapıştırılmış gibi; referanstaki kaide/ışıklı vitrin yok, figür küçük ve soluk.",
+    "istenen_grafik": "Şampiyon vitrini: ışıklı kaideli dikey çerçeve arka planı",
+    "boyut": "300x420 PNG, iç alan şeffaf",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de 'Meydan birincisi' sekme alt etiketi iki satıra kırılıyor.",
+    "oneri": "Sekme alt etiketlerini kısalt veya genişliği artır."
+   }
+  ],
+  "ozet": "Düzen ve bilgi doğru; vitrin yapıştırma hissi ve sahne kaybı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Tas_Yemini_Kragmir",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol sekme sütununun altında geniş boş alan.",
+    "oneri": "Sekme yüksekliklerini artır veya boş alana bilgi kutusu koy."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere tüm ekranı kaplıyor; referanstaki meydan/şehir sahnesi görünmüyor.",
+    "oneri": "Pencereye kenar payı ver."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Şampiyon figürü düz gri kutu içine yapıştırılmış gibi; referanstaki kaide/ışıklı vitrin yok, figür küçük ve soluk.",
+    "istenen_grafik": "Şampiyon vitrini: ışıklı kaideli dikey çerçeve arka planı",
+    "boyut": "300x420 PNG, iç alan şeffaf",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "667'de 'Meydan birincisi' sekme alt etiketi iki satıra kırılıyor.",
+    "oneri": "Sekme alt etiketlerini kısalt veya genişliği artır."
+   }
+  ],
+  "ozet": "Kırmızı kit doğru; vitrin yapıştırma hissi ve sahne kaybı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Tuccar_Halvor_Elentha",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Satış alanında iki ürün ve altta büyük boşluk; ürün ızgarası referanstaki gibi dolu görünmüyor.",
+    "oneri": "Ürün kartlarını ızgaraya yayın veya alanı daraltın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan genel gece köyü; referanstaki mavi sancaklı Başkent pazar meydanı yok.",
+    "istenen_grafik": "Elentha pazar meydanı arka planı",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Çanta hücrelerinde +7/+2 rozetleri hücre çerçevesine binmiş.",
+    "oneri": "Rozetleri hücre içine hizalayın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Çanta fiyatları ve alt bilgi metni çok küçük.",
+    "oneri": "Puntoyu artırın."
+   }
+  ],
+  "ozet": "İşlevsel ve kesiksiz; sahne genel, küçük hizalama sorunları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Tuccar_Halvor_Kragmir",
+  "puan": 89,
+  "alt": {
+   "yerlesim": 33,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Satış alanında iki ürün ve altta büyük boşluk; ürün ızgarası referanstaki gibi dolu görünmüyor.",
+    "oneri": "Ürün kartlarını ızgaraya yayın veya alanı daraltın."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Arka plan genel gri kaya; referanstaki kızıl lav ışıklı Kragmir pazarı yok.",
+    "istenen_grafik": "Kragmir pazar meydanı arka planı",
+    "boyut": "2340x1080 16:9 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "Çanta hücrelerinde +7/+2 rozetleri hücre çerçevesine binmiş.",
+    "oneri": "Rozetleri hücre içine hizalayın."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Çanta fiyatları ve alt bilgi metni çok küçük.",
+    "oneri": "Puntoyu artırın."
+   }
+  ],
+  "ozet": "İşlevsel ve kesiksiz; sahne genel, küçük hizalama sorunları.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Vahran_Destani_Elentha",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Sol bölüm listesinde 8 bölümün yalnız 4-5'i görünüyor, kaydırma göstergesi yok; referansta tümü görünür.",
+    "oneri": "Satır yüksekliğini düşür ya da kaydırma çubuğu/ipucu ekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Referanstaki parşömen ayrıntı paneli ve büyük ödül döşemeleri yok; ödüller küçük çiplerde.",
+    "istenen_grafik": "Parşömen doku paneli (9-dilim) ve ödül döşeme ikonları",
+    "boyut": "parşömen ~600x300 opak 9-dilim; ikon 96x96 şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere arkasında halk başkenti sahnesi görünmüyor.",
+    "istenen_grafik": "Halk başkenti arka planı",
+    "boyut": "2340x1080 opak",
+    "halk": "Elentha"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Başlık 'DESTAN'; referanstaki 'VAHRAN DESTANI' kısaltılmış.",
+    "oneri": "Başlığı tam ad yap."
+   }
+  ],
+  "ozet": "Bölüm seçimi ve oynat akışı doğru, illüstrasyon güzel, 667 temiz; liste kaydırma ipucu ve parşömen panel eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Vahran_Destani_Kragmir",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Sol bölüm listesinde 8 bölümün yalnız 4-5'i görünüyor, kaydırma göstergesi yok; referansta tümü görünür.",
+    "oneri": "Satır yüksekliğini düşür ya da kaydırma çubuğu/ipucu ekle."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Referanstaki parşömen ayrıntı paneli ve büyük ödül döşemeleri yok; ödüller küçük çiplerde.",
+    "istenen_grafik": "Parşömen doku paneli (9-dilim) ve ödül döşeme ikonları",
+    "boyut": "parşömen ~600x300 opak 9-dilim; ikon 96x96 şeffaf",
+    "halk": "ortak"
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Pencere arkasında halk başkenti sahnesi görünmüyor.",
+    "istenen_grafik": "Halk başkenti arka planı",
+    "boyut": "2340x1080 opak",
+    "halk": "Kragmir"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Başlık 'DESTAN'; referanstaki 'VAHRAN DESTANI' kısaltılmış.",
+    "oneri": "Başlığı tam ad yap."
+   }
+  ],
+  "ozet": "Bölüm seçimi ve oynat akışı doğru, illüstrasyon güzel, 667 temiz; liste kaydırma ipucu ve parşömen panel eksik.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Yakut_Al_Elentha",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de kart iç düzeni bozuluyor: ikon ve başlık üstte sıkışıyor, '100 + 100 bonus' satırı ayrık biçimde ortada kalıyor; başlık 'İlk alım' şeridine yaslanıyor.",
+    "oneri": "Küçük ölçüde ikonu üstte, başlık/miktar/bonus altta dikey yığ."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "'YAKINDA' düğmeleri düz çerçeveli kutu; referanstaki dokulu düğme yok.",
+    "oneri": "Ortak kitteki devre dışı düğme dokusu."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Paket adları referanstaki büyük başlık yerine küçük; 667'de alt bilgi iki satır ve küçük.",
+    "oneri": "Paket adını büyüt."
+   }
+  ],
+  "ozet": "Yerleşim ve Elentha kimliği referansa yakın, 667'de kırpılma yok ama kart içi düzen dağınık; sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Yakut_Al_Kragmir",
+  "puan": 86,
+  "alt": {
+   "yerlesim": 30,
+   "sahne": 15,
+   "malzeme": 18,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de kart iç düzeni bozuluyor: ikon ve başlık üstte sıkışıyor, '100 + 100 bonus' satırı ayrık biçimde ortada kalıyor; başlık 'İlk alım' şeridine yaslanıyor.",
+    "oneri": "Küçük ölçüde ikonu üstte, başlık/miktar/bonus altta dikey yığ."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Pencere ekranın neredeyse tamamını kaplıyor; referanstaki pencere çevresindeki şehir sahnesi (kale/bayraklar/zemin) görünmüyor, kompozisyon kapalı.",
+    "oneri": "Pencereyi yatayda ~%85-90'a daraltıp üst/kenarlarda sahneyi görünür bırak."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 2,
+    "aciklama": "'YAKINDA' düğmeleri düz çerçeveli kutu; referanstaki dokulu düğme yok.",
+    "oneri": "Ortak kitteki devre dışı düğme dokusu."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Paket adları referanstaki büyük başlık yerine küçük; 667'de alt bilgi iki satır ve küçük.",
+    "oneri": "Paket adını büyüt."
+   }
+  ],
+  "ozet": "Kızıl kimlik doğru, 667'de kırpılma yok ama kart içi düzen dağınık; sahne kapalı.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Yemin_Pazari_HUD_Elentha",
+  "puan": 82,
+  "alt": {
+   "yerlesim": 26,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Merkezdeki bina etiketleri (Işınlanma Kapısı, Karaborsa, Şaman Yashka, Pazar) kümelenmiş ve binalarıyla eşleşmiyor (Pazar ve Şaman etiketleri yanlış yapılara düşüyor); 667'de daha sıkışık.",
+    "oneri": "Etiketleri ilgili yapıların üstüne yeniden konumlandır, aralarında en az 8px boşluk bırak."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol ikon sütununun yanında tek başına duran parşömen ikonu hizasız.",
+    "oneri": "İkonu sütuna dahil et ya da üst sıraya taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Alt eylem çubuğunda 'Karakter' ve 'Yetenek' etiketleri birbirine değiyor.",
+    "oneri": "Eylem ikonları arasına boşluk ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "667'de sahne kırpılıyor, bina-etiket ilişkisi daha da kayıyor.",
+    "oneri": "Etiket konumlarını sahne kırpmasına göre yüzde tabanlı hesapla."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Sol dikey menü ikonları (posta, karakter, kalkan, ayar, yardım) altın düğme içinde seçilemeyen soluk glifler; referanstaki net ikonlar değil.",
+    "istenen_grafik": "Sol HUD yuvarlak düğme ikon seti (posta, karakter, kalkan, ayar, yardım, görev)",
+    "boyut": "96x96 şeffaf PNG x6",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Alt eylem etiketleri ve sohbet önizleme metni küçük.",
+    "oneri": "Bir punto büyüt."
+   }
+  ],
+  "ozet": "Sahne referansla aynı; etiket yerleşimi kümelenmiş ve sol ikonlar okunaksız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Yemin_Pazari_HUD_Kragmir",
+  "puan": 80,
+  "alt": {
+   "yerlesim": 26,
+   "sahne": 18,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 8
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "Merkezdeki bina etiketleri (Işınlanma Kapısı, Karaborsa, Şaman Yashka, Pazar) kümelenmiş ve binalarıyla eşleşmiyor (Pazar ve Şaman etiketleri yanlış yapılara düşüyor); 667'de daha sıkışık.",
+    "oneri": "Etiketleri ilgili yapıların üstüne yeniden konumlandır, aralarında en az 8px boşluk bırak."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Sol ikon sütununun yanında tek başına duran parşömen ikonu hizasız.",
+    "oneri": "İkonu sütuna dahil et ya da üst sıraya taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Alt eylem çubuğunda 'Karakter' ve 'Yetenek' etiketleri birbirine değiyor.",
+    "oneri": "Eylem ikonları arasına boşluk ver."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "667'de sahne kırpılıyor, bina-etiket ilişkisi daha da kayıyor.",
+    "oneri": "Etiket konumlarını sahne kırpmasına göre yüzde tabanlı hesapla."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Sol dikey menü ikonları (posta, karakter, kalkan, ayar, yardım) altın düğme içinde seçilemeyen soluk glifler; referanstaki net ikonlar değil.",
+    "istenen_grafik": "Sol HUD yuvarlak düğme ikon seti (posta, karakter, kalkan, ayar, yardım, görev)",
+    "boyut": "96x96 şeffaf PNG x6",
+    "halk": "ortak"
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Alt eylem etiketleri ve sohbet önizleme metni küçük.",
+    "oneri": "Bir punto büyüt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "halk",
+    "dusum": 2,
+    "aciklama": "Sol üst oyuncu portresi yeşil tenli ork olarak seçilemiyor.",
+    "istenen_grafik": "Kragmir ork oyuncu portresi (yeşil ten)",
+    "boyut": "128x128 şeffaf",
+    "halk": "Kragmir"
+   }
+  ],
+  "ozet": "Sahne referansla aynı; etiket yerleşimi kümelenmiş ve sol ikonlar okunaksız.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Yetenekler_Agac_Elentha",
+  "puan": 69,
+  "alt": {
+   "yerlesim": 18,
+   "sahne": 13,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 10,
+    "aciklama": "Yetenek ağacı yapısı (bağlantı çizgileri, kök amblem, dallanma) yok; düz kilitli ızgara. Referans hiyerarşisinden işlevsel sapma.",
+    "oneri": "Düğümleri ağaç düzeninde bağlantı çizgileriyle çiz."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de sütunlar 2'ye iniyor ve düğümlerin yarısı (30-60) kaydırma göstergesi olmadan kayboluyor.",
+    "oneri": "667'de kaydırma ipucu ekle ya da düğümleri küçült."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Savaş düzeni yuvaları çok küçük (~16px) ve alt şeritte sıkışık; Öfke sütununda +1/+5 düğmeleri bağlamsız.",
+    "oneri": "Savaş düzenini üst şeride büyük yuvalarla taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere, sahne görünmüyor.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Ağaç sütun arka planları (kemerli panel, kök amblem) yok.",
+    "istenen_grafik": "3 adet 300x500 opak + 3 amblem 96x128 şeffaf",
+    "boyut": "Elentha",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Tüm düğümler aynı gri kilitli ikon; ayırt edilemiyor.",
+    "istenen_grafik": "64x64 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Yoğun küçük yazı (açıklama, tablo).",
+    "oneri": "Gövde 12px+."
+   }
+  ],
+  "ozet": "İşlevsel ama ağaç hiyerarşisi kayıp; 667'de düğümler sessizce gizleniyor.",
+  "durum_dogru": true
+ },
+ {
+  "ad": "Yetenekler_Agac_Kragmir",
+  "puan": 69,
+  "alt": {
+   "yerlesim": 18,
+   "sahne": 13,
+   "malzeme": 15,
+   "tipografi": 13,
+   "halk": 10
+  },
+  "zorunlu_ret": [],
+  "kusurlar": [
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 10,
+    "aciklama": "Yetenek ağacı yapısı (bağlantı çizgileri, kök amblem, dallanma) yok; düz kilitli ızgara. Referans hiyerarşisinden işlevsel sapma.",
+    "oneri": "Düğümleri ağaç düzeninde bağlantı çizgileriyle çiz."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 5,
+    "aciklama": "667'de sütunlar 2'ye iniyor ve düğümlerin yarısı (30-60) kaydırma göstergesi olmadan kayboluyor.",
+    "oneri": "667'de kaydırma ipucu ekle ya da düğümleri küçült."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "yerlesim",
+    "dusum": 2,
+    "aciklama": "Savaş düzeni yuvaları çok küçük (~16px) ve alt şeritte sıkışık; Öfke sütununda +1/+5 düğmeleri bağlamsız.",
+    "oneri": "Savaş düzenini üst şeride büyük yuvalarla taşı."
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "sahne",
+    "dusum": 2,
+    "aciklama": "Tam ekran pencere, sahne görünmüyor.",
+    "oneri": "Pencereyi daralt."
+   },
+   {
+    "tur": "grafik",
+    "kategori": "sahne",
+    "dusum": 5,
+    "aciklama": "Ağaç sütun arka planları (kemerli panel, kök amblem) yok.",
+    "istenen_grafik": "3 adet 300x500 opak + 3 amblem 96x128 şeffaf",
+    "boyut": "Kragmir",
+    "halk": null
+   },
+   {
+    "tur": "grafik",
+    "kategori": "malzeme",
+    "dusum": 5,
+    "aciklama": "Tüm düğümler aynı gri kilitli ikon; ayırt edilemiyor.",
+    "istenen_grafik": "64x64 şeffaf",
+    "boyut": "ortak",
+    "halk": null
+   },
+   {
+    "tur": "yerlesim",
+    "kategori": "tipografi",
+    "dusum": 2,
+    "aciklama": "Yoğun küçük yazı (açıklama, tablo).",
+    "oneri": "Gövde 12px+."
+   }
+  ],
+  "ozet": "İşlevsel ama ağaç hiyerarşisi kayıp; 667'de düğümler sessizce gizleniyor.",
+  "durum_dogru": true
+ }
+]

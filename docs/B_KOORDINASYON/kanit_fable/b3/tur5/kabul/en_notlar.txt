@@ -1,0 +1,19 @@
+(tarama_en/<halk>_NN_<ilk ekran>.jpg = 880 | 667; her dosya 2 ekran)
+Profil EN (sancak_00): 667 "MEMBERSHIP: NONE" TAM (t4: "MEMBERSHIP: NO…" kesik) -> DÜZELDİ. 880 de tam. "Battle Akçe +8%" (Akçe, korunan).
+Takvim EN (sancak_00 alt): "DAY 1 REWARD · 500 Akçe · 3× Coarse Whetstones" ayrı satırda, CLAIM REWARD düğmesi yanında; 880 ve 667 TAM -> DÜZELDİ.
+Meydan_Dovus EN (sancak_01): 667 üst şerit "BRONZE · 1000 · 10/10 tokens", "50 pts to the Silver league · 0 W / 0 L / 0 D" TAM; "hak" yerine "tokens" -> "10/10 hak" DÜZELDİ, lig satırı DÜZELDİ. 880 "ARENA TOKENS 10/10".
+Han EN (sancak_01 alt): 880 "Instant +35 Energy (up to max energy)" 2 satıra sarıyor, tam; 667 tek satır tam -> DÜZELDİ. "DRINK · 600 AKÇE" (korunan).
+Ayarlar EN (sancak_02): çipler "Resolution: ×1,25 / Shadow: Ground blot / Bloom: Off / Effects: Off" 880/667 İngilizce ve tam -> t4 "Zemin lekesi / Efektler" TÜRKÇE KALMASI DÜZELDİ. (Not: "×1,25" ondalık virgül.)
+Vahran_Destani EN (sancak_02 alt): düğme "PLAY" -> "OYNA" DÜZELDİ. "Demirdiş" (korunan), "1,500 Akçe", "10 Yakut" (Yakut Türkçe kalmış — para birimi adı).
+Basarimlar EN (sancak_03): 880 başlık sağı "20/119 TIER · +2.5% STRENGTH" ACHIEVEMENTS plakasının altına biniyor ("2" plakanın süsü altında kalıyor) — küçük çakışma (YENİ, 880). Denetim kesik "Training Warrior's Two-H…" kayıt listesi kaydırma alanında (ilk görünümde yok). 667 tam.
+PVE_Zindanlar EN (sancak_03 alt): YENİ KESİLMELER: 880 şeritte "HUNTER EXPEDITI(ON)" sağdan kesik; 667 ayrıntı kartında "HUNTER EXPEDIT…" (üç nokta). 667 sol "Events / Campaign, raid" 2 satır. Üst şerit 667 3 satır, "Creatures have…" satırı şerit altına yakın ama okunuyor.
+PVE_Bolgeler EN (sancak_04): 667 başlık "VAHRAN PLAIN · Lv. 1-20 · 75/..." kesik (t4'te de vardı), "Crimson Spring Fi…" sekme kesik; 880 tam. "Akçe +15%" (korunan).
+Tas_Yemini EN (sancak_04 alt): "Superior Race: Elentha · 75" (denetim kesik işaretledi; görselde sonda karşı sayı yok — "· 75 – 7x" kısmı görünmüyor olabilir; TR'de "69 – 65"). "Başbuğ" sekmesi (korunan). 667 sol sekmeler 3 satıra sarıyor ("Superior / Race / Weekly campaign").
+Ansiklopedi EN (sancak_05): 880 başlık sağı "146 CREATURE · 1,247 I…" KESİK (YENİ değil, t4'te de denetimde vardı); 667 tam "146 CREATURE · 1,247 ITEMS". "Kragmir Dağ Salonları" Türkçe yer adı (içerik). Tekil "1 CREATURE"→ "146 CREATURE" çoğul eksik.
+Karakter_Olusturma EN (sancak_05 alt): "Name available (8/12)" ad kutusu üstünde, çakışma yok; "Bounty +15% XP · +10% Akçe" (korunan); sunucu seçimi paneli bu karede yok.
+Diyarin_Hali EN (sancak_06): tam; "OTAĞ" düğmesi (korunan), "Battle Akçe +8%", "Akçe -5%" (korunan). 880/667 kesik yok.
+Kral_Otagi EN (sancak_06 alt, ocak_00 alt): "OTAĞ · ELENTHA/KRAGMIR", "Başbuğ" (korunan); aday sözleri TÜRKÇE ("Hazine yiğidin hakkıdır.", "Ocağı da ovayı da doyururum.") — içerik, t4 ile aynı. "Ak Kuleler salutes you." karışık. 667 "Hand out, is-/sue decrees" tireli sarma.
+Kristal_Nobeti EN (sancak_07): EN çekim dk 1 → "WATCH ACTIVE · MINUTE 2" (sürüyor). 667 tam; "40 Yakut/15 Yakut", "Akçe" (korunan).
+Oyuncu_Pazari EN (sancak_07 alt): 880 detayda "strengthened at +3 +6" satırı ▾ altında yarım (kaydırma alanı); 667 "Sub-stats 2" yarım (kaydırma). Sekmeler başlıkta, tam.
+Baskent EN (ocak_00): "King Volgar" -> t4'teki "Kral Volgar" DÜZELDİ (çevrilmiş). Diğer etiketler İngilizce.
+Sunucu seçimi panel görseli (SUNUCU SEÇİMİ) — bilinen durum, bu turda ayrıca açılmadı.
