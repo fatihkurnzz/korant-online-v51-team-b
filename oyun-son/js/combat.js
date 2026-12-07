@@ -424,7 +424,8 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     const foes = [...actors.values()].filter(a => (a.unit.side === 'B' || a.unit.side === 'N') && !a.gone && a.shown > 0); // 22 Kas: ekranda canlı olan (motor ileride olabilir; OTO'da çerçeve kayboluyordu)
     syncBoss(foes);
     const act = foes.find(a => a.unit.id === ui.active);
-    const t = foes.find(a => a.unit.boss) || act || foes.find(a => a.unit.id === tgtId) || foes[0];
+    // O-7 (B3 isteği): ekranda canlı düşman kalmadığında (dalga arası) son hedef çerçevesi gizlenmez; can 0 ile yeni dalganın ilk hedefi gelene dek kalır
+    const t = foes.find(a => a.unit.boss) || act || foes.find(a => a.unit.id === tgtId) || foes[0] || (tgtId != null && actors.get(tgtId)) || null;
     tgtId = t ? t.unit.id : null;
     const tk = t ? `${t.unit.id}:${Math.round(Math.max(0, t.shown))}:${PORT.get(t.unit.id) ? 1 : 0}` : ''; if (t && !PORT.get(t.unit.id)) portOf(t.unit); // portre henüz çizilmediyse sonra yeniden dene
     if (tk === tgtK) return; tgtK = tk;
@@ -714,7 +715,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         showBanner(`Kontrol noktası ${ev.n + 1}`, ev.winner === 'A' ? 'Kazanıldı' : ev.winner === 'B' ? 'Kaybedildi' : 'Berabere', ev.winner === 'A' ? 'A' : 'B');
         await wait(0.5);
       } else if (ev.t === 'wave') {
-        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; a.hud.remove(); a.char.root.visible = false; }
+        // O-2 (B3 isteği): eski dalganın düşman çerçevesi yeni dalganın birimleri yerleşene dek DOM'da kalır (yalnız çizim; savaş mantığı aynı)
+        const eskiHud = [];
+        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; eskiHud.push(a.hud); a.char.root.visible = false; }
         if (ev.n > 0) { showBanner(`${ev.restore ? 'Raunt' : 'Dalga'} ${ev.n + 1}/${ev.of}`, ev.restore ? 'Tarafın yenilendi' : 'Yeni düşmanlar', 'B'); await wait(0.5); }
         else if (setup.lead) showBanner('Açılış turu', 'Önce sen oynarsın', 'A'); // yaratıklara karşı ilk hamleler partinindir (battle.js: lead)
         if (ev.restore) for (const a of actors.values()) if (a.unit.side === 'A') {
@@ -724,8 +727,10 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         const us = ev.ids.map(id => battle.get(id));
         const rest = us.filter(u => !u.boss); // boss ayrı yerde; kalanlar kendi sayılarına göre dizilir
         const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u)); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
+        for (const h of eskiHud) h.remove();
         KAM.settle(true); // 22 Kas: yeni dalga → kadraj yeniden kurulur
         setTitle(); renderOrder();
+        if (ev.n === 0 && !ev.restore) { await wait(0.5); if (token !== world.token) return; openCard(title, setup.waves.length); } // O-8: düşmanların girişi (0,5 sn) bitti
         await wait(ev.n > 0 ? 0.6 : 0.1);
         const lead = fresh.find(a => a.unit.boss) || fresh.find(a => a.unit.captain);
         if (lead) { await wait(ev.n > 0 ? 0 : 1.5); if (token !== world.token) return; await bossIntro(lead); } // ilk dalgada açılış kamerası bitsin
@@ -776,8 +781,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
 
   (async () => {
     let r = battle.advance();
-    openCard(title, setup.waves.length);
-    await wait(0.5);
+    // O-8 (B3 isteği): açılış kartı ilk dalganın birimleri yerleşip kadraj kurulduktan SONRA çizilir (wave n=0 dalında);
+    // ilk olay grubunda dalga yoksa eskisi gibi hemen çizilir. Olay sırası ve savaş kuralları değişmez.
+    if (!r.events.some(e => e.t === 'wave')) { openCard(title, setup.waves.length); await wait(0.5); }
     await play(r.events);
     while (!r.over) {
       if (token !== world.token) return;
