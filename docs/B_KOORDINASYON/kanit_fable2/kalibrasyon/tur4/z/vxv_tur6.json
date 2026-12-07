@@ -1,0 +1,506 @@
+{
+"12": {
+"sert": 1,
+"ornek": [
+"stan otaci:alt-bozan:default 18"
+]
+},
+"13": {
+"sert": 5,
+"ornek": [
+"stan agu:default-otaci:offense 80",
+"stan nisanci:default-otaci:offense 77",
+"rare otaci:offense-bozan:alt 18",
+"rare otaci:offense-bozan:default 22",
+"rare otaci:offense-alaz:alt 24"
+]
+},
+"14": {
+"sert": 1,
+"ornek": [
+"stan yaran:default-otaci:alt 76"
+]
+},
+"15": {
+"sert": 0,
+"ornek": []
+},
+"16": {
+"sert": 2,
+"ornek": [
+"stan bozan:default-boran:default 24",
+"rare otaci:alt-boran:default 20"
+]
+},
+"17": {
+"sert": 3,
+"ornek": [
+"stan nisanci:alt-otaci:alt 78",
+"stan otaci:alt-alaz:alt 80",
+"stan otaci:default-alaz:alt 81"
+]
+},
+"18": {
+"sert": 6,
+"ornek": [
+"stan yaran:offense-bozan:alt 82",
+"stan yaran:default-bozan:alt 78",
+"stan agu:alt-otaci:alt 80",
+"stan nisanci:alt-boran:default 77",
+"stan nisanci:default-boran:alt 80",
+"stan bozan:default-alaz:alt 76"
+]
+},
+"19": {
+"sert": 0,
+"ornek": []
+},
+"20": {
+"sert": 4,
+"ornek": [
+"stan otaci:alt-bozan:default 24",
+"stan otaci:alt-alaz:alt 16",
+"stan otaci:alt-alaz:default 20",
+"stan otaci:alt-boran:alt 20"
+]
+},
+"21": {
+"sert": 5,
+"ornek": [
+"rare sur:default-otaci:offense 24",
+"rare sur:default-otaci:default 24",
+"rare nisanci:default-otaci:offense 78",
+"rare nisanci:default-otaci:default 78",
+"rare bozan:alt-alaz:alt 24"
+]
+},
+"22": {
+"sert": 3,
+"ornek": [
+"stan agu:offense-alaz:alt 79",
+"stan agu:offense-alaz:default 86",
+"rare agu:offense-otaci:alt 78"
+]
+},
+"23": {
+"sert": 7,
+"ornek": [
+"stan sur:offense-alaz:alt 24",
+"stan nisanci:offense-otaci:default 78",
+"stan nisanci:default-otaci:default 78",
+"rare otaci:default-boran:offense 14",
+"rare otaci:default-boran:default 14",
+"rare bozan:default-boran:offense 20"
+]
+},
+"24": {
+"sert": 12,
+"ornek": [
+"stan yaran:offense-bozan:offense 82",
+"stan yaran:default-bozan:offense 82",
+"stan nisanci:offense-bozan:offense 76",
+"stan nisanci:default-bozan:offense 76",
+"stan otaci:default-boran:offense 24",
+"stan otaci:default-boran:default 24"
+]
+},
+"25": {
+"sert": 3,
+"ornek": [
+"rare agu:alt-bozan:alt 76",
+"rare agu:alt-alaz:default 76",
+"rare nisanci:default-otaci:default 82"
+]
+},
+"26": {
+"sert": 0,
+"ornek": []
+},
+"27": {
+"sert": 7,
+"ornek": [
+"stan agu:alt-alaz:default 76",
+"stan nisanci:offense-alaz:default 18",
+"stan nisanci:alt-alaz:alt 2",
+"stan nisanci:alt-alaz:default 8",
+"stan otaci:alt-boran:default 22",
+"rare sur:default-yaran:default 24"
+]
+},
+"28": {
+"sert": 1,
+"ornek": [
+"stan agu:default-boran:alt 82"
+]
+},
+"29": {
+"sert": 4,
+"ornek": [
+"stan agu:alt-nisanci:offense 98",
+"stan agu:default-nisanci:offense 88",
+"stan agu:alt-otaci:alt 82",
+"stan agu:default-boran:default 76"
+]
+},
+"30": {
+"sert": 3,
+"ornek": [
+"rare nisanci:alt-otaci:alt 82",
+"rare nisanci:alt-otaci:default 78",
+"rare nisanci:alt-bozan:alt 78"
+]
+},
+"31": {
+"sert": 6,
+"ornek": [
+"stan sur:offense-boran:alt 20",
+"stan sur:default-boran:alt 22",
+"stan agu:alt-nisanci:offense 88",
+"stan agu:default-nisanci:offense 88",
+"stan agu:alt-otaci:default 76",
+"stan otaci:default-boran:alt 14"
+]
+},
+"32": {
+"sert": 4,
+"ornek": [
+"stan yaran:default-otaci:default 78",
+"stan agu:alt-nisanci:offense 76",
+"stan agu:default-nisanci:offense 81",
+"rare sur:default-yaran:offense 24"
+]
+},
+"33": {
+"sert": 2,
+"ornek": [
+"stan agu:alt-nisanci:offense 86",
+"stan agu:default-nisanci:offense 78"
+]
+},
+"34": {
+"sert": 8,
+"ornek": [
+"stan sur:default-otaci:alt 76",
+"stan yaran:offense-nisanci:offense 88",
+"stan yaran:default-nisanci:offense 88",
+"stan agu:alt-otaci:offense 80",
+"stan agu:alt-otaci:default 76",
+"stan agu:alt-bozan:default 76"
+]
+},
+"35": {
+"sert": 8,
+"ornek": [
+"stan sur:offense-otaci:alt 80",
+"stan sur:default-otaci:alt 86",
+"stan yaran:offense-nisanci:offense 82",
+"stan yaran:default-nisanci:offense 80",
+"stan otaci:alt-bozan:alt 22",
+"stan otaci:alt-bozan:default 16"
+]
+},
+"36": {
+"sert": 11,
+"ornek": [
+"stan sur:offense-otaci:alt 84",
+"stan sur:default-otaci:alt 88",
+"stan sur:offense-bozan:alt 24",
+"stan otaci:alt-bozan:alt 14",
+"stan otaci:alt-bozan:default 20",
+"stan otaci:alt-alaz:alt 18"
+]
+},
+"37": {
+"sert": 5,
+"ornek": [
+"stan sur:offense-boran:alt 18",
+"stan yaran:default-nisanci:offense 78",
+"stan nisanci:alt-bozan:default 78",
+"stan nisanci:offense-alaz:alt 76",
+"stan nisanci:offense-alaz:default 80"
+]
+},
+"38": {
+"sert": 2,
+"ornek": [
+"stan sur:default-yaran:alt 86",
+"stan agu:default-otaci:default 76"
+]
+},
+"39": {
+"sert": 11,
+"ornek": [
+"stan sur:offense-otaci:alt 77",
+"stan sur:default-otaci:alt 82",
+"stan yaran:default-otaci:alt 80",
+"stan agu:alt-nisanci:offense 88",
+"stan agu:default-nisanci:offense 90",
+"stan nisanci:default-otaci:alt 86"
+]
+},
+"40": {
+"sert": 10,
+"ornek": [
+"stan yaran:alt-otaci:alt 18",
+"stan yaran:default-otaci:alt 18",
+"stan agu:default-nisanci:offense 79",
+"rare yaran:default-agu:default 76",
+"rare yaran:alt-nisanci:offense 92",
+"rare yaran:default-nisanci:offense 84"
+]
+},
+"41": {
+"sert": 6,
+"ornek": [
+"stan sur:default-yaran:alt 24",
+"stan yaran:alt-nisanci:alt 76",
+"stan yaran:alt-otaci:alt 22",
+"stan yaran:default-otaci:alt 4",
+"stan agu:alt-nisanci:offense 78",
+"stan agu:default-nisanci:offense 76"
+]
+},
+"42": {
+"sert": 8,
+"ornek": [
+"stan sur:offense-alaz:default 20",
+"stan sur:default-alaz:alt 24",
+"stan sur:default-alaz:default 20",
+"stan yaran:alt-otaci:alt 4",
+"stan yaran:default-otaci:alt 8",
+"stan agu:alt-nisanci:offense 90"
+]
+},
+"43": {
+"sert": 8,
+"ornek": [
+"stan yaran:alt-otaci:alt 80",
+"stan yaran:default-otaci:alt 76",
+"stan agu:alt-nisanci:offense 84",
+"stan agu:default-boran:alt 82",
+"stan otaci:alt-bozan:default 20",
+"stan otaci:alt-alaz:default 18"
+]
+},
+"44": {
+"sert": 7,
+"ornek": [
+"stan yaran:alt-nisanci:offense 80",
+"stan yaran:default-nisanci:offense 80",
+"stan yaran:default-alaz:default 24",
+"stan otaci:default-bozan:alt 81",
+"stan bozan:alt-boran:alt 14",
+"stan alaz:default-boran:alt 22"
+]
+},
+"45": {
+"sert": 9,
+"ornek": [
+"stan yaran:alt-otaci:alt 76",
+"stan agu:alt-nisanci:offense 84",
+"stan agu:alt-alaz:alt 78",
+"stan otaci:alt-bozan:alt 4",
+"stan otaci:alt-bozan:default 0",
+"rare otaci:default-alaz:alt 24"
+]
+},
+"46": {
+"sert": 11,
+"ornek": [
+"stan sur:offense-alaz:alt 24",
+"stan sur:default-alaz:alt 24",
+"stan yaran:alt-nisanci:offense 76",
+"stan yaran:default-nisanci:offense 78",
+"stan agu:default-nisanci:offense 76",
+"stan otaci:alt-bozan:alt 82"
+]
+},
+"47": {
+"sert": 7,
+"ornek": [
+"stan agu:alt-otaci:alt 76",
+"stan agu:default-otaci:alt 76",
+"stan nisanci:alt-otaci:alt 82",
+"stan nisanci:default-otaci:alt 80",
+"stan otaci:alt-bozan:default 100",
+"stan otaci:alt-alaz:alt 10"
+]
+},
+"48": {
+"sert": 13,
+"ornek": [
+"stan yaran:alt-nisanci:offense 88",
+"stan yaran:default-nisanci:offense 80",
+"stan agu:alt-nisanci:offense 86",
+"stan agu:default-nisanci:offense 82",
+"stan agu:alt-otaci:alt 88",
+"stan agu:default-otaci:alt 86"
+]
+},
+"49": {
+"sert": 3,
+"ornek": [
+"stan agu:alt-otaci:default 77",
+"stan nisanci:alt-otaci:default 76",
+"stan nisanci:default-otaci:default 76"
+]
+},
+"50": {
+"sert": 4,
+"ornek": [
+"stan yaran:alt-otaci:alt 94",
+"stan yaran:default-otaci:alt 96",
+"stan otaci:alt-bozan:default 76",
+"stan bozan:default-alaz:alt 22"
+]
+},
+"51": {
+"sert": 8,
+"ornek": [
+"stan yaran:alt-otaci:alt 91",
+"stan yaran:default-otaci:alt 94",
+"stan yaran:alt-bozan:alt 24",
+"stan yaran:default-bozan:alt 18",
+"stan agu:alt-nisanci:offense 80",
+"stan agu:default-nisanci:offense 80"
+]
+},
+"52": {
+"sert": 8,
+"ornek": [
+"stan sur:offense-otaci:alt 18",
+"stan sur:default-otaci:alt 20",
+"stan agu:alt-otaci:alt 80",
+"stan nisanci:alt-otaci:alt 78",
+"stan otaci:alt-bozan:default 78",
+"stan otaci:alt-alaz:alt 24"
+]
+},
+"53": {
+"sert": 9,
+"ornek": [
+"stan yaran:alt-nisanci:offense 94",
+"stan yaran:default-nisanci:offense 88",
+"stan yaran:alt-otaci:alt 76",
+"stan agu:alt-nisanci:offense 78",
+"stan agu:default-nisanci:offense 82",
+"stan agu:alt-boran:alt 78"
+]
+},
+"54": {
+"sert": 5,
+"ornek": [
+"stan bozan:default-boran:default 24",
+"rare yaran:alt-otaci:alt 82",
+"rare yaran:default-otaci:alt 84",
+"rare nisanci:alt-otaci:alt 82",
+"rare otaci:alt-alaz:alt 24"
+]
+},
+"55": {
+"sert": 3,
+"ornek": [
+"stan alaz:default-boran:alt 22",
+"rare otaci:default-bozan:default 24",
+"rare bozan:default-boran:alt 24"
+]
+},
+"56": {
+"sert": 4,
+"ornek": [
+"stan nisanci:default-otaci:default 80",
+"rare yaran:alt-otaci:alt 76",
+"rare agu:alt-otaci:alt 82",
+"rare nisanci:alt-otaci:alt 82"
+]
+},
+"57": {
+"sert": 1,
+"ornek": [
+"stan otaci:default-boran:alt 22"
+]
+},
+"58": {
+"sert": 14,
+"ornek": [
+"stan yaran:alt-bozan:offense 98",
+"stan yaran:default-bozan:offense 98",
+"stan agu:alt-bozan:offense 90",
+"stan agu:default-bozan:offense 92",
+"stan agu:alt-boran:alt 76",
+"rare yaran:default-agu:alt 76"
+]
+},
+"59": {
+"sert": 1,
+"ornek": [
+"stan sur:offense-yaran:alt 78"
+]
+},
+"60": {
+"sert": 6,
+"ornek": [
+"stan sur:default-yaran:default 24",
+"stan yaran:alt-otaci:alt 100",
+"stan yaran:default-otaci:alt 96",
+"stan otaci:alt-boran:alt 76",
+"stan alaz:alt-boran:default 78",
+"rare agu:default-alaz:default 78"
+]
+},
+"61": {
+"sert": 10,
+"ornek": [
+"stan sur:offense-agu:offense 80",
+"stan sur:default-agu:offense 78",
+"stan sur:offense-otaci:offense 20",
+"stan sur:default-otaci:offense 22",
+"stan sur:offense-boran:default 22",
+"stan sur:default-boran:default 20"
+]
+},
+"62": {
+"sert": 10,
+"ornek": [
+"stan sur:offense-nisanci:alt 2",
+"stan sur:offense-nisanci:default 4",
+"stan yaran:offense-nisanci:alt 18",
+"stan yaran:default-nisanci:offense 76",
+"stan nisanci:default-otaci:offense 76",
+"stan nisanci:offense-bozan:default 76"
+]
+},
+"63": {
+"sert": 7,
+"ornek": [
+"stan sur:offense-otaci:alt 6",
+"stan sur:default-otaci:alt 6",
+"stan agu:alt-otaci:alt 0",
+"stan agu:default-otaci:alt 0",
+"stan nisanci:alt-otaci:alt 8",
+"stan otaci:alt-bozan:default 100"
+]
+},
+"64": {
+"sert": 13,
+"ornek": [
+"stan sur:offense-nisanci:default 77",
+"stan sur:offense-otaci:alt 10",
+"stan sur:default-otaci:alt 2",
+"stan agu:default-otaci:alt 0",
+"stan nisanci:alt-otaci:alt 4",
+"stan nisanci:default-otaci:alt 6"
+]
+},
+"65": {
+"sert": 8,
+"ornek": [
+"stan sur:offense-otaci:offense 8",
+"stan sur:offense-otaci:default 0",
+"stan sur:default-otaci:offense 6",
+"stan yaran:default-nisanci:alt 76",
+"stan agu:default-otaci:default 76",
+"rare yaran:default-alaz:alt 76"
+]
+}
+}

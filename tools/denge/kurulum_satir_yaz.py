@@ -6,8 +6,8 @@ hedef=sys.argv[1]; s=open(hedef).read()
 a=s.index("export const MEYDAN_KURULUM = { K: {"); b=s.index("}, wq:",a)
 K={}
 body=s[a+len("export const MEYDAN_KURULUM = { K: {"):b].strip()
-if body:
-    K=json.loads('{'+body.rstrip(',').replace('\n','')+'}') if body.startswith('"') else {}
+import re
+for m in re.finditer(r'^\s*"?(\d+)"?\s*:\s*(\{.*\})\s*,?\s*$',body,re.M): K[m.group(1)]=json.loads(m.group(2))  # tırnaksız anahtarlar (önceki sürüm boş sayıp ölçülmeyen satırları siliyordu)
 for f in sys.argv[2:]:
     d=json.load(open(f))
     for L,v in d['kurulum'].items(): K[str(L)]=v['row']; print('yazıldı L'+str(L))

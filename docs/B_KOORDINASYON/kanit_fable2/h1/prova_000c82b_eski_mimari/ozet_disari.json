@@ -1,0 +1,28 @@
+{
+ "sema": "korant-h1-analiz/1",
+ "kip": "acik_prova",
+ "aday": "000c82b04a3215f24f51ef8cb1143812abd51a39",
+ "girdi_sha256": "2689435deea5c8a4eb1477accc237fcd3641c327c71621d057fb4c7ab82de46e",
+ "tanim_sha256": "7585f7303580cb047e87eb555063dc91cd9032f31bc94cd739033ee680335851",
+ "snapshot_savas": 64,
+ "altyapi_gecerli": true,
+ "durum": "GECTI",
+ "kabul_kaniti": false,
+ "hata_sayisi": 0,
+ "yorunge_sayisi": 1024,
+ "kapi1": {
+  "n_blok": 16,
+  "ortalama": 0.2988957007974386,
+  "sd": 0.005641376110028896,
+  "ga95": [
+   0.295889623660926,
+   0.3019017779339512
+  ],
+  "bant": [
+   0.285,
+   0.315
+  ],
+  "gecti": true
+ },
+ "xp_gecti": true
+}

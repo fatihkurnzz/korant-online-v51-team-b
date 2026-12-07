@@ -4,14 +4,14 @@
 // Başka oyuncularla paylaşılan işlemler (pazar, meydan listesi, klan, sefer) world.js'tedir.
 import { CLASSES, CLASS_KEYS, TREES, STAT_KEYS, TREE_MAX, BAG_LIMIT, RESET_COST, UNLOCK, ENERGY, dayKey, BOSS_PITY, TURN_CAP } from './content.js';
 import { SKILLS } from './skills.js';
-import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, maxPlusOf, SAFE_PLUS, UP_CHANCE, UP_STONES, STONES, GRADES, G_UNIQUE, stoneGrade, upOdds, upFee, dustYield, sellPrice, gradeOf, allBases } from './items.js';
+import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, maxPlusOf, equipPlusCap, SAFE_PLUS, UP_CHANCE, UP_STONES, STONES, GRADES, G_UNIQUE, stoneGrade, upOdds, upFee, dustYield, sellPrice, gradeOf, allBases } from './items.js';
 import { stageDef, MOBS, TUT_FIGHT, tutWaves } from './zones.js';
 import { soloMob } from './solo.js';
 import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, equippedIds, LOADOUT_ACTIVES, statTotals } from './hero.js';
 import { replay, autoPlay, Battle } from './battle.js';
 import { katkiSink } from './katki.js';
 import { recorder } from './report.js';
-import { dropRows, itemSources, wheelUniqueRate } from './drops.js';
+import { dropRows, itemSources, wheelUniqueRate, stageLootPreview, dungeonLootPreview } from './drops.js';
 import { SETTINGS_HANDLERS } from './settings.js';
 import { GameError, fail, int, addItem, removeItems, busy, bump } from './util.js';
 import { newPlayer, validName, regen, tick, STATE_VERSION } from './state.js';
@@ -140,6 +140,7 @@ const HANDLERS = {
   'item.equip'(p, a) {
     const { id, slot } = a, cls = hid(p, a), h = hero(p, cls); busy(p);
     const it = itemOf(p, id) || fail('no-item');
+    if (!(Number.isInteger(it.p ?? 0) && (it.p ?? 0) >= 0 && (it.p ?? 0) <= equipPlusCap(it))) fail('over-plus', 'Bu kahraman bu eşyayı kuşanamaz.');
     const slots = equipSlots(it, clsOf(p, cls), p.lvl);
     if (!slots.length) fail('cant-equip', 'Bu kahraman bu eşyayı kuşanamaz.');
     if (slot !== undefined && !slots.includes(slot)) fail('bad-slot');
@@ -344,6 +345,18 @@ const HANDLERS = {
     const rows = [...itemSources(b, g)];
     if (g === G_UNIQUE) rows.push({ t: 'wheel', rate: wheelUniqueRate(b, p.lvl), lvl: itemBase(b).req - 5 });
     return { b, g, rows };
+  },
+  // Aşama: VS ekranı "Olası Ganimet" önizlemesi (O-3; salt okunur, olasılık yok, en çok 4 kayıt; drops.js stageLootPreview)
+  'codex.stage'(p, { stage, tier = 0 }) {
+    if (typeof stage !== 'string' || stage.length > 8 || !int(tier, 0, 9)) fail('bad-stage', 'Geçersiz istek.');
+    return { stage, tier, loot: stageLootPreview(stage, tier) };
+  },
+  // O-9 (b): zindan ganimet önizlemesi (salt okunur; kip + oyuncunun seviyesi + girilecek kat)
+  'codex.dungeon'(p, { mode, floor }) {
+    if (!['depth', 'kule', 'well', 'rift', 'seal'].includes(mode)) fail('bad-mode', 'Geçersiz istek.');
+    const f = floor === undefined ? (mode === 'depth' ? (p.depth || 0) + 1 : mode === 'kule' ? (p.kule || 0) + 1 : 1) : floor;
+    if (!int(f, 1, 100000)) fail('bad-floor', 'Geçersiz istek.');
+    return { mode, floor: f, loot: dungeonLootPreview(mode, p.lvl, f) };
   },
   ...DAILY_HANDLERS,
   ...AD_HANDLERS, // ödüllü reklam (reklam.js)

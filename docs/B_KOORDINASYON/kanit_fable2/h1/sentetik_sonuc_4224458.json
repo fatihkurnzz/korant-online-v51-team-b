@@ -1,0 +1,60 @@
+{
+ "ozet": {
+  "toplam": 10,
+  "gecti": 10,
+  "kalan": []
+ },
+ "testler": [
+  {
+   "test": "sentetik_kesinti_kosu_sirasinda",
+   "gecti": true,
+   "ayrinti": "{'erken_cikis_rc': None}"
+  },
+  {
+   "test": "sentetik_kabul_kosu_bitti_ve_gecerli",
+   "gecti": true,
+   "ayrinti": "{'sema': 'korant-h1-durum/1', 'kip': 'bagimsiz_kabul', 'kosu_bitti': True, 'altyapi_gecerli': True, 'kapi1': False, 'xp': True, 'hesaplama_tamam': True, 'kabul_kaniti': False, 'sinif': 'bağımsız kabul koşusu', 'yorunge': {'kosuldu': 15, 'yeniden_kullanildi': 1, 'gecersiz': 0}, 'hatalar': []}"
+  },
+  {
+   "test": "sentetik_hesaplama_tamam",
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "sentetik_kabul_kaniti_kapilara_bagli",
+   "gecti": true,
+   "ayrinti": "{'kapi1': False, 'xp': True, 'kabul_kaniti': False}"
+  },
+  {
+   "test": "sentetik_kesinti_devam",
+   "gecti": true,
+   "ayrinti": "{'kosuldu': 15, 'yeniden_kullanildi': 1, 'gecersiz': 0}"
+  },
+  {
+   "test": "gizli_paket_ciktida_yok",
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "disari_ozet_tohum_icermez",
+   "gecti": true,
+   "ayrinti": ""
+  },
+  {
+   "test": "dogrulayici_gizli_paketle_gecerli",
+   "gecti": true,
+   "ayrinti": " \"durum\": \"RET\", \"hesaplama_tamam\": true, \"kabul_kaniti\": false, \"hata_sayisi\": 0, \"yorunge_sayisi\": 16, \"kapi1\": {\"n_blok\": 16, \"ortalama\": 0.34379656982421875, \"sd\": 0.022518046845045443, \"ga95\": [0.3317975496455298, 0.35579559000290767], \"bant\": [0.285, 0.315], \"gecti\": false}, \"xp_gecti\": true}\n"
+  },
+  {
+   "test": "dogrulayici_gizli_paketsiz_gecersiz",
+   "gecti": true,
+   "ayrinti": "t_sha256\": null, \"tanim_sha256\": null, \"snapshot_savas\": null, \"altyapi_gecerli\": false, \"durum\": \"GECERSIZ\", \"hesaplama_tamam\": null, \"kabul_kaniti\": false, \"hata_sayisi\": 1, \"yorunge_sayisi\": null}\n"
+  },
+  {
+   "test": "aday_commit_ayri",
+   "gecti": true,
+   "ayrinti": ""
+  }
+ ],
+ "aday_sentetik": "2b7dea0ceba1517916d2a3e2d2cd5f6496484a19"
+}

@@ -1,0 +1,1901 @@
+{
+ "sert_hucre_once": 446,
+ "fren": 454,
+ "geri": 72,
+ "ornek": [
+  "L12 rare7 alaz:alt>sur üst 72.0 alt 72.0 z 0.0->-0.024",
+  "L12 rare7 alaz:alt>otaci üst 72.0 alt 62.0 z 0.0->-0.024",
+  "L13 standard4 agu:alt>otaci üst 72.0 alt 64.0 z -0.2->-0.2",
+  "L13 standard4 alaz:alt>sur üst 76.0 alt 68.0 z 0.0->-0.039",
+  "L13 standard4 boran:alt>sur üst 72.0 alt 72.0 z 0.0->-0.024",
+  "L13 rare7 bozan:alt>otaci üst 82.0 alt 64.0 z -0.152->-0.2",
+  "L13 rare7 alaz:alt>otaci üst 76.0 alt 60.0 z -0.2->-0.2",
+  "L14 standard4 agu:alt>otaci üst 74.0 alt 62.0 z -0.026->-0.057",
+  "L14 standard4 alaz:alt>yaran üst 72.0 alt 70.0 z -0.02->-0.044",
+  "L14 standard4 alaz:alt>otaci üst 75.0 alt 66.0 z -0.045->-0.08",
+  "L14 rare7 sur:offense>otaci üst 74.0 alt 58.0 z 0.0->-0.031",
+  "L14 rare7 agu:alt>otaci üst 76.0 alt 62.0 z 0.0->-0.039",
+  "L15 standard4 agu:alt>otaci üst 71.0 alt 54.0 z -0.173->-0.193",
+  "L15 standard4 nisanci:alt>sur üst 74.0 alt 58.0 z -0.197->-0.2",
+  "L15 standard4 nisanci:alt>otaci üst 74.0 alt 68.0 z -0.026->-0.057",
+  "L15 rare7 nisanci:alt>otaci üst 74.0 alt 66.0 z 0.0->-0.031",
+  "L15 rare7 nisanci:alt>bozan üst 72.0 alt 60.0 z 0.0->-0.024",
+  "L16 standard4 yaran:offense>agu üst 72.0 alt 60.0 z -0.197->-0.2",
+  "L16 standard4 alaz:alt>sur üst 73.0 alt 72.0 z 0.0->-0.027",
+  "L16 standard4 alaz:alt>yaran üst 78.0 alt 76.0 z 0.0->-0.046",
+  "L16 rare7 alaz:alt>otaci üst 72.0 alt 70.0 z -0.2->-0.2",
+  "L16 rare7 alaz:alt>bozan üst 72.0 alt 68.0 z 0.0->-0.024",
+  "L17 standard4 nisanci:alt>otaci üst 78.0 alt 54.0 z 0.0->-0.046",
+  "L17 standard4 otaci:alt>alaz üst 80.0 alt 50.0 z -0.035->-0.09",
+  "L17 standard4 boran:alt>agu üst 38.0 alt 25.0 z 0.0->0.023",
+  "L17 standard4 boran:alt>nisanci üst 32.0 alt 26.0 z 0.0->0.023",
+  "L17 standard4 boran:alt>otaci üst 72.0 alt 46.0 z -0.018->-0.042",
+  "L17 rare7 agu:alt>otaci üst 72.0 alt 62.0 z 0.0->-0.024",
+  "L18 standard4 yaran:offense>bozan üst 82.0 alt 52.0 z 0.0->-0.064",
+  "L18 standard4 agu:alt>otaci üst 80.0 alt 72.0 z 0.0->-0.055",
+  "L18 standard4 agu:alt>bozan üst 74.0 alt 65.0 z -0.021->-0.052",
+  "L18 standard4 nisanci:alt>otaci üst 73.0 alt 70.0 z 0.0->-0.027",
+  "L18 standard4 nisanci:alt>boran üst 77.0 alt 64.0 z -0.016->-0.058",
+  "L18 standard4 boran:alt>nisanci üst 36.0 alt 20.0 z 0.0->0.043",
+  "L20 standard4 agu:offense>otaci üst 74.0 alt 65.0 z 0.0->-0.031",
+  "L20 standard4 otaci:alt>agu üst 38.0 alt 26.0 z 0.0->0.007",
+  "L20 standard4 alaz:alt>otaci üst 84.0 alt 61.0 z -0.197->-0.2",
+  "L20 standard4 boran:alt>otaci üst 80.0 alt 64.0 z -0.031->-0.086",
+  "L21 rare7 otaci:offense>sur üst 76.0 alt 74.0 z 0.0->-0.039",
+  "L21 rare7 bozan:offense>sur üst 72.0 alt 70.0 z 0.0->-0.024",
+  "L21 rare7 alaz:alt>bozan üst 76.0 alt 60.0 z 0.0->-0.039",
+  "L21 rare7 boran:alt>otaci üst 72.0 alt 72.0 z -0.197->-0.2",
+  "L22 standard4 agu:offense>otaci üst 71.0 alt 70.0 z -0.2->-0.2",
+  "L22 standard4 agu:offense>alaz üst 86.0 alt 79.0 z -0.2->-0.2",
+  "L22 rare7 agu:offense>otaci üst 78.0 alt 68.0 z -0.152->-0.198",
+  "L23 standard4 sur:offense>bozan üst 72.0 alt 47.0 z -0.026->-0.05",
+  "L23 standard4 yaran:offense>bozan üst 72.0 alt 52.0 z -0.063->-0.087",
+  "L23 standard4 agu:offense>alaz üst 74.0 alt 64.0 z 0.0->-0.031",
+  "L23 standard4 nisanci:offense>otaci üst 78.0 alt 60.0 z 0.0->-0.046",
+  "L23 standard4 otaci:alt>bozan üst 74.0 alt 48.0 z 0.0->-0.031",
+  "L23 standard4 bozan:offense>sur üst 28.0 alt 28.0 z 0.0->0.002",
+  "L23 standard4 bozan:offense>yaran üst 28.0 alt 27.0 z 0.0->0.002",
+  "L23 standard4 bozan:offense>otaci üst 28.0 alt 26.0 z -0.056->-0.025",
+  "L23 standard4 alaz:alt>sur üst 76.0 alt 75.0 z 0.0->-0.039",
+  "L23 rare7 agu:offense>otaci üst 74.0 alt 66.0 z -0.173->-0.2",
+  "L23 rare7 nisanci:offense>bozan üst 72.0 alt 66.0 z -0.021->-0.045",
+  "L23 rare7 boran:offense>otaci üst 86.0 alt 62.0 z -0.113->-0.196",
+  "L23 rare7 boran:offense>bozan üst 80.0 alt 70.0 z 0.0->-0.055",
+  "L24 standard4 sur:offense>bozan üst 72.0 alt 41.0 z 0.0->-0.024",
+  "L24 standard4 yaran:offense>bozan üst 82.0 alt 58.0 z -0.026->-0.09"
+ ],
+ "V": {
+  "12": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "13": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "14": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "15": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "16": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "default"
+   ]
+  },
+  "17": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "18": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "19": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "20": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "21": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "default"
+   ],
+   "otaci": [
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "22": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  },
+  "23": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  },
+  "24": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  },
+  "25": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "26": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "27": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "28": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "29": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "30": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "default"
+   ]
+  },
+  "31": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "32": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "33": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "34": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "35": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "36": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "37": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "38": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "39": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "40": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "41": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "42": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "43": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "44": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "45": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "default"
+   ]
+  },
+  "46": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "47": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "default"
+   ]
+  },
+  "48": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt"
+   ]
+  },
+  "49": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "50": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "51": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "52": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "53": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "54": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "55": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt"
+   ]
+  },
+  "56": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "57": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "58": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "59": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "default"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "60": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "61": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "offense"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "62": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "63": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt"
+   ],
+   "otaci": [
+    "alt"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  },
+  "64": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  },
+  "65": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  }
+ }
+}
