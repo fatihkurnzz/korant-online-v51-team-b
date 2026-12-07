@@ -31,3 +31,16 @@ Bir varyant küçük seti GEÇER ⇔ 9 seviyenin hepsinde, iki R29 tohumunda ve 
 - Küçük set geçmeden tam kalibrasyon yok. Geçerse ek onay beklemeden: ürün kit sürümü/parmak izi dondurulur → tam KUR/z/spec
   kalibrasyonu (geliştirici tohumları ≥770M) → R28 660M + R29 650M + 670M (54×200) → Ö3 teşhisi → regresyon/1.024 replay.
 - Kit v1'e dönüş seçilirse bu ürün semantiği değişimidir (etkin girdi); v2'nin ürün kusuru (ölü yuva) ayrıca ele alınır ve gizlenmez.
+
+## 4. Sonuç kaydı — küçük set tur 0 ve mini tur 1 (sonuçlar, ölçütü değiştirmez)
+- Tur 0 (680M/690M): A 14/13·12/9·0/0, B 37/17·37/13·33/14, C 3/7·1/3·0/4 (R29 680·R29 690·R28 680; sert/uzmanlık) → GEÇEN YOK.
+  Kararı: `o2/O2_OLCUM.md` (ürün kiti v1, `KIT_URUN=1` uygulandı).
+- Mini tur 1: C kökünde yalnız uzmanlık satırları SPEC=1 START=1, 770M, N=200, 9 seviye → TC1 (`mini1/TC1_meydan-denge.js`).
+  Sınama 700M/710M (R29), 700M (R28): **R29 3/5 · 2/1, R28 0/0** → GEÇMEDİ. Kalan: Alaz:alt Sv63–65 (seçili; olağandan ~+10),
+  Bozan–Alaz 20–23, Ağu–Alaz 12,5; Ağu Sv40 57,1; Yaran Sv65 46,67. Ham `mini1/`.
+
+## 5. Mini tur 2 — ön kayıt (tur 1 sonucundan sonra, tur 2 sonucu görülmeden)
+TC1 kökünde (kit v1) kurulum freninin v93 + kit v1 için yeniden ölçümü: (a) KUR=1 `{s,d}` 9 seviye, 780M, N=40 → (b) tam matris
+(R29 koşucusu OLCUM=1 NT=25 N=1) 790M → (c) Opus K15 yöntem 2 `z` artımlı turları (`b2_z_turlari.py`, araçlar değişmeden, 790M, en çok 6 tur,
+iki tur ilerleme yoksa dur). Uzmanlık satırları TC1 ile aynı. cap 0,2, ww 0, güçlendirme yasağı değişmez.
+Sınama tohumları (yeni): **R29 715M ve 725M, R28 715M**; ölçüt §3 ile aynı.
