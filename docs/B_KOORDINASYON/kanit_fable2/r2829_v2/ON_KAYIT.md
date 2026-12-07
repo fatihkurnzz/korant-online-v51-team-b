@@ -71,3 +71,10 @@ sınıfına (en yakın çapa) göre düzeltme; birim testleri `test/birim/fren_n
 satırları silinir (`z_sil.py`; seyreltilmiş dönemde ölçülmüştü). (a) KUR 810M N=40 → (b) matris 815M → (c) `cift_fren3.py` (z2, hücre başına,
 araç kuralları aynı) turları 815M (en çok 6) → TC4. Sınama tohumları (yeni): **R29 755M ve 765M, R28 755M**; ölçüt §3.
 Bu, z yönteminin son biçimidir: TC4 küçük seti geçmezse ve kalan ihlaller yapısal sınıftaysa yöntem bırakılır, kapı BLOCKED (ürün kararı) kaydı.
+
+## 10. Sonuç kaydı — mini tur 4 ve KAPANIŞ (ön kayıt kuralıyla)
+KUR 810M; matris 815M; z2 turları V×V sert 87→32→29→23→28→28. Sınama: **R29 755M 3/4, 765M 0/1, R28 755M 0/0** → GEÇMEDİ.
+Sv46–65 iki tohumda temiz; kalanlar Sv12 Alaz 44,9 (iki tohum), Sv30/40 Ağu 57,9/59,8 + Ağu–Nişancı 87, Nişancı–Bozan 78,8, Nişancı–Otacı 78,2, Boran 44,7.
+Tur toplamları (iki R29 tohumu, sert+uzmanlık): mini 1 = 11, mini 2 = 8, mini 3 = 13, mini 4 = 8 → **üç karşılaştırılabilir turda ilerleme yok**
+(§3 kuralı) → tablo/fren kalibrasyon yöntemi BIRAKILDI; küçük set geçmediği için **tam kalibrasyon yapılmadı** (§11.4). Kapı: **FAIL (geliştirici)**,
+nihai R28/R29 kabulü BLOCKED. Kalan ihlal sınıfları ve gereken ürün kararları: `../R2829_DEVIR.md`.
