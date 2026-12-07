@@ -64,8 +64,9 @@ const potLock = () => { const u = curHero; return !!u && TUTLOCK.pot() && ((u.po
 const lockMsg = () => { const w = $('#bwho'); if (w) w.innerHTML = '<b style="color:#ffd36a">Önce bir iksir iç!</b> · <span>Sağdaki Can ya da Mana iksirine dokun.</span>'; $('#skills .ypots')?.classList.add('tut-pulse'); };
 
 // 20 Kas (Kül, oynanışta): Tarikat düşmanı (birim `cult`) sahadayken savaş sahnesinin rengi solar (css .kul, v21 §16)
+let openFinish = null;
 const ashScene = on => document.getElementById('stage')?.classList.toggle('kul', !!on);
-export function hideBattleUI() { KAM.end(); ashScene(false); document.getElementById('bdwbar')?.remove(); battleUI.hidden = true; overlay.innerHTML = ''; onTap = null; ui.choose = null; ui.pickSkill = null; ui.primary = null; prim(false); BT.on = false; }
+export function hideBattleUI() { openFinish?.(); openFinish = null; KAM.end(); ashScene(false); document.getElementById('bdwbar')?.remove(); battleUI.hidden = true; overlay.innerHTML = ''; onTap = null; ui.choose = null; ui.pickSkill = null; ui.primary = null; prim(false); BT.on = false; }
 
 // Motor birimi → 3D görünüm. Kahraman birimleri tarafını (faction) ve silah modelini (wm) kendi taşır;
 // böylece meydandaki rakip parti de doğru görünür.
@@ -101,18 +102,18 @@ const FORM = {
 }; // 22 Kas: yandan 3/4 (parti solda, düşman sağda)
 // O-5/O-6/O-10: yalnız çizim/konum sabitleri (mekanik, hasar, sıra ve süre değişmez)
 export const DD_SAVAS_GORUNUM = {
-  birimOlcek: 1.56,
-  mobOlcek: 1.76,
+  birimOlcek: 1.72,
+  mobOlcek: 1.96,
   bossOlcek: 1.15,
-  bossX: -1.4,
-  bossZ: 7.0,
-  formYay: 1.18,
+  bossX: -1.40,
+  bossZ: 12.0,
+  formYay: 1.24,
 };
 if (typeof window !== 'undefined') window.DD_SAVAS_GORUNUM = DD_SAVAS_GORUNUM;
 // O-5: boss dalgasında yardımcı yaratıklar bossun ön-solunda kademelenir (boss ile örtüşmez)
 const BOSS_ESCORT = {
-  1: [[2.20, 2.50]],
-  2: [[2.85, 1.85], [0.45, 3.65]],
+  1: [[2.85, 1.75]],
+  2: [[3.20, 0.95], [0.55, 3.15]],
 };
 // Birimin sahadaki yeri (yalnız konum; place ve kameranın ilk dalga kestirimi kullanır)
 function spot(u, n, idx = u.slot, hasBoss = false) {
@@ -231,9 +232,20 @@ function showBanner(text, small, side = 'A') {
 // 19 Kas: açılış ve bitiş kartları (sinematik; yalnızca sunum)
 const escH = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 function openCard(title, waves) {
+  openFinish?.();
+  overlay.querySelectorAll('.bopen').forEach(el => el.remove());
+  const ms = Math.round(2100 / Math.max(1, ui.speed));
   const b = document.createElement('div'); b.className = 'bopen';
+  b.style.animationDuration = ms + 'ms';
   b.innerHTML = `<i class="l"></i><small>${waves > 1 ? `${waves} dalga` : 'Tek dalga'}</small><b>${escH(title)}</b><em>Savaş başlıyor</em><i class="r"></i>`;
-  overlay.appendChild(b); setTimeout(() => b.remove(), 2100);
+  b.querySelectorAll('i').forEach(el => { el.style.animationDuration = ms + 'ms'; });
+  overlay.appendChild(b);
+  return new Promise(res => {
+    let done = false;
+    const finish = () => { if (done) return; done = true; clearTimeout(tid); b.remove(); if (openFinish === finish) openFinish = null; res(); };
+    openFinish = finish;
+    const tid = setTimeout(finish, ms);
+  });
 }
 function endCard(won, draw = false) {
   const b = document.createElement('div'); b.className = 'bend ' + (draw ? 'draw' : won ? 'win' : 'lose');
@@ -243,6 +255,8 @@ function endCard(won, draw = false) {
 // Boss ad kartı: alttan kayan büyük ad, unvan, seviye ve zayıflık (yalnızca sunum)
 const EL_NAME = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };
 function bossCard(u) {
+  openFinish?.();
+  overlay.querySelectorAll('.bopen').forEach(el => el.remove());
   const M = MOBS[u.mob], b = document.createElement('div');
   b.className = 'bosscard';
   b.innerHTML = `<i></i><small></small><b></b><em></em>`;
@@ -317,14 +331,14 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       let k, h;
       if (b2 && !b2.hero) {
         k = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
-        h = (u.boss ? 4.2 * 0.88 : 1.2) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.22 * Math.max(0.8, k * 0.45));
+        h = (u.boss ? 4.2 * 0.88 : 1.2) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
       } else {
         const M = MOBS[u.mob]?.look || {};
         k = Math.min(u.boss ? 1.9 * olc : 3 * olc, (M.scale || 1) * SCALE_MOB * molc * (u.boss ? 1.3 : 1));
-        h = 1.9 * k + 0.22 * Math.max(0.8, k * 0.45);
+        h = 1.9 * k + 0.16 * Math.max(0.8, k * 0.40);
       }
-      const hw = 0.55 * Math.max(0.8, k);
-      for (const y of [0, h]) for (const d of [-hw, hw]) pred.push(Object.assign(new THREE.Vector3(x + d * 0.6, y, z + d), { side: 'B' }));
+      const hw = (w0Boss ? 0.55 : 0.44) * Math.max(0.8, k), xk = w0Boss ? 0.6 : 0.28;
+      for (const y of [0, h]) for (const d of [-hw, hw]) pred.push(Object.assign(new THREE.Vector3(x + d * xk, y, z + d), { side: 'B' }));
     });
     const r = KAM.begin(actors, pred);
     // O-10: tüm dalgalardaki en uzak birim/bossun projektöre uzaklığını hesapla ve arka plan perdesini arkasına yerleştir
@@ -792,10 +806,11 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         for (const h of eskiHud) h.remove();
         KAM.settle(true); // 22 Kas: yeni dalga → kadraj yeniden kurulur
         setTitle(); renderOrder();
-        if (ev.n === 0 && !ev.restore) { await wait(0.5); if (token !== world.token) return; openCard(title, setup.waves.length); } // O-8: düşmanların girişi (0,5 sn) bitti
+        let openDone = null;
+        if (ev.n === 0 && !ev.restore) { await wait(0.5); if (token !== world.token) return; openDone = openCard(title, setup.waves.length); } // O-8: düşmanların girişi (0,5 sn) bitti
         await wait(ev.n > 0 ? 0.6 : 0.1);
         const lead = fresh.find(a => a.unit.boss) || fresh.find(a => a.unit.captain);
-        if (lead) { await wait(ev.n > 0 ? 0 : 1.5); if (token !== world.token) return; await bossIntro(lead); } // ilk dalgada açılış kamerası bitsin
+        if (lead) { await wait(ev.n > 0 ? 0 : 1.5); if (openDone) await openDone; if (token !== world.token) return; await bossIntro(lead); } // ilk dalgada açılış kamerası ve açılış kartı bitsin
       } else if (ev.t === 'turn') {
         ui.active = ev.u; renderOrder();
         const a = byId(ev.u);

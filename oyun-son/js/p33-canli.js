@@ -142,14 +142,40 @@ function seritPlanla(ust, alt, tur, ms) {
   const id = setTimeout(() => { seritBekleyenler.delete(id); serit(ust, alt, tur); }, ms);
   seritBekleyenler.add(id);
 }
+function savasSeritKonum(el) {
+  if (!el) return;
+  const rot = document.documentElement.classList.contains('rot'), iw = innerWidth, lh = rot ? iw : innerHeight;
+  const gbr = e => { const r = e.getBoundingClientRect(); return rot ? { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width } : r; };
+  let alt = 86;
+  const ys = document.getElementById('ystat');
+  if (ys && !ys.hidden) {
+    const r = gbr(ys);
+    if (r.width > 0 && r.height > 0 && r.top < lh * 0.4) alt = Math.max(alt, Math.round(r.bottom + 8));
+  }
+  const bp = document.getElementById('bparty');
+  if (bp && !bp.hidden && bp.children.length > 1) {
+    const r = gbr(bp);
+    if (r.width > 0 && r.height > 0 && r.left < 120 && r.bottom < lh * 0.45) alt = Math.max(alt, Math.round(r.bottom + 8));
+  }
+  el.style.setProperty('--p33-savas-top', Math.min(Math.round(lh * 0.42), alt) + 'px');
+}
+{
+  const bui = document.getElementById('battleUI');
+  if (bui) new MutationObserver(() => {
+    if (!seritEl || document.querySelector('.p25bres')) return;
+    if (bui.hidden === false) { seritEl.classList.remove('pencere-altta'); seritEl.classList.add('savas-ici'); savasSeritKonum(seritEl); }
+  }).observe(bui, { attributes: true, attributeFilter: ['hidden'] });
+}
 function seritSiradaki() {
   if (seritAktif || !seritKuyruk.length) return;
   const { ust, alt, tur } = seritKuyruk.shift();
   seritAktif = true;
-  const savasta = document.getElementById('battleUI')?.hidden === false || !!document.querySelector('.p25bres');
-  const pencerede = !savasta && !!document.querySelector('#win:not([hidden])');
-  const d = document.createElement('div'); d.className = 'p33-serit ' + tur + (savasta ? ' savas-altta' : pencerede ? ' pencere-altta' : ''); d.setAttribute('role', 'status');
+  const sonucta = !!document.querySelector('.p25bres');
+  const savasta = !sonucta && document.getElementById('battleUI')?.hidden === false;
+  const pencerede = !sonucta && !savasta && !!document.querySelector('#win:not([hidden])');
+  const d = document.createElement('div'); d.className = 'p33-serit ' + tur + (sonucta ? ' savas-altta' : savasta ? ' savas-ici' : pencerede ? ' pencere-altta' : ''); d.setAttribute('role', 'status');
   d.innerHTML = '<b></b><small></small>'; d.firstChild.textContent = ust; d.lastChild.textContent = alt;
+  if (savasta) savasSeritKonum(d);
   seritEl = d;
   document.body.appendChild(d);
   if (tur === 'seviye') fxOynat(d, 'seviye', { boyut: 150 }); else if (tur === 'sandik') fxOynat(d, 'cark', { boyut: 130 });
