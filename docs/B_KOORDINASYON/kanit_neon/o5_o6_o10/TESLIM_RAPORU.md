@@ -83,3 +83,66 @@ Ham kayıt: `ham/sonra/boss_sweep_sancak_880x406.json`.
    - `1-3` Kragmir `667×375`: `heroHPct = %66,9`, `mobHPcts = [%52,8; %43,7; %41,6]`, `hudOverlaps = 0`, `uiOverlaps = []`.
 5. **404 kaynak hatalarının nedeni:** Yerel HTTP sunucu günlüğünden (`python3 -m http.server`) doğrudan doğrulandı: 404 yanıtlarının **%100'ü tarayıcının otomatik istediği `GET /favicon.ico HTTP/1.1 404`** isteğidir (`oyun-son/favicon.ico` yok; `tools/p35/b3_cek.js:41` bu nedenle `/favicon/` yoksayar). Eksik oyun betiği, görseli, dokusu veya sesi yoktur.
 6. **Uyum ve regresyon:** `node test/uyum/replay_kayit.mjs` **`1024/1024` eşit** (`hata_sayisi: 0`), `node test/dil/en_kaynak.mjs oyun-son` **`cevrilmemis: 0`**, O-10 `bossInFront = true` (8/8).
+
+---
+
+## 9. Rev3 Hedefli Düzeltme Turu (07.12.2026)
+
+> **Bağımsızlık Beyanı (Neon):** Bu bölümde özetlenen Rev3 değişiklikleri yalnızca Neon tarafından geliştirilmiş ve ölçülmüştür; kendi çalışmamıza nihai bağımsız kabul VERİLMEZ. Nihai kabul bağımsız inceleme ve Batu/entegrasyon doğrulaması gerektirir.
+
+### 9.1 Değiştirilen Oyun Dosyaları (Toplam 5 Dosya — Kapsam Dışına Çıkılmadı)
+
+- `oyun-son/js/combat.js` — `DD_SAVAS_GORUNUM` (`birimOlcek: 1.72`, `mobOlcek: 1.96`, `bossOlcek: 1.15`, `bossX: -1.40`, `bossZ: 12.0`, `formYay: 1.24`), `BOSS_ESCORT` (`1: [[2.85, 1.75]]`, `2: [[3.20, 0.95], [0.55, 3.15]]`), `pred()` normal savaş tepe payı, ve `openCard()` + `bossCard()` + `play()` senkronizasyonu (hız ölçekli `openDone` vaadi ile `.bopen` ↔ `.bosscard` ardışıklığı; olay sırası ve mekanikler korunarak).
+- `oyun-son/js/savas-kamera.js` — `D_MIN = 8.0`, `measureSafe()` ve `pts()` normal savaş dikey kadraj sıkılaştırması (`#bboss` `0,34×H` ve dikey `html.rot` desteği korunarak).
+- `oyun-son/js/p33-canli.js`, `oyun-son/css/p33-kabul.css`, `oyun-son/css/p35-kit.css` — Savaş içi başarım/seviye şeridi için `.savas-ici` (`savasSeritKonum()` ile `#ystat`/`#bparty` altı `rot`-uyumlu yerleşim ve `#battleUI` gözlemcisi) eklendi; savaş sonu `.p25bres` modalındaki `.savas-altta` konumu korundu.
+- `oyun-son/shared/**`, denge tabloları, Opus geliştirme dosyaları, gizli holdout ve paketleme kaynakları (`tools/paket/**`, `oyun-son/index.html`, `js/pk-*`, `css/pk-*`) **değiştirilmedi**.
+
+### 9.2 O-5: Boss ↔ Yardımcı Yaratık Ayrımı ve `14/14` Saat Duraklatmalı Piksel Doğrulaması
+
+Ham kayıtlar: `ham/rev3/boss_affected_rev3_880x406.json`, `ham/rev3/boss_rest_rev3_880x406.json`, `ham/rev3/1-25_*.json`.
+
+- **14/14 boss aşaması (`880×406`, `clock.scale = 0`, `bossInFront = true`, `R = 29,02`, `bossClipped = false`, `hudOverlaps = 0`, `minTouchBtnPx = 44`):**
+  - **7 etkilenen + 1-25 (`boss_affected_rev3_880x406.json`):** `1-25`, `3-5`, `3-15`, `3-25`, `4-5`, `4-10`, `4-25` aşamalarının tümünde `paintedBossEscortPx = 0`, `paintedBbossPx = 0`, `paintedSkillsPx = 0`, `bossDiffPx ∈ [8.709, 12.049] px` (`4-5`: `10.414 px`; `4-10`: `10.716 px`).
+  - **`3-10` notu:** `boss_affected_rev3_880x406.json` içinde açılış kartı sönüm anında yakalandığında `paintedBbossPx = 8 px` görünürken (`diff = 12.181 px`), kart tam söndükten sonra (`5500 ms` bekleme) çalıştırılan `boss_rest_rev3_880x406.json` taramasında **`3-10` (`2-15`, `2-20`, `2-25`, `3-10`, `3-20`, `4-15`, `4-20`, `7/7`)** tümü **`paintedBossEscortPx = 0`**, **`paintedBbossPx = 0`**, **`paintedSkillsPx = 0`**, **`uiOverlaps = []`** verdi (`3-10` `bossDiffPx = 8.968 px`).
+- **Çoklu çözünürlük `1-25` (Kurtadam):**
+  - `667×375` Ocak (`1-25_ocak_667x375.json`): `paintedBossEscortPx = 0`, `paintedBbossPx = 0`, `paintedSkillsPx = 0`, `bossDiffPx = 6.348 px`, `hudOverlaps = 0`, `minTouchBtnPx = 44`.
+  - `880×406` Ocak (`1-25_ocak_880x406.json`): `paintedBossEscortPx = 0`, `paintedBbossPx = 0`, `paintedSkillsPx = 0`, `bossDiffPx = 9.623 px`, `hudOverlaps = 0`.
+  - `1440×900` Elentha (`1-25_sancak_1440x900.json`): `paintedBossEscortPx = 0`, `paintedBbossPx = 0`, `bossDiffPx = 56.142 px`, `hudOverlaps = 0`.
+  - `412×915` Elentha (`rot: true`, `1-25_sancak_412x915.json`): `paintedBossEscortPx = 0`, `paintedBbossPx = 0`, `bossDiffPx = 6.831 px`, `hudOverlaps = 0`.
+
+### 9.3 O-6: Normal Savaş (`1-3`) Büyümesi ve Geometrik Tavan
+
+Ham kayıtlar: `ham/rev3/1-3_*.json`.
+
+- **880×406 geometrik tavan:** Üst HUD (`top = 0,12×H ≈ 49 px`) ile alt yetenek çubuğu (`#skills.y = 334 px`) arasındaki boş dikey bant `~285–294 px` (`%70,2–%72,4` viewport yüksekliği) olduğu için kahramanın kırpılmadan/HUD örtmeden ulaşabileceği tavan `~%71`'dir; düşman yaratıklar (`mobOlcek: 1.96`) P35 hedeflenen `~1,6×` büyümeye doğrudan ulaşmıştır:
+
+| Çözünürlük & Halk | `heroHPct` | `mobHPcts` (3 birim) | Önceye Oran (`880×406`) | `hudOverlaps` / `uiOverlaps` | `minTouchBtnPx` / `minHitboxPx` |
+|---|---:|---|---|---|---|
+| `880×406` Elentha | **%70,7** | **[%55,4; %45,6; %44,1]** | Kahraman `1,39×` (`%51,0→%70,7`), Yaratık **`1,61×–1,63×`** (`[%34,5; %28,1; %27,1]`) | `0` / `0` | `44 px` / `86 px` |
+| `880×406` Kragmir | **%70,9** | **[%56,7; %45,6; %44,1]** | `1,39×` / **`1,62×–1,64×`** | `0` / `0` | `44 px` / `87 px` |
+| `667×375` Kragmir | **%71,2** | **[%56,8; %46,7; %45,3]** | — | `0` / `0` | `44 px` / `82 px` |
+| `1440×900` Elentha | **%80,3** | **[%65,7; %52,7; %49,1]** | — | `0` / `0` | `44 px` / `217 px` |
+| `412×915` Elentha (`rot`) | **%69,4** | **[%54,4; %44,7; %43,9]** | — | `0` / `0` | `44 px` / `87 px` |
+
+### 9.4 O-8 & O-7: `.bopen` ↔ `.bosscard` Çoklu Hız Doğrulaması
+
+- `bopen_bc_1-25_{1x,2x,3x}.json`: `1x` (`.bopen` `[11,41–13,31 sn]`, `.bosscard` `[15,63–18,08 sn]`), `2x` (`[9,24–9,67]` vs `[12,17–14,73]`), `3x` (`[3,84–4,44]` vs `[7,09–9,69]`) — her üç hızda da **`bothVisibleCount = 0`**, **`rectOverlapCount = 0`**, **`maxRectOverlapPx2 = 0`**.
+- `o7_o8_1-3_sancak_880x406.json`: `btgtGizliSayisi = 0`, 5 zaman örneğinin tümünde `uiOverlaps = []`.
+
+### 9.5 Savaş Başlangıcı `.p33-serit` (`.savas-ici` / `.savas-altta`)
+
+Ham kayıtlar: `ham/rev3/p33_*.json`, çekimler: `cekim/rev3/p33_*.jpg`.
+
+| Senaryo | Sınıf & Metin | Konum / Çakışma (`px²`) | Sonuç Modalı (`.p25bres`) |
+|---|---|---|---|
+| `1-25` `880×406` | `p33-serit seviye savas-ici` (`Seviye 10`) | `y=86px`, `interYstat=0, interBboss=0, interBtgt=0, interSkills=0` | — |
+| `1-25` `667×375` | `p33-serit basarim savas-ici` (`Başarım1`) | `y=86px`, `interYstat=0, interBboss=0, interBtgt=0, interSkills=0` | — |
+| `1-25` `1440×900` | `p33-serit basarim savas-ici` (`Başarım2`) | `y=132px`, `interYstat=0, interBboss=0, interBtgt=0, interSkills=0` | — |
+| `1-25` `412×915` (`rot`) | `p33-serit seviye savas-ici` (`Seviye 10`) | `y=86px`, `interYstat=0, interBboss=0, interBtgt=0, interSkills=0` | — |
+| `1-3` `880×406` | `p33-serit basarim savas-ici` (`Başarım3`) | `y=86px`, `interYstat=0, interSkills=0` | `p33-serit seviye savas-altta` (`y=14px`, `interModalBtns=0`) |
+
+### 9.6 Uyum, Test Desteği Dalı ve Paket Notu
+
+- **Regresyon ve dil:** `node test/uyum/replay_kayit.mjs` → **`gecti: true`, `1024/1024` eşit (`hata_sayisi: 0`, `guncel_motor: 92`)**; `node test/dil/en_kaynak.mjs oyun-son` → **`cevrilmemis: 0` (`7934` parça)**; `err404 = []` (`favicon.ico` dışı `0`).
+- **Ayrı geliştirici test desteği dalı:** Opus B2 hesaplama devri ön hazırlığı ve `paketle.mjs` import haritası teşhisi ayrı **`team-b/neon-test-destek`** dalında (`c085d8d50fcfecd4a4a829eb66567593758a5192`) teslim edilmiştir (`docs/B_KOORDINASYON/kanit_neon/b2_test_destek/HAZIRLIK_RAPORU.md` ve `PAKET_IMPORTMAP_TESHIS.md`).
+

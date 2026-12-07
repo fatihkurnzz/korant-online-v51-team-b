@@ -1,0 +1,1257 @@
+{
+  "tag": "bopen_bc_1-25_3x",
+  "race": "sancak",
+  "stage": "1-25",
+  "W": 880,
+  "H": 406,
+  "speed": 3,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "bopenRange": [
+    3.84,
+    4.44
+  ],
+  "bosscardRange": [
+    7.09,
+    9.69
+  ],
+  "bothVisibleCount": 0,
+  "bothVisibleMsApprox": 0,
+  "rectOverlapCount": 0,
+  "maxRectOverlapPx2": 0,
+  "samples": [
+    {
+      "t": 0.01,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.27,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.35,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.41,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.47,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.53,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.58,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.64,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.69,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.75,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 0.8,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.07,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.13,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.18,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.24,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.29,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.34,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.4,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.45,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.5,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.56,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.61,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.66,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.72,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.77,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.84,
+      "bopen": {
+        "x": -4,
+        "y": 138,
+        "w": 889,
+        "h": 64
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.89,
+      "bopen": {
+        "x": -4,
+        "y": 138,
+        "w": 889,
+        "h": 64
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 3.95,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.06,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.12,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.17,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.23,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.28,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.33,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.39,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.44,
+      "bopen": {
+        "x": 1,
+        "y": 138,
+        "w": 877,
+        "h": 63
+      },
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.5,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.55,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.61,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.66,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.71,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.77,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.83,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.88,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.93,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 4.99,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.05,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.1,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.17,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.22,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.28,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.34,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.4,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.46,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.51,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.56,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.62,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.67,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.72,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.78,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.83,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.88,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.94,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 5.99,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.05,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.1,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.15,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.21,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.26,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.32,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.37,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.43,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.48,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.54,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.59,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.65,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.7,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.76,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.81,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.87,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.92,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 6.98,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.04,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.09,
+      "bopen": null,
+      "bosscard": {
+        "x": 281,
+        "y": 224,
+        "w": 317,
+        "h": 96
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.14,
+      "bopen": null,
+      "bosscard": {
+        "x": 281,
+        "y": 224,
+        "w": 317,
+        "h": 96
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.2,
+      "bopen": null,
+      "bosscard": {
+        "x": 279,
+        "y": 218,
+        "w": 322,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.25,
+      "bopen": null,
+      "bosscard": {
+        "x": 279,
+        "y": 218,
+        "w": 322,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.3,
+      "bopen": null,
+      "bosscard": {
+        "x": 279,
+        "y": 218,
+        "w": 322,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.36,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 219,
+        "w": 321,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.41,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 219,
+        "w": 321,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.47,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.52,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.57,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.63,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.68,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.74,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.79,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.86,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.92,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 7.97,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.03,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.08,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.13,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.19,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.24,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.3,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.36,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.41,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.47,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.53,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.65,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.71,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.76,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.82,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.87,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.93,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 8.98,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.04,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.09,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.15,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.2,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.26,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.31,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.36,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.42,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.47,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.53,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.58,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.64,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.69,
+      "bopen": null,
+      "bosscard": {
+        "x": 280,
+        "y": 220,
+        "w": 320,
+        "h": 97
+      },
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    },
+    {
+      "t": 9.74,
+      "bopen": null,
+      "bosscard": null,
+      "bothVisible": false,
+      "rectOverlapPx2": 0
+    }
+  ]
+}

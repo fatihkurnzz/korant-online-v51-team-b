@@ -1,0 +1,261 @@
+{
+  "race": "sancak",
+  "W": 880,
+  "H": 406,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "err404": [],
+  "results": [
+    {
+      "stage": "1-25",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -13.36
+      ],
+      "bossDistProj": 24.96,
+      "bossInFront": true,
+      "bossHPct": 45.8,
+      "heroHPct": 44.3,
+      "bossPixelVis": true,
+      "bossDiffPx": 9232,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 2.3,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 63,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": []
+    },
+    {
+      "stage": "3-5",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -11.99
+      ],
+      "bossDistProj": 24.02,
+      "bossInFront": true,
+      "bossHPct": 40.4,
+      "heroHPct": 38.2,
+      "bossPixelVis": true,
+      "bossDiffPx": 12049,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 0,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 56,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 1632
+        }
+      ]
+    },
+    {
+      "stage": "3-10",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -11.99
+      ],
+      "bossDistProj": 24.02,
+      "bossInFront": true,
+      "bossHPct": 41.4,
+      "heroHPct": 39.2,
+      "bossPixelVis": true,
+      "bossDiffPx": 12181,
+      "paintedBbossPx": 8,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 0,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 58,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 1872
+        }
+      ]
+    },
+    {
+      "stage": "3-15",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -11.99
+      ],
+      "bossDistProj": 24.02,
+      "bossInFront": true,
+      "bossHPct": 41.9,
+      "heroHPct": 41.1,
+      "bossPixelVis": true,
+      "bossDiffPx": 8709,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 0,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 59,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 1840
+        }
+      ]
+    },
+    {
+      "stage": "3-25",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -11.99
+      ],
+      "bossDistProj": 24.02,
+      "bossInFront": true,
+      "bossHPct": 35.5,
+      "heroHPct": 32.8,
+      "bossPixelVis": true,
+      "bossDiffPx": 11002,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 0,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 51,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 248
+        }
+      ]
+    },
+    {
+      "stage": "4-5",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -12.49
+      ],
+      "bossDistProj": 24.36,
+      "bossInFront": true,
+      "bossHPct": 47,
+      "heroHPct": 47,
+      "bossPixelVis": true,
+      "bossDiffPx": 10414,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 1.5,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 65,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": []
+    },
+    {
+      "stage": "4-10",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -11.99
+      ],
+      "bossDistProj": 24.02,
+      "bossInFront": true,
+      "bossHPct": 40.4,
+      "heroHPct": 37.7,
+      "bossPixelVis": true,
+      "bossDiffPx": 10716,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 0,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 56,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 1632
+        }
+      ]
+    },
+    {
+      "stage": "4-25",
+      "zemin": "bossmag",
+      "R": 29.02,
+      "bossPos": [
+        -1.4,
+        0.1,
+        -11.99
+      ],
+      "bossDistProj": 24.02,
+      "bossInFront": true,
+      "bossHPct": 38.7,
+      "heroHPct": 36.5,
+      "bossPixelVis": true,
+      "bossDiffPx": 10425,
+      "paintedBbossPx": 0,
+      "paintedSkillsPx": 0,
+      "bossEscortOverlapPct": 0,
+      "paintedBossEscortPx": 0,
+      "paintedBossEscortPct": 0,
+      "minTouchBtnPx": 44,
+      "minHitboxPx": 55,
+      "bossClipped": false,
+      "hudOverlaps": 0,
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 1210
+        }
+      ]
+    }
+  ]
+}

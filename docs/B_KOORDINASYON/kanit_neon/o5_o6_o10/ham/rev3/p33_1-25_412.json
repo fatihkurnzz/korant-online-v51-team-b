@@ -1,0 +1,69 @@
+{
+  "tag": "p33_1-25_412",
+  "race": "sancak",
+  "stage": "1-25",
+  "W": 412,
+  "H": 915,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "trig": true,
+  "seritSnap": {
+    "cls": "p33-serit seviye savas-ici",
+    "text": "Seviye 10Yeni güç kazandın",
+    "cssTopVar": "86px",
+    "serit": {
+      "x": 14,
+      "y": 86,
+      "w": 116,
+      "h": 38
+    },
+    "ystat": {
+      "x": 6,
+      "y": 17,
+      "w": 243,
+      "h": 60
+    },
+    "bboss": {
+      "x": 275,
+      "y": 82,
+      "w": 366,
+      "h": 40
+    },
+    "btgt": {
+      "x": 666,
+      "y": 17,
+      "w": 243,
+      "h": 60
+    },
+    "skills": {
+      "x": 308,
+      "y": 340,
+      "w": 300,
+      "h": 66
+    },
+    "bparty": null,
+    "bwave": {
+      "x": 382,
+      "y": 4,
+      "w": 114,
+      "h": 30
+    },
+    "btitle": null,
+    "interYstat": 0,
+    "interBboss": 0,
+    "interBtgt": 0,
+    "interSkills": 0,
+    "interBparty": 0,
+    "interBwave": 0,
+    "interBtitle": 0
+  },
+  "modalSnap": null,
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "err404": []
+}

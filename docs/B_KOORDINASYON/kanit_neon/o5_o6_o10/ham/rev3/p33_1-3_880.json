@@ -1,0 +1,83 @@
+{
+  "tag": "p33_1-3_880",
+  "race": "sancak",
+  "stage": "1-3",
+  "W": 880,
+  "H": 406,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "trig": {
+    "ok": true,
+    "lvl": null
+  },
+  "seritSnap": {
+    "cls": "p33-serit basarim savas-ici",
+    "text": "Başarım3",
+    "cssTopVar": "86px",
+    "serit": {
+      "x": 14,
+      "y": 86,
+      "w": 93,
+      "h": 38
+    },
+    "ystat": {
+      "x": 6,
+      "y": 16,
+      "w": 240,
+      "h": 59
+    },
+    "bboss": null,
+    "btgt": {
+      "x": 635,
+      "y": 16,
+      "w": 240,
+      "h": 59
+    },
+    "skills": {
+      "x": 319,
+      "y": 334,
+      "w": 243,
+      "h": 66
+    },
+    "bparty": null,
+    "bwave": {
+      "x": 364,
+      "y": 4,
+      "w": 114,
+      "h": 30
+    },
+    "btitle": null,
+    "interYstat": 0,
+    "interBboss": 0,
+    "interBtgt": 0,
+    "interSkills": 0,
+    "interBparty": 0,
+    "interBwave": 0,
+    "interBtitle": 0
+  },
+  "modalSnap": {
+    "cls": "p33-serit seviye savas-altta",
+    "text": "Seviye 65Yeni güç kazandın",
+    "serit": {
+      "x": 14,
+      "y": 14,
+      "w": 116,
+      "h": 38
+    },
+    "modalRect": {
+      "x": 66,
+      "y": 7,
+      "w": 748,
+      "h": 392
+    },
+    "interModalBtns": 0
+  },
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "err404": []
+}
