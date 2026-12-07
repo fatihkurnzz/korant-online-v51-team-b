@@ -126,6 +126,15 @@ python3 tools/p35/b3_cift.py <ref kökü> <çekim> <çıktı>
 node test/dil/en_kaynak.mjs oyun-son                                  # EN çevrilmemiş dizgi denetimi (Tur 5 sonu: cevrilmemis 0)
 ```
 
+## Tur 5 sonrası ek işler (Batu, 07.12.2026) — paket `e9c9fb9`
+Bu işler bağımsız puanlamadan GEÇMEDİ; Tur 5 puan tablosu değişmedi. B3 AÇIK.
+- EN kalanları (`8e54eeb`): 8 kesilme/taşma ve Otağ yapay aday sözleri düzeldi; korunan terimler (Ak Kuleler, Kragmir Dağ Salonları, Yakut, Akçe, Otağ, Başbuğ, Demirdiş) Türkçe kaldı. Rapor `kanit_fable/b3/tur6/en_kalanlar_RAPOR.md`. Açık tutarsızlık (kullanıcı kararı): "Kragmir Dağ Salonları" bir yerde "Mountain Halls of Kragmir" diye çevrili.
+- Dikey 412×915 (`17f2825`): oyun `orient.js` ile kendini 90° döndürür; 45 ekran 915×412 ile eşdeğer. Dikeye özgü 4 hata düzeltildi (bina levhaları, bildirim satırı, savaş kamerası güvenli alanı, duyuru bandı). `orient.js` 350 ms susturucu hatası HEAD'de zaten kapalı (`8fbefe7`). Rapor `tur6/dikey_412x915_RAPOR.md`. Açık: Profil "Karakter"/"Üyelik" düğmeleri ≥915 genişlikte 81×28; çevirme ipucu = kullanıcı kararı.
+- Ses/animasyon/efekt 1× denetimi (`e9c9fb9`): 11 savaş ölçüldü (ölçümle, kulakla değil); senkron ±31 ms. Düzeltilen: zafer/yenilgi/seviye ezgisi ön yükleme, meteor ıslığı zamanlaması. 115 bulgu (`docs/B_TAKIP/115_SES_ANIM_TAKIP.csv`) ve 32 kapanışın hiçbiri kapatılmadı; insan kulağı ve bağımsız doğrulayıcı gerekir. Lisans: 128 kimliğin 70'i belgeli, 20 kısmi, 38 belirsiz (36 NPC repliği yüksek risk). Rapor `tur6/ses_animasyon_RAPOR.md`. Açık: blok/emilme ölçülemedi; "Otomatik açık" ipucu 1. dalgada sağ yaratığı örtüyor (F9).
+- B2 istekleri: O-11 (ekli postayı almadan silme), O-12 (`combat.js:804` `SFX.end(r.over)`).
+- Tam regresyon `e9c9fb9`: 48/48, RC=0 (`tur6/regresyon_tam_e9c9fb9.log`); paket taze, 492/511, EN çevrilmemiş 0.
+- Yapılmadı: 21 tarihsel çekim, 17 doğru durum, bu değişikliklerden sonra kabul çekimi + bağımsız puanlama.
+
 ## Kaldığım yer
 1. Son ret düzeltmesi: Kristal_Nobeti_Kragmir 667 olay bandı + alt içerik — YAPILDI (`46fd24f`; paketten hedefli doğrulama: gerçek bantlı çekimde kesik 0, Çanta yarım stat satırı yok, dokunma yalnız Karakter_Ustalik, regresyon 48/48 RC=0; `kanit_fable/b3/tur5/kabul/OZET_son_paket_46fd24f.md`). Not: bu ekran düzeltmeden sonra tam bağımsız puanlamadan geçmedi; Tur 5 puanı (71, retli) JSON'da duruyor.
 2. Paket (`node tools/paket/paketle.mjs` + `paket_taze`).
