@@ -1,0 +1,315 @@
+route-1431000001: doğrulanan kayıt noktası
+route-1431000001: doğrulanan kayıt noktası
+route-1431000001: doğrulanan kayıt noktası
+{
+  "classification": "GPT OFFLINE DEVELOPER AUDIT ONLY",
+  "zip_sha256": "0602c3c800950f192ff4e33f71d0b95538f2fa67ccf38400767c9bcd03d4a58e",
+  "entries": 52,
+  "manifests": {
+    "TESLIM_SHA256SUMS.txt": 51,
+    "gpt_paket/SHA256SUMS.txt": 2,
+    "kanit/s1_probe_d91d79e/SHA256SUMS.txt": 4
+  },
+  "patch_chain": {
+    "tools/kabul/h1/negatif_test.py": [
+      [
+        "4133de2",
+        "1f82340"
+      ],
+      [
+        "1f82340",
+        "2b6d4b5"
+      ]
+    ],
+    "tools/kabul/h1/tanim.json": [
+      [
+        "1c56de9",
+        "11561df"
+      ]
+    ],
+    "test/pve/koz_gercek.mjs": [
+      [
+        "bb0f9ac",
+        "850bb0a"
+      ]
+    ],
+    "tools/kabul/h1/h1_dogrula.py": [
+      [
+        "e29ad4d",
+        "0f581d9"
+      ]
+    ],
+    "tools/kabul/h1/h1_kos.py": [
+      [
+        "5fa57d5",
+        "c2cfa13"
+      ]
+    ],
+    "tools/kabul/h1/koz_geribesleme.py": [
+      [
+        "15728c9",
+        "2d11a66"
+      ]
+    ],
+    "tools/kabul/h1/sentetik_kabul_test.py": [
+      [
+        "e6b467e",
+        "640b8d6"
+      ]
+    ],
+    "test/pve/b2_ekonomi.py": [
+      [
+        "511fcca",
+        "e0b4b0f"
+      ]
+    ],
+    "test/pve/b2_h1_gates.py": [
+      [
+        "fae73b8",
+        "484f725"
+      ]
+    ],
+    "test/pve/b2_h1_ledger_run.py": [
+      [
+        "59de684",
+        "78cbd22"
+      ]
+    ],
+    "test/pve/b2_koz_kos.py": [
+      [
+        "da02145",
+        "5109ba3"
+      ]
+    ],
+    "tools/kabul/b2_girdi_esitligi.py": [
+      [
+        "0ef5d29",
+        "5b288e0"
+      ]
+    ],
+    "test/pve/b2_h1_defter_kaynak.test.mjs": [
+      [
+        "0000000",
+        "eb0e008"
+      ]
+    ],
+    "test/pve/b2_h1_dogrulayici_test.py": [
+      [
+        "0000000",
+        "582c07d"
+      ]
+    ],
+    "tools/kabul/h1/etkin_girdi_denetle.py": [
+      [
+        "0000000",
+        "2a5d603"
+      ]
+    ]
+  },
+  "product_paths_changed": 0,
+  "partial_summary_matches": true,
+  "checkpoint_diagnostics": [
+    {
+      "case": "empty",
+      "expected": "reject",
+      "observed": true,
+      "missing_ledger": true
+    },
+    {
+      "case": "unrelated_file",
+      "expected": "reject",
+      "observed": true,
+      "missing_ledger": true
+    },
+    {
+      "case": "receipt_only",
+      "expected": "reject",
+      "observed": true,
+      "missing_ledger": true
+    },
+    {
+      "case": "blank_only_selection_logic",
+      "jobs": 0,
+      "computed_exit": 0,
+      "expected": "reject"
+    }
+  ],
+  "ledger": {
+    "low-0": {
+      "days": 365,
+      "checks": 2555,
+      "failures": [],
+      "first": [
+        14,
+        "drops"
+      ],
+      "first_akin": {
+        "day": 18,
+        "prior_ember_spend_actual_events": 0,
+        "previous_day_spend": 0,
+        "score": 560
+      },
+      "last_sources": {
+        "personal": 2,
+        "raid_mail": 0,
+        "monthly": 0,
+        "akin": 116,
+        "depth": 0,
+        "nobet": 0,
+        "drops": 7
+      },
+      "last_spent_ember": 107,
+      "last_balance": 18,
+      "first65": 39,
+      "paid": 0,
+      "bronzeDays": 0,
+      "raw_sha256": "1e658b7057dd2b0bb44a2b3b554059cc85db9c7a85d3d2d7983c26b954fbf341"
+    },
+    "route-1431000001": {
+      "days": 65,
+      "checks": 455,
+      "failures": [],
+      "first": [
+        2,
+        "drops"
+      ],
+      "first_akin": {
+        "day": 18,
+        "prior_ember_spend_actual_events": 0,
+        "previous_day_spend": 0,
+        "score": 560
+      },
+      "last_sources": {
+        "personal": 0,
+        "raid_mail": 0,
+        "monthly": 0,
+        "akin": 15,
+        "depth": 0,
+        "nobet": 0,
+        "drops": 2
+      },
+      "last_spent_ember": 17,
+      "last_balance": 0,
+      "first65": 39,
+      "paid": 0,
+      "bronzeDays": 0,
+      "raw_sha256": "b1fa42ecf35da083e1842aad15343062a74286f01fe67e1ad58dcd686225b4d1"
+    }
+  },
+  "t_crit_crosscheck": [
+    {
+      "df": 1,
+      "value": 12.706204736174707,
+      "scipy": 12.706204736174694,
+      "abs_diff": 1.2434497875801753e-14,
+      "within_1e_12": true
+    },
+    {
+      "df": 2,
+      "value": 4.302652729749463,
+      "scipy": 4.302652729749462,
+      "abs_diff": 8.881784197001252e-16,
+      "within_1e_12": true
+    },
+    {
+      "df": 3,
+      "value": 3.18244630528371,
+      "scipy": 3.1824463052837078,
+      "abs_diff": 2.220446049250313e-15,
+      "within_1e_12": true
+    },
+    {
+      "df": 4,
+      "value": 2.7764451051977943,
+      "scipy": 2.7764451051977934,
+      "abs_diff": 8.881784197001252e-16,
+      "within_1e_12": true
+    },
+    {
+      "df": 5,
+      "value": 2.5705818356363146,
+      "scipy": 2.5705818356363146,
+      "abs_diff": 0.0,
+      "within_1e_12": true
+    },
+    {
+      "df": 6,
+      "value": 2.4469118511449706,
+      "scipy": 2.4469118511449786,
+      "abs_diff": 7.993605777301127e-15,
+      "within_1e_12": true
+    },
+    {
+      "df": 7,
+      "value": 2.3646242515927844,
+      "scipy": 2.364624251592784,
+      "abs_diff": 4.440892098500626e-16,
+      "within_1e_12": true
+    },
+    {
+      "df": 8,
+      "value": 2.306004135204166,
+      "scipy": 2.306004135204166,
+      "abs_diff": 0.0,
+      "within_1e_12": true
+    },
+    {
+      "df": 10,
+      "value": 2.228138851986274,
+      "scipy": 2.228138851986274,
+      "abs_diff": 0.0,
+      "within_1e_12": true
+    },
+    {
+      "df": 15,
+      "value": 2.131449545559323,
+      "scipy": 2.131449545559776,
+      "abs_diff": 4.5297099404706387e-13,
+      "within_1e_12": true
+    },
+    {
+      "df": 16,
+      "value": 2.119905299221255,
+      "scipy": 2.1199052992212546,
+      "abs_diff": 4.440892098500626e-16,
+      "within_1e_12": true
+    },
+    {
+      "df": 31,
+      "value": 2.0395134463964064,
+      "scipy": 2.039513446396408,
+      "abs_diff": 1.7763568394002505e-15,
+      "within_1e_12": true
+    },
+    {
+      "df": 63,
+      "value": 1.998340542520734,
+      "scipy": 1.998340542520741,
+      "abs_diff": 7.105427357601002e-15,
+      "within_1e_12": true
+    },
+    {
+      "df": 127,
+      "value": 1.9788195347028399,
+      "scipy": 1.9788195347028539,
+      "abs_diff": 1.3988810110276972e-14,
+      "within_1e_12": true
+    },
+    {
+      "df": 1023,
+      "value": 1.962285619647481,
+      "scipy": 1.962285619647268,
+      "abs_diff": 2.1294077612310502e-13,
+      "within_1e_12": true
+    }
+  ],
+  "human_pool_bytes": 0,
+  "human_pool_generation_log": "/bin/bash: line 3: /usr/bin/time: No such file or directory\n",
+  "limitations": [
+    "no full game or full git archive execution",
+    "parity benchmark raw trajectories absent",
+    "synthetic checkpoint diagnostics are not actual game exploits",
+    "two raw ledger profiles only; not gate3",
+    "no new battles"
+  ]
+}

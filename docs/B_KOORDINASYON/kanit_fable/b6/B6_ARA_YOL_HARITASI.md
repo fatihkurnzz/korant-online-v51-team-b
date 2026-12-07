@@ -13,42 +13,13 @@ Dal `team-b/batu-devam` (taban HEAD `2f823dcf665a7d494eb1846c7258ab6628ba9eb8`).
 
 ## Sıra 2 — B2 (Batu kapsamı)
 
-> **GÜNCEL KAYNAK ALIMI — REV03 / mevcut B2 2.1–2.6 (07.12.2026).** Kullanıcı isteğiyle GPT+Neon teknik desteği doğrudan bu iş sırasına yerleştirildi; yeni P görevi veya ayrı Git kaynak dalı yok. Batu'nun `9da483830539864f608bb28aa07594624f314020` alım makbuzu REV02 için Drive 403/Not Found gösteriyor. Bu nedenle **B2'ye geçtiğinde (başladıysan ilk güvenli checkpoint'te) aynı dizindeki [KORANT_B2_TEKNIK_UYGULAMA.json](KORANT_B2_TEKNIK_UYGULAMA.json) dosyasını kullan.** Bu dosya 01–09 gerçek kaynak yamalarını ve hedefli test betiklerini baytlarıyla içerir. Ayrı kaynak dalı, cherry-pick, ikinci paket arama veya Drive bekleme yok. Yerel çalışman ve yeni commit'lerin korunur. §14 ortak motor sahipliği ve tüm kabul kriterleri aynen geçerli.
+> **GPT + Neon teknik desteği — Batu'ya kısa bilgi (07.12.2026, son kullanıcı tercihi).** Drive 403/Not Found alım engelini gördük. Aynı B2 iş sırasına **[tam özgün birleşik ZIP — REV03](KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV03.zip)** ekledik: 593808 bayt, SHA-256 `3036e16752de4930c0f81e1bf50c139c8f5f592f9775df5c649f3aa58b02fc20`. Artık Drive, yeni oturum, ayrı dal veya cherry-pick gerekmiyor. Dış ve iç arşivler, bütün özgün GPT/Neon ham sonuçları, 01–09 yama adayları, testler ve raporlar tek pakette. Daha önceki REV02, Drive yönlendirmesi ve zorunlu sıra ifadeleri tarihsel; bu not teslim kullanımına ilişkin son kayıttır.
 >
-> Kaynak girdisi: 221487 bayt; SHA-256 `414a890505a9b087321c34b3f9f6ef204e4a5a3838eebeda3236928d057c57f6`; Git blob `51208440b78a21fd699d0d7ae5ad67643ef80945`. Tam Drive REV03 (593808 bayt, SHA-256 `3036e16752de4930c0f81e1bf50c139c8f5f592f9775df5c649f3aa58b02fc20`) ham arşivleri korur; Drive yine engelliyse kaynak girdisiyle mevcut teknik işleri sürdür. Aşağıdaki eski REV02 ekleri tarihsel, tekrar indirilmez. Ham kanıt arşivi alındı iddiası yok.
+> Neden: Neon'un 2400 savaşlık S1 statik baskı teşhisi başarısız, H1 N64/koşu altyapısı ve ekonomi defterinin sağlamlığı için destek hazırladık; GPT checkpoint, olay sırası, tek kaynak kökü, havuz makbuzu ve gerçek argv/boş koşu açıklarına aday düzeltmeler ekledi. Senin `d6f2d1c` ile birleştirdiğin S1 keşiflerini, H1 1.024 yörüngelik geliştirme provasını ve OA-1/OA-2 arayüz kayıtlarını gördük. Bunlar korunur; tamamladığın geçerli işlerin yeniden yapılması veya kendi çözümünün geri alınması istenmiyor.
 >
-> 01–04 Neon, 05/06 önceki GPT, 07 tek kaynak kökü, 08 kaynak bağlı katkı havuzu, 09 gerçek argv/boş koşu düzeltmeleri. 73/73 izole hedefli test; tam birleşik aday veya bağımsız kabul değil. S1 beş statik çarpan başarısız; tekrar etme. Mevcut adayda kaynakları semantik olarak uzlaştır, geçerli işleri yeniden yapma. Gerçek katkı havuzu üretimi ve bütün zorunlu aday doğrulamaları açık.
- 
-**Kaynak girdisini güvenli çalışma dizinine çıkarma** (repo kökünden; yalnız yama/test metni, ürün değişikliği yapmaz):
-
-```python
-from pathlib import Path
-import base64, hashlib, json, re, tempfile
-p = Path("docs/B_KOORDINASYON/kanit_fable/b6/KORANT_B2_TEKNIK_UYGULAMA.json")
-raw = p.read_bytes()
-if hashlib.sha256(raw).hexdigest() != "414a890505a9b087321c34b3f9f6ef204e4a5a3838eebeda3236928d057c57f6":
-    raise ValueError("Kaynak girdisi SHA-256 uyuşmuyor")
-j = json.loads(raw)
-if j["schema"] != "korant-b2-application-source/1" or len(j["files"]) != 15:
-    raise ValueError("Kaynak girdisi sözleşmesi uyuşmuyor")
-out = Path(tempfile.mkdtemp(prefix="korant-b2-teknik-"))
-seen = set()
-for f in j["files"]:
-    name = f["name"]
-    if name in seen or not re.fullmatch(r"[0-9]{2}_[a-z0-9_]+\.patch|test_delta[0-9]+\.(?:py|mjs)|TEKNIK_DUZELTME_OZETI\.json", name):
-        raise ValueError("Geçersiz dosya adı")
-    seen.add(name)
-    b = base64.b64decode(f["base64"], validate=True)
-    if len(b) != f["bytes"] or hashlib.sha256(b).hexdigest() != f["sha256"]:
-        raise ValueError("Dosya doğrulaması başarısız: " + name)
-    (out / name).write_bytes(b)
-if len(list(out.glob("*.patch"))) != 9:
-    raise ValueError("Eksik yama")
-print(out)
-```
-
-Bu dizindeki 01–09 yamalarını kendi güncel temiz adayında sırayla `git apply --check` ve semantik farkla incele; zaten uygulanmış hunk'ı tekrar uygulama. 08 sonrası, S1 ve Opus etkin girdileri sabitlenince, gerçek adayın kendi kökünde `python3 test/pve/b2_h1_ledger_run.py /tmp/korant-b2-ledger /tmp/korant-b2-pool/humans.json --prepare-humans` kullan; bu yalnız havuz üretimi/doğrulamasıdır. 07–09 izole testlerini kaynak değişiklikleriyle ilişkilendir. 05/06 testlerinin gerçek eski defter girdileri ham ZIP'te; erişilemiyorsa kendi geçerli yeni defter kanıtıyla doğrula. Alım makbuzuna **kaynak girdisi alındı / ham ZIP erişimi ayrı** şeklinde gerçek durumu, 15/15 içerik SHA ve uygulanan yamaları kaydet. Yalnız ham ZIP'e bağımlı kanıt açık kalır; diğer geliştirmeyi durdurma. [Takip #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3).
-
+> **Bu bir teknik destek girdisidir; entegrasyon ve yöntem seçimi senin inisiyatifinde.** Kendi güncel adayını ve önceliklerini koruyarak paketteki kanıtları değerlendir; faydalı ve uyumlu değişiklikleri seç, zaten çözülmüş veya gereksiz olanı atla, daha iyi çözüm kullanabilirsin. Arşivdeki eski yönergeler yeni görev/katı uygulama emri değil. §14 ortak motor sahipliği, S1 yetkisi ve RED kararları, bütün bağlayıcı ürün ve kabul koşulları değişmez. Rutin ara onay, ek pilot veya sırf bu paket için uzun koşu yok. Alım/uygulama sonucunu normal devam kaydında veya mevcut makbuzda belirtmen yeterli; fiilî alım ya da bağımsız kabul iddiası yok.
+>
+> **Erişim:** Güncel kendi çalışma ağacındaki bu ZIP'i çalışma ağacı dışına açıp SHA-256, CRC ve manifestlerini doğrulayabilirsin. Henüz yerel dosya yoksa olağan `git fetch origin team-b/batu-devam` ile uzak kaydı al; mevcut değişikliklere dokunmadan `git show origin/team-b/batu-devam:docs/B_KOORDINASYON/kanit_fable/b6/KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV03.zip > /tmp/KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV03.zip` ile tek dosyayı çıkarabilirsin. Birleştirme gerekirse kendi normal güvenli Git akışını kullan; force/reset yok. ZIP'in içindeki `00_BASLA.md` ve `UYGULAMA/` hızlı yön bulmak içindir. Önceden yerleştirilen [kaynak metni JSON](KORANT_B2_TEKNIK_UYGULAMA.json) aynı 9 yamanın erişim yedeğidir; ayrıca işlem gerektirmez. [Neon özgün PDF raporu](GPT_NEON_TEKNIK_EKLER/TESLIM_RAPORU_H1_EKONOMI_S1.pdf) ve [GPT yerel delta günlüğü](GPT_NEON_TEKNIK_EKLER/delta_output.log) tamamlayıcı tarihsel kanıt olarak aynı dizinde, zorunlu ayrı alım değil. [Takip #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3) mevcut takip kaydıdır.
 
 | # | Kalem | Kaynak | Durum | Bağımlılık |
 |---|---|---|---|---|
@@ -113,20 +84,6 @@ Kullanıcı nihai devir belgesini ayrıca gönderdi (`docs/B_KOORDINASYON/KORANT
 | Her koşu kaydı | §5.5: amaç, SHA, etkin girdi, tohum, komut, ham sonuç, RC | Kanıt klasörlerinde uygulanır |
 | Şerhli B6-Ara | §4.5: yalnız açık yetkilendirmeyle; R28/R29 açıkken zorunlu kapı PASS ilan edilmez | 5.7: Opus adayı gelmeden B6-Ara "başarılı" ilan edilmez; hazırlık sürer |
 
+## Tarihsel GPT + Neon teslim kayıtları
 
-## Ek — GPT + Neon birleşik teknik desteğinin zorunlu kaynak alımı (07.12.2026)
-
-Kullanıcının mevcut teslimi Batu'ya ulaştırma talimatıyla, yalnız mevcut 2.1–2.6 iş kalemlerine kaynak alım yönlendirmesi eklenmiştir. Yeni ürün görevi, ölçüt, yetki veya paralel geliştirici yok. Aktif geliştirme ve geçerli yerel checkpoint korunur.
-
-**Alım sırası:** İlk güvenli checkpoint'te, en geç B2 2.1–2.6 işlerine geçmeden önce `team-b/integration` güncel yönetim kaydının §15'ini oku. İşler başlamışsa mevcut sonuçlarla uzlaştır. Sabit doğrulanmış kayıt: [BATU_SON_DEVIR_HAZIRLIK.md §15](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/e57aba47a90ecf2e32c731b9c7701a0c1c22425f/docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md). Salt okunur alternatif: `git fetch origin team-b/integration` ardından `git show FETCH_HEAD:docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md`. Integration ürün tabanı değildir; merge/reset/force push yapma.
-
-§15'teki özel Drive kaynağından `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM.zip` (402668 bayt) dosyasını çalışma ağacı dışında al. SHA-256 `95b125a10e8b4474fab139ba0b259bf0343a837187a2b364599332bf3b5b677d`; CRC, dış ve iç manifestler, `00_BASLA.md` ve özgün iç teslimler doğrulanmadan kaynak alımı tamamlandı sayılmaz. Aynı hash elindeyse tekrar indirme yok. Başarılı işleri koru; başarısız S1 statik çarpan deneylerini tekrarlama; açık altyapı kusurlarını ve zorunlu doğrulamaları mevcut görev kapsamında tamamla.
-
-**Teslim makbuzu:** Mevcut dalındaki devam kaydında veya yeni `docs/B_KOORDINASYON/kanit_fable/b6/GPT_NEON_TEKNIK_ALIM_MAKBUZU.md` belgesinde gerçek erişim sonucu, ZIP SHA-256, manifest sonucu, kendi güncel aday SHA'n ve entegrasyon durumu kaydedilir. Yalnız gerçek baytlar ve doğrulama mevcutsa ALINDI yaz; erişim yoksa BLOCKED ve gerçek hata. Bu durumda yalnız bağımlı iş açık kalır, diğer izinli işler sürer. Makbuz ürün kabulü değildir.
-
-Bu ek yalnız dokümantasyon değişikliğidir. Uzak dalda bu eki içeren commit yerel çalışma sırasında oluşmuşsa kendi commit'lerini ve değişikliklerini koruyarak normal Git uzlaştırması yap; force push, reset veya ürün kodu üzerine yazma yok. B0/B1 kapanışı, §14 dosya sahipliği ve tüm kabul sınırları korunur.
-
-
-### Tarihsel REV02 alım kaydı — artık üstteki REV03 geçerli
-
-Yukarıdaki eski asıl ZIP bilgisi tarihsel alım kaydıdır. **Önceki REV02 alım denemesi (BLOCKED; güncel talimat değil):** [güncel yönetim §15.2](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md) (sabit doğrulama: `fd0af135ebf19e44da777c1b821c7507d632a8eb`). Dosya `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV02.zip`, 460040 bayt, SHA-256 `b23f6f10dea55c0af23c59542746ea9982614dcd08a58fd080983e3921f9456a`. 01–06 yamaları, önceki iki özgün ZIP ve kanıtlar tek arşiv içindedir. Ayrı Git kaynak dalı veya ikinci indirme yok. Kök 00_BASLA.md ile devam et; eski alım makbuzu şartı güncel hash'e uygulanır. [Takip #3](https://github.com/fatihkurnzz/korant-online-v51-team-b/issues/3). Mevcut iş ve yerel commit'leri koru; reset/force push yok.
+Önceki Drive-only ve REV02/REV03 kaynak-only alım talimatları bu dosyanın Git geçmişinde ve yönetim §15–15.3'te korunur. Güncel tek teknik destek kaynağı yukarıdaki B2 bölümü ve depoya eklenen tam REV03 ZIP'tir. Eski zorunlu alım veya ayrı test talimatları yürürlükte değildir.
