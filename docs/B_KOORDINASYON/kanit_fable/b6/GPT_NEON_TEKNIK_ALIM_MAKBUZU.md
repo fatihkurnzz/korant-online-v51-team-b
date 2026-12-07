@@ -126,3 +126,7 @@ Kanıt günlükleri oturum çalışma alanındadır (`/tmp/claude-0/s/3531438470
 Açık kalan bağımlı iş: REV02 içindeki 01–06 yamalarının semantik uyum incelemesi ve GPT denetim kayıtlarındaki (checkpoint, boş iş seçimi, insan havuzu, kaynak kökü, rota, kanıt) eksiklerin kapatılması. §15'ten bilinen tek teknik içerik uygulanıyor: S1 statik saldırı çarpanı teşhisi başarısız → kör tekrar yok; S1 mekanik çözüm, ortak motor gerekiyorsa `OPUS_ARAYUZ_ISTEKLERI.md`.
 
 Çözüm yolu: ZIP'in oturuma ek olarak gönderilmesi (önceki dört ZIP gibi) ya da dosyanın oturumun bağlı Drive hesabıyla paylaşılması. Diğer izinli işler sürüyor. Bu makbuz ürün kabulü değildir.
+
+## Ek — tam REV03 ZIP alındı (07.12.2026)
+
+Repo sahibinin `e7504f9` commit'iyle depoya eklenen `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM_REV03.zip`: **ALINDI.** 593808 bayt, SHA-256 `3036e16752de4930c0f81e1bf50c139c8f5f592f9775df5c649f3aa58b02fc20` (eşleşti); `unzip -t` hatasız; dış `SHA256SUMS.txt` 25/25 OK. Çalışma ağacı dışına açıldı. 01–09 yamaları yukarıda kayıtlı biçimde zaten uzlaştırıldı (`62e29ce`); iç arşivlerdeki ham sonuçlar ve özgün 05/06 defter fikstürleriyle karşılaştırma bir sonraki B2 adımında yapılacak (AÇIK). Bu makbuz ürün kabulü değildir.
