@@ -44,3 +44,13 @@ TC1 kökünde (kit v1) kurulum freninin v93 + kit v1 için yeniden ölçümü: (
 (R29 koşucusu OLCUM=1 NT=25 N=1) 790M → (c) Opus K15 yöntem 2 `z` artımlı turları (`b2_z_turlari.py`, araçlar değişmeden, 790M, en çok 6 tur,
 iki tur ilerleme yoksa dur). Uzmanlık satırları TC1 ile aynı. cap 0,2, ww 0, güçlendirme yasağı değişmez.
 Sınama tohumları (yeni): **R29 715M ve 725M, R28 715M**; ölçüt §3 ile aynı.
+
+## 6. Sonuç kaydı — mini tur 2
+KUR 780M → TC2a; tam matris 790M (NT=25 N=1); z turları 1–6 (V×V sert 66→39→23→19→19→18; son 17; eşitlik denetimi tüm turlarda 0 fark);
+TC2 = tur 6 tablosu. Sınama: **R29 715M 3/3, 725M 1/1, R28 715M 0/0** → GEÇMEDİ (ilerleme var: tur 1 3/5·2/1).
+Kalıcı ihlal Sv63 Bozan–Alaz 20,2 (iki tohum) → teşhis `D2_UYELIK.md` (üyelik seyreltmesi; tavan bağlamıyor). 715M Sv46 Ağu/Nişancı
+yalnız tek tohumda. Ham `mini2/`.
+
+## 7. Mini tur 3 — ön kayıt (tur 3 sonucu görülmeden)
+Kod: `kurulumFreniNorm` (`norm: 1`). Kök: TC1 verisi + yeni kod + norm:1 (`tablo_aktar.py`). (a) KUR 800M N=40 → (b) tam matris 805M →
+(c) z turları 805M (en çok 6) → TC3. Sınama tohumları (yeni): **R29 735M ve 745M, R28 735M**; ölçüt §3. Başarı → tam kalibrasyon.

@@ -236,6 +236,7 @@ function kurulumFreni(lv, k, t, sig, o) {
     }
     return top > 1e-9 ? pay / top : 0; };
   const S0 = R.s[0], q0 = S0[0][k] + tc * (S0[1][k] - S0[0][k]), c0 = S0[2][k] + tc * (S0[3][k] - S0[2][k]);
+  if (M.norm) return kurulumFreniNorm(R, k, tc, sig, o, M);
   let v = ham(sig[0], sig[1], sig[2]) - ham(q0, S0[4][k], c0);
   // R.z (isteğe bağlı; v92 B2-01 K15): KURULUM × RAKİP UZMANLIĞI freni. z[p-1][katman][k*8+o] ≤ 0: 'alt' (p=1) / 'offense' (p=2) imzasına
   // yakın kurulum, o uzmanlığına karşı ayrıca frenlenir. Üyelik payı olağan imzanınki çıkarılarak hesaplanır: olağan × olağan eşleşmede 0
@@ -250,6 +251,28 @@ function kurulumFreni(lv, k, t, sig, o) {
   }
   return Math.max(-(M.cap ?? Infinity), Math.min(0, v)); // cap: oyuncuya açık üst sınır (Rehber › Meydan › Kurulum dengesi)
 }
+// B2 D-2 (07.12.2026, tablo şeması `norm: 1`; alan yoksa yukarıdaki eski formül birebir çalışır):
+// ESKİ KUSUR (ölçüldü, r2829_v2/D2_UYELIK.md): üyelik yumuşak olduğundan (exp(−3·uzaklık²)) yakın çapalı uzmanlıkta kurulum KENDİ
+// çapasındayken bile frenin yalnız (m_p − m0_p) kadarını alır (Sv63 Alaz:alt standart 0,63 − 0,37 = 0,26 → d = −0,2 iken etkin −0,05);
+// kalibratör d'yi −cap'te kestiği için fren hiçbir zaman hedefe ulaşamaz. DÜZELTME: üyelik çapa karşıtlığıyla ölçeklenir:
+// e_p = clamp((m_p(imza) − m_p(olağan çapa)) / (m_p(p çapası) − m_p(olağan çapa)), 0, 1). Kurulum kendi çapasında e_p = 1 (fren tam d_p),
+// olağan çapada 0 (olağan kurulum frenlenmez), arada tekdüze. Çapası olağanla ayırt edilemeyen profil (payda ≤ 1e-6) frenlenmez.
+// Toplam fren yine [−cap, 0] (cap, ww, güçlendirme yasağı değişmez); d ve z tabloları aynı anlamı (çapadaki fren) taşır.
+function kurulumFreniNorm(R, k, tc, sig, o, M) {
+  const C = [0, 1, 2].map(p => { const S = R.s[p]; return [S[0][k] + tc * (S[1][k] - S[0][k]), S[4][k], S[2][k] + tc * (S[3][k] - S[2][k])]; });
+  const uye = (sq, sw, sc) => { const w = C.map(([q, wt, c]) => { const d = Math.abs(sq - q) / M.wq + Math.abs((sc || 0) - c) / M.wc + (sw !== wt ? M.ww : 0); return Math.exp(-3 * d * d); });
+    const t = w[0] + w[1] + w[2]; return t > 1e-9 ? w.map(x => x / t) : [0, 0, 0]; };
+  const m = uye(sig[0], sig[1], sig[2]), m0 = uye(...C[0]);
+  let v = 0;
+  for (let p = 1; p < 3; p++) {
+    const pay = uye(...C[p])[p] - m0[p]; if (!(pay > 1e-6)) continue;
+    const e = Math.max(0, Math.min(1, (m[p] - m0[p]) / pay)); if (!e) continue;
+    const D = R.d[p - 1]; v += e * Math.min(0, D[0][k] + tc * (D[1][k] - D[0][k]));
+    if (R.z && o !== undefined && o >= 0 && R.z[p - 1]) { const Z = R.z[p - 1]; v += e * Math.min(0, Z[0][k * 8 + o] + tc * (Z[1][k * 8 + o] - Z[0][k * 8 + o])); }
+  }
+  return Math.max(-(M.cap ?? Infinity), Math.min(0, v));
+}
+
 export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
   if (!a || !b || a === b) return 1;
   const row = MEYDAN_UZMAN.S[Math.max(12, Math.min(65, Math.round(lvl)))]; if (!row) return 1;
