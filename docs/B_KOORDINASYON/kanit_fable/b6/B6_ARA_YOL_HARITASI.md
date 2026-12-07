@@ -75,3 +75,16 @@ Kullanıcı nihai devir belgesini ayrıca gönderdi (`docs/B_KOORDINASYON/KORANT
 | B3 ek kanıt | §5.3: 86/48 varlık kanıtı, KORU/reuse/canlı hedefler, 1x animasyon/ses ölçümü | 3.5 kapsamına eklendi |
 | Her koşu kaydı | §5.5: amaç, SHA, etkin girdi, tohum, komut, ham sonuç, RC | Kanıt klasörlerinde uygulanır |
 | Şerhli B6-Ara | §4.5: yalnız açık yetkilendirmeyle; R28/R29 açıkken zorunlu kapı PASS ilan edilmez | 5.7: Opus adayı gelmeden B6-Ara "başarılı" ilan edilmez; hazırlık sürer |
+
+
+## Ek — GPT + Neon birleşik teknik desteğinin zorunlu kaynak alımı (07.12.2026)
+
+Kullanıcının mevcut teslimi Batu'ya ulaştırma talimatıyla, yalnız mevcut 2.1–2.6 iş kalemlerine kaynak alım yönlendirmesi eklenmiştir. Yeni ürün görevi, ölçüt, yetki veya paralel geliştirici yok. Aktif geliştirme ve geçerli yerel checkpoint korunur.
+
+**Alım sırası:** İlk güvenli checkpoint'te, en geç B2 2.1–2.6 işlerine geçmeden önce `team-b/integration` güncel yönetim kaydının §15'ini oku. İşler başlamışsa mevcut sonuçlarla uzlaştır. Sabit doğrulanmış kayıt: [BATU_SON_DEVIR_HAZIRLIK.md §15](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/e57aba47a90ecf2e32c731b9c7701a0c1c22425f/docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md). Salt okunur alternatif: `git fetch origin team-b/integration` ardından `git show FETCH_HEAD:docs/B_KOORDINASYON/BATU_SON_DEVIR_HAZIRLIK.md`. Integration ürün tabanı değildir; merge/reset/force push yapma.
+
+§15'teki özel Drive kaynağından `KORANT_V51_GPT_NEON_FABLE_BIRLESIK_TEKNIK_TESLIM.zip` (402668 bayt) dosyasını çalışma ağacı dışında al. SHA-256 `95b125a10e8b4474fab139ba0b259bf0343a837187a2b364599332bf3b5b677d`; CRC, dış ve iç manifestler, `00_BASLA.md` ve özgün iç teslimler doğrulanmadan kaynak alımı tamamlandı sayılmaz. Aynı hash elindeyse tekrar indirme yok. Başarılı işleri koru; başarısız S1 statik çarpan deneylerini tekrarlama; açık altyapı kusurlarını ve zorunlu doğrulamaları mevcut görev kapsamında tamamla.
+
+**Teslim makbuzu:** Mevcut dalındaki devam kaydında veya yeni `docs/B_KOORDINASYON/kanit_fable/b6/GPT_NEON_TEKNIK_ALIM_MAKBUZU.md` belgesinde gerçek erişim sonucu, ZIP SHA-256, manifest sonucu, kendi güncel aday SHA'n ve entegrasyon durumu kaydedilir. Yalnız gerçek baytlar ve doğrulama mevcutsa ALINDI yaz; erişim yoksa BLOCKED ve gerçek hata. Bu durumda yalnız bağımlı iş açık kalır, diğer izinli işler sürer. Makbuz ürün kabulü değildir.
+
+Bu ek yalnız dokümantasyon değişikliğidir. Uzak dalda bu eki içeren commit yerel çalışma sırasında oluşmuşsa kendi commit'lerini ve değişikliklerini koruyarak normal Git uzlaştırması yap; force push, reset veya ürün kodu üzerine yazma yok. B0/B1 kapanışı, §14 dosya sahipliği ve tüm kabul sınırları korunur.
