@@ -31,9 +31,31 @@ Son teslimde bunları güncel kesin kaynak/kanıt SHA'larıyla değiştir; harek
 
 V15'in kütüphanedeki (1) ekli adı son dosyayı tanımlar; 28.589.834 baytlık önceki aynı adlı teslim kullanılmaz. Dosyalar açık repoya konmadı.
 
-## 4. Karar uzlaştırma kuyruğu (yeni ürün kararı yok)
-- H1 snapshot resmi null (3/8/64), Ö2 resmi koşucu v1/v2, Sv65 mevcut [1,15;1,30] kapısı: yetkili karar veya izinli çözüm gerekli. Mevcut ölçüt ve tohum ayrımı değişmez.
-- K-1/U-1 Ustalık iki zorunlu ret, K-2 Karaborsa, K-3 özgün ork kimliği, K-4 korumalı sahneler, K-5 adlar, K-6 Örs, K-7 Çark, K-8 Ahır, K-9 Meydan, K-10 EN terimleri, K-11 armalar, K-12/U-2 sohbet: Batu dalındaki V15_IHTIYAC_LISTESI.md §6 kaynak kayıt. Doğrulanmış önceki kullanıcı kararları yeni teslimde eşleştirilir; açık kararlar kendiliğinden verilmez. Ustalık ekranı kapsam dışı veya PASS gösterilmez. V15 ayrı adayları özgün varlıkların üzerine yetkisiz yazılmaz.
+## 4. Karar uzlaştırması — 07.12.2026 (yeni ürün/ölçüm yetkisi verilmedi)
+
+Dayanak: kullanıcı 07.12.2026 V15 talimatları; Batu dalı `002df159` [V15 ihtiyaç listesi §6](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/002df1592d110c5c4ccae55a7616823a2f80afc6/docs/B_KOORDINASYON/kanit_fable/b3/V15_IHTIYAC_LISTESI.md#L130); teknik B2 REV02 ve Opus `61a62b70` kayıtları. Önceki kararlar yeni onay gerektirmez. Aşağıdaki geçici kurallar yeni kullanıcı ürün kararı değildir; teknik işlerde mevcut kapsam içinde ilerlenir. Ekran puanı veya zorunlu ret kendiliğinden değiştirilmez.
+
+| V15 karar ID | Geçerli karar / sınır | Kalan iş / durum |
+|---|---|---|
+| K-1 / U-1 Ustalık | Kullanıcı kapının kapatılmamasını istedi. Mevcut yetki dışında yeni Ustalık mekaniği eklenmez. | AÇIK: doğru ekran durumu ve 44px/667 teknik kusurları; kapsam dışı veya PASS gösterilmez. |
+| K-2 Karaborsa | Mevcut tüccar ve mevcut mekanik korunur; yeni raf yenileme kuralı yetkisi yok. | Yetkili UI iyileştirmeleri sürer; ürün farkı karar bekler. |
+| K-3 özgün ork kimliği | Kullanıcı özgün yeşil ten/ork kimliğinin korunmasını istedi. Onaylı V15 yeni anahtarları ve madenci/temel beceri ikonu teslimi ayrı; Yashka/Thrak/korumalı açılış kaynağına yeni değiştirme yetkisi yok. | Canlı eşleme ve kimlik doğrulaması; korumalı özgün değişiklik gerekiyorsa ayrı ürün kararı. |
+| K-4 özgün sahneler | Kullanıcı özgün ahır dosyasının değiştirilmemesini istedi. 42 özgün sahne korunur; sıcak ışık ayrı aday. | Özgünlere yazmadan aday entegrasyonu; yerinde değiştirme yetkisi yok. |
+| K-5 pencere adları | Bağlayıcı mevcut oyun adları korunur. | Referansın farklı adı tek başına isim değiştirme izni değildir; açık fark kaydedilir. |
+| K-6 Örs | Mevcut Örs mekanikleri korunur. | Mevcut gerçek eylemlere bağlanan UI iyileştirmesi teknik iş; olmayan kip/işlem eklenmez. |
+| K-7 Kader Çarkı | Yeni günlük ücretsiz çevirme hakkı onaylanmadı. | Mevcut eylemlerin arayüzü iyileştirilebilir; yeni ödül/ekonomi kuralı karar bekler. |
+| K-8 Ahır | Mevcut veri ve mekanik korunur. | Gerçek mevcut veriyle ayrım mümkünse teknik UI işi; yeni binek/yoldaş kuralı uydurulmaz. |
+| K-9 Meydan | Düğmenin yeri için yeni ürün kararı gerekmeyen teknik yerleşim kapsamı kullanılabilir. | 44px, kadraj ve P35 puanı korunarak geliştirici değerlendirir. |
+| K-10 EN terimleri | Belgelenmiş korunan terimler değişmez. | Diğer çeviri kusurları teknik iş; Yakut için koruma/çeviri sözleşmesi kaynaktan doğrulanır. |
+| K-11 armalar | Kullanıcı sancak/çerçeve grafiklerinin armasız teslimini istedi; özgün armalar korunur, yeni arma tasarımı yok. | Batu doğru özgün halk armasını canlı bindirir; korumalı açılış kaynağına izinsiz yazılmaz. |
+| K-12 / U-2 sohbet | O-4 yeni presence sunucusu kapsam dışı; kullanıcı yeni ürün kararı vermedi. | Sahte çevrimiçi liste yok. Mevcut gerçek verilerle UI yapılabilir; yeni presence altyapısı ayrı yetki. |
+
+B2 kararları (birbirinden bağımsız):
+- **Sv65 D-1 — AÇIK:** mevcut eşit yasal bütçe fikstürü, H1=0,30 ve [1,15;1,30] korunur. Sabit skor/pozitif taban/içbükey ödeme varsayımları altında raporlanan üst sınır 1,14505; bu, bütün olası mekanik çözümlerin imkânsızlık ispatı değildir. Opus [D-1 seçenek kaydı](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/61a62b70022f5642effb034f87d5c79bbf59513e/docs/B_KOORDINASYON/kanit_fable2/sv65/D1_KURAL_ICI_ARAMA.md) S1–S5 uygulanmadı. Fikstür/eşik/H1 değişikliği otomatik değil; başarısız ödeme eğrisi taraması tekrarlanmaz.
+- **Ö2 — ürün kit v2 geliştirmesi yetkili, resmî koşucu seçimi AÇIK:** REV02 §2; resmî koşucu kendi kendine değiştirilmez. Eski/yeni semantik, SHA, karşılaştırma ve bağımsız ölçüm planı karar için saklanır.
+- **H1 snapshot — AÇIK:** tanım `snapshot_savas.resmi = null`; 3/8/64 seçenekleri. 64 sadece açık mühendislik provasıdır. Önceki kayıt bulunamazsa önceden görülen sonuçları beyan ederek istatistiksel gerekçeli yetkili seçim yapılır. Prova sonucu resmî parametre seçiminde kullanılmaz.
+- **R29 D-2 — teknik geliştirme işi:** Tur 4 artımlı koşusu sürüyor. Kabul eşiği değişmez. Geçerli aday SHA henüz yok; H1 açık prova ve aday regresyonu erken başlatılmaz.
+- Bağımsız kabul ortamı ve resmî teslim erişimi ayrı operasyon konularıdır; geliştirme promptuna ek görev olarak yüklenmez.
 - B0/B1 kapalı; 108 ekranın her biri ≥85, hedef 90; tüm teknik kapılar ve ham kanıt disiplini geçerli. Önce oynanabilirlik, sonra optimizasyon. Bilinen açık kusurları tamamlanmış gösterme.
 
 ## 5. Gönderim önkoşulları
