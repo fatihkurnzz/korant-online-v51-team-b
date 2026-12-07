@@ -34,28 +34,26 @@ function measureSafe() {
   const rot = document.documentElement.classList.contains('rot'), iw = innerWidth;
   const W = rot ? innerHeight : innerWidth, H = rot ? innerWidth : innerHeight;
   const gbr = e => { const r = e.getBoundingClientRect(); return rot ? { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width } : r; };
-  let top = 0.17 * H, bot = 0.72 * H;
+  let top = 0.14 * H, bot = 0.78 * H;
   const box = s => { const e = document.querySelector(s); if (!e || e.hidden || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return null; const r = gbr(e); return r.width && r.height ? r : null; };
   // üst: savaş arayüzünün üst kenara yapışık görünür kutuları (oyuncu kartı, hedef, boss çubuğu, dalga); en çok %30
   for (const e of document.querySelectorAll('#battleUI > *')) {
     if (e.hidden || e.id === 'skills' || e.id === 'bwho') continue;
     const r = gbr(e); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
-    if (r.top < H * 0.12 && r.bottom < H * 0.4 && r.width < W * 0.6) top = Math.max(top, Math.min(r.bottom, H * 0.3));
+    if (r.top < H * 0.12 && r.bottom < H * 0.4 && r.width < W * 0.6) top = Math.max(top, Math.min(r.bottom, H * 0.24));
     // B3 O-1: boss can çubuğu (#bboss) üst ortada ama %12'nin altından başlar; kadraja girmezse kahramanın çubuğu onun altına
     // itilip (combat.js hudAyir) yüzünü örtüyordu. Görünürse üst sınır onun alt kenarıdır (en çok %34).
     else if (e.id === 'bboss' && r.top < H * 0.3) top = Math.max(top, Math.min(r.bottom, H * 0.34));
   }
   // alt: sol (parti) yetenek çubuğunun, sağ (düşman) sağ alt düğmelerin üstünde kalır
-  // B3 O-1 (P35 Savas_Ici_Minimum_HUD): sabit %72 alt sınır, yetenek çubuğunun üstünde boş şerit bırakıp birimleri
-  // küçültüyordu. Çubuk ölçülebiliyorsa alt sınır, çubuğun hemen üstündeki yetenek ipucu şeridinin (#bwho; boşken gizli,
-  // yeri CSS'ten okunur) üst kenarıdır: ayaklar ipucunun altına girmez, kadraj dikeyde büyür. Yön/açı ve dünya konumları aynı.
+  // B3 O-1 / O-6: yetenek çubuğu ölçülebiliyorsa alt sınır hemen üstüdür (#bwho yalnız görünürken pay alır)
   let botR = bot;
   { const r = box('#skills'); if (r && r.top > H * 0.5) {
-    let lim = r.top - Math.max(10, 0.035 * H);
+    let lim = r.top - Math.max(8, 0.025 * H);
     const w = document.getElementById('bwho');
-    if (w) { const wr = gbr(w), b = parseFloat(getComputedStyle(w).bottom); const t = wr.height ? wr.top : b >= 0 ? H - b - 26 : NaN; if (t > H * 0.5) lim = Math.min(lim, t); }
-    bot = Math.max(Math.min(bot, r.top), Math.min(lim, r.top)); } }
-  { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.86, r.top); else botR = bot; }
+    if (w) { const wr = gbr(w); if (wr.height > 0 && wr.top > H * 0.5) lim = Math.min(lim, wr.top - 4); }
+    bot = Math.min(lim, r.top - 4); } }
+  { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.88, r.top - 4); else botR = bot; }
   const nd = y => 1 - 2 * y / H;
   return { xl: -0.94, xr: 0.94, yt: nd(top + 4), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };
 }
@@ -98,7 +96,9 @@ function pts(a, out, home = true) {
   if (!a || a.gone || !a.char?.root.visible) return out;
   const c = a.char, base = home && a.home ? a.home : c.pos, k = c.scale || 1;
   let h; try { h = c.headPos().y - c.pos.y; } catch { h = 1.9 * k; }
-  h = Math.max(0.8, h) + 0.45 * Math.max(1, k * 0.8); // baş üstündeki seviye + can çubuğu
+  // O-5: 2B boss tuvali (O.h 4.2) O.bas (2.4) üstüne uzar; boss başı #bboss altına girmesin diye boyalı tepe (~0.78*O.h) katılır
+  if (a.unit?.boss && c.O?.h) h = Math.max(h, c.O.h * 0.78 * k);
+  h = Math.max(0.8, h) + 0.28 * Math.max(0.8, k * 0.55); // baş üstündeki seviye + can çubuğu (fazla boşluk bırakmaz)
   const w = 0.55 * Math.max(0.8, k);
   for (const dy of [0, h]) for (const dx of [-w, w]) { const p = new THREE.Vector3(base.x + dx * 0.6, base.y + dy, base.z + dx); p.side = a.unit?.side; out.push(p); }
   return out;

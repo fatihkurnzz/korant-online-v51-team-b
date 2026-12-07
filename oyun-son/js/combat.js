@@ -99,15 +99,28 @@ const FORM = {
   4: [[2.76, 3.04], [1.34, 5.51], [0.29, 2.09], [-1.53, 4.84]],
   5: [[2.83, 2.93], [1.59, 5.38], [0.89, 1.88], [-0.74, 4.66], [-3.10, 3.11]],
 }; // 22 Kas: yandan 3/4 (parti solda, düşman sağda)
+// O-5/O-6/O-10: yalnız çizim/konum sabitleri (mekanik, hasar, sıra ve süre değişmez)
+export const DD_SAVAS_GORUNUM = {
+  birimOlcek: 1.40,
+  mobOlcek: 1.56,
+  bossOlcek: 1.16,
+  bossX: -1.8,
+  bossZ: 5.1,
+  formYay: 1.12,
+};
+if (typeof window !== 'undefined') window.DD_SAVAS_GORUNUM = DD_SAVAS_GORUNUM;
 // Birimin sahadaki yeri (yalnız konum; place ve kameranın ilk dalga kestirimi kullanır)
 function spot(u, n, idx = u.slot) {
   const big = u.boss && u.side !== 'A', mon = !!u.mon;
   const F = FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, view.w / view.h / 2.17);
-  const x = mon ? -4.6 : big ? -5.5 : F ? F[i][0] : ((n - 1) / 2 - i) * 1.4;
-  const z = mon ? 0 : (u.side === 'A' ? 1 : -1) * (big ? 6.2 : F ? F[i][1] : 3.4) * kz;
+  const yay = n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
+  const bx = F ? F[0][0] + (F[i][0] - F[0][0]) * yay : ((n - 1) / 2 - i) * 1.4 * yay;
+  const bz = F ? F[0][1] + (F[i][1] - F[0][1]) * yay : 3.4;
+  const x = mon ? -4.6 : big ? DD_SAVAS_GORUNUM.bossX : bx;
+  const z = mon ? 0 : (u.side === 'A' ? 1 : -1) * (big ? DD_SAVAS_GORUNUM.bossZ : bz) * kz;
   return { x, z };
 }
-const SCALE_HERO = 1.3, SCALE_MOB = 1.15; // savaşta kahramanlar %30, canavarlar %15 büyük (kullanıcı 19 Kas)
+const SCALE_HERO = 1.3, SCALE_MOB = 1.15; // savaşta kahramanlar %30, canavarlar %15 büyük (kullanıcı 19 Kas); DD_SAVAS_GORUNUM.birimOlcek ile çarpılır
 function slowmo(realSec) { clock.scale = ui.speed * 0.25; setTimeout(() => { clock.scale = ui.speed; }, realSec * 1000); }
 // P26 (N1): boss evre parlaması beyaz değil koyu kızıl (p26-savas.css .flash.p26-faz); tam ekran beyaz kare görünmez
 function flashScreen() { const f = document.createElement('div'); f.className = 'flash p26-faz'; document.body.appendChild(f); setTimeout(() => f.remove(), 450); }
@@ -250,9 +263,12 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     // dar ekranda (tablet, masaüstü) yanal açıklık ekran oranına göre daraltılır ki iki hat da kadrajda kalsın.
     const { x, z } = spot(u, n, idx);
     const face = u.side === 'A' ? Math.PI - 0.55 : 0.55;
-    const lk = mon ? { look: u.look || { kind: 'monument' }, model: {} } : unitLook(u); if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO : SCALE_MOB) };
-    if (big) lk.look.scale = Math.min(lk.look.scale, 1.9);
-    const b2 = mon ? null : b2dOf({ ...u, model: lk.model }); if (b2) { lk.b2d = { ...b2, canli: u }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * (u.elite ? 1.2 : 1); } // 2B yaratık: türün kendi çiziminde boyu var (bestiary ölçeği iki kez küçültmesin) // 22 Kas: yan görünüşte boss kadraja sığsın (kahramanın ~1.5 katı)
+    const lk = mon ? { look: u.look || { kind: 'monument' }, model: {} } : unitLook(u);
+    const olc = DD_SAVAS_GORUNUM.birimOlcek, molc = DD_SAVAS_GORUNUM.mobOlcek;
+    if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
+    if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
+    const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
+    if (b2) { lk.b2d = { ...b2, canli: u }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.hitbox.scale.setScalar(Math.max(1, 1.1 / a.char.scale)); // küçük yaratıkların dokunma alanı da yeterince büyük kalsın
     a.unit = u; a.home = new THREE.Vector3(x, 0.1, z); a.face = face; a.shown = u.hp; a.hold = { t: Math.random() * 0.16 };
@@ -274,9 +290,35 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   // arka plan resminin projektörü olur (resim bu bakıştan birebir görünür).
   {
     const pred = [], w0 = (setup.waves?.[0] || []).filter(u => u.side !== 'A'), rest = w0.filter(u => !u.boss);
-    w0.forEach(u => { const n = u.boss ? 1 : rest.length, { x, z } = spot({ ...u, side: 'B' }, n, u.boss ? 0 : rest.indexOf(u)), M = MOBS[u.mob]?.look || {}, k = (M.scale || 1) * SCALE_MOB * (u.boss ? 1.6 : 1), h = 2.0 * Math.min(u.boss ? 1.9 * 1.6 : 3, k) + 0.5; for (const y of [0, h]) for (const d of [-0.6, 0.6]) pred.push(Object.assign(new THREE.Vector3(x + d * 0.6, y, z + d), { side: "B" })); });
+    const olc = DD_SAVAS_GORUNUM.birimOlcek, molc = DD_SAVAS_GORUNUM.mobOlcek;
+    w0.forEach(u => {
+      const n = u.boss ? 1 : rest.length, { x, z } = spot({ ...u, side: 'B' }, n, u.boss ? 0 : rest.indexOf(u));
+      const b2 = !u.mon && b2dOf({ ...u, model: {} });
+      let k, h;
+      if (b2 && !b2.hero) {
+        k = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
+        h = (u.boss ? 4.2 * 0.78 : 1.2) * k + 0.28 * Math.max(0.8, k * 0.55);
+      } else {
+        const M = MOBS[u.mob]?.look || {};
+        k = Math.min(u.boss ? 1.9 * olc : 3 * olc, (M.scale || 1) * SCALE_MOB * molc * (u.boss ? 1.3 : 1));
+        h = 1.9 * k + 0.28 * Math.max(0.8, k * 0.55);
+      }
+      const hw = 0.55 * Math.max(0.8, k);
+      for (const y of [0, h]) for (const d of [-hw, hw]) pred.push(Object.assign(new THREE.Vector3(x + d * 0.6, y, z + d), { side: 'B' }));
+    });
     const r = KAM.begin(actors, pred);
-    setProjector(r.pos, r.look);
+    // O-10: tüm dalgalardaki en uzak birim/bossun projektöre uzaklığını hesapla ve arka plan perdesini arkasına yerleştir
+    let maxD = 0;
+    for (const a of actors.values()) maxD = Math.max(maxD, Math.hypot(a.home.x - r.pos.x, a.home.z - r.pos.z));
+    for (const wv of setup.waves || []) {
+      const wr = wv.filter(u => u.side !== 'A' && !u.boss);
+      for (const u of wv) {
+        if (u.side === 'A') continue;
+        const { x, z } = spot({ ...u, side: 'B' }, u.boss ? 1 : wr.length, u.boss ? 0 : wr.indexOf(u));
+        maxD = Math.max(maxD, Math.hypot(x - r.pos.x, z - r.pos.z));
+      }
+    }
+    setProjector(r.pos, r.look, maxD + 5);
   }
   // Anıt Savaşı şeridi: iki tarafın puanı, raunt ve anıta verilen hasar payı (battle.bdw; oynatılan olaylarla güncellenir)
   const bdwBar = battle.bdw ? (() => { const el = document.createElement('div'); el.id = 'bdwbar'; battleUI.appendChild(el); return el; })() : null;
