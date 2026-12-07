@@ -1872,6 +1872,8 @@ export const EN_CONTENT = {
   "Pazar, hesap {0} günlük olunca açılır.": "The Market opens once your account is {0} days old.",
   "Günlük pazar işlem sınırına ulaştın.": "You have reached the daily Market transaction limit.",
   "Bu posta bulunamadı.": "This mail was not found.",
+  "Sistem postası silinemez; ödülünü alınca kendiliğinden kalkar.": "System mail can't be deleted; it disappears once you claim its reward.",
+  "Satış postası silinemez; önce akçeyi al.": "Sale mail can't be deleted; claim the coins first.",
   "Geçerli bir fiyat gir.": "Enter a valid price.",
   "Bu eşyanın fiyatı {0} - {1} akçe aralığında olmalı.": "This item's price must be between {0} and {1} Akçe.",
   "İlan yuvan kalmadı.": "No listing slots left.",

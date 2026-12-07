@@ -16,3 +16,16 @@ Grafik işleri (O-5, O-6, O-10) kullanıcı kararıyla Antigravity / Gemini Neon
 Arayüz bağlantıları (B3/Batu): `codex.dungeon` → Zindan ekranı ganimet şeridi; `mail.delete` → Posta "Sil" (onaylı); hata kodları
 `mail-listing`, `mail-system`, `no-mail`.
 Kaynak değişikliği paketlere yansımaz: entegrasyonda `node tools/paket/paketle.mjs` (B2 `pk-*` üretmedi/taşımadı).
+
+## Regresyon (07.12.2026)
+- `bash test/calistir.sh` @ `cc213a4` (PostgreSQL dahil, atlanan 0): 43 GEÇTİ, 2 KALDI → `regresyon/ozet_cc213a4.txt`.
+  - **EN kaynak dizgi taraması KALDI → DÜZELTİLDİ:** O-11'in iki yeni hata iletisi EN sözlükte yoktu; `js/i18n/en-content.js`'e eklendi,
+    yeniden koşu GEÇTİ (`regresyon/en_kaynak_duzeltme.json`).
+  - **Paket tazeliği KALDI (beklenen, düzeltilmedi):** kaynak değişti, `pk-*`/`index.html` B2 tarafından üretilmez (entegrasyon notu).
+    Ayrı kopyada `node tools/paket/paketle.mjs` (esbuild 0.28.2) hatasız üretti ve `paket_taze` GEÇTİ (`regresyon/paket_taze_yeniden_uretilmis_kopya.json`).
+    **Batu için not:** depodaki `index.html` import haritası kaynak modül yollarını (`./js/audio.js` → `data:` yeniden dışa aktarım) pakete
+    bağlıyor; daldaki `paketle.mjs` bu eşlemeyi ÜRETMİYOR. Yeniden üretilmiş pakette `import('/js/ui-core.js')` ayrı (boş) modül döndürdü,
+    test betikleri (`duman.js` vb.) bu yola dayanıyor. Paketler hangi araç sürümüyle üretilmişse entegrasyonda o kullanılmalı; B2 paketli
+    sürümde tarayıcı savaşını bu yüzden koşamadı (kaynak sayfası `kaynak.html` ile koşuldu).
+- Replay 1024/1024 eşit (`test/uyum/replay_kayit.mjs`, güncel motor 93).
+- Birim: `posta_sil` 19, `zindan_onizleme` 388, `ganimet_onizleme` 100 aşama GEÇTİ (koşucunun birim döngüsünde de).
