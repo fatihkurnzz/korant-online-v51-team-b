@@ -3,6 +3,11 @@
 // çevrimdışı deneme kipinde (LOCAL) hesap yerel olduğundan düğme "Oyuna gir" der.
 import { LOCAL, hasToken } from './api-temel.js'; // api.js'in tamamı değil: açılış ekranı oyunun geri kalanını beklemesin (PERFORMANS.md)
 import { SERVER } from '../shared/content.js';
+import { v15GirisYukle } from './p35-v15-giris.js';
+// B6 V15-20/31: açılış paketi (img/p35/v15-giris.bin, ~0,32 MB) ilk boyamayı BEKLETMEZ: sunucu ekranı görselleri (p23-acilis-png.js)
+// indikten sonra, yükleme ekranı resmiyle aynı anda (html.ld-bekle kalkınca; p27-acilis.css "Açılış yükleme sırası") düşük öncelikle
+// istenir; inince html.v15-giris → yükleme ekranında iki krallık sahnesi + amblem ışıması, sunucu seçiminde metinsiz panel
+// (başlıklar HTML'de, TR/EN). İnmezse ya da dd_v15='0' / ?v15=0 ise eski görünüş. Seçiciler: css/p35-v15.css §1.
 // Sunucu ekranı görselleri (p23-acilis-png.js, WebP base64, ~0,5 MB) showStart başında istenir (aşağıda): statik içe aktarmada
 // stillerle aynı anda inip ilk boyamayı geciktiriyordu (PERFORMANS.md). En az 3 sn yükleme ekranı sırasında iner.
 let PNG = null;
@@ -37,7 +42,7 @@ export async function showStart() {
   const L = document.getElementById('loading'), foot = L?.querySelector('.ld-foot');
   if (!foot) return;
   // hata olursa reddedilir → index.html yükleme hatası + "Tekrar yükle". İnince yükleme ekranı görseli de istenebilir (html.ld-bekle, p27-acilis.css)
-  const gorsel = import('./p23-acilis-png.js').then(m => { PNG = m.SUNUCU; document.documentElement.classList.remove('ld-bekle'); });
+  const gorsel = import('./p23-acilis-png.js').then(m => { PNG = m.SUNUCU; document.documentElement.classList.remove('ld-bekle'); v15GirisYukle(); });
   // en az 3 sn kuralı: yükleme ekranının ilk boyandığı andan (index.html DDLoad.shownAt) sayılır; +50 ms kare payı
   const shown = window.DDLoad?.shownAt ?? 0;
   await new Promise(r => setTimeout(r, Math.max(0, MIN_LOADING_MS + 50 - (performance.now() - shown))));
@@ -74,7 +79,7 @@ export async function showStart() {
       const row = s => `<button type="button" class="sv-row ${s.id === sel ? 'on' : 'off'} ${s.state}" role="radio" aria-checked="${s.id === sel}" ${pickable(s) ? '' : 'aria-disabled="true" tabindex="-1"'} data-s="${s.id}">
         <b translate="no"><i class="sv-dot" aria-hidden="true"></i>${s.name}</b>${YAPIT() ? YAPIT().sunucuSatiri() : `<span class="sv-st">${STATE[s.state]}</span><span class="sv-pop ${s.pop || 'yok'}">${s.pop ? POP[s.pop] : '–'}</span>`}</button>`;
       foot.innerHTML = `<div class="sv-logo" role="img" aria-label="Korant Online"></div>
-        <section class="sv-panel" aria-labelledby="svh"><h2 id="svh" class="sv-head">Sunucu Seçimi</h2><div class="sv-in">
+        <section class="sv-panel" aria-labelledby="svh"><h2 id="svh" class="sv-head">Sunucu Seçimi</h2><div class="sv-cols"><span><i aria-hidden="true"></i>Sunucu Adı</span><span><i aria-hidden="true"></i>Durum</span><span><i aria-hidden="true"></i>Nüfus</span></div><div class="sv-in">
           <div class="sv-list" role="radiogroup" aria-labelledby="svh">${SERVERS.map(row).join('')}</div>
           <p class="sv-note" aria-live="polite">${YAPIT()?.sunucuNotu?.() || ''}</p></div></section>
         <button type="button" class="sv-go"><span lang="tr">Oyuna gir</span></button><div class="ld-note"></div>${YAPIT()?.satir?.() || ''}`;

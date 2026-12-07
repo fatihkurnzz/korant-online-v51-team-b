@@ -377,7 +377,7 @@ export function closeWin(silent) { if (!win.hidden) { hooks.sfx?.('winClose', si
 ACT.closeWin = () => closeWin();
 ACT.tab = d => { W.tab = d.id; W.data = null; W.onTab?.(d.id); drawWin(); const pg = $('#page'); if (pg) pg.scrollTop = 0; reload(); };
 // Tembel görsel paketleri yüklendi (P26 O15): eşya simgeleri (item-icons/esya-png), karakter (karakter-png), G4–G6 (sahne.js) → açık pencere yeniden çizilir
-if (typeof window !== 'undefined') for (const ev of ['dd-esya2', 'dd-karakter', 'dd-gorsel']) window.addEventListener(ev, () => { try { if (W && !win.hidden) redraw(); } catch { /* pencere yok */ } });
+if (typeof window !== 'undefined') for (const ev of ['dd-esya2', 'dd-karakter', 'dd-gorsel', 'dd-v15']) window.addEventListener(ev, () => { try { if (W && !win.hidden) redraw(); } catch { /* pencere yok */ } });
 export async function doAct(type, payload) { const r = await run(type, payload); if (r) redraw(); return r; }
 export const loading = '<p class="mut" style="text-align:center;padding:20px">Yükleniyor…</p>';
 

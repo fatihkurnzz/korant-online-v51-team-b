@@ -6,6 +6,7 @@
 import { ACT, hooks, cur, closeWin } from './ui-core.js';
 import { S } from './api.js';
 import { soz } from './npc-soz.js'; // P33: GPT 6.2 NPC replikleri (selamlama balonu, gerçek sonuçta başarı/başarısızlık)
+import { v15Url, v15Yukle } from './p35-v15.js'; // B6: V15 halka özgü aday sahne (yalnız ayrı anahtar; özgün dosya değişmez)
 
 /** Geçiş süresi (ms): giriş/çıkış karartması ve panel gizleme (interiors.json transition_ms). css/p30-icmekan.css ile aynı. */
 export const GECIS_MS = 250; // P31: ortak 250 ms (css --p31-gecis)
@@ -53,8 +54,12 @@ export const turOf = baslik => BASLIK.find(([b]) => String(baslik || '').startsW
 
 const sakin = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || /gfx=(min|low)/.test(location.search) || ['min', 'low'].includes(localStorage.getItem('dd_gfx')); } catch { return false; } };
 const halk = () => (S.faction === 'sancak' ? 'sancak' : 'ocak');
-/** Mekânın o halka ait görsel yolu (sayfa köküne göre). */
-export const mekanYol = (tur, h = halk()) => { const M = MEKAN[tur]; if (!M) return ''; if (M.yol) return M.yol; const k = { han: 'han', ahir: 'ahir', taht: 'taht-salonu', karaborsa: 'karaborsa', maden: 'maden', klan: 'klan-karargahi' }[tur]; return `interiors/${M.dosya || `${KLASOR[h]}/${k}`}/bg.webp`; };
+/** B6 V15: halka özgü aday sahne (v15-mekan paketi; ölçü ve kompozisyon özgünle aynı → np/fx koordinatları geçerli).
+ *  V15-26 Elentha ahır sıcak ışık. Paket inmemişse ya da V15 kapalıysa (dd_v15='0' / ?v15=0) özgün dosya kullanılır. */
+const V15_MEKAN = { ahir: { sancak: 'ahir-sicak-isik' } };
+const v15Yol = (tur, h) => { const k = V15_MEKAN[tur]?.[h]; return k && document.documentElement.classList.contains('v15-mekan') ? v15Url(k, h) : ''; };
+/** Mekânın o halka ait görsel yolu (sayfa köküne göre; V15 adayı inmişse onun Blob adresi). */
+export const mekanYol = (tur, h = halk()) => { const M = MEKAN[tur]; if (!M) return ''; const v = v15Yol(tur, h); if (v) return v; if (M.yol) return M.yol; const k = { han: 'han', ahir: 'ahir', taht: 'taht-salonu', karaborsa: 'karaborsa', maden: 'maden', klan: 'klan-karargahi' }[tur]; return `interiors/${M.dosya || `${KLASOR[h]}/${k}`}/bg.webp`; };
 const yuzde = v => (v * 100).toFixed(1) + '%';
 
 /** İç mekân katmanının HTML'i (kabın içine konur). */
@@ -112,6 +117,8 @@ export function icmKur(kap, tur, once) {
   kap.classList.add('icm-var'); kap.classList.remove('icm-kapali'); kap.dataset.icm = tur;
   acik = { kap, tur, el };
   sesTazele(); sozSigdirSonra();
+  // V15 adayı: paket ilk kez inince açık katmanın görseli yerinde değişir (katman yeniden kurulmaz)
+  if (V15_MEKAN[tur]?.[halk()] && !v15Yol(tur, halk())) v15Yukle('mekan').then(ok => { const img = ok && acik?.el === el && el.querySelector('.icm-bg'), u = img && v15Yol(tur, halk()); if (u) img.src = u; });
   return el;
 }
 

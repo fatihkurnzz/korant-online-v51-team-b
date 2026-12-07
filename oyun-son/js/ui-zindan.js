@@ -10,6 +10,7 @@ import { RULES } from '../shared/rules.js';
 import { ri } from './icons.js';
 import { modBanner } from './ui-pvp.js';
 import { KULE, isBossFloor, adsizName } from '../shared/kule.js';
+import { ganimetSerit, ganimetIste } from './ui-battle.js'; // O-9: Olası Ganimet şeridi (VS ekranıyla aynı görsel dil)
 
 // P31 (G2): kart önizlemesi = o zindanın savaş sahnesi (savas-arka.js ZINDAN_BG ile aynı dosyalar; düz dosya, tembel).
 // Eski SVG çizimleri (SCENE) yalnız görsel inmezse görünen yedektir.
@@ -56,8 +57,16 @@ const riftTrack = () => { const wd = weekDay(now()); return `<div class="zt days
 
 function card(id, name, desc, scene, track, chips, btn, lockKey) {
   const lk = lockKey && locked(lockKey);
-  return { id, name, lk: !!lk || (id === 'kule' && S.lvl < KULE.unlock), sub: lk ? `Sv. ${UNLOCK[lockKey]}` : chips[0] || '', html: `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b></div>
+  return { id, name, lk: !!lk || (id === 'kule' && S.lvl < KULE.unlock), sub: lk ? `Sv. ${UNLOCK[lockKey]}` : chips[0] || '', html: `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
     <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>` };
+}
+// O-9: seçili zindanın olası ganimeti, sahne resminin altında (sunucu codex.dungeon; kat verilmez → sunucu sıradaki katı alır). Anahtar sonucu değiştiren
+// durumu taşır (kat ilerlemesi, seviye); veri gelene kadar ya da hata olursa şerit çizilmez.
+const ZG_MOD = new Set(['depth', 'kule', 'well', 'rift', 'seal']);
+function zGanimet(id) {
+  if (!ZG_MOD.has(id)) return '';
+  const k = `z:${id}:${id === 'depth' ? S.depth || 0 : id === 'kule' ? S.kule || 0 : ''}:${S.lvl}`;
+  return ganimetSerit(ganimetIste(k, 'codex.dungeon', { mode: id }, () => { if (ZSEL === id && document.querySelector('#win .zsec')) redraw(); }), 'z-gnm');
 }
 const enter = (m, ok, label = 'Gir') => `<button class="btn red" data-a="mode" data-m="${m}" ${ok ? '' : 'disabled'}>${label}</button>`;
 

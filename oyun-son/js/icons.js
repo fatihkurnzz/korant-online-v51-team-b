@@ -5,6 +5,7 @@
 // bulamazsa aşağıdaki kodla çizilmiş ikona düşer.
 import { uiIcon } from './item-icons.js';
 import { esyaUrl } from './esya-png.js';
+import { v15Url } from './p35-v15.js';
 const P = {
   sword: '<path d="M20.5 2l1.5 1.5L21 7l-8.6 8.6-3-3L18 4z"/><path d="M7.5 12.5l4 4-1.4 1.4-1.3-1.3-3.6 3.6-1.8-1.8 3.6-3.6-1.3-1.3z"/>',
   dagger: '<path d="M19 3l2 2-2 3-6 6-3-3 6-6z"/><path d="M8.5 11.5l4 4-1.4 1.4-1.3-1.3L7 18.4l1 1-1.6 1.6-3.4-3.4L4.6 16l1 1 2.8-2.8-1.3-1.3z"/>',
@@ -89,3 +90,22 @@ export const RES_COLOR = {
 };
 // Kaynak ikonu (satır içi). Renk verilmezse kaynağın sabit rengi kullanılır.
 export const ri = (kind, color) => { const c = color || RES_COLOR[kind]; return `<span class="ri ri-${kind}${RES_COLOR[kind] ? ' rk' : ''}"${c ? ` style="--ic:${c}"` : ''}>${svg(kind)}</span>`; };
+// B6 V15-02: BÜYÜK ödül/kaynak simgesi (ödül döşemeleri, sandık/takvim/çark dilimleri, zafer kartı). Satır içi ri() DEĞİŞMEZ.
+// Boyalı görsel V15 ortak paketinden (html.v15) ya da V13 ortak kitinden gelir; hazır değilse / kapalıysa aynı türün ri() simgesi
+// aynı kutuda çizilir (.rib-yedek). Boyut CSS'tedir: .rib { width/height: var(--rib, 48px) } (css/p35-v15.css).
+// Türler: RES_COLOR kaynakları + yalnız büyük simgesi olan ödüller (kulce, nal, ors, sandik7, iksir_can, iksir_mana, madalya, sandik).
+const RIB = {
+  stone: ['v15', 'ikon-kaba-bilegi-tasi'], stone0: ['v15', 'ikon-kaba-bilegi-tasi'], stone1: ['v15', 'ikon-ince-bilegi-tasi'], stone2: ['v15', 'ikon-usta-bilegi-tasi'],
+  stone3: ['v15', 'ikon-usta-isi-bilegi-tasi'], charm: ['v15', 'ikon-ugur-muskasi'], toz: ['v15', 'ikon-ors-tozu-kesesi'], xp: ['v15', 'ikon-xp-kalkani'],
+  kulce: ['v15', 'ikon-kulce'], nal: ['v15', 'ikon-nal'], ors: ['v15', 'ikon-ors'], sandik7: ['v15', 'ikon-yedinci-gun-sandigi'],
+  iksir_can: ['v15', 'ikon-can-iksiri-kaideli'], iksir_mana: ['v15', 'ikon-mana-iksiri-kaideli'],
+  akce: ['v13', 'ikon-akce'], gem: ['v13', 'ikon-yakut'], energy: ['v13', 'ikon-enerji'], madalya: ['v13', 'ikon-onur-madalyon'], sandik: ['v13', 'odul-sandigi-kapali'],
+};
+/** Büyük ödül simgesinin adresi ('' = yok / hazır değil). */
+// V13 parçası kök öğedeki --v13-<anahtar> değişkeninden okunur (p35-v13.js'i burada içe aktarmak onun yüklenme anını öne alırdı)
+const v13Var = k => (document.documentElement.style.getPropertyValue('--v13-' + k).match(/^url\((.+)\)$/) || [])[1] || '';
+export const ribUrl = kind => { const r = RIB[kind]; if (!r) return ''; try { return r[0] === 'v15' ? v15Url(r[1]) : v13Var(r[1]); } catch { return ''; } };
+/** Büyük ödül simgesi (ödül döşemesi). Görsel hazır değilse aynı türün kod simgesi aynı kutuda (rib-yedek). */
+export const riBuyuk = (kind, color) => { const u = ribUrl(kind), c = color || RES_COLOR[kind];
+  return `<span class="rib rib-${kind}${u ? '' : ' rib-yedek'}"${!u && c ? ` style="--ic:${c}"` : ''}>${u ? `<img src="${u}" alt="" draggable="false" decoding="async">` : svg(RIB_YEDEK[kind] || kind)}</span>`; };
+const RIB_YEDEK = { stone3: 'stone2', kulce: 'ore', nal: 'forge', ors: 'anvil', sandik7: 'gift', sandik: 'gift', iksir_can: 'hp', iksir_mana: 'mag', madalya: 'san' };

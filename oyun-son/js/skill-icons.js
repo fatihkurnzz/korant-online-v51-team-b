@@ -212,4 +212,8 @@ export const SKILL_ICONS = {
 // 23 Kas (C9, GPT G6): boyalı yetenek kartları (js/gorsel-png.js içinde, 203 simge; js/sahne.js yükler). Arkada yüklenir; yüklenene dek ve kartı olmayan
 // yetenekte eski siluet (game-icons) çizilir. Çerçeveyi oyun ekler (kart 256 → 112 px, kenarlardan 16 px boş).
 import { gorsel } from './sahne.js'; // G6 simgeleri gorsel-png.js içinde
-export const skillIcon = id => { const YP = gorsel(); return (YP?.has(id) ? `<img class="yico-png" src="${YP.url(id)}" alt="" draggable="false">` : SKILL_ICONS[id] ? `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${SKILL_ICONS[id]}"/></svg>` : ''); };
+import { v15Url } from './p35-v15.js';
+// B6 V15-29: Kragmir'de temel saldırı kartı ork savaşçı (v15-ocak paketi `beceri-w-basic`); paket inmemişse / V15 kapalıysa eski kart
+const V15_BECERI = { ocak: { w_basic: 'beceri-w-basic' } };
+const v15Beceri = id => { const r = document.documentElement, k = V15_BECERI[r.dataset.faction]?.[id]; return k && r.classList.contains('v15-halk') ? v15Url(k) : ''; };
+export const skillIcon = id => { const YP = gorsel(), v = v15Beceri(id); if (v) return `<img class="yico-png" src="${v}" alt="" draggable="false">`; return (YP?.has(id) ? `<img class="yico-png" src="${YP.url(id)}" alt="" draggable="false">` : SKILL_ICONS[id] ? `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${SKILL_ICONS[id]}"/></svg>` : ''); };

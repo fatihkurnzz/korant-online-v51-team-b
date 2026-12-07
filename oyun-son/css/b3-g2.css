@@ -1101,3 +1101,64 @@ html[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .n
 html[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss span { font: 600 12px/1.25 "Source Serif 4", Georgia, serif !important; color: #f6e8d2 !important; white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss b { font-size: 12px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss span { font-size: 11.5px !important; }
+
+/* ================= O-3 / O-9 · "Olası Ganimet" şeridi (ui-battle.js ganimetSerit; VS: .vs2-gnm, Zindan: .z-gnm) =================
+   Sunucu önizlemesi (codex.stage / codex.dungeon) gelmeden şerit DOM'da yoktur; geldiğinde vs2-alt / zindan kartı üstünde tek satır.
+   İkonlar mevcut ganimet çinileri (dropIco), eşya adları nadirlik rengiyle (gn gN). Dokunulabilir öğe değildir (bilgi şeridi). */
+html[data-faction][data-faction][data-faction] #win .gnm-serit { flex: none !important; display: flex !important; align-items: center !important; gap: 8px !important; min-width: 0 !important; margin: 0 !important; padding: 3px 8px !important; border: 1px solid #c9a45c66 !important; border-radius: 6px !important; background: linear-gradient(90deg, #120d10e6, #1a1418d9 60%, #120d10e6) !important; box-shadow: inset 0 0 10px #000a !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win .gnm-serit { border-color: #b0604a77 !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit > .gnm-bas { flex: none !important; font: 700 11.5px/1.1 Cinzel, Georgia, serif !important; letter-spacing: .04em !important; text-transform: uppercase; color: #f0d58c !important; white-space: nowrap !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit > .gnm-l { flex: 1 1 auto !important; min-width: 0 !important; display: flex !important; flex-wrap: nowrap !important; gap: 6px !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-k { flex: 0 1 auto !important; min-width: 0 !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; padding: 1px 7px 1px 2px !important; border: 1px solid #ffffff1f !important; border-radius: 4px !important; background: #0000004d !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-k.g1 { border-color: #5a8fd877 !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-k.g2 { border-color: #d9a43a99 !important; box-shadow: inset 0 0 6px #d9a43a33 !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-k > :is(.ico, img) { flex: none !important; width: 26px !important; height: 26px !important; min-width: 26px !important; margin: 0 !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-ad { min-width: 0 !important; font: 600 12px/1.1 'Source Serif 4', Georgia, serif !important; color: #eee3c8 !important; white-space: normal !important; overflow-wrap: break-word; hyphens: none; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-ad.gn.g1 { color: #8cb8ff !important; }
+html[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-ad.gn.g2 { color: #ffc65a !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .gnm-serit { gap: 6px !important; padding: 2px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .gnm-serit > .gnm-bas { font-size: 10.5px !important; white-space: normal !important; max-width: 64px; }
+html.narrow[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-ad { font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win .gnm-serit .gnm-k > :is(.ico, img) { width: 22px !important; height: 22px !important; min-width: 22px !important; }
+/* VS: şerit .vs2-extra satırında durur (boss ipucu varsa yanında); böylece mevcut "ek satırlı VS" sıkıştırması (p23-savas.css) aynen uygulanır */
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm { display: flex !important; flex-direction: column !important; gap: 4px !important; min-width: 0 !important; }
+html[data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > :is(.hint, .gnm-serit) { flex: none !important; min-width: 0 !important; margin: 0 !important; }
+/* şerit varken orta sütun (VS arması + koşul kartı) ve panel yüksekliği sıkışır; metin boyu 11 px altına inmez */
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; grid-template-rows: minmax(0, 1fr) !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vmid { justify-content: flex-start !important; gap: 2px !important; padding-top: 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vmid .p27-vsa { width: 52px !important; height: 52px !important; margin: 0 auto !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vmid .vrules { border-width: 7px !important; border-image-width: 7px !important; padding: 0 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vmid .vrules > div { min-height: 18px !important; padding: 0 !important; font-size: 11.5px !important; line-height: 1.1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vmid .p27-vsa { width: 30px !important; height: 30px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vmid .vrules > div { min-height: 17px !important; font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2-extra .hint { padding: 2px 8px !important; }
+/* şerit varken VS kartları kısalır: Karakter düğmesi çizim sütununun altına iner (44 px yükseklik; sağ sütun yalnız Güç/Can/Saldırı),
+   kart çerçevesi (≈10 px) içeriği örtmesin diye üst/alt boşluk korunur, sayı satırları sıkışır. Dar ekranda her zaman; geniş ekranda
+   yalnız boss ipucu da varken (kart en kısa olduğunda). */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside,
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside { padding-top: 12px !important; padding-bottom: 10px !important; align-content: start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-kr,
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-kr { grid-area: auto !important; grid-column: 1 !important; grid-row: -3 / -1 !important; align-self: end !important; justify-self: start !important; width: auto !important; min-width: 0 !important; max-width: calc(100% - 6px) !important; height: 44px !important; min-height: 44px !important; margin: 0 !important; z-index: 3 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside.vside { padding-top: 16px !important; padding-bottom: 14px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-pl > span { padding-top: 0 !important; padding-bottom: 1px !important; margin-bottom: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-pl > span > small { min-height: 0 !important; line-height: 13px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside .elc { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; line-height: 13px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-pl > span { margin-top: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-pl > em,
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-st > * { min-height: 0 !important; height: 15px !important; line-height: 15px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-pl > em,
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .page:has(.vs2-extra.gnm) .vs2 .vside > .vs2-st > * { min-height: 0 !important; height: 19px !important; line-height: 19px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+/* Zindan: şerit seçili zindan kartının sahne resmi üzerinde, altta (sağdaki açıklama/ilerleme/Gir sütunu yer kaybetmez); ad şeridin üstüne çıkar */
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene:has(> .z-gnm) { display: flex !important; flex-direction: column !important; justify-content: flex-end !important; gap: 4px !important; padding: 6px !important; box-sizing: border-box !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene:has(> .z-gnm) > .zname { position: relative !important; inset: auto !important; z-index: 2; margin: 0 0 0 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm { position: relative !important; z-index: 2; flex-direction: column !important; align-items: stretch !important; gap: 3px !important; padding: 4px 6px !important; background: linear-gradient(180deg, #0d0a0ccc, #0d0a0cf0) !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm > .gnm-l { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 3px 4px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm > .gnm-bas { max-width: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene:has(> .z-gnm) { flex-basis: 46% !important; padding: 4px !important; gap: 2px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm { padding: 3px 4px !important; gap: 2px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k { gap: 3px !important; padding: 1px 4px 1px 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > :is(.ico, img) { width: 20px !important; height: 20px !important; min-width: 20px !important; }
+/* dar ekran: VS şeridi tek satır ve alçak (karta yer kalsın) */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > .gnm-serit { padding: 1px 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > .gnm-serit .gnm-k { padding: 0 5px 0 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] .vs2-extra.gnm > .gnm-serit .gnm-k > :is(.ico, img) { width: 20px !important; height: 20px !important; min-width: 20px !important; }

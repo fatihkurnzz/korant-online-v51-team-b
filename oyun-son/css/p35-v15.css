@@ -1,0 +1,112 @@
+/* V51 B6 — V15 grafik paketi, ORTAK KATMAN bağlamaları (entegratör). Değişkenler js/p35-v15.js (--v15-<anahtar>, Blob URL).
+   Kural: her seçici html.v15… önekiyle (paket sınıfı: v15-giris, v15 (halk+ortak), v15-halk, v15-ortak, v15-olustur, v15-portre,
+   v15-mekan, v15-pve) ve var(--v15-x, <eski>) yedeğiyle yazılır; özgün dosyalar ve eski kurallar DEĞİŞMEZ. Kapatma: dd_v15='0' / ?v15=0
+   → sınıflar hiç konmaz, bu dosyanın hiçbir kuralı uymaz. Kaynak sırası: b3-fable.css'ten sonra, grup dosyalarından (b3-g1…g5) önce;
+   grup ajanları kendi dosyalarında bu kuralları ezebilir. Anahtar listesi: js/p35-v15-dizin.js (B6 devri ANAHTARLAR.md). */
+
+/* ===== 1. Açılış (V15-20, V15-31; paket v15-giris, js/p35-v15-giris.js) ===== */
+/* 1a. Yükleme ekranı: arkada iki krallık sahnesi (koyulaştırılmış), önde özgün açılış resmi (img/korant-acilis.jpg, logo + amblem
+   AYNEN) "screen" karışımıyla: resmin koyu zemini sahneye açılır, logo ve amblem olduğu gibi parlak kalır. Amblem halkasının
+   arkasında V15 dış ışıma (resmin kendi ölçüsüne göre: --ih = görünen resim yüksekliği, contain). Paket inince yumuşak belirir. */
+html.giris2.v15-giris:not(.ld-bekle) #loading#loading:not(.ready) .ld-blur {
+  display: block !important; position: absolute; inset: 0 !important; transform: none !important; filter: brightness(.62) saturate(1.05) !important;
+  background: radial-gradient(ellipse 30% 42% at 50% 44%, rgba(6, 4, 8, .5), rgba(6, 4, 8, 0) 100%), linear-gradient(rgba(6, 4, 8, .18), rgba(6, 4, 8, .05) 40%, rgba(6, 4, 8, .55)), var(--v15-yukleme-iki-krallik) center 40% / cover no-repeat !important;
+  animation: v15Belir .7s ease-out both;
+}
+html.giris2.v15-giris:not(.ld-bekle) #loading#loading:not(.ready) .ld-art { mix-blend-mode: screen; }
+html.giris2.v15-giris:not(.ld-bekle) #loading#loading:not(.ready) .ld-art::after {
+  content: ''; position: absolute; pointer-events: none; --ih: min(var(--H, 100vh), calc(var(--W, 100vw) / 1.7768));
+  width: calc(var(--ih) * .96); aspect-ratio: 1; left: 49.7%; top: calc((var(--H, 100vh) - var(--ih)) / 2 + var(--ih) * .318); translate: -50% -50%;
+  background: var(--v15-yukleme-amblem-dis-isima) center / contain no-repeat; opacity: .75; animation: v15Belir .7s ease-out both;
+}
+html.giris2.v15-giris:not(.ld-bekle):not(.gfx-low) #loading#loading:not(.ready) .ld-art::after { animation: v15Belir .7s ease-out both, v15Isima 3.6s ease-in-out .7s infinite alternate; }
+@keyframes v15Belir { from { opacity: 0; } }
+@keyframes v15Isima { from { opacity: .75; } to { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { html.giris2.v15-giris #loading .ld-blur, html.giris2.v15-giris #loading .ld-art::after { animation: none !important; } }
+
+/* 1b. Sunucu seçimi: metinsiz panel (geometri özgünle aynı, 600×747). Başlık ve sütun başlıkları HTML'de (çevrilir: TR/EN).
+   Sütun simgeleri özgün panel görselinden (--sv-panel, P23) kırpılarak gösterilir: yeni grafik yok. Konumlar özgün panelin
+   piksel ölçüsünden (başlık plakası y 50–109; simgeler y 140–165; yazı y 176–197; sütun ortaları x 155 / 330 / 473 / 600) cqw
+   cinsinden (panel görseli genişliğe oturur, üstten hizalı; b3-g4.css 3T-6 paneli kısaltır, alt dilimi ::after ile çizer). */
+html.giris2 #loading .sv-cols { display: none; }
+html.giris2.v15-giris #loading#loading .sv-panel, html.giris2.v15-giris #loading#loading.ready .sv-panel::after { background-image: var(--v15-sunucu-paneli-metinsiz, var(--sv-panel)) !important; }
+html.giris2.v15-giris #loading#loading .sv-head {
+  position: absolute; left: 50%; top: 13.3cqw; translate: -50% -50%; width: auto; height: auto; max-width: 50cqw; overflow: hidden; clip-path: none; margin: 0;
+  white-space: nowrap; text-overflow: ellipsis; font: 700 4.5cqw / 1.15 Cinzel, Georgia, serif; letter-spacing: .05em; text-transform: uppercase;
+  color: #f4e2b4; text-shadow: 0 1px 2px #000, 0 0 6px #000a; pointer-events: none; z-index: 1;
+}
+html.giris2.v15-giris #loading .sv-cols { display: block; position: absolute; left: 0; right: 0; top: 23.2cqw; height: 10.4cqw; pointer-events: none; }
+html.giris2.v15-giris #loading .sv-cols > span {
+  position: absolute; top: 0; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .9cqw; white-space: nowrap;
+  font: 700 max(11px, 3.3cqw) / 1 Georgia, 'Times New Roman', serif; color: #ead3a2; text-shadow: 0 1px 2px #000;
+}
+html.giris2.v15-giris #loading .sv-cols > span:nth-child(1) { left: 25.8%; }
+html.giris2.v15-giris #loading .sv-cols > span:nth-child(2) { left: 55.1%; }
+html.giris2.v15-giris #loading .sv-cols > span:nth-child(3) { left: 78.8%; }
+html.giris2.v15-giris #loading .sv-cols > span > i { display: block; flex: none; background: var(--sv-panel) no-repeat; background-size: 100cqw auto; mix-blend-mode: lighten; }
+html.giris2.v15-giris #loading .sv-cols > span:nth-child(1) > i { width: 4.84cqw; height: 4.17cqw; background-position: calc(-141cqw / 6) calc(-140cqw / 6); }
+html.giris2.v15-giris #loading .sv-cols > span:nth-child(2) > i { width: 6.34cqw; height: 4cqw; background-position: calc(-312cqw / 6) calc(-142cqw / 6); }
+html.giris2.v15-giris #loading .sv-cols > span:nth-child(3) > i { width: 6.5cqw; height: 3.5cqw; background-position: calc(-454cqw / 6) calc(-141cqw / 6); }
+
+/* ===== 2. V15-01 pencere / kutu arkası (b3-fable.css §2 ile AYNI kapsam; paket v15-<halk>) =====
+   Özgün sahneler/baskent_*.webp yedek olarak kalır. V15 Elentha sahnesinin ortası açık sisli: perde §2'dekinden koyu ve alt kısımda
+   daha yoğun (pencere çerçevesi ve yazı okunurluğu); Kragmir sahnesi zaten koyu, perde §2 ile hemen aynı. */
+html.v15-halk[data-faction][data-faction][data-faction] #win#win#win:not(.icm-var) > .scrim,
+html.v15-halk[data-faction][data-faction][data-faction] body:not(:has(#p28bina)) #battleUI[hidden] ~ #win[hidden] ~ #modal#modal:not([hidden]) {
+  background: linear-gradient(rgba(8, 14, 30, .40), rgba(8, 14, 30, .26) 30%, rgba(6, 10, 22, .50)), var(--v15-baskent-pencere-arkasi, url("../sahneler/baskent_elentha.webp")) center 45% / cover no-repeat !important;
+}
+html.v15-halk[data-faction="ocak"][data-faction][data-faction] #win#win#win:not(.icm-var) > .scrim,
+html.v15-halk[data-faction="ocak"][data-faction][data-faction] body:not(:has(#p28bina)) #battleUI[hidden] ~ #win[hidden] ~ #modal#modal:not([hidden]) {
+  background: linear-gradient(rgba(26, 8, 4, .30), rgba(26, 8, 4, .12) 30%, rgba(18, 5, 3, .40)), var(--v15-baskent-pencere-arkasi, url("../sahneler/baskent_kragmir.webp")) center 40% / cover no-repeat !important;
+}
+
+/* ===== 3. V15-06 tepelik (b3-fable.css §4'ün yerine; paket v15-<halk>) =====
+   Tek sözde öğe (h2::after): üst katman özgün halk arması (--amb-sancak/--amb-ocak = img/v51_armalar/amblem_*_g8.webp, bayt aynı),
+   alt katman V15 tepelik (512×160, armasız). Arma tepeliğin merkezdeki boş dairesine oturur (ölçülen daire: E merkez 255,76 çap 72;
+   K merkez 253,80 çap ≈78). Daire merkezi §4'teki madalyonun merkezinde kalır (h2 üstünün 21 px yukarısı; tam ekran pencerede 15 px). */
+html.v15-halk.v13.amblemli[data-faction][data-faction][data-faction] #win:not(.icm-var) .frame > header h2::after {
+  --tw: 168px; --cx: .499; --cy: .475; --ad: .168; --dy: 21px; --th: calc(var(--tw) * .3125); --as: calc(var(--tw) * var(--ad));
+  width: var(--tw) !important; height: var(--th) !important; top: calc(-1 * var(--dy) - var(--th) * var(--cy)) !important;
+  background: var(--amb-sancak) calc(var(--tw) * var(--cx) - var(--as) / 2) calc(var(--th) * var(--cy) - var(--as) / 2) / var(--as) var(--as) no-repeat,
+    var(--v15-halk-tepelik-cerceve) center / 100% 100% no-repeat !important;
+  filter: drop-shadow(0 2px 3px #000c) !important; z-index: 50 !important; /* çerçevenin üst süs bandının önünde */
+}
+html.v15-halk.v13.amblemli[data-faction="ocak"][data-faction][data-faction] #win:not(.icm-var) .frame > header h2::after {
+  --cx: .494; --cy: .503; --ad: .19; /* Kragmir arması geniş örs: daireden biraz taşar */
+  background: var(--amb-ocak) calc(var(--tw) * var(--cx) - var(--as) / 2) calc(var(--th) * var(--cy) - var(--as) / 2) / var(--as) var(--as) no-repeat,
+    var(--v15-halk-tepelik-cerceve) center / 100% 100% no-repeat !important;
+  filter: brightness(1.3) drop-shadow(0 2px 3px #000c) !important; /* koyu demir tepelik koyu çerçevede seçilsin (b3-fable §4 ile aynı yaklaşım) */
+}
+html.v15-halk.v13.amblemli[data-faction][data-faction][data-faction] #win.win.full:not(.derli):not(.icm-var) .frame > header h2::after {
+  --tw: 176px; --dy: 12px; width: var(--tw) !important; height: var(--th) !important; top: calc(-1 * var(--dy) - var(--th) * var(--cy)) !important;
+}
+
+/* ===== 4. V15-07 HUD simgeleri (ana ekran s2hud: sol ray + alt menü + enerji; paket v15-ortak) =====
+   Yalnız simge katmanı değişir; madalyon/elmas çerçeveleri (v51-hud21), dokunma alanları, rozetler ve etiketler aynen.
+   Sol ray: menü → ayar (çark), duyuru → bildirim (çan), posta, rehber → yardım (?). Harita (iğne) için V15 simgesi yok: değişmez.
+   hud-kalkan ve hud-etkinlik ana ekranda karşılığı olan düğme bulunmadığından burada bağlanmadı (değişken hazır; ANAHTARLAR.md). */
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-menu { --ic: var(--v15-hud-ayar, var(--h21-gear)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-duyuru { --ic: var(--v15-hud-bildirim, var(--h21-bell)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-posta { --ic: var(--v15-hud-posta, var(--h21-mail)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-rb-rehber { --ic: var(--v15-hud-yardim, var(--h21-help)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud :is(.s2-rb-menu, .s2-rb-duyuru, .s2-rb-posta, .s2-rb-rehber)::after { inset: calc(var(--o) + var(--h21-rm) * .17); filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #000a); }
+/* alt menü: elmas içindeki teslim simgesi (sprite) yerine kare V15 simgesi */
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud :is(.s2-m-karakter, .s2-m-yetenek, .s2-m-canta, .s2-m-gorev, .s2-m-klan, .s2-m-kervan) > i::before {
+  background: var(--v15d) center / contain no-repeat; aspect-ratio: 1; height: 58%; transform: translate(-50%, -52%);
+}
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-karakter { --v15d: var(--v15-hud-karakter, var(--h21-d-karakter)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-yetenek { --v15d: var(--v15-hud-yetenek, var(--h21-d-yetenek)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-canta { --v15d: var(--v15-hud-canta, var(--h21-d-canta)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-gorev { --v15d: var(--v15-hud-gorev, var(--h21-d-gorevler)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-klan { --v15d: var(--v15-hud-klan, var(--h21-d-klan)); }
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-m-kervan { --v15d: var(--v15-hud-kervan, var(--h21-d-kervan)); }
+/* enerji hapı simgesi */
+html.v15.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-cap-enerji::before { background: var(--v15-hud-enerji, var(--h21-enerji)) center / contain no-repeat; aspect-ratio: 1; }
+
+/* ===== 5. Grup ajanları için yardımcılar ===== */
+/* V15-04 kuşam silüeti: boş yuvada soluk (gerçek eşya sanılmasın). Kullanım: <i class="v15-siluet" style="--s:var(--v15-yuva-siluet-migfer)"> */
+html.v15 .v15-siluet { background: var(--s) center / contain no-repeat; filter: grayscale(1) brightness(.55); opacity: .5; pointer-events: none; }
+/* V15-02 büyük ödül simgesi (js/icons.js riBuyuk): kutu boyu --rib (varsayılan 48 px); yedek kod simgesi kutunun %70'i */
+.rib { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--rib, 48px); height: var(--rib, 48px); vertical-align: middle; }
+.rib > img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px #000a); }
+.rib.rib-yedek > svg, .rib.rib-yedek > img { width: 70%; height: 70%; fill: var(--ic, currentColor); }

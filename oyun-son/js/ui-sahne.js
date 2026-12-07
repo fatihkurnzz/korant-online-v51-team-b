@@ -12,6 +12,7 @@
 // karakteri (karakter-png.js tam boy) durur. Resim yokken eski SVG madenci oynar.
 import { sprUrl } from './karakter-png.js';
 import { S } from './api.js';
+import { v15Url, v15Yukle } from './p35-v15.js';
 const mineHero = () => { const c = S?.char; if (!c) return ''; const u = sprUrl(c.race || S.faction, c.cls, c.gender); return u ? `<img class="mn-hero" src="${u}" alt="" draggable="false">` : ''; };
 export function mineScene(fill = 0, faction = 'ocak') {
   if (p23On()) return p23Mine(fill, faction);
@@ -107,11 +108,15 @@ const MS = { phase: 'kaz', t0: 0, fillNow: 0, fillHold: 0, collecting: false, un
 const KAZ_X = 41, BOS_X = 58, ROCK_X = 17, CART_X = 76; // sahne genişliğinin %'si
 const FPS = { kaz: 8, yuru: 10, bosalt: 8, bekle: 4 }, NF = { kaz: 6, yuru: 6, bosalt: 5, bekle: 4 };
 const cartKey = (h, f) => `araba-${h}_${[0, 25, 50, 75, 100][Math.round(Math.max(0, Math.min(1, f)) * 4)]}`;
-const setImg = (el, k) => { if (el && el._k !== k) { el._k = k; const u = mUrl(k); if (u) el.src = u; } };
+// B6 V15-28: Kragmir madenci kareleri (v15-pve paketi `madenci-<poz>-<nn>`, aynı 320² tuval ve hizalama; gölge değişmez).
+// Paket Maden açılınca istenir; inene dek / V15 kapalıyken (dd_v15='0' / ?v15=0) eski kareler.
+const v15Madenci = k => { const m = /^madenci-kragmir_([a-z]+)_(\d+)$/.exec(k); return m && document.documentElement.classList.contains('v15-pve') ? v15Url(`madenci-${m[1]}-${m[2]}`, 'ocak') : ''; };
+const setImg = (el, k) => { if (el && el._k !== k) { el._k = k; const u = v15Madenci(k) || mUrl(k); if (u) el.src = u; } };
 function p23Mine(fill, faction) {
   const h = faction === 'ocak' ? 'kragmir' : 'elentha';
   MS.fillNow = Math.max(0, Math.min(1, fill || 0));
   madenYukle().then(() => { if (!MS.raf) MS.raf = requestAnimationFrame(mTick); });
+  if (h === 'kragmir') v15Yukle('pve').then(ok => { const m = ok && document.querySelector('.mn-p23 .p23m-man'); if (m) m._k = null; }); // inince sonraki karede V15
   if (!MS.raf && MB) MS.raf = requestAnimationFrame(mTick);
   return `<div class="mn-stage mn-p23" data-h="${h}" aria-hidden="true"><img class="p23m-bg" alt="" draggable="false"><img class="p23m-rock" alt="" draggable="false"><img class="p23m-shm" alt="" draggable="false"><img class="p23m-cart" alt="" draggable="false"><img class="p23m-man" alt="" draggable="false"><i class="p23m-spark"></i><b class="p23m-fly"></b></div>`;
 }

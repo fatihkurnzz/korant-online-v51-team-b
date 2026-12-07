@@ -1,8 +1,8 @@
 import { periodBonusReady, periodExempt, nextDayAt } from '../shared/meta.js';
-import { tr as trText, locale } from './i18n.js';
+import { tr as trText, locale, errText } from './i18n.js';
 // Vahran Sınırı binalarının ve alt çubuğun ekranları: Örs, Maden, Usta Odası, Pazar ve Tüccar, Şan Divanı,
 // Kader Çarkı, Kervan, Görevler, Posta, Klan, Ansiklopedi.
-import { S, now, devUI, LOCAL } from './api.js';
+import { S, now, devUI, LOCAL, act } from './api.js';
 import { soz } from './npc-soz.js';
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
 import { MERCHANT_SVG } from './ui-ogretici.js';
@@ -364,7 +364,7 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button></header>
       <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><div class="mlx-ph"><b>${tur(open)}</b><small>${open.from ? `Gönderen: ${esc(fromLine(open))} · ` : ''}${esc(when(open))}</small></div><p>${esc(open.text)}</p>
       ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(lootChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
-      <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
+      <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>` : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
     const ekli = D.mail.filter(gift).length;
     return `<div class="mlx-2"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
   } }); };
@@ -394,6 +394,18 @@ ACT.mailOpen = d => { MAILV.open = d.id; redraw(); };
 ACT.mailBack = () => { MAILV.open = null; redraw(); };
 // B3: ekli postaların hepsini sırayla alır (her biri ayrı mail.claim; biri reddedilirse — ör. çanta dolu — durur)
 ACT.mailClaimAll = async () => { const D = cur().data; if (!D) return; const loot = []; for (const m of D.mail.filter(m => m.give.length || m.item)) { const r = await run('mail.claim', { id: m.id }); if (!r) break; loot.push(...(r.loot || [])); } if (loot.length) lootToast(loot); MAILV.open = null; reload(); };
+// O-11: ekli postayı ekleri ALMADAN silme (sunucu mail.delete; ekler verilmez, geri alınamaz → onay kutusu). Sistem postasında
+// (hoş geldin, iade: system) düğme yok. mail.list satış postasını işaretlemediği için düğme orada da görünür; sunucu 'mail-listing'
+// ile reddeder. Her hata kodu için açık ileti (Türkçe kaynak; İngilizcesi i18n sözlüğünde).
+const MAIL_DEL_ERR = { 'mail-system': 'Sistem postası silinemez; ödülünü alınca kendiliğinden kalkar.', 'mail-listing': 'Satış postası silinemez; önce akçeyi al.', 'no-mail': 'Bu posta bulunamadı.' };
+ACT.mailDelete = d => {
+  const id = d?.id; if (!id) return;
+  confirmBox('Postayı sil', 'Bu posta ekleri alınmadan silinecek; ekler geri gelmez.', async () => {
+    try { await act('mail.delete', { id }); toast('Posta silindi.'); MAILV.open = null; }
+    catch (e) { toast(MAIL_DEL_ERR[e?.code] || errText(e)); if (e?.code === 'no-mail') MAILV.open = null; }
+    reload();
+  }, 'Sil');
+};
 ACT.mailClaim = async d => { const r = await run('mail.claim', { id: d.id }); if (r) { lootToast(r.loot); MAILV.open = null; } reload(); };
 
 // ---------- Şan Divanı ----------

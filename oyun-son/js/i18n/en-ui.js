@@ -4773,6 +4773,11 @@ export const EN_EXTRA = {
   'Sırala: Değer': 'Sort: Value', 'Sırala: Seviye': 'Sort: Level', 'Sırala: Yeni': 'Sort: Newest',
   // B3 tur 5 entegrasyon: başkent kral etiketi tek düğüm ("Kral " + ad; ui-hub.js), Meydan sayacının ayrı düğümü ("0 G / 0 M / 0 B")
   'Kral Volgar': 'King Volgar', '{0} G / {1} M / {2} B': '{0} W / {1} L / {2} D',
+  // O-3 / O-9: VS ve Zindan "Olası Ganimet" şeridi (ui-battle.js ganimetSerit)
+  'Olası Ganimet': 'Possible Loot', 'Kademe eşyası': 'Tier item', 'Kader Çarkı parçası': 'Wheel of Fate shard',
+  // O-11: posta silme (ui-town.js ACT.mailDelete); hata iletileri en-content.js'te
+  'Bu posta ekleri alınmadan silinecek; ekler geri gelmez.': 'This mail will be deleted without claiming its attachments; they can\'t be recovered.',
+  'Posta silindi.': 'Mail deleted.',
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
@@ -4823,4 +4828,7 @@ export const EN_CODES = {
   'session': 'Your account was opened on another device.',
   'pay-off': 'Purchases are not available in the offline demo.',
   'local-off': 'Offline demo mode is disabled on this server.',
+  'no-mail': 'This mail wasn\'t found.',
+  'mail-system': 'System mail can\'t be deleted; it disappears once you claim its reward.',
+  'mail-listing': 'Sale mail can\'t be deleted; claim the coins first.',
 };

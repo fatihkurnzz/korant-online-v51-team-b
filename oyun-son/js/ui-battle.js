@@ -3,7 +3,7 @@ import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
 import { capitalOf } from '../shared/content.js';
 import { S, act } from './api.js';
-import { ACT, hud, esc, fmt, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks } from './ui-core.js';
+import { ACT, hud, esc, fmt, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
 import { vsArkaId, vsArkaUrl, arkaAsama } from './savas-arka.js'; // 23 Kas (P23 K11.2): VS arka planı
 import { hisarOpen } from '../shared/hisar.js';
@@ -167,7 +167,7 @@ function renderVs() {
   const c = VS, left = vsLeft(), me = left[0];
   const pw = left.reduce((a, u) => a + power(u), 0);
   const all = c.waves ? c.waves.flat() : [], foe = all.length ? vsMain(all) : null, fpw = c.waves ? Math.max(...c.waves.map(w => w.reduce((a, u) => a + power(u), 0))) : 0;
-  const can = c.can !== false, mine = !c.left;
+  const can = c.can !== false, mine = !c.left, gnm = c.loot ? ganimetSerit(c.loot, 'vs2-gnm') : ''; // O-3: ek satırla aynı sırada (boss ipucunun yanında)
   const meName = mine ? esc(S.name) : esc(me?.name || 'Senin tarafın'), meSub = me ? [me.lvl ? `Sv. ${me.lvl}` : '', FACTIONS[me.faction || S.faction]?.name, me.cls ? CLASSES[me.cls]?.name : ''].filter(Boolean).join(' · ') : '';
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
@@ -175,11 +175,37 @@ function renderVs() {
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}</div>
     <div class="vside b">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}<div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span>${fpw ? `<em><i>Güç</i> ${fmt(fpw)}</em>` : ''}</div>${vsStat(foe)}</div></div>
     ${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}
-    ${c.extra ? `<div class="vs2-extra">${c.extra}</div>` : ''}
+    ${c.extra || gnm ? `<div class="vs2-extra${gnm ? ' gnm' : ''}">${c.extra || ''}${gnm}</div>` : ''}
     <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : '<span class="sp"></span>'}
       ${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}
       <button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button>
       <button class="btn red big vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Başla'}${c.energy ? ` ${ri('energy', '#fff')} ${c.energy}` : ''}</button></div>`;
+}
+// O-3 / O-9: "Olası Ganimet" şeridi. Veri yalnız sunucudan: codex.stage { stage, tier } / codex.dungeon { mode, floor? } →
+// loot: [{ id, tip, derece }] (en çok 4; olasılık yok). Mevcut ganimet ikonları (dropIco: eşya karesi / kaynak çinisi) ve
+// nadirlik renkleri (gn gN; yalnız eşyalarda) kullanılır. Boş, yüklenmemiş ya da hatalı veride şerit hiç çizilmez (yer tutucu yok).
+const GNM_AD = { yakut: ['gem', 'Yakut'], parca: ['shard_kor', 'Kader Çarkı parçası'] };
+function gnmKalem(l) {
+  if (!l || typeof l.id !== 'string') return null;
+  if (l.tip === 'essiz') { const B = itemBase(l.id); return B ? { i: dropIco(l.id), ad: B.name, g: 2 } : null; } // id: 'u:<taban>' (eşsiz taban kimliği)
+  if (l.tip === 'esya') return { i: dropIco('gear'), ad: 'Kademe eşyası', g: Math.max(0, Math.min(2, +l.derece || 0)) };
+  if (GNM_AD[l.tip]) return { i: resTile(GNM_AD[l.tip][0], 'sm'), ad: GNM_AD[l.tip][1], g: -1 };
+  return { i: dropIco(l.id), ad: dropLabel(l.id), g: -1 }; // taş, köz, mühür, muska, toz, iz
+}
+export function ganimetSerit(loot, cls = '') {
+  const k = Array.isArray(loot) ? loot.map(gnmKalem).filter(Boolean).slice(0, 4) : [];
+  if (!k.length) return '';
+  return `<div class="gnm-serit ${cls}" role="group" aria-label="Olası Ganimet"><b class="gnm-bas">Olası Ganimet</b><div class="gnm-l">${k.map(x => `<span class="gnm-k${x.g >= 0 ? ` g${x.g}` : ''}">${x.i}<span class="gnm-ad${x.g >= 0 ? ` gn g${x.g}` : ''}">${esc(x.ad)}</span></span>`).join('')}</div></div>`;
+}
+// Önbellek: anahtar → loot (önizleme oyuncu kaydını değiştirmez; aşama/kat tablosu oturum içinde sabit). Hata önbelleğe girmez.
+const GNM = new Map(), GNM_BEK = new Set();
+export function ganimetIste(anahtar, op, args, bitti) {
+  if (GNM.has(anahtar)) return GNM.get(anahtar);
+  if (!GNM_BEK.has(anahtar)) {
+    GNM_BEK.add(anahtar);
+    act(op, args).then(r => { if (Array.isArray(r?.loot)) { GNM.set(anahtar, r.loot); bitti?.(r.loot); } }).catch(() => { }).finally(() => GNM_BEK.delete(anahtar)); // sessiz: hata/çevrimdışı → şerit yok
+  }
+  return null;
 }
 ACT.vsAuto = () => { VS.auto = !VS.auto; try { localStorage.setItem('dd_oto', VS.auto ? '1' : '0'); } catch { } redraw(); };
 ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'cxbox');
@@ -194,11 +220,13 @@ ACT.sweep = async d => {
 };
 
 function openStageVs(id, tier = 0) {
+  const gk = `s:${id}:${tier}`, gl = ganimetIste(gk, 'codex.stage', { stage: id, tier }, l => { if (VS?.gnm !== gk) return; VS.loot = l; if (cur()?.scr === 'vs') redraw(); }); // O-3
   const d = stageDef(id, tier), SS = starsOf(S, tier), boss = d.kind === 'boss', ready = bossAvailable(S, id, tier), marks = boss ? S.marks[d.gate] || 0 : 0;
   const sweep = !boss && SS[id] === 3 && !locked('sweep');
   openVs({ title: `${d.n}. ${d.name}${tier ? ` (${STAGE_TIERS[tier].name})` : ''}`, foe: `Düşman <span class="mut">· Sv. ${d.lvl}</span>`, waves: soloWaves(d.waves, 'stage'), args: tier ? { stage: id, tier } : { stage: id }, energy: d.energy, sweep, can: !boss || ready,
     rules: [`${stars(1)} Aşamayı geç`, `${stars(2)} Can > %25`, `${stars(3)} Can > %50`, ...(!tier && id === '1-5' && !SS[id] && S.char?.cls === 'priest' ? ['Kapı kaptanı öncesi: Karakter ekranında serbest nitelik puanlarını dayanıklılık ve saldırı/şifa ihtiyacına göre dağıt; Can ve Mana iksirlerini hazırla.'] : [])],
     desc: d.lvl > S.lvl + 1 ? `<span class="warn">Seviyen (${S.lvl}) bu aşama için düşük.</span>` : !boss && SS[id] === 3 && locked('sweep') ? `Seri savaş ${UNLOCK.sweep}. seviyede açılır.` : !boss && SS[id] !== 3 ? '3 yıldızla geçersen seri savaş açılır.' : '',
+    gnm: gk, loot: gl,
     extra: boss ? `<div class="hint">${SS[id] ? `Günlük hak: <b class="${ready ? 'up' : 'down'}">${ready ? '1/1' : '0/1 — 00:00’da yenilenir'}</b>` : 'İlk geçişe kadar serbestçe denenir; sonra günde 1 hak.'} · ${ri('mark')} İz: <b>${marks}/${BOSS_PITY}</b> ${marks >= BOSS_PITY ? `<button class="btn sm green" data-a="exchange" data-boss="${d.gate}">Eşsizle takas et</button>` : ''}<br>Eşsizler: ${(MOBS[d.gate]?.uniques || []).map(u => `<b class="gn g2">${itemBase(u).name}</b>`).join(', ')}</div>` : '' });
 }
 ACT.exchange = d => {
