@@ -14,6 +14,7 @@ Dal geçmişi notu: eski uzak baş (`5594076`) zorla push yerine `-s ours` birle
 | 6 | R28/R29 birleşik kalibrasyon | 3 tur TAMAM: R28 0/0 (T2); R29 AÇIK (T2 41/24, T3 84/28); ürün tablosu değişmedi | `B2_BATU_DEVIR.md` D-2, `kalibrasyon/tur1..3/` |
 | 7 | Geliştirici kabul + tam regresyon | Taban (57b04f1) TÜMÜ GEÇTİ RC=0; aday için KOŞULMADI (başarılı aday yok) | `taban_regresyon/` |
 | 8 | Teslim | — | `tools/kabul/b2_girdi_esitligi.py` hazır |
+| — | O-5…O-11 (Batu) | O-7, O-8, O-9, O-11 UYGULANDI (gerçek test); O-5, O-6 Neon'a; O-10 kök neden doğrulandı → Neon | `o_istekleri/OKU.md` |
 | — | O-1…O-4 | O-2, O-3 UYGULANDI; O-1 Fable 1 dosyası; O-4 sunucu RED | `ORTAK_DOSYA_ISTEKLERI.md` |
 
 ## Doğrudan devam

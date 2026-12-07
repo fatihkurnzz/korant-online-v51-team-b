@@ -1,0 +1,2069 @@
+{
+ "race": "sancak",
+ "stage": "1-3",
+ "W": "880",
+ "H": "406",
+ "kur": [
+  true,
+  true
+ ],
+ "r": "ok",
+ "err": [],
+ "olc": [
+  {
+   "ad": "t0.2",
+   "t": 0.49,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 528,
+     "y": 161,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": {
+    "x": -66,
+    "y": 133,
+    "w": 1012,
+    "h": 75,
+    "gor": true
+   },
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  },
+  {
+   "ad": "t0.8",
+   "t": 0.942,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 287,
+     "y": 107,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": {
+    "x": 1,
+    "y": 138,
+    "w": 878,
+    "h": 65,
+    "gor": true
+   },
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  },
+  {
+   "ad": "t1.6",
+   "t": 1.605,
+   "hud": [
+    {
+     "c": "hud A active",
+     "x": 545,
+     "y": 84,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 627,
+     "y": 180,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 665,
+     "y": 150,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 514,
+     "y": 158,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": {
+    "x": 5,
+    "y": 138,
+    "w": 869,
+    "h": 64,
+    "gor": true
+   },
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Küçük Bandikut31 / 31Sv. 3",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  },
+  {
+   "ad": "t2.4",
+   "t": 2.428,
+   "hud": [
+    {
+     "c": "hud A active",
+     "x": 306,
+     "y": 87,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 628,
+     "y": 180,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 666,
+     "y": 150,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 514,
+     "y": 158,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Küçük Bandikut31 / 31Sv. 3",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  },
+  {
+   "ad": "t3.5",
+   "t": 3.518,
+   "hud": [
+    {
+     "c": "hud A active",
+     "x": 546,
+     "y": 87,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 617,
+     "y": 179,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 647,
+     "y": 161,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 497,
+     "y": 158,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Yaban Bandikut44 / 44Sv. 3",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  },
+  {
+   "ad": "t5",
+   "t": 5.003,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 58,
+     "y": 59,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 477,
+     "y": 173,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B active",
+     "x": 556,
+     "y": 145,
+     "w": 88,
+     "h": 32,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 388,
+     "y": 152,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Yaban Bandikut44 / 44Sv. 3",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  },
+  {
+   "ad": "t7",
+   "t": 7.038,
+   "hud": [
+    {
+     "c": "hud A active",
+     "x": 398,
+     "y": 88,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 706,
+     "y": 180,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 729,
+     "y": 161,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B low",
+     "x": 576,
+     "y": 158,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   },
+   "btgtTxt": "Yaban Bandikut44 / 44Sv. 3",
+   "bboss": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "gor": false
+   }
+  }
+ ],
+ "iz": [
+  {
+   "t": 7.214,
+   "gizli": true,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3,
+   "cekildi": 1
+  },
+  {
+   "t": 7.562,
+   "gizli": true,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 7.673,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 7.778,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 7.904,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 8.031,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 8.137,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 8.248,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 8.364,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 8.498,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 2/3",
+   "foes": 3
+  },
+  {
+   "t": 8.626,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 8.744,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 8.871,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.004,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.127,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.26,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.392,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.52,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.625,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.766,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 9.9,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.02,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.135,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.246,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.35,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.488,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.619,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.753,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 10.889,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 11.015,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 11.131,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 11.255,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 11.389,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 11.52,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 11.641,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 11.745,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 11.856,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.994,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.127,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.232,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.365,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.498,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.622,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.728,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 12.853,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 13.003,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 13.125,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 13.26,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 13.395,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 13.501,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 13.63,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 13.779,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 13.907,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.029,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.135,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.241,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.37,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.485,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.618,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.753,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.876,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.979,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.082,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.188,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.313,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.444,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.555,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.673,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.793,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 15.902,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.033,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.157,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.279,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.405,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.527,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.66,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.797,
+   "gizli": false,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.922,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.049,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.153,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.268,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.374,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.486,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.597,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.705,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 17.834,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 17.949,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.059,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.216,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.345,
+   "gizli": true,
+   "txt": "Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.458,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.589,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.72,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.842,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 18.981,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 19.087,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Yeni düşmanlarDalga 3/3",
+   "foes": 3
+  },
+  {
+   "t": 19.221,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 19.359,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 19.486,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 19.597,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 19.707,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 19.839,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 19.951,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 20.07,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 20.177,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "Azılı Kuduz BandikutBataklık Bedduası",
+   "foes": 3
+  },
+  {
+   "t": 20.309,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.425,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.539,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.653,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.779,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.893,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.999,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.136,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.243,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.372,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.481,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.617,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.75,
+   "gizli": false,
+   "txt": "Azılı Kuduz Bandikut50 / 50Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 21.876,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.009,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.147,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.278,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.404,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.529,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.637,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.741,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 22.863,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 22.984,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.121,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.252,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.367,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.47,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.601,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.726,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.844,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 23.949,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 24.052,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 24.154,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Küçük BandikutPusu",
+   "foes": 3
+  },
+  {
+   "t": 24.257,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.36,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.48,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.607,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.732,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.85,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.957,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.073,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.187,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.314,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.43,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.544,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.656,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.77,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.878,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 25.991,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 26.103,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 26.235,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 26.358,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 26.491,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 26.619,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "Yaban BandikutKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 26.729,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.866,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.977,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.112,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.242,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.369,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.484,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.618,
+   "gizli": false,
+   "txt": "Yaban Bandikut44 / 44Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.742,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.854,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.966,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.105,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.221,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.334,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.471,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.59,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.721,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.851,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.983,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.091,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.223,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.357,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.46,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.573,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.703,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.839,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.942,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.05,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.165,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.268,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.4,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.502,
+   "gizli": false,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.639,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.747,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.85,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.953,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.057,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.185,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.287,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.402,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.506,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.632,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.75,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.852,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.981,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.09,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.223,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.356,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.488,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.614,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.717,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.85,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.98,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.141,
+   "gizli": true,
+   "txt": "Küçük Bandikut31 / 31Sv. 3",
+   "sonuc": true,
+   "ban": "",
+   "foes": 3
+  }
+ ]
+}

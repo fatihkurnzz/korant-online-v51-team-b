@@ -1,0 +1,4730 @@
+{
+ "race": "sancak",
+ "stage": "1-25",
+ "W": "880",
+ "H": "406",
+ "kur": [
+  true,
+  true
+ ],
+ "r": "ok",
+ "err": [],
+ "olc": [
+  {
+   "ad": "t0.2",
+   "t": 4.017,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 206,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 630,
+     "y": 201,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 489,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 672,
+     "y": 171,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  },
+  {
+   "ad": "t0.8",
+   "t": 4.35,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 201,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 631,
+     "y": 202,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 490,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 673,
+     "y": 172,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  },
+  {
+   "ad": "t1.6",
+   "t": 4.743,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 200,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 631,
+     "y": 202,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 491,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 674,
+     "y": 172,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  },
+  {
+   "ad": "t2.4",
+   "t": 5.113,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 245,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 625,
+     "y": 187,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 478,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 657,
+     "y": 157,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  },
+  {
+   "ad": "t3.5",
+   "t": 5.419,
+   "hud": [
+    {
+     "c": "hud A",
+     "x": 279,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 611,
+     "y": 169,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 459,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 633,
+     "y": 139,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  },
+  {
+   "ad": "t5",
+   "t": 5.744,
+   "hud": [
+    {
+     "c": "hud A active",
+     "x": 593,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 614,
+     "y": 168,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 461,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 636,
+     "y": 138,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  },
+  {
+   "ad": "t7",
+   "t": 7.012,
+   "hud": [
+    {
+     "c": "hud A active",
+     "x": 282,
+     "y": 125,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 611,
+     "y": 168,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    },
+    {
+     "c": "hud B boss big",
+     "x": 459,
+     "y": 125,
+     "w": 233,
+     "h": 42,
+     "gor": true
+    },
+    {
+     "c": "hud B",
+     "x": 633,
+     "y": 138,
+     "w": 88,
+     "h": 22,
+     "gor": true
+    }
+   ],
+   "bopen": null,
+   "btgt": {
+    "x": 635,
+    "y": 16,
+    "w": 240,
+    "h": 59,
+    "gor": true
+   },
+   "btgtTxt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "bboss": {
+    "x": 264,
+    "y": 81,
+    "w": 352,
+    "h": 40,
+    "gor": true
+   }
+  }
+ ],
+ "iz": [
+  {
+   "t": 7.278,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 7.411,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 7.542,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 7.67,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 7.797,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 7.922,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 8.065,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 8.201,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 8.307,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 8.436,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 8.578,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 8.68,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 8.793,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 8.93,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.049,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.188,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.323,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.46,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.593,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.699,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 9.817,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 9.924,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 10.074,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 10.209,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 10.341,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 10.475,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 10.581,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 10.717,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 10.844,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 10.969,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.075,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.184,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.293,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.414,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.541,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.672,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 11.801,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 11.925,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.051,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.17,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.292,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.43,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.56,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.673,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.782,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 12.922,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 13.026,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.161,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.31,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.426,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.558,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.674,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.783,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 13.918,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 14.05,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 14.189,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 14.313,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 14.432,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 14.54,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.677,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.78,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.889,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 14.994,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.102,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.24,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.344,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.479,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.589,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.693,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.819,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 15.952,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 16.094,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 16.224,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 16.336,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 16.449,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıMezar Soğuğu",
+   "foes": 3
+  },
+  {
+   "t": 16.562,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.701,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.827,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 16.979,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.109,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 17.239,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 17.376,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 17.519,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 17.644,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 17.792,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 17.945,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 18.105,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 18.268,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 18.436,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 18.547,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 18.715,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 18.843,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 18.959,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.07,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.207,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.315,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.447,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.59,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.719,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.822,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 19.925,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.028,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.15,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.259,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.389,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.52,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.627,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.749,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.87,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 20.984,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.122,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.23,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.335,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.441,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.558,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.7,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.817,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 21.954,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 22.079,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 22.204,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 22.32,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 22.426,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.543,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.649,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.754,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 22.874,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.011,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.147,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.277,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.381,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.501,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.626,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.766,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.872,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 23.984,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.117,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.237,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.341,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.481,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.621,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.743,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.855,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 24.966,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.095,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.2,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.314,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.454,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.594,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.721,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.844,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 25.967,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.07,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.212,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.356,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.474,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.602,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.709,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.841,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 26.956,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.072,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 27.183,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 27.317,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 27.426,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 27.531,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 27.638,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 27.744,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 27.883,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 28.015,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 28.14,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 28.274,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 28.401,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 28.535,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 28.657,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.793,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 28.905,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.031,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 29.152,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 29.263,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 29.406,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 29.514,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 29.627,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 29.771,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 29.894,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 30,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 30.142,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 30.265,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 30.386,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 30.522,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kasvet TazısıCan Sömüren",
+   "foes": 3
+  },
+  {
+   "t": 30.628,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.784,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 30.9,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.005,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.136,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.264,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.394,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.528,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.655,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.778,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 31.89,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.03,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.17,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.272,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.377,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.49,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.602,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.711,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.83,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 32.983,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.119,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.228,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.333,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.472,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.602,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.721,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.83,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 33.966,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 34.079,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 34.196,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 34.309,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 34.416,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 34.551,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 34.681,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 34.793,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 34.922,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.055,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.194,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.341,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.476,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.593,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.717,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.83,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 35.97,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 36.097,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.206,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.34,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.456,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.58,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.709,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.815,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 36.932,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.053,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.184,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.308,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.425,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.534,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.655,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 37.78,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 37.908,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.033,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.15,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.257,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.39,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.497,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.609,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.755,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 38.878,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 39.015,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 39.133,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 39.329,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 39.45,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 39.569,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 39.68,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 39.823,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 39.936,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 40.057,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 40.197,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 40.306,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 40.431,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 40.555,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 40.691,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 40.832,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 40.971,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.109,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.23,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.349,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.486,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.622,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.75,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.863,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 41.988,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 42.117,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.239,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.373,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.484,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.603,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.73,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.842,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 42.949,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 43.077,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 43.194,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 43.324,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 43.447,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 43.566,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 43.687,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 43.801,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 43.908,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.026,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.158,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.274,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.39,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.506,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.629,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.775,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 44.896,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.009,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.135,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.264,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.405,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.537,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.663,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.786,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 45.906,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.048,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.183,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.31,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.423,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.547,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.674,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.817,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 46.94,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.07,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.18,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.31,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.445,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.582,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.724,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 47.874,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.016,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.127,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.251,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.374,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.477,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.596,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.72,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.829,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 48.938,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.053,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.169,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.285,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.481,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.614,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.727,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.854,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 49.981,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 50.109,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 50.235,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 50.346,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 50.46,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 50.584,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 50.705,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 50.826,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 50.951,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.061,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.166,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.285,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.41,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.517,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.646,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.769,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 51.909,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 52.039,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.148,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.282,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.422,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.534,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.671,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.784,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 52.892,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.004,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.11,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.238,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.379,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.51,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.647,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.76,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.881,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 53.988,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.126,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.26,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.383,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.485,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.593,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.712,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.862,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 54.995,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 55.138,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 55.276,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 55.386,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 55.511,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 55.62,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 55.734,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 55.872,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 55.976,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.084,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.197,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.316,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.434,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.553,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.667,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.785,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 56.92,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 57.051,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 57.173,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 57.299,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 57.433,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 57.562,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 57.706,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 57.843,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 57.977,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.11,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.242,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.391,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.504,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.626,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.74,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.858,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 58.978,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 59.104,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıKemik Siperi",
+   "foes": 3
+  },
+  {
+   "t": 59.21,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 59.34,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 59.456,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 59.56,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 59.69,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 59.82,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 59.945,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 60.052,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 60.188,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 60.321,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 60.426,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 60.534,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 60.639,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 60.776,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 60.892,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 60.998,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.13,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.26,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.4,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.509,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.623,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.757,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 61.887,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ Y",
+   "foes": 3
+  },
+  {
+   "t": 62.016,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 62.123,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 62.254,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 62.37,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 62.487,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 62.6,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 62.706,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 62.838,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 62.95,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.064,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.187,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.292,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.424,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.546,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.67,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.774,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 63.905,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Azılı Kurt TazısıEzici Darbe",
+   "foes": 3
+  },
+  {
+   "t": 64.038,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.151,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.268,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.372,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.482,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.614,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.742,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.859,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 64.999,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.116,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.246,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.368,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.496,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.602,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.714,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.823,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 65.931,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.068,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.186,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.31,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.447,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.552,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.657,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.789,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 66.902,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 67.035,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 67.141,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 67.266,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 67.406,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ K",
+   "foes": 3
+  },
+  {
+   "t": 67.523,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 67.633,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 67.751,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 67.86,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 67.991,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.122,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.25,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.386,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.489,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.613,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.746,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 68.878,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.013,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.121,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.234,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.358,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.503,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.622,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.73,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.851,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 69.954,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 70.07,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 70.201,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 70.331,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 70.439,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 70.564,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 70.673,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 70.816,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 70.959,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 71.087,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 71.205,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 71.321,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 71.443,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 71.599,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "Kurtadam güçlü bir yetenek hazırlıyor⚠ B",
+   "foes": 3
+  },
+  {
+   "t": 71.704,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 71.829,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 71.946,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.142,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.285,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.406,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.533,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.639,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.757,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 72.906,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.014,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.13,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.234,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.365,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.469,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.582,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.69,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.805,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 73.911,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 74.02,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": false,
+   "ban": "",
+   "foes": 3
+  },
+  {
+   "t": 74.13,
+   "gizli": false,
+   "txt": "Kurtadam4.620 / 4.620Sv. 20 · Boss",
+   "sonuc": true,
+   "ban": "",
+   "foes": 3
+  }
+ ]
+}

@@ -18,3 +18,15 @@ Kural (B2_DEVIR_TESLIM §1): sahibi olmayan oturum değişikliği yapmaz; kapsam
 |---|---|---|---|---|---|
 | B-1 | `docs/B_KOORDINASYON/PROTOKOL.md` §5 | Tek satır atıf: "06.12.2026 kullanıcı talimatı: ikinci B2 geliştiricisi Fable 2 yerine Opus 5.5; kayıt `kanit_fable2/YETKI_KAYDI.md`; Batu Fable gerektiğinde devralır." | Yalnız yetki atfı; teknik hüküm değişmez. | Kullanıcı: yetki etkin koordinasyon kaydına işlenmeli; ortak dosya sahibi Fable 1. | AÇIK |
 | B-2 | (Ö1/Ö2 sonrası) Rehber metni NI-3 | Ö1 v93 oyuncuya görünen kuralı değiştirmez ("eşit raunt, aşırı hasar kıyası"); metin isteği gerekirse Ö1 tesliminde yazılır. | — | — | BEKLEMEDE |
+
+## C. B3 → B2 istekleri O-5…O-11 (Batu, `team-b/batu-devam` 8e54eeb) — B2 yanıtı (07.12.2026)
+Ayrıntı ve test kanıtı: [`o_istekleri/OKU.md`](o_istekleri/OKU.md). Grafik işleri kullanıcı kararıyla Neon'a: [`o_istekleri/NEON_DEVIR_O5_O6_O10.md`](o_istekleri/NEON_DEVIR_O5_O6_O10.md).
+
+| No | Karar |
+|---|---|
+| O-5, O-6 | NEON'A DEVREDİLDİ (B2 kodu değişmedi) |
+| O-7 | UYGULANDI (`combat.js syncSide`; dalga arası `#btgt` gizli 36 → 0, tarayıcı) |
+| O-8 | UYGULANDI (`combat.js` açılış kartı ilk dalga yerleşiminden sonra; tarayıcı) |
+| O-9 | (a) zaten UYGULANDI + `codex.stage` READ_ONLY düzeltmesi · (b) UYGULANDI `dungeonLootPreview` / `codex.dungeon` (birim 388) |
+| O-10 | KÖK NEDEN DOĞRULANDI (boss arka plan perdesinin arkasında; `depthTest` deneyi) → düzeltme NEON |
+| O-11 | UYGULANDI `mail.delete` (birim 19) |
