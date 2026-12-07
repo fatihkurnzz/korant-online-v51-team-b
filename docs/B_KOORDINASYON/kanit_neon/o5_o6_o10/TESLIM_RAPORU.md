@@ -63,3 +63,23 @@ Ham kayıt: `ham/sonra/boss_sweep_sancak_880x406.json`.
    - Birleşik kaynaklardan `node tools/paket/paketle.mjs` ile paketi yeniden üretin (≤511 dosya ve `index.html` import haritası `data:` eşlemeleri kontrol edilerek).
    - Paketli `index.html` üzerinde `1-25` (Kurtadam), `3-20` (Harpi Kraliçesi), `4-25` (Adsız) ve `1-3` (3 dalga) için `880×406` ve `667×375`'te (Elentha + Kragmir) bağımsız görsel/B3 rubrik kontrolü yapın.
    - `bash test/calistir.sh` tam regresyonunu birleşik adayda çalıştırın.
+
+
+---
+
+## 8. Rev2 Düzeltme Turu (07.12.2026 — `5093d6d` Sonrası Kalan Kusurlar)
+
+`5093d6d` incelemesindeki 5 hedef kusur O-10 kazanımı, O-7/O-8 davranışı, mekanikler ve paketleme sistemi korunarak kapatıldı:
+
+1. **HUD çakışmaları (`3-5, 3-10, 3-15, 4-5, 4-10, 4-25`):** `oyun-son/js/combat.js` `hudAyir()` içinde `#bboss` altına indirilen veya üst tavana sıkışan çubukların mevcut `yer` çubuklarıyla çakışmayı yeniden çözmesi eklendi → etkilenen **8/8 boss aşamasında `hudOverlaps = 0`** (`ham/rev2/boss_affected_880x406.json`).
+2. **Boss ↔ `#bboss` gerçek boyalı piksel örtüşmesi ve `3-25` / `4-25` UI ayrımı:** `olcum_araci.mjs` `checkBossPixelVisibility` saat duraklatmalı (`clock.scale = 0`) + `#bboss` gizli piksel farkı ile ham dörtgen (`quad`) ve gerçek boyalı piksel örtüşmesini ayırdı. `savas-kamera.js` `pts()` içinde boss tepe payı `0.88 * O.h` ve `K.bbos` aktifken `0.34` baş üstü payı verildi:
+   - `1-25` Elentha `880×406`: `quad = 3.480 px²` (şeffaf üst tuval), **gerçek boyalı `paintedBbossPx = 0`**, `paintedSkillsPx = 0`, `bossDiffPx = 8.594 px` (`ham/rev2/1-25_sancak_880x406.json`).
+   - `1-25` Kragmir `667×375`: `quad = 1.848 px²`, **gerçek boyalı `paintedBbossPx = 0`**, `paintedSkillsPx = 0`, `bossDiffPx = 7.962 px`.
+   - `3-25` Elentha `880×406`: **gerçek boyalı `paintedBbossPx = 0`**, `paintedSkillsPx = 0`, `bossDiffPx = 11.565 px`.
+   - `4-25` Elentha `880×406`: **gerçek boyalı `paintedBbossPx = 0`**, `paintedSkillsPx = 0`, `bossDiffPx = 10.660 px`.
+3. **Boss ↔ yardımcı yaratık ayrımı:** `combat.js` içinde `bossX: -1.4`, `bossZ: 7.0` ve `BOSS_ESCORT` (`[[2.85, 1.85], [0.45, 3.65]]`) eklendi; boss yardımcıların ve `#bboss`'un sağında ayrı kulvara alındı (`cekim/rev2/1-25_sancak_880x406.jpg`, `3-25_sancak_880x406.jpg`, `4-25_sancak_880x406.jpg`).
+4. **O-6 normal savaş büyümesi:** `savas-kamera.js` `measureSafe()` içinde köşe kartlarının (`#bp`/`#btgt`) orta alanı kapatmadığı dikkate alınarak dikey bant açıldı; `DD_SAVAS_GORUNUM` (`birimOlcek: 1.56`, `mobOlcek: 1.76`, `formYay: 1.18`) ile:
+   - `1-3` Elentha `880×406`: `heroHPct` **`%51,0 → %66,0`** (`1,29×`), `mobHPcts` **`[%34,5; %28,1; %27,1] → [%50,5; %41,6; %40,9]`** (`1,46×–1,51×`), `hudOverlaps = 0`, `uiOverlaps = []`.
+   - `1-3` Kragmir `667×375`: `heroHPct = %66,9`, `mobHPcts = [%52,8; %43,7; %41,6]`, `hudOverlaps = 0`, `uiOverlaps = []`.
+5. **404 kaynak hatalarının nedeni:** Yerel HTTP sunucu günlüğünden (`python3 -m http.server`) doğrudan doğrulandı: 404 yanıtlarının **%100'ü tarayıcının otomatik istediği `GET /favicon.ico HTTP/1.1 404`** isteğidir (`oyun-son/favicon.ico` yok; `tools/p35/b3_cek.js:41` bu nedenle `/favicon/` yoksayar). Eksik oyun betiği, görseli, dokusu veya sesi yoktur.
+6. **Uyum ve regresyon:** `node test/uyum/replay_kayit.mjs` **`1024/1024` eşit** (`hata_sayisi: 0`), `node test/dil/en_kaynak.mjs oyun-son` **`cevrilmemis: 0`**, O-10 `bossInFront = true` (8/8).

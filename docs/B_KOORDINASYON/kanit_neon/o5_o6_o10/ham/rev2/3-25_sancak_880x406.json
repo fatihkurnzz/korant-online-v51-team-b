@@ -1,0 +1,855 @@
+{
+  "tag": "3-25_sancak_880x406",
+  "race": "sancak",
+  "stage": "3-25",
+  "W": 880,
+  "H": 406,
+  "SAYFA": "kaynak.html",
+  "kur": [
+    true,
+    true
+  ],
+  "stRes": "ok",
+  "err": [
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)",
+    "C: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "err404": [],
+  "bossVis": {
+    "found": true,
+    "vis": true,
+    "op": 1,
+    "box": {
+      "x1": 513,
+      "y1": 98,
+      "x2": 676,
+      "y2": 261
+    },
+    "diffPx": 11565,
+    "paintedBbossPx": 0,
+    "paintedSkillsPx": 0,
+    "pixelVisible": true
+  },
+  "snaps": [
+    {
+      "t": 1.5,
+      "vp": [
+        880,
+        406
+      ],
+      "rot": false,
+      "zemin": "bossmag",
+      "cam": [
+        17.24,
+        8.16,
+        6.5
+      ],
+      "projPos": [
+        15.45,
+        5.73,
+        5.95
+      ],
+      "projLook": [
+        -0.1,
+        2.43,
+        1.14
+      ],
+      "backdropR": 26.25,
+      "units": [
+        {
+          "kind": "hero",
+          "geoW": 2.04,
+          "geoH": 2.72,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.32,
+          "hasMap": true,
+          "img": [
+            384,
+            512
+          ],
+          "pos": [
+            2.18,
+            0.1,
+            3.23
+          ],
+          "sc": [
+            2.02,
+            2.04
+          ],
+          "distProj": 13.55,
+          "distCam": 17.39,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 337,
+            "y1": 134,
+            "x2": 457,
+            "y2": 298,
+            "w": 120,
+            "h": 164,
+            "hPct": 40.4
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.32,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            2.85,
+            0.1,
+            -3.9
+          ],
+          "sc": [
+            1.95,
+            1.93
+          ],
+          "distProj": 15.99,
+          "distCam": 19.5,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 532,
+            "y1": 119,
+            "x2": 690,
+            "y2": 279,
+            "w": 158,
+            "h": 160,
+            "hPct": 39.4
+          },
+          "clipped": false
+        },
+        {
+          "kind": "boss",
+          "geoW": 4.2,
+          "geoH": 4.2,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.32,
+          "hasMap": true,
+          "img": [
+            448,
+            448
+          ],
+          "pos": [
+            -1.4,
+            0.1,
+            -9.04
+          ],
+          "sc": [
+            1.87,
+            1.85
+          ],
+          "distProj": 22.55,
+          "distCam": 25.57,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 576,
+            "y1": 52,
+            "x2": 741,
+            "y2": 225,
+            "w": 165,
+            "h": 173,
+            "hPct": 42.6
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.32,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            0.45,
+            0.1,
+            -5.69
+          ],
+          "sc": [
+            1.94,
+            1.95
+          ],
+          "distProj": 18.99,
+          "distCam": 22.26,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 546,
+            "y1": 106,
+            "x2": 683,
+            "y2": 248,
+            "w": 137,
+            "h": 142,
+            "hPct": 35
+          },
+          "clipped": false
+        }
+      ],
+      "hudsCount": 4,
+      "hudOverlaps": 0,
+      "ui": {
+        "skills": {
+          "x": 319,
+          "y": 334,
+          "w": 243,
+          "h": 66
+        },
+        "bboss": null,
+        "btgt": {
+          "x": 635,
+          "y": 16,
+          "w": 240,
+          "h": 59
+        },
+        "bctl2": {
+          "x": 688,
+          "y": 342,
+          "w": 184,
+          "h": 56
+        },
+        "bopen": null,
+        "bosscard": null,
+        "banner": null
+      },
+      "uiOverlaps": [],
+      "bossEscortOverlapPx2": 24817,
+      "bossEscortOverlapPct": 86.9,
+      "bopenBosscardOverlap": false
+    },
+    {
+      "t": 2.2,
+      "vp": [
+        880,
+        406
+      ],
+      "rot": false,
+      "zemin": "bossmag",
+      "cam": [
+        17.02,
+        7.85,
+        6.44
+      ],
+      "projPos": [
+        15.45,
+        5.73,
+        5.95
+      ],
+      "projLook": [
+        -0.1,
+        2.43,
+        1.14
+      ],
+      "backdropR": 26.25,
+      "units": [
+        {
+          "kind": "hero",
+          "geoW": 2.04,
+          "geoH": 2.72,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.68,
+          "hasMap": true,
+          "img": [
+            384,
+            512
+          ],
+          "pos": [
+            2.18,
+            0.1,
+            3.23
+          ],
+          "sc": [
+            2.02,
+            2.04
+          ],
+          "distProj": 13.55,
+          "distCam": 17.05,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 335,
+            "y1": 132,
+            "x2": 458,
+            "y2": 300,
+            "w": 123,
+            "h": 168,
+            "hPct": 41.4
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.68,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            2.85,
+            0.1,
+            -3.22
+          ],
+          "sc": [
+            1.95,
+            1.93
+          ],
+          "distProj": 15.59,
+          "distCam": 18.82,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 515,
+            "y1": 118,
+            "x2": 677,
+            "y2": 283,
+            "w": 162,
+            "h": 165,
+            "hPct": 40.6
+          },
+          "clipped": false
+        },
+        {
+          "kind": "boss",
+          "geoW": 4.2,
+          "geoH": 4.2,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.68,
+          "hasMap": true,
+          "img": [
+            448,
+            448
+          ],
+          "pos": [
+            -1.4,
+            0.1,
+            -8.36
+          ],
+          "sc": [
+            1.87,
+            1.85
+          ],
+          "distProj": 22.11,
+          "distCam": 24.87,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 563,
+            "y1": 51,
+            "x2": 732,
+            "y2": 228,
+            "w": 169,
+            "h": 177,
+            "hPct": 43.6
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 0.68,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            0.45,
+            0.1,
+            -5.02
+          ],
+          "sc": [
+            1.94,
+            1.95
+          ],
+          "distProj": 18.58,
+          "distCam": 21.58,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 531,
+            "y1": 107,
+            "x2": 672,
+            "y2": 252,
+            "w": 141,
+            "h": 145,
+            "hPct": 35.7
+          },
+          "clipped": false
+        }
+      ],
+      "hudsCount": 4,
+      "hudOverlaps": 0,
+      "ui": {
+        "skills": {
+          "x": 319,
+          "y": 334,
+          "w": 243,
+          "h": 66
+        },
+        "bboss": null,
+        "btgt": {
+          "x": 635,
+          "y": 16,
+          "w": 240,
+          "h": 59
+        },
+        "bctl2": {
+          "x": 688,
+          "y": 342,
+          "w": 184,
+          "h": 56
+        },
+        "bopen": null,
+        "bosscard": null,
+        "banner": null
+      },
+      "uiOverlaps": [],
+      "bossEscortOverlapPx2": 25729,
+      "bossEscortOverlapPct": 86,
+      "bopenBosscardOverlap": false
+    },
+    {
+      "t": 2.6,
+      "vp": [
+        880,
+        406
+      ],
+      "rot": false,
+      "zemin": "bossmag",
+      "cam": [
+        16.81,
+        6.95,
+        6.38
+      ],
+      "projPos": [
+        15.45,
+        5.73,
+        5.95
+      ],
+      "projLook": [
+        -0.1,
+        2.43,
+        1.14
+      ],
+      "backdropR": 26.25,
+      "units": [
+        {
+          "kind": "hero",
+          "geoW": 2.04,
+          "geoH": 2.72,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            384,
+            512
+          ],
+          "pos": [
+            2.18,
+            0.1,
+            3.23
+          ],
+          "sc": [
+            2.02,
+            2.05
+          ],
+          "distProj": 13.55,
+          "distCam": 16.46,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 331,
+            "y1": 131,
+            "x2": 458,
+            "y2": 308,
+            "w": 127,
+            "h": 177,
+            "hPct": 43.6
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            2.85,
+            0.1,
+            -1.9
+          ],
+          "sc": [
+            1.94,
+            1.94
+          ],
+          "distProj": 14.85,
+          "distCam": 17.62,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 478,
+            "y1": 120,
+            "x2": 648,
+            "y2": 296,
+            "w": 170,
+            "h": 176,
+            "hPct": 43.3
+          },
+          "clipped": false
+        },
+        {
+          "kind": "boss",
+          "geoW": 4.2,
+          "geoH": 4.2,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            448,
+            448
+          ],
+          "pos": [
+            -1.4,
+            0.1,
+            -7.04
+          ],
+          "sc": [
+            1.86,
+            1.86
+          ],
+          "distProj": 21.28,
+          "distCam": 23.64,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 537,
+            "y1": 59,
+            "x2": 710,
+            "y2": 243,
+            "w": 173,
+            "h": 184,
+            "hPct": 45.3
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            0.45,
+            0.1,
+            -3.7
+          ],
+          "sc": [
+            1.95,
+            1.94
+          ],
+          "distProj": 17.84,
+          "distCam": 20.4,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 500,
+            "y1": 114,
+            "x2": 646,
+            "y2": 265,
+            "w": 146,
+            "h": 151,
+            "hPct": 37.2
+          },
+          "clipped": false
+        }
+      ],
+      "hudsCount": 4,
+      "hudOverlaps": 0,
+      "ui": {
+        "skills": {
+          "x": 319,
+          "y": 334,
+          "w": 243,
+          "h": 66
+        },
+        "bboss": {
+          "x": 264,
+          "y": 81,
+          "w": 352,
+          "h": 40
+        },
+        "btgt": {
+          "x": 635,
+          "y": 16,
+          "w": 240,
+          "h": 59
+        },
+        "bctl2": {
+          "x": 688,
+          "y": 342,
+          "w": 184,
+          "h": 56
+        },
+        "bopen": null,
+        "bosscard": null,
+        "banner": null
+      },
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 3160
+        },
+        {
+          "kind": "mob",
+          "ui": "bboss",
+          "area": 812
+        }
+      ],
+      "bossEscortOverlapPx2": 27714,
+      "bossEscortOverlapPct": 87.1,
+      "bopenBosscardOverlap": false
+    },
+    {
+      "t": 3.8,
+      "vp": [
+        880,
+        406
+      ],
+      "rot": false,
+      "zemin": "bossmag",
+      "cam": [
+        16.81,
+        6.95,
+        6.38
+      ],
+      "projPos": [
+        15.45,
+        5.73,
+        5.95
+      ],
+      "projLook": [
+        -0.1,
+        2.43,
+        1.14
+      ],
+      "backdropR": 26.25,
+      "units": [
+        {
+          "kind": "hero",
+          "geoW": 2.04,
+          "geoH": 2.72,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            384,
+            512
+          ],
+          "pos": [
+            2.18,
+            0.1,
+            3.23
+          ],
+          "sc": [
+            2.02,
+            2.05
+          ],
+          "distProj": 13.55,
+          "distCam": 16.46,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 331,
+            "y1": 131,
+            "x2": 458,
+            "y2": 308,
+            "w": 127,
+            "h": 177,
+            "hPct": 43.6
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            2.85,
+            0.1,
+            -1.9
+          ],
+          "sc": [
+            1.94,
+            1.94
+          ],
+          "distProj": 14.85,
+          "distCam": 17.62,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 478,
+            "y1": 120,
+            "x2": 648,
+            "y2": 296,
+            "w": 170,
+            "h": 176,
+            "hPct": 43.3
+          },
+          "clipped": false
+        },
+        {
+          "kind": "boss",
+          "geoW": 4.2,
+          "geoH": 4.2,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            448,
+            448
+          ],
+          "pos": [
+            -1.4,
+            0.1,
+            -7.04
+          ],
+          "sc": [
+            1.86,
+            1.86
+          ],
+          "distProj": 21.28,
+          "distCam": 23.64,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 537,
+            "y1": 59,
+            "x2": 710,
+            "y2": 243,
+            "w": 173,
+            "h": 184,
+            "hPct": 45.3
+          },
+          "clipped": false
+        },
+        {
+          "kind": "mob",
+          "geoW": 3,
+          "geoH": 3,
+          "vis": true,
+          "rootVis": true,
+          "op": 1,
+          "hasMap": true,
+          "img": [
+            384,
+            384
+          ],
+          "pos": [
+            0.45,
+            0.1,
+            -3.7
+          ],
+          "sc": [
+            1.95,
+            1.94
+          ],
+          "distProj": 17.84,
+          "distCam": 20.4,
+          "inFrontOfBackdrop": true,
+          "bbox": {
+            "x1": 500,
+            "y1": 114,
+            "x2": 646,
+            "y2": 265,
+            "w": 146,
+            "h": 151,
+            "hPct": 37.2
+          },
+          "clipped": false
+        }
+      ],
+      "hudsCount": 4,
+      "hudOverlaps": 0,
+      "ui": {
+        "skills": {
+          "x": 319,
+          "y": 334,
+          "w": 243,
+          "h": 66
+        },
+        "bboss": {
+          "x": 264,
+          "y": 81,
+          "w": 352,
+          "h": 40
+        },
+        "btgt": {
+          "x": 635,
+          "y": 16,
+          "w": 240,
+          "h": 59
+        },
+        "bctl2": {
+          "x": 688,
+          "y": 342,
+          "w": 184,
+          "h": 56
+        },
+        "bopen": null,
+        "bosscard": null,
+        "banner": null
+      },
+      "uiOverlaps": [
+        {
+          "kind": "boss",
+          "ui": "bboss",
+          "area": 3160
+        },
+        {
+          "kind": "mob",
+          "ui": "bboss",
+          "area": 812
+        }
+      ],
+      "bossEscortOverlapPx2": 27714,
+      "bossEscortOverlapPct": 87.1,
+      "bopenBosscardOverlap": false
+    }
+  ]
+}

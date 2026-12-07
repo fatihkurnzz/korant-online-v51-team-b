@@ -29,9 +29,10 @@ async function launchBrowser() {
 }
 
 async function setupPlayer(page, race, lvl = 65) {
-  const err = [];
+  const err = [], err404 = [];
   page.on('pageerror', e => err.push('JS: ' + e.message.slice(0, 240)));
   page.on('console', m => { if (m.type() === 'error') err.push('C: ' + m.text().slice(0, 200)); });
+  page.on('response', r => { if (r.status() >= 400) err404.push(`${r.status()} ${r.url()}`); });
   const tk = async (sel, ms = 15000) => {
     try {
       await page.waitForSelector(sel, { timeout: ms });
@@ -79,7 +80,7 @@ async function setupPlayer(page, race, lvl = 65) {
     return [!!a, !!b];
   }, lvl);
   await page.evaluate(() => localStorage.setItem('dd_oto', '1'));
-  return { kur, err };
+  return { kur, err, err404 };
 }
 
 async function startStage(page, stage) {
@@ -187,6 +188,19 @@ async function inspectScene(page) {
       if (ui.skills && inter(ub, ui.skills) > 200) uiOverlaps.push({ kind: u.kind, ui: 'skills', area: inter(ub, ui.skills) });
       if (ui.bboss && inter(ub, ui.bboss) > 200) uiOverlaps.push({ kind: u.kind, ui: 'bboss', area: inter(ub, ui.bboss) });
     }
+    // Boss vs escort mob screen bbox overlap
+    const bossU = units.find(u => u.kind === 'boss' && u.rootVis);
+    const escortUs = units.filter(u => u.kind === 'mob' && u.rootVis);
+    let bossEscortOverlapPx2 = 0;
+    if (bossU) {
+      const bb = { x: bossU.bbox.x1, y: bossU.bbox.y1, w: bossU.bbox.w, h: bossU.bbox.h };
+      for (const m of escortUs) {
+        const mb = { x: m.bbox.x1, y: m.bbox.y1, w: m.bbox.w, h: m.bbox.h };
+        bossEscortOverlapPx2 += inter(bb, mb);
+      }
+    }
+    const bossArea = bossU ? Math.max(1, bossU.bbox.w * bossU.bbox.h) : 1;
+    const bossEscortOverlapPct = bossU ? +(100 * bossEscortOverlapPx2 / bossArea).toFixed(1) : 0;
     return {
       vp: [W, H], rot,
       zemin: SA.ZEMIN.aktif,
@@ -199,12 +213,15 @@ async function inspectScene(page) {
       hudOverlaps,
       ui,
       uiOverlaps,
+      bossEscortOverlapPx2,
+      bossEscortOverlapPct,
       bopenBosscardOverlap: inter(ui.bopen, ui.bosscard) > 0,
     };
   });
 }
 
-// Pixel-exact boss visibility check: pause battle clock, hide boss mesh briefly, and diff ONLY inside boss projected bbox
+// Pixel-exact boss visibility & real painted UI overlap check: pause battle clock, hide boss mesh briefly,
+// and count changed pixels inside boss bbox AND separately inside #bboss and #skills rects.
 async function checkBossPixelVisibility(page) {
   const info = await page.evaluate(async () => {
     const E = await import('/js/engine3d.js');
@@ -230,9 +247,15 @@ async function checkBossPixelVisibility(page) {
     const pr = toPx(pos.clone().addScaledVector(up, h * 0.5).addScaledVector(right, w * 0.5));
     const x1 = Math.max(0, Math.min(W - 1, pl.x)), x2 = Math.max(0, Math.min(W, pr.x));
     const y1 = Math.max(0, Math.min(H - 1, pt.y)), y2 = Math.max(0, Math.min(H, pf.y));
-    return { found: true, vis: bossMesh.visible, op: +bossMesh.material.opacity.toFixed(2), prevScale, box: { x1, y1, x2, y2 } };
+    const getR = sel => {
+      const e = document.querySelector(sel);
+      if (!e || e.hidden || getComputedStyle(e).display === 'none') return null;
+      const b = e.getBoundingClientRect();
+      return b.width > 0 ? { x1: Math.max(0, Math.round(b.left)), y1: Math.max(0, Math.round(b.top)), x2: Math.min(W, Math.round(b.right)), y2: Math.min(H, Math.round(b.bottom)) } : null;
+    };
+    return { found: true, vis: bossMesh.visible, op: +bossMesh.material.opacity.toFixed(2), prevScale, box: { x1, y1, x2, y2 }, bbossR: getR('#bboss'), skillsR: getR('#skills') };
   });
-  if (!info.found) return { ...info, pixelVisible: false, diffPx: 0 };
+  if (!info.found) return { ...info, pixelVisible: false, diffPx: 0, paintedBbossPx: 0, paintedSkillsPx: 0 };
   await page.waitForTimeout(80);
   const bufOn = await page.screenshot({ type: 'png' });
   await page.evaluate(async () => {
@@ -243,48 +266,67 @@ async function checkBossPixelVisibility(page) {
   });
   await page.waitForTimeout(80);
   const bufOff = await page.screenshot({ type: 'png' });
+  await page.evaluate(() => {
+    const E_p = import('/js/engine3d.js');
+    const b = document.getElementById('bboss'); if (b) b.style.visibility = 'hidden';
+    return E_p.then(E => E.scene.traverse(o => {
+      if (o.isMesh && o.geometry?.type === 'PlaneGeometry' && Math.abs(o.geometry.parameters.width - 4.2) < 0.05 && o.renderOrder === 2) o.visible = true;
+    }));
+  });
+  await page.waitForTimeout(80);
+  const bufOnNoUi = await page.screenshot({ type: 'png' });
+  await page.evaluate(async () => {
+    const E = await import('/js/engine3d.js');
+    E.scene.traverse(o => {
+      if (o.isMesh && o.geometry?.type === 'PlaneGeometry' && Math.abs(o.geometry.parameters.width - 4.2) < 0.05 && o.renderOrder === 2) o.visible = false;
+    });
+  });
+  await page.waitForTimeout(80);
+  const bufOffNoUi = await page.screenshot({ type: 'png' });
   await page.evaluate(async prev => {
+    const b = document.getElementById('bboss'); if (b) b.style.visibility = '';
     const E = await import('/js/engine3d.js');
     E.scene.traverse(o => {
       if (o.isMesh && o.geometry?.type === 'PlaneGeometry' && Math.abs(o.geometry.parameters.width - 4.2) < 0.05 && o.renderOrder === 2) o.visible = true;
     });
     E.clock.scale = prev ?? 1;
   }, info.prevScale);
-  const diffPx = await page.evaluate(async ([b1, b2, box]) => {
+
+  const px = await page.evaluate(async ([b1, b2, b3, b4, box, bbossR, skillsR]) => {
     const load = b64 => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = 'data:image/png;base64,' + b64; });
-    const [i1, i2] = await Promise.all([load(b1), load(b2)]);
-    const c1 = document.createElement('canvas'); c1.width = i1.width; c1.height = i1.height;
-    const g1 = c1.getContext('2d'); g1.drawImage(i1, 0, 0);
-    const c2 = document.createElement('canvas'); c2.width = i2.width; c2.height = i2.height;
-    const g2 = c2.getContext('2d'); g2.drawImage(i2, 0, 0);
-    const d1 = g1.getImageData(0, 0, i1.width, i1.height).data;
-    const d2 = g2.getImageData(0, 0, i2.width, i2.height).data;
-    let diff = 0;
-    for (let y = box.y1; y < box.y2; y++) {
-      for (let x = box.x1; x < box.x2; x++) {
-        const i = (y * i1.width + x) * 4;
-        if (Math.abs(d1[i] - d2[i]) + Math.abs(d1[i + 1] - d2[i + 1]) + Math.abs(d1[i + 2] - d2[i + 2]) > 25) diff++;
+    const [i1, i2, i3, i4] = await Promise.all([load(b1), load(b2), load(b3), load(b4)]);
+    const data = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height).data; };
+    const d1 = data(i1), d2 = data(i2), d3 = data(i3), d4 = data(i4), W = i1.width;
+    const countRect = (a, b, r) => {
+      if (!r) return 0;
+      let n = 0;
+      for (let y = r.y1; y < r.y2; y++) for (let x = r.x1; x < r.x2; x++) {
+        const i = (y * W + x) * 4;
+        if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 25) n++;
       }
-    }
-    return diff;
-  }, [bufOn.toString('base64'), bufOff.toString('base64'), info.box]);
-  return { found: info.found, vis: info.vis, op: info.op, box: info.box, diffPx, pixelVisible: diffPx > 400 };
+      return n;
+    };
+    return {
+      diffPx: countRect(d1, d2, box),
+      paintedBbossPx: countRect(d3, d4, bbossR),
+      paintedSkillsPx: countRect(d1, d2, skillsR),
+    };
+  }, [bufOn.toString('base64'), bufOff.toString('base64'), bufOnNoUi.toString('base64'), bufOffNoUi.toString('base64'), info.box, info.bbossR, info.skillsR]);
+  return { found: info.found, vis: info.vis, op: info.op, box: info.box, ...px, pixelVisible: px.diffPx > 400 };
 }
 
 async function runSingle(race, stage, W, H, tag, lvl = 65) {
   const b = await launchBrowser();
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const page = await ctx.newPage();
-  const { kur, err } = await setupPlayer(page, race, lvl);
+  const { kur, err, err404 } = await setupPlayer(page, race, lvl);
   const stRes = await startStage(page, stage);
   const t0 = Date.now();
   const snaps = [];
-  let maxOverlapMs = 0;
   for (const t of [1.5, 2.2, 2.6, 3.8]) {
     const w = t * 1000 - (Date.now() - t0);
     if (w > 0) await page.waitForTimeout(w);
     const sc = await inspectScene(page);
-    if (sc.bopenBosscardOverlap) maxOverlapMs += 400;
     const fname = `${tag}_t${String(t).replace('.', '_')}.png`;
     if (t === 2.2 || t === 3.8) await page.screenshot({ path: path.join(OUT_DIR, fname) });
     snaps.push({ t, ...sc });
@@ -292,19 +334,21 @@ async function runSingle(race, stage, W, H, tag, lvl = 65) {
   const bossVis = stage.endsWith('-25') || ['2-15', '2-20', '3-5', '3-10', '3-15', '3-20', '4-5', '4-10', '4-15', '4-20'].includes(stage)
     ? await checkBossPixelVisibility(page) : null;
   await b.close();
-  const out = { tag, race, stage, W, H, SAYFA, kur, stRes, err, bossVis, snaps };
+  const out = { tag, race, stage, W, H, SAYFA, kur, stRes, err, err404, bossVis, snaps };
   fs.writeFileSync(path.join(OUT_DIR, `${tag}.json`), JSON.stringify(out, null, 2));
   const last = snaps.at(-1);
   const hero = last.units.find(u => u.kind === 'hero');
   const boss = last.units.find(u => u.kind === 'boss');
+  const mobs = last.units.filter(u => u.kind === 'mob');
   console.log(JSON.stringify({
     tag, stage, vp: `${W}x${H}`, zemin: last.zemin, R: last.backdropR,
-    heroHPct: hero?.bbox.hPct, bossHPct: boss?.bbox.hPct,
+    heroHPct: hero?.bbox.hPct, mobHPcts: mobs.map(m => m.bbox.hPct), bossHPct: boss?.bbox.hPct,
     bossDistProj: boss?.distProj, bossInFront: boss?.inFrontOfBackdrop,
     bossPixelVis: bossVis?.pixelVisible, bossDiffPx: bossVis?.diffPx,
-    hudOverlaps: last.hudOverlaps, uiOverlaps: last.uiOverlaps.length,
-    bopenBosscardOverlap: snaps.some(s => s.bopenBosscardOverlap),
-    errCount: err.length,
+    paintedBbossPx: bossVis?.paintedBbossPx, paintedSkillsPx: bossVis?.paintedSkillsPx,
+    bossEscortOverlapPct: last.bossEscortOverlapPct,
+    hudOverlaps: last.hudOverlaps, uiOverlaps: last.uiOverlaps,
+    err404,
   }));
   return out;
 }
@@ -313,7 +357,7 @@ async function runO7O8(race, W, H, tag) {
   const b = await launchBrowser();
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const page = await ctx.newPage();
-  const { kur, err } = await setupPlayer(page, race, 25);
+  const { kur, err, err404 } = await setupPlayer(page, race, 25);
   await startStage(page, '1-3');
   const t0 = Date.now();
   const timeline = [];
@@ -338,28 +382,27 @@ async function runO7O8(race, W, H, tag) {
   }
   await b.close();
   const gizli = iz.filter(x => x.gizli && !x.sonuc);
-  const out = { tag, race, stage: '1-3', W, H, SAYFA, kur, err, timeline, btgtGizliSayisi: gizli.length, btgtGizliIlk: gizli.slice(0, 5), sonuc: iz.at(-1) };
+  const out = { tag, race, stage: '1-3', W, H, SAYFA, kur, err, err404, timeline, btgtGizliSayisi: gizli.length, btgtGizliIlk: gizli.slice(0, 5), sonuc: iz.at(-1) };
   fs.writeFileSync(path.join(OUT_DIR, `${tag}.json`), JSON.stringify(out, null, 2));
-  console.log(JSON.stringify({ tag, stage: '1-3', btgtGizliSayisi: gizli.length, timeline, errCount: err.length }));
+  console.log(JSON.stringify({ tag, stage: '1-3', btgtGizliSayisi: gizli.length, timeline, err404 }));
   return out;
 }
 
-async function runBossSweep(race, W, H) {
-  const BOSS_STAGES = ['1-25', '2-15', '2-20', '2-25', '3-5', '3-10', '3-15', '3-20', '3-25', '4-5', '4-10', '4-15', '4-20', '4-25'];
+async function runBossSweep(race, W, H, stagesArg = null) {
+  const BOSS_STAGES = stagesArg ? stagesArg.split(',') : ['1-25', '2-15', '2-20', '2-25', '3-5', '3-10', '3-15', '3-20', '3-25', '4-5', '4-10', '4-15', '4-20', '4-25'];
   const b = await launchBrowser();
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, serviceWorkers: 'block' });
   const page = await ctx.newPage();
-  const { kur, err } = await setupPlayer(page, race, 65);
+  const { kur, err, err404 } = await setupPlayer(page, race, 65);
   const results = [];
   for (const st of BOSS_STAGES) {
-    // Exit any active battle cleanly before starting next stage
     await page.evaluate(async () => {
       const C = await import('/js/ui-core.js');
       try { await C.ACT.hub(); } catch {}
     });
     await page.waitForTimeout(400);
     await startStage(page, st);
-    await page.waitForTimeout(3600);
+    await page.waitForTimeout(5000);
     const sc = await inspectScene(page);
     const bossVis = await checkBossPixelVisibility(page);
     await page.screenshot({ path: path.join(OUT_DIR, `boss_${st}_${race}_${W}x${H}.png`) });
@@ -370,11 +413,12 @@ async function runBossSweep(race, W, H) {
       bossPos: boss?.pos, bossDistProj: boss?.distProj, bossInFront: boss?.inFrontOfBackdrop,
       bossHPct: boss?.bbox.hPct, heroHPct: hero?.bbox.hPct,
       bossPixelVis: bossVis.pixelVisible, bossDiffPx: bossVis.diffPx,
-      bossClipped: boss?.clipped, hudOverlaps: sc.hudOverlaps, uiOverlaps: sc.uiOverlaps.length,
+      paintedBbossPx: bossVis.paintedBbossPx, paintedSkillsPx: bossVis.paintedSkillsPx,
+      bossEscortOverlapPct: sc.bossEscortOverlapPct,
+      bossClipped: boss?.clipped, hudOverlaps: sc.hudOverlaps, uiOverlaps: sc.uiOverlaps,
     };
     results.push(row);
     console.log(JSON.stringify(row));
-    // Retreat / hub
     await page.evaluate(async () => {
       const C = await import('/js/ui-core.js');
       try { const ret = document.querySelector('[data-a="retreat"]'); if (ret) ret.click(); } catch {}
@@ -383,7 +427,7 @@ async function runBossSweep(race, W, H) {
     await page.waitForTimeout(300);
   }
   await b.close();
-  fs.writeFileSync(path.join(OUT_DIR, `boss_sweep_${race}_${W}x${H}.json`), JSON.stringify({ race, W, H, SAYFA, kur, err, results }, null, 2));
+  fs.writeFileSync(path.join(OUT_DIR, `boss_sweep_${race}_${W}x${H}.json`), JSON.stringify({ race, W, H, SAYFA, kur, err, err404, results }, null, 2));
 }
 
 async function runBopenBosscard(race, stage, W, H, tag) {
@@ -450,8 +494,8 @@ if (MODE === 'single') {
   const [, , race = 'sancak', W = '880', H = '406', tag = 'o7_o8'] = ARGS;
   await runO7O8(race, +W, +H, tag);
 } else if (MODE === 'boss_sweep') {
-  const [, , race = 'sancak', W = '880', H = '406'] = ARGS;
-  await runBossSweep(race, +W, +H);
+  const [, , race = 'sancak', W = '880', H = '406', stagesArg = null] = ARGS;
+  await runBossSweep(race, +W, +H, stagesArg);
 } else if (MODE === 'bopen_bosscard') {
   const [, , race = 'sancak', stage = '1-25', W = '880', H = '406', tag = 'bopen_bc'] = ARGS;
   await runBopenBosscard(race, stage, +W, +H, tag);
