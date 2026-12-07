@@ -101,21 +101,27 @@ const FORM = {
 }; // 22 Kas: yandan 3/4 (parti solda, düşman sağda)
 // O-5/O-6/O-10: yalnız çizim/konum sabitleri (mekanik, hasar, sıra ve süre değişmez)
 export const DD_SAVAS_GORUNUM = {
-  birimOlcek: 1.40,
-  mobOlcek: 1.56,
-  bossOlcek: 1.16,
-  bossX: -1.8,
-  bossZ: 5.1,
-  formYay: 1.12,
+  birimOlcek: 1.56,
+  mobOlcek: 1.76,
+  bossOlcek: 1.15,
+  bossX: -1.4,
+  bossZ: 7.0,
+  formYay: 1.18,
 };
 if (typeof window !== 'undefined') window.DD_SAVAS_GORUNUM = DD_SAVAS_GORUNUM;
+// O-5: boss dalgasında yardımcı yaratıklar bossun ön-solunda kademelenir (boss ile örtüşmez)
+const BOSS_ESCORT = {
+  1: [[2.20, 2.50]],
+  2: [[2.85, 1.85], [0.45, 3.65]],
+};
 // Birimin sahadaki yeri (yalnız konum; place ve kameranın ilk dalga kestirimi kullanır)
-function spot(u, n, idx = u.slot) {
+function spot(u, n, idx = u.slot, hasBoss = false) {
   const big = u.boss && u.side !== 'A', mon = !!u.mon;
-  const F = FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, view.w / view.h / 2.17);
-  const yay = n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
+  const EF = hasBoss && !big && u.side !== 'A' ? BOSS_ESCORT[n] : null;
+  const F = EF || FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, view.w / view.h / 2.17);
+  const yay = !EF && n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
   const bx = F ? F[0][0] + (F[i][0] - F[0][0]) * yay : ((n - 1) / 2 - i) * 1.4 * yay;
-  const bz = F ? F[0][1] + (F[i][1] - F[0][1]) * yay : 3.4;
+  const bz = F ? (F[0][1] + (F[i][1] - F[0][1]) * yay) * (hasBoss && !EF && !big && u.side !== 'A' ? 0.78 : 1) : 3.4;
   const x = mon ? -4.6 : big ? DD_SAVAS_GORUNUM.bossX : bx;
   const z = mon ? 0 : (u.side === 'A' ? 1 : -1) * (big ? DD_SAVAS_GORUNUM.bossZ : bz) * kz;
   return { x, z };
@@ -157,17 +163,31 @@ function hudAyir(list) {
   list.sort((p, q) => q.py - p.py);
   const yer = [];
   if (++engelN % 30 === 1) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null; }
+  const cak = (px, hw, y, hh, b) => Math.abs(b.px - px) < (b.hw + hw) / 2 + 4 && y > b.y - b.hh - 7 && y - hh < b.y + 7;
+  const eng = (px, hw, y, hh) => engel && Math.abs(px - (engel.left + engel.right) / 2) < engel.width / 2 + hw / 2 && y - hh < engel.bottom + 2 && y > engel.top - 2;
   for (const a of list) {
     if (!a.hw || ++a.hudOlc % 90 === 0) { a.hw = a.hud.offsetWidth || 90; a.hh = a.hud.offsetHeight || 20; a.hudOlc = a.hudOlc || 1; } // ölçü ara sıra (yerleşim zorlamasın)
     let y = a.py;
-    for (let n = 0; n < 6; n++) {
+    for (let n = 0; n < 8; n++) {
       // P33 (Gemini N5-01): komşu can çubukları arasında en az 7 px dikey boşluk (önce 2–3 px idi)
-      const c = yer.find(b => Math.abs(b.px - a.px) < (b.hw + a.hw) / 2 + 4 && y > b.y - b.hh - 7 && y - a.hh < b.y + 7);
+      const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
       if (!c) break;
       y = c.y - c.hh - 8;
     }
     y = Math.max(a.hh + 4, y);
-    if (engel && Math.abs(a.px - (engel.left + engel.right) / 2) < engel.width / 2 + a.hw / 2 && y - a.hh < engel.bottom + 2 && y > engel.top - 2) y = engel.bottom + a.hh + 4;
+    if (eng(a.px, a.hw, y, a.hh)) {
+      y = engel.bottom + a.hh + 4;
+      for (let n = 0; n < 8; n++) {
+        const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
+        if (!c) break;
+        y = c.y + a.hh + 8;
+      }
+    }
+    for (let n = 0; n < 8; n++) {
+      const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
+      if (!c) break;
+      y = c.y + a.hh + 8;
+    }
     a.y = y; yer.push(a);
   }
 }
@@ -254,14 +274,14 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const actors = new Map(); // birim kimliği → sahne aktörü
   const byId = id => actors.get(id);
 
-  function place(u, n, idx = u.slot) {
+  function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
     // 22 Kas (kullanıcının savaş referansı): YANDAN 3/4 görünüş. Kamera +x yanında; parti solda (z>0) sağa, düşman sağda (z<0) sola bakar.
     // Sıra (slot 0 = öndeki) kameraya en yakın; birimler önlü arkalı kademeli dizilir, yüzleri biraz kameraya döner.
     // Konumlar 880×406 telefonda ekrandaki hedef ayak noktalarından geri hesaplandı (referans: önde büyük, arkada küçük, kademeli);
     // dar ekranda (tablet, masaüstü) yanal açıklık ekran oranına göre daraltılır ki iki hat da kadrajda kalsın.
-    const { x, z } = spot(u, n, idx);
+    const { x, z } = spot(u, n, idx, hasBoss);
     const face = u.side === 'A' ? Math.PI - 0.55 : 0.55;
     const lk = mon ? { look: u.look || { kind: 'monument' }, model: {} } : unitLook(u);
     const olc = DD_SAVAS_GORUNUM.birimOlcek, molc = DD_SAVAS_GORUNUM.mobOlcek;
@@ -289,19 +309,19 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   // 22 Kas: kamera açılışı. İlk dalganın yerleri önceden kestirilir (düşmanlar henüz sahnede değil); taban kadraj
   // arka plan resminin projektörü olur (resim bu bakıştan birebir görünür).
   {
-    const pred = [], w0 = (setup.waves?.[0] || []).filter(u => u.side !== 'A'), rest = w0.filter(u => !u.boss);
+    const pred = [], w0 = (setup.waves?.[0] || []).filter(u => u.side !== 'A'), rest = w0.filter(u => !u.boss), w0Boss = w0.some(u => u.boss);
     const olc = DD_SAVAS_GORUNUM.birimOlcek, molc = DD_SAVAS_GORUNUM.mobOlcek;
     w0.forEach(u => {
-      const n = u.boss ? 1 : rest.length, { x, z } = spot({ ...u, side: 'B' }, n, u.boss ? 0 : rest.indexOf(u));
+      const n = u.boss ? 1 : rest.length, { x, z } = spot({ ...u, side: 'B' }, n, u.boss ? 0 : rest.indexOf(u), w0Boss);
       const b2 = !u.mon && b2dOf({ ...u, model: {} });
       let k, h;
       if (b2 && !b2.hero) {
         k = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
-        h = (u.boss ? 4.2 * 0.78 : 1.2) * k + 0.28 * Math.max(0.8, k * 0.55);
+        h = (u.boss ? 4.2 * 0.88 : 1.2) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.22 * Math.max(0.8, k * 0.45));
       } else {
         const M = MOBS[u.mob]?.look || {};
         k = Math.min(u.boss ? 1.9 * olc : 3 * olc, (M.scale || 1) * SCALE_MOB * molc * (u.boss ? 1.3 : 1));
-        h = 1.9 * k + 0.28 * Math.max(0.8, k * 0.55);
+        h = 1.9 * k + 0.22 * Math.max(0.8, k * 0.45);
       }
       const hw = 0.55 * Math.max(0.8, k);
       for (const y of [0, h]) for (const d of [-hw, hw]) pred.push(Object.assign(new THREE.Vector3(x + d * 0.6, y, z + d), { side: 'B' }));
@@ -311,10 +331,10 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     let maxD = 0;
     for (const a of actors.values()) maxD = Math.max(maxD, Math.hypot(a.home.x - r.pos.x, a.home.z - r.pos.z));
     for (const wv of setup.waves || []) {
-      const wr = wv.filter(u => u.side !== 'A' && !u.boss);
+      const wr = wv.filter(u => u.side !== 'A' && !u.boss), wb = wv.some(u => u.side !== 'A' && u.boss);
       for (const u of wv) {
         if (u.side === 'A') continue;
-        const { x, z } = spot({ ...u, side: 'B' }, u.boss ? 1 : wr.length, u.boss ? 0 : wr.indexOf(u));
+        const { x, z } = spot({ ...u, side: 'B' }, u.boss ? 1 : wr.length, u.boss ? 0 : wr.indexOf(u), wb);
         maxD = Math.max(maxD, Math.hypot(x - r.pos.x, z - r.pos.z));
       }
     }
@@ -767,8 +787,8 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
           fx(EVENT_FX.restore, a.char); syncStatus(a);
         }
         const us = ev.ids.map(id => battle.get(id));
-        const rest = us.filter(u => !u.boss); // boss ayrı yerde; kalanlar kendi sayılarına göre dizilir
-        const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u)); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
+        const rest = us.filter(u => !u.boss), hasBoss = us.some(u => u.boss); // boss ayrı yerde; yardımcılar ön-solunda dizilir
+        const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u), hasBoss); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
         for (const h of eskiHud) h.remove();
         KAM.settle(true); // 22 Kas: yeni dalga → kadraj yeniden kurulur
         setTitle(); renderOrder();
