@@ -41,3 +41,10 @@ Sabit Batu SHA 30b462a:
 ## 5. Kapanış durumu
 
 Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik GPT güncel talimatı henüz gönderim teyidi yok. Holdout pin/seed geçişi gerçek teslim/muhafız kapsamı bekler. Aktif Batu dalına yazılmadı. Yeni savaş koşusu ve nihai PASS yok. Teknik REV04 geçişi tamamlanmış değildir.
+
+## 6. Etkin girdi koruma yaması — kaynak teslimi
+
+- Yama: [rev04_destek/b2_girdi_esitligi_rev04.patch](rev04_destek/b2_girdi_esitligi_rev04.patch), 4.633 bayt. SHA-256 4fe293a4ce92b5473529e6e4ca10599d1e099f5d2bc1e1b547bcf8df069f9759; Git blob 262739b37ee601c026b842751b1893d2b1637eee (yerel/uzak eşit).
+- Taban özgün Git blob 5b288e00f9ecff7c7b6c1a088eaebb107968ac06; yama sonucu 9efea3d2f1189121621647b80c786bdeec70ba39. Yerel birebir kaynak kopyasında git apply --check, git apply ve sonuç karşılaştırması başarılı.
+- Sentetik 15/15: eksiksiz manifest üretimi/eşitlik; eksik zorunlu dosya; değişen kaynak; boş/eksik dizin; eski şema; null hash; eksik/fazla anahtar; yanlış sayaç; geçersiz hash; tekrar anahtar; bozuk JSON; simgesel bağlantı dosyası. Yeni 2 JSON, doğrulayıcı testleri, doğrulayıcının kendisi ve üç zorunlu fikstür açık listede. Şema v2; eski v1 tarihsel kalır. Eksik aynı girdi iki tarafta da bulunmasa bile geçmez.
+- Yama henüz canlı araçta veya Batu dalında uygulanmadı; sentetik test gerçek birleşik aday kabulü değildir. Neon'un yeni yardımcı kaynakları, gerçek tüm bağımlılık listesi ve holdout yeni pin/seed sözleşmesi teslimden sonra eklenir; eski pin ve gizli taahhüt korunur. Bu kaynak teslimi tek entegratörün birleştirme işine yöneliktir, yeni bağımsız geliştirme görevi değildir.
