@@ -1,5 +1,7 @@
 # Korant Online V51 — B Takımı ŞERHLİ B6-Ara Devir Belgesi
 
+> **Fable başlangıcı:** Önce [FABLE_DEVIR_BASLA.md](FABLE_DEVIR_BASLA.md) ve bu belgenin son §13 ekini oku. Eski bölüm ve hedefler tarihsel kayıttır; güncel talimat üstün gelir.
+
 - **Tarih:** 2026-12-08
 - **Dal:** `team-b/batu-devam`
 - **Belgenin dayandığı HEAD:** `4715467` (B3 Tur 12 düzeltmeleri)
@@ -454,3 +456,7 @@ Not: `BK/B6_KAPANIS_MATRISI.md` içindeki eski Fable Yapıtı (`cb5b8f1` dönemi
 6. Opus `b2d0876` itibarıyla T1 tam ölçümü in_progress; sonuç ve gerçek teslim SHA'sını al, acele PASS ilan etme. GPT Köz/H1/ekonomi teknik teslimi `f318e7e` korunur. B0/B1 yeniden açılmaz; S1 yeni geliştirme kapalı, H1/XP/Köz eğrileri yeniden kalibre edilmez. Muhafız seed ve bağımsız kabul kuralları değişmez. Mevcut çalışma planını ve görev sıralamasını koru, ara onay isteme. Gerçek eksik/teknik kusur ve zorunlu doğrulamaları tamamla; aynı işi kör tekrarlama.
 
 Bu ek yalnız koordinasyon/devirdir, ürün değişikliği veya tamamlanmış test değildir. Tarihsel teslim raporu yukarıda aynen korunmuştur.
+
+### 13.1. Drive erişimi olmayan ortam için depo içi kaynak
+
+**Drive bağımlılığı kaldırıldı:** Onaylı harita, bu dalda `docs/B_KOORDINASYON/varlik_devir/VAHRAN_DIYAR_HARITASI_ONAYLI.webp` olarak hazırdır. 2336×1752 RGBA, WebP kalite 90, 1.003.114 bayt; SHA-256 `f215dfe22cd2f104635e043b18654deb23564d9472277879c641ad54b0c9759b`, Git blob `0163a55d38a0a23f6d4d87380c68a15bb1d3b5b8`. Özgün PNG'nin SHA-256'sı yukarıdaki kayıtta, kaynak arşivi Drive'dadır; üretim uygulaması için Drive erişimi gerekmez. Dosyayı hash doğrulayıp mevcut `oyun-son/sahneler/diyar_haritasi.webp` yerine entegre et; tasarım değişmez. Bu dosya dokümantasyon varlığıdır, şu anda oyun paketinde değildir.
