@@ -11,7 +11,7 @@
 //   Solo şifa çarpanları motordakiyle aynı sabitlerdir (battle.js defSoloHealMult, v ≥ 55); bu dosya onları DEĞİŞTİRMEZ, yalnız okur.
 import { SKILLS } from './skills.js';
 
-export const KIT_SURUMLERI = [1, 2, 3];
+export const KIT_SURUMLERI = [1, 2];
 export const KIT_URUN = 1; // ürün botunun kullandığı sürüm (07.12.2026 Ö2 kararı: v2 → v1 kontrollü dönüş, r2829_v2/../o2/O2_OLCUM.md; v2 kodu replay/kayıt izi için korunur) (eski kayıtlar etkilenmez: kayıtlı savaş kurulumu birimin tam yetenek listesini taşır)
 export const SENARYO = Object.freeze({ eksik: 0.10, islevsiz: 0.02, sifaTavan: Object.freeze({ control: 2, other: 1 }),
   saldiriAsgari: Object.freeze({ control: 2, other: 3 }) });
@@ -38,7 +38,6 @@ export function duelKit(acik, ctl, surum, kahraman, n = 5) {
   if (!KIT_SURUMLERI.includes(surum)) throw new RangeError(`kit-surum ${surum}`);
   const v1 = s => v1Puan(s, ctl);
   if (surum === 1 || !RAHIP.has(kahraman?.yol)) return sirala([...acik], v1).slice(0, n).map(x => x.id);
-  if (surum === 3) return v3Kit(acik, ctl, kahraman, n);
   const prof = ctl ? 'control' : 'other', can = Math.max(1, kahraman.maxHp || 1), hp = 1 + (kahraman.healPct || 0);
   const sifaPayi = s => s.fx.filter(f => f.k === 'heal').reduce((a, f) => a + (f.flat || 0) + (f.pct || 0) * can, 0) * soloSifaCarpani(kahraman.yol, s) * hp / can;
   const etkin = s => { const p = sifaPayi(s); return p < SENARYO.islevsiz ? 0 : Math.min(p, SENARYO.eksik) / SENARYO.eksik; };
@@ -56,21 +55,5 @@ export function duelKit(acik, ctl, surum, kahraman, n = 5) {
   }
   for (const s of sirala([...acik], v1)) if (kit.length < n && !kit.includes(s) && !(duzSifa(s) && (etkin(s) === 0 || sifa >= SENARYO.sifaTavan[prof]))) kit.push(s);
   return sirala(kit, puan).map(x => x.id);
-}
-// v3 (REV04 R29, 08.12.2026): v1 ile BİREBİR aynı; tek istisna — rahip (otaci/bozan) KONTROL kitinde hiç doğrudan saldırı (dmg/det) kalmamışsa
-// ve açık yasal saldırı varsa, kitteki en düşük etkin şifalı düz şifa yeteneği v1 sırasındaki en iyi saldırıyla değiştirilir.
-// Kusur (ölçüldü, REV04 T1 548000000): v1 şifayı büyüklüğünden bağımsız sabit puanladığından otaci kontrol kiti Sv54–65'te 5 düz şifa,
-// 0 saldırı olur (ikisi azami canın %2'si altında); kurulum rakibe hasar veremez → Sv65 standard4 otaci–alaz %0,5 (mutlak duvar).
-// Kapsam: v1 kiti ≥1 saldırı içeren her kurulum değişmez (statik tarama: yalnız otaci:kontrol Sv54–65). Fren imzası (q, silah, c) kitten
-// bağımsızdır; tablo, cap, ww, güçlendirme yasağı DEĞİŞMEZ. Etkin şifa payı v2 ile aynı sabit senaryodan okunur (savaş durumu değil).
-function v3Kit(acik, ctl, kahraman, n) {
-  const v1 = s => v1Puan(s, ctl), kit = sirala([...acik], v1).slice(0, n);
-  if (!ctl || kit.some(saldiri)) return kit.map(x => x.id);
-  const aday = sirala(acik.filter(s => saldiri(s) && !kit.includes(s)), v1)[0];
-  const sifalar = kit.filter(duzSifa); if (!aday || !sifalar.length) return kit.map(x => x.id);
-  const can = Math.max(1, kahraman?.maxHp || 1), hp = 1 + (kahraman?.healPct || 0);
-  const pay = s => s.fx.filter(f => f.k === 'heal').reduce((a, f) => a + (f.flat || 0) + (f.pct || 0) * can, 0) * soloSifaCarpani(kahraman?.yol, s) * hp / can;
-  const cik = sifalar.reduce((a, s) => (pay(s) < pay(a) || (pay(s) === pay(a) && s.id.localeCompare(a.id) > 0) ? s : a));
-  return sirala(kit.map(s => (s === cik ? aday : s)), v1).map(x => x.id);
 }
 export const skillObjs = ids => ids.map(k => SKILLS[k]).filter(Boolean);
