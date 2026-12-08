@@ -5,7 +5,7 @@ Bu kayıt yeni bir görev/faz/ara onay kapısı değildir. [Onaylı özgün REV0
 ## 1. Sahiplik ve mevcut kanıt
 
 - Kullanıcı Neon'a REV04 geçiş talimatını gönderdiğini doğruladı. Neon V4'te 272.832 gerçek savaş bildirdi; ham dosyaları koordinatör henüz almadı. 15/15 manifest, 28 sentetik + 8008 JS doğrulama ve eski tohum kayıtları beyanı korunur. NT10/0-ihlal eski koşulara devam edilmez. Boran L37 yarım deney yaması ve çift alan otomatik ürüne alınmaz; eski ham kanıt saklanır. Neon: NT40 katman-ayrı tek deterministik min-regret, KS1, ham hassasiyet/küme SE, R28 ilk hamle, hedefli gerçek kusurlar; en fazla iki hedefli ve iki tam geliştirici koşusu sınırı. İzole destek, kendi katkısına bağımsız kabul yok. Gönderim var, yeni teslim veya PASS henüz yok.
-- Ayrı GPT teknik desteği Köz/H1/ekonomi kapsamında sürer; S1 yeni boss geliştirmesi iptal. Aynı kod işi iki geliştiriciye verilmez. Bu kayıt ayrı teknik sohbete mesajın fiilen gönderildiği iddiası değildir.
+- Ayrı GPT teknik desteği Köz/H1/ekonomi kapsamında sürer; S1 yeni boss geliştirmesi iptal. Aynı kod işi iki geliştiriciye verilmez. Kullanıcı ayrı Köz/S1/H1/ekonomi GPT'sine REV04 uyarlama talimatını gönderdiğini doğruladı. Teslim ve teknik doğrulama henüz teyit edilmedi.
 - Batu son doğrulanan kaynak/devir dalı 30b462ad5be6f6cdcb03c07b0a1c8bb75cf1874a; mevcut görev grafik, açık iş kaydı, özel şerhli B6-Ara Yapıt. Yeni mekanik görev yok. Main/A/Opus korunur; Batu tek ürün entegratörü. Özel canlı Yapıt erişimi henüz teyit edilmemiştir.
 
 ## 2. Köz/H1/ekonomi — mevcut sayıların yeniden sınıflandırılması
@@ -40,7 +40,7 @@ Sabit Batu SHA 30b462a:
 
 ## 5. Kapanış durumu
 
-Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik GPT güncel talimatı henüz gönderim teyidi yok. Holdout pin/seed geçişi gerçek teslim/muhafız kapsamı bekler. Aktif Batu dalına yazılmadı. Yeni savaş koşusu ve nihai PASS yok. Teknik REV04 geçişi tamamlanmış değildir.
+Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik GPT güncel REV04 talimatı kullanıcı tarafından gönderildi; teslim bekleniyor. Holdout pin/seed geçişi gerçek teslim/muhafız kapsamı bekler. Aktif Batu dalına yazılmadı. Yeni savaş koşusu ve nihai PASS yok. Teknik REV04 geçişi tamamlanmış değildir.
 
 ## 6. Etkin girdi koruma yaması — kaynak teslimi
 
@@ -53,4 +53,15 @@ Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik
 
 - Etkin girdi yamasının 15 senaryolu test kaynağı: [test_b2_girdi_esitligi_rev04.py](rev04_destek/test_b2_girdi_esitligi_rev04.py); Git blob cc4a43bca7c457420e830920edc9ae230bcde2ff. Yerel test 15/15, GitHub blob eşit. İzole ağaçta yama uygulandıktan sonra `python3 docs/B_KOORDINASYON/rev04_destek/test_b2_girdi_esitligi_rev04.py tools/kabul/b2_girdi_esitligi.py` ile çalıştırılır. Gerçek ürün koşusu değildir.
 - Merkezi KS1 ve R29 v2 JSON tanımlarında 17/17 yapı ve karar tutarlılığı kontrolü geçti: kapsam, sayım, mutlak bant, yoğunluk, rol sınırları, örneklem, seçici, H1/Köz/XP, fren değişmezleri ve tekrar yasağı. Bu kontrol gerçek çalışan KS1 doğrulayıcı veya savaş sonucu değildir. Yeni teknik teslim, tam bağımlılık taraması ve muhafızın dondurması beklenir.
-- Ayrı Köz/S1/H1 GPT'ye güncel talimat aktarımı henüz teyitli değil. Eski S1 deneyine devam edilmez; §3 aynı görev içindeki REV04 uyarlamasıdır.
+- Ayrı Köz/S1/H1 GPT'ye güncel talimat aktarımı kullanıcı tarafından teyit edildi. Eski S1 deneyine devam edilmez; §3 aynı görev içindeki REV04 uyarlamasıdır.
+
+## 8. Güncel Batu devir taslağı ve Tur 12 — salt okunur denetim
+
+- Kaynak: `team-b/batu-devam @ 30b462ad5be6f6cdcb03c07b0a1c8bb75cf1874a`. Önceki devir kesiti 1166818'den 3 commit ileride; 18 dosya değişmiş. Mevcut dal incelendi, yazılmadı. Yeni B6_ARA_DEVIR_SERHLI.md (blob 39151dda2936aaae847c433582824b9787d06761) tarihsel taslaktır; §3.2 sonuç yer tutucusu boş, §2/5 eski Opus/S1/1,15 ve 0-ihlal kuralına atıflar içerir. Bu atıflar yürürlükteki REV04 kararıyla değiştirilmiştir; özgün Batu belgesi/kanıtı değiştirilmez. Opus yeniden açılmaz, S1 yeni deney yok.
+- `docs/B_KOORDINASYON/kanit_fable/b3/tur12_puan.json` (blob 1e98ee191e45ee57d8bed953d3e4b852c555e1d0): 108 farklı ekran kaydı, ortalama 88,1388888889, 98/108 ≥85, 10/108 <85, minimum 82, kaydedilen zorunlu ret 0. 48 kayıt Tur12, 60 kayıt Tur11'den devralınmış. Sonuç geliştirici puanlarının aritmetik yeniden özeti; bağımsız görsel puanlama yapılmadı. Önceki Tur11 77/108, 2 ret. Gelişme +21 ekran. B3 açık, 85 altı ekranlar: Klan_Obasi_HUD_Kragmir 84; Kristal_Nobeti_Elentha 82; Kristal_Nobeti_Kragmir 84; Premium_Elentha 83; Premium_Kragmir 84; Savas_Oncesi_VS_Elentha 84; Savas_Oncesi_VS_Kragmir 84; Tas_Yemini_Kragmir 84; Yetenekler_Agac_Elentha 82; Yetenekler_Agac_Kragmir 83.
+- `tur12_olcum_ozet.md` (blob 1b7ce5c305c709b5088ed2e4456cc42e740c4551): 440 ölçüm, TR/EN 220'şer, iki halk ve 880×406/667×375, bildirilen ihlal 0, ölçüm hatası 0. Ölçüm kodunun <43,5 px ihlal tanımı raporda açık; bunu 44px bağlayıcı hedefin bütün görünümlerde bağımsız ispatı sayma. 412×915, 17 doğru durum, 21 tarihsel çekim, 115 ses/animasyon ve 32 kapanış taslakta açık. Tur12'de 108 kayıt olması diğer kapsamın kapandığı anlamına gelmez.
+- B6-Ara devir belgesi §2/§7: B4 prova FAIL, B5 başlamamış, B6-Ara Yapıt üretilmemiş olarak kayıtlı. Sonraki yerel çalışmalar ve gerçek özel Yapıt bağlantısı GitHub'dan doğrulanamaz. Batu'nun grafik ve şerhli özel teslim görevi aynen sürer; yeni mekanik görevi verilmez. Güncel devirde REV04 üstünlüğü ve iki izole teknik destek sonucu esas alınır.
+
+## 9. Birleşik teslim öncesi mevcut bağımlılıklar
+
+Neon ve Köz teknik GPT'ye REV04 talimatı gönderildi (kullanıcı teyidi). Yeni görev yok. İki teslimin gerçek SHA/manifesti, kaynak ve test kapsamı doğrulanmadan final kabul iddiası yok. Neon R28/R29 seçici+KS1 ve Köz GPT K1/K2+ekonomi araçları farklı kaynak alanlarıdır; ortak KS1 tanımı integration üzerindeki onaylı blob olarak korunur. Birleşimde aynı kaynak/manifest/çağıran değişirse üç yönlü fark incelemesi; koordinatörün hazırladığı girdi yaması tek entegratör tarafından uygulanır. Holdout pinleri gerçek yeni koşucu ve yardımcı dosyaları, seed kayıtları ve muhafız kapsam kararı sonrası dondurulur; gizli seed kullanılmaz. Tek aday/tek koşu kuralı ile iki tam geliştirici doğrulaması sınırı korunur. Başarılı eski işler tekrar edilmez. Bu koordinasyon kaydı yeni test veya görev paketi değildir.
