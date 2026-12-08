@@ -160,13 +160,25 @@ html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data
   html[data-faction][data-faction][data-faction] #modal .box.pq-box {
     mask-clip: no-clip !important; mask-repeat: repeat !important; animation: b3-kaydir-ipucu linear both !important; animation-timeline: scroll(self y) !important;
   }
-  /* Duyurular/Bildirimler: solmaya ek olarak alt ortada yapışkan altın "▾" (Ansiklopedi listesindeki ipucu gibi); yalnız liste taşarken
-     görünür, sona inince söner (yüksekliği 0: yerleşim değişmez, dokunmayı almaz). */
-  @keyframes b3-t11-ok { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
-  html[data-faction][data-faction][data-faction] #win:is([data-scr="duyuru"], [data-scr="bildirim"]) .frame section#page.page::after {
-    content: '\25BE'; position: sticky; bottom: 0; display: block; height: 0; overflow: visible; margin: 0; pointer-events: none; z-index: 3;
-    text-align: center; font: 700 20px/1 Georgia, serif; color: #f4cf78; text-shadow: 0 0 4px #000, 0 0 8px #000, 0 1px 2px #000; translate: 0 -19px;
-    opacity: 0; animation: b3-t11-ok linear both !important; animation-timeline: scroll(nearest y) !important;
+  /* Duyurular/Bildirimler (B3 T11 düzeltme): (1) solma belirgin — listenin alt 34 px'i tam opaktan neredeyse saydama iner (yarım satır
+     "kesik" değil "devamı var" okunur); (2) "▾" ipucu metnin üstünde değil, pencerenin ALT ÇERÇEVE BANDINDA ortada, küçük koyu hap
+     üstünde (liste dışında; hiçbir metne binmez, dokunmayı almaz). Ok yalnız liste gerçekten taşarken görünür, sona inince söner:
+     sayfanın adlandırılmış kaydırma zaman çizelgesi (--b3t11-ls) pencereye timeline-scope ile açılır; taşmayan listede zaman
+     çizelgesi etkin değildir → ok opaklığı 0 kalır. Yalnız bu iki pencerede tanımlı (başka ekranda ok yok). */
+  @keyframes b3-t11-sol {
+    0%, 96% { -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), rgba(0, 0, 0, .06) 100%); mask-image: linear-gradient(#000 calc(100% - 34px), rgba(0, 0, 0, .06) 100%); }
+    100% { -webkit-mask-image: none; mask-image: none; }
+  }
+  @keyframes b3-t11-ok { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  html[data-faction][data-faction][data-faction][data-faction] #win:is([data-scr="duyuru"], [data-scr="bildirim"]) .frame { timeline-scope: --b3t11-ls; }
+  html[data-faction][data-faction][data-faction][data-faction] #win:is([data-scr="duyuru"], [data-scr="bildirim"]) .frame section#page.page {
+    scroll-timeline: --b3t11-ls y; animation: b3-t11-sol linear both !important; animation-timeline: scroll(self y) !important;
+  }
+  html[data-faction][data-faction][data-faction] #win:is([data-scr="duyuru"], [data-scr="bildirim"]) .frame > .wbody::after {
+    content: '\25BE'; position: absolute; left: 50%; bottom: -17px; translate: -50% 0; z-index: 6; pointer-events: none;
+    padding: 1px 9px 2px; border-radius: 8px; background: rgba(8, 6, 4, .88); box-shadow: 0 0 0 1px rgba(232, 190, 110, .55), 0 1px 4px #000;
+    font: 700 13px/1 Georgia, serif; color: #f4cf78; text-shadow: 0 1px 1px #000;
+    opacity: 0; animation: b3-t11-ok linear both !important; animation-timeline: --b3t11-ls !important;
   }
 }
 
