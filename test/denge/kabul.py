@@ -475,7 +475,7 @@ def summarize(paths, options):
                     summary['seviyeler'][lkey].update(
                         secimler=data['secimler'][lkey],
                         baskinlik=data['baskinlik'][lkey],
-                        **({k: data[k][lkey]} for k in ('pismanlik', 'kararlilik') if k in data and lkey in data[k]),
+                        **{k: data[k][lkey] for k in ('pismanlik', 'kararlilik') if k in data and lkey in data[k]},
                     )
         results[kind] = summary
 
