@@ -83,3 +83,26 @@ Kullanıcı: “Sıcak açılışta 10 soğukta 30 saniye olcak hedef”. Kesin 
 ## 12. Enerji — son kullanıcı kararı (08.12.2026)
 
 Kullanıcı, seviye atlayınca enerjinin artmasının durmasını istedi. Uygulama: seviye atlama nedeniyle verilen +30 enerji bonusunu tamamen kaldır; yalnız tavanla sınırlama değildir. Mevcut normal enerji yenilenmesi ve diğer yetkili enerji kaynakları değiştirilmez. `shared/modes.js` addXp, `shared/content.js` ENERGY yapılandırması, savaş sonucu HUD ve TR/EN rehber/metinleri ile etkilenmiş test beklentileri birlikte incelenir; başka tüketicilere etkisi doğrulanmadan ortak sabit silinmez. Eski kayıtlardaki enerji veya eşya/veri keyfî biçimde azaltılmaz; eski replay ve XP/ekonomi etkisi hedefli olarak doğrulanır. Ürün değişikliği Batu'nun tek entegrasyon sorumluluğundadır; koordinatör ürün dalına yazmaz. Yeni mekanik geliştirme, S1 veya XP eğrisi kalibrasyonu açılmaz. Bu karar yalnız seviye atlama enerji bonusunu değiştirir. Diğer bekleyen ürün kararları henüz onaylanmış sayılmaz.
+
+## 13. Kullanıcının onayladığı kalan ürün kararları ve tek kapanış listesi (08.12.2026)
+
+Kullanıcı önceki önerilerin tümünü onayladı; müzik lisanslarının zaten tamamlandığını bildirdi. Bu ek karar §11–12 ile birlikte önceki çelişen bekleyen kararları aşar. Müzik lisansı için yeni araştırma/üretim görevi açılmaz; mevcut lisans kayıtları korunur. Bu kullanıcı beyanı her ses dosyasının lisans kanıtının bu oturumda bağımsız denetlendiği anlamına gelmez. Limit nedeniyle kayıp riski ayrı geliştirme görevi değildir. Normal teslim/kanıt bütünlüğü korunur.
+
+| Kimlik | Karar ve kapanış kanıtı | Sorumluluk |
+|---|---|---|
+| E-ENERJI | Seviye atlama +30 enerji kaldırılır (§12); diğer enerji kaynakları, kayıtlar ve XP hedefleri korunur; TR/EN UI/rehber ve etkilenmiş ekonomi/replay testleri. | Batu, birleşik ürün aşaması; GPT ekonomi etkisi teknik destek |
+| O-12 | Zafer/yenilgi ezgisi yalnız sunucu/otoriter savaş sonucu doğrulandıktan sonra bir kez çalar. Bandın erken gösterilmesi erken ezgi zorunluluğu değildir; mevcut doğru davranış korunur, çift çalma ve çıkış temizliği hedefli doğrulanır. | Batu |
+| P7A-AL | Çevrimiçi sandık hazır/AL durumu gerçek otoriter ödül hakkına uyar; erken AL yok, çift ödeme yok; yeniden giriş ve zaman sınırı kontrolü. | Batu |
+| P7A-LOCAL | Yerel çıkışta gereksiz ağ isteği ve 501 kaldırılır; gerçek uzak çıkış/kayıt işlevi korunur. | Batu |
+| KADER | KIR metni ve seçim görünürlüğü gerçek durumla düzeltilir; yeni hak/ödül veya mekanik yok. | Batu |
+| K-1/U-1 | Ustalık mevcut ekranı doğru durum ve mobil teknik şartlarla doğrula; yeni ustalık mekaniği yok. | Batu |
+| K-12 | Çevrimiçi oyuncu listesi kapsam dışı; gerçek sohbet korunur, simüle karakterler gerçek oyuncu gibi gösterilmez; TR/EN canlı kontrol. | Batu |
+| EN | Özel isimlerin tutarlılığı, gerçek çeviri kusurları; bayat anahtar raporu tek başına yeni kabul kapısı değildir. | Batu |
+| B3-108 | Her ekran ≥85 ve zorunlu ret 0; geçerli başarılı ekranlar tekrar tasarlanmaz, yalnız etkilenen kanıt yenilenir. 108 takip satırı puan/kanıtla bağlanır. 412×915 hedefli kontrol, 17 doğru durum, 21 tarihsel çekim eşleşmesi ve varlık izlenebilirliği; mevcut uygun kanıt devralınır. | Batu, bağımsız kabul ayrı |
+| AV-115/KAP-32 | 115 A/V ve 32 kapanış kaydını mevcut kanıtla eşleştir; yalnız eksik gerçek işlevi ve doğrulamayı tamamla. Hepsi kusur sayılmaz; açılış müziği korunur. | Batu, P8 katkısız denetçi |
+| B2 | Opus mevcut sınırlı R28/R29 REV04 teknik çalışmasını tamamlar; Neon V4 + GPT araç teslimi korunur. GPT Köz/H1/ekonomi teknik sorumlusu. S1 geliştirmesi kapalı; H1/XP/Köz formülü yeniden kalibre edilmez. Tek entegratör Batu; birleşik etkin girdilerde doğrulama, eksik 6 profil/12 rota, PvE, NI-3, replay ve PG kanıtı. | Opus/GPT teknik destek, Batu entegrasyon |
+| P7-A/B4 | Gerçek Örs işlemi ve ödül, kayıt, çıkış, iki halk kısa prova; B4 üçer ayrı medyan soğuk ≤30 sn/sıcak ≤10 sn, mevcut ağır profil, gerçek ilk oynanabilir an. PASS sonrası gereksiz optimizasyon yok. | Batu |
+| B5 | Gerçek PG RC0 sıfır atlama, 1024 eski replay, iki halk uçtan uca ve 7/7 sandbox, temiz paket/import fail-closed, tazelik, ≤511 yayın dosyası, her ZIP ≤30.000.000 bayt. N1 sabit süre kalıntıları yalnız gerçek ilerleme/durgunluk gereksinimiyle giderilir. Özel Yapıt fiilen erişilebilir olmalı. | Batu |
+| B6/P8–P10 | Mevcut erken şerhli teslim ayrı; birleşik temiz SHA, dört bağımsız denetim katkı çatışması olmadan bölüştürülür, aynı işi kör tekrar yok. P9 gerçek kusur, P9-R hedefli tekrar, P9-D muhafız holdout, P10 final. Zorunlu kapı, güvenlik, kayıt/eşya kaybı, istismar, ilerleme, yayın/harcama sınırları gevşetilmez. | Batu + mevcut bağımsız denetçiler/muhafız |
+
+Kaynak durum: Batu 0dd79b1, Tur14 102/108 ≥85; 4 zorunlu ret (bunların 1'i ≥85); Tur15 düzeltme kaynakları var, yeni kabul henüz teyit edilmedi. Takip CSV'lerinde 115/115, 32/32, 108/108 açık; tamamlanmamış kanıt kaydı, tüm satırların fiilen kusurlu olduğu iddiası değil. Opus f7f25ea mevcut araç çalışması, final PASS değil. §13 karar kaydıdır; ürün kodu/teknik kabul değildir. Batu mevcut grafikleri ve erken teslimi bitirir, sonraki birleşik çalışmada yetki sırasına göre bu tek listeyi kullanır; şimdi yeni paralel görev/pilot/ara onay açılmaz.
