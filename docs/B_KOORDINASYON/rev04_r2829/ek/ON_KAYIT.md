@@ -56,3 +56,21 @@ Yalnız 15 seviyenin satırları değişir (14 `MEYDAN_UZMAN` + Sv65 için 1 `ME
 3. T2 (R28 301001000, R29 548001000; ayrılmış, değişmez) yalnız son hedefli turda dokunulan seviyelerde mutlak ihlal 0 olan adayla
    koşulur. Aksi hâlde T2 koşulmaz ve sonuç FAIL olarak bildirilir.
 4. Tohum, seviye ya da profil sonuca göre değiştirilmez; aynı adayın yeniden ölçümü yapılmaz.
+
+## 5. H3 sonucu (08.12.2026; ham `H3/`, 30/30 RC=0, `HAM_SHA256SUMS`; değerlendirme `H3/degerlendirme.json`, araç `araclar/degerlendir.py`)
+- **R29:** ölçülen 15 seviyede KS1 ihlali **0**. T1'in dokunulmayan 39 seviyesiyle birleşik tanı görünümü: **PASS** (çift mutlak dışı 0,
+  birincil dışı 1/3024; uzmanlık birincil dışı 0/432; makro 0). Altı ihlalin hepsi kalktı: Sv65 otacı `default`'a geçti (otacı–alaz std 66,9 ölçüm);
+  Sv65 nişancı 50,8; Sv34 Boran ve Sv37 Boran bantta; Sv43 ağu–nişancı 37,5; Sv64 sur–boran std 66,5.
+- **R28:** ölçülen seviyelerde **1 yeni ihlal**: Sv17 otacı–alaz std **19,5** (T1 51,0; öngörü 36,5). R29'da aynı seviyede seçim
+  otacı/alaz `default`'a döndü ve aynı hücre **20,1** (duvarın 0,1 içinde).
+- Öngörü–ölçüm: R28 hücre farkı ort. +0,4, sd 3,9; R29 ort. +0,2, sd 5,5 (seçim değişimi dahil) — gürültü düzeyinde. Tek sistematik sapma
+  Sv17 otacı×alaz: alaz `default` sütununun probit eğimi ≈19/ln (SIG≈0,05–0,07), `alt` sütunu ≈10/ln; tek x her ikisini SIG=0,15 ile öngörülemez.
+- T1 ve H3'te iki bağımsız ölçümde de duvara yakın kalan: R28 Sv63 alaz 45,8 / 44,7 (duvar 43); R29 Sv22 ağu–otacı std 72,9 / 74,2.
+
+## 6. Aday A3 ve H4 ön kaydı (H3 sonucundan sonra, H4 sonucu görülmeden)
+- A3 = A2 + yalnız 4 değer (`A3_yama.json`, SHA-256 `727800654275…`): Sv17 otacı–alaz std x düzeltmesi −0,06 → **−0,025** (H3'ün ölçülen iki
+  eğiminden: def/def ≈34, alt/alt ≈72,5, def/alt ≈74, R28 ≈32 beklenir); Sv22 ağu–otacı std x −0,015; Sv63 alaz y +0,015 (iki satır).
+- H4: A3'ün A2'den farklı olduğu seviyeler **17, 22, 63**; R29 548005000 (NT40, N=200), R28 301005000 (N=200); ortam H3 ile aynı.
+  Diğer 12 dokunulan seviyede A3 ≡ A2 (satırlar bayt-aynı) → H3 kanıtı geçerlidir.
+- Karar: H4'te bu üç seviyede mutlak ihlal 0 ise A3 ürün kaynağına uygulanır, son kontroller koşulur ve **T2** (R28 301001000, R29 548001000)
+  A3 ile koşulur. İhlal varsa T2 koşulmaz, sonuç FAIL bildirilir (ek tur hakkı kalmaz).

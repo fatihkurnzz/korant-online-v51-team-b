@@ -1,0 +1,320 @@
+{
+ "r28": {
+  "olculen": {
+   "status": "DIAGNOSTIC_INCOMPLETE",
+   "ihlaller": [
+    [
+     17,
+     "esleme_mutlak_duvar",
+     "otaci-alaz/standard4",
+     19.5
+    ]
+   ],
+   "ks1": {
+    "esleme_toplam": 840,
+    "esleme_birincil_ic": 839,
+    "esleme_birincil_dis": 1,
+    "esleme_mutlak_dis": 1,
+    "esleme_tercih_dis": 42,
+    "esleme_ardisik_ihlal": 0,
+    "uzmanlik_toplam": 120,
+    "uzmanlik_birincil_ic": 119,
+    "uzmanlik_tekil_birincil_dis": 1,
+    "uzmanlik_mutlak_dis": 0,
+    "uzmanlik_ardisik_ihlal": 0,
+    "makro_ihlal": 0
+   }
+  },
+  "birlesik": {
+   "status": "FAIL",
+   "ihlaller": [
+    [
+     17,
+     "esleme_mutlak_duvar",
+     "otaci-alaz/standard4",
+     19.5
+    ]
+   ],
+   "ks1": {
+    "esleme_toplam": 3024,
+    "esleme_birincil_ic": 3023,
+    "esleme_birincil_dis": 1,
+    "esleme_mutlak_dis": 1,
+    "esleme_tercih_dis": 96,
+    "esleme_ardisik_ihlal": 0,
+    "uzmanlik_toplam": 432,
+    "uzmanlik_birincil_ic": 431,
+    "uzmanlik_tekil_birincil_dis": 1,
+    "uzmanlik_mutlak_dis": 0,
+    "uzmanlik_ardisik_ihlal": 0,
+    "makro_ihlal": 0
+   },
+   "makro": {
+    "sur": {
+     "skor": 49.7567791005291,
+     "se": 0.15630907232376756,
+     "ga95": [
+      49.45041894831765,
+      50.063139252740555
+     ],
+     "hedef": [
+      44,
+      54
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "yaran": {
+     "skor": 53.7662037037037,
+     "se": 0.12779615709068412,
+     "ga95": [
+      53.51572783844334,
+      54.016679568964065
+     ],
+     "hedef": [
+      48,
+      58
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "agu": {
+     "skor": 51.988425925925924,
+     "se": 0.14305571450860596,
+     "ga95": [
+      51.708041877706414,
+      52.268809974145434
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "nisanci": {
+     "skor": 50.72933201058201,
+     "se": 0.12404314893169441,
+     "ga95": [
+      50.486211906146956,
+      50.97245211501707
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "otaci": {
+     "skor": 42.89566798941799,
+     "se": 0.0968554931389694,
+     "ga95": [
+      42.70583471116074,
+      43.085501267675234
+     ],
+     "hedef": [
+      37,
+      47
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "bozan": {
+     "skor": 49.25231481481482,
+     "se": 0.11412368445234523,
+     "ga95": [
+      49.028636503505204,
+      49.47599312612443
+     ],
+     "hedef": [
+      43,
+      53
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "alaz": {
+     "skor": 51.117228835978835,
+     "se": 0.1293545181905427,
+     "ga95": [
+      50.86369863908784,
+      51.37075903286983
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "boran": {
+     "skor": 50.49404761904762,
+     "se": 0.1995062363630607,
+     "ga95": [
+      50.103022581084886,
+      50.885072657010355
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    }
+   }
+  }
+ },
+ "r29": {
+  "olculen": {
+   "status": "DIAGNOSTIC_INCOMPLETE",
+   "ihlaller": [],
+   "ks1": {
+    "esleme_toplam": 840,
+    "esleme_birincil_ic": 839,
+    "esleme_birincil_dis": 1,
+    "esleme_mutlak_dis": 0,
+    "esleme_tercih_dis": 57,
+    "esleme_ardisik_ihlal": 0,
+    "uzmanlik_toplam": 120,
+    "uzmanlik_birincil_ic": 120,
+    "uzmanlik_tekil_birincil_dis": 0,
+    "uzmanlik_mutlak_dis": 0,
+    "uzmanlik_ardisik_ihlal": 0,
+    "makro_ihlal": 0
+   }
+  },
+  "birlesik": {
+   "status": "PASS",
+   "ihlaller": [],
+   "ks1": {
+    "esleme_toplam": 3024,
+    "esleme_birincil_ic": 3023,
+    "esleme_birincil_dis": 1,
+    "esleme_mutlak_dis": 0,
+    "esleme_tercih_dis": 157,
+    "esleme_ardisik_ihlal": 0,
+    "uzmanlik_toplam": 432,
+    "uzmanlik_birincil_ic": 432,
+    "uzmanlik_tekil_birincil_dis": 0,
+    "uzmanlik_mutlak_dis": 0,
+    "uzmanlik_ardisik_ihlal": 0,
+    "makro_ihlal": 0
+   },
+   "makro": {
+    "sur": {
+     "skor": 50.03058862433863,
+     "se": 0.15719924450110753,
+     "ga95": [
+      49.72248376671955,
+      50.338693481957705
+     ],
+     "hedef": [
+      44,
+      54
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "yaran": {
+     "skor": 52.93105158730159,
+     "se": 0.12797125505418971,
+     "ga95": [
+      52.680232536338984,
+      53.18187063826419
+     ],
+     "hedef": [
+      48,
+      58
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "agu": {
+     "skor": 53.32936507936508,
+     "se": 0.14178388129261166,
+     "ga95": [
+      53.05147377844326,
+      53.607256380286906
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "nisanci": {
+     "skor": 50.96891534391534,
+     "se": 0.1253977974629881,
+     "ga95": [
+      50.723140177147236,
+      51.21469051068345
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "otaci": {
+     "skor": 42.24917328042328,
+     "se": 0.09794600932156372,
+     "ga95": [
+      42.05720262972359,
+      42.441143931122966
+     ],
+     "hedef": [
+      37,
+      47
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "bozan": {
+     "skor": 48.44675925925926,
+     "se": 0.11656892229287473,
+     "ga95": [
+      48.21828836984858,
+      48.67523014866994
+     ],
+     "hedef": [
+      43,
+      53
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "alaz": {
+     "skor": 51.485449735449734,
+     "se": 0.13056372206707026,
+     "ga95": [
+      51.22954954251078,
+      51.741349928388686
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "boran": {
+     "skor": 50.55869708994709,
+     "se": 0.1988529184032302,
+     "ga95": [
+      50.168952531656075,
+      50.9484416482381
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    }
+   }
+  }
+ }
+}
