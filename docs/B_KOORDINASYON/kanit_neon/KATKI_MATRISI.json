@@ -1,0 +1,32 @@
+{
+  "policy": "K3 — Dört bağımsız P8 denetçisi (GPT/Neon/Opus/Grok) korunur; Neon ve alt ajanlarının tüm çalışmaları Neon katkısıdır; independent_acceptance daima false.",
+  "contributors": [
+    {
+      "actor": "Neon (Ana Entegratör)",
+      "role": "Tek ürün geliştirici ve entegratör (team-b/batu-devam)",
+      "subagents_count_under_neon": 0,
+      "entries": [
+        {
+          "phase": "Faz 0",
+          "component": "Ortam, Devir Etkinleştirme, Süreklilik Kayıtları",
+          "files": [
+            "docs/B_KOORDINASYON/kanit_neon/GOREV_TAKIP.json",
+            "docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md",
+            "docs/B_KOORDINASYON/kanit_neon/KATKI_MATRISI.json",
+            "docs/B_KOORDINASYON/kanit_neon/KATKI_MATRISI.md",
+            "docs/B_KOORDINASYON/kanit_neon/ORCHESTRATOR_KURALLARI.md",
+            "docs/B_KOORDINASYON/kanit_neon/ORTAM_KANIT_00.md"
+          ],
+          "commit": "PENDING_FAZ0_COMMIT",
+          "evidence": [
+            "/home/antigravity/korant-kanit/00_manifest_dogrulama.txt",
+            "/home/antigravity/korant-kanit/00_ortam_dogrulama.txt"
+          ],
+          "contribution_type": "direct",
+          "independent_acceptance": false
+        }
+      ]
+    }
+  ],
+  "subagent_runs": []
+}

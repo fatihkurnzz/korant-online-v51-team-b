@@ -1,0 +1,765 @@
+{
+  "activated": true,
+  "p8_ready": false,
+  "product_pin": "44a0c7a2864f5ff6cbcc130ce9edace9c77abe32",
+  "management_pin": "ad3f9d38763ba79ad2247c7a6258ea97f4d893be",
+  "opus_pin": "b2d087617ea76a51383a49e160f6f19dd9bdeff7",
+  "gpt_pin": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa",
+  "items": [
+    {
+      "id": 1,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 2,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 3,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 4,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 5,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 6,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 7,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 8,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 9,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 10,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 11,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 12,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 13,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 14,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 15,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 16,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 17,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 18,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 19,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 20,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 21,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 22,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 23,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 24,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 25,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 26,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 27,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 28,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 29,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 30,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 31,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 32,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 33,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 34,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 35,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 36,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 37,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 38,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 39,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 40,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 41,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 42,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 43,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 44,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 45,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 46,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 47,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 48,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 49,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 50,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 51,
+      "status": "KOSULLU",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 52,
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 53,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 54,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 55,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 56,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 57,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 58,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 59,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 60,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 61,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 62,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 63,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 64,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 65,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 66,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 67,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 68,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 69,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 70,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 71,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 72,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 73,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 74,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 75,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 76,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 77,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 78,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 79,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 80,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 81,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 82,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 83,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 84,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 85,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 86,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 87,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 88,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 89,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 90,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 91,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 92,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 93,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 94,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 95,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 96,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 97,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 98,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 99,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 100,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 101,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 102,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 103,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 104,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    },
+    {
+      "id": 105,
+      "status": "ACIK",
+      "evidence": [],
+      "source_sha": null,
+      "independent_acceptance": false
+    }
+  ],
+  "activation_receipt": {
+    "activated_at": "2026-12-08T05:30:00-08:00",
+    "activated_by": "user_explicit_handoff_message",
+    "authority_model": "K1-K4 active; Fable/Batu product write disabled; Neon single integrator on team-b/batu-devam",
+    "zip_manifest_verified": "12/12 OK (SHA256SUMS.txt)",
+    "verified_pins": {
+      "product": "44a0c7a2864f5ff6cbcc130ce9edace9c77abe32",
+      "management": "ad3f9d38763ba79ad2247c7a6258ea97f4d893be",
+      "opus": "b2d087617ea76a51383a49e160f6f19dd9bdeff7",
+      "gpt": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa"
+    }
+  },
+  "orchestrator_rules": [
+    "Ayni anda en fazla 2 alt ajan calistirilir.",
+    "Paralel calisan alt ajanlar yalnizca salt okunur arastirma, kaynak taramasi ve log analizi yapabilir.",
+    "Kod yazma, dosya degistirme, paketle.mjs, git commit/push, PostgreSQL ve Chromium/Playwright kosulari kesinlikle seri, ayni anda tek islem olarak yurutulur.",
+    "B4 performans olcumleri bos VM'de, sifir arka plan iscisi ve sifir paralel alt ajanla gerceklestirilir.",
+    "K3 geregi butun alt ajanlarin calismalari Neon katkisi sayilir ve katki matrisine kaydedilir; hicbir alt ajan bagimsiz B3 veya P8 kabulu veremez.",
+    "Bu kurallar tum calisma boyunca ve oturum kesintilerinden sonraki devam oturumlarinda gecerlidir."
+  ]
+}
