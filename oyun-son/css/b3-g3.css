@@ -1102,3 +1102,64 @@ html.k24.narrow[data-faction][data-faction][data-faction][data-faction] #win#win
 /* 10-6. MEYDAN · ŞAN DÜKKÂNI: boş seviye elmasları koyu zeminde kayboluyordu → açık altın kontur + iç parıltı; dolu elmas parlak altın */
 html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .mz-pips i { background:linear-gradient(135deg, #3a3326, #1a160f) !important; border:1px solid #d9b870 !important; box-shadow:0 0 3px #e9c97766, inset 0 0 2px #f3dc9a55 !important; opacity:1 !important; }
 html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .mz-pips i.on { background:linear-gradient(135deg, #fff2c0, #e2b24a 55%, #a87420) !important; border-color:#fff0c0 !important; box-shadow:0 0 6px #f3cc66cc !important; }
+
+/* ===================== B3 Tur 12 (A, G3) ===================== */
+/* 12-1. MEYDAN · SAVAŞ — rakip kartı portre-kart düzenine geçer (referanstaki gibi portre kartın ana öğesi): ad/künye üst bantta,
+   portre kartın kalan bütün yüksekliğini doldurur (baştan göğse), GÜÇ/ödül satırı ve Savaş düğmesi portrenin alt kısmına koyu
+   geçişle biner. Portre üstten hizalı (baş kesilmez); 34 px'lik şerit yerine ≈150 px yüz/omuz görünür. Lig şeridi biraz alçalır. */
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp { grid-template-rows:auto minmax(0,1fr) auto auto !important; row-gap:0 !important; overflow:hidden; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team { grid-row:2 / 5 !important; margin:2px 0 0 !important; z-index:0; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u { height:100% !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u > small { display:none !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { object-position:50% 6% !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u::after { inset:auto 0 0 0 !important; height:64% !important; border-radius:0 0 6px 6px; background:linear-gradient(transparent, #000000a8 40%, #000000ec 75%) !important; z-index:1; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > :is(.mz-pow, .mz-go) { position:relative; z-index:2; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow { padding-top:2px !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow > em { font-size:12px !important; color:#f1e4c4 !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-go { margin:2px 6px 6px !important; width:calc(100% - 12px) !important; }
+/* 880: GÜÇ ve ödül tek satırda, portrenin yüzü düğme/yazı bandının üstünde kalır */
+html.k24[data-faction][data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp > .mz-pow { flex-wrap:nowrap !important; white-space:nowrap; }
+html.k24[data-faction][data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp > .mz-pow > em { flex-basis:auto !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-go { height:44px !important; min-height:44px !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { object-position:50% 0 !important; }
+/* 667: halk rozeti portrenin sol üst köşesinde, başın üstünde (yüzü örtmez) */
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-fac { top:34px !important; }
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { object-position:50% 0 !important; }
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-go { margin:1px 4px 4px !important; width:calc(100% - 8px) !important; }
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { transform:translateY(-13px) !important; }
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img.mz-v15p.ayna { transform:translateY(-13px) scaleX(-1) !important; }
+/* 12-1b. Portre düzeltmesi: eski şerit düzeninden kalan img üst dolgusu (--mzpt 30–34 px) ve 667'deki -13 px kaydırma yüzü kartın
+   altına, GÜÇ satırının arkasına itiyordu (880 EN'de portre hiç görünmüyordu) → dolgu sıfır, portre kutuyu üstten doldurur, yüz kartın
+   üst-orta bölgesinde (GÜÇ/ödül ve düğme göğüs hizasında koyu geçişin üstünde). 880'de "GÜÇ 1.423 +30 · +3 puan" / EN "POWER … +3 pts" tek satıra sığmıyordu → ödül
+   ikinci satıra iner (kesilme yok). */
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p { padding-top:0 !important; height:100% !important; object-position:50% 52% !important; transform:none !important; }
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p.ayna { transform:scaleX(-1) !important; }
+html.v15.k24.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p { object-position:50% 40% !important; transform:scale(1.42) !important; transform-origin:50% 8% !important; }
+html.v15.k24.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-team .mz-u img.mz-v15p.ayna { transform:scale(-1.42, 1.42) !important; }
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u { overflow:hidden !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u::after { height:60% !important; background:linear-gradient(transparent, #000000c8 30%, #000000f2 62%) !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow :is(b, small, em) { text-shadow:0 0 3px #000, 0 1px 2px #000, 0 0 6px #000 !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp > .mz-pow { flex-wrap:wrap !important; justify-content:center !important; row-gap:0 !important; }
+html.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp > .mz-pow > em { flex-basis:100% !important; text-align:center; }
+/* 12-2. KLAN (klansız lobi) — liste alanı büyür: üst bloklar sıkılaşır (tanıtım 2–3 satır sıkı, Klan kur satırı 48 px, tesis
+   şeridi ≈52 px, liste başlığı 22 px), klan satırı 72 → 48 px → 880'de iki klan satırı tam görünür (önceden biri, alt çerçeveye dayalı);
+   satır alt yazısı (üye · başvuru · güç) okunur kontrastta, liste sonunda yumuşak solma. */
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .hint:first-child { padding:2px 10px !important; margin:0 0 3px !important; font-size:12px !important; line-height:14px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row { min-height:0 !important; padding-block:3px !important; margin:0 0 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row:has(#cname) { height:46px !important; box-sizing:border-box; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row:not(:has(#cname)) { height:48px !important; box-sizing:border-box; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row .mut { color:#d8ccb0 !important; opacity:1 !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row:not(:has(#cname)) .grow > .mut { font-size:12px !important; text-shadow:0 1px 1px #000; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > h3 { margin:0 0 2px !important; min-height:0 !important; height:20px; line-height:20px !important; }
+html.v15-ortak[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] .kl-tpre { margin:1px 0 2px !important; }
+html.v15-ortak[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] .kl-tpre .p25c-fi { height:46px !important; }
+html.v15-ortak.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] .kl-tpre .p25c-fi { height:36px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page:has(> .kl-tpre) { -webkit-mask-image:linear-gradient(#000 calc(100% - 5px), #000b) !important; mask-image:linear-gradient(#000 calc(100% - 5px), #000b) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .hint:first-child { font-size:11.5px !important; line-height:13px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row:has(#cname) { height:44px !important; padding-block:0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .row:not(:has(#cname)) { height:46px !important; padding-block:1px !important; }
+html.v15-ortak.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] .kl-tpre .p25c-fi { height:34px !important; }
+html.narrow.lang-en[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="klan"] #page > .hint:first-child { font-size:11px !important; line-height:12.5px !important; }
+/* 12-3. POSTA — ek simgeleri büyür (46 → 50 px; 667de 40 → 46 px); ek adları parşömen çerçevesine binmez. */
+html.v15-ortak[data-faction][data-faction][data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:50px; padding:6px; }
+html.v15-ortak.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win[data-scr="posta"] .mlx-2 .mlx-att .chip.rw > .rib { --rib:46px; padding:6px; }

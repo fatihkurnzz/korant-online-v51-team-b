@@ -1246,3 +1246,32 @@ html[data-faction][data-faction][data-faction][data-faction] #win#win#win #page 
 html[data-faction][data-faction][data-faction][data-faction] #win#win#win #page .ypack .btn.ybuy:disabled::before, html[data-faction][data-faction][data-faction][data-faction] #win#win#win #page .ypack .btn.ybuy:disabled::after { display: none !important; }
 /* 10-4. TÜCCAR HALVOR EN 667: "HALVOR THE MERCHANT" başlık plakasını kenardan kenara dolduruyordu → 13.5 px, dar harf aralığı, yan iç pay */
 html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win:has(.tc-iki) .frame > header h2 { font-size: 13.5px !important; letter-spacing: .04em !important; padding-inline: 34px !important; }
+
+/* ===================== B3 Tur 12 (A, G1) ===================== */
+/* 12-1. PREMIUM — kart başı yeniden kuruldu: taç ad satırındaki küçük simge yerine kartın sol üstünde büyük kahraman taç (64×46;
+   667'de 50×38), kademe adı ve fiyat tacın sağında iki satır (sola hizalı). Başlık bloğu alçalır (34+18 → 46 px) → avantaj listesine
+   ve düğmeye pay; düğme alt çerçeveye binmez. */
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier { position: relative; }
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4 { position: static !important; justify-content: flex-start !important; text-align: left !important; margin: 3px 0 0 !important; padding: 0 6px 0 var(--g1-tx, 86px) !important; min-height: 0; line-height: 1.1 !important; }
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4::before { position: absolute !important; left: var(--g1-tl, 4px); top: var(--g1-tt, 6px); width: var(--g1-tw, 64px) !important; height: var(--g1-th, 46px) !important; margin: 0 !important; background-size: 118% auto !important; background-position: 50% 55% !important; filter: drop-shadow(0 2px 3px #000c) drop-shadow(0 0 6px #ffd98a44); }
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > b.price, html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > b.price + .mut { margin-left: calc(var(--g1-tx, 86px) - 15px) !important; flex-basis: calc(100% - var(--g1-tx, 86px) + 15px) !important; text-align: left !important; justify-content: flex-start; }
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > ul { margin-top: 3px !important; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier { --g1-tx: 70px; --g1-tl: 2px; --g1-tt: 6px; --g1-tw: 50px; --g1-th: 38px; }
+  html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > ul { margin-top: 2px !important; }
+}
+/* 12-2. PAZAR — "İlanlarım 0/8" sekmesi iki satıra kırılıyordu (TR/EN 880) → sekme yazıya göre genişler, tek satır */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win .pz-sub > button:has(> .ri-list) { width: auto !important; min-width: 92px !important; flex: none !important; white-space: nowrap !important; padding-inline: 8px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win .pz-sub > button:has(> .ri-list) > * { white-space: nowrap !important; }
+/* 12-3. BÜYÜK ÖRS — "ÖNİZLEME"/"İPTAL" yazısı düğme kenarına değiyordu → Onayla düğmesi biraz daralır, İptal/Önizleme çifti genişler
+   (yazının iki yanında ≥6 px boşluk); üç düğme de 44 px yüksek kalır. */
+html.p35[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win .ors-wrap .ors-btns > .btn.abtn { flex: 0 0 40% !important; width: 40% !important; min-width: 0 !important; max-width: 40% !important; }
+html.p35[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win .ors-wrap .ors-btns > .ors-pair { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+html.p35[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win .ors-wrap .ors-btns > .ors-pair > .btn { flex: 1 1 0 !important; min-width: 0 !important; padding-inline: 4px !important; }
+/* 12-4. PREMIUM EN — "Coming soon ₺299" ve "PLATINUM" Platin kartın sağ köşe süsünün altına giriyordu → EN'de taç biraz küçülür (52×38;
+   667'de 42×32) ve yazı bloğu sola yaklaşır, fiyat satırı 12 px; yazı kart süsünün içinde biter, taçla çakışmaz. */
+html.lang-en.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier { --g1-tx: 68px; --g1-tl: 6px; --g1-tt: 10px; --g1-tw: 52px; --g1-th: 38px; }
+html.lang-en.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > b.price { font-size: 12px !important; letter-spacing: 0 !important; white-space: nowrap; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.lang-en.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier { --g1-tx: 56px; --g1-tl: 3px; --g1-tt: 8px; --g1-tw: 42px; --g1-th: 32px; }
+}

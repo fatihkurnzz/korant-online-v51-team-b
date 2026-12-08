@@ -19,8 +19,25 @@ const COLS = 3, CLS_ICON = { warrior: 'atk', rogue: 'crit', priest: 'hp', mage: 
 const TGT = { enemy: 'Tek düşman', enemies: 'Bütün düşmanlar', self: 'Kendisi', ally: 'Tek müttefik', allies: 'Bütün müttefikler', random: 'Rastgele düşmanlar' };
 const ico = S2 => `<span class="yt-ic ${S2.type === 'passive' ? 'pas' : ''}">${skillIcon(S2.id) || svg(S2.type === 'passive' ? 'passive' : S2.anim)}</span>`;
 
-// Düğüm konumu: COLS sütunlu yılan dizilimi (1. satır soldan sağa, 2. satır sağdan sola …); yüzde olarak
-function pos(i, rows, cols = COLS) { const r = Math.floor(i / cols), c0 = i % cols, c = r % 2 ? cols - 1 - c0 : c0; return [(c + 0.5) * 100 / cols, (r + 0.5) * 100 / rows]; }
+// Düğüm konumu (B3 Tur 12): COLS dallı ağaç dizilimi. Açılış puanına göre sıralı düğümler satır satır soldan sağa dizilir; her sütun
+// kökten inen bir daldır (üstteki düğüm alttakinin ön koşulu: aynı sütunda puan aşağı doğru artar). Yarım kalan son satır ortalanır ve
+// üstündeki komşu dallardan birleşen çizgilerle bağlanır (referanstaki çatallanan/birleşen ağaç). Yüzde olarak.
+function pos(i, n, cols = COLS) {
+  const rows = Math.ceil(n / cols), r = Math.floor(i / cols), c = i % cols, k = r === rows - 1 ? n - r * cols : cols;
+  return [k < cols ? (c + 1) * 100 / (k + 1) : (c + 0.5) * 100 / cols, (r + 0.5) * 100 / rows];
+}
+// Dallar: kökten (üst orta) çatal → ilk satır; sonra her düğüm üstündeki dal(lar)dan beslenir. Çizgi, hedef düğüm açıksa parlar.
+function edges(P, n, cols, lit) {
+  const L = (a, b, c, d, on) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${on ? 'lit' : ''}"/>`, out = [];
+  const top = P.slice(0, Math.min(cols, n)), y0 = top[0][1] / 2, any = top.some((_, i) => lit(i));
+  out.push(L(50, 0, 50, y0, any)); if (top.length > 1) out.push(L(top[0][0], y0, top[top.length - 1][0], y0, any));
+  top.forEach((q, i) => out.push(L(q[0], y0, q[0], q[1], lit(i))));
+  for (let i = cols; i < n; i++) {
+    const r = Math.floor(i / cols), par = P.slice((r - 1) * cols, r * cols), k = Math.min(cols, n - r * cols), lim = (k === 1 ? 1.1 : k < cols ? 0.6 : 0.01) * 100 / cols;
+    par.forEach(q => { if (Math.abs(q[0] - P[i][0]) <= lim) out.push(L(q[0], q[1], P[i][0], P[i][1], lit(i))); });
+  }
+  return out.join('');
+}
 
 // B3 V15: ağaç sütununun pano/kök görseli (yetenek-pano-*, yetenek-kok-*). Ortak ağaç → savaş ruhu; Tank/Güçlendirici yolunun ağacı → savunma;
 // kalan → saldırı (iki yol da saldırı rolündeyse ikincisi savunma panosunu alır). Yalnız görünüş; veri ve kurallar değişmez.
@@ -35,9 +52,8 @@ function treeCol(t, ctx) {
   const list = treeSkills(t.key), rows = Math.ceil(list.length / COLS), pts = ctx.own ? (ctx.h.tree[t.key] || 0) : 0;
   const ok = ctx.trees.includes(t.key), own = pathsOf(ctx.cls).find(k => PATHS[k].tree === t.key);
   // B3: dar ekranda (css/b3-g4.css) ağaç iki sütunlu yılan dizilimine geçer → üç ağaç yan yana sığar; iki konum takımı da yazılır (--l2/--t2, .yt-l2)
-  const rows2 = Math.ceil(list.length / 2), P = list.map((_, i) => pos(i, rows)), P2 = list.map((_, i) => pos(i, rows2, 2));
-  const lineSet = Q => list.slice(1).map((s2, i) => { const a = Q[i], b = Q[i + 1], lit = ctx.own && ctx.open.includes(s2.id); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="${lit ? 'lit' : ''}"/>`; }).join('');
-  const lines = lineSet(P), lines2 = lineSet(P2);
+  const rows2 = Math.ceil(list.length / 2), P = list.map((_, i) => pos(i, list.length)), P2 = list.map((_, i) => pos(i, list.length, 2));
+  const lit = i => ctx.own && ctx.open.includes(list[i].id), lines = edges(P, list.length, COLS, lit), lines2 = edges(P2, list.length, 2, lit);
   const nodes = list.map((s2, i) => {
     const on = ctx.own && ctx.open.includes(s2.id), inL = ctx.own && ctx.h.act.includes(s2.id);
     return `<button class="yt-n ${on ? 'on' : 'lock'} ${inL ? 'eq' : ''} ${YV.sel === s2.id ? 'sel' : ''} ${s2.type === 'passive' ? 'pas' : ''}" style="left:${P[i][0]}%;top:${P[i][1]}%;--l2:${P2[i][0]}%;--t2:${P2[i][1]}%" data-a="ytSel" data-id="${s2.id}" title="${esc(s2.name)}">${ico(s2)}${on ? '' : `<i class="yt-lk">${svg('lock')}</i>`}<em>${s2.req}</em></button>`;
@@ -47,9 +63,20 @@ function treeCol(t, ctx) {
   const lock = !ok && ctx.own ? `<div class="yt-shut">${ri('lock')}<span>${own ? `Yalnız ${esc(PATHS[own].role)} uzmanlığında` : `${PATH.level}. seviyede`}</span></div>` : '';
   // B3 tur 5: kilitli ağaçta puan eklenemez (+1/+5 her zaman pasifti) → alt şeritte pasif düğmeler yerine kilit açıklaması durur;
   // harita kilit şeridi için aşağı itilmez, üç ağaç aynı sayıda düğüm satırı gösterir (667'de yarım/eksik sütun yok).
-  const add = !ctx.own ? '' : lock ? `<div class="yt-add yt-add-lk">${lock}</div>` : `<div class="yt-add">${[1, 5].map(n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`).join('')}</div>`;
+  const more = '<i class="yt-more" aria-hidden="true"><b></b></i>', pb = n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`;
+  const add = !ctx.own ? more : lock ? `<div class="yt-add yt-add-lk">${lock}${more}</div>` : `<div class="yt-add">${pb(1)}${more}${pb(5)}</div>`;
   return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}" data-v="${panoOf(ctx.cls, t.key)}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><i class="yt-kok" aria-hidden="true"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}</div>${add}</div>`;
 }
+// B3 Tur 12: sütunun altında görünmeyen düğüm kaldıkça "▾ N" kaydırma ipucu (sayı ölçülerek yazılır; sona inince söner)
+function ytMore(root = document) {
+  for (const t of root.querySelectorAll('.yt-tree')) {
+    const m = t.querySelector('.yt-more'); if (!m) continue;
+    const add = t.querySelector('.yt-add'), lim = (add ? add.getBoundingClientRect().top : t.getBoundingClientRect().bottom) + 2;
+    const n = [...t.querySelectorAll('.yt-n')].filter(b => b.getBoundingClientRect().bottom > lim).length;
+    m.firstChild.textContent = n; m.classList.toggle('on', n > 0);
+  }
+}
+if (typeof document !== 'undefined' && !globalThis.__ytMore) { globalThis.__ytMore = 1; document.addEventListener('scroll', e => { const t = e.target?.closest?.('.yt-tree'); if (t) ytMore(t.parentElement); }, true); addEventListener('resize', () => ytMore()); }
 
 function detail(ctx) {
   const S2 = SKILLS[YV.sel];
@@ -80,6 +107,7 @@ export function ytView(hid) {
   const [ct, st] = own && ctx.trees.length > 1 ? ctx.trees : [], weakSpec = st && (h.tree[st] || 0) < Math.min(TREE_MAX, (h.tree[ct] || 0)) && (h.tree[st] || 0) < 40;
   const note = own && S.lvl < SKILL_POINTS_FROM_LEVEL ? `<div class="yt-note">${ri('lock')} Ağaçlara puan ${SKILL_POINTS_FROM_LEVEL}. seviyede başlar.</div>`
     : weakSpec ? `<div class="yt-note">${ri('star')} Öneri: puanları önce ${esc(TREES[st]?.name || st)} ağacına ver; uzmanlığının vuran yetenekleri orada açılır.</div>` : '';
+  requestAnimationFrame(() => requestAnimationFrame(() => ytMore()));
   return `<div class="yt">${left}<div class="yt-mid">${note}<div class="yt-trees">${treeOf(cls).map(t => treeCol(t, ctx)).join('')}</div>${bar}</div>${detail(ctx)}</div>`;
 }
 ACT.ytAuto = async d => { const r = await doAct('loadout.auto', { hero: d.hid }); if (r) toast('Savaş düzeni önerilene göre kuruldu.'); };

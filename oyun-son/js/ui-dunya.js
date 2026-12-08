@@ -152,7 +152,7 @@ function fitRows(sel, rowSel, cntSel, txt) {
   };
   const ro = new ResizeObserver(() => requestAnimationFrame(fit)); ro.observe(L.parentElement);
   L.addEventListener('scroll', upd, { passive: true });
-  requestAnimationFrame(fit); L.closest('.box')?.addEventListener('animationend', () => requestAnimationFrame(fit)); setTimeout(fit, 450);
+  requestAnimationFrame(fit); L.closest('.box')?.addEventListener('animationend', () => requestAnimationFrame(fit)); setTimeout(fit, 450); setTimeout(fit, 1200); // B3 T12 (B): geç inen yazı/ikonla satır boyu değişirse yarım satır kalmasın
 }
 
 // ---------- Otağ ----------

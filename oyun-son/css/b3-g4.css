@@ -1251,3 +1251,138 @@ html.narrow.lang-en[data-faction][data-faction][data-faction] #win#win#win#win[d
 html.narrow[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow > .pa-nb { row-gap: 3px !important; }
 /* 10-7. ANSİKLOPEDİ · REHBER 667: sol menü etiketleri 12.5 px, normal harf aralığı (önce ~11 px kalın, okunurluk sınırda) */
 html.narrow[data-faction][data-faction][data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-nav > button { font-size: 12.5px !important; line-height: 14px !important; letter-spacing: 0 !important; font-weight: 600 !important; }
+
+/* ===================== B3 Tur 12 (A, G4) ===================== */
+/* 12-1. YETENEK AĞACI — ağaç okunuşu (ui-yetenek.js pos/edges): her sütun kökten inen bir dal; kökten çatal → ilk satır, sütun içinde
+   aşağı inen dal çizgileri, yarım son satır komşu dallardan birleşir. Düğüm satır adımı 48 px (880) → satırlar arasında dal çizgisi
+   görünür (44'te düğümler bitişikti, ızgara gibi okunuyordu). Görünen yuva 38 px, simge 34 px; köşedeki gri kilit rozeti kalkar,
+   kilitli düğüm soluk simge + koyu çerçeve + gri puan etiketiyle ayrışır. Sütunda görünmeyen düğüm kaldıkça altta "▾ N" ipucu. */
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] { --yp: 48px; --yk: 28px; height: calc(24px + var(--yk) + 45px + round(down, 100cqh - 69px - var(--yk), var(--yp))) !important; scroll-padding-top: calc(22px + var(--yk)) !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map { height: calc(var(--rows) * var(--yp)) !important; margin-top: var(--yk) !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map > svg { overflow: visible; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-kok { top: calc(1px - var(--yk)); width: 24px; height: 26px; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-kok::after { height: 4px; width: 3px; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n { scroll-snap-align: start; scroll-margin-top: 2px; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-ic { inset: 5px !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-lk { display: none !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.lock::before { box-shadow: inset 0 0 0 1.5px #6d6048, 0 2px 4px #000c !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.lock > .yt-ic { filter: saturate(.45) brightness(.78) !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.lock > em { color: #c8bca4 !important; border-color: #6d6048 !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.on > .yt-ic { filter: brightness(1.2) contrast(1.08) saturate(1.15) !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.on > em { color: #1a1206 !important; background: linear-gradient(#ffe08a, #c99a3c) !important; border-color: #fff0b8 !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map line { stroke: #b8945a !important; stroke-width: 3.4 !important; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map line.lit { stroke: #ffd77a !important; stroke-width: 4 !important; }
+html.v15-halk[data-faction="ocak"][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map line:not(.lit) { stroke: #b07a4e !important; }
+/* kaydırma ipucu: alt şeridin içinde (+1 ile +5 arasında / kilit yazısının yanında) dikey "▾ N" rozeti (N = görünmeyen düğüm sayısı,
+   ui-yetenek.js ytMore; sona inince söner). Düğüm etiketlerinin üstüne binmez. Önizlemede (alt şerit yok) sütunun dibinde. */
+html[data-faction] #win[data-scr="karakter"] .yt-more { display: none; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-more.on { display: flex; flex: none; align-self: center; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 20px; height: 38px; border-radius: 10px; background: #07080cf0; border: 1px solid #e0b860; box-shadow: 0 0 5px #e0b86055; pointer-events: none; font-style: normal; animation: b3g4-yt-zip 1.6s ease-in-out infinite; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-more.on::before { content: ''; width: 10px; height: 6px; background: #ffe6a0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-more.on > b { color: #ffe6a0; font: 800 12px/1 'Source Serif 4', Georgia, serif; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-more.on { position: sticky; bottom: 2px; margin: -40px auto 2px; z-index: 5; }
+@keyframes b3g4-yt-zip { 50% { box-shadow: 0 0 8px #e0b860aa; } }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add::before { display: none !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add { gap: 3px !important; align-items: center; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add > button { flex: 1 1 0; min-width: 44px; }
+/* 667: iki dallı ağaç (kök başlıkta), adım 44 (üç satır tam görünür), görünen yuva 36 → satırlar arasında dal çizgisi */
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] { --yp: 44px; --yk: 4px; }
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map { height: calc(var(--rows2) * var(--yp)) !important; }
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n::before { inset: 4px !important; }
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-ic { inset: 6px !important; }
+/* 12-2. KARAKTER 667 — çanta sütunu yeniden kuruldu: süzgeç sekmeleri iki sıra yerine ızgaranın SOLUNDA tek dikey sütun
+   (5 × 44 px, kelime kırılmaz, hepsi görünür; EN'de sütun etikete göre genişler), eşya ızgarası sağda tam 5 sıra (3 sütun).
+   Alt satır (sayaç · Toplu · akçe) iki sütunun altında 44 px. */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag { display: grid !important; grid-template-columns: max-content minmax(0, 1fr) !important; grid-template-rows: 228px 44px !important; gap: 1px 3px !important; align-content: start; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs { grid-column: 1; grid-row: 1; display: flex !important; flex-direction: column !important; gap: 2px !important; height: 228px !important; min-height: 0 !important; max-height: 228px !important; flex: none !important; margin: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs > button { flex: 0 0 44px !important; height: 44px !important; min-width: 48px !important; width: auto !important; padding: 0 5px !important; font-size: 11.5px !important; border-radius: 4px 0 0 4px !important; white-space: nowrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs > button.on { box-shadow: inset 0 0 0 1px #e0b860, inset -3px 0 0 #e0b860 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs > button::after { inset: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid { grid-column: 2; grid-row: 1; height: 228px !important; min-height: 0 !important; flex: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-template-columns: repeat(auto-fill, minmax(43px, 1fr)) !important; grid-auto-rows: 44px !important; gap: 1px 2px !important; padding: 4px 2px 0 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag .kx-foot { grid-column: 1 / -1; grid-row: 2; }
+/* 12-3. KARAKTER — boş kuşanma yuvaları belirgin: boş yuvanın tür silueti (Baş/Gövde/…)
+   soluk %55 yerine açık ve parlak (yuva türü okunur); dolu yuvanın simgesi parlak. */
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-slot > .ico.empty { opacity: .92 !important; filter: brightness(1.55) contrast(1.05) drop-shadow(0 1px 1px #000) !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-slot > .ico:not(.empty) > img { filter: brightness(1.15) contrast(1.05) !important; }
+/* 12-4. KARAKTER OLUŞTURMA — sağ panel ferahlar: Görünüm satırı (880) üç kat (etiket / değer / sayaç) yerine iki kat (etiket + sayaç
+   üstte yan yana, değer okların arasında büyük); satırlar arası boşluk açılır. Sınıf karolarında simge karoya göre büyük (40×30),
+   karo metal çerçeveli koyu levha + seçili karo altın parıltı; ad altta. */
+#olz#olz#olz.vz #olzr > .vz-look { gap: 3px !important; justify-content: flex-start; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row { height: 44px !important; grid-template-columns: 44px minmax(0, 1fr) auto 44px !important; grid-template-rows: 16px 20px !important; padding-top: 2px !important; column-gap: 0; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row > button:last-of-type { grid-column: 4 !important; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row > .vz-lab { grid-column: 2 / 4 !important; grid-row: 1 !important; font: 700 11px/16px Cinzel, Georgia, serif !important; letter-spacing: .03em; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row:has(.vz-n) > .vz-lab { grid-column: 2 !important; text-align: right !important; padding-right: 5px; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row > .vz-n { grid-column: 3 !important; grid-row: 1 !important; align-self: center; text-align: left !important; font: 700 11px/16px 'Source Serif 4', Georgia, serif !important; color: #e8d29a !important; padding-right: 2px; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row > b { grid-column: 2 / 4 !important; grid-row: 2 !important; align-self: center; font: 700 14px/20px 'Source Serif 4', Georgia, serif !important; color: #fff0cc; }
+html:not(.narrow) #olz#olz#olz.vz #olzr > .vz-look > .vz-row .vz-pill { width: 58px; height: 13px; }
+#olz#olz#olz.vz #olzr > .vz-cls .vz-ci { width: 40px !important; height: 30px !important; filter: drop-shadow(0 0 4px #000) drop-shadow(0 0 6px #f1c96a44); }
+#olz#olz#olz.vz #olzr > .vz-cls .vz-ci > svg { width: 100% !important; height: 100% !important; }
+#olz#olz#olz.vz #olzr > .vz-cls button { gap: 5px !important; }
+#olz#olz#olz.vz #olzr > .vz-cls button span { font-size: 12.5px !important; letter-spacing: .03em; }
+html.narrow #olz#olz#olz.vz #olzr > .vz-look { gap: 2px !important; }
+html.narrow #olz#olz#olz.vz #olzr > .vz-look > .vz-row > b { font-size: 12.5px !important; }
+html.narrow #olz#olz#olz.vz #olzr > .vz-cls .vz-ci { width: 34px !important; height: 26px !important; }
+/* 12-5. AYARLAR · GRAFİK (Kragmir): canlı önizlemedeki kahraman Kragmir'in kendi ork çizimidir (img/ik/kar/ocak.<sınıf>.<cinsiyet>,
+   zeytin-yeşil tenli); tam boy küçük kadrajda insan gibi okunuyordu → göğüs-baş kadrajı (yüz ve yeşil ten belirgin), ten doygun. */
+html[data-faction="ocak"][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-onz-sahne img { height: 185% !important; bottom: -88% !important; filter: saturate(1.5) brightness(1.14) contrast(1.04) drop-shadow(0 0 6px #000c) !important; }
+/* 12-6. ANSİKLOPEDİ (T11 ret, TR 880): başlık plakasının sağ süs kuyruğu sayacın ilk hanesini örtüyordu ("146" → "·46") →
+   sayaç plakadan 14 px sağa alınır ve plakanın üstünde çizilir (kapat düğmesine 29 px pay kalır). Yalnız bu ekran. */
+html:not(.lang-en):not(.narrow)[data-faction][data-faction][data-faction] #win#win#win#win#win#win#win:has(#page > .rh) .frame > header .wres.wtag { translate: 14px 0; z-index: 6 !important; }
+/* 12-7. DUYURULAR / BİLDİRİMLER — sekme şeridi iç panelin kenarları içinde (sağ sekme panel kenarını aşmıyordu); duyuru kartı
+   alçalır (madalyon 82 → 58 px, kart 94 → ≈70 px) → iki duyuru kartı da kaydırmasız tam görünür (ikincinin gövdesi alt çerçeveye
+   girip soluyordu). */
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win:is([data-scr="duyuru"], [data-scr="bildirim"]) .wbody > nav.tabs { margin-inline: 9px !important; width: auto !important; box-sizing: border-box; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news { min-height: 0 !important; height: auto !important; border-top-width: 8px !important; border-bottom-width: 8px !important; border-image-width: 8px 12px !important; padding-block: 2px !important; align-items: center !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news > .pa-nmd { width: 58px !important; height: 58px !important; flex: 0 0 58px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb { align-self: center; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > .pa-nm { top: 7px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-grp { margin-bottom: 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-grp > h4 { margin-block: 0 3px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news > .pa-nmd { width: 48px !important; height: 48px !important; flex-basis: 48px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > h3 { font-size: 13.5px !important; line-height: 17px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > p { font-size: 12px !important; line-height: 15px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news { gap: 9px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > h3 { padding-right: 46px !important; letter-spacing: 0 !important; gap: 6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="duyuru"] .pa-news .pa-nwb > h3 * { letter-spacing: 0 !important; }
+/* Bildirimler: satır 64 → 47 px (madalya 40 px, iç dolgu dar, satır arası 4 px) → 880 ve 667'de üç bildirim satırı tam görünür */
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list { gap: 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow { min-height: 0 !important; height: auto !important; padding: 3px 8px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow > .pa-nic { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+html[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow > .pa-nb { gap: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list { gap: 3px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow { padding: 2px 8px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow > .pa-nb > b { font-size: 12.5px !important; line-height: 16px !important; }
+/* 667 (adım 44): puan etiketi alttaki düğümün dokunma alanına taşmasın */
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > em { transform: translateY(-6px) !important; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add { box-sizing: border-box !important; height: 45px !important; min-height: 0 !important; max-height: 45px !important; }
+/* 12-1b. 880: kök süsü 28 px'e iner → 48 px adımla üç düğüm satırı sığar (önce iki). Görünmeyen düğüm kaldıkça sütunun alt kenarında
+   (alt şeridin hemen üstünde) koyu solma + altın çizgi: içerik aşağıda sürüyor. */
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v]:has(.yt-more.on) > .yt-add { box-shadow: 0 -5px 6px -3px #05060acc, 0 -1px 0 #e0b86099 !important; position: sticky; bottom: 0; z-index: 4; }
+html.v15-halk[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add { margin-top: auto !important; }
+/* 12-8. BİLDİRİMLER EN — uzun başarım başlıkları ("ALL ALONG THE VAHRAN FRONTIER … NEW ACHIEVEMENT!") büyük harf Cinzel'de iki satıra
+   kırılıp üçüncü satırı pencere dışına itiyordu → EN'de başlık aynı ağırlıkta serif küçük-büyük harf (metin aynı, yalnız yazı biçimi);
+   880 ve 667'de tek satır, üç bildirim satırı görünür. */
+html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow > .pa-nb > b { font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 700 !important; text-transform: none !important; font-variant: normal !important; letter-spacing: 0 !important; font-size: 14.5px !important; line-height: 17px !important; color: #f3dfae !important; }
+html.narrow.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-list > .pa-nrow > .pa-nb > b { font-size: 13.5px !important; line-height: 16px !important; }
+/* 12-9. KARAKTER · TEMEL ÖZELLİKLER — "Kritik Oran"/"Kritik Hasar" (EN "Crit Damage") etiketleri iki satıra bölünüp tablo hizasını
+   bozuyordu → 880'de etiket tek satır, etiket-değer arası dar (667'de iki sütun bu genişliğe sığmaz, iki satır kalır). */
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-base .kx-r { gap: 3px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-base .kx-r > span:not(.ri) { white-space: nowrap !important; letter-spacing: -.1px; min-width: 0; }
+/* 12-10. BAŞARIMLAR · KOLEKSİYON — süzgeç düğmelerinin altında ≈18 px boş şerit (kayıt listesini görünür alanın dışına iten pay) kalıyor,
+   kartlar sıkışıktı → pay 18 → 4 px, kart bloğu bu 14 px'i alır (kayıt listesi yine tam görünür alanın altında başlar, kaydırmayla gelir);
+   kart içinde çubuk ile simge yuvaları arasında boşluk, 880'de yuvalar biraz büyür. Başlık bandındaki "20/119 Kademe · +%2,5 Saldırı"
+   okunur parlaklıkta. */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] #page > .b3-kols { height: max(150px, calc(100cqh - 42px - var(--b5-mb))) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats { margin-bottom: 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kols > .b3-kol > .b3-kol-ic { margin-top: 4px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kols > .b3-kol > .b3-kol-ic > * { width: 35px !important; height: 35px !important; flex: 0 0 35px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { color: #f6e3b0 !important; font-size: 12.5px !important; text-shadow: 0 1px 2px #000 !important; opacity: 1 !important; }
+/* 12-4b. KARAKTER OLUŞTURMA 880 — Görünüm satırında uzun etiket ("HAIR STYLE", "SAÇ STİLİ") sayaçla çakışıyordu ("Hair Styl1/7") →
+   üst satır: etiket satır boyunca ortalı, sayaç sağ okun üstünde; alt satır: "◀ değer ▶" (ok simgeleri değer hizasına iner, ok düğmeleri
+   44×44 ve yerinde kalır). Etiket/sayaç/değer tıklamayı geçirir. */
+html:not(.narrow) #olz#olz#olz#olz.vz #olzr > .vz-look > .vz-row > .vz-lab,
+html:not(.narrow) #olz#olz#olz#olz.vz #olzr > .vz-look > .vz-row:has(.vz-n) > .vz-lab { grid-column: 1 / 5 !important; grid-row: 1 !important; text-align: center !important; padding: 0 !important; pointer-events: none; z-index: 1; white-space: nowrap; }
+html:not(.narrow) #olz#olz#olz#olz.vz #olzr > .vz-look > .vz-row > .vz-n { grid-column: 4 !important; grid-row: 1 !important; justify-self: center; text-align: center !important; padding: 0 !important; pointer-events: none; z-index: 1; }
+html:not(.narrow) #olz#olz#olz#olz.vz #olzr > .vz-look > .vz-row > b { grid-column: 1 / 5 !important; text-align: center !important; pointer-events: none; z-index: 1; }
+html:not(.narrow) #olz#olz#olz#olz.vz #olzr > .vz-look > .vz-row > .vz-pill { pointer-events: none; z-index: 1; }
+html:not(.narrow) #olz#olz#olz#olz.vz #olzr > .vz-look > .vz-row > button { display: flex !important; align-items: flex-end !important; justify-content: center !important; padding: 0 0 5px !important; }

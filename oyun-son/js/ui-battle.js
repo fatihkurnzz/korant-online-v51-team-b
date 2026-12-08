@@ -169,14 +169,16 @@ const waveCard = (w, i) => { const g = {}; w.forEach((u, j) => { const k = u.cls
   const txt = Object.values(g).map(x => x.u === m && lead ? 'Lider' : `×${x.n} ${esc(x.u.name)}`).join(' + ');
   return `<div class="vs2-wv${lead ? ' lead' : ''}">${unitImg(m, 'vs2-wp')}<span><b>${i + 1}. Dalga</b><small>${txt}</small></span></div>`; };
 // B3: VS kartı karşılaştırma satırları (Can / Saldırı; birimin savaşta kullanılan gerçek değerleri — yalnız görünüm)
-const vsStat = u => u && u.maxHp ? `<div class="vs2-st"><span>Can</span><b>${fmt(u.maxHp)}</b><span>Saldırı</span><b>${fmt(Math.max(u.atk || 0, u.mag || 0))}</b></div>` : '';
+// B3 T12 (B): VS kartı = başlık (ad · alt bilgi) → büyük portre → portrenin YANINDA stat sütunu (Güç / Can / Saldırı; portreyi örtmez).
+// Güç: tarafın savaş gücü (eskiden başlık rozetindeydi; değer aynı).
+const vsStat = (u, pw) => u && u.maxHp ? `<div class="vs2-st">${pw ? `<span>Güç</span><b class="vs2-gc">${fmt(pw)}</b>` : ''}<span>Can</span><b>${fmt(u.maxHp)}</b><span>Saldırı</span><b>${fmt(Math.max(u.atk || 0, u.mag || 0))}</b></div>` : pw ? `<div class="vs2-st"><span>Güç</span><b class="vs2-gc">${fmt(pw)}</b></div>` : '';
 const p23 = () => document.documentElement.classList.contains('p23');
 // Savaşın yapılacağı yerin boyalı arka planı (pickBg ile aynı seçim); resim inince yerinde dolar
 function vsBg(c) {
   if (!p23()) return '';
   let kind = '', def = null; try { if (c.args?.stage) { def = stageDef(c.args.stage, c.args.tier || 0); kind = def?.env || ''; } } catch { }
   const id = vsArkaId(kind, c.args?.mode || '', S.faction, def ? { zone: def.zone, boss: def.kind === 'boss' } : null); // P28: bölge → zemin
-  vsArkaUrl(id).then(u => { if (u) document.querySelectorAll(`.vs2-bg[data-bg="${id}"]`).forEach(e => { e.style.backgroundImage = `url(${u})`; e.classList.add('on'); }); });
+  vsArkaUrl(id).then(u => { if (u) document.querySelectorAll(`.vs2-bg[data-bg="${id}"]`).forEach(e => { e.style.backgroundImage = `url(${u})`; e.classList.add('on'); e.parentElement?.style.setProperty('--vs2-yer', `url(${new URL(u, location.href).href})`); }); }); // B3 T12 (B): aynı zemin portre kutularında net (yalnız görünüm)
   return `<div class="vs2-bg" data-bg="${id}"></div>`;
 }
 function renderVs() {
@@ -187,13 +189,11 @@ function renderVs() {
   const meName = mine ? esc(S.name) : esc(me?.name || 'Senin tarafın'), meSub = me ? [me.lvl ? `Sv. ${me.lvl}` : '', FACTIONS[me.faction || S.faction]?.name, me.cls ? CLASSES[me.cls]?.name : ''].filter(Boolean).join(' · ') : '';
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
-  return `<div class="vs vs2">${vsBg(c)}<div class="vside a">${vsArt(me, mine)}${others}<div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span><em><i>Güç</i> ${fmt(pw)}</em></div>${vsStat(me)}${mine ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div>
-    <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}</div>
-    <div class="vside b${c.args?.mode === 'well' ? ' avci' : ''}">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}<div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span>${fpw ? `<em><i>Güç</i> ${fmt(fpw)}</em>` : ''}</div>${vsStat(foe)}</div></div>
+  return `<div class="vs vs2">${vsBg(c)}<div class="vside a"><div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span></div><div class="vs2-gv">${vsArt(me, mine)}${others}</div><div class="vs2-yan">${vsStat(me, pw)}${mine ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div></div>
+    <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}<div class="vs2-mod">${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}<button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button></div></div>
+    <div class="vside b${c.args?.mode === 'well' ? ' avci' : ''}"><div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span></div><div class="vs2-gv">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}</div>${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}<div class="vs2-yan">${vsStat(foe, fpw)}</div></div></div>
     ${c.extra || (gnm && c.waves) ? `<div class="vs2-extra${gnm && c.waves ? ' gnm' : ''}">${c.extra || ''}${c.waves ? gnm : ''}</div>` : ''}
     <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : gnm ? gnm.replace('gnm-serit vs2-gnm', 'gnm-serit vs2-gnm alt') : '<span class="sp"></span>'}
-      ${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}
-      <button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button>
       <button class="btn red big vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Başla'}${c.energy ? ` ${ri('energy', '#fff')} ${c.energy}` : ''}</button></div>`;
 }
 // O-3 / O-9: "Olası Ganimet" şeridi. Veri yalnız sunucudan: codex.stage { stage, tier } / codex.dungeon { mode, floor? } →
@@ -413,7 +413,10 @@ new MutationObserver(() => {
     const rot = document.documentElement.classList.contains('rot'), L = [], vw = rot ? innerHeight : innerWidth, vh = rot ? innerWidth : innerHeight;
     for (const e of ov.children) {
       if (e === bn || !gor(e)) continue;
-      if (e.classList.contains('hud') || e.classList.contains('bopen')) { const k = kutu(e); if (e.classList.contains('active')) { k[0] -= 24; k[2] += 24; k[1] -= 8; k[3] += 8; } L.push(k); } // sırası gelen (yürüyen) birime pay
+      if (e.classList.contains('hud') || e.classList.contains('bopen')) { const k = kutu(e); if (e.classList.contains('active')) { k[0] -= 24; k[2] += 24; k[1] -= 8; k[3] += 8; } L.push(k);
+        // B3 T12 (B): baş üstü çubuğun altındaki GÖVDE de engeldir (dalga/yetenek bandı kahramanın ya da düşmanın gövdesine binmesin);
+        // gövde kutusu çubuğun ortasından aşağı, ekran yüksekliğine oranla (tek kahraman ≈ %60 boy, yarı genişlik ≈ %17)
+        if (e.classList.contains('hud')) { const cx = (k[0] + k[2]) / 2, yw = vh * 0.17; L.push([cx - yw, k[3], cx + yw, Math.min(vh, k[3] + vh * 0.58)]); } } // sırası gelen (yürüyen) birime pay
       else if (e.classList.contains('banner') && e.g2Yer) { const o = gbr(ov); for (const p of parcalar(e)) L.push([o.left + e.g2Yer.x + p[0], o.top + e.g2Yer.y + p[1], o.left + e.g2Yer.x + p[2], o.top + e.g2Yer.y + p[3]]); }
     }
     if (bui && !bui.hidden) for (const e of bui.children) {

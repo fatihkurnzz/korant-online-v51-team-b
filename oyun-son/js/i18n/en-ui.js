@@ -2659,6 +2659,7 @@ export const EN_UI = {
   'Bir denemede başarı şansını {0} katına çıkarır. Nadirdir: boss ve kaptanlardan düşer, Akın\'da 500 puanı geçene verilir.': 'Multiplies the success chance of one attempt by {0}. It\'s rare: drops from bosses and captains, and is given to those who pass 500 points in a Raid.',
   'yağmur: +%{0}': 'rain: +{0}%',
   'Madeni büyüt': 'Expand the mine',
+  'Büyüt': 'Expand', // B3 T12 (B): Maden · büyütme düğmesi fiili
   'Seviye {0}: saatte {1} cevher · seviye {2} gerekli': 'Level {0}: {1} ore per hour · needs level {2}',
   '{0} {1} akçe': '{0} {1} Akçe',
   'Maden seviyesi {0}/{1}': 'Mine level {0}/{1}',
