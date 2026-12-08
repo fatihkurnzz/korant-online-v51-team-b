@@ -6,12 +6,12 @@ tahmin etmez; kullanıcı tohumları ayrı (salt okunur) bir doğrulama ortamın
 verdiğinde, koşudan önce şu denetimleri yapar ve makinece okunur JSON basar:
 
   a  çalışma ağacı temiz ve HEAD == aday
-  b  dondurulmuş koşucu/fikstür/ölçüt SHA-256'ları belge tablosuyla eşleşiyor
-  c  N=200, NT=10, 54 seviye ve tohum formülleri kabul.py ile aynı
+  b  dondurulmuş NI-2 dosyaları belge tablosuyla, REV04 tanımları onaylı SHA-256'larla eşleşiyor
+  c  N=200, NT=40, 54 seviye ve tohum formülleri kabul.py ile aynı
   d  tohumlar kabul aralığında
   e  R28, R29-turnuva, R29-ölçüm, H1-ekonomi ve Köz aralıkları birbirinden ayrık
   f  hiçbiri test/denge/TOHUM_KAYDI.json'daki kullanılmış aralıklarla çakışmıyor
-  g  taahhüt dosyasının SHA-256'sı kayıtlı taahhütle aynı
+  g  taahhüt dosyasının SHA-256'sı kayıtlı taahhütle aynı (REV04 emanetçi kapsam notuyla)
 
 Tohum aralıkları kabul.py kaynağından (AST) TÜRETİLİR; H1/Köz biçimi
 test/pve/b2_ekonomi.py ve b2_koz_kos.py'nin gerçek argümanlarıdır.
@@ -34,21 +34,35 @@ KAYIT = 'test/denge/TOHUM_KAYDI.json'
 KABUL = 'test/denge/kabul.py'
 GECTI, KALDI, BILINMIYOR = 'GECTI', 'KALDI', 'BILINMIYOR'
 
-# Araçta sabitlenen kopya; belge tablosuyla çapraz doğrulanır (b).
+# Değişmeyen NI-2 sabitleri; B2_OLCUM_TANIMI_NI2.md tablosuyla çapraz doğrulanır (b).
 DONDURULMUS = {
     'test/denge/r28_actual.mjs': '56b1a7375da24f0d8bd3917068d9eea8ba4e8c33c2ede9551f0bb82bde8cfa16',
-    'tools/denge/meydan_kalibre.mjs': '82376710304b41f850f753e051790976afcbaf40e01656cba8a57349fcb648bb',
-    'test/denge/kabul.py': 'c23fa2cf52984ff00e1beabd04b9f5d249f20e1bf95436d62af95d3327279944',
     'test/denge/kabul_altyapi.mjs': 'ab14bd930021cac2501fb0d64a6aace908fb60d166ed625ffa03b3fb049cc9b2',
-    'test/denge/kabul_test.py': 'f8b8c3d4818d1e6efebe0c3f0fac7e5ff7bd0f4d0967fc175ee930ea771da356',
     'test/denge/R28_HEDEFLERI.json': '3cbfc2f1c30dec8bb3f8ba864f8f215d796dd2cf8593ff7206122dc69844743e',
     'test/denge/R29_META_OLCUTU.json': '30c2cc8f0489fe696d51ad2b3d268aaf87ec348805697bf067d92cc8329b4424',
     'test/denge/evidence/fixtures_default.json': '077686d41cb224c2ac1b74cae47f1677d2aca9525792cdc75cbf8e33a505f874',
     'test/denge/evidence/fixtures_alt.json': 'aed0774f6dbfa77666c4404bc4ae1d7ec729e1b5b8c9a660f1dbd9ffc37fdcfe',
     'test/denge/evidence/fixtures_offense.json': 'e520ae80dc896f89d9f7dc2c03aede70d3a5f51f5232ed31d6cfa11c9f8981ae',
 }
+NI2_TARIHSEL_ARACLAR = {
+    'tools/denge/meydan_kalibre.mjs': '82376710304b41f850f753e051790976afcbaf40e01656cba8a57349fcb648bb',
+    'test/denge/kabul.py': 'c23fa2cf52984ff00e1beabd04b9f5d249f20e1bf95436d62af95d3327279944',
+    'test/denge/kabul_test.py': 'f8b8c3d4818d1e6efebe0c3f0fac7e5ff7bd0f4d0967fc175ee930ea771da356',
+}
+# Onaylı REV04 merkezî tanımları (team-b/integration @ 45585678dff2583713f741d5e4f830c807c7b254)
+REV04_TANIMLAR = {
+    'test/denge/KS1_KABUL_TANIMI.json': '9a3398ee0564ce8bbe57712583a7843e6338b225bff050ff2a671981883273af',
+    'test/denge/R29_META_OLCUTU_v2.json': '8dfa1582ba1e90b510506ee87b51cc8ed94f3c88654b0ee3974c2d76d71d0468',
+}
+REV04_ARACLAR = (
+    'tools/denge/r29_secici.mjs',
+    'tools/denge/meydan_kalibre.mjs',
+    'test/denge/r28_ozet.py',
+    'test/denge/kabul.py',
+    'test/denge/kabul_test.py',
+)
 TAAHHUT = 'ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75'  # B2_BIRLESIK_HOLDOUT_NI2A_V2
-BEKLENEN = {'N': 200, 'NT': 10, 'seviye_sayisi': 54, 'ilk_seviye': 12, 'son_seviye': 65}
+BEKLENEN = {'N': 200, 'NT': 40, 'seviye_sayisi': 54, 'ilk_seviye': 12, 'son_seviye': 65}
 
 # H1 / Köz (kaynak: test/pve/b2_ekonomi.py, b2_koz_kos.py, koz_gercek.mjs, EKONOMI_65.mjs, b2_h1_ledger.mjs)
 H1_BLOK = 16                 # 16 blok × 64 (8 uzmanlık × 4 premium × 2 halk) = 1.024 yörünge
@@ -112,12 +126,13 @@ def belge_tablosu(metin):
 
 
 def denetle_sha(depo, sabit=None):
+    ozel_sabit = sabit is not None
     sabit = DONDURULMUS if sabit is None else sabit
     belge = Path(depo) / BELGE
     if not belge.is_file():
         return sonuc(KALDI, f'{BELGE} yok')
     tablo = belge_tablosu(belge.read_text())
-    satirlar, kaldi = {}, False
+    satirlar, rev04_tanim_satirlar, rev04_arac_satirlar, kaldi = {}, {}, {}, False
     for yol, pin in sabit.items():
         dosya = Path(depo) / yol
         gercek = sha256(dosya) if dosya.is_file() else None
@@ -125,7 +140,33 @@ def denetle_sha(depo, sabit=None):
         tamam = gercek == pin and belgede == [pin]
         kaldi |= not tamam
         satirlar[yol] = {'dosya': gercek, 'belge': belgede, 'arac_sabiti': pin, 'esit': tamam}
-    return sonuc(KALDI if kaldi else GECTI, {'belge': BELGE, 'dosyalar': satirlar})
+    if not ozel_sabit:
+        for yol, pin in REV04_TANIMLAR.items():
+            dosya = Path(depo) / yol
+            gercek = sha256(dosya) if dosya.is_file() else None
+            tamam = gercek == pin
+            kaldi |= not tamam
+            rev04_tanim_satirlar[yol] = {'dosya': gercek, 'rev04_sabiti': pin, 'esit': tamam}
+        for yol in REV04_ARACLAR:
+            dosya = Path(depo) / yol
+            var = dosya.is_file()
+            kaldi |= not var
+            rev04_arac_satirlar[yol] = {
+                'dosya': sha256(dosya) if var else None,
+                'var': var,
+                'ni2_tarihsel': NI2_TARIHSEL_ARACLAR.get(yol),
+            }
+    return sonuc(
+        KALDI if kaldi else GECTI,
+        {
+            'belge': BELGE,
+            'revizyon': 'REV04/KS1',
+            'dosyalar': satirlar,
+            'rev04_tanimlar': rev04_tanim_satirlar,
+            'rev04_araclar': rev04_arac_satirlar,
+            'rev04_notu': 'NI-2 belgesi değiştirilmez; REV04 koşucularının son hashleri aday dondurulurken emanetçi tarafından sabitlenir.',
+        },
+    )
 
 
 # ---------------------------------------------------------------- c
@@ -308,7 +349,8 @@ def denetle_kayit(araliklar, tohum, kayit, gizle):
 # ---------------------------------------------------------------- g
 def denetle_taahhut(dosya, beklenen):
     tanim = ('Taahhüdün hangi bayt dizisinden hesaplandığı depoda YAZMIYOR (BİLİNMİYOR); '
-             'araç "taahhüt dosyasının ham baytlarının SHA-256\'sı" varsayımını kullanır.')
+             'araç "taahhüt dosyasının ham baytlarının SHA-256\'sı" varsayımını kullanır. '
+             'REV04/R29-meta-v2 gereği aday dondurulmadan önce emanetçi kapsamı doğrular.')
     if dosya is None:
         return sonuc(BILINMIYOR, {'beklenen': beklenen, 'tanim': tanim, 'neden': '--taahhut-dosyasi verilmedi'})
     if not Path(dosya).is_file():

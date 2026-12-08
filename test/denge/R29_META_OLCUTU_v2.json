@@ -1,0 +1,55 @@
+{
+  "revision": "R29-meta-v2/REV04",
+  "status": "approved_definition_not_executable_acceptance_yet",
+  "historical_definition": "test/denge/R29_META_OLCUTU.json",
+  "acceptance_definition": "test/denge/KS1_KABUL_TANIMI.json",
+  "profiles": [
+    "default",
+    "alt",
+    "offense"
+  ],
+  "specialist_order": [
+    "sur",
+    "yaran",
+    "agu",
+    "nisanci",
+    "otaci",
+    "bozan",
+    "alaz",
+    "boran"
+  ],
+  "strata": [
+    "standard4",
+    "rare7"
+  ],
+  "selection_seed_pairs": 40,
+  "measurement_seed_pairs": 200,
+  "separate_stratum_matrices": true,
+  "profiles_per_matrix": 24,
+  "combinations_per_stratum": 6561,
+  "selection_measurement_seeds_disjoint": true,
+  "selector": {
+    "method": "exhaustive_pure_profile_min_regret",
+    "regret": "best legal unilateral profile mean score vs fixed seven opponents minus selected profile mean score vs same opponents",
+    "objective_order": [
+      "min_max_regret",
+      "min_sum_regret",
+      "lexicographic_specialist_profile_order"
+    ],
+    "balance_violation_objective": false,
+    "tie_numeric_representation": "must be specified and frozen before execution"
+  },
+  "report": [
+    "raw_matrix",
+    "selected_profiles",
+    "unilateral_alternative_scores",
+    "regret",
+    "selection_stability",
+    "seed_cluster_SE_CI95",
+    "seed_and_source_hashes"
+  ],
+  "automatic_nt80": false,
+  "mandatory_stability_threshold": false,
+  "second_selector": false,
+  "holdout": "custodian verifies commitment scope; if needed version before candidate freeze and before viewing secret results"
+}
