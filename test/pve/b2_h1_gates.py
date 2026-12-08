@@ -7,10 +7,12 @@ import json
 from pathlib import Path
 from statistics import mean, stdev
 import math
+from fractions import Fraction
 
 from b2_ekonomi import PATHS, TARGETS, sha
 from b2_koz_kok import read
 from b2_koz_ozet import gear
+from b2_rev04_olcut import POLICY_SHA256, finite_nonnegative, load_policy
 
 UNITS = 1024000
 MILLI = 1024
@@ -94,7 +96,8 @@ def in_band(ci, lower, upper):
 
 def check_pay(row):
     units = row['payUnits']
-    if type(units) is not int or units < 0 or units != row['pay'] * MILLI:
+    if (type(units) is not int or not 0 <= units <= 2**53 - 1
+            or not finite_nonnegative(row['pay']) or units != row['pay'] * MILLI):
         raise ValueError('Geçersiz tam sayı Köz payı')
     return units
 
@@ -153,48 +156,83 @@ def raid(raids, economy, samples=8):
             'role_tier_faction':{'/'.join(map(str,k)):mean(v) for k,v in sorted(profile.items())}}
 
 
+def _role_ratio(values, limit):
+    # All supplied totals/means are exact integers or Fractions. Compare without
+    # rounding the result, and keep zero denominators from becoming a PASS.
+    if min(values) <= 0:
+        return None, False
+    ratio = Fraction(max(values)) / Fraction(min(values))
+    return float(ratio), ratio <= Fraction(str(limit))
+
+
 def equipment(file):
+    policy = load_policy()['economy']
+    levels = {int(k) for k in policy['gear_ratio_ci95_inclusive']}
     rows = list(read(file))
-    data = [{**r,'cohort':0,'pay':check_pay(r)/UNITS} for r in rows]
+    data = [{**r, 'cohort': 0, 'pay': check_pay(r)} for r in rows]
     result = gear(data,1373000002,4000)
     role_cells = defaultdict(list)
     for (level,group,path),samples in itertools.groupby(
         sorted(data,key=lambda r:(r['L'],r['gear'],r['path'])),
         key=lambda r:(r['L'],r['gear'],r['path'])):
         values = list(samples)
-        assert len(values)%2==0 and {r['k']%2 for r in values}=={0,1}
-        role_cells[path].append(mean(r['pay'] for r in values))
-    assert len(role_cells)==8 and {len(cells) for cells in role_cells.values()}=={9}
+        if {r['k'] for r in values} != set(range(len(values))) or len(values)%2:
+            raise AssertionError('Eksik/yan eşya örneklem kapsamı')
+        role_cells[path].append(Fraction(sum(r['pay'] for r in values), len(values)))
+    if set(result) != levels or set(role_cells) != set(PATHS) or {len(cells) for cells in role_cells.values()} != {9}:
+        raise AssertionError('Eksik eşya seviye/uzmanlık kapsamı')
     role = {p:mean(means) for p,means in role_cells.items()}
-    ratio = max(role.values())/min(role.values())
-    return {'profiles':len(rows),'role_means_equal_gear_budget':role,'role_ratio':ratio,
-            'role_pass':ratio<=1.50,'rare7_over_rare5':result,
-            'gear_pass':set(result)=={30,50,65} and all(
-                in_band(v['ratio_ci95'],1.15,1.30) for v in result.values())}
+    ratio, role_pass = _role_ratio(list(role.values()), policy['role_ratio_max'])
+    # Preserve original displayed whole-Köz units; bootstrap ran on exact units.
+    for value in result.values():
+        value['per_gear_mean'] = {k: v/UNITS for k,v in value['per_gear_mean'].items()}
+        value['role_means'] = {p: {k:v/UNITS for k,v in g.items()} for p,g in value['role_means'].items()}
+    return {'profiles':len(rows),'role_means_equal_gear_budget':{p:float(v/UNITS) for p,v in role.items()},
+            'role_ratio':ratio, 'role_pass':role_pass, 'role_status':'BLOCKED' if ratio is None else ('PASS' if role_pass else 'FAIL'),
+            'rare7_over_rare5':result, 'policy_sha256':POLICY_SHA256,
+            'gear_pass':all(v['status']=='PASS' for v in result.values()),
+            'gear_status':('BLOCKED' if any(v['status']=='BLOCKED' for v in result.values()) else
+                           'PASS' if all(v['status']=='PASS' for v in result.values()) else 'FAIL')}
 
 
 def exact_role_budget(file):
+    policy = load_policy()['economy']
     cells = defaultdict(dict)
     budgets = defaultdict(set)
     for row in read(file):
         key = row['level'],row['stratum'],row['path'],row['tier'],row['faction']
         k = row['k']
-        assert row['valid'] and k not in cells[key]
-        cells[key][k] = row['payUnits']/UNITS
-        budgets[key[:2]].add(tuple(row['cost'][x] for x in ('a','s','dust')))
-    assert {len(v) for v in budgets.values()} == {1}
-    grid = set(itertools.product((30,50,65),('standard4','rare7'),PATHS,range(4),('sancak','ocak')))
-    assert set(cells) == grid and {frozenset(v) for v in cells.values()} == {frozenset(range(8))}
-    path_pay = {path:mean(mean(v.values()) for key,v in cells.items() if key[2]==path) for path in PATHS}
+        units = row['payUnits']
+        cost = tuple(row['cost'][x] for x in ('a','s','dust'))
+        if (type(key[0]) is not int or type(key[3]) is not int or type(k) is not int
+                or row['valid'] is not True or k in cells[key]
+                or type(units) is not int or not 0 <= units <= 2**53 - 1
+                or any(not finite_nonnegative(x) for x in cost)):
+            raise AssertionError('Geçersiz veya yinelenen eşit bütçe ölçümü')
+        cells[key][k] = units
+        budgets[key[:2]].add(cost)
+    if {len(v) for v in budgets.values()} != {1}:
+        raise AssertionError('Eşitsiz bütçe')
+    levels = tuple(int(k) for k in policy['gear_ratio_ci95_inclusive'])
+    grid = set(itertools.product(levels,('standard4','rare7'),PATHS,range(4),('sancak','ocak')))
+    if set(cells) != grid or {frozenset(v) for v in cells.values()} != {frozenset(range(8))}:
+        raise AssertionError('Eksik/yan eşit bütçe grid kapsamı')
+    path_pay = {path:mean(Fraction(sum(v.values()),len(v)) for key,v in cells.items() if key[2]==path) for path in PATHS}
     by_level = {}
+    sub_pass = []
     for L,group in sorted(budgets):
-        values = [mean(mean(v.values()) for key,v in cells.items() if key[:3]==(L,group,path)) for path in PATHS]
-        by_level[f'{L}/{group}'] = max(values)/min(values)
-    ratio = max(path_pay.values())/min(path_pay.values())
+        values = [mean(Fraction(sum(v.values()),len(v)) for key,v in cells.items() if key[:3]==(L,group,path)) for path in PATHS]
+        cell_ratio, ok = _role_ratio(values,policy['level_stratum_ratio_max'])
+        by_level[f'{L}/{group}'] = cell_ratio
+        sub_pass.append(ok)
+    ratio, overall = _role_ratio(list(path_pay.values()),policy['role_ratio_max'])
+    role_pass = overall and all(sub_pass)
+    blocked = ratio is None or any(v is None for v in by_level.values())
     return {'n':sum(map(len,cells.values())), 'equal_budget_cells':len(budgets),
-            'pay_per_role':path_pay,'role_ratio':ratio,'role_ratio_by_level_stratum':by_level,
-            'role_pass':ratio<=1.50 and all(value<=1.50 for value in by_level.values()),
-            'role_tier_faction':{'/'.join(map(str,key)):mean(v.values()) for key,v in sorted(cells.items())}}
+            'pay_per_role':{p:float(v/UNITS) for p,v in path_pay.items()},'role_ratio':ratio,'role_ratio_by_level_stratum':by_level,
+            'role_pass':role_pass, 'role_status':'BLOCKED' if blocked else ('PASS' if role_pass else 'FAIL'),
+            'policy_sha256':POLICY_SHA256,
+            'role_tier_faction':{'/'.join(map(str,key)):mean(v.values())/UNITS for key,v in sorted(cells.items())}}
 
 
 def main():
