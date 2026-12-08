@@ -539,457 +539,787 @@
     {
       "id": 41,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 42,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 43,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 44,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 45,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 46,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 47,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 48,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 49,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 50,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 51,
       "status": "KOSULLU",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 52,
       "status": "DIS_BAGIMLILIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 53,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 54,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 55,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 56,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 57,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 58,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 59,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 60,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 61,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 62,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 63,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 64,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 65,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 66,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 67,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 68,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 69,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 70,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DIS_BAGIMLILIK",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 71,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 72,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 73,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 74,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 75,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 76,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 77,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 78,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 79,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 80,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 81,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 82,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 83,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 84,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 85,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 86,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 87,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 88,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 89,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 90,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 91,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 92,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 93,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 94,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 95,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 96,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 97,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 98,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 99,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 100,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 101,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 102,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 103,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 104,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     },
     {
       "id": 105,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "FAZ_KANITLI_SERHLI_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "independent_acceptance": false,
+      "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
     }
   ],
   "activation_receipt": {
@@ -1021,14 +1351,22 @@
     "prompt_file": "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
   },
   "handover_checkpoint": {
-    "phase": "Faz 2 KAPANDI (Claude Opus 5.5)",
-    "parent_sha": "a00c7c4",
+    "phase": "Faz 7 B6-Ara/P7 dondurma — P8 ONCESI DURDU (Claude Opus 5.5)",
+    "product_sha": "a5cd69357bbbfe445de8f50bcb721fbda3b9211f",
+    "oyun_son_tree": "5367f2cfd4ef8b0fe1b1d00e9c0bf8f49b70f2eb",
+    "yapit_manifest_sha256": "750e5024faa0db14c2690d98de46655eb365dbeb11e018fa775894cfa60e9039",
     "verified_remote_tips": {
-      "team-b/gpt-koz-rev04": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa",
-      "claude/opus-55-developer-prep-5qkdws": "e012b4a (T2 59/108 kayit noktasinda durduruldu — TAMAMLANMADI; merge yok)"
+      "team-b/gpt-koz-rev04": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa (birlesmedi; deneme temiz)",
+      "claude/opus-55-developer-prep-5qkdws": "9206c28 (is e012b4a: T2 59/108 durduruldu — TAMAMLANMADI)"
     },
-    "next_actor": "Claude Opus 5.5 (Faz 3-7) -> Fable",
-    "next_step": "Faz 3 GPT rev04 deneme birlesimi + B2 -> Faz 4 P7-A PG16 -> Faz 5 B4 -> Faz 6 B5 -> Faz 7 B6-Ara/P7 dondurma; P8 oncesi DUR",
+    "blocked": [
+      "K1 canli ozel Yapit (Madde 24-25)",
+      "B2 kabul / Opus T2",
+      "ses manifest yeniden uretimi (dis kaynak dizini)",
+      "gizli holdout"
+    ],
+    "next_actor": "Fable",
+    "next_step": "FAZ7_B6_ARA_P7_DONDURMA.md §3 acik engeller; P8 dort bagimsiz denetim ayri",
     "independent_acceptance": false
   }
 }

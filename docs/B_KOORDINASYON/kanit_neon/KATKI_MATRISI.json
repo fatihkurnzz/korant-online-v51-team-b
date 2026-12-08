@@ -141,6 +141,27 @@
           ],
           "type": "Doğrudan",
           "independent_acceptance": false
+        },
+        {
+          "phase": "Faz 3–7",
+          "component": "GPT REV04 deneme birleşimi + B2 kapıları; P7-A PG16/güvenlik/yük/sunucu kipi; B4 boş VM ölçümü; B5 calistir.sh tam koşu; ses yeniden üretim denemesi; son yapıt paritesi + ZIP aracı (tools/yapit/zipla.py); B6-Ara/P7 dondurma belgesi",
+          "files": [
+            "tools/yapit/zipla.py",
+            "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+            "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+            "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+            "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+            "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+          ],
+          "evidence": [
+            "b2/faz3/*",
+            "p7a/*",
+            "b4/*",
+            "b5/*",
+            "yapit/SHA256SUMS.txt"
+          ],
+          "type": "Doğrudan (ürün kodu değişmedi)",
+          "independent_acceptance": false
         }
       ]
     }

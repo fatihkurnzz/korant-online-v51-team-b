@@ -27,3 +27,6 @@ cd yapit_paket && sha256sum -c SHA256SUMS.txt   # ZIP bütünlüğü (paket vars
 1. Özel (kamusal değil) bir Artifact'e `yapit_cikti/` içeriğini partiler sırasıyla yükle (`index.html` + `MANIFEST_SHA256.json` ilk gönderimde).
 2. Yayından sonra `dogrula.mjs --tarayici` senaryolarını canlı adreste tekrarla; sonuçları bu klasöre ekle.
 3. Kamuya açma yapılmaz (kullanıcı kuralı).
+
+## Güncelleme — son yapıt (Faz 6, 08.12.2026)
+Temiz `a5cd693` (ürün ağacı `5367f2c`) üzerinden yeniden üretildi: `kaynak_sha256` aynı, `manifest_sha256 750e5024faa0db14c2690d98de46655eb365dbeb11e018fa775894cfa60e9039`, tarayıcı 7/7 GEÇTİ. ZIP'ler `python3 -I tools/yapit/zipla.py` ile (6 ZIP, en büyüğü 27.998.618 B); [`SHA256SUMS.txt`](./SHA256SUMS.txt) bu son paketi gösterir. Yukarıdaki ilk özet tablosu erken (kirli ağaç) derlemeye aittir. Canlı yayın durumu değişmedi: **BLOCKED**.

@@ -1,0 +1,57 @@
+Sözdizimi (249 dosya)                       GECTI
+Göreli importlar                            GECTI
+Dosya sınırı (498/511 yayın) + başvurular GECTI
+Paket tazeliği (kaynak ↔ paket karması)  GECTI
+KORANT_V22_ORS_TEST                          GECTI
+KORANT_V23_XP_RULE_TEST                      GECTI
+KORANT_V23_XP_BATTLE_TEST                    GECTI
+KORANT_V32_HISAR_SINIR_TEST                  GECTI
+KORANT_V33_KRISTAL_TEST                      GECTI
+KORANT_V34_KRISTAL_TEKNIK_TEST               GECTI
+KORANT_V35_KRISTAL_MULTI_ROOM_TEST           GECTI
+KORANT_V36_EKONOMI_TEST                      GECTI
+KORANT_V11_PVP_DISPATCH                      GECTI
+P35 görev kabulü (274)                     GECTI
+R5 dönem politikası (40)                   GECTI
+birim/arena_liste_esit                       GECTI
+birim/arti_tavani                            GECTI
+birim/b2_ekonomi_koruma                      GECTI
+birim/cekilme_yenilgi                        GECTI
+birim/cevrimici_odul                         GECTI
+birim/d1_s1_olcum                            GECTI
+birim/en_tamamlama                           GECTI
+birim/f002_dev_kapisi                        GECTI
+birim/ganimet_onizleme                       GECTI
+birim/katki                                  GECTI
+birim/kitsecici                              GECTI
+birim/ls93_olay                              GECTI
+birim/posta_sil                              GECTI
+birim/ses_denetim                            GECTI
+birim/v51_ses                                GECTI
+birim/v51_yaratik                            GECTI
+birim/xp_goc                                 GECTI
+birim/zindan_onizleme                        GECTI
+B2 Köz H1 sözleşmeleri (node --test)      GECTI
+B2 Meydan kabul altyapısı (kabul_test.py)  GECTI
+icerik/butunluk                              GECTI
+icerik/ilerleme                              GECTI
+icerik/metin                                 GECTI
+icerik/adlar                                 GECTI
+icerik/efekt_animasyon                       GECTI
+icerik/yashka_kimlik                         GECTI
+icerik/en_anahtar (rapor)                    {"betik":"en_anahtar","rapor":{"en-content":{"anahtar":2481,"bayat":827,"buDegisiklikleBayatlayan":0},"en-ui":{"anahtar"
+EN kaynak dizgi taraması                    GECTI
+Replay kayıtları V11/V19/V82/V90 → güncel motor GECTI
+Replay uyumu (git, canlı) v11 → güncel motor GECTI
+Sunucu otoriteli savaş güvenliği (4 test) GECTI
+Güvenlik denetimi (guvenlik.test, PG dahil) GECTI
+Sunucu + PostgreSQL (7 test)                 GECTI
+Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM) GECTI
+Tarayıcı duman sancak (açılış+savaş)  GECTI
+Tarayıcı duman ocak (açılış+savaş)    GECTI
+Tarayıcı ses+yaratık sancak (müzik, NPC, savaş) GECTI
+Tarayıcı ses+yaratık ocak (müzik, NPC, savaş) GECTI
+Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021) GECTI
+Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act) GECTI
+Tarayıcı ses grafiği (kısma+süzgeç, 9) GECTI
+Tarayıcı ses döngüsü (çözme, dikiş)  GECTI

@@ -1,0 +1,283 @@
+### python3 test/pve/b2_rev04_koz_test.py 
+test_approved_policy (__main__.TestRev04Koz.test_approved_policy) ... ok
+test_ci_bounds (__main__.TestRev04Koz.test_ci_bounds) ... ok
+test_cli_gear_equal (__main__.TestRev04Koz.test_cli_gear_equal) ... ok
+test_corrupt_or_modified_policy (__main__.TestRev04Koz.test_corrupt_or_modified_policy) ... ok
+test_exact_equal_global_boundary (__main__.TestRev04Koz.test_exact_equal_global_boundary) ... ok
+test_exact_equal_invalid_row (__main__.TestRev04Koz.test_exact_equal_invalid_row) ... ok
+test_exact_equal_missing_duplicate (__main__.TestRev04Koz.test_exact_equal_missing_duplicate) ... ok
+test_exact_equal_subgroup_boundary (__main__.TestRev04Koz.test_exact_equal_subgroup_boundary) ... ok
+test_exact_equal_wrong_budget (__main__.TestRev04Koz.test_exact_equal_wrong_budget) ... ok
+test_exact_equal_zero_denominator (__main__.TestRev04Koz.test_exact_equal_zero_denominator) ... ok
+test_gear_above_upper (__main__.TestRev04Koz.test_gear_above_upper) ... ok
+test_gear_bad_integer_units (__main__.TestRev04Koz.test_gear_bad_integer_units) ... ok
+test_gear_bad_pay (__main__.TestRev04Koz.test_gear_bad_pay) ... ok
+test_gear_below_each_level (__main__.TestRev04Koz.test_gear_below_each_level) ... ok
+test_gear_duplicate (__main__.TestRev04Koz.test_gear_duplicate) ... ok
+test_gear_incomplete_grid (__main__.TestRev04Koz.test_gear_incomplete_grid) ... ok
+test_gear_lower_boundaries (__main__.TestRev04Koz.test_gear_lower_boundaries) ... ok
+test_gear_missing_level (__main__.TestRev04Koz.test_gear_missing_level) ... ok
+test_gear_upper_boundary (__main__.TestRev04Koz.test_gear_upper_boundary) ... ok
+test_gear_wrong_level (__main__.TestRev04Koz.test_gear_wrong_level) ... ok
+test_gear_wrong_role (__main__.TestRev04Koz.test_gear_wrong_role) ... ok
+test_gear_zero_denominator (__main__.TestRev04Koz.test_gear_zero_denominator) ... ok
+test_invalid_ci (__main__.TestRev04Koz.test_invalid_ci) ... ok
+test_missing_policy (__main__.TestRev04Koz.test_missing_policy) ... ok
+test_optimized_python_guard (__main__.TestRev04Koz.test_optimized_python_guard) ... ok
+test_original_h1_and_xp_cli (__main__.TestRev04Koz.test_original_h1_and_xp_cli) ... ok
+test_original_h1_t_values (__main__.TestRev04Koz.test_original_h1_t_values) ... ok
+test_original_trajectory_diagnostic (__main__.TestRev04Koz.test_original_trajectory_diagnostic) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.329s
+
+OK
+RC=0
+### python3 test/pve/b2_h1_dogrulayici_test.py 
+........
+----------------------------------------------------------------------
+Ran 8 tests in 6.078s
+
+OK
+RC=0
+### python3 tools/kabul/holdout_on_kontrol_test.py 
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 2.026s
+
+OK
+RC=0
+### python3 tools/kabul/b2_girdi_esitligi.py --help 
+usage: b2_girdi_esitligi.py [-h] [--kok KOK] {uret,denetle} [manifest]
+
+B2 teslimi: birleştirme sonrası simülasyon ETKİN GİRDİLERİNİN (kod + veri + fikstür + koşucu + ölçüt) eşitlik denetimi.
+
+  python3 tools/kabul/b2_girdi_esitligi.py uret  [--kok .] > docs/B_KOORDINASYON/kanit_fable2/B2_ADAY_GIRDILERI.json
+  python3 tools/kabul/b2_girdi_esitligi.py denetle docs/B_KOORDINASYON/kanit_fable2/B2_ADAY_GIRDILERI.json [--kok <birleşik ağaç>]
+
+Küme: savaş/ekonomi simülasyonunun okuduğu her dosya — `oyun-son/shared/**` (motor, ekonomi, tablolar), R28/R29 koşucuları ve
+fikstürleri, özgün eşikler, H1/Köz zinciri, B2 doğrulama altyapısı, uyum kayıtları. Arayüz/CSS/görsel/ses (B3) bu kümede DEĞİLDİR.
+Çıkış 0: birleşik ağaçtaki her etkin girdi aday manifestindeki SHA-256 ile aynı; 1: fark var (liste basılır; o kanıt devralınamaz).
+
+positional arguments:
+  {uret,denetle}
+  manifest
+
+options:
+  -h, --help      show this help message and exit
+  --kok KOK
+RC=0
+### node test/pve/b2_h1_contract.test.mjs 
+TAP version 13
+# Subtest: H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir
+ok 1 - H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir
+  ---
+  duration_ms: 2.350547
+  type: 'test'
+  ...
+# Subtest: H1 eşit katkı ve geçerli katılımın pozitif tabanı
+ok 2 - H1 eşit katkı ve geçerli katılımın pozitif tabanı
+  ---
+  duration_ms: 0.461449
+  type: 'test'
+  ...
+# Subtest: H1 eski eşik negatif kontrolü
+ok 3 - H1 eski eşik negatif kontrolü
+  ---
+  duration_ms: 0.485998
+  type: 'test'
+  ...
+# Subtest: H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey
+ok 4 - H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey
+  ---
+  duration_ms: 26.56931
+  type: 'test'
+  ...
+# Subtest: H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı
+ok 5 - H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı
+  ---
+  duration_ms: 64.953251
+  type: 'test'
+  ...
+# Subtest: gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş
+ok 6 - gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş
+  ---
+  duration_ms: 31.608699
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 142.120987
+RC=0
+### node test/pve/b2_h1_sources.test.mjs 
+{"successful_final_floor":["sur","agu","otaci","bozan","alaz","boran","nisanci","yaran"]}
+TAP version 13
+# Subtest: aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+ok 1 - aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+  ---
+  duration_ms: 7.450694
+  type: 'test'
+  ...
+# Subtest: son Yeraltı Ocağı katı ve gerçek nihaî ödül
+ok 2 - son Yeraltı Ocağı katı ve gerçek nihaî ödül
+  ---
+  duration_ms: 102.136425
+  type: 'test'
+  ...
+# Subtest: botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+ok 3 - botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+  ---
+  duration_ms: 20.512026
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.721907
+RC=0
+### node test/pve/b2_koz_sabit.test.mjs 
+TAP version 13
+# Subtest: eski Köz bakiyesi ve seri kayıt dönüşleri tam korunur
+ok 1 - eski Köz bakiyesi ve seri kayıt dönüşleri tam korunur
+  ---
+  duration_ms: 4.840827
+  type: 'test'
+  ...
+# Subtest: exponential: pozitif taban, azalan getiri ve rol eşitliği
+ok 2 - exponential: pozitif taban, azalan getiri ve rol eşitliği
+  ---
+  duration_ms: 0.604997
+  type: 'test'
+  ...
+# Subtest: rational: pozitif taban, azalan getiri ve rol eşitliği
+ok 3 - rational: pozitif taban, azalan getiri ve rol eşitliği
+  ---
+  duration_ms: 0.323332
+  type: 'test'
+  ...
+# Subtest: gerçek baskın ve yeniden oynatma katkısı sabit nokta prototipinde kullanılır
+ok 4 - gerçek baskın ve yeniden oynatma katkısı sabit nokta prototipinde kullanılır
+  ---
+  duration_ms: 1259.499263
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1271.703256
+RC=0
+### node test/birim/b2_ekonomi_koruma.mjs 
+GECTI baskın: aynı savaş ikinci kez kapatılamaz; Köz birikimi bir kez yazılır
+GECTI baskın: günlük 3 gerçek hak; 4. başlangıç reddedilir ve birikim değişmez
+GECTI baskın: hamlesiz kapanış reddedilir, Köz yazılmaz (AFK/eksik katılım)
+GECTI Örs: Közsüz yükseltme, +5 güvenli, +6↑ Muskasız tek kademe düşüş, Muska düşüşü önler, ≤+5 Muska boşa harcanmaz
+b2_ekonomi_koruma: 4 test GECTI
+RC=0
+### node test/uyum/replay_kayit.mjs 
+{
+ "gecti": true,
+ "guncel_motor": 93,
+ "dosya": {
+  "v11.json.gz": {
+   "etiket": "V11",
+   "motor": 11,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v19.json.gz": {
+   "etiket": "V19",
+   "motor": 19,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v82.json.gz": {
+   "etiket": "V82",
+   "motor": 82,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v90.json.gz": {
+   "etiket": "V90",
+   "motor": 90,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  }
+ },
+ "kip": {
+  "arena": 192,
+  "stage": 192,
+  "banner": 96,
+  "anit": 160,
+  "depth": 128,
+  "kule": 32,
+  "well": 128,
+  "siege": 96
+ },
+ "toplam": 1024,
+ "esit": 1024,
+ "kayit_sha256": {
+  "v11.json.gz": "25ea9cbb9f5fde724dc0181fde9dcf9c1b78ac2057a8118d9da3eaac570b1ec3",
+  "v19.json.gz": "e43f825fd200c769ec000c9f160c853c223d398d8f705e4fe484c31aa94e6ee0",
+  "v82.json.gz": "39e9e4921597ea4614907469d9508f05efb69ea7556d7816b683f83428380762",
+  "v90.json.gz": "96a677e0735140b42c862b35f860385c91065a62db15a7690f23bba61db1d186"
+ },
+ "hata": [],
+ "hata_sayisi": 0
+}
+RC=0

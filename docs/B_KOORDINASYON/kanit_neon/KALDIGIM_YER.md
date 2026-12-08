@@ -1,5 +1,7 @@
 # Kaldığım Yer — Korant Online V51 (Neon → Claude Fable GitHub Devir Takibi)
 
+> **08.12.2026 — EN GÜNCEL (Claude Opus 5.5): Faz 3–7 tamamlandı, P8 öncesi DURULDU.** Dondurma: [`FAZ7_B6_ARA_P7_DONDURMA.md`](./FAZ7_B6_ARA_P7_DONDURMA.md) (ürün `a5cd693`, oyun-son ağacı `5367f2c`, yapıt manifest `750e5024…`). P7-A PG16 GEÇTİ; B4 brotli 25,4/5,8 sn GEÇTİ (sıkıştırmasız soğuk şerh); B5 `calistir.sh tarayici` TÜMÜ GEÇTİ; yapıt 7/7. BLOCKED: canlı Yapıt (K1), B2 kabul (Opus T2 59/108), ses manifest yeniden üretimi (dış kaynak dizini), holdout. Sıradaki aktör: **Fable** (§3 açık engeller). `p8_ready:false`, `independent_acceptance:false`.
+
 > **08.12.2026 — GÜNCEL (Claude Opus 5.5): Faz 2 KAPANDI.** Madde 21–23, 26–38 `KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR`; Madde 24–25 şerhli `BLOCKED` (canlı Artifact yayını bu oturumda yapılamıyor; paket+SHA256SUMS+talimat hazır). Canlı Playwright 21/21, Tur 17 12/12 (JS hatası 0), Node 14/14, yapıt 511 dosya statik+tarayıcı 7/7. Rapor: [`b3/FAZ2_URUN_DOGRULAMA_RAPOR.md`](./b3/FAZ2_URUN_DOGRULAMA_RAPOR.md), [`yapit/ERKEN_YAPIT_SERHLI_RAPOR.md`](./yapit/ERKEN_YAPIT_SERHLI_RAPOR.md). Yeni paket `pk-oyun-20ecb1d468.js`. Opus dalı `e012b4a` (T2 59/108'de durdu) TAMAMLANMADI → Opus birleşimi yok. Sıradaki: Faz 3 → Faz 7, P8 öncesi DUR. Genel UI kalite düzeltmeleri (Tur 17'deki 667/1280 dokunma alanları dahil) Fable'ındır.
 
 - **Etkin Dal:** `team-b/batu-devam` (`fatihkurnzz/korant-online-v51-team-b`)
