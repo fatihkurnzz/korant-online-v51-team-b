@@ -1,5 +1,7 @@
 # Korant Online V51 — B Takımı ŞERHLİ B6-Ara Devir Belgesi
 
+> **Fable başlangıcı:** Önce [FABLE_DEVIR_BASLA.md](FABLE_DEVIR_BASLA.md) ve bu belgenin son §13 ekini oku. Eski bölüm ve hedefler tarihsel kayıttır; güncel talimat üstün gelir.
+
 - **Tarih:** 2026-12-08
 - **Dal:** `team-b/batu-devam`
 - **Belgenin dayandığı HEAD:** `4715467` (B3 Tur 12 düzeltmeleri)
@@ -437,3 +439,24 @@ Not: `p7a_duman.js` içinde mutlak yol var (`/home/user/korant-online-v51-team-b
 **Güncel Yapıt: YAYINDA (özel, yalnız sahibi)** — https://claude.ai/artifact/Fq5veJCATkVLDxkt7zcXiv , sürüm `1796733126-35e7`, oyun paketi `8f104d4`, 511 dosya. Şerh: derleme 516 dosya çıktığı için (sınır 511) yalnız yayın çıktısından 5 dosya çıkarıldı: `audio/arka-plan.mp3`, `boss.mp3`, `intro.mp3`, `kizil-goz.mp3` (Ogg Opus çalamayan eski tarayıcı yedeği; o tarayıcılarda bu 4 müzik çalmaz) ve `fonts/OFL-SourceSerif4.txt` (lisans metni; depoda duruyor). Kalıcı çözüm (yapılmadı): `tools/yapit` dosya sayısını ≤511'e indirecek kural. Canlı Yapıt elle oynanarak DOĞRULANMADI; sandbox testi bu sürümde koşulmadı.
 
 Not: `BK/B6_KAPANIS_MATRISI.md` içindeki eski Fable Yapıtı (`cb5b8f1` dönemi) bugünkü adayı temsil etmez ve B5/B6 kanıtı sayılmaz.
+
+---
+
+## 13) GÜNCEL KULLANICI TALİMATI — FABLE DEVİR ALACAK (08.12.2026)
+
+**Bu ek son bağlayıcı kullanıcı kararıdır.** Yukarıdaki Batu raporu tarihsel kanıttır; eski açık kararlar ve hedefler bu ekle ve güncel REV04 ile aşılır. Batu oturumuna erişilemiyor. Fable, aynı tek entegrasyon sorumluluğunu devralır; çalışmayı sıfırdan başlatmaz. Güncel dal başını kontrol et; bu ek öncesi teslim `7b80f3e`, oyun kaynağı `8f104d4`. Yalnız `team-b/batu-devam` üzerinde ürün çalış; mevcut yetki sınırları aynen.
+
+**İlk okunacak:** [integration — REV04_TEKNIK_GECIS.md §11–16](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/499c8be07444b4bfcc4c1b42b7f91a957218ea27/docs/B_KOORDINASYON/REV04_TEKNIK_GECIS.md), [merkezi REV04 karar kaydı](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/499c8be07444b4bfcc4c1b42b7f91a957218ea27/docs/B_KOORDINASYON/B2_KARAR_REV04_KABUL.md). Bu sabit sürümü ve daha sonra onaylanan güncel integration kararlarını esas al. Eski rapordaki <10 sn ortak hedef, enerji tavanı sorusu, S1 yeni mekanik önerisi ve müzik lisans araştırması geçerli talimat değildir.
+
+1. Kaldığın yerden gerçek açıkları tamamla. Tur16: 104/108 ≥85, üç zorunlu ret. Kristal Nöbeti iki halk 80/74, Yetenek Ağacı iki halk 69/66; 4 ganimetli Kragmir zafer düğme taşması açık. Tur17 commit yok; yeniden başlama zorunluluğu değil, gerçek son kaynak esas. ≥85 ve teknik retsiz ekranı yeniden tasarlama. Yeni pilot yok. Geçerli kanıtları koru; yalnız etkilenmiş alanları ve zorunlu eksik doğrulamaları tamamla.
+2. **Onaylı harita:** [VAHRAN_DIYAR_HARITASI_ONAYLI.png](https://drive.google.com/file/d/1J6ESQv26zhLCh19kWqzIpzjiMas41ebq/view?usp=drivesdk), 2336×1752, 8.321.345 bayt; SHA-256 `3a0507de16c4f4e18c24ac83a127d2af58d6f29398695102f90364eea7b4bdf1`. İndir ve hash doğrula; `oyun-son/sahneler/diyar_haritasi.webp` yerine optimize türevini kullan, tasarımı değiştirme. Mevcut tıklama/bölge mekanikleri ve TR/EN, iki halk, üç mobil profil korunur. Yeni yayın dosyası ekleme, kaynak PNG arşivde kalsın. Erişim engeli varsa dürüstçe kaydet, diğer işleri durdurma.
+3. Erken şerhli Yapıt yayını 516/511 nedeniyle BLOCKED. Gerçek yayın dışı, pakete gömülmüş kaynak dosyaları doğrulanmış `kaynak_yalniz` ile ayır; ürün varlığı veya dinamik import silme, sınırı yükseltme. Taze paket, başvuru/fail-closed, ≤511, ≤30.000.000 bayt/ZIP. Güncel özel oynanabilir Yapıtı gerçek erişilebilir bağlantı, temiz aday SHA, kapsam ve açık kusur şerhleriyle teslim et. Bu erken teslimi nihai PASS sayma.
+4. B4: mevcut 667×375 CDP 4× CPU, 1,6 Mbps/750 kbps/150 ms koşullarında ayrı üçer medyan soğuk ≤30 sn ve sıcak ≤10 sn. Hedef sağlanırsa sırf daha iyi sayı için optimizasyon uzatma. Performans/ürün sırasını koru. §13'teki güncel kapanış listesi (A/V, 108 ekran, 32 kapanış, P7-A, B5/B6 vb.) bağlayıcı; bağımsız kabul ayrı.
+5. Seviye atlama mevcut enerjiye **+120** ekler, tavana kırpılmaz. §13 diğer onaylı ürün kararları geçerli. Lisans belgelemesi kapalı; yalnız iki eski yedek müziğin güvenli ikamesi ve ACE-Step MIT bildirimi kalır. Yeni ses/müzik üretimi veya lisans araştırması yok.
+6. Opus `b2d0876` itibarıyla T1 tam ölçümü in_progress; sonuç ve gerçek teslim SHA'sını al, acele PASS ilan etme. GPT Köz/H1/ekonomi teknik teslimi `f318e7e` korunur. B0/B1 yeniden açılmaz; S1 yeni geliştirme kapalı, H1/XP/Köz eğrileri yeniden kalibre edilmez. Muhafız seed ve bağımsız kabul kuralları değişmez. Mevcut çalışma planını ve görev sıralamasını koru, ara onay isteme. Gerçek eksik/teknik kusur ve zorunlu doğrulamaları tamamla; aynı işi kör tekrarlama.
+
+Bu ek yalnız koordinasyon/devirdir, ürün değişikliği veya tamamlanmış test değildir. Tarihsel teslim raporu yukarıda aynen korunmuştur.
+
+### 13.1. Drive erişimi olmayan ortam için depo içi kaynak
+
+**Drive bağımlılığı kaldırıldı:** Onaylı harita, bu dalda `docs/B_KOORDINASYON/varlik_devir/VAHRAN_DIYAR_HARITASI_ONAYLI.webp` olarak hazırdır. 2336×1752 RGBA, WebP kalite 90, 1.003.114 bayt; SHA-256 `f215dfe22cd2f104635e043b18654deb23564d9472277879c641ad54b0c9759b`, Git blob `0163a55d38a0a23f6d4d87380c68a15bb1d3b5b8`. Özgün PNG'nin SHA-256'sı yukarıdaki kayıtta, kaynak arşivi Drive'dadır; üretim uygulaması için Drive erişimi gerekmez. Dosyayı hash doğrulayıp mevcut `oyun-son/sahneler/diyar_haritasi.webp` yerine entegre et; tasarım değişmez. Bu dosya dokümantasyon varlığıdır, şu anda oyun paketinde değildir.
