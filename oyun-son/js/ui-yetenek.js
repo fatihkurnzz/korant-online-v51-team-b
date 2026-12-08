@@ -60,12 +60,13 @@ function treeCol(t, ctx) {
     return `<button class="yt-n ${on ? 'on' : 'lock'} ${inL ? 'eq' : ''} ${YV.sel === s2.id ? 'sel' : ''} ${s2.type === 'passive' ? 'pas' : ''}" style="left:${P[i][0]}%;top:${P[i][1]}%;--l2:${P2[i][0]}%;--t2:${P2[i][1]}%" data-a="ytSel" data-id="${s2.id}" title="${esc(s2.name)}">${ico(s2)}${on ? '' : `<i class="yt-lk">${svg('lock')}</i>`}<em>${s2.req}</em></button>`;
   }).join('');
   const can = ctx.own && ok && ctx.free > 0 && pts < TREE_MAX;
-  const head = `<div class="yt-th"><span class="yt-ti">${skillIcon(list[0]?.id) || ri('skills')}</span><b>${esc(t.name)}</b><small>${ctx.own ? `${pts}/${TREE_MAX}` : ''}</small></div>`;
+  const head = `<div class="yt-th"><span class="yt-ti">${skillIcon(list[0]?.id) || ri('skills')}</span><b>${esc(t.name)}</b><small>${ctx.own ? `${pts}/${TREE_MAX}` : ''}</small>${ctx.own ? `<i class="yt-pr" aria-hidden="true" style="--p:${Math.round(100 * pts / TREE_MAX)}%"></i>` : ''}</div>`; // B3 Tur 16: ilerleme çubuğu (yalnız görünüm)
   const lock = !ok && ctx.own ? `<div class="yt-shut">${ri('lock')}<span>${own ? `Yalnız ${esc(PATHS[own].role)} uzmanlığında` : `${PATH.level}. seviyede`}</span></div>` : '';
   // B3 tur 5: kilitli ağaçta puan eklenemez (+1/+5 her zaman pasifti) → alt şeritte pasif düğmeler yerine kilit açıklaması durur;
   // harita kilit şeridi için aşağı itilmez, üç ağaç aynı sayıda düğüm satırı gösterir (667'de yarım/eksik sütun yok).
   const more = '<i class="yt-more" aria-hidden="true"><b></b></i>', pb = n => `<button data-a="tp" data-t="${t.key}" data-n="${n}" ${can && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`;
-  const add = !ctx.own ? more : lock ? `<div class="yt-add yt-add-lk">${lock}${more}</div>` : `<div class="yt-add">${pb(1)}${more}${pb(5)}</div>`;
+  // B3 Tur 16: +1/+5 düğmeleri seçili yetenek paneline taşındı (detail → ptRow); açık ağacın alt şeridinde yalnız kaydırma ipucu kalır
+  const add = !ctx.own ? more : lock ? `<div class="yt-add yt-add-lk">${lock}${more}</div>` : `<div class="yt-add yt-add-pl">${more}</div>`;
   return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}" data-v="${panoOf(ctx.cls, t.key)}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><i class="yt-kok" aria-hidden="true"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}</div>${add}</div>`;
 }
 // B3 Tur 12: sütunun altında görünmeyen düğüm kaldıkça "▾ N" kaydırma ipucu (sayı ölçülerek yazılır; sona inince söner)
@@ -89,8 +90,12 @@ function detail(ctx) {
   const btn = !ctx.own ? '<p class="mut yt-prev">Önizleme: bu sınıfın yetenekleri.</p>'
     : S2.type === 'passive' ? `<p class="mut">${on ? 'Açık pasifler her zaman etkindir; düzene alınmaz.' : 'Açılınca kendiliğinden etkin olur.'}</p>`
     : on ? `<button class="yt-btn ${inL ? '' : 'go'}" data-a="skill" data-id="${S2.id}">${inL ? 'Düzenden çıkar' : 'Savaş düzenine ekle'}</button>` : `<div class="yt-req">${ri('lock')} Kilitli · ${need}</div>`;
+  // B3 Tur 16 (yalnız yerleşim): ağaca puan düğmeleri (+1/+5) seçili yeteneğin ağacı açıksa onun, değilse uzmanlık ağacının satırında
+  const pt = ctx.own ? (S2.tree && ctx.trees.includes(S2.tree) ? S2.tree : ctx.trees[ctx.trees.length - 1]) : null, PT = pt ? treeOf(ctx.cls).find(t => t.key === pt) : null;
+  const ptp = pt ? (ctx.h.tree[pt] || 0) : 0, ptCan = pt && ctx.free > 0 && ptp < TREE_MAX, pbd = n => `<button data-a="tp" data-t="${pt}" data-n="${n}" ${ptCan && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`;
+  const ptRow = PT ? `<div class="yt-pv"><span><b>${esc(PT.name)}</b><small>${ptp}/${TREE_MAX}</small></span>${pbd(1)}${pbd(5)}</div>` : '';
   return `<div class="yt-det"><div class="yt-dh">${ico(S2)}<div><b>${esc(S2.name)}</b><small>${on ? (inL ? 'Düzende' : 'Açık') : ctx.own ? 'Kilitli' : ''}</small></div></div>
-    <p class="yt-desc">${esc(describe(S2))}</p><h5>Bilgiler</h5><div class="yt-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>${btn}</div>`;
+    <p class="yt-desc">${esc(describe(S2))}</p><h5>Bilgiler</h5><div class="yt-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>${btn}${ptRow}</div>`;
 }
 
 export function ytView(hid) {
