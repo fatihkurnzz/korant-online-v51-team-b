@@ -1,0 +1,16 @@
+{
+  "revision": "REV04/KS1",
+  "max_full_developer_validations": 2,
+  "entries": [
+    {
+      "manifest_id": "ca734609e4e7a124bed590662d92c034070e51226d04d1c2d9d3afc8af2b9fe7",
+      "candidate_id": "rev04-T1-oyunson-a4726760e745",
+      "inputs_hash": "8bf553292fd774320383c8ecb059757a32dc76122284d1c0879e6cd1ba29e010",
+      "protocol": "both",
+      "r28_seed": 301000000,
+      "r29_seed": 548000000,
+      "status": "in_progress",
+      "started": "2026-12-08T10:23:41.542621+00:00"
+    }
+  ]
+}
