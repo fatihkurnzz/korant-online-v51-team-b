@@ -17,6 +17,16 @@
         "r28": 0,
         "r29": 6
       }
+    },
+    {
+      "manifest_id": "4ac98e14ddea9dca9243a8622e0e4957dad8e29f60de256ddbe9e3ac91960304",
+      "candidate_id": "rev04-T2-A3-78323f9",
+      "inputs_hash": "f23f9e8ecb266a3008b5965182621acdc39cecaf393920021afc55fcd7300ed8",
+      "protocol": "both",
+      "r28_seed": 301001000,
+      "r29_seed": 548001000,
+      "status": "in_progress",
+      "started": "2026-12-08T17:32:29.702495+00:00"
     }
   ]
 }
