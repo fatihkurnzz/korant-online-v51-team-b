@@ -26,10 +26,10 @@ function pos(i, n, cols = COLS) {
   const rows = Math.ceil(n / cols), r = Math.floor(i / cols), c = i % cols, k = r === rows - 1 ? n - r * cols : cols;
   return [k < cols ? (c + 1) * 100 / (k + 1) : (c + 0.5) * 100 / cols, (r + 0.5) * 100 / rows];
 }
-// Dallar: kökten (üst orta) çatal → ilk satır; sonra her düğüm üstündeki dal(lar)dan beslenir. Çizgi, hedef düğüm açıksa parlar.
+// Dallar: kökten (üst orta) çatal → ilk satır (B3 Tur 13: çatal haritanın üst kenarında, düğüm yuvalarının üstünde görünür); sonra her düğüm üstündeki dal(lar)dan beslenir. Çizgi, hedef düğüm açıksa parlar.
 function edges(P, n, cols, lit) {
   const L = (a, b, c, d, on) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${on ? 'lit' : ''}"/>`, out = [];
-  const top = P.slice(0, Math.min(cols, n)), y0 = top[0][1] / 2, any = top.some((_, i) => lit(i));
+  const top = P.slice(0, Math.min(cols, n)), y0 = 0, any = top.some((_, i) => lit(i));
   out.push(L(50, 0, 50, y0, any)); if (top.length > 1) out.push(L(top[0][0], y0, top[top.length - 1][0], y0, any));
   top.forEach((q, i) => out.push(L(q[0], y0, q[0], q[1], lit(i))));
   for (let i = cols; i < n; i++) {

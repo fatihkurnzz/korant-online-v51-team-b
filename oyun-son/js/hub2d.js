@@ -233,7 +233,11 @@ const S2_YER = {
   // Işınlanma Kapısı üst ortadaki arka sur kapısında (TALIMAT §3), Hazine sol ortadaki sandıklı bina, Karargâh ortadaki büyük çadır,
   // Sancak bayraklı sol kule, Hisar sağ arka burç, Dükkân sol ortadaki küçük çadır, Salon alt ortadaki çatılı bina, Görev Panosu sağdaki tezgâh çadırı,
   // Oba Avı sağdaki çitli talim alanı, Kapı sol alttaki sur kapısı. Sağ ön köşedeki demirci yalnız dekor (etiket yok); sağ üstteki çeşme/mangal da etiketsiz.
-  klan: { k_hazine: [19, 40, 0], k_sancak: [31, 28, 0], k_hisar: [83, 22, 0], k_hq: [50, 37, 0], k_salon: [37, 72, 0], k_dukkan: [33, 53, 0], k_gorev: [66, 58, 0], k_av: [82, 47, 0], gate: [22, 67, 0], portal: [50, 13, 0] } };
+  // B3 Tur 13 (yalnız görsel koordinat; puanlama notu 'etiketler yapılarla örtüşmüyor'): üst şerit/saat kutusu ve sohbet kaçınması (ui-hub.js
+  // h21Yerlesim) levhaları yapıdan kaydırıyordu → Işınlanma Kapısı portalın hemen altındaki basamaklara (portalın üstü üst şeridin altında
+  // kalıyor), Hisar sağ burcun gövdesine (çeşmeden uzak), Oba Avı çitli alanın içine (ateş/ağıl), Görev Panosu tezgâhın ilan tahtasına,
+  // Kapı sol alttaki sur kapısının burç/kemer tepesine (hazine sandıklarından ayrı). 880 ve 667'de iki halkta denetlendi.
+  klan: { k_hazine: [19, 40, 0], k_sancak: [31, 27, 0], k_hisar: [84, 33, 0], k_hq: [50, 40, 0], k_salon: [37, 72, 0], k_dukkan: [33, 52, 0], k_gorev: [65, 56, 0], k_av: [86, 51, 0], gate: [27, 66, 0], portal: [50, 27, 0] } };
 export const S2 = { ...S2_IRK.ocak };
 export const sehir2On = () => { try { return !/[?&]sehir=0/.test(location.search) && localStorage.getItem('dd_sehir') !== '0'; } catch { return true; } };
 export const sehir2Aktif = () => s2 && active2d();
