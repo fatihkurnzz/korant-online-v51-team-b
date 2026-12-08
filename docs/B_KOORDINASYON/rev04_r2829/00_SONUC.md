@@ -126,3 +126,7 @@ Hepsi `docs/B_KOORDINASYON/rev04_r2829/` altında:
 - `kanit/`: `onkontrol`, `pilot`, `tarihsel`, `hedefli1`, `T1` (108 ham gz + proof + `HAM_SHA256SUMS` + log), `hedefli2/{v1,v3}` + `AB_karsilastirma.txt`, `son_kontrol`
 - Araçlar: `tohum_cakisma.py`, `analiz.py`, `kit_probe.mjs`, `v3_kapsam.mjs` (yalnız v3 kopyasında çalışır), `karsilastir.py`, `s_satir.mjs`
 - `kit_v3_REDDEDILDI.patch`
+
+## 8. Ek yetki dönemi (08.12.2026 akşam) — bkz. `ek/00_DEVIR.md`
+Aday A3 (yerel katsayı yaması, `KIT_URUN=1` korunur): H3/H4 hedefli turlarında R28 0 ve R29 0 ihlal (dokunulan seviyeler). T2 başlatıldı,
+59/108 kayıt noktasında devir için durduruldu; **sonuç yok**, aynı tohumlarla devam edilecek. Bu bölüm §1–7'deki T1 kaydını değiştirmez.
