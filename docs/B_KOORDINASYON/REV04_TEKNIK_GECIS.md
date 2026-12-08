@@ -80,9 +80,9 @@ Neon'a REV04 talimatı gönderildi (kullanıcı teyidi); Köz teknik uyarlaması
 
 Kullanıcı: “Sıcak açılışta 10 soğukta 30 saniye olcak hedef”. Kesin uygulama: sıcak açılış medyanı ≤10 sn, soğuk açılış medyanı ≤30 sn; her biri üç gerçek ölçüm, 667×375 CDP 4× CPU, 1,6 Mbps/750 kbps/150 ms mevcut profil. Bu karar eski ortak <10 sn ve ideal <6 sn hedeflerinin yerine geçer. Hedefe ulaşıldığında sırf daha iyi sayı için yeni optimizasyon turu açılmaz. Gerçek ilk oynanabilir an, işlev regresyonu ve görsel/mekanik kalite korunur. Tarihsel REV04_SON belgesi bayt eşitliğiyle korunur; §8.6 performans hedefi ve eski planlardaki çelişen hedefler bu son kullanıcı kararıyla aşılır. Batu'nun mevcut grafik ve özel erken teslim yetkisi değişmez; yeni performans görevi şimdi başlatılmaz. B4 resmî ölçümü birleşik uygun adayda yapılır. Önceki gzip provası 57,2/11,2 sn resmî PASS değildir. Başka kabul ölçütü değiştirilmedi.
 
-## 12. Enerji — son kullanıcı kararı (08.12.2026)
+## 12. Enerji — düzeltilmiş son kullanıcı kararı (08.12.2026)
 
-Kullanıcı, seviye atlayınca enerjinin artmasının durmasını istedi. Uygulama: seviye atlama nedeniyle verilen +30 enerji bonusunu tamamen kaldır; yalnız tavanla sınırlama değildir. Mevcut normal enerji yenilenmesi ve diğer yetkili enerji kaynakları değiştirilmez. `shared/modes.js` addXp, `shared/content.js` ENERGY yapılandırması, savaş sonucu HUD ve TR/EN rehber/metinleri ile etkilenmiş test beklentileri birlikte incelenir; başka tüketicilere etkisi doğrulanmadan ortak sabit silinmez. Eski kayıtlardaki enerji veya eşya/veri keyfî biçimde azaltılmaz; eski replay ve XP/ekonomi etkisi hedefli olarak doğrulanır. Ürün değişikliği Batu'nun tek entegrasyon sorumluluğundadır; koordinatör ürün dalına yazmaz. Yeni mekanik geliştirme, S1 veya XP eğrisi kalibrasyonu açılmaz. Bu karar yalnız seviye atlama enerji bonusunu değiştirir. Diğer bekleyen ürün kararları henüz onaylanmış sayılmaz.
+Seviye atlandığında mevcut enerjiye 120 eklenir (ör. 80 → 200); 120'ye doldurma, 120'de kırpma veya bonus kaldırma değildir. Önceki yanlış yorum geçersizdir. Normal enerji yenilenmesi ve diğer enerji kaynakları değişmez. Batu birleşik ürün aşamasında bonusu, TR/EN HUD/rehber metinlerini ve etkilenmiş testleri uyumlaştırır; eski kayıtlar keyfî azaltılmaz. XP/ekonomi üzerindeki gerçek etkisi doğrulanır; XP eğrisi kendiliğinden yeniden kalibre edilmez. Bu kayıt uygulama veya test PASS değildir.
 
 ## 13. Kullanıcının onayladığı kalan ürün kararları ve tek kapanış listesi (08.12.2026)
 
@@ -90,7 +90,7 @@ Kullanıcı önceki önerilerin tümünü onayladı; müzik lisanslarının zate
 
 | Kimlik | Karar ve kapanış kanıtı | Sorumluluk |
 |---|---|---|
-| E-ENERJI | Seviye atlama +30 enerji kaldırılır (§12); diğer enerji kaynakları, kayıtlar ve XP hedefleri korunur; TR/EN UI/rehber ve etkilenmiş ekonomi/replay testleri. | Batu, birleşik ürün aşaması; GPT ekonomi etkisi teknik destek |
+| E-ENERJI | Seviye atlama bonusu +120 olarak mevcut enerjiye eklenir (§12); diğer enerji kaynakları, kayıtlar ve XP hedefleri korunur; TR/EN UI/rehber ve etkilenmiş ekonomi/replay testleri. | Batu, birleşik ürün aşaması; GPT ekonomi etkisi teknik destek |
 | O-12 | Zafer/yenilgi ezgisi yalnız sunucu/otoriter savaş sonucu doğrulandıktan sonra bir kez çalar. Bandın erken gösterilmesi erken ezgi zorunluluğu değildir; mevcut doğru davranış korunur, çift çalma ve çıkış temizliği hedefli doğrulanır. | Batu |
 | P7A-AL | Çevrimiçi sandık hazır/AL durumu gerçek otoriter ödül hakkına uyar; erken AL yok, çift ödeme yok; yeniden giriş ve zaman sınırı kontrolü. | Batu |
 | P7A-LOCAL | Yerel çıkışta gereksiz ağ isteği ve 501 kaldırılır; gerçek uzak çıkış/kayıt işlevi korunur. | Batu |
