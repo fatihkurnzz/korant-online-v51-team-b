@@ -1,5 +1,8 @@
 # B2-02 Köz Ekonomisi — Kesin Ürün Kararı (H1) ve Kabul Kapıları
 
+> **08.12.2026 — REV04 YÜRÜRLÜKTE (kullanıcı onayı).** [Bağlayıcı REV04 kararı](B2_KARAR_REV04_KABUL.md), bu dosyadaki çelişen R28/R29/NT/0-ihlal/S1/Köz/yetki hükümlerine üstün gelir. Eski kayıtlar tarihsel korunur. KS1 ve R29 v2 teknik uygulaması henüz tamamlanmadı; yeni ölçüm sonucu veya PASS iddiası yok. Batu yalnız grafik + açık iş kaydı + özel şerhli B6-Ara Yapıt; Opus kapalı, Batu tek entegratör, izole teknik destek. B3/B4/B5/B6 ve bağımsızlık, güvenlik, yayın sınırları korunur.
+
+
 - **Karar Tarihi:** 2026-12-03
 - **Karar Sahibi:** Kullanıcı / GPT (kesin ürün kararı)
 - **Ortak Kayıt:** Neon (`team-b/integration`, belge-only; B2-02 ve B2 kabulü **AÇIK** kalır, bu ürün kararıyla B2 kapatılmaz)
