@@ -21,7 +21,7 @@ R.muzik_sure = H.MUZIK; R.amb_sure = H.AMB; R.sfx_nokta = H.SFX; R.npc_nokta = H
 
 // ---- kimlik → kod eşlemesi ----
 const adlar = (T, id) => Object.entries(T).filter(([, i]) => i === id).map(([n]) => n);
-R.eski_muzik = { 'mus.intro': X.INTRO_URL, 'mus.fragman': X.MUSIC_URL, 'mus.tema': X.HUB_URL, 'mus.battle': 'sentez', 'mus.boss': X.BOSS_URL };
+R.eski_muzik = { 'mus.intro': X.INTRO_URL, 'mus.fragman': X.MUSIC_URL, 'mus.tema': 'sentez', 'mus.battle': 'sentez', 'mus.boss': 'sentez' };
 for (const n of Object.keys(R.eski_muzik)) { const L = X.LOOPS[n]; R.eski_muzik[n] = { url: L?.url ?? null, urls: L?.urls ?? null, g: L?.g, fade: L?.fade, b: L?.b, sentez_yedek: !L?.url }; }
 R.muzik = Object.keys(H.MUZIK).map(id => {
   const kisa = adlar(X.V51_TEK_MUZIK, id), n = `mus.v51.${id}`, L = X.LOOPS[n];

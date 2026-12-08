@@ -63,7 +63,7 @@ export const META_HANDLERS = {
     if (i !== onlineNext(o)) fail('not-yet', 'Sandıklar sırayla açılır: önce bir öncekini al.');
     if (o.ms < S.min * 60000) fail('not-yet', `${S.min} dakika oyunda kalınca açılır.`);
     needBagFor(p, S.give);
-    o.got.push(i); o.ms = 0; // sıralı: sıradaki sandığın sayacı şimdi başlar
+    o.got.push(i); o.ms = 0; o.at = env.now; // sıralı: sıradaki sandığın sayacı şimdi başlar
     return { i, loot: grantAll(p, resolveDrops(p, S.give, env), { nt: 1 }) };
   },
   // ---- Haftalık görevler: günlüklerle aynı kural (tamamlanınca al, bir kez), hafta pazartesi 00:00'da yenilenir ----

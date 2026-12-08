@@ -148,7 +148,7 @@ if (existsSync(OZ)) {
   }
   TAB.etkin_duzey = etkin;
   const kirpar = O.dosyalar.filter(d => d.tepe_dbfs > 0).map(d => d.dosya).sort();
-  t(JSON.stringify(kirpar) === JSON.stringify(['audio/arka-plan.ogg', 'audio/boss.ogg', 'audio/kizil-goz.ogg']), 'çözülünce 0 dBFS üstü yalnız master\'ı olmayan eski 3 Opus kopyası: ' + kirpar);
+  t(JSON.stringify(kirpar) === JSON.stringify(['audio/kizil-goz.ogg']), 'çözülünce 0 dBFS üstü yalnız master\'ı olmayan eski Opus kopyası: ' + kirpar);
   for (const d of O.dosyalar) if (d.ikiz) t(Math.abs(d.n - d.ikiz_n) <= 1024, `${d.dosya}: .ogg/.m4a süre farkı ${d.n - d.ikiz_n} örnek`); // ≤ 1 AAC çerçevesi (sondaki dolgu; Chromium kırpar)
 }
 

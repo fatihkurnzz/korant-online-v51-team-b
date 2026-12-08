@@ -64,9 +64,18 @@ hooks.sfx = (kind, a) => {
 };
 
 // ---------- İşlem sonuçları ----------
-let unread = null;
+let unread = null, lastBattleResultId = null;
+function playBattleResult(id, r) {
+  if (!r) return;
+  const key = id != null ? String(id) : null;
+  if (key && key === lastBattleResultId) return;
+  if (key) lastBattleResultId = key;
+  for (const [n, o] of actionSounds('battle.finish', r)) ui(n, 3, o);
+}
+hooks.battleResult = (id, r) => playBattleResult(id, r);
 taps.add((type, payload, p) => {
   p.then(r => {
+    if (type === 'battle.finish') { playBattleResult(payload?.id, r); return; }
     if (type === 'anvil.upgrade') {
       const seq = anvilSeq || ++anvilSeq;
       const ms = Math.round(anvilLeft() * 1000) + 40; // UI hooks.anvilResult önce gelmezse yedek tetikleyici
@@ -80,7 +89,8 @@ taps.add((type, payload, p) => {
     }
     if (type === 'notif.read') { unread = 0; return; }
     for (const [n, o] of actionSounds(type, r, payload)) ui(n, 3, o);
-  }, () => {
+  }, err => {
+    if (type === 'battle.finish' && err?.info?.done) { playBattleResult(payload?.id, err.info.done); return; }
     if (type === 'anvil.upgrade') { clearTimeout(anvilTimer); anvilTimer = 0; anvilAt = -1e9; stop('anvil.tension', 0.05); }
     ui(errorSound(type), 3);
   }).catch(() => { }); // ses kancasındaki bir hata oyuna "yakalanmamış hata" olarak yansımaz
@@ -132,7 +142,7 @@ onLock(() => hold('kilit', true));
 
 // ---------- Ortam ve ezgi: bulunulan yere göre ----------
 const battleUI = document.getElementById('battleUI'), root = document.documentElement;
-let wasBattle = false, sceneKey = '', scenePlace = '';
+let wasBattle = false, prevPlace = '', sceneKey = '', scenePlace = '';
 function scene() {
   if (document.getElementById('loading')) return { place: 'loading' };
   if (document.getElementById('fragman')) return { place: 'fragman' }; // 22 Kas: fragmanda tema müziği çalar
@@ -148,7 +158,8 @@ function refresh() {
   const prevBattle = wasBattle;
   const sc = scene();
   if (!sc) return;
-  if (prevBattle && !wasBattle) { stop('bt.victory', 0.35); stop('bt.defeat', 0.35); } // B1-02: zafer/yenilgi ekranından erken çıkışta temiz fade-out
+  if ((prevPlace === 'result' && sc.place !== 'result') || (prevBattle && !wasBattle)) { stop('bt.victory', 0.35); stop('bt.defeat', 0.35); } // O-12 & B1-02: sonuçtan üsse ya da sıradaki/yeniden savaşa geçerken temiz fade-out
+  prevPlace = sc.place;
   // B3 av6: zafer/yenilgi/seviye ezgisi dosyaları (s01–s03) savaş başlarken önden iner; yoksa ilk sonuçta dosya değil sentez yedeği çalıyordu
   if (sc.place === 'battle' || sc.place === 'boss') preloadFiles(SONUC_EZGI);
   setIndoorAudio(sc.place === 'icm'); // V51: iç mekânda ezgi süzgeçten geçer (audio.js)

@@ -201,7 +201,7 @@ export async function authCall(kind, user, pass) { // kind: 'login' | 'register'
   ls.set(K_TOKEN, j.token); if (j.build) build = j.build; if (j.time) offset = j.time - Date.now();
   return j.user;
 }
-export async function logout() { try { await remote.call('/api/auth/logout'); } catch { } ls.del(K_TOKEN); location.reload(); }
+export async function logout() { if (!LOCAL) { try { await remote.call('/api/auth/logout'); } catch { } } ls.del(K_TOKEN); location.reload(); }
 export async function changePassword(old, pass) { const j = await remote.call('/api/auth/password', { old, pass }); ls.set(K_TOKEN, j.token); return true; }
 export function resetLocal() { clearTimeout(saveT); const r = ls.get(K_WORLD); if (r) ls.set(K_YEDEK, r); ls.del(K_WORLD); ls.del(K_TOKEN); location.reload(); } // açık sıfırlamada da son kayıt yedekte kalır
 // Gerçek parayla satın alma uçları (/api/pay/order, /api/pay/confirm): yalnızca sunucuda vardır. Çevrimdışı denemede

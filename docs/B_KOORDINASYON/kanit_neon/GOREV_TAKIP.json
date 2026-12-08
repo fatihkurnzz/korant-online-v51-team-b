@@ -14,7 +14,7 @@
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
         "/home/antigravity/korant-kanit/b3/tur17_cift"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -25,7 +25,7 @@
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
         "/home/antigravity/korant-kanit/b3/tur17_cift"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -36,7 +36,7 @@
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
         "/home/antigravity/korant-kanit/b3/tur17_cift"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -47,7 +47,7 @@
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
         "/home/antigravity/korant-kanit/b3/tur17_cift"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -58,7 +58,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -69,7 +69,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json",
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -80,7 +80,7 @@
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
         "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -91,7 +91,7 @@
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
         "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -101,7 +101,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
         "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -113,7 +113,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
         "/home/antigravity/korant-kanit/b3/durum17/verify_durum17.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -123,7 +123,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/P35_17_DOGRU_DURUM_RAPOR.csv",
         "/home/antigravity/korant-kanit/b3/durum17/verify_durum17.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -133,7 +133,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/OPUS_21_YENIDEN_CEKIM_RAPOR.csv",
         "/home/antigravity/korant-kanit/b3/opus21/verify_opus21.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -145,7 +145,7 @@
         "/home/antigravity/korant-kanit/b3/ses_baglanti.json",
         "/home/antigravity/korant-kanit/b3/ses_denetim.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -154,7 +154,7 @@
       "evidence": [
         "docs/B_KOORDINASYON/kanit_neon/b3/32_KAPANIS_RAPOR.csv"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -164,7 +164,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.csv",
         "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -176,7 +176,7 @@
         "/home/antigravity/korant-kanit/b3/savas_o/bopen_2x.json",
         "/home/antigravity/korant-kanit/b3/savas_o/p33_880.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -186,7 +186,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
         "/home/antigravity/korant-kanit/b3/savas_o/packaged/verify_savas_packaged.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -199,7 +199,7 @@
         "/home/antigravity/korant-kanit/b3/savas_o/s1_25_412.json",
         "/home/antigravity/korant-kanit/b3/savas_o/s1_5_880.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -209,7 +209,7 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.csv",
         "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.md"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
@@ -219,148 +219,257 @@
         "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
         "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json"
       ],
-      "source_sha": "team-b/batu-devam (Faz 1)",
+      "source_sha": "0335b17",
       "independent_acceptance": false
     },
     {
       "id": 21,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/index.html",
+        "tools/paket/durum.json",
+        "test/statik/dosya_siniri.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "dosya_siniri.mjs (498<=511) gecti; tools/yapit/{uret,partiler,dogrula --tarayici} Claude Fable tarafindan kosulacak."
     },
     {
       "id": 22,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/index.html",
+        "tools/paket/durum.json",
+        "test/statik/paket_taze.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "paketle.mjs ve paket_taze.mjs (gecti:true) ile govde ayrildi; tools/yapit/{uret,partiler,dogrula --tarayici} kaldi."
     },
     {
       "id": 23,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "tools/paket/durum.json",
+        "test/statik/paket_taze.mjs",
+        "test/statik/importlar.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "paket_taze.mjs (gecti:true, 295 girdi) gecti; yapit sandbox dogrulamasi (dogrula.mjs --tarayici) kaldi."
     },
     {
       "id": 24,
       "status": "ACIK",
-      "evidence": [],
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
       "source_sha": null,
-      "independent_acceptance": false
+      "independent_acceptance": false,
+      "note": "K1: Claude Fable tools/yapit/* sonrasi canli ozel Artifact yetkisini dener; erisim yoksa BLOCKED + serhli rapor."
     },
     {
       "id": 25,
       "status": "ACIK",
-      "evidence": [],
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
       "source_sha": null,
-      "independent_acceptance": false
+      "independent_acceptance": false,
+      "note": "K1: Claude Fable canli/sandbox erisimini dener; erisim yoksa BLOCKED + serhli rapor."
     },
     {
       "id": 26,
       "status": "ACIK",
-      "evidence": [],
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
       "source_sha": null,
-      "independent_acceptance": false
+      "independent_acceptance": false,
+      "note": "Claude Fable erken yapit paketleme ve K1 kontrolu sonrasi docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md uretir."
     },
     {
       "id": 27,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/shared/metaops.js",
+        "oyun-son/js/ui-cevrimici.js",
+        "test/birim/cevrimici_odul.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "shared/metaops.js + js/ui-cevrimici.js + test/birim/cevrimici_odul.mjs (6 test GECTI); tam Faz 2 canli Playwright cikti JSON tamamlama kaldi."
     },
     {
       "id": 28,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/shared/metaops.js",
+        "oyun-son/js/ui-cevrimici.js",
+        "test/birim/cevrimici_odul.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "shared/metaops.js + js/ui-cevrimici.js + test/birim/cevrimici_odul.mjs (6 test GECTI); tam Faz 2 canli Playwright cikti JSON tamamlama kaldi."
     },
     {
       "id": 29,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/js/api.js",
+        "oyun-son/index.html",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "oyun-son/js/api.js (!LOCAL koruma) uygulandi ve paketlendi; kaynak.html?local=1 canli Playwright dogrulamasi kaldi."
     },
     {
       "id": 30,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/shared/content.js",
+        "test/birim/b2_ekonomi_koruma.mjs",
+        "test/uyum/replay_kayit.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "shared/content.js (levelUpBonus:120), b2_ekonomi_koruma (4 GECTI), replay_kayit (1024/1024); EN canli Playwright kapanisi kaldi."
     },
     {
       "id": 31,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/shared/content.js",
+        "oyun-son/js/i18n/en-ui.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "en-ui.js:337 (120 enerji) guncellendi; TR Rehber +120 ara kosuda goruldu, EN Rehber canli Playwright kontrolu kaldi."
     },
     {
       "id": 32,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/index.html",
+        "oyun-son/js/pk-oyun-40657a32b0.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "Faz 1 P35/B3 gecmisti; rebuilt pk-oyun-40657a32b0 ile tam Faz 2 JSON kaniti + Tur 17 tekrari kaldi."
     },
     {
       "id": 33,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/index.html",
+        "oyun-son/js/pk-oyun-40657a32b0.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "Faz 1 P35/B3 gecmisti; rebuilt pk-oyun-40657a32b0 ile tam Faz 2 JSON kaniti + Tur 17 tekrari kaldi."
     },
     {
       "id": 34,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/shared/world.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "oyun-son/shared/world.js bot DM/cevaplari kaldirildi (Opus bots.js korunuyor); tam Faz 2 JSON kaniti kaldi."
     },
     {
       "id": 35,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/shared/world.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "oyun-son/shared/world.js gercek sohbet korundu, sahte bot yayini kaldirildi; tam Faz 2 JSON kaniti kaldi."
     },
     {
       "id": 36,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/js/i18n/en-ui.js",
+        "test/birim/en_tamamlama.mjs",
+        "test/dil/en_kaynak.mjs",
+        "test/dil/yetenek_en.mjs",
+        "test/icerik/en_anahtar.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "4 EN testi (en_tamamlama, en_kaynak, yetenek_en --kontrol, en_anahtar) 0 hata gecti; canli EN HUD + Tur 17 EN tekrari kaldi."
     },
     {
       "id": 37,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/js/ui-ses.js",
+        "oyun-son/js/ui-battle.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "ui-ses.js + ui-battle.js O-12 kodu yazildi ve paketlendi; canli stage 1-1->vsStart tarayici adimi zaman asimi nedeniyle Claude Fable tarafindan tamamlanacak."
     },
     {
       "id": 38,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVAM",
+      "evidence": [
+        "oyun-son/js/ui-ses.js",
+        "oyun-son/js/sfx.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "ui-ses.js fade-out ve music ikamesi yazildi; canli result->hub tarayici ses dogrulamasi Claude Fable tarafindan tamamlanacak."
     },
     {
       "id": 39,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVELOPER_PASS",
+      "evidence": [
+        "oyun-son/js/sfx.js",
+        "docs/fable/kanit/ses/olcum_ham.json",
+        "docs/fable/kanit/ses/olcum_ozet.json",
+        "docs/fable/kanit/ses/tablo_dosyalar.md",
+        "test/ses/ses_baglanti.mjs",
+        "test/birim/ses_denetim.mjs",
+        "test/birim/v51_ses.mjs",
+        "test/ses/ses_manifest.py",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "arka-plan/boss kaldirildi; intro.* ve kizil-goz.* korundu; sfx.js + ses_baglanti (0 eksik) + ses_denetim (1053/1053) + v51_ses (301/301) GECTI; yeniden_uret.sh B5 kapanisinda yenilenir."
     },
     {
       "id": 40,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
-      "independent_acceptance": false
+      "status": "DEVELOPER_PASS",
+      "evidence": [
+        "oyun-son/audio/v51/LICENSE-ACE-STEP-MIT.txt",
+        "test/statik/dosya_siniri.mjs",
+        "test/birim/ses_denetim.mjs",
+        "test/birim/v51_ses.mjs",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+      ],
+      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "independent_acceptance": false,
+      "note": "Temiz oyun-son/audio/v51/LICENSE-ACE-STEP-MIT.txt eklendi ve dosya_siniri (498<=511) + v51_ses (301/301) GECTI."
     },
     {
       "id": 41,
@@ -843,7 +952,19 @@
     "channel": "github_only",
     "drive_forbidden": true,
     "branch": "team-b/batu-devam",
-    "trigger": "5 saatlik limitin %20 kaldiginda veya her faz sonu",
+    "trigger": "Kullanici talebi uzerine Claude Fable devir hazirligi (5 saatlik kota / GitHub devir)",
     "prompt_file": "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
+  },
+  "handover_checkpoint": {
+    "phase": "Faz 2 Ara Checkpoint (WIP)",
+    "parent_sha": "0335b17",
+    "baseline_sha": "40a059d",
+    "verified_remote_tips": {
+      "team-b/gpt-koz-rev04": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa",
+      "claude/opus-55-developer-prep-5qkdws": "b2d087617ea76a51383a49e160f6f19dd9bdeff7 (T1 in_progress; KORUNDU)"
+    },
+    "next_actor": "Claude Fable",
+    "next_step": "Faz 2 canli Playwright (O-12 + EN + P7A-LOCAL) + Tur 17 tekrari + tools/yapit/{uret,partiler,dogrula --tarayici} -> Faz 3 (GPT REV04 + Opus tamamlanmis teslim + B2) -> Faz 4 (P7-A) -> Faz 5 (B4 bos VM) -> Faz 6 (B5 + ses/yapit) -> Faz 7 (B6-Ara/P7 donma; P8 oncesi DUR)",
+    "independent_acceptance": false
   }
 }

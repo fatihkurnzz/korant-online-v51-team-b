@@ -67,7 +67,7 @@ const tek = a => [...new Set(a)];
   uyeler('V51 müzik (sfx.js; .ogg+.m4a)', muz.flatMap(i => [`audio/v51/muzik/${i}.ogg`, `audio/v51/muzik/${i}.m4a`]), 36);
   uyeler('V51 ortam (sfx.js V51_AMB_ESLEME; .ogg+.m4a)', amb.flatMap(i => [`audio/v51/amb/${i}.ogg`, `audio/v51/amb/${i}.m4a`]), 44);
   const eski = tek([...(s + src('js/ses-acilis.js')).matchAll(/'audio\/([a-z-]+)' \+ MUZ/g)].map(m => m[1])); // 2. tur: açılış müziği ses-acilis.js'te
-  uyeler('eski müzik (sfx.js MUZ; .ogg+.mp3)', eski.flatMap(i => [`audio/${i}.ogg`, `audio/${i}.mp3`]), 8);
+  uyeler('eski müzik (sfx.js MUZ; .ogg+.mp3)', eski.flatMap(i => [`audio/${i}.ogg`, `audio/${i}.mp3`]), 4);
   uyeler('V51 ses kümeleri (sfx, npc; .ogg+.m4a)', ['sfx', 'npc-elentha', 'npc-kragmir'].flatMap(i => [`audio/v51/${i}.ogg`, `audio/v51/${i}.m4a`]), 6); }
 { const s = src('js/ic-mekan.js'); const kl = Object.values(JSON.parse(s.match(/const KLASOR = (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":').replace(/'/g, '"')));
   const kk = [...s.match(/const k = \{([^}]+)\}/)[1].matchAll(/'([a-z-]+)'/g)].map(m => m[1]); const ds = [...s.matchAll(/dosya: '([^']+)'/g)].map(m => m[1]);

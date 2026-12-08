@@ -1,39 +1,40 @@
 # Kaldığım Yer — Korant Online V51 (Neon → Claude Fable GitHub Devir Takibi)
 
 - **Etkin Dal:** `team-b/batu-devam` (`fatihkurnzz/korant-online-v51-team-b`)
-- **Son Tamamlanan Aşama:** Faz 0 (Taban `40a059d4`) + **Faz 1 (B3 Madde 1–20 Geliştirici Doğrulaması TAMAM — `independent_acceptance: false`)**
-- **Bağlayıcı Kurallar:** `K1–K4` etkin; `K-1..K-12` ürün kuralları korunur; Opus dosyalarına (`shared/battle.js`, `shared/meydan-denge.js`, `shared/kitsecici.js`, `shared/bots.js`, `tools/denge/**`, `test/denge/**`) Faz 3 öncesi dokunulmaz.
-- **Devir Talimatı (Kullanıcı):** 5 saatlik limitin %20 kaldığında veya devir anında yalnızca **GitHub (`team-b/batu-devam`)** üzerinden **Claude Fable**'a devredilecek (Google Drive kullanılmaz). Kopyala-yapıştır hazır devir istemi: [`CLAUDE_FABLE_DEVIR_PROMPTU.md`](./CLAUDE_FABLE_DEVIR_PROMPTU.md).
+- **Son Kararlı Tamamlanan Faz:** Faz 0 (`40a059d`) + **Faz 1 (`0335b17` — Madde 1–20 `KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR`, `independent_acceptance: false`)**
+- **Güncel Aşama:** **Faz 2 Ara Checkpoint (WIP — Temiz P8 Adayı Değildir)** — kod, birim, EN, ses ve paketleme kapıları (`14` Node testi `RC=0`) geçti; canlı Playwright O-12/EN/P7A-LOCAL + Tur 17 tekrarı + erken `tools/yapit/*` doğrulaması **Claude Fable** tarafından tamamlanacak.
+- **Devir Kanalı:** Yalnızca **GitHub (`team-b/batu-devam`)** üzerinden **Claude Fable**'a devir (Google Drive yasak/kullanılmaz). Kopyala-yapıştır devir istemi: [`CLAUDE_FABLE_DEVIR_PROMPTU.md`](./CLAUDE_FABLE_DEVIR_PROMPTU.md).
 
-## Bağlayıcı Orchestrator Kuralları
+## Doğrulanmış Uzak Dal Başları (`git fetch` ile doğrulandı)
+- `origin/team-b/gpt-koz-rev04`: `f318e7e` (`rev04: align historical test expectation with definitive status`)
+- `origin/claude/opus-55-developer-prep-5qkdws`: `b2d0876` (`R28/R29 REV04: ölçüm defteri — T1 (tam doğrulama 1/2) başladı, durum in_progress`) — **HALEN `in_progress`; kör birleştirme yapma, Opus dosyalarına dokunma.**
+
+## Bağlayıcı Orchestrator ve K1–K4 Kuralları
 1. Aynı anda en fazla **2 paralel alt ajan**, yalnızca **salt okunur araştırma/kaynak taraması/log analizi** yapabilir.
 2. Kod yazma, dosya düzenleme, `paketle.mjs`, `git commit`/`push`, PostgreSQL ve Chromium/Playwright koşuları **kesinlikle seri, aynı anda tek işlem** yürütülür.
 3. B4 performans ölçümleri **boş VM'de, sıfır arka plan işçisi ve sıfır paralel alt ajanla** alınır.
-4. K3 gereği tüm çalışmalar ve alt ajan çıktıları `KATKI_MATRISI.json` / `.md` dosyasına yazılır (`independent_acceptance: false`).
+4. K3 gereği tüm çalışmalar ve alt ajan çıktıları `KATKI_MATRISI.{json,md}` dosyasına işlenir; geliştirici/entegratör/alt ajan bağımsız B3/P8 kabulü veremez (`independent_acceptance: false`, `p8_ready: false`).
+5. Claude Artifact canlı yayın erişimi yoksa erken Yapıt (`tools/yapit/*`) paketi + `SHA256SUMS.txt` + talimat bırakılır ve Madde 24–25 şerhli `BLOCKED` işaretlenir (K1).
 
-## Faz 1 Tamamlanan İşler ve Kanıtlar (Madde 1–20)
-- **Tur 17 & 44px düzeltmeleri + paketleme:**
-  - `oyun-son/sahneler/diyar_haritasi.webp` (SHA256 `f215dfe22cd2f104635e043b18654deb23564d9472277879c641ad54b0c9759b`) entegre edildi.
-  - `oyun-son/css/b3-g2.css` (4 düğmeli `.mbtns` + Profil), `oyun-son/kaynak.html` (`#fragman .fskip` `44px`) düzeltildi ve `oyun-son/index.html` / `pk-*` yeniden üretildi (`dosya_siniri.mjs`: `501 <= 511`, `paket_taze.mjs`: `gecti: true`, `importlar.mjs`: `276 modul, 0 hata`).
-  - `verify_tur17.mjs` (`12` canlı koşu, `totalErrs=0`) + 8 görsel çift (`tur17_cift`).
-- **Üretilen Repo Raporları (`docs/B_KOORDINASYON/kanit_neon/b3/`):**
-  - `115_SES_ANIM_RAPOR.csv` (`ses_baglanti=0 eksik`, `ses_denetim=1057/1057`, `v51_ses=301/301`, `verify_ses_anim115 errs=0, sprites=16/16`)
-  - `P35_17_DOGRU_DURUM_RAPOR.csv` (`26` kontrol, `issues=0`)
-  - `OPUS_21_YENIDEN_CEKIM_RAPOR.csv` (`21/21` ekran, `errs=0, badOlce=0`)
-  - `SAVAS_O_KURTADAM_KADRAJ_RAPOR.md` (paketli Kurtadam `880x406`/`667x375`/`412x915 rot`: `b2d-y1.js` HTTP 200 hepsi ok, `>=44px` hepsi ok, `0` hata; `verify_savas_o.mjs` `s1_25_*`, `s1_5_880`, `o7o8_*` `btgtGizliSayisi=0`, `bopen_1x/2x/3x` `bothVisibleCount=0, rectOverlapCount=0`, `p33_880` `.p33-serit` çakışma `0`)
-  - `VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.{csv,json}` (`42` özgün sahne, `86/48`, `108/108` referans eşleme)
-  - `KRAGMIR_PORTRE_ESLEME.{csv,md}` (`8/8 portre-sancak`, `6/8 portre-ocak` + 2 bilinçli hariç tutma; `yashka_kimlik.mjs`: `337` denetim, `0` hata)
-  - `32_KAPANIS_RAPOR.csv` (`KAPANIS-22 = KAPSAM_DISI`)
-  - `108_EKRAN_GELISTIRICI_MATRIS.csv` (`108` ekran: `21` canlı + `87` varlık/referans doğrulandı)
-  - `tur17_gelistirici_ozet.json` (`independent_acceptance: false`)
-- **Ek çekirdek regresyon:** `b2_ekonomi_koruma.mjs` (`4` PASS), `replay_kayit.mjs` (`1024/1024`, `0` hata).
+## Faz 2 Ara Checkpoint Özeti (Tamamlananlar vs Kalanlar)
+Ayrıntılı ham doğrulama raporu: [`b3/FAZ2_CHECKPOINT_DURUM.md`](./b3/FAZ2_CHECKPOINT_DURUM.md).
 
-## Sıradaki Adım — Faz 2 (Madde 21–40)
-1. **2.1 `P7A-AL`:** `oyun-son/shared/metaops.js:66` (`o.at = env.now;`) + `oyun-son/js/ui-cevrimici.js` (`isServerReady`, `'Kontrol…'`, `O.cid` karakter değişimi, `visibilitychange`, çift-tıklama kilidi) + `test/birim/cevrimici_odul.mjs`.
-2. **2.2 `P7A-LOCAL`:** `oyun-son/js/api.js:204` (`if (!LOCAL)` ile `/api/auth/logout` koruması).
-3. **2.3 `E-ENERJI`:** `oyun-son/shared/content.js:120` (`levelUpBonus: 120`, kırpmasız +120 eklemeli `80 -> 200`) + `en-ui.js:337`.
-4. **2.4 `K-12`, `KADER`, `K-1/U-1`:** `oyun-son/shared/world.js` (özel/genel/ırk sohbetinden sahte bot yayını/yanıtı kaldır; gerçek sohbeti ve arkadaş listesini koru; Opus `bots.js` dosyasına dokunma).
-5. **2.5 `EN`:** `'Kontrol…': 'Checking…'` ekle; 4 EN testini geçir.
-6. **2.6 `O-12`:** `oyun-son/js/ui-ses.js` + `oyun-son/js/ui-battle.js` (yalnız otoriter sonuç sonrası tek ezgi, `e.info?.done` koruması, sonuçtan çıkışta/sonraki savaşta temiz fade-out).
-7. **2.7 `§14 & §15`:** Yalnız `oyun-son/audio/{arka-plan,boss}.{mp3,ogg}` kaldır; `sfx.js` (`mus.tema`, `mus.boss` → `seq(...)`), temiz `oyun-son/audio/v51/LICENSE-ACE-STEP-MIT.txt`, 4 ses testi + `olcum_ham.json`/`ses_ozet.py` güncelle; `intro.*`, `kizil-goz.*`, `fonts/OFL-SourceSerif4.txt` kesinlikle korunur.
-8. **2.8 Paket + Yapıt Doğrulama (K1 şerhli) & Push:** `paketle.mjs`, `verify_faz2_urun.mjs`, `verify_tur17.mjs`, `tools/yapit/{uret,partiler,dogrula --tarayici}`, erken yapıt şerh raporu (24–25 `BLOCKED`), `team-b/batu-devam` push -> Faz 3 (GPT REV04 + Opus koşullu bütünleştirme + B2).
+### Tamamlanan Kod, Paket ve Node Doğrulamaları (`RC=0`)
+- **`P7A-AL`:** `oyun-son/shared/metaops.js` (`o.at = env.now;`), `oyun-son/js/ui-cevrimici.js` (`O.cid` değişiminde yeniden eşitleme, `isServerReady`, `isChecking` → `'Kontrol…'`, 3 sn hız sınırı, `visibilitychange`, `claiming` kilidi), `test/birim/cevrimici_odul.mjs` → **`6 test GECTI`**.
+- **`P7A-LOCAL`:** `oyun-son/js/api.js` (`!LOCAL` koruması ile `/api/auth/logout` engellendi).
+- **`E-ENERJI`:** `oyun-son/shared/content.js` (`levelUpBonus: 120` kırpmasız), `oyun-son/js/i18n/en-ui.js:337` (`120` enerji) → `b2_ekonomi_koruma.mjs` (**`4 test GECTI`**), `replay_kayit.mjs` (**`1024/1024, hata_sayisi: 0`**).
+- **`K-12`:** `oyun-son/shared/world.js` (bot DM reddi, sahte `BOT_REPLIES` kaldırma, `extra = null`; gerçek sohbet/arkadaşlar ve Opus `bots.js` korundu).
+- **`EN`:** `oyun-son/js/i18n/en-ui.js:4869` (`'Kontrol…': 'Checking…'`) → `en_tamamlama.mjs` (**`ok:662, bad:0`**), `en_kaynak.mjs` (**`cevrilmemis:0`**), `yetenek_en.mjs --kontrol` (**`yetenek:203, aciklama:186, yazildi:false`**), `en_anahtar.mjs` (**`buDegisiklikleBayatlayan:0`**).
+- **`O-12`:** `oyun-son/js/ui-ses.js` + `oyun-son/js/ui-battle.js` (savaş sonucu otoriter ezgi + `'result'` çıkışında temiz fade-out).
+- **`§14 & §15`:** Yalnızca `oyun-son/audio/{arka-plan,boss}.{mp3,ogg}` silindi (`intro.{mp3,ogg}`, `kizil-goz.{mp3,ogg}`, `masters/audio/intro_ozgun_master_128k.mp3`, `fonts/OFL-SourceSerif4.txt`, 42 sahne korundu); `oyun-son/js/sfx.js`, temiz `oyun-son/audio/v51/LICENSE-ACE-STEP-MIT.txt`, `docs/fable/kanit/ses/*` ve `test/ses/*` güncellendi → `ses_baglanti.mjs` (**`muzik:18`, 0 eksik**), `ses_denetim.mjs` (**`1053 geçti, 0 kaldı`**), `v51_ses.mjs` (**`301 geçti, 0 kaldı`**).
+- **Paket & Statik:** `paketle.mjs` ile `oyun-son/index.html`, `js/pk-giris-001417f92d.js`, `js/pk-oyun-40657a32b0.js`, `tools/paket/durum.json` yenilendi → `paket_taze.mjs` (**`gecti:true`**), `dosya_siniri.mjs` (**`498 <= 511, gecti:true`**), `NODE_OPTIONS=--experimental-vm-modules node test/statik/importlar.mjs` (**`modul:276, hata:0`**), `referans.mjs` (**`toplam:498, eksik:1`** yalnız bilinen `minidizi.js`).
+
+### Sıradaki Adımlar (Claude Fable Devraldıktan Sonra)
+1. **Faz 2 Kalanları (Madde 21–38 kapanışı):**
+   - Yeniden paketlenen `oyun-son/index.html` üzerinde canlı Chromium/Playwright doğrulaması yaz ve çalıştır:
+     - `K-12` sohbet / arkadaş listesi, `P7A-AL` sayaç/erken AL yokluğu, `E-ENERJI` TR+EN Rehber `120`, `Karakter/Ustalık` (`667x375` `olce=0`), `Kader Çarkı` (`667x375` `olce=0`), **`O-12` savaş zaferi → Hub dönüşü ses fade-out** (not: ara koşuda `#win [data-a="stage"][data-id="1-1"]` sonrası `data-scr="vs"` zaman aşımına uğradı; `loadGate` sonrası bekleme/tekrar deneme gerekir), **`EN` `880x406` HUD**, **`P7A-LOCAL` `kaynak.html?local=1` `logout()` sıfır `/api/auth/logout` isteği**.
+     - *Not:* `html.sehir2` modunda HUD'da 2 `[data-a="drawer"]` düğmesi vardır; görünür olan `.s2-lr [data-a="drawer"]`'dır (`getBoundingClientRect().width > 0`).
+   - Yeni paket (`pk-oyun-40657a32b0.js`) ile `12` Tur 17 görünüm/dokunma regresyonunu yenile.
+   - Seri olarak `node tools/yapit/uret.mjs`, `node tools/yapit/partiler.mjs`, `NODE_PATH=... PLAYWRIGHT_BROWSERS_PATH=... node tools/yapit/dogrula.mjs --tarayici` (`7/7` sandbox, `<=511`, her ZIP `<=30.000.000` B) koş; yayın yetkisi varsa özel Artifact yayınla, yoksa `docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md` + `BLOCKED` (Madde 24–25) işle; `yapit_cikti/`'yi git'e ekleme.
+2. **Faz 3 (Madde 41–70):** `origin/team-b/gpt-koz-rev04` (`f318e7e`) + `b2_girdi_esitligi_rev04.patch` ve **yalnızca tamamlanmış** Opus teslimini 3 yönlü doğrulayıp birleştir; B2 denge testlerini koş.
+3. **Faz 4–7 (Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans medyanları → B5 son doğrulama + `bash test/ses/yeniden_uret.sh` + yapıt paritesi → B6-Ara/P7 dondurma paketi (**P8–P10'a girmeden DUR**).

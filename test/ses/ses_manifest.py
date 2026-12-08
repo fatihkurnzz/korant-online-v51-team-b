@@ -132,7 +132,7 @@ for i in amb_idler:
 for dosya, kim in [('sfx', 'sfx_sprite'), ('npc-elentha', 'npc_sprite:elentha'), ('npc-kragmir', 'npc_sprite:kragmir')]:
     for uz in ('.ogg', '.m4a'):
         if var(f'audio/v51/{dosya}{uz}'): bagla(f'audio/v51/{dosya}{uz}', kim)
-ESKI = {'intro': 'mus.intro', 'kizil-goz': 'mus.fragman', 'arka-plan': 'mus.tema', 'boss': 'mus.boss'}
+ESKI = {'intro': 'mus.intro', 'kizil-goz': 'mus.fragman'}
 for ad, loop in ESKI.items():
     for uz in ('.ogg', '.mp3'):
         if var(f'audio/{ad}{uz}'): bagla(f'audio/{ad}{uz}', 'eski_muzik:' + loop)
@@ -144,7 +144,7 @@ kod_basvuru = sorted(set(re.findall(r"audio/[A-Za-z0-9_\-/]+", metin)))
 sw_ses = sorted(set(re.findall(r"audio/[A-Za-z0-9_\-/.]+", ''.join(sw))))
 
 # ---------------------------------------------------------------- 3) DOSYA ÖLÇÜMÜ
-DONGU_MUZIK = {f'audio/v51/muzik/{i}' for i in muzik_idler if i.startswith('m')} | {'audio/kizil-goz', 'audio/arka-plan', 'audio/boss', 'audio/intro'}
+DONGU_MUZIK = {f'audio/v51/muzik/{i}' for i in muzik_idler if i.startswith('m')} | {'audio/kizil-goz', 'audio/intro'}
 for yol, d in sorted(F.items()):
     p = os.path.join(OYUN, yol); x = coz(p); e = ebur(p)
     d.update({'lufs': e['lufs'], 'lra': e['lra'], 'tp_dbtp': e['tp_dbtp'], 'ornek_tepe_dbfs': db(float(np.max(np.abs(x)))),
@@ -212,7 +212,7 @@ for i in range(len(nid)):
         if s > 0.9: ben_npc.append([nid[i], nid[j], round(s, 3)])
 # müzik: ilk 20 sn, 8 kHz, tek kanal — ogg'ler arası ilinti (aynı ezginin iki adla bulunup bulunmadığı)
 kisa = {}
-for i in muzik_idler + ['intro', 'kizil-goz', 'arka-plan', 'boss']:
+for i in muzik_idler + ['intro', 'kizil-goz']:
     y = f'audio/v51/muzik/{i}.ogg' if i in muzik_idler else f'audio/{i}.ogg'
     x = coz(os.path.join(OYUN, y))[: SR * 20].mean(axis=1)[::6]
     kisa[i] = x
@@ -421,15 +421,12 @@ LIC['mus.intro'] = {'durum': 'KISMI', 'kaynak': 'Kullanıcının teslim ettiği 
 LIC['mus.fragman'] = {'durum': 'KISMI', 'kaynak': 'Kullanıcının verdiği parça (js/sfx.js: "Under the Crimson Eye"); dosya etiketleri: title="Under the Crimson Eye", album="Chronicles of the Divided Realm", genre="Cinematic Dark Folk"',
                       'hak': 'Beyan yok (sanatçı/yazar/üretim aracı etiketlerde yok; lisans metni yok)', 'kanit': ['oyun-son/js/sfx.js (kizil-goz yorumu)', 'oyun-son/audio/kizil-goz.mp3 (ID3/MP4 etiketleri)', 'CLAUDE.md:236'],
                       'eksik': 'kaynak/üretici, hak belgesi, master kayıt (depoda ve teslim girdilerinde yok)'}
-for n, ad in (('mus.tema', 'arka-plan'), ('mus.boss', 'boss')):
-    LIC[n] = {'durum': 'LISANS_BELIRSIZ', 'kaynak': 'Kayıt yok: dosya "dış sürümle" gelmiş (CLAUDE.md:102; KORANT_V51_TESLIM_01of04.zip içinde oyun-son/audio/%s.*); kaynağı/üreticisi hiçbir belgede geçmiyor' % ad,
-              'hak': 'Kayıt yok', 'kanit': ['KORANT_V51_TESLIM_01of04.zip!oyun-son/audio/%s.*' % ad, 'CLAUDE.md:102'], 'eksik': 'her şey; aynı zamanda yalnız dosyalar kapalıyken (?v51ses=0) çalan yedek parçadır'}
 ID_LIC = {}
 for m in B['muzik']: ID_LIC['muzik:' + m['id']] = lic_muzik(m['id'])
 for a in amb_idler: ID_LIC['amb:' + a] = lic_amb_sfx(a)
 for s in B['sfx']: ID_LIC['sfx:' + s['id']] = lic_amb_sfx(s['id'])
 for k in B['npc_metin']: ID_LIC['npc:' + k] = lic_npc(k)
-for n, ad in (('mus.intro', 'intro'), ('mus.fragman', 'kizil-goz'), ('mus.tema', 'arka-plan'), ('mus.boss', 'boss')): ID_LIC['eski:' + ad] = LIC[n]
+for n, ad in (('mus.intro', 'intro'), ('mus.fragman', 'kizil-goz')): ID_LIC['eski:' + ad] = LIC[n]
 
 # ---------------------------------------------------------------- 9) MANİFEST
 def dosya_lisans(yol, kims):
@@ -470,7 +467,7 @@ SAYI = {
     'dosya_toplam_calisma_zamani': len(F), 'dosya_dagilim': {t: sum(1 for d in DOSYALAR if d['tur'] == t) for t in ('eski_muzik', 'muzik_v51', 'ortam', 'sfx_sprite', 'npc_sprite')},
     'ses_disi_oyun_son_ses_dosyalari': [rel(p) for p in dis],
     'bildirilen': {'muzik': 18, 'ortam_ve_savas_sesi': 70, 'npc': 36},
-    'gercek': {'muzik_v51': len(B['muzik']), 'muzik_v51_dongu': B['harita']['muzik_dongu'], 'muzik_v51_kisa_ezgi': B['harita']['muzik_kisa'], 'eski_muzik_kimlik': 4, 'muzik_toplam_kimlik': len(B['muzik']) + 4,
+    'gercek': {'muzik_v51': len(B['muzik']), 'muzik_v51_dongu': B['harita']['muzik_dongu'], 'muzik_v51_kisa_ezgi': B['harita']['muzik_kisa'], 'eski_muzik_kimlik': 2, 'muzik_toplam_kimlik': len(B['muzik']) + 2,
                'ortam': B['harita']['amb'], 'sfx': B['harita']['sfx'], 'ortam_ve_sfx': B['harita']['amb'] + B['harita']['sfx'], 'npc_replik': B['harita']['npc'], 'npc_metinli': B['harita']['npc_metin']},
     'sfx_kodla_baglanan_dosya_kimligi': B['harita']['sfx'] - len(B['kontrol']['sfx_baglantisiz']), 'sfx_baglantisiz': B['kontrol']['sfx_baglantisiz'], 'sfx_kod_ad_sayisi': B['esleme_kayit_sayisi'],
 }

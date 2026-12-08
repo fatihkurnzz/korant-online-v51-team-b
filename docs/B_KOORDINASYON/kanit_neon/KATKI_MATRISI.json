@@ -1,9 +1,9 @@
 {
-  "policy": "K3 — Dört bağımsız P8 denetçisi (GPT/Neon/Opus/Grok) korunur; Neon ve alt ajanlarının tüm çalışmaları Neon katkısıdır; independent_acceptance daima false.",
+  "policy": "K3 — Dört bağımsız P8 denetçisi (GPT/Neon/Opus/Grok) korunur; Neon ve alt ajanlarının tüm çalışmaları Neon katkısıdır; Claude Fable tarafından devir sonrası eklenecek çalışmalar ayrıca kaydedilir; independent_acceptance daima false.",
   "contributors": [
     {
       "actor": "Neon (Ana Entegratör)",
-      "role": "Tek ürün geliştirici ve entegratör (team-b/batu-devam)",
+      "role": "Tek ürün geliştirici ve entegratör (team-b/batu-devam — Faz 0..2 Ara Checkpoint)",
       "subagents_count_under_neon": 2,
       "entries": [
         {
@@ -52,7 +52,7 @@
             "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
             "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json"
           ],
-          "commit": "Faz 1 commit (team-b/batu-devam)",
+          "commit": "0335b17",
           "evidence": [
             "docs/B_KOORDINASYON/kanit_neon/b3/",
             "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
@@ -60,6 +60,54 @@
             "/home/antigravity/korant-kanit/b3/opus21/verify_opus21.json",
             "/home/antigravity/korant-kanit/b3/ses115/verify_ses_anim115.json",
             "/home/antigravity/korant-kanit/b3/savas_o/packaged/verify_savas_packaged.json"
+          ],
+          "contribution_type": "direct",
+          "independent_acceptance": false
+        },
+        {
+          "phase": "Faz 2 (Ara Checkpoint)",
+          "component": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir",
+          "files": [
+            "oyun-son/shared/metaops.js",
+            "oyun-son/shared/content.js",
+            "oyun-son/shared/world.js",
+            "oyun-son/js/ui-cevrimici.js",
+            "oyun-son/js/api.js",
+            "oyun-son/js/i18n/en-ui.js",
+            "oyun-son/js/ui-ses.js",
+            "oyun-son/js/ui-battle.js",
+            "oyun-son/js/sfx.js",
+            "oyun-son/index.html",
+            "oyun-son/js/pk-giris-001417f92d.js",
+            "oyun-son/js/pk-oyun-40657a32b0.js",
+            "oyun-son/audio/v51/LICENSE-ACE-STEP-MIT.txt",
+            "tools/paket/durum.json",
+            "test/birim/cevrimici_odul.mjs",
+            "test/birim/ses_denetim.mjs",
+            "test/ses/ses_baglanti.mjs",
+            "test/ses/ses_manifest.py",
+            "test/statik/dosya_siniri.mjs",
+            "docs/fable/kanit/ses/olcum_ham.json",
+            "docs/fable/kanit/ses/olcum_ozet.json",
+            "docs/fable/kanit/ses/tablo_dosyalar.md",
+            "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+            "docs/B_KOORDINASYON/kanit_neon/GOREV_TAKIP.json",
+            "docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md",
+            "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
+          ],
+          "removed_files": [
+            "oyun-son/audio/arka-plan.mp3",
+            "oyun-son/audio/arka-plan.ogg",
+            "oyun-son/audio/boss.mp3",
+            "oyun-son/audio/boss.ogg",
+            "oyun-son/js/pk-giris-f6c1b8a5cf.js",
+            "oyun-son/js/pk-oyun-4413229160.js"
+          ],
+          "commit": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+          "evidence": [
+            "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+            "/home/antigravity/korant-kanit/faz2/pre_handover_checks.txt",
+            "/home/antigravity/korant-kanit/faz2/importlar_check.txt"
           ],
           "contribution_type": "direct",
           "independent_acceptance": false

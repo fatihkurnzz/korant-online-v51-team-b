@@ -2,46 +2,6 @@
  "aciklama": "tools/ses/ses_olc.py ölçümünün özeti. olcu: müzik/ortam ebur128 bütünleşik LUFS; sfx kapısız K-ağırlıklı LUFS (parça süresince) ve olcu2 en yüksek anlık (400 ms); npc ebur128 ikili-mono LUFS. Hepsi .ogg (Opus) çözümünden.",
  "dosyalar": [
   {
-   "dosya": "audio/arka-plan.mp3",
-   "sha256": "76674bc9f02e8d8ba6fc1f848c3f2a77e3d67ee865647cd26461581bcdd7c20c",
-   "n": 8392621,
-   "sure": 174.8463,
-   "lufs": -13.0,
-   "tp_dbtp": -0.5,
-   "tepe_dbfs": -0.56,
-   "mmax": -9.69
-  },
-  {
-   "dosya": "audio/arka-plan.ogg",
-   "sha256": "af7b287d0ac68a5f8255482709955f947a9607cad356c37f8add09ca85a0c6de",
-   "n": 8392621,
-   "sure": 174.8463,
-   "lufs": -12.5,
-   "tp_dbtp": 0.7,
-   "tepe_dbfs": 0.64,
-   "mmax": -9.15
-  },
-  {
-   "dosya": "audio/boss.mp3",
-   "sha256": "91d29eab0a2c79712ba85addb87e28163e5a0d0ee73ad728b8a609e76d62efc2",
-   "n": 5072353,
-   "sure": 105.674,
-   "lufs": -14.2,
-   "tp_dbtp": -0.6,
-   "tepe_dbfs": -0.64,
-   "mmax": -10.57
-  },
-  {
-   "dosya": "audio/boss.ogg",
-   "sha256": "e3d49b445c00e2c0b130b186d3822e91996239470068c2844466f38c5d0ede77",
-   "n": 5072353,
-   "sure": 105.674,
-   "lufs": -13.8,
-   "tp_dbtp": 0.6,
-   "tepe_dbfs": 0.63,
-   "mmax": -10.18
-  },
-  {
    "dosya": "audio/intro.mp3",
    "sha256": "8750d50eba50b5a0f83a2689635bb93351b3262852e4a1770f912e8b90d9816e",
    "n": 7420726,

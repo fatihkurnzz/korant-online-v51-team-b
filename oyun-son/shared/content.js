@@ -117,7 +117,7 @@ export const XP_CURVE_R21 = [0, 58, 132, 222, 328, 450, 588, 742, 912, 1098, 130
 export const XP_CURVE_ID = 'p35-r21'; // kayıttaki eğri etiketi (state.js göçü)
 export const xpNeed = lvl => XP_CURVE_R21[lvl] ?? legacyXpNeed(lvl);
 export const xpScale = lvl => xpNeed(lvl) / legacyXpNeed(lvl);
-export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 30, dailyBattleCap: 100 };
+export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 120, dailyBattleCap: 100 };
 export const BAG_LIMIT = 120;
 export const RESET_COST = lvl => 200 * lvl; // nitelik ya da yetenek sıfırlama (akçe)
 

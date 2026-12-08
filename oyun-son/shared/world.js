@@ -351,7 +351,7 @@ export const WORLD = {
     if (ctx.now - (p.chatAt || 0) < CHAT.gapMs) fail('chat-fast', 'Çok hızlı yazıyorsun, biraz bekle.');
     const key = chKey(ctx, p, ch, to), me = String(ctx.pid);
     if (ch === 'c' && !(await CLAN_RULES.isMember(ctx, p))) fail('no-clan', 'Bir klanda değilsin.'); // klandan çıkarılmış olabilir
-    if (ch === 'p' && !(await whoIs(ctx, String(to)))) fail('no-player', 'Oyuncu bulunamadı.');
+    if (ch === 'p' && (!(await whoIs(ctx, String(to))) || isBot(String(to)))) fail('no-player', 'Oyuncu bulunamadı.');
     const C = await chatGate(ctx, p, ch, to, text); // susturma, engel, yeni hesap ve spam sınırları; küfür ve bağlantı süzgeci (social.js)
     if (C.muted) { p.chatAt = ctx.now; return { sent: false, muted: C.muted }; } // spam: mesaj gönderilmez, susturma yazılır
     text = C.text;
@@ -363,9 +363,7 @@ export const WORLD = {
     if (ch === 'p') {
       const other = String(to), who = await whoIs(ctx, other), mine = await convIndex(ctx, me);
       touchConv(mine, other, who, text, ctx.now, false);
-      if (isBot(other)) { // yapay oyuncu kısa bir yanıt verir
-        if (ctx.bots) { const reply = pickFrom(ctx.rand, BOT_REPLIES); put(ctx, 'chat', msgId(ctx, ctx.now + 1), { from: other, name: who.name, faction: who.faction, lvl: botFromId(other).lvl, ...botLook(other), text: reply, at: ctx.now + 1 }, null, { k1: key, n1: ctx.now + 1 }); touchConv(mine, other, who, reply, ctx.now + 1, true); }
-      } else { const theirs = await convIndex(ctx, other); touchConv(theirs, me, { name: p.name, faction: p.faction }, text, ctx.now, true); saveConv(ctx, other, theirs); }
+      const theirs = await convIndex(ctx, other); touchConv(theirs, me, { name: p.name, faction: p.faction }, text, ctx.now, true); saveConv(ctx, other, theirs);
       saveConv(ctx, me, mine);
     }
     pubProfile(ctx, p);
@@ -374,7 +372,7 @@ export const WORLD = {
   async 'chat.list'(ctx, p, { ch, to }) {
     const key = chKey(ctx, p, ch, to), champ = await champOf(ctx);
     if (ch === 'c' && !(await CLAN_RULES.isMember(ctx, p))) fail('no-clan', 'Bir klanda değilsin.');
-    const extra = ctx.bots && ch !== 'p' ? await botChatter(ctx, key, champ, ch === 'f' ? p.faction : null) : null;
+    const extra = null;
     const rows = (await ctx.store.query('chat', { k1: key, order: '-n1', limit: 40 })).reverse();
     const msgs = rows.map(r => msgView(ctx, r.id, r.doc, champ));
     if (extra) msgs.push(msgView(ctx, extra.id, extra.doc, champ));
@@ -385,7 +383,7 @@ export const WORLD = {
   },
   // Ana üsteki önizleme: genel kanalın son mesajları, okunmamış özel mesaj sayısı ve oyuncunun kendi unvanı
   async 'chat.peek'(ctx, p) {
-    const champ = await champOf(ctx), extra = ctx.bots ? await botChatter(ctx, 'g', champ) : null;
+    const champ = await champOf(ctx), extra = null;
     const msgs = (await ctx.store.query('chat', { k1: 'g', order: '-n1', limit: 5 })).reverse().map(r => msgView(ctx, r.id, r.doc, champ));
     if (extra) msgs.push(msgView(ctx, extra.id, extra.doc, champ));
     hideBlocked(p, msgs);

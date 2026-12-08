@@ -325,6 +325,7 @@ const rb = k => (ribUrl(k) ? riBuyuk(k) : '');
 const tekOdul = loot => { if (loot?.length !== 1 || loot[0].t === 'item') return ''; const b = rb(lootKind(loot[0])); return b ? `<div class="loot p25r-rb"><div>${b}<span>${esc(dropText(loot[0]))}</span></div></div>` : ''; };
 /** Savaş sonucunu gösterir (PvE/boss/zindan/PvP/klan/baskın; tüm türler aynı ekran). b: battle.start kaydı, r: battle.finish sonucu. */
 export function showResult(b, r, args, auto) {
+  hooks.battleResult?.(b?.id, r);
   const m = r.mode, tier = (m === 'stage' && b.opts.tier) || 0, stage = m === 'stage' ? stageDef(b.ref, tier) : null, next = stage && stageDef(`${stage.zone}-${stage.n + 1}`, tier);
   const again = (m === 'nobet' && r.nobet && !r.nobet.won && !r.nobet.lost && !r.nobet.party?.failed) || (m === 'stage' && stage.kind !== 'boss') || (m === 'depth' && r.win && S.depth < CLIMB.floors) || (m === 'kule' && r.win) || (m === 'well' && (S.daily.well || 0) < 2);
   ACT.again = () => (m === 'nobet' ? ACT.nbGo() : m === 'well' ? ACT.mode({m:'well'}) : startBattle(m === 'depth' || m === 'kule' ? { mode: m } : args, auto)); // Kristal Nöbeti: parti savaşına (ui-nobet.js)
