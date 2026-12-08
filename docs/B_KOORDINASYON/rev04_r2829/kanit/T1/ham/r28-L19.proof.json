@@ -1,0 +1,27 @@
+{
+  "manifest": "ca734609e4e7a124bed590662d92c034070e51226d04d1c2d9d3afc8af2b9fe7",
+  "kind": "r28",
+  "level": 19,
+  "started": "2026-12-08T10:47:56.540805+00:00",
+  "seconds": 254.363,
+  "exit": 0,
+  "command": [
+    "/opt/node22/bin/node",
+    "/home/user/korant-online-v51-team-b/test/denge/r28_actual.mjs",
+    "/home/user/korant-online-v51-team-b/oyun-son"
+  ],
+  "env": {
+    "PATH": "/bin:/usr/bin",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "LEVEL": "19",
+    "N": "200",
+    "OFF": "301000000",
+    "DENGE_KABUL": "1"
+  },
+  "log": "r28-L19-g98qyfw6/stderr.log",
+  "log_sha256": "f6ac52c4d748fd213028efb5386fac8ee5851b37643e1b147453d27389e8cb97",
+  "raw_sha256": "b0bd6f7368e2f41f7bc20e289423fa486da0be6dfc68701ebb31b182eeee3579",
+  "rows": 44800,
+  "engine": 93
+}

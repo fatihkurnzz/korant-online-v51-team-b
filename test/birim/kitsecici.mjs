@@ -43,11 +43,29 @@ tamam('belirlenimci: aynı girdi aynı kit; girdi sırası sonucu değiştirmez'
   for (const h of hucreler.filter((_, i) => i % 7 === 0)) for (const v of [1, 2]) assert.deepEqual(K.duelKit([...h.open].reverse(), true, v, h.kah), K.duelKit(h.open, true, v, h.kah));
 });
 tamam('bilinmeyen sürüm reddedilir; ürün sürümü kayıtlı (botParty kit alanı)', () => {
-  assert.throws(() => K.duelKit([], true, 3, { yol: 'otaci', maxHp: 1 }));
+  assert.throws(() => K.duelKit([], true, 4, { yol: 'otaci', maxHp: 1 }));
+  assert.throws(() => K.duelKit([], true, 0, { yol: 'otaci', maxHp: 1 }));
   assert.ok(K.KIT_SURUMLERI.includes(K.KIT_URUN));
   const b = Bots.botFromId('bot:123456:44:80', 'pvpSolo');
   assert.equal(b.kit, K.KIT_URUN);
   assert.equal(Bots.botFromId('bot:123456:44:80').kit, undefined, 'Meydan dışı yapay oyuncu kaydı değişmez');
+});
+tamam('v3 (REV04): v1 ile birebir; yalnız saldırısız rahip kontrol kitine 1 saldırı (kapsam otaci kontrol Sv54–65)', () => {
+  const saldiri = s => s.fx.some(f => f.k === 'dmg' || f.k === 'det'), duz = s => s.fx.some(f => f.k === 'heal') && !saldiri(s);
+  const degisen = new Set();
+  for (const h of hucreler) for (const ctl of [true, false]) {
+    const a = K.duelKit(h.open, ctl, 1, h.kah), b = K.duelKit(h.open, ctl, 3, h.kah);
+    assert.deepEqual(K.duelKit([...h.open].reverse(), ctl, 3, h.kah), b, 'belirlenimci');
+    if (a.join() === b.join()) { assert.ok(!(ctl && ['otaci', 'bozan'].includes(h.path) && h.open.some(saldiri) && !a.some(x => saldiri(SKILLS[x]))), `${h.path} ${h.L}: saldırısız kit kalmamalı`); continue; }
+    degisen.add(`${h.path}:${ctl}:${h.L}`);
+    assert.ok(ctl && ['otaci', 'bozan'].includes(h.path), 'yalnız rahip kontrol kiti');
+    assert.ok(!a.some(x => saldiri(SKILLS[x])), 'v1 kitinde saldırı yoktu');
+    const cik = a.filter(x => !b.includes(x)), gir = b.filter(x => !a.includes(x));
+    assert.equal(cik.length, 1); assert.equal(gir.length, 1);
+    assert.ok(duz(SKILLS[cik[0]]) && saldiri(SKILLS[gir[0]]) && h.open.some(s => s.id === gir[0]), 'düz şifa → açık yasal saldırı');
+    assert.equal(b.length, a.length);
+  }
+  assert.deepEqual([...degisen].sort(), Array.from({ length: 12 }, (_, i) => `otaci:true:${54 + i}`).sort());
 });
 tamam('ürün botu (botDuelBuild) ile tek kaynak aynı kiti üretir', () => {
   for (const path of ['otaci', 'bozan', 'sur', 'boran']) for (const L of [20, 44, 60]) {

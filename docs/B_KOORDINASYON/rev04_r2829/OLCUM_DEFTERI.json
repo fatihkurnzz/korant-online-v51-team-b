@@ -9,8 +9,14 @@
       "protocol": "both",
       "r28_seed": 301000000,
       "r29_seed": 548000000,
-      "status": "in_progress",
-      "started": "2026-12-08T10:23:41.542621+00:00"
+      "status": "FAIL",
+      "started": "2026-12-08T10:23:41.542621+00:00",
+      "resumable": false,
+      "finished": "2026-12-08T14:15:18.527119+00:00",
+      "ihlaller": {
+        "r28": 0,
+        "r29": 6
+      }
     }
   ]
 }
