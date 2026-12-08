@@ -146,3 +146,96 @@ html[data-faction][data-faction][data-faction][data-faction] #modal#modal .box:n
 /* B3 T7 (ortak): Yakut Al 667, EN — "COMING SOON" (Cinzel, harf aralığı .12em) devre dışı düğme dokusunun 16 px yan kenarları arasında
    kesiliyordu ("OMING SOO") → EN dar ekranda harf aralığı 0, 10.5 px, düğme %78 → %90 genişlik (yükseklik/doku aynı) */
 html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { letter-spacing: 0 !important; font-size: 10.5px !important; width: 90% !important; }
+
+/* ===================== B3 Tur 11 (ortak) ===================== */
+/* T11-A. Kaydırma ipucu (§6) her grafik kademesinde: sekmeli pencerelerde (Duyurular, Bildirimler; .win.kp-tabbed) ve "düşük grafik"te
+   kaynak.html'in `animation:none !important` kuralı §6'nın kaydırmaya bağlı solma maskesini siliyordu → EN 667 Duyurular ikinci kart
+   satır ortasında, ipucusuz kesik görünüyordu. Ayrıca ipucusuz kalan kaydırma kapları (Vahran Destanı listesi, Çanta yan statları,
+   Diyarın Hâli kutuları, Karakter nitelikleri, Posta mektubu, Profil kutusu) aynı ipucuyu alır. Taşmayan kapta zaman çizelgesi
+   etkin değildir → maske yok. Kendi ipucu olan kaplar (Ayarlar, Ansiklopedi, Klan, PVE ızgarası) listede değil. */
+@supports (animation-timeline: scroll()) and (mask-clip: no-clip) {
+  html[data-faction][data-faction][data-faction] #win:is([data-scr="duyuru"], [data-scr="bildirim"]) .frame section#page.page,
+  html[data-faction][data-faction][data-faction] #win .frame :is(.dsx-list, .ivbody.ivfit, .wbon, .wfcs, .kx-attrs, .mlx-paper),
+  html[data-faction][data-faction][data-faction] #modal .box :is(.wbon, .wfcs),
+  html[data-faction][data-faction][data-faction] #modal .box.pq-box {
+    mask-clip: no-clip !important; mask-repeat: repeat !important; animation: b3-kaydir-ipucu linear both !important; animation-timeline: scroll(self y) !important;
+  }
+  /* Duyurular/Bildirimler: solmaya ek olarak alt ortada yapışkan altın "▾" (Ansiklopedi listesindeki ipucu gibi); yalnız liste taşarken
+     görünür, sona inince söner (yüksekliği 0: yerleşim değişmez, dokunmayı almaz). */
+  @keyframes b3-t11-ok { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  html[data-faction][data-faction][data-faction] #win:is([data-scr="duyuru"], [data-scr="bildirim"]) .frame section#page.page::after {
+    content: '\25BE'; position: sticky; bottom: 0; display: block; height: 0; overflow: visible; margin: 0; pointer-events: none; z-index: 3;
+    text-align: center; font: 700 20px/1 Georgia, serif; color: #f4cf78; text-shadow: 0 0 4px #000, 0 0 8px #000, 0 1px 2px #000; translate: 0 -19px;
+    opacity: 0; animation: b3-t11-ok linear both !important; animation-timeline: scroll(nearest y) !important;
+  }
+}
+
+/* T11-B. Ortalı (derli) pencereler 880×406 sınıfında (dar değil, kısa ekran): pencere ekran kenarına yapışıktı, üst süs çerçevesi ve
+   tepelik arması ekranın üstünde kırpılıyordu (Posta, Sıralama, Sohbet, Yakut Al, Başarımlar, Meydan Sezonu, Taş Yemini, Duyurular,
+   Bildirimler, Ansiklopedi, Destan, Ayarlar, Arkadaşlar). Yükseklik üst sınırı ekran − 50 px ve merkez +5 px: çerçevenin üst süsü ve
+   tepelik ekran içinde (≈12 px pay), altta ≈10 px pay; zaten kısa olan pencereler (Kader Çarkı, Premium, Tüccar, Kristal Nöbeti,
+   Takvim) yalnız ortalanır. --wc-h'ye bağlı iç ölçüler için değişken de aynı sınıra iner. Büyük ekran (yükseklik > 480) ve 667
+   (html.narrow) değişmez; iç mekân pencereleri (.icm-var) kapsam dışı. İSTİSNA (denendi, içerik kesildi): Posta (mektup ekleri
+   alt kenarda kesiliyordu), Sıralama (5. satır çıkıyordu), Meydan Sezonu (lig şeridi ve puan metni kesiliyordu), Taş Yemini (alt düğme sırası ve Şampiyon plakası kesiliyordu),
+   Kristal Nöbeti (nöbet sürerken pencere tam yükseklik kullanır; sıradaki nöbet kutusu kesiliyordu). */
+@media (max-height: 480px) {
+  html[data-faction]:not(.narrow):not(.kb):not(.vkb) #win#win#win#win#win#win.derli:not(.icm-var, [data-scr="posta"], [data-scr="siralama"], :has(nav.tabs > [data-id="champ"]), :has(.sz-top), :has(#page .nb-head)) .frame {
+    max-height: calc(var(--lh) - 50px) !important; top: calc(50% + 5px) !important;
+  }
+  html[data-faction]:not(.narrow):not(.kb):not(.vkb)[data-faction][data-faction] #win#win #page:has(> .ypacks.yp27) > .ynote { padding: 4px 8px !important; line-height: 1.2 !important; } /* Yakut Al: alt not kutusu 3. sekmenin alt 2 px'ini örtmesin */
+  html[data-faction]:not(.narrow):not(.kb):not(.vkb) #win#win#win#win#win#win.derli[data-scr="ayarlar"]:not(.icm-var) .frame { --wc-h: calc(var(--lh) - 50px) !important; }
+}
+
+/* T11-B2. Tepelik arması kırpılması (her pencere, 880 ve 667): kaynak.html'in eski başlık plakası kuralı h2'ye çokgen clip-path
+   veriyordu; V13 kemeri (border-image) ve V15 tepeliği (h2::after) h2 kutusunun üstüne taştığı için arma ve tepeliğin üst yarısı
+   h2'nin üst kenarında düz kesiliyordu ("üst süs/tepelik kırpılıyor"). V13 kemeri kendi biçimini görselden aldığı için kırpma gereksiz:
+   kaldırılır (plaka, yazı ve konumlar aynı). Yalnız V13 + armalı kip; ?v15=0/eski kipte değişmez. */
+html.v13.amblemli[data-faction][data-faction][data-faction] #win:not(.icm-var) .frame > header h2 { clip-path: none !important; }
+
+/* T11-C. Sol dikey sekme sütununun altı (Meydan, Meydan Sezonu, Posta, Arkadaşlar, Sıralama, Sohbet): %20 opaklıkta sahipsiz, soluk
+   arma yerine halkın özgün arması (--amb-sancak/--amb-ocak, yeni grafik yok) boşluğun ortasında belirgin alt süs: tam opak, altında
+   halk tonlu yumuşak ışık halesi; yer yoksa eskisi gibi 0'a büzülür. */
+html[data-faction][data-faction][data-faction] #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) .frame nav.tabs::after,
+html[data-faction][data-faction][data-faction] #win#win#win.full:has(.frame .mz) .frame nav.tabs::after {
+  flex: 0 1 112px !important; margin-block: auto !important; max-height: 112px;
+  background: var(--amb-sancak) center / auto 82% no-repeat, radial-gradient(closest-side, rgba(120, 170, 255, .22), rgba(120, 170, 255, .07) 62%, rgba(0, 0, 0, 0)) center / auto 100% no-repeat !important;
+  opacity: .9 !important; filter: drop-shadow(0 2px 3px #000) drop-shadow(0 0 6px rgba(0, 0, 0, .7)) !important;
+}
+html[data-faction="ocak"][data-faction][data-faction] #win#win#win.derli:is(:has(.sz-top), :has(nav.tabs > [data-id="hist"]):has(nav.tabs > [data-id="rew"]), :has(nav.tabs > [data-id="race"]):has(nav.tabs > [data-id="players"]), [data-scr="arkadas"], [data-scr="posta"], :has(.chat)) .frame nav.tabs::after,
+html[data-faction="ocak"][data-faction][data-faction] #win#win#win.full:has(.frame .mz) .frame nav.tabs::after {
+  background: var(--amb-ocak) center / auto 82% no-repeat, radial-gradient(closest-side, rgba(255, 90, 40, .26), rgba(255, 70, 30, .08) 62%, rgba(0, 0, 0, 0)) center / auto 100% no-repeat !important;
+  filter: brightness(1.2) drop-shadow(0 2px 3px #000) drop-shadow(0 0 6px rgba(0, 0, 0, .7)) !important;
+}
+
+/* T11-D. 667'de 10,5 px altına inen son ikincil yazılar (ölçüm: Örs madalyon alt yazısı 9,9 px, Pazar nadirlik etiketi 9,9 px,
+   Yetenek puanı 10,4 px) → 11 px. */
+html.narrow.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-med small { font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win .pz-sh .pz-srar, html.narrow[data-faction][data-faction][data-faction][data-faction] #win span.rar.g0, html.narrow[data-faction][data-faction][data-faction][data-faction] #win span.rar.g1 { font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win .yt-pts b { font-size: 11px !important; }
+
+/* T11-E. Gri metal ikincil düğmeler halk kitine: Balık Tut (Defter, Sat, Kamış Olta), Profil (Üyelik, Başarımlar), Taş Yemini
+   (Sıralama). Aynı V13/V15 ikincil dokusu, halkın sıcak tonuna çekilir (Elentha bronz-altın, Kragmir bakır-kızıl; yeni grafik yok).
+   Profil: düğme sırası pencerenin alt çerçeve çizgisine biniyordu → 4 px yukarı. */
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn:is([data-a="balikDefter"], [data-a="balikSat"], [data-a="balikRod"]),
+html[data-faction][data-faction][data-faction] #modal .box.pq-box .pq-acts > .btn:not([data-to="party"]),
+html[data-faction][data-faction][data-faction] #win .frame .mbtns > .btn[data-a="rank"]:not(.red, .green) { filter: sepia(.6) saturate(1.35) brightness(.98); }
+html[data-faction="ocak"][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn:is([data-a="balikDefter"], [data-a="balikSat"], [data-a="balikRod"]),
+html[data-faction="ocak"][data-faction][data-faction] #modal .box.pq-box .pq-acts > .btn:not([data-to="party"]),
+html[data-faction="ocak"][data-faction][data-faction] #win .frame .mbtns > .btn[data-a="rank"]:not(.red, .green) { filter: sepia(.6) hue-rotate(-14deg) saturate(1.5) brightness(.95); }
+html.p23[data-faction][data-faction][data-faction] #modal .box.pq-box .pq-acts { margin-bottom: 4px !important; }
+
+/* T11-F (Zafer). Ödül kartı başlığı "AKÇE": satır yüksekliği 1 ile Ç'nin çengeli alttaki simgenin altında kalıyordu (EN 667'de "AKCE"
+   okunuyordu) → başlık simgenin üstünde çizilir, satır kutusu çengeli kapsar (toplam yükseklik aynı). */
+html[data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card small { position: relative; z-index: 2; line-height: 1.2 !important; margin-bottom: -2px; }
+/* T11-F (Çevrimiçi Ödüller). 4. sandık (P25 altın sandık görseli) çevresinde görselin kendi açık zemini halo/alfa lekesi gibi
+   görünüyordu → aynı kademede V13 kapalı ödül sandığı (3. sandıktaki mevcut varlık), altın tona çekilmiş (yeni grafik yok). */
+html[data-faction][data-faction][data-faction] #modal .box.onl.p25b .onx-c:is(.lock, .run)[data-onl="3"] > .onx-ch {
+  --ch: var(--v13-odul-sandigi-kapali, var(--p25b-onl_altin)) !important; filter: sepia(.45) saturate(1.7) brightness(1.18) contrast(1.05) drop-shadow(0 0 8px rgba(255, 200, 90, .35)) drop-shadow(0 4px 4px #000b) !important;
+}
+/* T11-F (Karakter Oluşturma). Sınıf ve cinsiyet seçim kutuları düz siyah kareydi (malzeme −5) → seçili olmayanlar V13 iç kart
+   çerçevesinde (mevcut varlık; seçili olanın altın çerçevesi ve ışıması aynen). Ölçü ve dokunma alanı değişmez. */
+html.v13[data-faction][data-faction] #olz#olz.vz #olzr > :is(.vz-cls, .vz-gen) button:not(.on) {
+  border-image: var(--v13-ic-kart) 68 fill / 10px / 0 stretch !important;
+  background: radial-gradient(ellipse 80% 70% at 50% 35%, rgba(255, 220, 150, .07), rgba(0, 0, 0, 0) 70%) !important;
+}
+html.v13.narrow[data-faction][data-faction] #olz#olz.vz #olzr > :is(.vz-cls, .vz-gen) button:not(.on) { border-image-width: 8px !important; }
