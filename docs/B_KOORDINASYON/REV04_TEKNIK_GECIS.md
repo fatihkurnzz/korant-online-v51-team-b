@@ -5,7 +5,7 @@ Bu kayıt yeni bir görev/faz/ara onay kapısı değildir. [Onaylı özgün REV0
 ## 1. Sahiplik ve mevcut kanıt
 
 - Kullanıcı Neon'a REV04 geçiş talimatını gönderdiğini doğruladı. Neon V4'te 272.832 gerçek savaş bildirdi; ham dosyaları koordinatör henüz almadı. 15/15 manifest, 28 sentetik + 8008 JS doğrulama ve eski tohum kayıtları beyanı korunur. NT10/0-ihlal eski koşulara devam edilmez. Boran L37 yarım deney yaması ve çift alan otomatik ürüne alınmaz; eski ham kanıt saklanır. Neon: NT40 katman-ayrı tek deterministik min-regret, KS1, ham hassasiyet/küme SE, R28 ilk hamle, hedefli gerçek kusurlar; en fazla iki hedefli ve iki tam geliştirici koşusu sınırı. İzole destek, kendi katkısına bağımsız kabul yok. Gönderim var, yeni teslim veya PASS henüz yok.
-- Ayrı GPT teknik desteği Köz/H1/ekonomi kapsamında sürer; S1 yeni boss geliştirmesi iptal. Aynı kod işi iki geliştiriciye verilmez. Kullanıcı ayrı Köz/S1/H1/ekonomi GPT'sine REV04 uyarlama talimatını gönderdiğini doğruladı. Teslim ve teknik doğrulama henüz teyit edilmedi.
+- Kullanıcı sorumluluğu düzeltti: Köz/S1/H1/ekonomi teknik desteğini bu genel koordinasyonu yürüten GPT bizzat yapar; başka GPT'ye yeni görev yok. S1 yeni boss geliştirmesi iptal. Bu GPT kendi teknik katkısına bağımsız kabul veremez. Yeni teknik kaynak teslimi §10'da.
 - Batu son doğrulanan kaynak/devir dalı 30b462ad5be6f6cdcb03c07b0a1c8bb75cf1874a; mevcut görev grafik, açık iş kaydı, özel şerhli B6-Ara Yapıt. Yeni mekanik görev yok. Main/A/Opus korunur; Batu tek ürün entegratörü. Özel canlı Yapıt erişimi henüz teyit edilmemiştir.
 
 ## 2. Köz/H1/ekonomi — mevcut sayıların yeniden sınıflandırılması
@@ -29,7 +29,7 @@ Sabit Batu SHA 30b462a üzerinden incelendi:
 - test/pve/b2_koz_ozet.py:72, blob 819b7f43555392fe478a844116f1e17c8494508b — gear() her seviyede status(ci,1.15,1.30) sabit. KS1 economy.gear_ratio_ci95_inclusive ile seviye bazlı tek tanım; tarihsel tanım açıkça ayrı sürümde kalır.
 - test/pve/b2_h1_gates.py:156–173,176–196, blob 484f7259249009eb350ec1f6b2fc830238dabd40 — equipment() K1 bütün GA için seviyeye özel bant, exact_role_budget() genel ≤1,50 ve altı seviye/katman ≤1,53. Merkezi KS1 tanımını oku; eşik dosyası yok/bozuksa fail-closed, eski sabite sessiz geri dönüş yok. Eski Köz diagnostik 'belirsiz' statüsü ürün kabulü değildir. Geçerli tam GA bandı dışında FAIL; sıfır payda/eksik/bozuk kanıt PASS olmaz. H1, N8 grid, bütçe, XP ve diğer değişmezleri değiştirme.
 - test/pve/b2_h1_dogrulayici_test.py:222–268, blob 582c07db80f68f4f936ac0319cf152f8e82eea87 — mevcut testleri koru; Sv65 alt 1,08 dahil ve 1,08 altı, Sv30/50 1,15 altı, üst 1,30, tam GA sınırı, genel 1,50/alt 1,53 farkı, eksik/yan seviye, NaN/sonsuz/sıfır payda ve eksik/bozuk tanım negatifleri. Gerçek dosya çağıranları (Köz özet, kabul, H1/defter, h1_dogrula) tara; aynı değerleri iki ayrı sabit halinde bırakma. N32, yeni çapraz-mod test veya boss deneyini otomatik açma. Mevcut araç testlerini çalıştır; tam birleşik motor koşusu doğru aday bekler.
-- Bu kaynak haritası S1 teknik GPT'nin mevcut yetkili çalışmasına yön verir; genel koordinasyon aynı kaynakları paralel değiştirmez.
+- Bu kaynak haritasını genel koordinasyonu yürüten GPT izole Köz teknik görevi kapsamında uyguladı; Neon ve Batu kaynaklarına müdahale edilmedi.
 
 ## 4. Holdout ve etkin girdi — tamamlanacak zorunlu uyum
 
@@ -40,7 +40,7 @@ Sabit Batu SHA 30b462a:
 
 ## 5. Kapanış durumu
 
-Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik GPT güncel REV04 talimatı kullanıcı tarafından gönderildi; teslim bekleniyor. Holdout pin/seed geçişi gerçek teslim/muhafız kapsamı bekler. Aktif Batu dalına yazılmadı. Yeni savaş koşusu ve nihai PASS yok. Teknik REV04 geçişi tamamlanmış değildir.
+Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; Köz/H1 teknik sorumluluğu genel GPT'de; izole teslim §10'da. Holdout pin/seed geçişi gerçek teslim/muhafız kapsamı bekler. Aktif Batu dalına yazılmadı. Yeni savaş koşusu ve nihai PASS yok. Teknik REV04 geçişi tamamlanmış değildir.
 
 ## 6. Etkin girdi koruma yaması — kaynak teslimi
 
@@ -53,7 +53,7 @@ Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik
 
 - Etkin girdi yamasının 15 senaryolu test kaynağı: [test_b2_girdi_esitligi_rev04.py](rev04_destek/test_b2_girdi_esitligi_rev04.py); Git blob cc4a43bca7c457420e830920edc9ae230bcde2ff. Yerel test 15/15, GitHub blob eşit. İzole ağaçta yama uygulandıktan sonra `python3 docs/B_KOORDINASYON/rev04_destek/test_b2_girdi_esitligi_rev04.py tools/kabul/b2_girdi_esitligi.py` ile çalıştırılır. Gerçek ürün koşusu değildir.
 - Merkezi KS1 ve R29 v2 JSON tanımlarında 17/17 yapı ve karar tutarlılığı kontrolü geçti: kapsam, sayım, mutlak bant, yoğunluk, rol sınırları, örneklem, seçici, H1/Köz/XP, fren değişmezleri ve tekrar yasağı. Bu kontrol gerçek çalışan KS1 doğrulayıcı veya savaş sonucu değildir. Yeni teknik teslim, tam bağımlılık taraması ve muhafızın dondurması beklenir.
-- Ayrı Köz/S1/H1 GPT'ye güncel talimat aktarımı kullanıcı tarafından teyit edildi. Eski S1 deneyine devam edilmez; §3 aynı görev içindeki REV04 uyarlamasıdır.
+- Köz/S1/H1 teknik uyarlamasını bu GPT üstlendi; önceki ayrı GPT yönlendirmesi kullanıcı tarafından düzeltildi. Eski S1 deneyine devam edilmez; §3 aynı görev içindeki REV04 uyarlamasıdır.
 
 ## 8. Güncel Batu devir taslağı ve Tur 12 — salt okunur denetim
 
@@ -64,4 +64,14 @@ Yönetim ve tanım yürürlükte. Neon yeni teknik teslimi bekleniyor; S1 teknik
 
 ## 9. Birleşik teslim öncesi mevcut bağımlılıklar
 
-Neon ve Köz teknik GPT'ye REV04 talimatı gönderildi (kullanıcı teyidi). Yeni görev yok. İki teslimin gerçek SHA/manifesti, kaynak ve test kapsamı doğrulanmadan final kabul iddiası yok. Neon R28/R29 seçici+KS1 ve Köz GPT K1/K2+ekonomi araçları farklı kaynak alanlarıdır; ortak KS1 tanımı integration üzerindeki onaylı blob olarak korunur. Birleşimde aynı kaynak/manifest/çağıran değişirse üç yönlü fark incelemesi; koordinatörün hazırladığı girdi yaması tek entegratör tarafından uygulanır. Holdout pinleri gerçek yeni koşucu ve yardımcı dosyaları, seed kayıtları ve muhafız kapsam kararı sonrası dondurulur; gizli seed kullanılmaz. Tek aday/tek koşu kuralı ile iki tam geliştirici doğrulaması sınırı korunur. Başarılı eski işler tekrar edilmez. Bu koordinasyon kaydı yeni test veya görev paketi değildir.
+Neon'a REV04 talimatı gönderildi (kullanıcı teyidi); Köz teknik uyarlaması bu GPT'nin sorumluluğundadır. Yeni görev yok. İki teslimin gerçek SHA/manifesti, kaynak ve test kapsamı doğrulanmadan final kabul iddiası yok. Neon R28/R29 seçici+KS1 ve Köz GPT K1/K2+ekonomi araçları farklı kaynak alanlarıdır; ortak KS1 tanımı integration üzerindeki onaylı blob olarak korunur. Birleşimde aynı kaynak/manifest/çağıran değişirse üç yönlü fark incelemesi; koordinatörün hazırladığı girdi yaması tek entegratör tarafından uygulanır. Holdout pinleri gerçek yeni koşucu ve yardımcı dosyaları, seed kayıtları ve muhafız kapsam kararı sonrası dondurulur; gizli seed kullanılmaz. Tek aday/tek koşu kuralı ile iki tam geliştirici doğrulaması sınırı korunur. Başarılı eski işler tekrar edilmez. Bu koordinasyon kaydı yeni test veya görev paketi değildir.
+
+## 10. Köz/H1/ekonomi teknik teslimi — 08.12.2026
+
+**Sahiplik düzeltmesi:** Kullanıcının son talimatı uyarınca Köz/S1/H1/ekonomi teknik görevini bu GPT bizzat yürütür; ayrı yeni GPT görevi açılmaz. Koordinasyon ve katkı alanlarında bağımsızlık ayrımı korunur. S1 yeni geliştirme durduruldu; oyun motoru, ödeme formülü, XP/H1 eğrileri değiştirilmedi.
+
+- İzole kaynak teslimi: [team-b/gpt-koz-rev04 @ f318e7e1593d8f2fc0460932d98b6efbfc23beaa](https://github.com/fatihkurnzz/korant-online-v51-team-b/commit/f318e7e1593d8f2fc0460932d98b6efbfc23beaa), taban Batu 30b462a. Karşılaştırma: 6 dosya, 0 ürün kaynağı değişikliği. Batu, Neon, main ve eski kanıtlar korunur.
+- KS1 onaylı blob 7496042ec6e736cbc0627ff36f734ad9f86caa75; b2_koz_ozet.py e5c651d141737437228c1f7f477f15ad69d26051; b2_h1_gates.py a4022a5b53cc2e21056815c72128ca2bdd227554; b2_rev04_olcut.py 648f45399e5f2ddc305ea19b5ed755c99feb1a1c; b2_rev04_koz_test.py 9d2ddfdf8801409ed3a6e7cb5d760e68485bb77c. Bu beş blob yerelde kullanılan kopyalarla eşleşti. Eski testin yalnız gear sıfır payda durumu beklentisi BLOCKED olarak güncellendi (blob 18e405ce691298be0b691fee3824167c81d15969).
+- K1 seviyeye özel tam GA, K2 genel/alt grup ayrımı, eksik/bozuk policy ve grid, negatif/nonfinite/yan ödeme, sıfır payda, exact integer/fraction ve Python -O için korumalar. N8 grid ve H1/XP kuralları aynen. 28/28 hedefli sentetik test geçti (gerçek test edilen iki doğrulayıcı özgün Git blob'ları ile, çağrılan iki bağımlılık sembolünün kaynak kesitleriyle yerel test). Kaynak yaması 5/5 dosyada git apply --check, git apply ve bayt eşitliği. Tam özel repo checkout ve eski tüm test suite çalıştırılmadı; bütün çağıranlar taraması birleşimde açık. Gerçek yeni savaş 0. Resmî H1 N64/defter/PvE/PG/holdout PASS değil.
+- Tek kullanıcı ZIP'i: KORANT_V51_GPT_KOZ_H1_EKONOMI_REV04_TESLIM.zip, 25.940 bayt, SHA256 82dfff54de4550433229798a78c28862408cdb34e30ace60472e81f4d1de0ede, manifest 12/12, CRC temiz. ZIP sohbet eki; GitHub'da ZIP bayt kopyası değil, yukarıdaki doğrulanmış kaynak teslimi var.
+- Birleşimde yeni helper/test (`test/pve/b2_rev04_olcut.py`, `test/pve/b2_rev04_koz_test.py`) etkin girdi DOSYALAR listesine alınır; Neon'un gerçek yeni bağımlılıkları da gelince holdout pin/seed sözleşmesi dondurulur. Onaylı KS1 blobu iki koldan çakışmasız aynen alınır. `python3 test/pve/b2_rev04_koz_test.py` ve eski `b2_h1_dogrulayici_test.py` tam birleşik repo üzerinde çalıştırılır. Kalan defter 6 profil/12 rota ve resmî H1/K1/K2 kanıtları etkin girdi eşitliğiyle tamamlanır; gereksiz S1/XP/Köz kalibrasyonu yok. Batu'ya yeni mekanik görevi verilmedi. Sonuç teknik kaynak teslimidir, B2 nihai kabul değildir.
