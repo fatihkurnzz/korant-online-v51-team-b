@@ -1,5 +1,8 @@
 # B EKİBİ DURUM — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE — ETKİN)
 
+> **08.12.2026 — REV04 geçiş durumu:** Kullanıcı Neon'a REV04 teknik talimatını gönderdiğini doğruladı. Neon'un V4 raporundaki 272.832 savaş geliştirici teşhis beyanıdır; yerel ham dosyalar henüz koordinatör tarafından bağımsız doğrulanmadı. Eski V4 NT10/0-ihlal koşuları iptal; deneysel çift alan üretime alınmaz. Neon yeni R29/KS1 araçları ve hedefli kusurlar; ayrı GPT Köz/H1/ekonomi; Batu tek entegratör ve mevcut grafik/özel şerhli B6-Ara kapsamı. [Geçiş kaydı](REV04_TEKNIK_GECIS.md). Henüz yeni aday PASS yok.
+
+
 > **08.12.2026 — REV04 YÜRÜRLÜKTE (kullanıcı onayı).** [Bağlayıcı REV04 kararı](B2_KARAR_REV04_KABUL.md), bu dosyadaki çelişen R28/R29/NT/0-ihlal/S1/Köz/yetki hükümlerine üstün gelir. Eski kayıtlar tarihsel korunur. KS1 ve R29 v2 teknik uygulaması henüz tamamlanmadı; yeni ölçüm sonucu veya PASS iddiası yok. Batu yalnız grafik + açık iş kaydı + özel şerhli B6-Ara Yapıt; Opus kapalı, Batu tek entegratör, izole teknik destek. B3/B4/B5/B6 ve bağımsızlık, güvenlik, yayın sınırları korunur.
 
 
