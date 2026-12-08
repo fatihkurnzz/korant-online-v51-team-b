@@ -34,6 +34,17 @@ class Guards(unittest.TestCase):
             with patch.object(r28_ozet,'evaluate_ks1',return_value={'status':'PASS','ihlal_sayisi':0,'seviyeler':{}}):
                 self.assertEqual(kabul.summarize({('r28',12):raw},opts),2)
             self.assertEqual(json.loads((p/'sonuc.json').read_text())['durum'],'BLOCKED')
+    def test_r29_summary_merges_selector_fields(self):
+        # Gerileme: summarize() R29 seviyesine pismanlik/kararlilik alanlarını eklerken çöküyordu (pilot L59, 08.12).
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp); raw=p/'raw.json'
+            raw.write_text(json.dumps({'rows':[],'secimler':{'12':{'s':1}},'baskinlik':{'12':{'b':2}},
+                                       'pismanlik':{'12':{'p':3}},'kararlilik':{'12':{'k':4}}}))
+            opts=SimpleNamespace(output=p,pilot=12,protocol='r29')
+            with patch.object(r28_ozet,'evaluate_ks1',return_value={'status':'DIAGNOSTIC_INCOMPLETE','ihlal_sayisi':0,'seviyeler':{'12':{}}}):
+                self.assertEqual(kabul.summarize({('r29',12):raw},opts),0)
+            lv=json.loads((p/'sonuc.json').read_text())['protokoller']['r29']['seviyeler']['12']
+            self.assertEqual(lv,{'secimler':{'s':1},'baskinlik':{'b':2},'pismanlik':{'p':3},'kararlilik':{'k':4}})
     def test_interrupted_same_manifest_resume_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'ledger.json'; h=hashlib.sha256(b'candidate').hexdigest()
