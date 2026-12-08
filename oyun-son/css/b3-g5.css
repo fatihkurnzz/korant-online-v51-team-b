@@ -1254,7 +1254,7 @@ html.narrow[data-faction][data-faction][data-faction][data-faction] #modal .box.
 html.narrow[data-faction][data-faction][data-faction][data-faction] #modal .box.blkw .blk-bag { min-width: 94px !important; padding-inline: 4px !important; }
 /* Ahır: vitrin resmi "lighten" ile sahneye karışınca arka plandaki figür atın koyu bölgelerinden (bacaklar) hayalet gibi görünüyordu →
    normal karışım (yumuşak yuvarlak maske kalır); "Açılmadı" durum etiketi düğme gibi değil: çerçevesiz, sönük italik durum yazısı */
-html[data-faction][data-faction][data-faction][data-faction] #p28bina.korant-modal-stable .ka-vit > img { mix-blend-mode: normal !important; -webkit-mask-image: radial-gradient(closest-side, #000 62%, #0000 100%), linear-gradient(180deg, #000 66%, #0000 82%) !important; mask-image: radial-gradient(closest-side, #000 62%, #0000 100%), linear-gradient(180deg, #000 66%, #0000 82%) !important; -webkit-mask-composite: source-in !important; mask-composite: intersect !important; }
+/* (at görseli maskesi geri alındı: arka plandaki seyis başsız görünüyordu) */
 html[data-faction][data-faction][data-faction][data-faction] #p28bina.korant-modal-stable .ka-row.kapali .ka-dr { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 4px !important; font-style: italic !important; font-weight: 600 !important; color: #b9ad92 !important; }
 /* Diyarın Hâli 667: "Açık" hava durumu saat satırının altında, ay/güneş resminin altına kaymaz (resim ve hava simgesi iki satırı kaplar);
    italik dipnot okunur (düz, açık renk) */
