@@ -45,6 +45,8 @@ bütçe savaş paketinde ölçülmesi (ölçüm tanımı değişikliği; sonuç 
 
 ---
 
+> **08.12.2026 güncel durum: `R2829_DEVIR.md`** (Ö2 kit v1 kararı, üyelik/z kusurları düzeltildi, küçük set 4 turda geçmedi → FAIL/BLOCKED).
+
 ## D-2 · R28/R29 birleşik yeniden kalibrasyon (v93 + kit v2) — DURUM: AÇIK — 3 tur + izinli 4. tur (K15 z, 07.12) BAŞARISIZ; R28 geliştirici 0/0 (T2), R29 kapanmadı. Kök neden ölçüldü: kurulum imzası 204/864 kurulumu olağandan ayırt etmiyor → fren bu kurulumlara ulaşamıyor. Ürün tablosu DEĞİŞTİRİLMEDİ
 
 **Problem.** Aday (motor v93 + ürün kiti v2) tablo yeniden kalibre edilmeden R28 660M (54 sv × N=200): sert 107, tercih 264,

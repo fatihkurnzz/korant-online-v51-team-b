@@ -12,7 +12,7 @@
 import { SKILLS } from './skills.js';
 
 export const KIT_SURUMLERI = [1, 2];
-export const KIT_URUN = 2; // ürün botunun kullandığı sürüm (eski kayıtlar etkilenmez: kayıtlı savaş kurulumu birimin tam yetenek listesini taşır)
+export const KIT_URUN = 1; // ürün botunun kullandığı sürüm (07.12.2026 Ö2 kararı: v2 → v1 kontrollü dönüş, r2829_v2/../o2/O2_OLCUM.md; v2 kodu replay/kayıt izi için korunur) (eski kayıtlar etkilenmez: kayıtlı savaş kurulumu birimin tam yetenek listesini taşır)
 export const SENARYO = Object.freeze({ eksik: 0.10, islevsiz: 0.02, sifaTavan: Object.freeze({ control: 2, other: 1 }),
   saldiriAsgari: Object.freeze({ control: 2, other: 3 }) });
 const RAHIP = new Set(['otaci', 'bozan']);

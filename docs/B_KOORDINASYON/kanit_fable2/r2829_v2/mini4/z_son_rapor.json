@@ -1,0 +1,349 @@
+{
+ "sert_hucre_once": 28,
+ "fren": 34,
+ "geri": 0,
+ "ornek": [
+  "L12 standard4 yaran:offense>otaci:alt skor 72.0 z2 -0.144->-0.168",
+  "L12 standard4 otaci:alt>alaz:alt skor 76.0 z2 -0.2->-0.2",
+  "L12 rare7 agu:alt>otaci:alt skor 71.0 z2 -0.12->-0.14",
+  "L12 rare7 agu:alt>bozan:alt skor 72.0 z2 -0.144->-0.168",
+  "L30 standard4 alaz:alt>otaci:alt skor 72.0 z2 -0.144->-0.168",
+  "L30 standard4 boran:alt>otaci:alt skor 72.0 z2 -0.144->-0.168",
+  "L30 rare7 alaz:alt>bozan:alt skor 72.0 z2 -0.144->-0.168",
+  "L40 standard4 nisanci:alt>otaci:default skor 74.0 z2 -0.186->-0.2",
+  "L40 standard4 alaz:alt>sur:default skor 76.0 z2 -0.2->-0.2",
+  "L40 standard4 alaz:alt>sur:offense skor 76.0 z2 -0.2->-0.2",
+  "L40 rare7 agu:alt>otaci:alt skor 74.0 z2 -0.186->-0.2",
+  "L40 rare7 agu:alt>bozan:alt skor 72.0 z2 -0.144->-0.168",
+  "L40 rare7 agu:alt>alaz:alt skor 76.0 z2 -0.2->-0.2",
+  "L40 rare7 agu:alt>boran:alt skor 82.0 z2 -0.2->-0.2",
+  "L40 rare7 nisanci:alt>otaci:default skor 71.0 z2 -0.12->-0.14",
+  "L46 standard4 alaz:alt>bozan:default skor 72.0 z2 -0.144->-0.168",
+  "L46 standard4 boran:alt>otaci:alt skor 74.0 z2 -0.186->-0.2",
+  "L50 standard4 nisanci:alt>otaci:default skor 78.0 z2 -0.2->-0.2",
+  "L50 standard4 nisanci:alt>otaci:alt skor 78.0 z2 -0.2->-0.2",
+  "L50 standard4 nisanci:offense>alaz:alt skor 72.0 z2 -0.187->-0.2",
+  "L50 standard4 alaz:alt>otaci:alt skor 74.0 z2 -0.186->-0.2",
+  "L50 rare7 sur:offense>otaci:alt skor 72.0 z2 -0.144->-0.168",
+  "L50 rare7 agu:alt>otaci:alt skor 74.0 z2 -0.186->-0.2",
+  "L50 rare7 nisanci:alt>otaci:default skor 74.0 z2 -0.186->-0.2",
+  "L58 standard4 agu:alt>alaz:alt skor 74.0 z2 -0.186->-0.2",
+  "L58 standard4 nisanci:alt>otaci:default skor 74.0 z2 -0.186->-0.2",
+  "L58 standard4 nisanci:offense>otaci:alt skor 72.0 z2 -0.2->-0.2",
+  "L58 standard4 nisanci:offense>alaz:alt skor 76.0 z2 -0.2->-0.2",
+  "L58 rare7 nisanci:alt>agu:default skor 72.0 z2 -0.144->-0.168",
+  "L63 standard4 nisanci:alt>otaci:alt skor 74.0 z2 -0.186->-0.2",
+  "L63 standard4 boran:offense>otaci:alt skor 72.0 z2 -0.144->-0.168",
+  "L64 standard4 bozan:offense>otaci:offense skor 100.0 z2 -0.2->-0.2",
+  "L64 rare7 nisanci:alt>yaran:offense skor 72.0 z2 -0.157->-0.181",
+  "L65 standard4 bozan:offense>yaran:offense skor 77.0 z2 -0.2->-0.2"
+ ],
+ "V": {
+  "12": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt"
+   ]
+  },
+  "30": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "40": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "46": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "50": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "alt",
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "58": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "alt",
+    "default"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default"
+   ]
+  },
+  "63": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default"
+   ],
+   "agu": [
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  },
+  "64": {
+   "sur": [
+    "default"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "alt",
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "default",
+    "offense"
+   ]
+  },
+  "65": {
+   "sur": [
+    "default",
+    "offense"
+   ],
+   "yaran": [
+    "default",
+    "offense"
+   ],
+   "agu": [
+    "alt",
+    "default"
+   ],
+   "nisanci": [
+    "alt",
+    "default"
+   ],
+   "otaci": [
+    "default",
+    "offense"
+   ],
+   "bozan": [
+    "default",
+    "offense"
+   ],
+   "alaz": [
+    "alt",
+    "default"
+   ],
+   "boran": [
+    "alt",
+    "default",
+    "offense"
+   ]
+  }
+ }
+}

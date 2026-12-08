@@ -1,0 +1,4524 @@
+{
+  "revizyon": "REV04/KS1",
+  "durum": "pilot",
+  "durumlar": {
+    "r28": "DIAGNOSTIC_INCOMPLETE",
+    "r29": "DIAGNOSTIC_INCOMPLETE"
+  },
+  "ihlaller": {
+    "r28": 22,
+    "r29": 17
+  },
+  "protokoller": {
+    "r28": {
+      "revision": "REV04/KS1",
+      "status": "DIAGNOSTIC_INCOMPLETE",
+      "blocked_reasons": [
+        {
+          "kod": "eksik_seviyeler",
+          "sayi": 53,
+          "ornek": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "kod": "eksik_tohum_veya_varyant_hucresi",
+          "sayi": 56
+        }
+      ],
+      "tam_kanit": false,
+      "toplam_savas": 448,
+      "gecersiz_veya_yinelenen": 0,
+      "seviye_sayisi": 1,
+      "ks1_ozet": {
+        "esleme_toplam": 56,
+        "esleme_birincil_ic": 45,
+        "esleme_birincil_dis": 11,
+        "esleme_mutlak_dis": 11,
+        "esleme_tercih_dis": 33,
+        "esleme_ardisik_ihlal": 0,
+        "uzmanlik_toplam": 8,
+        "uzmanlik_birincil_ic": 4,
+        "uzmanlik_tekil_birincil_dis": 4,
+        "uzmanlik_mutlak_dis": 3,
+        "uzmanlik_ardisik_ihlal": 0,
+        "makro_ihlal": 6
+      },
+      "makro": {
+        "sur": {
+          "skor": 55.357142857142854,
+          "se": 8.92857142857143,
+          "ga95": [
+            37.85746442374951,
+            72.8568212905362
+          ],
+          "hedef": [
+            44,
+            54
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "yaran": {
+          "skor": 44.642857142857146,
+          "se": 1.7857142857142883,
+          "ga95": [
+            41.14292145617847,
+            48.14279282953582
+          ],
+          "hedef": [
+            48,
+            58
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "agu": {
+          "skor": 39.285714285714285,
+          "se": 3.5714285714285694,
+          "ga95": [
+            32.285842912356955,
+            46.285585659071614
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "nisanci": {
+          "skor": 37.5,
+          "se": 12.5,
+          "ga95": [
+            13.000450193249325,
+            61.99954980675068
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "otaci": {
+          "skor": 41.07142857142857,
+          "se": 1.7857142857142847,
+          "ga95": [
+            37.5714928847499,
+            44.57136425810724
+          ],
+          "hedef": [
+            37,
+            47
+          ],
+          "seviye_sayisi": 1,
+          "gecti": true
+        },
+        "bozan": {
+          "skor": 51.785714285714285,
+          "se": 1.7857142857142847,
+          "ga95": [
+            48.285778599035616,
+            55.28564997239295
+          ],
+          "hedef": [
+            43,
+            53
+          ],
+          "seviye_sayisi": 1,
+          "gecti": true
+        },
+        "alaz": {
+          "skor": 57.142857142857146,
+          "se": 10.714285714285715,
+          "ga95": [
+            36.143243022785136,
+            78.14247126292915
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "boran": {
+          "skor": 73.21428571428571,
+          "se": 5.357142857142854,
+          "ga95": [
+            62.71447865424971,
+            83.7140927743217
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        }
+      },
+      "seviyeler": {
+        "59": {
+          "savas": 448,
+          "tohum_cifti": 2,
+          "genel_beraberlik": 0.0,
+          "genel_beraberlik_se": 0.0,
+          "genel_beraberlik_ga95": [
+            0.0,
+            0.0
+          ],
+          "ilk_hamle_skor": 38.392857142857146,
+          "ilk_hamle_se": 8.035714285714286,
+          "ilk_hamle_ga95": [
+            -63.71057377283237,
+            140.49628805854667
+          ],
+          "ilk_hamle_gecti": false,
+          "elentha_skor": 50.0,
+          "elentha_se": 0.0,
+          "elentha_ga95": [
+            50.0,
+            50.0
+          ],
+          "uzmanlik": {
+            "sur": {
+              "skor": 55.357142857142854,
+              "zafer": 55.357142857142854,
+              "beraberlik": 0.0,
+              "w": 62,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 8.92857142857143,
+              "df": 1,
+              "ga95": [
+                -58.09111371584551,
+                168.80539943013122
+              ],
+              "hedef": [
+                42,
+                56
+              ],
+              "mutlak_hedef": [
+                40,
+                58
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "yaran": {
+              "skor": 44.642857142857146,
+              "zafer": 44.642857142857146,
+              "beraberlik": 0.0,
+              "w": 50,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 1.7857142857142883,
+              "df": 1,
+              "ga95": [
+                21.95320582825944,
+                67.33250845745484
+              ],
+              "hedef": [
+                46,
+                60
+              ],
+              "mutlak_hedef": [
+                44,
+                62
+              ],
+              "gecti": false,
+              "mutlak_gecti": true,
+              "detay_ihlal": [
+                "skor"
+              ]
+            },
+            "agu": {
+              "skor": 39.285714285714285,
+              "zafer": 39.285714285714285,
+              "beraberlik": 0.0,
+              "w": 44,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 3.5714285714285694,
+              "df": 1,
+              "ga95": [
+                -6.093588343481024,
+                84.66501691490959
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor"
+              ]
+            },
+            "nisanci": {
+              "skor": 37.5,
+              "zafer": 37.5,
+              "beraberlik": 0.0,
+              "w": 42,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 12.5,
+              "df": 1,
+              "ga95": [
+                -121.32755920218366,
+                196.32755920218366
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor",
+                "zafer"
+              ]
+            },
+            "otaci": {
+              "skor": 41.07142857142857,
+              "zafer": 41.07142857142857,
+              "beraberlik": 0.0,
+              "w": 46,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 1.7857142857142847,
+              "df": 1,
+              "ga95": [
+                18.381777256830915,
+                63.761079886026224
+              ],
+              "hedef": [
+                35,
+                49
+              ],
+              "mutlak_hedef": [
+                33,
+                51
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "bozan": {
+              "skor": 51.785714285714285,
+              "zafer": 51.785714285714285,
+              "beraberlik": 0.0,
+              "w": 58,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 1.7857142857142847,
+              "df": 1,
+              "ga95": [
+                29.09606297111663,
+                74.47536560031193
+              ],
+              "hedef": [
+                41,
+                55
+              ],
+              "mutlak_hedef": [
+                39,
+                57
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "alaz": {
+              "skor": 57.142857142857146,
+              "zafer": 57.142857142857146,
+              "beraberlik": 0.0,
+              "w": 64,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 10.714285714285715,
+              "df": 1,
+              "ga95": [
+                -78.99505074472887,
+                193.28076503044315
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "boran": {
+              "skor": 73.21428571428571,
+              "zafer": 73.21428571428571,
+              "beraberlik": 0.0,
+              "w": 82,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 5.357142857142854,
+              "df": 1,
+              "ga95": [
+                5.14533177049276,
+                141.28323965807868
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor"
+              ]
+            }
+          },
+          "esleme_sayisi": 56,
+          "sert_ihlal": 11,
+          "mutlak_ihlal": 11,
+          "tercih_ihlal": 33,
+          "eslemeler": [
+            {
+              "a": "agu",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "nisanci",
+              "katman": "rare7",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "nisanci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "alaz",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "alaz",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "bozan",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "bozan",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "bozan",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "bozan",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "otaci",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "agu",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "agu",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "nisanci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "nisanci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "yaran",
+              "katman": "rare7",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "yaran",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "agu",
+              "katman": "rare7",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "agu",
+              "katman": "standard4",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "nisanci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "nisanci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            }
+          ]
+        }
+      },
+      "ihlaller": [
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "agu",
+          {
+            "skor": 39.285714285714285,
+            "zafer": 39.285714285714285,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              43,
+              61
+            ],
+            "mutlak_zafer_min": 36,
+            "mutlak_ber_max": 19
+          }
+        ],
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "nisanci",
+          {
+            "skor": 37.5,
+            "zafer": 37.5,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              43,
+              61
+            ],
+            "mutlak_zafer_min": 36,
+            "mutlak_ber_max": 19
+          }
+        ],
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "boran",
+          {
+            "skor": 73.21428571428571,
+            "zafer": 73.21428571428571,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              43,
+              61
+            ],
+            "mutlak_zafer_min": 36,
+            "mutlak_ber_max": 14
+          }
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "agu-boran/standard4",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "agu-nisanci/rare7",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "nisanci-alaz/standard4",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "otaci-boran/standard4",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "sur-boran/standard4",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "sur-bozan/standard4",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "sur-yaran/rare7",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-agu/rare7",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-agu/standard4",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-boran/standard4",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-bozan/standard4",
+          0.0
+        ],
+        [
+          59,
+          "seviye_esleme_birincil_fazla",
+          "",
+          {
+            "dis_sayi": 11,
+            "sinir": 2
+          }
+        ],
+        [
+          59,
+          "ilk_hamle_skor",
+          "",
+          38.392857142857146
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "sur",
+          {
+            "skor": 55.357142857142854,
+            "hedef": [
+              44,
+              54
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "yaran",
+          {
+            "skor": 44.642857142857146,
+            "hedef": [
+              48,
+              58
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "agu",
+          {
+            "skor": 39.285714285714285,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "nisanci",
+          {
+            "skor": 37.5,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "alaz",
+          {
+            "skor": 57.142857142857146,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "boran",
+          {
+            "skor": 73.21428571428571,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ]
+      ],
+      "ihlal_sayisi": 22
+    },
+    "r29": {
+      "revision": "REV04/KS1",
+      "status": "DIAGNOSTIC_INCOMPLETE",
+      "blocked_reasons": [
+        {
+          "kod": "eksik_seviyeler",
+          "sayi": 53,
+          "ornek": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "kod": "eksik_tohum_veya_varyant_hucresi",
+          "sayi": 56
+        }
+      ],
+      "tam_kanit": false,
+      "toplam_savas": 448,
+      "gecersiz_veya_yinelenen": 0,
+      "seviye_sayisi": 1,
+      "ks1_ozet": {
+        "esleme_toplam": 56,
+        "esleme_birincil_ic": 51,
+        "esleme_birincil_dis": 5,
+        "esleme_mutlak_dis": 5,
+        "esleme_tercih_dis": 37,
+        "esleme_ardisik_ihlal": 0,
+        "uzmanlik_toplam": 8,
+        "uzmanlik_birincil_ic": 3,
+        "uzmanlik_tekil_birincil_dis": 5,
+        "uzmanlik_mutlak_dis": 4,
+        "uzmanlik_ardisik_ihlal": 0,
+        "makro_ihlal": 6
+      },
+      "makro": {
+        "sur": {
+          "skor": 51.785714285714285,
+          "se": 1.7857142857142847,
+          "ga95": [
+            48.285778599035616,
+            55.28564997239295
+          ],
+          "hedef": [
+            44,
+            54
+          ],
+          "seviye_sayisi": 1,
+          "gecti": true
+        },
+        "yaran": {
+          "skor": 44.642857142857146,
+          "se": 12.5,
+          "ga95": [
+            20.14330733610647,
+            69.14240694960782
+          ],
+          "hedef": [
+            48,
+            58
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "agu": {
+          "skor": 62.5,
+          "se": 1.7857142857142883,
+          "ga95": [
+            59.000064313321325,
+            65.99993568667867
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "nisanci": {
+          "skor": 62.5,
+          "se": 5.357142857142858,
+          "ga95": [
+            52.000192939963995,
+            72.999807060036
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "otaci": {
+          "skor": 42.857142857142854,
+          "se": 7.142857142857142,
+          "ga95": [
+            28.857400110428184,
+            56.85688560385752
+          ],
+          "hedef": [
+            37,
+            47
+          ],
+          "seviye_sayisi": 1,
+          "gecti": true
+        },
+        "bozan": {
+          "skor": 58.92857142857143,
+          "se": 5.357142857142861,
+          "ga95": [
+            48.42876436853542,
+            69.42837848860745
+          ],
+          "hedef": [
+            43,
+            53
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "alaz": {
+          "skor": 46.42857142857143,
+          "se": 7.142857142857142,
+          "ga95": [
+            32.42882868185676,
+            60.428314175286104
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        },
+        "boran": {
+          "skor": 30.357142857142858,
+          "se": 19.642857142857142,
+          "ga95": [
+            -8.142149696322488,
+            68.8564354106082
+          ],
+          "hedef": [
+            47,
+            57
+          ],
+          "seviye_sayisi": 1,
+          "gecti": false
+        }
+      },
+      "seviyeler": {
+        "59": {
+          "savas": 448,
+          "tohum_cifti": 2,
+          "genel_beraberlik": 0.0,
+          "genel_beraberlik_se": 0.0,
+          "genel_beraberlik_ga95": [
+            0.0,
+            0.0
+          ],
+          "ilk_hamle_skor": 40.17857142857143,
+          "ilk_hamle_se": 18.75,
+          "ilk_hamle_ga95": [
+            -198.0627673747041,
+            278.4199102318469
+          ],
+          "ilk_hamle_gecti": false,
+          "elentha_skor": 50.0,
+          "elentha_se": 0.0,
+          "elentha_ga95": [
+            50.0,
+            50.0
+          ],
+          "uzmanlik": {
+            "sur": {
+              "skor": 51.785714285714285,
+              "zafer": 51.785714285714285,
+              "beraberlik": 0.0,
+              "w": 58,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 1.7857142857142847,
+              "df": 1,
+              "ga95": [
+                29.09606297111663,
+                74.47536560031193
+              ],
+              "hedef": [
+                42,
+                56
+              ],
+              "mutlak_hedef": [
+                40,
+                58
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "yaran": {
+              "skor": 44.642857142857146,
+              "zafer": 44.642857142857146,
+              "beraberlik": 0.0,
+              "w": 50,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 12.5,
+              "df": 1,
+              "ga95": [
+                -114.18470205932653,
+                203.4704163450408
+              ],
+              "hedef": [
+                46,
+                60
+              ],
+              "mutlak_hedef": [
+                44,
+                62
+              ],
+              "gecti": false,
+              "mutlak_gecti": true,
+              "detay_ihlal": [
+                "skor"
+              ]
+            },
+            "agu": {
+              "skor": 62.5,
+              "zafer": 62.5,
+              "beraberlik": 0.0,
+              "w": 70,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 1.7857142857142883,
+              "df": 1,
+              "ga95": [
+                39.8103486854023,
+                85.1896513145977
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor"
+              ]
+            },
+            "nisanci": {
+              "skor": 62.5,
+              "zafer": 62.5,
+              "beraberlik": 0.0,
+              "w": 70,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 5.357142857142858,
+              "df": 1,
+              "ga95": [
+                -5.568953943793005,
+                130.56895394379302
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor"
+              ]
+            },
+            "otaci": {
+              "skor": 42.857142857142854,
+              "zafer": 42.857142857142854,
+              "beraberlik": 0.0,
+              "w": 48,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 7.142857142857142,
+              "df": 1,
+              "ga95": [
+                -47.9014624012478,
+                133.6157481155335
+              ],
+              "hedef": [
+                35,
+                49
+              ],
+              "mutlak_hedef": [
+                33,
+                51
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "bozan": {
+              "skor": 58.92857142857143,
+              "zafer": 58.92857142857143,
+              "beraberlik": 0.0,
+              "w": 66,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 5.357142857142861,
+              "df": 1,
+              "ga95": [
+                -9.140382515221631,
+                126.99752537236449
+              ],
+              "hedef": [
+                41,
+                55
+              ],
+              "mutlak_hedef": [
+                39,
+                57
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor"
+              ]
+            },
+            "alaz": {
+              "skor": 46.42857142857143,
+              "zafer": 46.42857142857143,
+              "beraberlik": 0.0,
+              "w": 52,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 7.142857142857142,
+              "df": 1,
+              "ga95": [
+                -44.33003382981923,
+                137.1871766869621
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": true,
+              "mutlak_gecti": true,
+              "detay_ihlal": []
+            },
+            "boran": {
+              "skor": 30.357142857142858,
+              "zafer": 30.357142857142858,
+              "beraberlik": 0.0,
+              "w": 34,
+              "d": 0,
+              "n": 112,
+              "tohum_sayisi": 2,
+              "se": 19.642857142857142,
+              "df": 1,
+              "ga95": [
+                -219.22902160343148,
+                279.9433073177172
+              ],
+              "hedef": [
+                45,
+                59
+              ],
+              "mutlak_hedef": [
+                43,
+                61
+              ],
+              "gecti": false,
+              "mutlak_gecti": false,
+              "detay_ihlal": [
+                "skor",
+                "zafer"
+              ]
+            }
+          },
+          "esleme_sayisi": 56,
+          "sert_ihlal": 5,
+          "mutlak_ihlal": 5,
+          "tercih_ihlal": 37,
+          "eslemeler": [
+            {
+              "a": "agu",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "nisanci",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "nisanci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "agu",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "agu",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "alaz",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "alaz",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "bozan",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "bozan",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "bozan",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "bozan",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "nisanci",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "nisanci",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 50.0,
+              "df": 1,
+              "ga95": [
+                -585.3102368087347,
+                685.3102368087347
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "otaci",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "otaci",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "otaci",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "agu",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "agu",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "nisanci",
+              "katman": "rare7",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "nisanci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "sur",
+              "b": "yaran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "sur",
+              "b": "yaran",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "agu",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "agu",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "alaz",
+              "katman": "rare7",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "alaz",
+              "katman": "standard4",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "boran",
+              "katman": "rare7",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "boran",
+              "katman": "standard4",
+              "skor": 75.0,
+              "ber": 0.0,
+              "w": 6,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -242.65511840436733,
+                392.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "bozan",
+              "katman": "rare7",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "bozan",
+              "katman": "standard4",
+              "skor": 100.0,
+              "ber": 0.0,
+              "w": 8,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                100.0,
+                100.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "nisanci",
+              "katman": "rare7",
+              "skor": 0.0,
+              "ber": 0.0,
+              "w": 0,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                0.0,
+                0.0
+              ],
+              "sert": false,
+              "mutlak": false,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "nisanci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            },
+            {
+              "a": "yaran",
+              "b": "otaci",
+              "katman": "rare7",
+              "skor": 25.0,
+              "ber": 0.0,
+              "w": 2,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 25.0,
+              "df": 1,
+              "ga95": [
+                -292.65511840436733,
+                342.65511840436733
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": false
+            },
+            {
+              "a": "yaran",
+              "b": "otaci",
+              "katman": "standard4",
+              "skor": 50.0,
+              "ber": 0.0,
+              "w": 4,
+              "d": 0,
+              "n": 8,
+              "tohum_sayisi": 2,
+              "se": 0.0,
+              "df": 1,
+              "ga95": [
+                50.0,
+                50.0
+              ],
+              "sert": true,
+              "mutlak": true,
+              "tercih": true
+            }
+          ],
+          "secimler": {
+            "standard4": {
+              "sur": "offense",
+              "yaran": "default",
+              "agu": "alt",
+              "nisanci": "alt",
+              "otaci": "default",
+              "bozan": "offense",
+              "alaz": "default",
+              "boran": "alt"
+            },
+            "rare7": {
+              "sur": "offense",
+              "yaran": "default",
+              "agu": "default",
+              "nisanci": "alt",
+              "otaci": "default",
+              "bozan": "default",
+              "alaz": "alt",
+              "boran": "default"
+            }
+          },
+          "baskinlik": {
+            "standard4": {
+              "sur": {
+                "default": 60.7,
+                "alt": 7.1,
+                "offense": 64.3
+              },
+              "yaran": {
+                "default": 53.6,
+                "alt": 39.3,
+                "offense": 46.4
+              },
+              "agu": {
+                "default": 60.7,
+                "alt": 64.3,
+                "offense": 50
+              },
+              "nisanci": {
+                "default": 28.6,
+                "alt": 39.3,
+                "offense": 39.3
+              },
+              "otaci": {
+                "default": 32.1,
+                "alt": 28.6,
+                "offense": 14.3
+              },
+              "bozan": {
+                "default": 28.6,
+                "alt": 14.3,
+                "offense": 39.3
+              },
+              "alaz": {
+                "default": 50,
+                "alt": 50,
+                "offense": 28.6
+              },
+              "boran": {
+                "default": 60.7,
+                "alt": 57.1,
+                "offense": 25
+              }
+            },
+            "rare7": {
+              "sur": {
+                "default": 25,
+                "alt": 14.3,
+                "offense": 32.1
+              },
+              "yaran": {
+                "default": 46.4,
+                "alt": 46.4,
+                "offense": 35.7
+              },
+              "agu": {
+                "default": 57.1,
+                "alt": 50,
+                "offense": 57.1
+              },
+              "nisanci": {
+                "default": 57.1,
+                "alt": 57.1,
+                "offense": 57.1
+              },
+              "otaci": {
+                "default": 35.7,
+                "alt": 32.1,
+                "offense": 25
+              },
+              "bozan": {
+                "default": 53.6,
+                "alt": 53.6,
+                "offense": 39.3
+              },
+              "alaz": {
+                "default": 53.6,
+                "alt": 60.7,
+                "offense": 39.3
+              },
+              "boran": {
+                "default": 57.1,
+                "alt": 53.6,
+                "offense": 39.3
+              }
+            }
+          },
+          "pismanlik": {
+            "standard4": {
+              "maxRegretInt": 4,
+              "sumRegretInt": 4,
+              "denom": 112,
+              "denomPerPair": 16,
+              "maxRegretPct": 3.5714285714285716,
+              "sumRegretPct": 3.5714285714285716,
+              "regretByRole": {
+                "sur": 0,
+                "yaran": 0,
+                "agu": 0,
+                "nisanci": 0,
+                "otaci": 0,
+                "bozan": 0,
+                "alaz": 0,
+                "boran": 3.5714285714285716
+              },
+              "isExactNash": false,
+              "tiedOptimaCount": 1,
+              "comboLexIndex": 4717
+            },
+            "rare7": {
+              "maxRegretInt": 0,
+              "sumRegretInt": 0,
+              "denom": 112,
+              "denomPerPair": 16,
+              "maxRegretPct": 0,
+              "sumRegretPct": 0,
+              "regretByRole": {
+                "sur": 0,
+                "yaran": 0,
+                "agu": 0,
+                "nisanci": 0,
+                "otaci": 0,
+                "bozan": 0,
+                "alaz": 0,
+                "boran": 0
+              },
+              "isExactNash": true,
+              "tiedOptimaCount": 2,
+              "comboLexIndex": 4458
+            }
+          },
+          "kararlilik": {
+            "standard4": {
+              "splitHalf": {
+                "ntA": 1,
+                "ntB": 1,
+                "agreementCount": 4,
+                "agreementRate": 0.5,
+                "halfA": {
+                  "sur": "default",
+                  "yaran": "alt",
+                  "agu": "alt",
+                  "nisanci": "alt",
+                  "otaci": "alt",
+                  "bozan": "default",
+                  "alaz": "default",
+                  "boran": "default"
+                },
+                "halfB": {
+                  "sur": "offense",
+                  "yaran": "default",
+                  "agu": "alt",
+                  "nisanci": "alt",
+                  "otaci": "default",
+                  "bozan": "offense",
+                  "alaz": "default",
+                  "boran": "default"
+                },
+                "halfAMaxRegretPct": 7.142857142857143,
+                "halfBMaxRegretPct": 7.142857142857143
+              },
+              "bootstrap": {
+                "reps": 100,
+                "exactNashRate": 0,
+                "meanMaxRegretPct": 5.321428571428575,
+                "roles": {
+                  "sur": {
+                    "selected": "offense",
+                    "modalProfile": "offense",
+                    "modalShare": 0.74,
+                    "matchFullShare": 0.74,
+                    "distribution": {
+                      "default": 0.26,
+                      "alt": 0,
+                      "offense": 0.74
+                    }
+                  },
+                  "yaran": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.74,
+                    "matchFullShare": 0.74,
+                    "distribution": {
+                      "default": 0.74,
+                      "alt": 0.26,
+                      "offense": 0
+                    }
+                  },
+                  "agu": {
+                    "selected": "alt",
+                    "modalProfile": "alt",
+                    "modalShare": 1,
+                    "matchFullShare": 1,
+                    "distribution": {
+                      "default": 0,
+                      "alt": 1,
+                      "offense": 0
+                    }
+                  },
+                  "nisanci": {
+                    "selected": "alt",
+                    "modalProfile": "alt",
+                    "modalShare": 1,
+                    "matchFullShare": 1,
+                    "distribution": {
+                      "default": 0,
+                      "alt": 1,
+                      "offense": 0
+                    }
+                  },
+                  "otaci": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.74,
+                    "matchFullShare": 0.74,
+                    "distribution": {
+                      "default": 0.74,
+                      "alt": 0.26,
+                      "offense": 0
+                    }
+                  },
+                  "bozan": {
+                    "selected": "offense",
+                    "modalProfile": "offense",
+                    "modalShare": 0.74,
+                    "matchFullShare": 0.74,
+                    "distribution": {
+                      "default": 0.26,
+                      "alt": 0,
+                      "offense": 0.74
+                    }
+                  },
+                  "alaz": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 1,
+                    "matchFullShare": 1,
+                    "distribution": {
+                      "default": 1,
+                      "alt": 0,
+                      "offense": 0
+                    }
+                  },
+                  "boran": {
+                    "selected": "alt",
+                    "modalProfile": "alt",
+                    "modalShare": 0.51,
+                    "matchFullShare": 0.51,
+                    "distribution": {
+                      "default": 0.49,
+                      "alt": 0.51,
+                      "offense": 0
+                    }
+                  }
+                }
+              },
+              "alternatifRiskler": {
+                "sur": {
+                  "default": {
+                    "meanScorePct": 60.714285714285715,
+                    "diffFromSelectedPp": -3.5714285714285765,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 50
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 7.142857142857143,
+                    "diffFromSelectedPp": -57.142857142857146,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "alaz",
+                      "scorePct": 25
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 64.28571428571429,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 50
+                    },
+                    "maxPair": {
+                      "opponent": "agu",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "yaran": {
+                  "default": {
+                    "meanScorePct": 53.57142857142857,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 100
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": -14.285714285714285,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 100
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 46.42857142857143,
+                    "diffFromSelectedPp": -7.142857142857139,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 100
+                    }
+                  }
+                },
+                "agu": {
+                  "default": {
+                    "meanScorePct": 60.714285714285715,
+                    "diffFromSelectedPp": -3.5714285714285765,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 64.28571428571429,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 100
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 50,
+                    "diffFromSelectedPp": -14.285714285714292,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "nisanci": {
+                  "default": {
+                    "meanScorePct": 28.571428571428573,
+                    "diffFromSelectedPp": -10.714285714285712,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "alaz",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 50
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "boran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "otaci": {
+                  "default": {
+                    "meanScorePct": 32.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 50
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 28.571428571428573,
+                    "diffFromSelectedPp": -3.571428571428573,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 50
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 14.285714285714286,
+                    "diffFromSelectedPp": -17.85714285714286,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "alaz",
+                      "scorePct": 50
+                    }
+                  }
+                },
+                "bozan": {
+                  "default": {
+                    "meanScorePct": 28.571428571428573,
+                    "diffFromSelectedPp": -10.714285714285712,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 50
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 14.285714285714286,
+                    "diffFromSelectedPp": -25,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "alaz": {
+                  "default": {
+                    "meanScorePct": 50,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "boran",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "yaran",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 50,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "yaran",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 28.571428571428573,
+                    "diffFromSelectedPp": -21.428571428571427,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "boran",
+                      "scorePct": 100
+                    }
+                  }
+                },
+                "boran": {
+                  "default": {
+                    "meanScorePct": 60.714285714285715,
+                    "diffFromSelectedPp": 3.5714285714285694,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 50
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 100
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 25,
+                    "diffFromSelectedPp": -32.142857142857146,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 50
+                    }
+                  }
+                }
+              }
+            },
+            "rare7": {
+              "splitHalf": {
+                "ntA": 1,
+                "ntB": 1,
+                "agreementCount": 3,
+                "agreementRate": 0.375,
+                "halfA": {
+                  "sur": "default",
+                  "yaran": "alt",
+                  "agu": "default",
+                  "nisanci": "offense",
+                  "otaci": "default",
+                  "bozan": "alt",
+                  "alaz": "alt",
+                  "boran": "alt"
+                },
+                "halfB": {
+                  "sur": "default",
+                  "yaran": "offense",
+                  "agu": "alt",
+                  "nisanci": "alt",
+                  "otaci": "alt",
+                  "bozan": "alt",
+                  "alaz": "alt",
+                  "boran": "default"
+                },
+                "halfAMaxRegretPct": 0,
+                "halfBMaxRegretPct": 7.142857142857143
+              },
+              "bootstrap": {
+                "reps": 100,
+                "exactNashRate": 0.79,
+                "meanMaxRegretPct": 1.4999999999999998,
+                "roles": {
+                  "sur": {
+                    "selected": "offense",
+                    "modalProfile": "offense",
+                    "modalShare": 0.53,
+                    "matchFullShare": 0.53,
+                    "distribution": {
+                      "default": 0.47,
+                      "alt": 0,
+                      "offense": 0.53
+                    }
+                  },
+                  "yaran": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.53,
+                    "matchFullShare": 0.53,
+                    "distribution": {
+                      "default": 0.53,
+                      "alt": 0.26,
+                      "offense": 0.21
+                    }
+                  },
+                  "agu": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.79,
+                    "matchFullShare": 0.79,
+                    "distribution": {
+                      "default": 0.79,
+                      "alt": 0.21,
+                      "offense": 0
+                    }
+                  },
+                  "nisanci": {
+                    "selected": "alt",
+                    "modalProfile": "alt",
+                    "modalShare": 0.74,
+                    "matchFullShare": 0.74,
+                    "distribution": {
+                      "default": 0,
+                      "alt": 0.74,
+                      "offense": 0.26
+                    }
+                  },
+                  "otaci": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.79,
+                    "matchFullShare": 0.79,
+                    "distribution": {
+                      "default": 0.79,
+                      "alt": 0.21,
+                      "offense": 0
+                    }
+                  },
+                  "bozan": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.53,
+                    "matchFullShare": 0.53,
+                    "distribution": {
+                      "default": 0.53,
+                      "alt": 0.47,
+                      "offense": 0
+                    }
+                  },
+                  "alaz": {
+                    "selected": "alt",
+                    "modalProfile": "alt",
+                    "modalShare": 1,
+                    "matchFullShare": 1,
+                    "distribution": {
+                      "default": 0,
+                      "alt": 1,
+                      "offense": 0
+                    }
+                  },
+                  "boran": {
+                    "selected": "default",
+                    "modalProfile": "default",
+                    "modalShare": 0.74,
+                    "matchFullShare": 0.74,
+                    "distribution": {
+                      "default": 0.74,
+                      "alt": 0.26,
+                      "offense": 0
+                    }
+                  }
+                }
+              },
+              "alternatifRiskler": {
+                "sur": {
+                  "default": {
+                    "meanScorePct": 25,
+                    "diffFromSelectedPp": -7.142857142857146,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 50
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 14.285714285714286,
+                    "diffFromSelectedPp": -17.85714285714286,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "yaran",
+                      "scorePct": 25
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 32.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "agu",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "boran",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "yaran": {
+                  "default": {
+                    "meanScorePct": 46.42857142857143,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 46.42857142857143,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 35.714285714285715,
+                    "diffFromSelectedPp": -10.714285714285715,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "agu": {
+                  "default": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 50
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 100
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 50,
+                    "diffFromSelectedPp": -7.142857142857146,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "nisanci": {
+                  "default": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "alaz",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 100
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "bozan",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "boran",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "otaci": {
+                  "default": {
+                    "meanScorePct": 35.714285714285715,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "boran",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 32.142857142857146,
+                    "diffFromSelectedPp": -3.5714285714285694,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 50
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 25,
+                    "diffFromSelectedPp": -10.714285714285715,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 50
+                    }
+                  }
+                },
+                "bozan": {
+                  "default": {
+                    "meanScorePct": 53.57142857142857,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "alaz",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "yaran",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 53.57142857142857,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "alaz",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "agu",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": -14.285714285714285,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 0
+                    },
+                    "maxPair": {
+                      "opponent": "yaran",
+                      "scorePct": 75
+                    }
+                  }
+                },
+                "alaz": {
+                  "default": {
+                    "meanScorePct": 53.57142857142857,
+                    "diffFromSelectedPp": -7.142857142857146,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "bozan",
+                      "scorePct": 75
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 60.714285714285715,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "nisanci",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": -21.42857142857143,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "sur",
+                      "scorePct": 50
+                    }
+                  }
+                },
+                "boran": {
+                  "default": {
+                    "meanScorePct": 57.142857142857146,
+                    "diffFromSelectedPp": 0,
+                    "within2pp": true,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "otaci",
+                      "scorePct": 100
+                    }
+                  },
+                  "alt": {
+                    "meanScorePct": 53.57142857142857,
+                    "diffFromSelectedPp": -3.5714285714285765,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "sur",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "yaran",
+                      "scorePct": 75
+                    }
+                  },
+                  "offense": {
+                    "meanScorePct": 39.285714285714285,
+                    "diffFromSelectedPp": -17.85714285714286,
+                    "within2pp": false,
+                    "minPair": {
+                      "opponent": "yaran",
+                      "scorePct": 25
+                    },
+                    "maxPair": {
+                      "opponent": "alaz",
+                      "scorePct": 75
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ihlaller": [
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "agu",
+          {
+            "skor": 62.5,
+            "zafer": 62.5,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              43,
+              61
+            ],
+            "mutlak_zafer_min": 36,
+            "mutlak_ber_max": 19
+          }
+        ],
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "nisanci",
+          {
+            "skor": 62.5,
+            "zafer": 62.5,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              43,
+              61
+            ],
+            "mutlak_zafer_min": 36,
+            "mutlak_ber_max": 19
+          }
+        ],
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "bozan",
+          {
+            "skor": 58.92857142857143,
+            "zafer": 58.92857142857143,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              39,
+              57
+            ],
+            "mutlak_zafer_min": 29,
+            "mutlak_ber_max": 24
+          }
+        ],
+        [
+          59,
+          "uzmanlik_mutlak_duvar",
+          "boran",
+          {
+            "skor": 30.357142857142858,
+            "zafer": 30.357142857142858,
+            "beraberlik": 0.0,
+            "mutlak_alt_ust": [
+              43,
+              61
+            ],
+            "mutlak_zafer_min": 36,
+            "mutlak_ber_max": 14
+          }
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "agu-boran/rare7",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "sur-nisanci/rare7",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-bozan/rare7",
+          0.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-bozan/standard4",
+          100.0
+        ],
+        [
+          59,
+          "esleme_mutlak_duvar",
+          "yaran-nisanci/rare7",
+          0.0
+        ],
+        [
+          59,
+          "seviye_esleme_birincil_fazla",
+          "",
+          {
+            "dis_sayi": 5,
+            "sinir": 2
+          }
+        ],
+        [
+          59,
+          "ilk_hamle_skor",
+          "",
+          40.17857142857143
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "yaran",
+          {
+            "skor": 44.642857142857146,
+            "hedef": [
+              48,
+              58
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "agu",
+          {
+            "skor": 62.5,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "nisanci",
+          {
+            "skor": 62.5,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "bozan",
+          {
+            "skor": 58.92857142857143,
+            "hedef": [
+              43,
+              53
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "alaz",
+          {
+            "skor": 46.42857142857143,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ],
+        [
+          "MAKRO",
+          "uzmanlik_makro",
+          "boran",
+          {
+            "skor": 30.357142857142858,
+            "hedef": [
+              47,
+              57
+            ]
+          }
+        ]
+      ],
+      "ihlal_sayisi": 17
+    }
+  }
+}

@@ -1,4 +1,6 @@
+// REV04 R29-meta-v2 araci: katman bazli min-regret secici (tools/denge/r29_secici.mjs)
 import { affixEvidence, fixtureItems, loadPlans, reportProgress, seedAudit } from '../../test/denge/kabul_altyapi.mjs';
+import { selectMinRegretFromHalfPoints, computeStabilityReport, TIE_REPRESENTATION } from './r29_secici.mjs';
 import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 const root=resolve(process.argv[2]),load=n=>import(pathToFileURL(resolve(root,'shared',n+'.js')));
 const {botPlayer,soloPvpSkill}=await load('bots'),{PATHS}=await load('paths'),{CLASS_KEYS,ARENA}=await load('content'),{heroUnit,statTotals,statPointsFree,gearItems,unlockedSkills}=await load('hero'),{itemBase,subsOf,subCount,equipSlots,minPlus,maxPlusOf,upOdds,upFee,UP_STONES,STONES,stoneGrade,refPrice,rqOf,meetsRq,itemScore,gradeOf}=await load('items'),{apply}=await load('game'),{autoPlay,replay,ENGINE_V,Battle}=await load('battle'),{rng}=await load('rng'),{SKILLS}=await load('skills');
@@ -229,41 +231,139 @@ const PM={default:'default',vital:'alt',offense:'offense'},LIM=0.6,out={};
 // (sabit noktaya kadar), (3) seçili kurulumlar arasında eşleşme düzeltmesi yinelenir; ROUND kez tekrarlanır.
 function turnuva(L, Nt, offK, audit, capture = false) {
   const B = paths.flatMap(path => PROF.map(profile => [path, profile]));
-  const W = B.map(() => B.map(() => 0));
-  const C = B.map(() => B.map(() => 0));
+  const dim = B.length;
+  const zeroMat = () => Array.from({ length: dim }, () => new Array(dim).fill(0));
+  const H = Object.fromEntries(strata.map(st => [st.id, zeroMat()]));
+  const C = Object.fromEntries(strata.map(st => [st.id, zeroMat()]));
+  const Wp = zeroMat();
+  const Cp = zeroMat();
   const matches = capture ? [] : null;
-  for (let i = 0; i < B.length; i++) {
-    for (let j = i + 1; j < B.length; j++) {
+  for (let i = 0; i < dim; i++) {
+    for (let j = i + 1; j < dim; j++) {
       if (B[i][0] === B[j][0]) continue;
       const emit = matches ? row => matches.push({ i, j, ...row }) : undefined;
       for (const st of strata) {
+        const Hst = H[st.id], Cst = C[st.id];
         for (let m = 0; m < Nt; m++) {
           const [w, n] = duel(L, ...B[i], ...B[j], st, m, offK, audit, emit);
-          W[i][j] += w; C[i][j] += n; W[j][i] += n - w; C[j][i] += n;
+          const h = Math.round(w * 2);
+          Hst[i][j] += h; Cst[i][j] += n; Hst[j][i] += 2 * n - h; Cst[j][i] += n;
+          Wp[i][j] += w; Cp[i][j] += n; Wp[j][i] += n - w; Cp[j][i] += n;
         }
       }
     }
   }
-  const M = W.map((row, i) => row.map((w, j) => C[i][j] ? w / C[i][j] : null));
-  return matches ? { B, M, matches } : { B, M };
+  const M = Object.fromEntries(strata.map(st => [
+    st.id,
+    H[st.id].map((row, i) => row.map((h, j) => (C[st.id][i][j] ? h / (2 * C[st.id][i][j]) : null))),
+  ]));
+  const M_pooled = Wp.map((row, i) => row.map((w, j) => (Cp[i][j] ? w / Cp[i][j] : null)));
+  return matches ? { B, M, H, C, M_pooled, matches } : { B, M, H, C, M_pooled };
 }
 function enIyiYanit(B,M,bas){let cur={...bas},val={};for(let it=0;it<8;it++){const nw={};let deg=false;for(const a of paths){let best=null;for(let i=0;i<B.length;i++){if(B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<B.length;j++)if(B[j][0]!==a&&B[j][1]===cur[B[j][0]]){s+=M[i][j];c++;}const sc=s/c;if(!best||sc>best[0]+1e-9)best=[sc,B[i][1]];}nw[a]=best[1];val[a]=best[0];if(best[1]!==cur[a])deg=true;}cur=nw;if(!deg)break;}return {cur,val};}
-// ----- OLCUM=1: R29-meta ölçümü (tabloya DOKUNMAZ; kaynaktaki tablo geçerlidir) -----
-// 1) turnuva (NT tohum, tohum tabanı OFF) → en iyi yanıt kurulumları · 2) seçili kurulumlar arasında N tohum (tohum tabanı OFF+50000000)
-// Çıktı satırları r28_ozet.py ile aynı biçimdedir (rows) + seçimler ve kurulum baskınlığı.
-if(process.env.OLCUM==='1'){const NT=Number(process.env.NT||10),rows=[],sec={},bask={},turnuvalar={},tohumDogrulama={};
-  for(const L of lvls){const audit=seedAudit(),t=turnuva(L,NT,off+L*100000,audit,process.env.DENGE_KABUL==='1'),br=enIyiYanit(t.B,t.M,Object.fromEntries(paths.map(a=>[a,'alt'])));sec[L]=br.cur;if(process.env.DENGE_KABUL==='1')turnuvalar[L]=t;
-    // kurulum baskınlığı: her uzmanlığın üç profilinin, rakiplerin seçili kurulumlarına karşı skoru
-    bask[L]={};for(const a of paths){bask[L][a]={};for(let i=0;i<t.B.length;i++){if(t.B[i][0]!==a)continue;let s=0,c=0;for(let j=0;j<t.B.length;j++)if(t.B[j][0]!==a&&t.B[j][1]===br.cur[t.B[j][0]]){s+=t.M[i][j];c++;}bask[L][a][t.B[i][1]]=Math.round(1000*s/c)/10;}}
-    const offM=off+50000000+L*100000;
-    for(const st of strata)for(let i=0;i<paths.length;i++)for(let j=i+1;j<paths.length;j++)for(let m=0;m<N;m++)for(const swap of [false,true])for(const fs of [false,true]){const a=paths[i],b=paths[j],ka=offM+2*m,kb=offM+2*m+1;audit.record('olcum',m,ka,kb);profile=br.cur[a];const p=build(a,L,st,ka,fs?'ocak':'sancak');profile=br.cur[b];const q=build(b,L,st,kb,fs?'sancak':'ocak');const x=swap?q:p,y=swap?p:q,seed=(0x7654321+(offM+m)*9173)>>>0;const ar=real(x,y,'arena',seed);const z=ar.r.summary;rows.push({L,stratum:st.id,a,b,n:m,swap,fs,actual:z.winner==='D'?'D':(z.winner==='A')!==swap?'a':'b',turns:z.turns,first:new Battle(ar.s).nextActor().side});}
-    tohumDogrulama[L]=audit.result();
-    process.stderr.write('L'+L+' '+JSON.stringify(br.cur)+'\n');}
-  console.log(JSON.stringify({engine:ENGINE_V,N,NT,off,battles:actual,checks,...affixes.result(),secimler:sec,baskinlik:bask,...(process.env.DENGE_KABUL==='1'?{turnuvalar,tohumDogrulama}:{}),rows}));process.exit(0);}
+// ----- OLCUM=1: R29-meta-v2 (REV04) ölçümü (tabloya DOKUNMAZ; kaynaktaki tablo geçerlidir) -----
+// 1) turnuva (NT=40 tohum, tohum tabanı OFF) → her ekipman katmanı (standard4, rare7) için bağımsız min-regret kurulum seçimi
+// 2) seçili katman kurulumları arasında N tohum (tohum tabanı OFF+50000000)
+// Çıktı satırları r28_ozet.py (KS1) ile uyumludur + katman bazlı seçimler, pişmanlık ve kararlılık raporu.
+if (process.env.OLCUM === '1') {
+  const NT = process.env.NT !== undefined ? Number(process.env.NT) : 40;
+  const strataIds = strata.map(st => st.id);
+  const rows = [], sec = {}, bask = {}, pismanlik = {}, kararlilik = {}, turnuvalar = {}, tohumDogrulama = {};
+  for (const L of lvls) {
+    const audit = seedAudit();
+    const t = turnuva(L, NT, off + L * 100000, audit, true);
+    sec[L] = {};
+    bask[L] = {};
+    pismanlik[L] = {};
+    for (const st of strata) {
+      const denomPerPair = 2 * t.C[st.id][0][PROF.length];
+      const sel = selectMinRegretFromHalfPoints(t.H[st.id], denomPerPair, paths, PROF);
+      sec[L][st.id] = sel.selected;
+      bask[L][st.id] = Object.fromEntries(
+        paths.map(a => [
+          a,
+          Object.fromEntries(PROF.map(p => [p, Math.round(sel.unilateralScores[a][p] * 10) / 10])),
+        ]),
+      );
+      pismanlik[L][st.id] = {
+        maxRegretInt: sel.maxRegretInt,
+        sumRegretInt: sel.sumRegretInt,
+        denom: sel.denom,
+        denomPerPair: sel.denomPerPair,
+        maxRegretPct: sel.maxRegretPct,
+        sumRegretPct: sel.sumRegretPct,
+        regretByRole: sel.regretByRole,
+        isExactNash: sel.isExactNash,
+        tiedOptimaCount: sel.tiedOptimaCount,
+        comboLexIndex: sel.comboLexIndex,
+      };
+    }
+    kararlilik[L] = computeStabilityReport(t.B, t.matches, NT, L, strataIds);
+    if (process.env.DENGE_KABUL === '1') {
+      turnuvalar[L] = { B: t.B, M: t.M, H: t.H, matches: t.matches };
+    }
+    const offM = off + 50000000 + L * 100000;
+    for (const st of strata) {
+      const picks = sec[L][st.id];
+      for (let i = 0; i < paths.length; i++) {
+        for (let j = i + 1; j < paths.length; j++) {
+          for (let m = 0; m < N; m++) {
+            for (const swap of [false, true]) {
+              for (const fs of [false, true]) {
+                const a = paths[i], b = paths[j], ka = offM + 2 * m, kb = offM + 2 * m + 1;
+                audit.record('olcum', m, ka, kb);
+                profile = picks[a];
+                const p = build(a, L, st, ka, fs ? 'ocak' : 'sancak');
+                profile = picks[b];
+                const q = build(b, L, st, kb, fs ? 'sancak' : 'ocak');
+                const x = swap ? q : p, y = swap ? p : q, seed = (0x7654321 + (offM + m) * 9173) >>> 0;
+                const ar = real(x, y, 'arena', seed);
+                const z = ar.r.summary;
+                rows.push({
+                  L,
+                  stratum: st.id,
+                  a,
+                  b,
+                  n: m,
+                  swap,
+                  fs,
+                  actual: z.winner === 'D' ? 'D' : (z.winner === 'A') !== swap ? 'a' : 'b',
+                  turns: z.turns,
+                  first: new Battle(ar.s).nextActor().side,
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+    tohumDogrulama[L] = audit.result();
+    process.stderr.write('L' + L + ' ' + JSON.stringify(sec[L]) + '\n');
+  }
+  console.log(JSON.stringify({
+    revision: 'R29-meta-v2/REV04',
+    selectorVersion: 'rev04-exact-min-regret-v1',
+    tieRepresentation: TIE_REPRESENTATION,
+    engine: ENGINE_V,
+    N,
+    NT,
+    off,
+    battles: actual,
+    checks,
+    ...affixes.result(),
+    secimler: sec,
+    baskinlik: bask,
+    pismanlik,
+    kararlilik,
+    ...(process.env.DENGE_KABUL === '1' ? { turnuvalar, tohumDogrulama } : {}),
+    rows,
+  }));
+  process.exit(0);
+}
 if(process.env.META==='1'){const ROUND=Number(process.env.ROUND||3),NT=Number(process.env.NT||3),LIM=Number(process.env.LIM||0.8);const out={};
   const tgt=PAIRS.map(([a,b])=>(50+7/8*(R28.roles[a].center-R28.roles[b].center))/100);
   for(const L of lvls){const x=new Array(PAIRS.length).fill(0),T={};T[L]=x;setMeydanDenge(T);let picks=Object.fromEntries(paths.map(a=>[a,'alt'])),log=[];
-    for(let r=0;r<ROUND;r++){const t=turnuva(L,NT,off+L*100000+r*10000),br=enIyiYanit(t.B,t.M,picks);picks=br.cur;
+    for(let r=0;r<ROUND;r++){const t=turnuva(L,NT,off+L*100000+r*10000),br=enIyiYanit(t.B,t.M_pooled,picks);picks=br.cur;
       let sc=[];for(let it=0;it<ITER;it++){sc=[];for(let k=0;k<PAIRS.length;k++){const [a,b]=PAIRS[k];let w=0,n=0;for(const st of strata)for(let m=0;m<N;m++){const [ww,nn]=duel(L,a,picks[a],b,picks[b],st,m,off+L*100000+r*10000+(it+1)*500);w+=ww;n+=nn;}const s=w/n;sc.push(s);
           const step=SIG*(probit(tgt[k])-probit(Math.min(0.97,Math.max(0.03,s))));x[k]=Math.max(-LIM,Math.min(LIM,x[k]+DAMP*Math.max(-0.3,Math.min(0.3,step))));}}
       log.push({r,picks:{...picks},degerOnce:Object.fromEntries(Object.entries(br.val).map(([k,v])=>[k,Math.round(1000*v)/10])),rmse:Math.round(1000*Math.sqrt(sc.reduce((s,v,k)=>s+(v-tgt[k])**2,0)/sc.length))/1000});}

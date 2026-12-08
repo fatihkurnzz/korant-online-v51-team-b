@@ -1,0 +1,1 @@
+İlk pilot (manifest bu klasörde) r28/r29-L59 savaşlarını kaydetti (448+448), summarize() R29 alan birleştirmesinde TypeError ile çöktü (RC=1). Düzeltme f7f25ea; kabul.py girdi hash'i değiştiği için pilot yeni dizinde yeniden koşuldu (RC=0). Hata günlüğü ikinci koşuyla üzerine yazıldı; geri izleme metni bu oturum kaydındadır.

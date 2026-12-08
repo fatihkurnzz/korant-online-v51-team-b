@@ -17,6 +17,8 @@ Etkin girdi parmak izi: hücrenin düellosunda duelMultSpec/kurulumFreni'nin oku
   kullanmaz; bu yüzden tablo yalnız bu çiftin hasarına girer.
 """
 import gzip, hashlib, json, os, random, re, sys
+import os as _os
+SEVIYELER = [int(x) for x in _os.environ['ZSEVIYE'].split(',')] if _os.environ.get('ZSEVIYE') else list(range(12, 66))  # küçük set (varsayılan 54 seviye, davranış aynı)
 
 P = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran']
 PROF = ['default', 'alt', 'offense']
@@ -28,7 +30,7 @@ def tablo(path):
     uz = {int(m.group(1)): json.loads(m.group(2)) for m in re.finditer(r'\n  (\d+): (\[.*?\]),?(?=\n)', s[u0:k0])}
     ku = {int(m.group(1)): json.loads(m.group(2)) for m in re.finditer(r'\n  (\d+): (\{.*?\}),?(?=\n)', s[k0:])}
     sab = re.search(r'export const MEYDAN_UZMAN = \{ lim: ([0-9.]+), xlim: ([0-9.]+)', s).groups()
-    kp = re.search(r'\}, wq: ([0-9.]+), wc: ([0-9.]+), ww: ([0-9.]+), cap: ([0-9.]+) \};', s).groups()
+    kp = tuple(g for g in re.search(r'\}, wq: ([0-9.]+), wc: ([0-9.]+), ww: ([0-9.]+), cap: ([0-9.]+)(?:, norm: (\d+))? \};', s).groups() if g is not None)  # norm (D-2): yoksa eski parmak izi birebir
     return uz, ku, sab, kp
 
 
@@ -45,6 +47,10 @@ def iz(T, L, a, b):
     d_ = [[[K['d'][p][t][ia], K['d'][p][t][ib]] for t in range(2)] for p in range(2)]
     z = K.get('z'); zz = [[[z[p][t][ia * 8 + ib], z[p][t][ib * 8 + ia]] for t in range(2)] for p in range(2)] if z else None
     yy = [[R[r][ia], R[r][ib]] for r in range(4)]
+    z2 = K.get('z2')
+    if z2 is not None:  # D-2 z2: a→b ve b→a, her rakip sınıfı (yoksa eski parmak izi birebir)
+        zz2 = [[[[z2[p][q][t][ia * 8 + ib], z2[p][q][t][ib * 8 + ia]] for t in range(2)] for q in range(3)] for p in range(2)]
+        return hashlib.sha256(json.dumps([yy, X, sab, s_, d_, zz, kp, zz2], separators=(',', ':')).encode()).hexdigest()
     return hashlib.sha256(json.dumps([yy, X, sab, s_, d_, zz, kp], separators=(',', ':')).encode()).hexdigest()
 
 
@@ -57,7 +63,7 @@ def plan(onceki, yeni, mdir, tdir):
     A, Bt = tablo(onceki), tablo(yeni); os.makedirs(tdir, exist_ok=True)
     hucre, devir, kontrol = {}, {}, {}
     random.seed(20261204)
-    for L in range(12, 66):
+    for L in SEVIYELER:
         Bl = [tuple(x) for x in yukle(mdir, L)['B']]
         h, dv = [], []
         for i in range(len(Bl)):
@@ -76,7 +82,7 @@ def plan(onceki, yeni, mdir, tdir):
 
 def birlestir(mdir, tdir):
     fark = 0; esit = 0
-    for L in range(12, 66):
+    for L in SEVIYELER:
         t = yukle(mdir, L); Bl = [tuple(x) for x in t['B']]; idx = {b: i for i, b in enumerate(Bl)}
         yeni = json.load(open(f'{tdir}/olc/L{L}.json'))['hucre'][str(L)]
         kont = json.load(open(f'{tdir}/kont/L{L}.json'))['hucre'][str(L)] if os.path.exists(f'{tdir}/kont/L{L}.json') else []

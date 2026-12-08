@@ -1,0 +1,18 @@
+== k680/r29_A
+sert 14 uzm 13 ilk {'12': 49.23, '30': 51.22, '40': 52.95, '46': 49.83, '50': 50.87, '58': 49.26, '63': 51.02, '64': 49.75, '65': 49.87} diger [[40, 'sert_esleme', 'yaran-otaci/standard4', 24.0], [46, 'sert_esleme', 'otaci-bozan/standard4', 89.6], [63, 'sert_esleme', 'agu-otaci/standard4', 0.0], [63, 'sert_esleme', 'nisanci-otaci/standard4', 7.8], [63, 'sert_esleme', 'otaci-bozan/standard4', 97.0]]
+== k680/r29_B
+sert 37 uzm 17 ilk {'12': 49.26, '30': 51.19, '40': 53.01, '46': 49.8, '50': 50.85, '58': 49.45, '63': 50.6, '64': 49.66, '65': 50.54} diger [[40, 'sert_esleme', 'yaran-otaci/standard4', 24.0], [46, 'sert_esleme', 'bozan-alaz/standard4', 20.5], [46, 'sert_esleme', 'otaci-bozan/standard4', 89.6], [46, 'sert_esleme', 'yaran-bozan/standard4', 75.4], [50, 'sert_esleme', 'yaran-otaci/standard4', 95.5]]
+== k680/r29_C
+sert 3 uzm 7 ilk {'12': 49.27, '30': 51.17, '40': 52.95, '46': 49.72, '50': 51.15, '58': 49.15, '63': 50.64, '64': 49.63, '65': 50.91} diger [[64, 'sert_esleme', 'sur-agu/standard4', 78.2], [64, 'sert_esleme', 'yaran-agu/standard4', 76.2], [65, 'sert_esleme', 'agu-alaz/standard4', 13.8]]
+== k690/r29_A
+sert 12 uzm 9 ilk {'12': 50.61, '30': 51.69, '40': 53.69, '46': 52.54, '50': 49.07, '58': 49.61, '63': 49.38, '64': 50.19, '65': 48.71} diger [[46, 'sert_esleme', 'otaci-bozan/standard4', 90.0], [50, 'sert_esleme', 'yaran-otaci/standard4', 95.5], [63, 'sert_esleme', 'agu-otaci/standard4', 0.0], [63, 'sert_esleme', 'nisanci-otaci/standard4', 7.2], [63, 'sert_esleme', 'otaci-bozan/standard4', 97.5]]
+== k690/r29_B
+sert 37 uzm 13 ilk {'12': 50.73, '30': 51.67, '40': 53.73, '46': 52.51, '50': 49.07, '58': 49.99, '63': 49.37, '64': 50.02, '65': 49.71} diger [[40, 'sert_esleme', 'yaran-otaci/standard4', 22.5], [46, 'sert_esleme', 'bozan-alaz/standard4', 21.0], [46, 'sert_esleme', 'otaci-bozan/standard4', 90.5], [50, 'sert_esleme', 'yaran-otaci/standard4', 95.5], [58, 'sert_esleme', 'agu-otaci/rare7', 77.5]]
+== k690/r29_C
+sert 1 uzm 3 ilk {'12': 50.71, '30': 51.67, '40': 54.07, '46': 52.32, '50': 48.92, '58': 50.27, '63': 49.46, '64': 49.85, '65': 49.75} diger [[64, 'sert_esleme', 'sur-boran/standard4', 80.4]]
+== k680/r28_A
+sert 0 uzm 0 ilk {'12': 53.38, '30': 51.93, '40': 53.54, '46': 51.91, '50': 51.49, '58': 50.97, '63': 51.39, '64': 51.49, '65': 50.75} diger []
+== k680/r28_B
+sert 33 uzm 14 ilk {'12': 53.38, '30': 51.9, '40': 53.55, '46': 51.71, '50': 50.96, '58': 51.19, '63': 51.18, '64': 51.04, '65': 50.81} diger [[40, 'sert_esleme', 'yaran-otaci/standard4', 20.8], [46, 'sert_esleme', 'bozan-alaz/standard4', 24.8], [46, 'sert_esleme', 'otaci-bozan/standard4', 91.2], [50, 'sert_esleme', 'yaran-otaci/standard4', 94.8], [58, 'sert_esleme', 'nisanci-otaci/rare7', 76.6]]
+== k680/r28_C
+sert 0 uzm 4 ilk {'12': 53.4, '30': 51.9, '40': 53.52, '46': 51.72, '50': 51.03, '58': 51.24, '63': 51.16, '64': 51.12, '65': 50.9} diger []

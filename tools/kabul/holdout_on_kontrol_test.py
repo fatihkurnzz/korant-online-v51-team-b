@@ -22,8 +22,8 @@ TEMIZ = {'r28_seed': 1901000000, 'r29_seed': 1905000000,
 
 
 def gecici_depo(hedef):
-    """Dondurulmuş dosyaları + belgeyi gerçek depodan kopyalayıp tek commit'li git deposu kurar."""
-    for yol in [*hk.DONDURULMUS, hk.BELGE]:
+    """Dondurulmuş dosyaları, REV04 tanım/araçlarını ve belgeyi kopyalayıp tek commit'li git deposu kurar."""
+    for yol in [*hk.DONDURULMUS, *hk.REV04_TANIMLAR, *hk.REV04_ARACLAR, hk.BELGE]:
         (hedef / yol).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(DEPO / yol, hedef / yol)
     (hedef / hk.KAYIT).write_text(json.dumps(BOS_KAYIT))
@@ -97,6 +97,14 @@ class TamAkis(GeciciDepo):
         satir = rapor['denetimler']['b_dondurulmus_sha256']['ayrinti']['dosyalar']['test/denge/kabul_altyapi.mjs']
         self.assertFalse(satir['esit'])
 
+    def test_rev04_tanim_degisirse_kalir(self):
+        ks1 = self.depo / 'test/denge/KS1_KABUL_TANIMI.json'
+        ks1.write_text(ks1.read_text() + '\n')
+        rapor = self.kontrol()
+        self.assertEqual(self.durum(rapor, 'b_dondurulmus_sha256'), hk.KALDI)
+        satir = rapor['denetimler']['b_dondurulmus_sha256']['ayrinti']['rev04_tanimlar']['test/denge/KS1_KABUL_TANIMI.json']
+        self.assertFalse(satir['esit'])
+
     def test_sha_uyusmazligi_belge(self):
         belge = self.depo / hk.BELGE
         eski = hk.DONDURULMUS['test/denge/R28_HEDEFLERI.json']
@@ -105,10 +113,9 @@ class TamAkis(GeciciDepo):
 
     def test_kabul_sabiti_degisirse_kalir(self):
         kabul = self.depo / hk.KABUL
-        kabul.write_text(kabul.read_text().replace('(200, 10) if options.pilot', '(100, 10) if options.pilot'))
+        kabul.write_text(kabul.read_text().replace('(200, 40) if options.pilot', '(100, 40) if options.pilot'))
         rapor = self.kontrol()
         self.assertEqual(self.durum(rapor, 'c_sabitler'), hk.KALDI)
-        self.assertEqual(self.durum(rapor, 'b_dondurulmus_sha256'), hk.KALDI)
 
     def test_tohumlari_gizle(self):
         tohum = dict(TEMIZ, r28_seed=TEMIZ['r29_seed'] + 50000000 + 44 * 100000 + 10)
@@ -137,11 +144,11 @@ class Tohumlar(GeciciDepo):
 
     def test_r28_r29_cakisma(self):
         r29 = TEMIZ['r29_seed']
-        for r28 in (r29 + 12 * 100000 + 19,            # turnuva Sv12 son tohumu
+        for r28 in (r29 + 12 * 100000 + 79,            # turnuva Sv12 son tohumu (NT=40 -> 80 tohum)
                     r29 + 50000000 + 65 * 100000 + 399,  # ölçüm Sv65 son tohumu
                     r29 + 30 * 100000 - 399):            # R28'in son tohumu turnuva Sv30'un ilkine değer
             self.assertEqual(self.durum(self.kontrol(dict(TEMIZ, r28_seed=r28)), 'e_aralar_ayrik'), hk.KALDI, r28)
-        for r28 in (r29 + 12 * 100000 + 20, r29 + 30 * 100000 - 400):   # sınırın hemen dışı
+        for r28 in (r29 + 12 * 100000 + 80, r29 + 30 * 100000 - 400):   # sınırın hemen dışı
             self.assertEqual(self.durum(self.kontrol(dict(TEMIZ, r28_seed=r28)), 'e_aralar_ayrik'), hk.GECTI, r28)
 
     def test_h1_ve_koz_cakisma(self):

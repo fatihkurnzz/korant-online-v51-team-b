@@ -1,0 +1,111 @@
+Durum: FAIL | Savaş: 2419200 | Seviye: 54 | İhlal: 20
+KS1 Eşleşme: birincil dışı 17/3024 (mutlak dışı 14, ardışık 0)
+KS1 Uzmanlık: tekil birincil dışı 5/432 (mutlak dışı 2, ardışık 0, makro 0)
+L12: savaş 44800 tohum 200 ber %0.19 ilk-hamle 51.73 sert-ihlal 0/56
+   sur:49.49(z49.4/b0.3)  yaran:53.49(z53.4/b0.2)  agu:53.17(z53.1/b0.1)  nisanci:51.25(z51.2/b0.1)  otaci:43.25(z43.2/b0.1)  bozan:47.93(z47.8/b0.3)  alaz:56.38(z56.3/b0.2)  boran:45.04(z44.9/b0.2)
+L13: savaş 44800 tohum 200 ber %0.30 ilk-hamle 50.73 sert-ihlal 0/56
+   sur:50.46(z50.3/b0.3)  yaran:53.62(z53.5/b0.2)  agu:50.23(z50.1/b0.2)  nisanci:50.70(z50.6/b0.2)  otaci:45.38(z45.2/b0.4)  bozan:50.59(z50.4/b0.4)  alaz:51.71(z51.5/b0.4)  boran:47.32(z47.2/b0.2)
+L14: savaş 44800 tohum 200 ber %0.19 ilk-hamle 51.59 sert-ihlal 0/56
+   sur:47.29(z47.2/b0.2)  yaran:52.82(z52.7/b0.2)  agu:52.41(z52.3/b0.1)  nisanci:50.12(z50.1/b0.1)  otaci:43.45(z43.3/b0.3)  bozan:49.73(z49.6/b0.2)  alaz:50.96(z50.9/b0.2)  boran:53.21(z53.1/b0.2)
+L15: savaş 44800 tohum 200 ber %0.27 ilk-hamle 51.00 sert-ihlal 0/56
+   sur:49.02(z48.8/b0.4)  yaran:53.64(z53.5/b0.3)  agu:50.93(z50.8/b0.3)  nisanci:51.45(z51.4/b0.2)  otaci:45.27(z45.2/b0.2)  bozan:51.09(z51.0/b0.2)  alaz:48.40(z48.2/b0.4)  boran:50.21(z50.1/b0.2)
+L16: savaş 44800 tohum 200 ber %0.22 ilk-hamle 49.46 sert-ihlal 0/56
+   sur:43.77(z43.6/b0.3)  yaran:50.34(z50.2/b0.3)  agu:49.01(z48.9/b0.2)  nisanci:48.57(z48.5/b0.1)  otaci:44.39(z44.3/b0.2)  bozan:51.21(z51.1/b0.3)  alaz:53.96(z53.8/b0.3)  boran:58.75(z58.7/b0.1)
+L17: savaş 44800 tohum 200 ber %0.16 ilk-hamle 52.28 sert-ihlal 1/56
+   sur:46.35(z46.2/b0.2)  yaran:53.15(z53.1/b0.1)  agu:52.51(z52.4/b0.2)  nisanci:51.61(z51.6/b0.1)  otaci:44.75(z44.7/b0.2)  bozan:50.56(z50.5/b0.2)  alaz:51.11(z51.0/b0.2)  boran:49.96(z49.9/b0.1)
+L18: savaş 44800 tohum 200 ber %0.17 ilk-hamle 51.71 sert-ihlal 0/56
+   sur:45.20(z45.1/b0.1)  yaran:54.32(z54.2/b0.1)  agu:50.67(z50.6/b0.2)  nisanci:51.87(z51.8/b0.1)  otaci:43.29(z43.2/b0.2)  bozan:51.86(z51.8/b0.2)  alaz:50.59(z50.5/b0.2)  boran:52.21(z52.2/b0.1)
+L19: savaş 44800 tohum 200 ber %0.19 ilk-hamle 50.35 sert-ihlal 0/56
+   sur:49.13(z49.0/b0.2)  yaran:52.71(z52.6/b0.1)  agu:52.38(z52.3/b0.1)  nisanci:52.48(z52.4/b0.2)  otaci:43.38(z43.3/b0.1)  bozan:49.76(z49.6/b0.3)  alaz:49.36(z49.2/b0.2)  boran:50.79(z50.7/b0.2)
+L20: savaş 44800 tohum 200 ber %0.19 ilk-hamle 49.88 sert-ihlal 0/56
+   sur:50.67(z50.5/b0.3)  yaran:52.85(z52.8/b0.2)  agu:57.43(z57.4/b0.1)  nisanci:50.30(z50.2/b0.2)  otaci:42.09(z42.0/b0.2)  bozan:49.06(z48.9/b0.2)  alaz:47.21(z47.1/b0.2)  boran:50.38(z50.3/b0.1)
+L21: savaş 44800 tohum 200 ber %0.17 ilk-hamle 50.96 sert-ihlal 0/56
+   sur:46.12(z46.0/b0.2)  yaran:52.11(z52.0/b0.3)  agu:55.17(z55.1/b0.1)  nisanci:43.59!(z43.5/b0.2)  otaci:43.02(z42.9/b0.2)  bozan:52.82(z52.8/b0.1)  alaz:53.06(z53.0/b0.2)  boran:54.11(z54.1/b0.0)
+L22: savaş 44800 tohum 200 ber %0.15 ilk-hamle 50.73 sert-ihlal 0/56
+   sur:50.85(z50.7/b0.2)  yaran:53.90(z53.8/b0.1)  agu:55.39(z55.3/b0.1)  nisanci:49.38(z49.3/b0.1)  otaci:41.39(z41.3/b0.2)  bozan:48.19(z48.1/b0.1)  alaz:47.95(z47.9/b0.1)  boran:52.95(z52.9/b0.1)
+L23: savaş 44800 tohum 200 ber %0.14 ilk-hamle 50.45 sert-ihlal 0/56
+   sur:48.38(z48.2/b0.3)  yaran:52.36(z52.3/b0.1)  agu:56.66(z56.6/b0.1)  nisanci:48.58(z48.5/b0.1)  otaci:41.71(z41.6/b0.1)  bozan:48.09(z48.0/b0.2)  alaz:49.27(z49.2/b0.1)  boran:54.95(z54.9/b0.1)
+L24: savaş 44800 tohum 200 ber %0.25 ilk-hamle 47.77 sert-ihlal 0/56
+   sur:50.23(z50.1/b0.3)  yaran:51.99(z51.9/b0.2)  agu:52.86(z52.8/b0.1)  nisanci:51.17(z51.0/b0.3)  otaci:42.85(z42.7/b0.3)  bozan:48.89(z48.8/b0.2)  alaz:52.53(z52.4/b0.2)  boran:49.48(z49.4/b0.2)
+L25: savaş 44800 tohum 200 ber %0.18 ilk-hamle 47.56 sert-ihlal 0/56
+   sur:49.24(z49.1/b0.3)  yaran:52.53(z52.4/b0.2)  agu:51.46(z51.4/b0.1)  nisanci:51.70(z51.6/b0.1)  otaci:41.54(z41.4/b0.2)  bozan:49.35(z49.3/b0.1)  alaz:52.04(z51.9/b0.2)  boran:52.13(z52.0/b0.2)
+L26: savaş 44800 tohum 200 ber %0.12 ilk-hamle 50.07 sert-ihlal 0/56
+   sur:50.39(z50.3/b0.2)  yaran:55.07(z55.0/b0.2)  agu:52.08(z52.1/b0.1)  nisanci:49.12(z49.1/b0.1)  otaci:43.48(z43.4/b0.1)  bozan:49.47(z49.4/b0.1)  alaz:48.89(z48.8/b0.1)  boran:51.48(z51.4/b0.1)
+L27: savaş 44800 tohum 200 ber %0.17 ilk-hamle 49.68 sert-ihlal 0/56
+   sur:48.48(z48.4/b0.1)  yaran:54.11(z54.0/b0.1)  agu:51.42(z51.4/b0.1)  nisanci:51.96(z51.8/b0.2)  otaci:41.78(z41.7/b0.2)  bozan:49.42(z49.3/b0.2)  alaz:50.62(z50.5/b0.2)  boran:52.22(z52.2/b0.1)
+L28: savaş 44800 tohum 200 ber %0.13 ilk-hamle 48.64 sert-ihlal 0/56
+   sur:49.46(z49.4/b0.2)  yaran:53.15(z53.1/b0.2)  agu:52.70(z52.7/b0.0)  nisanci:51.12(z51.1/b0.1)  otaci:41.66(z41.6/b0.1)  bozan:47.75(z47.7/b0.2)  alaz:51.43(z51.4/b0.1)  boran:52.73(z52.7/b0.1)
+L29: savaş 44800 tohum 200 ber %0.11 ilk-hamle 48.75 sert-ihlal 0/56
+   sur:49.72(z49.6/b0.2)  yaran:52.38(z52.3/b0.1)  agu:54.51(z54.5/b0.1)  nisanci:52.04(z52.0/b0.1)  otaci:41.99(z41.9/b0.1)  bozan:47.22(z47.1/b0.2)  alaz:49.32(z49.3/b0.1)  boran:52.81(z52.8/b0.1)
+L30: savaş 44800 tohum 200 ber %0.11 ilk-hamle 48.87 sert-ihlal 0/56
+   sur:47.19(z47.1/b0.1)  yaran:51.76(z51.7/b0.1)  agu:54.86(z54.8/b0.1)  nisanci:52.64(z52.6/b0.1)  otaci:43.08(z43.0/b0.1)  bozan:48.21(z48.1/b0.2)  alaz:51.42(z51.3/b0.2)  boran:50.85(z50.8/b0.0)
+L31: savaş 44800 tohum 200 ber %0.13 ilk-hamle 50.80 sert-ihlal 0/56
+   sur:47.42(z47.3/b0.2)  yaran:53.07(z53.0/b0.1)  agu:55.29(z55.2/b0.1)  nisanci:51.54(z51.5/b0.1)  otaci:40.88(z40.8/b0.1)  bozan:47.31(z47.2/b0.2)  alaz:49.56(z49.5/b0.1)  boran:54.93(z54.9/b0.1)
+L32: savaş 44800 tohum 200 ber %0.11 ilk-hamle 51.34 sert-ihlal 0/56
+   sur:50.02(z50.0/b0.0)  yaran:52.54(z52.5/b0.1)  agu:53.21(z53.2/b0.1)  nisanci:49.61(z49.6/b0.1)  otaci:42.64(z42.6/b0.1)  bozan:48.63(z48.6/b0.2)  alaz:53.23(z53.2/b0.1)  boran:50.12(z50.0/b0.2)
+L33: savaş 44800 tohum 200 ber %0.08 ilk-hamle 48.69 sert-ihlal 0/56
+   sur:48.87(z48.8/b0.1)  yaran:51.90(z51.9/b0.1)  agu:54.54(z54.5/b0.0)  nisanci:50.71(z50.7/b0.1)  otaci:43.37(z43.3/b0.1)  bozan:47.98(z47.9/b0.1)  alaz:52.71(z52.6/b0.1)  boran:49.93(z49.9/b0.1)
+L34: savaş 44800 tohum 200 ber %0.08 ilk-hamle 51.06 sert-ihlal 0/56
+   sur:51.86(z51.8/b0.1)  yaran:54.34(z54.3/b0.1)  agu:55.96(z55.9/b0.0)  nisanci:50.83(z50.8/b0.1)  otaci:41.29(z41.2/b0.1)  bozan:48.49(z48.5/b0.1)  alaz:51.49(z51.5/b0.1)  boran:45.74(z45.7/b0.1)
+L35: savaş 44800 tohum 200 ber %0.13 ilk-hamle 53.55 sert-ihlal 0/56
+   sur:49.10(z49.0/b0.2)  yaran:53.03(z53.0/b0.1)  agu:52.44(z52.4/b0.1)  nisanci:53.86(z53.8/b0.1)  otaci:42.87(z42.8/b0.1)  bozan:49.65(z49.5/b0.2)  alaz:50.14(z50.1/b0.1)  boran:48.92(z48.8/b0.2)
+L36: savaş 44800 tohum 200 ber %0.10 ilk-hamle 51.82 sert-ihlal 4/56
+   sur:50.12(z50.1/b0.1)  yaran:48.69(z48.6/b0.2)  agu:50.30(z50.3/b0.0)  nisanci:48.32(z48.2/b0.1)  otaci:37.99(z37.9/b0.1)  bozan:55.35!(z55.3/b0.1)  alaz:56.93(z56.9/b0.1)  boran:52.30(z52.3/b0.1)
+L37: savaş 44800 tohum 200 ber %0.05 ilk-hamle 51.71 sert-ihlal 0/56
+   sur:49.94(z49.9/b0.1)  yaran:53.66(z53.6/b0.0)  agu:51.88(z51.9/b0.0)  nisanci:49.92(z49.9/b0.0)  otaci:43.15(z43.1/b0.1)  bozan:53.29(z53.2/b0.1)  alaz:53.14(z53.1/b0.1)  boran:45.03(z45.0/b0.1)
+L38: savaş 44800 tohum 200 ber %0.06 ilk-hamle 51.24 sert-ihlal 0/56
+   sur:48.22(z48.2/b0.1)  yaran:54.34(z54.3/b0.1)  agu:50.03(z50.0/b0.1)  nisanci:50.33(z50.3/b0.1)  otaci:43.08(z43.1/b0.1)  bozan:51.62(z51.6/b0.0)  alaz:54.72(z54.7/b0.1)  boran:47.66(z47.6/b0.1)
+L39: savaş 44800 tohum 200 ber %0.05 ilk-hamle 52.27 sert-ihlal 4/56
+   sur:53.65(z53.6/b0.1)  yaran:57.20(z57.2/b0.1)  agu:49.54(z49.5/b0.0)  nisanci:47.72(z47.7/b0.1)  otaci:39.53(z39.5/b0.1)  bozan:52.61(z52.6/b0.1)  alaz:52.04(z52.0/b0.1)  boran:47.71(z47.7/b0.0)
+L40: savaş 44800 tohum 200 ber %0.07 ilk-hamle 53.43 sert-ihlal 0/56
+   sur:50.11(z50.1/b0.1)  yaran:55.44(z55.4/b0.1)  agu:53.27(z53.2/b0.0)  nisanci:52.67(z52.6/b0.1)  otaci:41.03(z41.0/b0.1)  bozan:48.59(z48.6/b0.1)  alaz:50.93(z50.9/b0.1)  boran:47.97(z48.0/b0.0)
+L41: savaş 44800 tohum 200 ber %0.05 ilk-hamle 54.38 sert-ihlal 0/56
+   sur:50.54(z50.5/b0.1)  yaran:52.16(z52.1/b0.1)  agu:49.79(z49.8/b0.0)  nisanci:51.11(z51.1/b0.0)  otaci:42.59(z42.5/b0.1)  bozan:48.23(z48.2/b0.1)  alaz:55.05(z55.1/b0.0)  boran:50.53(z50.5/b0.1)
+L42: savaş 44800 tohum 200 ber %0.08 ilk-hamle 51.35 sert-ihlal 0/56
+   sur:52.24(z52.1/b0.2)  yaran:53.56(z53.5/b0.1)  agu:51.59(z51.6/b0.0)  nisanci:53.54(z53.5/b0.1)  otaci:41.04(z41.0/b0.1)  bozan:46.70(z46.6/b0.1)  alaz:50.97(z51.0/b0.0)  boran:50.36(z50.4/b0.0)
+L43: savaş 44800 tohum 200 ber %0.08 ilk-hamle 50.35 sert-ihlal 0/56
+   sur:51.20(z51.2/b0.1)  yaran:53.17(z53.1/b0.1)  agu:53.09(z53.1/b0.1)  nisanci:51.38(z51.4/b0.0)  otaci:39.85(z39.8/b0.1)  bozan:48.02(z48.0/b0.0)  alaz:52.49(z52.4/b0.1)  boran:50.81(z50.8/b0.1)
+L44: savaş 44800 tohum 200 ber %0.08 ilk-hamle 52.91 sert-ihlal 0/56
+   sur:47.44(z47.4/b0.1)  yaran:50.62(z50.6/b0.1)  agu:51.46(z51.4/b0.1)  nisanci:54.29(z54.3/b0.1)  otaci:43.43(z43.4/b0.1)  bozan:49.01(z48.9/b0.1)  alaz:53.31(z53.3/b0.1)  boran:50.45(z50.4/b0.0)
+L45: savaş 44800 tohum 200 ber %0.09 ilk-hamle 49.00 sert-ihlal 1/56
+   sur:49.26(z49.2/b0.2)  yaran:54.31(z54.2/b0.1)  agu:56.02(z56.0/b0.1)  nisanci:48.07(z48.1/b0.0)  otaci:43.37(z43.4/b0.0)  bozan:49.52(z49.5/b0.1)  alaz:50.25(z50.2/b0.1)  boran:49.21(z49.1/b0.1)
+L46: savaş 44800 tohum 200 ber %0.05 ilk-hamle 52.88 sert-ihlal 0/56
+   sur:50.87(z50.8/b0.1)  yaran:49.14(z49.1/b0.0)  agu:54.87(z54.9/b0.0)  nisanci:52.52(z52.5/b0.1)  otaci:42.41(z42.3/b0.1)  bozan:49.10(z49.1/b0.0)  alaz:53.71(z53.7/b0.0)  boran:47.39(z47.4/b0.0)
+L47: savaş 44800 tohum 200 ber %0.05 ilk-hamle 50.34 sert-ihlal 0/56
+   sur:51.52(z51.5/b0.1)  yaran:54.10(z54.1/b0.0)  agu:54.47(z54.5/b0.0)  nisanci:51.80(z51.8/b0.0)  otaci:41.59(z41.6/b0.1)  bozan:48.36(z48.3/b0.1)  alaz:49.83(z49.8/b0.1)  boran:48.33(z48.3/b0.1)
+L48: savaş 44800 tohum 200 ber %0.05 ilk-hamle 49.92 sert-ihlal 0/56
+   sur:50.54(z50.5/b0.1)  yaran:55.00(z55.0/b0.1)  agu:54.12(z54.1/b0.1)  nisanci:54.66(z54.6/b0.0)  otaci:39.88(z39.8/b0.1)  bozan:46.81(z46.8/b0.1)  alaz:50.86(z50.8/b0.0)  boran:48.13(z48.1/b0.0)
+L49: savaş 44800 tohum 200 ber %0.08 ilk-hamle 50.24 sert-ihlal 0/56
+   sur:48.28(z48.2/b0.1)  yaran:53.05(z53.0/b0.1)  agu:54.30(z54.3/b0.0)  nisanci:52.21(z52.2/b0.1)  otaci:41.10(z41.1/b0.1)  bozan:49.95(z49.9/b0.1)  alaz:50.54(z50.5/b0.1)  boran:50.56(z50.6/b0.0)
+L50: savaş 44800 tohum 200 ber %0.05 ilk-hamle 50.44 sert-ihlal 0/56
+   sur:53.62(z53.6/b0.1)  yaran:55.28(z55.2/b0.1)  agu:55.71(z55.7/b0.0)  nisanci:51.02(z51.0/b0.0)  otaci:41.78(z41.7/b0.1)  bozan:46.68(z46.6/b0.1)  alaz:49.44(z49.4/b0.0)  boran:46.47(z46.4/b0.1)
+L51: savaş 44800 tohum 200 ber %0.08 ilk-hamle 51.33 sert-ihlal 0/56
+   sur:51.52(z51.5/b0.1)  yaran:54.42(z54.4/b0.1)  agu:54.84(z54.8/b0.0)  nisanci:52.38(z52.3/b0.1)  otaci:41.23(z41.2/b0.1)  bozan:45.27(z45.2/b0.1)  alaz:50.04(z50.0/b0.1)  boran:50.29(z50.2/b0.1)
+L52: savaş 44800 tohum 200 ber %0.08 ilk-hamle 50.02 sert-ihlal 3/56
+   sur:49.58(z49.5/b0.1)  yaran:54.62(z54.6/b0.1)  agu:62.68!(z62.7/b0.0)  nisanci:48.29(z48.2/b0.1)  otaci:42.33(z42.3/b0.1)  bozan:47.25(z47.2/b0.1)  alaz:49.62(z49.6/b0.1)  boran:45.64(z45.6/b0.1)
+L53: savaş 44800 tohum 200 ber %0.04 ilk-hamle 50.93 sert-ihlal 0/56
+   sur:50.51(z50.5/b0.1)  yaran:53.48(z53.4/b0.1)  agu:56.54(z56.5/b0.0)  nisanci:50.40(z50.4/b0.0)  otaci:42.17(z42.1/b0.1)  bozan:44.87(z44.8/b0.1)  alaz:52.32(z52.3/b0.0)  boran:49.71(z49.7/b0.0)
+L54: savaş 44800 tohum 200 ber %0.08 ilk-hamle 51.09 sert-ihlal 0/56
+   sur:46.66(z46.6/b0.1)  yaran:52.60(z52.6/b0.1)  agu:56.75(z56.7/b0.0)  nisanci:50.70(z50.7/b0.1)  otaci:42.12(z42.0/b0.2)  bozan:49.62(z49.5/b0.2)  alaz:52.48(z52.5/b0.0)  boran:49.06(z49.0/b0.1)
+L55: savaş 44800 tohum 200 ber %0.03 ilk-hamle 50.55 sert-ihlal 0/56
+   sur:50.68(z50.7/b0.0)  yaran:53.51(z53.5/b0.1)  agu:52.37(z52.4/b0.0)  nisanci:52.90(z52.9/b0.0)  otaci:41.29(z41.3/b0.1)  bozan:46.02(z46.0/b0.0)  alaz:50.42(z50.4/b0.0)  boran:52.81(z52.8/b0.0)
+L56: savaş 44800 tohum 200 ber %0.04 ilk-hamle 51.17 sert-ihlal 0/56
+   sur:52.23(z52.2/b0.0)  yaran:52.26(z52.2/b0.1)  agu:53.63(z53.6/b0.0)  nisanci:51.21(z51.2/b0.1)  otaci:42.16(z42.1/b0.1)  bozan:47.17(z47.2/b0.0)  alaz:50.75(z50.8/b0.0)  boran:50.59(z50.6/b0.0)
+L57: savaş 44800 tohum 200 ber %0.05 ilk-hamle 52.72 sert-ihlal 1/56
+   sur:50.15(z50.1/b0.1)  yaran:56.28(z56.2/b0.1)  agu:58.35(z58.3/b0.1)  nisanci:54.62(z54.6/b0.0)  otaci:43.63(z43.6/b0.1)  bozan:42.12(z42.1/b0.1)  alaz:50.43(z50.4/b0.0)  boran:44.42!(z44.4/b0.1)
+L58: savaş 44800 tohum 200 ber %0.06 ilk-hamle 48.84 sert-ihlal 0/56
+   sur:48.87(z48.8/b0.1)  yaran:51.74(z51.7/b0.1)  agu:54.45(z54.4/b0.0)  nisanci:53.67(z53.6/b0.1)  otaci:41.51(z41.5/b0.1)  bozan:47.86(z47.8/b0.1)  alaz:51.70(z51.7/b0.0)  boran:50.21(z50.2/b0.0)
+L59: savaş 44800 tohum 200 ber %0.02 ilk-hamle 52.03 sert-ihlal 3/56
+   sur:51.27(z51.2/b0.0)  yaran:54.66(z54.6/b0.1)  agu:54.72(z54.7/b0.0)  nisanci:51.10(z51.1/b0.0)  otaci:46.38(z46.4/b0.0)  bozan:35.52!(z35.5/b0.0)  alaz:53.76(z53.8/b0.0)  boran:52.59(z52.6/b0.0)
+L60: savaş 44800 tohum 200 ber %0.20 ilk-hamle 50.10 sert-ihlal 0/56
+   sur:50.13(z49.8/b0.7)  yaran:53.24(z52.9/b0.7)  agu:51.74(z51.7/b0.1)  nisanci:51.48(z51.5/b0.0)  otaci:43.11(z43.1/b0.1)  bozan:48.68(z48.7/b0.0)  alaz:53.06(z53.1/b0.0)  boran:48.55(z48.5/b0.0)
+L61: savaş 44800 tohum 200 ber %0.04 ilk-hamle 51.70 sert-ihlal 0/56
+   sur:46.18(z46.1/b0.1)  yaran:51.28(z51.2/b0.1)  agu:49.93(z49.9/b0.0)  nisanci:52.67(z52.7/b0.0)  otaci:44.39(z44.4/b0.0)  bozan:52.10(z52.1/b0.0)  alaz:55.65(z55.6/b0.0)  boran:47.80(z47.8/b0.0)
+L62: savaş 44800 tohum 200 ber %0.07 ilk-hamle 51.92 sert-ihlal 0/56
+   sur:49.56(z49.5/b0.2)  yaran:54.47(z54.4/b0.2)  agu:50.75(z50.7/b0.0)  nisanci:54.54(z54.5/b0.0)  otaci:42.05(z42.1/b0.0)  bozan:47.35(z47.3/b0.1)  alaz:52.29(z52.3/b0.0)  boran:48.98(z49.0/b0.0)
+L63: savaş 44800 tohum 200 ber %0.08 ilk-hamle 49.20 sert-ihlal 0/56
+   sur:55.33(z55.3/b0.1)  yaran:54.56(z54.5/b0.1)  agu:52.98(z53.0/b0.0)  nisanci:48.67(z48.6/b0.1)  otaci:41.24(z41.2/b0.1)  bozan:48.64(z48.6/b0.2)  alaz:52.10(z52.1/b0.1)  boran:46.47(z46.4/b0.1)
+L64: savaş 44800 tohum 200 ber %0.06 ilk-hamle 50.07 sert-ihlal 0/56
+   sur:49.68(z49.7/b0.0)  yaran:53.61(z53.6/b0.1)  agu:50.88(z50.9/b0.1)  nisanci:51.72(z51.7/b0.1)  otaci:43.62(z43.6/b0.1)  bozan:49.32(z49.3/b0.1)  alaz:52.64(z52.6/b0.0)  boran:48.52(z48.5/b0.0)
+L65: savaş 44800 tohum 200 ber %0.08 ilk-hamle 50.14 sert-ihlal 0/56
+   sur:50.89(z50.9/b0.0)  yaran:53.38(z53.3/b0.1)  agu:51.70(z51.7/b0.0)  nisanci:46.01(z46.0/b0.1)  otaci:44.54(z44.5/b0.1)  bozan:49.02(z49.0/b0.1)  alaz:50.62(z50.6/b0.1)  boran:53.84(z53.8/b0.1)

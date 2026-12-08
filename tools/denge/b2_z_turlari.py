@@ -18,7 +18,7 @@ def sabit_kisim(p):
     """Tablonun z dışındaki her şeyi: MEYDAN_UZMAN bloğu + K satırlarının s/d alanları + wq/wc/ww/cap ve kod."""
     s = Path(p).read_text(); k0 = s.index('export const MEYDAN_KURULUM = { K: {')
     def zsiz(m):
-        r = json.loads(m.group(2)); r.pop('z', None); return '\n  ' + m.group(1) + ': ' + json.dumps(r, separators=(',', ':'), sort_keys=True)
+        r = json.loads(m.group(2)); r.pop('z', None); r.pop('z2', None); return '\n  ' + m.group(1) + ': ' + json.dumps(r, separators=(',', ':'), sort_keys=True)
     return s[:k0] + re.sub(r'\n  (\d+): (\{.*?\}),?(?=\n)', zsiz, s[k0:])
 
 
@@ -40,7 +40,7 @@ def sh(*a):
 def main():
     p = argparse.ArgumentParser(); p.add_argument('calisma', type=Path); p.add_argument('--t0', type=Path, required=True)
     p.add_argument('--m0', type=Path, required=True); p.add_argument('--off', type=int, required=True)
-    p.add_argument('--tur', type=int, default=8); p.add_argument('--jobs', type=int, default=4)
+    p.add_argument('--tur', type=int, default=8); p.add_argument('--fren', default='cift_fren2.py', help='z güncelleyici (cift_fren3.py = D-2 z2)'); p.add_argument('--jobs', type=int, default=4)
     a = p.parse_args(); c = a.calisma.resolve(); c.mkdir(parents=True, exist_ok=True)
     sabit0 = sabit_kisim(a.t0)
     kayit_f = c / 'turlar.json'; kayit = json.loads(kayit_f.read_text()) if kayit_f.exists() else []
@@ -48,7 +48,7 @@ def main():
     for k in range(1, a.tur + 1):
         d = c / f'tur{k}'; d.mkdir(exist_ok=True); Tk = d / f'T4_{k}.js'
         if not (d / 'bitti.json').exists():
-            out = sh('python3', '-I', ARAC / 'cift_fren2.py', T, M, Tk, d / 'rapor.json')
+            out = sh('python3', '-I', ARAC / a.fren, T, M, Tk, d / 'rapor.json')
             assert sabit_kisim(Tk) == sabit0, 'z dışı tablo değişti'
             sh('python3', '-I', ARAC / 'artimli.py', 'plan', T, Tk, M, d)
             kk = kok(c, f'tur{k}', Tk)
@@ -69,7 +69,7 @@ def main():
         if len(s) >= 3 and s[-1] >= s[-2] >= s[-3]:
             print('iki tur ilerleme yok → dur'); break
     # Son matristen ölçülen V×V sert (güncelleme uygulanmamış hâli = son tablonun ölçümü) için bir rapor daha
-    sh('python3', '-I', ARAC / 'cift_fren2.py', T, M, c / 'son_kontrol.js', c / 'son_rapor.json')
+    sh('python3', '-I', ARAC / a.fren, T, M, c / 'son_kontrol.js', c / 'son_rapor.json')
     print(json.dumps({'son_tablo': str(T), 'son_sert_vxv': json.loads((c / 'son_rapor.json').read_text())['sert_hucre_once']}))
 
 
