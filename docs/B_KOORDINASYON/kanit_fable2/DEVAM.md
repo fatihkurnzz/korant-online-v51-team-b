@@ -3,6 +3,9 @@
 Güncel dal: `claude/opus-55-developer-prep-5qkdws` (ağaç tabanı `57b04f1`). Yetki: `YETKI_KAYDI.md`. Tohumlar: `TOHUM_KAYDI.json`.
 Dal geçmişi notu: eski uzak baş (`5594076`) zorla push yerine `-s ours` birleştirmesiyle bağlandı; `git diff 57b04f1 HEAD` yalnız B2.
 
+## 08.12.2026 — R28/R29 yeni dönem (Opus, §14) — KAPANDI: FAIL (geliştirici) / BLOCKED
+Tek giriş: `R2829_DEVIR.md`. Ön kayıt + 4 mini tur `r2829_v2/`. Ürün: yalnız `KIT_URUN = 1`; tablo cd7997 aynı. Opus bu kalemde yazmayı bıraktı.
+
 ## 07.12.2026 — iş bölümü
 Opus: R29 Tur 4 + R28/R29 + mekanik. Antigravity: H1 1.024 açık prova + geliştirici regresyonu. Koşu durumları, checkpoint'ler, karmalar, komutlar: `ANTIGRAVITY_DEVIR.md`. **R29 Tur 4 BAŞARISIZ (07.12 ~12:00 UTC):** T4_6 R29 650M'de ihlal (Sv40/46/58/64); kök neden: kurulum imzası 204/864 kurulumu olağandan ayırt etmiyor → fren ulaşmıyor (`kalibrasyon/tur4/OKU.md`). Ürün tablosu değişmedi. **Geçerli B2 adayı YOK**; D-2 Batu'da (önerilen: ayırt edici imza, v94 + tam yeniden kalibrasyon).
 

@@ -117,6 +117,138 @@
    "protokol": "r29_matris",
    "sinif": "gelistirici",
    "amac": "Tur 4 K15 z: tam 24×24 matris OLCUM=1 NT=25 N=1 ve artımlı turlar 1–7 (hucre_olc, aynı tohum off+L*100000)"
+  },
+  {
+   "taban": 640000000,
+   "protokol": "imza",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: statik imza dökümü (savaşsız)"
+  },
+  {
+   "taban": 680000000,
+   "protokol": "r29+r28",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: küçük set tur 0 (A/B/C)"
+  },
+  {
+   "taban": 690000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: küçük set tur 0"
+  },
+  {
+   "taban": 770000000,
+   "protokol": "r28_spec",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 1 SPEC"
+  },
+  {
+   "taban": 700000000,
+   "protokol": "r29+r28",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 1 sınama"
+  },
+  {
+   "taban": 710000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 1 sınama"
+  },
+  {
+   "taban": 780000000,
+   "protokol": "r29_kur",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 2 KUR"
+  },
+  {
+   "taban": 790000000,
+   "protokol": "r29_matris",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 2 matris+z"
+  },
+  {
+   "taban": 715000000,
+   "protokol": "r29+r28",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 2 sınama"
+  },
+  {
+   "taban": 725000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 2 sınama"
+  },
+  {
+   "taban": 800000000,
+   "protokol": "r29_kur",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 3 KUR"
+  },
+  {
+   "taban": 805000000,
+   "protokol": "r29_matris",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 3 matris+z"
+  },
+  {
+   "taban": 735000000,
+   "protokol": "r29+r28",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 3 sınama"
+  },
+  {
+   "taban": 745000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 3 sınama"
+  },
+  {
+   "taban": 810000000,
+   "protokol": "r29_kur",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 4 KUR"
+  },
+  {
+   "taban": 815000000,
+   "protokol": "r29_matris",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 4 matris+z2"
+  },
+  {
+   "taban": 755000000,
+   "protokol": "r29+r28",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 4 sınama"
+  },
+  {
+   "taban": 765000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: mini 4 sınama"
+  },
+  {
+   "taban": 795000000,
+   "protokol": "olay",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: Sv58 Yaran–Bozan olay muhasebesi"
+  },
+  {
+   "taban": 650000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: aday tam ölçüm"
+  },
+  {
+   "taban": 670000000,
+   "protokol": "r29",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: aday tam ölçüm"
+  },
+  {
+   "taban": 660000000,
+   "protokol": "r28",
+   "sinif": "gelistirici",
+   "amac": "R28/R29 yeni dönem 07–08.12.2026: aday tam ölçüm"
   }
  ],
  "birim_testleri": "test/birim/ls93_olay.mjs savaş tohumları 7000–7399 ve 9100–9399 yapay birimlerle (örneklem değil); kurIlk 1000+"
