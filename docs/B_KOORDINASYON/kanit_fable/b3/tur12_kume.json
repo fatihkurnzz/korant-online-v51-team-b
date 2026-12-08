@@ -1,0 +1,381 @@
+{
+ "adet": 48,
+ "kume": [
+  {
+   "ad": "Ansiklopedi_Rehber_Elentha",
+   "neden": [
+    "tur11_puan=84<85",
+    "tur11_zorunlu_ret"
+   ]
+  },
+  {
+   "ad": "Basarimlar_Koleksiyon_Elentha",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.1464)"
+   ]
+  },
+  {
+   "ad": "Basarimlar_Koleksiyon_Kragmir",
+   "neden": [
+    "tur11_puan=82<85",
+    "degisti(max_oran=0.1298)"
+   ]
+  },
+  {
+   "ad": "Baskent_Ana_Ekran_HUD_Elentha",
+   "neden": [
+    "degisti(max_oran=0.0179)"
+   ]
+  },
+  {
+   "ad": "Baskent_Ana_Ekran_HUD_Kragmir",
+   "neden": [
+    "tur11_puan=84<85"
+   ]
+  },
+  {
+   "ad": "Bildirimler_Elentha",
+   "neden": [
+    "tur11_puan=84<85",
+    "degisti(max_oran=0.1058)"
+   ]
+  },
+  {
+   "ad": "Bildirimler_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0999)"
+   ]
+  },
+  {
+   "ad": "Buyuk_Ors_Elentha",
+   "neden": [
+    "tur11_puan=80<85"
+   ]
+  },
+  {
+   "ad": "Buyuk_Ors_Kragmir",
+   "neden": [
+    "tur11_puan=84<85"
+   ]
+  },
+  {
+   "ad": "Diyarin_Hali_Kragmir",
+   "neden": [
+    "tur11_puan=83<85"
+   ]
+  },
+  {
+   "ad": "Duyurular_Elentha",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.1447)"
+   ]
+  },
+  {
+   "ad": "Duyurular_Kragmir",
+   "neden": [
+    "tur11_puan=82<85",
+    "degisti(max_oran=0.1334)"
+   ]
+  },
+  {
+   "ad": "Karakter_Olusturma_Elentha",
+   "neden": [
+    "tur11_puan=81<85",
+    "degisti(max_oran=0.072)"
+   ]
+  },
+  {
+   "ad": "Karakter_Olusturma_Kragmir",
+   "neden": [
+    "tur11_puan=82<85",
+    "degisti(max_oran=0.065)"
+   ]
+  },
+  {
+   "ad": "Karakter_Ustalik_Elentha",
+   "neden": [
+    "tur11_puan=82<85",
+    "degisti(max_oran=0.0907)"
+   ]
+  },
+  {
+   "ad": "Karakter_Ustalik_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0917)"
+   ]
+  },
+  {
+   "ad": "Klan_Elentha",
+   "neden": [
+    "degisti(max_oran=0.186)"
+   ]
+  },
+  {
+   "ad": "Klan_Kragmir",
+   "neden": [
+    "tur11_puan=80<85",
+    "degisti(max_oran=0.1484)"
+   ]
+  },
+  {
+   "ad": "Klan_Obasi_HUD_Elentha",
+   "neden": [
+    "degisti(max_oran=0.0126)"
+   ]
+  },
+  {
+   "ad": "Klan_Obasi_HUD_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0098)"
+   ]
+  },
+  {
+   "ad": "Kral_Otagi_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0248)"
+   ]
+  },
+  {
+   "ad": "Kristal_Nobeti_Elentha",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.2247)"
+   ]
+  },
+  {
+   "ad": "Kristal_Nobeti_Kragmir",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.2023)"
+   ]
+  },
+  {
+   "ad": "Maden_Elentha",
+   "neden": [
+    "degisti(max_oran=0.3069)"
+   ]
+  },
+  {
+   "ad": "Maden_Kragmir",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.2261)"
+   ]
+  },
+  {
+   "ad": "Meydan_Dovus_Elentha",
+   "neden": [
+    "tur11_puan=81<85",
+    "degisti(max_oran=0.1184)"
+   ]
+  },
+  {
+   "ad": "Meydan_Dovus_Kragmir",
+   "neden": [
+    "tur11_puan=80<85",
+    "degisti(max_oran=0.0815)"
+   ]
+  },
+  {
+   "ad": "Oyuncu_Pazari_Elentha",
+   "neden": [
+    "degisti(max_oran=0.0599)"
+   ]
+  },
+  {
+   "ad": "Oyuncu_Pazari_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0597)"
+   ]
+  },
+  {
+   "ad": "PVE_Dunya_Baskini_Elentha",
+   "neden": [
+    "tur11_puan=83<85"
+   ]
+  },
+  {
+   "ad": "PVE_Zindanlar_Kragmir",
+   "neden": [
+    "tur11_puan=83<85"
+   ]
+  },
+  {
+   "ad": "Posta_Elentha",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.0158)"
+   ]
+  },
+  {
+   "ad": "Posta_Kragmir",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.0157)"
+   ]
+  },
+  {
+   "ad": "Premium_Elentha",
+   "neden": [
+    "degisti(max_oran=0.0872)"
+   ]
+  },
+  {
+   "ad": "Premium_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0743)"
+   ]
+  },
+  {
+   "ad": "Savas_Ici_Minimum_HUD_Elentha",
+   "neden": [
+    "degisti(max_oran=0.2363)"
+   ]
+  },
+  {
+   "ad": "Savas_Ici_Minimum_HUD_Kragmir",
+   "neden": [
+    "tur11_puan=82<85",
+    "degisti(max_oran=0.3059)"
+   ]
+  },
+  {
+   "ad": "Savas_Oncesi_VS_Elentha",
+   "neden": [
+    "tur11_puan=84<85",
+    "degisti(max_oran=0.2373)"
+   ]
+  },
+  {
+   "ad": "Savas_Oncesi_VS_Kragmir",
+   "neden": [
+    "tur11_puan=84<85",
+    "degisti(max_oran=0.2233)"
+   ]
+  },
+  {
+   "ad": "Savas_Sonucu_Zafer_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0646)"
+   ]
+  },
+  {
+   "ad": "Sohbet_Elentha",
+   "neden": [
+    "degisti(max_oran=0.0307)"
+   ]
+  },
+  {
+   "ad": "Sohbet_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.0313)"
+   ]
+  },
+  {
+   "ad": "Tas_Yemini_Elentha",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.1566)"
+   ]
+  },
+  {
+   "ad": "Tas_Yemini_Kragmir",
+   "neden": [
+    "degisti(max_oran=0.1199)"
+   ]
+  },
+  {
+   "ad": "Yemin_Pazari_HUD_Elentha",
+   "neden": [
+    "tur11_puan=83<85",
+    "degisti(max_oran=0.0222)"
+   ]
+  },
+  {
+   "ad": "Yemin_Pazari_HUD_Kragmir",
+   "neden": [
+    "tur11_puan=82<85",
+    "degisti(max_oran=0.0237)"
+   ]
+  },
+  {
+   "ad": "Yetenekler_Agac_Elentha",
+   "neden": [
+    "tur11_puan=81<85",
+    "tur11_zorunlu_ret",
+    "degisti(max_oran=0.0835)"
+   ]
+  },
+  {
+   "ad": "Yetenekler_Agac_Kragmir",
+   "neden": [
+    "tur11_puan=74<85",
+    "degisti(max_oran=0.0746)"
+   ]
+  }
+ ],
+ "korunan_tur11_puani": [
+  "Ahir_Ic_Mekan_Elentha",
+  "Ahir_Ic_Mekan_Kragmir",
+  "Ansiklopedi_Rehber_Kragmir",
+  "Arkadaslar_Elentha",
+  "Arkadaslar_Kragmir",
+  "Ayarlar_Grafik_Onizleme_Elentha",
+  "Ayarlar_Grafik_Onizleme_Kragmir",
+  "Bagimsiz_Canta_Elentha",
+  "Bagimsiz_Canta_Kragmir",
+  "Balik_Tut_Elentha",
+  "Balik_Tut_Kragmir",
+  "Cevrimici_Oduller_Elentha",
+  "Cevrimici_Oduller_Kragmir",
+  "Diyar_Haritasi_Elentha",
+  "Diyar_Haritasi_Kragmir",
+  "Diyarin_Hali_Elentha",
+  "Han_Elentha",
+  "Han_Kragmir",
+  "Iksirci_Maelis_Elentha",
+  "Iksirci_Maelis_Kragmir",
+  "Kader_Carki_Elentha",
+  "Kader_Carki_Kragmir",
+  "Karaborsa_Elentha",
+  "Karaborsa_Kragmir",
+  "Karakter_Secme_Elentha",
+  "Karakter_Secme_Kragmir",
+  "Kral_Otagi_Elentha",
+  "Menu_Cekmecesi_Elentha",
+  "Menu_Cekmecesi_Kragmir",
+  "Meydan_Marketi_Elentha",
+  "Meydan_Marketi_Kragmir",
+  "Meydan_San_Divani_Elentha",
+  "Meydan_San_Divani_Kragmir",
+  "Meydan_Sezonu_Elentha",
+  "Meydan_Sezonu_Kragmir",
+  "Ogretici_Orman_Elentha",
+  "Ogretici_Orman_Kragmir",
+  "Ortak_Sunucu_Secimi",
+  "Ortak_Yukleme",
+  "PVE_Bolgeler_Elentha",
+  "PVE_Bolgeler_Kragmir",
+  "PVE_Dunya_Baskini_Kragmir",
+  "PVE_Zindanlar_Elentha",
+  "Profil_Elentha",
+  "Profil_Kragmir",
+  "Promosyon_Kodu_Elentha",
+  "Promosyon_Kodu_Kragmir",
+  "Saman_Yashka_Diyalogu_Elentha",
+  "Saman_Yashka_Diyalogu_Kragmir",
+  "Savas_Sonucu_Zafer_Elentha",
+  "Siralama_Elentha",
+  "Siralama_Kragmir",
+  "Takvim_Yedi_Gun_Elentha",
+  "Takvim_Yedi_Gun_Kragmir",
+  "Tuccar_Halvor_Elentha",
+  "Tuccar_Halvor_Kragmir",
+  "Vahran_Destani_Elentha",
+  "Vahran_Destani_Kragmir",
+  "Yakut_Al_Elentha",
+  "Yakut_Al_Kragmir"
+ ]
+}
