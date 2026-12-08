@@ -1,0 +1,270 @@
+{
+ "tarih": "2026-12-08T20:50:32.480Z",
+ "kosu": 12,
+ "ozet": [
+  {
+   "kosu": "sancak_tr_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_tr_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "Harita": [
+     "39x39 gate|[object SVGAnimatedString]|g \"Vahran Ovası\""
+    ],
+    "Yetenek": [
+     "45x39 ytSel|yt-n lock   pas|BUTTON \"10\"",
+     "45x39 ytSel|yt-n lock   |BUTTON \"15\""
+    ],
+    "VS": [
+     "44x40 vsAuto|btn vs2-b2 |BUTTON \"Oto\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 4,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_tr_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "MeydanD": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Karakter6\""
+    ],
+    "MeydanM": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Karakter6\""
+    ],
+    "MeydanS": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Karakter6\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 3,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_en_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_en_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "Harita": [
+     "39x39 gate|[object SVGAnimatedString]|g \"Vahran Plain\""
+    ],
+    "Yetenek": [
+     "45x39 ytSel|yt-n lock   pas|BUTTON \"10\"",
+     "45x39 ytSel|yt-n lock   |BUTTON \"15\""
+    ],
+    "VS": [
+     "50x40 vsAuto|btn vs2-b2 |BUTTON \"Auto\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 4,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_en_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "MeydanD": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Character6\""
+    ],
+    "MeydanM": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Character6\""
+    ],
+    "MeydanS": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Character6\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 3,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_tr_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_tr_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "Harita": [
+     "39x39 gate|[object SVGAnimatedString]|g \"Vahran Ovası\""
+    ],
+    "Yetenek": [
+     "45x39 ytSel|yt-n lock   pas|BUTTON \"10\"",
+     "45x39 ytSel|yt-n lock   |BUTTON \"15\""
+    ],
+    "VS": [
+     "44x40 vsAuto|btn vs2-b2 |BUTTON \"Oto\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 4,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_tr_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "MeydanD": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Karakter6\""
+    ],
+    "MeydanM": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Karakter6\""
+    ],
+    "MeydanS": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Karakter6\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 3,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_en_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_en_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "Harita": [
+     "39x39 gate|[object SVGAnimatedString]|g \"Vahran Plain\""
+    ],
+    "Yetenek": [
+     "45x39 ytSel|yt-n lock   pas|BUTTON \"10\"",
+     "45x39 ytSel|yt-n lock   |BUTTON \"15\""
+    ],
+    "VS": [
+     "50x40 vsAuto|btn vs2-b2 |BUTTON \"Auto\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 4,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_en_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {
+    "MeydanD": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Character6\""
+    ],
+    "MeydanM": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Character6\""
+    ],
+    "MeydanS": [
+     "41x81 party|s2-m s2-m-karakter|BUTTON \"Character6\""
+    ]
+   },
+   "hata": [],
+   "dokunmaIhlalEkran": 3,
+   "dokunmaIhlalToplam": 3,
+   "hataSayisi": 0
+  }
+ ]
+}

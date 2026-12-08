@@ -12,11 +12,11 @@ const hata = m => { console.error('PARTİ HATASI: ' + m); process.exit(1); };
 if (!fs.existsSync(path.join(CIK, 'kimlik.json'))) hata(`${CIK}: yapıt çıktısı yok (önce node tools/yapit/uret.mjs)`);
 for (const f of fs.readdirSync(CIK)) if (/^parti_\d+\.json$/.test(f)) fs.rmSync(path.join(CIK, f));
 const tum = []; const gez = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez(r); else tum.push(r); } };
-gez(''); tum.sort();
+gez(''); tum.sort(); { const i = tum.indexOf('kimlik.json'); if (i >= 0) tum.splice(i, 1); } // yerel işaretçi, yayımlanmaz
 const buyuk = []; const boy = Object.fromEntries(tum.map(r => { const n = fs.statSync(path.join(CIK, r)).size; if (n > DOSYA_SINIR) buyuk.push([r, n]); return [r, n]; }));
 if (buyuk.length) hata('32 MiB\'ı aşan dosya: ' + JSON.stringify(buyuk));
 if (tum.length > SURUM_SINIR) hata(`dosya sayısı ${tum.length} > ${SURUM_SINIR}`);
-const ONCE = ['index.html', 'MANIFEST_SHA256.json', 'kimlik.json', 'yapit/ortam.js'];
+const ONCE = ['index.html', 'MANIFEST_SHA256.json'];
 const sira = [...ONCE.filter(r => boy[r] != null), ...tum.filter(r => !ONCE.includes(r))];
 const partiler = []; let cur = null;
 for (const r of sira) {

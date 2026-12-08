@@ -23,7 +23,7 @@ const H = [], B = {}; const hata = m => H.push(m);
 const man = JSON.parse(fs.readFileSync(path.join(CIK, 'MANIFEST_SHA256.json'), 'utf8'));
 const tum = []; const gez = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez(r); else tum.push(r); } };
 gez(''); tum.sort();
-const yayin = tum.filter(r => !/^parti_\d+\.json$/.test(r)); // parti listeleri yayımlanmaz
+const yayin = tum.filter(r => !/^parti_\d+\.json$/.test(r) && r !== 'kimlik.json'); // parti listeleri ve kimlik.json işaretçisi yayımlanmaz
 let bayt = 0, enBuyuk = ['', 0];
 for (const r of yayin) {
   const b = fs.readFileSync(path.join(CIK, r)); bayt += b.length; if (b.length > enBuyuk[1]) enBuyuk = [r, b.length];
@@ -58,9 +58,12 @@ for (const r of yayin) if (!gorulen.has(r)) hata('hiçbir partide değil: ' + r)
 // ---- 3) index.html ----
 const html = fs.readFileSync(path.join(CIK, 'index.html'), 'utf8');
 if (!/^<!doctype html>/i.test(html)) hata('index.html <!DOCTYPE html> ile başlamıyor');
-const iOrtam = html.indexOf('<script src="yapit/ortam.js"></script>'), iIlkBetik = html.search(/<script(?![^>]*yapit\/ortam\.js)/);
-if (iOrtam < 0 || iOrtam > iIlkBetik) hata('yapit/ortam.js ilk betik değil');
-if (/serviceWorker|sw\.js/.test(html)) hata('index.html servis çalışanı içeriyor');
+const iOrtam = html.indexOf('<script data-yapit="ortam">'), iIlkBetik = html.search(/<script(?![^>]*data-yapit="ortam")/);
+if (iOrtam < 0 || iOrtam > iIlkBetik) hata('satır içi ortam betiği ilk betik değil');
+if (/<script src="yapit\/ortam\.js"/.test(html)) hata('eski ortam.js bağlantısı kaldı');
+const htmlOrtamsiz = html.replace(/<script data-yapit="ortam">[\s\S]*?<\/script>/, ''); // ortam bloğu yalnız bilgi metninde sw.js adını anar
+if (/serviceWorker|sw\.js/.test(htmlOrtamsiz)) hata('index.html servis çalışanı içeriyor');
+if (/navigator\.serviceWorker|\.register\(/.test(html)) hata('index.html servis çalışanı kaydı içeriyor');
 if (html.includes('data:text/javascript')) hata('index.html data: modülü içeriyor');
 if (/DD_LOCAL\s*=\s*true/.test(html) !== true) hata('index.html yerel kip sabiti (window.DD_LOCAL = true) yok');
 const im = JSON.parse(html.slice(html.indexOf('<script type="importmap">') + 25, html.indexOf('</script>', html.indexOf('<script type="importmap">'))));

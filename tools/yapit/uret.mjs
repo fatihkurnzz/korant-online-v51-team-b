@@ -1,7 +1,9 @@
 // Yapıt (Claude Artifact) derlemesi üreticisi — docs/fable/YAPIT_DERLEMESI.md.
 // Kullanım: node tools/yapit/uret.mjs [oyun-son] [çıktı=yapit_cikti]
 // Girdi: ana yayın kümesi (tools/paket/yayin.mjs = oyun-son − _tasarim − kaynak_yalniz; paketler taze olmalı: test/statik/paket_taze.mjs).
-// Çıktı (git'e girmez, .gitignore): yapit_cikti/ = index.html + göreli dosyalar + yapit/ortam.js + MANIFEST_SHA256.json + kimlik.json.
+// Çıktı (git'e girmez, .gitignore): yapit_cikti/ = index.html (ortam betiği satır içi gömülü) + göreli dosyalar + MANIFEST_SHA256.json;
+//   kimlik.json yalnız yerel işaretçidir (yayımlanmaz, manifestte yok; aynı kimlik MANIFEST_SHA256.json içinde). 08.12: yayın kümesi 498'e
+//   çıkınca yapıt 513 dosyaya ulaştı (> 511); ortam betiği index.html'e gömüldü ve kimlik.json yayından çıkarıldı (−2 dosya).
 // Ana yayından farklar (YALNIZ çıktıda; oyun-son'a dokunulmaz, bayt bayt aynı kalır):
 //   1) index.html: servis çalışanı kayıt bloğu çıkar; <head> başına yapit/ortam.js (derleme sabiti, güvenli depo, kimlik, panel);
 //      import haritasındaki data:text/javascript köprü modülleri js/yk/<ad>.js dosyalarına (script-src data: izni gerekmesin).
@@ -80,7 +82,8 @@ if (html.includes('data:text/javascript')) hata('index.html: data: modül kaldı
 // ortam betiği: ilk <meta charset> sonrasına (bütün satır içi betiklerden ve modüllerden önce)
 const ms = html.indexOf('<meta charset'); const msSon = html.indexOf('>', ms) + 1;
 if (ms < 0 || ms > 400) hata('index.html: başta <meta charset> yok');
-html = html.slice(0, msSon) + '<script src="yapit/ortam.js"></script>' + html.slice(msSon);
+const ORTAM_YER = '<script data-yapit="ortam">/*__YAPIT_ORTAM__*/</script>';
+html = html.slice(0, msSon) + ORTAM_YER + html.slice(msSon);
 
 // 4) Dosyaları yaz
 const islenen = new Map([['index.html', html]]);
@@ -100,7 +103,10 @@ for (const k of kopru) { const s = fs.readFileSync(path.join(CIK, k.dosya), 'utf
 const veri = { kimlik, sinif: VERI.SINIF, ozellikler: VERI.OZELLIKLER, pencere_notlari: VERI.PENCERE_NOTLARI, haric: VERI.HARIC, farklar: VERI.FARKLAR, farklar_en: VERI.FARKLAR_EN || null };
 const ortamKaynak = fs.readFileSync(path.join(ARAC, 'ortam.js'), 'utf8');
 if (!ortamKaynak.includes('/*__YAPIT_VERI__*/ null')) hata('ortam.js yer tutucusu yok');
-yaz('yapit/ortam.js', ortamKaynak.replace('/*__YAPIT_VERI__*/ null', JSON.stringify(veri)));
+const ortamMetin = ortamKaynak.replace('/*__YAPIT_VERI__*/ null', JSON.stringify(veri).replace(/</g, '\\u003c'));
+if (/<\/script/i.test(ortamMetin)) hata('ortam betiği satır içine gömülemez (</script> içeriyor)');
+{ const ih = fs.readFileSync(path.join(CIK, 'index.html'), 'utf8'); if (ih.split(ORTAM_YER).length !== 2) hata('index.html ortam yer tutucusu bulunamadı');
+  yaz('index.html', ih.replace(ORTAM_YER, () => '<script data-yapit="ortam">' + ortamMetin + '</script>')); }
 
 // 5b) Uzantı uyarlaması (H-4; eski tools/yapit/uzanti_uyarla.py'nin yerine, manifestten ÖNCE): Yapıt sunucusu .m4a ve .bin sunmaz.
 //     *.m4a → *.mp4 (aynı AAC/MP4 kabı), *.bin → *.wasm (ikili görsel/efekt paketleri); içerik bayt bayt aynı, yalnız ad. Metin dosyalarındaki
@@ -112,12 +118,12 @@ if (process.env.YAPIT_UZANTI !== '0') {
   for (const r of hepsi) { if (!/\.(js|html|css|json)$/.test(r) || /^parti_\d+\.json$/.test(r)) continue; const d = path.join(CIK, r), a = fs.readFileSync(d, 'utf8'); const b = a.replace(/\.m4a\b/g, '.mp4').replace(/\.bin(?=["'`?\\)])/g, '.wasm'); if (a !== b) { fs.writeFileSync(d, b); uz.metin++; } }
 }
 
-// 6) Kimlik + manifest (manifest kendisini içermez; kimlik.json dahil)
+// 6) Kimlik + manifest (manifest kendisini içermez; kimlik.json yerel işaretçidir, manifestte ve yayında yok)
 yaz('kimlik.json', JSON.stringify({ ...kimlik, uretici: 'tools/yapit/uret.mjs', kaynak_kume: 'tools/paket/yayin.mjs liste (sw.js hariç)', kopru_moduller: kopru, sorgu: say, uzanti_uyarlama: uz }, null, 1) + '\n');
 const tum = []; const gez = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez(r); else tum.push(r); } };
 gez(''); tum.sort();
 const dosyalar = {}; let bayt = 0;
-for (const r of tum) { if (r === 'MANIFEST_SHA256.json' || /^parti_\d+\.json$/.test(r)) continue; const b = fs.readFileSync(path.join(CIK, r)); dosyalar[r] = { sha256: sha(b), boyut: b.length }; bayt += b.length; }
+for (const r of tum) { if (r === 'MANIFEST_SHA256.json' || r === 'kimlik.json' || /^parti_\d+\.json$/.test(r)) continue; const b = fs.readFileSync(path.join(CIK, r)); dosyalar[r] = { sha256: sha(b), boyut: b.length }; bayt += b.length; }
 const n = Object.keys(dosyalar).length + 1; // + manifestin kendisi
 const manifest = { aciklama: 'Korant Online yapıt derlemesi: yol → sha256, boyut. Bu dosyanın kendisi listede yok; özeti oyun içi "Bu derleme hakkında" panelinde tarayıcıda hesaplanır.', kimlik, toplam: { dosya: n, bayt_manifest_haric: bayt }, dosyalar };
 yaz('MANIFEST_SHA256.json', JSON.stringify(manifest, null, 1) + '\n');

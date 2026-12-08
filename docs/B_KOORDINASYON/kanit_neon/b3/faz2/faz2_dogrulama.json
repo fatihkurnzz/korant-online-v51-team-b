@@ -1,0 +1,233 @@
+{
+ "tarih": "2026-12-08T20:32:40.212Z",
+ "sonuc": [
+  {
+   "ad": "sancak K-12 sohbet/arkadaş var, sahte bot iletisi yok",
+   "gecti": true,
+   "ayrinti": {
+    "sohbet": true,
+    "ark": true,
+    "botIleti": 0,
+    "botDM": 0
+   }
+  },
+  {
+   "ad": "sancak P7A-AL sayaç aktif, erken AL yok",
+   "gecti": true,
+   "ayrinti": {
+    "onl": "3:13",
+    "onl2": "3:11",
+    "alDugme": 0,
+    "sayac": [
+     "3:10"
+    ]
+   }
+  },
+  {
+   "ad": "sancak E-ENERJI TR Rehber 120",
+   "gecti": true,
+   "ayrinti": {
+    "tr120": true
+   }
+  },
+  {
+   "ad": "sancak O-12 zafer ezgisi çalar, üsse dönüşte söner",
+   "gecti": true,
+   "ayrinti": {
+    "vs": true,
+    "sonuc": {
+     "sahne": "amb.battle,amb.wx.fog",
+     "etkin": [
+      "ui.ach",
+      "bt.victory"
+     ],
+     "son": [
+      "hero.hit",
+      "mob.attack",
+      "hit.dagger",
+      "hero.hit",
+      "swing.sword",
+      "hit.sword",
+      "mob.death",
+      "mob.attack",
+      "hit.dagger",
+      "hero.hit",
+      "swing.sword",
+      "hit.sword",
+      "mob.death",
+      "bt.wave",
+      "bt.special",
+      "mob.attack",
+      "hit.dagger",
+      "hero.hit",
+      "bt.special",
+      "mob.attack"
+     ],
+     "zafer": true
+    },
+    "hub": true,
+    "sonra": {
+     "sahne": "amb.sancak.night,amb.portal,amb.wx.fog,mus.v51.m01_elentha_baskent",
+     "etkin": [
+      "ui.ach"
+     ]
+    },
+    "caldi": true,
+    "sondu": true
+   }
+  },
+  {
+   "ad": "sancak TR 880x406 JS hatası yok",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "sancak Karakter 667x375 olce=0",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "sancak KaderCarki 667x375 olce=0",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "sancak EN 880x406 HUD Türkçe kalıntı yok (özel adlar hariç incelenir)",
+   "gecti": true,
+   "ayrinti": {
+    "turkceHarfliDizgi": []
+   }
+  },
+  {
+   "ad": "sancak E-ENERJI EN Rehber 120",
+   "gecti": true,
+   "ayrinti": {
+    "en120": true
+   }
+  },
+  {
+   "ad": "sancak EN JS hatası yok",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "ocak K-12 sohbet/arkadaş var, sahte bot iletisi yok",
+   "gecti": true,
+   "ayrinti": {
+    "sohbet": true,
+    "ark": true,
+    "botIleti": 0,
+    "botDM": 0
+   }
+  },
+  {
+   "ad": "ocak P7A-AL sayaç aktif, erken AL yok",
+   "gecti": true,
+   "ayrinti": {
+    "onl": "3:13",
+    "onl2": "3:11",
+    "alDugme": 0,
+    "sayac": [
+     "3:10"
+    ]
+   }
+  },
+  {
+   "ad": "ocak E-ENERJI TR Rehber 120",
+   "gecti": true,
+   "ayrinti": {
+    "tr120": true
+   }
+  },
+  {
+   "ad": "ocak O-12 zafer ezgisi çalar, üsse dönüşte söner",
+   "gecti": true,
+   "ayrinti": {
+    "vs": true,
+    "sonuc": {
+     "sahne": "amb.battle,amb.wx.fog",
+     "etkin": [
+      "ui.ach",
+      "bt.victory"
+     ],
+     "son": [
+      "hit.dagger",
+      "hero.hit",
+      "swing.sword",
+      "hit.sword",
+      "mob.death",
+      "mob.attack",
+      "hit.dagger",
+      "hero.hit",
+      "swing.sword",
+      "hit.sword",
+      "mob.death",
+      "bt.wave",
+      "bt.special",
+      "mob.attack",
+      "hit.dagger",
+      "hero.hit",
+      "bt.special",
+      "mob.attack",
+      "hit.dagger",
+      "hero.hit"
+     ],
+     "zafer": true
+    },
+    "hub": true,
+    "sonra": {
+     "sahne": "amb.ocak.night,amb.portal,amb.wx.fog,mus.v51.m02_kragmir_baskent",
+     "etkin": [
+      "ui.ach"
+     ]
+    },
+    "caldi": true,
+    "sondu": true
+   }
+  },
+  {
+   "ad": "ocak TR 880x406 JS hatası yok",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "ocak Karakter 667x375 olce=0",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "ocak KaderCarki 667x375 olce=0",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "ocak EN 880x406 HUD Türkçe kalıntı yok (özel adlar hariç incelenir)",
+   "gecti": true,
+   "ayrinti": {
+    "turkceHarfliDizgi": []
+   }
+  },
+  {
+   "ad": "ocak E-ENERJI EN Rehber 120",
+   "gecti": true,
+   "ayrinti": {
+    "en120": true
+   }
+  },
+  {
+   "ad": "ocak EN JS hatası yok",
+   "gecti": true,
+   "ayrinti": []
+  },
+  {
+   "ad": "P7A-LOCAL çıkışta /api/auth/logout isteği yok, menüde çıkış gizli",
+   "gecti": true,
+   "ayrinti": {
+    "giris": true,
+    "logoutIstegi": 0,
+    "apiIstek": 0,
+    "menudeCikisGorunur": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+### node test/birim/cevrimici_odul.mjs | RC=0
+cevrimici_odul: 6 test GECTI
+### node test/birim/b2_ekonomi_koruma.mjs | RC=0
+GECTI baskın: hamlesiz kapanış reddedilir, Köz yazılmaz (AFK/eksik katılım)
+GECTI Örs: Közsüz yükseltme, +5 güvenli, +6↑ Muskasız tek kademe düşüş, Muska düşüşü önler, ≤+5 Muska boşa harcanmaz
+b2_ekonomi_koruma: 4 test GECTI
+### node test/uyum/replay_kayit.mjs | RC=0
+ "hata": [],
+ "hata_sayisi": 0
+}
+### node test/birim/en_tamamlama.mjs | RC=0
+{"ok":662,"bad":0,"npc":112,"npcTekil":105,"yukleme":29,"altyazi":36}
+### node test/dil/en_kaynak.mjs oyun-son | RC=0
+{"toplamParca":7961,"turkceKalan":116,"kapsamDisi":116,"kapsamDisiGerekce":{"ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)":27,"geliştirici konsol iletisi (ekranda görünmez)":10,"başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)":23,"t
+### node test/dil/yetenek_en.mjs oyun-son --kontrol | RC=0
+{"yetenek":203,"aciklama":186,"eskiSatir":186,"yazildi":false}
+### node test/icerik/en_anahtar.mjs oyun-son | RC=0
+{"betik":"en_anahtar","rapor":{"en-content":{"anahtar":2481,"bayat":827,"buDegisiklikleBayatlayan":0},"en-ui":{"anahtar":3720,"bayat":533,"buDegisiklikleBayatlayan":0}}}
+### node test/ses/ses_baglanti.mjs oyun-son /tmp/claude-0/s/333146627877/scratchpad/f2/sb | RC=0
+baglanti.json yazıldı: {"muzik":18,"muzik_dongu":14,"muzik_kisa":4,"amb":22,"sfx":48,"npc":36,"npc_metin":36} {"sfx_esleme_hedef_yok":[],"amb_esleme_hedef_yok":[],"tek_muzik_hedef_yok":[],"sfx_baglantisiz":["sfx_ayak_su","sfx_ayak_tahta","sfx_ayak_tas","sfx_ayak_toprak"],"amb_baglantisiz":[],"muzi
+### node test/birim/ses_denetim.mjs oyun-son /tmp/claude-0/s/333146627877/scratchpad/f2/sd | RC=0
+1053 geçti, 0 kaldı
+### node test/birim/v51_ses.mjs | RC=0
+kapali GECTI amb.sancak.day,amb.portal,mus.tema amb.battle,mus.battle
+aac GECTI amb.sancak.day,amb.portal,mus.v51.m01_elentha_baskent amb.battle,mus.v51.m05_pve_farm
+301 geçti, 0 kaldı
+### node test/statik/paket_taze.mjs | RC=0
+ },
+ "hata": []
+}
+### node test/statik/dosya_siniri.mjs | RC=0
+ },
+ "hata": []
+}
+### env NODE_OPTIONS=--experimental-vm-modules node test/statik/importlar.mjs | RC=0
+{"modul":276,"hata":0}
+### node test/statik/referans.mjs | RC=0
+yok       fonts/OFL-SourceSerif4.txt 
+yok       fonts/OFL.txt 
+EKSIK shared/minidizi.js video/bolum-*.mp4

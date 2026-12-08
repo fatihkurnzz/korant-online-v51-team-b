@@ -224,220 +224,285 @@
     },
     {
       "id": 21,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/index.html",
         "tools/paket/durum.json",
         "test/statik/dosya_siniri.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "dosya_siniri.mjs (498<=511) gecti; tools/yapit/{uret,partiler,dogrula --tarayici} Claude Fable tarafindan kosulacak."
+      "note": "dosya_siniri.mjs (498<=511) gecti; tools/yapit/{uret,partiler,dogrula --tarayici} Claude Fable tarafindan kosulacak. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 22,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/index.html",
         "tools/paket/durum.json",
         "test/statik/paket_taze.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "paketle.mjs ve paket_taze.mjs (gecti:true) ile govde ayrildi; tools/yapit/{uret,partiler,dogrula --tarayici} kaldi."
+      "note": "paketle.mjs ve paket_taze.mjs (gecti:true) ile govde ayrildi; tools/yapit/{uret,partiler,dogrula --tarayici} kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 23,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "tools/paket/durum.json",
         "test/statik/paket_taze.mjs",
         "test/statik/importlar.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "paket_taze.mjs (gecti:true, 295 girdi) gecti; yapit sandbox dogrulamasi (dogrula.mjs --tarayici) kaldi."
+      "note": "paket_taze.mjs (gecti:true, 295 girdi) gecti; yapit sandbox dogrulamasi (dogrula.mjs --tarayici) kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 24,
-      "status": "ACIK",
+      "status": "BLOCKED",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/yapit/SHA256SUMS.txt"
       ],
-      "source_sha": null,
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "K1: Claude Fable tools/yapit/* sonrasi canli ozel Artifact yetkisini dener; erisim yoksa BLOCKED + serhli rapor."
+      "note": "K1 serhli BLOCKED: yapit 511 dosya statik+tarayici 7/7 GECTI; canli Artifact yayini bu oturumda yapilamiyor (yayin araci 511 ikili dosyanin tek tek okunmasini sart kosuyor). Paket+SHA256SUMS+talimat hazir."
     },
     {
       "id": 25,
-      "status": "ACIK",
+      "status": "BLOCKED",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/yapit/SHA256SUMS.txt"
       ],
-      "source_sha": null,
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "K1: Claude Fable canli/sandbox erisimini dener; erisim yoksa BLOCKED + serhli rapor."
+      "note": "K1 serhli BLOCKED: yapit 511 dosya statik+tarayici 7/7 GECTI; canli Artifact yayini bu oturumda yapilamiyor (yayin araci 511 ikili dosyanin tek tek okunmasini sart kosuyor). Paket+SHA256SUMS+talimat hazir."
     },
     {
       "id": 26,
-      "status": "ACIK",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md",
+        "docs/fable/YAPIT_DERLEMESI.md",
+        "docs/fable/kanit/yapit/dogrulama_statik.json",
+        "docs/fable/kanit/yapit/dogrulama_tarayici.json"
       ],
-      "source_sha": null,
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "Claude Fable erken yapit paketleme ve K1 kontrolu sonrasi docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md uretir."
+      "note": "Erken yapit 511 dosya, 6 ZIP <=27.098.505 B, manifest da304092..., tarayici 7/7."
     },
     {
       "id": 27,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/shared/metaops.js",
         "oyun-son/js/ui-cevrimici.js",
         "test/birim/cevrimici_odul.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "shared/metaops.js + js/ui-cevrimici.js + test/birim/cevrimici_odul.mjs (6 test GECTI); tam Faz 2 canli Playwright cikti JSON tamamlama kaldi."
+      "note": "shared/metaops.js + js/ui-cevrimici.js + test/birim/cevrimici_odul.mjs (6 test GECTI); tam Faz 2 canli Playwright cikti JSON tamamlama kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 28,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/shared/metaops.js",
         "oyun-son/js/ui-cevrimici.js",
         "test/birim/cevrimici_odul.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "shared/metaops.js + js/ui-cevrimici.js + test/birim/cevrimici_odul.mjs (6 test GECTI); tam Faz 2 canli Playwright cikti JSON tamamlama kaldi."
+      "note": "shared/metaops.js + js/ui-cevrimici.js + test/birim/cevrimici_odul.mjs (6 test GECTI); tam Faz 2 canli Playwright cikti JSON tamamlama kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 29,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/js/api.js",
         "oyun-son/index.html",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "oyun-son/js/api.js (!LOCAL koruma) uygulandi ve paketlendi; kaynak.html?local=1 canli Playwright dogrulamasi kaldi."
+      "note": "oyun-son/js/api.js (!LOCAL koruma) uygulandi ve paketlendi; kaynak.html?local=1 canli Playwright dogrulamasi kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 30,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/shared/content.js",
         "test/birim/b2_ekonomi_koruma.mjs",
         "test/uyum/replay_kayit.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "shared/content.js (levelUpBonus:120), b2_ekonomi_koruma (4 GECTI), replay_kayit (1024/1024); EN canli Playwright kapanisi kaldi."
+      "note": "shared/content.js (levelUpBonus:120), b2_ekonomi_koruma (4 GECTI), replay_kayit (1024/1024); EN canli Playwright kapanisi kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 31,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/shared/content.js",
         "oyun-son/js/i18n/en-ui.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "en-ui.js:337 (120 enerji) guncellendi; TR Rehber +120 ara kosuda goruldu, EN Rehber canli Playwright kontrolu kaldi."
+      "note": "en-ui.js:337 (120 enerji) guncellendi; TR Rehber +120 ara kosuda goruldu, EN Rehber canli Playwright kontrolu kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 32,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/index.html",
-        "oyun-son/js/pk-oyun-40657a32b0.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "oyun-son/js/pk-oyun-20ecb1d468.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "Faz 1 P35/B3 gecmisti; rebuilt pk-oyun-40657a32b0 ile tam Faz 2 JSON kaniti + Tur 17 tekrari kaldi."
+      "note": "Faz 1 P35/B3 gecmisti; rebuilt pk-oyun-40657a32b0 ile tam Faz 2 JSON kaniti + Tur 17 tekrari kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 33,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/index.html",
-        "oyun-son/js/pk-oyun-40657a32b0.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "oyun-son/js/pk-oyun-20ecb1d468.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "Faz 1 P35/B3 gecmisti; rebuilt pk-oyun-40657a32b0 ile tam Faz 2 JSON kaniti + Tur 17 tekrari kaldi."
+      "note": "Faz 1 P35/B3 gecmisti; rebuilt pk-oyun-40657a32b0 ile tam Faz 2 JSON kaniti + Tur 17 tekrari kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 34,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/shared/world.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "oyun-son/shared/world.js bot DM/cevaplari kaldirildi (Opus bots.js korunuyor); tam Faz 2 JSON kaniti kaldi."
+      "note": "oyun-son/shared/world.js bot DM/cevaplari kaldirildi (Opus bots.js korunuyor); tam Faz 2 JSON kaniti kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 35,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/shared/world.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "oyun-son/shared/world.js gercek sohbet korundu, sahte bot yayini kaldirildi; tam Faz 2 JSON kaniti kaldi."
+      "note": "oyun-son/shared/world.js gercek sohbet korundu, sahte bot yayini kaldirildi; tam Faz 2 JSON kaniti kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 36,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/js/i18n/en-ui.js",
         "test/birim/en_tamamlama.mjs",
         "test/dil/en_kaynak.mjs",
         "test/dil/yetenek_en.mjs",
         "test/icerik/en_anahtar.mjs",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "4 EN testi (en_tamamlama, en_kaynak, yetenek_en --kontrol, en_anahtar) 0 hata gecti; canli EN HUD + Tur 17 EN tekrari kaldi."
+      "note": "4 EN testi (en_tamamlama, en_kaynak, yetenek_en --kontrol, en_anahtar) 0 hata gecti; canli EN HUD + Tur 17 EN tekrari kaldi. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 37,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/js/ui-ses.js",
         "oyun-son/js/ui-battle.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "ui-ses.js + ui-battle.js O-12 kodu yazildi ve paketlendi; canli stage 1-1->vsStart tarayici adimi zaman asimi nedeniyle Claude Fable tarafindan tamamlanacak."
+      "note": "ui-ses.js + ui-battle.js O-12 kodu yazildi ve paketlendi; canli stage 1-1->vsStart tarayici adimi zaman asimi nedeniyle Claude Fable tarafindan tamamlanacak. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 38,
-      "status": "DEVAM",
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
       "evidence": [
         "oyun-son/js/ui-ses.js",
         "oyun-son/js/sfx.js",
-        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md"
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/faz2_dogrulama.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/tur17_sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/faz2/node_kapilari.txt"
       ],
-      "source_sha": "parent:0335b17 (Faz 2 ara checkpoint)",
+      "source_sha": "team-b/batu-devam Faz 2 kapanis (parent a00c7c4)",
       "independent_acceptance": false,
-      "note": "ui-ses.js fade-out ve music ikamesi yazildi; canli result->hub tarayici ses dogrulamasi Claude Fable tarafindan tamamlanacak."
+      "note": "ui-ses.js fade-out ve music ikamesi yazildi; canli result->hub tarayici ses dogrulamasi Claude Fable tarafindan tamamlanacak. | 08.12 Claude Opus 5.5: canli Playwright 21/21, Tur17 12/12 JS hata 0, Node 14/14 RC=0 (gelistirici dogrulamasi)."
     },
     {
       "id": 39,
@@ -956,15 +1021,14 @@
     "prompt_file": "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
   },
   "handover_checkpoint": {
-    "phase": "Faz 2 Ara Checkpoint (WIP)",
-    "parent_sha": "0335b17",
-    "baseline_sha": "40a059d",
+    "phase": "Faz 2 KAPANDI (Claude Opus 5.5)",
+    "parent_sha": "a00c7c4",
     "verified_remote_tips": {
       "team-b/gpt-koz-rev04": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa",
-      "claude/opus-55-developer-prep-5qkdws": "b2d087617ea76a51383a49e160f6f19dd9bdeff7 (T1 in_progress; KORUNDU)"
+      "claude/opus-55-developer-prep-5qkdws": "e012b4a (T2 59/108 kayit noktasinda durduruldu — TAMAMLANMADI; merge yok)"
     },
-    "next_actor": "Claude Fable",
-    "next_step": "Faz 2 canli Playwright (O-12 + EN + P7A-LOCAL) + Tur 17 tekrari + tools/yapit/{uret,partiler,dogrula --tarayici} -> Faz 3 (GPT REV04 + Opus tamamlanmis teslim + B2) -> Faz 4 (P7-A) -> Faz 5 (B4 bos VM) -> Faz 6 (B5 + ses/yapit) -> Faz 7 (B6-Ara/P7 donma; P8 oncesi DUR)",
+    "next_actor": "Claude Opus 5.5 (Faz 3-7) -> Fable",
+    "next_step": "Faz 3 GPT rev04 deneme birlesimi + B2 -> Faz 4 P7-A PG16 -> Faz 5 B4 -> Faz 6 B5 -> Faz 7 B6-Ara/P7 dondurma; P8 oncesi DUR",
     "independent_acceptance": false
   }
 }

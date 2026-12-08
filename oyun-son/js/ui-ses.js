@@ -11,7 +11,7 @@ import { S, onState, taps, onLock } from './api.js';
 import './ui-hub.js'; // ACT.building tanımlandıktan sonra sarılır
 import { phaseNow, weatherNow } from './daylight.js';
 import { icmTur } from './ic-mekan.js'; // P33: iç mekân ortam sesi (GPT ses bağlamları)
-import { initAudio, play, stop, hold, setLoops, mute, isMuted, onAudio, getAudio, preloadFiles, fileStats , setIndoorAudio } from './audio.js';
+import { initAudio, play, stop, hold, setLoops, mute, isMuted, onAudio, getAudio, preloadFiles, fileStats , setIndoorAudio, audioState } from './audio.js';
 import { sonrakindenSonra } from './yukleme-sira.js';
 import { SFX, tapSound, buildingSound, actionSounds, anvilSounds, errorSound, sceneLoops, ANVIL_TENSION_MS, setRace, PATCHES } from './sfx.js';
 const SONUC_EZGI = ['bt.victory', 'bt.defeat', 'ui.levelup'].map(n => PATCHES[n]?.file).filter(Boolean);
@@ -205,5 +205,5 @@ ACT.sesToggle = () => { mute(!isMuted()); if (!isMuted()) play('ui.toggle'); };
 onAudio(() => { for (const b of document.querySelectorAll('.sesbtn')) { b.classList.toggle('off', isMuted()); b.title = sesLabel(); b.setAttribute('aria-label', sesLabel()); b.innerHTML = SPK(!isMuted()); } });
 
 // Hata ayıklama ve otomatik denemeler için (kural içermez)
-window.DD_AUDIO = { getAudio, scene: () => sceneKey, files: fileStats };
+window.DD_AUDIO = { getAudio, scene: () => sceneKey, files: fileStats, state: audioState };
 import('./npc-ses.js').catch(() => { }); // V51: NPC replikleri (ses kancaları kurulduktan sonra)

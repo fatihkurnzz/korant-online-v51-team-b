@@ -1,33 +1,37 @@
 {
- "dosya": 505,
- "bayt": 141303890,
- "MiB": 134.76,
+ "dosya": 511,
+ "bayt": 145499194,
+ "MiB": 138.76,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "2ef749f56e7c640c49aae8d453145019ce5387a1b591d5ccf27c838b4847c57d",
+ "manifest_sha256": "da3040928480e16610c3c8532bccdf62f437899ee9943af226ccc15afa37789a",
  "kimlik": {
   "tur": "Yapıt derlemesi",
-  "surum": "V51 · motor 92",
-  "commit": "cb5b8f1",
-  "commit_tam": "cb5b8f145672c49fc30d52cde673d8387a8df81c",
-  "kaynak_sha256": "c21e2dc809c92d0fefa8339fe8f5ce1869f1b3ea5bdc4daef7da5fb7dfd34f33",
-  "kaynak_kisa": "c21e2dc809c9",
-  "kaynak_dosya": 491
+  "surum": "V51 · motor 93",
+  "commit": "a00c7c4+değişik",
+  "commit_tam": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef (işlenmemiş değişiklik var)",
+  "kaynak_sha256": "1514df24da3c65eb8cb875c8020f74054d5f6f0014dfe4e2a504ed93c7aff932",
+  "kaynak_kisa": "1514df24da3c",
+  "kaynak_dosya": 498
  },
  "tur": {
   "json": {
-   "dosya": 6,
+   "dosya": 5,
    "MiB": 4.9
   },
   "mp3": {
-   "dosya": 4,
-   "MiB": 5.11
+   "dosya": 2,
+   "MiB": 2.97
   },
   "ogg": {
-   "dosya": 47,
-   "MiB": 19.54
+   "dosya": 45,
+   "MiB": 18.46
+  },
+  "txt": {
+   "dosya": 3,
+   "MiB": 0.01
   },
   "mp4": {
    "dosya": 43,
@@ -35,27 +39,23 @@
   },
   "css": {
    "dosya": 3,
-   "MiB": 1.82
-  },
-  "txt": {
-   "dosya": 1,
-   "MiB": 0.01
+   "MiB": 2.85
   },
   "woff2": {
    "dosya": 10,
-   "MiB": 0.19
+   "MiB": 0.16
   },
   "png": {
    "dosya": 15,
    "MiB": 0.21
   },
   "wasm": {
-   "dosya": 23,
-   "MiB": 6.29
+   "dosya": 32,
+   "MiB": 11.8
   },
   "webp": {
    "dosya": 271,
-   "MiB": 18.55
+   "MiB": 19.23
   },
   "jpg": {
    "dosya": 1,
@@ -63,40 +63,42 @@
   },
   "html": {
    "dosya": 1,
-   "MiB": 0.02
+   "MiB": 0.05
   },
   "js": {
    "dosya": 80,
-   "MiB": 51.03
+   "MiB": 51.07
   }
  },
  "ses": {
-  "dosya": 94,
-  "tek_bicimli": []
+  "dosya": 91,
+  "tek_bicimli": [
+   "audio/v51/LICENSE-ACE-STEP-MIT.txt.txt"
+  ]
  },
  "partiler": [
   {
    "parti": "parti_1.json",
-   "dosya": 244,
-   "MiB": 59.9
+   "dosya": 250,
+   "MiB": 58.14
   },
   {
    "parti": "parti_2.json",
-   "dosya": 213,
-   "MiB": 58.1
+   "dosya": 208,
+   "MiB": 57.81
   },
   {
    "parti": "parti_3.json",
-   "dosya": 48,
-   "MiB": 16.75
+   "dosya": 53,
+   "MiB": 22.81
   }
  ],
  "import_haritasi": {
-  "giris": 230,
+  "giris": 235,
   "eksik": 0
  },
  "metin": {
-  "dosya": 90,
+  "dosya": 89,
   "surum_sorgusu": 0,
   "kok_mutlak": 0,
   "dis_adres": 0,
@@ -104,7 +106,7 @@
   "api_not": "/api/* yalnız sunucu arka ucunun (js/api.js remote) dizeleri; yerel kipte çağrılmaz (backend = local)"
  },
  "basvuru": {
-  "ana_yayin_dosya": 491,
+  "ana_yayin_dosya": 498,
   "eksik": 0,
   "bilincli_istisna": 1,
   "yapitta_olmayan_ana_yayin_dosyasi": [],
@@ -115,19 +117,18 @@
    "js/yk/js_combat.js",
    "js/yk/js_engine3d.js",
    "js/yk/js_i18n.js",
+   "js/yk/js_p35_fx.js",
    "js/yk/js_savas_birim2d.js",
    "js/yk/js_ses_v51_harita.js",
    "js/yk/js_ui_battle.js",
    "js/yk/js_ui_core.js",
    "js/yk/js_yaratik2d.js",
    "js/yk/shared_battle.js",
-   "js/yk/shared_hero.js",
-   "kimlik.json",
-   "yapit/ortam.js"
+   "js/yk/shared_hero.js"
   ]
  },
  "gizli": {
-  "taranan_metin": 91,
+  "taranan_metin": 92,
   "desen": [
    "özel anahtar",
    "AWS anahtarı",
@@ -148,10 +149,6 @@
   "zararsiz": [],
   "zararsiz_sayi": 0,
   "sunucu_dosyasi": 0
- },
- "yeniden_uretim": {
-  "ayni": true,
-  "fark": []
  },
  "hata": [],
  "gecti": true

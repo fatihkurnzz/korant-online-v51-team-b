@@ -1,5 +1,7 @@
 # Kaldığım Yer — Korant Online V51 (Neon → Claude Fable GitHub Devir Takibi)
 
+> **08.12.2026 — GÜNCEL (Claude Opus 5.5): Faz 2 KAPANDI.** Madde 21–23, 26–38 `KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR`; Madde 24–25 şerhli `BLOCKED` (canlı Artifact yayını bu oturumda yapılamıyor; paket+SHA256SUMS+talimat hazır). Canlı Playwright 21/21, Tur 17 12/12 (JS hatası 0), Node 14/14, yapıt 511 dosya statik+tarayıcı 7/7. Rapor: [`b3/FAZ2_URUN_DOGRULAMA_RAPOR.md`](./b3/FAZ2_URUN_DOGRULAMA_RAPOR.md), [`yapit/ERKEN_YAPIT_SERHLI_RAPOR.md`](./yapit/ERKEN_YAPIT_SERHLI_RAPOR.md). Yeni paket `pk-oyun-20ecb1d468.js`. Opus dalı `e012b4a` (T2 59/108'de durdu) TAMAMLANMADI → Opus birleşimi yok. Sıradaki: Faz 3 → Faz 7, P8 öncesi DUR. Genel UI kalite düzeltmeleri (Tur 17'deki 667/1280 dokunma alanları dahil) Fable'ındır.
+
 - **Etkin Dal:** `team-b/batu-devam` (`fatihkurnzz/korant-online-v51-team-b`)
 - **Son Kararlı Tamamlanan Faz:** Faz 0 (`40a059d`) + **Faz 1 (`0335b17` — Madde 1–20 `KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR`, `independent_acceptance: false`)**
 - **Güncel Aşama:** **Faz 2 Ara Checkpoint (WIP — Temiz P8 Adayı Değildir)** — kod, birim, EN, ses ve paketleme kapıları (`14` Node testi `RC=0`) geçti; canlı Playwright O-12/EN/P7A-LOCAL + Tur 17 tekrarı + erken `tools/yapit/*` doğrulaması **Claude Fable** tarafından tamamlanacak.

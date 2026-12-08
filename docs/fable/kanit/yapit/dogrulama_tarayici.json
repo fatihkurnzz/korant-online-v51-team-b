@@ -1,21 +1,21 @@
 {
  "kimlik": {
   "tur": "Yapıt derlemesi",
-  "surum": "V51 · motor 92",
-  "commit": "cb5b8f1",
-  "commit_tam": "cb5b8f145672c49fc30d52cde673d8387a8df81c",
-  "kaynak_sha256": "c21e2dc809c92d0fefa8339fe8f5ce1869f1b3ea5bdc4daef7da5fb7dfd34f33",
-  "kaynak_kisa": "c21e2dc809c9",
-  "kaynak_dosya": 491
+  "surum": "V51 · motor 93",
+  "commit": "a00c7c4+değişik",
+  "commit_tam": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef (işlenmemiş değişiklik var)",
+  "kaynak_sha256": "1514df24da3c65eb8cb875c8020f74054d5f6f0014dfe4e2a504ed93c7aff932",
+  "kaynak_kisa": "1514df24da3c",
+  "kaynak_dosya": 498
  },
- "manifest_sha256": "2ef749f56e7c640c49aae8d453145019ce5387a1b591d5ccf27c838b4847c57d",
+ "manifest_sha256": "da3040928480e16610c3c8532bccdf62f437899ee9943af226ccc15afa37789a",
  "sonuc": [
   {
    "race": "sancak",
    "boyut": "1280x800",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 152.9,
+   "sure_sn": 168.4,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -32,7 +32,7 @@
    "boyut": "1280x800",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 126,
+   "sure_sn": 228.9,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -49,7 +49,7 @@
    "boyut": "667x375",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 94.3,
+   "sure_sn": 92.2,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -66,7 +66,7 @@
    "boyut": "667x375",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 133.2,
+   "sure_sn": 102.5,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -83,7 +83,7 @@
    "boyut": "390x844",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 98,
+   "sure_sn": 106.4,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -100,7 +100,7 @@
    "boyut": "390x844",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 96.6,
+   "sure_sn": 107,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -117,7 +117,7 @@
    "boyut": "667x375",
    "kip": "kati",
    "gecti": true,
-   "sure_sn": 111.4,
+   "sure_sn": 144.2,
    "pve": true,
    "meydan": true,
    "hata": {
