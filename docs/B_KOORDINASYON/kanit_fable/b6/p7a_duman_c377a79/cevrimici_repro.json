@@ -1,0 +1,256 @@
+{
+ "iz": [
+  {
+   "t_sn": 43,
+   "al_gorunur": false,
+   "sayac": "4:19",
+   "online": "{\"day\":20795,\"ms\":0,\"at\":1796705107088,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 54,
+   "al_gorunur": false,
+   "sayac": "4:08",
+   "online": "{\"day\":20795,\"ms\":0,\"at\":1796705107088,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 65,
+   "al_gorunur": false,
+   "sayac": "3:58",
+   "online": "{\"day\":20795,\"ms\":58450,\"at\":1796705165538,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 75,
+   "al_gorunur": false,
+   "sayac": "3:47",
+   "online": "{\"day\":20795,\"ms\":58450,\"at\":1796705165538,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 85,
+   "al_gorunur": false,
+   "sayac": "3:37",
+   "online": "{\"day\":20795,\"ms\":58450,\"at\":1796705165538,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 96,
+   "al_gorunur": false,
+   "sayac": "3:26",
+   "online": "{\"day\":20795,\"ms\":58450,\"at\":1796705165538,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 107,
+   "al_gorunur": false,
+   "sayac": "3:16",
+   "online": "{\"day\":20795,\"ms\":58450,\"at\":1796705165538,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 117,
+   "al_gorunur": false,
+   "sayac": "3:05",
+   "online": "{\"day\":20795,\"ms\":58450,\"at\":1796705165538,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 128,
+   "al_gorunur": false,
+   "sayac": "2:55",
+   "online": "{\"day\":20795,\"ms\":118414,\"at\":1796705225502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 138,
+   "al_gorunur": false,
+   "sayac": "2:44",
+   "online": "{\"day\":20795,\"ms\":118414,\"at\":1796705225502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 149,
+   "al_gorunur": false,
+   "sayac": "2:33",
+   "online": "{\"day\":20795,\"ms\":118414,\"at\":1796705225502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 160,
+   "al_gorunur": false,
+   "sayac": "2:23",
+   "online": "{\"day\":20795,\"ms\":118414,\"at\":1796705225502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 170,
+   "al_gorunur": false,
+   "sayac": "2:12",
+   "online": "{\"day\":20795,\"ms\":118414,\"at\":1796705225502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 181,
+   "al_gorunur": false,
+   "sayac": "2:01",
+   "online": "{\"day\":20795,\"ms\":178491,\"at\":1796705285579,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 192,
+   "al_gorunur": false,
+   "sayac": "1:51",
+   "online": "{\"day\":20795,\"ms\":178491,\"at\":1796705285579,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 203,
+   "al_gorunur": false,
+   "sayac": "1:40",
+   "online": "{\"day\":20795,\"ms\":178491,\"at\":1796705285579,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 213,
+   "al_gorunur": false,
+   "sayac": "1:29",
+   "online": "{\"day\":20795,\"ms\":178491,\"at\":1796705285579,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 224,
+   "al_gorunur": false,
+   "sayac": "1:19",
+   "online": "{\"day\":20795,\"ms\":178491,\"at\":1796705285579,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 234,
+   "al_gorunur": false,
+   "sayac": "1:08",
+   "online": "{\"day\":20795,\"ms\":178491,\"at\":1796705285579,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 245,
+   "al_gorunur": false,
+   "sayac": "0:58",
+   "online": "{\"day\":20795,\"ms\":238414,\"at\":1796705345502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 255,
+   "al_gorunur": false,
+   "sayac": "0:47",
+   "online": "{\"day\":20795,\"ms\":238414,\"at\":1796705345502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 266,
+   "al_gorunur": false,
+   "sayac": "0:37",
+   "online": "{\"day\":20795,\"ms\":238414,\"at\":1796705345502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 276,
+   "al_gorunur": false,
+   "sayac": "0:26",
+   "online": "{\"day\":20795,\"ms\":238414,\"at\":1796705345502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 287,
+   "al_gorunur": false,
+   "sayac": "0:16",
+   "online": "{\"day\":20795,\"ms\":238414,\"at\":1796705345502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 297,
+   "al_gorunur": false,
+   "sayac": "0:05",
+   "online": "{\"day\":20795,\"ms\":238414,\"at\":1796705345502,\"got\":[],\"v\":2}"
+  },
+  {
+   "t_sn": 308,
+   "al_gorunur": true,
+   "once": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "sonra": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "toast": "5 dakika oyunda kalınca açılır.",
+   "ok": false
+  },
+  {
+   "t_sn": 320,
+   "al_gorunur": true,
+   "once": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "sonra": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "toast": "5 dakika oyunda kalınca açılır.",
+   "ok": false
+  },
+  {
+   "t_sn": 331,
+   "al_gorunur": true,
+   "once": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "sonra": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "toast": "5 dakika oyunda kalınca açılır.",
+   "ok": false
+  },
+  {
+   "t_sn": 343,
+   "al_gorunur": true,
+   "once": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "sonra": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "toast": "5 dakika oyunda kalınca açılır.",
+   "ok": false
+  },
+  {
+   "t_sn": 354,
+   "al_gorunur": true,
+   "once": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "sonra": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":298414,\"at\":1796705405502,\"got\":[],\"v\":2}"
+   },
+   "toast": "5 dakika oyunda kalınca açılır.",
+   "ok": false
+  },
+  {
+   "t_sn": 365,
+   "al_gorunur": true,
+   "once": {
+    "akce": 1500,
+    "enerji": 160,
+    "online": "{\"day\":20795,\"ms\":358416,\"at\":1796705465504,\"got\":[],\"v\":2}"
+   },
+   "sonra": {
+    "akce": 1800,
+    "enerji": 170,
+    "online": "{\"day\":20795,\"ms\":0,\"at\":1796705465504,\"got\":[0],\"v\":2}"
+   },
+   "toast": "+ 300 Akçe, 10 Enerji",
+   "ok": true
+  }
+ ],
+ "hata": [],
+ "ozet": {
+  "olusturmadan_al_gorunur_sn": 308,
+  "olusturmadan_basarili_sn": 365,
+  "reddedilen_tiklama": 5
+ }
+}

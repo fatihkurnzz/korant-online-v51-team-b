@@ -1,0 +1,225 @@
+{
+ "race": "ocak",
+ "boyut": "667x375",
+ "adim": {
+  "1_acilis_yeni_hesap": {
+   "gecti": true,
+   "not": "giriş düğmesi .sv-go 3.4 sn; DD_LOCAL=true, boş localStorage=true",
+   "sn": 3.7
+  },
+  "2_karakter_olusturma": {
+   "gecti": true,
+   "not": "ırk ekranı açıldı, ad P7Kragmir; sonraki: #tkenter",
+   "sn": 8.8
+  },
+  "3_baskent_hud": {
+   "gecti": true,
+   "not": "HUD görünür, yer=ocak, görünür HUD düğmesi 31, ırk=ocak lvl=3",
+   "sn": 28
+  },
+  "4_pve_1-1": {
+   "gecti": true,
+   "not": "VS=true savaşUI=true sonuç=true (71.1 sn) zafer=true; ganimet farkı akçe 119, eşya 1, xp 0→90; ekran: ✕ ZAFER Vahran Ovası 1 · Küçük Bandikut · 3 Yıldızla Tamamlandı AKÇE +119 İlk geçiş ödülü dahil DENEYİM +%40 XP EŞYA Deri Gölge Eldiven Bölge hâkimiyeti: akçe +%15 Tekrar Devam Savaş dökümü Kragmir Dağ Salonları",
+   "sn": 116.4,
+   "kazanc": {
+    "akce": 119,
+    "xp": [
+     0,
+     90
+    ],
+    "lvl": [
+     3,
+     3
+    ],
+    "esya": 1,
+    "savas": [
+     0,
+     1
+    ]
+   }
+  },
+  "5_canta_kusanma": {
+   "gecti": true,
+   "not": "Çanta penceresi=\"Çanta\", eşya 3, boşta 3; Karakter'e git=true, yuva 3, kuşan kxEquip#1; kuşanılı değişti=true",
+   "sn": 155.8,
+   "kus": {
+    "denenen": {
+     "s": "kxEquip",
+     "id": "1"
+    },
+    "tik": true,
+    "eylem": [
+     "Kuşan",
+     "Örs'te bas",
+     "Parçala",
+     "Sat"
+    ],
+    "karaktere_git": true,
+    "pencere": "Karakter",
+    "yuva_sayisi": 3,
+    "kart": [
+     {
+      "id": "1"
+     }
+    ],
+    "once": "",
+    "sonra": "h0.helm=1"
+   }
+  },
+  "6_ors_tuccar": {
+   "gecti": true,
+   "not": "Örs penceresi=\"Örs\", bas düğmesi={\"disabled\":true,\"metin\":\"Onayla\"}, Örs işlemi=false (akçe 1619→1619, toz 0→0); Tüccar penceresi=\"Tüccar Halvor\", alım düğmesi 2 (etkin 2); tcBuy(Al) → akçe 1619→719, eşya 3→3",
+   "sn": 187,
+   "ors": {
+    "bas": {
+     "disabled": true,
+     "metin": "Onayla"
+    },
+    "orsIslem": false
+   },
+   "tuccar": {
+    "pencere": {
+     "win": "Tüccar Halvor",
+     "modal": false,
+     "modalMetin": null
+    },
+    "alDugmeleri": [
+     {
+      "a": "tcBuy",
+      "id": "m:dust",
+      "dis": false,
+      "t": "Al"
+     },
+     {
+      "a": "tcBuy",
+      "id": "m:stone0",
+      "dis": false,
+      "t": "Al"
+     }
+    ],
+    "tuccarIslem": true
+   }
+  },
+  "7_zindan_etkinlik": {
+   "gecti": true,
+   "not": "Zindan penceresi=\"Kapı\" zindan kartı 5; Etkinlik penceresi=\"Kapı\" — Kapı 0 154 ✕ Bölgeler Sefer Zindanlar Günlük Etkinlikler Sefer, akın DÜNYA BASKINI · KÜLLE",
+   "sn": 202.9,
+   "zindan": {
+    "kart": 5,
+    "metin": "Kapı 0 154 ✕ Bölgeler Sefer Zindanlar Günlük Etkinlikler Sefer, akın Haftanın düzeni: Kızgın Sürü Bitişine 5g 16sa Yaratıkların canı %15 az · Yaratıkların saldı"
+   }
+  },
+  "8_takvim_cevrimici": {
+   "gecti": true,
+   "not": "Takvim=\"Takvim\", Al düğmesi=n7, n7 0→1 (m28 0→0); Çevrimiçi modal=true, sandık hazır=true; ilk sandık için 111 sn beklendi; Al → akçe 1219→1219, enerji 154→154; çevrimiçi alındı=false",
+   "sn": 323.3,
+   "takvimAlindi": true,
+   "cevrimiciAlindi": false,
+   "cevrimiciHazir": true
+  },
+  "9_cikis_yeniden_giris": {
+   "gecti": true,
+   "not": "onay=\"Çıkış yap\", yeniden açılış=true, ilk ekran=#tkenter, karakter kartları=[\"P7Kragmir Ork · Savaşçı Sv. 3\"], başkent=true; durum farkı: yok",
+   "sn": 342.1,
+   "farklar": []
+  }
+ },
+ "hata": [
+  {
+   "adim": "9_cikis_yeniden_giris",
+   "tur": "http",
+   "x": "501 /api/auth/logout"
+  },
+  {
+   "adim": "9_cikis_yeniden_giris",
+   "tur": "konsol",
+   "x": "Failed to load resource: the server responded with a status of 501 (Unsupported method ('POST'))"
+  }
+ ],
+ "ekran": [
+  "p7a/ekran/ocak_667x375_01_acilis.jpg",
+  "p7a/ekran/ocak_667x375_02_olustur.jpg",
+  "p7a/ekran/ocak_667x375_03_baskent.jpg",
+  "p7a/ekran/ocak_667x375_04a_vs.jpg",
+  "p7a/ekran/ocak_667x375_04b_savas.jpg",
+  "p7a/ekran/ocak_667x375_04c_sonuc.jpg",
+  "p7a/ekran/ocak_667x375_05a_canta_secili.jpg",
+  "p7a/ekran/ocak_667x375_05b_karakter_kart.jpg",
+  "p7a/ekran/ocak_667x375_05c_kusandi.jpg",
+  "p7a/ekran/ocak_667x375_06a_ors.jpg",
+  "p7a/ekran/ocak_667x375_06b_ors_sonrasi.jpg",
+  "p7a/ekran/ocak_667x375_06c_tuccar.jpg",
+  "p7a/ekran/ocak_667x375_06d_tuccar_sonrasi.jpg",
+  "p7a/ekran/ocak_667x375_07a_zindan.jpg",
+  "p7a/ekran/ocak_667x375_07b_etkinlik.jpg",
+  "p7a/ekran/ocak_667x375_08a_takvim.jpg",
+  "p7a/ekran/ocak_667x375_08b_takvim_alindi.jpg",
+  "p7a/ekran/ocak_667x375_08c_cevrimici.jpg",
+  "p7a/ekran/ocak_667x375_08d_cevrimici_alindi.jpg",
+  "p7a/ekran/ocak_667x375_09a_cikis_onay.jpg",
+  "p7a/ekran/ocak_667x375_09b_yeniden_acilis.jpg",
+  "p7a/ekran/ocak_667x375_09c_karakter_secimi.jpg",
+  "p7a/ekran/ocak_667x375_09d_yeniden_baskent.jpg"
+ ],
+ "ortam": {
+  "local": true,
+  "paket": true,
+  "ls": 0
+ },
+ "durum_baskent": {
+  "ad": "P7Kragmir",
+  "irk": "ocak",
+  "lvl": 3,
+  "xp": 0,
+  "akce": 1500,
+  "toz": 0,
+  "enerji": 160,
+  "esya": 2,
+  "esya_arti": "1:1,2:1",
+  "kusanili": "",
+  "savas": 0,
+  "tamam": 0,
+  "cal_n7": 0,
+  "cal_m": 0,
+  "cevrimici": "[]"
+ },
+ "durum_cikis_oncesi": {
+  "ad": "P7Kragmir",
+  "irk": "ocak",
+  "lvl": 3,
+  "xp": 90,
+  "akce": 1219,
+  "toz": 20,
+  "enerji": 154,
+  "esya": 3,
+  "esya_arti": "1:1,2:1,3:1",
+  "kusanili": "h0.helm=1",
+  "savas": 1,
+  "tamam": 1,
+  "cal_n7": 1,
+  "cal_m": 0,
+  "cevrimici": "[]"
+ },
+ "durum_yeniden": {
+  "ad": "P7Kragmir",
+  "irk": "ocak",
+  "lvl": 3,
+  "xp": 90,
+  "akce": 1219,
+  "toz": 20,
+  "enerji": 154,
+  "esya": 3,
+  "esya_arti": "1:1,2:1,3:1",
+  "kusanili": "h0.helm=1",
+  "savas": 1,
+  "tamam": 1,
+  "cal_n7": 1,
+  "cal_m": 0,
+  "cevrimici": "[]"
+ },
+ "sure_sn": 342.1,
+ "hata_ozet": {
+  "9_cikis_yeniden_giris|http": 1,
+  "9_cikis_yeniden_giris|konsol": 1
+ }
+}
