@@ -1116,14 +1116,14 @@
       "protokol": "r28",
       "sinif": "gelistirici",
       "kaynak": "docs/B_KOORDINASYON/rev04_r2829/TOHUM_ON_KAYIT.json",
-      "amac": "REV04 R28: tam doğrulama #1 (301000000), #2 (301001000), hedefli (301002000/301003000); ön kayıt 08.12.2026, koşudan önce"
+      "amac": "REV04 R28: tam doğrulama #1 (301000000), #2 (301001000), hedefli (301002000/301003000); ek yetki hedefli H3 (301004000) ve H4 (301005000), N=200 (rev04_r2829/ek/ON_KAYIT.md); ön kayıt 08.12.2026, koşudan önce"
     },
     {
       "taban": 548000000,
       "protokol": "r29",
       "sinif": "gelistirici",
       "kaynak": "docs/B_KOORDINASYON/rev04_r2829/TOHUM_ON_KAYIT.json",
-      "amac": "REV04 R29 NT40: tam doğrulama #1 (548000000), #2 (548001000), hedefli tanı (548002000, 548003000); ayrık alt aralıklar; ön kayıt 08.12.2026, koşudan önce"
+      "amac": "REV04 R29 NT40: tam doğrulama #1 (548000000), #2 (548001000), hedefli tanı (548002000, 548003000); ek yetki hedefli H3 (548004000) ve H4 (548005000), N=200 (rev04_r2829/ek/ON_KAYIT.md); ayrık alt aralıklar; ön kayıt 08.12.2026, koşudan önce"
     }
   ]
 }
