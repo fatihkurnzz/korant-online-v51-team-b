@@ -434,6 +434,6 @@ Not: `p7a_duman.js` içinde mutlak yol var (`/home/user/korant-online-v51-team-b
 
 ## 12) Oynanabilir Yapıt
 
-**Güncel Yapıt: YAYIMLANMADI (BLOCKED).** `node tools/yapit/uret.mjs` başarılı, ancak `node tools/yapit/partiler.mjs` "dosya sayısı 516 > 511" ile durdu (sürüm başına 511 dosya platform sınırı; önceki yayın 505–506 dosyaydı, B3 CSS katmanları `css/b3-fable.css`, `css/b3-g1..g5.css` vb. eklendi). Çözüm (yapılmadı): pakete gömülen kaynak CSS/JS dosyalarını yayın kümesinden (`kaynak_yalniz`) çıkarıp sayıyı ≤511'e indirmek, sonra `publish_files` ile partileri yayımlamak. Eski özel Yapıt (`cb5b8f1` sürümü) güncel grafikleri İÇERMEZ.
+**Güncel Yapıt: YAYINDA (özel, yalnız sahibi)** — https://claude.ai/artifact/Fq5veJCATkVLDxkt7zcXiv , sürüm `1796733126-35e7`, oyun paketi `8f104d4`, 511 dosya. Şerh: derleme 516 dosya çıktığı için (sınır 511) yalnız yayın çıktısından 5 dosya çıkarıldı: `audio/arka-plan.mp3`, `boss.mp3`, `intro.mp3`, `kizil-goz.mp3` (Ogg Opus çalamayan eski tarayıcı yedeği; o tarayıcılarda bu 4 müzik çalmaz) ve `fonts/OFL-SourceSerif4.txt` (lisans metni; depoda duruyor). Kalıcı çözüm (yapılmadı): `tools/yapit` dosya sayısını ≤511'e indirecek kural. Canlı Yapıt elle oynanarak DOĞRULANMADI; sandbox testi bu sürümde koşulmadı.
 
 Not: `BK/B6_KAPANIS_MATRISI.md` içindeki eski Fable Yapıtı (`cb5b8f1` dönemi) bugünkü adayı temsil etmez ve B5/B6 kanıtı sayılmaz.
