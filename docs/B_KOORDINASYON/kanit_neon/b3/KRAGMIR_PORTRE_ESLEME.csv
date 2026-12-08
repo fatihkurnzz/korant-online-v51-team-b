@@ -1,0 +1,10 @@
+v15_anahtar,takma_ad,halk,paket_yolu,durum,aciklama,independent_acceptance
+portre-savasci-erkek,warrior_m,ocak,portre-ocak:portre-savasci-erkek,DAHIL,V15 Kragmir portre paketinde mevcut; ui-social.js canli esler,false
+portre-savasci-kadin,warrior_f,ocak,portre-ocak:portre-savasci-kadin,DAHIL,V15 Kragmir portre paketinde mevcut; ui-social.js canli esler,false
+portre-suikastci-erkek,rogue_m,ocak,portre-ocak:portre-suikastci-erkek,DAHIL,V15 Kragmir portre paketinde mevcut; ui-social.js canli esler,false
+portre-suikastci-kadin,rogue_f,ocak,portre-ocak:portre-suikastci-kadin,DAHIL,V15 Kragmir portre paketinde mevcut; ui-social.js canli esler,false
+portre-buyucu-kadin,mage_k,ocak,portre-ocak:portre-buyucu-kadin,DAHIL,V15 Kragmir portre paketinde mevcut; ui-social.js canli esler,false
+portre-buyucu-erkek,mage_e,ocak,YOK (haric),BILINCLI_HARIC_K3,Kragmir V15 paketinde yok; ui-social.js guvenli bicimde ozgun faceImg yuzune duser (K-3 koruma),false
+portre-sifaci-erkek,priest_m,ocak,portre-ocak:portre-sifaci-erkek,DAHIL,V15 Kragmir portre paketinde mevcut; ui-social.js canli esler (Thrak/Yashka disinda genel sinif portresi),false
+portre-sifaci-kadin,priest_k,ocak,YOK (haric),BILINCLI_HARIC_K3,Kragmir V15 paketinde yok; ui-social.js guvenli bicimde ozgun faceImg yuzune duser (K-3 ve Yashka ayrimi koruma),false
+k3-thrak-yashka-ork,"thrak,yashka,kar_ocak",ocak,js/gorsel-png.js & js/karakter-png.js,KORUMALI_K3,"yashka_kimlik.mjs PASS (denetlenen=337, kaldi=0, bagli=19)",false

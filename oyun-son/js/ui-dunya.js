@@ -296,20 +296,22 @@ const RIBBON = (x, y, text, w) => `<g class="rib"><path d="M${x - w / 2 - 8} ${y
 // 22 Kas (GPT 2340 teslimi): boyalı Diyar Haritası — soldan sağa Vahran Ovası, Kül Geçidi, Kızıl Bahar Meydanı, Sisli Çukur.
 // Resim üstünde bölge şeridi (hâkim ırk rengi), kurdele etiket ve hâkim imzası. Resim yüklenemezse eski çizim (mapSvg).
 let DIYAR_IMG = null;
-// P29: sahneler/diyar_haritasi.webp (1376x768). Bölge adları resmin ÜSTÜNDE yazılı (TALIMAT §3): statik metin katmanı yok; yalnız
-// dinamik hâkimiyet (bölge elipsi + halk rengi pin + hâkim imzası) ve tıklama pini. Pin yazının hemen altında, yazıyı örtmez.
-// Yazı konumları (resim pikseli): 4 Sisli Çukur (440,207) kuzeybatı karlı, 1 Vahran Ovası (862,392) orta-doğu yeşil,
-// 3 Kızıl Bahar Meydanı (630,545) güney-orta kızıl ağaçlık, 2 Kül Geçidi (1070,282) doğu volkanik.
-// [pin x, pin y (pin ortası; pin ±66/39 px), bölge elipsi cx, cy, rx, ry]; pin dokunulunca Kapı o bölgeyle açılır (dokunma ≥44 px: .mhit)
+// B3 Tur 17 (Neon): Onaylı Vahran Diyar Haritası (2336x1752, 4:3). Dinamik pin + sahip halk imzası + çevirilebilir bölge plakası
+// (TR ve EN metinler alttaki yerleşik kurdele konumuna oturur; iki dilde de üst üste çift yazı veya komşu iğne çakışması oluşmaz).
+// Koordinatlar: [pinX, pinY, bölge elipsi cx, cy, rx, ry].
 const DIYAR_URL = 'sahneler/diyar_haritasi.webp';
-const ZPIN = { 1: [865, 478, 850, 420, 190, 130], 2: [1070, 366, 1100, 330, 170, 200], 3: [632, 628, 640, 560, 130, 110], 4: [448, 292, 450, 240, 170, 95] };
+const ZPIN = {
+  1: [1412, 686, 1410, 700, 310, 210],
+  2: [1837, 431, 1840, 465, 290, 250],
+  3: [931, 979, 934, 1045, 330, 230],
+  4: [656, 424, 658, 450, 290, 210],
+};
 function mapImg(zs) {
-  const k = 3, W = 1376, H = 768;
+  const k = 5.4, W = 2336, H = 1752;
   const lands = zs.map(z => { const [, , cx, cy, rx, ry] = ZPIN[z.id] || [0, 0, 0, 0, 0, 0], mine = z.owner === S.faction, col = fcol(z.owner);
-    return `<g class="mzf ${z.owner || 'none'} ${mine ? 'mine' : ''} ${zAsh(z.id) ? 'ash' : ''}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" fill-opacity="${z.owner ? .16 : 0}"/>${zAsh(z.id) ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1a1612" fill-opacity=".55"/>` : ''}${mine ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f2cf6a" stroke-width="4" stroke-dasharray="18 10"/>` : ''}</g>`; }).join('');
-  const labels = zs.map(z => { const [lx, ly] = ZPIN[z.id] || [0, 0];
-    // P24: bölge pini (ırk imzası sivri damla); P28: pin Kapı'yı o bölgeyle açar; P29: ad kurdelesi kalktı (ad haritada yazılı; aria-label kalır)
-    return `<g class="mpin-g" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/><path d="M0 -22 c-9 0 -14 6 -14 13 c0 9 14 22 14 22 s14 -13 14 -22 c0 -7 -5 -13 -14 -13z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.6"/><circle cx="0" cy="-9" r="4.2" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 25)}</g>` : ''}<text class="mlab" x="0" y="-27" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
+    return `<g class="mzf ${z.owner || 'none'} ${mine ? 'mine' : ''} ${zAsh(z.id) ? 'ash' : ''}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" fill-opacity="${z.owner ? .16 : 0}"/>${zAsh(z.id) ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1a1612" fill-opacity=".55"/>` : ''}${mine ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f2cf6a" stroke-width="6" stroke-dasharray="28 14"/>` : ''}</g>`; }).join('');
+  const labels = zs.map(z => { const [lx, ly] = ZPIN[z.id] || [0, 0], rw = Math.max(76, Math.min(168, Math.round((z.name.length + 2) * 7.8 + 12)));
+    return `<g class="mpin-g" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/><path d="M0 -24 c-7.5 0 -11.5 4.8 -11.5 10.5 c0 7.5 11.5 17.5 11.5 17.5 s11.5 -10 11.5 -17.5 c0 -5.7 -4 -10.5 -11.5 -10.5z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.5"/><circle cx="0" cy="-13" r="3.6" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 29)}</g>` : ''}<rect class="mlab-bg" x="${-rw / 2}" y="2" width="${rw}" height="18" rx="4" fill="#120c08ee" stroke="#c9a45acc" stroke-width="1.1"/><text class="mlab" x="0" y="15.5" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
   return `<svg class="dmap fancy img i18n" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diyar Haritası"><image href="${DIYAR_IMG}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${lands}${labels}</svg>`;
 }
 function mapSvg(zs) {

@@ -69,16 +69,26 @@ function treeCol(t, ctx) {
   const add = !ctx.own ? more : lock ? `<div class="yt-add yt-add-lk">${lock}${more}</div>` : `<div class="yt-add yt-add-pl">${more}</div>`;
   return `<div class="yt-tree ${ok || !ctx.own ? '' : 'shut'}" data-t="${t.key}" data-v="${panoOf(ctx.cls, t.key)}">${head}<div class="yt-map" style="--rows:${rows};--rows2:${rows2}"><i class="yt-kok" aria-hidden="true"></i><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg><svg class="yt-l2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines2}</svg>${nodes}</div>${add}</div>`;
 }
-// B3 Tur 12: sütunun altında görünmeyen düğüm kaldıkça "▾ N" kaydırma ipucu (sayı ölçülerek yazılır; sona inince söner)
+// B3 Tur 12/17: sütunun altında görünmeyen düğüm kaldıkça "▾ N daha" ipucu (gizli .yt-add-pl'nin 0-rect sıçramasını engeller)
 function ytMore(root = document) {
   for (const t of root.querySelectorAll('.yt-tree')) {
-    const m = t.querySelector('.yt-more'); if (!m) continue;
-    const add = t.querySelector('.yt-add'), lim = (add ? add.getBoundingClientRect().top : t.getBoundingClientRect().bottom) + 2;
-    const n = [...t.querySelectorAll('.yt-n')].filter(b => b.getBoundingClientRect().bottom > lim).length;
-    m.firstChild.textContent = i18nT('{0} daha', { 0: n }); m.classList.toggle('on', n > 0); // B3 Tur 14: "▼ N daha" (ipucu okunur)
+    const m = t.querySelector('.yt-more'), tr = t.getBoundingClientRect(); if (!m || !tr.height) continue;
+    const add = t.querySelector('.yt-add'), isPl = add?.classList.contains('yt-add-pl'), ar = add?.getBoundingClientRect();
+    const nodes = [...t.querySelectorAll('.yt-n')];
+    let lim = (add && !isPl && ar?.height > 0 ? ar.top : tr.bottom) + 2;
+    let n = nodes.filter(b => b.getBoundingClientRect().bottom > lim).length;
+    m.classList.toggle('on', n > 0);
+    if (n > 0 && isPl && add) {
+      const ar2 = add.getBoundingClientRect();
+      if (ar2.height > 0 && ar2.top > tr.top) {
+        n = nodes.filter(b => b.getBoundingClientRect().bottom > ar2.top + 2).length;
+        m.classList.toggle('on', n > 0);
+      }
+    }
+    m.firstChild.textContent = i18nT('{0} daha', { 0: n });
   }
 }
-if (typeof document !== 'undefined' && !globalThis.__ytMore) { globalThis.__ytMore = 1; document.addEventListener('scroll', e => { const t = e.target?.closest?.('.yt-tree'); if (t) ytMore(t.parentElement); }, true); addEventListener('resize', () => ytMore()); }
+if (typeof document !== 'undefined' && !globalThis.__ytMore) { globalThis.__ytMore = 1; document.addEventListener('scroll', e => { const t = e.target?.closest?.('.yt-tree'); if (t) ytMore(t.parentElement); }, true); addEventListener('resize', () => ytMore()); document.fonts?.ready?.then?.(() => ytMore()); }
 
 function detail(ctx) {
   const S2 = SKILLS[YV.sel];

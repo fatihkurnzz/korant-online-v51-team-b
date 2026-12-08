@@ -4,7 +4,7 @@
     {
       "actor": "Neon (Ana Entegratör)",
       "role": "Tek ürün geliştirici ve entegratör (team-b/batu-devam)",
-      "subagents_count_under_neon": 0,
+      "subagents_count_under_neon": 2,
       "entries": [
         {
           "phase": "Faz 0",
@@ -17,10 +17,49 @@
             "docs/B_KOORDINASYON/kanit_neon/ORCHESTRATOR_KURALLARI.md",
             "docs/B_KOORDINASYON/kanit_neon/ORTAM_KANIT_00.md"
           ],
-          "commit": "PENDING_FAZ0_COMMIT",
+          "commit": "40a059d4367711a120ff1e65d1b50568ce6f8de9",
           "evidence": [
             "/home/antigravity/korant-kanit/00_manifest_dogrulama.txt",
             "/home/antigravity/korant-kanit/00_ortam_dogrulama.txt"
+          ],
+          "contribution_type": "direct",
+          "independent_acceptance": false
+        },
+        {
+          "phase": "Faz 1",
+          "component": "B3 Gorsel/Ses/Animasyon/Savas-O/Izlenebilirlik/Kragmir Portre + Tur 17 & 44px Duzeltmeleri",
+          "files": [
+            "oyun-son/sahneler/diyar_haritasi.webp",
+            "oyun-son/css/b3-g2.css",
+            "oyun-son/css/b3-g4.css",
+            "oyun-son/css/b3-g5.css",
+            "oyun-son/css/p25-d.css",
+            "oyun-son/kaynak.html",
+            "oyun-son/js/ui-dunya.js",
+            "oyun-son/js/ui-yetenek.js",
+            "oyun-son/index.html",
+            "oyun-son/js/pk-oyun-4413229160.js",
+            "oyun-son/css/pk-stil-a3b0c81540.css",
+            "docs/B_KOORDINASYON/kanit_neon/b3/115_SES_ANIM_RAPOR.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/P35_17_DOGRU_DURUM_RAPOR.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/OPUS_21_YENIDEN_CEKIM_RAPOR.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json",
+            "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.md",
+            "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
+            "docs/B_KOORDINASYON/kanit_neon/b3/32_KAPANIS_RAPOR.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+            "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json"
+          ],
+          "commit": "Faz 1 commit (team-b/batu-devam)",
+          "evidence": [
+            "docs/B_KOORDINASYON/kanit_neon/b3/",
+            "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+            "/home/antigravity/korant-kanit/b3/durum17/verify_durum17.json",
+            "/home/antigravity/korant-kanit/b3/opus21/verify_opus21.json",
+            "/home/antigravity/korant-kanit/b3/ses115/verify_ses_anim115.json",
+            "/home/antigravity/korant-kanit/b3/savas_o/packaged/verify_savas_packaged.json"
           ],
           "contribution_type": "direct",
           "independent_acceptance": false
@@ -28,5 +67,26 @@
       ]
     }
   ],
-  "subagent_runs": []
+  "subagent_runs": [
+    {
+      "conversation_id": "ce7e582b2ee21ec8b95dd1c7ef304233",
+      "role": "B3 Traceability Researcher",
+      "type": "research",
+      "owner": "Neon",
+      "mode": "read_only_research",
+      "phase": "Faz 1",
+      "scope": "CSV inventory, items 11-20 evidence/gaps, Neon O-2/5/6/7/8/10 + combat.js O-12, Werewolf sprite, Kragmir portrait fallbacks",
+      "independent_acceptance": false
+    },
+    {
+      "conversation_id": "b53e8881141bb7467f22d94242b2e708",
+      "role": "B3 UI CSS Researcher",
+      "type": "research",
+      "owner": "Neon",
+      "mode": "read_only_research",
+      "phase": "Faz 1",
+      "scope": "Kristal Nobeti, Yetenekler Agac, Savas Sonucu Zafer, Diyar Haritasi root causes, CSS/JS blast radius, P35/V13/V15/B3 assets",
+      "independent_acceptance": false
+    }
+  ]
 }

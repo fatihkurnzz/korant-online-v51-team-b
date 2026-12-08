@@ -1,0 +1,1228 @@
+{
+  "independent_acceptance": false,
+  "ozgun_sahne_sayisi": 42,
+  "sahneler_dosya_sayisi": 29,
+  "interiors_dosya_sayisi": 13,
+  "onayli_diyar_haritasi": {
+    "yol": "oyun-son/sahneler/diyar_haritasi.webp",
+    "boyut_bayt": 1003114,
+    "sha256": "f215dfe22cd2f104635e043b18654deb23564d9472277879c641ad54b0c9759b",
+    "beklenen_sha256": "f215dfe22cd2f104635e043b18654deb23564d9472277879c641ad54b0c9759b",
+    "eslesti": true
+  },
+  "manifest_86_48": {
+    "toplam86": 86,
+    "geminiToplam": 38,
+    "geminiTamOk": 38,
+    "v51Toplam": 48,
+    "v51Bulunan": 48,
+    "v51Eksik": 0,
+    "ref108Ok": 108,
+    "ref108Toplam": 108,
+    "ref108Fail": [],
+    "erisimDagilim": {
+      "DOGRULANDI_KULLANICI_ZIP": 29,
+      "DOGRULANDI_DEVAM_05_TESLIM_ZIP": 3,
+      "DOGRULANDI_DEVAM_06_TESLIM_ZIP": 4,
+      "DOGRULANDI_DEVAM_06_REV1_YENI": 2,
+      "DOGRULANDI_ONCEKI_OTURUM_V51_YEREL_KOPYA_ZIP_DISI": 48
+    }
+  },
+  "dalga_plani_108": {
+    "toplam": 108,
+    "KORU": 23,
+    "YENIDEN_KULLAN": 67,
+    "CANLI_TEST_BEKLIYOR": 10,
+    "HEDEFLI_URETIM": 8
+  },
+  "p35_referans_108": {
+    "beklenen": 108,
+    "bulunan": 108
+  },
+  "sahneler_listesi": [
+    {
+      "yol": "oyun-son/sahneler/banner_dunya_baskini.webp",
+      "sha256": "7a4f5278aeb2d30abe38b7560e905767aced0a05d008aabf6f8eeee54830991a",
+      "bayt": 93698
+    },
+    {
+      "yol": "oyun-son/sahneler/banner_karaborsa.webp",
+      "sha256": "f5708be2d58112ee58226a13e322bc70c1508c1950e4728f92fd806e621c07b2",
+      "bayt": 143544
+    },
+    {
+      "yol": "oyun-son/sahneler/banner_karakaya_hisari.webp",
+      "sha256": "85e7bf0493ad4c4ca518e7e19af5fd600d422f743a803eca7315aab0b767df9b",
+      "bayt": 96602
+    },
+    {
+      "yol": "oyun-son/sahneler/banner_kervan.webp",
+      "sha256": "14888fd34328b2e0379290a37f5ccd214fc142b62124e0c07fa0ad1b71ba64e3",
+      "bayt": 141426
+    },
+    {
+      "yol": "oyun-son/sahneler/banner_kristal_nobeti.webp",
+      "sha256": "433319a026f0fdc7bac28f4024846e0c91388162a27be60b3bfb705e4d605a15",
+      "bayt": 129388
+    },
+    {
+      "yol": "oyun-son/sahneler/banner_oba_avi_tepegoz.webp",
+      "sha256": "09c1803eef5255789f624d54e27e20d996b03b5e971883357944107e9a3dc48a",
+      "bayt": 80890
+    },
+    {
+      "yol": "oyun-son/sahneler/baskent_elentha.webp",
+      "sha256": "7254788313ccad49995d854d2b3563e334f042e7b6d5d41123124955b816171e",
+      "bayt": 266174
+    },
+    {
+      "yol": "oyun-son/sahneler/baskent_kragmir.webp",
+      "sha256": "9cd882fd7ce2973d9fc60b87fffcfdcd0b62d8eef556def695e0c3bb08915e6a",
+      "bayt": 202658
+    },
+    {
+      "yol": "oyun-son/sahneler/diyar_haritasi.webp",
+      "sha256": "f215dfe22cd2f104635e043b18654deb23564d9472277879c641ad54b0c9759b",
+      "bayt": 1003114
+    },
+    {
+      "yol": "oyun-son/sahneler/karakter_secim_elentha.webp",
+      "sha256": "3d9d6347bb074de2b367ca834c29902bf6c13d0a3959b74d34e094c2a7f68d3b",
+      "bayt": 155784
+    },
+    {
+      "yol": "oyun-son/sahneler/karakter_secim_kragmir.webp",
+      "sha256": "0df90ae89617a4bbbb7be534d1f4cc8c5222801cef090eb1ca935f73fe830802",
+      "bayt": 97792
+    },
+    {
+      "yol": "oyun-son/sahneler/klan_obasi_elentha.webp",
+      "sha256": "32cd71ee80a94d24fa855b22173ec01c27b06fc89bd6c18db69f05c1d058ceb6",
+      "bayt": 179140
+    },
+    {
+      "yol": "oyun-son/sahneler/klan_obasi_kragmir.webp",
+      "sha256": "8c4c21dcb7f413f39e3e561c1f23ffc0626ffe53d8a7fae0a6fa5db3a615cfee",
+      "bayt": 134550
+    },
+    {
+      "yol": "oyun-son/sahneler/sahne_balik_tutma.webp",
+      "sha256": "dc296fe5c93f8b6ca39f7b657e8e5db481050962b0646ba91fd0de938670344f",
+      "bayt": 135594
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_boss_magarasi.webp",
+      "sha256": "49e67bb653234f101b4b1b95d99a5f719cadfbdf20e95a207ca772f71b0d536b",
+      "bayt": 109754
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_kizil_bahar.webp",
+      "sha256": "0d3d0040e40b3f1c1232ce52e63819fcc54a87082f9bcbad26719f6be18bc842",
+      "bayt": 137066
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_kul_gecidi.webp",
+      "sha256": "3f4f414306451c9fc24f9581c3e3f994aa69fd0c037321d560719585cb552a1f",
+      "bayt": 109474
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_oba_avi_arena.webp",
+      "sha256": "dea2ddbed03a3fcc85772914e745c493cfbcee0420999d531053b7da5c5644b5",
+      "bayt": 150652
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_pvp_arena.webp",
+      "sha256": "47618e566ca74b1ae2f9fbe8996c6c28eff84ba8356d70a659ca5a7919d6134e",
+      "bayt": 158238
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_sisli_cukur.webp",
+      "sha256": "b45a12fbb3a678f3e83e99cb97e673a4d60400257e76e50ba41538e3640a44b3",
+      "bayt": 101076
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_sonuc_arkaplan.webp",
+      "sha256": "bd6acfc8c13337b076939042c780552390c087eaecd0b8ea38fcddfb76e89de7",
+      "bayt": 81652
+    },
+    {
+      "yol": "oyun-son/sahneler/savas_vahran_ovasi.webp",
+      "sha256": "3be7d7e6eb8b2ce0a36b68f5e777819e6458f236f39ad8214f8489cdf07949e4",
+      "bayt": 110888
+    },
+    {
+      "yol": "oyun-son/sahneler/yemin_pazari.webp",
+      "sha256": "0883571d9c7af6765a3872d4e4c7052ada361058868832d56a4c5017df739b2b",
+      "bayt": 240756
+    },
+    {
+      "yol": "oyun-son/sahneler/zafer_aniti.webp",
+      "sha256": "0f0b7b34e0c901287dcc88543073134ee27c968fa28992fea2849da9da6a3888",
+      "bayt": 87540
+    },
+    {
+      "yol": "oyun-son/sahneler/zindan_dipsiz_kuyu.webp",
+      "sha256": "de0b14ba95e0058515663282d864def2115f372a9429772d3660b583ff02a5c5",
+      "bayt": 104268
+    },
+    {
+      "yol": "oyun-son/sahneler/zindan_gok_yarigi.webp",
+      "sha256": "d44781087f79e1ad8fb4fc1cd158b2ad750d7b1f6189bb9604111591123a02f4",
+      "bayt": 106054
+    },
+    {
+      "yol": "oyun-son/sahneler/zindan_kul_kulesi.webp",
+      "sha256": "01e62bbb83ea9dd57a4c7fc1a534d8916f8b00513db041c7760e836f81355a60",
+      "bayt": 149220
+    },
+    {
+      "yol": "oyun-son/sahneler/zindan_muhurlu_oda.webp",
+      "sha256": "de429dfd290a09b4d886bdeec7415aec6c0934f4fd5b95059409627bb2270b67",
+      "bayt": 98288
+    },
+    {
+      "yol": "oyun-son/sahneler/zindan_yeralti_ocagi.webp",
+      "sha256": "3c06f14e4739b3868ee6387b20299da6c58634bc2b61ad708622b102630bf208",
+      "bayt": 129772
+    },
+    {
+      "yol": "oyun-son/interiors/elentha/ahir/bg.webp",
+      "sha256": "0141d04833529de39a9c1505c222b104a4a2b22beef957663787e4476fd88033",
+      "bayt": 155366
+    },
+    {
+      "yol": "oyun-son/interiors/elentha/han/bg.webp",
+      "sha256": "e8f1ab82368723d956a6c630c18dccc701323a0f7c82a91cf88c8ea6d0cf7313",
+      "bayt": 182122
+    },
+    {
+      "yol": "oyun-son/interiors/elentha/karaborsa/bg.webp",
+      "sha256": "152f09eee223aa05088afe426f5f4b56017e63fa5a7dca2f75d37b2fbca9aa26",
+      "bayt": 155488
+    },
+    {
+      "yol": "oyun-son/interiors/elentha/klan-karargahi/bg.webp",
+      "sha256": "e503df0ef504e9a2c8aec502388382c443f40c8e01ebc28df3248fc9c9f31714",
+      "bayt": 158612
+    },
+    {
+      "yol": "oyun-son/interiors/elentha/maden/bg.webp",
+      "sha256": "927bf1d25b0b02e31ce95cee167d2a2bb678604e37c4e7beea66a0b32be7774b",
+      "bayt": 111792
+    },
+    {
+      "yol": "oyun-son/interiors/elentha/taht-salonu/bg.webp",
+      "sha256": "73ee24959e00b8e47d3f24905a114d7709b3afa5dcd93635278ea3412bf043ef",
+      "bayt": 166350
+    },
+    {
+      "yol": "oyun-son/interiors/kragmir/ahir/bg.webp",
+      "sha256": "13f81e24032a6bca4a3c4d131fb89f63ff78b9d07eecdb02dd208e431475dd74",
+      "bayt": 129586
+    },
+    {
+      "yol": "oyun-son/interiors/kragmir/han/bg.webp",
+      "sha256": "bd195ad72e3e424ce1d4c0e0bffb46d6f735557a86b2f3ce9a9cbf7cffd4c96f",
+      "bayt": 138558
+    },
+    {
+      "yol": "oyun-son/interiors/kragmir/karaborsa/bg.webp",
+      "sha256": "392c7cf026a9fe00a4fd04c92e4aea0d8581b6d19719033a43612e0ca87a6a0f",
+      "bayt": 108984
+    },
+    {
+      "yol": "oyun-son/interiors/kragmir/klan-karargahi/bg.webp",
+      "sha256": "d0809c436b0b3fe9e70fab112ca58a2980de24166b6f5e336e069f4b761c099f",
+      "bayt": 111874
+    },
+    {
+      "yol": "oyun-son/interiors/kragmir/maden/bg.webp",
+      "sha256": "3df7f674e15c6c4b0ab872e89c7aba722150660d04d7979ceaa9d4f5eccbc716",
+      "bayt": 111186
+    },
+    {
+      "yol": "oyun-son/interiors/kragmir/taht-salonu/bg.webp",
+      "sha256": "e8939e135188d66702b6ee57d954e521f9f16d2b774da3afa64f2d1f38e5708e",
+      "bayt": 120178
+    },
+    {
+      "yol": "oyun-son/interiors/yemin-pazari/ors/bg.webp",
+      "sha256": "5c7ef09ca270660ce2c863c6441d5fb10a0db3d4e7bea4cc3aff35b8c87879f3",
+      "bayt": 181598
+    }
+  ],
+  "dalga_satirlari": [
+    {
+      "p35_id": "P35-001",
+      "halk": "Elentha",
+      "ekran": "Ahir_Ic_Mekan",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "60e0ee0137d9e1532181fe3ea6984236a201d83def480566080fa10fad7a83ce",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-002",
+      "halk": "Kragmir",
+      "ekran": "Ahir_Ic_Mekan",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "7819fad37a79fcd03125aabd969eb901971f5720235a793f7e48acc50cf9e3da",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-003",
+      "halk": "Elentha",
+      "ekran": "Ansiklopedi_Rehber",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "5b0e7dc03c7483427c401e48fab6dbb682e79215c55fe05a805ef35b6caf40eb",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-004",
+      "halk": "Kragmir",
+      "ekran": "Ansiklopedi_Rehber",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "3bd9fd1850848d0b568121753f75bfae10d2c81188272be99af51261ef21f17e",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-005",
+      "halk": "Elentha",
+      "ekran": "Arkadaslar",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "ed7a1c0807118d7a5d3ba4613f4510f7f8a0a0d1644f3f1e6cdc338d520af32c",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-006",
+      "halk": "Kragmir",
+      "ekran": "Arkadaslar",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "d206c995ef9393c277092a2b689f6fb6237e0ff7f1ce2eeb444a7a9fba1e95c5",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-007",
+      "halk": "Elentha",
+      "ekran": "Ayarlar_Grafik_Onizleme",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "a73c6c75e608c59f13b5a52ea49db567321b4adc67e10b354a66bb9ea7d483be",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-008",
+      "halk": "Kragmir",
+      "ekran": "Ayarlar_Grafik_Onizleme",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f526f3cabe07d05984f45c7ba64ef6e62ae28e49ffcf0541967cc3d14c12ee89",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-009",
+      "halk": "Elentha",
+      "ekran": "Bagimsiz_Canta",
+      "dalga": "Dalga1_Cekirdek",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "8aaf63a3088aab2d45ef9fa717557d6a764b5606ddaadbc8a0f2ec7fd475cd0f",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-010",
+      "halk": "Kragmir",
+      "ekran": "Bagimsiz_Canta",
+      "dalga": "Dalga1_Cekirdek",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "ce320084c9ab10c0cb20237e542a1edb24a720a5e7b4d9b0fb72afae6f895e02",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-011",
+      "halk": "Elentha",
+      "ekran": "Balik_Tut",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "dec62204d85c33c2c7dfd33b835d146b54f122a77c35286eeb359014f954aae6",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-012",
+      "halk": "Kragmir",
+      "ekran": "Balik_Tut",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "b3b53329f9f6415656611cffb575029409e9141f48992ee04289de7e9d49347c",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-013",
+      "halk": "Elentha",
+      "ekran": "Basarimlar_Koleksiyon",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "a7a8b3c15166b8f273f745b9925f36bcd0118709ba6a48eb743092c223fa4a1a",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-014",
+      "halk": "Kragmir",
+      "ekran": "Basarimlar_Koleksiyon",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "5758d0bb6f9681723a799b8c365bc60810bbd54d856fd72eb65bfac72b3ed12e",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-015",
+      "halk": "Elentha",
+      "ekran": "Baskent_Ana_Ekran_HUD",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "a9082fa3a6d8906356d19fa6d71e6cb51fac984d841436928df6346e30c48e77",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-016",
+      "halk": "Kragmir",
+      "ekran": "Baskent_Ana_Ekran_HUD",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "eab3a8f04187a5c9f54c0cd2562a7c2e7cf77c3cd79b30fdde9f85f525d9f63a",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-017",
+      "halk": "Elentha",
+      "ekran": "Bildirimler",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "a7e971408774d6c54b2aaf3437519896641281c48cfce7decb26fa54b26d3d4e",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-018",
+      "halk": "Kragmir",
+      "ekran": "Bildirimler",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "572a78b1e55f13b2c889dd91cdec99068d8e59c1d5f58ee8eb99a9e6eb16f4db",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-019",
+      "halk": "Elentha",
+      "ekran": "Buyuk_Ors",
+      "dalga": "Dalga1_Cekirdek",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "e4880667dc1ec072155cf211892bd6429a9e721c8100f0782604fb514552fe8a",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-020",
+      "halk": "Kragmir",
+      "ekran": "Buyuk_Ors",
+      "dalga": "Dalga1_Cekirdek",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "ea419c2cab7e75a415d0915c7b85c780ac832540eeceed9c1df6ca1d460228b6",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-021",
+      "halk": "Elentha",
+      "ekran": "Cevrimici_Oduller",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "86f011a2b2c783c96aa8f142f6cd2f6565f207e6845a62ea308aeb0fed2af5f9",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-022",
+      "halk": "Kragmir",
+      "ekran": "Cevrimici_Oduller",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "754cc509d1ed6b3dbf9c8e22c424deb10a2704294346b0bb5b3d9c653718f928",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-023",
+      "halk": "Elentha",
+      "ekran": "Diyar_Haritasi",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "06e69a29c00626d8915d671dc1709004b44450e5bf9146484adde47faf1962f5",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-024",
+      "halk": "Kragmir",
+      "ekran": "Diyar_Haritasi",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "783de23a8783afa88225909a34ae62e1729c8639e5552fddcb2494d325934169",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-025",
+      "halk": "Elentha",
+      "ekran": "Diyarin_Hali",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "2cc627a5de78ac58a791ced81bc15da9d548767f5914db22a7abab8623862e77",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-026",
+      "halk": "Kragmir",
+      "ekran": "Diyarin_Hali",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "c65f621723bc843cc186d7f6fc1cb3351e8b00353ab8bbfe8e88322f346f2d69",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-027",
+      "halk": "Elentha",
+      "ekran": "Duyurular",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "091e9819aad3775e1996ee0e1d7aff1a850a1e025638a8391b02c8c7bf7e58ef",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-028",
+      "halk": "Kragmir",
+      "ekran": "Duyurular",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "cce2694a1fc0387a2de102ab10cc0845f6c5e95d65614de75fc28f7a6ef0cb58",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-029",
+      "halk": "Elentha",
+      "ekran": "Han",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "af881aa4ad1dd52b46943af9c2c89e9559ad53b376dae51e4840e4bf834b5d77",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-030",
+      "halk": "Kragmir",
+      "ekran": "Han",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "61c13767e830dc61fe285eacd68f06f9ac85608248142bcd4b300d4639fe8626",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-031",
+      "halk": "Elentha",
+      "ekran": "Iksirci_Maelis",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "0fabc7e3c24897d7c1ce5ac44e92455e8c94392076bcff70b7248a6d76f349b4",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-032",
+      "halk": "Kragmir",
+      "ekran": "Iksirci_Maelis",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "58a4b9efed0383ca6e4e7188a425f70fd95155902bccf8244890ed2941a758b8",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-033",
+      "halk": "Elentha",
+      "ekran": "Kader_Carki",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "a687481f842ca1f517ee30e07401f9df49ce9fd270e33d05994a6265b30cf373",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-034",
+      "halk": "Kragmir",
+      "ekran": "Kader_Carki",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "23dad050d4e0fd232661a4467d561c4c667b4f904af92aef67285748da7fabed",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-035",
+      "halk": "Elentha",
+      "ekran": "Karaborsa",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "c0acf6ac90d612ed1e512ea8542fc2138919e453309c716f1b3710fac4150e22",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-036",
+      "halk": "Kragmir",
+      "ekran": "Karaborsa",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "64eb14da25385531863ad830f11e91206a35b72f3bd47a7daf13ecd861f477b5",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-037",
+      "halk": "Elentha",
+      "ekran": "Karakter_Olusturma",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "4c49a6d0c01e8e7611984a22a5ce41eb43c3e40ccd5a9a8a029487307c9900ab",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-038",
+      "halk": "Kragmir",
+      "ekran": "Karakter_Olusturma",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "333e22965f3c9b881372e5432fde1b07b20efb392aaa2c8845defc774c35b940",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-039",
+      "halk": "Elentha",
+      "ekran": "Karakter_Secme",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "cdf78bc8a4151ab634fe7de0f0b576d928ff9feaeb590f9c551b4befbc00db99",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-040",
+      "halk": "Kragmir",
+      "ekran": "Karakter_Secme",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "b6134ef7e7dbd130c2ad7303d3ea8a19ed1d910bae87eda58b7632d2bcb4f45b",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-041",
+      "halk": "Elentha",
+      "ekran": "Karakter_Ustalik",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "c04c374baeefa1933507912d2c98ad372a6e16fef666019f36a20dbe73799d15",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-042",
+      "halk": "Kragmir",
+      "ekran": "Karakter_Ustalik",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "8a9d80d3bb1a57f1e5ff31a2c6dea144bfa1de36d7d1128fa904a4708b71558b",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-043",
+      "halk": "Elentha",
+      "ekran": "Klan",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "c7b3174870a096a83bfa95222f0a6faffc8c36f1cf5c68a857092508a2241fb0",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-044",
+      "halk": "Kragmir",
+      "ekran": "Klan",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "52f207660400a35d3a4d93f49eb58853946be2105d1b40569df2739900c6a64a",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-045",
+      "halk": "Elentha",
+      "ekran": "Klan_Obasi_HUD",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "66d07623e4637759d4776684597e054cf9a41773538e4a9ec6386def327f75a3",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-046",
+      "halk": "Kragmir",
+      "ekran": "Klan_Obasi_HUD",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "a842dac62669dcd6a5d130966fc814e8c126428a743c29c354d79b3fef143903",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-047",
+      "halk": "Elentha",
+      "ekran": "Kral_Otagi",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "23f094b5b3c7f4e19d07749c58f02256d1708e1fa4533271591c35f68d8bef1a",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-048",
+      "halk": "Kragmir",
+      "ekran": "Kral_Otagi",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "fd0119a0c05eeb8150a616750802038ea8a87acb49544d4c4add19a098c9591e",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-049",
+      "halk": "Elentha",
+      "ekran": "Kristal_Nobeti",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "89c3c49eaaa07ac465a89931f7be82c5987bc88c2edf93afc8e4057a7d64dc87",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-050",
+      "halk": "Kragmir",
+      "ekran": "Kristal_Nobeti",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "c2b13e742b5a3ddfd6c11e7880432d2a6c7a259033ba0ebbafa69798776e979a",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-051",
+      "halk": "Elentha",
+      "ekran": "Maden",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "1d3e8e926fb3aac9eec13bd71ff63f85b01c4cda14fc77d6d8f151e12762d46e",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-052",
+      "halk": "Kragmir",
+      "ekran": "Maden",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "7f1007088a3e74ac748004a3def898342198e2ad2f00c6d06ee8ca492ef3db05",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-053",
+      "halk": "Elentha",
+      "ekran": "Menu_Cekmecesi",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "040891fa673c4821ee7ed48b36980422898dddcbf9ec17a00e0f46079668e740",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-054",
+      "halk": "Kragmir",
+      "ekran": "Menu_Cekmecesi",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "5210f4ff3f79cbc13c31973c2e16f9af786562c2f7afb9a716b29120ba9cade9",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-055",
+      "halk": "Elentha",
+      "ekran": "Meydan_Dovus",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "010965d89ee922f4c968ff9a14ff4061576a34638dffb9fd3f86accac1b9e4fa",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-056",
+      "halk": "Kragmir",
+      "ekran": "Meydan_Dovus",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "8ac7967af6e72abfa7e4b080a576b65a35f354f71b8528ba6ca81f1897f354c7",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-057",
+      "halk": "Elentha",
+      "ekran": "Meydan_Marketi",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "8c790bc204c9c3790939a9c097b2c61e65fc9b2b5309b2ef69867ecee8142b48",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-058",
+      "halk": "Kragmir",
+      "ekran": "Meydan_Marketi",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "4e5701c1479e0946b680066c9178bc371570995de4a53966304e5c0a15d88b75",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-059",
+      "halk": "Elentha",
+      "ekran": "Meydan_San_Divani",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "96745360813ddc8975250fa248c9aefa6713887891bd395480eeb8f1f644b3e1",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-060",
+      "halk": "Kragmir",
+      "ekran": "Meydan_San_Divani",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "cfc57ff6e371e9b16d4f0011ff600b2d501bf672604627cfaa863d816b02510e",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-061",
+      "halk": "Elentha",
+      "ekran": "Meydan_Sezonu",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "af586fa357927d45d8609792a69aff4445d7b8d0dd51397b779ee3ff9c8de9b5",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-062",
+      "halk": "Kragmir",
+      "ekran": "Meydan_Sezonu",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f98a3388f5eabce3069cc41279a5428bbc40600dc281bc6101ed5443db5879c7",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-063",
+      "halk": "Elentha",
+      "ekran": "Ogretici_Orman",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "bf7369e7f3d8af92ab32dc35217e05f1677d12b877a47e6a3c248c451207c694",
+      "varlik_sayisi": "2"
+    },
+    {
+      "p35_id": "P35-064",
+      "halk": "Kragmir",
+      "ekran": "Ogretici_Orman",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "ce09a0f540c26efa283e7d1017f50207e92f1a17a1e5f5dd05c69f5c9508cdfd",
+      "varlik_sayisi": "2"
+    },
+    {
+      "p35_id": "P35-065",
+      "halk": "Ortak",
+      "ekran": "Ortak_Sunucu_Secimi",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "29d609ecb21c9874c47b0e155be1429685c10772878412ba7da11ea74a1158a6",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-066",
+      "halk": "Ortak",
+      "ekran": "Ortak_Yukleme",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "2a63546e204b6d945242c76b1ac714cde3cb3064039c70b40c45e2083c9dc54e",
+      "varlik_sayisi": "2"
+    },
+    {
+      "p35_id": "P35-067",
+      "halk": "Elentha",
+      "ekran": "Oyuncu_Pazari",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "574525c835dfe7ed9785eb86e43ea63653e65549d3878261e1b99fb6a851c0f0",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-068",
+      "halk": "Kragmir",
+      "ekran": "Oyuncu_Pazari",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f52e3c7bb951daa4a90db95506bdb5136714bbe2ab4b835b2ec13f9d2224c47b",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-069",
+      "halk": "Elentha",
+      "ekran": "PVE_Bolgeler",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "801b6dd45afd9f2998fa28f7d0447632bb148adfdc020722db179b0607506e8a",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-070",
+      "halk": "Kragmir",
+      "ekran": "PVE_Bolgeler",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "d6aa190bcaccf9bfcddce8120ac7d1ac432fd362892ad291733a9d82f50dd0b3",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-071",
+      "halk": "Elentha",
+      "ekran": "PVE_Dunya_Baskini",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "040e5b2c09546c7d1ed3fa43e7df158240fe1fab90d1542c98ef32f339fca610",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-072",
+      "halk": "Kragmir",
+      "ekran": "PVE_Dunya_Baskini",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "84033b72e9952c03bff342c42e43795437e59c258b4830293fd112548bd97988",
+      "varlik_sayisi": "7"
+    },
+    {
+      "p35_id": "P35-073",
+      "halk": "Elentha",
+      "ekran": "PVE_Zindanlar",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "695f6e2426bfc783411ffae7736f2e187d8249f580e9863b5979a06ca3fa8fa1",
+      "varlik_sayisi": "9"
+    },
+    {
+      "p35_id": "P35-074",
+      "halk": "Kragmir",
+      "ekran": "PVE_Zindanlar",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f1b4eefad9ff36edaa7d29ae034fb76fb66be855333c22e0c7666bdea98c8d29",
+      "varlik_sayisi": "9"
+    },
+    {
+      "p35_id": "P35-075",
+      "halk": "Elentha",
+      "ekran": "Posta",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "d2d6167aa20b7d1f82736f7da8ebddfce17750373bb4c1b97d34d1b04b10f4f0",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-076",
+      "halk": "Kragmir",
+      "ekran": "Posta",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "52e531c2e3c798c6e36c63580c0ebd8eb8d0b6937912452e48a9bad05494167f",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-077",
+      "halk": "Elentha",
+      "ekran": "Premium",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "3cc133cb83bda3a45dd2fe608adcb6e48d3c339c124ec8a54aa4afbe2125d896",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-078",
+      "halk": "Kragmir",
+      "ekran": "Premium",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "233b142d0bcd2efce51fcd7353a063f4faf287f65649c2ef0f4fcde73b9391f2",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-079",
+      "halk": "Elentha",
+      "ekran": "Profil",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "fa257dbb687910d0a1f203b714d3a9969951c68de8de0aa32c373c7a66bdad14",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-080",
+      "halk": "Kragmir",
+      "ekran": "Profil",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "b0d87299ae452a9575f4d0e5ca8bd5cdfd67dc1cbc7cb86b7cbb8c12b4a7d8d6",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-081",
+      "halk": "Elentha",
+      "ekran": "Promosyon_Kodu",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "4038e1f603cc33868c9b56bc49f944046d636fdfd4a18181569504a8c761f2dc",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-082",
+      "halk": "Kragmir",
+      "ekran": "Promosyon_Kodu",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "1508019def5e6ecd1477fb6350d611dfbb43a178cdf9e7fe1634d5b59cbba7ab",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-083",
+      "halk": "Elentha",
+      "ekran": "Saman_Yashka_Diyalogu",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "859eec85b6e7ff5d63b45159df70bb145a751c2e28817d53534643f72e8cd266",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-084",
+      "halk": "Kragmir",
+      "ekran": "Saman_Yashka_Diyalogu",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "3fb5829c7b5e853fa0b906367ab5e0ed4dbc858e980ec506f039a85b17ece2da",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-085",
+      "halk": "Elentha",
+      "ekran": "Savas_Ici_Minimum_HUD",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "421cf4c8af1900103da0146c37263039e93a66b6a0de2d198a9c6d7da4a38656",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-086",
+      "halk": "Kragmir",
+      "ekran": "Savas_Ici_Minimum_HUD",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "4bedf2f37389c5cd73342a75a9cb4aedc93767102eb22196c82158989413bf2f",
+      "varlik_sayisi": "3"
+    },
+    {
+      "p35_id": "P35-087",
+      "halk": "Elentha",
+      "ekran": "Savas_Oncesi_VS",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "07323e3e3bc7e31dd0cc2c50606f49e99e8c192f9689f533380e39eed65e3f65",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-088",
+      "halk": "Kragmir",
+      "ekran": "Savas_Oncesi_VS",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "3c1a888248f7a8d9e901140b3c8933a18f0964eb09d002c118725e62cf04aeae",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-089",
+      "halk": "Elentha",
+      "ekran": "Savas_Sonucu_Zafer",
+      "dalga": "Dalga1_Cekirdek",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "f593fb530b2c65be8bb9c60ba88968b9129dcee40fc6ed244a74bad768266e81",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-090",
+      "halk": "Kragmir",
+      "ekran": "Savas_Sonucu_Zafer",
+      "dalga": "Dalga1_Cekirdek",
+      "onerilen_karar": "KORU",
+      "ozgun_jpg_sha256": "20c04296c3f17e0f528973367ba113e611eb2272e6b6cc897bb9c2d844785c54",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-091",
+      "halk": "Elentha",
+      "ekran": "Siralama",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f019af25d178fc2d966ce0d63573021023d3ce750359928c66421668cedf464f",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-092",
+      "halk": "Kragmir",
+      "ekran": "Siralama",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "1b3bc2d194d6393754cd74b65546db2f0032026b1120a5d9809000e66a741561",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-093",
+      "halk": "Elentha",
+      "ekran": "Sohbet",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "240430d70f70973f8de3c84002b9331628ac2e3f8daee500dc9b34e1ad2ee6b0",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-094",
+      "halk": "Kragmir",
+      "ekran": "Sohbet",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f2bbd679893458771da35803c74b1c5d722aa4215a0339a37d2b6c5dc476fcc2",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-095",
+      "halk": "Elentha",
+      "ekran": "Takvim_Yedi_Gun",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "4867458ea807860649665dd322b1365b058fa9f0969cc7088d19829293bb3ff9",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-096",
+      "halk": "Kragmir",
+      "ekran": "Takvim_Yedi_Gun",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "60d93c5645935e2b28abf7f87c75d1f419bb1543ede40f79c787bbac9a8427dd",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-097",
+      "halk": "Elentha",
+      "ekran": "Tas_Yemini",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "f1afd7bd56422b8e7646719dbb742b0e185bfa4d3dd26bb7613492f0c650bedf",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-098",
+      "halk": "Kragmir",
+      "ekran": "Tas_Yemini",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "68a01e4e9a781f17c8ae84f4fdc07affb27cb59ad4e10f496f7157b229336060",
+      "varlik_sayisi": "6"
+    },
+    {
+      "p35_id": "P35-099",
+      "halk": "Elentha",
+      "ekran": "Tuccar_Halvor",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "939725852f87599d6a7130bb94fc639e723fc46c65338e4762fab6530a6c7f96",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-100",
+      "halk": "Kragmir",
+      "ekran": "Tuccar_Halvor",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "8b18c9aaa2d5ac5d93a931c3d6aea6d2bd3ceff27ef434ca0de7ed2ff69044b3",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-101",
+      "halk": "Elentha",
+      "ekran": "Vahran_Destani",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "3166d6eaf2f37f18cf01d75d589c4557d5b319b9aef977f89d3ebcdd2a108398",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-102",
+      "halk": "Kragmir",
+      "ekran": "Vahran_Destani",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "7250c38b68e1f09e71d6fb18a09c45c1de80f380f03342fd6fa364e72bd3c324",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-103",
+      "halk": "Elentha",
+      "ekran": "Yakut_Al",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "50373a3bbd04ca77e6a2e6095d1c14548a5a88811f1ddb38170bf833d481082b",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-104",
+      "halk": "Kragmir",
+      "ekran": "Yakut_Al",
+      "dalga": "Dalga3_Sosyal_Klan_Etkinlik_Diger",
+      "onerilen_karar": "YENIDEN_KULLAN",
+      "ozgun_jpg_sha256": "c566a33a25441f8b10db007ec56220cffeeba48511375b236a651e8a107d0f38",
+      "varlik_sayisi": "5"
+    },
+    {
+      "p35_id": "P35-105",
+      "halk": "Elentha",
+      "ekran": "Yemin_Pazari_HUD",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "20ce51ac8827a3c5f8d52f2258a758c445ac0e66d159a5788a85bcff7258000b",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-106",
+      "halk": "Kragmir",
+      "ekran": "Yemin_Pazari_HUD",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "CANLI_TEST_BEKLIYOR",
+      "ozgun_jpg_sha256": "c5fd89aa216d4872d0b88fc9ffe167ef9a8b03b97fe94b539f90839f924152ca",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-107",
+      "halk": "Elentha",
+      "ekran": "Yetenekler_Agac",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "bf0ebb67b285bb10cce402eb58ed61cf9e7788db302b2b0e65c710bc5bca46fb",
+      "varlik_sayisi": "4"
+    },
+    {
+      "p35_id": "P35-108",
+      "halk": "Kragmir",
+      "ekran": "Yetenekler_Agac",
+      "dalga": "Dalga2_Savas_Ilerleme_Ekonomi",
+      "onerilen_karar": "HEDEFLI_URETIM",
+      "ozgun_jpg_sha256": "069d6b2e3bd443a1cfe0029127fbb330769fce00532ac4fa8979c6356ce8f523",
+      "varlik_sayisi": "4"
+    }
+  ]
+}

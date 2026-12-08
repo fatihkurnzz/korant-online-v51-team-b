@@ -1,0 +1,18 @@
+{
+  "independent_acceptance": false,
+  "commit": "40a059d",
+  "toplam_ekran": 108,
+  "durum_dagilimi": {
+    "VARLIK_VE_REFERANS_DOGRULANDI_P8_BEKLIYOR": 87,
+    "CANLI_DOGRULANDI_P8_BEKLIYOR": 21
+  },
+  "tur17_live_kosu_sayisi": 12,
+  "tur17_hata_sayisi": 0,
+  "durum17_kayit_sayisi": 17,
+  "opus21_kayit_sayisi": 21,
+  "opus21_hata_sayisi": 0,
+  "savas_packaged_kosu_sayisi": 3,
+  "savas_packaged_hata_sayisi": 0,
+  "savas_packaged_y1_hepsi_ok": true,
+  "savas_packaged_44px_hepsi_ok": true
+}

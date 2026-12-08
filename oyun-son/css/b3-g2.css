@@ -2290,3 +2290,238 @@ html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-rules { padding: 3px 6px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > b { font-size: 11px !important; letter-spacing: 0 !important; max-width: 100% !important; }
 html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > small { font-size: 10.5px !important; letter-spacing: 0 !important; white-space: normal !important; overflow-wrap: anywhere !important; }
+
+/* ==== B3 Tur 17 (Neon) · Kristal Nöbeti (E/K 880/667 TR/EN + Zorunlu Ret Kapama) ==== */
+/* 1) Dalga çubuğu (.nb-bar.wv) sağ/sol elmas uçlarıyla birlikte .nb-st iç alanında kalır (b3-g2:2119 sıfırlamasını aşar, kırpılma sıfır) */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > .nb-bar.wv {
+  width: calc(100% - 22px) !important; max-width: calc(100% - 22px) !important;
+  margin: 3px auto !important; box-sizing: border-box !important; overflow: visible !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > .nb-bar.wv {
+  width: calc(100% - 16px) !important; max-width: calc(100% - 16px) !important;
+  margin: 2px auto !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb .nb-bar.wv::before,
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb .nb-bar.wv::after {
+  width: 9px !important; height: 9px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb .nb-bar.wv::before { left: -6px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb .nb-bar.wv::after { right: -6px !important; }
+
+/* 2) Sol bilgi sütunu: düzenli üstten dizilim, eşit satır aralığı */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-rules {
+  grid-auto-rows: auto !important; align-content: start !important; row-gap: 5px !important; padding: 8px 10px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-rules {
+  row-gap: 3px !important; padding: 5px 7px !important;
+}
+
+/* 3) Durum bilgisi ('Bu nöbete kayıtlı değilsin.') düz parşömen/kehribar şeridi: düğme veya Lav Yürek uyarısı ile karışmaz */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > p.mut {
+  margin: 2px auto !important; padding: 2px 10px !important; border: 0 !important;
+  border-top: 1px solid #c9a45a66 !important; border-bottom: 1px solid #c9a45a66 !important;
+  border-radius: 0 !important; background: #120e0888 !important; box-shadow: none !important;
+  color: #f0dfba !important; font-weight: 600 !important; font-size: 11.5px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > p.mut {
+  font-size: 11px !important; padding: 1px 6px !important;
+}
+
+/* 4) 667 Lav Yürek uyarısı dikey yığılır ve 2. satırda yetim '·' noktası göstermez */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss {
+  flex-direction: column !important; align-items: center !important; row-gap: 0 !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > .nb-boss span::before {
+  content: none !important; display: none !important;
+}
+
+/* 5) Güçlendirme kontrastı + Sıradaki nöbet başlığı 880/667 tutarlı BÜYÜK HARF */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > em {
+  color: #f6e3b6 !important; font-size: 12px !important; text-shadow: 0 1px 2px #000 !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st > em {
+  font-size: 11px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small {
+  text-transform: uppercase !important; font-size: 11px !important; letter-spacing: .02em !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira small {
+  text-transform: uppercase !important; font-size: 11px !important; letter-spacing: -.01em !important;
+}
+
+/* 6) 667 EN üst başlık yetim kelime & ödül satırı sığdırma */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd {
+  width: 60% !important; max-width: 60% !important; padding-right: 10px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd > small {
+  text-wrap: balance !important; font-size: 11px !important; letter-spacing: -.01em !important; line-height: 1.12 !important;
+}
+html.narrow.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > .nb-od > i {
+  font-size: 11px !important; letter-spacing: -.015em !important; gap: 3px !important; line-height: 1.08 !important;
+}
+html.narrow.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-ch > div > .nb-od > i > .rib {
+  width: 14px !important; height: 14px !important;
+}
+
+/* 7) Halk kimliği vurguları: Elentha (safir-altın) / Kragmir (kızıl-bakır) */
+html[data-faction="sancak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head {
+  border-color: #6b9ce0cc !important; box-shadow: inset 0 0 0 1px #000, 0 0 10px #4a82d044, 0 3px 8px #000b !important;
+}
+html[data-faction="sancak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > :is(.nb-rules, .nb-st, .nb-ch) {
+  box-shadow: inset 0 0 14px #244a8433, inset 0 0 0 1px #5c8ed644 !important;
+}
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head {
+  border-color: #d8643ccc !important; box-shadow: inset 0 0 0 1px #000, 0 0 10px #d84a2044, 0 3px 8px #000b !important;
+}
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > :is(.nb-rules, .nb-st, .nb-ch) {
+  box-shadow: inset 0 0 14px #6b1c1044, inset 0 0 0 1px #d45a3844 !important;
+}
+
+/* ==== B3 Tur 17 (Neon) · Savaş Sonucu Zafer / Yenilgi (4-loot button ≥44px + no modal clip + EN 1-line) ==== */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal:has(> .box.p25bres.p25r) {
+  padding: 6px 8px !important; align-items: center !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r {
+  max-height: calc(var(--lh, 100vh) - 12px) !important; display: flex !important; flex-direction: column !important;
+  padding: 2px 14px 10px !important; box-sizing: border-box !important; overflow: visible !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-ust {
+  flex: 0 0 auto !important; margin-top: calc(var(--u) * -32) !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-arma {
+  width: calc(var(--u) * 184) !important; height: calc(var(--u) * 84) !important; margin-bottom: calc(var(--u) * -20) !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-ust {
+  margin-top: calc(var(--u) * -28) !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-arma {
+  width: calc(var(--u) * 156) !important; height: calc(var(--u) * 72) !important; margin-bottom: calc(var(--u) * -16) !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-t {
+  font-size: max(26px, calc(var(--u) * 40)) !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-yil i {
+  width: max(22px, calc(var(--u) * 34)) !important; height: max(22px, calc(var(--u) * 34)) !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-alt {
+  margin: 1px 0 4px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-in {
+  flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; scrollbar-width: none !important;
+  display: flex !important; flex-direction: column !important; justify-content: center !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-cards {
+  gap: 12px !important; align-items: stretch !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card,
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-card {
+  min-height: 110px !important; padding: 7px 14px 22px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card,
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r.yenilgi .p25r-card {
+  min-height: 100px !important; padding: 6px 12px 18px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div) {
+  flex: 0 1 224px !important; max-width: 224px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div) {
+  flex: 0 1 204px !important; max-width: 204px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div) .loot {
+  max-height: 72px !important; gap: 2px !important; padding: 0 14px !important; justify-content: center !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es:has(.loot > div + div + div) .loot {
+  justify-content: flex-start !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot > div:not(:only-child) {
+  min-height: 15px !important; font-size: 11px !important; line-height: 1.08 !important; gap: 4px !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; padding: 0 2px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot > div:not(:only-child) > :is(.ri, .ico) {
+  width: 15px !important; height: 15px !important; flex: none !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-card.es .loot > div:not(:only-child) > :not(.ri, .ico) {
+  overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-ek {
+  flex: 0 0 auto !important; margin: 2px 0 !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25r-ek p {
+  font-size: 12px !important; line-height: 1.15 !important; margin: 1px 0 !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r > .mbtns,
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:last-child {
+  flex: 0 0 auto !important; margin: 4px 0 2px !important; padding: 2px 6px 0 !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25b {
+  height: 44px !important; min-height: 44px !important; white-space: nowrap !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25b.on {
+  height: 46px !important; min-height: 46px !important; font-size: 17px !important;
+}
+html.narrow.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25b {
+  font-size: 11.5px !important; padding: 0 3px !important; letter-spacing: 0 !important; white-space: nowrap !important;
+}
+html.narrow.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .p25b.on {
+  font-size: 14.5px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) {
+  gap: 6px !important; padding: 2px 2px 0 !important; grid-template-columns: 0.8fr 1fr 1.05fr 1.6fr !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(> .p25b.on:nth-child(2)):has(> .p25b:nth-child(4)) {
+  grid-template-columns: 0.74fr 1.06fr 1.05fr 1.65fr !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) .p25b {
+  max-width: none !important; min-width: 0 !important; width: auto !important; padding: 0 8px !important; font-size: 13px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) .p25b.on {
+  padding: 0 12px !important; font-size: 16.5px !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) .p25b[data-a="hub"] {
+  padding: 0 8px !important; font-size: 12.5px !important; letter-spacing: -.015em !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) {
+  gap: 4px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) .p25b {
+  padding: 0 6px !important; font-size: 11.5px !important; letter-spacing: -.015em !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) .p25b.on {
+  padding: 0 10px !important; font-size: 14.5px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box.p25bres.p25r .mbtns:has(.p25b:nth-child(4)) .p25b[data-a="hub"] {
+  padding: 0 6px !important; font-size: 11px !important; letter-spacing: -.02em !important;
+}
+
+/* ==== B3 Tur 17 (Neon) · Profil Modal (#modal .box:has(> .in.pc)) ≥44px ve 667×375 sığma ==== */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .in.pc :is(.mbtns, .mbtns.psoc) > .btn {
+  min-height: 44px !important; height: 44px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) {
+  max-height: calc(var(--lh, 100vh) - 10px) !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) > h2 {
+  padding: 5px 46px !important; margin-bottom: 4px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .in.pc {
+  padding: 6px 10px 8px !important; overflow-y: visible !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .pc-head {
+  padding: 6px 9px !important; gap: 10px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .pc-head .avf.lg {
+  width: 56px !important; height: 56px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .pc-kv {
+  margin: 5px 0 !important; gap: 5px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .pc-kv > div {
+  padding: 3px 4px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .mbtns {
+  margin-top: 5px !important; gap: 6px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal .box:has(> .in.pc) .mbtns.psoc {
+  margin-top: 5px !important; padding-top: 5px !important;
+}
+

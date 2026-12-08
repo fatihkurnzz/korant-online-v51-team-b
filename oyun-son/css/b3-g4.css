@@ -1500,3 +1500,143 @@ html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][dat
 html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) > .yt-desc { margin: 2px 0 2px !important; line-height: 1.1 !important; }
 html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) > .yt-btn { margin-top: 3px !important; }
 html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det > .yt-pv { margin-top: 3px !important; padding: 0 4px !important; }
+
+/* ===================== B3 Tur 17 (Neon) · Yetenekler Ağacı (Zorunlu Ret Kapama + E/K 880/667 TR/EN) ===================== */
+/* 1) Üst sıra kilit rozetleri (.yt-lk) ve satır düğümleri ≥44px tam görünür; 667/880 içinde yarım satır/kesilme yok */
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] {
+  --yp: 46px; --yk: 5px;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v].shut {
+  height: calc(101px + round(down, 100cqh - 101px, 44px)) !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v]:not(.shut) {
+  height: calc(28px + round(down, 100cqh - 28px, 44px)) !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-map {
+  margin-top: var(--yk) !important; padding-top: 1px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-lk {
+  width: 13px !important; height: 13px !important; top: 2px !important; right: 2px !important;
+  box-shadow: 0 0 0 1px #f0cc72cc, 0 1px 2px #000 !important; z-index: 2 !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-lk > svg {
+  width: 8px !important; height: 8px !important;
+}
+
+/* 2) Sol sütun ve 'TEMEL YETENEKLER' başlığı 880 ve 667'de tutarlı BÜYÜK HARF, 108px dar sütunda kesilmeden sığar */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-left h5 {
+  text-transform: uppercase !important; color: #ead8a4 !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] #page:has(> .yt) {
+  padding: 6px 4px 1px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt {
+  grid-template-columns: 112px minmax(0, 1fr) 148px !important; gap: 3px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-left {
+  gap: 0 !important; justify-content: flex-start !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-cls {
+  flex: none !important; height: 44px !important; min-height: 44px !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-left h5 {
+  text-transform: uppercase !important; font: 700 11px/11px 'Source Serif 4', Georgia, serif !important;
+  letter-spacing: -.055em !important; white-space: nowrap !important; margin: 1.5px 0 0 !important; text-align: center !important;
+}
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-base {
+  gap: 1px !important; flex: none !important; justify-content: center !important;
+}
+
+/* 3) 880 'Yalnız Saldırgan uzmanlığında' 3 satıra sıkışmasın, 45 px kalsın (üstteki sıra 30 düğmesini kesmesin) */
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add.yt-add-lk:has(.yt-more.on) {
+  flex-direction: column !important; gap: 1px !important; padding: 1px 4px !important;
+  height: auto !important; min-height: 45px !important; max-height: 45px !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add.yt-add-lk:has(.yt-more.on) {
+  max-height: 54px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add.yt-add-lk:has(.yt-more.on) > .yt-shut {
+  width: 100% !important; height: auto !important; min-height: 0 !important; padding: 0 2px !important; line-height: 1.05 !important; font-size: 11px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add .yt-more.on {
+  height: 16px !important; padding: 0 8px 0 6px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-add .yt-more.on > b {
+  font-size: 11px !important;
+}
+
+/* 4) EN 667 'ASSAULT 0/60' ve 'BULWARK 0/60' kesilmeden/bitişmeden sığsın */
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th {
+  gap: 2px !important; padding: 0 3px !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th::before {
+  width: 14px !important; height: 16px !important; margin-right: 0 !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > b {
+  font-size: 11px !important; letter-spacing: -.035em !important; min-width: 0 !important; overflow: visible !important; text-overflow: clip !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > small {
+  padding-left: 2px !important; font-size: 11px !important; flex: none !important;
+}
+
+/* 5) Savaş düzeni etiketi + yuva boyutu + sağ panel +1/+5 taşma/kesilme önlemi */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-bar > .yt-load small {
+  display: inline !important; font-size: 11px !important; letter-spacing: -.02em !important; color: #e8d8b2 !important; white-space: nowrap !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-bar > .yt-load {
+  gap: 4px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-bar > .yt-load .yt-ls {
+  width: 22px !important; height: 22px !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-bar > .yt-load .yt-ls {
+  width: 21px !important; height: 21px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det > .yt-desc {
+  color: #f4ebd4 !important; font-size: 12px !important; line-height: 1.25 !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) {
+  padding: 3px 4px 2px !important; overflow-y: auto !important; scrollbar-width: none !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) > .yt-dh {
+  gap: 4px !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) > .yt-desc {
+  font-size: 11px !important; margin: 1px 0 !important; line-height: 1.08 !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) > .yt-kv > div {
+  line-height: 11.5px !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det:has(> .yt-pv) > .yt-req {
+  margin: 1px 0 0 !important; padding: 1px 3px !important; font-size: 11px !important; line-height: 1.06 !important;
+}
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-det > .yt-pv {
+  margin-top: auto !important; padding: 1px 3px !important; flex: none !important;
+}
+
+/* 6) Düğüm çerçeve bütünlüğü + açık/kilitli görsel ayrım + halk kimlikleri (Elentha mavi-altın, Kragmir kızıl-ateş) */
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.pas::before {
+  border-radius: 9px !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.lock > .yt-ic {
+  filter: brightness(.85) contrast(1.06) saturate(.7) !important; opacity: .88 !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v].shut .yt-n.lock > .yt-ic {
+  filter: brightness(.72) contrast(1.05) saturate(.55) !important; opacity: .8 !important;
+}
+html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n.on > .yt-ic {
+  filter: brightness(1.38) contrast(1.16) saturate(1.22) !important; opacity: 1 !important;
+}
+html.v15-halk[data-faction="sancak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th {
+  background: linear-gradient(180deg, #0a1428f2, #10203ce0) !important; border-bottom-color: #5a8ed8 !important;
+}
+html.v15-halk[data-faction="sancak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v="savunma"] {
+  box-shadow: inset 0 0 18px #3872c838 !important;
+}
+html.v15-halk[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th {
+  background: linear-gradient(180deg, #280c08f2, #180705e0) !important; border-bottom-color: #d95a34 !important;
+}
+html.v15-halk[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v]:not(.shut) {
+  box-shadow: inset 0 0 16px #d84a2038 !important;
+}
+

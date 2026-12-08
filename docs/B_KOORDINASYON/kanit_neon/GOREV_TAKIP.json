@@ -8,142 +8,218 @@
   "items": [
     {
       "id": 1,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "/home/antigravity/korant-kanit/b3/tur17_cift"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 2,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "/home/antigravity/korant-kanit/b3/tur17_cift"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 3,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "/home/antigravity/korant-kanit/b3/tur17_cift"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 4,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "/home/antigravity/korant-kanit/b3/tur17_cift"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 5,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "oyun-son/css/b3-g2.css",
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 6,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "oyun-son/sahneler/diyar_haritasi.webp",
+        "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 7,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 8,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 9,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 10,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "oyun-son/kaynak.html",
+        "oyun-son/css/b3-g2.css",
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
+        "/home/antigravity/korant-kanit/b3/durum17/verify_durum17.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 11,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/P35_17_DOGRU_DURUM_RAPOR.csv",
+        "/home/antigravity/korant-kanit/b3/durum17/verify_durum17.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 12,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/OPUS_21_YENIDEN_CEKIM_RAPOR.csv",
+        "/home/antigravity/korant-kanit/b3/opus21/verify_opus21.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 13,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/115_SES_ANIM_RAPOR.csv",
+        "/home/antigravity/korant-kanit/b3/ses115/verify_ses_anim115.json",
+        "/home/antigravity/korant-kanit/b3/ses_baglanti.json",
+        "/home/antigravity/korant-kanit/b3/ses_denetim.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 14,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/32_KAPANIS_RAPOR.csv"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 15,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 16,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
+        "/home/antigravity/korant-kanit/b3/savas_o/o7o8_880.json",
+        "/home/antigravity/korant-kanit/b3/savas_o/bopen_2x.json",
+        "/home/antigravity/korant-kanit/b3/savas_o/p33_880.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 17,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
+        "/home/antigravity/korant-kanit/b3/savas_o/packaged/verify_savas_packaged.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 18,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
+        "/home/antigravity/korant-kanit/b3/savas_o/s1_25_880.json",
+        "/home/antigravity/korant-kanit/b3/savas_o/s1_25_667.json",
+        "/home/antigravity/korant-kanit/b3/savas_o/s1_25_412.json",
+        "/home/antigravity/korant-kanit/b3/savas_o/s1_5_880.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 19,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.md"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
       "id": 20,
-      "status": "ACIK",
-      "evidence": [],
-      "source_sha": null,
+      "status": "KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json"
+      ],
+      "source_sha": "team-b/batu-devam (Faz 1)",
       "independent_acceptance": false
     },
     {
@@ -761,5 +837,13 @@
     "B4 performans olcumleri bos VM'de, sifir arka plan iscisi ve sifir paralel alt ajanla gerceklestirilir.",
     "K3 geregi butun alt ajanlarin calismalari Neon katkisi sayilir ve katki matrisine kaydedilir; hicbir alt ajan bagimsiz B3 veya P8 kabulu veremez.",
     "Bu kurallar tum calisma boyunca ve oturum kesintilerinden sonraki devam oturumlarinda gecerlidir."
-  ]
+  ],
+  "handover_policy": {
+    "target_successor": "Claude Fable",
+    "channel": "github_only",
+    "drive_forbidden": true,
+    "branch": "team-b/batu-devam",
+    "trigger": "5 saatlik limitin %20 kaldiginda veya her faz sonu",
+    "prompt_file": "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
+  }
 }

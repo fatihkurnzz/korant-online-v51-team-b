@@ -1,0 +1,33 @@
+kaynak_id,baslik,kaynak_durum,b_sorumlu,bagimsiz_dogrulayici,b_durum,commit_derleme,kanit_yolu,gelistirici_karar,independent_acceptance
+KAPANIS-01,"Sunucu-otoriteli savaş, hamle arama açığı",Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-02,Güvenlik/istismar testleri,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-03,Özgün R28 kabulü (54×200),Devam ediyor,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-04,R28 istatistik incelemesi,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-05,R29 tamamlayıcı (54×200),Başarısız,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-06,Sur Bekçisi / silah kök mekaniği,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-07,Eşya dengesi (Iron Impact vb.),Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-08,Köz katkı sistemi,Devam ediyor,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-09,XP 40/36/32/28,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-10,Ekonomi doğrulaması,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-11,PvE ve toplu savaş,Devam ediyor,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-12,Hisar tur sınırı,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-13,Sancak/Anıt grup kapısı,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-14,Kül Kulesi Boran,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_3_6_BEKLIYOR,40a059d,Faz 3-6 entegrasyon ve denge asamasinda tamamlanacak,FAZ_3_6_BEKLIYOR,false
+KAPANIS-15,HUD V2.1,Tamamlandı,Neon,P8_BEKLIYOR,GELISTIRICI_DOGRULANDI,40a059d,docs/B_KOORDINASYON/kanit_neon/b3/P35_17_DOGRU_DURUM_RAPOR.csv; docs/B_KOORDINASYON/kanit_neon/b3/OPUS_21_YENIDEN_CEKIM_RAPOR.csv; docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv,GELISTIRICI_DOGRULANDI,false
+KAPANIS-16,108 P35 referansı,Tamamlandı,Neon,P8_BEKLIYOR,GELISTIRICI_DOGRULANDI,40a059d,docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json; docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv,GELISTIRICI_DOGRULANDI,false
+KAPANIS-17,Derli toplu menüler,Tamamlandı,Neon,P8_BEKLIYOR,GELISTIRICI_DOGRULANDI,40a059d,docs/B_KOORDINASYON/kanit_neon/b3/P35_17_DOGRU_DURUM_RAPOR.csv; docs/B_KOORDINASYON/kanit_neon/b3/OPUS_21_YENIDEN_CEKIM_RAPOR.csv,GELISTIRICI_DOGRULANDI,false
+KAPANIS-18,Şaman Yashka tutarlılığı,Devam ediyor,Neon,P8_BEKLIYOR,GELISTIRICI_DOGRULANDI,40a059d,docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.md; test/icerik/yashka_kimlik.mjs,GELISTIRICI_DOGRULANDI,false
+KAPANIS-19,İngilizce yazılı içerik,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_2_BEKLIYOR,40a059d,Faz 2 urun duzeltmeleri ve erken yapit asamasinda tamamlanacak,FAZ_2_BEKLIYOR,false
+KAPANIS-20,Ses manifesti ve lisans,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_2_BEKLIYOR,40a059d,Faz 2 urun duzeltmeleri ve erken yapit asamasinda tamamlanacak,FAZ_2_BEKLIYOR,false
+KAPANIS-21,Dinleme kabulü,Engellendi,Neon,P8_BEKLIYOR,KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR,40a059d,docs/B_KOORDINASYON/kanit_neon/b3/115_SES_ANIM_RAPOR.csv,KOD_VE_OLCUM_TAMAM_P8_BEKLIYOR,false
+KAPANIS-22,Gerçek telefon testi,Engellendi,Neon,KAPSAM_DISI,KAPSAM_DISI,40a059d,Chromium responsive ve touch emulasyonu kullanilir (K-12/VM ortami: fiziksel telefon kapsam disi),KAPSAM_DISI,false
+KAPANIS-23,Mobil performans,Devam ediyor,Neon,P8_BEKLIYOR,FAZ_5_B4_BEKLIYOR,40a059d,Faz 5 (B4 bos VM olcumu) asamasinda tamamlanacak,FAZ_5_B4_BEKLIYOR,false
+KAPANIS-24,Regresyon süre aşımları,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-25,Tam regresyon (dondurulan commit),Başlanmadı,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-26,Bağımsız nihai doğrulama,Devam ediyor,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-27,Kullanıcı kabul paketi,Devam ediyor,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-28,Oynanabilir Yapıt,Devam ediyor,Neon,P8_BEKLIYOR,FAZ_2_BEKLIYOR,40a059d,Faz 2 urun duzeltmeleri ve erken yapit asamasinda tamamlanacak,FAZ_2_BEKLIYOR,false
+KAPANIS-29,Eksiksiz ZIP + git bundle,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-30,Uzak depoya push,Engellendi,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-31,Eski kayıt uyumu,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false
+KAPANIS-32,İçerik yükümlülükleri,Tamamlandı,Neon,P8_BEKLIYOR,FAZ_6_7_VE_P8_BEKLIYOR,40a059d,Faz 6-7 B5/B6-Ara/P7 veya bagimsiz P8 asamasinda tamamlanacak,FAZ_6_7_VE_P8_BEKLIYOR,false

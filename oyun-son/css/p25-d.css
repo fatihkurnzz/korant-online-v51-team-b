@@ -99,7 +99,7 @@ html[data-faction="ocak"] #modal .box.p25r .p25r-card.ak { border-image-source: 
 /* Alt: kit düğmeleri (vurgulu tek düğme k-btn1) */
 #modal .box.p25r .mbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 8); width: 100%; margin: calc(var(--u) * 10) 0 0; }
 html.k24[data-faction] #modal .box.p25r .p25b {
-  flex: 1 1 0; max-width: calc(var(--u) * 196); min-width: 0; height: calc(var(--u) * 44); box-sizing: border-box; padding: 0 calc(var(--u) * 4); cursor: pointer;
+  flex: 1 1 0; max-width: calc(var(--u) * 196); min-width: 0; min-height: 44px; height: max(44px, calc(var(--u) * 44)); box-sizing: border-box; padding: 0 calc(var(--u) * 4); cursor: pointer;
   border-width: calc(var(--u) * 12); border-image-width: calc(var(--u) * 12);
   font: 400 calc(var(--u) * 16)/1 Georgia, 'Times New Roman', serif; color: #f1e6cf; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
