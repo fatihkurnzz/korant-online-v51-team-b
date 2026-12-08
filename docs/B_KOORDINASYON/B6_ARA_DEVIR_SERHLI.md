@@ -3,7 +3,7 @@
 - **Tarih:** 2026-12-08
 - **Dal:** `team-b/batu-devam`
 - **Belgenin dayandığı HEAD:** `4715467` (B3 Tur 12 düzeltmeleri)
-- **Teslim SHA'sı:** <!-- SHA -->
+- **Teslim SHA'sı:** `8f104d4` (oyun paketi) + bu belgeyi içeren sonraki commit
 - **Niteliği:** ŞERHLİ ARA TESLİM. Kullanıcı şerhli B6-Ara'ya açıkça izin verdi. Bu belge **nihai kabul değildir.** Hiçbir zorunlu kapı burada PASS ilan edilmez.
 - **Kapsamı:** Bu oturum yalnız grafik (B3) çalışmasını yürüttü. Aşağıdaki bütün mekanik, ekonomi, performans ve teknik açıklar, eksik testler ve tamamlanmamış görevler, devralan kişi sıfırdan araştırmasın diye kayda geçirildi.
 
@@ -83,7 +83,23 @@ Tur 12 düzeltmeleri (`4715467`, 13 dosya) bu ekranların bir kısmını hedefle
 
 ### 3.2 B3 Tur 12 sonucu
 
-<!-- TUR12_SONUC -->
+**Tur 12–16 sonucu (B3 AÇIK — nihai kabul değil):**
+
+| Tur | Ortalama | ≥85 | Zorunlu ret |
+|---|---|---|---|
+| 12 | 88,14 | 98/108 | 0 |
+| 13 | 88,01 | 100/108 | 0 |
+| 14 | — | 102/108 | Kristal, Yetenekler |
+| 15 | 88,19 | 104/108 | Kristal ×2 |
+| 16 | 87,98 | 104/108 | Kristal ×2, Yetenekler_Kragmir |
+
+**Eşik altında kalan 4 ekran (Tur 16, teslim sürümü `8f104d4` paketi):**
+- Kristal_Nobeti_Elentha 80, Kristal_Nobeti_Kragmir 74 — ZORUNLU RET: 667×375'te dalga ilerleme çubuğu orta panelin sağında kesik (TR+EN). Diğer: sahne afişi ince şerit, rozetin 2. satırı "·" ile başlıyor, "Sıradaki nöbet" harf biçimi tutarsız, EN 667 başlıkta "SHRINE" alt satırda, "kayıtlı değilsin" kutusu düğmeye benziyor.
+- Yetenekler_Agac_Elentha 69, Yetenekler_Agac_Kragmir 66 — ZORUNLU RET (Kragmir): 667'de en üst düğüm sırası rozet/çizgileri başlık altında yarı kesik; Öfke ağacında "daha" düğmesi ölçü/dile göre kayboluyor. Diğer: ağaçlar kaydırma arkasında, düğüm durumları ayırt edilmiyor, çerçeve biçimi tutarsız, savaş düzeni yuvaları küçük (18–22px), tepe amblemi/kemer zemini yok.
+- Önerilen çözüm (yapılmadı): Yetenekler'de ağaç içi kaydırmayı kaldırıp tüm düğümleri satır başına 4×44px ızgaraya sığdırmak. Yarım kalan Tur 17 denemesi commit'lenmedi.
+- Not: puanlayıcı sapması ±3–10; Yetenekler Tur 15'te 78/83 iken Tur 16 değişikliğiyle düştü.
+- Ek gözlem: Savas_Sonucu_Zafer_Kragmir TR 880'de 4 satır ganimet düşünce düğme satırı alttan kırpılıyor (33–36px) — veriye bağlı taşma, açık.
+- Kanıt: `kanit_fable/b3/tur12..16_puan.json`, `tur12..16_olcum_ozet.md`.
 
 ### 3.3 B3'te kalan işler (puan dışı)
 
