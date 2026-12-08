@@ -798,7 +798,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       } else if (ev.t === 'wave') {
         // O-2 (B3 isteği): eski dalganın düşman çerçevesi yeni dalganın birimleri yerleşene dek DOM'da kalır (yalnız çizim; savaş mantığı aynı)
         const eskiHud = [];
-        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; eskiHud.push(a.hud); a.char.root.visible = false; }
+        for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; eskiHud.push(a.hud); a.hud.style.visibility = 'hidden'; a.char.root.visible = false; } // B3 T10: çizimi gizlenen düşmanın can çubuğu da gizlenir (DOM'da kalır; havada duran çubuk yok)
         if (ev.n > 0) { setTitle(ev.n); showBanner(`${ev.restore ? 'Raunt' : 'Dalga'} ${ev.n + 1}/${ev.of}`, ev.restore ? 'Tarafın yenilendi' : 'Yeni düşmanlar', 'B'); await wait(0.5); }
         else if (setup.lead) showBanner('Açılış turu', 'Önce sen oynarsın', 'A'); // yaratıklara karşı ilk hamleler partinindir (battle.js: lead)
         if (ev.restore) for (const a of actors.values()) if (a.unit.side === 'A') {

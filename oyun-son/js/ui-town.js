@@ -465,7 +465,8 @@ const gemArt = (k, big) => { const [c, l, d] = SHARD_COL[k] || SHARD_COL.kor, u 
     <polygon points="18,40 82,40 64,40 50,6 36,40" fill="#fff" opacity=".18"/><path d="M28 30 L34 22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>`; };
 // Çarkın ödül dilimleri (B3 Tur 5, G5 isteği): simge ödülün GERÇEK türünden seçilir (WHEEL.pool sırasına bağlı değil):
 // bileği taşı kademesine göre stone1/stone2 (İnce/Usta), kademe eşyası kılıç, muska, yakut (gem), eşsiz eşya yıldız. Oran = w / toplam.
-const WH_IC = x => x.give === 'gear' ? 'sword' : x.give === 'unique' ? 'star' : x.give?.t === 'stone' ? 'stone' + x.give.g : x.give?.t === 'yakut' ? 'gem' : x.give?.t || 'passive';
+// B3 T10 (G5): eşya dilimleri düz kod simgesi (yıldız/kılıç) yerine boyalı ödül sandığı (V13/V15 mevcut varlık)
+const WH_IC = x => x.give === 'gear' ? 'sandik' : x.give === 'unique' ? 'sandik7' : x.give?.t === 'stone' ? 'stone' + x.give.g : x.give?.t === 'yakut' ? 'gem' : x.give?.t || 'passive';
 const whPct = x => Math.round(100 * x.w / WHEEL.pool.reduce((a, y) => a + y.w, 0));
 // B3 T7 (ortak, G1/G5 isteği): çark havuzdaki öğe sayısı kadar dilimle çizilir (--n; dilimler ve ayraçlar b3-g5.css'te CSS ile, ilk dilim
 // ibrenin altında). Simgeler büyük boyalı ödül simgesi (riBuyuk; boyalısı olmayan türde aynı kutuda kod simgesi). Yalnız çizim: oran ve

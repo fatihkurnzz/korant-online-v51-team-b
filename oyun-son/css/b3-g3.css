@@ -1069,3 +1069,36 @@ html[data-faction][data-faction] #win#win#win:is(:has(.mz), [data-icm="klan"], :
 /* 9-3. PROFİL EN: "MEMBERSHIP: NONE" düğme kenarlarına dayanmaz (harf aralığı ve iç boşluk) */
 html.lang-en.p23[data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .btn { letter-spacing:.02em !important; padding-inline:10px !important; font-size:12px !important; white-space:nowrap; }
 html.lang-en.narrow.p23[data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .btn { font-size:11.5px !important; padding-inline:8px !important; }
+
+/* ================= B3 TUR 10 (G3) ================= */
+/* 10-1. KRAL OTAĞI · Başbuğ: EN 880'de 3. adayın iki satıra kırılan sözü liste altında kesiliyordu → taht boş kartı 880'de alçak
+   (taht 72 px), aday satırları sıkı; üç aday (iki satırlı sözle) ilk görünüme tam sığar. Seçim başlığındaki çizgi metnin altında kalır. */
+html[data-faction][data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) { min-height:76px !important; grid-template-columns:74px minmax(0,1fr) !important; padding-block:2px !important; }
+html[data-faction][data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart > .p23-taht.bos { width:72px !important; height:72px !important; }
+html[data-faction][data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) p { line-height:1.2 !important; margin:0 !important; }
+html[data-faction][data-faction] #win#win#win[data-icm="taht"] .row.cand > .grow > .cslo { line-height:1.12 !important; }
+/* 10-2. PROFİL 667: ⚙ ve ✕ düğmeleri başlık bandında yukarı alınır (44×44 korunur) → Güç/Meydan/Başarım kartlarına binmez.
+   EN 667: alt eylem düğmeleri (CHARACTER / MEMBERSHIP: NONE / ACHIEVEMENTS) "auto" sütunla sağ sütunu 425 px'e itip kartları sağ çerçeveye
+   taşırıyordu ("XP 0.0%" çerçeveye dayalı) → eşit kesirli sütun, uzun etiket iki satıra kırılır; sağ sütun ızgara izine sığar. */
+html.narrow.p23[data-faction][data-faction][data-faction] #modal#modal .box.pq-box .pp-gear { top:-8px !important; }
+html.narrow.p23[data-faction][data-faction][data-faction] #modal#modal .box.p23p.pq-box > .x { top:-8px !important; }
+html.narrow.p23[data-faction][data-faction][data-faction] #modal#modal .box.pq-box .pq-r { min-width:0 !important; max-width:100%; }
+html.lang-en.narrow.p23[data-faction][data-faction][data-faction] #modal#modal .box.pq-box .pq-acts { grid-template-columns:minmax(0,.86fr) minmax(0,1.2fr) minmax(0,1fr) !important; gap:5px !important; }
+html.lang-en.narrow.p23[data-faction][data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .btn { white-space:normal !important; line-height:1.05 !important; padding-inline:3px !important; font-size:11px !important; letter-spacing:0 !important; min-width:0 !important; text-align:center; }
+/* 10-3. KLAN KARARGÂHI: pencere ekranın sol kenarına yapışıktı → sol kenarda sahne payı (880: 20 px, 667: 12 px);
+   klan listesinin altta kesilen kartı için liste kayar ve alt kenarda solma + "▾" ipucu (sona inince söner) */
+html[data-faction][data-faction] #win#win#win.icm-var[data-icm="klan"] > .frame { margin-left:12px !important; } /* left satır içi (!important) ayarlanıyor → kaydırma margin ile */
+html.narrow[data-faction][data-faction] #win#win#win.icm-var[data-icm="klan"] > .frame { margin-left:6px !important; }
+@supports (animation-timeline: scroll()) and (mask-clip: no-clip) {
+  html[data-faction][data-faction] #win#win#win.icm-var[data-icm="klan"] section.page { mask-clip: no-clip; mask-repeat: repeat; animation: b3-kaydir-ipucu linear both; animation-timeline: scroll(self y); }
+}
+/* 10-4. ARKADAŞLAR: pencere ekran yüksekliğini dolduruyordu (üst tepelik ekranın üst kenarında kesik) → üst/alt kenarda pay;
+   sekme alt başlıkları 667'de bir punto büyük */
+html[data-faction]:not(.kb):not(.vkb) #win#win#win#win.derli[data-scr="arkadas"]:not(.icm-var) .frame { --wc-h: min(calc(var(--lh) - 44px), 620px) !important; top: calc(50% + 9px) !important; }
+html.narrow[data-faction]:not(.kb):not(.vkb) #win#win#win#win.derli[data-scr="arkadas"]:not(.icm-var) .frame { --wc-h: calc(var(--lh) - 34px) !important; top: calc(50% + 8px) !important; }
+html.narrow[data-faction][data-faction] #win#win#win[data-scr="arkadas"] nav.tabs > button small { font-size:11.5px !important; }
+/* 10-5. MEYDAN · DÖVÜŞ 667: rakip kartında halk rozeti portrenin yüz hizasındaydı → portrenin alt sol köşesine (omuz hizası) iner */
+html.k24.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-fac { top:72px !important; font-size:11px !important; }
+/* 10-6. MEYDAN · ŞAN DÜKKÂNI: boş seviye elmasları koyu zeminde kayboluyordu → açık altın kontur + iç parıltı; dolu elmas parlak altın */
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .mz-pips i { background:linear-gradient(135deg, #3a3326, #1a160f) !important; border:1px solid #d9b870 !important; box-shadow:0 0 3px #e9c97766, inset 0 0 2px #f3dc9a55 !important; opacity:1 !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win .mz-san .mz-pips i.on { background:linear-gradient(135deg, #fff2c0, #e2b24a 55%, #a87420) !important; border-color:#fff0c0 !important; box-shadow:0 0 6px #f3cc66cc !important; }

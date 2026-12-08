@@ -1204,3 +1204,50 @@ html.v15-olustur #tksel#tksel#tksel.ks .ks-list .ks-card { border: solid transpa
 #tksel#tksel#tksel.ks .ks-plate { bottom: calc(var(--pad-b) + 8px) !important; }
 #tksel#tksel#tksel.ks .ks-enter { bottom: calc(var(--pad-b) + 17px) !important; }
 #tksel#tksel#tksel.ks :is(.ks-card small, .ks-plate small, .ks-plate .ks-role, .ks-pl-meta, .ks-local) { font-family: 'Source Serif 4', Georgia, serif !important; }
+
+/* ============ TUR 10 (G4) ============ */
+/* 10-1. AYARLAR · GRAFİK: önizleme değer çipleri kesilmez (EN "Shadow: Ground blob" 880'de "…" oluyordu) → iki satıra kırılabilir;
+   kademe kartlarında başlık üstte sabit hizalı (açıklama 3–4 satır olsa da LOWEST/LOW/MEDIUM/HIGH başlıkları aynı hizada). */
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-onz-cip span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: normal; word-break: normal; display: grid !important; place-items: center; padding-left: 4px !important; padding-right: 4px !important; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-gfx .pa-opt:not(:first-child) { justify-content: flex-start !important; align-content: start !important; padding-top: 7px !important; }
+/* 10-2. KARAKTER 667: çanta sütunu — süzgeç sekmeleri iki sıra (44 px dokunma, kelime kırılmaz) ama ızgara artık TAM 3 sıra (12 eşya):
+   sıralar arası 1 px, sütun iç dolgusu az, alt satır (sayaç · Toplu · akçe) tek sıra 44 px. */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag { padding-top: 1px !important; padding-bottom: 0 !important; gap: 1px !important; row-gap: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs { gap: 1px 2px !important; margin: 0 !important; height: 89px !important; min-height: 89px !important; max-height: none !important; flex: 0 0 89px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid { height: 138px !important; min-height: 138px !important; margin: 0 !important; flex: 0 0 138px !important; scroll-snap-type: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid .ivg { gap: 1px 2px !important; padding: 4px 4px 0 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag .kx-foot { flex-wrap: nowrap !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; margin: 0 !important; gap: 3px !important; justify-content: space-between !important; font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag .kx-foot > span { white-space: nowrap; gap: 2px !important; flex: none; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag .kx-foot > .kx-bulk { min-width: 44px !important; padding: 0 6px !important; flex: 0 1 auto; }
+/* 880: 4. ızgara sırası alt kenara değiyordu → alt satır 44 px, ızgaraya 6 px pay; son sıra tam görünür */
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-bag .kx-foot { height: 44px !important; min-height: 44px !important; padding-top: 0 !important; margin-top: 2px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid .ivg { padding-top: 4px !important; }
+/* 10-3. YETENEK AĞACI: "▾ aşağıda düğüm var" işareti düğüm sırasının seviye rozetine ("35") biniyordu → alt şeridin içine (üst kenar) alınır */
+@supports (animation-timeline: scroll()) {
+  html.v15-halk[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-add::before { top: 2px !important; z-index: 6; width: 16px; height: 7px; }
+}
+/* 10-4. BAŞARIMLAR · KOLEKSİYON: etkin sekme düz doygun mavi yerine koyu lacivert/kızıl zemin + altın kenar ve iç ışıma; ilerleme çubuğu
+   altın çerçeveli, 10 px, parlak uçlu; alt süzgeç düğmeleri kart ızgarasından hafif (içerik genişliğinde, ortalı, kit ikincil düğme) */
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .wbody > nav.tabs > button.on { background: linear-gradient(180deg, #1c3566, #0d1a36 70%, #0a1328) !important; border: 1px solid #e9c977 !important; border-image: none !important; border-radius: 4px !important; box-shadow: inset 0 0 0 1px #f3dc9a99, inset 0 0 12px #f3dc9a33, 0 0 8px #e9c97755 !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .wbody > nav.tabs > button.on { background: linear-gradient(180deg, #5a1d14, #2c0d09 70%, #1e0906) !important; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar { height: 10px !important; border-radius: 5px !important; border: 1px solid #c9a86acc; box-sizing: border-box; background: #07090f !important; box-shadow: inset 0 2px 3px #000c, 0 0 0 1px #000a !important; overflow: hidden; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar > i { border-radius: 4px; height: 100%; display: block; background-image: linear-gradient(180deg, #ffffff70, #ffffff00 55%), linear-gradient(90deg, var(--b2, #2f6fd0), var(--b1, #8fc3ff)) !important; box-shadow: 2px 0 6px var(--b1, #8fc3ff), inset -2px 0 0 #fff8 !important; }
+html[data-faction="ocak"][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > .b3-kol-bar > i { --b1: #ffb070; --b2: #a8301a; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats { justify-content: center !important; gap: 8px !important; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats > button { flex: 0 1 auto !important; min-width: 96px !important; padding: 0 16px !important; font-size: 11px !important; background: none !important; border: solid transparent !important; border-width: 0 14px !important; border-image: var(--v13-buton-ikincil) 50% 60 fill / 22px 14px stretch !important; box-shadow: none !important; opacity: .94; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats > button.on { border-image-source: var(--v13-buton-secili-basili) !important; opacity: 1; }
+html.narrow[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] #page:has(> .b3-kols) > .pa-cats > button { min-width: 0 !important; padding: 0 8px !important; flex: 1 1 auto !important; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol h4, html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .b3-kol > b:first-of-type { color: #f1d58c !important; }
+html.narrow[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="basarim"] .wbody > nav.tabs > button small { font-size: 11.5px !important; }
+/* 10-5. ÖĞRETİCİ · ORMAN 667: diyalog metni portreye (Yashka'nın koluna) bitişik başlıyordu → sol pay 18 px;
+   "İleri" düğmesi diyalog çerçevesinin alt köşesinden taşmasın → 6 px yukarı, sayaç da birlikte */
+html.narrow[data-faction][data-faction][data-faction] #p26orman#p26orman .p26o-txt { margin-left: 18px !important; }
+html.narrow[data-faction][data-faction][data-faction] #p26orman#p26orman .p26o-ileri { bottom: 14px !important; }
+html.narrow[data-faction][data-faction][data-faction] #p26orman#p26orman .p26o-say { bottom: 60px !important; }
+/* 10-6. BİLDİRİMLER 667: iki satıra kırılan (özellikle EN) başlık sabit 54 px satırın üst kenarına yapışıyordu → satır içerik kadar uzar,
+   üst/alt 6 px iç pay; EN başlık 12 px / 15 px satır */
+html.narrow[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow { height: auto !important; min-height: 56px !important; padding-top: 6px !important; padding-bottom: 6px !important; overflow: visible !important; }
+html.narrow.lang-en[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow > .pa-nb > b { font-size: 12px !important; line-height: 15px !important; }
+html.narrow[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="bildirim"] .pa-nrow > .pa-nb { row-gap: 3px !important; }
+/* 10-7. ANSİKLOPEDİ · REHBER 667: sol menü etiketleri 12.5 px, normal harf aralığı (önce ~11 px kalın, okunurluk sınırda) */
+html.narrow[data-faction][data-faction][data-faction] #win#win#win#win:has(nav.tabs > [data-id="rehber"]) .rh-nav > button { font-size: 12.5px !important; line-height: 14px !important; letter-spacing: 0 !important; font-weight: 600 !important; }

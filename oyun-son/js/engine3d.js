@@ -309,7 +309,9 @@ function updateFloaters(dt) {
     f.life -= dt;
     const k = 1 - f.life / f.max;
     const s = projectTo(f.pos);
-    f.el.style.transform = `translate(${s.x + f.dx * k}px, ${s.y - 70 * k + f.row * 21}px) translate(-50%,-50%) scale(${k < 0.15 ? 0.6 + k * 4 : 1})`;
+    // B3 T10: yazı üst HUD çerçevelerinin (oyuncu/düşman plakası, Dalga hapı ≈ ekranın üst %20'si) altına girip kesilmesin → üst sınır
+    const y = Math.max(s.y - 70 * k + f.row * 21, view.h * 0.2 + 12 + f.row * 21);
+    f.el.style.transform = `translate(${s.x + f.dx * k}px, ${y}px) translate(-50%,-50%) scale(${k < 0.15 ? 0.6 + k * 4 : 1})`;
     f.el.style.opacity = f.life < 0.3 ? f.life / 0.3 : 1;
     if (f.life <= 0) { f.el.remove(); floaters.splice(i, 1); }
   }

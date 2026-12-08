@@ -296,7 +296,7 @@ function champHtml(c) {
   const F = FACTIONS[c.faction];
   return `<div class="mon"><button class="statue" data-a="pcard" data-id="${esc(c.id)}" style="--fc:${F.color}"><span class="sfig">${statueImg(c)}</span><span class="sped"><b>${TITLES.champ.name}</b><small>${esc(c.name)}</small></span></button>
     <div class="minfo"><h3><span style="color:${F.color}">${esc(c.name)}</span> ${titleChip('champ')}${c.me ? ' <span class="chip up">Bu sensin</span>' : ''}</h3>
-      <div class="kv"><div><small>Taraf</small><span style="color:${F.color}">${F.name}</span></div><div><small>Seviye</small>${c.lvl}</div><div><small>Güç</small>${fmt(c.power)}</div><div><small>Klan</small>${c.clan ? esc(c.clan) : '—'}</div><div><small>Meydan puanı</small>${c.rating ?? '—'}</div><div><small>Lig</small>${c.rating != null ? leagueOf(c.rating).name : '—'}</div></div>
+      <div class="kv"><div><small>Taraf</small><span style="color:${F.color}">${F.name}</span></div><div><small>Seviye</small>${c.lvl}</div><div><small>Güç</small>${fmt(c.power)}</div><div><small>Klan</small>${c.clan ? esc(c.clan) : '—'}</div><div><small>Meydan puanı</small>${c.rating != null ? fmt(c.rating) : '—'}</div><div><small>Lig</small>${c.rating != null ? leagueOf(c.rating).name : '—'}</div></div>
       <p class="mut">Meydan sıralamasının birincisi ${TITLES.champ.name} unvanını ve özel çerçevesini taşır. Unvan en geç 10 dakikada bir güncellenir.</p>
       <div class="mbtns"><button class="btn red" data-a="pcard" data-id="${esc(c.id)}">Kartını aç</button><button class="btn" data-a="rank" data-tab="players">Sıralama</button></div></div></div>`;
 }
