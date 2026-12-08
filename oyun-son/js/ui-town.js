@@ -217,12 +217,23 @@ function pzSecili(l) {
 function pzTablo(all) {
   const rows = pzRows(all), per = pzPer(), pn = Math.max(1, Math.ceil(rows.length / per)); MV.pg = Math.min(MV.pg, pn - 1);
   const pg = rows.slice(MV.pg * per, MV.pg * per + per); if (!pg.some(l => l.id === MV.bsel)) MV.bsel = pg[0]?.id ?? null;
-  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(() => requestAnimationFrame(() => { pzTasma(); pzOlc(); }));
+  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(() => requestAnimationFrame(() => { pzFit(); pzTasma(); pzOlc(); }));
   const body = pg.length ? pg.map(l => { const g = gradeOf(l.item.b, l.item.g); return `<button class="pz-tr g${g}${l.id === MV.bsel ? ' on' : ''}${l.mine ? ' dim' : ''}" data-a="pzSec" data-id="${l.id}"><span class="pz-te">${ico(l.item)}<span class="gn g${g}">${esc(itemName(l.item))}</span></span><span class="pz-tv">${itemBase(l.item.b).req}</span><span class="pz-ts">${esc(l.name)}${l.mine ? ' (sen)' : ''}</span><b class="pz-tf price">${Number.isFinite(l.price) ? fmt(l.price) : '—'} ${ri('akce')}</b></button>`; }).join('') : '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';
   const pager = `<button data-a="pzSayfa" data-pg="${MV.pg - 1}" ${MV.pg > 0 ? '' : 'disabled'} aria-label="Önceki sayfa">‹</button><span class="pz-sno"><b>${MV.pg + 1} / ${pn}</b><small>${rows.length} ilan</small></span><button data-a="pzSayfa" data-pg="${MV.pg + 1}" ${MV.pg < pn - 1 ? '' : 'disabled'} aria-label="Sonraki sayfa">›</button>`;
   return { pager, html: `<div class="pz-liste" style="--pz-per:${per}"><div class="pz-th"><span>Eşya</span><span>Sv.</span><span>Satıcı</span><span>Fiyat</span></div><div id="pzlist" class="pz-tbody">${body}</div></div>${pzSecili(sel)}` };
 }
 // Seçili Eşya gövdesi taşıyorsa altta kaydırma işareti (sona inince kalkar)
+// B3 T9: Seçili Eşya gövdesi taşıyorsa sığan son TAM satırın altında kesilir (yarım stat satırı ve ▾ ile çakışma kalmaz; Çanta ivFit ile aynı yol)
+const PZ_SATIR = '.pz-sh, .pz-sr, .sbx > :not(h4), .pz-bd, .pz-ssat'; // kutu başlığı tek başına son satır olmaz
+function pzFit() {
+  const b = document.querySelector('#win .pz-sbody'); if (!b) return;
+  if (b.classList.contains('pzfit')) { b.classList.remove('pzfit'); b.style.removeProperty('height'); }
+  const H = b.clientHeight; if (!H || b.scrollHeight <= H + 1) return;
+  const t0 = b.getBoundingClientRect().top + b.clientTop - b.scrollTop; let best = 0;
+  for (const e of b.querySelectorAll(PZ_SATIR)) { const r = e.getBoundingClientRect(); if (!r.height) continue; const alt = r.bottom - t0; if (alt <= H + 0.5 && alt > best) best = alt; }
+  if (best < 24) return;
+  b.classList.add('pzfit'); b.style.height = `${Math.round(best)}px`;
+}
 const pzTasma = () => { const b = document.querySelector('#win .pz-sbody'); if (b) b.classList.toggle('tasar', b.scrollTop + b.clientHeight < b.scrollHeight - 4); };
 document.addEventListener('scroll', e => { if (e.target?.classList?.contains('pz-sbody')) pzTasma(); }, true);
 function pzTabloYenile() { const el = document.getElementById('pztablo'), sy = document.getElementById('pzsayfa'), L = cur()?.data?.listings; if (!el || !L) return; const T = pzTablo(L); el.innerHTML = T.html; if (sy) sy.innerHTML = T.pager; }

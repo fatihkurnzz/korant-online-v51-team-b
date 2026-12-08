@@ -527,7 +527,7 @@ export const EN_UI = {
   // ---- Sürüm 12: karakter oluşturma ekranı (ui-olustur.js, gorunus.js, shared/gorunus.js) ----
   'Karakter oluştur': 'Create character', 'Hesapta {0}/{1} karakter': 'Account: {0}/{1} characters', 'Görünüş': 'Appearance', 'İnsan': 'Human', 'Ork': 'Orc', 'Sürükle: döndür · İki parmak ya da tekerlek: yakınlaştır': 'Drag: rotate · Two fingers or wheel: zoom',
   'Geçici model': 'Placeholder model', 'Geçici model · kadın gövdesi geçici': 'Placeholder model · female body is a placeholder', 'Karakter adı': 'Character name', 'Yüz': 'Face',
-  'Saç': 'Hair', 'Saç rengi': 'Hair color', 'Göz rengi': 'Eye color', 'Ten rengi': 'Skin tone', 'Deri rengi': 'Hide color', 'Sakal': 'Beard', 'Vücut': 'Build', 'Boy': 'Height', 'Kısa': 'Short',
+  'Saç': 'Hair', 'Saç rengi': 'Hair color', 'Göz rengi': 'Eye color', 'Ten rengi': 'Skin tone', 'Deri rengi': 'Skin tone', 'Sakal': 'Beard', 'Vücut': 'Build', 'Boy': 'Height', 'Kısa': 'Short',
   'Uzun': 'Long', 'Rastgele': 'Random', 'Varsayılan': 'Default', 'Kadın karakterde yok': 'Not available for female characters', 'Geçici model: kafa, yüz, saç ve sakal koddan üretilir. Dokulu gerçek karakter modelleri henüz yok.': 'Placeholder model: head, face, hair and beard are generated in code. Real textured character models don’t exist yet.',
   'Kadın gövdesi geçici: aynı gövdenin inceltilmiş oranları. Ayrı kadın modeli henüz yok.': 'Female body is a placeholder: slimmer proportions of the same body. A separate female model doesn’t exist yet.',
   'Ad zorunlu.': 'A name is required.', 'Adda boşluk olamaz.': 'The name can’t contain spaces.', 'Ad harfle başlamalı.': 'The name must start with a letter.', 'Yalnızca harf ve rakam kullan (işaret yok).': 'Use only letters and digits (no symbols).',
@@ -1177,6 +1177,7 @@ export const EN_UI = {
   'Mühürlü Oda': 'Sealed Chamber',
   'Bir Mühür Taşı harcar; rastgele bir Boss çıkar. Eşsiz şansı {0} kat, günlük sınır yok.': 'Costs one Seal Stone; a random boss appears. Unique chance ×{0}, no daily limit.',
   '{0} Mühür Taşı {1}': '{0} Seal Stone {1}',
+  '{0} Mühür Taşı': '{0} Seal Stone|{0} Seal Stones', // B3 T9 (B): Zindan şeridi / Mühürlü Oda çipi çoğul (3 Seal Stones)
   'Usta Sınavı': 'Master\'s Trial',
   'Tek kahramanla 3 basamak. Bitiren sınıfın usta yeteneği açılır.': 'Three steps with a single hero. Finishing unlocks that class\'s master skill.',
   'Zindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur.': 'Dungeons take daily attempts or keys instead of energy. Enemies are built to your level.',
@@ -1575,7 +1576,7 @@ export const EN_UI = {
   'Sat · İlan aç': 'Sell · List', 'Her nadirlik': 'Any rarity', 'Her sınıf': 'Any class', 'Eşya ara…': 'Search', 'Fiyat ↑': 'Price ↑', 'Fiyat ↓': 'Price ↓',
   'Yan stat ×{0}': 'Sub-stats ×{0}', 'Set: {0}': 'Set: {0}', 'Su verilmiş': 'Quenched', 'En düşük {0}': 'Lowest {0}', 'Önerilen {0}': 'Suggested {0}', 'En yüksek {0}': 'Highest {0}',
   'Bu süzgeçte ilan yok.': 'No listings match these filters.', 'Silahlar': 'Weapons', 'Zırhlar': 'Armor', 'Erzak': 'Supplies', 'Tüccara sat': 'Sell to merchant', 'Stok {0}': 'Stock {0}',
-  'Sıradanları sat': 'Sell Standard', 'Sıradanları sat ({0})': 'Sell Standard ({0})', 'Standartları seç': 'Select Standard',
+  'Sıradanları sat': 'Sell Commons', 'Sıradanları sat ({0})': 'Sell Commons ({0})', 'Standartları seç': 'Select Standard',
   'Hoş geldin yolcu! İlk silahını benden al; sınıfına uygun olanı ayırdım.': 'Welcome, traveller! Buy your first weapon from me; I set aside one that suits your class.',
   'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.': 'I buy your spare gear for cash. Not as much as a listing, but no waiting.',
   'Yemin Pazarı’nın en dürüst tezgâhı! Kademene göre sağlam mal; raflar her gün yenilenir.': 'The most honest stall in the Oath Market! Sturdy goods for your tier; shelves restock daily.',
@@ -3419,7 +3420,7 @@ export const EN_UI = {
   'Esmer': 'Tan', 'Koyu': 'Dark', 'Abanoz': 'Ebony', 'Yosun': 'Moss', 'Orman': 'Forest', 'Zeytin': 'Olive', 'Kül': 'Ash', 'Kızıl kahve': 'Russet brown',
   'Bataklık': 'Swamp', 'Siyah': 'Black', 'Kestane': 'Chestnut', 'Sarı': 'Golden', 'Açık sarı': 'Light blond', 'Kır': 'Grizzled', 'Ak': 'White',
   'Kömür': 'Charcoal', 'Toprak': 'Earth', 'Kan': 'Blood', 'Kemik': 'Bone', 'Kor': 'Ember', 'Kahve': 'Brown', 'Ela': 'Hazel', 'Yeşil': 'Green',
-  'Mavi': 'Blue', 'Gri': 'Grey', 'Kehribar': 'Amber', 'Zehir yeşili': 'Poison green', 'Deri Rengi': 'Hide Color', 'Ortam': 'Ambience', 'Toplu': 'Bulk',
+  'Mavi': 'Blue', 'Gri': 'Grey', 'Kehribar': 'Amber', 'Zehir yeşili': 'Poison green', 'Deri Rengi': 'Skin Tone', 'Ortam': 'Ambience', 'Toplu': 'Bulk',
   'Dar çene, uzun burun, çekik kaş': 'Narrow chin, long nose, slanted brows', 'Yuvarlak hatlar, küçük burun': 'Rounded features, small nose',
   'Kare çene, geniş burun': 'Square jaw, broad nose', 'Uzun yüz, yüksek elmacık': 'Long face, high cheekbones', 'Sert hatlar, göz üstünde yara izi': 'Hard features, a scar over the eye',
   'İleri çıkık çene, kalın dişler': 'Jutting jaw, thick tusks', 'Kare, çok ağır çene; büyük dişler': 'Square, very heavy jaw; big tusks', 'Kırık diş, yüzünde yara izi': 'Broken tusk, scarred face',
@@ -3460,7 +3461,7 @@ export const EN_UI = {
   'Başlangıç saati': 'Start time', '{0} dilim daha ▾': '{0} more period ▾|{0} more periods ▾', '0 dilim daha ▾': '0 more periods ▾',
   'Çarkın ödülleri': 'Wheel rewards', 'Büyük Ödül': 'Grand Prize',
   'Oyna': 'Play', 'Yeniden oyna': 'Play again',
-  'Gölge: {0}': 'Shadow: {0}', 'Zemin lekesi': 'Ground blot', 'Efektler: {0}': 'Effects: {0}', 'Sade': 'Simple',
+  'Gölge: {0}': 'Shadow: {0}', 'Zemin lekesi': 'Ground blob', 'Efektler: {0}': 'Effects: {0}', 'Sade': 'Simple',
   '{0} · {1} G / {2} M / {3} B': '{0} · {1} W / {2} L / {3} D',
   // B3 en6 (07.12): Ansiklopedi başlık özeti (ui-core.js TAGS.codex) parça parça çevrilip tekil kalıyordu ("146 Creature")
   '{0} Yaratık · {1} Eşya': '{0} Creature · {1} Items|{0} Creatures · {1} Items',
@@ -4548,7 +4549,7 @@ export const EN_EXTRA = {
   "5 dakika": "5 minutes",
   "1 saat": "1 hour",
   "{0}. dakika": "minute {0}",
-  "Nöbet sürüyor · {0}. dakika": "Watch active · minute {0}",
+  "Nöbet sürüyor · {0}. dakika": "Vigil active · minute {0}", // B3 T9 (B): Kristal Nöbeti tek terim (Vigil)
   "Günde {0} kez · bugün {1}/{2}": "{0} times a day · today {1}/{2}",
   "· {0} kez": "· {0} times",
   "{0} · {1}. dakika": "{0} · minute {1}",
@@ -4801,9 +4802,10 @@ export const EN_EXTRA = {
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
 export const EN_CTX = {
+  'Nöbet bitti': [['.nb-st', 'Vigil ended']], // B3 T9 (B): Kristal Nöbeti = Vigil (boşta Nöbet = Watch)
   'Açılış': [['.yt-kv span', 'Unlocks at']], // B3 T8 G4: yetenek bilgi satırı ("Opening: level 3" yerine)
   'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
-  'Açık': [['.wclock, .wslot, .whead, .ph-wn', 'Clear'], ['.dsk-st, .dsx-ft .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
+  'Açık': [['.wclock, .wslot, .whead, .ph-wn', 'Clear'], ['.dsk-st, .dsx-ft .chip, .zsec-k, .zcard .chip, .bk-eylem .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
   // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
   'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
@@ -4824,6 +4826,8 @@ export const EN_CTX = {
   // B3 T8 (G3): Profil üst plakası parti gücü (Power; Güç niteliği değil) · Posta ek düğmesi kısa
   'Güç:': [['.pq-rows', 'Power: ']],
   'Ekleri al': [['.mlx-open', 'Claim']],
+  // B3 T9 (ajan A): Duyurular tür etiketi "Bakım" = sunucu bakımı (Maintenance); Örs'ün "Bakım" sayfası Upkeep kalır
+  'Bakım': [['.pa-tag', 'Maintenance']],
   'Kır': [['.gem-card em', 'Break']], // B3 T8 ortak: Kader Çarkı kart eylemi (başka yerde Kır = saç rengi Grizzled)
 };
 

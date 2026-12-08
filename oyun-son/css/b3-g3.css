@@ -1027,3 +1027,45 @@ html.v15.k24.narrow[data-faction][data-faction] #win#win#win .mz-fight .mz-opp.v
 /* Profil: oyma yuva çerçevesi ::before katmanında (zemin onun altında kalıyordu) → boş yuvada çerçeve katmanı aydınlık, ortası halk tonlu hafif ışık */
 html.p23[data-faction][data-faction] #modal .box.pq-box .pq-eq > .ico.empty::before { background-image:radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--g3gem) 16%, #e8dcc0 14%) 0%, transparent 62%), var(--v13-oyma-yuva-slot) !important; background-size:100% 100% !important; background-position:center !important; background-repeat:no-repeat !important; filter:brightness(1.14) !important; }
 html.narrow[data-faction][data-faction] #win#win#win:has(.row.cand) nav.tabs > button small { text-wrap:balance; }
+/* ===================== B3 Tur 9 (ajan A, G3) ===================== */
+/* 9-1. MEYDAN · SAVAŞ: rakip kartı yeniden dizildi — ad/künye üstte (portrenin üstüne binmez), portre ayrı hücrede yüz tam görünür
+   (yakınlaştırma yok, baş boşluğu üstte), GÜÇ değeri portrenin ALTINDA kendi satırında (yüzün üstüne binmez), ödül satırı, Savaş düğmesi */
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp { display:grid !important; grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto minmax(0,1fr) auto auto !important; grid-template-areas:none !important; row-gap:3px !important; align-items:stretch !important; justify-items:stretch !important; position:relative; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-who { grid-column:1 !important; grid-row:1 !important; margin:0 !important; padding:2px 2px 0 !important; background:none !important; justify-self:center !important; z-index:auto; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team { grid-column:1 !important; grid-row:2 !important; align-self:stretch !important; justify-self:stretch !important; min-height:0 !important; display:block !important; position:relative; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u { height:100%; min-height:0; overflow:hidden; border-radius:6px; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u::after { height:16px !important; background:linear-gradient(transparent, #0009) !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { width:100% !important; height:100% !important; min-height:0 !important; padding:0 !important; object-fit:cover !important; object-position:50% 27% !important; transform:none !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img.mz-v15p.ayna { transform:scaleX(-1) !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow { grid-column:1 !important; grid-row:3 !important; display:flex !important; flex-wrap:wrap !important; justify-content:center !important; align-items:baseline !important; gap:0 6px !important; text-align:center; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow > :is(small, b, em) { grid-column:auto !important; grid-row:auto !important; margin:0 !important; align-self:baseline !important; justify-self:auto !important; text-shadow:0 1px 2px #000; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow > b { font-size:17px !important; line-height:1.05 !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow > em { flex-basis:100% !important; display:flex !important; justify-content:center !important; align-items:center !important; line-height:1.15 !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-go { grid-column:1 !important; grid-row:4 !important; justify-self:center !important; }
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-pow > b { font-size:14px !important; }
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp { row-gap:1px !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win #page:has(> .mz-fight) { container-type:size; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight > .mz-list { flex:none !important; height:max(150px, calc(100cqh - 84px)) !important; grid-template-rows:minmax(0,1fr) !important; align-items:stretch !important; }
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight > .mz-list { height:max(140px, calc(100cqh - 69px)) !important; gap:5px !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp { height:auto !important; min-height:0 !important; }
+html.k24[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { position:absolute; inset:0; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp .mz-fac { display:inline !important; margin:0 !important; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp .mz-fac::before { content:' · ' !important; color:#d9cfb6; }
+/* 880: lig şeridi tek katlı (≈60 px) — portrelere dikey yer kalır; GÜÇ ile ödül tek satırda */
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight > .mz-head { grid-template-rows:auto auto auto !important; row-gap:1px !important; align-content:center; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-tok { grid-row:1 / 3 !important; align-self:center; row-gap:2px !important; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-tok > .mz-tk { display:none !important; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-tok > b { font-size:16px !important; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-rate > b { font-size:14px !important; line-height:1.1 !important; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp > .mz-who > span { white-space:nowrap; }
+html.k24[data-faction][data-faction][data-faction]:not(.narrow) #win#win#win#win .mz-fight .mz-opp > .mz-who :is(small, .mz-fac) { font-size:11.5px !important; white-space:nowrap; }
+/* 667: halk rozeti portrenin sol üst köşesinde (künye iki satır kalır → portreye ≈15 px daha yer) */
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-who { height:30px; overflow:visible; }
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-who :is(b, small) { line-height:15px !important; white-space:nowrap; }
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp .mz-fac { position:absolute !important; z-index:3; left:3px; top:36px; margin:0 !important; padding:0 6px !important; line-height:15px !important; box-shadow:0 1px 3px #000c !important; }
+html.k24.narrow[data-faction][data-faction][data-faction] #win#win#win#win .mz-fight .mz-opp > .mz-team .mz-u img { object-position:50% 22% !important; }
+/* 9-2. Pencere sol üst köşesindeki amaçsız küçük ikon (Meydan, Klan): yalnız bu iki ekranda kaldırıldı */
+html[data-faction][data-faction] #win#win#win:is(:has(.mz), [data-icm="klan"], :has(.kl-tpre)) .frame > header > img.wemb { display:none !important; }
+/* 9-3. PROFİL EN: "MEMBERSHIP: NONE" düğme kenarlarına dayanmaz (harf aralığı ve iç boşluk) */
+html.lang-en.p23[data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .btn { letter-spacing:.02em !important; padding-inline:10px !important; font-size:12px !important; white-space:nowrap; }
+html.lang-en.narrow.p23[data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .btn { font-size:11.5px !important; padding-inline:8px !important; }

@@ -1184,3 +1184,47 @@ html[data-faction][data-faction] #win#win #page > .dm-sum { margin-top: 4px !imp
 html[data-faction][data-faction] #win#win #page > .dmw .zcard > .zc-foot { border-left: 1px solid #c9a45a66; padding-left: 8px; }
 html[data-faction][data-faction] #win#win #page > .dmw .zcard > :is(.zc-bon, .zc-foot) { font-weight: 600 !important; }
 html[data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 { pointer-events: none; } /* başlık bandı komşu düğmelerin dokunma kutusunu örtmesin (44×44) */
+
+/* ==== B3 Tur 9 (ajan B) ==== */
+/* Takvim 667: sekme etiketi sözcük ortasından kırılmaz ("Etkinlikle/r" yok) — sütun biraz geniş, simge-yazı aralığı ve iç dolgu dar;
+   sözcük içi kırma kapalı (overflow-wrap normal), etiket 12 px'te tek satıra sığar */
+@media (max-width: 760px) {
+  html[data-faction][data-faction][data-faction] #win#win:has(.calx) nav.tabs { width: 124px !important; min-width: 124px !important; flex-basis: 124px !important; }
+  html[data-faction][data-faction][data-faction] #win#win:has(.calx) nav.tabs > button { padding-left: 6px !important; padding-right: 4px !important; gap: 5px !important; }
+  html[data-faction][data-faction][data-faction] #win#win:has(.calx) nav.tabs > button > .tico { width: 24px !important; min-width: 24px !important; height: 24px !important; }
+  html[data-faction][data-faction][data-faction] #win#win:has(.calx) nav.tabs > button > span:not(.tico) { overflow-wrap: normal !important; word-break: normal !important; hyphens: none !important; letter-spacing: 0 !important; min-width: 0; }
+  html[data-faction][data-faction][data-faction] #win#win:has(.calx) nav.tabs > button > span:not(.tico) > small { overflow-wrap: normal !important; word-break: normal !important; }
+}
+/* Takvim: günün ödülünü alma düğmesi parlak altın birincil düğme (referans CTA); devre dışıyken soluk */
+html[data-faction][data-faction][data-faction] #win#win .calx-n7 > .row > .btn:not(:disabled) {
+  min-width: 124px !important; font: 700 14px/1 Cinzel, Georgia, serif !important; color: #2a1606 !important; text-shadow: 0 1px 0 #fff3c466 !important; letter-spacing: .04em !important;
+  background: linear-gradient(180deg, #ffe9a0 0%, #f1c45a 38%, #c8902c 70%, #8f5c16 100%) !important; border: 1px solid #fff0b8 !important; border-radius: 6px !important;
+  box-shadow: inset 0 1px 0 #fff8d8, inset 0 -2px 0 #6a3e0a, 0 0 0 1px #5a3608, 0 0 12px #ffd36a99, 0 2px 4px #000c !important; filter: none !important;
+}
+html[data-faction][data-faction][data-faction] #win#win .calx-n7 > .row > .btn:not(:disabled)::before, html[data-faction][data-faction][data-faction] #win#win .calx-n7 > .row > .btn:not(:disabled)::after { display: none !important; }
+/* Balık Tut: tek düğme dili — OLTA AT parlak yeşil birincil (referans CTA, altın kenar); Balık Defteri / Tüccar'a Sat aynı biçimli ikincil
+   (koyu zemin, altın kenar, aynı boy; devre dışı yalnız soluk); göl sahnesi daha aydınlık */
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-go.blk-go:not(:disabled) {
+  background: linear-gradient(180deg, #a8f08a 0%, #56c24e 34%, #2c8a34 70%, #1a5a22 100%) !important; border: 1px solid #ffe7a0 !important; border-radius: 7px !important; color: #fff !important;
+  font: 700 18px/1 Cinzel, Georgia, serif !important; letter-spacing: .06em !important; text-shadow: 0 1px 2px #0a2a0c, 0 0 6px #0a2a0c !important;
+  box-shadow: inset 0 1px 0 #e6ffd8, inset 0 -2px 0 #0e3a12, 0 0 0 1px #3a2a08, 0 0 14px #8aff6a77, 0 2px 4px #000c !important; filter: none !important;
+}
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-go.blk-go::before, html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-go.blk-go::after { display: none !important; }
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn.sm {
+  min-height: 44px !important; height: 44px !important; border-radius: 7px !important; border: 1px solid #c9a45a !important; color: #f3e6c6 !important; text-transform: uppercase; letter-spacing: .04em !important;
+  background: linear-gradient(180deg, #24324e, #121a2c) !important; box-shadow: inset 0 1px 0 #ffffff1f, inset 0 0 0 1px #0008, 0 2px 4px #000a !important; border-image: none !important;
+}
+html[data-faction="ocak"][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn.sm { background: linear-gradient(180deg, #4a2418, #22100a) !important; }
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn.sm::before, html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn.sm::after { display: none !important; }
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-acts > .btn.sm:disabled { filter: grayscale(.6) brightness(.75) !important; }
+html[data-faction][data-faction][data-faction] #modal .box.blkw .blk-scene { filter: brightness(1.22) saturate(1.22) contrast(1.04); }
+/* Maden: pencere alt çerçevesi ekran kenarından 14 px yukarıda (ekrana dayanmaz); 880'de Akçe takası tek satır oranı (1 cevher → 3 akçe) için
+   geniş hücre; takas alt metinleri büyük ve açık renk */
+html[data-faction][data-faction][data-faction][data-faction] #win#win.icm-var.icm-var[data-icm="maden"] > .frame { margin-bottom: 6px !important; } /* ic-mekan.js satır içi bottom:8px; dış pay ile 14 px */
+@media (min-width: 800px) {
+  html[data-faction][data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) !important; }
+  html[data-faction][data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 + .row > .btn.sm { min-width: 52px !important; width: auto !important; flex: none !important; padding-left: 7px !important; padding-right: 7px !important; font-size: 11.5px !important; letter-spacing: 0 !important; }
+  html[data-faction][data-faction][data-faction] #win#win.icm-var[data-icm="maden"] .g2-maden > h3 ~ .row .grow > .mut { font-size: 12px !important; }
+}
+/* Kader Çarkı: alt çerçeve ekran kenarına dayanmaz */
+html[data-faction][data-faction][data-faction] #win#win:has(.g2-cark) > .frame { min-height: min(372px, 100% - 60px) !important; }

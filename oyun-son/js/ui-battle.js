@@ -69,21 +69,32 @@ function gateZones() {
   const mapBg = new URL(GATE_MAP, location.href).href; // P28: seçili bölgenin coğrafyası ortada (GATE_MX); mutlak adres (değişken css/ altından çözülmesin)
   return `<div class="zbg z${Z.id}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span>${zoneOpen(z.id) ? `<em class="zr-yil">${zoneStages(z.id, T).reduce((n, x) => n + (SS[x.id] || 0), 0)}/${stages.length * 3} ★</em>` : ''}</button>`).join('')}</div>${tierBar()}${bagNote()}
     <h3>${Z.name}${T ? ` (${STAGE_TIERS[T].name})` : ''} <span class="mut">· Sv. ${T ? STAGE_TIERS[T].lvl : `${Z.lv[0]}-${Z.lv[1]}`} · ${total}/${stages.length * 3} ★</span></h3>${T ? tierNote(T) : `<p class="mut">${Z.desc}</p>`}${hooks.zoneInfo?.(Z.id) || ''}
-    <div class="stg wide">${tiles}</div><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p></div>`;
+    <div class="stg wide">${tiles}</div><span class="stg-ipucu" hidden aria-hidden="true"></span><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p></div>`;
 }
 // B3 tur 5 (G2): 667×375'te aşama ızgarası (.stg.wide) satır satır kaydırılır; uzun bölge açıklaması (ör. Sisli Çukur, 3 satır) ızgarayı
 // aşağı itince ikinci satır pencerenin altında yarım kalıyordu → ızgara yüksekliği sayfada kalan alana TAM satır olarak yuvarlanır (en az 1).
+// B3 T9 (B): 667'de ızgara kalan alanı TAM kullanır: sığan satır sayısı (en az 44 px) bulunur, satırlar alanı dolduracak kadar uzar (altta boş
+// panel kalmaz); sığmayan aşamalar için ızgaranın altında "▾ 19–25" ipucu (kaydırınca güncellenir; en alttayken "▴ 1–9").
 function stgSigdir() {
   const g = document.querySelector('#win .zbg > .stg.wide'), pg = document.getElementById('page');
   if (!g || !pg) return;
-  g.style.removeProperty('max-height'); g.style.removeProperty('background-size');
+  const ip = g.parentElement.querySelector('.stg-ipucu');
+  for (const k of ['max-height', 'background-size', '--stg-sat']) g.style.removeProperty(k);
+  if (ip) ip.hidden = true;
   if (!document.documentElement.classList.contains('narrow') || getComputedStyle(g).overflowY !== 'auto') return;
-  const st = g.querySelector('.st'); if (!st) return;
-  const sat = st.offsetHeight, ara = parseFloat(getComputedStyle(g).rowGap) || 0, kalan = pg.getBoundingClientRect().bottom - g.getBoundingClientRect().top - 2;
-  const mevcut = g.clientHeight; if (mevcut <= kalan + 1 && (mevcut + ara) % (sat + ara) < 2) return;
-  const n = Math.max(1, Math.floor((Math.min(kalan, g.scrollHeight) + ara) / (sat + ara))), h = n * sat + (n - 1) * ara;
+  const tl = [...g.children]; if (!tl.length) return;
+  const satir = new Set(tl.map(t => t.offsetTop)).size, ara = parseFloat(getComputedStyle(g).rowGap) || 0;
+  const kalan = Math.floor(pg.getBoundingClientRect().bottom - g.getBoundingClientRect().top - 2);
+  const n = Math.max(1, Math.min(satir, Math.floor((kalan + ara) / (44 + ara))));
+  const sat = Math.max(44, Math.min(60, Math.floor((kalan - (n - 1) * ara) / n))), h = n * sat + (n - 1) * ara;
+  g.style.setProperty('--stg-sat', sat + 'px');
   g.style.setProperty('max-height', h + 'px', 'important');
-  g.style.setProperty('background-size', `6px ${Math.max(18, Math.round(h * h / g.scrollHeight))}px, 6px 100%`, 'important');
+  if (g.scrollHeight > h + 2) g.style.setProperty('background-size', `6px ${Math.max(18, Math.round(h * h / g.scrollHeight))}px, 6px 100%`, 'important');
+  if (!ip) return;
+  const no = t => t.querySelector('b')?.textContent || '';
+  const guncelle = () => { const r = g.getBoundingClientRect(), alt = tl.filter(t => t.getBoundingClientRect().top >= r.bottom - 6), ust = tl.filter(t => t.getBoundingClientRect().bottom <= r.top + 6);
+    const L = alt.length ? alt : ust; ip.hidden = !L.length; if (L.length) ip.textContent = `${alt.length ? '▾' : '▴'} ${no(L[0])}–${no(L[L.length - 1])}`; };
+  guncelle(); g.onscroll = guncelle;
 }
 addEventListener('resize', () => requestAnimationFrame(stgSigdir));
 ACT.zone = d => { GV.zone = +d.z; redraw(); };

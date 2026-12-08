@@ -1594,3 +1594,149 @@ html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data
 html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers > div:last-child .bk-od > i:first-child { margin-right: 40px !important; }
 /* B3 T8 ortak (ölçüm): VS "Karakter/Character" 880'de 81×40 ölçüldü (olce.js) → 880'de de 44 px yükseklik, üst boşluk 0 (alt kenar aynı yerde) */
 html:not(.narrow)[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside > .vs2-kr { min-height: 44px !important; height: 44px !important; margin-top: 0 !important; }
+
+/* ==== B3 Tur 9 (ajan B) · PVE Bölgeler ====
+   667: üst blok iki sütun (sol: ad + açıklama · sağ: kademeler + hâkimiyet) → aşama ızgarasına 2–3 tam satır kalır; satırlar kalan alanı doldurur
+   (altta boş panel yok, JS stgSigdir --stg-sat); sığmayan aşamalar için ızgaranın altında belirgin "▾ 19–25" ipucu.
+   İki ölçü: kapı/boss düğümleri büyük ve parlak kızıl rozet + net portre + kalın numara; boss (25) tepesinde taç (V15 premium-tac-bronz;
+   ipucu metni "taçlı olanlar günlük boss"); 25. aşama satırda hizalı (2 hücre kaplamaz). Seçili bölgenin afişi daha belirgin. */
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg { grid-template-columns: minmax(0, 1fr) 212px !important; column-gap: 6px !important; row-gap: 3px !important; align-content: start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .zonerow { grid-column: 1 / -1 !important; grid-row: 1 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .pv-tiers { grid-column: 2 !important; grid-row: 2 !important; align-self: start !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > h3 { grid-column: 1 !important; grid-row: 2 !important; align-self: start !important; margin-top: 1px !important; white-space: nowrap !important; overflow: visible !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > p.mut:not(:last-child) { grid-column: 1 !important; grid-row: 2 / 4 !important; align-self: start !important; margin: 22px -2px 0 -4px !important; padding: 3px 7px 4px !important; font-size: 11.5px !important; line-height: 1.28 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .zinfo { grid-column: 2 !important; grid-row: 3 !important; align-self: start !important; width: 100% !important; min-height: 44px !important; height: auto !important; padding-top: 3px !important; padding-bottom: 3px !important; white-space: normal !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .zinfo > span { white-space: normal !important; line-height: 1.2 !important; font-size: 11px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .zinfo > u { white-space: nowrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg { grid-column: 1 / -1 !important; grid-row: 4 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg.wide { grid-auto-rows: var(--stg-sat, 44px) !important; row-gap: 4px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg.wide > .st { height: var(--stg-sat, 44px) !important; min-height: 44px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg-ipucu:not([hidden]) {
+  display: block !important; grid-column: 1 / -1 !important; grid-row: 4 !important; align-self: end !important; justify-self: center !important; z-index: 4 !important; pointer-events: none !important;
+  margin: 0 0 1px !important; padding: 1px 12px 2px !important; border-radius: 9px !important; font: 700 11px/1.2 Cinzel, Georgia, serif !important; color: #fff2c8 !important; letter-spacing: .04em !important;
+  background: linear-gradient(180deg, #6a4a1c, #2e1e10) !important; border: 1px solid #f0c96a !important; box-shadow: 0 0 8px #f0c96a88, 0 2px 4px #000c !important; text-shadow: 0 1px 2px #000 !important;
+  animation: g2ipucu 1.6s ease-in-out infinite alternate;
+}
+html.narrow[data-faction="sancak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg-ipucu:not([hidden]) { background: linear-gradient(180deg, #2a4a86, #12203e) !important; }
+@keyframes g2ipucu { from { translate: 0 0; } to { translate: 0 2px; } }
+@media (prefers-reduced-motion: reduce) { html.narrow[data-faction] #win .zbg > .stg-ipucu { animation: none !important; } }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg-ipucu[hidden] { display: none !important; }
+/* 25. aşama: satırda tek hücre (24'ün hemen yanında) */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic.boss:last-child { grid-column: auto !important; }
+/* kapı/boss düğümleri: büyük, parlak kızıl rozet; portre net ve küçük (rozetin kızıl göbeği/dikenleri görünür); numara kalın */
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st:is(.gate, .boss) {
+  z-index: 2 !important; transform: scale(1.16) !important; overflow: visible !important; clip-path: none !important;
+  filter: brightness(1.22) saturate(1.25) drop-shadow(0 1px 1px #000) !important;
+  background: radial-gradient(closest-side, #ff5a2a66, #ff5a2a22 62%, transparent 80%) !important;
+}
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img {
+  width: 46% !important; height: 40% !important; inset: 20% 0 0 !important; filter: brightness(1.3) saturate(1.15) contrast(1.05) !important;
+  box-shadow: 0 0 0 1.5px #ffd59a, 0 0 6px #ff7a3a !important; object-position: 50% 28% !important;
+}
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > b {
+  font-size: 15px !important; color: #fff4dc !important; -webkit-text-stroke: .4px #3a0a04; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 6px #ff5a2a !important; align-self: end !important; margin-bottom: 0 !important;
+}
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > .kstars { width: 28px !important; height: 11px !important; margin: 0 0 3px !important; }
+html.narrow.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st:is(.gate, .boss) { transform: none !important; }
+html.narrow.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > img { inset: 16% 0 0 !important; height: 42% !important; width: 50% !important; }
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic { grid-template-rows: minmax(0, 1fr) auto !important; padding-bottom: 3px !important; }
+html.v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.boss::after {
+  content: "" !important; position: absolute !important; left: 50% !important; top: -12px !important; width: 30px !important; height: 21px !important; translate: -50% 0 !important; z-index: 3 !important; pointer-events: none !important;
+  background: var(--v15-premium-tac-bronz) center / contain no-repeat !important; filter: saturate(1.3) brightness(1.15) drop-shadow(0 1px 1px #000) !important;
+  -webkit-mask-image: none !important; mask-image: none !important; height: 21px !important; bottom: auto !important; right: auto !important;
+}
+html.narrow.v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg > .st.boss::after { top: -4px !important; width: 24px !important; height: 17px !important; }
+/* seçili bölge afişi: başlık bloğunun arkasında belirgin (sağ yarıda karartma yok) */
+html.v15-pve[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg::after {
+  background: linear-gradient(90deg, rgba(6, 8, 13, .78) 0, rgba(6, 8, 13, .42) 30%, rgba(6, 8, 13, 0) 55%), var(--g2zr) 50% 45% / cover no-repeat !important;
+  filter: brightness(1.12) saturate(1.12) !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > p.mut:not(:last-child) { background: linear-gradient(90deg, #04060cd9 0%, #04060cb8 55%, #04060c33 100%) !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > p.mut:not(:last-child) { background: linear-gradient(90deg, #0e0504d9 0%, #0e0504b8 55%, #0e050433 100%) !important; }
+
+/* ==== B3 Tur 9 (ajan B) · PVE Zindanlar ====
+   ayrıntı sahnesi aydınlık (yalnız sol metin sütunu koyu); halk arması filigranı ayrıntı kartının sağ üstünde; Gir düğmesi parlak altın birincil;
+   olası ganimet simgeleri büyük; 667'de düzen şeridi sıkı, zindan şeridi adları tek satır (Cinzel büyük harf yerine okunur serif) */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > :is(svg, img.p31-zs) { filter: brightness(1.42) saturate(1.18) contrast(1.04) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::before { background: linear-gradient(90deg, #06080ee8 0%, #06080ec4 36%, #06080e55 54%, #06080e00 66%), linear-gradient(0deg, #06080e80, #06080e00 26%) !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::before { background: linear-gradient(90deg, #110605e8 0%, #110605c4 36%, #11060555 54%, #11060500 66%), linear-gradient(0deg, #11060580, #11060500 26%) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::after {
+  content: "" !important; position: absolute !important; right: 10px !important; top: 8px !important; width: 46px !important; height: 46px !important; z-index: 0 !important; pointer-events: none !important;
+  background: var(--amb-sancak) center / contain no-repeat !important; opacity: .9 !important; filter: drop-shadow(0 0 6px #000) drop-shadow(0 1px 2px #000) !important;
+}
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::after { background-image: var(--amb-ocak) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard::after { width: 24px !important; height: 24px !important; right: auto !important; left: 47% !important; top: 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard .zbtns > .btn.red:not(:disabled) {
+  font: 700 17px/1 Cinzel, Georgia, serif !important; color: #2a1606 !important; text-shadow: 0 1px 0 #fff3c466 !important; letter-spacing: .06em !important;
+  background: linear-gradient(180deg, #ffe9a0 0%, #f1c45a 38%, #c8902c 70%, #8f5c16 100%) !important; border: 1px solid #fff0b8 !important; border-radius: 6px !important;
+  box-shadow: inset 0 1px 0 #fff8d8, inset 0 -2px 0 #6a3e0a, 0 0 0 1px #5a3608, 0 0 12px #ffd36a99, 0 2px 4px #000c !important; filter: none !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard .zbtns > .btn.red:not(:disabled)::before, html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard .zbtns > .btn.red:not(:disabled)::after { display: none !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > .ico { width: 30px !important; height: 30px !important; min-width: 30px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > .ico > img { width: 100% !important; height: 100% !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zgrid.ztek > .zcard > .zscene > .z-gnm .gnm-k > .ico { width: 25px !important; height: 25px !important; min-width: 25px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .zsec > .zsec-k > b { font: 700 12px/1.05 'Source Serif 4', Georgia, serif !important; letter-spacing: 0 !important; white-space: nowrap !important; text-transform: none !important; font-variant: normal !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pv-mod { padding-top: 2px !important; padding-bottom: 2px !important; row-gap: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pv-mod :is(small, .mut, span) { line-height: 1.15 !important; }
+
+/* ==== B3 Tur 9 (ajan B) · Dünya Baskını ====
+   sol sekmeler üstte eşit aralıklı (kurallar kutusu altta); 880'de ödüller referanstaki gibi eşya yuvası: büyük simge üstte, ad altta (iki satır,
+   sözcük içinden kırılmaz); en çok ödüllü üçüncü kademe geniş; ırk katkısı çubuğu kalın, iki halk tonunda zemin + orta çizgi (değer yoksa da okunur) */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win:has(#bkCard) nav.tabs { justify-content: flex-start !important; gap: 8px !important; }
+html:not(.narrow).v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers { grid-template-columns: 30fr 30fr 40fr !important; }
+html:not(.narrow).v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od:has(> .bk-rb) { display: flex !important; justify-content: space-evenly !important; align-items: flex-start !important; gap: 3px !important; padding: 2px 3px 3px !important; }
+html:not(.narrow).v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb {
+  flex: 1 1 0 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 2px !important;
+  padding: 3px 2px 2px !important; min-height: 62px !important; text-align: center !important; border-radius: 4px !important;
+  background: radial-gradient(closest-side at 50% 34%, #ffffff14, transparent 80%), #0007 !important; box-shadow: inset 0 0 0 1px #c9a45a55, inset 0 0 6px #000a !important;
+}
+html:not(.narrow).v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > .rib { --rib: 32px; width: 32px !important; height: 32px !important; }
+html:not(.narrow).v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > span { font-size: 10.5px !important; line-height: 1.1 !important; overflow-wrap: normal !important; word-break: normal !important; text-wrap: balance; hyphens: none !important; }
+html:not(.narrow).lang-en.v15[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-tiers .bk-od > i.bk-rb > span { font-size: 10px !important; letter-spacing: -.01em !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-share {
+  height: 14px !important; border-radius: 7px !important; overflow: hidden !important; position: relative !important;
+  background: linear-gradient(90deg, #c2321e3a 0 50%, #3a7ad83a 50% 100%), #0009 !important; box-shadow: inset 0 0 0 1px #c9a45a88, inset 0 1px 3px #000c !important;
+}
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-share::after { content: "" !important; position: absolute !important; left: 50% !important; top: 1px !important; bottom: 1px !important; width: 2px !important; translate: -1px 0 !important; background: #e8c77a !important; box-shadow: 0 0 3px #000 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-share > i { height: 100% !important; }
+
+/* ==== B3 Tur 9 (ajan B) · Savaş Öncesi (VS) ====
+   VS amblemi referanstaki gibi iri ve parlak (880: 104 px · 667: 70 px; kurallar listesi sıkı); oyuncu kahraman çizimi kartında daha büyük
+   (alttan hizalı ölçek, kart taşanı kırpar); düşman çizimi büyük */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .p27-vsa { width: 104px !important; height: 104px !important; margin: -10px auto -10px !important; z-index: 2 !important;
+  filter: brightness(1.12) saturate(1.15) drop-shadow(0 0 14px #ffb04aaa) drop-shadow(0 2px 4px #000) !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .p27-vsa { width: 70px !important; height: 70px !important; margin: -8px auto -8px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .vrules { grid-template-rows: repeat(3, 21px) !important; row-gap: 1px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vmid .vrules { grid-template-rows: repeat(3, 20px) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside.a { overflow: hidden !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside.a > .vs2-img { transform: scale(1.22) !important; transform-origin: 50% 100% !important; z-index: 1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside.a > :is(.vs2-st, .vs2-kr) { z-index: 2 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside.a > .vs2-img { transform: scale(1.3) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="vs"] #page .vs2 .vside.b > .vs2-img { transform: scale(1.5) !important; transform-origin: 50% 82% !important; }
+
+/* ==== B3 Tur 9 (ajan B) · Kristal Nöbeti ====
+   arma filigranı metnin SOLUNDA (yazının arkasına binmez); afiş yazısının arkasında koyu geçiş (alıntı parlak kristal ışığında okunur);
+   kayıtsızlık durumu kızıl çerçeveli belirgin etiket */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd { padding-left: 60px !important; padding-right: 14px !important; border-radius: 4px !important;
+  background: linear-gradient(90deg, #04060cc4 0%, #04060c8c 45%, #04060c33 72%, #04060c00 90%) !important; }
+html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd { background: linear-gradient(90deg, #0e0504c4 0%, #0e05048c 45%, #0e050433 72%, #0e050400 90%) !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before { left: 4px !important; width: 50px !important; height: 50px !important; opacity: .95 !important; z-index: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd { padding-left: 50px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-head > .nb-hd::before { width: 42px !important; height: 42px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page .nb > .nb-st.run > p.mut { margin: 4px auto 2px !important; padding: 3px 12px !important; border: 1px solid #e0573a !important; border-radius: 4px !important; background: #3a0e08cc !important;
+  color: #ffd9c8 !important; font-weight: 700 !important; font-size: 12.5px !important; text-align: center !important; box-shadow: 0 0 8px #e0573a55 !important; }
+
+/* ==== B3 Tur 9 (ajan B) · Taş Yemini ====
+   şampiyon çizimi net (kontrast + ılık ışık, soluk/hayaletimsi değil); açıklama okunur (büyük, açık renk); düğmeler sağ sütunun altına,
+   heykel kaidesinin alt çizgisiyle hizalı; iki düğme aynı boy */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig .pt.full { filter: contrast(1.28) brightness(1.1) saturate(1.3) sepia(.12) drop-shadow(0 0 6px #ffd58a66) drop-shadow(0 3px 4px #000) !important; opacity: 1 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .minfo { display: flex !important; flex-direction: column !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .minfo > p.mut { font-size: 13px !important; line-height: 1.4 !important; color: #ddd0b2 !important; text-shadow: 0 1px 2px #000 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .minfo > .mbtns { margin-top: auto !important; display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .mon > .minfo > .mbtns > .btn { min-height: 46px !important; height: 46px !important; margin: 0 !important; width: 100% !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk { grid-template-columns: minmax(0, 1fr) !important; row-gap: 2px !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk > * { grid-column: 1 !important; min-width: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk { row-gap: 1px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk > h4 { margin: 0 !important; line-height: 1.05 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub { line-height: 1.1 !important; margin: 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-share { height: 11px !important; }

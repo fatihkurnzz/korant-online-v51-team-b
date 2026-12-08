@@ -102,8 +102,8 @@ const FORM = {
 }; // 22 Kas: yandan 3/4 (parti solda, düşman sağda)
 // O-5/O-6/O-10: yalnız çizim/konum sabitleri (mekanik, hasar, sıra ve süre değişmez)
 export const DD_SAVAS_GORUNUM = {
-  birimOlcek: 1.72,
-  mobOlcek: 1.96,
+  birimOlcek: 1.62, // B3 T9 (B): kahraman biraz küçük, yaratık biraz büyük (iki taraflı karşılaşma; yalnız çizim)
+  mobOlcek: 2.12,
   bossOlcek: 1.15,
   bossX: -1.40,
   bossZ: 12.0,
@@ -399,14 +399,14 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       a.hud.classList.toggle('ally', targetable && u.side === 'A');
       const active = ui.active === u.id && u.alive;
       a.ring.material.color.set(active ? 0xffd36a : u.side === 'A' ? 0x6dff8a : 0xff3a2a);
-      a.ring.material.opacity = active ? 0.9 : targetable ? 0.5 + Math.sin(performance.now() / 150) * 0.35 : 0;
+      a.ring.material.opacity = active ? 0.62 : targetable ? 0.5 + Math.sin(performance.now() / 150) * 0.35 : 0;
       a.ring.rotation.y += 0.01;
     }
     const gor = []; for (const a of actors.values()) if (!a.gone && a.hop !== 0) gor.push(a);
     hudAyir(gor);
     for (const a of actors.values()) {
       if (a.gone) continue;
-      const hx = a.px, hy = a.y ?? a.py; a.y = undefined;
+      const hx = Math.min(innerWidth - (a.hw || 90) / 2 - 4, Math.max((a.hw || 90) / 2 + 4, a.px)), hy = a.y ?? a.py; a.y = undefined; // B3 T9 (B): çubuk ekran içinde (girişte sağ kenarda kesilmez)
       if (hx !== a.hx || hy !== a.hy) { a.hx = hx; a.hy = hy; a.hud.style.transform = `translate(${hx}px, ${hy}px) translate(-50%,-100%)`; }
     }
   });
@@ -416,9 +416,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   if (ui.fast && [2, 3].includes(+PREF.get('dd_speed'))) ui.speed = +PREF.get('dd_speed'); // hatırlanan hız (PvE; 22 Kas: OTO'dan bağımsız)
   clock.scale = ui.speed;
   battleUI.hidden = false;
-  const setTitle = () => {
+  const setTitle = (w = battle.wave) => { // B3 T9 (B): dalga sayacı afişle aynı anda (yalnız gösterim)
     $('#btitle').textContent = title;
-    const n = setup.waves.length, w = battle.wave;
+    const n = setup.waves.length;
     $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
   };
   // Sıra şeridi: sıradaki birimler (sıra çubuğu benzetimi; hız değişikliği yok sayılır, yalnızca gösterim)
@@ -703,7 +703,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         let at = null;
         for (const f of dmgs.length ? dmgs : [null]) {
           const t = f ? byId(f.u) : tgt;
-          if (t !== at) { const dir = A.home.clone().sub(t.char.pos).setY(0).normalize(); await c.moveTo(t.char.pos.clone().addScaledVector(dir, 0.75 * t.char.scale + 0.55 * c.scale), at ? 0.18 : 0.32); at = t; }
+          if (t !== at) { const dir = A.home.clone().sub(t.char.pos).setY(0).normalize(); await c.moveTo(t.char.pos.clone().addScaledVector(dir, 0.85 * t.char.scale + 0.95 * c.scale), at ? 0.18 : 0.32); at = t; }
           await c.swing();
           if (f) applyFx(f, from, special, ctx);
           await wait(0.22);
@@ -799,7 +799,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         // O-2 (B3 isteği): eski dalganın düşman çerçevesi yeni dalganın birimleri yerleşene dek DOM'da kalır (yalnız çizim; savaş mantığı aynı)
         const eskiHud = [];
         for (const a of actors.values()) if (a.unit.side === 'B' && !a.gone) { a.gone = true; eskiHud.push(a.hud); a.char.root.visible = false; }
-        if (ev.n > 0) { showBanner(`${ev.restore ? 'Raunt' : 'Dalga'} ${ev.n + 1}/${ev.of}`, ev.restore ? 'Tarafın yenilendi' : 'Yeni düşmanlar', 'B'); await wait(0.5); }
+        if (ev.n > 0) { setTitle(ev.n); showBanner(`${ev.restore ? 'Raunt' : 'Dalga'} ${ev.n + 1}/${ev.of}`, ev.restore ? 'Tarafın yenilendi' : 'Yeni düşmanlar', 'B'); await wait(0.5); }
         else if (setup.lead) showBanner('Açılış turu', 'Önce sen oynarsın', 'A'); // yaratıklara karşı ilk hamleler partinindir (battle.js: lead)
         if (ev.restore) for (const a of actors.values()) if (a.unit.side === 'A') {
           a.char.revive(a.face, a.home); a.shown = a.unit.maxHp;
@@ -810,7 +810,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         const fresh = us.map(u => { const a = place(u, u.boss ? 1 : rest.length, u.boss ? 0 : rest.indexOf(u), hasBoss); const z = a.home.z; a.char.pos.z = z - 4; tween(0.5, k => { a.char.pos.z = z - 4 + 4 * k; }, ease.out).then(() => fx(EVENT_FX.wave, a.char)); return a; });
         for (const h of eskiHud) h.remove();
         KAM.settle(true); // 22 Kas: yeni dalga → kadraj yeniden kurulur
-        setTitle(); renderOrder();
+        setTitle(ev.n); renderOrder();
         let openDone = null;
         if (ev.n === 0 && !ev.restore) { await wait(0.5); if (token !== world.token) return; openDone = openCard(title, setup.waves.length); } // O-8: düşmanların girişi (0,5 sn) bitti
         await wait(ev.n > 0 ? 0.6 : 0.1);

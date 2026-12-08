@@ -341,7 +341,7 @@ export const EN_CONTENT = {
   "Üyelik yok": "No membership",
   "Platin": "Platinum",
   // ---- temel: taraf bonusları, üstün ırk, unvanlar ----
-  "Körük Soluğu": "Blood Drum",
+  "Körük Soluğu": "Bellows Breath", // B3 T9: Rehber/Ansiklopedi ile aynı karşılık
   "Ak Taş": "White Stone",
   "Örste basma ücreti {0}": "Anvil upgrade fee {0}",
   "Maden üretimi {0}": "Mine output {0}",

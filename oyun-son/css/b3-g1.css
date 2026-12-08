@@ -1207,3 +1207,25 @@ html.v15.lang-en.k24[data-faction][data-faction][data-faction][data-faction][dat
   html.v15.lang-en.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4 { font-size: 12.5px !important; letter-spacing: .01em !important; gap: 2px !important; }
   html.v15.lang-en.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4::before { width: 36px !important; height: 24px !important; }
 }
+/* ===================== B3 Tur 9 (ajan A, G1) ===================== */
+/* 9-1. PREMIUM: kart başlığı + taç çerçevenin İÇİNDE (üst kenara/köşe süsüne binmez); başlık köşe süslerinden yana 16 px uzak */
+html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4 { margin: 4px 0 0 !important; padding: 0 16px !important; box-sizing: border-box; max-width: 100%; letter-spacing: .02em !important; }
+html.v15.lang-en.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4 { font-size: 14.5px !important; }
+@media (max-width: 760px), (max-height: 390px) {
+  html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4 { margin-top: 8px !important; padding: 0 12px !important; gap: 3px !important; }
+  html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4::before { width: 32px !important; height: 20px !important; }
+  html.v15.lang-en.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers > .tier > h4 { font-size: 12.5px !important; letter-spacing: .01em !important; }
+}
+/* 9-2. OYUNCU PAZARI: Seçili Eşya gövdesi tam satıra yuvarlanır (ui-town.js pzFit → .pzfit); artan boşluk ▾ ipucuna kalır, son satır kesilmez */
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .pz-sbody.pzfit { flex: 0 0 auto !important; box-sizing: border-box; padding-bottom: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction] #win .pz-secili:has(> .pz-sbody.pzfit) > .pz-sal { margin-top: auto !important; }
+/* 9-3. ÇANTA: eşya ikonları daha açık ve kontrastlı (Çanta/Örs/Tüccar ızgarası; V15 boyalı ikonlar aynı) */
+html.v15[data-faction][data-faction][data-faction][data-faction] #win:is([data-scr="canta"], :has(.ors-wrap), :has(.tc-iki)) .ivg .ivc .ico.it .ig > img { filter: brightness(1.32) contrast(1.12) saturate(1.15) drop-shadow(0 0 3px rgba(255, 236, 200, .3)) !important; }
+/* EN 667: altı süzgeç sekmesi ayrı plakalar — her sekmenin kendi ince altın çerçevesi ve aralarında 2 px boşluk (etiketler birbirine değmez) */
+html.lang-en.narrow.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivf { gap: 2px !important; }
+html.lang-en.narrow.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivf button { flex: 1 1 auto !important; min-width: 44px !important; padding: 0 1px !important; letter-spacing: -.01em !important; box-shadow: inset 0 0 0 1px rgba(201, 164, 90, .5), inset 0 -10px 12px -8px #0008 !important; border-radius: 3px; }
+html.lang-en.narrow.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivf button.on { box-shadow: inset 0 0 0 1px #f2d78c !important; }
+/* EN: "List on Market" düğme kenarına dayanmasın */
+html.lang-en.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivacts .btn { padding-inline: 4px !important; letter-spacing: -.01em !important; font-size: 11.5px !important; }
+/* 9-4. BÜYÜK ÖRS: İptal / Önizleme yazısı düğme kenarlarına dayanmaz */
+html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win .ors-wrap .ors-btns .ors-pair > .btn { letter-spacing: 0 !important; padding-inline: 2px !important; border-left-width: 8px !important; border-right-width: 8px !important; white-space: nowrap; }

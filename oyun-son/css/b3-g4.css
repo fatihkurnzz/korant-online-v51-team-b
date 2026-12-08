@@ -1168,3 +1168,39 @@ html.p23[data-faction][data-faction][data-faction][data-faction][data-faction] #
    → kutu sağa 12 px (kapatma düğmesine değmez), harf aralığı 0 (yazı küçülmez, kesilmez) */
 html.lang-en:not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { right: 38px !important; }
 html.lang-en:not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { letter-spacing: 0 !important; }
+/* ===================== B3 Tur 9 (ajan A, G4) ===================== */
+/* 9-1. KARAKTER (Ustalık) 667: çanta süzgeç sekmeleri kaydırmalı şerit değil — iki satır (3 + 2), hepsi tam görünür, her biri ≥44×44;
+   eşya ızgarası 4 × 44 px sütun, sağ kenarda yarım yuva/rozet kalmaz */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-auto-rows: 44px !important; height: auto !important; min-height: 0 !important; gap: 2px !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs > button { grid-column: span 2 !important; min-width: 0 !important; width: auto !important; padding: 0 2px !important; font-size: 12px !important; letter-spacing: 0 !important; white-space: nowrap !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-ftabs > button:nth-child(n+4) { grid-column: span 3 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid { overflow-x: hidden !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-template-columns: repeat(4, 44px) !important; grid-auto-rows: 44px !important; justify-content: center !important; gap: 2px !important; padding: 4px 4px 0 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid .ivg > * { width: 44px !important; height: 44px !important; min-width: 44px !important; }
+/* 9-2. BAŞARIMLAR 880 TR: başlık özeti ("20/119 Kademe · +%2,5 Saldırı") ilk rakamı başlık plakası süsüne değmez (EN ile aynı çözüm) */
+html:not(.lang-en):not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag { right: 26px !important; }
+html:not(.lang-en):not(.narrow)[data-faction][data-faction] #win#win#win#win#win#win#win[data-scr="basarim"] .frame > header .wres.wtag > .wctx { letter-spacing: 0 !important; }
+/* 9-1b. 667: ızgara iki TAM satır (2 × 44 + 2) — alt kenarda yarım yuva kalmaz; kaydırma satır satır oturur */
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid { flex: 0 0 auto !important; height: 94px !important; min-height: 94px !important; scroll-snap-type: y mandatory; scroll-padding-top: 4px; margin: auto 0 !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .kx-grid .ivg > * { scroll-snap-align: start; }
+/* 9-3. KARAKTER OLUŞTURMA (Kragmir): yüz seçenekleri veri olarak ork yüzleri (yuz.ocak.*: yeşil ten, sivri kulak) ama 44 px küçük resimde
+   gövde/başlık ağır basıp koyu kalıyordu → küçük resim yüze yakınlaşır (baş + kulak), açık ve doygun; seçim ve veri aynı */
+html[data-faction] #olz#olz.vz .vz-face, #olz#olz.vz .vz-face { overflow: hidden; }
+#olz#olz.vz:has([data-o="race"].on:nth-of-type(2)) .vz-face > img, html[data-faction="ocak"] #olz#olz.vz .vz-face > img { object-fit: cover; transform: scale(1.75); transform-origin: 50% 32%; filter: brightness(1.3) saturate(1.35) contrast(1.05); }
+/* 9-4. AYARLAR · Canlı Önizleme (Kragmir): oyuncunun ork savaşçısı belden kesik yakın plan yerine TAM BOY (Karakter Oluşturma'daki gibi;
+   iri ork gövdesi ve yeşil ten okunur), hafif yeşil-ten doygunluğu; arka plandaki taht salonu orku ile aynı halk */
+html[data-faction="ocak"][data-faction][data-faction] #win#win#win#win[data-scr="ayarlar"] .b3-onz-sahne img { height: 104% !important; bottom: -4% !important; filter: saturate(1.25) brightness(1.08) drop-shadow(0 0 6px #000c) !important; }
+/* 9-5. YETENEK · AĞAÇ: kilit şeridi ("Yalnız … uzmanlığında") opak — altındaki düğüm sırasının seviye rakamları şeridin içinden görünmez;
+   kilitli ağaç ikonları daha az soluk, açık ağaç ikonları daha parlak; bağlantı çizgileri koyu kontur ile belirgin */
+html.v15-halk[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut .yt-add-lk > .yt-shut { background: linear-gradient(#1d160e, #0c0906) !important; border-color: #c9a45a88 !important; box-shadow: 0 -6px 8px -2px #000c, inset 0 0 0 1px #000 !important; }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut .yt-add.yt-add-lk { z-index: 4; background: #0c0906 !important; }
+html.v15-halk[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree.shut[data-v] .yt-n.lock > .yt-ic { filter: grayscale(.15) brightness(1.02) contrast(1.05) !important; }
+html.v15-halk[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree:not(.shut) .yt-n > .yt-ic { filter: brightness(1.18) contrast(1.06) saturate(1.1); }
+html[data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree .yt-n > em { transform: translateY(-4px); }
+/* 9-6. KARAKTER SEÇME: kahraman figürü ayak hizası sabit kalarak %16 büyük (platformun üstünde tam boy merkez kahraman);
+   karakter yuvaları ve bilgi paneli V15 oluşturma paneli çerçevesiyle (süslü altın); bilgi paneli alt kenardan ayrıldı; gövde yazıları serif */
+#tksel#tksel#tksel.ks .ks-hero { transform: scale(1.16); transform-origin: 50% 96%; }
+html.v15-olustur #tksel#tksel#tksel.ks .ks-list .ks-card { border: solid transparent !important; border-image: var(--v15-olusturma-paneli, none) 48 fill / 14px / 2px stretch !important; background: none !important; box-shadow: 0 3px 10px #000a !important; }
+#tksel#tksel#tksel.ks .ks-plate { bottom: calc(var(--pad-b) + 8px) !important; }
+#tksel#tksel#tksel.ks .ks-enter { bottom: calc(var(--pad-b) + 17px) !important; }
+#tksel#tksel#tksel.ks :is(.ks-card small, .ks-plate small, .ks-plate .ks-role, .ks-pl-meta, .ks-local) { font-family: 'Source Serif 4', Georgia, serif !important; }
