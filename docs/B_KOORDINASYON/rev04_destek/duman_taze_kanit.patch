@@ -1,0 +1,16 @@
+--- a/test/calistir.sh
++++ b/test/calistir.sh
+@@ -99,4 +99,11 @@
+   # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
+-  for r in sancak ocak; do node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
+-    node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
++  for r in sancak ocak; do
++    out="$LOG/duman_$r.json"
++    if rm -f -- "$out" && node "$KOK/test/tarayici/duman.js" "$r" "$out" 880 406 yok >"$LOG/duman_$r.txt" 2>&1 &&
++      node -e 'const fs=require("node:fs");const [f,r]=process.argv.slice(1);const j=JSON.parse(fs.readFileSync(f,"utf8"));process.exit(j.race===r&&j.W===880&&j.H===406&&Array.isArray(j.err)&&j.err.length===0&&j.savas?.sonuc===true&&typeof j.adim?.hub==="string"&&j.adim.hub.length>0?0:1)' "$out" "$r"; then
++      sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI
++    else
++      sonuc "Tarayıcı duman $r" KALDI
++    fi
++  done
+   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
