@@ -8,6 +8,8 @@ from pathlib import Path
 import random
 from statistics import mean
 
+from b2_rev04_olcut import POLICY_SHA256, ci_verdict, finite_nonnegative, load_policy
+
 
 def interval(draws, count):
     valid = sorted(value for value in draws if value is not None)
@@ -41,35 +43,51 @@ def reads(files):
 
 
 def gear(rows, seed, repeats):
+    policy = load_policy()
+    bands = policy['economy']['gear_ratio_ci95_inclusive']
+    roles = set(policy['scope']['specialists'])
+    if type(repeats) is not int or repeats <= 0:
+        raise ValueError('Geçersiz bootstrap kapsamı')
     groups = defaultdict(dict)
     for row in rows:
         key = (row['L'], row['path'], row['cohort'], row['k'])
+        level, path, cohort, k = key
+        if (type(level) is not int or str(level) not in bands or path not in roles
+                or type(cohort) is not int or cohort < 0 or type(k) is not int or k < 0
+                or not finite_nonnegative(row['pay'])):
+            raise ValueError(f'Geçersiz eşya ölçümü: {key}')
         if row['gear'] in groups[key]:
             raise ValueError(f'Yinelenen eşya ölçümü: {key}')
         groups[key][row['gear']] = row['pay']
+    if not groups:
+        raise ValueError('Eşya ölçümü yok')
     output = {}
     rnd = random.Random(seed)
     for level in sorted({key[0] for key in groups}):
         paths = defaultdict(list)
-        for (lv, path, _, _), values in groups.items():
+        grids = defaultdict(set)
+        for (lv, path, cohort, k), values in groups.items():
             if lv != level:
                 continue
             if set(values) != {'standard4', 'rare5', 'rare7'}:
                 raise ValueError(f'Eksik eşya katmanı: {level}/{path}')
             paths[path].append(values)
+            grids[path].add((cohort, k))
         cells = [item for values in paths.values() for item in values]
-        if len(paths) != 8 or len({len(values) for values in paths.values()}) != 1:
+        if set(paths) != roles or len({frozenset(v) for v in grids.values()}) != 1:
             raise ValueError(f'Dengesiz uzmanlık kapsamı: {level}')
         draws = []
         for _ in range(repeats):
             selection = [rnd.choice(values) for values in paths.values() for _ in values]
             draws.append(ratio(sum(x['rare7'] for x in selection), sum(x['rare5'] for x in selection)))
         ci, zero = interval(draws, repeats)
+        band = bands[str(level)]
         output[level] = {
             'per_gear_mean': {k: mean(item[k] for item in cells) for k in cells[0]},
             'ratio': ratio(sum(x['rare7'] for x in cells), sum(x['rare5'] for x in cells)),
             'ratio_ci95': ci, 'zero_denominator_draws': zero,
-            'status': status(ci, 1.15, 1.30),
+            'status': ci_verdict(ci, band),
+            'acceptance_band': band, 'policy_sha256': POLICY_SHA256,
             'role_means': {
                 p: {k: mean(item[k] for item in values) for k in values[0]}
                 for p, values in paths.items()

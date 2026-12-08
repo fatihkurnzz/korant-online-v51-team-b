@@ -26,7 +26,7 @@ DOSYALAR = ['test/denge/r28_actual.mjs', 'test/denge/kabul.py', 'test/denge/kabu
             'test/pve/b2_koz_ozet.py', 'test/pve/b2_koz_kok.py', 'test/pve/koz_olc.mjs', 'test/pve/b2_h1_equal.mjs',
             'test/pve/b2_h1_contract.test.mjs', 'test/pve/b2_h1_sources.test.mjs', 'test/pve/b2_koz_sabit.mjs', 'test/pve/b2_koz_sabit.test.mjs',
             'test/uyum/replay_kayit.mjs', 'test/uyum/kayit_ortak.mjs', 'tools/kabul/holdout_on_kontrol.py',
-            'test/denge/r29_secici_test.mjs', 'test/denge/rev04_guard_test.py',
+            'test/denge/r29_secici_test.mjs', 'test/denge/rev04_guard_test.py', 'test/pve/b2_h1_dogrulayici_test.py',
             'tools/kabul/holdout_on_kontrol_test.py', 'tools/kabul/b2_girdi_esitligi.py',
             'test/denge/evidence/fixtures_default.json', 'test/denge/evidence/fixtures_alt.json',
             'test/denge/evidence/fixtures_offense.json', 'test/denge/TOHUM_KAYDI.json']
