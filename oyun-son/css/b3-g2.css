@@ -761,7 +761,7 @@ html[data-faction][data-faction][data-faction] #win #bkCard .bk-eylem > .chips >
 html[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > .bk-sub { font-size: 12px !important; }
 html[data-faction][data-faction][data-faction] #win #bkCard .bk-irk > h4 { font-size: 12.5px !important; }
 /* 4c düzeltme: 44 px karo için 880'de 13, 667'de 9 sütun; yalnız bölge sonu boss'u geniş karo (satır tam dolar); kapı aşamaları portreli, numara rozetli */
-html:not(.narrow)[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(13, minmax(0, 1fr)) !important; grid-auto-rows: 46px !important; gap: 4px 3px !important; }
+html:not(.narrow)[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(13, minmax(0, 1fr)) !important; grid-auto-rows: 46px !important; gap: 4px 4px !important; margin-left: -8px !important; margin-right: -8px !important; } /* B3 T9 ölçüm: kapı/boss scale(1.16) komşu karoya taşıyordu (43 px) → ızgara .zbg dolgusuna 8 px taşar, karo ≈44.7 px, sütun aralığı taşmayı karşılar */
 html.narrow[data-faction][data-faction][data-faction] #win .zbg > .stg { grid-template-columns: repeat(9, minmax(0, 1fr)) !important; gap: 4px 3px !important; }
 html[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 52px !important; }
 html.narrow[data-faction][data-faction][data-faction] #win .zbg > .zonerow > button { height: 48px !important; }
@@ -1612,7 +1612,7 @@ html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg.wide { grid-auto-rows: var(--stg-sat, 44px) !important; row-gap: 4px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg.wide > .st { height: var(--stg-sat, 44px) !important; min-height: 44px !important; }
 html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win .zbg > .stg-ipucu:not([hidden]) {
-  display: block !important; grid-column: 1 / -1 !important; grid-row: 4 !important; align-self: end !important; justify-self: center !important; z-index: 4 !important; pointer-events: none !important;
+  display: block !important; position: fixed !important; right: 12px !important; bottom: -16px !important; z-index: 4 !important; pointer-events: none !important; /* .frame dolgu kutusuna göre (transform → kapsayıcı): ızgaranın altında, çerçeve alt bandında sağ köşe; karolara binmez */
   margin: 0 0 1px !important; padding: 1px 12px 2px !important; border-radius: 9px !important; font: 700 11px/1.2 Cinzel, Georgia, serif !important; color: #fff2c8 !important; letter-spacing: .04em !important;
   background: linear-gradient(180deg, #6a4a1c, #2e1e10) !important; border: 1px solid #f0c96a !important; box-shadow: 0 0 8px #f0c96a88, 0 2px 4px #000c !important; text-shadow: 0 1px 2px #000 !important;
   animation: g2ipucu 1.6s ease-in-out infinite alternate;
