@@ -1,3 +1,5 @@
+> **Drive'sız P35 erişimi hazır:** [Özgün 108 ekran arşivi ve geri kurma komutu](varlik_devir/p35_orijinal/OKU.md). 14/14 Git blob kaynakla eşleşti. Harita da bu dalda. V13/V14/V15 entegre kaynakları kullan, yalnız gerçekten eksik kaynak ZIP istenirse kullanıcı arşivinden al.
+
 # FABLE — GÜNCEL DEVİR BAŞLANGICI (08.12.2026)
 
 Batu'ya ulaşılamıyor. Kullanıcı aynı tek entegratör sorumluluğunu Fable'a devretti. Bu dalı sürdür; geçmiş çalışmayı sıfırdan başlatma. Mevcut HEAD ve uzak başı kontrol et. Batu'nun ürün teslimi 8f104d4; son şerhli devir 7b80f3e; güncel talimat eki 186d488 ve bu dosyanın commit'i. Oyun kaynaklarına bu koordinasyon aşamasında dokunulmadı.
