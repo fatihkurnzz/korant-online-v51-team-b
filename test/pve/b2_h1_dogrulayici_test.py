@@ -250,7 +250,7 @@ class TestB2H1Gates(unittest.TestCase):
             (d / 'g_zero.jsonl').write_text('\n'.join(json.dumps(r) for r in rows_z) + '\n')
             gz = b2_h1_gates.equipment(d / 'g_zero.jsonl')
             self.assertGreater(gz['rare7_over_rare5'][65]['zero_denominator_draws'], 0)
-            self.assertEqual(gz['rare7_over_rare5'][65]['status'], 'belirsiz')
+            self.assertEqual(gz['rare7_over_rare5'][65]['status'], 'BLOCKED')
             self.assertFalse(gz['gear_pass'])
 
             _write_synthetic_equal(d / 'eq_ok.jsonl', alaz_mult=1.2)
