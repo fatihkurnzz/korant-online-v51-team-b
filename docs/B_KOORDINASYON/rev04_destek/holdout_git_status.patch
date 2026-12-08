@@ -1,0 +1,15 @@
+--- a/tools/kabul/holdout_on_kontrol.py
++++ b/tools/kabul/holdout_on_kontrol.py
+@@ -102,7 +102,11 @@
+         return sonuc(BILINMIYOR, f'git çalışmadı: {bas.stderr.strip()}')
+     bas = bas.stdout.strip()
+     cozum = git(depo, 'rev-parse', '--verify', '--quiet', f'{aday}^{{commit}}')
+-    kirli = [satir for satir in git(depo, 'status', '--porcelain', '--untracked-files=all').stdout.splitlines() if satir]
++    durum = git(depo, 'status', '--porcelain', '--untracked-files=all')
++    if durum.returncode:
++        return sonuc(KALDI, {'neden': 'git status başarısız; çalışma ağacı temizliği doğrulanamadı',
++                            'rc': durum.returncode, 'stderr': durum.stderr.strip()})
++    kirli = [satir for satir in durum.stdout.splitlines() if satir]
+     ayrinti = {'head': bas, 'aday': aday, 'aday_cozumu': cozum.stdout.strip() or None,
+                'kirli_dosya_sayisi': len(kirli), 'kirli_ornek': kirli[:10]}
+     if len(aday) < 7 or cozum.returncode or cozum.stdout.strip() != bas:
