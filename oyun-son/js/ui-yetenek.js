@@ -4,6 +4,7 @@
 // Puan yalnız uzmanlık ağacına ve ortak ağaca verilir (paths.js specTrees); öbür uzmanlığın ağacı kilitli görünür.
 // Solda dört sınıf: kendi sınıfın düzenlenir, öbürleri yalnız önizlenir. Sağda seçili yeteneğin bilgisi.
 import { S } from './api.js';
+import { t as i18nT } from './i18n.js';
 import { ACT, esc, redraw, doAct, toast } from './ui-core.js';
 import { ri, svg } from './icons.js';
 import { skillIcon } from './skill-icons.js';
@@ -73,7 +74,7 @@ function ytMore(root = document) {
     const m = t.querySelector('.yt-more'); if (!m) continue;
     const add = t.querySelector('.yt-add'), lim = (add ? add.getBoundingClientRect().top : t.getBoundingClientRect().bottom) + 2;
     const n = [...t.querySelectorAll('.yt-n')].filter(b => b.getBoundingClientRect().bottom > lim).length;
-    m.firstChild.textContent = n; m.classList.toggle('on', n > 0);
+    m.firstChild.textContent = i18nT('{0} daha', { 0: n }); m.classList.toggle('on', n > 0); // B3 Tur 14: "▼ N daha" (ipucu okunur)
   }
 }
 if (typeof document !== 'undefined' && !globalThis.__ytMore) { globalThis.__ytMore = 1; document.addEventListener('scroll', e => { const t = e.target?.closest?.('.yt-tree'); if (t) ytMore(t.parentElement); }, true); addEventListener('resize', () => ytMore()); }

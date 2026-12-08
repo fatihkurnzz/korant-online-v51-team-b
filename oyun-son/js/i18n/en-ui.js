@@ -3980,6 +3980,8 @@ export const EN_EXTRA = {
   "{0}. bölüm izlendi: + {1} tecrübe": "Episode {0} watched: + {1} XP",
   "Sıradaki nöbet ({0})": "Next vigil ({0})",
   "Kayıt {2} sonra açılır": "Registration opens in {2}",
+  "Kayıt bu nöbet bitince açılır": "Registration opens when this vigil ends",
+  "{0} daha": "{0} more",
   "Kayıtlısın. Geri sayım bitince nöbete çekileceksin; bu sürede başka savaşa giremezsin.": "You are registered. When the countdown ends you will be pulled into the vigil; until then you cannot enter another battle.",
   "Katılınca geri sayım bitene kadar başka savaşa ya da etkinliğe giremezsin.": "Once you join, you cannot enter another battle or event until the countdown ends.",
   "Kayıt açık · {0} nöbetçi": "Registration open · {0} sentinels",
