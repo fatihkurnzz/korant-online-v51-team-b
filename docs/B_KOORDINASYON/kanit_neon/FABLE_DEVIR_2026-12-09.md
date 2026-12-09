@@ -102,6 +102,9 @@ Yalnız team-b/batu-devam'a yaz; force-push/rebase/reset --hard yok.
 - **Paket:** `js/pk-oyun-20f97fa9e8.js`, `css/pk-stil-6c19792b93.css`.
 - **Yapıt:** 511 dosya, statik GEÇTİ, tarayıcı 7/7, `manifest_sha256 6d799e25972655a8ad822880de877a1b155d4fb05991e84ee4e03cb626f2c608`; 6 ZIP SHA'ları [`yapit/SHA256SUMS.txt`](./yapit/SHA256SUMS.txt).
 - **Tam koşu (`5843249`):** 56 geçti, 1 kaldı (tarayıcı sunucu kipi). Neden ortam: test dosya deposunu doğrular, ortamdaki `DATABASE_URL` sunucuyu kalıcı PG'ye bağlıyordu (eski `663a67d`'de de aynı hata). `test/calistir.sh` bu teste `DATABASE_URL` geçirmeyecek şekilde düzeltildi; test tek başına RC=0. Tam koşu düzeltmeden sonra baştan tekrarlanmadı → [`b5/calistir_ozet_fable_5843249.txt`](./b5/calistir_ozet_fable_5843249.txt).
-- **Dokunulmadı:** 4 `sfx_ayak_*` (oyunda yürüme yok; birim testi bu durumu doğrular), feud/duel/pk müziği (yeni varlık gerekir).
+- **Tam koşu tekrarı (`39f6854`, koşucu düzeltmesinden sonra):** `calistir.sh tarayici` **TÜMÜ GEÇTİ (57/57)** → [`b5/calistir_ozet_fable_39f6854.txt`](./b5/calistir_ozet_fable_39f6854.txt).
+- **Dokunulmadı:** 4 `sfx_ayak_*` (oyunda yürüme yok; birim testi bu durumu doğrular).
+- **Düzeltme:** §4.5'teki "feud/duel/pk kiplerinde V51 müziği yok" notu yanlıştı; `sfx.js V51_MOD_MUZIK` bu kipleri `m09_pvp_arena` parçasına bağlıyor (ayrı parça yok, eksik değil).
+- **three.js tembel yükleme incelendi, yapılmadı:** ~25 modül (main.js, ui-hub.js dahil) statik kullanıyor; motor yeniden yapılandırması gerekir ve tek başına sıkıştırmasız ölçütü tutturmaz.
 - **§4.3 incelendi, kod değişmedi:** sıkıştırmasız ≤30 sn, pk-oyun/pk-stil bölünmeden tutmaz (ayrıntı `FAZ5_B4_PERFORMANS_RAPOR.md` Fable eki); brotli sunumu geçiyor.
 - Hâlâ açık: §4.1 (R29 kullanıcı kararı), §4.2 (canlı yapıt + sunum sıkıştırma ölçümü), §4.4 (ses manifesti), §4.6 (holdout).
