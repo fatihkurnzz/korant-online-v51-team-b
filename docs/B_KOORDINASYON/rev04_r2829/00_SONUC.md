@@ -141,4 +141,7 @@ Aday A3 (yerel katsayı yaması, `KIT_URUN=1` korunur): H3/H4 hedefli turlarınd
 ## 10. Ek2 dönemi ve T3 (09.12.2026, Fable)
 - Aday A4 (37 seviye; d/z/x/y yerel katsayılar). H5: 74/74 RC=0, dokunulan seviyelerde R28 0 / R29 0 mutlak ihlal.
 - **T3 (tam, 54 seviye, N=200, tohum R29 548008000 / R28 301008000): FAIL — R29 PASS (ihlal 0), R28 FAIL (1 ihlal: Sv36 `ilk_hamle_skor` 55,009, bant [45; 55]).**
-- Kullanıcı kararı: yeni tur yok; kapı açık raporlanır. Ayrıntı ve kanıt: `ek2/ON_KAYIT.md` §5–7, `ek2/H5/`, `ek2/T3/`, `ek2/OLCUM_DEFTERI_EK2.json`.
+- Tarihsel karar: yeni tur yok; kapı açık raporlanmıştı. Güncel kullanıcı kararı §11'de. Ayrıntı ve kanıt: `ek2/ON_KAYIT.md` §5–7, `ek2/H5/`, `ek2/T3/`, `ek2/OLCUM_DEFTERI_EK2.json`.
+
+## 11. Son kullanıcı kararı (09.12.2026)
+**09.12.2026 — BAĞLAYICI SON KULLANICI KARARI:** R28 geliştirme kapısı **KAPALI — KULLANICI_KABUL_ISTISNASI**. T3 Sv36 ilk hamle skoru 55,009; üst sınır 55; sapma 0,009 puan. Ham ölçüm FAIL ve 1 ihlal olarak aynen korunur; PASS'a çevrilmez. Bu tekil istisna için yeni kalibrasyon/tur yok. R29 T3 PASS (0 ihlal) korunur. Bu karar önceki 'kapı açık' ifadelerine üstün gelir; bağımsız kabul ve gizli holdout ayrı kalır. Dördüncü P8 denetçisi Grok 4.7 Uzman'dır (Grok Build değil); geçmiş katkılar beyan edilir. Fable mevcut dalından diğer gerçek açıkları tamamlar; Bronz XP hedefi 36±1 gün, mevcut 37,31; Hızlı Av/Keşif onaylı kurallarına göre, ses manifesti, canlı Yapıt ve dağıtım performansı, NI-3/K3/K4a/K4d ve mevcut HUD/başkent teslimi dahil. Muhafız işi Fable'a verilmez; yeni kapsam/harcama/kamusal yayın yok. Ara onay yok; nihai aday, geçerli kanıtlar ve özel Yapıt teslimi gerekir.
