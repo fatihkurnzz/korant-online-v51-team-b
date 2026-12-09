@@ -1,17 +1,17 @@
 {
- "dosya": 511,
- "bayt": 146053714,
- "MiB": 139.29,
+ "dosya": 466,
+ "bayt": 142728368,
+ "MiB": 136.12,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "e90c2d7b45e45ff375a31d01d8570353c602d94eb72e7e6f23e05bf1e683de85",
+ "manifest_sha256": "cf417a3a3588b64a9a8bbbbbc99276b45c6e373bac64d09e2437a34225e8e315",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "1d6124f",
-  "commit_tam": "1d6124fb1260f13cff908b75d0ee06b4d54970c3",
+  "commit": "1d6124f+değişik",
+  "commit_tam": "1d6124fb1260f13cff908b75d0ee06b4d54970c3 (işlenmemiş değişiklik var)",
   "kaynak_sha256": "d59a1c0ddac0457ba91bc8b83415aa9871a5da38b3a062cd65217aecbd71db07",
   "kaynak_kisa": "d59a1c0ddac0",
   "kaynak_dosya": 498
@@ -19,23 +19,15 @@
  "tur": {
   "json": {
    "dosya": 4,
-   "MiB": 4.9
+   "MiB": 4.89
   },
   "mp3": {
-   "dosya": 2,
-   "MiB": 2.97
-  },
-  "ogg": {
    "dosya": 45,
-   "MiB": 18.46
+   "MiB": 44.65
   },
   "txt": {
    "dosya": 3,
    "MiB": 0.01
-  },
-  "mp4": {
-   "dosya": 43,
-   "MiB": 26.38
   },
   "css": {
    "dosya": 3,
@@ -49,13 +41,9 @@
    "dosya": 15,
    "MiB": 0.21
   },
-  "wasm": {
-   "dosya": 33,
-   "MiB": 12.04
-  },
   "webp": {
-   "dosya": 272,
-   "MiB": 23.48
+   "dosya": 305,
+   "MiB": 35.52
   },
   "jpg": {
    "dosya": 1,
@@ -71,26 +59,71 @@
   }
  },
  "ses": {
-  "dosya": 91,
+  "dosya": 46,
   "tek_bicimli": [
-   "audio/v51/LICENSE-ACE-STEP-MIT.txt.txt"
+   "audio/intro.mp3",
+   "audio/kizil-goz.mp3",
+   "audio/v51/LICENSE-ACE-STEP-MIT.txt.txt",
+   "audio/v51/amb/amb_acik_dunya_kesif.mp3",
+   "audio/v51/amb/amb_ahir.mp3",
+   "audio/v51/amb/amb_balikcilik.mp3",
+   "audio/v51/amb/amb_elentha_gece.mp3",
+   "audio/v51/amb/amb_elentha_gunduz.mp3",
+   "audio/v51/amb/amb_han.mp3",
+   "audio/v51/amb/amb_hava_ruzgar.mp3",
+   "audio/v51/amb/amb_hava_sis.mp3",
+   "audio/v51/amb/amb_hava_yagmur.mp3",
+   "audio/v51/amb/amb_karaborsa.mp3",
+   "audio/v51/amb/amb_klan_karargahi.mp3",
+   "audio/v51/amb/amb_kragmir_gece.mp3",
+   "audio/v51/amb/amb_kragmir_gunduz.mp3",
+   "audio/v51/amb/amb_maden.mp3",
+   "audio/v51/amb/amb_ors.mp3",
+   "audio/v51/amb/amb_taht_salonu.mp3",
+   "audio/v51/amb/amb_yemin_pazari.mp3",
+   "audio/v51/amb/amb_zindan_zkule.mp3",
+   "audio/v51/amb/amb_zindan_zkuyu.mp3",
+   "audio/v51/amb/amb_zindan_zmuhur.mp3",
+   "audio/v51/amb/amb_zindan_zocak.mp3",
+   "audio/v51/amb/amb_zindan_zyarik.mp3",
+   "audio/v51/muzik/m01_elentha_baskent.mp3",
+   "audio/v51/muzik/m02_kragmir_baskent.mp3",
+   "audio/v51/muzik/m03_acik_dunya_kesif.mp3",
+   "audio/v51/muzik/m04_acik_dunya_karanlik.mp3",
+   "audio/v51/muzik/m05_pve_farm.mp3",
+   "audio/v51/muzik/m06_zindan.mp3",
+   "audio/v51/muzik/m07_boss.mp3",
+   "audio/v51/muzik/m08_dunya_baskini.mp3",
+   "audio/v51/muzik/m09_pvp_arena.mp3",
+   "audio/v51/muzik/m10_sancak_anit.mp3",
+   "audio/v51/muzik/m11_hisar_kusatma.mp3",
+   "audio/v51/muzik/m12_kristal_nobeti.mp3",
+   "audio/v51/muzik/m13_hikaye_destan.mp3",
+   "audio/v51/muzik/m14_han.mp3",
+   "audio/v51/muzik/s01_zafer.mp3",
+   "audio/v51/muzik/s02_yenilgi.mp3",
+   "audio/v51/muzik/s03_seviye_atlama.mp3",
+   "audio/v51/muzik/s04_cagri_borusu.mp3",
+   "audio/v51/npc-elentha.mp3",
+   "audio/v51/npc-kragmir.mp3",
+   "audio/v51/sfx.mp3"
   ]
  },
  "partiler": [
   {
    "parti": "parti_1.json",
-   "dosya": 250,
-   "MiB": 58.17
+   "dosya": 245,
+   "MiB": 59.92
   },
   {
    "parti": "parti_2.json",
-   "dosya": 208,
-   "MiB": 59.75
+   "dosya": 169,
+   "MiB": 57.11
   },
   {
    "parti": "parti_3.json",
-   "dosya": 53,
-   "MiB": 21.37
+   "dosya": 52,
+   "MiB": 19.09
   }
  ],
  "import_haritasi": {

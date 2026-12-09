@@ -141,5 +141,6 @@ Hepsi açık geliştirici ölçümüdür; kabul kanıtı değildir.
 4. Keşif ödül payı 0,25 ölçülmedi; canlı kabul sayılmaz.
 5. Gizli holdout / bağımsız kabul BLOCKED (muhafız yok).
 6. Canlı özel Yapıt **yayımlandı** (09.12.2026, yalnız sahibine açık; kamusal değil): https://claude.ai/artifact/6FezVukRKdV2ibPHT8ZNXj — sürüm `1796840530-1856`, 511 dosya, kaynak `yapit_cikti` (manifest `e90c2d7b…`). Yayın sonrası canlı sayfada ayrıca tarayıcı doğrulaması koşulmadı; doğrulama yerel sandbox 7/7'dir. ZIP'ler kullanıcıya dosya olarak iletildi, depoya konmadı.
+   - 09.12.2026 güncelleme (kullanıcı isteği: herkese açık paylaşım incelemesi `.mp4`/AAC ve `.ogg` sesleri inceleyemiyordu): yapıtta her ses tek MP3 (43 dönüştürme, özgün intro/kizil-goz mp3 aynen), 33 ikili WebP paketi `.wasm` → `.webp` (bayt aynı); kaynaklar değişmedi. Doğrulama statik + tarayıcı 7/7 GEÇTİ (konsol/ağ/HTTP 0). Yeni sürüm `1796843694-2ae4`, 466 dosya, manifest `cf417a3a…`. Paylaşım kararı ve işlemi kullanıcıdadır.
 7. Ses manifesti: yayımlanan 91 sesten 90'ı manifestle eşleşiyor; tam yeniden üretim kaynak dizinleri olmadığı için yapılamadı.
 8. NI-3 içerik denetimi ve K3/K4a/K4d bu turda yenilenmedi.

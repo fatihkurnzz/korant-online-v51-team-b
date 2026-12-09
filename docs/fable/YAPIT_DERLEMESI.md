@@ -111,7 +111,7 @@ parti sayısını artırmak (yama kipinde eklenir; sürüm başına 511 dosya s�
 | Örs (artı basma, parçalama) | Tam çalışıyor | Kurallar ve animasyon tam. |
 | Animasyonlar | Tam çalışıyor | Savaş birimleri, yaratıklar, sahne katmanları (özgün dosyalar, yeniden kodlama yok). |
 | Efektler | Tam çalışıyor | Savaş efektleri, parçacıklar, ışık. |
-| Müzikler | Tam çalışıyor | Bütün müzik ve ortam sesleri (mp3/ogg/m4a ikisi de durur); çalma ilk dokunuşla başlar (tarayıcı kuralı). |
+| Müzikler | Tam çalışıyor | Bütün müzik ve ortam sesleri; yapıtta tek biçim MP3 (özgün mp3 aynen, ogg/m4a kaynaklardan dönüştürülmüş; herkese açık paylaşım incelemesi için). Çalma ilk dokunuşla başlar (tarayıcı kuralı). |
 | NPC sesleri ve SFX | Tam çalışıyor | Karşılama/veda replikleri (Türkçe), savaş ve arayüz sesleri. |
 | İngilizce | Tam çalışıyor | Dil seçimi Ayarlar'da; NPC replikleri yalnız Türkçe çalar (ana oyunla aynı). |
 | Kayıt kalıcılığı | Yerel kipte çalışıyor | Kayıt bu tarayıcının yerel deposundadır (yalnız bu izleyici, bu cihaz). Depo yoksa ya da hata verirse oyun yine açılır, kayıt yalnız bu oturumun belleğinde kalır. |
@@ -150,7 +150,7 @@ parti sayısını artırmak (yama kipinde eklenir; sürüm başına 511 dosya s�
 - **sw.js (servis çalışanı)** — Servis çalışanı ortamca reddedilir; yapıt derlemesi dosyayı ve kaydı çıkarır.
 - **kaynak.html ve paketlere girmiş ~190 kaynak modül/45 stil (tools/paket/durum.json kaynak_yalniz)** — Ana yayında da yok; yerlerine paketler (js/pk-*, css/pk-*) sunulur.
 - **oyun-son/_tasarim/ (tasarım araçları, arşiv)** — Çalışma zamanı kullanmaz; ana yayında da yok.
-- **masters/ (özgün ses master'ları)** — Çalışma zamanı yüklemez; oyun yayındaki mp3/ogg/m4a dosyalarını kullanır (hepsi yapıtta).
+- **masters/ (özgün ses master'ları)** — Çalışma zamanı yüklemez; oyun yayındaki ses dosyalarını kullanır (yapıtta MP3 olarak).
 - **Mini Dizi videoları (video/bolum-*.mp4)** — Depoda yok (ana yayında da bilinçli eksik başvuru).
 - **Gerçek ödeme, cihaz bildirimi, kayıt dosyası indirme, pano okuma** — Artifact ortamı reddeder (ödeme hiçbir derlemede yok).
 
