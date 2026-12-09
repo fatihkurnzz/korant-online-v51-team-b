@@ -6,7 +6,8 @@
 // kurulmaz (fotoğraf = kare 0). Pencere/iç mekân açıkken ve sekme arka plandayken durur. Çizim en çok 10 kare/sn (katman fps'i).
 import { AYAR } from './p33-canli.js';
 
-const DOSYA = { baskent_elentha: 'baskent-elentha', baskent_kragmir: 'baskent-kragmir', yemin_pazari: 'carsi', klan_obasi_elentha: 'klan-elentha', klan_obasi_kragmir: 'klan-kragmir' };
+// V51 (09.12.2026): başkent katmanları eski fotoğrafın piksel kırpımlarıydı; yeni başkent görselleriyle uyuşmadığı için kaldırıldı (çarşı/klan sürer).
+const DOSYA = { yemin_pazari: 'carsi', klan_obasi_elentha: 'klan-elentha', klan_obasi_kragmir: 'klan-kragmir' };
 let VERI = null, yukleniyor = null;
 const yukle = () => (yukleniyor ||= import('./p34-katman-png.js').then(m => (VERI = m.KATMAN)).catch(() => (VERI = {})));
 const SERIT = {}; // sahne → [{ e, img }]

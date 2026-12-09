@@ -213,11 +213,14 @@ export function pos2d(id) {
 const R2 = (x, y, ic) => [+(x / 13.76).toFixed(2), +(y / 7.68).toFixed(2), ic];
 // P28: başkent = yalnız fotoğraf (img/p28/city_*_final.jpg, 2752x1536 = 1376x768 oranı). Etiketler yalnız yazı (ikon 0). Çarşı, Savaş Çadırı ve Kapı kalktı;
 // Han (sol alt ev), Ahır (sağ alt ağıl) ve Zafer Anıtı (sol orta bayraklı anıt) eklendi. Koordinatlar yeni resimden ölçüldü (1376x768 referans pikseli).
+// V51 (09.12.2026): başkent sahneleri nihai uygulama paketindeki 1536x864 (16:9) görsellerle AYNI yollarda değişti. Yapılar eski kompozisyonla
+// aynı düzende; etiket merkezleri yeni resimlerde yeniden ölçüldü (yine 1376x768 referans pikseli; 16:9 ile oran farkı %0,8, kayma <5 px).
+// Bina kimlikleri, kilitler ve ACT.building eşlemesi değişmedi.
 const S2_IRK = {
-  sancak: { king: R2(750, 110, 0), clanhq: R2(740, 200, 0), anvil: R2(399, 234, 0), iksir: R2(1053, 220, 0), wheel: R2(1259, 323, 0), mine: R2(275, 372, 0),
-    monument: R2(743, 296, 0), karaborsa: R2(1011, 351, 0), portal: R2(812, 447, 0), zaferAniti: R2(485, 440, 0), han: R2(172, 523, 0), ahir: R2(1238, 468, 0) },
-  ocak: { king: R2(746, 103, 0), clanhq: R2(746, 200, 0), anvil: R2(389, 234, 0), iksir: R2(1053, 207, 0), wheel: R2(1276, 254, 0), mine: R2(261, 375, 0),
-    monument: R2(753, 272, 0), karaborsa: R2(1011, 358, 0), portal: R2(812, 440, 0), zaferAniti: R2(537, 413, 0), han: R2(461, 495, 0), ahir: R2(1211, 482, 0) } };
+  sancak: { king: R2(748, 112, 0), clanhq: R2(742, 205, 0), anvil: R2(402, 236, 0), iksir: R2(1058, 222, 0), wheel: R2(1259, 306, 0), mine: R2(262, 384, 0),
+    monument: R2(742, 298, 0), karaborsa: R2(1012, 352, 0), portal: R2(812, 462, 0), zaferAniti: R2(486, 448, 0), han: R2(160, 520, 0), ahir: R2(1245, 470, 0) },
+  ocak: { king: R2(748, 104, 0), clanhq: R2(748, 200, 0), anvil: R2(398, 236, 0), iksir: R2(1052, 226, 0), wheel: R2(1280, 256, 0), mine: R2(250, 384, 0),
+    monument: R2(754, 268, 0), karaborsa: R2(1014, 358, 0), portal: R2(818, 452, 0), zaferAniti: R2(528, 416, 0), han: R2(456, 492, 0), ahir: R2(1222, 478, 0) } };
 // 24 Kas (G7): Çarşı ve Klan Obası alt haritaları (md Bölüm 3; X%, Y% = etiket merkezi). Klan iki halkta aynı. Üçüncü sayı ikon no (i1..i10).
 const S2_YER = {
   // P28: Yemin Pazarı = yalnız fotoğraf (P29: sahneler/yemin_pazari.webp). Etiketler yalnız yazı; noktalar yeni resimden (referans pikseli).
