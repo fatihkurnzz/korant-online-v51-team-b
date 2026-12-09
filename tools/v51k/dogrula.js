@@ -24,6 +24,7 @@ const olc = (p, kok) => p.evaluate(kok => {
     const a = getComputedStyle(e, '::after'); let ew = 0, eh = 0;
     if (a.content !== 'none' && a.position === 'absolute') { const t = parseFloat(a.top) || 0, b = parseFloat(a.bottom) || 0, l = parseFloat(a.left) || 0, rr = parseFloat(a.right) || 0; eh = Math.max(0, -t) + Math.max(0, -b); ew = Math.max(0, -l) + Math.max(0, -rr); }
     if (w + ew < 43.5 || h + eh < 43.5) kucuk.push([e.dataset.a || e.tagName, (e.className || '').toString().slice(0, 40), Math.round(w + ew), Math.round(h + eh)]);
+    if (e.closest('.sf-gor')) continue; // kaydırılan haritada görünmeyen düğüm taşma değildir (odak ayrıca denetlenir)
     if (r.right < kr.left - 1 || r.left > kr.right + 1 || r.bottom < kr.top - 1 || r.top > kr.bottom + 1) tasan.push([e.dataset.a || e.tagName, 'kutunun dışında']);
   }
   return { kucuk, tasan, metin: K.innerText.replace(/\s+/g, ' ').slice(0, 1200) };
@@ -79,8 +80,9 @@ const KORUNAN = /Akçe|Köz|Şan|Kragmir|Elentha|Vahran|Kül Geçidi|Kızıl Bah
     await denet('06_sefer_harita', '#win', async () => { const r = await p.evaluate(() => { const g = document.querySelector('#win .sf-gor'), d = g?.querySelector('.sf-d.simdi'); if (!g || !d) return { yok: 1 }; const a = g.getBoundingClientRect(), c = d.getBoundingClientRect(); return { n: g.querySelectorAll('.sf-d').length, ic: c.left >= a.left - 1 && c.right <= a.right + 1 && c.top >= a.top - 1 && c.bottom <= a.bottom + 1, diyar: !!document.querySelector('#win [data-a="diyarMap"]'), bg: getComputedStyle(g.querySelector('.sf-tuval')).backgroundImage.includes('sefer_') }; });
       return r.yok ? ['harita/geçerli düğüm yok'] : [r.n === 25 ? '' : `düğüm ${r.n}`, r.ic ? '' : 'geçerli aşama görünür alanda değil', r.diyar ? '' : 'Diyar Haritası dönüşü yok', r.bg ? '' : 'panorama yok'].filter(Boolean); });
     // 6) Savaş hazırlığı + Hızlı Av
-    await eylem(p, 'stage', { id: '1-1' }); await bekle(p, 3500);
-    const hz = await denet('07_hazirlik_hizli_av', '#win', async () => { const r = await p.evaluate(() => { const h = document.querySelector('#win [data-a="havKos"]'), s = document.querySelector('#win [data-a="vsStart"]'); return { h: !!h, acik: h && !h.disabled, yan: h && s && Math.abs(h.getBoundingClientRect().top - s.getBoundingClientRect().top) < 30 }; }); return [r.h ? '' : 'Hızlı Av düğmesi yok', r.acik ? '' : 'Hızlı Av uygun değil (seviye 3, 1-1)', r.yan ? '' : 'Hızlı Av Başla\'nın yanında değil'].filter(Boolean); });
+    await eylem(p, 'stage', { id: '1-1' }); await bekle(p, 2500);
+    for (let i = 0; i < 20 && !await p.evaluate(() => { const h = document.querySelector('#win [data-a="havKos"]'); return h && !h.disabled; }); i++) await bekle(p, 500); // uygunluk sunucudan sorulur
+    const hz = await denet('07_hazirlik_hizli_av', '#win', async () => { const r = await p.evaluate(() => { const h = document.querySelector('#win [data-a="havKos"]'), s = document.querySelector('#win [data-a="vsStart"]'); return { h: !!h, acik: h && !h.disabled, yan: h && s && (document.documentElement.classList.contains('rot') ? Math.abs(h.getBoundingClientRect().left - s.getBoundingClientRect().left) : Math.abs(h.getBoundingClientRect().top - s.getBoundingClientRect().top)) < 30 }; }); return [r.h ? '' : 'Hızlı Av düğmesi yok', r.acik ? '' : 'Hızlı Av uygun değil (seviye 3, 1-1)', r.yan ? '' : 'Hızlı Av Başla\'nın yanında değil'].filter(Boolean); });
     if (!hz.yok) { await eylem(p, 'havKos'); await bekle(p, 6000);
       await denet('08_hizli_av_sonuc', '#modal'); await eylem(p, 'closeModal'); await bekle(p, 600); await eylem(p, 'closeWin'); await bekle(p, 500);
       await eylem(p, 'stage', { id: '1-1' }); await bekle(p, 3000);
