@@ -1,0 +1,186 @@
+{
+ "tarih": "2026-12-09T03:20:08.070Z",
+ "kosu": 12,
+ "ozet": [
+  {
+   "kosu": "sancak_tr_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_tr_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_tr_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_en_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_en_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "sancak_en_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_tr_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_tr_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_tr_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_en_880x406",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_en_667x375",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  },
+  {
+   "kosu": "ocak_en_1280x720",
+   "giris": true,
+   "ekran": 45,
+   "acilmayan": [
+    "MeydanD",
+    "MeydanM",
+    "MeydanS"
+   ],
+   "dokunma": {},
+   "hata": [],
+   "dokunmaIhlalEkran": 0,
+   "dokunmaIhlalToplam": 0,
+   "hataSayisi": 0
+  }
+ ]
+}
