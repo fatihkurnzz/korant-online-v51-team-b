@@ -1,5 +1,7 @@
 # KORANT ONLINE V51 — NİHAİ PLAN VE KABUL REV04
 
+> **09.12.2026 — Tek güncel denetim uygulama planı:** [Nihai bağımsız denetim ve teslim planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) dört danışmanlık görüşünün tamamını ve son kullanıcı kararlarını birleştirir. Tüm P/B aşamaları, bütün ekran ve işlevler, her önem derecesindeki gerçek kusur değerlendirilir. Ana görev odakları kapsam sınırı değildir. Aktif dört denetçi Astra/Codex düşük, Opus orta, Neon/Antigravity, GPT 6.2; DeepSeek ikinci görüş, Grok 4.7 Uzman son kritik danışman. Her ekran ≥90/100; iki halk ana ekranı ve her HUD bileşeni ayrı %90 SSIM hedefi; B4 soğuk ≤30 sn/sıcak ≤10 sn. R28 kullanıcı istisnası, ham ölçümler, özgün teknik sözleşmeler, ayrı holdout ve yetki sınırları korunur. Aşağıdaki farklı tarihsel hükümler yeni görev veya daha düşük eşik oluşturmaz. Bu kayıt bağımsız kabul veya P8 başlangıcı değildir.
+
 **Tarih:** 8 Aralık 2026 · **Durum:** Üç dış danışmanlık sonrası nihai karar önerisi; kullanıcı yürürlük onayı bekliyor.  
 **Depo:** https://github.com/fatihkurnzz/korant-online-v51-team-b  
 **Amaç:** Matematiksel kusursuzluk arayışını bitirmek; profesyonel, dengeli, güvenilir ve oynanabilir V51'i minimum gereksiz işlemle teslim etmek.
