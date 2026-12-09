@@ -25,10 +25,14 @@
       "protocol": "both",
       "r28_seed": 301001000,
       "r29_seed": 548001000,
-      "status": "BLOCKED",
+      "status": "FAIL",
       "started": "2026-12-08T17:32:29.702495+00:00",
-      "finished": "2026-12-08T19:39:00.187357+00:00",
-      "resumable": true
+      "finished": "2026-12-09T00:05:06.725701+00:00",
+      "resumable": false,
+      "ihlaller": {
+        "r28": 0,
+        "r29": 3
+      }
     }
   ]
 }

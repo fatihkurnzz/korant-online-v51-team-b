@@ -1,0 +1,29 @@
+{
+  "manifest": "4ac98e14ddea9dca9243a8622e0e4957dad8e29f60de256ddbe9e3ac91960304",
+  "kind": "r29",
+  "level": 50,
+  "started": "2026-12-08T22:56:21.515444+00:00",
+  "seconds": 477.774,
+  "exit": 0,
+  "command": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/t2/kok/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/t2/kok/oyun-son"
+  ],
+  "env": {
+    "PATH": "/bin:/usr/bin",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "LEVEL": "50",
+    "N": "200",
+    "OFF": "548001000",
+    "DENGE_KABUL": "1",
+    "OLCUM": "1",
+    "NT": "40"
+  },
+  "log": "r29-L50-v66zhbur/stderr.log",
+  "log_sha256": "e603650a7f2a5d3e588a6036fb81a910bd3d18bfb70b09299f01fdb0eaee25d3",
+  "raw_sha256": "a9ae63038e58c5894a83ab8c6cf8570ebd3f5292f35175ee1a17ca2b5ad0a8b3",
+  "rows": 44800,
+  "engine": 93
+}

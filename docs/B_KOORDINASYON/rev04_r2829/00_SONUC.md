@@ -130,3 +130,10 @@ Hepsi `docs/B_KOORDINASYON/rev04_r2829/` altında:
 ## 8. Ek yetki dönemi (08.12.2026 akşam) — bkz. `ek/00_DEVIR.md`
 Aday A3 (yerel katsayı yaması, `KIT_URUN=1` korunur): H3/H4 hedefli turlarında R28 0 ve R29 0 ihlal (dokunulan seviyeler). T2 başlatıldı,
 59/108 kayıt noktasında devir için durduruldu; **sonuç yok**, aynı tohumlarla devam edilecek. Bu bölüm §1–7'deki T1 kaydını değiştirmez.
+
+## 9. T2 sonucu (09.12.2026, devralan entegratör Claude Opus 5.5 — `team-b/batu-devam`)
+- **Durum: FAIL.** R28 **PASS** (0 ihlal; eşleşme 3024/3024 birincil içi, uzmanlık 431/432, mutlak 0). R29 **FAIL** — 3 mutlak duvar ihlali: Sv35 `yaran-nisanci/standard4` 80,125; Sv60 `yaran-bozan/standard4` 92,75; Sv60 `yaran-nisanci/standard4` 95,25 (eşleşme birincil dışı 4/3024, mutlak 3; uzmanlık mutlak 0, makro 0).
+- Devam yöntemi `ek/00_DEVIR.md` §2 ile birebir: `78323f9` ağacı, `geri_yukle.sh` (59 kayıt noktası doğrulandı), aynı tohumlar (301001000 / 548001000), aynı aday kimliği. Konteyner yeniden başlaması nedeniyle bir kez daha kayıt noktasından sürdürüldü (92 nokta doğrulandı; yarım kalan nokta belirlenimci olarak yeniden koşuldu). Kısmi sonuçlara bakılmadı; durdurma/devam kararları sonuca göre verilmedi.
+- Defter: `rev04-T2-A3-78323f9` → `FAIL`, `resumable:false`. Hak kullanımı: hedefli 2/2, tam **2/2**. Aynı aday yeniden ölçülmez; şartlı kabul yok.
+- **Teşhis (yalnız bilgi, düzeltme değil):** Sv35 ve Sv60, A3 yamasının dokunmadığı seviyelerdir. Sv60'ta T1→T2 NT40 minimax profil seçimi değişti (standard4: yaran alt→default, nişancı alt→offense, bozan default→offense); ihlal bu seçim kararsızlığıyla birlikte ortaya çıktı. T1'in 6 ihlalinin seviyeleri (17/34/43/64/65) T2'de temiz.
+- Kanıt: `kanit/T2/` (108 ham gz + 108 proof, `HAM_SHA256SUMS`, `stderr_loglari.tar.xz`, `manifest.json`, `sonuc.json`, `analiz.json`, `kosu.log`).

@@ -1,0 +1,29 @@
+{
+  "manifest": "4ac98e14ddea9dca9243a8622e0e4957dad8e29f60de256ddbe9e3ac91960304",
+  "kind": "r29",
+  "level": 22,
+  "started": "2026-12-08T18:10:25.989621+00:00",
+  "seconds": 753.346,
+  "exit": 0,
+  "command": [
+    "/opt/node22/bin/node",
+    "/home/user/korant-online-v51-team-b/tools/denge/meydan_kalibre.mjs",
+    "/home/user/korant-online-v51-team-b/oyun-son"
+  ],
+  "env": {
+    "PATH": "/bin:/usr/bin",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "LEVEL": "22",
+    "N": "200",
+    "OFF": "548001000",
+    "DENGE_KABUL": "1",
+    "OLCUM": "1",
+    "NT": "40"
+  },
+  "log": "r29-L22-i__63b86/stderr.log",
+  "log_sha256": "1af99f42c5f419bb44168994f5c98be2bcef877f85657311ea490ed6e9248262",
+  "raw_sha256": "8ab208c750015089b2a73653692b3f6c8f591a197e5efff44093531fec7d7987",
+  "rows": 44800,
+  "engine": 93
+}

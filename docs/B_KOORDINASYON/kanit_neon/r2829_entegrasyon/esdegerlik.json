@@ -1,0 +1,150 @@
+{
+ "sonuc": [
+  {
+   "kayit": "r28-L12",
+   "rc": 0,
+   "t2_raw_sha256": "380149585cb140fad73c033a4780ef732954815bdabd8768e008d8173a5f1ab3",
+   "birlesik_raw_sha256": "380149585cb140fad73c033a4780ef732954815bdabd8768e008d8173a5f1ab3",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r29-L12",
+   "rc": 0,
+   "t2_raw_sha256": "a37f7e14fc6c5b2e43b60565e0fc2a659ecea65fb01b72e240604e89112a9f48",
+   "birlesik_raw_sha256": "a37f7e14fc6c5b2e43b60565e0fc2a659ecea65fb01b72e240604e89112a9f48",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r28-L17",
+   "rc": 0,
+   "t2_raw_sha256": "45367c2735652cc2d90be62854d8cd9b12462243d5ca07bab8b3cde712ce8795",
+   "birlesik_raw_sha256": "45367c2735652cc2d90be62854d8cd9b12462243d5ca07bab8b3cde712ce8795",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r29-L17",
+   "rc": 0,
+   "t2_raw_sha256": "ea0bb3a9dc6b4732671a782b36f7bd567c264c1093ede9ea5db25852168702a1",
+   "birlesik_raw_sha256": "ea0bb3a9dc6b4732671a782b36f7bd567c264c1093ede9ea5db25852168702a1",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r28-L34",
+   "rc": 0,
+   "t2_raw_sha256": "37bb01169071e9218b07af191bbedc88086984ce9e7d182171fb898316284549",
+   "birlesik_raw_sha256": "37bb01169071e9218b07af191bbedc88086984ce9e7d182171fb898316284549",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r29-L34",
+   "rc": 0,
+   "t2_raw_sha256": "be14faffe1a228b005c5e29ac0d3fe32fabc04f0f745e5f266986bfd09841bee",
+   "birlesik_raw_sha256": "be14faffe1a228b005c5e29ac0d3fe32fabc04f0f745e5f266986bfd09841bee",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r28-L43",
+   "rc": 0,
+   "t2_raw_sha256": "abc2028190790f85225e8faed8250c64a195357dab5597043375b47343ca893f",
+   "birlesik_raw_sha256": "abc2028190790f85225e8faed8250c64a195357dab5597043375b47343ca893f",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r29-L43",
+   "rc": 0,
+   "t2_raw_sha256": "10cc292b1c8d6c16968c239c03ed0f10d2b3e3a71a20fce0cf9a67a6d2b47c64",
+   "birlesik_raw_sha256": "10cc292b1c8d6c16968c239c03ed0f10d2b3e3a71a20fce0cf9a67a6d2b47c64",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r28-L64",
+   "rc": 0,
+   "t2_raw_sha256": "15c5b3238ade276b11faadbdea246fe569dc0bfd149a606171ee47949b16e956",
+   "birlesik_raw_sha256": "15c5b3238ade276b11faadbdea246fe569dc0bfd149a606171ee47949b16e956",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r29-L64",
+   "rc": 0,
+   "t2_raw_sha256": "af18e2879b3450d1c3c785a13a5878800ccc3d50aa3d498d36cbd6cf3b3a00e1",
+   "birlesik_raw_sha256": "af18e2879b3450d1c3c785a13a5878800ccc3d50aa3d498d36cbd6cf3b3a00e1",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r28-L65",
+   "rc": 0,
+   "t2_raw_sha256": "4036c42e2630a0c2ad6b23479ea4fdcf183abdda72caea2f6e4c40a913238b83",
+   "birlesik_raw_sha256": "4036c42e2630a0c2ad6b23479ea4fdcf183abdda72caea2f6e4c40a913238b83",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  },
+  {
+   "kayit": "r29-L65",
+   "rc": 0,
+   "t2_raw_sha256": "b97724e6b7b6a34be285b4b8f8c625d26a38e3f87cfa33969855a0cd3bbc3ea9",
+   "birlesik_raw_sha256": "b97724e6b7b6a34be285b4b8f8c625d26a38e3f87cfa33969855a0cd3bbc3ea9",
+   "esit": true,
+   "komut": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/tools/denge/meydan_kalibre.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/entw/oyun-son"
+   ]
+  }
+ ],
+ "esit": 12,
+ "toplam": 12
+}
