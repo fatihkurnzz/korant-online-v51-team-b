@@ -122,7 +122,8 @@ hooks.vsHav = c => {
   if (!c?.args?.stage || c.args.mode || c.args.tier) return null;
   tikBasla(); kitYukle();
   const t = now(), cd = havCd(S, t), hedef = havTarget(S), buAsama = hedef?.id === c.args.stage, I = HV.info;
-  if (!I || I.stage !== hedef?.id || t - HV.at > 20000) havBilgi(!I || I.stage !== hedef?.id);
+  // Uygun değil yanıtı kısa ömürlüdür (keşiften dönüş, enerji dolması, çanta boşalması hemen yansısın)
+  if (!I || I.stage !== hedef?.id || t - HV.at > (I.ok ? 20000 : 2500)) havBilgi(!I || I.stage !== hedef?.id);
   const tok = S.avTok || 0, free = havFreeLeft(S, myTier());
   // Şerit yok: hazırlık ekranı dikeyde dolu; durum, alt sıradaki düğmenin ikinci satırında durur.
   if (kAktif()) return { kilit: true, serit: '', btn: `<span class="hv-not kilit">${ik('kesif_kilitli_savas', 20)}<span>${KESIF.lockMsg}</span></span>` };
