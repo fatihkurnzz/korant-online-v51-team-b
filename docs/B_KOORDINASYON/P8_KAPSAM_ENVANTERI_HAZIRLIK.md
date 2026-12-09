@@ -1,8 +1,10 @@
 # P8 ürün denetim kapsamı — hazırlık envanteri (08.12.2026)
 
+> **09.12.2026 — Tek güncel denetim uygulama planı:** [Nihai bağımsız denetim ve teslim planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) dört danışmanlık görüşünün tamamını ve son kullanıcı kararlarını birleştirir. Tüm P/B aşamaları, bütün ekran ve işlevler, her önem derecesindeki gerçek kusur değerlendirilir. Ana görev odakları kapsam sınırı değildir. Aktif dört denetçi Astra/Codex düşük, Opus orta, Neon/Antigravity, GPT 6.2; DeepSeek ikinci görüş, Grok 4.7 Uzman son kritik danışman. Her ekran ≥90/100; iki halk ana ekranı ve her HUD bileşeni ayrı %90 SSIM hedefi; B4 soğuk ≤30 sn/sıcak ≤10 sn. R28 kullanıcı istisnası, ham ölçümler, özgün teknik sözleşmeler, ayrı holdout ve yetki sınırları korunur. Aşağıdaki farklı tarihsel hükümler yeni görev veya daha düşük eşik oluşturmaz. Bu kayıt bağımsız kabul veya P8 başlangıcı değildir.
+
 Bu hazırlık, P8'i şimdi başlatmaz; yeni kabul kapısı, ürün özelliği, görev veya test kampanyası değildir. Kaynak sabit: ürün 40a059d4367711a120ff1e65d1b50568ce6f8de9; Tur16 JSON blob 2d7731ad88fe4c03ff4e082113085daa7b5e5129; 108/108 ekran ID programatik olarak 9 gruba tekil eşlendi, eksik/tekrar 0. Gruplar koordinasyon önerisidir, gerçek ürün işlev kapsamı P7 kesin adayında ayrıca kontrol edilir. Ekran sayısı sistem sayısı değildir.
 
-Yürürlük: REV04_SON, B2_KARAR_REV04_KABUL, REV04_TEKNIK_GECIS son kararları, REV03 P8 çapraz bağımsızlık matrisi ve son Neon K1–K4 devri. B0/B1 tekrar açılmaz. Yeni pilot yok. Başarılı eski ekranlar gerçek kusur dışında yeniden tasarlanmaz. Denetim tek temiz P7 SHA'da; önceki kanıt yalnız etkin girdi eşitliğiyle devralınır. Dört P8 raporu, P8-T, P9, P9-R, P9-D ayrı. Bu envanter hiçbir PASS vermez.
+Yürürlük: REV04_SON, B2_KARAR_REV04_KABUL, REV04_TEKNIK_GECIS son kararları, Güncel nihai denetim planı ve REV03 P8 çapraz bağımsızlık matrisi ve son Neon K1–K4 devri. B0/B1 tekrar açılmaz. Yeni pilot yok. Başarılı eski ekranlar gerçek kusur dışında yeniden tasarlanmaz. Denetim tek temiz P7 SHA'da; önceki kanıt yalnız etkin girdi eşitliğiyle devralınır. Dört P8 raporu, P8-T, P9, P9-R, P9-D ayrı. Bu envanter hiçbir PASS vermez.
 
 ## Görsel + ürün envanteri
 
@@ -167,7 +169,7 @@ Kapsam: Gerçek durum, okunurluk, çakışma, TR/EN, olay tutarlılığı.
 | P8-X02 | Sunucu ve güvenlik | test/sunucu/savas_otorite.test.mjs, guvenlik.test.mjs, sunucu.test.mjs; gerçek PG, oturum, yetkisiz/çift ödeme, kayıt/eşya kaybı | P7 bekler |
 | P8-X03 | Köz/H1/ekonomi | REV04 K1/K2, H1 16×64, 12 profil/16 rota, XP ve kaynaklar, ortak enerji etkisi | P7 bekler |
 | P8-X04 | İçerik ve ses | test/icerik/*, test/dil/en_kaynak.mjs, test/birim/*, test/tarayici/v51_ses_yaratik.js, ses_grafik.js, ses_dongu.js; AV-115/KAP-32 | P7 bekler |
-| P8-X05 | Görsel ve etkileşim | 108/108 her biri ≥85, hedef 90, zorunlu ret 0; 44px, P35 özgün, TR/EN, iki halk, 880×406/667×375/412×915; 17 doğru durum, 21 tarihsel çekim, varlık izlenebilirliği | P7 bekler |
+| P8-X05 | Görsel ve etkileşim | 108/108 her biri ≥90, zorunlu ret 0; 44px, P35 özgün, TR/EN, iki halk, 880×406/667×375/412×915; 17 doğru durum, 21 tarihsel çekim, varlık izlenebilirliği | P7 bekler |
 | P8-X06 | Performans ve gerçek oynanabilirlik | P7-A iki halk; B4 üçer ayrı medyan ≤30/≤10 sn, CDP 4× CPU, ağ profili; B5 iki halk tam E2E ve 7/7 sandbox | P7 bekler |
 | P8-X07 | Paket/teslim | paket_taze, dosya_siniri, importlar, stil eşdeğerliği, gerçek yayın kümesi ≤511, ZIP ≤30.000.000, kaynak/bundle/manifest, özel Yapıt erişimi | P7 bekler |
 | P8-X08 | Ürün kapsamı/karar izlenebilirliği | REV04 §13, K1–K4, önceki karar ve gerçek ürün kaynakları; kapsam dışı fiziksel cihaz/gerçek ödeme/oyuncu listesi; mevcut lisans kayıtları | P7 bekler |
