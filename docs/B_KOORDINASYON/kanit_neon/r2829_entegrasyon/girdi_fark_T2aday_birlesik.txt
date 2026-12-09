@@ -1,0 +1,21 @@
+toplam 147 fark 20
+FARK   oyun-son/shared/content.js
+FARK   oyun-son/shared/metaops.js
+FARK   oyun-son/shared/world.js
+FARK   test/pve/b2_ekonomi.py
+YOK_T2 test/pve/b2_h1_dogrulayici_test.py
+FARK   test/pve/b2_h1_gates.py
+FARK   test/pve/b2_h1_ledger.mjs
+FARK   test/pve/b2_h1_ledger_ozet.py
+FARK   test/pve/b2_h1_ledger_run.py
+FARK   test/pve/b2_koz_kos.py
+FARK   test/pve/b2_koz_ozet.py
+FARK   test/pve/koz_gercek.mjs
+FARK   tools/kabul/b2_girdi_esitligi.py
+YOK_T2 tools/kabul/h1/etkin_girdi_denetle.py
+FARK   tools/kabul/h1/h1_dogrula.py
+FARK   tools/kabul/h1/h1_kos.py
+FARK   tools/kabul/h1/koz_geribesleme.py
+FARK   tools/kabul/h1/negatif_test.py
+FARK   tools/kabul/h1/sentetik_kabul_test.py
+FARK   tools/kabul/h1/tanim.json
