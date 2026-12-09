@@ -1395,3 +1395,14 @@ html[data-faction][data-faction][data-faction][data-faction] #win#win #page > .d
   r: 52px !important; clip-path: none !important;
 }
 
+
+/* Fable 09.12 — dar ekranda Diyar Haritası iğneleri: kesişmeyen dikdörtgen dokunma alanları (ui-dunya.js ZHIT); geniş ekranda daire aynen kalır. */
+#win #page > .dmw .dmap .mpin-g .mhit2 { display: none; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win #page > .dmw .dmap .mpin-g .mhit2 { display: inline !important; pointer-events: all !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win #page > .dmw .dmap .mpin-g .mhit { display: none !important; }
+html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win #page > .dmw .dmap .mpin-g > :not(.mhit2) { pointer-events: none !important; }
+
+/* Fable 09.12 — 4:3–16:9 ekranlarda (ör. 1280×720, 1024×768) sohbet şeridi alt menünün ilk düğmesine (Karakter) binmesin. */
+@media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 2/1) {
+  html.sehir2[data-sehir2][data-faction][data-faction] #game #chatbar:not([hidden]) { width: calc(var(--s2u) * 418) !important; }
+}

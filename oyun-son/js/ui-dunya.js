@@ -300,6 +300,9 @@ let DIYAR_IMG = null;
 // (TR ve EN metinler alttaki yerleşik kurdele konumuna oturur; iki dilde de üst üste çift yazı veya komşu iğne çakışması oluşmaz).
 // Koordinatlar: [pinX, pinY, bölge elipsi cx, cy, rx, ry].
 const DIYAR_URL = 'sahneler/diyar_haritasi.webp';
+// Dar ekranda (html.narrow) harita küçülür ve dört iğnenin dairesel dokunma alanı üst üste biner; o durumda
+// birbirini kesmeyen dikdörtgen alanlar kullanılır (harita birimi: [x, y, genişlik, yükseklik]; 667×375'te her biri ≥ 44×44 px).
+const ZHIT = { 1: [1170, 660, 740, 740], 2: [1170, 0, 740, 660], 3: [430, 660, 740, 740], 4: [430, 0, 740, 660] };
 const ZPIN = {
   1: [1412, 686, 1410, 700, 310, 210],
   2: [1837, 431, 1840, 465, 290, 250],
@@ -311,7 +314,7 @@ function mapImg(zs) {
   const lands = zs.map(z => { const [, , cx, cy, rx, ry] = ZPIN[z.id] || [0, 0, 0, 0, 0, 0], mine = z.owner === S.faction, col = fcol(z.owner);
     return `<g class="mzf ${z.owner || 'none'} ${mine ? 'mine' : ''} ${zAsh(z.id) ? 'ash' : ''}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" fill-opacity="${z.owner ? .16 : 0}"/>${zAsh(z.id) ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1a1612" fill-opacity=".55"/>` : ''}${mine ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f2cf6a" stroke-width="6" stroke-dasharray="28 14"/>` : ''}</g>`; }).join('');
   const labels = zs.map(z => { const [lx, ly] = ZPIN[z.id] || [0, 0], rw = Math.max(76, Math.min(168, Math.round((z.name.length + 2) * 7.8 + 12)));
-    return `<g class="mpin-g" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/><path d="M0 -24 c-7.5 0 -11.5 4.8 -11.5 10.5 c0 7.5 11.5 17.5 11.5 17.5 s11.5 -10 11.5 -17.5 c0 -5.7 -4 -10.5 -11.5 -10.5z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.5"/><circle cx="0" cy="-13" r="3.6" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 29)}</g>` : ''}<rect class="mlab-bg" x="${-rw / 2}" y="2" width="${rw}" height="18" rx="4" fill="#120c08ee" stroke="#c9a45acc" stroke-width="1.1"/><text class="mlab" x="0" y="15.5" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
+    return `<g class="mpin-g" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/>${ZHIT[z.id] ? `<rect class="mhit2" x="${(ZHIT[z.id][0] - lx) / k}" y="${(ZHIT[z.id][1] - ly) / k}" width="${ZHIT[z.id][2] / k}" height="${ZHIT[z.id][3] / k}" fill="transparent"/>` : ''}<path d="M0 -24 c-7.5 0 -11.5 4.8 -11.5 10.5 c0 7.5 11.5 17.5 11.5 17.5 s11.5 -10 11.5 -17.5 c0 -5.7 -4 -10.5 -11.5 -10.5z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.5"/><circle cx="0" cy="-13" r="3.6" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 29)}</g>` : ''}<rect class="mlab-bg" x="${-rw / 2}" y="2" width="${rw}" height="18" rx="4" fill="#120c08ee" stroke="#c9a45acc" stroke-width="1.1"/><text class="mlab" x="0" y="15.5" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
   return `<svg class="dmap fancy img i18n" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diyar Haritası"><image href="${DIYAR_IMG}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${lands}${labels}</svg>`;
 }
 function mapSvg(zs) {
