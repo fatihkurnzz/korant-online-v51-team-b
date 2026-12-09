@@ -183,6 +183,60 @@
           "independent_acceptance": false
         }
       ]
+    },
+    {
+      "actor": "Fable (tek entegratör, 09.12.2026 nihai uygulama paketi)",
+      "role": "Yeni özellikler, R29 ek2 dönemi, paketleme, Yapıt, B2 ölçüm zinciri, nihai bütünleştirme",
+      "entries": [
+        {
+          "phase": "V51K özellikler",
+          "component": "Savaş menüsü 1×4, Hızlı Av (gerçek motor, 300 sn ortak bekleme, jeton/Premium hak), Keşif (15 dk–24 sa, kilit, tek sefer ödül), Sefer panoramaları (4×25 düğüm), kompakt Avantajlar, iki başkent sahnesi, TR/EN",
+          "files": [
+            "oyun-son/js/ui-kesif.js",
+            "oyun-son/css/v51-kesif.css",
+            "oyun-son/shared/kesif.js",
+            "oyun-son/shared/kesifops.js",
+            "oyun-son/js/i18n/en-ui.js",
+            "oyun-son/js/hub2d.js",
+            "oyun-son/sahneler/baskent_*.webp",
+            "oyun-son/img/v51k/*"
+          ],
+          "evidence": [
+            "docs/B_KOORDINASYON/kanit_fable/v51k/dogrula.json (12/12)",
+            "docs/B_KOORDINASYON/kanit_fable/v51k/ekran/"
+          ],
+          "independent_acceptance": false
+        },
+        {
+          "phase": "Paket/Yapıt",
+          "component": "511 dosya bütçesi (498 oyun), kit isteğinde sorgu dizgesi kaldırıldı, Yapıt 7/7, 6 ZIP ≤ 30 MB",
+          "files": [
+            "tools/v51k/dogrula.js",
+            "oyun-son/css/p35-kit.css",
+            "oyun-son/js/portraits.js"
+          ],
+          "evidence": [
+            "docs/B_KOORDINASYON/kanit_fable/v51k/yapit/ozet_0705a07.txt",
+            "docs/B_KOORDINASYON/kanit_fable/v51k/suite_0ed3faf_ozet.txt"
+          ],
+          "independent_acceptance": false
+        },
+        {
+          "phase": "R28/R29 ek2",
+          "component": "Kök neden (seçim kararsızlığı), aday A4 (d/z/x/y yerel katsayılar), H5 74/74 mutlak ihlal 0, A4 ürüne uygulandı, T3 tam doğrulama",
+          "files": [
+            "oyun-son/shared/meydan-denge.js",
+            "tools/denge/rev04_yerel_yama.py",
+            "docs/B_KOORDINASYON/rev04_r2829/ek2/*"
+          ],
+          "evidence": [
+            "docs/B_KOORDINASYON/rev04_r2829/ek2/ON_KAYIT.md",
+            "docs/B_KOORDINASYON/rev04_r2829/ek2/H5/",
+            "docs/B_KOORDINASYON/rev04_r2829/ek2/OLCUM_DEFTERI_EK2.json"
+          ],
+          "independent_acceptance": false
+        }
+      ]
     }
   ],
   "subagent_runs": [

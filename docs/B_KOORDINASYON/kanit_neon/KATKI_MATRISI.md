@@ -15,3 +15,9 @@
 - `ce7e582b2ee21ec8b95dd1c7ef304233` (`research` / B3 Traceability Researcher — Faz 1 salt okunur CSV, 11–20 boşluk, O-2/5/6/7/8/10, Kurtadam, Kragmir portre taraması; sahip: Neon, bağımsız kabul: `false`)
 - `b53e8881141bb7467f22d94242b2e708` (`research` / B3 UI CSS Researcher — Faz 1 salt okunur Kristal Nöbeti, Yetenekler Ağacı, Zafer 4-loot, Diyar Haritası etki analizi; sahip: Neon, bağımsız kabul: `false`)
 - Claude Opus 5.5 Faz 2–7 boyunca alt ajan çalıştırmadı.
+
+## Fable katkıları (09.12.2026, nihai uygulama paketi; bağımsız kabul: `false`)
+- **V51K özellikler:** Savaş menüsü 1×4, Hızlı Av, Keşif, Sefer panoramaları, kompakt Avantajlar, iki başkent sahnesi, TR/EN. Kanıt: `kanit_fable/v51k/dogrula.json` (12/12), `kanit_fable/v51k/ekran/`.
+- **Paket/Yapıt:** 511 dosya bütçesi, Yapıt tarayıcı 7/7, 6 ZIP ≤ 30 MB. Kanıt: `kanit_fable/v51k/yapit/`.
+- **R28/R29 ek2:** aday A4, H5 (74/74, mutlak ihlal 0), T3 tam doğrulama. Kanıt: `rev04_r2829/ek2/`.
+- Fable bu dönemde yalnız salt okunur araştırma alt ajanı kullandı (B2 ölçüm zinciri envanteri); kod yazan alt ajan yok.
