@@ -1413,7 +1413,7 @@
     },
     {
       "id": 106,
-      "status": "GELISTIRICI_KANITLI_R28_ACIK_P8_BEKLIYOR",
+      "status": "GELISTIRICI_KANITLI_R28_KULLANICI_ISTISNASI_KAPALI_P8_BEKLIYOR",
       "evidence": [
         "docs/B_KOORDINASYON/rev04_r2829/ek2/ON_KAYIT.md",
         "docs/B_KOORDINASYON/rev04_r2829/ek2/T3/sonuc.json",
@@ -1425,7 +1425,7 @@
       ],
       "source_sha": "team-b/batu-devam 09cd995 (oyun-son = 0705a07)",
       "independent_acceptance": false,
-      "note": "Fable 09.12.2026: V51K ozellikler (1x4 menu, Hizli Av, Kesif, Sefer panoramalari, Avantajlar, baskent sahneleri) uygulandi, 12/12 akis dogrulamasi; tam suit gecti; Yapit 7/7, 6 ZIP <= 30 MB. R28/R29 T3 FAIL: R29 PASS ihlal 0, R28 1 ihlal (Sv36 ilk hamle 55,009); kullanici karariyla yeni tur yok, kapi ACIK. B2 olcum zinciri (H1 16x64 vb.) birlesik adayda kosuyor. B2 zinciri: Kapi 1, defter, Normal rota, K1, K2 gecti; XP kademe 1 37,31 (acik, kullanici karari). B4 brotli soguk 26,3 / sicak 6,2 sn."
+      "note": "Fable 09.12.2026: V51K ozellikler (1x4 menu, Hizli Av, Kesif, Sefer panoramalari, Avantajlar, baskent sahneleri) uygulandi, 12/12 akis dogrulamasi; tam suit gecti; Yapit 7/7, 6 ZIP <= 30 MB. R28/R29 T3 FAIL: R29 PASS ihlal 0, R28 1 ihlal (Sv36 ilk hamle 55,009); kullanici 0,009 puanlik sapmayi kabul etti; R28 gelistirme kapisi KAPALI, ham FAIL korunur; yeni tur yok. B2 olcum zinciri (H1 16x64 vb.) birlesik adayda kosuyor. B2 zinciri: Kapi 1, defter, Normal rota, K1, K2 gecti; XP kademe 1 37,31 (hedef 35–37; Fable tamamlayacak). B4 brotli soguk 26,3 / sicak 6,2 sn."
     }
   ],
   "activation_receipt": {
@@ -1480,7 +1480,28 @@
       "r28": 0,
       "r29": 3,
       "esdegerlik": "12/12"
-    }
+    },
+    "historical": true,
+    "superseded_by": "latest_user_decision ve madde 106; T2 tarihsel"
   },
-  "fable_pin": "09cd995 (urun oyun-son 0705a07; R28/R29 kapisi acik)"
+  "fable_pin": "0705a07 (T3 R29 PASS; R28 kullanici kabul istisnasi ile gelistirme KAPALI; diger aciklar Fable'da)",
+  "latest_user_decision": {
+    "date": "2026-12-09",
+    "r28_development_gate": "KAPALI_KULLANICI_KABUL_ISTISNASI",
+    "raw_measurement": {
+      "status": "FAIL",
+      "violations": 1,
+      "level": 36,
+      "score": 55.009,
+      "upper_limit": 55,
+      "deviation": 0.009
+    },
+    "r29_t3": "PASS",
+    "independent_acceptance": false,
+    "p8_fourth_auditor": "Grok 4.7 Uzman",
+    "remaining_owner": "Fable",
+    "bronze_xp_target_days": 36,
+    "bronze_xp_tolerance_days": 1,
+    "bronze_xp_observed_days": 37.31
+  }
 }
