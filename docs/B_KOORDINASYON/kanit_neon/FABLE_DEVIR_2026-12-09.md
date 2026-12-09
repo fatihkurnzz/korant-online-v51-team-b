@@ -118,7 +118,7 @@ Yalnız team-b/batu-devam'a yaz; force-push/rebase/reset --hard yok.
   Doğrulama: 2 halk × 3 ölçü × TR/EN = 12/12 → `kanit_fable/v51k/dogrula.json`, `kanit_fable/v51k/ekran/`.
 - Paket: 498 oyun dosyası / Yapıt 511 dosya; Yapıt tarayıcı 7/7, manifest `e90c2d7b…`, 6 ZIP ≤ 30.000.000 bayt → `kanit_fable/v51k/yapit/`.
 - Tam süit (`calistir.sh tarayici`, `0ed3faf`): TÜMÜ GEÇTİ → `kanit_fable/v51k/suite_0ed3faf_ozet.txt`. Sonraki ürün değişiklikleri (A4 tablosu, kit isteği sorgusu) için
-  son kontroller 9/9 ve Yapıt 7/7 koşuldu; tam süit bu ikisinden sonra yeniden koşulmadı.
+  son kontroller 9/9 ve Yapıt 7/7 koşuldu; tam süit nihai adayda (`11c1008`, ürün `0705a07`) yeniden koşuldu: TÜMÜ GEÇTİ → `kanit_fable/v51k/suite_11c1008_ozet.txt`.
 - B4 (brotli sunum, 667×375, 4× CPU, yavaş 4G, 3 tekrar medyan): soğuk **26,3 sn** (≤30), sıcak **6,2 sn** (≤10) → `kanit_fable/v51k/b4/acilis_brotli.json`. Sıkıştırmasız sunum ölçülmedi (önceki şerh geçerli).
 
 ### Ölçüm kapıları
