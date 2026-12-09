@@ -1,0 +1,9 @@
+secici RC=0 1s
+guard RC=0 1s
+holdout RC=0 2s
+fren RC=0 0s
+kit RC=0 1s
+ls93 RC=0 0s
+replay RC=0 2s
+girdi RC=0 0s
+kabul_test RC=0 263s
