@@ -138,6 +138,6 @@ Hepsi açık geliştirici ölçümüdür; kabul kanıtı değildir.
 3. Hızlı Av jetonunun onaylı kaynağı yok (`avTok` alanı var, veren sistem yok); bekleme yalnız Premium günlük 3 hakla kaldırılabilir.
 4. Keşif ödül payı 0,25 ölçülmedi; canlı kabul sayılmaz.
 5. Gizli holdout / bağımsız kabul BLOCKED (muhafız yok).
-6. Canlı özel Yapıt yayımlanmadı (yayın aracı bu oturumda 511 dosyalı paketi kabul etmedi); ZIP'ler üretildi, depoya konmadı.
+6. Canlı özel Yapıt **yayımlandı** (09.12.2026, yalnız sahibine açık; kamusal değil): https://claude.ai/artifact/6FezVukRKdV2ibPHT8ZNXj — sürüm `1796840530-1856`, 511 dosya, kaynak `yapit_cikti` (manifest `e90c2d7b…`). Yayın sonrası canlı sayfada ayrıca tarayıcı doğrulaması koşulmadı; doğrulama yerel sandbox 7/7'dir. ZIP'ler kullanıcıya dosya olarak iletildi, depoya konmadı.
 7. Ses manifesti: yayımlanan 91 sesten 90'ı manifestle eşleşiyor; tam yeniden üretim kaynak dizinleri olmadığı için yapılamadı.
 8. NI-3 içerik denetimi ve K3/K4a/K4d bu turda yenilenmedi.
