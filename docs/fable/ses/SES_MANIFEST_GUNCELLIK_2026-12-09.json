@@ -1,0 +1,23 @@
+{
+ "_aciklama": "SES_MANIFEST.json (01.12.2026, d4a1dc4) ile güncel yayın ses dosyalarının SHA-256 karşılaştırması. Ölçümdür; dinleme kabulü ve bağımsız kabul değildir. Tam yeniden üretim (test/ses/yeniden_uret.sh) Neon yerel kaynak dizinlerini ister; bu dizinler depoda yoktur.",
+ "tarih": "2026-12-09",
+ "yayin_ses_dosyasi": 91,
+ "manifestle_ayni_sha": 90,
+ "farkli_sha": [],
+ "manifestte_olmayan_yayin_dosyasi": [
+  "audio/v51/LICENSE-ACE-STEP-MIT.txt"
+ ],
+ "manifestte_olup_yayinda_olmayan": [
+  "audio/arka-plan.mp3",
+  "audio/arka-plan.ogg",
+  "audio/boss.mp3",
+  "audio/boss.ogg"
+ ],
+ "not": "arka-plan/boss mp3+ogg 08.12.2026 a00c7c4 ile yayından kaldırıldı (§14/§15); LICENSE-ACE-STEP-MIT.txt lisans metnidir, ses değildir. Korunan intro ve kizil-goz dosyaları manifestle aynı.",
+ "korunan": {
+  "audio/intro.mp3": true,
+  "audio/intro.ogg": true,
+  "audio/kizil-goz.mp3": true,
+  "audio/kizil-goz.ogg": true
+ }
+}
