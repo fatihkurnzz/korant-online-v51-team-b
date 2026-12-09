@@ -14,7 +14,7 @@ const now = Date.parse('2026-12-01T00:00:00+03:00');
 const buy = { type: 'premium.buy', tier: 1 };
 const stage = { type: 'battle.start', mode: 'stage', stage: '1-1' };
 const expected = [
-  [0, 0, 1, 0], [0.10, 0.10, 1.05, 0.05],
+  [0, 0, 1, 0], [0.13, 0.10, 1.05, 0.05],
   [0.27, 0.20, 1.10, 0.10], [0.47, 0.30, 1.15, 0.20],
 ];
 const modifiers = ({ xp, akce, mine, drop }) => [xp, akce, mine, drop];

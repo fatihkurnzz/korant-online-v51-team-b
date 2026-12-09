@@ -1,0 +1,74 @@
+/* OTOMATİK ÜRETİLİR (tools/hud11/yazi_css.py ← tools/hud11/ayar/*.json; ayar.py canlı ölçüm sonucu) — elle düzenleme.
+   Her yazının boyutu / eni / konumu / kalınlığı / harf aralığı: referans kutusundaki yerel SSIM'i en yükselten değer (referans pikseli). */
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-lv { --fs: 20.13; --sx: 0.97; --x: 89.5; --y: 149.5; --fw: 400; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-ad { --fs: 22; --sx: 1; --x: 168; --y: 59; --fw: 600; --ls: -0.1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-gucl { --fs: 17; --sx: 1; --x: 198; --y: 93; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-guc { --fs: 19; --sx: 0.97; --x: 235.5; --y: 94; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-avn { --fs: 22; --sx: 1.03; --x: 387; --y: 90; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-prem { --fs: 17.5; --sx: 1; --x: 201.5; --y: 134; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-menut { --fs: 17.95; --sx: 0.97; --x: 91; --y: 274; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-suret { --fs: 16.32; --sx: 1; --x: 90; --y: 380; --fw: 600; --ls: -0.1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-akcet { --fs: 17.6; --sx: 1; --x: 1034; --y: 66; --fw: 500; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-enerjit { --fs: 17.6; --sx: 1; --x: 1154.5; --y: 66; --fw: 500; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-yakutt { --fs: 18.67; --sx: 1.03; --x: 1290; --y: 66; --fw: 500; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-saat { --fs: 18.67; --sx: 1; --x: 1364; --y: 113.5; --fw: 500; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-havat { --fs: 19.38; --sx: 0.96; --x: 1444.5; --y: 112.5; --fw: 500; --ls: -0.4; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-karakter { --fs: 20.5; --sx: 1; --x: 693.5; --y: 837; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-canta { --fs: 20.91; --sx: 1; --x: 795.5; --y: 836.5; --fw: 500; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-ansiklopedi { --fs: 17.2; --sx: 1; --x: 897; --y: 836.5; --fw: 600; --ls: -0.1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-gorev { --fs: 20.5; --sx: 1; --x: 999.5; --y: 835.5; --fw: 600; --ls: 0; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-klan { --fs: 20.91; --sx: 0.98; --x: 1100; --y: 837; --fw: 400; --ls: 0.2; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-kervan { --fs: 20.91; --sx: 1; --x: 1200.5; --y: 836.5; --fw: 400; --ls: -0.2; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-savast { --fs: 34.32; --sx: 1; --x: 1423.5; --y: 799; --fw: 700; --ls: -0.2; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-denemet { --fs: 14.14; --sx: 1; --x: 1390.5; --y: 737.5; --fw: 600; --ls: 0; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-msgs > :last-child { --fs: 22.64; --sx: 0.97; --x: 0.5; --y: 0; --fw: 400; --ls: 0; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(1) { --fs: 20.09; --sx: 1; --tx: -1; --ty: 4; --fw: 700; --ls: -0.1; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --fs: 18.86; --sx: 0.96; --tx: 0; --ty: 2; --fw: 600; --ls: 0.4; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --fs: 18.86; --sx: 0.98; --tx: 0; --ty: 2; --fw: 600; --ls: 1; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --fs: 18.86; --sx: 1; --tx: 0; --ty: 2; --fw: 600; --ls: 1; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-anvil:not(.me) .s2n { --fs: 23.52; --sx: 1; --x: 2.5; --y: 0.5; --fw: 500; --ls: 0.1; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-mine:not(.me) .s2n { --fs: 23.05; --sx: 1; --x: -0.5; --y: 3.5; --fw: 600; --ls: -0.2; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-han:not(.me) .s2n { --fs: 22.08; --sx: 1.01; --x: 1; --y: 0; --fw: 600; --ls: 0.3; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-zaferAniti:not(.me) .s2n { --fs: 24.48; --sx: 1; --x: 5.5; --y: 3.5; --fw: 500; --ls: 0.4; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-monument:not(.me) .s2n { --fs: 24; --sx: 0.88; --x: 4; --y: -1; --fw: 600; --ls: 0.1; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-portal:not(.me) .s2n { --fs: 24.48; --sx: 0.88; --x: -0.5; --y: 2; --fw: 600; --ls: -0.1; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-iksir:not(.me) .s2n { --fs: 21.2; --sx: 1; --x: 0.5; --y: 1; --fw: 600; --ls: 0.5; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-karaborsa:not(.me) .s2n { --fs: 24; --sx: 0.88; --x: 4.5; --y: 0.5; --fw: 500; --ls: -0.2; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-wheel:not(.me) .s2n { --fs: 24; --sx: 1; --x: -1; --y: 1; --fw: 500; --ls: 0.3; }
+html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-ahir:not(.me) .s2n { --fs: 22.48; --sx: 0.94; --x: 1; --y: 2; --fw: 700; --ls: 0.4; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-lv { --fs: 17.22; --sx: 1; --x: 89.5; --y: 130.5; --fw: 400; --ls: 0.3; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-ad { --fs: 20.24; --sx: 0.98; --x: 161.5; --y: 53.5; --fw: 600; --ls: 0.1; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-gucl { --fs: 19.31; --sx: 0.97; --x: 193.5; --y: 89.5; --fw: 400; --ls: -0.2; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-guc { --fs: 23.44; --sx: 0.98; --x: 254.5; --y: 91; --fw: 400; --ls: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-avn { --fs: 23.76; --sx: 1; --x: 383; --y: 89; --fw: 600; --ls: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-prem { --fs: 17.23; --sx: 0.96; --x: 191.5; --y: 127.5; --fw: 700; --ls: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-menut { --fs: 19.97; --sx: 1; --x: 93; --y: 268.5; --fw: 500; --ls: 0.3; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-suret { --fs: 16.6; --sx: 1.04; --x: 90; --y: 390.5; --fw: 400; --ls: -0.3; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-akcet { --fs: 16.46; --sx: 0.97; --x: 1031.5; --y: 61.5; --fw: 600; --ls: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-enerjit { --fs: 16.46; --sx: 0.97; --x: 1155.5; --y: 61.5; --fw: 500; --ls: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-yakutt { --fs: 16.62; --sx: 0.99; --x: 1279.5; --y: 61.5; --fw: 500; --ls: -0.2; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-saat { --fs: 19; --sx: 0.92; --x: 1201.5; --y: 107; --fw: 500; --ls: 0.1; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-havat { --fs: 19; --sx: 0.94; --x: 1287.5; --y: 107; --fw: 500; --ls: -0.2; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-karakter { --fs: 20.5; --sx: 1; --x: 693.5; --y: 836.5; --fw: 600; --ls: -0.1; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-canta { --fs: 20.91; --sx: 1; --x: 795.5; --y: 836.5; --fw: 400; --ls: 0.3; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-ansiklopedi { --fs: 17.2; --sx: 1; --x: 897; --y: 836.5; --fw: 600; --ls: -0.1; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-gorev { --fs: 20.5; --sx: 1; --x: 999; --y: 835.5; --fw: 600; --ls: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-klan { --fs: 20.91; --sx: 1.02; --x: 1100; --y: 837; --fw: 400; --ls: -0.1; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-kervan { --fs: 20.91; --sx: 1; --x: 1200.5; --y: 836.5; --fw: 400; --ls: -0.2; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-savast { --fs: 34.32; --sx: 1; --x: 1423.5; --y: 799; --fw: 700; --ls: -0.2; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-denemet { --fs: 13.6; --sx: 1; --x: 1390.5; --y: 739; --fw: 600; --ls: 0.3; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-msgs > :last-child { --fs: 23.1; --sx: 0.95; --x: 0.5; --y: -2.5; --fw: 400; --ls: 0; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(1) { --fs: 20.09; --sx: 1; --tx: -1; --ty: 2; --fw: 600; --ls: 0.1; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --fs: 18.86; --sx: 1.06; --tx: 0; --ty: 2; --fw: 700; --ls: 0.4; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --fs: 18.86; --sx: 1; --tx: -6; --ty: 2.5; --fw: 400; --ls: 1; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --fs: 18.86; --sx: 1.12; --tx: 0; --ty: 3; --fw: 600; --ls: 1; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-anvil:not(.me) .s2n { --fs: 19.69; --sx: 1; --x: 0; --y: 1; --fw: 500; --ls: -0.4; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-mine:not(.me) .s2n { --fs: 21.4; --sx: 1.03; --x: 4; --y: 1; --fw: 500; --ls: -0.1; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-han:not(.me) .s2n { --fs: 18.9; --sx: 1; --x: 0; --y: 2; --fw: 400; --ls: 0; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-zaferAniti:not(.me) .s2n { --fs: 18.85; --sx: 1; --x: 1.5; --y: 1; --fw: 500; --ls: 0; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-monument:not(.me) .s2n { --fs: 18.83; --sx: 1; --x: -0.5; --y: 0; --fw: 500; --ls: 0; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-portal:not(.me) .s2n { --fs: 18.11; --sx: 1.03; --x: 0; --y: 0.5; --fw: 600; --ls: 0.1; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-iksir:not(.me) .s2n { --fs: 18.18; --sx: 1; --x: -0.5; --y: 2; --fw: 600; --ls: 0; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-karaborsa:not(.me) .s2n { --fs: 18.93; --sx: 1; --x: -0.5; --y: 0.5; --fw: 400; --ls: 0; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-wheel:not(.me) .s2n { --fs: 20.16; --sx: 1.03; --x: -3; --y: 0.5; --fw: 500; --ls: -0.1; }
+html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-ahir:not(.me) .s2n { --fs: 18.55; --sx: 1; --x: 0; --y: 1; --fw: 500; --ls: 0.3; }

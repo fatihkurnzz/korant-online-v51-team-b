@@ -4878,8 +4878,8 @@ export const EN_EXTRA = {
 export const EN_CTX = {
   'Nöbet bitti': [['.nb-st', 'Vigil ended']], // B3 T9 (B): Kristal Nöbeti = Vigil (boşta Nöbet = Watch)
   'Açılış': [['.yt-kv span', 'Unlocks at']], // B3 T8 G4: yetenek bilgi satırı ("Opening: level 3" yerine)
-  'Güç': [['small, p.mut', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
-  'Açık': [['.wclock, .wslot, .whead, .ph-wn', 'Clear'], ['.dsk-st, .dsx-ft .chip, .zsec-k, .zcard .chip, .bk-eylem .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
+  'Güç': [['small, p.mut, .k11-gucl', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
+  'Açık': [['.wclock, .wslot, .whead, .ph-wn, .k11-havat', 'Clear'], ['.dsk-st, .dsx-ft .chip, .zsec-k, .zcard .chip, .bk-eylem .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],
   // F-004: Zindan haftalık şeridindeki gün kısaltmaları (ui-zindan.js riftTrack); "Sa" başka yerde saat kısaltması olabilir
   'Pt': [['.zt.days', 'Mo']], 'Sa': [['.zt.days', 'Tu']], 'Ça': [['.zt.days', 'We']], 'Pe': [['.zt.days', 'Th']], 'Cu': [['.zt.days', 'Fr']], 'Ct': [['.zt.days', 'Sa']], 'Pz': [['.zt.days', 'Su']], // P28: rütbe (Rehber tablosu, profil) · başka yerde bina Han = Inn
@@ -4937,4 +4937,8 @@ export const EN_CODES = {
   'mail-system': 'System mail can\'t be deleted; it disappears once you claim its reward.',
   'mail-listing': 'Sale mail can\'t be deleted; claim the coins first.',
   'Kontrol…': 'Checking…',
+  // V51 HUD v11 (ui-hub.js k11Html, ui-cevrimici.js)
+  'SAVAŞ': 'BATTLE', 'AL': 'CLAIM', 'Kısayollar': 'Shortcuts', 'Sohbet kanalı': 'Chat channel', 'Arkadaşlar ve avantajlar': 'Friends and bonuses',
+  'Haberler ve güncellemeler': 'News and updates', 'Bölgeler ve hâkimiyet': 'Regions and control', 'Sohbeti aç': 'Open chat', 'Sohbet kanalı seç': 'Choose chat channel',
+  'Posta, başarımlar ve ayarlar': 'Mail, achievements and settings', 'Çevrimiçi ödülleri': 'Online rewards', 'Yakut al': 'Buy Rubies',
 };

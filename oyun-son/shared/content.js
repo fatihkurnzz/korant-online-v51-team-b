@@ -217,7 +217,7 @@ export const CLAN = { cost: 5000, max: 30, tiers: [50000, 150000, 400000, 100000
 // slots: ek pazar ilan yuvası · tickets: ek günlük meydan hakkı
 export const PREMIUM = [
   { id: 0, name: 'Üyelik yok', color: '#8a8f96', cost: 0, yakut: false, days: 0, xp: 0, akce: 0, drop: 0, idleHours: 8, mine: 1, slots: 0, tickets: 0 },
-  { id: 1, name: 'Bronz',  color: '#cd8a4a', cost: 500, yakut: true, days: 30, xp: 0.10, akce: 0.10, drop: 0.05, idleHours: 10, mine: 1.05, slots: 2, tickets: 2 },
+  { id: 1, name: 'Bronz',  color: '#cd8a4a', cost: 500, yakut: true, days: 30, xp: 0.13, akce: 0.10, drop: 0.05, idleHours: 10, mine: 1.05, slots: 2, tickets: 2 },
   { id: 2, name: 'Gümüş',  color: '#cfd8e2', cost: 1200, yakut: false, days: 30, xp: 0.27, akce: 0.20, drop: 0.10, idleHours: 12, mine: 1.10,  slots: 4, tickets: 4 },
   { id: 3, name: 'Platin', color: '#8fe3ff', cost: 2500, yakut: false, days: 30, xp: 0.47, akce: 0.30, drop: 0.20, idleHours: 16, mine: 1.15, slots: 6, tickets: 6 },
 ];

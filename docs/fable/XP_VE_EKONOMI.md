@@ -90,6 +90,10 @@ Uzlaşma: Normal'i 40'ın biraz altında tutup Bronz'u 36'nın biraz üstünde b
 dört kademenin ortalama sapması −0,80 / +0,65 / −0,70 / −0,35 gün (hepsi ±1 içinde; ±1 ince ayar hedefidir, kabul ölçütü değildir).
 Premium avantajına (oran, fiyat, Bronz alım koşulu, Yakut gelirleri) dokunulmadı.
 
+> **Not (09.12.2026):** Bu bölüm 01.12 ölçümünün tarihsel kaydıdır. 09.12.2026 kullanıcı kararıyla (Bronz hedefi 36±1 gün; seviye atlama
+> +120 enerji kararından sonra ölçüm 37,31'e çıkmıştı) Bronz XP oranı %10 → **%13** yapıldı (`shared/content.js` `PREMIUM[1].xp = 0.13`).
+> Buradaki sayılar değiştirilmedi; güncel ölçüm ve gerekçe: `docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_bronz/SONUC.md`.
+
 ### A4. Doğrulama (bağımsız tohumlar 968000001, 969000001, 970000001, 971000001, 972000001; 8 uzmanlık × 4 kademe × 5 = 160 koşu)
 
 Komut (her iş bir dosya, `nice -n 10`, en çok 2 paralel, devam ettirilebilir): `bash test/pve/xp3_kos.sh oyun-son <çıktı> <işler>`
@@ -428,6 +432,7 @@ Belirsizlik ve yan etki (eşit ağırlıklı pve4 dağılımında toplam artık 
 * Gerçek oyuncu verisi yok: hedef ve bütün süreler tek bir otomatik politikanın yerel benzetimidir.
 * Bronz 36 gün hedefi, değişmez kurallar (Bronz %10, Yakut'la alım) altında Normal 40 iken erişilemez (§A3); uzlaşma: Bronz
   ortalama 36,65 (+0,65).
+  (09.12.2026 kullanıcı kararıyla Bronz XP %13 oldu; bkz. §A3 notu.)
 * Uzmanlık yayılımı (2,6–3,2 gün) eğriyle azaltılamaz; azaltma yolu rapor edildi, uygulanmadı (§A7).
 * Akçe/taş birikiminin enflasyona dönüşüp dönüşmediği politika dışı harcamalara bağlıdır; ölçülmedi, ayar yapılmadı (§B2).
 * Köz oranının %95 güven aralığı geniştir (eski kural olayları seyrek); nokta kestirimi ±%5 içinde (§C).

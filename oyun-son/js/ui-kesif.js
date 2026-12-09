@@ -194,6 +194,8 @@ hooks.avHud = () => {
   const alt = kAktif() ? `<small class="av-ks">Keşif <span data-ks>${sure(S.kesif.end - now())}</span></small>` : kBitti() ? '<small class="av-ks hazir">Keşif ödülü hazır</small>' : '<small>Bonuslar</small>';
   return `<button class="ph-srv ph-av${kBitti() ? ' hazir' : ''}" data-a="avantaj" title="Aktif avantajlar"><span class="s2-sv"><b>Avantajlar</b>${alt}</span>▾</button>`;
 };
+// HUD v11 (ui-hub.js k11Html): karttaki sayı = şu an etkin avantajların sayısı (panelin gösterdiği gerçek kayıtlar)
+hooks.avSay = () => { const t = now(); return { n: (myTier() ? 1 : 0) + (tavernBuff(S, t) ? 1 : 0) + (zaferBuffActive(S, t) ? 1 : 0) + (S.war?.buffUntil > t ? 1 : 0) + (kAktif() ? 1 : 0), hazir: kBitti() }; };
 ACT.avantaj = () => {
   kitYukle(); tikBasla();
   const t = now(), T = myTier(), P = PREMIUM[T], sat = [];

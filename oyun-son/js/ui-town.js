@@ -17,7 +17,7 @@ import { PREMIUM_SKU, storePrice, tl } from '../shared/config/storePrices.js'; /
 import { statText, rarTag } from './ui-core.js'; // B3 Pazar "Seçili Eşya" paneli
 import { subSection } from './esya-parts.js';
 import { mainStats } from '../shared/items.js';
-import { ACT, $, esc, fmt, pct, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, doAct, cur, mobImg, ico, itemLine, lootBox, lootToast, dropText, dropLabel, locked, lockNote, loading, clockText, ELEMENT, myTier, med, resTile, lootChip, lootKind, dropIco } from './ui-core.js';
+import { ACT, $, hooks, esc, fmt, pct, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, doAct, cur, mobImg, ico, itemLine, lootBox, lootToast, dropText, dropLabel, locked, lockNote, loading, clockText, ELEMENT, myTier, med, resTile, lootChip, lootKind, dropIco } from './ui-core.js';
 import { sico } from './ui-party.js';
 import { p24Img, p24ImgSync } from './ui-kaplama.js'; // P24: Kader Çarkı kristalleri, NPC portreleri
 import { invGrid, itemCard } from './ui-envanter.js'; // eşya ızgarası (Örs › Parçala, Pazar › Sat)
@@ -367,6 +367,7 @@ const MAILTAB = { sys: 'Gelen', rep: 'Raporlar' };
 function mailBadges(D) {
   const nav = document.querySelector('#win .tabs'); if (!nav || !D) return;
   const sys = D.mail.length, rep = unreadReports(D.rep, D.rseen);
+  hooks.k11PostaN?.(sys); // HUD v11 posta noktası (ui-hub.js)
   for (const [id, n] of [['sys', sys], ['rep', rep]]) { const sp = nav.querySelector(`[data-id="${id}"] > span:not(.tico)`); if (sp) sp.innerHTML = `${MAILTAB[id]}<small>${n ? `${n} ${id === 'rep' ? 'yeni' : 'posta'}` : id === 'rep' ? 'Savaş kayıtları' : 'Sistem postaları'}</small>`; }
 }
 ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if (d?.tab !== 'yaz') MAILV.to = null; let first = true; p25bImg(); openWin({ title: 'Posta', scr: 'posta', top: true, tab: d?.tab === 'rep' || d?.tab === 'yaz' ? d.tab : 'sys', tabs: [{ id: 'sys', label: 'Gelen', small: 'Postaların', pre: p25Tab('ic_gelen') }, { id: 'yaz', label: 'Posta Yaz', small: 'Oyuncu, klan, ulus', pre: p25Tab('ic_yaz') }, { id: 'rep', label: 'Raporlar', small: 'Savaş kayıtları', pre: p25Tab('ic_rapor') }],

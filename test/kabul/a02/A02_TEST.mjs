@@ -27,6 +27,6 @@ for(const f of ['sancak','ocak']){
 }
 // Chapter identifiers, levels, kinds, rewards and battle metadata must not change.
 for(let i=0;i<8;i++){const {tale,play,puzzle,...a}=DESTAN[i],{tale:ot,play:op,puzzle:oq,...b}=old[i];eq(a,b);if(puzzle)eq(puzzle.map(q=>q.a),oq.map(q=>q.a));for(const f of ['sancak','ocak'])for(const k of ['intro','outro'])ok(tale[f][k].length>0);}
-eq(PREMIUM.map(p=>p.xp),[0,.1,.27,.47]);eq(PREMIUM.map(p=>p.akce),[0,.1,.2,.3]);eq(PREMIUM.map(p=>p.mine),[1,1.05,1.1,1.15]);eq(PREMIUM[1].cost,500);
+eq(PREMIUM.map(p=>p.xp),[0,.13,.27,.47]);eq(PREMIUM.map(p=>p.akce),[0,.1,.2,.3]);eq(PREMIUM.map(p=>p.mine),[1,1.05,1.1,1.15]);eq(PREMIUM[1].cost,500);
 const p=newPlayer({name:'Test Oyuncu',faction:'sancak',cls:'rogue'},T);eq(collectionView(p).total,698);ok(collectionView(p).collected>0);const midnight=Date.parse('2026-12-31T23:59:59+03:00');eq(nextDayAt(midnight)-midnight,1000);eq(nextMonthAt(midnight,p)-midnight,1000);tick(p,midnight);tick(p,midnight+1000);eq(p.monthly.month,monthKey(midnight+1000));eq(p.daily.day,dayKey(midnight+1000));
 console.log(JSON.stringify({checks,scenarios:rows.length,rows,scope:'MemoryStore world.dispatch; progress counters seeded as fixtures, no live PostgreSQL or real player activity. Chapter rewards and metadata invariants; boss fight balance unchanged.'},null,2));

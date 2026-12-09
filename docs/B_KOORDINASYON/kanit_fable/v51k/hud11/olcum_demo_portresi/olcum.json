@@ -1,0 +1,86 @@
+{
+  "sancak": {
+    "pixel_similarity_pct": 97.9,
+    "ssim_pct": 94.0,
+    "mae": 5.36,
+    "regions": {
+      "top_left_player": {
+        "pixel_similarity_pct": 97.66,
+        "ssim_pct": 92.63,
+        "mae": 5.98
+      },
+      "top_right_resources": {
+        "pixel_similarity_pct": 98.39,
+        "ssim_pct": 96.2,
+        "mae": 4.1
+      },
+      "center_capital_and_labels": {
+        "pixel_similarity_pct": 97.92,
+        "ssim_pct": 94.11,
+        "mae": 5.31
+      },
+      "bottom_chat": {
+        "pixel_similarity_pct": 96.96,
+        "ssim_pct": 89.46,
+        "mae": 7.75
+      },
+      "bottom_6_nav": {
+        "pixel_similarity_pct": 96.19,
+        "ssim_pct": 87.9,
+        "mae": 9.72
+      },
+      "bottom_savas_trial": {
+        "pixel_similarity_pct": 97.89,
+        "ssim_pct": 94.77,
+        "mae": 5.39
+      },
+      "left_rail": {
+        "pixel_similarity_pct": 98.64,
+        "ssim_pct": 96.54,
+        "mae": 3.48
+      }
+    }
+  },
+  "ocak": {
+    "pixel_similarity_pct": 98.15,
+    "ssim_pct": 94.17,
+    "mae": 4.71,
+    "regions": {
+      "top_left_player": {
+        "pixel_similarity_pct": 97.87,
+        "ssim_pct": 93.27,
+        "mae": 5.44
+      },
+      "top_right_resources": {
+        "pixel_similarity_pct": 98.66,
+        "ssim_pct": 97.05,
+        "mae": 3.42
+      },
+      "center_capital_and_labels": {
+        "pixel_similarity_pct": 98.24,
+        "ssim_pct": 94.74,
+        "mae": 4.49
+      },
+      "bottom_chat": {
+        "pixel_similarity_pct": 97.13,
+        "ssim_pct": 88.29,
+        "mae": 7.31
+      },
+      "bottom_6_nav": {
+        "pixel_similarity_pct": 96.64,
+        "ssim_pct": 87.11,
+        "mae": 8.58
+      },
+      "bottom_savas_trial": {
+        "pixel_similarity_pct": 97.69,
+        "ssim_pct": 93.39,
+        "mae": 5.88
+      },
+      "left_rail": {
+        "pixel_similarity_pct": 98.54,
+        "ssim_pct": 94.56,
+        "mae": 3.72
+      }
+    }
+  }
+}

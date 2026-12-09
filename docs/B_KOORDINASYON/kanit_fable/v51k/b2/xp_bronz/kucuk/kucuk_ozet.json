@@ -1,0 +1,962 @@
+{
+ "0.10": {
+  "ortalama": 37.25,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 39,
+    "bronzeDays": 29,
+    "fights": 2753
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 39,
+    "bronzeDays": 29,
+    "fights": 2753
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 26,
+    "fights": 2611
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 26,
+    "fights": 2611
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 28,
+    "fights": 2611
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 28,
+    "fights": 2611
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 39,
+    "bronzeDays": 27,
+    "fights": 2754
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 39,
+    "bronzeDays": 27,
+    "fights": 2754
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 29,
+    "fights": 2611
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 29,
+    "fights": 2611
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2539
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2539
+   }
+  ]
+ },
+ "0.12": {
+  "ortalama": 36.75,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 26,
+    "fights": 2611
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 26,
+    "fights": 2611
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2540
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2540
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 29,
+    "fights": 2611
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 29,
+    "fights": 2611
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2468
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2468
+   }
+  ]
+ },
+ "0.13": {
+  "ortalama": 36.5,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2540
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2540
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2468
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2468
+   }
+  ]
+ },
+ "0.14": {
+  "ortalama": 36.375,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2540
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2540
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2468
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2468
+   }
+  ]
+ },
+ "0.15": {
+  "ortalama": 36.125,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 28,
+    "fights": 2468
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2539
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 27,
+    "fights": 2539
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 26,
+    "fights": 2683
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   }
+  ]
+ },
+ "0.16": {
+  "ortalama": 35.875,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 25,
+    "fights": 2540
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 38,
+    "bronzeDays": 28,
+    "fights": 2682
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 26,
+    "fights": 2468
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 26,
+    "fights": 2468
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 25,
+    "fights": 2612
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 25,
+    "fights": 2612
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   }
+  ]
+ },
+ "0.17": {
+  "ortalama": 35.625,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 24,
+    "fights": 2469
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 24,
+    "fights": 2469
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 26,
+    "fights": 2468
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 26,
+    "fights": 2468
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 25,
+    "fights": 2612
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 25,
+    "fights": 2612
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 28,
+    "fights": 2540
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   }
+  ]
+ },
+ "0.18": {
+  "ortalama": 35.375,
+  "n": 16,
+  "rc_sifir": 16,
+  "sed": "1",
+  "yorunge": [
+   {
+    "yol": "agu",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "agu",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 27,
+    "fights": 2611
+   },
+   {
+    "yol": "alaz",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 24,
+    "fights": 2469
+   },
+   {
+    "yol": "alaz",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 24,
+    "fights": 2469
+   },
+   {
+    "yol": "boran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "boran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 27,
+    "fights": 2397
+   },
+   {
+    "yol": "bozan",
+    "halk": "sancak",
+    "first65": 36,
+    "bronzeDays": 26,
+    "fights": 2540
+   },
+   {
+    "yol": "bozan",
+    "halk": "ocak",
+    "first65": 36,
+    "bronzeDays": 26,
+    "fights": 2540
+   },
+   {
+    "yol": "nisanci",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 26,
+    "fights": 2468
+   },
+   {
+    "yol": "nisanci",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 26,
+    "fights": 2468
+   },
+   {
+    "yol": "otaci",
+    "halk": "ocak",
+    "first65": 37,
+    "bronzeDays": 25,
+    "fights": 2612
+   },
+   {
+    "yol": "otaci",
+    "halk": "sancak",
+    "first65": 37,
+    "bronzeDays": 25,
+    "fights": 2612
+   },
+   {
+    "yol": "sur",
+    "halk": "sancak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2469
+   },
+   {
+    "yol": "sur",
+    "halk": "ocak",
+    "first65": 35,
+    "bronzeDays": 27,
+    "fights": 2469
+   },
+   {
+    "yol": "yaran",
+    "halk": "ocak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   },
+   {
+    "yol": "yaran",
+    "halk": "sancak",
+    "first65": 34,
+    "bronzeDays": 26,
+    "fights": 2397
+   }
+  ]
+ }
+}

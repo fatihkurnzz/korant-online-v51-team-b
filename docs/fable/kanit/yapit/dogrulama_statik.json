@@ -1,20 +1,20 @@
 {
- "dosya": 466,
- "bayt": 142728368,
- "MiB": 136.12,
+ "dosya": 475,
+ "bayt": 145517891,
+ "MiB": 138.78,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "cf417a3a3588b64a9a8bbbbbc99276b45c6e373bac64d09e2437a34225e8e315",
+ "manifest_sha256": "0d891acb2d603f283eaaf8c0ad486db1ab95554f7ab886235882eca241166c09",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "1d6124f+değişik",
-  "commit_tam": "1d6124fb1260f13cff908b75d0ee06b4d54970c3 (işlenmemiş değişiklik var)",
-  "kaynak_sha256": "d59a1c0ddac0457ba91bc8b83415aa9871a5da38b3a062cd65217aecbd71db07",
-  "kaynak_kisa": "d59a1c0ddac0",
-  "kaynak_dosya": 498
+  "commit": "7b5728d+değişik",
+  "commit_tam": "7b5728d4d97e4118fbba8aef56be2e968dbf3ac6 (işlenmemiş değişiklik var)",
+  "kaynak_sha256": "b634c66d15d42055ea6f98e14343e216a27fd46b29fbac5f6ed76cd172515244",
+  "kaynak_kisa": "b634c66d15d4",
+  "kaynak_dosya": 507
  },
  "tur": {
   "json": {
@@ -26,24 +26,24 @@
    "MiB": 44.65
   },
   "txt": {
-   "dosya": 3,
+   "dosya": 4,
    "MiB": 0.01
   },
   "css": {
    "dosya": 3,
-   "MiB": 2.87
+   "MiB": 2.91
   },
   "woff2": {
-   "dosya": 10,
-   "MiB": 0.16
+   "dosya": 12,
+   "MiB": 0.19
   },
   "png": {
    "dosya": 15,
    "MiB": 0.21
   },
   "webp": {
-   "dosya": 305,
-   "MiB": 35.52
+   "dosya": 309,
+   "MiB": 37.8
   },
   "jpg": {
    "dosya": 1,
@@ -54,8 +54,8 @@
    "MiB": 0.05
   },
   "js": {
-   "dosya": 79,
-   "MiB": 47.1
+   "dosya": 81,
+   "MiB": 47.4
   }
  },
  "ses": {
@@ -112,26 +112,26 @@
  "partiler": [
   {
    "parti": "parti_1.json",
-   "dosya": 245,
-   "MiB": 59.92
+   "dosya": 248,
+   "MiB": 59.99
   },
   {
    "parti": "parti_2.json",
    "dosya": 169,
-   "MiB": 57.11
+   "MiB": 57.12
   },
   {
    "parti": "parti_3.json",
-   "dosya": 52,
-   "MiB": 19.09
+   "dosya": 58,
+   "MiB": 21.67
   }
  ],
  "import_haritasi": {
-  "giris": 239,
+  "giris": 241,
   "eksik": 0
  },
  "metin": {
-  "dosya": 87,
+  "dosya": 89,
   "surum_sorgusu": 0,
   "kok_mutlak": 0,
   "dis_adres": 0,
@@ -139,7 +139,7 @@
   "api_not": "/api/* yalnız sunucu arka ucunun (js/api.js remote) dizeleri; yerel kipte çağrılmaz (backend = local)"
  },
  "basvuru": {
-  "ana_yayin_dosya": 498,
+  "ana_yayin_dosya": 507,
   "eksik": 0,
   "bilincli_istisna": 1,
   "yapitta_olmayan_ana_yayin_dosyasi": [],
@@ -161,7 +161,7 @@
   ]
  },
  "gizli": {
-  "taranan_metin": 90,
+  "taranan_metin": 93,
   "desen": [
    "özel anahtar",
    "AWS anahtarı",

@@ -12,7 +12,7 @@ import { S, now, DEV, devUI, LOCAL, resetLocal, onState, logout } from './api.js
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
 import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, ico, slotIco, myTier, DEF_W, energyNow, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
-import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_CARSI_BG, S2_KLAN_BG, S2_BG } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
+import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_CARSI_BG, S2_KLAN_BG, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
 import { gfx, TIER_NAMES } from './gfx.js';
 import { view } from './orient.js';
 import { world, clearScene, ensureEnv, spawn, setUpdater } from './world.js';
@@ -272,12 +272,12 @@ export function showHub() {
     setUpdater(() => {
       if (++f2 > 1 && f2 % 6 === 2) { planNudges(); h21 = h21Yerlesim(); }
       for (const el of hud.querySelectorAll('.blabel')) {
-        const p = posOf(el.dataset.id), n = nudges[el.dataset.id];
+        const k11c = K11() && !carsi && !klan, p = posOf(el.dataset.id), n = k11c ? null : nudges[el.dataset.id]; // v11 başkenti: etiket sahne noktasına kilitli (itme/sıkıştırma yok), merkezden tutunur
         if (!p) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
         if (el.style.display === 'none') el.style.display = '';
         if (n) { n.x += (n.tx - n.x) * 0.5; n.y += (n.ty - n.y) * 0.5; }
         const [x, y] = h21 && el._h21 ? el._h21 : [p.x, p.y]; // V51 HUD V2.1: levha şeridin altında, ekranın içinde, raydan ve komşusundan ayrık (h21Yerlesim)
-        const tf = `translate(${Math.round((x + (n ? n.x : 0)) * 2) / 2}px, ${Math.round((y + (n ? n.y : 0)) * 2) / 2}px) translate(-50%,-100%)`;
+        const tf = `translate(${Math.round((x + (n ? n.x : 0)) * 2) / 2}px, ${Math.round((y + (n ? n.y : 0)) * 2) / 2}px) translate(-50%,${k11c ? '-50%' : '-100%'})`;
         if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
       }
     });
@@ -381,7 +381,7 @@ const havaBox = () => `<div class="p23-hv ${hvOpen ? 'open' : ''}">${havaHtml()}
 /** Saat ve hava değişince kutuyu tazeler (elemanı değiştirmez; açık balon kapanmaz). */
 function p23Tick() {
   for (const el of hud.querySelectorAll('.p23-hv, .s2-hv')) {
-    const h = havaHtml(el.classList.contains('s2-hv')); if (el._h !== h) { el._h = h; el.innerHTML = h; }
+    const h = el.classList.contains('k11-hv') ? k11Hava(el.classList.contains('k11-hvd')) : havaHtml(el.classList.contains('s2-hv')); if (el._h !== h) { el._h = h; el.innerHTML = h; }
     el.classList.toggle('open', hvOpen);
   }
 }
@@ -463,16 +463,19 @@ async function s2Images() {
   if (f === s2Fac) return; s2Fac = f;
   try {
     // V51 HUD V2.1: halkın parçaları (js/v51-hud21-<halk>.js — paketle.mjs v51-hud21-png.js'ten halk başına üretir, teslim baytları aynen) aynı stil bloğuna --h21-<ad> olarak yazılır; iki paket birlikte beklenir (yarım giydirilmiş kare yok)
-    const [m, h21] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), (f === 'sancak' ? import('./v51-hud21-sancak.js') : import('./v51-hud21-ocak.js')).then(x => x.default).catch(() => null)]);
+    // V51 HUD v11 (2737/2739): halkın parçaları js/v51-hud11-<halk>.js (tools/hud11/uret.py) → --k11-<ad>. Yüklenirse html.k11 konur ve HUD V2.1 (h21) devre dışı kalır; yüklenemezse V2.1 aynen çalışır.
+    const [m, h21, k11] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), (f === 'sancak' ? import('./v51-hud21-sancak.js') : import('./v51-hud21-ocak.js')).then(x => x.default).catch(() => null), k11On() ? (f === 'sancak' ? import('./v51-hud11-sancak.js') : import('./v51-hud11-ocak.js')).then(x => x.default).catch(() => null) : null]);
     if (s2Fac !== f) return;
     let st = document.getElementById('s2-img'); if (!st) { st = document.createElement('style'); st.id = 's2-img'; document.head.appendChild(st); }
     const h21v = h21 ? Object.entries({ ...h21.ortak, ...h21[f] }).map(([k, v]) => `--h21-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`) : [];
-    st.textContent = 'html{' + Object.entries(m).filter(([k, v]) => typeof v === 'string' && k !== 'bg' && !S2_SPRITE.test(k)).map(([k, v]) => `--s2-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`).concat(`--s2-bg:url(${S2_BG[f]})`, h21v).join(';') + '}'; // P29: başkent sahnesi sahneler/ (Işınlanma menüsü kartı); canlı sprite anahtarları değişkene yazılmaz
-    document.documentElement.classList.toggle('h21', !!h21); // css/v51-hud21.css yalnız parçalar yüklüyse devreye girer (yoksa önceki şehir2 görünümü kalır)
+    const k11v = k11 ? Object.entries(k11).map(([k, v]) => `--k11-${k}:url(data:image/webp;base64,${v})`) : [];
+    st.textContent = 'html{' + Object.entries(m).filter(([k, v]) => typeof v === 'string' && k !== 'bg' && !S2_SPRITE.test(k)).map(([k, v]) => `--s2-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`).concat(`--s2-bg:url(${S2_BG[f]})`, h21v, k11v).join(';') + '}'; // P29: başkent sahnesi sahneler/ (Işınlanma menüsü kartı); canlı sprite anahtarları değişkene yazılmaz
+    { const once = K11(); document.documentElement.classList.toggle('k11', !!k11); if (once !== K11()) queueMicrotask(() => hooks.hud?.()); }
+    document.documentElement.classList.toggle('h21', !!h21 && !k11); // css/v51-hud21.css yalnız parçalar yüklüyse devreye girer (yoksa önceki şehir2 görünümü kalır)
   } catch { s2Fac = ''; }
 }
 if (SEHIR2) try { // --s2u: bir referans pikseli (1376x768 kompozisyon); yükseklikten, dar-uzun ekranda genişlikten
-  const ro = () => { const w = hud.clientWidth, h = hud.clientHeight; if (w && h) document.documentElement.style.setProperty('--s2u', Math.min(w / 1376, h / 768).toFixed(5) + 'px'); };
+  const ro = () => { const w = hud.clientWidth, h = hud.clientHeight; if (w && h) { document.documentElement.style.setProperty('--s2u', Math.min(w / 1376, h / 768).toFixed(5) + 'px'); { const ku = Math.min(w / 1536, h / 864).toFixed(5); document.documentElement.style.setProperty('--ku', ku + 'px'); document.documentElement.style.setProperty('--kun', ku); } queueMicrotask(k11Olc); } };
   new ResizeObserver(ro).observe(hud); ro();
 } catch {}
 if (SEHIR2) { s2Images(); try { new MutationObserver(() => s2Images()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-faction', 'data-hub2d'] }); } catch {} }
@@ -506,6 +509,94 @@ function s2Html(u0, pts, qr) {
     <div class="s2-exp" title="Deneyim ${fmt(S.xp)} / ${fmt(need)}"><b>XP %${xp.toFixed(2).replace('.', ',')}</b><span><i style="width:${xp}%"></i></span></div>
   </div>`;
 }
+// ---------- V51 HUD v11 (kullanıcı onaylı 2737.jpg Elentha / 2739.jpg Kragmir; css/v51-hud11.css + css/v51-hud11-geo.css) ----------
+// Parçalar (.k11p) referans pikseliyle yerleşir (--ku = bir referans pikseli); yazılar ve sayılar canlıdır. Dokunma kutuları (.k11h) ayrı,
+// saydam ve en az 44×44 CSS pikseldir. Referansta 44 pikselden sık duran küçük düğmeler (Posta/Başarım/Ayarlar; Arkadaşlar/Avantajlar;
+// sohbet sekmeleri) dar ekranda tek dokunma kutusunda toplanır: kutu, aynı eylemleri büyük düğmelerle sunan kısa bir liste açar.
+// Yer varsa (düğme adımı >= 44 px) her düğme doğrudan çalışır. Hiçbir eylem kalkmadı: Duyurular ve Harita Menü'de, Yetenek Karakter'de.
+const K11 = () => document.documentElement.classList.contains('k11');
+const K11_KUME = {
+  sag: () => [['mail', 'Posta'], ['achs', 'Başarımlar'], ['settings', 'Ayarlar']],
+  kart: () => [['friendsMenu', me.req ? `Arkadaşlar · ${me.req} yeni istek` : 'Arkadaşlar'], ['avantaj', 'Aktif Avantajlar']],
+  sekme: () => [['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => ['k11Sekme', n, t]),
+};
+ACT.k11Kume = d => { const L = K11_KUME[d.k]?.(); if (!L) return;
+  showModal(`<h2>${d.k === 'sekme' ? 'Sohbet kanalı' : d.k === 'kart' ? 'Arkadaşlar ve avantajlar' : 'Kısayollar'}</h2><div class="in"><div class="k11-liste">${L.map(([a, t, id]) => `<button class="btn k11-lb" data-a="${a}"${id ? ` data-tab="${id}"` : ''}>${t}</button>`).join('')}</div></div>`, 'k11m'); };
+ACT.k11Sekme = d => { closeModal(); ACT.cbTab?.(d); };
+/** Küme kutuları: üyelerden biri 44 pikselden darsa küme kutusu açılır, üyeler dokunma almaz (tek hedef); değilse tersine. */
+function k11Olc() {
+  if (!K11() || hud.hidden) return;
+  for (const k of [...hud.querySelectorAll('.k11-kume'), ...chatbar.querySelectorAll('.k11-kume')]) {
+    const uye = [...(k.dataset.k === 'sekme' ? chatbar.querySelectorAll('.cb-tabs > button') : hud.querySelectorAll(`[data-kume="${k.dataset.k}"]`))];
+    const dar = uye.some(u => { const r = u.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }) || uye.some((u, i) => uye.slice(i + 1).some(v => { const a = u.getBoundingClientRect(), b = v.getBoundingClientRect(); return a.left < b.right - .5 && b.left < a.right - .5 && a.top < b.bottom - .5 && b.top < a.bottom - .5; }));
+    k.hidden = !dar; for (const u of uye) { u.classList.toggle('k11-pasif', dar); u.tabIndex = dar ? -1 : 0; if (dar) u.setAttribute('aria-hidden', 'true'); else u.removeAttribute('aria-hidden'); }
+  }
+}
+// Posta noktası: alınmamış posta varsa (mail.list; salt okunur) görünür. Dakikada en çok bir sorgu; HUD yeniden kurulmaz.
+const K11P = { n: 0, at: 0, is: false };
+function k11Posta(zorla) {
+  const boya = () => { const e = document.getElementById('k11posta'); if (e) e.hidden = !K11P.n; hud.querySelector('.k11h-posta')?.setAttribute('aria-label', K11P.n ? `Posta: ${K11P.n} yeni` : 'Posta'); };
+  boya(); if (K11P.is || (!zorla && Date.now() - K11P.at < 60000)) return; K11P.is = true; K11P.at = Date.now();
+  run('mail.list').then(r => { K11P.n = r?.mail?.length || 0; }).catch(() => {}).finally(() => { K11P.is = false; boya(); });
+}
+hooks.k11PostaN = n => { K11P.n = n; K11P.at = Date.now(); const e = document.getElementById('k11posta'); if (e) e.hidden = !n; };
+/** Sohbet şeridinin v11 dokunma kutuları (bir kez eklenir): mesaj satırı (tam sohbet) ve sekme kümesi. */
+function k11Sohbet() {
+  if (chatbar.querySelector('.k11-kutu')) return;
+  chatbar.insertAdjacentHTML('beforeend', '<button class="k11-kutu" data-a="cbFull" aria-label="Sohbeti aç"></button><button class="k11-kume" data-a="k11Kume" data-k="sekme" aria-label="Sohbet kanalı seç" hidden></button>');
+}
+function k11Html(pts, qr) {
+  const t = myTier(), need = xpNeed(S.lvl), xp = need > 0 ? Math.max(0, Math.min(100, 100 * S.xp / need)) : 0, f = S.faction === 'ocak' ? 'ocak' : 'sancak';
+  const p = ad => `<i class="k11p k11-${ad}" aria-hidden="true"></i>`;
+  const bd = (n, c) => n ? `<span class="k11-rz ${c}"><i class="k11p k11-rozet" aria-hidden="true"></i><b>${cap9(n)}</b></span>` : '';
+  const wk = weeklyReady(S) + monthlyReady(S), en = energyNow();
+  const nav = [['party', 'karakter', 'Karakter', pts || ''], ['bag', 'canta', 'Çanta', S.items.length >= BAG_LIMIT ? '!' : ''], ['codex', 'ansiklopedi', 'Ansiklopedi', ''], ['quests', 'gorev', 'Görevler', qr + wk || ''], ['clan', 'klan', 'Klan', ''], ['shop', 'kervan', 'Kervan', '']];
+  const av = hooks.avSay?.() || { n: 0, hazir: false }, menuNk = me.req || supportBadge().tickets || supportBadge().news || seriesNewCount(S);
+  // Görsel katman: dört öbek (.k11g) referans pikseliyle (1536×864) kurulur ve tek dönüşümle ölçeklenir → parçalar aygıt pikseline ayrı ayrı
+  // yuvarlanmaz, referans geometrisi kesirli ölçekte de korunur. Öbekler köşelerine tutunur. Dokunma kutuları (.k11h) ölçeksiz katmandadır.
+  return `<div class="k11hud" data-irk="${f}">
+    <div class="k11g k11g-tl" aria-hidden="true">
+      <span class="k11-av">${v15PortreImg() || avatarImg('ava')}</span>${p('kart')}<i class="k11-xp" style="--xp:${xp.toFixed(2)}"></i>
+      <b class="k11t k11-lv">${S.lvl}</b><b class="k11t k11-ad">${esc(S.name)}</b><span class="k11t k11-gucl">Güç</span><b class="k11t k11-guc">${fmt(partyPower(S))}</b>
+      <b class="k11t k11-avn${av.hazir ? ' hazir' : ''}">${av.n}</b><b class="k11t k11-prem t${t}">PREMIUM</b>${me.req ? '<span class="k11-nk k11-nk-ark"></span>' : ''}
+      ${p('menu')}<span class="k11t k11-menut">Menü</span>${menuNk ? '<span class="k11-nk k11-nk-menu"></span>' : ''}
+      ${p('sandik')}${p('sure')}<b class="k11t k11-suret"></b>
+    </div>
+    <div class="k11g k11g-tr" aria-hidden="true">
+      ${p('akce')}<b class="k11t k11-akcet">${fmt(S.akce)}</b>${p('enerji')}<b class="k11t k11-enerjit"><span class="s2-enr">${en.e}/${ENERGY.max}</span></b>${p('yakut')}<b class="k11t k11-yakutt">${fmt(S.yakut)}</b>
+      ${p('posta')}<i class="k11p k11-nokta" id="k11posta" hidden></i>${p('kupa')}${p('ayar')}
+      ${p('hava')}<span class="k11-hv k11-hvy s2-hv">${k11Hava(false)}</span>
+    </div>
+    <div class="k11g k11g-br" aria-hidden="true">
+      ${nav.map(([, k, ad, rz]) => `${p('nav-' + k)}<span class="k11t k11-navt k11-navt-${k}">${ad}</span>${bd(rz, 'k11-rz-' + k)}`).join('')}
+      ${p('savas')}<b class="k11t k11-savast">SAVAŞ</b>${devUI() ? `${p('deneme')}<span class="k11t k11-denemet">${LOCAL ? 'DENEME SÜRÜMÜ' : 'TEST SUNUCUSU'}</span>` : ''}
+    </div>
+    <button class="k11h k11h-pf" data-a="profile" aria-label="Profil: ${esc(S.name)}, seviye ${S.lvl}, güç ${fmt(partyPower(S))}" title="Deneyim ${fmt(S.xp)} / ${fmt(need)} (%${xp.toFixed(2).replace('.', ',')})"></button>
+    <button class="k11h k11h-ark" data-a="friendsMenu" data-kume="kart" aria-label="Arkadaşlar${me.req ? `: ${me.req} yeni istek` : ''}"></button>
+    <button class="k11h k11h-avn" data-a="avantaj" data-kume="kart" aria-label="Aktif avantajlar: ${av.n}"></button>
+    <button class="k11h k11-kume k11h-kart" data-a="k11Kume" data-k="kart" aria-label="Arkadaşlar ve avantajlar" hidden></button>
+    <button class="k11h k11h-prem" data-a="premium" aria-label="Premium"></button>
+    <button class="k11h k11h-menu" data-a="drawer" aria-label="Menü"></button>
+    <button class="k11h k11h-sandik" data-a="onlineOpen" aria-label="Çevrimiçi ödülleri"></button>
+    <button class="k11h k11h-akce" data-a="shop" aria-label="Akçe: ${fmt(S.akce)}" title="Akçe"></button>
+    <button class="k11h k11h-enerji" data-a="shop" aria-label="Enerji: ${en.e}/${ENERGY.max}" title="Enerji"></button>
+    <button class="k11h k11h-yakut" data-a="yakutAl" aria-label="Yakut: ${fmt(S.yakut)}" title="Yakut al"></button>
+    <button class="k11h k11h-posta" data-a="mail" data-kume="sag" aria-label="Posta"></button><button class="k11h k11h-kupa" data-a="achs" data-kume="sag" aria-label="Başarımlar"></button><button class="k11h k11h-ayar" data-a="settings" data-kume="sag" aria-label="Ayarlar"></button>
+    <button class="k11h k11-kume k11h-sag" data-a="k11Kume" data-k="sag" aria-label="Posta, başarımlar ve ayarlar" hidden></button>
+    <div class="k11-hv k11-hvd s2-hv ${hvOpen ? 'open' : ''}">${k11Hava(true)}</div>
+    ${nav.map(([a, k, ad, rz]) => `<button class="k11h k11h-nav k11h-nav-${k}" data-a="${a}" aria-label="${ad}${rz ? ` (${rz})` : ''}"></button>`).join('')}
+    <button class="k11h k11h-savas" data-a="savas" aria-label="Savaş"></button>
+  </div>`;
+}
+/** v11 hava hapı: saat · evre simgesi · hava adı. dok=false: ölçekli yazı katmanı; dok=true: dokunma kutusu + açıklama balonu (önceki hava kutusuyla aynı veri). */
+function k11Hava(dok) {
+  const t = now(), k = weatherAt(t), W = WEATHER[k], ik = v15Hava(k, t);
+  if (!dok) return `<b class="k11t k11-saat">${clockOf(t)}</b><i class="k11p k11-ay k11-hvi-${phaseOf(t) === 'night' ? 'gece' : 'gun'}" style="--hvi:var(--v15-hava-${ik}, var(--p23-hava-${HV_ICON[k]}))"></i><span class="k11t k11-havat">${esc(W.name)}</span>`;
+  const F = forecast(t), cur = F.find(f => f.now), nx = F.find(f => !f.now);
+  const nxt = nx ? `Sonraki dilim (${clockOf(nx.from)}): ${WEATHER[nx.k].name}${nx.k === 'clear' ? ' · Etkisi yok' : ' · ' + WEATHER[nx.k].short}` : '';
+  return `<button class="k11h k11h-hava" data-a="p23Hava" aria-expanded="${hvOpen}" aria-label="Saat ${clockOf(t)}, hava ${esc(W.name)}"></button>
+    <div class="ph-tip k11-tip" role="tooltip"><b>${esc(W.name.toLocaleUpperCase('tr'))} · ${clockOf(cur.from)}–${clockOf(cur.to)}</b><span>${k === 'clear' ? 'Hava dingin · Etkisi yok' : esc(W.short)}</span><span>${esc(W.line)}</span><em>${esc(nxt)}</em></div>`;
+}
 function renderHud() {
   if (hud.hidden || !S) return;
   const pts = freePoints(), qr = questReady(), p23 = P23(); if (p23 || SEHIR2) p23Images();
@@ -532,12 +623,12 @@ function renderHud() {
     ${''/* 20 Kas (kullanıcı): alttaki yetenek çubuğu kalktı (yetenekler Karakter → Yetenek'te) */}
     ${expHtml(S.xp, xpNeed(S.lvl))}
     ${starterBtn()}
-    ${SEHIR2 ? s2Html(u0, pts, qr) : ''}
+    ${SEHIR2 ? (K11() ? k11Html(pts, qr) : s2Html(u0, pts, qr)) : ''}
     ${questBox()}
-    ${devUI() ? `<div class="dev">${LOCAL ? 'DENEME SÜRÜMÜ<span> · kayıt bu cihazda</span>' : 'TEST SUNUCUSU'}</div>` : ''}`;
+    ${devUI() && !(SEHIR2 && K11()) ? `<div class="dev">${LOCAL ? 'DENEME SÜRÜMÜ<span> · kayıt bu cihazda</span>' : 'TEST SUNUCUSU'}</div>` : ''}`;
   mmDirty = true;
   { const s2 = hud.querySelector('.s2hud'); if (s2) try { hvYer(s2); } catch { /* düzen yok */ } } // B3 T7: Kragmir başkenti çip yeri (titreme olmasın)
-  renderEnergy();
+  renderEnergy(); if (K11()) { k11Sohbet(); k11Posta(); } k11Olc();
 }
 hooks.hud = renderHud;
 // Binanın 3B modeline dokunmak da etiketine dokunmakla aynıdır (town.js seçimi yapar; pencere ya da modal açıkken çalışmaz)
@@ -570,6 +661,7 @@ function p23Drawer() {
   showModal(`<div class="p23m-hd"><h2>Menü</h2><button class="p23m-srv" data-a="server"><i style="--g:var(--p23-glif-sunucu)"></i><b>Sunucu bilgileri</b></button></div>
     <div class="p23m-grid">${[
       ...(SEHIR2 ? [ic('notifs', BELL_SVG, 'Bildirimler', 'Sunucu ve hesap bildirimleri'), ic('calendar', svg('gift'), 'Takvim', 'Giriş ödülleri ve etkinlikler'), ic('achs', svg('trophy'), 'Başarımlar', 'Başarım ve unvanlar'), ic('onlineOpen', svg('timer'), 'Çevrimiçi Ödül', 'Süreli sandıklar')] : []),
+      ...(K11() ? [ic('news', svg('news'), 'Duyurular', 'Haberler ve güncellemeler'), ic('diyarMap', svg('map'), 'Diyar Haritası', 'Bölgeler ve hâkimiyet')] : []),
       card('rankMenu', 'siralama', 'Sıralama', 'Sunucu ve halk sıralaması'),
       card('rehber', 'rehber', 'Rehber', 'Oyun sistemleri ve kurallar'),
       card('friendsMenu', 'arkadaslar', 'Arkadaşlar', me.req ? `${me.req} yeni istek` : 'Liste, istekler ve çevrimiçi', me.req),

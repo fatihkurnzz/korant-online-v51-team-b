@@ -1,0 +1,7807 @@
+{
+ "arac": "test/ses/ses_baglanti.mjs",
+ "harita": {
+  "muzik": 18,
+  "muzik_dongu": 14,
+  "muzik_kisa": 4,
+  "amb": 22,
+  "sfx": 48,
+  "npc": 36,
+  "npc_metin": 36
+ },
+ "muzik_sure": {
+  "m01_elentha_baskent": 134.41,
+  "m02_kragmir_baskent": 136.21,
+  "m03_acik_dunya_kesif": 131.16,
+  "m04_acik_dunya_karanlik": 133.81,
+  "m05_pve_farm": 132.21,
+  "m06_zindan": 132.71,
+  "m07_boss": 132.01,
+  "m08_dunya_baskini": 131.21,
+  "m09_pvp_arena": 132.86,
+  "m10_sancak_anit": 135.76,
+  "m11_hisar_kusatma": 131.26,
+  "m12_kristal_nobeti": 133.06,
+  "m13_hikaye_destan": 129.21,
+  "m14_han": 129.31,
+  "s01_zafer": 9.51,
+  "s02_yenilgi": 9.51,
+  "s03_seviye_atlama": 9.51,
+  "s04_cagri_borusu": 9.01
+ },
+ "amb_sure": {
+  "amb_acik_dunya_kesif": 32.01,
+  "amb_ahir": 28.71,
+  "amb_balikcilik": 32.01,
+  "amb_elentha_gece": 32.01,
+  "amb_elentha_gunduz": 32.01,
+  "amb_han": 32.01,
+  "amb_hava_ruzgar": 28.71,
+  "amb_hava_sis": 32.01,
+  "amb_hava_yagmur": 32.01,
+  "amb_karaborsa": 32.01,
+  "amb_klan_karargahi": 32.01,
+  "amb_kragmir_gece": 32.01,
+  "amb_kragmir_gunduz": 32.01,
+  "amb_maden": 32.01,
+  "amb_ors": 32.01,
+  "amb_taht_salonu": 25.31,
+  "amb_yemin_pazari": 28.61,
+  "amb_zindan_zkule": 25.31,
+  "amb_zindan_zkuyu": 32.01,
+  "amb_zindan_zmuhur": 32.01,
+  "amb_zindan_zocak": 32.01,
+  "amb_zindan_zyarik": 28.71
+ },
+ "sfx_nokta": {
+  "sfx_ayak_su": [
+   0.3,
+   0.22
+  ],
+  "sfx_ayak_tahta": [
+   0.82,
+   0.22
+  ],
+  "sfx_ayak_tas": [
+   1.34,
+   0.22
+  ],
+  "sfx_ayak_toprak": [
+   1.86,
+   0.22
+  ],
+  "sfx_boss_faz_gecisi": [
+   2.38,
+   1.65
+  ],
+  "sfx_boss_kukreme": [
+   4.33,
+   1.65
+  ],
+  "sfx_boss_tehlike_uyari": [
+   6.28,
+   1.3
+  ],
+  "sfx_boss_yer_sarsintisi": [
+   7.88,
+   1.35
+  ],
+  "sfx_buyucu_ates_topu": [
+   9.53,
+   1.05
+  ],
+  "sfx_buyucu_buyu_odak": [
+   10.88,
+   0.85
+  ],
+  "sfx_buyucu_buz_patlamasi": [
+   12.03,
+   0.9
+  ],
+  "sfx_buyucu_karanlik_lanet": [
+   13.23,
+   1.1
+  ],
+  "sfx_buyucu_mana_kalkan": [
+   14.63,
+   0.9
+  ],
+  "sfx_buyucu_yildirim_carp": [
+   15.83,
+   1.1
+  ],
+  "sfx_oyuncu_olum_dirilis": [
+   17.23,
+   1.5
+  ],
+  "sfx_rahip_diriltme": [
+   19.03,
+   1.45
+  ],
+  "sfx_rahip_grup_sifa": [
+   20.78,
+   1.45
+  ],
+  "sfx_rahip_kutsal_darbe": [
+   22.53,
+   0.85
+  ],
+  "sfx_rahip_kutsama": [
+   23.68,
+   1
+  ],
+  "sfx_rahip_sifa_isigi": [
+   24.98,
+   1
+  ],
+  "sfx_rahip_temizle": [
+   26.28,
+   1
+  ],
+  "sfx_savasci_agir_darbe": [
+   27.58,
+   0.75
+  ],
+  "sfx_savasci_hucum": [
+   28.63,
+   0.85
+  ],
+  "sfx_savasci_kalkan_blok": [
+   29.78,
+   0.65
+  ],
+  "sfx_savasci_kilic_kesik": [
+   30.73,
+   0.45
+  ],
+  "sfx_savasci_savas_narasi": [
+   31.48,
+   1.15
+  ],
+  "sfx_savasci_zirh_darbe": [
+   32.93,
+   0.5
+  ],
+  "sfx_suikastci_cift_darbe": [
+   33.73,
+   0.5
+  ],
+  "sfx_suikastci_golge_gizlen": [
+   34.53,
+   0.95
+  ],
+  "sfx_suikastci_hancer_kesik": [
+   35.78,
+   0.32
+  ],
+  "sfx_suikastci_kacinma": [
+   36.4,
+   0.38
+  ],
+  "sfx_suikastci_kritik_sapla": [
+   37.08,
+   0.55
+  ],
+  "sfx_suikastci_zehir_uygula": [
+   37.93,
+   0.85
+  ],
+  "sfx_ui_altin_ganimet": [
+   39.08,
+   0.55
+  ],
+  "sfx_ui_gorev_tamam": [
+   39.93,
+   1.05
+  ],
+  "sfx_ui_klan_bildirim": [
+   41.28,
+   0.75
+  ],
+  "sfx_ui_kusanim": [
+   42.33,
+   0.35
+  ],
+  "sfx_ui_menu_ac": [
+   42.98,
+   0.28
+  ],
+  "sfx_ui_menu_kapa": [
+   43.56,
+   0.24
+  ],
+  "sfx_ui_nadir_dusus": [
+   44.1,
+   1.1
+  ],
+  "sfx_ui_ors_basari": [
+   45.5,
+   1.1
+  ],
+  "sfx_ui_ors_basarisiz": [
+   46.9,
+   0.85
+  ],
+  "sfx_ui_ors_gerilim": [
+   48.05,
+   1.2
+  ],
+  "sfx_ui_pazar_islem": [
+   49.55,
+   0.55
+  ],
+  "sfx_ui_yetersiz_mana": [
+   50.4,
+   0.32
+  ],
+  "sfx_yaratik_olum": [
+   51.02,
+   0.7
+  ],
+  "sfx_yaratik_saldiri": [
+   52.02,
+   0.7
+  ],
+  "sfx_yaratik_vurulma": [
+   53.02,
+   0.7
+  ]
+ },
+ "npc_nokta": {
+  "elentha": {
+   "npc_elentha_demirci_karsilama": [
+    0.3,
+    3.9764
+   ],
+   "npc_elentha_demirci_onay": [
+    4.5764,
+    2.7503
+   ],
+   "npc_elentha_demirci_veda": [
+    7.6266,
+    2.4695
+   ],
+   "npc_elentha_gorev_veren_karsilama": [
+    10.3961,
+    2.3419
+   ],
+   "npc_elentha_gorev_veren_onay": [
+    13.038,
+    3.0703
+   ],
+   "npc_elentha_gorev_veren_veda": [
+    16.4083,
+    1.7509
+   ],
+   "npc_elentha_han_sahibi_karsilama": [
+    18.4591,
+    3.4929
+   ],
+   "npc_elentha_han_sahibi_onay": [
+    22.2521,
+    2.9899
+   ],
+   "npc_elentha_han_sahibi_veda": [
+    25.5419,
+    1.9595
+   ],
+   "npc_elentha_klan_yetkilisi_karsilama": [
+    27.8014,
+    2.3454
+   ],
+   "npc_elentha_klan_yetkilisi_onay": [
+    30.4468,
+    2.2385
+   ],
+   "npc_elentha_klan_yetkilisi_veda": [
+    32.9853,
+    3.6149
+   ],
+   "npc_elentha_muhafiz_karsilama": [
+    36.9002,
+    2.38
+   ],
+   "npc_elentha_muhafiz_onay": [
+    39.5802,
+    3.0285
+   ],
+   "npc_elentha_muhafiz_veda": [
+    42.9087,
+    1.765
+   ],
+   "npc_elentha_tuccar_karsilama": [
+    44.9737,
+    4.1657
+   ],
+   "npc_elentha_tuccar_onay": [
+    49.4394,
+    3.5034
+   ],
+   "npc_elentha_tuccar_veda": [
+    53.2428,
+    3.2159
+   ]
+  },
+  "kragmir": {
+   "npc_kragmir_demirci_karsilama": [
+    0.3,
+    3.6502
+   ],
+   "npc_kragmir_demirci_onay": [
+    4.2502,
+    1.9623
+   ],
+   "npc_kragmir_demirci_veda": [
+    6.5124,
+    2.2985
+   ],
+   "npc_kragmir_gorev_veren_karsilama": [
+    9.111,
+    2.1265
+   ],
+   "npc_kragmir_gorev_veren_onay": [
+    11.5374,
+    2.2268
+   ],
+   "npc_kragmir_gorev_veren_veda": [
+    14.0642,
+    1.4889
+   ],
+   "npc_kragmir_han_sahibi_karsilama": [
+    15.8531,
+    2.2715
+   ],
+   "npc_kragmir_han_sahibi_onay": [
+    18.4246,
+    1.4578
+   ],
+   "npc_kragmir_han_sahibi_veda": [
+    20.1824,
+    1.9695
+   ],
+   "npc_kragmir_klan_yetkilisi_karsilama": [
+    22.4519,
+    1.7474
+   ],
+   "npc_kragmir_klan_yetkilisi_onay": [
+    24.4993,
+    3.193
+   ],
+   "npc_kragmir_klan_yetkilisi_veda": [
+    27.9924,
+    2.2654
+   ],
+   "npc_kragmir_muhafiz_karsilama": [
+    30.5578,
+    2.1479
+   ],
+   "npc_kragmir_muhafiz_onay": [
+    33.0056,
+    1.9281
+   ],
+   "npc_kragmir_muhafiz_veda": [
+    35.2337,
+    2.0546
+   ],
+   "npc_kragmir_tuccar_karsilama": [
+    37.5884,
+    3.8233
+   ],
+   "npc_kragmir_tuccar_onay": [
+    41.7117,
+    2.2507
+   ],
+   "npc_kragmir_tuccar_veda": [
+    44.2624,
+    2.124
+   ]
+  }
+ },
+ "npc_metin": {
+  "npc_elentha_tuccar_karsilama": "Hoş geldin yolcu, en temiz mallar burada.",
+  "npc_elentha_tuccar_onay": "Altının bereketli olsun, güle güle kullan.",
+  "npc_elentha_tuccar_veda": "Yolun açık olsun, yine uğra.",
+  "npc_elentha_demirci_karsilama": "Örs sıcak, silahını getir bakalım.",
+  "npc_elentha_demirci_onay": "Çeliği dövdük, artık daha güçlü.",
+  "npc_elentha_demirci_veda": "Savaşta seni yarı yolda bırakmasın.",
+  "npc_elentha_han_sahibi_karsilama": "Ocak yanıyor, soluklan biraz.",
+  "npc_elentha_han_sahibi_onay": "Afiyet olsun, gücün yerine gelsin.",
+  "npc_elentha_han_sahibi_veda": "Huzurlu geceler yolcu.",
+  "npc_elentha_gorev_veren_karsilama": "Elentha senin yardımını bekliyor.",
+  "npc_elentha_gorev_veren_onay": "Görevini aldın, vaktin kısıtlı.",
+  "npc_elentha_gorev_veren_veda": "Başarıyla dön kahraman.",
+  "npc_elentha_muhafiz_karsilama": "Elentha surları güvende.",
+  "npc_elentha_muhafiz_onay": "Tetikte ol, sınır hareketli.",
+  "npc_elentha_muhafiz_veda": "Nöbetimiz devam ediyor.",
+  "npc_elentha_klan_yetkilisi_karsilama": "Klan divanına hoş geldin.",
+  "npc_elentha_klan_yetkilisi_onay": "Kaydın işlenmiştir, başarılar.",
+  "npc_elentha_klan_yetkilisi_veda": "Birlikte daha güçlüyüz.",
+  "npc_kragmir_tuccar_karsilama": "Kragmir pazarına hoş geldin, ne ararsın?",
+  "npc_kragmir_tuccar_onay": "Sağlam ticaret, işine yarasın.",
+  "npc_kragmir_tuccar_veda": "Kılıcın keskin kalsın.",
+  "npc_kragmir_demirci_karsilama": "Ateş harlı, demirini koy bakalım.",
+  "npc_kragmir_demirci_onay": "Kragmir çeliği böyle olur!",
+  "npc_kragmir_demirci_veda": "Kalkanın kırılmasın savaşçı.",
+  "npc_kragmir_han_sahibi_karsilama": "Otur, ateş başında dinlen.",
+  "npc_kragmir_han_sahibi_onay": "İç de kanın ısınsın.",
+  "npc_kragmir_han_sahibi_veda": "Yarın yeni av var, dinlen.",
+  "npc_kragmir_gorev_veren_karsilama": "Kragmir için yeni bir emir var.",
+  "npc_kragmir_gorev_veren_onay": "Sözünü tut, zaferle dön.",
+  "npc_kragmir_gorev_veren_veda": "Güç seninle olsun.",
+  "npc_kragmir_muhafiz_karsilama": "Kragmir kapılarından selam.",
+  "npc_kragmir_muhafiz_onay": "Gözünü açık tut savaşçı.",
+  "npc_kragmir_muhafiz_veda": "Sancağımız yere düşmez.",
+  "npc_kragmir_klan_yetkilisi_karsilama": "Oba birliğine hoş geldin.",
+  "npc_kragmir_klan_yetkilisi_onay": "Yeminin yazıldı, savaşa hazırlan.",
+  "npc_kragmir_klan_yetkilisi_veda": "Klanın adı yücelsin."
+ },
+ "eski_muzik": {
+  "mus.intro": {
+   "url": "audio/intro.ogg",
+   "urls": [
+    "audio/intro.ogg",
+    "audio/intro.mp3"
+   ],
+   "g": 0.83,
+   "fade": 1,
+   "b": "music",
+   "sentez_yedek": false
+  },
+  "mus.fragman": {
+   "url": "audio/kizil-goz.ogg",
+   "urls": [
+    "audio/kizil-goz.ogg",
+    "audio/kizil-goz.mp3"
+   ],
+   "g": 0.8,
+   "fade": 0.4,
+   "b": "music",
+   "sentez_yedek": false
+  },
+  "mus.tema": {
+   "url": null,
+   "urls": null,
+   "g": 0.62,
+   "fade": 2.5,
+   "b": "music",
+   "sentez_yedek": true
+  },
+  "mus.battle": {
+   "url": null,
+   "urls": null,
+   "g": 1.15,
+   "fade": 0.8,
+   "b": "music",
+   "sentez_yedek": true
+  },
+  "mus.boss": {
+   "url": null,
+   "urls": null,
+   "g": 0.8,
+   "fade": 0.8,
+   "b": "music",
+   "sentez_yedek": true
+  }
+ },
+ "muzik": [
+  {
+   "id": "m01_elentha_baskent",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m01_elentha_baskent"
+   ],
+   "sure_harita": 134.41,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m01_elentha_baskent.ogg",
+    "audio/v51/muzik/m01_elentha_baskent.m4a"
+   ]
+  },
+  {
+   "id": "m02_kragmir_baskent",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m02_kragmir_baskent"
+   ],
+   "sure_harita": 136.21,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m02_kragmir_baskent.ogg",
+    "audio/v51/muzik/m02_kragmir_baskent.m4a"
+   ]
+  },
+  {
+   "id": "m03_acik_dunya_kesif",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m03_acik_dunya_kesif"
+   ],
+   "sure_harita": 131.16,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m03_acik_dunya_kesif.ogg",
+    "audio/v51/muzik/m03_acik_dunya_kesif.m4a"
+   ]
+  },
+  {
+   "id": "m04_acik_dunya_karanlik",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m04_acik_dunya_karanlik"
+   ],
+   "sure_harita": 133.81,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+    "audio/v51/muzik/m04_acik_dunya_karanlik.m4a"
+   ]
+  },
+  {
+   "id": "m05_pve_farm",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m05_pve_farm"
+   ],
+   "sure_harita": 132.21,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m05_pve_farm.ogg",
+    "audio/v51/muzik/m05_pve_farm.m4a"
+   ]
+  },
+  {
+   "id": "m06_zindan",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m06_zindan"
+   ],
+   "sure_harita": 132.71,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m06_zindan.ogg",
+    "audio/v51/muzik/m06_zindan.m4a"
+   ]
+  },
+  {
+   "id": "m07_boss",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m07_boss"
+   ],
+   "sure_harita": 132.01,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m07_boss.ogg",
+    "audio/v51/muzik/m07_boss.m4a"
+   ]
+  },
+  {
+   "id": "m08_dunya_baskini",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m08_dunya_baskini"
+   ],
+   "sure_harita": 131.21,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m08_dunya_baskini.ogg",
+    "audio/v51/muzik/m08_dunya_baskini.m4a"
+   ]
+  },
+  {
+   "id": "m09_pvp_arena",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m09_pvp_arena"
+   ],
+   "sure_harita": 132.86,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m09_pvp_arena.ogg",
+    "audio/v51/muzik/m09_pvp_arena.m4a"
+   ]
+  },
+  {
+   "id": "m10_sancak_anit",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m10_sancak_anit"
+   ],
+   "sure_harita": 135.76,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m10_sancak_anit.ogg",
+    "audio/v51/muzik/m10_sancak_anit.m4a"
+   ]
+  },
+  {
+   "id": "m11_hisar_kusatma",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m11_hisar_kusatma"
+   ],
+   "sure_harita": 131.26,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m11_hisar_kusatma.ogg",
+    "audio/v51/muzik/m11_hisar_kusatma.m4a"
+   ]
+  },
+  {
+   "id": "m12_kristal_nobeti",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m12_kristal_nobeti"
+   ],
+   "sure_harita": 133.06,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m12_kristal_nobeti.ogg",
+    "audio/v51/muzik/m12_kristal_nobeti.m4a"
+   ]
+  },
+  {
+   "id": "m13_hikaye_destan",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m13_hikaye_destan"
+   ],
+   "sure_harita": 129.21,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m13_hikaye_destan.ogg",
+    "audio/v51/muzik/m13_hikaye_destan.m4a"
+   ]
+  },
+  {
+   "id": "m14_han",
+   "tur": "dongu",
+   "ad": [
+    "mus.v51.m14_han"
+   ],
+   "sure_harita": 129.31,
+   "bus": "music",
+   "g": 0.93,
+   "fade": 2.5,
+   "urls": [
+    "audio/v51/muzik/m14_han.ogg",
+    "audio/v51/muzik/m14_han.m4a"
+   ]
+  },
+  {
+   "id": "s01_zafer",
+   "tur": "kisa_ezgi",
+   "ad": [
+    "bt.victory"
+   ],
+   "sure_harita": 9.51,
+   "bus": [
+    "battle"
+   ],
+   "fg": 0.8,
+   "gap": 9510,
+   "dosya": "audio/v51/muzik/s01_zafer"
+  },
+  {
+   "id": "s02_yenilgi",
+   "tur": "kisa_ezgi",
+   "ad": [
+    "bt.defeat"
+   ],
+   "sure_harita": 9.51,
+   "bus": [
+    "battle"
+   ],
+   "fg": 0.8,
+   "gap": 9510,
+   "dosya": "audio/v51/muzik/s02_yenilgi"
+  },
+  {
+   "id": "s03_seviye_atlama",
+   "tur": "kisa_ezgi",
+   "ad": [
+    "ui.levelup"
+   ],
+   "sure_harita": 9.51,
+   "bus": [
+    "ui"
+   ],
+   "fg": 0.8,
+   "gap": 9510,
+   "dosya": "audio/v51/muzik/s03_seviye_atlama"
+  },
+  {
+   "id": "s04_cagri_borusu",
+   "tur": "kisa_ezgi",
+   "ad": [
+    "ui.horn",
+    "id.siege"
+   ],
+   "sure_harita": 9.01,
+   "bus": [
+    "ui",
+    "ui"
+   ],
+   "fg": 0.8,
+   "gap": 9010,
+   "dosya": "audio/v51/muzik/s04_cagri_borusu"
+  }
+ ],
+ "amb": [
+  {
+   "id": "amb_acik_dunya_kesif",
+   "ad": [
+    "amb.battle"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_acik_dunya_kesif"
+   ]
+  },
+  {
+   "id": "amb_ahir",
+   "ad": [
+    "amb.icm.ahir"
+   ],
+   "sure_harita": 28.71,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_ahir"
+   ]
+  },
+  {
+   "id": "amb_balikcilik",
+   "ad": [
+    "amb.icm.balik"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    0.5
+   ],
+   "fg": [
+    2
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_balikcilik"
+   ]
+  },
+  {
+   "id": "amb_elentha_gece",
+   "ad": [
+    "amb.sancak.night"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_elentha_gece"
+   ]
+  },
+  {
+   "id": "amb_elentha_gunduz",
+   "ad": [
+    "amb.sancak.day"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_elentha_gunduz"
+   ]
+  },
+  {
+   "id": "amb_han",
+   "ad": [
+    "amb.icm.han"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_han"
+   ]
+  },
+  {
+   "id": "amb_hava_ruzgar",
+   "ad": [
+    "amb.wx.wind"
+   ],
+   "sure_harita": 28.71,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_hava_ruzgar"
+   ]
+  },
+  {
+   "id": "amb_hava_sis",
+   "ad": [
+    "amb.wx.fog"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_hava_sis"
+   ]
+  },
+  {
+   "id": "amb_hava_yagmur",
+   "ad": [
+    "amb.wx.rain"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    0.55
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_hava_yagmur"
+   ]
+  },
+  {
+   "id": "amb_karaborsa",
+   "ad": [
+    "amb.icm.karaborsa"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_karaborsa"
+   ]
+  },
+  {
+   "id": "amb_klan_karargahi",
+   "ad": [
+    "amb.icm.klan"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_klan_karargahi"
+   ]
+  },
+  {
+   "id": "amb_kragmir_gece",
+   "ad": [
+    "amb.ocak.night"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_kragmir_gece"
+   ]
+  },
+  {
+   "id": "amb_kragmir_gunduz",
+   "ad": [
+    "amb.ocak.day"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_kragmir_gunduz"
+   ]
+  },
+  {
+   "id": "amb_maden",
+   "ad": [
+    "amb.icm.maden"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_maden"
+   ]
+  },
+  {
+   "id": "amb_ors",
+   "ad": [
+    "amb.icm.ors"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_ors"
+   ]
+  },
+  {
+   "id": "amb_taht_salonu",
+   "ad": [
+    "amb.icm.taht"
+   ],
+   "sure_harita": 25.31,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_taht_salonu"
+   ]
+  },
+  {
+   "id": "amb_yemin_pazari",
+   "ad": [
+    "amb.market"
+   ],
+   "sure_harita": 28.61,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_yemin_pazari"
+   ]
+  },
+  {
+   "id": "amb_zindan_zkule",
+   "ad": [
+    "amb.z.zkule"
+   ],
+   "sure_harita": 25.31,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_zindan_zkule"
+   ]
+  },
+  {
+   "id": "amb_zindan_zkuyu",
+   "ad": [
+    "amb.z.zkuyu"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_zindan_zkuyu"
+   ]
+  },
+  {
+   "id": "amb_zindan_zmuhur",
+   "ad": [
+    "amb.z.zmuhur"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_zindan_zmuhur"
+   ]
+  },
+  {
+   "id": "amb_zindan_zocak",
+   "ad": [
+    "amb.z.zocak"
+   ],
+   "sure_harita": 32.01,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_zindan_zocak"
+   ]
+  },
+  {
+   "id": "amb_zindan_zyarik",
+   "ad": [
+    "amb.z.zyarik"
+   ],
+   "sure_harita": 28.71,
+   "bus": [
+    "amb"
+   ],
+   "g": [
+    null
+   ],
+   "fg": [
+    1
+   ],
+   "fade": [
+    1.5
+   ],
+   "dosya": [
+    "audio/v51/amb/amb_zindan_zyarik"
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "id": "sfx_ayak_su",
+   "nokta": [
+    0.3,
+    0.22
+   ],
+   "ad": [],
+   "bus": [],
+   "fg": [],
+   "gap": [],
+   "pr": [],
+   "dosya": []
+  },
+  {
+   "id": "sfx_ayak_tahta",
+   "nokta": [
+    0.82,
+    0.22
+   ],
+   "ad": [],
+   "bus": [],
+   "fg": [],
+   "gap": [],
+   "pr": [],
+   "dosya": []
+  },
+  {
+   "id": "sfx_ayak_tas",
+   "nokta": [
+    1.34,
+    0.22
+   ],
+   "ad": [],
+   "bus": [],
+   "fg": [],
+   "gap": [],
+   "pr": [],
+   "dosya": []
+  },
+  {
+   "id": "sfx_ayak_toprak",
+   "nokta": [
+    1.86,
+    0.22
+   ],
+   "ad": [],
+   "bus": [],
+   "fg": [],
+   "gap": [],
+   "pr": [],
+   "dosya": []
+  },
+  {
+   "id": "sfx_boss_faz_gecisi",
+   "nokta": [
+    2.38,
+    1.65
+   ],
+   "ad": [
+    "bt.phase"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    1500
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#2.38,1.65"
+   ]
+  },
+  {
+   "id": "sfx_boss_kukreme",
+   "nokta": [
+    4.33,
+    1.65
+   ],
+   "ad": [
+    "bt.boss"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    3000
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#4.33,1.65"
+   ]
+  },
+  {
+   "id": "sfx_boss_tehlike_uyari",
+   "nokta": [
+    6.28,
+    1.3
+   ],
+   "ad": [
+    "bt.enrage"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    400
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#6.28,1.3"
+   ]
+  },
+  {
+   "id": "sfx_boss_yer_sarsintisi",
+   "nokta": [
+    7.88,
+    1.35
+   ],
+   "ad": [
+    "bt.stomp"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    300
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#7.88,1.35"
+   ]
+  },
+  {
+   "id": "sfx_buyucu_ates_topu",
+   "nokta": [
+    9.53,
+    1.05
+   ],
+   "ad": [
+    "cast.fire"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#9.53,1.05"
+   ]
+  },
+  {
+   "id": "sfx_buyucu_buyu_odak",
+   "nokta": [
+    10.88,
+    0.85
+   ],
+   "ad": [
+    "cast.arcane"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#10.88,0.85"
+   ]
+  },
+  {
+   "id": "sfx_buyucu_buz_patlamasi",
+   "nokta": [
+    12.03,
+    0.9
+   ],
+   "ad": [
+    "cast.ice"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#12.03,0.9"
+   ]
+  },
+  {
+   "id": "sfx_buyucu_karanlik_lanet",
+   "nokta": [
+    13.23,
+    1.1
+   ],
+   "ad": [
+    "bt.debuff"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#13.23,1.1"
+   ]
+  },
+  {
+   "id": "sfx_buyucu_mana_kalkan",
+   "nokta": [
+    14.63,
+    0.9
+   ],
+   "ad": [
+    "bt.shield"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#14.63,0.9"
+   ]
+  },
+  {
+   "id": "sfx_buyucu_yildirim_carp",
+   "nokta": [
+    15.83,
+    1.1
+   ],
+   "ad": [
+    "cast.bolt"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    1.177
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#15.83,1.1"
+   ]
+  },
+  {
+   "id": "sfx_oyuncu_olum_dirilis",
+   "nokta": [
+    17.23,
+    1.5
+   ],
+   "ad": [
+    "hero.death"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#17.23,1.5"
+   ]
+  },
+  {
+   "id": "sfx_rahip_diriltme",
+   "nokta": [
+    19.03,
+    1.45
+   ],
+   "ad": [
+    "bt.revive"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    300
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#19.03,1.45"
+   ]
+  },
+  {
+   "id": "sfx_rahip_grup_sifa",
+   "nokta": [
+    20.78,
+    1.45
+   ],
+   "ad": [
+    "bt.heal"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#20.78,1.45"
+   ]
+  },
+  {
+   "id": "sfx_rahip_kutsal_darbe",
+   "nokta": [
+    22.53,
+    0.85
+   ],
+   "ad": [
+    "imp.arcane"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    80
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#22.53,0.85"
+   ]
+  },
+  {
+   "id": "sfx_rahip_kutsama",
+   "nokta": [
+    23.68,
+    1
+   ],
+   "ad": [
+    "cast.buff"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#23.68,1"
+   ]
+  },
+  {
+   "id": "sfx_rahip_sifa_isigi",
+   "nokta": [
+    24.98,
+    1
+   ],
+   "ad": [
+    "cast.heal"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#24.98,1"
+   ]
+  },
+  {
+   "id": "sfx_rahip_temizle",
+   "nokta": [
+    26.28,
+    1
+   ],
+   "ad": [
+    "bt.cleanse"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    200
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#26.28,1"
+   ]
+  },
+  {
+   "id": "sfx_savasci_agir_darbe",
+   "nokta": [
+    27.58,
+    0.75
+   ],
+   "ad": [
+    "hit.axe",
+    "hit.mace"
+   ],
+   "bus": [
+    "battle",
+    "battle"
+   ],
+   "fg": [
+    0.75,
+    0.75
+   ],
+   "gap": [
+    70,
+    70
+   ],
+   "pr": [
+    null,
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#27.58,0.75",
+    "audio/v51/sfx#27.58,0.75"
+   ]
+  },
+  {
+   "id": "sfx_savasci_hucum",
+   "nokta": [
+    28.63,
+    0.85
+   ],
+   "ad": [
+    "bt.special"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    250
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#28.63,0.85"
+   ]
+  },
+  {
+   "id": "sfx_savasci_kalkan_blok",
+   "nokta": [
+    29.78,
+    0.65
+   ],
+   "ad": [
+    "bt.absorb"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#29.78,0.65"
+   ]
+  },
+  {
+   "id": "sfx_savasci_kilic_kesik",
+   "nokta": [
+    30.73,
+    0.45
+   ],
+   "ad": [
+    "hit.sword"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    70
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#30.73,0.45"
+   ]
+  },
+  {
+   "id": "sfx_savasci_savas_narasi",
+   "nokta": [
+    31.48,
+    1.15
+   ],
+   "ad": [
+    "bt.taunt"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    200
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#31.48,1.15"
+   ]
+  },
+  {
+   "id": "sfx_savasci_zirh_darbe",
+   "nokta": [
+    32.93,
+    0.5
+   ],
+   "ad": [
+    "hero.hit"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    70
+   ],
+   "pr": [
+    0
+   ],
+   "dosya": [
+    "audio/v51/sfx#32.93,0.5"
+   ]
+  },
+  {
+   "id": "sfx_suikastci_cift_darbe",
+   "nokta": [
+    33.73,
+    0.5
+   ],
+   "ad": [
+    "swing.dagger"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    90
+   ],
+   "pr": [
+    0
+   ],
+   "dosya": [
+    "audio/v51/sfx#33.73,0.5"
+   ]
+  },
+  {
+   "id": "sfx_suikastci_golge_gizlen",
+   "nokta": [
+    34.53,
+    0.95
+   ],
+   "ad": [
+    "bt.buff.golge"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    1.125
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#34.53,0.95"
+   ]
+  },
+  {
+   "id": "sfx_suikastci_hancer_kesik",
+   "nokta": [
+    35.78,
+    0.32
+   ],
+   "ad": [
+    "hit.dagger"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    70
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#35.78,0.32"
+   ]
+  },
+  {
+   "id": "sfx_suikastci_kacinma",
+   "nokta": [
+    36.4,
+    0.38
+   ],
+   "ad": [
+    "bt.resist"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    120
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#36.4,0.38"
+   ]
+  },
+  {
+   "id": "sfx_suikastci_kritik_sapla",
+   "nokta": [
+    37.08,
+    0.55
+   ],
+   "ad": [
+    "bt.crit"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    100
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#37.08,0.55"
+   ]
+  },
+  {
+   "id": "sfx_suikastci_zehir_uygula",
+   "nokta": [
+    37.93,
+    0.85
+   ],
+   "ad": [
+    "bt.poison"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#37.93,0.85"
+   ]
+  },
+  {
+   "id": "sfx_ui_altin_ganimet",
+   "nokta": [
+    39.08,
+    0.55
+   ],
+   "ad": [
+    "ui.reward"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    200
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#39.08,0.55"
+   ]
+  },
+  {
+   "id": "sfx_ui_gorev_tamam",
+   "nokta": [
+    39.93,
+    1.05
+   ],
+   "ad": [
+    "ui.quest"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    300
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#39.93,1.05"
+   ]
+  },
+  {
+   "id": "sfx_ui_klan_bildirim",
+   "nokta": [
+    41.28,
+    0.75
+   ],
+   "ad": [
+    "ui.bell"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    1500
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#41.28,0.75"
+   ]
+  },
+  {
+   "id": "sfx_ui_kusanim",
+   "nokta": [
+    42.33,
+    0.35
+   ],
+   "ad": [
+    "ui.equip"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    100
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#42.33,0.35"
+   ]
+  },
+  {
+   "id": "sfx_ui_menu_ac",
+   "nokta": [
+    42.98,
+    0.28
+   ],
+   "ad": [
+    "ui.open"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    90
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#42.98,0.28"
+   ]
+  },
+  {
+   "id": "sfx_ui_menu_kapa",
+   "nokta": [
+    43.56,
+    0.24
+   ],
+   "ad": [
+    "ui.close"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    90
+   ],
+   "pr": [
+    0
+   ],
+   "dosya": [
+    "audio/v51/sfx#43.56,0.24"
+   ]
+  },
+  {
+   "id": "sfx_ui_nadir_dusus",
+   "nokta": [
+    44.1,
+    1.1
+   ],
+   "ad": [
+    "rar.1",
+    "rar.2"
+   ],
+   "bus": [
+    "ui",
+    "ui"
+   ],
+   "fg": [
+    0.55,
+    0.55
+   ],
+   "gap": [
+    300,
+    800
+   ],
+   "pr": [
+    2,
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#44.1,1.1",
+    "audio/v51/sfx#44.1,1.1"
+   ]
+  },
+  {
+   "id": "sfx_ui_ors_basari",
+   "nokta": [
+    45.5,
+    1.1
+   ],
+   "ad": [
+    "anvil.ok"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    400
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#45.5,1.1"
+   ]
+  },
+  {
+   "id": "sfx_ui_ors_basarisiz",
+   "nokta": [
+    46.9,
+    0.85
+   ],
+   "ad": [
+    "anvil.fail"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    400
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#46.9,0.85"
+   ]
+  },
+  {
+   "id": "sfx_ui_ors_gerilim",
+   "nokta": [
+    48.05,
+    1.2
+   ],
+   "ad": [
+    "anvil.tension"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    1500
+   ],
+   "pr": [
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#48.05,1.2"
+   ]
+  },
+  {
+   "id": "sfx_ui_pazar_islem",
+   "nokta": [
+    49.55,
+    0.55
+   ],
+   "ad": [
+    "ui.coins",
+    "ui.sale"
+   ],
+   "bus": [
+    "ui",
+    "ui"
+   ],
+   "fg": [
+    0.55,
+    0.55
+   ],
+   "gap": [
+    120,
+    1500
+   ],
+   "pr": [
+    null,
+    2
+   ],
+   "dosya": [
+    "audio/v51/sfx#49.55,0.55",
+    "audio/v51/sfx#49.55,0.55"
+   ]
+  },
+  {
+   "id": "sfx_ui_yetersiz_mana",
+   "nokta": [
+    50.4,
+    0.32
+   ],
+   "ad": [
+    "ui.error"
+   ],
+   "bus": [
+    "ui"
+   ],
+   "fg": [
+    0.55
+   ],
+   "gap": [
+    250
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#50.4,0.32"
+   ]
+  },
+  {
+   "id": "sfx_yaratik_olum",
+   "nokta": [
+    51.02,
+    0.7
+   ],
+   "ad": [
+    "mob.death"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    150
+   ],
+   "pr": [
+    null
+   ],
+   "dosya": [
+    "audio/v51/sfx#51.02,0.7"
+   ]
+  },
+  {
+   "id": "sfx_yaratik_saldiri",
+   "nokta": [
+    52.02,
+    0.7
+   ],
+   "ad": [
+    "mob.attack"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    90
+   ],
+   "pr": [
+    0
+   ],
+   "dosya": [
+    "audio/v51/sfx#52.02,0.7"
+   ]
+  },
+  {
+   "id": "sfx_yaratik_vurulma",
+   "nokta": [
+    53.02,
+    0.7
+   ],
+   "ad": [
+    "mob.hit"
+   ],
+   "bus": [
+    "battle"
+   ],
+   "fg": [
+    0.75
+   ],
+   "gap": [
+    70
+   ],
+   "pr": [
+    0
+   ],
+   "dosya": [
+    "audio/v51/sfx#53.02,0.7"
+   ]
+  }
+ ],
+ "esleme_kayit_sayisi": {
+  "sfx_ad": 47,
+  "amb_ad": 22,
+  "tek_muzik_ad": 5
+ },
+ "kazanc_duzeltme": {
+  "fg_duzelt": {
+   "cast.bolt": 1.57,
+   "bt.buff.golge": 1.5
+  },
+  "amb_fg": {
+   "amb.icm.balik": 2,
+   "amb.wx.rain": 0.55
+  }
+ },
+ "sahne": [
+  {
+   "ad": "Yükleme ekranı",
+   "baglam": {
+    "place": "loading"
+   },
+   "muzik": "mus.intro",
+   "muzik_dosya": "audio/intro.ogg",
+   "ortam": []
+  },
+  {
+   "ad": "Açılış (taraf seçilmeden)",
+   "baglam": {
+    "place": "title"
+   },
+   "muzik": null,
+   "muzik_dosya": null,
+   "ortam": [
+    "amb.title"
+   ]
+  },
+  {
+   "ad": "Fragman",
+   "baglam": {
+    "place": "fragman"
+   },
+   "muzik": "mus.fragman",
+   "muzik_dosya": "audio/kizil-goz.ogg",
+   "ortam": []
+  },
+  {
+   "ad": "Başkent sancak dawn clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dawn",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dawn rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dawn",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dawn fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dawn",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dawn wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dawn",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent sancak day clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "day",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent sancak day rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "day",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent sancak day fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "day",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent sancak day wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "day",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.day",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dusk clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dusk",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dusk rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dusk",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dusk fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dusk",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent sancak dusk wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "dusk",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent sancak night clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "night",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent sancak night rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "night",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent sancak night fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "night",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent sancak night wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "sancak",
+    "phase": "night",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.sancak.night",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dawn clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dawn",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dawn rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dawn",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dawn fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dawn",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dawn wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dawn",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent ocak day clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "day",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent ocak day rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "day",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent ocak day fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "day",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent ocak day wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "day",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.day",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dusk clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dusk",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dusk rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dusk",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dusk fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dusk",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent ocak dusk wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "dusk",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Başkent ocak night clear",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "night",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal"
+   ]
+  },
+  {
+   "ad": "Başkent ocak night rain",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "night",
+    "weather": "rain"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal",
+    "amb.wx.rain"
+   ]
+  },
+  {
+   "ad": "Başkent ocak night fog",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "night",
+    "weather": "fog"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal",
+    "amb.wx.fog"
+   ]
+  },
+  {
+   "ad": "Başkent ocak night wind",
+   "baglam": {
+    "place": "hub",
+    "faction": "ocak",
+    "phase": "night",
+    "weather": "wind"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.ocak.night",
+    "amb.portal",
+    "amb.wx.wind"
+   ]
+  },
+  {
+   "ad": "Yemin Pazarı (sancak)",
+   "baglam": {
+    "place": "carsi",
+    "faction": "sancak",
+    "phase": "day",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.market"
+   ]
+  },
+  {
+   "ad": "Yemin Pazarı (ocak)",
+   "baglam": {
+    "place": "carsi",
+    "faction": "ocak",
+    "phase": "day",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.market"
+   ]
+  },
+  {
+   "ad": "İç mekân han (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "han",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m14_han",
+   "muzik_dosya": "audio/v51/muzik/m14_han.ogg",
+   "ortam": [
+    "amb.icm.han"
+   ]
+  },
+  {
+   "ad": "İç mekân ahir (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "ahir",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.ahir"
+   ]
+  },
+  {
+   "ad": "İç mekân ors (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "ors",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.ors"
+   ]
+  },
+  {
+   "ad": "İç mekân maden (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "maden",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.maden"
+   ]
+  },
+  {
+   "ad": "İç mekân klan (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "klan",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.klan"
+   ]
+  },
+  {
+   "ad": "İç mekân taht (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "taht",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.taht"
+   ]
+  },
+  {
+   "ad": "İç mekân karaborsa (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "karaborsa",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.karaborsa"
+   ]
+  },
+  {
+   "ad": "İç mekân balik (sancak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "balik",
+    "faction": "sancak"
+   },
+   "muzik": "mus.v51.m01_elentha_baskent",
+   "muzik_dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "ortam": [
+    "amb.icm.balik"
+   ]
+  },
+  {
+   "ad": "İç mekân han (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "han",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m14_han",
+   "muzik_dosya": "audio/v51/muzik/m14_han.ogg",
+   "ortam": [
+    "amb.icm.han"
+   ]
+  },
+  {
+   "ad": "İç mekân ahir (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "ahir",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.ahir"
+   ]
+  },
+  {
+   "ad": "İç mekân ors (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "ors",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.ors"
+   ]
+  },
+  {
+   "ad": "İç mekân maden (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "maden",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.maden"
+   ]
+  },
+  {
+   "ad": "İç mekân klan (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "klan",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.klan"
+   ]
+  },
+  {
+   "ad": "İç mekân taht (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "taht",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.taht"
+   ]
+  },
+  {
+   "ad": "İç mekân karaborsa (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "karaborsa",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.karaborsa"
+   ]
+  },
+  {
+   "ad": "İç mekân balik (ocak)",
+   "baglam": {
+    "place": "icm",
+    "tur": "balik",
+    "faction": "ocak"
+   },
+   "muzik": "mus.v51.m02_kragmir_baskent",
+   "muzik_dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "ortam": [
+    "amb.icm.balik"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 1 day",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 1,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m05_pve_farm",
+   "muzik_dosya": "audio/v51/muzik/m05_pve_farm.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 1 day",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 1,
+    "phase": "day",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 1 night",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 1,
+    "phase": "night",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m04_acik_dunya_karanlik",
+   "muzik_dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 1 night",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 1,
+    "phase": "night",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 2 day",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 2,
+    "phase": "day",
+    "zemin": "kulgecit",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m05_pve_farm",
+   "muzik_dosya": "audio/v51/muzik/m05_pve_farm.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 2 day",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 2,
+    "phase": "day",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 2 night",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 2,
+    "phase": "night",
+    "zemin": "kulgecit",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m04_acik_dunya_karanlik",
+   "muzik_dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 2 night",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 2,
+    "phase": "night",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 3 day",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 3,
+    "phase": "day",
+    "zemin": "kizilbahar",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m05_pve_farm",
+   "muzik_dosya": "audio/v51/muzik/m05_pve_farm.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 3 day",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 3,
+    "phase": "day",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 3 night",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 3,
+    "phase": "night",
+    "zemin": "kizilbahar",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m04_acik_dunya_karanlik",
+   "muzik_dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 3 night",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 3,
+    "phase": "night",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 4 day",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 4,
+    "phase": "day",
+    "zemin": "sisli",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m04_acik_dunya_karanlik",
+   "muzik_dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 4 day",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 4,
+    "phase": "day",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş stage bölge 4 night",
+   "baglam": {
+    "place": "battle",
+    "mod": "stage",
+    "bolge": 4,
+    "phase": "night",
+    "zemin": "sisli",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m04_acik_dunya_karanlik",
+   "muzik_dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi stage bölge 4 night",
+   "baglam": {
+    "place": "boss",
+    "mod": "stage",
+    "bolge": 4,
+    "phase": "night",
+    "zemin": "bossmag",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş well",
+   "baglam": {
+    "place": "battle",
+    "mod": "well",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zkuyu",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m03_acik_dunya_kesif",
+   "muzik_dosya": "audio/v51/muzik/m03_acik_dunya_kesif.ogg",
+   "ortam": [
+    "amb.z.zkuyu"
+   ]
+  },
+  {
+   "ad": "Boss evresi well",
+   "baglam": {
+    "place": "boss",
+    "mod": "well",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zkuyu",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.z.zkuyu"
+   ]
+  },
+  {
+   "ad": "Savaş depth",
+   "baglam": {
+    "place": "battle",
+    "mod": "depth",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zocak",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m06_zindan",
+   "muzik_dosya": "audio/v51/muzik/m06_zindan.ogg",
+   "ortam": [
+    "amb.z.zocak"
+   ]
+  },
+  {
+   "ad": "Boss evresi depth",
+   "baglam": {
+    "place": "boss",
+    "mod": "depth",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zocak",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.z.zocak"
+   ]
+  },
+  {
+   "ad": "Savaş kule",
+   "baglam": {
+    "place": "battle",
+    "mod": "kule",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zkule",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m06_zindan",
+   "muzik_dosya": "audio/v51/muzik/m06_zindan.ogg",
+   "ortam": [
+    "amb.z.zkule"
+   ]
+  },
+  {
+   "ad": "Boss evresi kule",
+   "baglam": {
+    "place": "boss",
+    "mod": "kule",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zkule",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.z.zkule"
+   ]
+  },
+  {
+   "ad": "Savaş yemin",
+   "baglam": {
+    "place": "battle",
+    "mod": "yemin",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m13_hikaye_destan",
+   "muzik_dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi yemin",
+   "baglam": {
+    "place": "boss",
+    "mod": "yemin",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m13_hikaye_destan",
+   "muzik_dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş destan",
+   "baglam": {
+    "place": "battle",
+    "mod": "destan",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m13_hikaye_destan",
+   "muzik_dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi destan",
+   "baglam": {
+    "place": "boss",
+    "mod": "destan",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m13_hikaye_destan",
+   "muzik_dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş rift",
+   "baglam": {
+    "place": "battle",
+    "mod": "rift",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zyarik",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m06_zindan",
+   "muzik_dosya": "audio/v51/muzik/m06_zindan.ogg",
+   "ortam": [
+    "amb.z.zyarik"
+   ]
+  },
+  {
+   "ad": "Boss evresi rift",
+   "baglam": {
+    "place": "boss",
+    "mod": "rift",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zyarik",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.z.zyarik"
+   ]
+  },
+  {
+   "ad": "Savaş worm",
+   "baglam": {
+    "place": "battle",
+    "mod": "worm",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m13_hikaye_destan",
+   "muzik_dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi worm",
+   "baglam": {
+    "place": "boss",
+    "mod": "worm",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m13_hikaye_destan",
+   "muzik_dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş seal",
+   "baglam": {
+    "place": "battle",
+    "mod": "seal",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zmuhur",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m06_zindan",
+   "muzik_dosya": "audio/v51/muzik/m06_zindan.ogg",
+   "ortam": [
+    "amb.z.zmuhur"
+   ]
+  },
+  {
+   "ad": "Boss evresi seal",
+   "baglam": {
+    "place": "boss",
+    "mod": "seal",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "zmuhur",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.z.zmuhur"
+   ]
+  },
+  {
+   "ad": "Savaş arena",
+   "baglam": {
+    "place": "battle",
+    "mod": "arena",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "pvparena",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m09_pvp_arena",
+   "muzik_dosya": "audio/v51/muzik/m09_pvp_arena.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi arena",
+   "baglam": {
+    "place": "boss",
+    "mod": "arena",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "pvparena",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m09_pvp_arena",
+   "muzik_dosya": "audio/v51/muzik/m09_pvp_arena.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş live",
+   "baglam": {
+    "place": "battle",
+    "mod": "live",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "pvparena",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m09_pvp_arena",
+   "muzik_dosya": "audio/v51/muzik/m09_pvp_arena.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi live",
+   "baglam": {
+    "place": "boss",
+    "mod": "live",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "pvparena",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m09_pvp_arena",
+   "muzik_dosya": "audio/v51/muzik/m09_pvp_arena.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş clanboss",
+   "baglam": {
+    "place": "battle",
+    "mod": "clanboss",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "obaavi",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m08_dunya_baskini",
+   "muzik_dosya": "audio/v51/muzik/m08_dunya_baskini.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi clanboss",
+   "baglam": {
+    "place": "boss",
+    "mod": "clanboss",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "obaavi",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m08_dunya_baskini",
+   "muzik_dosya": "audio/v51/muzik/m08_dunya_baskini.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş nobet",
+   "baglam": {
+    "place": "battle",
+    "mod": "nobet",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m12_kristal_nobeti",
+   "muzik_dosya": "audio/v51/muzik/m12_kristal_nobeti.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi nobet",
+   "baglam": {
+    "place": "boss",
+    "mod": "nobet",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m12_kristal_nobeti",
+   "muzik_dosya": "audio/v51/muzik/m12_kristal_nobeti.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş baskin",
+   "baglam": {
+    "place": "battle",
+    "mod": "baskin",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m08_dunya_baskini",
+   "muzik_dosya": "audio/v51/muzik/m08_dunya_baskini.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi baskin",
+   "baglam": {
+    "place": "boss",
+    "mod": "baskin",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m08_dunya_baskini",
+   "muzik_dosya": "audio/v51/muzik/m08_dunya_baskini.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş banner",
+   "baglam": {
+    "place": "battle",
+    "mod": "banner",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m10_sancak_anit",
+   "muzik_dosya": "audio/v51/muzik/m10_sancak_anit.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi banner",
+   "baglam": {
+    "place": "boss",
+    "mod": "banner",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m10_sancak_anit",
+   "muzik_dosya": "audio/v51/muzik/m10_sancak_anit.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş siege",
+   "baglam": {
+    "place": "battle",
+    "mod": "siege",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m11_hisar_kusatma",
+   "muzik_dosya": "audio/v51/muzik/m11_hisar_kusatma.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi siege",
+   "baglam": {
+    "place": "boss",
+    "mod": "siege",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m11_hisar_kusatma",
+   "muzik_dosya": "audio/v51/muzik/m11_hisar_kusatma.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş anit",
+   "baglam": {
+    "place": "battle",
+    "mod": "anit",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m10_sancak_anit",
+   "muzik_dosya": "audio/v51/muzik/m10_sancak_anit.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi anit",
+   "baglam": {
+    "place": "boss",
+    "mod": "anit",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m10_sancak_anit",
+   "muzik_dosya": "audio/v51/muzik/m10_sancak_anit.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Savaş akin",
+   "baglam": {
+    "place": "battle",
+    "mod": "akin",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m03_acik_dunya_kesif",
+   "muzik_dosya": "audio/v51/muzik/m03_acik_dunya_kesif.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Boss evresi akin",
+   "baglam": {
+    "place": "boss",
+    "mod": "akin",
+    "bolge": 0,
+    "phase": "day",
+    "zemin": "vahran",
+    "weather": "clear"
+   },
+   "muzik": "mus.v51.m07_boss",
+   "muzik_dosya": "audio/v51/muzik/m07_boss.ogg",
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Sonuç ekranı (zafer/yenilgi)",
+   "baglam": {
+    "place": "result",
+    "zemin": "vahran"
+   },
+   "muzik": null,
+   "muzik_dosya": null,
+   "ortam": [
+    "amb.battle"
+   ]
+  },
+  {
+   "ad": "Sonuç ekranı (zindan)",
+   "baglam": {
+    "place": "result",
+    "zemin": "zkuyu"
+   },
+   "muzik": null,
+   "muzik_dosya": null,
+   "ortam": [
+    "amb.z.zkuyu"
+   ]
+  }
+ ],
+ "modlar": [
+  "stage",
+  "well",
+  "depth",
+  "kule",
+  "yemin",
+  "destan",
+  "rift",
+  "worm",
+  "seal",
+  "arena",
+  "live",
+  "clanboss",
+  "nobet",
+  "baskin",
+  "banner",
+  "siege",
+  "anit",
+  "akin"
+ ],
+ "yetenek_sfx": [
+  {
+   "id": "w_basic",
+   "ad": "Kılıç Darbesi",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "r_basic",
+   "ad": "Hançer Darbesi",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "p_basic",
+   "ad": "Topuz Darbesi",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "m_basic",
+   "ad": "Kıvılcım",
+   "ozel_bt_special": false,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "w_k1",
+   "ad": "Stroke",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "w_k2",
+   "ad": "Sprint",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "w_k3",
+   "ad": "Slash",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "w_k4",
+   "ad": "Crash",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "w_k5",
+   "ad": "Defense",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "w_k6",
+   "ad": "Piercing",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum1",
+   "ad": "Hash",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum2",
+   "ad": "Hoodwink",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum3",
+   "ad": "Shear",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum4",
+   "ad": "Pierce",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum5",
+   "ad": "Leg Cutting",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum6",
+   "ad": "Carving",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum7",
+   "ad": "Sever",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum8",
+   "ad": "Prick",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum9",
+   "ad": "Multiple Shock",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum10",
+   "ad": "Cleave",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum11",
+   "ad": "Mangling",
+   "ozel_bt_special": true,
+   "anim": "stomp",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum12",
+   "ad": "Thrust",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum13",
+   "ad": "Sword Aura",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hucum14",
+   "ad": "Sword Dancing",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper1",
+   "ad": "Hinder",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper2",
+   "ad": "Resist",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper3",
+   "ad": "Arrest",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper4",
+   "ad": "Endure",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper5",
+   "ad": "Binding",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper6",
+   "ad": "Bulwark",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper7",
+   "ad": "Provoke",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "siper8",
+   "ad": "Sacrifice",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ofke1",
+   "ad": "Gain",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ofke2",
+   "ad": "Wink",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ofke3",
+   "ad": "Rise",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ofke4",
+   "ad": "Pain Killer",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ofke5",
+   "ad": "Outrage",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ofke6",
+   "ad": "Shock",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yaran_um1",
+   "ad": "Howling Sword",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yaran_um2",
+   "ad": "Blooding",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yaran_um3",
+   "ad": "Hell Blade",
+   "ozel_bt_special": true,
+   "anim": "stomp",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sur_um1",
+   "ad": "Iron Skin",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sur_um2",
+   "ad": "Wall Of Iron",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sur_um3",
+   "ad": "Iron Body",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "r_k1",
+   "ad": "Stab",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "r_k2",
+   "ad": "Sprint",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "r_k3",
+   "ad": "Thrust",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer1",
+   "ad": "Stab",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer2",
+   "ad": "Stab2",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer3",
+   "ad": "Jab",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer4",
+   "ad": "Blood Drain",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer5",
+   "ad": "Pierce",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer6",
+   "ad": "Shock",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer7",
+   "ad": "Thrust",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer8",
+   "ad": "Cut",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer9",
+   "ad": "Vampiric Touch",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer10",
+   "ad": "Bloody Beast",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer11",
+   "ad": "Blinding",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer12",
+   "ad": "Beast Hiding",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "hancer13",
+   "ad": "Spike",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay1",
+   "ad": "Archery",
+   "ozel_bt_special": true,
+   "anim": "arrow",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay2",
+   "ad": "Arrow Shower",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay3",
+   "ad": "Fire Arrow",
+   "ozel_bt_special": true,
+   "anim": "arrow",
+   "element": "fire",
+   "buyu": false,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "yay4",
+   "ad": "Poison Arrow",
+   "ozel_bt_special": true,
+   "anim": "arrow",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay5",
+   "ad": "Multiple Shot",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay6",
+   "ad": "Guided Arrow",
+   "ozel_bt_special": true,
+   "anim": "arrow",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay7",
+   "ad": "Perfect Shot",
+   "ozel_bt_special": true,
+   "anim": "arrow",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay8",
+   "ad": "Ice Arrow",
+   "ozel_bt_special": true,
+   "anim": "arrow",
+   "element": "ice",
+   "buyu": false,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "yay9",
+   "ad": "Arc Shot",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay10",
+   "ad": "Explosive Shot",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay11",
+   "ad": "Viper",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay12",
+   "ad": "Counter Strike",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yay13",
+   "ad": "Shadow Shot",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz1",
+   "ad": "Hide",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz2",
+   "ad": "Light Feet",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz3",
+   "ad": "Evade",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz4",
+   "ad": "Safety",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz5",
+   "ad": "Scaled Skin",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz6",
+   "ad": "Minor Healing",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz7",
+   "ad": "Lupine Eyes",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz8",
+   "ad": "Taunt",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "iz9",
+   "ad": "Invisibility",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "agu_um1",
+   "ad": "Critical Point",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "agu_um2",
+   "ad": "Cold Wave",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": "ice",
+   "buyu": false,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "agu_um3",
+   "ad": "Eskrima",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "nisanci_um1",
+   "ad": "Power Shot",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "nisanci_um2",
+   "ad": "Blinding Strafe",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "nisanci_um3",
+   "ad": "Super Archer",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "p_k1",
+   "ad": "Holy Attack",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "p_k2",
+   "ad": "Sprint",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "p_k3",
+   "ad": "Collision",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama1",
+   "ad": "Strength",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama2",
+   "ad": "Armor",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama3",
+   "ad": "Grace",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama4",
+   "ad": "Resist",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama7",
+   "ad": "Heapness",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama9",
+   "ad": "Superioris",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama11",
+   "ad": "Imposingness",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama12",
+   "ad": "Undying",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama13",
+   "ad": "Massiveness",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama14",
+   "ad": "Mace Strike",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama15",
+   "ad": "Crushing Blow",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama16",
+   "ad": "Shock Wave",
+   "ozel_bt_special": true,
+   "anim": "stomp",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama17",
+   "ad": "Iron Skin",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama18",
+   "ad": "Steel Skin",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "kutsama19",
+   "ad": "Holy Bulwark",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "lanet1",
+   "ad": "Holy Strike",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "lanet2",
+   "ad": "Slow",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet3",
+   "ad": "Malice",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet4",
+   "ad": "Confusion",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet5",
+   "ad": "Parasite",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet6",
+   "ad": "Weaken",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet7",
+   "ad": "Dispel",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet8",
+   "ad": "Sleep",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet10",
+   "ad": "Helis",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "lanet11",
+   "ad": "Torment",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet13",
+   "ad": "Atak Kır",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "lanet14",
+   "ad": "Dark Strike",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "lanet15",
+   "ad": "Shadow Blast",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "lanet16",
+   "ad": "Curse Wave",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "sifa1",
+   "ad": "Minor Heal",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa2",
+   "ad": "Heal",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa3",
+   "ad": "Cure Curse",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa4",
+   "ad": "Greater Heal",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa5",
+   "ad": "Restore",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa6",
+   "ad": "Group Heal",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa7",
+   "ad": "Complete Heal",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "sifa8",
+   "ad": "Group Complete Heal",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "p_um1",
+   "ad": "Resurrection",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "otaci_um1",
+   "ad": "Blessing of Light",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "otaci_um2",
+   "ad": "Divine Guard",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "bozan_um1",
+   "ad": "Curse of Ruin",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "bozan_um2",
+   "ad": "Dark Pact",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "m_k1",
+   "ad": "Staff Attack",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "m_k2",
+   "ad": "Sprint",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ates1",
+   "ad": "Flame Strike",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates2",
+   "ad": "Fire Ball",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates3",
+   "ad": "Burn",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates4",
+   "ad": "Fire Spear",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates5",
+   "ad": "Fire Blast",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates6",
+   "ad": "Hell Fire",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates7",
+   "ad": "Pillar of Fire",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates8",
+   "ad": "Fire Thorn",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates9",
+   "ad": "Fire Impact",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates10",
+   "ad": "Flame Nova",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "ates11",
+   "ad": "Fire Staff",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "ates12",
+   "ad": "Fire Wall",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "ates13",
+   "ad": "Meteor Fall",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "yildirim1",
+   "ad": "Lightning",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim2",
+   "ad": "Shock",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim3",
+   "ad": "Charge",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yildirim4",
+   "ad": "Lightning Bolt",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim5",
+   "ad": "Counter Spell",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim6",
+   "ad": "Static Hemisphere",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "yildirim7",
+   "ad": "Paralyze",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "yildirim8",
+   "ad": "Thunder",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim9",
+   "ad": "Static Thorn",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim10",
+   "ad": "Lightning Nova",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim11",
+   "ad": "Chain Lightning",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim12",
+   "ad": "Thunder Blast",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "yildirim13",
+   "ad": "Thunder Impact",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "buz1",
+   "ad": "Freeze",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "buz2",
+   "ad": "Chill",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "buz3",
+   "ad": "Solid",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "buz4",
+   "ad": "Ice Arrow",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "buz5",
+   "ad": "Glacier Beam",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "buz6",
+   "ad": "Frostbite",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "buz7",
+   "ad": "Ice Comet",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "buz8",
+   "ad": "Glacier Nova",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "m_um1",
+   "ad": "Staff Mastery",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "alaz_um1",
+   "ad": "Inferno",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "alaz_um2",
+   "ad": "Dragon Tooth",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "boran_um1",
+   "ad": "Blizzard",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "boran_um2",
+   "ad": "Arc Lightning",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "x_hit",
+   "ad": "Saldırı",
+   "ozel_bt_special": false,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_bolt",
+   "ad": "Kara Kıvılcım",
+   "ozel_bt_special": false,
+   "anim": "bolt",
+   "element": "bolt",
+   "buyu": true,
+   "hazirlik_ses": "cast.bolt",
+   "isabet_ses": "imp.bolt"
+  },
+  {
+   "id": "x_stab",
+   "ad": "Pusu",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_hex",
+   "ad": "Bataklık Bedduası",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "x_mend",
+   "ad": "Çamur Merhemi",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_smash",
+   "ad": "Ezici Darbe",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_quake",
+   "ad": "Yer Sarsıntısı",
+   "ozel_bt_special": true,
+   "anim": "stomp",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_guard",
+   "ad": "Kemik Siperi",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_howl",
+   "ad": "Akın Çığlığı",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_cleave",
+   "ad": "Geniş Savuruş",
+   "ozel_bt_special": true,
+   "anim": "whirl",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_curse",
+   "ad": "Mezar Soğuğu",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "x_mire",
+   "ad": "Sazlık Fırtınası",
+   "ozel_bt_special": true,
+   "anim": "stomp",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_crush",
+   "ad": "Bey Yumruğu",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_shot",
+   "ad": "Ok",
+   "ozel_bt_special": false,
+   "anim": "arrow",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_volley",
+   "ad": "Ok Sağanağı",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_aim",
+   "ad": "Nişanlı Atış",
+   "ozel_bt_special": true,
+   "anim": "arrowBig",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_fire",
+   "ad": "Kor Topu",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "x_lavanova",
+   "ad": "Lav Dalgası",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "x_firestorm",
+   "ad": "Kül Fırtınası",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "fire",
+   "buyu": true,
+   "hazirlik_ses": "cast.fire",
+   "isabet_ses": "imp.fire"
+  },
+  {
+   "id": "x_frost",
+   "ad": "Ayaz Oku",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "x_freeze",
+   "ad": "Buz Kesen",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "x_blizzard",
+   "ad": "Yayla Tipisi",
+   "ozel_bt_special": true,
+   "anim": "meteor",
+   "element": "ice",
+   "buyu": true,
+   "hazirlik_ses": "cast.ice",
+   "isabet_ses": "imp.ice"
+  },
+  {
+   "id": "x_rage",
+   "ad": "Kan Öfkesi",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_drain",
+   "ad": "Can Sömüren",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_ward",
+   "ad": "Tuğ Gölgesi",
+   "ozel_bt_special": true,
+   "anim": "buff",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_bigheal",
+   "ad": "Ata Rünü",
+   "ozel_bt_special": true,
+   "anim": "heal",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.heal",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_mark",
+   "ad": "Kem Göz",
+   "ozel_bt_special": true,
+   "anim": "bolt",
+   "element": null,
+   "buyu": true,
+   "hazirlik_ses": "cast.arcane",
+   "isabet_ses": "imp.arcane"
+  },
+  {
+   "id": "x_execute",
+   "ad": "Kelle Alan",
+   "ozel_bt_special": true,
+   "anim": "melee",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  },
+  {
+   "id": "x_roar",
+   "ad": "Yıldıran Nara",
+   "ozel_bt_special": true,
+   "anim": "stomp",
+   "element": null,
+   "buyu": false,
+   "hazirlik_ses": "cast.buff",
+   "isabet_ses": {
+    "sword": "hit.sword",
+    "axe": "hit.axe",
+    "dagger": "hit.dagger",
+    "bow": "hit.bow",
+    "mace": "hit.mace",
+    "staff": "hit.staff"
+   }
+  }
+ ],
+ "yetenek_sayisi": 203,
+ "yetenek_ozet": {
+  "ozel": 184,
+  "elementli": 49,
+  "buyu": 100,
+  "isabet_dagilim": {
+   "silaha_gore:hit.<silah>": 139,
+   "imp.arcane": 15,
+   "imp.fire": 17,
+   "imp.ice": 13,
+   "imp.bolt": 19
+  },
+  "hazirlik_dagilim": {
+   "cast.buff": 118,
+   "cast.arcane": 23,
+   "cast.heal": 13,
+   "cast.fire": 17,
+   "cast.ice": 13,
+   "cast.bolt": 19
+  }
+ },
+ "hareket_sfx": {
+  "sword/fiziksel": {
+   "swing": [
+    "swing.sword"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.buff"
+   ],
+   "raiseArms": [
+    "cast.buff"
+   ]
+  },
+  "sword/buyu": {
+   "swing": [
+    "swing.sword"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.arcane"
+   ],
+   "raiseArms": [
+    "cast.arcane"
+   ]
+  },
+  "sword/meteor": {
+   "swing": [
+    "swing.sword"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.fire"
+   ],
+   "raiseArms": [
+    "cast.fire",
+    "bt.meteor"
+   ]
+  },
+  "axe/fiziksel": {
+   "swing": [
+    "swing.axe"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.buff"
+   ],
+   "raiseArms": [
+    "cast.buff"
+   ]
+  },
+  "axe/buyu": {
+   "swing": [
+    "swing.axe"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.arcane"
+   ],
+   "raiseArms": [
+    "cast.arcane"
+   ]
+  },
+  "axe/meteor": {
+   "swing": [
+    "swing.axe"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.fire"
+   ],
+   "raiseArms": [
+    "cast.fire",
+    "bt.meteor"
+   ]
+  },
+  "dagger/fiziksel": {
+   "swing": [
+    "swing.dagger"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.buff"
+   ],
+   "raiseArms": [
+    "cast.buff"
+   ]
+  },
+  "dagger/buyu": {
+   "swing": [
+    "swing.dagger"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.arcane"
+   ],
+   "raiseArms": [
+    "cast.arcane"
+   ]
+  },
+  "dagger/meteor": {
+   "swing": [
+    "swing.dagger"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.fire"
+   ],
+   "raiseArms": [
+    "cast.fire",
+    "bt.meteor"
+   ]
+  },
+  "bow/fiziksel": {
+   "swing": [
+    "swing.bow"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.buff"
+   ],
+   "raiseArms": [
+    "cast.buff"
+   ]
+  },
+  "bow/buyu": {
+   "swing": [
+    "swing.bow"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.arcane"
+   ],
+   "raiseArms": [
+    "cast.arcane"
+   ]
+  },
+  "bow/meteor": {
+   "swing": [
+    "swing.bow"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.fire"
+   ],
+   "raiseArms": [
+    "cast.fire",
+    "bt.meteor"
+   ]
+  },
+  "mace/fiziksel": {
+   "swing": [
+    "swing.mace"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.buff"
+   ],
+   "raiseArms": [
+    "cast.buff"
+   ]
+  },
+  "mace/buyu": {
+   "swing": [
+    "swing.mace"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.arcane"
+   ],
+   "raiseArms": [
+    "cast.arcane"
+   ]
+  },
+  "mace/meteor": {
+   "swing": [
+    "swing.mace"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.fire"
+   ],
+   "raiseArms": [
+    "cast.fire",
+    "bt.meteor"
+   ]
+  },
+  "staff/fiziksel": {
+   "swing": [
+    "swing.staff"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.buff"
+   ],
+   "raiseArms": [
+    "cast.buff"
+   ]
+  },
+  "staff/buyu": {
+   "swing": [
+    "swing.staff"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.arcane"
+   ],
+   "raiseArms": [
+    "cast.arcane"
+   ]
+  },
+  "staff/meteor": {
+   "swing": [
+    "swing.staff"
+   ],
+   "shoot": [
+    "swing.bow"
+   ],
+   "whirl": [
+    "bt.whirl"
+   ],
+   "stomp": [
+    "bt.stomp"
+   ],
+   "castSpell": [
+    "cast.fire"
+   ],
+   "raiseArms": [
+    "cast.fire",
+    "bt.meteor"
+   ]
+  }
+ },
+ "sentez_yalniz_adlar": [
+  "id.ocak",
+  "id.sancak",
+  "id.plus10",
+  "ann.ping",
+  "ui.tap",
+  "ui.tab",
+  "ui.toggle",
+  "ui.confirm.sancak",
+  "ui.confirm.ocak",
+  "ui.tab.sancak",
+  "ui.tab.ocak",
+  "ui.confirm",
+  "ui.back",
+  "ui.modal",
+  "ui.modalClose",
+  "ui.toast",
+  "ui.ach",
+  "ui.chest",
+  "ui.unequip",
+  "ui.dismantle",
+  "ui.send",
+  "ui.point",
+  "ui.upgrade",
+  "ui.stamp",
+  "rar.0",
+  "hub.knock",
+  "hub.gate",
+  "hub.mine",
+  "hub.wheel",
+  "hub.hall",
+  "hub.stone",
+  "anvil.strike",
+  "anvil.drop",
+  "anvil.break",
+  "anvil.safe",
+  "anvil.sparkle",
+  "swing.sword",
+  "swing.axe",
+  "swing.bow",
+  "swing.mace",
+  "swing.staff",
+  "hit.bow",
+  "hit.staff",
+  "imp.fire",
+  "imp.ice",
+  "imp.bolt",
+  "bt.meteor",
+  "bt.whirl",
+  "bt.buff",
+  "bt.burn",
+  "bt.stun",
+  "bt.freeze",
+  "bt.tick.poison",
+  "bt.tick.burn",
+  "bt.tick.regen",
+  "bt.death",
+  "bt.start",
+  "bt.wave",
+  "amb.crackle",
+  "amb.pop",
+  "amb.clink",
+  "amb.chirp",
+  "amb.cricket",
+  "amb.flap",
+  "amb.gust",
+  "amb.drip",
+  "amb.chime"
+ ],
+ "dosyali_adlar": [
+  "id.siege",
+  "ui.open",
+  "ui.close",
+  "ui.error",
+  "ui.bell",
+  "ui.coins",
+  "ui.sale",
+  "ui.reward",
+  "ui.levelup",
+  "ui.quest",
+  "ui.equip",
+  "ui.horn",
+  "rar.1",
+  "rar.2",
+  "anvil.tension",
+  "anvil.ok",
+  "anvil.fail",
+  "swing.dagger",
+  "hit.sword",
+  "hit.axe",
+  "hit.dagger",
+  "hit.mace",
+  "cast.fire",
+  "cast.ice",
+  "cast.bolt",
+  "cast.arcane",
+  "cast.heal",
+  "cast.buff",
+  "imp.arcane",
+  "bt.stomp",
+  "bt.heal",
+  "bt.shield",
+  "bt.debuff",
+  "bt.poison",
+  "bt.taunt",
+  "bt.crit",
+  "bt.resist",
+  "bt.absorb",
+  "bt.revive",
+  "bt.cleanse",
+  "bt.enrage",
+  "bt.special",
+  "bt.boss",
+  "bt.phase",
+  "bt.victory",
+  "bt.defeat",
+  "mob.attack",
+  "mob.hit",
+  "mob.death",
+  "hero.death",
+  "hero.hit",
+  "bt.buff.golge"
+ ],
+ "durum_sfx": {
+  "atkUp": "bt.buff",
+  "defUp": "bt.buff",
+  "spdUp": "bt.buff",
+  "critUp": "bt.buff",
+  "regen": "bt.heal",
+  "shield": "bt.shield",
+  "taunt": "bt.taunt",
+  "provoked": "bt.taunt",
+  "atkDown": "bt.debuff",
+  "defDown": "bt.debuff",
+  "spdDown": "bt.debuff",
+  "mark": "bt.debuff",
+  "rot": "bt.debuff",
+  "burn": "bt.burn",
+  "poison": "bt.poison",
+  "stun": "bt.stun",
+  "freeze": "bt.freeze",
+  "bleed": "bt.debuff",
+  "guard": "bt.shield",
+  "ward": "bt.shield",
+  "armorUp": "bt.buff",
+  "hpUp": "bt.buff",
+  "strUp": "bt.buff",
+  "resUp": "bt.shield",
+  "weakP": "bt.debuff",
+  "hpDown": "bt.debuff"
+ },
+ "tick_sfx": {
+  "burn": "bt.tick.burn",
+  "poison": "bt.tick.poison",
+  "regen": "bt.tick.regen",
+  "bleed": "bt.tick.poison"
+ },
+ "eylem_sfx": {
+  "item.equip": "ui.equip",
+  "item.unequip": "ui.unequip",
+  "item.dismantle": "ui.dismantle",
+  "item.sell": "ui.coins",
+  "loadout.set": "ui.equip",
+  "anvil.craft": "anvil.strike",
+  "anvil.reforge": "anvil.ok",
+  "shop.buy": "ui.coins",
+  "clan.buy": "ui.coins",
+  "premium.buy": "ui.reward",
+  "upkeep.buy": "ui.coins",
+  "market.buy": "ui.coins",
+  "mine.trade": "ui.coins",
+  "clan.donate": "ui.coins",
+  "realm.grant": "ui.coins",
+  "pay.card": "ui.reward",
+  "market.sell": "ui.stamp",
+  "market.cancel": "ui.back",
+  "realm.vote": "ui.stamp",
+  "realm.run": "ui.stamp",
+  "chat.report": "ui.stamp",
+  "quest.claim": "ui.quest",
+  "weekly.claim": "ui.quest",
+  "clan.quest": "ui.quest",
+  "quest.bonus": "ui.chest",
+  "weekly.bonus": "ui.chest",
+  "clan.claim": "ui.chest",
+  "cal.claim": "ui.reward",
+  "mail.claim": "ui.reward",
+  "daily.gift": "ui.reward",
+  "idle.collect": "ui.reward",
+  "mine.collect": "ui.coins",
+  "farm.collect": "ui.reward",
+  "farm.start": "ui.confirm",
+  "boss.exchange": "rar.2",
+  "wheel.spin": "ui.chest",
+  "battle.sweep": "ui.reward",
+  "depth.sweep": "ui.reward",
+  "hall.up": "ui.upgrade",
+  "mine.upgrade": "ui.upgrade",
+  "stat.add": "ui.point",
+  "skill.add": "ui.point",
+  "stat.reset": "ui.dismantle",
+  "skill.reset": "ui.dismantle",
+  "title.set": "ui.equip",
+  "season.title": "ui.equip",
+  "profile.avatar": "ui.equip",
+  "clan.banner": "ui.equip",
+  "hero.rename": "ui.stamp",
+  "hero.recruit": "ui.horn",
+  "clan.create": "ui.horn",
+  "clan.join": "ui.horn",
+  "clan.accept": "ui.horn",
+  "realm.announce": "ui.horn",
+  "clan.hunt": "ui.horn",
+  "chat.send": "ui.send",
+  "friend.add": "ui.send",
+  "clan.invite": "ui.send",
+  "clan.apply": "ui.send"
+ },
+ "bina_sfx": {
+  "gate": "hub.gate",
+  "anvil": "anvil.strike",
+  "mine": "hub.mine",
+  "market": "ui.coins",
+  "wheel": "hub.wheel",
+  "hall": "hub.hall",
+  "clanhq": "ui.horn",
+  "monument": "hub.stone"
+ },
+ "anvil_sfx": {
+  "ok": "anvil.ok",
+  "fail": "anvil.fail",
+  "drop": "anvil.drop",
+  "break": "anvil.break",
+  "safe": "anvil.safe"
+ },
+ "npc_bina_kisi": {
+  "tuccar": "tuccar",
+  "c_silah": "tuccar",
+  "c_zirh": "tuccar",
+  "c_taki": "tuccar",
+  "c_sarf": "tuccar",
+  "anvil": "demirci",
+  "han": "han_sahibi",
+  "gate": "muhafiz",
+  "clanhq": "klan_yetkilisi",
+  "k_salon": "klan_yetkilisi",
+  "k_hq": "klan_yetkilisi"
+ },
+ "npc_islem_kisi": {
+  "shop.buy": "tuccar",
+  "item.sell": "tuccar",
+  "anvil.craft": "demirci",
+  "anvil.reforge": "demirci",
+  "han.drink": "han_sahibi",
+  "quest.claim": "gorev_veren",
+  "weekly.claim": "gorev_veren",
+  "quest.bonus": "gorev_veren",
+  "clan.donate": "klan_yetkilisi",
+  "clan.claim": "klan_yetkilisi",
+  "clan.quest": "klan_yetkilisi",
+  "battle.start": "muhafiz"
+ },
+ "npc_kurallar": {
+  "bekle_ms": {
+   "karsilama": 120000,
+   "onay": 8000,
+   "veda": 4000
+  },
+  "kanal": "voice",
+  "gain": 0.95,
+  "tekil": "npc",
+  "yalniz_tr": false,
+  "kapatma": [
+   "localStorage dd_npcses=0",
+   "?npcses=0"
+  ]
+ },
+ "kod": {
+  "kanal_varsayilan": {
+   "v": 1,
+   "on": true,
+   "master": 0.7,
+   "vol": {
+    "ui": 0.8,
+    "battle": 0.8,
+    "amb": 0.5,
+    "music": 0.5,
+    "voice": 0.85
+   },
+   "mute": {
+    "ui": false,
+    "battle": false,
+    "amb": false,
+    "music": false,
+    "voice": false
+   }
+  },
+  "kanallar": {
+   "ui": "Arayüz",
+   "battle": "Savaş",
+   "amb": "Ortam",
+   "music": "Müzik",
+   "voice": "Seslendirme"
+  },
+  "duck": {
+   "muzik": 0.501,
+   "ortam": 0.631,
+   "giris_tau": 0.06,
+   "cikis_tau": 0.25,
+   "kanit": "js/audio.js:160"
+  },
+  "ic_mekan_suzgec": {
+   "hz_ic": 2200,
+   "hz_dis": 20000,
+   "tau": 0.18,
+   "kanit": "js/audio.js:164"
+  },
+  "dongu_dikis": {
+   "ms": 40,
+   "kanit": "js/audio.js:291"
+  },
+  "ortam_fade_varsayilan_sn": 1.5,
+  "ortam_cikis": {
+   "fade_sn": 0.8,
+   "tau_orani": "/4",
+   "kanit": "js/audio.js:595"
+  },
+  "muzik_fade_sn": [
+   2.5,
+   1,
+   0.4,
+   0.8
+  ],
+  "muzik_kanit": "js/audio.js:540",
+  "gate": "js/audio.js:38",
+  "buf_sinir_bayt": 64000000,
+  "media_cap": 4,
+  "post_gain": 0.9,
+  "kanal_temel_fg": {
+   "ui": 0.55,
+   "battle": 0.75,
+   "amb": 0.7,
+   "music": 0.9
+  },
+  "kanal_temel_kanit": "js/sfx.js:391",
+  "dosya_uz": [
+   ".ogg",
+   ".m4a"
+  ],
+  "v51_kapat": "?v51ses=0"
+ },
+ "kontrol": {
+  "sfx_esleme_hedef_yok": [],
+  "amb_esleme_hedef_yok": [],
+  "tek_muzik_hedef_yok": [],
+  "sfx_baglantisiz": [
+   "sfx_ayak_su",
+   "sfx_ayak_tahta",
+   "sfx_ayak_tas",
+   "sfx_ayak_toprak"
+  ],
+  "amb_baglantisiz": [],
+  "muzik_hic_calmayan": [],
+  "v51_mod_muzik_olmayan_kip": [
+   "feud",
+   "duel",
+   "pk"
+  ]
+ }
+}

@@ -50,6 +50,14 @@ const CHEST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/></svg>';
 function paint() {
+  // HUD v11 (ui-hub.js k11Html): sandığın altındaki sayaç yalnız metin düğümüyle güncellenir (HUD yeniden kurulmaz)
+  const k11 = hud.querySelector('.k11hud .k11-suret');
+  if (k11 && !hud.hidden) {
+    const ms = elapsed(), n = nextI(), srvRdy = isServerReady(), chk = isChecking(ms), tx = n < 0 ? 'Bitti' : srvRdy ? 'AL' : chk ? '…' : mmss(need(n) - ms);
+    if (k11.textContent !== tx) k11.textContent = tx;
+    hud.querySelector('.k11hud .k11-sandik')?.classList.toggle('hazir', srvRdy);
+    if (chk) tick(true);
+  }
   const rail = hud.querySelector('.krail'); if (!rail || hud.hidden) return;
   let b = rail.querySelector('[data-a="onlineOpen"]');
   if (!b) { rail.insertAdjacentHTML('beforeend', `<button class="lbtn onl" data-a="onlineOpen" title="Çevrimiçi ödülleri"><i>${CHEST}</i><span class="onl-t"></span><span class="badge" hidden></span></button>`); b = rail.querySelector('[data-a="onlineOpen"]'); }

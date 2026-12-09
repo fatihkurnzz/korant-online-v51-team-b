@@ -1,0 +1,45 @@
+{
+ "_aciklama": "SES_MANIFEST.json ile çalışma ağacındaki oyun-son/audio karşılaştırması. Ölçümdür; dinleme kabulü ve bağımsız kabul değildir.",
+ "arac": "tools/ses/manifest_guncellik.py",
+ "manifest": "docs/fable/ses/SES_MANIFEST.json",
+ "manifest_sha256": "b0b85d40188896487364f8311e315e8cabf97af05c06936101273ee26317519a",
+ "manifest_uretim": {
+  "tarih_utc": "2026-12-01T12:46:38Z",
+  "dal": "f3/g_ses",
+  "ust_kayit": "d4a1dc4",
+  "araclar": {
+   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+   "numpy": "2.5.3"
+  }
+ },
+ "audio_altindaki_dosya": 91,
+ "ses_dosyasi": 90,
+ "ses_disi_dosya": {
+  "audio/v51/LICENSE-ACE-STEP-MIT.txt": {
+   "sha256": "f538ca73359ce5cdc82e79198fe4e41e2f683fcc8f5c77fbed60dbe614e8e37e",
+   "boyut": 1240
+  }
+ },
+ "uzanti_dagilimi": {
+  ".ogg": 45,
+  ".m4a": 43,
+  ".mp3": 2
+ },
+ "manifestle_ayni_sha_ve_boyut": 90,
+ "farkli_sha": [],
+ "manifestte_olmayan_ses_dosyasi": [],
+ "manifestte_olup_agacta_olmayan": [
+  "audio/arka-plan.mp3",
+  "audio/arka-plan.ogg",
+  "audio/boss.mp3",
+  "audio/boss.ogg"
+ ],
+ "manifest_kayit_sayisi": 94,
+ "korunan": {
+  "audio/intro.mp3": true,
+  "audio/intro.ogg": true,
+  "audio/kizil-goz.mp3": true,
+  "audio/kizil-goz.ogg": true
+ },
+ "sonuc": "GECTI"
+}

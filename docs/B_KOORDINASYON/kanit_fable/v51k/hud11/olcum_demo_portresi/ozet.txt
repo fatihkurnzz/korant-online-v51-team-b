@@ -1,0 +1,16 @@
+SANCAK  TAM EKRAN: SSIM=94.00  PixSim=97.90  MAE=5.36
+  [OK] top_left_player              SSIM= 92.63  PixSim= 97.66
+  [OK] top_right_resources          SSIM= 96.20  PixSim= 98.39
+  [OK] center_capital_and_labels    SSIM= 94.11  PixSim= 97.92
+  [--] bottom_chat                  SSIM= 89.46  PixSim= 96.96
+  [--] bottom_6_nav                 SSIM= 87.90  PixSim= 96.19
+  [OK] bottom_savas_trial           SSIM= 94.77  PixSim= 97.89
+  [OK] left_rail                    SSIM= 96.54  PixSim= 98.64
+OCAK    TAM EKRAN: SSIM=94.17  PixSim=98.15  MAE=4.71
+  [OK] top_left_player              SSIM= 93.27  PixSim= 97.87
+  [OK] top_right_resources          SSIM= 97.05  PixSim= 98.66
+  [OK] center_capital_and_labels    SSIM= 94.74  PixSim= 98.24
+  [--] bottom_chat                  SSIM= 88.29  PixSim= 97.13
+  [--] bottom_6_nav                 SSIM= 87.11  PixSim= 96.64
+  [OK] bottom_savas_trial           SSIM= 93.39  PixSim= 97.69
+  [OK] left_rail                    SSIM= 94.56  PixSim= 98.54

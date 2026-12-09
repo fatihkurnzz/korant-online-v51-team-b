@@ -7,7 +7,7 @@ for(const b of bases)for(const g of [0,1,2]){
  const base={b,g,p:M.minPlus(b)};const k=[M.itemBase(b).kind,M.gradeOf(b,g),M.maxPlusOf(base)].join(':');if(!reps.has(k))reps.set(k,base);
  for(let p=M.minPlus(b);p<=M.maxPlusOf(base);p++)for(const charm of [false,true])for(const ember of [false,true])for(const fog of [false,true]){const o=M.upOdds({...base,p},{charm,ember,fog});oddsCases++;ok(Math.abs(o.ok+o.stay+o.drop+o.brk-1)<1e-10);eq(o.brk,0);if(p<=5||charm)eq(o.drop,0);else if(p<M.maxPlusOf(base))eq(o.stay,0);}
 }
-eq(M.SAFE_PLUS,5);eq(M.GAME.maxLevel,65);eq(M.PREMIUM.map(x=>x.xp),[0,.1,.27,.47]);eq(M.PREMIUM.map(x=>x.akce),[0,.1,.2,.3]);eq(M.PREMIUM.map(x=>x.mine),[1,1.05,1.1,1.15]);
+eq(M.SAFE_PLUS,5);eq(M.GAME.maxLevel,65);eq(M.PREMIUM.map(x=>x.xp),[0,.13,.27,.47]);eq(M.PREMIUM.map(x=>x.akce),[0,.1,.2,.3]);eq(M.PREMIUM.map(x=>x.mine),[1,1.05,1.1,1.15]);
 const times={};for(let i=0;i<2400&&Object.keys(times).length<2;i++){let t=Date.UTC(2026,10,27)+i*3600000;times[M.fogNow(t)?'fog':'dry']=t;}eq(Object.keys(times).length,2);
 for(const base of reps.values())for(const faction of ['sancak','ocak'])for(const [weather,now] of Object.entries(times))for(let plus=M.minPlus(base.b);plus<=M.maxPlusOf(base);plus++)for(const charm of [false,true])for(const ember of [false,true]){
  const mk=()=>{const p=M.newPlayer({name:'Ors Test',faction,cls:'warrior'},now);p.lvl=65;p.tut.end='skip';p.akce=1e8;p.stones=[100,100,100];p.charms=10;p.embers=10;const it=M.addItem(p,base.b,base.g,{p:plus});return {p,it}};
