@@ -172,7 +172,7 @@ export function heroImg(cls, full = false, c2 = '', faction, w, cape, v = 0) {
   return `<img class="pt hero ${c2}" alt="${CLASSES[cls].name}" ${portraitAttrs(`h:${faction}:${cls}:${w.weapon}${w.glb ? '~' + w.glb : ''}${w.sglb ? '~' + w.sglb : ''}:${+!!w.shield}:${glow}:${full ? 'f' : 'b'}${(w.ap || 0) >= 7 ? `:A${w.ap}.${w.ag || 0}` : ''}${ck}`, v ? '' : `${cls}.${faction}${full ? ':f' : ''}`, { look: L.look, model: L.model, bg: faction, full, tid: cls })}>`; // glow: artılı silahın parıltısı (artı ve nadirlik) portrede de görünür
 }
 // Büyük illüstrasyon portresi (Kadro, kahraman ekranı, Meydan savunması): boydan, boyalı görünüm (portraits.js: paintArt).
-// Elle çizilmiş görsel eklemek için img/portraits.json'a "art.<sınıf>.<taraf>" anahtarıyla dosya yolu yazılır.
+// Elle çizilmiş görsel eklemek için PORTRE dizinine "art.<sınıf>.<taraf>" anahtarıyla dosya yolu yazılır.
 export function heroArt(id, c2 = '') {
   const cls = clsOf(S, id), w = weaponModel(S, id), cape = S.clan ? capeOf(S.clanTag) : null, v = S.heroes[id]?.v || 0;
   const L = unitLook({ cls, faction: S.faction, wm: w, cape, v }), ck = (cape ? `:c${cape.c}.${cape.a}.${cape.s}.${cape.l}` : '') + (v ? `:v${v}` : '');

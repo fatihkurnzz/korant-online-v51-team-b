@@ -127,4 +127,7 @@
 ["css/v33-karakter.css","html body .ks .ks-card","--ddg-115"],
 ["css/v33-karakter.css","html body .ks .ks-card.on","--ddg-116"],
 ["css/v33-karakter.css","html body .ks .ks-enter","--ddg-113"],
-["css/v33-karakter.css","html body .ks[data-race=\"ocak\"] .ks-enter","--ddg-114"]]
+["css/v33-karakter.css","html body .ks[data-race=\"ocak\"] .ks-enter","--ddg-114"],
+["css/p35-kit.css","html.p35[data-faction]","--ddg-117"],
+["css/p35-kit.css","html.p35[data-faction]","--ddg-118"],
+["css/b3-g1.css","html.v13.p35[data-faction=\"ocak\"][data-faction][data-faction] #win[data-scr=\"canta\"] .ivinfo button[data-a=\"bagGo\"][data-to=\"anvil\"]","--ddg-118"]]

@@ -1,7 +1,7 @@
 // 2B portreler. Her yaratık ve kahraman için görsel, oyunun kendi 3B modelinden üretilir: model ayrı bir
 // sahnede çizilir, kare bir resme kopyalanır ve önbelleğe alınır. Böylece portre ile savaştaki model hep aynıdır,
 // dışarıdan görsel dosyası ve lisans gerekmez.
-// Elle çizilmiş görsel eklemek için: dosyayı public/img/ altına koy ve img/portraits.json'a yaz
+// Elle çizilmiş görsel eklemek için: dosyayı img/ altına koy ve PORTRE dizinine (ikili-dizin.js) yaz
 //   { "yagmaci": "img/yagmaci.webp", "warrior.ocak": "img/savasci-ocak.webp" }  → o birim için çizim yerine dosya kullanılır.
 import { THREE, renderer, onUpdate, studioEnv, withStudioExposure, fpsCap } from './engine3d.js';
 import { Character, WormCharacter } from './models.js';
@@ -17,7 +17,7 @@ let overrides = {};
 
 // Elle eklenmiş görseller (isteğe bağlı)
 export async function loadPortraitOverrides() {
-  try { const r = await fetch('img/portraits.json', { cache: 'no-cache' }); if (r.ok) overrides = await r.json(); } catch { }
+  // V51 (09.12.2026): boş img/portraits.json ('{}') ve açılıştaki isteği kaldırıldı (yayın dosya bütçesi); elle görsel PORTRE dizininden gelir.
   // GPT Paket 3 (21 Kas): sınıf × halk çizimleri — "sınıf.halk" büst, "sınıf.halk:f" tam boy, "art.sınıf.halk" kadro
   // 2. tur (PERFORMANS.md): yayında her çizim ayrı .webp (img/ik/portre/, baytlar portre-png.js KAYNAĞIYLA aynı; dizin ikili-dizin.js) —
   // adres hemen yazılır, tarayıcı yalnız gösterilen portreyi indirir (eskiden 24 görselin hepsi, ~0,5 MB, karakter ekranından önce)
@@ -93,7 +93,7 @@ function draw(spec) {
 
 // ---- İllüstrasyon görünümü (Kadro ve kahraman ekranındaki büyük portreler) ----
 // 3B çizim 2B resme çevrilir: renkler kademelenir (cel boyama), kenarlar mürekkep çizgisiyle koyulaşır, kâğıt dokusu,
-// ırk renginde ışık huzmeleri ve kenar kararması eklenir. Elle çizilmiş görsel varsa portraits.json'daki "art.sınıf.taraf"
+// ırk renginde ışık huzmeleri ve kenar kararması eklenir. Elle çizilmiş görsel varsa PORTRE dizinindeki "art.sınıf.taraf"
 // anahtarı bu çizimin yerine geçer.
 const ART_TINT = { ocak: [255, 120, 60], sancak: [110, 170, 255] };
 function paintArt(c, w, h, bg) {

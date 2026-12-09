@@ -21,7 +21,7 @@ let manifest = { characters: {}, anims: {} };
 
 // ?test=xbot → three.js örneklerindeki Mixamo iskeletli Xbot ile boru hattını dene (sadece geliştirme için)
 const TEST = new URLSearchParams(location.search).get('test');
-const XBOT = 'models/test/Xbot.glb.js'; // pakete gömülü (dış CDN yok); base64 .glb.js modülü
+const XBOT = '_tasarim/test-model/Xbot.glb.js'; // V51 (09.12.2026): yayın dışına alındı (dosya bütçesi); yalnız kaynak ağacından sunulan geliştirme koşusunda bulunur
 
 const url = u => /^https?:/.test(u) || u.startsWith(BASE) ? u : BASE + u;
 
