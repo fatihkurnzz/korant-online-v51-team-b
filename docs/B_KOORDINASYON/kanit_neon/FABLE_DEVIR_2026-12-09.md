@@ -108,3 +108,36 @@ Yalnız team-b/batu-devam'a yaz; force-push/rebase/reset --hard yok.
 - **three.js tembel yükleme incelendi, yapılmadı:** ~25 modül (main.js, ui-hub.js dahil) statik kullanıyor; motor yeniden yapılandırması gerekir ve tek başına sıkıştırmasız ölçütü tutturmaz.
 - **§4.3 incelendi, kod değişmedi:** sıkıştırmasız ≤30 sn, pk-oyun/pk-stil bölünmeden tutmaz (ayrıntı `FAZ5_B4_PERFORMANS_RAPOR.md` Fable eki); brotli sunumu geçiyor.
 - Hâlâ açık: §4.1 (R29 kullanıcı kararı), §4.2 (canlı yapıt + sunum sıkıştırma ölçümü), §4.4 (ses manifesti), §4.6 (holdout).
+
+## 8. Nihai uygulama paketi sonrası güncel durum (09.12.2026, Fable) — P8 öncesi geliştirici teslimi
+
+**Ürün adayı:** `oyun-son` = commit `0705a07` (sonraki commit'ler yalnız belge/kanıt). Dal başı bu kaydın commit'i. `p8_ready:false`, `independent_acceptance:false`. P8–P10'a girilmedi.
+
+### Uygulananlar
+- Savaş menüsü 1×4 (Sefer/Keşif/Zindan/Meydan), Hızlı Av, Keşif, dört Sefer panoraması (25'er düğüm), kompakt Avantajlar, iki yeni başkent sahnesi, "Yeni Sunucu/Ares" etiketlerinin kaldırılması, TR/EN.
+  Doğrulama: 2 halk × 3 ölçü × TR/EN = 12/12 → `kanit_fable/v51k/dogrula.json`, `kanit_fable/v51k/ekran/`.
+- Paket: 498 oyun dosyası / Yapıt 511 dosya; Yapıt tarayıcı 7/7, manifest `e90c2d7b…`, 6 ZIP ≤ 30.000.000 bayt → `kanit_fable/v51k/yapit/`.
+- Tam süit (`calistir.sh tarayici`, `0ed3faf`): TÜMÜ GEÇTİ → `kanit_fable/v51k/suite_0ed3faf_ozet.txt`. Sonraki ürün değişiklikleri (A4 tablosu, kit isteği sorgusu) için
+  son kontroller 9/9 ve Yapıt 7/7 koşuldu; tam süit bu ikisinden sonra yeniden koşulmadı.
+- B4 (brotli sunum, 667×375, 4× CPU, yavaş 4G, 3 tekrar medyan): soğuk **26,3 sn** (≤30), sıcak **6,2 sn** (≤10) → `kanit_fable/v51k/b4/acilis_brotli.json`. Sıkıştırmasız sunum ölçülmedi (önceki şerh geçerli).
+
+### Ölçüm kapıları
+| Kapı | Durum | Kanıt |
+|---|---|---|
+| R29 (T3, 54 seviye) | PASS, mutlak ihlal 0 | `rev04_r2829/ek2/T3/` |
+| R28 (T3) | **FAIL — 1 ihlal** (Sv36 ilk hamle 55,009; bant [45; 55]) | aynı; kullanıcı kararı: yeni tur yok, kapı açık |
+| H1 Kapı 1 | GEÇTİ (0,3005 [0,2986; 0,3023]) | `kanit_fable/v51k/b2/h1/` |
+| XP 40/36/32/28 ±1 | **KALDI — kademe 1: 37,31** (neden: +120 enerji kararı × ölçüm politikası) | `…/b2/h1/SONUC.md`; kullanıcı kararı: açık bırakılır |
+| Ekonomi defteri 12 profil, 16 Normal rota | GEÇTİ | `…/b2/defter/` |
+| K1 Sv30/50/65, K2 | GEÇTİ (K2 en yüksek 1,496 / 1,50) | `…/b2/k1k2/` |
+Hepsi açık geliştirici ölçümüdür; kabul kanıtı değildir.
+
+### Açık kalanlar (P8'e taşınır)
+1. R28 Sv36 ilk hamle skoru; Sv34–40 aralığı sınıra yakın (54,7–54,9).
+2. XP kademe 1 (Bronz) 37,31 gün.
+3. Hızlı Av jetonunun onaylı kaynağı yok (`avTok` alanı var, veren sistem yok); bekleme yalnız Premium günlük 3 hakla kaldırılabilir.
+4. Keşif ödül payı 0,25 ölçülmedi; canlı kabul sayılmaz.
+5. Gizli holdout / bağımsız kabul BLOCKED (muhafız yok).
+6. Canlı özel Yapıt yayımlanmadı (yayın aracı bu oturumda 511 dosyalı paketi kabul etmedi); ZIP'ler üretildi, depoya konmadı.
+7. Ses manifesti: yayımlanan 91 sesten 90'ı manifestle eşleşiyor; tam yeniden üretim kaynak dizinleri olmadığı için yapılamadı.
+8. NI-3 içerik denetimi ve K3/K4a/K4d bu turda yenilenmedi.

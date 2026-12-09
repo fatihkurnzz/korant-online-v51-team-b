@@ -1418,11 +1418,14 @@
         "docs/B_KOORDINASYON/rev04_r2829/ek2/ON_KAYIT.md",
         "docs/B_KOORDINASYON/rev04_r2829/ek2/T3/sonuc.json",
         "docs/B_KOORDINASYON/kanit_fable/v51k/dogrula.json",
-        "docs/B_KOORDINASYON/kanit_fable/v51k/yapit/ozet_0705a07.txt"
+        "docs/B_KOORDINASYON/kanit_fable/v51k/yapit/ozet_0705a07.txt",
+        "docs/B_KOORDINASYON/kanit_fable/v51k/b2/SONUC.md",
+        "docs/B_KOORDINASYON/kanit_fable/v51k/b4/acilis_brotli.json",
+        "docs/B_KOORDINASYON/kanit_neon/FABLE_DEVIR_2026-12-09.md#8"
       ],
       "source_sha": "team-b/batu-devam 09cd995 (oyun-son = 0705a07)",
       "independent_acceptance": false,
-      "note": "Fable 09.12.2026: V51K ozellikler (1x4 menu, Hizli Av, Kesif, Sefer panoramalari, Avantajlar, baskent sahneleri) uygulandi, 12/12 akis dogrulamasi; tam suit gecti; Yapit 7/7, 6 ZIP <= 30 MB. R28/R29 T3 FAIL: R29 PASS ihlal 0, R28 1 ihlal (Sv36 ilk hamle 55,009); kullanici karariyla yeni tur yok, kapi ACIK. B2 olcum zinciri (H1 16x64 vb.) birlesik adayda kosuyor."
+      "note": "Fable 09.12.2026: V51K ozellikler (1x4 menu, Hizli Av, Kesif, Sefer panoramalari, Avantajlar, baskent sahneleri) uygulandi, 12/12 akis dogrulamasi; tam suit gecti; Yapit 7/7, 6 ZIP <= 30 MB. R28/R29 T3 FAIL: R29 PASS ihlal 0, R28 1 ihlal (Sv36 ilk hamle 55,009); kullanici karariyla yeni tur yok, kapi ACIK. B2 olcum zinciri (H1 16x64 vb.) birlesik adayda kosuyor. B2 zinciri: Kapi 1, defter, Normal rota, K1, K2 gecti; XP kademe 1 37,31 (acik, kullanici karari). B4 brotli soguk 26,3 / sicak 6,2 sn."
     }
   ],
   "activation_receipt": {
