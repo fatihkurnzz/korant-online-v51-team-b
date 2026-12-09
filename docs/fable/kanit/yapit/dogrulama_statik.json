@@ -1,19 +1,19 @@
 {
  "dosya": 511,
- "bayt": 145500220,
+ "bayt": 145503269,
  "MiB": 138.76,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "deeae02851bd943dfaead197e8d85918d860efe2dd2d2eda8a3b424f94b020e7",
+ "manifest_sha256": "6d799e25972655a8ad822880de877a1b155d4fb05991e84ee4e03cb626f2c608",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "24c6cdc",
-  "commit_tam": "24c6cdc5c7a47c544cbd41a39016bb694c3c2089",
-  "kaynak_sha256": "878b45eee3610990b2288febe6babfebba4d2150ec7efd12fbaa8a4a32c47de9",
-  "kaynak_kisa": "878b45eee361",
+  "commit": "5843249",
+  "commit_tam": "5843249cb216737fa47fed96568a1303e010261f",
+  "kaynak_sha256": "e4bd7830da930a448da0a2ad7c87b27882e73daeebd5d489da7db4830ef9d66e",
+  "kaynak_kisa": "e4bd7830da93",
   "kaynak_dosya": 498
  },
  "tur": {

@@ -94,3 +94,13 @@ Yalnız team-b/batu-devam'a yaz; force-push/rebase/reset --hard yok.
   - Neon V4 272.832 savaş ham kanıtı
 - REV04 eşikleri, KS1, cap=0,2, eşit bütçe, NT40 minimax, 1024 replay, H1 N=64, ≤511, ZIP ≤30.000.000 B değişmez.
 - Kamusal yayın, harcama, A/B ekibi birleşimi yok. `main`, `team-b/integration`, `team-b/gpt-koz-rev04`, Opus dalına yazılmaz.
+
+## 7. Fable güncellemesi (09.12.2026, devir sonrası)
+
+- **Yeni ürün adayı `f3c81a2`** (önceki `72eb36e` + yalnız arayüz/test koşucusu değişikliği; `oyun-son/shared/` ve denge girdileri değişmedi, T2 sonucu aynen geçerli).
+- **§4.5 dokunma alanları KAPANDI:** VS "Oto", Diyar Haritası iğneleri, Yetenek ağacı (667×375) ve sohbet şeridi/Karakter düğmesi (1280×720, 4:3). Tur 17: 12/12, JS hatası 0, 44 px ihlali 0 → [`b3/fable_dokunma/RAPOR.md`](./b3/fable_dokunma/RAPOR.md).
+- **Paket:** `js/pk-oyun-20f97fa9e8.js`, `css/pk-stil-6c19792b93.css`.
+- **Yapıt:** 511 dosya, statik GEÇTİ, tarayıcı 7/7, `manifest_sha256 6d799e25972655a8ad822880de877a1b155d4fb05991e84ee4e03cb626f2c608`; 6 ZIP SHA'ları [`yapit/SHA256SUMS.txt`](./yapit/SHA256SUMS.txt).
+- **Tam koşu (`5843249`):** 56 geçti, 1 kaldı (tarayıcı sunucu kipi). Neden ortam: test dosya deposunu doğrular, ortamdaki `DATABASE_URL` sunucuyu kalıcı PG'ye bağlıyordu (eski `663a67d`'de de aynı hata). `test/calistir.sh` bu teste `DATABASE_URL` geçirmeyecek şekilde düzeltildi; test tek başına RC=0. Tam koşu düzeltmeden sonra baştan tekrarlanmadı → [`b5/calistir_ozet_fable_5843249.txt`](./b5/calistir_ozet_fable_5843249.txt).
+- **Dokunulmadı:** 4 `sfx_ayak_*` (oyunda yürüme yok; birim testi bu durumu doğrular), feud/duel/pk müziği (yeni varlık gerekir).
+- Hâlâ açık: §4.1 (R29 kullanıcı kararı), §4.2 (canlı yapıt), §4.3 (sıkıştırmasız açılış), §4.4 (ses manifesti), §4.6 (holdout).
