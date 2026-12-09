@@ -137,3 +137,8 @@ Aday A3 (yerel katsayı yaması, `KIT_URUN=1` korunur): H3/H4 hedefli turlarınd
 - Defter: `rev04-T2-A3-78323f9` → `FAIL`, `resumable:false`. Hak kullanımı: hedefli 2/2, tam **2/2**. Aynı aday yeniden ölçülmez; şartlı kabul yok.
 - **Teşhis (yalnız bilgi, düzeltme değil):** Sv35 ve Sv60, A3 yamasının dokunmadığı seviyelerdir. Sv60'ta T1→T2 NT40 minimax profil seçimi değişti (standard4: yaran alt→default, nişancı alt→offense, bozan default→offense); ihlal bu seçim kararsızlığıyla birlikte ortaya çıktı. T1'in 6 ihlalinin seviyeleri (17/34/43/64/65) T2'de temiz.
 - Kanıt: `kanit/T2/` (108 ham gz + 108 proof, `HAM_SHA256SUMS`, `stderr_loglari.tar.xz`, `manifest.json`, `sonuc.json`, `analiz.json`, `kosu.log`).
+
+## 10. Ek2 dönemi ve T3 (09.12.2026, Fable)
+- Aday A4 (37 seviye; d/z/x/y yerel katsayılar). H5: 74/74 RC=0, dokunulan seviyelerde R28 0 / R29 0 mutlak ihlal.
+- **T3 (tam, 54 seviye, N=200, tohum R29 548008000 / R28 301008000): FAIL — R29 PASS (ihlal 0), R28 FAIL (1 ihlal: Sv36 `ilk_hamle_skor` 55,009, bant [45; 55]).**
+- Kullanıcı kararı: yeni tur yok; kapı açık raporlanır. Ayrıntı ve kanıt: `ek2/ON_KAYIT.md` §5–7, `ek2/H5/`, `ek2/T3/`, `ek2/OLCUM_DEFTERI_EK2.json`.

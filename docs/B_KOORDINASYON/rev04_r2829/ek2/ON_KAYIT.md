@@ -51,3 +51,9 @@ Bu kayıt o yanıtı şu sınırlı kapsamla uygular (kapsamı entegratör dar t
 - §3.5 gereği **duruldu**. Yeni tur açılmadı, aday değiştirilmedi, şartlı kabul yok. Yeni hak yalnız yeni kullanıcı kararıyla.
 - Ürün tablosu A4 olarak kalır (gerekçe: A3 ile R29'da 3 mutlak eşleme ihlali vardı; A4 ile R29 temiz, tek artık R28 makro ölçütünde bandın 0,009 puan dışında). Bu bir kabul değildir; R28/R29 kapısı **açık** raporlanır.
 - Kanıt: `T3/` (ham `*.json.gz` + `*.proof.json`, `HAM_SHA256SUMS`, `manifest.json`, `sonuc.json`, `analiz.json`, `stderr_loglari.tar.xz`), defter `OLCUM_DEFTERI_EK2.json`.
+
+## 7. Kullanıcı kararı (09.12.2026, T3 FAIL sonrası)
+Entegratörün sorusu: "R28'deki tek ihlal için yeni hedefli tur ve yeni tam doğrulama hakkı açılsın mı?" Entegratör önerisi: hayır (ihlal 0,009 puan / se 1,00;
+Sv34, 35, 40 da 54,7–54,9 ile sınıra yakın; tek seviye yaması yeni tam ölçümde komşu seviyede aynı riski taşır). Kullanıcı yanıtı: **"Böyle devam et"**.
+Sonuç: yeni tur açılmadı. R28/R29 kapısı **AÇIK** raporlanır (R29 PASS, R28 FAIL — Sv36 ilk hamle 55,009). Şartlı kabul yok. Sv34–40 ilk hamle avantajı
+P8 bulgularıyla birlikte P9'da ele alınacak aday iştir. Ürün tablosu A4.

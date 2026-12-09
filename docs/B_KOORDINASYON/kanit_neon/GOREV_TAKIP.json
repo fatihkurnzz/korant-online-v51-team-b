@@ -1410,6 +1410,19 @@
       "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
       "independent_acceptance": false,
       "note": "Faz 4-7 (Claude Opus 5.5) gelistirici kaniti: P7-A PG16 guvenlik 30/30 sunucu 8/8 yuk hata 0; B4 brotli soguk 25,4/sicak 5,8 sn GECTI (sikistirmasiz soguk 48,0 serh); B5 calistir.sh TUMU GECTI; ses manifest yeniden uretimi BLOCKED (dis kaynak dizini); yapit paritesi 7/7; canli Yapit BLOCKED. Takipte madde bazli tanim yok; faz kaniti. P8 bekliyor."
+    },
+    {
+      "id": 106,
+      "status": "GELISTIRICI_KANITLI_R28_ACIK_P8_BEKLIYOR",
+      "evidence": [
+        "docs/B_KOORDINASYON/rev04_r2829/ek2/ON_KAYIT.md",
+        "docs/B_KOORDINASYON/rev04_r2829/ek2/T3/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_fable/v51k/dogrula.json",
+        "docs/B_KOORDINASYON/kanit_fable/v51k/yapit/ozet_0705a07.txt"
+      ],
+      "source_sha": "team-b/batu-devam 09cd995 (oyun-son = 0705a07)",
+      "independent_acceptance": false,
+      "note": "Fable 09.12.2026: V51K ozellikler (1x4 menu, Hizli Av, Kesif, Sefer panoramalari, Avantajlar, baskent sahneleri) uygulandi, 12/12 akis dogrulamasi; tam suit gecti; Yapit 7/7, 6 ZIP <= 30 MB. R28/R29 T3 FAIL: R29 PASS ihlal 0, R28 1 ihlal (Sv36 ilk hamle 55,009); kullanici karariyla yeni tur yok, kapi ACIK. B2 olcum zinciri (H1 16x64 vb.) birlesik adayda kosuyor."
     }
   ],
   "activation_receipt": {
@@ -1465,5 +1478,6 @@
       "r29": 3,
       "esdegerlik": "12/12"
     }
-  }
+  },
+  "fable_pin": "09cd995 (urun oyun-son 0705a07; R28/R29 kapisi acik)"
 }
