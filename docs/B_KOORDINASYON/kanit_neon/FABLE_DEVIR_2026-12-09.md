@@ -1,0 +1,96 @@
+# Korant Online V51 — Fable Devir Dosyası (09.12.2026)
+
+**Devreden:** Claude Opus 5.5 (Antigravity/Neon devri sonrası teknik entegratör) · **Devralan:** Fable (nihai bütünleştirme, genel oyun kalitesi, yeni özellikler)
+**Depo / dal:** `fatihkurnzz/korant-online-v51-team-b` · `team-b/batu-devam` · ürün adayı `72eb36e` (son belge commit'i bu dosyanın commit'i)
+**Durum:** Geliştirici teslimi. `p8_ready:false`, `independent_acceptance:false`. P8–P10'a girilmedi.
+
+---
+
+## 1. Kopyala-yapıştır devir istemi
+
+```
+Korant Online V51 çalışmasını devral. Depo: fatihkurnzz/korant-online-v51-team-b, dal team-b/batu-devam
+(ürün adayı 72eb36e; daha yeni commit'ler yalnız belge). Google Drive kullanma; her şey GitHub'da.
+
+Önce oku (sırayla):
+1. docs/B_KOORDINASYON/kanit_neon/FABLE_DEVIR_2026-12-09.md   (bu devir dosyası)
+2. docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md
+3. docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md §9 (T2 sonucu)
+4. docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md (§3 açık engeller, §5 güncelleme)
+5. docs/B_KOORDINASYON/kanit_neon/GOREV_TAKIP.json, KALDIGIM_YER.md, KATKI_MATRISI.{json,md}
+6. CLAUDE.md, docs/B_KOORDINASYON/FABLE_DEVIR_BASLA.md, PROTOKOL.md
+
+Durum: B2 dışındaki teknik kapılar birleşik adayda geliştirici düzeyinde geçti (B5 calistir.sh tarayici
+57/57 RC=0, PG16 dahil; yapıt 511 dosya tarayıcı 7/7; B4 brotli soğuk 25,4 / sıcak 5,8 sn).
+R28/R29 REV04 T2 tamamlandı: R28 PASS, R29 FAIL (3 mutlak ihlal). REV04 hakları tükendi.
+
+Senin sorumluluğun: genel oyun kalitesi, yeni özellikler ve nihai bütünleştirme. Açık işler bu
+dosyanın §4'ünde. B2 R29 kapısı için REV03 §3 kullanıcı karar noktasını izle; eşik gevşetme, aynı
+adayı yeniden ölçme veya şartlı kabul yok. Korunan varlıklara (§6) dokunma. independent_acceptance ve
+p8_ready P8 öncesi true yapılmaz; gizli holdout tohumu geliştiriciye verilmez. Kamusal yayın ve harcama yok.
+Yalnız team-b/batu-devam'a yaz; force-push/rebase/reset --hard yok.
+```
+
+---
+
+## 2. Bu devrede yapılanlar (özet)
+
+| İş | Sonuç | Kanıt |
+|---|---|---|
+| Faz 2 B3 kapanış | Canlı Playwright 21/21, Tur17 12/12 (JS 0), Node 14/14 | `b3/FAZ2_URUN_DOGRULAMA_RAPOR.md` |
+| Erken/son Yapıt | 511 dosya; ortam betiği index'e gömüldü, `kimlik.json` yayın dışı; `tools/yapit/zipla.py` | `yapit/ERKEN_YAPIT_SERHLI_RAPOR.md`, `yapit/SHA256SUMS.txt` |
+| P7-A | PG16 güvenlik 30/30, sunucu 8/8, otorite 4/4, yük p95 78 ms hata 0, sunucu kipi 18/18 | `FAZ4_P7A_RAPOR.md`, `p7a/` |
+| B4 (boş VM) | Brotli soğuk 25,4 / sıcak 5,8 sn GEÇTİ; sıkıştırmasız soğuk 48,0 sn şerh | `FAZ5_B4_PERFORMANS_RAPOR.md`, `b4/` |
+| R28/R29 T2 | 59/108'den aynı tohum/adayla tamamlandı → **R28 PASS, R29 FAIL (3)** | `rev04_r2829/00_SONUC.md` §9, `rev04_r2829/kanit/T2/` |
+| Birleşim | Opus `9206c28` + GPT `f318e7e` → `KIT_URUN=1`, A3, KS1/REV04 araçları | `r2829_entegrasyon/ENTEGRASYON_RAPOR.md` |
+| T2 → birleşik aday | Ön kayıtlı 12 kayıt noktası bayt eşit (12/12) | `r2829_entegrasyon/esdegerlik.json` |
+| B5 (yeni aday) | `calistir.sh tarayici` 57/57 RC=0; yapıt 7/7, `manifest_sha256 deeae028…20e7` | `FAZ6_B5_RAPOR.md` §5 |
+
+(Yollar `docs/B_KOORDINASYON/kanit_neon/` altına göredir; `rev04_r2829/` → `docs/B_KOORDINASYON/rev04_r2829/`.)
+
+## 3. Sabit aday
+
+| Öğe | Değer |
+|---|---|
+| Ürün commit'i | `72eb36e` (`team-b/batu-devam`) |
+| Kit | `KIT_URUN=1` (07.12 Ö2 v1 dönüşü; v2 kodu replay izi için korunur) |
+| Denge | A3 `oyun-son/shared/meydan-denge.js` (16 satır, Opus katkısı) |
+| Paket | `js/pk-oyun-ff7f108248.js`, yayın 498/511 |
+| Yapıt | 511 dosya, `manifest_sha256 deeae02851bd943dfaead197e8d85918d860efe2dd2d2eda8a3b424f94b020e7`, 6 ZIP ≤ 27.998.621 B (VM'de; git'e konmaz — `node tools/yapit/uret.mjs && node tools/yapit/partiler.mjs && node tools/yapit/dogrula.mjs --tarayici && python3 -I tools/yapit/zipla.py`) |
+| Defter | `rev04_r2829/OLCUM_DEFTERI.json`: T1 FAIL, T2 FAIL; tam hak 2/2, hedefli 2/2 |
+
+## 4. Açık işler (Fable)
+
+1. **B2 R29 kapısı FAIL — kullanıcı karar noktası (REV03 §3).**
+   - İhlaller: Sv35 `yaran-nisanci/standard4` 80,125; Sv60 `yaran-bozan/standard4` 92,75; Sv60 `yaran-nisanci/standard4` 95,25.
+   - Teşhis notu: Sv35/Sv60 A3'ün dokunmadığı seviyeler. Sv60'ta T1→T2 NT40 minimax profil seçimi değişti (standard4: yaran alt→default, nişancı alt→offense, bozan default→offense). T1'in 6 ihlal seviyesi (17/34/43/64/65) T2'de temiz.
+   - Yeni geliştirme ya da ölçüm hakkı ancak açık kullanıcı kararıyla açılır. A3'ü geri almak gerekirse `rev04_r2829/ek/A3_oyun-son.patch` ters uygulanır (T1 durumu, 6 ihlal).
+2. **Canlı özel Yapıt (Madde 24–25) BLOCKED.** Bu oturumun yayın aracı, yazılmamış her dosyanın tek tek okunmasını istiyor (511 dosya, 139 MiB). Yetkili kişi `yapit/ERKEN_YAPIT_SERHLI_RAPOR.md` talimatıyla özel (kamusal değil) yayınlayıp canlı 7/7'yi tekrarlamalı.
+3. **B4 sunum kararı.** Sıkıştırmasız sunumda soğuk başkent 48,0 sn (9,03 MB / 200 kB/sn ≥ 45,2 sn). Artifact sıkıştırma yapmıyorsa başkente dek bayt ≤ ~5,5 MB'a inmeli.
+4. **Ses manifesti.** `bash test/ses/yeniden_uret.sh` manifest adımı Neon'un yerel dizinlerini (`/home/claude/korant_work/ses`, `/home/claude/korant_src/TUM/GIRDILER`) istiyor; git'te yok. Ses davranış testleri geçiyor.
+5. **UI kalitesi (Tur17, dokunulmadı).**
+   - 667×375'te 44 px altı dokunma alanları: Harita kapı etiketi 39×39, Yetenek kilitli düğüm "10"/"15" 45×39, VS "Oto" 44×40.
+   - 1280×720'de `s2-m-karakter` 41×81.
+   - Bağlantısız ayak sesi sfx'i 4 tane (`sfx_ayak_*`).
+   - feud/duel/pk kiplerinde V51 müziği yok.
+6. **Gizli holdout BLOCKED** (muhafız işi; geliştiriciye tohum verilmez).
+7. **P8 sırası:** B6-Ara → P7 sabit SHA → dört bağımsız P8 denetimi → P8-T → P9/P9-R → P9-D → P10. Geliştirici veya entegratör bağımsız kabul vermez.
+
+## 5. Ortam notları
+
+- `export NODE_PATH=/opt/korant-tools/node_modules:/opt/node22/lib/node_modules`
+- PG16: `export DATABASE_URL=$(bash test/sunucu/pg-hazirla.sh)` (port 55432, yalnız test).
+- Tam koşu: `bash test/calistir.sh tarayici` (~30 dk, sıralı). Kayıtlar `test/son-kosu/` (gitignore).
+- Paketli sayfada `ACT` global değildir. Eylem için `#hud` içine gizli `<button data-a=...>` ekleyip tıklayın. Ses durumu `window.DD_AUDIO.state()` (salt okunur gözlem kancası).
+- Uzun koşuları `setsid nohup` ile başlatın; konteyner yeniden başlayabilir. `kabul.py` kayıt noktasından sürdürülebilir.
+- `yapit_cikti/`, `yapit_paket/` gitignore'dadır.
+
+## 6. Korunanlar ve kurallar
+
+- Değiştirilmez:
+  - `oyun-son/audio/intro.{mp3,ogg}`, `oyun-son/audio/kizil-goz.{mp3,ogg}`
+  - `masters/audio/intro_ozgun_master_128k.mp3`, `oyun-son/fonts/OFL-SourceSerif4.txt`
+  - 42 özgün sahne (29 sahneler + 13 interiors)
+  - Neon V4 272.832 savaş ham kanıtı
+- REV04 eşikleri, KS1, cap=0,2, eşit bütçe, NT40 minimax, 1024 replay, H1 N=64, ≤511, ZIP ≤30.000.000 B değişmez.
+- Kamusal yayın, harcama, A/B ekibi birleşimi yok. `main`, `team-b/integration`, `team-b/gpt-koz-rev04`, Opus dalına yazılmaz.

@@ -1,5 +1,7 @@
 # Kaldığım Yer — Korant Online V51 (Neon → Claude Fable GitHub Devir Takibi)
 
+> **09.12.2026 — FABLE DEVRİ:** Tek giriş dosyası ve kopyala-yapıştır istem: [`FABLE_DEVIR_2026-12-09.md`](./FABLE_DEVIR_2026-12-09.md). Eski `CLAUDE_FABLE_DEVIR_PROMPTU.md` tarihsel.
+
 > **09.12.2026 — EN GÜNCEL (Claude Opus 5.5):** Opus REV04 devir paketi devralındı; **T2 tamamlandı: R28 PASS, R29 FAIL (3 mutlak ihlal)**. Opus `9206c28` + GPT `f318e7e` `team-b/batu-devam`'a birleşti (`72eb36e`, `KIT_URUN=1`); T2 kanıtı birleşik adaya 12/12 bayt eşdeğerlikle devralındı. REV04 hakları tükendi → B2 R29 kapısı kullanıcı kararında. Ayrıntı: [`r2829_entegrasyon/ENTEGRASYON_RAPOR.md`](./r2829_entegrasyon/ENTEGRASYON_RAPOR.md). Sıradaki aktör: **Fable**. `p8_ready:false`, `independent_acceptance:false`.
 
 > **08.12.2026 — EN GÜNCEL (Claude Opus 5.5): Faz 3–7 tamamlandı, P8 öncesi DURULDU.** Dondurma: [`FAZ7_B6_ARA_P7_DONDURMA.md`](./FAZ7_B6_ARA_P7_DONDURMA.md) (ürün `a5cd693`, oyun-son ağacı `5367f2c`, yapıt manifest `750e5024…`). P7-A PG16 GEÇTİ; B4 brotli 25,4/5,8 sn GEÇTİ (sıkıştırmasız soğuk şerh); B5 `calistir.sh tarayici` TÜMÜ GEÇTİ; yapıt 7/7. BLOCKED: canlı Yapıt (K1), B2 kabul (Opus T2 59/108), ses manifest yeniden üretimi (dış kaynak dizini), holdout. Sıradaki aktör: **Fable** (§3 açık engeller). `p8_ready:false`, `independent_acceptance:false`.
