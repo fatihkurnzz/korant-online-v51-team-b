@@ -95,8 +95,8 @@ try {
   const OY = path.join(DEPO, 'oyun-son'); const t = tara(OY, { girisler: ['index.html'] });
   const eksik = t.eksik.filter(e => !/^video\/bolum-\*\.mp4$/.test(e.ref));
   for (const e of eksik) hata(`EKSİK başvuru: ${e.kaynak} → ${e.ref}`);
-  const yayinSet = new Set(yayin); const uzAd = r => r.replace(/\.m4a$/, '.mp4').replace(/\.bin$/, '.wasm'); /* uret.mjs 5b uzantı uyarlaması */ const tasinmayan = t.dosyalar.filter(r => r !== 'sw.js' && !yayinSet.has(r) && !yayinSet.has(uzAd(r)));
-  for (const r of yayin) if (/\.(m4a|bin)$/.test(r)) hata('Yapıt sunucusunun sunmadığı uzantı: ' + r);
+  const yayinSet = new Set(yayin); const uzAd = r => r.replace(/^(audio\/.+)\.(ogg|m4a)$/, '$1.mp3').replace(/\.bin$/, '.webp'); /* uret.mjs 5b uzantı uyarlaması */ const tasinmayan = t.dosyalar.filter(r => r !== 'sw.js' && !yayinSet.has(r) && !yayinSet.has(uzAd(r)));
+  for (const r of yayin) if (/\.(m4a|bin|ogg|wasm)$/.test(r) || /^audio\/.+\.mp4$/.test(r)) hata('Yapıt sunucusunun sunmadığı / paylaşım incelemesinin kabul etmediği uzantı: ' + r);
   for (const r of tasinmayan) hata('ana yayın dosyası yapıtta yok: ' + r);
   const uzSet = new Set(t.dosyalar.map(uzAd)); const ekstra = yayin.filter(r => !t.dosyalar.includes(r) && !uzSet.has(r));
   B.basvuru = { ana_yayin_dosya: t.dosyalar.length, eksik: eksik.length, bilincli_istisna: t.eksik.length - eksik.length, yapitta_olmayan_ana_yayin_dosyasi: tasinmayan, yapita_ozgu: ekstra };

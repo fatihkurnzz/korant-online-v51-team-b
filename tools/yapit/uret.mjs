@@ -11,7 +11,7 @@
 //   3) Metin dosyalarındaki (html/js/css/json) kaynak URL'si sürüm sorguları `?v=<10 onaltılı>` atılır (yapıt query string'e güvenmez).
 //   İkili varlıklar (görsel/ses/model) yeniden kodlanmaz: aynı bayt kopyalanır.
 // Çıktı yeniden üretilebilir: aynı kaynak (aynı commit, aynı dosyalar) → bayt bayt aynı çıktı (tarih/saat gömülmez).
-import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process';
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { yayinDosyalari } from '../../test/statik/referans.mjs';
 import * as VERI from './ozellikler.mjs';
@@ -108,14 +108,28 @@ if (/<\/script/i.test(ortamMetin)) hata('ortam betiği satır içine gömülemez
 { const ih = fs.readFileSync(path.join(CIK, 'index.html'), 'utf8'); if (ih.split(ORTAM_YER).length !== 2) hata('index.html ortam yer tutucusu bulunamadı');
   yaz('index.html', ih.replace(ORTAM_YER, () => '<script data-yapit="ortam">' + ortamMetin + '</script>')); }
 
-// 5b) Uzantı uyarlaması (H-4; eski tools/yapit/uzanti_uyarla.py'nin yerine, manifestten ÖNCE): Yapıt sunucusu .m4a ve .bin sunmaz.
-//     *.m4a → *.mp4 (aynı AAC/MP4 kabı), *.bin → *.wasm (ikili görsel/efekt paketleri); içerik bayt bayt aynı, yalnız ad. Metin dosyalarındaki
-//     uzantı dizgeleri buna göre değişir. YAPIT_UZANTI=0 ile kapatılır (yalnız yerel karşılaştırma için).
-const uz = { m4a: 0, bin: 0, metin: 0 };
+// 5b) Uzantı/biçim uyarlaması (H-4; manifestten ÖNCE): Yapıt sunucusu .m4a/.bin sunmaz; herkese açık paylaşım incelemesi yalnız
+//     JPEG/PNG/GIF/WebP görsel, MP4/WebM video ve MP3/WAV ses kabul eder (09.12.2026: AAC'li .mp4 ses ve .ogg incelenemedi).
+//     Ses: her taban için TEK .mp3 (varsa özgün .mp3 aynen; yoksa .m4a/.ogg'den ffmpeg ile, 128 kb/s, bitexact) — .ogg/.m4a kopyaları
+//     yapıta girmez; kaynak dosyalar değişmez. Görsel/efekt paketleri (*.bin, WebP baytları art arda; ilk bayt RIFF…WEBP) → *.webp,
+//     içerik bayt bayt aynı. Metin dosyalarında ".ogg"/".m4a"/".mp4" ses uzantı dizgeleri ".mp3", ".bin" → ".webp".
+//     YAPIT_UZANTI=0 ile kapatılır (yalnız yerel karşılaştırma için).
+const uz = { ses_mp3: 0, ses_atilan: 0, bin: 0, metin: 0 };
 if (process.env.YAPIT_UZANTI !== '0') {
   const hepsi = []; const gez2 = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez2(r); else hepsi.push(r); } }; gez2('');
-  for (const r of hepsi) { const m = /\.(m4a|bin)$/.exec(r); if (!m) continue; fs.renameSync(path.join(CIK, r), path.join(CIK, r.replace(/\.(m4a|bin)$/, m[1] === 'm4a' ? '.mp4' : '.wasm'))); uz[m[1]]++; }
-  for (const r of hepsi) { if (!/\.(js|html|css|json)$/.test(r) || /^parti_\d+\.json$/.test(r)) continue; const d = path.join(CIK, r), a = fs.readFileSync(d, 'utf8'); const b = a.replace(/\.m4a\b/g, '.mp4').replace(/\.bin(?=["'`?\\)])/g, '.wasm'); if (a !== b) { fs.writeFileSync(d, b); uz.metin++; } }
+  const kok = {}; for (const r of hepsi) { const m = /^(audio\/.+)\.(mp3|ogg|m4a)$/.exec(r); if (m) (kok[m[1]] ||= {})[m[2]] = r; }
+  for (const [k, v] of Object.entries(kok).sort()) {
+    if (!v.mp3) { const kay = path.join(CIK, v.ogg || v.m4a), hed = path.join(CIK, k + '.mp3');
+      const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', kay, '-map', '0:a:0', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-c:a', 'libmp3lame', '-b:a', '128k', hed], { stdio: ['ignore', 'inherit', 'inherit'] });
+      if (r.status !== 0 || !fs.existsSync(hed)) hata('ffmpeg mp3 dönüşümü başarısız: ' + k); uz.ses_mp3++; }
+    for (const u of ['ogg', 'm4a']) if (v[u]) { fs.unlinkSync(path.join(CIK, v[u])); uz.ses_atilan++; }
+  }
+  for (const r of hepsi) { if (!/\.bin$/.test(r)) continue; const d = path.join(CIK, r), b = fs.readFileSync(d);
+    if (b.toString('latin1', 0, 4) !== 'RIFF' || b.toString('latin1', 8, 12) !== 'WEBP') hata('WebP ile başlamayan ikili paket: ' + r);
+    const y = d.replace(/\.bin$/, '.webp'); if (fs.existsSync(y)) hata('ad çakışması: ' + y); fs.renameSync(d, y); uz.bin++; }
+  for (const r of hepsi) { if (!/\.(js|html|css|json)$/.test(r) || /^parti_\d+\.json$/.test(r) || !fs.existsSync(path.join(CIK, r))) continue; const d = path.join(CIK, r), a = fs.readFileSync(d, 'utf8');
+    const b = a.replace(/(["'`])\.(ogg|m4a|mp4)\1/g, '$1.mp3$1').replace(/(audio\/[^"'`\s]*?)\.(ogg|m4a)\b/g, '$1.mp3').replace(/\.m4a\b/g, '.mp3').replace(/\.bin(?=["'`?\\)])/g, '.webp');
+    if (a !== b) { fs.writeFileSync(d, b); uz.metin++; } }
 }
 
 // 6) Kimlik + manifest (manifest kendisini içermez; kimlik.json yerel işaretçidir, manifestte ve yayında yok)
