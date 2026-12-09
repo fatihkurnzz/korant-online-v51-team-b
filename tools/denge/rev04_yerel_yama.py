@@ -5,6 +5,7 @@ YAMA biçimi (değerler ln birimi; MEYDAN_UZMAN.lim, xlim, MEYDAN_KURULUM.cap/ww
   "y": [[seviye, uzmanlık, ΔyStandart, ΔyNadir]]          → MEYDAN_UZMAN.S[seviye][0|1][uzmanlık] += Δ
   "x": [[seviye, "a-b", ΔxStandart, ΔxNadir]]             → MEYDAN_UZMAN.S[seviye][4][0|1][PAIRS(a,b)] += Δ (sert karşı-üstünlük freni)
   "d": [[seviye, profil(1=alt,2=offense), uzmanlık, dStandart, dNadir]] → MEYDAN_KURULUM.K[seviye].d[profil-1][0|1][uzmanlık] = d (≤ 0)
+  "z": [[seviye, profil(1=alt,2=offense), uzmanlık, rakip, zStandart, zNadir]] → MEYDAN_KURULUM.K[seviye].z[profil-1][0|1][uzmanlık*8+rakip] = z (≤ 0; kurulum × rakip uzmanlığı karşı-freni, 09.12.2026 ek2)
 """
 import json, re, sys
 P = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran']
@@ -33,6 +34,11 @@ for L, pf, p, vS, vR in yama.get('d', []):
     assert vS <= 0 and vR <= 0 and vS >= -0.2 and vR >= -0.2, 'fren yalnız aşağı ve cap içinde'
     def f(row, pf=pf, p=p, vS=vS, vR=vR):
         i = P.index(p); row['d'][pf - 1][0][i] = vS; row['d'][pf - 1][1][i] = vR; return row
+    Kb = satir_degis(Kb, L, f)
+for L, pf, p, o, vS, vR in yama.get('z', []):
+    assert vS <= 0 and vR <= 0 and vS >= -0.2 and vR >= -0.2, 'karşı-fren yalnız aşağı ve cap içinde'
+    def f(row, pf=pf, p=p, o=o, vS=vS, vR=vR):
+        i = P.index(p) * 8 + P.index(o); row['z'][pf - 1][0][i] = vS; row['z'][pf - 1][1][i] = vR; return row
     Kb = satir_degis(Kb, L, f)
 s = s[:a] + Kb + s[b:]
 open(hedef, 'w').write(s); print('yama uygulandı:', {k: len(v) for k, v in yama.items()})

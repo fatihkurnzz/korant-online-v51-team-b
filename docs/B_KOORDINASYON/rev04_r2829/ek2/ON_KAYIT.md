@@ -26,3 +26,10 @@ Bu kayıt o yanıtı şu sınırlı kapsamla uygular (kapsamı entegratör dar t
 3. H5'te dokunulan seviyelerde mutlak ihlal varsa: düzeltme yalnız H5 ham hücrelerinden aynı kaldıraç kuralıyla (A5); H6 tohumları **R29 548007000, R28 301007000**, yalnız A5'in değiştirdiği seviyeler.
 4. T3 tohumları **R29 548008000, R28 301008000** (şimdi sabitlendi). T3 yalnız son hedefli turda dokunulan seviyelerde mutlak ihlal 0 olan adayla koşulur; aksi hâlde koşulmaz ve sonuç FAIL bildirilir.
 5. T3 FAIL ise durulur; yeni hak yalnız yeni kullanıcı kararıyla.
+
+## 4. Aday A4 (H5 koşulmadan önce donduruldu)
+- Yama: `A4_yama.json`, SHA-256 `089feda5fc28bba4b17f83974a7213552255863218633d3cad173ec13fecc213`; uygulayıcı `tools/denge/rev04_yerel_yama.py` (z desteği eklendi; d, z ∈ [−0,2; 0]).
+- Kapsam: 37 seviye (12–15, 17, 20, 21, 24, 25, 27, 28, 30, 32, 34–37, 39, 40, 43–50, 52, 54, 55, 59–65), 59 tablo satırı; 45 d, 48 z, 36 x, 8 y girdisi. Diğer 17 seviyenin satırları bayt düzeyinde aynı. cap 0,2 / ww 0 / lim 0,6 / xlim 0,8 değişmedi.
+- Çözücü çıktısına elle eklenen R28 kenar payları (öngörücünün R28 riski gösterdiği hücreler): x Sv15 yaran–alaz std −0,023; x Sv64 alaz–boran std +0,018; x Sv55 nişancı–bozan std çözücü değeri −0,075 → −0,035 (R28 hücresini 26'ya itiyordu); y Sv35 boran +0,012; y Sv36 boran +0,010.
+- Öngörü (ölçüm değil): `predict.mjs` T2 hücrelerinde R28 0 / R29 0 mutlak ihlal; `mc.mjs` (bağımsız rastgele tohum, 400 örnek) beklenen ihlalli seviye 0,62 (taban 5,3) → R29 için P(PASS) ≈ %54; R28 için risk toplamı ≈ 0,36.
+- **H5 seviyeleri:** A4'ün değiştirdiği 37 seviyenin tamamı, R28 + R29 (74 koşu), yalıtılmış kopya (yalnız `shared/meydan-denge.js` farklı).
