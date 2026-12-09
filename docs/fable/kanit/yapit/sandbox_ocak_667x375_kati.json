@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Korant Online Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 93 · 490443e · SHA-256 69a9c2f6a860 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 1d6124f · SHA-256 d59a1c0ddac0 · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": true
     }
    },
-   "kayit": 30582
+   "kayit": 31057
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "37e408e245777f34f6d4d456d48d9a507dbc83033b765e9c9361e294844e273e · 511 dosya · 139.3 MiB",
+   "manifest": "e90c2d7b45e45ff375a31d01d8570353c602d94eb72e7e6f23e05bf1e683de85 · 511 dosya · 139.3 MiB",
    "depo": "bellek"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 10.9,
+   "sure_sn": 13.9,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,7 +126,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 41.1,
+   "sure_sn": 62.3,
    "zafer": false,
    "once": {
     "lvl": 15,
@@ -151,7 +151,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.ogg",
-     "t": 14.75,
+     "t": 14.82,
      "paused": false
     }
    ],
@@ -159,6 +159,7 @@
     "ui.tap",
     "ui.tap",
     "ui.toast",
+    "ui.tap",
     "anvil.strike",
     "ui.toast",
     "ui.levelup",
@@ -177,7 +178,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.ogg",
-     "t": 3.34,
+     "t": 3.19,
      "paused": false
     }
    ],
@@ -194,12 +195,12 @@
     "swing.sword",
     "hit.sword",
     "mob.death",
-    "bt.wave",
     "bt.special",
     "mob.attack",
     "hit.dagger",
-    "bt.crit",
     "hero.hit",
+    "bt.wave",
+    "bt.crit",
     "ui.ach",
     "bt.victory"
    ],
@@ -212,7 +213,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · 490443e · SHA-256 69a9c2f6a860 · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 1d6124f · SHA-256 d59a1c0ddac0 · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -222,16 +223,12 @@
   "meydanNot": "Local mode: Arena opponents are AI players; rating is kept on this device."
  },
  "hata": {
-  "konsol": [
-   "Failed to load resource: the server responded with a status of 404 (Not Found)"
-  ],
+  "konsol": [],
   "js": [],
   "csp": [],
   "ag": [],
   "dis": [],
-  "http": [
-   "404 /k/a/b/img/v51k/kit.wasm?v=aa6fc28500"
-  ]
+  "http": []
  },
  "kesilen_ses_akisi": 0,
  "ekran": [
@@ -239,13 +236,11 @@
   "ocak_667x375_kati_07_pve_sonuc.jpg"
  ],
  "sunucu": {
-  "istek": 126,
-  "durum404": [
-   "404 /k/a/b/img/v51k/kit.wasm?v=aa6fc28500"
-  ],
-  "sorgu": 1,
+  "istek": 125,
+  "durum404": [],
+  "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 112,
- "gecti": false
+ "sure_sn": 145.4,
+ "gecti": true
 }

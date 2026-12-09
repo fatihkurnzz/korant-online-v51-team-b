@@ -4,7 +4,7 @@
  "kip": "normal",
  "mobil": true,
  "adim": {
-  "acilis": 3.3,
+  "acilis": 3.5,
   "ortam": {
    "ortam": "yapit",
    "local": true,
@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Korant Online Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 93 · 490443e · SHA-256 69a9c2f6a860 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 1d6124f · SHA-256 d59a1c0ddac0 · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": false
     }
    },
-   "kayit": 30798
+   "kayit": 30164
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "37e408e245777f34f6d4d456d48d9a507dbc83033b765e9c9361e294844e273e · 511 dosya · 139.3 MiB",
+   "manifest": "e90c2d7b45e45ff375a31d01d8570353c602d94eb72e7e6f23e05bf1e683de85 · 511 dosya · 139.3 MiB",
    "depo": "kalici"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 10.9,
+   "sure_sn": 16.3,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,8 +126,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 33.9,
-   "zafer": true,
+   "sure_sn": 33,
+   "zafer": false,
    "once": {
     "lvl": 15,
     "akce": 1626,
@@ -139,8 +139,8 @@
     "lvl": 15,
     "akce": 1626,
     "battles": 2,
-    "rating": 1003,
-    "san": 30
+    "rating": 1000,
+    "san": 8
    }
   }
  },
@@ -151,7 +151,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m01_elentha_baskent.ogg",
-     "t": 14.73,
+     "t": 14.94,
      "paused": false
     }
    ],
@@ -159,6 +159,7 @@
     "ui.tap",
     "ui.tap",
     "ui.toast",
+    "ui.tap",
     "anvil.strike",
     "ui.toast",
     "ui.levelup",
@@ -177,7 +178,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.ogg",
-     "t": 3.38,
+     "t": 2.93,
      "paused": false
     }
    ],
@@ -199,7 +200,6 @@
     "mob.attack",
     "hit.dagger",
     "hero.hit",
-    "bt.crit",
     "ui.ach",
     "bt.victory"
    ],
@@ -212,7 +212,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · 490443e · SHA-256 69a9c2f6a860 · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 1d6124f · SHA-256 d59a1c0ddac0 · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -222,30 +222,24 @@
   "meydanNot": "Local mode: Arena opponents are AI players; rating is kept on this device."
  },
  "hata": {
-  "konsol": [
-   "Failed to load resource: the server responded with a status of 404 (Not Found)"
-  ],
+  "konsol": [],
   "js": [],
   "csp": [],
   "ag": [],
   "dis": [],
-  "http": [
-   "404 /a/b/img/v51k/kit.wasm?v=aa6fc28500"
-  ]
+  "http": []
  },
- "kesilen_ses_akisi": 1,
+ "kesilen_ses_akisi": 0,
  "ekran": [
   "sancak_390x844_normal_03_baskent.jpg",
   "sancak_390x844_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 120,
-  "durum404": [
-   "404 /a/b/img/v51k/kit.wasm?v=aa6fc28500"
-  ],
-  "sorgu": 1,
+  "istek": 114,
+  "durum404": [],
+  "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 104.1,
- "gecti": false
+ "sure_sn": 120.4,
+ "gecti": true
 }

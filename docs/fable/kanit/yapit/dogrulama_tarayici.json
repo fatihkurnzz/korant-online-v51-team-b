@@ -2,131 +2,131 @@
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "490443e",
-  "commit_tam": "490443e82661208c08c7614042dd84ecdbc9b2cb",
-  "kaynak_sha256": "69a9c2f6a860e22d01453fa431f2e14db7c4862c5ac7cd60cd0c387c60090cc1",
-  "kaynak_kisa": "69a9c2f6a860",
+  "commit": "1d6124f",
+  "commit_tam": "1d6124fb1260f13cff908b75d0ee06b4d54970c3",
+  "kaynak_sha256": "d59a1c0ddac0457ba91bc8b83415aa9871a5da38b3a062cd65217aecbd71db07",
+  "kaynak_kisa": "d59a1c0ddac0",
   "kaynak_dosya": 498
  },
- "manifest_sha256": "37e408e245777f34f6d4d456d48d9a507dbc83033b765e9c9361e294844e273e",
+ "manifest_sha256": "e90c2d7b45e45ff375a31d01d8570353c602d94eb72e7e6f23e05bf1e683de85",
  "sonuc": [
   {
    "race": "sancak",
    "boyut": "1280x800",
    "kip": "normal",
-   "gecti": false,
-   "sure_sn": 148.7,
+   "gecti": true,
+   "sure_sn": 129.7,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   },
   {
    "race": "ocak",
    "boyut": "1280x800",
    "kip": "normal",
-   "gecti": false,
-   "sure_sn": 120.9,
+   "gecti": true,
+   "sure_sn": 170.5,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   },
   {
    "race": "sancak",
    "boyut": "667x375",
    "kip": "normal",
-   "gecti": false,
-   "sure_sn": 101,
+   "gecti": true,
+   "sure_sn": 113.9,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   },
   {
    "race": "ocak",
    "boyut": "667x375",
    "kip": "normal",
-   "gecti": false,
-   "sure_sn": 106.4,
+   "gecti": true,
+   "sure_sn": 109,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   },
   {
    "race": "sancak",
    "boyut": "390x844",
    "kip": "normal",
-   "gecti": false,
-   "sure_sn": 104.1,
+   "gecti": true,
+   "sure_sn": 120.4,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   },
   {
    "race": "ocak",
    "boyut": "390x844",
    "kip": "normal",
-   "gecti": false,
-   "sure_sn": 98.1,
+   "gecti": true,
+   "sure_sn": 120.1,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   },
   {
    "race": "ocak",
    "boyut": "667x375",
    "kip": "kati",
-   "gecti": false,
-   "sure_sn": 112,
+   "gecti": true,
+   "sure_sn": 145.4,
    "pve": true,
    "meydan": true,
    "hata": {
-    "konsol": 1,
+    "konsol": 0,
     "js": 0,
     "csp": 0,
     "ag": 0,
     "dis": 0,
-    "http": 1
+    "http": 0
    }
   }
  ]
