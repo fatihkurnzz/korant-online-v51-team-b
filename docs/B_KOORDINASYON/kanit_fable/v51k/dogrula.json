@@ -1,0 +1,58 @@
+{
+ "tarih": "2026-12-09T11:24:59.925Z",
+ "sayfa": "index.html",
+ "kosu": 12,
+ "temiz": 12,
+ "hatalar": [],
+ "rapor": [
+  {
+   "ad": "sancak_880x406_tr",
+   "bulgu": []
+  },
+  {
+   "ad": "sancak_880x406_en",
+   "bulgu": []
+  },
+  {
+   "ad": "sancak_667x375_tr",
+   "bulgu": []
+  },
+  {
+   "ad": "sancak_667x375_en",
+   "bulgu": []
+  },
+  {
+   "ad": "sancak_412x915_tr",
+   "bulgu": []
+  },
+  {
+   "ad": "sancak_412x915_en",
+   "bulgu": []
+  },
+  {
+   "ad": "ocak_880x406_tr",
+   "bulgu": []
+  },
+  {
+   "ad": "ocak_880x406_en",
+   "bulgu": []
+  },
+  {
+   "ad": "ocak_667x375_tr",
+   "bulgu": []
+  },
+  {
+   "ad": "ocak_667x375_en",
+   "bulgu": []
+  },
+  {
+   "ad": "ocak_412x915_tr",
+   "bulgu": []
+  },
+  {
+   "ad": "ocak_412x915_en",
+   "bulgu": []
+  }
+ ],
+ "not": "Geliştirici ölçümü; bağımsız kabul değildir (independent_acceptance=false)."
+}
