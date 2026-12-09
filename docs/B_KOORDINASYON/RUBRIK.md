@@ -1,5 +1,7 @@
 # B3 ortak rubrik — çekirdek kapısında dondur
 
+> **09.12.2026 — Tek güncel denetim uygulama planı:** [Nihai bağımsız denetim ve teslim planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) dört danışmanlık görüşünün tamamını ve son kullanıcı kararlarını birleştirir. Tüm P/B aşamaları, bütün ekran ve işlevler, her önem derecesindeki gerçek kusur değerlendirilir. Ana görev odakları kapsam sınırı değildir. Aktif dört denetçi Astra/Codex düşük, Opus orta, Neon/Antigravity, GPT 6.2; DeepSeek ikinci görüş, Grok 4.7 Uzman son kritik danışman. Her ekran ≥90/100; iki halk ana ekranı ve her HUD bileşeni ayrı %90 SSIM hedefi; B4 soğuk ≤30 sn/sıcak ≤10 sn. R28 kullanıcı istisnası, ham ölçümler, özgün teknik sözleşmeler, ayrı holdout ve yetki sınırları korunur. Aşağıdaki farklı tarihsel hükümler yeni görev veya daha düşük eşik oluşturmaz. Bu kayıt bağımsız kabul veya P8 başlangıcı değildir.
+
 > **09.12.2026 — Güncel kullanıcı kararı:** Her ekran için asgari 90/100; eski 85/100 ifadeleri tarihsel. Ağırlıklar, teknik retler ve ham eski puanlar korunur. İki halk ana ekranı ve her HUD bileşeni ayrı %90 SSIM hedefi, ayrı metrik olarak ölçülür.
 
 > **08.12.2026 — REV04 yürürlük kaydı.** [REV04 kararı](B2_KARAR_REV04_KABUL.md) ve [özgün onaylı tam metin](KORANT_ONLINE_V51_NIHAI_PLAN_VE_KABUL_REV04_SON.md) eski yetki atıflarına üstün gelir. B3 108 ekran, ekran başına ≥85, hedef 90, zorunlu ret 0, 44px ve görsel ölçütler aynen korunur. Batu'nun mevcut işi grafik + açık iş kaydı + özel şerhli B6-Ara Yapıt; Opus kapalı. Bu not rubrik puanlamasını değiştirmez.
