@@ -10,12 +10,12 @@ import { tavernBuff } from '../shared/han.js';
 import { zaferBuffActive, ZAFER } from '../shared/zafer.js';
 import { KESIF, KESIF_KEYS, kesifActive, kesifDone, HAV, havCd, havFreeLeft } from '../shared/kesif.js';
 import { kesifReward, havTarget } from '../shared/kesifops.js';
-import { KIT, KIT_SURUM, ATLAS } from './v51k-kit-dizin.js';
+import { KIT, ATLAS } from './v51k-kit-dizin.js';
 
 // ---------- Kit (tek ikili paket → blob URL → CSS değişkenleri) ----------
 let kitIs = null;
 export function kitYukle() {
-  return kitIs ||= fetch(`img/v51k/kit.bin?v=${KIT_SURUM}`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('kit')))).then(buf => {
+  return kitIs ||= fetch('img/v51k/kit.bin').then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('kit')))).then(buf => {
     const st = document.documentElement.style;
     for (const [k, [o, n]] of Object.entries(KIT)) st.setProperty(`--k-${k}`, `url(${URL.createObjectURL(new Blob([buf.slice(o, o + n)], { type: 'image/webp' }))})`);
     document.documentElement.classList.add('v51k');

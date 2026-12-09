@@ -33,3 +33,13 @@ Bu kayıt o yanıtı şu sınırlı kapsamla uygular (kapsamı entegratör dar t
 - Çözücü çıktısına elle eklenen R28 kenar payları (öngörücünün R28 riski gösterdiği hücreler): x Sv15 yaran–alaz std −0,023; x Sv64 alaz–boran std +0,018; x Sv55 nişancı–bozan std çözücü değeri −0,075 → −0,035 (R28 hücresini 26'ya itiyordu); y Sv35 boran +0,012; y Sv36 boran +0,010.
 - Öngörü (ölçüm değil): `predict.mjs` T2 hücrelerinde R28 0 / R29 0 mutlak ihlal; `mc.mjs` (bağımsız rastgele tohum, 400 örnek) beklenen ihlalli seviye 0,62 (taban 5,3) → R29 için P(PASS) ≈ %54; R28 için risk toplamı ≈ 0,36.
 - **H5 seviyeleri:** A4'ün değiştirdiği 37 seviyenin tamamı, R28 + R29 (74 koşu), yalıtılmış kopya (yalnız `shared/meydan-denge.js` farklı).
+
+## 5. H5 sonucu ve T3 kararı (09.12.2026; T3 koşulmadan önce yazıldı)
+- H5: 74/74 koşu RC=0 (37 seviye × R28+R29, N=200, tohum 548006000 / 301006000). Ham: `H5/*.json.gz`, `H5/HAM_SHA256SUMS`, `H5/degerlendirme.txt`.
+- Dokunulan 37 seviyede **R28 mutlak ihlal 0, R29 mutlak ihlal 0**. T2'nin dokunulmayan 17 seviyesiyle birleşik tanı görünümü R28 PASS / R29 PASS (tanı; kabul değildir).
+- §3.3 gereği A5/H6 açılmadı (H6 hakkı kullanılmadı). §3.4 gereği T3 adayı **A4**'tür; değer değişmedi.
+- A4 ürüne uygulandı: yalnız `oyun-son/shared/meydan-denge.js` (59 satır); sonuç dosyası H5'te ölçülen yalıtılmış kopyayla bayt düzeyinde aynıdır (`cmp`).
+  H5 kopyası Keşif/Hızlı Av birleşmesinden önce alınmıştı (shared/game, modes, state, world, coop, kesif* farklı); T3 birleşik ürün ağacında koşulur, belirleyici olan odur.
+- T3 defteri: `OLCUM_DEFTERI_EK2.json` (bu yetki dönemine ait ayrı defter; ilk defterdeki T1/T2 kayıtları değişmez, KS1 tanımı ve `kabul.py` değişmez).
+  Aday kimliği `rev04-T3-A4-<commit>`, tohumlar R29 548008000 / R28 301008000, `--protocol both`, 54 seviye, N=200, NT=40.
+- T3 FAIL ise durulur (§3.5); A4 ürün tablosunda kalır mı kararı ham sonuca göre ayrıca kaydedilir, şartlı kabul yoktur.

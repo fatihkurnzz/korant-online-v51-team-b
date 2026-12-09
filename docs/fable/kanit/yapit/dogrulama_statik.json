@@ -1,24 +1,24 @@
 {
  "dosya": 511,
- "bayt": 145503269,
- "MiB": 138.76,
+ "bayt": 146053611,
+ "MiB": 139.29,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "6d799e25972655a8ad822880de877a1b155d4fb05991e84ee4e03cb626f2c608",
+ "manifest_sha256": "37e408e245777f34f6d4d456d48d9a507dbc83033b765e9c9361e294844e273e",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "5843249",
-  "commit_tam": "5843249cb216737fa47fed96568a1303e010261f",
-  "kaynak_sha256": "e4bd7830da930a448da0a2ad7c87b27882e73daeebd5d489da7db4830ef9d66e",
-  "kaynak_kisa": "e4bd7830da93",
+  "commit": "490443e",
+  "commit_tam": "490443e82661208c08c7614042dd84ecdbc9b2cb",
+  "kaynak_sha256": "69a9c2f6a860e22d01453fa431f2e14db7c4862c5ac7cd60cd0c387c60090cc1",
+  "kaynak_kisa": "69a9c2f6a860",
   "kaynak_dosya": 498
  },
  "tur": {
   "json": {
-   "dosya": 5,
+   "dosya": 4,
    "MiB": 4.9
   },
   "mp3": {
@@ -39,7 +39,7 @@
   },
   "css": {
    "dosya": 3,
-   "MiB": 2.85
+   "MiB": 2.87
   },
   "woff2": {
    "dosya": 10,
@@ -50,12 +50,12 @@
    "MiB": 0.21
   },
   "wasm": {
-   "dosya": 32,
-   "MiB": 11.8
+   "dosya": 33,
+   "MiB": 12.04
   },
   "webp": {
-   "dosya": 271,
-   "MiB": 19.23
+   "dosya": 272,
+   "MiB": 23.48
   },
   "jpg": {
    "dosya": 1,
@@ -66,8 +66,8 @@
    "MiB": 0.05
   },
   "js": {
-   "dosya": 80,
-   "MiB": 51.07
+   "dosya": 79,
+   "MiB": 47.1
   }
  },
  "ses": {
@@ -80,25 +80,25 @@
   {
    "parti": "parti_1.json",
    "dosya": 250,
-   "MiB": 58.14
+   "MiB": 58.17
   },
   {
    "parti": "parti_2.json",
    "dosya": 208,
-   "MiB": 57.81
+   "MiB": 59.75
   },
   {
    "parti": "parti_3.json",
    "dosya": 53,
-   "MiB": 22.81
+   "MiB": 21.37
   }
  ],
  "import_haritasi": {
-  "giris": 235,
+  "giris": 239,
   "eksik": 0
  },
  "metin": {
-  "dosya": 89,
+  "dosya": 87,
   "surum_sorgusu": 0,
   "kok_mutlak": 0,
   "dis_adres": 0,
@@ -128,7 +128,7 @@
   ]
  },
  "gizli": {
-  "taranan_metin": 92,
+  "taranan_metin": 90,
   "desen": [
    "özel anahtar",
    "AWS anahtarı",
