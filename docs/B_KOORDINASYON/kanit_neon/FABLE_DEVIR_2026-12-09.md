@@ -1,5 +1,7 @@
 # Korant Online V51 — Fable Devir Dosyası (09.12.2026)
 
+> **09.12.2026 — BAĞLAYICI SON KULLANICI KARARI:** R28 geliştirme kapısı **KAPALI — KULLANICI_KABUL_ISTISNASI**. T3 Sv36 ilk hamle skoru 55,009; üst sınır 55; sapma 0,009 puan. Ham ölçüm FAIL ve 1 ihlal olarak aynen korunur; PASS'a çevrilmez. Bu tekil istisna için yeni kalibrasyon/tur yok. R29 T3 PASS (0 ihlal) korunur. Bu karar önceki 'kapı açık' ifadelerine üstün gelir; bağımsız kabul ve gizli holdout ayrı kalır. Dördüncü P8 denetçisi Grok 4.7 Uzman'dır (Grok Build değil); geçmiş katkılar beyan edilir. Fable mevcut dalından diğer gerçek açıkları tamamlar; Bronz XP hedefi 36±1 gün, mevcut 37,31; Hızlı Av/Keşif onaylı kurallarına göre, ses manifesti, canlı Yapıt ve dağıtım performansı, NI-3/K3/K4a/K4d ve mevcut HUD/başkent teslimi dahil. Muhafız işi Fable'a verilmez; yeni kapsam/harcama/kamusal yayın yok. Ara onay yok; nihai aday, geçerli kanıtlar ve özel Yapıt teslimi gerekir.
+
 **Devreden:** Claude Opus 5.5 (Antigravity/Neon devri sonrası teknik entegratör) · **Devralan:** Fable (nihai bütünleştirme, genel oyun kalitesi, yeni özellikler)
 **Depo / dal:** `fatihkurnzz/korant-online-v51-team-b` · `team-b/batu-devam` · ürün adayı `72eb36e` (son belge commit'i bu dosyanın commit'i)
 **Durum:** Geliştirici teslimi. `p8_ready:false`, `independent_acceptance:false`. P8–P10'a girilmedi.
@@ -125,15 +127,15 @@ Yalnız team-b/batu-devam'a yaz; force-push/rebase/reset --hard yok.
 | Kapı | Durum | Kanıt |
 |---|---|---|
 | R29 (T3, 54 seviye) | PASS, mutlak ihlal 0 | `rev04_r2829/ek2/T3/` |
-| R28 (T3) | **FAIL — 1 ihlal** (Sv36 ilk hamle 55,009; bant [45; 55]) | aynı; kullanıcı kararı: yeni tur yok, kapı açık |
+| R28 (T3) | **FAIL — 1 ihlal** (Sv36 ilk hamle 55,009; bant [45; 55]) | aynı; kullanıcı kararı: tekil 0,009 sapma kabul edildi; geliştirme kapalı |
 | H1 Kapı 1 | GEÇTİ (0,3005 [0,2986; 0,3023]) | `kanit_fable/v51k/b2/h1/` |
-| XP 40/36/32/28 ±1 | **KALDI — kademe 1: 37,31** (neden: +120 enerji kararı × ölçüm politikası) | `…/b2/h1/SONUC.md`; kullanıcı kararı: açık bırakılır |
+| XP 40/36/32/28 ±1 | **KALDI — kademe 1: 37,31** (neden: +120 enerji kararı × ölçüm politikası) | `…/b2/h1/SONUC.md`; güncel kullanıcı kararı: Fable hedefe uygun hale getirecek |
 | Ekonomi defteri 12 profil, 16 Normal rota | GEÇTİ | `…/b2/defter/` |
 | K1 Sv30/50/65, K2 | GEÇTİ (K2 en yüksek 1,496 / 1,50) | `…/b2/k1k2/` |
 Hepsi açık geliştirici ölçümüdür; kabul kanıtı değildir.
 
 ### Açık kalanlar (P8'e taşınır)
-1. R28 Sv36 ilk hamle skoru; Sv34–40 aralığı sınıra yakın (54,7–54,9).
+1. R28: açık iş değildir. Sv36 tekil 0,009 sapma kullanıcı istisnası olarak kapatıldı; ham T3 sonucu değişmedi.
 2. XP kademe 1 (Bronz) 37,31 gün.
 3. Hızlı Av jetonunun onaylı kaynağı yok (`avTok` alanı var, veren sistem yok); bekleme yalnız Premium günlük 3 hakla kaldırılabilir.
 4. Keşif ödül payı 0,25 ölçülmedi; canlı kabul sayılmaz.
