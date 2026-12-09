@@ -15,3 +15,20 @@
 **Sonuç (geliştirici):** Sıkıştırmalı dağıtımda (yetkili sunucunun gerçek sunumu) B4 ölçütü **GEÇTİ** — soğuk 25,4 sn, sıcak 5,8 sn. Hedef sağlandığı için optimizasyon uzatılmadı.
 
 **Şerh:** Sıkıştırmasız durağan sunumda soğuk başkent 48,0 sn; başkente dek 9,03 MB / 200.000 B/sn = **45,2 sn fiziksel alt sınır** (gecikme ve işlemci hariç). Bu sunumda ≤30 sn, bayt ≤~5,5 MB'a inmeden mümkün değil. Önceki ölçüme (`98bb2df`, 05.12) göre başkente dek bayt arttı: brotli 3,25→3,61 MB, ham 7,58→9,03 MB (V51 müzik/B3 görselleri). Claude Artifact sunumunun sıkıştırma yapıp yapmadığı bu oturumda ölçülemedi (canlı yayın BLOCKED); hangi sunumun resmî sayılacağı P8/Fable kararıdır. Ham ölçümler: [`b4/acilis_brotli.json`](./b4/acilis_brotli.json), [`b4/acilis_sikistirmasiz.json`](./b4/acilis_sikistirmasiz.json).
+
+## Fable eki (09.12.2026) — sıkıştırmasız sunumda ≤30 sn mümkün mü?
+
+Ham şelale (`b4/acilis_sikistirmasiz.json`, soğuk, başkente dek 9,03 MB) en büyük kalemler:
+
+| Kaynak | Bayt | Not |
+|---|---:|---|
+| `js/pk-oyun-*.js` | 2,37 MB | Küçültülmüş oyun kodu; başkent için gerekli |
+| `css/pk-stil-*.css` | 2,12 MB | Küçültülmüş tüm stiller; stil eşdeğerliği testine bağlı |
+| `audio/intro.ogg` | 1,11 MB | Korunan özgün açılış müziği |
+| `vendor/three` | 0,67 MB | Savaş/3B için; başkentte kullanılmıyor |
+| `img/korant-acilis.jpg` | 0,60 MB | Korunan açılış görseli (kullanıcı kararı: olduğu gibi kalır) |
+| `js/p23-acilis-png.js` | 0,49 MB | Açılış ekranı gömülü görselleri |
+
+İlk üç kalem tek başına 5,6 MB eder; sınır ≈5,5 MB (200.000 B/sn × ~27,5 sn). Yani sıkıştırmasız sunumda ölçüt, oyun kodunun ve stil dosyasının **parçalanarak tembel yüklenmesi** (büyük yeniden yapılandırma; stil eşdeğerliği ve B3 görsel kabulünü riske atar) ya da korunan açılış müziğinin ertelenmesi olmadan tutmaz. three.js'in tembel yüklenmesi tek başına ~3,4 sn kazandırır, ölçütü kurtarmaz.
+
+**Değerlendirme:** Yetkili sunucunun gerçek sunumu (brotli) ölçütü geçiyor (25,4 / 5,8 sn). Sıkıştırmasız durağan sunum yalnız Artifact önizlemesi için geçerli olabilir ve onun sıkıştırma yapıp yapmadığı canlı yayın olmadan ölçülemiyor. Bu yüzden kod parçalama **yapılmadı**; canlı yayın ölçümü sıkıştırmasız çıkarsa ayrı bir iş olarak planlanmalı (önce three.js tembel yükleme, sonra pk-oyun/pk-stil bölme).
