@@ -1,0 +1,2934 @@
+{
+ "durum": "FAIL",
+ "durumlar": {
+  "r28": "FAIL",
+  "r29": "PASS"
+ },
+ "ihlaller": {
+  "r28": 1,
+  "r29": 0
+ },
+ "protokoller": {
+  "r28": {
+   "ks1_ozet": {
+    "esleme_toplam": 3024,
+    "esleme_birincil_ic": 3024,
+    "esleme_birincil_dis": 0,
+    "esleme_mutlak_dis": 0,
+    "esleme_tercih_dis": 125,
+    "esleme_ardisik_ihlal": 0,
+    "uzmanlik_toplam": 432,
+    "uzmanlik_birincil_ic": 431,
+    "uzmanlik_tekil_birincil_dis": 1,
+    "uzmanlik_mutlak_dis": 0,
+    "uzmanlik_ardisik_ihlal": 0,
+    "makro_ihlal": 0
+   },
+   "makro": {
+    "sur": {
+     "skor": 50.01851851851852,
+     "se": 0.1570996132959029,
+     "ga95": [
+      49.71060893447338,
+      50.32642810256366
+     ],
+     "hedef": [
+      44,
+      54
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "yaran": {
+     "skor": 53.98826058201058,
+     "se": 0.1296784379945388,
+     "ga95": [
+      53.734095513969876,
+      54.24242565005129
+     ],
+     "hedef": [
+      48,
+      58
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "agu": {
+     "skor": 52.06828703703704,
+     "se": 0.14704842235658108,
+     "ga95": [
+      51.78007742523471,
+      52.35649664883937
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "nisanci": {
+     "skor": 51.56382275132275,
+     "se": 0.12543760464151435,
+     "ga95": [
+      51.31796956391841,
+      51.809675938727096
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "otaci": {
+     "skor": 42.36772486772487,
+     "se": 0.09915716035254013,
+     "ga95": [
+      42.17338040462462,
+      42.56206933082511
+     ],
+     "hedef": [
+      37,
+      47
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "bozan": {
+     "skor": 48.59341931216931,
+     "se": 0.11844755958176732,
+     "ga95": [
+      48.36126636133238,
+      48.82557226300624
+     ],
+     "hedef": [
+      43,
+      53
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "alaz": {
+     "skor": 50.64699074074074,
+     "se": 0.13317400169824736,
+     "ga95": [
+      50.3859744937351,
+      50.90800698774638
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "boran": {
+     "skor": 50.75297619047619,
+     "se": 0.19805512603215902,
+     "ga95": [
+      50.36479527649961,
+      51.141157104452766
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    }
+   },
+   "ihlal_listesi": [
+    [
+     36,
+     "ilk_hamle_skor",
+     "",
+     55.00892857142857
+    ]
+   ],
+   "blocked_reasons": [],
+   "toplam_savas": 2419200,
+   "uzmanlik_seviye": {
+    "sur": [
+     51.65,
+     49.88,
+     48.21,
+     51.46,
+     50.16,
+     50.57,
+     50.05,
+     49.29,
+     50.32,
+     48.59,
+     49.28,
+     48.88,
+     52.12,
+     49.52,
+     51.83,
+     49.57,
+     48.96,
+     49.17,
+     48.3,
+     50.92,
+     50.21,
+     48.47,
+     50.71,
+     49.76,
+     47.79,
+     47.36,
+     48.41,
+     50.31,
+     49.08,
+     47.62,
+     48.49,
+     49.74,
+     51.14,
+     49.51,
+     49.55,
+     50.46,
+     51.89,
+     49.79,
+     49.9,
+     48.73,
+     50.99,
+     51.97,
+     52.06,
+     52.04,
+     53.12,
+     51.22,
+     51.33,
+     49.6,
+     50.15,
+     45.75,
+     48.12,
+     54.25,
+     49.59,
+     53.12
+    ],
+    "yaran": [
+     55.64,
+     53.26,
+     53.4,
+     53.81,
+     54.85,
+     54.89,
+     55.05,
+     54.04,
+     52.93,
+     53.72,
+     53.83,
+     53.71,
+     55.19,
+     52.37,
+     55.04,
+     53.2,
+     52.82,
+     52.55,
+     52.51,
+     55.32,
+     55.58,
+     52.91,
+     54.74,
+     54.69,
+     52.42,
+     54.04,
+     55.04,
+     56.16,
+     54.94,
+     51.62,
+     52.71,
+     52.2,
+     54.62,
+     52.17,
+     51.6,
+     53.54,
+     54.59,
+     53.93,
+     55.62,
+     53.79,
+     53.09,
+     55.56,
+     52.91,
+     54.86,
+     55.26,
+     55.22,
+     53.4,
+     54.22,
+     53.54,
+     53.8,
+     52.59,
+     56.37,
+     54.45,
+     55.04
+    ],
+    "agu": [
+     50.88,
+     51.1,
+     53.43,
+     53.03,
+     50.13,
+     52.28,
+     51.05,
+     53.33,
+     51.8,
+     52.52,
+     53.0,
+     53.48,
+     51.12,
+     53.09,
+     51.47,
+     52.11,
+     51.4,
+     52.04,
+     51.96,
+     53.04,
+     51.04,
+     52.6,
+     53.98,
+     53.06,
+     49.46,
+     50.97,
+     52.42,
+     51.95,
+     51.56,
+     50.18,
+     51.6,
+     51.3,
+     50.76,
+     51.83,
+     51.38,
+     51.08,
+     52.53,
+     51.71,
+     51.88,
+     52.57,
+     54.42,
+     53.99,
+     51.04,
+     52.82,
+     52.29,
+     52.75,
+     51.55,
+     51.38,
+     52.79,
+     51.15,
+     50.38,
+     53.6,
+     55.56,
+     51.82
+    ],
+    "nisanci": [
+     50.44,
+     51.51,
+     51.41,
+     50.89,
+     49.82,
+     51.08,
+     49.79,
+     50.94,
+     50.79,
+     52.38,
+     52.12,
+     50.21,
+     49.98,
+     51.53,
+     51.2,
+     50.46,
+     51.69,
+     52.39,
+     53.75,
+     52.08,
+     53.25,
+     50.35,
+     50.48,
+     52.58,
+     49.95,
+     47.57,
+     50.53,
+     52.04,
+     51.19,
+     51.21,
+     51.17,
+     53.01,
+     52.93,
+     51.62,
+     52.89,
+     51.4,
+     53.05,
+     51.71,
+     51.88,
+     53.1,
+     53.24,
+     52.57,
+     52.46,
+     51.78,
+     53.44,
+     52.2,
+     53.04,
+     52.5,
+     52.02,
+     53.24,
+     52.8,
+     47.59,
+     49.1,
+     52.11
+    ],
+    "otaci": [
+     43.15,
+     43.16,
+     43.52,
+     43.67,
+     43.6,
+     42.88,
+     42.73,
+     43.0,
+     41.81,
+     42.54,
+     43.07,
+     41.44,
+     43.03,
+     41.41,
+     42.04,
+     41.88,
+     42.81,
+     41.87,
+     42.77,
+     41.03,
+     40.88,
+     42.9,
+     41.34,
+     42.31,
+     45.51,
+     41.65,
+     41.79,
+     42.56,
+     42.21,
+     42.94,
+     42.05,
+     40.71,
+     40.61,
+     43.68,
+     43.67,
+     43.38,
+     43.01,
+     41.56,
+     43.29,
+     42.98,
+     40.49,
+     40.71,
+     40.23,
+     40.28,
+     41.81,
+     42.75,
+     42.17,
+     42.74,
+     41.94,
+     43.25,
+     42.47,
+     42.31,
+     42.66,
+     43.62
+    ],
+    "bozan": [
+     48.3,
+     48.87,
+     49.07,
+     48.53,
+     50.15,
+     48.59,
+     47.96,
+     48.91,
+     50.96,
+     49.4,
+     48.79,
+     48.44,
+     48.43,
+     47.42,
+     48.51,
+     49.62,
+     48.23,
+     47.04,
+     49.46,
+     47.14,
+     46.28,
+     48.12,
+     46.47,
+     49.12,
+     50.69,
+     51.39,
+     49.74,
+     49.03,
+     49.91,
+     49.3,
+     49.42,
+     48.42,
+     47.2,
+     48.46,
+     49.7,
+     49.62,
+     47.12,
+     49.77,
+     47.11,
+     46.96,
+     47.16,
+     43.18,
+     48.33,
+     46.3,
+     46.44,
+     49.08,
+     48.98,
+     47.54,
+     47.19,
+     49.68,
+     49.51,
+     51.67,
+     52.15,
+     49.2
+    ],
+    "alaz": [
+     52.54,
+     52.19,
+     48.18,
+     48.62,
+     47.94,
+     50.12,
+     51.55,
+     48.72,
+     48.16,
+     49.16,
+     49.27,
+     50.36,
+     50.77,
+     51.08,
+     48.78,
+     51.62,
+     51.38,
+     51.96,
+     49.62,
+     47.52,
+     49.84,
+     51.79,
+     48.69,
+     48.92,
+     52.28,
+     53.52,
+     52.87,
+     48.94,
+     51.61,
+     53.72,
+     52.87,
+     52.11,
+     50.6,
+     50.75,
+     52.79,
+     51.38,
+     50.51,
+     51.76,
+     50.09,
+     51.76,
+     52.48,
+     51.86,
+     52.45,
+     50.74,
+     49.17,
+     51.72,
+     52.29,
+     51.78,
+     52.48,
+     53.68,
+     53.06,
+     45.86,
+     46.67,
+     44.41
+    ],
+    "boran": [
+     47.39,
+     50.04,
+     52.79,
+     50.0,
+     53.35,
+     49.59,
+     51.81,
+     51.76,
+     53.21,
+     51.68,
+     50.64,
+     53.48,
+     49.37,
+     53.59,
+     51.13,
+     51.54,
+     52.71,
+     52.97,
+     51.62,
+     52.95,
+     52.94,
+     52.87,
+     53.59,
+     49.55,
+     51.9,
+     53.49,
+     49.21,
+     49.01,
+     49.5,
+     53.42,
+     51.69,
+     52.52,
+     52.15,
+     51.98,
+     48.41,
+     49.14,
+     47.29,
+     49.77,
+     50.23,
+     50.11,
+     48.12,
+     50.16,
+     50.52,
+     51.18,
+     48.46,
+     45.05,
+     47.23,
+     50.25,
+     49.88,
+     49.45,
+     51.07,
+     48.36,
+     49.82,
+     50.7
+    ]
+   },
+   "ilk_hamle": [
+    52.56,
+    52.19,
+    52.39,
+    53.02,
+    52.76,
+    53.81,
+    53.55,
+    53.09,
+    52.46,
+    52.82,
+    51.77,
+    51.3,
+    51.11,
+    50.79,
+    50.53,
+    50.43,
+    50.53,
+    52.06,
+    52.23,
+    52.04,
+    53.03,
+    53.02,
+    54.86,
+    54.71,
+    55.01,
+    53.65,
+    53.32,
+    53.57,
+    54.74,
+    54.04,
+    53.51,
+    53.02,
+    53.58,
+    52.32,
+    52.39,
+    52.04,
+    51.48,
+    52.02,
+    51.67,
+    51.8,
+    51.07,
+    51.69,
+    51.82,
+    50.81,
+    51.53,
+    50.83,
+    51.34,
+    51.2,
+    50.73,
+    51.91,
+    51.84,
+    51.9,
+    51.64,
+    51.58
+   ],
+   "beraberlik_max": 0.2767857142857143,
+   "ilk_hamle_aralik": [
+    50.43,
+    55.01
+   ]
+  },
+  "r29": {
+   "ks1_ozet": {
+    "esleme_toplam": 3024,
+    "esleme_birincil_ic": 3023,
+    "esleme_birincil_dis": 1,
+    "esleme_mutlak_dis": 0,
+    "esleme_tercih_dis": 163,
+    "esleme_ardisik_ihlal": 0,
+    "uzmanlik_toplam": 432,
+    "uzmanlik_birincil_ic": 431,
+    "uzmanlik_tekil_birincil_dis": 1,
+    "uzmanlik_mutlak_dis": 0,
+    "uzmanlik_ardisik_ihlal": 0,
+    "makro_ihlal": 0
+   },
+   "makro": {
+    "sur": {
+     "skor": 49.82804232804233,
+     "se": 0.15988903326347567,
+     "ga95": [
+      49.51466558132299,
+      50.14141907476167
+     ],
+     "hedef": [
+      44,
+      54
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "yaran": {
+     "skor": 52.86292989417989,
+     "se": 0.13037556724928623,
+     "ga95": [
+      52.60739847790731,
+      53.118461310452474
+     ],
+     "hedef": [
+      48,
+      58
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "agu": {
+     "skor": 53.51984126984127,
+     "se": 0.14312098058023834,
+     "ga95": [
+      53.23932930247195,
+      53.800353237210594
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "nisanci": {
+     "skor": 51.24801587301587,
+     "se": 0.12487674568534002,
+     "ga95": [
+      51.00326194896604,
+      51.492769797065705
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "otaci": {
+     "skor": 42.31051587301587,
+     "se": 0.09938960506669765,
+     "ga95": [
+      42.11571582664749,
+      42.50531591938426
+     ],
+     "hedef": [
+      37,
+      47
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "bozan": {
+     "skor": 48.36474867724868,
+     "se": 0.1172072201303452,
+     "ga95": [
+      48.13502674706514,
+      48.594470607432214
+     ],
+     "hedef": [
+      43,
+      53
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "alaz": {
+     "skor": 51.25,
+     "se": 0.1347637722792482,
+     "ga95": [
+      50.98586785991191,
+      51.51413214008809
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    },
+    "boran": {
+     "skor": 50.61590608465608,
+     "se": 0.19470375396596018,
+     "ga95": [
+      50.23429373922805,
+      50.997518430084114
+     ],
+     "hedef": [
+      47,
+      57
+     ],
+     "seviye_sayisi": 54,
+     "gecti": true
+    }
+   },
+   "ihlal_listesi": [],
+   "blocked_reasons": [],
+   "toplam_savas": 2419200,
+   "uzmanlik_seviye": {
+    "sur": [
+     51.9,
+     47.09,
+     45.71,
+     50.48,
+     47.57,
+     48.79,
+     47.72,
+     50.1,
+     50.33,
+     49.79,
+     48.96,
+     47.14,
+     48.62,
+     50.1,
+     50.91,
+     50.65,
+     48.94,
+     52.46,
+     47.12,
+     49.29,
+     50.21,
+     49.22,
+     50.23,
+     50.54,
+     50.21,
+     47.71,
+     49.48,
+     51.14,
+     49.17,
+     46.29,
+     49.67,
+     51.01,
+     51.38,
+     49.24,
+     51.94,
+     50.23,
+     49.62,
+     50.62,
+     49.71,
+     47.95,
+     50.61,
+     50.79,
+     49.76,
+     52.67,
+     52.69,
+     49.81,
+     49.81,
+     51.7,
+     53.74,
+     44.06,
+     46.48,
+     55.44,
+     51.26,
+     52.61
+    ],
+    "yaran": [
+     54.66,
+     52.03,
+     52.74,
+     56.48,
+     51.65,
+     53.3,
+     52.5,
+     53.51,
+     52.27,
+     53.54,
+     52.54,
+     51.88,
+     50.53,
+     51.69,
+     54.24,
+     53.12,
+     53.1,
+     53.9,
+     50.07,
+     53.03,
+     54.38,
+     51.85,
+     55.3,
+     53.43,
+     51.86,
+     54.45,
+     53.46,
+     55.04,
+     56.42,
+     50.2,
+     52.43,
+     51.98,
+     54.64,
+     51.77,
+     50.91,
+     51.8,
+     53.3,
+     54.0,
+     53.74,
+     53.03,
+     52.46,
+     51.21,
+     51.46,
+     54.71,
+     52.14,
+     51.02,
+     52.19,
+     51.65,
+     53.41,
+     51.76,
+     51.25,
+     54.86,
+     52.29,
+     53.44
+    ],
+    "agu": [
+     54.67,
+     52.78,
+     51.2,
+     49.94,
+     49.67,
+     52.36,
+     52.83,
+     50.9,
+     53.99,
+     56.19,
+     57.33,
+     56.89,
+     53.96,
+     53.85,
+     51.92,
+     55.08,
+     55.14,
+     54.33,
+     56.16,
+     54.53,
+     53.27,
+     51.67,
+     54.85,
+     51.67,
+     48.46,
+     52.85,
+     52.42,
+     49.33,
+     52.68,
+     54.8,
+     52.49,
+     53.23,
+     53.4,
+     52.58,
+     51.24,
+     53.98,
+     57.65,
+     54.25,
+     56.28,
+     57.09,
+     57.54,
+     53.83,
+     52.61,
+     56.74,
+     54.75,
+     54.41,
+     52.25,
+     52.54,
+     53.76,
+     52.76,
+     49.86,
+     53.33,
+     52.83,
+     54.97
+    ],
+    "nisanci": [
+     53.05,
+     52.13,
+     50.91,
+     50.57,
+     48.32,
+     51.96,
+     52.49,
+     50.03,
+     50.34,
+     50.72,
+     50.98,
+     50.04,
+     52.01,
+     51.99,
+     50.36,
+     51.72,
+     50.5,
+     51.45,
+     51.63,
+     51.53,
+     50.13,
+     49.38,
+     48.35,
+     50.54,
+     51.29,
+     49.82,
+     49.79,
+     49.87,
+     50.12,
+     52.53,
+     50.85,
+     52.39,
+     51.71,
+     51.17,
+     53.74,
+     52.08,
+     53.76,
+     50.83,
+     50.25,
+     54.07,
+     54.08,
+     52.25,
+     51.35,
+     48.23,
+     51.61,
+     50.51,
+     53.88,
+     52.37,
+     54.01,
+     54.82,
+     53.94,
+     49.09,
+     46.3,
+     49.53
+    ],
+    "otaci": [
+     41.88,
+     43.69,
+     43.6,
+     43.85,
+     44.88,
+     43.05,
+     42.97,
+     44.25,
+     41.68,
+     42.42,
+     41.55,
+     42.76,
+     42.57,
+     40.78,
+     42.85,
+     40.4,
+     40.59,
+     41.59,
+     42.97,
+     40.96,
+     42.63,
+     44.18,
+     41.47,
+     43.71,
+     44.64,
+     41.09,
+     42.7,
+     43.93,
+     41.62,
+     42.48,
+     40.86,
+     40.8,
+     42.34,
+     43.79,
+     41.71,
+     43.09,
+     43.09,
+     40.57,
+     42.68,
+     42.33,
+     40.38,
+     42.74,
+     41.81,
+     40.86,
+     41.45,
+     42.11,
+     41.07,
+     42.29,
+     41.57,
+     43.65,
+     43.17,
+     40.57,
+     41.99,
+     42.12
+    ],
+    "bozan": [
+     45.17,
+     49.17,
+     50.21,
+     49.47,
+     50.23,
+     48.88,
+     48.34,
+     49.79,
+     49.63,
+     49.0,
+     47.91,
+     49.57,
+     47.72,
+     47.94,
+     50.05,
+     46.21,
+     46.57,
+     46.74,
+     49.42,
+     47.85,
+     48.02,
+     49.15,
+     46.92,
+     50.16,
+     50.29,
+     50.32,
+     50.83,
+     49.98,
+     49.01,
+     47.97,
+     49.0,
+     47.78,
+     46.53,
+     47.66,
+     48.82,
+     49.27,
+     48.55,
+     49.9,
+     46.62,
+     47.39,
+     47.32,
+     45.79,
+     49.16,
+     45.84,
+     46.73,
+     49.16,
+     48.04,
+     46.82,
+     46.34,
+     50.58,
+     49.09,
+     48.7,
+     48.94,
+     45.12
+    ],
+    "alaz": [
+     52.43,
+     51.37,
+     52.88,
+     50.18,
+     50.51,
+     51.46,
+     52.44,
+     49.44,
+     50.0,
+     48.66,
+     49.19,
+     50.46,
+     52.43,
+     51.11,
+     48.21,
+     49.83,
+     50.07,
+     50.13,
+     50.56,
+     50.47,
+     51.22,
+     53.12,
+     49.12,
+     50.74,
+     52.62,
+     50.92,
+     53.74,
+     52.65,
+     52.94,
+     53.09,
+     52.7,
+     52.6,
+     50.46,
+     52.49,
+     52.12,
+     50.62,
+     50.21,
+     50.99,
+     50.42,
+     49.36,
+     50.27,
+     52.17,
+     51.88,
+     49.21,
+     50.21,
+     51.96,
+     52.08,
+     51.96,
+     49.35,
+     55.74,
+     53.12,
+     51.39,
+     53.62,
+     50.58
+    ],
+    "boran": [
+     46.23,
+     51.75,
+     52.76,
+     49.03,
+     57.17,
+     50.19,
+     50.71,
+     51.99,
+     51.76,
+     49.69,
+     51.53,
+     51.26,
+     52.16,
+     52.55,
+     51.46,
+     52.99,
+     55.09,
+     49.39,
+     52.05,
+     52.35,
+     50.13,
+     51.42,
+     53.75,
+     49.21,
+     50.63,
+     52.84,
+     47.58,
+     48.05,
+     48.05,
+     52.63,
+     52.01,
+     50.21,
+     49.54,
+     51.29,
+     49.52,
+     48.93,
+     43.81,
+     48.83,
+     50.29,
+     48.79,
+     47.33,
+     51.21,
+     51.98,
+     51.75,
+     50.42,
+     51.03,
+     50.67,
+     50.68,
+     47.82,
+     46.62,
+     53.09,
+     46.62,
+     52.77,
+     51.64
+    ]
+   },
+   "ilk_hamle": [
+    51.31,
+    50.44,
+    49.28,
+    51.65,
+    51.27,
+    50.28,
+    50.02,
+    51.18,
+    48.98,
+    51.02,
+    49.04,
+    51.07,
+    49.91,
+    50.27,
+    49.17,
+    48.9,
+    48.67,
+    48.69,
+    50.54,
+    49.46,
+    51.57,
+    51.31,
+    52.12,
+    50.27,
+    51.69,
+    50.89,
+    52.5,
+    51.52,
+    53.37,
+    53.29,
+    51.71,
+    52.07,
+    51.53,
+    50.2,
+    50.46,
+    48.26,
+    51.7,
+    49.96,
+    51.17,
+    50.36,
+    50.4,
+    51.19,
+    50.27,
+    49.59,
+    48.66,
+    49.25,
+    50.33,
+    49.41,
+    50.32,
+    50.6,
+    50.12,
+    50.52,
+    50.54,
+    49.8
+   ],
+   "beraberlik_max": 0.27232142857142855,
+   "ilk_hamle_aralik": [
+    48.26,
+    53.37
+   ],
+   "secim": {
+    "12": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "13": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "14": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "15": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "16": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "17": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "18": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "19": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "20": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "21": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "22": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "23": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "24": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "25": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "26": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "27": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "28": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "29": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "30": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "31": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "32": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "33": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "34": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "offense",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "35": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "36": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "37": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "38": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "39": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "40": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "offense",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "41": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "offense",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "42": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "43": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "44": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "45": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "46": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "47": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "48": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "49": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "50": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "51": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "offense",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "52": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "53": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "54": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "alt",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "55": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "default",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "56": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "57": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "58": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    },
+    "59": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "60": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "alt",
+      "agu": "offense",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     }
+    },
+    "61": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "offense",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "alt"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "alt",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "62": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "offense",
+      "nisanci": "alt",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "63": {
+     "standard4": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "alt",
+      "otaci": "alt",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "default"
+     }
+    },
+    "64": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "offense"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "default"
+     }
+    },
+    "65": {
+     "standard4": {
+      "sur": "offense",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "alt",
+      "boran": "offense"
+     },
+     "rare7": {
+      "sur": "default",
+      "yaran": "default",
+      "agu": "default",
+      "nisanci": "default",
+      "otaci": "default",
+      "bozan": "default",
+      "alaz": "default",
+      "boran": "alt"
+     }
+    }
+   },
+   "pismanlik_max": {
+    "12": {
+     "standard4": 0.17857142857142858,
+     "rare7": 0.0
+    },
+    "13": {
+     "standard4": 0.08928571428571429,
+     "rare7": 0.17857142857142858
+    },
+    "14": {
+     "standard4": 0.0,
+     "rare7": 1.0714285714285714
+    },
+    "15": {
+     "standard4": 0.08928571428571429,
+     "rare7": 0.0
+    },
+    "16": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "17": {
+     "standard4": 0.17857142857142858,
+     "rare7": 0.0
+    },
+    "18": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "19": {
+     "standard4": 0.17857142857142858,
+     "rare7": 0.0
+    },
+    "20": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "21": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "22": {
+     "standard4": 0.8035714285714285,
+     "rare7": 0.0
+    },
+    "23": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "24": {
+     "standard4": 0.26785714285714285,
+     "rare7": 0.5357142857142857
+    },
+    "25": {
+     "standard4": 0.4464285714285714,
+     "rare7": 0.4464285714285714
+    },
+    "26": {
+     "standard4": 0.26785714285714285,
+     "rare7": 0.08928571428571429
+    },
+    "27": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "28": {
+     "standard4": 0.0,
+     "rare7": 0.5357142857142857
+    },
+    "29": {
+     "standard4": 0.0,
+     "rare7": 0.08928571428571429
+    },
+    "30": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "31": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "32": {
+     "standard4": 0.0,
+     "rare7": 0.625
+    },
+    "33": {
+     "standard4": 0.35714285714285715,
+     "rare7": 0.35714285714285715
+    },
+    "34": {
+     "standard4": 0.0,
+     "rare7": 0.17857142857142858
+    },
+    "35": {
+     "standard4": 0.08928571428571429,
+     "rare7": 0.35714285714285715
+    },
+    "36": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "37": {
+     "standard4": 0.0,
+     "rare7": 0.5357142857142857
+    },
+    "38": {
+     "standard4": 0.08928571428571429,
+     "rare7": 0.0
+    },
+    "39": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "40": {
+     "standard4": 1.1607142857142858,
+     "rare7": 0.08928571428571429
+    },
+    "41": {
+     "standard4": 0.625,
+     "rare7": 0.5357142857142857
+    },
+    "42": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "43": {
+     "standard4": 0.0,
+     "rare7": 0.5357142857142857
+    },
+    "44": {
+     "standard4": 0.08928571428571429,
+     "rare7": 0.17857142857142858
+    },
+    "45": {
+     "standard4": 0.625,
+     "rare7": 0.26785714285714285
+    },
+    "46": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "47": {
+     "standard4": 0.7142857142857143,
+     "rare7": 0.4464285714285714
+    },
+    "48": {
+     "standard4": 0.5357142857142857,
+     "rare7": 0.35714285714285715
+    },
+    "49": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "50": {
+     "standard4": 0.625,
+     "rare7": 0.0
+    },
+    "51": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "52": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "53": {
+     "standard4": 0.35714285714285715,
+     "rare7": 0.0
+    },
+    "54": {
+     "standard4": 0.0,
+     "rare7": 0.625
+    },
+    "55": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "56": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "57": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "58": {
+     "standard4": 0.5357142857142857,
+     "rare7": 0.35714285714285715
+    },
+    "59": {
+     "standard4": 0.17857142857142858,
+     "rare7": 0.0
+    },
+    "60": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "61": {
+     "standard4": 0.7142857142857143,
+     "rare7": 0.0
+    },
+    "62": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "63": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "64": {
+     "standard4": 0.0,
+     "rare7": 0.0
+    },
+    "65": {
+     "standard4": 0.35714285714285715,
+     "rare7": 0.0
+    }
+   },
+   "kararlilik_bolunmus_uyum": {
+    "12": {
+     "standard4": 0.75,
+     "rare7": 0.625
+    },
+    "13": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "14": {
+     "standard4": 0.75,
+     "rare7": 0.375
+    },
+    "15": {
+     "standard4": 0.625,
+     "rare7": 0.375
+    },
+    "16": {
+     "standard4": 0.75,
+     "rare7": 0.625
+    },
+    "17": {
+     "standard4": 0.75,
+     "rare7": 0.625
+    },
+    "18": {
+     "standard4": 0.75,
+     "rare7": 0.5
+    },
+    "19": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "20": {
+     "standard4": 0.625,
+     "rare7": 0.75
+    },
+    "21": {
+     "standard4": 0.875,
+     "rare7": 0.5
+    },
+    "22": {
+     "standard4": 0.5,
+     "rare7": 0.5
+    },
+    "23": {
+     "standard4": 0.875,
+     "rare7": 0.5
+    },
+    "24": {
+     "standard4": 0.5,
+     "rare7": 0.375
+    },
+    "25": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "26": {
+     "standard4": 0.375,
+     "rare7": 0.5
+    },
+    "27": {
+     "standard4": 0.5,
+     "rare7": 0.875
+    },
+    "28": {
+     "standard4": 0.5,
+     "rare7": 0.375
+    },
+    "29": {
+     "standard4": 0.25,
+     "rare7": 0.625
+    },
+    "30": {
+     "standard4": 0.75,
+     "rare7": 0.75
+    },
+    "31": {
+     "standard4": 0.5,
+     "rare7": 0.5
+    },
+    "32": {
+     "standard4": 0.625,
+     "rare7": 0.625
+    },
+    "33": {
+     "standard4": 0.375,
+     "rare7": 0.5
+    },
+    "34": {
+     "standard4": 0.75,
+     "rare7": 0.625
+    },
+    "35": {
+     "standard4": 0.375,
+     "rare7": 0.5
+    },
+    "36": {
+     "standard4": 0.5,
+     "rare7": 0.75
+    },
+    "37": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "38": {
+     "standard4": 0.625,
+     "rare7": 0.625
+    },
+    "39": {
+     "standard4": 0.75,
+     "rare7": 0.375
+    },
+    "40": {
+     "standard4": 0.5,
+     "rare7": 0.75
+    },
+    "41": {
+     "standard4": 0.625,
+     "rare7": 0.375
+    },
+    "42": {
+     "standard4": 0.375,
+     "rare7": 0.375
+    },
+    "43": {
+     "standard4": 0.5,
+     "rare7": 0.625
+    },
+    "44": {
+     "standard4": 0.5,
+     "rare7": 0.75
+    },
+    "45": {
+     "standard4": 0.625,
+     "rare7": 0.625
+    },
+    "46": {
+     "standard4": 0.625,
+     "rare7": 0.625
+    },
+    "47": {
+     "standard4": 0.5,
+     "rare7": 0.875
+    },
+    "48": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "49": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "50": {
+     "standard4": 0.75,
+     "rare7": 0.625
+    },
+    "51": {
+     "standard4": 0.5,
+     "rare7": 0.625
+    },
+    "52": {
+     "standard4": 0.625,
+     "rare7": 0.5
+    },
+    "53": {
+     "standard4": 0.875,
+     "rare7": 0.5
+    },
+    "54": {
+     "standard4": 0.375,
+     "rare7": 0.75
+    },
+    "55": {
+     "standard4": 0.75,
+     "rare7": 1
+    },
+    "56": {
+     "standard4": 0.875,
+     "rare7": 0.375
+    },
+    "57": {
+     "standard4": 0.5,
+     "rare7": 0.625
+    },
+    "58": {
+     "standard4": 0.5,
+     "rare7": 0.75
+    },
+    "59": {
+     "standard4": 0.375,
+     "rare7": 0.625
+    },
+    "60": {
+     "standard4": 0.75,
+     "rare7": 0.75
+    },
+    "61": {
+     "standard4": 0.625,
+     "rare7": 0.75
+    },
+    "62": {
+     "standard4": 0.75,
+     "rare7": 0.75
+    },
+    "63": {
+     "standard4": 0.75,
+     "rare7": 0.625
+    },
+    "64": {
+     "standard4": 0.875,
+     "rare7": 0.5
+    },
+    "65": {
+     "standard4": 0.875,
+     "rare7": 0.625
+    }
+   }
+  }
+ }
+}

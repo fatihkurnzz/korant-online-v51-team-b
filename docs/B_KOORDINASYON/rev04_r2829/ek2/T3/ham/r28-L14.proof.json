@@ -1,0 +1,27 @@
+{
+  "manifest": "4977f4c528d3163fbd5fced6f3d46375fa33a54a3d4bd88df56d582b3e8c4ccd",
+  "kind": "r28",
+  "level": 14,
+  "started": "2026-12-09T12:02:49.153926+00:00",
+  "seconds": 159.35,
+  "exit": 0,
+  "command": [
+    "/opt/node22/bin/node",
+    "/tmp/claude-0/s/333146627877/scratchpad/t3/kok/test/denge/r28_actual.mjs",
+    "/tmp/claude-0/s/333146627877/scratchpad/t3/kok/oyun-son"
+  ],
+  "env": {
+    "PATH": "/bin:/usr/bin",
+    "LC_ALL": "C.UTF-8",
+    "TZ": "UTC",
+    "LEVEL": "14",
+    "N": "200",
+    "OFF": "301008000",
+    "DENGE_KABUL": "1"
+  },
+  "log": "r28-L14-jfktzu7a/stderr.log",
+  "log_sha256": "f6ac52c4d748fd213028efb5386fac8ee5851b37643e1b147453d27389e8cb97",
+  "raw_sha256": "27c06533843f52c117f797d28f26e76f47f73d51aaf7c7759278f1d43f05e05c",
+  "rows": 44800,
+  "engine": 93
+}

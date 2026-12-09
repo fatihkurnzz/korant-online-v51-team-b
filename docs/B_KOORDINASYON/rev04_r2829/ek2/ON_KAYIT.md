@@ -43,3 +43,11 @@ Bu kayıt o yanıtı şu sınırlı kapsamla uygular (kapsamı entegratör dar t
 - T3 defteri: `OLCUM_DEFTERI_EK2.json` (bu yetki dönemine ait ayrı defter; ilk defterdeki T1/T2 kayıtları değişmez, KS1 tanımı ve `kabul.py` değişmez).
   Aday kimliği `rev04-T3-A4-<commit>`, tohumlar R29 548008000 / R28 301008000, `--protocol both`, 54 seviye, N=200, NT=40.
 - T3 FAIL ise durulur (§3.5); A4 ürün tablosunda kalır mı kararı ham sonuca göre ayrıca kaydedilir, şartlı kabul yoktur.
+
+## 6. T3 sonucu (09.12.2026) — **FAIL** (R29 PASS, R28 FAIL)
+- Aday `rev04-T3-A4-0705a07`, manifest `4977f4c5…`, 108/108 kayıt noktası; koşu 72. noktada konteyner yeniden başlatması yüzünden kesildi ve aynı commit/tohum/defterle kayıt noktasından sürdürüldü (`kosu1.log`, `kosu.log`). Aynı aday yeniden ölçülmedi.
+- **R29: PASS, mutlak ihlal 0** (T1'de 6, T2'de 3 idi).
+- **R28: FAIL, 1 ihlal:** Sv36 `ilk_hamle_skor` **55,009** (bant [45; 55]; se 1,00; %95 GA [53,04; 56,98]). Aynı seviye T2'de 52,10 idi. Eşleme/uzmanlık mutlak ihlali yok.
+- §3.5 gereği **duruldu**. Yeni tur açılmadı, aday değiştirilmedi, şartlı kabul yok. Yeni hak yalnız yeni kullanıcı kararıyla.
+- Ürün tablosu A4 olarak kalır (gerekçe: A3 ile R29'da 3 mutlak eşleme ihlali vardı; A4 ile R29 temiz, tek artık R28 makro ölçütünde bandın 0,009 puan dışında). Bu bir kabul değildir; R28/R29 kapısı **açık** raporlanır.
+- Kanıt: `T3/` (ham `*.json.gz` + `*.proof.json`, `HAM_SHA256SUMS`, `manifest.json`, `sonuc.json`, `analiz.json`, `stderr_loglari.tar.xz`), defter `OLCUM_DEFTERI_EK2.json`.
