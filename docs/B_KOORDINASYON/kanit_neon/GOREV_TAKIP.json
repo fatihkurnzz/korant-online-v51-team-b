@@ -3,7 +3,7 @@
   "p8_ready": false,
   "product_pin": "44a0c7a2864f5ff6cbcc130ce9edace9c77abe32",
   "management_pin": "ad3f9d38763ba79ad2247c7a6258ea97f4d893be",
-  "opus_pin": "b2d087617ea76a51383a49e160f6f19dd9bdeff7",
+  "opus_pin": "9206c28c60f28d6af7d0877629e5c31e9f88ccd7 (birlesti; T2 FAIL)",
   "gpt_pin": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa",
   "items": [
     {
@@ -538,333 +538,423 @@
     },
     {
       "id": 41,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 42,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 43,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 44,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 45,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 46,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 47,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 48,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 49,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 50,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 51,
-      "status": "KOSULLU",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 52,
-      "status": "DIS_BAGIMLILIK",
+      "status": "FAIL_KULLANICI_KARARI",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 53,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 54,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 55,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 56,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 57,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 58,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 59,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 60,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 61,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 62,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 63,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 64,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 65,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 66,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 67,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 68,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 69,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 70,
-      "status": "DIS_BAGIMLILIK",
+      "status": "BIRLESTI_B2_FAIL",
       "evidence": [
-        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
-        "docs/B_KOORDINASYON/kanit_neon/b2/faz3/b2_deneme_birlesim_testleri.txt"
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/sonuc.json",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/esdegerlik.json",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md"
       ],
-      "source_sha": "team-b/batu-devam a5cd693 (oyun-son 5367f2c) + Faz 3-7 belge commit'i",
+      "source_sha": "team-b/batu-devam 72eb36e (Opus 9206c28 + GPT f318e7e birlesik, KIT_URUN=1)",
       "independent_acceptance": false,
-      "note": "Faz 3 (Claude Opus 5.5): GPT rev04 f318e7e + b2_girdi_esitligi_rev04.patch deneme birlesimi temiz, B2 kapilari RC=0; gercek birlesim ve B2 kabulu Opus R29 T2 (59/108, tamamlanmadi) + KIT_URUN uzlasmasina bagli. Takipte madde bazli tanim yok; faz kaniti."
+      "note": "09.12 Claude Opus 5.5: Opus devir paketi devralindi, T2 tamamlandi: R28 PASS / R29 FAIL (3 mutlak: Sv35 yaran-nisanci 80,125; Sv60 yaran-bozan 92,75; Sv60 yaran-nisanci 95,25). REV04 haklari 2/2+2/2 tukendi; sartli kabul yok -> REV03 §3 kullanici karar noktasi. Birlesim yapildi (KIT_URUN=1), T2 kaniti birlesik adaya 12/12 bayt esdegerlikle devralindi. Takipte madde bazli tanim yok; faz kaniti."
     },
     {
       "id": 71,
@@ -1351,22 +1441,29 @@
     "prompt_file": "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
   },
   "handover_checkpoint": {
-    "phase": "Faz 7 B6-Ara/P7 dondurma — P8 ONCESI DURDU (Claude Opus 5.5)",
-    "product_sha": "a5cd69357bbbfe445de8f50bcb721fbda3b9211f",
+    "phase": "R28/R29 T2 tamamlandi + Opus/GPT birlesimi (Claude Opus 5.5) — P8 ONCESI DUR",
+    "product_sha": "72eb36e",
     "oyun_son_tree": "5367f2cfd4ef8b0fe1b1d00e9c0bf8f49b70f2eb",
     "yapit_manifest_sha256": "750e5024faa0db14c2690d98de46655eb365dbeb11e018fa775894cfa60e9039",
     "verified_remote_tips": {
-      "team-b/gpt-koz-rev04": "f318e7e1593d8f2fc0460932d98b6efbfc23beaa (birlesmedi; deneme temiz)",
-      "claude/opus-55-developer-prep-5qkdws": "9206c28 (is e012b4a: T2 59/108 durduruldu — TAMAMLANMADI)"
+      "team-b/gpt-koz-rev04": "f318e7e (birlesti)",
+      "claude/opus-55-developer-prep-5qkdws": "9206c28 (birlesti; T2 bu dalda degil team-b/batu-devam'da tamamlandi)"
     },
     "blocked": [
-      "K1 canli ozel Yapit (Madde 24-25)",
-      "B2 kabul / Opus T2",
+      "B2 R29 FAIL — kullanici karari (REV04 haklari tukendi)",
+      "K1 canli ozel Yapit",
       "ses manifest yeniden uretimi (dis kaynak dizini)",
       "gizli holdout"
     ],
     "next_actor": "Fable",
     "next_step": "FAZ7_B6_ARA_P7_DONDURMA.md §3 acik engeller; P8 dort bagimsiz denetim ayri",
-    "independent_acceptance": false
+    "independent_acceptance": false,
+    "kit_urun": 1,
+    "t2": {
+      "durum": "FAIL",
+      "r28": 0,
+      "r29": 3,
+      "esdegerlik": "12/12"
+    }
   }
 }

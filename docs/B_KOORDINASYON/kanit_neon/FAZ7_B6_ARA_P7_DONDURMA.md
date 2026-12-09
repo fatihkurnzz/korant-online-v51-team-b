@@ -31,3 +31,9 @@
 
 ## 4. Korunanlar
 `audio/intro.*`, `audio/kizil-goz.*`, `masters/audio/intro_ozgun_master_128k.mp3`, `fonts/OFL-SourceSerif4.txt`, 42 özgün sahne, Neon V4 272.832 savaş ham kanıtı değişmedi. Opus yasak yolları değişmedi. Kamusal yayın, harcama, A/B birleşimi yok.
+
+## 5. Güncelleme — 09.12.2026: T2 tamamlandı, Opus + GPT birleşti (yeni sabit aday)
+- **Yeni aday:** `team-b/batu-devam` `72eb36e` (+ bu güncellemenin belge commit'i). Ürün farkı: `KIT_URUN=1` (Ö2 v1 dönüşü), A3 `meydan-denge.js`, paket `pk-oyun-ff7f108248.js`. §1'deki `a5cd693` adayının yerini alır.
+- **T2:** R28 PASS (0), **R29 FAIL (3)** — Sv35 yaran–nişancı 80,125; Sv60 yaran–bozan 92,75; Sv60 yaran–nişancı 95,25. REV04 hakları tükendi; şartlı kabul yok. Kanıt birleşik adaya 12/12 bayt eşdeğerlikle devralındı. Ayrıntı: `r2829_entegrasyon/ENTEGRASYON_RAPOR.md`, `rev04_r2829/00_SONUC.md` §9.
+- §3 madde 1 bununla güncellenir: Opus birleşimi **yapıldı**; açık olan yalnız **B2 R29 kapısı FAIL → kullanıcı karar noktası** (REV03 §3). Sv60'ta NT40 profil seçimi T1→T2 değişti (teşhis notu).
+- B5 tam koşu ve yapıt paritesi yeni adayda yeniden alındı: `FAZ6_B5_RAPOR.md` §5.

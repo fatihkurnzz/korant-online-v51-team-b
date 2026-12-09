@@ -162,6 +162,25 @@
           ],
           "type": "Doğrudan (ürün kodu değişmedi)",
           "independent_acceptance": false
+        },
+        {
+          "phase": "R28/R29 T2 + birlesim",
+          "component": "Opus REV04 devir paketi devralma, T2'nin 59/108'den aynı tohumla tamamlanması (FAIL R28 0/R29 3), Opus 9206c28 + GPT f318e7e birlesimi (KIT_URUN=1), b2_girdi_esitligi cakisma cozumu, paket yenileme, 12/12 bayt esdegerlik",
+          "files": [
+            "tools/kabul/b2_girdi_esitligi.py",
+            "oyun-son/index.html",
+            "tools/paket/durum.json",
+            "docs/B_KOORDINASYON/rev04_r2829/OLCUM_DEFTERI.json",
+            "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+            "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/*",
+            "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/*"
+          ],
+          "evidence": [
+            "rev04_r2829/kanit/T2/sonuc.json",
+            "r2829_entegrasyon/esdegerlik.json"
+          ],
+          "type": "Dogrudan (T2 olcumu Opus adayinin devami; aday katsayilari Opus katkisi)",
+          "independent_acceptance": false
         }
       ]
     }
