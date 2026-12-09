@@ -15,6 +15,7 @@ import { botParty } from './bots.js';
 import { CLASS_KEYS } from './content.js';
 import { heroUnit } from './hero.js';
 import { mainId } from './roster.js';
+import { KESIF, kesifActive } from './kesif.js';
 import { NOBET, stateOf, partyOf, getNobet, credit, minuteOf, nobetUnit } from './nobet.js';
 
 export const COOP = { lobbyMs: 8000, turnMs: 25000, turnCap: 420, waves: 3 };
@@ -218,6 +219,7 @@ export function coopWorld({ put }) {
     // Partinin açık odasına katıl (yoksa aç). Savaş sürerken üyeysen odaya geri döner.
     async 'coop.join'(ctx, p) {
       if (p.battle) fail('in-battle', 'Önce devam eden savaşı bitir veya terk et.');
+      if (kesifActive(p, ctx.now)) fail('kesif', KESIF.lockMsg);
       const { N, S, g } = await ctxOf(ctx, p);
       if (!g) fail('no-party', 'Partin bulunamadı.');
       const ik = `${p.nobet.key}:${g.id}`, I = await ctx.store.get('coopidx', ik), k = String(ctx.pid);

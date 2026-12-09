@@ -19,6 +19,7 @@ import { rng, pickFrom, weighted } from './rng.js';
 import { GUARD, gate, banOf, banText, banView, clientGate, flagOf, report, priceBounds, inBand, fairValue, vsUsed } from './guard.js';
 import { WELCOME_MAIL } from './meta.js';
 import { META_WORLD, META_READ_ONLY, afterAction } from './metaops.js';
+import { KESIF_READ_ONLY } from './kesifops.js';
 import { clanHandlers, clanPower } from './clanrules.js';
 import { capeOf, defaultBanner, hqPct } from './clan.js';
 // Gözcü Kulesi: Meydan savunma kaydındaki kahramanların can ve savunması +% (kayıt arena.list'te yazılır)
@@ -620,6 +621,6 @@ export async function dispatch(store, pid, action, env, first) {
   }
   fail('conflict', 'Eşzamanlı işlem. Tekrar dene.');
 }
-const READ_ONLY = new Set(['chat.list', 'chat.peek', 'chat.convs', 'mail.list', 'mail.who', 'rank.top', 'clan.top', 'rank.period', 'rank.info', 'clan.page', 'player.card', 'siege.top', 'monument.view', 'codex.get', 'codex.item', 'codex.stage', 'codex.dungeon', 'ann.feed', 'feud.list', ...META_READ_ONLY]);
+const READ_ONLY = new Set(['chat.list', 'chat.peek', 'chat.convs', 'mail.list', 'mail.who', 'rank.top', 'clan.top', 'rank.period', 'rank.info', 'clan.page', 'player.card', 'siege.top', 'monument.view', 'codex.get', 'codex.item', 'codex.stage', 'codex.dungeon', 'ann.feed', 'feud.list', ...META_READ_ONLY, ...KESIF_READ_ONLY]);
 for (const k of [...COOP_W.READ_ONLY, ...NOBET_W.READ_ONLY, ...SETTINGS_READ_ONLY, ...PAY_READ_ONLY, ...SOCIAL_READ_ONLY, ...REALM_READ_ONLY, ...PVP.READ_ONLY, ...PVP_READ_ONLY, ...REPORT_READ_ONLY, ...SUPPORT_READ_ONLY, ...HISAR_READ_ONLY, ...BASKIN_W.READ_ONLY, ...ZAFER_READ_ONLY]) READ_ONLY.add(k);
 export const WORLD_ACTIONS = Object.keys(WORLD);

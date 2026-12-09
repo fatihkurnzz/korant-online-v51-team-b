@@ -33,6 +33,7 @@ import { SINK_HANDLERS } from './sinks.js';
 import { KB_HANDLERS } from './karaborsa.js';
 import { POT, potsOf } from './mana.js';
 import { TUT_STEPS } from './meta.js';
+import { KESIF_HANDLERS } from './kesifops.js';
 
 // İksir taşıyan savaşlar (mana.js): oyuncunun yaratıklara karşı savaşları. Meydan, Canlı Meydan, Sancak Savaşı ve Kuşatma
 // iksirsizdir; seri savaşlar (battle.sweep, depth.sweep) da iksir harcamaz.
@@ -369,6 +370,7 @@ const HANDLERS = {
   ...SINK_HANDLERS, // Bakım (sinks.js)
   ...KB_HANDLERS, // Karaborsa (karaborsa.js)
   ...SETTINGS_HANDLERS, // hesapta saklanan ayarlar: dil (settings.js)
+  ...KESIF_HANDLERS, // Keşif ve Hızlı Av (kesifops.js)
 };
 
 // Tek giriş noktası. Hata durumunda GameError fırlatır; çağıran taraf kaydı YAZMAMALIDIR.

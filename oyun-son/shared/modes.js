@@ -34,6 +34,7 @@ import { HISAR } from './content.js';
 import { BASKIN, raidOpen } from './baskin.js';
 import { kozCredit, kozPay } from './katki.js';
 import { NOBET, nobetLocked, minuteOf, nobetUnit } from './nobet.js';
+import { KESIF, kesifActive, havCd } from './kesif.js';
 import { ANIT, bracketOf, monUnit } from './anit.js';
 import { grupUnit } from './grup.js'; // A32: uzmanlık payı (yalnız Sancak, Anıt ve Hisar kurulumu)
 import { weekKey } from './content.js';
@@ -673,6 +674,8 @@ export function startBattle(p, args, env) {
   if (p.battle) fail('in-battle', 'Önce devam eden savaşı bitir veya terk et.');
   if (ITEM_MODES.has(mode)) needBagRoom(p); // çanta doluyken eşya veren savaşa girilmez (bedel alınmadan)
   if (mode !== 'nobet' && nobetLocked(p, env.now)) fail('nobet', `${NOBET.name}'ne kayıtlısın: nöbet bitene kadar başka savaşa giremezsin.`); // geri sayım ve nöbet süresince
+  if (kesifActive(p, env.now)) fail('kesif', KESIF.lockMsg); // etkin keşif bütün savaş girişlerini kapatır (seri savaş ve Hızlı Av dahil)
+  if (mode === 'stage' && havCd(p, env.now) > 0) fail('hav-cd', 'Hızlı Av beklemesi sürüyor: sefer savaşı bekleme bitince açılır.'); // ortak 300 sn (seri savaş da buradan geçer)
   const farm = FARM_MODES.has(mode);
   if (farm && farmRuns(p) >= ENERGY.dailyBattleCap) fail('farm-daily-cap', `Bugünkü ${ENERGY.dailyBattleCap} sefer giriş hakkın bitti.`);
   const s = M.build(p, args, env);
