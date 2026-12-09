@@ -20,3 +20,7 @@ Faz 2 kapanışında aynı ürün ağacında (`5367f2c`) 12/12 koşu, JS hatası
 - `uret.mjs` → 511 dosya; `kaynak_sha256` ilk erken yapıtla **birebir** (`1514df24…aff932`). Yalnız derleme kimliği değişti: erken paket kirli ağaçtan (`a00c7c4+değişik`), son paket temiz `a5cd693`'ten → `manifest_sha256 750e5024faa0db14c2690d98de46655eb365dbeb11e018fa775894cfa60e9039`.
 - `dogrula.mjs --tarayici`: statik GEÇTİ, tarayıcı **7/7** (konsol/JS/CSP/ağ hatası 0; PvE + Meydan her koşuda).
 - Paket `python3 -I tools/yapit/zipla.py` → 6 ZIP, 511 dosya, en büyüğü 27.998.618 B; [`yapit/SHA256SUMS.txt`](./yapit/SHA256SUMS.txt) güncellendi. Canlı Artifact yayını K1 gereği BLOCKED (bkz. `yapit/ERKEN_YAPIT_SERHLI_RAPOR.md`).
+
+## 5. Yeni aday `72eb36e` (Opus + GPT birleşimi, KIT_URUN=1) — 09.12.2026
+- `bash test/calistir.sh tarayici`: **TÜMÜ GEÇTİ, RC=0** (57 kapı; PG16 dahil; yalnız isteğe bağlı `replay_uyum v19` git adımı atlandı). [`b5/calistir_ozet_72eb36e.txt`](./b5/calistir_ozet_72eb36e.txt)
+- Yapıt: 511 dosya, statik GEÇTİ, tarayıcı **7/7**, `manifest_sha256 deeae02851bd943dfaead197e8d85918d860efe2dd2d2eda8a3b424f94b020e7`; 6 ZIP (en büyüğü 27.998.621 B), [`yapit/SHA256SUMS.txt`](./yapit/SHA256SUMS.txt) güncellendi. Canlı yayın K1 gereği BLOCKED.

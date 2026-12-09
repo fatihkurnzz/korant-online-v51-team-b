@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Ares Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 93 · a5cd693 · SHA-256 1514df24da3c · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 24c6cdc · SHA-256 878b45eee361 · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": false
     }
    },
-   "kayit": 30504
+   "kayit": 30600
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "750e5024faa0db14c2690d98de46655eb365dbeb11e018fa775894cfa60e9039 · 511 dosya · 138.8 MiB",
+   "manifest": "deeae02851bd943dfaead197e8d85918d860efe2dd2d2eda8a3b424f94b020e7 · 511 dosya · 138.8 MiB",
    "depo": "kalici"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 27.2,
+   "sure_sn": 43.9,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,7 +126,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 36.7,
+   "sure_sn": 53.7,
    "zafer": true,
    "once": {
     "lvl": 15,
@@ -151,7 +151,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.ogg",
-     "t": 14.74,
+     "t": 14.88,
      "paused": false
     }
    ],
@@ -178,7 +178,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
-     "t": 2.94,
+     "t": 3.52,
      "paused": false
     }
    ],
@@ -194,16 +194,15 @@
     "bt.start",
     "swing.sword",
     "hit.sword",
+    "bt.crit",
     "mob.death",
-    "bt.wave",
+    "bt.special",
     "mob.attack",
     "hit.dagger",
     "hero.hit",
     "ui.ach",
     "bt.victory",
-    "rar.0",
-    "bt.special",
-    "bt.crit"
+    "bt.wave"
    ],
    "sfxDosya": [
     "audio/v51/sfx.ogg"
@@ -214,7 +213,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · a5cd693 · SHA-256 1514df24da3c · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 24c6cdc · SHA-256 878b45eee361 · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -237,11 +236,11 @@
   "ocak_1280x800_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 129,
+  "istek": 132,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 126.8,
+ "sure_sn": 165.7,
  "gecti": true
 }
