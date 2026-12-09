@@ -1,0 +1,173 @@
+{
+  "file": "VARLIKLAR/KORANT_ORTAK_IKON_ATLAS.webp",
+  "width": 1056,
+  "height": 792,
+  "sprites": {
+    "Ortak_hud_avantajlar_ikon": {
+      "x": 4,
+      "y": 4,
+      "w": 512,
+      "h": 512
+    },
+    "Ortak_hizli_av_tokeni": {
+      "x": 532,
+      "y": 4,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_aktif": {
+      "x": 796,
+      "y": 4,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_erken_donus": {
+      "x": 532,
+      "y": 268,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_kilitli_savas": {
+      "x": 796,
+      "y": 268,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_premium_24s": {
+      "x": 4,
+      "y": 532,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_premium_2x": {
+      "x": 268,
+      "y": 532,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_pusulasi": {
+      "x": 532,
+      "y": 532,
+      "w": 256,
+      "h": 256
+    },
+    "Ortak_kesif_tamamlandi_bildirim": {
+      "x": 796,
+      "y": 532,
+      "w": 256,
+      "h": 256
+    }
+  },
+  "sha256": "7c647da256f57a99f1e1c610c4d704f27d28ed70e0560e7d305b3786f39de513",
+  "source_sprites": [
+    {
+      "sprite": "Ortak_hizli_av_tokeni",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/01_Token/Ortak_hizli_av_tokeni.png",
+      "source_sha256": "cf95a45a87758afc562d9aaa58aae3e3986fe630c983cc91ff8d2f4c181b4e8f",
+      "rect": {
+        "x": 532,
+        "y": 4,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_aktif",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_aktif.png",
+      "source_sha256": "086b49219946ca44fe9a227c29b58627faa5e3fc3de82e7047d995e33abb6a18",
+      "rect": {
+        "x": 796,
+        "y": 4,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_erken_donus",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_erken_donus.png",
+      "source_sha256": "083f37d0257fe2507004db6dd5d4f5080cae18543784402b4f3192a94e26fd21",
+      "rect": {
+        "x": 532,
+        "y": 268,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_kilitli_savas",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_kilitli_savas.png",
+      "source_sha256": "1d4b8af21bf5a184dd8ac392a1103d45bfe0abcedd97633940b0c7b115d8df09",
+      "rect": {
+        "x": 796,
+        "y": 268,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_premium_24s",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_premium_24s.png",
+      "source_sha256": "693d208051448161b3c5230d040f9c17a68e4cedf16d9900254019a41c9dcff1",
+      "rect": {
+        "x": 4,
+        "y": 532,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_premium_2x",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_premium_2x.png",
+      "source_sha256": "c9697731c71f28d3470e7a658a814da1c15aa6459dd2b34c0632b4958d37b355",
+      "rect": {
+        "x": 268,
+        "y": 532,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_pusulasi",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_pusulasi.png",
+      "source_sha256": "d02a172de3a7f2b63231858e1ca41e3c8f2b27984907034fba958f4dde08151d",
+      "rect": {
+        "x": 532,
+        "y": 532,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_kesif_tamamlandi_bildirim",
+      "source_archive": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI.zip",
+      "source_path": "KORANT_V51_HIZLI_AV_VE_KESIF_GRAFIK_PAKETI/03_VARLIKLAR_RGBA_PNG/02_Kesif_Ikonlari/Ortak_kesif_tamamlandi_bildirim.png",
+      "source_sha256": "80e2443b380b6ea473075295960a70f261bb1f3997fd9d7b5ecb8fdd697011b5",
+      "rect": {
+        "x": 796,
+        "y": 532,
+        "w": 256,
+        "h": 256
+      }
+    },
+    {
+      "sprite": "Ortak_hud_avantajlar_ikon",
+      "source_archive": "KORANT_V51_SEFER_HARITASI_VE_REV03_NIHAI_PAKETI.zip",
+      "source_path": "KORANT_V51_SEFER_HARITASI_VE_REV03_NIHAI_PAKETI/03_URETIM_VARLIKLARI_RGBA_PNG/Ortak/Ortak_hud_avantajlar_ikon.png",
+      "source_sha256": "7d51ac97efa39f3131773e02c6e7ce0479ec8900f0dbd7feccfc22eb82ca1143",
+      "rect": {
+        "x": 4,
+        "y": 4,
+        "w": 512,
+        "h": 512
+      }
+    }
+  ],
+  "verification": "Same atlas geometry and exact alpha mask; RGB lossy WebP q85. Original PNGs in archive."
+}

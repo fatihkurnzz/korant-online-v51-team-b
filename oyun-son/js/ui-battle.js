@@ -65,11 +65,12 @@ function gateZones() {
     return `<button class="st ${s.kind} ${s.gate ? 'pic' : ''} ${open ? '' : 'lock'}" data-a="stage" data-id="${s.id}" data-t="${T}">${s.gate ? mobImg(s.gate, false, 'tile') : ''}<b>${s.n}</b>${open ? (s.kind === 'boss' && !bossAvailable(S, s.id, T) ? '<span>YARIN</span>' : stars(st)) : `<span class="ri">${svg('lock')}</span>`}</button>`;
   }).join('');
   // Bölgeler en üstte, tek satırda; seçili bölgenin manzarası sayfanın arka planı olur (index.html: .zbg)
-  requestAnimationFrame(stgSigdir); // B3 tur 5: çizimden sonra ızgara tam satıra (667)
+  const harita = hooks.seferMap?.({ Z, T, stages, SS }) || ''; // Sefer haritası (ui-kesif.js): panorama + düğümler; yoksa eski ızgara
+  if (!harita) requestAnimationFrame(stgSigdir); // B3 tur 5: çizimden sonra ızgara tam satıra (667)
   const mapBg = new URL(GATE_MAP, location.href).href; // P28: seçili bölgenin coğrafyası ortada (GATE_MX); mutlak adres (değişken css/ altından çözülmesin)
-  return `<div class="zbg z${Z.id}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span>${zoneOpen(z.id) ? `<em class="zr-yil">${zoneStages(z.id, T).reduce((n, x) => n + (SS[x.id] || 0), 0)}/${stages.length * 3} ★</em>` : ''}</button>`).join('')}</div>${tierBar()}${bagNote()}
-    <h3>${Z.name}${T ? ` (${STAGE_TIERS[T].name})` : ''} <span class="mut">· Sv. ${T ? STAGE_TIERS[T].lvl : `${Z.lv[0]}-${Z.lv[1]}`} · ${total}/${stages.length * 3} ★</span></h3>${T ? tierNote(T) : `<p class="mut">${Z.desc}</p>`}${hooks.zoneInfo?.(Z.id) || ''}
-    <div class="stg wide">${tiles}</div><span class="stg-ipucu" hidden aria-hidden="true"></span><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p></div>`;
+  return `<div class="zbg z${Z.id}${harita ? ' sfr' : ''}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span>${zoneOpen(z.id) ? `<em class="zr-yil">${zoneStages(z.id, T).reduce((n, x) => n + (SS[x.id] || 0), 0)}/${stages.length * 3} ★</em>` : ''}</button>`).join('')}</div>${tierBar()}${bagNote()}
+    ${harita ? (T ? tierNote(T) : '') : `<h3>${Z.name}${T ? ` (${STAGE_TIERS[T].name})` : ''} <span class="mut">· Sv. ${T ? STAGE_TIERS[T].lvl : `${Z.lv[0]}-${Z.lv[1]}`} · ${total}/${stages.length * 3} ★</span></h3>${T ? tierNote(T) : `<p class="mut">${Z.desc}</p>`}${hooks.zoneInfo?.(Z.id) || ''}`}
+    ${harita || `<div class="stg wide">${tiles}</div><span class="stg-ipucu" hidden aria-hidden="true"></span><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p>`}</div>`;
 }
 // B3 tur 5 (G2): 667×375'te aşama ızgarası (.stg.wide) satır satır kaydırılır; uzun bölge açıklaması (ör. Sisli Çukur, 3 satır) ızgarayı
 // aşağı itince ikinci satır pencerenin altında yarım kalıyordu → ızgara yüksekliği sayfada kalan alana TAM satır olarak yuvarlanır (en az 1).
@@ -185,7 +186,8 @@ function renderVs() {
   const c = VS, left = vsLeft(), me = left[0];
   const pw = left.reduce((a, u) => a + power(u), 0);
   const all = c.waves ? c.waves.flat() : [], foe = all.length ? vsMain(all) : null, fpw = c.waves ? Math.max(...c.waves.map(w => w.reduce((a, u) => a + power(u), 0))) : 0;
-  const can = c.can !== false, mine = !c.left, gnm = c.loot ? ganimetSerit(c.loot, 'vs2-gnm') : ''; // O-3: ek satırla aynı sırada (boss ipucunun yanında)
+  const hv = hooks.vsHav?.(c) || null; // Hızlı Av / ortak bekleme / keşif kilidi (ui-kesif.js)
+  const can = c.can !== false && !hv?.kilit, mine = !c.left, gnm = c.loot ? ganimetSerit(c.loot, 'vs2-gnm') : ''; // O-3: ek satırla aynı sırada (boss ipucunun yanında)
   const meName = mine ? esc(S.name) : esc(me?.name || 'Senin tarafın'), meSub = me ? [me.lvl ? `Sv. ${me.lvl}` : '', FACTIONS[me.faction || S.faction]?.name, me.cls ? CLASSES[me.cls]?.name : ''].filter(Boolean).join(' · ') : '';
   const krAlt = mine && !!c.waves; // B3 Tur 14 (yalnız yerleşim): Karakter düğmesi portrenin üstünden alt satıra, Başla'nın yanına (44 px)
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
@@ -193,9 +195,9 @@ function renderVs() {
   return `<div class="vs vs2">${vsBg(c)}<div class="vside a"><div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span></div><div class="vs2-gv">${vsArt(me, mine)}${others}</div><div class="vs2-yan">${vsStat(me, pw)}${mine && !krAlt ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div></div>
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}<div class="vs2-mod">${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}<button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button></div></div>
     <div class="vside b${c.args?.mode === 'well' ? ' avci' : ''}"><div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span></div><div class="vs2-gv">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}</div>${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}<div class="vs2-yan">${vsStat(foe, fpw)}</div></div></div>
-    ${c.extra || (gnm && c.waves) ? `<div class="vs2-extra${gnm && c.waves ? ' gnm' : ''}">${c.extra || ''}${c.waves ? gnm : ''}</div>` : ''}
+    ${c.extra || (gnm && c.waves) ? `<div class="vs2-extra${gnm && c.waves ? ' gnm' : ''}">${c.extra || ''}${c.waves ? gnm : ''}</div>` : ''}${hv?.serit || ''}
     <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : gnm ? gnm.replace('gnm-serit vs2-gnm', 'gnm-serit vs2-gnm alt') : '<span class="sp"></span>'}
-      ${krAlt ? '<button class="btn vs2-kr vs2-kr2" data-a="vsForm">Karakter</button>' : ''}<button class="btn red big vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Başla'}${c.energy ? ` ${ri('energy', '#fff')} ${c.energy}` : ''}</button></div>`;
+      ${krAlt ? '<button class="btn vs2-kr vs2-kr2" data-a="vsForm">Karakter</button>' : ''}<button class="btn red big vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Başla'}${c.energy ? ` ${ri('energy', '#fff')} ${c.energy}` : ''}</button>${hv?.btn || ''}</div>`;
 }
 // O-3 / O-9: "Olası Ganimet" şeridi. Veri yalnız sunucudan: codex.stage { stage, tier } / codex.dungeon { mode, floor? } →
 // loot: [{ id, tip, derece }] (en çok 4; olasılık yok). Mevcut ganimet ikonları (dropIco: eşya karesi / kaynak çinisi) ve

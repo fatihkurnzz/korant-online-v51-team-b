@@ -40,6 +40,7 @@ import './ui-anit.js'; // Anıt Savaşı: Şaman Yashka'dan (19 Kas) // Kristal 
 import './ui-klavye.js'; // döndürülmüş kipte (dik telefon) oyunun yatay ekran klavyesi
 import './ui-denetci.js'; // Oyun Denetçisi: FPS, kare süresi, bellek ölçümü // Zindanlar: mini sahneler ve ilerleme yolları // Meydan (CZ - PK): Savaş, Savunma, Meydan Marketi, Şan Dükkânı // çevrimiçi ödülleri (15 dk · 30 dk · 1 sa · 2 sa)
 import './ui-ahir.js'; // P28: Ahır (yoldaşlar) ve üç binanın ortak tam ekran katmanı
+import './ui-kesif.js'; // Savaş menüsü 1×4, Keşif, Sefer haritası, Hızlı Av, Avantajlar (ui-hub ve ui-battle'dan sonra)
 import './ui-han.js'; // P28: Han (içecek buff'ları, Sıcak Çorba, HUD rozeti)
 import './ui-zafer.js'; // P28: Zafer Anıtı (son halk savaşı, günlük ödül)
 export { showHub, showCreate } from './ui-hub.js';

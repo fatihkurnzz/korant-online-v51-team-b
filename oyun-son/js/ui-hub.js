@@ -374,7 +374,7 @@ function havaHtml(s2) {
   const eff = k === 'clear' ? '<span class="n">Hava dingin · Etkisi yok</span>' : parts.map((x, i) => `<span class="${i ? 'c' : 'b'}">${esc(x)}</span>`).join('');
   const nxt = nx ? `Sonraki dilim (${clockOf(nx.from)}): ${WEATHER[nx.k].name}${nx.k === 'clear' ? ' · Etkisi yok' : ' · ' + WEATHER[nx.k].short}` : '';
   return `<button class="ph-main" data-a="p23Hava" aria-expanded="${hvOpen}"><i class="ph-ico" style="background-image:var(--v15-hava-${v15Hava(k, t)}, var(--p23-hava-${HV_ICON[k]}))"></i><span class="ph-t"><b>${clockOf(t)} · <span class="ph-wn">${esc(W.name)}</span></b><span class="ph-e">${eff}</span></span></button>
-    <button class="ph-srv" data-a="server" title="Sunucu bilgileri">${s2 ? `<span class="s2-sv"><b>${esc(SERVER.name)}</b><small>Sunucu</small></span>` : ''}${s2 ? '' : esc(SERVER.name) + ' '}▾</button>
+    ${hooks.avHud?.() || '<button class="ph-srv" data-a="server" title="Sunucu bilgileri">▾</button>'}
     <div class="ph-tip" role="tooltip"><b>${esc(W.name.toLocaleUpperCase('tr'))} · ${clockOf(cur.from)}–${clockOf(cur.to)}</b><span>${esc(W.line)}</span><em>${esc(nxt)}</em></div>`;
 }
 const havaBox = () => `<div class="p23-hv ${hvOpen ? 'open' : ''}">${havaHtml()}</div>`;
@@ -567,7 +567,7 @@ function p23Drawer() {
   p23Images();
   const card = (a, g, t, sub, dot) => `<button class="mc" data-a="${a}"><span class="mc-g" style="--g:var(--p23-glif-${g})"></span><span class="mc-t"><b>${t}</b><small>${sub}</small></span>${dot ? '<i class="mc-dot"></i>' : ''}</button>`;
   const ic = (a, g, t, sub) => `<button class="mc" data-a="${a}"><span class="mc-g s2i">${g}</span><span class="mc-t"><b>${t}</b><small>${sub}</small></span></button>`; // 23 Kas: sağ raydan kalkan kısayollar (simge SVG)
-  showModal(`<div class="p23m-hd"><h2>Menü</h2><button class="p23m-srv" data-a="server"><i style="--g:var(--p23-glif-sunucu)"></i>Sunucu: <b>${esc(SERVER.name)}</b></button></div>
+  showModal(`<div class="p23m-hd"><h2>Menü</h2><button class="p23m-srv" data-a="server"><i style="--g:var(--p23-glif-sunucu)"></i><b>Sunucu bilgileri</b></button></div>
     <div class="p23m-grid">${[
       ...(SEHIR2 ? [ic('notifs', BELL_SVG, 'Bildirimler', 'Sunucu ve hesap bildirimleri'), ic('calendar', svg('gift'), 'Takvim', 'Giriş ödülleri ve etkinlikler'), ic('achs', svg('trophy'), 'Başarımlar', 'Başarım ve unvanlar'), ic('onlineOpen', svg('timer'), 'Çevrimiçi Ödül', 'Süreli sandıklar')] : []),
       card('rankMenu', 'siralama', 'Sıralama', 'Sunucu ve halk sıralaması'),
@@ -662,7 +662,7 @@ function p23Profile() {
   const porSt = bx ? `position:absolute;max-width:none;width:${(51200 / rw).toFixed(1)}%;height:${(76800 / rh).toFixed(1)}%;left:${(-100 * l0 / rw).toFixed(1)}%;top:${(-100 * t0 / rh).toFixed(1)}%` : '';
   const held = ACH.reduce((a, A) => a + achHeld(S, A.id), 0), all = ACH.reduce((a, A) => a + A.tiers.length, 0), il = itemLevel(S);
   const eqHtml = SLOT_KEYS.map(k => { const it = eq[k] != null ? itemOf(S, eq[k]) : null; return it ? ico(it) : slotIco(k); }).join('');
-  showModal(`<h2 class="pq-ttl">Profil</h2><span class="pq-srv">Sunucu: ${esc(SERVER.name)}</span>
+  showModal(`<h2 class="pq-ttl">Profil</h2>
     <button class="pp-gear" data-a="settings" title="Ayarlar" aria-label="Ayarlar"><i style="--g:var(--p23-glif-ayarlar)"></i></button>
     <div class="pq">
       <div class="pq-l">

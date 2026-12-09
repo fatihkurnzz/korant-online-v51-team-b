@@ -16,7 +16,7 @@ let PNG = null;
 // giriş Ares'e yönlenir (seçilince not düşer); Titan kapalıdır, seçilemez. Çoklu sunucu mantığı 2C-5'te; burası yalnız görünüş.
 // 24 Kas: yeni paketle yalnız Ares listelenir; diğerleri açılınca satırlar geri eklenir (row2 = koyu "normal" plaka hazır).
 const SERVERS = [
-  { id: 'ares', name: SERVER.name, state: 'aktif', pop: 'yuksek', real: true },
+  { id: 'ares', name: SERVER.name, label: 'Korant Online', state: 'aktif', pop: 'yuksek', real: true }, // label: görünen ad (sunucu kimliği ve kayıt anahtarı değişmez)
   // { id: 'zeus', name: 'Zeus', state: 'aktif', pop: 'orta' },
   // { id: 'hera', name: 'Hera', state: 'aktif', pop: 'orta' },
   // { id: 'titan', name: 'Titan', state: 'kapali', pop: null },
@@ -54,7 +54,7 @@ export async function showStart() {
     const draw = () => {
       if (g2()) return drawG2();
       foot.innerHTML = `<div class="ld-start"><div class="ld-srv"><small>Sunucu</small>${SERVERS.map(s =>
-        `<button type="button" class="ld-sv ${s.id === sel ? 'on' : ''}" data-s="${s.id}"><b>${s.name}</b><i>${s.state}</i></button>`).join('')}</div>
+        `<button type="button" class="ld-sv ${s.id === sel ? 'on' : ''}" data-s="${s.id}"><b>${s.label || s.name}</b><i>${s.state}</i></button>`).join('')}</div>
         <button type="button" class="ld-go">${label}</button></div><div class="ld-note">${YAPIT()?.sunucuNotu?.() || ''}</div>${YAPIT()?.satir?.() || ''}`;
       foot.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => { sel = b.dataset.s; draw(); }));
       foot.querySelector('.ld-go').onclick = () => {
@@ -77,7 +77,7 @@ export async function showStart() {
       L.style.setProperty('--sv-panel', `url(data:image/webp;base64,${PNG.panel})`); L.style.setProperty('--sv-btn', `url(data:image/webp;base64,${PNG.btn})`);
       startFx(L);
       const row = s => `<button type="button" class="sv-row ${s.id === sel ? 'on' : 'off'} ${s.state}" role="radio" aria-checked="${s.id === sel}" ${pickable(s) ? '' : 'aria-disabled="true" tabindex="-1"'} data-s="${s.id}">
-        <b translate="no"><i class="sv-dot" aria-hidden="true"></i>${s.name}</b>${YAPIT() ? YAPIT().sunucuSatiri() : `<span class="sv-st">${STATE[s.state]}</span><span class="sv-pop ${s.pop || 'yok'}">${s.pop ? POP[s.pop] : '–'}</span>`}</button>`;
+        <b translate="no"><i class="sv-dot" aria-hidden="true"></i>${s.label || s.name}</b>${YAPIT() ? YAPIT().sunucuSatiri() : `<span class="sv-st">${STATE[s.state]}</span><span class="sv-pop ${s.pop || 'yok'}">${s.pop ? POP[s.pop] : '–'}</span>`}</button>`;
       foot.innerHTML = `<div class="sv-logo" role="img" aria-label="Korant Online"></div>
         <section class="sv-panel" aria-labelledby="svh"><h2 id="svh" class="sv-head">Sunucu Seçimi</h2><div class="sv-cols"><span><i aria-hidden="true"></i>Sunucu Adı</span><span><i aria-hidden="true"></i>Durum</span><span><i aria-hidden="true"></i>Nüfus</span></div><div class="sv-in">
           <div class="sv-list" role="radiogroup" aria-labelledby="svh">${SERVERS.map(row).join('')}</div>
