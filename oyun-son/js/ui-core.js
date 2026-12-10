@@ -329,6 +329,14 @@ export function redraw() {
   el.classList.toggle('wtag', !!tag && !extra && !gen);
   el.innerHTML = `${extra}${gen}${tag ? `<span class="wctx">${esc(tag)}</span>` : ''}`;
   fitRes();
+  // 10.12.2026 görsel tur: bağlam etiketi başlık süsünün altına girmesin. Önce sağa yaslanır; yine sığmıyorsa (dar iç mekân penceresi) gizlenir. Yalnız görünüm.
+  el.classList.remove('wt-sag', 'wt-yok');
+  if (el.classList.contains('wtag')) requestAnimationFrame(() => {
+    const h2 = win.querySelector('.frame > header h2'), cx = el.querySelector('.wctx'); if (!h2 || !cx) return;
+    const sol = () => cx.getBoundingClientRect().left < h2.getBoundingClientRect().right + 4;
+    const sag = () => [...win.querySelectorAll('.frame > header > :is(.x, .icm-goz)')].some(k => { const r = k.getBoundingClientRect(); return r.width && cx.getBoundingClientRect().right > r.left - 3; });
+    if (!sol()) return; el.classList.add('wt-sag'); if (sol() || sag()) el.classList.add('wt-yok');
+  });
   hooks.hud();
 }
 // ---- P27 Bölüm 2: bağlamsal üst şerit (TALIMAT.md tablosu) ----

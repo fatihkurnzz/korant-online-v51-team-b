@@ -104,7 +104,7 @@ function drawSel() {
   const list = cards(), c = list.find(x => x.id === SEL), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
   box.dataset.race = c?.race || 'sancak';
   box.innerHTML = `<div class="ks-shade" aria-hidden="true"></div>${p23On() ? '<div class="p23-seal" aria-hidden="true"><i></i><img alt="" draggable="false"></div>' : ''}<div class="ks-hero" id="kshero" aria-hidden="true"><img alt="" draggable="false"></div>
-    <header class="ks-top"><span class="ks-brand">${p23On() ? `<img class="ks-crest ks-mark" src="${p23Img('isaret')}" alt="" draggable="false">` : serverEmblem('srv-emb ks-crest')}<span><b>${GAME.name}</b><small>${serverTag()}</small></span></span><span class="ks-sp"></span>
+    <header class="ks-top"><span class="ks-brand">${p23On() ? `<img class="ks-crest ks-mark" src="${p23Img('isaret')}" alt="" draggable="false">` : serverEmblem('srv-emb ks-crest')}<span><b>${GAME.name}</b></span></span><span class="ks-sp"></span>
       <span class="ks-count">Karakterler <em>${list.length}/${max()}</em></span></header>
     <nav class="ks-list">${slots.map(card).join('')}</nav>
     <section class="ks-plate" id="ksplate">${c ? plate(c) : ''}</section>

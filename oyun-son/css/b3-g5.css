@@ -1406,3 +1406,23 @@ html.narrow[data-faction][data-faction][data-faction][data-faction][data-faction
 @media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 2/1) {
   html.sehir2[data-sehir2][data-faction][data-faction] #game #chatbar:not([hidden]) { width: calc(var(--s2u) * 418) !important; }
 }
+
+
+/* ===== 10.12.2026 — GÖRSEL KALİTE TURU (yalnız görünüm; mekanik ve metin değişmez) =====
+   1) Bağlam etiketi (sunucu saati vb.) başlık süsüyle çakışmasın (js/ui-core.js ölçer, sınıfı koyar). */
+html[data-faction] #win#win .frame > header > .wres.wt-sag { margin-right: 6px !important; }
+html[data-faction] #win#win .frame > header > .wres.wt-yok { visibility: hidden !important; }
+/* 2) Otağ · Hazine: dar iç mekân penceresinde altı özet kartı 23 px sütuna sıkışıyordu → hazine kartı üstte, kartlar altında 3 sütun. */
+html[data-faction] #win#win.icm-var .tre { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
+html[data-faction] #win#win.icm-var .tre .tgold { justify-self: center; min-width: 200px; }
+html[data-faction] #win#win.icm-var .tre .kv { width: auto !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important; }
+html[data-faction] #win#win.icm-var .tre .kv > div { padding: 4px 6px !important; font-size: 13px; line-height: 1.2; min-width: 0; }
+html[data-faction] #win#win.icm-var .tre .kv > div > small { display: block; font-size: 10.5px; line-height: 1.15; white-space: normal; }
+/* 3) Elentha pencere tepeliği: kaldırılan kuş+güneş armasının yerinde boş koyu daire kalıyordu. Otağ ve çerçeve köşelerindeki
+      mavi safir taşla aynı dil (yeni arma yok): dairenin içine CSS ile safir. */
+html[data-faction="sancak"] :is(#win .frame > header h2, #modal .box:has(#promo), #modal .box:is(.blkw, .onl, .wx)) {
+  --amb-sancak: radial-gradient(circle closest-side at 50% 50%, rgba(0,0,0,0) 0 70%, #e9cf86 72%, #8a6a22 80%, rgba(0,0,0,0) 82%),
+    radial-gradient(circle closest-side at 40% 34%, #e8f4ff 0 7%, #7fb4ff 20%, #2f6ee0 42%, #123a9c 62%, #071c56 70%, rgba(0,0,0,0) 71%);
+}
+/* 4) Karakter seçme: sol üstteki eski sunucu/logo kutusu kalktı (sunucu seçimi yok; açılış görseli zaten logoyu taşır). */
+#tksel#tksel#tksel.ks .ks-top .ks-brand { display: none !important; }

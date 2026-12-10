@@ -54,3 +54,6 @@ Araç değişikliği (`tools/kabul/ni3_denetim.mjs`): 8 → EN anahtarını da a
 V7 → iki sözcük yerine bölümün varlığı, kuraldan okuma, altı konu, elle yazılmış süre/hak sayısı olmaması ve EN aranır. Denetim yine statiktir.
 Tarayıcı (gerçek Chromium, 880×406, TR + EN): Rehber bölümü ve token metinleri ekranda doğrulandı → `../hizli_av/ekran/`.
 Elle yazılmış kalanlar (kuralla tutarlı): Rehber'de "Beklemeyi 1 Hızlı Av Tokeni kaldırır" (bedel 1, kesifops.js'te de sabit); önceki listedeki KOZ_KURAL, "Günde 3 hak.", "Premium 2×", `DUR_AD`.
+
+
+> **10.12.2026 güncelleme (geliştirici notu, kabul değil):** K4a satırındaki "karşılanmıyor" durumu 09.12 tarihlidir. 10.12'de D-1/S1 "Kül Öfkesi" mekaniği ürüne eklendi (commit `6ad2158`); güncel ölçüm ve dar marj notları `kanit_fable/b6/D1_S1_SONUC_3.md` içindedir.
