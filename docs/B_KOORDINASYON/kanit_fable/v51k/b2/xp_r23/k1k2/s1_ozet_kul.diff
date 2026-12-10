@@ -1,0 +1,4 @@
+61c61
+<     assert all(r['enrageTurn'] == E for r in g + z), 'satırların enrageTurn değeri beklenenden farklı'
+---
+>     assert all(r['enrageTurn'] == (36 if r['L'] >= 65 else E) for r in g + z), 'satırların enrageTurn değeri beklenenden farklı'

@@ -1,0 +1,30 @@
+{
+ "sema": "korant-h1-analiz/1",
+ "kip": "gelistirici",
+ "aday": "c85e364091d7716520eaf43d1d31f792acac7f23",
+ "aday_manifest_sha256": "67e5baf91bc6cfe0fc0c85f72cb918c14388897db8b44f591ac46dcccad61212",
+ "gizli_paket_sha256": "5f957c687ee952cde3461c08a70abdc7ad3b606743e66ad2c94f8c3452523bf1",
+ "tanim_sha256": "51071dc168db131eb4a2ff94a7bf7831c98e07bddef432f4752d5a52b434b165",
+ "snapshot_savas": 64,
+ "altyapi_gecerli": true,
+ "durum": "GECTI",
+ "hesaplama_tamam": true,
+ "kabul_kaniti": false,
+ "hata_sayisi": 0,
+ "yorunge_sayisi": 1024,
+ "kapi1": {
+  "n_blok": 16,
+  "ortalama": 0.29874681995809077,
+  "sd": 0.004935110834460296,
+  "ga95": [
+   0.29611708502174194,
+   0.3013765548944396
+  ],
+  "bant": [
+   0.285,
+   0.315
+  ],
+  "gecti": true
+ },
+ "xp_gecti": true
+}
