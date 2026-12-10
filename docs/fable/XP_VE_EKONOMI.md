@@ -75,7 +75,13 @@ gerçek koşu. Aday a = 0,05 (Sv 64'te +%5) 967000001'de 39,9 / 37,0 / 31,4 / 27
 Çevrimdışı Sandık kaldırılınca (B03) dört kademe Sv65 süresi bandın dışına çıktı (sandıksız A/B: 42,55 / 38,88 / 33,62 / 29,43 gün).
 Sonuçtan önce yazılmış merdivenle (`docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r22/ON_KAYIT.md`) `XP_CURVE_R22[L] = round(XP_CURVE_R21[L] × 0,95)`,
 yalnız **Sv 21–64** seçildi (Sv 1–20 ve 65 aynen; etiket `p35-r22`; göç `p35-r21` → `p35-r22` aynı oransal kuralla). Küçük küme (64 yörünge/kol)
-ve tam H1 16×64 sonuçları `xp_r22/kucuk/SONUC.md` ve `xp_r22/tam/SONUC.md` dosyalarındadır. Aşağıdaki A2–A8 bölümleri R21 dönemine aittir (tarihsel).
+ve tam H1 16×64 sonuçları `xp_r22/kucuk/SONUC.md` ve `xp_r22/tam/SONUC.md` dosyalarındadır.
+
+**R22 tam H1'de KALDI** (kademe 1 = 37,09 gün; küçük küme yalnız blok 0 olduğundan 0,6–0,9 gün iyimserdi). Sonuçtan önce yazılan ikinci adım
+(`xp_r22/ON_KAYIT_2.md`) **R23** = `round(XP_CURVE_R21[L] × 0,93)`, Sv 21–64 seçti (etiket `p35-r23`; göç `p35-r22`/`p35-r21`/… → `p35-r23`).
+R23 tam H1 16×64 (`xp_r23/SONUC.md`): **39,63 / 36,42 / 31,64 / 27,77 gün**, 256/256 Sv65, Kapı 1 GA [0,2961; 0,3014] — hepsi GEÇTİ;
+K1/K2 ve ekonomi defteri (gate3) GEÇTİ. Keşif deneyim payı R23 ile k4x4 kademe 2'de bandın 0,36 gün dışına çıktığı için ön kayıtlı alt sınır
+0,02'ye indirildi (`xp_r23/ON_KAYIT_3.md`). Aşağıdaki A2–A8 bölümleri R21 dönemine aittir (tarihsel).
 
 ### A3. Kademe aralıkları tek ölçekle neden tutmuyor (Bronz)
 

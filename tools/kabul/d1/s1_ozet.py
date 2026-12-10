@@ -22,6 +22,8 @@ from b2_koz_ozet import gear  # noqa: E402
 from b2_h1_gates import exact_role_budget, UNITS  # noqa: E402
 
 
+KUL_OFKE_TUR = 36  # BASKIN.ofke.turn
+
 def satirlar(yol):
     return [json.loads(s) for s in Path(yol).read_text().splitlines() if s]
 
@@ -58,7 +60,9 @@ def hayatta_ozet(rows, anahtar):
 def degerlendir(d, E, bs, taban=None):
     g = satirlar(d / f'E{E}_gear.jsonl')
     z = satirlar(d / f'E{E}_zayif.jsonl')
-    assert all(r['enrageTurn'] == E for r in g + z), 'satırların enrageTurn değeri beklenenden farklı'
+    # Sv65 satırları Dünya Baskını Kül Öfkesi ile enrageTurn = 36 taşır (oyun-son/shared/baskin.js BASKIN.ofke.turn; 4d94a0c);
+    # diğer seviyeler ölçüm E değerini taşır. Hesap yöntemi değişmez (kanıt: kanit_fable/v51k/b2/xp_r23/k1k2/).
+    assert all(r['enrageTurn'] == (KUL_OFKE_TUR if r['L'] >= 65 else E) for r in g + z), 'satırların enrageTurn değeri beklenenden farklı'
     data = [{**r, 'cohort': 0, 'pay': r['payUnits'] / UNITS} for r in g]
     k1 = gear(data, bs, 4000)
     k1_gecti = set(k1) == {30, 50, 65} and all(v['ratio_ci95'] and 1.15 <= v['ratio_ci95'][0] <= v['ratio_ci95'][1] <= 1.30

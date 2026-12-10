@@ -18,6 +18,7 @@ import { CLAN_LEVELS, CLAN_XP, NISAN, CLAN_QUESTS, CLAN_SHOP, HUNT_DIFF, RANKS a
 import { SEASON, STAGE_TIERS, DUNGEON_MODS, MATCH, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
 import { FEUD_MAX } from '../shared/modes.js';
 import { BASKIN, ofkeMetni } from '../shared/baskin.js'; // Dünya Baskını maddesi
+import { KULE } from '../shared/kule.js'; import { YEMIN } from '../shared/yemin.js'; import { ANIT } from '../shared/anit.js'; import { NOBET } from '../shared/nobet.js'; // açılış seviyeleri tablosu
 import { KESIF, KESIF_KEYS, HAV } from '../shared/kesif.js'; // Keşif ve Hızlı Av maddesi (NI-3 V7): süre, ağırlık, bekleme ve haklar kuraldan okunur
 import { KINGDOM, GRANT, DECREE, TERR } from '../shared/realm.js';
 import { ZONES, MOBS } from '../shared/zones.js';
@@ -87,7 +88,7 @@ export const SECTIONS = [
     intro: `Dört sınıf vardır. Oyunu tek karakterle oynarsın: ırkını ve sınıfını oluştururken seçersin, sonradan değişmez. Bir hesapta en çok ${CHAR.slots} karakter olabilir; her karakterin seviyesi, çantası, akçesi ve görevleri ayrıdır.`,
     items: () => ['# Sınıflar (1. seviye değerleri)',
       tbl(['Sınıf', 'Rol', 'Ana stat', 'Can', 'Saldırı', 'Büyü', 'Savunma', 'Hız'], CLASS_KEYS.map(k => { const C = CLASSES[k]; return [C.name, C.role, STATS[C.main].name, C.base.hp, C.base.atk, C.base.mag, C.base.def, C.base.spd]; })),
-      '# Karakter yerleri', `Açılışta karakter seçme ekranı gelir: karakterine dokunup "Oyuna gir"e bas. Yeni karakter boş bir yerden açılır; ad ${CHAR.name.min}-${CHAR.name.max} harf ya da rakamdır ve sunucuda benzersizdir. Silme kalıcıdır ve ad yazılarak onaylanır. Oyun içinden Menü → Karakter değiştir ile seçme ekranına dönülür.`,
+      '# Karakter yerleri', `Açılışta karakter seçme ekranı gelir: karakterine dokunup "Oyuna gir"e bas. Yeni karakter boş bir yerden açılır; ad ${CHAR.name.min}-${CHAR.name.max} harf ya da rakamdır ve sunucuda benzersizdir. Karakter silinemez. Oyun içinden Menü → Karakter değiştir ile seçme ekranına dönülür.`,
       '# Tek başına savaş', 'Bütün savaşlara (bölgeler, zindanlar, Boss’lar, etkinlikler ve Meydan) karakterinle tek başına girersin. Yaratık dalgaları tek karaktere göre kuruludur: bir dalgada en çok üç yaratık olur; eksilen yaratıkların deneyimi, akçesi ve eşya şansı kalanlara pay edilir.'],
     tip: 'Şifacı kendini iyileştirebildiği için uzun savaşlarda, Büyücü ve Suikastçı ise çabuk bitirdiği savaşlarda öne çıkar.' },
 
@@ -97,7 +98,8 @@ export const SECTIONS = [
       '# Nitelik puanları', `Her seviye ${STAT_POINTS_PER_LEVEL} nitelik puanı verir. Dört nitelik vardır:`, tbl(['Nitelik', 'Etkisi'], Object.values(STATS).map(s => [s.name, s.desc])),
       `Puanları sıfırlamak, seviyen × ${RESET_COST(1)} akçedir (65. seviyede ${tr(RESET_COST(65))}).`,
       '# Seviyeyle açılanlar', tbl(['Özellik', 'Seviye'], [['Örs', UNLOCK.anvil], ['Meydan', UNLOCK.arena], ['Maden', UNLOCK.mine], ['Pazar', UNLOCK.market], ['Klan', UNLOCK.clan], ['Avcı Seferi', UNLOCK.well], ['Şan Divanı', UNLOCK.hall],
-        ['Kader Çarkı', UNLOCK.wheel], ['Yeraltı Ocağı', UNLOCK.depth], ['Mühürlü Oda', UNLOCK.seal], ['Canlı Meydan', UNLOCK.live], ['Gök Yarığı', UNLOCK.rift], ['Sancak Savaşı', UNLOCK.banner], ['Hisar Kuşatması', UNLOCK.siege], ['Usta Sınavı', UNLOCK.trial]])],
+        ['Kader Çarkı', UNLOCK.wheel], ['Yeraltı Ocağı', UNLOCK.depth], ['Mühürlü Oda', UNLOCK.seal], ['Canlı Meydan', UNLOCK.live], ['Gök Yarığı', UNLOCK.rift], ['Sancak Savaşı', UNLOCK.banner], ['Hisar Kuşatması', UNLOCK.siege], ['Usta Sınavı', UNLOCK.trial],
+        ['Anıt Savaşı', ANIT.minLevel], ['Taş Yemini', YEMIN.unlock], ['Kristal Nöbeti', NOBET.brackets.low.min], ['Dünya Baskını', BASKIN.lvl], ['Kül Kulesi', KULE.unlock]].sort((a, b) => a[1] - b[1]))],
     tip: 'Yeni bir kilit açıldığında ana ekrandaki ilgili bina ya da düğme canlanır.' },
 
   { id: 'yetenek', icon: 'usta', title: 'Yetenekler ve Uzmanlık', go: { act: 'party', label: 'Karakter' },

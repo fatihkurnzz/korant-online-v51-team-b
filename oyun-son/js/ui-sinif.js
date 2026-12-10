@@ -101,7 +101,7 @@ ACT.pathPick = d => {
     <div class="ypk">${mine ? `<span class="ypp">${yico(sigil(mine), 'big')}<b>${PATHS[mine].name}</b></span><i>→</i>` : ''}<span class="ypp to">${yico(sigil(d.k), 'big')}<b>${P.name}</b></span></div>
     <p><b>${name}</b> ${mine ? `${PATHS[mine].name} yolundan ${P.name} yoluna geçecek.` : `${P.name} yoluna girecek.`}</p>
     <div class="kv ykv"><div><small>Bedel</small>${fee > 0 ? `${ri('akce')}${fmt(fee)} akçe` : 'Bedelsiz'}</div><div><small>Akçen</small>${ri('akce')}${fmt(S.akce)}</div><div><small>Sonraki değişiklik</small>${next > 0 ? `${fmt(next)} akçe` : 'Bedelsiz'}</div></div>
-    <p class="mut">${mine ? `${PATHS[mine].name} yetenekleri düzenden çıkar ve kapanır; ${P.name} yeteneklerinden seviyesi gelenler açılır.` : 'Yolun yetenekleri seviyeyle açılır.'} Yetenek ağaçların, nitelik puanların ve eşyaların aynen kalır.</p>
+    <p class="mut">${mine ? `${PATHS[mine].name} yetenekleri düzenden çıkar ve kapanır, ${PATHS[mine].name} ağacına verdiğin puanlar geri döner; ${P.name} yeteneklerinden seviyesi gelenler açılır.` : 'Yolun yetenekleri seviyeyle açılır.'} Ortak ağacın, nitelik puanların ve eşyaların aynen kalır.</p>
     ${poor ? '<p class="bad">Yeterli akçen yok.</p>' : ''}
     <div class="mbtns"><button class="btn green" data-a="pathGo" data-k="${d.k}" ${poor ? 'disabled' : ''}>${mine ? `Yolu değiştir (${feeText(fee)})` : 'Yolu seç'}</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'ybox');
 };
