@@ -12,10 +12,11 @@ import { mailText } from './chatfilter.js';
 import { fail, int, addItem, removeItems, pay, grantAll, busy, used, count } from './util.js';
 import { validName, tick, perks, premTier } from './state.js';
 import { marketTax } from './calc.js';
+import { npcShelfPrice } from './npc.js';
 import { apply } from './game.js';
-import { botParty, botName, botClanName, botFromId, botBrief, botLook, isBot, BOT_LINES, BOT_REPLIES } from './bots.js';
+import { botParty, botName, botClanName, botFromId, botBrief, botLook, isBot } from './bots.js';
 import { nameKey } from './memstore.js';
-import { rng, pickFrom, weighted } from './rng.js';
+import { rng, weighted } from './rng.js';
 import { GUARD, gate, banOf, banText, banView, clientGate, flagOf, report, priceBounds, inBand, fairValue, vsUsed } from './guard.js';
 import { WELCOME_MAIL } from './meta.js';
 import { META_WORLD, META_READ_ONLY, afterAction } from './metaops.js';
@@ -25,6 +26,7 @@ import { capeOf, defaultBanner, hqPct } from './clan.js';
 // Gözcü Kulesi: Meydan savunma kaydındaki kahramanların can ve savunması +% (kayıt arena.list'te yazılır)
 const gozcu = (p, units) => { const k = hqPct(p, 'gozcu'); return k > 0 ? units.map(u => ({ ...u, maxHp: Math.round(u.maxHp * (100 + k) / 100), def: Math.round(u.def * (100 + k) / 100) })) : units; };
 import { PAY_WORLD, PAY_READ_ONLY } from './pay.js';
+import { PROMO_WORLD } from './promo.js';
 import { pvpWorld, PVP_READ_ONLY } from './pvpops.js';
 import { docRating } from './pvp.js';
 import { SUPPORT_WORLD, SUPPORT_READ_ONLY } from './destekops.js';
@@ -32,7 +34,6 @@ import { socialWorld, SOCIAL_READ_ONLY, chatGate, hideBlocked, visibleConvs, rel
 import { REALM_WORLD, REALM_READ_ONLY, realmBefore, realmAfter, taxTo, rulerIds, rulersNow, realmPin, terrBrief } from './realmops.js';
 import { REPORT_WORLD, REPORT_READ_ONLY, afterBattle } from './reportops.js';
 import { SETTINGS_WORLD, SETTINGS_READ_ONLY } from './settings.js';
-import { SANDIK_WORLD } from './sandik.js';
 import { SERIES_WORLD } from './minidizi.js';
 import { MQ_WORLD } from './anagorev.js';
 import { RANK_WORLD, touchPlayer, frameOf } from './rankper.js';
@@ -57,6 +58,13 @@ const HOUR = 3600000;
 // buyHi katına kadar olan ilanı alır. buyHi > sellLo olursa "yapay satıcıdan al → yapay alıcıya sat" döngüsü sınırsız akçe
 // üretir (Fable güvenlik denetimi G-01: eski tavan ×1,5'ti). buyHi ≤ sellLo kalmalı (vergi ve ilan ücretiyle döngü zarardır).
 export const BOT_MARKET = { sellLo: 0.7, sellSpan: 0.9, buyHi: 0.7 };
+// Yapay alıcının bir ilana ödeyeceği en yüksek fiyat: adil değerin buyHi katı. Tüccar'ın sattığı Standart tabanlarda taban
+// değer Tüccar raf fiyatını aşamaz (eldiven/çizme rafta 0,63×referans; adil değer parça katsayısını bilmediği için eskiden
+// yapay alıcı bunlara raf fiyatından fazla ödüyordu → risksiz Tüccar→Pazar döngüsü). Nadir/Eşsiz ve su verilmişler etkilenmez.
+export function botBuyCeil(item) {
+  const fv = fairValue(item), raf = !item.r && (!item.g || itemBase(item.b)?.unique) ? npcShelfPrice(item.b) : null; // Paper Mage setleri (eşsiz taban, rafta) dahil
+  return (raf == null ? fv : fv - Math.max(0, refPrice({ ...item, p: 0 }) - raf)) * BOT_MARKET.buyHi;
+}
 const SOLO_MAIL = 'solo-iade', SOLO_TEXT = 'Korant Online artık tek karakterle oynanıyor; kopya kahraman yerleri kalktı. Satın aldığın İkinci Kopya Yeri’nin karşılığı Yakut olarak iade edildi. Diğer kahramanlarının eşyaları çantanda duruyor.';
 
 // ---------- Pazar ----------
@@ -213,7 +221,7 @@ export const WORLD = {
       if (!L) { if (mails.some(m => m.doc.listing === id)) keep.push(id); continue; } // satıldı: posta alınınca yuva boşalır
       if (L.doc.exp <= ctx.now) {
         if (p.items.length < BAG_LIMIT) { addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}) }); del(ctx, 'market', id, L.ver); continue; }
-      } else if (ctx.bots && ctx.now - L.doc.at > 45000 && L.doc.price <= fairValue(L.doc.item) * BOT_MARKET.buyHi && ctx.rand() < 0.5) {
+      } else if (ctx.bots && ctx.now - L.doc.at > 45000 && L.doc.price <= botBuyCeil(L.doc.item) && ctx.rand() < 0.5) {
         del(ctx, 'market', id, L.ver);
         mail(ctx, ctx.pid, `Satıldı: ${itemName(L.doc.item)}`, [{ t: 'akce', n: saleNet(L.doc.price, p.faction) }], { listing: id });
         taxTo(ctx, p.faction, L.doc.price - saleNet(L.doc.price, p.faction), 'market');
@@ -403,9 +411,11 @@ export const WORLD = {
   ...RANK_WORLD, // dönemlik sıralamalar, ödüller, çerçeveler (rankper.js)
   ...META_WORLD, // bildirim merkezi (metaops.js)
   ...MQ_WORLD, // ana görev ağacı (anagorev.js)
-  ...SANDIK_WORLD, // çevrimdışı ödül sandığı (sandik.js)
+  // Çevrimdışı ödül sandığı oyundan kaldırıldı: eski istemciden gelen istek ödülsüz reddedilir (eski kayıttaki p.ofc alanı okunmaz, yeni kayıtta üretilmez)
+  'ofc.claim'() { fail('removed', 'Çevrimdışı sandık oyundan kaldırıldı.'); },
   ...SERIES_WORLD, // mini dizi (minidizi.js)
   ...SETTINGS_WORLD, // hesap sekmesi: kimlik ve saklanan ayarlar (settings.js)
+  ...PROMO_WORLD, // promosyon kodu: hesap başına atomik tek kullanım (promo.js)
   ...PAY_WORLD, // gerçek parayla satın alma: katalog, Yakut Kartı, geçmiş (pay.js)
   ...socialWorld({ chKey, whoIs, look: friendLook }), // şikâyet, engel listesi, arkadaşlar (social.js)
   ...ANN_WORLD, // sunucu duyuru şeridi ve genel sohbetin sabit duyurusu (duyuru.js)
@@ -549,20 +559,6 @@ function touchConv(idx, withId, who, last, at, unread) {
   idx.convs.sort((a, b) => b.at - a.at); idx.convs.length = Math.min(idx.convs.length, 30);
 }
 const saveConv = (ctx, owner, idx) => put(ctx, 'pmidx', owner, { convs: idx.convs }, idx.ver, { k1: owner, n1: ctx.now });
-// Yapay oyuncular: kanal bir süredir sessizse bir cümle yazar (yalnızca ctx.bots açıkken)
-async function botChatter(ctx, key, champ, faction = null) { // faction: ırk kanalında yalnızca o ırkın yapay oyuncuları konuşur
-  const last = (await ctx.store.query('chat', { k1: key, order: '-n1', limit: 1 }))[0];
-  if (last && ctx.now - last.doc.at < 20000 + ctx.rand() * 25000) return null;
-  // arada bir unvan sahibi yapay oyuncular konuşur: şampiyon (%12) ya da lider klanın bir üyesi (%22)
-  const members = champ.members.filter(isBot), dice = ctx.rand();
-  const vip = dice < 0.12 && isBot(champ.player) ? champ.player : dice < 0.34 && members.length ? pickFrom(ctx.rand, members) : null;
-  const vb = vip ? botFromId(vip) : null;
-  const b = vb && (!faction || vb.faction === faction) ? vb : botParty(Math.floor(ctx.rand() * 400) + 100, 15 + Math.floor(ctx.rand() * 55), 0.5, faction || undefined);
-  const doc = { from: b.id, name: b.name, faction: b.faction, lvl: b.lvl, ...botLook(b.id), text: pickFrom(ctx.rand, BOT_LINES), at: ctx.now - 1 };
-  const id = msgId(ctx, doc.at);
-  put(ctx, 'chat', id, doc, null, { k1: key, n1: doc.at });
-  return { id, doc };
-}
 const viewOpp = o => ({ name: o.name, faction: o.faction, lvl: o.lvl, power: o.units?.length > 1 ? power(soloUnits(o.units)[0]) : o.power, il: o.il ?? null, rating: o.rating, units: soloUnits(o.units).map(u => ({ cls: u.cls, wm: u.wm, faction: u.faction, ...(u.v ? { v: u.v } : {}), ...(u.cape ? { cape: u.cape } : {}) })) });
 // Savunma kaydı silinen (yasaklanan) oyuncu, daha önce alınmış rakip listelerinden de düşer
 async function stillListed(ctx, opp) {

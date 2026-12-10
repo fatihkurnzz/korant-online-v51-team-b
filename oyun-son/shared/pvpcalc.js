@@ -1,38 +1,12 @@
-// "pvp" paketinin bölge, eşya ve yetenek tablolarına dayanan saf hesapları: Nöbet (uzun oto-farm) birikimi ve
+// "pvp" paketinin bölge, eşya ve yetenek tablolarına dayanan saf hesapları:
 // "Dönüm noktaları" (hangi seviyede ne açılır). Gizli tablo içermez; istemciye sunulur. Tablolar pvp.js'tedir.
 import { UNLOCK, GAME, CLASSES, CLASS_KEYS, SKILL_POINTS_FROM_LEVEL, TREE_NODES, ENERGY } from './content.js';
-import { ZONES, stageDef, stageId, mobXp, mobAkce } from './zones.js';
+import { ZONES } from './zones.js';
 import { TIERS, COEF } from './items.js';
 import { classSkills } from './skills.js';
 import { PATH } from './paths.js';
-import { perks } from './state.js';
-import { FARM, farmFocus, STAGE_TIERS, starsOf, validTier, CLIMB } from './pvp.js';
+import { STAGE_TIERS, CLIMB } from './pvp.js';
 import { KINGDOM, GRANT } from './realm.js';
-
-const HOUR = 3600000;
-
-// ---------- Nöbet ----------
-// Nöbet tutulabilecek bölge: o zorluk kademesinde son boss'u geçilmiş olmalı
-export const farmZoneOpen = (p, z, tier = 0) => Number.isInteger(z) && z >= 1 && z <= ZONES.length && validTier(tier) && !!starsOf(p, tier)[stageId(z, FARM.boss)];
-// Nöbetin "oynadığı" stage: bölgenin son yaratık aşaması
-export const farmRef = (z, tier = 0) => stageDef(stageId(z, FARM.ref), tier);
-// Tick (10 dakika) başına deneyim ve akçe: aşamanın tam kazancı × odağın oranı (üst kademede akçe çarpanıyla)
-export function farmRate(z, tier, focus) {
-  const d = farmRef(z, tier), F = farmFocus(focus);
-  let xp = 0, akce = 0;
-  for (const u of d.waves.flat()) { xp += mobXp(u.lvl, u.rank); akce += mobAkce(u.lvl, u.rank); }
-  return { stage: d.id, lvl: d.lvl, kills: d.waves.flat().length, xp: xp * F.xp, akce: akce * F.akce * (tier ? STAGE_TIERS[tier].akce : 1) };
-}
-export const farmCapHours = (p, now) => perks(p, now).idleHours;
-// Süren nöbetin birikimi: geçen süre sunucu saatinden hesaplanır, tavanla sınırlıdır (eşyalar toplarken zarla belirlenir)
-export function farmStock(p, now) {
-  return null; // Nöbet oyundan kaldırıldı
-  const f = p.farm;
-  if (!f || !f.z) return null;
-  const cap = farmCapHours(p, now) * HOUR / FARM.tickMs, ticks = Math.max(0, Math.min(cap, Math.floor((now - f.at) / FARM.tickMs))), R = farmRate(f.z, f.t, f.f);
-  return { z: f.z, tier: f.t, focus: f.f, stage: R.stage, ticks, cap, xp: Math.round(R.xp * ticks), akce: Math.round(R.akce * ticks), fullAt: f.at + cap * FARM.tickMs };
-}
-export const farmFullAt = (p, now) => farmStock(p, now)?.fullAt || 0;
 
 // ---------- Dönüm noktaları ----------
 // Seviye atlamak yalnızca stat değildir: hangi seviyede hangi bina, mod, yetenek ve eşya kademesi açılır. Liste, kuralların

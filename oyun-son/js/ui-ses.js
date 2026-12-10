@@ -88,6 +88,8 @@ taps.add((type, payload, p) => {
       return;
     }
     if (type === 'notif.read') { unread = 0; return; }
+    // Kristal Nöbeti: sonuç ezgisi coop.done ile çalar; aynı odanın sonuç ekranı (ui-nobet.js showResult 'coop:<oda>') ikinci kez çalmaz
+    if (type === 'coop.done') { const L = actionSounds(type, r, payload); if (L.length && payload?.id != null) lastBattleResultId = 'coop:' + payload.id; for (const [n, o] of L) ui(n, 3, o); return; }
     for (const [n, o] of actionSounds(type, r, payload)) ui(n, 3, o);
   }, err => {
     if (type === 'battle.finish' && err?.info?.done) { playBattleResult(payload?.id, err.info.done); return; }

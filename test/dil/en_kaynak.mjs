@@ -99,7 +99,12 @@ const ornek = s => s.replace(/\{\d+\}/g, '5');
 // anahtar sondaki simgeyi de taşıyabilir ("Bölgelere git ›"): parça, parametreleri joker sayılarak anahtarlarla da eşlenir.
 // Joker yalnız {n} ya da sayı/işaret benzeri kısa bir değerle eşleşir (ad gibi serbest metin eşleşmez; aksi hâlde '{0} X' her 'Y X' anahtarını tutar).
 const SOZ = [];
-for (const f of ['en-ui.js', 'en-content.js']) { const M = await import(pathToFileURL(join(R, 'js/i18n', f)).href); for (const T of Object.values(M)) if (T && typeof T === 'object') for (const k of Object.keys(T)) SOZ.push(k.replace(/\s+/g, ' ').trim()); }
+// EN_CODES sözlük DEĞİLDİR (yalnız sunucu hata kodu → ileti; i18n.js D.codes): anahtarları çeviri anahtarı sayılmaz. Oraya yanlışlıkla
+// yazılmış arayüz dizgesi (kod biçiminde olmayan anahtar) hiç çevrilmez; eskiden burada sözlük anahtarı sayılıp sahte yeşil veriyordu.
+const KOD_DISI = [];
+for (const f of ['en-ui.js', 'en-content.js']) { const M = await import(pathToFileURL(join(R, 'js/i18n', f)).href); for (const [ad, T] of Object.entries(M)) if (T && typeof T === 'object') {
+  if (ad === 'EN_CODES') { for (const k of Object.keys(T)) if (!/^[a-z0-9*-]+$/.test(k)) KOD_DISI.push(k); continue; }
+  for (const k of Object.keys(T)) SOZ.push(k.replace(/\s+/g, ' ').trim()); } }
 const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const anahtarVar = p => { const re = new RegExp('^[·•›»\\s]*' + p.split(/\{\d+\}/).map(esc).join('(?:\\{\\d+\\}|[\\d.,%+×/:\\s−-]{0,12})') + '\\s?[›‹»«→…:!?.·]*$'); return SOZ.some(k => re.test(k)); };
 const kalanMi = s => { let o = I.tr(ornek(s)); if (BASLIK.has(s) && o === ornek(s)) o = String(I.tr('# ' + ornek(s))).replace(/^# /, ''); const g = String(o).replace(AD, ''); if (!TRH.test(g) && !TRS.test(g)) return null; return anahtarVar(s) ? null : o; };
@@ -135,6 +140,7 @@ for (const f of dosyalar('js')) {
     sonuc.cevrilmemis.push({ p: m[0], yer: [`${f}:${satir}`], en: 'Türkçe ek dizisi (DAT/LOC) dil koruması olmadan şablonda kullanılmış' });
   }
 }
+for (const k of KOD_DISI) sonuc.cevrilmemis.push({ p: k, yer: ['js/i18n/en-ui.js:EN_CODES'], en: 'arayüz dizgesi EN_CODES (hata kodları) içinde: sözlüğe girmez, EN_UI/EN_EXTRA içine taşınmalı' });
 const ozet = { toplamParca: toplam, turkceKalan: kayit.size, kapsamDisi: Object.values(sonuc.kapsamDisi).reduce((a, b) => a + b.length, 0),
   kapsamDisiGerekce: Object.fromEntries(Object.entries(sonuc.kapsamDisi).map(([k, v]) => [k, v.length])), cevrilmemis: sonuc.cevrilmemis.length };
 if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify({ ozet, ...sonuc }, null, 1));

@@ -29,7 +29,6 @@ import './a11y.js'; // erişilebilirlik ayarları (html sınıfları açılışt
 import './ui-rehber.js'; // Rehber (ansiklopedi bölümleri)
 import './ui-anagorev.js'; // ana görev ağacı
 import './ui-minidizi.js'; // Mini Dizi: 10 bölüm, ödül, menü rozeti
-// import './ui-sandik.js'; // çevrimdışı ödül sandığı: 19 Kas kullanıcı isteğiyle oyundan kaldırıldı (kurallar shared/sandik.js duruyor)
 import './ui-balik.js'; // Yemin Pazarı göleti: balık tutma
 import './ui-sunucu.js'; // sunucu (Ares) bilgi paneli
 import './ui-karaborsa.js';

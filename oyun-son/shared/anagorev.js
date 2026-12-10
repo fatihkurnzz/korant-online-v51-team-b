@@ -16,6 +16,9 @@ const clanJoined = p => p.clan ? 1 : C(p, 'clan');
 const destanDone = id => p => p.destan?.done?.[id] ? 1 : 0;
 const heroes = p => Object.values(p.heroes || {});
 const spent = p => heroes(p).reduce((a, h) => a + Object.values(h.tree || {}).reduce((x, n) => x + n, 0), 0);
+// m03 (B10): yetenek ağacı 10. seviyede açılır (game.js skill.add), 1. bölüm görevi ise ilk savaştan sonra açıktır. Stat puanı 2. seviyeden
+// beri dağıtılabildiği için dağıtılan stat puanı da sayılır; ağaca verilen puan eskisi gibi sayılmaya devam eder.
+const statSpent = p => heroes(p).reduce((a, h) => a + Object.values(h.pts || {}).reduce((x, n) => x + (n > 0 ? n : 0), 0), 0);
 const maxSlots = p => Math.max(0, ...heroes(p).map(h => Object.keys(h.eq || {}).length));
 const zoneDone = n => p => ((p.stages || {})[`${n}-${STAGES_PER_ZONE}`] > 0 ? 1 : 0);
 const hasStage = id => p => ((p.stages || {})[id] > 0 ? 1 : 0);
@@ -46,7 +49,7 @@ const N = (id, ch, pos, ad, acik, need, v, reward, go, pre = []) => ({ id, ch, p
 export const MQ = [
   N('m01', 1, 'a', 'İlk Kan', 'Bir savaş kazan.', 1, p => p.stats?.wins || 0, [{ t: 'akce', n: 300 }], 'gate'),
   N('m02', 1, 'b', 'Donan', 'Çanta’dan bir eşya kuşan; eşya gücü artırır.', 1, p => Math.max(C(p, 'equip'), maxSlots(p) >= 3 ? 1 : 0), [{ t: 'energy', n: 20 }], 'party', ['m01']),
-  N('m03', 1, 'c', 'Yetenek Puanı', 'Karakter ekranında bir yetenek ağacına puan harca.', 1, spent, [{ t: 'akce', n: 400 }], 'party', ['m01']),
+  N('m03', 1, 'c', 'Yetenek Puanı', 'Karakter ekranında bir stat puanı dağıt (2. seviyeden beri gelir). 10. seviyede açılan yetenek ağacına verilen puan da sayılır.', 1, p => spent(p) + statSpent(p), [{ t: 'akce', n: 400 }], 'party', ['m01']),
   N('m04', 1, 'd', 'İlk Kapı', 'Vahran Ovası’nın 5. aşamasındaki kapı kaptanını yen.', 1, hasStage('1-5'), [{ t: 'yakut', n: 10 }], 'gate', ['m01']),
 
   N('m05', 2, 'a', 'Örs’ün Sesi', 'Örs’te bir geliştirme denemesi yap; başarı gerekmez.', 1, anvilTried, [{ t: 'stone', g: 0, n: 2 }], 'anvil', ['m04']),
@@ -61,7 +64,7 @@ export const MQ = [
 
   N('m13', 4, 'a', 'Meydana Çık', 'Meydan’da bir dövüş yap (12. seviyede açılır).', 1, arenaPlayed, [{ t: 'san', n: 60 }], 'meydan', ['m09']),
   N('m14', 4, 'b', 'Pazar Gezen', 'Pazar’dan bir eşya satın al.', 1, A('bought'), [{ t: 'akce', n: 1500 }], 'market', ['m12']),
-  N('m15', 4, 'c', 'Oba Ateşi', 'Bir klana katıl ya da klan kur (20. seviyede açılır).', 1, clanJoined, [{ t: 'akce', n: 2000 }], 'clan', ['m12', 'm13']),
+  N('m15', 4, 'c', 'Oba Ateşi', 'Bir klana katıl ya da klan kur (20. seviyede açılır).', 1, clanJoined, [{ t: 'akce', n: 2000 }], 'clan', ['m12', 'm13']), // B10: isteğe bağlı yan görev; hiçbir görevin önkoşulu değildir (klansız oyuncu ana yolu bitirebilir)
   N('m16', 4, 'd', 'Artının Peşinde', 'Bir eşyayı +5 yap; bileği taşı ve emek ister.', 5, A('plus'), [{ t: 'stone', g: 1, n: 1 }], 'anvil', ['m12']),
 
   N('m17', 5, 'a', 'Meydan Eri', 'Meydan’da toplam 3 dövüş tamamla; zafer şart değil.', 3, arenaPlayed, [{ t: 'san', n: 100 }], 'meydan', ['m13']),
@@ -72,12 +75,12 @@ export const MQ = [
   N('m21', 6, 'a', 'Uzmanlık Yolu', 'Uzmanlık yolunu seç (10. seviyede açılır).', 1, p => heroes(p).some(h => h.path) ? 1 : 0, [{ t: 'yakut', n: 30 }], 'partyPath', ['m09']),
   N('m22', 6, 'b', 'Mühür Kıran', 'Mühürlü Oda’yı bir kez kazan (30. seviye, Kapı → Zindanlar).', 1, A('seal'), [{ t: 'stone', g: 2, n: 1 }], 'dungeons', ['m12']),
   N('m23', 6, 'c', 'Sözünün Eri', 'Bir gün bütün günlük görevleri bitir ve sandığı aç.', 1, A('dailyall'), [{ t: 'yakut', n: 30 }], 'quests', ['m12']),
-  N('m24', 6, 'd', 'Kül Geçidi', 'Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.', 1, zoneDone(2), [{ t: 'yakut', n: 60 }, { t: 'stone', g: 2, n: 2 }], 'gate', ['m28']),
+  N('m24', 6, 'd', 'Kül Geçidi', 'Kül Geçidi’ni bitir: 2. bölgenin son Boss’unu yen.', 1, zoneDone(2), [{ t: 'yakut', n: 60 }, { t: 'stone', g: 2, n: 2 }], 'gate', ['m12']), // B10: önkoşul 7. bölümdeki m28 idi (ters bağımlılık); artık 3. bölümün sonu
 ];
 // 19 Kas: hikâye görevleri (7–16. bölüm). İlerleme gerçek durumdan okunur; ödüller Bağlı (nt) gelir.
 const lvl = p => p.lvl || 0;
 MQ.push(
-  N('m25', 7, 'a', 'Küldeki Ayak İzleri', 'Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.', 1, hasStage('2-5'), [{ t: 'akce', n: 3000 }], 'gate', ['m12', 'm13', 'm15']),
+  N('m25', 7, 'a', 'Küldeki Ayak İzleri', 'Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş.', 1, hasStage('2-5'), [{ t: 'akce', n: 3000 }], 'gate', ['m12', 'm13']),
   N('m26', 7, 'b', 'Sessiz Kılıçlar', 'Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir.', 100, A('kills'), [{ t: 'energy', n: 40 }], 'gate', ['m25']),
   N('m27', 7, 'c', 'Demiri Bile', 'Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap.', 6, A('plus'), [{ t: 'stone', g: 1, n: 2 }], 'anvil', ['m25']),
   N('m28', 7, 'd', 'Cübbenin Sahibi', 'Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür.', 1, hasStage('2-15'), [{ t: 'yakut', n: 25 }], 'gate', ['m25', 'm26', 'm17']),
@@ -115,7 +118,7 @@ MQ.push(
   N('m53', 14, 'a', 'Mareşalin Gölgesi', 'Seviyeni 62’ye çıkar.', 62, lvl, [{ t: 'akce', n: 20000 }], 'gate', ['m52']),
   N('m54', 14, 'b', 'Usta Demirci', 'Bir eşyayı +8 yap.', 8, A('plus'), [{ t: 'stone', g: 2, n: 3 }], 'anvil', ['m52']),
   N('m55', 14, 'c', 'Meydan Ustası', 'Meydan’da 50 zafer kazan.', 50, A('awins'), [{ t: 'san', n: 400 }], 'meydan', ['m52']),
-  N('m56', 14, 'd', 'Adsız', 'Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan.', 1, zoneDone(4), [{ t: 'yakut', n: 120 }], 'gate', ['m52', 'm05', 'm13', 'm15', 'm17', 'm26', 'm46']),
+  N('m56', 14, 'd', 'Adsız', 'Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan.', 1, zoneDone(4), [{ t: 'yakut', n: 120 }], 'gate', ['m52', 'm05', 'm13', 'm17', 'm26', 'm46']),
 
   N('m57', 15, 'a', 'Külden Doğan', 'Azami seviyeye (65) ulaş.', 65, lvl, [{ t: 'yakut', n: 100 }], 'gate', ['m52']),
   N('m58', 15, 'b', 'Mühür Efendisi', 'Mühürlü Oda’yı 10 kez kazan.', 10, A('seal'), [{ t: 'stone', g: 2, n: 3 }], 'dungeons', ['m56']),
@@ -127,7 +130,7 @@ MQ.push(
   N('m63', 16, 'c', 'Derin Yürüyen', 'Yeraltı Ocağı’nda 50. kata in.', 50, A('depth'), [{ t: 'yakut', n: 100 }], 'dungeons', ['m56']),
   N('m64', 16, 'd', 'Taşa Kazınan Ad', 'Bir eşyayı +10 yap; adın Taş Yemini’ne kazınsın.', 10, A('plus'), [{ t: 'yakut', n: 200 }, { t: 'stone', g: 2, n: 5 }], 'anvil', ['m56']),
 );
-const MQ_GROUPS = {"m01": "sefer", "m02": "rehber", "m03": "rehber", "m04": "sefer", "m05": "sefer", "m06": "istege_bagli", "m07": "istege_bagli", "m08": "istege_bagli", "m09": "sefer", "m10": "istege_bagli", "m11": "rehber", "m12": "sefer", "m13": "sefer", "m14": "istege_bagli", "m15": "sefer", "m16": "istege_bagli", "m17": "sefer", "m18": "istege_bagli", "m19": "istege_bagli", "m20": "istege_bagli", "m21": "rehber", "m22": "istege_bagli", "m23": "istege_bagli", "m24": "sefer", "m25": "sefer", "m26": "sefer", "m27": "istege_bagli", "m28": "sefer", "m29": "rehber", "m30": "istege_bagli", "m31": "istege_bagli", "m32": "destan_baglantisi", "m33": "sefer", "m34": "istege_bagli", "m35": "istege_bagli", "m36": "sefer", "m37": "rehber", "m38": "istege_bagli", "m39": "istege_bagli", "m40": "sefer", "m41": "sefer", "m42": "istege_bagli", "m43": "destan_baglantisi", "m44": "rehber", "m45": "sefer", "m46": "sefer", "m47": "istege_bagli", "m48": "sefer", "m49": "rehber", "m50": "sefer", "m51": "istege_bagli", "m52": "sefer", "m53": "rehber", "m54": "istege_bagli", "m55": "istege_bagli", "m56": "sefer", "m57": "rehber", "m58": "istege_bagli", "m59": "istege_bagli", "m60": "istege_bagli", "m61": "istege_bagli", "m62": "istege_bagli", "m63": "istege_bagli", "m64": "istege_bagli"};
+const MQ_GROUPS = {"m01": "sefer", "m02": "rehber", "m03": "rehber", "m04": "sefer", "m05": "sefer", "m06": "istege_bagli", "m07": "istege_bagli", "m08": "istege_bagli", "m09": "sefer", "m10": "istege_bagli", "m11": "rehber", "m12": "sefer", "m13": "sefer", "m14": "istege_bagli", "m15": "istege_bagli", "m16": "istege_bagli", "m17": "sefer", "m18": "istege_bagli", "m19": "istege_bagli", "m20": "istege_bagli", "m21": "rehber", "m22": "istege_bagli", "m23": "istege_bagli", "m24": "sefer", "m25": "sefer", "m26": "sefer", "m27": "istege_bagli", "m28": "sefer", "m29": "rehber", "m30": "istege_bagli", "m31": "istege_bagli", "m32": "destan_baglantisi", "m33": "sefer", "m34": "istege_bagli", "m35": "istege_bagli", "m36": "sefer", "m37": "rehber", "m38": "istege_bagli", "m39": "istege_bagli", "m40": "sefer", "m41": "sefer", "m42": "istege_bagli", "m43": "destan_baglantisi", "m44": "rehber", "m45": "sefer", "m46": "sefer", "m47": "istege_bagli", "m48": "sefer", "m49": "rehber", "m50": "sefer", "m51": "istege_bagli", "m52": "sefer", "m53": "rehber", "m54": "istege_bagli", "m55": "istege_bagli", "m56": "sefer", "m57": "rehber", "m58": "istege_bagli", "m59": "istege_bagli", "m60": "istege_bagli", "m61": "istege_bagli", "m62": "istege_bagli", "m63": "istege_bagli", "m64": "istege_bagli"};
 for (const n of MQ) n.group = MQ_GROUPS[n.id];
 export const MQ_BY = Object.fromEntries(MQ.map(n => [n.id, n]));
 

@@ -158,12 +158,3 @@ export function botFromId(id, mode = 'default') {
   if (!Number.isFinite(seed)) return null;
   return botParty(seed, lvl || 20, (Number.isFinite(q) ? q : 50) / 100, undefined, mode);
 }
-// Yapay oyuncuların sohbet cümleleri (deneme sürümünde sohbet boş kalmasın)
-export const BOT_LINES = [
-  'Selam millet', 'Ova Beyi bugün kime eşsiz düşürdü?', '+7 basan var mı, elinizi öpeyim', 'Kül Geçidi 15 çok sert vuruyor',
-  'Pazarda Nadir yüzük arıyorum', 'Klanımıza alım var, seviye 30 üstü', 'Avcı Seferi 8. dalgada yine kaldım', 'Usta taşı kaça gidiyor şu an?',
-  'Akın birazdan açılıyor', 'Kızıl Bahar Meydanı yaratıkları rahipsiz geçilmiyor', 'Çarktan eşsiz çıktı sonunda!', 'Meydanda Şampiyon ligine çıkan var mı',
-  'Elentha bu hafta seferi alır', 'Kragmir geri adım atmaz', 'Maden gece boyu iyi biriktirmiş', 'Sisli Çukur 20 için ateş büyücüsü şart',
-  'iyi oyunlar herkese', 'Su verilmiş kılıç fark ediyor gerçekten', 'Tepegöz avına 5 dk kala', 'Yeraltı Ocağı 25. kat Boss zor mu?',
-];
-export const BOT_REPLIES = ['Selam! Şu an savaştayım, sonra yazarım.', 'Eyvallah, kolay gelsin.', 'Pazara bak, orada var.', 'Klanda konuşalım mı?', 'Meydanda görüşürüz.'];

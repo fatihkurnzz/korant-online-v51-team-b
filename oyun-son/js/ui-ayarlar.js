@@ -7,7 +7,8 @@ import { FACTIONS } from '../shared/content.js';
 import { NOTIF_CATS } from '../shared/meta.js';
 import { SETTING_LANGS } from '../shared/settings.js';
 import { TIER_KEYS, TIER_NAMES, TIER_NOTES, TIERS, getGfx, setGfx } from './gfx.js';
-import { BUSES, BUS_KEYS, getAudio, setVolume, mute, isMuted, play, hasSound, onAudio } from './audio.js';
+import { BUSES, BUS_KEYS, getAudio, setVolume, mute, isMuted, play, hasSound, onAudio, playFile, stopFile, filesOn } from './audio.js';
+import { NPC, NPC_METIN } from './ses-v51-harita.js';
 import { svg } from './icons.js';
 import { replayFragman } from './ui-fragman.js';
 import { ICON_AUTHORS } from './item-icons.js';
@@ -104,7 +105,7 @@ ACT.ayP33 = d => { const on = { canli: !AYAR.canli, efekt: !AYAR.efektAz, fps: !
 
 // ---- Ses ----
 const BUS_NOTE = { ui: 'Düğme, pencere, ödül ve örs sesleri', battle: 'Vuruş, büyü ve savaş sonu', amb: 'Şehir, iç mekân ve savaş ortamı', music: 'Bölge ve savaş müzikleri', voice: 'NPC karşılama, onay ve veda sözleri (Türkçe oyunda)' }; // SON: voice notu eksikti ("undefined" yazıyordu)
-const BUS_TEST = { ui: ['reward.coin', 'ui.toggle'], battle: ['hit.sword', 'bt.crit'], amb: ['amb.chime', 'amb.clink'], music: [] };
+const BUS_TEST = { ui: ['ui.coins', 'ui.toggle'], battle: ['hit.sword', 'bt.crit'], amb: ['amb.chime', 'amb.clink'], music: [] };
 const slider = (bus, v, off) => `<label class="aysl ${off ? 'off' : ''}"><input type="range" min="0" max="100" step="5" value="${Math.round(v * 100)}" data-sl="${bus}" aria-label="${bus === 'master' ? 'Ana ses' : BUSES[bus]}"><output data-so="${bus}">${pctText(v)}</output></label>`;
 function pageSes() {
   const a = getAudio(), all = !a.on;
@@ -113,7 +114,18 @@ function pageSes() {
     <p class="mut">Ses ayarları bu cihazda saklanır. Telefonun sessize alındıysa ya da başka bir uygulama ses çalıyorsa oyun sesi duyulmayabilir.</p>`;
 }
 ACT.ayMute = d => { if (d.b) mute(!getAudio().mute[d.b], d.b); else mute(!isMuted()); redraw(); if (!isMuted()) play('ui.toggle'); };
-ACT.ayTest = d => { const n = (BUS_TEST[d.b] || []).find(hasSound); if (n) play(n); };
+// Müzik ve Seslendirme kanalında tek seferlik sentez ses yok: kendi kanalından kısa bir kayıt çalınır (ezgi: seviye atlama; replik: tüccar karşılaması).
+// Kayıtlı ses dosyaları kapalıysa (?v51ses=0) çalacak örnek yoktur; oyuncuya söylenir.
+ACT.ayTest = d => {
+  if (d.b === 'music' || d.b === 'voice') {
+    if (!filesOn()) return toast('Bu kanalın deneme sesi kayıtlı ses dosyaları açıkken çalar.');
+    if (d.b === 'music') { stopFile('dene', 0.1); return void playFile('audio/v51/muzik/s03_seviye_atlama', { bus: 'music', gain: 0.8, tekil: 'dene', bekle: 6000 }); }
+    const h = S?.faction === 'ocak' ? 'kragmir' : 'elentha', id = `npc_${h}_tuccar_karsilama`, n = NPC[h]?.[id];
+    if (n) playFile(`audio/v51/npc-${h}#${n[0]},${n[1]}`, { bus: 'voice', gain: 0.95, tekil: 'npc', bekle: 6000, metin: NPC_METIN[id] || '' });
+    return;
+  }
+  const n = (BUS_TEST[d.b] || []).find(hasSound); if (n) play(n);
+};
 // Kaydırıcı: sürüklerken yalnızca ses ve yüzde yazısı güncellenir (sayfa yeniden çizilmez, parmak kaydırıcıdan kopmaz)
 win.addEventListener('input', e => {
   const el = e.target, b = el.dataset?.sl;

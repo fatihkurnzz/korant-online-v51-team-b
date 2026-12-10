@@ -78,8 +78,9 @@ const tek = a => [...new Set(a)];
   uyeler('3B eşya simgeleri (items.js ITEM_GLB → img/items3d)', g.map(x => `img/items3d/${x}.png`), 13);
   const m = src('js/models.js'); const gi = [...m.match(/const GLB_ITEM = \{([\s\S]*?)\n\};/)[1].matchAll(/^\s*([a-z_]+):|,\s*([a-z_]+):\s*\{/gm)].map(x => x[1] || x[2]);
   uyeler('3B eşya modelleri (models.js GLB_ITEM → glb-paket)', [...tek(gi).map(x => `models/items/${x}.glb`), 'models/weapons/lance.glb'], 14);
-  const sw = [...s.match(/export const STARTER_WEAPONS = \{([\s\S]*?)\};/)[1].matchAll(/img: '([a-z]+)'/g)].map(x => x[1]);
-  uyeler('başlangıç silahı görselleri (items.js STARTER_WEAPONS)', sw.flatMap(x => [`img/silah/${x}-insan.webp`, `img/silah/${x}-ork.webp`]), 8); }
+  // İlk Alım Paketi kaldırıldı (10.12.2026): vitrin kartı görselleri (img/silah/*, js/gp-silah.js) yayında olmamalı ve hiçbir kaynak onlara başvurmamalı
+  if (fs.existsSync(path.join(KOK, 'js/gp-silah.js')) || Object.keys(r.sanal).some(y => y.startsWith('img/silah/'))) hata.push('kaldırılan İlk Alım Paketi görselleri hâlâ yayında (js/gp-silah.js / img/silah/*)');
+  for (const f of ['js/ui-odeme.js', 'js/ui-hub.js', 'js/gorsel-paket.js']) if (/img\/silah\/|starterOpen|starterBtn/.test(src(f))) hata.push(`${f}: kaldırılan İlk Alım Paketi başvurusu`); }
 { const s = src('js/ui-odeme.js'); const y = [...s.match(/const YAKUT_IMG = \{([^}]+)\}/)[1].matchAll(/'([a-z0-9_]+)'/g)].map(m => m[1]);
   uyeler('yakut paketi görselleri (ui-odeme.js YAKUT_IMG)', y.map(x => `img/p27/${x}.webp`), 6); }
 { const s = src('shared/ahir.js') + src('shared/han.js'); uyeler('ahır/han görselleri (shared veri)', tek([...s.matchAll(/'(img\/p28\/[a-z_]+\.webp)'/g)].map(m => m[1])), 10); }

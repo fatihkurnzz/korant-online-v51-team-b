@@ -13,9 +13,8 @@ import { tierOpen, stageOpen } from '../shared/calc.js';
 import { nextWeekAt } from '../shared/meta.js';
 import {
   MATCH, ilBand, SEASON, seasonOf, seasonNo, seasonEndAt, seasonWeek, softWeek, softSeason, leagueIndex, ARENA_PTS, LEAGUE_REWARD, RANK_REWARD, SEASON_TITLES, seasonGive, markTitles,
-  STAGE_TIERS, starsOf, CLIMB, climbLevel, climbRewards, MOD_MODES, modNow, modById, modLines, modBonusLines, FARM, farmActive,
+  STAGE_TIERS, starsOf, CLIMB, climbLevel, climbRewards, MOD_MODES, modNow, modById, modLines, modBonusLines,
 } from '../shared/pvp.js';
-import { farmZoneOpen, farmStock, farmCapHours } from '../shared/pvpcalc.js';
 import { svg, ri, riBuyuk } from './icons.js';
 import { skillIcon } from './skill-icons.js';
 

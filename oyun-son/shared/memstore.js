@@ -2,7 +2,7 @@
 // sürümünde (tarayıcıda) aynı arayüzle kullanılır. Üretim deposu server/store.js içindeki PgStore'dur.
 //
 // Arayüz (bütün depolar):
-//   create(tokenHash, state) → { id }             isim alınmışsa GameError('name-taken')
+//   create(tokenHash, state) → { id }             isim alınmışsa GameError('name-taken'); jeton kullanımdaysa GameError('token-taken')
 //   byToken(tokenHash) / byId(id) → { id, state, ver } | null
 //   remove(id) → true | false                     karakter silme (account.js): kayıt, jetonu ve ad dizinindeki adı gider
 //   get(coll, id) → { id, doc, ver } | null        paylaşılan belgeler: pazar ilanı, meydan kaydı, klan, posta…
@@ -21,6 +21,8 @@ export class MemoryStore {
   async create(tokenHash, state) {
     const k = nameKey(state.name);
     if (this.names.has(k)) throw new GameError('name-taken', 'Bu isim alınmış.');
+    // Jeton tektir (PgStore'daki UNIQUE ile aynı anlam): sessizce üzerine yazmak eski kaydı jetonsuz (yetim) bırakırdı
+    if (this.tokens.has(tokenHash)) throw new GameError('token-taken', 'Eşzamanlı işlem. Tekrar dene.');
     const id = this.nextId++;
     this.names.add(k); this.tokens.set(tokenHash, id);
     this.players.set(id, { json: JSON.stringify(state), ver: 1, token: tokenHash });

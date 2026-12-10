@@ -1,4 +1,4 @@
-import { periodBonusReady, periodExempt, nextDayAt } from '../shared/meta.js';
+import { periodBonusReady, periodExempt, nextDayAt, dailyBonusNeed, dailyClaimed } from '../shared/meta.js';
 import { tr as trText, locale, errText } from './i18n.js';
 // Vahran Sınırı binalarının ve alt çubuğun ekranları: Örs, Maden, Usta Odası, Pazar ve Tüccar, Şan Divanı,
 // Kader Çarkı, Kervan, Görevler, Posta, Klan, Ansiklopedi.
@@ -26,12 +26,12 @@ import { mineScene, p23MineCollect, p23MineFly } from './ui-sahne.js';
 import { icmMaden } from './ic-mekan.js';
 import { questBoard } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri // Örs'ün "Bas" sayfası ve Ansiklopedi orada
 import { bakimPage, taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js'; // Örs'ün "Bakım" sayfası, pazarın dilimli vergi metni
-import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, IDLE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
+import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
 import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
-import { mineStock, mineRate, marketTax, idleStock, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
+import { mineStock, mineRate, marketTax, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G1 V15: Maelis dükkânı (mekan paketi), kaideli iksirler ve Halvor malzeme simgeleri (riBuyuk)
 import { WEATHER, weatherAt } from '../shared/realm.js';
@@ -43,13 +43,20 @@ const sortedItems = () => { const eq = equippedIds(S); return [...S.items].sort(
 
 // ---------- Örs: bas, su ver, parçala/sat, taş üret ----------
 const AV = { pick: new Set() };
-ACT.anvil = () => { resetUp(); openWin({ title: 'Örs', render: () => locked('anvil') ? lockPage('anvil') : anvilUp() }); }; // VAHRAN: Örs'te yalnızca artı basma
+// Örs sekmeleri: Güçlendir (artı basma) · Su Ver (anvil.reforge) · Taş Üret (anvil.craft: Örs Tozu'nun harcandığı yer) · Bakım
+// (upkeep.buy). Su verme, taş üretimi ve Bakım kuralları hep vardı (shared/items.js, game.js, sinks.js; başarımlar, Rehber,
+// Tüccar'ın Örs Tozu Kesesi bunlara dayanır); VAHRAN düzeninde pencere yalnız artı basmayı gösterdiği için sayfaları
+// açılamıyordu. Yeni kural/kip yok: var olan gerçek eylemlere bağlanır (K-6).
+const ORS_TABS = () => [{ id: 'up', label: 'Güçlendir', small: 'Artı yükselt', icon: 'anvil' }, { id: 'su', label: 'Su Ver', small: `+${REFORGE.minPlus} ve üstü`, icon: 'ember' },
+  { id: 'tas', label: 'Taş Üret', small: 'Tozdan üret', icon: 'stone' }, { id: 'bakim', label: 'Bakım', small: 'Günlük hizmet', icon: 'timer' }];
+const ORS_PAGE = { up: () => anvilUp(), su: () => anvilReforge(), tas: () => anvilStone(), bakim: () => bakimPage() };
+ACT.anvil = d => { resetUp(); const tab = ORS_PAGE[d?.tab] ? d.tab : 'up'; openWin({ title: 'Örs', tab, tabs: ORS_TABS(), render: t => locked('anvil') ? lockPage('anvil') : (ORS_PAGE[t] || ORS_PAGE.up)() }); };
 // Parçala / sat: Örs'ten çıkarıldı; Çanta'dan ve günlük görevden ayrı pencere olarak açılır (çanta dolunca savaşa girilmez)
 ACT.breakWin = () => { resetUp(); openWin({ title: 'Parçala ya da Sat', render: () => locked('anvil') ? lockPage('anvil') : anvilBreak() }); };
 function anvilReforge() {
   const items = sortedItems().filter(x => x.p >= REFORGE.minPlus && !x.r);
-  return `<div class="hint"><b>Su verme:</b> +${REFORGE.minPlus} ve üstü eşyayı kalıcı olarak güçlendirir. Eşyanın artısı sıfırlanır ama +0 hâli bile eski +7'den güçlüdür; sonra yeniden basılabilir. Başarısızlık yoktur.<br>Bedel: ${REFORGE.stones} Usta Bileği Taşı (elinde ${S.stones[2]}) + akçe.</div>
-    ${items.length ? items.map(x => { const a = itemStats(x), b = itemStats({ ...x, r: 1, p: minPlus(x.b) }), fee = REFORGE.fee(x); return `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}<br><span class="up">Su verilince: ${Object.keys(b).filter(k => !isCoef(k)).map(k => `${STAT_LABEL[k]} ${fmtStat(k, b[k])}`).join(' · ')}</span></div><button class="btn red sm" data-a="reforge" data-id="${x.id}" ${S.stones[2] >= REFORGE.stones && S.akce >= fee ? '' : 'disabled'}>Su ver (${fmt(fee)})</button></div>`; }).join('') : `<p class="mut">+${REFORGE.minPlus} ya da üstü eşyan yok.</p>`}
+  return `<div class="hint"><b>Su verme:</b> +${REFORGE.minPlus} ve üstü eşyanın ana gücüne (saldırı, büyü, savunma, element gücü) kalıcı ×${String(REFORGE.mult).replace('.', ',')} çarpan verir. Eşyanın artısı başlangıç artısına döner ve yeniden basılabilir; artıyla büyüyen öbür nitelikler yeniden basana kadar düşer. Her satırda şimdiki → su verilmiş değerler yazar. Başarısızlık yoktur.<br>Bedel: ${REFORGE.stones} Usta Bileği Taşı (elinde ${S.stones[2]}) + akçe.</div>
+    ${items.length ? items.map(x => { const a = itemStats(x), b = itemStats({ ...x, r: 1, p: minPlus(x.b) }), fee = REFORGE.fee(x); return `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}<br><span class="up">Su verilince (+${minPlus(x.b)}): ${Object.keys(b).filter(k => !isCoef(k)).map(k => `${STAT_LABEL[k]} ${fmtStat(k, a[k] || 0)} → ${fmtStat(k, b[k])}`).join(' · ')}</span></div><button class="btn red sm" data-a="reforge" data-id="${x.id}" ${S.stones[2] >= REFORGE.stones && S.akce >= fee ? '' : 'disabled'}>Su ver (${fmt(fee)})</button></div>`; }).join('') : `<p class="mut">+${REFORGE.minPlus} ya da üstü eşyan yok.</p>`}
     ${S.items.some(x => x.r) ? `<h3>Su verilmiş eşyaların</h3>${S.items.filter(x => x.r).map(x => `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}</div></div>`).join('')}` : ''}`;
 }
 ACT.reforge = async d => { const r = await doAct('anvil.reforge', { id: +d.id }); if (r) toast('Su verildi: eşya kalıcı olarak güçlendi.'); };
@@ -64,7 +71,9 @@ function anvilBreak() {
     ${itemCard(items.find(x => x.id === AV.last))}${invGrid(items, { act: 'pick', sel: AV.pick, note: x => `${dustYield(x)} toz`, empty: 'Çantanda kuşanılmamış eşya yok.' })}`;
 }
 ACT.pick = d => { const id = +d.id; AV.pick.has(id) ? AV.pick.delete(id) : AV.pick.add(id); AV.last = id; redraw(); }; // AV.last: bilgi kartında gösterilen son dokunulan eşya
-ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && x.p === 0 && !x.r).map(x => x.id)); redraw(); };
+// Toplu seçim: basılmamış (başlangıç artısındaki) ve su verilmemiş eşyalar. Silah/zırh +1'den başlar (items.js minPlus); eski süzgeç
+// (p === 0) yalnız takıyı seçiyordu.
+ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && x.p <= minPlus(x.b) && !x.r).map(x => x.id)); redraw(); };
 ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.toz)} Örs Tozu`); redraw(); } };
 ACT.sell = async () => { const r = await doAct('item.sell', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 function anvilStone() {
@@ -479,16 +488,24 @@ ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_s
   if (locked('wheel')) return lockPage('wheel');
   const has = k => (S.shards[k] || 0) >= WHEEL.cost && !wheelAnim;
   const stage = wheelAnim ? crystal(wheelAnim)
-    : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${WHEEL.pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
-    : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0} parça · kırma ${WHEEL.cost}</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
+    : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${(wheelLast.free ? WHEEL_FREE : WHEEL).pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
+    : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0}/${WHEEL.cost} parça</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
   return `<div class="g2-cark"><div class="hint">Gök Yarığı'ndan gelen parçalar burada mücevhere dönüşür. Bir mücevhere dokun: kırılır ve içinden bir ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
-  <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
+  <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${whFree()}${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
 `; } }); };
+// Günlük ücretsiz çevirme şeridi (content.js WHEEL_FREE): hak açıkça görünür; kullanıldıysa yenilenme zamanı yazar. Oranlar ayrı pencerede açıktır.
+const whFree = () => { const var_ = freeSpinLeft(S) > 0;
+  return `<div class="wh-free ${var_ ? 'rdy' : 'used'}"><span class="wh-free-t"><b>Günlük ücretsiz çevirme</b><small>${var_ ? 'Günde 1 hak · birikmez · parça istemez' : 'Bugünkü hak kullanıldı · 00:00’da yenilenir'}</small></span>
+    <button class="btn sm wh-free-i" data-a="wheelFreeInfo">Oranlar</button>${var_ ? `<button class="btn green wh-free-go" data-a="spin" data-k="free">Ücretsiz çevir</button>` : '<span class="chip wh-free-ok">Kullanıldı</span>'}</div>`; };
+const whFreePct = x => { const v = 100 * x.w / WHEEL_FREE.pool.reduce((a, y) => a + y.w, 0); return Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ','); };
+ACT.wheelFreeInfo = () => showModal(`<h2>Ücretsiz çevirme oranları</h2><div class="in wh-free-m"><p class="mut">Günde bir ücretsiz çevirme hakkın olur; kullanmazsan ertesi güne devretmez. Ücretsiz çevirme, parçalı çarktan ayrı ve daha hafif bir ödül havuzundan çeker. Çıkan eşya Satılamaz.</p>
+  <ul class="wh-free-l">${WHEEL_FREE.pool.map(x => `<li><span>${esc(x.name)}</span><b>%${whFreePct(x)}</b></li>`).join('')}</ul>
+  <div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`);
 ACT.wheelBack = () => { wheelLast = null; redraw(); };
 ACT.spin = async d => {
   if (wheelAnim) return;
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  wheelAnim = d.k === 'ad' ? 'kor' : d.k; wheelLast = null; redraw(); // 'ad': reklamla kazanılan ücretsiz çevirme (parçasız); kristal animasyonu için bir renk seçilir
+  wheelAnim = d.k === 'ad' || d.k === 'free' ? 'kor' : d.k; wheelLast = null; redraw(); // 'ad': reklamla kazanılan ücretsiz çevirme (parçasız); kristal animasyonu için bir renk seçilir
   const [r] = await Promise.all([run('wheel.spin', { k: d.k }), new Promise(res => setTimeout(res, quick ? 250 : 1350))]); // sunucu yanıtı kristal kırılmasıyla aynı anda beklenir
   wheelAnim = null; if (r) wheelLast = r; redraw();
 };
@@ -527,11 +544,12 @@ export const dailyQuestsHtml = () => {
     <b class="qb2-name">Günlük giriş ödülü</b><div class="qb2-rw"><small>Ödül</small><span class="chips"><span class="chip rw">${ri('akce')}${fmt(RULES.gift.akce(S.lvl))}</span><span class="chip rw">${ri('energy')}${RULES.gift.energy}</span><span class="chip rw">${ri('gem')}${RULES.gift.yakut}</span></span></div>
     <div class="qb2-act">${S.daily.gift ? '<span class="qb2-got">Alındı</span>' : '<button class="btn green" data-a="gift">Ödülü al</button>'}</div>${S.daily.gift ? '<i class="qb2-stamp">TAMAM</i>' : '<i class="qb2-burst"></i>'}</div>`;
   return questBoard({ list: QUESTS, prog: q => questProgress(S, q), done: id => !!S.daily.qdone[id], claim: 'questClaim', go: 'questGo', icon: q => QUEST_ICON[q.id] || 'quest',
-    exempt: q => periodExempt(S, 'daily', q), allDone: periodBonusReady(S, 'daily'), allGot: !!S.daily.qdone.all, bonusAct: 'questBonus', bonus: [QUEST_ALL], bonusEk: avTokChip(), bonusName: 'Bu dönem gerekli görevleri bitir', timer: toMidnight(), extra: gift });
+    kompakt: true, need: dailyBonusNeed(S), count: dailyClaimed(S), needNote: `${QUESTS.length} görevden ${dailyBonusNeed(S)} tanesi toplu ödüle yeter`,
+    allDone: periodBonusReady(S, 'daily'), allGot: !!S.daily.qdone.all, bonusAct: 'questBonus', bonus: [QUEST_ALL], bonusEk: avTokChip(), bonusName: `${dailyBonusNeed(S)} görevin ödülünü al`, timer: toMidnight(), extra: gift });
 };
 ACT.quests = () => openWin({ title: 'Günlük Görevler', render: dailyQuestsHtml }); // ui-kalicilik.js bunu sekmeli (Günlük / Haftalık) pencereyle değiştirir
 // Görev satırının ikonu (görev kimliğine göre)
-export const QUEST_ICON = { win: 'battle', up: 'forge', break: 'shatter', boss: 'boss', arena: 'arena', collect: 'wagon' };
+export const QUEST_ICON = { win: 'battle', up: 'forge', break: 'shatter', boss: 'boss', arena: 'arena', collect: 'wagon', spin: 'wheel', chest: 'gift', fish: 'quench', kesif: 'zones' };
 // "Git": görevin yapıldığı ekranı açar
 const QUEST_GO = {
   win: () => ACT.quick(),
@@ -546,6 +564,10 @@ const QUEST_GO = {
     if (locked('mine')) return toast(`Maden: ${lockNote('mine')}`);
     ACT.mine();
   },
+  spin: () => locked('wheel') ? toast(`Kader Çarkı: ${lockNote('wheel')}`) : ACT.wheel(),
+  chest: () => ACT.onlineOpen(),
+  fish: () => ACT.balik(),
+  kesif: () => ACT.kesif(),
 };
 ACT.questGo = d => QUEST_GO[d.id]?.();
 ACT.gift = async () => { const r = await doAct('daily.gift'); if (r) lootToast(r.loot); };

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import holdout_on_kontrol as hk  # noqa: E402
@@ -36,8 +37,23 @@ def gecici_depo(hedef):
 class GeciciDepo(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
-        self.depo = Path(self._tmp.name)
+        self.depo = Path(self._tmp.name) / 'depo'
+        self.depo.mkdir()
         self.aday = gecici_depo(self.depo)
+        # Etkin girdi kümesi geçici depoda yalnız kopyalanan dosyalardır (gerçek küme motorun tamamını ister)
+        ge = hk.girdi_esitligi
+        yama = mock.patch.multiple(ge, DIZINLER=['test/denge/evidence'],
+                                   DOSYALAR=sorted({*hk.DONDURULMUS, *hk.REV04_TANIMLAR, *hk.REV04_ARACLAR}))
+        yama.start()
+        self.addCleanup(yama.stop)
+        self.manifest = Path(self._tmp.name) / 'girdi_manifesti.json'   # depo DIŞINDA: çalışma ağacını kirletmez
+        self.manifest_yaz()
+
+    def manifest_yaz(self, degistir=None):
+        girdiler = hk.girdi_esitligi.kume(self.depo)
+        if degistir:
+            degistir(girdiler)
+        self.manifest.write_text(json.dumps({'sema': hk.girdi_esitligi.SEMA, 'dosya_sayisi': len(girdiler), 'girdiler': girdiler}))
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -50,11 +66,27 @@ class GeciciDepo(unittest.TestCase):
 
 
 class TamAkis(GeciciDepo):
-    def test_temiz_aday_gecer_ama_taahhutsuz_holdout_sayilmaz(self):
+    def test_taahhutsuz_ve_manifestsiz_holdout_kosuya_hazir_degil(self):
+        # Kapalı hüküm: KALDI yok ama taahhüt ve etkin girdi sabitlemesi doğrulanamadı → hazır değil, komut verilmez
         rapor = self.kontrol()
         self.assertEqual(rapor['kalan'], [])
-        self.assertTrue(rapor['kosuya_hazir'])
         self.assertEqual(self.durum(rapor, 'g_taahhut'), hk.BILINMIYOR)
+        self.assertEqual(self.durum(rapor, 'h_etkin_girdiler'), hk.BILINMIYOR)
+        self.assertEqual(rapor['bilinmeyen'], ['g_taahhut', 'h_etkin_girdiler'])
+        self.assertEqual(rapor['engelleyen_bilinmeyen'], ['g_taahhut', 'h_etkin_girdiler'])
+        self.assertFalse(rapor['kosuya_hazir'])
+        self.assertFalse(rapor['holdout_sayilir'])
+        self.assertNotIn('komutlar', rapor)
+        # yalnız biri eksikken de hazır değil
+        yalniz_manifest = self.kontrol(girdi_manifesti=self.manifest)
+        self.assertEqual(yalniz_manifest['engelleyen_bilinmeyen'], ['g_taahhut'])
+        self.assertFalse(yalniz_manifest['kosuya_hazir'])
+
+    def test_acik_denemede_yalniz_taahhut_ve_manifest_bilinmeyebilir(self):
+        rapor = self.kontrol(deneme=True)
+        self.assertEqual(rapor['bilinmeyen'], ['g_taahhut', 'h_etkin_girdiler'])
+        self.assertEqual(rapor['engelleyen_bilinmeyen'], [])
+        self.assertTrue(rapor['kosuya_hazir'])
         self.assertFalse(rapor['holdout_sayilir'])
         self.assertEqual(set(rapor['komutlar']) - {'ortam', 'h1_notu'}, {'r28', 'r29', 'h1'})
         self.assertIn('--protocol r28', rapor['komutlar']['r28'])
@@ -67,8 +99,14 @@ class TamAkis(GeciciDepo):
         dosya.write_bytes(b'gizli olmayan test girdisi\n')
         try:
             ozet = hk.sha256(dosya)
-            rapor = self.kontrol(taahhut_dosyasi=dosya, taahhut=ozet)
+            manifestsiz = self.kontrol(taahhut_dosyasi=dosya, taahhut=ozet)
+            self.assertFalse(manifestsiz['holdout_sayilir'])
+            self.assertFalse(manifestsiz['kosuya_hazir'])
+            rapor = self.kontrol(taahhut_dosyasi=dosya, taahhut=ozet, girdi_manifesti=self.manifest)
+            self.assertEqual(rapor['bilinmeyen'], [])
+            self.assertTrue(rapor['kosuya_hazir'])
             self.assertTrue(rapor['holdout_sayilir'])
+            self.assertIn('komutlar', rapor)
             deneme = self.kontrol(taahhut_dosyasi=dosya, taahhut=ozet, deneme=True)
             self.assertFalse(deneme['holdout_sayilir'])
             self.assertIn('acik_deneme_yanmis', deneme['deneme_notu'])
@@ -84,6 +122,89 @@ class TamAkis(GeciciDepo):
         self.assertEqual(self.durum(rapor, 'a_agac_ve_aday'), hk.KALDI)
         self.assertFalse(rapor['kosuya_hazir'])
         self.assertNotIn('komutlar', rapor)
+
+    def git_hatasi(self, asama, rc=128, stdout=''):
+        gercek = hk.git
+
+        def sahte(depo, *komut):
+            if asama in komut:
+                return subprocess.CompletedProcess(['git', *komut], rc, stdout, 'sentetik git hatası')
+            return gercek(depo, *komut)
+        return mock.patch.object(hk, 'git', side_effect=sahte)
+
+    def test_git_status_basarisizsa_temiz_sayilmaz(self):
+        # Başarısız `git status` boş çıktı verir; dönüş kodu denetlenmezse kirli ağaç temiz sayılırdı
+        (self.depo / 'izlenmeyen.txt').write_text('x')
+        for stdout in ('', '?? izlenmeyen.txt\n'):
+            with self.git_hatasi('status', stdout=stdout):
+                sonuc = hk.denetle_git(self.depo, self.aday)
+            self.assertEqual(sonuc['durum'], hk.KALDI, stdout)
+            self.assertEqual(sonuc['ayrinti']['rc'], 128)
+        (self.depo / 'izlenmeyen.txt').unlink()
+        with self.git_hatasi('status'):
+            self.assertEqual(hk.denetle_git(self.depo, self.aday)['durum'], hk.KALDI)   # ağaç gerçekten temizken de
+        self.assertEqual(hk.denetle_git(self.depo, self.aday)['durum'], hk.GECTI)
+
+    def test_git_calismazsa_bilinmiyor_ve_her_kipte_engel(self):
+        for deneme in (False, True):
+            with self.git_hatasi('HEAD'):
+                rapor = self.kontrol(deneme=deneme)
+            self.assertEqual(self.durum(rapor, 'a_agac_ve_aday'), hk.BILINMIYOR)
+            self.assertIn('a_agac_ve_aday', rapor['engelleyen_bilinmeyen'])
+            self.assertFalse(rapor['kosuya_hazir'], deneme)
+            self.assertFalse(rapor['holdout_sayilir'])
+
+    def test_kayit_okunamazsa_denemede_de_hazir_degil(self):
+        rapor = self.kontrol(kayit=None, deneme=True)
+        self.assertEqual(self.durum(rapor, 'f_kayitla_cakisma'), hk.BILINMIYOR)
+        self.assertEqual(rapor['engelleyen_bilinmeyen'], ['f_kayitla_cakisma'])
+        self.assertFalse(rapor['kosuya_hazir'])
+
+    def test_etkin_girdi_manifesti(self):
+        h = lambda: hk.denetle_girdiler(self.depo, self.manifest)   # noqa: E731
+        self.assertEqual(hk.denetle_girdiler(self.depo, None)['durum'], hk.BILINMIYOR)
+        self.assertEqual(h()['durum'], hk.GECTI)
+        self.assertEqual(set(h()['ayrinti']['rev04_araclar']), set(hk.REV04_ARACLAR))
+        # manifestten sonra koşucu değişti
+        arac = self.depo / 'tools/denge/r29_secici.mjs'
+        ozgun = arac.read_bytes()
+        arac.write_bytes(ozgun + b'\n// degisti\n')
+        sonuc = h()
+        self.assertEqual(sonuc['durum'], hk.KALDI)
+        self.assertEqual(sonuc['ayrinti']['fark'], ['tools/denge/r29_secici.mjs'])
+        arac.write_bytes(ozgun)
+        # zorunlu dosya silindi / kümeye manifestte olmayan dosya girdi
+        arac.unlink()
+        self.assertEqual(h()['durum'], hk.KALDI)
+        arac.write_bytes(ozgun)
+        fazla = self.depo / 'test/denge/evidence/fazla.json'
+        fazla.write_text('{}')
+        self.assertEqual(h()['ayrinti']['fark'], ['test/denge/evidence/fazla.json'])
+        fazla.unlink()
+        self.assertEqual(h()['durum'], hk.GECTI)
+        # manifest REV04 aracını kapsamıyor (küme daraltılmış) → KALDI
+        with mock.patch.object(hk.girdi_esitligi, 'DOSYALAR', sorted({*hk.DONDURULMUS, *hk.REV04_TANIMLAR})):
+            self.manifest_yaz()
+            sonuc = h()
+            self.assertEqual(sonuc['durum'], hk.KALDI)
+            self.assertEqual(sonuc['ayrinti']['manifestte_olmayan_zorunlu'], sorted(hk.REV04_ARACLAR))
+        # bozuk / eski şema / geçersiz hash / yok
+        for icerik in ('{', json.dumps({'sema': 'korant-b2-girdi/1', 'dosya_sayisi': 0, 'girdiler': {}}),
+                       json.dumps({'sema': hk.girdi_esitligi.SEMA, 'dosya_sayisi': 1, 'girdiler': {'a': None}})):
+            self.manifest.write_text(icerik)
+            self.assertEqual(h()['durum'], hk.KALDI, icerik)
+        self.manifest.unlink()
+        self.assertEqual(h()['durum'], hk.KALDI)
+
+    def test_cikis_kodu_bilinmeyende_sifir_degil(self):
+        komut = [sys.executable, str(Path(hk.__file__)), '--depo', str(self.depo), '--aday', self.aday,
+                 '--r28-seed', str(TEMIZ['r28_seed']), '--r29-seed', str(TEMIZ['r29_seed'])]
+        holdout = subprocess.run(komut, capture_output=True, text=True)
+        rapor = json.loads(holdout.stdout)
+        self.assertEqual(rapor['kalan'], [])
+        self.assertIn('g_taahhut', rapor['engelleyen_bilinmeyen'])
+        self.assertEqual(holdout.returncode, 1)
+        self.assertFalse(rapor['kosuya_hazir'])
 
     def test_head_aday_degil(self):
         rapor = self.kontrol(aday='0' * 40)

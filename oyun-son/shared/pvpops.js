@@ -6,8 +6,6 @@ import { LEAGUES, UNLOCK } from './content.js';
 import { ZONES } from './zones.js';
 import { rollKill, expectedDrops } from './drops.js';
 import { addXp, needBagRoom } from './modes.js';
-import { idleStock } from './calc.js';
-import { farmZoneOpen, farmRef, farmRate, farmStock, farmCapHours } from './pvpcalc.js';
 import { itemLevel, soloUnits, power } from './hero.js';
 import { botParty, botBrief, isBot } from './bots.js';
 import { GUARD, vsUsed } from './guard.js';
@@ -16,7 +14,7 @@ import { dayKey } from './content.js';
 import { rng } from './rng.js';
 import {
   MATCH, ilBand, inBand, SEASON, seasonOf, seasonNo, seasonEndAt, seasonStart, leagueIndex, docRating, docSeasonFinal, seasonGive, seasonTitle, markTitles,
-  LEAGUE_REWARD, rankReward, FARM, farmFocus, farmActive, validTier,
+  LEAGUE_REWARD, rankReward, validTier,
   ARENA_PTS, RACE_DAY, RACES, foeOf, sameRace, raceWinner, raceMult, raceGive, raceRoll,
 } from './pvp.js';
 
@@ -220,17 +218,10 @@ export const PVP_HANDLERS = {
     return { title: id };
   },
 
-  // ---- Nöbet: oyundan kaldırıldı; eski istemciden gelen istekler reddedilir ----
+  // ---- Eski otomatik Nöbet (uzun oto-farm): oyundan kaldırıldı; eski istemciden gelen istekler ödülsüz reddedilir (Kristal Nöbeti ayrı sistemdir: nobet.js) ----
   'farm.plan'() { fail('removed', 'Nöbet oyundan kaldırıldı.'); },
   'farm.start'() { fail('removed', 'Nöbet oyundan kaldırıldı.'); },
   'farm.collect'() { fail('removed', 'Nöbet oyundan kaldırıldı.'); },
 };
-// Nöbetin ön koşulları: Çırak açık olmalı, bölge o kademede bitirilmiş olmalı (z ve tier tam sayı ve tabloda olmalı)
-function farmGate(p, z, tier) {
-  if (p.lvl < UNLOCK.idle) fail('locked', `${UNLOCK.idle}. seviyede açılır.`);
-  if (!int(z, 1, ZONES.length) || !validTier(tier)) fail('bad-zone', 'Böyle bir bölge yok.');
-  if (!farmZoneOpen(p, z, tier)) fail('zone-locked', 'Nöbet için bölgenin son Boss’u bu kademede geçilmiş olmalı.');
-}
-
 // Oyuncu kaydını yazmayan işlemler (dispatch: READ_ONLY)
-export const PVP_READ_ONLY = ['farm.plan'];
+export const PVP_READ_ONLY = [];

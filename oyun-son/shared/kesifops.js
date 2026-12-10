@@ -5,7 +5,7 @@ import { ZONES, STAGES_PER_ZONE, stageDef, stageId, mobAkce } from './zones.js';
 import { soloWaves } from './solo.js';
 import { rng } from './rng.js';
 import { autoPlay } from './battle.js';
-import { fail, busy, useDaily } from './util.js';
+import { fail, busy, useDaily, bump } from './util.js';
 import { premTier } from './state.js';
 import { MODES, startBattle, setupOf, stageOpen, addXp, repeatStageXp } from './modes.js';
 import { nobetLocked, NOBET } from './nobet.js';
@@ -52,6 +52,7 @@ const KESIF_OPS = {
     if (!kesifDone(p, env.now)) fail('kesif-active', 'Keşif henüz bitmedi.');
     const k = p.kesif, out = { id: k.id, dur: k.dur, mult: k.mult, stage: k.stage, xp: 0, akce: k.akce, levels: 0 };
     addXp(p, k.xp, out); p.akce += k.akce;
+    bump(p, 'kesif'); // günlük görev: yalnız gerçek teslimde (yinelenen istek yukarıda makbuz döndürür, sayaç artmaz)
     p.kesif = null; p.kesifGot = { id: k.id, at: env.now, dur: k.dur, mult: k.mult, xp: out.xp, akce: out.akce, levels: out.levels };
     return out;
   },

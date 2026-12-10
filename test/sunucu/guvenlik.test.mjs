@@ -108,14 +108,17 @@ test('b) savaş kimliği yeniden kullanımı ve başka oyuncunun savaşı', asyn
 });
 
 // ---------------------------------------------------------------- c) yeniden gönderim (replay) ve 20+ paralel talep
-test('c) günlük ödül, görev, sandık, çark, posta eki, karşılama postası, promosyon, takvim: 24 paralel → tam bir kez', async () => {
+test('c) günlük ödül, görev, kaldırılmış çevrimdışı sandık (ret), çark, posta eki, karşılama postası, promosyon, takvim: 24 paralel → tam bir kez', async () => {
   const K = await kur(); try {
     const A = await K.oyuncu('talepci', { yama: s => { s.shards = { kor: WHEEL.cost, ayaz: 0, simsek: 0 }; } });
     const bir = async (ad, f, deg) => { const once = await A.kayit(); const rs = await paralel(24, f); const sonra = await A.kayit(); assert.equal(oklar(rs).length, 1, ad + ' ' + JSON.stringify(kodlar(rs))); if (deg) deg(once, sonra); const tekrar = await f(); assert.equal(tekrar.j.ok, false, ad + ' tekrar'); };
     await bir('daily.gift', () => A.act('daily.gift'), (a, b) => assert.equal(b.yakut - a.yakut, 11));
     await A.yama(s => { s.daily.q[QUESTS[0].key] = QUESTS[0].need; });
     await bir('quest.claim', () => A.act('quest.claim', { id: QUESTS[0].id }), (a, b) => assert.equal(b.energy - a.energy, QUESTS[0].reward.n));
-    saat.T += 13 * 3600000; await bir('ofc.claim (sandık)', () => A.act('ofc.claim'));
+    // Çevrimdışı sandık kaldırıldı: 13 saat sonra 24 paralel eski istek → hepsi 'removed', XP/akçe/taş/toz/cevher oluşmaz, p.ofc yazılmaz
+    saat.T += 13 * 3600000; { const once = await A.kayit(); const rs = await paralel(24, () => A.act('ofc.claim')); const sonra = await A.kayit();
+      assert.equal(oklar(rs).length, 0, 'ofc.claim kabul edilmemeli'); assert.ok(rs.every(r => r.j.code === 'removed'), JSON.stringify(kodlar(rs)));
+      for (const k of ['xp', 'lvl', 'akce', 'yakut', 'dust', 'ore']) assert.equal(sonra[k], once[k], 'ofc.claim ' + k); assert.deepEqual(sonra.stones, once.stones); assert.equal(sonra.ofc, undefined); }
     await bir('wheel.spin (çark)', () => A.act('wheel.spin', { k: 'kor' }), (a, b) => assert.equal(b.shards.kor, 0));
     await bir('karşılama postası', () => A.act('mail.claim', { id: 'welcome' }));
     await bir('cal.claim', () => A.act('cal.claim', { k: 'n7' }));
@@ -431,7 +434,7 @@ test('h) istemci saatine güvenilmez; sunucu saati geri alınsa da günlük öd�
     // saat geri alınırsa (NTP sıçraması) enerji/sandık eksiye ya da fazlaya gitmez, günlük ödül yeniden açılmaz
     const once = await A.kayit(); saat.T -= 3 * 3600000;
     r = await A.act('ping'); assert.equal(r.j.state.energy, once.energy); r = await A.act('daily.gift'); assert.equal(r.j.code, 'claimed');
-    r = await A.act('ofc.claim'); assert.equal(r.j.ok, false);
+    r = await A.act('ofc.claim'); assert.equal(r.j.ok, false); assert.equal(r.j.code, 'removed');
     saat.T += 3 * 3600000;
     // ertesi gün (sunucu saatiyle): ödül bir kez açılır
     saat.T += DAY; const rs = await paralel(20, () => A.act('daily.gift')); assert.equal(oklar(rs).length, 1);

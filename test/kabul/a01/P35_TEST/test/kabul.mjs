@@ -20,9 +20,11 @@ const pre=(p,id)=>{p.mq={done:Object.fromEntries(MQ_BY[id].pre.map(x=>[x,1]))};r
 const ancestors=(id,path=[])=>{assert(!path.includes(id),'cycle '+path+' '+id);const n=MQ_BY[id];assert(n);return new Set(n.pre.flatMap(k=>[k,...ancestors(k,[...path,id])]))};
 test('64 unique identities',()=>assert.equal(new Set(MQ.map(n=>n.id)).size,64));
 for(const n of MQ){test(n.id+' reward and position unchanged',()=>{const o=old.MQ_BY[n.id];assert.deepEqual([n.ch,n.pos,n.reward],[o.ch,o.pos,o.reward])});test(n.id+' graph acyclic',()=>ancestors(n.id));}
-const gates=['m05','m13','m15','m17','m26','m46'];
+// B10 (10.12.2026 birleşik ön denetim kararı): m15 (klan) son görevin kapısı olmaktan çıktı; klansız oyuncu ana yolu bitirebilmeli.
+// Eski beklenti 'final requires m15' yerine 'final not gated by m15' denetlenir (toplam test sayısı 274 aynı kalır).
+const gates=['m05','m13','m17','m26','m46'];
 for(const id of gates)test('final requires '+id,()=>assert(ancestors('m56').has(id)));
-for(const id of ['m16','m27','m42','m54','m64','m34','m55'])test('final not gated by '+id,()=>assert(!ancestors('m56').has(id)));
+for(const id of ['m15','m16','m27','m42','m54','m64','m34','m55'])test('final not gated by '+id,()=>assert(!ancestors('m56').has(id)));
 for(const [id,need] of [['m26',100],['m46',250],['m61',500]])test(id+' target',()=>assert.equal(MQ_BY[id].need,need));
 for(const f of ['sancak','ocak'])for(const cls of ['warrior','rogue','priest','mage']){
  const label=f+'/'+cls;

@@ -49,6 +49,9 @@ for t in "$KOK"/test/birim/*.mjs; do [ -e "$t" ] || continue; b=$(basename "$t" 
 # 5-B2) B2 birleşik aday sözleşmeleri: Köz H1 ödeme/kaynak/sabit puan sözleşmeleri (Codex 33982bf) ve Meydan kabul altyapısı birim testi
 node --test "$KOK"/test/pve/*.test.mjs >"$LOG/b2_koz_sozlesme.log" 2>&1 && sonuc "B2 Köz H1 sözleşmeleri (node --test)" GECTI || sonuc "B2 Köz H1 sözleşmeleri" KALDI
 (cd "$KOK/test/denge" && python3 kabul_test.py >"$LOG/b2_kabul_test.log" 2>&1) && sonuc "B2 Meydan kabul altyapısı (kabul_test.py)" GECTI || sonuc "B2 Meydan kabul altyapısı" KALDI
+# B15 kanıt güvenilirliği: holdout ön kontrolü kapalı hükümlü mü (git status RC, BILINMIYOR → hazır değil, etkin girdi manifesti).
+# Gizli tohum kullanmaz; yalnız sentetik/açık değerler ve geçici git deposu.
+(cd "$KOK/tools/kabul" && python3 holdout_on_kontrol_test.py >"$LOG/holdout_on_kontrol_test.log" 2>&1) && sonuc "Holdout ön kontrolü kapalı hüküm (holdout_on_kontrol_test.py)" GECTI || sonuc "Holdout ön kontrolü kapalı hüküm" KALDI
 
 # 5a) İçerik verisi denetimi (test/icerik): referans bütünlüğü, iki halk için görev/Destan ulaşılabilirliği, metin↔kural tutarlılığı, ad koruması,
 #     Şaman Yashka görsel kimliği (yashka_kimlik: yalnız onaylı yaşlı ork kadın varlıkları; erkek görsel yayında yok).
@@ -80,6 +83,10 @@ DBU=$(bash "$KOK/test/sunucu/pg-hazirla.sh" 2>"$LOG/pg.txt") || DBU=""
 # PG varsa güvenlik denetiminin PostgreSQL adımı da koşar (0 atlama); çıktıda atlanan test kalırsa adım KALDI sayılır
 (cd "$KOK/sunucu" && DATABASE_URL="${DBU%korant_test}korant_test_b" node --test --test-concurrency=1 "$KOK/test/sunucu/guvenlik.test.mjs" >"$LOG/guvenlik.log" 2>&1) && grep -q '^# skipped 0' "$LOG/guvenlik.log" && sonuc "Güvenlik denetimi (guvenlik.test, PG dahil)" GECTI || sonuc "Güvenlik denetimi (guvenlik.test)" KALDI
 
+# 5f) Veri bütünlüğü yarış testleri (B02: kayıt ver:null, karakter oluşturma atomikliği, promosyon hesap başına bir kez):
+# aynı senaryolar bellek deposunda ve gerçek PostgreSQL'de, iki sunucu örneğiyle. PG yoksa PG testleri atlanır → adım KALDI.
+(cd "$KOK/sunucu" && DATABASE_URL="${DBU:+${DBU%korant_test}korant_test_b}" node --test --test-concurrency=1 "$KOK/test/sunucu/yaris.test.mjs" >"$LOG/yaris.log" 2>&1) && grep -q '^# skipped 0' "$LOG/yaris.log" && sonuc "Veri bütünlüğü yarış testleri (bellek + PG, 14 test)" GECTI || sonuc "Veri bütünlüğü yarış testleri (yaris.test)" KALDI
+
 # 6) Sunucu + PostgreSQL (çoklu sunucu). PostgreSQL kurulamazsa ATLANDI yazılır (geçti sayılmaz).
 if [ -n "$DBU" ]; then
   (cd "$KOK/sunucu" && DATABASE_URL="$DBU" node --test --test-concurrency=1 "$KOK/test/sunucu/sunucu.test.mjs") >"$LOG/sunucu.log" 2>&1 && grep -q '^# skipped 0' "$LOG/sunucu.log" && sonuc "Sunucu + PostgreSQL (7 test)" GECTI || sonuc "Sunucu + PostgreSQL" KALDI
@@ -97,8 +104,8 @@ if [ "${1:-}" = tarayici ]; then
   PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
   kill $SRV2 2>/dev/null
   # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
-  for r in sancak ocak; do node "$KOK/test/tarayici/duman.js" $r "$LOG/duman_$r.json" 880 406 yok >"$LOG/duman_$r.txt" 2>&1
-    node -e "const j=require('$LOG/duman_$r.json');process.exit(j.err.length||!j.savas.sonuc||!j.adim.hub?1:0)" && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
+  # Duman hükmü taze kanıt ister (test/tarayici/duman_kos.sh): eski JSON silinir; süreç RC≠0, çıktı yok/bozuk/yanlış halk/ölçü → KALDI
+  for r in sancak ocak; do bash "$KOK/test/tarayici/duman_kos.sh" "$r" "$LOG/duman_$r.json" "$LOG/duman_$r.txt" 880 406 && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.

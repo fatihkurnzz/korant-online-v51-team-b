@@ -1,7 +1,7 @@
 // Kalıcılık katmanının içeriği ve saf hesapları: haftalık görevler, giriş takvimleri, başarımlar ve unvanlar,
 // öğretici adımları, bildirim kategorileri ve kahramanlara seslenen kısa sözler.
 // Gizli tablo içermez; istemciye sunulur (arayüz aynı tabloları ve hesapları okur). Kurallar metaops.js'tedir.
-import { CLASS_KEYS, ENERGY, UNLOCK, MINE, LEAGUES, dayKey, weekKey, QUESTS } from './content.js';
+import { CLASS_KEYS, ENERGY, UNLOCK, MINE, LEAGUES, dayKey, weekKey, QUESTS, QUEST_BONUS_NEED } from './content.js';
 import { MOBS, STAGES_PER_ZONE, ZONES } from './zones.js';
 import { itemBase } from './items.js';
 import { seasonTitle, starsOf, TIER_MAX } from './pvp.js';
@@ -59,13 +59,27 @@ export function periodRequired(p, k) {
   return Array.isArray(ids) ? defs.filter(q => ids.includes(q.id)) : defs;
 }
 export function periodDone(p, k) { return (k === 'daily' ? p.daily?.qdone : p[k]?.done) || {}; }
+// Günlük toplu ödül eşiği (V51): min(QUEST_BONUS_NEED, o gün erişilebilen görev sayısı). Sayılan: ödülü alınmış HER günlük görev
+// (gün içinde kilidi açılan görev de sayılır). Haftalık/aylıkta kural değişmedi: dönem başında erişilebilen görevlerin hepsi.
+export const dailyBonusNeed = p => Math.min(QUEST_BONUS_NEED, periodRequired(p, 'daily').length);
+export const dailyClaimed = p => { const done = periodDone(p, 'daily'); return QUESTS.filter(q => done[q.id]).length; };
 export function periodBonusReady(p, k) {
   const req = periodRequired(p, k), done = periodDone(p, k);
+  if (k === 'daily') return req.length > 0 && dailyClaimed(p) >= dailyBonusNeed(p);
   return req.length > 0 && req.every(q => done[q.id]);
 }
+// Görev erişimi (dönem başında sabitlenir): tabloda olmayan görev herkese açıktır.
+const QUEST_ACCESS = {
+  arena: p => p.lvl >= UNLOCK.arena,
+  boss: p => ZONES.some((_, i) => !!p.stages?.[`${i + 1}-${STAGES_PER_ZONE - 1}`]),
+  up: p => p.lvl >= UNLOCK.anvil,
+  collect: p => p.lvl >= UNLOCK.mine,
+  spin: p => p.lvl >= UNLOCK.wheel,
+  kesif: p => !p.tut || !!p.tut.end, // Keşif öğretici bitince anlamlıdır (Hızlı Av ile aynı kapı)
+};
+export const questAccess = (p, q) => !QUEST_ACCESS[q.id] || !!QUEST_ACCESS[q.id](p);
 export function snapshotPeriod(p, k) {
-  const bossOpen = ZONES.some((_, i) => !!p.stages?.[`${i + 1}-${STAGES_PER_ZONE - 1}`]);
-  p[k].bonusRequired = periodDefs[k].filter(q => q.id === 'arena' ? p.lvl >= UNLOCK.arena : q.id === 'boss' ? bossOpen : q.id === 'up' ? p.lvl >= UNLOCK.anvil : q.id === 'collect' ? p.lvl >= UNLOCK.mine : true).map(q => q.id);
+  p[k].bonusRequired = periodDefs[k].filter(q => questAccess(p, q)).map(q => q.id);
 }
 export function migratePeriodPolicy(p) {
   if (p.p35PeriodPolicy === 1) return;
@@ -282,8 +296,6 @@ export const NOTIF_CATS = {
 export const NOTIF_KIND = {
   energy: { cat: 'energy', go: 'gate',     head: 'Enerji doldu' },
   mine:   { cat: 'stock',  go: 'mine',     head: 'Maden deposu doldu' },
-  idle:   { cat: 'stock',  go: 'mine',     head: 'Çırak deposu doldu' }, // Çırak kaldırıldı; tür eski kayıtlar için durur
-  farm:   { cat: 'stock',  go: 'farm',     head: 'Nöbet deposu doldu' },      // pvpops.js: Nöbet (uzun oto-farm) tavana ulaşınca
   sale:   { cat: 'market', go: 'mail',     head: 'Eşyan satıldı' },
   mail:   { cat: 'market', go: 'mail',     head: 'Postan var' },
   arena:  { cat: 'arena',  go: 'deflog',   head: 'Meydanda sınandın' },         // rapor paketi: saldırının tur tur kaydı açılır
@@ -299,7 +311,6 @@ export const NOTIF_KIND = {
   ferman: { cat: 'realm',  go: 'irk',      head: 'Başbuğ fermanı' },
   grant:  { cat: 'realm',  go: 'mail',     head: 'Ulufe geldi' },
   terr:   { cat: 'realm',  go: 'map',      head: 'Bölgeler paylaşıldı' },
-  roster: { cat: 'ach',    go: 'party',    head: 'Kadroda yer açıldı' },      // sürüm 12'de üretilmez (kadro kalktı); eski kayıttaki bildirim için durur
   upkeep: { cat: 'stock',  go: 'bakim',    head: 'Bakım süresi doldu' },      // sinks.js: Örs'teki Bakım hizmeti bitince
   path:   { cat: 'ach',    go: 'yol',      head: 'Uzmanlık yolu açıldı' },    // paths.js: parti 30. seviyeye gelince (yolu seçilmemiş kahraman kaldıkça)
 };
@@ -319,18 +330,6 @@ export const HYPE = {
     ocak: ['Kragmir’in körükleri cevher bekliyor. Depo dolu.'], sancak: ['Kervan yükünü bekliyor. Maden deposu dolu.'],
     warrior: ['Savaşçı, yeni zırhın cevheri hazır. Depoyu boşalt.'], rogue: ['Suikastçı, parıltıyı senden iyi kim sezer? Depo dolu.'],
     priest: ['Şifacı, madenciler mola istiyor. Depoyu boşalt.'], mage: ['Büyücü, damarlar ışıldıyor. Cevher seni bekliyor.'],
-  },
-  idle: {
-    any: ['Çırak kesesini doldurdu. Emeğini teslim al.', 'Çırağın eli boş durmadı. Birikeni topla.'],
-    ocak: ['Çırak ocak başında bekliyor. Kazancı hazır.'], sancak: ['Çırak nöbetten döndü. Heybesi dolu.'],
-    warrior: ['Savaşçı, çırağın senin gibi dövüştü. Kazancı al.'], rogue: ['Suikastçı, çırak işini sessizce bitirdi. Pay zamanı.'],
-    priest: ['Şifacı, çırağın yorgun ama kesesi dolu.'], mage: ['Büyücü, çırak defteri doldurdu. Bir göz at.'],
-  },
-  farm: {
-    any: ['Nöbet bitti. Heybeler dolu, yol seni bekliyor.', 'Nöbet deposu doldu. Ganimeti teslim al.'],
-    ocak: ['Ork akıncıları nöbetten döndü. Kazancı topla.'], sancak: ['İnsan nöbetçileri döndü. Kazancı topla.'],
-    warrior: ['Savaşçı, nöbet yerinde tutuldu. Ganimet hazır.'], rogue: ['Suikastçı, nöbette boş durmadın. Torbaya bak.'],
-    priest: ['Şifacı, nöbet kazasız bitti. Kazancı topla.'], mage: ['Büyücü, nöbet defteri kapandı. Ganimete bak.'],
   },
   sale: {
     any: ['Malın alıcısını buldu. Akçe postada.', 'Pazarda el sıkışıldı. Kesen ağırlaşacak.'],
@@ -415,12 +414,6 @@ export const HYPE = {
     ocak: ['Kragmir’in tuğları dikildi. Hangi bölge bizde, bak.'], sancak: ['Elentha’nın sancakları dikildi. Hangi bölge bizde, bak.'],
     warrior: ['Savaşçı, sınır boyu seni çağırıyor. Haritaya bak.'], rogue: ['Suikastçı, hangi yol bizim? Haritaya göz at.'],
     priest: ['Şifacı, bölgeler el değiştirdi. Haritaya bak.'], mage: ['Büyücü, harita yeniden çizildi. Bir incele.'],
-  },
-  roster: {
-    any: ['Kadroda bir yer açıldı. Yeni yoldaşını seç.', 'Ateş başında boş bir yer var. Kadroya bak.'],
-    ocak: ['Ork ateşi başına bir yiğit daha sığar. Kadroya bak.'], sancak: ['Elentha’nın bayrağı altında bir yer boş. Kadroya bak.'],
-    warrior: ['Savaşçı, yanına bir omuz daha gelebilir.'], rogue: ['Suikastçı, gölgende bir kişilik yer açıldı.'],
-    priest: ['Şifacı, bakacağın bir yoldaş daha olabilir.'], mage: ['Büyücü, çemberde boş bir yer var. Kadroya bak.'],
   },
   upkeep: {
     any: ['Bakımın süresi doldu. Örs seni bekliyor.', 'Yağ kurudu, ağızlar köreldi. Bakım bitti.'],

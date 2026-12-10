@@ -46,7 +46,7 @@ export function baskinOfke(lvl, K = BASKIN.ofke) {
 export function ofkeMetni(bossName, K = BASKIN.ofke) {
   if (!K) return '';
   const pct = x => String(Math.round(x * 1000) / 10).replace('.', ',');
-  return `Kül Öfkesi: ${K.from}. seviyenin üstündeki kahramanlara karşı ${bossName} savaşın ${K.turn}. turundan sonra her kendi turunda bir basamak öfkelenir. Basamak başına hasarı ${K.full}. seviyede %${pct(K.step)} artar (${K.from}. ve ${K.full}. seviye arasında seviyeyle orantılı), en çok ${K.cap} basamak sayılır; öfkeyle büyüyen tek bir vuruş azami canının en çok %${pct(K.hit)} kadarı olabilir. Savunma, kalkan, Himaye ve şifa bu hasara da işler. Ölürsen savaş biter, o ana kadarki katkın aynen sayılır; ek kayıp yoktur. ${K.from}. seviye ve altında Kül Öfkesi yoktur.`;
+  return `Kül Öfkesi: ${K.from}. seviyenin üstündeki kahramanlara karşı ${bossName} savaşın ${K.turn}. turundan sonra her kendi turunda bir basamak öfkelenir. Basamak başına hasarı ${K.full}. seviyede %${pct(K.step)} artar (${K.from}. ve ${K.full}. seviye arasında seviyeyle orantılı), en çok ${K.cap} basamak sayılır; öfkeyle büyüyen tek bir vuruş azami canının en çok %${pct(K.hit)} kadarı olabilir. Savunma, kalkan ve şifa bu hasara da işler. Ölürsen savaş biter, o ana kadarki katkın aynen sayılır; ek kayıp yoktur. ${K.from}. seviye ve altında Kül Öfkesi yoktur.`;
 }
 export const fName = f => FACTIONS[f]?.name || f;
 // Bir haftanın başlangıcı (pazartesi 00:00, UTC+3) ve baskın penceresi (cumartesi 00:00 - pazartesi 00:00)

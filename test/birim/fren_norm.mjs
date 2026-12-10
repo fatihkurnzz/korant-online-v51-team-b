@@ -1,10 +1,20 @@
 // B2 D-2: kurulumFreniNorm (MEYDAN_KURULUM.norm) birim testi. Çalıştır: node test/birim/fren_norm.mjs [oyun-son]
 // 1) norm alanı yokken duelMultSpec, değişiklik öncesi koddaki (859ef66) formülle birebir aynı (örnek: cd7997 tablosu, 200.000 rastgele girdi).
 // 2) norm:1 iken: olağan çapada fren 0; p çapasında fren = d_p (+ z) tavana kırpılmış; toplam fren [−cap, 0]; güçlendirme yok.
-import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os'; import { join, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict'; import { spawnSync } from 'node:child_process'; import { createHash } from 'node:crypto'; import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os'; import { dirname, join, resolve } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const kok = resolve(process.argv[2] || 'oyun-son'), dir = mkdtempSync(join(tmpdir(), 'frn-'));
-const eski = execFileSync('git', ['show', '859ef66:oyun-son/shared/meydan-denge.js'], { cwd: resolve(kok, '..') }).toString();
+// Taban (değişiklik öncesi 859ef66 dosyası) test verisinde durur: git geçmişi olmayan kaynak arşivinde de test AYNI tabanla
+// koşar (önceki sürüm `git show` isterdi; arşivde yanlış KALDI veriyordu). Taban SHA-256 ile sabittir; git geçmişi varsa
+// ayrıca özgün blob ile bayt bayt karşılaştırılır (taban dosyası sessizce değiştirilemez).
+const TABAN = join(dirname(fileURLToPath(import.meta.url)), 'veri', 'meydan-denge.859ef66.js'), TABAN_SHA = 'cd799760d36d942e6036e9ca7b9afa7717662b8e9d86d05b5eb8a78c36f7e2f0';
+const eskiB = readFileSync(TABAN), eski = eskiB.toString();
+assert.equal(createHash('sha256').update(eskiB).digest('hex'), TABAN_SHA, 'taban dosyası (test/birim/veri/meydan-denge.859ef66.js) değişmiş');
+{
+  const g = spawnSync('git', ['show', '859ef66:oyun-son/shared/meydan-denge.js'], { cwd: resolve(kok, '..'), maxBuffer: 1 << 26 });
+  if (g.status === 0) { assert.ok(g.stdout.equals(eskiB), 'taban dosyası git geçmişindeki 859ef66 blobundan farklı'); console.log('taban: SHA-256 sabiti + git blobu (859ef66) ile birebir'); }
+  else console.log('taban: SHA-256 sabiti ile doğrulandı (git geçmişi/commit yok; test tam koşar)');
+}
 writeFileSync(join(dir, 'eski.mjs'), eski);
 const E = await import(pathToFileURL(join(dir, 'eski.mjs'))), Y = await import(pathToFileURL(resolve(kok, 'shared/meydan-denge.js')));
 // aynı veri: eski dosyanın tabloları yeni koda yüklenir

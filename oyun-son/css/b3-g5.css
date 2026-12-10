@@ -951,10 +951,6 @@ html.v15-halk.amblemli[data-faction="ocak"][data-faction][data-faction] #modal .
 html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box.wx::after { --tw: 118px; --yb: 1px; }
 html.v15-halk.amblemli[data-faction][data-faction][data-faction] #modal .box:is(.blkw, .onl, .wx) > h2 { translate: 0 3px; }
 
-/* ---- Ana HUD (Başkent / Yemin Pazarı / Klan Obası): İlk Alım Paketi (.srail) sol rayın yanında tek başına ikinci sütun gibi duruyordu
-        (T4/T5 kusuru) → Premium çipinin sağına, aynı satıra. Premium çipinin sağ kenarı ≈ 38 px + 345·s2u, üstü ≈ −11 px + 76,5·s2u
-        (dar ekranda çipin en küçük genişliği: sağ kenar ≤ 220 px; 667, 880, 915, 1180, 1440 genişlikte ölçüldü) ---- */
-html.h21.sehir2[data-sehir2][data-faction] #game #hud > .srail { left: calc(var(--sal, 0px) + max(226px, 44px + var(--s2u) * 345)) !important; top: calc(var(--sat, 0px) + max(30px, var(--s2u) * 76.5 - 11px)) !important; }
 
 /* ---- Balık Tut alt satırı: Balık Defteri ve Tüccar'a Sat aynı genişlikte (düğme dili tutarlı); devre dışı satış yazısı okunur ---- */
 html[data-faction][data-faction] #modal .box.blkw .blk-acts > :is([data-a="balikDefter"], [data-a="balikSat"]) { width: auto; min-width: 150px; font-size: 12px; }
@@ -1015,10 +1011,6 @@ html[data-faction][data-faction] #win#win .g2-cark:has(.wbrk) > .wh-pool { anima
 /* B3 T7 (ortak): Kragmir başkentinde Premium altına taşınan saat/hava/sunucu çipinin (ui-hub.js hvYer) ayrıntı balonu sola hizalı açılır */
 html.h21.sehir2[data-sehir2] #game #hud > .s2hud .s2-hv.s2-hv-sol .ph-tip { right: auto !important; left: 0 !important; }
 
-/* ---- B3 T7 · 44×44 ölçüm (olce.js) düzeltmesi, grup 5 ----
-   Başkent / Yemin Pazarı / Klan Obası: "İlk Alım" düğmesinin (.srail, üst 30 px) üst 6 px'ini üst şerit (#hud::before, 36 px, z 19,
-   pointer-events) örtüyordu (51×42; Kragmir başkentte altta sunucu çipiyle 51×38) → ray şeridin üstünde (Premium çipi gibi); düğme 44×44. */
-html.h21.sehir2[data-sehir2][data-faction][data-faction] #game #hud > .srail { z-index: 20 !important; }
 
 /* ######################## SEKİZİNCİ TUR (G5) ######################## */
 /* ---- T8 · Maden (zorunlu ret EN: "COARSE WHETSTONE" BUY düğmesinin altında kesik): geniş ekranda takas sütunları 1.22/1/1 (taş adına yer),
@@ -1461,14 +1453,6 @@ html[data-faction][data-faction][data-faction][data-faction][data-faction][data-
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .p27-vsa { position: relative; z-index: 1 !important; margin-bottom: 2px !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .vrules { position: relative; z-index: 2 !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win.derli .vs2 .vmid > .p27-vsa { min-height: 26px !important; margin-top: -8px !important; }
-
-/* 9) İlk Alım Paketi: alt not 406 px yükseklikte kesilmesin (yalnız boşluklar). */
-html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter > .in { padding-top: 5px !important; padding-bottom: 5px !important; }
-html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter > .in > .sk-lead { margin: 0 0 2px !important; }
-html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter > .in > .hint.ynote { padding-top: 4px !important; padding-bottom: 4px !important; margin-bottom: 0 !important; }
-html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card { padding-top: 4px !important; padding-bottom: 4px !important; }
-html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card > .kv-img { height: 58px !important; }
-html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card > .kv-img > img { height: 58px !important; width: auto !important; }
 
 /* 10) VS orta sütun: Oto/seri satırı kesilmesin; yer daralınca VS arması küçülür. */
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .p27-vsa { min-height: 0 !important; flex: 0 1000 98px !important; overflow: hidden !important; }

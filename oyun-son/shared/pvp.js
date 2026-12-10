@@ -240,18 +240,6 @@ export function modBonusLines(M) {
   return out;
 }
 
-// ---------- 4. Nöbet: Çırak'ın uzun oto-farm görevi ----------
-// Parti, son boss'u geçilmiş bir bölgeye (o kademede) nöbete dikilir. Her tickMs'de bölgenin son yaratık aşaması (ref)
-// bir kez "oynanmış" sayılır: deneyimin xp, akçenin akce oranı yazılır; her yaratık drop oranında gerçek drop tablosundan
-// zar atar. Süre tavanı Çırak'la aynıdır (premium kademesinin idleHours'u). Nöbet sürerken Çırak'ın olağan birikimi durur.
-export const FARM = { tickMs: 10 * 60 * 1000, ref: 24, boss: 25,
-  focus: {
-    xp:   { name: 'Talim',   note: 'Deneyim ağırlıklı', xp: 0.35, akce: 0.10, drop: 0.10 },
-    loot: { name: 'Ganimet', note: 'Eşya ağırlıklı',    xp: 0.10, akce: 0.25, drop: 0.35 },
-  } };
-export const farmFocus = f => (typeof f === 'string' && Object.hasOwn(FARM.focus, f) ? FARM.focus[f] : null);
-export const farmActive = p => !!(p.farm && p.farm.z);
-
 // ---------- Her işlemden önce (state.js: tick) ----------
 // Meydan kaydını bugüne getirir (kapanan sezonlar ödenmek üzere A.due'ya yazılır; ödemeyi pvpops.js yapar), süresi
 // dolan sezon unvanını kaldırır, Yeraltı Ocağı'nı dönem değişince sıfırlar. Saf ve yinelenebilir.

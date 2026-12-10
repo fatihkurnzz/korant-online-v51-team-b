@@ -795,16 +795,16 @@ html[data-faction] #win .od.drop { background:linear-gradient(180deg,#4a2a10,#2a
 html[data-faction] #win .od.brk { background:linear-gradient(180deg,#4a1610,#2a0c08) !important; border-color:#d2402c !important; color:#ffc4b8 !important; }
 
 /* ---------- 13. Kalan açık yüzeyler (yüzey taraması, 20 Kas gece) ---------- */
-html[data-faction] #modal :is(.box.onl,.box.wx,.box.starter,.box.menu) > .in { background:transparent !important; color:var(--a5-ink) !important; }
-html[data-faction] :is(#win,#modal) :is(.yrow,.load.yload > div,.v13-card,.onl-c,.wrow,.wslot,.mlx-item,.ivinfo.nil,.rk-seg > button,.ayopt,.sk-card,.ypack,.ych,.ycard,.yhead) {
+html[data-faction] #modal :is(.box.onl,.box.wx,.box.menu) > .in { background:transparent !important; color:var(--a5-ink) !important; }
+html[data-faction] :is(#win,#modal) :is(.yrow,.load.yload > div,.v13-card,.onl-c,.wrow,.wslot,.mlx-item,.ivinfo.nil,.rk-seg > button,.ayopt,.ypack,.ych,.ycard,.yhead) {
   background:var(--a5-card) !important; color:var(--a5-ink) !important; border-color:var(--a5-line) !important;
 }
 html[data-faction] :is(#win,#modal) :is(.yrow.on,.v13-card.new,.onl-c.run,.onl-c.ok,.wslot.now,.mlx-item.gift,.rk-seg > button.on,.ayopt.on,.ypack.first,.cxtypes > button.on,.rh-nav > button.on) {
   background:var(--a5-cardh) !important; color:var(--a5-ink) !important; border-color:var(--a5-hi) !important; box-shadow:0 0 0 1px var(--a5-hi) inset !important;
 }
 html[data-faction] :is(#win,#modal) .v13-ic { background:#0007 !important; }
-html[data-faction] :is(#win,#modal) :is(.yrow,.v13-card,.onl-c,.wrow,.mlx-item,.sk-card,.ypack,.ycard,.ych) :is(b,h3,h4,strong) { color:var(--a5-ink) !important; }
-html[data-faction] :is(#win,#modal) :is(.yrow,.v13-card,.onl-c,.wrow,.mlx-item,.sk-card,.ypack,.ycard,.ych) :is(small,time,.mut,.ysub,.sk-cls) { color:var(--a5-mut) !important; }
+html[data-faction] :is(#win,#modal) :is(.yrow,.v13-card,.onl-c,.wrow,.mlx-item,.ypack,.ycard,.ych) :is(b,h3,h4,strong) { color:var(--a5-ink) !important; }
+html[data-faction] :is(#win,#modal) :is(.yrow,.v13-card,.onl-c,.wrow,.mlx-item,.ypack,.ycard,.ych) :is(small,time,.mut,.ysub) { color:var(--a5-mut) !important; }
 html[data-faction] #win em.atag { background:var(--a5-cardh) !important; color:var(--a5-hi) !important; border:1px solid var(--a5-line2) !important; }
 html[data-faction] #win em.atag.off { background:#0006 !important; color:var(--a5-mut) !important; border-color:var(--a5-line) !important; }
 html[data-faction] :is(#win,#modal) .pf-lv { color:#1a1208; }
@@ -843,7 +843,7 @@ html[data-faction] #win .page .btn.sm:not(.green):not(.red):not(.blue):not(:disa
 html[data-faction] :is(#win,#modal) .gn.g1 { color:#8cc4ff !important; } html[data-faction] :is(#win,#modal) .gn.g2, html[data-faction] :is(#win,#modal) .gn.g3 { color:#ffc861 !important; }
 html[data-faction] #win :is(.pz-b,.pz-sb,.pz-st) { color:var(--a5-ink) !important; background:#0006 !important; }
 html[data-faction] :is(#win,#modal) :is(.v13-body,.v13-cb > span,.cslo,.wfc em,.mlx-write label small,.mq-rw small,.qb2-day,.onl-no,.srv-row span,.mz-rfoot b,.fogn,.kl-diff em,.kl-chest em,.yamt,.yamt small,.v13-grp > h4 > em) { color:var(--a5-mut) !important; }
-html[data-faction] :is(#win,#modal) :is(.kv-herotx b,.yhead b,.zinfo u,.yamt) { color:var(--a5-ink) !important; }
+html[data-faction] :is(#win,#modal) :is(.yhead b,.zinfo u,.yamt) { color:var(--a5-ink) !important; }
 html[data-faction] :is(#win,#modal) .warn { color:#ff8a70 !important; }
 html[data-faction] #win nav.tabs button.on small { color:#f3e2bf !important; }
 /* Kapı: bölge şeridi ve bilgi çubuğu */

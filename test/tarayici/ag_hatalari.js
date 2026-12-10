@@ -7,7 +7,7 @@ const [, , out = 'ag_hatalari.json', halklar = 'sancak,ocak'] = process.argv;
 const PORT = process.env.PORT || 8765, KOK = `http://localhost:${PORT}`;
 const EKRANLAR = ['bag', 'karakter', 'party', 'quests', 'shop', 'clan', 'mail', 'market', 'pazar', 'settings', 'rank', 'friends', 'notifs', 'calendar', 'codex', 'rehber', 'achs', 'titles',
   'premium', 'profile', 'server', 'wheel', 'anvil', 'mine', 'iksir', 'monument', 'karaborsa', 'tuccar', 'yashka', 'meydan', 'nobet', 'baskin', 'destan', 'diyarMap', 'gate', 'hall', 'balik',
-  'season', 'reports', 'news', 'onlineOpen', 'starterOpen', 'yakutMenu', 'premiumMenu', 'supportMenu', 'han', 'ahir', 'zaferAniti', 'anit', 'otag', 'clanhq', 'erisim', 'questLog'];
+  'season', 'reports', 'news', 'onlineOpen', 'yakutMenu', 'premiumMenu', 'supportMenu', 'han', 'ahir', 'zaferAniti', 'anit', 'otag', 'clanhq', 'erisim', 'questLog'];
 const SAVASLAR = [['stage', { stage: '1-1' }], ['arena', { mode: 'arena', opp: 0 }], ['banner', { mode: 'banner' }], ['anit', { mode: 'anit' }], ['depth', { mode: 'depth' }],
   ['kule', { mode: 'kule' }], ['well', { mode: 'well' }], ['siege', { mode: 'siege' }]];
 (async () => {

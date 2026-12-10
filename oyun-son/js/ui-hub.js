@@ -27,7 +27,7 @@ import { partyUnits, partyPower, statPointsFree, skillPointsFree, itemLevel, equ
 import { itemBase, SLOT_KEYS } from '../shared/items.js';
 import { partyIds, clsOf, mainId } from '../shared/roster.js';
 import { sprUrl, sprBox } from './karakter-png.js'; // B3: profilde boyalı tam boy portre
-import { mineStock, mineRate, idleStock, questProgress, stageOpen } from '../shared/calc.js';
+import { mineStock, mineRate, questProgress, stageOpen } from '../shared/calc.js';
 import { ZONES, MOBS, zoneStages } from '../shared/zones.js';
 import { svg, ri } from './icons.js';
 import { DESTAN, chapterOpen, chapterDone } from '../shared/destan.js'; // 20 Kas: Görevler panelinde sıradaki Destan bölümü
@@ -37,10 +37,10 @@ import P23IMG from './p23-anaekran-png.js'; // 23 Kas (P23 K4/K5): çerçeveler,
 import { WEATHER, weatherAt, forecast, clockOf, phaseOf } from '../shared/realm.js';
 import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G5: V15 portre (HUD/Profil) ve hava simgeleri
 import { SERVER } from '../shared/content.js';
-import { seriesNewCount } from '../shared/minidizi.js';
+import { seriesNewCount as diziSay, SERIES_ACIK } from '../shared/minidizi.js';
+const seriesNewCount = p => (SERIES_ACIK ? diziSay(p) : 0); // videolar yokken Mini Dizi girişi/rozeti gizli
 import { weeklyReady, monthlyReady } from '../shared/meta.js';
 import { supportBadge } from './ui-destek.js'; // okunmamış duyuru / yanıt rozeti
-import { starterBtn } from './ui-odeme.js'; // İlk Alım Paketi simgesi
 import { achTitle, tutActive, WEEKLY, MONTHLY, weeklyProgress, monthlyProgress, ACH, achHeld } from '../shared/meta.js';
 import { mqReady, mqNextMain, mqState, mqProg } from '../shared/anagorev.js'; // ana görev ağacı: dock rozeti ve izleyici
 
@@ -183,7 +183,7 @@ function fitHub() {
 }
 // Bina etiketleri binanın ekrandaki yerine konur; bir arayüz parçasının (sohbet kutusu, şeritler, kaynak çubuğu) ya da
 // başka bir etiketin üstüne düşen etiket en kısa yoldan kenara itilir. Plan birkaç karede bir yapılır, itme yumuşakça uygulanır.
-const NUDGE_UI = ['.pcard', '.premrow', '.lrail', '.krail', '.res', '.wclock', '.wterr', '.dock', '.mmap', '.hotbar', '.qtrk', '.expbar', '.wsrv', '.dev', '.srail', '.savas2d', '.rrail'], NUDGE_GAP = 3, NUDGE_MAX = 140; // 21 Kas: sunucu rozeti, deneme şeridi, İlk Alım, Savaş düğmesi de korunur
+const NUDGE_UI = ['.pcard', '.premrow', '.lrail', '.krail', '.res', '.wclock', '.wterr', '.dock', '.mmap', '.hotbar', '.qtrk', '.expbar', '.wsrv', '.dev', '.savas2d', '.rrail'], NUDGE_GAP = 3, NUDGE_MAX = 140; // 21 Kas: sunucu rozeti, deneme şeridi, İlk Alım, Savaş düğmesi de korunur
 let nudges = {};
 function planNudges() {
   if (sehir2Aktif()) { nudges = {}; return; } // sehir2: etiketler referans yerinde kalır (itme yok)
@@ -211,7 +211,7 @@ function planNudges() {
   for (const l of L) { const n = nudges[l.id] || (nudges[l.id] = { x: 0, y: 0, tx: 0, ty: 0 }); n.tx = l.dx; n.ty = l.dy; }
 }
 /** V51 HUD V2.1 (css/v51-hud21.css): bina levhalarının yeri. Levha binanın noktasında kalır; yalnız gerekirse en kısa yoldan kaydırılır:
- *  üst şeridin altına, ekranın içine, sol rayın (ve İlk Alım düğmesinin) sağına; yan yana iki levha birbirinden yatayda ayrılır (en çok 48 px).
+ *  üst şeridin altına, ekranın içine, sol rayın sağına; yan yana iki levha birbirinden yatayda ayrılır (en çok 48 px).
  *  Sonuç el._h21 = [x, y] (levha merkezi, binanın noktası gibi). Şerit yoksa (HUD V2.1 kapalı) hiçbir şey yapmaz ve false döner. */
 // B3 T7 (ortak, G5 isteği): Kragmir başkentinde Kader Çarkı binası sağ üst köşede, saat/hava/sunucu çipinin hemen altında; çip binayı
 // kısmen örtüyordu. Yalnız orada çip Premium düğmesinin altına (sol üst, aynı sol hiza) taşınır: yer düzen ölçüsünden (offset*, dönmüş
@@ -234,7 +234,7 @@ function h21Yerlesim() {
   // V51 B3 dikey (412×915): döndürülmüş kipte (html.rot) ekran kutuları mantıksal yatay eksene çevrilir (planNudges ile aynı);
   // çevrilmezse levhalar ekranın altına (y≈850–990) itilip kayboluyordu. Yatayda kutu olduğu gibi kullanılır.
   const R = e => { const r = e.getBoundingClientRect(), iw = innerWidth; return view.rot ? { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width } : r; };
-  const keep = [...hud.querySelectorAll('.s2hud > .s2-lr, #hud > .srail')].filter(e => e.getClientRects().length).map(R);
+  const keep = [...hud.querySelectorAll('.s2hud > .s2-lr')].filter(e => e.getClientRects().length).map(R);
   const it = L.map(el => { const p = posOf(el.dataset.id); return { el, w: el.offsetWidth, x0: p.x, x: p.x, y: Math.max(p.y, top) }; });
   const sinir = t => { t.x = Math.min(Math.max(t.x, t.x0 - MAX, t.w / 2 + GAP), t.x0 + MAX, W - t.w / 2 - GAP);
     for (const k of keep) if (t.y + ph / 2 > k.top && t.y - ph / 2 < k.bottom && t.x - t.w / 2 < k.right + GAP) t.x = k.right + GAP + t.w / 2; };
@@ -462,9 +462,12 @@ async function s2Images() {
   const f = document.documentElement.dataset.faction === 'sancak' || (!document.documentElement.dataset.faction && S?.faction === 'sancak') ? 'sancak' : 'ocak';
   if (f === s2Fac) return; s2Fac = f;
   try {
-    // V51 HUD V2.1: halkın parçaları (js/v51-hud21-<halk>.js — paketle.mjs v51-hud21-png.js'ten halk başına üretir, teslim baytları aynen) aynı stil bloğuna --h21-<ad> olarak yazılır; iki paket birlikte beklenir (yarım giydirilmiş kare yok)
+    // V51 HUD V2.1: halkın parçaları (js/v51-hud21-<halk>.js — paketle.mjs v51-hud21-png.js'ten halk başına üretir, teslim baytları aynen) aynı stil bloğuna --h21-<ad> olarak yazılır; şehir paketiyle birlikte uygulanır (yarım giydirilmiş kare yok)
     // V51 HUD v11 (2737/2739): halkın parçaları js/v51-hud11-<halk>.js (tools/hud11/uret.py) → --k11-<ad>. Yüklenirse html.k11 konur ve HUD V2.1 (h21) devre dışı kalır; yüklenemezse V2.1 aynen çalışır.
-    const [m, h21, k11] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), (f === 'sancak' ? import('./v51-hud21-sancak.js') : import('./v51-hud21-ocak.js')).then(x => x.default).catch(() => null), k11On() ? (f === 'sancak' ? import('./v51-hud11-sancak.js') : import('./v51-hud11-ocak.js')).then(x => x.default).catch(() => null) : null]);
+    // Başlangıç yükü (ön denetim TECH-06): HUD V2.1 paketi (~750 KB) artık yalnız GEREKİNCE iner — v11 kapalıysa (?k11=0 / dd_k11='0') ya da v11 paketi
+    // yüklenemediyse. Varsayılan yolda (v11) hiç istenmez; eskiden her başkent girişinde inip hemen devre dışı kalıyordu.
+    const [m, k11] = await Promise.all([(f === 'sancak' ? import('./p23-sehir2-sancak.js') : import('./p23-sehir2-ocak.js')).then(x => x.default), k11On() ? (f === 'sancak' ? import('./v51-hud11-sancak.js') : import('./v51-hud11-ocak.js')).then(x => x.default).catch(() => null) : null]);
+    const h21 = k11 ? null : await (f === 'sancak' ? import('./v51-hud21-sancak.js') : import('./v51-hud21-ocak.js')).then(x => x.default).catch(() => null);
     if (s2Fac !== f) return;
     let st = document.getElementById('s2-img'); if (!st) { st = document.createElement('style'); st.id = 's2-img'; document.head.appendChild(st); }
     const h21v = h21 ? Object.entries({ ...h21.ortak, ...h21[f] }).map(([k, v]) => `--h21-${k.replace(/_/g, '-')}:url(data:image/webp;base64,${v})`) : [];
@@ -622,7 +625,6 @@ function renderHud() {
     ${active2d() ? '<button class="savas2d sv3" data-a="savas" aria-label="Savaş" title="Savaş"><i aria-hidden="true"></i><b>Savaş</b></button>' : ''}<div class="dock">${btn('party', 'party', 'Karakter', pts || '')}${btn('bag', 'bag', 'Çanta', S.items.length >= BAG_LIMIT ? '!' : '')}${btn('quests', 'quest', 'Görevler', qr || '')}${btn('clan', 'clan', 'Klan')}${btn('shop', 'cart', 'Kervan', '', 'shop')}${btn('savas', 'battle', 'Savaş', '', 'savas-d')}</div>
     ${''/* 20 Kas (kullanıcı): alttaki yetenek çubuğu kalktı (yetenekler Karakter → Yetenek'te) */}
     ${expHtml(S.xp, xpNeed(S.lvl))}
-    ${starterBtn()}
     ${SEHIR2 ? (K11() ? k11Html(pts, qr) : s2Html(u0, pts, qr)) : ''}
     ${questBox()}
     ${devUI() && !(SEHIR2 && K11()) ? `<div class="dev">${LOCAL ? 'DENEME SÜRÜMÜ<span> · kayıt bu cihazda</span>' : 'TEST SUNUCUSU'}</div>` : ''}`;
@@ -648,7 +650,7 @@ ACT.quick = () => {
 };
 // Çanta penceresi: ui-envanter.js
 ACT.drawer = () => showModal(`<h2>Menü</h2><div class="in">
-  ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ['seriesOpen', 'film', 'Mini Dizi'], ['server', 'clan', 'Sunucu: Ares'], ['fullscreen', 'expand', 'Tam ekran'], ...(LOCAL ? [] : [['logoutMenu', 'lock', 'Çıkış yap']]), ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span>${a === 'seriesOpen' && seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button>`).join('')}
+  ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ...(SERIES_ACIK ? [['seriesOpen', 'film', 'Mini Dizi']] : []), ['server', 'clan', 'Sunucu: Ares'], ['fullscreen', 'expand', 'Tam ekran'], ...(LOCAL ? [] : [['logoutMenu', 'lock', 'Çıkış yap']]), ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span>${a === 'seriesOpen' && seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button>`).join('')}
   </div>`, 'menu');
 // 23 Kas (P23 K5): tek ızgara, tek kart biçimi; "Sunucu: Ares" madde değil başlıkta küçük bilgi (css/p23-anaekran.css)
 const drawerOld = ACT.drawer;
@@ -667,7 +669,7 @@ function p23Drawer() {
       card('friendsMenu', 'arkadaslar', 'Arkadaşlar', me.req ? `${me.req} yeni istek` : 'Liste, istekler ve çevrimiçi', me.req),
       card('promoMenu', 'promosyon', 'Promosyon Kodu', 'Ödül ve hediye kodu kullan'),
       card('supportMenu', 'destek', 'Destek', 'İletişim ve yardım', supportBadge().tickets),
-      card('seriesOpen', 'mini-dizi', 'Mini Dizi', 'Korant hikâye bölümleri', seriesNewCount(S)),
+      ...(SERIES_ACIK ? [card('seriesOpen', 'mini-dizi', 'Mini Dizi', 'Korant hikâye bölümleri', seriesNewCount(S))] : []),
     ].join('')}</div>
     <div class="p23m-ft"><button class="p23m-alt" data-a="settings"><i style="--g:var(--p23-glif-ayarlar)"></i>Ayarlar</button><button class="p23m-alt" data-a="fullscreen"><i style="--g:var(--p23-glif-tam-ekran)"></i>Tam Ekran</button><button class="p23m-alt" data-a="charSwitchMenu"><i style="--g:var(--p23-glif-karakter-degistir)"></i>Karakter Değiştir</button>${LOCAL ? '' : '<button class="p23m-alt" data-a="logoutMenu">Çıkış yap</button>'}</div>`, 'p23m');
 }
@@ -696,7 +698,6 @@ ACT.mnHisar = () => {
     <ul class="mn-hs"><li>Kuşatma haftada bir yapılır; hisarı alan klan ırk vergisinin üçte birini alır.</li><li>Üçte biri hisar sahibinin ittifak ortaklarına, üçte biri ırklar arası vergi havuzuna gider.</li><li>İttifaktaki klanlar birbirinin süreli işlerini hızlandırabilir (en çok üçte birine kadar).</li></ul>
     <div class="mbtns"><button class="btn green" data-a="clan">${locked('clan') ? 'Klan (kilitli)' : 'Klan bul / kur'}</button><button class="btn" data-a="closeModal">Kapat</button></div></div>`);
 };
-ACT.mnFree = () => { closeModal(); ACT.shop({ tab: 'free' }); };
 
 ACT.gateZones = () => { closeModal(); ACT.gate({ tab: 'zones' }); };
 ACT.gateEvents = () => { closeModal(); ACT.gate({ tab: 'events' }); };

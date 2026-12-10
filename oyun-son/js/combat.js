@@ -827,7 +827,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
           fx(fxOfTick(tk.s), a.char);
           if (tk.killed) { a.shown = 0; a.char.die(); KAM.settle(); }
         }
-        if (ev.enrage) { floatText(a.char.headPos(), `ÖFKE ×${ev.enrage}`, 'crit'); fx(EVENT_FX.enrage, a.char); }
+        if (ev.enrage) { const O = a.unit.ofke; /* Kül Öfkesi: sayılan basamak tavanı (O.c) aşılmaz; sayaç kuraldaki tavanla aynı gösterilir */ floatText(a.char.headPos(), O ? `KÜL ÖFKESİ ${Math.min(ev.enrage, O.c)}/${O.c}` : `ÖFKE ×${ev.enrage}`, 'crit'); fx(EVENT_FX.enrage, a.char); }
         if (ev.skip) { floatText(a.char.headPos(), `${STATUS[ev.skip].icon} ${STATUS[ev.skip].name}`, 'st bad'); fx(EVENT_FX.skip, a.char, { s: ev.skip }); }
         if (ev.ticks.length || ev.skip) await wait(0.45);
         syncStatus(a);

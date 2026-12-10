@@ -15,10 +15,13 @@ const ring = (n, need) => { const p = Math.min(1, n / need); return `<div class=
 
 // o: { list:[{id,name,need,reward}], prog(q), done(id), claim: işlem adı, go: işlem adı ya da null, icon(q), noGo(q),
 //      allDone, allGot, bonusAct, bonus: [ödül], bonusEk: toplu ödül satırına eklenecek hazır HTML (ör. Hızlı Av tokeni), bonusName, timer: metin,
-//      extra: listenin başına eklenecek kartlar (HTML) }
+//      extra: listenin başına eklenecek kartlar (HTML),
+//      need + count: eşikli toplu ödül (günlük: "10 görevden 7'si"): yol `need` adımlıdır, sayaç ödülü alınan görev sayısıdır;
+//      needNote: eşiği açıklayan kısa metin; kompakt: kartlar sıkı satır düzenine geçer (css v51-kesif.css .qb2-k) }
 export function questBoard(o) {
   const required = o.list.filter(q => !o.exempt?.(q));
-  const finished = required.filter(q => o.done(q.id)).length, total = required.length;
+  const esikli = Number.isInteger(o.need) && o.need > 0;
+  const finished = esikli ? Math.min(o.need, o.count || 0) : required.filter(q => o.done(q.id)).length, total = esikli ? o.need : required.length;
   const steps = required.map((_, i) => `<i class="${i < finished ? 'on' : ''}" style="left:${(100 * (i + 1)) / (total + 0.4)}%"></i>`).join('');
   const ready = total > 0 && o.allDone && !o.allGot;
   const card = q => {
@@ -30,9 +33,9 @@ export function questBoard(o) {
       <div class="qb2-act">${ok ? '<span class="qb2-got">Alındı</span>' : can ? `<button class="btn green" data-a="${o.claim}" data-id="${q.id}">Ödülü al</button>` : o.go && !o.noGo?.(q) ? `<button class="btn blue" data-a="${o.go}" data-id="${q.id}">Git</button>` : `<span class="qb2-wait">${q.need - n} kaldı</span>`}</div>
       ${ok ? '<i class="qb2-stamp">TAMAM</i>' : can ? '<i class="qb2-burst"></i>' : ''}</div>`;
   };
-  return `<div class="qb2">
+  return `<div class="qb2${o.kompakt ? ' qb2-k' : ''}">
     <div class="qb2-track ${ready ? 'ready' : ''}">
-      <div class="qb2-head"><b>${finished}/${total} görev</b><span class="mut">${o.timer}</span></div>
+      <div class="qb2-head"><b>${finished}/${total} görev</b>${o.needNote ? `<span class="qb2-esik">${esc(o.needNote)}</span>` : ''}<span class="mut">${o.timer}</span></div>
       <div class="qb2-path"><div class="qb2-fill" style="width:${(100 * finished) / (total + 0.4)}%"></div>${steps}</div>
       <button class="qb2-chest ${ready ? 'rdy' : ''} ${o.allGot ? 'got' : ''}" data-a="${o.bonusAct}" ${ready ? '' : 'disabled'} title="${esc(o.bonusName)}">${CHEST(o.allGot)}</button>
       <div class="qb2-bonus"><small>${esc(o.bonusName)}</small>${o.bonus.map(lootChip).join(' ')}${o.bonusEk ? ` ${o.bonusEk}` : ''}</div>

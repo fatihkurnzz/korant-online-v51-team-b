@@ -72,6 +72,8 @@ export class Gate {
     return { ok: true, steal: victim };
   }
   drop(v) { const i = this.voices.indexOf(v); if (i >= 0) this.voices.splice(i, 1); }
+  // Ses bilerek durdurulduysa (stop) aralık kilidi kalkar: uzun dosyalı ezgi (zafer ≈ 9,5 sn) söndürüldükten sonra yeniden çalınabilir
+  release(name) { this.last.delete(name); }
 }
 
 // ---------- Kayıt: ses tanımları ----------
@@ -445,6 +447,7 @@ const NO_OPTS = Object.freeze({});
 // Çalan sesi (aynı adlı bütün sesleri) ve aynı adlı döngüyü durdurur
 export function stop(name, fade = 0.08) {
   if (G) for (const v of freeList) if (v.name === name && v.end > ac.currentTime) killVoice(G, v, fade);
+  gate.release(name);
   if (wanted.delete(name)) pump();
 }
 

@@ -599,9 +599,14 @@ const atP = (a, p, z) => { const i = Math.max(0, z ? (p || 0) : (p || 1) - 1); i
 // MP Recovery (KO puanı): vurulan hasarın puan × %0,5'i kadar mana döner (8 → %4, 11 → %5,5; battle.js damage)
 export const MP_REC = 0.005;
 const SP_KEYS = ['atk', 'def', 'hp', 'str', 'vit', 'dex', 'int', 'mp', 'mana', 'fire', 'bolt', 'elx'];
+// Su verme (r = REFORGE.mult) özel eşyada ana gücü büyütür: saldırı/savunma ve büyü tarafındaki karşılıkları (INT bonusu, Alev/
+// Yıldırım gücü, asa element hasarı). Eskiden yalnız atk/def büyüyordu: büyü statlı 12 eşsizde (Garp, Kan Asa, Erenion, rahip
+// gürzleri, 6 takı) su verme büyü gücünü hiç artırmıyor, artı sıfırlandığı için eşya büyücüde zayıflıyordu. Dirençler ve öbür
+// nitelik bonusları (olağan eşyadaki katsayılar gibi) su vermeyle büyümez.
+const SP_REFORGE = new Set(['atk', 'def', 'int', 'fire', 'bolt', 'elx']);
 function specialStats(X, p, r = 1) {
   const out = {};
-  for (const k of SP_KEYS) if (X[k]) out[k] = Math.round(atP(X[k], p, X.z) * (k === 'atk' || k === 'def' ? r : 1));
+  for (const k of SP_KEYS) if (X[k]) out[k] = Math.round(atP(X[k], p, X.z) * (SP_REFORGE.has(k) ? r : 1));
   if (X.ed) out.pdmg = atP(X.ed, p, X.z);
   if (X.mpRec && atP(X.mpRec, p)) out.mpRec = r4(atP(X.mpRec, p) * MP_REC);
   for (const k in X.res || {}) out[k] = r4(atP(X.res[k], p, X.z) / 100);

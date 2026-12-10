@@ -512,8 +512,16 @@ export const ACTION_SFX = {
   'title.set': 'ui.equip', 'season.title': 'ui.equip', 'profile.avatar': 'ui.equip', 'clan.banner': 'ui.equip', 'hero.rename': 'ui.stamp',
   'hero.recruit': 'ui.horn', 'clan.create': 'ui.horn', 'clan.join': 'ui.horn', 'clan.accept': 'ui.horn', 'realm.announce': 'ui.horn', 'clan.hunt': 'ui.horn',
   'chat.send': 'ui.send', 'friend.add': 'ui.send', 'clan.invite': 'ui.send', 'clan.apply': 'ui.send',
+  // Ön denetim (AUD-02): sessiz kalan eylemler mevcut ses bankasına bağlandı (yeni ses yok)
+  'kesif.start': 'ui.confirm', 'kesif.claim': 'ui.reward', 'kesif.cancel': 'ui.back', 'quick.run': 'ui.reward', 'quick.skip': 'ui.reward',
+  'fish.cast': 'ui.confirm', 'fish.reel': 'ui.reward', 'fish.sell': 'ui.coins', 'fish.rod': 'ui.upgrade',
+  'monthly.claim': 'ui.quest', 'monthly.bonus': 'ui.chest', 'mq.claim': 'ui.quest', 'destan.solve': 'ui.quest',
+  'han.drink': 'ui.confirm', 'ahir.feed': 'ui.confirm', 'ahir.unlock': 'ui.upgrade', 'ahir.equip': 'ui.equip',
+  'zafer.claim': 'ui.reward', 'online.claim': 'ui.reward', 'rank.claim': 'ui.reward', 'rank.frame': 'ui.equip', 'nobet.claim': 'ui.chest', 'promo.redeem': 'ui.reward',
+  'karaborsa.buy': 'ui.coins', 'npc.buy': 'ui.coins', 'npc.pot': 'ui.coins', 'npc.scroll': 'ui.coins', 'npc.sell': 'ui.coins',
   'battle.start': (r, a) => (a?.mode === 'siege' ? 'id.siege' : 'bt.start'),
-  'battle.finish': r => (r?.mode === 'clanboss' ? 'ui.reward' : r?.win ? 'bt.victory' : 'bt.defeat'),
+  // Dünya Baskını'nda kazanma/kaybetme yoktur (hasar katkısı; ekran "BASKIN BİTTİ"): yenilgi ezgisi değil, klan avı gibi ödül sesi.
+  'battle.finish': r => (r?.mode === 'clanboss' || r?.mode === 'baskin' ? 'ui.reward' : r?.win ? 'bt.victory' : 'bt.defeat'),
   // V51 ses denetimi (30.11): Kristal Nöbeti (parti savaşı) battle.finish değil coop.done ile biter; zafer/yenilgi ezgisi hiç çalmıyordu.
   // Yalnız savaş ekranındayken (lobide süre dolunca da coop.done gider: orada savaş yok, ezgi çalmaz).
   'coop.done': r => (SFX.over && globalThis.document?.getElementById?.('battleUI')?.hidden === false && r && typeof r.win === 'boolean' ? (r.win ? 'bt.victory' : 'bt.defeat') : null),

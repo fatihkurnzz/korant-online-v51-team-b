@@ -11,7 +11,7 @@
 //    sonra Lav Yürek gelir (alan ateşi). Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli.
 //  - Ödül (başarıda, ayakta kalan partilerin üyelerine): parti hasarı sıralamasında üst yarı Mavi, alt yarı Yeşil Sandık.
 // Paylaşılan belge: nobet/<br>:<start> = { br, start, reg:{pid:{nm,f,lvl,cls}}, by:{pid:{d,w,lost}}, buffs, boss, end }
-import { FACTIONS, CLASS_KEYS } from './content.js';
+import { FACTIONS, CLASS_KEYS, weekKey } from './content.js';
 import { rng } from './rng.js';
 import { botName } from './bots.js';
 import { fail, grantAll } from './util.js';
@@ -28,6 +28,10 @@ export const NOBET = {
   buffAt: [5, 10], buff: 0.15,
   bossAt: 12, boss: 'lavyurek', guard: 'kristalbekci',
   bots: 18,                   // yerel/deneme kipinde iki ırktan yapay katılımcı
+  // Haftalık tam sandık tavanı: Köz/Yakut/taş/mühür içeren TAM sandık hafta başına (pazartesi 00:00 UTC+3) en çok bu kadar
+  // alınır; tavandan sonraki zaferlerde sandığın yalnız akçe payı verilir (nöbet oynanabilir kalır, kaynak musluğu olmaz).
+  // Sandık içerikleri (Köz +1/+3) H1 kaynak sözleşmesidir ve değişmez; Kapı 3 defteri nöbeti ~14 günde bir zaferle ölçtü.
+  weeklyChests: 1,
   chests: {
     blue: { name: 'Mavi Sandık', give: [{ t: 'akce', n: 60000 }, { t: 'yakut', n: 40 }, { t: 'stone', g: 2, n: 2 }, { t: 'ember', n: 3 }, { t: 'seal', n: 1 }] },
     green: { name: 'Yeşil Sandık', give: [{ t: 'akce', n: 30000 }, { t: 'yakut', n: 15 }, { t: 'stone', g: 1, n: 3 }, { t: 'ember', n: 1 }] },
@@ -241,6 +245,9 @@ export function credit(d, ctx, partyId, pids, R) {
   if (R.boss) d.boss = 1;
   return true;
 }
+// Haftalık tam sandık hakkı (oyuncu kaydında nobetW = { wk, n }): bu hafta alınan tam sandık sayısı ve kalan hak
+export const nobetWeekUsed = (p, now) => (p.nobetW && p.nobetW.wk === weekKey(now) ? p.nobetW.n | 0 : 0);
+export const nobetWeekLeft = (p, now) => Math.max(0, NOBET.weeklyChests - nobetWeekUsed(p, now));
 // ---------- Dünya işlemleri (world.js'e eklenir) ----------
 export const getNobet = async (ctx, slot) => { const r = await ctx.store.get('nobet', slot.key); return r ? { doc: r.doc, ver: r.ver } : { doc: newDoc(slot.br, slot.start), ver: null }; };
 export function nobetWorld({ put, closeDeadline }) {
@@ -272,7 +279,7 @@ export function nobetWorld({ put, closeDeadline }) {
     async 'nobet.view'(ctx, p) {
       const slot = mySlot(p, ctx.now); if (!slot) return { br: null, min: NOBET.brackets.low.min };
       const G = await get(ctx, slot); await finalize(ctx, slot.key, G); const V = view(G.doc, ctx.now, ctx.pid, ctx.bots, slot);
-      return { ...V, fee: NOBET.fee, got: p.nobet?.key === slot.key ? !!p.nobet.got : false, left: p.nobet?.key === slot.key ? !!p.nobet.left : false, chest: V.over && V.joined ? chestFor(G.doc, ctx.now, ctx.pid, ctx.bots) : null };
+      return { ...V, fee: NOBET.fee, weekLeft: nobetWeekLeft(p, ctx.now), weekMax: NOBET.weeklyChests, got: p.nobet?.key === slot.key ? !!p.nobet.got : false, left: p.nobet?.key === slot.key ? !!p.nobet.left : false, chest: V.over && V.joined ? chestFor(G.doc, ctx.now, ctx.pid, ctx.bots) : null };
     },
     // Savaş kurulumu için güncel durum (Lav Yürek hazır mı, güçlendirme): kayda yazılır, savaşı başlatmadan önce çağrılır
     async 'nobet.sync'(ctx, p, { forStart = false } = {}) {
@@ -322,7 +329,11 @@ export function nobetWorld({ put, closeDeadline }) {
       const G = await get(ctx, { key: p.nobet.key, br: p.nobet.br, start: p.nobet.start }); await finalize(ctx, p.nobet.key, G); const C = chestFor(G.doc, ctx.now, ctx.pid, ctx.bots);
       if (!C.chest) fail('no-chest', C.why);
       p.nobet.got = 1;
-      return { chest: C.chest, name: NOBET.chests[C.chest].name, rank: C.rank, of: C.of, loot: grantAll(p, NOBET.chests[C.chest].give) };
+      // Haftalık tavan: hak varsa tam sandık (hak düşer); yoksa yalnız akçe payı (Köz/Yakut/taş/mühür verilmez)
+      // Hafta, sandığın alındığı an değil NÖBETİN başladığı haftadır (sandığı sonraki haftaya saklamak ek hak vermez).
+      const at = p.nobet.start, full = nobetWeekLeft(p, at) > 0, give = NOBET.chests[C.chest].give;
+      if (full) p.nobetW = { wk: weekKey(at), n: nobetWeekUsed(p, at) + 1 };
+      return { chest: C.chest, name: NOBET.chests[C.chest].name, rank: C.rank, of: C.of, capped: !full, weekLeft: nobetWeekLeft(p, ctx.now), loot: grantAll(p, full ? give : give.filter(x => x.t === 'akce')) };
     },
   };
   return { HANDLERS, after, READ_ONLY: ['nobet.view'] };

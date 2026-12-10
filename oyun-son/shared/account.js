@@ -59,37 +59,73 @@ export function nameIssue(name, taken = []) {
   return null;
 }
 
+// Yarıda kalmış karakter oluşturmanın onarımı (veri silinmez). Karakter kaydı `${hesap}#${next}` jetonuyla açılır, sonra
+// hesap belgesine bağlanır; iki adım ayrı yazımdır. Bağlama adımı çakışırsa (eşzamanlı char.select / ikinci sunucu) ya da
+// süreç arada kesilirse kayıt depoda kalır ama hesapta görünmez; `next` de ilerlemediği için eski sürümde sonraki her
+// char.create aynı jetona çarpıp kalıcı sunucu hatası veriyordu. Burada o jetonun kaydı hesaba bağlanır (oyuncunun
+// oluşturmak istediği karakterdir; adı zaten ayrılmıştır). `next` alanı olmayan/geride kalmış eski belgede sayaç ilerletilir.
+async function acctHeal(store, key, A) {
+  for (let i = 0; i < CHAR.slots + 4; i++) {
+    const rec = await store.byToken(`${key}#${A.doc.next}`);
+    if (!rec) return A;
+    if (own(A, rec.id)) { A.doc.next++; continue; } // sayaç geride: bir sonraki yazımda kalıcılaşır
+    if (A.doc.chars.length >= CHAR.slots) return A; // yer yok: kayda dokunulmaz, hesap olduğu gibi çalışır
+    if (rec.state?.char && rec.state.char.id !== String(rec.id)) { rec.state.char.id = String(rec.id); await store.commit([{ t: 'player', id: rec.id, state: rec.state, ver: rec.ver }]); }
+    await acctPut(store, key, { ver: A.ver, doc: { chars: [...A.doc.chars, rec.id], cur: A.doc.cur ?? rec.id, next: A.doc.next + 1 } });
+    A = await acctGet(store, key); // yazım çakıştıysa güncel belgeyle yeniden bakılır
+  }
+  return A;
+}
+const CAKISMA = 'Eşzamanlı işlem. Tekrar dene.';
 export async function charList(store, key) {
-  const A = await acctAdopt(store, key);
+  const A = await acctHeal(store, key, await acctAdopt(store, key));
   const chars = [];
   for (const id of A.doc.chars) { const r = await store.byId(id); if (r) chars.push(charCard(String(id), upgradeState(r.state, Date.now()))); } // eski kayıt: kart göçmüş hâlinden (yazılmaz; ilk işlemde göçer)
   return { chars, max: CHAR.slots, cur: A.doc.cur != null ? String(A.doc.cur) : null };
 }
+// Atomiklik: jeton `${hesap}#${next}` depoda TEKTİR (iki depo türünde de), yani aynı sıra numarası için tek kayıt açılabilir;
+// jetonu kapamayan istek güncel belgeyle (gerekirse öbürünün kaydını bağlayıp) bir sonraki numarayı dener. Kayıt açıldıktan
+// sonra hesap belgesine sürüm denetimli yazımla bağlanır; çakışmada güncel belgeyle yeniden denenir. Hiçbir yolda kayıt
+// silinmez; bağlanamayan kayıt bir sonraki char.list / char.create çağrısında acctHeal ile bağlanır.
 export async function charCreate(store, key, look, env) {
-  const A = await acctAdopt(store, key);
+  let A = await acctHeal(store, key, await acctAdopt(store, key));
   if (A.doc.chars.length >= CHAR.slots) fail('slots-full', `Hesapta en çok ${CHAR.slots} karakter olabilir.`);
   const name = checkCharName(look?.name);
   const L = normLook(look);
   if (L.err) fail('bad-look', L.err);
   await nufusGate(store, L.race, env); // dolu ırka yeni karakter açılmaz (nufus.js)
-  const p = newPlayer({ name, faction: L.race, cls: L.cls, look: L }, env.now);
-  let id;
-  try { id = (await store.create(`${key}#${A.doc.next}`, p)).id; } // ad dizini depodadır: alınmış ad GameError('name-taken')
-  catch (e) { if (e instanceof GameError && e.code === 'name-taken') fail('name-taken', 'Bu ad alınmış.'); throw e; }
-  p.char.id = String(id);
-  const rec = await store.byId(id);
-  await store.commit([{ t: 'player', id, state: p, ver: rec.ver }]);
-  A.doc = { chars: [...A.doc.chars, id], cur: id, next: A.doc.next + 1 };
-  if (!(await acctPut(store, key, A))) fail('conflict', 'Eşzamanlı işlem. Tekrar dene.');
-  return { id: String(id), char: charCard(String(id), p) };
+  for (let tur = 0; tur < 6; tur++) {
+    if (tur) { A = await acctHeal(store, key, await acctGet(store, key)); if (A.doc.chars.length >= CHAR.slots) fail('slots-full', `Hesapta en çok ${CHAR.slots} karakter olabilir.`); }
+    const n = A.doc.next, p = newPlayer({ name, faction: L.race, cls: L.cls, look: L }, env.now);
+    let id;
+    try { id = (await store.create(`${key}#${n}`, p)).id; } // ad dizini depodadır: alınmış ad GameError('name-taken')
+    catch (e) {
+      if (e instanceof GameError && e.code === 'name-taken') fail('name-taken', 'Bu ad alınmış.');
+      if (e instanceof GameError && e.code === 'token-taken') continue; // aynı hesapta eşzamanlı oluşturma bu numarayı aldı
+      throw e;
+    }
+    p.char.id = String(id);
+    const rec = await store.byId(id);
+    await store.commit([{ t: 'player', id, state: p, ver: rec.ver }]);
+    for (let k = 0; k < 8; k++) {
+      if (!own(A, id) && A.doc.chars.length >= CHAR.slots) break; // olmaması gerekir (numara bizde); kayıt silinmez
+      const B = { ver: A.ver, doc: { chars: own(A, id) ? A.doc.chars : [...A.doc.chars, id], cur: id, next: Math.max(A.doc.next, n + 1) } };
+      if (await acctPut(store, key, B)) return { id: String(id), char: charCard(String(id), p) };
+      A = await acctGet(store, key);
+    }
+    fail('conflict', CAKISMA); // kayıt `next` jetonunda duruyor: sonraki char.list / char.create hesaba bağlar
+  }
+  fail('conflict', CAKISMA);
 }
 export async function charSelect(store, key, id) {
-  const A = await acctAdopt(store, key);
-  const cid = A.doc.chars.find(x => String(x) === String(id));
-  if (cid === undefined) fail('no-char', 'Böyle bir karakter yok.');
-  A.doc.cur = cid;
-  if (!(await acctPut(store, key, A))) fail('conflict', 'Eşzamanlı işlem. Tekrar dene.');
-  return { id: String(cid) };
+  let A = await acctAdopt(store, key);
+  for (let tur = 0; tur < 5; tur++) {
+    const cid = A.doc.chars.find(x => String(x) === String(id));
+    if (cid === undefined) fail('no-char', 'Böyle bir karakter yok.');
+    if (await acctPut(store, key, { ver: A.ver, doc: { ...A.doc, cur: cid } })) return { id: String(cid) };
+    A = await acctGet(store, key); // eşzamanlı hesap yazımı: güncel belgeyle yeniden dene (seçim eşgüçlüdür)
+  }
+  fail('conflict', CAKISMA);
 }
 // Karakter silme oyundan kaldırıldı (sürüm 13): kayıtlar hiçbir yoldan silinmez. Eski çağıranlar için işlev durur ama reddeder.
 export async function charDelete() { fail('no-delete', 'Karakter silme kapalı.'); }

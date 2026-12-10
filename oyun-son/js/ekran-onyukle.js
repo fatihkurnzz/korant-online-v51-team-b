@@ -2,15 +2,15 @@
 // yine kendi gerektiğini ister; bu modül yalnız oyuncu bir önceki ekrandayken (boşta) aynı dosyaları ÖNCEDEN istetir, böylece geçişte
 // bellek/HTTP önbelleğinden gelir. Veri modülleri yan etkisizdir (yalnız dışa aktarım); import() ile alınır (önbellek başlıklarından
 // bağımsız: modül haritası sayfa ömrü boyunca tutar).
-import { S2_BG } from './hub2d.js';
+import { S2_BG, k11On } from './hub2d.js';
 import { gorselOnYukle } from './karakter-png.js';
 import { PORTRE } from './ikili-dizin.js';
-/** Başkent (karakter ekranındayken): halkın şehir paketi ve HUD V2.1 parçaları (ui-hub.js ikisini birlikte bekler), şehir zemini
+/** Başkent (karakter ekranındayken): halkın şehir paketi ve etkin HUD'un parçaları (v11; ?k11=0 ise V2.1 — ui-hub.js ikisini birlikte bekler), şehir zemini
  *  (--s2-bg), katman paketi (p34-katman.js), HUD portresi. 1. turda yalnız ilk ikisi önden iniyordu (ölçüm: kalanlar başkente girince). */
 export function baskentOnYukle(c) {
   if (!c) return Promise.resolve();
   const h = c.race === 'ocak' ? 'ocak' : 'sancak', pr = PORTRE[`${c.cls}.${h}`];
-  return Promise.all([(h === 'ocak' ? import('./p23-sehir2-ocak.js') : import('./p23-sehir2-sancak.js')).catch(() => null), (h === 'ocak' ? import('./v51-hud21-ocak.js') : import('./v51-hud21-sancak.js')).catch(() => null),
+  return Promise.all([(h === 'ocak' ? import('./p23-sehir2-ocak.js') : import('./p23-sehir2-sancak.js')).catch(() => null), (k11On() ? (h === 'ocak' ? import('./v51-hud11-ocak.js') : import('./v51-hud11-sancak.js')) : (h === 'ocak' ? import('./v51-hud21-ocak.js') : import('./v51-hud21-sancak.js'))).catch(() => null), // etkin HUD'un paketi (v11; kapalıysa V2.1)
     gorselOnYukle([S2_BG[h], ...(pr ? [pr] : [])]), import('./p34-katman-png.js').catch(() => null)]);
 }
 const SINIF = { warrior: 'savasci', rogue: 'suikastci', mage: 'buyucu', priest: 'sifaci' };

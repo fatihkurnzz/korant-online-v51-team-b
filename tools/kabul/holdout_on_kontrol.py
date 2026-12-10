@@ -12,11 +12,17 @@ verdiğinde, koşudan önce şu denetimleri yapar ve makinece okunur JSON basar:
   e  R28, R29-turnuva, R29-ölçüm, H1-ekonomi ve Köz aralıkları birbirinden ayrık
   f  hiçbiri test/denge/TOHUM_KAYDI.json'daki kullanılmış aralıklarla çakışmıyor
   g  taahhüt dosyasının SHA-256'sı kayıtlı taahhütle aynı (REV04 emanetçi kapsam notuyla)
+  h  etkin araç/girdi kümesi (b2_girdi_esitligi.py: motor, koşucular, ölçütler, fikstürler) aday dondurulurken
+     üretilen manifestteki SHA-256'larla birebir aynı (--girdi-manifesti)
 
 Tohum aralıkları kabul.py kaynağından (AST) TÜRETİLİR; H1/Köz biçimi
 test/pve/b2_ekonomi.py ve b2_koz_kos.py'nin gerçek argümanlarıdır.
 
-Çıkış kodu: 0 = KALDI yok, 1 = en az bir KALDI, 2 = kullanım hatası.
+KAPALI HÜKÜM (fail-closed): doğrulanamayan denetim (BILINMIYOR) geçmiş sayılmaz. Holdout kipinde `kosuya_hazir`
+yalnız bütün denetimler GECTI ise doğrudur; açık denemede (--deneme) yalnız g ve h bilinmeyebilir (deneme taahhüt ve
+dondurulmuş manifest taşımaz), öbür denetimlerin bilinmemesi orada da engeldir.
+
+Çıkış kodu: 0 = koşuya hazır, 1 = en az bir KALDI ya da engelleyen BILINMIYOR, 2 = kullanım hatası.
 """
 import argparse
 import ast
@@ -27,6 +33,9 @@ import re
 import shlex
 import subprocess
 import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import b2_girdi_esitligi as girdi_esitligi  # noqa: E402  (aynı dizin; etkin girdi kümesi ve manifest okuyucu)
 
 DEPO = Path(__file__).resolve().parents[2]
 BELGE = 'docs/B_KOORDINASYON/B2_OLCUM_TANIMI_NI2.md'
@@ -62,6 +71,7 @@ REV04_ARACLAR = (
     'test/denge/kabul_test.py',
 )
 TAAHHUT = 'ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75'  # B2_BIRLESIK_HOLDOUT_NI2A_V2
+DENEMEDE_BILINMEYEBILIR = frozenset({'g_taahhut', 'h_etkin_girdiler'})
 BEKLENEN = {'N': 200, 'NT': 40, 'seviye_sayisi': 54, 'ilk_seviye': 12, 'son_seviye': 65}
 
 # H1 / Köz (kaynak: test/pve/b2_ekonomi.py, b2_koz_kos.py, koz_gercek.mjs, EKONOMI_65.mjs, b2_h1_ledger.mjs)
@@ -102,7 +112,12 @@ def denetle_git(depo, aday):
         return sonuc(BILINMIYOR, f'git çalışmadı: {bas.stderr.strip()}')
     bas = bas.stdout.strip()
     cozum = git(depo, 'rev-parse', '--verify', '--quiet', f'{aday}^{{commit}}')
-    kirli = [satir for satir in git(depo, 'status', '--porcelain', '--untracked-files=all').stdout.splitlines() if satir]
+    durum = git(depo, 'status', '--porcelain', '--untracked-files=all')
+    if durum.returncode:
+        # Başarısız `git status` boş çıktı verir; dönüş kodu denetlenmezse kirli ağaç "temiz" sayılırdı.
+        return sonuc(KALDI, {'neden': 'git status başarısız; çalışma ağacı temizliği doğrulanamadı',
+                            'rc': durum.returncode, 'stderr': durum.stderr.strip()})
+    kirli = [satir for satir in durum.stdout.splitlines() if satir]
     ayrinti = {'head': bas, 'aday': aday, 'aday_cozumu': cozum.stdout.strip() or None,
                'kirli_dosya_sayisi': len(kirli), 'kirli_ornek': kirli[:10]}
     if len(aday) < 7 or cozum.returncode or cozum.stdout.strip() != bas:
@@ -164,7 +179,8 @@ def denetle_sha(depo, sabit=None):
             'dosyalar': satirlar,
             'rev04_tanimlar': rev04_tanim_satirlar,
             'rev04_araclar': rev04_arac_satirlar,
-            'rev04_notu': 'NI-2 belgesi değiştirilmez; REV04 koşucularının son hashleri aday dondurulurken emanetçi tarafından sabitlenir.',
+            'rev04_notu': 'NI-2 belgesi değiştirilmez; REV04 koşucularının son hashleri aday dondurulurken emanetçi tarafından '
+                          'sabitlenir ve h_etkin_girdiler denetiminde (--girdi-manifesti) doğrulanır; burada yalnız varlık bakılır.',
         },
     )
 
@@ -359,6 +375,31 @@ def denetle_taahhut(dosya, beklenen):
     return sonuc(GECTI if gercek == beklenen else KALDI, {'beklenen': beklenen, 'dosya_sha256': gercek, 'tanim': tanim})
 
 
+# ---------------------------------------------------------------- h
+def denetle_girdiler(depo, manifest):
+    """Etkin araç/girdi SHA-256 sabitlemesi: ağaç, aday dondurulurken üretilen manifestle birebir aynı olmalı.
+
+    Manifest `tools/kabul/b2_girdi_esitligi.py uret` çıktısıdır. Verilmemişse denetim BILINMIYOR'dur (sabitleme
+    doğrulanamadı; holdout kipinde engeldir). REV04 koşucuları/tanımları manifestte yoksa KALDI.
+    """
+    if manifest is None:
+        return sonuc(BILINMIYOR, {'neden': '--girdi-manifesti verilmedi; etkin araç/girdi SHA-256 sabitlemesi doğrulanamadı'})
+    try:
+        beklenen = girdi_esitligi.manifest_oku(manifest)
+        gercek = girdi_esitligi.kume(Path(depo))
+        manifest_ozeti = sha256(manifest)
+    except (OSError, ValueError, TypeError) as hata:
+        return sonuc(KALDI, {'neden': f'manifest ya da etkin girdi kümesi okunamadı: {hata}'})
+    fark = sorted(k for k in set(beklenen) | set(gercek) if k not in beklenen or k not in gercek or beklenen[k] != gercek[k])
+    eksik = sorted(yol for yol in {*REV04_ARACLAR, *REV04_TANIMLAR, *DONDURULMUS} if yol not in beklenen)
+    ayrinti = {'manifest_sha256': manifest_ozeti, 'dosya': len(beklenen), 'fark_sayisi': len(fark), 'fark': fark[:50],
+               'manifestte_olmayan_zorunlu': eksik, 'rev04_araclar': {yol: beklenen.get(yol) for yol in REV04_ARACLAR}}
+    if fark or eksik:
+        ayrinti['neden'] = 'etkin girdi manifestle aynı değil' if fark else 'manifest REV04 araç/tanımlarını kapsamıyor'
+        return sonuc(KALDI, ayrinti)
+    return sonuc(GECTI, ayrinti)
+
+
 # ---------------------------------------------------------------- komutlar
 def komutlar(tohum, cikti, is_sayisi, gizle, koz_savas=None):
     def t(ad, deger):
@@ -392,7 +433,7 @@ def komutlar(tohum, cikti, is_sayisi, gizle, koz_savas=None):
 
 # ---------------------------------------------------------------- ana akış
 def kontrol(depo, aday, tohum, *, taahhut_dosyasi=None, taahhut=TAAHHUT, deneme=False, gizle=False,
-            kayit=..., cikti='<ÇIKTI>', is_sayisi=2, sabit=None):
+            kayit=..., cikti='<ÇIKTI>', is_sayisi=2, sabit=None, girdi_manifesti=None):
     depo = Path(depo)
     if kayit is ...:
         try:
@@ -410,8 +451,12 @@ def kontrol(depo, aday, tohum, *, taahhut_dosyasi=None, taahhut=TAAHHUT, deneme=
         denetimler['e_aralar_ayrik'] = denetle_ayrik(araliklar, gizle)
         denetimler['f_kayitla_cakisma'] = denetle_kayit(araliklar, tohum, kayit, gizle)
     denetimler['g_taahhut'] = denetle_taahhut(taahhut_dosyasi, taahhut)
+    denetimler['h_etkin_girdiler'] = denetle_girdiler(depo, girdi_manifesti)
     durumlar = [d['durum'] for d in denetimler.values()]
     kalan = [ad for ad, d in denetimler.items() if d['durum'] == KALDI]
+    bilinmeyen = [ad for ad, d in denetimler.items() if d['durum'] == BILINMIYOR]
+    # Kapalı hüküm: doğrulanamayan denetim geçmiş sayılmaz. Açık denemede yalnız taahhüt ve manifest bilinmeyebilir.
+    engel = [ad for ad in bilinmeyen if not (deneme and ad in DENEMEDE_BILINMEYEBILIR)]
     rapor = {
         'arac': 'tools/kabul/holdout_on_kontrol.py', 'bicim': 1,
         'kip': 'acik_deneme' if deneme else 'holdout_on_kontrol',
@@ -419,7 +464,9 @@ def kontrol(depo, aday, tohum, *, taahhut_dosyasi=None, taahhut=TAAHHUT, deneme=
         'denetimler': denetimler,
         'ozet': {durum: durumlar.count(durum) for durum in (GECTI, KALDI, BILINMIYOR)},
         'kalan': kalan,
-        'kosuya_hazir': not kalan,
+        'bilinmeyen': bilinmeyen,
+        'engelleyen_bilinmeyen': engel,
+        'kosuya_hazir': not kalan and not engel,
         'holdout_sayilir': not deneme and all(d == GECTI for d in durumlar),
     }
     if not gizle:
@@ -429,7 +476,7 @@ def kontrol(depo, aday, tohum, *, taahhut_dosyasi=None, taahhut=TAAHHUT, deneme=
                                 'olarak kaydedilmelidir ve sonuç bağımsız holdout SAYILMAZ.')
     elif not rapor['holdout_sayilir']:
         rapor['holdout_notu'] = 'En az bir denetim GECTI değil; ilgili kabul kapısı BLOCKED kalır.'
-    if not kalan or deneme:
+    if rapor['kosuya_hazir'] or deneme:
         rapor['komutlar'] = komutlar(tohum, cikti, is_sayisi, gizle, tohum.get('koz_savas'))
     return rapor
 
@@ -467,6 +514,9 @@ def main(argv=None):
                    help='JSON: {"r28_seed":..,"r29_seed":..,"h1_blok_tohumlari":[..16..],"koz_seed":..}; '
                         'tohumlar komut satırında/süreç listesinde görünmesin diye')
     p.add_argument('--taahhut-dosyasi', type=Path, help='SHA-256\'sı taahhütle karşılaştırılacak dosya')
+    p.add_argument('--girdi-manifesti', type=Path,
+                   help='Aday dondurulurken üretilen etkin girdi manifesti (b2_girdi_esitligi.py uret); '
+                        'verilmezse h denetimi BILINMIYOR kalır ve holdout kipinde koşuya hazır sayılmaz')
     p.add_argument('--taahhut', default=TAAHHUT, help='Beklenen taahhüt (varsayılan: B2_BIRLESIK_HOLDOUT_NI2A_V2)')
     p.add_argument('--deneme', action='store_true', help='Açık deneme kipi: sonuç holdout sayılmaz, tohumlar yanar')
     p.add_argument('--kayda-ekle', action='store_true', help='Yalnız --deneme ile: tohumları TOHUM_KAYDI.json\'a yaz')
@@ -498,14 +548,14 @@ def main(argv=None):
         p.error('--kayda-ekle yalnız --deneme ile ve --tohumlari-gizle olmadan kullanılır')
     tohum['koz_savas'] = a.koz_savas
     rapor = kontrol(a.depo, a.aday, tohum, taahhut_dosyasi=a.taahhut_dosyasi, taahhut=a.taahhut, deneme=a.deneme,
-                    gizle=a.tohumlari_gizle, cikti=a.cikti_dizini, is_sayisi=a.jobs)
+                    gizle=a.tohumlari_gizle, cikti=a.cikti_dizini, is_sayisi=a.jobs, girdi_manifesti=a.girdi_manifesti)
     if a.kayda_ekle:
         rapor['kayda_eklenen'] = kayda_ekle(a.depo, tohum, f'açık deneme, holdout_on_kontrol.py --deneme, aday {a.aday}')
     metin = json.dumps(rapor, ensure_ascii=False, indent=2) + '\n'
     if a.rapor:
         a.rapor.write_text(metin)
     sys.stdout.write(metin)
-    return int(bool(rapor['kalan']))
+    return 0 if rapor['kosuya_hazir'] else 1
 
 
 if __name__ == '__main__':

@@ -37,8 +37,9 @@ export const PRODUCTS = [
   // Premium: Bronz yakutla alınır (daily.js: premium.buy); Gümüş ve Platin YALNIZCA gerçek parayla (30 gün; tier: PREMIUM indisi)
   { sku: 'prem2', kind: 'premium', storeId: 'premium_gumus',  name: 'Gümüş Premium', tier: 2, yakut: 0, price: P$('prem2') },
   { sku: 'prem3', kind: 'premium', storeId: 'premium_platin', name: 'Platin Premium', tier: 3, yakut: 0, price: P$('prem3') },
-  // İlk Alım Paketi: dört silahtan biri (tek seferlik, hesap başına). weapon: items.js STARTER_WEAPONS anahtarı
-  ...Object.entries(STARTER_WEAPONS).map(([k, W]) => ({ sku: 'starter_' + k, kind: 'starter', storeId: 'ilk_alim_' + k, name: 'İlk Alım Paketi', weapon: k, yakut: 0, price: P$('starter_' + k) })),
+  // İlk Alım Paketi (dört silahtan biri): 10.12.2026 kullanıcı kararıyla satıştan kalktı. Katalogda görünmez, yeni sipariş açılamaz (checkOrder: retired).
+  // Kayıt yalnız geçmiş siparişlerin adı, muhasebesi ve iadesi (applyRefund) çözülebilsin diye durur. weapon: items.js STARTER_WEAPONS anahtarı
+  ...Object.entries(STARTER_WEAPONS).map(([k, W]) => ({ sku: 'starter_' + k, kind: 'starter', storeId: 'ilk_alim_' + k, name: 'İlk Alım Paketi', weapon: k, yakut: 0, price: P$('starter_' + k), retired: true })),
   // İkinci kopya kahraman yeri: sürüm 12'de satıştan kalktı (tek karakter). Eski siparişlerin iadesi çözülebilsin diye durur.
   { sku: 'kopya2', kind: 'copy', storeId: 'ikinci_kopya', name: 'İkinci Kopya Yeri', yakut: 0, price: P$('kopya2'), retired: true },
   { sku: 'kart30',    kind: 'card',  storeId: 'yakut_karti_30', name: 'Yakut Kartı', yakut: 250, daily: 50, days: 30, price: P$('kart30') },
@@ -53,7 +54,7 @@ export const priceText = minor => tlMinor(minor);
 // ---------- Oyuncu kaydındaki ödeme alanı ----------
 // first: ilk alım bonusu kullanılmış paketler · card: { end: kartın bittiği gün (dayKey, o gün dahil değil),
 // day: son günlük alımın günü, n: bu kart döneminde alınan günlük sayısı } · n: toplam satın alma · refunds: iade sayısı
-export const newPay = () => ({ first: {}, card: { end: 0, day: 0, n: 0 }, n: 0, refunds: 0, starter: null }); // starter: alınan İlk Alım Paketi silahı (anahtar) ya da null
+export const newPay = () => ({ first: {}, card: { end: 0, day: 0, n: 0 }, n: 0, refunds: 0 }); // eski kayıtta `starter` (geçmişte alınmış İlk Alım silahı) bulunabilir: iade için okunur, yeni kayıtta üretilmez
 export const payOf = p => p.pay || (p.pay = newPay());
 export const cardDays = (p, now) => Math.max(0, payOf(p).card.end - dayKey(now));
 
@@ -64,10 +65,9 @@ export function quote(p, P) {
 }
 // Sipariş açılabilir mi: kart, sınırın ötesine biriktirilemez
 export function checkOrder(p, P, now) {
+  if (P.retired) fail('retired', 'Bu ürün artık satılmıyor.'); // satıştan kalkan ürün (İlk Alım Paketi, İkinci Kopya Yeri): başka hiçbir koşula bakılmadan reddedilir
   if (P.kind === 'card' && cardDays(p, now) + P.days > PAY.cardMaxDays) fail('card-full', `Yakut Kartı en çok ${PAY.cardMaxDays} gün ileriye alınabilir.`);
   if (P.kind === 'premium' && premTier(p, now) > P.tier) fail('lower-tier', 'Daha yüksek bir üyeliğin sürüyor.');
-  if (P.kind === 'starter' && payOf(p).starter) fail('starter-done', 'İlk Alım Paketi zaten alındı.');
-  if (P.retired) fail('retired', 'Bu ürün artık satılmıyor.');
 }
 // Doğrulanmış ödemeyi oyuncuya işler. Dönen kayıt (grant) siparişe yazılır; iade tam olarak bunu geri alır.
 export function applyPurchase(p, P, now) {
@@ -78,7 +78,7 @@ export function applyPurchase(p, P, now) {
     p.premium = { tier: P.tier, until: (cur === P.tier ? p.premium.until : now) + DAYMS };
     grant.tier = P.tier; grant.pdays = T.days;
   }
-  if (P.kind === 'starter') { // satın alınmış eşya çanta sınırına takılmaz
+  if (P.kind === 'starter') { // yalnız kaldırılmadan ÖNCE açılıp ödemesi sonradan kesinleşen sipariş buraya gelir (yeni sipariş checkOrder'da reddedilir); eşya çanta sınırına takılmaz
     const it = addItem(p, 's:' + P.weapon, 2, { nt: 1 });
     S.starter = P.weapon; grant.item = it.id; grant.weapon = P.weapon;
   }
@@ -101,9 +101,9 @@ export function applyRefund(p, P, grant, now) {
     const until = p.premium.until - grant.pdays * DAY;
     p.premium = until > now ? { tier: grant.tier, until } : { tier: 0, until: 0 };
   }
-  if (grant.item != null) { // İlk Alım silahı: çantadan ve üzerindeki kahramandan alınır; paket yeniden alınabilir
+  if (grant.item != null) { // İlk Alım silahı (geçmiş sipariş): çantadan ve üzerindeki kahramandan alınır (paket satıştan kalktı; yeniden alınamaz)
     for (const h of Object.values(p.heroes || {})) for (const s in h.eq) if (h.eq[s] === grant.item) delete h.eq[s];
-    removeItems(p, [grant.item]); S.starter = null;
+    removeItems(p, [grant.item]); delete S.starter;
   }
   if (grant.copy) { S.copy = 0; if (S.copyRefund) { if (p.solo?.refund && !p.solo.got) p.solo.got = 1; else take += S.copyRefund; S.copyRefund = 0; } } // tek karakter göçünün Yakut iadesi: alınmışsa geri alınır, alınmamışsa posta düşer
   if (grant.days) {
@@ -123,8 +123,8 @@ export const PAY_WORLD = {
   async 'pay.view'(ctx, p) {
     return {
       cur: PAY.currencies, firstBonus: PAY.firstBonus,
-      starter: payOf(p).starter || null, tier: premTier(p, ctx.now),
-      products: PRODUCTS.filter(P => !P.retired).map(P => ({ sku: P.sku, kind: P.kind, name: P.name, storeId: P.storeId, price: P.price, ...quote(p, P), ...(P.kind === 'premium' ? { ptier: P.tier } : {}), ...(P.kind === 'starter' ? { weapon: P.weapon } : {}), ...(P.kind === 'card' ? { daily: P.daily, days: P.days, sum: P.yakut + P.daily * P.days } : {}) })),
+      tier: premTier(p, ctx.now),
+      products: PRODUCTS.filter(P => !P.retired).map(P => ({ sku: P.sku, kind: P.kind, name: P.name, storeId: P.storeId, price: P.price, ...quote(p, P), ...(P.kind === 'premium' ? { ptier: P.tier } : {}), ...(P.kind === 'card' ? { daily: P.daily, days: P.days, sum: P.yakut + P.daily * P.days } : {}) })),
       card: cardView(p, ctx.now), providers: ctx.pay?.providers || [], yakut: p.yakut,
     };
   },

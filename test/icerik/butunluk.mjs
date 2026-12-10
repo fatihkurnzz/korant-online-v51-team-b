@@ -147,7 +147,7 @@ for (const [id, M] of Object.entries(MOBS)) {
 for (const [ad, id] of [['Dünya Baskını boss', BASKIN.boss], ['Kristal Nöbeti boss', NOBET.boss], ['Kristal Nöbeti muhafız', NOBET.guard]]) S.t(!!MOBS[id], `${ad} kimliği`, id);
 
 // ---------- D. Günlük / haftalık / aylık görevler, başarımlar ----------
-const PAYLASIM = ['shared/util.js', 'shared/modes.js', 'shared/game.js', 'shared/daily.js', 'shared/npc.js', 'shared/metaops.js', 'shared/balik.js', 'shared/world.js', 'shared/realmops.js', 'shared/pvpops.js'].map(oku).join('\n');
+const PAYLASIM = ['shared/util.js', 'shared/modes.js', 'shared/game.js', 'shared/daily.js', 'shared/npc.js', 'shared/metaops.js', 'shared/balik.js', 'shared/world.js', 'shared/realmops.js', 'shared/pvpops.js', 'shared/kesifops.js'].map(oku).join('\n');
 const sayacVar = k => new RegExp(`(bump|count)\\(p, ?'${k}'`).test(PAYLASIM);
 for (const [ad, L, ALL] of [['Günlük', QUESTS, [QUEST_ALL]], ['Haftalık', WEEKLY, WEEKLY_ALL], ['Aylık', MONTHLY, MONTHLY_ALL]]) {
   tekil(L, ad);

@@ -124,8 +124,9 @@ function yuklenemedi(e) {
   const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle, karakterEkraniOnYukle, baskentOnYukle, savasOnYukleKarakter } = M;
   // 2. tur: başkent ilk kez göründükten ve kendi gerekleri (yukleme-sira sonraki) + görünen görselleri bittikten sonra boşta, ilk savaşın
   // gerekleri (kahraman parçası, yaratıklar, VFX, VS görselleri) önden iner — başkentin kendi indirmeleriyle yarışmaz.
-  // Başkent "giyinik" sayılır: hub2d + HUD V2.1 parçaları uygulandı (html.h21; ui-hub.js iki paketi birlikte bekler) ya da en geç 20 sn.
-  { const R = document.documentElement, giyinik = () => R.dataset.hub2d && R.classList.contains('h21');
+  // Başkent "giyinik" sayılır: hub2d + etkin HUD'un parçaları uygulandı (html.k11 = onaylı HUD v11; html.h21 = V2.1 yedeği) ya da en geç 20 sn.
+  // (Eskiden yalnız h21 bekleniyordu; v11 varsayılan olduğundan koşul hiç sağlanmıyor ve ilk savaş ön yüklemesi her açılışta 20 sn gecikiyordu.)
+  { const R = document.documentElement, giyinik = () => R.dataset.hub2d && (R.classList.contains('k11') || R.classList.contains('h21'));
     const mo = new MutationObserver(() => { if (giyinik()) { mo.disconnect(); clearTimeout(tm); basla(); } });
     let tm = 0; const basla = () => sonraki.then(() => ekranBitti(6000)).then(() => setTimeout(() => bosta(() => savasOnYukleKarakter?.(), 0), 4000));
     mo.observe(R, { attributes: true, attributeFilter: ['data-hub2d', 'class'] });

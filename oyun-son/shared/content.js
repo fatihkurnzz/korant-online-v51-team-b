@@ -126,7 +126,7 @@ export const STATUS = {
   atkUp:   { name: 'Güçlenme',   good: true,  icon: '⬆', desc: 'Saldırı ve büyü +%30' },
   armorUp: { name: 'Zırh',       good: true,  icon: '🛡', desc: 'Fiziksel hasara karşı düz savunma (zırh gibi). Birikmez; Kırık Zırh gelince silinir, temizlemeyle geri gelmez' },
   defUp:   { name: 'Sağlamlık',  good: true,  icon: '🛡', desc: 'Savunma +%40 (yalnız fiziksel hasara karşı; büyü hasarında işlemez)' },
-  spdUp:   { name: 'Çabukluk',   good: true,  icon: '»', desc: 'Hız +%25' },
+  spdUp:   { name: 'Çabukluk',   good: true,  icon: '»', desc: 'Hız +%25 (hız askıda: şu an sırayı etkilemez)' },
   critUp:  { name: 'Keskinlik',  good: true,  icon: '✦', desc: 'Kritik şansı +%25' },
   regen:   { name: 'Yenilenme',  good: true,  icon: '♥', desc: 'Her tur can yeniler' },
   shield:  { name: 'Kalkan',     good: true,  icon: '◈', desc: 'Hasarı emer' },
@@ -134,7 +134,7 @@ export const STATUS = {
   provoked: { name: 'Kışkırtılmış', good: false, icon: '⚑', desc: 'Yalnız onu kışkırtana saldırabilir' },
   atkDown: { name: 'Zayıflık',   good: false, icon: '⬇', desc: 'Saldırı ve büyü −%30' },
   defDown: { name: 'Kırık Zırh', good: false, icon: '⛓', desc: 'Savunma −%40' },
-  spdDown: { name: 'Yavaşlık',   good: false, icon: '«', desc: 'Hız −%25' },
+  spdDown: { name: 'Yavaşlık',   good: false, icon: '«', desc: 'Hız −%25 (hız askıda: şu an sırayı etkilemez)' },
   mark:    { name: 'Nişan',      good: false, icon: '◎', desc: 'Alınan hasar +%20' },
   rot:     { name: 'Çürüme',     good: false, icon: '☠', desc: 'Alınan şifa yarıya iner' },
   burn:    { name: 'Yanık',      good: false, icon: '🔥', desc: 'Her tur ateş hasarı' },
@@ -161,7 +161,7 @@ export const weekDay = now => (dayKey(now) + 3) % 7;             // 0 pazartesi 
 export const hourOf = now => Math.floor(((now + 3 * 3600 * 1000) % 86400000) / 3600000);
 
 // Bina ve mod açılış seviyeleri (seviye)
-export const UNLOCK = { anvil: 1, mine: 1, usta: 10, sweep: 15, idle: 15, market: 1, clan: 20, arena: 12, hall: 25, well: 25, wheel: 1, depth: 30, rift: 35, seal: 30, live: 30, banner: 40, siege: 40, trial: 60 };
+export const UNLOCK = { anvil: 1, mine: 1, usta: 10, sweep: 15, market: 1, clan: 20, arena: 12, hall: 25, well: 25, wheel: 1, depth: 30, rift: 35, seal: 30, live: 30, banner: 40, siege: 40, trial: 60 };
  // 19 Kas (kullanıcı): binaların (Örs, Maden, Pazar, Kader Çarkı) seviye sınırı yok
 
 // Günlük görevler: sayaç anahtarı, hedef, ödül
@@ -172,8 +172,17 @@ export const QUESTS = [
   { id: 'boss',    name: 'Bir günlük Boss ile savaş', key: 'boss',   need: 1, reward: { t: 'yakut', n: 10 } },
   { id: 'arena',   name: 'Meydanda 2 kez dövüş',     key: 'arena',   need: 2, reward: { t: 'san', n: 40 } },
   { id: 'collect', name: 'Maden kazancını topla', key: 'collect', need: 1, reward: { t: 'stone', g: 1, n: 1 } },
+  // V51 (kullanıcı kararı 10.12.2026): on göreve tamamlayan dört hafif hedef. Hiçbiri bedel, seviye ya da etkinlik saati istemez;
+  // ödülleri XP ve enerji içermez (XP kalibrasyonu etkilenmesin). Sayaç anahtarları başarım sayaçlarıyla çakışmaz (spin ≠ wheel).
+  { id: 'spin',    name: 'Kader Çarkı’nı bir kez çevir', key: 'spin',  need: 1, reward: { t: 'akce', n: 200 } },
+  { id: 'chest',   name: 'Bir çevrimiçi ödül sandığı aç', key: 'chest', need: 1, reward: { t: 'stone', g: 0, n: 1 } },
+  { id: 'fish',    name: 'Bir balık tut',              key: 'fish',  need: 1, reward: { t: 'akce', n: 300 } },
+  { id: 'kesif',   name: 'Bir keşfin ödülünü al',      key: 'kesif', need: 1, reward: { t: 'dust', n: 60 } },
 ];
-export const QUEST_ALL = { t: 'yakut', n: 15 }; // altısı da bitince
+export const QUEST_ALL = { t: 'yakut', n: 15 }; // toplu ödül: QUEST_BONUS_NEED görevin ödülü alınınca (meta.js periodBonusReady)
+// Toplu ödül eşiği: on görevin yedisi. O gün erişilebilen görev sayısı (dönem başı kaydı: p.daily.bonusRequired) yediden azsa
+// erişilebilenlerin hepsi yeter; böylece seviyesi/kilidi yüzünden yapılamayan görev oyuncuyu toplu ödülden etmez.
+export const QUEST_BONUS_NEED = 7;
 // Hızlı Av tokeni (p.avTok; kesifops.js 'quick.skip' harcar) — TEK kaynağı günlük görevlerin toplu ödülüdür (daily.js 'quest.bonus'):
 // ödül alınırken +n verilir, envanter tavanı (tavan) aşılmaz; tavandaysa token verilmez, ödülün geri kalanı verilir. Takas edilemez,
 // satılmaz, başka kaynağı yoktur (entegratör kararı 10.12.2026; kullanıcı "eksiği gider"). Arayüz ve Rehber bu sabitten okur.
@@ -190,7 +199,7 @@ export const SHOP = [
 ];
 // Meydan Marketi: meydanda kazanılan Şan ile alınır, günlük sınırlı (Raid tarzı arena dükkânı). Kalıcı bonuslar Şan Dükkânı'ndadır (HALL).
 export const ARENA_SHOP = [
-  { id: 'a_stone1', name: 'Usta İşi Bileği Taşı', desc: 'Nadir eşya basmak için', cost: 120, max: 3, give: { t: 'stone', g: 1, n: 1 } },
+  { id: 'a_stone1', name: 'İnce Bileği Taşı', desc: 'Nadir eşya basmak için', cost: 120, max: 3, give: { t: 'stone', g: 1, n: 1 } },
   { id: 'a_stone2', name: 'Usta Bileği Taşı', desc: 'Eşsiz eşyayı basmak ve su vermek için', cost: 400, max: 1, give: { t: 'stone', g: 2, n: 1 } },
   { id: 'a_charm',  name: 'Uğur Muskası', desc: '+6 ve üstünde seviye kaybını önler', cost: 300, max: 1, give: { t: 'charm', n: 1 } },
   { id: 'a_dust',   name: 'Örs Tozu Kesesi', desc: '+150 Örs Tozu', cost: 90, max: 3, give: { t: 'dust', n: 150 } },
@@ -204,7 +213,6 @@ export const LEAGUES = [{ name: 'Bronz', min: 0 }, { name: 'Gümüş', min: 1050
 export const leagueOf = r => LEAGUES.findLast(l => r >= l.min);
 export const HALL = { max: 10, cost: lvl => 100 * (lvl + 1), pct: 0.02, stats: { hp: 'Can', atk: 'Saldırı ve büyü', def: 'Savunma' } };
 export const MINE = { max: 10, perHour: lvl => 30 * lvl, capHours: 8, upCost: lvl => 650 * lvl * lvl, trade: { akce: { ore: 1, give: { t: 'akce', n: 3 } }, stone0: { ore: 60, give: { t: 'stone', g: 0, n: 1 } }, stone1: { ore: 200, give: { t: 'stone', g: 1, n: 1 } } } };
-export const IDLE = { tickMs: 10 * 60 * 1000, capHours: 8, share: 0.3 };
 export const MARKET = { slots: 8, hours: 48, listFee: 0.01, tax: 0.05, dailyTx: 20, minAgeDays: 3 };
 export const SHARDS = { kor: 'Kor Parçası', ayaz: 'Ayaz Parçası', simsek: 'Şimşek Parçası' };
 export const WHEEL = { cost: 10, pool: [
@@ -215,16 +223,31 @@ export const WHEEL = { cost: 10, pool: [
   { w: 6,  name: '20 Yakut', give: { t: 'yakut', n: 20 } },
   { w: 2,  name: 'Eşsiz eşya', give: 'unique' },
 ] };
+// Günlük ücretsiz çevirme (V51, kullanıcı kararı 10.12.2026): günde BİR hak, birikmez (p.daily.freeSpin; gün dönünce p.daily ile
+// sıfırlanır), reklamdan bağımsızdır (reklam.js'e bağlı değildir). Ayrı ve hafif bir havuzdan çeker: yukarıdaki parçalı çarkın
+// değerli ödülleri (Eşsiz eşya, 20 Yakut, bol Usta Taşı/Muska) burada yoktur ya da çok seyrektir. Enerji ve XP vermez.
+// Çıkan eşya Standart kademedir ve Satılamaz (nt). Oranlar arayüzde açık gösterilir (ui-town.js).
+export const WHEEL_FREE = { perDay: 1, pool: [
+  { w: 30, name: '300 Akçe', give: { t: 'akce', n: 300 } },
+  { w: 22, name: '2 Kaba Bileği Taşı', give: { t: 'stone', g: 0, n: 2 } },
+  { w: 18, name: '40 Örs Tozu', give: { t: 'dust', n: 40 } },
+  { w: 12, name: 'İnce Bileği Taşı', give: { t: 'stone', g: 1, n: 1 } },
+  { w: 8,  name: '3 Yakut', give: { t: 'yakut', n: 3 } },
+  { w: 6,  name: 'Standart kademe eşyası', give: 'gear' },
+  { w: 3,  name: 'Uğur Muskası', give: { t: 'charm', n: 1 } },
+  { w: 1,  name: 'Usta Bileği Taşı', give: { t: 'stone', g: 2, n: 1 } },
+] };
+export const freeSpinLeft = p => Math.max(0, WHEEL_FREE.perDay - ((p.daily && p.daily.freeSpin) || 0));
 export const CLAN = { cost: 5000, max: 30, tiers: [50000, 150000, 400000, 1000000], bossTurns: 60 };
 
 // Premium: 30 günlük üyelik, üç kademe. Bronz yakutla alınır (cost); Gümüş ve Platin yalnızca gerçek parayla (yakut: false; shared/pay.js).
-// xp/akce/drop: savaş kazancına ek oran · idleHours: (Çırak kaldırıldı; alan eski kayıt uyumu için duruyor) · mine: cevher çarpanı
+// xp/akce/drop: savaş kazancına ek oran · mine: cevher çarpanı
 // slots: ek pazar ilan yuvası · tickets: ek günlük meydan hakkı
 export const PREMIUM = [
-  { id: 0, name: 'Üyelik yok', color: '#8a8f96', cost: 0, yakut: false, days: 0, xp: 0, akce: 0, drop: 0, idleHours: 8, mine: 1, slots: 0, tickets: 0 },
-  { id: 1, name: 'Bronz',  color: '#cd8a4a', cost: 500, yakut: true, days: 30, xp: 0.13, akce: 0.10, drop: 0.05, idleHours: 10, mine: 1.05, slots: 2, tickets: 2 },
-  { id: 2, name: 'Gümüş',  color: '#cfd8e2', cost: 1200, yakut: false, days: 30, xp: 0.27, akce: 0.20, drop: 0.10, idleHours: 12, mine: 1.10,  slots: 4, tickets: 4 },
-  { id: 3, name: 'Platin', color: '#8fe3ff', cost: 2500, yakut: false, days: 30, xp: 0.47, akce: 0.30, drop: 0.20, idleHours: 16, mine: 1.15, slots: 6, tickets: 6 },
+  { id: 0, name: 'Üyelik yok', color: '#8a8f96', cost: 0, yakut: false, days: 0, xp: 0, akce: 0, drop: 0, mine: 1, slots: 0, tickets: 0 },
+  { id: 1, name: 'Bronz',  color: '#cd8a4a', cost: 500, yakut: true, days: 30, xp: 0.13, akce: 0.10, drop: 0.05, mine: 1.05, slots: 2, tickets: 2 },
+  { id: 2, name: 'Gümüş',  color: '#cfd8e2', cost: 1200, yakut: false, days: 30, xp: 0.27, akce: 0.20, drop: 0.10, mine: 1.10,  slots: 4, tickets: 4 },
+  { id: 3, name: 'Platin', color: '#8fe3ff', cost: 2500, yakut: false, days: 30, xp: 0.47, akce: 0.30, drop: 0.20, mine: 1.15, slots: 6, tickets: 6 },
 ];
 
 // Sohbet: mesaj uzunluğu, iki mesaj arası en az süre, kanal başına saklanan mesaj sayısı

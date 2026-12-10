@@ -54,10 +54,8 @@ export async function showStart() {
   return new Promise(resolve => {
     const draw = () => {
       if (g2()) return drawG2();
-      foot.innerHTML = `<div class="ld-start"><div class="ld-srv"><small>Sunucu</small>${SERVERS.map(s =>
-        `<button type="button" class="ld-sv ${s.id === sel ? 'on' : ''}" data-s="${s.id}"><b>${s.label || s.name}</b><i>${s.state}</i></button>`).join('')}</div>
-        <button type="button" class="ld-go">${label}</button></div><div class="ld-note">${YAPIT()?.sunucuNotu?.() || ''}</div>${YAPIT()?.satir?.() || ''}`;
-      foot.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => { sel = b.dataset.s; draw(); }));
+      // eski görünüşte (?giris=0) de sunucu seçimi öğesi çizilmez (kullanıcı kararı 10.12.2026): yalnız giriş düğmesi
+      foot.innerHTML = `<div class="ld-start"><button type="button" class="ld-go">${label}</button></div><div class="ld-note">${YAPIT()?.sunucuNotu?.() || ''}</div>${YAPIT()?.satir?.() || ''}`;
       foot.querySelector('.ld-go').onclick = () => {
         try { localStorage.setItem(KEY, sel); } catch {}
         foot.innerHTML = '<div class="ld-txt">Sunucuya bağlanılıyor</div><div class="ld-bar full"><i style="width:100%"></i><b>' + (document.documentElement.classList.contains('lang-en') ? '100%' : '%100') + '</b></div><div class="ld-note"></div>'; // yüzde: TR başta, EN sonda (kaynak.html DDLoad)

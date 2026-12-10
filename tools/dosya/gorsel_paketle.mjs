@@ -8,8 +8,6 @@ const OY = path.resolve(process.argv[2] || 'oyun-son'), AR = path.join(OY, '_tas
 export const TAKIMLAR = {
   'p27-yakut': { neden: 'Yakut mağazası: 6 paket görseli + aylık kart arması aynı sayfada (ui-odeme.js)',
     dosyalar: ['yakut_1_avuc', 'yakut_2_kese', 'yakut_3_sandik', 'yakut_4_kupu', 'yakut_5_hazine', 'yakut_6_hakan', 'yakut_karti_arma'].map(x => `img/p27/${x}.webp`) },
-  'silah': { neden: 'İlk Alım Paketi: 4 başlangıç silahı kartı (insan/ork; ui-odeme.js wpnImg)',
-    dosyalar: ['asa', 'hancer', 'kalkan', 'tirpan'].flatMap(x => [`img/silah/${x}-insan.webp`, `img/silah/${x}-ork.webp`]) },
   'p28-han': { neden: 'Han: hancı + 4 içecek simgesi (ui-han.js; yollar shared/han.js verisinde aynen kalır)',
     dosyalar: ['han_hanci', 'han_icecek_enerji', 'han_icecek_exp', 'han_icecek_saldiri', 'han_icecek_savunma'].map(x => `img/p28/${x}.webp`) },
   'p28-ahir': { neden: 'Ahır: 6 binek portresi (ui-ahir.js; yollar shared/ahir.js verisinde aynen kalır)',

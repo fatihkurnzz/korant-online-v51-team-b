@@ -62,10 +62,10 @@ export const SECTIONS = [
     tip: 'Önce Vahran Ovası’ndaki aşamaları geç; seviye atladıkça yeni binalar ve oyun kipleri açılır (Seviye ve Statlar bölümündeki tablo).' },
 
   { id: 'savas', icon: 'battle', title: 'Savaş', go: { act: 'gateZones', label: 'Bir aşamaya git' },
-    intro: 'Savaşlar sıra tabanlıdır ama sıra herkesin hızına göre akar. Hamleni sen seçersin; istersen oto savaşa bırakırsın.',
+    intro: 'Savaşlar sıra tabanlıdır: her birimin sıra çubuğu eşit hızla dolar. Hamleni sen seçersin; istersen oto savaşa bırakırsın.',
     items: () => ['# Sıra ve hız',
-      'Her birimin bir sıra çubuğu vardır ve hız kadar hızlı dolar; çubuğu dolan birim oynar. Hız yüksekse daha sık oynarsın. Eşitlikte dizilişte önde olan oynar.',
-      'Yaratıklara karşı savaşlarda açılış turu senindir: karakterin, düşman oynamadan önce bir hamle yapar. Oyuncuya karşı savaşlarda (Meydan, Sancak, Kuşatma) sırayı yalnızca hız belirler.',
+      'Her birimin bir sıra çubuğu vardır; çubuğu dolan birim oynar. Hız şu an askıdadır: bütün birimlerin çubuğu eşit dolar, herkes aynı sıklıkta oynar. Hız statı, Çabukluk ve Yavaşlık sırayı değiştirmez; yalnız bu etkiyi veren yetenekler (Sprint, Light Feet, Slow) savaşta bir şey kazandırmaz.',
+      'Yaratıklara karşı savaşlarda açılış turu senindir: karakterin, düşman oynamadan önce bir hamle yapar. Oyuncuya karşı savaşlarda (Meydan, Sancak, Kuşatma) kimin önce oynayacağını savaşın başındaki rastgele başlangıç çubuğu belirler.',
       '# Savaş çubuğu',
       `Ekranın altında savaş çubuğu durur: en solda temel saldırı, yanında ${LOADOUT_ACTIVES} yetenek yuvası, sağda Can ve Mana iksiri. Üstündeki iki gösterge canını ve manana gösterir. Henüz açılmamış yuvada kilit ve açılacağı seviye yazar.`,
       'Temel saldırı her zaman kullanılır ve bedelsizdir. Yeteneklerin bekleme süresi (tur) vardır: kullanınca bir süre kullanılamaz. Hedefini yetenek simgesine dokunup sonra düşmana dokunarak seç; kendine ya da hedefsiz yeteneği ikinci dokunuşla kullanırsın.',
@@ -80,7 +80,7 @@ export const SECTIONS = [
       `# Öfke`, `Boss’lar uzun süren savaşta öfkelenir (aşama ve Mühürlü Oda Boss’ları 110. turdan sonra); her öfke basamağında verdikleri hasar %50 artar. ${TURN_CAP} turda bitmeyen savaş kaybedilir.`,
       '# Durum etkileri', tbl(['Etki', 'Ne yapar'], Object.values(STATUS).map(s => [`${s.icon} ${s.name}`, s.desc])),
       '# Oto savaş ve hız', 'Savaş ekranındaki "Oto" düğmesi hamleleri yapay zekâya bırakır; seçimleri savaşın tohumuna bağlıdır, yani sonuç sunucuda aynen doğrulanır. Hız düğmesi 1x, 2x ve 3x arasında döner (Ayarlar’dan varsayılan hız seçilebilir). Bazı kiplerde hamle süresi vardır (Canlı Meydan’da ' + RULES.live.timer + ' sn).'],
-    tip: 'Hız, savaşta en değerli statlardan biridir: rakipten önce oynamak çoğu zaman savaşı belirler.' },
+    tip: 'Hız askıdayken sıra kazandırmaz: yetenek yuvalarını hasar, şifa, kalkan ve denetim (sersemletme, donma) yeteneklerine ayır.' },
 
   { id: 'siniflar', icon: 'party', title: 'Sınıflar ve Karakter', go: { act: 'party', label: 'Karakter' },
     intro: `Dört sınıf vardır. Oyunu tek karakterle oynarsın: ırkını ve sınıfını oluştururken seçersin, sonradan değişmez. Bir hesapta en çok ${CHAR.slots} karakter olabilir; her karakterin seviyesi, çantası, akçesi ve görevleri ayrıdır.`,
@@ -107,7 +107,7 @@ export const SECTIONS = [
       '# Yetenek ağaçları', `Her seviye ${SKILL_POINTS_PER_LEVEL} yetenek puanı verir. Her sınıfın üç ağacı vardır; bir ağaçta yetenekler ${TREE_NODES.join(', ')}. puanlarda açılır (ağaç tavanı ${TREE_MAX}).`,
       tbl(['Sınıf', 'Ağaçlar'], CLASS_KEYS.map(k => [CLASSES[k].name, CLASSES[k].trees.map(t => `<b>${TREES[t].name}</b>: ${TREES[t].desc}`).join('<br>')])),
       ],
-    tip: 'Puanları dağıtmadan önce karakterinin zayıf yanına bak: hız ve can çoğu zaman en güvenli seçimdir.' },
+    tip: 'Puanları dağıtmadan önce karakterinin zayıf yanına bak: can ve savunma çoğu zaman en güvenli seçimdir.' },
 
   { id: 'esya', icon: 'chest', title: 'Eşyalar ve Nadirlik', go: { act: 'bag', label: 'Çanta' },
     intro: `Karakterin ${Object.keys(SLOTS).length} yuvaya eşya takar: silah, kalkan, beş zırh parçası, iki küpe, kolye, iki yüzük ve kemer. Çanta en çok ${BAG_LIMIT} eşya alır.`,

@@ -6,11 +6,9 @@
 //                  sayaçlarını işler, yeni kademeleri kazandırır, bildirim kayıtlarını üretir
 import { fixLoadout, statTotals } from './hero.js';
 import { blessDrops } from './nufus.js'; // nüfus Bereketi: görev ödülünün akçesi
-import { ENERGY, IDLE, BAG_LIMIT, dayKey, weekKey } from './content.js';
+import { ENERGY, BAG_LIMIT, dayKey, weekKey } from './content.js';
 import { pickGear, tierForLevel, itemBase, equipSlots, meetsRq } from './items.js';
-import { fail, int, grantAll, count } from './util.js';
-import { idleStock } from './calc.js';
-import { farmStock } from './pvpcalc.js';
+import { fail, int, grantAll, count, bump } from './util.js';
 import { isBot } from './bots.js';
 import { RANKS, HUNT_DIFF } from './clan.js';
 import { realmFeed } from './realmops.js';
@@ -46,7 +44,7 @@ export const TUT_LEVEL = 3;
 function tutLevel(p) { if (p.lvl < TUT_LEVEL) { p.lvl = TUT_LEVEL; p.xp = 0; for (const id of heroIds(p)) fixLoadout(p, id); } }
 
 export const META_HANDLERS = {
-  // ---- Ustalık (mastery.js): kahramanın ağacına puan ver / puanları geri al ----
+  // ---- Eski Ustalık ağacı kaldırıldı (tablo ve hesapları silindi): eski istemci isteği reddedilir. Eski kayıttaki p.mastery / h.mst okunmaz, silinmez ----
   'mastery.up'() { fail('removed', 'Ustalık kaldırıldı.'); },
   'mastery.reset'() { fail('removed', 'Ustalık kaldırıldı.'); },
   // ---- Çevrimiçi ödülleri (meta.js: ONLINE) ----
@@ -64,6 +62,7 @@ export const META_HANDLERS = {
     if (o.ms < S.min * 60000) fail('not-yet', `${S.min} dakika oyunda kalınca açılır.`);
     needBagFor(p, S.give);
     o.got.push(i); o.ms = 0; o.at = env.now; // sıralı: sıradaki sandığın sayacı şimdi başlar
+    bump(p, 'chest'); // günlük görev: bir çevrimiçi ödül sandığı aç
     return { i, loot: grantAll(p, resolveDrops(p, S.give, env), { nt: 1 }) };
   },
   // ---- Haftalık görevler: günlüklerle aynı kural (tamamlanınca al, bir kez), hafta pazartesi 00:00'da yenilenir ----
@@ -195,10 +194,6 @@ function ownEntries(p, now) {
   }
   const mf = mineFullAt(p);
   if (mf && now >= mf) out.push({ id: `mine:${p.mine.at}`, k: 'mine', at: mf, text: 'Maden deposu doldu; daha fazla cevher birikmiyor.' });
-  const s = idleStock(p, now);
-  if (s && s.ticks >= s.cap) out.push({ id: `idle:${p.idle.at}`, k: 'idle', at: p.idle.at + s.cap * IDLE.tickMs, text: 'Çırak deposu doldu; daha fazla kazanç birikmiyor.' });
-  const fs = farmStock(p, now); // Nöbet (pvpops.js): tavana ulaşan uzun oto-farm
-  if (fs && fs.ticks >= fs.cap) out.push({ id: `farm:${p.farm.at}`, k: 'farm', at: fs.fullAt, text: 'Nöbet deposu doldu; karakterin daha fazla kazanç biriktirmiyor.' });
   // Bakım (sinks.js): süresi dolan hizmet (kayıt, yenisi alınana dek durur)
   { const u = p.upkeep; if (u && Number.isFinite(u.until) && u.until <= now && UPKEEP.tiers[u.t]) out.push({ id: `upkeep:${u.until}`, k: 'upkeep', at: u.until, text: `${UPKEEP.tiers[u.t].name} bitti; eşya düşme oranı bonusu sona erdi.` }); }
   // Uzmanlık yolu (paths.js): seviye yolları açtıysa ve yolunu seçmemiş kahraman varsa (an: syncPath)
@@ -303,7 +298,6 @@ export async function afterAction(ctx, p, action, result) {
   else if (t === 'anvil.reforge') add(c, 'reforge');
   else if (t === 'anvil.craft') add(c, 'craft', result.n);
   else if (t === 'mine.collect') add(c, 'ore', result.ore);
-  else if (t === 'idle.collect') add(c, 'idle');
   else if (t === 'wheel.spin') add(c, 'wheel');
   else if (t === 'item.equip') add(c, 'equip'); // ana görev (anagorev.js)
   else if (t === 'quest.claim') add(c, 'qclaim');

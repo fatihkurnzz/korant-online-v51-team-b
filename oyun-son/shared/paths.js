@@ -12,16 +12,16 @@
 // actives / passives: uzmanlık PUANLARI (yolun ağacına verilen yetenek puanı), seviye değil. Usta yeteneği ustalık ağacındadır.
 export const PATH = { level: 10, actives: [1, 20, 40, 60], passives: [10, 30, 50], fee: 500, feeSteps: 4, free: 1 };
 
-// cls: sınıf · weapon: yolun vuruşlarını güçlendiren silah sınıfı (items.js: WEAPON_CLASS) · uses: yolun bilerek kullandığı mekanikler
+// cls: sınıf · weapon: yolun vuruşlarını güçlendiren silah sınıfı (items.js: WEAPON_CLASS) · uses: yolun yeteneklerinin GERÇEKTEN verdiği etkiler (desc ve uses, skills.js'teki yol/ağaç yetenekleriyle birebir tutmalı: test/birim/yol_vaat.mjs)
 export const PATHS = {
-  sur:     { cls: 'warrior', name: 'Sur Bekçisi', role: 'Tank', tree: 'siper', weapon: 'sword', desc: 'Yoldaşına gelen darbeyi üstlenir, kalkan dağıtır, düşmanı geri iter.', uses: ['Himaye', 'Kalkan', 'Sakınma', 'Sıra çubuğu'] },
-  yaran:   { cls: 'warrior', name: 'Zırh Yaran',  role: 'Saldırgan', tree: 'hucum', weapon: 'axe',   desc: 'Teberle zırhı yarar: savunma deler, kanatır, kırılan hattı ezer.', uses: ['Savunma delme', 'Kanama', 'Balta', 'Fırsat vuruşu'] },
-  agu:     { cls: 'rogue',   name: 'Ağu Ustası',  role: 'Suikastçı', tree: 'hancer', weapon: 'dagger', desc: 'Hançerine ağu sürer: süren hasarı biriktirir, sonra hepsini birden patlatır.', uses: ['Zehir', 'Patlatma', 'Hançer', 'Sıra çubuğu'] },
-  nisanci: { cls: 'rogue',   name: 'Keskin Nişancı', role: 'Okçu', tree: 'yay', weapon: 'bow',   desc: 'Hedefini nişanlar, yıldırım oklarıyla sersemletir, nişanlıya en ağır oku saklar.', uses: ['Nişan', 'Yıldırım', 'Ok', 'Savunma delme'] },
-  otaci:   { cls: 'priest',  name: 'Otacı',       role: 'Güçlendirici', tree: 'kutsama', weapon: 'mace',  desc: 'Yoldaşlarını güçlendirir: kalkan ve rün sözleri verir, arındırır, zararlı etkiyi savuşturur.', uses: ['Şifa', 'Arındırma', 'Sakınma', 'Sıra çubuğu'] },
-  bozan:   { cls: 'priest',  name: 'Büyübozan',   role: 'Zayıflatıcı', tree: 'lanet', weapon: 'mace',  desc: 'Düşmanın güçlendirmelerini söker, topuzuyla zırh kırar, yıldırımla çarpar.', uses: ['Sökme', 'Yıldırım', 'Topuz', 'Fırsat vuruşu'] },
-  alaz:    { cls: 'mage',    name: 'Alazcı',      role: 'Alev', tree: 'ates', weapon: 'staff', desc: 'Ateşi körükler: yanığı her yana yayar, sonra tutuşanı patlatır.', uses: ['Ateş', 'Yanık', 'Patlatma', 'Fırsat vuruşu'] },
-  boran:   { cls: 'mage',    name: 'Boran Bilgesi', role: 'Yıldırım', tree: 'yildirim', weapon: 'staff', desc: 'Yıldırımla çarpar ve sersemletir, buzla yavaşlatır; düşmanın sırasını çalar, yoldaşını öne alır.', uses: ['Buz', 'Yıldırım', 'Sıra çubuğu', 'Fırsat vuruşu'] },
+  sur:     { cls: 'warrior', name: 'Sur Bekçisi', role: 'Tank', tree: 'siper', weapon: 'sword', desc: 'Savunmasını katlar, düşmanı üstüne çeker; kendine kalkan kurar, yaralı yoldaşına şifa verir.', uses: ['Savunma', 'Meydan Okuma', 'Kalkan', 'Şifa'] },
+  yaran:   { cls: 'warrior', name: 'Zırh Yaran',  role: 'Saldırgan', tree: 'hucum', weapon: 'axe',   desc: 'Teberle zırhı yarar: savunmayı deler, kanatır, ağır vuruşlarla ezer.', uses: ['Savunma delme', 'Kanama', 'Balta'] },
+  agu:     { cls: 'rogue',   name: 'Ağu Ustası',  role: 'Suikastçı', tree: 'hancer', weapon: 'dagger', desc: 'Hançerle yakından vurur: kanatır, sersemletir, vururken kendini onarır; keskinleşip ağır darbeyle bitirir.', uses: ['Kanama', 'Sersemleme', 'Kritik', 'Hançer'] },
+  nisanci: { cls: 'rogue',   name: 'Keskin Nişancı', role: 'Okçu', tree: 'yay', weapon: 'bow',   desc: 'Uzaktan vurur: ok yağdırır, ateş, zehir ve buz oku atar, savunmayı delen ağır atışla bitirir.', uses: ['Ok', 'Yanık', 'Zehir', 'Savunma delme'] },
+  otaci:   { cls: 'priest',  name: 'Otacı',       role: 'Güçlendirici', tree: 'kutsama', weapon: 'mace',  desc: 'Yoldaşlarını güçlendirir: zırh, can ve güç artışı verir, kalkan kurar, zararlı etkiyi savuşturur.', uses: ['Zırh', 'Can Artışı', 'Kalkan', 'Sakınma'] },
+  bozan:   { cls: 'priest',  name: 'Büyübozan',   role: 'Zayıflatıcı', tree: 'lanet', weapon: 'mace',  desc: 'Düşmanın güçlendirmelerini söker, zırhını kırar, zayıflatır, yıldırımla çarpar.', uses: ['Sökme', 'Kırık Zırh', 'Zayıflık', 'Yıldırım'] },
+  alaz:    { cls: 'mage',    name: 'Alazcı',      role: 'Alev', tree: 'ates', weapon: 'staff', desc: 'Ateşi körükler: tek hedefi kavurur, yanığı bütün düşmanlara yayar, alev yağmuruyla bitirir.', uses: ['Ateş', 'Yanık', 'Kritik'] },
+  boran:   { cls: 'mage',    name: 'Boran Bilgesi', role: 'Yıldırım', tree: 'yildirim', weapon: 'staff', desc: 'Yıldırımla çarpar ve sersemletir; kendini güçlendirir, kalkan kurar, düşmanın güçlendirmesini söker.', uses: ['Yıldırım', 'Sersemleme', 'Kalkan', 'Sökme'] },
 };
 export const PATH_KEYS = Object.keys(PATHS);
 export const pathsOf = cls => PATH_KEYS.filter(k => PATHS[k].cls === cls);

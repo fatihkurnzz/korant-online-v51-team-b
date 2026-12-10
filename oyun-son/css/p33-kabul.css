@@ -217,7 +217,6 @@ html[data-faction="sancak"] .p33-serit b { color: #f2f6ff; text-shadow: 0 0 12px
 .p33-serit.sandik b { color: #ffd98a; }
 
 /* ---- Son ölçüm turu (cek115 + eylem, 26 Kas): kalan 11 px altı yazılar (kanıt son/olcum_ozeti.txt) ---- */
-#game #hud .srail .lbtn > span:not(.badge) { font-size: 11px !important; }
 html[data-faction] #win .frame > header .wres.wtag .wctx { font-size: 11px !important; }
 html[data-faction] #modal .tgrid .tbtn > small, html[data-faction] #modal .srv .srv-kick { font-size: 11px !important; }
 html[data-faction] #win .npc-ware :is(.rar, .cf), html[data-faction] #win .ors .arisk, html[data-faction] #win .ivpick .ivc .ivst { font-size: 11px !important; }

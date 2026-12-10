@@ -376,7 +376,7 @@ export function ctxOf(w) {
   return row ? row[1] : CTX_DEF;
 }
 // Modal (showModal) başlıkları: Kaynak kutusu YOK satırları durum etiketi alır; Kapı seçimi yalnız Enerji. Menü kendi "Sunucu: Ares" düğmesini taşır.
-const MODAL_CTX = { 'Kapı': { res: ['energy'] }, 'Işınlanma Kapısı': { tag: TAGS.server }, 'Mini Dizi': { tag: TAGS.server }, 'Çevrimiçi ödülleri': { tag: TAGS.clock }, 'Ödül Sandığı': { tag: TAGS.clock } };
+const MODAL_CTX = { 'Kapı': { res: ['energy'] }, 'Işınlanma Kapısı': { tag: TAGS.server }, 'Mini Dizi': { tag: TAGS.server }, 'Çevrimiçi ödülleri': { tag: TAGS.clock } };
 function modalCtx() {
   const box = modal.querySelector('.box'), h = box?.querySelector(':scope > h2'), C = h && MODAL_CTX[h.textContent.trim()];
   if (!C || box.querySelector(':scope > .mctx')) return;
@@ -419,7 +419,7 @@ modal.addEventListener('click', e => { if (e.target === modal && modal.querySele
 document.addEventListener('pointerdown', e => {
   if (win.hidden || !modal.hidden) return;
   const f = win.querySelector('.frame');
-  if (!f || f.contains(e.target) || chatbar?.contains(e.target) || e.target.closest?.('#toast,#battleUI,.ddi,.ad-ov,#tut')) return; // .ad-ov: ödüllü reklam katmanı (ui-reklam.js); #tut: öğretici paneli ve karartması pencereyi kapatmaz
+  if (!f || f.contains(e.target) || chatbar?.contains(e.target) || e.target.closest?.('#toast,#battleUI,.ddi,#tut')) return; // #tut: öğretici paneli ve karartması pencereyi kapatmaz
   if (W?.keep) return; // pencere kendisi dışarı dokunmayı kullanıyorsa
   e.preventDefault(); e.stopPropagation();
   const once = ev => { ev.stopPropagation(); ev.preventDefault(); };

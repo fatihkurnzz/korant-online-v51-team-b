@@ -18,8 +18,6 @@ html[data-faction] #win .nb-st .nb-boss b { font: 800 15px/1.2 Cinzel, Georgia, 
 html[data-faction] #win .nb-st .nb-boss span { white-space: normal; }
 html[data-faction] #win .nb-st em, html[data-faction] #win .nb-hd p { overflow-wrap: anywhere; }
 
-/* D4 — sol kenardaki "İlk Alım" simgesinde sabit "1" rozeti gereksiz kırmızı tekrar (paket zaten simgede): rozet gizli. */
-html[data-faction] #hud .srail [data-a="starterOpen"] .badge { display: none; }
 
 /* O3 — ilk yükleme ekranı: geniş-kısa telefonda (880x406, 740x360) "cover" kaplama logonun "ONLINE" yazısını yükleme çubuğunun altına itiyordu.
    Yüklenirken görsel alttaki çubuğa yer bırakacak boyda tam görünür (K-05: logo/amblem aynen), yanlar aynı görselin bulanık uzantısı. */

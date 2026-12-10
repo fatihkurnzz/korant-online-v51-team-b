@@ -56,7 +56,7 @@ function describeEn(s) {
       const P = f.p === undefined ? '' : f.s === 'strUp' ? ` +${f.p} STR` : f.s === 'hpUp' ? ` (max HP +${f.p >= 1 ? f.p : pc(f.p)})` : f.s === 'hpDown' ? ` (max HP −${pc(f.p)}; lost HP does not return when it ends)`
         : f.s === 'armorUp' ? ` +${f.p} Defense (physical damage only; does not stack; removed by Sundered Armor)` : f.s === 'defUp' ? ` +${pc(f.p)} (physical damage only)` : f.s === 'resUp' ? ` (fire/lightning damage −${pc(f.p)}, lightning lock −25%)` : f.s === 'weakP' ? ` (physical attack −${pc(f.p)})` : f.s === 'regen' ? ` (+${f.p} HP each turn)` : '';
       const pvp = f.pvpc !== undefined ? (f.c < 1 ? ` (${pc(f.pvpc)} in PvP)` : ` (${pc(f.pvpc)} chance in PvP)`) : '';
-      return `${f.c < 1 ? pc(f.c) + ' chance' + pvp + ' of ' : ''}${name(STATUS[f.s].name)}${P} for ${turns(f.t)}${f.c < 1 ? '' : pvp}${TO[f.to]}`;
+      return `${f.c < 1 ? pc(f.c) + ' chance' + pvp + ' of ' : ''}${name(STATUS[f.s].name)}${P} for ${turns(f.t)}${f.c < 1 ? '' : pvp}${TO[f.to]}${['spdUp', 'spdDown'].includes(f.s) ? ' (speed is suspended: currently does not change turn order)' : ''}`;
     }
     if (f.k === 'heal') return `heals for ${[f.m ? `Magic Power × ${f.m}` : '', f.pct ? `${pc(f.pct)} of max HP` : '', f.flat ? `${f.flat} HP` : ''].filter(Boolean).join(' + ')}${TO[f.to]}`;
     if (f.k === 'shield') return `shield of ${f.m ? `Magic Power × ${f.m}` : `${pc(f.pctSelf)} of own max HP`} for ${turns(f.t)}${TO[f.to]}`;

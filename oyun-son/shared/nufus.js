@@ -29,9 +29,11 @@ export function balanceOf(c) {
   return { minor, closed, small, ratio: Math.round(ratio * 1000) / 1000, total };
 }
 
-// Deneme kipinde (ctx.bots) yapay nüfus: Elentha biraz azınlıkta (Bereket açık), fark kapama eşiğinin altında
-const botReg = f => (f === 'ocak' ? 640 : 560);
-const botAct = (week, f) => (f === 'ocak' ? 172 : 152) + Math.floor(rng(hashStr(`nufus|${week}|${f}`))() * 7);
+// Deneme kipinde (ctx.bots) yapay nüfus İKİ IRKTA EŞİTTİR: yapay katılımcılar hiçbir ırka Bereket kazandırmaz, hiçbir ırkı
+// kapatmaz. Bereket/kapama yalnız GERÇEK hesapların farkından doğar (yapay taban üstüne eklenen gerçek sayım). Eski kural
+// (ocak 640/172, sancak 560/152) Elentha'ya her hafta kalıcı Bereket veriyordu; halk bonusu yapay nüfusla dağıtılmaz.
+const botReg = () => 600;
+const botAct = week => 162 + Math.floor(rng(hashStr(`nufus|${week}`))() * 7);
 
 const nOf = async (store, id) => (await store.get('nufus', id))?.doc?.n || 0;
 // Sunucudaki sayılar ve denge durumu. env: { now, bots }

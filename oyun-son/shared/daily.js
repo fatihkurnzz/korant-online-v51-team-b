@@ -1,7 +1,7 @@
-import { recordCollection } from './collection.js';
-// Savaş dışı sistemler: Maden, Çırak (çevrimdışı kazanç), günlük görevler, Kervan, Şan Divanı, Kader Çarkı, su verme.
+import { recordCollection, collectionRewardOf, collectionCounts, collectionRewardGot } from './collection.js';
+// Savaş dışı sistemler: Maden, günlük görevler, Kervan, Şan Divanı, Kader Çarkı, su verme.
 import { blessDrops } from './nufus.js'; // nüfus Bereketi: görev ödülünün akçesi
-import { UNLOCK, MINE, IDLE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, ARENA_SHOP, HALL, WHEEL, SHARDS, GAME, BAG_LIMIT, PREMIUM, CLASSES } from './content.js';
+import { UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, ARENA_SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, GAME, BAG_LIMIT, PREMIUM, CLASSES } from './content.js';
 import { MOBS } from './zones.js';
 import { itemBase, pickGear, tierForLevel, REFORGE, UNIQUES, G_UNIQUE, minPlus, KO_ARMOR, ARMOR_SLOTS, KO_JEWEL_IDS } from './items.js';
 import { REWARD_GRADE, wheelUniques } from './drops.js';
@@ -11,18 +11,33 @@ import { botPlayer, botClass } from './bots.js'; // dev.kit: test için seviyeye
 import { fail, int, pay, grant, grantAll, bump, count, used, busy, addItem } from './util.js';
 import { premTier } from './state.js';
 import { addXp } from './modes.js';
-import { mineStock, idleStage, idleStock, questProgress } from './calc.js';
+import { mineStock, questProgress } from './calc.js';
 import { pickFrom, weighted } from './rng.js';
 import { RULES } from './rules.js';
 import { periodBonusReady } from './meta.js';
 
+// "Sözünün Eri" (dailyAll) onaylı R5 dönem politikasıyla KATI kalır: toplu ödül alınmış VE on görevin HEPSİNİN ödülü alınmış
+// olmalı (erişim muafiyeti ve 7/10 eşiği yalnız toplu ödül içindir; kalıcı başarım sayacını gevşetmez). Günde en çok bir kez sayılır.
 function fullDaily(p) {
   if (p.daily.qdone.all && !p.daily.fullCounted && QUESTS.every(q => p.daily.qdone[q.id])) { p.daily.fullCounted = true; count(p,'dailyAll'); }
 }
 
 const need = (p, key) => { if (p.lvl < UNLOCK[key]) fail('locked', `${UNLOCK[key]}. seviyede açılır.`); };
 
-export { mineStock, idleStage, idleStock, questProgress };
+export { mineStock, questProgress };
+
+// Kader Çarkı'nın günlük ücretsiz çevirmesi (content.js WHEEL_FREE). Sıra önemlidir: önce hak ve çanta denetlenir, hiçbiri
+// tutmazsa kayıt değişmez (hak yanmaz); sonra hak düşer ve ödül çekilir. Sayaç p.daily'de durduğu için gün dönünce sıfırlanır,
+// kullanılmayan hak ertesi güne devretmez.
+function freeSpin(p, env) {
+  if (freeSpinLeft(p) < 1) fail('free-used', 'Bugünkü ücretsiz çevirme hakkını kullandın. 00:00’da yenilenir.');
+  if (p.items.length >= BAG_LIMIT) fail('bag-full', 'Çanta dolu.');
+  p.daily.freeSpin = (p.daily.freeSpin || 0) + 1;
+  const i = weighted(env.rand, WHEEL_FREE.pool.map((x, j) => [j, x.w])), W = WHEEL_FREE.pool[i];
+  const drop = W.give === 'gear' ? { t: 'item', b: pickGear(env.rand, tierForLevel(p.lvl)), g: 0 } : W.give;
+  bump(p, 'spin');
+  return { index: i, free: 1, loot: grantAll(p, [drop], { nt: 1 }) };
+}
 
 export const DAILY_HANDLERS = {
   'mine.collect'(p, _, env) {
@@ -45,7 +60,7 @@ export const DAILY_HANDLERS = {
     pay(p, 'ore', T.ore * n, 'Yeterli cevher yok.');
     return { loot: grantAll(p, [{ ...T.give, n: T.give.n * n }]) };
   },
-  'idle.collect'() { fail('removed', 'Çırak oyundan kaldırıldı.'); },
+  'idle.collect'() { fail('removed', 'Çırak oyundan kaldırıldı.'); }, // eski istemci isteği: ödülsüz ret (hesap ve sabitleri silindi)
   'quest.claim'(p, { id }) {
     const q = QUESTS.find(x => x.id === id) || fail('bad-quest');
     if (p.daily.qdone[id]) fail('claimed', 'Bu ödül alındı.');
@@ -56,7 +71,7 @@ export const DAILY_HANDLERS = {
   },
   'quest.bonus'(p) {
     if (p.daily.qdone.all) fail('claimed', 'Bu ödül alındı.');
-    if (!periodBonusReady(p,'daily')) fail('not-done', 'Önce bu dönem için gerekli görevlerin ödülünü al.');
+    if (!periodBonusReady(p,'daily')) fail('not-done', 'Önce toplu ödül için gereken sayıda görevin ödülünü al.');
     p.daily.qdone.all = true;
     count(p, 'dailyBonus');
     fullDaily(p);
@@ -119,18 +134,30 @@ export const DAILY_HANDLERS = {
   // Kader Çarkı: oranlar WHEEL.pool'da açık yazılıdır ve arayüzde gösterilir
   'wheel.spin'(p, { k }, env) {
     need(p, 'wheel');
-    const free = k === 'ad'; // reklamla kazanılan ücretsiz çevirme (reklam.js: ad.claim 'cark'): parça gerekmez
-    if (!free && !Object.hasOwn(SHARDS, k)) fail('bad-shard');
-    if (free ? !(p.daily.adSpin > 0) : (p.shards[k] || 0) < WHEEL.cost) fail('no-shard', free ? 'Ücretsiz çevirme hakkın yok: reklam izle.' : `${WHEEL.cost} ${SHARDS[k]} gerekli.`);
+    if (k === 'free') return freeSpin(p, env); // günlük ücretsiz hak: ayrı sayaç, ayrı havuz
+    if (k === 'ad') fail('ads-off', 'Reklam ödülleri şu an kapalı.'); // eski reklam çevirmesi (reklam.js kapalı): eski kayıttaki daily.adSpin sayacı kullanılmaz
+    if (!Object.hasOwn(SHARDS, k)) fail('bad-shard');
+    if ((p.shards[k] || 0) < WHEEL.cost) fail('no-shard', `${WHEEL.cost} ${SHARDS[k]} gerekli.`);
     if (p.items.length >= BAG_LIMIT) fail('bag-full', 'Çanta dolu.');
-    if (free) p.daily.adSpin--; else p.shards[k] -= WHEEL.cost;
+    p.shards[k] -= WHEEL.cost;
+    bump(p, 'spin'); // günlük görev sayacı (başarım sayacı 'wheel' ayrıdır: metaops.js afterAction)
     const i = weighted(env.rand, WHEEL.pool.map((x, j) => [j, x.w])), W = WHEEL.pool[i];
     let drop = W.give;
     if (drop === 'gear') drop = { t: 'item', b: pickGear(env.rand, tierForLevel(p.lvl)), g: REWARD_GRADE };
     else if (drop === 'unique') {
       drop = { t: 'item', b: pickFrom(env.rand, wheelUniques(p.lvl)), g: G_UNIQUE };
     }
-    return { index: i, loot: grantAll(p, [drop], free ? { nt: 1 } : null) }; // reklamla gelen ücretsiz çevirmenin eşyası Satılamaz
+    return { index: i, loot: grantAll(p, [drop], null) };
+  },
+  // Koleksiyon kilometre taşı ödülü (collection.js COLLECTION_REWARDS): eşik başına TEK talep; sayı sunucudaki kayıttan okunur.
+  'collection.claim'(p, { id } = {}) {
+    const R = collectionRewardOf(id) || fail('bad-reward', 'Böyle bir koleksiyon ödülü yok.');
+    if (collectionRewardGot(p, R.id)) fail('claimed', 'Bu ödül alındı.');
+    const have = collectionCounts(p)[R.track];
+    if (have < R.need) fail('not-done', `Bu ödül için ${R.need} çeşit gerekli (şu an ${have}).`);
+    if (!p.collRew || typeof p.collRew !== 'object' || Array.isArray(p.collRew)) p.collRew = {};
+    p.collRew[R.id] = 1;
+    return { id: R.id, loot: grantAll(p, R.give.map(d => ({ ...d })), { nt: 1 }) };
   },
   // Su verme: +7 ve üstü eşya kalıcı olarak güçlenir, artısı sıfırlanır; başarısızlık yoktur
   'anvil.reforge'(p, { id }) {
@@ -150,7 +177,7 @@ export const DAILY_HANDLERS = {
   'dev.level'(p, { lvl }, env) { if (!env.dev || !int(lvl, 1, GAME.maxLevel)) fail('forbidden'); const out = {}; p.lvl = lvl; p.xp = 0; addXp(p, 0, out); },
   'dev.give'(p, _, env) {
     if (!env.dev) fail('forbidden');
-    p.akce += 50000; p.yakut += 500; p.san += 2000; p.toz += 2000; p.ore += 2000; p.seals += 3; p.charms += 3; p.embers = (p.embers || 0) + 3; p.berat = (p.berat || 0) + 5;
+    p.akce += 50000; p.yakut += 500; p.san += 2000; p.toz += 2000; p.ore += 2000; p.seals += 3; p.charms += 3; p.embers = (p.embers || 0) + 3;
     p.stones = p.stones.map(n => n + 30); for (const k in SHARDS) p.shards[k] = (p.shards[k] || 0) + 30;
   },
   // Test (yalnız dev): ana kahramana seviyesine uygun yapay oyuncu kuşamını giydirir (eski kuşam çantada kalır)

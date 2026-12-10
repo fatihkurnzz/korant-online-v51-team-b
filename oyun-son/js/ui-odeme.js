@@ -4,11 +4,11 @@
 //  - Web: sunucunun açtığı ödeme sayfasına gidilir; dönüşte (?pay=<sipariş>) sipariş onaylanır
 //  - DEV: "test" sağlayıcısı para almadan tamamlar · Çevrimdışı deneme: satın alma yoktur, ekran bunu açıklar
 import { S, now, DEV, LOCAL, payCall, onState } from './api.js';
-import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWin, cur, redraw, reload, loading, hooks, lootToast, faceImg, achTag, tName, doAct, resTile, lootKind, med, ico, statText, myTier } from './ui-core.js';
+import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWin, cur, redraw, reload, loading, hooks, lootToast, faceImg, achTag, tName, doAct, resTile, lootKind, med, ico, myTier } from './ui-core.js';
 import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
-import { FACTIONS, CLASSES, SHOP, PREMIUM } from '../shared/content.js';
-import { itemBase, itemStats, STARTER_WEAPONS } from '../shared/items.js';
+import { FACTIONS, SHOP, PREMIUM } from '../shared/content.js';
+import { itemBase } from '../shared/items.js';
 import { priceText } from '../shared/pay.js';
 import { STORE_CUR } from '../shared/config/storePrices.js';
 import { REPORT_REASONS, REPORT_NOTE_MAX } from '../shared/reasons.js';
@@ -115,7 +115,7 @@ ACT.payCur = () => {}; // eski düğmelerden gelirse yok sayılır
 ACT.payCard = async () => { const r = await run('pay.card'); if (r) { lootToast(r.loot); reload(); } };
 
 function paidBox(r) {
-  const g = r.grant || {}, W = g.weapon && STARTER_WEAPONS[g.weapon], T = g.tier && PREMIUM[g.tier];
+  const g = r.grant || {}, W = g.weapon && itemBase('s:' + g.weapon), T = g.tier && PREMIUM[g.tier];
   showModal(`<h2>Satın alma tamam</h2><div class="in">${W ? `<p class="ydone">${ri('gift')} <b>${esc(W.name)}</b> çantana eklendi.</p><p>Karakter ekranından kuşanabilirsin.</p>`
     : T ? `<p class="ydone">${ri('san')} <b>${esc(T.name)} Premium</b> etkin: ${g.pdays} gün.</p>`
       : `<p class="ydone">${ri('gem')} <b>+${fmt(g.yakut || 0)} yakut</b>${g.bonus ? ` <span class="chip up">${fmt(g.bonus)} ilk alım bonusu dahil</span>` : ''}</p>`}
@@ -140,7 +140,7 @@ ACT.payBuy = async d => {
   if (LOCAL) return; // G2-06 (P34): ilk sürüm yerel kayıt, gerçek parayla satın alma yok (kullanıcı kararı); sağlayıcı zaten yok, açık koruma
   const D = cur()?.data?.products ? cur().data : Y.D, P = D?.products?.find(x => x.sku === d.sku), prov = D && provOf(D);
   if (!P || !prov || Y.busy) return;
-  Y.busy = P.sku; redraw(); starterRedraw();
+  Y.busy = P.sku; redraw();
   try {
     const o = await payCall('order', { sku: P.sku, provider: prov.id, ...(isStore(prov) ? {} : { cur: Y.cur }) });
     if (prov.kind === 'web') { if (!/^https:\/\//.test(o.url || '')) throw new Error('Ödeme sayfası açılamadı.'); pendAdd({ order: o.order }); location.href = o.url; return; } // ödeme sayfası; dönüşte resumePending onaylar
@@ -148,7 +148,7 @@ ACT.payBuy = async d => {
     if (isStore(prov)) { proof = await storeBuy({ storeId: o.storeId, account: o.account }); pendAdd({ order: o.order, ...proof }); }
     await settled(o.order, await payCall('confirm', { order: o.order, ...proof }), proof);
   } catch (e) { if (e.code !== 'cancelled') toast(e.message); }
-  finally { Y.busy = null; if (cur() === Y.cfg || cur() === Y.shop) reload(); starterRedraw(); hooks.hud(); }
+  finally { Y.busy = null; if (cur() === Y.cfg || cur() === Y.shop) reload(); hooks.hud(); }
 };
 // Yarım kalanları onayla: ödeme sayfasından dönüş, uygulama kapanmış ya da bağlantı kopmuş olabilir
 let resuming = false;
@@ -196,7 +196,6 @@ function shopYakut() {
 function shopMoney(D) {
   const packs = D.products.filter(P => P.kind === 'yakut'), prem = D.products.filter(P => P.kind === 'premium'), tier = D.tier || 0;
   return `${banner(D)}${curSwitch(D)}
-    ${D.starter ? '' : `<div class="kv-hero"><div class="kv-wpn">${Object.keys(STARTER_WEAPONS).map(k => wpnImg(k)).join('')}</div><div class="kv-herotx"><b>İlk Alım Paketi</b><span class="mut">Dört silahtan birini seç; yalnızca bir kez alınır.</span></div><button class="btn red" data-a="starterOpen">Silahları gör</button></div>`}
     <h3>Yakut paketleri</h3>
     <div class="kv-grid money">${packs.map((P, i) => `<div class="kv-card${P.bonus ? ' first' : ''}">
       ${P.bonus ? `<span class="kv-badge hot">İlk alım x${P.total / P.yakut} değer</span>` : ''}<i class="ygem s${Math.min(5, i)}">${svg('gem')}</i>
@@ -209,57 +208,13 @@ function shopMoney(D) {
     <div class="row">${resTile('gem')}<div class="grow"><b>Yakut Kartı</b><br><span class="mut">30 gün boyunca her gün yakut.</span></div><button class="btn" data-a="yakutAl" data-tab="card">Kart</button><button class="btn" data-a="yakutAl" data-tab="hist">Geçmiş</button></div>`;
 }
 ACT.shop = d => {
-  const free = false; // 20 Kas: reklam modülü kaldırıldı, "Ücretsiz" sekmesi yok
-  Y.shop = { title: 'Kervan', top: true, tab: d?.tab === 'money' || d?.tab === 'copy' ? 'money' : d?.tab === 'free' && free ? 'free' : 'yakut', tabs: [{ id: 'yakut', label: 'Yakut ile', small: 'Günlük erzak', icon: 'gem' }, ...(free ? [{ id: 'free', label: 'Ücretsiz', small: 'Reklam ödülleri', icon: 'star' }] : []), { id: 'money', label: 'Gerçek para', small: 'Paket ve üyelik', icon: 'cart' }],
+  Y.shop = { title: 'Kervan', top: true, tab: d?.tab === 'money' || d?.tab === 'copy' ? 'money' : 'yakut', tabs: [{ id: 'yakut', label: 'Yakut ile', small: 'Günlük erzak', icon: 'gem' }, { id: 'money', label: 'Gerçek para', small: 'Paket ve üyelik', icon: 'cart' }],
     load: t => (t === 'money' ? loadPay('packs') : null),
     render: t => { if (t !== 'money') return shopYakut(); const D = cur().data; return D ? shopMoney(D) : loading; } };
   openWin(Y.shop);
   if (Y.shop.tab === 'money') resumePending();
 };
 ACT.shopBuy = async d => { const r = await doAct('shop.buy', { id: d.id }); if (r) { lootToast(r.loot); if (d.id === 'ticket') toast('+5 meydan hakkı'); } };
-
-// ====================================================================================================================
-// İlk Alım Paketi: oyun başladıktan kısa süre sonra ana ekranda bir kez açılır; kapatılırsa sağda bir simge kalır
-// ====================================================================================================================
-const raceOf = () => (S.faction === 'ocak' ? 'ork' : 'insan'); // ocak: Kragmir · sancak: Elentha
-// V51 F-013: kartın görseli img/silah/*.webp; alttaki çerçeve yalnız yedek glif çizer (ico() burada 702 simgelik esya2 paketini, ≈5 MB, başkente varır varmaz indiriyordu)
-const wpnFrame = k => { const B = itemBase('s:' + k); return `<span class="ico it g2 lg"><span class="ig">${svg(B?.icon || 'sword')}</span></span>`; };
-const wpnImg = k => { const W = STARTER_WEAPONS[k]; return `<span class="kv-img">${wpnFrame(k)}<img ${gp(`img/silah/${W.img}-${raceOf()}.webp`)} alt="${esc(W.name)}" loading="lazy" onerror="this.remove()"></span>`; };
-const K_SEEN = () => 'dd_starter_' + (S?.name || '');
-let seenMem = false;
-const starterSeen = () => seenMem || ls.get(K_SEEN()) === '1';
-const starterOwned = () => !!S?.pay?.starter;
-// Ana ekrandaki sağ kenar simgesi (ui-hub.js renderHud çağırır): paket görüldü ama alınmadıysa durur
-export const starterBtn = () => (S && starterSeen() && !starterOwned() ? `<div class="srail"><button class="lbtn" data-a="starterOpen" title="İlk Alım Paketi"><i>${svg('gift')}</i><span>İlk Alım</span><span class="badge">1</span></button></div>` : '');
-function starterHtml(D) {
-  const items = D.products.filter(P => P.kind === 'starter');
-  return `<h2>İlk Alım Paketi</h2><div class="in"><p class="sk-lead">Bir silah seç; hesabına yalnızca bir kez eklenir. Her silah bir sınıf içindir.</p>
-    <div class="sk-grid">${items.map(P => { const b = 's:' + P.weapon, B = itemBase(b);
-      return `<div class="sk-card">${wpnImg(P.weapon)}<b class="kv-name">${esc(STARTER_WEAPONS[P.weapon].name)}</b>
-        <span class="mut sk-cls">${B.cls.map(c => esc(CLASSES[c].name)).join(' · ')} · Sv. ${B.req}</span><span class="sk-stats">${statText(itemStats({ b, g: 2, p: 0 }))}</span>${buyBtn(D, P)}</div>`; }).join('')}</div>
-    ${banner(D)}${curSwitch(D)}</div>`;
-}
-const starterX = () => modal.querySelector('.mx')?.setAttribute('data-a', 'starterLater'); // ✕ kapatınca sağ kenar simgesi görünsün
-function starterRedraw() {
-  if (modal.hidden || !modal.querySelector('.sk-grid') || !Y.D) return;
-  const sc = modal.querySelector('.box')?.scrollTop || 0;
-  showModal(starterHtml(Y.D), 'starter'); starterX(); modal.querySelector('.box').scrollTop = sc;
-}
-async function starterOpen() {
-  showModal(`<h2>İlk Alım Paketi</h2><div class="in">${loading}</div>`, 'starter');
-  const D = await loadPay('packs');
-  if (!D) return closeModal();
-  if (D.starter) { closeModal(); hooks.hud(); return; } // başka cihazdan alınmış
-  if (!modal.hidden && modal.querySelector('.in')) showModal(starterHtml(D), 'starter'); starterX();
-}
-ACT.starterOpen = () => { seenMem = true; ls.set(K_SEEN(), '1'); starterOpen(); };
-ACT.starterLater = () => { closeModal(); hooks.hud(); };
-// Ana ekranda 20 sn sakin kalınca (öğretici bitmiş, pencere/savaş yok) paket kendiliğinden bir kez açılır
-let calm = 0;
-setInterval(() => {
-  if (!S || hud.hidden || !modal.hidden || cur() || !S.tut?.end || S.battle || starterOwned() || starterSeen()) { calm = 0; return; }
-  if ((calm += 2) >= 20) { calm = 0; ACT.starterOpen(); }
-}, 2000);
 
 // ====================================================================================================================
 // Arkadaşlar

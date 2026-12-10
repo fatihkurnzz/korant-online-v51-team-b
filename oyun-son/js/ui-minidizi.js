@@ -2,7 +2,7 @@
 import { S } from './api.js';
 import { ACT, run, showModal, closeModal, lootChip, lootToast, toast, esc, fmt } from './ui-core.js';
 import { svg } from './icons.js';
-import { SERIES, SERIES_MIN_SEC, SERIES_RATIO, seriesReward, seriesWatched, seriesOpen, seriesNewCount } from '../shared/minidizi.js';
+import { SERIES, SERIES_MIN_SEC, SERIES_RATIO, seriesReward, seriesWatched, seriesOpen, seriesNewCount, SERIES_ACIK } from '../shared/minidizi.js';
 
 let layer = null, timer = 0;
 const rewardChips = ep => { const R = seriesReward(S, ep); return [`<span class="chip rw">${fmt(R.xp)} tecrübe</span>`, ...R.give.map(lootChip)].join(''); };
@@ -15,7 +15,7 @@ function win() {
   };
   showModal(`<h2>Mini Dizi</h2><div class="in mdzw"><p class="mut">Korant’ın hikâyesi, 10 bölümde. Her bölümü izleyince küçük bir ödül alırsın. ${done}/10 izlendi${n ? ` · ${n} yeni bölüm var` : ''}.</p><div class="mdz-g">${SERIES.map(card).join('')}</div></div>`, 'mdz');
 }
-ACT.seriesOpen = () => win();
+ACT.seriesOpen = () => { if (SERIES_ACIK) win(); }; // videolar yokken pencere açılmaz
 ACT.seriesLocked = () => toast('Önce önceki bölümü izle.');
 
 function stop() { clearInterval(timer); timer = 0; layer?.remove(); layer = null; }

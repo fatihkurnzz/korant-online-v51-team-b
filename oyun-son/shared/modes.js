@@ -100,6 +100,11 @@ export function addXp(p, xp, out) {
   if (n) for (const id of heroIds(p)) fixLoadout(p, id);
   out.levels = (out.levels || 0) + n;
 }
+// Ödül vermeyen kipler (Kristal Nöbeti): kesilen yaratık yalnız Ansiklopedi sayacına yazılır; akçe, deneyim ve drop YOK (B10).
+// Yalnız yaratık kataloğundaki (MOBS) gerçek kimlikler yazılır; eşya kataloğuna dokunmaz.
+function codexKills(p, kills) {
+  for (const k of kills || []) if (typeof k.mob === 'string' && Object.hasOwn(MOBS, k.mob)) (p.codex[k.mob] || (p.codex[k.mob] = { k: 0, d: {} })).k++;
+}
 // Kesilen yaratıklar: ansiklopedi sayacı, akçe, (istenirse) deneyim ve drop
 function killRewards(p, kills, env, out, { xp = true, drops = true, drop = {} } = {}) {
   const P = perks(p, env.now); // premium: ek deneyim, akçe ve eşya düşme oranı
@@ -521,6 +526,7 @@ export const MODES = {
       if (!won && boss) d += Math.round(sum.bossDamage * boss.maxHp);
       out.nobet = { w: boss ? (won ? 1 : 0) : n, d, lost: won ? 0 : 1, guard: won && b.opts?.guard ? 1 : 0, boss: won && boss ? 1 : 0 }; // dalga sayımı ve kristal nobet.js after'da
       out.akce = Math.round(d / 40);
+      codexKills(p, sum.kills); // Nöbet'te kesilen türler Ansiklopedi'ye yazılır (ödül kuralı değişmez)
       out.win = won; out.stars = 0;
       return finish(p, out);
     },

@@ -16,14 +16,13 @@ export let ACC = null;    // hesap: { chars: [kart], max, cur } (char.list sonuc
 export let DEV = false;   // test komutları açık mı
 // Test araçları ve deneme rozeti yalnız geliştiriciye görünür (denetim Y4): ?dev=1 ya da localStorage dd_dev='1'.
 // Komutlar (ACT.dev*) yine çalışır; denetim betikleri onları doğrudan çağırır.
-// 24 Kas kullanıcı kararı: web derlemesinde test paneli VARSAYILAN GÖRÜNÜR; ?dev=0 ya da localStorage dd_dev='0' gizler.
 // Play Store (yayın) profili: window.DD_STORE = true ya da ?store=1 → her durumda gizli, ?dev=1 / dd_dev AÇAMAZ (G2-10). DD_STORE'u Play Store paketi ayarlar (henüz paket yok).
 /** Mağaza (Play Store) derlemesi mi: window.DD_STORE = true ya da ?store=1. */
 export const storeBuild = () => window.DD_STORE === true || params.get('store') === '1';
-/** Tek kapı: test araçları ve DENEME rozeti görünsün mü (yalnız ?dev=1 / dd_dev='1', mağaza derlemesinde asla). Yalnız GÖRÜNÜR arayüzü yönetir; dev.* eylemleri yerel kipte çalışmaya devam eder. */
-// 24 Kas gece (kullanıcı): test paneli GERİ GELDİ — varsayılanda görünür; ?dev=0 ya da dd_dev='0' gizler. Mağaza derlemesinde asla.
-// V51 (F-002): sunucuya bağlı derlemede panel yalnız sunucu geliştirici kipini açtıysa (DEV) görünür; yetkili sunucu dev.* işlemlerini zaten reddeder.
-export const devUI = () => !storeBuild() && (LOCAL || DEV) && params.get('dev') !== '0' && ls.get('dd_dev') !== '0';
+/** Tek kapı: test araçları ve DENEME rozeti görünsün mü. Yalnız GÖRÜNÜR arayüzü yönetir; denetim betikleri ACT.dev* komutlarını doğrudan çağırabilir. */
+// Son oyuncuya varsayılanda GÖRÜNMEZ: yalnız açık geliştirici bayrağıyla (?dev=1 ya da localStorage dd_dev='1') açılır; ?dev=0 her durumda kapatır.
+// Mağaza derlemesinde asla. Sunucuya bağlı derlemede ayrıca sunucunun geliştirici kipi (DEV) gerekir; yetkili sunucu dev.* işlemlerini zaten reddeder (F-002).
+export const devUI = () => !storeBuild() && (LOCAL || DEV) && params.get('dev') !== '0' && (params.get('dev') === '1' || ls.get('dd_dev') === '1');
 let offset = 0;
 export const now = () => Date.now() + offset;
 const subs = new Set();
@@ -175,7 +174,7 @@ const local = {
   },
   async nufus() { return N && store ? N.nufusView(await N.nufusStatus(store, this.env())) : null; },
   async act(action) {
-    try { const r = await W.dispatch(store, pid, action, this.env()); setState(r.state, 0, true); return r.result; }
+    try { const r = await W.dispatch(store, pid, action, { ...this.env(), acct: 'local' }); setState(r.state, 0, true); return r.result; }
     catch (e) { if (e instanceof G.GameError) throw new ApiError(e.code, e.message, e.info); throw e; }
   },
 };

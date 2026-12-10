@@ -167,12 +167,11 @@ html.sehir2 { --s2u:min(.130208vh, .072674vw); }
 html.sehir2[data-faction="ocak"] { --s2-panel:rgba(24,15,13,.88); --s2-m1:#9c6b3b; --s2-m2:#c89b54; --s2-ac1:#8b1e1e; --s2-ac2:#c62828; --s2-tx:#f5e9d3; --s2-tx2:#c7b299; --s2-exp:linear-gradient(90deg,#7f1d1d,#dc2626 60%,#f59e0b); --s2-glow:#ff3b30; }
 html.sehir2[data-faction="sancak"] { --s2-panel:rgba(14,26,43,.88); --s2-m1:#c9a24b; --s2-m2:#e8c872; --s2-ac1:#1d4e89; --s2-ac2:#2b6cb0; --s2-tx:#f4f7fc; --s2-tx2:#b8c7dc; --s2-exp:linear-gradient(90deg,#1e3a8a,#2563eb 60%,#38bdf8); --s2-glow:#38bdf8; }
 html.sehir2 .s2hud { display:none; }
-html.sehir2[data-sehir2] #game #hud > :not(#blabels):not(.s2hud):not(.srail):not(.dev) { display:none !important; }
+html.sehir2[data-sehir2] #game #hud > :not(#blabels):not(.s2hud):not(.dev) { display:none !important; }
 html.sehir2[data-sehir2] #game #hud > .s2hud { display:block; position:absolute; inset:0; pointer-events:none; z-index:30; font-family:Inter, system-ui, sans-serif; color:var(--s2-tx); }
 html.sehir2[data-sehir2] #game #hud > .s2hud :is(button, .s2-bar, .s2-nm, .s2-exp, .s2-hv) { pointer-events:auto; }
 html.sehir2[data-sehir2] #game #hud > .s2hud :is(.s2-sancak, .s2-nm, .s2-bar, .s2-exp) { pointer-events:none; }
 /* sohbet çubuğu da aynı görünümde (hud dışında) */
-html.sehir2[data-sehir2] #game #hud > .srail { position:absolute !important; left:calc(var(--sal,0px) + calc(var(--s2u)*15)) !important; top:calc(var(--s2u)*454) !important; right:auto !important; bottom:auto !important; }
 html.sehir2 #game #hud > .s2hud button { font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 html.sehir2 #game #hud > .s2hud .badge { position:absolute; top:0; right:0; min-width:calc(var(--s2u)*19); height:calc(var(--s2u)*19); padding:0 2px; box-sizing:border-box; border-radius:99px; background:#d62b2b; border:1px solid #ffd9d0; color:#fff; font:800 max(6px, calc(var(--s2u)*12))/calc(var(--s2u)*17) Inter, sans-serif; text-align:center; box-shadow:0 1px 3px #000a }
 html.sehir2 #game #hud > .s2hud .s2-pf { position:absolute; left:calc(var(--sal,0px) + calc(var(--s2u)*17)); top:calc(var(--s2u)*1); width:calc(var(--s2u)*109); height:calc(var(--s2u)*115); background:var(--s2-portre) center/100% 100% no-repeat; filter:drop-shadow(0 3px 5px #000a) }
@@ -279,7 +278,7 @@ html.sehir2 .mc-g.s2i svg { width:20px; height:20px; fill:#c9a45c; }
 html.sehir2[data-sehir2] #game #hud > .dev { left:calc(var(--sal,0px) + calc(var(--s2u)*410)) !important; right:auto !important; bottom:auto !important; top:calc(var(--s2u)*104) !important; transform:none !important; font-size:9px; padding:1px 6px; opacity:.85; z-index:31; pointer-events:none; }
 html.sehir2 #game #hud > .dev span { display:none; }
 /* 24 Kas: sehir2 HUD'u referans pikselinde ölçülür; temel.css'in genel #hud > * zoom'u (.95) devre dışı */
-html.sehir2[data-sehir2] #game :is(#hud > .s2hud, #hud > .dev, #hud > .srail, #chatbar) { zoom:1; }
+html.sehir2[data-sehir2] #game :is(#hud > .s2hud, #hud > .dev, #chatbar) { zoom:1; }
 html.sehir2[data-sehir2] #game #chatbar .cb-msgs { overflow:hidden; }
 html.sehir2[data-sehir2] #game #chatbar .cb-msgs > :not(:last-child) { display:none !important; }
 html.sehir2[data-sehir2] #game #chatbar .cb-msgs > :last-child { align-self:center; line-height:calc(var(--s2u)*58) !important; height:calc(var(--s2u)*58); margin:0 !important; padding:0 !important; position:static !important; transform:none !important; }

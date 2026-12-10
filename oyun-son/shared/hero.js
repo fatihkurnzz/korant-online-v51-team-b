@@ -1,7 +1,6 @@
 // Kahraman kuralları: nitelik/yetenek puanları, açık yetenekler, türetilmiş statlar, savaş birimi.
 // Sürüm 12: karakterin tek kahramanı vardır, kimliği roster.js MAIN ('h0'). 'id' parametreleri bu kimliği alır; parti ve
 // kopya adları (partyUnits, srcId…) tek kahramana indirgenmiş olarak durur. Tek kahraman dengesi savaş kurulurken solo.js'te.
-import { masteryMods } from './mastery.js';
 import { CLASSES, CLASS_KEYS, TREES, STAT_POINTS_PER_LEVEL, SKILL_POINTS_FROM_LEVEL, SKILL_POINTS_PER_LEVEL, HALL } from './content.js';
 import { SKILLS, BASIC, classSkills, mpBase } from './skills.js';
 import { maxMpOf, mpRegenOf, mpCost } from './mana.js';
@@ -174,20 +173,19 @@ export function heroStats(p, id) {
   id = srcId(p, id); // kopya kahraman: kaynağının birebir aynısı
   const C = CLASSES[clsOf(p, id)], h = p.heroes[id], L = p.lvl - 1, g = gearStats(p, id);
   const m = gearMods({ ...passiveMods(p, id) }, g, setMods(gearItems(p, id))), hall = p.hall || {}, ab = achBonus(p).pct, hb = k => (1 + (hall[k] || 0) * HALL.pct) * (1 + ab[k]); // Şan Divanı ve başarım (sınırlı) kalıcı bonusları
-  const mx = masteryMods(h); // Ustalık (mastery.js)
   const P = {}; for (const k of NIT) P[k] = (h.pts[k] || 0) + (g[k] || 0); // INT yalnız manaya (heroUnit maxMp), MP (Büyü Gücü) yalnız Büyücünün büyüsüne // puan + eşya nitelikleri (taban bs 1. seviye değerlerinde)
-  const hp = (C.base.hp + C.grow.hp * L + P.vit * 15 + g.hp) * (1 + (m.hpPct || 0)) * hb('hp') * mx.hp; // 1 HP niteliği = 15 can
+  const hp = (C.base.hp + C.grow.hp * L + P.vit * 15 + g.hp) * (1 + (m.hpPct || 0)) * hb('hp'); // 1 HP niteliği = 15 can
   const dexK = C.k.dex > 0 ? 1 : 0; // Çeviklik yalnız Suikastçıya yarar (kullanıcı kararı 19 Kas): öbür sınıflarda hız/kritik de vermez
-  const atk = (C.base.atk + C.grow.atk * L + P.str * C.k.str + P.dex * C.k.dex + g.atk) * (1 + (m.atkPct || 0)) * hb('atk') * mx.atk;
-  const mag = (C.base.mag + C.grow.mag * L + P.mp * (C.k.mp || 0) + P.int * (C.k.int || 0) + g.mag) * (1 + (m.magPct || 0)) * hb('atk') * mx.mag;
-  const def = (C.base.def + C.grow.def * L + P.vit * 0.3 + g.def) * (1 + (m.defPct || 0)) * hb('def') * mx.def;
+  const atk = (C.base.atk + C.grow.atk * L + P.str * C.k.str + P.dex * C.k.dex + g.atk) * (1 + (m.atkPct || 0)) * hb('atk');
+  const mag = (C.base.mag + C.grow.mag * L + P.mp * (C.k.mp || 0) + P.int * (C.k.int || 0) + g.mag) * (1 + (m.magPct || 0)) * hb('atk');
+  const def = (C.base.def + C.grow.def * L + P.vit * 0.3 + g.def) * (1 + (m.defPct || 0)) * hb('def');
   const cs = companionStats(p), ca = 1 + cs.atkPct / 100; // P28 Ahır: etkin yoldaşın pasifi toplamın üstüne (saldırı yüzdesi büyüye de)
   return {
     maxHp: Math.round(hp + cs.hp), atk: Math.round(atk * ca), mag: Math.round(mag * ca), def: Math.round(def * (1 + cs.defPct / 100)),
     // Asanın element hasarı (elx) uzmanlığa göre çevrilir: Yıldırım (boran) → bolt, Alev ya da uzmanlıksız → fire
     fire: Math.round((g.fire || 0) + (elxTo(h) === 'fire' ? g.elx || 0 : 0)), bolt: Math.round((g.bolt || 0) + (elxTo(h) === 'bolt' ? g.elx || 0 : 0)), lock: g.lock || 0, // Alev / Yıldırım Hasarı (eşyadan; büyücü uzmanlık yeteneklerinde işler)
-    spd: Math.round(C.base.spd + dexK * P.dex * 0.1 + g.spd + (m.spd || 0) + mx.spd),
-    crit: C.base.crit + dexK * P.dex * 0.0005 + g.crit + (m.crit || 0) + mx.crit + cs.critPct / 100, critDmg: 1.5 + (m.critDmg || 0),
+    spd: Math.round(C.base.spd + dexK * P.dex * 0.1 + g.spd + (m.spd || 0)),
+    crit: C.base.crit + dexK * P.dex * 0.0005 + g.crit + (m.crit || 0) + cs.critPct / 100, critDmg: 1.5 + (m.critDmg || 0),
     mods: { dr: Math.min(0.5, m.dr || 0), healPct: m.healPct || 0, steal: m.steal || 0, burnPct: (m.burnPct || 0) + (g.burnPct || 0), debuffAcc: m.debuffAcc || 0, ccAcc: m.ccAcc || 0, ...pathMods(m) },
     wt: weaponClass(p, id), wty: weaponType(p, id), pen: r4(Math.min(COEF.penCap, (g.pen || 0) + (m.pen || 0))), res: gearRes(g, m.wcRes || m.elRes ? { wc: m.wcRes, el: m.elRes } : null),
     ...(m.ccRes ? { ccRes: m.ccRes } : {}),

@@ -16,6 +16,9 @@ export const NPC_MARKUP = 1.4;
 export const npcPrice = (b, k = 1) => Math.max(10, Math.round(refPrice({ b, g: 0, p: 0 }) * NPC_MARKUP * k / 5) * 5);
 export const NPC_DAILY = 3;                                   // bir ürünü günde en çok bu kadar alabilirsin
 const PIECE_K = { helm: 0.6, chest: 1.0, legs: 0.8, gloves: 0.5, boots: 0.5 };
+// Tüccar'ın bir tabanı sattığı raf fiyatı (silah, Standart zırh parçaları ve Paper Mage setleri; takı/öbür eşsizleri satmaz → null). Yapay pazar alıcısı
+// (world.js botBuyCeil) taban değerini bundan yüksek saymaz: Tüccar'dan alıp yapay alıcıya satmak kâr bırakmaz.
+export const npcShelfPrice = b => { const B = itemBase(b); if (!B || (B.unique && !PAPER_IDS.includes(b))) return null; return B.kind === 'weapon' ? npcPrice(b) : B.kind === 'armor' && PIECE_K[B.type] ? npcPrice(b, PIECE_K[B.type] * 0.9) : null; };
 const EXTRA_W = ['axe2', 'spear', 'bow', 'shield'];           // sınıf silahlarına ek raf: çift el balta, mızrak, yay, kalkan
 // Malzeme rafı: Örste harcanan kaynaklar; pahalıdır (örste üretmekten ve madenden kârlı değildir), günlük sınırlıdır
 export const NPC_MATS = [

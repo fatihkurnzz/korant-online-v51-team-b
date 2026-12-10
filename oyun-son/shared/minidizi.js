@@ -4,6 +4,9 @@ import { fail, grantAll } from './util.js';
 import { addXp } from './modes.js';
 import { mobXp, mobAkce } from './zones.js';
 
+// Vitrin kapısı: bölüm videoları (video/bolum-NN.mp4) yayında yokken menü girişi ve rozet gösterilmez (kırık vitrin sunulmaz).
+// Gerçek videolar eklenince true yapılır; series.watch eylemi ve eski kayıttaki p.series ilerlemesi değişmez.
+export const SERIES_ACIK = false;
 export const SERIES_MIN_SEC = 10; // video dosyası yoksa yer tutucuda beklenen süre
 export const SERIES_RATIO = 0.8;  // videonun en az bu kadarı oynatılmış olmalı
 export const SERIES = Array.from({ length: 10 }, (_, i) => ({ ep: i + 1, ad: `Bölüm ${i + 1}`, video: `video/bolum-${String(i + 1).padStart(2, '0')}.mp4` }));

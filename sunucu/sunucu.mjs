@@ -17,7 +17,7 @@ import { nufusStatus, nufusView } from '../oyun-son/shared/nufus.js';
 import * as AUTH from './auth.mjs';
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'oyun-son');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary' };
 const BODY_MAX = 64 * 1024;
 const SIKISTIR = new Set(['.js', '.mjs', '.css', '.html', '.json', '.svg', '.txt']);
 const SK = new Map(); // anahtar: yol|kodlama → { m: mtimeMs, b: Buffer }
@@ -28,11 +28,15 @@ function sikistir(f, st, enc) {
   SK.set(k, { m: st.mtimeMs, b }); return b;
 }
 
-// Derleme kimliği: oyun kurallarını taşıyan dosyaların özeti (shared/ + js/). Değişince açık sekmeler 'stale' kilidi alır.
+// Derleme kimliği: istemciye giden etkin kodun özeti — oyun kuralları (shared/), arayüz ve üretilmiş paketler (js/, css/ → pk-*.js,
+// pk-stil-*.css dahil) ve giriş sayfası. Değişince açık sekmeler 'stale' kilidi alır. (Eskiden yalnız shared/ karılıyordu: yalnız arayüz
+// ya da paket değişen bir yayında açık sekmeler eski kodla kalıyordu.) Kaynak dışı klasör (_tasarim) ve ikili varlıklar katılmaz.
 export function buildId(root = KOK) {
   const h = crypto.createHash('sha256');
-  const gez = d => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) { const p = path.join(d, e.name); if (e.isDirectory()) gez(p); else if (/\.js$/.test(e.name)) h.update(e.name).update(fs.readFileSync(p)); } };
-  gez(path.join(root, 'shared')); return h.digest('hex').slice(0, 12);
+  const gez = (d, on) => { if (!fs.existsSync(d)) return; for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) { const p = path.join(d, e.name); if (e.isDirectory()) gez(p, on + e.name + '/'); else if (/\.(js|css)$/.test(e.name)) h.update(on + e.name).update(fs.readFileSync(p)); } };
+  for (const k of ['shared', 'js', 'css']) gez(path.join(root, k), k + '/');
+  const ix = path.join(root, 'index.html'); if (fs.existsSync(ix)) h.update('index.html').update(fs.readFileSync(ix));
+  return h.digest('hex').slice(0, 12);
 }
 
 export async function makeStore(opts = {}) {
@@ -102,7 +106,7 @@ export function createServer(store, opts = {}) {
       const s = await need(req); const type = String(j.type || '');
       if (!type || type.startsWith('char.') || type.startsWith('dev.')) throw Object.assign(new GameError('bad-action', 'Geçersiz işlem.'), { status: 400 });
       const pid = await charCurrent(store, s.key); if (pid == null) throw Object.assign(new GameError('no-char', 'Önce bir karakter seç.'), { status: 400 });
-      return out(await dispatch(store, pid, j, envOf(req)));
+      return out(await dispatch(store, pid, j, envOf(req, { acct: s.key }))); // acct: hesap düzeyi kurallar (promosyon kodu hesap başına bir kez)
     },
     '/api/nufus': async req => ({ ok: true, result: nufusView(await nufusStatus(store, envOf(req))) }),
   };

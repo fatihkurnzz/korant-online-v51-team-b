@@ -36,13 +36,11 @@ TUTLOCK.hold = () => !!(S?.tut && !S.tut.end && ['battle', 'bar'].includes(TUT_S
 TUTLOCK.pot = () => !!(S?.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'bar' && !S.tut.f?.pot && !BT.pot); // iksir içilmeden savaş sürmez (19 Kas) // savaşta oyuncunun yetenek ve iksir kullandığı (öğretici 'bar' adımı)
 import { POT } from '../shared/mana.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
-import { CLASSES, FACTIONS, GAME, UNLOCK, QUESTS, IDLE, hourOf, weekDay } from '../shared/content.js';
+import { CLASSES, FACTIONS, GAME, UNLOCK, QUESTS, hourOf, weekDay } from '../shared/content.js';
 import { seasonEndAt } from '../shared/pvp.js';
 import { RULES } from '../shared/rules.js'; // B3 T8 (G4, NI-3): Akın kartı (dalga sayısı, Tav Közü eşiği)
 import { GRADES, itemBase } from '../shared/items.js';
 import { ZONES } from '../shared/zones.js';
-import { idleStock } from '../shared/calc.js';
-import { farmStock } from '../shared/pvpcalc.js';
 import { upkeepOf } from '../shared/sinks.js';
 import {
   WEEKLY, WEEKLY_ALL, weeklyProgress, weeklyReady, MONTHLY, MONTHLY_ALL, monthlyProgress, monthlyReady, nextMonthAt, CAL7, CAL28, monthDay, monthGot, monthEndAt, cal7Ready, cal28Ready, calReady, nextDayAt, nextWeekAt,
@@ -55,7 +53,7 @@ const BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a1.7 1
 const CALI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2.200v2.400h5.600V2H17v2.400h3.600V21.600H3.400V4.400H7zM5.600 9v10.400h12.800V9z"/><path d="M7.600 11h2.600v2.400H7.600zm3.900 0h2.600v2.400h-2.600zm3.900 0h1.800v2.400h-1.800zM7.600 15h2.600v2.400H7.600zm3.900 0h2.600v2.400h-2.600z"/></svg>';
 const SLID = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8v2H3zm12 0h6v2h-6zM3 11h3v2H3zm7 0h11v2H10zM3 16h10v2H3zm14 0h4v2h-4z"/><circle cx="13" cy="7" r="2.400"/><circle cx="8" cy="12" r="2.400"/><circle cx="15" cy="17" r="2.400"/></svg>';
 const tico = html => `<span class="tico">${html}</span>`;
-const KIND_ICON = { energy: 'energy', mine: 'mine', idle: 'idle', farm: 'idle', sale: 'market', mail: 'mail', arena: 'arena', clan: 'clan', week: 'quest', daily: 'quest', ach: 'trophy', friend: 'party', card: 'gem', ruler: 'crown', ferman: 'chat', grant: 'akce', terr: 'zones', roster: 'party', upkeep: 'forge' };
+const KIND_ICON = { energy: 'energy', mine: 'mine', sale: 'market', mail: 'mail', arena: 'arena', clan: 'clan', week: 'quest', daily: 'quest', ach: 'trophy', friend: 'party', card: 'gem', ruler: 'crown', ferman: 'chat', grant: 'akce', terr: 'zones', upkeep: 'forge' };
 const kindSvg = k => (k === 'cal' ? CALI : svg(KIND_ICON[k] || 'mail'));
 const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'arena', clan: 'clan', reset: 'quest', ach: 'trophy', realm: 'crown' };
 const ago = t => { const s = Math.max(0, now() - t) / 1000; return s < 90 ? 'şimdi' : s < 3600 ? `${Math.floor(s / 60)} dk önce` : s < 86400 ? `${Math.floor(s / 3600)} sa önce` : `${Math.floor(s / 86400)} gün önce`; };
@@ -120,9 +118,7 @@ const GO = {
   gate: () => ACT.gate({ tab: 'zones' }), mine: () => ACT.mine(), usta: () => ACT.mine(), mail: () => ACT.mail(), arena: () => ACT.gate({ tab: 'pvp' }),
   clan: () => ACT.clan(), weekly: () => ACT.quests({ tab: 'weekly' }), calendar: () => ACT.calendar(), quests: () => ACT.quests(), ach: () => ACT.achs(),
   friends: () => ACT.friends({ tab: 'req' }), paycard: () => ACT.yakutAl({ tab: 'card' }), // ui-odeme.js
-  farm: () => ACT.mine(), // Nöbet kaldırıldı: eski bildirim Maden'e açılır
   deflog: () => ACT.reports({ tab: 'def' }), // ui-rapor.js: savunmana yapılan saldırıların kaydı
-  kadro: () => ACT.party(), // eski kadro bildirimi: Karakter ekranı (kadro sürüm 12'de kalktı)
   party: () => ACT.party(),
   bakim: () => ACT.anvil({ tab: 'bakim' }), // ui-rapor.js: Örs → Bakım
   yol: () => ACT.partyPath(), // ui-party.js: Karakter → Yetenek → Uzmanlık yolu
@@ -338,11 +334,11 @@ ACT.titlePickSet = async d => { const r = await run('title.set', { id: d.id || n
 ACT.titlesMenu = () => { closeModal(); ACT.titles(); };
 
 // ---------- Cihaz bildirimleri ----------
-// Sunucudan bildirim gönderilmez. Oyunun bildiği zamanlar (enerji, maden, çırak, günlük ve haftalık yenilenme) cihazda
+// Sunucudan bildirim gönderilmez. Oyunun bildiği zamanlar (enerji, maden, Bakım, günlük ve haftalık yenilenme) cihazda
 // kurulur: Android paketinde Capacitor LocalNotifications (uygulama kapalıyken de gelir), tarayıcıda Notifications API
 // (yalnızca sayfa arka planda açıkken; tarayıcılar kapalı sayfa için zamanlama sunmaz).
 const CAPN = (() => { const c = window.Capacitor; return c && c.isNativePlatform?.() && c.isPluginAvailable?.('LocalNotifications') && typeof c.nativePromise === 'function' ? c : null; })();
-const LN = 'LocalNotifications', PLAN_IDS = { energy: 7101, mine: 7102, idle: 7103, daily: 7104, week: 7105, farm: 7106, upkeep: 7107 };
+const LN = 'LocalNotifications', PLAN_IDS = { energy: 7101, mine: 7102, daily: 7104, week: 7105, upkeep: 7107 }, ESKI_PLAN_IDS = [7103, 7106]; // 7103/7106: kaldırılan Çırak ve eski Nöbet; eski sürümde cihaza kurulmuş bildirim kalmışsa iptal edilir, yenisi kurulmaz
 // Başka bir sayfanın içine gömülü çerçevede (deneme linki) tarayıcılar bildirim izni vermez: desteklenmiyor sayılır
 const FRAMED = (() => { try { return window.top !== window; } catch { return true; } })();
 const DV = {
@@ -374,7 +370,7 @@ async function applyPlan() {
   const P = DV.perm === 'granted' ? plan() : [];
   if (CAPN) {
     try {
-      await CAPN.nativePromise(LN, 'cancel', { notifications: Object.values(PLAN_IDS).map(id => ({ id })) });
+      await CAPN.nativePromise(LN, 'cancel', { notifications: [...Object.values(PLAN_IDS), ...ESKI_PLAN_IDS].map(id => ({ id })) });
       if (P.length) await CAPN.nativePromise(LN, 'schedule', { notifications: P.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { at: new Date(n.at - (now() - Date.now())).toISOString(), allowWhileIdle: true }, extra: { go: n.go } })) });
     } catch { }
     return;

@@ -30,6 +30,8 @@ export class PgStore {
       return { id: r.rows[0].id };
     } catch (e) {
       if (e.code === '23505' && /name_key/.test(e.constraint || e.detail || '')) throw new GameError('name-taken', 'Bu isim alınmış.');
+      // Aynı jetonla ikinci kayıt (eşzamanlı karakter oluşturma, account.js): beklenen çatışmadır, sunucu hatası (500) değil
+      if (e.code === '23505' && /token/.test(e.constraint || e.detail || '')) throw new GameError('token-taken', 'Eşzamanlı işlem. Tekrar dene.');
       throw e;
     }
   }
@@ -82,6 +84,15 @@ export class PgStore {
         if (o.t === 'player') { await c.query('UPDATE dd_players SET state = $2, ver = ver + 1, updated = now() WHERE id = $1', [+o.id, JSON.stringify(o.state)]); continue; }
         const id = String(o.id);
         if (o.t === 'del') { await c.query('DELETE FROM dd_docs WHERE coll = $1 AND id = $2', [o.coll, id]); continue; }
+        if (o.ver === null) {
+          // "Yeni olmalı": satır yokken FOR UPDATE hiçbir şeyi kilitlemez; eşzamanlı iki işlem de denetimi geçer. Bu yüzden
+          // yazım koşulsuz upsert OLAMAZ (ikincisi birincinin belgesini ezerdi: çift kayıt, şifre ezilmesi). Çakışan eklemede
+          // PostgreSQL öbür işlemin bitmesini bekler; satır varsa hiçbir şey yazılmaz → bütün işlem geri alınır, false.
+          const r = await c.query('INSERT INTO dd_docs (coll, id, doc, ver, k1, n1, n2) VALUES ($1, $2, $3, 1, $4, $5, $6) ON CONFLICT (coll, id) DO NOTHING',
+            [o.coll, id, JSON.stringify(o.doc), o.k1 ?? null, o.n1 ?? 0, o.n2 ?? 0]);
+          if (r.rowCount !== 1) { await c.query('ROLLBACK'); return false; }
+          continue;
+        }
         await c.query(`INSERT INTO dd_docs (coll, id, doc, ver, k1, n1, n2) VALUES ($1, $2, $3, 1, $4, $5, $6)
           ON CONFLICT (coll, id) DO UPDATE SET doc = EXCLUDED.doc, ver = dd_docs.ver + 1, k1 = EXCLUDED.k1, n1 = EXCLUDED.n1, n2 = EXCLUDED.n2`,
           [o.coll, id, JSON.stringify(o.doc), o.k1 ?? null, o.n1 ?? 0, o.n2 ?? 0]);

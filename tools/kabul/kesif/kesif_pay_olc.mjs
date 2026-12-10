@@ -9,9 +9,10 @@
 //   k15x16       : her oturumun sonunda 15 dk keşif; t0+15, +30, +45 dk'da kısa giriş (yalnız keşif al/başlat) → oturum başına 4, günde 16 keşif;
 //                  sonuncusunun ödülü sonraki oturumun başında alınır (gerçekçi tavan).
 //   k15s         : üst sınır: 6 saatlik aralığın tamamı art arda 15 dk keşifle dolar (oturum başına 24, günde 96; her 15 dk'da al/başlat).
+// 10.12.2026: kaldırılan çevrimdışı sandık (ofc.claim) çağrısı ve 'offline_chest' defter satırı bu koşucudan çıkarıldı (hayalet ödül yok); politikanın geri kalanı değişmedi.
 import assert from 'node:assert/strict'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 const root = resolve(process.argv[2]), load = n => import(pathToFileURL(resolve(root, 'shared', n + '.js')));
-const M = Object.assign({}, ...await Promise.all(['state', 'game', 'content', 'modes', 'battle', 'rng', 'zones', 'meta', 'pay', 'items', 'mana', 'npc', 'calc', 'hero', 'paths', 'sandik', 'kesif'].map(load)));
+const M = Object.assign({}, ...await Promise.all(['state', 'game', 'content', 'modes', 'battle', 'rng', 'zones', 'meta', 'pay', 'items', 'mana', 'npc', 'calc', 'hero', 'paths', 'kesif'].map(load)));
 const ROTA = process.env.KESIF_ROTA || 'aktif'; assert(['aktif', 'k4x1', 'k4x4', 'k4k1k1', 'k15x4', 'k1x4', 'k15x16', 'k15s'].includes(ROTA));
 const policyCap = Number(process.env.POLICY_CAP || 100); assert(Number.isInteger(policyCap) && policyCap >= 1 && policyCap <= 100);
 const seedOffset = Number(process.env.SEED_OFFSET || 0); const start = Date.parse('2026-12-01T00:00:00+03:00'), D = 86400000, H = 3600000;
@@ -45,7 +46,6 @@ for (const [path, defaultRace] of [['sur', 'sancak'], ['agu', 'ocak'], ['otaci',
       if (!v) { run('gift', { type: 'daily.gift' }); if (tier > 1 && !M.premTier(p, env.now)) buy(); }
       if (tier === 1 && p.yakut >= 500 && !M.premTier(p, env.now)) run('premium', { type: 'premium.buy', tier: 1 });
       if (M.mineStock(p, env.now) > 0) { run('mine_collect', { type: 'mine.collect' }); run('mine_trade', { type: 'mine.trade', k: 'akce', n: p.ore }); }
-      if (M.sandikRatio(p, env.now) >= M.SANDIK.min) { let b = wallet(p); await M.SANDIK_WORLD['ofc.claim'](env, p); record('offline_chest', b); }
       develop();
       if (!v && p.mine.lvl < M.MINE.max && p.lvl >= p.mine.lvl * 6 && p.akce >= M.MINE.upCost(p.mine.lvl) + 1000) run('mine_upgrade', { type: 'mine.upgrade' });
       let failed = false;

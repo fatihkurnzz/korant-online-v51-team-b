@@ -19,6 +19,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
+  // Parçalı istek (Range: ses/müzik akışı) servis çalışanından geçmez: önbellekteki tam (200) yanıt parçalı isteğe verilirse medya akışı
+  // bozulur, 206 yanıt da önbelleğe konamaz. Tarayıcı doğrudan ağa gider.
+  if (r.headers.has('range')) return;
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     if (PRE.length) { const hit = await c.match(r, { ignoreSearch: true }); if (hit) return hit; }
