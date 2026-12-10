@@ -80,6 +80,9 @@
     '.aypage .yapit-satir{text-align:left;margin:14px 2px 2px;opacity:.8}' +
     '.yapit-not{margin:0 12px 4px;padding:5px 10px;border-radius:8px;background:#2a1d0bcc;border:1px solid #b9893d88;color:#f3e3c3;font:12px/1.35 system-ui,-apple-system,sans-serif}' +
     '.yapit-not b{color:#ffd98a}' +
+    'html.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .frame:has(> .yapit-not) .vs2 .vmid{gap:1px !important}' +
+    'html.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .frame:has(> .yapit-not) .vs2 .vmid > .vrules > div{font-size:10px !important;line-height:10.6px !important;padding:0 !important}' +
+    'html.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .frame:has(> .yapit-not) .vs2 .vmid > .vs2-mod{height:30px !important;min-height:30px !important}' +
     'html.k24[data-faction][data-faction][data-faction][data-faction][data-faction] #win .frame:has(> .yapit-not) #page:has(> .pz-tablo) > .sub.pz-sub{top:-74px !important}' +
     '#yapit-panel{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#000a;font:13px/1.45 system-ui,-apple-system,sans-serif;color:#f1e6cf}' +
     '#yapit-panel .yp-kutu{position:relative;width:min(920px,94%);max-height:92%;overflow:auto;background:#1b140d;border:1px solid #8a6a37;border-radius:12px;padding:14px 16px 18px;box-shadow:0 10px 40px #000c}' +

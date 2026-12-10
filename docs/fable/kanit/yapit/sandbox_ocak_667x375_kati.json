@@ -18,7 +18,7 @@
      "bellek": true
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · fc0a1fe · SHA-256 0de99a72d75e · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · e8ca612+değişik · SHA-256 792fe6adfac6 · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -34,7 +34,7 @@
      "bellek": true
     }
    },
-   "kayit": 30325
+   "kayit": 30621
   },
   "sw": 0
  },
@@ -94,7 +94,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "802c4d796310deee6e3e00cbfe4656f6d14f6f269ebf3005d228e53940ba8d6b · 474 dosya · 138.8 MiB",
+   "manifest": "9d7c1b043b7d13948f3e7a0d3e67ea26bfccf0443907fc61617d92e06f37b51f · 474 dosya · 138.8 MiB",
    "depo": "bellek"
   }
  },
@@ -102,7 +102,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 19.1,
+   "sure_sn": 14.2,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -125,8 +125,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 25.6,
-   "zafer": false,
+   "sure_sn": 30.7,
+   "zafer": true,
    "once": {
     "lvl": 15,
     "akce": 1619,
@@ -138,8 +138,8 @@
     "lvl": 15,
     "akce": 1619,
     "battles": 2,
-    "rating": 1000,
-    "san": 8
+    "rating": 1003,
+    "san": 30
    }
   }
  },
@@ -150,7 +150,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.mp3",
-     "t": 14.73,
+     "t": 14.78,
      "paused": false
     }
    ],
@@ -177,7 +177,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.mp3",
-     "t": 3.26,
+     "t": 3.34,
      "paused": false
     }
    ],
@@ -194,12 +194,12 @@
     "swing.sword",
     "hit.sword",
     "mob.death",
-    "bt.wave",
     "bt.special",
     "mob.attack",
     "hit.dagger",
-    "hero.hit",
     "bt.crit",
+    "hero.hit",
+    "bt.wave",
     "ui.ach",
     "bt.victory"
    ],
@@ -212,7 +212,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · fc0a1fe · SHA-256 0de99a72d75e · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · e8ca612+değişik · SHA-256 792fe6adfac6 · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -235,11 +235,11 @@
   "ocak_667x375_kati_07_pve_sonuc.jpg"
  ],
  "sunucu": {
-  "istek": 126,
+  "istek": 127,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 112.8,
+ "sure_sn": 107.1,
  "gecti": true
 }
