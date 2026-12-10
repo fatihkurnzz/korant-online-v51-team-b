@@ -287,16 +287,16 @@ function collectionHtml(){
 }
 // Koleksiyon ödülleri (shared/collection.js COLLECTION_REWARDS): tek seferlik kilometre taşları; güç vermez. Şerit sıradaki hedefi ve
 // alınabilir ödül sayısını gösterir; liste ayrı pencerede, her ödül kendi "Ödülü al" düğmesiyle (sunucu sayıyı kayıttan doğrular).
-const KOL_TRACK = { all: 'eşya çeşidi', uniq: 'Eşsiz çeşidi' };
+const KOL_AD = (track, n) => (track === 'uniq' ? `${n} Eşsiz çeşidi` : `${n} eşya çeşidi`); // ayrı kalıplar: çeviri sözlüğü tek anahtarla bulur
 function kolOdulSerit() {
   const c = collectionCounts(S), hazir = collectionRewardReady(S), alinan = COLLECTION_REWARDS.filter(R => collectionRewardGot(S, R.id)).length;
   const sira = COLLECTION_REWARDS.find(R => !collectionRewardGot(S, R.id) && c[R.track] < R.need);
-  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small>${alinan}/${COLLECTION_REWARDS.length} alındı${sira ? ` · sıradaki: ${sira.need} ${KOL_TRACK[sira.track]} (${c[sira.track]}/${sira.need})` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
+  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small><span>${alinan}/${COLLECTION_REWARDS.length} alındı</span>${sira ? ` · <span>sıradaki: ${KOL_AD(sira.track, sira.need)}</span> <span>(${c[sira.track]}/${sira.need})</span>` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
 }
 ACT.collectionRewards = () => {
   const c = collectionCounts(S);
   const satir = R => { const got = collectionRewardGot(S, R.id), n = Math.min(c[R.track], R.need), can = !got && c[R.track] >= R.need;
-    return `<div class="kol-or ${got ? 'done' : can ? 'ready' : ''}"><span class="kol-or-t"><b>${R.need} ${KOL_TRACK[R.track]}</b><small>${n}/${R.need}</small></span><span class="chips">${R.give.map(lootChip).join('')}</span>${got ? '<span class="chip kol-or-ok">Alındı</span>' : can ? `<button class="btn green" data-a="collectionClaim" data-id="${R.id}">Ödülü al</button>` : `<span class="chip kol-or-ok">${R.need - n} kaldı</span>`}</div>`; };
+    return `<div class="kol-or ${got ? 'done' : can ? 'ready' : ''}"><span class="kol-or-t"><b>${KOL_AD(R.track, R.need)}</b><small>${n}/${R.need}</small></span><span class="chips">${R.give.map(lootChip).join('')}</span>${got ? '<span class="chip kol-or-ok">Alındı</span>' : can ? `<button class="btn green" data-a="collectionClaim" data-id="${R.id}">Ödülü al</button>` : `<span class="chip kol-or-ok">${R.need - n} kaldı</span>`}</div>`; };
   showModal(`<h2>Koleksiyon ödülleri</h2><div class="in kol-om"><p class="mut">Her ödül bir kez alınır. Sayılar bugüne dek topladığın eşya çeşitlerinden okunur; eşiği önceden geçtiysen ödülün seni bekler. Ödüller güç ya da deneyim vermez.</p>
     <div class="kol-ol">${COLLECTION_REWARDS.map(satir).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div></div>`);
 };
