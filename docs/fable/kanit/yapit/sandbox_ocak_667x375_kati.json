@@ -4,7 +4,7 @@
  "kip": "kati",
  "mobil": true,
  "adim": {
-  "acilis": 3.1,
+  "acilis": 3.3,
   "ortam": {
    "ortam": "yapit",
    "local": true,
@@ -18,8 +18,7 @@
      "bellek": true
     }
    },
-   "sunucuSatiri": "Korant Online Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 93 · 35d0ead+değişik · SHA-256 2b5cb3d9da3a · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 7e8948e · SHA-256 d65894d1bdb9 · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +34,7 @@
      "bellek": true
     }
    },
-   "kayit": 30310
+   "kayit": 30989
   },
   "sw": 0
  },
@@ -95,7 +94,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "894119069a6f38cb1253f4f38a06f33e042f97fe4759a31c7213fe1ff3654208 · 475 dosya · 138.8 MiB",
+   "manifest": "c27ca82417f0f33a1e67c745208d1377a7361d3a0954a9a669a137ad6a378f5b · 474 dosya · 138.7 MiB",
    "depo": "bellek"
   }
  },
@@ -103,7 +102,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 13,
+   "sure_sn": 20.3,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,7 +125,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 33,
+   "sure_sn": 69.1,
    "zafer": false,
    "once": {
     "lvl": 15,
@@ -147,11 +146,11 @@
  "ses": {
   "baskent": {
    "ctx": "running",
-   "scene": "amb.ocak.night,amb.portal,mus.v51.m02_kragmir_baskent",
+   "scene": "amb.ocak.day,amb.portal,mus.v51.m02_kragmir_baskent",
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.mp3",
-     "t": 14.75,
+     "t": 14.84,
      "paused": false
     }
    ],
@@ -159,6 +158,7 @@
     "ui.tap",
     "ui.tap",
     "ui.toast",
+    "ui.tap",
     "anvil.strike",
     "ui.toast",
     "ui.levelup",
@@ -172,12 +172,12 @@
    "akiyor": true
   },
   "savas": {
-   "scene": "amb.battle,mus.v51.m04_acik_dunya_karanlik",
+   "scene": "amb.battle,mus.v51.m05_pve_farm",
    "ctx": "running",
    "media": [
     {
-     "src": "audio/v51/muzik/m04_acik_dunya_karanlik.mp3",
-     "t": 3.63,
+     "src": "audio/v51/muzik/m05_pve_farm.mp3",
+     "t": 2.95,
      "paused": false
     }
    ],
@@ -198,10 +198,10 @@
     "mob.attack",
     "hit.dagger",
     "hero.hit",
-    "bt.wave",
-    "bt.crit",
     "ui.ach",
-    "bt.victory"
+    "bt.victory",
+    "bt.wave",
+    "bt.crit"
    ],
    "sfxDosya": [
     "audio/v51/sfx.mp3"
@@ -212,7 +212,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · 35d0ead+değişik · SHA-256 2b5cb3d9da3a · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 7e8948e · SHA-256 d65894d1bdb9 · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -229,17 +229,17 @@
   "dis": [],
   "http": []
  },
- "kesilen_ses_akisi": 0,
+ "kesilen_ses_akisi": 1,
  "ekran": [
   "ocak_667x375_kati_03_baskent.jpg",
   "ocak_667x375_kati_07_pve_sonuc.jpg"
  ],
  "sunucu": {
-  "istek": 129,
+  "istek": 126,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 104.9,
+ "sure_sn": 159.6,
  "gecti": true
 }
