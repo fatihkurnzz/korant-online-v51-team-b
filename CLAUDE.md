@@ -1,3 +1,5 @@
+> **10.12.2026 — GÜNCEL TEK REFERANS (B16):** Hangi belgenin güncel olduğu ve rol/öncelik sırası [GUNCEL_REFERANS.md](docs/B_KOORDINASYON/GUNCEL_REFERANS.md) dosyasındadır; aşağıdaki eski kayıtlar tarihseldir.
+
 > **08.12.2026 — GÜNCEL FABLE DEVİR GİRİŞİ:** Batu'ya ulaşılamıyor. Tek entegratör olarak devralan Fable önce [FABLE_DEVIR_BASLA.md](docs/B_KOORDINASYON/FABLE_DEVIR_BASLA.md) dosyasını okur. Güncel REV04 §11–16, onaylı harita ve özgün 108 P35 referansı Git üzerinden erişilebilir. Eski aşağıdaki kararlar tarihsel; çelişkide güncel devir kaydı üstündür. Kullanıcı yeni ayrı pilot veya ara onay istemez. Opus sınırlı R28/R29 görevinde kalır.
 
 > **B Ekibi Protokol Notu (V5-FABLE — Fable Tek Yetkili Yönetim, `team-b/integration`):** Fiilî devir sonrasında **Fable tek yetkili ve tek sorumludur**. GPT, Dot, Neon, Opus, Codex, Sonnet veya Gemini dahil hiçbir dış ajanın koordinasyonunu ya da onayını beklemez. Tek başlangıç noktası kök [`FABLE_BASLA.md`](FABLE_BASLA.md) ve yetkili protokol [`docs/B_KOORDINASYON/PROTOKOL.md`](docs/B_KOORDINASYON/PROTOKOL.md) (`V5-FABLE`) belgeleridir.
