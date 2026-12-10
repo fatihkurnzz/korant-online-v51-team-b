@@ -1,6 +1,8 @@
 # KORANT ONLINE V51 — Nihai bağımsız denetim ve teslim planı
 9 Aralık 2026 | Dört danışmanlık görüşü + kullanıcı kararları + kaynak kontrolü
 
+**10.12.2026 güncel kullanıcı kararı:** P7 öncesinde [Fable son geliştirme görevi](V51_FABLE_SON_GELISTIRME_GOREVI_2026-12-10.md) uygulanır. Kullanıcının bu belgede belirtilen ekleme/kaldırma kararları yeni özellik yasağının sınırlı ve açık istisnasıdır. Fable görev ve ödül ayrıntılarını mevcut dengelerle uyumlu belirler; P7–P10 denetim sırası, bağımsızlık ve kabul kuralları değişmez. Önceki durum kayıtları tarihsel kalır.
+
 ## 0. Yürürlük ve amaç
 Bu belge P7–P10 denetim yönetimi, görev dağılımı ve güncel kullanıcı kararları için tek uygulama planıdır. PROTOKOL, REV03, REV04 ve RUBRIK'teki tarihsel çelişkili görev/85 puan/eski performans hükümlerine bu kapsamda üstündür. Onaylanmış teknik ölçüm sözleşmeleri, özgün ürün kuralları, kullanıcı istisnaları ve yetki sınırları korunur. Yeni mekanik, harcama, açık yayın veya başka geliştirici yetkisi vermez. Dört danışmanlık görüşü öneridir; aşağıdaki seçimler mevcut kullanıcı kararlarıyla uyumlu koordinasyon planıdır. Bu dosya bir P8 başlangıcı, test koşusu ya da PASS beyanı değildir.
 
