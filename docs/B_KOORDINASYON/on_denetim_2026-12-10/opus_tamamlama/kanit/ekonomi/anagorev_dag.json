@@ -1,0 +1,523 @@
+{
+ "n": 64,
+ "ileri_bagimlilik": [
+  "m24(b6) ← m28(b7)"
+ ],
+ "seviye_kapisi": [
+  {
+   "id": "m13",
+   "b": 4,
+   "ad": "Meydana Çık",
+   "sv": 12,
+   "go": "meydan",
+   "zorunlu": true
+  },
+  {
+   "id": "m15",
+   "b": 4,
+   "ad": "Oba Ateşi",
+   "sv": 20,
+   "go": "clan",
+   "zorunlu": true
+  },
+  {
+   "id": "m17",
+   "b": 5,
+   "ad": "Meydan Eri",
+   "sv": 12,
+   "go": "meydan",
+   "zorunlu": true
+  },
+  {
+   "id": "m18",
+   "b": 5,
+   "ad": "Şan Divanı",
+   "sv": 25,
+   "go": "hall",
+   "zorunlu": false
+  },
+  {
+   "id": "m19",
+   "b": 5,
+   "ad": "Avcı Seferi",
+   "sv": 25,
+   "go": "dungeons",
+   "zorunlu": false
+  },
+  {
+   "id": "m21",
+   "b": 6,
+   "ad": "Uzmanlık Yolu",
+   "sv": 10,
+   "go": "partyPath",
+   "zorunlu": false
+  },
+  {
+   "id": "m22",
+   "b": 6,
+   "ad": "Mühür Kıran",
+   "sv": 30,
+   "go": "dungeons",
+   "zorunlu": false
+  },
+  {
+   "id": "m31",
+   "b": 8,
+   "ad": "Derinden Gelen Ses",
+   "sv": 25,
+   "go": "dungeons",
+   "zorunlu": false
+  },
+  {
+   "id": "m32",
+   "b": 8,
+   "ad": "Kehanetin Kapısı",
+   "sv": 25,
+   "go": "destan",
+   "zorunlu": false
+  },
+  {
+   "id": "m34",
+   "b": 9,
+   "ad": "Meydanın Tozu",
+   "sv": 12,
+   "go": "meydan",
+   "zorunlu": false
+  },
+  {
+   "id": "m39",
+   "b": 10,
+   "ad": "Mühürlerin Ardı",
+   "sv": 30,
+   "go": "dungeons",
+   "zorunlu": false
+  },
+  {
+   "id": "m43",
+   "b": 11,
+   "ad": "Kızıl Bahar’ın Ardından",
+   "sv": 40,
+   "go": "destan",
+   "zorunlu": false
+  },
+  {
+   "id": "m47",
+   "b": 12,
+   "ad": "Yerin Dibi",
+   "sv": 30,
+   "go": "dungeons",
+   "zorunlu": false
+  },
+  {
+   "id": "m55",
+   "b": 14,
+   "ad": "Meydan Ustası",
+   "sv": 12,
+   "go": "meydan",
+   "zorunlu": false
+  },
+  {
+   "id": "m58",
+   "b": 15,
+   "ad": "Mühür Efendisi",
+   "sv": 30,
+   "go": "dungeons",
+   "zorunlu": false
+  },
+  {
+   "id": "m63",
+   "b": 16,
+   "ad": "Derin Yürüyen",
+   "sv": 30,
+   "go": "dungeons",
+   "zorunlu": false
+  }
+ ],
+ "klan_bagimli": [
+  {
+   "id": "m15",
+   "b": 4,
+   "kendisi": true,
+   "zincirde": []
+  },
+  {
+   "id": "m24",
+   "b": 6,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m25",
+   "b": 7,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m26",
+   "b": 7,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m27",
+   "b": 7,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m28",
+   "b": 7,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m29",
+   "b": 8,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m30",
+   "b": 8,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m31",
+   "b": 8,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m32",
+   "b": 8,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m33",
+   "b": 9,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m34",
+   "b": 9,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m35",
+   "b": 9,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m36",
+   "b": 9,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m37",
+   "b": 10,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m38",
+   "b": 10,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m39",
+   "b": 10,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m40",
+   "b": 10,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m41",
+   "b": 11,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m42",
+   "b": 11,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m43",
+   "b": 11,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m44",
+   "b": 11,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m45",
+   "b": 12,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m46",
+   "b": 12,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m47",
+   "b": 12,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m48",
+   "b": 12,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m49",
+   "b": 13,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m50",
+   "b": 13,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m51",
+   "b": 13,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m52",
+   "b": 13,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m53",
+   "b": 14,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m54",
+   "b": 14,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m55",
+   "b": 14,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m56",
+   "b": 14,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m57",
+   "b": 15,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m58",
+   "b": 15,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m59",
+   "b": 15,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m60",
+   "b": 15,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m61",
+   "b": 16,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m62",
+   "b": 16,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m63",
+   "b": 16,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  },
+  {
+   "id": "m64",
+   "b": 16,
+   "kendisi": false,
+   "zincirde": [
+    "m15"
+   ]
+  }
+ ],
+ "go_dagilim": {
+  "gate": 31,
+  "party": 2,
+  "anvil": 8,
+  "mine": 2,
+  "quests": 2,
+  "meydan": 4,
+  "market": 2,
+  "clan": 1,
+  "hall": 1,
+  "dungeons": 7,
+  "wheel": 1,
+  "partyPath": 1,
+  "destan": 2
+ },
+ "klan_UNLOCK": 20,
+ "ilk_bolum_seviye": [],
+ "unlock_anahtarlari": [
+  "anvil",
+  "mine",
+  "usta",
+  "sweep",
+  "idle",
+  "market",
+  "clan",
+  "arena",
+  "hall",
+  "well",
+  "wheel",
+  "depth",
+  "rift",
+  "seal",
+  "live",
+  "banner",
+  "siege",
+  "trial"
+ ],
+ "ana_gorevde_gecmeyen": [
+  "usta",
+  "sweep",
+  "idle",
+  "arena",
+  "well",
+  "depth",
+  "rift",
+  "seal",
+  "live",
+  "banner",
+  "siege",
+  "trial"
+ ]
+}

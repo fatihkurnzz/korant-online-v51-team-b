@@ -1,0 +1,284 @@
+{
+ "port": "8790",
+ "race": "ocak",
+ "adim": {
+  "giris": false,
+  "olustur": true,
+  "hub": true
+ },
+ "ring_ornek": [
+  "rar.1",
+  "ui.modal",
+  "ui.modalClose"
+ ],
+ "nobet": {
+  "dalgalar": [
+   {
+    "dalga": 1,
+    "played_artis": 1,
+    "son": "[\"ui.toast\",\"ui.levelup\",\"rar.1\",\"ui.modal\",\"ui.modalClose\",\"bt.victory\"]"
+   },
+   {
+    "dalga": 2,
+    "played_artis": 1,
+    "son": "[\"ui.levelup\",\"rar.1\",\"ui.modal\",\"ui.modalClose\",\"bt.victory\",\"bt.victory\"]"
+   },
+   {
+    "dalga": 3,
+    "played_artis": 1,
+    "son": "[\"ui.modal\",\"ui.modalClose\",\"bt.victory\",\"bt.victory\",\"ui.modal\",\"bt.victory\"]"
+   }
+  ],
+  "yalniz_kanca_id0": [
+   0,
+   0
+  ]
+ },
+ "victory_kilit": [
+  {
+   "bekle_sn": 0.5,
+   "ilk_caldirmadan_sn": 1.1,
+   "caldi": 0,
+   "dusen": 1
+  },
+  {
+   "bekle_sn": 3.2,
+   "ilk_caldirmadan_sn": 3.82,
+   "caldi": 0,
+   "dusen": 1
+  },
+  {
+   "bekle_sn": 8,
+   "ilk_caldirmadan_sn": 8.6,
+   "caldi": 0,
+   "dusen": 1
+  },
+  {
+   "bekle_sn": 8.5,
+   "ilk_caldirmadan_sn": 9.1,
+   "caldi": 0,
+   "dusen": 1
+  },
+  {
+   "bekle_sn": 9,
+   "ilk_caldirmadan_sn": 9.6,
+   "caldi": 0,
+   "dusen": 1
+  },
+  {
+   "bekle_sn": 9.5,
+   "ilk_caldirmadan_sn": 10.15,
+   "caldi": 1,
+   "dusen": 0
+  },
+  {
+   "bekle_sn": 10,
+   "ilk_caldirmadan_sn": 10.61,
+   "caldi": 1,
+   "dusen": 0
+  },
+  {
+   "bekle_sn": 11,
+   "ilk_caldirmadan_sn": 11.6,
+   "caldi": 1,
+   "dusen": 0
+  }
+ ],
+ "baskin": {
+  "baskin_win_false": [
+   "bt.defeat"
+  ],
+  "baskin_win_yok": [
+   "bt.defeat"
+  ],
+  "clanboss": [
+   "ui.reward"
+  ],
+  "stage_win": [
+   "bt.victory"
+  ]
+ },
+ "eylem_sesi": {
+  "kesif.start": [],
+  "kesif.claim": [],
+  "kesif.cancel": [],
+  "quick.run": [],
+  "quick.skip": [],
+  "fish.cast": [],
+  "fish.reel": [],
+  "fish.sell": [],
+  "monthly.claim": [],
+  "monthly.bonus": [],
+  "weekly.claim": [
+   "ui.quest"
+  ],
+  "weekly.bonus": [
+   "ui.chest"
+  ],
+  "mq.claim": [],
+  "han.drink": [],
+  "ahir.feed": [],
+  "ahir.unlock": [],
+  "destan.solve": [],
+  "cal.claim": [
+   "ui.reward"
+  ],
+  "zafer.claim": [],
+  "online.claim": [],
+  "rank.claim": [],
+  "mine.collect": [
+   "ui.coins"
+  ],
+  "anvil.reforge": [
+   "anvil.ok"
+  ],
+  "anvil.craft": [
+   "anvil.strike"
+  ],
+  "karaborsa.buy": [],
+  "shop.buy": [
+   "ui.coins"
+  ],
+  "market.buy": [
+   "ui.coins"
+  ],
+  "market.sell": [
+   "ui.stamp"
+  ],
+  "nobet.claim": [],
+  "promo.redeem": [],
+  "quest.claim": [
+   "ui.quest"
+  ],
+  "quest.bonus": [
+   "ui.chest"
+  ],
+  "daily.gift": [
+   "ui.reward"
+  ],
+  "wheel.spin": [
+   "ui.chest"
+  ],
+  "item.equip": [
+   "ui.equip"
+  ],
+  "item.sell": [
+   "ui.coins"
+  ],
+  "npc.buy": [],
+  "npc.pot": [],
+  "mail.claim": [
+   "ui.reward"
+  ]
+ },
+ "ayar_ses": {
+  "dugmeler": [
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "bus": ""
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "bus": ""
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "bus": ""
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "bus": ""
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "bus": ""
+   }
+  ],
+  "sonuc": [
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "k": "{\"a\":\"ayTest\",\"b\":\"ui\"}",
+    "played": 2,
+    "son": "[\"ui.toggle\",\"ui.tap\"]",
+    "medya_calan": 0
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "k": "{\"a\":\"ayTest\",\"b\":\"battle\"}",
+    "played": 2,
+    "son": "[\"hit.sword\",\"ui.tap\"]",
+    "medya_calan": 0
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "k": "{\"a\":\"ayTest\",\"b\":\"amb\"}",
+    "played": 2,
+    "son": "[\"amb.chime\",\"ui.tap\"]",
+    "medya_calan": 0
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "k": "{\"a\":\"ayTest\",\"b\":\"music\"}",
+    "played": 1,
+    "son": "[\"ui.tap\",\"ui.tap\"]",
+    "medya_calan": 0
+   },
+   {
+    "t": "Dene",
+    "a": "ayTest",
+    "k": "{\"a\":\"ayTest\",\"b\":\"voice\"}",
+    "played": 1,
+    "son": "[\"ui.tap\",\"ui.tap\"]",
+    "medya_calan": 0
+   }
+  ],
+  "sekme": "Ayarlar"
+ },
+ "sw": {
+  "kayit": true
+ },
+ "sw2": {
+  "kontrol": true,
+  "r1": {
+   "st": 200,
+   "cr": null,
+   "n": 535492
+  },
+  "onbellek": {
+   "dd-dev": [
+    "audio/intro.ogg",
+    "audio/v51/amb/amb_elentha_gunduz.ogg",
+    "audio/v51/muzik/m01_elentha_baskent.ogg",
+    "audio/v51/amb/amb_kragmir_gunduz.ogg",
+    "audio/v51/muzik/m02_kragmir_baskent.ogg",
+    "audio/v51/sfx.ogg",
+    "audio/kizil-goz.ogg",
+    "audio/v51/muzik/s03_seviye_atlama.ogg",
+    "audio/v51/muzik/s01_zafer.ogg",
+    "audio/v51/amb/amb_acik_dunya_kesif.ogg",
+    "http://127.0.0.1:8790/js/audio.js",
+    "audio/v51/amb/amb_elentha_gece.ogg"
+   ]
+  },
+  "r2": {
+   "st": 200,
+   "n": 535492
+  },
+  "r3_tam_sonra_range": {
+   "st": 206,
+   "cr": "bytes 0-99/535492",
+   "n": 100
+  },
+  "onbellek2": 12
+ },
+ "err": []
+}

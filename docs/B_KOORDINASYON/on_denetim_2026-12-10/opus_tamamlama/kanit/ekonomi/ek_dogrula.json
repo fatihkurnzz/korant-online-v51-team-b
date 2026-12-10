@@ -1,0 +1,260 @@
+{
+ "ECON02_pickGrade": {
+  "kusanilmamis": 4,
+  "tur_arti": [
+   "weapon:w:sword:2:+1",
+   "armor:a:warrior:2:helm:+1",
+   "armor:a:warrior:2:boots:+1",
+   "jewel:j:ring:2:+0"
+  ],
+  "g0_secilen": 1,
+  "g1_secilen": 1,
+  "dogru_suzgec_g1": 4
+ },
+ "ECON06_ayni_arti": [
+  {
+   "b": "u:garp",
+   "tip": "staff",
+   "p7": {
+    "atk": 121,
+    "int": 22,
+    "bolt": 40,
+    "rBolt": 0.32,
+    "hpPct": 0.109,
+    "ccRes": 0.0528,
+    "defPct": 0.1321
+   },
+   "p1": {
+    "atk": 99,
+    "int": 12,
+    "bolt": 15,
+    "rBolt": 0.22,
+    "hpPct": 0.053,
+    "ccRes": 0.0528,
+    "defPct": 0.0719
+   },
+   "p1_su": {
+    "atk": 158,
+    "int": 12,
+    "bolt": 15,
+    "rBolt": 0.22,
+    "hpPct": 0.053,
+    "ccRes": 0.0528,
+    "defPct": 0.0719
+   },
+   "p7_su": {
+    "atk": 194,
+    "int": 22,
+    "bolt": 40,
+    "rBolt": 0.32,
+    "hpPct": 0.109,
+    "ccRes": 0.0528,
+    "defPct": 0.1321
+   }
+  },
+  {
+   "b": "u:ilkkivilcim",
+   "tip": "staff",
+   "p7": {
+    "mag": 152,
+    "crit": 0.0785,
+    "acc": 0.0401,
+    "defPct": 0.075
+   },
+   "p1": {
+    "mag": 102,
+    "crit": 0.0535,
+    "acc": 0.0401,
+    "defPct": 0.0356
+   },
+   "p1_su": {
+    "mag": 163,
+    "crit": 0.0535,
+    "acc": 0.0401,
+    "defPct": 0.0356
+   },
+   "p7_su": {
+    "mag": 243,
+    "crit": 0.0785,
+    "acc": 0.0401,
+    "defPct": 0.075
+   }
+  },
+  {
+   "b": "u:korasa",
+   "tip": "staff",
+   "p7": {
+    "mag": 114,
+    "elx": 109,
+    "pen": 0.048,
+    "rFire": 0.06,
+    "defPct": 0.0483,
+    "critDmg": 0.1481,
+    "spd": 7
+   },
+   "p1": {
+    "mag": 76,
+    "elx": 73,
+    "pen": 0.048,
+    "rFire": 0.06,
+    "defPct": 0.0483,
+    "critDmg": 0.0763,
+    "spd": 4
+   },
+   "p1_su": {
+    "mag": 122,
+    "elx": 117,
+    "pen": 0.048,
+    "rFire": 0.06,
+    "defPct": 0.0483,
+    "critDmg": 0.0763,
+    "spd": 4
+   },
+   "p7_su": {
+    "mag": 182,
+    "elx": 174,
+    "pen": 0.048,
+    "rFire": 0.06,
+    "defPct": 0.0483,
+    "critDmg": 0.1481,
+    "spd": 7
+   }
+  },
+  {
+   "b": "u:kamdegnegi",
+   "tip": "staff",
+   "p7": {
+    "mag": 145,
+    "elx": 141,
+    "pen": 0.072,
+    "rBolt": 0.06,
+    "hpPct": 0.0593,
+    "defPct": 0.1135,
+    "spd": 9
+   },
+   "p1": {
+    "mag": 98,
+    "elx": 94,
+    "pen": 0.072,
+    "rBolt": 0.06,
+    "hpPct": 0.0593,
+    "defPct": 0.0503,
+    "spd": 4
+   },
+   "p1_su": {
+    "mag": 156,
+    "elx": 151,
+    "pen": 0.072,
+    "rBolt": 0.06,
+    "hpPct": 0.0593,
+    "defPct": 0.0503,
+    "spd": 4
+   },
+   "p7_su": {
+    "mag": 233,
+    "elx": 225,
+    "pen": 0.072,
+    "rBolt": 0.06,
+    "hpPct": 0.0593,
+    "defPct": 0.1135,
+    "spd": 9
+   }
+  },
+  {
+   "b": "u:kuldilimi",
+   "tip": "sword",
+   "p7": {
+    "atk": 92,
+    "pen": 0.04,
+    "rFire": 0.04,
+    "crit": 0.0333,
+    "defPct": 0.1013,
+    "ccRes": 0.0949
+   },
+   "p1": {
+    "atk": 61,
+    "pen": 0.04,
+    "rFire": 0.04,
+    "crit": 0.0333,
+    "defPct": 0.0509,
+    "ccRes": 0.0551
+   },
+   "p1_su": {
+    "atk": 98,
+    "pen": 0.04,
+    "rFire": 0.04,
+    "crit": 0.0333,
+    "defPct": 0.0509,
+    "ccRes": 0.0551
+   },
+   "p7_su": {
+    "atk": 147,
+    "pen": 0.04,
+    "rFire": 0.04,
+    "crit": 0.0333,
+    "defPct": 0.1013,
+    "ccRes": 0.0949
+   }
+  },
+  {
+   "b": "u:gecitbekcisi",
+   "tip": "sword",
+   "p7": {
+    "atk": 100,
+    "pen": 0.04,
+    "rSword": 0.05,
+    "spd": 6,
+    "acc": 0.0434,
+    "critDmg": 0.1458
+   },
+   "p1": {
+    "atk": 67,
+    "pen": 0.04,
+    "rSword": 0.05,
+    "spd": 3,
+    "acc": 0.0434,
+    "critDmg": 0.0751
+   },
+   "p1_su": {
+    "atk": 107,
+    "pen": 0.04,
+    "rSword": 0.05,
+    "spd": 3,
+    "acc": 0.0434,
+    "critDmg": 0.0751
+   },
+   "p7_su": {
+    "atk": 159,
+    "pen": 0.04,
+    "rSword": 0.05,
+    "spd": 6,
+    "acc": 0.0434,
+    "critDmg": 0.1458
+   }
+  }
+ ],
+ "COMB01_hiz": [
+  {
+   "st": "1-1",
+   "v": 93,
+   "ayni_ozet": true,
+   "ayni_hamle": true,
+   "tur": [
+    23,
+    23
+   ]
+  },
+  {
+   "st": "1-1",
+   "hata": "battle-too-fast"
+  },
+  {
+   "st": "1-2",
+   "hata": "stage-locked"
+  },
+  {
+   "st": "1-3",
+   "hata": "stage-locked"
+  }
+ ]
+}

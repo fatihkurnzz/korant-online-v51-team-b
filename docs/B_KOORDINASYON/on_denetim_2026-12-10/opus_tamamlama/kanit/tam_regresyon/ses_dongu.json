@@ -1,0 +1,570 @@
+{
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+ "canPlay": {
+  "opus": "probably",
+  "aac": "probably"
+ },
+ "coz": {
+  "amb/amb_acik_dunya_kesif.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.03619,
+   "yerel_p99": 0.00881,
+   "yumusak_sicrama": 0.00453,
+   "loopStart": 0.04
+  },
+  "amb/amb_acik_dunya_kesif.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02105,
+   "yerel_p99": 0.00892,
+   "yumusak_sicrama": 0.0041,
+   "loopStart": 0.04
+  },
+  "amb/amb_ahir.ogg": {
+   "n": 1377600,
+   "ch": 2,
+   "sure": 28.7,
+   "dikis_sicrama": 0.03566,
+   "yerel_p99": 0.00736,
+   "yumusak_sicrama": 0.00091,
+   "loopStart": 0.04
+  },
+  "amb/amb_ahir.m4a": {
+   "n": 1377600,
+   "ch": 2,
+   "sure": 28.7,
+   "dikis_sicrama": 0.04006,
+   "yerel_p99": 0.00769,
+   "yumusak_sicrama": 0.00089,
+   "loopStart": 0.04
+  },
+  "amb/amb_balikcilik.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.04569,
+   "yerel_p99": 0.01327,
+   "yumusak_sicrama": 0.00997,
+   "loopStart": 0.04
+  },
+  "amb/amb_balikcilik.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.01464,
+   "yerel_p99": 0.01395,
+   "yumusak_sicrama": 0.00814,
+   "loopStart": 0.04
+  },
+  "amb/amb_elentha_gece.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.01561,
+   "yerel_p99": 0.00846,
+   "yumusak_sicrama": 0.00364,
+   "loopStart": 0.04
+  },
+  "amb/amb_elentha_gece.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.0148,
+   "yerel_p99": 0.00859,
+   "yumusak_sicrama": 0.00453,
+   "loopStart": 0.04
+  },
+  "amb/amb_elentha_gunduz.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02437,
+   "yerel_p99": 0.00807,
+   "yumusak_sicrama": 0.00202,
+   "loopStart": 0.04
+  },
+  "amb/amb_elentha_gunduz.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.0066,
+   "yerel_p99": 0.00781,
+   "yumusak_sicrama": 0.00266,
+   "loopStart": 0.04
+  },
+  "amb/amb_han.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.0783,
+   "yerel_p99": 0.0021,
+   "yumusak_sicrama": 0.00025,
+   "loopStart": 0.04
+  },
+  "amb/amb_han.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.01139,
+   "yerel_p99": 0.00264,
+   "yumusak_sicrama": 0.00016,
+   "loopStart": 0.04
+  },
+  "amb/amb_hava_ruzgar.ogg": {
+   "n": 1377600,
+   "ch": 2,
+   "sure": 28.7,
+   "dikis_sicrama": 0.0158,
+   "yerel_p99": 0.00642,
+   "yumusak_sicrama": 0.00338,
+   "loopStart": 0.04
+  },
+  "amb/amb_hava_ruzgar.m4a": {
+   "n": 1377600,
+   "ch": 2,
+   "sure": 28.7,
+   "dikis_sicrama": 0.04028,
+   "yerel_p99": 0.00604,
+   "yumusak_sicrama": 0.00281,
+   "loopStart": 0.04
+  },
+  "amb/amb_hava_sis.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.06332,
+   "yerel_p99": 0.0019,
+   "yumusak_sicrama": 0.00148,
+   "loopStart": 0.04
+  },
+  "amb/amb_hava_sis.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.06759,
+   "yerel_p99": 0.00339,
+   "yumusak_sicrama": 0.0013,
+   "loopStart": 0.04
+  },
+  "amb/amb_hava_yagmur.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.0308,
+   "yerel_p99": 0.03191,
+   "yumusak_sicrama": 0.00577,
+   "loopStart": 0.04
+  },
+  "amb/amb_hava_yagmur.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.04867,
+   "yerel_p99": 0.03371,
+   "yumusak_sicrama": 0.00448,
+   "loopStart": 0.04
+  },
+  "amb/amb_karaborsa.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.04084,
+   "yerel_p99": 0.00312,
+   "yumusak_sicrama": 0.00129,
+   "loopStart": 0.04
+  },
+  "amb/amb_karaborsa.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.03239,
+   "yerel_p99": 0.00407,
+   "yumusak_sicrama": 0.00114,
+   "loopStart": 0.04
+  },
+  "amb/amb_klan_karargahi.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.00514,
+   "yerel_p99": 0.00203,
+   "yumusak_sicrama": 0.0012,
+   "loopStart": 0.04
+  },
+  "amb/amb_klan_karargahi.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.04569,
+   "yerel_p99": 0.00248,
+   "yumusak_sicrama": 0.00111,
+   "loopStart": 0.04
+  },
+  "amb/amb_kragmir_gece.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.01269,
+   "yerel_p99": 0.0028,
+   "yumusak_sicrama": 0.00114,
+   "loopStart": 0.04
+  },
+  "amb/amb_kragmir_gece.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.0304,
+   "yerel_p99": 0.00355,
+   "yumusak_sicrama": 0.00131,
+   "loopStart": 0.04
+  },
+  "amb/amb_kragmir_gunduz.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02719,
+   "yerel_p99": 0.00415,
+   "yumusak_sicrama": 0.00222,
+   "loopStart": 0.04
+  },
+  "amb/amb_kragmir_gunduz.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.00674,
+   "yerel_p99": 0.00424,
+   "yumusak_sicrama": 0.00197,
+   "loopStart": 0.04
+  },
+  "amb/amb_maden.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02991,
+   "yerel_p99": 0.0012,
+   "yumusak_sicrama": 0.00034,
+   "loopStart": 0.04
+  },
+  "amb/amb_maden.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02155,
+   "yerel_p99": 0.00138,
+   "yumusak_sicrama": 0.00044,
+   "loopStart": 0.04
+  },
+  "amb/amb_ors.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.05365,
+   "yerel_p99": 0.01924,
+   "yumusak_sicrama": 0.00639,
+   "loopStart": 0.04
+  },
+  "amb/amb_ors.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02211,
+   "yerel_p99": 0.01912,
+   "yumusak_sicrama": 0.0128,
+   "loopStart": 0.04
+  },
+  "amb/amb_taht_salonu.ogg": {
+   "n": 1214400,
+   "ch": 2,
+   "sure": 25.3,
+   "dikis_sicrama": 0.03124,
+   "yerel_p99": 0.0025,
+   "yumusak_sicrama": 0.00071,
+   "loopStart": 0.04
+  },
+  "amb/amb_taht_salonu.m4a": {
+   "n": 1214400,
+   "ch": 2,
+   "sure": 25.3,
+   "dikis_sicrama": 0.0279,
+   "yerel_p99": 0.00304,
+   "yumusak_sicrama": 0.00045,
+   "loopStart": 0.04
+  },
+  "amb/amb_yemin_pazari.ogg": {
+   "n": 1372800,
+   "ch": 2,
+   "sure": 28.6,
+   "dikis_sicrama": 0.01302,
+   "yerel_p99": 0.00867,
+   "yumusak_sicrama": 0.00277,
+   "loopStart": 0.04
+  },
+  "amb/amb_yemin_pazari.m4a": {
+   "n": 1372800,
+   "ch": 2,
+   "sure": 28.6,
+   "dikis_sicrama": 0.06797,
+   "yerel_p99": 0.00888,
+   "yumusak_sicrama": 0.00263,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zkule.ogg": {
+   "n": 1214400,
+   "ch": 2,
+   "sure": 25.3,
+   "dikis_sicrama": 0.01747,
+   "yerel_p99": 0.00451,
+   "yumusak_sicrama": 0.00319,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zkule.m4a": {
+   "n": 1214400,
+   "ch": 2,
+   "sure": 25.3,
+   "dikis_sicrama": 0.02542,
+   "yerel_p99": 0.00476,
+   "yumusak_sicrama": 0.00331,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zkuyu.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.03613,
+   "yerel_p99": 0.001,
+   "yumusak_sicrama": 0.00066,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zkuyu.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.03442,
+   "yerel_p99": 0.00118,
+   "yumusak_sicrama": 0.00074,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zmuhur.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.04231,
+   "yerel_p99": 0.00287,
+   "yumusak_sicrama": 0.00119,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zmuhur.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.03898,
+   "yerel_p99": 0.00503,
+   "yumusak_sicrama": 0.00139,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zocak.ogg": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.02148,
+   "yerel_p99": 0.00151,
+   "yumusak_sicrama": 0.00003,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zocak.m4a": {
+   "n": 1536000,
+   "ch": 2,
+   "sure": 32,
+   "dikis_sicrama": 0.01286,
+   "yerel_p99": 0.00213,
+   "yumusak_sicrama": 0.00002,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zyarik.ogg": {
+   "n": 1377600,
+   "ch": 2,
+   "sure": 28.7,
+   "dikis_sicrama": 0.05572,
+   "yerel_p99": 0.0079,
+   "yumusak_sicrama": 0.00369,
+   "loopStart": 0.04
+  },
+  "amb/amb_zindan_zyarik.m4a": {
+   "n": 1377600,
+   "ch": 2,
+   "sure": 28.7,
+   "dikis_sicrama": 0.00568,
+   "yerel_p99": 0.00788,
+   "yumusak_sicrama": 0.00515,
+   "loopStart": 0.04
+  },
+  "muzik/s01_zafer.ogg": {
+   "n": 456000,
+   "ch": 2,
+   "sure": 9.5,
+   "dikis_sicrama": 0.00004,
+   "yerel_p99": 0.00034
+  },
+  "muzik/s01_zafer.m4a": {
+   "n": 456672,
+   "ch": 2,
+   "sure": 9.514,
+   "dikis_sicrama": 0.00004,
+   "yerel_p99": 0.00019
+  },
+  "muzik/s02_yenilgi.ogg": {
+   "n": 456000,
+   "ch": 2,
+   "sure": 9.5,
+   "dikis_sicrama": 0.00002,
+   "yerel_p99": 0.00053
+  },
+  "muzik/s02_yenilgi.m4a": {
+   "n": 456672,
+   "ch": 2,
+   "sure": 9.514,
+   "dikis_sicrama": 0.00004,
+   "yerel_p99": 0.00036
+  },
+  "muzik/s03_seviye_atlama.ogg": {
+   "n": 456000,
+   "ch": 2,
+   "sure": 9.5,
+   "dikis_sicrama": 0.00006,
+   "yerel_p99": 0.00017
+  },
+  "muzik/s03_seviye_atlama.m4a": {
+   "n": 456672,
+   "ch": 2,
+   "sure": 9.514,
+   "dikis_sicrama": 0.00006,
+   "yerel_p99": 0.00013
+  },
+  "muzik/s04_cagri_borusu.ogg": {
+   "n": 432000,
+   "ch": 2,
+   "sure": 9,
+   "dikis_sicrama": 0.00004,
+   "yerel_p99": 0.00062
+  },
+  "muzik/s04_cagri_borusu.m4a": {
+   "n": 432096,
+   "ch": 2,
+   "sure": 9.002,
+   "dikis_sicrama": 0.00033,
+   "yerel_p99": 0.00056
+  },
+  "sfx.ogg": {
+   "n": 2592959,
+   "ch": 2,
+   "sure": 54.02,
+   "dikis_sicrama": 0,
+   "yerel_p99": 0
+  },
+  "sfx.m4a": {
+   "n": 2592959,
+   "ch": 2,
+   "sure": 54.02,
+   "dikis_sicrama": 0,
+   "yerel_p99": 0
+  },
+  "npc-elentha.ogg": {
+   "n": 2724417,
+   "ch": 1,
+   "sure": 56.7587,
+   "dikis_sicrama": 0,
+   "yerel_p99": 0
+  },
+  "npc-elentha.m4a": {
+   "n": 2724417,
+   "ch": 1,
+   "sure": 56.7587,
+   "dikis_sicrama": 0,
+   "yerel_p99": 0
+  },
+  "npc-kragmir.ogg": {
+   "n": 2240946,
+   "ch": 1,
+   "sure": 46.6864,
+   "dikis_sicrama": 0,
+   "yerel_p99": 0
+  },
+  "npc-kragmir.m4a": {
+   "n": 2240928,
+   "ch": 1,
+   "sure": 46.686,
+   "dikis_sicrama": 0,
+   "yerel_p99": 0
+  }
+ },
+ "akis": {
+  "m01_elentha_baskent.ogg": {
+   "sure": 134.406,
+   "kayit_ornek": 143360,
+   "ilk_ses": 0,
+   "en_uzun_sessiz_ms": 9.2,
+   "sessiz_konum_sn": 1.194,
+   "donus_gercek_sn": 1.2001999999999535
+  },
+  "m01_elentha_baskent.m4a": {
+   "sure": 134.4,
+   "kayit_ornek": 143360,
+   "ilk_ses": 384,
+   "en_uzun_sessiz_ms": 12.2,
+   "sessiz_konum_sn": 1.208,
+   "donus_gercek_sn": 1.2101999999999535
+  },
+  "m02_kragmir_baskent.ogg": {
+   "sure": 136.207,
+   "kayit_ornek": 144384,
+   "ilk_ses": 512,
+   "en_uzun_sessiz_ms": 9.2,
+   "sessiz_konum_sn": 1.204,
+   "donus_gercek_sn": 1.2101999999999535
+  },
+  "m02_kragmir_baskent.m4a": {
+   "sure": 136.2,
+   "kayit_ornek": 143360,
+   "ilk_ses": 386,
+   "en_uzun_sessiz_ms": 12,
+   "sessiz_konum_sn": 1.208,
+   "donus_gercek_sn": 1.2003999999999069
+  },
+  "m03_acik_dunya_kesif.ogg": {
+   "sure": 131.156,
+   "kayit_ornek": 143360,
+   "ilk_ses": 384,
+   "en_uzun_sessiz_ms": 9.2,
+   "sessiz_konum_sn": 1.202,
+   "donus_gercek_sn": 1.2013000000000467
+  },
+  "m03_acik_dunya_kesif.m4a": {
+   "sure": 131.157,
+   "kayit_ornek": 143360,
+   "ilk_ses": 0,
+   "en_uzun_sessiz_ms": 12.1,
+   "sessiz_konum_sn": 1.2,
+   "donus_gercek_sn": 1.2000999999998603
+  },
+  "m04_acik_dunya_karanlik.ogg": {
+   "sure": 133.806,
+   "kayit_ornek": 143360,
+   "ilk_ses": 0,
+   "en_uzun_sessiz_ms": 6.5,
+   "sessiz_konum_sn": 1.194,
+   "donus_gercek_sn": 1.2001000000000932
+  },
+  "m04_acik_dunya_karanlik.m4a": {
+   "sure": 133.802,
+   "kayit_ornek": 143360,
+   "ilk_ses": 0,
+   "en_uzun_sessiz_ms": 20,
+   "sessiz_konum_sn": 1.2,
+   "donus_gercek_sn": 1.211
+  }
+ },
+ "err": []
+}

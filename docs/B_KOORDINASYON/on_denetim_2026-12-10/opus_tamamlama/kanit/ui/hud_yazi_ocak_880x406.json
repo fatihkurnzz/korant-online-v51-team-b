@@ -1,0 +1,100 @@
+{
+ "race": "ocak",
+ "port": "8790",
+ "acilis_gorsel": [
+  "6eb162f6-0bb8-4018-b970-fa62e43ad726",
+  "img/korant-acilis.jpg",
+  "js/pk-giris-fb0cfbb282.js"
+ ],
+ "acilis_metin": "HAZIR\n%100\nSavaş hızını 1x ile 3x arasında ayarlayabilirsin.",
+ "olzdice": {
+  "w": 32,
+  "h": 32
+ },
+ "olustur_gorsel": [],
+ "hub_acilir_pencere": null,
+ "hud_yazi": {
+  "toplam": 40,
+  "alti11": 37,
+  "alti9": 17,
+  "en_kucuk": [
+   {
+    "t": "DENEME SÜRÜMÜ",
+    "px": 6.2,
+    "cls": "k11t k11-denemet"
+   },
+   {
+    "t": "4:46",
+    "px": 7.6,
+    "cls": "k11t k11-suret"
+   },
+   {
+    "t": "30",
+    "px": 7.6,
+    "cls": "k11t k11-yakutt"
+   },
+   {
+    "t": "160/120",
+    "px": 7.7,
+    "cls": "s2-enr"
+   },
+   {
+    "t": "1.500",
+    "px": 8,
+    "cls": "k11t k11-akcet"
+   },
+   {
+    "t": "İksir ve Parşömen",
+    "px": 8.1,
+    "cls": "s2n"
+   },
+   {
+    "t": "Işınlanma Kapısı",
+    "px": 8.1,
+    "cls": "s2n"
+   },
+   {
+    "t": "Ansiklopedi",
+    "px": 8.1,
+    "cls": "k11t k11-navt k11-navt-ansiklo"
+   },
+   {
+    "t": "3",
+    "px": 8.2,
+    "cls": "k11t k11-lv"
+   },
+   {
+    "t": "PREMIUM",
+    "px": 8.2,
+    "cls": "k11t k11-prem t0"
+   },
+   {
+    "t": "Ahır",
+    "px": 8.4,
+    "cls": "s2n"
+   },
+   {
+    "t": "Taş Yemini",
+    "px": 8.7,
+    "cls": "s2n"
+   },
+   {
+    "t": "Zafer Anıtı",
+    "px": 8.7,
+    "cls": "s2n"
+   },
+   {
+    "t": "Han",
+    "px": 8.8,
+    "cls": "s2n"
+   },
+   {
+    "t": "Karaborsa",
+    "px": 8.8,
+    "cls": "s2n"
+   }
+  ]
+ },
+ "err": [],
+ "d404": []
+}

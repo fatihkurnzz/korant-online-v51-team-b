@@ -1,0 +1,16 @@
+sancak TAM [93.87, 93.86, 93.86] min 93.86 ≥90
+sancak top_left_player [85.37, 85.44, 85.45] min 85.37 ALTINDA
+sancak top_right_resources [96.24, 96.24, 96.19] min 96.19 ≥90
+sancak center_capital_and_labels [94.14, 94.18, 94.17] min 94.14 ≥90
+sancak bottom_chat [91.01, 91.01, 90.93] min 90.93 ≥90
+sancak bottom_6_nav [90.59, 90.44, 90.59] min 90.44 ≥90
+sancak bottom_savas_trial [94.81, 94.82, 94.82] min 94.81 ≥90
+sancak left_rail [96.51, 96.3, 96.55] min 96.3 ≥90
+ocak TAM [94.25, 94.21, 94.21] min 94.21 ≥90
+ocak top_left_player [87.65, 87.65, 87.65] min 87.65 ALTINDA
+ocak top_right_resources [97.05, 97.05, 97.05] min 97.05 ≥90
+ocak center_capital_and_labels [94.78, 94.73, 94.7] min 94.7 ≥90
+ocak bottom_chat [90.44, 90.44, 90.44] min 90.44 ≥90
+ocak bottom_6_nav [90.64, 90.66, 90.66] min 90.64 ≥90
+ocak bottom_savas_trial [93.44, 93.35, 93.45] min 93.35 ≥90
+ocak left_rail [94.84, 94.53, 94.79] min 94.53 ≥90

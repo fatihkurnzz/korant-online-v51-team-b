@@ -1,0 +1,633 @@
+{
+ "aday": "ca04312",
+ "zaman": "2026-12-10T08:29:44.156Z",
+ "ECON01": [
+  {
+   "lvl": 50,
+   "f": "ocak",
+   "bots": true,
+   "slot": 72,
+   "sandik": {
+    "blue": 0,
+    "green": 0,
+    "yok": 72
+   },
+   "savas": 576,
+   "net": {
+    "akce": -7031826,
+    "yakut": 0,
+    "kor": 0,
+    "muhur": 0,
+    "tas": [
+     0,
+     0,
+     0
+    ]
+   },
+   "hata": {
+    "claim:no-chest": 72
+   },
+   "ilk5": [
+    {
+     "s": 0,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 1,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 2,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 3,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 4,
+     "sav": 8,
+     "kaz": 7,
+     "sandik": null
+    }
+   ]
+  },
+  {
+   "lvl": 65,
+   "f": "sancak",
+   "bots": true,
+   "slot": 72,
+   "sandik": {
+    "blue": 0,
+    "green": 0,
+    "yok": 72
+   },
+   "savas": 576,
+   "net": {
+    "akce": -6967152,
+    "yakut": 0,
+    "kor": 0,
+    "muhur": 0,
+    "tas": [
+     0,
+     0,
+     0
+    ]
+   },
+   "hata": {
+    "claim:no-chest": 72
+   },
+   "ilk5": [
+    {
+     "s": 0,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 1,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 2,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 3,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 4,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    }
+   ]
+  },
+  {
+   "lvl": 65,
+   "f": "ocak",
+   "bots": false,
+   "slot": 72,
+   "sandik": {
+    "blue": 0,
+    "green": 0,
+    "yok": 72
+   },
+   "savas": 576,
+   "net": {
+    "akce": -7002720,
+    "yakut": 0,
+    "kor": 0,
+    "muhur": 0,
+    "tas": [
+     0,
+     0,
+     0
+    ]
+   },
+   "hata": {
+    "claim:no-chest": 72
+   },
+   "ilk5": [
+    {
+     "s": 0,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 1,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 2,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 3,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    },
+    {
+     "s": 4,
+     "sav": 8,
+     "kaz": 8,
+     "sandik": null
+    }
+   ]
+  }
+ ],
+ "ECON01_kural": {
+  "fee": 100000,
+  "every_dk": 20,
+  "chests": {
+   "blue": {
+    "name": "Mavi Sandık",
+    "give": [
+     {
+      "t": "akce",
+      "n": 60000
+     },
+     {
+      "t": "yakut",
+      "n": 40
+     },
+     {
+      "t": "stone",
+      "g": 2,
+      "n": 2
+     },
+     {
+      "t": "ember",
+      "n": 3
+     },
+     {
+      "t": "seal",
+      "n": 1
+     }
+    ]
+   },
+   "green": {
+    "name": "Yeşil Sandık",
+    "give": [
+     {
+      "t": "akce",
+      "n": 30000
+     },
+     {
+      "t": "yakut",
+      "n": 15
+     },
+     {
+      "t": "stone",
+      "g": 1,
+      "n": 3
+     },
+     {
+      "t": "ember",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "ECON03": [
+  {
+   "lvl": 1,
+   "hata": null,
+   "fark": {
+    "xp_veya_seviye": "1/0 → 3/170",
+    "akce": 240,
+    "tas": [
+     3,
+     0,
+     0
+    ],
+    "toz": 5,
+    "ore": 6
+   }
+  },
+  {
+   "lvl": 60,
+   "hata": null,
+   "fark": {
+    "xp_veya_seviye": "60/0 → 60/7440",
+    "akce": 4200,
+    "tas": [
+     3,
+     0,
+     0
+    ],
+    "toz": 34,
+    "ore": 26
+   }
+  }
+ ],
+ "CLEAN_uclar": {
+  "idle.collect": "RED removed",
+  "farm.start": "RED removed",
+  "farm.collect": "RED removed",
+  "ad.claim": "RED ads-off",
+  "mastery.up": "RED removed",
+  "ofc.claim": "KABUL {\"loot\":[{\"t\":\"akce\",\"n\":2440},{\"t\":\"stone\",\"g\":0,\"n\":3},{\"t\":\"dust\",\"n\":19},{\"t\":\"ore\",\"n\":16}],\"xp\":3840,\"ratio\":1}"
+ },
+ "ECON04": {
+  "BOT_MARKET": {
+   "sellLo": 0.7,
+   "sellSpan": 0.9,
+   "buyHi": 0.7
+  },
+  "tur": [
+   {
+    "lvl": 20,
+    "raf": "a:warrior:boots",
+    "nt": false,
+    "npc_fiyat": 115,
+    "fair": 180,
+    "liste": 125,
+    "bant": {
+     "min": 90,
+     "max": 540
+    },
+    "satildi": true,
+    "net_akce": 3,
+    "oran": 0.0261
+   },
+   {
+    "lvl": 20,
+    "raf": "a:rogue:gloves",
+    "nt": false,
+    "npc_fiyat": 115,
+    "fair": 180,
+    "liste": 125,
+    "bant": {
+     "min": 90,
+     "max": 540
+    },
+    "satildi": true,
+    "net_akce": 3,
+    "oran": 0.0261
+   },
+   {
+    "lvl": 20,
+    "raf": "a:rogue:boots",
+    "nt": false,
+    "npc_fiyat": 115,
+    "fair": 180,
+    "liste": 125,
+    "bant": {
+     "min": 90,
+     "max": 540
+    },
+    "satildi": true,
+    "net_akce": 3,
+    "oran": 0.0261
+   },
+   {
+    "lvl": 20,
+    "raf": "a:priest:boots",
+    "nt": false,
+    "npc_fiyat": 115,
+    "fair": 180,
+    "liste": 125,
+    "bant": {
+     "min": 90,
+     "max": 540
+    },
+    "satildi": true,
+    "net_akce": 3,
+    "oran": 0.0261
+   },
+   {
+    "lvl": 40,
+    "raf": "a:rogue:gloves",
+    "nt": false,
+    "npc_fiyat": 190,
+    "fair": 300,
+    "liste": 210,
+    "bant": {
+     "min": 150,
+     "max": 900
+    },
+    "satildi": true,
+    "net_akce": 9,
+    "oran": 0.0474
+   },
+   {
+    "lvl": 40,
+    "raf": "a:priest:gloves",
+    "nt": false,
+    "npc_fiyat": 190,
+    "fair": 300,
+    "liste": 210,
+    "bant": {
+     "min": 150,
+     "max": 900
+    },
+    "satildi": true,
+    "net_akce": 9,
+    "oran": 0.0474
+   },
+   {
+    "lvl": 40,
+    "raf": "a:priest:gloves:1",
+    "nt": false,
+    "npc_fiyat": 190,
+    "fair": 300,
+    "liste": 210,
+    "bant": {
+     "min": 150,
+     "max": 900
+    },
+    "satildi": true,
+    "net_akce": 9,
+    "oran": 0.0474
+   },
+   {
+    "lvl": 40,
+    "raf": "a:priest:boots:1",
+    "nt": false,
+    "npc_fiyat": 190,
+    "fair": 300,
+    "liste": 210,
+    "bant": {
+     "min": 150,
+     "max": 900
+    },
+    "satildi": true,
+    "net_akce": 9,
+    "oran": 0.0474
+   },
+   {
+    "lvl": 60,
+    "raf": "a:warrior:boots",
+    "nt": false,
+    "npc_fiyat": 265,
+    "fair": 420,
+    "liste": 294,
+    "bant": {
+     "min": 210,
+     "max": 1260
+    },
+    "satildi": true,
+    "net_akce": 14,
+    "oran": 0.0528
+   },
+   {
+    "lvl": 60,
+    "raf": "a:priest:gloves",
+    "nt": false,
+    "npc_fiyat": 265,
+    "fair": 420,
+    "liste": 294,
+    "bant": {
+     "min": 210,
+     "max": 1260
+    },
+    "satildi": true,
+    "net_akce": 14,
+    "oran": 0.0528
+   },
+   {
+    "lvl": 60,
+    "raf": "a:priest:boots",
+    "nt": false,
+    "npc_fiyat": 265,
+    "fair": 420,
+    "liste": 294,
+    "bant": {
+     "min": 210,
+     "max": 1260
+    },
+    "satildi": true,
+    "net_akce": 14,
+    "oran": 0.0528
+   },
+   {
+    "lvl": 60,
+    "raf": "a:mage:gloves",
+    "nt": false,
+    "npc_fiyat": 265,
+    "fair": 420,
+    "liste": 294,
+    "bant": {
+     "min": 210,
+     "max": 1260
+    },
+    "satildi": true,
+    "net_akce": 14,
+    "oran": 0.0528
+   }
+  ],
+  "karli_tur": 12
+ },
+ "ECON05": {
+  "botlu": [
+   {
+    "hafta": 0,
+    "act": {
+     "ocak": 175,
+     "sancak": 155
+    },
+    "minor": "sancak",
+    "closed": null,
+    "ratio": 0.886,
+    "view": "{\"reg\":{\"ocak\":640,\"sancak\":560},\"act\":{\"ocak\":175,\"sancak\":155},\"by\":\"act\",\"minor\":\"sancak\",\"closed\":null,\"small\":false,\"ratio\":0.886,\"total\":330}"
+   },
+   {
+    "hafta": 1,
+    "act": {
+     "ocak": 176,
+     "sancak": 157
+    },
+    "minor": "sancak",
+    "closed": null,
+    "ratio": 0.892,
+    "view": "{\"reg\":{\"ocak\":640,\"sancak\":560},\"act\":{\"ocak\":176,\"sancak\":157},\"by\":\"act\",\"minor\":\"sancak\",\"closed\":null,\"small\":false,\"ratio\":0.892,\"total\":333}"
+   },
+   {
+    "hafta": 2,
+    "act": {
+     "ocak": 178,
+     "sancak": 152
+    },
+    "minor": "sancak",
+    "closed": null,
+    "ratio": 0.854,
+    "view": "{\"reg\":{\"ocak\":640,\"sancak\":560},\"act\":{\"ocak\":178,\"sancak\":152},\"by\":\"act\",\"minor\":\"sancak\",\"closed\":null,\"small\":false,\"ratio\":0.854,\"total\":330}"
+   },
+   {
+    "hafta": 3,
+    "act": {
+     "ocak": 173,
+     "sancak": 158
+    },
+    "minor": "sancak",
+    "closed": null,
+    "ratio": 0.913,
+    "view": "{\"reg\":{\"ocak\":640,\"sancak\":560},\"act\":{\"ocak\":173,\"sancak\":158},\"by\":\"act\",\"minor\":\"sancak\",\"closed\":null,\"small\":false,\"ratio\":0.913,\"total\":331}"
+   },
+   {
+    "hafta": 4,
+    "act": {
+     "ocak": 175,
+     "sancak": 156
+    },
+    "minor": "sancak",
+    "closed": null,
+    "ratio": 0.891,
+    "view": "{\"reg\":{\"ocak\":640,\"sancak\":560},\"act\":{\"ocak\":175,\"sancak\":156},\"by\":\"act\",\"minor\":\"sancak\",\"closed\":null,\"small\":false,\"ratio\":0.891,\"total\":331}"
+   },
+   {
+    "hafta": 5,
+    "act": {
+     "ocak": 174,
+     "sancak": 152
+    },
+    "minor": "sancak",
+    "closed": null,
+    "ratio": 0.874,
+    "view": "{\"reg\":{\"ocak\":640,\"sancak\":560},\"act\":{\"ocak\":174,\"sancak\":152},\"by\":\"act\",\"minor\":\"sancak\",\"closed\":null,\"small\":false,\"ratio\":0.874,\"total\":326}"
+   }
+  ],
+  "botsuz": {
+   "act": {
+    "ocak": 0,
+    "sancak": 0
+   },
+   "minor": null,
+   "small": true
+  }
+ },
+ "ECON06": [
+  {
+   "b": "u:ilkkivilcim",
+   "tip": "staff",
+   "once": "{\"mag\":152,\"crit\":0.0525,\"hpPct\":0.0323,\"ccRes\":0.1243}",
+   "sonra": "{\"mag\":163,\"crit\":0.0525,\"hpPct\":0.0323,\"ccRes\":0.0423}",
+   "artı": "7→1",
+   "hata": null
+  },
+  {
+   "b": "u:korasa",
+   "tip": "staff",
+   "once": "{\"mag\":114,\"elx\":109,\"pen\":0.048,\"rFire\":0.06,\"hpPct\":0.1215,\"defPct\":0.043,\"crit\":0.0233}",
+   "sonra": "{\"mag\":122,\"elx\":117,\"pen\":0.048,\"rFire\":0.06,\"hpPct\":0.0395,\"defPct\":0.043,\"crit\":0.0233}",
+   "artı": "7→1",
+   "hata": null
+  },
+  {
+   "b": "u:kamdegnegi",
+   "tip": "staff",
+   "once": "{\"mag\":145,\"elx\":141,\"pen\":0.072,\"rBolt\":0.06,\"pwrPct\":0.0951,\"ccRes\":0.0583,\"critDmg\":0.2053}",
+   "sonra": "{\"mag\":156,\"elx\":151,\"pen\":0.072,\"rBolt\":0.06,\"pwrPct\":0.0416,\"ccRes\":0.0583,\"critDmg\":0.0877}",
+   "artı": "7→1",
+   "hata": null
+  }
+ ],
+ "ECON08": {
+  "ARENA_SHOP": [
+   "Usta İşi Bileği Taşı",
+   "Usta Bileği Taşı"
+  ],
+  "WHEEL": [
+   "Usta Bileği Taşı",
+   "3 İnce Bileği Taşı"
+  ]
+ },
+ "COMB01": {
+  "SPEED_OFF": true,
+  "tamamen_etkisiz_yetenek": [
+   "w_k2:Sprint",
+   "r_k2:Sprint",
+   "iz2:Light Feet",
+   "iz8:Taunt",
+   "p_k2:Sprint",
+   "lanet2:Slow",
+   "m_k2:Sprint"
+  ],
+  "kismen_hiz_etkili": [
+   "hucum5:Leg Cutting",
+   "siper5:Binding",
+   "siper7:Provoke",
+   "yay8:Ice Arrow",
+   "agu_um2:Cold Wave",
+   "buz2:Chill",
+   "buz6:Frostbite",
+   "boran_um1:Blizzard",
+   "x_curse:Mezar Soğuğu",
+   "x_mire:Sazlık Fırtınası",
+   "x_frost:Ayaz Oku",
+   "x_blizzard:Yayla Tipisi"
+  ],
+  "hiz_deneme_hata": "Önce bir önceki aşama geçilmeli."
+ },
+ "CONT02": {
+  "paper_kaynaksiz": 20,
+  "paper_toplam": 20,
+  "ejder": [
+   {
+    "b": "u:seraptigi",
+    "var": true,
+    "kaynak": 0
+   },
+   {
+    "b": "u:devcekic",
+    "var": true,
+    "kaynak": 0
+   },
+   {
+    "b": "u:beylersiperi",
+    "var": true,
+    "kaynak": 0
+   }
+  ],
+  "rabbit_baska_dosyada_geciyor": false,
+  "codex_yazan": [
+   "daily.js",
+   "game.js",
+   "meta.js",
+   "modes.js"
+  ]
+ }
+}

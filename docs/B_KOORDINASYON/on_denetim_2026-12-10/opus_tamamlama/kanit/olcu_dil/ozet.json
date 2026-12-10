@@ -1,0 +1,130 @@
+{
+ "olcu_sancak_667": {
+  "acilan": "67/72",
+  "toplam": 180,
+  "tur": {
+   "YAZI": 164,
+   "YAZI_0px_gizli": 108,
+   "KIRILMA": 252,
+   "YAZI_gercek": 56,
+   "HEDEF": 29
+  },
+  "en_kucuk_yazi_px": 9.5,
+  "yazi_11_alti_ekran_sayisi": 7,
+  "en_cok": [
+   [
+    "karakter",
+    17
+   ],
+   [
+    "party",
+    17
+   ],
+   [
+    "hotbar",
+    17
+   ],
+   [
+    "dok:settings",
+    9
+   ],
+   [
+    "dok:erisim",
+    9
+   ],
+   [
+    "gateZones",
+    2
+   ],
+   [
+    "dok:mail",
+    1
+   ],
+   [
+    "dok:rank",
+    1
+   ],
+   [
+    "dok:notifs",
+    1
+   ],
+   [
+    "dok:iksir",
+    1
+   ],
+   [
+    "dok:monument",
+    1
+   ],
+   [
+    "baskin",
+    1
+   ]
+  ],
+  "hedef_44_alti_ekran": 13,
+  "hata": 0,
+  "hataliEkran": []
+ },
+ "olcu_sancak_880": {
+  "acilan": "67/72",
+  "toplam": 164,
+  "tur": {
+   "YAZI": 152,
+   "YAZI_0px_gizli": 108,
+   "KIRILMA": 252,
+   "YAZI_gercek": 44,
+   "HEDEF": 12
+  },
+  "en_kucuk_yazi_px": 9.5,
+  "yazi_11_alti_ekran_sayisi": 7,
+  "en_cok": [
+   [
+    "gateZones",
+    11
+   ],
+   [
+    "baskin",
+    10
+   ],
+   [
+    "gate",
+    10
+   ],
+   [
+    "gateEvents",
+    10
+   ],
+   [
+    "dok:settings",
+    5
+   ],
+   [
+    "dok:erisim",
+    5
+   ],
+   [
+    "market",
+    1
+   ],
+   [
+    "pazar",
+    1
+   ],
+   [
+    "dok:notifs",
+    1
+   ],
+   [
+    "anvil",
+    1
+   ],
+   [
+    "dok:iksir",
+    1
+   ]
+  ],
+  "hedef_44_alti_ekran": 4,
+  "hata": 1,
+  "hataliEkran": []
+ }
+}

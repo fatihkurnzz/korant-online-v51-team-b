@@ -1,0 +1,100 @@
+{
+ "race": "ocak",
+ "port": "8790",
+ "acilis_gorsel": [
+  "c616fa49-3c85-42f7-b1d1-45b6049d15d2",
+  "img/korant-acilis.jpg",
+  "js/pk-giris-fb0cfbb282.js"
+ ],
+ "acilis_metin": "HAZIR\n%100\nGörev Defteri üzerinden ilerlemeni takip et.",
+ "olzdice": {
+  "w": 32,
+  "h": 32
+ },
+ "olustur_gorsel": [],
+ "hub_acilir_pencere": null,
+ "hud_yazi": {
+  "toplam": 40,
+  "alti11": 39,
+  "alti9": 27,
+  "en_kucuk": [
+   {
+    "t": "DENEME SÜRÜMÜ",
+    "px": 5.7,
+    "cls": "k11t k11-denemet"
+   },
+   {
+    "t": "4:46",
+    "px": 7,
+    "cls": "k11t k11-suret"
+   },
+   {
+    "t": "160/120",
+    "px": 7.1,
+    "cls": "s2-enr"
+   },
+   {
+    "t": "30",
+    "px": 7.1,
+    "cls": "k11t k11-yakutt"
+   },
+   {
+    "t": "1.500",
+    "px": 7.3,
+    "cls": "k11t k11-akcet"
+   },
+   {
+    "t": "Ansiklopedi",
+    "px": 7.5,
+    "cls": "k11t k11-navt k11-navt-ansiklo"
+   },
+   {
+    "t": "3",
+    "px": 7.6,
+    "cls": "k11t k11-lv"
+   },
+   {
+    "t": "PREMIUM",
+    "px": 7.6,
+    "cls": "k11t k11-prem t0"
+   },
+   {
+    "t": "Işınlanma Kapısı",
+    "px": 7.7,
+    "cls": "s2n"
+   },
+   {
+    "t": "İksir ve Parşömen",
+    "px": 7.8,
+    "cls": "s2n"
+   },
+   {
+    "t": "Örs",
+    "px": 8.1,
+    "cls": "s2n"
+   },
+   {
+    "t": "Ahır",
+    "px": 8.1,
+    "cls": "s2n"
+   },
+   {
+    "t": "12:01",
+    "px": 8.2,
+    "cls": "k11t k11-saat"
+   },
+   {
+    "t": "Açık",
+    "px": 8.2,
+    "cls": "k11t k11-havat"
+   },
+   {
+    "t": "Taş Yemini",
+    "px": 8.3,
+    "cls": "s2n"
+   }
+  ]
+ },
+ "err": [],
+ "d404": []
+}

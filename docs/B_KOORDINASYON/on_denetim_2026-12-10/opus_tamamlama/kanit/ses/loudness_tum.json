@@ -1,0 +1,812 @@
+[
+ {
+  "dosya": "audio/intro.mp3",
+  "sure": 154.64,
+  "lufs": "-14.2",
+  "lra": "6.6",
+  "tp_dbtp": "-1.6",
+  "ornek_tepe_dbfs": -1.75,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/intro.ogg",
+  "sure": 154.6,
+  "lufs": "-13.8",
+  "lra": "6.6",
+  "tp_dbtp": "-1.2",
+  "ornek_tepe_dbfs": -1.19,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/kizil-goz.mp3",
+  "sure": 157.65,
+  "lufs": "-12.7",
+  "lra": "7.5",
+  "tp_dbtp": "-0.5",
+  "ornek_tepe_dbfs": -0.52,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/kizil-goz.ogg",
+  "sure": 157.61,
+  "lufs": "-12.2",
+  "lra": "7.5",
+  "tp_dbtp": "1.0",
+  "ornek_tepe_dbfs": 0.92,
+  "kirpik": 24
+ },
+ {
+  "dosya": "audio/v51/amb/amb_acik_dunya_kesif.m4a",
+  "sure": 32.0,
+  "lufs": "-25.7",
+  "lra": "1.7",
+  "tp_dbtp": "-8.8",
+  "ornek_tepe_dbfs": -8.8,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_acik_dunya_kesif.ogg",
+  "sure": 32.01,
+  "lufs": "-25.6",
+  "lra": "1.7",
+  "tp_dbtp": "-9.9",
+  "ornek_tepe_dbfs": -9.85,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_ahir.m4a",
+  "sure": 28.7,
+  "lufs": "-27.6",
+  "lra": "1.5",
+  "tp_dbtp": "-9.7",
+  "ornek_tepe_dbfs": -9.7,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_ahir.ogg",
+  "sure": 28.71,
+  "lufs": "-27.5",
+  "lra": "1.5",
+  "tp_dbtp": "-11.0",
+  "ornek_tepe_dbfs": -10.97,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_balikcilik.m4a",
+  "sure": 32.0,
+  "lufs": "-25.5",
+  "lra": "1.5",
+  "tp_dbtp": "-8.4",
+  "ornek_tepe_dbfs": -8.44,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_balikcilik.ogg",
+  "sure": 32.01,
+  "lufs": "-25.4",
+  "lra": "1.5",
+  "tp_dbtp": "-9.5",
+  "ornek_tepe_dbfs": -9.53,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_elentha_gece.m4a",
+  "sure": 32.0,
+  "lufs": "-27.5",
+  "lra": "0.8",
+  "tp_dbtp": "-9.9",
+  "ornek_tepe_dbfs": -9.91,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_elentha_gece.ogg",
+  "sure": 32.01,
+  "lufs": "-27.5",
+  "lra": "0.8",
+  "tp_dbtp": "-10.7",
+  "ornek_tepe_dbfs": -10.72,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_elentha_gunduz.m4a",
+  "sure": 32.0,
+  "lufs": "-26.3",
+  "lra": "1.6",
+  "tp_dbtp": "-9.1",
+  "ornek_tepe_dbfs": -9.1,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_elentha_gunduz.ogg",
+  "sure": 32.01,
+  "lufs": "-26.2",
+  "lra": "1.6",
+  "tp_dbtp": "-9.5",
+  "ornek_tepe_dbfs": -9.55,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_han.m4a",
+  "sure": 32.0,
+  "lufs": "-28.1",
+  "lra": "0.5",
+  "tp_dbtp": "-6.6",
+  "ornek_tepe_dbfs": -6.65,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_han.ogg",
+  "sure": 32.01,
+  "lufs": "-28.1",
+  "lra": "0.5",
+  "tp_dbtp": "-9.8",
+  "ornek_tepe_dbfs": -9.83,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_hava_ruzgar.m4a",
+  "sure": 28.7,
+  "lufs": "-26.1",
+  "lra": "1.2",
+  "tp_dbtp": "-10.0",
+  "ornek_tepe_dbfs": -9.98,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_hava_ruzgar.ogg",
+  "sure": 28.71,
+  "lufs": "-26.0",
+  "lra": "1.2",
+  "tp_dbtp": "-9.6",
+  "ornek_tepe_dbfs": -9.61,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_hava_sis.m4a",
+  "sure": 32.0,
+  "lufs": "-26.9",
+  "lra": "1.6",
+  "tp_dbtp": "-9.4",
+  "ornek_tepe_dbfs": -9.41,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_hava_sis.ogg",
+  "sure": 32.01,
+  "lufs": "-26.8",
+  "lra": "1.6",
+  "tp_dbtp": "-10.9",
+  "ornek_tepe_dbfs": -10.95,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_hava_yagmur.m4a",
+  "sure": 32.0,
+  "lufs": "-21.6",
+  "lra": "4.7",
+  "tp_dbtp": "-7.4",
+  "ornek_tepe_dbfs": -7.37,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_hava_yagmur.ogg",
+  "sure": 32.01,
+  "lufs": "-21.8",
+  "lra": "4.7",
+  "tp_dbtp": "-7.7",
+  "ornek_tepe_dbfs": -7.81,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_karaborsa.m4a",
+  "sure": 32.0,
+  "lufs": "-27.4",
+  "lra": "2.1",
+  "tp_dbtp": "-10.1",
+  "ornek_tepe_dbfs": -10.13,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_karaborsa.ogg",
+  "sure": 32.01,
+  "lufs": "-27.4",
+  "lra": "2.1",
+  "tp_dbtp": "-9.6",
+  "ornek_tepe_dbfs": -9.6,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_klan_karargahi.m4a",
+  "sure": 32.0,
+  "lufs": "-28.1",
+  "lra": "0.5",
+  "tp_dbtp": "-9.8",
+  "ornek_tepe_dbfs": -9.82,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_klan_karargahi.ogg",
+  "sure": 32.01,
+  "lufs": "-28.1",
+  "lra": "0.5",
+  "tp_dbtp": "-10.4",
+  "ornek_tepe_dbfs": -10.4,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_kragmir_gece.m4a",
+  "sure": 32.0,
+  "lufs": "-27.2",
+  "lra": "1.4",
+  "tp_dbtp": "-9.3",
+  "ornek_tepe_dbfs": -9.26,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_kragmir_gece.ogg",
+  "sure": 32.01,
+  "lufs": "-27.2",
+  "lra": "1.4",
+  "tp_dbtp": "-10.3",
+  "ornek_tepe_dbfs": -10.48,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_kragmir_gunduz.m4a",
+  "sure": 32.0,
+  "lufs": "-26.9",
+  "lra": "1.4",
+  "tp_dbtp": "-9.5",
+  "ornek_tepe_dbfs": -9.54,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_kragmir_gunduz.ogg",
+  "sure": 32.01,
+  "lufs": "-26.9",
+  "lra": "1.4",
+  "tp_dbtp": "-9.8",
+  "ornek_tepe_dbfs": -9.84,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_maden.m4a",
+  "sure": 32.0,
+  "lufs": "-28.8",
+  "lra": "0.6",
+  "tp_dbtp": "-9.6",
+  "ornek_tepe_dbfs": -9.59,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_maden.ogg",
+  "sure": 32.01,
+  "lufs": "-28.8",
+  "lra": "0.6",
+  "tp_dbtp": "-11.0",
+  "ornek_tepe_dbfs": -10.99,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_ors.m4a",
+  "sure": 32.0,
+  "lufs": "-26.9",
+  "lra": "1.0",
+  "tp_dbtp": "-9.1",
+  "ornek_tepe_dbfs": -9.27,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_ors.ogg",
+  "sure": 32.01,
+  "lufs": "-26.9",
+  "lra": "1.0",
+  "tp_dbtp": "-8.0",
+  "ornek_tepe_dbfs": -8.16,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_taht_salonu.m4a",
+  "sure": 25.3,
+  "lufs": "-26.7",
+  "lra": "1.9",
+  "tp_dbtp": "-11.1",
+  "ornek_tepe_dbfs": -11.05,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_taht_salonu.ogg",
+  "sure": 25.31,
+  "lufs": "-26.7",
+  "lra": "1.9",
+  "tp_dbtp": "-11.3",
+  "ornek_tepe_dbfs": -11.25,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_yemin_pazari.m4a",
+  "sure": 28.6,
+  "lufs": "-26.7",
+  "lra": "1.0",
+  "tp_dbtp": "-10.3",
+  "ornek_tepe_dbfs": -10.3,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_yemin_pazari.ogg",
+  "sure": 28.61,
+  "lufs": "-26.6",
+  "lra": "1.0",
+  "tp_dbtp": "-10.5",
+  "ornek_tepe_dbfs": -10.47,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zkule.m4a",
+  "sure": 25.3,
+  "lufs": "-27.5",
+  "lra": "1.5",
+  "tp_dbtp": "-11.3",
+  "ornek_tepe_dbfs": -11.28,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zkule.ogg",
+  "sure": 25.31,
+  "lufs": "-27.4",
+  "lra": "1.5",
+  "tp_dbtp": "-11.4",
+  "ornek_tepe_dbfs": -11.42,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zkuyu.m4a",
+  "sure": 32.0,
+  "lufs": "-29.0",
+  "lra": "0.6",
+  "tp_dbtp": "-10.5",
+  "ornek_tepe_dbfs": -10.48,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zkuyu.ogg",
+  "sure": 32.01,
+  "lufs": "-29.0",
+  "lra": "0.6",
+  "tp_dbtp": "-10.7",
+  "ornek_tepe_dbfs": -10.74,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zmuhur.m4a",
+  "sure": 32.0,
+  "lufs": "-27.2",
+  "lra": "1.3",
+  "tp_dbtp": "-9.4",
+  "ornek_tepe_dbfs": -9.39,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zmuhur.ogg",
+  "sure": 32.01,
+  "lufs": "-27.1",
+  "lra": "1.4",
+  "tp_dbtp": "-9.9",
+  "ornek_tepe_dbfs": -9.88,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zocak.m4a",
+  "sure": 32.0,
+  "lufs": "-28.2",
+  "lra": "1.0",
+  "tp_dbtp": "-9.2",
+  "ornek_tepe_dbfs": -9.19,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zocak.ogg",
+  "sure": 32.01,
+  "lufs": "-28.3",
+  "lra": "0.9",
+  "tp_dbtp": "-9.8",
+  "ornek_tepe_dbfs": -9.9,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zyarik.m4a",
+  "sure": 28.7,
+  "lufs": "-25.5",
+  "lra": "1.3",
+  "tp_dbtp": "-9.3",
+  "ornek_tepe_dbfs": -9.27,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/amb/amb_zindan_zyarik.ogg",
+  "sure": 28.71,
+  "lufs": "-25.5",
+  "lra": "1.3",
+  "tp_dbtp": "-9.7",
+  "ornek_tepe_dbfs": -9.72,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m01_elentha_baskent.m4a",
+  "sure": 134.4,
+  "lufs": "-16.1",
+  "lra": "1.4",
+  "tp_dbtp": "-3.6",
+  "ornek_tepe_dbfs": -3.64,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m01_elentha_baskent.ogg",
+  "sure": 134.41,
+  "lufs": "-16.0",
+  "lra": "1.3",
+  "tp_dbtp": "-3.2",
+  "ornek_tepe_dbfs": -3.19,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m02_kragmir_baskent.m4a",
+  "sure": 136.2,
+  "lufs": "-16.0",
+  "lra": "3.4",
+  "tp_dbtp": "-1.5",
+  "ornek_tepe_dbfs": -1.55,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+  "sure": 136.21,
+  "lufs": "-15.9",
+  "lra": "3.4",
+  "tp_dbtp": "-1.3",
+  "ornek_tepe_dbfs": -1.3,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m03_acik_dunya_kesif.m4a",
+  "sure": 131.16,
+  "lufs": "-16.1",
+  "lra": "2.3",
+  "tp_dbtp": "-4.7",
+  "ornek_tepe_dbfs": -4.65,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m03_acik_dunya_kesif.ogg",
+  "sure": 131.16,
+  "lufs": "-15.9",
+  "lra": "2.3",
+  "tp_dbtp": "-4.1",
+  "ornek_tepe_dbfs": -4.11,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.m4a",
+  "sure": 133.8,
+  "lufs": "-15.9",
+  "lra": "6.2",
+  "tp_dbtp": "-0.2",
+  "ornek_tepe_dbfs": -0.15,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+  "sure": 133.81,
+  "lufs": "-16.0",
+  "lra": "6.2",
+  "tp_dbtp": "-2.1",
+  "ornek_tepe_dbfs": -2.1,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m05_pve_farm.m4a",
+  "sure": 132.2,
+  "lufs": "-15.9",
+  "lra": "3.6",
+  "tp_dbtp": "-3.6",
+  "ornek_tepe_dbfs": -3.62,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m05_pve_farm.ogg",
+  "sure": 132.21,
+  "lufs": "-16.0",
+  "lra": "3.7",
+  "tp_dbtp": "-4.8",
+  "ornek_tepe_dbfs": -5.17,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m06_zindan.m4a",
+  "sure": 132.71,
+  "lufs": "-15.8",
+  "lra": "9.2",
+  "tp_dbtp": "-2.2",
+  "ornek_tepe_dbfs": -2.21,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m06_zindan.ogg",
+  "sure": 132.71,
+  "lufs": "-16.0",
+  "lra": "9.3",
+  "tp_dbtp": "-2.9",
+  "ornek_tepe_dbfs": -3.15,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m07_boss.m4a",
+  "sure": 132.01,
+  "lufs": "-16.0",
+  "lra": "2.4",
+  "tp_dbtp": "-3.9",
+  "ornek_tepe_dbfs": -3.93,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m07_boss.ogg",
+  "sure": 132.01,
+  "lufs": "-15.9",
+  "lra": "2.6",
+  "tp_dbtp": "-4.8",
+  "ornek_tepe_dbfs": -4.84,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m08_dunya_baskini.m4a",
+  "sure": 131.2,
+  "lufs": "-15.9",
+  "lra": "5.2",
+  "tp_dbtp": "-2.5",
+  "ornek_tepe_dbfs": -2.49,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m08_dunya_baskini.ogg",
+  "sure": 131.21,
+  "lufs": "-16.0",
+  "lra": "5.1",
+  "tp_dbtp": "-3.6",
+  "ornek_tepe_dbfs": -3.62,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m09_pvp_arena.m4a",
+  "sure": 132.85,
+  "lufs": "-15.9",
+  "lra": "6.7",
+  "tp_dbtp": "-1.4",
+  "ornek_tepe_dbfs": -1.39,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m09_pvp_arena.ogg",
+  "sure": 132.86,
+  "lufs": "-15.8",
+  "lra": "6.7",
+  "tp_dbtp": "-0.7",
+  "ornek_tepe_dbfs": -0.75,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m10_sancak_anit.m4a",
+  "sure": 135.76,
+  "lufs": "-15.9",
+  "lra": "2.0",
+  "tp_dbtp": "-1.8",
+  "ornek_tepe_dbfs": -1.9,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m10_sancak_anit.ogg",
+  "sure": 135.76,
+  "lufs": "-15.9",
+  "lra": "2.0",
+  "tp_dbtp": "-3.8",
+  "ornek_tepe_dbfs": -3.79,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m11_hisar_kusatma.m4a",
+  "sure": 131.26,
+  "lufs": "-15.9",
+  "lra": "5.9",
+  "tp_dbtp": "-2.9",
+  "ornek_tepe_dbfs": -2.98,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m11_hisar_kusatma.ogg",
+  "sure": 131.26,
+  "lufs": "-15.9",
+  "lra": "6.0",
+  "tp_dbtp": "-4.2",
+  "ornek_tepe_dbfs": -4.38,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m12_kristal_nobeti.m4a",
+  "sure": 133.06,
+  "lufs": "-15.9",
+  "lra": "1.8",
+  "tp_dbtp": "-3.1",
+  "ornek_tepe_dbfs": -3.14,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m12_kristal_nobeti.ogg",
+  "sure": 133.06,
+  "lufs": "-15.9",
+  "lra": "1.9",
+  "tp_dbtp": "-4.1",
+  "ornek_tepe_dbfs": -4.11,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m13_hikaye_destan.m4a",
+  "sure": 129.22,
+  "lufs": "-16.0",
+  "lra": "8.9",
+  "tp_dbtp": "-2.7",
+  "ornek_tepe_dbfs": -2.69,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m13_hikaye_destan.ogg",
+  "sure": 129.21,
+  "lufs": "-16.0",
+  "lra": "9.0",
+  "tp_dbtp": "-4.0",
+  "ornek_tepe_dbfs": -4.03,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m14_han.m4a",
+  "sure": 129.3,
+  "lufs": "-16.0",
+  "lra": "4.8",
+  "tp_dbtp": "-2.0",
+  "ornek_tepe_dbfs": -2.0,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/m14_han.ogg",
+  "sure": 129.31,
+  "lufs": "-16.0",
+  "lra": "4.7",
+  "tp_dbtp": "-3.5",
+  "ornek_tepe_dbfs": -3.56,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s01_zafer.m4a",
+  "sure": 9.51,
+  "lufs": "-14.6",
+  "lra": "0.9",
+  "tp_dbtp": "-3.7",
+  "ornek_tepe_dbfs": -3.76,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s01_zafer.ogg",
+  "sure": 9.51,
+  "lufs": "-14.3",
+  "lra": "0.8",
+  "tp_dbtp": "-3.6",
+  "ornek_tepe_dbfs": -3.61,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s02_yenilgi.m4a",
+  "sure": 9.51,
+  "lufs": "-14.5",
+  "lra": "1.2",
+  "tp_dbtp": "-4.1",
+  "ornek_tepe_dbfs": -4.08,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s02_yenilgi.ogg",
+  "sure": 9.51,
+  "lufs": "-14.2",
+  "lra": "1.2",
+  "tp_dbtp": "-3.6",
+  "ornek_tepe_dbfs": -3.59,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s03_seviye_atlama.m4a",
+  "sure": 9.51,
+  "lufs": "-14.7",
+  "lra": "1.1",
+  "tp_dbtp": "-0.1",
+  "ornek_tepe_dbfs": -0.14,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s03_seviye_atlama.ogg",
+  "sure": 9.51,
+  "lufs": "-14.6",
+  "lra": "1.5",
+  "tp_dbtp": "-1.5",
+  "ornek_tepe_dbfs": -1.57,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s04_cagri_borusu.m4a",
+  "sure": 9.0,
+  "lufs": "-14.5",
+  "lra": "1.4",
+  "tp_dbtp": "-4.5",
+  "ornek_tepe_dbfs": -4.5,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/muzik/s04_cagri_borusu.ogg",
+  "sure": 9.01,
+  "lufs": "-14.2",
+  "lra": "1.3",
+  "tp_dbtp": "-4.8",
+  "ornek_tepe_dbfs": -5.02,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/npc-elentha.m4a",
+  "sure": 56.76,
+  "lufs": "-16.2",
+  "lra": "2.5",
+  "tp_dbtp": "-1.5",
+  "ornek_tepe_dbfs": -1.53,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/npc-elentha.ogg",
+  "sure": 56.77,
+  "lufs": "-16.2",
+  "lra": "2.6",
+  "tp_dbtp": "-1.2",
+  "ornek_tepe_dbfs": -1.38,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/npc-kragmir.m4a",
+  "sure": 46.69,
+  "lufs": "-16.0",
+  "lra": "2.3",
+  "tp_dbtp": "-1.5",
+  "ornek_tepe_dbfs": -1.63,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/npc-kragmir.ogg",
+  "sure": 46.69,
+  "lufs": "-15.9",
+  "lra": "2.3",
+  "tp_dbtp": "-1.4",
+  "ornek_tepe_dbfs": -1.5,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/sfx.m4a",
+  "sure": 54.02,
+  "lufs": "-17.8",
+  "lra": "3.7",
+  "tp_dbtp": "-4.3",
+  "ornek_tepe_dbfs": -4.36,
+  "kirpik": 0
+ },
+ {
+  "dosya": "audio/v51/sfx.ogg",
+  "sure": 54.03,
+  "lufs": "-17.8",
+  "lra": "3.8",
+  "tp_dbtp": "-4.0",
+  "ornek_tepe_dbfs": -4.0,
+  "kirpik": 0
+ }
+]

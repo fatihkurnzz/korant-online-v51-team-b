@@ -1,0 +1,432 @@
+{
+ "kademe": [
+  {
+   "rota": "aktif",
+   "kademe": "Normal",
+   "hedef": 40,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 39.73,
+    "medyan": 40.0,
+    "P10": 38.0,
+    "P90": 41.1
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 42.55,
+    "medyan": 43.0,
+    "P10": 41.0,
+    "P90": 44.1
+   },
+   "delta_ort": 2.83,
+   "delta_min": 0,
+   "delta_max": 6,
+   "n_es": 40,
+   "sandik_akce_ort": 287603,
+   "sandik_seviye_ort": 3.35,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "DIŞINDA"
+  },
+  {
+   "rota": "aktif",
+   "kademe": "Bronz",
+   "hedef": 36,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 36.58,
+    "medyan": 36.0,
+    "P10": 35.0,
+    "P90": 39.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 38.88,
+    "medyan": 39.0,
+    "P10": 37.0,
+    "P90": 41.0
+   },
+   "delta_ort": 2.3,
+   "delta_min": 1,
+   "delta_max": 7,
+   "n_es": 40,
+   "sandik_akce_ort": 262852,
+   "sandik_seviye_ort": 2.95,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "DIŞINDA"
+  },
+  {
+   "rota": "aktif",
+   "kademe": "Gümüş",
+   "hedef": 32,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 31.98,
+    "medyan": 32.0,
+    "P10": 31.0,
+    "P90": 33.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 33.62,
+    "medyan": 33.5,
+    "P10": 32.9,
+    "P90": 35.0
+   },
+   "delta_ort": 1.65,
+   "delta_min": 0,
+   "delta_max": 3,
+   "n_es": 40,
+   "sandik_akce_ort": 231756,
+   "sandik_seviye_ort": 3.77,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "DIŞINDA"
+  },
+  {
+   "rota": "aktif",
+   "kademe": "Platin",
+   "hedef": 28,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 28.18,
+    "medyan": 28.0,
+    "P10": 27.0,
+    "P90": 29.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 29.43,
+    "medyan": 29.5,
+    "P10": 28.0,
+    "P90": 30.0
+   },
+   "delta_ort": 1.25,
+   "delta_min": -1,
+   "delta_max": 3,
+   "n_es": 40,
+   "sandik_akce_ort": 203805,
+   "sandik_seviye_ort": 2.98,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "DIŞINDA"
+  },
+  {
+   "rota": "k4x4",
+   "kademe": "Normal",
+   "hedef": 40,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 39.15,
+    "medyan": 39.0,
+    "P10": 38.0,
+    "P90": 41.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 41.58,
+    "medyan": 41.0,
+    "P10": 40.0,
+    "P90": 44.0
+   },
+   "delta_ort": 2.42,
+   "delta_min": 0,
+   "delta_max": 5,
+   "n_es": 40,
+   "sandik_akce_ort": 283494,
+   "sandik_seviye_ort": 3.08,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "DIŞINDA"
+  },
+  {
+   "rota": "k4x4",
+   "kademe": "Bronz",
+   "hedef": 36,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 35.7,
+    "medyan": 36.0,
+    "P10": 34.0,
+    "P90": 37.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 37.85,
+    "medyan": 38.0,
+    "P10": 36.0,
+    "P90": 40.0
+   },
+   "delta_ort": 2.15,
+   "delta_min": -2,
+   "delta_max": 5,
+   "n_es": 40,
+   "sandik_akce_ort": 256288,
+   "sandik_seviye_ort": 2.77,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "DIŞINDA"
+  },
+  {
+   "rota": "k4x4",
+   "kademe": "Gümüş",
+   "hedef": 32,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 31.1,
+    "medyan": 31.0,
+    "P10": 30.0,
+    "P90": 32.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 32.88,
+    "medyan": 33.0,
+    "P10": 32.0,
+    "P90": 34.0
+   },
+   "delta_ort": 1.77,
+   "delta_min": -1,
+   "delta_max": 4,
+   "n_es": 40,
+   "sandik_akce_ort": 225225,
+   "sandik_seviye_ort": 2.77,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "İÇİNDE"
+  },
+  {
+   "rota": "k4x4",
+   "kademe": "Platin",
+   "hedef": 28,
+   "var": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 27.7,
+    "medyan": 28.0,
+    "P10": 27.0,
+    "P90": 29.0
+   },
+   "yok": {
+    "n": 40,
+    "ulasmayan": 0,
+    "ort": 28.8,
+    "medyan": 29.0,
+    "P10": 28.0,
+    "P90": 29.1
+   },
+   "delta_ort": 1.1,
+   "delta_min": 0,
+   "delta_max": 3,
+   "n_es": 40,
+   "sandik_akce_ort": 200670,
+   "sandik_seviye_ort": 2.75,
+   "var_bant": "İÇİNDE",
+   "yok_bant": "İÇİNDE"
+  }
+ ],
+ "yol": [
+  {
+   "rota": "aktif",
+   "yol": "agu",
+   "Normal_var": 41.4,
+   "Bronz_var": 37.8,
+   "Gümüş_var": 32.6,
+   "Platin_var": 28.8,
+   "Normal_yok": 44.6,
+   "Bronz_yok": 40.8,
+   "Gümüş_yok": 34.2,
+   "Platin_yok": 29.8
+  },
+  {
+   "rota": "aktif",
+   "yol": "alaz",
+   "Normal_var": 38.6,
+   "Bronz_var": 35.6,
+   "Gümüş_var": 31.4,
+   "Platin_var": 27.8,
+   "Normal_yok": 42.4,
+   "Bronz_yok": 38.2,
+   "Gümüş_yok": 33.2,
+   "Platin_yok": 28.6
+  },
+  {
+   "rota": "aktif",
+   "yol": "boran",
+   "Normal_var": 38.8,
+   "Bronz_var": 35.8,
+   "Gümüş_var": 31.4,
+   "Platin_var": 27.4,
+   "Normal_yok": 41.2,
+   "Bronz_yok": 37.8,
+   "Gümüş_yok": 33.2,
+   "Platin_yok": 29
+  },
+  {
+   "rota": "aktif",
+   "yol": "bozan",
+   "Normal_var": 40.2,
+   "Bronz_var": 37.4,
+   "Gümüş_var": 32.6,
+   "Platin_var": 28.6,
+   "Normal_yok": 42.8,
+   "Bronz_yok": 39.6,
+   "Gümüş_yok": 34.2,
+   "Platin_yok": 30.4
+  },
+  {
+   "rota": "aktif",
+   "yol": "nisanci",
+   "Normal_var": 39.6,
+   "Bronz_var": 36,
+   "Gümüş_var": 32,
+   "Platin_var": 28,
+   "Normal_yok": 42,
+   "Bronz_yok": 38.4,
+   "Gümüş_yok": 33,
+   "Platin_yok": 29
+  },
+  {
+   "rota": "aktif",
+   "yol": "otaci",
+   "Normal_var": 40.8,
+   "Bronz_var": 38,
+   "Gümüş_var": 32.4,
+   "Platin_var": 28.8,
+   "Normal_yok": 43.8,
+   "Bronz_yok": 40.4,
+   "Gümüş_yok": 34.8,
+   "Platin_yok": 30
+  },
+  {
+   "rota": "aktif",
+   "yol": "sur",
+   "Normal_var": 40.2,
+   "Bronz_var": 36.8,
+   "Gümüş_var": 32.4,
+   "Platin_var": 28.6,
+   "Normal_yok": 42.6,
+   "Bronz_yok": 39,
+   "Gümüş_yok": 34,
+   "Platin_yok": 30
+  },
+  {
+   "rota": "aktif",
+   "yol": "yaran",
+   "Normal_var": 38.2,
+   "Bronz_var": 35.2,
+   "Gümüş_var": 31,
+   "Platin_var": 27.4,
+   "Normal_yok": 41,
+   "Bronz_yok": 36.8,
+   "Gümüş_yok": 32.4,
+   "Platin_yok": 28.6
+  },
+  {
+   "rota": "k4x4",
+   "yol": "agu",
+   "Normal_var": 40.8,
+   "Bronz_var": 37.2,
+   "Gümüş_var": 32.2,
+   "Platin_var": 28.8,
+   "Normal_yok": 43.4,
+   "Bronz_yok": 39.6,
+   "Gümüş_yok": 33.4,
+   "Platin_yok": 29.2
+  },
+  {
+   "rota": "k4x4",
+   "yol": "alaz",
+   "Normal_var": 38.4,
+   "Bronz_var": 35,
+   "Gümüş_var": 30.4,
+   "Platin_var": 27.2,
+   "Normal_yok": 40.4,
+   "Bronz_yok": 36.8,
+   "Gümüş_yok": 32,
+   "Platin_yok": 28.4
+  },
+  {
+   "rota": "k4x4",
+   "yol": "boran",
+   "Normal_var": 38,
+   "Bronz_var": 34.8,
+   "Gümüş_var": 30.2,
+   "Platin_var": 27.2,
+   "Normal_yok": 40.8,
+   "Bronz_yok": 37,
+   "Gümüş_yok": 32,
+   "Platin_yok": 28.4
+  },
+  {
+   "rota": "k4x4",
+   "yol": "bozan",
+   "Normal_var": 39.6,
+   "Bronz_var": 36.4,
+   "Gümüş_var": 31.8,
+   "Platin_var": 28.4,
+   "Normal_yok": 42.2,
+   "Bronz_yok": 38.6,
+   "Gümüş_yok": 33.8,
+   "Platin_yok": 29.2
+  },
+  {
+   "rota": "k4x4",
+   "yol": "nisanci",
+   "Normal_var": 38.8,
+   "Bronz_var": 35.2,
+   "Gümüş_var": 30.6,
+   "Platin_var": 27.2,
+   "Normal_yok": 41,
+   "Bronz_yok": 37,
+   "Gümüş_yok": 32.4,
+   "Platin_yok": 28.6
+  },
+  {
+   "rota": "k4x4",
+   "yol": "otaci",
+   "Normal_var": 40,
+   "Bronz_var": 36.4,
+   "Gümüş_var": 31.8,
+   "Platin_var": 28,
+   "Normal_yok": 43,
+   "Bronz_yok": 39.4,
+   "Gümüş_yok": 33.8,
+   "Platin_yok": 29.6
+  },
+  {
+   "rota": "k4x4",
+   "yol": "sur",
+   "Normal_var": 39.6,
+   "Bronz_var": 36,
+   "Gümüş_var": 31.6,
+   "Platin_var": 27.8,
+   "Normal_yok": 42,
+   "Bronz_yok": 37.8,
+   "Gümüş_yok": 33.6,
+   "Platin_yok": 29
+  },
+  {
+   "rota": "k4x4",
+   "yol": "yaran",
+   "Normal_var": 38,
+   "Bronz_var": 34.6,
+   "Gümüş_var": 30.2,
+   "Platin_var": 27,
+   "Normal_yok": 39.8,
+   "Bronz_yok": 36.6,
+   "Gümüş_yok": 32,
+   "Platin_yok": 28
+  }
+ ],
+ "eksik": [],
+ "toplam_kosu": 640
+}

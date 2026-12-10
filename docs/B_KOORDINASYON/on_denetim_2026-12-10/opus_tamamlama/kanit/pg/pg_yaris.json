@@ -1,0 +1,501 @@
+{
+ "aday": "ca04312",
+ "zaman": "2026-12-10T08:18:03.703Z",
+ "db": "postgres://***@127.0.0.1:55432/korant_yaris",
+ "testler": [
+  {
+   "ad": "depo_ver_null_N2_tur1",
+   "pg_true": 1,
+   "pg_son_ver": 1,
+   "pg_son_yazan": 0,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "GECTI"
+  },
+  {
+   "ad": "depo_ver_null_N2_tur2",
+   "pg_true": 1,
+   "pg_son_ver": 1,
+   "pg_son_yazan": 0,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "GECTI"
+  },
+  {
+   "ad": "depo_ver_null_N2_tur3",
+   "pg_true": 1,
+   "pg_son_ver": 1,
+   "pg_son_yazan": 0,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "GECTI"
+  },
+  {
+   "ad": "depo_ver_null_N10_tur1",
+   "pg_true": 2,
+   "pg_son_ver": 2,
+   "pg_son_yazan": 3,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "KALDI"
+  },
+  {
+   "ad": "depo_ver_null_N10_tur2",
+   "pg_true": 1,
+   "pg_son_ver": 1,
+   "pg_son_yazan": 0,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "GECTI"
+  },
+  {
+   "ad": "depo_ver_null_N10_tur3",
+   "pg_true": 1,
+   "pg_son_ver": 1,
+   "pg_son_yazan": 0,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "GECTI"
+  },
+  {
+   "ad": "depo_ver_null_N50_tur1",
+   "pg_true": 2,
+   "pg_son_ver": 2,
+   "pg_son_yazan": 2,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "KALDI"
+  },
+  {
+   "ad": "depo_ver_null_N50_tur2",
+   "pg_true": 2,
+   "pg_son_ver": 2,
+   "pg_son_yazan": 1,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "KALDI"
+  },
+  {
+   "ad": "depo_ver_null_N50_tur3",
+   "pg_true": 1,
+   "pg_son_ver": 1,
+   "pg_son_yazan": 0,
+   "mem_true": 1,
+   "beklenen_true": 1,
+   "sonuc": "GECTI"
+  },
+  {
+   "ad": "http_eszamanli_kayit_ayni_ad",
+   "tur": 20,
+   "birden_fazla_basarili_kayit": 2,
+   "sifresi_ezilen_tur": 2,
+   "ornek": [
+    {
+     "u": "yaris0",
+     "kayit_ok": 1,
+     "giris_basarili": 1,
+     "giris_basarisiz": 0,
+     "jeton_gecerli": 1,
+     "kodlar": [
+      "ok",
+      "user-taken",
+      "user-taken",
+      "user-taken"
+     ]
+    },
+    {
+     "u": "yaris1",
+     "kayit_ok": 1,
+     "giris_basarili": 1,
+     "giris_basarisiz": 0,
+     "jeton_gecerli": 1,
+     "kodlar": [
+      "ok",
+      "user-taken",
+      "user-taken",
+      "user-taken"
+     ]
+    },
+    {
+     "u": "yaris2",
+     "kayit_ok": 1,
+     "giris_basarili": 1,
+     "giris_basarisiz": 0,
+     "jeton_gecerli": 1,
+     "kodlar": [
+      "user-taken",
+      "user-taken",
+      "ok",
+      "user-taken"
+     ]
+    },
+    {
+     "u": "yaris3",
+     "kayit_ok": 1,
+     "giris_basarili": 1,
+     "giris_basarisiz": 0,
+     "jeton_gecerli": 1,
+     "kodlar": [
+      "user-taken",
+      "ok",
+      "user-taken",
+      "user-taken"
+     ]
+    },
+    {
+     "u": "yaris4",
+     "kayit_ok": 1,
+     "giris_basarili": 1,
+     "giris_basarisiz": 0,
+     "jeton_gecerli": 1,
+     "kodlar": [
+      "user-taken",
+      "ok",
+      "user-taken",
+      "user-taken"
+     ]
+    }
+   ],
+   "sonuc": "KALDI"
+  },
+  {
+   "ad": "http_eszamanli_char_create",
+   "tur": 10,
+   "http500": 19,
+   "yetim_satir": 0,
+   "sonradan_karakter_acilamayan_tur": 0,
+   "turlar": [
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "200:ok",
+      "500:server"
+     ],
+     "hesapta": 2,
+     "depoda_satir": 2,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "500:server",
+      "200:ok",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    },
+    {
+     "kodlar": [
+      "200:ok",
+      "500:server",
+      "500:server"
+     ],
+     "hesapta": 1,
+     "depoda_satir": 1,
+     "yetim": 0,
+     "sonra": "200:ok"
+    }
+   ],
+   "sonuc": "KALDI"
+  },
+  {
+   "ad": "promo_hesap_basina",
+   "karakter_basina": [
+    {
+     "karakter": true,
+     "redeem": "ok",
+     "yakut": 100
+    },
+    {
+     "karakter": true,
+     "redeem": "ok",
+     "yakut": 100
+    },
+    {
+     "karakter": true,
+     "redeem": "ok",
+     "yakut": 100
+    }
+   ],
+   "ayni_karakter_tekrar": "used-code",
+   "hesapta_basarili_kullanim": 3,
+   "ayni_karakter_eszamanli_10_basarili": 1,
+   "sonuc": "KALDI"
+  },
+  {
+   "ad": "http_char_create_select_yarisi",
+   "tur": 15,
+   "yetim_satir": 10,
+   "kalici_bozulan_hesap": 10,
+   "turlar": [
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,ok,conflict,conflict,conflict,ok",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,ok,conflict,ok,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:bad-name",
+     "select_kodlar": "conflict,conflict,ok,ok,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 1,
+     "yetim": 0,
+     "acct_next": 2,
+     "sonra": [
+      "200:ok",
+      "200:ok"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,conflict,conflict,conflict,conflict,ok",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,ok,conflict,ok,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,ok,conflict,conflict,conflict,ok",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:bad-name",
+     "select_kodlar": "ok,conflict,conflict,ok,conflict,ok",
+     "hesapta": 1,
+     "depoda": 1,
+     "yetim": 0,
+     "acct_next": 2,
+     "sonra": [
+      "200:ok",
+      "200:ok"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "ok,conflict,conflict,conflict,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:bad-name",
+     "select_kodlar": "ok,conflict,conflict,conflict,conflict,ok",
+     "hesapta": 1,
+     "depoda": 1,
+     "yetim": 0,
+     "acct_next": 2,
+     "sonra": [
+      "200:ok",
+      "200:ok"
+     ]
+    },
+    {
+     "create": "200:bad-name",
+     "select_kodlar": "ok,conflict,ok,conflict,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 1,
+     "yetim": 0,
+     "acct_next": 2,
+     "sonra": [
+      "200:ok",
+      "200:ok"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,ok,conflict,conflict,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:bad-name",
+     "select_kodlar": "conflict,ok,conflict,conflict,conflict,ok",
+     "hesapta": 1,
+     "depoda": 1,
+     "yetim": 0,
+     "acct_next": 2,
+     "sonra": [
+      "200:ok",
+      "200:ok"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "ok,conflict,conflict,conflict,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "ok,conflict,conflict,conflict,conflict,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    },
+    {
+     "create": "200:conflict",
+     "select_kodlar": "conflict,conflict,conflict,ok,ok,conflict",
+     "hesapta": 1,
+     "depoda": 2,
+     "yetim": 1,
+     "acct_next": 2,
+     "sonra": [
+      "500:server",
+      "500:server"
+     ]
+    }
+   ],
+   "sonuc": "KALDI"
+  }
+ ],
+ "sunucu_beklenmeyen_hata": {
+  "n": 39,
+  "ornek": [
+   "/api/char"
+  ]
+ }
+}

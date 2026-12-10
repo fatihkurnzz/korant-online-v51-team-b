@@ -1,0 +1,71 @@
+{
+ "eski_motor": 19,
+ "yeni_motor": 93,
+ "N": 4,
+ "OFF": 910000,
+ "gercek_savas": 232,
+ "assertion": 928,
+ "kipler": {
+  "arena": {
+   "kuruldu": 48,
+   "atlandi": 0,
+   "esit": 48,
+   "neden": {}
+  },
+  "stage": {
+   "kuruldu": 48,
+   "atlandi": 0,
+   "esit": 48,
+   "neden": {}
+  },
+  "banner": {
+   "kuruldu": 24,
+   "atlandi": 24,
+   "esit": 24,
+   "neden": {
+    "locked": 24
+   }
+  },
+  "siege": {
+   "kuruldu": 0,
+   "atlandi": 48,
+   "esit": 0,
+   "neden": {
+    "locked": 24,
+    "no-clan": 24
+   }
+  },
+  "anit": {
+   "kuruldu": 40,
+   "atlandi": 8,
+   "esit": 40,
+   "neden": {
+    "locked": 8
+   }
+  },
+  "depth": {
+   "kuruldu": 32,
+   "atlandi": 16,
+   "esit": 32,
+   "neden": {
+    "locked": 16
+   }
+  },
+  "kule": {
+   "kuruldu": 8,
+   "atlandi": 40,
+   "esit": 8,
+   "neden": {
+    "locked": 40
+   }
+  },
+  "well": {
+   "kuruldu": 32,
+   "atlandi": 16,
+   "esit": 32,
+   "neden": {
+    "locked": 16
+   }
+  }
+ }
+}

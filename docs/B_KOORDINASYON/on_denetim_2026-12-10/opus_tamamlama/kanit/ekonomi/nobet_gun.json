@@ -1,0 +1,1152 @@
+{
+ "kural": {
+  "fee": 100000,
+  "every": 20,
+  "chests": {
+   "blue": {
+    "name": "Mavi Sandık",
+    "give": [
+     {
+      "t": "akce",
+      "n": 60000
+     },
+     {
+      "t": "yakut",
+      "n": 40
+     },
+     {
+      "t": "stone",
+      "g": 2,
+      "n": 2
+     },
+     {
+      "t": "ember",
+      "n": 3
+     },
+     {
+      "t": "seal",
+      "n": 1
+     }
+    ]
+   },
+   "green": {
+    "name": "Yeşil Sandık",
+    "give": [
+     {
+      "t": "akce",
+      "n": 30000
+     },
+     {
+      "t": "yakut",
+      "n": 15
+     },
+     {
+      "t": "stone",
+      "g": 1,
+      "n": 3
+     },
+     {
+      "t": "ember",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "kos": [
+  {
+   "lvl": 50,
+   "f": "ocak",
+   "bots": true,
+   "yuva": 72,
+   "sandik": {
+    "blue": 24,
+    "green": 0,
+    "yok": 48
+   },
+   "savas": 999,
+   "net": {
+    "akce": -5452092,
+    "yakut": 960,
+    "kor": 72,
+    "muhur": 24,
+    "tas": [
+     0,
+     0,
+     48
+    ]
+   },
+   "hata": {
+    "claim:Nöbet başarısız oldu.": 48,
+    "start:closed": 4
+   },
+   "yuvalar": [
+    {
+     "s": 0,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 1,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 2,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 3,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 4,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 5,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 6,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 7,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 8,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 9,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 10,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 11,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 12,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 13,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 14,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 15,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 16,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 17,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 18,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 19,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 20,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 21,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 22,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 23,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 24,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 25,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 26,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 27,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 28,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 29,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 30,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 31,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 32,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 33,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 34,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 35,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 36,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 37,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 38,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 39,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 40,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 41,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 42,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 43,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 44,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 45,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 46,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 47,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 48,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 49,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 50,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 51,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 52,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 53,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 54,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 55,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 56,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 57,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 58,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 59,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 60,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 61,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 62,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 63,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 64,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 65,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 66,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 67,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 68,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 69,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 70,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 71,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    }
+   ]
+  },
+  {
+   "lvl": 65,
+   "f": "sancak",
+   "bots": true,
+   "yuva": 72,
+   "sandik": {
+    "blue": 25,
+    "green": 0,
+    "yok": 47
+   },
+   "savas": 996,
+   "net": {
+    "akce": -5267716,
+    "yakut": 1000,
+    "kor": 75,
+    "muhur": 25,
+    "tas": [
+     0,
+     0,
+     50
+    ]
+   },
+   "hata": {
+    "claim:Nöbet başarısız oldu.": 47,
+    "start:closed": 2
+   },
+   "yuvalar": [
+    {
+     "s": 0,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 1,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 2,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 3,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 4,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 5,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 6,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 7,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 8,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 9,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 10,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 11,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 12,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 13,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 14,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 15,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 16,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 17,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 18,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 19,
+     "sav": 12,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 20,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 21,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 22,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 23,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 24,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 25,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 26,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 27,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 28,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 29,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 30,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 31,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 32,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 33,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 34,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 35,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 36,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 37,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 38,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 39,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 40,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 41,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 42,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 43,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 44,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 45,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 46,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 47,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 48,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 49,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 50,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 51,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 52,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 53,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 54,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 55,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 56,
+     "sav": 14,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 57,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 58,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 59,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 60,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 61,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 62,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 63,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 64,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 65,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 66,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 67,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 68,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 69,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 70,
+     "sav": 13,
+     "boss": 1,
+     "sandik": "blue"
+    },
+    {
+     "s": 71,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    }
+   ]
+  },
+  {
+   "lvl": 60,
+   "f": "ocak",
+   "bots": false,
+   "yuva": 24,
+   "sandik": {
+    "blue": 0,
+    "green": 0,
+    "yok": 24
+   },
+   "savas": 336,
+   "net": {
+    "akce": -2279472,
+    "yakut": 0,
+    "kor": 0,
+    "muhur": 0,
+    "tas": [
+     0,
+     0,
+     0
+    ]
+   },
+   "hata": {
+    "claim:Nöbet başarısız oldu.": 24
+   },
+   "yuvalar": [
+    {
+     "s": 0,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 1,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 2,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 3,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 4,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 5,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 6,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 7,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 8,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 9,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 10,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 11,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 12,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 13,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 14,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 15,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 16,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 17,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 18,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 19,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 20,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 21,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 22,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    },
+    {
+     "s": 23,
+     "sav": 14,
+     "boss": 1,
+     "sandik": null
+    }
+   ]
+  }
+ ]
+}

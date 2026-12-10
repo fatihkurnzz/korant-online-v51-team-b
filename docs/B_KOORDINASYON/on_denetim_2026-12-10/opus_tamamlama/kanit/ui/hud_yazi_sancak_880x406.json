@@ -1,0 +1,100 @@
+{
+ "race": "sancak",
+ "port": "8790",
+ "acilis_gorsel": [
+  "b961d82a-8519-4008-bd12-87ebbc393467",
+  "img/korant-acilis.jpg",
+  "js/pk-giris-fb0cfbb282.js"
+ ],
+ "acilis_metin": "HAZIR\n%100\nYetenek ağacını sınıfının rolüne göre seç.",
+ "olzdice": {
+  "w": 32,
+  "h": 32
+ },
+ "olustur_gorsel": [],
+ "hub_acilir_pencere": null,
+ "hud_yazi": {
+  "toplam": 40,
+  "alti11": 31,
+  "alti9": 11,
+  "en_kucuk": [
+   {
+    "t": "DENEME SÜRÜMÜ",
+    "px": 6.7,
+    "cls": "k11t k11-denemet"
+   },
+   {
+    "t": "4:46",
+    "px": 7.8,
+    "cls": "k11t k11-suret"
+   },
+   {
+    "t": "Güç",
+    "px": 8,
+    "cls": "k11t k11-gucl"
+   },
+   {
+    "t": "PREMIUM",
+    "px": 8,
+    "cls": "k11t k11-prem t0"
+   },
+   {
+    "t": "1.500",
+    "px": 8.1,
+    "cls": "k11t k11-akcet"
+   },
+   {
+    "t": "Ansiklopedi",
+    "px": 8.1,
+    "cls": "k11t k11-navt k11-navt-ansiklo"
+   },
+   {
+    "t": "160/120",
+    "px": 8.3,
+    "cls": "s2-enr"
+   },
+   {
+    "t": "Menü",
+    "px": 8.4,
+    "cls": "k11t k11-menut"
+   },
+   {
+    "t": "30",
+    "px": 8.6,
+    "cls": "k11t k11-yakutt"
+   },
+   {
+    "t": "12:00",
+    "px": 8.6,
+    "cls": "k11t k11-saat"
+   },
+   {
+    "t": "272",
+    "px": 8.9,
+    "cls": "k11t k11-guc"
+   },
+   {
+    "t": "Açık",
+    "px": 9.3,
+    "cls": "k11t k11-havat"
+   },
+   {
+    "t": "3",
+    "px": 9.5,
+    "cls": "k11t k11-lv"
+   },
+   {
+    "t": "6",
+    "px": 9.6,
+    "cls": "B"
+   },
+   {
+    "t": "1",
+    "px": 9.6,
+    "cls": "B"
+   }
+  ]
+ },
+ "err": [],
+ "d404": []
+}
