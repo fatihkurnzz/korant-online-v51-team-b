@@ -91,3 +91,8 @@ html.giris2.gfx-low #loading .p27-fx { display: none; }
    görselleri inince (en geç 10 sn sonra kaynak.html) kaldırır; hızlı bağlantıda fark ~birkaç yüz ms, yavaş bağlantıda ilk
    dokunulabilir ekran 1,5–3 sn erken açılır. Görsel ve yerleşim aynıdır; yalnız indirme sırası değişir. ===== */
 html.ld-bekle #loading .ld-art, html.ld-bekle #loading .ld-blur { background-image: none !important; }
+
+/* ===== Kullanıcı kararı 10.12.2026: yükleme bitince aynı açılış görseli kalır; sunucu paneli/logo katmanı yok, yalnız "Oyuna gir" düğmesi ===== */
+html.giris2 #loading#loading#loading.basla .ld-foot { max-width: none !important; justify-items: center !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: calc(var(--sab, 0px) + 1px) !important; transform: none !important; width: auto !important; display: flex !important; justify-content: center; align-items: flex-end; gap: 0 !important; padding: 0 !important; }
+html.giris2 #loading.basla { --bw: max(170px, calc(var(--H) * .42)); }
+html.giris2 #loading.basla .ld-ipucu { display: none; }

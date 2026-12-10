@@ -62,10 +62,10 @@ function modelleriErtele(preloadModels) {
  *  yükleme ekranı görseli) indi — hangisi önce. Böylece ilk ekranın kendi indirmeleri oyun kodu ile bant genişliği paylaşmaz. */
 function ilkEkranBosaldi(L) {
   return new Promise(r => {
-    if (!L || L.classList.contains('ready')) return r();
+    if (!L || L.classList.contains('ready') || L.classList.contains('basla')) return r();
     const root = document.documentElement; let im = null;
     const bak = () => {
-      if (L.classList.contains('ready')) { mo.disconnect(); return r(); }
+      if (L.classList.contains('ready') || L.classList.contains('basla')) { mo.disconnect(); return r(); }
       if (!im && !root.classList.contains('ld-bekle')) { im = new Image(); im.onload = im.onerror = () => { mo.disconnect(); r(); }; im.src = 'img/korant-acilis.jpg'; } // CSS'in de istediği görsel (aynı adres)
     };
     const mo = new MutationObserver(bak);

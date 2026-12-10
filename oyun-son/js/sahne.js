@@ -52,7 +52,7 @@ try {
 // Dosya sınırı (docs/fable/DOSYA_SINIRI.md): amblem ve glif paketleri birlikte istendiğinden tek modülde (amblem-glif-png.js; gövdeler aynen)
 const AMBLEM_GLIF = import('./amblem-glif-png.js');
 AMBLEM_GLIF.then(({ amblem: m }) => {
-  root.style.setProperty('--amb-sancak', `url(${m.url('amblem-sancak')})`); root.style.setProperty('--amb-ocak', `url(${m.url('amblem-ocak')})`); root.style.setProperty('--logo-korant', `url(${m.url('logo')})`);
+  root.style.setProperty('--amb-sancak', 'none'); /* kullanıcı kararı 10.12.2026: Elentha kuş+güneş arması paketten ve her ekrandan kaldırıldı */ root.style.setProperty('--amb-ocak', `url(${m.url('amblem-ocak')})`); root.style.setProperty('--logo-korant', `url(${m.url('logo')})`);
   root.classList.add('amblemli');
 }).catch(() => {});
 // 23 Kas (C9/M3): Gemini C sınıfı arayüz glifleri (js/glif-png.js, 91 KB) → --gl-<ad>; html.glifli. Ana ekran rayları,

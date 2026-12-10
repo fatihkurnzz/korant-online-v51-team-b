@@ -47,7 +47,8 @@ export async function showStart() {
   const shown = window.DDLoad?.shownAt ?? 0;
   await new Promise(r => setTimeout(r, Math.max(0, MIN_LOADING_MS + 50 - (performance.now() - shown))));
   await gorsel;
-  L.classList.add('ready');
+  // Kullanıcı kararı (10.12.2026): yükleme bitince ekran AYNI açılış görseliyle kalır; sunucuyla ilgili hiçbir öğe gösterilmez, yalnız "Oyuna gir" düğmesi.
+  L.classList.add(g2() ? 'basla' : 'ready');
   let sel = SERVERS.find(s => s.id === localStorage.getItem(KEY) && pickable(s))?.id || SERVERS[0].id;
   const label = g2() || LOCAL || hasToken() ? 'Oyuna gir' : 'Giriş yap'; // P23 G1: yeni ekranda düğme hep "Oyuna gir" (giriş penceresi ardından açılır)
   return new Promise(resolve => {
@@ -72,27 +73,9 @@ export async function showStart() {
       resolve(s?.real ? sel : SERVERS[0].id);
     };
     const drawG2 = () => {
-      L.style.setProperty('--sv-bg', `url(data:image/webp;base64,${PNG.bg})`); L.style.setProperty('--sv-logo', `url(data:image/webp;base64,${PNG.logo})`);
-      L.style.setProperty('--sv-row', `url(data:image/webp;base64,${PNG.row})`); L.style.setProperty('--sv-row2', `url(data:image/webp;base64,${PNG.row2})`);
-      L.style.setProperty('--sv-panel', `url(data:image/webp;base64,${PNG.panel})`); L.style.setProperty('--sv-btn', `url(data:image/webp;base64,${PNG.btn})`);
-      startFx(L);
-      const row = s => `<button type="button" class="sv-row ${s.id === sel ? 'on' : 'off'} ${s.state}" role="radio" aria-checked="${s.id === sel}" ${pickable(s) ? '' : 'aria-disabled="true" tabindex="-1"'} data-s="${s.id}">
-        <b translate="no"><i class="sv-dot" aria-hidden="true"></i>${s.label || s.name}</b>${YAPIT() ? YAPIT().sunucuSatiri() : `<span class="sv-st">${STATE[s.state]}</span><span class="sv-pop ${s.pop || 'yok'}">${s.pop ? POP[s.pop] : '–'}</span>`}</button>`;
-      foot.innerHTML = `<div class="sv-logo" role="img" aria-label="Korant Online"></div>
-        <section class="sv-panel" aria-labelledby="svh"><h2 id="svh" class="sv-head">Sunucu Seçimi</h2><div class="sv-cols"><span><i aria-hidden="true"></i>Sunucu Adı</span><span><i aria-hidden="true"></i>Durum</span><span><i aria-hidden="true"></i>Nüfus</span></div><div class="sv-in">
-          <div class="sv-list" role="radiogroup" aria-labelledby="svh">${SERVERS.map(row).join('')}</div>
-          <p class="sv-note" aria-live="polite">${YAPIT()?.sunucuNotu?.() || ''}</p></div></section>
-        <button type="button" class="sv-go"><span lang="tr">Oyuna gir</span></button><div class="ld-note"></div>${YAPIT()?.satir?.() || ''}`;
-      const note = foot.querySelector('.sv-note');
-      foot.querySelectorAll('[data-s]').forEach(b => (b.onclick = () => {
-        const s = SERVERS.find(x => x.id === b.dataset.s);
-        if (!pickable(s)) { note.textContent = 'Bu sunucu kapalı.'; return; }
-        sel = s.id; foot.querySelectorAll('[data-s]').forEach(x => { const on = x.dataset.s === sel; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
-        note.textContent = s.real ? (YAPIT()?.sunucuNotu?.() || '') : 'Bu sunucu yakında açılıyor; giriş Ares\'e yönlenir.';
-      }));
-      foot.querySelector('.sv-go').onclick = go;
-      foot.querySelector('.sv-list').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-      foot.querySelector(`[data-s="${sel}"]`)?.focus({ preventScroll: true });
+      L.style.setProperty('--sv-btn', `url(data:image/webp;base64,${PNG.btn})`);
+      foot.innerHTML = `<button type="button" class="sv-go"><span lang="tr">Oyuna gir</span></button>${YAPIT()?.satir?.() || ''}`;
+      const btn = foot.querySelector('.sv-go'); btn.onclick = go;
     };
     draw();
   });
