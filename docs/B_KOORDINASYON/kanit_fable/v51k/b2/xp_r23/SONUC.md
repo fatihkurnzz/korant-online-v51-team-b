@@ -35,5 +35,22 @@ Notlar: Sv65 satırları `enrageTurn = 36` taşır (Dünya Baskını Kül Öfkes
 `enrageTurn == E` bekler; bu yüzden özet, yalnız bu kontrolü Sv65 için 36 kabul eden kopyayla çıkarıldı (`k1k2/s1_ozet_kul.py`, fark `s1_ozet_kul.diff`).
 Hesap yöntemi değişmedi. Bootstrap tohumu 667000003 (bu belgeyle yandı). Sv30/50 sonuçları önceki ölçümle aynı; Sv65 Kül Öfkesi ile 1,1000 → 1,1009.
 
+## Ekonomi defteri (`defter/`; aday `c85e364`, 22:57 → 23:23 UTC, konteyner yeniden başladıktan sonra kaldığı yerden)
+`b2_h1_ledger_run.py --prepare-humans` + `--jobs 4` + `b2_h1_ledger_ozet.py`: tüm rotalar rc=0; `complete = true`, **`gate3 = true`**,
+`normal_route.gate = true` (16/16 normal oyuncu Köz'ü Akın'dan, Köz harcamadan önce aldı; 65. günde 8/16 elinde tutuyor);
+`zero_received`: 18 senaryo/ufuk hücresinin hiçbirinde sıfır Köz alan oyuncu yok. Ham `defter/ham.tar.gz`, SHA `defter/SHA256SUMS`.
+
+## Keşif XP payı (`kesif/`; aday `c85e364`, `KESIF.xpShare = 0,03`, 640/640 koşu, hata 0)
+Ölçüt `../../kalan/kesif_pay/ON_KAYIT_2.md` Ö3' (k15x16, k1x4, k4x4 × dört kademe; H1 + Δ ∈ hedef ±1), H1 tabanı = R23 tam H1 (`tam/analiz.json`).
+Geçerlilik: G2 `aktif` first65 = H1 ham kaydı 128/128 aynı; G3 hata yok → **geçerli**.
+| Rota | Kademe 0 | Kademe 1 | Kademe 2 | Kademe 3 |
+|---|---:|---:|---:|---:|
+| k15x16 | 39,31 | 35,86 | 31,08 | 27,58 |
+| k1x4 | 39,56 | 36,11 | 31,20 | 27,64 |
+| k4x4 | 39,19 | 35,48 | **30,64** (Δ −1,00; alt sınır 31) | 27,20 |
+| k15s (bilgi) | 37,88 | 33,80 | 29,64 | 26,39 |
+**Ö3': KALDI — 11/12** (yalnız k4x4 kademe 2, 0,36 gün). Neden: R23 kademe 2 tabanını 32,11 → 31,64'e indirdi; aynı xpShare ile izin verilen kısalma
+1,11 → 0,64 güne düştü. Hüküm ön kayıt adım 5–6'ya göre `ON_KAYIT_3.md` ile sürüyor (ölçümden önce yazıldı).
+
 ## Açık
-Keşif payı tam seti ve ekonomi defteri R23 adayında koşuyor (sonuçları ayrı eklenecek). Bağımsız kabul / holdout kapsam dışı.
+Keşif ayar turu 1/2 (`ON_KAYIT_3.md`). Bağımsız kabul / holdout kapsam dışı.
