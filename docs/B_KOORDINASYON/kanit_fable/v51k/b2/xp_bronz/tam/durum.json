@@ -1,0 +1,21 @@
+{
+ "sema": "korant-h1-durum/1",
+ "kip": "gelistirici",
+ "kosu_bitti": true,
+ "altyapi_gecerli": true,
+ "duraklatildi": false,
+ "duraklatma_nedeni": null,
+ "tamamlanan_yorunge": 1024,
+ "kalan_yorunge": 0,
+ "kapi1": true,
+ "xp": true,
+ "hesaplama_tamam": true,
+ "kabul_kaniti": false,
+ "sinif": "geliştirici kalibrasyonu — kabul kanıtı DEĞİL",
+ "yorunge": {
+  "kosuldu": 38,
+  "yeniden_kullanildi": 986,
+  "gecersiz": 0
+ },
+ "hatalar": []
+}

@@ -1,0 +1,226 @@
+[
+ {
+  "race": "sancak",
+  "ad": "profile.k11h-pf",
+  "acildi": true,
+  "sonra": "|modal|ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "k11Kume:kart.k11-kume.k11h-kart",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "premium.k11h-prem",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "drawer.k11h-menu",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "onlineOpen.k11h-sandik",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "shop.k11h-akce",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "shop.k11h-enerji",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "yakutAl.k11h-yakut",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "k11Kume:sag.k11-kume.k11h-sag",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "p23Hava.k11h-hava",
+  "acildi": true,
+  "sonra": "||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "party.k11h-nav.k11h-nav-karakter",
+  "acildi": true,
+  "sonra": "win:karakter||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "bag.k11h-nav.k11h-nav-canta",
+  "acildi": true,
+  "sonra": "win:canta||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "codex.k11h-nav.k11h-nav-ansiklopedi",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "quests.k11h-nav.k11h-nav-gorev",
+  "acildi": true,
+  "sonra": "win:gorev||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "clan.k11h-nav.k11h-nav-klan",
+  "acildi": true,
+  "sonra": "win:klan||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "shop.k11h-nav.k11h-nav-kervan",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "savas.k11h-savas",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "ad": "cbFull.k11-kutu",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "sancak",
+  "hata": []
+ },
+ {
+  "race": "ocak",
+  "ad": "profile.k11h-pf",
+  "acildi": true,
+  "sonra": "|modal|ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "k11Kume:kart.k11-kume.k11h-kart",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "premium.k11h-prem",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "drawer.k11h-menu",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "onlineOpen.k11h-sandik",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "shop.k11h-akce",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "shop.k11h-enerji",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "yakutAl.k11h-yakut",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "k11Kume:sag.k11-kume.k11h-sag",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "p23Hava.k11h-hava",
+  "acildi": true,
+  "sonra": "||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "party.k11h-nav.k11h-nav-karakter",
+  "acildi": true,
+  "sonra": "win:karakter||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "bag.k11h-nav.k11h-nav-canta",
+  "acildi": true,
+  "sonra": "win:canta||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "codex.k11h-nav.k11h-nav-ansiklopedi",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "quests.k11h-nav.k11h-nav-gorev",
+  "acildi": true,
+  "sonra": "win:gorev||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "clan.k11h-nav.k11h-nav-klan",
+  "acildi": true,
+  "sonra": "win:klan||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "shop.k11h-nav.k11h-nav-kervan",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "savas.k11h-savas",
+  "acildi": true,
+  "sonra": "|modal|||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "ad": "cbFull.k11-kutu",
+  "acildi": true,
+  "sonra": "win:genel||ipucu||1|Genel||15"
+ },
+ {
+  "race": "ocak",
+  "hata": []
+ }
+]
