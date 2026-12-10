@@ -51,13 +51,13 @@ export const OZELLIKLER = [
   S('bildirim', 'yok', 'Cihaz bildirimleri', 'Gömülü çerçevede Notification API kullanılamaz; Bildirimler penceresi desteklenmediğini gösterir.', 'Device notifications', 'The Notification API is unavailable in the embedded frame; the Notifications window says so.'),
   S('cevrimdisi', 'yok', 'Çevrimdışı kurulum (servis çalışanı, ana ekrana ekleme)', 'Servis çalışanı bu ortamda reddedilir; yapıt derlemesi kaydı hiç denemez (sw.js yapıtta yok).', 'Offline install (service worker, add to home screen)', 'Service workers are refused here; the artifact build never registers one (sw.js not included).'),
   S('tam_ekran', 'yerel', 'Tam ekran', 'Yalnız dokunuş/tıklamayla istenir; izleyici reddederse oyun kısa bir uyarı verir ve pencerede sürer.', 'Fullscreen', 'Only requested from a tap/click; if the viewer refuses, the game shows a short notice and continues in the frame.'),
-  S('minidizi', 'yok', 'Mini Dizi videoları', 'Video dosyaları ana yayında da yok (bilinçli eksik); pencere "yakında" der.', 'Mini Series videos', 'Video files are absent from the main publication too (deliberate); the window says "coming soon".'),
+  S('minidizi', 'yok', 'Mini Dizi', 'Video dosyaları ana yayında da yok; bu sürümde Mini Dizi kapalıdır (giriş ve rozet gizli, ödül yolu kurallarda da kapalı).', 'Mini Series', 'Video files are absent from the main publication too; Mini Series is closed in this version (entry and badge hidden, reward path closed in the rules as well).'),
   S('destek', 'yerel', 'Sorun / Teknik Destek', 'Bildirim bu cihazdaki yerel dünyaya yazılır; kimseye ulaşmaz.', 'Report / Support', 'Reports are written to this device\'s local world; they reach nobody.'),
 ];
 
 // Pencere başlığına göre (düz başlık, tam ya da önek eşleşmesi) pencerenin üstünde gösterilen yerel kip notu. Oyun içi panelle aynı veri.
 export const PENCERE_NOTLARI = [
-  { b: ['Sohbet'], tr: 'Yerel kip: mesajın kimseye gitmez; buradaki adlar ve yanıtlar oyunun yapay oyuncularıdır.', en: 'Local mode: your message goes to nobody; names and replies here are the game\'s AI players.' },
+  { b: ['Sohbet'], tr: 'Yerel kip: mesajın yalnız bu cihazdaki yerel dünyaya yazılır, kimseye gitmez.', en: 'Local mode: your message is written only to this device\'s local world; it goes to nobody.' },
   { b: ['Arkadaşlar'], tr: 'Yerel kip: arkadaşlar ve "çevrimiçi" işaretleri yapay oyunculardır, gerçek kişi değil.', en: 'Local mode: friends and "online" markers are AI players, not real people.' },
   { b: ['Sıralama', 'Şan Divanı'], tr: 'Yerel kip: bu cihazdaki yerel dünyanın sıralaması (sen ve yapay oyuncular).', en: 'Local mode: rankings of this device\'s local world (you and AI players).' },
   { b: ['Canlı Meydan'], tr: 'Yerel kip: rakip yapay oyuncudur; bu savaş canlı eşleşme değildir.', en: 'Local mode: the opponent is an AI player; this is not live matchmaking.' },
@@ -80,7 +80,7 @@ export const HARIC = [
   { ne: 'kaynak.html ve paketlere girmiş ~190 kaynak modül/45 stil (tools/paket/durum.json kaynak_yalniz)', neden: 'Ana yayında da yok; yerlerine paketler (js/pk-*, css/pk-*) sunulur.', en: 'Not in the main publication either; bundles (js/pk-*, css/pk-*) are served instead.' },
   { ne: 'oyun-son/_tasarim/ (tasarım araçları, arşiv)', neden: 'Çalışma zamanı kullanmaz; ana yayında da yok.', en: 'Unused at runtime; not in the main publication either.' },
   { ne: 'masters/ (özgün ses master\'ları)', neden: 'Çalışma zamanı yüklemez; oyun yayındaki ses dosyalarını kullanır (yapıtta MP3 olarak).', en: 'Not loaded at runtime; the game uses the published audio files (as MP3 in the build).' },
-  { ne: 'Mini Dizi videoları (video/bolum-*.mp4)', neden: 'Depoda yok (ana yayında da bilinçli eksik başvuru).', en: 'Not in the repository (deliberately missing in the main publication too).' },
+  { ne: 'Mini Dizi videoları (video/bolum-*.mp4)', neden: 'Depoda yok; Mini Dizi bu sürümde kapalı (kırık vitrin sunulmaz).', en: 'Not in the repository; Mini Series is closed in this version (no broken showcase).' },
   { ne: 'Gerçek ödeme, cihaz bildirimi, kayıt dosyası indirme, pano okuma', neden: 'Yapıt ortamı reddeder (ödeme hiçbir derlemede yok).', en: 'Refused by the Artifact environment (payment exists in no build).' },
 ];
 
