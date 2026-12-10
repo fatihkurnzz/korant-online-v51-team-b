@@ -62,3 +62,38 @@ referansla aynı oran). Okunabilirlik için büyütme referans sadakatini düş�
 - "Maskeli SSIM yalnız teşhistir" → **uygulandı**; raporlanan bütün değerler maskesiz sabit bölgedir.
 - "44 px, TR/EN, üç profil, DOM'un zamanlayıcıyla baştan kurulmaması, sohbet sekmelerinin gerçek düğme olması" → **uygulandı ve denetlendi** (§2; sayaçlar yalnız kendi metin düğümünü günceller).
 - Paketin hazır `korant-hud.js/css` iskeletini aynen almak → **alınmadı**; oyunun mevcut `ACT`/store bağları ve `ui-hub.js` üstüne kuruldu (eylem kaybı riski yok, tek kaynak).
+
+## 5. Ek (10.12.2026): sohbet ve alt menü bölgeleri ≥ 90
+
+Aynı araç (`tools/hud11/tur.sh` → `measure_fidelity` bölgeleri, 1334×750, maskesiz), paketlenmiş `index.html`. Önce = `c5cd3ee`, sonra = `4d94a0c` + bu değişiklik.
+Ölçüm aracı, bölge kutuları ve maske değişmedi. Kayıt: `olcum_2026-12-10/` (çekim, `olcum.json`, ısı haritası, `once/`, `denetim/`).
+
+| Bölge | Elentha önce | Elentha sonra | Kragmir önce | Kragmir sonra |
+|---|---|---|---|---|
+| Tam ekran | 93,56 | 93,89 | 93,78 | 94,20 |
+| bottom_chat | 89,48 | **90,98** | 88,28 | **90,42** |
+| bottom_6_nav | 87,89 | **90,52** | 87,11 | **90,61** |
+| top_left_player (kapsam dışı) | 85,39 | 85,49 | 87,65 | 87,65 |
+| top_right_resources | 96,23 | 96,23 | 97,05 | 97,05 |
+| center_capital_and_labels | 94,16 | 94,20 | 94,72 | 94,74 |
+| bottom_savas_trial | 94,71 | 94,82 | 93,39 | 93,45 |
+| left_rail | 96,48 | 96,55 | 94,54 | 94,84 |
+
+Tekrar ölçümlerde (3 tur) sapma ±0,1–0,2 (ortam zerresi katmanı); sohbet/alt menü her turda ≥ 90,39.
+
+Yapılanlar:
+- **Yazı** (`tools/hud11/ayar/*.json` → `yazi_css.py` → `css/v51-hud11-yazi.css`; `css/v51-hud11.css`): alt menü etiketleri, sohbet satırı ve sekme adları
+  referanstaki boyuta büyütüldü, ince kontur (`-webkit-text-stroke`) ile dolgunlaştırıldı, renkleri referanstan örneklenen tonlara çekildi; sohbet satırı
+  referanstaki gibi "arenada..." ile biter. Yazı canlı DOM yazısıdır; bulanıklaştırma yok, yeni yazı tipi dosyası yok.
+- **Rozet ve karo**: rozet rakamı K11 Sans 500, rozet/karo konumları alt piksel düzeyinde referans kutusuna oturtuldu.
+- **Sahne** (`tools/hud11/sahne.py`, `sahneler/baskent_{elentha,kragmir}_v11.webp`): alt menü karoları, sohbet sekmeleri ve sohbet plakasının ÜSTÜNDEKİ
+  sahne bandında "referans sahnesi / temiz plaka" geçiş sınırı düzleştirildi (parça kutusunun 2 px üstünde biter). Eskiden bu geçiş dalgalıydı ve parçaların
+  hemen üstünde yer yer temiz plaka görünüyordu. Sahneye hiçbir HUD pikseli (yazı, rozet, sohbet satırı, karo, sekme) girmedi; eski/yeni fark gözle denetlendi,
+  yalnız zemin/bina dokusu değişti. Karolar arası boşluklar temiz plaka olarak kaldı.
+
+Bilinen sınırlar:
+- Referanstaki alt şerit yazısı kalın, düşük kontrastlı bir serif'tir; sans (Roboto) denemesi daha düşük ölçtü (Elentha sohbet 90,2 / serif 90,9), serif korundu.
+- Kragmir pasif sekme adları referans boyutunun ≈ %91'i: tam boyutta sohbet 89,5–90,0 (sınırda) ölçtü; kararlı ≥ 90 için bu değer seçildi.
+- Paylar dar (0,4–1,0 puan). `top_left_player` hâlâ < 90 (bu işin kapsamı dışı, değişmedi).
+- Düzen denetimi 12/12 GEÇTİ (2 halk × TR/EN × 667×375, 880×406, 915×412: 44 px altı hedef 0, taşma/örtüşme/yazı çakışması/JS hatası 0); tıklama 36/36 GEÇTİ.
+- `independent_acceptance: false`, `p8_ready: false` (değişmedi).

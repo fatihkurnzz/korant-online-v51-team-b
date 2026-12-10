@@ -31,6 +31,14 @@ for irk, rf, bgf, cikti in (('sancak', '2737.jpg', 'bg_elentha.webp', 'baskent_e
     ref = ref.copy(); ref[y0:, x0:x1] = bant[12:]; g = np.ones((H - y0, x1 - x0), np.float32)
     g[:6] = np.linspace(0, 1, 6)[:, None]; g[:, :8] *= np.linspace(0, 1, 8)[None]; g[:, -8:] *= np.linspace(1, 0, 8)[None]
     a[y0:, x0:x1, 0] *= (1 - g)
+    # Alt HUD parçalarının ÜSTÜ: alçak frekans maskesi parça üst kenarının üstünde düzensiz kabarıp HUD'suz sahneyi de temiz plakaya çeviriyordu.
+    # Parça kutusunun (uret.py tablo) üst kenarının 2 px üstünde maske düz çizgiyle biter (5 px geçiş); kutunun içine girilmez, HUD pikseli sahneye geçmez.
+    cy = 0 if irk == 'sancak' else 2
+    for xa, xb, ust in ((644, 1254, 745), (104, 198, 728), (204, 474, 730), (486, 608, 766 + cy), (24, 92, 766 + cy)):   # alt menü karoları · etkin sekme · öteki sekmeler · sohbet levhası (sekmelerin sağı / solu)
+        ya, yb, xa, xb = int((ust - 45) * f), int((ust - 2) * f), int(xa * f), int(xb * f); yr = int((ust - 7) * f)
+        r = np.clip((np.arange(ya, yb, dtype=np.float32) - yr) / (yb - yr), 0, 1)[:, None] * np.ones((1, xb - xa), np.float32)
+        r[:, :10] = np.maximum(r[:, :10], np.linspace(1, 0, 10)[None]); r[:, -10:] = np.maximum(r[:, -10:], np.linspace(0, 1, 10)[None])
+        a[ya:yb, xa:xb, 0] *= r
     out = (bg * a + ref * (1 - a)).round().clip(0, 255).astype(np.uint8)
     cv2.imwrite(str(KOK / 'oyun-son' / 'sahneler' / cikti), out, [cv2.IMWRITE_WEBP_QUALITY, 92])
     print(irk, 'HUD altı oranı %.1f%%' % (100 * (k > 0).mean()), (KOK / 'oyun-son' / 'sahneler' / cikti).stat().st_size, 'bayt')

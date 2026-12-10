@@ -1,0 +1,17 @@
+SSIM %, maskesiz, 1334x750, paketlenmis index.html; once = c5cd3ee, sonra = 4d94a0c + bu degisiklik
+sancak: tam 93.56 -> 93.89
+  top_left_player: 85.39 -> 85.49
+  top_right_resources: 96.23 -> 96.23
+  center_capital_and_labels: 94.16 -> 94.2
+  bottom_chat: 89.48 -> 90.98
+  bottom_6_nav: 87.89 -> 90.52
+  bottom_savas_trial: 94.71 -> 94.82
+  left_rail: 96.48 -> 96.55
+ocak: tam 93.78 -> 94.2
+  top_left_player: 87.65 -> 87.65
+  top_right_resources: 97.05 -> 97.05
+  center_capital_and_labels: 94.72 -> 94.74
+  bottom_chat: 88.28 -> 90.42
+  bottom_6_nav: 87.11 -> 90.61
+  bottom_savas_trial: 93.39 -> 93.45
+  left_rail: 94.54 -> 94.84

@@ -122,7 +122,7 @@ const SINIF = { warrior: 'Savaşçı', rogue: 'Suikastçı', mage: 'Büyücü', 
   }
   for (const k of ['boss_kul_lordu', 'boss_kadim']) ogeV(bb, V(`p26-savas-png/${k}.webp`), 'p26_' + k, k === 'boss_kul_lordu' ? 'Kül Lordu' : 'Kadim', { tek: true, kw: 220, kh: 220 }); }
 { const b = bolum('arma', 'Sancaklar, rozetler ve armalar', 'Halk armaları, logolar, Zafer Anıtı sancakları, rozet/madalya, kademe tacı, HUD arma parçaları.');
-  ogeV(b, I('v51_armalar/amblem_elentha_g8.webp'), 'amblem_elentha', 'Arma: Elentha', { halk: 'sancak', tek: true, kw: 240, kh: 240, kq: 50 }); ogeV(b, I('v51_armalar/amblem_kragmir_g8.webp'), 'amblem_kragmir', 'Arma: Kragmir', { halk: 'ocak', tek: true, kw: 240, kh: 240, kq: 50 });
+  /* Elentha arması 10.12.2026 kullanıcı kararıyla kaldırıldı */ ogeV(b, I('v51_armalar/amblem_kragmir_g8.webp'), 'amblem_kragmir', 'Arma: Kragmir', { halk: 'ocak', tek: true, kw: 240, kh: 240, kq: 50 });
   for (const [m, k, a] of [['amblem-glif-png', 'logo', 'Logo'], ['amblem-glif-png', 'amblem-sancak', 'Amblem (Elentha)'], ['amblem-glif-png', 'amblem-ocak', 'Amblem (Kragmir)'],
     ['gp-p28-anit', 'img_p28_anit_bayrak_elentha', 'Zafer Anıtı sancağı (Elentha)'], ['gp-p28-anit', 'img_p28_anit_bayrak_kragmir', 'Zafer Anıtı sancağı (Kragmir)'], ['gp-p28-anit', 'img_p28_anit_zafer_sandigi', 'Zafer sandığı'],
     ['p25-a-png', 'rozet', 'Rozet'], ['p25-a-png', 'rozet_ocak', 'Rozet (Kragmir)'], ['p25-a-png', 'kart_celik', 'Kart: çelik'], ['p25-a-png', 'kart_altin', 'Kart: altın'], ['p25-a-png', 'kart_bronz', 'Kart: bronz'],

@@ -13,19 +13,19 @@ html.k11[data-faction="sancak"] .k11hud .k11t.k11-enerjit { --fs: 17.6; --sx: 1;
 html.k11[data-faction="sancak"] .k11hud .k11t.k11-yakutt { --fs: 18.67; --sx: 1.03; --x: 1290; --y: 66; --fw: 500; --ls: 0; }
 html.k11[data-faction="sancak"] .k11hud .k11t.k11-saat { --fs: 18.67; --sx: 1; --x: 1364; --y: 113.5; --fw: 500; --ls: 0; }
 html.k11[data-faction="sancak"] .k11hud .k11t.k11-havat { --fs: 19.38; --sx: 0.96; --x: 1444.5; --y: 112.5; --fw: 500; --ls: -0.4; }
-html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-karakter { --fs: 20.5; --sx: 1; --x: 693.5; --y: 837; --fw: 600; --ls: 0; }
-html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-canta { --fs: 20.91; --sx: 1; --x: 795.5; --y: 836.5; --fw: 500; --ls: 0; }
-html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-ansiklopedi { --fs: 17.2; --sx: 1; --x: 897; --y: 836.5; --fw: 600; --ls: -0.1; }
-html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-gorev { --fs: 20.5; --sx: 1; --x: 999.5; --y: 835.5; --fw: 600; --ls: 0; }
-html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-klan { --fs: 20.91; --sx: 0.98; --x: 1100; --y: 837; --fw: 400; --ls: 0.2; }
-html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-kervan { --fs: 20.91; --sx: 1; --x: 1200.5; --y: 836.5; --fw: 400; --ls: -0.2; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-karakter { --fs: 20.9; --sx: 1; --x: 693.5; --y: 837; --fw: 400; --ls: 0; --st: 0.6; --sa: 0.9; --c: #c5b698; --gr: 8; --ga: 1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-canta { --fs: 20.9; --sx: 1; --x: 795.5; --y: 836.5; --fw: 400; --ls: 0.15; --st: 0.6; --sa: 0.9; --c: #c5b698; --gr: 8; --ga: 1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-ansiklopedi { --fs: 17.66; --sx: 1; --x: 897; --y: 836.5; --fw: 400; --ls: -0.1; --st: 0.6; --sa: 0.9; --c: #c5b698; --gr: 8; --ga: 1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-gorev { --fs: 20.9; --sx: 1; --x: 999; --y: 836.5; --fw: 400; --ls: -0.15; --st: 0.6; --sa: 0.9; --c: #c5b698; --gr: 8; --ga: 1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-klan { --fs: 20.9; --sx: 0.99; --x: 1099.5; --y: 837; --fw: 400; --ls: 0.05; --st: 0.6; --sa: 0.9; --c: #c5b698; --gr: 8; --ga: 1; }
+html.k11[data-faction="sancak"] .k11hud .k11t.k11-navt-kervan { --fs: 20.9; --sx: 1; --x: 1200.5; --y: 836.5; --fw: 400; --ls: -0.2; --st: 0.6; --sa: 0.9; --c: #c5b698; --gr: 8; --ga: 1; }
 html.k11[data-faction="sancak"] .k11hud .k11t.k11-savast { --fs: 34.32; --sx: 1; --x: 1423.5; --y: 799; --fw: 700; --ls: -0.2; }
 html.k11[data-faction="sancak"] .k11hud .k11t.k11-denemet { --fs: 14.14; --sx: 1; --x: 1390.5; --y: 737.5; --fw: 600; --ls: 0; }
-html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-msgs > :last-child { --fs: 22.64; --sx: 0.97; --x: 0.5; --y: 0; --fw: 400; --ls: 0; }
-html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(1) { --fs: 20.09; --sx: 1; --tx: -1; --ty: 4; --fw: 700; --ls: -0.1; }
-html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --fs: 18.86; --sx: 0.96; --tx: 0; --ty: 2; --fw: 600; --ls: 0.4; }
-html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --fs: 18.86; --sx: 0.98; --tx: 0; --ty: 2; --fw: 600; --ls: 1; }
-html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --fs: 18.86; --sx: 1; --tx: 0; --ty: 2; --fw: 600; --ls: 1; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-msgs > :last-child { --fs: 23.32; --sx: 0.95; --x: 0.5; --y: -0.5; --fw: 400; --ls: -0.1; --st: 0.8; --sa: 0.5; --c: #f2f5f6; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(1) { --fs: 20.82; --sx: 0.9; --tx: 0; --ty: 3; --fw: 600; --ls: -0.4; --st: 0.3; --sa: 0.5; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --fs: 21.8; --sx: 0.9; --tx: 0; --ty: 3; --fw: 600; --ls: -0.7; --st: 0.3; --sa: 0.5; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --fs: 21.8; --sx: 0.9; --tx: 0; --ty: 3; --fw: 600; --ls: -0.7; --st: 0.3; --sa: 0.5; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --fs: 21.8; --sx: 0.9; --tx: 0; --ty: 3; --fw: 600; --ls: -0.6; --st: 0.3; --sa: 0.5; }
 html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-anvil:not(.me) .s2n { --fs: 23.52; --sx: 1; --x: 2.5; --y: 0.5; --fw: 500; --ls: 0.1; }
 html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-mine:not(.me) .s2n { --fs: 23.05; --sx: 1; --x: -0.5; --y: 3.5; --fw: 600; --ls: -0.2; }
 html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-han:not(.me) .s2n { --fs: 22.08; --sx: 1.01; --x: 1; --y: 0; --fw: 600; --ls: 0.3; }
@@ -36,6 +36,25 @@ html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels
 html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-karaborsa:not(.me) .s2n { --fs: 24; --sx: 0.88; --x: 4.5; --y: 0.5; --fw: 500; --ls: -0.2; }
 html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-wheel:not(.me) .s2n { --fs: 24; --sx: 1; --x: -1; --y: 1; --fw: 500; --ls: 0.3; }
 html.k11[data-sehir2="1"][data-hub2d="sancak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-ahir:not(.me) .s2n { --fs: 22.48; --sx: 0.94; --x: 1; --y: 2; --fw: 700; --ls: 0.4; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs { --c: #98b6d4; --ca: #e4ead9; }
+html.k11[data-faction="sancak"] .k11hud .k11p.k11-nav-karakter { --x: 649.5; --y: 745; --w: 91; --h: 93; }
+html.k11[data-faction="sancak"] .k11hud .k11p.k11-nav-canta { --x: 752; --y: 745; --w: 90.5; --h: 93; }
+html.k11[data-faction="sancak"] .k11hud .k11p.k11-nav-ansiklopedi { --x: 853.25; --y: 745.25; --w: 90.5; --h: 93; }
+html.k11[data-faction="sancak"] .k11hud .k11p.k11-nav-gorev { --x: 955; --y: 745.25; --w: 92.25; --h: 92.75; }
+html.k11[data-faction="sancak"] .k11hud .k11p.k11-nav-klan { --x: 1056; --y: 745.25; --w: 92.25; --h: 92.5; }
+html.k11[data-faction="sancak"] .k11hud .k11p.k11-nav-kervan { --x: 1157; --y: 745; --w: 92; --h: 93; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz.k11-rz-karakter { --x: 704.25; --y: 745.5; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz.k11-rz-canta { --x: 805.88; --y: 745.5; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz.k11-rz-ansiklopedi { --x: 906.88; --y: 745.5; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz.k11-rz-gorev { --x: 1009.5; --y: 745.5; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz.k11-rz-klan { --x: 1109.88; --y: 745.5; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz.k11-rz-kervan { --x: 1210.88; --y: 745.5; }
+html.k11[data-faction="sancak"] .k11hud .k11-rz { --rs: 38; --rfs: 20.5; --rfw: 500; --rst: 0.2; --rx: 0.5; --ry: 0.5; --rsx: 1; --rc: #f8e9ea; --rff: "K11 Sans", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button.on:nth-child(1) { --x: 99.5; --w: 104.75; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --x: 199.5; --w: 92; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --x: 293.5; --w: 92; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --x: 385.5; --w: 92; }
+html.k11.sehir2[data-sehir2][data-faction="sancak"]:not(#_):not(#__) #game #chatbar .cb-msgs { --cb: 14; --pl: 15.5; --ph: 84; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-lv { --fs: 17.22; --sx: 1; --x: 89.5; --y: 130.5; --fw: 400; --ls: 0.3; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-ad { --fs: 20.24; --sx: 0.98; --x: 161.5; --y: 53.5; --fw: 600; --ls: 0.1; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-gucl { --fs: 19.31; --sx: 0.97; --x: 193.5; --y: 89.5; --fw: 400; --ls: -0.2; }
@@ -49,19 +68,19 @@ html.k11[data-faction="ocak"] .k11hud .k11t.k11-enerjit { --fs: 16.46; --sx: 0.9
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-yakutt { --fs: 16.62; --sx: 0.99; --x: 1279.5; --y: 61.5; --fw: 500; --ls: -0.2; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-saat { --fs: 19; --sx: 0.92; --x: 1201.5; --y: 107; --fw: 500; --ls: 0.1; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-havat { --fs: 19; --sx: 0.94; --x: 1287.5; --y: 107; --fw: 500; --ls: -0.2; }
-html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-karakter { --fs: 20.5; --sx: 1; --x: 693.5; --y: 836.5; --fw: 600; --ls: -0.1; }
-html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-canta { --fs: 20.91; --sx: 1; --x: 795.5; --y: 836.5; --fw: 400; --ls: 0.3; }
-html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-ansiklopedi { --fs: 17.2; --sx: 1; --x: 897; --y: 836.5; --fw: 600; --ls: -0.1; }
-html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-gorev { --fs: 20.5; --sx: 1; --x: 999; --y: 835.5; --fw: 600; --ls: 0; }
-html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-klan { --fs: 20.91; --sx: 1.02; --x: 1100; --y: 837; --fw: 400; --ls: -0.1; }
-html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-kervan { --fs: 20.91; --sx: 1; --x: 1200.5; --y: 836.5; --fw: 400; --ls: -0.2; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-karakter { --fs: 20.9; --sx: 1.03; --x: 693; --y: 836.5; --fw: 400; --ls: -0.25; --st: 0.6; --sa: 0.9; --c: #c4ae90; --gr: 8; --ga: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-canta { --fs: 20.9; --sx: 1; --x: 795.5; --y: 836.5; --fw: 400; --ls: 0.2; --st: 0.6; --sa: 0.9; --c: #c4ae90; --gr: 8; --ga: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-ansiklopedi { --fs: 17.66; --sx: 0.99; --x: 897; --y: 836.5; --fw: 400; --ls: -0.1; --st: 0.6; --sa: 0.9; --c: #c4ae90; --gr: 8; --ga: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-gorev { --fs: 20.9; --sx: 0.99; --x: 999; --y: 835.5; --fw: 400; --ls: 0; --st: 0.6; --sa: 0.9; --c: #c4ae90; --gr: 8; --ga: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-klan { --fs: 20.9; --sx: 0.98; --x: 1100; --y: 837; --fw: 400; --ls: 0.15; --st: 0.6; --sa: 0.9; --c: #c4ae90; --gr: 8; --ga: 0; }
+html.k11[data-faction="ocak"] .k11hud .k11t.k11-navt-kervan { --fs: 20.9; --sx: 1; --x: 1200.5; --y: 836.5; --fw: 400; --ls: -0.2; --st: 0.6; --sa: 0.9; --c: #c4ae90; --gr: 8; --ga: 0; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-savast { --fs: 34.32; --sx: 1; --x: 1423.5; --y: 799; --fw: 700; --ls: -0.2; }
 html.k11[data-faction="ocak"] .k11hud .k11t.k11-denemet { --fs: 13.6; --sx: 1; --x: 1390.5; --y: 739; --fw: 600; --ls: 0.3; }
-html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-msgs > :last-child { --fs: 23.1; --sx: 0.95; --x: 0.5; --y: -2.5; --fw: 400; --ls: 0; }
-html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(1) { --fs: 20.09; --sx: 1; --tx: -1; --ty: 2; --fw: 600; --ls: 0.1; }
-html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --fs: 18.86; --sx: 1.06; --tx: 0; --ty: 2; --fw: 700; --ls: 0.4; }
-html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --fs: 18.86; --sx: 1; --tx: -6; --ty: 2.5; --fw: 400; --ls: 1; }
-html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --fs: 18.86; --sx: 1.12; --tx: 0; --ty: 3; --fw: 600; --ls: 1; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-msgs > :last-child { --fs: 23.1; --sx: 0.95; --x: 0.5; --y: -2.5; --fw: 400; --ls: 0; --st: 0.9; --sa: 0.5; --c: #f8f2f0; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(1) { --fs: 21; --sx: 1.02; --tx: 0; --ty: 3; --fw: 600; --ls: -0.35; --st: 0; --sa: 0.5; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --fs: 20.6; --sx: 1.12; --tx: 0; --ty: 3; --fw: 600; --ls: -0.2; --st: 0; --sa: 0.5; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --fs: 20.6; --sx: 1; --tx: -7; --ty: 3.5; --fw: 600; --ls: 0.05; --st: 0; --sa: 0.5; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --fs: 20.6; --sx: 1.1; --tx: -1; --ty: 3; --fw: 600; --ls: 0; --st: 0; --sa: 0.5; }
 html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-anvil:not(.me) .s2n { --fs: 19.69; --sx: 1; --x: 0; --y: 1; --fw: 500; --ls: -0.4; }
 html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-mine:not(.me) .s2n { --fs: 21.4; --sx: 1.03; --x: 4; --y: 1; --fw: 500; --ls: -0.1; }
 html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-han:not(.me) .s2n { --fs: 18.9; --sx: 1; --x: 0; --y: 2; --fw: 400; --ls: 0; }
@@ -72,3 +91,22 @@ html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .
 html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-karaborsa:not(.me) .s2n { --fs: 18.93; --sx: 1; --x: -0.5; --y: 0.5; --fw: 400; --ls: 0; }
 html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-wheel:not(.me) .s2n { --fs: 20.16; --sx: 1.03; --x: -3; --y: 0.5; --fw: 500; --ls: -0.1; }
 html.k11[data-sehir2="1"][data-hub2d="ocak"][data-faction] #game #hud #blabels .blabel.s2.s2y.s2-ahir:not(.me) .s2n { --fs: 18.55; --sx: 1; --x: 0; --y: 1; --fw: 500; --ls: 0.3; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs { --c: #b3987f; --ca: #f6d2bb; }
+html.k11[data-faction="ocak"] .k11hud .k11p.k11-nav-karakter { --x: 650; --y: 745; --w: 90.5; --h: 92.75; }
+html.k11[data-faction="ocak"] .k11hud .k11p.k11-nav-canta { --x: 751.5; --y: 745; --w: 91.25; --h: 93; }
+html.k11[data-faction="ocak"] .k11hud .k11p.k11-nav-ansiklopedi { --x: 853; --y: 745.25; --w: 91.25; --h: 93; }
+html.k11[data-faction="ocak"] .k11hud .k11p.k11-nav-gorev { --x: 955; --y: 744.75; --w: 91.75; --h: 93.25; }
+html.k11[data-faction="ocak"] .k11hud .k11p.k11-nav-klan { --x: 1056; --y: 745; --w: 92; --h: 93; }
+html.k11[data-faction="ocak"] .k11hud .k11p.k11-nav-kervan { --x: 1156.75; --y: 744.5; --w: 92; --h: 93; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz.k11-rz-karakter { --x: 704.25; --y: 745.5; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz.k11-rz-canta { --x: 805.88; --y: 745.5; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz.k11-rz-ansiklopedi { --x: 906.88; --y: 745.5; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz.k11-rz-gorev { --x: 1009.5; --y: 745.5; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz.k11-rz-klan { --x: 1109.88; --y: 745.5; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz.k11-rz-kervan { --x: 1210.88; --y: 745.5; }
+html.k11[data-faction="ocak"] .k11hud .k11-rz { --rs: 38; --rfs: 20.5; --rfw: 500; --rst: 0.2; --rx: 0.5; --ry: 0.5; --rsx: 1; --rc: #f7e8e8; --rff: "K11 Sans", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button.on:nth-child(1) { --x: 99.75; --w: 103.75; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(2) { --x: 199.5; --w: 92; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(3) { --x: 293.5; --w: 92; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-tabs button:nth-child(4) { --x: 385.5; --w: 92; }
+html.k11.sehir2[data-sehir2][data-faction="ocak"]:not(#_):not(#__) #game #chatbar .cb-msgs { --cb: 12; --pl: 15.5; --ph: 84.25; }

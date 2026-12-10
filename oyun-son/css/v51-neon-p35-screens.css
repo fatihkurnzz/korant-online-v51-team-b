@@ -20,7 +20,7 @@ html[data-faction="elentha"] {
   --neon-stone: #D8DEE9;
   --neon-accent: #C5A059;
   --neon-accent-glow: rgba(74, 152, 245, 0.42);
-  --neon-crest: url('../img/v51_armalar/amblem_elentha_g8.webp');
+  --neon-crest: none; /* kullanıcı kararı 10.12.2026: Elentha kuş+güneş arması kaldırıldı */
   --neon-frame: url('../img/p35/elentha_panel_frame_9slice.webp');
   --neon-frame-slice: 72;
   --neon-header-rib: url('../img/p35/elentha_header_ribbon.webp');
