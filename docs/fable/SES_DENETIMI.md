@@ -339,3 +339,47 @@ Bu bölüm hukuki değerlendirme değildir; yalnız hangi kaydın nerede olduğu
 | `test/tarayici/v51_ses_yaratik.js sancak` / `ocak` | geçti / geçti (ocak ilk koşuda 50 sn savaş süresi içinde bitmedi — yük ≈6,4 iken; ikinci koşu geçti, kanıt ikinci koşu) |
 | `test/tarayici/ses_dongu.js` (kendi Range sunucusu, 8775) | 58/58 çözme, 44/44 dikiş; akış boşluğu ölçüldü |
 | `bash test/calistir.sh` (tarayıcısız) | 33/34 geçti; `KORANT_V11_PVP_DISPATCH` 170 sn zaman aşımı (yük ≈6,4, boş günlük). Tek başına 600 sn sınırla: geçti, 148 sn (yalnız `shared/` okur; bu iş `shared/`'a dokunmadı). `birim/ses_denetim`, `birim/v51_ses` geçti |
+
+## 10.12 ek — ses ön denetimi bulgularının kapatılması
+
+Hiçbir değişiklik **kulakla doğrulanmadı**; aşağıdakiler ölçüm, kod okuma ve birim testidir.
+
+### Tepe (true peak) düzeltmesi
+
+Opus dosyalarında kazanç kayıpsız uygulandı (`tools/ses/opus_kazanc.py`: OpusHead çıkış kazancı; yalnız 2 bayt + sayfa CRC değişir, ses verisi yeniden kodlanmaz). Ölçüm `tools/ses/ses_olc.py` (ffmpeg ebur128), ham `docs/fable/kanit/ses/olcum_ham.json`.
+
+| Dosya | Kazanç | TP önce → sonra (dBTP) | LUFS önce → sonra | Not |
+|---|---|---|---|---|
+| `audio/kizil-goz.ogg` | −2,2 dB | +1,0 → −1,2 | −12,2 → −14,4 | 24 kırpık örnek → 0; korunan `.mp3` dokunulmadı |
+| `audio/v51/muzik/m09_pvp_arena.ogg` | −0,5 dB | −0,7 → −1,2 | −15,8 → −16,3 | |
+
+İstisna kalanlar (`test/birim/ses_denetim.mjs` `TP_ISTISNA`, diğer her dosya ≤ −1 dBTP ve kırpık örnek 0):
+
+| Dosya | TP (dBTP) | Neden |
+|---|---|---|
+| `audio/kizil-goz.mp3` | −0,5 | Korunan özgün varlık; değiştirilmez. Oyun Opus destekli tarayıcıda `.ogg`'u çalar. |
+| `audio/v51/muzik/m04_acik_dunya_karanlik.m4a` | −0,2 | AAC'de kayıpsız kazanç yok. Yeniden kodlama denemesi tepeyi yükseltti: −1,2 dB → **+1,0 dBTP**, −1,6 dB → **+0,3 dBTP** (ölçüldü). Mevcut kopya en düşük tepeli seçenek. |
+| `audio/v51/muzik/s03_seviye_atlama.m4a` | −0,1 | −1,2 dB yeniden kodlama −0,4 dBTP; −1,6 dB −1,6 dBTP'ye iner ama ikinci kayıplı kuşak ve `.ogg` (−14,6 LUFS) ile 1,7 LU ses yüksekliği farkı (−16,3 LUFS) doğar. Yedek kopya (Opus çalmayan tarayıcı) için bu bedel seçilmedi. |
+
+`decodeAudioData` float çözer; bu iki AAC'nin −0,1/−0,2 dBTP tepesi 0 dBFS altında olduğundan en yüksek ayarda (ana 1 × müzik 1) bile çıkışta kırpılmaz; varsayılan ana 0,7 × müzik 0,5'tir (`audio.js AUDIO_DEFAULTS`). Bu bir hesap/kod okumasıdır, dinleme değildir.
+
+### Kod düzeltmeleri
+
+- **Zafer kilidi:** `audio.js` `Gate.release(name)`; `stop()` kilidi bırakır. Önceden `bt.victory` durdurulsa da ≈9,6 sn yeniden çalınamıyordu.
+- **Baskın/klan boss bitişi:** `sfx.js` `'battle.finish'` → Baskın ve klan boss sonunda `ui.reward`.
+- **Sessiz eylemler:** Keşif, Hızlı Av, balık, aylık giriş, ana görev, Destan, Han, Ahır, Zafer/çevrimiçi/rütbe ödülleri, Nöbet ödülü, promosyon, Karaborsa ve NPC alım/satımı ses eşlemesi aldı; `collection.claim` (koleksiyon ödülü) da eklendi.
+- **Ölü eşlemeler silindi:** `idle.collect`, `farm.start`, `farm.collect`, `hero.recruit`, `hero.rename` (shared'de işlemi yok ya da kaldırılmış). `test/birim/ses_on_denetim.mjs` bölüm 9: her `ACTION_SFX` anahtarı `shared/`'da gerçek bir işlem olmalı (sahte anahtar karşı durumu yakalanıyor).
+- **Kristal Nöbeti sonucu:** `ui-nobet.js` sonucu `coop:<id>` kimliğiyle gösterir; `ui-ses.js` aynı kimlikle tekilleştirir (önce `id: 0` her ortak savaşı aynı sonuç saydırıyordu).
+- **Ayarlar → Dene:** müzik kanalı `s03_seviye_atlama`, ses kanalı halka göre tüccar karşılaması çalar; kayıtlı ses dosyaları kapalıysa TR/EN açıklama gösterilir.
+- **Sunucu:** `.m4a` → `audio/mp4` MIME; derleme kimliği `shared/ + js/ + css/ + index.html` özetinden.
+- **Servis çalışanı ve Range:** `sw.js` Range başlıklı isteği artık hiç karşılamaz (tarayıcı doğrudan ağa gider). Not: eski kod da yalnız `status 200` yanıtı önbelleğe alıyordu, yani 206 yanıtın önbelleğe girip bozulduğu iddiası doğru değildi; gerçek risk, önbellekteki tam 200 yanıtın parçalı isteğe verilmesiydi. Servis çalışanı yalnız üst pencerede ve https/localhost'ta kaydedilir; yapıt derlemesinde yoktur. `DD_BUILD`'i dolduran bir araç depoda yok (dosya başı yorumu düzeltildi): her yayında önce ağ.
+
+### Bu ekte koşulan denetimler
+
+| Denetim | Sonuç |
+|---|---|
+| `node --experimental-default-type=module test/birim/ses_denetim.mjs oyun-son` | 1140 geçti, 0 kaldı |
+| `node --experimental-default-type=module test/birim/ses_on_denetim.mjs oyun-son` | 168 geçti, 0 kaldı |
+| `node --experimental-default-type=module test/birim/v51_ses.mjs oyun-son` | 301 geçti, 0 kaldı |
+
+Koşulmadı: tarayıcı ses testleri (`ses_grafik`, `ses_dongu`, `v51_ses_yaratik`), dinleme, gerçek cihaz.
