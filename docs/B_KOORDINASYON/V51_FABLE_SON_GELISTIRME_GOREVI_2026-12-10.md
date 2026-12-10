@@ -1,7 +1,7 @@
 # Korant Online V51 — Fable son geliştirme görevi
 10.12.2026 | Güncel kullanıcı kararı
 
-**Son kullanıcı kararı:** [Tek birleşik görev hazırlığı](V51_FABLE_TEK_BIRLESIK_GOREV_2026-12-10.md) uyarınca iki ayrı görev mesajı gönderilmeyecek. İki parti, tek görevin kendi iç uygulama aşamalarıdır; son REV02 grafik paketi doğrulanıp GitHub'a aktarıldıktan sonra tek nihai devir verilir. Bu yeni sıra önceki ayrı mesaj hükümlerine üstündür.
+**Son kullanıcı kararı:** [Tek birleşik nihai görev](V51_FABLE_TEK_BIRLESIK_GOREV_2026-12-10.md) uyarınca iki ayrı görev mesajı gönderilmeyecek. İki parti, tek görevin kendi iç uygulama aşamalarıdır; son REV02 grafik paketi doğrulandı ve aynı dalda aktarıldı; tek nihai devir yürürlükte. Bu yeni sıra önceki ayrı mesaj hükümlerine üstündür.
 
 **Güncel uygulama sırası:** [Birinci parti görev ve Opus/441 ekran birleşimi](V51_FABLE_BIRINCI_PARTI_2026-12-10.md) bu görevin yürürlükteki ekidir. İlk parti tüm gerçek kusur, teknik/işlev ve mevcut varlıkla yapılabilir UI düzeltmelerini kapsar; Gemini yeni sanat entegrasyonu ikinci parti. İlk parti özel ara Yapıt isteğe bağlı; son Yapıt ve nihai aday ikinci parti sonrasında; eski raporların ölçüm yorumları için yeni ek üstün, ham sonuçlar korunur.
 
