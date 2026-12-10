@@ -180,8 +180,8 @@ En yoğun <11 px ekranlar (880): Sefer bölgeleri, Dünya Baskını ödül satı
 → Neon UI-05 ve Opus U-04 **resmî ölçüyle doğrulandı**: HUD v11 SSIM ≥90 sonucu (§1) küçük canlı yazıyla elde ediliyor; okunabilirlik ve SSIM birlikte
 çözülmeli (birleşik karar B09: "okunabilirliği piksel uğruna bozma"). Ayrıca yerel derlemede "DENEME SÜRÜMÜ" rozeti görünüyor (TECH-05 ile aynı kök).
 
-**EN turu (`test/tarayici/dil.js`)**: ilk koşu bellek yetersizliğinde tarayıcı çökmesiyle yarıda kaldı (çekirdek OOM), yeniden koşu bu rapor işlenirken sürüyordu;
-sonucu ayrıca eklenecek. Başkent HUD'ında EN görünür metin denetimi yapıldı: Türkçe dize yok, yalnız bir `title/aria-label` "Sohbet kanalı" (bkz. I18N-01).
+**EN turu (`test/tarayici/dil.js`)**: ilk koşu bellek yetersizliğinde tarayıcı çökmesiyle yarıda kaldı (çekirdek OOM); yeniden koşu **kullanıcı kararıyla atlandı**
+(tam ekran EN taraması yapılmadı). Başkent HUD'ında EN görünür metin denetimi yapıldı: Türkçe dize yok, yalnız bir `title/aria-label` "Sohbet kanalı" (bkz. I18N-01).
 
 ## 7. Performans (B4) — resmî profil
 
