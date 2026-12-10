@@ -194,7 +194,7 @@ html.narrow #win[data-scr="kesif"] .kf-panel { width:min(58%, 380px); }
 #win#win .qb2.qb2-k .qb2-card .qb2-ring b small { display:inline !important; font:inherit !important; color:inherit !important; opacity:1 !important; }
 #win#win .qb2.qb2-k .qb2-card .qb2-day { display:none !important; }
 #win#win .qb2.qb2-k .qb2-card .qb2-name { grid-area:name; align-self:end; min-height:0 !important; margin:0 !important; font-size:12.5px !important; line-height:1.15 !important; text-transform:none !important; letter-spacing:0 !important; text-align:left !important;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 #win#win .qb2.qb2-k .qb2-card .qb2-rw { grid-area:rw; align-self:start; display:flex !important; flex-wrap:wrap; align-items:center; gap:3px !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; min-width:0; }
 #win#win .qb2.qb2-k .qb2-card .qb2-rw > small { display:none !important; }
 #win#win .qb2.qb2-k .qb2-card .qb2-rw .chips { display:inline-flex; flex-wrap:wrap; gap:3px; }
@@ -210,15 +210,37 @@ html.narrow #win[data-scr="kesif"] .kf-panel { width:min(58%, 380px); }
 html.narrow #win#win .qb2.qb2-k .qb2-grid { grid-template-columns:repeat(auto-fill, minmax(236px, 1fr)) !important; }
 
 /* ===== V51 son geliştirme: Kader Çarkı günlük ücretsiz çevirme şeridi (ui-town.js whFree) ===== */
-#win#win .g2-cark > .ad-wheel { flex-direction:column; align-items:stretch !important; gap:4px; }
-#win#win .g2-cark .wh-free { display:grid; grid-template-columns:minmax(0, 1fr) auto auto; align-items:center; gap:6px; padding:3px 8px; border:1px solid #c9a45a88; border-radius:8px; background:linear-gradient(180deg, #1c2536e6, #10161fe6); box-sizing:border-box; }
-#win#win .g2-cark .wh-free.rdy { border-color:#7ed36a; box-shadow:0 0 0 1px #7ed36a55, 0 0 10px #7ed36a33; }
-#win#win .g2-cark .wh-free-t { display:grid; gap:1px; min-width:0; text-align:left; }
-#win#win .g2-cark .wh-free-t b { font:700 12.5px/1.15 Cinzel, Georgia, serif; color:#fff1cf; }
-#win#win .g2-cark .wh-free-t small { font:500 11.5px/1.2 Inter, system-ui, sans-serif; color:#d9cfb8; }
-#win#win .g2-cark .wh-free .btn { min-height:44px !important; height:44px !important; margin:0 !important; padding:0 12px !important; font-size:12px !important; white-space:nowrap; box-sizing:border-box; }
-#win#win .g2-cark .wh-free .btn.wh-free-i { min-width:64px !important; }
-#win#win .g2-cark .wh-free .wh-free-ok { min-height:30px; display:inline-grid; place-items:center; padding:0 10px; font-size:11.5px; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark > .ad-wheel { display:flex !important; flex-direction:column; align-items:stretch !important; justify-content:flex-end; gap:4px; min-width:0; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free { display:grid !important; grid-template-columns:minmax(0, 1fr) auto auto; align-items:center; gap:6px; height:52px; padding:3px 6px 3px 10px !important; margin:0 !important; border:1px solid #c9a45a88; border-radius:8px; background:linear-gradient(180deg, #1c2536e6, #10161fe6); box-sizing:border-box; overflow:hidden; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free.rdy { border-color:#7ed36a; box-shadow:inset 0 0 0 1px #7ed36a55, inset 0 0 12px #7ed36a33; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free-t { display:grid !important; gap:1px; min-width:0; text-align:left; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free-t b { font:700 12.5px/1.15 Cinzel, Georgia, serif !important; letter-spacing:0 !important; text-transform:none !important; color:#fff1cf !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free-t small { font:500 11.5px/1.2 Inter, system-ui, sans-serif !important; color:#d9cfb8 !important; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free .btn { min-height:44px !important; height:44px !important; width:auto !important; margin:0 !important; padding:0 8px !important; font-size:11.5px !important; letter-spacing:0 !important; white-space:nowrap; box-sizing:border-box; flex:none; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free .btn.wh-free-i { min-width:44px !important; width:44px !important; padding:0 !important; font-size:14px !important; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free .btn.wh-free-go { min-width:112px !important; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wh-free .wh-free-ok { min-height:30px; display:inline-grid; place-items:center; padding:0 10px; font-size:11.5px !important; white-space:nowrap; }
 #modal .wh-free-m .wh-free-l { list-style:none; margin:8px 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px 14px; }
 #modal .wh-free-m .wh-free-l li { display:flex; justify-content:space-between; gap:8px; padding:4px 8px; border-bottom:1px solid #ffffff1f; font-size:12.5px; }
 #modal .wh-free-m .wh-free-l b { font-variant-numeric:tabular-nums; color:#ffdf9a; }
+html[data-faction][data-faction][data-faction] #win#win .g2-cark .wrev .btn { min-height:44px !important; }
+
+/* ===== V51 son geliştirme: Koleksiyon tek seferlik ödülleri (ui-kalicilik.js kolOdulSerit / ACT.collectionRewards) ===== */
+#win#win#win .kol-odul { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:8px; margin:2px 2px 6px; padding:3px 6px 3px 10px; border:1px solid #c9a45a88; border-radius:8px; background:linear-gradient(180deg, #1c2536e6, #10161fe6); }
+#win#win#win .kol-odul.rdy { border-color:#7ed36a; box-shadow:inset 0 0 0 1px #7ed36a55; }
+#win#win#win .kol-odul-t { display:grid; gap:1px; min-width:0; text-align:left; }
+#win#win#win .kol-odul-t b { font:700 12.5px/1.15 Cinzel, Georgia, serif !important; color:#fff1cf !important; }
+#win#win#win .kol-odul-t small { font:500 11.5px/1.2 Inter, system-ui, sans-serif !important; color:#d9cfb8 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#win#win#win .kol-odul .btn { min-height:44px !important; height:44px !important; min-width:104px !important; margin:0 !important; padding:0 10px !important; font-size:11.5px !important; white-space:nowrap; }
+#modal .kol-om .kol-ol { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:6px; margin:6px 0; }
+#modal .kol-om .kol-or { display:grid; grid-template-columns:minmax(0, 1fr) auto; grid-template-areas:"t act" "rw act"; align-items:center; gap:2px 8px; min-height:56px; padding:4px 8px; border:1px solid #ffffff26; border-radius:8px; background:#0006; box-sizing:border-box; }
+#modal .kol-om .kol-or.ready { border-color:#7ed36a; }
+#modal .kol-om .kol-or.done { opacity:.7; }
+#modal .kol-om .kol-or-t { grid-area:t; display:flex; align-items:baseline; gap:8px; text-align:left; }
+#modal .kol-om .kol-or-t b { font-size:12.5px; }
+#modal .kol-om .kol-or-t small { font-size:11.5px; color:#ffdf9a; font-variant-numeric:tabular-nums; }
+#modal .kol-om .kol-or .chips { grid-area:rw; display:flex; flex-wrap:wrap; gap:3px; }
+#modal .kol-om .kol-or .chips .chip { padding:1px 5px; font-size:11.5px; white-space:nowrap; }
+#modal .kol-om .kol-or > .btn, #modal .kol-om .kol-or > .kol-or-ok { grid-area:act; }
+#modal .kol-om .kol-or > .btn { min-height:44px !important; height:44px !important; min-width:96px !important; margin:0 !important; padding:0 8px !important; font-size:11.5px !important; white-space:nowrap; }
+#modal .kol-om .kol-or-ok { min-height:30px; display:inline-grid; place-items:center; padding:0 10px; font-size:11.5px; white-space:nowrap; }

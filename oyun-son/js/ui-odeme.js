@@ -8,6 +8,8 @@ import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWi
 import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
 import { FACTIONS, SHOP, PREMIUM } from '../shared/content.js';
+import { KESIF, HAV } from '../shared/kesif.js'; // Premium kartı: her kademede geçerli Keşif / Hızlı Av avantajı (kesifops.js)
+import { FISH_PREM } from '../shared/balik.js'; // Premium: günlük balık atışı (balik.js fishMax)
 import { itemBase } from '../shared/items.js';
 import { priceText } from '../shared/pay.js';
 import { STORE_CUR } from '../shared/config/storePrices.js';
@@ -180,7 +182,7 @@ async function resumePending() {
 // Kervan (dükkân): "Yakut ile" ve "Gerçek para" sayfaları
 // ====================================================================================================================
 const used = k => S.daily[k] || 0;
-const perkList = T => `<li>Deneyim <b>+%${Math.round(T.xp * 100)}</b></li><li>Akçe <b>+%${Math.round(T.akce * 100)}</b></li><li>Eşya düşme oranı <b>+%${Math.round(T.drop * 100)}</b></li><li>Maden <b>×${String(T.mine).replace('.', ',')}</b> cevher</li><li><b>+${T.slots}</b> pazar ilan yuvası</li><li><b>+${T.tickets}</b> günlük meydan hakkı</li>`;
+const perkList = T => `<li>Deneyim <b>+%${Math.round(T.xp * 100)}</b></li><li>Akçe <b>+%${Math.round(T.akce * 100)}</b></li><li>Eşya düşme oranı <b>+%${Math.round(T.drop * 100)}</b></li><li>Maden <b>×${String(T.mine).replace('.', ',')}</b> cevher</li><li><b>+${T.slots}</b> pazar ilan yuvası</li><li><b>+${T.tickets}</b> günlük meydan hakkı</li><li>Keşif ödülü <b>×${KESIF.premMult}</b> · 24 saatlik keşif</li><li>Hızlı Av: günde <b>${HAV.premFree}</b> ücretsiz hak</li><li>Balık: günde <b>+${FISH_PREM}</b> atış</li>`; // son üç satır her kademede aynıdır (kaynak: shared/kesif.js KESIF.premMult, HAV.premFree; shared/balik.js FISH_PREM)
 function shopYakut() {
   const T = PREMIUM[1], tier = myTier();
   const bn = new URL('sahneler/banner_kervan.webp', document.baseURI).href; // P29: Kervan afişi düz dosya (p24 ban_kervan kalktı; sayfa açılınca iner)

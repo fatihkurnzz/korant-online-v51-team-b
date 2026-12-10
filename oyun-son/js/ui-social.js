@@ -31,7 +31,7 @@ function v15Faces(list, size) {
   });
 }
 
-const hhmm = t => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
 // Sohbet satırı: gönderenin profil fotoğrafı (çerçevesiyle), adı, klan sancağı, unvan simgesi ve mesaj. Fotoğraf ya da ad kartı açar.
 const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" data-a="pcard" data-id="${esc(m.from)}">${faceImg(m, 'xs')}</button><div class="cbody"><button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span>${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Alıntı yap, şikâyet et ya da engelle">⋯</button>`}</div>`;
 
@@ -134,7 +134,7 @@ const canWrite = () => CH.tab === 'g' || CH.tab === 'f' || (CH.tab === 'c' && !!
 // Irk kanalının üstündeki sabit sarı çubuk: son ulufe ya da ferman (ui-dunya.js çizer; yenisi gelene kadar kalır)
 const pinHtml = () => (CH.tab === 'f' && CH.pin !== undefined ? hooks.chatPin?.(CH.pin) || '' : CH.tab === 'g' && CH.ann ? annPinHtml(CH.ann) : '');
 // Genel sohbetin sabit duyurusu (shared/duyuru.js pinOf): en az 5 dakika kalır, sonra en yenisi yerine geçer
-const hhmmA = at => new Date(at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+const hhmmA = at => hhmm(at);
 const annPinHtml = a => `<div class="chpin annpin k-${a.k}"><i>✦</i><span><b>Duyuru:</b> ${esc(a.text)}</span><time>${hhmmA(a.at)}</time></div>`;
 hooks.annPin = a => { if (JSON.stringify(a) === JSON.stringify(CH.ann)) return; CH.ann = a; if (CH.tab === 'g') { const el = $('#chpin'); if (el) el.innerHTML = pinHtml(); } };
 // Kabuk bir kez çizilir; yeni mesajlar yalnızca listeyi günceller (yazı kutusu ve odak korunur)

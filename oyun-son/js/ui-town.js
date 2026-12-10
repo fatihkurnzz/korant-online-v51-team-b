@@ -11,7 +11,8 @@ import { TUT_STEPS } from '../shared/meta.js';
 import { merchantShelves, NPC, NPC_DAILY, npcLeft, POT_PACKS, npcPots, npcScrolls } from '../shared/npc.js';
 import { POT } from '../shared/mana.js';
 import { potSvg } from './iksir.js'; // iksir rafı (sürüm 12)
-import { fishBagValue } from '../shared/balik.js'; // Tüccar balık da alır (ui-balik.js: ACT.balikSat)
+import { fishBagValue, FISH_PREM } from '../shared/balik.js'; // Tüccar balık da alır (ui-balik.js: ACT.balikSat)
+import { KESIF, HAV } from '../shared/kesif.js'; // Premium penceresi: her kademede geçerli Keşif / Hızlı Av avantajı
 import { priceBounds, fairValue } from '../shared/guard.js';
 import { PREMIUM_SKU, storePrice, tl } from '../shared/config/storePrices.js'; // P28 O9: Premium TL fiyatı tek kaynaktan
 import { statText, rarTag } from './ui-core.js'; // B3 Pazar "Seçili Eşya" paneli
@@ -28,7 +29,7 @@ import { questBoard } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri 
 import { bakimPage, taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js'; // Örs'ün "Bakım" sayfası, pazarın dilimli vergi metni
 import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
-import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus } from '../shared/items.js';
+import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus, islenmemis } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
 import { mineStock, mineRate, marketTax, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
@@ -73,7 +74,7 @@ function anvilBreak() {
 ACT.pick = d => { const id = +d.id; AV.pick.has(id) ? AV.pick.delete(id) : AV.pick.add(id); AV.last = id; redraw(); }; // AV.last: bilgi kartında gösterilen son dokunulan eşya
 // Toplu seçim: basılmamış (başlangıç artısındaki) ve su verilmemiş eşyalar. Silah/zırh +1'den başlar (items.js minPlus); eski süzgeç
 // (p === 0) yalnız takıyı seçiyordu.
-ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && x.p <= minPlus(x.b) && !x.r).map(x => x.id)); redraw(); };
+ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && islenmemis(x)).map(x => x.id)); redraw(); };
 ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.toz)} Örs Tozu`); redraw(); } };
 ACT.sell = async () => { const r = await doAct('item.sell', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 function anvilStone() {
@@ -393,7 +394,7 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     // B3 (P35 Posta): solda liste, sağda seçili postanın parşömeni yan yana; seçim yoksa ilk posta gösterilir (yalnız görünüm, okundu/silme yan etkisi yok)
     const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
     const gift = m => m.give.length || m.item, subj = m => m.from ? String(m.text || '') : String(trText(m.text || '')); // B3 t4: konu kırpılmaz (tam metin; liste kartı sarar, b3-g3.css); sistem postası çevrilmiş verilir, oyuncu postasına dokunulmaz
-    const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) : ''); // ay adı seçili dilde
+    const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }) : ''); // ay adı seçili dilde
     // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
     // B3 V15 (G3): pazar satış postası (sunucu: gönderensiz "Satıldı: <eşya>" + akçe eki) kendi başlığıyla; ekler büyük boyalı simgeyle (riBuyuk, V15-04 ek yuvasında)
     const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : satisPostasi(m) ? 'Pazar postası' : 'Sistem postası');
@@ -490,13 +491,13 @@ ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_s
   const stage = wheelAnim ? crystal(wheelAnim)
     : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${(wheelLast.free ? WHEEL_FREE : WHEEL).pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
     : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0}/${WHEEL.cost} parça</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
-  return `<div class="g2-cark"><div class="hint">Gök Yarığı'ndan gelen parçalar burada mücevhere dönüşür. Bir mücevhere dokun: kırılır ve içinden bir ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
+  return `<div class="g2-cark"><div class="hint">Gök Yarığı parçalarıyla bir mücevhere dokun: kırılır, içinden ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
   <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${whFree()}${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
 `; } }); };
 // Günlük ücretsiz çevirme şeridi (content.js WHEEL_FREE): hak açıkça görünür; kullanıldıysa yenilenme zamanı yazar. Oranlar ayrı pencerede açıktır.
 const whFree = () => { const var_ = freeSpinLeft(S) > 0;
-  return `<div class="wh-free ${var_ ? 'rdy' : 'used'}"><span class="wh-free-t"><b>Günlük ücretsiz çevirme</b><small>${var_ ? 'Günde 1 hak · birikmez · parça istemez' : 'Bugünkü hak kullanıldı · 00:00’da yenilenir'}</small></span>
-    <button class="btn sm wh-free-i" data-a="wheelFreeInfo">Oranlar</button>${var_ ? `<button class="btn green wh-free-go" data-a="spin" data-k="free">Ücretsiz çevir</button>` : '<span class="chip wh-free-ok">Kullanıldı</span>'}</div>`; };
+  return `<div class="wh-free ${var_ ? 'rdy' : 'used'}"><span class="wh-free-t"><b>Günlük hak</b><small>${var_ ? '1 ücretsiz çevirme · birikmez' : '00:00’da yenilenir'}</small></span>
+    <button class="btn sm wh-free-i" data-a="wheelFreeInfo" title="Ücretsiz çevirme oranları" aria-label="Ücretsiz çevirme oranları">%</button>${var_ ? `<button class="btn green wh-free-go" data-a="spin" data-k="free">Ücretsiz çevir</button>` : '<span class="chip wh-free-ok">Kullanıldı</span>'}</div>`; };
 const whFreePct = x => { const v = 100 * x.w / WHEEL_FREE.pool.reduce((a, y) => a + y.w, 0); return Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ','); };
 ACT.wheelFreeInfo = () => showModal(`<h2>Ücretsiz çevirme oranları</h2><div class="in wh-free-m"><p class="mut">Günde bir ücretsiz çevirme hakkın olur; kullanmazsan ertesi güne devretmez. Ücretsiz çevirme, parçalı çarktan ayrı ve daha hafif bir ödül havuzundan çeker. Çıkan eşya Satılamaz.</p>
   <ul class="wh-free-l">${WHEEL_FREE.pool.map(x => `<li><span>${esc(x.name)}</span><b>%${whFreePct(x)}</b></li>`).join('')}</ul>
@@ -519,7 +520,7 @@ ACT.premium = () => openWin({ title: 'Premium', render: () => {
   const card = T => {
     const label = cur2 === T.id ? 'Uzat (+30 gün)' : cur2 > T.id ? 'Üst kademedesin' : cur2 ? 'Yükselt' : 'Al';
     return `<div class="tier t${T.id} ${cur2 === T.id ? 'on' : ''}"><h4>${svg('crown')}${T.name}</h4><b class="price">${T.yakut ? `${ri('gem')} ${fmt(T.cost)} yakut` : PREMIUM_SKU[T.id] ? (LOCAL ? `<span>Yakında</span> <small class="mut p33-tl">${tl(storePrice(PREMIUM_SKU[T.id]))}</small>` : tl(storePrice(PREMIUM_SKU[T.id]))) : 'Yakında'}</b> <span class="mut">/ ${T.days} gün</span>
-      <ul><li>Deneyim <b>+%${Math.round(T.xp * 100)}</b></li><li>Akçe <b>+%${Math.round(T.akce * 100)}</b></li><li>Eşya düşme oranı <b>+%${T.drop * 100}</b></li><li>Maden <b>×${String(T.mine).replace('.', ',')}</b> cevher</li><li><b>+${T.slots}</b> pazar ilan yuvası</li><li><b>+${T.tickets}</b> günlük meydan hakkı <span class="mut">(normal ${ARENA.tickets})</span></li></ul>
+      <ul><li>Deneyim <b>+%${Math.round(T.xp * 100)}</b></li><li>Akçe <b>+%${Math.round(T.akce * 100)}</b></li><li>Eşya düşme oranı <b>+%${T.drop * 100}</b></li><li>Maden <b>×${String(T.mine).replace('.', ',')}</b> cevher</li><li><b>+${T.slots}</b> pazar ilan yuvası</li><li><b>+${T.tickets}</b> günlük meydan hakkı <span class="mut">(normal ${ARENA.tickets})</span></li><li>Keşif ödülü <b>×${KESIF.premMult}</b> · 24 saatlik keşif</li><li>Hızlı Av: günde <b>${HAV.premFree}</b> ücretsiz hak</li><li>Balık: günde <b>+${FISH_PREM}</b> atış</li></ul>
       ${T.yakut ? `<button class="btn ${cur2 > T.id ? '' : 'red'}" data-a="premBuy" data-t="${T.id}" ${cur2 > T.id || S.yakut < T.cost ? 'disabled' : ''}>${label}</button>${cur2 <= T.id && S.yakut < T.cost ? `<br><span class="warn" style="font-size:11px">${fmt(T.cost - S.yakut)} yakut eksik</span>` : ''}`
         : `<button class="btn ${cur2 > T.id ? '' : 'red'}" data-a="shop" data-tab="money" ${cur2 > T.id ? 'disabled' : ''}>${cur2 > T.id ? label : LOCAL ? 'Yakında' : 'Kervan\'da gör'}</button>`}</div>`;
   };

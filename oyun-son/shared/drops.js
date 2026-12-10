@@ -1,7 +1,7 @@
 // Drop tabloları. Yalnızca sunucu (ve çevrimdışı deneme sürümü) içe aktarır; istemci arayüzü oranları
 // buradan değil, Ansiklopedi işlemleriyle (codex.get, codex.item) sunucudan öğrenir.
 import { weighted, pickFrom } from './rng.js';
-import { pickGear, gearShare, gearDropTier, tierForLevel, itemBase, G_UNIQUE, UNIQUES, ARMOR_SLOTS, KO_JEWEL_NEW } from './items.js';
+import { pickGear, gearShare, gearDropTier, tierForLevel, itemBase, G_UNIQUE, UNIQUES, ARMOR_SLOTS, KO_JEWEL_NEW, PAPER_IDS } from './items.js';
 import { MOBS, ZONES, zoneStages, stageDef, zoneForLevel, zoneNormals, allBosses } from './zones.js';
 import { BOSS_PITY, WHEEL } from './content.js';
 import { CAL7, CAL28 } from './meta.js';
@@ -105,6 +105,8 @@ export function rollKill(rand, mob, rank, lvl, opt = {}) {
 // Satırlar: { t:'mob', mob, rank, from, to, rate }   yaratık kesimi başına (from–to: o kademede bulunduğu aşamalar)
 //           { t:'boss', mob, stage, rate, seal }       günlük boss (seal: Mühürlü Oda'daki oran) · { t:'pity', mob, marks }
 //           { t:'wheel', rate } · { t:'depth', rate }  çevirme / kat başına (eşsizin çark satırını codex.item ekler)
+//           { t:'sealmob', mob, rate, lvl }            aşaması olmayan dünya boss'u: yalnız Mühürlü Oda'da çıkar (lvl: havuza girdiği seviye)
+//           { t:'npc' }                                Yemin Pazarı zırh tezgâhında satılır (Paper setleri; fiyatı codex.item ekler)
 const RARE_ELITE = 5;          // azılı yaratıkta nadir drop çarpanı
 export const SEAL_UNIQUE = RULES.seal.unique;  // Mühürlü Oda'da boss'un eşsiz düşürme çarpanı (modes.js: seal)
 // Kader Çarkı'nın "Eşsiz eşya" dilimi: oyuncunun seviyesine uygun eşsizlerden rastgele biri (daily.js: wheel.spin)
@@ -136,6 +138,14 @@ export function itemSources(b, g) {
     for (const u of stageUnits()) { const M = MOBS[u.mob]; if (M.boss && M.uniques.includes(b)) { rows.push({ t: 'boss', mob: u.mob, stage: u.stage, rate: BOSS_RATES.unique / M.uniques.length, seal: BOSS_RATES.unique * SEAL_UNIQUE / M.uniques.length }); rows.push({ t: 'pity', mob: u.mob, marks: BOSS_PITY }); } }
     // Üst zorluk kademeleri aynı yaratık ve boss'lardan, oranı çarpanıyla düşürür (Mühürlü Oda ve iz takası kademesizdir)
     if (rows.length) for (const t of TIERS_UP) rows.push({ t: 'tieru', tier: t, mult: tierDrop(t).unique });
+    // Aşaması olmayan dünya bossları (ejderhalar; modes.js bossFor): ganimet yalnız Mühürlü Oda'da düşer (kademesiz). Oran rollKill ile aynı
+    // hesaptır: RARE satırı kesim başına, boss'un kendi eşsizi BOSS_RATES.unique × SEAL_UNIQUE / adet.
+    const staged = new Set(stageUnits().map(u => u.mob));
+    for (const mob of allBosses()) if (!staged.has(mob)) {
+      const M = MOBS[mob], rate = (RARE[mob] || []).filter(r => r.b === b).reduce((a, r) => a + r.rate, 0) + (M.uniques.includes(b) ? BOSS_RATES.unique * SEAL_UNIQUE / M.uniques.length : 0);
+      if (rate) rows.push({ t: 'sealmob', mob, rate, lvl: ZONES[M.zone - 1].lv[0] });
+    }
+    if (PAPER_IDS.includes(b)) rows.push({ t: 'npc' }); // Paper setleri düşmez: tezgâhta her seviyede satılır (npc.js merchantShelves)
   } else if (B) {
     for (const u of stageUnits()) {
       if (tierForLevel(u.lvl) !== gearDropTier(b)) continue;

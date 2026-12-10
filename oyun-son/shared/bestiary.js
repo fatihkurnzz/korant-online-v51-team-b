@@ -179,6 +179,8 @@ export function buildBestiary(uniquesByGate = {}) {
   }
   for (const [id, name, zone, look, el] of WORLD_BOSSES)
     make(id, name, 'B', look, zone, el, null, { world: true, k: { hp: 26 + 4 * zone, atk: 1.5, def: 1.4 }, phases: [{ at: 0.5, text: `${name} kanatlarını açıyor!` }] });
-  for (const [id, [name, zone, role, look, el]] of Object.entries(EXTRA)) make(id, name, role, look, zone, el, null);
+  // decor: hiçbir aşama, zindan ya da etkinlikte savaşılmayan görsel yaratık (Tavşan). Ansiklopedi listesine ve yaratık sayımına girmez
+  // (zones.js codexMobs); bir savaşa eklenirse bu bayrak kaldırılır.
+  for (const [id, [name, zone, role, look, el]] of Object.entries(EXTRA)) make(id, name, role, look, zone, el, null, { decor: true });
   return { mobs, blocks };
 }

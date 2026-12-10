@@ -13,7 +13,7 @@ import { CLASSES, CLASS_KEYS } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
 import { G_UNIQUE, STONES, TIERS, WEAPONS, JEWELS, ARMOR_SLOTS, SLOTS, RES_KEYS, STAT_LABEL, MAX_PLUS, maxPlusOf, SAFE_PLUS, UP_CHANCE, UP_STONES, EMBER_MULT,
   itemBase, itemStats, itemName, upOdds, upFee, stoneGrade, fmtStat, fmtPct, isCoef, resKey, allBases, minPlus } from '../shared/items.js';
-import { ZONES, MOBS, zoneMobs, mobStages, mobClass, mobElements, mobRes, MOB_RES_LEVEL } from '../shared/zones.js';
+import { ZONES, MOBS, zoneMobs, codexMobs, mobStages, mobClass, mobElements, mobRes, MOB_RES_LEVEL } from '../shared/zones.js';
 import { equippedIds, itemOf, ownerOf } from '../shared/hero.js';
 import { ri } from './icons.js';
 import { RULES } from '../shared/rules.js';
@@ -131,7 +131,7 @@ function entries(type) {
 }
 const ENTRY_COUNT = () => allBases().reduce((a, b) => a + (itemBase(b).unique ? 1 : 2), 0);
 const mobKind = M => M.boss ? (M.event ? 'Klan avı yaratığı' : 'Günlük Boss') : M.captain ? 'Kapı kaptanı' : 'Yaratık';
-ACT.codex = d => openWin({ title: 'Ansiklopedi', top: true, tab: d?.tab || 'mobs', tabs: [{ id: 'mobs', label: 'Yaratıklar', small: `${Object.keys(MOBS).length} yaratık`, icon: 'boss' }, { id: 'items', label: 'Eşyalar', small: `${ENTRY_COUNT()} eşya`, icon: 'gear' }], render: t => t === 'items' ? cxItems() : cxMobs() });
+ACT.codex = d => openWin({ title: 'Ansiklopedi', top: true, tab: d?.tab || 'mobs', tabs: [{ id: 'mobs', label: 'Yaratıklar', small: `${codexMobs().length} yaratık`, icon: 'boss' }, { id: 'items', label: 'Eşyalar', small: `${ENTRY_COUNT()} eşya kaydı`, icon: 'gear' }], render: t => t === 'items' ? cxItems() : cxMobs() });
 function cxMobs() {
   const mobs = [...zoneMobs(CX.zone), ...Object.keys(MOBS).filter(id => MOBS[id].event && !MOBS[id].tut && MOBS[id].zone === CX.zone)];
   return `<div class="sub">${ZONES.map(z => `<button data-a="cxZone" data-z="${z.id}" class="${z.id === CX.zone ? 'on' : ''}">${ri('zone' + z.id)}${z.name}</button>`).join('')}</div>
@@ -178,6 +178,8 @@ function sourceRow(x, B) {
   if (x.t === 'cal') return `<div class="row">${resTile('quest', 'sm')}<div class="grow"><b>Giriş takvimi</b><br><span class="mut">Yedi Gün takviminin 7. günü ve aylık takvimin 28. günü bir Nadir eşya verir; kademesi seviyene göredir (bu eşya için Sv. ${B.req}–${(TIERS[B.tier + 1]?.req || 81) - 1}).</span></div>${rate(x.rate, 'eşyalı ödül başına')}</div>`;
   if (x.t === 'wheel') return x.rate > 0 ? `<div class="row">${resTile('crystal', 'sm')}<div class="grow"><b>Kader Çarkı</b><br><span class="mut">${B.unique ? 'Eşsiz eşya dilimi, seviyene uygun eşsizlerden biri.' : `Nadir kademe eşyası dilimi; seviyen ${B.req}–${(TIERS[B.tier + 1]?.req || 81) - 1} iken.`}</span></div>${rate(x.rate, 'çevirme başına')}</div>`
     : `<div class="row dim">${resTile('crystal', 'sm')}<div class="grow"><b>Kader Çarkı</b><br><span class="mut">Seviyen ${x.lvl} olunca çarktan çıkabilir.</span></div><span class="tag rate">—</span></div>`;
+  if (x.t === 'sealmob') return `<div class="row">${mobImg(x.mob, false, 'sm')}<div class="grow"><b>${esc(MOBS[x.mob].name)}</b><br><span class="mut">Dünya Boss’u · yalnız Mühürlü Oda’da çıkar (Sv. ${x.lvl}+)</span></div>${rate(x.rate)}</div>`;
+  if (x.t === 'npc') return `<div class="row">${resTile('akce', 'sm')}<div class="grow"><b>Zırhçı Korhan</b><br><span class="mut">Yemin Pazarı’ndaki zırh tezgâhında her zaman satılır; yaratıklardan düşmez.</span></div><span class="tag rate">${fmt(x.price)}<small>akçe</small></span></div>`;
   return '';
 }
 ACT.cxItem = async d => {

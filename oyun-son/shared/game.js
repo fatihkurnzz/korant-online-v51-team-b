@@ -11,7 +11,7 @@ import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, eq
 import { replay, autoPlay, Battle } from './battle.js';
 import { katkiSink } from './katki.js';
 import { recorder } from './report.js';
-import { dropRows, itemSources, wheelUniqueRate, stageLootPreview, dungeonLootPreview } from './drops.js';
+import { dropRows, itemSources, wheelUniqueRate, wheelUniques, stageLootPreview, dungeonLootPreview } from './drops.js';
 import { SETTINGS_HANDLERS } from './settings.js';
 import { GameError, fail, int, addItem, removeItems, busy, bump } from './util.js';
 import { newPlayer, validName, regen, tick, STATE_VERSION } from './state.js';
@@ -21,7 +21,7 @@ import { DAILY_HANDLERS } from './daily.js';
 import { AD_HANDLERS } from './reklam.js';
 import { DESTAN_HANDLERS } from './destan.js';
 import { PROMO_HANDLERS } from './promo.js';
-import { NPC_HANDLERS } from './npc.js';
+import { NPC_HANDLERS, npcShelfPrice } from './npc.js';
 import { FISH_HANDLERS } from './balik.js';
 import { cheat, tooFast, verified, staleBattle } from './guard.js';
 import { META_HANDLERS } from './metaops.js';
@@ -52,6 +52,7 @@ function settlePots(p, sum, actions) {
   if (p.tut && !p.tut.end && TUT_STEPS[p.tut.s] === 'bar' && Array.isArray(actions)) { // yalnız çubuk adımında: önceki oto savaş saymaz
     if (actions.some(a => Array.isArray(a) && typeof a[0] === 'string' && SKILLS[a[0]]?.type === 'active')) p.tut.f.sk = 1;
     if (used && (used.hp || used.mp)) p.tut.f.pot = 1;
+    if (sum.winner === 'A') p.tut.f.bar = 1; // çubuk savaşı kazanıldı: can hiç düşmediyse iksir içmek şart değil (B10; meta.js TUT_NEED.bar)
   }
 }
 
@@ -343,8 +344,8 @@ const HANDLERS = {
   // Eşya: nereden, hangi oranla düştüğü (drops.js: itemSources). b tabanı ve g nadirliği tabloya uymalıdır.
   'codex.item'(p, { b, g }) {
     if (typeof b !== 'string' || !ALL_BASES.has(b) || !int(g, 0, GRADES.length - 1) || gradeOf(b, g) !== g) fail('bad-item', 'Böyle bir eşya yok.');
-    const rows = [...itemSources(b, g)];
-    if (g === G_UNIQUE) rows.push({ t: 'wheel', rate: wheelUniqueRate(b, p.lvl), lvl: itemBase(b).req - 5 });
+    const rows = itemSources(b, g).map(x => (x.t === 'npc' ? { ...x, price: npcShelfPrice(b) } : x)); // tezgâh fiyatı (npc.js)
+    if (g === G_UNIQUE && wheelUniques(1e9).includes(b)) rows.push({ t: 'wheel', rate: wheelUniqueRate(b, p.lvl), lvl: itemBase(b).req - 5 }); // çark havuzunda zırh eşsizi yoktur: ona "çarktan çıkabilir" denmez
     return { b, g, rows };
   },
   // Aşama: VS ekranı "Olası Ganimet" önizlemesi (O-3; salt okunur, olasılık yok, en çok 4 kayıt; drops.js stageLootPreview)

@@ -7,7 +7,7 @@ oyun-son/audio altındaki HER dosyayı uzantıya göre ses / ses-dışı diye ay
 import sys, os, json, hashlib
 oyun, manifest, cikti = sys.argv[1:4]
 SES_UZ = ('.ogg', '.m4a', '.mp3', '.wav', '.flac', '.opus', '.aac')
-KORUNAN = ('audio/intro.mp3', 'audio/intro.ogg', 'audio/kizil-goz.mp3', 'audio/kizil-goz.ogg')
+KORUNAN = ('audio/intro.mp3', 'audio/intro.ogg', 'audio/kizil-goz.mp3', 'audio/kizil-goz.ogg')  # kizil-goz.ogg: 10.12'de yalnız başlık kazancı değişti (opus_kazanc.py); manifest kaydı da güncellendi, eşleşme yine aranır
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 M = json.load(open(manifest, encoding='utf-8'))
 man = {d['yol']: d for d in M['dosyalar']}

@@ -1,4 +1,4 @@
-import { collectionView } from '../shared/collection.js';
+import { collectionView, COLLECTION_REWARDS, collectionCounts, collectionRewardGot, collectionRewardReady } from '../shared/collection.js';
 import { DESTAN } from '../shared/destan.js';
 import { MOBS } from '../shared/zones.js';
 import { periodBonusReady, periodExempt, dailyBonusReady } from '../shared/meta.js';
@@ -33,7 +33,7 @@ function otoIntro() {
 }
 setInterval(() => { if (S && !hud.hidden) otoIntro(); }, 1500);
 TUTLOCK.hold = () => !!(S?.tut && !S.tut.end && ['battle', 'bar'].includes(TUT_STEPS[S.tut.s])); // K2: ilk iki öğretici savaşında OTO kapalı başlar
-TUTLOCK.pot = () => !!(S?.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'bar' && !S.tut.f?.pot && !BT.pot); // iksir içilmeden savaş sürmez (19 Kas) // savaşta oyuncunun yetenek ve iksir kullandığı (öğretici 'bar' adımı)
+TUTLOCK.pot = () => !!(S?.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'bar' && !S.tut.f?.pot && !S.tut.f?.bar && !BT.pot); // iksir içilmeden savaş sürmez (19 Kas) // savaşta oyuncunun yetenek ve iksir kullandığı (öğretici 'bar' adımı)
 import { POT } from '../shared/mana.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { CLASSES, FACTIONS, GAME, UNLOCK, QUESTS, hourOf, weekDay } from '../shared/content.js';
@@ -279,8 +279,24 @@ function collectionHtml(){
   const seenOf=id=>(S.codex?.[id]?.k||0)>0, mobRow=L=>[...L].sort((a,b)=>seenOf(b[0])-seenOf(a[0])).slice(0,4).map(([id])=>`<i class="b3-kol-m${seenOf(id)?'':' eksik'}">${mobImg(id)}</i>`).join('');
   const miniE=['weapon','armor','shield','jewel'].map(k=>{const L=V.items.filter(x=>x.kind===k);return L.find(x=>x.owned)||L[0];}).filter(Boolean).map(x=>ico({b:x.b,g:x.unique?2:(x.badges.at(-1)??0),p:0},x.owned?'':'eksik')).join('');
   const miniD=DESTAN.slice(0,4).map(c=>`<i class="b3-kol-d${S.destan?.done?.[c.id]?'':' eksik'}">${esc(c.roman||String(c.id))}</i>`).join('');
-  return `<div class="b3-kols">${kart('all','Eşyalar',V.collected,V.total,'bag',miniE)}${kart('mob','Yaratıklar',seen-sb,mobs.length-nb.length,'skull',mobRow(mobs.filter(([,m])=>!m.boss)))}${kart('boss','Bosslar',sb,nb.length,'crown',mobRow(nb))}${kart('story','Destan',chapters,DESTAN.length,'book',miniD)}</div><p class="mut b3-kol-not">Nadirlik rozetleri tek eşya kaydına aittir. Koleksiyon kalıcı güç vermez.</p><div class="pa-cats">${Object.entries(VC_CATS).map(([k,n])=>`<button class="${VC.cat===k?'on':''}" data-a="collectionCat" data-k="${k}">${n}</button>`).join('')}<button class="${VC.missing?'on':''}" data-a="collectionMissing">Sadece eksikler</button></div><div class="pa-achs">${rows.slice(VC.page*24,VC.page*24+24).map(x=>`<div class="pa-ach b3-kr ${x.owned?'ok':'eksik'}"><div class="pa-ab">${x.html}<small>${x.owned?'Tamamlandı':'Eksik'}</small></div></div>`).join('')||'<p>Bu filtrede kayıt yok.</p>'}</div><div class="mbtns"><button class="btn sm" data-a="collectionPage" data-d="-1" ${VC.page===0?'disabled':''}>Önceki</button><span>${VC.page+1}/${pages}</span><button class="btn sm" data-a="collectionPage" data-d="1" ${VC.page===pages-1?'disabled':''}>Sonraki</button></div><p class="mut">Savaş ve klan ilerlemesi mevcut Başarımlar sekmesinde korunur.</p>`;
+  return `<div class="b3-kols">${kart('all','Eşyalar',V.collected,V.total,'bag',miniE)}${kart('mob','Yaratıklar',seen-sb,mobs.length-nb.length,'skull',mobRow(mobs.filter(([,m])=>!m.boss)))}${kart('boss','Bosslar',sb,nb.length,'crown',mobRow(nb))}${kart('story','Destan',chapters,DESTAN.length,'book',miniD)}</div>${kolOdulSerit()}<p class="mut b3-kol-not">Koleksiyon ${V.total} eşya çeşidini sayar; Standart ve Nadir sürümler aynı çeşidin rozetidir (Ansiklopedi bunları ayrı kayıt olarak listeler). Koleksiyon kalıcı güç vermez.</p><div class="pa-cats">${Object.entries(VC_CATS).map(([k,n])=>`<button class="${VC.cat===k?'on':''}" data-a="collectionCat" data-k="${k}">${n}</button>`).join('')}<button class="${VC.missing?'on':''}" data-a="collectionMissing">Sadece eksikler</button></div><div class="pa-achs">${rows.slice(VC.page*24,VC.page*24+24).map(x=>`<div class="pa-ach b3-kr ${x.owned?'ok':'eksik'}"><div class="pa-ab">${x.html}<small>${x.owned?'Tamamlandı':'Eksik'}</small></div></div>`).join('')||'<p>Bu filtrede kayıt yok.</p>'}</div><div class="mbtns"><button class="btn sm" data-a="collectionPage" data-d="-1" ${VC.page===0?'disabled':''}>Önceki</button><span>${VC.page+1}/${pages}</span><button class="btn sm" data-a="collectionPage" data-d="1" ${VC.page===pages-1?'disabled':''}>Sonraki</button></div><p class="mut">Savaş ve klan ilerlemesi mevcut Başarımlar sekmesinde korunur.</p>`;
 }
+// Koleksiyon ödülleri (shared/collection.js COLLECTION_REWARDS): tek seferlik kilometre taşları; güç vermez. Şerit sıradaki hedefi ve
+// alınabilir ödül sayısını gösterir; liste ayrı pencerede, her ödül kendi "Ödülü al" düğmesiyle (sunucu sayıyı kayıttan doğrular).
+const KOL_TRACK = { all: 'eşya çeşidi', uniq: 'Eşsiz çeşidi' };
+function kolOdulSerit() {
+  const c = collectionCounts(S), hazir = collectionRewardReady(S), alinan = COLLECTION_REWARDS.filter(R => collectionRewardGot(S, R.id)).length;
+  const sira = COLLECTION_REWARDS.find(R => !collectionRewardGot(S, R.id) && c[R.track] < R.need);
+  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small>${alinan}/${COLLECTION_REWARDS.length} alındı${sira ? ` · sıradaki: ${sira.need} ${KOL_TRACK[sira.track]} (${c[sira.track]}/${sira.need})` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
+}
+ACT.collectionRewards = () => {
+  const c = collectionCounts(S);
+  const satir = R => { const got = collectionRewardGot(S, R.id), n = Math.min(c[R.track], R.need), can = !got && c[R.track] >= R.need;
+    return `<div class="kol-or ${got ? 'done' : can ? 'ready' : ''}"><span class="kol-or-t"><b>${R.need} ${KOL_TRACK[R.track]}</b><small>${n}/${R.need}</small></span><span class="chips">${R.give.map(lootChip).join('')}</span>${got ? '<span class="chip kol-or-ok">Alındı</span>' : can ? `<button class="btn green" data-a="collectionClaim" data-id="${R.id}">Ödülü al</button>` : `<span class="chip kol-or-ok">${R.need - n} kaldı</span>`}</div>`; };
+  showModal(`<h2>Koleksiyon ödülleri</h2><div class="in kol-om"><p class="mut">Her ödül bir kez alınır. Sayılar bugüne dek topladığın eşya çeşitlerinden okunur; eşiği önceden geçtiysen ödülün seni bekler. Ödüller güç ya da deneyim vermez.</p>
+    <div class="kol-ol">${COLLECTION_REWARDS.map(satir).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div></div>`);
+};
+ACT.collectionClaim = async d => { const r = await run('collection.claim', { id: d.id }); if (r) { lootToast(r.loot); redraw(); ACT.collectionRewards(); } };
 ACT.collectionCat=d=>{if(Object.hasOwn(VC_CATS,d.k)){VC.cat=d.k;VC.page=0;redraw();}};
 ACT.collectionMissing=()=>{VC.missing=!VC.missing;VC.page=0;redraw();};
 ACT.collectionPage=d=>{VC.page+=Number(d.d)===1?1:-1;redraw();};
@@ -479,7 +495,8 @@ function guide() {
       TU.fOn = sira; const tur = Math.max(1, TU.fTur | 0);
       if (tur <= 1) return vis(q1(BAS)) ? { text: '<b>1. tur · Temel saldırı</b>: soldaki ilk yuvaya dokun, sonra Kül Kurdu’na.', target: BAS, strip: 'battle' } : { text: '<b>1. tur · Temel saldırı</b>: sıran gelince temel saldırıyı seç.', target: '#skills', strip: 'battle' };
       if (tur === 2) return vis(q1(SK)) ? { text: '<b>2. tur · İlk yetenek</b>: yanındaki yetenek yuvasına dokun, sonra hedefe. Mavi rozet mana bedelidir.', target: SK, strip: 'battle' }
-        : vis(q1(POTB)) ? { text: '<b>2. tur · İlk yetenek</b>: yetenek yuvaların seviye atladıkça dolar. Bu turda sağdaki <b>iksiri</b> dene; içmek turunu bitirmez.', target: POTB, strip: 'battle' } : { text: '<b>2. tur</b>: sıran gelince temel saldırıyla devam et.', target: '#skills', strip: 'battle' };
+        : vis(q1(POTB)) ? { text: '<b>2. tur · İksirler</b>: sağdaki iksirler canın azalınca içilir; içmek turunu bitirmez. Şimdi saldırmaya devam et.', target: vis(q1(BAS)) ? BAS : '#skills', strip: 'battle' } : // B10: tam canda iksir içirtilmez
+          { text: '<b>2. tur</b>: sıran gelince temel saldırıyla devam et.', target: '#skills', strip: 'battle' };
       return { text: '<b>3. tur · Bitiriş</b>: Kül Kurdu’nu yere ser!', target: '#skills', strip: 'battle' };
     }
     if (inBattle) return vis(q1(SK)) ? { text: 'Alttaki <b>savaş çubuğu</b>: solda temel saldırı, yanında yetenek yuvaların. Bir yeteneğe dokun, sonra bir düşmana.', target: SK, strip: 'battle' } : { text: 'Sıra sendeyken alttaki çubuktan bir yetenek seç, sonra bir düşmana dokun.', target: '#skills', strip: 'battle' };
@@ -491,19 +508,19 @@ function guide() {
     return toGate('Savaşa çıkmak için sağ alttaki ', 'Savaşa Kapı’dan çıkılır. Ortadaki <b>Kapı</b>’ya dokun.', 'Savaşa Kapı’dan çıkılır: ana üsse dön ve Kapı’ya dokun.');
   }
   if (step === 'bar') { // savaş çubuğu: 6 yetenek yuvası, mana, iksirler; bir savaşta yetenek ve iksir kullanılır
-    const f = S.tut.f || {}, potsLeft = (S.pots?.hp | 0) + (S.pots?.mp | 0), done = !!(f.pot || !potsLeft), next = `1-${Math.min(TUT_HUNT, S.stats.wins + 1)}`;
+    const f = S.tut.f || {}, potsLeft = (S.pots?.hp | 0) + (S.pots?.mp | 0), done = !!(f.pot || f.bar || !potsLeft), next = `1-${Math.min(TUT_HUNT, S.stats.wins + 1)}`; // f.bar: çubuk savaşı kazanıldı (B10: can hiç düşmediyse iksir şartı aranmaz)
     if (inBattle) {
-      const left = !(BT.pot || f.pot) && potsLeft;
-      if (BT.auto && (left || !BT.sk)) return { text: 'Bu savaşı kendin oyna: <b>OTO</b>’yu kapat, çubuğu birlikte kullanalım.', target: '#bauto', strip: 'battle' };
-      if (!BT.pot && !f.pot && potsLeft) return { text: vis(q1(POTB)) ? `<b>Önce iksir!</b> Sağdaki yanıp sönen Can ya da Mana iksirine dokun; iksir içmeden saldıramaz, savaştan çıkamazsın. İçmek turunu bitirmez; savaş başına her türden en çok ${POT.cap} tane.` : 'Sıran gelince önce sağdaki <b>iksirlerden</b> birine dokun: iksir içmeden saldıramazsın.', target: vis(q1(POTB)) ? POTB : undefined, strip: 'battle' };
+      const kilit = BT.low && !BT.pot && !f.pot && potsLeft; // iksir kilidi yalnız can/mana düşükken (combat.js potLock)
+      if (BT.auto && !BT.sk && !f.sk) return { text: 'Bu savaşı kendin oyna: <b>OTO</b>’yu kapat, çubuğu birlikte kullanalım.', target: '#bauto', strip: 'battle' };
+      if (kilit) return { text: vis(q1(POTB)) ? `<b>Canın azaldı: önce iksir!</b> Sağdaki yanıp sönen Can ya da Mana iksirine dokun; iksir içmeden saldıramaz, savaştan çıkamazsın. İçmek turunu bitirmez; savaş başına her türden en çok ${POT.cap} tane.` : 'Canın azaldı: sıran gelince önce sağdaki <b>iksirlerden</b> birine dokun: iksir içmeden saldıramazsın.', target: vis(q1(POTB)) ? POTB : undefined, strip: 'battle' };
       // P28 doğrulama: düşük seviyede hiç açık yetenek yuvası yoksa (#skills .skill.act yok) "yeteneğe dokun" istenemez; temel saldırıya yönlendir
       if (!BT.sk && !f.sk && !q1('#skills .skill.act')) return { text: 'Yetenek yuvaların seviye atladıkça açılır. Şimdilik soldaki <b>temel saldırıyla</b> savaşı bitir.', target: vis(q1('#skills .skill.basic:not([disabled])')) ? '#skills .skill.basic:not([disabled])' : undefined, strip: 'battle' };
       if (!BT.sk && !f.sk) return { text: vis(q1(SK)) ? '<b>Yetenek</b>: yuvalardan birine dokun, sonra hedefine (düşmana; şifa ve güçlendirmede kendine ya da yuvaya yeniden). Mavi rozet <b>mana</b> bedelidir; mana (mavi çubuk) her turunun başında biraz dolar.' : 'Sıranı bekle; sonra bir <b>yetenek</b> yuvasına dokun.', target: vis(q1(SK)) ? SK : undefined, strip: 'battle' };
-      return { text: 'Harika! Kilitli yuvalar seviye atladıkça açılır. Şimdi savaşı bitir.', strip: 'battle' };
+      return { text: BT.pot || f.pot || !potsLeft ? 'Harika! Kilitli yuvalar seviye atladıkça açılır. Şimdi savaşı bitir.' : 'Harika! Kilitli yuvalar seviye atladıkça açılır. Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.', strip: 'battle' };
     }
     if (done) return { text: `Savaş çubuğunu öğrendin: <b>6 yetenek yuvası</b> seviye atladıkça dolar, iksirleri <b>dükkânlardan</b> alırsın.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
-    if (result) return { text: 'Sıradaki savaşta alttaki <b>savaş çubuğunu</b> birlikte kullanalım: önce bir <b>iksir</b> iç.', strip: 'modal' };
-    if (vis(q1('[data-a="vsStart"]'))) return { text: 'Bu savaşta alttaki çubuğu kendin kullan: <b>önce bir iksir iç</b>, sonra saldır. Hazırsan başlat.', target: '[data-a="vsStart"]' };
+    if (result) return { text: 'Sıradaki savaşta alttaki <b>savaş çubuğunu</b> birlikte kullanalım: yeteneklerini dene, canın azalınca <b>iksir</b> iç.', strip: 'modal' };
+    if (vis(q1('[data-a="vsStart"]'))) return { text: 'Bu savaşta alttaki çubuğu kendin kullan: <b>canın azalınca iksir iç</b>. Hazırsan başlat.', target: '[data-a="vsStart"]' };
     if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
     return toGate('Savaşta altta bir <b>savaş çubuğu</b> var: temel saldırı, 6 yetenek yuvası, Can ve Mana iksiri. Denemek için sağ alttaki ', 'Savaşta altta bir <b>savaş çubuğu</b> var: temel saldırı, 6 yetenek yuvası, Can ve Mana iksiri. Denemek için <b>Kapı</b>’ya dokun.', 'Ana üsse dön ve Kapı’ya dokun: savaş çubuğunu deneyelim.');
   }

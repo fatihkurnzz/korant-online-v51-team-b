@@ -49,7 +49,7 @@ const N = (id, ch, pos, ad, acik, need, v, reward, go, pre = []) => ({ id, ch, p
 export const MQ = [
   N('m01', 1, 'a', 'İlk Kan', 'Bir savaş kazan.', 1, p => p.stats?.wins || 0, [{ t: 'akce', n: 300 }], 'gate'),
   N('m02', 1, 'b', 'Donan', 'Çanta’dan bir eşya kuşan; eşya gücü artırır.', 1, p => Math.max(C(p, 'equip'), maxSlots(p) >= 3 ? 1 : 0), [{ t: 'energy', n: 20 }], 'party', ['m01']),
-  N('m03', 1, 'c', 'Yetenek Puanı', 'Karakter ekranında bir stat puanı dağıt (2. seviyeden beri gelir). 10. seviyede açılan yetenek ağacına verilen puan da sayılır.', 1, p => spent(p) + statSpent(p), [{ t: 'akce', n: 400 }], 'party', ['m01']),
+  N('m03', 1, 'c', 'Yetenek Puanı', 'Karakter ekranında bir stat puanı dağıt; stat puanı 2. seviyeden itibaren gelir. 10. seviyede açılan yetenek ağacına verilen puan da sayılır.', 1, p => spent(p) + statSpent(p), [{ t: 'akce', n: 400 }], 'party', ['m01']),
   N('m04', 1, 'd', 'İlk Kapı', 'Vahran Ovası’nın 5. aşamasındaki kapı kaptanını yen.', 1, hasStage('1-5'), [{ t: 'yakut', n: 10 }], 'gate', ['m01']),
 
   N('m05', 2, 'a', 'Örs’ün Sesi', 'Örs’te bir geliştirme denemesi yap; başarı gerekmez.', 1, anvilTried, [{ t: 'stone', g: 0, n: 2 }], 'anvil', ['m04']),

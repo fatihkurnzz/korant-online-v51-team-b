@@ -41,7 +41,7 @@ const potPref = () => PREF.get('dd_autopot') !== '0'; // Oto İksir: varsayılan
 const ui = { auto: false, speed: [2, 3].includes(+PREF.get('dd_speed')) ? +PREF.get('dd_speed') : (A11Y.speed || 1), choose: null, selected: null, active: null, onExit: null, legal: [] };
 let onTap = null;
 // Bu savaşta oyuncunun yaptıkları (öğretici okur: ui-kalicilik.js 'bar' adımı) · auto: OTO açık mı
-export const BT = { sk: false, pot: false, auto: false, on: false };
+export const BT = { sk: false, pot: false, auto: false, on: false, low: false }; // low: öğretici iksir kilidi şu an etkin (can/mana düşük)
 // Öğretici kilidi (ui-kalicilik.js doldurur): 'bar' adımında iksir içilene dek saldırı, OTO ve çıkış kapalı
 export const TUTLOCK = { pot: () => false, say: null, hold: () => false }; // hold: öğretici savaşında OTO kapalı başlar, oto-tip çıkmaz (23 Kas K2)
 // OTO 10. seviyede açılır (19 Kas): ok() ui-kalicilik.js'te seviyeye bağlanır. İlk 3 savaşta OTO düğmesi hatırlatılır.
@@ -60,7 +60,10 @@ function otoHint() {
   setTimeout(kapa, 3000);
 }
 let curHero = null;
-const potLock = () => { const u = curHero; return !!u && TUTLOCK.pot() && ((u.potHp | 0) + (u.potMp | 0)) > 0; };
+// B10: öğretici iksir adımı yalnız anlamlı durumda kilitler: kahramanın canı %60'ın ya da manası %30'un altına inince. Tam canda iksir içirtilmez.
+export const POT_OGRET = { hp: 0.6, mp: 0.3 };
+const potLow = u => u.hp / u.maxHp < POT_OGRET.hp || (u.maxMp > 0 && u.mp / u.maxMp < POT_OGRET.mp);
+const potLock = () => { const u = curHero; return (BT.low = !!u && TUTLOCK.pot() && ((u.potHp | 0) + (u.potMp | 0)) > 0 && potLow(u)); };
 const lockMsg = () => { const w = $('#bwho'); if (w) w.innerHTML = '<b style="color:#ffd36a">Önce bir iksir iç!</b> · <span>Sağdaki Can ya da Mana iksirine dokun.</span>'; $('#skills .ypots')?.classList.add('tut-pulse'); };
 
 // 20 Kas (Kül, oynanışta): Tarikat düşmanı (birim `cult`) sahadayken savaş sahnesinin rengi solar (css .kul, v21 §16)
@@ -448,7 +451,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   }
   setTitle();
   if (!OTO.ok() || TUTLOCK.hold()) ui.auto = false; // öğretici savaşı elle oynanır (tercih dd_oto bozulmaz)
-  Object.assign(BT, { sk: false, pot: false, auto: ui.auto, on: true });
+  Object.assign(BT, { sk: false, pot: false, auto: ui.auto, on: true, low: false });
   renderButtons(); otoHint();
   $('#bwho').textContent = '';
   { // P28: Han / Zafer buff rozeti (yalnız PvE tek oyunculu savaşta işler; buff yoksa boş)

@@ -174,10 +174,10 @@ export const QUESTS = [
   { id: 'collect', name: 'Maden kazancını topla', key: 'collect', need: 1, reward: { t: 'stone', g: 1, n: 1 } },
   // V51 (kullanıcı kararı 10.12.2026): on göreve tamamlayan dört hafif hedef. Hiçbiri bedel, seviye ya da etkinlik saati istemez;
   // ödülleri XP ve enerji içermez (XP kalibrasyonu etkilenmesin). Sayaç anahtarları başarım sayaçlarıyla çakışmaz (spin ≠ wheel).
-  { id: 'spin',    name: 'Kader Çarkı’nı bir kez çevir', key: 'spin',  need: 1, reward: { t: 'akce', n: 200 } },
-  { id: 'chest',   name: 'Bir çevrimiçi ödül sandığı aç', key: 'chest', need: 1, reward: { t: 'stone', g: 0, n: 1 } },
-  { id: 'fish',    name: 'Bir balık tut',              key: 'fish',  need: 1, reward: { t: 'akce', n: 300 } },
-  { id: 'kesif',   name: 'Bir keşfin ödülünü al',      key: 'kesif', need: 1, reward: { t: 'dust', n: 60 } },
+  { id: 'spin',    name: 'Kader Çarkı’nı çevir',  key: 'spin',  need: 1, reward: { t: 'akce', n: 200 } },
+  { id: 'chest',   name: 'Çevrimiçi sandık aç',    key: 'chest', need: 1, reward: { t: 'stone', g: 0, n: 1 } },
+  { id: 'fish',    name: 'Bir balık tut',          key: 'fish',  need: 1, reward: { t: 'akce', n: 300 } },
+  { id: 'kesif',   name: 'Keşif ödülü al',         key: 'kesif', need: 1, reward: { t: 'dust', n: 60 } },
 ];
 export const QUEST_ALL = { t: 'yakut', n: 15 }; // toplu ödül: QUEST_BONUS_NEED görevin ödülü alınınca (meta.js periodBonusReady)
 // Toplu ödül eşiği: on görevin yedisi. O gün erişilebilen görev sayısı (dönem başı kaydı: p.daily.bonusRequired) yediden azsa

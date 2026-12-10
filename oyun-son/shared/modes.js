@@ -545,6 +545,7 @@ export const MODES = {
     },
     settle(p, b, sum, env, kat) {
       const out = base(sum), hp = b.waves[0][0].maxHp;
+      (p.codex[BASKIN.boss] || (p.codex[BASKIN.boss] = { k: 0, d: {} })); codexKills(p, sum.kills); // Ansiklopedi: karşılaşılan baskın boss'u kayda geçer (Oba Avı'ndaki Tepegöz gibi); ödül kuralı değişmez
       out.raid = { w: b.ref, d: Math.round(sum.bossDamage * hp * SOLO.event.credit) }; // dispatch havuza yazar (baskin.js: after)
       out.akce = Math.round(eventPersonalCredit(out.raid.d, hp * SOLO.event.credit * 0.21) / 25);
       grant(p, out.loot, { t: 'san', n: 15 });

@@ -33,13 +33,13 @@
   },
   {
    "dosya": "audio/kizil-goz.ogg",
-   "sha256": "0dffb731d39e3efbf69e246e76b5c82e8cd4c1bab423f80233a09757a65e8d82",
+   "sha256": "061f706fae8e8b8d4cd339bdbb19126a60a3bf0780eb83ab59d978e756565268",
    "n": 7564800,
    "sure": 157.6,
-   "lufs": -12.2,
-   "tp_dbtp": 1.0,
-   "tepe_dbfs": 0.92,
-   "mmax": -8.83
+   "lufs": -14.4,
+   "tp_dbtp": -1.2,
+   "tepe_dbfs": -1.28,
+   "mmax": -11.03
   },
   {
    "dosya": "audio/v51/muzik/m01_elentha_baskent.m4a",
@@ -247,13 +247,13 @@
   },
   {
    "dosya": "audio/v51/muzik/m09_pvp_arena.ogg",
-   "sha256": "84d41c4c20bcc78a477a668e864d97affd12b2d6cc7d82031682e409f0f7f2ab",
+   "sha256": "454cf4a9a51bb611bd7bc022b1a401a53f62dda143c77a409ac489c3bfacbed0",
    "n": 6376800,
    "sure": 132.85,
-   "lufs": -15.8,
-   "tp_dbtp": -0.7,
-   "tepe_dbfs": -0.75,
-   "mmax": -10.89,
+   "lufs": -16.3,
+   "tp_dbtp": -1.2,
+   "tepe_dbfs": -1.25,
+   "mmax": -11.39,
    "ikiz": "audio/v51/muzik/m09_pvp_arena.m4a",
    "ikiz_n": 6377472
   },
@@ -1080,7 +1080,7 @@
    },
    {
     "id": "m09_pvp_arena",
-    "olcu": -15.8
+    "olcu": -16.3
    },
    {
     "id": "m10_sancak_anit",
@@ -1603,7 +1603,7 @@
   ]
  },
  "ortanca": {
-  "muzik_v51": -15.95,
+  "muzik_v51": -16.0,
   "kisa_ezgi": -14.25,
   "ortam": -27.0,
   "sfx": -17.555,

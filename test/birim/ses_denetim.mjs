@@ -148,7 +148,12 @@ if (existsSync(OZ)) {
   }
   TAB.etkin_duzey = etkin;
   const kirpar = O.dosyalar.filter(d => d.tepe_dbfs > 0).map(d => d.dosya).sort();
-  t(JSON.stringify(kirpar) === JSON.stringify(['audio/kizil-goz.ogg']), 'çözülünce 0 dBFS üstü yalnız master\'ı olmayan eski Opus kopyası: ' + kirpar);
+  t(kirpar.length === 0, 'çözülünce 0 dBFS üstü dosya var (kırpılma): ' + kirpar); // 10.12: kizil-goz.ogg başlık kazancıyla (tools/ses/opus_kazanc.py, −2,2 dB, kayıpsız) düzeltildi
+  // Gerçek tepe tavanı −1 dBTP. Bilinen, gerekçeli istisnalar dışında yeni bir dosya tavanı aşarsa test kalır.
+  //  kizil-goz.mp3: korunan özgün kopya (değiştirilmez) · m04/s03 .m4a: AAC'de kayıpsız kazanç yok; yeniden kodlama tepeyi yükseltiyor (ölçüm: docs/fable/SES_DENETIMI.md "10.12 ek")
+  const TP_ISTISNA = { 'audio/kizil-goz.mp3': -0.5, 'audio/v51/muzik/m04_acik_dunya_karanlik.m4a': -0.2, 'audio/v51/muzik/s03_seviye_atlama.m4a': -0.1 };
+  for (const d of O.dosyalar) if (d.tp_dbtp != null) t(d.tp_dbtp <= (TP_ISTISNA[d.dosya] ?? -1.0), `${d.dosya}: gerçek tepe ${d.tp_dbtp} dBTP > ${TP_ISTISNA[d.dosya] ?? -1.0}`);
+  for (const f of Object.keys(TP_ISTISNA)) t(O.dosyalar.some(d => d.dosya === f), 'tepe istisnası listesinde olmayan dosya: ' + f);
   for (const d of O.dosyalar) if (d.ikiz) t(Math.abs(d.n - d.ikiz_n) <= 1024, `${d.dosya}: .ogg/.m4a süre farkı ${d.n - d.ikiz_n} örnek`); // ≤ 1 AAC çerçevesi (sondaki dolgu; Chromium kırpar)
 }
 

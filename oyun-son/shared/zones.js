@@ -179,7 +179,10 @@ export function tutWaves(soloMobFn) {
 }
 export const zoneStages = (z, tier = 0) => Array.from({ length: STAGES_PER_ZONE }, (_, i) => stageDef(stageId(z, i + 1), tier));
 // Bir bölgedeki yaratıkların ansiklopedi sırası
-export const zoneMobs = z => Object.entries(MOBS).filter(([, m]) => m.zone === z && !m.event).map(([id]) => id);
+export const zoneMobs = z => Object.entries(MOBS).filter(([, m]) => m.zone === z && !m.event && !m.decor).map(([id]) => id);
+// Ansiklopedi'de kaydı AÇILABİLEN yaratıklar: savaşılmayan görsel yaratık (decor) ve listede gösterilmeyen öğretici yaratığı (tut) sayılmaz.
+// Başarım tavanı (meta.js 'codex') ve Ansiklopedi başlığındaki sayı bunu kullanır: ulaşılamayan hedef gösterilmez.
+export const codexMobs = () => Object.keys(MOBS).filter(id => !MOBS[id].decor && !MOBS[id].tut);
 // Yaratığın bulunduğu aşamalar
 export function mobStages(mob) {
   const out = [];

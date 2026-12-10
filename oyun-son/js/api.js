@@ -152,13 +152,19 @@ const local = {
       if (onceki && onceki !== yeni && kayitCoz(onceki).ok) ls.set(K_YEDEK, onceki);
       if (!ls.set(K_WORLD, yeni) && !yazHata) { yazHata = true; window.dispatchEvent(new CustomEvent('dd-kayit-yazilamadi')); } // kota dolu: oyuncu uyarılır (ui-kayit.js)
     }, 250); };
-    // Duyuru panosu çevrimdışı denemede boş kalmasın: iki örnek duyuru (yönetici yazısı değildir; yalnızca bu cihazda)
-    if (!(await store.query('news', { k1: 'n', limit: 1 })).length) {
-      const t = Date.now();
-      await store.commit([
-        { t: 'put', coll: 'news', id: 'ornek00001', doc: { title: 'Hoş geldin, yiğit!', body: 'Korant Online\'a hoş geldin. İlerlemen bu cihazda tutulur.\nYeni bir şey çıktığında duyurular burada görünür.', at: t - 3600000 }, ver: null, k1: 'n', n1: t - 3600000 },
-        { t: 'put', coll: 'news', id: 'ornek00002', doc: { title: 'Örnek duyuru: bakım notu', body: 'Gerçek sunucuda yöneticiler bu panoya haber ve güncelleme notu yazar. Bu iki yazı yalnızca örnektir.', at: t - 86400000 }, ver: null, k1: 'n', n1: t - 86400000 },
-      ]);
+    // Duyuru panosu yerel kipte boş kalmasın: iki gerçek yazı (karşılama + bu sürümün notu). Yönetici duyurusu değildir, yalnız bu cihazdadır;
+    // metinler bunu açıkça söyler. Eski kayıtlardaki yer tutucu "Örnek duyuru: bakım notu" da sürüm notuyla değiştirilir.
+    {
+      const t = Date.now(), SURUM = { title: 'Sürüm notu: V51', body: 'Bu sürümde iki halkın başkent arayüzü yenilendi; Keşif ve Hızlı Av eklendi; yeni müzikler, ortam sesleri ve Türkçe NPC seslendirmeleri geldi.\nBu derleme yerel kipte çalışır: dünya bu cihazda yapay oyuncularla işler ve gerçek parayla satın alma yoktur.' };
+      if (!(await store.query('news', { k1: 'n', limit: 1 })).length) {
+        await store.commit([
+          { t: 'put', coll: 'news', id: 'ornek00001', doc: { title: 'Hoş geldin, yiğit!', body: 'Korant Online\'a hoş geldin. İlerlemen bu cihazda tutulur.\nYeni bir şey çıktığında duyurular burada görünür.', at: t - 60000 }, ver: null, k1: 'n', n1: t - 60000 },
+          { t: 'put', coll: 'news', id: 'ornek00002', doc: { ...SURUM, at: t - 120000 }, ver: null, k1: 'n', n1: t - 120000 },
+        ]);
+      } else {
+        const e = await store.get('news', 'ornek00002').catch(() => null);
+        if (e?.doc && /^Örnek duyuru/.test(e.doc.title || '')) await store.commit([{ t: 'put', coll: 'news', id: 'ornek00002', doc: { ...SURUM, at: e.doc.at }, ver: e.ver, k1: 'n', n1: e.doc.at }]).catch(() => { });
+      }
     }
     return this.char('char.list'); // karakter seçilmeden oyun kaydı yüklenmez
   },

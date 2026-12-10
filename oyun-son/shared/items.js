@@ -373,6 +373,9 @@ export function itemBase(b) {
 export const gradeOf = (b, g) => (itemBase(b)?.unique ? G_UNIQUE : g >= 1 ? 1 : 0);
 // En düşük artı (kullanıcı kararı 19 Kas): takılar dışındaki bütün eşyalar +1'den başlar (düşer, verilir, su verilince +1'e döner)
 export const minPlus = b => (itemBase(b)?.kind === 'jewel' ? 0 : 1);
+// İşlenmemiş eşya: basılmamış (başlangıç artısında) ve su verilmemiş. Örs'teki toplu seçim (ui-town.js pickGrade) bunu kullanır;
+// eski süzgeç p === 0 idi ve +1'den başlayan silah/zırhı hiç seçmiyordu (test/birim/b06_ors.mjs).
+export const islenmemis = x => !!x && x.p <= minPlus(x.b) && !x.r;
 export const normItem = it => { if (!it) return it; const g = gradeOf(it.b, it.g), m = minPlus(it.b); return it.g !== g || (it.p || 0) < m ? { ...it, g, p: Math.max(it.p || 0, m) } : it; };
 // Aşağıdaki hesaplar nadirliği hep bu kuraldan okur: düzeltilmemiş eski bir belge (ilan, posta) de doğru hesaplanır
 const gi = it => gradeOf(it.b, it.g);

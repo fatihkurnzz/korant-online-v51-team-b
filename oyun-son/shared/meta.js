@@ -2,7 +2,7 @@
 // öğretici adımları, bildirim kategorileri ve kahramanlara seslenen kısa sözler.
 // Gizli tablo içermez; istemciye sunulur (arayüz aynı tabloları ve hesapları okur). Kurallar metaops.js'tedir.
 import { CLASS_KEYS, ENERGY, UNLOCK, MINE, LEAGUES, dayKey, weekKey, QUESTS, QUEST_BONUS_NEED } from './content.js';
-import { MOBS, STAGES_PER_ZONE, ZONES } from './zones.js';
+import { MOBS, STAGES_PER_ZONE, ZONES, codexMobs } from './zones.js';
 import { itemBase } from './items.js';
 import { seasonTitle, starsOf, TIER_MAX } from './pvp.js';
 
@@ -219,7 +219,7 @@ export const ACH = [
   { id: 'bought',  cat: 'market', name: 'Pazar Gezen',     title: 'Pazar Kurdu',    stat: 'hp',  tiers: [1, 20, 100],            text: n => `Pazardan ${n} eşya satın al`,                    v: p => C(p, 'bought') },
   { id: 'sale',    cat: 'market', name: 'Dolu Kese',       title: 'Dolu Kese',      stat: 'def', tiers: [5000, 50000, 500000],   text: n => `Pazar satışlarından ${nf(n)} akçe kazan`,        v: p => C(p, 'sale') },
   // Koleksiyon
-  { id: 'codex',   cat: 'coll',  name: 'Gören Göz',        title: 'Bilge Gezgin',   stat: 'def', tiers: [10, 25, Object.keys(MOBS).length], text: n => `Ansiklopedide ${n} yaratık keşfet`,   v: p => Object.keys(p.codex).filter(m => Object.hasOwn(MOBS, m)).length },
+  { id: 'codex',   cat: 'coll',  name: 'Gören Göz',        title: 'Bilge Gezgin',   stat: 'def', tiers: [10, 25, codexMobs().length], text: n => `Ansiklopedide ${n} yaratık keşfet`,   v: p => { const ok = new Set(codexMobs()); return Object.keys(p.codex).filter(m => ok.has(m)).length; } },
   { id: 'kills',   cat: 'coll',  name: 'Bin Kesim',        title: 'Bin Kesen',      stat: 'atk', tiers: [500, 5000, 30000],      text: n => `Toplam ${nf(n)} yaratık kes`,                    v: p => { let a = 0; for (const m in p.codex) a += p.codex[m].k || 0; return a; } },
   { id: 'uniq',    cat: 'coll',  name: 'Nadide Sandık',    title: 'Hazine Bekçisi', stat: 'hp',  tiers: [1, 5, 12],              text: n => `Aynı anda ${n} farklı Eşsiz eşyaya sahip ol`,    v: uniquesHeld },
   { id: 'slots',   cat: 'coll',  name: 'Tam Donanım',      title: 'Tam Donanımlı',  stat: 'def', tiers: [7, 13],                 text: n => `Karakterinin ${n} yuvasını doldur`,            v: p => Math.max(...Object.values(p.heroes).map(h => Object.keys(h.eq).length)) },
@@ -265,7 +265,7 @@ export const TUT_HUNT = 3; // öğreticide kazanılacak savaş sayısı (ilk sav
 export const TUT_NEED = {
   battle: { ok: p => p.stats.wins >= 1, hint: 'Önce ilk savaşını kazan.' },
   // iksiri hiç kalmamışsa (hepsini içmiş, almamış) yalnızca yetenek yeter: adım kilitlenmez
-  bar:    { ok: p => !!p.tut.f.pot || !((p.pots?.hp | 0) + (p.pots?.mp | 0)), hint: 'Önce bir savaşta bir iksir iç.' }, // 19 Kas: yetenek isteğe bağlı; iksirsiz savaş kilitliydi (combat.js TUTLOCK)
+  bar:    { ok: p => !!p.tut.f.pot || !!p.tut.f.bar || !((p.pots?.hp | 0) + (p.pots?.mp | 0)), hint: 'Önce bir savaşta savaş çubuğunu kullan.' }, // B10: iksir yalnız can/mana düşünce istenir (combat.js potLock); çubuk savaşını oynamak yeter // 19 Kas: yetenek isteğe bağlı; iksirsiz savaş kilitliydi (combat.js TUTLOCK)
   hunt:   { ok: p => p.stats.wins >= TUT_HUNT, hint: `Önce ${TUT_HUNT} savaş kazan.` },
   merchant: { ok: p => !!p.tut.f.buy, hint: 'Önce tüccardan bir silah al.' },
   // alınan silah elden çıkarılmışsa (satıldı, parçalandı) adım kilitlenmez

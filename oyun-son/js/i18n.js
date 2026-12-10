@@ -120,8 +120,11 @@ const NF = {}, PR = {};
 const nf = (l, opt) => { const k = l + (opt ? JSON.stringify(opt) : ''); return NF[k] || (NF[k] = new Intl.NumberFormat(LANGS[l].locale, opt)); };
 export const fmtNum = (n, opt) => nf(cur, opt).format(n);
 export const fmtPct = (v, digits = 0) => nf(cur, { style: 'percent', maximumFractionDigits: digits }).format(v);
-export const fmtDate = (ts, opt = { day: '2-digit', month: '2-digit', year: 'numeric' }) => new Intl.DateTimeFormat(locale(), opt).format(new Date(ts));
-export const fmtTime = (ts, opt = { hour: '2-digit', minute: '2-digit', hour12: false }) => new Intl.DateTimeFormat(locale(), opt).format(new Date(ts));
+// Saat dilimi: oyunun bütün saatleri sunucu saatiyle (UTC+3; shared/realm.js clockOf, etkinlik pencereleri 13:00/21:00) gösterilir. Cihazın
+// yerel dilimi kullanılırsa sohbet/duyuru saati üstteki sunucu saatiyle çelişir (ön denetim UI-07). Europe/Istanbul yıl boyu UTC+3'tür.
+export const GAME_TZ = 'Europe/Istanbul';
+export const fmtDate = (ts, opt = { day: '2-digit', month: '2-digit', year: 'numeric' }) => new Intl.DateTimeFormat(locale(), { timeZone: GAME_TZ, ...opt }).format(new Date(ts));
+export const fmtTime = (ts, opt = { hour: '2-digit', minute: '2-digit', hour12: false }) => new Intl.DateTimeFormat(locale(), { timeZone: GAME_TZ, ...opt }).format(new Date(ts));
 export const pluralOf = (n, l = cur) => (PR[l] || (PR[l] = new Intl.PluralRules(LANGS[l].locale))).select(Math.abs(Number(n)) || 0);
 // Türkçe biçimli sayıyı (1.234 · 3,5 · %15) seçili dile çevirir; metnin geri kalanına dokunmaz
 const RE_NUM = /%\s?(\d+(?:[.,]\d+)?)|(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?:,(\d+))?(?![\d.,])|(?<![\d.,])(\d+),(\d{1,2})(?![\d.,])/g; // ondalık: en çok iki hane ("1,234" İngilizce binlik olabilir: dokunulmaz)

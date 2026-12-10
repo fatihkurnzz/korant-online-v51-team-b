@@ -14349,7 +14349,7 @@
   {
    "yol": "audio/kizil-goz.ogg",
    "boyut": 633159,
-   "sha256": "0dffb731d39e3efbf69e246e76b5c82e8cd4c1bab423f80233a09757a65e8d82",
+   "sha256": "061f706fae8e8b8d4cd339bdbb19126a60a3bf0780eb83ab59d978e756565268",
    "kodek": "opus",
    "profil": null,
    "ornekleme_hz": 48000,
@@ -14363,11 +14363,11 @@
     "album": "Chronicles of the Divided Realm",
     "genre": "Cinematic Dark Folk"
    },
-   "lufs": -12.2,
+   "lufs": -14.4,
    "lra": 7.5,
-   "tp_dbtp": 1.0,
-   "ornek_tepe_dbfs": 0.92,
-   "rms_dbfs": -14.68,
+   "tp_dbtp": -1.2,
+   "ornek_tepe_dbfs": -1.28,
+   "rms_dbfs": -16.88,
    "cozulen_ornek": 7564800,
    "cozulen_sure_sn": 157.6,
    "dikis_ham": {
@@ -14384,7 +14384,19 @@
    ],
    "bagli": true,
    "teslim_baglantisi": null,
-   "lisans_durumu": "KISMI"
+   "lisans_durumu": "KISMI",
+   "duzeltme_2026_12_10": {
+    "ne": "Opus başlık çıkış kazancı (OpusHead output gain) -2.2 dB; ses paketleri, süre, örnek sayısı ve döngü dikişi bit düzeyinde aynı (yeniden kodlama yok)",
+    "arac": "tools/ses/opus_kazanc.py",
+    "onceki": {
+     "sha256": "0dffb731d39e3efbf69e246e76b5c82e8cd4c1bab423f80233a09757a65e8d82",
+     "lufs": -12.2,
+     "tp_dbtp": 1.0,
+     "ornek_tepe_dbfs": 0.92,
+     "rms_dbfs": -14.68
+    },
+    "dinleme": "kulakla doğrulanmadı"
+   }
   },
   {
    "yol": "audio/v51/amb/amb_acik_dunya_kesif.m4a",
@@ -17055,7 +17067,7 @@
   {
    "yol": "audio/v51/muzik/m09_pvp_arena.ogg",
    "boyut": 581447,
-   "sha256": "84d41c4c20bcc78a477a668e864d97affd12b2d6cc7d82031682e409f0f7f2ab",
+   "sha256": "454cf4a9a51bb611bd7bc022b1a401a53f62dda143c77a409ac489c3bfacbed0",
    "kodek": "opus",
    "profil": null,
    "ornekleme_hz": 48000,
@@ -17066,11 +17078,11 @@
    "etiketler": {
     "encoder": "Lavc60.31.102 libopus"
    },
-   "lufs": -15.8,
+   "lufs": -16.3,
    "lra": 6.7,
-   "tp_dbtp": -0.7,
-   "ornek_tepe_dbfs": -0.75,
-   "rms_dbfs": -18.19,
+   "tp_dbtp": -1.2,
+   "ornek_tepe_dbfs": -1.25,
+   "rms_dbfs": -18.69,
    "cozulen_ornek": 6376800,
    "cozulen_sure_sn": 132.85,
    "dikis_ham": {
@@ -17096,7 +17108,19 @@
     "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m09_pvp_arena.ogg",
     "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
    },
-   "lisans_durumu": "KISMI"
+   "lisans_durumu": "KISMI",
+   "duzeltme_2026_12_10": {
+    "ne": "Opus başlık çıkış kazancı (OpusHead output gain) -0.5 dB; ses paketleri, süre, örnek sayısı ve döngü dikişi bit düzeyinde aynı (yeniden kodlama yok)",
+    "arac": "tools/ses/opus_kazanc.py",
+    "onceki": {
+     "sha256": "84d41c4c20bcc78a477a668e864d97affd12b2d6cc7d82031682e409f0f7f2ab",
+     "lufs": -15.8,
+     "tp_dbtp": -0.7,
+     "ornek_tepe_dbfs": -0.75,
+     "rms_dbfs": -18.19
+    },
+    "dinleme": "kulakla doğrulanmadı"
+   }
   },
   {
    "yol": "audio/v51/muzik/m10_sancak_anit.m4a",

@@ -9,7 +9,7 @@ import { premTier } from '../shared/state.js';
 import { achTitle, ACH, achHeld, achBonus } from '../shared/meta.js';
 import { seasonTitle } from '../shared/pvp.js';
 import { weaponFx, WEAPON_FX, WFX_PCT, SLOTS, GRADES, STONES, itemBase, itemStats, mainStats, subsOf, subCount, fmtSub, SUB_UP, itemName, STAT_LABEL, fmtStat, gradeOf, isCoef, rqOf, meetsRq, RQ_LABEL, allBases } from '../shared/items.js';
-import { MOBS } from '../shared/zones.js';
+import { MOBS, codexMobs } from '../shared/zones.js';
 import { weaponModel, statTotals, elxTo, GRIP } from '../shared/hero.js';
 // Silahın el bilgisi: çift el ya da tek el (tek el silahı sol el boşken iki elle kavranır: hero.js GRIP)
 export const handText = B => B?.kind !== 'weapon' ? '' : B.hands === 2 ? ' · Çift el' : ` · Tek el (sol el boşken iki elle kavranır: saldırı ve büyü ×${String(1 + GRIP).replace('.', ',')})`;
@@ -351,7 +351,7 @@ const TAGS = {
   server: serverTag,
   clock: serverClock,
   ach: () => { const held = ACH.reduce((a, A) => a + achHeld(S, A.id), 0), all = ACH.reduce((a, A) => a + A.tiers.length, 0); return `${held}/${all} Kademe · +${pct(achBonus(S).pct.atk)} Saldırı`; }, // NI-3: oran saldırı bonusudur (ACH_STAT.atk); Can/Savunma pencere içi bonus satırında
-  codex: () => `${Object.keys(MOBS).length} Yaratık · ${fmt(allBases().reduce((a, b) => a + (itemBase(b).unique ? 1 : 2), 0))} Eşya`, // ui-esya.js ENTRY_COUNT ile aynı sayım
+  codex: () => `${codexMobs().length} Yaratık · ${fmt(allBases().reduce((a, b) => a + (itemBase(b).unique ? 1 : 2), 0))} Eşya`, // ui-esya.js ENTRY_COUNT ile aynı sayım
   yemin: w => { const D = w?.data?.war; if (!D?.now) return ''; const h = D.holder ? FACTIONS[D.holder]?.name : null; return `${WAR_BONUS.name}: ${h || 'yok'} · ${fmt(D.now.ocak)} – ${fmt(D.now.sancak)}`; },
   otag: w => { const e = w?.data?.v?.endsAt; return e ? `Seçime ${dayLeft(Math.max(0, e - now()))}` : ''; },
   hero: () => `Sv. ${S.lvl}`,
