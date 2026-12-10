@@ -212,7 +212,7 @@
    "ad": "KOZ_KURAL destek tavanları (TR + EN)",
    "durum": "KAPALI",
    "kanit": [
-    "js/ui-baskin.js:58",
+    "js/ui-baskin.js:59",
     "js/i18n/en-ui.js:604"
    ],
    "not": "TR true, EN true; KATKI.cap H/A/M 0.1/0.1/0.1, C 0.05, sup 0.15 (metin sabit sayı içerir: kural değişirse elle güncellenmeli)"
@@ -222,7 +222,7 @@
    "ad": "Rehber Dünya Baskını: savaş başı Köz payı ve barajdaki Tav Közü",
    "durum": "KAPALI",
    "kanit": [
-    "js/ui-rehber.js:243",
+    "js/ui-rehber.js:244",
     "js/ui-rehber.js:33"
    ],
    "not": ""
@@ -317,7 +317,7 @@
    "ad": "Premium tablosu PREMIUM'dan canlı okunuyor",
    "durum": "KAPALI",
    "kanit": [
-    "js/ui-rehber.js:275"
+    "js/ui-rehber.js:277"
    ],
    "not": "PREMIUM (ölçüm anı): {\"0\":{\"xp\":0,\"akce\":0,\"drop\":0,\"yakut\":false},\"1\":{\"xp\":0.13,\"akce\":0.1,\"drop\":0.05,\"yakut\":true},\"2\":{\"xp\":0.27,\"akce\":0.2,\"drop\":0.1,\"yakut\":false},\"3\":{\"xp\":0.47,\"akce\":0.3,\"drop\":0.2,\"yakut\":false}} — Premium tanımı başka görevde değişirse tablo kendiliğinden izler"
   },
@@ -345,7 +345,7 @@
    "durum": "KAPALI",
    "kanit": [
     "shared/kesif.js:18",
-    "js/i18n/en-ui.js:4851"
+    "js/i18n/en-ui.js:4852"
    ],
    "not": ""
   },
@@ -395,7 +395,7 @@
    "ad": "Rehber'de Keşif ve Hızlı Av bölümü",
    "durum": "KAPALI",
    "kanit": [
-    "js/ui-rehber.js:248",
+    "js/ui-rehber.js:249",
     "js/i18n/en-ui.js:4882"
    ],
    "not": "ui-rehber.js \"Keşif\": true, \"Hızlı Av\": true; bölüm var; kuraldan okunmayan: []; eksik konu: []; elle yazılmış sayı: null; EN eksik: []. Kural (ölçüm anı): süreler k15=15dk×1.6 k1=60dk×1.3 k4=240dk×1 k8=480dk×0.8 k24=1440dk×0.6, premMult 2, cdMs 300000, premFree 3"

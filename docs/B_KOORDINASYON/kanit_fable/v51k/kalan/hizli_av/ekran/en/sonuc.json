@@ -1,0 +1,28 @@
+{
+ "dil": "en",
+ "adimlar": {
+  "rehber": "EXPEDITION AND QUICK HUNT\n\nAn Expedition lets your character gather XP and akçe while you are away. Quick Hunt resolves a campaign battle you are sure to win with a single tap.\n\nEXPEDITION\n\nOpen Expedition from the Bonuses box on the main screen, pick a duration and set out. When the time is up, claim the reward on the Expedition screen: it gives only XP and akçe, drops no items and spends no energy.\n\nTime\tHourly yield\tTotal reward\tCondition\n15 minutes\t×1.6\t×1\t–\n1 hour\t×1.3\t×3.3\t–\n4 hours\t×1\t×10\t–\n8 hours\t×0.8\t×16\t–\n24 hours\t×0.6\t×36\tPremium only\n\nShort expeditions have a higher hourly yield, while the total reward still grows with the duration. Players who log in often and chain short expeditions earn more.\n\nIf you return early you get no reward at all.\n\nYou can't enter any battle while an expedition is running; the lock lifts by itself when the time is up.\n\nWith Premium the expedition reward is 2×; the multiplier is fixed by your membership at the moment you set out.\n\nExpeditions of 24 hours are for Premium members only.\n\nQUICK HUNT\n\nQuick Hunt works only on the last normal stage you unlocked, and only when a reliable win can be assured. Energy, rewards, stars and quest counters are the same as in a normal battle; if the hunt is lost, the energy is not refunded.\n\nAfter a successful Quick Hunt, campaign battles and Quick Hunt share a 5-minute cooldown. A lost hunt starts no cooldown.\n\n1 Quick Hunt Token removes the cooldown. Tokens come only from the all-daily-quests bonus reward (1 per reward); you can hold at most 5 tokens, and no new one is given while at the cap. Tokens cannot be traded or sold.\n\nPremium members remove the cooldown for free 3 times a day; unused uses do not carry over to the next day.\n\nWhen there is no cooldown, no token or Premium use is spent.\n\nTip. Don't forget to finish all daily quests and claim the bonus reward: Quick Hunt Tokens come only from there.\nExpedition ›",
+  "rehber_gorev_satiri": [
+   "When all six are done 15 Yakut, 1× Quick Hunt Token"
+  ],
+  "gorev_onizleme": "Finish the required quests this period\n15 Yakut\n+1 Quick Hunt Token",
+  "fikstur": {
+   "anahtar": "dd_local_world_v2",
+   "n": 1,
+   "avTok0": 0
+  },
+  "gorev_hazir": {
+   "bonus": "Finish the required quests this period\n15 Yakut\n+1 Quick Hunt Token",
+   "sandik_hazir": true
+  },
+  "toast1": "+ 15 Yakut, 1× Quick Hunt Token",
+  "toast2": "+ 15 Yakut, 1× Quick Hunt Token",
+  "kayit": {
+   "avTok": 1,
+   "qdoneAll": true,
+   "yakut": 55
+  },
+  "avantajlar": "Premium Membership\nNo membership\n›\nExpedition\nReady: you can set out\n›\nQuick Hunt\nNo cooldown · Token: 1"
+ },
+ "hata": []
+}

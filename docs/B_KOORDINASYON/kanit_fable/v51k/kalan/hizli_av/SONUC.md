@@ -54,7 +54,7 @@ Kanıt:
   talepte tek token; ertesi gün yeniden (birikir); tavanın altında +1 → 5; tavanda 0 + ödülün kalanı; tavan üstü kayıt; uçtan uca
   toplu ödül → Hızlı Av → 300 sn ortak bekleme → tokenle kaldırma → yeniden av; başka kaynak olmadığı (kaynak taraması).
 - `test/birim/kesif_hizliav.mjs` (dokunulmadı): 158 denetim geçti (bu çalışma ağacında, başka görevlinin süren değişiklikleriyle).
-- Gerçek Chromium (Playwright, `kaynak.html`, 880×406 dpr 2, Elentha, TR ve EN): `ekran/{tr,en}/*.png`, `ekran/{tr,en}/sonuc.json`. Akış: yeni karakter →
+- Gerçek Chromium (Playwright, `kaynak.html`, 880×406 dpr 2, Elentha, TR ve EN): `ekran/{tr,en}/*.webp` (880×406; betik `ekran/tur.js`), `ekran/{tr,en}/sonuc.json`. Akış: yeni karakter →
   Rehber bölümü → Görevler önizleme → (yalnız günlük SAYAÇLAR yerel kayıtta hedefe getirildi: test fikstürü) → görev ödülleri ve toplu ödül arayüz düğmeleriyle
   alındı → kayıt `avTok: 1` → Avantajlar paneli "Token: 1". JS/konsol/ağ hatası 0.
 

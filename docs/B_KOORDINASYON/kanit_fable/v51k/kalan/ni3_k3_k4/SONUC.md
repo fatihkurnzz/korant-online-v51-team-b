@@ -43,7 +43,7 @@ python3 -I tools/kabul/d1/h1_s1.py <h1kosu> <tmp>/n8 --n 8 --jobs 1             
 Dosyalar: `ni3_denetim.json`, `k4_ozet.json`, `k4_guncel_{gear,zayif}.jsonl.gz`, `k3_h1_n8_ozet.json`, `k3_h1_n8_baskin.tar.gz`.
 
 ## Ek (10.12.2026) — NI-3'ün 3 açığı ve 1 bilgi kalemi kapatıldı (geliştirici denetimi; bağımsız kabul DEĞİL)
-`ni3_denetim_2026-12-10.json`: **21 denetim: 21 KAPALI, 0 AÇIK, 0 BİLGİ.** Aynı araç HEAD (`c5cd3ee`) kaynaklarında 17 KAPALI / 3 AÇIK / 1 BİLGİ verir (araç yalnız geçmeye ayarlanmadı).
+`ni3_denetim_2026-12-10.json`: **21 denetim: 21 KAPALI, 0 AÇIK, 0 BİLGİ.** Aynı araç görev başındaki HEAD (`c5cd3ee`) kaynaklarında 17 KAPALI / 3 AÇIK / 1 BİLGİ verir (araç yalnız geçmeye ayarlanmadı).
 - **8** `shared/clan.js` Muska: "Örste +6 ve üstünde seviye kaybını önler" (Kervan'daki metinle aynı; EN anahtarı `en-content.js`'te zaten vardı: "Prevents level loss at the Anvil from +6 up").
 - **V6** jeton kaynağı: `content.js HIZLI_AV_JETON` + `daily.js quest.bonus` (ayrıntı `../hizli_av/SONUC.md` eki).
 - **V7** Rehber'e "Keşif ve Hızlı Av" bölümü (`js/ui-rehber.js`, 24. bölüm): süre tablosu, saatlik verim ve toplam ödül katları `KESIF.durs`'tan; Premium çarpanı `KESIF.premMult`;

@@ -1,0 +1,28 @@
+{
+ "dil": "tr",
+ "adimlar": {
+  "rehber": "KEŞİF VE HIZLI AV\n\nKeşif, sen oyunda değilken karakterinin deneyim ve akçe toplamasını sağlar. Hızlı Av, kazanacağın kesin olan sefer savaşını tek dokunuşla sonuçlandırır.\n\nKEŞİF\n\nAna ekrandaki Avantajlar kutusundan Keşif’i açar, bir süre seçer ve keşfe çıkarsın. Süre dolunca ödülü Keşif ekranından alırsın: yalnız deneyim ve akçe verir, eşya düşmez, enerji harcanmaz.\n\nSüre\tSaatlik verim\tToplam ödül\tKoşul\n15 dakika\t×1,6\t×1\t–\n1 saat\t×1,3\t×3,3\t–\n4 saat\t×1\t×10\t–\n8 saat\t×0,8\t×16\t–\n24 saat\t×0,6\t×36\tYalnız Premium\n\nKısa keşfin saatlik verimi daha yüksektir; toplam ödül ise süre uzadıkça artar. Oyuna sık giren, kısa keşifleri art arda yapan daha çok kazanır.\n\nErken dönersen hiç ödül alamazsın.\n\nKeşif sürerken hiçbir savaşa giremezsin; süre dolunca kilit kendiliğinden kalkar.\n\nPremium üyelikte keşif ödülü 2× olur; çarpan keşfe çıktığın andaki üyeliğe göre sabitlenir.\n\n24 saat süreli keşif yalnız Premium üyelere açıktır.\n\nHIZLI AV\n\nHızlı Av yalnız son açtığın olağan aşamada ve güvenilir zafer sağlanabiliyorsa kullanılır. Enerji, ödül, yıldız ve görev sayaçları olağan savaşla aynıdır; av kaybedilirse enerji geri gelmez.\n\nBaşarılı bir Hızlı Av’dan sonra sefer savaşı ve Hızlı Av 5 dakika ortak bekler. Kaybedilen av bekleme başlatmaz.\n\nBeklemeyi 1 Hızlı Av Tokeni kaldırır. Token yalnız günlük görevlerin toplu ödülüyle gelir (her ödülde 1); en çok 5 token birikir, tavandayken yenisi verilmez. Token takas edilemez ve satılmaz.\n\nPremium üyeler beklemeyi günde 3 kez ücretsiz kaldırır; kullanılmayan hak ertesi güne birikmez.\n\nBekleme yokken token ya da Premium hakkı harcanmaz.\n\nİpucu. Günlük görevlerin hepsini bitirip toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.\nKeşif ›",
+  "rehber_gorev_satiri": [
+   "Altısı da bitince 15 Yakut, 1× Hızlı Av Tokeni"
+  ],
+  "gorev_onizleme": "Bu dönem gerekli görevleri bitir\n15 Yakut\n+1 Hızlı Av Tokeni",
+  "fikstur": {
+   "anahtar": "dd_local_world_v2",
+   "n": 1,
+   "avTok0": 0
+  },
+  "gorev_hazir": {
+   "bonus": "Bu dönem gerekli görevleri bitir\n15 Yakut\n+1 Hızlı Av Tokeni",
+   "sandik_hazir": true
+  },
+  "toast1": "+ 15 Yakut, 1× Hızlı Av Tokeni",
+  "toast2": "+ 15 Yakut, 1× Hızlı Av Tokeni",
+  "kayit": {
+   "avTok": 1,
+   "qdoneAll": true,
+   "yakut": 55
+  },
+  "avantajlar": "Premium Üyelik\nÜyelik yok\n›\nKeşif\nHazır: keşfe çıkabilirsin\n›\nHızlı Av\nBekleme yok · Token: 1"
+ },
+ "hata": []
+}
