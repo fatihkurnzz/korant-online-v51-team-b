@@ -1,0 +1,24 @@
+{
+ "sema": "korant-h1-gizli/1",
+ "aday_manifest_sha256": "6fb86e3836b443a22b80d01a25c97a8f2b6f09566452c8885a19e85d20babc31",
+ "ekonomi_tohumlari": [
+  610000001,
+  612000001,
+  614000001,
+  616000001,
+  618000001,
+  620000001,
+  622000001,
+  624000001,
+  626000001,
+  628000001,
+  630000001,
+  632000001,
+  634000001,
+  636000001,
+  638000001,
+  640000001
+ ],
+ "baskin_tohumu": 645000001,
+ "not": "Guncel HEAD (Kesif xpShare, Hizli Av tokeni, Kul Ofkesi) gelistirici tam kosu, 10.12.2026; onceki kosularla ayni acik tohumlar"
+}
