@@ -1035,6 +1035,7 @@ export const EN_UI = {
   'Önce sen oynarsın': 'You act first',
   'ÖFKE ×{0}': 'RAGE ×{0}',
   'KÜL ÖFKESİ {0}/{1}': 'ASH RAGE {0}/{1}',
+  '(hız askıda: şu an sırayı etkilemez)': '(speed is suspended: currently does not change turn order)',
   // ---- public/js/esya-parts.js ----
   'Eşya Sv.': 'Item Lv.',
   'Eşya Seviyesi: kuşanılan eşyaların kademe, nadirlik, artı ve su verme ortalaması': 'Item Level: the average tier, rarity, plus and quench of your equipped items',

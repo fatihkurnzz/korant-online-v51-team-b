@@ -4,7 +4,7 @@
 import { S, act, onState, LOCAL, DEV, now } from './api.js';
 import { ACT, $, win, modal, hud, openWin, redraw, cur, run, toast, med, esc, closeModal, showModal, confirmBox, avatarImg, hooks } from './ui-core.js';
 import { FACTIONS } from '../shared/content.js';
-import { NOTIF_CATS } from '../shared/meta.js';
+import { NOTIF_CATS, notifCatOn } from '../shared/meta.js';
 import { SETTING_LANGS } from '../shared/settings.js';
 import { TIER_KEYS, TIER_NAMES, TIER_NOTES, TIERS, getGfx, setGfx } from './gfx.js';
 import { BUSES, BUS_KEYS, getAudio, setVolume, mute, isMuted, play, hasSound, onAudio, playFile, stopFile, filesOn } from './audio.js';
@@ -155,7 +155,7 @@ const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'ar
 function pageNotif() {
   const off = S.notif?.off || {};
   return `<div class="hint">Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. Ayarlar hesabında saklanır.</div>
-    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', off[k] ? '' : 'green')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div><button class="tgl${off[k] ? '' : ' on'}" data-a="notifCat" data-k="${k}" role="switch" aria-checked="${!off[k]}" aria-label="${c.name}"><i></i></button></div>`).join('')}</div>
+    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(S.notif, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div><button class="tgl${notifCatOn(S.notif, k) ? ' on' : ''}" data-a="notifCat" data-k="${k}" role="switch" aria-checked="${notifCatOn(S.notif, k)}" aria-label="${c.name}"><i></i></button></div>`).join('')}</div>
     <div class="row">${med('gift', '')}<div class="grow"><b>Cihaz bildirimleri</b><br><span class="mut">Oyunda değilken telefonuna gelen bildirimler ve deneme düğmesi Bildirimler penceresindedir.</span></div><button class="btn sm" data-a="ayNotifs">Aç</button></div>`;
 }
 ACT.ayNotifs = () => ACT.notifs?.({ tab: 'set' });

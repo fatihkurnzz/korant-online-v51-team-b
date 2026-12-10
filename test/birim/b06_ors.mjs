@@ -1,0 +1,48 @@
+// B06 · Örs: toplu seçim süzgeci, Su Verme'nin büyü/element statları, Örs sekmelerinin gerçek eylemlere bağlı olması.
+//   node --experimental-default-type=module test/birim/b06_ors.mjs <oyun-son>
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const kok = resolve(process.argv[2] || 'oyun-son');
+const al = n => import(pathToFileURL(resolve(kok, 'shared', n + '.js')));
+const I = await al('items');
+let n = 0; const tamam = (ad, f) => { f(); n++; console.log('GECTI', ad); };
+
+tamam('toplu seçim: +1 başlayan silah/zırh ve +0 takı seçilir; basılmış ya da su verilmiş eşya seçilmez', () => {
+  const sec = x => I.islenmemis(x);
+  assert.equal(sec({ b: 'w:sword:3', g: 0, p: 1 }), true);          // eski süzgeç (p === 0) bunu seçmiyordu
+  assert.equal(sec({ b: 'a:warrior:2:chest', g: 0, p: 1 }), true);
+  assert.equal(sec({ b: 'u:beykemeri', g: 2, p: 0 }), true);        // takı +0'dan başlar
+  assert.equal(sec({ b: 'w:sword:3', g: 0, p: 2 }), false);         // basılmış
+  assert.equal(sec({ b: 'u:beykemeri', g: 2, p: 1 }), false);       // basılmış takı
+  assert.equal(sec({ b: 'w:sword:3', g: 0, p: 1, r: 1 }), false);   // su verilmiş
+  assert.equal(I.minPlus('w:sword:3'), 1); assert.equal(I.minPlus('u:beykemeri'), 0);
+});
+tamam('arayüz aynı kuralı kullanır (ui-town.js pickGrade → islenmemis; eski p === 0 süzgeci yok)', () => {
+  const src = readFileSync(resolve(kok, 'js/ui-town.js'), 'utf8'), satir = src.split('\n').find(l => l.startsWith('ACT.pickGrade'));
+  assert(satir && satir.includes('islenmemis(x)') && !/x\.p === 0/.test(satir), satir);
+});
+tamam('Su Verme: 149 eşsizin hiçbirinde büyü (INT) ya da element statı geride kalmaz (eski: 12 eşsiz)', () => {
+  const KEYS = ['int', 'fire', 'bolt', 'elx', 'mag'], kotu = [];
+  for (const id of Object.keys(I.UNIQUES)) {
+    const b = 'u:' + id, p = Math.max(I.REFORGE.minPlus, I.minPlus(b)), a = I.itemStats({ b, g: 2, p }), s = I.itemStats({ b, g: 2, p, r: 1 });
+    for (const k of KEYS) if ((a[k] || 0) > 0 && !((s[k] || 0) > a[k])) kotu.push(`${b}.${k}: ${a[k]} → ${s[k]}`);
+  }
+  assert.deepEqual(kotu, []);
+});
+tamam('Su Verme önizlemesi gerçek statla aynı: önizleme itemStats({ …, p: minPlus, r: r + 1 }) değerini okur', () => {
+  const src = readFileSync(resolve(kok, 'js/ui-town.js'), 'utf8');
+  assert(/Su verilince \(\+\$\{minPlus\(x\.b\)\}\)/.test(src), 'önizleme başlığı artının sıfırlandığını söylemeli');
+  const x = { b: 'u:garp', g: 2, p: 7 }, once = I.itemStats(x), sonra = I.itemStats({ ...x, p: I.minPlus(x.b), r: 1 }), ayniArti = I.itemStats({ ...x, r: 1 });
+  assert(ayniArti.int > once.int && ayniArti.bolt > once.bolt, 'aynı artıda su verilmiş eşya büyü/element statında güçlü olmalı');
+  assert(sonra.atk > 0 && sonra.int > 0);
+});
+tamam('Örs sekmeleri: Güçlendir, Su Ver, Taş Üret, Bakım sayfaları pencereden açılır ve gerçek eylemlere bağlıdır', () => {
+  const src = readFileSync(resolve(kok, 'js/ui-town.js'), 'utf8'), game = ['game', 'daily', 'sinks'].map(f => readFileSync(resolve(kok, 'shared', f + '.js'), 'utf8')).join('');
+  const sayfa = src.match(/const ORS_PAGE = \{([^}]*)\}/)?.[1] || '';
+  for (const f of ['anvilUp', 'anvilReforge', 'anvilStone', 'bakimPage']) assert(sayfa.includes(f + '()'), `ORS_PAGE ${f} çağırmıyor`);
+  for (const a of ["'anvil.craft'", "'anvil.reforge'"]) assert(game.includes(a), `kural yok: ${a}`);
+  assert(/data-a="craft"/.test(src), 'Taş Üret düğmesi (Örs Tozu harcama yolu) yok');
+});
+console.log(`b06_ors: ${n} denetim GEÇTİ`);

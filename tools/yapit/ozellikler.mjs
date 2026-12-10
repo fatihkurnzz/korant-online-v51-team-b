@@ -6,7 +6,7 @@
 export const SINIF = {
   tam: { tr: 'Tam çalışıyor', en: 'Fully working' },
   yerel: { tr: 'Yerel kipte çalışıyor', en: 'Works in local mode' },
-  yok: { tr: 'Artifact ortamında desteklenmiyor', en: 'Not supported in the Artifact environment' },
+  yok: { tr: 'Yapıt ortamında desteklenmiyor', en: 'Not supported in the Artifact environment' },
 };
 
 // [anahtar, durum, TR ad, TR not, EN ad, EN not]
@@ -69,19 +69,19 @@ export const PENCERE_NOTLARI = [
   { b: ['Pazar', 'Karaborsa'], tr: 'Yerel kip: ilanlar yapay pazarın ve bu cihazındır; başka oyuncuya ulaşmaz.', en: 'Local mode: listings belong to the AI market and this device; they reach no other player.' },
   { b: ['Posta'], tr: 'Yerel kip: posta bu cihazdaki yerel dünyadadır; gerçek kişilere gitmez.', en: 'Local mode: mail lives in this device\'s local world; it goes to no real person.' },
   { b: ['Premium', 'Yakut Al', 'Kervan'], tr: 'Yapıt derlemesi: gerçek parayla satın alma yoktur; yakutla alınanlar yerel kipte çalışır.', en: 'Artifact build: no real-money purchase; ruby purchases work in local mode.' },
-  { b: ['Bildirimler'], tr: 'Artifact ortamında cihaz bildirimleri desteklenmiyor; oyun içi bildirimler çalışır.', en: 'Device notifications are not supported in the Artifact environment; in-game notifications work.' },
+  { b: ['Bildirimler'], tr: 'Yapıt ortamında cihaz bildirimleri desteklenmiyor; oyun içi bildirimler çalışır.', en: 'Device notifications are not supported in the Artifact environment; in-game notifications work.' },
   { b: ['Sorun / Teknik Destek'], tr: 'Yerel kip: bildirimin bu cihaza yazılır, kimseye ulaşmaz.', en: 'Local mode: your report is stored on this device and reaches nobody.' },
 ];
 
 // Yapıta girmeyen ya da çalışmayan varlık/özellik/sistemler (açık liste)
 export const HARIC = [
-  { ne: 'sunucu/ (yetkili Node sunucusu, PostgreSQL, hesap/oturum, sunucu-otoriteli savaş)', neden: 'Artifact yalnız statik dosya sunar; başka ana makineye istek engelli. Yapıta hiçbir sunucu dosyası girmez.', en: 'Artifact serves static files only; requests to other hosts are blocked. No server file is included.' },
+  { ne: 'sunucu/ (yetkili Node sunucusu, PostgreSQL, hesap/oturum, sunucu-otoriteli savaş)', neden: 'Yapıt ortamı yalnız statik dosya sunar; başka ana makineye istek engelli. Yapıta hiçbir sunucu dosyası girmez.', en: 'Artifact serves static files only; requests to other hosts are blocked. No server file is included.' },
   { ne: 'sw.js (servis çalışanı)', neden: 'Servis çalışanı ortamca reddedilir; yapıt derlemesi dosyayı ve kaydı çıkarır.', en: 'Service workers are refused; the artifact build removes the file and the registration.' },
   { ne: 'kaynak.html ve paketlere girmiş ~190 kaynak modül/45 stil (tools/paket/durum.json kaynak_yalniz)', neden: 'Ana yayında da yok; yerlerine paketler (js/pk-*, css/pk-*) sunulur.', en: 'Not in the main publication either; bundles (js/pk-*, css/pk-*) are served instead.' },
   { ne: 'oyun-son/_tasarim/ (tasarım araçları, arşiv)', neden: 'Çalışma zamanı kullanmaz; ana yayında da yok.', en: 'Unused at runtime; not in the main publication either.' },
   { ne: 'masters/ (özgün ses master\'ları)', neden: 'Çalışma zamanı yüklemez; oyun yayındaki ses dosyalarını kullanır (yapıtta MP3 olarak).', en: 'Not loaded at runtime; the game uses the published audio files (as MP3 in the build).' },
   { ne: 'Mini Dizi videoları (video/bolum-*.mp4)', neden: 'Depoda yok (ana yayında da bilinçli eksik başvuru).', en: 'Not in the repository (deliberately missing in the main publication too).' },
-  { ne: 'Gerçek ödeme, cihaz bildirimi, kayıt dosyası indirme, pano okuma', neden: 'Artifact ortamı reddeder (ödeme hiçbir derlemede yok).', en: 'Refused by the Artifact environment (payment exists in no build).' },
+  { ne: 'Gerçek ödeme, cihaz bildirimi, kayıt dosyası indirme, pano okuma', neden: 'Yapıt ortamı reddeder (ödeme hiçbir derlemede yok).', en: 'Refused by the Artifact environment (payment exists in no build).' },
 ];
 
 // Artifact ile tam sunuculu oyun arasındaki teknik farklar (nihai ZIP'e de girer)

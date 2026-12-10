@@ -174,7 +174,9 @@ export const META_HANDLERS = {
     const N = notifState(p);
     if (typeof on !== 'boolean') fail('bad-setting');
     if (cat === 'device') { N.dev = on; return { cat, on }; }
+    if (cat === 'quiet') { N.quiet = on; return { cat, on }; } // cihaz bildirimlerinde sessiz saat (meta.js NOTIF_QUIET)
     if (typeof cat !== 'string' || !Object.hasOwn(NOTIF_CATS, cat)) fail('bad-setting');
+    if (NOTIF_CATS[cat].opt) { N.on ||= {}; if (on) N.on[cat] = true; else delete N.on[cat]; return { cat, on }; } // isteğe bağlı kategori: açılana dek kapalı
     if (on) delete N.off[cat]; else N.off[cat] = true;
     return { cat, on };
   },
@@ -198,6 +200,8 @@ function ownEntries(p, now) {
   { const u = p.upkeep; if (u && Number.isFinite(u.until) && u.until <= now && UPKEEP.tiers[u.t]) out.push({ id: `upkeep:${u.until}`, k: 'upkeep', at: u.until, text: `${UPKEEP.tiers[u.t].name} bitti; eşya düşme oranı bonusu sona erdi.` }); }
   // Uzmanlık yolu (paths.js): seviye yolları açtıysa ve yolunu seçmemiş kahraman varsa (an: syncPath)
   if (N.ps?.at && p.lvl >= PATH.level) { const n = heroIds(p).filter(id => !pathOf(p.heroes[id])).length; if (n) out.push({ id: `path:${N.ps.at}`, k: 'path', at: N.ps.at, text: 'Uzmanlık yolları açıldı. Karakter → Yetenek’ten yolunu seç.' }); }
+  // Keşif (kesif.js): süresi dolmuş, ödülü alınmamış keşif (ödül alınınca kayıt kalkar)
+  if (p.kesif && Number.isFinite(p.kesif.end) && p.kesif.end <= now) out.push({ id: `kesif:${p.kesif.end}`, k: 'kesif', at: p.kesif.end, text: 'Keşif tamamlandı; ödülün alınmayı bekliyor.' });
   const w = weekKey(now), ws = weekStart(w);
   if (p.createdAt < ws) out.push({ id: `week:${w}`, k: 'week', at: ws, text: 'Haftalık görevler ve kuşatma hakları yenilendi.' });
   // Yakut Kartı (pay.js): kart sürerken günün yakutu alınmadıysa

@@ -290,6 +290,8 @@ export const NOTIF_CATS = {
   reset:  { name: 'Yenilenme ve takvim',   note: 'Günlük ve haftalık görevler yenilenince, takvim ödülü hazır olunca' },
   ach:    { name: 'Başarımlar',            note: 'Yeni başarım ve unvan kazanınca' },
   social: { name: 'Arkadaşlar',            note: 'Arkadaşlık isteği gelince' },
+  kesif:  { name: 'Keşif',                 note: 'Keşif tamamlanıp ödülü hazır olunca' },
+  event:  { name: 'Etkinlik hatırlatması', note: 'Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır', opt: 1 }, // opt: varsayılan kapalı (p.notif.on)
   realm:  { name: 'Irk ve diyar',          note: 'Yeni Başbuğ seçilince, ferman yazılınca, ulufe gelince, bölgeler el değiştirince' },
 };
 // Tür: bildirimin kategorisi, dokununca açılan ekran (go) ve cihaz bildiriminin başlığı
@@ -312,6 +314,8 @@ export const NOTIF_KIND = {
   grant:  { cat: 'realm',  go: 'mail',     head: 'Ulufe geldi' },
   terr:   { cat: 'realm',  go: 'map',      head: 'Bölgeler paylaşıldı' },
   upkeep: { cat: 'stock',  go: 'bakim',    head: 'Bakım süresi doldu' },      // sinks.js: Örs'teki Bakım hizmeti bitince
+  kesif:  { cat: 'kesif',  go: 'kesif',    head: 'Keşif tamamlandı' },        // kesif.js: süre dolunca ödül alınmayı bekler
+  season: { cat: 'event',  go: 'arena',    head: 'Meydan sezonu yarın bitiyor' }, // yalnız cihaz hatırlatması (isteğe bağlı)
   path:   { cat: 'ach',    go: 'yol',      head: 'Uzmanlık yolu açıldı' },    // paths.js: parti 30. seviyeye gelince (yolu seçilmemiş kahraman kaldıkça)
 };
 export const NOTIF_KEEP = 3 * DAY; // bundan eski kayıt listede gösterilmez (posta, alınana kadar görünür)
@@ -421,6 +425,18 @@ export const HYPE = {
     warrior: ['Savaşçı, kılıcın bileği istiyor. Bakım bitti.'], rogue: ['Suikastçı, hançerlerin köreldi. Bakım bitti.'],
     priest: ['Şifacı, topuzun perçini gevşedi. Bakım bitti.'], mage: ['Büyücü, asanın bağları gevşedi. Bakım bitti.'],
   },
+  kesif: {
+    any: ['Keşif kolu döndü. Ganimet seni bekliyor.', 'Keşif tamamlandı. Ödülünü al, yeni yola çık.'],
+    ocak: ['Kragmir’in izcileri döndü. Heybeler dolu.'], sancak: ['Elentha’nın öncüleri döndü. Heybeler dolu.'],
+    warrior: ['Savaşçı, keşif kolun döndü. Ganimeti teslim al.'], rogue: ['Suikastçı, izciler iz sürdü. Ganimet hazır.'],
+    priest: ['Şifacı, keşif kolu sağ salim döndü. Ödül hazır.'], mage: ['Büyücü, keşif kolu döndü. Bulduklarına bir bak.'],
+  },
+  season: {
+    any: ['Meydan sezonu yarın kapanıyor. Ligini son kez sına.', 'Sezonun bitmesine bir gün kaldı. Meydan seni bekliyor.'],
+    ocak: ['Kragmir’in adı meydanda anılsın. Sezon yarın bitiyor.'], sancak: ['Elentha’nın sancağı meydanda dalgalansın. Sezon yarın bitiyor.'],
+    warrior: ['Savaşçı, sezon yarın bitiyor. Son bir meydan okuma?'], rogue: ['Suikastçı, sezon yarın bitiyor. Son hamleni yap.'],
+    priest: ['Şifacı, sezon yarın bitiyor. Meydan seni soruyor.'], mage: ['Büyücü, sezon yarın bitiyor. Son bir sınama kaldı.'],
+  },
   path: {
     any: ['Yol ikiye ayrılıyor. Uzmanlığını seç.', 'Ustalar seni bekliyor: bir uzmanlık yolu seç.'],
     ocak: ['Kragmir’in ustaları iki yol gösteriyor. Birini seç.'], sancak: ['Elentha’nın bilgeleri iki yol gösteriyor. Birini seç.'],
@@ -436,6 +452,28 @@ export function hypeLine(kind, key, faction) {
   const cls = CLASS_KEYS[h % CLASS_KEYS.length];
   const pool = [...H.any, ...(faction === 'ocak' || faction === 'sancak' ? H[faction] : []), ...H[cls]];
   return { text: pool[(h >>> 4) % pool.length], cls };
+}
+
+// Kategori açık mı: olağan kategoriler kapatılana dek açıktır (off); isteğe bağlılar (opt) açılana dek kapalıdır (on).
+export const notifCatOn = (N, k) => (NOTIF_CATS[k]?.opt ? !!N?.on?.[k] : !N?.off?.[k]);
+// Cihaz bildirimlerinde sessiz saat (cihazın yerel saati) ve günlük tavan. Sessiz saate düşen bildirim atılmaz,
+// sessiz saatin bitimine ertelenir; bir yerel günde en çok NOTIF_DEVICE_DAY_MAX bildirim kurulur (en erken olanlar).
+export const NOTIF_QUIET = { from: 23, to: 8 };
+export const NOTIF_DEVICE_DAY_MAX = 4;
+export const notifQuietOn = N => N?.quiet !== false; // varsayılan açık
+// list: [{ at, … }]; tzMin: yerel saat = UTC + tzMin dakika. Saf işlev: aynı girdi aynı planı verir.
+export function shapeDevicePlan(list, { quiet = true, tzMin = 0, max = NOTIF_DEVICE_DAY_MAX } = {}) {
+  const H = 3600000, D = 24 * H, tz = tzMin * 60000, mod = (a, b) => ((a % b) + b) % b;
+  const sorted = list.filter(n => n && Number.isFinite(n.at)).sort((a, b) => a.at - b.at);
+  const shifted = sorted.map((n, i) => {
+    if (!quiet) return n;
+    const l = n.at + tz, ms = mod(l, D), day0 = l - ms, h = ms / H;
+    const open = h >= NOTIF_QUIET.from ? day0 + D + NOTIF_QUIET.to * H : h < NOTIF_QUIET.to ? day0 + NOTIF_QUIET.to * H : 0;
+    return open ? { ...n, at: open - tz + i * 60000 } : n; // ertelenenler aynı ana yığılmasın: birer dakika arayla
+  }).sort((a, b) => a.at - b.at);
+  const perDay = new Map(), out = [];
+  for (const n of shifted) { const d = Math.floor((n.at + tz) / D), c = perDay.get(d) || 0; if (c >= max) continue; perDay.set(d, c + 1); out.push(n); }
+  return out;
 }
 
 // ---------- Cihaz bildirimleri için istemcinin de bildiği zamanlayıcılar ----------

@@ -32,7 +32,7 @@ const N_KIND = {
   energy: ['energy', '#5fd17a'], mine: ['mine', '#e0a84a'], idle: ['timer', '#e0a84a'], farm: ['timer', '#e0a84a'], sale: ['market', '#ffcf4a'],
   mail: ['mail', '#7fb8ff'], arena: ['arena', '#ff6a5a'], clan: ['clan', '#6ea8ff'], week: ['quest', '#9fd86a'], daily: ['quest', '#9fd86a'],
   ach: ['star', '#c98bff'], friend: ['party', '#6fd1c8'], card: ['gem', '#ff5a6a'], ruler: ['crown', '#ffd76a'], ferman: ['news', '#ffd76a'],
-  grant: ['akce', '#ffcf4a'], terr: ['clan', '#6fd18a'], upkeep: ['anvil', '#e0a84a'], cal: ['gift', '#ff9a3a'],
+  grant: ['akce', '#ffcf4a'], terr: ['clan', '#6fd18a'], upkeep: ['anvil', '#e0a84a'], kesif: ['zones', '#6fd18a'], cal: ['gift', '#ff9a3a'],
 };
 const nKind = k => N_KIND[k] || ['mail', '#9fb0c8'];
 const tile = (icon, c, cls = '') => `<span class="v13-ic ${cls}" style="--kc:${c}">${svg(icon)}</span>`;

@@ -45,7 +45,7 @@ import { upkeepOf } from '../shared/sinks.js';
 import {
   WEEKLY, WEEKLY_ALL, weeklyProgress, weeklyReady, MONTHLY, MONTHLY_ALL, monthlyProgress, monthlyReady, nextMonthAt, CAL7, CAL28, monthDay, monthGot, monthEndAt, cal7Ready, cal28Ready, calReady, nextDayAt, nextWeekAt,
   TUT_HUNT, ACH, ACH_CATS, ACH_STAT, ACH_CAP_STEPS, achValue, achHeld, achBonus, achOf, stepPct, TUT_STEPS, TUT_ITEM, TUT_GIFT, tutActive, tutItemHeld,
-  NOTIF_CATS, NOTIF_KIND, hypeLine, energyFullAt, mineFullAt,
+  NOTIF_CATS, NOTIF_KIND, hypeLine, energyFullAt, mineFullAt, notifCatOn, notifQuietOn, shapeDevicePlan, NOTIF_QUIET, NOTIF_DEVICE_DAY_MAX,
 } from '../shared/meta.js';
 
 // ---------- Kodla çizilmiş ikonlar (zil, takvim) ----------
@@ -53,9 +53,9 @@ const BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4a1.7 1
 const CALI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2.200v2.400h5.600V2H17v2.400h3.600V21.600H3.400V4.400H7zM5.600 9v10.400h12.800V9z"/><path d="M7.600 11h2.600v2.400H7.600zm3.900 0h2.600v2.400h-2.600zm3.900 0h1.800v2.400h-1.800zM7.600 15h2.600v2.400H7.600zm3.900 0h2.600v2.400h-2.600z"/></svg>';
 const SLID = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8v2H3zm12 0h6v2h-6zM3 11h3v2H3zm7 0h11v2H10zM3 16h10v2H3zm14 0h4v2h-4z"/><circle cx="13" cy="7" r="2.400"/><circle cx="8" cy="12" r="2.400"/><circle cx="15" cy="17" r="2.400"/></svg>';
 const tico = html => `<span class="tico">${html}</span>`;
-const KIND_ICON = { energy: 'energy', mine: 'mine', sale: 'market', mail: 'mail', arena: 'arena', clan: 'clan', week: 'quest', daily: 'quest', ach: 'trophy', friend: 'party', card: 'gem', ruler: 'crown', ferman: 'chat', grant: 'akce', terr: 'zones', upkeep: 'forge' };
+const KIND_ICON = { energy: 'energy', mine: 'mine', sale: 'market', mail: 'mail', arena: 'arena', clan: 'clan', week: 'quest', daily: 'quest', ach: 'trophy', friend: 'party', card: 'gem', ruler: 'crown', ferman: 'chat', grant: 'akce', terr: 'zones', upkeep: 'forge', kesif: 'zones' };
 const kindSvg = k => (k === 'cal' ? CALI : svg(KIND_ICON[k] || 'mail'));
-const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'arena', clan: 'clan', reset: 'quest', ach: 'trophy', realm: 'crown' };
+const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'arena', clan: 'clan', reset: 'quest', ach: 'trophy', realm: 'crown', social: 'party', kesif: 'zones', event: 'timer' };
 const ago = t => { const s = Math.max(0, now() - t) / 1000; return s < 90 ? 'şimdi' : s < 3600 ? `${Math.floor(s / 60)} dk önce` : s < 86400 ? `${Math.floor(s / 3600)} sa önce` : `${Math.floor(s / 86400)} gün önce`; };
 const untilText = ms => (ms >= 86400000 ? `${Math.floor(ms / 86400000)} gün ${Math.floor(ms % 86400000 / 3600000)} sa` : clockText(ms));
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
@@ -121,6 +121,7 @@ const GO = {
   deflog: () => ACT.reports({ tab: 'def' }), // ui-rapor.js: savunmana yapılan saldırıların kaydı
   party: () => ACT.party(),
   bakim: () => ACT.anvil({ tab: 'bakim' }), // ui-rapor.js: Örs → Bakım
+  kesif: () => ACT.kesif(), // ui-kesif.js
   yol: () => ACT.partyPath(), // ui-party.js: Karakter → Yetenek → Uzmanlık yolu
 };
 // Ana üs görünür değilse (açılış, savaş) istek bekletilir; ana üsse dönünce açılır
@@ -157,18 +158,21 @@ function notifList() {
 // Açma-kapama anahtarı (19 Kas: Açık/Kapalı düğmesi yerine)
 export const tgl = (on, a, extra = '', label = '') => `<button class="tgl${on ? ' on' : ''}" data-a="${a}" ${extra} role="switch" aria-checked="${on}" aria-label="${label}"><i></i></button>`;
 function notifSettings() {
-  const off = S.notif.off || {}, p = DV.perm, on = S.notif.dev === true && p === 'granted';
+  const N = S.notif, p = DV.perm, on = S.notif.dev === true && p === 'granted', quiet = notifQuietOn(N), hh = h => `${String(h).padStart(2, '0')}:00`;
   const dev = !DV.supported() ? `<span class="mut">${FRAMED ? 'Gömülü deneme görünümünde cihaz bildirimi kullanılamaz; oyunu kendi sekmesinde ya da uygulama olarak açınca açabilirsin.' : 'Bu cihaz ya da tarayıcı bildirim gösteremiyor.'}</span>`
     : p === 'denied' ? '<span class="mut">Bildirim izni cihazda kapatılmış. Açmak için cihaz ayarlarından Korant Online’a bildirim izni ver.</span>'
       : on ? '<span class="mut">Açık. Zamanı gelen bildirimler bu cihazda gösterilir.</span>' : '<span class="mut">Kapalı. Açarsan önce ne göndereceğimizi anlatır, sonra cihazdan izin isteriz.</span>';
   return `<div class="hint">Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. Ayarlar hesabında saklanır.</div>
-    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k], off[k] ? '' : 'green')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div>${tgl(!off[k], 'notifCat', `data-k="${k}"`, c.name)}</div>`).join('')}</div>
+    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(N, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div>${tgl(notifCatOn(N, k), 'notifCat', `data-k="${k}"`, c.name)}</div>`).join('')}</div>
     <h3>Cihaz bildirimleri</h3>
     <div class="row">${med('timer', on ? 'green' : '')}<div class="grow"><b>${DV.native ? 'Oyun kapalıyken bildir' : 'Oyunda değilken bildir'}</b><br>${dev}</div>${!DV.supported() || p === 'denied' ? '' : on ? `<button class="btn sm" data-a="devTest">Dene</button>${tgl(true, 'devOff', '', 'Cihaz bildirimleri')}` : tgl(false, 'devAsk', '', 'Cihaz bildirimleri')}</div>
+    <div class="row">${med('timer', quiet ? 'green' : '')}<div class="grow"><b>Sessiz saat</b><br><span class="mut">${hh(NOTIF_QUIET.from)} – ${hh(NOTIF_QUIET.to)} arasında cihaz bildirimi gelmez; o saatlere düşen bildirim ${hh(NOTIF_QUIET.to)}’de gösterilir.</span></div>${tgl(quiet, 'notifQuiet', '', 'Sessiz saat')}</div>
+    <p class="mut">Bir günde en çok ${NOTIF_DEVICE_DAY_MAX} cihaz bildirimi kurulur; fazlası gönderilmez. Keşif tamamlanınca da haber verilir; her kategoriyi yukarıdan ayrı ayrı kapatabilirsin.</p>
     <p class="mut">Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, günlük ve haftalık yenilenme) bu cihazda kurulur. ${DV.native ? 'Uygulama kapalıyken de gelir.' : 'Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.'}</p>
     ${devUI() ? '<div class="hint"><b>Test araçları</b><div class="mbtns"><button class="btn sm" data-a="devTut">Öğreticiyi yeniden başlat</button></div></div>' : ''}`;
 }
-ACT.notifCat = async d => { if (await run('notif.set', { cat: d.k, on: !!S.notif.off?.[d.k] })) { redraw(); planSoon(); } };
+ACT.notifCat = async d => { if (await run('notif.set', { cat: d.k, on: !notifCatOn(S.notif, d.k) })) { redraw(); planSoon(); } };
+ACT.notifQuiet = async () => { if (await run('notif.set', { cat: 'quiet', on: !notifQuietOn(S.notif) })) { redraw(); planSoon(); } };
 ACT.devTut = async () => { if (await run('dev.tut')) { closeWin(); TU.card = null; TU.sig = ''; tutTick(); } };
 
 // ---------- Giriş takvimleri ----------
@@ -354,7 +358,7 @@ ACT.titlesMenu = () => { closeModal(); ACT.titles(); };
 // kurulur: Android paketinde Capacitor LocalNotifications (uygulama kapalıyken de gelir), tarayıcıda Notifications API
 // (yalnızca sayfa arka planda açıkken; tarayıcılar kapalı sayfa için zamanlama sunmaz).
 const CAPN = (() => { const c = window.Capacitor; return c && c.isNativePlatform?.() && c.isPluginAvailable?.('LocalNotifications') && typeof c.nativePromise === 'function' ? c : null; })();
-const LN = 'LocalNotifications', PLAN_IDS = { energy: 7101, mine: 7102, daily: 7104, week: 7105, upkeep: 7107 }, ESKI_PLAN_IDS = [7103, 7106]; // 7103/7106: kaldırılan Çırak ve eski Nöbet; eski sürümde cihaza kurulmuş bildirim kalmışsa iptal edilir, yenisi kurulmaz
+const LN = 'LocalNotifications', PLAN_IDS = { energy: 7101, mine: 7102, daily: 7104, week: 7105, upkeep: 7107, kesif: 7108, season: 7109 }, ESKI_PLAN_IDS = [7103, 7106]; // 7103/7106: kaldırılan Çırak ve eski Nöbet; eski sürümde cihaza kurulmuş bildirim kalmışsa iptal edilir, yenisi kurulmaz
 // Başka bir sayfanın içine gömülü çerçevede (deneme linki) tarayıcılar bildirim izni vermez: desteklenmiyor sayılır
 const FRAMED = (() => { try { return window.top !== window; } catch { return true; } })();
 const DV = {
@@ -373,13 +377,16 @@ const DV = {
 function plan() {
   if (!S || S.notif?.dev !== true) return [];
   const L = x => window.DD_I18N?.tr(x) ?? x; // cihaz bildirimi ekrana metin düğümü olarak düşmez: seçili dile burada çevrilir (i18n.js)
-  const t = now(), off = S.notif.off || {}, out = [], put = (k, at) => { if (at > t + 5000 && !off[NOTIF_KIND[k].cat]) out.push({ k, at, id: PLAN_IDS[k], title: L(NOTIF_KIND[k].head), body: L(hypeLine(k, `${k}:${at}`, S.faction).text), go: NOTIF_KIND[k].go }); };
+  const t = now(), out = [], put = (k, at) => { if (at > t + 5000 && notifCatOn(S.notif, NOTIF_KIND[k].cat)) out.push({ k, at, id: PLAN_IDS[k], title: L(NOTIF_KIND[k].head), body: L(hypeLine(k, `${k}:${at}`, S.faction).text), go: NOTIF_KIND[k].go }); };
   put('energy', energyFullAt(S)); put('mine', mineFullAt(S));
   put('upkeep', upkeepOf(S, t)?.until || 0); // Bakım (sinks.js) bitince
   const day = nextDayAt(t), week = nextWeekAt(t);
   if (day !== week) put('daily', day + 60000);
   put('week', week + 60000);
-  return out;
+  put('kesif', S.kesif?.end || 0); // Keşif (kesif.js): süre dolunca ödül hazır
+  if (S.lvl >= UNLOCK.arena) put('season', seasonEndAt(t) - 86400000); // isteğe bağlı etkinlik hatırlatması (varsayılan kapalı)
+  // Sessiz saat ve günlük tavan (meta.js): gece bildirimi sabaha ertelenir, bir günde en çok NOTIF_DEVICE_DAY_MAX bildirim
+  return shapeDevicePlan(out, { quiet: notifQuietOn(S.notif), tzMin: -new Date().getTimezoneOffset() });
 }
 let webTimers = [], planT = null;
 async function applyPlan() {
@@ -417,8 +424,8 @@ ACT.devAsk = () => {
   if (!DV.supported()) return toast('Bu cihaz bildirim gösteremiyor.');
   showModal(`<h2>Bildirimler</h2><div class="in kask">
     <p>Oyunda değilken haber verelim mi?</p>
-    <ul><li>${ri('energy')} Enerjin tamamen dolunca</li><li>${ri('ore')} Maden deposu dolunca</li><li>${ri('gift')} Günlük görevler ve takvim ödülü yenilenince</li><li>${ri('trophy')} Haftalık görevler yenilenince</li></ul>
-    <p class="mut">Bildirimler bu cihazda kurulur; sunucudan gönderilmez. İstediğin kategoriyi Bildirimler → Ayarlar’dan kapatabilirsin.${DV.native ? '' : ' Tarayıcıda bildirim yalnızca oyun arka planda açık dururken gelir.'}</p>
+    <ul><li>${ri('energy')} Enerjin tamamen dolunca</li><li>${ri('ore')} Maden deposu dolunca</li><li>${ri('gift')} Günlük görevler ve takvim ödülü yenilenince</li><li>${ri('timer')} Keşif tamamlanınca</li><li>${ri('trophy')} Haftalık görevler yenilenince</li></ul>
+    <p class="mut">Bildirimler bu cihazda kurulur; sunucudan gönderilmez. Günde en çok ${NOTIF_DEVICE_DAY_MAX} bildirim gelir, gece sessiz saat uygulanır. İstediğin kategoriyi Bildirimler → Ayarlar’dan kapatabilirsin.${DV.native ? '' : ' Tarayıcıda bildirim yalnızca oyun arka planda açık dururken gelir.'}</p>
     <div class="mbtns"><button class="btn green" data-a="devYes">İzin ver</button><button class="btn" data-a="devNo">Şimdi değil</button></div></div>`);
 };
 const backToSettings = () => { if (cur()?.title === 'Bildirimler') redraw(); };
