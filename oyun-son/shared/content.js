@@ -114,8 +114,13 @@ export const r20XpNeed = lvl => XP_CURVE_R20[lvl] ?? legacyXpNeed(lvl);
 // R21 (Fable d_xp, 2026-12-01): 65. seviye süresi hedefi (yoğun aktif referans: 40/36/32/28 gün; docs/fable/XP_VE_EKONOMI.md).
 // R20'den türetilir: Sv 1–20 ve 65 aynen; Sv 21–64 gereken XP × (1 + 0.04 × (Sv − 20) / 44) (Sv 64'te +%4), Math.round.
 export const XP_CURVE_R21 = [0, 58, 132, 222, 328, 450, 588, 742, 912, 1098, 1300, 1518, 1752, 2002, 2268, 2550, 2848, 3162, 3492, 3838, 4200, 5370, 6767, 8424, 10371, 12641, 15273, 18304, 21774, 25731, 30218, 35284, 40987, 47375, 54511, 62453, 71270, 81022, 91791, 103645, 116660, 125638, 135067, 144965, 155334, 166191, 177550, 189420, 201810, 214737, 228212, 242243, 256847, 272030, 287811, 304194, 317756, 331701, 346040, 360784, 375930, 391485, 407459, 423860, 440682, 37050];
-export const XP_CURVE_ID = 'p35-r21'; // kayıttaki eğri etiketi (state.js göçü)
-export const xpNeed = lvl => XP_CURVE_R21[lvl] ?? legacyXpNeed(lvl);
+export const r21XpNeed = lvl => XP_CURVE_R21[lvl] ?? legacyXpNeed(lvl);
+// R22 (B03, 10.12.2026): Çevrimdışı Sandık (ofc.claim) kaldırıldı; sandığın XP'si olmadan dört kademe 40/36/32/28 ±1 bandının dışına
+// çıkıyordu (sandıksız 42,4/38,4/33,5/29,0 gün). R21'den türetilir: Sv 1–20 ve 65 aynen; Sv 21–64 gereken XP × 0,95, Math.round.
+// Seçim önceden kayıtlı merdivenle yapıldı (docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r22/ON_KAYIT.md, SONUC.md).
+export const XP_CURVE_R22 = [0, 58, 132, 222, 328, 450, 588, 742, 912, 1098, 1300, 1518, 1752, 2002, 2268, 2550, 2848, 3162, 3492, 3838, 4200, 5102, 6429, 8003, 9852, 12009, 14509, 17389, 20685, 24444, 28707, 33520, 38938, 45006, 51785, 59330, 67707, 76971, 87201, 98463, 110827, 119356, 128314, 137717, 147567, 157881, 168673, 179949, 191720, 204000, 216801, 230131, 244005, 258429, 273420, 288984, 301868, 315116, 328738, 342745, 357134, 371911, 387086, 402667, 418648, 37050];
+export const XP_CURVE_ID = 'p35-r22'; // kayıttaki eğri etiketi (state.js göçü)
+export const xpNeed = lvl => XP_CURVE_R22[lvl] ?? legacyXpNeed(lvl);
 export const xpScale = lvl => xpNeed(lvl) / legacyXpNeed(lvl);
 export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 120, dailyBattleCap: 100 };
 export const BAG_LIMIT = 120;

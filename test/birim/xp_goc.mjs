@@ -9,15 +9,15 @@ const C = await imp('content'), S = await imp('state'), { MemoryStore } = await 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const V = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'veri/xp_eski_kayitlar.json.gz'))));
 const now = Date.parse('2026-12-01T12:00:00+03:00');
-const NEED = { legacy: C.legacyXpNeed, 'p35-r7': C.r7XpNeed, 'p35-r16': C.r16XpNeed, 'p35-r20': C.r20XpNeed };
+const NEED = { legacy: C.legacyXpNeed, 'p35-r7': C.r7XpNeed, 'p35-r16': C.r16XpNeed, 'p35-r20': C.r20XpNeed, 'p35-r21': C.r21XpNeed };
 let n = 0; const eq = (a, b, m) => { assert.deepEqual(a, b, m); n++; }, ok = (x, m) => { assert.ok(x, m); n++; };
 const strip = p => { const q = JSON.parse(JSON.stringify(p)); delete q.xp; delete q.xpCurve; if (q.kozr === 0) delete q.kozr; /* H1: yeni varsayılan alan (Köz alt birim kalanı) */
   // V51 Keşif / Hızlı Av: eski kayıtta olmayan üç alan yalnız boş varsayılanıyla eklenir (dolu gelirse fark yine yakalanır)
   if (q.kesif === null) delete q.kesif; if (q.hav && q.hav.until === 0 && Object.keys(q.hav).length === 1) delete q.hav; if (q.avTok === 0) delete q.avTok;
   return q; };
-// eğrinin kendisi: R21 ile R20 Sv 1–20'de ve 65'te aynı; 21–64 artan; 65 tavanı değişmedi
+// eğrinin kendisi: güncel eğri (R22) R20/R21 ile Sv 1–20'de ve 65'te aynı; 21–64 = R21 × 0,95, artan; 65 tavanı değişmedi
 for (let l = 1; l <= 20; l++) eq(C.xpNeed(l), C.r20XpNeed(l), 'Sv ' + l);
-eq(C.xpNeed(65), C.r20XpNeed(65)); for (let l = 21; l < 65; l++) { ok(C.xpNeed(l) >= C.r20XpNeed(l)); ok(C.xpNeed(l) > C.xpNeed(l - 1)); }
+eq(C.xpNeed(65), C.r20XpNeed(65)); for (let l = 21; l < 65; l++) { eq(C.xpNeed(l), Math.round(C.r21XpNeed(l) * 0.95)); ok(C.xpNeed(l) > C.xpNeed(l - 1)); } // R22 (B03): R21 × 0,95
 eq(S.newPlayer({ name: 'Yeni Kayit', faction: 'sancak', cls: 'warrior' }, now).xpCurve, C.XP_CURVE_ID);
 const ozet = { yapay: 0, oynanmis: 0, gecersiz: 0, dispatch: 0, toplamIlerleme: [] };
 const cum = (need, l, xp) => { let s = 0; for (let k = 1; k < l; k++) s += need(k); return s + xp; };
