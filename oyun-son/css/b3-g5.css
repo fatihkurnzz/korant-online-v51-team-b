@@ -1457,3 +1457,15 @@ html[data-faction][data-faction][data-faction][data-faction][data-faction][data-
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win.derli .vs2 .vmid .vrules > div { font-size: 10.5px !important; line-height: 11.5px !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win.derli .vs2 .vmid > .vs2-mod { height: 34px !important; min-height: 0 !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win.derli .vs2 .vmid > .vs2-mod > .btn { height: 30px !important; min-height: 0 !important; }
+/* 8) VS orta sütun: amblem koşul kutusunun ilk satırını örtmesin; dar pencerede Oto düğmesi görünür kalsın. */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .p27-vsa { position: relative; z-index: 1 !important; margin-bottom: 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .vrules { position: relative; z-index: 2 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win.derli .vs2 .vmid > .p27-vsa { min-height: 26px !important; margin-top: -8px !important; }
+
+/* 9) İlk Alım Paketi: alt not 406 px yükseklikte kesilmesin (yalnız boşluklar). */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter > .in { padding-top: 5px !important; padding-bottom: 5px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter > .in > .sk-lead { margin: 0 0 2px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter > .in > .hint.ynote { padding-top: 4px !important; padding-bottom: 4px !important; margin-bottom: 0 !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card { padding-top: 4px !important; padding-bottom: 4px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card > .kv-img { height: 58px !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card > .kv-img > img { height: 58px !important; width: auto !important; }
