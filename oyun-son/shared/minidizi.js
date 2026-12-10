@@ -23,6 +23,7 @@ export const seriesNewCount = p => SERIES.filter(e => !seriesWatched(p, e.ep) &&
 
 export const SERIES_WORLD = {
   async 'series.watch'(ctx, p, a) {
+    if (!SERIES_ACIK) fail('series-off', 'Mini Dizi bu sürümde kapalı.');
     const ep = a && a.ep | 0;
     if (!SERIES.some(e => e.ep === ep)) fail('bad-ep', 'Böyle bir bölüm yok.');
     const s = p.series || (p.series = { w: {} }); s.w = s.w || {};

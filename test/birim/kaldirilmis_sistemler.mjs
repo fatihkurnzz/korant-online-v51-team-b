@@ -31,6 +31,7 @@ const RET = [
   [{ type: 'mastery.up', k: 'hp' }, 'removed'], [{ type: 'mastery.reset' }, 'removed'],
   [{ type: 'ad.claim', spot: 'energy' }, 'ads-off'], [{ type: 'ad.claim', spot: 'wheel' }, 'ads-off'], [{ type: 'ad.claim', spot: 'idle' }, 'ads-off'],
   [{ type: 'wheel.spin', k: 'ad' }, 'ads-off'],
+  [{ type: 'series.watch', ep: 1 }, 'series-off'], // Mini Dizi videoları yokken ödül yolu kapalı
 ];
 for (const [a, kod] of RET) {
   for (const now of [T0, T0 + 30 * SAAT]) { // ertesi gün de (sayaç sıfırlansa da) aynı
