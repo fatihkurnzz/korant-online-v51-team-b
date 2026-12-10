@@ -1469,3 +1469,8 @@ html[data-faction][data-faction][data-faction][data-faction][data-faction][data-
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card { padding-top: 4px !important; padding-bottom: 4px !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card > .kv-img { height: 58px !important; }
 html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #modal#modal#modal .box.starter .sk-grid > .sk-card > .kv-img > img { height: 58px !important; width: auto !important; }
+
+/* 10) VS orta sütun: Oto/seri satırı kesilmesin; yer daralınca VS arması küçülür. */
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .p27-vsa { min-height: 0 !important; flex: 0 1000 98px !important; overflow: hidden !important; }
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .vrules,
+html[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win .vs2 .vmid > .vs2-mod { flex-shrink: 0 !important; }
