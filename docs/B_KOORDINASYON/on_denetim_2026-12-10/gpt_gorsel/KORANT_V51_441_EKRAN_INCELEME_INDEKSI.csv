@@ -1,0 +1,442 @@
+﻿Kare_ID;ZIP_yolu;Tur;Inceleme;Ilgili_bulgu_IDleri;Not
+M001;01_ortak_giris/Ortak_Sunucu_Secimi.jpg;Ana;Temas paftasında incelendi;G01;İlgili bulgu/inceleme ailesine bak
+M002;01_ortak_giris/Ortak_Yukleme.jpg;Ana;Temas paftasında incelendi;G01;İlgili bulgu/inceleme ailesine bak
+M003;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/Ayarlar_Grafik_Onizleme_Elentha.jpg;Ana;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+M004;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/Ayarlar_Grafik_Onizleme_Kragmir.jpg;Ana;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+M005;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/Karakter_Olusturma_Elentha.jpg;Ana;Temas paftasında incelendi;G02,G06;İlgili bulgu/inceleme ailesine bak
+M006;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/Karakter_Olusturma_Kragmir.jpg;Ana;Temas paftasında incelendi;G02,G06;İlgili bulgu/inceleme ailesine bak
+M007;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/Karakter_Secme_Elentha.jpg;Ana;Temas paftasında incelendi;G02,G06;İlgili bulgu/inceleme ailesine bak
+M008;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/Karakter_Secme_Kragmir.jpg;Ana;Temas paftasında incelendi;G02,G06;İlgili bulgu/inceleme ailesine bak
+M009;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/Menu_Cekmecesi_Elentha.jpg;Ana;Temas paftasında incelendi;G04;İlgili bulgu/inceleme ailesine bak
+M010;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/Menu_Cekmecesi_Kragmir.jpg;Ana;Temas paftasında incelendi;G04;İlgili bulgu/inceleme ailesine bak
+M011;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/Profil_Elentha.jpg;Ana;Temas paftasında incelendi;G05,G06;İlgili bulgu/inceleme ailesine bak
+M012;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/Profil_Kragmir.jpg;Ana;Temas paftasında incelendi;G05,G06;İlgili bulgu/inceleme ailesine bak
+M013;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Baskent_Ana_Ekran_HUD_Elentha.jpg;Ana;Temas paftasında incelendi;G06,G07;İlgili bulgu/inceleme ailesine bak
+M014;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Baskent_Ana_Ekran_HUD_Kragmir.jpg;Ana;Temas paftasında incelendi;G06,G07;İlgili bulgu/inceleme ailesine bak
+M015;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Diyar_Haritasi_Elentha.jpg;Ana;Temas paftasında incelendi;G10,G37;İlgili bulgu/inceleme ailesine bak
+M016;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Diyar_Haritasi_Kragmir.jpg;Ana;Temas paftasında incelendi;G10,G37;İlgili bulgu/inceleme ailesine bak
+M017;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Diyarin_Hali_Elentha.jpg;Ana;Temas paftasında incelendi;G11;İlgili bulgu/inceleme ailesine bak
+M018;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Diyarin_Hali_Kragmir.jpg;Ana;Temas paftasında incelendi;G11;İlgili bulgu/inceleme ailesine bak
+M019;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Han_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M020;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Han_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M021;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Kral_Otagi_Elentha.jpg;Ana;Temas paftasında incelendi;G10,G37;İlgili bulgu/inceleme ailesine bak
+M022;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Kral_Otagi_Kragmir.jpg;Ana;Temas paftasında incelendi;G10,G37;İlgili bulgu/inceleme ailesine bak
+M023;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Saman_Yashka_Diyalogu_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M024;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Saman_Yashka_Diyalogu_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M025;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/Yemin_Pazari_HUD_Elentha.jpg;Ana;Temas paftasında incelendi;G03,G07;İlgili bulgu/inceleme ailesine bak
+M026;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/Yemin_Pazari_HUD_Kragmir.jpg;Ana;Temas paftasında incelendi;G03,G07;İlgili bulgu/inceleme ailesine bak
+M027;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Ansiklopedi_Rehber_Elentha.jpg;Ana;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+M028;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Ansiklopedi_Rehber_Kragmir.jpg;Ana;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+M029;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Basarimlar_Koleksiyon_Elentha.jpg;Ana;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+M030;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Basarimlar_Koleksiyon_Kragmir.jpg;Ana;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+M031;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Karakter_Ustalik_Elentha.jpg;Ana;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+M032;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Karakter_Ustalik_Kragmir.jpg;Ana;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+M033;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Ogretici_Orman_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M034;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Ogretici_Orman_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M035;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Tas_Yemini_Elentha.jpg;Ana;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+M036;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Tas_Yemini_Kragmir.jpg;Ana;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+M037;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Vahran_Destani_Elentha.jpg;Ana;Temas paftasında incelendi;G17;İlgili bulgu/inceleme ailesine bak
+M038;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Vahran_Destani_Kragmir.jpg;Ana;Temas paftasında incelendi;G17;İlgili bulgu/inceleme ailesine bak
+M039;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Yetenekler_Agac_Elentha.jpg;Ana;Temas paftasında incelendi;G13;İlgili bulgu/inceleme ailesine bak
+M040;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/Yetenekler_Agac_Kragmir.jpg;Ana;Temas paftasında incelendi;G13;İlgili bulgu/inceleme ailesine bak
+M041;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Ahir_Ic_Mekan_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M042;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Ahir_Ic_Mekan_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M043;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Bagimsiz_Canta_Elentha.jpg;Ana;Temas paftasında incelendi;G24;İlgili bulgu/inceleme ailesine bak
+M044;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Bagimsiz_Canta_Kragmir.jpg;Ana;Temas paftasında incelendi;G24;İlgili bulgu/inceleme ailesine bak
+M045;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Balik_Tut_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M046;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Balik_Tut_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M047;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Buyuk_Ors_Elentha.jpg;Ana;Temas paftasında incelendi;G24;İlgili bulgu/inceleme ailesine bak
+M048;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Buyuk_Ors_Kragmir.jpg;Ana;Temas paftasında incelendi;G24;İlgili bulgu/inceleme ailesine bak
+M049;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Iksirci_Maelis_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M050;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Iksirci_Maelis_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M051;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Karaborsa_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M052;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Karaborsa_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M053;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Maden_Elentha.jpg;Ana;Temas paftasında incelendi;G25;İlgili bulgu/inceleme ailesine bak
+M054;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Maden_Kragmir.jpg;Ana;Temas paftasında incelendi;G25;İlgili bulgu/inceleme ailesine bak
+M055;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/Tuccar_Halvor_Elentha.jpg;Ana;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+M056;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/Tuccar_Halvor_Kragmir.jpg;Ana;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+M057;02_elentha/P8-05_PvE_Savas_Etkinlik/Kristal_Nobeti_Elentha.jpg;Ana;Temas paftasında incelendi;G27;İlgili bulgu/inceleme ailesine bak
+M058;03_kragmir/P8-05_PvE_Savas_Etkinlik/Kristal_Nobeti_Kragmir.jpg;Ana;Temas paftasında incelendi;G27;İlgili bulgu/inceleme ailesine bak
+M059;02_elentha/P8-05_PvE_Savas_Etkinlik/PVE_Bolgeler_Elentha.jpg;Ana;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+M060;03_kragmir/P8-05_PvE_Savas_Etkinlik/PVE_Bolgeler_Kragmir.jpg;Ana;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+M061;02_elentha/P8-05_PvE_Savas_Etkinlik/PVE_Dunya_Baskini_Elentha.jpg;Ana;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+M062;03_kragmir/P8-05_PvE_Savas_Etkinlik/PVE_Dunya_Baskini_Kragmir.jpg;Ana;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+M063;02_elentha/P8-05_PvE_Savas_Etkinlik/PVE_Zindanlar_Elentha.jpg;Ana;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+M064;03_kragmir/P8-05_PvE_Savas_Etkinlik/PVE_Zindanlar_Kragmir.jpg;Ana;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+M065;02_elentha/P8-05_PvE_Savas_Etkinlik/Savas_Ici_Minimum_HUD_Elentha.jpg;Ana;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+M066;03_kragmir/P8-05_PvE_Savas_Etkinlik/Savas_Ici_Minimum_HUD_Kragmir.jpg;Ana;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+M067;02_elentha/P8-05_PvE_Savas_Etkinlik/Savas_Oncesi_VS_Elentha.jpg;Ana;Temas paftasında incelendi;G06,G21;İlgili bulgu/inceleme ailesine bak
+M068;03_kragmir/P8-05_PvE_Savas_Etkinlik/Savas_Oncesi_VS_Kragmir.jpg;Ana;Temas paftasında incelendi;G06,G21;İlgili bulgu/inceleme ailesine bak
+M069;02_elentha/P8-05_PvE_Savas_Etkinlik/Savas_Sonucu_Zafer_Elentha.jpg;Ana;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+M070;03_kragmir/P8-05_PvE_Savas_Etkinlik/Savas_Sonucu_Zafer_Kragmir.jpg;Ana;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+M071;02_elentha/P8-06_PvP_Sezon/Meydan_Dovus_Elentha.jpg;Ana;Temas paftasında incelendi;G29,G37;İlgili bulgu/inceleme ailesine bak
+M072;03_kragmir/P8-06_PvP_Sezon/Meydan_Dovus_Kragmir.jpg;Ana;Temas paftasında incelendi;G29,G37;İlgili bulgu/inceleme ailesine bak
+M073;02_elentha/P8-06_PvP_Sezon/Meydan_Marketi_Elentha.jpg;Ana;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+M074;03_kragmir/P8-06_PvP_Sezon/Meydan_Marketi_Kragmir.jpg;Ana;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+M075;02_elentha/P8-06_PvP_Sezon/Meydan_San_Divani_Elentha.jpg;Ana;Temas paftasında incelendi;G29,G37;İlgili bulgu/inceleme ailesine bak
+M076;03_kragmir/P8-06_PvP_Sezon/Meydan_San_Divani_Kragmir.jpg;Ana;Temas paftasında incelendi;G29,G37;İlgili bulgu/inceleme ailesine bak
+M077;02_elentha/P8-06_PvP_Sezon/Meydan_Sezonu_Elentha.jpg;Ana;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+M078;03_kragmir/P8-06_PvP_Sezon/Meydan_Sezonu_Kragmir.jpg;Ana;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+M079;02_elentha/P8-06_PvP_Sezon/Siralama_Elentha.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M080;03_kragmir/P8-06_PvP_Sezon/Siralama_Kragmir.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M081;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/Arkadaslar_Elentha.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M082;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/Arkadaslar_Kragmir.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M083;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/Klan_Elentha.jpg;Ana;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+M084;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/Klan_Kragmir.jpg;Ana;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+M085;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/Klan_Obasi_HUD_Elentha.jpg;Ana;Temas paftasında incelendi;G03,G07,G31;İlgili bulgu/inceleme ailesine bak
+M086;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/Klan_Obasi_HUD_Kragmir.jpg;Ana;Temas paftasında incelendi;G03,G07,G31;İlgili bulgu/inceleme ailesine bak
+M087;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/Oyuncu_Pazari_Elentha.jpg;Ana;Temas paftasında incelendi;G30;İlgili bulgu/inceleme ailesine bak
+M088;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/Oyuncu_Pazari_Kragmir.jpg;Ana;Temas paftasında incelendi;G30;İlgili bulgu/inceleme ailesine bak
+M089;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/Posta_Elentha.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M090;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/Posta_Kragmir.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M091;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/Sohbet_Elentha.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M092;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/Sohbet_Kragmir.jpg;Ana;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+M093;02_elentha/P8-08_Ekonomi_Odul_Premium/Cevrimici_Oduller_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M094;03_kragmir/P8-08_Ekonomi_Odul_Premium/Cevrimici_Oduller_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M095;02_elentha/P8-08_Ekonomi_Odul_Premium/Kader_Carki_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M096;03_kragmir/P8-08_Ekonomi_Odul_Premium/Kader_Carki_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M097;02_elentha/P8-08_Ekonomi_Odul_Premium/Premium_Elentha.jpg;Ana;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+M098;03_kragmir/P8-08_Ekonomi_Odul_Premium/Premium_Kragmir.jpg;Ana;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+M099;02_elentha/P8-08_Ekonomi_Odul_Premium/Promosyon_Kodu_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M100;03_kragmir/P8-08_Ekonomi_Odul_Premium/Promosyon_Kodu_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M101;02_elentha/P8-08_Ekonomi_Odul_Premium/Takvim_Yedi_Gun_Elentha.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M102;03_kragmir/P8-08_Ekonomi_Odul_Premium/Takvim_Yedi_Gun_Kragmir.jpg;Ana;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+M103;02_elentha/P8-08_Ekonomi_Odul_Premium/Yakut_Al_Elentha.jpg;Ana;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+M104;03_kragmir/P8-08_Ekonomi_Odul_Premium/Yakut_Al_Kragmir.jpg;Ana;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+M105;02_elentha/P8-09_Bildirim_Duyuru/Bildirimler_Elentha.jpg;Ana;Temas paftasında incelendi;G35;İlgili bulgu/inceleme ailesine bak
+M106;03_kragmir/P8-09_Bildirim_Duyuru/Bildirimler_Kragmir.jpg;Ana;Temas paftasında incelendi;G35;İlgili bulgu/inceleme ailesine bak
+M107;02_elentha/P8-09_Bildirim_Duyuru/Duyurular_Elentha.jpg;Ana;Temas paftasında incelendi;G35;İlgili bulgu/inceleme ailesine bak
+M108;03_kragmir/P8-09_Bildirim_Duyuru/Duyurular_Kragmir.jpg;Ana;Temas paftasında incelendi;G35;İlgili bulgu/inceleme ailesine bak
+E001;02_elentha/EK_Diger_Ekranlar/ek/1_hall.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E002;03_kragmir/EK_Diger_Ekranlar/ek/1_hall.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E003;02_elentha/EK_Diger_Ekranlar/ek/1_hall__tab_def.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E004;03_kragmir/EK_Diger_Ekranlar/ek/1_hall__tab_def.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E005;02_elentha/EK_Diger_Ekranlar/ek/1_hall__tab_feud.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E006;03_kragmir/EK_Diger_Ekranlar/ek/1_hall__tab_feud.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E007;02_elentha/EK_Diger_Ekranlar/ek/1_hall__tab_shop.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E008;03_kragmir/EK_Diger_Ekranlar/ek/1_hall__tab_shop.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E009;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_server.jpg;Ek;Temas paftasında incelendi;G04;İlgili bulgu/inceleme ailesine bak
+E010;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_server.jpg;Ek;Temas paftasında incelendi;G04;İlgili bulgu/inceleme ailesine bak
+E011;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_acc.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E012;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_acc.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E013;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_dil.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E014;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_dil.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E015;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_erisim.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E016;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_erisim.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E017;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_notif.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E018;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_notif.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E019;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_ses.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E020;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/1_settings__tab_ses.jpg;Ek;Temas paftasında incelendi;G36;İlgili bulgu/inceleme ailesine bak
+E021;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/2_starterOpen.jpg;Ek;Temas paftasında incelendi;G03;İlgili bulgu/inceleme ailesine bak
+E022;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/2_starterOpen.jpg;Ek;Temas paftasında incelendi;G03;İlgili bulgu/inceleme ailesine bak
+E023;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_acilis.jpg;Ek;Temas paftasında incelendi;G01;İlgili bulgu/inceleme ailesine bak
+E024;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_acilis.jpg;Ek;Temas paftasında incelendi;G01;İlgili bulgu/inceleme ailesine bak
+E025;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_olustur_ad.jpg;Ek;Temas paftasında incelendi;G02;İlgili bulgu/inceleme ailesine bak
+E026;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_olustur_ilk.jpg;Ek;Temas paftasında incelendi;G02;İlgili bulgu/inceleme ailesine bak
+E027;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_olustur_ilk.jpg;Ek;Temas paftasında incelendi;G02;İlgili bulgu/inceleme ailesine bak
+E028;02_elentha/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_sonrasi.jpg;Ek;Temas paftasında incelendi;G02;İlgili bulgu/inceleme ailesine bak
+E029;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_sonrasi.jpg;Ek;Temas paftasında incelendi;G02;İlgili bulgu/inceleme ailesine bak
+E030;03_kragmir/P8-01_Giris_Karakter_Kayit_Ayarlar/ek/t_yukleme.jpg;Ek;Temas paftasında incelendi;G01;İlgili bulgu/inceleme ailesine bak
+E031;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/1_diyarMap__tab_grant.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E032;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/1_diyarMap__tab_treasury.jpg;Ek;Temas paftasında incelendi;G08;İlgili bulgu/inceleme ailesine bak
+E033;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/1_diyarMap__tab_treasury.jpg;Ek;Temas paftasında incelendi;G08;İlgili bulgu/inceleme ailesine bak
+E034;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/1_hub.jpg;Ek;Temas paftasında incelendi;G07;İlgili bulgu/inceleme ailesine bak
+E035;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/1_hub.jpg;Ek;Temas paftasında incelendi;G07;İlgili bulgu/inceleme ailesine bak
+E036;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/2_gateMenu.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E037;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/2_gateMenu.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E038;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/2_npcKing.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E039;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/2_npcKing.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E040;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/2_otag.jpg;Ek;Temas paftasında incelendi;G09,G37;İlgili bulgu/inceleme ailesine bak
+E041;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/2_otag__tab_map.jpg;Ek;Temas paftasında incelendi;G10;İlgili bulgu/inceleme ailesine bak
+E042;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/2_otag__tab_map.jpg;Ek;Temas paftasında incelendi;G10;İlgili bulgu/inceleme ailesine bak
+E043;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/2_portalMenu.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E044;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/2_portalMenu.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E045;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/b_b_bina2_portal.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E046;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/b_b_bina2_portal.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E047;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/b_b_bina2_yashka.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E048;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/b_b_bina2_yashka.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E049;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/e_sahne_gateCarsi.jpg;Ek;Temas paftasında incelendi;G03,G07;İlgili bulgu/inceleme ailesine bak
+E050;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/e_sahne_gateCarsi.jpg;Ek;Temas paftasında incelendi;G03,G07;İlgili bulgu/inceleme ailesine bak
+E051;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/e_x_friends.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E052;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/e_x_friends.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E053;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/e_x_kesif.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E054;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/e_x_kesif.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E055;02_elentha/P8-02_Baskent_Harita_Sahne_NPC/ek/e_x_profile.jpg;Ek;Temas paftasında incelendi;G05;İlgili bulgu/inceleme ailesine bak
+E056;03_kragmir/P8-02_Baskent_Harita_Sahne_NPC/ek/e_x_profile.jpg;Ek;Temas paftasında incelendi;G05;İlgili bulgu/inceleme ailesine bak
+E057;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_achs.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E058;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_achs.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E059;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_achs__tab_titles.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E060;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_achs__tab_titles.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E061;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_karakter.jpg;Ek;Temas paftasında incelendi;G06,G13;İlgili bulgu/inceleme ailesine bak
+E062;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_karakter.jpg;Ek;Temas paftasında incelendi;G06,G13;İlgili bulgu/inceleme ailesine bak
+E063;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_karakter__tab_unvan.jpg;Ek;Temas paftasında incelendi;G13;İlgili bulgu/inceleme ailesine bak
+E064;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_karakter__tab_unvan.jpg;Ek;Temas paftasında incelendi;G13;İlgili bulgu/inceleme ailesine bak
+E065;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_questLog.jpg;Ek;Temas paftasında incelendi;G15;İlgili bulgu/inceleme ailesine bak
+E066;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_questLog.jpg;Ek;Temas paftasında incelendi;G15;İlgili bulgu/inceleme ailesine bak
+E067;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_quests.jpg;Ek;Temas paftasında incelendi;G15;İlgili bulgu/inceleme ailesine bak
+E068;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_quests.jpg;Ek;Temas paftasında incelendi;G15;İlgili bulgu/inceleme ailesine bak
+E069;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_quests__tab_daily.jpg;Ek;Temas paftasında incelendi;G14;İlgili bulgu/inceleme ailesine bak
+E070;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_quests__tab_daily.jpg;Ek;Temas paftasında incelendi;G14;İlgili bulgu/inceleme ailesine bak
+E071;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_quests__tab_weekly.jpg;Ek;Temas paftasında incelendi;G14;İlgili bulgu/inceleme ailesine bak
+E072;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_quests__tab_weekly.jpg;Ek;Temas paftasında incelendi;G14;İlgili bulgu/inceleme ailesine bak
+E073;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_rehber__tab_items.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E074;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_rehber__tab_items.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E075;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_rehber__tab_mobs.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E076;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/1_rehber__tab_mobs.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E077;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_gateDestan.jpg;Ek;Temas paftasında incelendi;G17;İlgili bulgu/inceleme ailesine bak
+E078;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_gateDestan.jpg;Ek;Temas paftasında incelendi;G17;İlgili bulgu/inceleme ailesine bak
+E079;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_hotbar.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E080;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_hotbar.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E081;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_monument__tab_clan.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E082;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_monument__tab_clan.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E083;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_monument__tab_race.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E084;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_monument__tab_race.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E085;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_monument__tab_ruler.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E086;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/2_monument__tab_ruler.jpg;Ek;Temas paftasında incelendi;G12;İlgili bulgu/inceleme ailesine bak
+E087;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/f_destan_0.jpg;Ek;Temas paftasında incelendi;G17;İlgili bulgu/inceleme ailesine bak
+E088;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/f_destan_0.jpg;Ek;Temas paftasında incelendi;G17;İlgili bulgu/inceleme ailesine bak
+E089;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/g_koleksiyon_Silahlar.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E090;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/g_koleksiyon_Silahlar.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E091;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/g_rehber_Sava.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E092;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/g_rehber_Sava.jpg;Ek;Temas paftasında incelendi;G16;İlgili bulgu/inceleme ailesine bak
+E093;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/g_yetenek_agac_Bycnizleme.jpg;Ek;Temas paftasında incelendi;G13;İlgili bulgu/inceleme ailesine bak
+E094;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/g_yetenek_agac_Bycnizleme.jpg;Ek;Temas paftasında incelendi;G13;İlgili bulgu/inceleme ailesine bak
+E095;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_00_sel_tkenter_Oyuna_gir.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E096;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_00_sel_tkenter_Oyuna_gir.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E097;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_01_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E098;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_01_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E099;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_02_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E100;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_02_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E101;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_03_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E102;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_03_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E103;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_04_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E104;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_04_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E105;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_05_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E106;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_05_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E107;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_06_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E108;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_06_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E109;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_07_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E110;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_07_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E111;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_08_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E112;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_08_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E113;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_09_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E114;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_09_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E115;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_10_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E116;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_10_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E117;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_11_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E118;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_11_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E119;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_12_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E120;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_12_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E121;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_13_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E122;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_13_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E123;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_14_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E124;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_14_yok.jpg;Ek;Temas paftasında incelendi;G18;İlgili bulgu/inceleme ailesine bak
+E125;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_18_btn_Silah_n_kavra_.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E126;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_18_btn_Silah_n_kavra_.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E127;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_19_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E128;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_19_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E129;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_20_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E130;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_20_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E131;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_21_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E132;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_21_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E133;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_22_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E134;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_22_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E135;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_23_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G23;İlgili bulgu/inceleme ailesine bak
+E136;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_23_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G23;İlgili bulgu/inceleme ailesine bak
+E137;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_25_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E138;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_25_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E139;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_26_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E140;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_26_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E141;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_27_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E142;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_27_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E143;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_28_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E144;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_28_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E145;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_29_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E146;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_29_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E147;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_30_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E148;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_30_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E149;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_31_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E150;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_31_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E151;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_32_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E152;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_32_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E153;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_33_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E154;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_33_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E155;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_34_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E156;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_34_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E157;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_35_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E158;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_35_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E159;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_36_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E160;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_36_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E161;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_37_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E162;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_37_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E163;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_38_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E164;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_39_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E165;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_39_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E166;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_40_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E167;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_41_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E168;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_41_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E169;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_42_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E170;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_42_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E171;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_43_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E172;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_43_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E173;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_45_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E174;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_45_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19;İlgili bulgu/inceleme ailesine bak
+E175;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_46_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G23;İlgili bulgu/inceleme ailesine bak
+E176;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_47_btn_Devam.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E177;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_48_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E178;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_49_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E179;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_49_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E180;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_50_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E181;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_50_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E182;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_51_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E183;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_52_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E184;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_52_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E185;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_53_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E186;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_54_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E187;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_55_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E188;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_55_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E189;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_56_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E190;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_56_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E191;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_57_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E192;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_57_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E193;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_58_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E194;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_58_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E195;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_59_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E196;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_60_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E197;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_61_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E198;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_62_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E199;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_63_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E200;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_63_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E201;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_64_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E202;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_66_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E203;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_66_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E204;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_67_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E205;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_67_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E206;02_elentha/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_68_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E207;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_68_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E208;03_kragmir/P8-03_Ilerleme_Uzmanlik_Rehber_Gorev/ek/t_adim_69_btn_Otomatik.jpg;Ek;Temas paftasında incelendi;G19,G20;İlgili bulgu/inceleme ailesine bak
+E209;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_sarf.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E210;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_sarf.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E211;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_silah.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E212;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_silah.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E213;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_taki.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E214;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_taki.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E215;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_zirh.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E216;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_c_zirh.jpg;Ek;Temas paftasında incelendi;G26;İlgili bulgu/inceleme ailesine bak
+E217;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_karaborsa.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E218;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_karaborsa.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E219;02_elentha/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_pier.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E220;03_kragmir/P8-04_Esya_Zanaat_Ticaret_Kaynak/ek/b_b_bina2_pier.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E221;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/1_baskin.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E222;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/1_baskin.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E223;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/1_baskin__tab_dungeons.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E224;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/1_baskin__tab_dungeons.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E225;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/1_nobet.jpg;Ek;Temas paftasında incelendi;G27;İlgili bulgu/inceleme ailesine bak
+E226;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/1_nobet.jpg;Ek;Temas paftasında incelendi;G27;İlgili bulgu/inceleme ailesine bak
+E227;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/2_anit.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E228;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/2_anit.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E229;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_kizil.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E230;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_kizil.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E231;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_kul.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E232;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_sisli.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E233;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_sisli.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E234;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_vahran.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E235;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_bolge_vahran.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E236;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_savas_1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E237;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_savas_1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E238;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_savas_2.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E239;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_sonuc.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E240;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_sonuc.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E241;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_vs.jpg;Ek;Temas paftasında incelendi;G06,G22;İlgili bulgu/inceleme ailesine bak
+E242;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_boss_vs.jpg;Ek;Temas paftasında incelendi;G06,G22;İlgili bulgu/inceleme ailesine bak
+E243;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/d_d_savas_dokumu.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E244;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/d_d_savas_dokumu.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E245;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_anit_savas1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E246;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_anit_savas2.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E247;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_anit_vs.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E248;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_anit_vs.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E249;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_avci_savas1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E250;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_avci_savas1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E251;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_avci_savas2.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E252;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_avci_savas2.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E253;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_avci_savas3.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E254;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_avci_savas3.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E255;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_avci_vs.jpg;Ek;Temas paftasında incelendi;G21;İlgili bulgu/inceleme ailesine bak
+E256;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_avci_vs.jpg;Ek;Temas paftasında incelendi;G21;İlgili bulgu/inceleme ailesine bak
+E257;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_savas1.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E258;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_savas1.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E259;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_savas3.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E260;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_sonuc.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E261;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_sonuc.jpg;Ek;Temas paftasında incelendi;G23;İlgili bulgu/inceleme ailesine bak
+E262;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_vs.jpg;Ek;Temas paftasında incelendi;G06,G21;İlgili bulgu/inceleme ailesine bak
+E263;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/f_pvp_vs.jpg;Ek;Temas paftasında incelendi;G06,G21;İlgili bulgu/inceleme ailesine bak
+E264;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/v_v_b02_savas_1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E265;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/v_v_b02_savas_1.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E266;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/v_v_b04_savas_3.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E267;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/v_v_b04_savas_3.jpg;Ek;Temas paftasında incelendi;G20;İlgili bulgu/inceleme ailesine bak
+E268;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/v_v_b07_zindanlar.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E269;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/v_v_b07_zindanlar.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E270;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/v_v_b08_zindan_depth.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E271;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/v_v_b08_zindan_depth.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E272;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/v_v_b08_zindan_kule.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E273;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/v_v_b08_zindan_kule.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E274;02_elentha/P8-05_PvE_Savas_Etkinlik/ek/v_v_b08_zindan_rift.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E275;03_kragmir/P8-05_PvE_Savas_Etkinlik/ek/v_v_b08_zindan_rift.jpg;Ek;Temas paftasında incelendi;G28;İlgili bulgu/inceleme ailesine bak
+E276;02_elentha/P8-06_PvP_Sezon/ek/1_rank__tab_clans.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E277;03_kragmir/P8-06_PvP_Sezon/ek/1_rank__tab_clans.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E278;02_elentha/P8-06_PvP_Sezon/ek/1_rank__tab_race.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E279;03_kragmir/P8-06_PvP_Sezon/ek/1_rank__tab_race.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E280;02_elentha/P8-06_PvP_Sezon/ek/1_season__tab_hist.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E281;03_kragmir/P8-06_PvP_Sezon/ek/1_season__tab_hist.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E282;02_elentha/P8-06_PvP_Sezon/ek/1_season__tab_rew.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E283;03_kragmir/P8-06_PvP_Sezon/ek/1_season__tab_rew.jpg;Ek;Temas paftasında incelendi;G29;İlgili bulgu/inceleme ailesine bak
+E284;02_elentha/P8-06_PvP_Sezon/ek/2_gatePvp.jpg;Ek;Temas paftasında incelendi;G37;İlgili bulgu/inceleme ailesine bak
+E285;03_kragmir/P8-06_PvP_Sezon/ek/2_gatePvp.jpg;Ek;Temas paftasında incelendi;G37;İlgili bulgu/inceleme ailesine bak
+E286;02_elentha/P8-06_PvP_Sezon/ek/2_zaferAniti.jpg;Ek;Temas paftasında incelendi;G33;İlgili bulgu/inceleme ailesine bak
+E287;03_kragmir/P8-06_PvP_Sezon/ek/2_zaferAniti.jpg;Ek;Temas paftasında incelendi;G33;İlgili bulgu/inceleme ailesine bak
+E288;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_chatOpen__tab_f.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E289;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_chatOpen__tab_f.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E290;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_clan.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E291;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_clan.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E292;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_mail__tab_rep.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E293;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_mail__tab_rep.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E294;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_mail__tab_yaz.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E295;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_mail__tab_yaz.jpg;Ek;Temas paftasında incelendi;G32;İlgili bulgu/inceleme ailesine bak
+E296;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_market.jpg;Ek;Temas paftasında incelendi;G30;İlgili bulgu/inceleme ailesine bak
+E297;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/1_market.jpg;Ek;Temas paftasında incelendi;G30;İlgili bulgu/inceleme ailesine bak
+E298;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/2_clanhq.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E299;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/2_clanhq.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E300;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_av.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E301;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_av.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E302;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_dukkan.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E303;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_dukkan.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E304;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_genel.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E305;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_genel.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E306;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_hazine.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E307;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_hazine.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E308;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_hq.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E309;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_hq.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E310;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klan_tab_uyeler.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E311;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klanbina_k_hisar.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E312;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klanbina_k_hisar.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E313;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klanbina_k_sancak.jpg;Ek;Temas paftasında incelendi;G31;İlgili bulgu/inceleme ailesine bak
+E314;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klanbina_portal.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E315;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/c_c_klanbina_portal.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E316;02_elentha/P8-07_Sosyal_Klan_Pazar_Posta/ek/e_sahne_goKlan.jpg;Ek;Temas paftasında incelendi;G03,G07,G31;İlgili bulgu/inceleme ailesine bak
+E317;03_kragmir/P8-07_Sosyal_Klan_Pazar_Posta/ek/e_sahne_goKlan.jpg;Ek;Temas paftasında incelendi;G03,G07,G31;İlgili bulgu/inceleme ailesine bak
+E318;02_elentha/P8-08_Ekonomi_Odul_Premium/ek/1_calendar.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E319;03_kragmir/P8-08_Ekonomi_Odul_Premium/ek/1_calendar.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E320;02_elentha/P8-08_Ekonomi_Odul_Premium/ek/1_calendar__tab_m28.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E321;03_kragmir/P8-08_Ekonomi_Odul_Premium/ek/1_calendar__tab_m28.jpg;Ek;Temas paftasında incelendi;;"Paftada ayrı somut kusur kaydedilmedi; PASS değildir"
+E322;02_elentha/P8-08_Ekonomi_Odul_Premium/ek/1_shop.jpg;Ek;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+E323;03_kragmir/P8-08_Ekonomi_Odul_Premium/ek/1_shop.jpg;Ek;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+E324;02_elentha/P8-08_Ekonomi_Odul_Premium/ek/1_shop__tab_money.jpg;Ek;Temas paftasında incelendi;G03,G34;İlgili bulgu/inceleme ailesine bak
+E325;03_kragmir/P8-08_Ekonomi_Odul_Premium/ek/1_shop__tab_money.jpg;Ek;Temas paftasında incelendi;G03,G34;İlgili bulgu/inceleme ailesine bak
+E326;02_elentha/P8-08_Ekonomi_Odul_Premium/ek/1_yakutMenu__tab_card.jpg;Ek;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+E327;03_kragmir/P8-08_Ekonomi_Odul_Premium/ek/1_yakutMenu__tab_card.jpg;Ek;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+E328;02_elentha/P8-08_Ekonomi_Odul_Premium/ek/1_yakutMenu__tab_hist.jpg;Ek;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+E329;03_kragmir/P8-08_Ekonomi_Odul_Premium/ek/1_yakutMenu__tab_hist.jpg;Ek;Temas paftasında incelendi;G34;İlgili bulgu/inceleme ailesine bak
+E330;02_elentha/P8-09_Bildirim_Duyuru/ek/1_news__tab_feed.jpg;Ek;Temas paftasında incelendi;G35;İlgili bulgu/inceleme ailesine bak
+E331;03_kragmir/P8-09_Bildirim_Duyuru/ek/1_news__tab_feed.jpg;Ek;Temas paftasında incelendi;G35;İlgili bulgu/inceleme ailesine bak
+E332;02_elentha/P8-09_Bildirim_Duyuru/ek/1_notifs__tab_set.jpg;Ek;Temas paftasında incelendi;G35,G36;İlgili bulgu/inceleme ailesine bak
+E333;03_kragmir/P8-09_Bildirim_Duyuru/ek/1_notifs__tab_set.jpg;Ek;Temas paftasında incelendi;G35,G36;İlgili bulgu/inceleme ailesine bak
