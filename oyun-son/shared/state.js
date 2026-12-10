@@ -1,6 +1,6 @@
 import { ensureCollection } from './collection.js';
 // Oyuncu kaydının biçimi: yeni hesap, eski kayıtları güncelleme, enerji ve günlük/haftalık sıfırlamalar.
-import { FACTIONS, CLASSES, CLASS_KEYS, ENERGY, PREMIUM, dayKey, weekKey, xpNeed, legacyXpNeed, r7XpNeed, r16XpNeed, r20XpNeed, r21XpNeed, XP_CURVE_ID } from './content.js';
+import { FACTIONS, CLASSES, CLASS_KEYS, ENERGY, PREMIUM, dayKey, weekKey, xpNeed, legacyXpNeed, r7XpNeed, r16XpNeed, r20XpNeed, r21XpNeed, r22XpNeed, XP_CURVE_ID } from './content.js';
 import { fixLoadout } from './hero.js';
 import { SKILLS } from './skills.js';
 import { gradeOf, minPlus } from './items.js';
@@ -16,7 +16,7 @@ import { POT } from './mana.js';
 
 export const STATE_VERSION = 6;
 // Eski XP eğrisi etiketleri → o eğrinin seviye başına gereken XP'si (göç: upgradeState)
-const XP_PREV = Object.freeze({ __proto__: null, 'p35-r7': r7XpNeed, 'p35-r16': r16XpNeed, 'p35-r20': r20XpNeed, 'p35-r21': r21XpNeed });
+const XP_PREV = Object.freeze({ __proto__: null, 'p35-r7': r7XpNeed, 'p35-r16': r16XpNeed, 'p35-r20': r20XpNeed, 'p35-r21': r21XpNeed, 'p35-r22': r22XpNeed });
 const NAME_RE = /^[\p{L}\p{N}][\p{L}\p{N} _-]{2,15}$/u;
 export const validName = name => typeof name === 'string' && NAME_RE.test(name.trim());
 
@@ -80,11 +80,11 @@ export function upgradeState(p, now) {
   // MP niteliği (19 Kas): Büyücüde büyüyü artık INT değil MP verir; eski kayıtta Büyücünün INT puanı MP'ye taşınır (bir kez)
   for (const h of Object.values(p.heroes || {})) if (h.pts && h.pts.mp === undefined) { h.pts.mp = 0; if ((h.cls || 'warrior') === 'mage' && h.pts.int) { h.pts.mp = h.pts.int; h.pts.int = 0; } }
   for (const it of p.items || []) { const m = minPlus(it.b); if ((it.p || 0) < m) it.p = m; } // takı dışı eşya en az +1 (19 Kas; yinelenebilir)
-  // XP eğrisi göçü (P35/F012 → R20 → R21 → R22; content.js XP_CURVE_*): seviye AYNEN kalır (asla düşmez), içinde bulunulan seviyenin
+  // XP eğrisi göçü (P35/F012 → R20 → R21 → R22 → R23; content.js XP_CURVE_*): seviye AYNEN kalır (asla düşmez), içinde bulunulan seviyenin
   // çubuk oranı korunur (yeni gereken × eski oran, aşağı yuvarlanır, en çok gereken − 1); 65'te XP 65'in tavanına kırpılır.
   // Etiketsiz kayıt = ilk eğri (50L + 8L²). Her etiket doğrudan güncel eğriye bir kez göçer; güncel etiketli kayıt değişmez (idempotent).
   // Geçersiz eski XP (eksi, taşan, sayı değil) bilerek göçmez ve etiketi değişmez: kurtarma/doğrulama ayrı iştir.
-  // R20 → R21 ve R21 → R22: Sv 1–20 aynı olduğundan o seviyelerdeki geçerli kayıtların XP'si aynı kalır (yalnız tutarsız xp = gereken → gereken − 1,
+  // R20 → R21, R21 → R22 ve R22 → R23: Sv 1–20 aynı olduğundan o seviyelerdeki geçerli kayıtların XP'si aynı kalır (yalnız tutarsız xp = gereken → gereken − 1,
   // önceki göçlerle aynı kural; test/birim/xp_goc.mjs).
   if (p.xpCurve !== XP_CURVE_ID && (p.xpCurve == null || Object.hasOwn(XP_PREV, p.xpCurve))) {
     const previousNeed = p.xpCurve == null ? legacyXpNeed : XP_PREV[p.xpCurve];

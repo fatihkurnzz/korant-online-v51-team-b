@@ -119,8 +119,12 @@ export const r21XpNeed = lvl => XP_CURVE_R21[lvl] ?? legacyXpNeed(lvl);
 // çıkıyordu (sandıksız 42,4/38,4/33,5/29,0 gün). R21'den türetilir: Sv 1–20 ve 65 aynen; Sv 21–64 gereken XP × 0,95, Math.round.
 // Seçim önceden kayıtlı merdivenle yapıldı (docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r22/ON_KAYIT.md, SONUC.md).
 export const XP_CURVE_R22 = [0, 58, 132, 222, 328, 450, 588, 742, 912, 1098, 1300, 1518, 1752, 2002, 2268, 2550, 2848, 3162, 3492, 3838, 4200, 5102, 6429, 8003, 9852, 12009, 14509, 17389, 20685, 24444, 28707, 33520, 38938, 45006, 51785, 59330, 67707, 76971, 87201, 98463, 110827, 119356, 128314, 137717, 147567, 157881, 168673, 179949, 191720, 204000, 216801, 230131, 244005, 258429, 273420, 288984, 301868, 315116, 328738, 342745, 357134, 371911, 387086, 402667, 418648, 37050];
-export const XP_CURVE_ID = 'p35-r22'; // kayıttaki eğri etiketi (state.js göçü)
-export const xpNeed = lvl => XP_CURVE_R22[lvl] ?? legacyXpNeed(lvl);
+export const r22XpNeed = lvl => XP_CURVE_R22[lvl] ?? legacyXpNeed(lvl);
+// R23 (B03 ikinci adım, 10.12.2026): R22 tam H1 16×64'te kademe 1 = 37,09 gün (36 ±1 dışında; küçük küme blok 0 iyimserdi).
+// Önceden kayıtlı kuralla (xp_r22/ON_KAYIT_2.md) f = 0,93 seçildi: Sv 1–20 ve 65 aynen; Sv 21–64 = Math.round(R21 × 0,93).
+export const XP_CURVE_R23 = [0, 58, 132, 222, 328, 450, 588, 742, 912, 1098, 1300, 1518, 1752, 2002, 2268, 2550, 2848, 3162, 3492, 3838, 4200, 4994, 6293, 7834, 9645, 11756, 14204, 17023, 20250, 23930, 28103, 32814, 38118, 44059, 50695, 58081, 66281, 75350, 85366, 96390, 108494, 116843, 125612, 134817, 144461, 154558, 165122, 176161, 187683, 199705, 212237, 225286, 238868, 252988, 267664, 282900, 295513, 308482, 321817, 335529, 349615, 364081, 378937, 394190, 409834, 37050];
+export const XP_CURVE_ID = 'p35-r23'; // kayıttaki eğri etiketi (state.js göçü)
+export const xpNeed = lvl => XP_CURVE_R23[lvl] ?? legacyXpNeed(lvl);
 export const xpScale = lvl => xpNeed(lvl) / legacyXpNeed(lvl);
 export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 120, dailyBattleCap: 100 };
 export const BAG_LIMIT = 120;
