@@ -1,0 +1,98 @@
+diff --git a/oyun-son/js/ui-baskin.js b/oyun-son/js/ui-baskin.js
+index e08b642..78c28a2 100644
+--- a/oyun-son/js/ui-baskin.js
++++ b/oyun-son/js/ui-baskin.js
+@@ -7,7 +7,7 @@ import { v15Url } from './p35-v15.js';
+ import { FACTIONS } from '../shared/content.js';
+ import { MOBS } from '../shared/zones.js';
+ import { STONES } from '../shared/items.js';
+-import { BASKIN, raidWindow } from '../shared/baskin.js';
++import { BASKIN, raidWindow, ofkeMetni } from '../shared/baskin.js';
+ import { startBattle } from './ui-battle.js';
+ 
+ const DAY = 86400000, HOUR = 3600000;
+@@ -48,6 +48,7 @@ hooks.baskinCard = D => {
+       <div class="bk-alt"><div class="bk-irk"><h4>Irk katkısı</h4>${raceShare(D)}</div><div class="bk-eylem"><div class="chips"><span class="chip">${W.open ? 'Açık' : 'Hafta sonu açılır'}</span><span class="chip">Bugün ${usedN}/${BASKIN.tries}</span>${D.me ? `<span class="chip">Katkın ${fmt(D.me.dmg)} · ${D.me.rank}.</span>` : ''}${lk ? `<span class="chip">Kilitli · Sv. ${BASKIN.lvl}</span>` : ''}</div>
+       <div class="zbtns"><button class="btn red" data-a="baskinGo" ${can ? '' : 'disabled'}>Saldır</button></div></div></div>
+       <details class="bk-info"><summary>Baskın ve Köz kuralları</summary><p class="mut">Hafta içi rakip olan ${both}, hafta sonu aynı düşmana karşı birleşir: iki ırkın hasarı tek havuzda toplanır. Baraj geçildikçe saldırmış herkes (iki ırk) kademe ödülünü pazartesi postayla alır.</p>
++      ${BASKIN.ofke ? `<p class="mut bk-ofke">${esc(ofkeMetni(bossName()))}</p>` : ''}
+       <p class="mut bk-kural">${KOZ_KURAL}${S.kozp ? ` <b>Birikimin ${kozK(S.kozp)}/1,00.</b>` : ''}</p></details>
+       ${D.top.length ? `<h4>Katkı sıralaması <span class="mut">(iki ırk birlikte)</span></h4><div class="board bk-board">${D.top.map((r, i) => `<div class="${r.me ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[r.faction]?.color || 'inherit'}">${esc(r.name)}</b><span>${fmt(r.dmg)}</span></div>`).join('')}${D.me && D.me.rank > D.top.length ? `<div class="me"><span>${D.me.rank}.</span><b style="color:${FACTIONS[S.faction]?.color || 'inherit'}">${esc(S.name)}</b><span>${fmt(D.me.dmg)}</span></div>` : ''}</div>` : '<p class="mut">Bu hafta henüz kimse saldırmadı.</p>'}
+     </div></div>`;
+diff --git a/oyun-son/shared/baskin.js b/oyun-son/shared/baskin.js
+index 82a78ce..25d04ff 100644
+--- a/oyun-son/shared/baskin.js
++++ b/oyun-son/shared/baskin.js
+@@ -26,7 +26,28 @@ export const BASKIN = {
+     [{ t: 'akce', n: 8000 }, { t: 'stone', g: 2, n: 1 }, { t: 'seal', n: 2 }, { t: 'ember', n: 5 }],
+   ],
+   top: 10,
++  // Kül Öfkesi (D-1/S1 kontrollü hayatta kalma baskısı; kanit_fable/b6/D1_S1_ON_KAYIT_3.md). null = kapalı (kurulum eski hâliyle
++  // bayt eş). { from, full, turn, step, cap, hit }: kahraman seviyesi `from`'u aştıkça güçlenir (from'da 0, full'de tam); savaşın
++  // `turn`. toplam turundan sonra boss her kendi turunda bir basamak öfkelenir, basamak başına hasarı +step artar (en çok `cap`
++  // basamak) ve öfke tek bir vuruşu hedefin azami canının `hit` kesrinin üstüne çıkaramaz (tek vuruşla ölüm yapısal olarak yok).
++  // Seçili değer: D1_S1_ON_KAYIT_3.md merdiveninde ölçütlerin tamamını geçen en az baskılı aday (A2), yeni tohumla doğrulandı (D1_S1_SONUC_3.md).
++  ofke: { from: 50, full: 65, turn: 36, step: 0.1, cap: 10, hit: 0.3 },
+ };
++// Kül Öfkesi kurulumu: seviyeye göre { e: başlangıç turu, s: basamak başına hasar artışı, c: basamak tavanı, h: tek vuruş tavanı
++// (azami can kesri) } ya da null (kapalı / bu seviyede yok). modes.js baskin.build boss birimine `ofke` olarak yazar; savaş kaydı
++// birimi sakladığı için sunucu tekrarı aynı değeri oynar, alanı taşımayan eski kayıtlar eski davranışla tekrar eder.
++export function baskinOfke(lvl, K = BASKIN.ofke) {
++  if (!K) return null;
++  const w = Math.max(0, Math.min(1, (lvl - K.from) / (K.full - K.from)));
++  const s = Math.round(K.step * w * 10000) / 10000;
++  return s > 0 ? { e: K.turn, s, c: K.cap, h: K.hit } : null;
++}
++// Kül Öfkesi kural metni (Rehber ve baskın kartı aynı metni buradan okur; sayılar sabitten gelir). Kapalıysa boş dize.
++export function ofkeMetni(bossName, K = BASKIN.ofke) {
++  if (!K) return '';
++  const pct = x => String(Math.round(x * 1000) / 10).replace('.', ',');
++  return `Kül Öfkesi: ${K.from}. seviyenin üstündeki kahramanlara karşı ${bossName} savaşın ${K.turn}. turundan sonra her kendi turunda bir basamak öfkelenir. Basamak başına hasarı ${K.full}. seviyede %${pct(K.step)} artar (${K.from}. ve ${K.full}. seviye arasında seviyeyle orantılı), en çok ${K.cap} basamak sayılır; öfkeyle büyüyen tek bir vuruş azami canının en çok %${pct(K.hit)} kadarı olabilir. Savunma, kalkan, Himaye ve şifa bu hasara da işler. Ölürsen savaş biter, o ana kadarki katkın aynen sayılır; ek kayıp yoktur. ${K.from}. seviye ve altında Kül Öfkesi yoktur.`;
++}
+ export const fName = f => FACTIONS[f]?.name || f;
+ // Bir haftanın başlangıcı (pazartesi 00:00, UTC+3) ve baskın penceresi (cumartesi 00:00 - pazartesi 00:00)
+ export const weekStart = w => (w * 7 - 3) * DAY - 3 * HOUR;
+diff --git a/oyun-son/shared/battle.js b/oyun-son/shared/battle.js
+index 25148ed..bd42157 100644
+--- a/oyun-son/shared/battle.js
++++ b/oyun-son/shared/battle.js
+@@ -1184,7 +1184,13 @@ export class Battle {
+     if (cut > 0 && u.mods.cutIgnore) cut *= 1 - u.mods.cutIgnore; // saldıranın pasifi hedefin katsayısını kısmen yok sayar
+     if (cut > 0) dmg *= 1 - cut;
+     dmg *= 1 - t.mods.dr;
+-    if (u.enrage) dmg *= 1 + 0.5 * u.enrage;
++    if (u.enrage) {
++      // Kül Öfkesi (yalnız Dünya Baskını kurulumu boss birimine `ofke` yazar: modes.js baskin.build; D-1/S1): basamak başına +s,
++      // en çok c basamak; öfke tek vuruşu hedefin azami canının h kesrinin üstüne çıkaramaz. Alan yoksa eski yol (bayt eş).
++      const O = u.ofke;
++      if (O && t.side === 'A') dmg = Math.min(dmg * (1 + O.s * Math.min(u.enrage, O.c)), Math.max(dmg, O.h * t.maxHp));
++      else dmg *= 1 + 0.5 * u.enrage;
++    }
+     dmg = Math.max(1, Math.round(dmg));
+     let mit = 0; // v91 katkı kaydı (this.kz): etkin savunma etkileri olmasaydı gelecek fazladan hasar (karşı-olgusal; pasif savunma ve kalkan hariç)
+     if (this.kz && t.side === 'A') {
+diff --git a/oyun-son/shared/modes.js b/oyun-son/shared/modes.js
+index 53fb487..4eee0d5 100644
+--- a/oyun-son/shared/modes.js
++++ b/oyun-son/shared/modes.js
+@@ -31,7 +31,7 @@ import { RULES } from './rules.js';
+ import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
+ import { hisarOpen, hisarWin } from './hisar.js';
+ import { HISAR } from './content.js';
+-import { BASKIN, raidOpen } from './baskin.js';
++import { BASKIN, raidOpen, baskinOfke } from './baskin.js';
+ import { kozCredit, kozPay } from './katki.js';
+ import { NOBET, nobetLocked, minuteOf, nobetUnit } from './nobet.js';
+ import { KESIF, kesifActive, havCd } from './kesif.js';
+@@ -532,7 +532,10 @@ export const MODES = {
+       if (p.lvl < BASKIN.lvl) fail('locked', `${BASKIN.lvl}. seviyede açılır.`);
+       if (!raidOpen(env.now)) fail('closed', 'Dünya Baskını yalnızca cumartesi ve pazar açılır.');
+       useDaily(p, 'baskin', BASKIN.tries, 'Bugünkü baskın hakkın bitti.');
+-      return { ref: weekKey(env.now), waves: [[mobUnit(BASKIN.boss, p.lvl)]], turnCap: BASKIN.turns, title: `Dünya Baskını · ${MOBS[BASKIN.boss].name}`, env: 'castle', opts: { kz: 1 } }; // kz: katkı kaydı (katki.js; Köz)
++      // Kül Öfkesi (baskin.js baskinOfke; D-1/S1): yalnız açıkken ve bu seviyede etkinse boss birimine `ofke` ve kuruluma enrageTurn
++      // yazılır; kapalıyken kurulum eski hâliyle bayt eştir. Motor yalnız `ofke` taşıyan boss biriminde yeni yolu kullanır (battle.js hurt).
++      const O = baskinOfke(p.lvl), boss = mobUnit(BASKIN.boss, p.lvl);
++      return { ref: weekKey(env.now), waves: [[O ? { ...boss, ofke: { s: O.s, c: O.c, h: O.h } } : boss]], turnCap: BASKIN.turns, title: `Dünya Baskını · ${MOBS[BASKIN.boss].name}`, env: 'castle', opts: { kz: 1 }, ...(O ? { enrageTurn: O.e } : {}) }; // kz: katkı kaydı (katki.js; Köz)
+     },
+     settle(p, b, sum, env, kat) {
+       const out = base(sum), hp = b.waves[0][0].maxHp;

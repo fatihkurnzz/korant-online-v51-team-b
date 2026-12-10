@@ -1,0 +1,4 @@
+replay_kayit rc=0
+pve node --test rc=0
+kabul_test.py rc=0
+statik/importlar rc=1
