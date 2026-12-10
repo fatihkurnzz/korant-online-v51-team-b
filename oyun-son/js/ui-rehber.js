@@ -5,14 +5,15 @@ import { NUFUS, NUFUS_LINE } from '../shared/nufus.js'; // nüfus dengesi maddes
 import { ACT, cur, redraw, closeWin, locked, toast, closeModal } from './ui-core.js';
 import { svg } from './icons.js';
 import { GAME, FACTIONS, FACTION_BONUS, CAPITALS, CLASSES, CLASS_KEYS, STATS, STAT_POINTS_PER_LEVEL, SKILL_POINTS_FROM_LEVEL, SKILL_POINTS_PER_LEVEL, TREE_NODES, TREE_MAX, TREES,
-  xpNeed, ENERGY, BAG_LIMIT, RESET_COST, STATUS, TURN_CAP, UNLOCK, QUESTS, QUEST_ALL, HIZLI_AV_JETON, SHOP, ARENA, ARENA_SHOP, LEAGUES, HALL, MINE, WHEEL, SHARDS, CLAN, PREMIUM, CHAT, WAR_BONUS, bonusLines } from '../shared/content.js';
+  xpNeed, ENERGY, BAG_LIMIT, RESET_COST, STATUS, TURN_CAP, UNLOCK, QUESTS, QUEST_ALL, QUEST_BONUS_NEED, WHEEL_FREE, HIZLI_AV_JETON, SHOP, ARENA, ARENA_SHOP, LEAGUES, HALL, MINE, WHEEL, SHARDS, CLAN, PREMIUM, CHAT, WAR_BONUS, bonusLines } from '../shared/content.js';
 import { SLOTS, GRADES, TIERS, MAX_PLUS, SAFE_PLUS, UP_CHANCE, UP_STONES, maxPlusOf, KO_JEWEL_IDS, PLUS_MULT, EMBER_MULT, FOG_UP, STONES, REFORGE, SUBS, SUB_N, SUB_UP, COEF, IL, ARMOR_SETS, SET_PIECES,
   WEAPONS, WEAPON_NAMES, JEWELS, JEWEL_NAMES, setBonus, fmtSetFx, fmtPct, upFee } from '../shared/items.js';
 import { HISAR } from '../shared/content.js';
 import { RANKS as SAN_RANKS } from '../shared/rutbe.js';
 import { CHAR } from '../shared/roster.js';
 import { RULES } from '../shared/rules.js';
-import { WEEKLY, WEEKLY_ALL, MONTHLY, MONTHLY_ALL } from '../shared/meta.js';
+import { WEEKLY, WEEKLY_ALL, MONTHLY, MONTHLY_ALL, NOTIF_QUIET, NOTIF_DEVICE_DAY_MAX } from '../shared/meta.js';
+import { COLLECTION_REWARDS } from '../shared/collection.js'; // Koleksiyon ödülleri maddesi
 import { CLAN_LEVELS, CLAN_XP, NISAN, CLAN_QUESTS, CLAN_SHOP, HUNT_DIFF, RANKS as CLAN_RANKS, SUCCESSION_DAYS, CLAN_DONATE } from '../shared/clan.js';
 import { SEASON, STAGE_TIERS, DUNGEON_MODS, MATCH, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
 import { FEUD_MAX } from '../shared/modes.js';
@@ -34,7 +35,7 @@ const BASKIN_KOZ = BASKIN.gifts.map((g, i) => [i + 1, g.filter(x => x.t === 'emb
 const KZ2 = BASKIN_KOZ.length === 2 ? BASKIN_KOZ : null; // metin iki kademeli düzene göre yazıldı (1. kademe 2, 3. kademe 5); düzen değişirse genel cümle
 const pct = v => `%${Math.round(v * 1000) / 10}`.replace('.', ',');
 const tbl = (head, rows) => `<div class="rh-tw"><table class="rh-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const give = g => (g.t === 'energy' ? `${g.n} enerji` : g.t === 'yakut' ? `${g.n} Yakut` : g.t === 'akce' ? `${tr(g.n)} akçe` : g.t === 'san' ? `${tr(g.n)} Şan` : g.t === 'charm' ? `${g.n} Uğur Muskası` : g.t === 'seal' ? `${g.n} Mühür Taşı` : g.t === 'berat' ? `${g.n} Yoldaş Beratı` : g.t === 'stone' ? `${g.n} ${STONES[g.g].name}` : '?');
+const give = g => (g.t === 'energy' ? `${g.n} enerji` : g.t === 'yakut' ? `${g.n} Yakut` : g.t === 'akce' ? `${tr(g.n)} akçe` : g.t === 'san' ? `${tr(g.n)} Şan` : g.t === 'charm' ? `${g.n} Uğur Muskası` : g.t === 'seal' ? `${g.n} Mühür Taşı` : g.t === 'berat' ? `${g.n} Yoldaş Beratı` : g.t === 'stone' ? `${g.n} ${STONES[g.g].name}` : g.t === 'dust' ? `${g.n} Örs Tozu` : '?');
 const stoneNames = STONES.map(s => s.name).join(', ');
 // Keşif süreleri (kesif.js KESIF.durs): ad süreden üretilir; saatlik verim = süre ağırlığı (w), toplam = süre × w (en kısa keşfe göre kat).
 const KS_DAK = 60000, KS_SAAT = 3600000;
@@ -119,6 +120,7 @@ export const SECTIONS = [
       '# Eşya seviyesi', `Eşya seviyesi kademe, nadirlik, artı ve suyla hesaplanan tek sayıdır (nadirlik çarpanı: ${IL.rarity.join(' / ')}; her artı +%${IL.plus * 100}; su verilmiş ×${IL.reforge}). Meydan’da rakipler eşya seviyene yakın seçilir.`,
       '# İki elle kavrama', 'Sol el boşken sağ eldeki tek el silahı (kılıç, balta, hançer, jamadar, topuz) iki elle kavranır: silahın saldırı ve büyü değeri ×1,5 olur. Sol ele kalkan ya da ikinci bir silah takılınca kavrama biter. Çift el silahlar bu kuraldan etkilenmez.',
       '# Direnç ve savunma delme', `${TIERS[COEF.minTier].req}. seviye ve üstü eşyalarda küçük silah/element direnci ve savunma delme katsayıları bulunur (toplam direnç en çok ${pct(COEF.resCap)}, delme en çok ${pct(COEF.penCap)}).`,
+      '# Koleksiyon ödülleri', `Topladığın eşya çeşitleri Profil → Koleksiyon’da sayılır. Belirli sayılara ulaşınca tek seferlik ödül alırsın (${COLLECTION_REWARDS.filter(R => R.track === 'all').map(R => R.need).join(', ')} eşya çeşidi; ${COLLECTION_REWARDS.filter(R => R.track === 'uniq').map(R => R.need).join(', ')} Eşsiz çeşidi). Ödüller Yakut ve geliştirme malzemesidir; kalıcı güç ya da stat vermez. Yaratık Ansiklopedisi ve Gören Göz ayrı sistemlerdir.`,
       '# Su verme', `+${REFORGE.minPlus} ve üstü bir eşya artısını sıfırlayıp kalıcı olarak güçlenebilir (tabanı ×${REFORGE.mult}); ${REFORGE.stones} bileği taşı ve ücret ister, sonra yeniden basılabilir.`],
     tip: 'Eşya hiçbir koşulda yok olmaz: örste kötü sonuç en kötü +5’e düşürür.' },
 
@@ -178,13 +180,16 @@ export const SECTIONS = [
 
   { id: 'carki', icon: 'wheel', title: 'Kader Çarkı', go: { act: 'wheel', label: 'Kader Çarkı', key: 'wheel' },
     intro: `${UNLOCK.wheel}. seviyede açılır. Çarkı ${Object.values(SHARDS).join(', ')} ile çevirirsin (bir çevirme ${WHEEL.cost} parça). Parçalar Gök Yarığı ve Meydan sezon ödüllerinden gelir.`,
-    items: () => ['# Ödül havuzu', tbl(['Ödül', 'Şans'], WHEEL.pool.map(w => [w.name, `%${w.w}`]))],
-    tip: 'Çark yalnızca parçalarla çevrilir; Yakut harcamazsın.' },
+    items: () => ['# Ödül havuzu', tbl(['Ödül', 'Şans'], WHEEL.pool.map(w => [w.name, `%${w.w}`])),
+      '# Günlük ücretsiz çevirme', `Her gün ${WHEEL_FREE.perDay} ücretsiz çevirme hakkın olur; parça ya da reklam istemez. Hak birikmez: kullanmazsan 00:00’da yenisiyle değişir. Ücretsiz çevirme ayrı ve daha hafif bir havuzdan çeker; çıkan eşya Satılamaz. Çanta doluyken hak harcanmaz.`,
+      tbl(['Ücretsiz ödül', 'Şans'], WHEEL_FREE.pool.map(w => [w.name, `%${w.w}`]))],
+    tip: 'Parçalı çark yalnızca parçalarla çevrilir; Yakut harcamazsın. Günlük ücretsiz hakkını da unutma.' },
 
   { id: 'gorev', icon: 'quest', title: 'Görevler', go: { act: 'quests', label: 'Görevler' },
     intro: 'Dört görev türü vardır: ana görevler (hikâye), günlük, haftalık ve aylık. Sayaçlar aynı olaylardan beslenir.',
     items: () => ['# Ana görevler', 'Ana görev ağacı seni oyunun sistemleriyle sırayla tanıştırır ve ödüller verir. Adımlar oyun geliştikçe genişler.',
-      '# Günlük (sunucu saatiyle 00:00’da yenilenir)', tbl(['Görev', 'Ödül'], [...QUESTS.map(q => [q.name, give(q.reward)]), [`Altısı da bitince`, `${give(QUEST_ALL)}, ${HIZLI_AV_JETON.n}× Hızlı Av Tokeni`]]),
+      '# Günlük (sunucu saatiyle 00:00’da yenilenir)', tbl(['Görev', 'Ödül'], [...QUESTS.map(q => [q.name, give(q.reward)]), [`${QUEST_BONUS_NEED} görevin ödülü alınınca (toplu ödül)`, `${give(QUEST_ALL)}, ${HIZLI_AV_JETON.n}× Hızlı Av Tokeni`]]),
+      `Günde ${QUESTS.length} görev vardır; toplu ödül için herhangi ${QUEST_BONUS_NEED} tanesinin ödülünü alman yeter. Henüz açamadığın sistemin görevi senden istenmez.`,
       '# Haftalık (pazartesi 00:00)', tbl(['Görev', 'Ödül'], [...WEEKLY.map(q => [q.name, give(q.reward)]), ['Hepsi bitince', WEEKLY_ALL.map(give).join(', ')]]),
       '# Aylık (ayın 1’i)', tbl(['Görev', 'Ödül'], [...MONTHLY.map(q => [q.name, give(q.reward)]), ['Hepsi bitince', MONTHLY_ALL.map(give).join(', ')]])],
     tip: 'Ödüller görev tamamlanınca kendiliğinden gelmez; Görevler ekranında “Al”a dokun.' },
@@ -262,7 +267,7 @@ export const SECTIONS = [
       `Beklemeyi 1 Hızlı Av Tokeni kaldırır. Token yalnız günlük görevlerin toplu ödülüyle gelir (her ödülde ${HIZLI_AV_JETON.n}); en çok ${HIZLI_AV_JETON.tavan} token birikir, tavandayken yenisi verilmez. Token takas edilemez ve satılmaz.`,
       `Premium üyeler beklemeyi günde ${HAV.premFree} kez ücretsiz kaldırır; kullanılmayan hak ertesi güne birikmez.`,
       'Bekleme yokken token ya da Premium hakkı harcanmaz.'],
-    tip: 'Günlük görevlerin hepsini bitirip toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.' },
+    tip: `Günlük görevlerden ${QUEST_BONUS_NEED} tanesinin ödülünü alıp toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.` },
 
   { id: 'otag', icon: 'crown', title: 'Otağ, Başbuğ ve Bölge', go: { act: 'otagMenu', label: 'Otağ' },
     intro: `${KINGDOM.court}, ırkının yönetim yeridir. Her ırkın bir ${KINGDOM.title}’ı vardır; ${KINGDOM.treasury}’ni o yönetir.`,
@@ -290,6 +295,7 @@ export const SECTIONS = [
     intro: 'Ayarlar; Grafik, Ses, Erişilebilirlik, Dil, Bildirimler ve Hesap sekmelerinden oluşur. Oyun yalnızca yatay ekranda oynanır.',
     items: () => ['# Grafik ve ses', 'Grafik kalitesi kademelidir (Düşük, Orta, Yüksek); telefon ısınıyor ya da kasıyorsa kademeyi düşür. Ses sekmesinde ana ses, müzik ve efektler ayrı ayarlanır.',
       '# Erişilebilirlik', 'Arayüz ölçeği, yazı boyutu (normal, büyük, çok büyük), renk körü modu, yüksek kontrast, ışık çakması / sarsıntı / parlama azaltma, tek kanal ses, ses altyazıları, büyük dokunma alanı, Canlı Meydan hamle süresini ikiye katlama, tek elle oynama (alt menü sola/sağa), varsayılan savaş hızı, büyütülmüş sıra çubuğu ve sohbet / duyuru şeridini gizleme seçenekleri vardır.',
+      '# Bildirimler', `Cihaz bildirimleri isteğe bağlıdır ve sen açmadıkça gelmez. Enerji, maden, Bakım, günlük/haftalık yenilenme ve Keşif tamamlanması için kurulur; her kategori ayrı kapatılır. ${String(NOTIF_QUIET.from).padStart(2, '0')}:00 – ${String(NOTIF_QUIET.to).padStart(2, '0')}:00 arası sessiz saattir ve bir günde en çok ${NOTIF_DEVICE_DAY_MAX} cihaz bildirimi kurulur.`,
       '# Dil ve hesap', 'Dil sekmesinden Türkçe ve İngilizce arasında geçersin. Hesap sekmesi kimlik, profil ve cihaz bilgilerini gösterir.'],
     tip: 'Ayarlar cihazında saklanır; başka cihazda yeniden seçmen gerekebilir.' },
 ];

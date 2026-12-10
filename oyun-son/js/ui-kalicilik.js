@@ -291,7 +291,7 @@ const KOL_AD = (track, n) => (track === 'uniq' ? `${n} Eşsiz çeşidi` : `${n} 
 function kolOdulSerit() {
   const c = collectionCounts(S), hazir = collectionRewardReady(S), alinan = COLLECTION_REWARDS.filter(R => collectionRewardGot(S, R.id)).length;
   const sira = COLLECTION_REWARDS.find(R => !collectionRewardGot(S, R.id) && c[R.track] < R.need);
-  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small><span>${alinan}/${COLLECTION_REWARDS.length} alındı</span>${sira ? ` · <span>sıradaki: ${KOL_AD(sira.track, sira.need)}</span> <span>(${c[sira.track]}/${sira.need})</span>` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
+  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small><span>${alinan}/${COLLECTION_REWARDS.length} alındı</span>${sira ? ` · <span>sıradaki:</span> <span>${KOL_AD(sira.track, sira.need)}</span> <span>(${c[sira.track]}/${sira.need})</span>` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
 }
 ACT.collectionRewards = () => {
   const c = collectionCounts(S);
