@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Keşif payı ölçüm özeti (Ö3, Ö4 + geçerlilik G1–G3). Açık geliştirici ölçümü; kabul kanıtı DEĞİL.
-  python3 -I tools/kabul/kesif/kesif_pay_ozet.py <koşu dizini (k_*.json)> <H1 yörünge dizini (…/yorunge/bNN-yol-k-t/tamam.json)> <cikti.json>
+  python3 -I tools/kabul/kesif/kesif_pay_ozet.py <koşu dizini (k_*.json)> <H1 yörünge dizini (…/yorunge/bNN-yol-k-t/tamam.json)> <cikti.json> [H1 analiz.json]
 """
 import glob, json, os, sys
 from collections import defaultdict
 from statistics import mean
 kosu, h1, cikti = sys.argv[1:4]
-H1_ORT = {0: 39.7109375, 1: 36.5859375, 2: 32.109375, 3: 28.4453125}   # güncel H1 16×64 (Bronz XP 0,13; b2/xp_bronz/tam), 256 yörünge/kademe
+H1_ORT = {0: 39.7109375, 1: 36.5859375, 2: 32.109375, 3: 28.4453125}   # H1 16×64 (Bronz XP 0,13; b2/xp_bronz/tam), 256 yörünge/kademe
+if len(sys.argv) > 4:   # isteğe bağlı 4. argüman: güncel H1 analiz.json → kademe ortalamaları oradan okunur (sabit değer yerine)
+    H1_ORT = {g['kademe']: g['gun_ortalama'] for g in json.load(open(sys.argv[4]))['xp']['gruplar']}
 HEDEF = {0: 40, 1: 36, 2: 32, 3: 28}; TOL = 1
 R = defaultdict(dict); hata = []; kural = set()
 for f in sorted(glob.glob(os.path.join(kosu, 'k_*.json'))):

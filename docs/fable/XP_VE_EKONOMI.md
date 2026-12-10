@@ -70,6 +70,13 @@ gerçek koşu. Aday a = 0,05 (Sv 64'te +%5) 967000001'de 39,9 / 37,0 / 31,4 / 27
 | | Gümüş | 8 | 31,5 | 31,62 | 30,7 | 32,6 | 30–34 | 32 | -0,38 |
 | | Platin | 8 | 27 | 27,25 | 26 | 28,6 | 26–30 | 28 | -0,75 |
 
+### A2b. Sonraki değişiklik (R21 → R22, 10.12.2026)
+
+Çevrimdışı Sandık kaldırılınca (B03) dört kademe Sv65 süresi bandın dışına çıktı (sandıksız A/B: 42,55 / 38,88 / 33,62 / 29,43 gün).
+Sonuçtan önce yazılmış merdivenle (`docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r22/ON_KAYIT.md`) `XP_CURVE_R22[L] = round(XP_CURVE_R21[L] × 0,95)`,
+yalnız **Sv 21–64** seçildi (Sv 1–20 ve 65 aynen; etiket `p35-r22`; göç `p35-r21` → `p35-r22` aynı oransal kuralla). Küçük küme (64 yörünge/kol)
+ve tam H1 16×64 sonuçları `xp_r22/kucuk/SONUC.md` ve `xp_r22/tam/SONUC.md` dosyalarındadır. Aşağıdaki A2–A8 bölümleri R21 dönemine aittir (tarihsel).
+
 ### A3. Kademe aralıkları tek ölçekle neden tutmuyor (Bronz)
 
 Ölçülen oranlar (doğrulama): Bronz/Normal 0,935, Gümüş/Normal 0,798, Platin/Normal 0,705; hedef 0,90 / 0,80 / 0,70.
