@@ -3,6 +3,8 @@
 
 Mevcut çalışmana kaldığın yerden devam et. Ürün dalı `team-b/batu-devam`; koordinasyon kontrolünde son görülen baş `adff46ee501f973bac0f11e0085a8c3faa9f3908`. Başlamadan güncel dal başını, kendi çalışma kaydını ve yayımladığın Yapıtı karşılaştır. Eski teslimi son aday sanma. Tamamlanmış işleri tekrarlama.
 
+**Ön denetim sonuçları:** [Birleşik Neon–Opus değerlendirmesi](V51_BIRLESIK_ON_DENETIM_KARARLARI_2026-12-10.md) ve bağlantılı iki özgün raporu oku. Bu ek, mevcut kullanıcı kararlarıyla birlikte uygulanabilir son geliştirme kapsamını oluşturur; bütün gerçek kusurları güncel adayda doğrula ve gider. Önerilen yöntemler bağlayıcı değildir.
+
 ## Yapılacaklar
 - Günlük görevleri 10'a çıkar. Hafif, çeşitli, erişilebilir hedefler ve dengeli ödüller oluştur. Toplu ödül, mevcut Hızlı Av jetonu ve günlük/haftalık/aylık görev ilişkisini koruyarak uygun biçimde düzenle.
 - Kader Çarkı'na günlük bir ücretsiz, birikmeyen hak ekle; reklamdan bağımsız olsun.
