@@ -700,3 +700,21 @@ AG=yok CPU=1 VW=1440x900 NODE_PATH=/opt/npm-tools/node_modules node tools/perf/a
 node tools/perf/akis_ozet.mjs tablo once_sik.json sik.json soguk ; node tools/perf/akis_ozet.mjs fiziksel sik.json soguk
 NODE_PATH=/opt/npm-tools/node_modules node tools/perf/kullanim_olc.js http://localhost:8851/ sancak kullanim.json
 ```
+
+## 2.10 10.12.2026 ek — gereksiz başlangıç yükü (ses ön denetimi B13)
+
+Ölçüm: paketsiz `kaynak.html`, 880×406, Elentha, açılıştan başkent + 30 sn'ye kadar inen her istek (Playwright yanıt gövdesi baytı, sıkıştırmasız). "Önce" = `eddcef8` ağacı, "sonra" = çalışma ağacı. Aşama sınırları betik beklemelerine bağlıdır (açılış ≈6,8 sn, oluşturma ≈8,1 sn, başkent ≈25 sn); aşamalar arası kayma olabileceğinden karşılaştırmada **açılış** ve **toplam** esas alınır.
+
+| | İstek | Açılış (bayt) | Toplam (bayt) |
+|---|---|---|---|
+| önce (`eddcef8`) | 351 | 10 824 250 | 28 425 289 |
+| HUD düzeltmesi sonrası (ara) | 341 | 10 843 220 | 27 272 757 |
+| sonra (bu ek) | 341 | 10 463 970 | 26 893 507 |
+
+- **HUD V2.1 yedeği:** `v51-hud21-<halk>.js` (749 403 B) artık yalnız HUD v11 kapalıyken (`?k11=0`) ya da yüklenemezse iner; giyinik bekleyicisi `.k11 || .h21` (önce v11 açıkken 20 sn bekliyordu). Etkin HUD paketi önden iner; ilk savaş ön yüklemesi hud11'den ilk b2d isteğine 23,9 sn → 4,4 sn.
+- **`js/p23-acilis-png.js`:** 493 950 → 164 531 B (gzip 373 704 → 124 554). Yalnız okunan `logo` ve `btn` kalır; okunmayan `bg`, `panel`, `row`, `row2` (eski sunucu listesi) üretici süzgeciyle çıkarıldı (`tools/dosya/veri_birlestir.mjs SUNUCU_KULLANILAN`). Kalan baytlar özgünle aynı.
+- **`img/p35/v15-giris.bin`:** 330 440 → 286 690 B. Yayında çizilmeyen metinsiz sunucu paneli atlanır (`tools/p35/v15_paketle.mjs YAYIN_DISI`); diğer 8 V15 paketi ve dizini bayt bayt aynı.
+- **Ölü CSS:** hiçbir kodun üretmediği sunucu listesi sınıfları (`.ld-srv`, `.sv-*`) ve kullanılmayan `@keyframes p27Kure` 7 stil dosyasından çıkarıldı (≈8 KB ham). Açılış ekranı önce/sonra ekran görüntüsü piksel piksel aynı (880×406).
+- Dosya sayısı değişmedi (dosya eklenmedi/silinmedi).
+- **Bilinçli bırakılanlar:** `three.module.min.js` + `addons.js` (918 571 B, gzip 217 381) açılışta iner; savaş çizimi (`Birim2D` three düzlemi; `world.js`, `combat.js`, `engine3d` statik bağlı) bunlara dayanır, ölü yük değildir ve tembelleştirme yapısal değişiklik ister. `css/v51-hud21.css` (23 379 B, gzip 5 250) tüm kuralları `html.h21` kapsamlıdır, yedek HUD için kalır.
+- Paketli yayın (`index.html`, `pk-*`) bu ekte yeniden üretilmedi; ölçüm paketsizdir. B4 resmî ölçümü (sıkıştırmalı soğuk 25,26 sn / sıcak 6,93 sn) bu ekle yenilenmedi.

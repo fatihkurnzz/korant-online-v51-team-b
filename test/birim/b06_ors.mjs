@@ -63,4 +63,26 @@ tamam('Örs sekmeleri: Güçlendir, Su Ver, Taş Üret, Bakım sayfaları pencer
   tamam(`önizleme = gerçek (anvil.reforge dispatch, ${ornek.length} eşya, ${kapsam} stat)`, () => assert(kapsam > 30));
   tamam(`olumsuz denetim: dirençlerde gerçek düşüş var (${gizliDusus} stat) — eski önizleme isCoef süzgeciyle bunları gizliyordu`, () => assert(gizliDusus > 0));
 }
+{ // ECON-08: bir taş her yerde tek adla anılır (Meydan Marketi'ndeki İnce taş eskiden "Usta İşi Bileği Taşı" diye satılıyordu)
+  const taslar = [];
+  const gez = (v, yol, gorulen = new Set()) => {
+    if (!v || typeof v !== 'object' || gorulen.has(v)) return; gorulen.add(v);
+    if (typeof v.name === 'string' && v.give?.t === 'stone' && Number.isInteger(v.give.g)) taslar.push({ yol, name: v.name, g: v.give.g });
+    for (const [k, x] of Object.entries(v)) gez(x, `${yol}.${k}`, gorulen);
+  };
+  for (const m of ['content', 'clan', 'karaborsa', 'nobet', 'sinks', 'daily']) {
+    let M; try { M = await al(m); } catch { continue; }
+    for (const [k, v] of Object.entries(M)) gez(v, `${m}.${k}`);
+  }
+  const ad = (t) => t.name.replace(/^\d+ /, '');
+  const yanlis = taslar.filter(t => ad(t) !== I.STONES[t.g].name);
+  tamam(`taş adları: taş veren ${taslar.length} ödül/dükkân kaydı taşın asıl adını (Kaba/İnce/Usta Bileği Taşı) kullanır`, () => {
+    assert(taslar.length >= 5 && taslar.some(t => t.yol.startsWith('content.ARENA_SHOP')), 'taş kayıtları bulunamadı');
+    assert.deepEqual(yanlis, []);
+  });
+  tamam('olumsuz denetim: Meydan Marketi İnce taşına eski "Usta İşi" adı verilirse denetim yakalar', () => {
+    const t = taslar.find(t => t.yol.startsWith('content.ARENA_SHOP') && t.g === 1);
+    assert(t && ad({ ...t, name: 'Usta İşi Bileği Taşı' }) !== I.STONES[t.g].name);
+  });
+}
 console.log(`b06_ors: ${n} denetim GEÇTİ`);
