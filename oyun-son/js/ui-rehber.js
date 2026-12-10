@@ -5,7 +5,7 @@ import { NUFUS, NUFUS_LINE } from '../shared/nufus.js'; // nüfus dengesi maddes
 import { ACT, cur, redraw, closeWin, locked, toast, closeModal } from './ui-core.js';
 import { svg } from './icons.js';
 import { GAME, FACTIONS, FACTION_BONUS, CAPITALS, CLASSES, CLASS_KEYS, STATS, STAT_POINTS_PER_LEVEL, SKILL_POINTS_FROM_LEVEL, SKILL_POINTS_PER_LEVEL, TREE_NODES, TREE_MAX, TREES,
-  xpNeed, ENERGY, BAG_LIMIT, RESET_COST, STATUS, TURN_CAP, UNLOCK, QUESTS, QUEST_ALL, SHOP, ARENA, ARENA_SHOP, LEAGUES, HALL, MINE, WHEEL, SHARDS, CLAN, PREMIUM, CHAT, WAR_BONUS, bonusLines } from '../shared/content.js';
+  xpNeed, ENERGY, BAG_LIMIT, RESET_COST, STATUS, TURN_CAP, UNLOCK, QUESTS, QUEST_ALL, HIZLI_AV_JETON, SHOP, ARENA, ARENA_SHOP, LEAGUES, HALL, MINE, WHEEL, SHARDS, CLAN, PREMIUM, CHAT, WAR_BONUS, bonusLines } from '../shared/content.js';
 import { SLOTS, GRADES, TIERS, MAX_PLUS, SAFE_PLUS, UP_CHANCE, UP_STONES, maxPlusOf, KO_JEWEL_IDS, PLUS_MULT, EMBER_MULT, FOG_UP, STONES, REFORGE, SUBS, SUB_N, SUB_UP, COEF, IL, ARMOR_SETS, SET_PIECES,
   WEAPONS, WEAPON_NAMES, JEWELS, JEWEL_NAMES, setBonus, fmtSetFx, fmtPct, upFee } from '../shared/items.js';
 import { HISAR } from '../shared/content.js';
@@ -16,7 +16,8 @@ import { WEEKLY, WEEKLY_ALL, MONTHLY, MONTHLY_ALL } from '../shared/meta.js';
 import { CLAN_LEVELS, CLAN_XP, NISAN, CLAN_QUESTS, CLAN_SHOP, HUNT_DIFF, RANKS as CLAN_RANKS, SUCCESSION_DAYS, CLAN_DONATE } from '../shared/clan.js';
 import { SEASON, STAGE_TIERS, DUNGEON_MODS, MATCH, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
 import { FEUD_MAX } from '../shared/modes.js';
-import { BASKIN } from '../shared/baskin.js'; // Dünya Baskını maddesi
+import { BASKIN, ofkeMetni } from '../shared/baskin.js'; // Dünya Baskını maddesi
+import { KESIF, KESIF_KEYS, HAV } from '../shared/kesif.js'; // Keşif ve Hızlı Av maddesi (NI-3 V7): süre, ağırlık, bekleme ve haklar kuraldan okunur
 import { KINGDOM, GRANT, DECREE, TERR } from '../shared/realm.js';
 import { ZONES, MOBS } from '../shared/zones.js';
 import { GLOW_LEVELS } from './fx-table.js';
@@ -35,6 +36,12 @@ const pct = v => `%${Math.round(v * 1000) / 10}`.replace('.', ',');
 const tbl = (head, rows) => `<div class="rh-tw"><table class="rh-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const give = g => (g.t === 'energy' ? `${g.n} enerji` : g.t === 'yakut' ? `${g.n} Yakut` : g.t === 'akce' ? `${tr(g.n)} akçe` : g.t === 'san' ? `${tr(g.n)} Şan` : g.t === 'charm' ? `${g.n} Uğur Muskası` : g.t === 'seal' ? `${g.n} Mühür Taşı` : g.t === 'berat' ? `${g.n} Yoldaş Beratı` : g.t === 'stone' ? `${g.n} ${STONES[g.g].name}` : '?');
 const stoneNames = STONES.map(s => s.name).join(', ');
+// Keşif süreleri (kesif.js KESIF.durs): ad süreden üretilir; saatlik verim = süre ağırlığı (w), toplam = süre × w (en kısa keşfe göre kat).
+const KS_DAK = 60000, KS_SAAT = 3600000;
+const ksAd = ms => (ms % KS_SAAT ? `${Math.round(ms / KS_DAK)} dakika` : `${ms / KS_SAAT} saat`);
+const KS = KESIF_KEYS.map(k => ({ k, ...KESIF.durs[k] })).sort((a, b) => a.ms - b.ms);
+const KS_KISA_VERIMLI = KS.every((d, i) => !i || d.w < KS[i - 1].w), KS_TOPLAM_ARTAR = KS.every((d, i) => !i || d.ms * d.w > KS[i - 1].ms * KS[i - 1].w); // cümleler yalnız kural böyleyse yazılır
+const KS_PREM = KS.filter(d => d.prem), HAV_DK = dec(Math.round(HAV.cdMs / 6000) / 10);
 
 // Her bölüm: id, icon, title, intro, items (madde ya da hazır HTML blok), tip, go { act, label, key (UNLOCK anahtarı) }
 // Madde '#' ile başlıyorsa ara başlık, '<' ile başlıyorsa hazır HTML, değilse madde işaretli satırdır.
@@ -177,7 +184,7 @@ export const SECTIONS = [
   { id: 'gorev', icon: 'quest', title: 'Görevler', go: { act: 'quests', label: 'Görevler' },
     intro: 'Dört görev türü vardır: ana görevler (hikâye), günlük, haftalık ve aylık. Sayaçlar aynı olaylardan beslenir.',
     items: () => ['# Ana görevler', 'Ana görev ağacı seni oyunun sistemleriyle sırayla tanıştırır ve ödüller verir. Adımlar oyun geliştikçe genişler.',
-      '# Günlük (sunucu saatiyle 00:00’da yenilenir)', tbl(['Görev', 'Ödül'], [...QUESTS.map(q => [q.name, give(q.reward)]), [`Altısı da bitince`, give(QUEST_ALL)]]),
+      '# Günlük (sunucu saatiyle 00:00’da yenilenir)', tbl(['Görev', 'Ödül'], [...QUESTS.map(q => [q.name, give(q.reward)]), [`Altısı da bitince`, `${give(QUEST_ALL)}, ${HIZLI_AV_JETON.n}× Hızlı Av Tokeni`]]),
       '# Haftalık (pazartesi 00:00)', tbl(['Görev', 'Ödül'], [...WEEKLY.map(q => [q.name, give(q.reward)]), ['Hepsi bitince', WEEKLY_ALL.map(give).join(', ')]]),
       '# Aylık (ayın 1’i)', tbl(['Görev', 'Ödül'], [...MONTHLY.map(q => [q.name, give(q.reward)]), ['Hepsi bitince', MONTHLY_ALL.map(give).join(', ')]])],
     tip: 'Ödüller görev tamamlanınca kendiliğinden gelmez; Görevler ekranında “Al”a dokun.' },
@@ -233,10 +240,29 @@ export const SECTIONS = [
         ['Hisar Kuşatması', UNLOCK.siege, 'Klan gerekir; haftada 3 hak'],
         ['Dünya Baskını', BASKIN.lvl, `Cumartesi ve pazar; günde ${BASKIN.tries} hak; iki ırk ortak havuz`]]),
       '# Dünya Baskını', `Hafta sonu (cumartesi 00:00 – pazar 23:59, sunucu saati) Küllerin Tarikatı’nın ${MOBS[BASKIN.boss].name} Boss’u gelir. ${Object.values(FACTIONS).map(f => f.name).join(' ve ')} aynı havuza hasar yazar; havuz %${BASKIN.bars.join(' / %')} barajlarını geçtikçe kademe açılır. Hafta sonu bitince en az bir kez saldırmış herkes, iki ırktan da, açılan kademelerin ödülünü postayla alır. Hedef sunucunun etkin nüfusuna göre ölçeklenir; savaş ${BASKIN.turns} tur sürer, kazanma/kaybetme yoktur.`,
+      ...(BASKIN.ofke ? [ofkeMetni(MOBS[BASKIN.boss].name)] : []), // Kül Öfkesi (D-1/S1): metin ve sayılar shared/baskin.js'ten
       `Köz: savaştaki katkın (hasar, cana yazılan şifa, emilen kalkan, önlenen hasar, düşmana kaybettirilen hamle) Köz payı biriktirir; her 1,00 pay 1 Tav Közü olur. ${KZ2 ? `Baraj ödüllerinde de Tav Közü vardır: ${KZ2[0][0]}. kademede ${KZ2[0][1]}, ${KZ2[1][0]}. kademede ${KZ2[1][1]}.` : 'Baraj ödüllerinde de Tav Közü vardır.'}`,
       '# Haftalık düzen', 'Her hafta Avcı Seferi, Yeraltı Ocağı, Gök Yarığı ve Mühürlü Oda’nın yaratıklarına sıradaki düzen uygulanır:',
       tbl(['Düzen', 'Yaratıklara etkisi'], DUNGEON_MODS.map(m => [m.name, [m.mob.hp && `can ×${m.mob.hp}`, m.mob.atk && `saldırı ×${m.mob.atk}`, m.mob.def && `savunma ×${m.mob.def}`, m.mob.spd && `hız +${m.mob.spd}`, m.mob.crit && `kritik +%${m.mob.crit * 100}`, m.mob.res && 'direnç', m.mob.weak && 'yeni zayıflık'].filter(Boolean).join(', ')]))],
     tip: 'Enerji ve haklar boşa gitmesin: günlük hakları sıfırlanmadan önce kullan.' },
+
+  { id: 'kesif', icon: 'gate', title: 'Keşif ve Hızlı Av', go: { act: 'kesif', label: 'Keşif' },
+    intro: 'Keşif, sen oyunda değilken karakterinin deneyim ve akçe toplamasını sağlar. Hızlı Av, kazanacağın kesin olan sefer savaşını tek dokunuşla sonuçlandırır.',
+    items: () => ['# Keşif',
+      'Ana ekrandaki Avantajlar kutusundan Keşif’i açar, bir süre seçer ve keşfe çıkarsın. Süre dolunca ödülü Keşif ekranından alırsın: yalnız deneyim ve akçe verir, eşya düşmez, enerji harcanmaz.',
+      tbl(['Süre', 'Saatlik verim', 'Toplam ödül', 'Koşul'], KS.map(d => [ksAd(d.ms), `×${dec(d.w)}`, `×${dec(Math.round(d.ms * d.w / (KS[0].ms * KS[0].w) * 10) / 10)}`, d.prem ? 'Yalnız Premium' : '–'])),
+      ...(KS_KISA_VERIMLI ? [KS_TOPLAM_ARTAR ? 'Kısa keşfin saatlik verimi daha yüksektir; toplam ödül ise süre uzadıkça artar. Oyuna sık giren, kısa keşifleri art arda yapan daha çok kazanır.' : 'Kısa keşfin saatlik verimi daha yüksektir. Oyuna sık giren, kısa keşifleri art arda yapan daha çok kazanır.'] : []),
+      'Erken dönersen hiç ödül alamazsın.',
+      'Keşif sürerken hiçbir savaşa giremezsin; süre dolunca kilit kendiliğinden kalkar.',
+      `Premium üyelikte keşif ödülü ${KESIF.premMult}× olur; çarpan keşfe çıktığın andaki üyeliğe göre sabitlenir.`,
+      ...KS_PREM.map(d => `${ksAd(d.ms)} süreli keşif yalnız Premium üyelere açıktır.`),
+      '# Hızlı Av',
+      'Hızlı Av yalnız son açtığın olağan aşamada ve güvenilir zafer sağlanabiliyorsa kullanılır. Enerji, ödül, yıldız ve görev sayaçları olağan savaşla aynıdır; av kaybedilirse enerji geri gelmez.',
+      `Başarılı bir Hızlı Av’dan sonra sefer savaşı ve Hızlı Av ${HAV_DK} dakika ortak bekler. Kaybedilen av bekleme başlatmaz.`,
+      `Beklemeyi 1 Hızlı Av Tokeni kaldırır. Token yalnız günlük görevlerin toplu ödülüyle gelir (her ödülde ${HIZLI_AV_JETON.n}); en çok ${HIZLI_AV_JETON.tavan} token birikir, tavandayken yenisi verilmez. Token takas edilemez ve satılmaz.`,
+      `Premium üyeler beklemeyi günde ${HAV.premFree} kez ücretsiz kaldırır; kullanılmayan hak ertesi güne birikmez.`,
+      'Bekleme yokken token ya da Premium hakkı harcanmaz.'],
+    tip: 'Günlük görevlerin hepsini bitirip toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.' },
 
   { id: 'otag', icon: 'crown', title: 'Otağ, Başbuğ ve Bölge', go: { act: 'otagMenu', label: 'Otağ' },
     intro: `${KINGDOM.court}, ırkının yönetim yeridir. Her ırkın bir ${KINGDOM.title}’ı vardır; ${KINGDOM.treasury}’ni o yönetir.`,

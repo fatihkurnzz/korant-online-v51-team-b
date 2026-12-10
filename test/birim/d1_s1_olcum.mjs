@@ -6,9 +6,13 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { yukle, oyuncu, HAFTASONU } from '../pve/ortak.mjs';
 import { ofkeUygula, ofkeGeriAl } from '../../tools/kabul/d1/ofke_onyukle.mjs';
+import { kulUygula } from '../../tools/kabul/d1/kul_onyukle.mjs';
 
 const kok = resolve(process.argv[2] || 'oyun-son');
 const M = await yukle(kok);
+// Bu dosya İLK denemenin ölçüm sarmalayıcısını (salt enrageTurn) sınar; ürünün seçili Kül Öfkesi (üçüncü deneme, BASKIN.ofke;
+// test/birim/d1_s1_kul_ofke.mjs) bu süreçte kapatılır ki sarmalayıcının "kurulumda enrageTurn yok" varsayımı geçerli kalsın.
+await kulUygula(kok, 'kapali');
 let n = 0;
 const tamam = async (ad, f) => { await f(); n++; console.log('GECTI', ad); };
 
@@ -27,7 +31,7 @@ function savas(L, gear, path, seed) {
 
 const DURUM = [[65, 'rare5', 'agu'], [30, 'standard4', 'sur'], [50, 'rare7', 'otaci']];
 const once = [];
-await tamam('ürün: baskın kurulumunda öfke yok (enrageTurn 0); S1 kaynakta uygulanmadı', () => {
+await tamam('Kül Öfkesi kapalıyken baskın kurulumunda öfke yok (enrageTurn 0); salt enrageTurn (ilk deneme) kaynakta yok', () => {
   for (const [L, g, path] of DURUM) {
     const x = savas(L, g, path, 777001 + L);
     assert.equal(x.s.enrageTurn, 0);

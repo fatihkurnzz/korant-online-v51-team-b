@@ -4,15 +4,17 @@
 // hayatta kalma ölçüleri yazar: ölüm turu (toplam tur sayacı), en büyük tek boss vuruşu / kahraman azami canı, tam candan tek
 // vuruşla ölüm, ulaşılan en yüksek öfke.
 //   node tools/kabul/d1/s1_olc.mjs <oyun-son> <çıktı.jsonl>
-//   ortam: KIP (gear | zayif), N, OFF, LEVELS, GEAR (gear kipi), PATHS, ENRAGE (verilirse baskın kurulumuna yalnız bu süreçte
+//   ortam: S1K (kul_onyukle.mjs: kapali | from,full,turn,step,cap,hit; yalnız bu süreçte BASKIN.ofke), KIP (gear | zayif), N, OFF, LEVELS, GEAR (gear kipi), PATHS, ENRAGE (verilirse baskın kurulumuna yalnız bu süreçte
 //          enrageTurn eklenir — ofke_onyukle.mjs; ürün kaynağı değişmez), Q (zayıf kip botPlayer kalitesi, varsayılan 0.3)
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { yukle, oyuncu, PATHS8, HAFTASONU, arg, list } from '../../../test/pve/ortak.mjs';
 import { ofkeUygula } from './ofke_onyukle.mjs';
+import { kulUygula } from './kul_onyukle.mjs';
 
 const [root, outPath] = process.argv.slice(2);
 if (!root || !outPath) { console.error('kullanım: s1_olc.mjs <oyun-son> <çıktı.jsonl>'); process.exit(2); }
 const M = await yukle(root);
+const KUL = await kulUygula(root, process.env.S1K); // üçüncü deneme (Kül Öfkesi): S1K verilmezse kaynaktaki BASKIN.ofke
 const E = process.env.ENRAGE !== undefined && process.env.ENRAGE !== '' ? await ofkeUygula(root, Number(process.env.ENRAGE)) : 0;
 const kip = arg('KIP', 'gear');
 const N = +arg('N', 32), OFF = +arg('OFF', 7700000), paths = list('PATHS', PATHS8.join(','));
@@ -72,11 +74,11 @@ for (const L of levels) for (const gear of gears) for (const path of paths) {
     const res = M.apply(p, { type: 'battle.finish', id: b.id, actions: r.actions }, { now: HAFTASONU, rand: M.rng((seed + 1) >>> 0), dev: false });
     if (p.battle) throw Error('savaş kapanmadı');
     const kt = res.katki || null, sum = r.summary;
-    lines.push(JSON.stringify({ L, gear, path, k, enrageTurn: s.enrageTurn || 0, bd: +sum.bossDamage.toFixed(5), old: sum.bossDamage >= 0.5 ? 1 : 0, turns: sum.turns, deaths: sum.deaths,
+    lines.push(JSON.stringify({ L, gear, path, k, enrageTurn: s.enrageTurn || 0, ...(s.waves[0][0].ofke ? { kul: s.waves[0][0].ofke } : {}), bd: +sum.bossDamage.toFixed(5), old: sum.bossDamage >= 0.5 ? 1 : 0, turns: sum.turns, deaths: sum.deaths,
       ...hk,
       ...(kt ? { D: kt.D, H: kt.H, A: kt.A, M: kt.M, C: kt.C, Cn: kt.Cn, acts: kt.acts, eff: kt.eff, bHp: kt.bHp, ok: kt.ok ? 1 : 0, why: kt.why, sc: kt.sc, pay: kt.pay, ...(kt.payUnits === undefined ? {} : { payUnits: kt.payUnits }) } : {}) }));
     n++;
   }
   if (lines.length) appendFileSync(outPath, lines.join('\n') + '\n');
 }
-console.error(`s1_olc: ${n} savaş, ${Math.round((Date.now() - t0) / 1000)} sn, enrageTurn=${E}`);
+console.error(`s1_olc: ${n} savaş, ${Math.round((Date.now() - t0) / 1000)} sn, enrageTurn=${E}, kul=${JSON.stringify(KUL)}`);

@@ -41,3 +41,16 @@ cat docs/B_KOORDINASYON/kanit_fable/v51k/b2/h1/ham.tar.gz.part0* | tar -xzf - -C
 python3 -I tools/kabul/d1/h1_s1.py <h1kosu> <tmp>/n8 --n 8 --jobs 1                                # 1024 yörünge, ≈33 dk
 ```
 Dosyalar: `ni3_denetim.json`, `k4_ozet.json`, `k4_guncel_{gear,zayif}.jsonl.gz`, `k3_h1_n8_ozet.json`, `k3_h1_n8_baskin.tar.gz`.
+
+## Ek (10.12.2026) — NI-3'ün 3 açığı ve 1 bilgi kalemi kapatıldı (geliştirici denetimi; bağımsız kabul DEĞİL)
+`ni3_denetim_2026-12-10.json`: **21 denetim: 21 KAPALI, 0 AÇIK, 0 BİLGİ.** Aynı araç HEAD (`c5cd3ee`) kaynaklarında 17 KAPALI / 3 AÇIK / 1 BİLGİ verir (araç yalnız geçmeye ayarlanmadı).
+- **8** `shared/clan.js` Muska: "Örste +6 ve üstünde seviye kaybını önler" (Kervan'daki metinle aynı; EN anahtarı `en-content.js`'te zaten vardı: "Prevents level loss at the Anvil from +6 up").
+- **V6** jeton kaynağı: `content.js HIZLI_AV_JETON` + `daily.js quest.bonus` (ayrıntı `../hizli_av/SONUC.md` eki).
+- **V7** Rehber'e "Keşif ve Hızlı Av" bölümü (`js/ui-rehber.js`, 24. bölüm): süre tablosu, saatlik verim ve toplam ödül katları `KESIF.durs`'tan; Premium çarpanı `KESIF.premMult`;
+  bekleme `HAV.cdMs`; Premium hakkı `HAV.premFree`; token adedi/tavanı `HIZLI_AV_JETON`'dan canlı okunur. "Kısa keşfin saatlik verimi daha yüksektir" cümlesi yalnız ağırlıklar
+  gerçekten süreyle azalıyorsa yazılır. TR + EN (`en-ui.js`).
+- **10** `shared/items.js` yorumu düzeltildi (KO takıları +2, Trol Kralı küpeleri +5).
+Araç değişikliği (`tools/kabul/ni3_denetim.mjs`): 8 → EN anahtarını da arar; V6 → sabit dosya listesi yerine bütün `shared/` taranır + sabit, önizleme, Rehber ve EN aranır;
+V7 → iki sözcük yerine bölümün varlığı, kuraldan okuma, altı konu, elle yazılmış süre/hak sayısı olmaması ve EN aranır. Denetim yine statiktir.
+Tarayıcı (gerçek Chromium, 880×406, TR + EN): Rehber bölümü ve token metinleri ekranda doğrulandı → `../hizli_av/ekran/`.
+Elle yazılmış kalanlar (kuralla tutarlı): Rehber'de "Beklemeyi 1 Hızlı Av Tokeni kaldırır" (bedel 1, kesifops.js'te de sabit); önceki listedeki KOZ_KURAL, "Günde 3 hak.", "Premium 2×", `DUR_AD`.

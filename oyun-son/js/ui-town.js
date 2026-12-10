@@ -26,7 +26,7 @@ import { mineScene, p23MineCollect, p23MineFly } from './ui-sahne.js';
 import { icmMaden } from './ic-mekan.js';
 import { questBoard } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri // Örs'ün "Bas" sayfası ve Ansiklopedi orada
 import { bakimPage, taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js'; // Örs'ün "Bakım" sayfası, pazarın dilimli vergi metni
-import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, IDLE, QUESTS, QUEST_ALL, SHOP, HALL, WHEEL, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
+import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, IDLE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
 import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
@@ -520,12 +520,14 @@ ACT.premBuy = d => {
 // ---------- Görevler ----------
 // Gece yarısına kalan süre (görev panosunun başlığında)
 const toMidnight = () => { const at = now(); const s = Math.max(0, Math.floor((nextDayAt(at) - at) / 1000)); return `${Math.floor(s / 3600)} sa ${Math.floor(s / 60) % 60} dk sonra yenilenir`; };
+// Toplu ödüldeki Hızlı Av tokeni (kural: content.js HIZLI_AV_JETON; tek kaynak budur). Tavandaysa token verilmeyeceği ödül alınmadan yazılır.
+const avTokChip = () => `<span class="chip rw qb2-tok" title="Hızlı Av beklemesini kaldırır">+${HIZLI_AV_JETON.n} Hızlı Av Tokeni</span>${!S.daily.qdone.all && havTokGain(S) < HIZLI_AV_JETON.n ? `<small class="mut qb2-tokn">Token tavanda (${S.avTok || 0}/${HIZLI_AV_JETON.tavan}): verilmez</small>` : ''}`;
 export const dailyQuestsHtml = () => {
   const gift = `<div class="qb2-card gift ${S.daily.gift ? 'done' : 'ready'}"><div class="qb2-top">${med('gift', 'gold')}<span class="qb2-day">Bugün</span></div>
     <b class="qb2-name">Günlük giriş ödülü</b><div class="qb2-rw"><small>Ödül</small><span class="chips"><span class="chip rw">${ri('akce')}${fmt(RULES.gift.akce(S.lvl))}</span><span class="chip rw">${ri('energy')}${RULES.gift.energy}</span><span class="chip rw">${ri('gem')}${RULES.gift.yakut}</span></span></div>
     <div class="qb2-act">${S.daily.gift ? '<span class="qb2-got">Alındı</span>' : '<button class="btn green" data-a="gift">Ödülü al</button>'}</div>${S.daily.gift ? '<i class="qb2-stamp">TAMAM</i>' : '<i class="qb2-burst"></i>'}</div>`;
   return questBoard({ list: QUESTS, prog: q => questProgress(S, q), done: id => !!S.daily.qdone[id], claim: 'questClaim', go: 'questGo', icon: q => QUEST_ICON[q.id] || 'quest',
-    exempt: q => periodExempt(S, 'daily', q), allDone: periodBonusReady(S, 'daily'), allGot: !!S.daily.qdone.all, bonusAct: 'questBonus', bonus: [QUEST_ALL], bonusName: 'Bu dönem gerekli görevleri bitir', timer: toMidnight(), extra: gift });
+    exempt: q => periodExempt(S, 'daily', q), allDone: periodBonusReady(S, 'daily'), allGot: !!S.daily.qdone.all, bonusAct: 'questBonus', bonus: [QUEST_ALL], bonusEk: avTokChip(), bonusName: 'Bu dönem gerekli görevleri bitir', timer: toMidnight(), extra: gift });
 };
 ACT.quests = () => openWin({ title: 'Günlük Görevler', render: dailyQuestsHtml }); // ui-kalicilik.js bunu sekmeli (Günlük / Haftalık) pencereyle değiştirir
 // Görev satırının ikonu (görev kimliğine göre)
@@ -548,6 +550,11 @@ const QUEST_GO = {
 ACT.questGo = d => QUEST_GO[d.id]?.();
 ACT.gift = async () => { const r = await doAct('daily.gift'); if (r) lootToast(r.loot); };
 ACT.questClaim = async d => { const r = await doAct('quest.claim', { id: d.id }); if (r) lootToast(r.loot); };
-ACT.questBonus = async () => { const r = await doAct('quest.bonus'); if (r) lootToast(r.loot); };
+// Toplu ödül: Hızlı Av tokeni aynı bildirimde yazılır ("+ 15 Yakut, 1× Hızlı Av Tokeni"); tavandaysa ödülün ardından ayrıca söylenir.
+ACT.questBonus = async () => {
+  const r = await doAct('quest.bonus'); if (!r) return;
+  toast('+ ' + [...(r.loot || []).map(dropText), ...(r.avTok ? [`${r.avTok}× Hızlı Av Tokeni`] : [])].join(', '));
+  if (r.avTokCap) setTimeout(() => toast(`Hızlı Av Tokeni tavanda (${HIZLI_AV_JETON.tavan}): yenisi verilmedi.`), 1700);
+};
 
 // ---------- Klan: Klan Karargâhı ekranı ui-klan.js'tedir · Ansiklopedi: ui-esya.js ----------

@@ -109,6 +109,23 @@ ok(toplam('k15') < toplam('k1') && toplam('k1') < toplam('k4') && toplam('k4') <
 ok(4 * toplam('k15') > toplam('k1') && 32 * toplam('k15') > toplam('k8'), 'sık dönüş (4 × 15 dk, 32 × 15 dk) uzun keşiften fazla verir');
 // etkin oyun her keşif süresinde, Premium 2× dahil, daha verimli
 for (const k of Object.keys(KESIF.durs)) ok(KESIF.durs[k].w * KESIF.share * KESIF.premMult < 1, `etkin oyun daha verimli: ${k} Premium oranı < 1`);
+for (const k of Object.keys(KESIF.durs)) ok(KESIF.durs[k].w * KESIF.xpShare * KESIF.premMult < 1, `etkin oyun daha verimli (deneyim payı): ${k} Premium oranı < 1`);
+// ayrı paylar (entegratör kararı 10.12.2026): akçe = share, deneyim = xpShare; biri değişince öbürü değişmez
+ok(KESIF.share === 0.25, 'akçe payı 0,25');
+ok(Number.isFinite(KESIF.xpShare) && KESIF.xpShare >= 0.02 && KESIF.xpShare <= KESIF.share, 'deneyim payı tanımlı: 0,02 ≤ xpShare ≤ share');
+{ const { repeatStageXp } = await load('modes'), { soloWaves } = await load('solo');
+  for (const k of Object.keys(KESIF.durs)) for (const m of [1, KESIF.premMult]) {
+    const r = kesifReward(p0, k, m), def = Z.stageDef(r.stage), kos = KESIF.durs[k].ms / C.ENERGY.regenMs * KESIF.durs[k].w / def.energy;
+    const akce1 = soloWaves(def.waves, 'stage').flat().reduce((a, x) => a + Z.mobAkce(x.lvl, x.rank) * (x.xr || 1), 0);
+    ok(Math.abs(r.xp - repeatStageXp(def) * kos * KESIF.xpShare * m) <= 0.5 + 1e-6, `deneyim xpShare ile hesaplanır: ${k} ×${m}`);
+    ok(Math.abs(r.akce - akce1 * kos * KESIF.share * m) <= 0.5 + 1e-6, `akçe share ile hesaplanır: ${k} ×${m}`);
+  }
+  const once = kesifReward(p0, 'k8', 1), xs = KESIF.xpShare, sh = KESIF.share;
+  KESIF.xpShare = xs * 2; const x2 = kesifReward(p0, 'k8', 1); KESIF.xpShare = xs;
+  ok(x2.akce === once.akce && x2.xp > once.xp, 'xpShare yalnız deneyimi değiştirir');
+  KESIF.share = sh * 2; const a2 = kesifReward(p0, 'k8', 1); KESIF.share = sh;
+  ok(a2.xp === once.xp && a2.akce > once.akce, 'share yalnız akçeyi değiştirir');
+  es(kesifReward(p0, 'k8', 1), once, 'paylar geri yüklendi'); }
 // etkin oyun daha verimli: 8 saatlik keşif < aynı sürede yenilenen enerjiyle oynanan olağan tekrar
 { const def = Z.stageDef(kesifReward(p0, 'k8', 1).stage); const { repeatStageXp } = await load('modes'); const aktif = repeatStageXp(def) * (8 * SA / C.ENERGY.regenMs) / def.energy; ok(kesifReward(p0, 'k8', 1).xp < aktif * 0.5, 'keşif deneyimi etkin oyunun yarısından az'); }
 

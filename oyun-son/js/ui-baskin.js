@@ -7,7 +7,7 @@ import { v15Url } from './p35-v15.js';
 import { FACTIONS } from '../shared/content.js';
 import { MOBS } from '../shared/zones.js';
 import { STONES } from '../shared/items.js';
-import { BASKIN, raidWindow } from '../shared/baskin.js';
+import { BASKIN, raidWindow, ofkeMetni } from '../shared/baskin.js';
 import { startBattle } from './ui-battle.js';
 
 const DAY = 86400000, HOUR = 3600000;
@@ -48,6 +48,7 @@ hooks.baskinCard = D => {
       <div class="bk-alt"><div class="bk-irk"><h4>Irk katkısı</h4>${raceShare(D)}</div><div class="bk-eylem"><div class="chips"><span class="chip">${W.open ? 'Açık' : 'Hafta sonu açılır'}</span><span class="chip">Bugün ${usedN}/${BASKIN.tries}</span>${D.me ? `<span class="chip">Katkın ${fmt(D.me.dmg)} · ${D.me.rank}.</span>` : ''}${lk ? `<span class="chip">Kilitli · Sv. ${BASKIN.lvl}</span>` : ''}</div>
       <div class="zbtns"><button class="btn red" data-a="baskinGo" ${can ? '' : 'disabled'}>Saldır</button></div></div></div>
       <details class="bk-info"><summary>Baskın ve Köz kuralları</summary><p class="mut">Hafta içi rakip olan ${both}, hafta sonu aynı düşmana karşı birleşir: iki ırkın hasarı tek havuzda toplanır. Baraj geçildikçe saldırmış herkes (iki ırk) kademe ödülünü pazartesi postayla alır.</p>
+      ${BASKIN.ofke ? `<p class="mut bk-ofke">${esc(ofkeMetni(bossName()))}</p>` : ''}
       <p class="mut bk-kural">${KOZ_KURAL}${S.kozp ? ` <b>Birikimin ${kozK(S.kozp)}/1,00.</b>` : ''}</p></details>
       ${D.top.length ? `<h4>Katkı sıralaması <span class="mut">(iki ırk birlikte)</span></h4><div class="board bk-board">${D.top.map((r, i) => `<div class="${r.me ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[r.faction]?.color || 'inherit'}">${esc(r.name)}</b><span>${fmt(r.dmg)}</span></div>`).join('')}${D.me && D.me.rank > D.top.length ? `<div class="me"><span>${D.me.rank}.</span><b style="color:${FACTIONS[S.faction]?.color || 'inherit'}">${esc(S.name)}</b><span>${fmt(D.me.dmg)}</span></div>` : ''}</div>` : '<p class="mut">Bu hafta henüz kimse saldırmadı.</p>'}
     </div></div>`;

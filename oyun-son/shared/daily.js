@@ -1,7 +1,7 @@
 import { recordCollection } from './collection.js';
 // Savaş dışı sistemler: Maden, Çırak (çevrimdışı kazanç), günlük görevler, Kervan, Şan Divanı, Kader Çarkı, su verme.
 import { blessDrops } from './nufus.js'; // nüfus Bereketi: görev ödülünün akçesi
-import { UNLOCK, MINE, IDLE, QUESTS, QUEST_ALL, SHOP, ARENA_SHOP, HALL, WHEEL, SHARDS, GAME, BAG_LIMIT, PREMIUM, CLASSES } from './content.js';
+import { UNLOCK, MINE, IDLE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, ARENA_SHOP, HALL, WHEEL, SHARDS, GAME, BAG_LIMIT, PREMIUM, CLASSES } from './content.js';
 import { MOBS } from './zones.js';
 import { itemBase, pickGear, tierForLevel, REFORGE, UNIQUES, G_UNIQUE, minPlus, KO_ARMOR, ARMOR_SLOTS, KO_JEWEL_IDS } from './items.js';
 import { REWARD_GRADE, wheelUniques } from './drops.js';
@@ -60,7 +60,10 @@ export const DAILY_HANDLERS = {
     p.daily.qdone.all = true;
     count(p, 'dailyBonus');
     fullDaily(p);
-    return { loot: grantAll(p, blessDrops(p, [QUEST_ALL]), { nt: 1 }) };
+    // Hızlı Av tokeni (content.js HIZLI_AV_JETON): yalnız bu ödülle gelir; tavandaysa verilmez (avTokCap), ödülün kalanı verilir.
+    const avTok = havTokGain(p);
+    if (avTok) p.avTok = (p.avTok || 0) + avTok;
+    return { loot: grantAll(p, blessDrops(p, [QUEST_ALL]), { nt: 1 }), avTok, avTokCap: avTok < HIZLI_AV_JETON.n, avTokNow: p.avTok || 0 };
   },
   'daily.gift'(p) {
     if (p.daily.gift) fail('claimed', 'Bugünkü giriş ödülü alındı.');

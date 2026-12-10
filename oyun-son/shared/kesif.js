@@ -5,11 +5,15 @@ const DK = 60000, SA = 60 * DK;
 export const KESIF = {
   // Süreler. w: süre ağırlığı = saatlik verim çarpanı. KULLANICI KARARI (10.12.2026): oyuna sık giren, daha çok çevrimiçi olan oyuncu
   // ödüllendirilir → kısa keşfin SAATLİK verimi daha yüksektir (15 dk > 1 sa > 4 sa > 8 sa > 24 sa). Toplam ödül süreyle yine artar.
-  // Etkin oyun her durumda daha verimli kalır: en yüksek oran 15 dk Premium = 1,6 × share × 2 = 0,8 < 1. Değerler ölçülmemiş ilk değerdir.
+  // Etkin oyun her durumda daha verimli kalır: en yüksek oran 15 dk Premium = 1,6 × pay × 2 < 1 (akçe: share, deneyim: xpShare).
   durs: { k15: { ms: 15 * DK, w: 1.6 }, k1: { ms: SA, w: 1.3 }, k4: { ms: 4 * SA, w: 1 }, k8: { ms: 8 * SA, w: 0.8 }, k24: { ms: 24 * SA, w: 0.6, prem: 1 } },
   // Verim: aynı sürede doğal enerji yenilenmesiyle oynanabilecek olağan aşama tekrarının bu kadarı (yalnız deneyim ve akçe;
-  // yeni ödül kaynağı, Köz ya da eşya yok). ÖLÇÜLMEMİŞ geliştirici değeri: canlı kabul sayılmaz (ekonomi ölçümüne girer).
+  // yeni ödül kaynağı, Köz ya da eşya yok). Akçe payı (share) ve deneyim payı (xpShare) AYRIDIR (entegratör kararı 10.12.2026):
+  // keşif enerji ve günlük sefer hakkı harcamadığı için deneyimi etkin oyunun ÜSTÜNE eklenir; xpShare, keşfi yoğun kullanan
+  // oyuncuda da onaylı Sv65 süre bandı (40/36/32/28 gün ±1) korunacak biçimde kalibre edilir
+  // (docs/B_KOORDINASYON/kanit_fable/v51k/kalan/kesif_pay/SONUC_2.md). Açık geliştirici ölçümü: canlı kabul sayılmaz.
   share: 0.25,
+  xpShare: 0.25,
   premMult: 2, // Premium 2×: başlangıç anındaki üyeliğe göre sabitlenir
   lockMsg: 'Şu an keşiftesin. Başka bir yerde savaşamazsın.',
 };

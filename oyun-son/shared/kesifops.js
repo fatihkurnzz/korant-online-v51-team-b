@@ -18,12 +18,12 @@ export function kesifStage(p) {
   for (const id in p.stages || {}) { if (!(p.stages[id] > 0)) continue; const d = stageDef(id); if (d && d.kind === 'mob' && d.energy > 0 && d.zone * 100 + d.n > best.zone * 100 + best.n) best = d; }
   return best;
 }
-// Ödül: süre × ağırlık × (doğal enerji yenilenmesi ÷ aşama enerjisi) × share kadar olağan tekrarın deneyimi ve akçesi.
+// Ödül: süre × ağırlık × (doğal enerji yenilenmesi ÷ aşama enerjisi) kadar olağan tekrarın akçesinin share, deneyiminin xpShare kadarı.
 export function kesifReward(p, dur, mult = 1) {
   const D = KESIF.durs[dur], def = kesifStage(p);
-  const runs = (D.ms / ENERGY.regenMs) * D.w / def.energy * KESIF.share;
+  const base = (D.ms / ENERGY.regenMs) * D.w / def.energy, runsA = base * KESIF.share, runsX = base * KESIF.xpShare;
   const akce = soloWaves(def.waves, 'stage').flat().reduce((a, k) => a + mobAkce(k.lvl, k.rank) * (k.xr || 1), 0);
-  return { stage: def.id, xp: Math.round(repeatStageXp(def) * runs * mult), akce: Math.round(akce * runs * mult) };
+  return { stage: def.id, xp: Math.round(repeatStageXp(def) * runsX * mult), akce: Math.round(akce * runsA * mult) };
 }
 const KESIF_OPS = {
   // Keşfe çık: tek etkin kayıt; ödül ve Premium çarpanı başlangıçta sabitlenir (sonradan üyelik/seviye değişse de aynı kalır).

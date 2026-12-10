@@ -14,7 +14,8 @@ const CHEST = (open) => `<svg viewBox="0 0 64 52" aria-hidden="true">
 const ring = (n, need) => { const p = Math.min(1, n / need); return `<div class="qb2-ring" style="--c:${p >= 1 ? '#7ed36a' : '#e7c75a'}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" stroke-dasharray="${(p * 100).toFixed(1)} 100"/></svg><b>${n}<small>/${need}</small></b></div>`; };
 
 // o: { list:[{id,name,need,reward}], prog(q), done(id), claim: işlem adı, go: işlem adı ya da null, icon(q), noGo(q),
-//      allDone, allGot, bonusAct, bonus: [ödül], bonusName, timer: metin, extra: listenin başına eklenecek kartlar (HTML) }
+//      allDone, allGot, bonusAct, bonus: [ödül], bonusEk: toplu ödül satırına eklenecek hazır HTML (ör. Hızlı Av tokeni), bonusName, timer: metin,
+//      extra: listenin başına eklenecek kartlar (HTML) }
 export function questBoard(o) {
   const required = o.list.filter(q => !o.exempt?.(q));
   const finished = required.filter(q => o.done(q.id)).length, total = required.length;
@@ -34,7 +35,7 @@ export function questBoard(o) {
       <div class="qb2-head"><b>${finished}/${total} görev</b><span class="mut">${o.timer}</span></div>
       <div class="qb2-path"><div class="qb2-fill" style="width:${(100 * finished) / (total + 0.4)}%"></div>${steps}</div>
       <button class="qb2-chest ${ready ? 'rdy' : ''} ${o.allGot ? 'got' : ''}" data-a="${o.bonusAct}" ${ready ? '' : 'disabled'} title="${esc(o.bonusName)}">${CHEST(o.allGot)}</button>
-      <div class="qb2-bonus"><small>${esc(o.bonusName)}</small>${o.bonus.map(lootChip).join(' ')}</div>
+      <div class="qb2-bonus"><small>${esc(o.bonusName)}</small>${o.bonus.map(lootChip).join(' ')}${o.bonusEk ? ` ${o.bonusEk}` : ''}</div>
     </div>
     <div class="qb2-grid">${o.extra || ''}${o.list.map(card).join('')}</div></div>`;
 }

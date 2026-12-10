@@ -6,11 +6,12 @@ import glob, json, os, sys
 from collections import defaultdict
 from statistics import mean
 kosu, h1, cikti = sys.argv[1:4]
-H1_ORT = {0: 39.7109375, 1: 37.3125, 2: 32.109375, 3: 28.4453125}   # b2/h1/analiz.json xp.gruplar (16×64, 256 yörünge/kademe)
+H1_ORT = {0: 39.7109375, 1: 36.5859375, 2: 32.109375, 3: 28.4453125}   # güncel H1 16×64 (Bronz XP 0,13; b2/xp_bronz/tam), 256 yörünge/kademe
 HEDEF = {0: 40, 1: 36, 2: 32, 3: 28}; TOL = 1
-R = defaultdict(dict); hata = []
+R = defaultdict(dict); hata = []; kural = set()
 for f in sorted(glob.glob(os.path.join(kosu, 'k_*.json'))):
     d = json.load(open(f)); assert len(d['rows']) == 1 and d['policyCap'] == 70, f
+    kural.add(json.dumps(d.get('kural'), sort_keys=True))
     r = d['rows'][0]; seed = d['seedOffset']; takas = int(os.path.basename(f).split('_')[4])
     led = r['ledger']; cxp = r['end']['cxp'] - r['begin']['cxp']; kx = led.get('kesif_claim', {}).get('cxp', 0); ka = led.get('kesif_claim', {}).get('akce', 0)
     brut = sum(max(0, v['akce']) for v in led.values())
@@ -20,7 +21,7 @@ for f in sorted(glob.glob(os.path.join(kosu, 'k_*.json'))):
     if r['first65'] is None: hata.append(('Sv65e ulaşmadı', f))
     R[(seed, r['path'], r['tier'], takas)][r['rota']] = {'first65': r['first65'], 'xp_pay': kx / cxp, 'akce_pay': ka / brut if brut else 0, 'kesif_xp': kx, 'kesif_akce': ka,
                                                         'kesif': r['kesif']['claim'], 'prem2': r['kesif']['prem2'], 'savas': r['fights'], 'bronz_gun': r['bronzeDays']}
-rotalar = ['aktif', 'k4x1', 'k4x4', 'k4k1k1']
+rotalar = ["aktif"] + sorted({r for v in R.values() for r in v} - {"aktif"})   # koşuda bulunan rotalar
 eksik = [k for k, v in R.items() if set(v) != set(rotalar)]
 # G2: aktif first65 == H1 16×64 ham kaydı
 g2 = {'karsilastirilan': 0, 'ayni': 0, 'farkli': []}
@@ -43,8 +44,9 @@ for rota in rotalar:
             'akce_pay_ort': mean(a['akce_pay'] for a, _ in s), 'akce_pay_min': min(a['akce_pay'] for a, _ in s), 'akce_pay_max': max(a['akce_pay'] for a, _ in s),
             'kesif_adet_ort': mean(a['kesif'] for a, _ in s), 'prem2_oran': mean((a['prem2'] / a['kesif']) if a['kesif'] else 0 for a, _ in s), 'savas_ort': mean(a['savas'] for a, _ in s)}
 O3 = {r: all(tablo[f'{r}/{k}']['bant_icinde'] for k in range(4) if f'{r}/{k}' in tablo) for r in rotalar}
-S = {'arac': 'tools/kabul/kesif/kesif_pay_ozet.py', 'sinif': 'açık geliştirici ölçümü — kabul kanıtı DEĞİL', 'yorunge': len(R), 'kosu_dosyasi': sum(len(v) for v in R.values()),
-     'eksik_rota': len(eksik), 'gecerlilik': {'G1_assert': 'her koşu rc=0 (defter = cüzdan, negatif bakiye yok)', 'G2_aktif_esittir_H1': g2, 'G3_hata': hata, 'gecerli': not hata and not eksik and g2['ayni'] == g2['karsilastirilan'] > 0},
+S = {'arac': 'tools/kabul/kesif/kesif_pay_ozet.py', 'kural': [json.loads(k) for k in sorted(kural)], 'sinif': 'açık geliştirici ölçümü — kabul kanıtı DEĞİL', 'yorunge': len(R), 'kosu_dosyasi': sum(len(v) for v in R.values()),
+     'eksik_rota': len(eksik), 'gecerlilik': {'G1_assert': 'her koşu rc=0 (defter = cüzdan, negatif bakiye yok)', 'G2_aktif_esittir_H1': g2, 'G3_hata': hata, 'gecerli': not hata and not eksik and len(kural) == 1 and g2['ayni'] == g2['karsilastirilan'] == len(R) > 0},
+     'akce_uyari_k15x16_pay_ustu_0_25': [k for k, v in tablo.items() if k.startswith('k15x16/') and v['akce_pay_ort'] > 0.25],
      'H1_kademe_ortalamalari': H1_ORT, 'tablo': tablo, 'O3_rota_bant_icinde': O3, 'O3_gecti': all(O3.values())}
 json.dump(S, open(cikti, 'w'), ensure_ascii=False, indent=1)
 print(json.dumps({k: S[k] for k in ('yorunge', 'kosu_dosyasi', 'eksik_rota', 'O3_rota_bant_icinde', 'O3_gecti')}, ensure_ascii=False)); print('gecerlilik', json.dumps(S['gecerlilik'], ensure_ascii=False)[:600])

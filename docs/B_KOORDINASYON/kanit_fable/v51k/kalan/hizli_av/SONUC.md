@@ -31,3 +31,34 @@ Paket depoda değildir; entegratör oturumunun çalışma alanındaki kopyadan o
 - (b) Kaynak tanımlanana dek jeton düğmesi/sayacı arayüzde gizlenir (kural ve kayıt alanı kalır; yalnız Premium hakkı görünür).
 - (c) Jeton özelliği kapsamdan çıkarılır (danışma kaydındaki Opus görüşü; ürün kararıdır).
 Karar gelene kadar gerçek davranış: Premium olmayan oyuncu 300 sn beklemeyi kaldıramaz; Premium oyuncu günde 3 kez kaldırır.
+
+## Ek (10.12.2026) — jeton kaynağı tanımlandı ve uygulandı (geliştirici uygulaması + geliştirici testi; bağımsız kabul DEĞİL)
+Karar (entegratör; kullanıcı talimatı "eksiği gider, ara onay isteme"): yukarıdaki (a) seçeneği. **Kaynak = günlük görevlerin toplu ödülü.**
+Bu, onaylı pakette yazılı bir kural değildir; açık kalan ürün kararını kapatan entegratör kararıdır ve öyle kaydedilir.
+
+| Kural | Değer | Yer |
+|---|---|---|
+| Sabit | `HIZLI_AV_JETON = { kaynak: 'gunluk_tum', n: 1, tavan: 5 }`, `havTokGain(p)` | `oyun-son/shared/content.js` (QUEST_ALL'ın altı) |
+| Veriliş | `quest.bonus` (günlük toplu ödül) alınırken +1 `p.avTok`; sonuçta `avTok`, `avTokCap`, `avTokNow` | `oyun-son/shared/daily.js` |
+| Tavan | 5; tavandaysa token verilmez, ödülün geri kalanı (15 Yakut) verilir ve ödül alınmış sayılır. Tavan üstü eski/elle kayıt kırpılmaz | aynı |
+| Başka kaynak / takas | yok: `shared/` içinde `avTok` yalnız content.js (kural), daily.js (kaynak), kesifops.js (harcama), state.js (varsayılan 0) dosyalarında geçer | test 6. bölüm |
+| Harcama | değişmedi (`quick.skip via:'tok'`, kesifops.js; bu görevde dokunulmadı) | — |
+
+Arayüz (TR + EN): Görevler › Günlük toplu ödül satırında "+1 Hızlı Av Tokeni" önizlemesi (tavandayken "Token tavanda (5/5): verilmez" notu);
+ödül bildirimi "+ 15 Yakut, 1× Hızlı Av Tokeni"; Rehber › Görevler tablosu ve yeni "Keşif ve Hızlı Av" bölümü kaynağı ve tavanı sabitten okur.
+`ui-kesif.js` değiştirilmedi: mevcut "Token: N" metinleri artık gerçek değeri gösterir (terim "Token" korundu; EN "Token").
+Yukarıdaki "Arayüzde yanıltıcı/boş kalan" 1–4 maddeleri bu ekle kapanır.
+
+Kanıt:
+- `test/birim/hizliav_jeton.mjs`: **40 denetim geçti** (rc=0): ödülle +1; görevler bitmeden/tek tek görev ödülünde token yok; ikinci talep `claimed`; 8 eşzamanlı
+  talepte tek token; ertesi gün yeniden (birikir); tavanın altında +1 → 5; tavanda 0 + ödülün kalanı; tavan üstü kayıt; uçtan uca
+  toplu ödül → Hızlı Av → 300 sn ortak bekleme → tokenle kaldırma → yeniden av; başka kaynak olmadığı (kaynak taraması).
+- `test/birim/kesif_hizliav.mjs` (dokunulmadı): 158 denetim geçti (bu çalışma ağacında, başka görevlinin süren değişiklikleriyle).
+- Gerçek Chromium (Playwright, `kaynak.html`, 880×406 dpr 2, Elentha, TR ve EN): `ekran/{tr,en}/*.png`, `ekran/{tr,en}/sonuc.json`. Akış: yeni karakter →
+  Rehber bölümü → Görevler önizleme → (yalnız günlük SAYAÇLAR yerel kayıtta hedefe getirildi: test fikstürü) → görev ödülleri ve toplu ödül arayüz düğmeleriyle
+  alındı → kayıt `avTok: 1` → Avantajlar paneli "Token: 1". JS/konsol/ağ hatası 0.
+
+Sınırlar: (1) Paketli yayın (`index.html` + `js/pk-*.js`) yeniden üretilmedi (`tools/paket/paketle.mjs` entegratörde); tarayıcı doğrulaması kaynak kipindedir.
+(2) Bekleme sırasında hazırlık ekranındaki "Kaldır · Token: N" düğmesi tarayıcıda tıklanarak denenmedi (kuralı birim testi kapsar). (3) Tokenin ekonomiye etkisi
+(günde en çok 1 bekleme kaldırma, 5 birikim) ölçülmedi; değerler ilk değerdir. (4) Düşük seviyede "gerekli görev" sayısı 6'dan azdır (mevcut dönem muafiyeti);
+toplu ödül ve token o durumda da gerekli görevler bitince verilir — mevcut `periodBonusReady` kuralı, değiştirilmedi.

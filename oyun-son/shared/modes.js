@@ -31,7 +31,7 @@ import { RULES } from './rules.js';
 import { AVCI_VERSION, avciRoute, avciPlan, avciFinalCaptain } from './avci.js';
 import { hisarOpen, hisarWin } from './hisar.js';
 import { HISAR } from './content.js';
-import { BASKIN, raidOpen } from './baskin.js';
+import { BASKIN, raidOpen, baskinOfke } from './baskin.js';
 import { kozCredit, kozPay } from './katki.js';
 import { NOBET, nobetLocked, minuteOf, nobetUnit } from './nobet.js';
 import { KESIF, kesifActive, havCd } from './kesif.js';
@@ -532,7 +532,10 @@ export const MODES = {
       if (p.lvl < BASKIN.lvl) fail('locked', `${BASKIN.lvl}. seviyede açılır.`);
       if (!raidOpen(env.now)) fail('closed', 'Dünya Baskını yalnızca cumartesi ve pazar açılır.');
       useDaily(p, 'baskin', BASKIN.tries, 'Bugünkü baskın hakkın bitti.');
-      return { ref: weekKey(env.now), waves: [[mobUnit(BASKIN.boss, p.lvl)]], turnCap: BASKIN.turns, title: `Dünya Baskını · ${MOBS[BASKIN.boss].name}`, env: 'castle', opts: { kz: 1 } }; // kz: katkı kaydı (katki.js; Köz)
+      // Kül Öfkesi (baskin.js baskinOfke; D-1/S1): yalnız açıkken ve bu seviyede etkinse boss birimine `ofke` ve kuruluma enrageTurn
+      // yazılır; kapalıyken kurulum eski hâliyle bayt eştir. Motor yalnız `ofke` taşıyan boss biriminde yeni yolu kullanır (battle.js hurt).
+      const O = baskinOfke(p.lvl), boss = mobUnit(BASKIN.boss, p.lvl);
+      return { ref: weekKey(env.now), waves: [[O ? { ...boss, ofke: { s: O.s, c: O.c, h: O.h } } : boss]], turnCap: BASKIN.turns, title: `Dünya Baskını · ${MOBS[BASKIN.boss].name}`, env: 'castle', opts: { kz: 1 }, ...(O ? { enrageTurn: O.e } : {}) }; // kz: katkı kaydı (katki.js; Köz)
     },
     settle(p, b, sum, env, kat) {
       const out = base(sum), hp = b.waves[0][0].maxHp;

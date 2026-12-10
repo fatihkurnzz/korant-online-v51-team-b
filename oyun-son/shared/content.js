@@ -174,6 +174,11 @@ export const QUESTS = [
   { id: 'collect', name: 'Maden kazancını topla', key: 'collect', need: 1, reward: { t: 'stone', g: 1, n: 1 } },
 ];
 export const QUEST_ALL = { t: 'yakut', n: 15 }; // altısı da bitince
+// Hızlı Av tokeni (p.avTok; kesifops.js 'quick.skip' harcar) — TEK kaynağı günlük görevlerin toplu ödülüdür (daily.js 'quest.bonus'):
+// ödül alınırken +n verilir, envanter tavanı (tavan) aşılmaz; tavandaysa token verilmez, ödülün geri kalanı verilir. Takas edilemez,
+// satılmaz, başka kaynağı yoktur (entegratör kararı 10.12.2026; kullanıcı "eksiği gider"). Arayüz ve Rehber bu sabitten okur.
+export const HIZLI_AV_JETON = { kaynak: 'gunluk_tum', n: 1, tavan: 5 };
+export const havTokGain = p => Math.max(0, Math.min(HIZLI_AV_JETON.n, HIZLI_AV_JETON.tavan - (p.avTok || 0)));
 
 // Kervan (premium dükkân): yakut karşılığı, günlük sınırlı
 export const SHOP = [

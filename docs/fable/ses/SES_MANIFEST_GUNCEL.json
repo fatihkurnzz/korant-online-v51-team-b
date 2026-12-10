@@ -1,0 +1,5109 @@
+{
+ "_aciklama": "Korant Online GÜNCEL ses manifesti: çalışma ağacındaki ses dosyaları + SES_MANIFEST.json kayıtlarından SHA eşleşmesi doğrulanarak taşınan ölçümler. ÖLÇÜM AKTARIMIDIR; dinleme kabulü, lisans değerlendirmesi ya da bağımsız kabul DEĞİLDİR. LUFS/tepe/dikiş değerleri yeniden ölçülmedi: kaynak manifestin ölçümüdür ve yalnız baytları aynı (SHA-256 eşit) dosyalara taşınmıştır. Yeniden üretim: python3 -I tools/ses/manifest_guncelle.py oyun-son docs/fable/ses/SES_MANIFEST.json <cikti> --tarih <tarih>",
+ "uretim": {
+  "tarih_utc": "2026-12-10",
+  "arac": "tools/ses/manifest_guncelle.py",
+  "kaynak_manifest": "docs/fable/ses/SES_MANIFEST.json",
+  "kaynak_manifest_sha256": "b0b85d40188896487364f8311e315e8cabf97af05c06936101273ee26317519a",
+  "kaynak_manifest_uretim": {
+   "tarih_utc": "2026-12-01T12:46:38Z",
+   "dal": "f3/g_ses",
+   "ust_kayit": "d4a1dc4",
+   "araclar": {
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "numpy": "2.5.3"
+   }
+  },
+  "kaynak_manifest_kayit": 94,
+  "yeniden_olcum": {
+   "arac": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+   "alanlar": [
+    "kodek",
+    "profil",
+    "ornekleme_hz",
+    "kanal",
+    "sure_sn",
+    "bit_hizi_bps",
+    "kap"
+   ]
+  }
+ },
+ "sayilar": {
+  "ses_dosyasi": 90,
+  "uzanti": {
+   ".ogg": 45,
+   ".m4a": 43,
+   ".mp3": 2
+  },
+  "tur": {
+   "eski_muzik": 4,
+   "muzik_v51": 36,
+   "npc_sprite": 4,
+   "ortam": 44,
+   "sfx_sprite": 2
+  },
+  "lisans_durumu_dosya_basina": {
+   "BELGELI": 46,
+   "KISMI": 40,
+   "LISANS_BELIRSIZ": 4
+  },
+  "olcumu_tasinan": 90,
+  "olcumu_tasinamayan": [],
+  "yeniden_olcum_farkli": [],
+  "kaldirilan": 4,
+  "ses_disi": 1
+ },
+ "dosyalar": [
+  {
+   "yol": "audio/intro.mp3",
+   "boyut": 1856097,
+   "sha256": "8750d50eba50b5a0f83a2689635bb93351b3262852e4a1770f912e8b90d9816e",
+   "kodek": "mp3",
+   "profil": null,
+   "ornekleme_hz": 44100,
+   "kanal": 2,
+   "sure_sn": 154.6449,
+   "bit_hizi_bps": 96018,
+   "kap": "mp3",
+   "etiketler": {
+    "encoder": "Lavc60.31"
+   },
+   "lufs": -14.2,
+   "lra": 6.6,
+   "tp_dbtp": -1.6,
+   "ornek_tepe_dbfs": -1.7,
+   "rms_dbfs": -16.7,
+   "cozulen_ornek": 7420726,
+   "cozulen_sure_sn": 154.5985,
+   "dikis_ham": {
+    "rms_fark_db": 88.36,
+    "sicrama": 0.0,
+    "yerel_p99": 0.0,
+    "sicrama_orani": null,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "tur": "eski_muzik",
+   "bagli_kimlikler": [
+    "eski_muzik:mus.intro"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "mp3",
+    "profil": null,
+    "ornekleme_hz": 44100,
+    "kanal": 2,
+    "sure_sn": 154.6449,
+    "bit_hizi_bps": 96018,
+    "kap": "mp3"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/intro.ogg",
+   "boyut": 1113116,
+   "sha256": "cbdad9132daae824a075cf78a378953496f279021defffddb8729b46b1f834f9",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 154.605,
+   "bit_hizi_bps": 57597,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -13.8,
+   "lra": 6.6,
+   "tp_dbtp": -1.2,
+   "ornek_tepe_dbfs": -1.19,
+   "rms_dbfs": -16.25,
+   "cozulen_ornek": 7420726,
+   "cozulen_sure_sn": 154.5985,
+   "dikis_ham": {
+    "rms_fark_db": 743.36,
+    "sicrama": 0.0,
+    "yerel_p99": 0.0,
+    "sicrama_orani": 0.0,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "tur": "eski_muzik",
+   "bagli_kimlikler": [
+    "eski_muzik:mus.intro"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 154.605,
+    "bit_hizi_bps": 57597,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/kizil-goz.mp3",
+   "boyut": 1261654,
+   "sha256": "cbec03c6eb185460e52bd28600e9f54d289c693e5457bdb978ec5365f1eb8c38",
+   "kodek": "mp3",
+   "profil": null,
+   "ornekleme_hz": 44100,
+   "kanal": 2,
+   "sure_sn": 157.649,
+   "bit_hizi_bps": 64023,
+   "kap": "mp3",
+   "etiketler": {
+    "title": "Under the Crimson Eye",
+    "album": "Chronicles of the Divided Realm",
+    "genre": "Cinematic Dark Folk",
+    "encoder": "Lavc60.31"
+   },
+   "lufs": -12.7,
+   "lra": 7.5,
+   "tp_dbtp": -0.5,
+   "ornek_tepe_dbfs": -0.48,
+   "rms_dbfs": -15.16,
+   "cozulen_ornek": 7564800,
+   "cozulen_sure_sn": 157.6,
+   "dikis_ham": {
+    "rms_fark_db": 53.7,
+    "sicrama": 0.0,
+    "yerel_p99": 0.0,
+    "sicrama_orani": 0.03,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "tur": "eski_muzik",
+   "bagli_kimlikler": [
+    "eski_muzik:mus.fragman"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "mp3",
+    "profil": null,
+    "ornekleme_hz": 44100,
+    "kanal": 2,
+    "sure_sn": 157.649,
+    "bit_hizi_bps": 64023,
+    "kap": "mp3"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/kizil-goz.ogg",
+   "boyut": 633159,
+   "sha256": "0dffb731d39e3efbf69e246e76b5c82e8cd4c1bab423f80233a09757a65e8d82",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 157.6065,
+   "bit_hizi_bps": 32138,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus",
+    "title": "Under the Crimson Eye",
+    "album": "Chronicles of the Divided Realm",
+    "genre": "Cinematic Dark Folk"
+   },
+   "lufs": -12.2,
+   "lra": 7.5,
+   "tp_dbtp": 1.0,
+   "ornek_tepe_dbfs": 0.92,
+   "rms_dbfs": -14.68,
+   "cozulen_ornek": 7564800,
+   "cozulen_sure_sn": 157.6,
+   "dikis_ham": {
+    "rms_fark_db": 9.95,
+    "sicrama": 1e-05,
+    "yerel_p99": 2e-05,
+    "sicrama_orani": 0.67,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "tur": "eski_muzik",
+   "bagli_kimlikler": [
+    "eski_muzik:mus.fragman"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 157.6065,
+    "bit_hizi_bps": 32138,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_acik_dunya_kesif.m4a",
+   "boyut": 391536,
+   "sha256": "44e9529bee912ab119045880222aa5251739ff91c9e55e0bfacaf613dbe1cc16",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 97884,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -25.7,
+   "lra": 1.7,
+   "tp_dbtp": -8.8,
+   "ornek_tepe_dbfs": -8.8,
+   "rms_dbfs": -22.15,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.92,
+    "sicrama": 0.02105,
+    "yerel_p99": 0.00973,
+    "sicrama_orani": 2.16,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_acik_dunya_kesif"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "44e9529bee912ab119045880222aa5251739ff91c9e55e0bfacaf613dbe1cc16",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 97884,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_acik_dunya_kesif.ogg",
+   "boyut": 285923,
+   "sha256": "18d6b0c51f0e70826e60a70b199e5269b7f34ff33e3335f57d24421e3fc949fd",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 71466,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -25.6,
+   "lra": 1.7,
+   "tp_dbtp": -9.9,
+   "ornek_tepe_dbfs": -9.85,
+   "rms_dbfs": -23.12,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.91,
+    "sicrama": 0.03619,
+    "yerel_p99": 0.00944,
+    "sicrama_orani": 3.83,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_acik_dunya_kesif"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "18d6b0c51f0e70826e60a70b199e5269b7f34ff33e3335f57d24421e3fc949fd",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 71466,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_ahir.m4a",
+   "boyut": 354107,
+   "sha256": "be8833a2b9e38f8a2c14a1248d9ffb10e6cd98994a2fe55dc027e2996b028511",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.7,
+   "bit_hizi_bps": 98705,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -27.6,
+   "lra": 1.5,
+   "tp_dbtp": -9.7,
+   "ornek_tepe_dbfs": -9.7,
+   "rms_dbfs": -23.23,
+   "cozulen_ornek": 1378304,
+   "cozulen_sure_sn": 28.7147,
+   "dikis_ham": {
+    "rms_fark_db": 1.34,
+    "sicrama": 0.20651,
+    "yerel_p99": 0.00731,
+    "sicrama_orani": 28.24,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_ahir"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "be8833a2b9e38f8a2c14a1248d9ffb10e6cd98994a2fe55dc027e2996b028511",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.7,
+    "bit_hizi_bps": 98705,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_ahir.ogg",
+   "boyut": 362399,
+   "sha256": "d5fabd972e281955ebc602e8988b72b8706cff1f390ab8e77acbbfe6c1b0035c",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.7065,
+   "bit_hizi_bps": 100994,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -27.5,
+   "lra": 1.5,
+   "tp_dbtp": -11.0,
+   "ornek_tepe_dbfs": -10.97,
+   "rms_dbfs": -23.69,
+   "cozulen_ornek": 1377600,
+   "cozulen_sure_sn": 28.7,
+   "dikis_ham": {
+    "rms_fark_db": 1.54,
+    "sicrama": 0.03566,
+    "yerel_p99": 0.00664,
+    "sicrama_orani": 5.37,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_ahir"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "d5fabd972e281955ebc602e8988b72b8706cff1f390ab8e77acbbfe6c1b0035c",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.7065,
+    "bit_hizi_bps": 100994,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_balikcilik.m4a",
+   "boyut": 391634,
+   "sha256": "ddd4927ac44fb77840a607aea5f65cf830173dcf63850d45246028d1a21aee86",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 97908,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -25.5,
+   "lra": 1.5,
+   "tp_dbtp": -8.4,
+   "ornek_tepe_dbfs": -8.44,
+   "rms_dbfs": -22.12,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.43,
+    "sicrama": 0.01464,
+    "yerel_p99": 0.01447,
+    "sicrama_orani": 1.01,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_balikcilik"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "ddd4927ac44fb77840a607aea5f65cf830173dcf63850d45246028d1a21aee86",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 97908,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_balikcilik.ogg",
+   "boyut": 287042,
+   "sha256": "fd66006711a940c343a1b11744d090df63a131fda9b3876163645c25d41938f6",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 71745,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -25.4,
+   "lra": 1.5,
+   "tp_dbtp": -9.5,
+   "ornek_tepe_dbfs": -9.53,
+   "rms_dbfs": -23.03,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.2,
+    "sicrama": 0.04569,
+    "yerel_p99": 0.01348,
+    "sicrama_orani": 3.39,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_balikcilik"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "fd66006711a940c343a1b11744d090df63a131fda9b3876163645c25d41938f6",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 71745,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_elentha_gece.m4a",
+   "boyut": 398131,
+   "sha256": "00b00646f8b82477af52408f1cd94f308b82f7bd64b4e997c351eae374f96e76",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 99532,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -27.5,
+   "lra": 0.8,
+   "tp_dbtp": -9.9,
+   "ornek_tepe_dbfs": -9.91,
+   "rms_dbfs": -22.11,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.7,
+    "sicrama": 0.0148,
+    "yerel_p99": 0.01602,
+    "sicrama_orani": 0.92,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_elentha_gece"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "00b00646f8b82477af52408f1cd94f308b82f7bd64b4e997c351eae374f96e76",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 99532,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_elentha_gece.ogg",
+   "boyut": 535492,
+   "sha256": "3591f79fd59f50fedace3df8e63d4fc15f0dc00e7860dbf2165f829a6aec6ec2",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 133845,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -27.5,
+   "lra": 0.8,
+   "tp_dbtp": -10.7,
+   "ornek_tepe_dbfs": -10.72,
+   "rms_dbfs": -23.25,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.77,
+    "sicrama": 0.01561,
+    "yerel_p99": 0.0162,
+    "sicrama_orani": 0.96,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_elentha_gece"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "3591f79fd59f50fedace3df8e63d4fc15f0dc00e7860dbf2165f829a6aec6ec2",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 133845,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_elentha_gunduz.m4a",
+   "boyut": 392118,
+   "sha256": "5e00a68bfaef389fabfdc37415667f3ef12ca8dbd544b38cb9c233a72e3a7dce",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 98029,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.3,
+   "lra": 1.6,
+   "tp_dbtp": -9.1,
+   "ornek_tepe_dbfs": -9.1,
+   "rms_dbfs": -22.07,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.7,
+    "sicrama": 0.0066,
+    "yerel_p99": 0.00778,
+    "sicrama_orani": 0.85,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_elentha_gunduz"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "5e00a68bfaef389fabfdc37415667f3ef12ca8dbd544b38cb9c233a72e3a7dce",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 98029,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_elentha_gunduz.ogg",
+   "boyut": 279172,
+   "sha256": "a06783f6e35773642115180d7651f56b544d41eedff48568765d9b4992e5b519",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 69778,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.2,
+   "lra": 1.6,
+   "tp_dbtp": -9.5,
+   "ornek_tepe_dbfs": -9.55,
+   "rms_dbfs": -23.07,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 3.36,
+    "sicrama": 0.02437,
+    "yerel_p99": 0.00748,
+    "sicrama_orani": 3.26,
+    "tik_supheli": true,
+    "duzey_basamagi": true
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_elentha_gunduz"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "a06783f6e35773642115180d7651f56b544d41eedff48568765d9b4992e5b519",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 69778,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_han.m4a",
+   "boyut": 407945,
+   "sha256": "e715e2470e4de884179c15ecb7afccab4c8229281057b89ec104a8f5115d0469",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 101986,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -28.1,
+   "lra": 0.5,
+   "tp_dbtp": -6.6,
+   "ornek_tepe_dbfs": -6.65,
+   "rms_dbfs": -22.11,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.94,
+    "sicrama": 0.01139,
+    "yerel_p99": 0.00418,
+    "sicrama_orani": 2.73,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_han"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "e715e2470e4de884179c15ecb7afccab4c8229281057b89ec104a8f5115d0469",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 101986,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_han.ogg",
+   "boyut": 482069,
+   "sha256": "6787c10b16f3c47983a13d6c227236aa54d2705d8a9c1a27787557cd8f36e1e6",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 120492,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -28.1,
+   "lra": 0.5,
+   "tp_dbtp": -9.8,
+   "ornek_tepe_dbfs": -9.83,
+   "rms_dbfs": -23.34,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.47,
+    "sicrama": 0.0783,
+    "yerel_p99": 0.00202,
+    "sicrama_orani": 38.76,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_han"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "6787c10b16f3c47983a13d6c227236aa54d2705d8a9c1a27787557cd8f36e1e6",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 120492,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_hava_ruzgar.m4a",
+   "boyut": 351149,
+   "sha256": "0cbcf78a2dd6bd816b13484be1ec55a6d1d04ef12ac26a083297e8c37474cb2a",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.7,
+   "bit_hizi_bps": 97881,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.1,
+   "lra": 1.2,
+   "tp_dbtp": -10.0,
+   "ornek_tepe_dbfs": -9.98,
+   "rms_dbfs": -23.18,
+   "cozulen_ornek": 1378304,
+   "cozulen_sure_sn": 28.7147,
+   "dikis_ham": {
+    "rms_fark_db": 1.93,
+    "sicrama": 0.07626,
+    "yerel_p99": 0.00771,
+    "sicrama_orani": 9.89,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_hava_ruzgar"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "0cbcf78a2dd6bd816b13484be1ec55a6d1d04ef12ac26a083297e8c37474cb2a",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.7,
+    "bit_hizi_bps": 97881,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_hava_ruzgar.ogg",
+   "boyut": 256847,
+   "sha256": "316d6340510938dd9a3d31a0bf8dc16415b504edff92ce10dca7452ca2a2bf9c",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.7065,
+   "bit_hizi_bps": 71578,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.0,
+   "lra": 1.2,
+   "tp_dbtp": -9.6,
+   "ornek_tepe_dbfs": -9.61,
+   "rms_dbfs": -23.5,
+   "cozulen_ornek": 1377600,
+   "cozulen_sure_sn": 28.7,
+   "dikis_ham": {
+    "rms_fark_db": 1.83,
+    "sicrama": 0.0158,
+    "yerel_p99": 0.00687,
+    "sicrama_orani": 2.3,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_hava_ruzgar"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "316d6340510938dd9a3d31a0bf8dc16415b504edff92ce10dca7452ca2a2bf9c",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.7065,
+    "bit_hizi_bps": 71578,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_hava_sis.m4a",
+   "boyut": 391800,
+   "sha256": "de1df7c9e3c1a77d5e181be1c3961d92b0379f4a4b6eed00bae145b9235f7f69",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 97950,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.9,
+   "lra": 1.6,
+   "tp_dbtp": -9.4,
+   "ornek_tepe_dbfs": -9.41,
+   "rms_dbfs": -22.05,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.73,
+    "sicrama": 0.06759,
+    "yerel_p99": 0.00403,
+    "sicrama_orani": 16.78,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_hava_sis"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "de1df7c9e3c1a77d5e181be1c3961d92b0379f4a4b6eed00bae145b9235f7f69",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 97950,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_hava_sis.ogg",
+   "boyut": 295373,
+   "sha256": "ca0210b72410d66dcf84aa4ea76ae21979762473dc9b8833dc40bf82c107f87d",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 73828,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.8,
+   "lra": 1.6,
+   "tp_dbtp": -10.9,
+   "ornek_tepe_dbfs": -10.95,
+   "rms_dbfs": -22.98,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.03,
+    "sicrama": 0.06332,
+    "yerel_p99": 0.00204,
+    "sicrama_orani": 31.04,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_hava_sis"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "ca0210b72410d66dcf84aa4ea76ae21979762473dc9b8833dc40bf82c107f87d",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 73828,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_hava_yagmur.m4a",
+   "boyut": 392228,
+   "sha256": "fd467190432e85146066b305086d6dd2f97f32a6b176a70c90ac51d7c97b43f4",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 98057,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -21.6,
+   "lra": 4.7,
+   "tp_dbtp": -7.4,
+   "ornek_tepe_dbfs": -7.37,
+   "rms_dbfs": -22.16,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 2.12,
+    "sicrama": 0.04867,
+    "yerel_p99": 0.0322,
+    "sicrama_orani": 1.51,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_hava_yagmur"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "fd467190432e85146066b305086d6dd2f97f32a6b176a70c90ac51d7c97b43f4",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 98057,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_hava_yagmur.ogg",
+   "boyut": 300951,
+   "sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 75222,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -21.8,
+   "lra": 4.7,
+   "tp_dbtp": -7.7,
+   "ornek_tepe_dbfs": -7.81,
+   "rms_dbfs": -22.65,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.12,
+    "sicrama": 0.03106,
+    "yerel_p99": 0.03111,
+    "sicrama_orani": 1.0,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_hava_yagmur"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "f207983b049457b50f310fcb2a14444124a4cfeedd640ce3e87d73f8a122f91b",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 75222,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_karaborsa.m4a",
+   "boyut": 391411,
+   "sha256": "9c425281228557882b8413bdb6b2ea44c4d941f2a2f9fce25e69154dc2bde0cf",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 97852,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -27.4,
+   "lra": 2.1,
+   "tp_dbtp": -10.1,
+   "ornek_tepe_dbfs": -10.13,
+   "rms_dbfs": -22.06,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 2.16,
+    "sicrama": 0.03239,
+    "yerel_p99": 0.00382,
+    "sicrama_orani": 8.48,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_karaborsa"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "9c425281228557882b8413bdb6b2ea44c4d941f2a2f9fce25e69154dc2bde0cf",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 97852,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_karaborsa.ogg",
+   "boyut": 300117,
+   "sha256": "476d8e0dfa59c1f1c866c4d4b88af2c29241e4fcbca0c5c4b50689be9de03c31",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 75014,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -27.4,
+   "lra": 2.1,
+   "tp_dbtp": -9.6,
+   "ornek_tepe_dbfs": -9.6,
+   "rms_dbfs": -23.07,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.53,
+    "sicrama": 0.04084,
+    "yerel_p99": 0.00309,
+    "sicrama_orani": 13.23,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_karaborsa"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "476d8e0dfa59c1f1c866c4d4b88af2c29241e4fcbca0c5c4b50689be9de03c31",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 75014,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_klan_karargahi.m4a",
+   "boyut": 404253,
+   "sha256": "a7c54241bad3e2e2a4071d84c75e09eb8838a469f1e4752de805299cea4ee344",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 101063,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -28.1,
+   "lra": 0.5,
+   "tp_dbtp": -9.8,
+   "ornek_tepe_dbfs": -9.82,
+   "rms_dbfs": -22.15,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 2.12,
+    "sicrama": 0.04569,
+    "yerel_p99": 0.00241,
+    "sicrama_orani": 18.98,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_klan_karargahi"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "a7c54241bad3e2e2a4071d84c75e09eb8838a469f1e4752de805299cea4ee344",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 101063,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_klan_karargahi.ogg",
+   "boyut": 503036,
+   "sha256": "4af77f3c05bb28f0d75301e77d5c4d484cb5681da273a7d14e96e164253b02d3",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 125733,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -28.1,
+   "lra": 0.5,
+   "tp_dbtp": -10.4,
+   "ornek_tepe_dbfs": -10.4,
+   "rms_dbfs": -23.25,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.23,
+    "sicrama": 0.00514,
+    "yerel_p99": 0.00221,
+    "sicrama_orani": 2.33,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_klan_karargahi"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "4af77f3c05bb28f0d75301e77d5c4d484cb5681da273a7d14e96e164253b02d3",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 125733,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_kragmir_gece.m4a",
+   "boyut": 406853,
+   "sha256": "4cfd99d50eb17a82edd767d43b2b35c31f1942b3b50dec24595acc0f7ae680f6",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 101713,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -27.2,
+   "lra": 1.4,
+   "tp_dbtp": -9.3,
+   "ornek_tepe_dbfs": -9.26,
+   "rms_dbfs": -22.13,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.92,
+    "sicrama": 0.0304,
+    "yerel_p99": 0.00521,
+    "sicrama_orani": 5.83,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_kragmir_gece"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "4cfd99d50eb17a82edd767d43b2b35c31f1942b3b50dec24595acc0f7ae680f6",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 101713,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_kragmir_gece.ogg",
+   "boyut": 511803,
+   "sha256": "a6bcbdec11991f808265f55772057ed009a254cbf9540ba120909c70fd5b5c61",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 127924,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -27.2,
+   "lra": 1.4,
+   "tp_dbtp": -10.3,
+   "ornek_tepe_dbfs": -10.48,
+   "rms_dbfs": -23.23,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.42,
+    "sicrama": 0.01269,
+    "yerel_p99": 0.00292,
+    "sicrama_orani": 4.35,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_kragmir_gece"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "a6bcbdec11991f808265f55772057ed009a254cbf9540ba120909c70fd5b5c61",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 127924,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_kragmir_gunduz.m4a",
+   "boyut": 392275,
+   "sha256": "47e14c9dee3825375c5452bb9d7c273d66a645d8f6d6fe1df06d802b47b6c1dd",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 98068,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.9,
+   "lra": 1.4,
+   "tp_dbtp": -9.5,
+   "ornek_tepe_dbfs": -9.54,
+   "rms_dbfs": -22.09,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 2.28,
+    "sicrama": 0.00674,
+    "yerel_p99": 0.00433,
+    "sicrama_orani": 1.56,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_kragmir_gunduz"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "47e14c9dee3825375c5452bb9d7c273d66a645d8f6d6fe1df06d802b47b6c1dd",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 98068,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_kragmir_gunduz.ogg",
+   "boyut": 277988,
+   "sha256": "6edccb6e0291f2b964b4b162a18aba43bafadaa3c38b4bade44e0f3b220fbde5",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 69482,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.9,
+   "lra": 1.4,
+   "tp_dbtp": -9.8,
+   "ornek_tepe_dbfs": -9.84,
+   "rms_dbfs": -23.13,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.88,
+    "sicrama": 0.02719,
+    "yerel_p99": 0.00431,
+    "sicrama_orani": 6.31,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_kragmir_gunduz"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "6edccb6e0291f2b964b4b162a18aba43bafadaa3c38b4bade44e0f3b220fbde5",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 69482,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_maden.m4a",
+   "boyut": 396535,
+   "sha256": "bdbacec6507cd8312bebf0ce77dfdd434c0aa46d37d116d9b3ffabb045a31179",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 99133,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -28.8,
+   "lra": 0.6,
+   "tp_dbtp": -9.6,
+   "ornek_tepe_dbfs": -9.59,
+   "rms_dbfs": -22.09,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.42,
+    "sicrama": 0.02155,
+    "yerel_p99": 0.003,
+    "sicrama_orani": 7.18,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_maden"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "bdbacec6507cd8312bebf0ce77dfdd434c0aa46d37d116d9b3ffabb045a31179",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 99133,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_maden.ogg",
+   "boyut": 377862,
+   "sha256": "6b7cf8ed48a574831159b767de49a5b177b7ce1225c0bd4547096809f19df37d",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 94446,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -28.8,
+   "lra": 0.6,
+   "tp_dbtp": -11.0,
+   "ornek_tepe_dbfs": -10.99,
+   "rms_dbfs": -23.23,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.44,
+    "sicrama": 0.02991,
+    "yerel_p99": 0.00118,
+    "sicrama_orani": 25.31,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_maden"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "6b7cf8ed48a574831159b767de49a5b177b7ce1225c0bd4547096809f19df37d",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 94446,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_ors.m4a",
+   "boyut": 402185,
+   "sha256": "23415ea904ce970e4c868265081ad02350f1804a11d1763f9f34a4245f61d441",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 100546,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.9,
+   "lra": 1.0,
+   "tp_dbtp": -9.1,
+   "ornek_tepe_dbfs": -9.27,
+   "rms_dbfs": -22.12,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.21,
+    "sicrama": 0.02211,
+    "yerel_p99": 0.01847,
+    "sicrama_orani": 1.2,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_ors"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "23415ea904ce970e4c868265081ad02350f1804a11d1763f9f34a4245f61d441",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 100546,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_ors.ogg",
+   "boyut": 517739,
+   "sha256": "c07fb6ed50d79039936ddcbfb0e70fcd3cdf24c308bcf7a06e336558e1b28aad",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 129408,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.9,
+   "lra": 1.0,
+   "tp_dbtp": -8.0,
+   "ornek_tepe_dbfs": -8.16,
+   "rms_dbfs": -23.22,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.37,
+    "sicrama": 0.05365,
+    "yerel_p99": 0.01814,
+    "sicrama_orani": 2.96,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_ors"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "c07fb6ed50d79039936ddcbfb0e70fcd3cdf24c308bcf7a06e336558e1b28aad",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 129408,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_taht_salonu.m4a",
+   "boyut": 320295,
+   "sha256": "390700f0c9d1f9b3187bd5bd1607f8f92f3d527d63af6c0a0ebaa64b698b7e7c",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 25.3,
+   "bit_hizi_bps": 101279,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.7,
+   "lra": 1.9,
+   "tp_dbtp": -11.1,
+   "ornek_tepe_dbfs": -11.05,
+   "rms_dbfs": -23.32,
+   "cozulen_ornek": 1214464,
+   "cozulen_sure_sn": 25.3013,
+   "dikis_ham": {
+    "rms_fark_db": 2.06,
+    "sicrama": 0.06313,
+    "yerel_p99": 0.00794,
+    "sicrama_orani": 7.96,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_taht_salonu"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "390700f0c9d1f9b3187bd5bd1607f8f92f3d527d63af6c0a0ebaa64b698b7e7c",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 25.3,
+    "bit_hizi_bps": 101279,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_taht_salonu.ogg",
+   "boyut": 385335,
+   "sha256": "4f8ad33b353941133c3a4fd9010c8ae66bf2ad8a153b72364b3932b116f069a5",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 25.3065,
+   "bit_hizi_bps": 121813,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.7,
+   "lra": 1.9,
+   "tp_dbtp": -11.3,
+   "ornek_tepe_dbfs": -11.25,
+   "rms_dbfs": -23.47,
+   "cozulen_ornek": 1214400,
+   "cozulen_sure_sn": 25.3,
+   "dikis_ham": {
+    "rms_fark_db": 1.83,
+    "sicrama": 0.03124,
+    "yerel_p99": 0.00871,
+    "sicrama_orani": 3.59,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_taht_salonu"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "4f8ad33b353941133c3a4fd9010c8ae66bf2ad8a153b72364b3932b116f069a5",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 25.3065,
+    "bit_hizi_bps": 121813,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_yemin_pazari.m4a",
+   "boyut": 350033,
+   "sha256": "036b425463d6a82f865f72f063b545050872864f9d376d97225cee930dd2a160",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.6,
+   "bit_hizi_bps": 97911,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -26.7,
+   "lra": 1.0,
+   "tp_dbtp": -10.3,
+   "ornek_tepe_dbfs": -10.3,
+   "rms_dbfs": -23.21,
+   "cozulen_ornek": 1373184,
+   "cozulen_sure_sn": 28.608,
+   "dikis_ham": {
+    "rms_fark_db": 2.22,
+    "sicrama": 0.11807,
+    "yerel_p99": 0.00898,
+    "sicrama_orani": 13.14,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_yemin_pazari"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "036b425463d6a82f865f72f063b545050872864f9d376d97225cee930dd2a160",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.6,
+    "bit_hizi_bps": 97911,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_yemin_pazari.ogg",
+   "boyut": 270270,
+   "sha256": "d4dc194510b37ae98e4857b182cb3c210b0cf941b3513d64be173a89b0d343d9",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.6065,
+   "bit_hizi_bps": 75582,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -26.6,
+   "lra": 1.0,
+   "tp_dbtp": -10.5,
+   "ornek_tepe_dbfs": -10.47,
+   "rms_dbfs": -23.56,
+   "cozulen_ornek": 1372800,
+   "cozulen_sure_sn": 28.6,
+   "dikis_ham": {
+    "rms_fark_db": 0.3,
+    "sicrama": 0.01298,
+    "yerel_p99": 0.00858,
+    "sicrama_orani": 1.51,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_yemin_pazari"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "d4dc194510b37ae98e4857b182cb3c210b0cf941b3513d64be173a89b0d343d9",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.6065,
+    "bit_hizi_bps": 75582,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zkule.m4a",
+   "boyut": 310592,
+   "sha256": "e9456f23ed4ef0f1ff8f7e1ae05dc732a6af1a516f7080b1a242d5a9651a365d",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 25.3,
+   "bit_hizi_bps": 98210,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -27.5,
+   "lra": 1.5,
+   "tp_dbtp": -11.3,
+   "ornek_tepe_dbfs": -11.28,
+   "rms_dbfs": -23.67,
+   "cozulen_ornek": 1214464,
+   "cozulen_sure_sn": 25.3013,
+   "dikis_ham": {
+    "rms_fark_db": 0.86,
+    "sicrama": 0.07412,
+    "yerel_p99": 0.00476,
+    "sicrama_orani": 15.58,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zkule"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "e9456f23ed4ef0f1ff8f7e1ae05dc732a6af1a516f7080b1a242d5a9651a365d",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 25.3,
+    "bit_hizi_bps": 98210,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zkule.ogg",
+   "boyut": 294413,
+   "sha256": "16aeb01814e1324eaff13106207d490157bfced058a1622de769afdeed49e192",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 25.3065,
+   "bit_hizi_bps": 93071,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -27.4,
+   "lra": 1.5,
+   "tp_dbtp": -11.4,
+   "ornek_tepe_dbfs": -11.42,
+   "rms_dbfs": -23.88,
+   "cozulen_ornek": 1214400,
+   "cozulen_sure_sn": 25.3,
+   "dikis_ham": {
+    "rms_fark_db": 0.03,
+    "sicrama": 0.01747,
+    "yerel_p99": 0.0044,
+    "sicrama_orani": 3.97,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zkule"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "16aeb01814e1324eaff13106207d490157bfced058a1622de769afdeed49e192",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 25.3065,
+    "bit_hizi_bps": 93071,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zkuyu.m4a",
+   "boyut": 397316,
+   "sha256": "637d057cc50706cbfb3d6da6c08fad2c408e931fe6ebabd841c902761440fb24",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 99329,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -29.0,
+   "lra": 0.6,
+   "tp_dbtp": -10.5,
+   "ornek_tepe_dbfs": -10.48,
+   "rms_dbfs": -22.08,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 2.28,
+    "sicrama": 0.03442,
+    "yerel_p99": 0.00168,
+    "sicrama_orani": 20.51,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zkuyu"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "637d057cc50706cbfb3d6da6c08fad2c408e931fe6ebabd841c902761440fb24",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 99329,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zkuyu.ogg",
+   "boyut": 446700,
+   "sha256": "f8061382863446c84436257efb51a8cb94913969c32f291794a153ad97497d9e",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 111652,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -29.0,
+   "lra": 0.6,
+   "tp_dbtp": -10.7,
+   "ornek_tepe_dbfs": -10.74,
+   "rms_dbfs": -23.08,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.76,
+    "sicrama": 0.03613,
+    "yerel_p99": 0.00089,
+    "sicrama_orani": 40.42,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zkuyu"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "f8061382863446c84436257efb51a8cb94913969c32f291794a153ad97497d9e",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 111652,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zmuhur.m4a",
+   "boyut": 391252,
+   "sha256": "fdc15b91913196cbef7a08bba914aca55248f9e93a1d1baba5652f3efbd169fe",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 97813,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -27.2,
+   "lra": 1.3,
+   "tp_dbtp": -9.4,
+   "ornek_tepe_dbfs": -9.39,
+   "rms_dbfs": -22.05,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 3.01,
+    "sicrama": 0.03898,
+    "yerel_p99": 0.00496,
+    "sicrama_orani": 7.86,
+    "tik_supheli": true,
+    "duzey_basamagi": true
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zmuhur"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "fdc15b91913196cbef7a08bba914aca55248f9e93a1d1baba5652f3efbd169fe",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 97813,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zmuhur.ogg",
+   "boyut": 302618,
+   "sha256": "5cde67f85212e4b975c671d9ac00db3c5fe759ce3827a002f075473d3ff98372",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 75639,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -27.1,
+   "lra": 1.4,
+   "tp_dbtp": -9.9,
+   "ornek_tepe_dbfs": -9.88,
+   "rms_dbfs": -23.07,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 0.3,
+    "sicrama": 0.04231,
+    "yerel_p99": 0.0029,
+    "sicrama_orani": 14.58,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zmuhur"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "5cde67f85212e4b975c671d9ac00db3c5fe759ce3827a002f075473d3ff98372",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 75639,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zocak.m4a",
+   "boyut": 405738,
+   "sha256": "527082e225aef7e7e3ab8d2b0b5b5e224cff46a192a3fde41e274842bfb0e1b2",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0,
+   "bit_hizi_bps": 101434,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -28.2,
+   "lra": 1.0,
+   "tp_dbtp": -9.2,
+   "ornek_tepe_dbfs": -9.19,
+   "rms_dbfs": -22.03,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.04,
+    "sicrama": 0.01286,
+    "yerel_p99": 0.00247,
+    "sicrama_orani": 5.21,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zocak"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "527082e225aef7e7e3ab8d2b0b5b5e224cff46a192a3fde41e274842bfb0e1b2",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0,
+    "bit_hizi_bps": 101434,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zocak.ogg",
+   "boyut": 540276,
+   "sha256": "7fe3250ae0ef281e30a39d5fd04bc4911d2bbaedcdfff868add7fb6af13f4f8c",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 32.0065,
+   "bit_hizi_bps": 135041,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -28.3,
+   "lra": 0.9,
+   "tp_dbtp": -9.8,
+   "ornek_tepe_dbfs": -9.9,
+   "rms_dbfs": -23.29,
+   "cozulen_ornek": 1536000,
+   "cozulen_sure_sn": 32.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.09,
+    "sicrama": 0.02148,
+    "yerel_p99": 0.00155,
+    "sicrama_orani": 13.83,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zocak"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "7fe3250ae0ef281e30a39d5fd04bc4911d2bbaedcdfff868add7fb6af13f4f8c",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 32.0065,
+    "bit_hizi_bps": 135041,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zyarik.m4a",
+   "boyut": 351331,
+   "sha256": "ba6ead2af9c57aab7835d5e14ad58e67dae64bcc774fc38bbdf3620ca0a3ce05",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.7,
+   "bit_hizi_bps": 97931,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf59.27.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -25.5,
+   "lra": 1.3,
+   "tp_dbtp": -9.3,
+   "ornek_tepe_dbfs": -9.27,
+   "rms_dbfs": -23.01,
+   "cozulen_ornek": 1378304,
+   "cozulen_sure_sn": 28.7147,
+   "dikis_ham": {
+    "rms_fark_db": 2.45,
+    "sicrama": 0.08298,
+    "yerel_p99": 0.00842,
+    "sicrama_orani": 9.86,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zyarik"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "ba6ead2af9c57aab7835d5e14ad58e67dae64bcc774fc38bbdf3620ca0a3ce05",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.7,
+    "bit_hizi_bps": 97931,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/amb/amb_zindan_zyarik.ogg",
+   "boyut": 256318,
+   "sha256": "5acc04de9b5cf75404aba57410b9bb9c5c0dbc9ee3b987a48def24b413e83e47",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 28.7065,
+   "bit_hizi_bps": 71431,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc59.37.100 libopus"
+   },
+   "lufs": -25.5,
+   "lra": 1.3,
+   "tp_dbtp": -9.7,
+   "ornek_tepe_dbfs": -9.72,
+   "rms_dbfs": -23.23,
+   "cozulen_ornek": 1377600,
+   "cozulen_sure_sn": 28.7,
+   "dikis_ham": {
+    "rms_fark_db": 1.88,
+    "sicrama": 0.05571,
+    "yerel_p99": 0.00799,
+    "sicrama_orani": 6.98,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "ortam",
+   "bagli_kimlikler": [
+    "amb:amb_zindan_zyarik"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "5acc04de9b5cf75404aba57410b9bb9c5c0dbc9ee3b987a48def24b413e83e47",
+    "calisma_sha_esit": true
+   },
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 28.7065,
+    "bit_hizi_bps": 71431,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m01_elentha_baskent.m4a",
+   "boyut": 1107803,
+   "sha256": "2fcb23860dee0a587e5bda4c4be4abcb9514d5933cc4be5ca1ad65a8c6dcacac",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 134.4,
+   "bit_hizi_bps": 65940,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.1,
+   "lra": 1.4,
+   "tp_dbtp": -3.6,
+   "ornek_tepe_dbfs": -3.64,
+   "rms_dbfs": -18.45,
+   "cozulen_ornek": 6451200,
+   "cozulen_sure_sn": 134.4,
+   "dikis_ham": {
+    "rms_fark_db": 1.42,
+    "sicrama": 0.01745,
+    "yerel_p99": 0.01163,
+    "sicrama_orani": 1.5,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m01_elentha_baskent"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "2b2213f3541f22021ad7633b66528de92ce5f1859223a8f846364a8516e20bd3",
+    "hazirla_raporu_kaynak_sha256": "2b2213f3541f22021ad7633b66528de92ce5f1859223a8f846364a8516e20bd3",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9649,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m01_elentha_baskent.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 134.4,
+    "bit_hizi_bps": 65940,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m01_elentha_baskent.ogg",
+   "boyut": 633100,
+   "sha256": "b096ad2dade827a1f0836316f232b6342c5cd5d7a73f56541689a9ec422dd1a0",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 134.4065,
+   "bit_hizi_bps": 37682,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 1.3,
+   "tp_dbtp": -3.2,
+   "ornek_tepe_dbfs": -3.19,
+   "rms_dbfs": -18.33,
+   "cozulen_ornek": 6451200,
+   "cozulen_sure_sn": 134.4,
+   "dikis_ham": {
+    "rms_fark_db": 2.39,
+    "sicrama": 0.033,
+    "yerel_p99": 0.01394,
+    "sicrama_orani": 2.37,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m01_elentha_baskent"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "1085105ebd0c7706d1a404831a622bdea59316388692cce79d368948f1380a00",
+    "hazirla_raporu_kaynak_sha256": "1085105ebd0c7706d1a404831a622bdea59316388692cce79d368948f1380a00",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9852,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m01_elentha_baskent.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 134.4065,
+    "bit_hizi_bps": 37682,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m02_kragmir_baskent.m4a",
+   "boyut": 1977949,
+   "sha256": "7cc38543b1306f5b39b71cca0dd8fc4891e070a6dae3b77c21e8c15bb10966c7",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 136.2,
+   "bit_hizi_bps": 116179,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.0,
+   "lra": 3.4,
+   "tp_dbtp": -1.5,
+   "ornek_tepe_dbfs": -1.55,
+   "rms_dbfs": -17.98,
+   "cozulen_ornek": 6538240,
+   "cozulen_sure_sn": 136.2133,
+   "dikis_ham": {
+    "rms_fark_db": 14.54,
+    "sicrama": 0.00181,
+    "yerel_p99": 0.04866,
+    "sicrama_orani": 0.04,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m02_kragmir_baskent"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "ab54954f9c2d0368394a9acf5e6352b888a3625f9145a35beac5f8da8cb7d8ad",
+    "hazirla_raporu_kaynak_sha256": "ab54954f9c2d0368394a9acf5e6352b888a3625f9145a35beac5f8da8cb7d8ad",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 1.0,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m02_kragmir_baskent.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 136.2,
+    "bit_hizi_bps": 116179,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m02_kragmir_baskent.ogg",
+   "boyut": 568683,
+   "sha256": "3c7cb8a28f607bdd7aa0129ce83da91d985ec73682dafc77adc41fa45246dea8",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 136.2065,
+   "bit_hizi_bps": 33401,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 3.4,
+   "tp_dbtp": -1.3,
+   "ornek_tepe_dbfs": -1.3,
+   "rms_dbfs": -17.92,
+   "cozulen_ornek": 6537600,
+   "cozulen_sure_sn": 136.2,
+   "dikis_ham": {
+    "rms_fark_db": 13.73,
+    "sicrama": 0.01769,
+    "yerel_p99": 0.0393,
+    "sicrama_orani": 0.45,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m02_kragmir_baskent"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "d916e5347bdc96e733dbbd63a33f2d7c00bf9119a8dba3837d3b7509ca43ebdc",
+    "hazirla_raporu_kaynak_sha256": "d916e5347bdc96e733dbbd63a33f2d7c00bf9119a8dba3837d3b7509ca43ebdc",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9829,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m02_kragmir_baskent.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 136.2065,
+    "bit_hizi_bps": 33401,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m03_acik_dunya_kesif.m4a",
+   "boyut": 1084298,
+   "sha256": "58ce67ebfaeed00026294464960c6ae046e2ada267f4e93524184c4026b171ff",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 131.157,
+   "bit_hizi_bps": 66137,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.1,
+   "lra": 2.3,
+   "tp_dbtp": -4.7,
+   "ornek_tepe_dbfs": -4.65,
+   "rms_dbfs": -19.11,
+   "cozulen_ornek": 6295552,
+   "cozulen_sure_sn": 131.1573,
+   "dikis_ham": {
+    "rms_fark_db": 0.18,
+    "sicrama": 0.03709,
+    "yerel_p99": 0.05059,
+    "sicrama_orani": 0.73,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m03_acik_dunya_kesif"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "ee2f389e3b565ab507853195f2d685bf627f213a826cc467985cf7d7cbbcd8ea",
+    "hazirla_raporu_kaynak_sha256": "ee2f389e3b565ab507853195f2d685bf627f213a826cc467985cf7d7cbbcd8ea",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9657,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m03_acik_dunya_kesif.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 131.157,
+    "bit_hizi_bps": 66137,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m03_acik_dunya_kesif.ogg",
+   "boyut": 569730,
+   "sha256": "ccb1d42850e8f88fc439ff50b93cacd73b9837f31b16c2455dcc83998462499e",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 131.1565,
+   "bit_hizi_bps": 34751,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 2.3,
+   "tp_dbtp": -4.1,
+   "ornek_tepe_dbfs": -4.11,
+   "rms_dbfs": -18.93,
+   "cozulen_ornek": 6295200,
+   "cozulen_sure_sn": 131.15,
+   "dikis_ham": {
+    "rms_fark_db": 0.98,
+    "sicrama": 0.08312,
+    "yerel_p99": 0.0485,
+    "sicrama_orani": 1.71,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m03_acik_dunya_kesif"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "a48f3cb863af404f4b83c8427b70b55be61a197396b65c439ba8bcb1a039cfbc",
+    "hazirla_raporu_kaynak_sha256": "a48f3cb863af404f4b83c8427b70b55be61a197396b65c439ba8bcb1a039cfbc",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.963,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m03_acik_dunya_kesif.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 131.1565,
+    "bit_hizi_bps": 34751,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m04_acik_dunya_karanlik.m4a",
+   "boyut": 1108274,
+   "sha256": "0995983868af360ed0bf5df923c27dbb82ea571ee095846ff8e10e40e3c3bcc4",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 133.802,
+   "bit_hizi_bps": 66263,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 6.2,
+   "tp_dbtp": -0.2,
+   "ornek_tepe_dbfs": -0.15,
+   "rms_dbfs": -18.1,
+   "cozulen_ornek": 6422528,
+   "cozulen_sure_sn": 133.8027,
+   "dikis_ham": {
+    "rms_fark_db": 0.03,
+    "sicrama": 0.05891,
+    "yerel_p99": 0.07922,
+    "sicrama_orani": 0.74,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m04_acik_dunya_karanlik"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "1d26d51033a0045b21fae67081e4b89bc85346e0c1372cb889441724d4f0cd3d",
+    "hazirla_raporu_kaynak_sha256": "1d26d51033a0045b21fae67081e4b89bc85346e0c1372cb889441724d4f0cd3d",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9606,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m04_acik_dunya_karanlik.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 133.802,
+    "bit_hizi_bps": 66263,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m04_acik_dunya_karanlik.ogg",
+   "boyut": 568345,
+   "sha256": "b0c938e8669e031b8419404cbb1612deb84f9b6ba1654cb12fc3b3206c95d914",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 133.8065,
+   "bit_hizi_bps": 33980,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 6.2,
+   "tp_dbtp": -2.1,
+   "ornek_tepe_dbfs": -2.1,
+   "rms_dbfs": -18.18,
+   "cozulen_ornek": 6422400,
+   "cozulen_sure_sn": 133.8,
+   "dikis_ham": {
+    "rms_fark_db": 0.85,
+    "sicrama": 0.03976,
+    "yerel_p99": 0.08673,
+    "sicrama_orani": 0.46,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m04_acik_dunya_karanlik"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "78a538daa9032d710bc5a685846a3d0e741719d14807799c0bbbf08ed5778aac",
+    "hazirla_raporu_kaynak_sha256": "78a538daa9032d710bc5a685846a3d0e741719d14807799c0bbbf08ed5778aac",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.989,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m04_acik_dunya_karanlik.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 133.8065,
+    "bit_hizi_bps": 33980,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m05_pve_farm.m4a",
+   "boyut": 1096646,
+   "sha256": "b7dab3cc69d80d742bbc856e16b06725ab8c6101fed358f3595633a0e4b88c82",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.202,
+   "bit_hizi_bps": 66361,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 3.6,
+   "tp_dbtp": -3.6,
+   "ornek_tepe_dbfs": -3.62,
+   "rms_dbfs": -18.35,
+   "cozulen_ornek": 6345728,
+   "cozulen_sure_sn": 132.2027,
+   "dikis_ham": {
+    "rms_fark_db": 0.61,
+    "sicrama": 0.0417,
+    "yerel_p99": 0.07271,
+    "sicrama_orani": 0.57,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m05_pve_farm"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "1269182904aae3b93a4dad26bfbc378a37dcc13eda920ec7f0aa6610224646fc",
+    "hazirla_raporu_kaynak_sha256": "1269182904aae3b93a4dad26bfbc378a37dcc13eda920ec7f0aa6610224646fc",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9518,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m05_pve_farm.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.202,
+    "bit_hizi_bps": 66361,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m05_pve_farm.ogg",
+   "boyut": 521143,
+   "sha256": "c37ff931c6dc66429fa186b006a7d185621d241e730dafa479cea64b53732b5e",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.2065,
+   "bit_hizi_bps": 31535,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 3.7,
+   "tp_dbtp": -4.8,
+   "ornek_tepe_dbfs": -5.17,
+   "rms_dbfs": -18.39,
+   "cozulen_ornek": 6345600,
+   "cozulen_sure_sn": 132.2,
+   "dikis_ham": {
+    "rms_fark_db": 0.91,
+    "sicrama": 0.03596,
+    "yerel_p99": 0.07941,
+    "sicrama_orani": 0.45,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m05_pve_farm"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "ee84062933683c0783737c6ed0dc71dc60d2ff1f6210e5ef75ac53564a93c2f0",
+    "hazirla_raporu_kaynak_sha256": "ee84062933683c0783737c6ed0dc71dc60d2ff1f6210e5ef75ac53564a93c2f0",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9572,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m05_pve_farm.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.2065,
+    "bit_hizi_bps": 31535,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m06_zindan.m4a",
+   "boyut": 1098383,
+   "sha256": "661630f0b3fcf7ebbea74537b4ed67d636121d7880200c295d4873faf5c8eb1d",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.714,
+   "bit_hizi_bps": 66210,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.8,
+   "lra": 9.2,
+   "tp_dbtp": -2.2,
+   "ornek_tepe_dbfs": -2.21,
+   "rms_dbfs": -18.28,
+   "cozulen_ornek": 6370304,
+   "cozulen_sure_sn": 132.7147,
+   "dikis_ham": {
+    "rms_fark_db": 2.74,
+    "sicrama": 0.01908,
+    "yerel_p99": 0.05407,
+    "sicrama_orani": 0.35,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m06_zindan"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "201e6e37456525d45efe4e5c997990e2af56f2660e286fb9bbcb2aae0ea9fb84",
+    "hazirla_raporu_kaynak_sha256": "201e6e37456525d45efe4e5c997990e2af56f2660e286fb9bbcb2aae0ea9fb84",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9502,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m06_zindan.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.714,
+    "bit_hizi_bps": 66210,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m06_zindan.ogg",
+   "boyut": 552869,
+   "sha256": "ac05d93c5bf9f44e257170fe6c1208c876e4de86176118dc9f5c03d6082d55c6",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.7065,
+   "bit_hizi_bps": 33328,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 9.3,
+   "tp_dbtp": -2.9,
+   "ornek_tepe_dbfs": -3.15,
+   "rms_dbfs": -18.44,
+   "cozulen_ornek": 6369600,
+   "cozulen_sure_sn": 132.7,
+   "dikis_ham": {
+    "rms_fark_db": 0.06,
+    "sicrama": 0.08028,
+    "yerel_p99": 0.06086,
+    "sicrama_orani": 1.32,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m06_zindan"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "10face688218be4f2cb7cbe33ba697c0436aa0c3253184344bd01038a6960861",
+    "hazirla_raporu_kaynak_sha256": "10face688218be4f2cb7cbe33ba697c0436aa0c3253184344bd01038a6960861",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9646,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m06_zindan.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.7065,
+    "bit_hizi_bps": 33328,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m07_boss.m4a",
+   "boyut": 1093442,
+   "sha256": "da27c2168621effee066a70316b5a3bc5d525cbf0824107bd5db6347424841c4",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.01,
+   "bit_hizi_bps": 66264,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.0,
+   "lra": 2.4,
+   "tp_dbtp": -3.9,
+   "ornek_tepe_dbfs": -3.93,
+   "rms_dbfs": -18.77,
+   "cozulen_ornek": 6336512,
+   "cozulen_sure_sn": 132.0107,
+   "dikis_ham": {
+    "rms_fark_db": 1.51,
+    "sicrama": 0.00663,
+    "yerel_p99": 0.07426,
+    "sicrama_orani": 0.09,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m07_boss"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "7c581cce6ffb4412eae83514775131898439bb82b73ebbf1c0c5fdd15f393a9e",
+    "hazirla_raporu_kaynak_sha256": "7c581cce6ffb4412eae83514775131898439bb82b73ebbf1c0c5fdd15f393a9e",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.961,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m07_boss.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.01,
+    "bit_hizi_bps": 66264,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m07_boss.ogg",
+   "boyut": 541832,
+   "sha256": "6dcab8c28335d184c376db6880287d671f2bf924edd5d3f4dc28fb557c76ab40",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.0065,
+   "bit_hizi_bps": 32836,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 2.6,
+   "tp_dbtp": -4.8,
+   "ornek_tepe_dbfs": -4.84,
+   "rms_dbfs": -18.74,
+   "cozulen_ornek": 6336000,
+   "cozulen_sure_sn": 132.0,
+   "dikis_ham": {
+    "rms_fark_db": 1.43,
+    "sicrama": 0.19177,
+    "yerel_p99": 0.07663,
+    "sicrama_orani": 2.5,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m07_boss"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "cb049bf4355d2b9147fda6a261e05e5232c98b5ef38a3d6c2fa6ff428cfba6ba",
+    "hazirla_raporu_kaynak_sha256": "cb049bf4355d2b9147fda6a261e05e5232c98b5ef38a3d6c2fa6ff428cfba6ba",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9644,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m07_boss.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.0065,
+    "bit_hizi_bps": 32836,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m08_dunya_baskini.m4a",
+   "boyut": 1085037,
+   "sha256": "5c1c7b380bc7f3de6b97eeb3deaafa1caed909f98379a7af5f54483283bff7a0",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 131.2,
+   "bit_hizi_bps": 66160,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 5.2,
+   "tp_dbtp": -2.5,
+   "ornek_tepe_dbfs": -2.49,
+   "rms_dbfs": -17.9,
+   "cozulen_ornek": 6297600,
+   "cozulen_sure_sn": 131.2,
+   "dikis_ham": {
+    "rms_fark_db": 1.28,
+    "sicrama": 0.11071,
+    "yerel_p99": 0.0693,
+    "sicrama_orani": 1.6,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m08_dunya_baskini"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "5a486641524b315e08d12ac5a6c1eb949a96a1ec5072d6638484a9354b05cf1c",
+    "hazirla_raporu_kaynak_sha256": "5a486641524b315e08d12ac5a6c1eb949a96a1ec5072d6638484a9354b05cf1c",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9619,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m08_dunya_baskini.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 131.2,
+    "bit_hizi_bps": 66160,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m08_dunya_baskini.ogg",
+   "boyut": 555284,
+   "sha256": "8c2caae8cdec83eaa43dace7fc5c05da637378ab89a8d87eb7f0bc1b60659846",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 131.2065,
+   "bit_hizi_bps": 33857,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 5.1,
+   "tp_dbtp": -3.6,
+   "ornek_tepe_dbfs": -3.62,
+   "rms_dbfs": -17.97,
+   "cozulen_ornek": 6297600,
+   "cozulen_sure_sn": 131.2,
+   "dikis_ham": {
+    "rms_fark_db": 2.32,
+    "sicrama": 0.15563,
+    "yerel_p99": 0.07211,
+    "sicrama_orani": 2.16,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m08_dunya_baskini"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "a8d92ae663932867b0de2fb8e31bb90be1fa1382a157f4a110047593b239d6af",
+    "hazirla_raporu_kaynak_sha256": "a8d92ae663932867b0de2fb8e31bb90be1fa1382a157f4a110047593b239d6af",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9742,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m08_dunya_baskini.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 131.2065,
+    "bit_hizi_bps": 33857,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m09_pvp_arena.m4a",
+   "boyut": 1921974,
+   "sha256": "3010ba4ff0ef6236bce7a245559fe024338e0ddfbc271f48e5a4241a56a45e60",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.85,
+   "bit_hizi_bps": 115737,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 6.7,
+   "tp_dbtp": -1.4,
+   "ornek_tepe_dbfs": -1.39,
+   "rms_dbfs": -18.28,
+   "cozulen_ornek": 6377472,
+   "cozulen_sure_sn": 132.864,
+   "dikis_ham": {
+    "rms_fark_db": 3.13,
+    "sicrama": 0.00806,
+    "yerel_p99": 0.05006,
+    "sicrama_orani": 0.16,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m09_pvp_arena"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "00a1fbca4f656aeb0438a05c2f98bb165762887d4de64482b4b560ebd80eda39",
+    "hazirla_raporu_kaynak_sha256": "00a1fbca4f656aeb0438a05c2f98bb165762887d4de64482b4b560ebd80eda39",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 1.0,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m09_pvp_arena.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.85,
+    "bit_hizi_bps": 115737,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m09_pvp_arena.ogg",
+   "boyut": 581447,
+   "sha256": "84d41c4c20bcc78a477a668e864d97affd12b2d6cc7d82031682e409f0f7f2ab",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 132.8565,
+   "bit_hizi_bps": 35012,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.8,
+   "lra": 6.7,
+   "tp_dbtp": -0.7,
+   "ornek_tepe_dbfs": -0.75,
+   "rms_dbfs": -18.19,
+   "cozulen_ornek": 6376800,
+   "cozulen_sure_sn": 132.85,
+   "dikis_ham": {
+    "rms_fark_db": 0.73,
+    "sicrama": 0.09672,
+    "yerel_p99": 0.04702,
+    "sicrama_orani": 2.06,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m09_pvp_arena"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "6c14e1915e0c0f0cbd12b754b7cd09003b396a723bd896e21a80fa750822791a",
+    "hazirla_raporu_kaynak_sha256": "6c14e1915e0c0f0cbd12b754b7cd09003b396a723bd896e21a80fa750822791a",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9822,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m09_pvp_arena.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 132.8565,
+    "bit_hizi_bps": 35012,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m10_sancak_anit.m4a",
+   "boyut": 1122535,
+   "sha256": "dc7adc9a23e1e8e69a2cf228c1503f94def8efb731f0c686ce72fb522b353b71",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 135.765,
+   "bit_hizi_bps": 66145,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 2.0,
+   "tp_dbtp": -1.8,
+   "ornek_tepe_dbfs": -1.9,
+   "rms_dbfs": -18.4,
+   "cozulen_ornek": 6516736,
+   "cozulen_sure_sn": 135.7653,
+   "dikis_ham": {
+    "rms_fark_db": 3.24,
+    "sicrama": 0.01895,
+    "yerel_p99": 0.03768,
+    "sicrama_orani": 0.5,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m10_sancak_anit"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "b0faaf4bd10a8803e85c0e1661b7c40ad84c43031befc127514468ebb849d77c",
+    "hazirla_raporu_kaynak_sha256": "b0faaf4bd10a8803e85c0e1661b7c40ad84c43031befc127514468ebb849d77c",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9558,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m10_sancak_anit.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 135.765,
+    "bit_hizi_bps": 66145,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m10_sancak_anit.ogg",
+   "boyut": 575243,
+   "sha256": "4831685a9df2d2f6d75e62cdaf2eace2c8de9a48e388857ead117259e942f49d",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 135.7565,
+   "bit_hizi_bps": 33898,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 2.0,
+   "tp_dbtp": -3.8,
+   "ornek_tepe_dbfs": -3.79,
+   "rms_dbfs": -18.38,
+   "cozulen_ornek": 6516000,
+   "cozulen_sure_sn": 135.75,
+   "dikis_ham": {
+    "rms_fark_db": 0.3,
+    "sicrama": 0.03254,
+    "yerel_p99": 0.03967,
+    "sicrama_orani": 0.82,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m10_sancak_anit"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "7ee7cde9e298dc4924ffcae4746f06af66abf9c17b6286e9a560435319ade760",
+    "hazirla_raporu_kaynak_sha256": "7ee7cde9e298dc4924ffcae4746f06af66abf9c17b6286e9a560435319ade760",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.971,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m10_sancak_anit.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 135.7565,
+    "bit_hizi_bps": 33898,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m11_hisar_kusatma.m4a",
+   "boyut": 1086056,
+   "sha256": "99588a264ad7cc43a78fe0637ace9ec3db2269160c44a55fe1dfbd8c18f6c3e5",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 131.264,
+   "bit_hizi_bps": 66190,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 5.9,
+   "tp_dbtp": -2.9,
+   "ornek_tepe_dbfs": -2.98,
+   "rms_dbfs": -18.59,
+   "cozulen_ornek": 6300672,
+   "cozulen_sure_sn": 131.264,
+   "dikis_ham": {
+    "rms_fark_db": 4.14,
+    "sicrama": 0.02376,
+    "yerel_p99": 0.0769,
+    "sicrama_orani": 0.31,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m11_hisar_kusatma"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "44adfd24da2220b4751af9419a577408d93111f2b59642e56a50643ef49088da",
+    "hazirla_raporu_kaynak_sha256": "44adfd24da2220b4751af9419a577408d93111f2b59642e56a50643ef49088da",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9547,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m11_hisar_kusatma.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 131.264,
+    "bit_hizi_bps": 66190,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m11_hisar_kusatma.ogg",
+   "boyut": 542479,
+   "sha256": "7b745b8592fc6cac6ccb7bcfc09a2990a981d7908a3605e8cfcc21905849f18d",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 131.2565,
+   "bit_hizi_bps": 33063,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 6.0,
+   "tp_dbtp": -4.2,
+   "ornek_tepe_dbfs": -4.38,
+   "rms_dbfs": -18.62,
+   "cozulen_ornek": 6300000,
+   "cozulen_sure_sn": 131.25,
+   "dikis_ham": {
+    "rms_fark_db": 2.08,
+    "sicrama": 0.0048,
+    "yerel_p99": 0.05931,
+    "sicrama_orani": 0.08,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m11_hisar_kusatma"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "b7dc805481e806100454d2323197d41b3151b6fc5ba54c3b69427d62800f19ac",
+    "hazirla_raporu_kaynak_sha256": "b7dc805481e806100454d2323197d41b3151b6fc5ba54c3b69427d62800f19ac",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9701,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m11_hisar_kusatma.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 131.2565,
+    "bit_hizi_bps": 33063,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m12_kristal_nobeti.m4a",
+   "boyut": 1102100,
+   "sha256": "24233a178c6a2ed4fd605f6094873c37b86bdb58d50f612afc7999622333207f",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 133.056,
+   "bit_hizi_bps": 66263,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -15.9,
+   "lra": 1.8,
+   "tp_dbtp": -3.1,
+   "ornek_tepe_dbfs": -3.14,
+   "rms_dbfs": -18.72,
+   "cozulen_ornek": 6386688,
+   "cozulen_sure_sn": 133.056,
+   "dikis_ham": {
+    "rms_fark_db": 3.31,
+    "sicrama": 0.02258,
+    "yerel_p99": 0.06649,
+    "sicrama_orani": 0.34,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m12_kristal_nobeti"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "278b5db422919646d24127e0ef31d0608e2870124f538a03e34f2c7a81e481c7",
+    "hazirla_raporu_kaynak_sha256": "278b5db422919646d24127e0ef31d0608e2870124f538a03e34f2c7a81e481c7",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9579,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m12_kristal_nobeti.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 133.056,
+    "bit_hizi_bps": 66263,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m12_kristal_nobeti.ogg",
+   "boyut": 525496,
+   "sha256": "98734a314777062f28606d911f5f0643a8b35701ba5d2e891196976612b51db1",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 133.0565,
+   "bit_hizi_bps": 31595,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 1.9,
+   "tp_dbtp": -4.1,
+   "ornek_tepe_dbfs": -4.11,
+   "rms_dbfs": -18.78,
+   "cozulen_ornek": 6386400,
+   "cozulen_sure_sn": 133.05,
+   "dikis_ham": {
+    "rms_fark_db": 3.61,
+    "sicrama": 0.13048,
+    "yerel_p99": 0.07125,
+    "sicrama_orani": 1.83,
+    "tik_supheli": false,
+    "duzey_basamagi": true
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m12_kristal_nobeti"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "6bbefbc18eadb7d89327d34623cd06a2d6607f315f545e9b9c90763dd140d4ac",
+    "hazirla_raporu_kaynak_sha256": "6bbefbc18eadb7d89327d34623cd06a2d6607f315f545e9b9c90763dd140d4ac",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.965,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m12_kristal_nobeti.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 133.0565,
+    "bit_hizi_bps": 31595,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m13_hikaye_destan.m4a",
+   "boyut": 1069250,
+   "sha256": "28fc2e0efc6e071f6337f7b9e7ccaec4f5b2663d9c1036b159a3306b4e8e864b",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 129.216,
+   "bit_hizi_bps": 66199,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.0,
+   "lra": 8.9,
+   "tp_dbtp": -2.7,
+   "ornek_tepe_dbfs": -2.69,
+   "rms_dbfs": -18.45,
+   "cozulen_ornek": 6202368,
+   "cozulen_sure_sn": 129.216,
+   "dikis_ham": {
+    "rms_fark_db": 0.77,
+    "sicrama": 0.0131,
+    "yerel_p99": 0.05322,
+    "sicrama_orani": 0.25,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m13_hikaye_destan"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "3d6f85dbce60e2367902654fa66f309fbf376e8dea650295e61955992460a8d6",
+    "hazirla_raporu_kaynak_sha256": "3d6f85dbce60e2367902654fa66f309fbf376e8dea650295e61955992460a8d6",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9561,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m13_hikaye_destan.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 129.216,
+    "bit_hizi_bps": 66199,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m13_hikaye_destan.ogg",
+   "boyut": 551513,
+   "sha256": "aa09a5fc1b7ac227fd99fc8c5d53cbc1674a9f589fc590efed746124306b9f21",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 129.2065,
+   "bit_hizi_bps": 34147,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 9.0,
+   "tp_dbtp": -4.0,
+   "ornek_tepe_dbfs": -4.03,
+   "rms_dbfs": -18.42,
+   "cozulen_ornek": 6201600,
+   "cozulen_sure_sn": 129.2,
+   "dikis_ham": {
+    "rms_fark_db": 3.43,
+    "sicrama": 0.15753,
+    "yerel_p99": 0.06283,
+    "sicrama_orani": 2.51,
+    "tik_supheli": true,
+    "duzey_basamagi": true
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m13_hikaye_destan"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "e9abe65f6ed4d281abc0500e488ff35ad30e9896b9a34a4faa7c0d859c400ad9",
+    "hazirla_raporu_kaynak_sha256": "e9abe65f6ed4d281abc0500e488ff35ad30e9896b9a34a4faa7c0d859c400ad9",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9688,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m13_hikaye_destan.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 129.2065,
+    "bit_hizi_bps": 34147,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m14_han.m4a",
+   "boyut": 1071288,
+   "sha256": "4c65fc13c5754506e478399f5ef4024ea871a1997f46e5d3e61d9140684760ab",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 129.301,
+   "bit_hizi_bps": 66281,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.0,
+   "lra": 4.8,
+   "tp_dbtp": -2.0,
+   "ornek_tepe_dbfs": -2.0,
+   "rms_dbfs": -17.93,
+   "cozulen_ornek": 6206464,
+   "cozulen_sure_sn": 129.3013,
+   "dikis_ham": {
+    "rms_fark_db": 1.38,
+    "sicrama": 0.00719,
+    "yerel_p99": 0.02641,
+    "sicrama_orani": 0.27,
+    "tik_supheli": false,
+    "duzey_basamagi": false
+   },
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m14_han"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "f176112501de685a304e5d5864ee9837837a5201727a7a9a8d21b06327982b1c",
+    "hazirla_raporu_kaynak_sha256": "f176112501de685a304e5d5864ee9837837a5201727a7a9a8d21b06327982b1c",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9697,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/m14_han.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 129.301,
+    "bit_hizi_bps": 66281,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/m14_han.ogg",
+   "boyut": 586671,
+   "sha256": "39f03abc7b9528563ad0f49b578215b4f4c584833fe666430c021d0c3ed7970d",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 129.3065,
+   "bit_hizi_bps": 36296,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.0,
+   "lra": 4.7,
+   "tp_dbtp": -3.5,
+   "ornek_tepe_dbfs": -3.56,
+   "rms_dbfs": -17.88,
+   "cozulen_ornek": 6206400,
+   "cozulen_sure_sn": 129.3,
+   "dikis_ham": {
+    "rms_fark_db": 2.26,
+    "sicrama": 0.12167,
+    "yerel_p99": 0.02182,
+    "sicrama_orani": 5.58,
+    "tik_supheli": true,
+    "duzey_basamagi": false
+   },
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:m14_han"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "bfea7272b0d3b72d54961d20a3c3a6cfd607fd39261359b70dd14acc8162f79d",
+    "hazirla_raporu_kaynak_sha256": "bfea7272b0d3b72d54961d20a3c3a6cfd607fd39261359b70dd14acc8162f79d",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9811,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/m14_han.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 129.3065,
+    "bit_hizi_bps": 36296,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s01_zafer.m4a",
+   "boyut": 78975,
+   "sha256": "bc69b3da6705c5afac53cfa0da57b2ec23d0dc95dffc983ebae83dd29f176a68",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.514,
+   "bit_hizi_bps": 66407,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -14.6,
+   "lra": 0.9,
+   "tp_dbtp": -3.7,
+   "ornek_tepe_dbfs": -3.76,
+   "rms_dbfs": -17.15,
+   "cozulen_ornek": 456704,
+   "cozulen_sure_sn": 9.5147,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s01_zafer"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "0ddbc8c2f42a1803ee974fea567b50ebd159e94b0cc513b4ff9d1566b88950e4",
+    "hazirla_raporu_kaynak_sha256": "0ddbc8c2f42a1803ee974fea567b50ebd159e94b0cc513b4ff9d1566b88950e4",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.983,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/s01_zafer.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.514,
+    "bit_hizi_bps": 66407,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s01_zafer.ogg",
+   "boyut": 42590,
+   "sha256": "968ba2a95cfccd667cd9438e1990e39b3675c89e4dde6b847229c7d540ef8bc3",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.5065,
+   "bit_hizi_bps": 35840,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -14.3,
+   "lra": 0.8,
+   "tp_dbtp": -3.6,
+   "ornek_tepe_dbfs": -3.61,
+   "rms_dbfs": -16.84,
+   "cozulen_ornek": 456000,
+   "cozulen_sure_sn": 9.5,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s01_zafer"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "c467bcf57aae8541de610c787c9a1a6a0cdb8c91650a207b4f0da29dfd2a1983",
+    "hazirla_raporu_kaynak_sha256": "c467bcf57aae8541de610c787c9a1a6a0cdb8c91650a207b4f0da29dfd2a1983",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9836,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/s01_zafer.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.5065,
+    "bit_hizi_bps": 35840,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s02_yenilgi.m4a",
+   "boyut": 78951,
+   "sha256": "655980017c43536f9e0d08993b18b2af0931fbe30f8e03a00aed6f7907441de9",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.514,
+   "bit_hizi_bps": 66387,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -14.5,
+   "lra": 1.2,
+   "tp_dbtp": -4.1,
+   "ornek_tepe_dbfs": -4.08,
+   "rms_dbfs": -16.89,
+   "cozulen_ornek": 456704,
+   "cozulen_sure_sn": 9.5147,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s02_yenilgi"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "e3f318980a31d1558f934292d5f763ffc5e310f35a03b03335269dc244a70a88",
+    "hazirla_raporu_kaynak_sha256": "e3f318980a31d1558f934292d5f763ffc5e310f35a03b03335269dc244a70a88",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9784,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/s02_yenilgi.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.514,
+    "bit_hizi_bps": 66387,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s02_yenilgi.ogg",
+   "boyut": 41388,
+   "sha256": "4b3f0f696f83a476a9c34ec701fd9cab03aef58e307f5557f0e044ba4cfd64ca",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.5065,
+   "bit_hizi_bps": 34829,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -14.2,
+   "lra": 1.2,
+   "tp_dbtp": -3.6,
+   "ornek_tepe_dbfs": -3.59,
+   "rms_dbfs": -16.5,
+   "cozulen_ornek": 456000,
+   "cozulen_sure_sn": 9.5,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s02_yenilgi"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "fa2e198883a361bf28fa9fa6f55afe1a954bd1e06d308e48c5767f40fb0afc5c",
+    "hazirla_raporu_kaynak_sha256": "fa2e198883a361bf28fa9fa6f55afe1a954bd1e06d308e48c5767f40fb0afc5c",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9784,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/s02_yenilgi.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.5065,
+    "bit_hizi_bps": 34829,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s03_seviye_atlama.m4a",
+   "boyut": 78691,
+   "sha256": "4b5e6936cfd2fe4e1924df17df825159a1f5a780221e0c9054f4df18defce238",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.514,
+   "bit_hizi_bps": 66168,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -14.7,
+   "lra": 1.1,
+   "tp_dbtp": -0.1,
+   "ornek_tepe_dbfs": -0.14,
+   "rms_dbfs": -17.38,
+   "cozulen_ornek": 456704,
+   "cozulen_sure_sn": 9.5147,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s03_seviye_atlama"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "e4a78361ed4a7260b0a869eefd15696bb8ea9cd405285a993e0393142b326292",
+    "hazirla_raporu_kaynak_sha256": "e4a78361ed4a7260b0a869eefd15696bb8ea9cd405285a993e0393142b326292",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9648,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/s03_seviye_atlama.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.514,
+    "bit_hizi_bps": 66168,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s03_seviye_atlama.ogg",
+   "boyut": 45570,
+   "sha256": "7c9064c85ec7d99bf81057703b4258d2ac24f08e5e785f10d8f36ec4b0a22c7c",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.5065,
+   "bit_hizi_bps": 38348,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -14.6,
+   "lra": 1.5,
+   "tp_dbtp": -1.5,
+   "ornek_tepe_dbfs": -1.57,
+   "rms_dbfs": -17.23,
+   "cozulen_ornek": 456000,
+   "cozulen_sure_sn": 9.5,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s03_seviye_atlama"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "b56096d876eab4c743691dbfa3387a60588971af82b5db91e103d3567120b111",
+    "hazirla_raporu_kaynak_sha256": "b56096d876eab4c743691dbfa3387a60588971af82b5db91e103d3567120b111",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9921,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/s03_seviye_atlama.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.5065,
+    "bit_hizi_bps": 38348,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s04_cagri_borusu.m4a",
+   "boyut": 74744,
+   "sha256": "455f8ce64dee2fa715ae3c00ae8e607bc381fface6748d9191376797f7469bf4",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.002,
+   "bit_hizi_bps": 66424,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -14.5,
+   "lra": 1.4,
+   "tp_dbtp": -4.5,
+   "ornek_tepe_dbfs": -4.5,
+   "rms_dbfs": -17.17,
+   "cozulen_ornek": 432128,
+   "cozulen_sure_sn": 9.0027,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s04_cagri_borusu"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "675bde95e7ee51f0d29e24df7faea395e155f8d8cd63f330739cc43c0470e909",
+    "hazirla_raporu_kaynak_sha256": "675bde95e7ee51f0d29e24df7faea395e155f8d8cd63f330739cc43c0470e909",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9764,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mm4a/audio/s04_cagri_borusu.m4a",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.002,
+    "bit_hizi_bps": 66424,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/muzik/s04_cagri_borusu.ogg",
+   "boyut": 36550,
+   "sha256": "e2641f27b757cce3bc01ceb06632867fb653395a7c249148faed95082ae1bf40",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 9.0065,
+   "bit_hizi_bps": 32465,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -14.2,
+   "lra": 1.3,
+   "tp_dbtp": -4.8,
+   "ornek_tepe_dbfs": -5.02,
+   "rms_dbfs": -16.9,
+   "cozulen_ornek": 432000,
+   "cozulen_sure_sn": 9.0,
+   "tur": "muzik_v51",
+   "bagli_kimlikler": [
+    "muzik:s04_cagri_borusu"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": {
+    "manifest_sha256": "7fa7fe4559cd9cc3ba66fd83fc43c0ad92de156a79e9cc2c8bdbfa4fb9da34c8",
+    "hazirla_raporu_kaynak_sha256": "7fa7fe4559cd9cc3ba66fd83fc43c0ad92de156a79e9cc2c8bdbfa4fb9da34c8",
+    "rapor_manifest_ayni": true,
+    "calisma_sha_esit": false,
+    "teslim_dosyasi_sha_esit_manifest": true,
+    "teslim_pcm_ilintisi_ilk30sn": 0.9709,
+    "teslim_dosyasi": "/home/claude/korant_work/ses/mogg/audio/s04_cagri_borusu.ogg",
+    "not": "çalışma zamanı kopyası teslimden yeniden kodlanmış (Opus 32k / AAC 64k; F-013) ya da akış kopyası (m02/m09 .m4a)"
+   },
+   "lisans_durumu": "KISMI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 9.0065,
+    "bit_hizi_bps": 32465,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/npc-elentha.m4a",
+   "boyut": 657269,
+   "sha256": "a1ae56fad7f290f0fd9008f98e2682442a32ccab2f39c064e4374d2e85b7946c",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 1,
+   "sure_sn": 56.759,
+   "bit_hizi_bps": 92639,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.2,
+   "lra": 2.5,
+   "tp_dbtp": -1.5,
+   "ornek_tepe_dbfs": -1.53,
+   "rms_dbfs": -17.09,
+   "cozulen_ornek": 2724864,
+   "cozulen_sure_sn": 56.768,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "npc_sprite",
+   "bagli_kimlikler": [
+    "npc_sprite:elentha"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "LISANS_BELIRSIZ",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 1,
+    "sure_sn": 56.759,
+    "bit_hizi_bps": 92639,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/npc-elentha.ogg",
+   "boyut": 477505,
+   "sha256": "be57057c5abdc5f0e91b9832dddca99e9675b0cfb77c85a2db34f3a1fc6bf64f",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 1,
+   "sure_sn": 56.7652,
+   "bit_hizi_bps": 67295,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -16.2,
+   "lra": 2.6,
+   "tp_dbtp": -1.2,
+   "ornek_tepe_dbfs": -1.38,
+   "rms_dbfs": -17.06,
+   "cozulen_ornek": 2724417,
+   "cozulen_sure_sn": 56.7587,
+   "tur": "npc_sprite",
+   "bagli_kimlikler": [
+    "npc_sprite:elentha"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "LISANS_BELIRSIZ",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 1,
+    "sure_sn": 56.7652,
+    "bit_hizi_bps": 67295,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/npc-kragmir.m4a",
+   "boyut": 529956,
+   "sha256": "7e1dadee1ede6c0fc5845ff45e8ee13d7515b71aaed93d487d60b2122374994f",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 1,
+   "sure_sn": 46.686,
+   "bit_hizi_bps": 90811,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -16.0,
+   "lra": 2.3,
+   "tp_dbtp": -1.5,
+   "ornek_tepe_dbfs": -1.63,
+   "rms_dbfs": -17.15,
+   "cozulen_ornek": 2241536,
+   "cozulen_sure_sn": 46.6987,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "npc_sprite",
+   "bagli_kimlikler": [
+    "npc_sprite:kragmir"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "LISANS_BELIRSIZ",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 1,
+    "sure_sn": 46.686,
+    "bit_hizi_bps": 90811,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/npc-kragmir.ogg",
+   "boyut": 389283,
+   "sha256": "1569337b23e323f7458295ffa007d57bbc2e51e710e46f4ac0b5f3a323e8fe80",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 1,
+   "sure_sn": 46.6929,
+   "bit_hizi_bps": 66696,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -15.9,
+   "lra": 2.3,
+   "tp_dbtp": -1.4,
+   "ornek_tepe_dbfs": -1.5,
+   "rms_dbfs": -17.12,
+   "cozulen_ornek": 2240946,
+   "cozulen_sure_sn": 46.6864,
+   "tur": "npc_sprite",
+   "bagli_kimlikler": [
+    "npc_sprite:kragmir"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "LISANS_BELIRSIZ",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 1,
+    "sure_sn": 46.6929,
+    "bit_hizi_bps": 66696,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/sfx.m4a",
+   "boyut": 736576,
+   "sha256": "110ea630ff92401ed68e0b223c34f6735a5c922cb69268beffa72046ecf654cd",
+   "kodek": "aac",
+   "profil": "LC",
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 54.02,
+   "bit_hizi_bps": 109081,
+   "kap": "mov,mp4,m4a,3gp,3g2,mj2",
+   "etiketler": {
+    "encoder": "Lavf60.16.100",
+    "language": "und",
+    "handler_name": "SoundHandler",
+    "vendor_id": "[0][0][0][0]"
+   },
+   "lufs": -17.8,
+   "lra": 3.7,
+   "tp_dbtp": -4.3,
+   "ornek_tepe_dbfs": -4.36,
+   "rms_dbfs": -21.46,
+   "cozulen_ornek": 2593792,
+   "cozulen_sure_sn": 54.0373,
+   "m4a_editlistsiz_fazla_ornek": 1024,
+   "tur": "sfx_sprite",
+   "bagli_kimlikler": [
+    "sfx_sprite"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "aac",
+    "profil": "LC",
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 54.02,
+    "bit_hizi_bps": 109081,
+    "kap": "mov,mp4,m4a,3gp,3g2,mj2"
+   },
+   "yeniden_olcum_fark": {}
+  },
+  {
+   "yol": "audio/v51/sfx.ogg",
+   "boyut": 623993,
+   "sha256": "f55ec7d6b13e92d181f64ba4254d149fff6a3a78de77cf0b51f43f2444871ed8",
+   "kodek": "opus",
+   "profil": null,
+   "ornekleme_hz": 48000,
+   "kanal": 2,
+   "sure_sn": 54.0265,
+   "bit_hizi_bps": 92398,
+   "kap": "ogg",
+   "etiketler": {
+    "encoder": "Lavc60.31.102 libopus"
+   },
+   "lufs": -17.8,
+   "lra": 3.8,
+   "tp_dbtp": -4.0,
+   "ornek_tepe_dbfs": -4.0,
+   "rms_dbfs": -21.44,
+   "cozulen_ornek": 2592959,
+   "cozulen_sure_sn": 54.02,
+   "tur": "sfx_sprite",
+   "bagli_kimlikler": [
+    "sfx_sprite"
+   ],
+   "bagli": true,
+   "teslim_baglantisi": null,
+   "lisans_durumu": "BELGELI",
+   "olcum_kaynagi": "eski_manifest_sha_eslesti",
+   "yeniden_olcum": {
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 54.0265,
+    "bit_hizi_bps": 92398,
+    "kap": "ogg"
+   },
+   "yeniden_olcum_fark": {}
+  }
+ ],
+ "kaldirilan": [
+  {
+   "yol": "audio/arka-plan.mp3",
+   "gerekce": "Eski arka plan müziği; yayından kaldırıldı (devir kaydı §14/§15). Kodda başvuru yok.",
+   "kaldiran_commit": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef",
+   "kaldirma_tarihi": "2026-12-08T20:02:48+00:00",
+   "kodda_basvuru": [],
+   "eski_kayit": {
+    "yol": "audio/arka-plan.mp3",
+    "boyut": 1399464,
+    "sha256": "76674bc9f02e8d8ba6fc1f848c3f2a77e3d67ee865647cd26461581bcdd7c20c",
+    "kodek": "mp3",
+    "profil": null,
+    "ornekleme_hz": 44100,
+    "kanal": 2,
+    "sure_sn": 174.8898,
+    "bit_hizi_bps": 64015,
+    "kap": "mp3",
+    "etiketler": {
+     "encoder": "Lavc60.31"
+    },
+    "lufs": -13.0,
+    "lra": 5.4,
+    "tp_dbtp": -0.5,
+    "ornek_tepe_dbfs": -0.56,
+    "rms_dbfs": -15.21,
+    "cozulen_ornek": 8392621,
+    "cozulen_sure_sn": 174.8463,
+    "dikis_ham": {
+     "rms_fark_db": 13.23,
+     "sicrama": 0.0,
+     "yerel_p99": 0.0,
+     "sicrama_orani": 0.0,
+     "tik_supheli": false,
+     "duzey_basamagi": true
+    },
+    "tur": "eski_muzik",
+    "bagli_kimlikler": [
+     "eski_muzik:mus.tema"
+    ],
+    "bagli": true,
+    "teslim_baglantisi": null,
+    "lisans_durumu": "LISANS_BELIRSIZ"
+   }
+  },
+  {
+   "yol": "audio/arka-plan.ogg",
+   "gerekce": "Eski arka plan müziği; yayından kaldırıldı (devir kaydı §14/§15). Kodda başvuru yok.",
+   "kaldiran_commit": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef",
+   "kaldirma_tarihi": "2026-12-08T20:02:48+00:00",
+   "kodda_basvuru": [],
+   "eski_kayit": {
+    "yol": "audio/arka-plan.ogg",
+    "boyut": 755556,
+    "sha256": "af7b287d0ac68a5f8255482709955f947a9607cad356c37f8add09ca85a0c6de",
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 174.8528,
+    "bit_hizi_bps": 34568,
+    "kap": "ogg",
+    "etiketler": {
+     "encoder": "Lavc60.31.102 libopus"
+    },
+    "lufs": -12.5,
+    "lra": 5.4,
+    "tp_dbtp": 0.7,
+    "ornek_tepe_dbfs": 0.64,
+    "rms_dbfs": -14.75,
+    "cozulen_ornek": 8392621,
+    "cozulen_sure_sn": 174.8463,
+    "dikis_ham": {
+     "rms_fark_db": 7.12,
+     "sicrama": 3e-05,
+     "yerel_p99": 2e-05,
+     "sicrama_orani": 1.59,
+     "tik_supheli": false,
+     "duzey_basamagi": true
+    },
+    "tur": "eski_muzik",
+    "bagli_kimlikler": [
+     "eski_muzik:mus.tema"
+    ],
+    "bagli": true,
+    "teslim_baglantisi": null,
+    "lisans_durumu": "LISANS_BELIRSIZ"
+   }
+  },
+  {
+   "yol": "audio/boss.mp3",
+   "gerekce": "Eski boss müziği; yayından kaldırıldı (devir kaydı §14/§15). Kodda başvuru yok.",
+   "kaldiran_commit": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef",
+   "kaldirma_tarihi": "2026-12-08T20:02:48+00:00",
+   "kodda_basvuru": [],
+   "eski_kayit": {
+    "yol": "audio/boss.mp3",
+    "boyut": 846086,
+    "sha256": "91d29eab0a2c79712ba85addb87e28163e5a0d0ee73ad728b8a609e76d62efc2",
+    "kodek": "mp3",
+    "profil": null,
+    "ornekleme_hz": 44100,
+    "kanal": 2,
+    "sure_sn": 105.7176,
+    "bit_hizi_bps": 64026,
+    "kap": "mp3",
+    "etiketler": {
+     "encoder": "Lavc60.31"
+    },
+    "lufs": -14.2,
+    "lra": 7.9,
+    "tp_dbtp": -0.6,
+    "ornek_tepe_dbfs": -0.64,
+    "rms_dbfs": -15.19,
+    "cozulen_ornek": 5072353,
+    "cozulen_sure_sn": 105.674,
+    "dikis_ham": {
+     "rms_fark_db": 116.01,
+     "sicrama": 0.0,
+     "yerel_p99": 0.0,
+     "sicrama_orani": 0.0,
+     "tik_supheli": false,
+     "duzey_basamagi": true
+    },
+    "tur": "eski_muzik",
+    "bagli_kimlikler": [
+     "eski_muzik:mus.boss"
+    ],
+    "bagli": true,
+    "teslim_baglantisi": null,
+    "lisans_durumu": "LISANS_BELIRSIZ"
+   }
+  },
+  {
+   "yol": "audio/boss.ogg",
+   "gerekce": "Eski boss müziği; yayından kaldırıldı (devir kaydı §14/§15). Kodda başvuru yok.",
+   "kaldiran_commit": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef",
+   "kaldirma_tarihi": "2026-12-08T20:02:48+00:00",
+   "kodda_basvuru": [],
+   "eski_kayit": {
+    "yol": "audio/boss.ogg",
+    "boyut": 373443,
+    "sha256": "e3d49b445c00e2c0b130b186d3822e91996239470068c2844466f38c5d0ede77",
+    "kodek": "opus",
+    "profil": null,
+    "ornekleme_hz": 48000,
+    "kanal": 2,
+    "sure_sn": 105.6805,
+    "bit_hizi_bps": 28269,
+    "kap": "ogg",
+    "etiketler": {
+     "encoder": "Lavc60.31.102 libopus"
+    },
+    "lufs": -13.8,
+    "lra": 8.0,
+    "tp_dbtp": 0.6,
+    "ornek_tepe_dbfs": 0.63,
+    "rms_dbfs": -14.73,
+    "cozulen_ornek": 5072353,
+    "cozulen_sure_sn": 105.674,
+    "dikis_ham": {
+     "rms_fark_db": 799.58,
+     "sicrama": 0.0,
+     "yerel_p99": 2e-05,
+     "sicrama_orani": 0.0,
+     "tik_supheli": false,
+     "duzey_basamagi": true
+    },
+    "tur": "eski_muzik",
+    "bagli_kimlikler": [
+     "eski_muzik:mus.boss"
+    ],
+    "bagli": true,
+    "teslim_baglantisi": null,
+    "lisans_durumu": "LISANS_BELIRSIZ"
+   }
+  }
+ ],
+ "ses_disi": [
+  {
+   "yol": "audio/v51/LICENSE-ACE-STEP-MIT.txt",
+   "boyut": 1240,
+   "sha256": "f538ca73359ce5cdc82e79198fe4e41e2f683fcc8f5c77fbed60dbe614e8e37e",
+   "satir": 22,
+   "ilk_satir": "MIT License — ACE-Step 1.5 Music Generation Assets (§15)",
+   "metin": "MIT License — ACE-Step 1.5 Music Generation Assets (§15)\n\nThe V51 background music loops under audio/v51/muzik/ (m01..m11) were generated\nusing ACE-Step 1.5 and are distributed under the terms of the MIT License:\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  }
+ ],
+ "tasinmayan_bolumler": {
+  "not": "Kaynak manifestin dosya dışı bölümleri (kimlikler, teslim_butunlugu, olcum özetleri, lisans kayıtları, bağlantı) buraya kopyalanmadı; o tarihli kayıt olarak SES_MANIFEST.json içinde durur ve kaldırılan 4 dosyayı da sayar. Güncel bağlantı ölçümü: test/ses/ses_baglanti.mjs.",
+  "bolumler": [
+   "acilis_muzigi",
+   "baglanti",
+   "eksik_kimlik_dosyasi",
+   "kimlikler",
+   "lisans_kayit_dosyalari",
+   "lisans_kayitlari_arasi",
+   "lisans_ozeti",
+   "neon_manifest_notlari",
+   "olcum",
+   "parca_teslim_ilintisi",
+   "sayilar",
+   "teslim_butunlugu",
+   "tutarlilik",
+   "yetim_dosya",
+   "yinelenen"
+  ]
+ },
+ "sonuc": "GECTI"
+}

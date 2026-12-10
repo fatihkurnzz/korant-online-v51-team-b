@@ -1,9 +1,11 @@
 // NI-3 — Rehber/arayüz kural metni ↔ kural kaynağı yeniden denetimi (geliştirici denetimi; bağımsız kabul DEĞİL). Hiçbir oyun dosyasına yazmaz.
 //   node --experimental-default-type=module tools/kabul/ni3_denetim.mjs <oyun-son> <cikti.json>
+// 10.12.2026 güncellemesi: 8, V6, V7 denetimleri yeni duruma göre yazıldı (Muska metni EN anahtarıyla; jeton kaynağı content.js HIZLI_AV_JETON;
+// Rehber bölümü kuraldan canlı okuma + konu kapsamı + EN). Eski sürüm V6'da yalnız sabit dosya listesine, V7'de yalnız iki sözcüğe bakıyordu.
 // Dayanak: docs/B_KOORDINASYON/kanit_fable/b6/b2_tur2/d_ni3/NI3_DENETIM.md (07.12.2026, 10 bulgu) + V51K (Keşif / Hızlı Av) metinleri.
 // Yöntem: kural değerleri shared/*.js'ten içe aktarılır; metinler kaynak dosyalardan statik okunur (şablon ifadeleri dahil).
 // Durum: KAPALI (metin kuralla tutarlı / canlı okunuyor) · ACIK (çelişki ya da eksik sürüyor) · BILGI (oyuncuya görünmeyen kalıntı).
-import { readFileSync, writeFileSync } from 'node:fs'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 const root = resolve(process.argv[2] || 'oyun-son'), cikti = process.argv[3];
 const S = n => import(pathToFileURL(resolve(root, 'shared', n + '.js')));
 const oku = f => readFileSync(resolve(root, f), 'utf8');
@@ -11,7 +13,7 @@ const satir = (f, re) => { const L = oku(f).split('\n'); const i = L.findIndex(l
 const [items, baskin, katki, content, rules, kesif, clan] = await Promise.all(['items', 'baskin', 'katki', 'content', 'rules', 'kesif', 'clan'].map(S));
 const tr = x => String(x).replace('.', ',');
 const reh = oku('js/ui-rehber.js'), bas = oku('js/ui-baskin.js'), kal = oku('js/ui-kalicilik.js'), bat = oku('js/ui-battle.js'), esy = oku('js/ui-esya.js'),
-  eri = oku('js/ui-erisim.js'), town = oku('js/ui-town.js'), en = oku('js/i18n/en-ui.js'), kes = oku('js/ui-kesif.js');
+  eri = oku('js/ui-erisim.js'), town = oku('js/ui-town.js'), en = oku('js/i18n/en-ui.js'), cc = oku('js/i18n/en-content.js'), kes = oku('js/ui-kesif.js');
 const B = []; const ekle = (no, ad, durum, kanit, not = '') => B.push({ no, ad, durum, kanit, not });
 const cap = katki.KATKI.cap;
 
@@ -38,11 +40,11 @@ ekle(5, 'Rehber: KO takısı artı tavanı istisnası', /KO takılarında en ço
 ekle(6, 'Rehber: ölü UP_BREAK "kırılır" metin dalı', /UP_BREAK/.test(reh) || /kırılır \(\+/.test(reh) ? 'ACIK' : 'KAPALI', [satir('js/ui-rehber.js', /ayrı kırılma yoktur/)], `UP_BREAK tümü 0: ${items.UP_BREAK.every(x => x === 0)}`);
 ekle(7, 'Arayüz: "Kırılma! … +5 döndü" kalıntı metni', /Kırılma!/.test(esy) || /Kırılma!/.test(eri) ? 'ACIK' : 'KAPALI', [satir('js/ui-erisim.js', /'anvil\.break'/)], `ui-erisim 'anvil.break' etiketi: ${eri.match(/'anvil\.break': '([^']+)'/)?.[1]}`);
 { const d = clan.CLAN_SHOP?.find?.(x => x.id === 'muska')?.desc ?? oku('shared/clan.js').match(/id: 'muska'[^\n]*desc: '([^']+)'/)?.[1];
-  ekle(8, 'Klan dükkânı Muska açıklaması: +6 ve üstü koşulu', /\+6|\+\$\{SAFE_PLUS \+ 1\}/.test(d || '') ? 'KAPALI' : 'ACIK', [satir('shared/clan.js', /id: 'muska'/)], `metin: "${d}"; kural: +${items.SAFE_PLUS} ve altında Muska reddedilir (game.js charm-useless). shared/ dosyası: bu görevde değiştirilmedi`); }
+  ekle(8, 'Klan dükkânı Muska açıklaması: +6 ve üstü koşulu', new RegExp(`\\+${items.SAFE_PLUS + 1} ve üstünde`).test(d || '') && cc.includes(`"${d}"`) ? 'KAPALI' : 'ACIK', [satir('shared/clan.js', /id: 'muska'/), satir('js/i18n/en-content.js', /"Örste \+6 ve üstünde seviye kaybını önler"/)], `metin: "${d}"; kural: +${items.SAFE_PLUS} ve altında Muska reddedilir (game.js charm-useless); EN içerik sözlüğünde anahtar: ${cc.includes(`"${d}"`)}`); }
 { const m = town.match(/Boss'lardan[^<`]*/)?.[0] || '';
   ekle(9, 'Kasaba: Muska kaynak listesi', /Karaborsa/.test(m) && /Çark/.test(m) && /görev/.test(m) ? 'KAPALI' : 'ACIK', [satir('js/ui-town.js', /Boss'lardan/)], `metin: "${m.trim()}"`); }
 { const y = oku('shared/items.js').split('\n').find(l => /KO takıları \+3 \(SPECIAL maxP\)/.test(l));
-  ekle(10, 'items.js kod yorumu "KO takıları +3" (oyuncuya görünmez)', y ? 'BILGI' : 'KAPALI', [satir('shared/items.js', /KO takıları \+3 \(SPECIAL maxP\)/)], y ? `eskimiş yorum sürüyor; gerçek tavan ${Math.min(...kural.KO_takı_tavanları)}. Oyuncu metni değil; shared/ dosyası değiştirilmedi` : ''); }
+  ekle(10, 'items.js kod yorumu "KO takıları +3" (oyuncuya görünmez)', y ? 'BILGI' : 'KAPALI', [satir('shared/items.js', /KO takıları \+3 \(SPECIAL maxP\)/)], y ? `eskimiş yorum sürüyor; gerçek tavan ${Math.min(...kural.KO_takı_tavanları)}. Oyuncu metni değil` : ''); }
 
 // --- 07.12'de "çelişki yok" denenlerin yeniden doğrulanması ---
 ekle('D1', 'Baskın hakkı canlı okunuyor (BASKIN.tries)', /BASKIN\.tries/.test(reh) && /BASKIN\.tries/.test(bas) ? 'KAPALI' : 'ACIK', [satir('js/ui-rehber.js', /BASKIN\.tries/), satir('js/ui-baskin.js', /BASKIN\.tries/)], `tries = ${baskin.BASKIN.tries}`);
@@ -58,10 +60,23 @@ ekle('V2', 'Keşif kilit metni onaylı metinle aynı ve tek kaynaktan', K.lockMs
 ekle('V3', '"Premium 2×" / "Keşif 2×" metni = KESIF.premMult', K.premMult === 2 ? 'KAPALI' : 'ACIK', [satir('js/ui-kesif.js', /Premium 2×/), satir('js/ui-kesif.js', /Keşif 2×/)], `premMult = ${K.premMult}; "2×" elle yazılmış sabit (kural değişirse elle güncellenmeli)`);
 ekle('V4', '24 saatlik keşif Premium metni = KESIF.durs.k24.prem', K.durs.k24.prem === 1 && /24 saatlik keşif Premium üyelere açıktır/.test(kes) ? 'KAPALI' : 'ACIK', [satir('js/ui-kesif.js', /24 saatlik keşif Premium/)]);
 ekle('V5', 'Hızlı Av Premium günlük hak sayısı canlı okunuyor (HAV.premFree)', /HAV\.premFree/.test(kes) ? 'KAPALI' : 'ACIK', [satir('js/ui-kesif.js', /HAV\.premFree/)], `premFree = ${H.premFree}, cdMs = ${H.cdMs}`);
-{ const tokMetin = [...kes.matchAll(/Token: \$\{[^}]+\}/g)].length; const kaynak = ['game', 'modes', 'meta', 'pay', 'kesifops', 'world', 'anagorev', 'karaborsa', 'clan', 'content'].filter(n => { try { return /avTok\s*(\+=|\+\+|=\s*[^=0])/.test(oku(`shared/${n}.js`).replace(/avTok: 0/g, '')); } catch { return false; } });
-  ekle('V6', 'Hızlı Av "Token" metni ↔ jeton kaynağı', kaynak.length ? 'KAPALI' : 'ACIK', [satir('js/ui-kesif.js', /Token: \$\{tok\}/), satir('js/ui-kesif.js', /Token: \$\{S\.avTok/), satir('shared/state.js', /avTok: 0/)], `arayüzde ${tokMetin} yerde "Token: N" gösteriliyor; shared/ içinde avTok artıran işlem: ${kaynak.length ? kaynak.join(', ') : 'YOK'} → oyuncu için değer hep 0, düğme hep devre dışı (ürün kararı açığı; ayrıntı ../hizli_av/SONUC.md)`); }
+{ const tokMetin = [...kes.matchAll(/Token: \$\{[^}]+\}/g)].length;
+  // 10.12.2026: kaynak tanımlandı (content.js HIZLI_AV_JETON; daily.js 'quest.bonus'). Denetim: shared/ içinde avTok'u artıran dosyalar, sabitin varlığı,
+  // toplu ödül satırında önizleme (ui-town.js) ve Rehber'de kaynağın sabitten okunması. Hepsi varsa KAPALI.
+  const kaynak = readdirSync(resolve(root, 'shared')).filter(n => n.endsWith('.js')).filter(n => /avTok\s*(\+=|\+\+|=(?!=)\s*(?!0\b))/.test(oku(`shared/${n}`).replace(/avTok: 0/g, '')));
+  const J = content.HIZLI_AV_JETON, onizleme = /HIZLI_AV_JETON\.n\} Hızlı Av Tokeni/.test(town), rehberde = /HIZLI_AV_JETON\.tavan/.test(reh) && /HIZLI_AV_JETON\.n/.test(reh);
+  const enVar = en.includes("'+{0} Hızlı Av Tokeni'") && en.includes("'Kaldır · Token: {0}'");
+  ekle('V6', 'Hızlı Av "Token" metni ↔ jeton kaynağı', kaynak.length && J && onizleme && rehberde && enVar ? 'KAPALI' : 'ACIK', [satir('shared/content.js', /export const HIZLI_AV_JETON/), satir('shared/daily.js', /havTokGain\(p\)/), satir('js/ui-town.js', /const avTokChip/), satir('js/ui-kesif.js', /Token: \$\{tok\}/), satir('js/ui-kesif.js', /Token: \$\{S\.avTok/)],
+    `arayüzde ${tokMetin} yerde "Token: N"; shared/ içinde avTok artıran: ${kaynak.length ? kaynak.join(', ') : 'YOK'}; HIZLI_AV_JETON = ${JSON.stringify(J ?? null)}; toplu ödül önizlemesi ${onizleme}; Rehber sabitten okuyor ${rehberde}; EN ${enVar}. Davranış testi: test/birim/hizliav_jeton.mjs (statik denetim davranışı koşmaz)`); }
 { const var_ = /Keşif/.test(reh), hav = /Hızlı Av/.test(reh);
-  ekle('V7', 'Rehber\'de Keşif ve Hızlı Av bölümü', var_ && hav ? 'KAPALI' : 'ACIK', [], `ui-rehber.js içinde "Keşif": ${var_}, "Hızlı Av": ${hav}. Kurallar (süreler, savaş kilidi, erken dönüşte sıfır ödül, Premium 2× ve 24 sa, 300 sn ortak bekleme, Premium günlük ${H.premFree} hak) yalnız ilgili ekranlarda yazıyor; Rehber'de madde yok (E: eksik)`); }
+  // Bölüm sayıları kuraldan okumalı (elle yazılmış süre/bekleme/hak olmamalı) ve EN karşılığı bulunmalı.
+  const bolum = reh.match(/\{ id: 'kesif'[\s\S]*?\n\n/)?.[0] || '';
+  const canli = ['KS.map', 'KESIF.premMult', 'HAV_DK', 'HAV.premFree', 'HIZLI_AV_JETON.tavan'].filter(x => !bolum.includes(x));
+  const konu = { 'erken dönüşte ödül yok': /Erken dönersen hiç ödül alamazsın/, 'savaş kilidi': /Keşif sürerken hiçbir savaşa giremezsin/, 'kısa keşif saatlik verim': /Kısa keşfin saatlik verimi daha yüksektir/, 'ortak bekleme': /dakika ortak bekler/, 'token kaynağı': /Token yalnız günlük görevlerin toplu ödülüyle gelir/, 'Premium günlük hak': /Premium üyeler beklemeyi günde/ };
+  const eksikKonu = Object.keys(konu).filter(k => !konu[k].test(bolum)), elle = /(300|5 dakika|15 dakika|24 saat|günde 3)/.exec(bolum)?.[0] || null;
+  const enEksik = ["'Keşif ve Hızlı Av'", "'Erken dönersen hiç ödül alamazsın.'", "'Premium üyeler beklemeyi günde {0} kez ücretsiz kaldırır; kullanılmayan hak ertesi güne birikmez.'"].filter(k => !en.includes(k));
+  ekle('V7', 'Rehber\'de Keşif ve Hızlı Av bölümü', var_ && hav && bolum && !canli.length && !eksikKonu.length && !elle && !enEksik.length ? 'KAPALI' : 'ACIK', [satir('js/ui-rehber.js', /\{ id: 'kesif'/), satir('js/i18n/en-ui.js', /'Keşif ve Hızlı Av'/)],
+    `ui-rehber.js "Keşif": ${var_}, "Hızlı Av": ${hav}; bölüm ${bolum ? 'var' : 'YOK'}; kuraldan okunmayan: ${JSON.stringify(canli)}; eksik konu: ${JSON.stringify(eksikKonu)}; elle yazılmış sayı: ${elle}; EN eksik: ${JSON.stringify(enEksik)}. Kural (ölçüm anı): süreler ${Object.entries(K.durs).map(([k, d]) => `${k}=${d.ms / 60000}dk×${d.w}`).join(' ')}, premMult ${K.premMult}, cdMs ${H.cdMs}, premFree ${H.premFree}`); }
 { const trSet = ['24 saatlik keşif Premium üyelere açıktır.', 'Premium hakkı kullanıldı: bekleme kalktı.', 'Token kullanıldı: bekleme kalktı.', 'Keşif ödülü hazır', 'Tamamlandı: ödül seni bekliyor'];
   const eksik = trSet.filter(t => !en.includes(`'${t}'`));
   ekle('V8', 'Keşif/Hızlı Av kural metinlerinin EN karşılığı (örnek 5 dize)', eksik.length ? 'ACIK' : 'KAPALI', [], eksik.length ? `EN sözlükte tam anahtar olarak bulunamayan: ${JSON.stringify(eksik)} (parçalı/şablonlu çeviri olabilir; tarayıcıda EN turu ile doğrulanmalı)` : '5/5 bulundu'); }

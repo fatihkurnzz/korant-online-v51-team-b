@@ -383,7 +383,7 @@ const gi = it => gradeOf(it.b, it.g);
 // Ayrı kırılma yoktur. Uğur Muskası o denemede seviye kaybını önler;
 // Tav Közü o denemenin başarı şansını artırır. Bütün olasılıklar upOdds'tan okunur: sunucu ve arayüz aynı tabloyu kullanır.
 export const MAX_PLUS = 10;
-// Eşyanın en yüksek artısı: KO takıları +3 (SPECIAL maxP), öbürleri MAX_PLUS
+// Eşyanın en yüksek artısı: SPECIAL[b].maxP varsa o (KO takıları +2, Trol Kralı küpeleri +5), öbürleri MAX_PLUS
 export const maxPlusOf = it => SPECIAL[it?.b]?.maxP ?? MAX_PLUS;
 // B2 artı tavanı (REV02 §4): kuşanımda kabul edilen en yüksek artı. Örs maxPlusOf'u aşamaz; aşım yalnız elle düzenlenmiş kayıt ya da
 // geliştirici aracıyla oluşur (itemStats tavan üstünde tabloyu doğrusal sürdürür, PLUS_MULT +10 ötesinde NaN). Yeni yasa dışı kuşanım

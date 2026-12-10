@@ -26,7 +26,28 @@ export const BASKIN = {
     [{ t: 'akce', n: 8000 }, { t: 'stone', g: 2, n: 1 }, { t: 'seal', n: 2 }, { t: 'ember', n: 5 }],
   ],
   top: 10,
+  // Kül Öfkesi (D-1/S1 kontrollü hayatta kalma baskısı; kanit_fable/b6/D1_S1_ON_KAYIT_3.md). null = kapalı (kurulum eski hâliyle
+  // bayt eş). { from, full, turn, step, cap, hit }: kahraman seviyesi `from`'u aştıkça güçlenir (from'da 0, full'de tam); savaşın
+  // `turn`. toplam turundan sonra boss her kendi turunda bir basamak öfkelenir, basamak başına hasarı +step artar (en çok `cap`
+  // basamak) ve öfke tek bir vuruşu hedefin azami canının `hit` kesrinin üstüne çıkaramaz (tek vuruşla ölüm yapısal olarak yok).
+  // Seçili değer: D1_S1_ON_KAYIT_3.md merdiveninde ölçütlerin tamamını geçen en az baskılı aday (A2), yeni tohumla doğrulandı (D1_S1_SONUC_3.md).
+  ofke: { from: 50, full: 65, turn: 36, step: 0.1, cap: 10, hit: 0.3 },
 };
+// Kül Öfkesi kurulumu: seviyeye göre { e: başlangıç turu, s: basamak başına hasar artışı, c: basamak tavanı, h: tek vuruş tavanı
+// (azami can kesri) } ya da null (kapalı / bu seviyede yok). modes.js baskin.build boss birimine `ofke` olarak yazar; savaş kaydı
+// birimi sakladığı için sunucu tekrarı aynı değeri oynar, alanı taşımayan eski kayıtlar eski davranışla tekrar eder.
+export function baskinOfke(lvl, K = BASKIN.ofke) {
+  if (!K) return null;
+  const w = Math.max(0, Math.min(1, (lvl - K.from) / (K.full - K.from)));
+  const s = Math.round(K.step * w * 10000) / 10000;
+  return s > 0 ? { e: K.turn, s, c: K.cap, h: K.hit } : null;
+}
+// Kül Öfkesi kural metni (Rehber ve baskın kartı aynı metni buradan okur; sayılar sabitten gelir). Kapalıysa boş dize.
+export function ofkeMetni(bossName, K = BASKIN.ofke) {
+  if (!K) return '';
+  const pct = x => String(Math.round(x * 1000) / 10).replace('.', ',');
+  return `Kül Öfkesi: ${K.from}. seviyenin üstündeki kahramanlara karşı ${bossName} savaşın ${K.turn}. turundan sonra her kendi turunda bir basamak öfkelenir. Basamak başına hasarı ${K.full}. seviyede %${pct(K.step)} artar (${K.from}. ve ${K.full}. seviye arasında seviyeyle orantılı), en çok ${K.cap} basamak sayılır; öfkeyle büyüyen tek bir vuruş azami canının en çok %${pct(K.hit)} kadarı olabilir. Savunma, kalkan, Himaye ve şifa bu hasara da işler. Ölürsen savaş biter, o ana kadarki katkın aynen sayılır; ek kayıp yoktur. ${K.from}. seviye ve altında Kül Öfkesi yoktur.`;
+}
 export const fName = f => FACTIONS[f]?.name || f;
 // Bir haftanın başlangıcı (pazartesi 00:00, UTC+3) ve baskın penceresi (cumartesi 00:00 - pazartesi 00:00)
 export const weekStart = w => (w * 7 - 3) * DAY - 3 * HOUR;

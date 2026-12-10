@@ -1,0 +1,418 @@
+{
+ "arac": "tools/kabul/ni3_denetim.mjs",
+ "sinif": "geliştirici denetimi — bağımsız kabul DEĞİL",
+ "kok": "/home/user/korant-online-v51-team-b/oyun-son",
+ "kural": {
+  "UP_CHANCE": [
+   1,
+   1,
+   1,
+   0.9,
+   0.85,
+   0.6,
+   0.45,
+   0.35,
+   0.25,
+   0.15
+  ],
+  "UP_BREAK": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "SAFE_PLUS": 5,
+  "MAX_PLUS": 10,
+  "EMBER_MULT": 1.2,
+  "FOG_UP": {
+   "rel": 0.05,
+   "cap": 0.03
+  },
+  "KO_takı_tavanları": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "BASKIN_tries": 3,
+  "BASKIN_baraj_koz": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    5
+   ]
+  ],
+  "akin": {
+   "emberAt": 500,
+   "stoneAt": 300
+  },
+  "KATKI_cap": {
+   "H": 0.1,
+   "A": 0.1,
+   "M": 0.1,
+   "C": 0.05,
+   "sup": 0.15
+  },
+  "PREMIUM": [
+   {
+    "id": 0,
+    "name": "Üyelik yok",
+    "color": "#8a8f96",
+    "cost": 0,
+    "yakut": false,
+    "days": 0,
+    "xp": 0,
+    "akce": 0,
+    "drop": 0,
+    "idleHours": 8,
+    "mine": 1,
+    "slots": 0,
+    "tickets": 0
+   },
+   {
+    "id": 1,
+    "name": "Bronz",
+    "color": "#cd8a4a",
+    "cost": 500,
+    "yakut": true,
+    "days": 30,
+    "xp": 0.13,
+    "akce": 0.1,
+    "drop": 0.05,
+    "idleHours": 10,
+    "mine": 1.05,
+    "slots": 2,
+    "tickets": 2
+   },
+   {
+    "id": 2,
+    "name": "Gümüş",
+    "color": "#cfd8e2",
+    "cost": 1200,
+    "yakut": false,
+    "days": 30,
+    "xp": 0.27,
+    "akce": 0.2,
+    "drop": 0.1,
+    "idleHours": 12,
+    "mine": 1.1,
+    "slots": 4,
+    "tickets": 4
+   },
+   {
+    "id": 3,
+    "name": "Platin",
+    "color": "#8fe3ff",
+    "cost": 2500,
+    "yakut": false,
+    "days": 30,
+    "xp": 0.47,
+    "akce": 0.3,
+    "drop": 0.2,
+    "idleHours": 16,
+    "mine": 1.15,
+    "slots": 6,
+    "tickets": 6
+   }
+  ],
+  "KESIF": {
+   "durs": {
+    "k15": {
+     "ms": 900000,
+     "w": 1.6
+    },
+    "k1": {
+     "ms": 3600000,
+     "w": 1.3
+    },
+    "k4": {
+     "ms": 14400000,
+     "w": 1
+    },
+    "k8": {
+     "ms": 28800000,
+     "w": 0.8
+    },
+    "k24": {
+     "ms": 86400000,
+     "w": 0.6,
+     "prem": 1
+    }
+   },
+   "share": 0.25,
+   "xpShare": 0.25,
+   "premMult": 2,
+   "lockMsg": "Şu an keşiftesin. Başka bir yerde savaşamazsın."
+  },
+  "HAV": {
+   "cdMs": 300000,
+   "premFree": 3,
+   "probes": 5
+  }
+ },
+ "bulgular": [
+  {
+   "no": 1,
+   "ad": "KOZ_KURAL destek tavanları (TR + EN)",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-baskin.js:58",
+    "js/i18n/en-ui.js:604"
+   ],
+   "not": "TR true, EN true; KATKI.cap H/A/M 0.1/0.1/0.1, C 0.05, sup 0.15 (metin sabit sayı içerir: kural değişirse elle güncellenmeli)"
+  },
+  {
+   "no": 2,
+   "ad": "Rehber Dünya Baskını: savaş başı Köz payı ve barajdaki Tav Közü",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:243",
+    "js/ui-rehber.js:33"
+   ],
+   "not": ""
+  },
+  {
+   "no": 3,
+   "ad": "Rehber Örs: Köz kaynakları, \"zorunlu değil\", ondalık virgül",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:144",
+    "js/ui-rehber.js:143"
+   ],
+   "not": ""
+  },
+  {
+   "no": 4,
+   "ad": "Akın kartı ve Akın kuralları: emberAt",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-kalicilik.js:203",
+    "js/ui-battle.js:264"
+   ],
+   "not": "Akın kartındaki \"Günde 3 hak.\" elle yazılmış sabit (kural: modes.js useDaily(p, 'akin', 3)); şu an tutarlı"
+  },
+  {
+   "no": 5,
+   "ad": "Rehber: KO takısı artı tavanı istisnası",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:142"
+   ],
+   "not": "maxPlusOf: [2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,5,5,5,5,5,5,5,5,5,5,2,2,2,2,2,2,2,2,2]"
+  },
+  {
+   "no": 6,
+   "ad": "Rehber: ölü UP_BREAK \"kırılır\" metin dalı",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:141"
+   ],
+   "not": "UP_BREAK tümü 0: true"
+  },
+  {
+   "no": 7,
+   "ad": "Arayüz: \"Kırılma! … +5 döndü\" kalıntı metni",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-erisim.js:57"
+   ],
+   "not": "ui-erisim 'anvil.break' etiketi: ♪ Örs: seviye düştü"
+  },
+  {
+   "no": 8,
+   "ad": "Klan dükkânı Muska açıklaması: +6 ve üstü koşulu",
+   "durum": "KAPALI",
+   "kanit": [
+    "shared/clan.js:73",
+    "js/i18n/en-content.js:321"
+   ],
+   "not": "metin: \"Örste +6 ve üstünde seviye kaybını önler\"; kural: +5 ve altında Muska reddedilir (game.js charm-useless); EN içerik sözlüğünde anahtar: true"
+  },
+  {
+   "no": 9,
+   "ad": "Kasaba: Muska kaynak listesi",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-town.js:74"
+   ],
+   "not": "metin: \"Boss'lardan, Kervan'dan, Karaborsa'dan, Meydan Marketi'nden, Kader Çarkı'ndan, klandan ve görev, takvim ödüllerinden gelir.\""
+  },
+  {
+   "no": 10,
+   "ad": "items.js kod yorumu \"KO takıları +3\" (oyuncuya görünmez)",
+   "durum": "KAPALI",
+   "kanit": [
+    null
+   ],
+   "not": ""
+  },
+  {
+   "no": "D1",
+   "ad": "Baskın hakkı canlı okunuyor (BASKIN.tries)",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:241",
+    "js/ui-baskin.js:41"
+   ],
+   "not": "tries = 3"
+  },
+  {
+   "no": "D2",
+   "ad": "Premium tablosu PREMIUM'dan canlı okunuyor",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:275"
+   ],
+   "not": "PREMIUM (ölçüm anı): {\"0\":{\"xp\":0,\"akce\":0,\"drop\":0,\"yakut\":false},\"1\":{\"xp\":0.13,\"akce\":0.1,\"drop\":0.05,\"yakut\":true},\"2\":{\"xp\":0.27,\"akce\":0.2,\"drop\":0.1,\"yakut\":false},\"3\":{\"xp\":0.47,\"akce\":0.3,\"drop\":0.2,\"yakut\":false}} — Premium tanımı başka görevde değişirse tablo kendiliğinden izler"
+  },
+  {
+   "no": "D3",
+   "ad": "Örs oran tablosu ve güvenli sınır canlı okunuyor",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:140"
+   ],
+   "not": ""
+  },
+  {
+   "no": "V1",
+   "ad": "Keşif süre kartı adları = KESIF.durs",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-kesif.js:66"
+   ],
+   "not": "adlar elle yazılmış (DUR_AD); değerler şu an kuralla birebir"
+  },
+  {
+   "no": "V2",
+   "ad": "Keşif kilit metni onaylı metinle aynı ve tek kaynaktan",
+   "durum": "KAPALI",
+   "kanit": [
+    "shared/kesif.js:18",
+    "js/i18n/en-ui.js:4851"
+   ],
+   "not": ""
+  },
+  {
+   "no": "V3",
+   "ad": "\"Premium 2×\" / \"Keşif 2×\" metni = KESIF.premMult",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-kesif.js:74",
+    "js/ui-kesif.js:203"
+   ],
+   "not": "premMult = 2; \"2×\" elle yazılmış sabit (kural değişirse elle güncellenmeli)"
+  },
+  {
+   "no": "V4",
+   "ad": "24 saatlik keşif Premium metni = KESIF.durs.k24.prem",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-kesif.js:99"
+   ],
+   "not": ""
+  },
+  {
+   "no": "V5",
+   "ad": "Hızlı Av Premium günlük hak sayısı canlı okunuyor (HAV.premFree)",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-kesif.js:131"
+   ],
+   "not": "premFree = 3, cdMs = 300000"
+  },
+  {
+   "no": "V6",
+   "ad": "Hızlı Av \"Token\" metni ↔ jeton kaynağı",
+   "durum": "KAPALI",
+   "kanit": [
+    "shared/content.js:180",
+    "shared/daily.js:64",
+    "js/ui-town.js:524",
+    "js/ui-kesif.js:131",
+    "js/ui-kesif.js:209"
+   ],
+   "not": "arayüzde 2 yerde \"Token: N\"; shared/ içinde avTok artıran: daily.js; HIZLI_AV_JETON = {\"kaynak\":\"gunluk_tum\",\"n\":1,\"tavan\":5}; toplu ödül önizlemesi true; Rehber sabitten okuyor true; EN true. Davranış testi: test/birim/hizliav_jeton.mjs (statik denetim davranışı koşmaz)"
+  },
+  {
+   "no": "V7",
+   "ad": "Rehber'de Keşif ve Hızlı Av bölümü",
+   "durum": "KAPALI",
+   "kanit": [
+    "js/ui-rehber.js:248",
+    "js/i18n/en-ui.js:4882"
+   ],
+   "not": "ui-rehber.js \"Keşif\": true, \"Hızlı Av\": true; bölüm var; kuraldan okunmayan: []; eksik konu: []; elle yazılmış sayı: null; EN eksik: []. Kural (ölçüm anı): süreler k15=15dk×1.6 k1=60dk×1.3 k4=240dk×1 k8=480dk×0.8 k24=1440dk×0.6, premMult 2, cdMs 300000, premFree 3"
+  },
+  {
+   "no": "V8",
+   "ad": "Keşif/Hızlı Av kural metinlerinin EN karşılığı (örnek 5 dize)",
+   "durum": "KAPALI",
+   "kanit": [],
+   "not": "5/5 bulundu"
+  }
+ ],
+ "ozet": {
+  "toplam": 21,
+  "KAPALI": 21,
+  "ACIK": 0,
+  "BILGI": 0,
+  "acik_listesi": []
+ }
+}

@@ -4202,6 +4202,7 @@ export const EN_EXTRA = {
   "Mühür Taşı ile girilir; Boss’ta eşsiz düşme şansı yüksektir": "Entered with a Seal Stone; the Boss has a high chance to drop Unique items",
   "4 saatte bir bir saat açılır; {0} dalgada en çok yaratığı kes": "Opens for one hour every 4 hours; slay as many creatures as you can in {0} waves",
   "Karakterinle, yapay müttefiklerle; günde 5 hak": "With your character and AI allies; 5 entries a day",
+  "Kül Öfkesi: {0}. seviyenin üstündeki kahramanlara karşı {1} savaşın {2}. turundan sonra her kendi turunda bir basamak öfkelenir. Basamak başına hasarı {3}. seviyede %{4} artar ({5}. ve {6}. seviye arasında seviyeyle orantılı), en çok {7} basamak sayılır; öfkeyle büyüyen tek bir vuruş azami canının en çok %{8} kadarı olabilir. Savunma, kalkan, Himaye ve şifa bu hasara da işler. Ölürsen savaş biter, o ana kadarki katkın aynen sayılır; ek kayıp yoktur. {9}. seviye ve altında Kül Öfkesi yoktur.": "Ash Rage: against heroes above level {0}, {1} gains one rage stack on each of its own turns after turn {2} of the battle. Each stack raises its damage by {4}% at level {3} (scaled with level between levels {5} and {6}), up to {7} stacks; a single hit increased by rage can be at most {8}% of your maximum health. Defense, shields, Protection and healing apply to this damage as well. If you die the battle ends and your contribution up to that point counts in full; there is no extra loss. There is no Ash Rage at level {9} and below.",
   "Hafta sonu (cumartesi 00:00 – pazar 23:59, sunucu saati) Küllerin Tarikatı’nın {0} Boss’u gelir. {1} aynı havuza hasar yazar; havuz %{2} barajlarını geçtikçe kademe açılır. Hafta sonu bitince en az bir kez saldırmış herkes, iki ırktan da, açılan kademelerin ödülünü postayla alır. Hedef sunucunun etkin nüfusuna göre ölçeklenir; savaş {3} tur sürer, kazanma/kaybetme yoktur.": "At the weekend (Saturday 00:00 – Sunday 23:59, server time) the Cult of Ashes' {0} Boss arrives. {1} add damage to the same pool; tiers unlock as the pool passes the {2}% thresholds. When the weekend ends, everyone from both factions who attacked at least once receives the rewards of the unlocked tiers by mail. The target scales with the server's active population; the battle lasts {3} turns and there is no win or loss.",
   "Haftalık düzen": "Weekly modifier",
   "Her hafta Avcı Seferi, Yeraltı Ocağı, Gök Yarığı ve Mühürlü Oda’nın yaratıklarına sıradaki düzen uygulanır:": "Every week the next modifier applies to the creatures of the Hunter Expedition, Deep Forge, Sky Rift and Sealed Chamber:",
@@ -4872,6 +4873,29 @@ export const EN_EXTRA = {
   'Aktif Avantajlar': 'Active Bonuses',
   'Sunucu bilgileri': 'Server info',
   'Sunucu Bilgileri': 'Server Info',
+  // Hızlı Av tokeni kaynağı (content.js HIZLI_AV_JETON) + Rehber "Keşif ve Hızlı Av" bölümü (NI-3 V6/V7, 10.12.2026)
+  '+{0} Hızlı Av Tokeni': '+{0} Quick Hunt Token', // çoğul biçim yok: bildirimdeki "+ 15 Yakut, 1× Hızlı Av Tokeni" da bu kalıba uyar (sayı okunamaz → çoğul seçilirdi)
+  '{0}× Hızlı Av Tokeni': '{0}× Quick Hunt Token',
+  'Hızlı Av beklemesini kaldırır': 'Removes the Quick Hunt cooldown',
+  'Token tavanda ({0}/{1}): verilmez': 'Token cap reached ({0}/{1}): none will be given',
+  'Hızlı Av Tokeni tavanda ({0}): yenisi verilmedi.': 'Quick Hunt Tokens are at the cap ({0}): no new one was given.',
+  'Keşif ve Hızlı Av': 'Expedition and Quick Hunt',
+  'Keşif, sen oyunda değilken karakterinin deneyim ve akçe toplamasını sağlar. Hızlı Av, kazanacağın kesin olan sefer savaşını tek dokunuşla sonuçlandırır.': 'An Expedition lets your character gather XP and akçe while you are away. Quick Hunt resolves a campaign battle you are sure to win with a single tap.',
+  'Ana ekrandaki Avantajlar kutusundan Keşif’i açar, bir süre seçer ve keşfe çıkarsın. Süre dolunca ödülü Keşif ekranından alırsın: yalnız deneyim ve akçe verir, eşya düşmez, enerji harcanmaz.': 'Open Expedition from the Bonuses box on the main screen, pick a duration and set out. When the time is up, claim the reward on the Expedition screen: it gives only XP and akçe, drops no items and spends no energy.',
+  'Süre': 'Duration', 'Saatlik verim': 'Hourly yield', 'Toplam ödül': 'Total reward', 'Koşul': 'Condition', 'Yalnız Premium': 'Premium only',
+  '{0} dakika': '{0} minute|{0} minutes', '1 saat': '1 hour',
+  'Kısa keşfin saatlik verimi daha yüksektir; toplam ödül ise süre uzadıkça artar. Oyuna sık giren, kısa keşifleri art arda yapan daha çok kazanır.': 'Short expeditions have a higher hourly yield, while the total reward still grows with the duration. Players who log in often and chain short expeditions earn more.',
+  'Kısa keşfin saatlik verimi daha yüksektir. Oyuna sık giren, kısa keşifleri art arda yapan daha çok kazanır.': 'Short expeditions have a higher hourly yield. Players who log in often and chain short expeditions earn more.',
+  'Erken dönersen hiç ödül alamazsın.': 'If you return early you get no reward at all.',
+  'Keşif sürerken hiçbir savaşa giremezsin; süre dolunca kilit kendiliğinden kalkar.': 'You can\'t enter any battle while an expedition is running; the lock lifts by itself when the time is up.',
+  'Premium üyelikte keşif ödülü {0}× olur; çarpan keşfe çıktığın andaki üyeliğe göre sabitlenir.': 'With Premium the expedition reward is {0}×; the multiplier is fixed by your membership at the moment you set out.',
+  '{0} süreli keşif yalnız Premium üyelere açıktır.': 'Expeditions of {0} are for Premium members only.',
+  'Hızlı Av yalnız son açtığın olağan aşamada ve güvenilir zafer sağlanabiliyorsa kullanılır. Enerji, ödül, yıldız ve görev sayaçları olağan savaşla aynıdır; av kaybedilirse enerji geri gelmez.': 'Quick Hunt works only on the last normal stage you unlocked, and only when a reliable win can be assured. Energy, rewards, stars and quest counters are the same as in a normal battle; if the hunt is lost, the energy is not refunded.',
+  'Başarılı bir Hızlı Av’dan sonra sefer savaşı ve Hızlı Av {0} dakika ortak bekler. Kaybedilen av bekleme başlatmaz.': 'After a successful Quick Hunt, campaign battles and Quick Hunt share a {0}-minute cooldown. A lost hunt starts no cooldown.',
+  'Beklemeyi 1 Hızlı Av Tokeni kaldırır. Token yalnız günlük görevlerin toplu ödülüyle gelir (her ödülde {0}); en çok {1} token birikir, tavandayken yenisi verilmez. Token takas edilemez ve satılmaz.': '1 Quick Hunt Token removes the cooldown. Tokens come only from the all-daily-quests bonus reward ({0} per reward); you can hold at most {1} tokens, and no new one is given while at the cap. Tokens cannot be traded or sold.',
+  'Premium üyeler beklemeyi günde {0} kez ücretsiz kaldırır; kullanılmayan hak ertesi güne birikmez.': 'Premium members remove the cooldown for free {0} times a day; unused uses do not carry over to the next day.',
+  'Bekleme yokken token ya da Premium hakkı harcanmaz.': 'When there is no cooldown, no token or Premium use is spent.',
+  'Günlük görevlerin hepsini bitirip toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.': 'Don\'t forget to finish all daily quests and claim the bonus reward: Quick Hunt Tokens come only from there.',
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)

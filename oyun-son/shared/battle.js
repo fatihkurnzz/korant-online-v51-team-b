@@ -1184,7 +1184,13 @@ export class Battle {
     if (cut > 0 && u.mods.cutIgnore) cut *= 1 - u.mods.cutIgnore; // saldıranın pasifi hedefin katsayısını kısmen yok sayar
     if (cut > 0) dmg *= 1 - cut;
     dmg *= 1 - t.mods.dr;
-    if (u.enrage) dmg *= 1 + 0.5 * u.enrage;
+    if (u.enrage) {
+      // Kül Öfkesi (yalnız Dünya Baskını kurulumu boss birimine `ofke` yazar: modes.js baskin.build; D-1/S1): basamak başına +s,
+      // en çok c basamak; öfke tek vuruşu hedefin azami canının h kesrinin üstüne çıkaramaz. Alan yoksa eski yol (bayt eş).
+      const O = u.ofke;
+      if (O && t.side === 'A') dmg = Math.min(dmg * (1 + O.s * Math.min(u.enrage, O.c)), Math.max(dmg, O.h * t.maxHp));
+      else dmg *= 1 + 0.5 * u.enrage;
+    }
     dmg = Math.max(1, Math.round(dmg));
     let mit = 0; // v91 katkı kaydı (this.kz): etkin savunma etkileri olmasaydı gelecek fazladan hasar (karşı-olgusal; pasif savunma ve kalkan hariç)
     if (this.kz && t.side === 'A') {

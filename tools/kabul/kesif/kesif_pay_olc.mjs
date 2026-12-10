@@ -3,11 +3,16 @@
 // (eğriye göre birikimli kazanılmış XP; EKONOMI_65.mjs ile aynı tanım). XP_POLICY'deki yalnız denetim amaçlı ikinci replay çağrısı yok
 // (sunucu battle.finish aynı tekrarı yapar; oyun durumu etkilenmez). KESIF_ROTA=aktif iken oyun akışı XP_POLICY ile aynıdır.
 //   node --experimental-default-type=module tools/kabul/kesif/kesif_pay_olc.mjs <oyun-son kökü>
-// Ortam: PATHS, TIERS, SWAP_FACTION, SEED_OFFSET, POLICY_CAP, DAYS, STOP_AT_65 (XP_POLICY ile aynı), KESIF_ROTA = aktif | k4x1 | k4x4 | k4k1k1
+// Ortam: PATHS, TIERS, SWAP_FACTION, SEED_OFFSET, POLICY_CAP, DAYS, STOP_AT_65 (XP_POLICY ile aynı), KESIF_ROTA = aktif | k4x1 | k4x4 | k4k1k1 | k15x4 | k1x4 | k15x16 | k15s
+// Zaman modeli: günde 4 oturum (t0 = gün başı + 0/6/12/18 sa); bir oturumun bütün işlemleri t0 anında yapılır, sonraki oturum 6 sa sonradır.
+//   k15x4 / k1x4 : her oturumun sonunda bir 15 dk / 1 sa keşif; ödül sonraki oturumun başında alınır (günde 4 keşif).
+//   k15x16       : her oturumun sonunda 15 dk keşif; t0+15, +30, +45 dk'da kısa giriş (yalnız keşif al/başlat) → oturum başına 4, günde 16 keşif;
+//                  sonuncusunun ödülü sonraki oturumun başında alınır (gerçekçi tavan).
+//   k15s         : üst sınır: 6 saatlik aralığın tamamı art arda 15 dk keşifle dolar (oturum başına 24, günde 96; her 15 dk'da al/başlat).
 import assert from 'node:assert/strict'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 const root = resolve(process.argv[2]), load = n => import(pathToFileURL(resolve(root, 'shared', n + '.js')));
 const M = Object.assign({}, ...await Promise.all(['state', 'game', 'content', 'modes', 'battle', 'rng', 'zones', 'meta', 'pay', 'items', 'mana', 'npc', 'calc', 'hero', 'paths', 'sandik', 'kesif'].map(load)));
-const ROTA = process.env.KESIF_ROTA || 'aktif'; assert(['aktif', 'k4x1', 'k4x4', 'k4k1k1'].includes(ROTA));
+const ROTA = process.env.KESIF_ROTA || 'aktif'; assert(['aktif', 'k4x1', 'k4x4', 'k4k1k1', 'k15x4', 'k1x4', 'k15x16', 'k15s'].includes(ROTA));
 const policyCap = Number(process.env.POLICY_CAP || 100); assert(Number.isInteger(policyCap) && policyCap >= 1 && policyCap <= 100);
 const seedOffset = Number(process.env.SEED_OFFSET || 0); const start = Date.parse('2026-12-01T00:00:00+03:00'), D = 86400000, H = 3600000;
 let checks = 0; const ok = x => { assert(x); checks++; };
@@ -51,6 +56,9 @@ for (const [path, defaultRace] of [['sur', 'sancak'], ['agu', 'ocak'], ['otaci',
       // --- Keşif eki: oturum sonu ---
       if (ROTA === 'k4x4' || (ROTA === 'k4x1' && v === 3)) kBasla('k4');
       else if (ROTA === 'k4k1k1') { kBasla('k4'); sync(t0 + 4 * H); kAl(); kBasla('k1'); sync(t0 + 5 * H); kAl(); kBasla('k1'); }
+      else if (ROTA === 'k15x4') kBasla('k15');
+      else if (ROTA === 'k1x4') kBasla('k1');
+      else if (ROTA === 'k15x16' || ROTA === 'k15s') { kBasla('k15'); for (let j = 1; j < (ROTA === 'k15s' ? 24 : 4); j++) { sync(t0 + j * H / 4); kAl(); kBasla('k15'); } }
     }
     if (M.premTier(p, env.now) === 1) bronzeDays++; if (p.lvl === 65 && first65 === null) first65 = d + 1;
     const w = wallet(p); for (const k of Object.keys(w)) ok(w[k] >= 0);
@@ -61,4 +69,4 @@ for (const [path, defaultRace] of [['sur', 'sancak'], ['agu', 'ocak'], ['otaci',
   rows.push({ rota: ROTA, path, race, tier, begin, end, ledger, days, first65, paid, bronzeDays, fights, wins, kesif });
   console.error(ROTA, path, race, tier, p.lvl, Object.keys(p.stages).length, p.akce, fights, checks, first65, kesif.start, kesif.claim, kesif.red.length);
 }
-console.log(JSON.stringify({ rows, checks, seedOffset, policyCap, rota: ROTA, scope: 'XP_POLICY (TUR46) politikası + KESIF_ROTA eki; açık geliştirici ölçümü, kabul kanıtı değil.' }));
+console.log(JSON.stringify({ rows, checks, seedOffset, policyCap, rota: ROTA, kural: { share: M.KESIF.share, xpShare: M.KESIF.xpShare ?? null, w: Object.fromEntries(Object.entries(M.KESIF.durs).map(([k, v]) => [k, v.w])), premMult: M.KESIF.premMult, bronzXp: M.PREMIUM[1].xp }, scope: 'XP_POLICY (TUR46) politikası + KESIF_ROTA eki; açık geliştirici ölçümü, kabul kanıtı değil.' }));
