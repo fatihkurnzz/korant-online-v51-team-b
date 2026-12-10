@@ -1,0 +1,35 @@
+[
+ {
+  "profil": "hizli4g",
+  "soguk": {
+   "giris_hazir_sn": 6.47,
+   "bayt": 4895650
+  },
+  "sicak": {
+   "giris_hazir_sn": 5.24,
+   "bayt": 2623999
+  }
+ },
+ {
+  "profil": "yavas4g",
+  "soguk": {
+   "giris_hazir_sn": 15.67,
+   "bayt": 2886631
+  },
+  "sicak": {
+   "giris_hazir_sn": 3.45,
+   "bayt": 0
+  }
+ },
+ {
+  "profil": "yerel",
+  "soguk": {
+   "giris_hazir_sn": 3.66,
+   "bayt": 8018486
+  },
+  "sicak": {
+   "giris_hazir_sn": 3.47,
+   "bayt": 0
+  }
+ }
+]
