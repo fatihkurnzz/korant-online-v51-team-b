@@ -3,6 +3,9 @@
 
 **10.12.2026 güncel kullanıcı kararı:** P7 öncesinde [Fable son geliştirme görevi](V51_FABLE_SON_GELISTIRME_GOREVI_2026-12-10.md) uygulanır. Kullanıcının bu belgede belirtilen ekleme/kaldırma kararları yeni özellik yasağının sınırlı ve açık istisnasıdır. Fable görev ve ödül ayrıntılarını mevcut dengelerle uyumlu belirler; P7–P10 denetim sırası, bağımsızlık ve kabul kuralları değişmez. Önceki durum kayıtları tarihsel kalır.
 
+
+**10.12.2026 ek karar:** [Neon ve Opus genel ön denetimi](V51_NEON_OPUS_ON_DENETIM_2026-12-10.md) P7/P8 öncesinde yürütülür. Ön denetim bulguları Fable son görevine dahil edilir; P8 yerine geçmez. Sonnet'e zorunlu toplu ekran çekimi ve yayın sonrası ikinci çekim turu kaldırılmıştır; bu kayıt aşağıdaki Sonnet çekim hükümlerine üstün gelir. Gereken gerçek görsel kanıtı Fable ve denetçiler uygun yöntemle üretir. Diğer görsel ve teknik kabul ölçütleri değişmez.
+
 ## 0. Yürürlük ve amaç
 Bu belge P7–P10 denetim yönetimi, görev dağılımı ve güncel kullanıcı kararları için tek uygulama planıdır. PROTOKOL, REV03, REV04 ve RUBRIK'teki tarihsel çelişkili görev/85 puan/eski performans hükümlerine bu kapsamda üstündür. Onaylanmış teknik ölçüm sözleşmeleri, özgün ürün kuralları, kullanıcı istisnaları ve yetki sınırları korunur. Yeni mekanik, harcama, açık yayın veya başka geliştirici yetkisi vermez. Dört danışmanlık görüşü öneridir; aşağıdaki seçimler mevcut kullanıcı kararlarıyla uyumlu koordinasyon planıdır. Bu dosya bir P8 başlangıcı, test koşusu ya da PASS beyanı değildir.
 
@@ -21,7 +24,7 @@ Hedef yalnız çalışan oyun değil: doğru, güvenli, dengeli, akıcı, okunab
 | Aktör | Ana odak (sınır değil) | Somut teslim |
 |---|---|---|
 | Fable | Tek geliştirici ve entegratör. Son kullanıcı talepleri, bütün mevcut açıklar, görsel kalite, özel Yapıt; sonra bütün P9 gerçek kusurları. | Kaynak SHA, özel erişilebilir Yapıt, manifest, değişiklik/katkı kaydı, geliştirici testleri ve açık şerhler. |
-| Sonnet | Fable altında bütün canlı ekranlar, gerçek durum, geliştirici QC, ortak ekran/video/DOM ve ham kanıt hattı; mümkünse otomatik araçlar. | Referans eşlemeli ekran ve olay indeksi, test/log/ölçüm. Yayın sonrası gerçek görünüm tekrar çekilir. Bağımsız kabul yok. |
+| Sonnet | Fable altında gerekirse geliştirici QC ve kanıt desteği; zorunlu toplu ekran çekimi yok. | Gerekirse test/log/ölçüm desteği; yayın sonrası ikinci toplu çekim yok. Bağımsız kabul yok. |
 | GPT Astra / Codex Düşük | Teknik, mimari, güvenlik, mevcut sunucu/otorite, kayıt/göç, eşzamanlılık/çift işlem, ağ/hata kurtarma, paket, performans, test güvenilirliği, regresyon. | Teknik P8 raporu, izole tekrar adımları ve ham kanıt. Düşük ayar kullanıcı tercihi korunur; kritik şüpheler katkısız başka denetçiye taşınır, gerekiyorsa daha yüksek ayar önerisi ayrı sunulur. |
 | Claude Opus Orta | Bütün ekranlar, grafik, HUD, referans sadakati, ses, animasyon, geçişler, ergonomi, estetik ve oynanış hissi; ilk 5–15 dakika ve kritik akış derin kontrolü. | Görsel P8 raporu; her ekran puanı/ret, referans ve canlı kanıt; ses/işitsel bulgu, dinleme/ölçüm ayrımı. |
 | Gemini Neon / Antigravity | Savaş, sınıflar/uzmanlık, PvP/PvE, bütün yasal eşya/kurulum, XP, premium, ödül, ekonomi, uzun vadeli denge; farklı model ailesi olarak kritik HUD/ana ekran ve görsel katkısız çapraz kontrol. | Mekanik P8 raporu, gerçek simülasyon/ham kanıt, denge anomalisi ve çapraz görsel bulgular. |
