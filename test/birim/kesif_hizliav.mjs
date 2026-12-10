@@ -102,10 +102,13 @@ now = s4.end + DK; // üyelik bitti, gün değişti, yeniden giriş
 const p1 = await kayit(P); const cl4 = await act(P, 'kesif.claim', { id: s4.id }); const p2 = await kayit(P);
 ok(p2.akce - p1.akce === s4.akce && cl4.mult === 2, 'üyelik sonradan bitse de başlangıçtaki 2× ödenir');
 await hata(() => act(P, 'kesif.start', { dur: 'k24' }), 'no-premium');
-// verim: kısa keşif tekrarı uzun keşiften kazançlı değil; saatlik verim süreyle azalmaz
-const saatlik = k => kesifReward(p0, k, 1).xp / (KESIF.durs[k].ms / SA);
-ok(saatlik('k15') <= saatlik('k1') && saatlik('k1') <= saatlik('k4') && Math.abs(saatlik('k4') - saatlik('k8')) < saatlik('k8') * 0.01, 'saatlik verim: 15 dk ≤ 1 sa ≤ 4 sa = 8 sa');
-ok(32 * kesifReward(p0, 'k15', 1).xp <= kesifReward(p0, 'k8', 1).xp + 32, '32 × 15 dk, 8 saatten fazla vermez');
+// verim (kullanıcı kararı 10.12.2026): sık giren oyuncu ödüllendirilir → saatlik verim kısa sürede daha yüksek, toplam ödül süreyle artar
+const saatlik = k => kesifReward(p0, k, 1).xp / (KESIF.durs[k].ms / SA), toplam = k => kesifReward(p0, k, 1).xp;
+ok(saatlik('k15') > saatlik('k1') && saatlik('k1') > saatlik('k4') && saatlik('k4') > saatlik('k8') && saatlik('k8') > saatlik('k24'), 'saatlik verim: 15 dk > 1 sa > 4 sa > 8 sa > 24 sa');
+ok(toplam('k15') < toplam('k1') && toplam('k1') < toplam('k4') && toplam('k4') < toplam('k8') && toplam('k8') < toplam('k24'), 'toplam ödül süreyle artar');
+ok(4 * toplam('k15') > toplam('k1') && 32 * toplam('k15') > toplam('k8'), 'sık dönüş (4 × 15 dk, 32 × 15 dk) uzun keşiften fazla verir');
+// etkin oyun her keşif süresinde, Premium 2× dahil, daha verimli
+for (const k of Object.keys(KESIF.durs)) ok(KESIF.durs[k].w * KESIF.share * KESIF.premMult < 1, `etkin oyun daha verimli: ${k} Premium oranı < 1`);
 // etkin oyun daha verimli: 8 saatlik keşif < aynı sürede yenilenen enerjiyle oynanan olağan tekrar
 { const def = Z.stageDef(kesifReward(p0, 'k8', 1).stage); const { repeatStageXp } = await load('modes'); const aktif = repeatStageXp(def) * (8 * SA / C.ENERGY.regenMs) / def.energy; ok(kesifReward(p0, 'k8', 1).xp < aktif * 0.5, 'keşif deneyimi etkin oyunun yarısından az'); }
 

@@ -3,8 +3,10 @@
 // Zaman her yerde env.now'dır: sunucuda sunucu saati (istemci saati kullanılmaz).
 const DK = 60000, SA = 60 * DK;
 export const KESIF = {
-  // Süreler. w: süre ağırlığı (kısa keşfin saatlik verimi daha düşüktür: 15 dk'lık tekrar, uzun keşiften kazançlı olamaz).
-  durs: { k15: { ms: 15 * DK, w: 0.8 }, k1: { ms: SA, w: 0.9 }, k4: { ms: 4 * SA, w: 1 }, k8: { ms: 8 * SA, w: 1 }, k24: { ms: 24 * SA, w: 1, prem: 1 } },
+  // Süreler. w: süre ağırlığı = saatlik verim çarpanı. KULLANICI KARARI (10.12.2026): oyuna sık giren, daha çok çevrimiçi olan oyuncu
+  // ödüllendirilir → kısa keşfin SAATLİK verimi daha yüksektir (15 dk > 1 sa > 4 sa > 8 sa > 24 sa). Toplam ödül süreyle yine artar.
+  // Etkin oyun her durumda daha verimli kalır: en yüksek oran 15 dk Premium = 1,6 × share × 2 = 0,8 < 1. Değerler ölçülmemiş ilk değerdir.
+  durs: { k15: { ms: 15 * DK, w: 1.6 }, k1: { ms: SA, w: 1.3 }, k4: { ms: 4 * SA, w: 1 }, k8: { ms: 8 * SA, w: 0.8 }, k24: { ms: 24 * SA, w: 0.6, prem: 1 } },
   // Verim: aynı sürede doğal enerji yenilenmesiyle oynanabilecek olağan aşama tekrarının bu kadarı (yalnız deneyim ve akçe;
   // yeni ödül kaynağı, Köz ya da eşya yok). ÖLÇÜLMEMİŞ geliştirici değeri: canlı kabul sayılmaz (ekonomi ölçümüne girer).
   share: 0.25,

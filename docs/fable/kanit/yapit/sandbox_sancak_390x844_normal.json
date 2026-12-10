@@ -4,7 +4,7 @@
  "kip": "normal",
  "mobil": true,
  "adim": {
-  "acilis": 3.6,
+  "acilis": 3.3,
   "ortam": {
    "ortam": "yapit",
    "local": true,
@@ -19,7 +19,7 @@
     }
    },
    "sunucuSatiri": "Korant Online Yerel kip –",
-   "kimlik": "Korant Online V51 · motor 93 · 7b5728d+değişik · SHA-256 b634c66d15d4 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 35d0ead+değişik · SHA-256 2b5cb3d9da3a · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -35,7 +35,7 @@
      "bellek": false
     }
    },
-   "kayit": 30712
+   "kayit": 30300
   },
   "sw": 0
  },
@@ -95,7 +95,7 @@
     "Yerel kipte çalışıyor",
     "Artifact ortamında desteklenmiyor"
    ],
-   "manifest": "0d891acb2d603f283eaaf8c0ad486db1ab95554f7ab886235882eca241166c09 · 475 dosya · 138.8 MiB",
+   "manifest": "894119069a6f38cb1253f4f38a06f33e042f97fe4759a31c7213fe1ff3654208 · 475 dosya · 138.8 MiB",
    "depo": "kalici"
   }
  },
@@ -103,7 +103,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 30.6,
+   "sure_sn": 14.7,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -126,8 +126,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 31.1,
-   "zafer": true,
+   "sure_sn": 25.3,
+   "zafer": false,
    "once": {
     "lvl": 15,
     "akce": 1630,
@@ -139,8 +139,8 @@
     "lvl": 15,
     "akce": 1630,
     "battles": 2,
-    "rating": 1003,
-    "san": 30
+    "rating": 1000,
+    "san": 8
    }
   }
  },
@@ -151,7 +151,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m01_elentha_baskent.mp3",
-     "t": 14.78,
+     "t": 14.75,
      "paused": false
     }
    ],
@@ -178,7 +178,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m04_acik_dunya_karanlik.mp3",
-     "t": 2.63,
+     "t": 3.31,
      "paused": false
     }
    ],
@@ -195,6 +195,7 @@
     "swing.sword",
     "hit.sword",
     "mob.death",
+    "bt.wave",
     "bt.special",
     "mob.attack",
     "hit.dagger",
@@ -202,8 +203,7 @@
     "bt.crit",
     "ui.ach",
     "bt.victory",
-    "rar.0",
-    "bt.wave"
+    "rar.0"
    ],
    "sfxDosya": [
     "audio/v51/sfx.mp3"
@@ -214,7 +214,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · 7b5728d+değişik · SHA-256 b634c66d15d4 · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 35d0ead+değişik · SHA-256 2b5cb3d9da3a · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -237,11 +237,11 @@
   "sancak_390x844_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 115,
+  "istek": 117,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 131.1,
+ "sure_sn": 99.5,
  "gecti": true
 }

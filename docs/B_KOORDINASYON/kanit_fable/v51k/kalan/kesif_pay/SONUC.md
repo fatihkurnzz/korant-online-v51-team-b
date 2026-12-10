@@ -71,3 +71,20 @@ PAR=2 bash tools/kabul/kesif/kesif_pay_kos.sh <kok>/oyun-son <cikti> isler.txt  
 python3 -I tools/kabul/kesif/kesif_pay_ozet.py <cikti> <H1 yorunge dizini> ozet.json
 ```
 Ham: `ham.tar.gz` (512 + 32 koşu JSON'u), `ozet.json`, `statik.json`, `isler.txt`, `SHA256SUMS`.
+
+## Ek — 10.12.2026 kullanıcı kararı: süre ağırlıkları tersine çevrildi
+Kullanıcı: "amacımız kullanıcıyı oyuna daha fazla kez sokmak, daha çok online olanı ödüllendirmek; ağırlığı tam tersi şekilde revize et, daha kısa aralıkların ödüllerini daha cazip yap."
+Önceki ilke (FABLE_UYGULAMA "uzun süreler kısa spam'i teşvik etmeyecek şekilde") bu kararla aşıldı.
+
+| Süre | eski w | yeni w | saatlik katsayı (ücretsiz / Premium 2×) |
+|---|---|---|---|
+| 15 dk | 0,8 | **1,6** | 0,400 / 0,800 |
+| 1 sa | 0,9 | **1,3** | 0,325 / 0,650 |
+| 4 sa | 1 | 1 | 0,250 / 0,500 |
+| 8 sa | 1 | **0,8** | 0,200 / 0,400 |
+| 24 sa (Premium) | 1 | **0,6** | 0,150 / 0,300 |
+
+- Toplam ödül süreyle yine artar (15 dk < 1 sa < 4 sa < 8 sa < 24 sa); saatlik verim kısa sürede yüksektir; 4×15 dk > 1 sa, 32×15 dk > 8 sa.
+- Ö1 (yeni değerlerle `statik.json` yerine `statik_ters.json`): en yüksek gerçek oran XP 0,8009, akçe 0,8044 (< 1) → etkin oyun her durumda daha verimli. Ö2 ters yönde yeniden tanımlandı (kısa toplam ≥ uzun), ihlal 0.
+- Dinamik tablo: k4x1 ve k4x4 satırları değişmez (4 sa ağırlığı 1). k4k1k1 satırında 1 sa payı %44 arttı → Δ daha da büyür; **yeniden ölçülmedi**.
+  Sık kısa keşif yapan oyuncu artık XP bandının (40/36/32/28) daha da altına iner. `share` = 0,25 / ölçüm tanımı kararı açık kalır.

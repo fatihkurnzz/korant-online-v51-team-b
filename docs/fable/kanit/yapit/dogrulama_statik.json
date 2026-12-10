@@ -1,19 +1,19 @@
 {
  "dosya": 475,
- "bayt": 145517891,
+ "bayt": 145517895,
  "MiB": 138.78,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "0d891acb2d603f283eaaf8c0ad486db1ab95554f7ab886235882eca241166c09",
+ "manifest_sha256": "894119069a6f38cb1253f4f38a06f33e042f97fe4759a31c7213fe1ff3654208",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "7b5728d+değişik",
-  "commit_tam": "7b5728d4d97e4118fbba8aef56be2e968dbf3ac6 (işlenmemiş değişiklik var)",
-  "kaynak_sha256": "b634c66d15d42055ea6f98e14343e216a27fd46b29fbac5f6ed76cd172515244",
-  "kaynak_kisa": "b634c66d15d4",
+  "commit": "35d0ead+değişik",
+  "commit_tam": "35d0eada05b2625a9c82afd7376f84331761a578 (işlenmemiş değişiklik var)",
+  "kaynak_sha256": "2b5cb3d9da3a2a8020bcf16a44609761a2c2167a9681fcf834c64c2b00d5edcb",
+  "kaynak_kisa": "2b5cb3d9da3a",
   "kaynak_dosya": 507
  },
  "tur": {
