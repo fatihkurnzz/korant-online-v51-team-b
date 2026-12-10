@@ -156,8 +156,8 @@ es(K.collectionCounts(await kayit(Ke)).uniq, 1, 'çantadan çıkan eşya koleksi
 
 // ================= A4: bildirimler =================
 ok(M.NOTIF_CATS.kesif && M.NOTIF_KIND.kesif.cat === 'kesif' && M.HYPE.kesif, 'Keşif bildirimi tanımlı');
-ok(M.NOTIF_CATS.event.opt === 1 && M.NOTIF_KIND.season.cat === 'event', 'etkinlik hatırlatması isteğe bağlı kategori');
-for (const k of ['kesif', 'season']) for (const f of ['ocak', 'sancak']) for (let i = 0; i < 12; i++) ok(typeof M.hypeLine(k, 'x' + i, f).text === 'string' && M.hypeLine(k, 'x' + i, f).text.length > 8, `${k} sözü`);
+ok(M.NOTIF_CATS.event.opt === 1 && M.NOTIF_KIND.season.cat === 'event' && M.NOTIF_KIND.rift.cat === 'event', 'etkinlik hatırlatmaları (sezon sonu, Gök Yarığı) isteğe bağlı kategoride');
+for (const k of ['kesif', 'season', 'rift']) for (const f of ['ocak', 'sancak']) for (let i = 0; i < 12; i++) ok(typeof M.hypeLine(k, 'x' + i, f).text === 'string' && M.hypeLine(k, 'x' + i, f).text.length > 8, `${k} sözü`);
 es([M.notifCatOn({ off: {} }, 'kesif'), M.notifCatOn({ off: { kesif: true } }, 'kesif'), M.notifCatOn({ off: {} }, 'event'), M.notifCatOn({ off: {}, on: { event: true } }, 'event')], [true, false, false, true], 'kategori varsayılanları: Keşif açık, etkinlik kapalı');
 es([M.notifQuietOn({}), M.notifQuietOn({ quiet: false }), M.notifQuietOn(undefined)], [true, false, true], 'sessiz saat varsayılan açık');
 const N = await yeni('Bildirim A', 30);

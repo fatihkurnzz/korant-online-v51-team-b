@@ -736,6 +736,12 @@ export const STAT_LABEL = {
   ...Object.fromEntries(Object.entries(ELEMENTS).map(([k, n]) => [resKey(k), `${n} direnci`])),
   rPoison: 'Zehir direnci', rMagic: 'Büyü hasarı direnci',
 };
+// Su verme önizlemesi (Örs → Su Ver): eşyanın şimdiki statları ve su verilince (anvil.reforge: r = 1, artı minPlus'a döner) gerçek
+// statları, adı olan HER stat için (dirençler ve savunma delme dahil; düşen statlar da gösterilir). Önizleme = gerçek: test/birim/b06_ors.mjs.
+export const reforgePreview = it => {
+  const a = itemStats(it), b = itemStats({ ...it, r: 1, p: minPlus(it.b) });
+  return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => STAT_LABEL[k] && (a[k] || b[k])).map(k => ({ k, once: a[k] || 0, sonra: b[k] || 0 }));
+};
 export const fmtPct = v => `%${(Math.round(v * 1000) / 10).toFixed(1).replace('.0', '').replace('.', ',')}`;
 export const fmtStat = (k, v) => k === 'crit' || isCoef(k) || /Pct$|^(critDmg|acc|ccRes|lock|mpRec)$/.test(k) ? fmtPct(v) : `${v}`;
 // Drop oranı: yüzde (küçük oranlarda daha çok basamak; sondaki sıfırlar yalnızca virgülden sonra atılır) ve "kaçta bir"

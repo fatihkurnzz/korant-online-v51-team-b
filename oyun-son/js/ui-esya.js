@@ -163,6 +163,7 @@ function cxItems() {
   return `<div class="cxtypes">${TYPES.map(t => `<button data-a="cxType" data-k="${t.k}" class="${t.k === T.k ? 'on' : ''}">${ico({ b: t.icon, g: 0, p: 0 }, 'sm')}<span>${t.name}</span></button>`).join('')}</div>
     ${T.armor ? `<div class="sub">${[['all', 'Tüm sınıflar'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])].map(([k, n]) => `<button data-a="cxCls" data-c="${k}" class="${CX.cls === k ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
     <p class="mut">Oyundaki bütün eşyalar. Bir eşyaya dokun: statları, katsayıları ve nereden hangi oranla düştüğü görünür.</p>
+    <p class="mut">${fmt(ENTRY_COUNT())} kayıt, ${fmt(allBases().length)} eşya çeşididir: Standart ve Nadir sürümler ayrı kayıttır, Eşsizler tektir. Koleksiyon çeşitleri sayar.</p>
     ${[2, 1, 0].map(group).join('')}`;
 }
 ACT.cxType = d => { CX.type = d.k; redraw(); $('#page').scrollTop = 0; };

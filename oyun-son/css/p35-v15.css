@@ -24,29 +24,7 @@ html.giris2.v15-giris:not(.ld-bekle):not(.gfx-low) #loading#loading:not(.ready) 
 @keyframes v15Isima { from { opacity: .75; } to { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { html.giris2.v15-giris #loading .ld-blur, html.giris2.v15-giris #loading .ld-art::after { animation: none !important; } }
 
-/* 1b. Sunucu seçimi: metinsiz panel (geometri özgünle aynı, 600×747). Başlık ve sütun başlıkları HTML'de (çevrilir: TR/EN).
-   Sütun simgeleri özgün panel görselinden (--sv-panel, P23) kırpılarak gösterilir: yeni grafik yok. Konumlar özgün panelin
-   piksel ölçüsünden (başlık plakası y 50–109; simgeler y 140–165; yazı y 176–197; sütun ortaları x 155 / 330 / 473 / 600) cqw
-   cinsinden (panel görseli genişliğe oturur, üstten hizalı; b3-g4.css 3T-6 paneli kısaltır, alt dilimi ::after ile çizer). */
-html.giris2 #loading .sv-cols { display: none; }
-html.giris2.v15-giris #loading#loading .sv-panel, html.giris2.v15-giris #loading#loading.ready .sv-panel::after { background-image: var(--v15-sunucu-paneli-metinsiz, var(--sv-panel)) !important; }
-html.giris2.v15-giris #loading#loading .sv-head {
-  position: absolute; left: 50%; top: 13.3cqw; translate: -50% -50%; width: auto; height: auto; max-width: 50cqw; overflow: hidden; clip-path: none; margin: 0;
-  white-space: nowrap; text-overflow: ellipsis; font: 700 4.5cqw / 1.15 Cinzel, Georgia, serif; letter-spacing: .05em; text-transform: uppercase;
-  color: #f4e2b4; text-shadow: 0 1px 2px #000, 0 0 6px #000a; pointer-events: none; z-index: 1;
-}
-html.giris2.v15-giris #loading .sv-cols { display: block; position: absolute; left: 0; right: 0; top: 23.2cqw; height: 10.4cqw; pointer-events: none; }
-html.giris2.v15-giris #loading .sv-cols > span {
-  position: absolute; top: 0; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .9cqw; white-space: nowrap;
-  font: 700 max(11px, 3.3cqw) / 1 Georgia, 'Times New Roman', serif; color: #ead3a2; text-shadow: 0 1px 2px #000;
-}
-html.giris2.v15-giris #loading .sv-cols > span:nth-child(1) { left: 25.8%; }
-html.giris2.v15-giris #loading .sv-cols > span:nth-child(2) { left: 55.1%; }
-html.giris2.v15-giris #loading .sv-cols > span:nth-child(3) { left: 78.8%; }
-html.giris2.v15-giris #loading .sv-cols > span > i { display: block; flex: none; background: var(--sv-panel) no-repeat; background-size: 100cqw auto; mix-blend-mode: lighten; }
-html.giris2.v15-giris #loading .sv-cols > span:nth-child(1) > i { width: 4.84cqw; height: 4.17cqw; background-position: calc(-141cqw / 6) calc(-140cqw / 6); }
-html.giris2.v15-giris #loading .sv-cols > span:nth-child(2) > i { width: 6.34cqw; height: 4cqw; background-position: calc(-312cqw / 6) calc(-142cqw / 6); }
-html.giris2.v15-giris #loading .sv-cols > span:nth-child(3) > i { width: 6.5cqw; height: 3.5cqw; background-position: calc(-454cqw / 6) calc(-141cqw / 6); }
+/* 1b. (Sunucu seçimi metinsiz paneli kaldırıldı: panel 05da583'te ekrandan çıktı; seçicileri ve görseli 10.12.2026'da temizlendi.) */
 
 /* ===== 2. V15-01 pencere / kutu arkası (b3-fable.css §2 ile AYNI kapsam; paket v15-<halk>) =====
    Özgün sahneler/baskent_*.webp yedek olarak kalır. V15 Elentha sahnesinin ortası açık sisli: perde §2'dekinden koyu ve alt kısımda

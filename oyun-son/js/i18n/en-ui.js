@@ -1036,6 +1036,7 @@ export const EN_UI = {
   'ÖFKE ×{0}': 'RAGE ×{0}',
   'KÜL ÖFKESİ {0}/{1}': 'ASH RAGE {0}/{1}',
   '(hız askıda: şu an sırayı etkilemez)': '(speed is suspended: currently does not change turn order)',
+  '(yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır)': '(only useful in group battles; in a solo battle the enemy already attacks you)',
   // ---- public/js/esya-parts.js ----
   'Eşya Sv.': 'Item Lv.',
   'Eşya Seviyesi: kuşanılan eşyaların kademe, nadirlik, artı ve su verme ortalaması': 'Item Level: the average tier, rarity, plus and quench of your equipped items',
@@ -3460,6 +3461,16 @@ export const EN_UI = {
   '{0} Yaratık · {1} Eşya': '{0} Creature · {1} Items|{0} Creatures · {1} Items',
   // B3 V15 (G1): Promosyon kodu kutusunun yer tutucusu (ui-hub.js promoMenu)
   'Kodu giriniz': 'Enter code',
+  // B11 (10.12): EN taramasında çevrilmeden kalan HUD/pazar dizgeleri (ui-kesif.js avHud, ui-hub.js k11h-avn, ui-town.js pzSel)
+  'Avantajlar': 'Benefits', 'Bonuslar': 'Bonuses', 'Aktif avantajlar': 'Active benefits', 'Aktif avantajlar: {0}': 'Active benefits: {0}',
+  'Nadirlik': 'Rarity',
+  // B11 (10.12): ana merkez bina levhası rol etiketi (hud17.js plate: "[Rol]" tek metin düğümü olarak çevrilir)
+  '[Savaş]': '[Battle]', '[Sur]': '[Gate]', '[Pazar yeri]': '[Marketplace]', '[Geçit]': '[Portal]', '[Silahçı]': '[Weaponsmith]',
+  '[Zırhçı]': '[Armourer]', '[Kuyumcu]': '[Jeweller]', '[Erzakçı]': '[Provisioner]', '[Kral Otağı]': '[King\'s Pavilion]',
+  '[Demirci]': '[Blacksmith]', '[Madenci]': '[Miner]', '[Simyacı]': '[Alchemist]', '[Talih]': '[Fortune]', '[Anıt]': '[Monument]',
+  '[Kral]': '[King]', '[Tüccar]': '[Merchant]', '[Kaçakçı]': '[Smuggler]', '[Şaman]': '[Shaman]', '[Pazar]': '[Market]',
+  '[Balıkçı]': '[Fisher]', '[Klan]': '[Clan]', '[Görev]': '[Quest]', '[Dükkân]': '[Shop]', '[Sancak]': '[Banner]', '[Av]': '[Hunt]',
+  '[Hisar]': '[Fortress]', '[Hazine]': '[Treasury]',
 };
 
 export const EN_EXTRA = {
@@ -3918,7 +3929,7 @@ export const EN_EXTRA = {
   "Canın azaldı: sıran gelince önce sağdaki": "Your HP is low: when your turn comes, first tap one of the",
   "2. tur · İksirler": "Turn 2 · Potions",
   ": sağdaki iksirler canın azalınca içilir; içmek turunu bitirmez. Şimdi saldırmaya devam et.": ": the potions on the right are for when your HP runs low; drinking does not end your turn. Keep attacking for now.",
-  "Harika! Kilitli yuvalar seviye atladıkça açılır. Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.": "Great! Locked slots open as you level. If your HP runs low, tap the potion on the right; now finish the battle.",
+  "Harika! Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.": "Great! If your HP runs low, tap the potion on the right; now finish the battle.",
   "birlikte kullanalım: yeteneklerini dene, canın azalınca": "together: try your skills, and when your HP runs low drink a",
   "canın azalınca iksir iç": "drink a potion when your HP runs low",
   ". Hazırsan başlat.": ". Start when you are ready.",
@@ -3928,7 +3939,7 @@ export const EN_EXTRA = {
   "Yetenek yuvaların seviye atladıkça açılır. Şimdilik soldaki": "Your skill slots open as you level. For now, finish the battle with the",
   "temel saldırıyla": "basic attack",
   "savaşı bitir.": "on the left.",
-  "Harika! Kilitli yuvalar seviye atladıkça açılır. Şimdi savaşı bitir.": "Great! Locked slots open as you level. Now finish the battle.",
+  "Harika! Şimdi savaşı bitir.": "Great! Now finish the battle.",
   "birlikte kullanalım: önce bir": "together: first drink a",
   "iç.": ".",
   "Bu savaşta alttaki çubuğu kendin kullan:": "In this battle, use the bar at the bottom yourself:",
@@ -4942,9 +4953,10 @@ export const EN_EXTRA = {
   'Böyle bir koleksiyon ödülü yok.': 'There is no such collection reward.',
   'Bu ödül için {0} çeşit gerekli (şu an {1}).': 'This reward needs {0} kinds (you have {1}).',
   '{0} eşya kaydı': '{0} item entry|{0} item entries',
+  '{0} kayıt, {1} eşya çeşididir: Standart ve Nadir sürümler ayrı kayıttır, Eşsizler tektir. Koleksiyon çeşitleri sayar.': '{0} entries make {1} item kinds: Standard and Rare versions are separate entries, Uniques are single. The Collection counts kinds.',
   'Keşif tamamlanıp ödülü hazır olunca': 'When an Expedition finishes and its reward is ready',
   'Etkinlik hatırlatması': 'Event reminder',
-  'Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır': 'One day before the Arena season ends. Device notification only; off until you turn it on',
+  'Gök Yarığı hafta sonu açılınca ve Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır': 'When the Sky Rift opens at the weekend and one day before the Arena season ends. Device notification only; off until you turn it on',
   'Keşif tamamlandı': 'Expedition complete',
   'Meydan sezonu yarın bitiyor': 'The Arena season ends tomorrow',
   'Keşif tamamlandı; ödülün alınmayı bekliyor.': 'Expedition complete; your reward is waiting.',
@@ -4964,6 +4976,18 @@ export const EN_EXTRA = {
   'Suikastçı, sezon yarın bitiyor. Son hamleni yap.': 'Assassin, the season ends tomorrow. Make your final move.',
   'Şifacı, sezon yarın bitiyor. Meydan seni soruyor.': 'Healer, the season ends tomorrow. The Arena is asking for you.',
   'Büyücü, sezon yarın bitiyor. Son bir sınama kaldı.': 'Mage, the season ends tomorrow. One last trial remains.',
+  'Gök Yarığı açıldı': 'The Sky Rift is open',
+  'Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, Bakım, Keşif, günlük ve haftalık yenilenme) bu cihazda kurulur. Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.': 'Device notifications are not sent by the server; the times the game already knows (energy refill, mine storage, Upkeep, Expedition, daily and weekly resets) are scheduled on this device. In the browser they only arrive while the game stays open in the background; the Android app (APK) sends them even when it is closed.',
+  'Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, Bakım, Keşif, günlük ve haftalık yenilenme) bu cihazda kurulur. {11}': 'Device notifications are not sent by the server; the times the game already knows (energy refill, mine storage, Upkeep, Expedition, daily and weekly resets) are scheduled on this device. {11}',
+  'Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, Bakım, Keşif, günlük ve haftalık yenilenme) bu cihazda kurulur. Uygulama kapalıyken de gelir.':'Device notifications are not sent by the server; the times the game already knows (energy refill, mine storage, Upkeep, Expedition, daily and weekly resets) are scheduled on this device. They arrive even when the app is closed.',
+  'Gök Yarığı açıldı. Çark parçaları seni bekliyor.': 'The Sky Rift is open. Wheel shards await you.',
+  'Hafta sonu geldi: Gök Yarığı açık.': 'The weekend is here: the Sky Rift is open.',
+  'Kragmir’in ustaları Gök Yarığı’nı gözlüyor. Yarık açık.': 'Kragmir\'s masters are watching the Sky Rift. The rift is open.',
+  'Elentha’nın bilgeleri Gök Yarığı’nı gözlüyor. Yarık açık.': 'Elentha\'s sages are watching the Sky Rift. The rift is open.',
+  'Savaşçı, Gök Yarığı açıldı. Parçaları topla.': 'Warrior, the Sky Rift is open. Gather the shards.',
+  'Suikastçı, yarık açık. Parçalar gölgede değil.': 'Assassin, the rift is open. The shards are not in the shadows.',
+  'Şifacı, Gök Yarığı açıldı. Yoldaşların seni bekliyor.': 'Healer, the Sky Rift is open. Your companions are waiting for you.',
+  'Büyücü, yarığın ışığı göründü. Parçaları topla.': 'Mage, the rift\'s light has appeared. Gather the shards.',
   'Sessiz saat': 'Quiet hours',
   '{0} – {1} arasında cihaz bildirimi gelmez; o saatlere düşen bildirim {2}’de gösterilir.': 'No device notifications between {0} and {1}; a notification that falls in those hours is shown at {2}.',
   'Bir günde en çok {0} cihaz bildirimi kurulur; fazlası gönderilmez. Keşif tamamlanınca da haber verilir; her kategoriyi yukarıdan ayrı ayrı kapatabilirsin.': 'At most {0} device notifications are scheduled per day; the rest are not sent. You are also told when an Expedition finishes; you can turn each category off separately above.',
@@ -4978,7 +5002,7 @@ export const EN_EXTRA = {
   'Her gün {0} ücretsiz çevirme hakkın olur; parça ya da reklam istemez. Hak birikmez: kullanmazsan 00:00’da yenisiyle değişir. Ücretsiz çevirme ayrı ve daha hafif bir havuzdan çeker; çıkan eşya Satılamaz. Çanta doluyken hak harcanmaz.': 'You get {0} free spin every day; it needs no shards or ads. It does not stack: if unused, it is replaced by the new one at 00:00. The free spin draws from a separate, lighter pool; any item it gives is Untradable. The spin is not spent while your bag is full.',
   'Parçalı çark yalnızca parçalarla çevrilir; Yakut harcamazsın. Günlük ücretsiz hakkını da unutma.': 'The shard wheel is spun only with shards; you spend no Yakut. Don\'t forget your daily free spin either.',
   'Topladığın eşya çeşitleri Profil → Koleksiyon’da sayılır. Belirli sayılara ulaşınca tek seferlik ödül alırsın ({0} eşya çeşidi; {1} Eşsiz çeşidi). Ödüller Yakut ve geliştirme malzemesidir; kalıcı güç ya da stat vermez. Yaratık Ansiklopedisi ve Gören Göz ayrı sistemlerdir.': 'The item kinds you collect are counted under Profile → Collection. Reaching certain counts gives a one-time reward ({0} item kinds; {1} Unique kinds). Rewards are Yakut and upgrade materials; they give no permanent power or stats. The creature Codex and the Seeing Eye are separate systems.',
-  'Cihaz bildirimleri isteğe bağlıdır ve sen açmadıkça gelmez. Enerji, maden, Bakım, günlük/haftalık yenilenme ve Keşif tamamlanması için kurulur; her kategori ayrı kapatılır. {0} – {1} arası sessiz saattir ve bir günde en çok {2} cihaz bildirimi kurulur.': 'Device notifications are optional and do not arrive unless you turn them on. They are scheduled for energy, mine, Upkeep, daily/weekly renewal and Expedition completion; each category can be turned off separately. {0} – {1} are quiet hours and at most {2} device notifications are scheduled per day.',
+  'Cihaz bildirimleri isteğe bağlıdır ve sen açmadıkça gelmez. Enerji, maden, Bakım, günlük/haftalık yenilenme ve Keşif tamamlanması için kurulur; her kategori ayrı kapatılır. Gök Yarığı açılışı ve Meydan sezonu sonu hatırlatmalarını istersen Etkinlik hatırlatması kategorisinden açarsın. {0} – {1} arası sessiz saattir ve bir günde en çok {2} cihaz bildirimi kurulur.': 'Device notifications are optional and do not arrive unless you turn them on. They are scheduled for energy, mine, Upkeep, daily/weekly renewal and Expedition completion; each category can be turned off separately. Sky Rift opening and Arena season end reminders can be turned on under the Event reminder category if you want them. {0} – {1} are quiet hours and at most {2} device notifications are scheduled per day.',
 };
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)

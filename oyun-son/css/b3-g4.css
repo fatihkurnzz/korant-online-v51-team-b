@@ -230,10 +230,7 @@ html[data-faction] #win#win#win[data-scr="karakter"] .kx-grid .ivg { grid-auto-r
 #loading:not(.ready) .ld-txt { text-shadow: 0 1px 3px #000, 0 0 6px #000; }
 #loading:not(.ready) .ld-bar b { font-size: 11px !important; line-height: 12px !important; }
 #loading:not(.ready) .ld-ipucu { font-size: 12.5px !important; text-shadow: 0 1px 3px #000; }
-/* Sunucu Seçimi: sunucu satırı ≥44 px; durum/nüfus renkleri kit paletine (zümrüt / kehribar) */
-#loading.ready .sv-list .sv-row { min-height: 44px !important; align-items: center; }
-#loading.ready .sv-row .sv-st { color: #9fd9a0 !important; text-shadow: 0 1px 2px #000 !important; }
-#loading.ready .sv-row .sv-pop.yuksek { color: #f0b46a !important; text-shadow: 0 1px 2px #000 !important; }
+/* Açılış: "Oyuna gir" düğmesi ≥44 px (sunucu satırı kuralları sunucu seçimiyle birlikte kaldırıldı) */
 #loading.ready .sv-go { min-height: 46px !important; }
 /* Öğretici Orman diyaloğu: atla ve İleri ≥44 px, gövde yazısı okunur */
 .p26o-x { min-width: 44px !important; min-height: 44px !important; }
@@ -401,10 +398,6 @@ html.giris2 #loading:not(.ready) .ld-foot > :is(.ld-err, .ld-retry, .ld-ipucu, .
    (sütun başlıkları ve "Powered by" yazısı ölçekle okunur hale gelir), düğme panelin hemen altında, alt kenardan ≈18 px paylı.
    Boş panel alanında referanstaki gibi soluk boş satır çizgileri. */
 html.giris2 #loading.ready { --lgw: min(calc(var(--W) * .46), calc(var(--H) * .70)) !important; --pw: min(calc(var(--W) * .36), calc(var(--H) * .62)) !important; --bw: min(calc(var(--W) * .40), calc(var(--H) * .50)) !important; }
-html.giris2 #loading.ready .sv-panel { aspect-ratio: 1.3 !important; background: var(--sv-panel) top center / 100% auto no-repeat !important; }
-html.giris2 #loading.ready .sv-panel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(100cqw / .8035 * .13); background: var(--sv-panel) bottom center / 100% auto no-repeat; pointer-events: none; }
-html.giris2 #loading.ready .sv-list { top: calc(100cqw / .8035 * .302) !important; gap: 2px !important; }
-html.giris2 #loading.ready .sv-in::before { content: ''; position: absolute; left: 8%; right: 8%; top: calc(100cqw / .8035 * .302 + 48px); bottom: calc(100cqw / .8035 * .13 + 2px); background: repeating-linear-gradient(180deg, transparent 0 21px, #c9a45a30 21px 22px); pointer-events: none; }
 
 /* ---- 3T-7. KARAKTER OLUŞTURMA (#olz.vz) ----
    Zorunlu ret (667'de taraf kartında başlık/alt başlık/bereket kutusu çakışıyordu; 44 px altı hedefler) kapanır.

@@ -28,11 +28,6 @@ html[data-faction] #win .nb-st em, html[data-faction] #win .nb-hd p { overflow-w
 
 /* D10 — sunucu seçimi paneli: satır yazıları 8 px idi; 880x406'da ≥12 px, sütun başlıkları okunur. Panel biraz genişler. */
 html.giris2 #loading { --pw: min(calc(var(--W) * .34), calc(var(--H) * .48)); }
-html.giris2 #loading .sv-row { font-size: max(12px, 5.6cqw); }
-html.giris2 #loading .sv-row b { left: 19%; letter-spacing: 0; }
-html.giris2 #loading .sv-row :is(.sv-st, .sv-pop) { font: 700 max(12px, 5.2cqw) / 1 Inter, system-ui, sans-serif; letter-spacing: 0; }
-html.giris2 #loading .sv-st { left: 54%; }
-html.giris2 #loading .sv-pop { left: 82%; }
 
 /* D9 — Karaborsa: döndürülmüş indirim şeridi (.kb-off) kart çerçevesinin dışına taşıp kesiliyordu: çerçeve içinde sağ üstte düz rozet. */
 html.k24[data-faction] #win .kb-card .kb-off { left: auto; right: 9px; top: 9px; width: auto; transform: none; padding: 0 7px; border-radius: 3px; font: 800 11px/18px Inter, system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; }

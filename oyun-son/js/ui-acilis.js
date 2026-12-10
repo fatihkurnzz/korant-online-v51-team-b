@@ -4,11 +4,11 @@
 import { LOCAL, hasToken } from './api-temel.js'; // api.js'in tamamı değil: açılış ekranı oyunun geri kalanını beklemesin (PERFORMANS.md)
 import { SERVER } from '../shared/content.js';
 import { v15GirisYukle } from './p35-v15-giris.js';
-// B6 V15-20/31: açılış paketi (img/p35/v15-giris.bin, ~0,32 MB) ilk boyamayı BEKLETMEZ: sunucu ekranı görselleri (p23-acilis-png.js)
+// B6 V15-20/31: açılış paketi (img/p35/v15-giris.bin, ~0,29 MB) ilk boyamayı BEKLETMEZ: sunucu ekranı görselleri (p23-acilis-png.js)
 // indikten sonra, yükleme ekranı resmiyle aynı anda (html.ld-bekle kalkınca; p27-acilis.css "Açılış yükleme sırası") düşük öncelikle
-// istenir; inince html.v15-giris → yükleme ekranında iki krallık sahnesi + amblem ışıması, sunucu seçiminde metinsiz panel
-// (başlıklar HTML'de, TR/EN). İnmezse ya da dd_v15='0' / ?v15=0 ise eski görünüş. Seçiciler: css/p35-v15.css §1.
-// Sunucu ekranı görselleri (p23-acilis-png.js, WebP base64, ~0,5 MB) showStart başında istenir (aşağıda): statik içe aktarmada
+// istenir; inince html.v15-giris → yükleme ekranında iki krallık sahnesi + amblem ışıması.
+// İnmezse ya da dd_v15='0' / ?v15=0 ise eski görünüş. Seçiciler: css/p35-v15.css §1.
+// Açılış ekranı görselleri (p23-acilis-png.js: yalnız logo ve düğme, WebP base64, ~0,16 MB) showStart başında istenir (aşağıda): statik içe aktarmada
 // stillerle aynı anda inip ilk boyamayı geciktiriyordu (PERFORMANS.md). En az 3 sn yükleme ekranı sırasında iner.
 let PNG = null;
 

@@ -1,6 +1,8 @@
 // Servis çalışanı. Ham game/ klasöründe (geliştirme): önce ağ, düşerse önbellek (çalışma zamanı önbelleği).
-// `npm run app` (.app/sw.js) bu dosyadaki DD_BUILD satırını doldurur: bütün dosyalar kurulumda önbelleğe alınır,
-// önce önbellek kullanılır (internetsiz açılış); yeni sürüm gelince eski önbellek silinir.
+// DD_BUILD dolu olsaydı bütün dosyalar kurulumda önbelleğe alınır, önce önbellek kullanılırdı (internetsiz açılış); yeni sürüm
+// gelince eski önbellek silinir. 10.12.2026 itibarıyla depoda bu satırı dolduran bir araç YOK (eski `npm run app` adımı kaldırılmış):
+// her yayında DD_BUILD = null → önce ağ, yalnız 200 yanıt çalışma önbelleğine. Kayıt yalnız üst pencere + https/localhost'ta
+// yapılır (kaynak.html / index.html); yapıt derlemesi bu dosyayı çıkarır.
 const DD_BUILD = null; // {ver, files} — yalnız derlemede
 const PRE = DD_BUILD ? DD_BUILD.files : [];
 const CACHE = 'dd-' + (DD_BUILD ? DD_BUILD.ver : 'dev');

@@ -34,6 +34,7 @@ tamam('Su Verme: 149 eşsizin hiçbirinde büyü (INT) ya da element statı geri
 tamam('Su Verme önizlemesi gerçek statla aynı: önizleme itemStats({ …, p: minPlus, r: r + 1 }) değerini okur', () => {
   const src = readFileSync(resolve(kok, 'js/ui-town.js'), 'utf8');
   assert(/Su verilince \(\+\$\{minPlus\(x\.b\)\}\)/.test(src), 'önizleme başlığı artının sıfırlandığını söylemeli');
+  assert(/Su verilince[^\n]*reforgePreview\(x\)/.test(src) && !/Su verilince[^\n]*filter\(k => !isCoef\(k\)\)/.test(src), 'arayüz önizlemesi reforgePreview kullanmalı; dirençleri gizleyen eski süzgeç olmamalı');
   const x = { b: 'u:garp', g: 2, p: 7 }, once = I.itemStats(x), sonra = I.itemStats({ ...x, p: I.minPlus(x.b), r: 1 }), ayniArti = I.itemStats({ ...x, r: 1 });
   assert(ayniArti.int > once.int && ayniArti.bolt > once.bolt, 'aynı artıda su verilmiş eşya büyü/element statında güçlü olmalı');
   assert(sonra.atk > 0 && sonra.int > 0);
@@ -45,4 +46,21 @@ tamam('Örs sekmeleri: Güçlendir, Su Ver, Taş Üret, Bakım sayfaları pencer
   for (const a of ["'anvil.craft'", "'anvil.reforge'"]) assert(game.includes(a), `kural yok: ${a}`);
   assert(/data-a="craft"/.test(src), 'Taş Üret düğmesi (Örs Tozu harcama yolu) yok');
 });
+{ // Önizleme = gerçek: anvil.reforge gerçek dispatch'iyle su verilen eşyanın HER stati önizlemedeki "sonra" değeriyle aynı
+  const [{ MemoryStore }, { dispatch }, { newPlayer }, { rng }] = await Promise.all(['memstore', 'world', 'state', 'rng'].map(al));
+  const now = Date.parse('2026-12-14T12:00:00+03:00'), store = new MemoryStore(), p = newPlayer({ name: 'Su Denek', faction: 'sancak', cls: 'mage' }, now);
+  p.tut.end = 'skip'; p.lvl = 65; p.akce = 1e9; p.stones[2] = 1e4;
+  const ornek = [['u:garp', 7], ['u:beykemeri', 8], ['u:iskolyesi', 10], ['u:kanasa', 7], ['u:clericear', 9], ['w:staff:7', 7], ['a:mage:7:chest', 8], ['w:sword:7', 10]];
+  for (const [b, pl] of ornek) p.items.push({ id: 9000 + p.items.length, b, g: I.gradeOf(b, 1), p: pl });
+  const { id } = await store.create('fx', p); let kapsam = 0, gizliDusus = 0, seq = 0;
+  for (const it of (await store.byId(id)).state.items.filter(x => x.id >= 9000)) {
+    const on = I.reforgePreview(it);
+    const r = (await dispatch(store, id, { type: 'anvil.reforge', id: it.id }, { now, rand: rng(77 + seq++), dev: false, guard: true, bots: false })).result;
+    const gercek = I.itemStats(r.item), anahtar = new Set(Object.keys(gercek).filter(k => I.STAT_LABEL[k] && gercek[k]));
+    for (const { k, once, sonra } of on) { assert.equal(sonra, gercek[k] || 0, `${it.b} ${k}: önizleme ${sonra} ≠ gerçek ${gercek[k]}`); anahtar.delete(k); kapsam++; if (I.isCoef(k) && sonra < once) gizliDusus++; }
+    assert.deepEqual([...anahtar], [], `${it.b}: önizlemede olmayan gerçek stat`);
+  }
+  tamam(`önizleme = gerçek (anvil.reforge dispatch, ${ornek.length} eşya, ${kapsam} stat)`, () => assert(kapsam > 30));
+  tamam(`olumsuz denetim: dirençlerde gerçek düşüş var (${gizliDusus} stat) — eski önizleme isCoef süzgeciyle bunları gizliyordu`, () => assert(gizliDusus > 0));
+}
 console.log(`b06_ors: ${n} denetim GEÇTİ`);

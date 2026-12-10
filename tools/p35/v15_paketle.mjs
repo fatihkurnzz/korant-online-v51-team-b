@@ -12,8 +12,11 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../oyun-son');
 const GIR = path.join(KOK, '_tasarim/p35-v15/kit'), MAN = path.join(KOK, '_tasarim/p35-v15/V15_MANIFEST.csv');
 const KULLANMA = /^(Elentha_taht_salonu_aydinlik_aday|Elentha_klan_komutani|Kragmir_klan_komutani|Kragmir_portre_buyucu_erkek|Kragmir_portre_sifaci_kadin|Ortak_menu_takvim)_v15/;
+// Kit'te kalan ama yayına girmeyen parçalar: metinsiz sunucu paneli yalnız sunucu seçimi panelinde (.sv-panel) kullanılıyordu; panel kaldırıldı
+// (05da583), parça açılış paketinde boşuna iniyordu (~44 KB; ön denetim CLEAN-16 / B13). Teslim baytı kit/ içinde korunur.
+const YAYIN_DISI = /^Ortak_sunucu_paneli_metinsiz_v15/;
 // Paket kuralları (ilk uyan). h: halk paketi (değişkenler yalnız o halkta yazılır)
-const GIRIS = /^Ortak_(yukleme_|sunucu_paneli_)/;                      // açılış ekranı (p35-v15-giris.js; ilk boyamadan sonra)
+const GIRIS = /^Ortak_yukleme_/;                                        // açılış ekranı (p35-v15-giris.js; ilk boyamadan sonra)
 const OLUSTUR = /^(Elentha|Kragmir)_(olusturma_paneli|karakter_secme_isik_aday)_/; // yalnız yeni hesap / karakter seçme
 const PORTRE = /^(Elentha|Kragmir)_portre_/;                             // ekran açılınca (v15Yukle('portre'))
 const MEKAN = /^(Elentha_ahir_sicak_isik|Elentha_han_hanci|Kragmir_han_hanci|Kragmir_han_kizil_sancak|Ortak_maelis_dukkan_arkaplan)_/; // Ahır, Han, İksirci
@@ -33,6 +36,7 @@ const dosyalar = fs.readdirSync(GIR).filter(f => f.endsWith('.webp')).sort();
 if (!dosyalar.length) throw new Error('girdi yok: ' + GIR);
 for (const f of dosyalar) {
   if (KULLANMA.test(f)) throw new Error('kullanılmayacak parça kit/ içinde: ' + f);
+  if (YAYIN_DISI.test(f)) { console.log('yayın dışı (pakete girmez):', f); continue; }
   const b = fs.readFileSync(path.join(GIR, f)), sha = crypto.createHash('sha256').update(b).digest('hex');
   if (!SHA.has(f)) throw new Error('manifestte yok: ' + f);
   if (SHA.get(f) !== sha) throw new Error('SHA uyuşmuyor (teslimle bayt aynı değil): ' + f);

@@ -2118,13 +2118,6 @@ html.gfx-low #battleUI #bvig::after, html.gfx-low #overlay .bend .rays { display
   background:linear-gradient(180deg, var(--ko-g1), var(--ko-g2) 50%, var(--ko-g3)); box-shadow:0 0 0 1px #3a2208, 0 3px 10px #000a, 0 0 18px rgba(240,180,80,.35); }
 #loading .ld-retry:active, #loading .ld-go:active { transform:translateY(1px); filter:brightness(.92); }
 #loading .ld-start { display:flex; align-items:center; gap:12px; padding:5px 10px; border-radius:8px; background:linear-gradient(180deg, rgba(20,12,6,.86), rgba(8,5,3,.9)); border:1px solid rgba(240,196,106,.5); box-shadow:0 4px 18px #000c; }
-#loading .ld-srv { display:flex; align-items:center; gap:6px; }
-#loading .ld-srv small { font:800 9px/1 Inter,sans-serif; letter-spacing:2px; text-transform:uppercase; color:var(--ko-g3); margin-right:2px; }
-#loading .ld-sv { display:grid; gap:2px; padding:4px 12px; border-radius:6px; border:1px solid rgba(240,196,106,.35); background:#140c05; color:var(--ko-g1); text-align:left; }
-#loading .ld-sv b { font:700 14px/1 var(--display); letter-spacing:1px; }
-#loading .ld-sv i { font:600 9px/1 Inter,sans-serif; font-style:normal; color:#8fd27a; }
-#loading .ld-sv i::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#6ad25a; margin-right:4px; box-shadow:0 0 6px #6ad25a; }
-#loading .ld-sv.on { border-color:var(--ko-g2); box-shadow:0 0 0 1px var(--ko-g3), 0 0 12px rgba(240,180,80,.35); }
 #loading .ld-note { min-height:12px; font:11px/1.2 Inter,sans-serif; color:#e9cfa0; text-shadow:0 1px 2px #000; }
 #loading[hidden] { display:none; }
 /* Giriş penceresi de aynı arka planla */

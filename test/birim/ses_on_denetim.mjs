@@ -86,5 +86,12 @@ const X = await import(`${K}/js/sfx.js`), A = await import(`${K}/js/audio.js`);
 { const sw = oku('sw.js'); t(/if \(r\.headers\.has\('range'\)\) return;/.test(sw), 'sw.js Range isteğini atlar'); t(/res\.status === 200/.test(sw), 'sw.js yalnız 200 yanıtı önbelleğe koyar');
   t(/sw\.register\('sw\.js'/.test(oku('kaynak.html')), 'servis çalışanı kaydı giriş sayfasında (üst pencere + https/localhost)'); }
 
+// 9) Ölü eşleme yok: ACTION_SFX'teki her eylem türü oyun kurallarında (shared/) tanımlı bir işlem; kaldırılmış sistemlerin eylemleri eşlenmez
+{ const ops = new Set(execFileSync('grep', ['-rhoE', "'[a-z]+\\.[a-zA-Z]+'\\s*\\(", path.join(K, 'shared'), '--include=*.js'], { maxBuffer: 1 << 26 }).toString().split('\n').map(x => x.replace(/\s*\($/, '').slice(1, -1)).filter(Boolean));
+  t(ops.has('battle.finish') && ops.has('kesif.claim'), 'işlem listesi okunabildi: ' + ops.size);
+  for (const k of Object.keys(X.ACTION_SFX)) t(ops.has(k), `ACTION_SFX ölü eşleme: '${k}' oyun kurallarında işlem değil`);
+  for (const k of ['idle.collect', 'farm.start', 'farm.collect', 'ofc.claim']) t(!(k in X.ACTION_SFX), `kaldırılmış sistemin eylemi hâlâ sese bağlı: ${k}`);
+  const sahte = { ...X.ACTION_SFX, 'yok.boyle': 'ui.reward' }; t(Object.keys(sahte).some(k => !ops.has(k)), 'karşı durum: olmayan eylem eşlemesi yakalanır'); }
+
 console.log(`${ok} geçti, ${bad} kaldı`);
 process.exit(bad ? 1 : 0);

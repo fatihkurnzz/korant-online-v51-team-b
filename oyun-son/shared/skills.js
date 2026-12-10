@@ -390,8 +390,11 @@ const MOD = {
 const stNames = list => list.map(s => STATUS[s].name).join(' / ');
 // Yeteneğin kuralını Türkçe cümleye çevirir (arayüz ve içerik listesi bunu kullanır)
 // Hız askıda (battle.js SPEED_OFF, kullanıcı kararı): Çabukluk/Yavaşlık sırayı değiştirmez. Açıklama bunu açıkça söyler;
-// hız geri açılırsa (SPEED_OFF = false) bu not kaldırılır (test/birim/hiz_metin.mjs ikisinin birlikte değişmesini denetler).
+// hız geri açılırsa (SPEED_OFF = false) bu not kaldırılır (test/birim/b07_hiz_yol_metin.mjs ikisinin birlikte değişmesini denetler).
 export const HIZ_ASKIDA = ['spdUp', 'spdDown'], HIZ_NOTU = ' (hız askıda: şu an sırayı etkilemez)';
+// Kendine Meydan Okuma ve düşmanı Kışkırtma: düşmanı yalnız savaşanın kendisine yöneltir. Oyun tek karakterle oynandığı için tek
+// başına savaşta düşman zaten yalnız sana saldırır; etki yalnız birden çok kahramanlı savaşta (Kristal Nöbeti, Sancak, Anıt, Taş Yemini) işe yarar.
+export const GRUP_ETKI = ['taunt', 'provoked'], GRUP_NOTU = ' (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır)';
 export function describe(s) {
   if (s.type === 'passive') return Object.entries(s.mods).map(([k, v]) => MOD[k](v)).join(', ') + (s.grp ? ' (üst üste binmez: aynı türden yalnız en güçlüsü işler)' : '') + '.';
   const power = s.sc === 'mag' ? 'büyü gücü' : 'saldırı';
@@ -411,7 +414,7 @@ export function describe(s) {
     if (f.k === 'st') {
       const P = f.p === undefined ? '' : f.s === 'strUp' ? ` +${f.p} STR` : f.s === 'hpUp' ? ` (azami can +${f.p >= 1 ? f.p : pc(f.p)})` : f.s === 'hpDown' ? ` (azami can −${pc(f.p)}; bitince kaybedilen can geri gelmez)`
         : f.s === 'armorUp' ? ` +${f.p} savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir)` : f.s === 'defUp' ? ` +${pc(f.p)} (yalnız fiziksel hasara)` : f.s === 'resUp' ? ` (ateş/yıldırım hasarı −${pc(f.p)}, yıldırım kilidi −%25)` : f.s === 'weakP' ? ` (fiziksel saldırı −${pc(f.p)})` : f.s === 'regen' ? ` (her tur +${f.p} can)` : '';
-      return `${f.c < 1 ? pc(f.c) + ' şansla ' : ''}${f.pvpc !== undefined ? `(PvP'de ${pc(f.pvpc)}) ` : ''}${f.t} tur ${STATUS[f.s].name}${P}${TO[f.to]}${HIZ_ASKIDA.includes(f.s) ? HIZ_NOTU : ''}`;
+      return `${f.c < 1 ? pc(f.c) + ' şansla ' : ''}${f.pvpc !== undefined ? `(PvP'de ${pc(f.pvpc)}) ` : ''}${f.t} tur ${STATUS[f.s].name}${P}${TO[f.to]}${HIZ_ASKIDA.includes(f.s) ? HIZ_NOTU : ''}${GRUP_ETKI.includes(f.s) && (f.s === 'provoked' || f.to === 'self') ? GRUP_NOTU : ''}`;
     }
     if (f.k === 'heal') return `${[f.m ? `büyü gücü × ${f.m}` : '', f.pct ? `azami canın ${pc(f.pct)}'i` : '', f.flat ? `${f.flat} can` : ''].filter(Boolean).join(' + ')} kadar şifa${TO[f.to]}`;
     if (f.k === 'shield') return `${f.t} tur ${f.m ? `büyü gücü × ${f.m}` : `azami canının ${pc(f.pctSelf)}'i`} kadar kalkan${TO[f.to]}`;

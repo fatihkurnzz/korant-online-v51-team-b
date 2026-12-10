@@ -1,4 +1,4 @@
-// V51 B6 — V15 açılış ekranı paketi (img/p35/v15-giris.bin: yükleme iki krallık sahnesi, amblem dış ışıması, metinsiz sunucu paneli).
+// V51 B6 — V15 açılış ekranı paketi (img/p35/v15-giris.bin: yükleme iki krallık sahnesi, amblem dış ışıması; metinsiz sunucu paneli 10.12.2026 çıktı).
 // 1. aşama paketine (pk-giris) girer; bu yüzden yalnız bu küçük dizini içe aktarır (tam dizin js/p35-v15-dizin.js 2. aşamadadır).
 // İlk boyamayı BEKLETMEZ: ui-acilis.js ilk kareden sonra v15GirisYukle() çağırır; inince --v15-<anahtar> + html.v15-giris
 // (css/p35-v15.css yumuşak geçişle gösterir) ve 'dd-v15' olayı. İnmezse eski açılış görünüşü kalır.

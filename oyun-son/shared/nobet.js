@@ -279,7 +279,9 @@ export function nobetWorld({ put, closeDeadline }) {
     async 'nobet.view'(ctx, p) {
       const slot = mySlot(p, ctx.now); if (!slot) return { br: null, min: NOBET.brackets.low.min };
       const G = await get(ctx, slot); await finalize(ctx, slot.key, G); const V = view(G.doc, ctx.now, ctx.pid, ctx.bots, slot);
-      return { ...V, fee: NOBET.fee, weekLeft: nobetWeekLeft(p, ctx.now), weekMax: NOBET.weeklyChests, got: p.nobet?.key === slot.key ? !!p.nobet.got : false, left: p.nobet?.key === slot.key ? !!p.nobet.left : false, chest: V.over && V.joined ? chestFor(G.doc, ctx.now, ctx.pid, ctx.bots) : null };
+      // chest.full: sandık TAM mı verilecek; claim ile aynı hafta kuralı (nöbetin başladığı hafta), sandık sonraki haftada alınsa da
+      const C = V.over && V.joined ? chestFor(G.doc, ctx.now, ctx.pid, ctx.bots) : null;
+      return { ...V, fee: NOBET.fee, weekLeft: nobetWeekLeft(p, ctx.now), weekMax: NOBET.weeklyChests, got: p.nobet?.key === slot.key ? !!p.nobet.got : false, left: p.nobet?.key === slot.key ? !!p.nobet.left : false, chest: C?.chest ? { ...C, full: nobetWeekLeft(p, slot.start) > 0 } : C };
     },
     // Savaş kurulumu için güncel durum (Lav Yürek hazır mı, güçlendirme): kayda yazılır, savaşı başlatmadan önce çağrılır
     async 'nobet.sync'(ctx, p, { forStart = false } = {}) {

@@ -74,4 +74,12 @@ await tamam('öğretici: çubuk adımı iksir içmeden de tamamlanır (kazanıla
   assert(/POT_OGRET = \{ hp: 0\.6, mp: 0\.3 \}/.test(c) && /potLow\(u\)\)/.test(c), 'iksir kilidi can/mana eşiğine bağlı olmalı');
   assert(!k.includes('Bu turda sağdaki <b>iksiri</b> dene') && !k.includes('önce bir iksir iç</b>, sonra saldır'), 'tam canda iksir talimatı duruyor');
 });
+await tamam('öğretici çubuk adımı: "yuvalar seviye atladıkça açılır" cümlesi aynı savaşın balonlarında yalnız bir kez geçer (tekrar eden metin)', async () => {
+  const { readFileSync } = await import('node:fs'), k = readFileSync(resolve(kok, 'js/ui-kalicilik.js'), 'utf8'), en = readFileSync(resolve(kok, 'js/i18n/en-ui.js'), 'utf8');
+  const bar = k.slice(k.indexOf("if (step === 'bar')"), k.indexOf("if (done) return", k.indexOf("if (step === 'bar')")));
+  assert(bar.length > 500, 'çubuk adımının savaş içi bölümü bulunamadı');
+  const say = (bar.match(/seviye atladıkça açılır/g) || []).length;
+  assert.equal(say, 1, `savaş içi balonlarda yuva cümlesi ${say} kez (beklenen 1)`);
+  for (const t of ['Harika! Şimdi savaşı bitir.', 'Harika! Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.']) assert(bar.includes(`'${t}'`) && en.includes(`"${t}"`), `TR/EN eksik: ${t}`);
+});
 console.log(`b10_gorev_icerik: ${n} denetim GEÇTİ`);

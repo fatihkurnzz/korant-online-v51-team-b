@@ -29,7 +29,7 @@ import { questBoard } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri 
 import { bakimPage, taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js'; // Örs'ün "Bakım" sayfası, pazarın dilimli vergi metni
 import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
-import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus, islenmemis } from '../shared/items.js';
+import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus, islenmemis, reforgePreview } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
 import { mineStock, mineRate, marketTax, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
@@ -57,7 +57,7 @@ ACT.breakWin = () => { resetUp(); openWin({ title: 'Parçala ya da Sat', render:
 function anvilReforge() {
   const items = sortedItems().filter(x => x.p >= REFORGE.minPlus && !x.r);
   return `<div class="hint"><b>Su verme:</b> +${REFORGE.minPlus} ve üstü eşyanın ana gücüne (saldırı, büyü, savunma, element gücü) kalıcı ×${String(REFORGE.mult).replace('.', ',')} çarpan verir. Eşyanın artısı başlangıç artısına döner ve yeniden basılabilir; artıyla büyüyen öbür nitelikler yeniden basana kadar düşer. Her satırda şimdiki → su verilmiş değerler yazar. Başarısızlık yoktur.<br>Bedel: ${REFORGE.stones} Usta Bileği Taşı (elinde ${S.stones[2]}) + akçe.</div>
-    ${items.length ? items.map(x => { const a = itemStats(x), b = itemStats({ ...x, r: 1, p: minPlus(x.b) }), fee = REFORGE.fee(x); return `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}<br><span class="up">Su verilince (+${minPlus(x.b)}): ${Object.keys(b).filter(k => !isCoef(k)).map(k => `${STAT_LABEL[k]} ${fmtStat(k, a[k] || 0)} → ${fmtStat(k, b[k])}`).join(' · ')}</span></div><button class="btn red sm" data-a="reforge" data-id="${x.id}" ${S.stones[2] >= REFORGE.stones && S.akce >= fee ? '' : 'disabled'}>Su ver (${fmt(fee)})</button></div>`; }).join('') : `<p class="mut">+${REFORGE.minPlus} ya da üstü eşyan yok.</p>`}
+    ${items.length ? items.map(x => { const fee = REFORGE.fee(x); return `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}<br><span class="up">Su verilince (+${minPlus(x.b)}): ${reforgePreview(x).map(({ k, once, sonra }) => `${STAT_LABEL[k]} ${fmtStat(k, once)} → ${fmtStat(k, sonra)}`).join(' · ')}</span></div><button class="btn red sm" data-a="reforge" data-id="${x.id}" ${S.stones[2] >= REFORGE.stones && S.akce >= fee ? '' : 'disabled'}>Su ver (${fmt(fee)})</button></div>`; }).join('') : `<p class="mut">+${REFORGE.minPlus} ya da üstü eşyan yok.</p>`}
     ${S.items.some(x => x.r) ? `<h3>Su verilmiş eşyaların</h3>${S.items.filter(x => x.r).map(x => `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}</div></div>`).join('')}` : ''}`;
 }
 ACT.reforge = async d => { const r = await doAct('anvil.reforge', { id: +d.id }); if (r) toast('Su verildi: eşya kalıcı olarak güçlendi.'); };
@@ -492,7 +492,7 @@ ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_s
     : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${(wheelLast.free ? WHEEL_FREE : WHEEL).pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
     : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0}/${WHEEL.cost} parça</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
   return `<div class="g2-cark"><div class="hint">Gök Yarığı parçalarıyla bir mücevhere dokun: kırılır, içinden ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
-  <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${whFree()}${S.daily.adSpin > 0 ? `<button class="btn green" data-a="spin" data-k="ad">${ri('star')} Ücretsiz çevir</button>` : ''}</div>`}</div>
+  <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${whFree()}</div>`}</div>
 `; } }); };
 // Günlük ücretsiz çevirme şeridi (content.js WHEEL_FREE): hak açıkça görünür; kullanıldıysa yenilenme zamanı yazar. Oranlar ayrı pencerede açıktır.
 const whFree = () => { const var_ = freeSpinLeft(S) > 0;
@@ -506,7 +506,7 @@ ACT.wheelBack = () => { wheelLast = null; redraw(); };
 ACT.spin = async d => {
   if (wheelAnim) return;
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  wheelAnim = d.k === 'ad' || d.k === 'free' ? 'kor' : d.k; wheelLast = null; redraw(); // 'ad': reklamla kazanılan ücretsiz çevirme (parçasız); kristal animasyonu için bir renk seçilir
+  wheelAnim = d.k === 'free' ? 'kor' : d.k; wheelLast = null; redraw(); // 'free': günlük ücretsiz çevirme (parçasız); kristal animasyonu için bir renk seçilir. Reklam çevirmesi yok (sunucu 'ad' isteğini reddeder)
   const [r] = await Promise.all([run('wheel.spin', { k: d.k }), new Promise(res => setTimeout(res, quick ? 250 : 1350))]); // sunucu yanıtı kristal kırılmasıyla aynı anda beklenir
   wheelAnim = null; if (r) wheelLast = r; redraw();
 };

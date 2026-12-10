@@ -5,7 +5,6 @@
   #loading .ld-blur { filter:blur(18px) brightness(.4); }
   #loading .ld-foot { bottom:calc(var(--sab, 0px) + 5px); gap:3px; }
   #loading .ld-start { padding:3px 8px; gap:10px; }
-  #loading .ld-sv { padding:3px 10px; }
   #loading .ld-go { padding:8px 22px; }
   #loading .ld-note { min-height:0; }
   #loading .ld-note:empty { display:none; }
@@ -161,5 +160,3 @@ html[data-faction] .qx-bd,
 .short .pcard .pinfo .nf-badge { font-size:9.5px; }
 .nb-mm i { font-size:9.5px; }
 #loading .ld-bar b { font-size:10px; }
-#loading .ld-srv small { font-size:9.5px; }
-#loading .ld-sv i { font-size:9.5px; }

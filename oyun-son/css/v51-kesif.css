@@ -244,3 +244,7 @@ html[data-faction][data-faction][data-faction] #win#win .g2-cark .wrev .btn { mi
 #modal .kol-om .kol-or > .btn, #modal .kol-om .kol-or > .kol-or-ok { grid-area:act; }
 #modal .kol-om .kol-or > .btn { min-height:44px !important; height:44px !important; min-width:96px !important; margin:0 !important; padding:0 8px !important; font-size:11.5px !important; white-space:nowrap; }
 #modal .kol-om .kol-or-ok { min-height:30px; display:inline-grid; place-items:center; padding:0 10px; font-size:11.5px; white-space:nowrap; }
+
+/* ===== V51 son geliştirme: bildirim ayarlarındaki anahtarlar (ui-kalicilik.js / ui-ayarlar.js) — dokunma hedefi 44 px =====
+   Görünüm aynı kalır (52×26 anahtar resmi ortada); düğmenin kendisi 44 px yüksekliğe çıkar. */
+html[data-faction] :is(#win, #modal) :is(.ntgrid .tgl, .tgl[data-a="notifQuiet"], .tgl[data-a="devAsk"], .tgl[data-a="devOff"]) { height:44px !important; background-size:52px 26px !important; }

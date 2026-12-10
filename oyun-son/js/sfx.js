@@ -506,12 +506,14 @@ export const ACTION_SFX = {
   'shop.buy': 'ui.coins', 'clan.buy': 'ui.coins', 'premium.buy': 'ui.reward', 'upkeep.buy': 'ui.coins', 'market.buy': 'ui.coins', 'mine.trade': 'ui.coins', 'clan.donate': 'ui.coins', 'realm.grant': 'ui.coins', 'pay.card': 'ui.reward',
   'market.sell': 'ui.stamp', 'market.cancel': 'ui.back', 'realm.vote': 'ui.stamp', 'realm.run': 'ui.stamp', 'chat.report': 'ui.stamp',
   'quest.claim': 'ui.quest', 'weekly.claim': 'ui.quest', 'clan.quest': 'ui.quest', 'quest.bonus': 'ui.chest', 'weekly.bonus': 'ui.chest', 'clan.claim': 'ui.chest',
-  'cal.claim': 'ui.reward', 'mail.claim': 'ui.reward', 'daily.gift': 'ui.reward', 'idle.collect': 'ui.reward', 'mine.collect': 'ui.coins', 'farm.collect': 'ui.reward', 'farm.start': 'ui.confirm',
+  'cal.claim': 'ui.reward', 'mail.claim': 'ui.reward', 'daily.gift': 'ui.reward', 'mine.collect': 'ui.coins', 'collection.claim': 'ui.reward',
   'boss.exchange': 'rar.2', 'wheel.spin': 'ui.chest', 'battle.sweep': 'ui.reward', 'depth.sweep': 'ui.reward',
   'hall.up': 'ui.upgrade', 'mine.upgrade': 'ui.upgrade', 'stat.add': 'ui.point', 'skill.add': 'ui.point', 'stat.reset': 'ui.dismantle', 'skill.reset': 'ui.dismantle',
-  'title.set': 'ui.equip', 'season.title': 'ui.equip', 'profile.avatar': 'ui.equip', 'clan.banner': 'ui.equip', 'hero.rename': 'ui.stamp',
-  'hero.recruit': 'ui.horn', 'clan.create': 'ui.horn', 'clan.join': 'ui.horn', 'clan.accept': 'ui.horn', 'realm.announce': 'ui.horn', 'clan.hunt': 'ui.horn',
+  'title.set': 'ui.equip', 'season.title': 'ui.equip', 'profile.avatar': 'ui.equip', 'clan.banner': 'ui.equip',
+  'clan.create': 'ui.horn', 'clan.join': 'ui.horn', 'clan.accept': 'ui.horn', 'realm.announce': 'ui.horn', 'clan.hunt': 'ui.horn',
   'chat.send': 'ui.send', 'friend.add': 'ui.send', 'clan.invite': 'ui.send', 'clan.apply': 'ui.send',
+  // Kaldırılmış sistemlerin (Çırak idle.collect, eski Nöbet farm.*, Çevrimdışı Sandık ofc.claim) ve olmayan hero.recruit/hero.rename eylemlerinin
+  // eşlemesi silindi: sunucu bunları 'removed' ile reddeder, ses çalınmaz.
   // Ön denetim (AUD-02): sessiz kalan eylemler mevcut ses bankasına bağlandı (yeni ses yok)
   'kesif.start': 'ui.confirm', 'kesif.claim': 'ui.reward', 'kesif.cancel': 'ui.back', 'quick.run': 'ui.reward', 'quick.skip': 'ui.reward',
   'fish.cast': 'ui.confirm', 'fish.reel': 'ui.reward', 'fish.sell': 'ui.coins', 'fish.rod': 'ui.upgrade',

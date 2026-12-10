@@ -22,7 +22,7 @@ export function questBoard(o) {
   const required = o.list.filter(q => !o.exempt?.(q));
   const esikli = Number.isInteger(o.need) && o.need > 0;
   const finished = esikli ? Math.min(o.need, o.count || 0) : required.filter(q => o.done(q.id)).length, total = esikli ? o.need : required.length;
-  const steps = required.map((_, i) => `<i class="${i < finished ? 'on' : ''}" style="left:${(100 * (i + 1)) / (total + 0.4)}%"></i>`).join('');
+  const steps = Array.from({ length: total }, (_, i) => `<i class="${i < finished ? 'on' : ''}" style="left:${(100 * (i + 1)) / (total + 0.4)}%"></i>`).join('');
   const ready = total > 0 && o.allDone && !o.allGot;
   const card = q => {
     const n = o.prog(q), ok = o.done(q.id), can = n >= q.need && !ok, st = ok ? 'done' : can ? 'ready' : '';

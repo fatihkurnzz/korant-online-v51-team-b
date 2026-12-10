@@ -291,7 +291,7 @@ export const NOTIF_CATS = {
   ach:    { name: 'Başarımlar',            note: 'Yeni başarım ve unvan kazanınca' },
   social: { name: 'Arkadaşlar',            note: 'Arkadaşlık isteği gelince' },
   kesif:  { name: 'Keşif',                 note: 'Keşif tamamlanıp ödülü hazır olunca' },
-  event:  { name: 'Etkinlik hatırlatması', note: 'Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır', opt: 1 }, // opt: varsayılan kapalı (p.notif.on)
+  event:  { name: 'Etkinlik hatırlatması', note: 'Gök Yarığı hafta sonu açılınca ve Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır', opt: 1 }, // opt: varsayılan kapalı (p.notif.on)
   realm:  { name: 'Irk ve diyar',          note: 'Yeni Başbuğ seçilince, ferman yazılınca, ulufe gelince, bölgeler el değiştirince' },
 };
 // Tür: bildirimin kategorisi, dokununca açılan ekran (go) ve cihaz bildiriminin başlığı
@@ -316,6 +316,7 @@ export const NOTIF_KIND = {
   upkeep: { cat: 'stock',  go: 'bakim',    head: 'Bakım süresi doldu' },      // sinks.js: Örs'teki Bakım hizmeti bitince
   kesif:  { cat: 'kesif',  go: 'kesif',    head: 'Keşif tamamlandı' },        // kesif.js: süre dolunca ödül alınmayı bekler
   season: { cat: 'event',  go: 'arena',    head: 'Meydan sezonu yarın bitiyor' }, // yalnız cihaz hatırlatması (isteğe bağlı)
+  rift:   { cat: 'event',  go: 'rift',     head: 'Gök Yarığı açıldı' },          // yalnız cihaz hatırlatması (isteğe bağlı): hafta sonu açılışı, haftada bir
   path:   { cat: 'ach',    go: 'yol',      head: 'Uzmanlık yolu açıldı' },    // paths.js: parti 30. seviyeye gelince (yolu seçilmemiş kahraman kaldıkça)
 };
 export const NOTIF_KEEP = 3 * DAY; // bundan eski kayıt listede gösterilmez (posta, alınana kadar görünür)
@@ -436,6 +437,12 @@ export const HYPE = {
     ocak: ['Kragmir’in adı meydanda anılsın. Sezon yarın bitiyor.'], sancak: ['Elentha’nın sancağı meydanda dalgalansın. Sezon yarın bitiyor.'],
     warrior: ['Savaşçı, sezon yarın bitiyor. Son bir meydan okuma?'], rogue: ['Suikastçı, sezon yarın bitiyor. Son hamleni yap.'],
     priest: ['Şifacı, sezon yarın bitiyor. Meydan seni soruyor.'], mage: ['Büyücü, sezon yarın bitiyor. Son bir sınama kaldı.'],
+  },
+  rift: {
+    any: ['Gök Yarığı açıldı. Çark parçaları seni bekliyor.', 'Hafta sonu geldi: Gök Yarığı açık.'],
+    ocak: ['Kragmir’in ustaları Gök Yarığı’nı gözlüyor. Yarık açık.'], sancak: ['Elentha’nın bilgeleri Gök Yarığı’nı gözlüyor. Yarık açık.'],
+    warrior: ['Savaşçı, Gök Yarığı açıldı. Parçaları topla.'], rogue: ['Suikastçı, yarık açık. Parçalar gölgede değil.'],
+    priest: ['Şifacı, Gök Yarığı açıldı. Yoldaşların seni bekliyor.'], mage: ['Büyücü, yarığın ışığı göründü. Parçaları topla.'],
   },
   path: {
     any: ['Yol ikiye ayrılıyor. Uzmanlığını seç.', 'Ustalar seni bekliyor: bir uzmanlık yolu seç.'],

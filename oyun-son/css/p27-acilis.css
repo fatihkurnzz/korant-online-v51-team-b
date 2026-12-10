@@ -44,17 +44,6 @@ html.giris2 #loading .p27-fx .sis { position: absolute; left: -10%; width: 70%; 
   animation: p27Sis 18s ease-in-out infinite alternate; }
 @keyframes p27Sis { from { transform: translateX(-3%); opacity: .35; } to { transform: translateX(6%); opacity: .6; } }
 
-/* Ares satırı: paketteki satır görseli (row) zemin; içi 3 eşit sütun, yazılar başlıkların (panelde %26,0 / %55,1 / %78,8) tam altında.
-   Satır panelde %6,5–%93,5 (87%) aralığında; sütunlar panelin %13,7–%92,9'unu üçe böler, metinler cqw kaydırmasıyla başlık merkezine oturur. */
-html.giris2 #loading .sv-row { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; padding: 0 .9% 0 8.3%; box-sizing: border-box; background-image: var(--sv-row); }
-html.giris2 #loading .sv-row > * { position: static; transform: none; justify-self: center; min-width: 0; }
-html.giris2 #loading .sv-row b { left: auto; translate: -.9cqw 0; font: 700 max(13px, 6.4cqw) / 1 Georgia, 'Times New Roman', serif; text-transform: none; letter-spacing: .02em; }
-html.giris2 #loading .sv-row .sv-st { left: auto; translate: 1.8cqw 0; }
-html.giris2 #loading .sv-row .sv-pop { left: auto; translate: -.9cqw 0; }
-/* Ares yeşil küresi nefes alır */
-html.giris2:not(.gfx-low) #loading .sv-row.aktif .sv-dot { animation: p27Kure 3.2s ease-in-out infinite; }
-@keyframes p27Kure { 0%, 100% { box-shadow: 0 0 1.2cqw #4cff4a88, 0 0 .5cqw #8fff8088, inset -.4cqw -.5cqw .8cqw #04300a99; filter: brightness(.92); }
-  50% { box-shadow: 0 0 3.6cqw 0.6cqw #4cff4acc, 0 0 1.2cqw #b6ffaacc, inset -.4cqw -.5cqw .8cqw #04300a66; filter: brightness(1.18); } }
 
 /* OYUNA GİR: 4,5 sn'de bir çapraz ince altın parlama (düğme görseli maske), basınca scale(.97) */
 html.giris2 #loading .sv-go { transition: transform .09s ease-out; }
@@ -65,7 +54,7 @@ html.giris2:not(.gfx-low) #loading .sv-go:not(:disabled)::after { animation: p27
 html.giris2 #loading .sv-go:active:not(:disabled) { transform: scale(.97); filter: brightness(.95); }
 
 @media (prefers-reduced-motion: reduce) {
-  html.giris2:not(.gfx-low) #loading.ready .ld-art, html.giris2:not(.gfx-low) #loading .sv-row.aktif .sv-dot, html.giris2:not(.gfx-low) #loading .sv-go:not(:disabled)::after { animation: none; }
+  html.giris2:not(.gfx-low) #loading.ready .ld-art, html.giris2:not(.gfx-low) #loading .sv-go:not(:disabled)::after { animation: none; }
   html.giris2 #loading .p27-fx { display: none; }
 }
 html.giris2.gfx-low #loading .p27-fx { display: none; }

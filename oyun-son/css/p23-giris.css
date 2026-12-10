@@ -29,33 +29,13 @@ html.giris2:not(.gfx-low) #loading.ready .ld-art::after { animation:svGlowB 7s e
 html.giris2 #loading.ready .ld-foot { inset:0; left:0; bottom:0; transform:none; width:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--H) * .012);
   padding:calc(var(--H) * .01) 0 calc(var(--sab, 0px) + var(--H) * .01); box-sizing:border-box; }
 @media (prefers-reduced-motion:no-preference) { html.giris2 #loading.ready .ld-foot > * { animation:svIn .25s ease-out both; } @keyframes svIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } } }
-html.giris2 #loading .sv-logo { flex:none; width:var(--lgw); aspect-ratio:2.682; background:var(--sv-logo) center / 100% 100% no-repeat; filter:drop-shadow(0 2px 6px #000a); }
-html.giris2 #loading .sv-panel { position:relative; flex:none; width:var(--pw); aspect-ratio:.8035; background:var(--sv-panel) center / 100% 100% no-repeat; container-type:inline-size; filter:drop-shadow(0 4px 10px #000b); }
-html.giris2 #loading .sv-head { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0; }
-/* panel: başlıklar/ikonlar/ayırıcı PNG içinde hazır; ayırıcı ~%28 yükseklikte. Satır plakası ayırıcının hemen altında, ortalı */
-html.giris2 #loading .sv-in { position:absolute; left:0; right:0; top:0; bottom:0; }
-html.giris2 #loading .sv-list { position:absolute; left:6.5%; width:87%; top:30.2%; display:flex; flex-direction:column; gap:1.6cqw; }
-html.giris2 #loading .sv-row { position:relative; display:block; width:100%; aspect-ratio:8.318; padding:0; border:0; background:var(--sv-row) center / 100% 100% no-repeat; font:700 max(8px, 4.4cqw) / 1 Cinzel, Georgia, serif; color:#eadfc6; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-html.giris2 #loading .sv-row.off { background-image:var(--sv-row2); }
-html.giris2 #loading .sv-row > * { position:absolute; top:50%; transform:translate(-50%,-50%); white-space:nowrap; text-shadow:0 1px 2px #000, 0 0 6px #0008; }
-html.giris2 #loading .sv-row b { left:22.4%; display:flex; align-items:center; gap:2.4cqw; font-weight:700; color:#f4e6c3; letter-spacing:.03em; }
-html.giris2 #loading .sv-st { left:55.7%; } html.giris2 #loading .sv-pop { left:83.3%; }
-/* 3B yeşil durum küresi: ışık lekesi + gövde gradyanı + yumuşak parıltı */
-html.giris2 #loading .sv-dot { flex:none; width:3.6cqw; height:3.6cqw; border-radius:50%; background:radial-gradient(circle at 35% 30%, #eaffe0 0 12%, #7cf06a 34%, #1f9a2c 70%, #0b4a14); box-shadow:0 0 2.2cqw #4cff4acc, 0 0 .8cqw #8fff80aa, inset -.4cqw -.5cqw .8cqw #04300a99; }
-html.giris2 #loading .sv-row.aktif .sv-st { color:#62e65e; }
-html.giris2 #loading .sv-pop.yuksek { color:#ff4b3e; } html.giris2 #loading .sv-pop.orta { color:#f2cb3d; } html.giris2 #loading .sv-pop.dusuk { color:#8fd27a; }
-html.giris2 #loading .sv-row.on { filter:drop-shadow(0 0 1.6cqw #f0b04066); }
-html.giris2 #loading .sv-row.kapali { opacity:.6; filter:saturate(.3); cursor:not-allowed; }
-html.giris2 #loading .sv-row.kapali .sv-dot { background:radial-gradient(circle at 35% 30%, #eee, #8d8790 50%, #444); box-shadow:none; } html.giris2 #loading .sv-row.kapali .sv-st, html.giris2 #loading .sv-row.kapali .sv-pop { color:#9a948e; }
-html.giris2 #loading .sv-note { position:absolute; left:8%; right:8%; bottom:7%; margin:0; text-align:center; font:500 3.6cqw / 1.1 Inter, system-ui, sans-serif; color:#ffd98a; text-shadow:0 1px 2px #000; }
 html.giris2 #loading .sv-go { position:relative; flex:none; width:var(--bw); aspect-ratio:3.859; padding:0; border:0; background:var(--sv-btn) center / 100% 100% no-repeat; display:flex; align-items:center; justify-content:center; gap:calc(var(--bw) * .02);
   filter:drop-shadow(0 3px 6px #000b); cursor:pointer; -webkit-tap-highlight-color:transparent; container-type:inline-size; }
 html.giris2 #loading .sv-go span { font:800 6.5cqw / 1 Cinzel, Georgia, serif; letter-spacing:.1em; text-transform:uppercase; color:#fbe9b8; text-shadow:0 1px 2px #000, 0 0 8px #e8c46888; }
-html.giris2 #loading .sv-go:active:not(:disabled), html.giris2 #loading .sv-row:active { transform:translateY(1px); filter:brightness(.92); }
+html.giris2 #loading .sv-go:active:not(:disabled) { transform:translateY(1px); filter:brightness(.92); }
 html.giris2 #loading .sv-go:disabled { cursor:default; filter:drop-shadow(0 3px 6px #000b) saturate(.8); }
 html.giris2 #loading .sv-spin { flex:none; width:7.6cqw; height:7.6cqw; border-radius:50%; border:1.3cqw solid #fbe9b899; border-top-color:#fff3cf; filter:drop-shadow(0 0 2px #000); animation:svSpin .9s linear infinite; }
 @keyframes svSpin { to { transform:rotate(360deg); } }
-html.giris2 #loading .sv-row:focus-visible { outline:none; filter:drop-shadow(0 0 2.4cqw #ffd98a); }
 html.giris2 #loading .sv-go:focus-visible { outline:2px solid var(--gold2); outline-offset:2px; }
 html.giris2 #loading.ready .ld-note { position:absolute; left:0; right:0; bottom:calc(var(--sab, 0px) + 2px); min-height:0; text-align:center; font-size:max(10px, calc(var(--H) * .026)); color:#ffd98a; text-shadow:0 1px 3px #000; z-index:3; }
 html.giris2 #loading.ready .ld-note:empty { display:none; }

@@ -1,6 +1,6 @@
 import { collectionView, COLLECTION_REWARDS, collectionCounts, collectionRewardGot, collectionRewardReady } from '../shared/collection.js';
 import { DESTAN } from '../shared/destan.js';
-import { MOBS } from '../shared/zones.js';
+import { MOBS, codexMobs } from '../shared/zones.js';
 import { periodBonusReady, periodExempt, dailyBonusReady } from '../shared/meta.js';
 // Kalıcılık katmanının arayüzü: ana üsteki sağ sütun (zil, takvim, başarım), bildirim merkezi ve ayarları, giriş
 // takvimleri, haftalık görevler, başarımlar ve unvanlar, öğretici ve cihaz bildirimleri.
@@ -122,6 +122,7 @@ const GO = {
   party: () => ACT.party(),
   bakim: () => ACT.anvil({ tab: 'bakim' }), // ui-rapor.js: Örs → Bakım
   kesif: () => ACT.kesif(), // ui-kesif.js
+  rift: () => ACT.gate({ tab: 'dungeons' }), // Gök Yarığı (cihaz hatırlatması)
   yol: () => ACT.partyPath(), // ui-party.js: Karakter → Yetenek → Uzmanlık yolu
 };
 // Ana üs görünür değilse (açılış, savaş) istek bekletilir; ana üsse dönünce açılır
@@ -168,7 +169,7 @@ function notifSettings() {
     <div class="row">${med('timer', on ? 'green' : '')}<div class="grow"><b>${DV.native ? 'Oyun kapalıyken bildir' : 'Oyunda değilken bildir'}</b><br>${dev}</div>${!DV.supported() || p === 'denied' ? '' : on ? `<button class="btn sm" data-a="devTest">Dene</button>${tgl(true, 'devOff', '', 'Cihaz bildirimleri')}` : tgl(false, 'devAsk', '', 'Cihaz bildirimleri')}</div>
     <div class="row">${med('timer', quiet ? 'green' : '')}<div class="grow"><b>Sessiz saat</b><br><span class="mut">${hh(NOTIF_QUIET.from)} – ${hh(NOTIF_QUIET.to)} arasında cihaz bildirimi gelmez; o saatlere düşen bildirim ${hh(NOTIF_QUIET.to)}’de gösterilir.</span></div>${tgl(quiet, 'notifQuiet', '', 'Sessiz saat')}</div>
     <p class="mut">Bir günde en çok ${NOTIF_DEVICE_DAY_MAX} cihaz bildirimi kurulur; fazlası gönderilmez. Keşif tamamlanınca da haber verilir; her kategoriyi yukarıdan ayrı ayrı kapatabilirsin.</p>
-    <p class="mut">Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, günlük ve haftalık yenilenme) bu cihazda kurulur. ${DV.native ? 'Uygulama kapalıyken de gelir.' : 'Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.'}</p>
+    <p class="mut">Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, Bakım, Keşif, günlük ve haftalık yenilenme) bu cihazda kurulur. ${DV.native ? 'Uygulama kapalıyken de gelir.' : 'Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.'}</p>
     ${devUI() ? '<div class="hint"><b>Test araçları</b><div class="mbtns"><button class="btn sm" data-a="devTut">Öğreticiyi yeniden başlat</button></div></div>' : ''}`;
 }
 ACT.notifCat = async d => { if (await run('notif.set', { cat: d.k, on: !notifCatOn(S.notif, d.k) })) { redraw(); planSoon(); } };
@@ -273,7 +274,7 @@ ACT.achs = d => openWin({
 const VC = {cat:'all', page:0, missing:false};
 const VC_CATS = {all:'Tüm eşyalar',weapon:'Silahlar',armor:'Zırhlar',shield:'Kalkanlar',jewel:'Takılar',mob:'Yaratıklar',boss:'Bosslar',story:'Destan'};
 function collectionHtml(){
-  const V=collectionView(S), mobs=Object.entries(MOBS).filter(([,m])=>!m.tut), seen=mobs.filter(([id])=>(S.codex?.[id]?.k||0)>0).length, chapters=DESTAN.filter(c=>S.destan?.done?.[c.id]).length;
+  const V=collectionView(S), mobs=codexMobs().map(id=>[id,MOBS[id]]), seen=mobs.filter(([id])=>(S.codex?.[id]?.k||0)>0).length, chapters=DESTAN.filter(c=>S.destan?.done?.[c.id]).length;
   let rows=VC.cat==='story'?DESTAN.map(c=>({owned:!!S.destan?.done?.[c.id],html:`<b>${esc(c.title||c.name||('Bölüm '+c.id))}</b>`})):['mob','boss'].includes(VC.cat)?mobs.filter(([,m])=>VC.cat==='boss'?m.boss:!m.boss).map(([id,m])=>({owned:(S.codex?.[id]?.k||0)>0,html:`<b>${esc(m.name)}</b><button class="btn sm" data-a="mob" data-id="${esc(id)}">Bilgi</button>`})):V.items.filter(x=>VC.cat==='all'||x.kind===VC.cat).map(x=>({owned:x.owned,html:`${ico({b:x.b,g:x.unique?2:(x.badges.at(-1)??0),p:0})}<b>${esc(x.name)}</b><span class="mut">${x.badges.map(g=>esc(GRADES[g].name)).join(' · ')||'—'}</span>${(x.unique?[2]:[0,1]).map(g=>`<button class="btn sm" data-a="cxItem" data-b="${esc(x.b)}" data-g="${g}">${esc(GRADES[g].name)} kaynağı</button>`).join('')}`}));
   if(VC.missing)rows=rows.filter(x=>!x.owned);
   const pages=Math.max(1,Math.ceil(rows.length/24));VC.page=Math.max(0,Math.min(VC.page,pages-1));
@@ -358,7 +359,7 @@ ACT.titlesMenu = () => { closeModal(); ACT.titles(); };
 // kurulur: Android paketinde Capacitor LocalNotifications (uygulama kapalıyken de gelir), tarayıcıda Notifications API
 // (yalnızca sayfa arka planda açıkken; tarayıcılar kapalı sayfa için zamanlama sunmaz).
 const CAPN = (() => { const c = window.Capacitor; return c && c.isNativePlatform?.() && c.isPluginAvailable?.('LocalNotifications') && typeof c.nativePromise === 'function' ? c : null; })();
-const LN = 'LocalNotifications', PLAN_IDS = { energy: 7101, mine: 7102, daily: 7104, week: 7105, upkeep: 7107, kesif: 7108, season: 7109 }, ESKI_PLAN_IDS = [7103, 7106]; // 7103/7106: kaldırılan Çırak ve eski Nöbet; eski sürümde cihaza kurulmuş bildirim kalmışsa iptal edilir, yenisi kurulmaz
+const LN = 'LocalNotifications', PLAN_IDS = { energy: 7101, mine: 7102, daily: 7104, week: 7105, upkeep: 7107, kesif: 7108, season: 7109, rift: 7110 }, ESKI_PLAN_IDS = [7103, 7106]; // 7103/7106: kaldırılan Çırak ve eski Nöbet; eski sürümde cihaza kurulmuş bildirim kalmışsa iptal edilir, yenisi kurulmaz
 // Başka bir sayfanın içine gömülü çerçevede (deneme linki) tarayıcılar bildirim izni vermez: desteklenmiyor sayılır
 const FRAMED = (() => { try { return window.top !== window; } catch { return true; } })();
 const DV = {
@@ -385,6 +386,7 @@ function plan() {
   put('week', week + 60000);
   put('kesif', S.kesif?.end || 0); // Keşif (kesif.js): süre dolunca ödül hazır
   if (S.lvl >= UNLOCK.arena) put('season', seasonEndAt(t) - 86400000); // isteğe bağlı etkinlik hatırlatması (varsayılan kapalı)
+  if (S.lvl >= UNLOCK.rift) put('rift', weekDay(t) >= 5 ? week + 5 * 86400000 : day + (4 - weekDay(t)) * 86400000); // Gök Yarığı: sıradaki cumartesi 00:00 (sessiz saat sabaha erteler); isteğe bağlı
   // Sessiz saat ve günlük tavan (meta.js): gece bildirimi sabaha ertelenir, bir günde en çok NOTIF_DEVICE_DAY_MAX bildirim
   return shapeDevicePlan(out, { quiet: notifQuietOn(S.notif), tzMin: -new Date().getTimezoneOffset() });
 }
@@ -523,7 +525,7 @@ function guide() {
       // P28 doğrulama: düşük seviyede hiç açık yetenek yuvası yoksa (#skills .skill.act yok) "yeteneğe dokun" istenemez; temel saldırıya yönlendir
       if (!BT.sk && !f.sk && !q1('#skills .skill.act')) return { text: 'Yetenek yuvaların seviye atladıkça açılır. Şimdilik soldaki <b>temel saldırıyla</b> savaşı bitir.', target: vis(q1('#skills .skill.basic:not([disabled])')) ? '#skills .skill.basic:not([disabled])' : undefined, strip: 'battle' };
       if (!BT.sk && !f.sk) return { text: vis(q1(SK)) ? '<b>Yetenek</b>: yuvalardan birine dokun, sonra hedefine (düşmana; şifa ve güçlendirmede kendine ya da yuvaya yeniden). Mavi rozet <b>mana</b> bedelidir; mana (mavi çubuk) her turunun başında biraz dolar.' : 'Sıranı bekle; sonra bir <b>yetenek</b> yuvasına dokun.', target: vis(q1(SK)) ? SK : undefined, strip: 'battle' };
-      return { text: BT.pot || f.pot || !potsLeft ? 'Harika! Kilitli yuvalar seviye atladıkça açılır. Şimdi savaşı bitir.' : 'Harika! Kilitli yuvalar seviye atladıkça açılır. Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.', strip: 'battle' };
+      return { text: BT.pot || f.pot || !potsLeft ? 'Harika! Şimdi savaşı bitir.' : 'Harika! Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.', strip: 'battle' }; // B10: yuva açılma cümlesi bir önceki ve sonraki balonda zaten var; üçüncü kez tekrarlanmaz
     }
     if (done) return { text: `Savaş çubuğunu öğrendin: <b>6 yetenek yuvası</b> seviye atladıkça dolar, iksirleri <b>dükkânlardan</b> alırsın.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: 'Sıradaki savaşta alttaki <b>savaş çubuğunu</b> birlikte kullanalım: yeteneklerini dene, canın azalınca <b>iksir</b> iç.', strip: 'modal' };

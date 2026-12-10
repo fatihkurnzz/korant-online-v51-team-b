@@ -51,7 +51,7 @@
   var dil = function () { var l = (document.documentElement.getAttribute('lang') || '').toLowerCase(); return l.indexOf('en') === 0 ? 'en' : 'tr'; };
   var M = {
     tr: { yapit: 'Yapıt derlemesi', hakkinda: 'Bu derleme hakkında', yerel: 'Yerel kip', sunucuYok: 'Sunucu yok', kapat: 'Kapat',
-      sunucuNotu: 'Artifact ortamında sunucu desteklenmiyor: oyun bu cihazda yerel kipte çalışır, kayıt bu tarayıcıda tutulur.',
+      sunucuNotu: 'Yapıt ortamında sunucu desteklenmiyor: oyun bu cihazda yerel kipte çalışır, kayıt bu tarayıcıda tutulur.',
       surum: 'Sürüm', commit: 'Kaynak commit', kaynak: 'Kaynak SHA-256 (yayın kümesi)', manifest: 'MANIFEST_SHA256.json özeti', dosya: 'dosya', hesaplaniyor: 'hesaplanıyor…', okunamadi: 'okunamadı',
       depo: 'Kayıt deposu', depoKalici: 'Tarayıcının yerel deposu (yalnız bu izleyici ve bu cihaz; sunucuya gitmez).', depoBellek: 'Yerel depo bu ortamda kullanılamıyor: kayıt yalnız bu oturumun belleğinde, sayfa kapanınca kaybolur.',
       durumlar: 'Özellik durumları', haric: 'Yapıta dahil edilemeyenler', farklar: 'Tam sunuculu oyundan teknik farklar', ozellik: 'Özellik', durum: 'Durum', not: 'Not',

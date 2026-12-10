@@ -24,6 +24,17 @@ tamam('yalnız hız etkisi veren (savaşta bir şey kazandırmayan) yetenekler: 
   const bos = Object.values(SKILLS).filter(s => s.type === 'active' && !s.gone && s.fx?.length && s.fx.every(f => f.k === 'st' && SK.HIZ_ASKIDA.includes(f.s))).map(s => s.name).sort();
   assert.deepEqual(bos, ['Light Feet', 'Slow', 'Sprint', 'Sprint', 'Sprint', 'Sprint']);
 });
+tamam('tek başına savaşta etkisiz Meydan Okuma/Kışkırtma: kendine Meydan Okuma ya da düşmana Kışkırtma veren her yetenek (Taunt, Binding, Provoke) "yalnız grup savaşında" der; öbürleri demez', () => {
+  const grup = s => (s.fx || []).some(f => f.k === 'st' && (f.s === 'provoked' || (f.s === 'taunt' && f.to === 'self')));
+  const ilgili = Object.values(SKILLS).filter(s => !s.gone && grup(s)).map(s => s.name).sort();
+  assert.deepEqual(ilgili, ['Binding', 'Provoke', 'Taunt']);
+  for (const s of Object.values(SKILLS)) { let d; try { d = describe(s); } catch { continue; } assert.equal(d.includes(SK.GRUP_NOTU.trim()), grup(s), `${s.id}: ${d}`); }
+  // olumsuz: tek kahramanlı savaşta Meydan Okuma gerçekten hedefi değiştirmez (düşmanın seçebileceği tek hedef kahramandır)
+  const b = new B.Battle({ party: [{ id: 'h', cls: 'warrior', maxHp: 500, atk: 50, mag: 0, def: 10, spd: 100, skills: ['iz8'] }], waves: [[{ mob: 'x', maxHp: 300, atk: 20, mag: 0, def: 5, spd: 100, skills: [] }, { mob: 'y', maxHp: 300, atk: 20, mag: 0, def: 5, spd: 100, skills: [] }]], seed: 7, v: 93 });
+  const kahraman = b.units.find(u => u.side === 'A'), dusman = b.units.find(u => u.side !== 'A'), sk = dusman.skills?.[0] || Object.keys(SKILLS).find(k => SKILLS[k].target === 'enemy' && SKILLS[k].type === 'active');
+  const once = b.targetsFor(dusman, sk); b.setStatus(kahraman, { s: 'taunt', t: 2 }); const sonra = b.targetsFor(dusman, sk);
+  assert.deepEqual(once, sonra); assert.deepEqual(sonra, [kahraman.id]);
+});
 tamam('Rehber sırayı hıza bağlamıyor (eski yanlış cümleler yok, askı notu var)', () => {
   const r = oku('js/ui-rehber.js');
   for (const eski of ['hız kadar hızlı dolar', 'Hız yüksekse daha sık oynarsın', 'sırayı yalnızca hız belirler', 'Hız, savaşta en değerli statlardan biridir', 'hız ve can çoğu zaman'])
