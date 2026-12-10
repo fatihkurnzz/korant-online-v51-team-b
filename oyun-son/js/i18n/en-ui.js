@@ -1077,6 +1077,7 @@ export const EN_UI = {
   'Oyun her zaman yatay çizilir (telefon dik tutulsa da). Bu seçenek o anki yatay yönü (sol/sağ) sabitler; yalnızca tam ekranda çalışır (iPhone Safari izin vermez).': 'The game is always drawn in landscape (even with the phone held upright). This locks the current landscape direction (left/right); works in fullscreen only (iPhone Safari doesn\'t allow it).',
   // ---- public/js/pay-native.js ----
   'Mağaza satın alması bu sürümde kurulu değil.': 'Store purchases are not set up in this version.',
+  'Mini Dizi bu sürümde kapalı.': 'Mini Series is closed in this version.',
   'Satın alma iptal edildi.': 'Purchase cancelled.',
   'Mağaza satın almayı tamamlayamadı. Biraz sonra yeniden dene.': 'The store could not complete the purchase. Try again in a moment.',
   'Mağazadan satın alma kanıtı gelmedi.': 'No purchase receipt came from the store.',
