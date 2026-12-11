@@ -103,7 +103,8 @@ Son tam çekim (paketli sürüm, iki halk, 880×406 + 667×375, 55 ekran): JS ha
 - İngilizce çekim (Elentha, 880×406 + 667×375, 55 ekran): JS hatası 0, 11 px altı yazı 0, taşma 0.
 - Büyük ekran (Kragmir, 1180×820 + 1440×900, 55 ekran): JS hatası 0. Düzeltilen eski kusur: Kristal Nöbeti ve Taş Yemini pencereleri
   1440×900'de ekrandan taşıyordu (kapatma düğmesi ekran dışında; Aşama II öncesi `0b6a045`'te de vardı) → `css/b3-g2.css` ölçüler pencere ölçeğine bölündü.
-  Açık kalan: 1180 ve 1440 genişlikte "Kader Çarkı" bina etiketi sağ kenardan taşıyor (telefon ölçülerinde yok).
+  1180 ve 1440 genişlikte "Kader Çarkı" bina etiketi sağ kenardan taşıyordu → `js/ui-hub.js` etiket ekran içine kıstırılır (16:9 ve daha geniş telefonda konum değişmez; HUD ölçümü aynı).
+- Regresyon takımı (`bash test/calistir.sh tarayici`, `e42017b`): tümü geçti (`../suite_e42017b_ozet.txt`).
 - HUD benzerliği (`tools/hud11/tur.sh`, paketli sürüm, 667×375 @2x; ham: `hud_olcum/`): bina etiketleri 11 px'e çıktıktan sonra
   Elentha tam 93,20 · orta sahne+etiket 92,93 · sohbet 91,01 · alt menü 90,59 · kaynaklar 96,21 · sol ray 96,55 · Savaş 94,78;
   Kragmir tam 93,12 · 92,66 · 90,42 · 90,65 · 97,05 · 93,89 · 93,45.
