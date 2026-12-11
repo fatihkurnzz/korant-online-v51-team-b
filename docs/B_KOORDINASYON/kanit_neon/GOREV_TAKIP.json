@@ -1594,7 +1594,7 @@
   "h1_r23": "39,63/36,42/31,64/27,77; Kapı 1 GA [0,2961; 0,3014]; GEÇTİ",
   "k1k2": "GEÇTİ (c05e7b4; shared farkı yalnız XP dizileri)",
   "ekonomi_defteri": "gate3 true; normal rota 16/16",
-  "kesif_O3": "11/12 KALDI (k4x4 kademe 2 = 30,95; xpShare 0,02 alt sınır); öneri xpShare=0 ya da aşımı kabul — karar açık",
+  "kesif_O3": "11/12 KALDI (k4x4 kademe 2 = 30,95; xpShare 0,02); kullanıcı kararı 11.12: 'Kesif xp versin ama az versin' → 0,02 korunur, aşım kabul",
   "regresyon": "71/71 (c85e364); sonraki küçük farklar için etkilenen adımlar",
   "h1_negatif": "92/92",
   "yapit_surum": "1796947912-76c5",
@@ -1604,9 +1604,14 @@
   "acik": [
    "B4 gerçek dağıtım",
    "P7/P8 bağımsız kabul",
-   "Aşama II grafik/UI",
-   "Keşif xpShare kararı"
+   "Aşama II grafik/UI"
   ],
+  "independent_acceptance": false,
+  "p8_ready": false
+ },
+ "kesif_xp_user_decision_2026_12_11": {
+  "karar": "Kesif xp versin ama az versin",
+  "uygulama": "KESIF.xpShare = 0,02 (değişiklik yok); k4x4 kademe 2 0,05 gün aşım kabul",
   "independent_acceptance": false,
   "p8_ready": false
  }

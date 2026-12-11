@@ -66,5 +66,8 @@ kalıyor; günde dört 4 saatlik keşfi düzenli yapan Gümüş oyuncu bu payı 
 **Öneri (uygulanmadı, kullanıcı/entegratör kararı):** (a) "keşif XP vermez, yalnız akçe" (`xpShare = 0`): Δ = 0 → 12/12 bant içinde
 (aktif rota = H1); ya da (b) 0,02'de kalıp k4x4 kademe 2'deki 0,05 günlük aşımı kabul etmek. Akçe payı (k15x16 en çok %11,0) %25 uyarı eşiğinin altında.
 
+## Karar
+Kullanıcı kararı 11.12.2026: "Kesif xp versin ama az versin" → `KESIF.xpShare = 0,02` korunur (ön kayıt alt sınırı; en yüksek oran 15 dk Premium = aynı sürede etkin oyun XP'sinin %6,4'ü, 4 sa Normal %2'si); k4x4 kademe 2'deki 0,05 günlük aşım kabul edildi. Keşif yalnız akçe seçeneği uygulanmadı.
+
 ## Açık
-Keşif Ö3' 11/12 (yukarıdaki öneri). Bağımsız kabul / holdout kapsam dışı.
+Bağımsız kabul / holdout kapsam dışı.

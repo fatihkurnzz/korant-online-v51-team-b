@@ -68,7 +68,7 @@ Hepsi açık geliştirici tohumlarıyla; gizli holdout kullanılmadı. Ayrıntı
 | K2 eşit bütçe | ≤ 1,50 | genel 1,184; en yüksek 1,496 | GEÇTİ |
 | K4b/K4c | tek vuruşla ölüm 0 | 0 (en büyük 0,278 × can) | GEÇTİ |
 | Ekonomi defteri (R23) | gate3, normal rota, sıfır Köz alan yok | gate3 true; normal rota 16/16; sıfır alan 0 | GEÇTİ |
-| Keşif Ö3' (R23, xpShare 0,03 → 0,02; `xp_r23/kesif`, `kesif002`) | k15x16 / k1x4 / k4x4 × 4 kademe hedef ±1 | 0,03: 11/12 (k4x4 kademe 2 = 30,64); 0,02 (alt sınır): 11/12 (30,95) | **KALDI (0,05 gün)** — ürün 0,02; öneri: `xpShare = 0` (keşif yalnız akçe) ya da aşımı kabul |
+| Keşif Ö3' (R23, xpShare 0,03 → 0,02; `xp_r23/kesif`, `kesif002`) | k15x16 / k1x4 / k4x4 × 4 kademe hedef ±1 | 0,03: 11/12 (k4x4 kademe 2 = 30,64); 0,02 (alt sınır): 11/12 (30,95) | **KALDI (0,05 gün)** — kullanıcı kararıyla (11.12) ürün 0,02'de kalır, aşım kabul edildi |
 
 Seçim kuralları ölçümden önce yazıldı (`xp_r22/ON_KAYIT.md`, `ON_KAYIT_2.md`, `xp_r23/ON_KAYIT_3.md`); eşik, örneklem ve tohum değiştirilmedi.
 R28 kullanıcı istisnası korunur (ham FAIL aynen; yeni R28 kalibrasyonu yapılmadı). K1/K2 özet aracı Kül Öfkesi (Sv65 `enrageTurn = 36`) için
@@ -116,5 +116,5 @@ Kullanıcı yönlendirmesiyle bu turda yapılmayan (Aşama II — grafik/UI):
 
 Bilinen küçük açıklar:
 7. 890 bayat EN anahtarı budanmadı (çeviri kusuru değil).
-8. Keşif deneyim payı Ö3' 11/12 (k4x4 Gümüş 0,05 gün): karar önerisi §3 ve `b2/xp_r23/SONUC.md`.
+8. Keşif deneyim payı Ö3' 11/12 (k4x4 Gümüş 0,05 gün): Kullanıcı kararı 11.12.2026: "Kesif xp versin ama az versin" → `KESIF.xpShare = 0,02` korunur (ön kayıt alt sınırı; en yüksek oran 15 dk Premium = aynı sürede etkin oyun XP'sinin %6,4'ü, 4 sa Normal %2'si); k4x4 kademe 2'deki 0,05 günlük aşım kabul edildi. Keşif yalnız akçe seçeneği uygulanmadı.
 9. H1 negatif testi temiz ağaçta 92/92 (`tools/kabul/h1/negatif_test.py`); ara Yapıt `79064f1` kaynağından derlendi, 6/6 tarayıcı turu hatasız (`docs/fable/kanit/yapit/`).

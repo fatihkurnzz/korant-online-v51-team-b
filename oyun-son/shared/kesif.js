@@ -11,7 +11,8 @@ export const KESIF = {
   // yeni ödül kaynağı, Köz ya da eşya yok). Akçe payı (share) ve deneyim payı (xpShare) AYRIDIR (entegratör kararı 10.12.2026):
   // keşif enerji ve günlük sefer hakkı harcamadığı için deneyimi etkin oyunun ÜSTÜNE eklenir; xpShare, keşfi yoğun kullanan
   // oyuncuda da onaylı Sv65 süre bandı (40/36/32/28 gün ±1) korunacak biçimde kalibre edilir
-  // (kalan/kesif_pay/SONUC_2.md: 0,03; R23 XP eğrisiyle k4x4 kademe 2 bandın 0,36 gün dışına çıktı → ön kayıt adım 6 alt sınırı 0,02:
+  // (kalan/kesif_pay/SONUC_2.md: 0,03; R23 XP eğrisiyle k4x4 kademe 2 bandın 0,36 gün dışına çıktı → ön kayıt adım 6 alt sınırı 0,02;
+  // kullanıcı kararı 11.12.2026: keşif XP versin ama az → 0,02 korunur, k4x4 kademe 2 aşımı 0,05 gün kabul:
   // docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r23/ON_KAYIT_3.md). Açık geliştirici ölçümü: canlı kabul sayılmaz.
   share: 0.25,
   xpShare: 0.02,
