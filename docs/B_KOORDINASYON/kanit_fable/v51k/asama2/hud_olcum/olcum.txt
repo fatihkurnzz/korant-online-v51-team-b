@@ -1,0 +1,18 @@
+{"race":"sancak","W":667,"H":375,"dpr":2,"out":"/tmp/claude-0/s/333146627877/scratchpad/a2/hud/sancak_667x375.png","hata":[]}
+{"race":"ocak","W":667,"H":375,"dpr":2,"out":"/tmp/claude-0/s/333146627877/scratchpad/a2/hud/ocak_667x375.png","hata":[]}
+SANCAK  TAM EKRAN: SSIM=93.20  PixSim=97.69  MAE=5.88
+  [--] top_left_player              SSIM= 85.44  PixSim= 95.53
+  [OK] top_right_resources          SSIM= 96.21  PixSim= 98.39
+  [OK] center_capital_and_labels    SSIM= 92.93  PixSim= 97.68
+  [OK] bottom_chat                  SSIM= 91.01  PixSim= 97.13
+  [OK] bottom_6_nav                 SSIM= 90.59  PixSim= 96.88
+  [OK] bottom_savas_trial           SSIM= 94.78  PixSim= 97.89
+  [OK] left_rail                    SSIM= 96.55  PixSim= 98.64
+OCAK    TAM EKRAN: SSIM=93.12  PixSim=97.88  MAE=5.40
+  [--] top_left_player              SSIM= 87.65  PixSim= 96.65
+  [OK] top_right_resources          SSIM= 97.05  PixSim= 98.66
+  [OK] center_capital_and_labels    SSIM= 92.66  PixSim= 97.71
+  [OK] bottom_chat                  SSIM= 90.42  PixSim= 97.43
+  [OK] bottom_6_nav                 SSIM= 90.65  PixSim= 97.43
+  [OK] bottom_savas_trial           SSIM= 93.45  PixSim= 97.71
+  [OK] left_rail                    SSIM= 93.89  PixSim= 98.49

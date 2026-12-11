@@ -802,7 +802,7 @@ html[data-faction][data-faction][data-faction] #win .zbg > .stg > .st.pic > .kst
 /* ######################## ÜÇÜNCÜ TUR — devam (G2, 06.12 Batu) ######################## */
 /* ---- 7d) Kristal Nöbeti: pencere ekranı doldurur (referans: geniş pencere), sandık koşul yazısı geri görünür (metin gizleme yok),
    kayıtsızken orta kartta "Sıradaki nöbet" plakası (kayıt yalnız kayıt evresinde açılır; ui-nobet.js) ---- */
-html[data-faction][data-faction][data-faction] #win.derli .frame:has(#page > .nb) { width: min(860px, calc(100vw - 14px)) !important; height: calc(var(--lh, 100vh) - 8px) !important; max-width: none !important; max-height: none !important; }
+html[data-faction][data-faction][data-faction] #win.derli .frame:has(#page > .nb) { width: min(860px, calc((100vw - 14px) / var(--wz, 1))) !important; height: calc((var(--lh, 100vh) - 8px) / var(--wz, 1)) !important; max-width: none !important; max-height: none !important; }
 html[data-faction][data-faction][data-faction] #win #page .nb > .nb-ch small { display: block !important; font: italic 500 11px/1.15 "Source Serif 4", Georgia, serif !important; color: #d8ccb0 !important; }
 html[data-faction][data-faction][data-faction] #win #page .nb > .nb-st .nb-sira {
   order: 3; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 10px; row-gap: 0; width: 100%; box-sizing: border-box; margin-top: 2px; padding: 4px 10px; min-height: 44px;
@@ -850,7 +850,7 @@ html.narrow[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI 
 html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bwave { min-width: 0 !important; padding: 0 16px !important; box-sizing: border-box !important; }
 html[data-faction]:root body #game#game#game #battleUI#battleUI#battleUI #bctl { transform: translateX(8px) !important; }
 /* ---- 8d) Taş Yemini: pencere ekranı doldurur (üstte boş bant kalmaz), heykel nişi yüksek ---- */
-html[data-faction][data-faction][data-faction] #win.derli .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) { width: min(860px, calc(100vw - 14px)) !important; height: calc(var(--lh, 100vh) - 8px) !important; max-width: none !important; max-height: none !important; top: 50% !important; }
+html[data-faction][data-faction][data-faction] #win.derli .frame:has(nav.tabs button[data-id="champ"]):has(nav.tabs button[data-id="race"]) { width: min(860px, calc((100vw - 14px) / var(--wz, 1))) !important; height: calc((var(--lh, 100vh) - 8px) / var(--wz, 1)) !important; max-width: none !important; max-height: none !important; top: 50% !important; }
 html[data-faction][data-faction][data-faction] #win #page:has(> .mon) { padding-top: 12px !important; }
 html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon { grid-template-columns: 210px minmax(0, 1fr) !important; gap: 16px !important; }
 html:not(.narrow)[data-faction][data-faction][data-faction] #win #page > .mon > .statue .sfig .pt.full { height: 176px !important; }
