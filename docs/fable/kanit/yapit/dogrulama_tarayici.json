@@ -2,20 +2,20 @@
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "50e43d9",
-  "commit_tam": "50e43d9b6c8e1963dd933d1a3fe823297cb1db48",
-  "kaynak_sha256": "4d0433ce645da5235392d6c29aa5bacb6fb29f67de48fbd1d35e79a115fe77f7",
-  "kaynak_kisa": "4d0433ce645d",
+  "commit": "570f9a1",
+  "commit_tam": "570f9a1be61efe0409291357de8f1c5a7e328ba2",
+  "kaynak_sha256": "02f47221e93811cc357e19d8c1a0249af38063c425aae9260a469ad85402c31d",
+  "kaynak_kisa": "02f47221e938",
   "kaynak_dosya": 508
  },
- "manifest_sha256": "223e5d39ed7ce2a12371287ea66feba4483e4b2ceee5aae5c6962119b9509c99",
+ "manifest_sha256": "3d62e780b9f74ecd9510ee303fd7a1c812787191cec7068c4c200bb3d698c69b",
  "sonuc": [
   {
    "race": "sancak",
    "boyut": "1280x800",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 162.8,
+   "sure_sn": 210.7,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -32,7 +32,7 @@
    "boyut": "1280x800",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 146.4,
+   "sure_sn": 144,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -49,7 +49,7 @@
    "boyut": "667x375",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 101.7,
+   "sure_sn": 100,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -66,7 +66,7 @@
    "boyut": "667x375",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 86.4,
+   "sure_sn": 95,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -83,7 +83,7 @@
    "boyut": "390x844",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 121.7,
+   "sure_sn": 95,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -100,7 +100,7 @@
    "boyut": "390x844",
    "kip": "normal",
    "gecti": true,
-   "sure_sn": 124.2,
+   "sure_sn": 141.7,
    "pve": true,
    "meydan": true,
    "hata": {
@@ -117,7 +117,7 @@
    "boyut": "667x375",
    "kip": "kati",
    "gecti": true,
-   "sure_sn": 106.7,
+   "sure_sn": 106.4,
    "pve": true,
    "meydan": true,
    "hata": {

@@ -76,3 +76,5 @@ Düzeltme sonrası koşular (`gez4_*.txt`): Elentha ve Kragmir 667×375'te 23'er
 Not: `savas_gezgini/{s667,s880}.txt` (ilk savaş gezgini) koşularında Elentha oturumu `ebcfe3d` paketi üzerine güncel `p35-v16.css` enjekte edilerek çalıştı; içerik `50e43d9` ile aynıdır.
 
 Kapsam dışı kalanlar: çok birimli parti savaşları, Meydan/Nöbet/Kule savaşları, boss evre geçişi anı, 880×406'da yenilgi sonucu.
+
+Yapıt `570f9a1` üzerinden yeniden üretildi; tarayıcı doğrulaması 7/7, canlı sürüm `1796973314-fafc` (476 dosya). `independent_acceptance` ve `p8_ready` false kalır.
