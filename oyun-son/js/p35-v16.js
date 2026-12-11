@@ -2,8 +2,7 @@
 // (tools/p35/v16_paketle.mjs; dizin js/p35-v16-dizin.js). Blob URL'ye çevrilip kök öğeye --v16-<anahtar> olarak yazılır.
 // Bütün V16 kuralları `html.v16…` önekiyle ve `var(--v16-x, <eski>)` yedeğiyle yazılır (css/p35-v16.css): paket inmezse eski görünüş kalır.
 //   ortak  ikon, rozet, harita pini, arma/sancak/kaide (halka göre; ayrıca --v16-<ad>-<halk> ikisi de)  data-faction oluşunca BOŞTA ya da v16Yukle('ortak') → html.v16
-//   kit    9-dilim paneller, VS, maden, sancak, nöbet başlığı   v16Yukle('kit')  (ekran açılınca) → html.v16-kit
-//   sahne  Kragmir boş taht salonu                              v16Yukle('sahne')                → html.v16-sahne
+//   kit    9-dilim çerçeveler, VS panelleri, nöbet dekoru          ortak paketin ardından arkada (ya da v16Yukle('kit')) → html.v16-kit
 // `anahtar@halk` parçalarından yalnız etkin halkınki yazılır; halk değişince yeniden yazılır. Kapatma: dd_v16='0' / ?v16=0 (V15 kapalıysa da kapalı).
 import { V16 } from './p35-v16-dizin.js';
 import { v15Kapali } from './p35-v15-giris.js';
@@ -40,6 +39,6 @@ let sonH = null;
 function kur() {
   const h = halk(); if (!h || h === sonH) return; sonH = h;
   for (const p of yazilan.keys()) yaz(p); // halk değişti: halka özgü parçalar yeniden yazılır
-  (window.requestIdleCallback || (f => setTimeout(f, 900)))(() => { v16Yukle('ortak'); }, { timeout: 4000 });
+  (window.requestIdleCallback || (f => setTimeout(f, 900)))(() => { v16Yukle('ortak').then(() => v16Yukle('kit')); }, { timeout: 4000 }); // kit (9-dilim çerçeveler) ortak paketin ardından arkada iner
 }
 if (!kapali) { kur(); try { new MutationObserver(kur).observe(root, { attributes: true, attributeFilter: ['data-faction'] }); } catch { /* eski tarayıcı */ } }

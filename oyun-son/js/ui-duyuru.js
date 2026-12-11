@@ -221,6 +221,8 @@ const paGrp = (title, n, body) => `<section class="pa-grp"><h4><span>${title} ·
 const paEmpty = (cls, title, text) => `<div class="pa-empty"><span class="pa-eart ${cls}" aria-hidden="true"></span><b>${title}</b><p>${text}</p></div>`;
 // Bildirim simgesi: başarım → mor yıldız, klan → mavi kalkan (referans karoları); öbürleri metal karoda altın simge
 const N_ART = { ach: 'yildiz', clan: 'kalkan' };
+// Aşama II V16-48/49: Keşif ve Etkinlik (takvim) bildirim simgeleri; paket inmezse içteki SVG görünür kalır (css/p35-v16.css)
+const N_ART16 = { kesif: 'kesif', cal: 'etkinlik' };
 function notifCards(w, base) {
   const D2 = w.data;
   if (!D2) return loading;
@@ -229,7 +231,7 @@ function notifCards(w, base) {
   const head = `<div class="pa-band"><span class="pa-env" aria-hidden="true"></span><span class="pa-bt"><b>${unread ? `${unread} yeni bildirim` : 'Hepsi okundu'}</b> · ${list.length ? `Son ${list.length} kayıt · 3 gün saklanır` : 'Kayıt yok'}</span><button class="btn sm" data-a="tab" data-id="set">Ayarlar</button></div>`;
   if (!list.length) return `${ask}${head}${paEmpty('zarf', 'Şimdilik sessiz', 'Enerjin dolunca, eşyan satılınca, savunmana saldırılınca ya da klanında bir şey olunca burada görürsün.')}`;
   const card = e => { const [icon, c] = nKind(e.k), art = N_ART[e.k];
-    return `<button class="pa-nrow ${e.unread ? 'new' : ''} ${e.muted ? 'muted' : ''}" data-a="notifGo" data-go="${esc(e.go || '')}"><span class="pa-nic ${art ? `art-${art}` : ''}" style="--kc:${c}" aria-hidden="true">${art ? '' : svg(icon)}</span>
+    return `<button class="pa-nrow ${e.unread ? 'new' : ''} ${e.muted ? 'muted' : ''}" data-a="notifGo" data-go="${esc(e.go || '')}"><span class="pa-nic ${art ? `art-${art}` : ''}${N_ART16[e.k] ? ` a16-${N_ART16[e.k]}` : ''}" style="--kc:${c}" aria-hidden="true">${art ? '' : svg(icon)}</span>
       <span class="pa-nb"><b>${esc(e.title)}</b><small>${esc(e.text)}</small></span><span class="pa-nm"><time title="${esc(fmtDate(e.at))} ${esc(fmtTime(e.at))}">${ago(e.at)}</time>${e.unread ? '<i class="pa-dot" aria-label="okunmadı"></i>' : e.muted ? '<em>sessiz</em>' : ''}</span></button>`; };
   const fresh = list.filter(e => e.unread), old = list.filter(e => !e.unread);
   return `${ask}${head}${fresh.length ? paGrp('Yeni', fresh.length, fresh.map(card).join('')) : ''}${groupBy(old, e => dayLabel(e.at)).map(([k, xs]) => paGrp(k, xs.length, xs.map(card).join(''))).join('')}

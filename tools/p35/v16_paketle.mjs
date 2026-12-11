@@ -5,7 +5,7 @@
 // Çıktı : oyun-son/img/p35/v16-<paket>.bin + oyun-son/js/p35-v16-dizin.js (ÜRETİLMİŞ, elle düzenleme)
 // Anahtar: halk öneki, _v16 ve _9slice atılır, _ → -. Halka özgü eş parçalar ortak ada bağlanır (AD): iki halkın arması `arma`,
 //          sancağı `sancak` olur; pakette `anahtar@halk` durur, yükleyici etkin halkınkini --v16-<anahtar> olarak yazar.
-// Paketler: ortak (ikon/rozet/pin; boşta iner) · kit (9-dilim paneller, VS, maden, sancak; ekran açılınca) · sahne (kaide, boş taht).
+// Paketler: ortak (ikon/rozet/arma/sancak/kaide; boşta iner) · kit (9-dilim çerçeveler, VS panelleri, nöbet dekoru; ortak paketin ardından arkada iner).
 // Teslimde olup pakete girmeyenler: V16-41 (arşivde yok; açılış korunur), V16-42 (isteğe bağlı Elentha maden sahnesi; mevcut sahneler korunur).
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../oyun-son');
@@ -13,6 +13,8 @@ const GIR = path.join(KOK, '_tasarim/p35-v16/kit'), MAN = path.join(KOK, '_tasar
 const KULLANMA = /^Ortak_(maden_sahne_arka_plan|acilis_arka_plan_temiz)_v16/;
 const AD = { 'arma-cift-basli-kartal': 'arma', 'arma-alevli-goz': 'arma', 'han-lacivert-sancak': 'sancak', 'sancak-alevli-goz': 'sancak' };
 const SAHNE = /_taht_salonu_bos_/;
+// Entegrasyonda RET edilen (pakete girmeyen) parçalar; gerekçeler docs/B_KOORDINASYON/kanit_fable/v51k/asama2/V16_KARAR.md
+const RET = /^(Ortak_(ahsap_parsomen_panel|koyu_demir_savas_panel|koleksiyon_kart_cerceve|gorev_satir_karti|harita_bilgi_karti|harita_pin_(boss|maden|sehir|zindan)|harita_secim_halkasi|maden_vagon_dolu|maden_kristal_kumesi|durum_tamamlandi)|Kragmir_taht_salonu_bos)_v16/;
 const KIT = /(_9slice|_vs_|_maden_vagon|_maden_kristal|_kristal_nobeti_baslik)/;
 
 const csvSatir = s => { const o = []; let c = '', q = false; for (let i = 0; i < s.length; i++) { const ch = s[i];
@@ -31,6 +33,7 @@ for (const f of dosyalar) {
   const b = fs.readFileSync(path.join(GIR, f)), sha = crypto.createHash('sha256').update(b).digest('hex');
   if (!SHA.has(f)) throw new Error('manifestte yok: ' + f);
   if (SHA.get(f) !== sha) throw new Error('SHA uyuşmuyor (teslimle bayt aynı değil): ' + f);
+  if (RET.test(f)) continue; // SHA yine denetlendi; pakete alınmaz
   const m = /^(Elentha|Kragmir|Ortak)_(.+?)\.webp$/.exec(f); if (!m) throw new Error('ad: ' + f);
   let k = m[2].replace(/_v\d+/g, '').replace(/_9slice/g, '').replace(/_/g, '-'); k = AD[k] || k;
   const h = m[1] === 'Elentha' ? 'sancak' : m[1] === 'Kragmir' ? 'ocak' : null;

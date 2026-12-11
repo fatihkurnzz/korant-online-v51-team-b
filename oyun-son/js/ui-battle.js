@@ -20,6 +20,7 @@ import { HUNT_DIFF, huntDiffOf } from '../shared/clan.js';
 import { now, DEV } from './api.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { v15Url, v15Yukle } from './p35-v15.js'; // V15 (G2): PVE afiş/küçük resim/zindan kartı/aşama rozeti (pve), VS portresi (portre); yoksa eski görsel
+import { v16Yukle } from './p35-v16.js'; // Aşama II V16: VS taraf/düşman panelleri, ganimet barı (kit paketi)
 import { sprUrl } from './karakter-png.js'; // 2B tam boy (VS sol paneli)
 import { t3Mi, t3Resim } from './yaratik2d.js'; // P26 G1: Sv.45+ Savaşçı yüksek kademe görünümü
 import { vsCoefs, vsCoefTable, ilvTag } from './esya-parts.js';
@@ -149,7 +150,7 @@ ACT.arenaRefresh = async () => { const r = await run('arena.list', { refresh: tr
 // Sol taraf: karakterin tek kahramanı (sürüm 12: parti ve dizilim yok)
 let VS = null;
 const vsLeft = () => VS.left || partyUnits(S);
-function openVs(cfg) { savasOnYukle(); v15Yukle('portre'); VS = { auto: otoPref() && !['arena', 'live', 'banner', 'anit'].includes(cfg.args?.mode), ...cfg }; openWin({ title: cfg.title, back: 'vsBack', scr: 'vs', render: renderVs }); } // 20 Kas: son OTO tercihi hatırlanır (PvP'de kapalı başlar)
+function openVs(cfg) { savasOnYukle(); v15Yukle('portre'); v16Yukle('kit'); VS = { auto: otoPref() && !['arena', 'live', 'banner', 'anit'].includes(cfg.args?.mode), ...cfg }; openWin({ title: cfg.title, back: 'vsBack', scr: 'vs', render: renderVs }); } // 20 Kas: son OTO tercihi hatırlanır (PvP'de kapalı başlar)
 // Öğretici: Dev Solucan'a karşı (ui-ogretici.js çocuğun diyaloğundan açar)
 ACT.wormGo = () => openVs({ title: 'Dev Solucan', foe: 'Dev Solucan <span class="mut">· Nessa’yı yuttu</span>', waves: soloWaves([[mobUnit('devsolucan', Math.max(2, S.lvl))]], 'worm'), args: { mode: 'worm' }, rules: ['Ateş onu yakar (zayıflığı)', 'Yarı canında topraktan yeniden fırlar', 'Zafer: Nessa kurtulur, 600 akçe ve bileği taşları'] });
 ACT.vsBack = () => (['arena', 'live', 'banner'].includes(VS?.args?.mode) ? ACT.meydan({ tab: 'fight' }) : ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone }));
