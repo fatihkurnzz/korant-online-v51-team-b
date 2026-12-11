@@ -1614,5 +1614,26 @@
   "uygulama": "KESIF.xpShare = 0,02 (değişiklik yok); k4x4 kademe 2 0,05 gün aşım kabul",
   "independent_acceptance": false,
   "p8_ready": false
+ },
+ "asama2_grafik_ui_2026_12_11": {
+  "dal": "team-b/batu-devam",
+  "urun_ucu": "f017d8e",
+  "v16": "34 kabul / 14 ret / 2 alınmadı",
+  "yayin_dosya": "508/511",
+  "cekim": "55 ekran, iki halk, 880x406+667x375 (TR+EN), 1180x820+1440x900: JS hatası 0, 11 px altı yazı 0, taşma 0",
+  "hud_ssim": "tam 93,2/93,2; 6 bölge >= 90; oyuncu kartı 85,4/87,7 (bilinen sınır)",
+  "regresyon": "tümü geçti (e42017b)",
+  "yapit_surum": "1796957956-962b",
+  "yapit_url": "https://claude.ai/artifact/6FezVukRKdV2ibPHT8ZNXj",
+  "yapit_tarayici": "7/7, hata 0",
+  "kayit": "docs/B_KOORDINASYON/kanit_fable/v51k/asama2/KAPANIS_ASAMA2.md",
+  "acik": [
+   "108 P35 ekran 90/100 puanı (bağımsız P8)",
+   "333 ek durumun tek tek görülmesi",
+   "B4 gerçek dağıtım",
+   "P7/P8 bağımsız kabul"
+  ],
+  "independent_acceptance": false,
+  "p8_ready": false
  }
 }

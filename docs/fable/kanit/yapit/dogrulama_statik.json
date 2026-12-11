@@ -1,20 +1,20 @@
 {
- "dosya": 474,
- "bayt": 145100976,
- "MiB": 138.38,
+ "dosya": 476,
+ "bayt": 147197557,
+ "MiB": 140.38,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "15eeb668b8afa78077fa960007c8d1a27950d78e4c1db77db2ab84a9c16b06d6",
+ "manifest_sha256": "ac154ec3413b225fa3f86f3c423b9edd12f64fa28b2281b3bbbcc14e6105659f",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "79064f1",
-  "commit_tam": "79064f162af3271b35a8b5572f26aad48bde6579",
-  "kaynak_sha256": "e57c18a91ebcef868682e79c87aa267073e0fd674a180c8244917aaf786f9dbc",
-  "kaynak_kisa": "e57c18a91ebc",
-  "kaynak_dosya": 506
+  "commit": "f017d8e",
+  "commit_tam": "f017d8e3879d916bfcd0be6cca0edd3505cb860b",
+  "kaynak_sha256": "56aa32016f6a1e22935d3ab87544ece2a8cdab5527cd79266c1794618dd0c5cd",
+  "kaynak_kisa": "56aa32016f6a",
+  "kaynak_dosya": 508
  },
  "tur": {
   "json": {
@@ -31,7 +31,7 @@
   },
   "css": {
    "dosya": 3,
-   "MiB": 2.92
+   "MiB": 2.93
   },
   "woff2": {
    "dosya": 12,
@@ -42,8 +42,8 @@
    "MiB": 0.21
   },
   "webp": {
-   "dosya": 308,
-   "MiB": 37.75
+   "dosya": 310,
+   "MiB": 39.73
   },
   "jpg": {
    "dosya": 1,
@@ -55,7 +55,7 @@
   },
   "js": {
    "dosya": 81,
-   "MiB": 47.05
+   "MiB": 47.06
   }
  },
  "ses": {
@@ -113,12 +113,12 @@
   {
    "parti": "parti_1.json",
    "dosya": 247,
-   "MiB": 59.65
+   "MiB": 59.66
   },
   {
    "parti": "parti_2.json",
-   "dosya": 168,
-   "MiB": 57.04
+   "dosya": 170,
+   "MiB": 59.03
   },
   {
    "parti": "parti_3.json",
@@ -127,7 +127,7 @@
   }
  ],
  "import_haritasi": {
-  "giris": 238,
+  "giris": 240,
   "eksik": 0
  },
  "metin": {
@@ -139,7 +139,7 @@
   "api_not": "/api/* yalnız sunucu arka ucunun (js/api.js remote) dizeleri; yerel kipte çağrılmaz (backend = local)"
  },
  "basvuru": {
-  "ana_yayin_dosya": 506,
+  "ana_yayin_dosya": 508,
   "eksik": 0,
   "bilincli_istisna": 1,
   "yapitta_olmayan_ana_yayin_dosyasi": [],
