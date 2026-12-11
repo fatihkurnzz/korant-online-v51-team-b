@@ -1,0 +1,6 @@
+<!-- IL2CPP (Android) kod ayıklaması: Jint ve Acornima'yı koru. Jint kendi içinde yansıma kullanır; köprü (Korant.Motor) CLR
+     birlikte çalışmasını (AllowClr) açmaz, JS'e yalnız ClrFunction (Math.exp/log) verir. Ayıklama "High" olsa da güvenli kalsın. -->
+<linker>
+  <assembly fullname="Jint" preserve="all" />
+  <assembly fullname="Acornima" preserve="all" />
+</linker>

@@ -1,0 +1,13 @@
+[
+ "battle.js",
+ "clan.js",
+ "content.js",
+ "items-var.js",
+ "items.js",
+ "mana.js",
+ "meydan-denge.js",
+ "paths.js",
+ "rng.js",
+ "rules.js",
+ "skills.js"
+]

@@ -1,0 +1,678 @@
+{
+ "kaynak": "coop.js (Kristal Nöbeti ortak savaşı) kurulumu; aşama 3-13 · Kızıl Bahar Meydanı 13 · Sentor",
+ "motor": 93,
+ "tohum": 1263489601,
+ "cevre": "canyon",
+ "birimler": [
+  {
+   "id": 1,
+   "side": "A",
+   "wave": null,
+   "slot": 0,
+   "ad": "KızılPusat",
+   "sinif": "warrior",
+   "sinifAd": "Savaşçı",
+   "yol": "sur",
+   "yolAd": "Sur Bekçisi",
+   "lvl": 50,
+   "maxHp": 5044,
+   "maxMp": 160,
+   "silah": "sword",
+   "zayif": null,
+   "iksir": {
+    "hp": 2,
+    "mp": 2
+   },
+   "yetenekler": [
+    {
+     "id": "w_basic",
+     "ad": "Kılıç Darbesi",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "siper8",
+     "ad": "Feda",
+     "mp": 77,
+     "cd": 6,
+     "tur": "active",
+     "hedef": "ally",
+     "anim": "heal"
+    },
+    {
+     "id": "siper7",
+     "ad": "Kışkırtma",
+     "mp": 74,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemies",
+     "anim": "buff"
+    },
+    {
+     "id": "siper5",
+     "ad": "Bağlama",
+     "mp": 48,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "ofke5",
+     "ad": "Taşkın Öfke",
+     "mp": 67,
+     "cd": 5,
+     "tur": "active",
+     "hedef": "self",
+     "anim": "buff"
+    },
+    {
+     "id": "ofke4",
+     "ad": "Acı Kesici",
+     "mp": 38,
+     "cd": 2,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "side": "A",
+   "wave": null,
+   "slot": 1,
+   "ad": "KaraOzan",
+   "sinif": "mage",
+   "sinifAd": "Büyücü",
+   "yol": "alaz",
+   "yolAd": "Alazcı",
+   "lvl": 50,
+   "maxHp": 2162,
+   "maxMp": 451,
+   "silah": "staff",
+   "zayif": null,
+   "yetenekler": [
+    {
+     "id": "m_basic",
+     "ad": "Kıvılcım",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "bolt"
+    },
+    {
+     "id": "ates13",
+     "ad": "Göktaşı Düşüşü",
+     "mp": 87,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemies",
+     "anim": "meteor"
+    },
+    {
+     "id": "ates12",
+     "ad": "Ateş Duvarı",
+     "mp": 67,
+     "cd": 5,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "meteor"
+    },
+    {
+     "id": "ates10",
+     "ad": "Alev Halkası",
+     "mp": 87,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemies",
+     "anim": "meteor"
+    },
+    {
+     "id": "ates9",
+     "ad": "Kor Çarpması",
+     "mp": 58,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "meteor"
+    },
+    {
+     "id": "ates8",
+     "ad": "Alev Dikeni",
+     "mp": 58,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "bolt"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "side": "A",
+   "wave": null,
+   "slot": 2,
+   "ad": "ÇelikAyaz",
+   "sinif": "priest",
+   "sinifAd": "Şifacı",
+   "yol": "bozan",
+   "yolAd": "Büyübozan",
+   "lvl": 50,
+   "maxHp": 9570,
+   "maxMp": 419,
+   "silah": "mace",
+   "zayif": null,
+   "yetenekler": [
+    {
+     "id": "p_basic",
+     "ad": "Topuz Darbesi",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "sifa4",
+     "ad": "Büyük Şifa",
+     "mp": 48,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "ally",
+     "anim": "heal"
+    },
+    {
+     "id": "lanet13",
+     "ad": "Atak Kır",
+     "mp": 67,
+     "cd": 5,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "bolt"
+    },
+    {
+     "id": "lanet11",
+     "ad": "Toplu Zırh Kır",
+     "mp": 87,
+     "cd": 5,
+     "tur": "active",
+     "hedef": "enemies",
+     "anim": "meteor"
+    },
+    {
+     "id": "lanet10",
+     "ad": "Kara Işın",
+     "mp": 58,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "bolt"
+    },
+    {
+     "id": "lanet16",
+     "ad": "Lanet Dalgası",
+     "mp": 74,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemies",
+     "pve": true,
+     "anim": "meteor"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "side": "B",
+   "wave": 0,
+   "slot": 0,
+   "ad": "Sentor",
+   "tur": "centaur",
+   "turAd": "Sentor",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 2197,
+   "maxMp": 0,
+   "silah": "sword",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_hit",
+     "ad": "Kılıç Darbesi",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_stab",
+     "ad": "Pusu",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "side": "B",
+   "wave": 0,
+   "slot": 1,
+   "ad": "Sentor İzci",
+   "tur": "centaur_ranger",
+   "turAd": "Sentor İzci",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 3185,
+   "maxMp": 0,
+   "silah": "sword",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_hit",
+     "ad": "Kılıç Darbesi",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_guard",
+     "ad": "Kemik Siperi",
+     "mp": 0,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "self",
+     "anim": "buff"
+    },
+    {
+     "id": "x_smash",
+     "ad": "Ezici Darbe",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "side": "B",
+   "wave": 0,
+   "slot": 2,
+   "ad": "Sentor Okçu",
+   "tur": "centaur_archer",
+   "turAd": "Sentor Okçu",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 1758,
+   "maxMp": 0,
+   "silah": "bow",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_shot",
+     "ad": "Ok Atışı",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "arrow"
+    },
+    {
+     "id": "x_aim",
+     "ad": "Nişanlı Atış",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "arrowBig"
+    },
+    {
+     "id": "x_volley",
+     "ad": "Ok Sağanağı",
+     "mp": 0,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemies",
+     "anim": "arrowBig"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "side": "B",
+   "wave": 1,
+   "slot": 0,
+   "ad": "Sentor İzci",
+   "tur": "centaur_ranger",
+   "turAd": "Sentor İzci",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 3185,
+   "maxMp": 0,
+   "silah": "sword",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_hit",
+     "ad": "Kılıç Darbesi",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_guard",
+     "ad": "Kemik Siperi",
+     "mp": 0,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "self",
+     "anim": "buff"
+    },
+    {
+     "id": "x_smash",
+     "ad": "Ezici Darbe",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "side": "B",
+   "wave": 1,
+   "slot": 1,
+   "ad": "Sentor Keskin Nişancı",
+   "tur": "centaur_sniper",
+   "turAd": "Sentor Keskin Nişancı",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 1867,
+   "maxMp": 0,
+   "silah": "bow",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_hit",
+     "ad": "Ok Atışı",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_stab",
+     "ad": "Pusu",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_execute",
+     "ad": "Kelle Alan",
+     "mp": 0,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "side": "B",
+   "wave": 1,
+   "slot": 2,
+   "ad": "Sentor Keskin Nişancı",
+   "tur": "centaur_sniper",
+   "turAd": "Sentor Keskin Nişancı",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 1867,
+   "maxMp": 0,
+   "silah": "bow",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_hit",
+     "ad": "Ok Atışı",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_stab",
+     "ad": "Pusu",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    },
+    {
+     "id": "x_execute",
+     "ad": "Kelle Alan",
+     "mp": 0,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "melee"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "side": "B",
+   "wave": 1,
+   "slot": 3,
+   "ad": "Sentor Okçu",
+   "tur": "centaur_archer",
+   "turAd": "Sentor Okçu",
+   "rank": "n",
+   "boss": false,
+   "lvl": 50,
+   "maxHp": 1758,
+   "maxMp": 0,
+   "silah": "bow",
+   "zayif": "ice",
+   "yetenekler": [
+    {
+     "id": "x_shot",
+     "ad": "Ok Atışı",
+     "mp": 0,
+     "cd": 0,
+     "tur": "basic",
+     "hedef": "enemy",
+     "anim": "arrow"
+    },
+    {
+     "id": "x_aim",
+     "ad": "Nişanlı Atış",
+     "mp": 0,
+     "cd": 3,
+     "tur": "active",
+     "hedef": "enemy",
+     "anim": "arrowBig"
+    },
+    {
+     "id": "x_volley",
+     "ad": "Ok Sağanağı",
+     "mp": 0,
+     "cd": 4,
+     "tur": "active",
+     "hedef": "enemies",
+     "anim": "arrowBig"
+    }
+   ]
+  }
+ ],
+ "durumlar": {
+  "atkUp": {
+   "ad": "Güçlenme",
+   "iyi": true,
+   "cc": false
+  },
+  "armorUp": {
+   "ad": "Zırh",
+   "iyi": true,
+   "cc": false
+  },
+  "defUp": {
+   "ad": "Sağlamlık",
+   "iyi": true,
+   "cc": false
+  },
+  "spdUp": {
+   "ad": "Çabukluk",
+   "iyi": true,
+   "cc": false
+  },
+  "critUp": {
+   "ad": "Keskinlik",
+   "iyi": true,
+   "cc": false
+  },
+  "regen": {
+   "ad": "Yenilenme",
+   "iyi": true,
+   "cc": false
+  },
+  "shield": {
+   "ad": "Kalkan",
+   "iyi": true,
+   "cc": false
+  },
+  "taunt": {
+   "ad": "Meydan Okuma",
+   "iyi": true,
+   "cc": false
+  },
+  "provoked": {
+   "ad": "Kışkırtılmış",
+   "iyi": false,
+   "cc": false
+  },
+  "atkDown": {
+   "ad": "Zayıflık",
+   "iyi": false,
+   "cc": false
+  },
+  "defDown": {
+   "ad": "Kırık Zırh",
+   "iyi": false,
+   "cc": false
+  },
+  "spdDown": {
+   "ad": "Yavaşlık",
+   "iyi": false,
+   "cc": false
+  },
+  "mark": {
+   "ad": "Nişan",
+   "iyi": false,
+   "cc": false
+  },
+  "rot": {
+   "ad": "Çürüme",
+   "iyi": false,
+   "cc": false
+  },
+  "burn": {
+   "ad": "Yanık",
+   "iyi": false,
+   "cc": false
+  },
+  "poison": {
+   "ad": "Zehir",
+   "iyi": false,
+   "cc": false
+  },
+  "stun": {
+   "ad": "Sersemleme",
+   "iyi": false,
+   "cc": true
+  },
+  "freeze": {
+   "ad": "Donma",
+   "iyi": false,
+   "cc": true
+  },
+  "bleed": {
+   "ad": "Kanama",
+   "iyi": false,
+   "cc": false
+  },
+  "guard": {
+   "ad": "Himaye",
+   "iyi": true,
+   "cc": false
+  },
+  "hpUp": {
+   "ad": "Can Artışı",
+   "iyi": true,
+   "cc": false
+  },
+  "strUp": {
+   "ad": "Güç Artışı",
+   "iyi": true,
+   "cc": false
+  },
+  "resUp": {
+   "ad": "Büyü Direnci",
+   "iyi": true,
+   "cc": false
+  },
+  "weakP": {
+   "ad": "Atak Kırığı",
+   "iyi": false,
+   "cc": false
+  },
+  "hpDown": {
+   "ad": "Can Kaybı",
+   "iyi": false,
+   "cc": false
+  },
+  "ward": {
+   "ad": "Sakınma",
+   "iyi": true,
+   "cc": false
+  }
+ },
+ "iksir": {
+  "hp": {
+   "ad": "Can İksiri",
+   "pay": 0.3
+  },
+  "mp": {
+   "ad": "Mana İksiri",
+   "pay": 0.4
+  },
+  "cd": 3
+ }
+}
