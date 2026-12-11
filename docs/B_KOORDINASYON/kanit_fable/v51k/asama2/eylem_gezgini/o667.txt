@@ -1,0 +1,50 @@
+........................................................................................................................................................................
+DURUM 168
+{
+ "bag > breakWin[0]": {
+  "k": [],
+  "t": [
+   "div.ivg > button.ivc 43,334,97,388",
+   "div.ivg > button.ivc 101,334,156,388",
+   "div.ivg > button.ivc 160,334,214,388",
+   "div.ivg > button.ivc 218,334,273,388",
+   "div.ivg > button.ivc 277,334,331,388",
+   "div.ivg > button.ivc 335,334,389,388",
+   "div.ivg > button.ivc 393,334,448,388",
+   "div.ivg > button.ivc 452,334,506,388",
+   "div.ivg > button.ivc 510,334,565,388",
+   "div.ivg > button.ivc 569,334,623,388"
+  ]
+ },
+ "party:eq > breakWin[0]": {
+  "k": [],
+  "t": [
+   "div.ivg > button.ivc 43,334,97,388",
+   "div.ivg > button.ivc 101,334,156,388",
+   "div.ivg > button.ivc 160,334,214,388",
+   "div.ivg > button.ivc 218,334,273,388",
+   "div.ivg > button.ivc 277,334,331,388",
+   "div.ivg > button.ivc 335,334,389,388",
+   "div.ivg > button.ivc 393,334,448,388",
+   "div.ivg > button.ivc 452,334,506,388",
+   "div.ivg > button.ivc 510,334,565,388",
+   "div.ivg > button.ivc 569,334,623,388"
+  ]
+ },
+ "market > marketSub[1]": {
+  "k": [],
+  "t": [
+   "div.ivg > button.ivc 48,340,102,393",
+   "div.ivg > button.ivc 106,340,159,393",
+   "div.ivg > button.ivc 163,340,217,393",
+   "div.ivg > button.ivc 221,340,274,393",
+   "div.ivg > button.ivc 278,340,332,393",
+   "div.ivg > button.ivc 336,340,389,393",
+   "div.ivg > button.ivc 393,340,446,393",
+   "div.ivg > button.ivc 450,340,504,393",
+   "div.ivg > button.ivc 508,340,561,393",
+   "div.ivg > button.ivc 565,340,619,393"
+  ]
+ }
+}
+HATA []

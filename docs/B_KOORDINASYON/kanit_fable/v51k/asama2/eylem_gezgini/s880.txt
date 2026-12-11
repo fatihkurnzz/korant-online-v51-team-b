@@ -1,0 +1,29 @@
+........................................................................................................................................................................
+DURUM 168
+{
+ "calendar:m28 > calInfo[0]": {
+  "k": [],
+  "t": [
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 280,353,340,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 347,353,408,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 415,353,475,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 482,353,543,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 550,353,610,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 617,353,678,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss.big 685,353,745,447"
+  ]
+ },
+ "calendar:m28 > calInfo[1]": {
+  "k": [],
+  "t": [
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 280,353,340,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 347,353,408,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 415,353,475,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 482,353,543,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 550,353,610,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 617,353,678,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss.big 685,353,745,447"
+  ]
+ }
+}
+HATA []

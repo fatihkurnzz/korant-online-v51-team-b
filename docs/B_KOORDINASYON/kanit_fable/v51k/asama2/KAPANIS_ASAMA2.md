@@ -34,3 +34,15 @@ Sonuç: JS hatası 0; 11 px altı yazı 0 (ilk turda bulunan Örs "Su Ver" satı
 Kısa ekranda Posta Yaz "Gönder" ve Taş Yemini Başbuğ düğmeleri kaydırmadan görünür hâle getirildi.
 Kalan işaretler kaydırılan listelerin alt satırlarıdır (Takvim etkinlik listesi ve 28 gün, Klan listesi, Günlük görev kartları).
 Gezgin sayfa içi alt düğmeleri, açılır kutuları ve savaş içi durumları açmaz; 333 ek durumun tamamı değildir.
+
+## Ek — sayfa içi eylem gezgini (11.12.2026)
+
+`eylem_gezgini/gez2.js`: her ekran ve sekmede beyaz listedeki güvenli sayfa içi eylemlerin (ilk, ikinci, son öğe) tıklanması ve her tıklamadan sonra denetim.
+
+| Koşu | Durum | JS hatası | 11 px altı yazı | Görünüm dışı düğme |
+|---|---|---|---|---|
+| Elentha 667×375 (`s667.txt`, düzeltme öncesi) | 168 | 0 | 0 | eşya ızgarası (kaydırılır), eşya kartı ikinci düğme satırı |
+| Kragmir 667×375 (`o667.txt`, `ebcfe3d` paketi) | 168 | 0 | 0 | yalnız eşya ızgarası (kaydırılır) |
+| Elentha 880×406 (`s880.txt`, `ebcfe3d` paketi) | 168 | 0 | 0 | yalnız Takvim 28 gün ızgarası (kaydırılır) |
+
+Düzeltilen: kısa ekranda Karakter → eşya kartının dört eylem düğmesi tek satıra alındı (`ebcfe3d`). Kalan işaretler kaydırılabilir listelerin kısmen görünen satırlarıdır. Bu tarama puanlama veya bağımsız kabul değildir; savaş içi durumlar kapsam dışında kaldı.
