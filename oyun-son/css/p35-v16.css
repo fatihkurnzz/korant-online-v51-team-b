@@ -161,3 +161,34 @@ html:not(#_):not(#_):not(#_):not(#_) #win .yt-bar > .yt-load { align-self: end !
 html:not(#_):not(#_):not(#_):not(#_) #win .yt-bar > .yt-load > small { font-size: 11px !important; color: #d9c48e !important; letter-spacing: .04em; text-transform: uppercase; }
 html:not(#_):not(#_):not(#_):not(#_) #win .yt-bar > .yt-load > .yt-ls { width: 20px !important; height: 20px !important; box-shadow: inset 0 0 0 1px rgba(214, 178, 104, .55); border-radius: 3px; }
 html:not(#_):not(#_):not(#_):not(#_) #win .yt-bar > .yt-load > .yt-ls.nil { opacity: 1 !important; background: rgba(11, 8, 6, .55) !important; box-shadow: inset 0 0 0 1px rgba(214, 178, 104, .28); }
+
+/* Savaş Öncesi — direnç özeti (vcoef) olan aşamalar: orta sütun alt satırlara taşıyordu (Oto düğmesi ve özet ekran dışında).
+   Koşullar sıkışık satır, direnç özeti iki satırlık düğme; tek mod düğmesi varsa onunla aynı satırda. */
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-auto-rows: min-content !important; align-content: start !important; gap: 3px 4px !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > * { grid-column: 1 / -1 !important; margin: 0 !important; top: auto !important; left: auto !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .p27-vsa { display: none !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules { height: auto !important; min-height: 0 !important; padding: 2px 6px !important; gap: 0 !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules > * { height: 19px !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; margin: 0 !important; }
+html.narrow:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules > * { height: 15px !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vs2-not { width: auto !important; max-width: none !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef { width: auto !important; max-width: none !important; height: 44px !important; min-height: 0 !important; padding: 2px 6px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; gap: 1px !important; overflow: hidden !important; text-align: left !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vr { display: none !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vh { height: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: 11px !important; line-height: 14px !important; white-space: nowrap !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef):has(> .vs2-mod > .btn:only-child) > .vcoef { grid-column: 1 !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef):has(> .vs2-mod > .btn:only-child) > .vs2-mod { grid-column: 2 !important; width: auto !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef):not(:has(> .vs2-mod > .btn:only-child)) > .vcoef { height: 22px !important; flex-direction: row !important; justify-content: space-between !important; align-items: center !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef):not(:has(> .vs2-mod > .btn:only-child)) > .vcoef > .vh.ln { display: none !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef { background: linear-gradient(#1b1611e6, #0d0a08e6) !important; border: 1px solid #b8975a99 !important; border-radius: 4px !important; box-shadow: inset 0 0 0 1px #0008 !important; color: #e8d8b2 !important; opacity: 1 !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vh { display: flex !important; justify-content: space-between !important; align-items: baseline !important; gap: 4px !important; color: #e8d8b2 !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vh > small { font-size: 11px !important; color: #9fd0ff !important; white-space: nowrap !important; flex: none !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vh.ln { color: #f0a58c !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vh > b { color: #e8d8b2 !important; font-size: 11px !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vh.ln > b { color: #f0a58c !important; }
+
+/* Boss çubuğu: evre ve yüzde yazısı 11 px altına inmez */
+html:not(#_):not(#_):not(#_) #battleUI #bboss :is(.bb-top > .bb-ph, .bb-bar > em) { font-size: 11px !important; }
+/* Birim üstü durum simgeleri (emoji) 11 px altına inmez */
+html:not(#_):not(#_):not(#_) #overlay .hud > .bars > .sts > i { font-size: 11px !important; }
+/* Mana yetmeyen yetenekteki "MP" yazısı 11 px; Uzmanlık yolu "Bu yolu seç" düğmesi 44 px */
+html:not(#_):not(#_):not(#_) #game #battleUI #skills .skill > em.dry { font-size: 11px !important; }
+html:not(#_):not(#_):not(#_) #win [data-a="pathPick"] { min-height: 44px !important; }

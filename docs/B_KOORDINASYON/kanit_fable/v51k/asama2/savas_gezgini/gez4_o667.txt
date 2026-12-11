@@ -1,0 +1,25 @@
+.......................
+DURUM 23
+{
+ "yetenek_duzen": {
+  "k": [],
+  "d": [],
+  "t": [
+   ".yt-n.lock 151,375,195,419",
+   ".yt-n.lock 204,375,248,419"
+  ]
+ },
+ "boss_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕ZAFERVahran Ovası 5 · Yamyam Bandikut ·"
+ },
+ "zor_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕YENİLGİSisli Çukur 20 · Mareşal Marven "
+ }
+}
+HATA []

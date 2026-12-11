@@ -56,3 +56,23 @@ Yetenek sekmesi alt şeridi (savaş düzeni yuvaları) `50e43d9` ile düzeltildi
 Dört koşu (Elentha ve Kragmir, 667×375 ve 880×406; `50e43d9` paketi): her birinde 13 durum, JS hatası 0, 11 px altı yazı 0, 44 px altı düğme 0. Tek işaret Savaş dökümü penceresinin kaydırılan içeriğinin sonundaki düğmedir (pencere kaydırılır, üstte kapatma düğmesi görünür). Elentha 667×375'te çekilme sorusu, iksir, Otomatik (dalga 2) ve sonuç kareleri gözle görüldü.
 
 Kapsam dışı kalanlar: yetenekli/çok birimli savaşlar, boss evreleri, yenilgi sonucu, Meydan/Nöbet/Kule savaşları.
+
+## Ek — savaş gezgini 2: yetenekli savaş, boss, yenilgi (11.12.2026)
+
+`savas_gezgini/gez4.js`: Öfke ağacına 60 puan verip otomatik düzen kurar; 1-5 (boss, Zafer) ve 4-20 (Mareşal Marven, Sv. 64 boss, Yenilgi) aşamalarında Savaş Öncesi, bekleme, altı yeteneğin seçimi, Otomatik (2 an) ve sonuç durumlarını denetler.
+
+Bulunan ve düzeltilen kusurlar:
+
+| Kusur | Düzeltme |
+|---|---|
+| Direnç özeti (vcoef) olan ya da tek mod düğmeli boss aşamalarında Savaş Öncesi orta sütunu alt satırlara taşıyordu; Oto düğmesi ve direnç özeti ekran dışındaydı (880 ve 667) | Orta sütun sıkışık ızgara: koşullar kısa satır, direnç özeti iki satırlık 44 px düğme, Oto aynı satırda |
+| Boss çubuğunda "Evre" ve yüzde yazısı 10 px | 11 px |
+| Birim üstü durum simgeleri 8,5 px | 11 px |
+| Mana yetmeyen yetenekte "MP" yazısı 9 px | 11 px |
+| Uzmanlık yolu "Bu yolu seç" düğmesi 38 px | 44 px |
+
+Düzeltme sonrası koşular (`gez4_*.txt`): Elentha ve Kragmir 667×375'te 23'er durum (Zafer + Yenilgi), JS hatası 0, 11 px altı yazı 0, 44 px altı düğme 0. 880×406 koşuları 17'şer durum, aynı sonuç; bu iki koşuda 4-20 savaşı günlük hak önceki koşuda harcandığı için başlamadı (yalnız Savaş Öncesi denetlendi). Kalan işaretler Uzmanlık yolu listesinin kaydırılan satırlarıdır. Olağan Savaş Öncesi / Savaş İçi / Zafer ekranları iki halkta iki ölçüde yeniden çekildi: JS hatası 0, taşma 0.
+
+Not: `savas_gezgini/{s667,s880}.txt` (ilk savaş gezgini) koşularında Elentha oturumu `ebcfe3d` paketi üzerine güncel `p35-v16.css` enjekte edilerek çalıştı; içerik `50e43d9` ile aynıdır.
+
+Kapsam dışı kalanlar: çok birimli parti savaşları, Meydan/Nöbet/Kule savaşları, boss evre geçişi anı, 880×406'da yenilgi sonucu.
