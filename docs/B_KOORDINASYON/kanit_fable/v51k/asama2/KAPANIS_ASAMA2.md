@@ -96,3 +96,5 @@ Bulunan ve düzeltilen kusurlar:
 Düzeltme sonrası koşular (`gez5_s667.txt` Elentha 667×375, `gez5_o880.txt` Kragmir 880×406): 27'şer durum, JS hatası 0, 11 px altı gerçek yazı 0, taşan düğme yalnız Meydan rakip listesinin kaydırılan satırları. Denetimin işaretlediği `.vs2-kr 81x24` yukarıdaki 44 px dokunma alanlı düğmedir; `0.0 [10]` simge içi metindir. Sonuçlar: Meydan Zafer, Avcı Seferi Kısmi Tamamlama, diğer üç kip Yenilgi. Olağan Savaş Öncesi iki halkta iki ölçüde yeniden çekildi: JS hatası 0, taşma 0.
 
 Kapsam dışı kalanlar: Kül Kulesi (kilitli), Kristal Nöbeti savaşı (zamanlı etkinlik), canlı eşleşme, çok birimli parti savaşları.
+
+Yapıt `18984ef` üzerinden yeniden üretildi; tarayıcı doğrulaması 7/7, canlı sürüm `1796984112-afeb` (476 dosya). Tam regresyon `18984ef` üzerinde yeniden koşulmadı (son tam koşu `570f9a1`). `independent_acceptance` ve `p8_ready` false kalır.

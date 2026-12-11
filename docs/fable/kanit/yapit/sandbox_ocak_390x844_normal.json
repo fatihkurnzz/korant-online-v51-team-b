@@ -4,7 +4,7 @@
  "kip": "normal",
  "mobil": true,
  "adim": {
-  "acilis": 3.3,
+  "acilis": 3.4,
   "ortam": {
    "ortam": "yapit",
    "local": true,
@@ -18,7 +18,7 @@
      "bellek": false
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · 570f9a1 · SHA-256 02f47221e938 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 18984ef · SHA-256 8acc521f319e · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -34,7 +34,7 @@
      "bellek": false
     }
    },
-   "kayit": 31481
+   "kayit": 30069
   },
   "sw": 0
  },
@@ -94,7 +94,7 @@
     "Yerel kipte çalışıyor",
     "Yapıt ortamında desteklenmiyor"
    ],
-   "manifest": "3d62e780b9f74ecd9510ee303fd7a1c812787191cec7068c4c200bb3d698c69b · 476 dosya · 140.4 MiB",
+   "manifest": "048ef6d25a6568d244064577a98687977591591bd0bf573febd922fe08b2b9a0 · 476 dosya · 140.4 MiB",
    "depo": "kalici"
   }
  },
@@ -102,7 +102,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 12.6,
+   "sure_sn": 13.6,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -113,7 +113,7 @@
    },
    "sonra": {
     "lvl": 3,
-    "akce": 1619,
+    "akce": 1616,
     "battles": 1,
     "rating": 1000,
     "san": 0
@@ -125,18 +125,18 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 67.8,
+   "sure_sn": 29.3,
    "zafer": false,
    "once": {
     "lvl": 15,
-    "akce": 1619,
+    "akce": 1616,
     "battles": 1,
     "rating": 1000,
     "san": 0
    },
    "sonra": {
     "lvl": 15,
-    "akce": 1619,
+    "akce": 1616,
     "battles": 2,
     "rating": 1000,
     "san": 8
@@ -146,7 +146,7 @@
  "ses": {
   "baskent": {
    "ctx": "running",
-   "scene": "amb.ocak.day,amb.portal,mus.v51.m02_kragmir_baskent",
+   "scene": "amb.ocak.day,amb.portal,amb.wx.rain,mus.v51.m02_kragmir_baskent",
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.mp3",
@@ -172,12 +172,12 @@
    "akiyor": true
   },
   "savas": {
-   "scene": "amb.battle,mus.v51.m05_pve_farm",
+   "scene": "amb.battle,amb.wx.rain,mus.v51.m05_pve_farm",
    "ctx": "running",
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.mp3",
-     "t": 3.49,
+     "t": 3.4,
      "paused": false
     }
    ],
@@ -193,16 +193,15 @@
     "bt.start",
     "swing.sword",
     "hit.sword",
-    "bt.crit",
     "mob.death",
     "bt.wave",
     "bt.special",
     "mob.attack",
     "hit.dagger",
+    "bt.crit",
     "hero.hit",
     "ui.ach",
-    "bt.victory",
-    "rar.0"
+    "bt.victory"
    ],
    "sfxDosya": [
     "audio/v51/sfx.mp3"
@@ -213,7 +212,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · 570f9a1 · SHA-256 02f47221e938 · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 18984ef · SHA-256 8acc521f319e · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -241,6 +240,6 @@
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 141.7,
+ "sure_sn": 106.9,
  "gecti": true
 }
