@@ -168,8 +168,8 @@ html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .v
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > * { grid-column: 1 / -1 !important; margin: 0 !important; top: auto !important; left: auto !important; }
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .p27-vsa { display: none !important; }
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules { height: auto !important; min-height: 0 !important; padding: 2px 6px !important; gap: 0 !important; }
-html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules > * { height: 19px !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; margin: 0 !important; }
-html.narrow:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules > * { height: 15px !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules > * { flex: none !important; height: auto !important; min-height: 19px !important; padding-top: 0 !important; padding-bottom: 0 !important; margin: 0 !important; }
+html.narrow:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vrules > * { min-height: 15px !important; }
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:is(:has(> .vcoef), :has(> .vs2-mod > .btn:only-child)) > .vs2-not { width: auto !important; max-width: none !important; }
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef { width: auto !important; max-width: none !important; height: 44px !important; min-height: 0 !important; padding: 2px 6px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; gap: 1px !important; overflow: hidden !important; text-align: left !important; }
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vmid:has(> .vcoef) > .vcoef > .vr { display: none !important; }
@@ -192,3 +192,18 @@ html:not(#_):not(#_):not(#_) #overlay .hud > .bars > .sts > i { font-size: 11px 
 /* Mana yetmeyen yetenekteki "MP" yazısı 11 px; Uzmanlık yolu "Bu yolu seç" düğmesi 44 px */
 html:not(#_):not(#_):not(#_) #game #battleUI #skills .skill > em.dry { font-size: 11px !important; }
 html:not(#_):not(#_):not(#_) #win [data-a="pathPick"] { min-height: 44px !important; }
+
+/* Avcı Seferi Savaş Öncesi: av rotası seçici sıfır yüksekliğe sıkışıp görünmüyordu (kart görseli bütün sütunu kaplıyordu).
+   Düşman kartı üstte kısa şerit, rota seçici altında kalan alanda (gerekirse kaydırılır). */
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci { grid-template-rows: 52px minmax(0, 1fr) 0 !important; row-gap: 3px !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > :is(.vs2-pl, .vs2-gv) { grid-row: 1 !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-gv { height: 52px !important; min-height: 0 !important; overflow: hidden !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-gv > .vs2-bilinmez { position: absolute !important; inset: auto 4px 3px !important; margin: 0 !important; font-size: 11px !important; line-height: 1.15 !important; text-align: center !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > .avci-rota { grid-area: auto !important; grid-row: 2 !important; grid-column: 1 / -1 !important; height: auto !important; min-height: 0 !important; overflow-y: auto !important; align-self: stretch !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-yan { grid-row: 3 !important; }
+html.narrow:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci { grid-template-rows: 62px minmax(0, 1fr) 0 !important; }
+html.narrow:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > .vs2-gv { height: 62px !important; }
+
+/* Kip Savaş Öncesi ekranlarında "Karakter" düğmesi portrenin ortasında düz kutu olarak duruyordu: nitelik şeridinin üstünde küçük çerçeveli düğme */
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside > .vs2-yan > .vs2-kr { position: relative !important; align-self: flex-end !important; width: auto !important; min-width: 0 !important; height: 24px !important; min-height: 0 !important; margin: 0 3px 3px 0 !important; padding: 0 9px !important; font: 700 11px/22px Cinzel, Georgia, serif !important; letter-spacing: .04em !important; color: #f3dfa6 !important; background: linear-gradient(#241c12ee, #0f0b08ee) !important; border: 1px solid #b8975a !important; border-radius: 3px !important; box-shadow: 0 1px 3px #000a !important; }
+html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside > .vs2-yan > .vs2-kr::after { content: "" !important; position: absolute !important; inset: -10px -4px !important; background: none !important; border: 0 !important; }

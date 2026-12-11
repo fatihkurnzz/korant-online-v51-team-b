@@ -78,3 +78,21 @@ Not: `savas_gezgini/{s667,s880}.txt` (ilk savaş gezgini) koşularında Elentha 
 Kapsam dışı kalanlar: çok birimli parti savaşları, Meydan/Nöbet/Kule savaşları, boss evre geçişi anı, 880×406'da yenilgi sonucu.
 
 Yapıt `570f9a1` üzerinden yeniden üretildi; tarayıcı doğrulaması 7/7, canlı sürüm `1796973314-fafc` (476 dosya). `independent_acceptance` ve `p8_ready` false kalır.
+
+## Ek — tam regresyon ve savaş gezgini 3: Meydan ve Zindan kipleri (11.12.2026)
+
+Tam regresyon `570f9a1` üzerinde: `bash test/calistir.sh tarayici` → TÜMÜ GEÇTİ, 72 satır (`../suite_570f9a1_ozet.txt`).
+
+`savas_gezgini/gez5.js`: Meydan (rakip seçimi → Savaş Öncesi → savaş → sonuç) ve Zindanlar sekmesindeki Avcı Seferi, Yeraltı Ocağı, Gök Yarığı, Mühürlü Oda kiplerinde kart, Savaş Öncesi, bekleme, Otomatik ve sonuç durumlarını denetler. Kül Kulesi bu karakterde kilitli olduğu için Savaş Öncesi açılmadı.
+
+Bulunan ve düzeltilen kusurlar:
+
+| Kusur | Düzeltme |
+|---|---|
+| Avcı Seferi Savaş Öncesi'nde av rotası seçici sıfır yüksekliğe sıkışmıştı; 880×406 ve 667×375'te görünmüyor ve kullanılamıyordu | Düşman kartı üstte kısa şerit, rota seçici altında kalan alanda (kaydırılır) |
+| Kip Savaş Öncesi ekranlarında "Karakter" düğmesi portrenin ortasında düz koyu kutuydu | Nitelik şeridinin üstünde küçük çerçeveli düğme (24 px görünür; dokunma alanı `::after` ile 44 px) |
+| Sıkışık orta sütunda iki satırlı koşul metni kutu kenarına taşıyordu | Satırlar en az yükseklikli, içerik kadar büyür |
+
+Düzeltme sonrası koşular (`gez5_s667.txt` Elentha 667×375, `gez5_o880.txt` Kragmir 880×406): 27'şer durum, JS hatası 0, 11 px altı gerçek yazı 0, taşan düğme yalnız Meydan rakip listesinin kaydırılan satırları. Denetimin işaretlediği `.vs2-kr 81x24` yukarıdaki 44 px dokunma alanlı düğmedir; `0.0 [10]` simge içi metindir. Sonuçlar: Meydan Zafer, Avcı Seferi Kısmi Tamamlama, diğer üç kip Yenilgi. Olağan Savaş Öncesi iki halkta iki ölçüde yeniden çekildi: JS hatası 0, taşma 0.
+
+Kapsam dışı kalanlar: Kül Kulesi (kilitli), Kristal Nöbeti savaşı (zamanlı etkinlik), canlı eşleşme, çok birimli parti savaşları.

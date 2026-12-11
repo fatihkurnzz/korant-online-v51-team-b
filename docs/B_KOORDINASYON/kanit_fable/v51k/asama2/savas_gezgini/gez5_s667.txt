@@ -1,0 +1,102 @@
+...........................
+DURUM 27
+{
+ "meydan": {
+  "k": [],
+  "d": [],
+  "t": [
+   ".btn 504,616,612,663",
+   ".btn.red 527,636,609,683",
+   ".btn.red 513,733,581,780"
+  ]
+ },
+ "meydan_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕ZAFERMeydan · SarpDoğan · 3 Yıldızla Ta"
+ },
+ "well_kart": {
+  "k": [
+   "0.0 . [10]"
+  ],
+  "d": [],
+  "t": []
+ },
+ "well_giris": {
+  "k": [],
+  "d": [
+   ".vs2-kr 81x24"
+  ],
+  "t": [],
+  "gir": "ok",
+  "ekran": "vs|"
+ },
+ "well_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕KISMİ TAMAMLAMAAvcı Seferi · 1 Yıldızla"
+ },
+ "depth_kart": {
+  "k": [
+   "0.0 . [10]"
+  ],
+  "d": [],
+  "t": []
+ },
+ "depth_giris": {
+  "k": [],
+  "d": [
+   ".vs2-kr 81x24"
+  ],
+  "t": [],
+  "gir": "ok",
+  "ekran": "vs|"
+ },
+ "depth_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕YENİLGİYeraltı Ocağı · 1. kat · Bu sava"
+ },
+ "kule_giris": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "gir": "ok",
+  "ekran": "genel|",
+  "not": "VS açılmadı"
+ },
+ "rift_giris": {
+  "k": [],
+  "d": [
+   ".vs2-kr 81x24"
+  ],
+  "t": [],
+  "gir": "ok",
+  "ekran": "vs|"
+ },
+ "rift_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕YENİLGİGök Yarığı · Bu savaş burada son"
+ },
+ "seal_giris": {
+  "k": [],
+  "d": [
+   ".vs2-kr 81x24"
+  ],
+  "t": [],
+  "gir": "ok",
+  "ekran": "vs|"
+ },
+ "seal_sonuc": {
+  "k": [],
+  "d": [],
+  "t": [],
+  "baslik": "✕YENİLGİMühürlü Oda · Ağaç Hayaleti Kral"
+ }
+}
+HATA []
