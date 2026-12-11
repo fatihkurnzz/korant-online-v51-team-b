@@ -26,3 +26,11 @@
 - Bildirimlerde keşif/etkinlik V16 simgeleri test verisinde satır olmadığı için canlı görülmedi.
 - Oyuncu kartı HUD bölgesi oyun portresiyle 90 altı.
 - B4 gerçek dağıtım ölçümü ve P7/P8 bağımsız kabul bu oturumun işi değil.
+
+## Ek: sekme gezgini (çekim dışı alt durumlar)
+
+`sekme_gezgini/gez.js`: 41 ekranın bütün pencere sekmeleri (yaklaşık 90 durum) × iki halk × 880×406 ve 667×375, paketli sürümde.
+Sonuç: JS hatası 0; 11 px altı yazı 0 (ilk turda bulunan Örs "Su Ver" satırları ve Keşif süre etiketi düzeltildi; `p35-kit.css` dahil yeni katmanlarda 9–10,5 px bildirim kalmadı).
+Kısa ekranda Posta Yaz "Gönder" ve Taş Yemini Başbuğ düğmeleri kaydırmadan görünür hâle getirildi.
+Kalan işaretler kaydırılan listelerin alt satırlarıdır (Takvim etkinlik listesi ve 28 gün, Klan listesi, Günlük görev kartları).
+Gezgin sayfa içi alt düğmeleri, açılır kutuları ve savaş içi durumları açmaz; 333 ek durumun tamamı değildir.

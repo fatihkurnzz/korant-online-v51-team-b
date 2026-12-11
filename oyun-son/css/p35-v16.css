@@ -144,3 +144,10 @@ html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-grid { -webkit-mask-im
 /* Premium: fayda listesi uzayınca düğmenin altına giriyordu → liste düğmenin üstünde kalır ve kendi içinde kayar */
 html:not(#_):not(#_):not(#_) #win .tiers > .tier > ul { margin-bottom: 0 !important; height: 100% !important; max-height: 100% !important; box-sizing: border-box !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent); padding-bottom: 10px !important; }
 html:not(#_):not(#_):not(#_) #win .tiers > .tier > ul::-webkit-scrollbar { display: none; }
+html:not(#_):not(#_):not(#_) :is(#win, #modal) :is(span.rar, .cfs > .cf) { font-size: 11px !important; }
+
+/* Kısa ekran: Posta Yaz "Gönder" ve Taş Yemini Başbuğ düğmeleri sayfanın altında kalıyordu (kaydırmadan görünmüyordu) */
+html.short:not(#_):not(#_):not(#_) #win .pst-write textarea { height: 56px !important; min-height: 0 !important; }
+html.short:not(#_):not(#_):not(#_) #win .pst-write > .mbtns { margin-top: 2px !important; }
+html.short:not(#_):not(#_):not(#_) #win #page > .rtwo .p23-taht { height: 62px !important; min-height: 0 !important; }
+html.short:not(#_):not(#_):not(#_) #win #page > .rtwo ~ .mbtns { margin-top: 2px !important; }

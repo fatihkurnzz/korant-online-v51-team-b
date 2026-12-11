@@ -1409,7 +1409,7 @@ html[data-faction] #win#win.icm-var .tre { grid-template-columns: minmax(0, 1fr)
 html[data-faction] #win#win.icm-var .tre .tgold { justify-self: center; min-width: 200px; }
 html[data-faction] #win#win.icm-var .tre .kv { width: auto !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important; }
 html[data-faction] #win#win.icm-var .tre .kv > div { padding: 4px 6px !important; font-size: 13px; line-height: 1.2; min-width: 0; }
-html[data-faction] #win#win.icm-var .tre .kv > div > small { display: block; font-size: 10.5px; line-height: 1.15; white-space: normal; }
+html[data-faction] #win#win.icm-var .tre .kv > div > small { display: block; font-size: 11px; line-height: 1.15; white-space: normal; }
 /* 3) Elentha pencere tepeliği: kaldırılan kuş+güneş armasının yerinde boş koyu daire kalıyordu. Otağ ve çerçeve köşelerindeki
       mavi safir taşla aynı dil (yeni arma yok): dairenin içine CSS ile safir. */
 html[data-faction="sancak"] :is(#win .frame > header h2, #modal .box:has(#promo), #modal .box:is(.blkw, .onl, .wx)) {

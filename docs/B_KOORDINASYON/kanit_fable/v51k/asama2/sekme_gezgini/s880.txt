@@ -1,0 +1,29 @@
+..........................................................................................
+{
+ "clan": {
+  "k": [],
+  "t": [
+   "div.row > button.btn.sm.green 507,367,591,411"
+  ]
+ },
+ "calendar:m28": {
+  "k": [],
+  "t": [
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 280,353,340,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 347,353,408,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 415,353,475,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 482,353,543,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 550,353,610,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss 617,353,678,447",
+   "div.calx.calx-m28 > div.cal28 > button.kc.miss.big 685,353,745,447"
+  ]
+ },
+ "quests:daily": {
+  "k": [],
+  "t": [
+   "div.qb2-card > div.qb2-act > button.btn.blue 416,368,514,412",
+   "div.qb2-card > div.qb2-act > button.btn.blue 726,368,824,412"
+  ]
+ }
+}
+HATA []
