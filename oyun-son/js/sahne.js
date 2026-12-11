@@ -71,5 +71,7 @@ try { if (!(localStorage.getItem('dd_p35') === '0' || /[?&]p35=0/.test(location.
 import('./p35-v13.js').catch(() => {});
 // V51 B6: V15 grafik paketi (img/p35/v15-*.bin → --v15-*; html.v15…; css/p35-v15.css). Halk + ortak boşta; diğerleri v15Yukle(). Kapatma: dd_v15='0' / ?v15=0
 import('./p35-v15.js').catch(() => {});
+// V51 Aşama II: V16 REV02 grafik paketi (img/p35/v16-*.bin → --v16-*; html.v16…; css/p35-v16.css). Kapatma: dd_v16='0' / ?v16=0
+import('./p35-v16.js').catch(() => {});
 // 23 Kas (C8): pencere başlıklarındaki küçük NPC başı — G4 yüzü hazırsa <img>, değilse eski SVG çizimi
 export const npcBas = (k, yedek = '') => { const u = npcYuz(k); return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : yedek; };

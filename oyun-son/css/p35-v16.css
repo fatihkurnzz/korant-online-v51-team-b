@@ -1,0 +1,25 @@
+/* V51 Aşama II — V16 REV02 grafik paketi kuralları (js/p35-v16.js; img/p35/v16-*.bin → --v16-<anahtar>).
+   Bütün kurallar html.v16 / html.v16-kit / html.v16-sahne önekiyle ve var(--v16-x, <eski>) yedeğiyle yazılır:
+   paket inmezse ya da dd_v16='0' ise eski görünüş kalır. Ekran başına kabul/ret gerekçesi:
+   docs/B_KOORDINASYON/kanit_fable/v51k/asama2/V16_KARAR.md */
+
+/* ---- Menü Çekmecesi (P35-053/054): Duyurular ve Diyar Haritası satır simgeleri (V16-07/08; öbür satırlar V15 kiti) ---- */
+html.v16.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="news"] > .mc-g { --v15m: var(--v16-menu-duyurular); }
+html.v16.v15-ortak.p23[data-faction] #modal .p23m-grid .mc[data-a="diyarMap"] > .mc-g { --v15m: var(--v16-menu-diyar-haritasi); }
+
+/* ---- Han (P35-029/030): duvar sancağı — kumaşa dokunmuş halk armalı V16-03/04 (eski: armasız V15 sancak + CSS arma bindirmesi) ---- */
+html.v16.v15-mekan[data-faction] #p28bina.korant-modal-tavern > .icm > .g5-hsancak { aspect-ratio: 5 / 8; }
+html.v16.v15-mekan[data-faction] #p28bina.korant-modal-tavern > .icm > .g5-hsancak > img { content: var(--v16-sancak); filter: none; object-fit: contain; }
+html.v16.v15-mekan[data-faction] #p28bina.korant-modal-tavern > .icm > .g5-hsancak::after { content: none; }
+
+/* ---- Karakter Oluşturma (P35-037/038): taraf kartı armaları (V16-01/02), zar (V16-43), kaide (V16-05/06) ---- */
+html.v16 #olz.vz .vz-ban[data-v="sancak"] .vz-emb { background-image: var(--v16-arma-sancak) !important; }
+html.v16 #olz.vz .vz-ban[data-v="ocak"] .vz-emb { background-image: var(--v16-arma-ocak) !important; }
+html.v16 #olz#olz.vz .vz-name > .vz-dice { background: var(--v16-zar-ikon) center / 86% no-repeat !important; }
+html.v16 #olz#olz.vz .vz-ban .vz-emb { top: -3px !important; height: 54px !important; background-size: auto 118% !important; }
+/* Kaide: kahramanın bastığı taş/altın (Elentha) ve bazalt/demir (Kragmir) kaide; eski kanatlı mühür yerine. Seçme ekranında da aynı. */
+html.v16.p23 .p23-seal:has(> img[data-r]) { width: calc(206 * var(--U)); height: calc(116 * var(--U)); top: calc(262 * var(--U)); }
+html.v16.p23 .p23-seal > img[data-r] { opacity: 1; object-fit: contain; }
+html.v16.p23 .p23-seal > img[data-r="sancak"] { content: var(--v16-karakter-kaidesi-sancak); }
+html.v16.p23 .p23-seal > img[data-r="ocak"] { content: var(--v16-karakter-kaidesi-ocak); }
+html.v16.p23 .p23-seal:has(> img[data-r]) > i { display: none; }

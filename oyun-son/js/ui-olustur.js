@@ -27,6 +27,7 @@ import { onView } from './orient.js';
 import { charCreated, p23On, p23Img, p23Fit } from './ui-karakter.js';
 import { svg } from './icons.js';
 import { v15Yukle } from './p35-v15.js'; // B3 G4 V15: oluşturma paneli (olustur paketi; halk = seçili taraf, setMood → data-faction)
+import { v16Yukle } from './p35-v16.js'; // Aşama II V16: halk armaları, kaide, zar (ortak paketi)
 import { LANG_KEYS, lang } from './i18n.js';
 import { sprUrl, sprBox, yuzUrl } from './karakter-png.js';
 
@@ -62,7 +63,7 @@ ACT.charCreate = () => {
 };
 let nameCheck = null;
 function open() {
-  close(); v15Yukle('olustur');
+  close(); v15Yukle('olustur'); v16Yukle('ortak');
   const b = V.box = document.createElement('div');
   b.id = 'olz'; b.className = 'vz';
   const n = (ACC?.chars || []).length;
@@ -157,7 +158,7 @@ function hero() {
   const im = B.querySelector('#vzhero img'), u = sprUrl(CR.race, CR.cls, CR.gender);
   if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }
   if (p23On()) {
-    const sl = B.querySelector('.p23-seal img'), su = p23Img('muhur-' + CR.race); if (sl && sl.getAttribute('src') !== su) sl.src = su;
+    const sl = B.querySelector('.p23-seal img'), su = p23Img('muhur-' + CR.race); if (sl && sl.getAttribute('src') !== su) sl.src = su; if (sl) sl.dataset.r = CR.race;
     const tt = B.querySelector('.vz-title'); if (tt) tt.style.backgroundImage = `url(${p23Img('levha-' + CR.race)})`;
   }
   placeHero(); wake();

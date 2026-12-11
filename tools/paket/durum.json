@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "46da2da551a2c42a1c2429fb399ed4b123893c72d053529720a418cb9841e6f5",
+ "kaynak_karmasi": "ad70692fd7218ad8f99bdd59709a33ca70ae9b032573a2a43065dad99e2d2bb4",
  "girdiler": [
   "css/arayuz.css",
   "css/b3-fable.css",
@@ -49,6 +49,7 @@
   "css/p35-kit.css",
   "css/p35-v13.css",
   "css/p35-v15.css",
+  "css/p35-v16.css",
   "css/temel.css",
   "css/v26-gpt4.css",
   "css/v31-savas-hud.css",
@@ -139,6 +140,8 @@
   "js/p35-v15-giris-dizin.js",
   "js/p35-v15-giris.js",
   "js/p35-v15.js",
+  "js/p35-v16-dizin.js",
+  "js/p35-v16.js",
   "js/pay-native.js",
   "js/portraits.js",
   "js/portre-png.js",
@@ -486,17 +489,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-49152f977e.css": "49152f977ee4003125bdc58ec6effc9c2cd3031735267159f82f4991b6194af3",
+  "css/pk-stil-bef7bb8780.css": "bef7bb87805d8a54812e439dfa91af2ff6bfa9ac82678e8402854745f377c472",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-9bd8eaa140.js": "9bd8eaa140ebb8e05ba62e853ddbd032a458dc47b6e7f0368548bd81fc519feb",
-  "js/pk-oyun-040ca15ea1.js": "040ca15ea11b16d6a1c98617aaab9702f0f77051099164806b92303ba8f4bc48",
-  "index.html": "9ca066044233554f363bb44d84fb2fbe594deae5e1ae577e8faf258262e999b2"
+  "js/pk-oyun-e550dabe1e.js": "e550dabe1e6f8040cbe7f73de8ac2b40874ff2d974c36a273a3c5167a3b0fb35",
+  "index.html": "5ae30e0327a403108292824aa82d47d5ca3053ba77cfc8d5aa5f007ed7b99c5b"
  },
  "paketler": {
   "giris": "js/pk-giris-9bd8eaa140.js",
-  "oyun": "js/pk-oyun-040ca15ea1.js",
-  "stil": "css/pk-stil-49152f977e.css",
+  "oyun": "js/pk-oyun-e550dabe1e.js",
+  "stil": "css/pk-stil-bef7bb8780.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -554,7 +557,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-040ca15ea1.js": [
+  "js/pk-oyun-e550dabe1e.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -598,6 +601,8 @@
    "js/p35-v13.js",
    "js/p35-v15-dizin.js",
    "js/p35-v15.js",
+   "js/p35-v16-dizin.js",
+   "js/p35-v16.js",
    "js/pay-native.js",
    "js/portraits.js",
    "js/sahne.js",
@@ -748,7 +753,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-49152f977e.css": [
+  "css/pk-stil-bef7bb8780.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -806,7 +811,8 @@
    "css/b3-g3.css",
    "css/b3-g4.css",
    "css/b3-g5.css",
-   "css/v51-kesif.css"
+   "css/v51-kesif.css",
+   "css/p35-v16.css"
   ]
  },
  "asama1_moduller": [
@@ -952,6 +958,7 @@
   "css/p35-kit.css",
   "css/p35-v13.css",
   "css/p35-v15.css",
+  "css/p35-v16.css",
   "css/temel.css",
   "css/v26-gpt4.css",
   "css/v31-savas-hud.css",
@@ -1020,6 +1027,8 @@
   "js/p35-v15-giris-dizin.js",
   "js/p35-v15-giris.js",
   "js/p35-v15.js",
+  "js/p35-v16-dizin.js",
+  "js/p35-v16.js",
   "js/pay-native.js",
   "js/portraits.js",
   "js/portre-png.js",

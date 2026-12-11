@@ -1,0 +1,293 @@
+{
+  "Ortak_ahsap_parsomen_panel_v16_9slice": {
+    "dosya_webp": "webp/Ortak_ahsap_parsomen_panel_v16_9slice.webp",
+    "piksel_olcu": [
+      512,
+      384
+    ],
+    "border_image_slice": {
+      "top": 52,
+      "right": 52,
+      "bottom": 52,
+      "left": 52
+    },
+    "guvenli_ic_alan": "x=56..456, y=56..328",
+    "hedef_p35": [
+      "P35-003",
+      "P35-004",
+      "P35-029",
+      "P35-030",
+      "P35-069",
+      "P35-070",
+      "P35-099",
+      "P35-100",
+      "P35-101",
+      "P35-102"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Simetrik kose susleri; serbest 9-dilim esneme uygun."
+  },
+  "Ortak_koyu_demir_savas_panel_v16_9slice": {
+    "dosya_webp": "webp/Ortak_koyu_demir_savas_panel_v16_9slice.webp",
+    "piksel_olcu": [
+      512,
+      384
+    ],
+    "border_image_slice": {
+      "top": 52,
+      "right": 52,
+      "bottom": 52,
+      "left": 52
+    },
+    "guvenli_ic_alan": "x=56..456, y=56..328",
+    "hedef_p35": [
+      "P35-049",
+      "P35-050",
+      "P35-055",
+      "P35-056",
+      "P35-079",
+      "P35-080",
+      "P35-087",
+      "P35-088"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Simetrik demir koseler; serbest 9-dilim esneme uygun."
+  },
+  "Ortak_koleksiyon_kart_cerceve_v16_9slice": {
+    "dosya_webp": "webp/Ortak_koleksiyon_kart_cerceve_v16_9slice.webp",
+    "piksel_olcu": [
+      320,
+      420
+    ],
+    "border_image_slice": {
+      "top": 58,
+      "right": 46,
+      "bottom": 58,
+      "left": 46
+    },
+    "guvenli_ic_alan": "x=50..270, y=62..358",
+    "hedef_p35": [
+      "P35-013",
+      "P35-014"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Simetrik kose susleri; serbest 9-dilim esneme uygun."
+  },
+  "Ortak_uzmanlik_yolu_karti_v16_9slice": {
+    "dosya_webp": "webp/Ortak_uzmanlik_yolu_karti_v16_9slice.webp",
+    "piksel_olcu": [
+      360,
+      480
+    ],
+    "border_image_slice": {
+      "top": 58,
+      "right": 50,
+      "bottom": 58,
+      "left": 50
+    },
+    "guvenli_ic_alan": "x=54..306, y=62..418",
+    "hedef_p35": [
+      "P35-041",
+      "P35-042",
+      "P35-107",
+      "P35-108"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Simetrik metal koseler; serbest 9-dilim esneme uygun."
+  },
+  "Ortak_uzmanlik_secili_cerceve_v16_9slice": {
+    "dosya_webp": "webp/Ortak_uzmanlik_secili_cerceve_v16_9slice.webp",
+    "piksel_olcu": [
+      360,
+      480
+    ],
+    "border_image_slice": {
+      "top": 64,
+      "right": 56,
+      "bottom": 64,
+      "left": 56
+    },
+    "guvenli_ic_alan": "x=60..300, y=68..412",
+    "hedef_p35": [
+      "P35-041",
+      "P35-042",
+      "P35-107",
+      "P35-108"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Ust/alt ince altin kenar suslu; onerilen genislik 220-420px."
+  },
+  "Elentha_vs_taraf_paneli_v16_9slice": {
+    "dosya_webp": "webp/Elentha_vs_taraf_paneli_v16_9slice.webp",
+    "piksel_olcu": [
+      384,
+      480
+    ],
+    "border_image_slice": {
+      "top": 78,
+      "right": 54,
+      "bottom": 60,
+      "left": 54
+    },
+    "guvenli_ic_alan": "x=58..326, y=82..416",
+    "hedef_p35": [
+      "P35-087"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Ust orta tac suslu; genislik 260-440px araliginda kullanin veya orta taci ust katmanda sabitleyin."
+  },
+  "Kragmir_vs_taraf_paneli_v16_9slice": {
+    "dosya_webp": "webp/Kragmir_vs_taraf_paneli_v16_9slice.webp",
+    "piksel_olcu": [
+      384,
+      480
+    ],
+    "border_image_slice": {
+      "top": 78,
+      "right": 54,
+      "bottom": 62,
+      "left": 54
+    },
+    "guvenli_ic_alan": "x=58..326, y=82..414",
+    "hedef_p35": [
+      "P35-088"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Ust orta kizil tac suslu; genislik 260-440px araliginda kullanin."
+  },
+  "Ortak_vs_dusman_paneli_v16_9slice": {
+    "dosya_webp": "webp/Ortak_vs_dusman_paneli_v16_9slice.webp",
+    "piksel_olcu": [
+      384,
+      480
+    ],
+    "border_image_slice": {
+      "top": 78,
+      "right": 56,
+      "bottom": 62,
+      "left": 56
+    },
+    "guvenli_ic_alan": "x=60..324, y=82..414",
+    "hedef_p35": [
+      "P35-087",
+      "P35-088"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Ust orta karanlik tac suslu; genislik 260-440px araliginda kullanin."
+  },
+  "Ortak_vs_ganimet_bari_v16_9slice": {
+    "dosya_webp": "webp/Ortak_vs_ganimet_bari_v16_9slice.webp",
+    "piksel_olcu": [
+      640,
+      112
+    ],
+    "border_image_slice": {
+      "top": 26,
+      "right": 54,
+      "bottom": 26,
+      "left": 54
+    },
+    "guvenli_ic_alan": "x=58..582, y=30..82",
+    "hedef_p35": [
+      "P35-087",
+      "P35-088",
+      "P35-089",
+      "P35-090"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Yatay bar; serbest yatay esneme uygun (yukseklik 64-120px)."
+  },
+  "Ortak_harita_bilgi_karti_v16_9slice": {
+    "dosya_webp": "webp/Ortak_harita_bilgi_karti_v16_9slice.webp",
+    "piksel_olcu": [
+      384,
+      256
+    ],
+    "border_image_slice": {
+      "top": 56,
+      "right": 56,
+      "bottom": 56,
+      "left": 56
+    },
+    "guvenli_ic_alan": "x=60..324, y=60..196",
+    "hedef_p35": [
+      "P35-023",
+      "P35-024"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Dis bosluk ortalandi; kose yapraklari tam kilitli, serbest esneme uygun."
+  },
+  "Ortak_pazar_fiyat_plakasi_v16_9slice": {
+    "dosya_webp": "webp/Ortak_pazar_fiyat_plakasi_v16_9slice.webp",
+    "piksel_olcu": [
+      320,
+      80
+    ],
+    "border_image_slice": {
+      "top": 22,
+      "right": 42,
+      "bottom": 22,
+      "left": 42
+    },
+    "guvenli_ic_alan": "x=46..274, y=26..54",
+    "hedef_p35": [
+      "P35-067",
+      "P35-068",
+      "P35-099",
+      "P35-100",
+      "P35-057",
+      "P35-058"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Sag/sol kenar bosluklari simetrik ortalandi; sag kesim 28->42px duzeltildi, kose percinleri tam kilitli."
+  },
+  "Ortak_gorev_satir_karti_v16_9slice": {
+    "dosya_webp": "webp/Ortak_gorev_satir_karti_v16_9slice.webp",
+    "piksel_olcu": [
+      640,
+      112
+    ],
+    "border_image_slice": {
+      "top": 24,
+      "right": 46,
+      "bottom": 24,
+      "left": 46
+    },
+    "guvenli_ic_alan": "x=50..590, y=28..84",
+    "hedef_p35": [
+      "P35-013",
+      "P35-014",
+      "P35-017",
+      "P35-018"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Yatay gorev satiri; serbest yatay esneme uygun."
+  },
+  "Ortak_takvim_hucre_bugun_v16_9slice": {
+    "dosya_webp": "webp/Ortak_takvim_hucre_bugun_v16_9slice.webp",
+    "piksel_olcu": [
+      192,
+      192
+    ],
+    "border_image_slice": {
+      "top": 44,
+      "right": 44,
+      "bottom": 44,
+      "left": 44
+    },
+    "guvenli_ic_alan": "x=48..144, y=48..144",
+    "hedef_p35": [
+      "P35-095",
+      "P35-096",
+      "P35-033",
+      "P35-034"
+    ],
+    "merkez_sus_ve_kullanim_notu": "Dis bosluk dahil altin kose kilitli; kare/yakin-kare hucreler icin uygun."
+  },
+  "surum": "V16_REV02",
+  "toplam_varlik": 50,
+  "v16_1_eklenenler": [
+    "V16-41:Ortak_acilis_arka_plan_temiz_v16",
+    "V16-42:Ortak_maden_sahne_arka_plan_v16",
+    "V16-43:Ortak_zar_ikon_v16",
+    "V16-44:Ortak_cark_ucretsiz_rozet_v16",
+    "V16-45:Ortak_koleksiyon_odul_sandigi_v16",
+    "V16-46:Ortak_gunluk_toplu_odul_sandigi_v16",
+    "V16-47:Ortak_hizli_av_jeton_v16",
+    "V16-48:Ortak_bildirim_kesif_ikon_v16",
+    "V16-49:Ortak_bildirim_etkinlik_ikon_v16",
+    "V16-50:Ortak_zafer_aniti_rozet_v16"
+  ],
+  "toplam_arsiv_varlik": 49,
+  "haric_tutulan_varlik": [
+    "V16-41:Ortak_acilis_arka_plan_temiz_v16 (GEREKSIZ_MEVCUT_ACILIS_KORUNUR)"
+  ]
+}
