@@ -151,3 +151,7 @@ html.short:not(#_):not(#_):not(#_) #win .pst-write textarea { height: 56px !impo
 html.short:not(#_):not(#_):not(#_) #win .pst-write > .mbtns { margin-top: 2px !important; }
 html.short:not(#_):not(#_):not(#_) #win #page > .rtwo .p23-taht { height: 62px !important; min-height: 0 !important; }
 html.short:not(#_):not(#_):not(#_) #win #page > .rtwo ~ .mbtns { margin-top: 2px !important; }
+
+/* Kısa ekran: Karakter → eşya kartında dört eylem düğmesi tek satıra sığar (ikinci satır kutunun altında kalıyordu) */
+html.short:not(#_):not(#_) #modal .kx-card .ivacts { flex-wrap: nowrap !important; gap: 3px !important; }
+html.short:not(#_):not(#_) #modal .kx-card .ivacts > .btn { font-size: 11px !important; border-left-width: 7px !important; border-right-width: 7px !important; padding: 0 5px !important; letter-spacing: 0 !important; white-space: nowrap !important; flex: 0 1 auto !important; }
