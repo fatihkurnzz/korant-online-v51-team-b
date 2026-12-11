@@ -123,7 +123,10 @@ hooks.vsHav = c => {
   tikBasla(); kitYukle();
   const t = now(), cd = havCd(S, t), hedef = havTarget(S), buAsama = hedef?.id === c.args.stage, I = HV.info;
   // Uygun değil yanıtı kısa ömürlüdür (keşiften dönüş, enerji dolması, çanta boşalması hemen yansısın)
-  if (!I || I.stage !== hedef?.id || t - HV.at > (I.ok ? 20000 : 2500)) havBilgi(!I || I.stage !== hedef?.id);
+  // Aşama II düzeltmesi: hedef yokken sunucu stage:null, istemci undefined verir; katı karşılaştırma her çizimde zorla yenileme →
+  // quick.info + redraw sonsuz döngüsü (savaş öncesi ekranı işlemciyi kilitliyordu). Boş değerler eşitlenir; uyumsuzluk sürse de 2,5 sn'den sık sorulmaz.
+  const uyumsuz = !I || (I.stage || null) !== (hedef?.id || null);
+  if (uyumsuz ? (!I || t - HV.at > 2500) : t - HV.at > (I.ok ? 20000 : 2500)) havBilgi(uyumsuz);
   const tok = S.avTok || 0, free = havFreeLeft(S, myTier());
   // Şerit yok: hazırlık ekranı dikeyde dolu; durum, alt sıradaki düğmenin ikinci satırında durur.
   if (kAktif()) return { kilit: true, serit: '', btn: `<span class="hv-not kilit">${ik('kesif_kilitli_savas', 20)}<span>${KESIF.lockMsg}</span></span>` };
