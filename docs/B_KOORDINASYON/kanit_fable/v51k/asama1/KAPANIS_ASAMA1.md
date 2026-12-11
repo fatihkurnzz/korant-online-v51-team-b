@@ -1,6 +1,6 @@
-# V51 — Aşama I (birinci iç aşama) madde bazlı kapanış kaydı — 10.12.2026 — TASLAK (ölçümler sürüyor; @@ işaretli bölümler doldurulacak)
+# V51 — Aşama I (birinci iç aşama) madde bazlı kapanış kaydı — 10/11.12.2026
 
-**Bu kayıt nihai kabul değildir.** Dal `team-b/batu-devam`. Ölçülen ürün adayı: `c05e7b4` (R22 XP eğrisi dahil); kayıt anındaki dal ucu §6'da.
+**Bu kayıt nihai kabul değildir.** Dal `team-b/batu-devam`. Ölçülen ürün adayı: `c85e364` (R23 XP eğrisi; H1/defter/regresyon) ve `4d78a06` (Keşif deneyim payı 0,02; Keşif tam seti); ürün ucu `79064f1` (yalnız oyun içi metin düzeltmesi, §5). Kayıt anındaki dal ucu commit geçmişindedir.
 `independent_acceptance: false`, `p8_ready: false`. Gizli holdout açılmadı/kullanılmadı. R28 kullanıcı istisnası korunur (ham FAIL aynen; yeni R28 kalibrasyonu yok).
 Bütün ölçümler **açık geliştirici ölçümü**dür; bağımsız kabul sayılmaz.
 
@@ -22,7 +22,7 @@ arma/kanatlı amblem) yapılmadı; bunlar **açık** kalır ve aşağıda ayrı 
 ### CLEAN-01 … CLEAN-12
 | ID | Durum | Not |
 |---|---|---|
-| CLEAN-01 Çevrimdışı sandık | çözüldü | Eylem kaldırıldı; XP/ekonomi koşucularından hayalet çağrı çıkarıldı (`test/pve/XP_POLICY*.mjs`, `EKONOMI_65.mjs`, `tools/kabul/kesif/kesif_pay_olc.mjs`); XP açığı R22 eğrisiyle kapatıldı (§3). |
+| CLEAN-01 Çevrimdışı sandık | çözüldü | Eylem kaldırıldı; XP/ekonomi koşucularından hayalet çağrı çıkarıldı (`test/pve/XP_POLICY*.mjs`, `EKONOMI_65.mjs`, `tools/kabul/kesif/kesif_pay_olc.mjs`); XP açığı R23 eğrisiyle kapatıldı (§3; R22 tam H1'de kaldı). |
 | CLEAN-02 Çırak | çözüldü | `idleStage/idleStock` ölü kodu silindi; eylem `removed`. Eski kayıt alanı (`p.idle`) göç uyumluluğu için duruyor (okunmaz). |
 | CLEAN-03 Eski Nöbet farm | çözüldü | `farm.*` → `removed`; ölü hesap/bildirim çıkarıldı. |
 | CLEAN-04 Ustalık | çözüldü | Modül ve nötr çarpanlar kaldırıldı (savaş sonucu değişmez: çarpanlar zaten 1/0 idi). |
@@ -41,7 +41,7 @@ arma/kanatlı amblem) yapılmadı; bunlar **açık** kalır ve aşağıda ayrı 
 |---|---|---|---|
 | B01 | çözüldü | Paketler birleşik kaynaktan yeniden kuruldu; tazelik ve dosya sınırı geçti (506/511 yayın). Tam regresyon §5. | `test/statik/dosya_siniri.mjs`, paket tazeliği adımı |
 | B02 | çözüldü | PG: `ver:null` yeni kayıt `INSERT … ON CONFLICT DO NOTHING` + geri alma; aynı adla kayıt yarışında tek başarı; `char.create`/`charSelect` atomik + çatışma kodu; yetim kayıt onarımı (`acctHeal`); promosyon hesap düzeyinde tek kullanım (`acct_promo`), metin "hesap başına" ile uyumlu; MemoryStore/PG eşdeğer. Gerçek PG16: aynı ad 20 yarış 6→0 çift başarı; ver:null 2/9→0/9; char.create 20 HTTP500→0; create+select 10 bozuk→0; promosyon 3/3→1/3. | `test/sunucu/yaris.test.mjs` (14/14 PG), `sunucu.test` 8/8, `guvenlik.test` 30/30, `savas_otorite` 4/4 |
-| B03 | çözüldü (geliştirici ölçümü) | Sandık eylemi kapatıldı, koşuculardan hayalet çağrı çıkarıldı; dört kademe yeni XP eğrisi R22 ile yeniden kalibre edildi (önceden kayıtlı merdiven, f = 0,95). Etkilenen ölçüler yenilendi (§3). | `kanit_fable/v51k/b2/xp_r22/` |
+| B03 | çözüldü (geliştirici ölçümü) | Sandık eylemi kapatıldı, koşuculardan hayalet çağrı çıkarıldı; dört kademe önceden kayıtlı iki adımla yeniden kalibre edildi: R22 (f = 0,95) tam H1'de kademe 1'de KALDI, ikinci adım R23 (f = 0,93) GEÇTİ. Etkilenen ölçüler yenilendi (§3). | `kanit_fable/v51k/b2/xp_r22/`, `b2/xp_r23/` |
 | B04 | çözüldü | Kristal Nöbeti mavi sandık haftalık tavanı (`NOBET.weeklyChests = 1`, `p.nobetW`); arayüzde dolu tavan gösterimi; etkinlik kaldırılmadı, zorunlu günlük değil. Botlu Sv50/65 senaryosunda Köz 72–75 → 3/gün düzeyi. | `test/birim/b04_nobet_haftalik.mjs` 7/7 |
 | B05 | çözüldü | NPC→bot satış arbitrajı: bot alış tavanı NPC raf fiyatına bağlandı (`botBuyCeil = npcShelfPrice`); bot nüfusu iki halkta simetrik (600/600, etkinlik aynı formül) → Bereket asimetrisi giderildi. Yerel denemedeki botlar gerçek oyuncu gibi sunulmaz (Yapıt pencere notları). | `test/birim/b05_arbitraj_nufus.mjs` 5/5 |
 | B06 | çözüldü | Örs sekmeleri gerçek işlemlere bağlandı (artı basma, Su Verme, taş üretme, bakım) → Örs Tozu harcama yolu erişilebilir; `pickGrade` işlenmemiş eşya seçimi; büyücü SPECIAL Su Verme statları ölçekli (int/fire/bolt/elx), önizleme gerçek statla eşleşir (`reforgePreview`); g:1 taşın etiketi her yerde "İnce Bileği Taşı" (tutarlılık). Kullanıcının kaldırdığı işlev açılmadı. | `test/birim/b06_ors.mjs` 9/9, `KORANT_V22_ORS_TEST` |
@@ -57,7 +57,22 @@ arma/kanatlı amblem) yapılmadı; bunlar **açık** kalır ve aşağıda ayrı 
 | B16 | çözüldü | Güncel tek referans ve öncelik: `docs/B_KOORDINASYON/GUNCEL_REFERANS.md` (P8 dört denetçi Astra/Opus/Neon/GPT; Grok/DeepSeek danışmanlık; eski belgeler tarihsel, silinmedi); `CLAUDE.md` üstünde gösterge. | `360a666` |
 
 ## 3. Etkilenen denge ölçüleri
-@@OLCUM@@
+Hepsi açık geliştirici tohumlarıyla; gizli holdout kullanılmadı. Ayrıntı ve ham kanıt: `kanit_fable/v51k/b2/xp_r22/` ve `b2/xp_r23/`.
+
+| Ölçü | Eşik | Sonuç | Durum |
+|---|---|---|---|
+| H1 16×64, R22 (`c05e7b4`) | kademe 40/36/32/28 ±1 | 40,48 / **37,09** / 32,36 / 28,34 | KALDI (kademe 1) — ham kayıt korunur |
+| H1 16×64, R23 (`c85e364`) | kademe 40/36/32/28 ±1; 256/256 Sv65 | **39,63 / 36,42 / 31,64 / 27,77**; 1.024/1.024 | GEÇTİ |
+| Kapı 1 (R23) | %95 GA ⊂ [0,285; 0,315] | 0,2987 [0,2961; 0,3014] | GEÇTİ |
+| K1 Sv30 / Sv50 / Sv65 | GA ⊂ [1,15; 1,30] (Sv65 [1,08; 1,30]) | 1,162 / 1,174 / 1,101 | GEÇTİ |
+| K2 eşit bütçe | ≤ 1,50 | genel 1,184; en yüksek 1,496 | GEÇTİ |
+| K4b/K4c | tek vuruşla ölüm 0 | 0 (en büyük 0,278 × can) | GEÇTİ |
+| Ekonomi defteri (R23) | gate3, normal rota, sıfır Köz alan yok | gate3 true; normal rota 16/16; sıfır alan 0 | GEÇTİ |
+| Keşif Ö3' (R23, xpShare 0,03 → 0,02; `xp_r23/kesif`, `kesif002`) | k15x16 / k1x4 / k4x4 × 4 kademe hedef ±1 | 0,03: 11/12 (k4x4 kademe 2 = 30,64); 0,02 (alt sınır): 11/12 (30,95) | **KALDI (0,05 gün)** — ürün 0,02; öneri: `xpShare = 0` (keşif yalnız akçe) ya da aşımı kabul |
+
+Seçim kuralları ölçümden önce yazıldı (`xp_r22/ON_KAYIT.md`, `ON_KAYIT_2.md`, `xp_r23/ON_KAYIT_3.md`); eşik, örneklem ve tohum değiştirilmedi.
+R28 kullanıcı istisnası korunur (ham FAIL aynen; yeni R28 kalibrasyonu yapılmadı). K1/K2 özet aracı Kül Öfkesi (Sv65 `enrageTurn = 36`) için
+düzeltildi (`tools/kabul/d1/s1_ozet.py`; çıktı geçici kopyayla bit düzeyinde aynı).
 
 ## 4. G01–G49 (441 ekran raporu) — durum
 Bu turda yalnız işlevsel karşılığı olan maddelerin kaynak tarafı ele alındı. Görmediğim/doğrulamadığım ekranı doğrulanmış saymıyorum.
@@ -79,7 +94,27 @@ Bu turda yalnız işlevsel karşılığı olan maddelerin kaynak tarafı ele al�
 | G02, G04–G13, G16–G18, G20–G23, G25, G26, G28–G34, G37, G40–G47, G49 | **açık (Aşama II / UI-grafik)** | Bu turda kullanıcı yönlendirmesiyle yapılmadı. G40 (güvercin/güneş temizliği), Zafer/Yenilgi kanatlı amblem değerlendirmesi, V16 REV02 entegrasyonu, 108 P35 ≥ 90, HUD SSIM ≥ %90 dahil. |
 
 ## 5. Regresyon
-@@REG@@
+- Tam regresyon `bash test/calistir.sh tarayici`, R23 adayı `c85e364`: **TÜMÜ GEÇTİ** (71 adım; birim, kabul A01, PvE, ses, dil, sunucu + PostgreSQL,
+  güvenlik, yarış, tarayıcı duman/ses/kayıt/sunucu kipi/stil eşdeğerliği). Önceki R22 adayı `c05e7b4` da 71/71.
+- `c85e364` → ürün ucu arası değişiklik: Keşif `xpShare` 0,03 → 0,02 (`kesif_hizliav` 158/0, statik Ö1/Ö2 geçti) ve oyun içi metin düzeltmeleri
+  (karakter silme cümlesi, yol değiştirme onayında öbür uzmanlık ağacının iadesi, Rehber açılış tablosuna Anıt Savaşı / Taş Yemini / Kristal Nöbeti /
+  Dünya Baskını / Kül Kulesi); EN kaynak taraması çevrilmemiş 0, paket uyarısı 0, dosya sınırı hatası 0, Rehber duman turu hatasız.
+  Bu küçük farklar için tam 71 adım yeniden koşulmadı; etkilenen birim/dil/paket adımları koşuldu.
+- XP kural/göç testleri R23: `KORANT_V23_XP_RULE_TEST` PASS, `xp_goc` 1.541 denetim, `kaldirilmis_sistemler` 57 denetim.
 
 ## 6. Gerçek açık engeller ve kalan işler
-@@ACIK@@
+Gerçek engeller (bu ortamda kapatılamaz):
+1. **B4 gerçek dağıtım ölçümü** (3+3, gerçek Yapıt/CDN): yerel prova nihai sayılmaz → açık.
+2. **Bağımsız kabul**: P7 → P8 (dört bağımsız denetçi) → P8-T → P9/P9-R → P9-D → P10. Geliştirici kendine kabul veremez; `independent_acceptance`
+   ve `p8_ready` false. Gizli holdout geliştiriciye açılmaz; holdout ön kontrolü kapalı hüküm verir (rc=1, beklenen).
+3. **Fiziksel cihaz / Safari / kulakla dinleme / CDN**: H-7 kapsam dışı; ses kulak denetimi kullanıcıda.
+
+Kullanıcı yönlendirmesiyle bu turda yapılmayan (Aşama II — grafik/UI):
+4. G01–G49 görsel kısımları, 108 P35 ekran ≥ 90, V16 REV02 entegrasyonu, HUD SSIM ≥ %90, Zafer/Yenilgi kanatlı amblem, G40 güvercin/güneş temizliği.
+5. B08 ve B09 UI kısımları (Menü/Başarımlar katmanı, boş ikonlar, alt kesikler, 44 px, EN uzun ad, HUD paneli).
+6. EN sahne turunda açılmayan 7 ekran (Meydan, Salon, Canlı Meydan/Salon, Hisar PvP kapısı, Han, Ahır).
+
+Bilinen küçük açıklar:
+7. 890 bayat EN anahtarı budanmadı (çeviri kusuru değil).
+8. Keşif deneyim payı Ö3' 11/12 (k4x4 Gümüş 0,05 gün): karar önerisi §3 ve `b2/xp_r23/SONUC.md`.
+9. H1 negatif testi temiz ağaçta 92/92 (`tools/kabul/h1/negatif_test.py`); ara Yapıt `79064f1` kaynağından derlendi, 6/6 tarayıcı turu hatasız (`docs/fable/kanit/yapit/`).

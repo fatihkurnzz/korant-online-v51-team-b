@@ -52,5 +52,19 @@ Geçerlilik: G2 `aktif` first65 = H1 ham kaydı 128/128 aynı; G3 hata yok → *
 **Ö3': KALDI — 11/12** (yalnız k4x4 kademe 2, 0,36 gün). Neden: R23 kademe 2 tabanını 32,11 → 31,64'e indirdi; aynı xpShare ile izin verilen kısalma
 1,11 → 0,64 güne düştü. Hüküm ön kayıt adım 5–6'ya göre `ON_KAYIT_3.md` ile sürüyor (ölçümden önce yazıldı).
 
+## Keşif ayar turu 1 (`kesif002/`; ürün `4d78a06`, `xpShare = 0,02`, 640/640 koşu, hata 0, 23:29 → 00:11 UTC)
+Ön kayıt `ON_KAYIT_3.md` (ölçümden önce). Geçerlilik: G2 128/128 aynı, G3 hata yok → geçerli. Ö1 statik (`kesif002/statik.json`) geçti.
+| Rota | Kademe 0 | Kademe 1 | Kademe 2 | Kademe 3 |
+|---|---:|---:|---:|---:|
+| k15x16 | 39,44 | 35,98 | 31,20 | 27,70 |
+| k1x4 | 39,50 | 36,11 | 31,27 | 27,70 |
+| k4x4 | 39,31 | 35,55 | **30,95** (Δ −0,69; tahmin 30,97) | 27,52 |
+| k15s (bilgi) | 38,62 | 34,73 | 30,33 | 26,77 |
+**Ö3': KALDI — 11/12** (k4x4 kademe 2, sınırın 0,05 gün altında; 0,03'teki 0,36 günlük açık daraldı). Ön kayıt adım 6 gereği 0,02'nin altına
+inilmez, ikinci tur kullanılmaz; ürün 0,02'de kalır. Ölçü yorumu: kademe 2'nin keşifsiz tabanı 31,64 gün olduğundan alt sınıra 0,64 günlük pay
+kalıyor; günde dört 4 saatlik keşfi düzenli yapan Gümüş oyuncu bu payı ortalamada 0,69 gün aşıyor.
+**Öneri (uygulanmadı, kullanıcı/entegratör kararı):** (a) "keşif XP vermez, yalnız akçe" (`xpShare = 0`): Δ = 0 → 12/12 bant içinde
+(aktif rota = H1); ya da (b) 0,02'de kalıp k4x4 kademe 2'deki 0,05 günlük aşımı kabul etmek. Akçe payı (k15x16 en çok %11,0) %25 uyarı eşiğinin altında.
+
 ## Açık
-Keşif ayar turu 1/2 (`ON_KAYIT_3.md`). Bağımsız kabul / holdout kapsam dışı.
+Keşif Ö3' 11/12 (yukarıdaki öneri). Bağımsız kabul / holdout kapsam dışı.

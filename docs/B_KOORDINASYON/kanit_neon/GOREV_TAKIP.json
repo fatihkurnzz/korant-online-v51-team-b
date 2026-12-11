@@ -1584,5 +1584,30 @@
   "kayit": "docs/B_KOORDINASYON/kanit_fable/v51k/TESLIM_2026-12-10_SON.md",
   "independent_acceptance": false,
   "p8_ready": false
+ },
+ "fable_asama1_kapanis_2026_12_11": {
+  "kip": "geliştirici teslimi; bağımsız kabul değil",
+  "aday_commit": "bu kaydın commit'i (team-b/batu-devam ucu)",
+  "urun_kodu_commit": "79064f1",
+  "dal": "team-b/batu-devam",
+  "xp_egrisi": "p35-r23 (R21×0,93, Sv21–64); R22 tam H1'de KALDI (ham korunur)",
+  "h1_r23": "39,63/36,42/31,64/27,77; Kapı 1 GA [0,2961; 0,3014]; GEÇTİ",
+  "k1k2": "GEÇTİ (c05e7b4; shared farkı yalnız XP dizileri)",
+  "ekonomi_defteri": "gate3 true; normal rota 16/16",
+  "kesif_O3": "11/12 KALDI (k4x4 kademe 2 = 30,95; xpShare 0,02 alt sınır); öneri xpShare=0 ya da aşımı kabul — karar açık",
+  "regresyon": "71/71 (c85e364); sonraki küçük farklar için etkilenen adımlar",
+  "h1_negatif": "92/92",
+  "yapit_surum": "1796947912-76c5",
+  "yapit_url": "https://claude.ai/artifact/6FezVukRKdV2ibPHT8ZNXj",
+  "yapit_tarayici": "6/6, hata 0",
+  "kayit": "docs/B_KOORDINASYON/kanit_fable/v51k/asama1/KAPANIS_ASAMA1.md",
+  "acik": [
+   "B4 gerçek dağıtım",
+   "P7/P8 bağımsız kabul",
+   "Aşama II grafik/UI",
+   "Keşif xpShare kararı"
+  ],
+  "independent_acceptance": false,
+  "p8_ready": false
  }
 }
