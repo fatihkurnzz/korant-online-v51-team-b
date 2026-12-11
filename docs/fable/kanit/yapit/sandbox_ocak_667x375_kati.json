@@ -18,7 +18,7 @@
      "bellek": true
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · f017d8e · SHA-256 56aa32016f6a · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · ee92c7c · SHA-256 f2354615d3db · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -34,7 +34,7 @@
      "bellek": true
     }
    },
-   "kayit": 30655
+   "kayit": 31266
   },
   "sw": 0
  },
@@ -94,7 +94,7 @@
     "Yerel kipte çalışıyor",
     "Yapıt ortamında desteklenmiyor"
    ],
-   "manifest": "ac154ec3413b225fa3f86f3c423b9edd12f64fa28b2281b3bbbcc14e6105659f · 476 dosya · 140.4 MiB",
+   "manifest": "f94dabdbd1fd8a7bf19515ff3726e09ad9ed3384380cda236f832adecab560d8 · 476 dosya · 140.4 MiB",
    "depo": "bellek"
   }
  },
@@ -102,7 +102,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 10.8,
+   "sure_sn": 11.1,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -125,8 +125,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 43.2,
-   "zafer": false,
+   "sure_sn": 46.4,
+   "zafer": true,
    "once": {
     "lvl": 15,
     "akce": 1619,
@@ -138,8 +138,8 @@
     "lvl": 15,
     "akce": 1619,
     "battles": 2,
-    "rating": 1000,
-    "san": 8
+    "rating": 1003,
+    "san": 30
    }
   }
  },
@@ -150,7 +150,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.mp3",
-     "t": 14.75,
+     "t": 14.76,
      "paused": false
     }
    ],
@@ -158,6 +158,7 @@
     "ui.tap",
     "ui.tap",
     "ui.toast",
+    "ui.tap",
     "anvil.strike",
     "ui.toast",
     "ui.levelup",
@@ -176,7 +177,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.mp3",
-     "t": 3.47,
+     "t": 3.36,
      "paused": false
     }
    ],
@@ -198,9 +199,10 @@
     "mob.attack",
     "hit.dagger",
     "hero.hit",
+    "bt.crit",
     "ui.ach",
     "bt.victory",
-    "bt.crit"
+    "rar.0"
    ],
    "sfxDosya": [
     "audio/v51/sfx.mp3"
@@ -211,7 +213,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · f017d8e · SHA-256 56aa32016f6a · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · ee92c7c · SHA-256 f2354615d3db · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -234,11 +236,11 @@
   "ocak_667x375_kati_07_pve_sonuc.jpg"
  ],
  "sunucu": {
-  "istek": 129,
+  "istek": 130,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 114.3,
+ "sure_sn": 118.5,
  "gecti": true
 }

@@ -1,6 +1,6 @@
 # V51 — Aşama II (grafik / arayüz) durum kaydı — 11.12.2026
 
-**Bu kayıt nihai kabul değildir.** Dal `team-b/batu-devam`, ürün ucu `f017d8e`.
+**Bu kayıt nihai kabul değildir.** Dal `team-b/batu-devam`, ürün ucu `ee92c7c`.
 `independent_acceptance: false`, `p8_ready: false`. Bütün ölçümler açık geliştirici ölçümüdür; 90/100 ekran puanlaması bağımsız P8 işidir.
 
 ## Yapılanlar
@@ -15,7 +15,7 @@
 | 44 px dokunma | tek bulgu İksirci "Parşömenler" (116×22): dokunma alanı `::after` ile 44 px üstü; görünür kutu küçük | aynı |
 | HUD benzerliği | iki halkta tam ekran ve 6 bölge ≥ 90; oyuncu kartı oyun portresiyle 85,4 / 87,7 (portre dinamik veri, bilinen sınır) | `hud_olcum/` |
 | Regresyon | `bash test/calistir.sh tarayici` tümü geçti (`e42017b`); sonrası için statik denetimler + HUD ölçümü | `../suite_e42017b_ozet.txt` |
-| Yapıt | sürüm `1796957956-962b`; tarayıcı doğrulaması 7/7, hata 0 | `docs/fable/kanit/yapit/` |
+| Yapıt | sürüm `1796959959-acfb`; tarayıcı doğrulaması 7/7, hata 0 | `docs/fable/kanit/yapit/` |
 
 ## Açık kalanlar (yapılmadı ya da kanıtlanmadı)
 

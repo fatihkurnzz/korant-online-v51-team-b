@@ -18,7 +18,7 @@
      "bellek": false
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · f017d8e · SHA-256 56aa32016f6a · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · ee92c7c · SHA-256 f2354615d3db · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -34,7 +34,7 @@
      "bellek": false
     }
    },
-   "kayit": 31497
+   "kayit": 31553
   },
   "sw": 0
  },
@@ -94,7 +94,7 @@
     "Yerel kipte çalışıyor",
     "Yapıt ortamında desteklenmiyor"
    ],
-   "manifest": "ac154ec3413b225fa3f86f3c423b9edd12f64fa28b2281b3bbbcc14e6105659f · 476 dosya · 140.4 MiB",
+   "manifest": "f94dabdbd1fd8a7bf19515ff3726e09ad9ed3384380cda236f832adecab560d8 · 476 dosya · 140.4 MiB",
    "depo": "kalici"
   }
  },
@@ -102,7 +102,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 14.7,
+   "sure_sn": 15.2,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -125,7 +125,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 46.7,
+   "sure_sn": 50,
    "zafer": true,
    "once": {
     "lvl": 15,
@@ -176,7 +176,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.mp3",
-     "t": 3.43,
+     "t": 3.4,
      "paused": false
     }
    ],
@@ -211,7 +211,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · f017d8e · SHA-256 56aa32016f6a · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · ee92c7c · SHA-256 f2354615d3db · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -234,11 +234,11 @@
   "sancak_390x844_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 118,
+  "istek": 121,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 122.2,
+ "sure_sn": 126,
  "gecti": true
 }
