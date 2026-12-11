@@ -1,19 +1,19 @@
 {
  "dosya": 474,
- "bayt": 145493481,
- "MiB": 138.75,
+ "bayt": 145100976,
+ "MiB": 138.38,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "9d7c1b043b7d13948f3e7a0d3e67ea26bfccf0443907fc61617d92e06f37b51f",
+ "manifest_sha256": "15eeb668b8afa78077fa960007c8d1a27950d78e4c1db77db2ab84a9c16b06d6",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "e8ca612+değişik",
-  "commit_tam": "e8ca61263c9cd4665e4caadb0b20a6705679fff8 (işlenmemiş değişiklik var)",
-  "kaynak_sha256": "792fe6adfac6dfd30b376442df795b18468cc93a01e23ecaaa9d75e1af4e2dbe",
-  "kaynak_kisa": "792fe6adfac6",
+  "commit": "79064f1",
+  "commit_tam": "79064f162af3271b35a8b5572f26aad48bde6579",
+  "kaynak_sha256": "e57c18a91ebcef868682e79c87aa267073e0fd674a180c8244917aaf786f9dbc",
+  "kaynak_kisa": "e57c18a91ebc",
   "kaynak_dosya": 506
  },
  "tur": {
@@ -43,7 +43,7 @@
   },
   "webp": {
    "dosya": 308,
-   "MiB": 37.8
+   "MiB": 37.75
   },
   "jpg": {
    "dosya": 1,
@@ -55,7 +55,7 @@
   },
   "js": {
    "dosya": 81,
-   "MiB": 47.36
+   "MiB": 47.05
   }
  },
  "ses": {
@@ -117,17 +117,17 @@
   },
   {
    "parti": "parti_2.json",
-   "dosya": 169,
-   "MiB": 57.42
+   "dosya": 168,
+   "MiB": 57.04
   },
   {
    "parti": "parti_3.json",
-   "dosya": 58,
-   "MiB": 21.68
+   "dosya": 59,
+   "MiB": 21.69
   }
  ],
  "import_haritasi": {
-  "giris": 241,
+  "giris": 238,
   "eksik": 0
  },
  "metin": {

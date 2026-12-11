@@ -4,7 +4,7 @@
  "kip": "kati",
  "mobil": true,
  "adim": {
-  "acilis": 3.2,
+  "acilis": 3.4,
   "ortam": {
    "ortam": "yapit",
    "local": true,
@@ -18,25 +18,11 @@
      "bellek": true
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · e8ca612+değişik · SHA-256 792fe6adfac6 · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 79064f1 · SHA-256 e57c18a91ebc · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
-  "baskent": "ocak",
-  "depoSon": {
-   "depo": {
-    "localStorage": {
-     "durum": "hata",
-     "bellek": true
-    },
-    "sessionStorage": {
-     "durum": "hata",
-     "bellek": true
-    }
-   },
-   "kayit": 30621
-  },
-  "sw": 0
+  "baskent": "ocak"
  },
  "menu": {
   "canta": {
@@ -75,7 +61,7 @@
    "r": "ok",
    "pencere": "Sohbet",
    "modal": false,
-   "yapitNot": "Yerel kip: mesajın kimseye gitmez; buradaki adlar ve yanıtlar oyunun yapay oyuncularıdır.",
+   "yapitNot": "Yerel kip: mesajın yalnız bu cihazdaki yerel dünyaya yazılır, kimseye gitmez.",
    "satir": false,
    "yeniHata": 0
   },
@@ -92,9 +78,9 @@
    "sinif": [
     "Tam çalışıyor",
     "Yerel kipte çalışıyor",
-    "Artifact ortamında desteklenmiyor"
+    "Yapıt ortamında desteklenmiyor"
    ],
-   "manifest": "9d7c1b043b7d13948f3e7a0d3e67ea26bfccf0443907fc61617d92e06f37b51f · 474 dosya · 138.8 MiB",
+   "manifest": "15eeb668b8afa78077fa960007c8d1a27950d78e4c1db77db2ab84a9c16b06d6 · 474 dosya · 138.4 MiB",
    "depo": "bellek"
   }
  },
@@ -102,7 +88,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 14.2,
+   "sure_sn": 18.9,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -125,8 +111,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 30.7,
-   "zafer": true,
+   "sure_sn": 36.2,
+   "zafer": false,
    "once": {
     "lvl": 15,
     "akce": 1619,
@@ -138,19 +124,19 @@
     "lvl": 15,
     "akce": 1619,
     "battles": 2,
-    "rating": 1003,
-    "san": 30
+    "rating": 1000,
+    "san": 8
    }
   }
  },
  "ses": {
   "baskent": {
    "ctx": "running",
-   "scene": "amb.ocak.day,amb.portal,mus.v51.m02_kragmir_baskent",
+   "scene": "amb.ocak.night,amb.portal,mus.v51.m02_kragmir_baskent",
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.mp3",
-     "t": 14.78,
+     "t": 14.82,
      "paused": false
     }
    ],
@@ -172,12 +158,12 @@
    "akiyor": true
   },
   "savas": {
-   "scene": "amb.battle,mus.v51.m05_pve_farm",
+   "scene": "amb.battle,mus.v51.m04_acik_dunya_karanlik",
    "ctx": "running",
    "media": [
     {
-     "src": "audio/v51/muzik/m05_pve_farm.mp3",
-     "t": 3.34,
+     "src": "audio/v51/muzik/m04_acik_dunya_karanlik.mp3",
+     "t": 2.91,
      "paused": false
     }
    ],
@@ -194,14 +180,14 @@
     "swing.sword",
     "hit.sword",
     "mob.death",
-    "bt.special",
-    "mob.attack",
-    "hit.dagger",
     "bt.crit",
-    "hero.hit",
     "bt.wave",
+    "hit.dagger",
+    "hero.hit",
+    "mob.attack",
     "ui.ach",
-    "bt.victory"
+    "bt.victory",
+    "bt.special"
    ],
    "sfxDosya": [
     "audio/v51/sfx.mp3"
@@ -209,17 +195,7 @@
   }
  },
  "dil": {
-  "dil": "en",
-  "htmlLang": "en",
-  "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · e8ca612+değişik · SHA-256 792fe6adfac6 · Artifact buildAbout this build",
-  "sekme": [
-   "",
-   "Graphics",
-   "",
-   "Sound"
-  ],
-  "meydanNot": "Local mode: Arena opponents are AI players; rating is kept on this device."
+  "hata": "frame.evaluate: Target page, context or browser has been closed"
  },
  "hata": {
   "konsol": [],
@@ -234,12 +210,10 @@
   "ocak_667x375_kati_03_baskent.jpg",
   "ocak_667x375_kati_07_pve_sonuc.jpg"
  ],
+ "istisna": "frame.evaluate: Target page, context or browser has been closed\n    at ev (/home/user/korant-online-v51-team-b/tools/yapit/sandbox_test.js:37:26)\n    at kapat (/home/user/korant-online-v51-team-b/tools/yapit/sandbox_test.js:50:23)\n    at /home/user/korant-online-v51-team-b/tools/yapit/sandbox_test.js:127:13",
  "sunucu": {
-  "istek": 127,
-  "durum404": [],
-  "sorgu": 0,
-  "kok_disi": []
+  "hata": "fetch failed"
  },
- "sure_sn": 107.1,
- "gecti": true
+ "sure_sn": 123.7,
+ "gecti": false
 }

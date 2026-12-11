@@ -79,7 +79,7 @@ parti sayısını artırmak (yama kipinde eklenir; sürüm başına 511 dosya s�
 
 ## 4. Özellik durum tablosu
 
-Üç sınıf (kullanıcı kararı): **Tam çalışıyor** (20) · **Yerel kipte çalışıyor** (14) · **Artifact ortamında desteklenmiyor** (7). Oyun içinde: giriş ekranı ve Ayarlar → "Bu derleme hakkında" (aynı veri, TR/EN).
+Üç sınıf (kullanıcı kararı): **Tam çalışıyor** (20) · **Yerel kipte çalışıyor** (14) · **Yapıt ortamında desteklenmiyor** (7). Oyun içinde: giriş ekranı ve Ayarlar → "Bu derleme hakkında" (aynı veri, TR/EN).
 
 | Özellik | Durum | Not |
 |---|---|---|
@@ -115,21 +115,21 @@ parti sayısını artırmak (yama kipinde eklenir; sürüm başına 511 dosya s�
 | NPC sesleri ve SFX | Tam çalışıyor | Karşılama/veda replikleri (Türkçe), savaş ve arayüz sesleri. |
 | İngilizce | Tam çalışıyor | Dil seçimi Ayarlar'da; NPC replikleri yalnız Türkçe çalar (ana oyunla aynı). |
 | Kayıt kalıcılığı | Yerel kipte çalışıyor | Kayıt bu tarayıcının yerel deposundadır (yalnız bu izleyici, bu cihaz). Depo yoksa ya da hata verirse oyun yine açılır, kayıt yalnız bu oturumun belleğinde kalır. |
-| Kaydı dosya olarak dışa aktarma | Artifact ortamında desteklenmiyor | Sayfanın başlattığı indirme bu ortamda reddedilir; kurtarma kartı kaydı yalnız panoya kopyalamayı dener. |
-| Hesap girişi/kayıt, sunucu seçimi | Artifact ortamında desteklenmiyor | Yetkili sunucu (sunucu/) yapıta girmez; giriş ekranı sunucu yerine "Yerel kip" gösterir. |
-| Gerçek çok oyunculu (başka gerçek oyuncular) | Artifact ortamında desteklenmiyor | Başka ana makineye ağ isteği bu ortamda engellidir. |
-| Gerçek parayla ödeme | Artifact ortamında desteklenmiyor | Oyunun hiçbir derlemesinde gerçek ödeme yoktur; yapıtta da yok. |
-| Cihaz bildirimleri | Artifact ortamında desteklenmiyor | Gömülü çerçevede Notification API kullanılamaz; Bildirimler penceresi desteklenmediğini gösterir. |
-| Çevrimdışı kurulum (servis çalışanı, ana ekrana ekleme) | Artifact ortamında desteklenmiyor | Servis çalışanı bu ortamda reddedilir; yapıt derlemesi kaydı hiç denemez (sw.js yapıtta yok). |
+| Kaydı dosya olarak dışa aktarma | Yapıt ortamında desteklenmiyor | Sayfanın başlattığı indirme bu ortamda reddedilir; kurtarma kartı kaydı yalnız panoya kopyalamayı dener. |
+| Hesap girişi/kayıt, sunucu seçimi | Yapıt ortamında desteklenmiyor | Yetkili sunucu (sunucu/) yapıta girmez; giriş ekranı sunucu yerine "Yerel kip" gösterir. |
+| Gerçek çok oyunculu (başka gerçek oyuncular) | Yapıt ortamında desteklenmiyor | Başka ana makineye ağ isteği bu ortamda engellidir. |
+| Gerçek parayla ödeme | Yapıt ortamında desteklenmiyor | Oyunun hiçbir derlemesinde gerçek ödeme yoktur; yapıtta da yok. |
+| Cihaz bildirimleri | Yapıt ortamında desteklenmiyor | Gömülü çerçevede Notification API kullanılamaz; Bildirimler penceresi desteklenmediğini gösterir. |
+| Çevrimdışı kurulum (servis çalışanı, ana ekrana ekleme) | Yapıt ortamında desteklenmiyor | Servis çalışanı bu ortamda reddedilir; yapıt derlemesi kaydı hiç denemez (sw.js yapıtta yok). |
 | Tam ekran | Yerel kipte çalışıyor | Yalnız dokunuş/tıklamayla istenir; izleyici reddederse oyun kısa bir uyarı verir ve pencerede sürer. |
-| Mini Dizi videoları | Artifact ortamında desteklenmiyor | Video dosyaları ana yayında da yok (bilinçli eksik); pencere "yakında" der. |
+| Mini Dizi | Yapıt ortamında desteklenmiyor | Video dosyaları ana yayında da yok; bu sürümde Mini Dizi kapalıdır (giriş ve rozet gizli, ödül yolu kurallarda da kapalı). |
 | Sorun / Teknik Destek | Yerel kipte çalışıyor | Bildirim bu cihazdaki yerel dünyaya yazılır; kimseye ulaşmaz. |
 
 ### Pencere notları (yapıtta pencere başlığının altında, TR/EN)
 
 | Pencere (başlık öneki) | Not |
 |---|---|
-| Sohbet | Yerel kip: mesajın kimseye gitmez; buradaki adlar ve yanıtlar oyunun yapay oyuncularıdır. |
+| Sohbet | Yerel kip: mesajın yalnız bu cihazdaki yerel dünyaya yazılır, kimseye gitmez. |
 | Arkadaşlar | Yerel kip: arkadaşlar ve "çevrimiçi" işaretleri yapay oyunculardır, gerçek kişi değil. |
 | Sıralama, Şan Divanı | Yerel kip: bu cihazdaki yerel dünyanın sıralaması (sen ve yapay oyuncular). |
 | Canlı Meydan | Yerel kip: rakip yapay oyuncudur; bu savaş canlı eşleşme değildir. |
@@ -141,18 +141,18 @@ parti sayısını artırmak (yama kipinde eklenir; sürüm başına 511 dosya s�
 | Pazar, Karaborsa | Yerel kip: ilanlar yapay pazarın ve bu cihazındır; başka oyuncuya ulaşmaz. |
 | Posta | Yerel kip: posta bu cihazdaki yerel dünyadadır; gerçek kişilere gitmez. |
 | Premium, Yakut Al, Kervan | Yapıt derlemesi: gerçek parayla satın alma yoktur; yakutla alınanlar yerel kipte çalışır. |
-| Bildirimler | Artifact ortamında cihaz bildirimleri desteklenmiyor; oyun içi bildirimler çalışır. |
+| Bildirimler | Yapıt ortamında cihaz bildirimleri desteklenmiyor; oyun içi bildirimler çalışır. |
 | Sorun / Teknik Destek | Yerel kip: bildirimin bu cihaza yazılır, kimseye ulaşmaz. |
 
 ## 5. Yapıta dahil edilemeyenler
 
-- **sunucu/ (yetkili Node sunucusu, PostgreSQL, hesap/oturum, sunucu-otoriteli savaş)** — Artifact yalnız statik dosya sunar; başka ana makineye istek engelli. Yapıta hiçbir sunucu dosyası girmez.
+- **sunucu/ (yetkili Node sunucusu, PostgreSQL, hesap/oturum, sunucu-otoriteli savaş)** — Yapıt ortamı yalnız statik dosya sunar; başka ana makineye istek engelli. Yapıta hiçbir sunucu dosyası girmez.
 - **sw.js (servis çalışanı)** — Servis çalışanı ortamca reddedilir; yapıt derlemesi dosyayı ve kaydı çıkarır.
 - **kaynak.html ve paketlere girmiş ~190 kaynak modül/45 stil (tools/paket/durum.json kaynak_yalniz)** — Ana yayında da yok; yerlerine paketler (js/pk-*, css/pk-*) sunulur.
 - **oyun-son/_tasarim/ (tasarım araçları, arşiv)** — Çalışma zamanı kullanmaz; ana yayında da yok.
 - **masters/ (özgün ses master'ları)** — Çalışma zamanı yüklemez; oyun yayındaki ses dosyalarını kullanır (yapıtta MP3 olarak).
-- **Mini Dizi videoları (video/bolum-*.mp4)** — Depoda yok (ana yayında da bilinçli eksik başvuru).
-- **Gerçek ödeme, cihaz bildirimi, kayıt dosyası indirme, pano okuma** — Artifact ortamı reddeder (ödeme hiçbir derlemede yok).
+- **Mini Dizi videoları (video/bolum-*.mp4)** — Depoda yok; Mini Dizi bu sürümde kapalı (kırık vitrin sunulmaz).
+- **Gerçek ödeme, cihaz bildirimi, kayıt dosyası indirme, pano okuma** — Yapıt ortamı reddeder (ödeme hiçbir derlemede yok).
 
 ## 6. Artifact ile tam sunuculu oyun arasındaki teknik farklar
 
