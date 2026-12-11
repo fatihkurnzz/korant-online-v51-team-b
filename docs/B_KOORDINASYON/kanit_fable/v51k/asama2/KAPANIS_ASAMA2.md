@@ -46,3 +46,5 @@ Gezgin sayfa içi alt düğmeleri, açılır kutuları ve savaş içi durumları
 | Elentha 880×406 (`s880.txt`, `ebcfe3d` paketi) | 168 | 0 | 0 | yalnız Takvim 28 gün ızgarası (kaydırılır) |
 
 Düzeltilen: kısa ekranda Karakter → eşya kartının dört eylem düğmesi tek satıra alındı (`ebcfe3d`). Kalan işaretler kaydırılabilir listelerin kısmen görünen satırlarıdır. Bu tarama puanlama veya bağımsız kabul değildir; savaş içi durumlar kapsam dışında kaldı.
+
+Yetenek sekmesi alt şeridi (savaş düzeni yuvaları) `50e43d9` ile düzeltildi; iki halkta 880×406 ve 667×375 hedefli çekim: JS hatası 0, taşma 0. Yapıt `50e43d9` üzerinden yeniden üretildi, tarayıcı doğrulaması 7/7, canlı sürüm `1796964634-6df3` (476 dosya). `independent_acceptance` ve `p8_ready` false kalır.

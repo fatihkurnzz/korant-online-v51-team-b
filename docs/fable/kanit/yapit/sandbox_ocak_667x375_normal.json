@@ -18,7 +18,7 @@
      "bellek": false
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · ee92c7c · SHA-256 f2354615d3db · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 93 · 50e43d9 · SHA-256 4d0433ce645d · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -34,7 +34,7 @@
      "bellek": false
     }
    },
-   "kayit": 31215
+   "kayit": 30144
   },
   "sw": 0
  },
@@ -94,7 +94,7 @@
     "Yerel kipte çalışıyor",
     "Yapıt ortamında desteklenmiyor"
    ],
-   "manifest": "f94dabdbd1fd8a7bf19515ff3726e09ad9ed3384380cda236f832adecab560d8 · 476 dosya · 140.4 MiB",
+   "manifest": "223e5d39ed7ce2a12371287ea66feba4483e4b2ceee5aae5c6962119b9509c99 · 476 dosya · 140.4 MiB",
    "depo": "kalici"
   }
  },
@@ -102,7 +102,7 @@
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 12,
+   "sure_sn": 12.1,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -125,7 +125,7 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 57.8,
+   "sure_sn": 12,
    "zafer": false,
    "once": {
     "lvl": 15,
@@ -177,7 +177,7 @@
    "media": [
     {
      "src": "audio/v51/muzik/m05_pve_farm.mp3",
-     "t": 3.47,
+     "t": 3.38,
      "paused": false
     }
    ],
@@ -194,12 +194,12 @@
     "swing.sword",
     "hit.sword",
     "mob.death",
+    "bt.crit",
     "bt.wave",
     "bt.special",
     "mob.attack",
     "hit.dagger",
     "hero.hit",
-    "bt.crit",
     "ui.ach",
     "bt.victory"
    ],
@@ -212,7 +212,7 @@
   "dil": "en",
   "htmlLang": "en",
   "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · ee92c7c · SHA-256 f2354615d3db · Artifact buildAbout this build",
+  "satir": "Korant Online V51 · motor 93 · 50e43d9 · SHA-256 4d0433ce645d · Artifact buildAbout this build",
   "sekme": [
    "",
    "Graphics",
@@ -235,11 +235,11 @@
   "ocak_667x375_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 127,
+  "istek": 130,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 130.5,
+ "sure_sn": 86.4,
  "gecti": true
 }
