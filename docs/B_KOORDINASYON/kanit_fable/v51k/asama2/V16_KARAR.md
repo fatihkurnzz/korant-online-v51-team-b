@@ -65,3 +65,21 @@ Savaş öncesi ekranı, Hızlı Av hedefi olmayan oyuncuda (ör. yeni karakter) 
 istemci `undefined` veriyor, katı karşılaştırma her çizimde zorla `quick.info` + yeniden çizim başlatıyordu. İşlemci kilitleniyor,
 bellek büyüyordu. `js/ui-kesif.js` içinde boş değerler eşitlendi ve uyumsuzlukta en sık 2,5 sn'de bir sorulur (commit `8896215`).
 Kural/denge değişmedi; `test/birim/kesif_hizliav.mjs` 158 denetim geçti.
+
+## 11 px yazı / 44 px dokunma / taşma düzeltmeleri (Aşama II, V16 sonrası)
+
+Kaynak: `tools/p35/b3_cek.js` DOM denetimi (iki halk, 880×406 ve 667×375, 55 ekran).
+
+| Bulgu | Önce | Düzeltme |
+|---|---|---|
+| Ana ekran bina etiketleri (`.s2n`, `.s2lk`) | 880'de 9,96–10,83 px; 667'de 7,9–10,4 px | `css/v51-hud11.css`: `max(11px, …)` tabanı |
+| PVE Bölgeler `.sf-tur`, kademe `b`/`small` | 9,5 / 10,5 / 10 px | 11 px |
+| Zindan/VS `.gnm-bas` (dar) | 10,5 px | 11 px |
+| Pazar `.rar`, Baskın ödül satırı, Örs `small` | 10 px | 11 px |
+| Kristal Nöbeti `small`, `p`, düğme | 10–10,5 px | 11 px |
+| Yetenek ağacı `em`, kilit satırı (dar) | 10,5 px | 11 px (`css/b3-g4.css`) |
+| Menü alt düğmeleri (Ayarlar, Tam Ekran, Karakter Değiştir) | 880'de 5 px, 667'de 22 px ekran dışına taşıyordu | ızgara kutu içinde kayar, alt düğmeler hep görünür |
+| Kristal Nöbeti sürerken | V16 başlık süsü "NÖBET SÜRÜYOR" yazısını örtüyordu; orta sütun sayfayı 17 px aşıyordu; dar ekranda sandık başlıkları kırpılıyordu | süs yalnız beklemede; sayaç 28 px; dar ekranda sandık simgesi yok |
+| İksirci `ik-git` 116×22 | denetim öğenin kendisini ölçer | dokunma alanı zaten `::after` ile 44 px+ (değişmedi) |
+
+`independent_acceptance=false`, `p8_ready=false`.

@@ -27,7 +27,7 @@ html.v16.p23 .p23-seal:has(> img[data-r]) > i { display: none; }
 /* ---- Savaş Öncesi VS (P35-087/088): halk taraf paneli (V16-21/22), düşman paneli (V16-23), ganimet barı (V16-24) ----
    Öncelik: eski VS kuralları [data-faction]×11 ile yazıldığı için :not(#_) ile kimlik düzeyi yükseltilir. */
 html.v16-kit:not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vside { border-color: transparent !important; box-shadow: none !important; overflow: visible !important; }
-html.v16-kit:not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vside::after { content: '' !important; display: block !important; position: absolute !important; inset: -15px -7px -7px !important; z-index: 6 !important; pointer-events: none; border: 0 solid transparent !important; background: none !important; opacity: 1 !important; filter: none !important;
+html.v16-kit:not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vside::after { content: '' !important; display: block !important; position: absolute !important; inset: -19px -7px -7px !important; z-index: 6 !important; pointer-events: none; border: 0 solid transparent !important; background: none !important; opacity: 1 !important; filter: none !important;
   border-image: var(--v16-vs-dusman-paneli) 78 54 60 54 / 25px 18px 20px 18px / 0 stretch !important; }
 html.v16-kit:not(#_):not(#_) #win[data-scr="vs"] #page .vs2 > .vside.a::after { border-image-source: var(--v16-vs-taraf-paneli) !important; }
 html.v16-kit:not(#_):not(#_) #win[data-scr="vs"] #page .vs2-gnm { border: 0 solid transparent !important; border-radius: 0 !important; box-shadow: none !important; background: none !important;
@@ -99,3 +99,24 @@ html.v16:not(#_) #win[data-scr="bildirim"] .pa-nic:is(.a16-kesif, .a16-etkinlik)
 
 /* ---- Zafer Anıtı (EK 441): Son Galip başlığında tarafsız altın defne arması (V16-50; eski güneş motifli sancak yerine) ---- */
 html.v16 #p28bina .kz-sol > img.kz-bayrak { content: var(--v16-zafer-aniti-rozet); object-fit: contain; }
+
+/* ===== 11 px yazı tabanı (Aşama II): ölçümde 11 px altında kalan metinler ===== */
+html:not(#_):not(#_):not(#_) :is(#win, #modal) :is(
+  .sf-d .sf-tur, .gnm-serit > .gnm-bas, .pz-srar > .rar, .bk-od .bk-rb > span, .ors-med > small,
+  .nb-st > small, .nb-ch > div > small, .nb-hd > p, .nb-st .mbtns > .btn,
+  .yt-map > .yt-n > em, .pv-tiers > button > small, .pv-tiers > button > b
+) { font-size: 11px !important; }
+
+/* Kristal Nöbeti sürerken: süs "NÖBET SÜRÜYOR" yazısını örtmesin; orta sütun sayfa boyuna sığsın */
+html.v16-kit:not(#_):not(#_) #win .nb .nb-st.run::before { display: none !important; }
+html:not(#_):not(#_):not(#_) #win .nb .nb-st.run > b { font-size: 28px !important; line-height: 1 !important; }
+html:not(#_):not(#_):not(#_) #win .nb .nb-st.run > .nb-bar { margin-top: 0 !important; margin-bottom: 0 !important; }
+html:not(#_):not(#_):not(#_) #win .nb .nb-st.run > p { margin-top: 0 !important; margin-bottom: 0 !important; }
+html.narrow:not(#_):not(#_):not(#_) #win .nb .nb-ch > :is(.blue, .green) > b { letter-spacing: 0 !important; white-space: nowrap !important; }
+html.narrow.v16:not(#_):not(#_):not(#_):not(#_) #win .nb .nb-ch > :is(.blue, .green) > b::before { display: none !important; }
+
+/* Menü: 6 satır + alt düğmeler kutuya sığmıyordu (alt düğmeler ekran dışına taşıyordu) → ızgara kutu içinde kayar, alt düğmeler hep görünür */
+html.p23:not(#_):not(#_):not(#_) #modal .box.p23m { display: flex !important; flex-direction: column !important; }
+html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-hd, html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-ft { flex: none !important; }
+html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-grid { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none; align-content: start !important; grid-auto-rows: 44px !important; }
+html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-grid::-webkit-scrollbar { display: none; }
