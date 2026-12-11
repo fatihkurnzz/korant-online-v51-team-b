@@ -120,3 +120,27 @@ html.p23:not(#_):not(#_):not(#_) #modal .box.p23m { display: flex !important; fl
 html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-hd, html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-ft { flex: none !important; }
 html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-grid { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none; align-content: start !important; grid-auto-rows: 44px !important; }
 html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-grid::-webkit-scrollbar { display: none; }
+
+/* Büyük Örs: orta panel 204 px; içerik 226 px ve 271 px'ti → malzeme adları ve alt düğmeler kırpılıyordu */
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-top { grid-template-columns: 58px minmax(0, 1fr) 58px !important; gap: 2px 6px !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-top > :is(.ors-tgt, .ors-prv) { width: 58px !important; height: 58px !important; padding: 2px !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-top > .ors-grid { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; gap: 23px !important; padding: 0 0 12px 10px !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-line { margin-top: 1px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-cost { padding: 0 !important; row-gap: 0 !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-btns .btn { min-width: 0 !important; padding-left: 3px !important; padding-right: 3px !important; letter-spacing: 0 !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-btns > .btn { flex: 0 0 66px !important; width: 66px !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-btns > .ors-pair { flex: 1 1 0 !important; min-width: 0 !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-btns > .ors-pair > .btn { flex: 1 1 0 !important; min-width: 0 !important; font-size: 11px !important; }
+html:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-btns .btn { padding-left: 1px !important; padding-right: 1px !important; border-left-width: 6px !important; border-right-width: 6px !important; }
+html:not(#_):not(#_):not(#_) #win:has(.ors-wrap) > .frame #page { padding-top: 4px !important; padding-bottom: 4px !important; }
+html.narrow:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-top > :is(.ors-tgt, .ors-prv) { width: 52px !important; height: 52px !important; padding: 0 !important; }
+html.narrow:not(#_):not(#_):not(#_) #win .anvil.ors > .ors-top { grid-template-columns: 52px minmax(0, 1fr) 52px !important; }
+/* Örs'ün öbür sekmeleri (Su Ver, Taş Üret, Bakım): ortalanmış başlık kaynak sayaçlarını örtüyordu → başlık solda, sayaçlar sağda iki satır */
+html:not(#_):not(#_):not(#_) #win[data-icm="ors"]:not(:has(.ors-wrap)) .frame > header h2 { left: 30px !important; transform: none !important; }
+html:not(#_):not(#_):not(#_) #win[data-icm="ors"]:not(:has(.ors-wrap)) .frame > header .wres { margin-left: 205px !important; flex: 1 1 0 !important; flex-wrap: wrap !important; justify-content: flex-end !important; align-content: center !important; align-self: center !important; height: 44px !important; row-gap: 2px !important; column-gap: 3px !important; }
+html:not(#_):not(#_):not(#_) #win[data-icm="ors"]:not(:has(.ors-wrap)) .frame > header .wres > :is(.wx, .wg, span) { height: 20px !important; min-height: 0 !important; padding: 0 5px 0 3px !important; gap: 2px !important; line-height: 20px !important; font-size: 11px !important; }
+html.p23:not(#_):not(#_):not(#_) #modal .box.p23m > .p23m-grid { -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); padding-bottom: 14px !important; }
+
+/* Premium: fayda listesi uzayınca düğmenin altına giriyordu → liste düğmenin üstünde kalır ve kendi içinde kayar */
+html:not(#_):not(#_):not(#_) #win .tiers > .tier > ul { margin-bottom: 0 !important; height: 100% !important; max-height: 100% !important; box-sizing: border-box !important; min-height: 0 !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent); padding-bottom: 10px !important; }
+html:not(#_):not(#_):not(#_) #win .tiers > .tier > ul::-webkit-scrollbar { display: none; }

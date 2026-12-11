@@ -967,14 +967,14 @@ html.v15[data-faction] #win .ors-wrap .up2-mat > .ri.ri-stone3 { --g1-mi: var(--
 html.v15[data-faction] #win .ors-wrap .up2-mat > .ri:is(.ri-charm, .ri-stone, .ri-stone0, .ri-stone1, .ri-stone2, .ri-stone3) > * { opacity: 0 !important; }
 html.v15[data-faction] #win .ors-wrap .up2-mat > .ri:is(.ri-charm, .ri-stone, .ri-stone0, .ri-stone1, .ri-stone2, .ri-stone3) { background-size: 84% 84%; }
 /* "%35 Başarı" rozetinde "Başarı" daire kenarına değmesin (T5) */
-html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-med small { font-size: 10px !important; letter-spacing: 0 !important; }
+html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-med small { font-size: 11px !important; letter-spacing: 0 !important; }
 
 /* V15.4 PAZAR: Kragmir başlığındaki pazar tezgâhı simgesi kızıl tonda (T5 halk kusuru; mavi tente) */
 html[data-faction="ocak"][data-faction][data-faction] #win:has(.pz-filters) .frame > header h2 :is(.pz-por, .kp-hi) { filter: sepia(1) saturate(2.4) hue-rotate(-22deg) brightness(.92); }
 /* Pazar süzgeç satırı (T5): açılır menü yazısı oka değmesin; yer arama kutusundan alınır */
 html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-sel { padding-right: 18px !important; }
 @media (max-width: 760px), (max-height: 390px) {
-  html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-sel { font-size: 10.5px !important; letter-spacing: 0 !important; padding-right: 17px !important; }
+  html[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-sel { font-size: 11px !important; letter-spacing: 0 !important; padding-right: 17px !important; }
 }
 
 /* V15.5 TÜCCAR HALVOR: malzeme rafında boyalı V15 ödül simgeleri (Örs Tozu Kesesi, Kaba Bileği Taşı; riBuyuk) */
@@ -1041,7 +1041,7 @@ html.fxui.p35.gfx-low[data-faction][data-faction][data-faction] #win .ors-wrap .
 html[data-faction][data-faction][data-faction][data-faction] #win:has(.tc-iki) .frame > header h2 { left: calc(50% - 40px) !important; }
 html.lang-en[data-faction][data-faction][data-faction][data-faction] #win:has(.tc-iki) .frame > header h2 { left: calc(50% - 64px) !important; font-size: 15px !important; }
 /* Örs EN: uzun malzeme adları ("Tempering Ember") yan yana çakışmasın: dar sütun, gerekirse iki satır */
-html.lang-en.p35[data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { white-space: normal !important; width: 68px; text-align: center; font-size: 10px !important; line-height: 1 !important; letter-spacing: 0 !important; margin-top: 0 !important; }
+html.lang-en.p35[data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { white-space: normal !important; width: 68px; text-align: center; font-size: 11px !important; line-height: 1 !important; letter-spacing: 0 !important; margin-top: 0 !important; }
 html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input { padding: 0 5px !important; font-size: 12px !important; }
 html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input::placeholder { font-size: 11.5px; letter-spacing: 0; }
 @media (min-width: 761px) and (min-height: 391px) { html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-sub > button { letter-spacing: .01em !important; padding-left: 6px !important; padding-right: 6px !important; } }
@@ -1105,11 +1105,11 @@ html.p35[data-faction][data-faction][data-faction][data-faction] #win .ors-wrap 
 html.p35[data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ivpick.ors-r > .ivg > .ivc { scroll-snap-align: start; }
 html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-grid { gap: 38px !important; }
 html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { font-size: 11.5px !important; font-weight: 700; line-height: 1.15 !important; margin-top: 1px !important; padding: 0 5px; border-radius: 3px; background: rgba(6, 8, 14, .62); }
-html.lang-en.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { white-space: nowrap !important; width: auto !important; font-size: 10.5px !important; line-height: 1.2 !important; }
+html.lang-en.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { white-space: nowrap !important; width: auto !important; font-size: 11px !important; line-height: 1.2 !important; }
 @media (max-width: 760px), (max-height: 390px) {
   html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-grid { gap: 34px !important; }
   html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { font-size: 11.5px !important; }
-  html.lang-en.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { font-size: 10px !important; padding: 0 3px; }
+  html.lang-en.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win .ors-wrap .ors-c.up2-mat .ors-ml { font-size: 11px !important; padding: 0 3px; }
 }
 
 /* T8.5 TÜCCAR HALVOR: "Al" düğmesi geniş, portre ve söz büyük, alt not okunur */
@@ -1198,7 +1198,7 @@ html[data-faction][data-faction][data-faction][data-faction][data-faction] #win 
 html.v13[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { color: #efe4c8 !important; opacity: 1 !important; filter: none !important; text-shadow: 0 1px 2px #000, 0 0 4px #000 !important; }
 @media (max-width: 760px), (max-height: 390px) {
   html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input { padding: 0 3px !important; }
-  html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input::placeholder { font-size: 10.5px !important; letter-spacing: -.01em; }
+  html.lang-en[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .pz-filters:has(~ .pz-tablo) > .pz-find input::placeholder { font-size: 11px !important; letter-spacing: -.01em; }
 }
 html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win:is([data-scr="canta"], :has(.tc-iki), :has(.pz-filters)) :is(.sub.ivf, .pz-sub) > button.on, html[data-faction="ocak"][data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win:is([data-scr="canta"], :has(.tc-iki), :has(.pz-filters)) :is(.sub.ivf, .pz-sub) > button.on :is(span, b, small) { color: #fff1dc !important; -webkit-text-fill-color: #fff1dc !important; text-shadow: 0 1px 2px #000 !important; }
 /* Premium EN: "PLATINUM" + taç kart iç genişliğine sığsın */
@@ -1239,7 +1239,7 @@ html.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #
 }
 /* 10-2. ÇANTA: eşya resmi yuvanın ~%85'i (önce ~%70; yuvalar boş görünüyordu) */
 html.v15[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivg .ivc .ico.it .ig > img { transform: scale(1.18); }
-html.lang-en.narrow.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivf button { font-size: 10.5px !important; }
+html.lang-en.narrow.p35[data-faction][data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivf button { font-size: 11px !important; }
 /* 10-3. YAKUT AL: devre dışı "Yakında" düğmesi (kit devre dışı kaplaması iki gri çubuk gibi okunuyordu) → koyu taş plaka, ince altın kenar,
    ortada "Yakında" yazısı; tıklanamaz görünümü korunur (imleç, düşük doygunluk) */
 html[data-faction][data-faction][data-faction][data-faction] #win#win#win #page .ypack .btn.ybuy:disabled { border: 1px solid #b89a5e88 !important; border-image: none !important; border-radius: 4px !important; background: linear-gradient(180deg, #2b2a2c, #18171a 60%, #121114) !important; box-shadow: inset 0 1px 0 #ffffff14, inset 0 0 0 1px #000a, 0 2px 4px #0008 !important; color: #d9c9a2 !important; text-shadow: 0 1px 2px #000 !important; letter-spacing: .14em !important; opacity: 1 !important; filter: none !important; cursor: not-allowed; }

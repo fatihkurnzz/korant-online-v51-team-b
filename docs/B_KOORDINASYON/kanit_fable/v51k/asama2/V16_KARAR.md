@@ -83,3 +83,17 @@ Kaynak: `tools/p35/b3_cek.js` DOM denetimi (iki halk, 880×406 ve 667×375, 55 e
 | İksirci `ik-git` 116×22 | denetim öğenin kendisini ölçer | dokunma alanı zaten `::after` ile 44 px+ (değişmedi) |
 
 `independent_acceptance=false`, `p8_ready=false`.
+
+### Ek düzeltmeler (referans karşılaştırma turu, 55 ekran × iki halk)
+
+| Ekran | Kusur | Düzeltme |
+|---|---|---|
+| Büyük Örs · Güçlendir | Orta panel içeriği 226×271 px, panel 204×253 px: malzeme adları ve Onayla/İptal/Önizleme kırpılıyordu | sütunlar, aralıklar ve düğme genişlikleri panele göre; 880 ve 667'de tam görünür |
+| Büyük Örs · Su Ver / Taş Üret / Bakım | Ortalanmış başlık kaynak sayaçlarını örtüyordu | başlık solda, sayaçlar sağda iki satır (Güçlendir sekmesiyle aynı) |
+| Premium | Uzayan fayda listesi AL/YAKINDA düğmesinin altına giriyordu | liste kendi satırında kalır ve kayar |
+| Menü | Yarım görünen son satır | kaydırma soldurması |
+| Kristal Nöbeti · boss anı | 10,5 px şerit | 11 px |
+| Yeni katmanlar (`b3-*.css`, `v51-kesif.css`) | 43 yazı bildirimi 9–10,5 px | 11 px |
+
+Son tam çekim (paketli sürüm, iki halk, 880×406 + 667×375, 55 ekran): JS hatası 0, 11 px altı yazı 0, taşma 0, kırık resim 0.
+Çekim dışı durumlar (333 ek durum) bu turda tek tek görülmedi; 90/100 puanlaması bağımsız P8 işidir.

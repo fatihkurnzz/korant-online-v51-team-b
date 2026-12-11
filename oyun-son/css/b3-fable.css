@@ -145,7 +145,7 @@ html[data-faction][data-faction][data-faction][data-faction] #modal#modal .box:n
 
 /* B3 T7 (ortak): Yakut Al 667, EN — "COMING SOON" (Cinzel, harf aralığı .12em) devre dışı düğme dokusunun 16 px yan kenarları arasında
    kesiliyordu ("OMING SOO") → EN dar ekranda harf aralığı 0, 10.5 px, düğme %78 → %90 genişlik (yükseklik/doku aynı) */
-html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { letter-spacing: 0 !important; font-size: 10.5px !important; width: 90% !important; }
+html.lang-en.narrow[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .ypacks.yp27 > .ypack.yp27c > .ybuy:disabled { letter-spacing: 0 !important; font-size: 11px !important; width: 90% !important; }
 
 /* ===================== B3 Tur 11 (ortak) ===================== */
 /* T11-A. Kaydırma ipucu (§6) her grafik kademesinde: sekmeli pencerelerde (Duyurular, Bildirimler; .win.kp-tabbed) ve "düşük grafik"te

@@ -1129,7 +1129,7 @@ html[data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-bar >
 #olz#olz.vz #olzr > .vz-look > .vz-row { height: 48px !important; grid-template-rows: 15px 17px 13px; padding-top: 1px; }
 #olz#olz.vz .vz-row > b { font-size: 13.5px; line-height: 17px; }
 #olz#olz.vz .vz-row .vz-pill { width: 52px; height: 12px; }
-html.narrow #olz#olz.vz .vz-ban > small.vz-bl { font-size: 10.5px !important; letter-spacing: -.1px; padding: 1px 2px !important; }
+html.narrow #olz#olz.vz .vz-ban > small.vz-bl { font-size: 11px !important; letter-spacing: -.1px; padding: 1px 2px !important; }
 html.narrow #olz#olz.vz #olzr > .vz-look > .vz-row { height: 47px !important; grid-template-rows: 15px 17px 13px; padding-top: 0; }
 html.narrow #olz#olz.vz .vz-row > b { font-size: 12px; letter-spacing: -.1px; }
 /* 8T-6. BİLDİRİMLER: liste pencerenin altına kadar uzar (alttaki boş bant kalkar); satır iç boşluğu açılır (başlık üst kenara yapışmaz),
@@ -1449,7 +1449,7 @@ html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-facti
 html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > small { margin-left: auto !important; padding-left: 3px !important; flex: none !important; }
 html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > b { min-width: 0 !important; }
 html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > b { font-size: 11px !important; letter-spacing: .02em !important; }
-html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > small { font-size: 10.5px !important; }
+html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > small { font-size: 11px !important; }
 html.narrow.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] > .yt-th > .yt-ti { margin-right: 0 !important; }
 /* ikonlar belirgin aydınlık */
 html.v15-halk[data-faction][data-faction][data-faction][data-faction][data-faction] #win#win#win#win[data-scr="karakter"] .yt-tree[data-v] .yt-n > .yt-ic { filter: brightness(1.42) contrast(1.16) saturate(1.2) !important; }
