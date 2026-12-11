@@ -48,3 +48,11 @@ Gezgin sayfa içi alt düğmeleri, açılır kutuları ve savaş içi durumları
 Düzeltilen: kısa ekranda Karakter → eşya kartının dört eylem düğmesi tek satıra alındı (`ebcfe3d`). Kalan işaretler kaydırılabilir listelerin kısmen görünen satırlarıdır. Bu tarama puanlama veya bağımsız kabul değildir; savaş içi durumlar kapsam dışında kaldı.
 
 Yetenek sekmesi alt şeridi (savaş düzeni yuvaları) `50e43d9` ile düzeltildi; iki halkta 880×406 ve 667×375 hedefli çekim: JS hatası 0, taşma 0. Yapıt `50e43d9` üzerinden yeniden üretildi, tarayıcı doğrulaması 7/7, canlı sürüm `1796964634-6df3` (476 dosya). `independent_acceptance` ve `p8_ready` false kalır.
+
+## Ek — savaş içi durum gezgini (11.12.2026)
+
+`savas_gezgini/gez3.js`: Aşama 1-1'e girer; Savaş Öncesi, bekleme, can/mana iksiri seçimi, temel saldırı, hız (2 durum), Oto İksir (2 durum), çekilme sorusu, Otomatik, sonuç (Zafer) ve Savaş dökümü durumlarında bütün görünür öğelerde 11 px yazı, 44 px düğme ve görünüm dışı düğme denetimi yapar.
+
+Dört koşu (Elentha ve Kragmir, 667×375 ve 880×406; `50e43d9` paketi): her birinde 13 durum, JS hatası 0, 11 px altı yazı 0, 44 px altı düğme 0. Tek işaret Savaş dökümü penceresinin kaydırılan içeriğinin sonundaki düğmedir (pencere kaydırılır, üstte kapatma düğmesi görünür). Elentha 667×375'te çekilme sorusu, iksir, Otomatik (dalga 2) ve sonuç kareleri gözle görüldü.
+
+Kapsam dışı kalanlar: yetenekli/çok birimli savaşlar, boss evreleri, yenilgi sonucu, Meydan/Nöbet/Kule savaşları.
