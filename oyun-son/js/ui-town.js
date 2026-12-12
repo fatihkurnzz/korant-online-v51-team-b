@@ -6,7 +6,7 @@ import { S, now, devUI, LOCAL, act } from './api.js';
 import { soz } from './npc-soz.js';
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
 import { MERCHANT_SVG } from './ui-ogretici.js';
-import { npcBas } from './sahne.js';
+import { npcBas, kisiUrl } from './sahne.js';
 import { TUT_STEPS } from '../shared/meta.js';
 import { merchantShelves, NPC, NPC_DAILY, npcLeft, POT_PACKS, npcPots, npcScrolls } from '../shared/npc.js';
 import { POT } from '../shared/mana.js';
@@ -134,7 +134,8 @@ const shopSellable = () => { const eq = equippedIds(S), K = SHOP_KINDS[TV.shop];
 const shopOf = () => SHOPS[TV.shop] || SHOPS.halvor;
 // P27 3.4: pz-tt-<dükkân> sınıfı; Halvor başlık simgesi p27-magaza.css'te saydam icon_tuccar.webp ile değişir
 const shopTitle = k => { const c = SHOPS[k]; return `<span class="pz-tt pz-tt-${k}"><span class="pz-por">${MERCHANT_SVG}</span><span>${c.title}</span></span>`; };
-const shopFace = c => { const u = c.face.startsWith('npc_') ? p24ImgSync(c.face) : ''; return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : npcBas(c.face, TC_SVG); };
+const shopFace = c => { const r4 = c.face.startsWith('npc_') && kisiUrl('npc:' + c.face + '-yuz'); if (r4) return `<img class="npc-yuz r4n" src="${r4}" alt="" draggable="false">`; // REV04 satıcı büstü (saydam; zemin CSS)
+  const u = c.face.startsWith('npc_') ? p24ImgSync(c.face) : ''; return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : npcBas(c.face, TC_SVG); };
 // Tüccar tezgâhı (özgün çizim): iki renkli çizgili tente, tezgâh arkasında sarıklı tüccar, terazi, kılıç ve kalkan
 const TC_SVG = '<svg viewBox="0 0 120 66" aria-hidden="true"><rect width="120" height="66" fill="#2a1d10"/><rect y="44" width="120" height="22" fill="#5a3a1c"/>'
   + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 15} 4h15l-2 14h-11z" fill="${i % 2 ? '#2f62b8' : '#c2321e'}"/>`).join('')

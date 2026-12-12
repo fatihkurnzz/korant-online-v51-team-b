@@ -22,17 +22,17 @@ function geriAl(neden) {
   for (const u of URLS.values()) { try { URL.revokeObjectURL(u); } catch { /* yok */ } }
   URLS.clear(); hazir.clear(); root.classList.remove('r4');
   for (const p of Object.keys(R4.p)) root.classList.remove('r4-' + p);
-  try { console.error('[REV04] geri alındı:', neden); } catch { /* konsol yok */ }
+  try { console.error('[REV04] rollback:', neden); } catch { /* konsol yok */ }
   olay('dd-r4-geri', { neden });
 }
 async function dogrula(p, b) {
   const d = R4.p[p];
-  if (b.byteLength !== d.n) throw new Error(`boy ${b.byteLength} ≠ ${d.n}`);
-  if (globalThis.crypto?.subtle) { const h = hex(await crypto.subtle.digest('SHA-256', b)); if (h !== d.h) throw new Error('karma uyuşmuyor'); }
+  if (b.byteLength !== d.n) throw new Error(`len ${b.byteLength} != ${d.n}`);
+  if (globalThis.crypto?.subtle) { const h = hex(await crypto.subtle.digest('SHA-256', b)); if (h !== d.h) throw new Error('sha256'); }
   const u8 = new Uint8Array(b);
   for (const [k, o, n] of d.v) {
-    if (!(o >= 0 && n > 12 && o + n <= u8.length)) throw new Error('geçersiz aralık: ' + k);
-    if (!(u8[o] === 0x52 && u8[o + 1] === 0x49 && u8[o + 2] === 0x46 && u8[o + 3] === 0x46 && u8[o + 8] === 0x57 && u8[o + 9] === 0x45 && u8[o + 10] === 0x42 && u8[o + 11] === 0x50)) throw new Error('WebP imzası yok: ' + k);
+    if (!(o >= 0 && n > 12 && o + n <= u8.length)) throw new Error('range: ' + k);
+    if (!(u8[o] === 0x52 && u8[o + 1] === 0x49 && u8[o + 2] === 0x46 && u8[o + 3] === 0x46 && u8[o + 8] === 0x57 && u8[o + 9] === 0x45 && u8[o + 10] === 0x42 && u8[o + 11] === 0x50)) throw new Error('webp: ' + k);
   }
 }
 /** Paketi indirir, doğrular, parçalarını Blob adresine çevirir. true: hazır; false: kapalı/yok/geri alındı. */

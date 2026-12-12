@@ -14,5 +14,77 @@
  {
   "oyun_kimligi": "ocak.warrior.f",
   "neden": "Savaşçı kılıç+kalkan kuralı: teslim çift elli silahlı + alfa bozuk → tam boy ve büst eski grafikte"
+ },
+ {
+  "oyun_kimligi": "edran",
+  "neden": "kimlik kopuk (genç kral → yaşlı, sivri kulaklı kral)"
+ },
+ {
+  "oyun_kimligi": "volgar",
+  "neden": "kimlik kopuk (taçlı yaşlı kral → boynuzlu başbuğ)"
+ },
+ {
+  "oyun_kimligi": "maelis",
+  "neden": "rol/kimlik uyumsuz (iksirci → yaşlı kâtip)"
+ },
+ {
+  "oyun_kimligi": "corin",
+  "neden": "opak beyaz blok + sivri kulak (Elentha insan)"
+ },
+ {
+  "oyun_kimligi": "nessa",
+  "neden": "kimlik uyumsuz (küçük kız → yetişkin)"
+ },
+ {
+  "oyun_kimligi": "bran",
+  "neden": "kimlik uyumsuz (erkek çocuk → yaşlı asker)"
+ },
+ {
+  "oyun_kimligi": "lira",
+  "neden": "kimlik kayması (izci prenses → rahibe)"
+ },
+ {
+  "oyun_kimligi": "thrak",
+  "neden": "kimlik kayması (hafif izci → ağır zırhlı muhafız)"
+ },
+ {
+  "oyun_kimligi": "(yeni) iksirci — oyunda kimlik: maelis adayı / npc-iksirci-kragmir DEĞİL",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) hancı Elentha — mevcut: img/p28/han_hanci.webp, V15 han-hanci@sancak",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) hancı Kragmir — mevcut: V15 han-hanci@ocak",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) madenci Elentha — Maden ekranı",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) madenci Kragmir — Maden ekranı",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) ahır ustası Kragmir — Ahır",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) demirci / Örs ustası (ortak)",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "(yeni) karaborsa kaçakçısı (ortak)",
+  "neden": "kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı"
+ },
+ {
+  "oyun_kimligi": "boran",
+  "neden": "rozet buz, yol yıldırım (UYUMSUZ)"
+ },
+ {
+  "oyun_kimligi": "alaz",
+  "neden": "rozette alev + şimşek: şimşek öbür Büyücü yolunun (Boran) elementi; Boran eski kaldığından çift tutarlılığı için eski"
  }
 ]

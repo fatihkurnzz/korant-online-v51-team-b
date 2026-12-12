@@ -9,7 +9,8 @@ import { play as fxPlay } from './fx.js';
 import { EVENT_FX } from './fx-table.js';
 import { charLookFor } from './gorunus.js';
 
-import { B2D, YARATIK, halkAd, paket, HAZIR, p23Portre, t3Mi } from './yaratik2d.js';
+import { B2D, YARATIK, halkAd, paket, HAZIR, p23Portre, t3Mi, r4Mob, r4Olcu } from './yaratik2d.js';
+import { r4Url } from './rev04.js';
 import { ZEMIN, zeminTon } from './savas-arka.js'; // P31-G3: sahne tonu ve temas gölgesi koyuluğu
 export { B2D };
 
@@ -21,14 +22,33 @@ const DOKU = new Map();
 // Düşman çerçevesi için yaratık/boss portresi (base64 WebP) ya da null; paket henüz inmediyse indirmeye başlar
 export function portre(u) { const s = cozum(u); if (!s || s.hero) return null; const p23 = u.mob && p23Portre(u.mob); if (p23) return p23; const P = HAZIR[s.ad]; if (!P) { paket(s.ad); return null; } return P[s.anahtar]?.portre || null; }
 const yukleyici = new THREE.TextureLoader();
-function doku(ad, anahtar, poz, b64) {
+function doku(ad, anahtar, poz, b64, adres = false) { // adres: b64 yerine hazır adres (REV04 Blob adresi)
   const k = `${ad}/${anahtar}/${poz}`;
   let t = DOKU.get(k);
-  if (!t) { t = yukleyici.load('data:image/webp;base64,' + b64); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; DOKU.set(k, t); }
+  if (!t) { t = yukleyici.load(adres ? b64 : 'data:image/webp;base64,' + b64); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; DOKU.set(k, t); }
   return t;
 }
 // Savaş açılmadan önce paketleri ısıt (açılış kartı sürerken iner)
 export function onYukle(units) { if (!B2D.on) return; for (const u of units) { const s = cozum(u); if (s) paket(s.ad, s.anahtar); } }
+
+// ---- REV04 (K03): yaratık sprite'ı ----
+// Tek duruşlu yeni sprite + kimlik başına dönüşüm (yaratik-olcu.js) + kod devinimi. Kayıt yalnız `bekleme` taşır: saldırı/vurulma/2. evrede
+// eski G3 çizimine sıçrama olmaz (set() eksik pozda beklemeye düşer). Poz motoru ve b2d-* paketleri yerinde durur (geri dönüş yolu).
+/** Birimin REV04 çizim verisi { url, o, id } ya da null (paket inmemiş / kapalı / geri alınmış / kahraman). */
+export function r4Spec(u) { if (!u || u.cls || u.mon) return null; const k = r4Mob(u.mob), url = k && r4Url(k); return url ? { url, o: r4Olcu(u.mob), id: u.mob } : null; }
+/** Savaş kararı: sahadaki (bütün dalgalar) 2B yaratıkların HEPSİNİN REV04 sprite'ı hazırsa true. Biri bile eksikse savaşın tamamı
+ *  eski çizimle oynar (karışık görünüm yok). */
+export function r4Savas(units) { let n = 0; for (const u of units) { if (!u || u.cls || u.mon || !YARATIK[u.mob] || !B2D.on) continue; if (!r4Spec(u)) return false; n++; } return n > 0; }
+// Düzlem ve ankrajlar: düzlem kimlik ölçeğiyle büyür/küçülür (look.scale'e dokunulmaz: yakın dövüş mesafesi, dokunma kutusu, seçkin ×1,2
+// ve boss giriş animasyonu aynı kalır); taban sprite'ın gerçek ayak çizgisinden; baş/göğüs görünür boydan.
+const r4O = (T, o, boss) => { const h = T.h * o[0], boy = o[3] * h; return { w: T.w * o[0], h, taban: o[1], bas: boss ? boy * 0.67 : boy * 0.9 + 0.12, gogus: boss ? boy * 0.4 : boy * 0.45 }; };
+/** Kamera kestirimi için (combat.js açılış kadrajı): REV04 biriminin yerel baş yüksekliği; yoksa null. */
+export function r4Bas(u) { const R = r4Spec(u); if (!R) return null; const T = u.boss ? OLCU.boss : OLCU.mob; return u.boss ? T.h * R.o[0] * 0.88 : r4O(T, R.o, false).bas; }
+let halkaGeo = null;
+const yerDuzlemi = () => (halkaGeo ||= new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
+const VDOKU = new Map();
+function vfxDoku(ad) { const u = r4Url('vfx:' + ad); if (!u) return null; let t = VDOKU.get(u); if (!t) { t = yukleyici.load(u); t.colorSpace = THREE.SRGBColorSpace; VDOKU.set(u, t); } return t; }
+const katman = (map, renk = 0xffffff) => new THREE.MeshBasicMaterial({ map, color: renk, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
 
 // Birimin 2B karşılığı: { ad: paket, anahtar, hero, tint } ya da null (çizimi yoksa 3B kalır)
 export function cozum(u) {
@@ -81,7 +101,9 @@ function golgeTex() {
 export class Birim2D {
   constructor(spec, look = {}, sag = true) {
     this.spec = spec; this.hero = spec.hero;
-    const O = this.O = spec.hero ? OLCU.hero : spec.boss ? OLCU.boss : OLCU.mob;
+    const T = spec.hero ? OLCU.hero : spec.boss ? OLCU.boss : OLCU.mob;
+    const R = this.r4 = (!spec.hero && spec.r4) || null; // REV04 sprite'ı (combat.js savaş kararıyla verir)
+    const O = this.O = R ? r4O(T, R.o, spec.boss) : T;
     this.scale = look.scale || 1; this.fx = look.fx || (spec.hero ? 0 : 0); this.phase = Math.random() * 6;
     this.weaponKind = spec.hero ? SILAH[spec.sinif] : 'club'; this.deathN = 0; this.dead = false; this.flash = 0;
     this.root = new THREE.Group(); this.root.scale.setScalar(this.scale);
@@ -92,16 +114,23 @@ export class Birim2D {
     this.mat.color.copy(this.taban);
     this.mesh = new THREE.Mesh(geo, this.mat); this.mesh.renderOrder = 2;
     // Kahraman resimleri sağa, yaratıklar sola bakar. Birim öbür yöne bakacaksa yatay çevrilir.
-    this.yon = spec.hero ? (sag ? 1 : -1) : (sag ? -1 : 1);
+    // REV04: yön kimlikten. Doğal sola bakan sprite düşman tarafında (sag=false) çevrilmez; doğal sağa bakan çevrilir; cepheden
+    // duran hiçbir tarafta çevrilmez (silah eli/kalkan yer değiştirmesin). Ortak scaleX(-1) yok.
+    this.yon = spec.hero ? (sag ? 1 : -1) : R ? (R.o[2] === 2 ? 1 : (R.o[2] === 0) === sag ? -1 : 1) : (sag ? -1 : 1);
+    this.ileri = sag ? 1 : -1; // atılma yönü (aynalamadan bağımsız): parti sağa, düşman sola atılır
+    this.egim = spec.hero ? this.yon : -this.ileri; // eğim işareti (aynalamadan bağımsız; eski değerle aynı)
+    this.gerim = 0; this.isik = 0;
     this.mesh.scale.x = this.yon;
     this.bb.add(this.mesh);
     // P31-G3: temas gölgesi (world.js'in ortak lekesi bu birimde gizlenir: kendiGolge)
-    const G = spec.hero ? GOLGE.hero : spec.boss ? GOLGE.boss : GOLGE.mob, gen = O.w * G.en;
+    const G = spec.hero ? GOLGE.hero : spec.boss ? GOLGE.boss : GOLGE.mob, gen = R ? O.w * Math.max(0.3, Math.min(0.85, R.o[5] * 1.15)) : O.w * G.en;
+    this.golgeX = R ? R.o[4] * O.w * this.yon : 0; this.golgeC = R ? R.o[6] : 1; // REV04: gölge ayak bandının altında; süzülen türlerde soluk
     this.golge = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: golgeTex(), color: 0x000000, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
     this.golge.scale.set(gen, 1, gen * G.der); this.golge.position.y = 0.03; this.golge.renderOrder = 1; this.golgeEn = gen; this.kendiGolge = true;
     this.bb.add(this.golge);
     this.tint = new THREE.Color(spec.tint ?? 0xffffff).multiplyScalar(0.96); this.tonId = null;
     this.poz = 'bekleme'; this.lunge = 0; this.tilt = 0; this.hop = 0;
+    if (R) { this.d = { bekleme: R.url, r4: 1 }; this.set('bekleme'); to(this.mat, { opacity: 1 }, 0.25); return; }
     paket(spec.ad, spec.anahtar).catch(() => null).then(P => (P?.[spec.anahtar] || !spec.yedek) ? P : paket(spec.ad, spec.yedek).catch(() => null)).then(P => { const k = P?.[spec.anahtar] ? spec.anahtar : spec.yedek, d = k && P?.[k]; if (!d) return; if (k !== spec.anahtar) this.spec = { ...spec, anahtar: k }; this.d = d; this.set(this.poz); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
   }
   set(poz) {
@@ -110,31 +139,60 @@ export class Birim2D {
     let p = d[poz] ? poz : this.hero ? 'bekleme' : ({ 'saldiri-hazirlik': 'bekleme', 'saldiri-vurus': 'saldiri', buyu: 'saldiri', 'yere-dusus': 'vurulma', zafer: 'saldiri' }[poz] || 'bekleme');
     if (!d[p]) p = 'bekleme'; // 23 Kas: yalnız bekleme pozu olan türler
     if (this.evre2 && d[p + '2']) p += '2'; // G3 bosslar: canı yarıya inince (ya da evre/öfke) 2. evre çizimi
-    const m = doku(this.spec.ad, this.spec.anahtar, p, d[p]);
+    const m = d.r4 ? doku('r4', this.r4.id, p, d[p], true) : doku(this.spec.ad, this.spec.anahtar, p, d[p]);
     if (this.mat.map !== m) { this.mat.map = m; this.mat.needsUpdate = true; }
   }
   update(dt, t) {
     const U = this.spec.canli; // canlı savaş birimi (combat.js verir); yalnız okunur
+    if (this.r4 && U && U.phases?.length && (this.fazN | 0) !== Math.min(U.phase | 0, U.phases.length)) { this.fazN = Math.min(U.phase | 0, U.phases.length); this.tonId = null; } // gerçek motor evresi (zones.js/bestiary.js phases)
     if (U && !this.evre2 && this.d?.bekleme2 && (U.phase > 0 || U.enrage > 0 || U.hp <= U.maxHp / 2)) { this.evre2 = true; this.set(this.poz); }
     // Kameraya dön (yalnız dikey eksende): düzlem her zaman ekrana paralel durur
     const ry = Math.atan2(camera.position.x - this.root.position.x, camera.position.z - this.root.position.z);
     this.bb.rotation.y = ry - this.root.rotation.y;
     if (this.tonId !== ZEMIN.aktif) { // P31-G3: zemin değişince ortam tonu (renk çarpanı) ve gölge koyuluğu yenilenir
       this.tonId = ZEMIN.aktif; const Z = zeminTon(); this.golgeK = Z.golge;
-      this.taban.setRGB(this.tint.r * Z.ton[0], this.tint.g * Z.ton[1], this.tint.b * Z.ton[2]); if (!(this.flash > 0)) this.mat.color.copy(this.taban);
+      const F = this.fazN | 0; // REV04 boss evresi: kalıcı ton kayması (ısınan kızıl); zemin tonuyla birlikte hesaplanır
+      this.taban.setRGB(this.tint.r * Z.ton[0] * (1 + 0.07 * F), this.tint.g * Z.ton[1] * (1 - 0.07 * F), this.tint.b * Z.ton[2] * (1 - 0.11 * F)); if (!(this.flash > 0)) this.mat.color.copy(this.taban);
     }
+    if (this.r4 && U) this.fazGor(U, dt, t);
     { const h = Math.max(0, Math.min(0.4, this.hop * 0.7)); // havadayken gölge küçülür ve açılır; vuruşta figürle kayar
-      this.golge.position.x = this.mesh.position.x;
-      this.golge.material.opacity = (this.golgeK ?? 0.55) * this.mat.opacity * (1 - h);
+      this.golge.position.x = this.mesh.position.x + this.golgeX;
+      this.golge.material.opacity = (this.golgeK ?? 0.55) * this.golgeC * this.mat.opacity * (1 - h);
       this.golge.scale.x = this.golgeEn * (1 - h * 0.5); }
-    const nefes = this.dead ? 0 : Math.sin(t * 2.2 + this.phase);
-    this.mesh.scale.y = 1 + nefes * 0.009; this.mesh.scale.x = this.yon * (1 - nefes * 0.004);
-    this.mesh.position.set(this.lunge * this.yon * (this.hero ? 1 : -1) * 0.35, this.hop, 0);
-    this.mesh.rotation.z = this.tilt * this.yon;
+    const F = this.fazN | 0, nefes = this.dead ? 0 : Math.sin(t * (2.2 + 0.55 * F) + this.phase), g = this.gerim; // evre: nefes hızlanır ve derinleşir
+    this.mesh.scale.y = (1 + nefes * (0.009 + 0.005 * F)) * (1 - g * 0.6); this.mesh.scale.x = this.yon * (1 - nefes * 0.004) * (1 + g);
+    this.mesh.position.set(this.lunge * this.ileri * 0.35, this.hop, 0);
+    this.mesh.rotation.z = this.tilt * this.egim;
     if (this.flash > 0) {
       this.flash = Math.max(0, this.flash - dt * 3.5);
       const k = this.flash; this.mat.color.setRGB(this.taban.r * (1 + k * 0.18), this.taban.g * (1 - k * 0.42), this.taban.b * (1 - k * 0.42));
+    } else if (this.isik > 0) { // REV04: büyü/kükreme anında kısa aydınlanma (poz karesinin yerine)
+      this.isik = Math.max(0, this.isik - dt * 2.4);
+      const k = this.isik * 0.38; this.mat.color.setRGB(this.taban.r * (1 + k), this.taban.g * (1 + k), this.taban.b * (1 + k));
+      if (!this.isik) this.mat.color.copy(this.taban);
     }
+  }
+  // ---- REV04: boss evresi ve öfke katmanları (yalnız çizim; eşik/hasar/süre motorun) ----
+  // Evre (yalnız gerçek `phases` tanımı olan bosslar): ayak altında kalıcı kor halkası (vfx:boss_phase2_aura; gölgenin üstünde, figürün
+  // altında, yavaş döner), 2. geçişte büyür ve parlar. Öfke (`enrage`, motorun tur sayacı): figürün arkasında ayrı duman katmanı.
+  fazGor(U, dt, t) {
+    const F = this.fazN | 0, of = U.boss && U.enrage > 0 ? Math.min(U.enrage, 4) : 0, gor = this.dead ? 0 : this.mat.opacity;
+    if (F > 0 && !this.aura) { const m = vfxDoku('boss_phase2_aura'); if (m) { this.aura = new THREE.Mesh(yerDuzlemi(), katman(m)); this.aura.position.y = 0.05; this.aura.renderOrder = 1.5; this.bb.add(this.aura); this.auraK = 0; } }
+    if (this.aura) {
+      this.auraK = Math.min(1, (this.auraK || 0) + dt * 1.6);
+      const b = this.O.w * (0.92 + 0.2 * (F - 1)) * (0.7 + 0.3 * this.auraK);
+      this.aura.scale.set(b, 1, b); this.aura.position.x = this.golgeX; this.aura.rotation.y += dt * (0.35 + 0.25 * F);
+      this.aura.material.opacity = gor * Math.min(1, 0.62 + 0.22 * F) * (0.82 + 0.18 * Math.sin(t * (2.6 + F)));
+    }
+    if (of > 0 && !this.ofke) { const m = vfxDoku('16_boss_enrage_aura'); if (m) { const b = this.O.h * 1.05; this.ofke = new THREE.Mesh(new THREE.PlaneGeometry(b, b), katman(m, new THREE.Color(2.6, 0.75, 0.3))); this.ofke.position.set(0, this.O.gogus, -0.04); this.ofke.renderOrder = 1.8; this.bb.add(this.ofke); } }
+    if (this.ofke) { this.ofke.rotation.z += dt * 0.5; const k = 1 + 0.05 * Math.sin(t * 4.2); this.ofke.scale.set(k, k, 1); this.ofke.material.opacity = gor * (of > 0 ? Math.min(0.95, 0.5 + 0.12 * of) : 0); }
+  }
+  /** Haberci halkası: boss güçlü yetenek hazırlarken / evre geçerken ayak altında genişleyip sönen rün halkası (vfx:boss_telegraph_ring). */
+  haberci(boy = 1, sure = 0.75) {
+    if (!this.r4 || this.dead) return; const m = vfxDoku('boss_telegraph_ring'); if (!m) return;
+    const h = new THREE.Mesh(yerDuzlemi(), katman(m)); h.position.set(this.golgeX, 0.06, 0); h.renderOrder = 1.6; this.bb.add(h);
+    const b = this.O.w * boy;
+    tween(sure, k => { const e = 0.55 + 0.75 * k; h.scale.set(b * e, 1, b * e); h.rotation.y = k * 0.9; h.material.opacity = (k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8) * 0.95; }, ease.out).then(() => { this.bb.remove(h); h.material.dispose(); });
   }
   get pos() { return this.root.position; }
   headTo(v) { return v.copy(this.root.position).setY(this.root.position.y + this.O.bas * this.scale); }
@@ -155,6 +213,12 @@ export class Birim2D {
   relax() { } ready() { if (!this.dead) this.set('bekleme'); }
   async swing() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
+    if (this.r4) { // REV04 tek sprite: gerilme (geri yaslan, büzül) → atılma (öne eğil, uza) → toparlanma; saldırı pozu karesinin yerine
+      await to(this, { lunge: -0.3, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
+      await to(this, { lunge: 0.62, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
+      to(this, { lunge: 0, tilt: 0, gerim: 0 }, 0.4, ease.out).then(() => wait(0.05)).then(() => this.ready());
+      return;
+    }
     await to(this, { lunge: -0.25 }, 0.18, ease.out);
     this.set(this.hero ? 'saldiri-vurus' : 'saldiri');
     await to(this, { lunge: 0.55 }, 0.07, ease.in);
@@ -163,17 +227,19 @@ export class Birim2D {
   async whirl() { await this.swing(); this.set(this.hero ? 'saldiri-vurus' : 'saldiri'); await to(this, { tilt: 0.12 }, 0.12); await to(this, { tilt: 0 }, 0.2); this.ready(); }
   async castSpell() {
     this.set(this.hero ? 'buyu' : 'saldiri');
+    if (this.r4) { this.isik = 1; to(this, { gerim: -0.04 }, 0.22, ease.out).then(() => to(this, { gerim: 0 }, 0.2)); }
     await to(this, { lunge: 0.15, hop: 0.04 }, 0.25, ease.out);
     await to(this, { lunge: 0, hop: 0 }, 0.1);
     wait(0.35).then(() => this.ready());
   }
-  async raiseArms() { this.set(this.hero ? 'buyu' : 'saldiri'); await to(this, { hop: 0.08 }, 0.3, ease.out); wait(0.35).then(() => { to(this, { hop: 0 }, 0.3); this.ready(); }); }
-  async shoot() { this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme'); await wait(0.18); this.set(this.hero ? 'saldiri-vurus' : 'saldiri'); await to(this, { lunge: 0.2 }, 0.12); to(this, { lunge: 0 }, 0.3).then(() => wait(0.15)).then(() => this.ready()); }
+  async raiseArms() { this.set(this.hero ? 'buyu' : 'saldiri'); if (this.r4) { this.isik = 1; to(this, { gerim: -0.05 }, 0.28, ease.out).then(() => to(this, { gerim: 0 }, 0.3)); } await to(this, { hop: 0.08 }, 0.3, ease.out); wait(0.35).then(() => { to(this, { hop: 0 }, 0.3); this.ready(); }); }
+  async shoot() { this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme'); if (this.r4) { to(this, { tilt: -0.05, gerim: -0.03 }, 0.16, ease.out).then(() => to(this, { tilt: 0.04, gerim: 0.04 }, 0.08)).then(() => to(this, { tilt: 0, gerim: 0 }, 0.3)); } await wait(0.18); this.set(this.hero ? 'saldiri-vurus' : 'saldiri'); await to(this, { lunge: 0.2 }, 0.12); to(this, { lunge: 0 }, 0.3).then(() => wait(0.15)).then(() => this.ready()); }
   async stomp() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
     await to(this, { hop: 0.55 }, 0.22, ease.out);
     this.set(this.hero ? 'saldiri-vurus' : 'saldiri');
     await to(this, { hop: 0 }, 0.12, ease.in);
+    if (this.r4) to(this, { gerim: -0.09 }, 0.06).then(() => to(this, { gerim: 0 }, 0.28, ease.back)); // inişte ezilme
     camRig.shake = Math.max(camRig.shake, 0.25);
     wait(0.3).then(() => this.ready());
   }
@@ -187,6 +253,7 @@ export class Birim2D {
     if (heavy) { hitStop(0.06); camRig.shake = Math.max(camRig.shake, 0.18); }
     tween(0.08, e => this.pos.copy(home).addScaledVector(dir, k * e), ease.out).then(() => tween(0.3, e => this.pos.copy(home).addScaledVector(dir, k * (1 - e)), ease.inOut));
     to(this, { tilt: heavy ? -0.08 : -0.04 }, 0.07).then(() => to(this, { tilt: 0 }, 0.3, ease.back));
+    if (this.r4) to(this, { gerim: heavy ? -0.08 : -0.045 }, 0.06).then(() => to(this, { gerim: 0 }, 0.3, ease.back)); // vurulma pozu karesinin yerine: kısa büzülme
     const n = this.deathN; wait(0.42).then(() => { if (!this.dead && n === this.deathN && this.poz === 'vurulma') this.ready(); });
   }
   async die() {
@@ -205,6 +272,6 @@ export class Birim2D {
     this.root.visible = true; this.root.rotation.set(0, face, 0); if (home) this.pos.copy(home);
     this.mat.opacity = this.d ? 1 : 0; this.set('bekleme');
   }
-  cheer() { if (this.dead) return; this.set(this.hero ? 'zafer' : 'saldiri'); to(this, { hop: 0.12 }, 0.25, ease.out).then(() => to(this, { hop: 0 }, 0.35)); }
-  dispose() { this.root.parent?.remove(this.root); this.mesh.geometry.dispose(); this.mat.dispose(); this.golge.geometry.dispose(); this.golge.material.dispose(); }
+  cheer() { if (this.dead) return; this.set(this.hero ? 'zafer' : 'saldiri'); if (this.r4) this.isik = 1; to(this, { hop: 0.12 }, 0.25, ease.out).then(() => to(this, { hop: 0 }, 0.35)); }
+  dispose() { this.root.parent?.remove(this.root); this.mesh.geometry.dispose(); this.mat.dispose(); this.golge.geometry.dispose(); this.golge.material.dispose(); this.aura?.material.dispose(); if (this.ofke) { this.ofke.geometry.dispose(); this.ofke.material.dispose(); } }
 }

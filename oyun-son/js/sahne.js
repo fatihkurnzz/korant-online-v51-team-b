@@ -4,6 +4,7 @@
 //    2. tur: yayında ikili dosyalar (aşağıda); sahneler kök öğeye --sc-<anahtar> olarak yazılır, html.sahneli eklenir.
 //    Yetenek simgesi ailesi inene dek skillIcon siluet çizer.
 // Sahne anahtarları: koru-sancak, koru-ocak, maden, dipsiz-kuyu, yeralti-ocagi, balik-tut, kristal-nobeti, dunya-baskini, minidizi-01…10
+import { r4Url, r4Yukle, r4Var } from './rev04.js'; // REV04 `kisi` paketi: NPC portreleri, yoldaşlar, uzmanlık rozetleri (img/r4/kisi.bin)
 import { GORSEL } from './ikili-dizin.js'; // 2. tur: G4–G6 ikili dosyalarının dizini (paketle.mjs üretir)
 const root = document.documentElement;
 // 2. tur (docs/fable/PERFORMANS.md): gorsel-png.js (≈4,3 MB base64) yayında ikili dosyalardır (paketle.mjs; baytlar AYNI, dizin
@@ -27,6 +28,15 @@ const M = {
 /** Verilen yetenek simgelerinin ailelerini indirir (ör. VS ekranı açılırken kahramanın yetenekleri). */
 export const simgeOnYukle = ids => Promise.all([...new Set((ids || []).map(k => GZ[k]?.[0]).filter(Boolean))].map(aileYukle));
 let L = null;
+// REV04 `kisi` paketi ilk pencere açılırken (gorselYukle) iner; inince html.r4c-npc / r4c-yoldas / r4c-rozet (kategori açıksa) eklenir ve
+// 'dd-gorsel' ile açık pencere yeniden çizilir. Paket yok / kategori kapalı / geri alındı → sınıf yok, eski görseller aynen.
+const R4K = { npc: 'npc:halvor', yoldas: 'yoldas:elentha_at', rozet: 'rozet:sur' };
+const r4Sinif = ok => { for (const [kat, k] of Object.entries(R4K)) root.classList.toggle('r4c-' + kat, !!ok && r4Var(k)); };
+let R4P = null;
+export const kisiYukle = () => (R4P ||= r4Yukle('kisi').catch(() => false).then(ok => { r4Sinif(ok); if (ok) yay(); return ok; }));
+try { window.addEventListener('dd-r4-geri', () => { r4Sinif(false); yay(); }); } catch { /* pencere yok */ }
+/** REV04 kişi görseli (npc:<ad>[-yuz] · yoldas:<kimlik> · rozet:<yol>); hazır değilse/kapalıysa ''. */
+export const kisiUrl = k => r4Url(k);
 /** G4–G6 görselleri (eski adıyla gorsel-png paketi) — artık her zaman hazır; simgeler ilk istenince iner. */
 export const gorsel = () => (gorselYukle(), M);
 /**
@@ -36,13 +46,14 @@ export const gorsel = () => (gorselYukle(), M);
 export const gorselYukle = () => (L ||= Promise.resolve().then(() => {
   for (const k of M.KEYS) if (/^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k) && GD[k]) root.style.setProperty('--sc-' + k, `url(${tam(GD[k])})`);
   root.classList.add('sahneli');
+  kisiYukle();
   yay();
   return M;
 }));
 /** Sahne görseli URL'si (yoksa null). */
 export const sahneUrl = k => M.url(k);
 /** NPC yüz portresi URL'si (yoksa null). */
-export const npcYuz = k => M.url(k + '-yuz');
+export const npcYuz = k => r4Url('npc:' + k + '-yuz') || M.url(k + '-yuz');
 // P26 O15'te gorsel-png ilk pencere açılınca inerdi (4 MB); artık adresler hemen yazılabilir — ilk pencere açılınca kurulur (eski sıra).
 try {
   const acik = () => ['win'].some(id => { const e = document.getElementById(id); return e && !e.hidden && e.childElementCount; });
@@ -74,4 +85,4 @@ import('./p35-v15.js').catch(() => {});
 // V51 Aşama II: V16 REV02 grafik paketi (img/p35/v16-*.bin → --v16-*; html.v16…; css/p35-v16.css). Kapatma: dd_v16='0' / ?v16=0
 import('./p35-v16.js').catch(() => {});
 // 23 Kas (C8): pencere başlıklarındaki küçük NPC başı — G4 yüzü hazırsa <img>, değilse eski SVG çizimi
-export const npcBas = (k, yedek = '') => { const u = npcYuz(k); return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : yedek; };
+export const npcBas = (k, yedek = '') => { const u = npcYuz(k); return u ? `<img class="npc-yuz${r4Url('npc:' + k + '-yuz') ? ' r4n' : ''}" src="${u}" alt="" draggable="false">` : yedek; };

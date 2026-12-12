@@ -3607,6 +3607,11 @@ export const EN_EXTRA = {
   'Hızlandırma': 'Speed-up', '2x ve 3x yalnız OTO açıkken kullanılır.': '2x and 3x work only while AUTO is on.', 'Kışkırtılmış': 'Provoked', 'Yalnız onu kışkırtana saldırabilir': 'Can only attack the one who provoked it',
   'Anıt Savaşı': 'Monument War', 'Sınır Anıtı': 'Border Monument', 'Şaman Yashka': 'Shaman Yashka', 'Savaşa gir': 'Enter battle', 'Bugünlük hak bitti': 'No entries left today', 'Döndü': 'Returned', 'Rakip': 'Rival',
   // P24 G2: Çarşı dükkânları
+  // REV04: Yemin Pazarı 6 / Klan Obası 8 etkileşim noktası alt seçimleri
+  'Tezgâhlar': 'Stalls', 'Pazar ve İskele': 'Market & Pier', 'Karargâh ve Salon': 'Hall & Lodge', 'Oba Avı ve Hisar': 'Hunt & Fortress',
+  'Şelalenin dibindeki iskele': 'The pier below the waterfall', 'İksir, erzak ve malzeme': 'Potions, supplies and materials',
+  'Klan yönetimi ve katkı': 'Clan management and contribution', 'Genel durum ve üyeler': 'Overview and members', 'Klan bossu': 'Clan boss',
+  'Hisar savunması ve kuşatma': 'Fortress defense and siege',
   'Silah Ustası Demirhan': 'Weapon Master Demirhan', 'Zırhçı Korhan': 'Armorer Korhan', 'Mücevherci Selin': 'Jeweler Selin', 'Silah ve Kalkan': 'Weapons and Shields', 'Kalkanlar': 'Shields', 'Takılar': 'Jewelry', 'Takı': 'Jewelry', 'Zırh': 'Armor', 'Genel satış': 'General sale', 'Erzak ve Örs Malzemeleri': 'Supplies and Anvil Materials',
   'Yemin Pazarı’nın en dürüst tezgâhı! Erzak, Örs malzemesi; raflar her gün yenilenir.': 'The most honest stall in Oath Market! Supplies and anvil materials; shelves restock daily.',
   'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.': 'I pay cash for your surplus. Not as much as a listing, but you do not wait.',

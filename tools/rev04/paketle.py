@@ -66,17 +66,22 @@ def beyaz_temizle(im, esik=247, minpx=30, acik=0.15):
     sz = ndi.sum(w, lab, range(1, n + 1))
     thr = max(minpx, 0.00012 * al.size)
     sil = np.zeros(al.shape, bool)
-    for i, s in enumerate(sz):
-        if s < thr:
+    for i, dl in enumerate(ndi.find_objects(lab)):
+        if sz[i] < thr:
             continue
-        m = lab == i + 1
+        ky = slice(max(0, dl[0].start - 3), dl[0].stop + 3)
+        kx = slice(max(0, dl[1].start - 3), dl[1].stop + 3)
+        m = lab[ky, kx] == i + 1
         halka = ndi.binary_dilation(m, iterations=2) & ~m
-        if (al[halka] <= 16).mean() < acik:
-            sil |= m
+        if (al[ky, kx][halka] <= 16).mean() < acik:
+            sil[ky, kx] |= m
     if not sil.any():
         return im
     a[sil] = (0, 0, 0, 0)
     return Image.fromarray(a, 'RGBA')
+
+
+_TEMIZ = {}
 
 
 def turet(b, e):
@@ -87,7 +92,10 @@ def turet(b, e):
     im.load()
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
     if e.get('beyaz_temizle'):
-        im = beyaz_temizle(im)
+        h = sha(b)
+        if h not in _TEMIZ:
+            _TEMIZ[h] = beyaz_temizle(im)
+        im = _TEMIZ[h]
     if e.get('kirp'):
         im = im.crop(tuple(e['kirp']))
     if e.get('boyut'):
@@ -97,7 +105,7 @@ def turet(b, e):
                 dur(f"{e['k']}: boyut {g}x{y} kaynak oranını bozar ({im.width}x{im.height})")
             im = im.resize((g, y), Image.LANCZOS)
     o = io.BytesIO()
-    im.save(o, 'WEBP', quality=int(e.get('kalite', 90)), method=6)
+    im.save(o, 'WEBP', quality=int(e.get('kalite', 90)), method=int(e.get('yontem', 6)))
     return o.getvalue(), list(im.size)
 
 

@@ -72,9 +72,12 @@ export const CAPITAL = CAPITALS;
 const CARSI = [{ id: 'gate', name: 'Kapı', act: 'gateMenu' }, { id: 'carsi', name: 'Başkente dön', act: 'goCapital', cls: 'portal' }, { id: 'karaborsa', name: 'Karaborsa', act: 'karaborsa' }, { id: 'yashka', name: 'Şaman Yashka', act: 'yashka' }, { id: 'pazar', name: 'Pazar', act: 'pazar', key: 'market' }, { id: 'tuccar', name: 'Tüccar', act: 'tuccar', nolabel: true }, { id: 'monument', name: 'Taş Yemini', act: 'monument' }, { id: 'pier', name: 'Balık Tut', act: 'balik' }]; // iskele: balık tutma (ui-balik.js) · Kader Çarkı yalnız başkentte
 // 22 Kas (GPT "VAHRAN Haritalar"): 2B çarşıda dört satış noktası Tüccar'ın raflarına ve Pazar'ın takı süzgecine açılır;
 // ışınlanma kapısı (portal) yer seçimini açar. Pazar, Karaborsa, Şaman Yashka ve Balık Tut çarşıda kalır (yalnız yerleri değişti).
-const CARSI2 = [{ id: 'c_silah', name: 'Silah ve Kalkan', act: 'tcWeapons' }, { id: 'c_zirh', name: 'Zırh', act: 'tcArmors' }, { id: 'c_taki', name: 'Takı', act: 'tcJewels' },
-  { id: 'c_sarf', name: 'Sarf ve Malzeme', act: 'tcMats' }, { id: 'pazar', name: 'Pazar', act: 'pazar', key: 'market' }, { id: 'karaborsa', name: 'Karaborsa', act: 'karaborsa' },
-  { id: 'yashka', name: 'Şaman Yashka', act: 'yashka' }, { id: 'pier', name: 'Balık Tut', act: 'balik' }, PORTAL];
+// REV04 (10.12 kullanıcı kararı): Yemin Pazarı'nda 6 etkileşim noktası. Sahne aynı; eski 10 sabit noktanın işlevleri alt seçimlerde
+// birleşti, hiçbir ACT silinmedi: Tezgâhlar → Silah ve Kalkan / Zırh / Takı / Sarf ve Malzeme (tcWeapons, tcArmors, tcJewels, tcMats);
+// Pazar ve İskele → Pazar (pazar; kilit anahtarı market) / Balık Tut (balik). Halvor (tuccar), Karaborsa, Şaman Yashka, Işınlanma Kapısı doğrudan.
+// Küçük Bran sabit nokta değildir: yalnız öğretici görevinin üç adımında (childHere) görünen geçici görev kişisi.
+const CARSI2 = [{ id: 'c_silah', name: 'Tezgâhlar', act: 'tezgahMenu' }, { id: 'pazar', name: 'Pazar ve İskele', act: 'pazarMenu' }, { id: 'karaborsa', name: 'Karaborsa', act: 'karaborsa' },
+  { id: 'yashka', name: 'Şaman Yashka', act: 'yashka' }, PORTAL];
 const PLACE = { cur: 'capital' };
 // NPC'ler (ui-ogretici.js): bina değil, meydanda duran kişiler; etiketleri binalarınki gibi dokunulabilir. Tüccar kendi tezgâhının önünde
 const NPC_SPOT = { merchant: [5.6, -0.9, -0.6], child: [3.6, 1.2, -0.4] };
@@ -94,13 +97,27 @@ ACT.npcKing = async () => { const k = kingOf(); if (!k) return; // 23 Kas (C8): 
   const { diyalog } = await import('./ui-diyalog.js'), orc = S.faction === 'ocak';
   diyalog({ kim: orc ? 'volgar' : 'edran', ad: k.name, unvan: orc ? 'Kragmir Kralı' : 'Elentha Kralı', halk: orc ? 'ocak' : 'sancak', satirlar: k.lines, svg: KING_SVG(k.color, orc), son: [{ t: 'Destan', a: 'gateDestan' }, { t: 'Emrindeyim', a: 'closeModal', ana: true }] }); };
 // Klan haritası: binalar klan penceresinin sekmelerini açar (ui-klan.js ACT.clan({ tab }))
-const KLAN = [{ id: 'gate', name: 'Kapı', act: 'gateMenu' }, { id: 'portal', name: 'Işınlanma Kapısı', act: 'portalMenu', cls: 'portal' }, { id: 'k_hq', name: 'Karargâh', tab: 'hq' }, { id: 'k_salon', name: 'Klan Salonu', tab: 'genel' },
+// REV04 (10.12 kullanıcı kararı): Klan Obası'nda 8 etkileşim noktası (eski 10). Klan Salonu Karargâh noktasında, Hisar Oba Avı noktasında
+// alt seçim oldu (klanMenu); klan penceresinin sekmeleri (ui-klan.js) aynen durur, hiçbir sekme/ACT silinmedi.
+const KLAN_ALT = { k_hq: ['Karargâh ve Salon', [['Karargâh', 'hq', 'Klan yönetimi ve katkı'], ['Klan Salonu', 'genel', 'Genel durum ve üyeler']]],
+  k_av: ['Oba Avı ve Hisar', [['Oba Avı', 'av', 'Klan bossu'], ['Hisar', 'hisar', 'Hisar savunması ve kuşatma']]] };
+const KLAN = [{ id: 'gate', name: 'Kapı', act: 'gateMenu' }, { id: 'portal', name: 'Işınlanma Kapısı', act: 'portalMenu', cls: 'portal' }, { id: 'k_hq', name: 'Karargâh ve Salon', act: 'klanMenu' },
   { id: 'k_gorev', name: 'Görev Panosu', tab: 'gorev' }, { id: 'k_dukkan', name: 'Klan Dükkânı', tab: 'dukkan' }, { id: 'k_sancak', name: 'Sancak Direği', tab: 'sancak' },
-  { id: 'k_av', name: 'Oba Avı', tab: 'av' }, { id: 'k_hisar', name: 'Hisar', tab: 'hisar' }, { id: 'k_hazine', name: 'Klan Hazinesi', tab: 'hazine' }].map(b => b.tab ? { ...b, act: 'klanTab' } : b);
+  { id: 'k_av', name: 'Oba Avı ve Hisar', act: 'klanMenu' }, { id: 'k_hazine', name: 'Klan Hazinesi', tab: 'hazine' }].map(b => b.tab ? { ...b, act: 'klanTab' } : b);
 hooks.placeName = () => PLACE.cur === 'carsi' ? 'Yemin Pazarı' : PLACE.cur === 'klan' ? 'Klan toprağı' : (CAPITAL[S.faction] || GAME.hub); // sonuç ekranının dönüş düğmesi (en son bulunulan yer)
 const blds = () => (PLACE.cur === 'carsi' ? [...(hub2dOn() ? CARSI2 : CARSI), ...npcs()] : PLACE.cur === 'klan' ? KLAN : SEHIR2 && hub2dOn() ? [...BUILDINGS2, PORTAL, { id: 'karaborsa', name: 'Karaborsa', act: 'karaborsa' }, ...kingNpc()] : [...BUILDINGS, ...(hub2dOn() ? [PORTAL, { id: 'karaborsa', name: 'Karaborsa', act: 'karaborsa' }, { id: 'arena', name: 'Savaş Çadırı', act: 'savas' }] : []), ...kingNpc()]); // P28: sehir2 başkentinde BUILDINGS2 // 2B başkentte Karaborsa da var (Aşama 3; işlev Çarşı'dakiyle aynı)
 // Etiketin ekran noktası: 2B başkentte resim koordinatından, 3B'de sahne izdüşümünden
 const posOf = id => active2d() ? pos2d(id) : (anchors[id] ? project(anchors[id]) : null);
+// REV04 alt seçim penceresi (Kapı penceresinin kalıbı): [başlık, [[ad, eylem, açıklama, veri?, kilit notu?]]]
+const altSecim = (baslik, sec) => showModal(`<h2>${esc(baslik)}</h2><div class="in"><div class="mbtns" style="flex-direction:column;align-items:stretch">${sec.map(([t, a, sub, veri, kilit]) =>
+  `<button class="btn ${kilit ? '' : 'red'}" data-a="${a}"${veri ? ` data-id="${veri}"` : ''}${kilit ? ' disabled' : ''} style="display:flex;align-items:center;gap:10px;justify-content:flex-start;min-height:44px"><span style="text-align:left"><b>${esc(t)}</b><br><small>${esc(kilit || sub)}</small></span></button>`).join('')}</div></div>`, 'gatemenu altsecim');
+const altAc = a => { closeModal(); ACT[a]?.(); };
+ACT.tezgahMenu = () => altSecim('Tezgâhlar', [['Silah ve Kalkan', 'altTcWeapons', 'Silah Ustası Demirhan'], ['Zırh', 'altTcArmors', 'Zırhçı Korhan'], ['Takı', 'altTcJewels', 'Mücevherci Selin'], ['Sarf ve Malzeme', 'altTcMats', 'İksir, erzak ve malzeme']]);
+ACT.altTcWeapons = () => altAc('tcWeapons'); ACT.altTcArmors = () => altAc('tcArmors'); ACT.altTcJewels = () => altAc('tcJewels'); ACT.altTcMats = () => altAc('tcMats');
+ACT.pazarMenu = () => altSecim('Pazar ve İskele', [['Pazar', 'altPazar', 'Oyuncu ilanları', '', locked('market') ? `Seviye ${UNLOCK.market} olunca açılır` : ''], ['Balık Tut', 'altBalik', 'Şelalenin dibindeki iskele']]);
+ACT.altPazar = () => altAc('pazar'); ACT.altBalik = () => altAc('balik');
+ACT.klanMenu = d => { const k = KLAN_ALT[d?.id || LAST_BLD]; if (!k) return ACT.clan({ tab: 'hq' }); altSecim(k[0], k[1].map(([t, tab, sub]) => [t, 'altKlanTab', sub, tab])); };
+ACT.altKlanTab = d => { closeModal(); ACT.clan({ tab: d?.id || 'hq' }); };
 ACT.klanTab = d => { const b = KLAN.find(x => x.id === (d?.id || LAST_BLD)); ACT.clan({ tab: b?.tab || 'hq' }); };
 let LAST_BLD = null;
 ACT.goKlan = () => { if (!S.clan) return ACT.clanhq(); if (PLACE.cur === 'klan') return showHub(); portalFlash(); PLACE.cur = 'klan'; document.documentElement.dataset.place = 'klan'; showHub(); toast(`Klan toprağı: ${S.clanTag?.n || 'klanının'} binaları.`); };
@@ -642,7 +659,9 @@ ACT.czpk = () => showModal(`<h2>CZ - PK</h2><div class="in"><div class="mbtns" s
 ACT.czHall = () => { closeModal(); ACT.hall(); };
 ACT.czArena = () => { closeModal(); ACT.gate({ tab: 'pvp' }); };
 ACT.czMarket = () => { closeModal(); ACT.shop(); };
-ACT.building = d => { const b = d?.id && blds().find(x => x.id === d.id); if (!b) return; if (!ACT[b.act]) return toast('Yakında'); LAST_BLD = d.id; // C13: kimliksiz bina sessiz döner; P28: eylemi henüz yüklenmemiş bina "Yakında"
+// REV04: alt seçime inen eski nokta kimlikleri (eski harita figürleri/kısayollar bunlarla çağırabilir) aynı işleve gider
+const ESKI_NOKTA = { c_zirh: () => ACT.tcArmors(), c_taki: () => ACT.tcJewels(), c_sarf: () => ACT.tcMats(), pier: () => ACT.balik?.(), k_salon: () => ACT.clan({ tab: 'genel' }), k_hisar: () => ACT.clan({ tab: 'hisar' }) };
+ACT.building = d => { const b = d?.id && blds().find(x => x.id === d.id); if (!b) { if (d?.id && ESKI_NOKTA[d.id] && (PLACE.cur === 'carsi' || PLACE.cur === 'klan')) ESKI_NOKTA[d.id](); return; } if (!ACT[b.act]) return toast('Yakında'); LAST_BLD = d.id; // C13: kimliksiz bina sessiz döner; P28: eylemi henüz yüklenmemiş bina "Yakında"
   if (b.key && locked(b.key)) return toast(`${b.name}, seviye ${UNLOCK[b.key]} olunca açılır.`); ACT[b.act](); };
 // Sıradaki (geçilmemiş ilk açık) aşamanın savaş öncesi ekranı — "5 savaş kazan" görevinin Git düğmesi kullanır
 ACT.quick = () => {

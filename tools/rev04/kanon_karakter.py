@@ -63,9 +63,54 @@ if '--kutu' in sys.argv:
 (D / 'kanon/kahraman.json').write_text(json.dumps(kah, ensure_ascii=False, indent=0) + '\n', 'utf8')
 print(len(kah), 'kahraman paketi satırı')
 print('BOX4 =', json.dumps(kutu, separators=(',', ':')))
-try:
-    import kanon_kisi  # noqa: F401  (aynı dizin; kisi paketini ve eski kalan listesini yazar)
-    kanon_kisi.yaz(d, by, ESKI)
-except ImportError:
-    pass
+# ---- paket `kisi`: NPC + yoldaş + rozet ----
+kisi = []
+T = lambda x, t: (goreli(x['turevler'][t]), x['turev_sha256'][t])
+# NPC: yalnız mevcut kişiyle aynı kişi olarak okunan ve kesimi temiz (ya da beyaz_temizle ile düzelen) olanlar
+NPC_ESKI = {'edran': 'kimlik kopuk (genç kral → yaşlı, sivri kulaklı kral)', 'volgar': 'kimlik kopuk (taçlı yaşlı kral → boynuzlu başbuğ)',
+            'maelis': 'rol/kimlik uyumsuz (iksirci → yaşlı kâtip)', 'corin': 'opak beyaz blok + sivri kulak (Elentha insan)',
+            'nessa': 'kimlik uyumsuz (küçük kız → yetişkin)', 'bran': 'kimlik uyumsuz (erkek çocuk → yaşlı asker)',
+            'lira': 'kimlik kayması (izci prenses → rahibe)', 'thrak': 'kimlik kayması (hafif izci → ağır zırhlı muhafız)'}
+for k in ('halvor', 'yashka'):  # diyalog portresi 528×704 (3:4): tam boyun üst bölümü + pencere başlığı büstü
+    x = by[k]
+    kay, h = T(x, '768')
+    im = Image.open(KOK / kay).convert('RGBA')
+    x0, y0, x1, y1 = bbox(im)
+    cx = (x0 + x1) // 2
+    kisi.append({'k': 'npc:' + k, 'paket': 'kisi', 'kaynak': kay, 'sha256': h, 'kirp': [cx - 264, max(0, y0 - 8), cx + 264, max(0, y0 - 8) + 704], 'kalite': 88, 'hukum': x['hukum'], 'not': 'diyalog portresi 528×704'})
+    kay, h = T(x, 'portre256')
+    kisi.append({'k': 'npc:' + k + '-yuz', 'paket': 'kisi', 'kaynak': kay, 'sha256': h, 'hukum': x['hukum'], 'not': 'pencere başlığı büstü (bayt aynı)'})
+for k, temiz in (('npc_silahci', True), ('npc_zirhci', True), ('npc_takici', False)):
+    x = by[k]
+    kay, h = T(x, 'portre256')
+    e = {'k': 'npc:' + k + '-yuz', 'paket': 'kisi', 'kaynak': kay, 'sha256': h, 'kalite': 90, 'hukum': x['hukum'], 'not': 'satıcı büstü 256'}
+    if temiz:
+        e['beyaz_temizle'] = True
+        e['not'] += ' (kol-gövde arası opak beyaz artık temizlendi)'
+    kisi.append(e)
+for k, v in NPC_ESKI.items():
+    ESKI[k] = v
+for x in d:
+    if x['tur'] == 'npc' and x['oyun_kimligi'].startswith('(yeni)'):
+        ESKI[x['oyun_kimligi']] = 'kanonikte yok; oyunda bu kişiye ait tek kare figür/portre yuvası yok ya da iki halk eşliği/kesim kusurlu → bağlanmadı'
+# Yoldaşlar (Ahır kartı/vitrin): saydam tam gövde 512; kart zemini CSS (html.r4c-yoldas)
+YOLDAS = {'elentha_at': None, 'elentha_sahin': None, 'elentha_aslan': None, 'kragmir_kurt': None, 'kragmir_domuz': None, 'kragmir_ejder': None}
+for k in YOLDAS:
+    x = by[k]
+    kay, h = T(x, '512')
+    kisi.append({'k': 'yoldas:' + k, 'paket': 'kisi', 'kaynak': kay, 'sha256': h, 'hukum': x['hukum'], 'not': 'tam gövde 512 (bayt aynı)'})
+# Uzmanlık rozetleri: alaz (alev + şimşek: öbür Büyücü yolunun elementi) ve boran (buz ≠ yıldırım) eski yedekte → Büyücü çifti tutarlı kalır
+ROZET_ESKI = {'boran': 'rozet buz, yol yıldırım (UYUMSUZ)', 'alaz': 'rozette alev + şimşek: şimşek öbür Büyücü yolunun (Boran) elementi; Boran eski kaldığından çift tutarlılığı için eski'}
+for k in ('sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan'):
+    x = by[k]
+    kay, h = T(x, '256')
+    e = {'k': 'rozet:' + k, 'paket': 'kisi', 'kaynak': kay, 'sha256': h, 'hukum': x['hukum'], 'not': 'rozet 256 (bayt aynı)'}
+    if k == 'otaci':  # rozet tuvalin %18'i: görünür kutuya kare kırpım
+        bx = bbox(Image.open(KOK / kay).convert('RGBA'))
+        c0, c1, r = (bx[0] + bx[2]) // 2, (bx[1] + bx[3]) // 2, max(bx[2] - bx[0], bx[3] - bx[1]) // 2 + 6
+        e.update(kirp=[c0 - r, c1 - r, c0 + r, c1 + r], kalite=92, **{'not': 'rozet: görünür kutuya kare kırpım (kaynakta tuvalin %18\'i)'})
+    kisi.append(e)
+ESKI.update(ROZET_ESKI)
+(D / 'kanon/kisi.json').write_text(json.dumps(kisi, ensure_ascii=False, indent=0) + '\n', 'utf8')
+print(len(kisi), 'kisi paketi satırı')
 (D / 'esleme/karakter_eski_kalan.json').write_text(json.dumps([{'oyun_kimligi': k, 'neden': v} for k, v in ESKI.items()], ensure_ascii=False, indent=1) + '\n', 'utf8')

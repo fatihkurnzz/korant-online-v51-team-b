@@ -9,7 +9,9 @@ import { dayKey } from '../shared/content.js';
 import { icmKur, icmBinaKapat, gozHtml, icmSoz } from './ic-mekan.js';
 import { p24KitKur } from './ui-kaplama.js'; // P33: ortak kabuk kiti (çerçeve, başlık, kapat) bu katmanda da yüklensin
 import { COMPANIONS, MAX_LV, FEEDS_PER_DAY, FEED_XP, feedCost, xpNeed, statsAt } from '../shared/ahir.js';
-import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
+import { kisiUrl, kisiYukle } from './sahne.js'; // REV04 yoldaş çizimleri (saydam tam gövde; yoksa eski portre)
+import { gp as gpEski } from './gorsel-paket.js';
+const gp = yol => { const m = /pet_(\w+)\.webp$/.exec(yol), u = m && kisiUrl('yoldas:' + m[1]); return u ? `class="r4y" src="${u}"` : gpEski(yol); }; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 // ---------- Ortak tam ekran katmanı (Ahır, Han, Zafer Anıtı) ----------
 let ov = null, onClose = null;
@@ -120,7 +122,7 @@ const vitTasi = () => { if (!ov) return; ov.querySelector(':scope > .ka-vit')?.r
 const ahirRedraw = () => { if (binaAcik() === 'korant-modal-stable') { binaCiz(ahirHead(), ahirBody()); vitTasi(); } };
 
 /** Ahır penceresini açar (başkent hotspot'u `ahir`). */
-ACT.ahir = () => { binaAc('korant-modal-stable', 'Ahır', ahirHead(), ahirBody()); vitTasi(); };
+ACT.ahir = () => { const bek = !kisiUrl('yoldas:elentha_at'); binaAc('korant-modal-stable', 'Ahır', ahirHead(), ahirBody()); vitTasi(); if (bek) kisiYukle().then(ok => { if (ok) ahirRedraw(); }); }; // REV04 yoldaş paketi sonradan inerse bir kez yeniden çizilir
 /** Yoldaş aç (Akçe ya da Yakut). */
 ACT.ahirAc = async d => { const r = await run('ahir.unlock', { id: d.id, pay: d.pay }); icmSoz(r ? 'basari' : 'basarisizlik'); if (r) toast(`${COMPANIONS[d.id].name} artık ahırında.`); ahirRedraw(); };
 /** Kuşan; etkin yoldaşa yeniden basmak onu çıkarır. */
