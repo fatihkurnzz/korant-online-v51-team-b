@@ -1,0 +1,5084 @@
+{
+  "meta": {
+    "SPEED_OFF": true,
+    "totalBases": 698,
+    "uniqueBasesCount": 149,
+    "specialCount": 139,
+    "koArmorPiecesCount": 40,
+    "paperArmorPiecesCount": 20,
+    "koJewelsCount": 51,
+    "BOW_ATK": 0.9,
+    "OFF_ATK": 0.5,
+    "GRIP": 0.5,
+    "KO_EXEMPT": [
+      "w:dagger:7"
+    ]
+  },
+  "statPresence": {
+    "atk": 213,
+    "spd": 112,
+    "crit": 60,
+    "pdmg": 13,
+    "hp": 87,
+    "def": 374,
+    "mag": 99,
+    "elx": 21,
+    "vit": 46,
+    "fire": 51,
+    "burnPct": 24,
+    "bolt": 50,
+    "lock": 24,
+    "dex": 29,
+    "mp": 36,
+    "mana": 24,
+    "pen": 101,
+    "rSword": 53,
+    "rBow": 50,
+    "rMace": 43,
+    "rAxe": 40,
+    "rDagger": 45,
+    "rFire": 67,
+    "rIce": 66,
+    "int": 16,
+    "rBolt": 47,
+    "rStaff": 11,
+    "str": 30,
+    "rPoison": 15,
+    "rMagic": 8,
+    "rSpear": 6,
+    "mpRec": 4
+  },
+  "nameCollisions": [
+    {
+      "name": "Mage Earring",
+      "count": 2,
+      "entries": [
+        {
+          "b": "j:ear:1:1",
+          "req": 10,
+          "tier": 1,
+          "kind": "jewel",
+          "unique": false,
+          "special": false
+        },
+        {
+          "b": "u:mageear",
+          "req": 1,
+          "tier": 5,
+          "kind": "jewel",
+          "unique": true,
+          "special": true
+        }
+      ]
+    },
+    {
+      "name": "Ring of Life",
+      "count": 2,
+      "entries": [
+        {
+          "b": "j:ring:5:1",
+          "req": 50,
+          "tier": 5,
+          "kind": "jewel",
+          "unique": false,
+          "special": false
+        },
+        {
+          "b": "u:rol",
+          "req": 1,
+          "tier": 6,
+          "kind": "jewel",
+          "unique": true,
+          "special": true
+        }
+      ]
+    },
+    {
+      "name": "Flame Ring",
+      "count": 2,
+      "entries": [
+        {
+          "b": "u:alazyuzugu",
+          "req": 35,
+          "tier": 3,
+          "kind": "jewel",
+          "unique": true,
+          "special": false
+        },
+        {
+          "b": "u:flamering",
+          "req": 1,
+          "tier": 6,
+          "kind": "jewel",
+          "unique": true,
+          "special": true
+        }
+      ]
+    },
+    {
+      "name": "Ring of Courage",
+      "count": 2,
+      "entries": [
+        {
+          "b": "u:hakanmuhru",
+          "req": 65,
+          "tier": 6,
+          "kind": "jewel",
+          "unique": true,
+          "special": false
+        },
+        {
+          "b": "u:roc",
+          "req": 1,
+          "tier": 6,
+          "kind": "jewel",
+          "unique": true,
+          "special": true
+        }
+      ]
+    }
+  ],
+  "rSpearSources": [
+    {
+      "b": "u:beykemeri",
+      "name": "Skeleton Belt",
+      "rSpear": 0.12
+    },
+    {
+      "b": "u:ayazsiperi",
+      "name": "Dread Shield",
+      "rSpear": 0.2
+    },
+    {
+      "b": "u:ironneck",
+      "name": "Iron Necklace",
+      "rSpear": 0.12
+    },
+    {
+      "b": "u:ironbelt",
+      "name": "Iron Belt",
+      "rSpear": 0.12
+    },
+    {
+      "b": "u:glassbelt",
+      "name": "Glass Belt",
+      "rSpear": 0.12
+    },
+    {
+      "b": "u:sos",
+      "name": "String of Skulls",
+      "rSpear": 0.08
+    }
+  ],
+  "spdBasesCount": 111,
+  "spdBasesSample": [
+    {
+      "b": "w:sword:0:1",
+      "name": "Short Blade",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:sword2:0:1",
+      "name": "Training Warrior's Two-Handed Sword",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:sword2:0:3",
+      "name": "Combined Blade",
+      "kind": "weapon",
+      "spd": 1
+    },
+    {
+      "b": "w:spear:0",
+      "name": "Spear",
+      "kind": "weapon",
+      "spd": 2
+    },
+    {
+      "b": "w:spear:0:1",
+      "name": "Spike",
+      "kind": "weapon",
+      "spd": 3
+    },
+    {
+      "b": "w:lance:0:2",
+      "name": "Pole Axe",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:mace2:0:1",
+      "name": "Giant Maul",
+      "kind": "weapon",
+      "spd": 1
+    },
+    {
+      "b": "w:dagger:0:1",
+      "name": "Training Knife",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:dagger:0:2",
+      "name": "Practice Dagger",
+      "kind": "weapon",
+      "spd": 1
+    },
+    {
+      "b": "w:bow:0",
+      "name": "Training Bow",
+      "kind": "weapon",
+      "spd": 3
+    },
+    {
+      "b": "w:mace:0:1",
+      "name": "Training Mace",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:mace:0:3",
+      "name": "Priest Maul",
+      "kind": "weapon",
+      "spd": 1
+    },
+    {
+      "b": "w:staff:0:1",
+      "name": "Training Staff",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:staff:0:3",
+      "name": "Wooden Staff",
+      "kind": "weapon",
+      "spd": 1
+    },
+    {
+      "b": "a:warrior:0:boots",
+      "name": "Leather Shoes",
+      "kind": "armor",
+      "spd": 2
+    },
+    {
+      "b": "a:rogue:0:boots",
+      "name": "Rogue Shoes",
+      "kind": "armor",
+      "spd": 2
+    },
+    {
+      "b": "a:priest:0:boots",
+      "name": "Priest Shoes",
+      "kind": "armor",
+      "spd": 2
+    },
+    {
+      "b": "a:mage:0:boots",
+      "name": "Mage Shoes",
+      "kind": "armor",
+      "spd": 2
+    },
+    {
+      "b": "w:sword2:1:1",
+      "name": "Hero Sword",
+      "kind": "weapon",
+      "spd": -1
+    },
+    {
+      "b": "w:axe2:1:1",
+      "name": "Lumber Axe",
+      "kind": "weapon",
+      "spd": 1
+    }
+  ],
+  "subStatSpdShareExact": 0.125,
+  "setBonusDeadSpdCount": 4,
+  "setBonusDeadSpd": [
+    {
+      "cls": "warrior",
+      "tier": 5,
+      "req": 50,
+      "setFxKey": "spd",
+      "setFxName": "Hız",
+      "val": 9,
+      "deadUnderSpeedOff": true
+    },
+    {
+      "cls": "rogue",
+      "tier": 2,
+      "req": 20,
+      "setFxKey": "spd",
+      "setFxName": "Hız",
+      "val": 6,
+      "deadUnderSpeedOff": true
+    },
+    {
+      "cls": "priest",
+      "tier": 7,
+      "req": 63,
+      "setFxKey": "spd",
+      "setFxName": "Hız",
+      "val": 11,
+      "deadUnderSpeedOff": true
+    },
+    {
+      "cls": "mage",
+      "tier": 4,
+      "req": 40,
+      "setFxKey": "spd",
+      "setFxName": "Hız",
+      "val": 8,
+      "deadUnderSpeedOff": true
+    }
+  ],
+  "unreachableOrWheelOnly": [],
+  "specialReforgeAudit": [
+    {
+      "b": "w:lance:0",
+      "name": "Raptor",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 131,
+        "pdmg": 35
+      },
+      "s1r": {
+        "atk": 149,
+        "pdmg": 5
+      },
+      "s7r": {
+        "atk": 210,
+        "pdmg": 35
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 35,
+          "r1MinP": 5
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 35,
+          "plus7r": 35
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "w:dagger:6",
+      "name": "Mirage Dagger",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 61,
+        "pdmg": 21
+      },
+      "s1r": {
+        "atk": 69,
+        "pdmg": 3
+      },
+      "s7r": {
+        "atk": 98,
+        "pdmg": 21
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 21,
+          "r1MinP": 3
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 21,
+          "plus7r": 21
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "w:mace2:7",
+      "name": "Iron Impact",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 146,
+        "pdmg": 70
+      },
+      "s1r": {
+        "atk": 181,
+        "pdmg": 10
+      },
+      "s7r": {
+        "atk": 234,
+        "pdmg": 70
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "r1MinP": 10
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "plus7r": 70
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:seraptigi",
+      "name": "Mirage Sword",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 147,
+        "pdmg": 70
+      },
+      "s1r": {
+        "atk": 174,
+        "pdmg": 10
+      },
+      "s7r": {
+        "atk": 235,
+        "pdmg": 70
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "r1MinP": 10
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "plus7r": 70
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "w:mace2:7:1",
+      "name": "Hell Breaker",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 147,
+        "int": 11,
+        "pdmg": 70,
+        "rIce": 0.33
+      },
+      "s1r": {
+        "atk": 182,
+        "int": 8,
+        "pdmg": 10,
+        "rIce": 0.15
+      },
+      "s7r": {
+        "atk": 235,
+        "int": 18,
+        "pdmg": 70,
+        "rIce": 0.33
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "int",
+          "plus7": 11,
+          "r1MinP": 8
+        },
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "r1MinP": 10
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.33,
+          "r1MinP": 0.15
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "plus7r": 70
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.33,
+          "plus7r": 0.33
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:lobocekici",
+      "name": "Lobo Hammer",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 53,
+        "hp": 140,
+        "dex": 18,
+        "mp": 16,
+        "rBolt": 0.32
+      },
+      "s1r": {
+        "atk": 54,
+        "hp": 80,
+        "dex": 12,
+        "mp": 10,
+        "rBolt": 0.2
+      },
+      "s7r": {
+        "atk": 85,
+        "hp": 140,
+        "dex": 18,
+        "mp": 16,
+        "rBolt": 0.32
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "hp",
+          "plus7": 140,
+          "r1MinP": 80
+        },
+        {
+          "k": "dex",
+          "plus7": 18,
+          "r1MinP": 12
+        },
+        {
+          "k": "mp",
+          "plus7": 16,
+          "r1MinP": 10
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.32,
+          "r1MinP": 0.2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "hp",
+          "plus7": 140,
+          "plus7r": 140
+        },
+        {
+          "k": "dex",
+          "plus7": 18,
+          "plus7r": 18
+        },
+        {
+          "k": "mp",
+          "plus7": 16,
+          "plus7r": 16
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.32,
+          "plus7r": 0.32
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "hp",
+        "dex",
+        "mp"
+      ]
+    },
+    {
+      "b": "w:staff:7",
+      "name": "Elixir Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 59,
+        "int": 22,
+        "elx": 104
+      },
+      "s1r": {
+        "atk": 64,
+        "int": 16,
+        "elx": 90
+      },
+      "s7r": {
+        "atk": 94,
+        "int": 35,
+        "elx": 166
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "int",
+          "plus7": 22,
+          "r1MinP": 16
+        },
+        {
+          "k": "elx",
+          "plus7": 104,
+          "r1MinP": 90
+        }
+      ],
+      "stagnatedAt7r": [],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "w:staff:7:1",
+      "name": "Oasis Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 69,
+        "int": 21,
+        "mana": 160,
+        "elx": 88,
+        "rFire": 0.32,
+        "rBolt": 0.32
+      },
+      "s1r": {
+        "atk": 80,
+        "int": 24,
+        "mana": 100,
+        "elx": 64,
+        "rFire": 0.2,
+        "rBolt": 0.2
+      },
+      "s7r": {
+        "atk": 110,
+        "int": 34,
+        "mana": 160,
+        "elx": 141,
+        "rFire": 0.32,
+        "rBolt": 0.32
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mana",
+          "plus7": 160,
+          "r1MinP": 100
+        },
+        {
+          "k": "elx",
+          "plus7": 88,
+          "r1MinP": 64
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.32,
+          "r1MinP": 0.2
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.32,
+          "r1MinP": 0.2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mana",
+          "plus7": 160,
+          "plus7r": 160
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.32,
+          "plus7r": 0.32
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.32,
+          "plus7r": 0.32
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mana"
+      ]
+    },
+    {
+      "b": "w:staff:0",
+      "name": "Wood Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 50,
+        "elx": 56
+      },
+      "s1r": {
+        "atk": 42,
+        "elx": 13
+      },
+      "s7r": {
+        "atk": 80,
+        "elx": 90
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "atk",
+          "plus7": 50,
+          "r1MinP": 42
+        },
+        {
+          "k": "elx",
+          "plus7": 56,
+          "r1MinP": 13
+        }
+      ],
+      "stagnatedAt7r": [],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "w:staff:1",
+      "name": "Wizard Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 54,
+        "elx": 56
+      },
+      "s1r": {
+        "atk": 48,
+        "elx": 13
+      },
+      "s7r": {
+        "atk": 86,
+        "elx": 90
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "atk",
+          "plus7": 54,
+          "r1MinP": 48
+        },
+        {
+          "k": "elx",
+          "plus7": 56,
+          "r1MinP": 13
+        }
+      ],
+      "stagnatedAt7r": [],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:kurtcekici",
+      "name": "Lycaon Hammer",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 88,
+        "str": 17,
+        "vit": 7,
+        "int": 7,
+        "rFire": 0.5,
+        "rIce": 0.5,
+        "rBolt": 0.5
+      },
+      "s1r": {
+        "atk": 109,
+        "str": 11,
+        "vit": 4,
+        "int": 6,
+        "rFire": 0.25,
+        "rIce": 0.25,
+        "rBolt": 0.25
+      },
+      "s7r": {
+        "atk": 141,
+        "str": 17,
+        "vit": 7,
+        "int": 11,
+        "rFire": 0.5,
+        "rIce": 0.5,
+        "rBolt": 0.5
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 17,
+          "r1MinP": 11
+        },
+        {
+          "k": "vit",
+          "plus7": 7,
+          "r1MinP": 4
+        },
+        {
+          "k": "int",
+          "plus7": 7,
+          "r1MinP": 6
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.5,
+          "r1MinP": 0.25
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.5,
+          "r1MinP": 0.25
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.5,
+          "r1MinP": 0.25
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 17,
+          "plus7r": 17
+        },
+        {
+          "k": "vit",
+          "plus7": 7,
+          "plus7r": 7
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.5,
+          "plus7r": 0.5
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.5,
+          "plus7r": 0.5
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.5,
+          "plus7r": 0.5
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str",
+        "vit"
+      ]
+    },
+    {
+      "b": "u:bozkurtcekici",
+      "name": "Lupus Hammer",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 69,
+        "vit": 7,
+        "int": 24,
+        "mana": 170,
+        "rIce": 0.5
+      },
+      "s1r": {
+        "atk": 85,
+        "vit": 4,
+        "int": 26,
+        "mana": 115,
+        "rIce": 0.25
+      },
+      "s7r": {
+        "atk": 110,
+        "vit": 7,
+        "int": 38,
+        "mana": 170,
+        "rIce": 0.5
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 7,
+          "r1MinP": 4
+        },
+        {
+          "k": "mana",
+          "plus7": 170,
+          "r1MinP": 115
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.5,
+          "r1MinP": 0.25
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 7,
+          "plus7r": 7
+        },
+        {
+          "k": "mana",
+          "plus7": 170,
+          "plus7r": 170
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.5,
+          "plus7r": 0.5
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit",
+        "mana"
+      ]
+    },
+    {
+      "b": "u:kamtokmagi",
+      "name": "Smite Hammer",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 119,
+        "hp": 180,
+        "str": 11,
+        "mana": 190,
+        "pdmg": 80
+      },
+      "s1r": {
+        "atk": 147,
+        "hp": 120,
+        "str": 5,
+        "mana": 130,
+        "pdmg": 20
+      },
+      "s7r": {
+        "atk": 190,
+        "hp": 180,
+        "str": 11,
+        "mana": 190,
+        "pdmg": 80
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "hp",
+          "plus7": 180,
+          "r1MinP": 120
+        },
+        {
+          "k": "str",
+          "plus7": 11,
+          "r1MinP": 5
+        },
+        {
+          "k": "mana",
+          "plus7": 190,
+          "r1MinP": 130
+        },
+        {
+          "k": "pdmg",
+          "plus7": 80,
+          "r1MinP": 20
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "hp",
+          "plus7": 180,
+          "plus7r": 180
+        },
+        {
+          "k": "str",
+          "plus7": 11,
+          "plus7r": 11
+        },
+        {
+          "k": "mana",
+          "plus7": 190,
+          "plus7r": 190
+        },
+        {
+          "k": "pdmg",
+          "plus7": 80,
+          "plus7r": 80
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "hp",
+        "str",
+        "mana"
+      ]
+    },
+    {
+      "b": "w:bow:7",
+      "name": "Iron Bow",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 107,
+        "pdmg": 70
+      },
+      "s1r": {
+        "atk": 134,
+        "pdmg": 10
+      },
+      "s7r": {
+        "atk": 171,
+        "pdmg": 70
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "r1MinP": 10
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "plus7r": 70
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:kitinyayi",
+      "name": "Chitin Bow",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 106,
+        "mana": 280,
+        "pdmg": 70,
+        "rPoison": 0.6
+      },
+      "s1r": {
+        "atk": 146,
+        "mana": 100,
+        "pdmg": 10,
+        "rPoison": 0.3
+      },
+      "s7r": {
+        "atk": 170,
+        "mana": 280,
+        "pdmg": 70,
+        "rPoison": 0.6
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mana",
+          "plus7": 280,
+          "r1MinP": 100
+        },
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "r1MinP": 10
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.6,
+          "r1MinP": 0.3
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mana",
+          "plus7": 280,
+          "plus7r": 280
+        },
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "plus7r": 70
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.6,
+          "plus7r": 0.6
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mana"
+      ]
+    },
+    {
+      "b": "u:tolunyayi",
+      "name": "Eagle's Eye",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 110,
+        "hp": 160,
+        "str": 12,
+        "mana": 160,
+        "pdmg": 80,
+        "rSword": 0.06,
+        "rFire": 0.21,
+        "rIce": 0.21
+      },
+      "s1r": {
+        "atk": 137,
+        "hp": 100,
+        "str": 6,
+        "mana": 100,
+        "pdmg": 20,
+        "rSword": 0.01,
+        "rFire": 0.15,
+        "rIce": 0.15
+      },
+      "s7r": {
+        "atk": 176,
+        "hp": 160,
+        "str": 12,
+        "mana": 160,
+        "pdmg": 80,
+        "rSword": 0.06,
+        "rFire": 0.21,
+        "rIce": 0.21
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "hp",
+          "plus7": 160,
+          "r1MinP": 100
+        },
+        {
+          "k": "str",
+          "plus7": 12,
+          "r1MinP": 6
+        },
+        {
+          "k": "mana",
+          "plus7": 160,
+          "r1MinP": 100
+        },
+        {
+          "k": "pdmg",
+          "plus7": 80,
+          "r1MinP": 20
+        },
+        {
+          "k": "rSword",
+          "plus7": 0.06,
+          "r1MinP": 0.01
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.21,
+          "r1MinP": 0.15
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.21,
+          "r1MinP": 0.15
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "hp",
+          "plus7": 160,
+          "plus7r": 160
+        },
+        {
+          "k": "str",
+          "plus7": 12,
+          "plus7r": 12
+        },
+        {
+          "k": "mana",
+          "plus7": 160,
+          "plus7r": 160
+        },
+        {
+          "k": "pdmg",
+          "plus7": 80,
+          "plus7r": 80
+        },
+        {
+          "k": "rSword",
+          "plus7": 0.06,
+          "plus7r": 0.06
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.21,
+          "plus7r": 0.21
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.21,
+          "plus7r": 0.21
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "hp",
+        "str",
+        "mana"
+      ]
+    },
+    {
+      "b": "w:xbow:7",
+      "name": "Iron Crossbow",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 99,
+        "pdmg": 70
+      },
+      "s1r": {
+        "atk": 121,
+        "pdmg": 10
+      },
+      "s7r": {
+        "atk": 158,
+        "pdmg": 70
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "r1MinP": 10
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 70,
+          "plus7r": 70
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:lugias",
+      "name": "Lugias",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 120,
+        "vit": 13,
+        "dex": 24,
+        "pdmg": 80
+      },
+      "s1r": {
+        "atk": 142,
+        "vit": 6,
+        "dex": 12,
+        "pdmg": 20
+      },
+      "s7r": {
+        "atk": 192,
+        "vit": 13,
+        "dex": 24,
+        "pdmg": 80
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 13,
+          "r1MinP": 6
+        },
+        {
+          "k": "dex",
+          "plus7": 24,
+          "r1MinP": 12
+        },
+        {
+          "k": "pdmg",
+          "plus7": 80,
+          "r1MinP": 20
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 13,
+          "plus7r": 13
+        },
+        {
+          "k": "dex",
+          "plus7": 24,
+          "plus7r": 24
+        },
+        {
+          "k": "pdmg",
+          "plus7": 80,
+          "plus7r": 80
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit",
+        "dex"
+      ]
+    },
+    {
+      "b": "u:hanguk",
+      "name": "Hanguk Sword",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 102,
+        "str": 13,
+        "pdmg": 100
+      },
+      "s1r": {
+        "atk": 114,
+        "str": 6,
+        "pdmg": 40
+      },
+      "s7r": {
+        "atk": 163,
+        "str": 13,
+        "pdmg": 100
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 13,
+          "r1MinP": 6
+        },
+        {
+          "k": "pdmg",
+          "plus7": 100,
+          "r1MinP": 40
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 13,
+          "plus7r": 13
+        },
+        {
+          "k": "pdmg",
+          "plus7": 100,
+          "plus7r": 100
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:kutsalasa",
+      "name": "Holy Animor",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 107,
+        "def": 23,
+        "vit": 14,
+        "int": 14,
+        "mpRec": 0.04,
+        "rPoison": 0.38,
+        "rMagic": 0.38
+      },
+      "s1r": {
+        "atk": 136,
+        "def": 27,
+        "vit": 8,
+        "int": 13,
+        "rPoison": 0.25,
+        "rMagic": 0.25
+      },
+      "s7r": {
+        "atk": 171,
+        "def": 37,
+        "vit": 14,
+        "int": 22,
+        "mpRec": 0.04,
+        "rPoison": 0.38,
+        "rMagic": 0.38
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 14,
+          "r1MinP": 8
+        },
+        {
+          "k": "int",
+          "plus7": 14,
+          "r1MinP": 13
+        },
+        {
+          "k": "mpRec",
+          "plus7": 0.04,
+          "r1MinP": 0
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.38,
+          "r1MinP": 0.25
+        },
+        {
+          "k": "rMagic",
+          "plus7": 0.38,
+          "r1MinP": 0.25
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 14,
+          "plus7r": 14
+        },
+        {
+          "k": "mpRec",
+          "plus7": 0.04,
+          "plus7r": 0.04
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.38,
+          "plus7r": 0.38
+        },
+        {
+          "k": "rMagic",
+          "plus7": 0.38,
+          "plus7r": 0.38
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:helenid",
+      "name": "Helenid",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 114,
+        "pdmg": 100
+      },
+      "s1r": {
+        "atk": 142,
+        "pdmg": 40
+      },
+      "s7r": {
+        "atk": 183,
+        "pdmg": 100
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "pdmg",
+          "plus7": 100,
+          "r1MinP": 40
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "pdmg",
+          "plus7": 100,
+          "plus7r": 100
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:erenion",
+      "name": "Wreath of Erenion",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 91,
+        "str": 11,
+        "mp": 7,
+        "mana": 195,
+        "fire": 78,
+        "rBolt": 0.5
+      },
+      "s1r": {
+        "atk": 110,
+        "str": 5,
+        "mp": 2,
+        "mana": 45,
+        "fire": 58,
+        "rBolt": 0.2
+      },
+      "s7r": {
+        "atk": 146,
+        "str": 11,
+        "mp": 7,
+        "mana": 195,
+        "fire": 125,
+        "rBolt": 0.5
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 11,
+          "r1MinP": 5
+        },
+        {
+          "k": "mp",
+          "plus7": 7,
+          "r1MinP": 2
+        },
+        {
+          "k": "mana",
+          "plus7": 195,
+          "r1MinP": 45
+        },
+        {
+          "k": "fire",
+          "plus7": 78,
+          "r1MinP": 58
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.5,
+          "r1MinP": 0.2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 11,
+          "plus7r": 11
+        },
+        {
+          "k": "mp",
+          "plus7": 7,
+          "plus7r": 7
+        },
+        {
+          "k": "mana",
+          "plus7": 195,
+          "plus7r": 195
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.5,
+          "plus7r": 0.5
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str",
+        "mp",
+        "mana"
+      ]
+    },
+    {
+      "b": "u:kanasa",
+      "name": "Hell Blood",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 121,
+        "int": 22,
+        "fire": 40,
+        "rFire": 0.32
+      },
+      "s1r": {
+        "atk": 158,
+        "int": 19,
+        "fire": 24,
+        "rFire": 0.22
+      },
+      "s7r": {
+        "atk": 194,
+        "int": 35,
+        "fire": 64,
+        "rFire": 0.32
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "int",
+          "plus7": 22,
+          "r1MinP": 19
+        },
+        {
+          "k": "fire",
+          "plus7": 40,
+          "r1MinP": 24
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.32,
+          "r1MinP": 0.22
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "rFire",
+          "plus7": 0.32,
+          "plus7r": 0.32
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:garp",
+      "name": "Garp",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 121,
+        "int": 22,
+        "bolt": 40,
+        "rBolt": 0.32
+      },
+      "s1r": {
+        "atk": 158,
+        "int": 19,
+        "bolt": 24,
+        "rBolt": 0.22
+      },
+      "s7r": {
+        "atk": 194,
+        "int": 35,
+        "bolt": 64,
+        "rBolt": 0.32
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "int",
+          "plus7": 22,
+          "r1MinP": 19
+        },
+        {
+          "k": "bolt",
+          "plus7": 40,
+          "r1MinP": 24
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.32,
+          "r1MinP": 0.22
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "rBolt",
+          "plus7": 0.32,
+          "plus7r": 0.32
+        }
+      ],
+      "losesStatEvenAt7r": []
+    },
+    {
+      "b": "u:ayazsiperi",
+      "name": "Dread Shield",
+      "kind": "shield",
+      "maxP": 10,
+      "s7": {
+        "def": 365,
+        "vit": 11,
+        "rFire": 0.48,
+        "rBolt": 0.48,
+        "rDagger": 0.1,
+        "rAxe": 0.2,
+        "rSpear": 0.2
+      },
+      "s1r": {
+        "def": 293,
+        "vit": 5,
+        "rFire": 0.3,
+        "rBolt": 0.3,
+        "rDagger": 0.1,
+        "rAxe": 0.2,
+        "rSpear": 0.2
+      },
+      "s7r": {
+        "def": 584,
+        "vit": 11,
+        "rFire": 0.48,
+        "rBolt": 0.48,
+        "rDagger": 0.1,
+        "rAxe": 0.2,
+        "rSpear": 0.2
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 365,
+          "r1MinP": 293
+        },
+        {
+          "k": "vit",
+          "plus7": 11,
+          "r1MinP": 5
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.48,
+          "r1MinP": 0.3
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.48,
+          "r1MinP": 0.3
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 11,
+          "plus7r": 11
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.48,
+          "plus7r": 0.48
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.48,
+          "plus7r": 0.48
+        },
+        {
+          "k": "rDagger",
+          "plus7": 0.1,
+          "plus7r": 0.1
+        },
+        {
+          "k": "rAxe",
+          "plus7": 0.2,
+          "plus7r": 0.2
+        },
+        {
+          "k": "rSpear",
+          "plus7": 0.2,
+          "plus7r": 0.2
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:chitin_w_helm",
+      "name": "Chitin Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 104,
+        "str": 15
+      },
+      "s1r": {
+        "def": 131,
+        "str": 2
+      },
+      "s7r": {
+        "def": 166,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:chitin_w_chest",
+      "name": "Chitin Pauldron",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 155,
+        "str": 15
+      },
+      "s1r": {
+        "def": 195,
+        "str": 2
+      },
+      "s7r": {
+        "def": 248,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:chitin_w_legs",
+      "name": "Chitin Pads",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 129,
+        "str": 15
+      },
+      "s1r": {
+        "def": 165,
+        "str": 2
+      },
+      "s7r": {
+        "def": 206,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:chitin_w_gloves",
+      "name": "Chitin Gauntlets",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 70,
+        "str": 15
+      },
+      "s1r": {
+        "def": 90,
+        "str": 2
+      },
+      "s7r": {
+        "def": 112,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:chitin_w_boots",
+      "name": "Chitin Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 70,
+        "str": 15
+      },
+      "s1r": {
+        "def": 90,
+        "str": 2
+      },
+      "s7r": {
+        "def": 112,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:fplate_w_helm",
+      "name": "Full Plate Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 85,
+        "str": 15
+      },
+      "s1r": {
+        "def": 101,
+        "str": 2
+      },
+      "s7r": {
+        "def": 136,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:fplate_w_chest",
+      "name": "Full Plate Pauldron",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 124,
+        "str": 15
+      },
+      "s1r": {
+        "def": 150,
+        "str": 2
+      },
+      "s7r": {
+        "def": 198,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:fplate_w_legs",
+      "name": "Full Plate Pads",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 106,
+        "str": 15
+      },
+      "s1r": {
+        "def": 126,
+        "str": 2
+      },
+      "s7r": {
+        "def": 170,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:fplate_w_gloves",
+      "name": "Full Plate Gauntlets",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 58,
+        "str": 15
+      },
+      "s1r": {
+        "def": 69,
+        "str": 2
+      },
+      "s7r": {
+        "def": 93,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:fplate_w_boots",
+      "name": "Full Plate Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 58,
+        "str": 15
+      },
+      "s1r": {
+        "def": 69,
+        "str": 2
+      },
+      "s7r": {
+        "def": 93,
+        "str": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "str",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "str"
+      ]
+    },
+    {
+      "b": "u:chitin_r_helm",
+      "name": "Rogue Chitin Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 81,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 99,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 130,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:chitin_r_chest",
+      "name": "Rogue Chitin Pauldron",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 120,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 146,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 192,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:chitin_r_legs",
+      "name": "Rogue Chitin Pads",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 101,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 123,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 162,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:chitin_r_gloves",
+      "name": "Rogue Chitin Gauntlets",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 55,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 67,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 88,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:chitin_r_boots",
+      "name": "Rogue Chitin Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 55,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 67,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 88,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:fplate_r_helm",
+      "name": "Rogue Full Plate Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 62,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 69,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 99,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:fplate_r_chest",
+      "name": "Rogue Full Plate Pauldron",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 93,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 102,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 149,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:fplate_r_legs",
+      "name": "Rogue Full Plate Pads",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 78,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 86,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 125,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:fplate_r_gloves",
+      "name": "Rogue Full Plate Gauntlets",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 42,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 46,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 67,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:fplate_r_boots",
+      "name": "Rogue Full Plate Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 42,
+        "dex": 15
+      },
+      "s1r": {
+        "def": 46,
+        "dex": 2
+      },
+      "s7r": {
+        "def": 67,
+        "dex": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "dex",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "dex"
+      ]
+    },
+    {
+      "b": "u:chitin_p_helm",
+      "name": "Priest Chitin Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 92,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 115,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 147,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:chitin_p_chest",
+      "name": "Priest Chitin Pauldron",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 137,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 171,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 219,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:chitin_p_legs",
+      "name": "Priest Chitin Pads",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 115,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 144,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 184,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:chitin_p_gloves",
+      "name": "Priest Chitin Gauntlets",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 63,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 78,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 101,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:chitin_p_boots",
+      "name": "Priest Chitin Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 63,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 78,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 101,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:fplate_p_helm",
+      "name": "Priest Full Plate Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 74,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 85,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 118,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:fplate_p_chest",
+      "name": "Priest Full Plate Pauldron",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 108,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 128,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 173,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:fplate_p_legs",
+      "name": "Priest Full Plate Pads",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 92,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 106,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 147,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:fplate_p_gloves",
+      "name": "Priest Full Plate Gauntlets",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 50,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 58,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 80,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:fplate_p_boots",
+      "name": "Priest Full Plate Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 50,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 58,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 80,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:crimson_m_helm",
+      "name": "Crimson Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 72,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 83,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 115,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crimson_m_chest",
+      "name": "Crimson Robe",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 106,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 125,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 170,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crimson_m_legs",
+      "name": "Crimson Pants",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 89,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 104,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 142,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crimson_m_gloves",
+      "name": "Crimson Gloves",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 49,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 58,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 78,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crimson_m_boots",
+      "name": "Crimson Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 49,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 58,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 78,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crystal_m_helm",
+      "name": "Crystal Helmet",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 60,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 66,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 96,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crystal_m_chest",
+      "name": "Crystal Robe",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 87,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 93,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 139,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crystal_m_legs",
+      "name": "Crystal Pants",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 75,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 82,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 120,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crystal_m_gloves",
+      "name": "Crystal Gloves",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 41,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 45,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 66,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:crystal_m_boots",
+      "name": "Crystal Boots",
+      "kind": "armor",
+      "maxP": 10,
+      "s7": {
+        "def": 41,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 45,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 66,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:linen_hp_helm",
+      "name": "Mage Linen Cap (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 36,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 30,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 58,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 36,
+          "r1MinP": 30
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:linen_hp_chest",
+      "name": "Mage Linen Robe (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 50,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 45,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 80,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 50,
+          "r1MinP": 45
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:linen_hp_legs",
+      "name": "Mage Linen Pants (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 45,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 37,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 72,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 45,
+          "r1MinP": 37
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:linen_hp_gloves",
+      "name": "Mage Leather Gloves (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 26,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 22,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 42,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 26,
+          "r1MinP": 22
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:linen_hp_boots",
+      "name": "Mage Leather Boots (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 26,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 22,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 42,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 26,
+          "r1MinP": 22
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:linen_mp_helm",
+      "name": "Mage Linen Cap (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 36,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 30,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 58,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 36,
+          "r1MinP": 30
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:linen_mp_chest",
+      "name": "Mage Linen Robe (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 50,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 45,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 80,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 50,
+          "r1MinP": 45
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:linen_mp_legs",
+      "name": "Mage Linen Pants (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 45,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 37,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 72,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 45,
+          "r1MinP": 37
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:linen_mp_gloves",
+      "name": "Mage Leather Gloves (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 26,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 22,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 42,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 26,
+          "r1MinP": 22
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:linen_mp_boots",
+      "name": "Mage Leather Boots (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 26,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 22,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 42,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 26,
+          "r1MinP": 22
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:wool_hp_helm",
+      "name": "Wizard Hat (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 28,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 18,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 45,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 28,
+          "r1MinP": 18
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:wool_hp_chest",
+      "name": "Wool Robe (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 38,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 26,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 61,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 38,
+          "r1MinP": 26
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:wool_hp_legs",
+      "name": "Wool Pants (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 35,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 21,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 56,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 35,
+          "r1MinP": 21
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:wool_hp_gloves",
+      "name": "Mage Gloves (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 21,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 13,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 34,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 21,
+          "r1MinP": 13
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:wool_hp_boots",
+      "name": "Mage Boots (HP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 21,
+        "vit": 15
+      },
+      "s1r": {
+        "def": 13,
+        "vit": 2
+      },
+      "s7r": {
+        "def": 34,
+        "vit": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 21,
+          "r1MinP": 13
+        },
+        {
+          "k": "vit",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "vit",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "vit"
+      ]
+    },
+    {
+      "b": "u:wool_mp_helm",
+      "name": "Wizard Hat (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 28,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 18,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 45,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 28,
+          "r1MinP": 18
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:wool_mp_chest",
+      "name": "Wool Robe (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 38,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 26,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 61,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 38,
+          "r1MinP": 26
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:wool_mp_legs",
+      "name": "Wool Pants (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 35,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 21,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 56,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 35,
+          "r1MinP": 21
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:wool_mp_gloves",
+      "name": "Mage Gloves (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 21,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 13,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 34,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 21,
+          "r1MinP": 13
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:wool_mp_boots",
+      "name": "Mage Boots (MP)",
+      "kind": "armor",
+      "maxP": 9,
+      "s7": {
+        "def": 21,
+        "mp": 15
+      },
+      "s1r": {
+        "def": 13,
+        "mp": 2
+      },
+      "s7r": {
+        "def": 34,
+        "mp": 15
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "def",
+          "plus7": 21,
+          "r1MinP": 13
+        },
+        {
+          "k": "mp",
+          "plus7": 15,
+          "r1MinP": 2
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "mp",
+          "plus7": 15,
+          "plus7r": 15
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "mp"
+      ]
+    },
+    {
+      "b": "u:lycaonstaff",
+      "name": "Lycaon Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 70,
+        "hp": 190,
+        "mp": 18,
+        "mana": 150,
+        "mpRec": 0.15,
+        "rFire": 0.55,
+        "rPoison": 0.4
+      },
+      "s1r": {
+        "atk": 70,
+        "hp": 70,
+        "mp": 12,
+        "mana": 30,
+        "mpRec": 0.15,
+        "rFire": 0.4,
+        "rPoison": 0.1
+      },
+      "s7r": {
+        "atk": 112,
+        "hp": 190,
+        "mp": 18,
+        "mana": 150,
+        "mpRec": 0.15,
+        "rFire": 0.55,
+        "rPoison": 0.4
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "hp",
+          "plus7": 190,
+          "r1MinP": 70
+        },
+        {
+          "k": "mp",
+          "plus7": 18,
+          "r1MinP": 12
+        },
+        {
+          "k": "mana",
+          "plus7": 150,
+          "r1MinP": 30
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.55,
+          "r1MinP": 0.4
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.4,
+          "r1MinP": 0.1
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "hp",
+          "plus7": 190,
+          "plus7r": 190
+        },
+        {
+          "k": "mp",
+          "plus7": 18,
+          "plus7r": 18
+        },
+        {
+          "k": "mana",
+          "plus7": 150,
+          "plus7r": 150
+        },
+        {
+          "k": "mpRec",
+          "plus7": 0.15,
+          "plus7r": 0.15
+        },
+        {
+          "k": "rFire",
+          "plus7": 0.55,
+          "plus7r": 0.55
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.4,
+          "plus7r": 0.4
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "hp",
+        "mp",
+        "mana"
+      ]
+    },
+    {
+      "b": "u:lupusstaff",
+      "name": "Lupus Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 70,
+        "hp": 190,
+        "mp": 18,
+        "mana": 150,
+        "mpRec": 0.15,
+        "rIce": 0.55,
+        "rPoison": 0.4
+      },
+      "s1r": {
+        "atk": 70,
+        "hp": 70,
+        "mp": 12,
+        "mana": 30,
+        "mpRec": 0.15,
+        "rIce": 0.4,
+        "rPoison": 0.1
+      },
+      "s7r": {
+        "atk": 112,
+        "hp": 190,
+        "mp": 18,
+        "mana": 150,
+        "mpRec": 0.15,
+        "rIce": 0.55,
+        "rPoison": 0.4
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "hp",
+          "plus7": 190,
+          "r1MinP": 70
+        },
+        {
+          "k": "mp",
+          "plus7": 18,
+          "r1MinP": 12
+        },
+        {
+          "k": "mana",
+          "plus7": 150,
+          "r1MinP": 30
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.55,
+          "r1MinP": 0.4
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.4,
+          "r1MinP": 0.1
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "hp",
+          "plus7": 190,
+          "plus7r": 190
+        },
+        {
+          "k": "mp",
+          "plus7": 18,
+          "plus7r": 18
+        },
+        {
+          "k": "mana",
+          "plus7": 150,
+          "plus7r": 150
+        },
+        {
+          "k": "mpRec",
+          "plus7": 0.15,
+          "plus7r": 0.15
+        },
+        {
+          "k": "rIce",
+          "plus7": 0.55,
+          "plus7r": 0.55
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.4,
+          "plus7r": 0.4
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "hp",
+        "mp",
+        "mana"
+      ]
+    },
+    {
+      "b": "u:lobostaff",
+      "name": "Lobo Staff",
+      "kind": "weapon",
+      "maxP": 10,
+      "s7": {
+        "atk": 70,
+        "hp": 190,
+        "mp": 18,
+        "mana": 150,
+        "mpRec": 0.15,
+        "rBolt": 0.55,
+        "rPoison": 0.4
+      },
+      "s1r": {
+        "atk": 70,
+        "hp": 70,
+        "mp": 12,
+        "mana": 30,
+        "mpRec": 0.15,
+        "rBolt": 0.4,
+        "rPoison": 0.1
+      },
+      "s7r": {
+        "atk": 112,
+        "hp": 190,
+        "mp": 18,
+        "mana": 150,
+        "mpRec": 0.15,
+        "rBolt": 0.55,
+        "rPoison": 0.4
+      },
+      "droppedAtRebirth": [
+        {
+          "k": "hp",
+          "plus7": 190,
+          "r1MinP": 70
+        },
+        {
+          "k": "mp",
+          "plus7": 18,
+          "r1MinP": 12
+        },
+        {
+          "k": "mana",
+          "plus7": 150,
+          "r1MinP": 30
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.55,
+          "r1MinP": 0.4
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.4,
+          "r1MinP": 0.1
+        }
+      ],
+      "stagnatedAt7r": [
+        {
+          "k": "hp",
+          "plus7": 190,
+          "plus7r": 190
+        },
+        {
+          "k": "mp",
+          "plus7": 18,
+          "plus7r": 18
+        },
+        {
+          "k": "mana",
+          "plus7": 150,
+          "plus7r": 150
+        },
+        {
+          "k": "mpRec",
+          "plus7": 0.15,
+          "plus7r": 0.15
+        },
+        {
+          "k": "rBolt",
+          "plus7": 0.55,
+          "plus7r": 0.55
+        },
+        {
+          "k": "rPoison",
+          "plus7": 0.4,
+          "plus7r": 0.4
+        }
+      ],
+      "losesStatEvenAt7r": [
+        "hp",
+        "mp",
+        "mana"
+      ]
+    }
+  ],
+  "buildSummaries": {
+    "warrior": {
+      "grip_sword": {
+        "legal": true,
+        "grip": true,
+        "gearScore": 1663,
+        "maxHp": 5289,
+        "atk": 1625,
+        "mag": 0,
+        "def": 1106,
+        "spd": 133,
+        "crit": 0.1597,
+        "pen": 0.06,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5571
+      },
+      "shield_sword": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1819,
+        "maxHp": 5843,
+        "atk": 1542,
+        "mag": 0,
+        "def": 1224,
+        "spd": 133,
+        "crit": 0.2414,
+        "pen": 0.06,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5637
+      },
+      "dual_sword": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1819,
+        "maxHp": 5289,
+        "atk": 1625,
+        "mag": 0,
+        "def": 1106,
+        "spd": 133,
+        "crit": 0.2414,
+        "pen": 0.12,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5571
+      },
+      "sword2": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1663,
+        "maxHp": 5289,
+        "atk": 1635,
+        "mag": 0,
+        "def": 1106,
+        "spd": 133,
+        "crit": 0.1797,
+        "pen": 0.066,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5591
+      },
+      "axe2": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1663,
+        "maxHp": 5289,
+        "atk": 1652,
+        "mag": 0,
+        "def": 1106,
+        "spd": 133,
+        "crit": 0.1597,
+        "pen": 0.084,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5625
+      },
+      "lance_raptor_t6": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1663,
+        "maxHp": 5468,
+        "atk": 1652,
+        "mag": 0,
+        "def": 1106,
+        "spd": 133,
+        "crit": 0.1597,
+        "pen": 0.06,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5643
+      },
+      "mace2": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1663,
+        "maxHp": 4915,
+        "atk": 1696,
+        "mag": 0,
+        "def": 1098,
+        "spd": 133,
+        "crit": 0.1597,
+        "pen": 0,
+        "wfx": "lightning",
+        "pdmg": 70,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5664
+      },
+      "spear": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1663,
+        "maxHp": 5289,
+        "atk": 1616,
+        "mag": 0,
+        "def": 1106,
+        "spd": 135,
+        "crit": 0.1597,
+        "pen": 0.072,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5555
+      },
+      "ko_lugias_hanguk": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 2099,
+        "maxHp": 8974,
+        "atk": 2340,
+        "mag": 0,
+        "def": 1602,
+        "spd": 116,
+        "crit": 0.2321,
+        "pen": 0,
+        "wfx": "flame",
+        "pdmg": 180,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 8096
+      },
+      "ko_raptor": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1911,
+        "maxHp": 8393,
+        "atk": 2080,
+        "mag": 0,
+        "def": 1499,
+        "spd": 116,
+        "crit": 0.1624,
+        "pen": 0,
+        "wfx": "poison",
+        "pdmg": 35,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 7364
+      }
+    },
+    "rogue": {
+      "dual_dagger_common": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1819,
+        "maxHp": 3701,
+        "atk": 1238,
+        "mag": 0,
+        "def": 918,
+        "spd": 175,
+        "crit": 0.422,
+        "pen": 0.072,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4398
+      },
+      "dual_dagger_t6": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1781,
+        "maxHp": 3261,
+        "atk": 1205,
+        "mag": 0,
+        "def": 907,
+        "spd": 174,
+        "crit": 0.4084,
+        "pen": 0,
+        "wfx": "poison",
+        "pdmg": 42,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4271
+      },
+      "dual_jamadar_t7": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1819,
+        "maxHp": 3701,
+        "atk": 1189,
+        "mag": 0,
+        "def": 918,
+        "spd": 175,
+        "crit": 0.402,
+        "pen": 0.096,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4300
+      },
+      "grip_dagger_t7": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1674,
+        "maxHp": 3701,
+        "atk": 1114,
+        "mag": 0,
+        "def": 918,
+        "spd": 157,
+        "crit": 0.3872,
+        "pen": 0.036,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4132
+      },
+      "bow_iron_t7": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1674,
+        "maxHp": 3382,
+        "atk": 1176,
+        "mag": 0,
+        "def": 911,
+        "spd": 159,
+        "crit": 0.3842,
+        "pen": 0,
+        "wfx": "poison",
+        "pdmg": 70,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4216
+      },
+      "xbow_iron_t7": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1674,
+        "maxHp": 3404,
+        "atk": 1162,
+        "mag": 0,
+        "def": 912,
+        "spd": 159,
+        "crit": 0.3837,
+        "pen": 0,
+        "wfx": "poison",
+        "pdmg": 70,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4191
+      },
+      "xbow_helenid": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1821,
+        "maxHp": 5148,
+        "atk": 1751,
+        "mag": 0,
+        "def": 1236,
+        "spd": 166,
+        "crit": 0.4057,
+        "pen": 0,
+        "wfx": "glacier",
+        "pdmg": 100,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 6037
+      },
+      "dual_shard_plus_dv": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1941,
+        "maxHp": 5856,
+        "atk": 1808,
+        "mag": 0,
+        "def": 1191,
+        "spd": 165,
+        "crit": 0.4664,
+        "pen": 0.072,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 6153
+      }
+    },
+    "caster": {
+      "alaz_common_staff": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1872,
+        "maxHp": 2906,
+        "atk": 183,
+        "mag": 932,
+        "def": 542,
+        "spd": 139,
+        "crit": 0.2614,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 366,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 3473
+      },
+      "alaz_crimson_garp": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1949,
+        "maxHp": 4984,
+        "atk": 314,
+        "mag": 1478,
+        "def": 1010,
+        "spd": 122,
+        "crit": 0.2204,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 115,
+        "mpRec": 0,
+        "power": 5719
+      },
+      "alaz_paper_mp": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1673,
+        "maxHp": 2828,
+        "atk": 198,
+        "mag": 1224,
+        "def": 531,
+        "spd": 116,
+        "crit": 0.2133,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 410,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4039
+      },
+      "alaz_paper_hp": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1673,
+        "maxHp": 4685,
+        "atk": 198,
+        "mag": 819,
+        "def": 573,
+        "spd": 116,
+        "crit": 0.2133,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 410,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 3478
+      },
+      "otaci_mace_shield": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1819,
+        "maxHp": 5588,
+        "atk": 461,
+        "mag": 810,
+        "def": 1047,
+        "spd": 160,
+        "crit": 0.1765,
+        "pen": 0.048,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4831
+      },
+      "otaci_holy_animor": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 2124,
+        "maxHp": 9052,
+        "atk": 720,
+        "mag": 817,
+        "def": 1895,
+        "spd": 139,
+        "crit": 0.229,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0.04,
+        "power": 6961
+      },
+      "bozan_mace_shield": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1819,
+        "maxHp": 5588,
+        "atk": 461,
+        "mag": 810,
+        "def": 1047,
+        "spd": 160,
+        "crit": 0.1765,
+        "pen": 0.048,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4831
+      },
+      "bozan_iron_impact": {
+        "legal": false,
+        "grip": false,
+        "gearScore": 22,
+        "maxHp": 2550,
+        "atk": 553,
+        "mag": 334,
+        "def": 157,
+        "spd": 100,
+        "crit": 0.06,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 2365
+      }
+    }
+  },
+  "pairwiseMatches": [
+    {
+      "label": "rogue_dual_shard_vs_bow",
+      "n": 32,
+      "wins": 27,
+      "draws": 0,
+      "losses": 5,
+      "winRate": 0.8438,
+      "avgTurns": 6.22
+    },
+    {
+      "label": "rogue_dual_jamadar_vs_xbow",
+      "n": 32,
+      "wins": 22,
+      "draws": 0,
+      "losses": 10,
+      "winRate": 0.6875,
+      "avgTurns": 6.53
+    },
+    {
+      "label": "rogue_bow_vs_xbow_same_nisanci",
+      "n": 32,
+      "wins": 15,
+      "draws": 0,
+      "losses": 17,
+      "winRate": 0.4688,
+      "avgTurns": 6.56
+    },
+    {
+      "label": "war_dual_sword_vs_grip_sword",
+      "n": 32,
+      "wins": 28,
+      "draws": 0,
+      "losses": 4,
+      "winRate": 0.875,
+      "avgTurns": 14.69
+    },
+    {
+      "label": "war_axe2_vs_sword2",
+      "n": 32,
+      "wins": 18,
+      "draws": 0,
+      "losses": 14,
+      "winRate": 0.5625,
+      "avgTurns": 16.06
+    },
+    {
+      "label": "war_axe2_vs_mace2",
+      "n": 32,
+      "wins": 22,
+      "draws": 0,
+      "losses": 10,
+      "winRate": 0.6875,
+      "avgTurns": 15.38
+    },
+    {
+      "label": "war_dual_vs_shield",
+      "n": 32,
+      "wins": 10,
+      "draws": 0,
+      "losses": 22,
+      "winRate": 0.3125,
+      "avgTurns": 15.38
+    },
+    {
+      "label": "ko_bis_agu_vs_yaran",
+      "n": 32,
+      "wins": 13,
+      "draws": 0,
+      "losses": 19,
+      "winRate": 0.4063,
+      "avgTurns": 16.38
+    },
+    {
+      "label": "ko_bis_boran_vs_yaran",
+      "n": 32,
+      "wins": 5,
+      "draws": 0,
+      "losses": 27,
+      "winRate": 0.1563,
+      "avgTurns": 16.44
+    },
+    {
+      "label": "ko_bis_otaci_vs_bozan",
+      "n": 32,
+      "wins": 32,
+      "draws": 0,
+      "losses": 0,
+      "winRate": 1,
+      "avgTurns": 4.81
+    },
+    {
+      "label": "ko_bis_nisanci_vs_boran",
+      "n": 32,
+      "wins": 5,
+      "draws": 0,
+      "losses": 27,
+      "winRate": 0.1563,
+      "avgTurns": 7.44
+    }
+  ],
+  "commonReforgeDelta": [
+    {
+      "cls": "warrior",
+      "wr": "w:axe2:7",
+      "plus7_r0": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1663,
+        "maxHp": 5289,
+        "atk": 1652,
+        "mag": 0,
+        "def": 1264,
+        "spd": 133,
+        "crit": 0.1597,
+        "pen": 0.084,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5862
+      },
+      "plus1_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1595,
+        "maxHp": 5309,
+        "atk": 1348,
+        "mag": 0,
+        "def": 1207,
+        "spd": 117,
+        "crit": 0.1247,
+        "pen": 0.084,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5154
+      },
+      "plus7_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 2162,
+        "maxHp": 5450,
+        "atk": 1819,
+        "mag": 0,
+        "def": 1812,
+        "spd": 133,
+        "crit": 0.1597,
+        "pen": 0.084,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 7034
+      },
+      "r7VsR0Duel": {
+        "n": 32,
+        "wins": 32,
+        "draws": 0,
+        "losses": 0,
+        "winRate": 1,
+        "avgTurns": 19.31
+      }
+    },
+    {
+      "cls": "rogue",
+      "wr": "w:jamadar:7",
+      "plus7_r0": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1674,
+        "maxHp": 3701,
+        "atk": 1089,
+        "mag": 0,
+        "def": 918,
+        "spd": 157,
+        "crit": 0.3772,
+        "pen": 0.048,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4082
+      },
+      "plus1_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1606,
+        "maxHp": 3314,
+        "atk": 1042,
+        "mag": 0,
+        "def": 861,
+        "spd": 146,
+        "crit": 0.3415,
+        "pen": 0.048,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 3853
+      },
+      "plus7_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 2173,
+        "maxHp": 3886,
+        "atk": 1153,
+        "mag": 0,
+        "def": 1356,
+        "spd": 157,
+        "crit": 0.3772,
+        "pen": 0.048,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4886
+      },
+      "r7VsR0Duel": {
+        "n": 32,
+        "wins": 30,
+        "draws": 0,
+        "losses": 2,
+        "winRate": 0.9375,
+        "avgTurns": 8
+      }
+    },
+    {
+      "cls": "priest",
+      "wr": "w:mace:7",
+      "plus7_r0": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1674,
+        "maxHp": 4953,
+        "atk": 461,
+        "mag": 810,
+        "def": 939,
+        "spd": 142,
+        "crit": 0.1417,
+        "pen": 0.048,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4588
+      },
+      "plus1_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1606,
+        "maxHp": 4468,
+        "atk": 376,
+        "mag": 771,
+        "def": 883,
+        "spd": 131,
+        "crit": 0.106,
+        "pen": 0.048,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4196
+      },
+      "plus7_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 2173,
+        "maxHp": 5152,
+        "atk": 516,
+        "mag": 908,
+        "def": 1367,
+        "spd": 142,
+        "crit": 0.1417,
+        "pen": 0.048,
+        "wfx": "poison",
+        "pdmg": 0,
+        "fire": 0,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 5556
+      },
+      "r7VsR0Duel": {
+        "n": 32,
+        "wins": 31,
+        "draws": 0,
+        "losses": 1,
+        "winRate": 0.9688,
+        "avgTurns": 8.88
+      }
+    },
+    {
+      "cls": "mage",
+      "wr": "w:staff:7",
+      "plus7_r0": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1872,
+        "maxHp": 2906,
+        "atk": 183,
+        "mag": 932,
+        "def": 542,
+        "spd": 139,
+        "crit": 0.2614,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 366,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 3473
+      },
+      "plus1_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 1680,
+        "maxHp": 2909,
+        "atk": 165,
+        "mag": 850,
+        "def": 494,
+        "spd": 123,
+        "crit": 0.1907,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 373,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 3185
+      },
+      "plus7_r1": {
+        "legal": true,
+        "grip": false,
+        "gearScore": 2436,
+        "maxHp": 3071,
+        "atk": 231,
+        "mag": 976,
+        "def": 776,
+        "spd": 139,
+        "crit": 0.2614,
+        "pen": 0,
+        "wfx": null,
+        "pdmg": 0,
+        "fire": 587,
+        "bolt": 0,
+        "mpRec": 0,
+        "power": 4024
+      },
+      "r7VsR0Duel": {
+        "n": 32,
+        "wins": 25,
+        "draws": 0,
+        "losses": 7,
+        "winRate": 0.7813,
+        "avgTurns": 2
+      }
+    }
+  ]
+}

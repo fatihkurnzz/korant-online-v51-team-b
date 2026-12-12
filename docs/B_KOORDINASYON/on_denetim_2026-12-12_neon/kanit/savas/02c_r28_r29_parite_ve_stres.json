@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "engineV": 93,
+    "elapsedMs": 472292,
+    "levelsTested": [
+      12,
+      30,
+      36,
+      50,
+      64,
+      65
+    ],
+    "selectionSeedBase": 310000000,
+    "measurementSeedBase": 320000000,
+    "selectionVsMeasurementSeedOverlap": 0,
+    "note": "Acik gelistirici parite/stres olcumu ([300M, 840M]); tam P8 kabul yerine gecmez."
+  },
+  "devParity": {
+    "12": {
+      "selBattles": 4032,
+      "measBattles": 896,
+      "selectedStd": {
+        "sur": "default",
+        "yaran": "default",
+        "agu": "alt",
+        "nisanci": "alt",
+        "otaci": "alt",
+        "bozan": "default",
+        "alaz": "default",
+        "boran": "alt"
+      },
+      "selectedRare": {
+        "sur": "default",
+        "yaran": "default",
+        "agu": "default",
+        "nisanci": "alt",
+        "otaci": "default",
+        "bozan": "alt",
+        "alaz": "default",
+        "boran": "default"
+      },
+      "maxRegretPctStd": 0,
+      "maxRegretPctRare": 1.786,
+      "measFirstMovePct": 49.777,
+      "measDrawPct": 0.446,
+      "measRoleScores": {
+        "sur": 61.83,
+        "yaran": 58.71,
+        "agu": 56.7,
+        "nisanci": 53.35,
+        "otaci": 35.94,
+        "bozan": 49.33,
+        "alaz": 51.34,
+        "boran": 32.81
+      }
+    },
+    "30": {
+      "selBattles": 4032,
+      "measBattles": 896,
+      "selectedStd": {
+        "sur": "default",
+        "yaran": "offense",
+        "agu": "default",
+        "nisanci": "default",
+        "otaci": "default",
+        "bozan": "alt",
+        "alaz": "default",
+        "boran": "alt"
+      },
+      "selectedRare": {
+        "sur": "offense",
+        "yaran": "offense",
+        "agu": "alt",
+        "nisanci": "default",
+        "otaci": "default",
+        "bozan": "alt",
+        "alaz": "alt",
+        "boran": "default"
+      },
+      "maxRegretPctStd": 0,
+      "maxRegretPctRare": 1.786,
+      "measFirstMovePct": 51.116,
+      "measDrawPct": 0,
+      "measRoleScores": {
+        "sur": 51.34,
+        "yaran": 55.8,
+        "agu": 53.57,
+        "nisanci": 52.23,
+        "otaci": 39.29,
+        "bozan": 51.34,
+        "alaz": 45.54,
+        "boran": 50.89
+      }
+    },
+    "36": {
+      "selBattles": 4032,
+      "measBattles": 896,
+      "selectedStd": {
+        "sur": "offense",
+        "yaran": "default",
+        "agu": "alt",
+        "nisanci": "alt",
+        "otaci": "offense",
+        "bozan": "alt",
+        "alaz": "alt",
+        "boran": "default"
+      },
+      "selectedRare": {
+        "sur": "offense",
+        "yaran": "offense",
+        "agu": "alt",
+        "nisanci": "default",
+        "otaci": "alt",
+        "bozan": "default",
+        "alaz": "default",
+        "boran": "alt"
+      },
+      "maxRegretPctStd": 3.571,
+      "maxRegretPctRare": 1.786,
+      "measFirstMovePct": 52.623,
+      "measDrawPct": 0.112,
+      "measRoleScores": {
+        "sur": 50.22,
+        "yaran": 57.59,
+        "agu": 48.21,
+        "nisanci": 56.92,
+        "otaci": 41.96,
+        "bozan": 54.91,
+        "alaz": 49.11,
+        "boran": 41.07
+      }
+    },
+    "50": {
+      "selBattles": 4032,
+      "measBattles": 896,
+      "selectedStd": {
+        "sur": "default",
+        "yaran": "alt",
+        "agu": "alt",
+        "nisanci": "alt",
+        "otaci": "alt",
+        "bozan": "alt",
+        "alaz": "default",
+        "boran": "default"
+      },
+      "selectedRare": {
+        "sur": "default",
+        "yaran": "alt",
+        "agu": "default",
+        "nisanci": "alt",
+        "otaci": "alt",
+        "bozan": "alt",
+        "alaz": "default",
+        "boran": "default"
+      },
+      "maxRegretPctStd": 0,
+      "maxRegretPctRare": 3.571,
+      "measFirstMovePct": 53.404,
+      "measDrawPct": 0.112,
+      "measRoleScores": {
+        "sur": 54.02,
+        "yaran": 50.89,
+        "agu": 51.34,
+        "nisanci": 54.91,
+        "otaci": 37.28,
+        "bozan": 44.64,
+        "alaz": 49.55,
+        "boran": 57.37
+      }
+    },
+    "64": {
+      "selBattles": 4032,
+      "measBattles": 896,
+      "selectedStd": {
+        "sur": "offense",
+        "yaran": "default",
+        "agu": "default",
+        "nisanci": "default",
+        "otaci": "alt",
+        "bozan": "default",
+        "alaz": "alt",
+        "boran": "offense"
+      },
+      "selectedRare": {
+        "sur": "default",
+        "yaran": "default",
+        "agu": "default",
+        "nisanci": "alt",
+        "otaci": "default",
+        "bozan": "default",
+        "alaz": "default",
+        "boran": "default"
+      },
+      "maxRegretPctStd": 1.786,
+      "maxRegretPctRare": 3.571,
+      "measFirstMovePct": 51.116,
+      "measDrawPct": 0,
+      "measRoleScores": {
+        "sur": 40.18,
+        "yaran": 47.32,
+        "agu": 45.98,
+        "nisanci": 50.89,
+        "otaci": 51.34,
+        "bozan": 54.46,
+        "alaz": 62.95,
+        "boran": 46.88
+      }
+    },
+    "65": {
+      "selBattles": 4032,
+      "measBattles": 896,
+      "selectedStd": {
+        "sur": "offense",
+        "yaran": "default",
+        "agu": "default",
+        "nisanci": "default",
+        "otaci": "offense",
+        "bozan": "offense",
+        "alaz": "offense",
+        "boran": "alt"
+      },
+      "selectedRare": {
+        "sur": "default",
+        "yaran": "default",
+        "agu": "default",
+        "nisanci": "default",
+        "otaci": "offense",
+        "bozan": "default",
+        "alaz": "alt",
+        "boran": "default"
+      },
+      "maxRegretPctStd": 0,
+      "maxRegretPctRare": 1.786,
+      "measFirstMovePct": 46.931,
+      "measDrawPct": 0.112,
+      "measRoleScores": {
+        "sur": 43.97,
+        "yaran": 50.45,
+        "agu": 50,
+        "nisanci": 53.13,
+        "otaci": 38.84,
+        "bozan": 48.66,
+        "alaz": 53.57,
+        "boran": 61.38
+      }
+    }
+  },
+  "r1Stress": {
+    "L30": {
+      "battles": 224,
+      "scores_r1": {
+        "sur": 25,
+        "yaran": 42.86,
+        "agu": 33.93,
+        "nisanci": 64.29,
+        "otaci": 41.07,
+        "bozan": 62.5,
+        "alaz": 76.79,
+        "boran": 53.57
+      }
+    },
+    "L50": {
+      "battles": 224,
+      "scores_r1": {
+        "sur": 30.36,
+        "yaran": 39.29,
+        "agu": 50,
+        "nisanci": 51.79,
+        "otaci": 53.57,
+        "bozan": 66.07,
+        "alaz": 58.93,
+        "boran": 50
+      }
+    },
+    "L65": {
+      "battles": 224,
+      "scores_r1": {
+        "sur": 25,
+        "yaran": 46.43,
+        "agu": 44.64,
+        "nisanci": 57.14,
+        "otaci": 44.64,
+        "bozan": 62.5,
+        "alaz": 67.86,
+        "boran": 51.79
+      }
+    }
+  },
+  "companionAsymmetry": {
+    "sur_sancak_aslan_vs_sur_ocak_ejder": {
+      "n": 32,
+      "winsSancak": 18,
+      "draws": 0,
+      "winsOcak": 14,
+      "sancakWinRate": 0.5625
+    },
+    "yaran_sancak_aslan_vs_yaran_ocak_ejder": {
+      "n": 32,
+      "winsSancak": 14,
+      "draws": 0,
+      "winsOcak": 18,
+      "sancakWinRate": 0.4375
+    },
+    "agu_sancak_aslan_vs_agu_ocak_ejder": {
+      "n": 32,
+      "winsSancak": 18,
+      "draws": 0,
+      "winsOcak": 14,
+      "sancakWinRate": 0.5625
+    },
+    "alaz_sancak_aslan_vs_alaz_ocak_ejder": {
+      "n": 32,
+      "winsSancak": 17,
+      "draws": 0,
+      "winsOcak": 15,
+      "sancakWinRate": 0.5313
+    },
+    "boran_sancak_aslan_vs_boran_ocak_ejder": {
+      "n": 32,
+      "winsSancak": 19,
+      "draws": 0,
+      "winsOcak": 13,
+      "sancakWinRate": 0.5938
+    },
+    "otaci_sancak_aslan_vs_otaci_ocak_ejder": {
+      "n": 32,
+      "winsSancak": 19,
+      "draws": 0,
+      "winsOcak": 13,
+      "sancakWinRate": 0.5938
+    }
+  },
+  "realVsBotGap": {
+    "yaran": {
+      "n": 32,
+      "heroWithPetAndHallWinRate": 1,
+      "draws": 0
+    },
+    "agu": {
+      "n": 32,
+      "heroWithPetAndHallWinRate": 0.9688,
+      "draws": 0
+    },
+    "otaci": {
+      "n": 32,
+      "heroWithPetAndHallWinRate": 0.9688,
+      "draws": 0
+    },
+    "boran": {
+      "n": 32,
+      "heroWithPetAndHallWinRate": 0.9375,
+      "draws": 0
+    }
+  }
+}

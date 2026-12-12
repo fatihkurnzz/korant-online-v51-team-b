@@ -1,0 +1,8728 @@
+{
+  "meta": {
+    "gitHead": "ref: refs/heads/team-b/neon-mekanik-on-denetim",
+    "engineV": 93,
+    "SPEED_OFF": true,
+    "ARENA_TURN_CAP": 45,
+    "LOADOUT_ACTIVES": 5,
+    "totalSkills": 203,
+    "playableActiveTested": 137,
+    "unreachablePlayerSkillsCount": 24,
+    "missingEnSkillsCount": 0,
+    "speedRefsCount": 16
+  },
+  "unreachableSkills": [
+    {
+      "id": "w_k5",
+      "name": "Siper Al",
+      "cls": "warrior",
+      "tree": null,
+      "path": null,
+      "lvl": 99,
+      "pts": null,
+      "plv": null,
+      "pm": false,
+      "master": false,
+      "type": "active",
+      "reason": "lvl_99_exceeds_maxLevel_65",
+      "descTr": "Kendisi: 3 tur Sağlamlık (kendine). Bekleme 5 tur."
+    },
+    {
+      "id": "w_k6",
+      "name": "Delici Vuruş",
+      "cls": "warrior",
+      "tree": null,
+      "path": null,
+      "lvl": 99,
+      "pts": null,
+      "plv": null,
+      "pm": false,
+      "master": false,
+      "type": "active",
+      "reason": "lvl_99_exceeds_maxLevel_65",
+      "descTr": "Tek düşman: saldırı × 1.2 hasar, savunmanın %30'ini yok sayar. Bekleme 3 tur."
+    },
+    {
+      "id": "yaran_um1",
+      "name": "Uluyan Kılıç",
+      "cls": "warrior",
+      "tree": null,
+      "path": "yaran",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: saldırı × 3.4 hasar, savunmanın %30'ini yok sayar. Bekleme 6 tur."
+    },
+    {
+      "id": "yaran_um2",
+      "name": "Kanatma",
+      "cls": "warrior",
+      "tree": null,
+      "path": "yaran",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: saldırı × 2.3 hasar; 2 tur Kanama. Bekleme 6 tur."
+    },
+    {
+      "id": "yaran_um3",
+      "name": "Kor Kılıcı",
+      "cls": "warrior",
+      "tree": null,
+      "path": "yaran",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: saldırı × 3.7 hasar, savunmanın %30'ini yok sayar. Bekleme 6 tur."
+    },
+    {
+      "id": "sur_um1",
+      "name": "Demir Ten",
+      "cls": "warrior",
+      "tree": null,
+      "path": "sur",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "passive",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Savunma +%30 (üst üste binmez: aynı türden yalnız en güçlüsü işler)."
+    },
+    {
+      "id": "sur_um2",
+      "name": "Demir Sur",
+      "cls": "warrior",
+      "tree": null,
+      "path": "sur",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Kendisi: 1 tur Sağlamlık (kendine); 1 tur azami canının %30'i kadar kalkan (kendine). Bekleme 6 tur."
+    },
+    {
+      "id": "sur_um3",
+      "name": "Çelik Beden",
+      "cls": "warrior",
+      "tree": null,
+      "path": "sur",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "passive",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Savunma +%40 (üst üste binmez: aynı türden yalnız en güçlüsü işler)."
+    },
+    {
+      "id": "agu_um1",
+      "name": "Can Alıcı Nokta",
+      "cls": "rogue",
+      "tree": null,
+      "path": "agu",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Kendisi: 2 tur Keskinlik (kendine); 2 tur Güçlenme (kendine). Bekleme 6 tur."
+    },
+    {
+      "id": "agu_um2",
+      "name": "Ayaz Dalgası",
+      "cls": "rogue",
+      "tree": null,
+      "path": "agu",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm düşmanlar: saldırı × 1.2 buz hasarı; %70 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 6 tur."
+    },
+    {
+      "id": "agu_um3",
+      "name": "Çift Kesik",
+      "cls": "rogue",
+      "tree": null,
+      "path": "agu",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: saldırı × 3.5 hasar, savunmanın %30'ini yok sayar. Bekleme 6 tur."
+    },
+    {
+      "id": "nisanci_um1",
+      "name": "Güçlü Atış",
+      "cls": "rogue",
+      "tree": null,
+      "path": "nisanci",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: saldırı × 3 hasar. Bekleme 5 tur."
+    },
+    {
+      "id": "nisanci_um2",
+      "name": "Kör Eden Yaylım",
+      "cls": "rogue",
+      "tree": null,
+      "path": "nisanci",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm düşmanlar: saldırı × 0.8 hasar; %70 şansla 2 tur Zayıflık. Bekleme 6 tur."
+    },
+    {
+      "id": "nisanci_um3",
+      "name": "Usta Nişancı",
+      "cls": "rogue",
+      "tree": null,
+      "path": "nisanci",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Kendisi: 2 tur Güçlenme (kendine); 2 tur Keskinlik (kendine). Bekleme 6 tur."
+    },
+    {
+      "id": "p_um1",
+      "name": "Diriltme",
+      "cls": "priest",
+      "tree": null,
+      "path": null,
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": false,
+      "master": true,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Ölü müttefik: %40 canla diriltir. Bekleme 8 tur."
+    },
+    {
+      "id": "otaci_um1",
+      "name": "Işık Kutsaması",
+      "cls": "priest",
+      "tree": null,
+      "path": "otaci",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm parti: 3 tur Güçlenme; 3 tur Sağlamlık; 3 tur Keskinlik. Bekleme 7 tur."
+    },
+    {
+      "id": "otaci_um2",
+      "name": "Kutlu Koruma",
+      "cls": "priest",
+      "tree": null,
+      "path": "otaci",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm parti: 3 tur büyü gücü × 3 kadar kalkan; 2 tur Sakınma. Bekleme 8 tur."
+    },
+    {
+      "id": "bozan_um1",
+      "name": "Yıkım Laneti",
+      "cls": "priest",
+      "tree": null,
+      "path": "bozan",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm düşmanlar: %90 şansla 2 tur Zayıflık; %90 şansla 2 tur Kırık Zırh. Bekleme 7 tur."
+    },
+    {
+      "id": "bozan_um2",
+      "name": "Kara Ant",
+      "cls": "priest",
+      "tree": null,
+      "path": "bozan",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: hedefin 3 güçlendirmesini söker; büyü gücü × 2.5 yıldırım hasarı. Bekleme 6 tur."
+    },
+    {
+      "id": "m_um1",
+      "name": "Asa Ustalığı",
+      "cls": "mage",
+      "tree": null,
+      "path": null,
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": false,
+      "master": true,
+      "type": "passive",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Büyü gücü +%15."
+    },
+    {
+      "id": "alaz_um1",
+      "name": "Cehennem Alevi",
+      "cls": "mage",
+      "tree": null,
+      "path": "alaz",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm düşmanlar: büyü gücü × 2.2 ateş hasarı; 2 tur Yanık. Bekleme 6 tur."
+    },
+    {
+      "id": "alaz_um2",
+      "name": "Ejder Dişi",
+      "cls": "mage",
+      "tree": null,
+      "path": "alaz",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tek düşman: büyü gücü × 3.8 ateş hasarı, +%30 kritik şansı. Bekleme 6 tur."
+    },
+    {
+      "id": "boran_um1",
+      "name": "Boran Tipisi",
+      "cls": "mage",
+      "tree": null,
+      "path": "boran",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm düşmanlar: büyü gücü × 1.8 yıldırım hasarı; %70 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez); %5 şansla 1 tur Sersemleme. Bekleme 6 tur."
+    },
+    {
+      "id": "boran_um2",
+      "name": "Yay Şimşeği",
+      "cls": "mage",
+      "tree": null,
+      "path": "boran",
+      "lvl": null,
+      "pts": null,
+      "plv": null,
+      "pm": true,
+      "master": false,
+      "type": "active",
+      "reason": "master_or_pm_disabled_in_hero_js_line30",
+      "descTr": "Tüm düşmanlar: büyü gücü × 2.2 yıldırım hasarı; %50 şansla 1 tur Sersemleme. Bekleme 6 tur."
+    }
+  ],
+  "pathKitAudit": {
+    "sur": {
+      "actIds": [
+        "sur_a1",
+        "sur_a2",
+        "sur_a4",
+        "sur_a3"
+      ],
+      "pasIds": [
+        "sur_p1",
+        "sur_p3",
+        "sur_p2"
+      ],
+      "actExistsInSkills": [
+        [
+          "sur_a1",
+          false
+        ],
+        [
+          "sur_a2",
+          false
+        ],
+        [
+          "sur_a4",
+          false
+        ],
+        [
+          "sur_a3",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "sur_p1",
+          false
+        ],
+        [
+          "sur_p3",
+          false
+        ],
+        [
+          "sur_p2",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "sur_a1",
+          false
+        ],
+        [
+          "sur_a2",
+          false
+        ],
+        [
+          "sur_a4",
+          false
+        ],
+        [
+          "sur_a3",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "sur_p1",
+          false
+        ],
+        [
+          "sur_p3",
+          false
+        ],
+        [
+          "sur_p2",
+          false
+        ]
+      ],
+      "actMissing": [
+        "sur_a1",
+        "sur_a2",
+        "sur_a4",
+        "sur_a3"
+      ],
+      "pasMissing": [
+        "sur_p1",
+        "sur_p3",
+        "sur_p2"
+      ]
+    },
+    "yaran": {
+      "actIds": [
+        "yaran_a1",
+        "yaran_a4",
+        "yaran_a3",
+        "yaran_a2"
+      ],
+      "pasIds": [
+        "yaran_p1",
+        "yaran_p3",
+        "yaran_p2"
+      ],
+      "actExistsInSkills": [
+        [
+          "yaran_a1",
+          false
+        ],
+        [
+          "yaran_a4",
+          false
+        ],
+        [
+          "yaran_a3",
+          false
+        ],
+        [
+          "yaran_a2",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "yaran_p1",
+          false
+        ],
+        [
+          "yaran_p3",
+          false
+        ],
+        [
+          "yaran_p2",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "yaran_a1",
+          false
+        ],
+        [
+          "yaran_a4",
+          false
+        ],
+        [
+          "yaran_a3",
+          false
+        ],
+        [
+          "yaran_a2",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "yaran_p1",
+          false
+        ],
+        [
+          "yaran_p3",
+          false
+        ],
+        [
+          "yaran_p2",
+          false
+        ]
+      ],
+      "actMissing": [
+        "yaran_a1",
+        "yaran_a4",
+        "yaran_a3",
+        "yaran_a2"
+      ],
+      "pasMissing": [
+        "yaran_p1",
+        "yaran_p3",
+        "yaran_p2"
+      ]
+    },
+    "agu": {
+      "actIds": [
+        "agu_a1",
+        "agu_a4",
+        "agu_a3",
+        "agu_a2"
+      ],
+      "pasIds": [
+        "agu_p1",
+        "agu_p3",
+        "agu_p2"
+      ],
+      "actExistsInSkills": [
+        [
+          "agu_a1",
+          false
+        ],
+        [
+          "agu_a4",
+          false
+        ],
+        [
+          "agu_a3",
+          false
+        ],
+        [
+          "agu_a2",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "agu_p1",
+          false
+        ],
+        [
+          "agu_p3",
+          false
+        ],
+        [
+          "agu_p2",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "agu_a1",
+          false
+        ],
+        [
+          "agu_a4",
+          false
+        ],
+        [
+          "agu_a3",
+          false
+        ],
+        [
+          "agu_a2",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "agu_p1",
+          false
+        ],
+        [
+          "agu_p3",
+          false
+        ],
+        [
+          "agu_p2",
+          false
+        ]
+      ],
+      "actMissing": [
+        "agu_a1",
+        "agu_a4",
+        "agu_a3",
+        "agu_a2"
+      ],
+      "pasMissing": [
+        "agu_p1",
+        "agu_p3",
+        "agu_p2"
+      ]
+    },
+    "nisanci": {
+      "actIds": [
+        "nisanci_a1",
+        "nisanci_a4",
+        "nisanci_a2",
+        "nisanci_a3"
+      ],
+      "pasIds": [
+        "nisanci_p1",
+        "nisanci_p2",
+        "nisanci_p3"
+      ],
+      "actExistsInSkills": [
+        [
+          "nisanci_a1",
+          false
+        ],
+        [
+          "nisanci_a4",
+          false
+        ],
+        [
+          "nisanci_a2",
+          false
+        ],
+        [
+          "nisanci_a3",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "nisanci_p1",
+          false
+        ],
+        [
+          "nisanci_p2",
+          false
+        ],
+        [
+          "nisanci_p3",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "nisanci_a1",
+          false
+        ],
+        [
+          "nisanci_a4",
+          false
+        ],
+        [
+          "nisanci_a2",
+          false
+        ],
+        [
+          "nisanci_a3",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "nisanci_p1",
+          false
+        ],
+        [
+          "nisanci_p2",
+          false
+        ],
+        [
+          "nisanci_p3",
+          false
+        ]
+      ],
+      "actMissing": [
+        "nisanci_a1",
+        "nisanci_a4",
+        "nisanci_a2",
+        "nisanci_a3"
+      ],
+      "pasMissing": [
+        "nisanci_p1",
+        "nisanci_p2",
+        "nisanci_p3"
+      ]
+    },
+    "otaci": {
+      "actIds": [
+        "otaci_a1",
+        "otaci_a4",
+        "otaci_a2",
+        "otaci_a3"
+      ],
+      "pasIds": [
+        "otaci_p1",
+        "otaci_p3",
+        "otaci_p2"
+      ],
+      "actExistsInSkills": [
+        [
+          "otaci_a1",
+          false
+        ],
+        [
+          "otaci_a4",
+          false
+        ],
+        [
+          "otaci_a2",
+          false
+        ],
+        [
+          "otaci_a3",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "otaci_p1",
+          false
+        ],
+        [
+          "otaci_p3",
+          false
+        ],
+        [
+          "otaci_p2",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "otaci_a1",
+          false
+        ],
+        [
+          "otaci_a4",
+          false
+        ],
+        [
+          "otaci_a2",
+          false
+        ],
+        [
+          "otaci_a3",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "otaci_p1",
+          false
+        ],
+        [
+          "otaci_p3",
+          false
+        ],
+        [
+          "otaci_p2",
+          false
+        ]
+      ],
+      "actMissing": [
+        "otaci_a1",
+        "otaci_a4",
+        "otaci_a2",
+        "otaci_a3"
+      ],
+      "pasMissing": [
+        "otaci_p1",
+        "otaci_p3",
+        "otaci_p2"
+      ]
+    },
+    "bozan": {
+      "actIds": [
+        "bozan_a4",
+        "bozan_a2",
+        "bozan_a1",
+        "bozan_a3"
+      ],
+      "pasIds": [
+        "bozan_p1",
+        "bozan_p2",
+        "bozan_p3"
+      ],
+      "actExistsInSkills": [
+        [
+          "bozan_a4",
+          false
+        ],
+        [
+          "bozan_a2",
+          false
+        ],
+        [
+          "bozan_a1",
+          false
+        ],
+        [
+          "bozan_a3",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "bozan_p1",
+          false
+        ],
+        [
+          "bozan_p2",
+          false
+        ],
+        [
+          "bozan_p3",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "bozan_a4",
+          false
+        ],
+        [
+          "bozan_a2",
+          false
+        ],
+        [
+          "bozan_a1",
+          false
+        ],
+        [
+          "bozan_a3",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "bozan_p1",
+          false
+        ],
+        [
+          "bozan_p2",
+          false
+        ],
+        [
+          "bozan_p3",
+          false
+        ]
+      ],
+      "actMissing": [
+        "bozan_a4",
+        "bozan_a2",
+        "bozan_a1",
+        "bozan_a3"
+      ],
+      "pasMissing": [
+        "bozan_p1",
+        "bozan_p2",
+        "bozan_p3"
+      ]
+    },
+    "alaz": {
+      "actIds": [
+        "alaz_a1",
+        "alaz_a3",
+        "alaz_a2",
+        "alaz_a4"
+      ],
+      "pasIds": [
+        "alaz_p1",
+        "alaz_p2",
+        "alaz_p3"
+      ],
+      "actExistsInSkills": [
+        [
+          "alaz_a1",
+          false
+        ],
+        [
+          "alaz_a3",
+          false
+        ],
+        [
+          "alaz_a2",
+          false
+        ],
+        [
+          "alaz_a4",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "alaz_p1",
+          false
+        ],
+        [
+          "alaz_p2",
+          false
+        ],
+        [
+          "alaz_p3",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "alaz_a1",
+          false
+        ],
+        [
+          "alaz_a3",
+          false
+        ],
+        [
+          "alaz_a2",
+          false
+        ],
+        [
+          "alaz_a4",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "alaz_p1",
+          false
+        ],
+        [
+          "alaz_p2",
+          false
+        ],
+        [
+          "alaz_p3",
+          false
+        ]
+      ],
+      "actMissing": [
+        "alaz_a1",
+        "alaz_a3",
+        "alaz_a2",
+        "alaz_a4"
+      ],
+      "pasMissing": [
+        "alaz_p1",
+        "alaz_p2",
+        "alaz_p3"
+      ]
+    },
+    "boran": {
+      "actIds": [
+        "boran_a1",
+        "boran_a2",
+        "boran_a4",
+        "boran_a3"
+      ],
+      "pasIds": [
+        "boran_p3",
+        "boran_p1",
+        "boran_p2"
+      ],
+      "actExistsInSkills": [
+        [
+          "boran_a1",
+          false
+        ],
+        [
+          "boran_a2",
+          false
+        ],
+        [
+          "boran_a4",
+          false
+        ],
+        [
+          "boran_a3",
+          false
+        ]
+      ],
+      "pasExistsInSkills": [
+        [
+          "boran_p3",
+          false
+        ],
+        [
+          "boran_p1",
+          false
+        ],
+        [
+          "boran_p2",
+          false
+        ]
+      ],
+      "actReachableAt65": [
+        [
+          "boran_a1",
+          false
+        ],
+        [
+          "boran_a2",
+          false
+        ],
+        [
+          "boran_a4",
+          false
+        ],
+        [
+          "boran_a3",
+          false
+        ]
+      ],
+      "pasReachableAt65": [
+        [
+          "boran_p3",
+          false
+        ],
+        [
+          "boran_p1",
+          false
+        ],
+        [
+          "boran_p2",
+          false
+        ]
+      ],
+      "actMissing": [
+        "boran_a1",
+        "boran_a2",
+        "boran_a4",
+        "boran_a3"
+      ],
+      "pasMissing": [
+        "boran_p3",
+        "boran_p1",
+        "boran_p2"
+      ]
+    }
+  },
+  "speedRefs": [
+    {
+      "id": "w_k2",
+      "name": "Atılma",
+      "cls": "warrior",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "st",
+          "s": "spdUp",
+          "t": 2,
+          "c": 1,
+          "to": "self"
+        }
+      ],
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur."
+    },
+    {
+      "id": "hucum5",
+      "name": "Bacak Biçme",
+      "cls": "warrior",
+      "tree": "hucum",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 1
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.8,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tek düşman: saldırı × 1 hasar; %80 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur."
+    },
+    {
+      "id": "r_k2",
+      "name": "Hızlı Koşu",
+      "cls": "rogue",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "st",
+          "s": "spdUp",
+          "t": 2,
+          "c": 1,
+          "to": "self"
+        }
+      ],
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur."
+    },
+    {
+      "id": "yay8",
+      "name": "Buz Oku",
+      "cls": "rogue",
+      "tree": "yay",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 1.4,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.7,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tek düşman: saldırı × 1.4 buz hasarı; %70 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur."
+    },
+    {
+      "id": "iz2",
+      "name": "Rüzgâr Adımı",
+      "cls": "rogue",
+      "tree": "iz",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "st",
+          "s": "spdUp",
+          "t": 2,
+          "c": 1,
+          "to": "self"
+        }
+      ],
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur."
+    },
+    {
+      "id": "agu_um2",
+      "name": "Ayaz Dalgası",
+      "cls": "rogue",
+      "type": "active",
+      "reachable": false,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 1.2,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.7,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tüm düşmanlar: saldırı × 1.2 buz hasarı; %70 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 6 tur."
+    },
+    {
+      "id": "p_k2",
+      "name": "Çabukluk",
+      "cls": "priest",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "st",
+          "s": "spdUp",
+          "t": 2,
+          "c": 1,
+          "to": "self"
+        }
+      ],
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur."
+    },
+    {
+      "id": "lanet2",
+      "name": "Yavaşlatma",
+      "cls": "priest",
+      "tree": "lanet",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.9,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tek düşman: %90 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur."
+    },
+    {
+      "id": "m_k2",
+      "name": "Atik Adım",
+      "cls": "mage",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "st",
+          "s": "spdUp",
+          "t": 2,
+          "c": 1,
+          "to": "self"
+        }
+      ],
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur."
+    },
+    {
+      "id": "buz2",
+      "name": "Üşütme",
+      "cls": "mage",
+      "tree": "buz",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 0.9,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.6,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tek düşman: büyü gücü × 0.9 buz hasarı; %60 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 2 tur."
+    },
+    {
+      "id": "buz6",
+      "name": "Don Isırığı",
+      "cls": "mage",
+      "tree": "buz",
+      "type": "active",
+      "reachable": true,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 1.3,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.8,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tek düşman: büyü gücü × 1.3 buz hasarı; %80 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur."
+    },
+    {
+      "id": "boran_um1",
+      "name": "Boran Tipisi",
+      "cls": "mage",
+      "type": "active",
+      "reachable": false,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 1.8,
+          "el": "bolt"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.7,
+          "to": "t"
+        },
+        {
+          "k": "st",
+          "s": "stun",
+          "t": 1,
+          "c": 0.05,
+          "to": "t"
+        }
+      ],
+      "descTr": "Tüm düşmanlar: büyü gücü × 1.8 yıldırım hasarı; %70 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez); %5 şansla 1 tur Sersemleme. Bekleme 6 tur."
+    },
+    {
+      "id": "x_curse",
+      "name": "Mezar Soğuğu",
+      "type": "active",
+      "reachable": false,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 0.6,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.6,
+          "to": "t"
+        }
+      ],
+      "descTr": ""
+    },
+    {
+      "id": "x_mire",
+      "name": "Sazlık Fırtınası",
+      "type": "active",
+      "reachable": false,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 0.95
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.5,
+          "to": "t"
+        }
+      ],
+      "descTr": ""
+    },
+    {
+      "id": "x_frost",
+      "name": "Ayaz Oku",
+      "type": "active",
+      "reachable": false,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 1.2,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 1,
+          "to": "t"
+        }
+      ],
+      "descTr": ""
+    },
+    {
+      "id": "x_blizzard",
+      "name": "Yayla Tipisi",
+      "type": "active",
+      "reachable": false,
+      "fx": [
+        {
+          "k": "dmg",
+          "m": 0.7,
+          "el": "ice"
+        },
+        {
+          "k": "st",
+          "s": "spdDown",
+          "t": 2,
+          "c": 0.6,
+          "to": "t"
+        }
+      ],
+      "descTr": ""
+    }
+  ],
+  "missingEnSkills": [],
+  "speedOffTest": {
+    "SPEED_OFF": true,
+    "sprintSkill": "w_k2",
+    "hero500Vs50Order": [
+      "H50",
+      "H500",
+      "H50",
+      "H500",
+      "H50",
+      "H500"
+    ],
+    "sprintEvents": [
+      {
+        "t": "skill",
+        "u": 1,
+        "skill": "w_k2",
+        "target": 0,
+        "fx": [
+          {
+            "k": "st",
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ],
+        "mp": 500
+      },
+      {
+        "t": "turn",
+        "u": 1,
+        "ticks": [],
+        "mp": 500
+      }
+    ],
+    "postSprintOrder": [
+      {
+        "actor": "H100_A",
+        "skill": "w_k2",
+        "spdSt": {
+          "s": "spdUp",
+          "t": 0,
+          "v": 0,
+          "fresh": false
+        }
+      },
+      {
+        "actor": "H100_A",
+        "skill": "r_basic",
+        "spdSt": {
+          "s": "spdUp",
+          "t": 0,
+          "v": 0,
+          "fresh": false
+        }
+      },
+      {
+        "actor": "H100_B",
+        "skill": "r_basic",
+        "spdSt": null
+      },
+      {
+        "actor": "H100_A",
+        "skill": "r_basic",
+        "spdSt": null
+      },
+      {
+        "actor": "H100_B",
+        "skill": "r_basic",
+        "spdSt": null
+      },
+      {
+        "actor": "H100_A",
+        "skill": "r_basic",
+        "spdSt": null
+      },
+      {
+        "actor": "H100_B",
+        "skill": "r_basic",
+        "spdSt": null
+      },
+      {
+        "actor": "H100_A",
+        "skill": "r_basic",
+        "spdSt": null
+      }
+    ]
+  },
+  "combatMechanics": {
+    "defSweep": [
+      {
+        "defVal": 0,
+        "warriorBasicDmg": 500,
+        "mageBasicDmg": 500,
+        "mageToWarriorRatio": 1
+      },
+      {
+        "defVal": 200,
+        "warriorBasicDmg": 304,
+        "mageBasicDmg": 443,
+        "mageToWarriorRatio": 1.4572
+      },
+      {
+        "defVal": 500,
+        "warriorBasicDmg": 192,
+        "mageBasicDmg": 378,
+        "mageToWarriorRatio": 1.9688
+      },
+      {
+        "defVal": 1000,
+        "warriorBasicDmg": 119,
+        "mageBasicDmg": 304,
+        "mageToWarriorRatio": 2.5546
+      },
+      {
+        "defVal": 2000,
+        "warriorBasicDmg": 67,
+        "mageBasicDmg": 219,
+        "mageToWarriorRatio": 3.2687
+      }
+    ],
+    "petTests": {
+      "elentha_at": {
+        "faction": "sancak",
+        "lvReq": 5,
+        "cost": {
+          "akce": 2500
+        },
+        "skill": {
+          "every": 4,
+          "kind": "shield",
+          "pct": 8,
+          "t": 2,
+          "desc": "Her 4 turda sahibine azami canının %8’i kadar kalkan."
+        },
+        "lv10PassiveStats": {
+          "hp": 325,
+          "atkPct": 0,
+          "defPct": 7.5,
+          "critPct": 0
+        },
+        "warriorPetFx": [
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 1,
+                "s": "shield",
+                "t": 2,
+                "v": 400
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 1,
+                "s": "shield",
+                "t": 2,
+                "v": 400
+              }
+            ]
+          }
+        ],
+        "magePetFx": [
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 1,
+                "s": "shield",
+                "t": 2,
+                "v": 400
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 1,
+                "s": "shield",
+                "t": 2,
+                "v": 400
+              }
+            ]
+          }
+        ]
+      },
+      "elentha_sahin": {
+        "faction": "sancak",
+        "lvReq": 15,
+        "cost": {
+          "akce": 8000
+        },
+        "skill": {
+          "every": 3,
+          "kind": "strike",
+          "pct": 35,
+          "desc": "Her 3 turda düşmana saldırı gücünün %35’i kadar Keskin Dalma."
+        },
+        "lv10PassiveStats": {
+          "hp": 0,
+          "atkPct": 9.4,
+          "defPct": 0,
+          "critPct": 6.6
+        },
+        "warriorPetFx": [
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 108,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 29305,
+                "weak": false
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 112,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 28293,
+                "weak": false
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 105,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 27281,
+                "weak": false
+              }
+            ]
+          }
+        ],
+        "magePetFx": [
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 108,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 28925,
+                "weak": false
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 112,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 27332,
+                "weak": false
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 105,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 25734,
+                "weak": false
+              }
+            ]
+          }
+        ]
+      },
+      "elentha_aslan": {
+        "faction": "sancak",
+        "lvReq": 25,
+        "cost": {
+          "akce": 18000,
+          "yakut": 150
+        },
+        "skill": {
+          "every": 4,
+          "kind": "rally",
+          "healPct": 10,
+          "atkPct": 10,
+          "t": 1,
+          "desc": "Her 4 turda sahibine %10 can yenileme ve 1 tur +%10 saldırı."
+        },
+        "lv10PassiveStats": {
+          "hp": 495,
+          "atkPct": 13.2,
+          "defPct": 0,
+          "critPct": 0
+        },
+        "warriorPetFx": [
+          {
+            "fx": [
+              {
+                "k": "heal",
+                "u": 1,
+                "amt": 62,
+                "hp": 5000
+              },
+              {
+                "k": "pet",
+                "u": 1,
+                "s": "atkUp",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "heal",
+                "u": 1,
+                "amt": 121,
+                "hp": 5000
+              },
+              {
+                "k": "pet",
+                "u": 1,
+                "s": "atkUp",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          }
+        ],
+        "magePetFx": [
+          {
+            "fx": [
+              {
+                "k": "heal",
+                "u": 1,
+                "amt": 62,
+                "hp": 5000
+              },
+              {
+                "k": "pet",
+                "u": 1,
+                "s": "atkUp",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "heal",
+                "u": 1,
+                "amt": 121,
+                "hp": 5000
+              },
+              {
+                "k": "pet",
+                "u": 1,
+                "s": "atkUp",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          }
+        ]
+      },
+      "kragmir_kurt": {
+        "faction": "ocak",
+        "lvReq": 5,
+        "cost": {
+          "akce": 2500
+        },
+        "skill": {
+          "every": 3,
+          "kind": "bleed",
+          "pct": 20,
+          "t": 2,
+          "desc": "Her 3 turda düşmana 2 tur süren kanama (tur başına saldırının %20’si)."
+        },
+        "lv10PassiveStats": {
+          "hp": 0,
+          "atkPct": 9.4,
+          "defPct": 0,
+          "critPct": 5.6
+        },
+        "warriorPetFx": [
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 2,
+                "s": "bleed",
+                "t": 2
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 2,
+                "s": "bleed",
+                "t": 2
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 2,
+                "s": "bleed",
+                "t": 2
+              }
+            ]
+          }
+        ],
+        "magePetFx": [
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 2,
+                "s": "bleed",
+                "t": 2
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 2,
+                "s": "bleed",
+                "t": 2
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "st",
+                "u": 2,
+                "s": "bleed",
+                "t": 2
+              }
+            ]
+          }
+        ]
+      },
+      "kragmir_domuz": {
+        "faction": "ocak",
+        "lvReq": 15,
+        "cost": {
+          "akce": 8000
+        },
+        "skill": {
+          "every": 4,
+          "kind": "shake",
+          "pct": 30,
+          "weakPct": 10,
+          "t": 1,
+          "desc": "Her 4 turda düşmanı sarsar: %30 hasar ve 1 tur −%10 düşman saldırısı."
+        },
+        "lv10PassiveStats": {
+          "hp": 410,
+          "atkPct": 0,
+          "defPct": 8.5,
+          "critPct": 0
+        },
+        "warriorPetFx": [
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 88,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 29017,
+                "weak": false
+              },
+              {
+                "k": "pet",
+                "u": 2,
+                "s": "atkDown",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 92,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 27707,
+                "weak": false
+              },
+              {
+                "k": "pet",
+                "u": 2,
+                "s": "atkDown",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          }
+        ],
+        "magePetFx": [
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 88,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 28439,
+                "weak": false
+              },
+              {
+                "k": "pet",
+                "u": 2,
+                "s": "atkDown",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 92,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 26342,
+                "weak": false
+              },
+              {
+                "k": "pet",
+                "u": 2,
+                "s": "atkDown",
+                "v": 10,
+                "t": 1
+              }
+            ]
+          }
+        ]
+      },
+      "kragmir_ejder": {
+        "faction": "ocak",
+        "lvReq": 25,
+        "cost": {
+          "akce": 18000,
+          "yakut": 150
+        },
+        "skill": {
+          "every": 4,
+          "kind": "strike",
+          "pct": 45,
+          "magic": true,
+          "desc": "Her 4 turda Kül Alevi: saldırı gücünün %45’i kadar büyü hasarı."
+        },
+        "lv10PassiveStats": {
+          "hp": 420,
+          "atkPct": 14.2,
+          "defPct": 0,
+          "critPct": 0
+        },
+        "warriorPetFx": [
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 131,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 28974,
+                "weak": false
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 138,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 27618,
+                "weak": false
+              }
+            ]
+          }
+        ],
+        "magePetFx": [
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 216,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 28311,
+                "weak": false
+              }
+            ]
+          },
+          {
+            "fx": [
+              {
+                "k": "dmg",
+                "u": 2,
+                "amt": 227,
+                "abs": 0,
+                "crit": false,
+                "killed": false,
+                "hp": 26079,
+                "weak": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "healerArenaSample": {
+    "winner": "A",
+    "turns": 10,
+    "otaciHpFrac": 0.233,
+    "otaciSkillsUsed": [
+      "p_basic",
+      "sifa8",
+      "kutsama13",
+      "kutsama19"
+    ],
+    "realArenaLeak": {
+      "otaci": {
+        "hAct": [
+          "sifa8",
+          "kutsama13",
+          "kutsama19",
+          "kutsama15",
+          "kutsama16"
+        ],
+        "arenaSetupSkills": [
+          "p_basic",
+          "sifa8",
+          "kutsama13",
+          "kutsama19",
+          "kutsama15",
+          "kutsama16"
+        ],
+        "pveSkillsInArenaSetup": [
+          "kutsama15",
+          "kutsama16"
+        ],
+        "usableOnTurn1": [
+          "p_basic",
+          "sifa8",
+          "kutsama13",
+          "kutsama19"
+        ],
+        "mpcMatches": [
+          [
+            "sifa8",
+            105,
+            105,
+            true
+          ],
+          [
+            "kutsama13",
+            136,
+            136,
+            true
+          ],
+          [
+            "kutsama19",
+            105,
+            105,
+            true
+          ],
+          [
+            "kutsama15",
+            58,
+            58,
+            true
+          ],
+          [
+            "kutsama16",
+            89,
+            89,
+            true
+          ]
+        ]
+      },
+      "bozan": {
+        "hAct": [
+          "sifa8",
+          "lanet13",
+          "lanet11",
+          "lanet10",
+          "lanet16"
+        ],
+        "arenaSetupSkills": [
+          "p_basic",
+          "sifa8",
+          "lanet13",
+          "lanet11",
+          "lanet10",
+          "lanet16"
+        ],
+        "pveSkillsInArenaSetup": [
+          "lanet16"
+        ],
+        "usableOnTurn1": [
+          "p_basic",
+          "sifa8",
+          "lanet13",
+          "lanet11",
+          "lanet10"
+        ],
+        "mpcMatches": [
+          [
+            "sifa8",
+            105,
+            105,
+            true
+          ],
+          [
+            "lanet13",
+            81,
+            81,
+            true
+          ],
+          [
+            "lanet11",
+            105,
+            105,
+            true
+          ],
+          [
+            "lanet10",
+            70,
+            70,
+            true
+          ],
+          [
+            "lanet16",
+            89,
+            89,
+            true
+          ]
+        ]
+      }
+    }
+  },
+  "skillExecutionTests": [
+    {
+      "id": "w_k1",
+      "name": "Vuruş",
+      "nameEn": "Strike",
+      "cls": "warrior",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 0.7 hasar; %20 şansla 1 tur Sersemleme. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 0.7 damage; 20% chance of Stun for 1 turn. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 147,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 151,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0272,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0272"
+      ]
+    },
+    {
+      "id": "w_k2",
+      "name": "Atılma",
+      "nameEn": "Sprint",
+      "cls": "warrior",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur.",
+      "descEn": "Self: Haste for 2 turns (self) (speed is suspended: currently does not change turn order). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "w_k3",
+      "name": "Biçme",
+      "nameEn": "Slash",
+      "cls": "warrior",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1.2 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1.2 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 259,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0278,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0278"
+      ]
+    },
+    {
+      "id": "w_k4",
+      "name": "Çarpma",
+      "nameEn": "Crash",
+      "cls": "warrior",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Keskinlik (kendine). Bekleme 4 tur.",
+      "descEn": "Self: Sharpness for 2 turns (self). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "hucum1",
+      "name": "Yarma",
+      "nameEn": "Cleave",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: saldırı × 1 hasar, savunmanın %15'ini yok sayar. Bekleme 1 tur.",
+      "descEn": "One enemy: Attack × 1 damage, ignores 15% of Defense. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 229,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 254,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1092,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1092"
+      ]
+    },
+    {
+      "id": "hucum2",
+      "name": "Şaşırtma",
+      "nameEn": "Hoodwink",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.5 hasar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.5 damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 314,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 349,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1115,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1115"
+      ]
+    },
+    {
+      "id": "hucum3",
+      "name": "Kırpma",
+      "nameEn": "Shear",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1 hasar, savunmanın %25'ini yok sayar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1 damage, ignores 25% of Defense. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 244,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 271,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1107,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1107"
+      ]
+    },
+    {
+      "id": "hucum4",
+      "name": "Zırh Del",
+      "nameEn": "Pierce",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1 hasar, savunmanın %30'ini yok sayar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1 damage, ignores 30% of Defense. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 280,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1111,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1111"
+      ]
+    },
+    {
+      "id": "hucum5",
+      "name": "Bacak Biçme",
+      "nameEn": "Leg Cutting",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1 hasar; %80 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1 damage; 80% chance of Slow for 2 turns (speed is suspended: currently does not change turn order). Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 233,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1095,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT",
+        "SOLO_PVP_DMG_MULT_1.1095"
+      ]
+    },
+    {
+      "id": "hucum6",
+      "name": "Derin Kesik",
+      "nameEn": "Carving",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: saldırı × 2 hasar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 2 damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 312,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.7446,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.7446"
+      ]
+    },
+    {
+      "id": "hucum7",
+      "name": "Koparma",
+      "nameEn": "Sever",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.2 hasar, savunmanın %40'ini yok sayar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.2 damage, ignores 40% of Defense. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 324,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 279,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.8611,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.8611"
+      ]
+    },
+    {
+      "id": "hucum8",
+      "name": "Saplama",
+      "nameEn": "Prick",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.5 hasar, savunmanın %30'ini yok sayar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.5 damage, ignores 30% of Defense. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 378,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 325,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.8598,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.8598"
+      ]
+    },
+    {
+      "id": "hucum9",
+      "name": "Çoklu Sarsıntı",
+      "nameEn": "Multiple Shock",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.6 hasar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.6 damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 335,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 288,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.8597,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.8597"
+      ]
+    },
+    {
+      "id": "hucum10",
+      "name": "Geniş Yarma",
+      "nameEn": "Cleave",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 21,
+      "descTr": "Tek düşman: saldırı × 2.5 hasar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 2.5 damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 524,
+        "heal": 0,
+        "st": [],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 249,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.4752,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.4752"
+      ]
+    },
+    {
+      "id": "hucum11",
+      "name": "Parçalama",
+      "nameEn": "Mangling",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: saldırı × 1.4 hasar, savunmanın %50'ini yok sayar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 1.4 damage, ignores 50% of Defense. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 408,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 285,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.6985,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.6985"
+      ]
+    },
+    {
+      "id": "hucum12",
+      "name": "İleri Saplama",
+      "nameEn": "Thrust",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: saldırı × 2 hasar, savunmanın %30'ini yok sayar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 2 damage, ignores 30% of Defense. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 504,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 292,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.5794,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.5794"
+      ]
+    },
+    {
+      "id": "hucum13",
+      "name": "Kılıç Halesi",
+      "nameEn": "Sword Aura",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 21,
+      "descTr": "Tek düşman: saldırı × 2.7 hasar, savunmanın %30'ini yok sayar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 2.7 damage, ignores 30% of Defense. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 681,
+        "heal": 0,
+        "st": [],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 292,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.4288,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.4288"
+      ]
+    },
+    {
+      "id": "hucum14",
+      "name": "Kılıç Dansı",
+      "nameEn": "Sword Dancing",
+      "cls": "warrior",
+      "path": null,
+      "tree": "hucum",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 21,
+      "descTr": "Tek düşman: saldırı × 2.52 hasar, savunmanın %30'ini yok sayar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 2.52 damage, ignores 30% of Defense. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 635,
+        "heal": 0,
+        "st": [],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 273,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.4299,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.4299"
+      ]
+    },
+    {
+      "id": "siper5",
+      "name": "Bağlama",
+      "nameEn": "Binding",
+      "cls": "warrior",
+      "path": null,
+      "tree": "siper",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 0.5 hasar; 2 tur Meydan Okuma (kendine) (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır). Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 0.5 damage; Taunt for 2 turns (self). Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 105,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "taunt",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 108,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "taunt",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0286,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0286"
+      ]
+    },
+    {
+      "id": "siper7",
+      "name": "Kışkırtma",
+      "nameEn": "Provoke",
+      "cls": "warrior",
+      "path": null,
+      "tree": "siper",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Rastgele 2 düşman: 1 tur Kışkırtılmış (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır); 2 tur Sağlamlık +%20 (yalnız fiziksel hasara) (kendine). Bekleme 4 tur.",
+      "descEn": "2 random enemies: Provoked for 1 turn; Fortify +20% (physical damage only) for 2 turns (self). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "provoked",
+            "t": 1
+          },
+          {
+            "u": 1,
+            "s": "defUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 89
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "provoked",
+            "t": 1
+          },
+          {
+            "u": 1,
+            "s": "defUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "siper8",
+      "name": "Feda",
+      "nameEn": "Sacrifice",
+      "cls": "warrior",
+      "path": null,
+      "tree": "siper",
+      "elem": null,
+      "cd": 6,
+      "mpBase": 24,
+      "descTr": "Tek müttefik: azami canın %35'i kadar şifa. Bekleme 6 tur.",
+      "descEn": "One ally: heals for 35% of max HP. Cooldown 6 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 2100,
+        "st": [],
+        "mpCost": 93
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 546,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.26,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.26"
+      ]
+    },
+    {
+      "id": "ofke1",
+      "name": "Güç Toplama",
+      "nameEn": "Gain",
+      "cls": "warrior",
+      "path": null,
+      "tree": "ofke",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 3 tur Güçlenme (kendine). Bekleme 5 tur.",
+      "descEn": "Self: Empower for 3 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "atkUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "atkUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "ofke2",
+      "name": "Göz Kırpma",
+      "nameEn": "Wink",
+      "cls": "warrior",
+      "path": null,
+      "tree": "ofke",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.5 hasar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.5 damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 314,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 324,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0318,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0318"
+      ]
+    },
+    {
+      "id": "ofke4",
+      "name": "Acı Kesici",
+      "nameEn": "Pain Killer",
+      "cls": "warrior",
+      "path": null,
+      "tree": "ofke",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 216,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0286,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0286"
+      ]
+    },
+    {
+      "id": "ofke5",
+      "name": "Taşkın Öfke",
+      "nameEn": "Outrage",
+      "cls": "warrior",
+      "path": null,
+      "tree": "ofke",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 1 tur azami canının %25'i kadar kalkan (kendine). Bekleme 5 tur.",
+      "descEn": "Self: shield of 25% of own max HP for 1 turn (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "shield",
+            "t": 1,
+            "v": 1500
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "shield",
+            "t": 1,
+            "v": 900
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "ofke6",
+      "name": "Şok Dalgası",
+      "nameEn": "Shock",
+      "cls": "warrior",
+      "path": null,
+      "tree": "ofke",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.3 hasar, savunmanın %50'ini yok sayar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.3 damage, ignores 50% of Defense. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 379,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 390,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.029,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.029"
+      ]
+    },
+    {
+      "id": "r_k1",
+      "name": "Ani Saplama",
+      "nameEn": "Stab",
+      "cls": "rogue",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: saldırı × 0.7 hasar. Bekleme 1 tur.",
+      "descEn": "One enemy: Attack × 0.7 damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 147,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 157,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.068,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.068"
+      ]
+    },
+    {
+      "id": "r_k2",
+      "name": "Hızlı Koşu",
+      "nameEn": "Sprint",
+      "cls": "rogue",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur.",
+      "descEn": "Self: Haste for 2 turns (self) (speed is suspended: currently does not change turn order). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "r_k3",
+      "name": "Derin Saplama",
+      "nameEn": "Thrust",
+      "cls": "rogue",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1.2 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1.2 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 269,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0675,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0675"
+      ]
+    },
+    {
+      "id": "hancer1",
+      "name": "Hızlı Saplama",
+      "nameEn": "Stab",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: saldırı × 1 hasar. Bekleme 1 tur.",
+      "descEn": "One enemy: Attack × 1 damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "hancer2",
+      "name": "Çift Saplama",
+      "nameEn": "Stab2",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1.3 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1.3 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 272,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 290,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0662,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0662"
+      ]
+    },
+    {
+      "id": "hancer3",
+      "name": "Seri Dürtme",
+      "nameEn": "Jab",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1.5 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1.5 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 314,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 354,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1274,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1274"
+      ]
+    },
+    {
+      "id": "hancer4",
+      "name": "Kan Emme",
+      "nameEn": "Blood Drain",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.2 hasar; azami canın %4'i kadar şifa (kendine). Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.2 damage; heals for 4% of max HP (self). Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 240,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 296,
+        "heal": 240,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1746,
+      "pvpHealRatio": 1,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1746"
+      ]
+    },
+    {
+      "id": "hancer5",
+      "name": "Delip Geçme",
+      "nameEn": "Pierce",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: saldırı × 1.2 hasar, savunmanın %30'ini yok sayar. Bekleme 2 tur.",
+      "descEn": "One enemy: Attack × 1.2 damage, ignores 30% of Defense. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 303,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 379,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2508,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2508"
+      ]
+    },
+    {
+      "id": "hancer6",
+      "name": "Sersemletme",
+      "nameEn": "Shock",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: saldırı × 1 hasar; %50 şansla 1 tur Sersemleme. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 1 damage; 50% chance of Stun for 1 turn. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 247,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1762,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1762"
+      ]
+    },
+    {
+      "id": "hancer7",
+      "name": "Keskin Hamle",
+      "nameEn": "Thrust",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 2 hasar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 2 damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 570,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.3604,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.3604"
+      ]
+    },
+    {
+      "id": "hancer8",
+      "name": "Kesik Atma",
+      "nameEn": "Cut",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.2 hasar; 2 tur Kanama. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.2 damage; Bleed for 2 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "bleed",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 327,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "bleed",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2976,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2976"
+      ]
+    },
+    {
+      "id": "hancer9",
+      "name": "Can Sökme",
+      "nameEn": "Vampiric Touch",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: saldırı × 1.5 hasar; azami canın %6'i kadar şifa (kendine). Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 1.5 damage; heals for 6% of max HP (self). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 314,
+        "heal": 360,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 370,
+        "heal": 360,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1783,
+      "pvpHealRatio": 1,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1783"
+      ]
+    },
+    {
+      "id": "hancer10",
+      "name": "Kanlı Pençe",
+      "nameEn": "Bloody Beast",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: saldırı × 2.5 hasar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 2.5 damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 524,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 572,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0916,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0916"
+      ]
+    },
+    {
+      "id": "hancer11",
+      "name": "Kör Etme",
+      "nameEn": "Blinding",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 0.8 hasar; %80 şansla 2 tur Zayıflık. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 0.8 damage; 80% chance of Weakness for 2 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 168,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "atkDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 197,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "atkDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1726,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1726"
+      ]
+    },
+    {
+      "id": "hancer12",
+      "name": "Gölge Pusu",
+      "nameEn": "Beast Hiding",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 2 tur Keskinlik (kendine). Bekleme 5 tur.",
+      "descEn": "Self: Sharpness for 2 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "hancer13",
+      "name": "Ölümcül Saplama",
+      "nameEn": "Spike",
+      "cls": "rogue",
+      "path": null,
+      "tree": "hancer",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 21,
+      "descTr": "Tek düşman: saldırı × 3 hasar, +%30 kritik şansı. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 3 damage, +30% crit chance. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 629,
+        "heal": 0,
+        "st": [],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 687,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0922,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0922"
+      ]
+    },
+    {
+      "id": "yay1",
+      "name": "Ok Atışı",
+      "nameEn": "Archery",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: saldırı × 1 hasar. Bekleme 1 tur.",
+      "descEn": "One enemy: Attack × 1 damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 192,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.9143,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.9143"
+      ]
+    },
+    {
+      "id": "yay2",
+      "name": "Ok Yağmuru",
+      "nameEn": "Arrow Rain",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 20,
+      "descTr": "Tüm düşmanlar: saldırı × 0.7 hasar. Bekleme 3 tur.",
+      "descEn": "All enemies: Attack × 0.7 damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 147,
+        "heal": 0,
+        "st": [],
+        "mpCost": 78
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 158,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0748,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0748"
+      ]
+    },
+    {
+      "id": "yay3",
+      "name": "Ateş Oku",
+      "nameEn": "Fire Arrow",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.2 ateş hasarı; 2 tur Yanık. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.2 Fire damage; Burn for 2 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 255,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0119,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "yay4",
+      "name": "Zehirli Ok",
+      "nameEn": "Poison Arrow",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.1 hasar; 2 tur Zehir. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.1 damage; Poison for 2 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 231,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "poison",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 234,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "poison",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.013,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "yay5",
+      "name": "Çoklu Atış",
+      "nameEn": "Multiple Shot",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 20,
+      "descTr": "Rastgele düşmanlar: 3 kez saldırı × 0.8 hasar. Bekleme 3 tur.",
+      "descEn": "Random enemies: Attack × 0.8 damage × 3 hits. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 534,
+        "heal": 0,
+        "st": [],
+        "mpCost": 78
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 489,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.9157,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.9157"
+      ]
+    },
+    {
+      "id": "yay6",
+      "name": "Güdümlü Ok",
+      "nameEn": "Guided Arrow",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.4 hasar, savunmanın %30'ini yok sayar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.4 damage, ignores 30% of Defense. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 353,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 381,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0793,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0793"
+      ]
+    },
+    {
+      "id": "yay7",
+      "name": "Tam İsabet",
+      "nameEn": "Perfect Shot",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 2 hasar. Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 2 damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 452,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0788,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0788"
+      ]
+    },
+    {
+      "id": "yay8",
+      "name": "Buz Oku",
+      "nameEn": "Ice Arrow",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: saldırı × 1.4 buz hasarı; %70 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur.",
+      "descEn": "One enemy: Attack × 1.4 Ice damage; 70% chance of Slow for 2 turns (speed is suspended: currently does not change turn order). Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 293,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 298,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0171,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "yay9",
+      "name": "Kavisli Atış",
+      "nameEn": "Arc Shot",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Tüm düşmanlar: saldırı × 1.2 hasar. Bekleme 4 tur.",
+      "descEn": "All enemies: Attack × 1.2 damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 271,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0754,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0754"
+      ]
+    },
+    {
+      "id": "yay10",
+      "name": "Patlayıcı Ok",
+      "nameEn": "Explosive Shot",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 27,
+      "descTr": "Tüm düşmanlar: saldırı × 1.4 hasar. Bekleme 4 tur.",
+      "descEn": "All enemies: Attack × 1.4 damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 293,
+        "heal": 0,
+        "st": [],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 253,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.8635,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.8635"
+      ]
+    },
+    {
+      "id": "yay11",
+      "name": "Engerek Oku",
+      "nameEn": "Viper",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Rastgele düşmanlar: 3 kez saldırı × 0.9 hasar; %50 şansla 2 tur Zehir. Bekleme 4 tur.",
+      "descEn": "Random enemies: Attack × 0.9 damage × 3 hits; 50% chance of Poison for 2 turns. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 600,
+        "heal": 0,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 414,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.69,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.69"
+      ]
+    },
+    {
+      "id": "yay12",
+      "name": "Karşı Atış",
+      "nameEn": "Counter Strike",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 2 tur Keskinlik (kendine); 1 tur Sakınma (kendine). Bekleme 5 tur.",
+      "descEn": "Self: Sharpness for 2 turns (self); Evasion for 1 turn (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          },
+          {
+            "u": 1,
+            "s": "ward",
+            "t": 1
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          },
+          {
+            "u": 1,
+            "s": "ward",
+            "t": 1
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "yay13",
+      "name": "Gölge Oku",
+      "nameEn": "Shadow Shot",
+      "cls": "rogue",
+      "path": null,
+      "tree": "yay",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 21,
+      "descTr": "Tek düşman: saldırı × 3 hasar, savunmanın %30'ini yok sayar. Bekleme 4 tur.",
+      "descEn": "One enemy: Attack × 3 damage, ignores 30% of Defense. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 756,
+        "heal": 0,
+        "st": [],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 555,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 0.7341,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_0.7341"
+      ]
+    },
+    {
+      "id": "iz1",
+      "name": "Saklanma",
+      "nameEn": "Hide",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 1 tur Sakınma (kendine). Bekleme 4 tur.",
+      "descEn": "Self: Evasion for 1 turn (self). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "ward",
+            "t": 1
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "ward",
+            "t": 1
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "iz2",
+      "name": "Rüzgâr Adımı",
+      "nameEn": "Wind Step",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur.",
+      "descEn": "Self: Haste for 2 turns (self) (speed is suspended: currently does not change turn order). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "iz4",
+      "name": "Korunma",
+      "nameEn": "Safety",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 2 tur azami canının %20'i kadar kalkan (kendine). Bekleme 5 tur.",
+      "descEn": "Self: shield of 20% of own max HP for 2 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "shield",
+            "t": 2,
+            "v": 1200
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "shield",
+            "t": 2,
+            "v": 1200
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "iz6",
+      "name": "Hafif Merhem",
+      "nameEn": "Minor Healing",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: azami canın %20'i kadar şifa (kendine). Bekleme 4 tur.",
+      "descEn": "Self: heals for 20% of max HP (self). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 1200,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 1200,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 1,
+      "notes": []
+    },
+    {
+      "id": "iz7",
+      "name": "Kurt Gözü",
+      "nameEn": "Lupine Eyes",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 2 tur Keskinlik (kendine). Bekleme 5 tur.",
+      "descEn": "Self: Sharpness for 2 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "critUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "iz8",
+      "name": "Alay Etme",
+      "nameEn": "Taunt",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Meydan Okuma (kendine) (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır). Bekleme 4 tur.",
+      "descEn": "Self: Taunt for 2 turns (self). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "taunt",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "taunt",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "iz9",
+      "name": "Görünmezlik",
+      "nameEn": "Invisibility",
+      "cls": "rogue",
+      "path": null,
+      "tree": "iz",
+      "elem": null,
+      "cd": 6,
+      "mpBase": 24,
+      "descTr": "Kendisi: 1 tur Sakınma (kendine); 1 tur Güçlenme (kendine). Bekleme 6 tur.",
+      "descEn": "Self: Evasion for 1 turn (self); Empower for 1 turn (self). Cooldown 6 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "ward",
+            "t": 1
+          },
+          {
+            "u": 1,
+            "s": "atkUp",
+            "t": 1
+          }
+        ],
+        "mpCost": 93
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "ward",
+            "t": 1
+          },
+          {
+            "u": 1,
+            "s": "atkUp",
+            "t": 1
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "p_k1",
+      "name": "Rün Vuruşu",
+      "nameEn": "Holy Attack",
+      "cls": "priest",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: büyü gücü × 0.7 hasar. Bekleme 1 tur.",
+      "descEn": "One enemy: Magic Power × 0.7 damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 147,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 442,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 3.0068,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_3.0068"
+      ]
+    },
+    {
+      "id": "p_k2",
+      "name": "Çabukluk",
+      "nameEn": "Haste",
+      "cls": "priest",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur.",
+      "descEn": "Self: Haste for 2 turns (self) (speed is suspended: currently does not change turn order). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "p_k3",
+      "name": "Çarpışma",
+      "nameEn": "Collision",
+      "cls": "priest",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: büyü gücü × 1.2 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy: Magic Power × 1.2 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 758,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 3.0079,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_3.0079"
+      ]
+    },
+    {
+      "id": "kutsama1",
+      "name": "Güç Mührü",
+      "nameEn": "Strength",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Güç Artışı +15 STR. Bekleme 5 tur.",
+      "descEn": "Whole party: Strength Boost +15 STR for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "strUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "strUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "strUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama2",
+      "name": "Zırh Mührü",
+      "nameEn": "Armor",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Zırh +50 savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir). Bekleme 5 tur.",
+      "descEn": "Whole party: Armor +50 Defense (physical damage only; does not stack; removed by Sundered Armor) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "armorUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama3",
+      "name": "Dirilik Mührü",
+      "nameEn": "Grace",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Can Artışı (azami can +250). Bekleme 5 tur.",
+      "descEn": "Whole party: HP Boost (max HP +250) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "hpUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama4",
+      "name": "Direnç Mührü",
+      "nameEn": "Resist",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Büyü Direnci (ateş/yıldırım hasarı −%20, yıldırım kilidi −%25). Bekleme 5 tur.",
+      "descEn": "Whole party: Magic Resistance (fire/lightning damage −20%, lightning lock −25%) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "resUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "resUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "resUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama7",
+      "name": "Can Artışı",
+      "nameEn": "HP Boost",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 6,
+      "mpBase": 31,
+      "descTr": "Tüm parti: 3 tur Can Artışı (azami can +750). Bekleme 6 tur.",
+      "descEn": "Whole party: HP Boost (max HP +750) for 3 turns. Cooldown 6 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "hpUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 120
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama9",
+      "name": "Üstün Zırh",
+      "nameEn": "Superioris",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Zırh +150 savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir). Bekleme 5 tur.",
+      "descEn": "Whole party: Armor +150 Defense (physical damage only; does not stack; removed by Sundered Armor) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "armorUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama11",
+      "name": "Ulu Can Mührü",
+      "nameEn": "Imposingness",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 6,
+      "mpBase": 31,
+      "descTr": "Tüm parti: 3 tur Can Artışı (azami can +1000). Bekleme 6 tur.",
+      "descEn": "Whole party: HP Boost (max HP +1000) for 3 turns. Cooldown 6 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "hpUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 120
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama12",
+      "name": "Ölümsüz Mühür",
+      "nameEn": "Undying",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 7,
+      "mpBase": 35,
+      "descTr": "Tüm parti: 3 tur Can Artışı (azami can +%60). Bekleme 7 tur.",
+      "descEn": "Whole party: HP Boost (max HP +60%) for 3 turns. Cooldown 7 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "hpUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 136
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama13",
+      "name": "Dev Can Mührü",
+      "nameEn": "Massiveness",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 7,
+      "mpBase": 35,
+      "descTr": "Tüm parti: 3 tur Can Artışı (azami can +1500). Bekleme 7 tur.",
+      "descEn": "Whole party: HP Boost (max HP +1500) for 3 turns. Cooldown 7 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "hpUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 136
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "hpUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama14",
+      "name": "Topuz Vuruşu",
+      "nameEn": "Mace Strike",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman (yalnız yaratıklar): büyü gücü × 1.4 hasar. Bekleme 2 tur.",
+      "descEn": "One enemy (creatures only): Magic Power × 1.4 damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 293,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": null,
+      "pveInPvpBlocked": true,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama15",
+      "name": "Ezici Vuruş",
+      "nameEn": "Crushing Blow",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman (yalnız yaratıklar): büyü gücü × 2 hasar; %50 şansla 1 tur Zayıflık. Bekleme 3 tur.",
+      "descEn": "One enemy (creatures only): Magic Power × 2 damage; 50% chance of Weakness for 1 turn. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": null,
+      "pveInPvpBlocked": true,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama16",
+      "name": "Sarsıntı Dalgası",
+      "nameEn": "Shock Wave",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Tüm düşmanlar (yalnız yaratıklar): büyü gücü × 1.2 hasar. Bekleme 4 tur.",
+      "descEn": "All enemies (creatures only): Magic Power × 1.2 damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": null,
+      "pveInPvpBlocked": true,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama17",
+      "name": "Demir Kalkan",
+      "nameEn": "Iron Shield",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Zırh +100 savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir). Bekleme 5 tur.",
+      "descEn": "Whole party: Armor +100 Defense (physical damage only; does not stack; removed by Sundered Armor) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "armorUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama18",
+      "name": "Çelik Zırh",
+      "nameEn": "Steel Skin",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Zırh +200 savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir). Bekleme 5 tur.",
+      "descEn": "Whole party: Armor +200 Defense (physical damage only; does not stack; removed by Sundered Armor) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "armorUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "kutsama19",
+      "name": "Kutlu Siper",
+      "nameEn": "Holy Bulwark",
+      "cls": "priest",
+      "path": null,
+      "tree": "kutsama",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 3 tur Zırh +300 savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir). Bekleme 5 tur.",
+      "descEn": "Whole party: Armor +300 Defense (physical damage only; does not stack; removed by Sundered Armor) for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          },
+          {
+            "u": 2,
+            "s": "armorUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "armorUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet1",
+      "name": "Işık Darbesi",
+      "nameEn": "Holy Strike",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: büyü gücü × 1 yıldırım hasarı. Bekleme 1 tur.",
+      "descEn": "One enemy: Magic Power × 1 Lightning damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 210,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 632,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 3.0095,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_3.0095"
+      ]
+    },
+    {
+      "id": "lanet2",
+      "name": "Yavaşlatma",
+      "nameEn": "Slow",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: %90 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur.",
+      "descEn": "One enemy: 90% chance of Slow for 2 turns (speed is suspended: currently does not change turn order). Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "lanet3",
+      "name": "Zırh Kırma",
+      "nameEn": "Malice",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: %90 şansla 3 tur Kırık Zırh. Bekleme 3 tur.",
+      "descEn": "One enemy: 90% chance of Sundered Armor for 3 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "defDown",
+            "t": 3
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "defDown",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet4",
+      "name": "Zihin Bulandırma",
+      "nameEn": "Confusion",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: %80 şansla 2 tur Zayıflık. Bekleme 3 tur.",
+      "descEn": "One enemy: 80% chance of Weakness for 2 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "atkDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "atkDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet5",
+      "name": "Can Sömürüsü",
+      "nameEn": "Parasite",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: Can Artışı etkilerini siler (geri gelmez); 2 tur Can Kaybı (azami can −%20; bitince kaybedilen can geri gelmez). Bekleme 4 tur.",
+      "descEn": "One enemy: removes HP Boost effects (they do not return); HP Loss (max HP −20%; lost HP does not return when it ends) for 2 turns. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "hpDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "hpDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet6",
+      "name": "Mana Sökme",
+      "nameEn": "Weaken",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: hedefin 480 manasını siler. Bekleme 4 tur.",
+      "descEn": "One enemy: burns 480 of the target's mana. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet7",
+      "name": "Büyü Bozma",
+      "nameEn": "Dispel",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: hedefin 2 güçlendirmesini söker. Bekleme 4 tur.",
+      "descEn": "One enemy: strips 2 buffs from the target. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet8",
+      "name": "Uyutma",
+      "nameEn": "Sleep",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Tek düşman: %70 şansla (PvP'de %20) 1 tur Sersemleme. Bekleme 5 tur.",
+      "descEn": "One enemy: 70% chance (20% in PvP) of Stun for 1 turn. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "stun",
+            "t": 1
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet10",
+      "name": "Kara Işın",
+      "nameEn": "Helis",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 2 yıldırım hasarı. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 2 Lightning damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 1263,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 3.0143,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_3.0143"
+      ]
+    },
+    {
+      "id": "lanet11",
+      "name": "Toplu Zırh Kır",
+      "nameEn": "Torment",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Düşmanların %40’ı (rastgele): %90 şansla 3 tur Kırık Zırh. Bekleme 5 tur.",
+      "descEn": "40% of enemies (random): 90% chance of Sundered Armor for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "defDown",
+            "t": 3
+          }
+        ],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "defDown",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet13",
+      "name": "Atak Kır",
+      "nameEn": "Attack Breaker",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Tek düşman: Güçlenme / Güç Artışı etkilerini siler (geri gelmez); 2 tur Atak Kırığı (fiziksel saldırı −%20). Bekleme 5 tur.",
+      "descEn": "One enemy: removes Empower / Strength Boost effects (they do not return); Attack Break (physical attack −20%) for 2 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "weakP",
+            "t": 2
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "weakP",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet14",
+      "name": "Kara Darbe",
+      "nameEn": "Dark Strike",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman (yalnız yaratıklar): büyü gücü × 1.4 yıldırım hasarı. Bekleme 2 tur.",
+      "descEn": "One enemy (creatures only): Magic Power × 1.4 Lightning damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 293,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": null,
+      "pveInPvpBlocked": true,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet15",
+      "name": "Gölge Patlaması",
+      "nameEn": "Shadow Blast",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman (yalnız yaratıklar): büyü gücü × 2 yıldırım hasarı. Bekleme 3 tur.",
+      "descEn": "One enemy (creatures only): Magic Power × 2 Lightning damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": null,
+      "pveInPvpBlocked": true,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "lanet16",
+      "name": "Lanet Dalgası",
+      "nameEn": "Curse Wave",
+      "cls": "priest",
+      "path": null,
+      "tree": "lanet",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Tüm düşmanlar (yalnız yaratıklar): büyü gücü × 1.2 yıldırım hasarı. Bekleme 4 tur.",
+      "descEn": "All enemies (creatures only): Magic Power × 1.2 Lightning damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 252,
+        "heal": 0,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": null,
+      "pveInPvpBlocked": true,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "sifa1",
+      "name": "Küçük Şifa",
+      "nameEn": "Minor Heal",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek müttefik: 60 can kadar şifa. Bekleme 2 tur.",
+      "descEn": "One ally: heals for 60 HP. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 60,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 17,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.2833,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.2833"
+      ]
+    },
+    {
+      "id": "sifa2",
+      "name": "Şifa",
+      "nameEn": "Healing",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek müttefik: 240 can kadar şifa. Bekleme 2 tur.",
+      "descEn": "One ally: heals for 240 HP. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 240,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 70,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.2917,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.2917"
+      ]
+    },
+    {
+      "id": "sifa3",
+      "name": "Lanet Arındır",
+      "nameEn": "Cure Curse",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek müttefik: zararlı etkileri temizler. Bekleme 3 tur.",
+      "descEn": "One ally: removes harmful effects. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "sifa4",
+      "name": "Büyük Şifa",
+      "nameEn": "Greater Heal",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek müttefik: 720 can kadar şifa. Bekleme 3 tur.",
+      "descEn": "One ally: heals for 720 HP. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 720,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 209,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.2903,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.2903"
+      ]
+    },
+    {
+      "id": "sifa5",
+      "name": "Yenileme",
+      "nameEn": "Restore",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek müttefik: 4 tur Yenilenme (her tur +100 can). Bekleme 1 tur.",
+      "descEn": "One ally: Regeneration (+100 HP each turn) for 4 turns. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "regen",
+            "t": 4
+          }
+        ],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "regen",
+            "t": 4
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "sifa6",
+      "name": "Toplu Şifa",
+      "nameEn": "Group Heal",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Tüm parti: 960 can kadar şifa. Bekleme 4 tur.",
+      "descEn": "Whole party: heals for 960 HP. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 1920,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 278,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.1448,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.1448"
+      ]
+    },
+    {
+      "id": "sifa7",
+      "name": "Tam Şifa",
+      "nameEn": "Complete Heal",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek müttefik: 1920 can kadar şifa. Bekleme 4 tur.",
+      "descEn": "One ally: heals for 1920 HP. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 1920,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 557,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.2901,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.2901"
+      ]
+    },
+    {
+      "id": "sifa8",
+      "name": "Toplu Tam Şifa",
+      "nameEn": "Group Complete Heal",
+      "cls": "priest",
+      "path": null,
+      "tree": "sifa",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 27,
+      "descTr": "Tüm parti: 1920 can kadar şifa. Bekleme 5 tur.",
+      "descEn": "Whole party: heals for 1920 HP. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 3840,
+        "st": [],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 557,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": 0.1451,
+      "notes": [
+        "SOLO_PVP_HEAL_MULT_0.1451"
+      ]
+    },
+    {
+      "id": "m_k1",
+      "name": "Asa Vuruşu",
+      "nameEn": "Staff Attack",
+      "cls": "mage",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: büyü gücü × 0.7 hasar. Bekleme 1 tur.",
+      "descEn": "One enemy: Magic Power × 0.7 damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 266,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 304,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1429,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1429"
+      ]
+    },
+    {
+      "id": "m_k2",
+      "name": "Atik Adım",
+      "nameEn": "Sprint",
+      "cls": "mage",
+      "path": null,
+      "tree": null,
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Kendisi: 2 tur Çabukluk (kendine) (hız askıda: şu an sırayı etkilemez). Bekleme 4 tur.",
+      "descEn": "Self: Haste for 2 turns (self) (speed is suspended: currently does not change turn order). Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "spdUp",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT"
+      ]
+    },
+    {
+      "id": "ates1",
+      "name": "Alev Darbesi",
+      "nameEn": "Flame Strike",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: büyü gücü × 1 ateş hasarı. Bekleme 1 tur.",
+      "descEn": "One enemy: Magic Power × 1 Fire damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 311,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 381,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2251,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2251"
+      ]
+    },
+    {
+      "id": "ates2",
+      "name": "Ateş Topu",
+      "nameEn": "Fire Ball",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: büyü gücü × 1.3 ateş hasarı. Bekleme 2 tur.",
+      "descEn": "One enemy: Magic Power × 1.3 Fire damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 404,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 495,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2252,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2252"
+      ]
+    },
+    {
+      "id": "ates3",
+      "name": "Yakma",
+      "nameEn": "Burn",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 0.6 ateş hasarı; 3 tur Yanık. Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 0.6 Fire damage; Burn for 3 turns. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 186,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 3
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 196,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0538,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0538"
+      ]
+    },
+    {
+      "id": "ates4",
+      "name": "Ateş Mızrağı",
+      "nameEn": "Fire Spear",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: büyü gücü × 1.5 ateş hasarı. Bekleme 2 tur.",
+      "descEn": "One enemy: Magic Power × 1.5 Fire damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 466,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 571,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2253,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2253"
+      ]
+    },
+    {
+      "id": "ates5",
+      "name": "Alev Patlaması",
+      "nameEn": "Fire Blast",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 1.8 ateş hasarı. Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 1.8 Fire damage. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 559,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 589,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0537,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0537"
+      ]
+    },
+    {
+      "id": "ates6",
+      "name": "Kor Yağmuru",
+      "nameEn": "Hell Fire",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Tüm düşmanlar: büyü gücü × 1 ateş hasarı. Bekleme 4 tur.",
+      "descEn": "All enemies: Magic Power × 1 Fire damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 311,
+        "heal": 0,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 381,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2251,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2251"
+      ]
+    },
+    {
+      "id": "ates7",
+      "name": "Ateş Sütunu",
+      "nameEn": "Pillar of Fire",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 2.2 ateş hasarı. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 2.2 Fire damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 683,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 720,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.0542,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.0542"
+      ]
+    },
+    {
+      "id": "ates8",
+      "name": "Alev Dikeni",
+      "nameEn": "Fire Thorn",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 1.6 ateş hasarı; 2 tur Yanık. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 1.6 Fire damage; Burn for 2 turns. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 497,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 2
+          }
+        ],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 626,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2596,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2596"
+      ]
+    },
+    {
+      "id": "ates9",
+      "name": "Kor Çarpması",
+      "nameEn": "Fire Impact",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 2.5 ateş hasarı. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 2.5 Fire damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 777,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 953,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2265,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2265"
+      ]
+    },
+    {
+      "id": "ates10",
+      "name": "Alev Halkası",
+      "nameEn": "Flame Nova",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 27,
+      "descTr": "Tüm düşmanlar: büyü gücü × 1.5 ateş hasarı. Bekleme 4 tur.",
+      "descEn": "All enemies: Magic Power × 1.5 Fire damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 466,
+        "heal": 0,
+        "st": [],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 571,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2253,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2253"
+      ]
+    },
+    {
+      "id": "ates12",
+      "name": "Ateş Duvarı",
+      "nameEn": "Fire Wall",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Tek düşman: 3 tur Yanık. Bekleme 5 tur.",
+      "descEn": "One enemy: Burn for 3 turns. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 3
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "burn",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "ates13",
+      "name": "Göktaşı Düşüşü",
+      "nameEn": "Meteor Fall",
+      "cls": "mage",
+      "path": null,
+      "tree": "ates",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 27,
+      "descTr": "Tüm düşmanlar: büyü gücü × 3 ateş hasarı. Bekleme 4 tur.",
+      "descEn": "All enemies: Magic Power × 3 Fire damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 932,
+        "heal": 0,
+        "st": [],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 1144,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2275,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2275"
+      ]
+    },
+    {
+      "id": "yildirim1",
+      "name": "Yıldırım",
+      "nameEn": "Lightning",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: büyü gücü × 1 yıldırım hasarı; %5 şansla 1 tur Sersemleme. Bekleme 1 tur.",
+      "descEn": "One enemy: Magic Power × 1 Lightning damage; 5% chance of Stun for 1 turn. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 305,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 360,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1803,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1803"
+      ]
+    },
+    {
+      "id": "yildirim2",
+      "name": "Elektrik Şoku",
+      "nameEn": "Shock",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 0.8 yıldırım hasarı; %40 şansla 1 tur Sersemleme. Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 0.8 Lightning damage; 40% chance of Stun for 1 turn. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 244,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 288,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1803,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1803"
+      ]
+    },
+    {
+      "id": "yildirim3",
+      "name": "Yükleme",
+      "nameEn": "Charge",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 3 tur Güçlenme (kendine). Bekleme 5 tur.",
+      "descEn": "Self: Empower for 3 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "atkUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "atkUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "yildirim4",
+      "name": "Şimşek Oku",
+      "nameEn": "Lightning Bolt",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: büyü gücü × 1.5 yıldırım hasarı; %5 şansla 1 tur Sersemleme. Bekleme 2 tur.",
+      "descEn": "One enemy: Magic Power × 1.5 Lightning damage; 5% chance of Stun for 1 turn. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 457,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 540,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1816,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1816"
+      ]
+    },
+    {
+      "id": "yildirim5",
+      "name": "Karşı Büyü",
+      "nameEn": "Counter Spell",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 0.6 yıldırım hasarı; hedefin 1 güçlendirmesini söker; %5 şansla 1 tur Sersemleme. Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 0.6 Lightning damage; strips 1 buff from the target; 5% chance of Stun for 1 turn. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 183,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 216,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1803,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1803"
+      ]
+    },
+    {
+      "id": "yildirim6",
+      "name": "Şimşek Kubbesi",
+      "nameEn": "Static Hemisphere",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 2 tur büyü gücü × 1.5 kadar kalkan (kendine). Bekleme 5 tur.",
+      "descEn": "Self: shield of Magic Power × 1.5 for 2 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "shield",
+            "t": 2,
+            "v": 750
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "shield",
+            "t": 2,
+            "v": 750
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "yildirim7",
+      "name": "Felç Etme",
+      "nameEn": "Paralyze",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Tek düşman: %80 şansla 1 tur Sersemleme. Bekleme 5 tur.",
+      "descEn": "One enemy: 80% chance of Stun for 1 turn. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "stun",
+            "t": 1
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "yildirim8",
+      "name": "Gök Gürültüsü",
+      "nameEn": "Thunderclap",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 2 yıldırım hasarı; %5 şansla 1 tur Sersemleme. Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 2 Lightning damage; 5% chance of Stun for 1 turn. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 609,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 765,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2562,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2562"
+      ]
+    },
+    {
+      "id": "yildirim9",
+      "name": "Şimşek Dikeni",
+      "nameEn": "Static Thorn",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 1.6 yıldırım hasarı; %30 şansla 1 tur Sersemleme. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 1.6 Lightning damage; 30% chance of Stun for 1 turn. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 487,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 612,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2567,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2567"
+      ]
+    },
+    {
+      "id": "yildirim10",
+      "name": "Yıldırım Halkası",
+      "nameEn": "Lightning Nova",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 27,
+      "descTr": "Tüm düşmanlar: büyü gücü × 1.5 yıldırım hasarı; %5 şansla 1 tur Sersemleme. Bekleme 4 tur.",
+      "descEn": "All enemies: Magic Power × 1.5 Lightning damage; 5% chance of Stun for 1 turn. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 457,
+        "heal": 0,
+        "st": [],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 638,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.3961,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.3961"
+      ]
+    },
+    {
+      "id": "yildirim11",
+      "name": "Zincir Yıldırım",
+      "nameEn": "Chain Lightning",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 23,
+      "descTr": "Rastgele düşmanlar: 4 kez büyü gücü × 0.9 yıldırım hasarı; %5 şansla 1 tur Sersemleme. Bekleme 4 tur.",
+      "descEn": "Random enemies: Magic Power × 0.9 Lightning damage × 4 hits; 5% chance of Stun for 1 turn. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 1170,
+        "heal": 0,
+        "st": [],
+        "mpCost": 89
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 1292,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1043,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1043"
+      ]
+    },
+    {
+      "id": "yildirim12",
+      "name": "Gök Patlaması",
+      "nameEn": "Thunder Blast",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 2.5 yıldırım hasarı; %5 şansla 1 tur Sersemleme. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 2.5 Lightning damage; 5% chance of Stun for 1 turn. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 761,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 957,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.2576,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.2576"
+      ]
+    },
+    {
+      "id": "yildirim13",
+      "name": "Yıldırım Çarpması",
+      "nameEn": "Thunder Impact",
+      "cls": "mage",
+      "path": null,
+      "tree": "yildirim",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 24,
+      "descTr": "Tek düşman: büyü gücü × 3 yıldırım hasarı; %40 şansla 1 tur Sersemleme. Bekleme 5 tur.",
+      "descEn": "One enemy: Magic Power × 3 Lightning damage; 40% chance of Stun for 1 turn. Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 914,
+        "heal": 0,
+        "st": [],
+        "mpCost": 93
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 1056,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1554,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1554"
+      ]
+    },
+    {
+      "id": "buz1",
+      "name": "Dondurma",
+      "nameEn": "Freeze",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 1,
+      "mpBase": 9,
+      "descTr": "Tek düşman: büyü gücü × 1 buz hasarı. Bekleme 1 tur.",
+      "descEn": "One enemy: Magic Power × 1 Ice damage. Cooldown 1 turn.",
+      "pve": {
+        "ok": true,
+        "dmg": 381,
+        "heal": 0,
+        "st": [],
+        "mpCost": 35
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 434,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1391,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1391"
+      ]
+    },
+    {
+      "id": "buz2",
+      "name": "Üşütme",
+      "nameEn": "Chill",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: büyü gücü × 0.9 buz hasarı; %60 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 2 tur.",
+      "descEn": "One enemy: Magic Power × 0.9 Ice damage; 60% chance of Slow for 2 turns (speed is suspended: currently does not change turn order). Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 343,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 391,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1399,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT",
+        "SOLO_PVP_DMG_MULT_1.1399"
+      ]
+    },
+    {
+      "id": "buz3",
+      "name": "Buz Kesme",
+      "nameEn": "Solid",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 5,
+      "mpBase": 21,
+      "descTr": "Kendisi: 3 tur Sağlamlık (kendine). Bekleme 5 tur.",
+      "descEn": "Self: Fortify for 3 turns (self). Cooldown 5 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "defUp",
+            "t": 3
+          }
+        ],
+        "mpCost": 81
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 0,
+        "heal": 0,
+        "st": [
+          {
+            "u": 1,
+            "s": "defUp",
+            "t": 3
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": null,
+      "pvpHealRatio": null,
+      "notes": []
+    },
+    {
+      "id": "buz4",
+      "name": "Ayaz Mızrağı",
+      "nameEn": "Ice Arrow",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 2,
+      "mpBase": 12,
+      "descTr": "Tek düşman: büyü gücü × 1.5 buz hasarı. Bekleme 2 tur.",
+      "descEn": "One enemy: Magic Power × 1.5 Ice damage. Cooldown 2 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 571,
+        "heal": 0,
+        "st": [],
+        "mpCost": 47
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 651,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1401,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1401"
+      ]
+    },
+    {
+      "id": "buz5",
+      "name": "Buzul Işını",
+      "nameEn": "Glacier Beam",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 1.2 buz hasarı; %40 şansla 1 tur Donma. Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 1.2 Ice damage; 40% chance of Freeze for 1 turn. Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 457,
+        "heal": 0,
+        "st": [],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 521,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.14,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.14"
+      ]
+    },
+    {
+      "id": "buz6",
+      "name": "Don Isırığı",
+      "nameEn": "Frostbite",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 3,
+      "mpBase": 15,
+      "descTr": "Tek düşman: büyü gücü × 1.3 buz hasarı; %80 şansla 2 tur Yavaşlık (hız askıda: şu an sırayı etkilemez). Bekleme 3 tur.",
+      "descEn": "One enemy: Magic Power × 1.3 Ice damage; 80% chance of Slow for 2 turns (speed is suspended: currently does not change turn order). Cooldown 3 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 495,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ],
+        "mpCost": 58
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 564,
+        "heal": 0,
+        "st": [
+          {
+            "u": 2,
+            "s": "spdDown",
+            "t": 2
+          }
+        ]
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1394,
+      "pvpHealRatio": null,
+      "notes": [
+        "NO_OP_SPEED_EFFECT",
+        "SOLO_PVP_DMG_MULT_1.1394"
+      ]
+    },
+    {
+      "id": "buz7",
+      "name": "Buz Kuyruklusu",
+      "nameEn": "Ice Comet",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 18,
+      "descTr": "Tek düşman: büyü gücü × 2 buz hasarı. Bekleme 4 tur.",
+      "descEn": "One enemy: Magic Power × 2 Ice damage. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 761,
+        "heal": 0,
+        "st": [],
+        "mpCost": 70
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 868,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1406,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1406"
+      ]
+    },
+    {
+      "id": "buz8",
+      "name": "Buzul Halkası",
+      "nameEn": "Glacier Nova",
+      "cls": "mage",
+      "path": null,
+      "tree": "buz",
+      "elem": null,
+      "cd": 4,
+      "mpBase": 27,
+      "descTr": "Tüm düşmanlar: büyü gücü × 1.1 buz hasarı; %35 şansla 1 tur Donma. Bekleme 4 tur.",
+      "descEn": "All enemies: Magic Power × 1.1 Ice damage; 35% chance of Freeze for 1 turn. Cooldown 4 turns.",
+      "pve": {
+        "ok": true,
+        "dmg": 419,
+        "heal": 0,
+        "st": [],
+        "mpCost": 105
+      },
+      "pvp": {
+        "ok": true,
+        "soloPvp": true,
+        "dmg": 478,
+        "heal": 0,
+        "st": []
+      },
+      "pveInPvpBlocked": null,
+      "pvpRatio": 1.1408,
+      "pvpHealRatio": null,
+      "notes": [
+        "SOLO_PVP_DMG_MULT_1.1408"
+      ]
+    }
+  ],
+  "heroProgressionAudit": [
+    {
+      "path": "sur",
+      "cls": "warrior",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 242,
+      "powerZeroSpd": 146,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 50,
+      "mpRegen": 5,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "sur",
+      "cls": "warrior",
+      "lvl": 12,
+      "trees": {
+        "ofke": 3,
+        "siper": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 5,
+      "actLoadout": [
+        "w_k1",
+        "w_k2",
+        "w_k3",
+        "w_k4"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 411,
+      "powerZeroSpd": 315,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [],
+      "maxMp": 75,
+      "mpRegen": 8,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "sur",
+      "cls": "warrior",
+      "lvl": 30,
+      "trees": {
+        "ofke": 21,
+        "siper": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 14,
+      "actLoadout": [
+        "ofke5",
+        "ofke4",
+        "ofke2",
+        "ofke1",
+        "w_k1"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 718,
+      "powerZeroSpd": 622,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 115,
+      "mpRegen": 12,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "sur",
+      "cls": "warrior",
+      "lvl": 50,
+      "trees": {
+        "ofke": 41,
+        "siper": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 17,
+      "actLoadout": [
+        "siper5",
+        "ofke6",
+        "ofke5",
+        "ofke4",
+        "ofke2"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 1054,
+      "powerZeroSpd": 958,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 160,
+      "mpRegen": 16,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "sur",
+      "cls": "warrior",
+      "lvl": 65,
+      "trees": {
+        "ofke": 56,
+        "siper": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 18,
+      "actLoadout": [
+        "siper7",
+        "siper5",
+        "ofke6",
+        "ofke5",
+        "ofke4"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 1299,
+      "powerZeroSpd": 1203,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 194,
+      "mpRegen": 19,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "yaran",
+      "cls": "warrior",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 242,
+      "powerZeroSpd": 146,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 50,
+      "mpRegen": 5,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "yaran",
+      "cls": "warrior",
+      "lvl": 12,
+      "trees": {
+        "ofke": 3,
+        "hucum": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 6,
+      "actLoadout": [
+        "w_k1",
+        "w_k2",
+        "w_k3",
+        "w_k4",
+        "hucum1"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 411,
+      "powerZeroSpd": 315,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 75,
+      "mpRegen": 8,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "yaran",
+      "cls": "warrior",
+      "lvl": 30,
+      "trees": {
+        "ofke": 21,
+        "hucum": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 15,
+      "actLoadout": [
+        "hucum5",
+        "ofke5",
+        "hucum4",
+        "ofke4",
+        "hucum3"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 693,
+      "powerZeroSpd": 597,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 115,
+      "mpRegen": 12,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "yaran",
+      "cls": "warrior",
+      "lvl": 50,
+      "trees": {
+        "ofke": 41,
+        "hucum": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 20,
+      "actLoadout": [
+        "hucum9",
+        "hucum8",
+        "hucum7",
+        "ofke6",
+        "hucum6"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 1003,
+      "powerZeroSpd": 907,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 160,
+      "mpRegen": 16,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "yaran",
+      "cls": "warrior",
+      "lvl": 65,
+      "trees": {
+        "ofke": 56,
+        "hucum": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 23,
+      "actLoadout": [
+        "hucum12",
+        "hucum11",
+        "hucum10",
+        "hucum9",
+        "hucum8"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 96,
+      "powerWithSpd": 1236,
+      "powerZeroSpd": 1140,
+      "spdPowerInflation": 96,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 194,
+      "mpRegen": 19,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "agu",
+      "cls": "rogue",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 247,
+      "powerZeroSpd": 137,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 55,
+      "mpRegen": 6,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "agu",
+      "cls": "rogue",
+      "lvl": 12,
+      "trees": {
+        "iz": 3,
+        "hancer": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 5,
+      "actLoadout": [
+        "r_k1",
+        "r_k2",
+        "r_k3",
+        "hancer1"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 378,
+      "powerZeroSpd": 268,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [],
+      "maxMp": 82,
+      "mpRegen": 8,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "agu",
+      "cls": "rogue",
+      "lvl": 30,
+      "trees": {
+        "iz": 21,
+        "hancer": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 13,
+      "actLoadout": [
+        "hancer5",
+        "iz4",
+        "hancer4",
+        "hancer3",
+        "iz2"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 590,
+      "powerZeroSpd": 480,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 127,
+      "mpRegen": 13,
+      "mods": {
+        "dr": 0.05,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "agu",
+      "cls": "rogue",
+      "lvl": 50,
+      "trees": {
+        "iz": 41,
+        "hancer": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 21,
+      "actLoadout": [
+        "hancer9",
+        "iz8",
+        "hancer8",
+        "iz7",
+        "hancer7"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 847,
+      "powerZeroSpd": 737,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 176,
+      "mpRegen": 18,
+      "mods": {
+        "dr": 0.05,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "agu",
+      "cls": "rogue",
+      "lvl": 65,
+      "trees": {
+        "iz": 56,
+        "hancer": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 25,
+      "actLoadout": [
+        "hancer12",
+        "hancer11",
+        "hancer10",
+        "iz9",
+        "hancer9"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 1030,
+      "powerZeroSpd": 920,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 213,
+      "mpRegen": 21,
+      "mods": {
+        "dr": 0.05,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "nisanci",
+      "cls": "rogue",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 247,
+      "powerZeroSpd": 137,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 55,
+      "mpRegen": 6,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "nisanci",
+      "cls": "rogue",
+      "lvl": 12,
+      "trees": {
+        "iz": 3,
+        "yay": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 5,
+      "actLoadout": [
+        "r_k1",
+        "r_k2",
+        "r_k3",
+        "yay1"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 378,
+      "powerZeroSpd": 268,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [],
+      "maxMp": 82,
+      "mpRegen": 8,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "nisanci",
+      "cls": "rogue",
+      "lvl": 30,
+      "trees": {
+        "iz": 21,
+        "yay": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 13,
+      "actLoadout": [
+        "yay5",
+        "iz4",
+        "yay4",
+        "yay3",
+        "iz2"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 590,
+      "powerZeroSpd": 480,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 127,
+      "mpRegen": 13,
+      "mods": {
+        "dr": 0.05,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "nisanci",
+      "cls": "rogue",
+      "lvl": 50,
+      "trees": {
+        "iz": 41,
+        "yay": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 21,
+      "actLoadout": [
+        "yay9",
+        "iz8",
+        "yay8",
+        "iz7",
+        "yay7"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 847,
+      "powerZeroSpd": 737,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 176,
+      "mpRegen": 18,
+      "mods": {
+        "dr": 0.05,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "nisanci",
+      "cls": "rogue",
+      "lvl": 65,
+      "trees": {
+        "iz": 56,
+        "yay": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 25,
+      "actLoadout": [
+        "yay12",
+        "yay11",
+        "yay10",
+        "iz9",
+        "yay9"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 110,
+      "powerWithSpd": 1030,
+      "powerZeroSpd": 920,
+      "spdPowerInflation": 110,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 213,
+      "mpRegen": 21,
+      "mods": {
+        "dr": 0.05,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "otaci",
+      "cls": "priest",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 298,
+      "powerZeroSpd": 198,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 85,
+      "mpRegen": 11,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "otaci",
+      "cls": "priest",
+      "lvl": 12,
+      "trees": {
+        "sifa": 3,
+        "kutsama": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 7,
+      "actLoadout": [
+        "sifa1",
+        "kutsama14",
+        "p_k1",
+        "p_k2",
+        "p_k3"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 480,
+      "powerZeroSpd": 380,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [
+        "kutsama14"
+      ],
+      "maxMp": 127,
+      "mpRegen": 17,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "otaci",
+      "cls": "priest",
+      "lvl": 30,
+      "trees": {
+        "sifa": 21,
+        "kutsama": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 15,
+      "actLoadout": [
+        "sifa5",
+        "kutsama15",
+        "kutsama4",
+        "sifa4",
+        "kutsama14"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 780,
+      "powerZeroSpd": 680,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 3,
+      "pveOnlyInBestAct": [
+        "kutsama15",
+        "kutsama14"
+      ],
+      "maxMp": 196,
+      "mpRegen": 25,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "otaci",
+      "cls": "priest",
+      "lvl": 50,
+      "trees": {
+        "sifa": 41,
+        "kutsama": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 22,
+      "actLoadout": [
+        "kutsama9",
+        "kutsama16",
+        "sifa8",
+        "kutsama7",
+        "kutsama15"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 1112,
+      "powerZeroSpd": 1012,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 3,
+      "pveOnlyInBestAct": [
+        "kutsama16",
+        "kutsama15"
+      ],
+      "maxMp": 272,
+      "mpRegen": 35,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "otaci",
+      "cls": "priest",
+      "lvl": 65,
+      "trees": {
+        "sifa": 56,
+        "kutsama": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 25,
+      "actLoadout": [
+        "sifa8",
+        "kutsama12",
+        "kutsama11",
+        "kutsama15",
+        "kutsama16"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 1361,
+      "powerZeroSpd": 1261,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 3,
+      "pveOnlyInBestAct": [
+        "kutsama15",
+        "kutsama16"
+      ],
+      "maxMp": 330,
+      "mpRegen": 43,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "bozan",
+      "cls": "priest",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 298,
+      "powerZeroSpd": 198,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 85,
+      "mpRegen": 11,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "bozan",
+      "cls": "priest",
+      "lvl": 12,
+      "trees": {
+        "sifa": 3,
+        "lanet": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 7,
+      "actLoadout": [
+        "sifa1",
+        "lanet14",
+        "p_k1",
+        "p_k2",
+        "p_k3"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 480,
+      "powerZeroSpd": 380,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [
+        "lanet14"
+      ],
+      "maxMp": 127,
+      "mpRegen": 17,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "bozan",
+      "cls": "priest",
+      "lvl": 30,
+      "trees": {
+        "sifa": 21,
+        "lanet": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 16,
+      "actLoadout": [
+        "lanet5",
+        "sifa5",
+        "lanet15",
+        "lanet4",
+        "lanet14"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 780,
+      "powerZeroSpd": 680,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 3,
+      "pveOnlyInBestAct": [
+        "lanet15",
+        "lanet14"
+      ],
+      "maxMp": 196,
+      "mpRegen": 25,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "bozan",
+      "cls": "priest",
+      "lvl": 50,
+      "trees": {
+        "sifa": 41,
+        "lanet": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 23,
+      "actLoadout": [
+        "lanet16",
+        "lanet8",
+        "sifa8",
+        "lanet7",
+        "lanet15"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 1112,
+      "powerZeroSpd": 1012,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 3,
+      "pveOnlyInBestAct": [
+        "lanet16",
+        "lanet15"
+      ],
+      "maxMp": 272,
+      "mpRegen": 35,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "bozan",
+      "cls": "priest",
+      "lvl": 65,
+      "trees": {
+        "sifa": 56,
+        "lanet": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 25,
+      "actLoadout": [
+        "lanet11",
+        "lanet10",
+        "lanet16",
+        "lanet8",
+        "sifa8"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 100,
+      "powerWithSpd": 1361,
+      "powerZeroSpd": 1261,
+      "spdPowerInflation": 100,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [
+        "lanet16"
+      ],
+      "maxMp": 330,
+      "mpRegen": 43,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "alaz",
+      "cls": "mage",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 295,
+      "powerZeroSpd": 193,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 95,
+      "mpRegen": 11,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "alaz",
+      "cls": "mage",
+      "lvl": 12,
+      "trees": {
+        "buz": 3,
+        "ates": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 5,
+      "actLoadout": [
+        "m_k1",
+        "m_k2",
+        "ates1",
+        "buz1"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 453,
+      "powerZeroSpd": 351,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [],
+      "maxMp": 142,
+      "mpRegen": 17,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "alaz",
+      "cls": "mage",
+      "lvl": 30,
+      "trees": {
+        "buz": 21,
+        "ates": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 13,
+      "actLoadout": [
+        "ates5",
+        "buz5",
+        "ates4",
+        "buz4",
+        "ates3"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 714,
+      "powerZeroSpd": 612,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 219,
+      "mpRegen": 26,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "alaz",
+      "cls": "mage",
+      "lvl": 50,
+      "trees": {
+        "buz": 41,
+        "ates": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 20,
+      "actLoadout": [
+        "ates9",
+        "ates8",
+        "buz8",
+        "ates7",
+        "buz7"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 1003,
+      "powerZeroSpd": 901,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 304,
+      "mpRegen": 36,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "alaz",
+      "cls": "mage",
+      "lvl": 65,
+      "trees": {
+        "buz": 56,
+        "ates": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 23,
+      "actLoadout": [
+        "ates12",
+        "ates10",
+        "ates9",
+        "ates8",
+        "buz8"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 1219,
+      "powerZeroSpd": 1117,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 369,
+      "mpRegen": 44,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0,
+        "elPct": 0.15
+      }
+    },
+    {
+      "path": "boran",
+      "cls": "mage",
+      "lvl": 1,
+      "trees": {},
+      "spTotal": 0,
+      "spUsed": 0,
+      "unlockedCount": 1,
+      "actLoadout": [],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 295,
+      "powerZeroSpd": 193,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 0,
+      "pveOnlyInBestAct": [],
+      "maxMp": 95,
+      "mpRegen": 11,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "boran",
+      "cls": "mage",
+      "lvl": 12,
+      "trees": {
+        "buz": 3,
+        "yildirim": 3
+      },
+      "spTotal": 6,
+      "spUsed": 6,
+      "unlockedCount": 5,
+      "actLoadout": [
+        "m_k1",
+        "m_k2",
+        "yildirim1",
+        "buz1"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 453,
+      "powerZeroSpd": 351,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 4,
+      "pveOnlyInBestAct": [],
+      "maxMp": 142,
+      "mpRegen": 17,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "boran",
+      "cls": "mage",
+      "lvl": 30,
+      "trees": {
+        "buz": 21,
+        "yildirim": 21
+      },
+      "spTotal": 42,
+      "spUsed": 42,
+      "unlockedCount": 13,
+      "actLoadout": [
+        "yildirim5",
+        "buz5",
+        "yildirim4",
+        "buz4",
+        "yildirim3"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 714,
+      "powerZeroSpd": 612,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 219,
+      "mpRegen": 26,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "boran",
+      "cls": "mage",
+      "lvl": 50,
+      "trees": {
+        "buz": 41,
+        "yildirim": 41
+      },
+      "spTotal": 82,
+      "spUsed": 82,
+      "unlockedCount": 20,
+      "actLoadout": [
+        "yildirim9",
+        "yildirim8",
+        "buz8",
+        "yildirim7",
+        "buz7"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 1003,
+      "powerZeroSpd": 901,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 304,
+      "mpRegen": 36,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    },
+    {
+      "path": "boran",
+      "cls": "mage",
+      "lvl": 65,
+      "trees": {
+        "buz": 56,
+        "yildirim": 56
+      },
+      "spTotal": 112,
+      "spUsed": 112,
+      "unlockedCount": 23,
+      "actLoadout": [
+        "yildirim12",
+        "yildirim11",
+        "yildirim10",
+        "yildirim9",
+        "yildirim8"
+      ],
+      "pasLoadout": null,
+      "ppasLoadout": null,
+      "baseSpd": 102,
+      "powerWithSpd": 1219,
+      "powerZeroSpd": 1117,
+      "spdPowerInflation": 102,
+      "pvpSkillsInBestAct": 5,
+      "pveOnlyInBestAct": [],
+      "maxMp": 369,
+      "mpRegen": 44,
+      "mods": {
+        "dr": 0,
+        "healPct": 0,
+        "steal": 0,
+        "burnPct": 0,
+        "debuffAcc": 0,
+        "ccAcc": 0
+      }
+    }
+  ]
+}
