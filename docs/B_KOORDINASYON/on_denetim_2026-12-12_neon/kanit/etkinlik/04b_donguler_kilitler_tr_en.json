@@ -1,0 +1,379 @@
+{
+  "sha": "838032c7",
+  "clockAndRollover": {
+    "edgeDec01_0100_TRT": {
+      "dayKey": 20788,
+      "dayKeyBeforeMidnightTRT": 20787,
+      "legacyMonthKey_UTC": 24322,
+      "monthKey_TRT": 24323,
+      "newPlayerMonth": 24323,
+      "legacyMigratingOldPlayerMonthAtEdge": 24322,
+      "p35MonthClockOnOldAtEdge": null,
+      "rankperDay_UTC_at0100TRT": 20787,
+      "rankperDay_matches_dayKey": false,
+      "rankperMonth_UTC_at0100TRT": 24322,
+      "rankperMonth_matches_monthKey": false
+    },
+    "monday0030_TRT": {
+      "weekKey_Sun2330TRT": 2971,
+      "weekKey_Mon0030TRT": 2972,
+      "rankperWeek_Sun2330TRT_UTC": 2971,
+      "rankperWeek_Mon0030TRT_UTC": 2971,
+      "rankperWeek_lagging_3h_behind_weekKey": true
+    },
+    "cal28CycleRollover": {
+      "dayBeforeRoll": 27,
+      "cycleBefore": 742,
+      "dayAfterRoll": 0,
+      "cycleAfter": 743
+    },
+    "duyuruLiveArena2100MissingBug": {
+      "dec12_1305_events": [
+        "ev:1796925600000:pre",
+        "ev:1796925600000:open",
+        "ev:1796983200000:pre",
+        "ev:1796983200000:open",
+        "ev:1797012000000:pre",
+        "ev:1797012000000:open",
+        "ev:1797069600000:pre",
+        "ev:1797069600000:open"
+      ],
+      "dec12_2055_hasPreFor2100": false,
+      "dec12_2105_hasOpenFor2100": false,
+      "dec13_0305_lateAppearsFor2100": true
+    }
+  },
+  "mqDagAudit": {
+    "totalNodes": 64,
+    "chapters": 16,
+    "cycles": [],
+    "missingPres": [],
+    "reachableAll": true,
+    "clanNodeM15Group": "istege_bagli",
+    "clanNodeDependents": [],
+    "preLevelInversions": [
+      {
+        "node": "m25",
+        "nodeMinLvl": 1,
+        "pre": "m13",
+        "preMinLvl": 12
+      },
+      {
+        "node": "m28",
+        "nodeMinLvl": 1,
+        "pre": "m17",
+        "preMinLvl": 12
+      },
+      {
+        "node": "m56",
+        "nodeMinLvl": 1,
+        "pre": "m13",
+        "preMinLvl": 12
+      },
+      {
+        "node": "m56",
+        "nodeMinLvl": 1,
+        "pre": "m17",
+        "preMinLvl": 12
+      }
+    ],
+    "impossibleMinLevelNodes": []
+  },
+  "softlockAndGates": {
+    "tutBarEscapesAtZeroPots": true,
+    "tutEquipEscapesWhenSold": true,
+    "bagLimit": 120,
+    "marketCancelAtFullBag": {
+      "errCode": "bag-full",
+      "itemsLengthAfter": 120,
+      "marketIdsAfter": 1
+    },
+    "nufusGateSamples": {
+      "total40_30v10": {
+        "minor": "sancak",
+        "closed": null,
+        "small": true,
+        "ratio": 0.333,
+        "total": 40
+      },
+      "total100_60v40": {
+        "minor": "sancak",
+        "closed": "ocak",
+        "small": false,
+        "ratio": 0.667,
+        "total": 100
+      },
+      "total100_52v48": {
+        "minor": "sancak",
+        "closed": null,
+        "small": false,
+        "ratio": 0.923,
+        "total": 100
+      }
+    }
+  },
+  "trEnKeyCorruption": {
+    "enUi": {
+      "dictName": "en-ui.js",
+      "totalKeys": 3746,
+      "corruptedKeyCount": 21,
+      "corruptedSamples": [
+        {
+          "key": "One enemy: attack × {0} damage, savunmanın %{1}'ini yok sayar. Bekleme {2} turns.",
+          "val": "One enemy: attack × {0} damage, ignores {1}% of defense. Cooldown {2} turns."
+        },
+        {
+          "key": "{0} Weakness: Fire (+%{1} damage alır)",
+          "val": "{0} Weakness: Fire (takes +{1}% damage)"
+        },
+        {
+          "key": "Weakness: Fire (+{0}% damage alır)",
+          "val": "Weakness: Fire (takes +{0}% damage)"
+        },
+        {
+          "key": "Creature Speed +{0} · Yaratıkların kritik şansı +%{1}.",
+          "val": "Creature Speed +{0} · Creature critical chance +{1}%."
+        },
+        {
+          "key": "Marks sürme",
+          "val": "Marks tracking"
+        },
+        {
+          "key": "Marks sürme: Lira ve Thrak birlikte; gizlilik ve el işaretleri; ateşsiz kazan sahnesi.",
+          "val": "Marks tracking: Lira and Thrak together; stealth and hand signs; the fireless cauldron scene."
+        },
+        {
+          "key": "Büyük meydan savaşı: waves waves; ortada iki kralın göz göze geldiği an.",
+          "val": "Great field battle in waves; the moment the two kings lock eyes in the middle."
+        },
+        {
+          "key": "Shaman Yashka · Sönmüş Mabet",
+          "val": "Shaman Yashka · Extinguished Shrine"
+        },
+        {
+          "key": "☠ Zehir: isabette damageın %{0}'i kadar zehir damageı",
+          "val": "☠ Poison: on hit, poison damage equal to {0}% of the damage"
+        },
+        {
+          "key": "Throne empty · pazartesi 00:00'da seçilen oturur.",
+          "val": "Throne empty · the one elected sits on Monday 00:00."
+        },
+        {
+          "key": "Düğmeler en az 44 piksel olur (source +, kapatma düğmesi…).",
+          "val": "Buttons become at least 44 pixels (stat +, close button…)."
+        },
+        {
+          "key": "Critical, evre ve örs sonucundaki beyaz parlama.",
+          "val": "The white flash on criticals, phase changes and anvil results."
+        },
+        {
+          "key": "Critical hits, Boss ve büyü sarsıntıları.",
+          "val": "Shake from critical hits, Bosses and spells."
+        },
+        {
+          "key": "Hata, hesap ya da ödeme: Write a talebini, yanıt bu pencereye gelir. En çok 5 açık talebin olabilir.",
+          "val": "Bug, account or payment: write your ticket and the reply comes to this window. You can have up to 5 open tickets."
+        },
+        {
+          "key": "Akçe (temel para), Yakut (premium para), Glory (Arena points), Anvil Dust and bileği taşları (örs için), Clan Token (klan dükkânı).",
+          "val": "Akçe (base currency), Yakut (premium currency), Glory (Arena points), Anvil Dust and whetstones (for the anvil), Clan Token (clan shop)."
+        },
+        {
+          "key": "Sol üstte oyuncu kartı, altında Menü, Duyuru ve kasaba kısayolu durur. Sağ üstte Enerji, Akçe ve Yakut görünür. Alttaki çubukta Karakter, Bag, Clan, Rankings, Quests, Mail, Ansiklopedi ve Kervan vardı",
+          "val": "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia and Caravan"
+        },
+        {
+          "key": "Aşamalara girmek enerji harcar. En çok 120 enerji birikir, yaklaşık 3 dakika 26 saniyede 1 yenilenir, seviye atlamak 120 enerji verir. Her gün bir giriş ödülü alırsın: 20 energy, 5 Yakut and seviyene g",
+          "val": "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 120 energy. Each day you get a login reward: 20 energy, 5 Yakut and, based on your level"
+        },
+        {
+          "key": "20 oyuncu postası; klan lideri günde 3 klan postası, kral günde 1 ulus postası gönderebilir. İletişim bilgisi ve küfür gizlenir. per day",
+          "val": "20 player mails per day; a clan leader can send 3 clan mails and a king 1 nation mail per day. Contact details and profanity are hidden."
+        },
+        {
+          "key": "Welcome, kahraman! Korant Online’a adım attığın iç…",
+          "val": "Welcome, hero! For stepping into Korant Online…"
+        },
+        {
+          "key": "Write a Postanı…",
+          "val": "Write your mail…"
+        },
+        {
+          "key": "Weeks as your faction's Başbuğ: {0}",
+          "val": "Weeks as your faction's Başbuğ: {0}"
+        }
+      ],
+      "exactLen200TruncatedCount": 3,
+      "exactLen200Samples": [
+        {
+          "key": "Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, günlük ve haftalık yenilenme) bu cihazda kurulur. Tarayıcıda yalnızca oyun arka planda açık dururken",
+          "val": "Device notifications are not sent by the server; known times (energy full, mine storage, daily and weekly reset) are scheduled on this device. In a browser, only while the game stays open in the background"
+        },
+        {
+          "key": "İksirler çantada yer kaplamaz, satılamaz ve takas edilemez. Savaşta çubuğun sağındaki iki yuvadan içilir: içmek turunu bitirmez; savaş başına her türden en çok 2 tane, aynı türü içtikten sonra 3 tur b",
+          "val": "Potions take no bag space and cannot be sold or traded. In battle they are drunk from the two slots right of the bar: drinking does not end your turn; at most 2 of each type per battle, and after drinking one type 3 turns of wa"
+        },
+        {
+          "key": "Sol üstte oyuncu kartı, altında Menü, Duyuru ve kasaba kısayolu durur. Sağ üstte Enerji, Akçe ve Yakut görünür. Alttaki çubukta Karakter, Bag, Clan, Rankings, Quests, Mail, Ansiklopedi ve Kervan vardı",
+          "val": "Top left is the player card, with Menu, Announcements and the town shortcut below. Top right shows Energy, Akçe and Yakut. The bottom bar has Character, Bag, Clan, Rankings, Quests, Mail, Encyclopedia and Caravan"
+        }
+      ],
+      "identicalTurkishKeyValCount": 7,
+      "identicalSamples": [
+        "Tepegöz",
+        "Weeks as your faction's Başbuğ: {0}",
+        "Kragmir Dağ Salonları",
+        "Türkçe",
+        "Başbuğ",
+        "{0} Akçe",
+        "{0} {1} Akçe"
+      ]
+    },
+    "enContent": {
+      "dictName": "en-content.js",
+      "totalKeys": 2480,
+      "corruptedKeyCount": 0,
+      "corruptedSamples": [],
+      "exactLen200TruncatedCount": 0,
+      "exactLen200Samples": [],
+      "identicalTurkishKeyValCount": 7,
+      "identicalSamples": [
+        "Başbuğ",
+        "Vahran Ovası",
+        "Kül Geçidi",
+        "Kızıl Bahar Meydanı",
+        "Sisli Çukur",
+        "Tepegöz",
+        "Otağ"
+      ]
+    }
+  },
+  "trEnFormulaParity": {
+    "giftYakutActual": 11,
+    "giftEnergyActual": 20,
+    "staleEnUiGiftYakutKey": "Entering stages costs energy. Up to 120 energy accumulates, about 1 regenerates every 3 minutes 26 seconds, and leveling up gives 120 energy. Each day you get a login reward: 20 energy, 5 Yakut and, based on your level",
+    "currentUiRehberLine61KeyHit": false,
+    "energyRegenSecExact": 205.714,
+    "energyLevelUpBonusUncapped": true,
+    "levelUpTextSaysCapless": false,
+    "hanCorbaTextSaysCapped": "Anında +35 Enerji (azami enerjiyi aşmaz)",
+    "speedOffActual": true,
+    "rehberUsesEnglishSkillNamesInTr": true,
+    "enContentAgilitySaysSpeed": "Assassin attack, Speed and Crit.",
+    "enUiRogueSaysSpeed": "Speed and agility; brings down a single target fast with critical hits.",
+    "bronzXpActual": 0.13,
+    "bronzXpRehberTranslated": "+13%",
+    "questCount": 10,
+    "questBonusNeed": 7,
+    "faz2StringInContentJs": true,
+    "faz2SamplesInContent": [
+      "  kulce: { name: 'Külçe',     note: 'Pazar parası (Faz 2).' },",
+      "  yakut: { name: 'Yakut',     note: 'Premium para (Faz 2).' },",
+      "  san:   { name: 'Şan',       note: 'Arena puanı (Faz 2).' },"
+    ],
+    "kulceCurrencyStillDefined": true,
+    "wheelFreePerDay": 1
+  },
+  "liveTrTranslationCoverage": {
+    "skillNames": {
+      "total": 203,
+      "translated": 203,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "skillDescs": {
+      "total": 203,
+      "translated": 0,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "zoneNames": {
+      "total": 4,
+      "translated": 4,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "mobNames": {
+      "total": 146,
+      "translated": 136,
+      "untouchedCount": 1,
+      "untouchedSamples": [
+        "Tepegöz"
+      ]
+    },
+    "quests": {
+      "total": 10,
+      "translated": 10,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "weekly": {
+      "total": 7,
+      "translated": 7,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "monthly": {
+      "total": 6,
+      "translated": 6,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "achievementsNames": {
+      "total": 41,
+      "translated": 41,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "achievementsDescs": {
+      "total": 41,
+      "translated": 41,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "mqTitles": {
+      "total": 64,
+      "translated": 64,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "mqDescs": {
+      "total": 64,
+      "translated": 64,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "destanTitles": {
+      "total": 8,
+      "translated": 7,
+      "untouchedCount": 1,
+      "untouchedSamples": [
+        "Demirdiş"
+      ]
+    },
+    "hanDrinks": {
+      "total": 8,
+      "translated": 8,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "shopItems": {
+      "total": 5,
+      "translated": 5,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "arenaShop": {
+      "total": 7,
+      "translated": 7,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    },
+    "upkeep": {
+      "total": 3,
+      "translated": 3,
+      "untouchedCount": 0,
+      "untouchedSamples": []
+    }
+  }
+}

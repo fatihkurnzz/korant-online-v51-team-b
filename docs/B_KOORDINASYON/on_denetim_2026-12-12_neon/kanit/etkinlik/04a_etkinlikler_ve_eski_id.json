@@ -1,0 +1,364 @@
+{
+  "sha": "838032c7",
+  "eventLifecycles": {
+    "banner": {
+      "startOk": true,
+      "dailyCountAfterStart": 1,
+      "abandonOk": true,
+      "reenterOk": true,
+      "finishOk": true,
+      "winner": "A",
+      "turns": 165,
+      "sanDelta": 70,
+      "replayFinishCode": "no-battle",
+      "replayFinishInfoDone": true,
+      "staleActCode": "no-battle"
+    },
+    "anit": {
+      "openAt": "2026-12-12T09:08:20.000Z",
+      "startOk": true,
+      "startCode": "ok",
+      "finishOk": true,
+      "winner": "A",
+      "turns": 113
+    },
+    "akin": {
+      "openAt": "2026-12-12T09:15:00.000Z",
+      "startOk": true,
+      "startCode": "ok",
+      "finishOk": true,
+      "akinResult": 560
+    },
+    "well": {
+      "startOk": true,
+      "finishOk": true,
+      "energyCost": 0,
+      "wellBestAfter": 10
+    },
+    "depth": {
+      "startOk": true,
+      "finishOk": true,
+      "depthAfter": 1,
+      "sweepWithoutPrevClearCode": "no-sweep"
+    },
+    "yemin": {
+      "startOk": true,
+      "startCode": "ok",
+      "finishOk": true,
+      "winner": "A",
+      "frameTYGranted": true,
+      "sameWeekRetryCode": "yemin-done"
+    },
+    "baskin": {
+      "afkZeroMovesCode": "battle-rejected",
+      "baskinRuns": [
+        {
+          "k": 0,
+          "startOk": true,
+          "finishOk": true,
+          "payUnits": 7159,
+          "kozp": 6,
+          "embers": 11
+        },
+        {
+          "k": 1,
+          "startOk": true,
+          "finishOk": true,
+          "payUnits": 5618,
+          "kozp": 12,
+          "embers": 11
+        },
+        {
+          "k": 2,
+          "startOk": false,
+          "code": "daily-limit"
+        }
+      ],
+      "nextWeekSettledViewOk": true,
+      "settledPrevPaid": null,
+      "baskinMailCount": 0
+    },
+    "nobetAndCoop": {
+      "joinFeePaid": 100000,
+      "expectedFee": 100000,
+      "leaveBeforeStartOk": true,
+      "leaveRefundAkce": 0,
+      "rejoinCodeAfterLeave": "joined",
+      "coopAfterLeaveCode": "not-joined",
+      "coopRoomId": "low:1797058800000:0:1",
+      "outsiderViewCode": "not-member",
+      "badRoomViewCode": "no-room",
+      "stepsPlayed": 0,
+      "wrongTurnCode": null,
+      "staleIndexCode": null,
+      "duplicateSameChoiceIdempotentNz": false,
+      "doneReplayCode": "not-over",
+      "doneWrongIdCode": "no-room",
+      "syncOk": true,
+      "closeViewChest": {
+        "why": "Nöbet başarısız oldu."
+      },
+      "claim1": {
+        "ok": false,
+        "code": "no-chest"
+      },
+      "claim2ReplayCode": "no-chest"
+    },
+    "hisarClanZaferDestanFishArena": {
+      "clanCreated": true,
+      "allyInvitedAndAccepted": false,
+      "clanDonateOk": true,
+      "huntStartOk": false,
+      "huntFinishOk": null,
+      "huntSameDayRetryCode": "bad-mode",
+      "hisarOpenViewOk": true,
+      "siegeRuns": [
+        {
+          "k": 0,
+          "startOk": true,
+          "finishOk": true,
+          "winner": "B"
+        },
+        {
+          "k": 1,
+          "startOk": true,
+          "finishOk": true,
+          "winner": "B"
+        },
+        {
+          "k": 2,
+          "startOk": true,
+          "finishOk": true,
+          "winner": "A"
+        },
+        {
+          "k": 3,
+          "startOk": true,
+          "finishOk": true,
+          "winner": "A"
+        }
+      ],
+      "hisarResolvedOwnerAfter": {
+        "id": "2d4484741f797372",
+        "name": "OcakBeyi",
+        "banner": {
+          "a": 0,
+          "s": "cekic",
+          "c": 0
+        },
+        "since": 1797097500000,
+        "mine": true,
+        "ally": false
+      },
+      "splitTax3000_0Ally": {
+        "own": 2000,
+        "each": 0,
+        "ally": 0,
+        "pool": 1000
+      },
+      "splitTax3000_1Ally": {
+        "own": 1000,
+        "each": 1000,
+        "ally": 1000,
+        "pool": 1000
+      },
+      "zaferDefaultWarWinner": "sancak",
+      "zaferSancakClaim": {
+        "won": true,
+        "name": "Zafer Lütufu",
+        "akce": 1200,
+        "energy": 25,
+        "buffUntil": 1797152411000,
+        "zafer": {
+          "war": {
+            "source": "default",
+            "winnerFaction": "sancak",
+            "scores": {
+              "sancak": 14820,
+              "ocak": 13940
+            },
+            "elenthaScore": 14820,
+            "kragmirScore": 13940,
+            "warDate": "2026-11-24",
+            "mvps": [
+              {
+                "name": "Kaelen",
+                "faction": "sancak",
+                "level": 48,
+                "points": 2410
+              },
+              {
+                "name": "Vorgath",
+                "faction": "ocak",
+                "level": 47,
+                "points": 2190
+              },
+              {
+                "name": "Lyra",
+                "faction": "sancak",
+                "level": 46,
+                "points": 1985
+              }
+            ]
+          },
+          "won": true,
+          "claimedToday": true,
+          "msToReset": 43189000,
+          "buffActive": true,
+          "buffUntil": 1797152411000
+        }
+      },
+      "zaferSancakDupCode": "daily-limit",
+      "zaferOcakClaim": {
+        "won": false,
+        "name": "İntikam Yemini",
+        "akce": 500,
+        "energy": 15,
+        "buffUntil": 0,
+        "zafer": {
+          "war": {
+            "source": "default",
+            "winnerFaction": "sancak",
+            "scores": {
+              "sancak": 14820,
+              "ocak": 13940
+            },
+            "elenthaScore": 14820,
+            "kragmirScore": 13940,
+            "warDate": "2026-11-24",
+            "mvps": [
+              {
+                "name": "Kaelen",
+                "faction": "sancak",
+                "level": 48,
+                "points": 2410
+              },
+              {
+                "name": "Vorgath",
+                "faction": "ocak",
+                "level": 47,
+                "points": 2190
+              },
+              {
+                "name": "Lyra",
+                "faction": "sancak",
+                "level": 46,
+                "points": 1985
+              }
+            ]
+          },
+          "won": false,
+          "claimedToday": true,
+          "msToReset": 43187000,
+          "buffActive": false,
+          "buffUntil": 0
+        }
+      },
+      "ahirBuyOk": false,
+      "ahirBuyCode": "bad-action",
+      "ahirFeedOk": false,
+      "ahirFeedCode": "bad-companion",
+      "hanBuffOk": true,
+      "hanSoup1Ok": false,
+      "hanSoup2Ok": false,
+      "hanSoup3CapCode": "energy-full",
+      "destan1": "bad-chapter",
+      "destanWrongIdCode": "bad-chapter",
+      "fishCastOk": true,
+      "fishReelOk": false,
+      "fishReelDupCode": "no-cast",
+      "arenaAbandonRatedLoss": {
+        "ratingBefore": 1000,
+        "abandonOk": true,
+        "lossesAfter": 1,
+        "ratingAfter": 1000
+      }
+    }
+  },
+  "staleAndWrongIdReplay": {
+    "kesif": {
+      "earlyCancelZeroReward": false,
+      "blockedBattleWhileKesifActive": "kesif",
+      "k1Id": 2,
+      "claim1IdempotentReplayOk": false,
+      "postClaimWrongIdErr": "no-kesif",
+      "staleIdBugReproduced": {
+        "activeKesifId": 3,
+        "sentStaleId": 2,
+        "callOk": true,
+        "returnedId": 3,
+        "activeKesifAfterCall": null,
+        "akceDeltaOnStaleId": 6203,
+        "xpDeltaOnStaleId": 633
+      },
+      "wrongNumericIdBugReproduced": {
+        "activeKesifId": 4,
+        "sentWrongId": 99999,
+        "callOk": true,
+        "returnedId": 4,
+        "akceDeltaOnWrongId": 620
+      },
+      "wrongStringIdBugReproduced": {
+        "activeKesifId": 5,
+        "sentStringId": "yanlis_kimlik",
+        "callOk": true,
+        "returnedId": 5,
+        "kesifGotIdAfter": 5
+      }
+    },
+    "mail": {
+      "welcome1": true,
+      "welcome2Replay": "no-mail",
+      "crossPlayerMailClaim": "no-mail",
+      "nonexistentMailClaim": "no-mail",
+      "crossPlayerDelete": "no-mail"
+    },
+    "questsAndRewards": {
+      "questBadId": "bad-quest",
+      "questProto": "bad-quest",
+      "weeklyBadId": "bad-quest",
+      "monthlyBadId": "bad-quest",
+      "mqBadId": "bad-quest",
+      "mqLocked": "locked",
+      "collectionBadId": "bad-reward",
+      "onlineOutOfOrder": "not-yet",
+      "cal1Ok": true,
+      "cal2Replay": "claimed",
+      "calBadKey": "bad-calendar",
+      "promoBad": "bad-code"
+    },
+    "removedHandlers": {
+      "ofc.claim": "removed",
+      "idle.collect": "removed",
+      "mastery.up": "removed",
+      "mastery.reset": "removed",
+      "ad.claim": "ads-off",
+      "rank.claim": "closed"
+    },
+    "market": {
+      "sellOk": true,
+      "selfBuyCode": "own-listing",
+      "buyOk": true,
+      "buyReplayCode": "no-listing",
+      "cancelSoldCode": "no-listing"
+    }
+  },
+  "marketFairValueVsMarkov": {
+    "t7_unique_10_r1": {
+      "fairValue": 27396540,
+      "priceBounds": {
+        "min": 13698270,
+        "max": 20000000
+      },
+      "pCap": 20000000
+    },
+    "t7_rare_9_r0": {
+      "fairValue": 1887109,
+      "priceBounds": {
+        "min": 943555,
+        "max": 5661327
+      },
+      "pCap": 6000000
+    }
+  }
+}
