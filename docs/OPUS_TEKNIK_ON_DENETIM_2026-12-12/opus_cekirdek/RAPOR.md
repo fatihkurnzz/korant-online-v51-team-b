@@ -1,0 +1,64 @@
+# Opus çekirdek teknik inceleme (mimari, dispatch, depo, HTTP, yetki)
+
+Aday: `d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a` (team-b/batu-devam). Yürütücü: Opus (ana oturum). Betikler `betik/`, ham çıktı `kanit/`.
+Koşu ortamı: Node v22.23.5, PostgreSQL 16 (yerel izole küme, port 55436), betikler `test/sunucu/guvenlik-yardim.mjs` düzeneğiyle (gerçek HTTP, createServer+listen).
+
+## Mimari özeti (okuma)
+- `sunucu/sunucu.mjs` (184 satır): statik sunum + `/api/auth/*`, `/api/me`, `/api/char`, `/api/act`, `/api/nufus`; `/api/pay/*` daima 403 `pay-off`. Kural işletimi `shared/world.js dispatch` (istemcinin yerel kipiyle aynı kod).
+- `dispatch` (world.js:576-619): oku → işleyici (oyuncu durumu `p` + paylaşılan belge önerileri `ops`) → `[player(ver), ...ops]` TEK `commit` → çakışmada en çok 4 deneme → `conflict`. Salt-okur işlemler (44 tür) oyuncu kaydını yazmaz, yalnız `ops`.
+- Depolar: `MemoryStore` (FileStore temeli) ve `PgStore` aynı anlam: iyimser sürüm (`ver`; `null` = yeni olmalı, `undefined` = koşulsuz). PG commit: `BEGIN`, oyuncular id sırasıyla, belgeler (coll,id) sırasıyla `FOR UPDATE`, `ver:null` için `INSERT … ON CONFLICT DO NOTHING` + satır sayısı denetimi, 40P01/40001 → false (yeniden deneme). Okuma: doğru kurulmuş.
+- Kimlik: scrypt N=16384 (eşzamanlılık 4, kuyruk 64), jeton yalnız SHA-256 özetiyle; 30 gün; şifre değişince bütün oturumlar silinir; fren kullanıcı+adres 8 / adres 60 (örnek başına bellek). Oyuncu kimliği (pid) istemciden ALINMAZ: oturum → hesap → `charCurrent`.
+- İşlem adı çözümü `Object.hasOwn(WORLD|HANDLERS, type)` (prototip anahtarı ile çağrı yok). `dev.*` ve `char.*` `/api/act`'te reddedilir; `env.dev=false`.
+
+## Gerçek koşular
+| Komut | RC | Sonuç |
+|---|---|---|
+| `node _opus/fuzz.mjs 1|7|13` (197 işlem türü × ~530 düşmanca argüman = 104.607 dispatch/tohum; 24.853 başarılı, 66 tür) | 0 | GameError dışı istisna (sunucuda 500) **0**; başarılı işlem sonrası iki oyuncuda NaN/Infinity ya da negatif para/kaynak **0** → **PASS (sığ bulanık sağlamlık)**. Sınır: tek oyunculu ön koşullar (klan, parti, açık savaş gerektiren yollar az kapsandı). |
+| `node _opus/ro_yazim.mjs` | 0 | 44 salt-okur türün yazdıkları: ann/meta(ver null), clan(ver null, yapay klan tohumlama), nseen, realm/nufus; **koşulsuz yazım yalnız `meta/champ`** (chat.peek yoluyla; bkz. OPUS-04). |
+| `DATABASE_URL=… node _opus/sohbet_cekisme.mjs 10|30` (2 sunucu örneği, tek PG) | 0 | **OPUS-01 kanıtı**: dolu genel kanalda eşzamanlı yazanların N=10'da %50-60'ı, N=30'da %80'i `conflict` reddi aldı (5 tur tutarlı). |
+| `DATABASE_URL=… node _opus/genel_cekisme.mjs 20` (2 örnek, tek PG, yapay dünya açık) | 0 | 20 görünüm işlemi (market.list, arena.list, rank.top, chat.peek, nobet.view, baskin.view, zafer.view, quick.info …) soğuk + sıcak, 20 eşzamanlı oyuncu: **20/20 başarılı, 0 conflict, 0 HTTP 500** → PASS (bu ölçekte). |
+| curl statik yol denemeleri (`/%2e%2e/…`, `/shared/../../sunucu/auth.mjs`, `/.git/config`, `/_tasarim/x`) | – | hepsi 404 → PASS (yol kaçışı yok). |
+
+## Bulgular
+
+### OPUS-01 · YÜKSEK · Sohbet kanalı budaması eşzamanlı yazımı çakıştırıyor (genel/ırk kanalında mesajların çoğu reddediliyor)
+- Yer: `oyun-son/shared/world.js:369-370` (`chat.send`: kanal `CHAT.keep`=60'ı aşınca en eski mesajı `del(ctx,'chat',r.id)`).
+- Tekrar: `export DATABASE_URL=$(PGDIR=/tmp/pgk/x PGPORT=55436 bash test/sunucu/pg-hazirla.sh); node --experimental-default-type=module docs/…/opus_cekirdek/betik/sohbet_cekisme.mjs 30` (betik `test/sunucu/guvenlik-yardim.mjs`'yi `../test/sunucu/` yolundan ister; aday ağacında `_opus/` altına koyup çalıştırın).
+- Beklenen: farklı oyuncuların aynı anda yazdığı mesajlar (her biri kendi gecikme sınırı içinde) kabul edilir.
+- Gerçek: N=10 → 4-5/10 kabul, N=30 → 5-6/30 kabul; kalanlar `{ok:false, code:'conflict', message:'Eşzamanlı işlem. Tekrar dene.'}` (ham: `kanit/sohbet_cekisme_N10.json`, `…N30.json`). İstemci (`js/ui-core.js:73 run`, `js/ui-social.js:94,195`) yeniden denemez; oyuncu hata tostu görür, mesaj kaybolur.
+- Kök neden: her gönderim aynı "en eski" mesaj belgesini siler; `del` belgenin var olmasını şart koşar (MemoryStore:54, PgStore:170). İlk commit sildikten sonra diğerleri commit'te başarısız olur, 4 yeniden denemenin hepsinde yine aynı yarışa girer. Sorun kanal başına tek sıcak nokta; oyuncu sayısıyla doğrusal kötüleşir. Etkilenen: `g` (genel) ve `f` (ırk) kanalları en çok; klan kanalı daha az.
+- Çözüm önerisi: budamayı yazım işleminden ayırın (ör. "varsa sil" anlamında koşulsuz silme op'u, ya da budamayı ayrı süpürücüye/okuma tarafına bırakın: okuma zaten `limit 40`); alternatif olarak çakışmada yalnız budama op'larını düşürüp mesaj ekini yeniden deneyin. Düzeltme sonrası aynı betikle N=30'da ≥%99 kabul ölçün.
+- Fable REV04 etkisi: HAYIR (sunucu/kural katmanı).
+
+### OPUS-02 · ORTA · Yasak (ban) karakter düzeyinde, metin "hesap" diyor — aynı hesapta diğer/yeni karakterle devam
+- Yer: `shared/guard.js:46,74` (`p.guard` oyuncu=karakter kaydında), `sunucu/sunucu.mjs:98-104` (`/api/char` yasak denetimi yapmaz), `shared/account.js:90` (`charCreate`).
+- Durum: ACIK_RISK (okuma). Canlı HTTP kanıtı istemci-güvenliği alt işinde (IST-) deneniyor; sonuç birleşik raporda.
+- Beklenen (metne göre: "Hesabın … kapatıldı"): hesabın bütün karakterleri kapanır. Gerçek (kod): yasak yalnız o karakterin kaydında; `char.create` / `char.select` yasaksız diğer karakterle `/api/act` serbest.
+- Öneri: yasağı hesap belgesine (acct) taşıyın ya da `/api/char` ve `charCurrent` yolunda hesabın herhangi bir karakterindeki etkin yasağı denetleyin; ya da metni "karakterin" olarak düzeltin (ürün kararı).
+- Fable etkisi: HAYIR.
+
+### OPUS-03 · DUSUK · Tek oturum ve eski sürüm kilidi istemci başlığına bağlı (başlıksız istek denetlenmez)
+- Yer: `shared/guard.js:93-99` (`clientGate`: `env.sid` yoksa çık; `cbuild` yoksa sürüm denetimi yok), `sunucu.mjs:57`.
+- Etki: Geçerli jetona sahip istemci `X-DD-Session`/`X-DD-Build` göndermeyerek "başka cihazda açıldı" kilidini ve eski sürüm kilidini atlar. Kurallar sunucuda koştuğu için ekonomi istismarı değildir; çoklu cihaz eşzamanlı oynama ve paralel istek yüzeyini açar (yarış testleri bu yüzden önemlidir). Belgelenmiş tasarım (açıklama satırı), yine de üretimde kilit amaçlıysa başlık zorunlu olmalı.
+- Fable etkisi: HAYIR.
+
+### OPUS-04 · DUSUK · `meta/champ` ve meydan bildirim sayacı koşulsuz yazım (kayıp güncelleme)
+- Yer: `shared/world.js:466-474` (champ önbelleği koşulsuz `put`; açıklamada kabul edilmiş), `shared/realmops.js:50` (`staleChamp` at:0 geçersizleştirmesi eşzamanlı bir yenilemeyle ezilebilir → unvan en çok `CHAMP_REFRESH_MS` (10 dk) bayat), `shared/metaops.js:318-319` (meydan saldırı bildirimi `n: old+1` koşulsuz → eşzamanlı saldırılarda sayaç eksik).
+- Etki: kozmetik/bilgi; ekonomi etkisi yok. Öneri: `ver` ile koşullu yazım ya da çakışmada yalnız bu op'u düşürme.
+- Kanıt: `kanit/` ro_yazim çıktısı (yalnız meta/champ koşulsuz), okuma.
+
+### OPUS-05 · DUSUK · Bellek içi fren tabloları toplu silmeyle sıfırlanıyor
+- Yer: `sunucu/sunucu.mjs:86` (`kova.size > 100000` → `kova.clear()`), `sunucu/auth.mjs:27,30` (`fails`/`regs` > 50.000 → `clear()`).
+- Etki: Çok adresli (IPv6 /64, `DD_PROXY=1` arkasında) saldırgan tabloyu doldurup herkesin fren sayacını sıfırlayabilir (kaba kuvvet freni ve kayıt freni dahil). Çok sunuculu kurulumda fren zaten örnek başına (belgelenmiş). Öneri: LRU/süreye göre budama; IPv6'da /64 önekine göre anahtar.
+- Durum: ACIK_RISK (okuma).
+
+### OPUS-06 · BILGI · Statik sunucu `shared/guard.js` dahil bütün kural dosyalarını sunuyor; dosya açıklaması aksini söylüyor
+- `shared/guard.js:2` "gerçek sunucu bu dosyayı istemciye sunmaz" — gerçekte `GET /shared/guard.js` 200 (18.475 B; `meydan-denge.js`, `bots.js` de). Yerel kip bu dosyaları gerektirdiği için tasarım gereği; hile eşikleri (süre tabanı, puanlar) herkese açık. Açıklama düzeltilmeli ya da sunucu kipinde sunulan derlemeden ayrılmalı. CSP başlığı yok (IST- alt işinde ayrıntı).
+
+### OPUS-07 · BILGI · Karakter oluşturmada nüfus kapısı yarışı
+- `shared/account.js:96` `nufusGate` okuması ile `store.create` arasında kilit yok → dolu ırk sınırı eşzamanlı oluşturmayla birkaç karakter aşılabilir (TOCTOU). Etkisi küçük; ölçülmedi.
+
+## Bu bölümde PASS verilenler (yalnız ölçüleni)
+- Sığ bulanık sağlamlık (3 tohum, 313.821 dispatch): 0 çökme, 0 durum bozulması.
+- 20 görünüm işlemi × 20 eşzamanlı oyuncu × 2 örnek PG: 0 conflict, 0 500.
+- Statik yol kaçışı (4 vektör): 404.

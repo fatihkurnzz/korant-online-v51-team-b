@@ -1,0 +1,45 @@
+{
+ "sonuc": [
+  {
+   "tur": 0,
+   "N": 10,
+   "ok": 5,
+   "red": {
+    "conflict": 5
+   }
+  },
+  {
+   "tur": 1,
+   "N": 10,
+   "ok": 4,
+   "red": {
+    "conflict": 6
+   }
+  },
+  {
+   "tur": 2,
+   "N": 10,
+   "ok": 4,
+   "red": {
+    "conflict": 6
+   }
+  },
+  {
+   "tur": 3,
+   "N": 10,
+   "ok": 5,
+   "red": {
+    "conflict": 5
+   }
+  },
+  {
+   "tur": 4,
+   "N": 10,
+   "ok": 4,
+   "red": {
+    "conflict": 6
+   }
+  }
+ ],
+ "kanal_kalan": 60
+}

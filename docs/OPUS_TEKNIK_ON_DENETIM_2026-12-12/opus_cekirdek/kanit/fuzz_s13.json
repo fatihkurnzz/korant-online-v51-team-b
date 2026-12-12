@@ -1,0 +1,13 @@
+{
+ "ozet": {
+  "seed": 13,
+  "istek": 104607,
+  "basarili": 24853,
+  "basarili_tur": 66,
+  "tur": 197,
+  "crash_tur": 0,
+  "corrupt_tur": 0
+ },
+ "crash": {},
+ "corrupt": {}
+}
