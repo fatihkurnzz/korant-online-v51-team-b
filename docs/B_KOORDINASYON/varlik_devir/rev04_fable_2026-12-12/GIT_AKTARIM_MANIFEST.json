@@ -1,0 +1,439 @@
+{
+  "task": {
+    "name": "KORANT_REV04_FABLE_TEK_BIRLESIK_ENTEGRASYON.zip",
+    "size": 1575077,
+    "sha256": "cf8708c6160ba2488ca04ad48bbe5c68f574d4e19db02717bd2f567d8c5cb796",
+    "git_sha": "a92b68cfc76b75d96a11ef5cd3775057beb5b6ba"
+  },
+  "archives": [
+    {
+      "group": "TABAN",
+      "name": "KORANT_REV04_KAYNAK_1_2.zip",
+      "size": 23962278,
+      "sha256": "5cbb496c164ac275d99a63b168da01b1c5dd4221c918516f837ccd56d35c29d6",
+      "count": 48,
+      "parts": [
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part001",
+          "size": 1572864,
+          "git_sha": "d6de89df2f964d0b244a5101f72f18d1242871f5"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part002",
+          "size": 1572864,
+          "git_sha": "a378222304545d4382a675d18c99d897361a6263"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part003",
+          "size": 1572864,
+          "git_sha": "44f20adb1d58764e5817152cd58699182f4e4ed9"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part004",
+          "size": 1572864,
+          "git_sha": "0dfac5c753843c167ecf3b19c9253ec56e0567c1"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part005",
+          "size": 1572864,
+          "git_sha": "268f99fce49c7513f498bc27bf80ebaa670e5a1a"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part006",
+          "size": 1572864,
+          "git_sha": "7d2859a4555a278689faa5b9072f57d13cf416c1"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part007",
+          "size": 1572864,
+          "git_sha": "081c6543723d7a21ed40971a856a7d5d336cd410"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part008",
+          "size": 1572864,
+          "git_sha": "cbfbeec94100ffe661985fd7fa259d2766010b86"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part009",
+          "size": 1572864,
+          "git_sha": "85d699f78c66b23d4b24e93c1393b73bf5922ea7"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part010",
+          "size": 1572864,
+          "git_sha": "e0ad76489758c42ea0857aaa91bb4c6462fd6583"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part011",
+          "size": 1572864,
+          "git_sha": "a5ecf70de048016d79b6690ae2c961525d85bd49"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part012",
+          "size": 1572864,
+          "git_sha": "ea9dd59ea2e55972fe11511e1af3c7bbbd0658a5"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part013",
+          "size": 1572864,
+          "git_sha": "10b5c8e524bdbdaead9deedec16268b0dc8c9058"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part014",
+          "size": 1572864,
+          "git_sha": "0479893453fd8d8d1cb36d9e6b5fb51610d7eb4a"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part015",
+          "size": 1572864,
+          "git_sha": "98dcc3b575f525a371bae54041b9f652157025ba"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_1_2.zip.part016",
+          "size": 369318,
+          "git_sha": "169bd75bc903acbb7fc9526a8cb829c527ea90fa"
+        }
+      ]
+    },
+    {
+      "group": "TABAN",
+      "name": "KORANT_REV04_KAYNAK_2_2.zip",
+      "size": 22803395,
+      "sha256": "86e802dd6dd038a5e5f261e69fa0530604ef18f727f6a796cc2cd74482065adc",
+      "count": 645,
+      "parts": [
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part001",
+          "size": 1572864,
+          "git_sha": "a01cd6e771e8fac014af40b6f60d0f5f64699686"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part002",
+          "size": 1572864,
+          "git_sha": "a2da124b35ae60553e8156419b8683f4b5bb19dd"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part003",
+          "size": 1572864,
+          "git_sha": "0b15fbfd853438a73c332898bf684cb1281f5a81"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part004",
+          "size": 1572864,
+          "git_sha": "2e4583515be0c6363f043e650eb7c4d31a0b992a"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part005",
+          "size": 1572864,
+          "git_sha": "8df27ec319f4472c87b77c26aa91cad562a1036e"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part006",
+          "size": 1572864,
+          "git_sha": "d0c644beba5a47e75c2ec4155553e1aed69061ca"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part007",
+          "size": 1572864,
+          "git_sha": "723450d8b1b9232b9cb3e22eb7cc807348045469"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part008",
+          "size": 1572864,
+          "git_sha": "e65af600b11bf65d754ccf290155043abb820fa8"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part009",
+          "size": 1572864,
+          "git_sha": "7e26e4db58aeff1663a5f594f8740a4912f43f86"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part010",
+          "size": 1572864,
+          "git_sha": "2453bb712377071496559394e40ed85ddb5196c9"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part011",
+          "size": 1572864,
+          "git_sha": "c4bc7b124c5f2acfec3b38da19a0022a5223833d"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part012",
+          "size": 1572864,
+          "git_sha": "b23ae895f285d9c424baf6bd9739c32818ed9a53"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part013",
+          "size": 1572864,
+          "git_sha": "ab1ddf21be864bcf8cc9646d4f11516da6fabfe8"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part014",
+          "size": 1572864,
+          "git_sha": "80f62352f88267a7da0f62614953a6a603949f4e"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_KAYNAK_2_2.zip.part015",
+          "size": 783299,
+          "git_sha": "deee9ea8ee4beccd54b8ab74f4bd7caeb83263ee"
+        }
+      ]
+    },
+    {
+      "group": "EK_URETIM",
+      "name": "KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip",
+      "size": 27879018,
+      "sha256": "a9a3cdc7a1659398624018de2ddd0ae97feff0a3baad19174ff6b86a70b3a7f5",
+      "count": 385,
+      "parts": [
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part001",
+          "size": 1572864,
+          "git_sha": "08657fe7bd64e1f1c17e12fc9da7695fd5117191"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part002",
+          "size": 1572864,
+          "git_sha": "109a5f5acbcbd2fa3959f60fedb75f8a028f8335"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part003",
+          "size": 1572864,
+          "git_sha": "11f7ca368969df3ef1e95b83bea7197bf5184522"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part004",
+          "size": 1572864,
+          "git_sha": "e6ff2bef35195cdb4f52a0a236555b75bbabfbad"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part005",
+          "size": 1572864,
+          "git_sha": "d1db375f40395777db7d0a376bb404ffc16a37aa"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part006",
+          "size": 1572864,
+          "git_sha": "e906d59e58c9615c9dd6f94ac3411446ab16b3a3"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part007",
+          "size": 1572864,
+          "git_sha": "83a61ed4d8195ba092cbc6b7faafe6a83755d5fc"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part008",
+          "size": 1572864,
+          "git_sha": "c776df2a26c1c221fea3f92fc89468fc393f2f20"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part009",
+          "size": 1572864,
+          "git_sha": "dda03f2e97ccc70ae565ada5875710839d669ff9"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part010",
+          "size": 1572864,
+          "git_sha": "5c41fb5313ee881240371e5be28e48349c6d5eab"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part011",
+          "size": 1572864,
+          "git_sha": "b3f0bb05f4bd9a3cc7cd59d430701bc130ec3723"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part012",
+          "size": 1572864,
+          "git_sha": "44fae2a45b210400c2e2cffd47526d7bea786723"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part013",
+          "size": 1572864,
+          "git_sha": "06684858019027f84bf12fa80edea69ea6bf674b"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part014",
+          "size": 1572864,
+          "git_sha": "d0999d82cbcdb898a5233ad59044133ccaaf5aa5"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part015",
+          "size": 1572864,
+          "git_sha": "102f2e78c424408f3862a4ef60ba9f2b625daae1"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part016",
+          "size": 1572864,
+          "git_sha": "1d60c9a3a001270c7647ad53d8361a9a6ae34959"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part017",
+          "size": 1572864,
+          "git_sha": "9724da23c973a5ca577df97a8f8b2e2dfaa72328"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_1_3.zip.part018",
+          "size": 1140330,
+          "git_sha": "b4916cd3e703ff520735b2a962d05f6d796abbe7"
+        }
+      ]
+    },
+    {
+      "group": "EK_URETIM",
+      "name": "KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip",
+      "size": 27574860,
+      "sha256": "a96389b94b58c9e986ba6520480c2a27b39543b02674be10439cf6b2effdc619",
+      "count": 999,
+      "parts": [
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part001",
+          "size": 1572864,
+          "git_sha": "6206e3ce664136735cdb149d13e36da798dd309e"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part002",
+          "size": 1572864,
+          "git_sha": "9aa822a07c093d1df473e6045664922a766dee90"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part003",
+          "size": 1572864,
+          "git_sha": "3197ff820009370d12fc939a16f449c57c2bfca5"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part004",
+          "size": 1572864,
+          "git_sha": "50fdcc1c8746391733feee73b698360ff133a48a"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part005",
+          "size": 1572864,
+          "git_sha": "133153f1360353bc716b5be7ad9bd0d13adcd680"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part006",
+          "size": 1572864,
+          "git_sha": "8057ca66472e780faf17c18ed71f2b3788ce34f1"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part007",
+          "size": 1572864,
+          "git_sha": "4d24294c48efdae8d5efcb9f92d79cdafe4c920a"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part008",
+          "size": 1572864,
+          "git_sha": "46ef89d5c4e468b8d4ce783a0756f9245b9487f3"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part009",
+          "size": 1572864,
+          "git_sha": "41872f173c20d587154959dad6b2a80081822714"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part010",
+          "size": 1572864,
+          "git_sha": "38689bed5e904324c7cb15c9900afbbebe744159"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part011",
+          "size": 1572864,
+          "git_sha": "ca3725738369482f764853801956ee4802e164ad"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part012",
+          "size": 1572864,
+          "git_sha": "09f5a76e2940924693079001aa4e7bdade7d683a"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part013",
+          "size": 1572864,
+          "git_sha": "03e889874df3a4355bd0d168e9e9dd487cad98d0"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part014",
+          "size": 1572864,
+          "git_sha": "c016d40cb68ebdb76f5765d43163c6c65b9d2e5b"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part015",
+          "size": 1572864,
+          "git_sha": "dd1af87bca4a2b63482895a8d10fe795edc3f478"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part016",
+          "size": 1572864,
+          "git_sha": "95bfaad53236c35400d1bbe2b6af31d045a92206"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part017",
+          "size": 1572864,
+          "git_sha": "ebb47989294203fa8af7ee849d4a7dfaad992d6f"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_2_3.zip.part018",
+          "size": 836172,
+          "git_sha": "efdd5dfaf91b84c7ce6c2dff5bbe62d5ce7b40dc"
+        }
+      ]
+    },
+    {
+      "group": "EK_URETIM",
+      "name": "KORANT_REV04_EK_URETIM_KAYNAK_3_3.zip",
+      "size": 3763246,
+      "sha256": "9e6275fe2a1996746dc84b47689b21ac867ab50bb5f4cc482c3e1c0c069d5888",
+      "count": 29,
+      "parts": [
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_3_3.zip.part001",
+          "size": 1572864,
+          "git_sha": "ad10f19e819d3044964554b49025a03231d16d0f"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_3_3.zip.part002",
+          "size": 1572864,
+          "git_sha": "75d7e2ea29bfba0724201132a954336aa2db77e1"
+        },
+        {
+          "path": "PARCALAR/KORANT_REV04_EK_URETIM_KAYNAK_3_3.zip.part003",
+          "size": 617518,
+          "git_sha": "dc36ae6349274ac4f6c0f1316fefac551431f9e6"
+        }
+      ]
+    },
+    {
+      "group": "KAPANIS",
+      "name": "KORANT_ONLINE_V51_REV04_KAPANIS_FARK_PAKETI.zip",
+      "size": 6995537,
+      "sha256": "91524f59559ef0a6800b59a4e9c5e85bb7faf3a8c10509d192ed83e2ab6a302b",
+      "count": 234,
+      "parts": [
+        {
+          "path": "PARCALAR/KORANT_ONLINE_V51_REV04_KAPANIS_FARK_PAKETI.zip.part001",
+          "size": 1572864,
+          "git_sha": "fca23567e40a6c8431aba124ea256561a51f9192"
+        },
+        {
+          "path": "PARCALAR/KORANT_ONLINE_V51_REV04_KAPANIS_FARK_PAKETI.zip.part002",
+          "size": 1572864,
+          "git_sha": "919e26c0a3398a9420dd0eeb71fe1d2f08bf10a4"
+        },
+        {
+          "path": "PARCALAR/KORANT_ONLINE_V51_REV04_KAPANIS_FARK_PAKETI.zip.part003",
+          "size": 1572864,
+          "git_sha": "231da06156c2fb7801eb151544633e311e1a93ef"
+        },
+        {
+          "path": "PARCALAR/KORANT_ONLINE_V51_REV04_KAPANIS_FARK_PAKETI.zip.part004",
+          "size": 1572864,
+          "git_sha": "de85dfb7e1739fe4491bac4a5759dc55e25b56da"
+        },
+        {
+          "path": "PARCALAR/KORANT_ONLINE_V51_REV04_KAPANIS_FARK_PAKETI.zip.part005",
+          "size": 704081,
+          "git_sha": "3b341fa8d7be2c874427c577f0fd7fda05fa6de1"
+        }
+      ]
+    }
+  ]
+}
