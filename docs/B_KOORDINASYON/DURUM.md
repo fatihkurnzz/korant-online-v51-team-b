@@ -1,5 +1,10 @@
 # B EKİBİ DURUM — FABLE TEK YETKİLİ YÖNETİM (V5-FABLE — ETKİN)
 
+> **13.12.2026 — GÜNCEL YÜRÜRLÜK:** [Aktif durum ve görev sırası](AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) ve [P7–P10 güncel planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) rol ve güncel durum bakımından bu belgedeki önceki tarihli ifadelerin önündedir. Fable tek geliştirici; Opus ağır teknik + ayrı A/V/oynanış; Neon mekanik/ekonomi; Astra tüm görsel; genel GPT 6.2 koordinasyon ve ürün denetimini bizzat yürütür. Sonnet, Codex ve ayrı GPT aktif görev değil. Dört bağımsız aktör/beş alan raporu; önceki kayıt ve kanıtlar tarihsel korunur. P7/P8 başlamadı. Eşikler ve teknik sözleşmeler değişmez.
+
+> **Arşiv notu:** Aşağıdaki önceki tarihli durum ve atamalar tarihsel bağlamdır; güncel iş emri olarak kullanılmaz. Ekran ID'leri, ürün ve teknik sözleşmeler yalnız daha yeni kararla çelişmiyorsa korunur.
+
+
 > **08.12.2026 — REV04 geçiş durumu:** Kullanıcı Neon'a REV04 teknik talimatını gönderdiğini doğruladı. Neon'un V4 raporundaki 272.832 savaş geliştirici teşhis beyanıdır; yerel ham dosyalar henüz koordinatör tarafından bağımsız doğrulanmadı. Eski V4 NT10/0-ihlal koşuları iptal; deneysel çift alan üretime alınmaz. Neon yeni R29/KS1 araçları ve hedefli kusurlar; ayrı GPT Köz/H1/ekonomi; Batu tek entegratör ve mevcut grafik/özel şerhli B6-Ara kapsamı. [Geçiş kaydı](REV04_TEKNIK_GECIS.md). Henüz yeni aday PASS yok.
 
 
