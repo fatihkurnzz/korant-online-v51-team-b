@@ -1,5 +1,8 @@
 # Korant Online V51 — Fable bağımsız nihai kabul raporu (2. tur, son hâl)
 
+> **TARİHSEL RAPOR — 13.12.2026 indeks notu:** Aşağıdaki şartlı kabul yalnız belirtilen eski 4a304b2 / motor 91 adayına aittir. Güncel V51 B ekibi P7/P8/P10 kabulü değildir. [Aktif durum ve görev sırası](docs/B_KOORDINASYON/AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) ve [nihai plan](docs/B_KOORDINASYON/P8_NIHAI_DENETIM_PLANI_2026-12-09.md) esas. Özgün rapor metni ve geçmiş sonuçlar aşağıda korunur.
+
+
 **Karar: ŞARTLI KABUL.** Açık P0/P1 kusur kalmadı; ama zorunlu denge ölçütü (özgün R28) 3456 kapıdan 4'ünde sınırı
 en çok 1,2 puan aşıyor ve dış bağımlılığa takılan kabuller (dinleme, gerçek cihaz) yapılamadı. Bu yüzden tam kabul verilmedi.
 Oyun yayımlanmadı, mağaza başvurusu yapılmadı, gerçek para/ödeme sistemi eklenmedi.
