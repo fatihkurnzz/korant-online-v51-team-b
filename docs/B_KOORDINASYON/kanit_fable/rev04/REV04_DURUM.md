@@ -43,7 +43,7 @@ Etkileşim noktaları: Yemin Pazarı 6, Klan Obası 8 (`ETKILESIM_NOKTALARI.md`)
 |---|---|---|
 | REV04 alanı ≥ %90 | **KARŞILANMADI (ölçüldü)** | `KAPSAMA_OLCUM.json`: iki halk, 55 ekran, 880×406 + 667×375; ortalama %1,6–1,7, en yüksek %34; eşik üstü ekran yok. Teslimde kullanılabilir pencere kiti/sahne olmadığından alanın çoğu §2'deki izinli katmanlarda. Hub ekranları tuval üzerinde çizildiği için sınıflanamadı. |
 | Her ekran ≥ 90/100 | **BLOCKED** | puanlama bağımsız denetimin işidir; geliştirici kendi kendine puan vermez |
-| Ana ekran/HUD SSIM ≥ 0,90 | **BLOCKED** | bu turda canlı SSIM ölçümü yapılmadı |
+| Ana ekran/HUD SSIM ≥ 0,90 | **ÖLÇÜLDÜ (geliştirici ölçümü)** | `HUD_SSIM.json` (`tools/hud11/tur.sh`, paketli sayfa, 667×375@2x, demo durumu, referans 2737/2739): tam ekran Elentha 0,9319, Kragmir 0,9315. Bölgelerden `top_left_player` 0,855 / 0,877 ile 0,90 altında (REV04 öncesi 10.12 ölçümünde de aynı düzeydeydi); diğer altı bölge ≥ 0,90. Bağımsız kabul değildir. |
 
 ## 5. Yapılmayan / görülmeyen (özet; ayrıntı ilgili kanıt belgelerinde)
 
