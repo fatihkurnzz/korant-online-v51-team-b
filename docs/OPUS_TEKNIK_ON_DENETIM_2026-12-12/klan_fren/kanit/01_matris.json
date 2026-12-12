@@ -1,0 +1,4796 @@
+{
+ "A": "c5f3648bff1a624a",
+ "B": "397f687b3e8d30a4",
+ "C": "a874273a1d81e6ba",
+ "out": [
+  {
+   "ad": "clan.kick U(A)",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U(A)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick K(A)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick Y(A)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick R(A)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick U2(B)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.kick UC(C,müttefik)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→kidemli",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→yardimci",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-rank",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-rank",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-rank",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-rank",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U→reis",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank Y→uye",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank R→uye (reisi düşür)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank kendini→yardimci",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.rank U2(B)→kidemli",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U(A)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →kendisi",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-member",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.transfer →U2(B)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings open",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.settings notice",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.banner",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    985000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    985000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hqup talim",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.hunt diff1",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N2 (A başvurusu)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.accept N3 (B başvurusu)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.reject N2",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite T",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "bad-target",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.invite O (öbür ırk)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "not-leader",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "not-leader",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "not-leader",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "not-leader",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "not-leader",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.mail",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1001000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1001000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1001000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "U",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1001000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "U2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "UC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": -1000,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.donate 1000",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "U",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "U2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "UC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.leave",
+   "k": "N",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "U",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "U2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "UC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.view",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.unapply A (N2 değil)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-apply",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "clan.decline B-daveti (davet yok)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.invite B",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "has-ally",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "has-ally",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-invite",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "has-ally",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.accept B (teklif yok)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.decline B",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-ally",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-perm",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "ally.leave",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "R",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "Y",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "K",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "U",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "R2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "U2",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "RC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "UC",
+   "bek": true,
+   "gercek": true,
+   "status": 200,
+   "code": null,
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "hisar.view",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "R",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "Y",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "K",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "U",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "R2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "U2",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "RC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "UC",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-job",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  },
+  {
+   "ad": "help.ask (iş yok)",
+   "k": "N",
+   "bek": false,
+   "gercek": false,
+   "status": 200,
+   "code": "no-clan",
+   "msg": "",
+   "dAkce": 0,
+   "treA": [
+    1000000,
+    1000000
+   ]
+  }
+ ],
+ "sapma": []
+}

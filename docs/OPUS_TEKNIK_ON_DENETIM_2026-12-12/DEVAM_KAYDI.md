@@ -4,7 +4,7 @@
 - Rapor dalı: `claude/clever-mayer-klxexg` → `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/`. P8 kabulü değildir.
 - **Ana belge: [`NIHAI_ON_DENETIM_RAPORU.md`](NIHAI_ON_DENETIM_RAPORU.md)** (tekilleştirilmiş 25 satırlık bulgu listesi, PASS'ler, 4 ayrım, yeniden koşma).
 
-## Durum (17:45 UTC civarı)
+## Durum (son güncelleme 22:40 UTC civarı) — bütün iş kolları tamam
 | İş kolu | Durum |
 |---|---|
 | opus_cekirdek (OPUS-01..09, fuzz, PG çekişme, koşulsuz yazım, Jint MotorTest/ArayuzTest) | TAMAM |
@@ -14,6 +14,9 @@
 | istemci (IST-01..06) | TAMAM |
 | ses_bellek (SES-01..10, BEL-01..03) | TAMAM, v51_ses tam ağaçta 301/301 doğrulandı |
 | regresyon (REG-01..06, mutasyon) | TAMAM, REG-02 kaynaktan doğrulandı |
+| odul (ODL-01..02) | TAMAM (kesinti sonrası) |
+| seri (SRI-01..03) | TAMAM, SRI-01 kaynaktan doğrulandı |
+| klan_fren (YTK-01..09) | TAMAM, YTK-01 kaynaktan doğrulandı |
 
 ## Devam noktası (sonraki yürütücü için)
 1. NIHAI_ON_DENETIM_RAPORU.md §4.4 "Henüz başlanmamış kapsam" maddeleri.

@@ -1,0 +1,175 @@
+{
+ "sha": "d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a",
+ "ozet": {
+  "acilis": {
+   "sure_sn": 46,
+   "istek": 10,
+   "ort_rps": 0.218,
+   "tepe_1sn": 6,
+   "tepe_5sn": 8,
+   "tip": {
+    "/api/me": 1,
+    "char.select": 1,
+    "char.list": 1,
+    "chat.peek": 3,
+    "mail.list": 1,
+    "notif.peek": 1,
+    "support.badge": 1,
+    "online.tick": 1
+   }
+  },
+  "vs_acik_429_15s": {
+   "sure_sn": 15.5,
+   "istek": 4,
+   "ort_rps": 0.258,
+   "tepe_1sn": 3,
+   "tepe_5sn": 3,
+   "tip": {
+    "codex.stage": 1,
+    "quick.info": 2,
+    "notif.peek": 1
+   }
+  },
+  "vs_kapandi_10s": {
+   "sure_sn": 10.1,
+   "istek": 4,
+   "ort_rps": 0.398,
+   "tepe_1sn": 1,
+   "tepe_5sn": 3,
+   "tip": {
+    "chat.peek": 3,
+    "notif.peek": 1
+   }
+  }
+ },
+ "R429": [
+  {
+   "t": 47353,
+   "faz": "vs_acik_429_15s",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 61232,
+   "faz": "vs_acik_429_15s",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  }
+ ],
+ "TOAST": [
+  "Hoş geldin Olcumcu. Elentha Ak Kuleleri seni bekliyor.",
+  "Çok hızlı istek. Biraz yavaşla."
+ ],
+ "REQ": [
+  {
+   "t": 34637,
+   "faz": "acilis",
+   "yol": "/api/me",
+   "ty": ""
+  },
+  {
+   "t": 35095,
+   "faz": "acilis",
+   "yol": "/api/char",
+   "ty": "char.select"
+  },
+  {
+   "t": 35200,
+   "faz": "acilis",
+   "yol": "/api/char",
+   "ty": "char.list"
+  },
+  {
+   "t": 35415,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 35577,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 35775,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 35839,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "support.badge"
+  },
+  {
+   "t": 36701,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 40373,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 43157,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 46647,
+   "faz": "vs_acik_429_15s",
+   "yol": "/api/act",
+   "ty": "codex.stage"
+  },
+  {
+   "t": 47116,
+   "faz": "vs_acik_429_15s",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 47553,
+   "faz": "vs_acik_429_15s",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 61221,
+   "faz": "vs_acik_429_15s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 61698,
+   "faz": "vs_kapandi_10s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 62717,
+   "faz": "vs_kapandi_10s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 66685,
+   "faz": "vs_kapandi_10s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 71685,
+   "faz": "vs_kapandi_10s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  }
+ ],
+ "err": [],
+ "stderr": ""
+}

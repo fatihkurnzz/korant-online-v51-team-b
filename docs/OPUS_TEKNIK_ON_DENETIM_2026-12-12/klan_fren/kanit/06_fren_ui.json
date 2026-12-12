@@ -1,0 +1,1104 @@
+{
+ "sha": "d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a",
+ "ozet": {
+  "acilis": {
+   "sure_sn": 46.6,
+   "istek": 10,
+   "ort_rps": 0.215,
+   "tepe_1sn": 5,
+   "tepe_5sn": 8,
+   "tip": {
+    "/api/me": 1,
+    "char.select": 1,
+    "char.list": 1,
+    "chat.peek": 3,
+    "mail.list": 1,
+    "support.badge": 1,
+    "notif.peek": 1,
+    "online.tick": 1
+   }
+  },
+  "bosta_anaekran_60s": {
+   "sure_sn": 60,
+   "istek": 15,
+   "ort_rps": 0.25,
+   "tepe_1sn": 1,
+   "tepe_5sn": 3,
+   "tip": {
+    "chat.peek": 12,
+    "notif.peek": 2,
+    "online.tick": 1
+   }
+  },
+  "serit_klan_sekmesi_30s": {
+   "sure_sn": 30,
+   "istek": 8,
+   "ort_rps": 0.267,
+   "tepe_1sn": 1,
+   "tepe_5sn": 2,
+   "tip": {
+    "chat.list": 7,
+    "notif.peek": 1
+   }
+  },
+  "pencere_ac_kapa_40s": {
+   "sure_sn": 41.3,
+   "istek": 37,
+   "ort_rps": 0.896,
+   "tepe_1sn": 4,
+   "tepe_5sn": 7,
+   "tip": {
+    "chat.peek": 2,
+    "mail.list": 5,
+    "clan.view": 4,
+    "notif.peek": 8,
+    "report.list": 4,
+    "rank.top": 4,
+    "rank.info": 3,
+    "notif.list": 4,
+    "notif.read": 2,
+    "online.tick": 1
+   }
+  },
+  "sohbet_penceresi_30s": {
+   "sure_sn": 30.1,
+   "istek": 10,
+   "ort_rps": 0.332,
+   "tepe_1sn": 2,
+   "tepe_5sn": 3,
+   "tip": {
+    "chat.list": 9,
+    "notif.peek": 1
+   }
+  },
+  "savas_1-1_oto": {
+   "sure_sn": 66.7,
+   "istek": 28,
+   "ort_rps": 0.42,
+   "tepe_1sn": 13,
+   "tepe_5sn": 24,
+   "tip": {
+    "mail.list": 1,
+    "chat.peek": 1,
+    "notif.peek": 4,
+    "codex.stage": 1,
+    "quick.info": 18,
+    "battle.start": 1,
+    "online.tick": 1,
+    "support.badge": 1
+   }
+  },
+  "savas_sonrasi_bosta_20s": {
+   "sure_sn": 20,
+   "istek": 8,
+   "ort_rps": 0.399,
+   "tepe_1sn": 4,
+   "tepe_5sn": 5,
+   "tip": {
+    "mail.list": 1,
+    "chat.peek": 5,
+    "notif.peek": 1,
+    "online.tick": 1
+   }
+  }
+ },
+ "R429": [
+  {
+   "t": 36036,
+   "faz": "acilis",
+   "u": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 36336,
+   "faz": "acilis",
+   "u": "/api/act",
+   "ty": "support.badge"
+  },
+  {
+   "t": 37088,
+   "faz": "acilis",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 37204,
+   "faz": "acilis",
+   "u": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 139085,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 139435,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 139468,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 142013,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "rank.info"
+  },
+  {
+   "t": 144611,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.read"
+  },
+  {
+   "t": 146585,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 149585,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 149736,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 149752,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 152301,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "rank.top"
+  },
+  {
+   "t": 154901,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.read"
+  },
+  {
+   "t": 155703,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 157473,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "clan.view"
+  },
+  {
+   "t": 160030,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 160036,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 162606,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "rank.info"
+  },
+  {
+   "t": 165184,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.list"
+  },
+  {
+   "t": 167754,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "clan.view"
+  },
+  {
+   "t": 170326,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 170337,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 172895,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "rank.info"
+  },
+  {
+   "t": 175499,
+   "faz": "pencere_ac_kapa_40s",
+   "u": "/api/act",
+   "ty": "notif.list"
+  },
+  {
+   "t": 181548,
+   "faz": "sohbet_penceresi_30s",
+   "u": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 208199,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 208853,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 208890,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "codex.stage"
+  },
+  {
+   "t": 208897,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 208981,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209067,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209155,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209244,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209339,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209423,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209519,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209604,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209698,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209782,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209879,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209975,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210070,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210151,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210241,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210339,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210723,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "battle.start"
+  },
+  {
+   "t": 211093,
+   "faz": "savas_1-1_oto",
+   "u": "/api/act",
+   "ty": "notif.peek"
+  }
+ ],
+ "TOAST": [
+  "Çok hızlı istek. Biraz yavaşla."
+ ],
+ "REQ": [
+  {
+   "t": 34441,
+   "faz": "acilis",
+   "yol": "/api/me",
+   "ty": ""
+  },
+  {
+   "t": 35642,
+   "faz": "acilis",
+   "yol": "/api/char",
+   "ty": "char.select"
+  },
+  {
+   "t": 35703,
+   "faz": "acilis",
+   "yol": "/api/char",
+   "ty": "char.list"
+  },
+  {
+   "t": 35804,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 35998,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 36317,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "support.badge"
+  },
+  {
+   "t": 37086,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 37202,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 40760,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 43689,
+   "faz": "acilis",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 48677,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 53676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 58676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 61084,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 63676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 68676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 73676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 78676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 83676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 88676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 91083,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 93676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 95701,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 98676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 103676,
+   "faz": "bosta_anaekran_60s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 106694,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 108676,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 113676,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 118676,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 121083,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 123676,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 128676,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 133676,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 136698,
+   "faz": "serit_klan_sekmesi_30s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 136871,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 136883,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "clan.view"
+  },
+  {
+   "t": 138676,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 139083,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 139426,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 139459,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 141990,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.top"
+  },
+  {
+   "t": 142010,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.info"
+  },
+  {
+   "t": 144588,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.list"
+  },
+  {
+   "t": 144601,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.read"
+  },
+  {
+   "t": 146583,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 147165,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "clan.view"
+  },
+  {
+   "t": 149583,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 149727,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 149749,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 151083,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 152291,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.top"
+  },
+  {
+   "t": 154887,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.list"
+  },
+  {
+   "t": 154900,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.read"
+  },
+  {
+   "t": 155702,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 157083,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 157461,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "clan.view"
+  },
+  {
+   "t": 160022,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 160035,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 162583,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.top"
+  },
+  {
+   "t": 162603,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.info"
+  },
+  {
+   "t": 164583,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 165175,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.list"
+  },
+  {
+   "t": 167583,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 167743,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "clan.view"
+  },
+  {
+   "t": 170313,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 170327,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "report.list"
+  },
+  {
+   "t": 172874,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.top"
+  },
+  {
+   "t": 172891,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "rank.info"
+  },
+  {
+   "t": 175084,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 175486,
+   "faz": "pencere_ac_kapa_40s",
+   "yol": "/api/act",
+   "ty": "notif.list"
+  },
+  {
+   "t": 178062,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 181083,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 181547,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 185047,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 188547,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 192047,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 195547,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 199047,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 202547,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 206047,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "chat.list"
+  },
+  {
+   "t": 208104,
+   "faz": "sohbet_penceresi_30s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 208116,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 208611,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 208887,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "codex.stage"
+  },
+  {
+   "t": 208892,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 208971,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209051,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209143,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209229,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209324,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209410,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209507,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209593,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209687,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209770,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209867,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 209963,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210059,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210139,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210230,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210328,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210423,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "quick.info"
+  },
+  {
+   "t": 210708,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "battle.start"
+  },
+  {
+   "t": 211083,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 215701,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 241079,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "support.badge"
+  },
+  {
+   "t": 241083,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 271083,
+   "faz": "savas_1-1_oto",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 274807,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "mail.list"
+  },
+  {
+   "t": 274823,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 275583,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "notif.peek"
+  },
+  {
+   "t": 275702,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "online.tick"
+  },
+  {
+   "t": 279793,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 284793,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 289793,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  },
+  {
+   "t": 294793,
+   "faz": "savas_sonrasi_bosta_20s",
+   "yol": "/api/act",
+   "ty": "chat.peek"
+  }
+ ],
+ "err": [],
+ "stderr": ""
+}
