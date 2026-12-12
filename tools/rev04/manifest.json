@@ -1,5 +1,5 @@
 {
- "surum": "99bfdf65ae95",
+ "surum": "785ec71f26b2",
  "paketler": {
   "esya": {
    "bayt": 1598004,
@@ -14,8 +14,8 @@
    "sha256": "fb3ac9b1d1748ccbcbd23626192d594af41b759edad4440bcd1b3d5250de8b06"
   },
   "simge": {
-   "bayt": 73156,
-   "sha256": "5a125e1787a33e3e24ab6dee7037fc3c67c1212242bf260f431cb9914cb514f1"
+   "bayt": 241212,
+   "sha256": "1d622ca86a283a482dcc279bcf9571f15a6d8d67facb6c43932bb7f72a4271fc"
   },
   "vfx": {
    "bayt": 1111586,
@@ -5336,6 +5336,20 @@
    "bayt_ayni": true
   },
   {
+   "k": "sahne:koru-ocak",
+   "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/koru-ocak_1920x1080.webp",
+   "kaynak_sha256": "3f66b8334f6188f281fa352a0493154eb8a6a127139bc6ab46491702943e455e",
+   "boyut": [
+    1600,
+    900
+   ],
+   "paket": "simge",
+   "ofset": 0,
+   "uzunluk": 168056,
+   "yayin_sha256": "a2d1a11d8e515b17442db47a4411d07eb7f906dbbf10d8d96b02d41d18338f7b",
+   "bayt_ayni": false
+  },
+  {
    "k": "simge:akce",
    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_5_currency_akce_256px.webp",
    "kaynak_sha256": "049c8628921402861a9473e89b6d7554eeeb1b74711a3b1560269a9ec95314cc",
@@ -5344,7 +5358,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 0,
+   "ofset": 168056,
    "uzunluk": 5472,
    "yayin_sha256": "a82a1bd0a9605a8ee08687794c450495ec090c08fb48dcc52fa3d4a2eb0ff37c",
    "bayt_ayni": false
@@ -5358,7 +5372,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 5472,
+   "ofset": 173528,
    "uzunluk": 5214,
    "yayin_sha256": "e02aaaaa5330c1c4a58b110c647575674c58c8f93f146597986802e439a8f3cf",
    "bayt_ayni": false
@@ -5372,7 +5386,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 10686,
+   "ofset": 178742,
    "uzunluk": 5900,
    "yayin_sha256": "2c7840da01a84d3cc5856991e40fc8a5a282559729739523be72d590c2583d2f",
    "bayt_ayni": false
@@ -5386,7 +5400,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 16586,
+   "ofset": 184642,
    "uzunluk": 5756,
    "yayin_sha256": "494df7285f7ffb5b9a2514b13ba30cb210b0c308981486a79ceeea4814cf431d",
    "bayt_ayni": false
@@ -5400,7 +5414,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 22342,
+   "ofset": 190398,
    "uzunluk": 3968,
    "yayin_sha256": "d5dcc0dbb72d0ab965e89e6179467fd09bd835c1bf5ed195420e4a193b4b9348",
    "bayt_ayni": false
@@ -5414,7 +5428,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 26310,
+   "ofset": 194366,
    "uzunluk": 4084,
    "yayin_sha256": "ca73285bf3030f00f0739e1ea9189467f5f4ef7158aa4d72d572f50340994b2c",
    "bayt_ayni": false
@@ -5428,7 +5442,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 30394,
+   "ofset": 198450,
    "uzunluk": 5498,
    "yayin_sha256": "a0eda5230dfa32c155b76c376fe638265bcaf43b96b009311d2f8b9a3650fa98",
    "bayt_ayni": false
@@ -5442,7 +5456,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 35892,
+   "ofset": 203948,
    "uzunluk": 5290,
    "yayin_sha256": "a7b942945342bb77d0804414dd86c5852d194be57c88d6e5170f98ebe57dd47e",
    "bayt_ayni": false
@@ -5456,7 +5470,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 41182,
+   "ofset": 209238,
    "uzunluk": 6890,
    "yayin_sha256": "53113b710ab593dc1cd17e159568813858414c585ee0682f1f6a85b6e2eb7372",
    "bayt_ayni": false
@@ -5470,7 +5484,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 48072,
+   "ofset": 216128,
    "uzunluk": 8146,
    "yayin_sha256": "ab231ef2e1edfa00982341ccaf86710d8b78aa5625fef5a3678358a86b56653d",
    "bayt_ayni": false
@@ -5484,7 +5498,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 56218,
+   "ofset": 224274,
    "uzunluk": 9548,
    "yayin_sha256": "b3803cc4657b90f1d633a68eb7248064d65ae2ed4ab3e05790ece1f0cf708597",
    "bayt_ayni": false
@@ -5498,7 +5512,7 @@
     128
    ],
    "paket": "simge",
-   "ofset": 65766,
+   "ofset": 233822,
    "uzunluk": 7390,
    "yayin_sha256": "e23c5c53a05c365506b343f1a8c03907aa0b017e023b19da75f7c2c4c44c36fe",
    "bayt_ayni": false

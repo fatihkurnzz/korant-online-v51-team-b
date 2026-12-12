@@ -23,7 +23,7 @@ import { skillIcon } from './skill-icons.js';
 import { SFX } from './sfx.js';
 import * as KAM from './savas-kamera.js'; // 22 Kas: dinamik savaş kamerası (durum makinesi, sınırlara göre kadraj)
 import { pickBg, setProjector, arkaOnYukle } from './savas-arka.js'; // 22 Kas: boyalı savaş arka planları
-import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre, r4Savas, r4Spec, r4Bas } from './savas-birim2d.js';
+import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre, r4Savas, r4Spec, r4Bas, r4KahSpec, r4KahSavas, KOLCU as R4_KOLCU } from './savas-birim2d.js';
 import { r4Url, r4Yukle, r4Hazir } from './rev04.js'; // REV04 (K03): yaratık sprite'ları ve VFX katmanları // 23 Kas (C3/C5): boyalı 2B savaş birimleri (yalnız çizim)
 import { heroImg, mobImg, hooks } from './ui-core.js';
 // P28: Ahır yoldaşı hamlelerinin başlık şeridindeki adı (yoldaş kimliği ya da hamle türü → ad; yalnız gösterim)
@@ -246,10 +246,12 @@ export async function savasHazirla(units = [], args = null) {
   // REV04 (K03): sahadaki (bütün dalgalar) yaratıkların sprite paketi ve VFX paketi perde altında beklenir (en çok 6 sn); hepsi hazırsa
   // savaş yeni sprite'larla, biri bile gelmediyse tümüyle eski çizimle kurulur (runBattle r4Savas). Hazırsa eski yaratık paketi indirilmez.
   const r4ok = await savasR4Hazirla(units);
+  const r4kah = r4KahSavas(units.map(u => u && u.cls ? b2dOf(u) : null)); // REV04 kahraman: hazırsa o kahramanların eski poz paketi indirilmez
   const isler = [p26Paket()];
   for (const u of units) {
     const s = b2dOf(u); if (!s) continue;
     if (r4ok && !s.hero) continue;
+    if (r4kah && s.hero && R4_KOLCU[s.kim]) continue;
     isler.push(b2dPaket(s.ad, s.anahtar).catch(() => null).then(() => (B2D_HAZIR[s.ad]?.[s.anahtar] || !s.yedek) ? null : b2dPaket(s.ad, s.yedek).catch(() => null)).then(() => { const P = B2D_HAZIR[s.ad], d = P?.[s.anahtar] || (s.yedek && P?.[s.yedek]); return u.boss || s.hero ? decode(d?.bekleme) : null; })); // anahtar yoksa (ör. Yashka'nın bekleyen özel çizimi) yedek çizimin paketi istenir
   }
   await Promise.race([Promise.all(isler), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
@@ -258,9 +260,11 @@ export async function savasHazirla(units = [], args = null) {
  *  Paket zaten bellekteyse beklemez. Kapalı/geri alınmış/eksikse false (eski yol). */
 export async function savasR4Hazirla(units = []) {
   const ids = [...new Set(units.filter(u => u && !u.cls && !u.mon).map(u => r4Mob(u.mob)).filter(Boolean))];
-  if (!ids.length) return false;
+  // REV04 kahraman: sahadaki Suikastçı/Büyücü/Şifacı kahramanların tam boyu (img/r4/kahraman.bin; çoğunlukla karakter ekranından bellekte)
+  const kah = [...new Set(units.filter(u => u && u.cls && !u.mon).map(u => b2dOf(u)).filter(s => s && s.hero && R4_KOLCU[s.kim]).map(s => 'kahraman:' + s.kim))];
+  if (!ids.length && !kah.length) return false;
   const coz = url => { if (!url) return null; const im = new Image(); im.src = url; return im.decode().catch(() => {}); };
-  const is = Promise.all([r4Yukle('vfx'), ...ids.map(k => r4Hazir(k).then(coz))]);
+  const is = Promise.all([ids.length ? r4Yukle('vfx') : null, ...ids.map(k => r4Hazir(k).then(coz)), ...kah.map(k => r4Hazir(k).then(coz))]);
   await Promise.race([is, new Promise(r => setTimeout(r, 6000))]).catch(() => {});
   return r4Savas(units);
 }
@@ -336,8 +340,11 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const battle = new Battle(setup);
   // REV04 (K03) savaş kararı: bütün dalgalardaki yaratıkların yeni sprite'ı hazırsa savaş yeni sprite'larla, değilse TÜMÜYLE eski çizimle oynar
   const tumBirim = [...battle.units, ...(setup.waves || []).flat()], R4S = r4Savas(tumBirim);
-  b2dYukle(R4S ? tumBirim.filter(u => u.cls) : tumBirim); // 2B poz paketlerini önden indir (REV04 savaşında eski yaratık paketleri inmez)
-  if (!R4S) savasR4Hazirla(tumBirim).catch(() => {}); // perde beklemeden açılan savaş: paket sonraki savaş için iner (bu savaş eski çizimle tutarlı kalır)
+  // REV04 kahraman kararı (savaş başına tek): kapsamdaki kahramanların (gerçek görünüş modeliyle çözülen) HEPSİNİN tam boyu hazırsa yeni sprite,
+  // biri bile eksikse hepsi eski poz setiyle. Savaşçılar her iki durumda eski pozda kalır.
+  const kahCoz = u => (u && u.cls && !u.mon ? b2dOf({ ...u, model: unitLook(u).model }) : null), R4K = r4KahSavas(tumBirim.map(kahCoz));
+  b2dYukle(tumBirim.filter(u => (u.cls ? !(R4K && R4_KOLCU[kahCoz(u)?.kim]) : !R4S))); // 2B poz paketlerini önden indir (REV04 ile çizilen birimlerin eski paketi inmez)
+  if (!R4S || !R4K) savasR4Hazirla(tumBirim).catch(() => {}); // perde beklemeden açılan savaş: paket sonraki savaş için iner (bu savaş eski çizimle tutarlı kalır)
   battle.noAutoPot = !potPref(); ui.battle = battle; ui.hasPot = battle.units.some(x => x.side === 'A' && x.potHp !== undefined && (x.potHp > 0 || x.potMp > 0)) && !battle.units.some(x => x.side !== 'A' && x.cls && !x.mon); // Oto İksir yalnız PvE
   const actions = [];
   const actors = new Map(); // birim kimliği → sahne aktörü
@@ -357,7 +364,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
     if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
     const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
-    if (b2) { lk.b2d = { ...b2, canli: u, r4: R4S && !b2.hero ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
+    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.hitbox.scale.setScalar(Math.max(1, 1.1 / a.char.scale)); // küçük yaratıkların dokunma alanı da yeterince büyük kalsın
     a.unit = u; a.home = new THREE.Vector3(x, 0.1, z); a.face = face; a.shown = u.hp; a.hold = { t: Math.random() * 0.16 };
