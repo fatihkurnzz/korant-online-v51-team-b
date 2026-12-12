@@ -223,3 +223,12 @@ html.r4c-yoldas .korant-modal-stable .ka-card .ka-por img.r4y { object-fit: cont
 .sico.r4r > img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px #000c); }
 /* NPC büstleri (saydam): pencere başlığı / satıcı yuvasında koyu zemin + üstten kadraj */
 img.npc-yuz.r4n { object-fit: cover; object-position: 50% 0; background: radial-gradient(ellipse at 50% 40%, #4a4034 0%, #17130f 80%); }
+
+/* ===== REV04 simge katmanı (js/icons.js; paket `simge`) — html.r4s yalnız paket hazır ve kategori açıkken vardır.
+   Onaylı HUD (#hud) kapsam dışı: oradaki sayaç simgeleri değişmez. */
+html.r4s :is(#win, #modal, #p28bina, #battleUI) .ri.ri-akce { background-image: var(--r4-akce, var(--kdg-simge-akce-kirp)); }
+html.r4s :is(#win, #modal, #p28bina, #battleUI) .ri.ri-energy { background-image: var(--r4-energy, var(--kdg-simge-enerji-kirp)); }
+html.r4s :is(#win, #modal, #p28bina, #battleUI) .ri.ri-gem { background-image: var(--r4-gem, var(--kdg-simge-yakut-kirp)); }
+html.r4s :is(#win, #modal, #p28bina, #battleUI) .ri.ri-san { background-image: var(--r4-san, var(--kdg-simge-san-kirp)); }
+html.r4s[data-faction] :is(#win, #modal, #p28bina, #battleUI) .ri.ri-toz { background: var(--r4-toz, var(--c-toz)) center / contain no-repeat; border-radius: 0; }
+.rib.rib-ember > img { border-radius: 14%; }

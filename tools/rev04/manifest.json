@@ -1,5 +1,5 @@
 {
- "surum": "3fec699e835c",
+ "surum": "99bfdf65ae95",
  "paketler": {
   "esya": {
    "bayt": 1598004,
@@ -12,6 +12,10 @@
   "kisi": {
    "bayt": 693284,
    "sha256": "fb3ac9b1d1748ccbcbd23626192d594af41b759edad4440bcd1b3d5250de8b06"
+  },
+  "simge": {
+   "bayt": 73156,
+   "sha256": "5a125e1787a33e3e24ab6dee7037fc3c67c1212242bf260f431cb9914cb514f1"
   },
   "vfx": {
    "bayt": 1111586,
@@ -5330,6 +5334,174 @@
    "uzunluk": 58046,
    "yayin_sha256": "e03cd3453f5a657c3282672d06656d043eedb55b26bde29c40c9f9d499e7219f",
    "bayt_ayni": true
+  },
+  {
+   "k": "simge:akce",
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_5_currency_akce_256px.webp",
+   "kaynak_sha256": "049c8628921402861a9473e89b6d7554eeeb1b74711a3b1560269a9ec95314cc",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 0,
+   "uzunluk": 5472,
+   "yayin_sha256": "a82a1bd0a9605a8ee08687794c450495ec090c08fb48dcc52fa3d4a2eb0ff37c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:ember",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/06_pot_energy_256.webp",
+   "kaynak_sha256": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 5472,
+   "uzunluk": 5214,
+   "yayin_sha256": "e02aaaaa5330c1c4a58b110c647575674c58c8f93f146597986802e439a8f3cf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:energy",
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_6_hud_enerji_256px.webp",
+   "kaynak_sha256": "79e5d1fe9d4eaa5a5f2ef677d5131c63739c050d7652c7c3e2148dc7286b5e6d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 10686,
+   "uzunluk": 5900,
+   "yayin_sha256": "2c7840da01a84d3cc5856991e40fc8a5a282559729739523be72d590c2583d2f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:gem",
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_3_currency_yakut_256px.webp",
+   "kaynak_sha256": "6759e6b3409a45dba234e87f7375b60fb06d67e33aa47b0901db95a9efa2ea90",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 16586,
+   "uzunluk": 5756,
+   "yayin_sha256": "494df7285f7ffb5b9a2514b13ba30cb210b0c308981486a79ceeea4814cf431d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:iksir-can",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/01_pot_hp_small_256.webp",
+   "kaynak_sha256": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 22342,
+   "uzunluk": 3968,
+   "yayin_sha256": "d5dcc0dbb72d0ab965e89e6179467fd09bd835c1bf5ed195420e4a193b4b9348",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:iksir-mana",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/03_pot_hp_large_256.webp",
+   "kaynak_sha256": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 26310,
+   "uzunluk": 4084,
+   "yayin_sha256": "ca73285bf3030f00f0739e1ea9189467f5f4ef7158aa4d72d572f50340994b2c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:kulce",
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/f09_ors_tozu_kulce_hale_temizligi/F09_2_currency_kulce_256px.webp",
+   "kaynak_sha256": "e7320941dd7d08876268d27852c18325f85c07d0d520fedf6fb47e6c3f7b31e6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 30394,
+   "uzunluk": 5498,
+   "yayin_sha256": "a0eda5230dfa32c155b76c376fe638265bcaf43b96b009311d2f8b9a3650fa98",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:san",
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_4_currency_san_256px.webp",
+   "kaynak_sha256": "a5bed914df6b896ff174a727d030b31ed659043f0a41f5b457703a58f8f898b0",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 35892,
+   "uzunluk": 5290,
+   "yayin_sha256": "a7b942945342bb77d0804414dd86c5852d194be57c88d6e5170f98ebe57dd47e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:shard_ayaz",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_ayaz_256.webp",
+   "kaynak_sha256": "616312045d1d4c783d4dd3fb009cf01faefb123be6efba60f2b54f7694985b3d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 41182,
+   "uzunluk": 6890,
+   "yayin_sha256": "53113b710ab593dc1cd17e159568813858414c585ee0682f1f6a85b6e2eb7372",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:shard_kor",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_kor_256.webp",
+   "kaynak_sha256": "e06d2f0c548071283d7bde26b5ebeee30092f104dd271d5c5076fcef640352d3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 48072,
+   "uzunluk": 8146,
+   "yayin_sha256": "ab231ef2e1edfa00982341ccaf86710d8b78aa5625fef5a3678358a86b56653d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:shard_simsek",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_simsek_256.webp",
+   "kaynak_sha256": "4c729d274d81582c2c4025d9d8feb599b172246218199d670d3619fcafc74691",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 56218,
+   "uzunluk": 9548,
+   "yayin_sha256": "b3803cc4657b90f1d633a68eb7248064d65ae2ed4ab3e05790ece1f0cf708597",
+   "bayt_ayni": false
+  },
+  {
+   "k": "simge:toz",
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/f09_ors_tozu_kulce_hale_temizligi/F09_1_currency_ors_tozu_256px.webp",
+   "kaynak_sha256": "ae55ba3a97cd720102589081a0d91d2938b5ef683ae653f94eed9df73aa7dd50",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "simge",
+   "ofset": 65766,
+   "uzunluk": 7390,
+   "yayin_sha256": "e23c5c53a05c365506b343f1a8c03907aa0b017e023b19da75f7c2c4c44c36fe",
+   "bayt_ayni": false
   },
   {
    "k": "vfx:01_steel_slash",
