@@ -1,4 +1,7 @@
 # KORANT ONLINE V51 — Nihai bağımsız denetim ve teslim planı
+
+**13.12.2026 — Son kullanıcı yönü (Yapıt incelemesi sonrası):** [REV04 bütünsel görsel dönüşüm](V51_REV04_BUTUNSEL_GORSEL_DONUSUM_2026-12-13.md) yürürlüktedir. Fable'ın bildirilen geliştirici kapanışı yeterli değildir; mevcut görev devam eder. Yeni grafik tasarımına göre arayüz/etkileşim/uygulama mimarisi yeniden kurulabilir; bağlayıcı çekirdek mekanik kuralları, açık korumalar, bağımsızlık ve kabul eşikleri korunur. Eski "Fable'a yeni mesaj yok" durumu artık geçerli değil; tek güncel devam talimatı gönderilir. P7/P8 henüz başlamaz.
+
 9 Aralık 2026 | Dört danışmanlık görüşü + kullanıcı kararları + kaynak kontrolü
 
 **13.12.2026 — Son kullanıcı rol düzeltmesi:** [Aktif görev ve durum kaydı](AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) yürürlükte. Genel koordinatör GPT 6.2, ayrı GPT'nin ürün denetiminin tamamını da bizzat yürütür; ikinci GPT oturumu/bağımsız imza yok. Sonnet ve Codex aktif görev dağılımında yok. Fable kendi geliştirici kalite kontrolünden sorumludur. Dört bağımsız aktör (Opus, Neon, Astra, GPT) ve beş alan raporu, katkısızlık, P7–P10, bütün eşikler ve kanıt koşulları aynen korunur. Önceki tarihli rol ifadeleri tarihsel kayıttır.
