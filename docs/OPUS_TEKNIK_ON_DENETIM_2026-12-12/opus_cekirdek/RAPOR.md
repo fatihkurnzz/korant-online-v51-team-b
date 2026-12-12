@@ -67,7 +67,16 @@ Koşu ortamı: Node v22.23.5, PostgreSQL 16 (yerel izole küme, port 55436), bet
 - Öneri: oy defterini hesap anahtarıyla tutun (ör. `elect` belgesinde `voters[acct]` ya da `vote:<W>:<acct>` ver:null belgesi; promo.js deseni), ulufede alıcının veren Başbuğ ile aynı hesapta olmamasını denetleyin. Açıklama tasarım gereği karakter başı ise metni düzeltin (ürün kararı).
 - Fable etkisi: HAYIR.
 
+### OPUS-09 · DUSUK · Kurallarda motor/yerel ayara bağlı sıralama
+- `shared/pvpops.js:29` `[...Q_GRID].sort(() => rand() - 0.5)`: tutarsız karşılaştırıcı; sonuç ve `rand` tüketimi sıralama algoritmasına bağlı (V8 TimSort). Unity köprüsü bunu V8 TimSort aktarımıyla (`unity/…/Motor/V8Siralama.cs`) eşitlemiş; Node sürüm yükseltmesinde algoritma değişirse Meydan yapay rakip seçimi ve tekrar oynatma kayar. Ayrıca bu karıştırma tekdüze değildir (yanlı). Öneri: Fisher–Yates + `rand`.
+- `shared/bots.js:32`, `shared/coop.js:134` yerel ayarsız `localeCompare` (ICU varsayılan yerel ayarı). Kimlikler ASCII olduğu için pratik risk düşük; MotorTest [6] `bilgi_trKarsilastir` 654/2000 farkı tr karşılaştırmasında Jint↔Node ayrışmasını gösteriyor (kapsam dışı işaretli). Öneri: kimlik sıralamasında `a < b ? -1 : a > b ? 1 : 0`.
+
+### Unity köprüsü (Jint) eşdeğerlik — bağımsız koşu
+- `dotnet run --project unity/tools/MotorTest -c Release` (.NET SDK 8.0.134, Jint 4.18.2), aday d80a31e1 ağacından: **RC=0, "SONUÇ: GEÇTİ (hepsi bit bit aynı)"**; [5] DunyaMotoru 71 adım / 33 eylem türü 142 bayt karşılaştırma AYNI; [6] uyum derlemi AYNI (ham: `kanit/motortest.log`). GitHub CI (`unity-motor`) en son 6478728a'da başarılı; `oyun-son/shared`, `sunucu`, `unity` 6478728a→d80a31e1 arasında değişmemiş (git diff boş) → CI kanıtı bu aday için de geçerli.
+- Bilgi: Jint'te `arena.list` en uzun dispatch 4141,8 ms (performans kabulü bu denetimin kapsamı dışında; Unity istemci performansı ayrıca ölçülmeli). ArayuzTest koşulmadı (başlanmamış).
+
 ## Bu bölümde PASS verilenler (yalnız ölçüleni)
 - Sığ bulanık sağlamlık (3 tohum, 313.821 dispatch): 0 çökme, 0 durum bozulması.
 - 20 görünüm işlemi × 20 eşzamanlı oyuncu × 2 örnek PG: 0 conflict, 0 500.
 - Statik yol kaçışı (4 vektör): 404.
+- Unity MotorTest (Node↔Jint bit eşdeğerliği): GEÇTİ (bağımsız koşu).
