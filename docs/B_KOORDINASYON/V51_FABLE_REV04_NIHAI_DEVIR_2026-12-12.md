@@ -1,4 +1,7 @@
 # Korant V51 REV04 — Nihai Fable devri / erişim kaydı
+
+**13.12.2026 — Son kullanıcı yönü (Yapıt incelemesi sonrası):** [REV04 bütünsel görsel dönüşüm](V51_REV04_BUTUNSEL_GORSEL_DONUSUM_2026-12-13.md) yürürlüktedir. Fable'ın bildirilen geliştirici kapanışı yeterli değildir; mevcut görev devam eder. Yeni grafik tasarımına göre arayüz/etkileşim/uygulama mimarisi yeniden kurulabilir; bağlayıcı çekirdek mekanik kuralları, açık korumalar, bağımsızlık ve kabul eşikleri korunur. Eski "Fable'a yeni mesaj yok" durumu artık geçerli değil; tek güncel devam talimatı gönderilir. P7/P8 henüz başlamaz.
+
 12.12.2026. Bu ek mevcut tek birleşik görevi tamamlar, P7/P8 kabulü değildir.
 Ürün dalı team-b/batu-devam; son kontrol 9eeae38fd750551843d05057cbf641e8e08ef70d, 2B referans 18984efc68240db90cf669a37a01ad1e4954fd2a. Başlarken güncel başı doğrula. Unity prototipine geçme.
 Bağlayıcı önceki görev: [Tek birleşik görev](V51_FABLE_TEK_BIRLESIK_GOREV_2026-12-10.md), [ana görev](V51_FABLE_SON_GELISTIRME_GOREVI_2026-12-10.md), [ilk parti](V51_FABLE_BIRINCI_PARTI_2026-12-10.md), [P7–P10](P8_NIHAI_DENETIM_PLANI_2026-12-09.md). A1–A5, B01–B16, G01–G49 ve önceki ürün kararları geçerlidir. Ara onay, yeni pilot, genel grafik üretimi veya danışmanlık turu yok.
