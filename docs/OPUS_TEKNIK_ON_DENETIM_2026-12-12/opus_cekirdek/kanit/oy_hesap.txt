@@ -1,0 +1,5 @@
+aday: true 
+karakter1 oy: true 
+karakter2 oluştur: true 
+karakter2 oy (aynı hesap): true 
+seçim belgesi: [[{"ad":"Adayx","oy":2}]]

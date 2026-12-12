@@ -58,6 +58,15 @@ Koşu ortamı: Node v22.23.5, PostgreSQL 16 (yerel izole küme, port 55436), bet
 ### OPUS-07 · BILGI · Karakter oluşturmada nüfus kapısı yarışı
 - `shared/account.js:96` `nufusGate` okuması ile `store.create` arasında kilit yok → dolu ırk sınırı eşzamanlı oluşturmayla birkaç karakter aşılabilir (TOCTOU). Etkisi küçük; ölçülmedi.
 
+### OPUS-08 · ORTA · Başbuğ seçiminde oy "hesap başına" değil karakter başına (hesapta 3 karakter → 3 oy)
+- Yer: `oyun-son/shared/realmops.js:297-311` (`realm.vote`; açıklama satırı 297 "Oy: hesap başına haftada bir"; denetim `K.vote` = karakter kaydı `realmState(p)`), `shared/roster.js:29` (`slots: 3`).
+- Tekrar: `node --experimental-default-type=module betik/oy_hesap.mjs` (aday ağacında `_opus/` altından; gerçek HTTP, MemoryStore).
+- Beklenen: aynı hesabın ikinci karakteri aynı hafta `voted` reddi alır. Gerçek: `karakter2 oy (aynı hesap): true`, seçim belgesinde aday 2 oy (ham: `kanit/oy_hesap.txt`). Ön koşul olarak ikinci karakterin seviye/yaş eşiği kayıt yamasıyla sağlandı (yerleşik bir oyuncunun alt karakterleri zamanla bu eşiği doğal olarak geçer).
+- Etki: Başbuğ ırk hazinesinden ulufe dağıtır (`realm.grant`); yalnız kendi pid'ine verme yasak, aynı hesabın diğer karakterine ulufe serbest. Çok karakterli oy ile seçimi etkileyip hazineyi kendi alt karakterlerine aktarma yolu (sınırlar: tek ulufe binde N, haftalık %, alıcı başına %). Ekonomi etkisi Neon/GPT ile birlikte değerlendirilmeli.
+- Kök neden: oy kaydı karakter durumunda; hesap kimliği (`env.acct`, promosyonda kullanılan) burada kullanılmıyor.
+- Öneri: oy defterini hesap anahtarıyla tutun (ör. `elect` belgesinde `voters[acct]` ya da `vote:<W>:<acct>` ver:null belgesi; promo.js deseni), ulufede alıcının veren Başbuğ ile aynı hesapta olmamasını denetleyin. Açıklama tasarım gereği karakter başı ise metni düzeltin (ürün kararı).
+- Fable etkisi: HAYIR.
+
 ## Bu bölümde PASS verilenler (yalnız ölçüleni)
 - Sığ bulanık sağlamlık (3 tohum, 313.821 dispatch): 0 çökme, 0 durum bozulması.
 - 20 görünüm işlemi × 20 eşzamanlı oyuncu × 2 örnek PG: 0 conflict, 0 500.
