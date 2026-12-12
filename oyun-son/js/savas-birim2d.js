@@ -241,8 +241,9 @@ export class Birim2D {
   async swing() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
     if (this.r4) { // REV04 tek sprite: gerilme (geri yaslan, büzül) → atılma (öne eğil, uza) → toparlanma; saldırı pozu karesinin yerine
-      await to(this, { lunge: -0.3, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
-      await to(this, { lunge: 0.62, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
+      const k = this.hero ? 2.2 : 1; // kahraman: vuruş pozu karesi yok → atılma daha uzun (yalnız çizim; süreler aynı)
+      await to(this, { lunge: -0.3 * k, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
+      await to(this, { lunge: 0.62 * k, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
       to(this, { lunge: 0, tilt: 0, gerim: 0 }, 0.4, ease.out).then(() => wait(0.05)).then(() => this.ready());
       return;
     }
