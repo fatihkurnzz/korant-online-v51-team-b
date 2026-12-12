@@ -1,4 +1,7 @@
 # Korant Online V51 — Neon ve Opus genel ön denetim / danışmanlık
+
+> **13.12.2026 — Rol güncellemesi:** Bu ön denetim kapsamı tarihsel başlangıçtır. [Güncel görev sırası](AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) ve [P7–P10](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) aktör/öncelik ve zamanlama bakımından üstün. Neon mekanik/ekonomi, Opus ağır teknik + ayrı AV/oynanış, Astra bütün görsel, genel GPT ürün+koordinasyon. Yarım REV04 grafiklerine nihai kabul yok; başarılı kanıt kör tekrar edilmez.
+
 10.12.2026 | Kullanıcı kararı
 
 Neon ve Opus ayrı ayrı mevcut oyunun bütününü inceleyecek. Bu çalışma P8 değildir, bağımsız nihai kabul veya holdout değildir; son geliştirme öncesi gerçek eksikleri bulmak ve Fable görevini iyileştirmek içindir. Kullanıcı kota kısıtı olmadığını belirtti: örneklem, önem derecesi veya ana odak nedeniyle gerçek bulguları dışarıda bırakmayın. Gerekçesiz geçmiş koşu tekrarı yapmayın.
