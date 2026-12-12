@@ -26,12 +26,13 @@
 | [`odul/`](odul/RAPOR.md) | Ödül talepleri, hafta/sezon dönümü dağıtımları, ulufe, hisar havuzu — 2 sunucu, mem+PG | ODL- |
 | [`seri/`](seri/RAPOR.md) | Seri/otomatik savaş (sweep, depth.sweep, quick.run), 17 kipte kaçış tablosu, DD_KOR | SRI- |
 | [`klan_fren/`](klan_fren/RAPOR.md) | Klan/ittifak yetki matrisi (38 işlem × 9 aktör), yaşam döngüsü yarışları, istemci istek hızı ve CGNAT/fren | YTK- |
+| [`meydan/`](meydan/RAPOR.md) | 13.12: Canlı Meydan eşleşmesi (2 sunucu, PG), yan hesap, sezon dökümü ve ilk-100 ödülü | MYD- |
 | [`regresyon/`](regresyon/RAPOR.md) | Tam regresyon (`test/calistir.sh` ± tarayıcı), PG sunucu testleri, test güvenilirliği, mutasyon | REG- |
 
 Her bulgunun dosya:satır, tekrar komutu, beklenen/gerçek, ham kanıt yolu, kök neden ve öneri ayrıntısı ilgili alt rapordadır. Koordinatör doğrulamaları her alt raporun sonunda "Koordinatör doğrulaması" bölümündedir.
 
 ## 2. Tekilleştirilmiş bulgu listesi (önem sırasıyla)
-KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya çift harcama açığı bulunmadı.**
+KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya çift harcama açığı bulunmadı.** (13.12: sezon ilk-100 ödülünün yan hesapla manipülasyonu ve boş döküm ayrı YÜKSEK bulgulardır, çift ödeme değildir.)
 
 | # | ID(ler) | Önem | Durum | Kısa tanım | Yer (aday SHA'da) | REV04 etkisi |
 |---|---|---|---|---|---|---|
@@ -46,6 +47,10 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 | 9 | SAV-02 | ORTA | FAIL (koşu) | Puanlı Meydan'da "çekilme = yenilgi" eksik hamleli `battle.finish` ile aşılıyor; yeni hesapta ilk 5 kaçış puansız | `shared/game.js` battle.finish, `guard.js:146` | HAYIR |
 | 9b | SRI-01 | ORTA | FAIL (canlı, mem+PG) | Kristal Nöbeti'nde `battle.abandon` ile cezasız çekilme: parti kaybı/kişisel kayıp/hile puanı yazılmıyor; dürüst oyuncu 3 yenilgide düşerken çeken oyuncu 8 çekilmeden sonra ayakta | `shared/game.js:40`, `shared/nobet.js:264-277` | HAYIR |
 | 9c | YTK-01, YTK-02, YTK-03 | ORTA | FAIL (canlı, Chromium + HTTP) | Adres başına fren: aynı adresten 60 rastgele adla yanlış şifre o adresteki herkesin doğru girişini 15 dk kilitliyor; API freni (25 rps/80) CGNAT arkasında tipik kullanımda ~60, boşta ~95 oyuncuda 429 başlatıyor (ölçüm: 60 oyuncuda %4,1, 90'da %28,8); `ui-kesif.js havBilgi` hata alınca beklemesiz yeniden deniyor (1,5 sn'de 17 ardışık 429); 429 alan `battle.start` başlamıyor, istemci yeniden denemiyor | `sunucu/auth.mjs:7,26,65`, `sunucu/sunucu.mjs:84-86,122`, `js/ui-kesif.js:113-129` | HAYIR (YTK-03: BELKI) |
+| 9d | MYD-02 | **YUKSEK** | FAIL (canlı HTTP, PG) | `feud.revenge` karşılaşılmamış herhangi bir kimliği kabul ediyor; aynı hesabın karşı ırk karakteri yan hesap olarak ana karaktere günde +18 Meydan puanı taşıyor (3 zafer + 3 kasıtlı savunma yenilgisi) → sezon ilk-100 ödülü manipüle edilebilir | `shared/world.js:289-295` | HAYIR |
+| 9e | MYD-04 | **YUKSEK** | FAIL (canlı HTTP, PG) | Sezon dökümü ve `season.view` ham puana göre ilk 200 kaydı alıp eleyiciyi SONRA uyguluyor; bırakan oyuncuların eski kayıtları pencereyi doldurunca döküm boş (`top=[]`), ilk-100 ödülü kimseye verilmiyor | `shared/pvpops.js:146`, `:198` | HAYIR |
+| 9f | MYD-03, MYD-01 | ORTA | FAIL (canlı HTTP) | `battle.abandon` yayımlanmış Meydan kaydını tazelemiyor (10. maçı çekilme olan dökümden düşer); Canlı Meydan eşzamanlı değil, sonuç tek taraflı, "Ayrı sıralama" metni yanlış (puan hiçbir yerde sıralanmıyor) | `game.js:271`, `pvpops.js:187-191`, `modes.js:450` | Metin: BELKI |
+| 16d | MYD-05..08 | DUSUK/BILGI | Ölçüm | Eşit puanda kimlik metinsel karşılaştırılıyor (pid 10 < 9); yasaklıya sezon postası; sezon sonu ms sınırı açık risk; sezon dönümünde 244 eşzamanlı ilk isteğin 110'u conflict (ödül kaybı yok) | `pvpops.js:146` | HAYIR |
 | 10 | SAV-04 | ORTA | FAIL (koşu) | `battle.act` hamleyi motorda doğrulamadan kalıcı yazıyor; uyumsuzlukta dürüst oyuncu ödülsüz kalır + 30 hile puanı | `shared/game.js:228-238` | BELKI (combat.js) |
 | 11 | SAV-05 | ORTA | FAIL (koşu) | `coop.act` istemci `c` dizisini normalize etmeden yazıyor; hamle başına ~60 KB, oda ≤~25 MB | `shared/coop.js:275` | HAYIR |
 | 12 | SAV-03, REG-03 | ORTA | FAIL (koşu) | Replay fikstürleri v11/19/82/90; güncel v91–v93 ve kör tohum dallarına enjekte edilen hatalar hiçbir uyum testinde yakalanmadı; canlı replay adımı (5c) bu depoda hep sessizce atlanıyor | `test/uyum/`, `test/calistir.sh` 5c | HAYIR |
@@ -72,6 +77,7 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 - **Unity Jint köprüsü:** `dotnet run --project unity/tools/MotorTest -c Release` → "SONUÇ: GEÇTİ (hepsi bit bit aynı)"; ArayuzTest 133/133.
 - **Sunucu otoritesi:** tohum/gelecek zar sızıntısı yok; 20 paralel `battle.start` → 1 geçer, enerji tek düşer; 20 paralel `battle.finish` + 5 `abandon` → tek sonuç (mem+PG); ortak odada çift ilerleme 0 (18+24 tur), `coop.done` 8 paralel → tek ödül.
 - **Ekonomi yarışları (mem/file/pg, 2 sunucu):** pazar (2 alıcı, iptal↔alım, `market.mine`, posta 24 paralel talep, tam bakiyeyle iki ilan), posta talep↔silme, aynı eşyaya sat/parçala/ilan/kuşan/Örs yarışı, klan bağış↔hqup korunumu, `daily.gift`/`zafer.claim`/karşılama postası/`cal.claim` 30 paralel tam bir kez.
+- **Meydan (MYD, 13.12, PG 2 sunucu):** aynı rakiple günlük 3 sınırı; 12 paralel eşleş/başlat/bitir+4 çekilme → tek savaş, tek sonuç, hak bir kez; savunma puanı 14 paralelde çift sayılmadı; sıra ödülü postası oyuncu başına 1 ve tutar doğru (800/600/500/400/350); sezon içi yasaklı dökümde yok; 9 maçlık dökümde yok; bitişten 185 sn önceki zafer güncel puanla; dönüm sonrası 60 tekrar istekte çift posta yok; dökümde bot yok.
 - **Ödül yarışları (ODL, 22 senaryo × mem+PG, 2 sunucu, 24–54 eşzamanlı):** quest/weekly/monthly claim+bonus, collection, online, kesif, mq, clan.claim, quick.run/skip, ulufe (24 eşzamanlı → 1), hazine hafta dönümü (depozito postası aday başına 1), Meydan sezon postası oyuncu başına 1, hisar havuzu tek dağıtım — çift ödül 0, 500 yok.
 - **Seri/otomatik savaş (SRI):** sweep/depth.sweep/quick.run sonucu tamamen sunucuda; 11 düşmanca tekrar sayısı `bad-count`; boss/geçilmemiş/`__proto__` reddi; paralel ×30 (1 ve 2 sunucu) çift ödül/eksik enerji 0; DD_KOR zayıf kip istemciden seçilemiyor; hiçbir kipte çekilmede hak/enerji iadesi yok.
 - **Klan yetki matrisi (YTK):** 342 canlı çağrı; PERMS tablosu ve arayüz metinleriyle beklenmeyen izin 0, beklenmeyen ret 0, 5xx 0; karargâh bedeli yalnız hazineden; 10 yaşam döngüsü yarışı ×15 tekrar ×2 sunucu temiz.
@@ -113,7 +119,7 @@ Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu
 | CGNAT / ortak adres freni | **TAMAMLANDI** (istemci hızı ölçüldü; 429 eşikleri gerçek deneyle; YTK-01..03 FAIL) | `klan_fren/kanit/` |
 | Klan yarışları PG/FileStore; hisar savaş/vergi yetkisi; Hisar gerçek penceresi | AÇIK → 13.12 HSR- işi | §7 |
 | Nöbet ortak odası kopma/çekilme/ödül, `nobet.claim` | AÇIK (12.12'de BLOCKED: oda kurulamadı) → 13.12 NBT- işi | §7 |
-| Canlı Meydan iki istemci; sezon ilk-100 | AÇIK → 13.12 MYD- işi | §7 |
+| Canlı Meydan iki istemci; sezon ilk-100 | **TAMAMLANDI (13.12, 838032c7, PG 2 sunucu)**: MYD-02/04 YÜKSEK, MYD-03/01 ORTA FAIL; L2a/L2b/L4a/L4b/S2/S4a/S5a/S5c/S7/S8 PASS. İki Chromium istemcisi koşulmadı (mimaride oyuncu-oyuncu mesajı yok) → ölçülmedi | `meydan/` |
 | 30+ dk istemci, gerçek ağ kopması, 429 sonrası açık savaş, `kaynak.html`, ferman/ulus postası canlı XSS | AÇIK → 13.12 UZN- işi | §7 |
 | PG altında uzun süreli sunucu belleği | AÇIK → 13.12 koordinatör (PGB-) | §7 |
 | Çok sunucu örneğinde fren | Tasarım gereği örnek başına (belgeli, `sunucu/OKU.md`); ACIK_RISK, ölçülmedi | — |
@@ -132,3 +138,4 @@ Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamı�
 - Fable ara ürünü `838032c7fb0c1309d8942c4b77d17b9a8b303c00`. `git diff --name-only d80a31e1 838032c7 -- oyun-son/shared sunucu test/sunucu test/uyum` **boş** → §2–§3'teki sunucu/kural kanıtları etkin girdi eşitliğiyle 838032c7 için de geçerli. Fark: `unity/` (51 dosya, arayüz testleri) ve REV04 istemci dosyaları (`js/combat.js`, `icons.js`, `iksir.js`, `rev04*.js`, `sahne.js`, `savas-birim2d.js`, paketler) → istemci tarafı kanıtlar (BEL-03, XSS istemci, KAY istemci yolları) nihai adayda yeniden doğrulanacaklar listesinde kalır.
 - P7 hazır değil (`p8_ready:false`); AV/oynanış raporu ve gerçek Yapıt/B4 incelemesi P7 adayına bırakıldı.
 - Devam işleri ve sonuçları aşağıya işlenir.
+- **MYD (13.12, tamam):** `meydan/` — 2 YÜKSEK (MYD-02 yan hesapla puan, MYD-04 boş sezon dökümü), 2 ORTA, 4 DÜŞÜK/BİLGİ; 10 senaryo PASS. Koordinatör MYD-02/04'ü kaynakta doğruladı.

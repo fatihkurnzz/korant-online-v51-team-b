@@ -1,0 +1,601 @@
+{
+ "satir": [
+  {
+   "id": "MYD-S1 döküm tek ve beklenen sıralamayla aynı (124 oyuncu, 2 sunucu, 248 eşzamanlı ilk istek)",
+   "durum": "FAIL",
+   "ayrinti": {
+    "pvpsBelge": 1,
+    "topUzunluk": 100,
+    "farkliSira": [
+     {
+      "sira": 35,
+      "dokum": {
+       "id": "35",
+       "r": 1498
+      },
+      "beklenen": {
+       "id": "122",
+       "r": 1500
+      }
+     },
+     {
+      "sira": 36,
+      "dokum": {
+       "id": "36",
+       "r": 1495
+      },
+      "beklenen": {
+       "id": "35",
+       "r": 1498
+      }
+     },
+     {
+      "sira": 37,
+      "dokum": {
+       "id": "37",
+       "r": 1492
+      },
+      "beklenen": {
+       "id": "36",
+       "r": 1495
+      }
+     },
+     {
+      "sira": 38,
+      "dokum": {
+       "id": "38",
+       "r": 1489
+      },
+      "beklenen": {
+       "id": "37",
+       "r": 1492
+      }
+     },
+     {
+      "sira": 39,
+      "dokum": {
+       "id": "39",
+       "r": 1486
+      },
+      "beklenen": {
+       "id": "38",
+       "r": 1489
+      }
+     },
+     {
+      "sira": 40,
+      "dokum": {
+       "id": "40",
+       "r": 1483
+      },
+      "beklenen": {
+       "id": "39",
+       "r": 1486
+      }
+     },
+     {
+      "sira": 41,
+      "dokum": {
+       "id": "41",
+       "r": 1480
+      },
+      "beklenen": {
+       "id": "40",
+       "r": 1483
+      }
+     },
+     {
+      "sira": 42,
+      "dokum": {
+       "id": "42",
+       "r": 1477
+      },
+      "beklenen": {
+       "id": "41",
+       "r": 1480
+      }
+     }
+    ],
+    "farkliSayi": 66,
+    "kodlar": {
+     "200:ok": 133,
+     "200:conflict": 110,
+     "409:banned": 1
+    }
+   }
+  },
+  {
+   "id": "MYD-S2 sıra ödülü postası: oyuncu başına tam 1, tutar = lig + sıra dilimi",
+   "durum": "PASS",
+   "ayrinti": {
+    "coklu": [],
+    "hataliOdul": [],
+    "postaAlmayan": [
+     123
+    ],
+    "ornek": [
+     {
+      "pid": 1,
+      "n": 1,
+      "yakut": 800,
+      "rank": 1,
+      "exp": 800
+     },
+     {
+      "pid": 2,
+      "n": 1,
+      "yakut": 600,
+      "rank": 2,
+      "exp": 600
+     },
+     {
+      "pid": 3,
+      "n": 1,
+      "yakut": 600,
+      "rank": 3,
+      "exp": 600
+     },
+     {
+      "pid": 9,
+      "n": 1,
+      "yakut": 500,
+      "rank": 10,
+      "exp": 500
+     },
+     {
+      "pid": 10,
+      "n": 1,
+      "yakut": 500,
+      "rank": 9,
+      "exp": 500
+     },
+     {
+      "pid": 11,
+      "n": 1,
+      "yakut": 400,
+      "rank": 11,
+      "exp": 400
+     },
+     {
+      "pid": 100,
+      "n": 1,
+      "yakut": 350,
+      "rank": 100,
+      "exp": 350
+     },
+     {
+      "pid": 101,
+      "n": 1,
+      "yakut": 300,
+      "rank": 0,
+      "exp": 300
+     }
+    ]
+   }
+  },
+  {
+   "id": "MYD-S3 eşit puanda sıra (belirlenimci mi, adil mi)",
+   "durum": "BILGI",
+   "ayrinti": {
+    "siralar": {
+     "pid1_pid2(1600)": [
+      1,
+      2
+     ],
+     "pid9_pid10": [
+      10,
+      9
+     ],
+     "pid100_pid101": [
+      100,
+      0
+     ]
+    },
+    "kural": "b.rating - a.rating, eşitlikte kimlik METİN olarak küçük olan önde",
+    "sayisalKimlikSirasiylaFark": [
+     {
+      "sira": 9,
+      "dokum": "10",
+      "sayisal": "9"
+     },
+     {
+      "sira": 10,
+      "dokum": "9",
+      "sayisal": "10"
+     }
+    ],
+    "odul": {
+     "pid9": {
+      "pid": 9,
+      "n": 1,
+      "yakut": 500,
+      "rank": 10,
+      "exp": 500
+     },
+     "pid10": {
+      "pid": 10,
+      "n": 1,
+      "yakut": 500,
+      "rank": 9,
+      "exp": 500
+     },
+     "pid100": {
+      "pid": 100,
+      "n": 1,
+      "yakut": 350,
+      "rank": 100,
+      "exp": 350
+     },
+     "pid101": {
+      "pid": 101,
+      "n": 1,
+      "yakut": 300,
+      "rank": 0,
+      "exp": 300
+     }
+    }
+   }
+  },
+  {
+   "id": "MYD-S4a sezon içinde yasaklanan oyuncu (kaydı silinir) dökümde yok",
+   "durum": "PASS",
+   "ayrinti": {
+    "kayitSilindi": true,
+    "dokumSirasi": 0,
+    "sezonPostasi": {
+     "pid": 124,
+     "n": 1,
+     "yakut": 300,
+     "rank": 0,
+     "exp": 300
+    },
+    "not": "yasaklıyken ping kapıdan geçer; PVP.after payDue çalışır"
+   }
+  },
+  {
+   "id": "MYD-S4b yasaklı oyuncuya yasak sürerken sezon postası yazılıyor mu",
+   "durum": "ACIK_RISK",
+   "ayrinti": {
+    "BAN1": {
+     "pid": 124,
+     "n": 1,
+     "yakut": 300,
+     "rank": 0,
+     "exp": 300
+    },
+    "ZBAN_dokumdenSonraYasak": {
+     "pid": 4,
+     "n": 1,
+     "yakut": 500,
+     "rank": 4,
+     "exp": 500,
+     "ping": true,
+     "seasonView": "banned"
+    }
+   }
+  },
+  {
+   "id": "MYD-S5a 9 maçlık (eşik altı) yüksek puanlı oyuncu ödülsüz",
+   "durum": "PASS",
+   "ayrinti": {
+    "pid": 123,
+    "n": 0,
+    "yakut": 0,
+    "rank": 0,
+    "exp": 0
+   }
+  },
+  {
+   "id": "MYD-S5b çekilmeyle 10. maçı tamamlayan oyuncu: döküm vs posta",
+   "durum": "FAIL",
+   "ayrinti": {
+    "start": true,
+    "abandon": true,
+    "A": {
+     "sw": 5,
+     "sl": 5,
+     "rating": 1500
+    },
+    "docG": 9,
+    "hist": {
+     "id": "122",
+     "r": 1500,
+     "g": 10,
+     "ban": false
+    },
+    "dokumSirasi": 0,
+    "beklenenSira": 35,
+    "posta": {
+     "pid": 122,
+     "n": 1,
+     "yakut": 300,
+     "rank": 0,
+     "exp": 300
+    }
+   }
+  },
+  {
+   "id": "MYD-S5c son dakika gerçek zaferi dökümde",
+   "durum": "PASS",
+   "ayrinti": {
+    "start": true,
+    "win": true,
+    "puan": 3,
+    "bitisOncesiMs": 185000,
+    "A": 1455,
+    "doc": 1455,
+    "hist": {
+     "id": "121",
+     "r": 1455,
+     "g": 17,
+     "ban": false
+    },
+    "dokum": {
+     "id": "121",
+     "name": "sz120",
+     "faction": "sancak",
+     "rating": 1455
+    },
+    "sira": 50,
+    "posta": {
+     "pid": 121,
+     "n": 1,
+     "yakut": 400,
+     "rank": 50,
+     "exp": 400
+    }
+   }
+  },
+  {
+   "id": "MYD-S6 sınır yarışı: sezonun son ms'sinde biten zafer",
+   "durum": "BILGI",
+   "ayrinti": {
+    "kazanirdi": true,
+    "finish": {
+     "win": true,
+     "puan": 3
+    },
+    "histKapanisPuani": {
+     "id": "120",
+     "r": 1454,
+     "g": 17,
+     "ban": false
+    },
+    "dokumdeki": {
+     "id": "120",
+     "name": "sz119",
+     "faction": "ocak",
+     "rating": 1454
+    },
+    "sira": 51,
+    "posta": {
+     "pid": 120,
+     "n": 1,
+     "yakut": 350,
+     "rank": 51,
+     "exp": 350
+    }
+   }
+  },
+  {
+   "id": "MYD-S7 season.view geçen sezon ilk 10 = döküm",
+   "durum": "PASS",
+   "ayrinti": {
+    "last": [
+     {
+      "name": "sz0",
+      "faction": "sancak",
+      "rating": 1600,
+      "me": true
+     },
+     {
+      "name": "sz1",
+      "faction": "ocak",
+      "rating": 1600,
+      "me": false
+     },
+     {
+      "name": "sz2",
+      "faction": "sancak",
+      "rating": 1594,
+      "me": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "MYD-S8 dönümden sonra 60 tekrar istek: çift posta",
+   "durum": "PASS",
+   "ayrinti": {
+    "cift": 0,
+    "kodlar": {
+     "200:ok": 60
+    }
+   }
+  },
+  {
+   "id": "MYD-S9 sorgu penceresi (limit 200, n1=yazıldığı andaki puan): aktif 20 oyuncu dökümde mi",
+   "durum": "FAIL",
+   "ayrinti": {
+    "dokumUzunluk": 0,
+    "beklenen": 20,
+    "sezonSonuOncesiSeasonViewSirasi": 0,
+    "sezonSonuOncesiTop": 0,
+    "eskiKayitlar": {
+     "faz1Kalan": "yaklaşık 124 (sn=742)",
+     "eskiSezon": 150
+    },
+    "oyuncuPostalari": [
+     {
+      "pid": 125,
+      "posta": 1,
+      "yakut": 150,
+      "metin": "Sezon 13 bitti: Altın ligi. Sezon ödülün."
+     },
+     {
+      "pid": 126,
+      "posta": 1,
+      "yakut": 80,
+      "metin": "Sezon 13 bitti: Gümüş ligi. Sezon ödülün."
+     },
+     {
+      "pid": 127,
+      "posta": 1,
+      "yakut": 80,
+      "metin": "Sezon 13 bitti: Gümüş ligi. Sezon ödülün."
+     },
+     {
+      "pid": 128,
+      "posta": 1,
+      "yakut": 80,
+      "metin": "Sezon 13 bitti: Gümüş ligi. Sezon ödülün."
+     }
+    ]
+   }
+  }
+ ],
+ "kanit": {
+  "cekilme": {
+   "start": true,
+   "abandon": true,
+   "A": {
+    "sw": 5,
+    "sl": 5,
+    "rating": 1500
+   },
+   "docG": 9
+  },
+  "sonDakika": {
+   "start": true,
+   "win": true,
+   "puan": 3,
+   "bitisOncesiMs": 185000,
+   "A": 1455,
+   "doc": 1455
+  },
+  "donum": {
+   "istekKodlari": {
+    "200:ok": 133,
+    "200:conflict": 110,
+    "409:banned": 1
+   },
+   "s500": 0,
+   "pvpsBelge": 1,
+   "metaSn": 743,
+   "cur": 742,
+   "topUzunluk": 100,
+   "ilk12": [
+    {
+     "id": "1",
+     "name": "sz0",
+     "faction": "sancak",
+     "rating": 1600
+    },
+    {
+     "id": "2",
+     "name": "sz1",
+     "faction": "ocak",
+     "rating": 1600
+    },
+    {
+     "id": "3",
+     "name": "sz2",
+     "faction": "sancak",
+     "rating": 1594
+    },
+    {
+     "id": "4",
+     "name": "sz3",
+     "faction": "ocak",
+     "rating": 1591
+    },
+    {
+     "id": "5",
+     "name": "sz4",
+     "faction": "sancak",
+     "rating": 1588
+    },
+    {
+     "id": "6",
+     "name": "sz5",
+     "faction": "ocak",
+     "rating": 1585
+    },
+    {
+     "id": "7",
+     "name": "sz6",
+     "faction": "sancak",
+     "rating": 1582
+    },
+    {
+     "id": "8",
+     "name": "sz7",
+     "faction": "ocak",
+     "rating": 1579
+    },
+    {
+     "id": "10",
+     "name": "sz9",
+     "faction": "ocak",
+     "rating": 1576
+    },
+    {
+     "id": "9",
+     "name": "sz8",
+     "faction": "sancak",
+     "rating": 1576
+    },
+    {
+     "id": "11",
+     "name": "sz10",
+     "faction": "sancak",
+     "rating": 1570
+    },
+    {
+     "id": "12",
+     "name": "sz11",
+     "faction": "ocak",
+     "rating": 1567
+    }
+   ],
+   "sira95_105": [
+    {
+     "id": "93",
+     "name": "sz92",
+     "faction": "sancak",
+     "rating": 1324
+    },
+    {
+     "id": "94",
+     "name": "sz93",
+     "faction": "ocak",
+     "rating": 1321
+    },
+    {
+     "id": "95",
+     "name": "sz94",
+     "faction": "sancak",
+     "rating": 1318
+    },
+    {
+     "id": "96",
+     "name": "sz95",
+     "faction": "ocak",
+     "rating": 1315
+    },
+    {
+     "id": "97",
+     "name": "sz96",
+     "faction": "sancak",
+     "rating": 1312
+    },
+    {
+     "id": "100",
+     "name": "sz99",
+     "faction": "ocak",
+     "rating": 1303
+    }
+   ]
+  }
+ }
+}
