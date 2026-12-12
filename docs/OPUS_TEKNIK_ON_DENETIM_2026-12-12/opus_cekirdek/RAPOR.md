@@ -32,7 +32,7 @@ Koşu ortamı: Node v22.23.5, PostgreSQL 16 (yerel izole küme, port 55436), bet
 
 ### OPUS-02 · ORTA · Yasak (ban) karakter düzeyinde, metin "hesap" diyor — aynı hesapta diğer/yeni karakterle devam
 - Yer: `shared/guard.js:46,74` (`p.guard` oyuncu=karakter kaydında), `sunucu/sunucu.mjs:98-104` (`/api/char` yasak denetimi yapmaz), `shared/account.js:90` (`charCreate`).
-- Durum: ACIK_RISK (okuma). Canlı HTTP kanıtı istemci-güvenliği alt işinde (IST-) deneniyor; sonuç birleşik raporda.
+- Durum: **FAIL (canlı HTTP)** — `../istemci/RAPOR.md` IST-01, betik `../istemci/betik/hesap.mjs`, ham `../istemci/kanit/hesap.json`: yasaklıyken `char.select` ile diğer karaktere geçip `daily.gift`/`chat.send`, yeni `char.create` + `battle.start` başarılı. Susturma da karakter başına (IST-03).
 - Beklenen (metne göre: "Hesabın … kapatıldı"): hesabın bütün karakterleri kapanır. Gerçek (kod): yasak yalnız o karakterin kaydında; `char.create` / `char.select` yasaksız diğer karakterle `/api/act` serbest.
 - Öneri: yasağı hesap belgesine (acct) taşıyın ya da `/api/char` ve `charCurrent` yolunda hesabın herhangi bir karakterindeki etkin yasağı denetleyin; ya da metni "karakterin" olarak düzeltin (ürün kararı).
 - Fable etkisi: HAYIR.

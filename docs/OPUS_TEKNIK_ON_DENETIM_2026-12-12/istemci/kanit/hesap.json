@@ -1,0 +1,261 @@
+{
+ "sha": "d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a",
+ "adim": {
+  "ban_char1_create": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_char2_create_onceden": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_me_yasakli_karakter": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": "ban",
+   "msg": null
+  },
+  "ban_act_chat_yasakli": {
+   "status": 409,
+   "ok": false,
+   "code": "banned",
+   "block": "ban",
+   "msg": "Hesabın hile koruması nedeniyle 14.12.2026 20:11 tarihine kadar kapatıldı."
+  },
+  "ban_char_select_diger": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_diger_karakter_act": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_diger_karakter_chat": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_char_select_geri": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_char3_create_yasakliyken": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_yeni_karakter_act": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_yeni_karakter_list": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_char_select_geri2": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ban_yasakli_tekrar_act": {
+   "status": 409,
+   "ok": false,
+   "code": "banned",
+   "block": "ban",
+   "msg": "Hesabın hile koruması nedeniyle 14.12.2026 20:11 tarihine kadar kapatıldı."
+  },
+  "ses_create": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ses_me_cihazB_devralir": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ses_cihazA_act": {
+   "status": 409,
+   "ok": false,
+   "code": "session-moved",
+   "block": "session",
+   "msg": "Hesabın başka bir cihazda açıldı."
+  },
+  "ses_baslik_yok_act": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ses_bos_baslik_act": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ses_eski_derleme_basliksiz": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "ses_eski_derleme_yanlis": {
+   "status": 409,
+   "ok": false,
+   "code": "stale-client",
+   "block": "stale",
+   "msg": "Oyun güncellendi. Devam etmek için sayfayı yenile."
+  },
+  "pw_yanlis_eski": {
+   "status": 401,
+   "ok": false,
+   "code": "bad-login",
+   "block": null,
+   "msg": "Eski şifre yanlış."
+  },
+  "pw_zayif_yeni": {
+   "status": 400,
+   "ok": false,
+   "code": "bad-pass",
+   "block": null,
+   "msg": "Şifre 8–72 karakter olmalı."
+  },
+  "pw_degis": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "pw_eski_jeton_ayni_cihaz": {
+   "status": 401,
+   "ok": false,
+   "code": "auth",
+   "block": null,
+   "msg": "Oturumun sona erdi. Yeniden giriş yap."
+  },
+  "pw_eski_jeton_diger_cihaz": {
+   "status": 401,
+   "ok": false,
+   "code": "auth",
+   "block": null,
+   "msg": "Oturumun sona erdi. Yeniden giriş yap."
+  },
+  "pw_yeni_jeton": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "pw_eski_sifre_login": {
+   "status": 401,
+   "ok": false,
+   "code": "bad-login",
+   "block": null,
+   "msg": "Kullanıcı adı ya da şifre yanlış."
+  },
+  "logout": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  },
+  "logout_sonra_me": {
+   "status": 401,
+   "ok": false,
+   "code": "auth",
+   "block": null,
+   "msg": "Oturumun sona erdi. Yeniden giriş yap."
+  },
+  "logout_jetonsuz": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "block": null,
+   "msg": null
+  }
+ },
+ "karakterler": [
+  "1",
+  "2"
+ ],
+ "basliklar": {
+  "index": {
+   "status": 200,
+   "h": {
+    "cache-control": "no-cache",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   }
+  },
+  "js": {
+   "status": 200,
+   "h": {
+    "cache-control": "no-cache",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   }
+  },
+  "api_me": {
+   "status": 401,
+   "h": {
+    "cache-control": "no-store",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   }
+  },
+  "api_get": {
+   "status": 405,
+   "h": {
+    "cache-control": "no-store",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+   }
+  }
+ }
+}

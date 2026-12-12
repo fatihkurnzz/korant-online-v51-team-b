@@ -1,0 +1,397 @@
+{
+ "sha": "d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a",
+ "yaz": {
+  "ping_A": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "ping_B": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "clan.create": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "clan.settings_open": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "clan.join_B": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "clan.settings_notice_promo": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_g_img": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_g_svg": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_g_js": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_g_tpl": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_g_scr": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_f_img": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_f_svg": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_f_js": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_f_tpl": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_f_scr": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_c_img": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_c_svg": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_c_js": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_c_tpl": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_c_scr": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_p_img": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_p_svg": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_p_js": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_p_tpl": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "chat_p_scr": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "mail.send_img": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "mail.send_svg": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "mail.send_js": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "mail.send_tpl": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "mail.send_scr": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "clan.mail": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "realm.run_slogan": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "support.new": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  },
+  "support.new_B": {
+   "status": 200,
+   "ok": true,
+   "code": null,
+   "msg": null
+  }
+ },
+ "tarayici": {
+  "giris": {
+   "local": false,
+   "ad": "Kurban",
+   "pid": "2"
+  },
+  "serit_g": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "serit_f": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "serit_c": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "serit_p": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "sohbet_g": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "cmore_sayisi": 5,
+  "g_mesaj_menusu": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "g_sikayet_kutusu": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "alinti_kutusu": "» Saldirgan: “\"><svg onload=\"window.__xss=(window.__x…” ",
+  "sohbet_f": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "sohbet_c": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "sohbet_p_liste": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "sohbet_p_konusma": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "mesaj_menusu": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "sikayet_kutusu": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "posta": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "posta_hepsi_acildi": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "klan": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "klan_sayfasi": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "oyuncu_karti": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 0
+  },
+  "otag_secim": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "siralama": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 0
+  },
+  "destek_liste": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 1
+  },
+  "destek_talep": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "bildirimler": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 5
+  },
+  "duyurular": {
+   "xss": 0,
+   "ham_etiket": 0,
+   "yuk_metin_olarak_gorunur": 0
+  },
+  "sw_onbellek": {
+   "sw": true,
+   "kayit": true,
+   "anahtar": [
+    "dd-dev"
+   ],
+   "api": [],
+   "toplam": 58
+  },
+  "localStorage_jeton": {
+   "anahtar": [
+    "dd_token_v1",
+    "dd_session_v1"
+   ],
+   "jeton_uzunluk": 43,
+   "cookie": ""
+  },
+  "son": {
+   "xss": 0,
+   "ham": []
+  }
+ },
+ "err": [],
+ "depo_ham": {
+  "img": true,
+  "svg": true,
+  "script": true
+ },
+ "ekran": [
+  "_opus_denetim/kanit/xss-serit_g.jpg",
+  "_opus_denetim/kanit/xss-serit_f.jpg",
+  "_opus_denetim/kanit/xss-serit_c.jpg",
+  "_opus_denetim/kanit/xss-serit_p.jpg",
+  "_opus_denetim/kanit/xss-sohbet_g.jpg",
+  "_opus_denetim/kanit/xss-g_mesaj_menusu.jpg",
+  "_opus_denetim/kanit/xss-g_sikayet_kutusu.jpg",
+  "_opus_denetim/kanit/xss-sohbet_f.jpg",
+  "_opus_denetim/kanit/xss-sohbet_c.jpg",
+  "_opus_denetim/kanit/xss-sohbet_p_liste.jpg",
+  "_opus_denetim/kanit/xss-sohbet_p_konusma.jpg",
+  "_opus_denetim/kanit/xss-mesaj_menusu.jpg",
+  "_opus_denetim/kanit/xss-sikayet_kutusu.jpg",
+  "_opus_denetim/kanit/xss-posta.jpg",
+  "_opus_denetim/kanit/xss-posta_hepsi_acildi.jpg",
+  "_opus_denetim/kanit/xss-klan.jpg",
+  "_opus_denetim/kanit/xss-klan_sayfasi.jpg",
+  "_opus_denetim/kanit/xss-oyuncu_karti.jpg",
+  "_opus_denetim/kanit/xss-otag_secim.jpg",
+  "_opus_denetim/kanit/xss-siralama.jpg",
+  "_opus_denetim/kanit/xss-destek_liste.jpg",
+  "_opus_denetim/kanit/xss-destek_talep.jpg",
+  "_opus_denetim/kanit/xss-bildirimler.jpg",
+  "_opus_denetim/kanit/xss-duyurular.jpg"
+ ]
+}

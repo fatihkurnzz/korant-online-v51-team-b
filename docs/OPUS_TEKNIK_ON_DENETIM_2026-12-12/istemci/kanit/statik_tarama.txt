@@ -1,0 +1,33 @@
+# Statik tarama: kullanıcı metni alanlarının şablon interpolasyonu (esc olmayanlar)
+js/ui-ayarlar.js:158:    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(S.notif, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div><button class="tgl${notifCatOn(S.notif, k) ? ' on' : ''}" data-a="notifCat" data-k="${k}" role="switch" aria-checked="${notifCatOn(S.notif, k)}" aria-label="${c.name}"><i></i></button></div>`).join('')}</div>
+js/ui-destek.js:64:      <input type="text" id="spsub" maxlength="${SUPPORT.subject}" placeholder="Başlık" autocomplete="off" style="width:100%">
+js/ui-destek.js:65:      <textarea id="sptxt" maxlength="${SUPPORT.text}" rows="5" placeholder="Sorunu anlat" style="width:100%"></textarea>
+js/ui-destek.js:74:      ${t.status === 'closed' ? '<p class="mut">Bu talep kapandı. Gerekirse yeni bir talep aç.</p>' : `<textarea id="sptxt" maxlength="${SUPPORT.text}" rows="3" placeholder="Mesaj yaz" style="width:100%"></textarea>
+js/ui-dunya.js:117:  const row = b => `<div class="wrow ${b.tone}"><i class="${v15At(b.v15)}">${b.icon}</i><div><b>${b.src}</b><span>${b.text}</span></div></div>`;
+js/ui-erisim.js:20:    ${row('book', 'Yazı boyutu', 'Küçük yazılar (10–12 piksel) okunaklı hâle gelir.', seg('text', [['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']]), A.text !== 'n')}
+js/ui-hisar.js:43:    : `<div class="p25c-box"><h4>Son kuşatma${H.last ? ` · ${H.last.week}. hafta` : ''}</h4>${table(H.last?.top, 'Henüz sonuçlanmış kuşatma yok.')}</div>`;
+js/ui-kalicilik.js:167:    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(N, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div>${tgl(notifCatOn(N, k), 'notifCat', `data-k="${k}"`, c.name)}</div>`).join('')}</div>
+js/ui-kalicilik.js:315:    <div class="pa-ab"><b>${A.name} · <em class="${held ? '' : 'off'}">${A.title}</em></b><small>${full ? 'Bütün kademeler tamamlandı' : A.text(goal)} · kademe başına ${ACH_STAT[A.stat]} +${stepPct(1)}</small>
+js/ui-kalicilik.js:333:    <div class="tgrid">${own.map(A => `<button class="tbtn ${cur0 === A.id ? 'on' : ''}" data-a="titleSet" data-id="${A.id}"><b>${A.title}</b><small>${A.name}</small></button>`).join('')}${rest.map(A => `<button class="tbtn lock" data-a="titleLock" data-id="${A.id}"><b>${A.title}</b><small>${A.text(A.tiers[0])}</small></button>`).join('')}</div>`;
+js/ui-kalicilik.js:337:ACT.titleLock = d => { const A = achOf(d.id); if (A) toast(`${A.title}: ${A.text(A.tiers[0])}.`); };
+js/ui-kalicilik.js:649:  if (g.btn && !g.strip && vis(q1('#modal .box'))) g = { text: `${g.text} <small class="twait">Pencereyi kapatınca devam edelim.</small>`, strip: 'modal' };
+js/ui-kalicilik.js:651:  const sig = `${S.tut.s}|${g.text}|${g.btn || ''}|${g.strip || ''}`;
+js/ui-kalicilik.js:656:    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${S.tut.s}/${total}</small><i><b style="width:${Math.round(S.tut.s / total * 100)}%"></b></i></span></div><div class="tline"><p class="ttxt">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
+js/ui-kalicilik.js:658:    typeStart(`${S.tut.s}|${g.text}`);
+js/ui-pvp.js:195:      <div><h3>Geçen sezon${D.last ? ` (${D.last.no})` : ''}</h3>${D.last?.top.length ? `<div class="board">${boardRows(D.last.top)}</div>` : '<p class="mut">Geçen sezonun dökümü yok.</p>'}</div></div>`;
+js/ui-rapor.js:131:    ${UPKEEP.tiers.map((T, i) => { const cost = upkeepCost(i, S.lvl), on = cur && cur.i === i, low = cur && cur.i > i; return `<div class="row">${resTile('anvil')}<div class="grow"><b>${T.name}</b> <span class="chip up">Eşya düşme +%${T.drop}</span> <span class="chip">${UPKEEP.hours} saat</span><br><span class="mut">${T.note} Bedel: ${ri('akce')} ${fmt(cost)} akçe (seviye başına ${T.per}).</span></div>
+js/ui-social.js:224:    <p>${D.mine != null ? `Bu haftaki katkın: <b>${fmt(D.mine)}</b> puan. ` : ''}${D.winner ? `Geçen haftanın galibi: <b style="color:${FACTIONS[D.winner].color}">${FACTIONS[D.winner].name}</b> (${fmt(D.last[D.winner])} – ${fmt(D.last[D.winner === 'ocak' ? 'sancak' : 'ocak'])}).` : 'Geçen hafta berabere bitti.'} ${D.buff ? '<b class="up">Galibiyet bonusun etkin.</b>' : ''}</p>
+js/ui-town.js:72:    ${itemCard(items.find(x => x.id === AV.last))}${invGrid(items, { act: 'pick', sel: AV.pick, note: x => `${dustYield(x)} toz`, empty: 'Çantanda kuşanılmamış eşya yok.' })}`;
+js/ui-town.js:308:    ${itemCard(items.find(x => x.id === TV.last))}${invGrid(items, { act: 'tcPick', sel: TV.pick, note: x => `${fmt(sellPrice(x))}`, empty: 'Satılabilecek (kuşanılmamış) eşyan yok.' })}`;
+# esc ile kaçışlananlar (sayı)
+js/ui-destek.js:3
+js/ui-diyalog.js:1
+js/ui-dunya.js:2
+js/ui-duyuru.js:3
+js/ui-kalicilik.js:1
+js/ui-klan.js:1
+js/ui-odeme.js:1
+js/ui-social.js:3
+js/ui-town.js:1
+# innerHTML/insertAdjacentHTML/outerHTML toplam
+128
