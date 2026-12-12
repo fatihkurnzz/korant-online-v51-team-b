@@ -207,3 +207,9 @@ html.narrow:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside.b.avci > .vs
 /* Kip Savaş Öncesi ekranlarında "Karakter" düğmesi portrenin ortasında düz kutu olarak duruyordu: nitelik şeridinin üstünde küçük çerçeveli düğme */
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside > .vs2-yan > .vs2-kr { position: relative !important; align-self: flex-end !important; width: auto !important; min-width: 0 !important; height: 24px !important; min-height: 0 !important; margin: 0 3px 3px 0 !important; padding: 0 9px !important; font: 700 11px/22px Cinzel, Georgia, serif !important; letter-spacing: .04em !important; color: #f3dfa6 !important; background: linear-gradient(#241c12ee, #0f0b08ee) !important; border: 1px solid #b8975a !important; border-radius: 3px !important; box-shadow: 0 1px 3px #000a !important; }
 html:not(#_):not(#_):not(#_) #win[data-scr="vs"] .vs2 .vside > .vs2-yan > .vs2-kr::after { content: "" !important; position: absolute !important; inset: -10px -4px !important; background: none !important; border: 0 !important; }
+
+/* ===== REV04 kişi katmanı (kahraman / yüz / npc / yoldaş / rozet; js/karakter-png.js, js/sahne.js, js/ui-ahir.js, js/ui-sinif.js) =====
+   html.r4c-<kategori> yalnız yeni görsel ETKİNKEN vardır (paket indi + kategori açık); geri alınınca kurallar düşer, eski görünüş aynen kalır. */
+/* Yüzler: eski Kragmir yüzüne özgü doygunluk/yakınlaştırma düzeltmeleri yeni (çerçevesi içe kırpılmış) yüzde uygulanmaz */
+html.r4c-yuz[data-faction="ocak"] body #game #battleUI #ystat .yport > img.yuz2b { filter: none !important; }
+html.r4c-yuz #olz#olz.vz .vz-face > img { transform: none !important; filter: none !important; object-fit: cover; }

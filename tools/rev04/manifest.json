@@ -1,9 +1,17 @@
 {
- "surum": "6333dfa6aa35",
+ "surum": "25a1485db225",
  "paketler": {
   "esya": {
    "bayt": 1598004,
    "sha256": "1fc2209ba6781bc21ab5d6eef0c0fcc6e8b20963131b5ec7558fed975e8398b6"
+  },
+  "kahraman": {
+   "bayt": 1395926,
+   "sha256": "c3fd8c9077358d6a7d4909eb8870119787d6fe90458ae5bf416df915b66f683a"
+  },
+  "yetenek": {
+   "bayt": 1011972,
+   "sha256": "c76eecb4f3ef5c153da1222237b0188954e0c63b1a07b2319dc435714a834f1d"
   }
  },
  "parcalar": [
@@ -4416,6 +4424,3310 @@
    "uzunluk": 7698,
    "yayin_sha256": "123b1ea2c541e3c124de655f61bad429b3c4b50926f41e4feee19bea4162dfdb",
    "bayt_ayni": true
+  },
+  {
+   "k": "kahraman:bust.ocak.mage.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.webp",
+   "kaynak_sha256": "b9097194db4937dc2e3c245ed7fe977488c72ce86065ee93201a44d8c11a92a0",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 0,
+   "uzunluk": 33040,
+   "yayin_sha256": "647125af7ef50d5e4e40ed317724db1606f73b96cca31407fba7651b4c62ce5f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.ocak.mage.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.webp",
+   "kaynak_sha256": "7b4d2e72e8a42a9f228e045a8493adf2958c5e86f74400d567523c289cf6e45f",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 33040,
+   "uzunluk": 33820,
+   "yayin_sha256": "0ae82b0e0cc7744a719122d19ece7a18551dce994d0e4fc5b84994dc5e773021",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.ocak.priest.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.webp",
+   "kaynak_sha256": "b61e8602d143dfd19496f5ad0f5657bfb7a59295e30c7117e4f6859664a7b0b9",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 66860,
+   "uzunluk": 31060,
+   "yayin_sha256": "712b38f0357f8de79fa23ba564bf758fc28066d73f20c8401c7e5ebdc35ef79a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.ocak.priest.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.webp",
+   "kaynak_sha256": "c89d0e3e35c8339e760e7393cd802c34d17ec1ec20186f36660e8a10c9ced683",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 97920,
+   "uzunluk": 34342,
+   "yayin_sha256": "94bad3591ff26e1557d51571ae98e16d8c69849953e142ede85d7dcdac946838",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.ocak.rogue.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.webp",
+   "kaynak_sha256": "c9c97662a352ca9c6c119b6c15740590f4a19a6fdfa78bd89862d7313975c1c3",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 132262,
+   "uzunluk": 31712,
+   "yayin_sha256": "3eb1ea3ad5664d3dfdaca4b0626664118892906ef1258ba316f777a9c774bd32",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.ocak.rogue.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.webp",
+   "kaynak_sha256": "dddb7e6c9d141b669737f8d129a8d86309db957e34111c3adffec10ed141deee",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 163974,
+   "uzunluk": 31638,
+   "yayin_sha256": "50f98190bc6efce91454abbd1df7928b14eba9524dd372a0145410fa2cb29417",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.sancak.mage.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.webp",
+   "kaynak_sha256": "922bf85a45a333ea4aa748b52830c47a22b19567326547bb7ef4b248d884a3a1",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 195612,
+   "uzunluk": 27774,
+   "yayin_sha256": "391fea2f1a404e39aa0536b3e0e8e789aa9ce39050efd6d8fc45bfdeea5ff522",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.sancak.mage.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.webp",
+   "kaynak_sha256": "01079ebe89d48e09d24f90c32102f4a32ee714c7aea2db56f87de8100b247b52",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 223386,
+   "uzunluk": 30856,
+   "yayin_sha256": "3219c848bf03192dbf1f8734f3f5ecde207cd5f980ba461d5415c62e6e379302",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.sancak.priest.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.webp",
+   "kaynak_sha256": "b42aa7fadd7a249725bc543530e26b3ca27fec1033bc17d8dd7a5fa51348a96e",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 254242,
+   "uzunluk": 34524,
+   "yayin_sha256": "6c879e616f14b2e8e6782d9a6229e581e511191f8c671f6e7e669218d86ce2b5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.sancak.priest.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.webp",
+   "kaynak_sha256": "de68f49d874dbee4a9fd4227673572ff23322d7a9ac25d8d102a48bda1412697",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 288766,
+   "uzunluk": 30084,
+   "yayin_sha256": "3130f69107b2d480befc42ca236de01742e9242a9d2f254049f319b9a377c81e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.sancak.rogue.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.webp",
+   "kaynak_sha256": "4718f113a3c0a69306da9404f66fcfb59262293d4f2501d1687fa72c5537c906",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 318850,
+   "uzunluk": 28162,
+   "yayin_sha256": "2ea71d5f1a5976d06a2009ba30cc41b0bd1d0a1296c7705c351a2bd676c18cd3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:bust.sancak.rogue.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.webp",
+   "kaynak_sha256": "9dbc1fdb81120dced3d05b79d0645161843c6d03ab18678b03a83c0d833febd1",
+   "boyut": [
+    276,
+    368
+   ],
+   "paket": "kahraman",
+   "ofset": 347012,
+   "uzunluk": 31060,
+   "yayin_sha256": "cbdcb734082e961cac2c5e20d2a0465d9c396db9cdf052890911c224aed6e4b0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:ocak.mage.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.webp",
+   "kaynak_sha256": "b9097194db4937dc2e3c245ed7fe977488c72ce86065ee93201a44d8c11a92a0",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 378072,
+   "uzunluk": 74916,
+   "yayin_sha256": "9f11dd2c8c3fb09acb875465fbe478c5938d14d405d8972fd50301359b42767b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:ocak.mage.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.webp",
+   "kaynak_sha256": "7b4d2e72e8a42a9f228e045a8493adf2958c5e86f74400d567523c289cf6e45f",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 452988,
+   "uzunluk": 76254,
+   "yayin_sha256": "c44e0b501e3ce794e13475f2d2b94ff114c33cdd2e60a33fd7d119ac1ce949ad",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:ocak.priest.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.webp",
+   "kaynak_sha256": "b61e8602d143dfd19496f5ad0f5657bfb7a59295e30c7117e4f6859664a7b0b9",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 529242,
+   "uzunluk": 72820,
+   "yayin_sha256": "55dff28aa0a1947273bc9f179ef3aff7490781f7f06f4ababe10ca4eb4a72440",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:ocak.priest.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.webp",
+   "kaynak_sha256": "c89d0e3e35c8339e760e7393cd802c34d17ec1ec20186f36660e8a10c9ced683",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 602062,
+   "uzunluk": 86480,
+   "yayin_sha256": "e1267242eb92c2acc6117b304357dfcbef6d49b39638ad3d68ab3294def32ae7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:ocak.rogue.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.webp",
+   "kaynak_sha256": "c9c97662a352ca9c6c119b6c15740590f4a19a6fdfa78bd89862d7313975c1c3",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 688542,
+   "uzunluk": 68598,
+   "yayin_sha256": "6c507c8eacb116032ef8185a02273b6caa7f427add89a916325682e908a41972",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:ocak.rogue.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.webp",
+   "kaynak_sha256": "dddb7e6c9d141b669737f8d129a8d86309db957e34111c3adffec10ed141deee",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 757140,
+   "uzunluk": 65460,
+   "yayin_sha256": "f709d30f223b285cff5abd6ab97095eaf4789894ee6218932a7a545e55cd7437",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:sancak.mage.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.webp",
+   "kaynak_sha256": "922bf85a45a333ea4aa748b52830c47a22b19567326547bb7ef4b248d884a3a1",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 822600,
+   "uzunluk": 67128,
+   "yayin_sha256": "14870da22577b16dd41fb6b523a9f5479337378a86afb7ce0e6f55b3fc91c8a1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:sancak.mage.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.webp",
+   "kaynak_sha256": "01079ebe89d48e09d24f90c32102f4a32ee714c7aea2db56f87de8100b247b52",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 889728,
+   "uzunluk": 68064,
+   "yayin_sha256": "878112e41ec671f3de4c23d506d80ac92b805f65430e9e3daf1e918f88cf5b12",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:sancak.priest.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.webp",
+   "kaynak_sha256": "b42aa7fadd7a249725bc543530e26b3ca27fec1033bc17d8dd7a5fa51348a96e",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 957792,
+   "uzunluk": 92476,
+   "yayin_sha256": "a6436fc1171a04e0ce2104482b62f73324a6c735df3dfa4198f60afb4169d793",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:sancak.priest.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.webp",
+   "kaynak_sha256": "de68f49d874dbee4a9fd4227673572ff23322d7a9ac25d8d102a48bda1412697",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 1050268,
+   "uzunluk": 72744,
+   "yayin_sha256": "2ff3f0872ef1e0d486f9c5de6d5fe44e241d230a7876c9b7ebaa86691eb57ac1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:sancak.rogue.f",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.webp",
+   "kaynak_sha256": "4718f113a3c0a69306da9404f66fcfb59262293d4f2501d1687fa72c5537c906",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 1123012,
+   "uzunluk": 76496,
+   "yayin_sha256": "a0b65ce8cefe13b91c0aacc1237a1f17c33873186ea8e5d51cd8cc7878eef807",
+   "bayt_ayni": false
+  },
+  {
+   "k": "kahraman:sancak.rogue.m",
+   "kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.webp",
+   "kaynak_sha256": "9dbc1fdb81120dced3d05b79d0645161843c6d03ab18678b03a83c0d833febd1",
+   "boyut": [
+    512,
+    768
+   ],
+   "paket": "kahraman",
+   "ofset": 1199508,
+   "uzunluk": 70370,
+   "yayin_sha256": "5188a8ac4dd17638555c9215ddfd5d5884e8c06897a4d61847a4e56ac41b5b7e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.f.0",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.0_256.webp",
+   "kaynak_sha256": "a3c1dbd30cc14dbcdbbddfd2a24df5d5562628fa16c83bf93dc1286e93bedf11",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1269878,
+   "uzunluk": 5510,
+   "yayin_sha256": "3ca15d8d80a6bbb38ea93f6ea1cc0a6b88c75f3ac141872c2b5604fada7c239a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.f.1",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.1_256.webp",
+   "kaynak_sha256": "726344e64d86cb4190da995ee9cebdc8287180c6e653d88dba383be55a56324c",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1275388,
+   "uzunluk": 5220,
+   "yayin_sha256": "cd62943773ce8a7ea8eb655d492c43ef430e6f74aad8f5ddeb3d0a80055fe6c4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.f.2",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.2_256.webp",
+   "kaynak_sha256": "de4ebfc63f17601f8039a0c07f1f447071bcc788649ee515d7ca47ead51c3f01",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1280608,
+   "uzunluk": 7374,
+   "yayin_sha256": "1eda19be33a622683fd8dee6d1dc2dd12b90fb4fe2becae36bf3877f8b1651d5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.f.3",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.3_256.webp",
+   "kaynak_sha256": "c0b282a529b50159c81c3b0d95b4d45ee73845b0ee53c0a8c77e8aa2beba4336",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1287982,
+   "uzunluk": 6438,
+   "yayin_sha256": "e60069b9e09f0ec8b18d7b765e3d2f78f86589c87f869c2605fb326f49e072b2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.f.4",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.4_256.webp",
+   "kaynak_sha256": "8f0d7cb385d04bce17801751baed278fe1d9bac1b6182f86f034c4b4656203f2",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1294420,
+   "uzunluk": 6484,
+   "yayin_sha256": "9f78232e5628dba17c4aece9f25a629e58c2b8bc485000d08aa8b578a3a5d3b4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.m.0",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.0_256.webp",
+   "kaynak_sha256": "8aa59ff36d089a980db779f4048cfa5fd162d70cf0987977503703bd070250cd",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1300904,
+   "uzunluk": 6610,
+   "yayin_sha256": "fc575c0f335c6cebae1e7118c474c5482a5ec94e7ace1b90e9ab5c4ec0610b50",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.m.1",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.1_256.webp",
+   "kaynak_sha256": "063e841ac8fae2404a765ead67d780af7afa85b82c6b5058574b2745b01e8be3",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1307514,
+   "uzunluk": 7972,
+   "yayin_sha256": "bde47005f9b0c698d5b8b83796bbb6f45fc1cd0c63d1f4029614e8b572fba79e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.m.2",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.2_256.webp",
+   "kaynak_sha256": "0ede0acb5545f36ed75b898233c3de901aeeb95e77f872020c51cfdaf56331bf",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1315486,
+   "uzunluk": 7964,
+   "yayin_sha256": "ce2d61c3744565cd0aed9d999bc4b8639592249fefd7cf8ff6c7bf65f1251838",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.m.3",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.3_256.webp",
+   "kaynak_sha256": "39e70e5299cf98b7ceeb41c728ddde1e98c0f55fd56928688681452d3043b1a3",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1323450,
+   "uzunluk": 6178,
+   "yayin_sha256": "dc08b31b79eddd0566cd5572667adf3a7dd1feccf731a5867186b68856db6b1b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.ocak.m.4",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.4_256.webp",
+   "kaynak_sha256": "524833ce85acfae167d7daca82e788b4b8f03361f34da9b2da1f257af337aabb",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1329628,
+   "uzunluk": 6712,
+   "yayin_sha256": "8c99caa08cff522d4ec4d54aff39b9e2d4ea87646c14a938c19cbc35422cadbb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.f.0",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.0_256.webp",
+   "kaynak_sha256": "fe3b34b9a99ad8908a308c6035e9e156128d2cc20ea86e281d454bfefb4f3c29",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1336340,
+   "uzunluk": 5666,
+   "yayin_sha256": "f1cb2edce1d9005dc8f07f9b4a504f1e1c2aafcab39b1958273c44209eec0249",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.f.1",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.1_256.webp",
+   "kaynak_sha256": "81a5c7f116492b0b69f1408e67cdcc0eba148bec2f4ae0f63a37f1767778e482",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1342006,
+   "uzunluk": 5598,
+   "yayin_sha256": "2f9fa4bccb43adc40ceaaed9315daa374a2dafb6ff8004a360718f9b56e75267",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.f.2",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.2_256.webp",
+   "kaynak_sha256": "40279fe5cc911dcf3a75c5f86db71a796498caedfe17f5dec65f059420cad95a",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1347604,
+   "uzunluk": 5792,
+   "yayin_sha256": "e5ecdc84c98c1da7d4363d1ccd483ffae81703e86fa8c09d0b61620edd1e00ac",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.f.3",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.3_256.webp",
+   "kaynak_sha256": "00baa7d6ab7a5bbd9c890b5dbd8999d21b44cf8da358373de4964da5605eb054",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1353396,
+   "uzunluk": 5892,
+   "yayin_sha256": "afccfd4905b79a33247ee9c831693ab4b7b05f6968697378d923adf4f5013eab",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.f.4",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.4_256.webp",
+   "kaynak_sha256": "d323bd3dbe637bb568b1b6a3c0b5b88ce3fec5bebdc0145a3029cc3ac6ceaaf1",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1359288,
+   "uzunluk": 5318,
+   "yayin_sha256": "15b7f081d3e40916e10538d85ef0b4922960917b58bc736e87e5d3ba75e0a6e1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.m.0",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.0_256.webp",
+   "kaynak_sha256": "543e0599a0e1642e11c12145511aa4c3bfe44e602c481947e53c50aa6f672330",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1364606,
+   "uzunluk": 5416,
+   "yayin_sha256": "6fdf134468e92cb5d64cacf5513d960309ccb5282c07a18ba6a21e7272c97912",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.m.1",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.1_256.webp",
+   "kaynak_sha256": "718eefc571a597cf4158b93ca763432822dde54cc36d9b5dee96715ffc2d4736",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1370022,
+   "uzunluk": 6524,
+   "yayin_sha256": "94ad9c2819e28f871ca0ab712631929f64a3eba6d82a23728d8070bfa1c1370b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.m.2",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.2_256.webp",
+   "kaynak_sha256": "05f02b47c4e7fc33f7c228bb97fc2b5fc3319cf3e0788a07fee12df68eb25b9a",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1376546,
+   "uzunluk": 5438,
+   "yayin_sha256": "96ffd8ec6ac1d4daabc43ba7fe93d96cd8f4395b8e3d1ea80875b5174df06483",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.m.3",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.3_256.webp",
+   "kaynak_sha256": "7ab943707cbd62194078991f9cc5370cf59d33701eb106e754bfaf5abfad28e6",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1381984,
+   "uzunluk": 6156,
+   "yayin_sha256": "1425b0d602ed9c97e12c2a0e6e529a93d31e4ae7fd2f91bddc09f0d68fcc5f86",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yuz:yuz.sancak.m.4",
+   "kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.4_256.webp",
+   "kaynak_sha256": "6999ab8e8b686b3008ee8eb9bb8f4af7e32c9f1049f645f9623ba69b82fe8cdd",
+   "boyut": [
+    176,
+    176
+   ],
+   "paket": "kahraman",
+   "ofset": 1388140,
+   "uzunluk": 7786,
+   "yayin_sha256": "afa7d0852cae43fcfd41761a7f7bf6177a2d39db393679360c306ca4eccecc3f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:agu_um1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_25_yay8_256.webp",
+   "kaynak_sha256": "80410c1ebdb6398cd13f9ebeb497c6580c802355ea11368e9d9d4b63c3e6f891",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 0,
+   "uzunluk": 5748,
+   "yayin_sha256": "3c91eeab0835bf27b0fbb661c000f81ff633fd8a1c16450bad8310979fa785a0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:agu_um2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/agu_um3_256.webp",
+   "kaynak_sha256": "9d49ec50331af95c191b39b06ad4ddbebb7ecf7f0b1e2b06f6f62d89a061aa7f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 5748,
+   "uzunluk": 5844,
+   "yayin_sha256": "021408ac747f375c026c0311ed207d58ed4dbe4f54f4fa5c92c10b8321cf8a2c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:agu_um3",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/nisanci_um1_256.webp",
+   "kaynak_sha256": "bcf5324260b92305269da88873934a8b9c44791f45c719a371a3e9cf8771831b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 11592,
+   "uzunluk": 5628,
+   "yayin_sha256": "b6f9a2fba76ed6f8733cb2729983b62bf704b8bd62cd72269bbb858447a3aef4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:alaz_um1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_17_yildirim1_256.webp",
+   "kaynak_sha256": "0b69fea6c114b67d6877404943c1d9a336c99c6a2840d59da38c052bca404977",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 17220,
+   "uzunluk": 5950,
+   "yayin_sha256": "721ca9898e517882284a0f22e889b199b65a2e55f886a38e3b9388084e8ace3f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:alaz_um2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_18_yildirim2_256.webp",
+   "kaynak_sha256": "169392149b02a9f7f95759eb47f20a05fea89dd3ee0df7e18d4b57383b566646",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 23170,
+   "uzunluk": 6542,
+   "yayin_sha256": "10d070e7f4c8d9d493bd66b417f76cee3854172fb26a2fd7a013396624f807eb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_04_ates1_256.webp",
+   "kaynak_sha256": "9ee92ee70171c921a14f72b83bf0761b498bdef4b9c93591669eb61782db0014",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 29712,
+   "uzunluk": 4446,
+   "yayin_sha256": "39453d2369286e9a1dea2f06923bfa7fb5c1884b07c56b919b795423a177d85c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates10",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_13_ates10_256.webp",
+   "kaynak_sha256": "a7fa22398296c3d5d816c19df7be63fde43080e20c012542dafa83ca32673161",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 34158,
+   "uzunluk": 5254,
+   "yayin_sha256": "1c67b4f667c22c8a6bf86f75eafdb44735da8b8eeaa239462eafeff870efe438",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates11",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_14_ates11_256.webp",
+   "kaynak_sha256": "7135e4393a6604e6df3a29ac606d8f7885df05e700fb9c1840ce1737f02b62ab",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 39412,
+   "uzunluk": 4594,
+   "yayin_sha256": "00bdddae477fd6881ff905a69085160ac9b01dd88e4da10bc839c5a44d5af431",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates12",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_15_ates12_256.webp",
+   "kaynak_sha256": "4c2e2e42521f5c12d5b44d12399748cebde31014f44a706eddcf13a4f9adc339",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 44006,
+   "uzunluk": 5334,
+   "yayin_sha256": "752d645db34aa0218c9080f81eb745a4c2fcbf49706fcda7e14b67d40c4a17d4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates13",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_16_ates13_256.webp",
+   "kaynak_sha256": "a6e0aa70c17161284b6dc5fbae1338f443a55d1a2d96b88d373e8e2d8e72608d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 49340,
+   "uzunluk": 4648,
+   "yayin_sha256": "a7bc8ebcad0ed7ea333b8214b09a6dce2ac6876a81b98d194d71b1598a34af31",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_05_ates2_256.webp",
+   "kaynak_sha256": "39d9746e94687534c169c9aeed21d4cc79888961ed6b7dc672a8fcda3d9817ac",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 53988,
+   "uzunluk": 4680,
+   "yayin_sha256": "63b4417bce5677b8a64d73d603ce91b83ed96eb67e23fe5eef03224a498b33c3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_06_ates3_256.webp",
+   "kaynak_sha256": "432019ee56581618d4ce259de1de54fcc99ab74df236732826c08dfe302bf4a2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 58668,
+   "uzunluk": 5426,
+   "yayin_sha256": "fa9ed13601ed4b117b4a1d02378768fe32a9b8b1484b66e586ab62a6f19286c6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_07_ates4_256.webp",
+   "kaynak_sha256": "3662a3e695b1664af2cae9630f8044297b243511ee05772ead51e3b62f2059c5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 64094,
+   "uzunluk": 4810,
+   "yayin_sha256": "398d7be9f881cf0b96b8b789d4b3aa59c519983932677b1385e15a24f3e44b26",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_08_ates5_256.webp",
+   "kaynak_sha256": "7becae26d202ba18fbbb3308bd6b7e6be4147f49ad03baba4046ae336d955d29",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 68904,
+   "uzunluk": 5856,
+   "yayin_sha256": "d4126bf422fc92ab4452023d5b849d683897e3119c987b824da3c4f70f99fe94",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_09_ates6_256.webp",
+   "kaynak_sha256": "bb8bc754c14cda2a6a92f254229ae62a779ef7153ddaf4ece7d7d22c211feff2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 74760,
+   "uzunluk": 5614,
+   "yayin_sha256": "28d78eac196affe3706f163befa07f15d899adc5b3ea8db3d5585ff1de241dd5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_10_ates7_256.webp",
+   "kaynak_sha256": "d54d717b824a983f0758b81b6e4de4c7173abbae1e852c0177356fe1efc8d883",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 80374,
+   "uzunluk": 5764,
+   "yayin_sha256": "6086c34f98be6724d3aa3b7c6dd608a39c1460ab77fdbed845c9783756d5966d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates8",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_11_ates8_256.webp",
+   "kaynak_sha256": "4060fb77fba0390e1049ed4d2bd9e9f8b80e894dac893d0554c7edd2a8805f8a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 86138,
+   "uzunluk": 5804,
+   "yayin_sha256": "f169802d114b7e97156e41e237e7713d6ccf5363f56ae61a9699c3f92db8d2cf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ates9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_12_ates9_256.webp",
+   "kaynak_sha256": "17d1db887ca39b7ddc8f5fffef1a80d2b78f419f7e4fbc09d8338e8ab773f161",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 91942,
+   "uzunluk": 5502,
+   "yayin_sha256": "6c1f99211a04a7cd8ee826dba43e94abb817d332f297be1470e757f845e30d65",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:boran_um1",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/alaz_um1_256.webp",
+   "kaynak_sha256": "e2cff94361bfe737bab39ec98bd3a62328e4a9590f9a5093138a6a5c5dc9a1f7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 97444,
+   "uzunluk": 5988,
+   "yayin_sha256": "bd2073050e29021d21f882f603633e5d7c5daca98f21b36f4342343a24a99d56",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:boran_um2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/alaz_um2_256.webp",
+   "kaynak_sha256": "d1c67e0e6133656eae00a266c0c7d1cbee98c935599c7ef32539e3cbd198ccca",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 103432,
+   "uzunluk": 5998,
+   "yayin_sha256": "34e06315bd5ebc7dc3404d07edd8e36e9be47428fead00126bbb5f592f15b6cf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:bozan_um1",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/bozan_um1_256.webp",
+   "kaynak_sha256": "ec82e7f96800244948904028bda013dd661fc1995647110e1e0172e348776a4a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 109430,
+   "uzunluk": 5194,
+   "yayin_sha256": "3216bfe2233a6a13eab2814f50796290759c4e11deab848258fbf336e468116d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:bozan_um2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/bozan_um2_256.webp",
+   "kaynak_sha256": "825a7e6e12582318059ec68e48b71793635f8b10094485efb838b101ce67ab96",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 114624,
+   "uzunluk": 4786,
+   "yayin_sha256": "fbea1fdd5e8e95588fd6e7a23da549726c3fbcc85719a98a9f29ee2118a3b4ac",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_21_yildirim5_256.webp",
+   "kaynak_sha256": "72a565f882226f74fb18260cb02b4f56dacbb421dde6a5accdb09abcef122a44",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 119410,
+   "uzunluk": 5702,
+   "yayin_sha256": "b7fb6e351e8729f9d7acecbaa36988e098988dba7d44b11097644f85c0acc240",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_22_yildirim6_256.webp",
+   "kaynak_sha256": "f06124fd39c5a973a7bbaf33e90ee106ebe77663cf662dd5a0a678411d027814",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 125112,
+   "uzunluk": 5472,
+   "yayin_sha256": "d8787f90913f056ec8894b6a2f5f64f9e1479b76a8f55dda9c680a61cc015cfc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_23_yildirim7_256.webp",
+   "kaynak_sha256": "5b3f959e72ac4b9923a0b9f57d79d5d3e1b6638cdcb5ae0e35118037dde556db",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 130584,
+   "uzunluk": 5578,
+   "yayin_sha256": "44316517fe24b54ab16cf67a655c1fdd08d2c65c7882c1998b5e08f19601a298",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_24_yildirim8_256.webp",
+   "kaynak_sha256": "8fa92b0bd6677b22b3ec6619547893c661223f2d9b10bd3653dea31b729e92b2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 136162,
+   "uzunluk": 4166,
+   "yayin_sha256": "692bf68cce7d77d98b5cc12a120cbdd6af95a651ad01242bc4edb97bb9a8972a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_25_yildirim9_256.webp",
+   "kaynak_sha256": "a521b477bb1ab27c22c19d3ded03a6e48119238db597c1c4474f86c7704a933a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 140328,
+   "uzunluk": 4974,
+   "yayin_sha256": "28372b90702afb4c76f386fe37bd6098e75447cbfd79e5d1cf4420acbd97c7d8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz6",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/boran_um1_256.webp",
+   "kaynak_sha256": "a8bdc9f9bc57ad55f98c449b6d27b16571824d3b6d343f1376bdb30e064554f2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 145302,
+   "uzunluk": 4780,
+   "yayin_sha256": "ca336e074f9cd1a4451258c9ffd24cd8be3c3c9d155dc41b9250465775a76e21",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz7",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/boran_um2_256.webp",
+   "kaynak_sha256": "49cbb19df12819acd330e94f0be6f5aee4b15b09ea5e2276a76d19e38bd8bd3f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 150082,
+   "uzunluk": 5246,
+   "yayin_sha256": "1bde85cfcf40515b809d52bc3a8d47cbf3d2d19d96e04f343c48565046026ec3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:buz8",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/m_um1_256.webp",
+   "kaynak_sha256": "1aae3463ec31889777fc17f706c0f11ff4ee7709d0210e4ca50f8be7c73eab9c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 155328,
+   "uzunluk": 6144,
+   "yayin_sha256": "b8b2f010dc9a856a9de5f14ceba4f86ba5759addb7e18eb7164b4875cd6ed4c5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_05_hancer1_256.webp",
+   "kaynak_sha256": "f6d1c2ef7ee3b4e0c31cb6c7cfcda3b48a8382e929792d24ed335e1a3261f294",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 161472,
+   "uzunluk": 2392,
+   "yayin_sha256": "87d4fd962a3ec2fa348713c434aa66f582c5f79fcad3e70758b76bb47cb7ed70",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer10",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_12_hancer8_256.webp",
+   "kaynak_sha256": "07f728c7fd6d2e078258e5564c8340570e6d826e1e282a8224bde479c5918487",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 163864,
+   "uzunluk": 5434,
+   "yayin_sha256": "d6244dceec97341f0a09532a5aa1c9994cf7115a7a8c7bc8d8d363bb99e0f37b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer11",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_13_hancer9_256.webp",
+   "kaynak_sha256": "fc73fe6083564af9bfca2382ba18fab3b4dfb493fda6536c7e29d135ea4743d1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 169298,
+   "uzunluk": 4898,
+   "yayin_sha256": "4dbece390c4e31be0870b1461fb4747e7a96c597fd8b5a47b805a91ff6bb2e43",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer12",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_16_hancer12_256.webp",
+   "kaynak_sha256": "8b8c2f2de79b3ec5ef88ee9500de635961a5e6720371b411c000793bf128e7b2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 174196,
+   "uzunluk": 2926,
+   "yayin_sha256": "159dbea8121707e8425b7634c48a5bca5756f2ca79073305527aa15e9ad07fa5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer13",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/nisanci_um2_256.webp",
+   "kaynak_sha256": "068d61fb1514f0a277c8cbbc3ebdb0c22cc120498f6e6e096e8e92597744125b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 177122,
+   "uzunluk": 4440,
+   "yayin_sha256": "6d6934ba80a4707a316edc6d2aba33eed86e50c4c92232b94cf0ea120c6d9525",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/nisanci_um3_256.webp",
+   "kaynak_sha256": "4028db63cc8dbdb7a67a6b082b41e7f30e0f668957492f39f1f7bf7a0b5a9bb4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 181562,
+   "uzunluk": 4132,
+   "yayin_sha256": "efd29d76536b5f55849e8b36366d9c05c1499a219da94b4d80e203b9eed7b2cb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_07_hancer3_256.webp",
+   "kaynak_sha256": "95f250a7bfcc20f707afb46daa2b54ba83692d1f2740634dd62bbd39ddad5011",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 185694,
+   "uzunluk": 6056,
+   "yayin_sha256": "866cce2bc5381783ed77396a03be588c8ab0b54eb21eb4be17b984bbedea5d5c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_06_hancer2_256.webp",
+   "kaynak_sha256": "767cd193136f89cc36e3874c581d0e5e0e98b779b2b4016438b2c6b348202442",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 191750,
+   "uzunluk": 4164,
+   "yayin_sha256": "8f08eba8e531311633cab779b1f5a7c413cd7de4663b6c4d16ca8b57a8dcd5d0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_09_hancer5_256.webp",
+   "kaynak_sha256": "2cff103bd85d423c58b8bf5bbb9b1bd8736c9d81a167d74e9112bfddbf514538",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 195914,
+   "uzunluk": 3074,
+   "yayin_sha256": "5f754c01068247c8643b6a1c06361a8becb4a9a667229790afebd105a0ab218f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_08_hancer4_256.webp",
+   "kaynak_sha256": "43aaa91b0a9399725197e93d01a804ddd86fdf49d425b5de86c26e188522d502",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 198988,
+   "uzunluk": 6190,
+   "yayin_sha256": "6d4a125f686ae8dd9f41fe2e8b05e28b4a604a1d813a3bd3b6bcbf98016e1a20",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_15_hancer11_256.webp",
+   "kaynak_sha256": "580fd8da262141addfab434b2d94e5e08fc0e0780c95f0925e41eac73061ec39",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 205178,
+   "uzunluk": 6518,
+   "yayin_sha256": "ef6040098803e5e0ffb5b9188873a8cc44203577cf01a52941613e945dc9b74b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer8",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_10_hancer6_256.webp",
+   "kaynak_sha256": "6c7170b5d4b0aaf67e70a91256cc173fe25e81e409d8bf55db56a561d18aafc2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 211696,
+   "uzunluk": 3436,
+   "yayin_sha256": "469b4e56df706848ac79c869bf28a5d2329603e18a4f28648ce2607dc05ef02a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hancer9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_11_hancer7_256.webp",
+   "kaynak_sha256": "58d8ef2c3d5c43f53eac65af0b61024ce73c8a5ce7ee780c8976ce7907878053",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 215132,
+   "uzunluk": 5172,
+   "yayin_sha256": "b822515720c7949b893ed821c3c4f95716be3d091515ada2d8cf25f6add5cc12",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_08_hucum1_256.webp",
+   "kaynak_sha256": "e1a5d939c4f3469df647421e885f82acab85d512860006a4219b4aab54c698bb",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 220304,
+   "uzunluk": 5780,
+   "yayin_sha256": "e9bb3a42d64f90452d754805aa64c94a815d8cd253aa5ee7979f781dbca52ddc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum10",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_20_hucum13_256.webp",
+   "kaynak_sha256": "8dda729978109ed73eb877f0ca18aff5efa44ef65f49d025162bfeebcb82d1d6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 226084,
+   "uzunluk": 5000,
+   "yayin_sha256": "1890ad65b35172dbf7f599e5550291a796f90d9a71b81672eb208e916c65f789",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum11",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_10_hucum3_256.webp",
+   "kaynak_sha256": "c6a63b394f68bc8f4090ecf4802f36ad7ed2cdf869fbf557bcf57a4645b01b23",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 231084,
+   "uzunluk": 5964,
+   "yayin_sha256": "66613435cd5cc3ace02c130b2dcb69783834c39bf2aedad149d31ccb371e957a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum12",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_19_hucum12_256.webp",
+   "kaynak_sha256": "59f94c9f7c9520da4acd0973adcf74c5e75eb1e6715a34a4dff09399b5244445",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 237048,
+   "uzunluk": 5948,
+   "yayin_sha256": "2b24241a1aace5a108553e5f157a6fb0845272695cc81b4de5f4d0de1e002cc5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum13",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/sur_um3_256.webp",
+   "kaynak_sha256": "645662b97cfc250af15f58fe865d1895f52467369111b07f4a466388dc13d446",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 242996,
+   "uzunluk": 5254,
+   "yayin_sha256": "7d997a31d60a6b37b35766590adf43b78326b065dfada10e83aeddcb88bedf9f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_09_hucum2_256.webp",
+   "kaynak_sha256": "e690247cc65d3419add4049cfe879bcefae56c54dbd832405b698134b62ba29b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 248250,
+   "uzunluk": 5344,
+   "yayin_sha256": "d953e0cd7545f7835789dfdbb6b69926b53846e8346d3c1feece1e4abc04ddf6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_07_w_k6_256.webp",
+   "kaynak_sha256": "6295a09fad0ebda834148add9713e459c89de22a7c89c353cf2603a9c730f2d0",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 253594,
+   "uzunluk": 5970,
+   "yayin_sha256": "3c8d8a6982eec4fbab38e5760b5846f82f8dc0a638fbd66351f7bd55ec2a8d35",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_12_hucum5_256.webp",
+   "kaynak_sha256": "5761382f9e7a6e5a715cdc02b7e61b06291c8274e3fd096d419f38a077291c5b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 259564,
+   "uzunluk": 4630,
+   "yayin_sha256": "54107243d20367f604eab491bff4f203c672c605d794106761f8ec628ad06e25",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_13_hucum6_256.webp",
+   "kaynak_sha256": "52bcf5ae901c79f5d3c3dea69e6f2db903385f4f43ee27e7079bdf2b5e5b8b97",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 264194,
+   "uzunluk": 3996,
+   "yayin_sha256": "87a518e737f2e748741f66ebfb2b958b32914366a90ba0ad175ca49ba047fb2a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_37_ofke3_256.webp",
+   "kaynak_sha256": "7ab7fd30a6ead1dcd7a77d3bd77ae568a457d76784b701bc0f28b52673c2bae0",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 268190,
+   "uzunluk": 4632,
+   "yayin_sha256": "598326bee9017a7fb4e0cd6be1b49ae2bcfa47d7e416a6a24a892406063fd070",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:hucum9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_06_w_k5_256.webp",
+   "kaynak_sha256": "66838e08f4d360d0d5d5f35f709841d262a9672f2a1cadda6556dea6d9b095f6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 272822,
+   "uzunluk": 5262,
+   "yayin_sha256": "3a9decf2fe91d59e842428e9da4384b148b914eef0955cbaac1695762c25d0d5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_14_hancer10_256.webp",
+   "kaynak_sha256": "e5d07bbb1b015eb7152ae10a7f5d4ca1e28b888e7be90cea1e74cb49b14ac55c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 278084,
+   "uzunluk": 3090,
+   "yayin_sha256": "5ddcad0ecce91326e8f7bc18fa3d38ab4a1b4edd1e0d1515ee9c62db979f9ccc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_18_yay1_256.webp",
+   "kaynak_sha256": "f137291eed85ad595be633ad2a81e0b5674ede7d52593bfd3fd044f51fcafae2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 281174,
+   "uzunluk": 3704,
+   "yayin_sha256": "8484a5e2d51344704ae03b47fde9132de7cdfa7959cac88e09b61f2ab68b1cb5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_17_hancer13_256.webp",
+   "kaynak_sha256": "238697376ff07eb4909b9a71aa7e83bf5aff5ae5efb9dde91c5c1b769a9f5fba",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 284878,
+   "uzunluk": 5454,
+   "yayin_sha256": "4ca05133da1a5a41821dee9731f68e82863b5e28c51a6e037e20f3ec9c960e35",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_19_yay2_256.webp",
+   "kaynak_sha256": "bfba7b9cb65d3c3e7a290826bd3fbbe4e3742debcca03d5e673c5d783dedb2a8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 290332,
+   "uzunluk": 4026,
+   "yayin_sha256": "749dea75f08db9d68e251fe6a9eed5204329133152907259e8c47b1fa35f9395",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_20_yay3_256.webp",
+   "kaynak_sha256": "9f5b95a4b46481ae17da7d8aef50df3b0c0d6cbec56397078538a447577b6750",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 294358,
+   "uzunluk": 5736,
+   "yayin_sha256": "e423ccbe7a689f9de5fd0fa43c2ed5c4fd5dd94eab33346b8e4eab3ef37d119c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_21_yay4_256.webp",
+   "kaynak_sha256": "a1f6b2b392b6ef0f650c40e17e6b066c34834ce8795df38b49f6e71eb5eeaa3d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 300094,
+   "uzunluk": 4678,
+   "yayin_sha256": "defe3e1db9620447207e3d49bdb2f104ea1ceeb446037de61c389fa34a5f0c47",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_22_yay5_256.webp",
+   "kaynak_sha256": "d3fba4d46ab8018a0125a846ec6068b7a295d4f2998ed30a0ced6c14a369e5d0",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 304772,
+   "uzunluk": 3556,
+   "yayin_sha256": "925063c63ff155dcb222133c022f3f61061b65022a8a26ec959dc63edfa9f090",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz8",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_23_yay6_256.webp",
+   "kaynak_sha256": "cddfeacc7b0bcc3489b21cec3818d4d5b472c55bc450db761e20c33b48f98530",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 308328,
+   "uzunluk": 5456,
+   "yayin_sha256": "e01b334abafaa063343ce4357ff4f7d0ce4202bcacfe32f89d6beaf0586ccfaa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:iz9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_24_yay7_256.webp",
+   "kaynak_sha256": "2ed9825a2d71a578fec17158f94219676e68810e1fbcca4ff366f548d25d1741",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 313784,
+   "uzunluk": 3158,
+   "yayin_sha256": "2a5446212427b65543904b25cfc108e03d345468e739c1c5f6b33675e1f97e57",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_06_kutsama2_256.webp",
+   "kaynak_sha256": "c9c253f5b8508e2f7e00f68d37977a78b54114e616968997169294fc17c210ef",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 316942,
+   "uzunluk": 5770,
+   "yayin_sha256": "45b7030d40817f45451d6ea2be4b0fcb631ccbb4f204cd1f7dafe077571bdc0c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama11",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet10_256.webp",
+   "kaynak_sha256": "50014cb978a645d92e1491ae4c269b76526a8c77d9e4c8b438a3764084f9d9de",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 322712,
+   "uzunluk": 5246,
+   "yayin_sha256": "634762f47466cbe8400a5c0ef4494e0e2fc634b3239849461919365b272e5e7a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama12",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_16_kutsama12_256.webp",
+   "kaynak_sha256": "ccbd6610d4220698470153c67a69761d52feb48a44285bd0b6e2890a75827130",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 327958,
+   "uzunluk": 3684,
+   "yayin_sha256": "f26f4c6e4ced251f183bce8fb5da9c00a91cc0afc9cf901fb255f0bc4ba3389a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama13",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_14_kutsama10_256.webp",
+   "kaynak_sha256": "972362bc5857090b90d202afb7be299347a884319ba460d3b9fb65b90738d124",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 331642,
+   "uzunluk": 7534,
+   "yayin_sha256": "e3fc386da6397aba3f888c0066bfa4da6e7de2a63e9c567f8be5d58006de24f7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama14",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_05_kutsama1_256.webp",
+   "kaynak_sha256": "56a07a2836f604ffb430a2346f79d7ba11289d4144b869bdc6a8f6864af53197",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 339176,
+   "uzunluk": 6776,
+   "yayin_sha256": "e40d8f65d847686595c6b70222fe0d80607fd83e39fe1007a28e1847494a2048",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama16",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/kutsama16_256.webp",
+   "kaynak_sha256": "f20c39e24072df6c6d92f53e0b19cb871bcc75030f60e73fdf4a185dbed833fd",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 345952,
+   "uzunluk": 4676,
+   "yayin_sha256": "07b4e29be2dbb48df3d5db57581a1b9e0a5bb35a4878e66a42c3d5a56efddc55",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama17",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_11_kutsama7_256.webp",
+   "kaynak_sha256": "88c18e09311692d58169b641ee3d6962483ea52e3211b3132a27cdfa5038cf0c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 350628,
+   "uzunluk": 6152,
+   "yayin_sha256": "d9f2c4af50d27597a4b820680e12042cfdf8e481e59ee47931b8db521590c98a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama18",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_12_kutsama8_256.webp",
+   "kaynak_sha256": "5ec17bb2286364bb3d1636b70fc2d6f22f0f7dc4dca981a7232d9a09d4e60ffe",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 356780,
+   "uzunluk": 5122,
+   "yayin_sha256": "ee31c6f6732607f4f91d4ed330401be5edd439e1f3a994555e65ab676c3d6ce2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama19",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet11_256.webp",
+   "kaynak_sha256": "550301c482a898b7b579d08dbe9af574d74e3387852cc9aee0806c4c474f94bf",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 361902,
+   "uzunluk": 6080,
+   "yayin_sha256": "ac4bd07e07dd25254c99c8b1ec249cfd215ec3dc50f1a581d5a22c76e7331cb2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_07_kutsama3_256.webp",
+   "kaynak_sha256": "3c6b4304f701f970da91f5ad231fd7471b293d57ae5013c0df73ed901b27e2f8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 367982,
+   "uzunluk": 6352,
+   "yayin_sha256": "8900afdb4ed74ba6d3ab96dc960919316ddb7c9515afb653a327d6eac2db114b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_08_kutsama4_256.webp",
+   "kaynak_sha256": "f150fce4a73f136f2d180a69754082ec2eed420a916abd1c21abb1771cd5dec6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 374334,
+   "uzunluk": 4638,
+   "yayin_sha256": "4f6a1d2f35ef57a6523c81c64460bd89d2b82bb59b7bf8a9b3b8d647ce7b4281",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_09_kutsama5_256.webp",
+   "kaynak_sha256": "d3ca53aef70d144e86ab66d1a64a3915dd6f6f23d5efa56a7451034380af3790",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 378972,
+   "uzunluk": 6196,
+   "yayin_sha256": "c974bd08fca8166b269b61668cf54bdd2779d73072366b73b9a0d2720aa6f415",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:kutsama9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_13_kutsama9_256.webp",
+   "kaynak_sha256": "5aa3af30ef3dc3cde27a68f9299a6955fe0836cff24141644975adf2d9555316",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 385168,
+   "uzunluk": 4762,
+   "yayin_sha256": "be75844ec1235749048e825e1df1846deffdc31b90f04db060f8459e123aaa9d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet1",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/kutsama19_256.webp",
+   "kaynak_sha256": "f28fcd826d7e5bf2a8766b44550c10ff41651097c97e14525096bb0deed46101",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 389930,
+   "uzunluk": 4926,
+   "yayin_sha256": "98da4bf3780fa8f93be8b3ad94231172229c715e39735ea34f41106f824c6e9b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet10",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_26_p_m_m1_256.webp",
+   "kaynak_sha256": "d5d067ea4c5fbfb740d225cb906416705a737e9cacbbe9a3f8b4d5b0394436ef",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 394856,
+   "uzunluk": 5292,
+   "yayin_sha256": "e29fcdc2a3597be1683cbb314377f57beb7b2e56de884b37af0ac0870e5f45c6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet11",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/kutsama17_256.webp",
+   "kaynak_sha256": "60669e25cf6e335b98cc918a9be6c00d056d223dfefcad9a432e884a58b58c57",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 400148,
+   "uzunluk": 5676,
+   "yayin_sha256": "f6a9d31408eca287c4faf0879f7bbe284be6d262f528a33d1c51f9cc22341d28",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet13",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/kutsama18_256.webp",
+   "kaynak_sha256": "4a736339e1035691ef7dfa3ef9e5d18008c6805e693df592f988893896d19056",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 405824,
+   "uzunluk": 5642,
+   "yayin_sha256": "06ec590eab8c0fe9401387a58e83ff58dcd43f6d9982c42a684de6222ae881e6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet14",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet1_256.webp",
+   "kaynak_sha256": "6d4bb334f6a318d0c8bdcdd999b35689d6130ec8a9705e6ab3d0fd5af902b0d5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 411466,
+   "uzunluk": 5646,
+   "yayin_sha256": "c99103fb3ca40ef1db24200d4ca3586bae7a1d12c933d21674b0d7f44662b2ed",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/otaci_um1_256.webp",
+   "kaynak_sha256": "d13ce3728af0dff6aebefb0f1cc52396bddf0ceeb9e2cf85e0f9fef083420b89",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 417112,
+   "uzunluk": 5838,
+   "yayin_sha256": "61c86f73f532338e6090d36deeb77c3668f14bdffcf4e3425e874809e6679065",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet3",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/otaci_um2_256.webp",
+   "kaynak_sha256": "c4d94a5b57c7c513b02dc1a49a74d41e417b81a29b6075ac1997fe31ad77b47b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 422950,
+   "uzunluk": 5470,
+   "yayin_sha256": "3c11bbe8137f0ba75b40f6a77717a9567a4c34041230b07cc567cd5025668ee0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet4",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet4_256.webp",
+   "kaynak_sha256": "c60647eda89755fa781424927f8ef71781ff60d8400386ad011ed8430f1bd08c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 428420,
+   "uzunluk": 5548,
+   "yayin_sha256": "9713921693fff23add9318ac55b95d516f96dc07963131a4fb6071d93af862ba",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet5",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet5_256.webp",
+   "kaynak_sha256": "2c23fa6178dc6dd7f977c5a86aa14fd0992f3f58304408e014795c78c93871b4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 433968,
+   "uzunluk": 5770,
+   "yayin_sha256": "395eda219948d91ad14d9f3adf7c3568aac1d4145dcc13154fd9d8a1cbc0f44e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet6",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet6_256.webp",
+   "kaynak_sha256": "126b3913899eacd44b96717a09b3cd71cedc0d4c024ac0d0f3873c734b9f756f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 439738,
+   "uzunluk": 5240,
+   "yayin_sha256": "38d24c03d4089f6608b0a2ff342eb8ed9b7fcb487f6778d7ee1ca5790ad1e104",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet7",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/kutsama14_256.webp",
+   "kaynak_sha256": "df9d7f9e24bc974c4ca0d0e0d41b7edb0c1980c58d7083a34d92984d9648b870",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 444978,
+   "uzunluk": 5958,
+   "yayin_sha256": "5f59e2ff63c9e52a29ff11e2f03306e28503ed32f9501336734d3cd05b0515c0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:lanet8",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/kutsama15_256.webp",
+   "kaynak_sha256": "97144a5c795a66bc78e5910715e743f5b21e491069308a609289130029d45656",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 450936,
+   "uzunluk": 3278,
+   "yayin_sha256": "011976e4bbd0d1db51c2c6fcc7ba223d788c887454ece57096be8a661d45c193",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:m_basic",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_01_m_basic_256.webp",
+   "kaynak_sha256": "fd6d8b1e29ccdde5851803dbc9721e71d071e5f1bb1c1f5e6aeec33f7daa67e3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 454214,
+   "uzunluk": 6190,
+   "yayin_sha256": "5a5d933e810c013aa0f21494b62e147972f75aea416da38a3a8e63bc9e14821a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:m_k1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_02_m_k1_256.webp",
+   "kaynak_sha256": "c9107a0ade659bb90c935781e542b23afe7f5e073faf72071873b80abd68f809",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 460404,
+   "uzunluk": 5038,
+   "yayin_sha256": "83e5832448271be893e55cba0c13959406206f58a690838c8819bc26744686c2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:m_k2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_03_m_k2_256.webp",
+   "kaynak_sha256": "7c5d9f30d0d595ddf49d8a8aad094b60e2592e19beb0319d49685e6d542308a8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 465442,
+   "uzunluk": 5102,
+   "yayin_sha256": "e9487a87c2c069dd9a24724fd5f9bc39b29abef4d77371189532d666f219eece",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:m_um1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_19_yildirim3_256.webp",
+   "kaynak_sha256": "125a133244e157df7df98a1ac5948752b3c2016cf99951d38e8af756959f720d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 470544,
+   "uzunluk": 4930,
+   "yayin_sha256": "9ad68330506a1bca78d6435b6165dd4a3e682f3755d4867c5b75f8a1a687f32d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:nisanci_um1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_39_iz9_256.webp",
+   "kaynak_sha256": "909cf2cc987ebdee5051692741d10bc3097f975bf4fcf592956b2f897c50bd32",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 475474,
+   "uzunluk": 6026,
+   "yayin_sha256": "f33d157bb30c44e25fb0cf407677f20ee8680e08b6eb2dd277ca5d1da234fdd1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:nisanci_um2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/agu_um1_256.webp",
+   "kaynak_sha256": "587f89d0823744838749401aa686ebe005393700eaa43ee519baecb2bc9c9bd5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 481500,
+   "uzunluk": 5752,
+   "yayin_sha256": "6b8b55f55cc4ee36581d1b4427e0ce3fd5ab4e026229bdcc05090009235c8002",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:nisanci_um3",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/agu_um2_256.webp",
+   "kaynak_sha256": "e396ae1ce7fe702d6a7c329ba7e74dfe5cbc01bec91dfc9dbec6a09c232bd1fc",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 487252,
+   "uzunluk": 5142,
+   "yayin_sha256": "a8df8d038025a8fc12b7b906f1a9ea96cc329edf1da44345c0bf27a8bfcd7d47",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ofke1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_35_ofke1_256.webp",
+   "kaynak_sha256": "bfc332f9211d5bb19bd09bd3dc41b9caef87512bd3714aaedc818a46aef1d9b3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 492394,
+   "uzunluk": 5888,
+   "yayin_sha256": "e700b07f3a330859f224d60374060393428a550076ee7e11ac53b9a6a27f7946",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ofke2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_36_ofke2_256.webp",
+   "kaynak_sha256": "bb48ca1375fff515cf810b5fcba5054795c0ab055968c1621fa378da2120bd34",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 498282,
+   "uzunluk": 5538,
+   "yayin_sha256": "73406ae6ec33db90818dcb6199b51d95bcaa68935432ede3d23a03f40cc6c11b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ofke4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_38_ofke4_256.webp",
+   "kaynak_sha256": "a494e621e8b54aae3b4b4aaaefb636574529cc7c1f75fd6d9a484e5998a8d5ae",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 503820,
+   "uzunluk": 6412,
+   "yayin_sha256": "e68e8673a49ca049991f83231727fa7761af4b268741dca78696eb62b6c9084b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:ofke6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_40_ofke6_256.webp",
+   "kaynak_sha256": "3070a4aa5089e1c2c3cd8a66a1ca945a627e1e69e621e407d0d8b92315b0a183",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 510232,
+   "uzunluk": 5600,
+   "yayin_sha256": "45f90a4713d9a4355c6d5303921ac3b2b1715a832d95a8816fe7aff59c92400b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:otaci_um1",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/lanet16_256.webp",
+   "kaynak_sha256": "1efca8cef0dad101df3ff5329807e018f1264439aa5261e811c26f345b461aad",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 515832,
+   "uzunluk": 5956,
+   "yayin_sha256": "fad7aa9f2964fce900cf7a7f899c223fe47bc840c573c4b8de1376f43e30a59f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:otaci_um2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_21_sifa4_256.webp",
+   "kaynak_sha256": "3ad11e02f9b71ebedabfddf08437de917620ce0d4aad4b619be30d224ec9cb89",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 521788,
+   "uzunluk": 4894,
+   "yayin_sha256": "38a519c85cd0a446ecdbc419c51d0469cb82ab195013a497545a0e2d1e89508f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:p_basic",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_01_p_basic_256.webp",
+   "kaynak_sha256": "ced9f5a011890825273661813bb62665ca87c5662b7f9a39328928c356442183",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 526682,
+   "uzunluk": 4800,
+   "yayin_sha256": "037dd1f81cf653d324f751f5ca5aeb4fc14a528e523d51c7200c0b6fbde93e03",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:p_k1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_02_p_k1_256.webp",
+   "kaynak_sha256": "e57c13679f5acadd22c6b37d4d971040275794c5b2f54a603c7a29c9809962bf",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 531482,
+   "uzunluk": 6356,
+   "yayin_sha256": "7f379478f6b3936d73eef9712aff5e900c19b40aa5cd993ad5e52f370b11f633",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:p_k2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_03_p_k2_256.webp",
+   "kaynak_sha256": "4ce183e4fe35c8cae7329a62dd372e5279b3b1779add0f1d19e19340079191f8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 537838,
+   "uzunluk": 6010,
+   "yayin_sha256": "628f3467ad265daa8fd45f968a188343b34d74ec1c27b4ba08f033c0280b2f79",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:p_k3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_04_p_k3_256.webp",
+   "kaynak_sha256": "99bc15ed417c5a5eae142cf75aea74f18a1e4601eddbd5c5bc46d5e13cfac6c8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 543848,
+   "uzunluk": 7014,
+   "yayin_sha256": "913888f17085e75e49f86ed13374e3a2581c34c04d3b0557f4f98ebd39137b25",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:p_um1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_15_kutsama11_256.webp",
+   "kaynak_sha256": "2bf2e5aea7231480d2df39d133304e2cb7d34118cd93afa9a55793b019b44c36",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 550862,
+   "uzunluk": 6498,
+   "yayin_sha256": "bad0cc40afc9abea5119c00288c4621824395e4fc0b434de331512a18e43ad37",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:r_basic",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_01_r_basic_256.webp",
+   "kaynak_sha256": "de7f314a4daff22304aa68bf7a7b0d977cdee92fef40d596fc5d0ee65a4b2674",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 557360,
+   "uzunluk": 3472,
+   "yayin_sha256": "b5cf7b2722b2f86cbdaae36a0a70f8058666912c7acfdb1c3f5e6bcce96db9f1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:r_k1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_03_r_k2_256.webp",
+   "kaynak_sha256": "8bb4ab9d64c7a83e46a265382539107acf95f3aa849e3cef10ebdb02cbd4a1a5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 560832,
+   "uzunluk": 4848,
+   "yayin_sha256": "a112f97cdc31efa7a6f3deb5efcdf284e3282836775c6a594dff753082ef1d29",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:r_k2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_02_r_k1_256.webp",
+   "kaynak_sha256": "82c6ede24d65920767688459cb9170fdc2a98b42b7d8c1cee735d2f1e59310df",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 565680,
+   "uzunluk": 4470,
+   "yayin_sha256": "8fb8f93ac1fcc541b253987681ffeb840a9b28c93b3aae74d3a069b6fed28c5c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:r_k3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_04_r_k3_256.webp",
+   "kaynak_sha256": "5a2fba528070fcfed63e9ef565a153d2753ea959a266f9f79b0789f52fe45e03",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 570150,
+   "uzunluk": 4180,
+   "yayin_sha256": "991c352249ad31e01b222e2756f6387978ccea0fb6c4bb632d3ea7aea797ec57",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_18_sifa1_256.webp",
+   "kaynak_sha256": "af5c90a7dfaaefe3621674e1338e143b0b0cdfd058c7a9e2e3e16335daae7c4f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 574330,
+   "uzunluk": 3770,
+   "yayin_sha256": "ecd271865db5a4e2f363b9923355a22193445e9d43f65619d687ce979d4250e4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_19_sifa2_256.webp",
+   "kaynak_sha256": "f9831a60cb8510719d942a09874474b62ae5e8816c838ce4c47a6319667a0f34",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 578100,
+   "uzunluk": 5000,
+   "yayin_sha256": "41cc918394b7df93f3385946da6722a8dc70a8028cf7e9a003ad642ca071e826",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_20_sifa3_256.webp",
+   "kaynak_sha256": "e079d2d6d1b114de55f1a1fb2e29ee4ef828ae269259c1854605447eb09f2789",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 583100,
+   "uzunluk": 4784,
+   "yayin_sha256": "d725fb26ee923cb3fc14324a2fa06d3ca89fe1950cb0ef36babd30fd07d0469f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_17_kutsama13_256.webp",
+   "kaynak_sha256": "435ec2f74c7a135bb1227bd31fc35a7fa98c9e3dde47d0cea0fe8960bebadaa9",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 587884,
+   "uzunluk": 3980,
+   "yayin_sha256": "c2d21f465e84d1085ac0dbd8e523a605db266fa7f4ac831e13e0fa1c8186b8b1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_22_sifa5_256.webp",
+   "kaynak_sha256": "347f44e821ef92873dbda022396336ddc61f7e9b89074bcb6d6a605c7855cde3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 591864,
+   "uzunluk": 4860,
+   "yayin_sha256": "1f6e6f2ca4288cbcb5d5fe9e8a3593a34453d682fbf865f7c48e8530c526036f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_23_sifa6_256.webp",
+   "kaynak_sha256": "0548adfaaae36401008a49e453214c36817d2a31ea446058fd8c41644b2ca5f9",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 596724,
+   "uzunluk": 4450,
+   "yayin_sha256": "8c895d76ba3ebdb60f089d081942e4fbeebc242388d54c977d8b8b45f2320747",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sifa7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_priest/skill_priest_24_sifa7_256.webp",
+   "kaynak_sha256": "729ca5b09772dbca0474fd2bf3f8891b3fef2ae7df884ff55516ce230fad38fe",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 601174,
+   "uzunluk": 5358,
+   "yayin_sha256": "d8f443e740caf6709c9b75be4a5036e7e60717a4d650e9f3148ee56b2d944b89",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_22_siper1_256.webp",
+   "kaynak_sha256": "aec6e50bbffad5c7ce696d34524dfd2aa02f8962522f0393e54e1aeccd8d4a6b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 606532,
+   "uzunluk": 5352,
+   "yayin_sha256": "952f7b8b9372e6c4b110bc588fe17620fedd8a0bb8d6342ff740aea3c7f23683",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_27_siper6_256.webp",
+   "kaynak_sha256": "42a24cd93255753b4db21c1d9ae250484ac501623fa16aad28b4acdbc361cb83",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 611884,
+   "uzunluk": 5954,
+   "yayin_sha256": "dbb30d680839966439d7c9f727e739f27f2ca18e257385f13a8b60d51947640e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_30_siper9_256.webp",
+   "kaynak_sha256": "be936002160cfe981a9353f248bd977a168f3aa54c9f506f70995288736a1769",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 617838,
+   "uzunluk": 5816,
+   "yayin_sha256": "3a4b03ee1811381aff50c90ca354134c6b7529c9699c0d3ce8fdb68d758792c3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_25_siper4_256.webp",
+   "kaynak_sha256": "fca31fe97b6709e08879b616e8b15d047b07b6a94db6b6f56898efe5091f7a15",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 623654,
+   "uzunluk": 6938,
+   "yayin_sha256": "68dc91c31c578cf3cf4a475d29097286f97a61eca621ac84b4e1d573febcd9a2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_29_siper8_256.webp",
+   "kaynak_sha256": "138aa62c8542cb2d378b23b747caef6b6c90b5e3b3b0ad1ce456e90d22112031",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 630592,
+   "uzunluk": 6352,
+   "yayin_sha256": "a48d777cc5d9589e98e0287bbb61757b9a1704931d84912835afd3cf0a452de9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_26_siper5_256.webp",
+   "kaynak_sha256": "c3952109bb25d45f685706ad26b5001864d30001591581d4b9417e04bd5d7841",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 636944,
+   "uzunluk": 5610,
+   "yayin_sha256": "7eb7bae459197b43b91e07c8ef34d5a394075af2f7ba0cf129cc8f0619a33fc5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:siper7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_28_siper7_256.webp",
+   "kaynak_sha256": "5bd9327c3a7255fa6892a247b7f8cd92b4c2775ad20e94a23028803f0d3599b9",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 642554,
+   "uzunluk": 6190,
+   "yayin_sha256": "b171f1a877cb5907172ccaa200d8a001f4af389647c54544218bda333c21406c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sur_um1",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/sur_um1_256.webp",
+   "kaynak_sha256": "8c54d695bf071000f87bc743d46fc1467e70062a0453bd8b2ca8123da62e2b1c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 648744,
+   "uzunluk": 6248,
+   "yayin_sha256": "3f1b3cc6bee41c5c7dfba5fd899f8fcdd2a17b3948bddc82d2f50c70796b7e61",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sur_um2",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/yaran_um1_256.webp",
+   "kaynak_sha256": "303c06b53bc71b95497594000ee0ed7ed7a0e35e44607f9014d915490de48787",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 654992,
+   "uzunluk": 5242,
+   "yayin_sha256": "cb526a5ef77b5ddb77c073330408e86097be53df04d486275a857030d3fcb22a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:sur_um3",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/sur_um2_256.webp",
+   "kaynak_sha256": "932c8e3ccf1ad4b460a64338f910738ae717e2770b28bb59847356fd7fbc47fb",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 660234,
+   "uzunluk": 5294,
+   "yayin_sha256": "9687e506cbbadf6879de2de5eaa9409929e72c5a8688db367b3c1056574debd9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_basic",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_01_w_basic_256.webp",
+   "kaynak_sha256": "06c0ecf3f5463dbc093cf0296e44289067a82ec3bb597908c9508a7be256a217",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 665528,
+   "uzunluk": 4406,
+   "yayin_sha256": "140212a09c84143ab82f5397eafe7b0a4c9dcd341c4e776da3a65fc747754131",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_k1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_02_w_k1_256.webp",
+   "kaynak_sha256": "5d40e86858d8117cc06a70832a6136aa0cb719840f160991aff050cfdd784d54",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 669934,
+   "uzunluk": 7230,
+   "yayin_sha256": "964bbfbf03f6f5a740d03724547a739224bcb53726e457aa9cf39bdaf1c8a1cf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_k2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_17_hucum10_256.webp",
+   "kaynak_sha256": "7d75893eefd00a6e95215a915288b360ccb053caa13111fb83dbe8317e4f6d36",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 677164,
+   "uzunluk": 5740,
+   "yayin_sha256": "59b6a98af7d27441576cbd713d2b590657bdace63d414515f13a56bc7cefd06b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_k3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_03_w_k2_256.webp",
+   "kaynak_sha256": "365e6606e477428693f02fb76c8597fc0d6ed7599827eed2edcf28c559f34819",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 682904,
+   "uzunluk": 5442,
+   "yayin_sha256": "514ce6a7d8c1dbe28cf380ee6499c33b27399d398dfa7567ba8d324a59eadae2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_k4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_05_w_k4_256.webp",
+   "kaynak_sha256": "24889351b6b72eb566fae0c272684cafdcf73d83c14ab6553d0ba6029e8b83ce",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 688346,
+   "uzunluk": 5244,
+   "yayin_sha256": "47ec2062883e35602c7b6985aeacaf16c56ac9043457bcb151f4a8dff596305b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_k5",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeniden_eslenen_42_sinif_ve_usta/yaran_um2_256.webp",
+   "kaynak_sha256": "558680de0c8350cc43fbb02c640d048484a614111123bf821a591fa20313291b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 693590,
+   "uzunluk": 5664,
+   "yayin_sha256": "ec98e44ef1ec2d5cdbaa86870269d0891bd69f3459eaf0937a5b79ce5e46bf96",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:w_k6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_14_hucum7_256.webp",
+   "kaynak_sha256": "28ce359a010dddde9d2dc51999baedc0d4d71486db42c96a8d25316e30527664",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 699254,
+   "uzunluk": 5252,
+   "yayin_sha256": "ca954db35065feedcaa8706862679927f038cbb54f9a6e8a0711658ae83b0835",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_aim",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_aim_256.webp",
+   "kaynak_sha256": "4d3515d89330d08e1da2eb6e6dad9ac3cf8a90dc323d19379cda308eb2b3eb93",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 704506,
+   "uzunluk": 5466,
+   "yayin_sha256": "aeb4163f76dbe114a97398097f1aa9533443a32b37b06d4b3fc2931f72379798",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_bigheal",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_bigheal_256.webp",
+   "kaynak_sha256": "adb400ea92f0c76d113c67dd0e432acfed15ca3486216453b13ab5eaa7b6600a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 709972,
+   "uzunluk": 5096,
+   "yayin_sha256": "b2f86e1d9ab57756952c8c76ed262105d30c02f8e7f25a133e992dacd91bff00",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_blizzard",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_blizzard_256.webp",
+   "kaynak_sha256": "97017c8edfd7acb007a1b1b301c38da5f5cc8bd8c919200dd43de1b7a26e39f0",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 715068,
+   "uzunluk": 6256,
+   "yayin_sha256": "8d2accb334e15ac557e959eb0f1300ab9d10f16df7e94206684f5df47aabf470",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_bolt",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_bolt_256.webp",
+   "kaynak_sha256": "6d696f6418bd480297474a7139767d2a224b525672b116087ae4875f35f47198",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 721324,
+   "uzunluk": 5306,
+   "yayin_sha256": "1737ff7b512ad0d94ac0245f9ed9c9dee0bbfc3acb8406f8df73507160c806b1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_cleave",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_cleave_256.webp",
+   "kaynak_sha256": "ddd80efb0805e8d4974994ef964e6354be3aa24b48a52ea898833115dbfb0fe3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 726630,
+   "uzunluk": 5100,
+   "yayin_sha256": "6df4fa065d3699b9cdf7602c12cedde1741e6688baa32386f33933926d9ea17f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_crush",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_crush_256.webp",
+   "kaynak_sha256": "af09cb5af1041aceb9bdf98b2da9121b00ce54af7e18c415d6df76f44da79dfb",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 731730,
+   "uzunluk": 6568,
+   "yayin_sha256": "479811fb292ab33422e4b309b676cc09b148ba90dcb5493688be8f3cee19f0c5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_curse",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_curse_256.webp",
+   "kaynak_sha256": "d84b205ff423aa025c25e4eb9b98384d97af947ad16de82d1759c217caaef7f1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 738298,
+   "uzunluk": 6196,
+   "yayin_sha256": "9d793e702e270c481d23827a793ae7f28ce3ce11ea00081d608d983781db2a07",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_drain",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_drain_256.webp",
+   "kaynak_sha256": "3691415952bb4943dea5b5f40ad2c6b1c3cae6bc470a262534c0ce789637146b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 744494,
+   "uzunluk": 5122,
+   "yayin_sha256": "24b66a59692fce7be8404e9a36d792151982764f3ded5833f5323fee06f8f9a3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_execute",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_execute_256.webp",
+   "kaynak_sha256": "126fa572dc36041d160e739b441e521ddbcef7e15d96a562ae210e22462fa724",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 749616,
+   "uzunluk": 4414,
+   "yayin_sha256": "a8a256bc3b2cb924d209969156d98e3ec33e4ccf5875e228c43ab43070937bd6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_fire",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_fire_256.webp",
+   "kaynak_sha256": "f9cc38bd3e52949dadd356ff56e23a5042c3bd99ca34965ee77a7e5c80000a63",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 754030,
+   "uzunluk": 5728,
+   "yayin_sha256": "4ae7cae6bb02c61608c548f148068d2f6c8cb632be5a859fe29a76fb57699f09",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_firestorm",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_firestorm_256.webp",
+   "kaynak_sha256": "177951a61c4ef623c8000a21a93acbc4f5335079c22ddd0b9b370004991bb6ed",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 759758,
+   "uzunluk": 5274,
+   "yayin_sha256": "0fb36f5a1abf34493e8f2fdab1bf3e80ba3055bcaf29fa1c086402a1d79a9306",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_freeze",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_freeze_256.webp",
+   "kaynak_sha256": "818453d79fb99ff30509ff9050b33427dbcfef7225d6614b107a12a588dedec7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 765032,
+   "uzunluk": 6226,
+   "yayin_sha256": "d3d1e334ec09c5148459f7e8dcefe8b283aad6ab413569fe5b52d6744fe20a32",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_frost",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_frost_256.webp",
+   "kaynak_sha256": "3168b6989f51aebe4e87a034791308c60c676bf54217c8ef6727b693a8a660f7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 771258,
+   "uzunluk": 5416,
+   "yayin_sha256": "cb6d0aea8da3708c42ae3d13e257838ec5536287fd003cd243c2225f799caad3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_guard",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_guard_256.webp",
+   "kaynak_sha256": "2f1077e37b486c7f652977e3a6413c5c6754938b377cb5ce5bd2d320fd986f18",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 776674,
+   "uzunluk": 6246,
+   "yayin_sha256": "cb86505db712b8752622729f9b1f0d66412ff65bdefa179fa917daa316881b2b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_hex",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_hex_256.webp",
+   "kaynak_sha256": "499a847d3bb4bea1bbdee0d25c725d122b4dc5ed450e179608152c184cb21703",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 782920,
+   "uzunluk": 5658,
+   "yayin_sha256": "4ffd742158799eaab2a0376de8fd0d33ed4f13e10e4a5e70bdaa652449c76871",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_hit",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_hit_256.webp",
+   "kaynak_sha256": "3dd2769bf0a5a3886d9008b3841dee571fcf218c4c9e6aca754f560dfe0fc3ea",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 788578,
+   "uzunluk": 4494,
+   "yayin_sha256": "d80d6f098e7655a14f25e7b8e1f96a53d0738b58c14553663998bd7a26aa3797",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_howl",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_howl_256.webp",
+   "kaynak_sha256": "4368037c530b75f5d04966701d80d548e9415230be460cc41607dd1f5ddd9f8d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 793072,
+   "uzunluk": 4300,
+   "yayin_sha256": "9fa1e2619910ec3a25083a6dbe3323b9331b79b19d958742ea0d29ff649f605e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_lavanova",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_lavanova_256.webp",
+   "kaynak_sha256": "36aab7bbf328d8ba71602bf748ca0599f5c58f010891b12e1cd1a72b915e952d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 797372,
+   "uzunluk": 6018,
+   "yayin_sha256": "3803ef5c90a22b4c87c0277d839abea87e6997463b18973a89fc7188c424e16a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_mark",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_mark_256.webp",
+   "kaynak_sha256": "408a4af0702f8500031d544bdf41d68c308b53a1fd1932046e9f42b8aea1b19f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 803390,
+   "uzunluk": 4472,
+   "yayin_sha256": "c083371c577816e4c8e9ffb8def3a2649413cae0cd2fee18d9cbd24b63b082d3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_mend",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_mend_256.webp",
+   "kaynak_sha256": "40a3889ac77063151a16cc5fd19c2a62f3403cfa81b3ad4831ad116600319c0e",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 807862,
+   "uzunluk": 5636,
+   "yayin_sha256": "bb7aeaab2530a8ea0f958a32f73954a0c2693b466948b5439e7235cbe6eab43d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_mire",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_mire_256.webp",
+   "kaynak_sha256": "44fe409039efa0354f66e81310c49168c31197886eefb8efb3d277a84816ddb1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 813498,
+   "uzunluk": 5810,
+   "yayin_sha256": "d3fffe4b6cd3936e3172178ee9813bc662196d2da4569f5e46eb1083b45b4b30",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_quake",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_quake_256.webp",
+   "kaynak_sha256": "064c0ba85a134ed721af042dcb5fb65b57138474324e2d18058e54b67d634a77",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 819308,
+   "uzunluk": 6040,
+   "yayin_sha256": "f97028f7f20612723750e3058c8dff9fe87220e45e3692fbcf7fb4d65499436e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_rage",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_rage_256.webp",
+   "kaynak_sha256": "e73d552b379b5d0b3dcf43b21f66d71ece167baeacbb57857fb608f956acd321",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 825348,
+   "uzunluk": 5688,
+   "yayin_sha256": "38b0129d7c4908e5d28ac17f834d2e1e459670cde8d8cda7022bf67ed4e5dd76",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_roar",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_roar_256.webp",
+   "kaynak_sha256": "949c54dc2c4c2f417fc61304b8942c93e8cd5c50b4f52aa4b408c8588db71bb3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 831036,
+   "uzunluk": 6214,
+   "yayin_sha256": "03fe354a603f15003cb70cd3ed094f6b8c3c5d0a79c76c1b052b9c4c055085b4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_shot",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_shot_256.webp",
+   "kaynak_sha256": "706173eeedbf10f2a3c66d9290f4ff5b6bc08ceda8fb58e71eb6dc26c06765d3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 837250,
+   "uzunluk": 3930,
+   "yayin_sha256": "2c4bc5dbd9b512141452f29401f0465bb53c7276a707398a95cb2454af266fe8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_smash",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_smash_256.webp",
+   "kaynak_sha256": "9ee8dea3162ab76c0722746bb964a0445bd371cced92e28e8aa36f9b18b90e9a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 841180,
+   "uzunluk": 6086,
+   "yayin_sha256": "76bb85b2429789891f57292b9fe00027216df093ee7a3be507a4b3ef1832fc98",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_stab",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_stab_256.webp",
+   "kaynak_sha256": "36016246648c582c104f46a5d55edf8a6e01bac654cf6af58e35ae79fcb80e02",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 847266,
+   "uzunluk": 5024,
+   "yayin_sha256": "992c36ade97be555a54ba5d40802f78ba7df572d9d04465afffc3f97170f62b6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_volley",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_volley_256.webp",
+   "kaynak_sha256": "25e409253c51062d355763c3125e8497112321648cca24f0ca8d4aba2750bf59",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 852290,
+   "uzunluk": 4744,
+   "yayin_sha256": "fe40fa6cc6dc3bdd045f546139c534ea9860760abd35e8a828e334312f2ab6ba",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:x_ward",
+   "kaynak": "KAPANIS/01_YETENEK_IKONLARI_71_EKSİK_VE_ESLEME/yeni_29_yaratik_yetenegi_x/x_ward_256.webp",
+   "kaynak_sha256": "dc67a33272290a83a4f21f75db8db63ebca4f41d405a735d817868841fc82830",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 857034,
+   "uzunluk": 4236,
+   "yayin_sha256": "3f15d213ba9039015e6b3bb234c1167a868269568986e855d9bee718ec7c79c2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yaran_um1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_18_hucum11_256.webp",
+   "kaynak_sha256": "e8100d1a2c3c3d0ae0d44d5b476c05bbd66ebc148c38973858fe763a7031af63",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 861270,
+   "uzunluk": 4524,
+   "yayin_sha256": "78a1017a421f22009e3298ee6f2351d64fff1326b6447a4f297ab6ee1b00448c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yaran_um2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_39_ofke5_256.webp",
+   "kaynak_sha256": "c4e02d60c2a7e5fab1fe117f06975f6ced9bdd66840c94b2402941a7aab0333b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 865794,
+   "uzunluk": 5502,
+   "yayin_sha256": "d8a809cf7e255b02b01cd9f4c26e2c0ba130e9db32dfc3ae0160fdf059e8feab",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yaran_um3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_warrior/skill_warrior_16_hucum9_256.webp",
+   "kaynak_sha256": "68f7b099cde3cdc8e948eaa69bb7b4f406462846cbec7f09222bd81141e789bf",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 871296,
+   "uzunluk": 4074,
+   "yayin_sha256": "6658378473ec8691e3fe158f8b06149e538693ff397c0c7c989ce794e29a36dc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_26_yay9_256.webp",
+   "kaynak_sha256": "e00c58c0d83eaa1badb238e1fb042ec267ad1f62676cc7d8ab27711c0ae68707",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 875370,
+   "uzunluk": 3698,
+   "yayin_sha256": "5857cd20c00ea8f1d25aae27518a7a649238eae2be4c47f054e0282db2b0720b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay10",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_35_iz5_256.webp",
+   "kaynak_sha256": "0ecf6f7e9a0cd99106adcebe89df2f77a8dbeb5a60cc6b7ef7ae62266cb088cf",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 879068,
+   "uzunluk": 6422,
+   "yayin_sha256": "775d83d17fa811ee050395ed913defee5022f82edd4efc5d67014151a6e277a4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay11",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_36_iz6_256.webp",
+   "kaynak_sha256": "c6b11dafc4d04159a8baf0c7a1b40962d99631520099c20f70038d8bea36e251",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 885490,
+   "uzunluk": 5370,
+   "yayin_sha256": "54f9f7f1a377f961d35892ea88e6c68214564dca1bd8d815cf81c643e8886bf3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay12",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_37_iz7_256.webp",
+   "kaynak_sha256": "081b88c242bc525ccda8cde7a1a425129729d5618b0af90ce566d448a01d2307",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 890860,
+   "uzunluk": 4396,
+   "yayin_sha256": "3652f847509266c2b51636b2ea080a5f3c02d56fb49496089a6d5935171e9ca9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay13",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_38_iz8_256.webp",
+   "kaynak_sha256": "d25365a6e6d2731efa2cebffe835277cedbcc56251555c5a594745b64202557b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 895256,
+   "uzunluk": 3158,
+   "yayin_sha256": "902986ab5c9379d7e49469b447ac8514841ab9220c9df5a227b52fddd0017515",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_27_yay10_256.webp",
+   "kaynak_sha256": "f66426e4dcb18bef72c7653503ad32c62a41e846135b803c1d7a0b10fd918701",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 898414,
+   "uzunluk": 4288,
+   "yayin_sha256": "9f0c8eafd140d73d6481a4373dc0c7d1038b7054cb10ddb4f0dfbd89b358bc9a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_28_yay11_256.webp",
+   "kaynak_sha256": "d8b7259056a9f09dc57d645abd9f88d42cbc2eccb23cd7166f604d2a69ef8b7a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 902702,
+   "uzunluk": 4462,
+   "yayin_sha256": "aa2119bb735ee732b0cf8c74c2c3edfe1104680728fa82c6392cb8d5cc2937f9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_29_yay12_256.webp",
+   "kaynak_sha256": "fed1b8d6c6047c7f7a92814775ae387b985748b3ba98d779c56897fbec67c564",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 907164,
+   "uzunluk": 3854,
+   "yayin_sha256": "0f4a7314e5c9f3c328c3acafa7e66af687042d91b18c61c0820cf007d2ef75e4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_30_yay13_256.webp",
+   "kaynak_sha256": "8a3f8d8dfb2cb3eb5accb57f1490bd2d568985ae3a896083b2d71c74c83c19ed",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 911018,
+   "uzunluk": 5098,
+   "yayin_sha256": "c17cfeb921647a341630993ba2652376074d1877b5e0098a109925e8560ac39b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_31_iz1_256.webp",
+   "kaynak_sha256": "5cdcced9026e716a6bb552d3a3fe69d9f29d004b32fac509fd7dd032bc6d9d56",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 916116,
+   "uzunluk": 3764,
+   "yayin_sha256": "ec44ad539645e578084134e4aff240b4971c513cdf596c5d84e3584d5644cbaa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_32_iz2_256.webp",
+   "kaynak_sha256": "7a0d7de31d19b6e56f01cfe01fb4c03105968798f62b699731b77b5e3a461374",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 919880,
+   "uzunluk": 5876,
+   "yayin_sha256": "f4a0f47fd7b0b470fbdcefcf8e489cf5c2cfcc0ccf9bf6f8795f8b0a0f2e43cd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay8",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_33_iz3_256.webp",
+   "kaynak_sha256": "0875e738f8e4b6857734aa9f929f632ca82e904927bb0437c4df33ff8c29f5c7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 925756,
+   "uzunluk": 4884,
+   "yayin_sha256": "37b45b015331408894394c9b468cfada5444b2298ab1879ddab9fe457e553fe9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yay9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_rogue/skill_rogue_34_iz4_256.webp",
+   "kaynak_sha256": "ebbf0ec5c099ef0065cbdbc4568b7c3834a0b548a16fe3dc1e6325be11a103d7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 930640,
+   "uzunluk": 5622,
+   "yayin_sha256": "22bffed9af1a54beea3bf8d6d3b5e73c40322ab65f5f1777087624732dde3307",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim1",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_33_buz4_256.webp",
+   "kaynak_sha256": "4b1dace4cc3b29af546d14162dea7f8bf2376e1f15ad0a9b68f4d8e0a3adb15b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 936262,
+   "uzunluk": 3938,
+   "yayin_sha256": "5c9ba229698d61e6398c2c4c9d48ef6cd19268fee6c07250d6583a6170e9ef05",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim10",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_26_yildirim10_256.webp",
+   "kaynak_sha256": "7833f87e991fb018eb73bc261e943d386f258af0498d2a3237aca1cfc698a839",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 940200,
+   "uzunluk": 4548,
+   "yayin_sha256": "5fd8f3f9f969a2cc1b06852b1e9d991eea6b3337c674b2e67969b5480c90559e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim11",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_27_yildirim11_256.webp",
+   "kaynak_sha256": "9dc9583f53cf5d9a7958181b373be0e5732aed8f88f8985b3cc531907e58a790",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 944748,
+   "uzunluk": 6570,
+   "yayin_sha256": "0f222acf8a5f1805d375fe8365214c6a3cfe76418be11288089aa2571120c099",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim12",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_28_yildirim12_256.webp",
+   "kaynak_sha256": "48100ed66570bb10804295f8f6c35f3f3f3a273b9ae49b0b80a879802b5e07ad",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 951318,
+   "uzunluk": 6706,
+   "yayin_sha256": "a00e26369a14db43b5c8d58a880b5df694ba73a3cda45cc5fa57221184bb7a78",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim13",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_29_yildirim13_256.webp",
+   "kaynak_sha256": "ad53699af777d03cadea59d0abd2ab500761927f75fbed19ea222bd0e93b9c1f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 958024,
+   "uzunluk": 4178,
+   "yayin_sha256": "46fdbca653e6e210ebf718ce57f20a80eeeec87b2774861c3338e09da1fd3009",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim2",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_35_buz6_256.webp",
+   "kaynak_sha256": "0e534cd801ac8e36af7425e4088af3aaa66fc798ab576b2bea2c582cb1fb4875",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 962202,
+   "uzunluk": 6490,
+   "yayin_sha256": "730ca2335fb8fa941dbdcc77c1f3bfb5d8763598e623f710ad558967cb153c3d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim3",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_20_yildirim4_256.webp",
+   "kaynak_sha256": "08fc7b49593beaacebb2227b7c5cf1d425917dc7811de25d7ba6e3e8f9fed6ac",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 968692,
+   "uzunluk": 6270,
+   "yayin_sha256": "859408c5d1dd5f5ab64ba0c7ecdd186d4c63b79c16fa6bb3d4eedd72b8682ee4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim4",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_36_buz7_256.webp",
+   "kaynak_sha256": "86e31a5a4749d7b179994aee8bdaeecf64a8116efd2c46b239c603bc92e7b32f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 974962,
+   "uzunluk": 5928,
+   "yayin_sha256": "ffe7ba7fcfba3e72d15ff469cc0c3007dd200d63ab7a34aeb8711960d0d89ae3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim5",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_30_buz1_256.webp",
+   "kaynak_sha256": "dccf37b22a84d35c25e46eee399f1e7ff1e2fccb9d66a6fdec3c17106e01aa62",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 980890,
+   "uzunluk": 7374,
+   "yayin_sha256": "709a17c9a48083abe3f3a3c40141d2f49cb585fe17b39a8d5f0ff5c07aa5d4db",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim6",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_31_buz2_256.webp",
+   "kaynak_sha256": "9d0a3fc2d1e1fb92632ba786f02796995c09dfd211b4ad61f7087466b1089fa4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 988264,
+   "uzunluk": 5376,
+   "yayin_sha256": "2d3a2f2d46a8dc1566f02f49c70ec2eb177e64e4d1173a3343ebb80531441d05",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim7",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_32_buz3_256.webp",
+   "kaynak_sha256": "049aa318a198bf8b9dbd1c2f47b5b663169b9c9ca067a99e46da7e9922d2e224",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 993640,
+   "uzunluk": 6426,
+   "yayin_sha256": "5d54839a020a008a6c1fb426386b8ebc3442ae457db345436599558751ad585a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim8",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_37_buz8_256.webp",
+   "kaynak_sha256": "acd49c7fbeadbd90b2fcbdf1ee1768aa63be2fbdefbd287b8c4dc53bc523ffee",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 1000066,
+   "uzunluk": 5878,
+   "yayin_sha256": "54fc9e51a973d57c69a12f9426ecdbb667d7ad26acffbcaa1739d87e77ae4080",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yetenek:yildirim9",
+   "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/yetenekler_mage/skill_mage_34_buz5_256.webp",
+   "kaynak_sha256": "d6dc1399157ac9b97210800a86f1140de54d707e92d5fa3d18113e14bcea8eff",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yetenek",
+   "ofset": 1005944,
+   "uzunluk": 6028,
+   "yayin_sha256": "6aa3cf6610bc2b36e76827fe57739ef31299b0beba63d3f787e515df98424898",
+   "bayt_ayni": false
   }
  ]
 }

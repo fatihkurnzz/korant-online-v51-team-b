@@ -3,7 +3,9 @@
 #   python3 -I tools/rev04/paketle.py            kanon tablolarından paketleri ÜRETİR (kaynak kökleri gerekir)
 #   python3 -I tools/rev04/paketle.py --denetle  yalnız denetler: depo içindeki paketler manifestle bayt/karma eşit mi (kaynak gerekmez)
 # Girdi : tools/rev04/kanon/*.json  — [{ "k": "<kategori>:<oyun kimliği[@halk]>", "paket": "<ad>", "kaynak": "<KOK>/<yol>",
-#           "sha256": "<kaynak dosya karması>", "boyut": [g, y] | null, "kalite": 90, "kirp": [l,t,r,b] | null, "not": "" }]
+#           "sha256": "<kaynak dosya karması>", "boyut": [g, y] | null, "kalite": 90, "kirp": [l,t,r,b] | null, "not": "",
+#           "beyaz_temizle": true | yok }]  — beyaz_temizle: kapalı boşlukta kalmış SAF beyaz opak arka plan artıklarını saydam yapar
+#           (yalnız gözle doğrulanmış kimliklerde açılır; özgün kaynak dosyası değişmez, yalnız yayın türevi).
 #         Kaynak kökleri (TABAN / EK_URETIM / KAPANIS) REV04_KOK ortam değişkeninde (varsayılan: oturum çalışma alanı). Özgünler
 #         depoya ve yayına GİRMEZ; her girdinin karması teslim listesiyle (docs/…/rev04/01_TUM_KAYNAK_DOSYA_SHA256.csv) ve kanon
 #         satırıyla denetlenir.
@@ -48,13 +50,44 @@ def teslim_listesi():
     return t
 
 
+def beyaz_temizle(im, esik=247, minpx=30, acik=0.15):
+    """Kapalı beyaz arka plan artıkları: opak (alfa > 200) ve SAF beyaz (her kanal ≥ esik) bitişik adacıklardan, alanı ≥ max(minpx,
+    tuvalin %0,012'si) olan ve 2 px çevresinin < %15'i saydam olanlar (figürün içinde kapalı kalmış boşluk: kol-gövde arası, zincir
+    halkası, pelerin yırtığı) saydam yapılır. Dış saydam bölgeye açık beyazlar (duman, parıltı, kemik ucu) ve küçük/renkli
+    parlamalar DOKUNULMADAN kalır. Kör eşik değildir; yine de yalnız föyde gözle doğrulanan kimliklerde açılır."""
+    import numpy as np
+    from scipy import ndimage as ndi
+    a = np.array(im.convert('RGBA'))
+    al = a[:, :, 3]
+    w = (al > 200) & (a[:, :, :3].min(2) >= esik)
+    lab, n = ndi.label(w, structure=np.ones((3, 3)))
+    if not n:
+        return im
+    sz = ndi.sum(w, lab, range(1, n + 1))
+    thr = max(minpx, 0.00012 * al.size)
+    sil = np.zeros(al.shape, bool)
+    for i, s in enumerate(sz):
+        if s < thr:
+            continue
+        m = lab == i + 1
+        halka = ndi.binary_dilation(m, iterations=2) & ~m
+        if (al[halka] <= 16).mean() < acik:
+            sil |= m
+    if not sil.any():
+        return im
+    a[sil] = (0, 0, 0, 0)
+    return Image.fromarray(a, 'RGBA')
+
+
 def turet(b, e):
-    """Kaynak baytlarından yayın baytları. boyut/kirp yoksa ve kaynak WebP ise baytlar AYNEN kalır."""
-    if not e.get('boyut') and not e.get('kirp') and webp_mi(b):
+    """Kaynak baytlarından yayın baytları. boyut/kirp/beyaz_temizle yoksa ve kaynak WebP ise baytlar AYNEN kalır."""
+    if not e.get('boyut') and not e.get('kirp') and not e.get('beyaz_temizle') and webp_mi(b):
         return b, None
     im = Image.open(io.BytesIO(b))
     im.load()
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+    if e.get('beyaz_temizle'):
+        im = beyaz_temizle(im)
     if e.get('kirp'):
         im = im.crop(tuple(e['kirp']))
     if e.get('boyut'):

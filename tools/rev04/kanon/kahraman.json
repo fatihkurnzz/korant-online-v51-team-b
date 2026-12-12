@@ -1,0 +1,790 @@
+[
+{
+"k": "kahraman:sancak.rogue.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.webp",
+"sha256": "9dbc1fdb81120dced3d05b79d0645161843c6d03ab18678b03a83c0d833febd1",
+"kirp": [
+101,
+-92,
+667,
+757
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.sancak.rogue.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.webp",
+"sha256": "9dbc1fdb81120dced3d05b79d0645161843c6d03ab18678b03a83c0d833febd1",
+"kirp": [
+246,
+5,
+522,
+373
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:sancak.rogue.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.webp",
+"sha256": "4718f113a3c0a69306da9404f66fcfb59262293d4f2501d1687fa72c5537c906",
+"kirp": [
+122,
+-27,
+644,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.sancak.rogue.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.webp",
+"sha256": "4718f113a3c0a69306da9404f66fcfb59262293d4f2501d1687fa72c5537c906",
+"kirp": [
+240,
+11,
+516,
+379
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:sancak.mage.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.webp",
+"sha256": "01079ebe89d48e09d24f90c32102f4a32ee714c7aea2db56f87de8100b247b52",
+"kirp": [
+128,
+-12,
+640,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.sancak.mage.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.webp",
+"sha256": "01079ebe89d48e09d24f90c32102f4a32ee714c7aea2db56f87de8100b247b52",
+"kirp": [
+265,
+63,
+541,
+431
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:sancak.mage.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.webp",
+"sha256": "922bf85a45a333ea4aa748b52830c47a22b19567326547bb7ef4b248d884a3a1",
+"kirp": [
+128,
+-12,
+640,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.sancak.mage.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.webp",
+"sha256": "922bf85a45a333ea4aa748b52830c47a22b19567326547bb7ef4b248d884a3a1",
+"kirp": [
+284,
+54,
+560,
+422
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:sancak.priest.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.webp",
+"sha256": "de68f49d874dbee4a9fd4227673572ff23322d7a9ac25d8d102a48bda1412697",
+"kirp": [
+128,
+-16,
+640,
+752
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.sancak.priest.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.webp",
+"sha256": "de68f49d874dbee4a9fd4227673572ff23322d7a9ac25d8d102a48bda1412697",
+"kirp": [
+275,
+10,
+551,
+378
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:sancak.priest.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.webp",
+"sha256": "b42aa7fadd7a249725bc543530e26b3ca27fec1033bc17d8dd7a5fa51348a96e",
+"kirp": [
+124,
+-24,
+644,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.sancak.priest.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.webp",
+"sha256": "b42aa7fadd7a249725bc543530e26b3ca27fec1033bc17d8dd7a5fa51348a96e",
+"kirp": [
+256,
+5,
+532,
+373
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:ocak.rogue.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.webp",
+"sha256": "dddb7e6c9d141b669737f8d129a8d86309db957e34111c3adffec10ed141deee",
+"kirp": [
+101,
+-92,
+667,
+757
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.ocak.rogue.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.webp",
+"sha256": "dddb7e6c9d141b669737f8d129a8d86309db957e34111c3adffec10ed141deee",
+"kirp": [
+246,
+5,
+522,
+373
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:ocak.rogue.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.webp",
+"sha256": "c9c97662a352ca9c6c119b6c15740590f4a19a6fdfa78bd89862d7313975c1c3",
+"kirp": [
+128,
+-12,
+640,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.ocak.rogue.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.webp",
+"sha256": "c9c97662a352ca9c6c119b6c15740590f4a19a6fdfa78bd89862d7313975c1c3",
+"kirp": [
+256,
+5,
+532,
+373
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:ocak.mage.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.webp",
+"sha256": "7b4d2e72e8a42a9f228e045a8493adf2958c5e86f74400d567523c289cf6e45f",
+"kirp": [
+128,
+-12,
+640,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.ocak.mage.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.webp",
+"sha256": "7b4d2e72e8a42a9f228e045a8493adf2958c5e86f74400d567523c289cf6e45f",
+"kirp": [
+265,
+54,
+541,
+422
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:ocak.mage.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.webp",
+"sha256": "b9097194db4937dc2e3c245ed7fe977488c72ce86065ee93201a44d8c11a92a0",
+"kirp": [
+127,
+-12,
+639,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.ocak.mage.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.webp",
+"sha256": "b9097194db4937dc2e3c245ed7fe977488c72ce86065ee93201a44d8c11a92a0",
+"kirp": [
+240,
+56,
+516,
+424
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:ocak.priest.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.webp",
+"sha256": "c89d0e3e35c8339e760e7393cd802c34d17ec1ec20186f36660e8a10c9ced683",
+"kirp": [
+104,
+-80,
+662,
+757
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.ocak.priest.m",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.webp",
+"sha256": "c89d0e3e35c8339e760e7393cd802c34d17ec1ec20186f36660e8a10c9ced683",
+"kirp": [
+269,
+6,
+545,
+374
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "kahraman:ocak.priest.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.webp",
+"sha256": "b61e8602d143dfd19496f5ad0f5657bfb7a59295e30c7117e4f6859664a7b0b9",
+"kirp": [
+127,
+-12,
+639,
+756
+],
+"boyut": [
+512,
+768
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "tam boy 512×768"
+},
+{
+"k": "kahraman:bust.ocak.priest.f",
+"paket": "kahraman",
+"kaynak": "EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.webp",
+"sha256": "b61e8602d143dfd19496f5ad0f5657bfb7a59295e30c7117e4f6859664a7b0b9",
+"kirp": [
+275,
+5,
+551,
+373
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "büst 276×368 (V15 portre yuvası)"
+},
+{
+"k": "yuz:yuz.sancak.m.0",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.0_256.webp",
+"sha256": "543e0599a0e1642e11c12145511aa4c3bfe44e602c481947e53c50aa6f672330",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.m.1",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.1_256.webp",
+"sha256": "718eefc571a597cf4158b93ca763432822dde54cc36d9b5dee96715ffc2d4736",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.m.2",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.2_256.webp",
+"sha256": "05f02b47c4e7fc33f7c228bb97fc2b5fc3319cf3e0788a07fee12df68eb25b9a",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.m.3",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.3_256.webp",
+"sha256": "7ab943707cbd62194078991f9cc5370cf59d33701eb106e754bfaf5abfad28e6",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.m.4",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.4_256.webp",
+"sha256": "6999ab8e8b686b3008ee8eb9bb8f4af7e32c9f1049f645f9623ba69b82fe8cdd",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.f.0",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.0_256.webp",
+"sha256": "fe3b34b9a99ad8908a308c6035e9e156128d2cc20ea86e281d454bfefb4f3c29",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.f.1",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.1_256.webp",
+"sha256": "81a5c7f116492b0b69f1408e67cdcc0eba148bec2f4ae0f63a37f1767778e482",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.f.2",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.2_256.webp",
+"sha256": "40279fe5cc911dcf3a75c5f86db71a796498caedfe17f5dec65f059420cad95a",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.f.3",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.3_256.webp",
+"sha256": "00baa7d6ab7a5bbd9c890b5dbd8999d21b44cf8da358373de4964da5605eb054",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.sancak.f.4",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.4_256.webp",
+"sha256": "d323bd3dbe637bb568b1b6a3c0b5b88ce3fec5bebdc0145a3029cc3ac6ceaaf1",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "SUPHELI",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.m.0",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.0_256.webp",
+"sha256": "8aa59ff36d089a980db779f4048cfa5fd162d70cf0987977503703bd070250cd",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.m.1",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.1_256.webp",
+"sha256": "063e841ac8fae2404a765ead67d780af7afa85b82c6b5058574b2745b01e8be3",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.m.2",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.2_256.webp",
+"sha256": "0ede0acb5545f36ed75b898233c3de901aeeb95e77f872020c51cfdaf56331bf",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.m.3",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.3_256.webp",
+"sha256": "39e70e5299cf98b7ceeb41c728ddde1e98c0f55fd56928688681452d3043b1a3",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.m.4",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.4_256.webp",
+"sha256": "524833ce85acfae167d7daca82e788b4b8f03361f34da9b2da1f257af337aabb",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.f.0",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.0_256.webp",
+"sha256": "a3c1dbd30cc14dbcdbbddfd2a24df5d5562628fa16c83bf93dc1286e93bedf11",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.f.1",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.1_256.webp",
+"sha256": "726344e64d86cb4190da995ee9cebdc8287180c6e653d88dba383be55a56324c",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.f.2",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.2_256.webp",
+"sha256": "de4ebfc63f17601f8039a0c07f1f447071bcc788649ee515d7ca47ead51c3f01",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.f.3",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.3_256.webp",
+"sha256": "c0b282a529b50159c81c3b0d95b4d45ee73845b0ee53c0a8c77e8aa2beba4336",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+},
+{
+"k": "yuz:yuz.ocak.f.4",
+"paket": "kahraman",
+"kaynak": "KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.4_256.webp",
+"sha256": "8f0d7cb385d04bce17801751baed278fe1d9bac1b6182f86f034c4b4656203f2",
+"kirp": [
+17,
+17,
+239,
+239
+],
+"boyut": [
+176,
+176
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "taş çerçeve içe kırpıldı"
+}
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "oyun_kimligi": "sancak.warrior.m",
+  "neden": "Savaşçı kılıç+kalkan kuralı: teslim çift elli silahlı → tam boy ve büst eski grafikte"
+ },
+ {
+  "oyun_kimligi": "sancak.warrior.f",
+  "neden": "Savaşçı kılıç+kalkan kuralı: teslim çift elli silahlı + alfa bozuk → tam boy ve büst eski grafikte"
+ },
+ {
+  "oyun_kimligi": "ocak.warrior.m",
+  "neden": "Savaşçı kılıç+kalkan kuralı: teslim çift elli silahlı → tam boy ve büst eski grafikte"
+ },
+ {
+  "oyun_kimligi": "ocak.warrior.f",
+  "neden": "Savaşçı kılıç+kalkan kuralı: teslim çift elli silahlı + alfa bozuk → tam boy ve büst eski grafikte"
+ }
+]
