@@ -106,6 +106,8 @@ TAB.tek_muzik = Object.entries(X.V51_TEK_MUZIK).map(([n, id]) => ({ ad: n, id, g
 const npcJs = oku('js/npc-ses.js'), obj = k => Function(`return (${npcJs.match(new RegExp(`export const ${k} = (\\{[\\s\\S]*?\\});`))[1]})`)();
 const BINA_KISI = obj('BINA_KISI'), ISLEM_KISI = obj('ISLEM_KISI');
 const binaIdleri = new Set([...oku('js/ui-hub.js').matchAll(/id: '([a-z_]+)'/g)].map(m => m[1]));
+// REV04 etkileşim noktaları: birleşen eski bina kimlikleri ACT.building içinde ESKI_NOKTA ile aynı işleve yönlenir (silinmedi)
+for (const m of (oku('js/ui-hub.js').match(/const ESKI_NOKTA = \{([^\n]*)\};/)?.[1] || '').matchAll(/([a-z_]+): \(\)/g)) binaIdleri.add(m[1]);
 for (const id of Object.keys(BINA_KISI)) t(binaIdleri.has(id), `NPC binası ${id} ui-hub.js'te yok`);
 const isleyici = new Set(readdirSync(`${OYUN}/shared`).filter(f => f.endsWith('.js')).flatMap(f => [...readFileSync(`${OYUN}/shared/${f}`, 'utf8').matchAll(/['"]([a-z]+\.[a-zA-Z]+)['"]\s*(?:\(|:)/g)].map(m => m[1])));
 for (const type of Object.keys(ISLEM_KISI)) t(isleyici.has(type), `NPC onay işlemi ${type} sunucu kurallarında yok`);

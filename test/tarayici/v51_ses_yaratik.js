@@ -44,7 +44,7 @@ const [, , race = 'sancak', out = 'v51.json', png = ''] = process.argv;
     const Y = await import('/js/yaratik2d.js'); const sonuc = {};
     for (const id of ['black_guard', 'lycan', 'man_eating_tarantula', 'troll_shaman', 'gold_dragon', 'dark_soldier']) {
       const e = Y.YARATIK[id]; let u = Y.mobResim(id, true); for (let i = 0; i < 40 && !u; i++) { await new Promise(r => setTimeout(r, 100)); u = Y.mobResim(id, true); }
-      const P = Y.HAZIR[e[0]]; sonuc[id] = { paket: e[0], anahtar: e[1], tint: e[2], resim: !!u && u === 'data:image/webp;base64,' + P?.[e[1]]?.bekleme, portre: !!P?.[e[1]]?.portre };
+      const P = Y.HAZIR[e[0]]; sonuc[id] = { paket: e[0], anahtar: e[1], tint: e[2], r4: (window.DD_R4?.anahtar?.(u) || ''), resim: !!u && (/^yaratik:/.test(window.DD_R4?.anahtar?.(u) || '') || u === 'data:image/webp;base64,' + P?.[e[1]]?.bekleme), portre: !!P?.[e[1]]?.portre };
     }
     const B = await import('/js/savas-birim2d.js'); sonuc.cozum = B.cozum({ mob: 'gold_dragon', boss: true }); sonuc.cozumEski = B.cozum({ mob: 'wraith' });
     await Y.paket('p26'); sonuc.p26 = Object.keys(Y.HAZIR.p26?.['kul-lordu'] || {});
