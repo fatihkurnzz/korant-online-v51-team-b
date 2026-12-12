@@ -1,0 +1,8 @@
+# Parity check: pinned base 838032c7 vs latest origin/team-b/batu-devam (c10df3363b086b0b4bcaf952c3b28a3847bdef2f)
+# Generated UTC: 2026-12-12T23:06:09Z
+--- git diff --stat 838032c7..c10df336 -- oyun-son/ sunucu/ test/ tools/ ---
+--- git diff --name-only 838032c7..c10df336 | cut -d/ -f1 | sort -u ---
+unity
+--- git log --oneline 838032c7..c10df336 ---
+c10df336 Merge branch 'team-b/batu-devam' of https://github.com/fatihkurnzz/korant-online-v51-team-b into team-b/batu-devam
+756bbe41 Unity geçişi F2: savaş HUD jetonları, sprite'lar ve web referansı

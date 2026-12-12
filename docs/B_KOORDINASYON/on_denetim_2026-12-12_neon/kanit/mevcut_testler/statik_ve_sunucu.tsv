@@ -1,0 +1,8 @@
+grup	ad	komut	rc	sure_ms	not
+statik	importlar	node --experimental-default-type=module test/statik/importlar.mjs oyun-son	1	674	shared/zones.js: vm.SourceTextModule is not a constructor {"modul":284,"hata":284} 
+statik	dosya_siniri	node --experimental-default-type=module test/statik/dosya_siniri.mjs oyun-son	0	17559	 "hata": [] } 
+statik	paket_taze	node --experimental-default-type=module test/statik/paket_taze.mjs oyun-son	1	880	 ] } 
+statik	referans	node --experimental-default-type=module test/statik/referans.mjs oyun-son	0	15742	yok       shared/pvpcalc.js  EKSIK shared/minidizi.js video/bolum-*.mp4 
+sunucu	savas_otorite	node --test test/sunucu/savas_otorite.test.mjs	0	1406	# fail 0 # cancelled 0 # skipped 0 # todo 0 # duration_ms 1322.506036 
+statik	importlar_vm	node --experimental-vm-modules test/statik/importlar.mjs oyun-son	0	0	{"modul":284,"hata":0} 
+kabul	holdout_on_kontrol_test	python3 tools/kabul/holdout_on_kontrol_test.py	0	0	 OK 

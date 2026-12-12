@@ -1,0 +1,43 @@
+=== docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r23/tam ===
+sha256sum: kosucu_stderr_son.log: No such file or directory
+sha256sum: kosucu_stdout.log: No such file or directory
+sha256sum: kosucu_zaman.log: No such file or directory
+sha256sum: 'ham.tar.gz (parçaların birleşimi; depoda yok)': No such file or directory
+sha256sum: WARNING: 4 listed files could not be read
+kosucu_stdout.log: FAILED open or read
+kosucu_zaman.log: FAILED open or read
+ozet_disari.json: OK
+tohum.json: OK
+ham.tar.gz (parçaların birleşimi; depoda yok): FAILED open or read
+=== docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r23/defter ===
+sha256sum: defter.log: No such file or directory
+sha256sum: havuz.log: No such file or directory
+sha256sum: WARNING: 2 listed files could not be read
+defter_ozet.json: OK
+ham.tar.gz: OK
+havuz.json: OK
+havuz.json.proof.json: OK
+havuz.log: FAILED open or read
+=== docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r23/k1k2 ===
+sha256sum: gear.log: No such file or directory
+sha256sum: zayif.log: No such file or directory
+sha256sum: WARNING: 2 listed files could not be read
+gear.log: FAILED open or read
+ozet.json: OK
+s1_ozet_kul.diff: OK
+s1_ozet_kul.py: OK
+zayif.log: FAILED open or read
+=== docs/B_KOORDINASYON/kanit_fable/v51k/b2/xp_r23/kesif002 ===
+sha256sum: kosu.log: No such file or directory
+sha256sum: WARNING: 1 listed file could not be read
+durum.json: OK
+ham.tar.gz: OK
+kosu.log: FAILED open or read
+ozet.json: OK
+statik.json: OK
+=== docs/B_KOORDINASYON/rev04_r2829/ek2/T3/ham ===
+r29-L63.proof.json: OK
+r29-L64.json.gz: OK
+r29-L64.proof.json: OK
+r29-L65.json.gz: OK
+r29-L65.proof.json: OK

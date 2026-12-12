@@ -1,0 +1,821 @@
+{
+  "pinned_head": "838032c7fb0c1309d8942c4b77d17b9a8b303c00",
+  "policy": "P8_NIHAI_DENETIM_PLANI §3/§5: Kendi geçmiş katkısına bağımsız kabul yasaktır.",
+  "conflict_areas": [
+    {
+      "alan": "Seviye atlama +120 enerji bonusu (tavana kırpılmama) & P7A-AL çevrimiçi ödül",
+      "dosyalar": [
+        "oyun-son/shared/metaops.js",
+        "oyun-son/shared/world.js",
+        "test/birim/cevrimici_odul.mjs"
+      ],
+      "katki_kaynagi": "Neon Faz 2 Ara Checkpoint (a00c7c49 / KATKI_MATRISI.json)",
+      "durum": "KATKI_CATISMASI — Ölçüm raporda verilir ancak bağımsız kabul verilmez; ayrı doğrulayıcıya (Opus / GPT 6.2) atanır"
+    },
+    {
+      "alan": "REV04 KS1 & R29 v2 araç yaması (rev04_araclar.patch -> r29_secici, kabul.py, kabul_altyapi.mjs, meydan_kalibre.mjs)",
+      "dosyalar": [
+        "tools/denge/r29_secici.mjs",
+        "tools/denge/meydan_kalibre.mjs",
+        "test/denge/kabul.py",
+        "test/denge/kabul_altyapi.mjs",
+        "test/denge/KS1_KABUL_TANIMI.json"
+      ],
+      "katki_kaynagi": "Neon+GPT REV04 araç yaması (20547cc6) + B2/D-2 kurulum freni entegrasyonları",
+      "durum": "KATKI_CATISMASI — Bağımsız araç/formül doğrulayıcısına (Opus / GPT 6.2) atanır"
+    },
+    {
+      "alan": "B2 Köz H1/K1/K2 entegrasyonu & test altyapısı (62e29ce4, H1/K1-K4 devri, H1 negatif/etkin girdi)",
+      "dosyalar": [
+        "test/pve/b2_koz_kos.py",
+        "test/pve/b2_h1_gates.py",
+        "tools/kabul/h1/etkin_girdi_denetle.py",
+        "tools/kabul/b2_girdi_esitligi.py"
+      ],
+      "katki_kaynagi": "Neon B2/H1 entegrasyonu ve koordinasyon doğrulama araçları",
+      "durum": "KATKI_CATISMASI — Son H1/K1-K2 bağımsız P8 onayı ayrı doğrulayıcıya atanır"
+    },
+    {
+      "alan": "Savaş P33/B3/O-5/O-6/O-8/O-10/O-12 görsel/ses ve HUD v11 düzenleri",
+      "dosyalar": [
+        "oyun-son/css/*",
+        "oyun-son/js/ui-*.js",
+        "oyun-son/js/sfx.js",
+        "oyun-son/shared/content.js (O-12)"
+      ],
+      "katki_kaynagi": "Neon Faz 0-2 & Rev3 O-5/O-6/O-8/O-10",
+      "durum": "KATKI_CATISMASI + GÖREV AYRIMI (Görsel Astra 6.3, Ses/Animasyon Opus, teknik/UI Fable->P8)"
+    }
+  ],
+  "neon_matrix_entries": [
+    {
+      "phase": "Faz 0",
+      "component": "Ortam, Devir Etkinleştirme, Süreklilik Kayıtları",
+      "files": [
+        "docs/B_KOORDINASYON/kanit_neon/GOREV_TAKIP.json",
+        "docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md",
+        "docs/B_KOORDINASYON/kanit_neon/KATKI_MATRISI.json",
+        "docs/B_KOORDINASYON/kanit_neon/KATKI_MATRISI.md",
+        "docs/B_KOORDINASYON/kanit_neon/ORCHESTRATOR_KURALLARI.md",
+        "docs/B_KOORDINASYON/kanit_neon/ORTAM_KANIT_00.md"
+      ],
+      "commit": "40a059d4367711a120ff1e65d1b50568ce6f8de9",
+      "evidence": [
+        "/home/antigravity/korant-kanit/00_manifest_dogrulama.txt",
+        "/home/antigravity/korant-kanit/00_ortam_dogrulama.txt"
+      ],
+      "contribution_type": "direct",
+      "independent_acceptance": false
+    },
+    {
+      "phase": "Faz 1",
+      "component": "B3 Gorsel/Ses/Animasyon/Savas-O/Izlenebilirlik/Kragmir Portre + Tur 17 & 44px Duzeltmeleri",
+      "files": [
+        "oyun-son/sahneler/diyar_haritasi.webp",
+        "oyun-son/css/b3-g2.css",
+        "oyun-son/css/b3-g4.css",
+        "oyun-son/css/b3-g5.css",
+        "oyun-son/css/p25-d.css",
+        "oyun-son/kaynak.html",
+        "oyun-son/js/ui-dunya.js",
+        "oyun-son/js/ui-yetenek.js",
+        "oyun-son/index.html",
+        "oyun-son/js/pk-oyun-4413229160.js",
+        "oyun-son/css/pk-stil-a3b0c81540.css",
+        "docs/B_KOORDINASYON/kanit_neon/b3/115_SES_ANIM_RAPOR.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/P35_17_DOGRU_DURUM_RAPOR.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/OPUS_21_YENIDEN_CEKIM_RAPOR.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/VARLIK_IZLENEBILIRLIK_86_48_23_67_10_8_10.json",
+        "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/KRAGMIR_PORTRE_ESLEME.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/SAVAS_O_KURTADAM_KADRAJ_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/32_KAPANIS_RAPOR.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/108_EKRAN_GELISTIRICI_MATRIS.csv",
+        "docs/B_KOORDINASYON/kanit_neon/b3/tur17_gelistirici_ozet.json"
+      ],
+      "commit": "0335b17",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/",
+        "/home/antigravity/korant-kanit/b3/tur17/verify_tur17_summary.json",
+        "/home/antigravity/korant-kanit/b3/durum17/verify_durum17.json",
+        "/home/antigravity/korant-kanit/b3/opus21/verify_opus21.json",
+        "/home/antigravity/korant-kanit/b3/ses115/verify_ses_anim115.json",
+        "/home/antigravity/korant-kanit/b3/savas_o/packaged/verify_savas_packaged.json"
+      ],
+      "contribution_type": "direct",
+      "independent_acceptance": false
+    },
+    {
+      "phase": "Faz 2 (Ara Checkpoint)",
+      "component": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir",
+      "files": [
+        "oyun-son/shared/metaops.js",
+        "oyun-son/shared/content.js",
+        "oyun-son/shared/world.js",
+        "oyun-son/js/ui-cevrimici.js",
+        "oyun-son/js/api.js",
+        "oyun-son/js/i18n/en-ui.js",
+        "oyun-son/js/ui-ses.js",
+        "oyun-son/js/ui-battle.js",
+        "oyun-son/js/sfx.js",
+        "oyun-son/index.html",
+        "oyun-son/js/pk-giris-001417f92d.js",
+        "oyun-son/js/pk-oyun-40657a32b0.js",
+        "oyun-son/audio/v51/LICENSE-ACE-STEP-MIT.txt",
+        "tools/paket/durum.json",
+        "test/birim/cevrimici_odul.mjs",
+        "test/birim/ses_denetim.mjs",
+        "test/ses/ses_baglanti.mjs",
+        "test/ses/ses_manifest.py",
+        "test/statik/dosya_siniri.mjs",
+        "docs/fable/kanit/ses/olcum_ham.json",
+        "docs/fable/kanit/ses/olcum_ozet.json",
+        "docs/fable/kanit/ses/tablo_dosyalar.md",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "docs/B_KOORDINASYON/kanit_neon/GOREV_TAKIP.json",
+        "docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md",
+        "docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md"
+      ],
+      "removed_files": [
+        "oyun-son/audio/arka-plan.mp3",
+        "oyun-son/audio/arka-plan.ogg",
+        "oyun-son/audio/boss.mp3",
+        "oyun-son/audio/boss.ogg",
+        "oyun-son/js/pk-giris-f6c1b8a5cf.js",
+        "oyun-son/js/pk-oyun-4413229160.js"
+      ],
+      "commit": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+      "evidence": [
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_CHECKPOINT_DURUM.md",
+        "/home/antigravity/korant-kanit/faz2/pre_handover_checks.txt",
+        "/home/antigravity/korant-kanit/faz2/importlar_check.txt"
+      ],
+      "contribution_type": "direct",
+      "independent_acceptance": false
+    },
+    {
+      "phase": "Faz 2 Kapanış",
+      "component": "DD_AUDIO.state gözlem kancası, yeniden paket (pk-oyun-20ecb1d468.js), yapıt 511 dosya düzeltmesi (tools/yapit/*), canlı doğrulama ve Tur17 koşucuları (tools/p35/*), Faz 2 raporları",
+      "files": [
+        "oyun-son/js/ui-ses.js",
+        "oyun-son/index.html",
+        "tools/paket/durum.json",
+        "tools/yapit/uret.mjs",
+        "tools/yapit/partiler.mjs",
+        "tools/yapit/dogrula.mjs",
+        "tools/p35/faz2_dogrula.js",
+        "tools/p35/tur17_kos.js",
+        "tools/p35/olce_44.js",
+        "docs/B_KOORDINASYON/kanit_neon/b3/FAZ2_URUN_DOGRULAMA_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/yapit/ERKEN_YAPIT_SERHLI_RAPOR.md"
+      ],
+      "evidence": [
+        "b3/faz2/*",
+        "yapit/SHA256SUMS.txt",
+        "docs/fable/kanit/yapit/*"
+      ],
+      "type": "Doğrudan",
+      "independent_acceptance": false
+    },
+    {
+      "phase": "Faz 3–7",
+      "component": "GPT REV04 deneme birleşimi + B2 kapıları; P7-A PG16/güvenlik/yük/sunucu kipi; B4 boş VM ölçümü; B5 calistir.sh tam koşu; ses yeniden üretim denemesi; son yapıt paritesi + ZIP aracı (tools/yapit/zipla.py); B6-Ara/P7 dondurma belgesi",
+      "files": [
+        "tools/yapit/zipla.py",
+        "docs/B_KOORDINASYON/kanit_neon/b2/FAZ3_ENTEGRASYON_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ5_B4_PERFORMANS_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ6_B5_RAPOR.md",
+        "docs/B_KOORDINASYON/kanit_neon/FAZ7_B6_ARA_P7_DONDURMA.md"
+      ],
+      "evidence": [
+        "b2/faz3/*",
+        "p7a/*",
+        "b4/*",
+        "b5/*",
+        "yapit/SHA256SUMS.txt"
+      ],
+      "type": "Doğrudan (ürün kodu değişmedi)",
+      "independent_acceptance": false
+    },
+    {
+      "phase": "R28/R29 T2 + birlesim",
+      "component": "Opus REV04 devir paketi devralma, T2'nin 59/108'den aynı tohumla tamamlanması (FAIL R28 0/R29 3), Opus 9206c28 + GPT f318e7e birlesimi (KIT_URUN=1), b2_girdi_esitligi cakisma cozumu, paket yenileme, 12/12 bayt esdegerlik",
+      "files": [
+        "tools/kabul/b2_girdi_esitligi.py",
+        "oyun-son/index.html",
+        "tools/paket/durum.json",
+        "docs/B_KOORDINASYON/rev04_r2829/OLCUM_DEFTERI.json",
+        "docs/B_KOORDINASYON/rev04_r2829/00_SONUC.md",
+        "docs/B_KOORDINASYON/rev04_r2829/kanit/T2/*",
+        "docs/B_KOORDINASYON/kanit_neon/r2829_entegrasyon/*"
+      ],
+      "evidence": [
+        "rev04_r2829/kanit/T2/sonuc.json",
+        "r2829_entegrasyon/esdegerlik.json"
+      ],
+      "type": "Dogrudan (T2 olcumu Opus adayinin devami; aday katsayilari Opus katkisi)",
+      "independent_acceptance": false
+    }
+  ],
+  "neon_related_commits": [
+    {
+      "sha": "adff46ee501f973bac0f11e0085a8c3faa9f3908",
+      "date": "2026-12-10",
+      "author": "Claude",
+      "subject": "HUD v11: sohbet ve alt menü bölgeleri iki halkta ≥90 (yazı ayarı, sahne geçiş sınırı); Elentha arma dosyası ve neon-crest bağı kaldırıldı",
+      "shared_test_tools_count": 1,
+      "shared_test_tools": [
+        "tools/kabul/medya_uret.mjs"
+      ],
+      "total_files": 33
+    },
+    {
+      "sha": "a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef",
+      "date": "2026-12-08",
+      "author": "zSARI-stack",
+      "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi",
+      "shared_test_tools_count": 8,
+      "shared_test_tools": [
+        "oyun-son/shared/content.js",
+        "oyun-son/shared/metaops.js",
+        "oyun-son/shared/world.js",
+        "test/birim/cevrimici_odul.mjs",
+        "test/birim/ses_denetim.mjs",
+        "test/ses/ses_baglanti.mjs",
+        "test/ses/ses_manifest.py",
+        "test/statik/dosya_siniri.mjs"
+      ],
+      "total_files": 34
+    },
+    {
+      "sha": "0335b170920fbf8bf98beed482fa1de73cf7b109",
+      "date": "2026-12-08",
+      "author": "zSARI-stack",
+      "subject": "Faz 1: B3 gorsel/ses/animasyon/savas-O gelistirici kanitlari, Tur 17 duzeltmeleri ve GitHub devir hazirligi",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 30
+    },
+    {
+      "sha": "40a059d4367711a120ff1e65d1b50568ce6f8de9",
+      "date": "2026-12-08",
+      "author": "zSARI-stack",
+      "subject": "devir(neon): K1-K4 etkinlestirme, ortam dogrulama, Orchestrator kurallari ve kalici takip kayitlari",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 6
+    },
+    {
+      "sha": "20547cc648779a32436b02f821b2117d40571125",
+      "date": "2026-12-08",
+      "author": "Claude",
+      "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı",
+      "shared_test_tools_count": 12,
+      "shared_test_tools": [
+        "test/denge/KS1_KABUL_TANIMI.json",
+        "test/denge/R29_META_OLCUTU_v2.json",
+        "test/denge/kabul.py",
+        "test/denge/kabul_test.py",
+        "test/denge/r28_ozet.py",
+        "test/denge/r29_secici_test.mjs",
+        "test/denge/rev04_guard_test.py",
+        "tools/denge/meydan_kalibre.mjs",
+        "tools/denge/r29_secici.mjs",
+        "tools/kabul/b2_girdi_esitligi.py",
+        "tools/kabul/holdout_on_kontrol.py",
+        "tools/kabul/holdout_on_kontrol_test.py"
+      ],
+      "total_files": 12
+    },
+    {
+      "sha": "62e29ce4ff40d6eb5d084cf3c4c134da5d020705",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu",
+      "shared_test_tools_count": 16,
+      "shared_test_tools": [
+        "test/pve/b2_ekonomi.py",
+        "test/pve/b2_h1_defter_kaynak.test.mjs",
+        "test/pve/b2_h1_dogrulayici_test.py",
+        "test/pve/b2_h1_gates.py",
+        "test/pve/b2_h1_ledger.mjs",
+        "test/pve/b2_h1_ledger_ozet.py",
+        "test/pve/b2_h1_ledger_run.py",
+        "test/pve/b2_koz_kos.py",
+        "test/pve/koz_gercek.mjs",
+        "tools/kabul/b2_girdi_esitligi.py",
+        "tools/kabul/h1/etkin_girdi_denetle.py",
+        "tools/kabul/h1/h1_dogrula.py",
+        "tools/kabul/h1/h1_kos.py",
+        "tools/kabul/h1/koz_geribesleme.py",
+        "tools/kabul/h1/negatif_test.py",
+        "tools/kabul/h1/sentetik_kabul_test.py"
+      ],
+      "total_files": 18
+    },
+    {
+      "sha": "e7504f90d39603fca7bccea8825e7fc5b16635d6",
+      "date": "2026-12-07",
+      "author": "fatihkurnzz",
+      "subject": "docs(b2): deliver complete original GPT-Neon archive locally; leave integration choices to Batu",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 4
+    },
+    {
+      "sha": "f23613a6c4846991ea7cd8d89ba64f28529aa0ee",
+      "date": "2026-12-07",
+      "author": "fatihkurnzz",
+      "subject": "docs(b2): mount complete GPT-Neon source-only intake in existing Batu stage; Drive remains blocked",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 2
+    },
+    {
+      "sha": "9da483830539864f608bb28aa07594624f314020",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "Yonetim: GPT+Neon REV02 teknik teslim alim makbuzu (BLOCKED: Drive erisimi yok)",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 1
+    },
+    {
+      "sha": "bf958c0ace86e3450824c8c2bd46b061c57e5a81",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "Yonetim: nihai devir belgesi (DEVIR_2) alindi, Neon test destegi bes belge, yol haritasi eki",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 7
+    },
+    {
+      "sha": "d09c56f5fa23f29482d05a01c5ce963a5c1aa2b6",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "Paket: Neon Rev3 entegrasyonu sonrasi yeniden uretildi",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 6
+    },
+    {
+      "sha": "9b9d54be6fe1e4ebce5c7382fdc3b9833a82f7d5",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "Entegrasyon: Neon Rev3 O-5/O-6/O-8/O-10 + p33 serit (fd27d02) alindi; birlesik dogrulama acik",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 0
+    },
+    {
+      "sha": "859ef66111093ef6f36f3ffa12cba0a9d1b9a296",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "B2/R29 Tur 4 BAŞARISIZ: T4_6 (a43f8f3a…) R29 650M ilk dalgada ihlal (Sv40 1/0, Sv46 1/1, Sv58 3/2, Sv64 4/3); erken başarısızlık, kalan koşular atlandı; kök neden: kurulum imzası 204/864 kurulumu olağandan ayırt etmiyor (fren ulaşmıyor, 800/800 bayt aynı); ürün tablosu değişmedi; D-2 Batu devri, Antigravity kaydı, tohum kaydı 760M",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 13
+    },
+    {
+      "sha": "b9c79a798bc73e8dd4d9fe1ea172584c0d9ca43d",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "B2: Antigravity iş bölümü kaydı (koşu durumları, Tur 4 matris checkpoint 26/54, etkin girdi karmaları, komutlar); aday henüz yok",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 31
+    },
+    {
+      "sha": "cc213a4fb45e8db121d68c83679770789b2ca797",
+      "date": "2026-12-07",
+      "author": "Claude",
+      "subject": "B2/O-7 dalga arası hedef çerçevesi + O-8 açılış kartı ilk dalga yerleşiminden sonra (tarayıcı kanıtı); O-10 kök neden (boss arka plan perdesinin arkasında); O-5/O-6/O-10 düzeltmesi Neon'a devredildi",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 21
+    },
+    {
+      "sha": "c5241f2a8424a3375ba9d163778dcf52b77a0831",
+      "date": "2026-12-04",
+      "author": "Antigravity",
+      "subject": "B3 koordinasyon: gorsel kabul esigi 85/100 hedef 90/100 kullanici karari (KORANT_B3_GORSEL_KABUL_85_90.patch)",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 4
+    },
+    {
+      "sha": "0c20fbab08112530ac134fbd84b7d8a4697ba04e",
+      "date": "2026-12-04",
+      "author": "Antigravity",
+      "subject": "B3 Dalga 1 Rev3: P35-089/090 portrait TR .mbtns 6.5px alt tasma duzeltmesi",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 1
+    },
+    {
+      "sha": "1b7361ee85ead1d348524a55b95e5cbee87825ef",
+      "date": "2026-12-04",
+      "author": "Antigravity",
+      "subject": "B3 Dalga 1 Rev3: V6 varlıklar, Çanta/Örs/Savaş Sonucu P1-P3 düzeltmeleri ve paketleyici docs ayrımı",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 18
+    },
+    {
+      "sha": "875bdc9e5f6e8de5681a6fe1896f192747d6f7d0",
+      "date": "2026-12-04",
+      "author": "fatihkurnzz",
+      "subject": "B3: GPT 6d7dc51 plani isleme, 4 rota duzeltmesi, Savas HUD kusur kaydi, tek birlesik Gemini paketi ve RESUME checkpoint",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 3
+    },
+    {
+      "sha": "36333a7a9c3b00a2919bd1223b32c97223068c61",
+      "date": "2026-12-04",
+      "author": "fatihkurnzz",
+      "subject": "B3 Dalga 1: Neon Medium yeniden denetimi, serit kuyruk temizligi ve 12 baglam dogrulamasi",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 22
+    },
+    {
+      "sha": "6e773152899264699884f5347c337ad31a7b2849",
+      "date": "2026-12-04",
+      "author": "Fatih Kurnaz",
+      "subject": "B2 H1: publish sealed correction evidence and Neon handoff",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 55
+    },
+    {
+      "sha": "70f068ebd7c8b8e65702135c8b6c2202ebc105ff",
+      "date": "2026-12-04",
+      "author": "fatihkurnzz",
+      "subject": "B3 Dalga 1 v3: Gemini 2-paket yerlesim/varlik entegrasyonu, EN AKCE->GOLD ve tam dogrulama",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 63
+    },
+    {
+      "sha": "e24f778e9307cfc0c07fe8935c7429ab4917a253",
+      "date": "2026-12-04",
+      "author": "fatihkurnzz",
+      "subject": "B3 Dalga 1 v2: 4 kusur giderimi, kompakt Canta/Ors, 50/50 kanit ve Gemini ZIP",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 38
+    },
+    {
+      "sha": "eec4c9377f079f1deac18bf1021dc0c0fed30d53",
+      "date": "2026-12-04",
+      "author": "fatihkurnzz",
+      "subject": "B3 Dalga 1: Neon uygulama ve Codex teknik test başlangıcı",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 1
+    },
+    {
+      "sha": "2295f68e6df82d358218b3aedd642b4356fa696f",
+      "date": "2026-12-03",
+      "author": "Fatih Kurnaz",
+      "subject": "B2 Köz: record storage and product-rule decisions for Neon",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 1
+    },
+    {
+      "sha": "3227a668ee69e79094e95a84ee3910adf2ccc95b",
+      "date": "2026-12-03",
+      "author": "Claude",
+      "subject": "B2-01 Opus: düzenek nadir yan statları örneklemiyor (K5); fren adayı askıda; Neon NI-2, Codex CX-3",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 11
+    },
+    {
+      "sha": "1f5c20dcbc418dd3a4d4a6ac15777d5c45cfec56",
+      "date": "2026-12-03",
+      "author": "Claude",
+      "subject": "B2-01 Opus: kök neden bulguları, reddedilen adaylar, Codex/Neon istekleri, ölçüm araçları",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 12
+    },
+    {
+      "sha": "80b5f243731036e881ef11e7cff91a345932141b",
+      "date": "2026-12-03",
+      "author": "fatihkurnzz",
+      "subject": "B0-02: B0 kapanis belgeleri guncellendi (GitHub aktarimi, Neon/Codex yazma dogrulamasi, ekip rolleri, B4 tek yazarli dosya sinirlari)",
+      "shared_test_tools_count": 0,
+      "shared_test_tools": [],
+      "total_files": 4
+    }
+  ],
+  "neon_touched_shared_test_tools_files": {
+    "tools/kabul/medya_uret.mjs": [
+      {
+        "sha": "adff46ee50",
+        "date": "2026-12-10",
+        "subject": "HUD v11: sohbet ve alt menü bölgeleri iki halkta ≥90 (yazı ayarı, sahne geçiş sınırı); Elentha arma dosyası ve neon-crest bağı kaldırıldı"
+      }
+    ],
+    "oyun-son/shared/content.js": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "oyun-son/shared/metaops.js": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "oyun-son/shared/world.js": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "test/birim/cevrimici_odul.mjs": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "test/birim/ses_denetim.mjs": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "test/ses/ses_baglanti.mjs": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "test/ses/ses_manifest.py": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "test/statik/dosya_siniri.mjs": [
+      {
+        "sha": "a00c7c493d",
+        "date": "2026-12-08",
+        "subject": "Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi"
+      },
+      {
+        "sha": "parent:0335b17 (team-b/batu-devam Faz 2 ara checkpoint)",
+        "date": "2026-12-08/10",
+        "subject": "P7A-AL, P7A-LOCAL, E-ENERJI (+120), K-12, EN, O-12, §14/§15 Eski Muzik Degisimi & ACE-Step MIT, Yeniden Paketleme + Claude Fable GitHub Devir"
+      }
+    ],
+    "test/denge/KS1_KABUL_TANIMI.json": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/denge/R29_META_OLCUTU_v2.json": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/denge/kabul.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/denge/kabul_test.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/denge/r28_ozet.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/denge/r29_secici_test.mjs": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/denge/rev04_guard_test.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "tools/denge/meydan_kalibre.mjs": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "tools/denge/r29_secici.mjs": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "tools/kabul/b2_girdi_esitligi.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      },
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      },
+      {
+        "sha": "katki_matrisi",
+        "date": "2026-12-08/10",
+        "subject": "Opus REV04 devir paketi devralma, T2'nin 59/108'den aynı tohumla tamamlanması (FAIL R28 0/R29 3), Opus 9206c28 + GPT f318e7e birlesimi (KIT_URUN=1), b2_girdi_esitligi cakisma cozumu, paket yenileme, 12/12 bayt esdegerlik"
+      }
+    ],
+    "tools/kabul/holdout_on_kontrol.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "tools/kabul/holdout_on_kontrol_test.py": [
+      {
+        "sha": "20547cc648",
+        "date": "2026-12-08",
+        "subject": "R28/R29 REV04: Neon+GPT REV04 araç yaması (rev04_araclar.patch, SHA-256 c8543c08…) tam 8587ca9b üzerinde uygulandı"
+      }
+    ],
+    "test/pve/b2_ekonomi.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_h1_defter_kaynak.test.mjs": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_h1_dogrulayici_test.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_h1_gates.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_h1_ledger.mjs": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_h1_ledger_ozet.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_h1_ledger_run.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/b2_koz_kos.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "test/pve/koz_gercek.mjs": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "tools/kabul/h1/etkin_girdi_denetle.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "tools/kabul/h1/h1_dogrula.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "tools/kabul/h1/h1_kos.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "tools/kabul/h1/koz_geribesleme.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "tools/kabul/h1/negatif_test.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ],
+    "tools/kabul/h1/sentetik_kabul_test.py": [
+      {
+        "sha": "62e29ce4ff",
+        "date": "2026-12-07",
+        "subject": "B2: GPT+Neon kaynak girdisi alindi (01-09 yamalari semantik uzlastirildi, 73/73 hedefli test), makbuz ve yol haritasi durumu"
+      }
+    ]
+  }
+}
