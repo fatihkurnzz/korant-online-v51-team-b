@@ -1,0 +1,1920 @@
+{
+ "aciklama": "Web ACT komut adları (oyun-son/js/ui-*.js, `ACT.ad =` atamaları). Üretici: unity/tools/act_listesi.mjs",
+ "kaynak": "oyun-son/js/ui-*.js",
+ "dosyaSayisi": 56,
+ "atamaSayisi": 478,
+ "toplam": 461,
+ "dosyaBasina": {
+  "ui-ahir.js": 6,
+  "ui-anagorev.js": 5,
+  "ui-anit.js": 4,
+  "ui-ayarlar.js": 14,
+  "ui-balik.js": 5,
+  "ui-baskin.js": 3,
+  "ui-battle.js": 22,
+  "ui-cevrimici.js": 2,
+  "ui-core.js": 4,
+  "ui-denetci.js": 1,
+  "ui-destan.js": 8,
+  "ui-destek.js": 9,
+  "ui-diyalog.js": 2,
+  "ui-dunya.js": 12,
+  "ui-duyuru.js": 2,
+  "ui-envanter.js": 6,
+  "ui-erisim.js": 5,
+  "ui-esya.js": 12,
+  "ui-han.js": 4,
+  "ui-hisar.js": 8,
+  "ui-hub.js": 65,
+  "ui-isik.js": 4,
+  "ui-kahraman.js": 8,
+  "ui-kalicilik.js": 33,
+  "ui-kaplama.js": 1,
+  "ui-karaborsa.js": 2,
+  "ui-karakter.js": 4,
+  "ui-kesif.js": 12,
+  "ui-klan.js": 29,
+  "ui-meydan.js": 9,
+  "ui-minidizi.js": 5,
+  "ui-nobet.js": 6,
+  "ui-odeme.js": 23,
+  "ui-ogretici.js": 4,
+  "ui-olustur.js": 2,
+  "ui-party.js": 13,
+  "ui-pvp.js": 10,
+  "ui-rapor.js": 7,
+  "ui-rehber.js": 4,
+  "ui-ses.js": 1,
+  "ui-sinif.js": 5,
+  "ui-social.js": 22,
+  "ui-sunucu.js": 1,
+  "ui-town.js": 66,
+  "ui-yemin.js": 2,
+  "ui-yetenek.js": 3,
+  "ui-zafer.js": 2,
+  "ui-zindan.js": 1
+ },
+ "adlar": [
+  "achCat",
+  "achs",
+  "aeSes",
+  "aeSet",
+  "aeTog",
+  "aeTut",
+  "again",
+  "ahir",
+  "ahirAc",
+  "ahirBesle",
+  "ahirKusan",
+  "ahirSec",
+  "anit",
+  "anitGo",
+  "anvil",
+  "arenaRefresh",
+  "arenaVs",
+  "avantaj",
+  "avatarPick",
+  "avatarSet",
+  "avciRoute",
+  "ayCopy",
+  "ayEmek",
+  "ayFragman",
+  "ayLang",
+  "ayMotion",
+  "ayMute",
+  "ayNotifs",
+  "ayP33",
+  "ayProfile",
+  "aySetGfx",
+  "ayTest",
+  "backClan",
+  "backPvp",
+  "bag",
+  "bagBreak",
+  "bagF",
+  "bagGo",
+  "bagMarket",
+  "bagOne",
+  "bagPick",
+  "bagSrt",
+  "bakimBuy",
+  "balik",
+  "balikDefter",
+  "balikGo",
+  "balikRod",
+  "balikSat",
+  "baskin",
+  "baskinGo",
+  "binaKapat",
+  "block",
+  "blockAsk",
+  "breakWin",
+  "building",
+  "calClaim",
+  "calInfo",
+  "calendar",
+  "cbFull",
+  "cbSend",
+  "cbTab",
+  "chBack",
+  "chConv",
+  "chSend",
+  "charCreate",
+  "charSelect",
+  "charSwitch",
+  "charSwitchMenu",
+  "chatMenu",
+  "chatMini",
+  "chatOpen",
+  "clan",
+  "clanApply",
+  "clanClaim",
+  "clanCreate",
+  "clanDecline",
+  "clanHisar",
+  "clanJoin",
+  "clanLeave",
+  "clanPage",
+  "clanUnapply",
+  "clanhq",
+  "closeModal",
+  "closeWin",
+  "codex",
+  "collectionCat",
+  "collectionClaim",
+  "collectionMissing",
+  "collectionPage",
+  "collectionRewards",
+  "cpGo",
+  "craft",
+  "cxCls",
+  "cxItem",
+  "cxType",
+  "cxZone",
+  "czArena",
+  "czHall",
+  "czMarket",
+  "czpk",
+  "denetci",
+  "depthFloors",
+  "depthSweep",
+  "destan",
+  "destanBack",
+  "destanGo",
+  "destanMemory",
+  "destanOutro",
+  "destanPick",
+  "destanPlay",
+  "destanSel",
+  "devAsk",
+  "devEnergy",
+  "devGear",
+  "devGive",
+  "devLevel",
+  "devNo",
+  "devOff",
+  "devPremium",
+  "devReset",
+  "devRuler",
+  "devTest",
+  "devTut",
+  "devUnlock",
+  "devYes",
+  "dismantle",
+  "diyarMap",
+  "dlgClose",
+  "dlgNext",
+  "dmKart",
+  "drawer",
+  "emoOpen",
+  "emoPick",
+  "equip",
+  "erisim",
+  "evGo",
+  "exchange",
+  "exchangeDo",
+  "feudGo",
+  "frAccept",
+  "frAdd",
+  "frCancel",
+  "frDecline",
+  "frRemove",
+  "frRemoveAsk",
+  "frameSel",
+  "frameSet",
+  "friends",
+  "friendsMenu",
+  "fullscreen",
+  "gate",
+  "gateCapital",
+  "gateCarsi",
+  "gateCz",
+  "gateDestan",
+  "gateEvents",
+  "gateGo",
+  "gateKlan",
+  "gateMenu",
+  "gatePvp",
+  "gateZones",
+  "gfx",
+  "gfxReload",
+  "gfxSet",
+  "gift",
+  "goCapital",
+  "goCarsi",
+  "goKlan",
+  "goStage",
+  "hall",
+  "hallUp",
+  "han",
+  "hanIc",
+  "hanOnay",
+  "hanVazgec",
+  "havAtla",
+  "havKos",
+  "hotbar",
+  "hsAccept",
+  "hsAsk",
+  "hsDecline",
+  "hsHelp",
+  "hsInvite",
+  "hsLeave",
+  "hsSend",
+  "hub",
+  "ikGit",
+  "ikScroll",
+  "iksir",
+  "k11Kume",
+  "k11Sekme",
+  "karaborsa",
+  "karakter",
+  "kbBuy",
+  "kesif",
+  "kesifAl",
+  "kesifCik",
+  "kesifDon",
+  "kesifSure",
+  "klAccept",
+  "klBannerSave",
+  "klBuy",
+  "klCape",
+  "klDonate",
+  "klFac",
+  "klHq",
+  "klHunt",
+  "klInvite",
+  "klKick",
+  "klMember",
+  "klNotice",
+  "klNoticeSave",
+  "klOpen",
+  "klPair",
+  "klQuest",
+  "klRank",
+  "klReject",
+  "klSym",
+  "klTransfer",
+  "klanTab",
+  "kxEquip",
+  "kxF",
+  "kxPick",
+  "kxRot",
+  "kxSell",
+  "kxSlot",
+  "kxUnequip",
+  "kxUp",
+  "liveFind",
+  "logoutMenu",
+  "mail",
+  "mailBack",
+  "mailClaim",
+  "mailClaimAll",
+  "mailDelNo",
+  "mailDelete",
+  "mailOpen",
+  "mailSend",
+  "mailTo",
+  "market",
+  "marketBuy",
+  "marketCancel",
+  "marketCls",
+  "marketKind",
+  "marketKindOpen",
+  "marketPick",
+  "marketRar",
+  "marketSell",
+  "marketSort",
+  "marketSub",
+  "meydan",
+  "mine",
+  "mineCollect",
+  "mineTrade",
+  "mineUp",
+  "mnBaskin",
+  "mnFish",
+  "mnHisar",
+  "mnMain",
+  "mob",
+  "modInfo",
+  "mode",
+  "monthlyBonus",
+  "monthlyClaim",
+  "monument",
+  "mqClaim",
+  "mqGo",
+  "mqSel",
+  "mqTrack",
+  "msgMenu",
+  "mzBackDef",
+  "mzBuy",
+  "mzRefresh",
+  "nbClaim",
+  "nbGo",
+  "nbJoin",
+  "nbLeave",
+  "nbLobbyOff",
+  "news",
+  "next",
+  "nobet",
+  "notifCat",
+  "notifGo",
+  "notifQuiet",
+  "notifs",
+  "npcBuy",
+  "npcChild",
+  "npcKing",
+  "npcMerchant",
+  "npcSilah",
+  "npcTaki",
+  "npcWorm",
+  "npcZirh",
+  "olzCreate",
+  "onlineClaim",
+  "onlineOpen",
+  "otag",
+  "otagMenu",
+  "p23Hava",
+  "party",
+  "partyPath",
+  "pathBack",
+  "pathChange",
+  "pathGo",
+  "pathPick",
+  "pathRow",
+  "payBuy",
+  "payCard",
+  "payCur",
+  "pazar",
+  "pcard",
+  "pfGo",
+  "pick",
+  "pickGrade",
+  "pickUp",
+  "pm",
+  "portalMenu",
+  "premBuy",
+  "premium",
+  "premiumMenu",
+  "profile",
+  "promoDo",
+  "promoMenu",
+  "pzSayfa",
+  "pzSec",
+  "pzSet",
+  "pzTaki",
+  "qboxToggle",
+  "qlOpen",
+  "questBonus",
+  "questClaim",
+  "questGo",
+  "questLog",
+  "quests",
+  "quick",
+  "quoteMsg",
+  "rDecree",
+  "rGrant",
+  "rGrantGo",
+  "rRun",
+  "rVote",
+  "rVoteGo",
+  "rank",
+  "rankMenu",
+  "reforge",
+  "rehber",
+  "repBack",
+  "repList",
+  "repLog",
+  "repOpen",
+  "repReason",
+  "repSend",
+  "repSub",
+  "reportAsk",
+  "reports",
+  "rhGo",
+  "rhSel",
+  "rkClaim",
+  "rkFac",
+  "rkPer",
+  "rkRewards",
+  "savas",
+  "season",
+  "seasonBack",
+  "seasonTitle",
+  "sell",
+  "seriesClose",
+  "seriesDone",
+  "seriesLocked",
+  "seriesOpen",
+  "seriesPlay",
+  "server",
+  "sesToggle",
+  "settings",
+  "shop",
+  "shopBuy",
+  "skill",
+  "skillReset",
+  "skv",
+  "slot",
+  "sp",
+  "spCat",
+  "spClose",
+  "spList",
+  "spNew",
+  "spOpen",
+  "spSay",
+  "spSend",
+  "spin",
+  "stage",
+  "statReset",
+  "sub",
+  "supportMenu",
+  "svCz",
+  "svCzPk",
+  "svDivan",
+  "svEtkinlik",
+  "svGo",
+  "svQuick",
+  "svZindan",
+  "sweep",
+  "tab",
+  "tcArmors",
+  "tcBuy",
+  "tcCls",
+  "tcJewels",
+  "tcMats",
+  "tcPick",
+  "tcPickG",
+  "tcPlain",
+  "tcPot",
+  "tcSell",
+  "tcSub",
+  "tcWeapons",
+  "tier",
+  "tierInfo",
+  "titleLock",
+  "titlePick",
+  "titlePickSet",
+  "titleSet",
+  "titles",
+  "titlesMenu",
+  "tkEnter",
+  "tkPick",
+  "tp",
+  "travel",
+  "tuccar",
+  "tuccarSub",
+  "unblock",
+  "unequip",
+  "upClear",
+  "upOpt",
+  "upPrev",
+  "upgrade",
+  "vsAuto",
+  "vsBack",
+  "vsCoef",
+  "vsForm",
+  "vsReturn",
+  "vsStart",
+  "weeklyBonus",
+  "weeklyClaim",
+  "wheel",
+  "wheelBack",
+  "wheelFreeInfo",
+  "worldInfo",
+  "wormGo",
+  "yakutAl",
+  "yakutMenu",
+  "yashka",
+  "yashkaNobet",
+  "yeminGo",
+  "yeminRite",
+  "yes",
+  "ytAuto",
+  "ytCls",
+  "ytSel",
+  "zSec",
+  "zaferAl",
+  "zaferAniti",
+  "zone"
+ ],
+ "tanimYeri": {
+  "achCat": [
+   "ui-kalicilik.js"
+  ],
+  "achs": [
+   "ui-kalicilik.js"
+  ],
+  "aeSes": [
+   "ui-erisim.js"
+  ],
+  "aeSet": [
+   "ui-erisim.js"
+  ],
+  "aeTog": [
+   "ui-erisim.js"
+  ],
+  "aeTut": [
+   "ui-erisim.js"
+  ],
+  "again": [
+   "ui-battle.js"
+  ],
+  "ahir": [
+   "ui-ahir.js"
+  ],
+  "ahirAc": [
+   "ui-ahir.js"
+  ],
+  "ahirBesle": [
+   "ui-ahir.js"
+  ],
+  "ahirKusan": [
+   "ui-ahir.js"
+  ],
+  "ahirSec": [
+   "ui-ahir.js"
+  ],
+  "anit": [
+   "ui-anit.js"
+  ],
+  "anitGo": [
+   "ui-anit.js"
+  ],
+  "anvil": [
+   "ui-town.js"
+  ],
+  "arenaRefresh": [
+   "ui-battle.js"
+  ],
+  "arenaVs": [
+   "ui-battle.js"
+  ],
+  "avantaj": [
+   "ui-kesif.js"
+  ],
+  "avatarPick": [
+   "ui-hub.js"
+  ],
+  "avatarSet": [
+   "ui-hub.js"
+  ],
+  "avciRoute": [
+   "ui-battle.js"
+  ],
+  "ayCopy": [
+   "ui-ayarlar.js"
+  ],
+  "ayEmek": [
+   "ui-ayarlar.js"
+  ],
+  "ayFragman": [
+   "ui-ayarlar.js"
+  ],
+  "ayLang": [
+   "ui-ayarlar.js"
+  ],
+  "ayMotion": [
+   "ui-ayarlar.js"
+  ],
+  "ayMute": [
+   "ui-ayarlar.js"
+  ],
+  "ayNotifs": [
+   "ui-ayarlar.js"
+  ],
+  "ayP33": [
+   "ui-ayarlar.js"
+  ],
+  "ayProfile": [
+   "ui-ayarlar.js"
+  ],
+  "aySetGfx": [
+   "ui-ayarlar.js"
+  ],
+  "ayTest": [
+   "ui-ayarlar.js"
+  ],
+  "backClan": [
+   "ui-battle.js"
+  ],
+  "backPvp": [
+   "ui-battle.js"
+  ],
+  "bag": [
+   "ui-envanter.js"
+  ],
+  "bagBreak": [
+   "ui-pvp.js"
+  ],
+  "bagF": [
+   "ui-envanter.js"
+  ],
+  "bagGo": [
+   "ui-envanter.js"
+  ],
+  "bagMarket": [
+   "ui-pvp.js"
+  ],
+  "bagOne": [
+   "ui-envanter.js"
+  ],
+  "bagPick": [
+   "ui-envanter.js"
+  ],
+  "bagSrt": [
+   "ui-envanter.js"
+  ],
+  "bakimBuy": [
+   "ui-rapor.js"
+  ],
+  "balik": [
+   "ui-balik.js"
+  ],
+  "balikDefter": [
+   "ui-balik.js"
+  ],
+  "balikGo": [
+   "ui-balik.js"
+  ],
+  "balikRod": [
+   "ui-balik.js"
+  ],
+  "balikSat": [
+   "ui-balik.js"
+  ],
+  "baskin": [
+   "ui-baskin.js"
+  ],
+  "baskinGo": [
+   "ui-baskin.js"
+  ],
+  "binaKapat": [
+   "ui-ahir.js"
+  ],
+  "block": [
+   "ui-odeme.js"
+  ],
+  "blockAsk": [
+   "ui-odeme.js"
+  ],
+  "breakWin": [
+   "ui-town.js"
+  ],
+  "building": [
+   "ui-hub.js"
+  ],
+  "calClaim": [
+   "ui-kalicilik.js"
+  ],
+  "calInfo": [
+   "ui-kalicilik.js"
+  ],
+  "calendar": [
+   "ui-kalicilik.js"
+  ],
+  "cbFull": [
+   "ui-social.js"
+  ],
+  "cbSend": [
+   "ui-social.js"
+  ],
+  "cbTab": [
+   "ui-social.js"
+  ],
+  "chBack": [
+   "ui-social.js"
+  ],
+  "chConv": [
+   "ui-social.js"
+  ],
+  "chSend": [
+   "ui-social.js"
+  ],
+  "charCreate": [
+   "ui-olustur.js"
+  ],
+  "charSelect": [
+   "ui-karakter.js"
+  ],
+  "charSwitch": [
+   "ui-karakter.js"
+  ],
+  "charSwitchMenu": [
+   "ui-hub.js"
+  ],
+  "chatMenu": [
+   "ui-hub.js"
+  ],
+  "chatMini": [
+   "ui-social.js"
+  ],
+  "chatOpen": [
+   "ui-social.js"
+  ],
+  "clan": [
+   "ui-klan.js"
+  ],
+  "clanApply": [
+   "ui-klan.js"
+  ],
+  "clanClaim": [
+   "ui-klan.js"
+  ],
+  "clanCreate": [
+   "ui-klan.js"
+  ],
+  "clanDecline": [
+   "ui-klan.js"
+  ],
+  "clanHisar": [
+   "ui-hisar.js"
+  ],
+  "clanJoin": [
+   "ui-klan.js"
+  ],
+  "clanLeave": [
+   "ui-klan.js"
+  ],
+  "clanPage": [
+   "ui-social.js"
+  ],
+  "clanUnapply": [
+   "ui-klan.js"
+  ],
+  "clanhq": [
+   "ui-klan.js"
+  ],
+  "closeModal": [
+   "ui-core.js"
+  ],
+  "closeWin": [
+   "ui-core.js"
+  ],
+  "codex": [
+   "ui-esya.js",
+   "ui-rehber.js"
+  ],
+  "collectionCat": [
+   "ui-kalicilik.js"
+  ],
+  "collectionClaim": [
+   "ui-kalicilik.js"
+  ],
+  "collectionMissing": [
+   "ui-kalicilik.js"
+  ],
+  "collectionPage": [
+   "ui-kalicilik.js"
+  ],
+  "collectionRewards": [
+   "ui-kalicilik.js"
+  ],
+  "cpGo": [
+   "ui-social.js"
+  ],
+  "craft": [
+   "ui-town.js"
+  ],
+  "cxCls": [
+   "ui-esya.js"
+  ],
+  "cxItem": [
+   "ui-esya.js"
+  ],
+  "cxType": [
+   "ui-esya.js"
+  ],
+  "cxZone": [
+   "ui-esya.js"
+  ],
+  "czArena": [
+   "ui-hub.js"
+  ],
+  "czHall": [
+   "ui-hub.js"
+  ],
+  "czMarket": [
+   "ui-hub.js"
+  ],
+  "czpk": [
+   "ui-hub.js",
+   "ui-meydan.js"
+  ],
+  "denetci": [
+   "ui-denetci.js"
+  ],
+  "depthFloors": [
+   "ui-pvp.js"
+  ],
+  "depthSweep": [
+   "ui-pvp.js"
+  ],
+  "destan": [
+   "ui-destan.js"
+  ],
+  "destanBack": [
+   "ui-destan.js"
+  ],
+  "destanGo": [
+   "ui-destan.js"
+  ],
+  "destanMemory": [
+   "ui-destan.js"
+  ],
+  "destanOutro": [
+   "ui-destan.js"
+  ],
+  "destanPick": [
+   "ui-destan.js"
+  ],
+  "destanPlay": [
+   "ui-destan.js"
+  ],
+  "destanSel": [
+   "ui-destan.js"
+  ],
+  "devAsk": [
+   "ui-kalicilik.js"
+  ],
+  "devEnergy": [
+   "ui-hub.js"
+  ],
+  "devGear": [
+   "ui-hub.js"
+  ],
+  "devGive": [
+   "ui-hub.js"
+  ],
+  "devLevel": [
+   "ui-hub.js"
+  ],
+  "devNo": [
+   "ui-kalicilik.js"
+  ],
+  "devOff": [
+   "ui-kalicilik.js"
+  ],
+  "devPremium": [
+   "ui-town.js"
+  ],
+  "devReset": [
+   "ui-hub.js"
+  ],
+  "devRuler": [
+   "ui-dunya.js"
+  ],
+  "devTest": [
+   "ui-kalicilik.js"
+  ],
+  "devTut": [
+   "ui-kalicilik.js"
+  ],
+  "devUnlock": [
+   "ui-hub.js"
+  ],
+  "devYes": [
+   "ui-kalicilik.js"
+  ],
+  "dismantle": [
+   "ui-town.js"
+  ],
+  "diyarMap": [
+   "ui-dunya.js"
+  ],
+  "dlgClose": [
+   "ui-diyalog.js"
+  ],
+  "dlgNext": [
+   "ui-diyalog.js"
+  ],
+  "dmKart": [
+   "ui-dunya.js"
+  ],
+  "drawer": [
+   "ui-ayarlar.js",
+   "ui-hub.js"
+  ],
+  "emoOpen": [
+   "ui-social.js"
+  ],
+  "emoPick": [
+   "ui-social.js"
+  ],
+  "equip": [
+   "ui-party.js"
+  ],
+  "erisim": [
+   "ui-erisim.js"
+  ],
+  "evGo": [
+   "ui-kalicilik.js"
+  ],
+  "exchange": [
+   "ui-battle.js"
+  ],
+  "exchangeDo": [
+   "ui-battle.js"
+  ],
+  "feudGo": [
+   "ui-meydan.js"
+  ],
+  "frAccept": [
+   "ui-odeme.js"
+  ],
+  "frAdd": [
+   "ui-odeme.js"
+  ],
+  "frCancel": [
+   "ui-odeme.js"
+  ],
+  "frDecline": [
+   "ui-odeme.js"
+  ],
+  "frRemove": [
+   "ui-odeme.js"
+  ],
+  "frRemoveAsk": [
+   "ui-odeme.js"
+  ],
+  "frameSel": [
+   "ui-social.js"
+  ],
+  "frameSet": [
+   "ui-social.js"
+  ],
+  "friends": [
+   "ui-odeme.js"
+  ],
+  "friendsMenu": [
+   "ui-odeme.js"
+  ],
+  "fullscreen": [
+   "ui-hub.js"
+  ],
+  "gate": [
+   "ui-battle.js",
+   "ui-meydan.js"
+  ],
+  "gateCapital": [
+   "ui-hub.js"
+  ],
+  "gateCarsi": [
+   "ui-hub.js"
+  ],
+  "gateCz": [
+   "ui-hub.js"
+  ],
+  "gateDestan": [
+   "ui-hub.js"
+  ],
+  "gateEvents": [
+   "ui-hub.js"
+  ],
+  "gateGo": [
+   "ui-hub.js"
+  ],
+  "gateKlan": [
+   "ui-hub.js"
+  ],
+  "gateMenu": [
+   "ui-hub.js"
+  ],
+  "gatePvp": [
+   "ui-hub.js"
+  ],
+  "gateZones": [
+   "ui-hub.js"
+  ],
+  "gfx": [
+   "ui-ayarlar.js",
+   "ui-isik.js"
+  ],
+  "gfxReload": [
+   "ui-isik.js"
+  ],
+  "gfxSet": [
+   "ui-isik.js"
+  ],
+  "gift": [
+   "ui-town.js"
+  ],
+  "goCapital": [
+   "ui-hub.js"
+  ],
+  "goCarsi": [
+   "ui-hub.js"
+  ],
+  "goKlan": [
+   "ui-hub.js"
+  ],
+  "goStage": [
+   "ui-esya.js"
+  ],
+  "hall": [
+   "ui-meydan.js",
+   "ui-town.js"
+  ],
+  "hallUp": [
+   "ui-town.js"
+  ],
+  "han": [
+   "ui-han.js"
+  ],
+  "hanIc": [
+   "ui-han.js"
+  ],
+  "hanOnay": [
+   "ui-han.js"
+  ],
+  "hanVazgec": [
+   "ui-han.js"
+  ],
+  "havAtla": [
+   "ui-kesif.js"
+  ],
+  "havKos": [
+   "ui-kesif.js"
+  ],
+  "hotbar": [
+   "ui-hub.js"
+  ],
+  "hsAccept": [
+   "ui-hisar.js"
+  ],
+  "hsAsk": [
+   "ui-hisar.js"
+  ],
+  "hsDecline": [
+   "ui-hisar.js"
+  ],
+  "hsHelp": [
+   "ui-hisar.js"
+  ],
+  "hsInvite": [
+   "ui-hisar.js"
+  ],
+  "hsLeave": [
+   "ui-hisar.js"
+  ],
+  "hsSend": [
+   "ui-hisar.js"
+  ],
+  "hub": [
+   "ui-hub.js"
+  ],
+  "ikGit": [
+   "ui-town.js"
+  ],
+  "ikScroll": [
+   "ui-town.js"
+  ],
+  "iksir": [
+   "ui-town.js"
+  ],
+  "k11Kume": [
+   "ui-hub.js"
+  ],
+  "k11Sekme": [
+   "ui-hub.js"
+  ],
+  "karaborsa": [
+   "ui-karaborsa.js"
+  ],
+  "karakter": [
+   "ui-party.js"
+  ],
+  "kbBuy": [
+   "ui-karaborsa.js"
+  ],
+  "kesif": [
+   "ui-kesif.js"
+  ],
+  "kesifAl": [
+   "ui-kesif.js"
+  ],
+  "kesifCik": [
+   "ui-kesif.js"
+  ],
+  "kesifDon": [
+   "ui-kesif.js"
+  ],
+  "kesifSure": [
+   "ui-kesif.js"
+  ],
+  "klAccept": [
+   "ui-klan.js"
+  ],
+  "klBannerSave": [
+   "ui-klan.js"
+  ],
+  "klBuy": [
+   "ui-klan.js"
+  ],
+  "klCape": [
+   "ui-klan.js"
+  ],
+  "klDonate": [
+   "ui-klan.js"
+  ],
+  "klFac": [
+   "ui-klan.js"
+  ],
+  "klHq": [
+   "ui-klan.js"
+  ],
+  "klHunt": [
+   "ui-klan.js"
+  ],
+  "klInvite": [
+   "ui-klan.js"
+  ],
+  "klKick": [
+   "ui-klan.js"
+  ],
+  "klMember": [
+   "ui-klan.js"
+  ],
+  "klNotice": [
+   "ui-klan.js"
+  ],
+  "klNoticeSave": [
+   "ui-klan.js"
+  ],
+  "klOpen": [
+   "ui-klan.js"
+  ],
+  "klPair": [
+   "ui-klan.js"
+  ],
+  "klQuest": [
+   "ui-klan.js"
+  ],
+  "klRank": [
+   "ui-klan.js"
+  ],
+  "klReject": [
+   "ui-klan.js"
+  ],
+  "klSym": [
+   "ui-klan.js"
+  ],
+  "klTransfer": [
+   "ui-klan.js"
+  ],
+  "klanTab": [
+   "ui-hub.js"
+  ],
+  "kxEquip": [
+   "ui-kahraman.js"
+  ],
+  "kxF": [
+   "ui-kahraman.js"
+  ],
+  "kxPick": [
+   "ui-kahraman.js"
+  ],
+  "kxRot": [
+   "ui-kahraman.js"
+  ],
+  "kxSell": [
+   "ui-kahraman.js"
+  ],
+  "kxSlot": [
+   "ui-kahraman.js"
+  ],
+  "kxUnequip": [
+   "ui-kahraman.js"
+  ],
+  "kxUp": [
+   "ui-kahraman.js"
+  ],
+  "liveFind": [
+   "ui-battle.js"
+  ],
+  "logoutMenu": [
+   "ui-hub.js"
+  ],
+  "mail": [
+   "ui-town.js"
+  ],
+  "mailBack": [
+   "ui-town.js"
+  ],
+  "mailClaim": [
+   "ui-town.js"
+  ],
+  "mailClaimAll": [
+   "ui-town.js"
+  ],
+  "mailDelNo": [
+   "ui-town.js"
+  ],
+  "mailDelete": [
+   "ui-town.js"
+  ],
+  "mailOpen": [
+   "ui-town.js"
+  ],
+  "mailSend": [
+   "ui-town.js"
+  ],
+  "mailTo": [
+   "ui-town.js"
+  ],
+  "market": [
+   "ui-town.js"
+  ],
+  "marketBuy": [
+   "ui-town.js"
+  ],
+  "marketCancel": [
+   "ui-town.js"
+  ],
+  "marketCls": [
+   "ui-town.js"
+  ],
+  "marketKind": [
+   "ui-town.js"
+  ],
+  "marketKindOpen": [
+   "ui-town.js"
+  ],
+  "marketPick": [
+   "ui-town.js"
+  ],
+  "marketRar": [
+   "ui-town.js"
+  ],
+  "marketSell": [
+   "ui-town.js"
+  ],
+  "marketSort": [
+   "ui-town.js"
+  ],
+  "marketSub": [
+   "ui-town.js"
+  ],
+  "meydan": [
+   "ui-meydan.js"
+  ],
+  "mine": [
+   "ui-town.js"
+  ],
+  "mineCollect": [
+   "ui-town.js"
+  ],
+  "mineTrade": [
+   "ui-town.js"
+  ],
+  "mineUp": [
+   "ui-town.js"
+  ],
+  "mnBaskin": [
+   "ui-baskin.js"
+  ],
+  "mnFish": [
+   "ui-hub.js"
+  ],
+  "mnHisar": [
+   "ui-hub.js"
+  ],
+  "mnMain": [
+   "ui-hub.js"
+  ],
+  "mob": [
+   "ui-esya.js"
+  ],
+  "modInfo": [
+   "ui-pvp.js"
+  ],
+  "mode": [
+   "ui-battle.js"
+  ],
+  "monthlyBonus": [
+   "ui-kalicilik.js"
+  ],
+  "monthlyClaim": [
+   "ui-kalicilik.js"
+  ],
+  "monument": [
+   "ui-social.js"
+  ],
+  "mqClaim": [
+   "ui-anagorev.js"
+  ],
+  "mqGo": [
+   "ui-anagorev.js"
+  ],
+  "mqSel": [
+   "ui-anagorev.js"
+  ],
+  "mqTrack": [
+   "ui-anagorev.js"
+  ],
+  "msgMenu": [
+   "ui-odeme.js"
+  ],
+  "mzBackDef": [
+   "ui-meydan.js"
+  ],
+  "mzBuy": [
+   "ui-meydan.js"
+  ],
+  "mzRefresh": [
+   "ui-meydan.js"
+  ],
+  "nbClaim": [
+   "ui-nobet.js"
+  ],
+  "nbGo": [
+   "ui-nobet.js"
+  ],
+  "nbJoin": [
+   "ui-nobet.js"
+  ],
+  "nbLeave": [
+   "ui-nobet.js"
+  ],
+  "nbLobbyOff": [
+   "ui-nobet.js"
+  ],
+  "news": [
+   "ui-destek.js",
+   "ui-duyuru.js"
+  ],
+  "next": [
+   "ui-battle.js"
+  ],
+  "nobet": [
+   "ui-nobet.js"
+  ],
+  "notifCat": [
+   "ui-kalicilik.js"
+  ],
+  "notifGo": [
+   "ui-kalicilik.js"
+  ],
+  "notifQuiet": [
+   "ui-kalicilik.js"
+  ],
+  "notifs": [
+   "ui-duyuru.js",
+   "ui-kalicilik.js"
+  ],
+  "npcBuy": [
+   "ui-ogretici.js"
+  ],
+  "npcChild": [
+   "ui-ogretici.js"
+  ],
+  "npcKing": [
+   "ui-hub.js"
+  ],
+  "npcMerchant": [
+   "ui-ogretici.js"
+  ],
+  "npcSilah": [
+   "ui-town.js"
+  ],
+  "npcTaki": [
+   "ui-town.js"
+  ],
+  "npcWorm": [
+   "ui-ogretici.js"
+  ],
+  "npcZirh": [
+   "ui-town.js"
+  ],
+  "olzCreate": [
+   "ui-olustur.js"
+  ],
+  "onlineClaim": [
+   "ui-cevrimici.js"
+  ],
+  "onlineOpen": [
+   "ui-cevrimici.js"
+  ],
+  "otag": [
+   "ui-dunya.js"
+  ],
+  "otagMenu": [
+   "ui-dunya.js"
+  ],
+  "p23Hava": [
+   "ui-hub.js"
+  ],
+  "party": [
+   "ui-party.js"
+  ],
+  "partyPath": [
+   "ui-party.js"
+  ],
+  "pathBack": [
+   "ui-sinif.js"
+  ],
+  "pathChange": [
+   "ui-sinif.js"
+  ],
+  "pathGo": [
+   "ui-sinif.js"
+  ],
+  "pathPick": [
+   "ui-sinif.js"
+  ],
+  "pathRow": [
+   "ui-sinif.js"
+  ],
+  "payBuy": [
+   "ui-odeme.js"
+  ],
+  "payCard": [
+   "ui-odeme.js"
+  ],
+  "payCur": [
+   "ui-odeme.js"
+  ],
+  "pazar": [
+   "ui-town.js"
+  ],
+  "pcard": [
+   "ui-social.js"
+  ],
+  "pfGo": [
+   "ui-hub.js"
+  ],
+  "pick": [
+   "ui-town.js"
+  ],
+  "pickGrade": [
+   "ui-town.js"
+  ],
+  "pickUp": [
+   "ui-esya.js"
+  ],
+  "pm": [
+   "ui-social.js"
+  ],
+  "portalMenu": [
+   "ui-hub.js"
+  ],
+  "premBuy": [
+   "ui-town.js"
+  ],
+  "premium": [
+   "ui-town.js"
+  ],
+  "premiumMenu": [
+   "ui-hub.js"
+  ],
+  "profile": [
+   "ui-hub.js",
+   "ui-kalicilik.js"
+  ],
+  "promoDo": [
+   "ui-hub.js"
+  ],
+  "promoMenu": [
+   "ui-hub.js"
+  ],
+  "pzSayfa": [
+   "ui-town.js"
+  ],
+  "pzSec": [
+   "ui-town.js"
+  ],
+  "pzSet": [
+   "ui-town.js"
+  ],
+  "pzTaki": [
+   "ui-hub.js"
+  ],
+  "qboxToggle": [
+   "ui-hub.js"
+  ],
+  "qlOpen": [
+   "ui-hub.js"
+  ],
+  "questBonus": [
+   "ui-town.js"
+  ],
+  "questClaim": [
+   "ui-town.js"
+  ],
+  "questGo": [
+   "ui-town.js"
+  ],
+  "questLog": [
+   "ui-hub.js"
+  ],
+  "quests": [
+   "ui-anagorev.js",
+   "ui-kalicilik.js",
+   "ui-town.js"
+  ],
+  "quick": [
+   "ui-hub.js"
+  ],
+  "quoteMsg": [
+   "ui-odeme.js"
+  ],
+  "rDecree": [
+   "ui-dunya.js"
+  ],
+  "rGrant": [
+   "ui-dunya.js"
+  ],
+  "rGrantGo": [
+   "ui-dunya.js"
+  ],
+  "rRun": [
+   "ui-dunya.js"
+  ],
+  "rVote": [
+   "ui-dunya.js"
+  ],
+  "rVoteGo": [
+   "ui-dunya.js"
+  ],
+  "rank": [
+   "ui-social.js"
+  ],
+  "rankMenu": [
+   "ui-hub.js"
+  ],
+  "reforge": [
+   "ui-town.js"
+  ],
+  "rehber": [
+   "ui-rehber.js"
+  ],
+  "repBack": [
+   "ui-rapor.js"
+  ],
+  "repList": [
+   "ui-rapor.js"
+  ],
+  "repLog": [
+   "ui-rapor.js"
+  ],
+  "repOpen": [
+   "ui-rapor.js"
+  ],
+  "repReason": [
+   "ui-odeme.js"
+  ],
+  "repSend": [
+   "ui-odeme.js"
+  ],
+  "repSub": [
+   "ui-rapor.js"
+  ],
+  "reportAsk": [
+   "ui-odeme.js"
+  ],
+  "reports": [
+   "ui-rapor.js"
+  ],
+  "rhGo": [
+   "ui-rehber.js"
+  ],
+  "rhSel": [
+   "ui-rehber.js"
+  ],
+  "rkClaim": [
+   "ui-social.js"
+  ],
+  "rkFac": [
+   "ui-social.js"
+  ],
+  "rkPer": [
+   "ui-social.js"
+  ],
+  "rkRewards": [
+   "ui-social.js"
+  ],
+  "savas": [
+   "ui-hub.js",
+   "ui-kesif.js"
+  ],
+  "season": [
+   "ui-pvp.js"
+  ],
+  "seasonBack": [
+   "ui-meydan.js",
+   "ui-pvp.js"
+  ],
+  "seasonTitle": [
+   "ui-pvp.js"
+  ],
+  "sell": [
+   "ui-town.js"
+  ],
+  "seriesClose": [
+   "ui-minidizi.js"
+  ],
+  "seriesDone": [
+   "ui-minidizi.js"
+  ],
+  "seriesLocked": [
+   "ui-minidizi.js"
+  ],
+  "seriesOpen": [
+   "ui-minidizi.js"
+  ],
+  "seriesPlay": [
+   "ui-minidizi.js"
+  ],
+  "server": [
+   "ui-sunucu.js"
+  ],
+  "sesToggle": [
+   "ui-ses.js"
+  ],
+  "settings": [
+   "ui-ayarlar.js"
+  ],
+  "shop": [
+   "ui-odeme.js"
+  ],
+  "shopBuy": [
+   "ui-odeme.js"
+  ],
+  "skill": [
+   "ui-party.js"
+  ],
+  "skillReset": [
+   "ui-party.js"
+  ],
+  "skv": [
+   "ui-party.js"
+  ],
+  "slot": [
+   "ui-party.js"
+  ],
+  "sp": [
+   "ui-party.js"
+  ],
+  "spCat": [
+   "ui-destek.js"
+  ],
+  "spClose": [
+   "ui-destek.js"
+  ],
+  "spList": [
+   "ui-destek.js"
+  ],
+  "spNew": [
+   "ui-destek.js"
+  ],
+  "spOpen": [
+   "ui-destek.js"
+  ],
+  "spSay": [
+   "ui-destek.js"
+  ],
+  "spSend": [
+   "ui-destek.js"
+  ],
+  "spin": [
+   "ui-town.js"
+  ],
+  "stage": [
+   "ui-battle.js"
+  ],
+  "statReset": [
+   "ui-party.js"
+  ],
+  "sub": [
+   "ui-party.js"
+  ],
+  "supportMenu": [
+   "ui-destek.js"
+  ],
+  "svCz": [
+   "ui-hub.js"
+  ],
+  "svCzPk": [
+   "ui-kesif.js"
+  ],
+  "svDivan": [
+   "ui-hub.js"
+  ],
+  "svEtkinlik": [
+   "ui-kesif.js"
+  ],
+  "svGo": [
+   "ui-hub.js"
+  ],
+  "svQuick": [
+   "ui-hub.js"
+  ],
+  "svZindan": [
+   "ui-kesif.js"
+  ],
+  "sweep": [
+   "ui-battle.js"
+  ],
+  "tab": [
+   "ui-core.js",
+   "ui-kaplama.js"
+  ],
+  "tcArmors": [
+   "ui-hub.js"
+  ],
+  "tcBuy": [
+   "ui-town.js"
+  ],
+  "tcCls": [
+   "ui-town.js"
+  ],
+  "tcJewels": [
+   "ui-hub.js"
+  ],
+  "tcMats": [
+   "ui-hub.js"
+  ],
+  "tcPick": [
+   "ui-town.js"
+  ],
+  "tcPickG": [
+   "ui-town.js"
+  ],
+  "tcPlain": [
+   "ui-town.js"
+  ],
+  "tcPot": [
+   "ui-town.js"
+  ],
+  "tcSell": [
+   "ui-town.js"
+  ],
+  "tcSub": [
+   "ui-town.js"
+  ],
+  "tcWeapons": [
+   "ui-hub.js"
+  ],
+  "tier": [
+   "ui-pvp.js"
+  ],
+  "tierInfo": [
+   "ui-pvp.js"
+  ],
+  "titleLock": [
+   "ui-kalicilik.js"
+  ],
+  "titlePick": [
+   "ui-kalicilik.js"
+  ],
+  "titlePickSet": [
+   "ui-kalicilik.js"
+  ],
+  "titleSet": [
+   "ui-kalicilik.js"
+  ],
+  "titles": [
+   "ui-kalicilik.js"
+  ],
+  "titlesMenu": [
+   "ui-kalicilik.js"
+  ],
+  "tkEnter": [
+   "ui-karakter.js"
+  ],
+  "tkPick": [
+   "ui-karakter.js"
+  ],
+  "tp": [
+   "ui-party.js"
+  ],
+  "travel": [
+   "ui-hub.js"
+  ],
+  "tuccar": [
+   "ui-town.js"
+  ],
+  "tuccarSub": [
+   "ui-town.js"
+  ],
+  "unblock": [
+   "ui-odeme.js"
+  ],
+  "unequip": [
+   "ui-party.js"
+  ],
+  "upClear": [
+   "ui-esya.js"
+  ],
+  "upOpt": [
+   "ui-esya.js"
+  ],
+  "upPrev": [
+   "ui-esya.js"
+  ],
+  "upgrade": [
+   "ui-esya.js",
+   "ui-isik.js"
+  ],
+  "vsAuto": [
+   "ui-battle.js"
+  ],
+  "vsBack": [
+   "ui-battle.js"
+  ],
+  "vsCoef": [
+   "ui-battle.js"
+  ],
+  "vsForm": [
+   "ui-battle.js"
+  ],
+  "vsReturn": [
+   "ui-battle.js"
+  ],
+  "vsStart": [
+   "ui-battle.js"
+  ],
+  "weeklyBonus": [
+   "ui-kalicilik.js"
+  ],
+  "weeklyClaim": [
+   "ui-kalicilik.js"
+  ],
+  "wheel": [
+   "ui-town.js"
+  ],
+  "wheelBack": [
+   "ui-town.js"
+  ],
+  "wheelFreeInfo": [
+   "ui-town.js"
+  ],
+  "worldInfo": [
+   "ui-dunya.js"
+  ],
+  "wormGo": [
+   "ui-battle.js"
+  ],
+  "yakutAl": [
+   "ui-odeme.js"
+  ],
+  "yakutMenu": [
+   "ui-odeme.js"
+  ],
+  "yashka": [
+   "ui-anit.js"
+  ],
+  "yashkaNobet": [
+   "ui-anit.js"
+  ],
+  "yeminGo": [
+   "ui-yemin.js"
+  ],
+  "yeminRite": [
+   "ui-yemin.js"
+  ],
+  "yes": [
+   "ui-core.js"
+  ],
+  "ytAuto": [
+   "ui-yetenek.js"
+  ],
+  "ytCls": [
+   "ui-yetenek.js"
+  ],
+  "ytSel": [
+   "ui-yetenek.js"
+  ],
+  "zSec": [
+   "ui-zindan.js"
+  ],
+  "zaferAl": [
+   "ui-zafer.js"
+  ],
+  "zaferAniti": [
+   "ui-zafer.js"
+  ],
+  "zone": [
+   "ui-battle.js"
+  ]
+ }
+}

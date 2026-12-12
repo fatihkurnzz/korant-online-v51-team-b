@@ -55,6 +55,8 @@ jobs:
 
       - name: MotorTest (Node vs Jint, bit bit)
         run: dotnet run --project unity/tools/MotorTest -c Release
+      - name: ArayuzTest (arayüz çekirdeği saf mantık testleri)
+        run: dotnet test unity/tools/ArayuzTest -c Release
 
   lisans:
     runs-on: ubuntu-latest

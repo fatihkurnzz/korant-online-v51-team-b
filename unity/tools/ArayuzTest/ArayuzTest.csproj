@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Korant.Arayuz.Saf (UnityEngine'siz arayüz mantığı) + Assets/Tests/Arayuz Edit Mode testlerini Unity olmadan çalıştırır.
+    Çalıştırma:  dotnet test unity/tools/ArayuzTest
+    Aynı test dosyaları Unity Test Runner'da (Korant.Arayuz.Testler asmdef) da derlenir.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Unity 6 ile aynı dil düzeyi -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- tr-TR biçimleri ICU'ya değil MetinYardimci'nin kendi tablosuna dayanmalı: değişmez kültürle sınanır -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Korant.Arayuz.Testler</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../KorantKesit/Assets/Scripts/Arayuz/Cekirdek/Saf/*.cs" Link="Saf/%(Filename)%(Extension)" />
+    <Compile Include="../../KorantKesit/Assets/Tests/Arayuz/*.cs" Link="Testler/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+{
+    "name": "Korant.Arayuz",
+    "rootNamespace": "Korant.Arayuz",
+    "references": [
+        "Korant.Arayuz.Saf",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "KORANT_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}
