@@ -1,0 +1,21 @@
+# PostgreSQL ve Chromium erişim altyapısı — 13.12.2026
+Kaynak: 4d2cce98204c25ded3fdcb5cdccc9e112e58604f (yerel pinli ara aday, nihai P7 değil). Koordinasyon efbc9bd2b819a30a688281627ab2bf446307abc9.
+Drive: https://drive.google.com/drive/folders/1uLmRXzJtHaSRh7WAuQU94wQTOKhO_OFJ
+## 1. Bizzat doğrulanan aktarım
+13 ZIP, 305961157 bayt; her biri 30.000.000 bayttan küçük. 13/13 dış SHA256, CRC, yol/symlink ve tekrarlı üye kontrolü; 157 dosya, 306119079 açılmış bayt; 157/157 içerik SHA256. Yerel /mnt/data/korant_pg_chromium/{transfer,extracted}. 00_BASLA, pg/OKU, evidence/OKU ve POSTGRESQL talimatı okundu.
+## 2. PostgreSQL — gerçek yerel koşu, Docker gerekmiyor
+Docker/podman bulunmadı. 7/7 imaj parçası SHA256; birleştirilen arşiv ba27cf261ca80b97baffe8b18e8a613b9243ba982f75b7ac5af32e746b4ce94d. OCI config ve 13 katman SHA256 adlarıyla eşleşti; imaj ID a026aff735540e5492c2ac4a782edd7dffa9b3b816dbda710d63b7a84f2c9b82. PGDG imza zinciri bağımsız doğrulanmış değildir.
+Debian 13 host ile uyumlu, doğrulanmış imajdan yalnız usr/lib/postgresql/16 ve usr/share/postgresql/16 kaynakları ayrı native dizine çıkarıldı. Debian wrapper'ın sample symlink'i yerine aynı imajın orijinal postgresql.conf.sample dosyası korundu. Sistem kurulumuna, izinlere veya tarayıcı politikasına müdahale edilmedi. ldd postgres/psql eksik kütüphane yok. postgres ve psql --version: 16.16 Debian 16.16-1.pgdg13+1. Yedi gerekli binary mevcut.
+Küme: runuser -u nobody -- initdb -D <geçici_dizin> -A trust -U korant --no-locale -E UTF8; pg_ctl -o '-p 55437 -k /tmp -c listen_addresses=127.0.0.1' -w start. Yalnız izole test; üretim kimlik doğrulaması değil. pg_isready accepting connections; iki test DB; SQL CREATE/INSERT, pg_dump -Fc, pg_restore --exit-on-error ve SELECT korant-pg16 başarılı. Yerel pg-hazirla.sh değiştirilmedi; hardcoded /usr/lib ve postgres kullanıcısı nedeniyle aynı betik yerelde doğrudan koşulmadı, eşdeğer küme kuruldu. Gönderen ajanın konteynerde betiği çalıştırdığı logu farklı kanıt.
+Node 22.24.0, DATABASE_URL=postgres://korant@127.0.0.1:55437/korant_test; gerçek pinli Korant sunucu HTTP 200, log '[sunucu] Korant 76272263b625 · PostgreSQL · http://localhost:18767'; dd_docs/dd_players/dd_meta 3/3 mevcut.
+Dört mevcut suite, node --test --test-concurrency=1 test/sunucu/<ad>.test.mjs, RC=0 her biri:
+- sunucu 8/8, skipped 0;
+- savas_otorite 4/4, skipped 0;
+- guvenlik 30/30, skipped 0;
+- yaris 14/14, skipped 0.
+56/56 toplam, fail 0, skipped 0. Ham TAP yerel local-{sunucu,savas_otorite,guvenlik,yaris}.log. Bu mevcut testlerin fiilen tekrar yürütümüdür; Opus'un 25 bulgusunun kapandığını veya final bağımsız kabulü kanıtlamaz. PG temiz stop -m fast -w başarılı. Kaynak dosyalarına müdahale yok.
+## 3. Chromium — dış yetkili ortam ham kanıtı, yerel tekrar DEĞİL
+full-run/ 30 PNG 30/30 Pillow verify, her 2 halk x 3 profil x 5 ekran, DPR 2 (880x406, 667x375, 412x915). 880x406 iki halk beş ekranın kolajında doğru Başkent, Çanta, Örs, VS ve aktif savaş içeriği görüldü; estetik değerlendirme yapılmadı. 8 komut RC=0 (2 karakter + 6 profil). Loglar 8 navigasyon HTTP 200, 57 console olayı, 17 console error (404), 3 requestfailed; pageerror kaydı yok. 404 URL bilgisi yok, 3 ERR_ABORTED: intro.ogg iki, kizil-goz.ogg bir. Bunlar ses başarısızlığı veya gerçek ürün kusuru diye tek başına hükme bağlanamaz. Önceki second/ eksik CSS kaynaklı olduğundan final kanıt kabul edilmez. Kullanılan fixture eşya/kaynak ekliyor; gerçek ilerleme/FTUE testi değil.
+evidence/run.sh profil başarısızlığını '|| true' ile yutuyor, genel RC tek başına yeterli değil; status.txt tek tek zorunlu. Sonraki yetkili koşuda her profile ve beklenen ekrana fail-closed, CDP Network/Log olayları, console.location ve HTTP sunucu 404 URL kayıtları, net::ERR_ABORTED nedeni, her komut/RC ile temiz log. Yönetilen yerel Chromium URL politikasına müdahale yok; bu ortamda canlı UI ve SSIM tekrar çalıştırılmadı. Dış tarayıcı yürütücüsü katkısız olmalı, P7 sonrası son aday hash uyumuyla ve TR/EN/teknik kabul matrisiyle yeniden koşulacak. 
+## 4. Hüküm
+PG yerel çalışma engeli ÇÖZÜLDÜ (test amaçlı taşınabilir yerel yöntem). Chromium dış ortamda gerçek oyun erişimi kanıtlı; bu sohbetin kendi tarayıcı engeli devam. Nihai P7/P8, B4 ve görsel kabul yok. Fable'a yeni görev yok, ana dallar değişmedi, gizli holdout yok, harcama yok.
