@@ -1,0 +1,22 @@
+{
+ "kayit_olustu": true,
+ "kart_gorundu": true,
+ "asil_ezilmedi": true,
+ "bozuk_yedek_var": true,
+ "onceki_yedek_var": true,
+ "disa_aktar_indirdi": true,
+ "yedekten_kart_yok": true,
+ "yedekten_karakter": true,
+ "v1_goc_kart_yok": true,
+ "v1_goc_karakter": true,
+ "v99_kart": true,
+ "yeni_tek_tik_kapanmaz": true,
+ "yeni_onayla_kapandi": true,
+ "v99_veri_bozuk_anahtarda": true,
+ "sekme1_oyunda": true,
+ "sekme_uyari_ms": 143,
+ "sekme_uyari_2sn": true,
+ "kilitMetni": "Oyun başka bir sekmede açıldı",
+ "jsHata": [],
+ "durum": "GECTI"
+}

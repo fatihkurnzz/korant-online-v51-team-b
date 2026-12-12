@@ -1,0 +1,41 @@
+{
+ "dosya": "/tmp/claude-0/s/123195740413/scratchpad/kay-fs-p26Nth/dunya.json",
+ "olustur": true,
+ "onaylanan": {
+  "ok": true,
+  "pots_hp": 15,
+  "akce": 350
+ },
+ "oldurme": {
+  "sinyal": "SIGKILL",
+  "onaydan_sonra_ms": "<50"
+ },
+ "dosyadaki_pots": [
+  {
+   "hp": 5,
+   "akce": 500
+  }
+ ],
+ "yeniden_acilis": {
+  "pots_hp": 5,
+  "akce": 500
+ },
+ "kayip": true,
+ "sigterm": {
+  "beklenen": 15,
+  "sonra": 15
+ },
+ "bozuk_ilk": "açılmadı: çıktı kod=1 file:///tmp/claude-0/s/123195740413/scratchpad/k-kayit/sunucu/store-file.mjs:16\n        throw new Error(`Depo dosyası okunamadı ya da sürümü uyumsuz; dokunulmadı, ${yedek} olarak ayrıldı.`);\n              ^\n\nError: Depo dosyası okunamadı ",
+ "dizin_bozuk_sonrasi": [
+  "dunya.json.bozuk-1797094984460"
+ ],
+ "bozuk_ikinci": {
+  "acildi": true,
+  "login": "bad-login",
+  "ayni_ad_yeniden_kayit": "ALINDI (eski hesabın adı başkasına geçti)"
+ },
+ "dizin_ikinci_sonrasi": [
+  "dunya.json",
+  "dunya.json.bozuk-1797094984460"
+ ]
+}

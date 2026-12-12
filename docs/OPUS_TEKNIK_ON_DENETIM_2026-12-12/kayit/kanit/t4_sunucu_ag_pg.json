@@ -1,0 +1,162 @@
+{
+ "depo": "pg",
+ "olustur": {
+  "ok": true,
+  "v": true
+ },
+ "T1_npc_pot": {
+  "once": {
+   "pots": 5,
+   "akce": 500,
+   "battle": null,
+   "energy": 120,
+   "stones": [
+    3,
+    0,
+    0
+   ],
+   "items": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "ilk_cagri": {
+   "ok": false,
+   "code": "network",
+   "msg": "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+  },
+  "ilk_sonra_istemci": {
+   "pots": 5,
+   "akce": 500,
+   "battle": null,
+   "energy": 120,
+   "stones": [
+    3,
+    0,
+    0
+   ],
+   "items": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "ikinci_cagri": true,
+  "ikinci_sonra": {
+   "pots": 25,
+   "akce": 200,
+   "battle": null,
+   "energy": 120,
+   "stones": [
+    3,
+    0,
+    0
+   ],
+   "items": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  "niyet": "1 alım (+10)",
+  "gerceklesen_hp_artisi": 20,
+  "gerceklesen_akce": -300
+ },
+ "T2_ors": {
+  "once": {
+   "stones": [
+    3,
+    0,
+    0
+   ],
+   "akce": 200,
+   "item": [
+    1,
+    1
+   ]
+  },
+  "ilk_cagri": {
+   "ok": false,
+   "code": "network",
+   "msg": "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+  },
+  "istemci_ilk_sonra": {
+   "stones": [
+    3,
+    0,
+    0
+   ],
+   "akce": 200
+  },
+  "ikinci": {
+   "ok": false,
+   "code": "no-akce",
+   "msg": "Yeterli akçe yok."
+  },
+  "sonra": {
+   "stones": [
+    3,
+    0,
+    0
+   ],
+   "akce": 200,
+   "item": [
+    1,
+    1
+   ]
+  }
+ },
+ "T3_savas_baslat": {
+  "ilk": {
+   "ok": false,
+   "code": "network",
+   "msg": "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+  },
+  "istemci_savas_sonra": null,
+  "enerji_once": 120,
+  "enerji_istemci": 120,
+  "yeniden_baslat": {
+   "ok": false,
+   "code": "in-battle",
+   "msg": "Önce devam eden savaşı bitir veya terk et."
+  },
+  "alisveris": {
+   "ok": false,
+   "code": "in-battle",
+   "msg": "Savaş sürerken alışveriş yapılamaz."
+  },
+  "ping_sonra_istemci_savas": 1,
+  "ping_sonra_enerji": 114,
+  "hub_sonra_savas": null,
+  "hub_sonra_enerji": 114
+ },
+ "T4_cevrimdisi": {
+  "cevrimdisi": {
+   "ok": false,
+   "code": "network",
+   "msg": "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+  },
+  "geri_gelince": true
+ },
+ "T5_derleme": {
+  "r": "askıda (kilit: never)",
+  "lock": {
+   "kind": "stale",
+   "code": "stale-client",
+   "message": "Oyun güncellendi. Devam etmek için sayfayı yenile."
+  },
+  "ekran": "Oyun güncellendi"
+ },
+ "T6_oturum_401": {
+  "run": null,
+  "giris_formu": false,
+  "metin": "Oturumun sona erdi. Yeniden giriş yap.",
+  "jeton": true
+ },
+ "dusen": 3,
+ "err": []
+}

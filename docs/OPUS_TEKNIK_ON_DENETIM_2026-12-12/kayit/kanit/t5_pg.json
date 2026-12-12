@@ -1,0 +1,38 @@
+{
+ "esz_goc": {
+  "basarili": 7,
+  "ret": [
+   "conflict",
+   "conflict",
+   "conflict",
+   "conflict",
+   "conflict"
+  ],
+  "v": 6,
+  "pots": {
+   "hp": 5,
+   "mp": 5
+  },
+  "mp": 6,
+  "int": 0,
+  "ver": 8
+ },
+ "buyuk": {
+  "bayt": 222596,
+  "ayni": true
+ },
+ "kaldirilmis_esya": {
+  "me": [
+   500,
+   "server"
+  ],
+  "unequip": [
+   200,
+   "ok"
+  ],
+  "char_select": [
+   200,
+   "no-char"
+  ]
+ }
+}

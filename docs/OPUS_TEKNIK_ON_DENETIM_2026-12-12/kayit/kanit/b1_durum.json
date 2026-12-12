@@ -1,0 +1,167 @@
+{
+ "temel": {
+  "eylem": {
+   "ping": "ok",
+   "mail.list": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "gelecek_v99": {
+  "eylem": {
+   "ping": "ok",
+   "mail.list": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 0,
+   "v": 99,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "akce_negatif": {
+  "eylem": {
+   "ping": "ok",
+   "npc.buy": "HATA bad-item Tüccarın böyle bir malı yok."
+  },
+  "son": {
+   "akce": -500,
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "akce_NaN": {
+  "eylem": {
+   "ping": "ok"
+  },
+  "son": {
+   "akce": null,
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "akce_metin": {
+  "eylem": {
+   "ping": "ok"
+  },
+  "son": {
+   "akce": "999999",
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "enerji_Infinity": {
+  "eylem": {
+   "ping": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": null
+  }
+ },
+ "lvl_metin": {
+  "eylem": {
+   "ping": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 0,
+   "v": 6,
+   "lvl": "5",
+   "energy": 120
+  }
+ },
+ "items_yok": {
+  "eylem": {
+   "ping": "HATA  Cannot read properties of undefined (reading 'filter')",
+   "mail.list": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "items_nesne": {
+  "eylem": {
+   "ping": "HATA  object is not iterable (cannot read property Symbol(Symbol.iterator))"
+  }
+ },
+ "heroes_yok": {
+  "eylem": {
+   "ping": "HATA  Cannot convert undefined or null to object"
+  }
+ },
+ "stats_yok": {
+  "eylem": {
+   "ping": "HATA  Cannot read properties of undefined (reading 'upOk')",
+   "battle.start": "HATA  Cannot read properties of undefined (reading 'battles')"
+  }
+ },
+ "daily_null": {
+  "eylem": {
+   "ping": "HATA  Cannot read properties of null (reading 'day')"
+  }
+ },
+ "esya_bilinmeyen": {
+  "eylem": {
+   "ping": "ok",
+   "mail.list": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 1,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "esya_bilinmeyen_kusanili": {
+  "eylem": {
+   "ping": "HATA  Cannot read properties of null (reading 'tier')",
+   "battle.start": "HATA  Cannot read properties of null (reading 'type')"
+  }
+ },
+ "yetenek_bilinmeyen": {
+  "eylem": {
+   "ping": "ok",
+   "battle.start": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": 114
+  }
+ },
+ "v1_eski": {
+  "eylem": {
+   "ping": "ok"
+  },
+  "son": {
+   "akce": 500,
+   "items": 0,
+   "v": 6,
+   "lvl": 1,
+   "energy": 120
+  }
+ },
+ "idempotent": true
+}
