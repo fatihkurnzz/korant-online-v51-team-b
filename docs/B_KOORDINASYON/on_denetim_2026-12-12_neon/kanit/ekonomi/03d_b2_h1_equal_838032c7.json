@@ -1,0 +1,154 @@
+{
+  "rows": 1536,
+  "allValid": true,
+  "K1": {
+    "30": {
+      "tierMeansPay": {
+        "0": 6341.22,
+        "1": 6341.22,
+        "2": 6341.22,
+        "3": 6341.22
+      },
+      "platToNormalRatio": 1.0
+    },
+    "50": {
+      "tierMeansPay": {
+        "0": 6694.17,
+        "1": 6694.17,
+        "2": 6694.17,
+        "3": 6694.17
+      },
+      "platToNormalRatio": 1.0
+    },
+    "65": {
+      "tierMeansPay": {
+        "0": 6396.76,
+        "1": 6396.76,
+        "2": 6396.76,
+        "3": 6396.76
+      },
+      "platToNormalRatio": 1.0
+    }
+  },
+  "K2": {
+    "30": {
+      "roleMeansPay": {
+        "agu": 6301.81,
+        "alaz": 6707.0,
+        "boran": 6178.12,
+        "bozan": 6384.75,
+        "nisanci": 6470.75,
+        "otaci": 6464.62,
+        "sur": 6108.0,
+        "yaran": 6114.69
+      },
+      "maxToMinRatio": 1.0981
+    },
+    "50": {
+      "roleMeansPay": {
+        "agu": 6410.31,
+        "alaz": 6438.88,
+        "boran": 5904.31,
+        "bozan": 7967.5,
+        "nisanci": 6495.88,
+        "otaci": 7298.12,
+        "sur": 6551.5,
+        "yaran": 6486.88
+      },
+      "maxToMinRatio": 1.3494
+    },
+    "65": {
+      "roleMeansPay": {
+        "agu": 6068.62,
+        "alaz": 6127.0,
+        "boran": 5888.56,
+        "bozan": 7097.19,
+        "nisanci": 6201.19,
+        "otaci": 7172.06,
+        "sur": 6299.69,
+        "yaran": 6319.75
+      },
+      "maxToMinRatio": 1.218
+    }
+  },
+  "byLevelStratum": {
+    "30/standard4": {
+      "roleMeans": {
+        "agu": 4614.38,
+        "alaz": 4441.0,
+        "boran": 5022.5,
+        "bozan": 4562.0,
+        "nisanci": 4598.5,
+        "otaci": 4953.12,
+        "sur": 4812.25,
+        "yaran": 4763.75
+      },
+      "maxToMinRatio": 1.1309
+    },
+    "30/rare7": {
+      "roleMeans": {
+        "agu": 7989.25,
+        "alaz": 8973.0,
+        "boran": 7333.75,
+        "bozan": 8207.5,
+        "nisanci": 8343.0,
+        "otaci": 7976.12,
+        "sur": 7403.75,
+        "yaran": 7465.62
+      },
+      "maxToMinRatio": 1.2235
+    },
+    "50/standard4": {
+      "roleMeans": {
+        "agu": 4804.88,
+        "alaz": 4130.5,
+        "boran": 3752.38,
+        "bozan": 5606.62,
+        "nisanci": 5049.38,
+        "otaci": 5106.0,
+        "sur": 5069.38,
+        "yaran": 4857.12
+      },
+      "maxToMinRatio": 1.4942
+    },
+    "50/rare7": {
+      "roleMeans": {
+        "agu": 8015.75,
+        "alaz": 8747.25,
+        "boran": 8056.25,
+        "bozan": 10328.38,
+        "nisanci": 7942.38,
+        "otaci": 9490.25,
+        "sur": 8033.62,
+        "yaran": 8116.62
+      },
+      "maxToMinRatio": 1.3004
+    },
+    "65/standard4": {
+      "roleMeans": {
+        "agu": 4453.38,
+        "alaz": 4606.75,
+        "boran": 4560.0,
+        "bozan": 5749.62,
+        "nisanci": 4572.62,
+        "otaci": 5436.38,
+        "sur": 5096.75,
+        "yaran": 5022.12
+      },
+      "maxToMinRatio": 1.2911
+    },
+    "65/rare7": {
+      "roleMeans": {
+        "agu": 7683.88,
+        "alaz": 7647.25,
+        "boran": 7217.12,
+        "bozan": 8444.75,
+        "nisanci": 7829.75,
+        "otaci": 8907.75,
+        "sur": 7502.62,
+        "yaran": 7617.38
+      },
+      "maxToMinRatio": 1.2343
+    }
+  }
+}

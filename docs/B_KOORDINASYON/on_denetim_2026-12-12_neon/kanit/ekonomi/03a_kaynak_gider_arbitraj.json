@@ -1,0 +1,911 @@
+{
+  "meta": {
+    "basesCount": 698,
+    "bagLimit": 120
+  },
+  "npcBuySellInfiniteLoopProfits": [],
+  "baseSellGtRefCount": 0,
+  "paperShopToMarketSample": [
+    {
+      "lvl": 1,
+      "id": "p:linen_hp_helm",
+      "b": "u:linen_hp_helm",
+      "buy": 7260,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": 1956
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_hp_chest",
+      "b": "u:linen_hp_chest",
+      "buy": 12095,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": -2879
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_hp_legs",
+      "b": "u:linen_hp_legs",
+      "buy": 9675,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": -459
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_hp_gloves",
+      "b": "u:linen_hp_gloves",
+      "buy": 6050,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": 3166
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_hp_boots",
+      "b": "u:linen_hp_boots",
+      "buy": 6050,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": 3166
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_mp_helm",
+      "b": "u:linen_mp_helm",
+      "buy": 7260,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": 1956
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_mp_chest",
+      "b": "u:linen_mp_chest",
+      "buy": 12095,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": -2879
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_mp_legs",
+      "b": "u:linen_mp_legs",
+      "buy": 9675,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": -459
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_mp_gloves",
+      "b": "u:linen_mp_gloves",
+      "buy": 6050,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": 3166
+    },
+    {
+      "lvl": 1,
+      "id": "p:linen_mp_boots",
+      "b": "u:linen_mp_boots",
+      "buy": 6050,
+      "sell": 1600,
+      "dust": 200,
+      "refPrice": 9600,
+      "netMktAfterTax": 9216,
+      "netMktMargin": 3166
+    },
+    {
+      "lvl": 1,
+      "id": "p:wool_hp_helm",
+      "b": "u:wool_hp_helm",
+      "buy": 5445,
+      "sell": 1200,
+      "dust": 160,
+      "refPrice": 7200,
+      "netMktAfterTax": 6912,
+      "netMktMargin": 1467
+    },
+    {
+      "lvl": 1,
+      "id": "p:wool_hp_chest",
+      "b": "u:wool_hp_chest",
+      "buy": 9070,
+      "sell": 1200,
+      "dust": 160,
+      "refPrice": 7200,
+      "netMktAfterTax": 6912,
+      "netMktMargin": -2158
+    }
+  ],
+  "karaborsaLv65Sample": [
+    {
+      "slot": 0,
+      "give": {
+        "t": "item",
+        "b": "j:kor_ear:7",
+        "g": 1
+      },
+      "yakutBase": 129,
+      "disc": 24,
+      "yakutPrice": 98,
+      "impliedAkceVal": 1920,
+      "akcePerYakut": 19.6
+    },
+    {
+      "slot": 1,
+      "give": {
+        "t": "item",
+        "b": "j:ear:7",
+        "g": 1
+      },
+      "yakutBase": 129,
+      "disc": 9,
+      "yakutPrice": 117,
+      "impliedAkceVal": 1680,
+      "akcePerYakut": 14.4
+    },
+    {
+      "slot": 2,
+      "give": {
+        "t": "item",
+        "b": "a:mage:7:boots",
+        "g": 1
+      },
+      "yakutBase": 129,
+      "disc": 17,
+      "yakutPrice": 107,
+      "impliedAkceVal": 1920,
+      "akcePerYakut": 17.9
+    },
+    {
+      "slot": 3,
+      "give": {
+        "t": "item",
+        "b": "a:mage:7:gloves",
+        "g": 1
+      },
+      "yakutBase": 129,
+      "disc": 16,
+      "yakutPrice": 108,
+      "impliedAkceVal": 1920,
+      "akcePerYakut": 17.8
+    },
+    {
+      "slot": 4,
+      "give": {
+        "t": "item",
+        "b": "w:staff:7:1",
+        "g": 1
+      },
+      "yakutBase": 129,
+      "disc": 11,
+      "yakutPrice": 115,
+      "impliedAkceVal": 1920,
+      "akcePerYakut": 16.7
+    },
+    {
+      "slot": 5,
+      "give": {
+        "t": "item",
+        "b": "u:goldear",
+        "g": 2
+      },
+      "yakutBase": 470,
+      "disc": 20,
+      "yakutPrice": 376,
+      "impliedAkceVal": 14400,
+      "akcePerYakut": 38.3
+    },
+    {
+      "slot": 6,
+      "give": {
+        "t": "item",
+        "b": "u:aod",
+        "g": 2
+      },
+      "yakutBase": 500,
+      "disc": 24,
+      "yakutPrice": 380,
+      "impliedAkceVal": 16800,
+      "akcePerYakut": 44.2
+    },
+    {
+      "slot": 7,
+      "give": {
+        "t": "seal",
+        "n": 2
+      },
+      "yakutBase": 90,
+      "disc": 22,
+      "yakutPrice": 70,
+      "impliedAkceVal": 0,
+      "akcePerYakut": 0
+    },
+    {
+      "slot": 8,
+      "give": {
+        "t": "dust",
+        "n": 300
+      },
+      "yakutBase": 55,
+      "disc": 9,
+      "yakutPrice": 50,
+      "impliedAkceVal": 6000,
+      "akcePerYakut": 120
+    }
+  ],
+  "stoneCraftEconomics": [
+    {
+      "grade": 0,
+      "name": "Kaba Bileği Taşı",
+      "dustCost": 10,
+      "akceCost": 200,
+      "dustFromCommonT7Base": 9,
+      "dustFromRareT7Base": 36,
+      "commonBreaksNeededForOneStone": 1.11
+    },
+    {
+      "grade": 1,
+      "name": "İnce Bileği Taşı",
+      "dustCost": 30,
+      "akceCost": 800,
+      "dustFromCommonT7Base": 9,
+      "dustFromRareT7Base": 36,
+      "commonBreaksNeededForOneStone": 3.33
+    },
+    {
+      "grade": 2,
+      "name": "Usta Bileği Taşı",
+      "dustCost": 90,
+      "akceCost": 3000,
+      "dustFromCommonT7Base": 9,
+      "dustFromRareT7Base": 36,
+      "commonBreaksNeededForOneStone": 10
+    }
+  ],
+  "premiumCompare": [
+    {
+      "tier": 0,
+      "name": "Üyelik yok",
+      "cost": "Free",
+      "xpBonus": 0,
+      "akceBonus": 0,
+      "dropBonus": 0,
+      "dailyEnergyCapBase": 100,
+      "yakutBuyable": false
+    },
+    {
+      "tier": 1,
+      "name": "Bronz",
+      "cost": "500 Yakut",
+      "xpBonus": 0.13,
+      "akceBonus": 0.1,
+      "dropBonus": 0.05,
+      "dailyEnergyCapBase": 100,
+      "yakutBuyable": true
+    },
+    {
+      "tier": 2,
+      "name": "Gümüş",
+      "cost": "1200 Yakut",
+      "xpBonus": 0.27,
+      "akceBonus": 0.2,
+      "dropBonus": 0.1,
+      "dailyEnergyCapBase": 100,
+      "yakutBuyable": false
+    },
+    {
+      "tier": 3,
+      "name": "Platin",
+      "cost": "2500 Yakut",
+      "xpBonus": 0.47,
+      "akceBonus": 0.3,
+      "dropBonus": 0.2,
+      "dailyEnergyCapBase": 100,
+      "yakutBuyable": false
+    }
+  ],
+  "mineTrade": {
+    "akce": {
+      "ore": 1,
+      "give": {
+        "t": "akce",
+        "n": 3
+      }
+    },
+    "stone0": {
+      "ore": 60,
+      "give": {
+        "t": "stone",
+        "g": 0,
+        "n": 1
+      }
+    },
+    "stone1": {
+      "ore": 200,
+      "give": {
+        "t": "stone",
+        "g": 1,
+        "n": 1
+      }
+    }
+  },
+  "mineTable": [
+    {
+      "lvl": 1,
+      "kragmir_f2p": {
+        "ratePerHour": 33,
+        "dailyOre24h": 792,
+        "upCost": 650,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 2376
+      },
+      "sancak_f2p": {
+        "ratePerHour": 30,
+        "dailyOre24h": 720,
+        "upCost": 650,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 2160
+      },
+      "kragmir_plat": {
+        "ratePerHour": 37.95,
+        "dailyOre24h": 910.8,
+        "upCost": 650,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 2732
+      }
+    },
+    {
+      "lvl": 2,
+      "kragmir_f2p": {
+        "ratePerHour": 66,
+        "dailyOre24h": 1584,
+        "upCost": 2600,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 4752
+      },
+      "sancak_f2p": {
+        "ratePerHour": 60,
+        "dailyOre24h": 1440,
+        "upCost": 2600,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 4320
+      },
+      "kragmir_plat": {
+        "ratePerHour": 75.9,
+        "dailyOre24h": 1821.6,
+        "upCost": 2600,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 5465
+      }
+    },
+    {
+      "lvl": 3,
+      "kragmir_f2p": {
+        "ratePerHour": 99,
+        "dailyOre24h": 2376,
+        "upCost": 5850,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 7128
+      },
+      "sancak_f2p": {
+        "ratePerHour": 90,
+        "dailyOre24h": 2160,
+        "upCost": 5850,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 6480
+      },
+      "kragmir_plat": {
+        "ratePerHour": 113.85,
+        "dailyOre24h": 2732.4,
+        "upCost": 5850,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 8197
+      }
+    },
+    {
+      "lvl": 4,
+      "kragmir_f2p": {
+        "ratePerHour": 132,
+        "dailyOre24h": 3168,
+        "upCost": 10400,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 9504
+      },
+      "sancak_f2p": {
+        "ratePerHour": 120,
+        "dailyOre24h": 2880,
+        "upCost": 10400,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 8640
+      },
+      "kragmir_plat": {
+        "ratePerHour": 151.8,
+        "dailyOre24h": 3643.2,
+        "upCost": 10400,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 10930
+      }
+    },
+    {
+      "lvl": 5,
+      "kragmir_f2p": {
+        "ratePerHour": 165,
+        "dailyOre24h": 3960,
+        "upCost": 16250,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 11880
+      },
+      "sancak_f2p": {
+        "ratePerHour": 150,
+        "dailyOre24h": 3600,
+        "upCost": 16250,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 10800
+      },
+      "kragmir_plat": {
+        "ratePerHour": 189.75,
+        "dailyOre24h": 4554,
+        "upCost": 16250,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 13662
+      }
+    },
+    {
+      "lvl": 6,
+      "kragmir_f2p": {
+        "ratePerHour": 198,
+        "dailyOre24h": 4752,
+        "upCost": 23400,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 14256
+      },
+      "sancak_f2p": {
+        "ratePerHour": 180,
+        "dailyOre24h": 4320,
+        "upCost": 23400,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 12960
+      },
+      "kragmir_plat": {
+        "ratePerHour": 227.7,
+        "dailyOre24h": 5464.8,
+        "upCost": 23400,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 16394
+      }
+    },
+    {
+      "lvl": 7,
+      "kragmir_f2p": {
+        "ratePerHour": 231,
+        "dailyOre24h": 5544,
+        "upCost": 31850,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 16632
+      },
+      "sancak_f2p": {
+        "ratePerHour": 210,
+        "dailyOre24h": 5040,
+        "upCost": 31850,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 15120
+      },
+      "kragmir_plat": {
+        "ratePerHour": 265.65,
+        "dailyOre24h": 6375.6,
+        "upCost": 31850,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 19127
+      }
+    },
+    {
+      "lvl": 8,
+      "kragmir_f2p": {
+        "ratePerHour": 264,
+        "dailyOre24h": 6336,
+        "upCost": 41600,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 19008
+      },
+      "sancak_f2p": {
+        "ratePerHour": 240,
+        "dailyOre24h": 5760,
+        "upCost": 41600,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 17280
+      },
+      "kragmir_plat": {
+        "ratePerHour": 303.6,
+        "dailyOre24h": 7286.4,
+        "upCost": 41600,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 21859
+      }
+    },
+    {
+      "lvl": 9,
+      "kragmir_f2p": {
+        "ratePerHour": 297,
+        "dailyOre24h": 7128,
+        "upCost": 52650,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 21384
+      },
+      "sancak_f2p": {
+        "ratePerHour": 270,
+        "dailyOre24h": 6480,
+        "upCost": 52650,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 19440
+      },
+      "kragmir_plat": {
+        "ratePerHour": 341.55,
+        "dailyOre24h": 8197.2,
+        "upCost": 52650,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 24592
+      }
+    },
+    {
+      "lvl": 10,
+      "kragmir_f2p": {
+        "ratePerHour": 330,
+        "dailyOre24h": 7920,
+        "upCost": null,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 23760
+      },
+      "sancak_f2p": {
+        "ratePerHour": 300,
+        "dailyOre24h": 7200,
+        "upCost": null,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 21600
+      },
+      "kragmir_plat": {
+        "ratePerHour": 379.5,
+        "dailyOre24h": 9108,
+        "upCost": null,
+        "oreToAkceRate": 3,
+        "dailyAkce24h": 27324
+      }
+    }
+  ],
+  "dailyNpcSinks": [
+    {
+      "kind": "mat",
+      "id": "m:dust",
+      "name": "Örs Tozu Kesesi",
+      "cur": "akce",
+      "price": 900,
+      "max": 5
+    },
+    {
+      "kind": "mat",
+      "id": "m:stone0",
+      "name": "Kaba Bileği Taşı",
+      "cur": "akce",
+      "price": 1500,
+      "max": 5
+    },
+    {
+      "kind": "pot",
+      "id": "hp",
+      "name": "Can İksiri",
+      "cur": "akce",
+      "price": 600
+    },
+    {
+      "kind": "pot",
+      "id": "mp",
+      "name": "Mana İksiri",
+      "cur": "akce",
+      "price": 540
+    },
+    {
+      "kind": "scroll",
+      "id": "s:energy",
+      "name": "Enerji Parşömeni",
+      "cur": "akce",
+      "price": 580,
+      "max": 2,
+      "give": [
+        {
+          "t": "energy",
+          "n": 20
+        }
+      ]
+    },
+    {
+      "kind": "scroll",
+      "id": "s:arena",
+      "name": "Meydan Parşömeni",
+      "cur": "akce",
+      "price": 770,
+      "max": 1
+    }
+  ],
+  "upkeepConfig": {
+    "hours": 24,
+    "tiers": [
+      {
+        "id": "yag",
+        "name": "Yağlama",
+        "per": 100,
+        "drop": 5,
+        "note": "Silahlar yağlanır, kayışlar sıkılır."
+      },
+      {
+        "id": "bile",
+        "name": "Bileme",
+        "per": 250,
+        "drop": 10,
+        "note": "Ağızlar bilenir, zırh perçinleri yenilenir."
+      },
+      {
+        "id": "usta",
+        "name": "Usta Bakımı",
+        "per": 600,
+        "drop": 15,
+        "note": "Ustabaşı bütün takımı elden geçirir."
+      }
+    ]
+  },
+  "yakutShop": [
+    {
+      "id": "energy",
+      "name": "Enerji Erzağı",
+      "desc": "+60 enerji",
+      "cost": 30,
+      "max": 3,
+      "give": {
+        "t": "energy",
+        "n": 60
+      }
+    },
+    {
+      "id": "ticket",
+      "name": "Meydan Bileti",
+      "desc": "+5 meydan hakkı",
+      "cost": 20,
+      "max": 2,
+      "give": null
+    },
+    {
+      "id": "charm",
+      "name": "Uğur Muskası",
+      "desc": "Örste +6 ve üstünde seviye kaybını önler",
+      "cost": 40,
+      "max": 2,
+      "give": {
+        "t": "charm",
+        "n": 1
+      }
+    },
+    {
+      "id": "stone2",
+      "name": "Usta Bileği Taşı",
+      "desc": "Eşsiz eşyayı basmak ve su vermek için",
+      "cost": 60,
+      "max": 2,
+      "give": {
+        "t": "stone",
+        "g": 2,
+        "n": 1
+      }
+    },
+    {
+      "id": "seal",
+      "name": "Mühür Taşı",
+      "desc": "Mühürlü Oda anahtarı",
+      "cost": 50,
+      "max": 2,
+      "give": {
+        "t": "seal",
+        "n": 1
+      }
+    }
+  ],
+  "arenaShop": [
+    {
+      "id": "a_stone1",
+      "name": "İnce Bileği Taşı",
+      "desc": "Nadir eşya basmak için",
+      "cost": 120,
+      "max": 3,
+      "give": {
+        "t": "stone",
+        "g": 1,
+        "n": 1
+      }
+    },
+    {
+      "id": "a_stone2",
+      "name": "Usta Bileği Taşı",
+      "desc": "Eşsiz eşyayı basmak ve su vermek için",
+      "cost": 400,
+      "max": 1,
+      "give": {
+        "t": "stone",
+        "g": 2,
+        "n": 1
+      }
+    },
+    {
+      "id": "a_charm",
+      "name": "Uğur Muskası",
+      "desc": "+6 ve üstünde seviye kaybını önler",
+      "cost": 300,
+      "max": 1,
+      "give": {
+        "t": "charm",
+        "n": 1
+      }
+    },
+    {
+      "id": "a_dust",
+      "name": "Örs Tozu Kesesi",
+      "desc": "+150 Örs Tozu",
+      "cost": 90,
+      "max": 3,
+      "give": {
+        "t": "dust",
+        "n": 150
+      }
+    },
+    {
+      "id": "a_energy",
+      "name": "Savaşçı Erzağı",
+      "desc": "+30 enerji",
+      "cost": 80,
+      "max": 2,
+      "give": {
+        "t": "energy",
+        "n": 30
+      }
+    },
+    {
+      "id": "a_seal",
+      "name": "Mühür Taşı",
+      "desc": "Mühürlü Oda anahtarı",
+      "cost": 350,
+      "max": 1,
+      "give": {
+        "t": "seal",
+        "n": 1
+      }
+    },
+    {
+      "id": "a_ticket",
+      "name": "Meydan Bileti",
+      "desc": "+2 meydan hakkı",
+      "cost": 150,
+      "max": 1,
+      "give": null,
+      "tickets": 2
+    }
+  ],
+  "hallConfig": {
+    "max": 10,
+    "pct": 0.02,
+    "stats": {
+      "hp": "Can",
+      "atk": "Saldırı ve büyü",
+      "def": "Savunma"
+    }
+  },
+  "ahirMaxCompanionCosts": {
+    "elentha_at": {
+      "faction": "sancak",
+      "lvReq": 5,
+      "cost": {
+        "akce": 2500
+      }
+    },
+    "elentha_sahin": {
+      "faction": "sancak",
+      "lvReq": 15,
+      "cost": {
+        "akce": 8000
+      }
+    },
+    "elentha_aslan": {
+      "faction": "sancak",
+      "lvReq": 25,
+      "cost": {
+        "akce": 18000,
+        "yakut": 150
+      }
+    },
+    "kragmir_kurt": {
+      "faction": "ocak",
+      "lvReq": 5,
+      "cost": {
+        "akce": 2500
+      }
+    },
+    "kragmir_domuz": {
+      "faction": "ocak",
+      "lvReq": 15,
+      "cost": {
+        "akce": 8000
+      }
+    },
+    "kragmir_ejder": {
+      "faction": "ocak",
+      "lvReq": 25,
+      "cost": {
+        "akce": 18000,
+        "yakut": 150
+      }
+    }
+  },
+  "hanDrinks": {
+    "saldiri": {
+      "name": "Kanlı Bal Şarabı",
+      "icon": "img/p28/han_icecek_saldiri.webp",
+      "cost": 600,
+      "effect": {
+        "atkPct": 8
+      },
+      "minutes": 45,
+      "battles": 5,
+      "desc": "+%8 Saldırı Gücü"
+    },
+    "savunma": {
+      "name": "Demir Kalkan Birası",
+      "icon": "img/p28/han_icecek_savunma.webp",
+      "cost": 600,
+      "effect": {
+        "defPct": 10,
+        "hpPct": 10
+      },
+      "minutes": 45,
+      "battles": 5,
+      "desc": "+%10 Savunma ve +%10 azami Can"
+    },
+    "exp": {
+      "name": "Baharatlı Dem",
+      "icon": "img/p28/han_icecek_exp.webp",
+      "cost": 750,
+      "effect": {
+        "xpPct": 15,
+        "akcePct": 15
+      },
+      "minutes": 45,
+      "battles": 5,
+      "desc": "+%15 XP ve +%15 Akçe kazancı"
+    },
+    "corba": {
+      "name": "Hancı’nın Sıcak Çorbası",
+      "icon": "img/p28/han_icecek_enerji.webp",
+      "cost": 500,
+      "energy": 35,
+      "perDay": 2,
+      "desc": "Anında +35 Enerji (azami enerjiyi aşmaz)"
+    }
+  }
+}

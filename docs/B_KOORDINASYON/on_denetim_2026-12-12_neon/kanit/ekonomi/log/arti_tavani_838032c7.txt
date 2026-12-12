@@ -1,0 +1,6 @@
+GECTI normal eşya: +10 (MAX_PLUS) kuşanılır, +11 ve kesirli reddedilir (negatif artı tick/normItem ile tabana çekilir); Örs tavanı aynı
+GECTI KO takısı (maxP 2): +2 kuşanılır, eski kayıt +3 korunur, +4 ve üstü (doğrusal dışkestirim bölgesi) reddedilir
+GECTI Troll King küpesi (maxP 5): +5 kuşanılır, +6 reddedilir
+GECTI itemStats değişmedi: tavan üstü eşyanın statı eski formülle aynı (sessiz kırpma yok)
+GECTI reddedilen kuşanım durumu değiştirmez (atomik)
+arti_tavani: 5 test GECTI

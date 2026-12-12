@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "maxLevel": 65,
+    "totalXpTo65": 6876043,
+    "xpCurveId": "p35-r23"
+  },
+  "xpTable": [
+    {
+      "lvl": 1,
+      "xpNeed": 58
+    },
+    {
+      "lvl": 10,
+      "xpNeed": 1300
+    },
+    {
+      "lvl": 20,
+      "xpNeed": 4200
+    },
+    {
+      "lvl": 30,
+      "xpNeed": 28103
+    },
+    {
+      "lvl": 40,
+      "xpNeed": 108494
+    },
+    {
+      "lvl": 50,
+      "xpNeed": 212237
+    },
+    {
+      "lvl": 60,
+      "xpNeed": 349615
+    },
+    {
+      "lvl": 64,
+      "xpNeed": 409834
+    }
+  ],
+  "premiumXpTiers": [
+    {
+      "tier": 0,
+      "name": "Üyelik yok",
+      "xpBonusPct": 0,
+      "akceBonusPct": 0,
+      "dropBonusPct": 0,
+      "yakutCost": 0
+    },
+    {
+      "tier": 1,
+      "name": "Bronz",
+      "xpBonusPct": 13,
+      "akceBonusPct": 10,
+      "dropBonusPct": 5,
+      "yakutCost": 500
+    },
+    {
+      "tier": 2,
+      "name": "Gümüş",
+      "xpBonusPct": 27,
+      "akceBonusPct": 20,
+      "dropBonusPct": 10,
+      "yakutCost": 1200
+    },
+    {
+      "tier": 3,
+      "name": "Platin",
+      "xpBonusPct": 47,
+      "akceBonusPct": 30,
+      "dropBonusPct": 20,
+      "yakutCost": 2500
+    }
+  ],
+  "levelUpEnergyTests": [
+    {
+      "label": "low_energy_1lvl",
+      "startEnergy": 20,
+      "levelsGained": 1,
+      "endEnergy": 140,
+      "deltaEnergy": 120,
+      "expectedDelta": 120,
+      "exceededCap120": true
+    },
+    {
+      "label": "at_cap_120_1lvl",
+      "startEnergy": 120,
+      "levelsGained": 1,
+      "endEnergy": 240,
+      "deltaEnergy": 120,
+      "expectedDelta": 120,
+      "exceededCap120": true
+    },
+    {
+      "label": "over_cap_200_1lvl",
+      "startEnergy": 200,
+      "levelsGained": 1,
+      "endEnergy": 320,
+      "deltaEnergy": 120,
+      "expectedDelta": 120,
+      "exceededCap120": true
+    },
+    {
+      "label": "multi_level_2lvl_at_cap",
+      "startEnergy": 120,
+      "levelsGained": 2,
+      "endEnergy": 360,
+      "deltaEnergy": 240,
+      "expectedDelta": 240,
+      "exceededCap120": true
+    }
+  ],
+  "kesifDurations": [
+    {
+      "dur": "k15",
+      "hours": 0.25,
+      "weight": 1.6,
+      "premOnly": false,
+      "freeXpTotal": 63,
+      "freeAkceTotal": 620,
+      "freeXpPerHour": 252,
+      "freeAkcePerHour": 2480,
+      "premXpPerHour": 508,
+      "premAkcePerHour": 4964
+    },
+    {
+      "dur": "k1",
+      "hours": 1,
+      "weight": 1.3,
+      "premOnly": false,
+      "freeXpTotal": 206,
+      "freeAkceTotal": 2016,
+      "freeXpPerHour": 206,
+      "freeAkcePerHour": 2016,
+      "premXpPerHour": 411,
+      "premAkcePerHour": 4032
+    },
+    {
+      "dur": "k4",
+      "hours": 4,
+      "weight": 1,
+      "premOnly": false,
+      "freeXpTotal": 633,
+      "freeAkceTotal": 6203,
+      "freeXpPerHour": 158.25,
+      "freeAkcePerHour": 1550.75,
+      "premXpPerHour": 316.5,
+      "premAkcePerHour": 3101.75
+    },
+    {
+      "dur": "k8",
+      "hours": 8,
+      "weight": 0.8,
+      "premOnly": false,
+      "freeXpTotal": 1013,
+      "freeAkceTotal": 9925,
+      "freeXpPerHour": 126.63,
+      "freeAkcePerHour": 1240.63,
+      "premXpPerHour": 253.25,
+      "premAkcePerHour": 2481.38
+    },
+    {
+      "dur": "k24",
+      "hours": 24,
+      "weight": 0.6,
+      "premOnly": true,
+      "freeXpTotal": 2279,
+      "freeAkceTotal": 22332,
+      "freeXpPerHour": 94.96,
+      "freeAkcePerHour": 930.5,
+      "premXpPerHour": 189.92,
+      "premAkcePerHour": 1861.04
+    }
+  ],
+  "havChecks": {
+    "probeCount": 5,
+    "cdSec": 300,
+    "premFreePerDay": 3,
+    "tokenCap": 5,
+    "targetStage": "4-24",
+    "infoOk": true,
+    "firstRunWin": true,
+    "cdBlockedErr": "hav-cd",
+    "skipViaPremLeft": 2,
+    "skipNoCdErr": "hav-nocd",
+    "tokenAfterFailedSkip": 2,
+    "nextDayPremFreeNonStacking": 3
+  },
+  "dailyQuestAudit": {
+    "totalQuests": 10,
+    "bonusNeed": 7,
+    "achAfter7QuestsAndBonus": {
+      "dailyBonus": 1,
+      "dailyAll": 0,
+      "avTok": 1,
+      "avTokCap": false
+    },
+    "achAfter10Quests": {
+      "dailyBonus": 1,
+      "dailyAll": 1
+    },
+    "bonusAtAvTokCap": {
+      "avTok": 0,
+      "avTokCap": true,
+      "avTokNow": 5
+    }
+  },
+  "wheelAudit": {
+    "dailyFreeQuota": 1,
+    "bagFullErr": "bag-full",
+    "leftAfterBagErr": 1,
+    "firstSpinOk": true,
+    "secondSameDayErr": "free-used",
+    "leftAfter5SkippedDays": 1,
+    "adSpinErr": "ads-off"
+  },
+  "collectionAudit": {
+    "totalAllBases": 698,
+    "maxCounts": {
+      "all": 698,
+      "uniq": 149
+    },
+    "rewards": [
+      {
+        "id": "a10",
+        "track": "all",
+        "need": 10,
+        "maxPossible": 698,
+        "achievable": true,
+        "give": [
+          {
+            "t": "akce",
+            "n": 500
+          },
+          {
+            "t": "stone",
+            "g": 0,
+            "n": 2
+          }
+        ]
+      },
+      {
+        "id": "a30",
+        "track": "all",
+        "need": 30,
+        "maxPossible": 698,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 10
+          },
+          {
+            "t": "stone",
+            "g": 1,
+            "n": 2
+          }
+        ]
+      },
+      {
+        "id": "a75",
+        "track": "all",
+        "need": 75,
+        "maxPossible": 698,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 20
+          },
+          {
+            "t": "dust",
+            "n": 100
+          }
+        ]
+      },
+      {
+        "id": "a150",
+        "track": "all",
+        "need": 150,
+        "maxPossible": 698,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 30
+          },
+          {
+            "t": "charm",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "id": "a250",
+        "track": "all",
+        "need": 250,
+        "maxPossible": 698,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 40
+          },
+          {
+            "t": "seal",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "id": "a400",
+        "track": "all",
+        "need": 400,
+        "maxPossible": 698,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 60
+          },
+          {
+            "t": "stone",
+            "g": 2,
+            "n": 1
+          },
+          {
+            "t": "charm",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "id": "u1",
+        "track": "uniq",
+        "need": 1,
+        "maxPossible": 149,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 15
+          }
+        ]
+      },
+      {
+        "id": "u5",
+        "track": "uniq",
+        "need": 5,
+        "maxPossible": 149,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 30
+          },
+          {
+            "t": "charm",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "id": "u15",
+        "track": "uniq",
+        "need": 15,
+        "maxPossible": 149,
+        "achievable": true,
+        "give": [
+          {
+            "t": "yakut",
+            "n": 50
+          },
+          {
+            "t": "stone",
+            "g": 2,
+            "n": 1
+          }
+        ]
+      }
+    ],
+    "dupIgnored": true,
+    "firstClaimOk": true,
+    "replayErr": "claimed"
+  },
+  "onlineAudit": {
+    "stepsCount": 5,
+    "gapMs": 90000,
+    "cappedMsAfter10MinJump": 90000,
+    "outOfOrderErr": "not-yet",
+    "step0Claimed": true
+  },
+  "removedHandlersCheck": {
+    "ofc.claim": "removed",
+    "idle.collect": "removed",
+    "mastery.up": "removed",
+    "mastery.reset": "removed",
+    "rank.claim": "closed"
+  }
+}

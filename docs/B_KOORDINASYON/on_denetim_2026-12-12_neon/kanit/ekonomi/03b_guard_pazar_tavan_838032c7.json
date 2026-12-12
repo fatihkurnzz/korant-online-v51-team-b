@@ -1,0 +1,344 @@
+{
+  "sha": "838032c7fb0c1309d8942c4b77d17b9a8b303c00",
+  "kind": "gercek_simulasyon",
+  "items": [
+    {
+      "id": "a:warrior:7:helm",
+      "tier": 7,
+      "grade": 0,
+      "kind": "armor",
+      "maxPlus": 10,
+      "tradable": true,
+      "levels": [
+        {
+          "p": 0,
+          "ref": 480,
+          "sell": 80,
+          "upCost": 0,
+          "fairValue": 480,
+          "priceBounds": {
+            "min": 240,
+            "max": 1440
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 5,
+          "ref": 2400,
+          "sell": 400,
+          "upCost": 20118,
+          "fairValue": 20598,
+          "priceBounds": {
+            "min": 10299,
+            "max": 61794
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 7,
+          "ref": 3360,
+          "sell": 560,
+          "upCost": 100444,
+          "fairValue": 100924,
+          "priceBounds": {
+            "min": 50462,
+            "max": 302772
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 9,
+          "ref": 4320,
+          "sell": 720,
+          "upCost": 905136,
+          "fairValue": 905616,
+          "priceBounds": {
+            "min": 452808,
+            "max": 2716848
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 10,
+          "ref": 4800,
+          "sell": 800,
+          "upCost": 4710355,
+          "fairValue": 4710835,
+          "priceBounds": {
+            "min": 2355418,
+            "max": 3000000
+          },
+          "fairExceedsMax": true
+        }
+      ]
+    },
+    {
+      "id": "w:sword:7",
+      "tier": 7,
+      "grade": 0,
+      "kind": "weapon",
+      "maxPlus": 10,
+      "tradable": true,
+      "levels": [
+        {
+          "p": 0,
+          "ref": 480,
+          "sell": 80,
+          "upCost": 0,
+          "fairValue": 480,
+          "priceBounds": {
+            "min": 240,
+            "max": 1440
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 5,
+          "ref": 2400,
+          "sell": 400,
+          "upCost": 20118,
+          "fairValue": 20598,
+          "priceBounds": {
+            "min": 10299,
+            "max": 61794
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 7,
+          "ref": 3360,
+          "sell": 560,
+          "upCost": 100444,
+          "fairValue": 100924,
+          "priceBounds": {
+            "min": 50462,
+            "max": 302772
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 9,
+          "ref": 4320,
+          "sell": 720,
+          "upCost": 905136,
+          "fairValue": 905616,
+          "priceBounds": {
+            "min": 452808,
+            "max": 2716848
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 10,
+          "ref": 4800,
+          "sell": 800,
+          "upCost": 4710355,
+          "fairValue": 4710835,
+          "priceBounds": {
+            "min": 2355418,
+            "max": 3000000
+          },
+          "fairExceedsMax": true
+        }
+      ]
+    },
+    {
+      "id": "u:fplate_w_helm",
+      "tier": 6,
+      "grade": 2,
+      "kind": "armor",
+      "maxPlus": 10,
+      "tradable": true,
+      "levels": [
+        {
+          "p": 0,
+          "ref": 16800,
+          "sell": 2800,
+          "upCost": 0,
+          "fairValue": 16800,
+          "priceBounds": {
+            "min": 8400,
+            "max": 84000
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 5,
+          "ref": 84000,
+          "sell": 14000,
+          "upCost": 113981,
+          "fairValue": 130781,
+          "priceBounds": {
+            "min": 65391,
+            "max": 653905
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 7,
+          "ref": 117600,
+          "sell": 19600,
+          "upCost": 563137,
+          "fairValue": 579937,
+          "priceBounds": {
+            "min": 289969,
+            "max": 2899685
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 9,
+          "ref": 151200,
+          "sell": 25200,
+          "upCost": 5117184,
+          "fairValue": 5133984,
+          "priceBounds": {
+            "min": 2566992,
+            "max": 20000000
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 10,
+          "ref": 168000,
+          "sell": 28000,
+          "upCost": 26739003,
+          "fairValue": 26755803,
+          "priceBounds": {
+            "min": 13377902,
+            "max": 20000000
+          },
+          "fairExceedsMax": true
+        }
+      ]
+    },
+    {
+      "id": "u:chitin_w_helm",
+      "tier": 7,
+      "grade": 2,
+      "kind": "armor",
+      "maxPlus": 10,
+      "tradable": true,
+      "levels": [
+        {
+          "p": 0,
+          "ref": 19200,
+          "sell": 3200,
+          "upCost": 0,
+          "fairValue": 19200,
+          "priceBounds": {
+            "min": 9600,
+            "max": 96000
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 5,
+          "ref": 96000,
+          "sell": 16000,
+          "upCost": 128427,
+          "fairValue": 147627,
+          "priceBounds": {
+            "min": 73814,
+            "max": 738135
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 7,
+          "ref": 134400,
+          "sell": 22400,
+          "upCost": 635716,
+          "fairValue": 654916,
+          "priceBounds": {
+            "min": 327458,
+            "max": 3274580
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 9,
+          "ref": 172800,
+          "sell": 28800,
+          "upCost": 5767942,
+          "fairValue": 5787142,
+          "priceBounds": {
+            "min": 2893571,
+            "max": 20000000
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 10,
+          "ref": 192000,
+          "sell": 32000,
+          "upCost": 30117182,
+          "fairValue": 30136382,
+          "priceBounds": {
+            "min": 15068191,
+            "max": 20000000
+          },
+          "fairExceedsMax": true
+        }
+      ]
+    },
+    {
+      "id": "u:beykemeri",
+      "tier": 5,
+      "grade": 2,
+      "kind": "jewel",
+      "maxPlus": 2,
+      "tradable": true,
+      "levels": [
+        {
+          "p": 0,
+          "ref": 14400,
+          "sell": 2400,
+          "upCost": 0,
+          "fairValue": 14400,
+          "priceBounds": {
+            "min": 7200,
+            "max": 72000
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 1,
+          "ref": 28800,
+          "sell": 4800,
+          "upCost": 4440,
+          "fairValue": 18840,
+          "priceBounds": {
+            "min": 9420,
+            "max": 94200
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 2,
+          "ref": 43200,
+          "sell": 7200,
+          "upCost": 13200,
+          "fairValue": 27600,
+          "priceBounds": {
+            "min": 13800,
+            "max": 138000
+          },
+          "fairExceedsMax": false
+        },
+        {
+          "p": 5,
+          "ref": 86400,
+          "sell": 14400,
+          "upCost": null,
+          "fairValue": null,
+          "priceBounds": {
+            "min": null,
+            "max": null
+          },
+          "fairExceedsMax": false
+        }
+      ]
+    }
+  ]
+}

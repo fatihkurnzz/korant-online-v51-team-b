@@ -1,0 +1,427 @@
+{
+  "h1_n64_sha256_total": 23,
+  "h1_n64_sha256_all_match": true,
+  "h1_n64_part_files": [
+    {
+      "file": "ham.tar.gz.part00",
+      "exists": true,
+      "match": true,
+      "expected": "2d21d4b5df004e13b058891928ee37a9a4730d2a0c0edc3448a09b9bc3a43760",
+      "actual": "2d21d4b5df004e13b058891928ee37a9a4730d2a0c0edc3448a09b9bc3a43760"
+    },
+    {
+      "file": "ham.tar.gz.part01",
+      "exists": true,
+      "match": true,
+      "expected": "1d81e6ecf773877db1a6dd1235585841157b25b2c8665f33ed0f60ce315e8a6a",
+      "actual": "1d81e6ecf773877db1a6dd1235585841157b25b2c8665f33ed0f60ce315e8a6a"
+    },
+    {
+      "file": "ham.tar.gz.part02",
+      "exists": true,
+      "match": true,
+      "expected": "b5d16fe2c826fc95db5e46bd537cce975f1ba288468c3656ead4f70e045d802d",
+      "actual": "b5d16fe2c826fc95db5e46bd537cce975f1ba288468c3656ead4f70e045d802d"
+    },
+    {
+      "file": "ham.tar.gz.part03",
+      "exists": true,
+      "match": true,
+      "expected": "571fbe270ac509febaf3ab03f4fa621a2ac421c58da435370ccb49e96a95fb1e",
+      "actual": "571fbe270ac509febaf3ab03f4fa621a2ac421c58da435370ccb49e96a95fb1e"
+    }
+  ],
+  "analiz_equals_dogrulayici": true,
+  "kapi1_recomputed_t15": {
+    "n_blok": 16,
+    "mean": 0.30035911886394023,
+    "sd": 0.0051556988916664406,
+    "ci95": [
+      0.2976118408490194,
+      0.30310639687886104
+    ],
+    "reported_mean": 0.30035911886394023,
+    "reported_sd": 0.0051556988916664406,
+    "reported_ci95": [
+      0.2976118408490194,
+      0.30310639687886104
+    ],
+    "bant": [
+      0.285,
+      0.315
+    ],
+    "in_band": true
+  },
+  "h1_n64_xp_tiers": {
+    "gruplar": [
+      {
+        "kademe": 0,
+        "hedef": 40,
+        "yorunge": 256,
+        "ulasan": 256,
+        "gun_ortalama": 39.28125,
+        "gecti": true
+      },
+      {
+        "kademe": 1,
+        "hedef": 36,
+        "yorunge": 256,
+        "ulasan": 256,
+        "gun_ortalama": 36.7890625,
+        "gecti": true
+      },
+      {
+        "kademe": 2,
+        "hedef": 32,
+        "yorunge": 256,
+        "ulasan": 256,
+        "gun_ortalama": 31.625,
+        "gecti": true
+      },
+      {
+        "kademe": 3,
+        "hedef": 28,
+        "yorunge": 256,
+        "ulasan": 256,
+        "gun_ortalama": 27.609375,
+        "gecti": true
+      }
+    ],
+    "gecti": true
+  },
+  "h1_n64_runner_drift_vs_838032c7": [
+    {
+      "file": "tools/kabul/h1/h1_kos.py",
+      "h1_n64_sha256": "61ff5c7becd71c8ea09c4cd006ccdd2f3108e76b2a648eeeb17b17b9cb548cb6",
+      "head_838032c7_sha256": "a791734ca11867a95f1fbefbeb848c3d27882e9ae8bcd014f259183e0c343466",
+      "equal": false
+    },
+    {
+      "file": "tools/kabul/h1/h1_dogrula.py",
+      "h1_n64_sha256": "d100a7a4852316d84ffe7abe5e1060780f673d7f349e29984840ca021b444c3a",
+      "head_838032c7_sha256": "1bd3868fd08df13bc6dc0594139593e2f60b348cde23c24355508043867c5a4b",
+      "equal": false
+    },
+    {
+      "file": "tools/kabul/h1/ortak.py",
+      "h1_n64_sha256": "6771ca3ed0d6c84d29a71b16b3f68d1a880c674d74293d69c1727baf775fe969",
+      "head_838032c7_sha256": "6771ca3ed0d6c84d29a71b16b3f68d1a880c674d74293d69c1727baf775fe969",
+      "equal": true
+    },
+    {
+      "file": "tools/kabul/h1/cikar.mjs",
+      "h1_n64_sha256": "fe7a4ce094127b1097320bc1cf798c6acb3409d3e29ed4ee6e19cd250072ece9",
+      "head_838032c7_sha256": "fe7a4ce094127b1097320bc1cf798c6acb3409d3e29ed4ee6e19cd250072ece9",
+      "equal": true
+    },
+    {
+      "file": "tools/kabul/h1/tanim.json",
+      "h1_n64_sha256": "51071dc168db131eb4a2ff94a7bf7831c98e07bddef432f4752d5a52b434b165",
+      "head_838032c7_sha256": "51071dc168db131eb4a2ff94a7bf7831c98e07bddef432f4752d5a52b434b165",
+      "equal": true
+    },
+    {
+      "file": "tools/kabul/holdout_on_kontrol.py",
+      "h1_n64_sha256": "b58fbfa7e99c835478a9474290aed15a64239d12d2646b393e117da78924873d",
+      "head_838032c7_sha256": "b93ffc09924515fc854fec22ff26f665ef06ba18d121937eb16c57a2d3879e8d",
+      "equal": false
+    },
+    {
+      "file": "test/denge/kabul.py",
+      "h1_n64_sha256": "c23fa2cf52984ff00e1beabd04b9f5d249f20e1bf95436d62af95d3327279944",
+      "head_838032c7_sha256": "d796a34349157f935de6f1a6689133c3ee1178c13164af821099f34f4c2221b3",
+      "equal": false
+    }
+  ],
+  "d1_s1_3_shared_same_count": 44,
+  "d1_s1_3_shared_changed": [
+    {
+      "file": "oyun-son/shared/account.js",
+      "old_sha256": "880c8baf5ed36d7e67df7174b32b0616dc6377d74b802bd2a3ddbd831217beab",
+      "head_838032c7_sha256": "20ec8d517da3075360501f6931854d02eb8070abe1ded919c20ee91acaad64d1"
+    },
+    {
+      "file": "oyun-son/shared/anagorev.js",
+      "old_sha256": "c91af6e69e0bf255e37bdc575dc1aba53e97cb2ae6307449814c7cbfb88c037e",
+      "head_838032c7_sha256": "dcaefaa74c875c787576e0c785d2c91638b45d0316a4d0a25a7e9ddb86d5dc1c"
+    },
+    {
+      "file": "oyun-son/shared/baskin.js",
+      "old_sha256": "3679b5dbcc310a011eed35b043bcc755f3e088cc8fcb0d599ae0a899200e67c7",
+      "head_838032c7_sha256": "45f0d5f2bc030ba9b2c0dc29253888b1d00d56198ce317c8d44933a3cd45ed8f"
+    },
+    {
+      "file": "oyun-son/shared/bestiary.js",
+      "old_sha256": "edd08665148c2fe9e42b037c96bcfb3a1784fc028c8f50c1155282524c1c6cdc",
+      "head_838032c7_sha256": "37143170950004bbd61132525ca0dc2825589a25eab5526f8be0924f2c1add5a"
+    },
+    {
+      "file": "oyun-son/shared/bots.js",
+      "old_sha256": "431a60d6dd3f9188ebc87fe89ca28302679852b196c792d6dfaf228d93c7b2d6",
+      "head_838032c7_sha256": "9969aa55d0d3cb661dc2c02d132950c2e28ad722e75eb2304aaaa6927773bb35"
+    },
+    {
+      "file": "oyun-son/shared/calc.js",
+      "old_sha256": "cfad0c0d8540c1cf6b9135d0ad70574033814e5ee3a87b7fad6b1fb2449da756",
+      "head_838032c7_sha256": "e7eadc8f45f0eb55f6908ba1cbc6f4ac0114cd60356b3c4942ba3f59f9fe108c"
+    },
+    {
+      "file": "oyun-son/shared/collection.js",
+      "old_sha256": "3ea1255545238d7b4dd6a3b0dab87b0e3779572c69b917388f97a5ec324a38dc",
+      "head_838032c7_sha256": "07d7c59ebe33076223c56d0848fa3cf02c3f505769376d68f699330135c3d05f"
+    },
+    {
+      "file": "oyun-son/shared/content.js",
+      "old_sha256": "d74ee84f226f521b957d87dba14245db3b68e052f3234c344d906b76fd4444e8",
+      "head_838032c7_sha256": "0801acdf1177ae1398b9fc6647acc138d6f177cda87035166e4a26026d5c160c"
+    },
+    {
+      "file": "oyun-son/shared/daily.js",
+      "old_sha256": "51989a5727cd52fe4a9045c1680601f251b18ee686b401f4fd2bc68d1d465901",
+      "head_838032c7_sha256": "66d0ce092c9ed3c4535e7df7bc0bae804e76d7da4570d8f980a54658ffdeab37"
+    },
+    {
+      "file": "oyun-son/shared/drops.js",
+      "old_sha256": "d7d93f6340ff6643a5300e7a3863d9d937ecb137a8987fa7320106b6a45624f7",
+      "head_838032c7_sha256": "8050de9d2a7b86fe2e412f07628c8575fb4bea888f7320e6a0666e4941230f08"
+    },
+    {
+      "file": "oyun-son/shared/game.js",
+      "old_sha256": "68df7bc440dcde0b5c3b5d6a4e254483c39190c786cbb341f0a0b9e9de7f5c03",
+      "head_838032c7_sha256": "7961504c61a1b5a7825166e7ab7f5dfeea5b252fd74133dd2b36a1474d600162"
+    },
+    {
+      "file": "oyun-son/shared/hero.js",
+      "old_sha256": "6437dabbb11d2b1cf1753796718c7850fcec1b62a23cedec838320693c12b797",
+      "head_838032c7_sha256": "d0914d5f539f019e0fafaf2bebd4afeead7c8253b999419f51b41968acaa1048"
+    },
+    {
+      "file": "oyun-son/shared/items.js",
+      "old_sha256": "aaaaf3dbc5323176cb51676678d3459f8a56efb103a65d83193f80809305e26c",
+      "head_838032c7_sha256": "4437d746ad82426062f2296bc7e2dabca3c26a0f9c99f9d6dc5b7081327969ec"
+    },
+    {
+      "file": "oyun-son/shared/kesif.js",
+      "old_sha256": "1c0e4ff7d081b811de3550942cb0a27b675d04b69ed417cec0c9212234613e41",
+      "head_838032c7_sha256": "11e194a410930cba9c92e649c978e4c37e56d0d6880d995958453e236eb04aaf"
+    },
+    {
+      "file": "oyun-son/shared/kesifops.js",
+      "old_sha256": "3c0f9383614e6993fb4206704022a57981da9575c92f3080c617428f7a5799a7",
+      "head_838032c7_sha256": "66b5587400cc4b994dd137e9b28a12986c667077ce7e66ecef5cfb84b3faedc7"
+    },
+    {
+      "file": "oyun-son/shared/mastery.js",
+      "old_sha256": "218d22974a702f2cd65ce04b0ca294130946dfd31add3153f9a883dcd1704169",
+      "head_838032c7_sha256": null
+    },
+    {
+      "file": "oyun-son/shared/memstore.js",
+      "old_sha256": "f4a48afa226efa303662a0855ba710b250b2e6d0ede1398bec56d89b58a7323e",
+      "head_838032c7_sha256": "df0efefcf17c11b4f56d13c1125ed5cf0dac832ea6305f987ad757ef27330f62"
+    },
+    {
+      "file": "oyun-son/shared/meta.js",
+      "old_sha256": "f8399cc79ac7919d36ed191919cec6ae1ae3410c947ae07b4503107ba6a37f13",
+      "head_838032c7_sha256": "9156a0a4416511acabbdb884195caeff572f0059044bf104ceb76efbbeeb9fbd"
+    },
+    {
+      "file": "oyun-son/shared/metaops.js",
+      "old_sha256": "95e6a57478c5907a16940f9d225fccac36215e7059a6826d790a06736bf8b043",
+      "head_838032c7_sha256": "5c1eefa9fc55999e2cdc3b453fcb864363bb079ca0fa3d68eebf21515bb96a9c"
+    },
+    {
+      "file": "oyun-son/shared/minidizi.js",
+      "old_sha256": "34b16c88bd47119f3258a803a8358e39c8a9a2477cb3b9189401c31c88300586",
+      "head_838032c7_sha256": "b0da8675b3c745e9f2fce1ff03be7af3a6aed66022a064c689ffcf3594b0b7db"
+    },
+    {
+      "file": "oyun-son/shared/modes.js",
+      "old_sha256": "ae0c2542fbfc1190eaede633b731ce89b52253ca8486b3caac636cd816275602",
+      "head_838032c7_sha256": "c6b342c5ab90516dda491c58b9e82a1e6f26aaf3985499c66e895bfa409c6a28"
+    },
+    {
+      "file": "oyun-son/shared/nobet.js",
+      "old_sha256": "015ad6ebd06aa156583edd31a83ada9456ac28e94f5b9a224a02fca7abac360c",
+      "head_838032c7_sha256": "cadc5df1f4e388e085dc710d5f18bd74038c01d4a60a76e2853109c6cc624412"
+    },
+    {
+      "file": "oyun-son/shared/npc.js",
+      "old_sha256": "458eebbe93ec51f884141bbdf37d537c1beb79233f1ec6f4d438baf696837523",
+      "head_838032c7_sha256": "925977226b05514a7231b70f93d2abcfdbdd17b080a43bccefe77064f37337ff"
+    },
+    {
+      "file": "oyun-son/shared/nufus.js",
+      "old_sha256": "c5428d16dcc5d61095d0b0931d3a58ca03cab1e85552001a0fa08c47823e9f9f",
+      "head_838032c7_sha256": "85fe3705db9586a572469c54ee595315b8b059b74c1f8521d143a41e505708ad"
+    },
+    {
+      "file": "oyun-son/shared/paths.js",
+      "old_sha256": "de9e6c2a8a53eff1b5a68c2da55d6f597b8a2fb2e6c8fd1f6f9b746cbe56cec5",
+      "head_838032c7_sha256": "edf8ef8d5cc8c78b581d6775dc6fe0e60c5e2e8aaca2f1f93b1e2ed7467baaf5"
+    },
+    {
+      "file": "oyun-son/shared/pay.js",
+      "old_sha256": "6767afe90ea3a7baf18d040b3495dae999b4a582bcfc1f6d25bf17b47702eab9",
+      "head_838032c7_sha256": "09c5c453084f820fe636194ca84c55706eb8ea7f9d308f708e5fc564b41a8b11"
+    },
+    {
+      "file": "oyun-son/shared/promo.js",
+      "old_sha256": "e3e450a3836b8aaff9978d2ac7247f6259b1833c61f1883025203ca2b4831367",
+      "head_838032c7_sha256": "4dec7690ff3e37c70c9a8f3e1977517fceb0a41cee958465e523db364ebe74ac"
+    },
+    {
+      "file": "oyun-son/shared/pvp.js",
+      "old_sha256": "646245a08d8ea5a6d116e513c01daf5af58501088889c7b5a215f5b9dbe4dc43",
+      "head_838032c7_sha256": "e1ef0ab6ee73dc0b5633bad9cfddc502c2233535f9b3844332c50d03e81167f6"
+    },
+    {
+      "file": "oyun-son/shared/pvpcalc.js",
+      "old_sha256": "213555f4112613f988dae67422cebf51eb2820e89d75786e167042f04ccb5a5b",
+      "head_838032c7_sha256": "c9dc291fe053d7551ae72ca283b197d40c24badb3e1b63b85216e57b6f8ab747"
+    },
+    {
+      "file": "oyun-son/shared/pvpops.js",
+      "old_sha256": "0249b3b1c8e71f638cd09765278b5b94cd4da1ac0659d43a1dee6502900a3770",
+      "head_838032c7_sha256": "b4413a3715a6d4589e0a5ec8423fe907d2b4e27202a1fa2b8fb7e0065694040c"
+    },
+    {
+      "file": "oyun-son/shared/reklam.js",
+      "old_sha256": "6f7a89ff7af9933970eb9bf318db0183048cc9e32bc13bb7ed9f14fc2ea4effe",
+      "head_838032c7_sha256": "6e597e35cfe58282422c0c55dcc891fdafff95ee7e4d2fd056c351b999dc22b5"
+    },
+    {
+      "file": "oyun-son/shared/sandik.js",
+      "old_sha256": "559be3f33ada259a126a5005c6668c35c19c9ecf3d16c9874fac5fe213ef416a",
+      "head_838032c7_sha256": null
+    },
+    {
+      "file": "oyun-son/shared/skills.js",
+      "old_sha256": "1781c612fb90a9e9c0c80c0af5ae1e14bd551428500eb03eb1d9135fd10caec2",
+      "head_838032c7_sha256": "ad44c8d7049824426c52424773f105e27397e91c6454f3f8bb4ec1c0f403c495"
+    },
+    {
+      "file": "oyun-son/shared/state.js",
+      "old_sha256": "6db509ef2ea8936e79af318fd83ef25de6ebad7a1844679b5f9e2804e3124b5a",
+      "head_838032c7_sha256": "f0dab37f7acff287798fb14fc074db36e00d6b8c8a51b1dc593f299c44250379"
+    },
+    {
+      "file": "oyun-son/shared/world.js",
+      "old_sha256": "b724384c92e5695a62b3f06f035bf7942fec8ef1873761edebad10302cee7dd9",
+      "head_838032c7_sha256": "3dbf92b5dfd405d3bed6a4e9b42096a2589d353b5a095585c0fe4f2318990417"
+    },
+    {
+      "file": "oyun-son/shared/zones.js",
+      "old_sha256": "a28d8824e1174f6645d9dcf63739fa1bfe0bbb8a5691140cd9c7efb32c758bee",
+      "head_838032c7_sha256": "a1f418860013b86f25c242118752373c63fab3c280f11033a4a05a7252e9b4d1"
+    }
+  ],
+  "k1_k4_d1_s1_3_A2": {
+    "K1": {
+      "30": {
+        "oran": 1.16360842092991,
+        "ga95": [
+          1.1593319774386692,
+          1.1679705483727996
+        ],
+        "bant": [
+          1.15,
+          1.3
+        ]
+      },
+      "50": {
+        "oran": 1.160463783688518,
+        "ga95": [
+          1.1557293072784058,
+          1.165178960034693
+        ],
+        "bant": [
+          1.15,
+          1.3
+        ]
+      },
+      "65": {
+        "oran": 1.1027513867558174,
+        "ga95": [
+          1.0987363417403513,
+          1.1070813263246257
+        ],
+        "bant": [
+          1.08,
+          1.3
+        ]
+      }
+    },
+    "K1_gecti": true,
+    "K1_sv65_eski_bant_1_15": false,
+    "K2": {
+      "esit_butce_rol_orani": 1.183625981367292,
+      "seviye_katman": {
+        "30/rare7": 1.2706480418080002,
+        "30/standard4": 1.137952577026835,
+        "50/rare7": 1.305458441411977,
+        "50/standard4": 1.496341442995161,
+        "65/rare7": 1.206634035705054,
+        "65/standard4": 1.2774223098169302
+      },
+      "gear_rol_orani": 1.0966318739602605,
+      "gear_rol_ortalama": {
+        "agu": 0.006533195071750217,
+        "alaz": 0.006570618523491754,
+        "boran": 0.006661389668782552,
+        "bozan": 0.006805463155110677,
+        "nisanci": 0.0064098837110731334,
+        "otaci": 0.006762085808648004,
+        "sur": 0.006540206909179688,
+        "yaran": 0.0062057863871256514
+      }
+    },
+    "K2_gecti": true,
+    "K4a": {
+      "sv65_rare5_olum": 0.064453125,
+      "taban": 0.00048828125,
+      "sv65_rare7_olum": 0.02783203125
+    },
+    "K4b": {
+      "30": 0.125,
+      "50": 0.23193359375,
+      "65": 0.02783203125
+    },
+    "K4c": {
+      "tam_candan_tek_vurus": 0,
+      "max_tek_vurus_can_orani": 0.3054
+    },
+    "K4d": {
+      "15": {
+        "erken_olum": 0.443359375,
+        "taban_erken_olum": 0.443359375,
+        "gecerli": 1,
+        "taban_gecerli": 1,
+        "pay_orani": 1.0
+      },
+      "30": {
+        "erken_olum": 0.345703125,
+        "taban_erken_olum": 0.345703125,
+        "gecerli": 1,
+        "taban_gecerli": 1,
+        "pay_orani": 1.0
+      },
+      "50": {
+        "erken_olum": 0.3984375,
+        "taban_erken_olum": 0.3984375,
+        "gecerli": 1,
+        "taban_gecerli": 1,
+        "pay_orani": 1.0
+      },
+      "65": {
+        "erken_olum": 0.375,
+        "taban_erken_olum": 0.375,
+        "gecerli": 1,
+        "taban_gecerli": 1,
+        "pay_orani": 0.9930872796255714
+      }
+    },
+    "K124_GECTI": true,
+    "HEPSI_GECTI": false
+  }
+}

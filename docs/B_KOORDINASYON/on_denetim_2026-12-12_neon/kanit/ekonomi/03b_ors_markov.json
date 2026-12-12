@@ -1,0 +1,3493 @@
+{
+  "meta": {
+    "SAFE_PLUS": 5,
+    "UP_CHANCE": [
+      1.0,
+      1.0,
+      1.0,
+      0.9,
+      0.85,
+      0.6,
+      0.45,
+      0.35,
+      0.25,
+      0.15
+    ],
+    "UP_STONES": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      5,
+      8,
+      12
+    ],
+    "EMBER_MULT": 1.2,
+    "FOG_UP": {
+      "rel": 0.05,
+      "cap": 0.03
+    }
+  },
+  "faction_discount_check": {
+    "t7_rare_to_plus7_dry_neutral": {
+      "attempts": 10.21,
+      "anvilFee": 193543.5,
+      "stones": 18.36,
+      "stoneCraftAkce": 14689.3,
+      "totalAkceExclCharmEmber": 208232.9,
+      "dustIfCrafted": 550.8,
+      "charmsUsed": 0.0,
+      "embersUsed": 0.0,
+      "expectedDrops": 1.22
+    },
+    "t7_rare_to_plus7_dry_disc20": {
+      "attempts": 10.21,
+      "anvilFee": 154834.8,
+      "stones": 18.36,
+      "stoneCraftAkce": 14689.3,
+      "totalAkceExclCharmEmber": 169524.1,
+      "dustIfCrafted": 550.8,
+      "charmsUsed": 0.0,
+      "embersUsed": 0.0,
+      "expectedDrops": 1.22
+    },
+    "t7_unique_to_plus10_charm_ember": {
+      "attempts": 18.51,
+      "anvilFee": 2251540.3,
+      "stones": 117.57,
+      "stoneCraftAkce": 352714.3,
+      "totalAkceExclCharmEmber": 2604254.6,
+      "dustIfCrafted": 10581.4,
+      "charmsUsed": 13.12,
+      "embersUsed": 18.51,
+      "expectedDrops": 0.0
+    },
+    "t7_unique_to_plus10_dry": {
+      "attempts": 269.66,
+      "anvilFee": 27025430.6,
+      "stones": 1030.58,
+      "stoneCraftAkce": 3091751.6,
+      "totalAkceExclCharmEmber": 30117182.2,
+      "dustIfCrafted": 92752.5,
+      "charmsUsed": 0.0,
+      "embersUsed": 0.0,
+      "expectedDrops": 113.56
+    }
+  },
+  "markov_matrix": [
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 48385.9,
+        "stones": 18.36,
+        "stoneCraftAkce": 3672.3,
+        "totalAkceExclCharmEmber": 52058.2,
+        "dustIfCrafted": 183.6,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 37973.3,
+        "stones": 14.7,
+        "stoneCraftAkce": 2939.9,
+        "totalAkceExclCharmEmber": 40913.3,
+        "dustIfCrafted": 147.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 36652.5,
+        "stones": 14.29,
+        "stoneCraftAkce": 2857.5,
+        "totalAkceExclCharmEmber": 39510.1,
+        "dustIfCrafted": 142.9,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 31158.5,
+        "stones": 12.33,
+        "stoneCraftAkce": 2466.7,
+        "totalAkceExclCharmEmber": 33625.2,
+        "dustIfCrafted": 123.3,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 30147.2,
+        "stones": 11.96,
+        "stoneCraftAkce": 2391.5,
+        "totalAkceExclCharmEmber": 32538.7,
+        "dustIfCrafted": 119.6,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 131789.1,
+        "stones": 52.59,
+        "stoneCraftAkce": 10518.9,
+        "totalAkceExclCharmEmber": 142307.9,
+        "dustIfCrafted": 525.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 91814.6,
+        "stones": 37.54,
+        "stoneCraftAkce": 7508.8,
+        "totalAkceExclCharmEmber": 99323.4,
+        "dustIfCrafted": 375.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 65909.7,
+        "stones": 28.57,
+        "stoneCraftAkce": 5714.7,
+        "totalAkceExclCharmEmber": 71624.4,
+        "dustIfCrafted": 285.7,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 55539.5,
+        "stones": 24.24,
+        "stoneCraftAkce": 4847.6,
+        "totalAkceExclCharmEmber": 60387.1,
+        "dustIfCrafted": 242.4,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 53367.1,
+        "stones": 23.3,
+        "stoneCraftAkce": 4659.1,
+        "totalAkceExclCharmEmber": 58026.2,
+        "dustIfCrafted": 233.0,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 433838.6,
+        "stones": 187.29,
+        "stoneCraftAkce": 37458.6,
+        "totalAkceExclCharmEmber": 471297.2,
+        "dustIfCrafted": 1872.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 260644.2,
+        "stones": 117.51,
+        "stoneCraftAkce": 23502.9,
+        "totalAkceExclCharmEmber": 284147.1,
+        "dustIfCrafted": 1175.1,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 117749.7,
+        "stones": 60.57,
+        "stoneCraftAkce": 12114.7,
+        "totalAkceExclCharmEmber": 129864.4,
+        "dustIfCrafted": 605.7,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 98739.5,
+        "stones": 50.9,
+        "stoneCraftAkce": 10181.0,
+        "totalAkceExclCharmEmber": 108920.4,
+        "dustIfCrafted": 509.0,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 94510.0,
+        "stones": 48.69,
+        "stoneCraftAkce": 9738.5,
+        "totalAkceExclCharmEmber": 104248.4,
+        "dustIfCrafted": 486.9,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 2252119.2,
+        "stones": 1030.58,
+        "stoneCraftAkce": 206116.8,
+        "totalAkceExclCharmEmber": 2458236.0,
+        "dustIfCrafted": 10305.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 1118645.9,
+        "stones": 548.49,
+        "stoneCraftAkce": 109698.0,
+        "totalAkceExclCharmEmber": 1228343.9,
+        "dustIfCrafted": 5484.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 224416.4,
+        "stones": 140.57,
+        "stoneCraftAkce": 28114.7,
+        "totalAkceExclCharmEmber": 252531.0,
+        "dustIfCrafted": 1405.7,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 187628.4,
+        "stones": 117.57,
+        "stoneCraftAkce": 23514.3,
+        "totalAkceExclCharmEmber": 211142.6,
+        "dustIfCrafted": 1175.7,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 179166.1,
+        "stones": 112.18,
+        "stoneCraftAkce": 22436.9,
+        "totalAkceExclCharmEmber": 201602.9,
+        "dustIfCrafted": 1121.8,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 96771.8,
+        "stones": 18.36,
+        "stoneCraftAkce": 14689.3,
+        "totalAkceExclCharmEmber": 111461.1,
+        "dustIfCrafted": 550.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 75946.7,
+        "stones": 14.7,
+        "stoneCraftAkce": 11759.7,
+        "totalAkceExclCharmEmber": 87706.3,
+        "dustIfCrafted": 441.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 73305.1,
+        "stones": 14.29,
+        "stoneCraftAkce": 11430.1,
+        "totalAkceExclCharmEmber": 84735.2,
+        "dustIfCrafted": 428.6,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 62317.0,
+        "stones": 12.33,
+        "stoneCraftAkce": 9866.7,
+        "totalAkceExclCharmEmber": 72183.7,
+        "dustIfCrafted": 370.0,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 60294.3,
+        "stones": 11.96,
+        "stoneCraftAkce": 9566.1,
+        "totalAkceExclCharmEmber": 69860.5,
+        "dustIfCrafted": 358.7,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 263578.1,
+        "stones": 52.59,
+        "stoneCraftAkce": 42075.6,
+        "totalAkceExclCharmEmber": 305653.7,
+        "dustIfCrafted": 1577.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 183629.2,
+        "stones": 37.54,
+        "stoneCraftAkce": 30035.2,
+        "totalAkceExclCharmEmber": 213664.4,
+        "dustIfCrafted": 1126.3,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 131819.4,
+        "stones": 28.57,
+        "stoneCraftAkce": 22858.6,
+        "totalAkceExclCharmEmber": 154678.0,
+        "dustIfCrafted": 857.2,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 111078.9,
+        "stones": 24.24,
+        "stoneCraftAkce": 19390.5,
+        "totalAkceExclCharmEmber": 130469.4,
+        "dustIfCrafted": 727.1,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 106734.2,
+        "stones": 23.3,
+        "stoneCraftAkce": 18636.4,
+        "totalAkceExclCharmEmber": 125370.7,
+        "dustIfCrafted": 698.9,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 867677.2,
+        "stones": 187.29,
+        "stoneCraftAkce": 149834.3,
+        "totalAkceExclCharmEmber": 1017511.5,
+        "dustIfCrafted": 5618.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 521288.5,
+        "stones": 117.51,
+        "stoneCraftAkce": 94011.4,
+        "totalAkceExclCharmEmber": 615299.9,
+        "dustIfCrafted": 3525.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 235499.4,
+        "stones": 60.57,
+        "stoneCraftAkce": 48458.6,
+        "totalAkceExclCharmEmber": 283958.0,
+        "dustIfCrafted": 1817.2,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 197478.9,
+        "stones": 50.9,
+        "stoneCraftAkce": 40723.8,
+        "totalAkceExclCharmEmber": 238202.8,
+        "dustIfCrafted": 1527.1,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 189019.9,
+        "stones": 48.69,
+        "stoneCraftAkce": 38953.9,
+        "totalAkceExclCharmEmber": 227973.8,
+        "dustIfCrafted": 1460.8,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 4504238.4,
+        "stones": 1030.58,
+        "stoneCraftAkce": 824467.1,
+        "totalAkceExclCharmEmber": 5328705.5,
+        "dustIfCrafted": 30917.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 2237291.8,
+        "stones": 548.49,
+        "stoneCraftAkce": 438792.0,
+        "totalAkceExclCharmEmber": 2676083.7,
+        "dustIfCrafted": 16454.7,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 448832.7,
+        "stones": 140.57,
+        "stoneCraftAkce": 112458.6,
+        "totalAkceExclCharmEmber": 561291.4,
+        "dustIfCrafted": 4217.2,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 375256.7,
+        "stones": 117.57,
+        "stoneCraftAkce": 94057.1,
+        "totalAkceExclCharmEmber": 469313.9,
+        "dustIfCrafted": 3527.1,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 358332.1,
+        "stones": 112.18,
+        "stoneCraftAkce": 89747.5,
+        "totalAkceExclCharmEmber": 448079.7,
+        "dustIfCrafted": 3365.5,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 290315.3,
+        "stones": 18.36,
+        "stoneCraftAkce": 55085.0,
+        "totalAkceExclCharmEmber": 345400.3,
+        "dustIfCrafted": 1652.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 227840.0,
+        "stones": 14.7,
+        "stoneCraftAkce": 44098.8,
+        "totalAkceExclCharmEmber": 271938.8,
+        "dustIfCrafted": 1323.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 219915.3,
+        "stones": 14.29,
+        "stoneCraftAkce": 42862.7,
+        "totalAkceExclCharmEmber": 262778.0,
+        "dustIfCrafted": 1285.9,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 186951.1,
+        "stones": 12.33,
+        "stoneCraftAkce": 37000.0,
+        "totalAkceExclCharmEmber": 223951.1,
+        "dustIfCrafted": 1110.0,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 180883.0,
+        "stones": 11.96,
+        "stoneCraftAkce": 35873.0,
+        "totalAkceExclCharmEmber": 216756.0,
+        "dustIfCrafted": 1076.2,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 790734.3,
+        "stones": 52.59,
+        "stoneCraftAkce": 157783.4,
+        "totalAkceExclCharmEmber": 948517.7,
+        "dustIfCrafted": 4733.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 550887.6,
+        "stones": 37.54,
+        "stoneCraftAkce": 112632.0,
+        "totalAkceExclCharmEmber": 663519.6,
+        "dustIfCrafted": 3379.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 395458.2,
+        "stones": 28.57,
+        "stoneCraftAkce": 85719.9,
+        "totalAkceExclCharmEmber": 481178.0,
+        "dustIfCrafted": 2571.6,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 333236.8,
+        "stones": 24.24,
+        "stoneCraftAkce": 72714.3,
+        "totalAkceExclCharmEmber": 405951.1,
+        "dustIfCrafted": 2181.4,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 320202.7,
+        "stones": 23.3,
+        "stoneCraftAkce": 69886.6,
+        "totalAkceExclCharmEmber": 390089.3,
+        "dustIfCrafted": 2096.6,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 2603031.5,
+        "stones": 187.29,
+        "stoneCraftAkce": 561878.6,
+        "totalAkceExclCharmEmber": 3164910.1,
+        "dustIfCrafted": 16856.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 1563865.4,
+        "stones": 117.51,
+        "stoneCraftAkce": 352542.8,
+        "totalAkceExclCharmEmber": 1916408.2,
+        "dustIfCrafted": 10576.3,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 706498.2,
+        "stones": 60.57,
+        "stoneCraftAkce": 181719.9,
+        "totalAkceExclCharmEmber": 888218.0,
+        "dustIfCrafted": 5451.6,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 592436.8,
+        "stones": 50.9,
+        "stoneCraftAkce": 152714.3,
+        "totalAkceExclCharmEmber": 745151.1,
+        "dustIfCrafted": 4581.4,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 567059.8,
+        "stones": 48.69,
+        "stoneCraftAkce": 146077.1,
+        "totalAkceExclCharmEmber": 713136.9,
+        "dustIfCrafted": 4382.3,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 13512715.3,
+        "stones": 1030.58,
+        "stoneCraftAkce": 3091751.6,
+        "totalAkceExclCharmEmber": 16604466.9,
+        "dustIfCrafted": 92752.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 6711875.3,
+        "stones": 548.49,
+        "stoneCraftAkce": 1645470.0,
+        "totalAkceExclCharmEmber": 8357345.2,
+        "dustIfCrafted": 49364.1,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 1346498.2,
+        "stones": 140.57,
+        "stoneCraftAkce": 421719.9,
+        "totalAkceExclCharmEmber": 1768218.0,
+        "dustIfCrafted": 12651.6,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 1125770.2,
+        "stones": 117.57,
+        "stoneCraftAkce": 352714.3,
+        "totalAkceExclCharmEmber": 1478484.4,
+        "dustIfCrafted": 10581.4,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 3,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 1074996.3,
+        "stones": 112.18,
+        "stoneCraftAkce": 336553.3,
+        "totalAkceExclCharmEmber": 1411549.6,
+        "dustIfCrafted": 10096.6,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 72578.8,
+        "stones": 18.36,
+        "stoneCraftAkce": 3672.3,
+        "totalAkceExclCharmEmber": 76251.2,
+        "dustIfCrafted": 183.6,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 56960.0,
+        "stones": 14.7,
+        "stoneCraftAkce": 2939.9,
+        "totalAkceExclCharmEmber": 59899.9,
+        "dustIfCrafted": 147.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 54978.8,
+        "stones": 14.29,
+        "stoneCraftAkce": 2857.5,
+        "totalAkceExclCharmEmber": 57836.3,
+        "dustIfCrafted": 142.9,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 46737.8,
+        "stones": 12.33,
+        "stoneCraftAkce": 2466.7,
+        "totalAkceExclCharmEmber": 49204.4,
+        "dustIfCrafted": 123.3,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 45220.7,
+        "stones": 11.96,
+        "stoneCraftAkce": 2391.5,
+        "totalAkceExclCharmEmber": 47612.3,
+        "dustIfCrafted": 119.6,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 197683.6,
+        "stones": 52.59,
+        "stoneCraftAkce": 10518.9,
+        "totalAkceExclCharmEmber": 208202.5,
+        "dustIfCrafted": 525.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 137721.9,
+        "stones": 37.54,
+        "stoneCraftAkce": 7508.8,
+        "totalAkceExclCharmEmber": 145230.7,
+        "dustIfCrafted": 375.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 98864.5,
+        "stones": 28.57,
+        "stoneCraftAkce": 5714.7,
+        "totalAkceExclCharmEmber": 104579.2,
+        "dustIfCrafted": 285.7,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 83309.2,
+        "stones": 24.24,
+        "stoneCraftAkce": 4847.6,
+        "totalAkceExclCharmEmber": 88156.8,
+        "dustIfCrafted": 242.4,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 80050.7,
+        "stones": 23.3,
+        "stoneCraftAkce": 4659.1,
+        "totalAkceExclCharmEmber": 84709.8,
+        "dustIfCrafted": 233.0,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 650757.9,
+        "stones": 187.29,
+        "stoneCraftAkce": 37458.6,
+        "totalAkceExclCharmEmber": 688216.4,
+        "dustIfCrafted": 1872.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 390966.3,
+        "stones": 117.51,
+        "stoneCraftAkce": 23502.9,
+        "totalAkceExclCharmEmber": 414469.2,
+        "dustIfCrafted": 1175.1,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 176624.5,
+        "stones": 60.57,
+        "stoneCraftAkce": 12114.7,
+        "totalAkceExclCharmEmber": 188739.2,
+        "dustIfCrafted": 605.7,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 148109.2,
+        "stones": 50.9,
+        "stoneCraftAkce": 10181.0,
+        "totalAkceExclCharmEmber": 158290.2,
+        "dustIfCrafted": 509.0,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 141765.0,
+        "stones": 48.69,
+        "stoneCraftAkce": 9738.5,
+        "totalAkceExclCharmEmber": 151503.4,
+        "dustIfCrafted": 486.9,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 3378178.8,
+        "stones": 1030.58,
+        "stoneCraftAkce": 206116.8,
+        "totalAkceExclCharmEmber": 3584295.6,
+        "dustIfCrafted": 10305.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 1677968.8,
+        "stones": 548.49,
+        "stoneCraftAkce": 109698.0,
+        "totalAkceExclCharmEmber": 1787666.8,
+        "dustIfCrafted": 5484.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 336624.5,
+        "stones": 140.57,
+        "stoneCraftAkce": 28114.7,
+        "totalAkceExclCharmEmber": 364739.2,
+        "dustIfCrafted": 1405.7,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 281442.5,
+        "stones": 117.57,
+        "stoneCraftAkce": 23514.3,
+        "totalAkceExclCharmEmber": 304956.8,
+        "dustIfCrafted": 1175.7,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 268749.1,
+        "stones": 112.18,
+        "stoneCraftAkce": 22436.9,
+        "totalAkceExclCharmEmber": 291186.0,
+        "dustIfCrafted": 1121.8,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 145157.6,
+        "stones": 18.36,
+        "stoneCraftAkce": 14689.3,
+        "totalAkceExclCharmEmber": 159847.0,
+        "dustIfCrafted": 550.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 113920.0,
+        "stones": 14.7,
+        "stoneCraftAkce": 11759.7,
+        "totalAkceExclCharmEmber": 125679.7,
+        "dustIfCrafted": 441.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 109957.6,
+        "stones": 14.29,
+        "stoneCraftAkce": 11430.1,
+        "totalAkceExclCharmEmber": 121387.7,
+        "dustIfCrafted": 428.6,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 93475.6,
+        "stones": 12.33,
+        "stoneCraftAkce": 9866.7,
+        "totalAkceExclCharmEmber": 103342.2,
+        "dustIfCrafted": 370.0,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 90441.5,
+        "stones": 11.96,
+        "stoneCraftAkce": 9566.1,
+        "totalAkceExclCharmEmber": 100007.6,
+        "dustIfCrafted": 358.7,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 395367.2,
+        "stones": 52.59,
+        "stoneCraftAkce": 42075.6,
+        "totalAkceExclCharmEmber": 437442.7,
+        "dustIfCrafted": 1577.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 275443.8,
+        "stones": 37.54,
+        "stoneCraftAkce": 30035.2,
+        "totalAkceExclCharmEmber": 305479.0,
+        "dustIfCrafted": 1126.3,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 197729.1,
+        "stones": 28.57,
+        "stoneCraftAkce": 22858.6,
+        "totalAkceExclCharmEmber": 220587.7,
+        "dustIfCrafted": 857.2,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 166618.4,
+        "stones": 24.24,
+        "stoneCraftAkce": 19390.5,
+        "totalAkceExclCharmEmber": 186008.9,
+        "dustIfCrafted": 727.1,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 160101.3,
+        "stones": 23.3,
+        "stoneCraftAkce": 18636.4,
+        "totalAkceExclCharmEmber": 178737.8,
+        "dustIfCrafted": 698.9,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 1301515.7,
+        "stones": 187.29,
+        "stoneCraftAkce": 149834.3,
+        "totalAkceExclCharmEmber": 1451350.0,
+        "dustIfCrafted": 5618.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 781932.7,
+        "stones": 117.51,
+        "stoneCraftAkce": 94011.4,
+        "totalAkceExclCharmEmber": 875944.1,
+        "dustIfCrafted": 3525.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 353249.1,
+        "stones": 60.57,
+        "stoneCraftAkce": 48458.6,
+        "totalAkceExclCharmEmber": 401707.7,
+        "dustIfCrafted": 1817.2,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 296218.4,
+        "stones": 50.9,
+        "stoneCraftAkce": 40723.8,
+        "totalAkceExclCharmEmber": 336942.2,
+        "dustIfCrafted": 1527.1,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 283529.9,
+        "stones": 48.69,
+        "stoneCraftAkce": 38953.9,
+        "totalAkceExclCharmEmber": 322483.8,
+        "dustIfCrafted": 1460.8,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 6756357.6,
+        "stones": 1030.58,
+        "stoneCraftAkce": 824467.1,
+        "totalAkceExclCharmEmber": 7580824.7,
+        "dustIfCrafted": 30917.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 3355937.6,
+        "stones": 548.49,
+        "stoneCraftAkce": 438792.0,
+        "totalAkceExclCharmEmber": 3794729.6,
+        "dustIfCrafted": 16454.7,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 673249.1,
+        "stones": 140.57,
+        "stoneCraftAkce": 112458.6,
+        "totalAkceExclCharmEmber": 785707.7,
+        "dustIfCrafted": 4217.2,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 562885.1,
+        "stones": 117.57,
+        "stoneCraftAkce": 94057.1,
+        "totalAkceExclCharmEmber": 656942.2,
+        "dustIfCrafted": 3527.1,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 537498.2,
+        "stones": 112.18,
+        "stoneCraftAkce": 89747.5,
+        "totalAkceExclCharmEmber": 627245.7,
+        "dustIfCrafted": 3365.5,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 435472.9,
+        "stones": 18.36,
+        "stoneCraftAkce": 55085.0,
+        "totalAkceExclCharmEmber": 490557.9,
+        "dustIfCrafted": 1652.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 341760.0,
+        "stones": 14.7,
+        "stoneCraftAkce": 44098.8,
+        "totalAkceExclCharmEmber": 385858.8,
+        "dustIfCrafted": 1323.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 329872.9,
+        "stones": 14.29,
+        "stoneCraftAkce": 42862.7,
+        "totalAkceExclCharmEmber": 372735.7,
+        "dustIfCrafted": 1285.9,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 280426.7,
+        "stones": 12.33,
+        "stoneCraftAkce": 37000.0,
+        "totalAkceExclCharmEmber": 317426.7,
+        "dustIfCrafted": 1110.0,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 271324.4,
+        "stones": 11.96,
+        "stoneCraftAkce": 35873.0,
+        "totalAkceExclCharmEmber": 307197.5,
+        "dustIfCrafted": 1076.2,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 1186101.5,
+        "stones": 52.59,
+        "stoneCraftAkce": 157783.4,
+        "totalAkceExclCharmEmber": 1343884.9,
+        "dustIfCrafted": 4733.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 826331.4,
+        "stones": 37.54,
+        "stoneCraftAkce": 112632.0,
+        "totalAkceExclCharmEmber": 938963.4,
+        "dustIfCrafted": 3379.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 593187.2,
+        "stones": 28.57,
+        "stoneCraftAkce": 85719.9,
+        "totalAkceExclCharmEmber": 678907.1,
+        "dustIfCrafted": 2571.6,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 499855.2,
+        "stones": 24.24,
+        "stoneCraftAkce": 72714.3,
+        "totalAkceExclCharmEmber": 572569.5,
+        "dustIfCrafted": 2181.4,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 480304.0,
+        "stones": 23.3,
+        "stoneCraftAkce": 69886.6,
+        "totalAkceExclCharmEmber": 550190.7,
+        "dustIfCrafted": 2096.6,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 3904547.2,
+        "stones": 187.29,
+        "stoneCraftAkce": 561878.6,
+        "totalAkceExclCharmEmber": 4466425.8,
+        "dustIfCrafted": 16856.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 2345798.1,
+        "stones": 117.51,
+        "stoneCraftAkce": 352542.8,
+        "totalAkceExclCharmEmber": 2698340.9,
+        "dustIfCrafted": 10576.3,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 1059747.2,
+        "stones": 60.57,
+        "stoneCraftAkce": 181719.9,
+        "totalAkceExclCharmEmber": 1241467.1,
+        "dustIfCrafted": 5451.6,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 888655.2,
+        "stones": 50.9,
+        "stoneCraftAkce": 152714.3,
+        "totalAkceExclCharmEmber": 1041369.5,
+        "dustIfCrafted": 4581.4,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 850589.8,
+        "stones": 48.69,
+        "stoneCraftAkce": 146077.1,
+        "totalAkceExclCharmEmber": 996666.8,
+        "dustIfCrafted": 4382.3,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 20269072.9,
+        "stones": 1030.58,
+        "stoneCraftAkce": 3091751.6,
+        "totalAkceExclCharmEmber": 23360824.6,
+        "dustIfCrafted": 92752.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 10067812.9,
+        "stones": 548.49,
+        "stoneCraftAkce": 1645470.0,
+        "totalAkceExclCharmEmber": 11713282.9,
+        "dustIfCrafted": 49364.1,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 2019747.2,
+        "stones": 140.57,
+        "stoneCraftAkce": 421719.9,
+        "totalAkceExclCharmEmber": 2441467.1,
+        "dustIfCrafted": 12651.6,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 1688655.2,
+        "stones": 117.57,
+        "stoneCraftAkce": 352714.3,
+        "totalAkceExclCharmEmber": 2041369.5,
+        "dustIfCrafted": 10581.4,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 5,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 1612494.5,
+        "stones": 112.18,
+        "stoneCraftAkce": 336553.3,
+        "totalAkceExclCharmEmber": 1949047.8,
+        "dustIfCrafted": 10096.6,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 96771.8,
+        "stones": 18.36,
+        "stoneCraftAkce": 3672.3,
+        "totalAkceExclCharmEmber": 100444.1,
+        "dustIfCrafted": 183.6,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 100810.6,
+        "p50TotalAkce": 82040,
+        "p90TotalAkce": 182920,
+        "p95TotalAkce": 226240,
+        "p99TotalAkce": 327120,
+        "p99ToMeanRatio": 3.24,
+        "p95Stones": 40,
+        "p99Stones": 58,
+        "p99Attempts": 27,
+        "maxDropsObserved": 17
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 75946.7,
+        "stones": 14.7,
+        "stoneCraftAkce": 2939.9,
+        "totalAkceExclCharmEmber": 78886.6,
+        "dustIfCrafted": 147.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 73305.1,
+        "stones": 14.29,
+        "stoneCraftAkce": 2857.5,
+        "totalAkceExclCharmEmber": 76162.6,
+        "dustIfCrafted": 142.9,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 76294.8,
+        "p50TotalAkce": 70120,
+        "p90TotalAkce": 114600,
+        "p95TotalAkce": 135240,
+        "p99TotalAkce": 179720,
+        "p99ToMeanRatio": 2.36,
+        "p95Stones": 25,
+        "p99Stones": 33,
+        "p99Attempts": 15,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 62317.0,
+        "stones": 12.33,
+        "stoneCraftAkce": 2466.7,
+        "totalAkceExclCharmEmber": 64783.7,
+        "dustIfCrafted": 123.3,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 64671.1,
+        "p50TotalAkce": 58200,
+        "p90TotalAkce": 95120,
+        "p95TotalAkce": 111400,
+        "p99TotalAkce": 143960,
+        "p99ToMeanRatio": 2.23,
+        "p95Stones": 21,
+        "p99Stones": 27,
+        "p99Attempts": 12,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 60294.3,
+        "stones": 11.96,
+        "stoneCraftAkce": 2391.5,
+        "totalAkceExclCharmEmber": 62685.9,
+        "dustIfCrafted": 119.6,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 263578.1,
+        "stones": 52.59,
+        "stoneCraftAkce": 10518.9,
+        "totalAkceExclCharmEmber": 274097.0,
+        "dustIfCrafted": 525.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 183629.2,
+        "stones": 37.54,
+        "stoneCraftAkce": 7508.8,
+        "totalAkceExclCharmEmber": 191138.0,
+        "dustIfCrafted": 375.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 131819.4,
+        "stones": 28.57,
+        "stoneCraftAkce": 5714.7,
+        "totalAkceExclCharmEmber": 137534.0,
+        "dustIfCrafted": 285.7,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 111078.9,
+        "stones": 24.24,
+        "stoneCraftAkce": 4847.6,
+        "totalAkceExclCharmEmber": 115926.6,
+        "dustIfCrafted": 242.4,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 106734.2,
+        "stones": 23.3,
+        "stoneCraftAkce": 4659.1,
+        "totalAkceExclCharmEmber": 111393.3,
+        "dustIfCrafted": 233.0,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 867677.2,
+        "stones": 187.29,
+        "stoneCraftAkce": 37458.6,
+        "totalAkceExclCharmEmber": 905135.7,
+        "dustIfCrafted": 1872.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 912371.3,
+        "p50TotalAkce": 662920,
+        "p90TotalAkce": 1985800,
+        "p95TotalAkce": 2530320,
+        "p99TotalAkce": 3829520,
+        "p99ToMeanRatio": 4.2,
+        "p95Stones": 521,
+        "p99Stones": 789,
+        "p99Attempts": 235,
+        "maxDropsObserved": 242
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 521288.5,
+        "stones": 117.51,
+        "stoneCraftAkce": 23502.9,
+        "totalAkceExclCharmEmber": 544791.3,
+        "dustIfCrafted": 1175.1,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 235499.4,
+        "stones": 60.57,
+        "stoneCraftAkce": 12114.7,
+        "totalAkceExclCharmEmber": 247614.0,
+        "dustIfCrafted": 605.7,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 248285.9,
+        "p50TotalAkce": 222800,
+        "p90TotalAkce": 397200,
+        "p95TotalAkce": 465640,
+        "p99TotalAkce": 622200,
+        "p99ToMeanRatio": 2.51,
+        "p95Stones": 121,
+        "p99Stones": 167,
+        "p99Attempts": 30,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 197478.9,
+        "stones": 50.9,
+        "stoneCraftAkce": 10181.0,
+        "totalAkceExclCharmEmber": 207659.9,
+        "dustIfCrafted": 509.0,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 208800.7,
+        "p50TotalAkce": 188080,
+        "p90TotalAkce": 327040,
+        "p95TotalAkce": 381400,
+        "p99TotalAkce": 508080,
+        "p99ToMeanRatio": 2.43,
+        "p95Stones": 99,
+        "p99Stones": 136,
+        "p99Attempts": 25,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 189019.9,
+        "stones": 48.69,
+        "stoneCraftAkce": 9738.5,
+        "totalAkceExclCharmEmber": 198758.4,
+        "dustIfCrafted": 486.9,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 4504238.4,
+        "stones": 1030.58,
+        "stoneCraftAkce": 206116.8,
+        "totalAkceExclCharmEmber": 4710355.2,
+        "dustIfCrafted": 10305.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 4747747.0,
+        "p50TotalAkce": 3339920,
+        "p90TotalAkce": 10739560,
+        "p95TotalAkce": 13996880,
+        "p99TotalAkce": 21196080,
+        "p99ToMeanRatio": 4.46,
+        "p95Stones": 3047,
+        "p99Stones": 4629,
+        "p99Attempts": 1196,
+        "maxDropsObserved": 1056
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 2237291.8,
+        "stones": 548.49,
+        "stoneCraftAkce": 109698.0,
+        "totalAkceExclCharmEmber": 2346989.8,
+        "dustIfCrafted": 5484.9,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 448832.7,
+        "stones": 140.57,
+        "stoneCraftAkce": 28114.7,
+        "totalAkceExclCharmEmber": 476947.4,
+        "dustIfCrafted": 1405.7,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 473523.9,
+        "p50TotalAkce": 418360,
+        "p90TotalAkce": 785800,
+        "p95TotalAkce": 935480,
+        "p99TotalAkce": 1268760,
+        "p99ToMeanRatio": 2.68,
+        "p95Stones": 296,
+        "p99Stones": 409,
+        "p99Attempts": 46,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 375256.7,
+        "stones": 117.57,
+        "stoneCraftAkce": 23514.3,
+        "totalAkceExclCharmEmber": 398771.0,
+        "dustIfCrafted": 1175.7,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 397876.5,
+        "p50TotalAkce": 353200,
+        "p90TotalAkce": 652240,
+        "p95TotalAkce": 772040,
+        "p99TotalAkce": 1049760,
+        "p99ToMeanRatio": 2.64,
+        "p95Stones": 243,
+        "p99Stones": 342,
+        "p99Attempts": 39,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 0,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 358332.1,
+        "stones": 112.18,
+        "stoneCraftAkce": 22436.9,
+        "totalAkceExclCharmEmber": 380769.0,
+        "dustIfCrafted": 1121.8,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 193543.5,
+        "stones": 18.36,
+        "stoneCraftAkce": 14689.3,
+        "totalAkceExclCharmEmber": 208232.9,
+        "dustIfCrafted": 550.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 209910.0,
+        "p50TotalAkce": 170080,
+        "p90TotalAkce": 379040,
+        "p95TotalAkce": 471200,
+        "p99TotalAkce": 679360,
+        "p99ToMeanRatio": 3.24,
+        "p95Stones": 41,
+        "p99Stones": 58,
+        "p99Attempts": 27,
+        "maxDropsObserved": 18
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 151893.3,
+        "stones": 14.7,
+        "stoneCraftAkce": 11759.7,
+        "totalAkceExclCharmEmber": 163653.0,
+        "dustIfCrafted": 441.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 146610.2,
+        "stones": 14.29,
+        "stoneCraftAkce": 11430.1,
+        "totalAkceExclCharmEmber": 158040.3,
+        "dustIfCrafted": 428.6,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 158511.4,
+        "p50TotalAkce": 145440,
+        "p90TotalAkce": 237600,
+        "p95TotalAkce": 280480,
+        "p99TotalAkce": 366240,
+        "p99ToMeanRatio": 2.31,
+        "p95Stones": 25,
+        "p99Stones": 33,
+        "p99Attempts": 15,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 124634.1,
+        "stones": 12.33,
+        "stoneCraftAkce": 9866.7,
+        "totalAkceExclCharmEmber": 134500.7,
+        "dustIfCrafted": 370.0,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 134917.7,
+        "p50TotalAkce": 129920,
+        "p90TotalAkce": 197440,
+        "p95TotalAkce": 231200,
+        "p99TotalAkce": 298720,
+        "p99ToMeanRatio": 2.21,
+        "p95Stones": 21,
+        "p99Stones": 27,
+        "p99Attempts": 12,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 120588.6,
+        "stones": 11.96,
+        "stoneCraftAkce": 9566.1,
+        "totalAkceExclCharmEmber": 130154.8,
+        "dustIfCrafted": 358.7,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 527156.2,
+        "stones": 52.59,
+        "stoneCraftAkce": 42075.6,
+        "totalAkceExclCharmEmber": 569231.8,
+        "dustIfCrafted": 1577.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 367258.4,
+        "stones": 37.54,
+        "stoneCraftAkce": 30035.2,
+        "totalAkceExclCharmEmber": 397293.6,
+        "dustIfCrafted": 1126.3,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 263638.8,
+        "stones": 28.57,
+        "stoneCraftAkce": 22858.6,
+        "totalAkceExclCharmEmber": 286497.4,
+        "dustIfCrafted": 857.2,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 222157.9,
+        "stones": 24.24,
+        "stoneCraftAkce": 19390.5,
+        "totalAkceExclCharmEmber": 241548.4,
+        "dustIfCrafted": 727.1,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 213468.5,
+        "stones": 23.3,
+        "stoneCraftAkce": 18636.4,
+        "totalAkceExclCharmEmber": 232104.9,
+        "dustIfCrafted": 698.9,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 1735354.3,
+        "stones": 187.29,
+        "stoneCraftAkce": 149834.3,
+        "totalAkceExclCharmEmber": 1885188.6,
+        "dustIfCrafted": 5618.8,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 1887484.6,
+        "p50TotalAkce": 1362880,
+        "p90TotalAkce": 4092640,
+        "p95TotalAkce": 5306240,
+        "p99TotalAkce": 8098720,
+        "p99ToMeanRatio": 4.29,
+        "p95Stones": 524,
+        "p99Stones": 795,
+        "p99Attempts": 238,
+        "maxDropsObserved": 218
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 1042576.9,
+        "stones": 117.51,
+        "stoneCraftAkce": 94011.4,
+        "totalAkceExclCharmEmber": 1136588.3,
+        "dustIfCrafted": 3525.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 470998.8,
+        "stones": 60.57,
+        "stoneCraftAkce": 48458.6,
+        "totalAkceExclCharmEmber": 519457.4,
+        "dustIfCrafted": 1817.2,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 517869.9,
+        "p50TotalAkce": 464160,
+        "p90TotalAkce": 826720,
+        "p95TotalAkce": 974880,
+        "p99TotalAkce": 1288640,
+        "p99ToMeanRatio": 2.49,
+        "p95Stones": 120,
+        "p99Stones": 163,
+        "p99Attempts": 30,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 394957.9,
+        "stones": 50.9,
+        "stoneCraftAkce": 40723.8,
+        "totalAkceExclCharmEmber": 435681.7,
+        "dustIfCrafted": 1527.1,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 434031.7,
+        "p50TotalAkce": 392640,
+        "p90TotalAkce": 675680,
+        "p95TotalAkce": 788960,
+        "p99TotalAkce": 1054720,
+        "p99ToMeanRatio": 2.43,
+        "p95Stones": 97,
+        "p99Stones": 133,
+        "p99Attempts": 25,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 378039.9,
+        "stones": 48.69,
+        "stoneCraftAkce": 38953.9,
+        "totalAkceExclCharmEmber": 416993.8,
+        "dustIfCrafted": 1460.8,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 9008476.9,
+        "stones": 1030.58,
+        "stoneCraftAkce": 824467.1,
+        "totalAkceExclCharmEmber": 9832944.0,
+        "dustIfCrafted": 30917.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 9925009.6,
+        "p50TotalAkce": 7017920,
+        "p90TotalAkce": 22325120,
+        "p95TotalAkce": 29454400,
+        "p99TotalAkce": 44729600,
+        "p99ToMeanRatio": 4.51,
+        "p95Stones": 3080,
+        "p99Stones": 4640,
+        "p99Attempts": 1219,
+        "maxDropsObserved": 1192
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 4474583.5,
+        "stones": 548.49,
+        "stoneCraftAkce": 438792.0,
+        "totalAkceExclCharmEmber": 4913375.5,
+        "dustIfCrafted": 16454.7,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 897665.4,
+        "stones": 140.57,
+        "stoneCraftAkce": 112458.6,
+        "totalAkceExclCharmEmber": 1010124.1,
+        "dustIfCrafted": 4217.2,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 1014645.2,
+        "p50TotalAkce": 896960,
+        "p90TotalAkce": 1684480,
+        "p95TotalAkce": 2004160,
+        "p99TotalAkce": 2740320,
+        "p99ToMeanRatio": 2.7,
+        "p95Stones": 298,
+        "p99Stones": 419,
+        "p99Attempts": 47,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 750513.4,
+        "stones": 117.57,
+        "stoneCraftAkce": 94057.1,
+        "totalAkceExclCharmEmber": 844570.6,
+        "dustIfCrafted": 3527.1,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 848078.9,
+        "p50TotalAkce": 751200,
+        "p90TotalAkce": 1393280,
+        "p95TotalAkce": 1656000,
+        "p99TotalAkce": 2289760,
+        "p99ToMeanRatio": 2.7,
+        "p95Stones": 246,
+        "p99Stones": 349,
+        "p99Attempts": 39,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 1,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 716664.2,
+        "stones": 112.18,
+        "stoneCraftAkce": 89747.5,
+        "totalAkceExclCharmEmber": 806411.8,
+        "dustIfCrafted": 3365.5,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "dry",
+      "exact": {
+        "attempts": 10.21,
+        "anvilFee": 580630.6,
+        "stones": 18.36,
+        "stoneCraftAkce": 55085.0,
+        "totalAkceExclCharmEmber": 635715.6,
+        "dustIfCrafted": 1652.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 1.22
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 637460.3,
+        "p50TotalAkce": 519240,
+        "p90TotalAkce": 1156920,
+        "p95TotalAkce": 1429440,
+        "p99TotalAkce": 2067120,
+        "p99ToMeanRatio": 3.24,
+        "p95Stones": 40,
+        "p99Stones": 58,
+        "p99Attempts": 27,
+        "maxDropsObserved": 16
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 8.42,
+        "anvilFee": 455680.0,
+        "stones": 14.7,
+        "stoneCraftAkce": 44098.8,
+        "totalAkceExclCharmEmber": 499778.8,
+        "dustIfCrafted": 1323.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 8.42,
+        "expectedDrops": 0.85
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 8.18,
+        "anvilFee": 439830.6,
+        "stones": 14.29,
+        "stoneCraftAkce": 42862.7,
+        "totalAkceExclCharmEmber": 482693.3,
+        "dustIfCrafted": 1285.9,
+        "charmsUsed": 2.22,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 484174.0,
+        "p50TotalAkce": 444120,
+        "p90TotalAkce": 725400,
+        "p95TotalAkce": 856440,
+        "p99TotalAkce": 1137720,
+        "p99ToMeanRatio": 2.35,
+        "p95Stones": 25,
+        "p99Stones": 33,
+        "p99Attempts": 15,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 7.24,
+        "anvilFee": 373902.2,
+        "stones": 12.33,
+        "stoneCraftAkce": 37000.0,
+        "totalAkceExclCharmEmber": 410902.2,
+        "dustIfCrafted": 1110.0,
+        "charmsUsed": 1.85,
+        "embersUsed": 7.24,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 410199.3,
+        "p50TotalAkce": 396960,
+        "p90TotalAkce": 603120,
+        "p95TotalAkce": 706200,
+        "p99TotalAkce": 912360,
+        "p99ToMeanRatio": 2.22,
+        "p95Stones": 21,
+        "p99Stones": 27,
+        "p99Attempts": 12,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 7,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 7.1,
+        "anvilFee": 361765.9,
+        "stones": 11.96,
+        "stoneCraftAkce": 35873.0,
+        "totalAkceExclCharmEmber": 397638.9,
+        "dustIfCrafted": 1076.2,
+        "charmsUsed": 1.76,
+        "embersUsed": 7.1,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "dry",
+      "exact": {
+        "attempts": 20.98,
+        "anvilFee": 1581468.7,
+        "stones": 52.59,
+        "stoneCraftAkce": 157783.4,
+        "totalAkceExclCharmEmber": 1739252.1,
+        "dustIfCrafted": 4733.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 5.35
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 15.0,
+        "anvilFee": 1101775.2,
+        "stones": 37.54,
+        "stoneCraftAkce": 112632.0,
+        "totalAkceExclCharmEmber": 1214407.2,
+        "dustIfCrafted": 3379.0,
+        "charmsUsed": 0.0,
+        "embersUsed": 15.0,
+        "expectedDrops": 3.41
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 11.03,
+        "anvilFee": 790916.3,
+        "stones": 28.57,
+        "stoneCraftAkce": 85719.9,
+        "totalAkceExclCharmEmber": 876636.2,
+        "dustIfCrafted": 2571.6,
+        "charmsUsed": 5.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 9.62,
+        "anvilFee": 666473.7,
+        "stones": 24.24,
+        "stoneCraftAkce": 72714.3,
+        "totalAkceExclCharmEmber": 739187.9,
+        "dustIfCrafted": 2181.4,
+        "charmsUsed": 4.23,
+        "embersUsed": 9.62,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 8,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 9.36,
+        "anvilFee": 640405.4,
+        "stones": 23.3,
+        "stoneCraftAkce": 69886.6,
+        "totalAkceExclCharmEmber": 710292.0,
+        "dustIfCrafted": 2096.6,
+        "charmsUsed": 4.03,
+        "embersUsed": 9.36,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "dry",
+      "exact": {
+        "attempts": 57.28,
+        "anvilFee": 5206063.0,
+        "stones": 187.29,
+        "stoneCraftAkce": 561878.6,
+        "totalAkceExclCharmEmber": 5767941.6,
+        "dustIfCrafted": 16856.4,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 20.73
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 5734655.6,
+        "p50TotalAkce": 4137960,
+        "p90TotalAkce": 12533280,
+        "p95TotalAkce": 16219320,
+        "p99TotalAkce": 24335640,
+        "p99ToMeanRatio": 4.24,
+        "p95Stones": 526,
+        "p99Stones": 782,
+        "p99Attempts": 236,
+        "maxDropsObserved": 225
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 33.66,
+        "anvilFee": 3127730.8,
+        "stones": 117.51,
+        "stoneCraftAkce": 352542.8,
+        "totalAkceExclCharmEmber": 3480273.6,
+        "dustIfCrafted": 10576.3,
+        "charmsUsed": 0.0,
+        "embersUsed": 33.66,
+        "expectedDrops": 11.71
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 15.03,
+        "anvilFee": 1412996.3,
+        "stones": 60.57,
+        "stoneCraftAkce": 181719.9,
+        "totalAkceExclCharmEmber": 1594716.2,
+        "dustIfCrafted": 5451.6,
+        "charmsUsed": 9.08,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 1598395.2,
+        "p50TotalAkce": 1432440,
+        "p90TotalAkce": 2570280,
+        "p95TotalAkce": 3027000,
+        "p99TotalAkce": 4146960,
+        "p99ToMeanRatio": 2.59,
+        "p95Stones": 121,
+        "p99Stones": 170,
+        "p99Attempts": 30,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 12.96,
+        "anvilFee": 1184873.7,
+        "stones": 50.9,
+        "stoneCraftAkce": 152714.3,
+        "totalAkceExclCharmEmber": 1337587.9,
+        "dustIfCrafted": 4581.4,
+        "charmsUsed": 7.57,
+        "embersUsed": 12.96,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 1337974.5,
+        "p50TotalAkce": 1204440,
+        "p90TotalAkce": 2102040,
+        "p95TotalAkce": 2467920,
+        "p99TotalAkce": 3301440,
+        "p99ToMeanRatio": 2.47,
+        "p95Stones": 99,
+        "p99Stones": 136,
+        "p99Attempts": 25,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 9,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 12.54,
+        "anvilFee": 1134119.7,
+        "stones": 48.69,
+        "stoneCraftAkce": 146077.1,
+        "totalAkceExclCharmEmber": 1280196.8,
+        "dustIfCrafted": 4382.3,
+        "charmsUsed": 7.21,
+        "embersUsed": 12.54,
+        "expectedDrops": 0.0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "dry",
+      "exact": {
+        "attempts": 269.66,
+        "anvilFee": 27025430.6,
+        "stones": 1030.58,
+        "stoneCraftAkce": 3091751.6,
+        "totalAkceExclCharmEmber": 30117182.2,
+        "dustIfCrafted": 92752.5,
+        "charmsUsed": 0.0,
+        "embersUsed": 0.0,
+        "expectedDrops": 113.56
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 30109194.1,
+        "p50TotalAkce": 21092400,
+        "p90TotalAkce": 68675280,
+        "p95TotalAkce": 88821840,
+        "p99TotalAkce": 133223040,
+        "p99ToMeanRatio": 4.42,
+        "p95Stones": 3023,
+        "p99Stones": 4561,
+        "p99Attempts": 1190,
+        "maxDropsObserved": 1068
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "ember_only",
+      "exact": {
+        "attempts": 124.26,
+        "anvilFee": 13423750.5,
+        "stones": 548.49,
+        "stoneCraftAkce": 1645470.0,
+        "totalAkceExclCharmEmber": 15069220.5,
+        "dustIfCrafted": 49364.1,
+        "charmsUsed": 0.0,
+        "embersUsed": 124.26,
+        "expectedDrops": 54.08
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_only",
+      "exact": {
+        "attempts": 21.7,
+        "anvilFee": 2692996.3,
+        "stones": 140.57,
+        "stoneCraftAkce": 421719.9,
+        "totalAkceExclCharmEmber": 3114716.2,
+        "dustIfCrafted": 12651.6,
+        "charmsUsed": 15.75,
+        "embersUsed": 0.0,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 3124611.2,
+        "p50TotalAkce": 2749320,
+        "p90TotalAkce": 5217960,
+        "p95TotalAkce": 6165840,
+        "p99TotalAkce": 8463480,
+        "p99ToMeanRatio": 2.71,
+        "p95Stones": 296,
+        "p99Stones": 415,
+        "p99Attempts": 47,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_and_ember",
+      "exact": {
+        "attempts": 18.51,
+        "anvilFee": 2251540.3,
+        "stones": 117.57,
+        "stoneCraftAkce": 352714.3,
+        "totalAkceExclCharmEmber": 2604254.6,
+        "dustIfCrafted": 10581.4,
+        "charmsUsed": 13.12,
+        "embersUsed": 18.51,
+        "expectedDrops": 0.0
+      },
+      "tail": {
+        "reps": 25000,
+        "meanTotalAkce": 2600640.4,
+        "p50TotalAkce": 2309640,
+        "p90TotalAkce": 4271520,
+        "p95TotalAkce": 5100960,
+        "p99TotalAkce": 6924240,
+        "p99ToMeanRatio": 2.66,
+        "p95Stones": 245,
+        "p99Stones": 339,
+        "p99Attempts": 38,
+        "maxDropsObserved": 0
+      }
+    },
+    {
+      "tier": 7,
+      "grade": 2,
+      "targetPlus": 10,
+      "policy": "charm_ember_fog",
+      "exact": {
+        "attempts": 17.83,
+        "anvilFee": 2149992.7,
+        "stones": 112.18,
+        "stoneCraftAkce": 336553.3,
+        "totalAkceExclCharmEmber": 2486546.0,
+        "dustIfCrafted": 10096.6,
+        "charmsUsed": 12.5,
+        "embersUsed": 17.83,
+        "expectedDrops": 0.0
+      }
+    }
+  ]
+}

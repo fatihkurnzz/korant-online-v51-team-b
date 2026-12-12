@@ -1,0 +1,5 @@
+GECTI baskın: aynı savaş ikinci kez kapatılamaz; Köz birikimi bir kez yazılır
+GECTI baskın: günlük 3 gerçek hak; 4. başlangıç reddedilir ve birikim değişmez
+GECTI baskın: hamlesiz kapanış reddedilir, Köz yazılmaz (AFK/eksik katılım)
+GECTI Örs: Közsüz yükseltme, +5 güvenli, +6↑ Muskasız tek kademe düşüş, Muska düşüşü önler, ≤+5 Muska boşa harcanmaz
+b2_ekonomi_koruma: 4 test GECTI
