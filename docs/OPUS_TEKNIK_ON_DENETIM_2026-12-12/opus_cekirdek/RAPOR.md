@@ -73,7 +73,7 @@ Koşu ortamı: Node v22.23.5, PostgreSQL 16 (yerel izole küme, port 55436), bet
 
 ### Unity köprüsü (Jint) eşdeğerlik — bağımsız koşu
 - `dotnet run --project unity/tools/MotorTest -c Release` (.NET SDK 8.0.134, Jint 4.18.2), aday d80a31e1 ağacından: **RC=0, "SONUÇ: GEÇTİ (hepsi bit bit aynı)"**; [5] DunyaMotoru 71 adım / 33 eylem türü 142 bayt karşılaştırma AYNI; [6] uyum derlemi AYNI (ham: `kanit/motortest.log`). GitHub CI (`unity-motor`) en son 6478728a'da başarılı; `oyun-son/shared`, `sunucu`, `unity` 6478728a→d80a31e1 arasında değişmemiş (git diff boş) → CI kanıtı bu aday için de geçerli.
-- Bilgi: Jint'te `arena.list` en uzun dispatch 4141,8 ms (performans kabulü bu denetimin kapsamı dışında; Unity istemci performansı ayrıca ölçülmeli). ArayuzTest koşulmadı (başlanmamış).
+- Bilgi: Jint'te `arena.list` en uzun dispatch 4141,8 ms (performans kabulü bu denetimin kapsamı dışında; Unity istemci performansı ayrıca ölçülmeli). ArayuzTest: `dotnet test unity/tools/ArayuzTest -c Release` RC=0, 133/133 geçti, 0 atlama (ham `kanit/arayuztest.log`; yalnız arayüz çekirdeği saf mantık, görsel değil).
 
 ## Bu bölümde PASS verilenler (yalnız ölçüleni)
 - Sığ bulanık sağlamlık (3 tohum, 313.821 dispatch): 0 çökme, 0 durum bozulması.
