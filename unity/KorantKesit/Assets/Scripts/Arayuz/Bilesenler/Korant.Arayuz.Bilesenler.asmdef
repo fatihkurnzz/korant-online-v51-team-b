@@ -1,0 +1,20 @@
+{
+    "name": "Korant.Arayuz.Bilesenler",
+    "rootNamespace": "Korant.Arayuz.Bilesenler",
+    "references": [
+        "Korant.Arayuz",
+        "Korant.Arayuz.Saf",
+        "Korant.Arayuz.Bilesenler.Saf",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
