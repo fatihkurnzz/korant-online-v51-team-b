@@ -1,13 +1,13 @@
 {
- "surum": "d47ea4fc597b",
+ "surum": "3fec699e835c",
  "paketler": {
   "esya": {
    "bayt": 1598004,
    "sha256": "1fc2209ba6781bc21ab5d6eef0c0fcc6e8b20963131b5ec7558fed975e8398b6"
   },
   "kahraman": {
-   "bayt": 1395926,
-   "sha256": "c3fd8c9077358d6a7d4909eb8870119787d6fe90458ae5bf416df915b66f683a"
+   "bayt": 1347292,
+   "sha256": "9e13cf171d5b7b6b5202c98851019e9a239da50c6457f661d913e86a2db02dd8"
   },
   "kisi": {
    "bayt": 693284,
@@ -18,20 +18,20 @@
    "sha256": "d32330bf746ec2266f30ab1fba7b199052a37d23a2d3a4f1a5b72d6910dd49ae"
   },
   "yaratik1": {
-   "bayt": 1679140,
-   "sha256": "227abf9d62523bc15f45af0411cb54555dcbb01e093dc8b49f1e196797fbae20"
+   "bayt": 1693112,
+   "sha256": "90b56d0eb205429505f0ed3e7a1911a27ee5675109ce237aa244f451def56534"
   },
   "yaratik2": {
-   "bayt": 1538558,
-   "sha256": "905e4b641e1702002f9e09b533f4ca8f20e11caec007087488d6b5826c95501d"
+   "bayt": 1570524,
+   "sha256": "4227b4b35ced78fc882b4f897e4bda09b570ce184e145b4597f7c5e85b255d4b"
   },
   "yaratik3": {
-   "bayt": 2045324,
-   "sha256": "15a75bec7e5e46d683476f499d88c86813e746d09cd579cde17d7334580e0dd1"
+   "bayt": 2068598,
+   "sha256": "84052a29b8de87d5cca33da07950b21dabfc108516656cf5d173954c52811235"
   },
   "yaratik4": {
-   "bayt": 2772354,
-   "sha256": "da5f5f2995cbc26914cadda5d74eadf2886478ff5464452e40f7af6b29ba0f31"
+   "bayt": 2770154,
+   "sha256": "304a3696ebb642abe4fbfdba7e7211d24d34fc3a53ccb616f40e0af1635851b9"
   },
   "yetenek": {
    "bayt": 1011972,
@@ -4459,8 +4459,8 @@
    ],
    "paket": "kahraman",
    "ofset": 0,
-   "uzunluk": 33040,
-   "yayin_sha256": "647125af7ef50d5e4e40ed317724db1606f73b96cca31407fba7651b4c62ce5f",
+   "uzunluk": 28346,
+   "yayin_sha256": "4c162c62f37c6e1412b80a02c8e983e42eb85791a7b4c8b29fa528c4f09e3f80",
    "bayt_ayni": false
   },
   {
@@ -4472,9 +4472,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 33040,
-   "uzunluk": 33820,
-   "yayin_sha256": "0ae82b0e0cc7744a719122d19ece7a18551dce994d0e4fc5b84994dc5e773021",
+   "ofset": 28346,
+   "uzunluk": 28706,
+   "yayin_sha256": "ee5fe9190aad495aeeaf33c0f4ef5206faa325c22b89236048f6293b3ec81b40",
    "bayt_ayni": false
   },
   {
@@ -4486,9 +4486,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 66860,
-   "uzunluk": 31060,
-   "yayin_sha256": "712b38f0357f8de79fa23ba564bf758fc28066d73f20c8401c7e5ebdc35ef79a",
+   "ofset": 57052,
+   "uzunluk": 25338,
+   "yayin_sha256": "25b88466cdc50ecb48693cada49f934f00a691d18b780c56de4a599da9acd154",
    "bayt_ayni": false
   },
   {
@@ -4500,9 +4500,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 97920,
-   "uzunluk": 34342,
-   "yayin_sha256": "94bad3591ff26e1557d51571ae98e16d8c69849953e142ede85d7dcdac946838",
+   "ofset": 82390,
+   "uzunluk": 28644,
+   "yayin_sha256": "67f4319f35be537b88350d36371935d35760150a341aac8f89dd2e5f33a952fe",
    "bayt_ayni": false
   },
   {
@@ -4514,9 +4514,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 132262,
-   "uzunluk": 31712,
-   "yayin_sha256": "3eb1ea3ad5664d3dfdaca4b0626664118892906ef1258ba316f777a9c774bd32",
+   "ofset": 111034,
+   "uzunluk": 26236,
+   "yayin_sha256": "bd15a66fc4157517c2ef051c26b9419fa2e87100a2a532263d726f59463d05e4",
    "bayt_ayni": false
   },
   {
@@ -4528,9 +4528,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 163974,
-   "uzunluk": 31638,
-   "yayin_sha256": "50f98190bc6efce91454abbd1df7928b14eba9524dd372a0145410fa2cb29417",
+   "ofset": 137270,
+   "uzunluk": 26156,
+   "yayin_sha256": "2cd70dfffa9e4df8ad092ff72f49022c2cfa2be40557f32ee34746087b848b40",
    "bayt_ayni": false
   },
   {
@@ -4542,9 +4542,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 195612,
-   "uzunluk": 27774,
-   "yayin_sha256": "391fea2f1a404e39aa0536b3e0e8e789aa9ce39050efd6d8fc45bfdeea5ff522",
+   "ofset": 163426,
+   "uzunluk": 25454,
+   "yayin_sha256": "1dfadf1744eb39013e0c70b898dfe6535f3956703509c6de93041cc0311fb55a",
    "bayt_ayni": false
   },
   {
@@ -4556,9 +4556,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 223386,
-   "uzunluk": 30856,
-   "yayin_sha256": "3219c848bf03192dbf1f8734f3f5ecde207cd5f980ba461d5415c62e6e379302",
+   "ofset": 188880,
+   "uzunluk": 28350,
+   "yayin_sha256": "5e05236821bf8b8caa7b7e762e0bab566f6dc3f10b19d3e0e517f43defdfb750",
    "bayt_ayni": false
   },
   {
@@ -4570,9 +4570,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 254242,
-   "uzunluk": 34524,
-   "yayin_sha256": "6c879e616f14b2e8e6782d9a6229e581e511191f8c671f6e7e669218d86ce2b5",
+   "ofset": 217230,
+   "uzunluk": 31544,
+   "yayin_sha256": "015c043f8cb2e12369d18a7c3e5940b0fce31fae4302f78a4f655b5ff74bc278",
    "bayt_ayni": false
   },
   {
@@ -4584,9 +4584,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 288766,
-   "uzunluk": 30084,
-   "yayin_sha256": "3130f69107b2d480befc42ca236de01742e9242a9d2f254049f319b9a377c81e",
+   "ofset": 248774,
+   "uzunluk": 27002,
+   "yayin_sha256": "43401bdb40eeb598a9d1896068d2655900260582f9e7fd69bf12e034c8d5853d",
    "bayt_ayni": false
   },
   {
@@ -4598,9 +4598,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 318850,
-   "uzunluk": 28162,
-   "yayin_sha256": "2ea71d5f1a5976d06a2009ba30cc41b0bd1d0a1296c7705c351a2bd676c18cd3",
+   "ofset": 275776,
+   "uzunluk": 25188,
+   "yayin_sha256": "e34483f715e1aecb236d0dd28bf0772cc69ac6e0e058c47dba50bb094fb1ea03",
    "bayt_ayni": false
   },
   {
@@ -4612,9 +4612,9 @@
     368
    ],
    "paket": "kahraman",
-   "ofset": 347012,
-   "uzunluk": 31060,
-   "yayin_sha256": "cbdcb734082e961cac2c5e20d2a0465d9c396db9cdf052890911c224aed6e4b0",
+   "ofset": 300964,
+   "uzunluk": 28474,
+   "yayin_sha256": "550e03047e92f566ba7f307a2fe82ced021ddae873acc9eade82e5b619521449",
    "bayt_ayni": false
   },
   {
@@ -4626,7 +4626,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 378072,
+   "ofset": 329438,
    "uzunluk": 74916,
    "yayin_sha256": "9f11dd2c8c3fb09acb875465fbe478c5938d14d405d8972fd50301359b42767b",
    "bayt_ayni": false
@@ -4640,7 +4640,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 452988,
+   "ofset": 404354,
    "uzunluk": 76254,
    "yayin_sha256": "c44e0b501e3ce794e13475f2d2b94ff114c33cdd2e60a33fd7d119ac1ce949ad",
    "bayt_ayni": false
@@ -4654,7 +4654,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 529242,
+   "ofset": 480608,
    "uzunluk": 72820,
    "yayin_sha256": "55dff28aa0a1947273bc9f179ef3aff7490781f7f06f4ababe10ca4eb4a72440",
    "bayt_ayni": false
@@ -4668,7 +4668,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 602062,
+   "ofset": 553428,
    "uzunluk": 86480,
    "yayin_sha256": "e1267242eb92c2acc6117b304357dfcbef6d49b39638ad3d68ab3294def32ae7",
    "bayt_ayni": false
@@ -4682,7 +4682,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 688542,
+   "ofset": 639908,
    "uzunluk": 68598,
    "yayin_sha256": "6c507c8eacb116032ef8185a02273b6caa7f427add89a916325682e908a41972",
    "bayt_ayni": false
@@ -4696,7 +4696,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 757140,
+   "ofset": 708506,
    "uzunluk": 65460,
    "yayin_sha256": "f709d30f223b285cff5abd6ab97095eaf4789894ee6218932a7a545e55cd7437",
    "bayt_ayni": false
@@ -4710,7 +4710,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 822600,
+   "ofset": 773966,
    "uzunluk": 67128,
    "yayin_sha256": "14870da22577b16dd41fb6b523a9f5479337378a86afb7ce0e6f55b3fc91c8a1",
    "bayt_ayni": false
@@ -4724,7 +4724,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 889728,
+   "ofset": 841094,
    "uzunluk": 68064,
    "yayin_sha256": "878112e41ec671f3de4c23d506d80ac92b805f65430e9e3daf1e918f88cf5b12",
    "bayt_ayni": false
@@ -4738,7 +4738,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 957792,
+   "ofset": 909158,
    "uzunluk": 92476,
    "yayin_sha256": "a6436fc1171a04e0ce2104482b62f73324a6c735df3dfa4198f60afb4169d793",
    "bayt_ayni": false
@@ -4752,7 +4752,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 1050268,
+   "ofset": 1001634,
    "uzunluk": 72744,
    "yayin_sha256": "2ff3f0872ef1e0d486f9c5de6d5fe44e241d230a7876c9b7ebaa86691eb57ac1",
    "bayt_ayni": false
@@ -4766,7 +4766,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 1123012,
+   "ofset": 1074378,
    "uzunluk": 76496,
    "yayin_sha256": "a0b65ce8cefe13b91c0aacc1237a1f17c33873186ea8e5d51cd8cc7878eef807",
    "bayt_ayni": false
@@ -4780,7 +4780,7 @@
     768
    ],
    "paket": "kahraman",
-   "ofset": 1199508,
+   "ofset": 1150874,
    "uzunluk": 70370,
    "yayin_sha256": "5188a8ac4dd17638555c9215ddfd5d5884e8c06897a4d61847a4e56ac41b5b7e",
    "bayt_ayni": false
@@ -4794,7 +4794,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1269878,
+   "ofset": 1221244,
    "uzunluk": 5510,
    "yayin_sha256": "3ca15d8d80a6bbb38ea93f6ea1cc0a6b88c75f3ac141872c2b5604fada7c239a",
    "bayt_ayni": false
@@ -4808,7 +4808,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1275388,
+   "ofset": 1226754,
    "uzunluk": 5220,
    "yayin_sha256": "cd62943773ce8a7ea8eb655d492c43ef430e6f74aad8f5ddeb3d0a80055fe6c4",
    "bayt_ayni": false
@@ -4822,7 +4822,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1280608,
+   "ofset": 1231974,
    "uzunluk": 7374,
    "yayin_sha256": "1eda19be33a622683fd8dee6d1dc2dd12b90fb4fe2becae36bf3877f8b1651d5",
    "bayt_ayni": false
@@ -4836,7 +4836,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1287982,
+   "ofset": 1239348,
    "uzunluk": 6438,
    "yayin_sha256": "e60069b9e09f0ec8b18d7b765e3d2f78f86589c87f869c2605fb326f49e072b2",
    "bayt_ayni": false
@@ -4850,7 +4850,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1294420,
+   "ofset": 1245786,
    "uzunluk": 6484,
    "yayin_sha256": "9f78232e5628dba17c4aece9f25a629e58c2b8bc485000d08aa8b578a3a5d3b4",
    "bayt_ayni": false
@@ -4864,7 +4864,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1300904,
+   "ofset": 1252270,
    "uzunluk": 6610,
    "yayin_sha256": "fc575c0f335c6cebae1e7118c474c5482a5ec94e7ace1b90e9ab5c4ec0610b50",
    "bayt_ayni": false
@@ -4878,7 +4878,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1307514,
+   "ofset": 1258880,
    "uzunluk": 7972,
    "yayin_sha256": "bde47005f9b0c698d5b8b83796bbb6f45fc1cd0c63d1f4029614e8b572fba79e",
    "bayt_ayni": false
@@ -4892,7 +4892,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1315486,
+   "ofset": 1266852,
    "uzunluk": 7964,
    "yayin_sha256": "ce2d61c3744565cd0aed9d999bc4b8639592249fefd7cf8ff6c7bf65f1251838",
    "bayt_ayni": false
@@ -4906,7 +4906,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1323450,
+   "ofset": 1274816,
    "uzunluk": 6178,
    "yayin_sha256": "dc08b31b79eddd0566cd5572667adf3a7dd1feccf731a5867186b68856db6b1b",
    "bayt_ayni": false
@@ -4920,7 +4920,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1329628,
+   "ofset": 1280994,
    "uzunluk": 6712,
    "yayin_sha256": "8c99caa08cff522d4ec4d54aff39b9e2d4ea87646c14a938c19cbc35422cadbb",
    "bayt_ayni": false
@@ -4934,7 +4934,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1336340,
+   "ofset": 1287706,
    "uzunluk": 5666,
    "yayin_sha256": "f1cb2edce1d9005dc8f07f9b4a504f1e1c2aafcab39b1958273c44209eec0249",
    "bayt_ayni": false
@@ -4948,7 +4948,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1342006,
+   "ofset": 1293372,
    "uzunluk": 5598,
    "yayin_sha256": "2f9fa4bccb43adc40ceaaed9315daa374a2dafb6ff8004a360718f9b56e75267",
    "bayt_ayni": false
@@ -4962,7 +4962,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1347604,
+   "ofset": 1298970,
    "uzunluk": 5792,
    "yayin_sha256": "e5ecdc84c98c1da7d4363d1ccd483ffae81703e86fa8c09d0b61620edd1e00ac",
    "bayt_ayni": false
@@ -4976,7 +4976,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1353396,
+   "ofset": 1304762,
    "uzunluk": 5892,
    "yayin_sha256": "afccfd4905b79a33247ee9c831693ab4b7b05f6968697378d923adf4f5013eab",
    "bayt_ayni": false
@@ -4990,7 +4990,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1359288,
+   "ofset": 1310654,
    "uzunluk": 5318,
    "yayin_sha256": "15b7f081d3e40916e10538d85ef0b4922960917b58bc736e87e5d3ba75e0a6e1",
    "bayt_ayni": false
@@ -5004,7 +5004,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1364606,
+   "ofset": 1315972,
    "uzunluk": 5416,
    "yayin_sha256": "6fdf134468e92cb5d64cacf5513d960309ccb5282c07a18ba6a21e7272c97912",
    "bayt_ayni": false
@@ -5018,7 +5018,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1370022,
+   "ofset": 1321388,
    "uzunluk": 6524,
    "yayin_sha256": "94ad9c2819e28f871ca0ab712631929f64a3eba6d82a23728d8070bfa1c1370b",
    "bayt_ayni": false
@@ -5032,7 +5032,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1376546,
+   "ofset": 1327912,
    "uzunluk": 5438,
    "yayin_sha256": "96ffd8ec6ac1d4daabc43ba7fe93d96cd8f4395b8e3d1ea80875b5174df06483",
    "bayt_ayni": false
@@ -5046,7 +5046,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1381984,
+   "ofset": 1333350,
    "uzunluk": 6156,
    "yayin_sha256": "1425b0d602ed9c97e12c2a0e6e529a93d31e4ae7fd2f91bddc09f0d68fcc5f86",
    "bayt_ayni": false
@@ -5060,7 +5060,7 @@
     176
    ],
    "paket": "kahraman",
-   "ofset": 1388140,
+   "ofset": 1339506,
    "uzunluk": 7786,
    "yayin_sha256": "afa7d0852cae43fcfd41761a7f7bf6177a2d39db393679360c306ca4eccecc3f",
    "bayt_ayni": false
@@ -5635,8 +5635,8 @@
    ],
    "paket": "yaratik1",
    "ofset": 40532,
-   "uzunluk": 7206,
-   "yayin_sha256": "4f125e5ab76d828b639e14dbc1bb043d34d0b9e3d75a54804b69b76296441e0e",
+   "uzunluk": 8100,
+   "yayin_sha256": "dfa73529bc3eaaeba02950eb59e721490f9fb25404aabdb6354746358f93f240",
    "bayt_ayni": false
   },
   {
@@ -5648,7 +5648,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 47738,
+   "ofset": 48632,
    "uzunluk": 40598,
    "yayin_sha256": "4c90381f3d4a25460126174066536b133300305930cf749ef140994e70d5bdfa",
    "bayt_ayni": false
@@ -5662,9 +5662,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 88336,
-   "uzunluk": 6634,
-   "yayin_sha256": "862bd08b5aaf6cf028e6d9b3e7d779dfd69ea92aefa043f6b1b7db42ab2296fe",
+   "ofset": 89230,
+   "uzunluk": 6038,
+   "yayin_sha256": "b2c2f5a0016e2f99f49494c8fb4aabd85900f2aae7149dba0534ec884bafc407",
    "bayt_ayni": false
   },
   {
@@ -5676,7 +5676,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 94970,
+   "ofset": 95268,
    "uzunluk": 43180,
    "yayin_sha256": "ced810a4bdca3bfaf69b9de80b61b2ce66b2bc9a59f912624cac86e42584c76f",
    "bayt_ayni": false
@@ -5690,9 +5690,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 138150,
-   "uzunluk": 7890,
-   "yayin_sha256": "afe49cf54c798809addf8caddf8fa32d4956be7563e67d3932a36b42e2fe764c",
+   "ofset": 138448,
+   "uzunluk": 7846,
+   "yayin_sha256": "7fec761fcd9940c0416de48fe5bad35b7a7c6de52739f9de7fa2c1263f69a744",
    "bayt_ayni": false
   },
   {
@@ -5704,7 +5704,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 146040,
+   "ofset": 146294,
    "uzunluk": 51124,
    "yayin_sha256": "bffc144d4f078a8eff81c63aea20990e76bccc22add5409b7f700d2a90866eee",
    "bayt_ayni": false
@@ -5718,9 +5718,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 197164,
-   "uzunluk": 9974,
-   "yayin_sha256": "fe4fdf2f1c383d0caf9c4d3002c9b5c02f86b9c5321604c8b2c6dcf881742c08",
+   "ofset": 197418,
+   "uzunluk": 10084,
+   "yayin_sha256": "e01a0bfe0fc03c7eb60c3c96ae40d386d952fbe00b46086ddeb9782ff55fe406",
    "bayt_ayni": false
   },
   {
@@ -5732,7 +5732,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 207138,
+   "ofset": 207502,
    "uzunluk": 47172,
    "yayin_sha256": "61d69002a4424a7312c6fdf85a4a39945f514b18f349bccb59eba6f1a2bb2760",
    "bayt_ayni": false
@@ -5746,9 +5746,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 254310,
-   "uzunluk": 7434,
-   "yayin_sha256": "908e222b82c610c3262968c9a5686bcb2b40863275c5eecd156c63ff0e37f5c4",
+   "ofset": 254674,
+   "uzunluk": 8466,
+   "yayin_sha256": "1a03d24e15190ff1c8d324e29454a8aa392a768268bc0ff9bfbb355698dab38d",
    "bayt_ayni": false
   },
   {
@@ -5760,7 +5760,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 261744,
+   "ofset": 263140,
    "uzunluk": 29570,
    "yayin_sha256": "1cc551fb2fff31dc6cf80c6b0c52dfc9aed87b359b1396c37c6c0582aaeaac21",
    "bayt_ayni": false
@@ -5774,9 +5774,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 291314,
-   "uzunluk": 6048,
-   "yayin_sha256": "3cfab18e7645b1219e2ae132fe6fa5ff58bc78d8f581380150e41f3eedfecfe5",
+   "ofset": 292710,
+   "uzunluk": 7880,
+   "yayin_sha256": "54c20a65d0d0fca10fef6721968d659e45e2dea1f2f5f6481e9b845b2768cf18",
    "bayt_ayni": false
   },
   {
@@ -5788,7 +5788,7 @@
     512
    ],
    "paket": "yaratik1",
-   "ofset": 297362,
+   "ofset": 300590,
    "uzunluk": 71596,
    "yayin_sha256": "cbb83410d9e3a4ec47a50d85453982273f92e7833d4e748d3ea5406536f2f248",
    "bayt_ayni": false
@@ -5802,9 +5802,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 368958,
-   "uzunluk": 7526,
-   "yayin_sha256": "73f1a6bdf6a483d4460aa3e723ffc7e5d1eab71575bb46af889b9921cc9d0ae1",
+   "ofset": 372186,
+   "uzunluk": 9394,
+   "yayin_sha256": "a56ceaa05d4ea141a0e46c3cbb1bd06c22177f6595c75301465c26483f6231a9",
    "bayt_ayni": false
   },
   {
@@ -5816,7 +5816,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 376484,
+   "ofset": 381580,
    "uzunluk": 50002,
    "yayin_sha256": "bd3aaa557e2b2a8d207f0fcc0f0f46735e230d4a148bd5e4ecad41f5fa59bdaa",
    "bayt_ayni": false
@@ -5830,9 +5830,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 426486,
-   "uzunluk": 7764,
-   "yayin_sha256": "2f5ed5ce412a17e7a8a8a1edd1f39a7c2070157c32bb15d39f9a4d02c79ac6be",
+   "ofset": 431582,
+   "uzunluk": 8152,
+   "yayin_sha256": "93f7d34710342302e0d87936b81454e839198315ef405018a4420819f553f2be",
    "bayt_ayni": false
   },
   {
@@ -5844,7 +5844,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 434250,
+   "ofset": 439734,
    "uzunluk": 38682,
    "yayin_sha256": "764ddfc3cfe6ad66e351071c393b081df731e90d85758414d8dcf3a3d065ea7a",
    "bayt_ayni": false
@@ -5858,9 +5858,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 472932,
-   "uzunluk": 5972,
-   "yayin_sha256": "ab2c33a8c9c478533b8b2aaac60c0b0e79fb3301597f7250396d6e809b9035a4",
+   "ofset": 478416,
+   "uzunluk": 5934,
+   "yayin_sha256": "7ad8be8cf16873ab43252defee041030ad533c2978c13b006e97f1d749e30750",
    "bayt_ayni": false
   },
   {
@@ -5872,7 +5872,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 478904,
+   "ofset": 484350,
    "uzunluk": 53710,
    "yayin_sha256": "9e7d2e36126e3f600485c8548d3b45fbe603979823eae3bd1fccd96bdbb08d8d",
    "bayt_ayni": false
@@ -5886,9 +5886,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 532614,
-   "uzunluk": 8874,
-   "yayin_sha256": "a2e6d1355d18599ad25de6a8719e124c167a80f11f2b65ba3890c2303d39f2d3",
+   "ofset": 538060,
+   "uzunluk": 10346,
+   "yayin_sha256": "50b4460c888624964a410e6d41a5f33900e5452171124ac3a4cce066c54947b9",
    "bayt_ayni": false
   },
   {
@@ -5900,7 +5900,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 541488,
+   "ofset": 548406,
    "uzunluk": 39328,
    "yayin_sha256": "04c90dd389f2fd4c05cc7ed7b4897b44c40e01a0ede2c405ed8ce3336d11710b",
    "bayt_ayni": false
@@ -5914,9 +5914,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 580816,
-   "uzunluk": 6780,
-   "yayin_sha256": "3d3d4429f9ce2ac8e9fba44e9468ccfac4f91667773e6ade62ddd611987acba8",
+   "ofset": 587734,
+   "uzunluk": 6930,
+   "yayin_sha256": "2f91c4c11e8ef6dc6c9570476b2e2f40ed5076baf472c52702dbe4545ee9ea08",
    "bayt_ayni": false
   },
   {
@@ -5928,7 +5928,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 587596,
+   "ofset": 594664,
    "uzunluk": 37440,
    "yayin_sha256": "1edce340d3c2588f21c3377914b45445f5d1897f3458667c013cd0d0cb87f046",
    "bayt_ayni": false
@@ -5942,9 +5942,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 625036,
-   "uzunluk": 5770,
-   "yayin_sha256": "30a7ee701f34f024228ebff0d30b0a1094d0271f52bb7fd008698a231c833d57",
+   "ofset": 632104,
+   "uzunluk": 6394,
+   "yayin_sha256": "e6bf87b9684bc08db9a940d024f12b4984e5209816d7aa545c05de31d112d8d1",
    "bayt_ayni": false
   },
   {
@@ -5956,7 +5956,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 630806,
+   "ofset": 638498,
    "uzunluk": 39114,
    "yayin_sha256": "18081706e6c79bc6aad163355b052b9e39d36cfd14036d882a0b86f0fefe6657",
    "bayt_ayni": false
@@ -5970,9 +5970,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 669920,
-   "uzunluk": 8538,
-   "yayin_sha256": "ea7cd18482c4066c4208f6eb8856f5a1ea70de75fd4c85c259b53b71f425bc53",
+   "ofset": 677612,
+   "uzunluk": 8848,
+   "yayin_sha256": "d1597c6c605f3461c29398546e27a337d3f3423935d5caaf790ecbda9fd39407",
    "bayt_ayni": false
   },
   {
@@ -5984,7 +5984,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 678458,
+   "ofset": 686460,
    "uzunluk": 36722,
    "yayin_sha256": "950a2d78172224bbd5f9d7de288ff8b09428ce5ac46dd70bfb6c8ce596de6317",
    "bayt_ayni": false
@@ -5998,9 +5998,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 715180,
-   "uzunluk": 8616,
-   "yayin_sha256": "133cfbc0b31d2b44ad3d42850962d87a3ea9e3ffbefffc00c0ebe10316d0c052",
+   "ofset": 723182,
+   "uzunluk": 6796,
+   "yayin_sha256": "d23c03a760b1ff74266f71841cdd07321fd1596a21a548d6dce9ca6a49fb4ffd",
    "bayt_ayni": false
   },
   {
@@ -6012,7 +6012,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 723796,
+   "ofset": 729978,
    "uzunluk": 45948,
    "yayin_sha256": "9e3921ca585f8341dd3ca05b6f55ef17f11834250477b04d2b865be0b1f6d2f1",
    "bayt_ayni": false
@@ -6026,9 +6026,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 769744,
-   "uzunluk": 7746,
-   "yayin_sha256": "b8630a6b9104ba0d909d4f743690041163bcf64c35a7ec7636a0ed5a347830cd",
+   "ofset": 775926,
+   "uzunluk": 8004,
+   "yayin_sha256": "b69bb1bddcc7a234f1108192723b90e67ea53453ca1bc135df9aec64a95b5316",
    "bayt_ayni": false
   },
   {
@@ -6040,7 +6040,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 777490,
+   "ofset": 783930,
    "uzunluk": 32674,
    "yayin_sha256": "ad594d152778c5c1c75a73a27c07fc81e8195d495c92229d67e06751ada70e9f",
    "bayt_ayni": false
@@ -6054,9 +6054,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 810164,
-   "uzunluk": 6666,
-   "yayin_sha256": "a23c2e57f1ed591b98b81c09897488a15ea208ae32d8aef2e958c26d9b4f33ac",
+   "ofset": 816604,
+   "uzunluk": 7386,
+   "yayin_sha256": "81dc12d3635a357521fd4a049cf8327cb625e3e1e9f0e99c1cefef619d3d9fd7",
    "bayt_ayni": false
   },
   {
@@ -6068,7 +6068,7 @@
     512
    ],
    "paket": "yaratik1",
-   "ofset": 816830,
+   "ofset": 823990,
    "uzunluk": 70300,
    "yayin_sha256": "aa2caf3d19313b7df1725ca6a19e31258c3fc81ce2a66317f80b9c65d71d7a57",
    "bayt_ayni": false
@@ -6082,9 +6082,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 887130,
-   "uzunluk": 9256,
-   "yayin_sha256": "df327b8ac034a6482490694d9a295b2697b570f46576929615bee1054b251fd0",
+   "ofset": 894290,
+   "uzunluk": 10460,
+   "yayin_sha256": "af3970f697a673caf518bd27752e4a4026ae4b9cb624b378fabe73360c34b462",
    "bayt_ayni": false
   },
   {
@@ -6096,7 +6096,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 896386,
+   "ofset": 904750,
    "uzunluk": 36114,
    "yayin_sha256": "8fe924e8b4d0b90dc75a816c49987575ba7958004e55ead9426a3a2fc87f033c",
    "bayt_ayni": false
@@ -6110,9 +6110,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 932500,
-   "uzunluk": 7354,
-   "yayin_sha256": "527e1e0f9dbe0665a104cdbb11462140dfd61ad6a40397fd0af25928a866b692",
+   "ofset": 940864,
+   "uzunluk": 6828,
+   "yayin_sha256": "7d44afd6b5c7eba24b2c725e57fbf9141bf5b30ede5d575e70967d83e447f598",
    "bayt_ayni": false
   },
   {
@@ -6124,7 +6124,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 939854,
+   "ofset": 947692,
    "uzunluk": 47228,
    "yayin_sha256": "d5fdea419a17b165fad0251f91fb992618383cf78db8cfedadacb791b197a289",
    "bayt_ayni": false
@@ -6138,9 +6138,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 987082,
-   "uzunluk": 9134,
-   "yayin_sha256": "2a1a09f208ca8af6b8842a3fc7115732890d659b23e75efd20cd536f5d1230d4",
+   "ofset": 994920,
+   "uzunluk": 9784,
+   "yayin_sha256": "2829923d77d4116cc691f006c7bcc3cf73228ef2ebaa9eb859359e75ebf31eec",
    "bayt_ayni": false
   },
   {
@@ -6152,7 +6152,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 996216,
+   "ofset": 1004704,
    "uzunluk": 45108,
    "yayin_sha256": "4d08785951158902236094efdd3dddfeae84814355da079604d9df7839b330fd",
    "bayt_ayni": false
@@ -6166,9 +6166,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1041324,
-   "uzunluk": 9002,
-   "yayin_sha256": "54086b02fef40d1dc4186f68a5764b95ae63d6b6fe37f5f92f790d04aa4e565f",
+   "ofset": 1049812,
+   "uzunluk": 10230,
+   "yayin_sha256": "8c7e6d788fd05b4a2c03853726b191e7742c3263cea24e1d5ecfb71623a191c4",
    "bayt_ayni": false
   },
   {
@@ -6180,7 +6180,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1050326,
+   "ofset": 1060042,
    "uzunluk": 46382,
    "yayin_sha256": "7bbeef462f2b06431c7643d203a0e30bb12700339fd5809984fbbf8bb04ce6cd",
    "bayt_ayni": false
@@ -6194,9 +6194,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1096708,
-   "uzunluk": 8166,
-   "yayin_sha256": "5e177d936074084ac747cbe3151bf6c55559415f4a781f21934d0f4032a50444",
+   "ofset": 1106424,
+   "uzunluk": 9256,
+   "yayin_sha256": "b04f0c0109474e18f779d88cc8a97845c4bb45c9c6f26adee0b4bc146d811166",
    "bayt_ayni": false
   },
   {
@@ -6208,7 +6208,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1104874,
+   "ofset": 1115680,
    "uzunluk": 33788,
    "yayin_sha256": "23d040a86dfb741eec66628f967cb885acec3f0eade45654e3246cd3a3357a6c",
    "bayt_ayni": false
@@ -6222,9 +6222,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1138662,
-   "uzunluk": 8106,
-   "yayin_sha256": "1ddafcdf7c1d773bbdf37e2590d8e36caffd81ed00192cfe67badb4907c981bb",
+   "ofset": 1149468,
+   "uzunluk": 7312,
+   "yayin_sha256": "639077263a8773180c89dd95d998243d1ef1e4da32a69c701e1f9a10672487b8",
    "bayt_ayni": false
   },
   {
@@ -6236,7 +6236,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1146768,
+   "ofset": 1156780,
    "uzunluk": 32620,
    "yayin_sha256": "d814d77cca5d6f3900c3477793c84b5a04c1d20408de21b49e7c85cb35fb8cea",
    "bayt_ayni": false
@@ -6250,9 +6250,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1179388,
-   "uzunluk": 7826,
-   "yayin_sha256": "e193ac6cd8bcfd6edeaec23cc9886ed655ef4ea5b6266f68fc1bf7c734bd6fb7",
+   "ofset": 1189400,
+   "uzunluk": 8656,
+   "yayin_sha256": "b72dd75eb16d4288ed5bbaec897ca787c4a40b53f04de6e7d6ceaa9311b3d65f",
    "bayt_ayni": false
   },
   {
@@ -6264,7 +6264,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1187214,
+   "ofset": 1198056,
    "uzunluk": 34784,
    "yayin_sha256": "4edcd88f8636cc3c7d7840d80a79ba926af9cfd65169f0185fd50310756a8c7f",
    "bayt_ayni": false
@@ -6278,9 +6278,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1221998,
-   "uzunluk": 5974,
-   "yayin_sha256": "6fc17089c429156485e73351b7c319ee3594d8b276ef6e35bd24f0045d2a9172",
+   "ofset": 1232840,
+   "uzunluk": 6506,
+   "yayin_sha256": "9d5c4ab1afa3231a950f83a5549448715fb7b49c6ca33efc0dddb800de6b862e",
    "bayt_ayni": false
   },
   {
@@ -6292,7 +6292,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1227972,
+   "ofset": 1239346,
    "uzunluk": 30722,
    "yayin_sha256": "8782cc6262a6c3c0fcb347bf00ddc9f3b11064d34a528346b9ccc93488507899",
    "bayt_ayni": false
@@ -6306,9 +6306,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1258694,
-   "uzunluk": 7164,
-   "yayin_sha256": "f5dcc595fcb1c83f5d6bb6fdcd7387a005fa3ce17ace923f73b5fb55ba0dd432",
+   "ofset": 1270068,
+   "uzunluk": 6580,
+   "yayin_sha256": "c195d3b563caaa235b90de3ad86f11dce9def4bec3a4d687ecf2a44a1cdd208a",
    "bayt_ayni": false
   },
   {
@@ -6320,7 +6320,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1265858,
+   "ofset": 1276648,
    "uzunluk": 35758,
    "yayin_sha256": "48e957043c461d8e09524ff8e329262baa39f3134ed8a803de71a40f351896fa",
    "bayt_ayni": false
@@ -6334,9 +6334,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1301616,
-   "uzunluk": 6396,
-   "yayin_sha256": "b96be8b5a024e856bfd91766e803ea45a15ea6239c823904cd216800dbdb5135",
+   "ofset": 1312406,
+   "uzunluk": 8080,
+   "yayin_sha256": "f7db494cca1953f7f29fb7f698b1fe037dae22d97ac51eaafdf35925fc0c8143",
    "bayt_ayni": false
   },
   {
@@ -6348,7 +6348,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1308012,
+   "ofset": 1320486,
    "uzunluk": 38814,
    "yayin_sha256": "ce17f4902d134da23692c4ec9ce2683b774391e02936af7ade67b14a86ab4873",
    "bayt_ayni": false
@@ -6362,9 +6362,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1346826,
-   "uzunluk": 6006,
-   "yayin_sha256": "11bcdfcd4913c8b400b8e76ee7a17ec6042259b2a4686365ac38c37a361736b5",
+   "ofset": 1359300,
+   "uzunluk": 5836,
+   "yayin_sha256": "40f8b8f8bf9e033809192ec913b0bafd4b34621d4f52b04fba89a46569128f82",
    "bayt_ayni": false
   },
   {
@@ -6376,7 +6376,7 @@
     512
    ],
    "paket": "yaratik1",
-   "ofset": 1352832,
+   "ofset": 1365136,
    "uzunluk": 58852,
    "yayin_sha256": "af485ab0db09d059b08b13656d8521a79a69bedf37319f25f58af8d206ab5ecf",
    "bayt_ayni": false
@@ -6390,9 +6390,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1411684,
-   "uzunluk": 7094,
-   "yayin_sha256": "b463c5b41ff4a240b1ef6170bd165b33e900896f24bd9339f0bbdcad5aa39509",
+   "ofset": 1423988,
+   "uzunluk": 7460,
+   "yayin_sha256": "67d4cd2a06eb6408e576909fc21cbe6311734c48a7b53d92be45863e6dee9cae",
    "bayt_ayni": false
   },
   {
@@ -6404,7 +6404,7 @@
     512
    ],
    "paket": "yaratik1",
-   "ofset": 1418778,
+   "ofset": 1431448,
    "uzunluk": 61450,
    "yayin_sha256": "6f951151baf1d7a2e81ae405f71f754cdc33e4135515c6ddb427d3957783e3c1",
    "bayt_ayni": false
@@ -6418,9 +6418,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1480228,
-   "uzunluk": 7956,
-   "yayin_sha256": "25ba71c01c419ede71b7f2b53fd37054163001c6c21dfb8dd20f1bde824a07bc",
+   "ofset": 1492898,
+   "uzunluk": 7834,
+   "yayin_sha256": "eb975342f89d711ff5f484af59e82ba16fb68c639e5bb24826b7db90fd702906",
    "bayt_ayni": false
   },
   {
@@ -6432,7 +6432,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1488184,
+   "ofset": 1500732,
    "uzunluk": 40472,
    "yayin_sha256": "e428f0c29d57da93257b25a5ceadb5e929b9d0b879c4318812f0faf6e971128c",
    "bayt_ayni": false
@@ -6446,9 +6446,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1528656,
-   "uzunluk": 7246,
-   "yayin_sha256": "daf330afd6a7afa4842eaad502ab8b961494a0c1828c48ec0110c2a3074cfc2e",
+   "ofset": 1541204,
+   "uzunluk": 8098,
+   "yayin_sha256": "6a2248aef36ed029df6d50c39de7154c2a2bce0d5443e1398e5c30b41cd50636",
    "bayt_ayni": false
   },
   {
@@ -6460,7 +6460,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1535902,
+   "ofset": 1549302,
    "uzunluk": 40030,
    "yayin_sha256": "1c0b0d93e9878ec02efecc6764fed9d4d01bbd6b7bc7829c3b8d300dd56875bb",
    "bayt_ayni": false
@@ -6474,9 +6474,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1575932,
-   "uzunluk": 8066,
-   "yayin_sha256": "96f1ced57c30912df950b5181332a932ea7039d839aabb4dad46fa619a6c07c3",
+   "ofset": 1589332,
+   "uzunluk": 9282,
+   "yayin_sha256": "a37ca67c6fc0521eb80ed5cf978d5e3e62f6f351c50d5b0dcbe98067799e4305",
    "bayt_ayni": false
   },
   {
@@ -6488,7 +6488,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1583998,
+   "ofset": 1598614,
    "uzunluk": 43218,
    "yayin_sha256": "facd6b153be61b1907e74c1045e6acd5ce5ecb0e1247c4cb2038cff9df1f7825",
    "bayt_ayni": false
@@ -6502,9 +6502,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1627216,
-   "uzunluk": 7080,
-   "yayin_sha256": "cfd74e30a8f07576ad08fd512599f3054134e5a045b382cb8ab6ed2d92c9493d",
+   "ofset": 1641832,
+   "uzunluk": 6734,
+   "yayin_sha256": "99cd06a72b6944cd7a27b186ebb1da88f5ed86fc49d93179e348275bc7e6f26a",
    "bayt_ayni": false
   },
   {
@@ -6516,7 +6516,7 @@
     384
    ],
    "paket": "yaratik1",
-   "ofset": 1634296,
+   "ofset": 1648566,
    "uzunluk": 37234,
    "yayin_sha256": "9b874ecebfdce3bcb43c1af57f8ffe32d93bffe41d0b3dce3015d7bdc6e7d565",
    "bayt_ayni": false
@@ -6530,9 +6530,9 @@
     128
    ],
    "paket": "yaratik1",
-   "ofset": 1671530,
-   "uzunluk": 7610,
-   "yayin_sha256": "fecd42d10fcf952f6f0aac944aa56b8be06060bd70d62f65138704ee4ce87f3a",
+   "ofset": 1685800,
+   "uzunluk": 7312,
+   "yayin_sha256": "c5fc9d3836e10fe922c1339abeb6d27779749c1ef9140e6de5d6835050f78a1d",
    "bayt_ayni": false
   },
   {
@@ -6559,8 +6559,8 @@
    ],
    "paket": "yaratik2",
    "ofset": 41526,
-   "uzunluk": 8514,
-   "yayin_sha256": "dae7c2c56ae1989fcccd870bf0574475943910428a88ecd62647d98ff1a39d02",
+   "uzunluk": 9000,
+   "yayin_sha256": "672e8ae8832dcf41ff98a2cdbf7fec2bfe6ef8d36dfd47b685fdfa028d9c0621",
    "bayt_ayni": false
   },
   {
@@ -6572,7 +6572,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 50040,
+   "ofset": 50526,
    "uzunluk": 36588,
    "yayin_sha256": "c52e1749f3ef0c611d6d8151e0e0bc867cf7199695f905028684c292b73bb6b7",
    "bayt_ayni": false
@@ -6586,9 +6586,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 86628,
-   "uzunluk": 6922,
-   "yayin_sha256": "94c65497355d210a8e95bd8c13a09f372d98610b981f5a109eeb748d270fb914",
+   "ofset": 87114,
+   "uzunluk": 9452,
+   "yayin_sha256": "30708c5cf7352d70c868a5356ed1e3cafecd04727c91fab378ee960bb8f83cc6",
    "bayt_ayni": false
   },
   {
@@ -6600,7 +6600,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 93550,
+   "ofset": 96566,
    "uzunluk": 47302,
    "yayin_sha256": "a58f1b7dd0d723969a32db5a7960c122732399d887c9c967be30eb9534e2f098",
    "bayt_ayni": false
@@ -6614,9 +6614,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 140852,
-   "uzunluk": 9140,
-   "yayin_sha256": "dcac8c25e07eadc02c61ff736bb48b4291bdf39ae0e23d9fbd2bd29d9a999a71",
+   "ofset": 143868,
+   "uzunluk": 8962,
+   "yayin_sha256": "d63a08148cbba0a81599e03c7d512d77a1861812aaf91fcfd0ea4c64f285f1e1",
    "bayt_ayni": false
   },
   {
@@ -6628,7 +6628,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 149992,
+   "ofset": 152830,
    "uzunluk": 42282,
    "yayin_sha256": "f526b70aaf04aa0bd3e8b18f7fdd568c816cdeb99ec4ffc422c65a1b04c0ec8a",
    "bayt_ayni": false
@@ -6642,9 +6642,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 192274,
-   "uzunluk": 6556,
-   "yayin_sha256": "b99ff2db39168dc050ced2364e12aeae44e833dbfb0200ed8872408c3a2501a4",
+   "ofset": 195112,
+   "uzunluk": 7498,
+   "yayin_sha256": "1779495f9f27a343f65148ea6e2f703fcf1d492915576dc8c39d93d5d4edd143",
    "bayt_ayni": false
   },
   {
@@ -6656,7 +6656,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 198830,
+   "ofset": 202610,
    "uzunluk": 48180,
    "yayin_sha256": "0cf15efe5a9fa4f52fadbd1a9da4e51829d5be7cb192b9b1f3d92ba1a74f659f",
    "bayt_ayni": false
@@ -6670,9 +6670,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 247010,
-   "uzunluk": 8110,
-   "yayin_sha256": "dd425d39a4092ed524555703b82b8d231d0e42e9cd388a5562040f9fc67a3d92",
+   "ofset": 250790,
+   "uzunluk": 7460,
+   "yayin_sha256": "3c3cc1c7da65ebde240592aaa78c36aa186746fb6187dfb882e948d80d2f1238",
    "bayt_ayni": false
   },
   {
@@ -6684,7 +6684,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 255120,
+   "ofset": 258250,
    "uzunluk": 51716,
    "yayin_sha256": "6c4c672b124ffbe99decfeadafe575db4ad1caa94fee5d959f38007f2a378b23",
    "bayt_ayni": false
@@ -6698,9 +6698,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 306836,
-   "uzunluk": 8776,
-   "yayin_sha256": "402bdd225313735f4df203a5363c44f3b49c9c22f3c92ae06d3c191a7c65a0a2",
+   "ofset": 309966,
+   "uzunluk": 8508,
+   "yayin_sha256": "8b8a0f7cb77e87b69c67fd82da3eb6552441c82a393344c374837a86e8397649",
    "bayt_ayni": false
   },
   {
@@ -6712,7 +6712,7 @@
     512
    ],
    "paket": "yaratik2",
-   "ofset": 315612,
+   "ofset": 318474,
    "uzunluk": 64024,
    "yayin_sha256": "2f2e6691bc684dd1077afffd1ef782c3a626d2b871b7edbe263a7279a050a0e5",
    "bayt_ayni": false
@@ -6726,9 +6726,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 379636,
-   "uzunluk": 7446,
-   "yayin_sha256": "fac407ce08b07c59409da16fd16c13dac83e38fb56eb5731803a77ae46c5ee66",
+   "ofset": 382498,
+   "uzunluk": 7814,
+   "yayin_sha256": "0f661d2ef8fca7ba776051fe685015484f272bae4a6b6435e5d2f50b6a45cea1",
    "bayt_ayni": false
   },
   {
@@ -6740,7 +6740,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 387082,
+   "ofset": 390312,
    "uzunluk": 42256,
    "yayin_sha256": "bf06259df7ccc8e7ad855fba96037f163797637bde743eeecebd3a7dd9c3b1c6",
    "bayt_ayni": false
@@ -6754,9 +6754,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 429338,
-   "uzunluk": 7426,
-   "yayin_sha256": "f893c5bfab7bd5c3f63ab5718a0dadd17071dc547f85dbef7355d98eeda616f5",
+   "ofset": 432568,
+   "uzunluk": 7304,
+   "yayin_sha256": "1adbb7e4a4d673b963b31fc33163a3953134c9ec54fcbb477c06e36d4e9df553",
    "bayt_ayni": false
   },
   {
@@ -6768,7 +6768,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 436764,
+   "ofset": 439872,
    "uzunluk": 35928,
    "yayin_sha256": "1c719ff513a85891c40e5985cbc31544ea42dbd24a91d3af0adb18efbe3761f3",
    "bayt_ayni": false
@@ -6782,9 +6782,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 472692,
-   "uzunluk": 4980,
-   "yayin_sha256": "3ed315e4009701c6e5b5995a2a7dff060116f433df8d7b31f612092dccded1aa",
+   "ofset": 475800,
+   "uzunluk": 7758,
+   "yayin_sha256": "ea07a231f2f4d6062a320a9ff397c7b22a52286c8cbc9115b9049759946022b7",
    "bayt_ayni": false
   },
   {
@@ -6796,7 +6796,7 @@
     512
    ],
    "paket": "yaratik2",
-   "ofset": 477672,
+   "ofset": 483558,
    "uzunluk": 62764,
    "yayin_sha256": "ea39c7a1bace123f8e96fa6e59aa53502fbdbc02a7a6d430c98ce16df6199de2",
    "bayt_ayni": false
@@ -6810,9 +6810,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 540436,
-   "uzunluk": 7668,
-   "yayin_sha256": "0c671cf5703ec409a681585d028bd88053f99c204af3a77641746c615a19f544",
+   "ofset": 546322,
+   "uzunluk": 8700,
+   "yayin_sha256": "379673c7b89d4acd0868e43b07ebe1ddc69b4207b88259492a466d29d215e218",
    "bayt_ayni": false
   },
   {
@@ -6824,7 +6824,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 548104,
+   "ofset": 555022,
    "uzunluk": 41376,
    "yayin_sha256": "7b0207d02c62bdbfdafaef52e7e735e8d9d1f1be80dd993dcc016c1e8d360240",
    "bayt_ayni": false
@@ -6838,9 +6838,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 589480,
-   "uzunluk": 5658,
-   "yayin_sha256": "edb5576ab5d975606dc4c730bf244cf4e2fd6ee2e04e7c5303154396d5d53018",
+   "ofset": 596398,
+   "uzunluk": 8188,
+   "yayin_sha256": "728e9bb32e3b43c7949b6cc72b5c22c4ebfa730121065522b70c1c3e00fad190",
    "bayt_ayni": false
   },
   {
@@ -6852,7 +6852,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 595138,
+   "ofset": 604586,
    "uzunluk": 43160,
    "yayin_sha256": "87c5feecc8543460e51df2c9bfc10371f867e3b60b77e4c7f6f86d8976ca8f12",
    "bayt_ayni": false
@@ -6866,9 +6866,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 638298,
-   "uzunluk": 7736,
-   "yayin_sha256": "02e7e0615d927623679dfa6d2eb57f32fe442fa4c5492f159d452ede3cc166b8",
+   "ofset": 647746,
+   "uzunluk": 8138,
+   "yayin_sha256": "8e85b9a7182aaac1d45930ad1e0a55a450c71367442f00ebe5d933088d134b32",
    "bayt_ayni": false
   },
   {
@@ -6880,7 +6880,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 646034,
+   "ofset": 655884,
    "uzunluk": 43078,
    "yayin_sha256": "58c4f0a09fe24ee28fa533a0438c1f575d04b65298504ecf2c446bc3a72735a6",
    "bayt_ayni": false
@@ -6894,9 +6894,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 689112,
-   "uzunluk": 7092,
-   "yayin_sha256": "08f4111733c0c27ad51ead5311650f8f61e55e8e975bcbf4e35447c74e8f1ca7",
+   "ofset": 698962,
+   "uzunluk": 6610,
+   "yayin_sha256": "f6e5b01629cc87dfb374e9d736c96c1a1ba2a23b7af1431c16e03859596ec174",
    "bayt_ayni": false
   },
   {
@@ -6908,7 +6908,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 696204,
+   "ofset": 705572,
    "uzunluk": 48856,
    "yayin_sha256": "1aec8fcb48626b38d61a84ca508d3f7f12a0ecf10e78a36092c411444cc91119",
    "bayt_ayni": false
@@ -6922,9 +6922,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 745060,
-   "uzunluk": 5358,
-   "yayin_sha256": "8c00141602c05a06c2c24d56709b8fc7bc7a8b8aabed7ee8ea6d2d26b026ba90",
+   "ofset": 754428,
+   "uzunluk": 11674,
+   "yayin_sha256": "0015dfde6823460091b45f8f8f70c00337b1fc483c7a5da9c3b49ef155030e97",
    "bayt_ayni": false
   },
   {
@@ -6936,7 +6936,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 750418,
+   "ofset": 766102,
    "uzunluk": 44088,
    "yayin_sha256": "e4e9deed7f618320f232540f9615937a8f7afd14a0b09a286f5eb45f62bceac8",
    "bayt_ayni": false
@@ -6950,9 +6950,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 794506,
-   "uzunluk": 4724,
-   "yayin_sha256": "ffc647b3744c8b4369b339b1866f2d979ab8c326b58afa2731e65e2b3f19d73e",
+   "ofset": 810190,
+   "uzunluk": 8724,
+   "yayin_sha256": "52edb7040ca287e4487c0aff07645b7faa310280915407e6b8df1bce711bf411",
    "bayt_ayni": false
   },
   {
@@ -6964,7 +6964,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 799230,
+   "ofset": 818914,
    "uzunluk": 42758,
    "yayin_sha256": "c9db13e5e4637ea6d3fd49d4995dacdae8535d34db7db2dc3263d8afb7ce4570",
    "bayt_ayni": false
@@ -6978,9 +6978,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 841988,
-   "uzunluk": 8578,
-   "yayin_sha256": "898f136e3234c3cb8645fc25e35dcd59fc639d4d18ebbeed855e1b8eaa2b6de4",
+   "ofset": 861672,
+   "uzunluk": 9070,
+   "yayin_sha256": "89837f8fe238df01de05083d429ec7ca1e4e3245496d7339150981ccc8999679",
    "bayt_ayni": false
   },
   {
@@ -6992,7 +6992,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 850566,
+   "ofset": 870742,
    "uzunluk": 61454,
    "yayin_sha256": "023b1ed5ba6eb85ab815524b2e9c7a848db859c7c721651f32fbed1bc97a2581",
    "bayt_ayni": false
@@ -7006,9 +7006,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 912020,
-   "uzunluk": 10958,
-   "yayin_sha256": "8fe62fc673377c06bda0792e64ed899d8275473b8cbd94c07c50440db84af23b",
+   "ofset": 932196,
+   "uzunluk": 8824,
+   "yayin_sha256": "3afc41680d0bff03a258b0dc0fad790bdf389e4efd91a48171c684df8ad026e3",
    "bayt_ayni": false
   },
   {
@@ -7020,7 +7020,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 922978,
+   "ofset": 941020,
    "uzunluk": 43738,
    "yayin_sha256": "4afe5b48a6872df046eb3d9425e25d356003f8d851c6967c5028ca2160e21a10",
    "bayt_ayni": false
@@ -7034,9 +7034,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 966716,
-   "uzunluk": 4688,
-   "yayin_sha256": "99a0ea44e84e662eb4e7da5b9fa41a116637aa40a470681fc0b80f88fff1a050",
+   "ofset": 984758,
+   "uzunluk": 10076,
+   "yayin_sha256": "78b433622bd3d9b8919e8f145d5ad892de0b24efedbc25fe75b12f337ce0e6dd",
    "bayt_ayni": false
   },
   {
@@ -7048,7 +7048,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 971404,
+   "ofset": 994834,
    "uzunluk": 45076,
    "yayin_sha256": "ba81f61b3845ca96aa13961d59e9640dbf19ff559d069856facd2daf4919be43",
    "bayt_ayni": false
@@ -7062,9 +7062,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1016480,
-   "uzunluk": 4512,
-   "yayin_sha256": "9765c9a4a36004a87b805f617985dfecc8f80199862c8ef90627dafaf9e98acd",
+   "ofset": 1039910,
+   "uzunluk": 8626,
+   "yayin_sha256": "3db3db8ec39b33364c060a6358447e88be48dc85032561f2a3bad099b180a4c8",
    "bayt_ayni": false
   },
   {
@@ -7076,7 +7076,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1020992,
+   "ofset": 1048536,
    "uzunluk": 42214,
    "yayin_sha256": "ae4d07a66035d26de4f4bd1f83085a010a7c39b48c93076387fa5b4fd94f39fa",
    "bayt_ayni": false
@@ -7090,9 +7090,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1063206,
-   "uzunluk": 7414,
-   "yayin_sha256": "52c61dff983ebf312e1b36eccf5eecdc2f3d13f3eb7ea5abcf8d128bed0428d5",
+   "ofset": 1090750,
+   "uzunluk": 6792,
+   "yayin_sha256": "2eee6ebcbe212f2620d73eb37e12620a684e7bc06b5075bed06bd709d48abd40",
    "bayt_ayni": false
   },
   {
@@ -7104,7 +7104,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1070620,
+   "ofset": 1097542,
    "uzunluk": 36380,
    "yayin_sha256": "00673687a32e388ae75436fc51923ac019e0925f48a794316668b3a513b6a1ad",
    "bayt_ayni": false
@@ -7118,9 +7118,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1107000,
-   "uzunluk": 8500,
-   "yayin_sha256": "5be23fb366afac2fdc2c3547f291b69fa6c1edd80798585c0340287ff7b2d6e7",
+   "ofset": 1133922,
+   "uzunluk": 9770,
+   "yayin_sha256": "d5816826ecea8c8ed6855eb69a93dbcde5ad51a93beb0a39af72b944e3afb1a8",
    "bayt_ayni": false
   },
   {
@@ -7132,7 +7132,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1115500,
+   "ofset": 1143692,
    "uzunluk": 51924,
    "yayin_sha256": "d569c332468ee94b14d5a0ff82df4faeb8ce2952a483179b0faec63ed162fa7f",
    "bayt_ayni": false
@@ -7146,9 +7146,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1167424,
-   "uzunluk": 8408,
-   "yayin_sha256": "9ce0208d97c34ea0c211afd13ae9b222d284b3c18069050ce9bad1a3f71b3718",
+   "ofset": 1195616,
+   "uzunluk": 9052,
+   "yayin_sha256": "40f0b027504788a1b99cacf8678fa25c0ed1202af36b8ac75ccd1b21d034d334",
    "bayt_ayni": false
   },
   {
@@ -7160,7 +7160,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1175832,
+   "ofset": 1204668,
    "uzunluk": 52542,
    "yayin_sha256": "58993682db063323ef2a94a91225dae0c8d5ab9f95e754e6a7fc22208d35a3e8",
    "bayt_ayni": false
@@ -7174,9 +7174,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1228374,
-   "uzunluk": 11592,
-   "yayin_sha256": "0f02925a715161a22513f70232f4f56fb3f0b4058dc859d923776d365c34d9b7",
+   "ofset": 1257210,
+   "uzunluk": 12270,
+   "yayin_sha256": "374c85e3c41f5a386d7785aed696a81550c516818b8f68b11f0d8abc0fabc227",
    "bayt_ayni": false
   },
   {
@@ -7188,7 +7188,7 @@
     512
    ],
    "paket": "yaratik2",
-   "ofset": 1239966,
+   "ofset": 1269480,
    "uzunluk": 95400,
    "yayin_sha256": "f78e74d42f1e2a1b80986af5017d4a5bddd822bf2f4892f7d8e7357c58ba3424",
    "bayt_ayni": false
@@ -7202,9 +7202,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1335366,
-   "uzunluk": 10734,
-   "yayin_sha256": "9dd9232394413a1b92c113de44163d61e6fb7f1ff143414aff1d80a88942b5f3",
+   "ofset": 1364880,
+   "uzunluk": 12722,
+   "yayin_sha256": "a6f9a14697d7aa6d4db4c42b9e52e5b6e4d114b5a38280eee2f7ec156994f419",
    "bayt_ayni": false
   },
   {
@@ -7216,7 +7216,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1346100,
+   "ofset": 1377602,
    "uzunluk": 46994,
    "yayin_sha256": "45ca27f73b1d49e4cf804fe29c0af6e26f187dc2ae53aa3a664a9c0a5e0b5780",
    "bayt_ayni": false
@@ -7230,9 +7230,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1393094,
-   "uzunluk": 10906,
-   "yayin_sha256": "a11ca817c5094deafc6be3b007c7bbbb7293d561077a56ca6bf6ed9fd94edce4",
+   "ofset": 1424596,
+   "uzunluk": 11766,
+   "yayin_sha256": "7469079afbe8934f7eaf2138c23ce0b4364b7c1976f49077742f12fabdb44230",
    "bayt_ayni": false
   },
   {
@@ -7244,7 +7244,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1404000,
+   "ofset": 1436362,
    "uzunluk": 29018,
    "yayin_sha256": "3c82e0863cd3fae986999383fb232c1a9661177964663b7b36f1ba643d10a93c",
    "bayt_ayni": false
@@ -7258,9 +7258,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1433018,
-   "uzunluk": 6830,
-   "yayin_sha256": "b2a76ea38ab8423d58f401e232e305b3da135b64bf725ef08636302218f31ebd",
+   "ofset": 1465380,
+   "uzunluk": 6724,
+   "yayin_sha256": "d93f0737c66cf8cc1e8322c5953dac058f06e2dcf5f29c74cfc677ff86a19b13",
    "bayt_ayni": false
   },
   {
@@ -7272,7 +7272,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1439848,
+   "ofset": 1472104,
    "uzunluk": 49112,
    "yayin_sha256": "cd23c348a223f62fceab4cecb08abf91edd115e9462118226b4a0880af7c1832",
    "bayt_ayni": false
@@ -7286,9 +7286,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1488960,
-   "uzunluk": 10106,
-   "yayin_sha256": "5f8ee4ef7fa39e2b1b71df61a860f0dbc752e3102cdf803848efb7d7af26abcb",
+   "ofset": 1521216,
+   "uzunluk": 11194,
+   "yayin_sha256": "26cc041ce62fabd61d299253b282315647b3c9de54205834d0df2e7cb0f7e9fd",
    "bayt_ayni": false
   },
   {
@@ -7300,7 +7300,7 @@
     384
    ],
    "paket": "yaratik2",
-   "ofset": 1499066,
+   "ofset": 1532410,
    "uzunluk": 32120,
    "yayin_sha256": "0e4c4b149955d52936c5890de0c4ce5afe18b36073c72d5644b94044e6959f83",
    "bayt_ayni": false
@@ -7314,9 +7314,9 @@
     128
    ],
    "paket": "yaratik2",
-   "ofset": 1531186,
-   "uzunluk": 7372,
-   "yayin_sha256": "a83341a032f7ac85c26864a132cb4acbe065970ea54684c80ed16bc141b0ba6c",
+   "ofset": 1564530,
+   "uzunluk": 5994,
+   "yayin_sha256": "5b926b285c42f1155a864d9954cd99724651bc4eb06cc98b8d0ac2f876321960",
    "bayt_ayni": false
   },
   {
@@ -7343,8 +7343,8 @@
    ],
    "paket": "yaratik3",
    "ofset": 47760,
-   "uzunluk": 7730,
-   "yayin_sha256": "a1aebcbba9fde74efe3c2789d208845339f5c4ac5a338b51d9d149d585c25144",
+   "uzunluk": 7934,
+   "yayin_sha256": "5781d8f7c7fb55f3f7b80aefabbd677f7de852d348364787fbc6c8d4ab310848",
    "bayt_ayni": false
   },
   {
@@ -7356,7 +7356,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 55490,
+   "ofset": 55694,
    "uzunluk": 42254,
    "yayin_sha256": "ddeaa68f1d21b2a9af78f5f90b554634e4b577a17528337fae27e1d6345313cb",
    "bayt_ayni": false
@@ -7370,9 +7370,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 97744,
-   "uzunluk": 5288,
-   "yayin_sha256": "d20d9f2a5d01ed4094cc4dff5bd9508207f5ed9c9c7ccf24a2d5b21f044d9cb9",
+   "ofset": 97948,
+   "uzunluk": 7782,
+   "yayin_sha256": "ecf19dafe16fa5dfc17be985f5002b0f5db143ade04e8d8cc75e11fc638ed729",
    "bayt_ayni": false
   },
   {
@@ -7384,7 +7384,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 103032,
+   "ofset": 105730,
    "uzunluk": 35180,
    "yayin_sha256": "47aa313c5014e6875ffc3e7d9f8d6f55d76af429ff42536f8c8593daa3e17ede",
    "bayt_ayni": false
@@ -7398,9 +7398,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 138212,
-   "uzunluk": 7564,
-   "yayin_sha256": "a9a591a08b0bd39cfdf6afd994eaf8e33de7205579ebf08180732931aba28ad6",
+   "ofset": 140910,
+   "uzunluk": 8852,
+   "yayin_sha256": "dd13210a8e1cb337bf35d4a4e220f90e311b964a3cbfebaac4433976d883a058",
    "bayt_ayni": false
   },
   {
@@ -7412,7 +7412,7 @@
     512
    ],
    "paket": "yaratik3",
-   "ofset": 145776,
+   "ofset": 149762,
    "uzunluk": 68966,
    "yayin_sha256": "aff0191b802660e2bead07735943e9befa3b98147ee899159f4f6f98d7e35253",
    "bayt_ayni": false
@@ -7426,9 +7426,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 214742,
-   "uzunluk": 6298,
-   "yayin_sha256": "41749294dc9f6f278043d0fb3914cd2bb2e547d499d1eb096abb6191963abbb2",
+   "ofset": 218728,
+   "uzunluk": 7340,
+   "yayin_sha256": "283944a3dce18875ca617421013a69f63adb319d719d68b97712b2f16c4b0354",
    "bayt_ayni": false
   },
   {
@@ -7440,7 +7440,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 221040,
+   "ofset": 226068,
    "uzunluk": 35018,
    "yayin_sha256": "5c61d22cb0ed3baf2cc0c7a4be366a14cb80ae54c27a6b5b79d3921b208d69ff",
    "bayt_ayni": false
@@ -7454,9 +7454,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 256058,
-   "uzunluk": 6760,
-   "yayin_sha256": "666c010309c655f484f78158a44374d0927eb25db29800653913e380e9e02288",
+   "ofset": 261086,
+   "uzunluk": 6912,
+   "yayin_sha256": "6df1bc1c22b553781f42cf73a615dbab2eb054d5226a3f59018c5edd93089e82",
    "bayt_ayni": false
   },
   {
@@ -7468,7 +7468,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 262818,
+   "ofset": 267998,
    "uzunluk": 31426,
    "yayin_sha256": "ac786868551a898660a4984bb6395ae13a9838a724088bf1ab8193a0ec191736",
    "bayt_ayni": false
@@ -7482,9 +7482,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 294244,
-   "uzunluk": 6386,
-   "yayin_sha256": "11b6b79419e2096164be06a10b0304e29c44a955e4be2dddcccb4c766cda327d",
+   "ofset": 299424,
+   "uzunluk": 7168,
+   "yayin_sha256": "278439e9196a419423e2ce3d0be8a9bafa569ac01ad5e2ead78f6fb23e4ca3a9",
    "bayt_ayni": false
   },
   {
@@ -7496,7 +7496,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 300630,
+   "ofset": 306592,
    "uzunluk": 53768,
    "yayin_sha256": "67ffea13f2b5fbcd21ec266d84cd397605de3cf9641581ab75c0e3db4a64a3c6",
    "bayt_ayni": false
@@ -7510,9 +7510,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 354398,
-   "uzunluk": 8444,
-   "yayin_sha256": "51006a2321e27d7f08ad73ba31306353be036efd3bc2a8bc1e21b7750015c266",
+   "ofset": 360360,
+   "uzunluk": 9658,
+   "yayin_sha256": "09ab9733739d22353dd833dca97ace06930dd80da46d1fa57ef07b865e765b7f",
    "bayt_ayni": false
   },
   {
@@ -7524,7 +7524,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 362842,
+   "ofset": 370018,
    "uzunluk": 52290,
    "yayin_sha256": "e0018bc31c155130a8066e48b80fd8c3fdbe6b72d89c8b0a5289ff0c9bed7fe6",
    "bayt_ayni": false
@@ -7538,9 +7538,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 415132,
-   "uzunluk": 7290,
-   "yayin_sha256": "ecf5414afc05b4da930dc4477ebed27a9a196319c5fbeb9e0623f22aa5204195",
+   "ofset": 422308,
+   "uzunluk": 9218,
+   "yayin_sha256": "0ebe7c0d5ccd81033e5d010f5021ed02c470f3df2e74560426c7928832660604",
    "bayt_ayni": false
   },
   {
@@ -7552,7 +7552,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 422422,
+   "ofset": 431526,
    "uzunluk": 42388,
    "yayin_sha256": "c1970ead265a7abe3a04203b55394eeba773b1ef4651a697e8c2519efc4095e3",
    "bayt_ayni": false
@@ -7566,9 +7566,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 464810,
-   "uzunluk": 6436,
-   "yayin_sha256": "0dc11fa61249800fe112883a878ec0aa98e2661a137dabfc4668e01e1f481153",
+   "ofset": 473914,
+   "uzunluk": 6400,
+   "yayin_sha256": "85a248625509e0566e97f28cadf481b08678ac03bcd6fcbc92c79c01266cb0e4",
    "bayt_ayni": false
   },
   {
@@ -7580,7 +7580,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 471246,
+   "ofset": 480314,
    "uzunluk": 38432,
    "yayin_sha256": "b7b073d11758c60d84a14eb17b84680599af972a163da479868fd25b10a1e209",
    "bayt_ayni": false
@@ -7594,9 +7594,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 509678,
-   "uzunluk": 6576,
-   "yayin_sha256": "74904a65eee7b437d953caadaebd12c52ae49e09896cc4c1da439a260e2425c6",
+   "ofset": 518746,
+   "uzunluk": 7696,
+   "yayin_sha256": "fa984f691a7ca1e9bc444bbcb13ebe03d0d914ea62809d9b492654edec71d2db",
    "bayt_ayni": false
   },
   {
@@ -7608,7 +7608,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 516254,
+   "ofset": 526442,
    "uzunluk": 35264,
    "yayin_sha256": "42aac20209b02b635317e72a44b940eb458fb1a047b844b92024da2018d629c8",
    "bayt_ayni": false
@@ -7622,9 +7622,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 551518,
-   "uzunluk": 7270,
-   "yayin_sha256": "5f61a8ad3a62d285c4fdeae8ea57f5e92387bc3a995d9676cd8a0dd53a9f048d",
+   "ofset": 561706,
+   "uzunluk": 5758,
+   "yayin_sha256": "614119a5330b4ff26357f7a96565b892bc4c133ae7b26d20fb885fe214ab56a7",
    "bayt_ayni": false
   },
   {
@@ -7636,7 +7636,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 558788,
+   "ofset": 567464,
    "uzunluk": 33056,
    "yayin_sha256": "45b315d75a3106de781fea12c4e091ce9aac5b82da7cf3ba3468a2d702785358",
    "bayt_ayni": false
@@ -7650,9 +7650,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 591844,
-   "uzunluk": 6912,
-   "yayin_sha256": "55785d09d5baacffbfd960a81f0b24506d694bb4e5ec123a9125704a867080d6",
+   "ofset": 600520,
+   "uzunluk": 7778,
+   "yayin_sha256": "2caf6a26ffc22014551724a704a2c2ac2e497cfaf33322a1b983bfda4d31ac3f",
    "bayt_ayni": false
   },
   {
@@ -7664,7 +7664,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 598756,
+   "ofset": 608298,
    "uzunluk": 55006,
    "yayin_sha256": "8a12fb55ef966d0152a4920cec5d994f9390a68c07a5f40f6a1667d8cc91503a",
    "bayt_ayni": false
@@ -7678,9 +7678,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 653762,
-   "uzunluk": 7828,
-   "yayin_sha256": "9e97a1e7aff051e97e8d20e7770a24c54198cdb558c588a2f4e64fa1c27398ca",
+   "ofset": 663304,
+   "uzunluk": 7942,
+   "yayin_sha256": "305fadd1bda29e2dc123492b045cae75ffa321c7637569809685e06e5b17c65c",
    "bayt_ayni": false
   },
   {
@@ -7692,7 +7692,7 @@
     512
    ],
    "paket": "yaratik3",
-   "ofset": 661590,
+   "ofset": 671246,
    "uzunluk": 87332,
    "yayin_sha256": "ec952478ac11210704ec3fa0244d8cacce2a7b9c1421851c5ef7506186dd205a",
    "bayt_ayni": false
@@ -7706,9 +7706,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 748922,
-   "uzunluk": 8332,
-   "yayin_sha256": "0d832d7b315a4bf0115e00c7e9b4f6637709e07f1a03ac89c8fa461c70135ca5",
+   "ofset": 758578,
+   "uzunluk": 8250,
+   "yayin_sha256": "71d099a6789c4b5a4740d367e34c81ff8ffd4bc632fb3dc7690e258ba55d0ae9",
    "bayt_ayni": false
   },
   {
@@ -7720,7 +7720,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 757254,
+   "ofset": 766828,
    "uzunluk": 55326,
    "yayin_sha256": "db1eb0264a7920dc8cfcb082f31fd0479887af2387684659259a0e6d62d51def",
    "bayt_ayni": false
@@ -7734,9 +7734,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 812580,
-   "uzunluk": 8656,
-   "yayin_sha256": "2c8713bc66212d0eb52da688991aa633364927c929e3f2c45d84582cbd2eb8ac",
+   "ofset": 822154,
+   "uzunluk": 9424,
+   "yayin_sha256": "6a89a6c89e3171d435b32ff93cbb0d838c9ac94e64e68b0102e844bd3cfa9d05",
    "bayt_ayni": false
   },
   {
@@ -7748,7 +7748,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 821236,
+   "ofset": 831578,
    "uzunluk": 38216,
    "yayin_sha256": "eddbbb895189ad69f306efa9596e17fa0d1be89c035f221c766d47487b93174b",
    "bayt_ayni": false
@@ -7762,9 +7762,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 859452,
-   "uzunluk": 8940,
-   "yayin_sha256": "58117bec51f65401641a1d274fdfe5ed2677469039d1063da53d198a49e053b6",
+   "ofset": 869794,
+   "uzunluk": 10496,
+   "yayin_sha256": "fe501c6cda72f9e9b7e477b9a236756b9273496c69c6352b3755423bd96dbae6",
    "bayt_ayni": false
   },
   {
@@ -7776,7 +7776,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 868392,
+   "ofset": 880290,
    "uzunluk": 34732,
    "yayin_sha256": "c6cf97839778479d73e47b18b59695675a68db9b628bd456a75e011bfa7927d0",
    "bayt_ayni": false
@@ -7790,9 +7790,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 903124,
-   "uzunluk": 7412,
-   "yayin_sha256": "89387c62ae448ddb3caa8de5985a900e2c635a0462a5fd2e3bea59f2a7098d5c",
+   "ofset": 915022,
+   "uzunluk": 7302,
+   "yayin_sha256": "a63637ed6ef4e0014d17d7c4edc04991c297374c64eb0b674c4e387a69f8eebf",
    "bayt_ayni": false
   },
   {
@@ -7804,7 +7804,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 910536,
+   "ofset": 922324,
    "uzunluk": 44650,
    "yayin_sha256": "d8765abf76dc5fd4eaad46e02bbda142bd73af75be6e7316258c53dd9ae3f5e7",
    "bayt_ayni": false
@@ -7818,9 +7818,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 955186,
-   "uzunluk": 8652,
-   "yayin_sha256": "ab6c2bd7650dd093b4530ef6728eed31aeb88cad041d5d4e4bc8e134d3cec917",
+   "ofset": 966974,
+   "uzunluk": 7070,
+   "yayin_sha256": "a81ee91706d89e4f042a77f6d72333ed95a307b8895943b4856811b1a09bbdf7",
    "bayt_ayni": false
   },
   {
@@ -7832,7 +7832,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 963838,
+   "ofset": 974044,
    "uzunluk": 41648,
    "yayin_sha256": "da0d4a55732febe5998982ca8fb39c73816e43ea87df6b6442de6e86d6600c42",
    "bayt_ayni": false
@@ -7846,9 +7846,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1005486,
-   "uzunluk": 6426,
-   "yayin_sha256": "3003116a84feeeb54ce743e2905641f6c0a4d8e6c5614efa6a6dd75d431ddad9",
+   "ofset": 1015692,
+   "uzunluk": 7362,
+   "yayin_sha256": "84dd3166aafc49e289a051c98999a27006e7df631364f04f8470261976e8d21c",
    "bayt_ayni": false
   },
   {
@@ -7860,7 +7860,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1011912,
+   "ofset": 1023054,
    "uzunluk": 40826,
    "yayin_sha256": "3288461381aef6828a83d28c18ad0e8c332ffc44fe8a8c3409b4780b8144becd",
    "bayt_ayni": false
@@ -7874,9 +7874,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1052738,
-   "uzunluk": 7772,
-   "yayin_sha256": "abe8bd068a6090c63cd81de099a70294a962d46970e4dd9795dcde5c7d2e8399",
+   "ofset": 1063880,
+   "uzunluk": 9064,
+   "yayin_sha256": "eb95de321fd563c61f8e60c1261cf741d12e69900f678138c1c6dc6b450d86cf",
    "bayt_ayni": false
   },
   {
@@ -7888,7 +7888,7 @@
     512
    ],
    "paket": "yaratik3",
-   "ofset": 1060510,
+   "ofset": 1072944,
    "uzunluk": 72630,
    "yayin_sha256": "df779c78bf5fa25ce1fca7b5b7477f994e8bf5aa533bbd7e223f24b75bbdab41",
    "bayt_ayni": false
@@ -7902,9 +7902,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1133140,
-   "uzunluk": 6554,
-   "yayin_sha256": "c028098dfee0fabcceb437188b9aff46c3bd16b807c7a793e439e9e178fb0fd8",
+   "ofset": 1145574,
+   "uzunluk": 7696,
+   "yayin_sha256": "471922b44db8a73ecdc384e71b4c7bd63fcf7d32fb1559fca6e64a46d20d5924",
    "bayt_ayni": false
   },
   {
@@ -7916,7 +7916,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1139694,
+   "ofset": 1153270,
    "uzunluk": 41338,
    "yayin_sha256": "98e39d4859883286983ceaafd11fa64e4cc542599240cb6d1899df168a9deece",
    "bayt_ayni": false
@@ -7930,9 +7930,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1181032,
-   "uzunluk": 7284,
-   "yayin_sha256": "92bb85cd3f0f6b4e033fd887dcfe5da9eaa0ab27b0ad186710dce960aa244e50",
+   "ofset": 1194608,
+   "uzunluk": 7560,
+   "yayin_sha256": "271f730e0305d6757ea5d862639a419911b3213b32b0964cea5b315a20a13d27",
    "bayt_ayni": false
   },
   {
@@ -7944,7 +7944,7 @@
     512
    ],
    "paket": "yaratik3",
-   "ofset": 1188316,
+   "ofset": 1202168,
    "uzunluk": 72912,
    "yayin_sha256": "645f2e717c6a9bad5a372fb1fb413c46447e0c59a746ce1563de9463b5eca163",
    "bayt_ayni": false
@@ -7958,9 +7958,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1261228,
-   "uzunluk": 7796,
-   "yayin_sha256": "5f63c083b50250945f0e0ce9f5366f90f62de21c823ba83375f9d21ceae435da",
+   "ofset": 1275080,
+   "uzunluk": 8518,
+   "yayin_sha256": "3448f6dd8040ab177d87725e495ffc9fff7f043d0e6229d09fb2f6c61e9fe5c6",
    "bayt_ayni": false
   },
   {
@@ -7972,7 +7972,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1269024,
+   "ofset": 1283598,
    "uzunluk": 37798,
    "yayin_sha256": "e056d56c3b6b2b10574d94d3b53f6822bd0debfb0db56c2d48f5dc3cbda24350",
    "bayt_ayni": false
@@ -7986,9 +7986,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1306822,
-   "uzunluk": 7438,
-   "yayin_sha256": "b8fb4b7fca1c9f256c3f55ac3bc4a54a78273aa999c2ee3938f7bdf604dde681",
+   "ofset": 1321396,
+   "uzunluk": 8398,
+   "yayin_sha256": "ae3a23b143414d5b03e0a7660b9809787cff775e850f4bbc448b0c3f729eff5a",
    "bayt_ayni": false
   },
   {
@@ -8000,7 +8000,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1314260,
+   "ofset": 1329794,
    "uzunluk": 49284,
    "yayin_sha256": "7fecb684b3df316a08803f15eca59c7e88ee68b77e1b76bc37dea2edcfe644ef",
    "bayt_ayni": false
@@ -8014,9 +8014,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1363544,
-   "uzunluk": 6642,
-   "yayin_sha256": "8878f1316e8ea9cc1c03b418d4b1750f8c024aad49f35c4f02005b5e309cb2c4",
+   "ofset": 1379078,
+   "uzunluk": 6736,
+   "yayin_sha256": "d957c067900fa535f280e8511be853b775ccb64f22117602ea752d75fcf70249",
    "bayt_ayni": false
   },
   {
@@ -8028,7 +8028,7 @@
     512
    ],
    "paket": "yaratik3",
-   "ofset": 1370186,
+   "ofset": 1385814,
    "uzunluk": 61690,
    "yayin_sha256": "fd1725b5db1baf7dea06a15b7bf1dd1407fa2092628c8a7f7493fcdbe0d71aa6",
    "bayt_ayni": false
@@ -8042,9 +8042,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1431876,
-   "uzunluk": 8094,
-   "yayin_sha256": "74267f8f7c2f6a02a776c41980d6c8f0dfb37563da8fd3d6ca82bb40a3b60552",
+   "ofset": 1447504,
+   "uzunluk": 9276,
+   "yayin_sha256": "097569af724cf92dc2e884c2467f67315e3fe49b080854dc74d8d670b8b7bccd",
    "bayt_ayni": false
   },
   {
@@ -8056,7 +8056,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1439970,
+   "ofset": 1456780,
    "uzunluk": 39006,
    "yayin_sha256": "46537bf5f91d36bcffd1cbec9c06e51c3aa1690f76be329e82035c1a981dde8b",
    "bayt_ayni": false
@@ -8070,9 +8070,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1478976,
-   "uzunluk": 8236,
-   "yayin_sha256": "321ce6dc8c928b27cb72de11988305c8013ca092e606b8730600336c6725ba5f",
+   "ofset": 1495786,
+   "uzunluk": 9538,
+   "yayin_sha256": "03295a5bc10b2a7c9287535718f220ba12a79861dffc8e26f501a330e16bd0da",
    "bayt_ayni": false
   },
   {
@@ -8084,7 +8084,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1487212,
+   "ofset": 1505324,
    "uzunluk": 42174,
    "yayin_sha256": "9580ef468b1aa7d777e79ffdcb05d6a690d74191c307f6ddb991d663e67d72df",
    "bayt_ayni": false
@@ -8098,9 +8098,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1529386,
-   "uzunluk": 7594,
-   "yayin_sha256": "bac401691c14a2cc79374fdb5d1b2fc95e92c3177080bfa5c4fcc63981cdecba",
+   "ofset": 1547498,
+   "uzunluk": 9710,
+   "yayin_sha256": "d4773bb7575021d665523a5cff6440479f9eab48492e925c6b49bc4e328973cc",
    "bayt_ayni": false
   },
   {
@@ -8112,7 +8112,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1536980,
+   "ofset": 1557208,
    "uzunluk": 36944,
    "yayin_sha256": "2f9d749cec7003093362c91db3a5819e77b00e93a4cdb56968a13e2862e8c08c",
    "bayt_ayni": false
@@ -8126,9 +8126,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1573924,
-   "uzunluk": 6568,
-   "yayin_sha256": "d7c4eca61ea7e8fa677417fbba40ccd0f63e6ed3a98d677654a88922d216933c",
+   "ofset": 1594152,
+   "uzunluk": 7078,
+   "yayin_sha256": "3c2feaedfade804674f275855bb869ba81672cb15d2be7ddb853ee7f28927e9b",
    "bayt_ayni": false
   },
   {
@@ -8140,7 +8140,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1580492,
+   "ofset": 1601230,
    "uzunluk": 37810,
    "yayin_sha256": "94e44a8d3f1c0771646b3ea940ac5d3c598a426161b0661b2ae17cbe03d3c5a4",
    "bayt_ayni": false
@@ -8154,9 +8154,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1618302,
-   "uzunluk": 7348,
-   "yayin_sha256": "76bc8a05603622c3d795993d452dd529dba910d5382a0b1cfcc41d2b41604bf3",
+   "ofset": 1639040,
+   "uzunluk": 7650,
+   "yayin_sha256": "5f270d4b4be46eb8faae45cb456fdd9ba54b68f3625237bfb11f7bb97e74e3f0",
    "bayt_ayni": false
   },
   {
@@ -8168,7 +8168,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1625650,
+   "ofset": 1646690,
    "uzunluk": 40574,
    "yayin_sha256": "5ee3e859fb66d7ab2b91dedbe6db702eb6a4baec1b2837b385f6250ec0135c6f",
    "bayt_ayni": false
@@ -8182,9 +8182,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1666224,
-   "uzunluk": 6322,
-   "yayin_sha256": "eaa3a1d8b9eef4b3e6a49c550d066624f57030bf4e9d9811ad7c9ec57f995457",
+   "ofset": 1687264,
+   "uzunluk": 6248,
+   "yayin_sha256": "d9bba520f3b6cdb8ce471295cac70fb836d4e0f38089807d449567249a42c5a2",
    "bayt_ayni": false
   },
   {
@@ -8196,7 +8196,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1672546,
+   "ofset": 1693512,
    "uzunluk": 37848,
    "yayin_sha256": "5246a5500fcc8a7f4d9f40ea49cffbf64a9baad7414bf070e2b55983df11bb0d",
    "bayt_ayni": false
@@ -8210,9 +8210,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1710394,
-   "uzunluk": 7198,
-   "yayin_sha256": "43d4e34e950539c13acbf7002740d91a634e950fcbfa891a3552a9b0303200e8",
+   "ofset": 1731360,
+   "uzunluk": 7062,
+   "yayin_sha256": "79e671d651f03c734bc67f458ff00796b5c37e721eb7cf5c5c8b6bc58769eb8b",
    "bayt_ayni": false
   },
   {
@@ -8224,7 +8224,7 @@
     512
    ],
    "paket": "yaratik3",
-   "ofset": 1717592,
+   "ofset": 1738422,
    "uzunluk": 65888,
    "yayin_sha256": "52ee3bc9b45f275d45c6e9d9cc70473c81aa717e26de7343994c4af79153804a",
    "bayt_ayni": false
@@ -8238,9 +8238,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1783480,
-   "uzunluk": 6304,
-   "yayin_sha256": "7d661fda876d4abf268d75a21c84164736b2572be25388abde788ebb716847f6",
+   "ofset": 1804310,
+   "uzunluk": 6862,
+   "yayin_sha256": "dd0afdbd7abb07d5d36c9c11037cd5009ac77427173f9fbbe2c458242002629e",
    "bayt_ayni": false
   },
   {
@@ -8252,7 +8252,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1789784,
+   "ofset": 1811172,
    "uzunluk": 42164,
    "yayin_sha256": "f774290c174504e068b9cd13325ecb3ddf68688b43d3dcd5242bc8b5516ddcfb",
    "bayt_ayni": false
@@ -8266,9 +8266,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1831948,
-   "uzunluk": 8888,
-   "yayin_sha256": "eba36d647e6ecee0b2c11efcce97bc838b79d6377f9f8843490a8f93669c2855",
+   "ofset": 1853336,
+   "uzunluk": 9072,
+   "yayin_sha256": "be46ba1749984c6a1097d8198b0f3c1b53a38cd5f8ffd6c73e11b40988637f47",
    "bayt_ayni": false
   },
   {
@@ -8280,7 +8280,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1840836,
+   "ofset": 1862408,
    "uzunluk": 40606,
    "yayin_sha256": "c672e52d6758d66f790429c2ad787960117ace09b8c8a9a38d14ff3b4e760941",
    "bayt_ayni": false
@@ -8294,9 +8294,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1881442,
-   "uzunluk": 6072,
-   "yayin_sha256": "5123701b14d3313ae9ad37af08345a45bbd06a06778d741adcf3d47e6f7b62cc",
+   "ofset": 1903014,
+   "uzunluk": 7800,
+   "yayin_sha256": "df434b4469c3f5428be9b689f0199fb885e38e15544eb6a98fe62e963a9c2fd3",
    "bayt_ayni": false
   },
   {
@@ -8308,7 +8308,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1887514,
+   "ofset": 1910814,
    "uzunluk": 48142,
    "yayin_sha256": "d7db3c231251b99098f1a772ce4f66bb50970982d36e0e529a9339fc32ba13cb",
    "bayt_ayni": false
@@ -8322,9 +8322,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1935656,
-   "uzunluk": 9786,
-   "yayin_sha256": "1115e3ea5abf294037d9795b4953cc42614660e1b0fa2f7917c63ebe740a6261",
+   "ofset": 1958956,
+   "uzunluk": 8396,
+   "yayin_sha256": "721180fc39bf2c027389a8d25c120839c357421a6af916e5a0a3b929919e03b4",
    "bayt_ayni": false
   },
   {
@@ -8336,7 +8336,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1945442,
+   "ofset": 1967352,
    "uzunluk": 42758,
    "yayin_sha256": "700e123e14162a743eab1689984c82ab7d5c5bd56a94f571f752f720f45ea442",
    "bayt_ayni": false
@@ -8350,9 +8350,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 1988200,
-   "uzunluk": 7552,
-   "yayin_sha256": "db4102eeebed06659943c3ef56046cb43cb7350862b74289814313dab9650452",
+   "ofset": 2010110,
+   "uzunluk": 7902,
+   "yayin_sha256": "50af2b0002313c7ae63a33871e7da7b0a6fac8817a48ca5ed090259217d77e86",
    "bayt_ayni": false
   },
   {
@@ -8364,7 +8364,7 @@
     384
    ],
    "paket": "yaratik3",
-   "ofset": 1995752,
+   "ofset": 2018012,
    "uzunluk": 41680,
    "yayin_sha256": "d59799fc6a4d4862db9f28928d18e888ba44d95ed6a24b7bc9d90e4fb6252ef2",
    "bayt_ayni": false
@@ -8378,9 +8378,9 @@
     128
    ],
    "paket": "yaratik3",
-   "ofset": 2037432,
-   "uzunluk": 7892,
-   "yayin_sha256": "3a88f5e680c64cb8eefbcd7ffb5a89dedecf8182c43b3f9fe63a749ebfe6564f",
+   "ofset": 2059692,
+   "uzunluk": 8906,
+   "yayin_sha256": "ee5b21a55864b7d3b79a8d2a3fa98c30cc98e97d3503eb063600894538be2f5c",
    "bayt_ayni": false
   },
   {
@@ -8407,8 +8407,8 @@
    ],
    "paket": "yaratik4",
    "ofset": 29476,
-   "uzunluk": 6024,
-   "yayin_sha256": "0946395401d2d2859b4e32ea2efbaaa63c5beb172f3f1c07b5f4763c4d13cb48",
+   "uzunluk": 6950,
+   "yayin_sha256": "3d476f42817790ecfd2d5d5ec0b0d582a4bc78cf12928dbbc7ab31faad5814e4",
    "bayt_ayni": false
   },
   {
@@ -8420,7 +8420,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 35500,
+   "ofset": 36426,
    "uzunluk": 81226,
    "yayin_sha256": "1343c8652e03c3289fe42c72da695e2fa5b238ccc59fed97f28af8e12b5c3f04",
    "bayt_ayni": false
@@ -8434,9 +8434,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 116726,
-   "uzunluk": 9740,
-   "yayin_sha256": "01009b38ed3bf74f8f96b5bafe130bdae1a773f24f2da335617c464471e35d19",
+   "ofset": 117652,
+   "uzunluk": 10534,
+   "yayin_sha256": "0752e85fc3ce32d904e188a9f01a35e3222c85900d58da35f8fbefb004dd15cd",
    "bayt_ayni": false
   },
   {
@@ -8448,7 +8448,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 126466,
+   "ofset": 128186,
    "uzunluk": 93040,
    "yayin_sha256": "5e3471a200aed1f0040cbfee42aa8727f284f473be034881ed01d68d92fdc3d4",
    "bayt_ayni": false
@@ -8462,9 +8462,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 219506,
-   "uzunluk": 10886,
-   "yayin_sha256": "5ecb89cce12ad46934abe331a427c816bebaf9e1e49ecdf94d51ce6940746c63",
+   "ofset": 221226,
+   "uzunluk": 12638,
+   "yayin_sha256": "ab5953d27438b0ea9d5b727227c3e3497c709907e939d64b6fae3a2db86bc490",
    "bayt_ayni": false
   },
   {
@@ -8476,7 +8476,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 230392,
+   "ofset": 233864,
    "uzunluk": 74574,
    "yayin_sha256": "d9894968a5b40f78a8bef62c535855dc0c68f255cb2c372221a1f2cc28a07431",
    "bayt_ayni": false
@@ -8490,9 +8490,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 304966,
-   "uzunluk": 10268,
-   "yayin_sha256": "44a33320f7e573b83d78686d0ea7d8b598e836e74d2d32174ca7ce640281d2f5",
+   "ofset": 308438,
+   "uzunluk": 11358,
+   "yayin_sha256": "9294c892d358970d4bc9508263d2641c5166159852347f50f417072b1623b074",
    "bayt_ayni": false
   },
   {
@@ -8504,7 +8504,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 315234,
+   "ofset": 319796,
    "uzunluk": 78160,
    "yayin_sha256": "afdc2debf3775489ac2a6f258f7d0016ea8bbc58109a732762b59898dc7e9998",
    "bayt_ayni": false
@@ -8518,9 +8518,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 393394,
-   "uzunluk": 9132,
-   "yayin_sha256": "bce97f95cfdf248a2baeb29a39a0a35b50a0b02e0cf19d152a4ad14e60e080d0",
+   "ofset": 397956,
+   "uzunluk": 9420,
+   "yayin_sha256": "3848a76cc057853e043706cf76f5394b6d6160b632efd7055a3f5c4802411f20",
    "bayt_ayni": false
   },
   {
@@ -8532,7 +8532,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 402526,
+   "ofset": 407376,
    "uzunluk": 34558,
    "yayin_sha256": "d27bf806123b5a80373e754f2b1be76e06403f7e43d2291868d4c15808ed6f6d",
    "bayt_ayni": false
@@ -8546,9 +8546,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 437084,
-   "uzunluk": 8156,
-   "yayin_sha256": "9bc95cb67662b8521171f62aea5a71c4bb541323221deb5db5e592386f72d174",
+   "ofset": 441934,
+   "uzunluk": 8910,
+   "yayin_sha256": "e2d881acbbc7a0e6aa84a0992318e98fed74d0be7faf2226ac9366b7874a4687",
    "bayt_ayni": false
   },
   {
@@ -8560,7 +8560,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 445240,
+   "ofset": 450844,
    "uzunluk": 58210,
    "yayin_sha256": "aaf6bf6ccb2ff40da3ae8b7432254ad39b3cef312fc5e4cf122c987942a10873",
    "bayt_ayni": false
@@ -8574,9 +8574,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 503450,
-   "uzunluk": 9752,
-   "yayin_sha256": "a946e117d1016954704929643fa5ba8c2717070a5ebb7575f4585855cf408e5a",
+   "ofset": 509054,
+   "uzunluk": 10268,
+   "yayin_sha256": "e5b3d0920d5ad436d51ee516877deddf10644cec47ceba8407c4656502613d0a",
    "bayt_ayni": false
   },
   {
@@ -8588,7 +8588,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 513202,
+   "ofset": 519322,
    "uzunluk": 29614,
    "yayin_sha256": "6a5f73143fdc459beacc4522cc7a066912ecf6a02dc7f68d30fd000183d532ff",
    "bayt_ayni": false
@@ -8602,9 +8602,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 542816,
-   "uzunluk": 5592,
-   "yayin_sha256": "cce6da2e072274564106f089c9a210ae0da983fecab277f5790a4c5b4cd092fa",
+   "ofset": 548936,
+   "uzunluk": 5816,
+   "yayin_sha256": "f2ae443b9c67cd3e02c491c3562955e9f9e07e3c9c749b00080f229c5aac5767",
    "bayt_ayni": false
   },
   {
@@ -8616,7 +8616,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 548408,
+   "ofset": 554752,
    "uzunluk": 60500,
    "yayin_sha256": "38ac220f1e474611e03373b036bf90713987f120a57c975ce90cc38fc8ecf2be",
    "bayt_ayni": false
@@ -8630,9 +8630,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 608908,
-   "uzunluk": 7392,
-   "yayin_sha256": "6560d20bd599d9ff5880e4f21bd9f8cb798dc745daeb0a35cee4de27c337c81f",
+   "ofset": 615252,
+   "uzunluk": 7908,
+   "yayin_sha256": "e2fbd59a9857695f6db0d31a6b6ce55d325b53fc33af8d48e83b110a1cc7c203",
    "bayt_ayni": false
   },
   {
@@ -8644,7 +8644,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 616300,
+   "ofset": 623160,
    "uzunluk": 60686,
    "yayin_sha256": "da24c532a9f403b30e9a6abfab9981700a3b30ff4969c21a1ec085c9e7cbfb5e",
    "bayt_ayni": false
@@ -8658,9 +8658,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 676986,
-   "uzunluk": 9772,
-   "yayin_sha256": "2cfff0e7916b73b6f6228aae53a62f0332ad7e0a2dd1ebfcacd618a5d294216a",
+   "ofset": 683846,
+   "uzunluk": 10364,
+   "yayin_sha256": "cba2fddc46f821921ea40bf6c54da455e710a99ecd85df2d402ff715b2815f46",
    "bayt_ayni": false
   },
   {
@@ -8672,7 +8672,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 686758,
+   "ofset": 694210,
    "uzunluk": 44234,
    "yayin_sha256": "7a64b80cab7e5aaab456743910a7cdf7845d72e43930cb1e70a92456dac3e71a",
    "bayt_ayni": false
@@ -8686,9 +8686,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 730992,
-   "uzunluk": 7536,
-   "yayin_sha256": "5ae13b885b59bebdff318886fa44f2922de824d10d68a8398e2a764b54fc8fef",
+   "ofset": 738444,
+   "uzunluk": 6778,
+   "yayin_sha256": "fbbd2290ac0ba4fdfc758ee5dd44b9036b5b7b952167360a65ca631459c42125",
    "bayt_ayni": false
   },
   {
@@ -8700,7 +8700,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 738528,
+   "ofset": 745222,
    "uzunluk": 40114,
    "yayin_sha256": "6cfdea45360f30a46b9a276b6b23c24c78fd2df3c6aa8bd99d5dd8e38df4b934",
    "bayt_ayni": false
@@ -8714,9 +8714,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 778642,
-   "uzunluk": 8304,
-   "yayin_sha256": "a8a053e4025cca8bad5adb418237a16a9453a4b5574ef0dad4369f6e44b73ae9",
+   "ofset": 785336,
+   "uzunluk": 7182,
+   "yayin_sha256": "b6ea44066bd733c217b6f3fe4d2b55f6aa9f035b51f3809e773c62085ddac630",
    "bayt_ayni": false
   },
   {
@@ -8728,7 +8728,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 786946,
+   "ofset": 792518,
    "uzunluk": 35646,
    "yayin_sha256": "e0ebab7c38100e18e78d55ebe20fd7885f143a27f8609580c9c926952a404091",
    "bayt_ayni": false
@@ -8742,9 +8742,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 822592,
-   "uzunluk": 8046,
-   "yayin_sha256": "175582ee43b790946465d3797744334d80cddca3edea4676d2af26269ebebfcd",
+   "ofset": 828164,
+   "uzunluk": 7478,
+   "yayin_sha256": "b7e095eb8ad57d3fb4ded02d6b33b2db5ac2e88b9d6cae631d36aa8069d82da3",
    "bayt_ayni": false
   },
   {
@@ -8756,7 +8756,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 830638,
+   "ofset": 835642,
    "uzunluk": 39540,
    "yayin_sha256": "be11d379abf0229c0fa98af99e5f01446d887663075090bb0f6beda37fc16340",
    "bayt_ayni": false
@@ -8770,9 +8770,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 870178,
-   "uzunluk": 8494,
-   "yayin_sha256": "5a067e5b5de7c83fc642272285e469f9df8deb5efe46f0ff0499ea7a7616745a",
+   "ofset": 875182,
+   "uzunluk": 9158,
+   "yayin_sha256": "2950aa18141ef8e26e8faad1a45b1cf026520bc8c9718cad59621455076d9d64",
    "bayt_ayni": false
   },
   {
@@ -8784,7 +8784,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 878672,
+   "ofset": 884340,
    "uzunluk": 40364,
    "yayin_sha256": "67de20a3d6ece3ae62781ca8ccb2710460622613c8fae7ca7950c92d9c178dab",
    "bayt_ayni": false
@@ -8798,9 +8798,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 919036,
-   "uzunluk": 7666,
-   "yayin_sha256": "388f6c58bfc2ba51a764cbb403d762fe956f66fc2330a8edcb19de89ea388317",
+   "ofset": 924704,
+   "uzunluk": 7274,
+   "yayin_sha256": "6958d92b0e76188acf5781243db57a317a7fbadad7577601a60484ff35ba4506",
    "bayt_ayni": false
   },
   {
@@ -8812,7 +8812,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 926702,
+   "ofset": 931978,
    "uzunluk": 40848,
    "yayin_sha256": "f127292704caedb3fe3d81c3d5990bbed178eef345fd6ef80bbf355d84534ff6",
    "bayt_ayni": false
@@ -8826,9 +8826,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 967550,
-   "uzunluk": 7708,
-   "yayin_sha256": "ea7994861d281d4a8681ef4cbad750fe69d6558270e8b1c9f6a4d316ba50d5a0",
+   "ofset": 972826,
+   "uzunluk": 8340,
+   "yayin_sha256": "7da5f70107efec0c31fd20d12981589441c80ea813f2dca3afeaf20a0c982667",
    "bayt_ayni": false
   },
   {
@@ -8840,7 +8840,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 975258,
+   "ofset": 981166,
    "uzunluk": 45392,
    "yayin_sha256": "33cca210c052b2a2d79394c6e6db6bf1bcf4d467629c5fabeaa3e71770b543c3",
    "bayt_ayni": false
@@ -8854,9 +8854,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1020650,
-   "uzunluk": 8796,
-   "yayin_sha256": "96f72e6482e951ef902aa1973fccd39f9e8d9090da3558f3b6c958dbd91cb6d8",
+   "ofset": 1026558,
+   "uzunluk": 9408,
+   "yayin_sha256": "0a761870fdd86adfe418670a6234eac1d21d9ebae17641d9915cb7314e638c7a",
    "bayt_ayni": false
   },
   {
@@ -8868,7 +8868,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 1029446,
+   "ofset": 1035966,
    "uzunluk": 56146,
    "yayin_sha256": "66f873e35dcdadf2438e99eb868214937b06de97053b5f3cec769abd7c1f6067",
    "bayt_ayni": false
@@ -8882,9 +8882,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1085592,
-   "uzunluk": 8400,
-   "yayin_sha256": "e40e281135bd9c64f0edfcd2fda59b1f0218b544eeb50af603a6484474de12a9",
+   "ofset": 1092112,
+   "uzunluk": 9158,
+   "yayin_sha256": "37a6748aa9300123d2e87be25652b404eecf301c6030e16043f3e70582eee882",
    "bayt_ayni": false
   },
   {
@@ -8896,7 +8896,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1093992,
+   "ofset": 1101270,
    "uzunluk": 31704,
    "yayin_sha256": "d0afdaa6b66829223aab4957e46bc455fe56b5005b7a8564f972a8eee8f19738",
    "bayt_ayni": false
@@ -8910,9 +8910,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1125696,
-   "uzunluk": 8222,
-   "yayin_sha256": "a1bfeab0e7d42d456f2345603ba44d704323161c7a96a30c07181cf70cc8caf5",
+   "ofset": 1132974,
+   "uzunluk": 5542,
+   "yayin_sha256": "f75aff8a9cec9517ada8a0e3e2c8a3756f444f147ae7dff5b7bcf4982eaeab5e",
    "bayt_ayni": false
   },
   {
@@ -8924,7 +8924,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1133918,
+   "ofset": 1138516,
    "uzunluk": 51062,
    "yayin_sha256": "6a624643d4621c6abcd386e92d5474dbc7c96094a1b3dcb3a2c35054a879e502",
    "bayt_ayni": false
@@ -8938,9 +8938,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1184980,
-   "uzunluk": 7612,
-   "yayin_sha256": "a4fa675b5a0a13668a45eed8412a90ef4cc072f4497a111cf058a91bc9a1c116",
+   "ofset": 1189578,
+   "uzunluk": 7052,
+   "yayin_sha256": "68d223ed55f99df6ddac63831a44e6608bc6cf7bf0d2ab19df1f9d463ea35a30",
    "bayt_ayni": false
   },
   {
@@ -8952,7 +8952,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1192592,
+   "ofset": 1196630,
    "uzunluk": 41014,
    "yayin_sha256": "5ae63c63500f5a20d9760cec9918aae067ceee62feee2d164f56aa0dfad41e5d",
    "bayt_ayni": false
@@ -8966,9 +8966,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1233606,
-   "uzunluk": 9698,
-   "yayin_sha256": "1fbca98862570e1eeab2d919982b66e56e04720079cabc477e25668883257db2",
+   "ofset": 1237644,
+   "uzunluk": 9934,
+   "yayin_sha256": "454e99e4ee3bd98ba91fc9b22e8c47f5c91e265ddc2d2cc0a0f4d1b294f79737",
    "bayt_ayni": false
   },
   {
@@ -8980,7 +8980,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 1243304,
+   "ofset": 1247578,
    "uzunluk": 84172,
    "yayin_sha256": "16a31dc8ad15951104576fcf8004276dbc9cc43ff8b04fb6b4f4c6bb22e3f3d3",
    "bayt_ayni": false
@@ -8994,9 +8994,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1327476,
-   "uzunluk": 9206,
-   "yayin_sha256": "84fce47b8a22ad21c207c84c6508668dfc091404e618daf41af439c52a227e9e",
+   "ofset": 1331750,
+   "uzunluk": 9894,
+   "yayin_sha256": "9755e85f7fa73b2371529c5dca6a8ca78a3277db37385b1183a86eed44588af5",
    "bayt_ayni": false
   },
   {
@@ -9008,7 +9008,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1336682,
+   "ofset": 1341644,
    "uzunluk": 42816,
    "yayin_sha256": "1b6a7a34fb9815b82b02bf94dcf31a30d4fe1482dae344600e1732878679cb95",
    "bayt_ayni": false
@@ -9022,9 +9022,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1379498,
-   "uzunluk": 6612,
-   "yayin_sha256": "7ebfe943245fd619da1dcba51dcde2ccc20aa613a0e437b86cc1d651621241b8",
+   "ofset": 1384460,
+   "uzunluk": 5146,
+   "yayin_sha256": "860889b327274aae8f52c6461ffc906edec9515842c14e5ed9049d868ffada20",
    "bayt_ayni": false
   },
   {
@@ -9036,7 +9036,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1386110,
+   "ofset": 1389606,
    "uzunluk": 38114,
    "yayin_sha256": "59c7a154b39dc1c41bd255396a7854dab86307228c6e138a360f57122a6e76fb",
    "bayt_ayni": false
@@ -9050,9 +9050,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1424224,
-   "uzunluk": 8836,
-   "yayin_sha256": "2d8953fe1dde6e9a067d814a75a42ef2f3ea77aa1f564f88bde6ff99555aa8a7",
+   "ofset": 1427720,
+   "uzunluk": 5866,
+   "yayin_sha256": "84e93855c4f5dae4429f9b4dd37865c3e03ac36d637d666820a94c594899c719",
    "bayt_ayni": false
   },
   {
@@ -9064,7 +9064,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 1433060,
+   "ofset": 1433586,
    "uzunluk": 64730,
    "yayin_sha256": "dfa858766576fd59fb86ef78fc344dbff8a905d1a8819455b1edf5a2f8ba2c58",
    "bayt_ayni": false
@@ -9078,9 +9078,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1497790,
-   "uzunluk": 8104,
-   "yayin_sha256": "838d7d19fb6745cc37f2b65c1f4dbb82b7dfbeb4663b67f2c2e1da02f71d392e",
+   "ofset": 1498316,
+   "uzunluk": 8866,
+   "yayin_sha256": "230cde4d8e4a54ce78bf21ccb7b17991e768f1d1c132c6c6d670de58ed53d919",
    "bayt_ayni": false
   },
   {
@@ -9092,7 +9092,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 1505894,
+   "ofset": 1507182,
    "uzunluk": 69696,
    "yayin_sha256": "2490555a1daa6c7b901e02b30720f05c62d0fca4e005d54bf1f68cc2305bad60",
    "bayt_ayni": false
@@ -9106,9 +9106,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1575590,
-   "uzunluk": 8698,
-   "yayin_sha256": "e3ef315797344605806177f798529720ccd69fe029247190959551af80d5b396",
+   "ofset": 1576878,
+   "uzunluk": 10428,
+   "yayin_sha256": "16eb66a42b53f4fa894ae15505965773332463db06e95f0a58174dff956c8241",
    "bayt_ayni": false
   },
   {
@@ -9120,7 +9120,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1584288,
+   "ofset": 1587306,
    "uzunluk": 48474,
    "yayin_sha256": "4b4663f294134ca222df87cdc5c3e763ae60d56fa6899c0c5f8e7b4ff2b00547",
    "bayt_ayni": false
@@ -9134,9 +9134,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1632762,
-   "uzunluk": 7894,
-   "yayin_sha256": "2dcd09543da37cbc247ef788b83fe040e91708352522b363bd23f90251ae49ab",
+   "ofset": 1635780,
+   "uzunluk": 6696,
+   "yayin_sha256": "babd247119a7b180145893eb4d29d517523cf6244aa4430088ce075eea18c016",
    "bayt_ayni": false
   },
   {
@@ -9148,7 +9148,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 1640656,
+   "ofset": 1642476,
    "uzunluk": 91980,
    "yayin_sha256": "09b2cc7d0ef7361e8f559dd6a13a8444ae9671abc416d07128635690367adde8",
    "bayt_ayni": false
@@ -9162,9 +9162,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1732636,
-   "uzunluk": 10970,
-   "yayin_sha256": "02fed02b9ba9b1d245f04dd37fc735eb7fe28aa9d422456ab3ba2393ac941c39",
+   "ofset": 1734456,
+   "uzunluk": 11446,
+   "yayin_sha256": "769ee8345b729e175255b6116a2cf7504349c5c780f3f8f0fa0203c0b6f1d762",
    "bayt_ayni": false
   },
   {
@@ -9176,7 +9176,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1743606,
+   "ofset": 1745902,
    "uzunluk": 57694,
    "yayin_sha256": "e86398c923573ec75d54926bbf4b4e0d3cf70f9af4ec7ee70dfe1b60cdc486e3",
    "bayt_ayni": false
@@ -9190,9 +9190,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1801300,
-   "uzunluk": 10580,
-   "yayin_sha256": "b6b5d8ee20760edd67308fec3c07be4c3d9a8b863587e52051ccf0c8b6bfb9a8",
+   "ofset": 1803596,
+   "uzunluk": 10282,
+   "yayin_sha256": "faf73dacfebca025ec0b8275c96e0d50979edd86327d31955f01e9a8941c3443",
    "bayt_ayni": false
   },
   {
@@ -9204,7 +9204,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1811880,
+   "ofset": 1813878,
    "uzunluk": 44158,
    "yayin_sha256": "dbaf83ce911f7a37793d66adc992be1d92f21705467be6179a111d00ff9c61c9",
    "bayt_ayni": false
@@ -9218,9 +9218,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1856038,
-   "uzunluk": 7678,
-   "yayin_sha256": "5885ea3aca61a753c524b6b20d42fcf5ed039cac63db3433635c0a70995fa900",
+   "ofset": 1858036,
+   "uzunluk": 7730,
+   "yayin_sha256": "f277de95ae342cab5647beaa951938ac62c0c89763c0a75d4f00fbc4100b2e8a",
    "bayt_ayni": false
   },
   {
@@ -9232,7 +9232,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1863716,
+   "ofset": 1865766,
    "uzunluk": 44860,
    "yayin_sha256": "3b55ddd730cb6b9cac00154659d0855d7ffeedc2841aa3be659ac7cec9de63b7",
    "bayt_ayni": false
@@ -9246,9 +9246,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1908576,
-   "uzunluk": 6322,
-   "yayin_sha256": "e19570d8f0f2bba460cdc696b9590e26a2152291e3c2531f213ae89ba881ace5",
+   "ofset": 1910626,
+   "uzunluk": 6660,
+   "yayin_sha256": "22560dfe64c72aed61b5ea509e460b2ce5141bea36105adcc8ce3535096b49cc",
    "bayt_ayni": false
   },
   {
@@ -9260,7 +9260,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 1914898,
+   "ofset": 1917286,
    "uzunluk": 37114,
    "yayin_sha256": "1f3f2f9381186b6a476883083263d0534f03df8086e6edd8632f8c817728ef30",
    "bayt_ayni": false
@@ -9274,9 +9274,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 1952012,
-   "uzunluk": 7796,
-   "yayin_sha256": "a058e7dd29d34605f8da8512b47256eed4b4ab632141b5beb6093aaf139a348e",
+   "ofset": 1954400,
+   "uzunluk": 6766,
+   "yayin_sha256": "aa7708b1c9e7d15a80e2e3fae19f72664aa4e296408794bfa815202696c3d3f2",
    "bayt_ayni": false
   },
   {
@@ -9288,7 +9288,7 @@
     512
    ],
    "paket": "yaratik4",
-   "ofset": 1959808,
+   "ofset": 1961166,
    "uzunluk": 75766,
    "yayin_sha256": "aabcda79d8e6b7e5077964a0c905975b604e2c94ef3921dbca2b3f0d8e426ea3",
    "bayt_ayni": false
@@ -9302,9 +9302,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2035574,
-   "uzunluk": 8560,
-   "yayin_sha256": "7924e6d5f38c31d36b94d36d8a27d837b73142d7fa6a7533415a2593c72f142c",
+   "ofset": 2036932,
+   "uzunluk": 10276,
+   "yayin_sha256": "2338d543271d9428f8717044a2fa9a196569ce167f73b5b47e795304830015e1",
    "bayt_ayni": false
   },
   {
@@ -9316,7 +9316,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2044134,
+   "ofset": 2047208,
    "uzunluk": 44052,
    "yayin_sha256": "3ecf657b824749126100c0110ae05b5ff4310ec02448837bbfe86924c5ca35fd",
    "bayt_ayni": false
@@ -9330,9 +9330,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2088186,
-   "uzunluk": 7344,
-   "yayin_sha256": "597a3e9dcf8d78e1a73466cb1717732104d9e55463a8474cc2b42a9fbbc110c1",
+   "ofset": 2091260,
+   "uzunluk": 7256,
+   "yayin_sha256": "c78213bac5e2d6ef72c90dc3f0ab820be733e565443a8d6cbfad5c6a809134cd",
    "bayt_ayni": false
   },
   {
@@ -9344,7 +9344,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2095530,
+   "ofset": 2098516,
    "uzunluk": 35930,
    "yayin_sha256": "d002135ee9f853056114346d84ec14e59b6747efc0d8c2486115d75849ed41f9",
    "bayt_ayni": false
@@ -9358,9 +9358,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2131460,
-   "uzunluk": 7156,
-   "yayin_sha256": "9a4172c73abb8d9a5d42c2bc6b4a3ea837ab153926f005192100913015d05028",
+   "ofset": 2134446,
+   "uzunluk": 4986,
+   "yayin_sha256": "93db4434a519d922fcb4fd3134887e6171dead6cbe72e42040a5f3cd2c00299c",
    "bayt_ayni": false
   },
   {
@@ -9372,7 +9372,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2138616,
+   "ofset": 2139432,
    "uzunluk": 56212,
    "yayin_sha256": "f225be1aa8999f117fd7f79fa281c858aa91d4e825767a51df20fc37746e947e",
    "bayt_ayni": false
@@ -9386,9 +9386,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2194828,
-   "uzunluk": 9670,
-   "yayin_sha256": "93965a3397b58c3c81ac12e331ecd33cdbc541c6a0910ef4a03f163e1345ac9f",
+   "ofset": 2195644,
+   "uzunluk": 9278,
+   "yayin_sha256": "d166d2ddc698f75b7661213b5935ededaff401d243b2c6f8c8785c2886b94adf",
    "bayt_ayni": false
   },
   {
@@ -9400,7 +9400,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2204498,
+   "ofset": 2204922,
    "uzunluk": 33800,
    "yayin_sha256": "53e490db40813450d2187fdfef8bf48a7a827dc87012c097129282e4b6301138",
    "bayt_ayni": false
@@ -9414,9 +9414,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2238298,
-   "uzunluk": 6260,
-   "yayin_sha256": "06d53989012580096c78a53f01bca57d90bf9276e78c867d0e9c9df2bd614972",
+   "ofset": 2238722,
+   "uzunluk": 5832,
+   "yayin_sha256": "405160d0acc7ac7b995e59023ca1d9cfb514d63984ba82cb032c769df937c5e6",
    "bayt_ayni": false
   },
   {
@@ -9428,7 +9428,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2244558,
+   "ofset": 2244554,
    "uzunluk": 53332,
    "yayin_sha256": "deaad17d2fa77bbb11b357e78f63133a95d43af3d1256f360d4b7bd0921f440f",
    "bayt_ayni": false
@@ -9442,9 +9442,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2297890,
-   "uzunluk": 8458,
-   "yayin_sha256": "9f0196d0bb23fc7f966b5b9a9d9415b6aba407e02d12262d53eeff3357c70a01",
+   "ofset": 2297886,
+   "uzunluk": 7856,
+   "yayin_sha256": "023c70cb16004ad9b2636bdbc75b61bd0f14f2608357f04f953572489e9c3eee",
    "bayt_ayni": false
   },
   {
@@ -9456,7 +9456,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2306348,
+   "ofset": 2305742,
    "uzunluk": 49238,
    "yayin_sha256": "95267311fbee85fd912e5ce1c6c20ae0d0cd4485da2c55cb36a882dc67b73fd5",
    "bayt_ayni": false
@@ -9470,9 +9470,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2355586,
-   "uzunluk": 7472,
-   "yayin_sha256": "32d1a44c2736137ed414f001336e0d12339990383a4a44ff6f5b4233ab1540e2",
+   "ofset": 2354980,
+   "uzunluk": 8398,
+   "yayin_sha256": "bf2559ce7762e1708c496afb9e97c50801f009292d889e22b8e2db05ac0ce0a3",
    "bayt_ayni": false
   },
   {
@@ -9484,7 +9484,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2363058,
+   "ofset": 2363378,
    "uzunluk": 38412,
    "yayin_sha256": "fcf33c4ed41ea6aa5749dfd4558fa36e6185f2f696872d806000cb22e5ab004c",
    "bayt_ayni": false
@@ -9498,9 +9498,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2401470,
-   "uzunluk": 8862,
-   "yayin_sha256": "da2a0e7f46b7c5dbfeb87133ef19718a7ea7f14b6d30ae153852566d65ea1507",
+   "ofset": 2401790,
+   "uzunluk": 9154,
+   "yayin_sha256": "c99dea5f6b62bac6083c477baac70cebc61ece6b74bccb4c3c1cb087743bc990",
    "bayt_ayni": false
   },
   {
@@ -9512,7 +9512,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2410332,
+   "ofset": 2410944,
    "uzunluk": 47128,
    "yayin_sha256": "1f3ede8b830738ae758cd47d0bcf8312a631d8987af10496ccb121ea032f04cf",
    "bayt_ayni": false
@@ -9526,9 +9526,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2457460,
-   "uzunluk": 8570,
-   "yayin_sha256": "bd8d4ad6e2911ad6673c375cbadbbc7e7e047b244661c81d3e633a7427a88678",
+   "ofset": 2458072,
+   "uzunluk": 9732,
+   "yayin_sha256": "eb167e0ddb50205a59d39c2478f8d720f22e969ed683b9cbc81dd85d52a32346",
    "bayt_ayni": false
   },
   {
@@ -9540,7 +9540,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2466030,
+   "ofset": 2467804,
    "uzunluk": 39102,
    "yayin_sha256": "e44f8685c013b402bfce8c12f0f1452d2c6c52716ea7a4d92e2f16ccad2008d6",
    "bayt_ayni": false
@@ -9554,9 +9554,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2505132,
-   "uzunluk": 7716,
-   "yayin_sha256": "6f7a8189939c37e3e4a607fecca074732ac4e1140e4feaab02df64c6cd9bfd47",
+   "ofset": 2506906,
+   "uzunluk": 8456,
+   "yayin_sha256": "85d9699461a69c277d7d89724713df21f8f7ec15e139ab878691d9da8143352d",
    "bayt_ayni": false
   },
   {
@@ -9568,7 +9568,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2512848,
+   "ofset": 2515362,
    "uzunluk": 43312,
    "yayin_sha256": "a9d0f7701495563eae4768ca106db56b99dafdf232f9706b566d34a1b31f91af",
    "bayt_ayni": false
@@ -9582,9 +9582,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2556160,
-   "uzunluk": 7636,
-   "yayin_sha256": "2ee27c8dee91145502eccd713046db1cecdba61ee0c8cca7ff67cc6cfb961549",
+   "ofset": 2558674,
+   "uzunluk": 8610,
+   "yayin_sha256": "10b3f170880836d0d82b71286d6645962711a1a9c04d75e27fc639083a736b40",
    "bayt_ayni": false
   },
   {
@@ -9596,7 +9596,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2563796,
+   "ofset": 2567284,
    "uzunluk": 51338,
    "yayin_sha256": "c01b5b9cac9ac3cc651cb7804eee4935bc4b72ec31b3fae8a1e06b66c72df7f3",
    "bayt_ayni": false
@@ -9610,9 +9610,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2615134,
-   "uzunluk": 8218,
-   "yayin_sha256": "963f4dad2dc75a8aa067d1eb0efd5ce60f8d9c245157116e0c849df81e70e7f0",
+   "ofset": 2618622,
+   "uzunluk": 8334,
+   "yayin_sha256": "9d526e80ea542bacab5c5d6ad6017dcaa36bb82708aeb485d7e1ee5b7b498ab6",
    "bayt_ayni": false
   },
   {
@@ -9624,7 +9624,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2623352,
+   "ofset": 2626956,
    "uzunluk": 42724,
    "yayin_sha256": "2b5be5f39d7792b37e3910faff555b43badbcbbc9e4a5d75fd854e79c3c7f5ea",
    "bayt_ayni": false
@@ -9638,9 +9638,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2666076,
-   "uzunluk": 7876,
-   "yayin_sha256": "6e424ac69cd9fdecc3a3cbe89036d7e7a43983dea7c6e1d057c746c3f76e09f8",
+   "ofset": 2669680,
+   "uzunluk": 7510,
+   "yayin_sha256": "79f35cf1be60253cae9894377a3585093161856b8c72a27bf34a76fe1577df41",
    "bayt_ayni": false
   },
   {
@@ -9652,7 +9652,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2673952,
+   "ofset": 2677190,
    "uzunluk": 37772,
    "yayin_sha256": "d58381628f63d03df00db02c5af9dcbda0c34bc96646b34cc3a460f17f03187e",
    "bayt_ayni": false
@@ -9666,9 +9666,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2711724,
-   "uzunluk": 7516,
-   "yayin_sha256": "7b305bf73417e9f5e83d7ca1d59e24c205e609bacce718fbd785cbcf5ed79aad",
+   "ofset": 2714962,
+   "uzunluk": 5262,
+   "yayin_sha256": "3d21db5927881b961c69f74e853c476b9237911766f4fd6e4db5738d3ad4c31b",
    "bayt_ayni": false
   },
   {
@@ -9680,7 +9680,7 @@
     384
    ],
    "paket": "yaratik4",
-   "ofset": 2719240,
+   "ofset": 2720224,
    "uzunluk": 45058,
    "yayin_sha256": "1b87c3bebc0ccd94484b1b388a108a494804ff62b49fec723fc1c1c895e48633",
    "bayt_ayni": false
@@ -9694,9 +9694,9 @@
     128
    ],
    "paket": "yaratik4",
-   "ofset": 2764298,
-   "uzunluk": 8056,
-   "yayin_sha256": "fff8d291d91aa831e4f462ac848603291baaa9e3dcf48177028e9fa059df9144",
+   "ofset": 2765282,
+   "uzunluk": 4872,
+   "yayin_sha256": "6610eb64a3df4b145f205062bbf42b3cab8ee432af0bf148c1a9d1d2b6eb366c",
    "bayt_ayni": false
   },
   {

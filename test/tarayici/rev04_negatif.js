@@ -22,7 +22,7 @@ const DOSYA = D.u.split('?')[0]; const asil = fs.readFileSync(path.join(OYUN, DO
     await p.waitForFunction(() => !!window.DD_R4, null, { timeout: 30000 });
     const s = await p.evaluate(async ([pk, k]) => { const ok = await window.DD_R4.yukle(pk); return { ok, url: window.DD_R4.url(k), var: window.DD_R4.var(k), durum: window.DD_R4.durum(), sinif: document.documentElement.className }; }, [PAKET, ANAHTAR]);
     // oyun yine açılıyor mu: başlık ekranından ilerle
-    const acildi = await p.waitForSelector('.ld-go', { timeout: 90000 }).then(() => true).catch(() => false);
+    const acildi = await p.waitForSelector('.ld-go, .sv-go', { timeout: 30000 }).then(() => true).catch(() => false);
     s.sayfaHatasi = err; s.acildi = acildi; ayrinti[ad] = s; R[ad] = !!bekle(s) && !err.length && acildi; await ctx.close();
   };
   const geriBekle = neden => s => s.ok === false && s.url === '' && s.durum.geri === true && !s.durum.hazir.length && !/\br4\b/.test(s.sinif) && s.durum.hatalar.some(h => neden.test(h));
