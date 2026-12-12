@@ -1,0 +1,130 @@
+### -H Range: bytes=0-99 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 206 Partial Content
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Range: bytes 0-99/354107
+Content-Length: 100
+### -H Range: bytes=-100 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 206 Partial Content
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Range: bytes 354007-354106/354107
+Content-Length: 100
+### -H Range: bytes=354000- http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 206 Partial Content
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Range: bytes 354000-354106/354107
+Content-Length: 107
+### -H Range: bytes=354107- http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 416 Range Not Satisfiable
+Content-Range: bytes */354107
+X-Content-Type-Options: nosniff
+### -H Range: bytes=500000-600000 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 416 Range Not Satisfiable
+Content-Range: bytes */354107
+X-Content-Type-Options: nosniff
+### -H Range: bytes=5-2 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 416 Range Not Satisfiable
+Content-Range: bytes */354107
+X-Content-Type-Options: nosniff
+### -H Range: bytes=0-999999999 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 206 Partial Content
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Range: bytes 0-354106/354107
+Content-Length: 354107
+### -H Range: bytes=-0 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 416 Range Not Satisfiable
+Content-Range: bytes */354107
+X-Content-Type-Options: nosniff
+### -H Range: bytes=0-0,5-9 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 200 OK
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 354107
+### -H Range: bytes=- http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 200 OK
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 354107
+### -H Range: items=0-5 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 200 OK
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 354107
+### http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 200 OK
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 354107
+### -I -H Range: bytes=0-99 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 206 Partial Content
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Range: bytes 0-99/354107
+Content-Length: 100
+### -H Range: bytes=-999999 http://127.0.0.1:8911/audio/v51/amb/amb_ahir.m4a
+HTTP/1.1 206 Partial Content
+Content-Type: audio/mp4
+ETag: W/"7l8b-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Range: bytes 0-354106/354107
+Content-Length: 354107
+### -I http://127.0.0.1:8911/audio/intro.mp3
+HTTP/1.1 200 OK
+Content-Type: audio/mpeg
+ETag: W/"13s69-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 1856097
+### -I http://127.0.0.1:8911/audio/intro.ogg
+HTTP/1.1 200 OK
+Content-Type: audio/ogg
+ETag: W/"nuvw-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 1113116
+### -I http://127.0.0.1:8911/audio/intro.m4a
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Content-Length: 31
+X-Content-Type-Options: nosniff
+### -I http://127.0.0.1:8911/audio/v51/sfx.ogg
+HTTP/1.1 200 OK
+Content-Type: audio/ogg
+ETag: W/"ddh5-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 623993
+### -I http://127.0.0.1:8911/audio/v51/sfx.m4a
+HTTP/1.1 200 OK
+Content-Type: audio/mp4
+ETag: W/"fscg-mxklurio"
+X-Content-Type-Options: nosniff
+Accept-Ranges: bytes
+Content-Length: 736576
+### bayt dogrulama
+10-19 bayt esit
+-100 bayt esit
+be8833a2b9e38f8a2c14a1248d9ffb10e6cd98994a2fe55dc027e2996b028511  -
+be8833a2b9e38f8a2c14a1248d9ffb10e6cd98994a2fe55dc027e2996b028511  oyun-son/audio/v51/amb/amb_ahir.m4a

@@ -1,0 +1,5 @@
+KALDI NPC binası c_zirh ui-hub.js'te yok
+KALDI NPC binası c_taki ui-hub.js'te yok
+KALDI NPC binası c_sarf ui-hub.js'te yok
+KALDI NPC binası k_salon ui-hub.js'te yok
+1136 geçti, 4 kaldı

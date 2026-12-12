@@ -1,0 +1,225 @@
+{
+ "port": "8913",
+ "adim": {
+  "giris": false,
+  "olustur": true,
+  "olzgo": true,
+  "tkenter": true,
+  "hub": "sancak",
+  "gl": null
+ },
+ "hata": [],
+ "metrik": [
+  {
+   "etiket": "baslangic",
+   "t": 44,
+   "heap": 21344752,
+   "heapTotal": 21942272,
+   "nodes": 1145,
+   "listeners": 191,
+   "docs": 5,
+   "frames": 5,
+   "layoutObjects": 238,
+   "frame": 631,
+   "ri": {
+    "geometries": 19,
+    "textures": 17,
+    "programs": 16,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 16,
+    "tier": "high"
+   },
+   "dom": 410,
+   "canv": 2
+  },
+  {
+   "etiket": "pencere_dongu_3",
+   "t": 72,
+   "heap": 32494028,
+   "heapTotal": 33783808,
+   "nodes": 1042,
+   "listeners": 189,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 216,
+   "frame": 631,
+   "ri": {
+    "geometries": 21,
+    "textures": 24,
+    "programs": 17,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 16,
+    "tier": "high"
+   },
+   "dom": 408,
+   "canv": 2
+  },
+  {
+   "etiket": "pencere_sonu",
+   "t": 72,
+   "heap": 32493944,
+   "heapTotal": 33783808,
+   "nodes": 1014,
+   "listeners": 189,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 215,
+   "frame": 631,
+   "ri": {
+    "geometries": 21,
+    "textures": 24,
+    "programs": 17,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 16,
+    "tier": "high"
+   },
+   "dom": 408,
+   "canv": 2
+  },
+  {
+   "etiket": "savas_1",
+   "t": 137,
+   "heap": 36996288,
+   "heapTotal": 38531072,
+   "nodes": 1276,
+   "listeners": 204,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 216,
+   "frame": 1463,
+   "ri": {
+    "geometries": 25,
+    "textures": 40,
+    "programs": 21,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 24,
+    "tier": "high"
+   },
+   "dom": 503,
+   "canv": 2
+  },
+  {
+   "etiket": "savas_2",
+   "t": 201,
+   "heap": 37274264,
+   "heapTotal": 39317504,
+   "nodes": 1324,
+   "listeners": 204,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 216,
+   "frame": 2288,
+   "ri": {
+    "geometries": 25,
+    "textures": 40,
+    "programs": 21,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 24,
+    "tier": "high"
+   },
+   "dom": 503,
+   "canv": 2
+  },
+  {
+   "etiket": "savas_3",
+   "t": 250,
+   "heap": 36657760,
+   "heapTotal": 38268928,
+   "nodes": 1276,
+   "listeners": 204,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 216,
+   "frame": 2934,
+   "ri": {
+    "geometries": 25,
+    "textures": 40,
+    "programs": 21,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 24,
+    "tier": "high"
+   },
+   "dom": 503,
+   "canv": 2
+  },
+  {
+   "etiket": "savas_4",
+   "t": 315,
+   "heap": 36688776,
+   "heapTotal": 38793216,
+   "nodes": 1241,
+   "listeners": 204,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 215,
+   "frame": 3746,
+   "ri": {
+    "geometries": 25,
+    "textures": 40,
+    "programs": 21,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 24,
+    "tier": "high"
+   },
+   "dom": 503,
+   "canv": 2
+  },
+  {
+   "etiket": "savas_5",
+   "t": 381,
+   "heap": 36748636,
+   "heapTotal": 38531072,
+   "nodes": 1292,
+   "listeners": 204,
+   "docs": 4,
+   "frames": 4,
+   "layoutObjects": 215,
+   "frame": 4523,
+   "ri": {
+    "geometries": 25,
+    "textures": 40,
+    "programs": 21,
+    "particles": 0,
+    "textureMB": 0,
+    "calls": 24,
+    "tier": "high"
+   },
+   "dom": 504,
+   "canv": 2
+  }
+ ],
+ "notlar": [
+  {
+   "savas": 1,
+   "bas": "basladi",
+   "son": true
+  },
+  {
+   "savas": 2,
+   "bas": "basladi",
+   "son": true
+  },
+  {
+   "savas": 3,
+   "bas": "basladi",
+   "son": true
+  },
+  {
+   "savas": 4,
+   "bas": "basladi",
+   "son": true
+  },
+  {
+   "savas": 5,
+   "bas": "basladi",
+   "son": true
+  }
+ ]
+}
