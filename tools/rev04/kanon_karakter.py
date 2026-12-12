@@ -51,7 +51,9 @@ for x in d:
         kah.append({'k': 'kahraman:' + k, 'paket': 'kahraman', 'kaynak': goreli(x['turevler']['768']), 'sha256': x['turev_sha256']['768'],
                     'kirp': kirp, 'boyut': [512, 768], 'kalite': 88, 'hukum': x['hukum'], 'not': 'tam boy 512×768'})
         hx, ht = BAS[k]
-        t = max(0, ht - 22)
+        # baş payı: V15 portre yuvalarının CSS kadrajı (VS object-position Elentha %12–14 / Kragmir %26–30, Meydan scale 1.3) başı
+        # Elentha'da tuvalin ~%13'ünde, Kragmir'de ~%19'unda bekler → üstte saydam pay bırakılır (kırpım tuval dışına taşabilir)
+        t = ht - (70 if k.startswith('ocak') else 48)
         kah.append({'k': 'kahraman:bust.' + k, 'paket': 'kahraman', 'kaynak': goreli(x['turevler']['768']), 'sha256': x['turev_sha256']['768'],
                     'kirp': [hx - 138, t, hx + 138, t + 368], 'kalite': 88, 'hukum': x['hukum'], 'not': 'büst 276×368 (V15 portre yuvası)'})
     elif x['tur'] == 'yuz':

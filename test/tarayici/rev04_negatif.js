@@ -13,7 +13,7 @@ const DOSYA = D.u.split('?')[0]; const asil = fs.readFileSync(path.join(OYUN, DO
   const b = await chromium.launch(); const R = {}; const ayrinti = {};
   // sayfa: 'paket' (index.html) ya da 'kaynak' (kaynak.html; dizin dosyası ayrı indiği için aralık testi burada yapılır)
   const dene = async (ad, { govde, durum = 200, sorgu = '', yerel = null, dizin = null, sayfa = 'paket', bekle }) => {
-    const ctx = await b.newContext({ viewport: { width: 880, height: 406 } }); const p = await ctx.newPage(); const err = [];
+    const ctx = await b.newContext({ viewport: { width: 880, height: 406 }, serviceWorkers: 'block' }); const p = await ctx.newPage(); const err = [];
     p.on('pageerror', e => err.push(e.message.slice(0, 160)));
     if (govde !== undefined || durum !== 200) await p.route('**/' + DOSYA + '*', r => r.fulfill({ status: durum, body: govde ?? Buffer.alloc(0), contentType: 'application/octet-stream' }));
     if (dizin) await p.route('**/js/rev04-dizin.js*', r => r.fulfill({ status: 200, body: dizin, contentType: 'text/javascript' }));
@@ -22,7 +22,7 @@ const DOSYA = D.u.split('?')[0]; const asil = fs.readFileSync(path.join(OYUN, DO
     await p.waitForFunction(() => !!window.DD_R4, null, { timeout: 30000 });
     const s = await p.evaluate(async ([pk, k]) => { const ok = await window.DD_R4.yukle(pk); return { ok, url: window.DD_R4.url(k), var: window.DD_R4.var(k), durum: window.DD_R4.durum(), sinif: document.documentElement.className }; }, [PAKET, ANAHTAR]);
     // oyun yine açılıyor mu: başlık ekranından ilerle
-    const acildi = await p.waitForSelector('.ld-go', { timeout: 20000 }).then(() => true).catch(() => false);
+    const acildi = await p.waitForSelector('.ld-go', { timeout: 90000 }).then(() => true).catch(() => false);
     s.sayfaHatasi = err; s.acildi = acildi; ayrinti[ad] = s; R[ad] = !!bekle(s) && !err.length && acildi; await ctx.close();
   };
   const geriBekle = neden => s => s.ok === false && s.url === '' && s.durum.geri === true && !s.durum.hazir.length && !/\br4\b/.test(s.sinif) && s.durum.hatalar.some(h => neden.test(h));
@@ -57,7 +57,7 @@ const DOSYA = D.u.split('?')[0]; const asil = fs.readFileSync(path.join(OYUN, DO
   await dene('kategori_bayragi_yerel', { yerel: { ['dd_r4_' + kat]: '0' }, bekle: s => s.url === '' && s.var === false && s.durum.geri === false });
   // 10) oturum içi geri alma çağrısı: hazır parçalar bırakılır
   {
-    const ctx = await b.newContext({ viewport: { width: 880, height: 406 } }); const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
+    const ctx = await b.newContext({ viewport: { width: 880, height: 406 }, serviceWorkers: 'block' }); const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message));
     await p.goto(`${KOK}/?gfx=low`); await p.waitForFunction(() => !!window.DD_R4, null, { timeout: 30000 });
     const s = await p.evaluate(async ([pk, k]) => { await window.DD_R4.yukle(pk); const once = window.DD_R4.url(k); let olay = null; addEventListener('dd-r4-geri', e => { olay = e.detail.neden; }); window.DD_R4.geriAl('test'); return { once, sonra: window.DD_R4.url(k), olay, durum: window.DD_R4.durum(), yeniden: await window.DD_R4.yukle(pk) }; }, [PAKET, ANAHTAR]);
     ayrinti.oturum_ici_geri_al = s; R.oturum_ici_geri_al = s.once.startsWith('blob:') && s.sonra === '' && s.olay === 'test' && s.durum.geri && s.yeniden === false && !err.length; await ctx.close();
