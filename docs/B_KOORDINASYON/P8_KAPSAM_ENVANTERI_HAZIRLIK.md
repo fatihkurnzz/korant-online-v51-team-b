@@ -1,5 +1,10 @@
 # P8 ürün denetim kapsamı — hazırlık envanteri (08.12.2026)
 
+> **13.12.2026 — GÜNCEL YÜRÜRLÜK:** [Aktif durum ve görev sırası](AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) ve [P7–P10 güncel planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) rol ve güncel durum bakımından bu belgedeki önceki tarihli ifadelerin önündedir. Fable tek geliştirici; Opus ağır teknik + ayrı A/V/oynanış; Neon mekanik/ekonomi; Astra tüm görsel; genel GPT 6.2 koordinasyon ve ürün denetimini bizzat yürütür. Sonnet, Codex ve ayrı GPT aktif görev değil. Dört bağımsız aktör/beş alan raporu; önceki kayıt ve kanıtlar tarihsel korunur. P7/P8 başlamadı. Eşikler ve teknik sözleşmeler değişmez.
+
+> **Arşiv notu:** Aşağıdaki önceki tarihli durum ve atamalar tarihsel bağlamdır; güncel iş emri olarak kullanılmaz. Ekran ID'leri, ürün ve teknik sözleşmeler yalnız daha yeni kararla çelişmiyorsa korunur.
+
+
 > **09.12.2026 — Tek güncel denetim uygulama planı:** [Nihai bağımsız denetim ve teslim planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) dört danışmanlık görüşünün tamamını ve son kullanıcı kararlarını birleştirir. Tüm P/B aşamaları, bütün ekran ve işlevler, her önem derecesindeki gerçek kusur değerlendirilir. Ana görev odakları kapsam sınırı değildir. Aktif dört denetçi Astra/Codex düşük, Opus orta, Neon/Antigravity, GPT 6.2; DeepSeek ikinci görüş, Grok 4.7 Uzman son kritik danışman. Her ekran ≥90/100; iki halk ana ekranı ve her HUD bileşeni ayrı %90 SSIM hedefi; B4 soğuk ≤30 sn/sıcak ≤10 sn. R28 kullanıcı istisnası, ham ölçümler, özgün teknik sözleşmeler, ayrı holdout ve yetki sınırları korunur. Aşağıdaki farklı tarihsel hükümler yeni görev veya daha düşük eşik oluşturmaz. Bu kayıt bağımsız kabul veya P8 başlangıcı değildir.
 
 Bu hazırlık, P8'i şimdi başlatmaz; yeni kabul kapısı, ürün özelliği, görev veya test kampanyası değildir. Kaynak sabit: ürün 40a059d4367711a120ff1e65d1b50568ce6f8de9; Tur16 JSON blob 2d7731ad88fe4c03ff4e082113085daa7b5e5129; 108/108 ekran ID programatik olarak 9 gruba tekil eşlendi, eksik/tekrar 0. Gruplar koordinasyon önerisidir, gerçek ürün işlev kapsamı P7 kesin adayında ayrıca kontrol edilir. Ekran sayısı sistem sayısı değildir.
