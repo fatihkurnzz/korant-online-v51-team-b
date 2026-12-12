@@ -6,8 +6,9 @@
 // Geri alma: dd_r4='0' / ?r4=0 (tamamı) · dd_r4_<kategori>='0' / ?r4_<kategori>=0 (tek kategori). Kayıtlara dokunulmaz.
 // Olaylar: 'dd-r4' { paket } (paket hazır) · 'dd-r4-geri' { neden } (oturumda geri alındı).
 import { R4 } from './rev04-dizin.js';
-const root = document.documentElement, URLS = new Map(), bekleyen = new Map(), hazir = new Set(), PAKET = new Map(), hatalar = [];
-let geri = false;
+const DOM = typeof document !== 'undefined';
+const root = DOM ? document.documentElement : { dataset: {}, classList: { add() { }, remove() { } } }, URLS = new Map(), bekleyen = new Map(), hazir = new Set(), PAKET = new Map(), hatalar = [];
+let geri = !DOM; // tarayıcı dışı (node testleri): REV04 yok, eski yol
 const ayar = a => { try { return localStorage.getItem('dd_' + a) === '0' || new URLSearchParams(location.search).get(a) === '0'; } catch { return false; } };
 if (ayar('r4')) geri = true;
 const katKapali = new Map(), kapaliMi = kat => { if (!katKapali.has(kat)) katKapali.set(kat, ayar('r4_' + kat)); return katKapali.get(kat); };

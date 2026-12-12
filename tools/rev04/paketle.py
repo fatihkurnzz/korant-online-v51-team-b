@@ -147,7 +147,7 @@ def denetle():
         return ['manifest yok']
     m = json.loads(MANIFEST.read_text('utf8'))
     dz = (OYUN / 'js/rev04-dizin.js').read_text('utf8')
-    R4 = json.loads(dz[dz.index('{'):dz.rindex('}') + 1])
+    R4 = json.loads(dz[dz.index('export const R4 = ') + 18:dz.rindex('}') + 1])
     if R4['s'] != m['surum']:
         hata.append('dizin sürümü manifestle uyuşmuyor')
     bufs = {}

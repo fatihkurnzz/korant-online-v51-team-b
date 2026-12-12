@@ -1,0 +1,3143 @@
+{
+ "aciklama": "REV04 seçkisi dışında kalan oyun eşya tabanları: mevcut js/esya2.js grafiği ve kimliğiyle kalır. KOK = REV04 kaynak kökü ({TABAN,EK_URETIM,KAPANIS}).",
+ "oyun_toplam_taban": 702,
+ "yeni_grafik_alan_kimlik": 324,
+ "yeni_grafik_almayan_sayi": 378,
+ "kirilim": {
+  "w/weapon": 113,
+  "j/jewel": 152,
+  "a/armor": 60,
+  "w/shield": 2,
+  "u/weapon": 22,
+  "u/jewel": 9,
+  "u/armor": 20
+ },
+ "istisnalar": [
+  {
+   "kod": "W041",
+   "oyun_kimligi": "u:kurtcekici",
+   "ad_tr": "Bozkurt Çekici",
+   "karar": "Yeni grafik YOK (üç kökte W041/W042/W046 adlı dosya bulunmadı; MASTER_ASSET_MANIFEST.csv:1408 \"ISTISNA_KORUNDU\"). Oyun kimliği silinmez, mevcut grafik korunur."
+  },
+  {
+   "kod": "W042",
+   "oyun_kimligi": "u:bozkurtcekici",
+   "ad_tr": "Yaban Kurt Çekici",
+   "karar": "Yeni grafik YOK (üç kökte W041/W042/W046 adlı dosya bulunmadı; MASTER_ASSET_MANIFEST.csv:1408 \"ISTISNA_KORUNDU\"). Oyun kimliği silinmez, mevcut grafik korunur."
+  },
+  {
+   "kod": "W046",
+   "oyun_kimligi": "w:staff:0",
+   "ad_tr": "Meşe Asa",
+   "karar": "Yeni grafik YOK (üç kökte W041/W042/W046 adlı dosya bulunmadı; MASTER_ASSET_MANIFEST.csv:1408 \"ISTISNA_KORUNDU\"). Oyun kimliği silinmez, mevcut grafik korunur. w:staff:0 = yeni Büyücü başlangıç asası (shared/state.js:114 STARTER_GEAR.mage); W045 (u:hanguk) ya da ST01 (s:asa) görseline yönlendirilmez."
+  }
+ ],
+ "yeni_grafik_almayan_oyun_esyalari": [
+  {
+   "oyun_kimligi": "a:mage:1:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Novice Magician's Boots",
+   "ad_tr": "Çırak Kâhin Çizme"
+  },
+  {
+   "oyun_kimligi": "a:mage:1:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Novice Magician's Robe",
+   "ad_tr": "Çırak Kâhin Cübbe"
+  },
+  {
+   "oyun_kimligi": "a:mage:1:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Novice Magician's Gauntlets",
+   "ad_tr": "Çırak Kâhin Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:mage:1:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Novice Magician's Helmet",
+   "ad_tr": "Çırak Kâhin Başlık"
+  },
+  {
+   "oyun_kimligi": "a:mage:1:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Novice Magician's Pants",
+   "ad_tr": "Çırak Kâhin Etek"
+  },
+  {
+   "oyun_kimligi": "a:mage:2:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Training Magician's Boots",
+   "ad_tr": "Talim Kâhin Çizme"
+  },
+  {
+   "oyun_kimligi": "a:mage:2:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Training Magician's Robe",
+   "ad_tr": "Talim Kâhin Cübbe"
+  },
+  {
+   "oyun_kimligi": "a:mage:2:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Training Magician's Gauntlets",
+   "ad_tr": "Talim Kâhin Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:mage:2:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Training Magician's Helmet",
+   "ad_tr": "Talim Kâhin Başlık"
+  },
+  {
+   "oyun_kimligi": "a:mage:2:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Training Magician's Pants",
+   "ad_tr": "Talim Kâhin Etek"
+  },
+  {
+   "oyun_kimligi": "a:mage:3:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Skilled Magician's Boots",
+   "ad_tr": "Kıdemli Kâhin Çizme"
+  },
+  {
+   "oyun_kimligi": "a:mage:3:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Skilled Magician's Robe",
+   "ad_tr": "Kıdemli Kâhin Cübbe"
+  },
+  {
+   "oyun_kimligi": "a:mage:3:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Skilled Magician's Gauntlets",
+   "ad_tr": "Kıdemli Kâhin Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:mage:3:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Skilled Magician's Helmet",
+   "ad_tr": "Kıdemli Kâhin Başlık"
+  },
+  {
+   "oyun_kimligi": "a:mage:3:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Skilled Magician's Pants",
+   "ad_tr": "Kıdemli Kâhin Etek"
+  },
+  {
+   "oyun_kimligi": "a:mage:4:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Boots of Novice Rudimentary Magic",
+   "ad_tr": "Temel Rün Çizme"
+  },
+  {
+   "oyun_kimligi": "a:mage:4:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Robe of Novice Rudimentary Magic",
+   "ad_tr": "Temel Rün Cübbe"
+  },
+  {
+   "oyun_kimligi": "a:mage:4:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Gauntlets of Novice Rudimentary",
+   "ad_tr": "Temel Rün Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:mage:4:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Helmet of Novice Rudimentary Magic",
+   "ad_tr": "Temel Rün Başlık"
+  },
+  {
+   "oyun_kimligi": "a:mage:4:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Pants of of Novice Rudimentary Magic",
+   "ad_tr": "Temel Rün Etek"
+  },
+  {
+   "oyun_kimligi": "a:priest:1:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Novice Priest's Boots",
+   "ad_tr": "Çırak Otacı Çizme"
+  },
+  {
+   "oyun_kimligi": "a:priest:1:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Novice Priest's Pauldron",
+   "ad_tr": "Çırak Otacı Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:priest:1:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Novice Priest's Gauntlets",
+   "ad_tr": "Çırak Otacı Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:priest:1:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Novice Priest's Helmet",
+   "ad_tr": "Çırak Otacı Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:priest:1:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Novice Priest's Pants",
+   "ad_tr": "Çırak Otacı Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:priest:2:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Training Priest's Boots",
+   "ad_tr": "Talim Otacı Çizme"
+  },
+  {
+   "oyun_kimligi": "a:priest:2:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Training Priest's Pauldron",
+   "ad_tr": "Talim Otacı Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:priest:2:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Training Priest's Gauntlets",
+   "ad_tr": "Talim Otacı Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:priest:2:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Training Priest's Helmet",
+   "ad_tr": "Talim Otacı Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:priest:2:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Training Priest's Pants",
+   "ad_tr": "Talim Otacı Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:priest:3:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Skilled Priest's Boots",
+   "ad_tr": "Kıdemli Otacı Çizme"
+  },
+  {
+   "oyun_kimligi": "a:priest:3:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Skilled Priest's Pauldron",
+   "ad_tr": "Kıdemli Otacı Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:priest:3:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Skilled Priest's Gauntlets",
+   "ad_tr": "Kıdemli Otacı Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:priest:3:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Skilled Priest's Helmet",
+   "ad_tr": "Kıdemli Otacı Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:priest:3:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Skilled Priest's Pants",
+   "ad_tr": "Kıdemli Otacı Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:priest:4:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Boots of Novice Paladin",
+   "ad_tr": "Yeminli Ak Çizme"
+  },
+  {
+   "oyun_kimligi": "a:priest:4:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Pauldron of Novice Paladin",
+   "ad_tr": "Yeminli Ak Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:priest:4:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Gauntlets of Novice Paladin",
+   "ad_tr": "Yeminli Ak Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:priest:4:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Helmet of Novice Paladin",
+   "ad_tr": "Yeminli Ak Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:priest:4:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Pads of Novice Paladin",
+   "ad_tr": "Yeminli Ak Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:rogue:3:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Boots of Novice Mercenary",
+   "ad_tr": "İzci Gölge Çizme"
+  },
+  {
+   "oyun_kimligi": "a:rogue:3:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Pauldron of Novice Mercenary",
+   "ad_tr": "İzci Gölge Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:rogue:3:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Gauntlets of Novice Mercenary",
+   "ad_tr": "İzci Gölge Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:rogue:3:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Helmet of Novice Mercenary",
+   "ad_tr": "İzci Gölge Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:rogue:3:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Pads of Novice Mercenary",
+   "ad_tr": "İzci Gölge Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:warrior:2:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Training warriors' Boots",
+   "ad_tr": "Talim Demir Çizme"
+  },
+  {
+   "oyun_kimligi": "a:warrior:2:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Training warriors' Pauldron",
+   "ad_tr": "Talim Demir Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:warrior:2:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Training warriors' Gauntlets",
+   "ad_tr": "Talim Demir Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:warrior:2:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Training warriors' Helmet",
+   "ad_tr": "Talim Demir Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:warrior:2:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Training warriors' Pants",
+   "ad_tr": "Talim Demir Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:warrior:3:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Skilled Warrior's Boots",
+   "ad_tr": "Kıdemli Demir Çizme"
+  },
+  {
+   "oyun_kimligi": "a:warrior:3:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Skilled Warrior's Pauldron",
+   "ad_tr": "Kıdemli Demir Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:warrior:3:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Skilled Warrior's Gauntlets",
+   "ad_tr": "Kıdemli Demir Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:warrior:3:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Skilled Warrior's Helmet",
+   "ad_tr": "Kıdemli Demir Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:warrior:3:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Skilled Warrior's Pants",
+   "ad_tr": "Kıdemli Demir Dizlik"
+  },
+  {
+   "oyun_kimligi": "a:warrior:7:boots:1",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Subjugation Force's Shoes",
+   "ad_tr": "Akıncı Çelik Çizme"
+  },
+  {
+   "oyun_kimligi": "a:warrior:7:chest:1",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Subjugation Force's Pauldron",
+   "ad_tr": "Akıncı Çelik Gövdelik"
+  },
+  {
+   "oyun_kimligi": "a:warrior:7:gloves:1",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Subjugation Force's Gloves",
+   "ad_tr": "Akıncı Çelik Eldiven"
+  },
+  {
+   "oyun_kimligi": "a:warrior:7:helm:1",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Subjugation Force's Hat",
+   "ad_tr": "Akıncı Çelik Miğfer"
+  },
+  {
+   "oyun_kimligi": "a:warrior:7:legs:1",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Subjugation Force's Pants",
+   "ad_tr": "Akıncı Çelik Dizlik"
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:0",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Bakır Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:1",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Pirinç Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:2",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Gümüş Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:3",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Akik Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:4",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Altın Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:5",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Zümrüt Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:6",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Safir Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ear:7",
+   "tur": "jewel",
+   "tip": "alaz_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Elmas Alaz Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:0",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Bakır Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:1",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Pirinç Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:2",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Gümüş Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:3",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Akik Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:4",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Altın Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:5",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Zümrüt Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:6",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Safir Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_neck:7",
+   "tur": "jewel",
+   "tip": "alaz_neck",
+   "yuva": "neck",
+   "ad_en": "Elmas Alaz Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:0",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Bakır Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:1",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Pirinç Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:2",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Gümüş Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:3",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Akik Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:4",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Altın Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:5",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Zümrüt Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:6",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Safir Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:alaz_ring:7",
+   "tur": "jewel",
+   "tip": "alaz_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Elmas Alaz Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:belt:0",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Linen Belt",
+   "ad_tr": "Keten Kemer"
+  },
+  {
+   "oyun_kimligi": "j:belt:1",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Low Fur Belt",
+   "ad_tr": "Kürk Kemer"
+  },
+  {
+   "oyun_kimligi": "j:belt:2",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Body Belt",
+   "ad_tr": "Deri Bel Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:belt:3",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Bronze Belt",
+   "ad_tr": "Tunç Kemer"
+  },
+  {
+   "oyun_kimligi": "j:belt:3:1",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Curse Belt",
+   "ad_tr": "Lanet Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:belt:4",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Light's Belt",
+   "ad_tr": "Ak Işık Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:belt:5",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Strength Belt",
+   "ad_tr": "Kuvvet Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:belt:5:1",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Intelligence Belt",
+   "ad_tr": "Bilgelik Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:belt:6",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Agility Belt",
+   "ad_tr": "Çeviklik Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:belt:6:1",
+   "tur": "jewel",
+   "tip": "belt",
+   "yuva": "belt",
+   "ad_en": "Holy Ghost Belt",
+   "ad_tr": "Ak Ruh Kemeri"
+  },
+  {
+   "oyun_kimligi": "j:ear:0",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Bronze Earring",
+   "ad_tr": "Tunç Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Silver Earring",
+   "ad_tr": "Gümüş Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:1:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Mage Earring",
+   "ad_tr": "Kâhin Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:ear:1:2",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Mercenary Earring",
+   "ad_tr": "Paralı Asker Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:2",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Pearl Earring",
+   "ad_tr": "İnci Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:2:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Assassin Earring",
+   "ad_tr": "Gölge Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:ear:2:2",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Priest Earring",
+   "ad_tr": "Otacı Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:ear:3",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Gold Earring",
+   "ad_tr": "Altın Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:3:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "White Silver Earring",
+   "ad_tr": "Ak Gümüş Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:4",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Ruby Earring",
+   "ad_tr": "Yakut Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:4:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Grand Mage Earring",
+   "ad_tr": "Ulu Kâhin Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:ear:5",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Opal Earring",
+   "ad_tr": "Opal Küpe"
+  },
+  {
+   "oyun_kimligi": "j:ear:5:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Warrior's Earring",
+   "ad_tr": "Savaşçı Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:ear:6:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Rogue's Earring",
+   "ad_tr": "İzci Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:ear:7:1",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Priest's Earring",
+   "ad_tr": "Baş Otacı Küpesi"
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:0",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Bakır Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:1",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Pirinç Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:2",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Gümüş Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:3",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Akik Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:4",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Altın Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:5",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Zümrüt Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:6",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Safir Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ear:7",
+   "tur": "jewel",
+   "tip": "firtina_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Elmas Fırtına Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:0",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Bakır Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:1",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Pirinç Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:2",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Gümüş Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:3",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Akik Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:4",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Altın Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:5",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Zümrüt Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:6",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Safir Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_neck:7",
+   "tur": "jewel",
+   "tip": "firtina_neck",
+   "yuva": "neck",
+   "ad_en": "Elmas Fırtına Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:0",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Bakır Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:1",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Pirinç Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:2",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Gümüş Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:3",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Akik Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:4",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Altın Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:5",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Zümrüt Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:6",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Safir Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:firtina_ring:7",
+   "tur": "jewel",
+   "tip": "firtina_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Elmas Fırtına Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:0",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Bakır Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:1",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Pirinç Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:2",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Gümüş Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:3",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Akik Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:4",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Altın Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:5",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Zümrüt Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:6",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Safir Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ear:7",
+   "tur": "jewel",
+   "tip": "kor_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Elmas Kor Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:0",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Bakır Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:1",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Pirinç Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:2",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Gümüş Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:3",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Akik Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:4",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Altın Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:5",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Zümrüt Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:6",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Safir Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_neck:7",
+   "tur": "jewel",
+   "tip": "kor_neck",
+   "yuva": "neck",
+   "ad_en": "Elmas Kor Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:0",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Bakır Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:1",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Pirinç Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:2",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Gümüş Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:3",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Akik Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:4",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Altın Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:5",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Zümrüt Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:6",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Safir Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:kor_ring:7",
+   "tur": "jewel",
+   "tip": "kor_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Elmas Kor Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:neck:0",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Messenger Pendant",
+   "ad_tr": "Ulak Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:0:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Cleric Pendant",
+   "ad_tr": "Otacı Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Mercenary Pendant",
+   "ad_tr": "Paralı Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:1:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Necklace of Life",
+   "ad_tr": "Can Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:2",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Topaz Pendant",
+   "ad_tr": "Sarıyakut Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:2:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Elemental Necklace",
+   "ad_tr": "Öz Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:2:2",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Strength Necklace",
+   "ad_tr": "Kuvvet Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:3",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Golden Pendant",
+   "ad_tr": "Altın Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:3:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Agility Necklace",
+   "ad_tr": "Çeviklik Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:3:2",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Health Necklace",
+   "ad_tr": "Dirilik Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:4",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Crystal Necklace",
+   "ad_tr": "Billur Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:4:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Intelligence Necklace",
+   "ad_tr": "Bilgelik Kolyesi"
+  },
+  {
+   "oyun_kimligi": "j:neck:5",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Green Dragon Necklace",
+   "ad_tr": "Yeşil Ejder Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:5:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Curse Necklace",
+   "ad_tr": "Kara Lanet Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:6:2",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Goddess Necklace",
+   "ad_tr": "Ak Tanrıça Kolye"
+  },
+  {
+   "oyun_kimligi": "j:neck:7:1",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Necklace of the Lost One",
+   "ad_tr": "Kayıp Ruh Kolye"
+  },
+  {
+   "oyun_kimligi": "j:ring:0",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Silver Ring",
+   "ad_tr": "Gümüş Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:0:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Messenger Ring",
+   "ad_tr": "Ulak Yüzüğü"
+  },
+  {
+   "oyun_kimligi": "j:ring:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Gold Ring",
+   "ad_tr": "Altın Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:1:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Mercenary Ring",
+   "ad_tr": "Paralı Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:1:2",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Assassin Ring",
+   "ad_tr": "Gölge Yüzüğü"
+  },
+  {
+   "oyun_kimligi": "j:ring:2",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Sapphire Ring",
+   "ad_tr": "Gök Yakut Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:2:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Priest Ring",
+   "ad_tr": "Otacı Yüzüğü"
+  },
+  {
+   "oyun_kimligi": "j:ring:3",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Opal Ring",
+   "ad_tr": "Opal Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:3:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Ring of Purity",
+   "ad_tr": "Arı Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:4",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Emerald Ring",
+   "ad_tr": "Zümrüt Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:4:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Crystal Ring",
+   "ad_tr": "Billur Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:5",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Ruby Ring",
+   "ad_tr": "Yakut Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:5:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Ring of Life",
+   "ad_tr": "Dirim Yüzüğü"
+  },
+  {
+   "oyun_kimligi": "j:ring:6",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Platinum Ring",
+   "ad_tr": "Platin Yüzük"
+  },
+  {
+   "oyun_kimligi": "j:ring:6:1",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Grand Flame Ring",
+   "ad_tr": "Ulu Kor Yüzüğü"
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:0",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Bakır Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:1",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Pirinç Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:2",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Gümüş Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:3",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Akik Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:4",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Altın Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:5",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Zümrüt Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:6",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Safir Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ear:7",
+   "tur": "jewel",
+   "tip": "simsek_ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Elmas Şimşek Küpesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:0",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Bakır Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:1",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Pirinç Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:2",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Gümüş Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:3",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Akik Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:4",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Altın Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:5",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Zümrüt Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:6",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Safir Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_neck:7",
+   "tur": "jewel",
+   "tip": "simsek_neck",
+   "yuva": "neck",
+   "ad_en": "Elmas Şimşek Kolyesi",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:0",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Bakır Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:1",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Pirinç Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:2",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Gümüş Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:3",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Akik Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:4",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Altın Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:5",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Zümrüt Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:6",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Safir Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "j:simsek_ring:7",
+   "tur": "jewel",
+   "tip": "simsek_ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Elmas Şimşek Yüzüğü",
+   "ad_tr": null
+  },
+  {
+   "oyun_kimligi": "u:agate",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Agate Earring",
+   "ad_tr": "Akik Mührü Küpe"
+  },
+  {
+   "oyun_kimligi": "u:aos",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Amulet of Strength",
+   "ad_tr": "Kudret Tılsımı"
+  },
+  {
+   "oyun_kimligi": "u:aysarteberi",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Tabar",
+   "ad_tr": "Aysar Teberi"
+  },
+  {
+   "oyun_kimligi": "u:bozkirmuhru",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Hero's Valor",
+   "ad_tr": "Bozkır Mührü"
+  },
+  {
+   "oyun_kimligi": "u:bozkurtcekici",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Lupus Hammer",
+   "ad_tr": "Yaban Kurt Çekici"
+  },
+  {
+   "oyun_kimligi": "u:buzkahinasasi",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Hidden Secret Staff",
+   "ad_tr": "Buz Kâhin Asası"
+  },
+  {
+   "oyun_kimligi": "u:buzkiran",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Wolf Slayer",
+   "ad_tr": "Buzkıran Balta"
+  },
+  {
+   "oyun_kimligi": "u:camuryaran",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "War Axe",
+   "ad_tr": "Çamuryaran Balta"
+  },
+  {
+   "oyun_kimligi": "u:capulcudisi",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Cleaver",
+   "ad_tr": "Çapulcu Dişi"
+  },
+  {
+   "oyun_kimligi": "u:cig",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Secret Executor",
+   "ad_tr": "Çığ Baltası"
+  },
+  {
+   "oyun_kimligi": "u:demirhukum",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Iron Star",
+   "ad_tr": "Demirhüküm Topuz"
+  },
+  {
+   "oyun_kimligi": "u:donukdis",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Cold-Hearted Dagger",
+   "ad_tr": "Donuk Diş Hançer"
+  },
+  {
+   "oyun_kimligi": "u:eme",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Elf-Metal Earring",
+   "ad_tr": "Ak Gümüş Küpesi"
+  },
+  {
+   "oyun_kimligi": "u:gecitbekcisi",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Falchion",
+   "ad_tr": "Geçit Bekçisi"
+  },
+  {
+   "oyun_kimligi": "u:goldear",
+   "tur": "jewel",
+   "tip": "ear",
+   "yuva": "ear1/ear2",
+   "ad_en": "Golden Earring",
+   "ad_tr": "Has Altın Küpe"
+  },
+  {
+   "oyun_kimligi": "u:hakanmuhru",
+   "tur": "jewel",
+   "tip": "ring",
+   "yuva": "ring1/ring2",
+   "ad_en": "Ring of Courage",
+   "ad_tr": "Hakan Mührü"
+  },
+  {
+   "oyun_kimligi": "u:hankilici",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Broad Sword",
+   "ad_tr": "Han Kılıcı"
+  },
+  {
+   "oyun_kimligi": "u:ilkkivilcim",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Red Eye Staff",
+   "ad_tr": "İlk Kıvılcım Asası"
+  },
+  {
+   "oyun_kimligi": "u:kamboncugu",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Magic Power Necklace",
+   "ad_tr": "Kam Boncuğu"
+  },
+  {
+   "oyun_kimligi": "u:kiragitopuzu",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Stone Splitter",
+   "ad_tr": "Kırağı Topuzu"
+  },
+  {
+   "oyun_kimligi": "u:korasa",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Scorching Staff",
+   "ad_tr": "Kor Asası"
+  },
+  {
+   "oyun_kimligi": "u:kuldilimi",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Flame Sword",
+   "ad_tr": "Kül Dilimi Kılıç"
+  },
+  {
+   "oyun_kimligi": "u:kulyayi",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Hero Bow",
+   "ad_tr": "Kül Yayı"
+  },
+  {
+   "oyun_kimligi": "u:kurtcekici",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Lycaon Hammer",
+   "ad_tr": "Bozkurt Çekici"
+  },
+  {
+   "oyun_kimligi": "u:linen_hp_boots",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Mage Leather Boots (HP)",
+   "ad_tr": "Can Keten Çizme"
+  },
+  {
+   "oyun_kimligi": "u:linen_hp_chest",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Mage Linen Robe (HP)",
+   "ad_tr": "Can Keten Cübbe"
+  },
+  {
+   "oyun_kimligi": "u:linen_hp_gloves",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Mage Leather Gloves (HP)",
+   "ad_tr": "Can Keten Eldiven"
+  },
+  {
+   "oyun_kimligi": "u:linen_hp_helm",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Mage Linen Cap (HP)",
+   "ad_tr": "Can Keten Başlık"
+  },
+  {
+   "oyun_kimligi": "u:linen_hp_legs",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Mage Linen Pants (HP)",
+   "ad_tr": "Can Keten Etek"
+  },
+  {
+   "oyun_kimligi": "u:linen_mp_boots",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Mage Leather Boots (MP)",
+   "ad_tr": "Mana Keten Çizme"
+  },
+  {
+   "oyun_kimligi": "u:linen_mp_chest",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Mage Linen Robe (MP)",
+   "ad_tr": "Mana Keten Cübbe"
+  },
+  {
+   "oyun_kimligi": "u:linen_mp_gloves",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Mage Leather Gloves (MP)",
+   "ad_tr": "Mana Keten Eldiven"
+  },
+  {
+   "oyun_kimligi": "u:linen_mp_helm",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Mage Linen Cap (MP)",
+   "ad_tr": "Mana Keten Başlık"
+  },
+  {
+   "oyun_kimligi": "u:linen_mp_legs",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Mage Linen Pants (MP)",
+   "ad_tr": "Mana Keten Etek"
+  },
+  {
+   "oyun_kimligi": "u:lobostaff",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Lobo Staff",
+   "ad_tr": "Ak Kurt Asası"
+  },
+  {
+   "oyun_kimligi": "u:lupuspend",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Lupus Pendant",
+   "ad_tr": "Kızıl Kurt Kolye"
+  },
+  {
+   "oyun_kimligi": "u:lupusstaff",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Lupus Staff",
+   "ad_tr": "Kızıl Kurt Asası"
+  },
+  {
+   "oyun_kimligi": "u:lycaonpend",
+   "tur": "jewel",
+   "tip": "neck",
+   "yuva": "neck",
+   "ad_en": "Lycaon Pendant",
+   "ad_tr": "Yalvaç Kurt Kolye"
+  },
+  {
+   "oyun_kimligi": "u:sazkiran",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Sharp Fang",
+   "ad_tr": "Sazkıran Hançer"
+  },
+  {
+   "oyun_kimligi": "u:sirtyaran",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Mail breaker",
+   "ad_tr": "Sırtyaran Hançer"
+  },
+  {
+   "oyun_kimligi": "u:wool_hp_boots",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Mage Boots (HP)",
+   "ad_tr": "Can Yün Çizme"
+  },
+  {
+   "oyun_kimligi": "u:wool_hp_chest",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Wool Robe (HP)",
+   "ad_tr": "Can Yün Cübbe"
+  },
+  {
+   "oyun_kimligi": "u:wool_hp_gloves",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Mage Gloves (HP)",
+   "ad_tr": "Can Yün Eldiven"
+  },
+  {
+   "oyun_kimligi": "u:wool_hp_helm",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Wizard Hat (HP)",
+   "ad_tr": "Can Yün Başlık"
+  },
+  {
+   "oyun_kimligi": "u:wool_hp_legs",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Wool Pants (HP)",
+   "ad_tr": "Can Yün Etek"
+  },
+  {
+   "oyun_kimligi": "u:wool_mp_boots",
+   "tur": "armor",
+   "tip": "boots",
+   "yuva": "boots",
+   "ad_en": "Mage Boots (MP)",
+   "ad_tr": "Mana Yün Çizme"
+  },
+  {
+   "oyun_kimligi": "u:wool_mp_chest",
+   "tur": "armor",
+   "tip": "chest",
+   "yuva": "chest",
+   "ad_en": "Wool Robe (MP)",
+   "ad_tr": "Mana Yün Cübbe"
+  },
+  {
+   "oyun_kimligi": "u:wool_mp_gloves",
+   "tur": "armor",
+   "tip": "gloves",
+   "yuva": "gloves",
+   "ad_en": "Mage Gloves (MP)",
+   "ad_tr": "Mana Yün Eldiven"
+  },
+  {
+   "oyun_kimligi": "u:wool_mp_helm",
+   "tur": "armor",
+   "tip": "helm",
+   "yuva": "helm",
+   "ad_en": "Wizard Hat (MP)",
+   "ad_tr": "Mana Yün Başlık"
+  },
+  {
+   "oyun_kimligi": "u:wool_mp_legs",
+   "tur": "armor",
+   "tip": "legs",
+   "yuva": "legs",
+   "ad_en": "Wool Pants (MP)",
+   "ad_tr": "Mana Yün Etek"
+  },
+  {
+   "oyun_kimligi": "u:yaylahukmu",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Hidden Secret Bone Crusher",
+   "ad_tr": "Yayla Hükmü"
+  },
+  {
+   "oyun_kimligi": "w:axe1:0",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Stone Axe",
+   "ad_tr": "Taş Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe1:1",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Hand Axe",
+   "ad_tr": "El Baltası"
+  },
+  {
+   "oyun_kimligi": "w:axe1:1:1",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Wood Cutter",
+   "ad_tr": "Oduncu Baltası"
+  },
+  {
+   "oyun_kimligi": "w:axe1:2:1",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Large Axe",
+   "ad_tr": "Geniş Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe1:3",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Bipennis",
+   "ad_tr": "Çift Yüz Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe1:3:1",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Warrior Axe",
+   "ad_tr": "Savaşçı Baltası"
+  },
+  {
+   "oyun_kimligi": "w:axe1:4",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Military Pick",
+   "ad_tr": "Zırhdelen Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe1:5",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Cleaver Axe",
+   "ad_tr": "Satır Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe1:6",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Tomahawk",
+   "ad_tr": "Fırlatma Baltası"
+  },
+  {
+   "oyun_kimligi": "w:axe1:6:1",
+   "tur": "weapon",
+   "tip": "axe1",
+   "yuva": "wr/wl",
+   "ad_en": "Wrist Cutter",
+   "ad_tr": "Bilekkesen Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe2:1",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Timber Axe",
+   "ad_tr": "Kütük Baltası"
+  },
+  {
+   "oyun_kimligi": "w:axe2:1:1",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Lumber Axe",
+   "ad_tr": "Bıçkı Baltası"
+  },
+  {
+   "oyun_kimligi": "w:axe2:2",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Twin Axe",
+   "ad_tr": "İkiz Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe2:3",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Great Axe",
+   "ad_tr": "Büyük Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe2:4",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Broad Axe",
+   "ad_tr": "Yassı Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe2:5",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Bone Axe",
+   "ad_tr": "Kemik Balta"
+  },
+  {
+   "oyun_kimligi": "w:axe2:6",
+   "tur": "weapon",
+   "tip": "axe2",
+   "yuva": "wr",
+   "ad_en": "Bone Cleaver",
+   "ad_tr": "Kemik Satırı"
+  },
+  {
+   "oyun_kimligi": "w:bow:0",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Training Bow",
+   "ad_tr": "Talim Yayı"
+  },
+  {
+   "oyun_kimligi": "w:bow:2",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Short Bow",
+   "ad_tr": "Kısa Yay"
+  },
+  {
+   "oyun_kimligi": "w:bow:3",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Bamboo Bow",
+   "ad_tr": "Kamış Yay"
+  },
+  {
+   "oyun_kimligi": "w:bow:4",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Hunter's Bow",
+   "ad_tr": "Avcı Yayı"
+  },
+  {
+   "oyun_kimligi": "w:bow:5",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Composite Bow",
+   "ad_tr": "Bileşik Yay"
+  },
+  {
+   "oyun_kimligi": "w:bow:6",
+   "tur": "weapon",
+   "tip": "bow",
+   "yuva": "wr",
+   "ad_en": "Horn Bow",
+   "ad_tr": "Boynuz Yay"
+  },
+  {
+   "oyun_kimligi": "w:dagger:0",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Dagger",
+   "ad_tr": "Kısa Hançer"
+  },
+  {
+   "oyun_kimligi": "w:dagger:0:1",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Training Knife",
+   "ad_tr": "Talim Bıçağı"
+  },
+  {
+   "oyun_kimligi": "w:dagger:0:2",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Practice Dagger",
+   "ad_tr": "Çırak Hançer"
+  },
+  {
+   "oyun_kimligi": "w:dagger:1",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Knife",
+   "ad_tr": "Av Bıçağı"
+  },
+  {
+   "oyun_kimligi": "w:dagger:1:1",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Dirk",
+   "ad_tr": "Kama Hançer"
+  },
+  {
+   "oyun_kimligi": "w:dagger:3:1",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Dagger of Novice Assassin",
+   "ad_tr": "Çırak Gölge Kama"
+  },
+  {
+   "oyun_kimligi": "w:dagger:5",
+   "tur": "weapon",
+   "tip": "dagger",
+   "yuva": "wr/wl",
+   "ad_en": "Kukry",
+   "ad_tr": "Eğri Hançer"
+  },
+  {
+   "oyun_kimligi": "w:jamadar:2",
+   "tur": "weapon",
+   "tip": "jamadar",
+   "yuva": "wr/wl",
+   "ad_en": "Half moon Jamadar",
+   "ad_tr": "Hilal Katar"
+  },
+  {
+   "oyun_kimligi": "w:jamadar:3",
+   "tur": "weapon",
+   "tip": "jamadar",
+   "yuva": "wr/wl",
+   "ad_en": "Ripper's Jamadar",
+   "ad_tr": "Yırtıcı Katar"
+  },
+  {
+   "oyun_kimligi": "w:jamadar:4",
+   "tur": "weapon",
+   "tip": "jamadar",
+   "yuva": "wr/wl",
+   "ad_en": "Wind storm",
+   "ad_tr": "Rüzgâr Katarı"
+  },
+  {
+   "oyun_kimligi": "w:jamadar:5",
+   "tur": "weapon",
+   "tip": "jamadar",
+   "yuva": "wr/wl",
+   "ad_en": "Abyss Jamadar",
+   "ad_tr": "Uçurum Katarı"
+  },
+  {
+   "oyun_kimligi": "w:lance:0:1",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Spear Axe",
+   "ad_tr": "Mızrak Balta"
+  },
+  {
+   "oyun_kimligi": "w:lance:0:2",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Pole Axe",
+   "ad_tr": "Sırık Balta"
+  },
+  {
+   "oyun_kimligi": "w:lance:1",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Battle Scythe",
+   "ad_tr": "Savaş Tırpanı"
+  },
+  {
+   "oyun_kimligi": "w:lance:2",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "War Scythe",
+   "ad_tr": "Harp Tırpanı"
+  },
+  {
+   "oyun_kimligi": "w:lance:3",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Grim Scythe",
+   "ad_tr": "Karanlık Tırpan"
+  },
+  {
+   "oyun_kimligi": "w:lance:4",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Bill",
+   "ad_tr": "Çengelli Kargı"
+  },
+  {
+   "oyun_kimligi": "w:lance:5",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Halberd",
+   "ad_tr": "Teber Kargı"
+  },
+  {
+   "oyun_kimligi": "w:lance:6",
+   "tur": "weapon",
+   "tip": "lance",
+   "yuva": "wr",
+   "ad_en": "Bardish",
+   "ad_tr": "Ağır Teber"
+  },
+  {
+   "oyun_kimligi": "w:mace2:0",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Great Maul",
+   "ad_tr": "Büyük Tokmak"
+  },
+  {
+   "oyun_kimligi": "w:mace2:0:1",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Giant Maul",
+   "ad_tr": "Dev Tokmak"
+  },
+  {
+   "oyun_kimligi": "w:mace2:1",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Battle Mace",
+   "ad_tr": "Savaş Tokmağı"
+  },
+  {
+   "oyun_kimligi": "w:mace2:2",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "War Club",
+   "ad_tr": "Harp Gürzü"
+  },
+  {
+   "oyun_kimligi": "w:mace2:3",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Great Mace",
+   "ad_tr": "Büyük Gürz"
+  },
+  {
+   "oyun_kimligi": "w:mace2:3:1",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Giant Morning Star",
+   "ad_tr": "Dev Dikenli Gürz"
+  },
+  {
+   "oyun_kimligi": "w:mace2:4",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Weight Hammer",
+   "ad_tr": "Ağır Çekiç"
+  },
+  {
+   "oyun_kimligi": "w:mace2:5",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Large Breaker",
+   "ad_tr": "Ağır Kırıcı"
+  },
+  {
+   "oyun_kimligi": "w:mace2:6",
+   "tur": "weapon",
+   "tip": "mace2",
+   "yuva": "wr",
+   "ad_en": "Large Hacker",
+   "ad_tr": "Ağır Yaran Gürz"
+  },
+  {
+   "oyun_kimligi": "w:mace:0:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Training Mace",
+   "ad_tr": "Talim Topuzu"
+  },
+  {
+   "oyun_kimligi": "w:mace:0:2",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Morning Star",
+   "ad_tr": "Dikenli Topuz"
+  },
+  {
+   "oyun_kimligi": "w:mace:0:3",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Maul",
+   "ad_tr": "Otacı Topuzu"
+  },
+  {
+   "oyun_kimligi": "w:mace:1:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Hero Mace",
+   "ad_tr": "Yiğit Topuzu"
+  },
+  {
+   "oyun_kimligi": "w:mace:1:2",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Mace",
+   "ad_tr": "Rünlü Topuz"
+  },
+  {
+   "oyun_kimligi": "w:mace:1:3",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Morning Star",
+   "ad_tr": "Otacı Dikenli"
+  },
+  {
+   "oyun_kimligi": "w:mace:2:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Novice Paladin Mace",
+   "ad_tr": "Çırak Ak Topuz"
+  },
+  {
+   "oyun_kimligi": "w:mace:2:2",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Spiked Club",
+   "ad_tr": "Çivili Gürz"
+  },
+  {
+   "oyun_kimligi": "w:mace:2:3",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Iron Star",
+   "ad_tr": "Demir Yıldız"
+  },
+  {
+   "oyun_kimligi": "w:mace:3:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Breaker",
+   "ad_tr": "Otacı Kırıcı"
+  },
+  {
+   "oyun_kimligi": "w:mace:3:2",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest War Hammer",
+   "ad_tr": "Otacı Çekici"
+  },
+  {
+   "oyun_kimligi": "w:mace:3:3",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Spike Club",
+   "ad_tr": "Otacı Çivili"
+  },
+  {
+   "oyun_kimligi": "w:mace:4:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Mace of Novice Paladin",
+   "ad_tr": "Ak Muhafız Topuz"
+  },
+  {
+   "oyun_kimligi": "w:mace:4:2",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Bone Breaker",
+   "ad_tr": "Kemikkıran Topuz"
+  },
+  {
+   "oyun_kimligi": "w:mace:4:3",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Hacker",
+   "ad_tr": "Otacı Yaran"
+  },
+  {
+   "oyun_kimligi": "w:mace:5:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Cracker",
+   "ad_tr": "Otacı Çatlatan"
+  },
+  {
+   "oyun_kimligi": "w:mace:6:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Bone crasher",
+   "ad_tr": "Otacı Kemik Ezen"
+  },
+  {
+   "oyun_kimligi": "w:mace:7:1",
+   "tur": "weapon",
+   "tip": "mace",
+   "yuva": "wr/wl",
+   "ad_en": "Priest Impact",
+   "ad_tr": "Otacı Sarsan"
+  },
+  {
+   "oyun_kimligi": "w:shield:6:2",
+   "tur": "shield",
+   "tip": "shield",
+   "yuva": "wl",
+   "ad_en": "Round Kite Shield",
+   "ad_tr": "Kubbe Kalkan"
+  },
+  {
+   "oyun_kimligi": "w:shield:7:3",
+   "tur": "shield",
+   "tip": "shield",
+   "yuva": "wl",
+   "ad_en": "Sacred Shield",
+   "ad_tr": "Ak Sancak Kalkanı"
+  },
+  {
+   "oyun_kimligi": "w:spear:0",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Spear",
+   "ad_tr": "Kısa Mızrak"
+  },
+  {
+   "oyun_kimligi": "w:spear:0:1",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Spike",
+   "ad_tr": "Sivri Kargı"
+  },
+  {
+   "oyun_kimligi": "w:spear:2",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Spetum",
+   "ad_tr": "Kanatlı Mızrak"
+  },
+  {
+   "oyun_kimligi": "w:spear:3",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Long Spear",
+   "ad_tr": "Uzun Mızrak"
+  },
+  {
+   "oyun_kimligi": "w:spear:4",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Pike",
+   "ad_tr": "Süngü Mızrak"
+  },
+  {
+   "oyun_kimligi": "w:spear:5",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Trident",
+   "ad_tr": "Üç Dişli Mızrak"
+  },
+  {
+   "oyun_kimligi": "w:spear:6",
+   "tur": "weapon",
+   "tip": "spear",
+   "yuva": "wr",
+   "ad_en": "Harpoon",
+   "ad_tr": "Zıpkın Mızrak"
+  },
+  {
+   "oyun_kimligi": "w:staff:0",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Wood Staff",
+   "ad_tr": "Meşe Asa"
+  },
+  {
+   "oyun_kimligi": "w:staff:0:1",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Training Staff",
+   "ad_tr": "Talim Asası"
+  },
+  {
+   "oyun_kimligi": "w:staff:0:2",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Orc Staff",
+   "ad_tr": "Ocak Asası"
+  },
+  {
+   "oyun_kimligi": "w:staff:0:3",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Wooden Staff",
+   "ad_tr": "Tahta Asa"
+  },
+  {
+   "oyun_kimligi": "w:staff:2:1",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Horned Staff",
+   "ad_tr": "Boynuzlu Asa"
+  },
+  {
+   "oyun_kimligi": "w:staff:3:1",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Staff of Novice Rudimentary Magic",
+   "ad_tr": "Temel Rün Asası"
+  },
+  {
+   "oyun_kimligi": "w:staff:3:2",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Novice Evil Sage Staff",
+   "ad_tr": "Kara Kâhin Asası"
+  },
+  {
+   "oyun_kimligi": "w:staff:5:1",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Eerie Skull Cane",
+   "ad_tr": "Kuru Kafa Asası"
+  },
+  {
+   "oyun_kimligi": "w:staff:6:1",
+   "tur": "weapon",
+   "tip": "staff",
+   "yuva": "wr",
+   "ad_en": "Monk's Staff of Destruction",
+   "ad_tr": "Yıkım Rün Asası"
+  },
+  {
+   "oyun_kimligi": "w:sword2:0",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Bastard Sword",
+   "ad_tr": "İki Elli Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:0:1",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Training Warrior's Two-Handed Sword",
+   "ad_tr": "Talim Büyük Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:0:2",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Two-Handed Training Sword",
+   "ad_tr": "Çırak Büyük Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:0:3",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Combined Blade",
+   "ad_tr": "Birleşik Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:1",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Two-Handed Sword",
+   "ad_tr": "Çift El Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:1:1",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Hero Sword",
+   "ad_tr": "Alperen Kılıcı"
+  },
+  {
+   "oyun_kimligi": "w:sword2:2",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Battle Sword",
+   "ad_tr": "Cenk Kılıcı"
+  },
+  {
+   "oyun_kimligi": "w:sword2:2:1",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "War Sword",
+   "ad_tr": "Harp Kılıcı"
+  },
+  {
+   "oyun_kimligi": "w:sword2:3:1",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Two-handed Sword of Novice",
+   "ad_tr": "Acemi Ağır Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:3:2",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Giant Sword",
+   "ad_tr": "Dev Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:4",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Claymore",
+   "ad_tr": "Kuzey Büyük Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:5",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Flamberge",
+   "ad_tr": "Dalgalı Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:6",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Double Blade",
+   "ad_tr": "Çift Ağız Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword2:7",
+   "tur": "weapon",
+   "tip": "sword2",
+   "yuva": "wr",
+   "ad_en": "Destroyer",
+   "ad_tr": "Yıkıcı Büyük Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:0",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Short Sword",
+   "ad_tr": "Kısa Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:0:1",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Short Blade",
+   "ad_tr": "Kısa Pusa"
+  },
+  {
+   "oyun_kimligi": "w:sword:1",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Long Sword",
+   "ad_tr": "Uzun Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:2",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Scimitar",
+   "ad_tr": "Eğri Pala"
+  },
+  {
+   "oyun_kimligi": "w:sword:3",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Sabre",
+   "ad_tr": "Süvari Kılıcı"
+  },
+  {
+   "oyun_kimligi": "w:sword:3:1",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Sword of Novice Mercenary",
+   "ad_tr": "Paralı Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:4",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Rapier",
+   "ad_tr": "Meç Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:5:1",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Skeleton Sword",
+   "ad_tr": "Kemik Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:6",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Blade",
+   "ad_tr": "Çelik Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:sword:7",
+   "tur": "weapon",
+   "tip": "sword",
+   "yuva": "wr/wl",
+   "ad_en": "Slayer",
+   "ad_tr": "Kıyıcı Kılıç"
+  },
+  {
+   "oyun_kimligi": "w:xbow:4",
+   "tur": "weapon",
+   "tip": "xbow",
+   "yuva": "wr",
+   "ad_en": "Crossbow",
+   "ad_tr": "Arbalet"
+  },
+  {
+   "oyun_kimligi": "w:xbow:4:1",
+   "tur": "weapon",
+   "tip": "xbow",
+   "yuva": "wr",
+   "ad_en": "Bow of Novice Assassin",
+   "ad_tr": "Çırak Arbaleti"
+  },
+  {
+   "oyun_kimligi": "w:xbow:5",
+   "tur": "weapon",
+   "tip": "xbow",
+   "yuva": "wr",
+   "ad_en": "Cross Bow",
+   "ad_tr": "Kurmalı Arbalet"
+  },
+  {
+   "oyun_kimligi": "w:xbow:6",
+   "tur": "weapon",
+   "tip": "xbow",
+   "yuva": "wr",
+   "ad_en": "Horn Crossbow",
+   "ad_tr": "Boynuz Arbalet"
+  }
+ ],
+ "oyunda_karsiligi_olmayan_kaynaklar": [],
+ "kullanilmayacak_kaynaklar": {
+  "pilot_paftalari": [
+   {
+    "kaynak": "<KOK>/TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/18_P051_P055_Ikonik_Zirh_Setleri.webp",
+    "sha256": "edd6a3eec20d0e9e28c09f2b39d1d8ee77cb1bed509b459c25de6b077dfa5dc9",
+    "neden": "Çoklu varlık paftası/konsept; bağımsız grafik yerine kullanılmaz (00_BASLA §1). Karşılığı EK_URETIM/02_PILOT_EKIPMAN_EK2 bağımsız dosyaları."
+   },
+   {
+    "kaynak": "<KOK>/TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/14_P046_P050_Ikonik_Silahlar.webp",
+    "sha256": "1f64ac106b6fe6f42ca73628667346c814d3f655291b2f055354b9dc9a329a27",
+    "neden": "Çoklu varlık paftası/konsept; bağımsız grafik yerine kullanılmaz (00_BASLA §1). Karşılığı EK_URETIM/02_PILOT_EKIPMAN_EK2 bağımsız dosyaları."
+   },
+   {
+    "kaynak": "<KOK>/TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/15_P056_P060_Ikonik_Kalkanlar.webp",
+    "sha256": "02eeeabb91d15e87a2606cd5bfb6e999bc6fe4bade10c84b45ed02565ec6881f",
+    "neden": "Çoklu varlık paftası/konsept; bağımsız grafik yerine kullanılmaz (00_BASLA §1). Karşılığı EK_URETIM/02_PILOT_EKIPMAN_EK2 bağımsız dosyaları."
+   }
+  ],
+  "g03_yerine_gecen_taban": [
+   {
+    "kod": "W018",
+    "oyun_kimligi": "u:kitinyayi",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W018_kabuk_yayi_256.webp",
+    "sha256": "47a55882a4180f85b82f39c992f6210248db47309999dbb748f2ea6f9bdb8ff7",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W020",
+    "oyun_kimligi": "u:helenid",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W020_kartal_arbaleti_256.webp",
+    "sha256": "0cc43c2666689033da22dd9a7841be9ae0cf2d19e5ad18ee26a04e8651d626c1",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W021",
+    "oyun_kimligi": "u:tolunyayi",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W021_tolun_yayi_256.webp",
+    "sha256": "fe4176303e2b62f46bc22a5c01031c5ee3365d24cad3aa21a27d511e6a177abc",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W023",
+    "oyun_kimligi": "w:jamadar:7",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W023_saf_gumus_katar_256.webp",
+    "sha256": "0234e265096f3d4012eea43527bce8c06e71eff84a37be3e5393fb2499326201",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W024",
+    "oyun_kimligi": "w:jamadar:6",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W024_kankesen_katar_256.webp",
+    "sha256": "683f3d6d06a305c01b56744b7f53ae2c9db1af0f88670cbae47c7527c7dec3ab",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W025",
+    "oyun_kimligi": "w:xbow:7",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W025_celik_arbalet_256.webp",
+    "sha256": "6cadcef149f20a254ac12f0d5a7f7aa0b836f504f7b0d061781216a2603ee056",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W027",
+    "oyun_kimligi": "w:jamadar:1",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W027_demir_katar_256.webp",
+    "sha256": "095ab242f4a58d99f60e3b8bf34b1ffb8ce1c68ae738b7d1663464995680c513",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   },
+   {
+    "kod": "W028",
+    "oyun_kimligi": "w:bow:1",
+    "kaynak": "<KOK>/TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/256px/W028_av_yayi_256.webp",
+    "sha256": "e5169f91edc7a5efe8ca7bc1ad384b7720fcc9d233e00c512371f63a098316ce",
+    "neden": "Beyaz iç boşluklu kusurlu sürüm; EK1 g03 türevi kazanır (3 boyut × 8 silah = 24 dosya)."
+   }
+  ],
+  "png_ikizleri": "EK_URETIM/01_DUZELTMELER_EK1/g03_* (24 PNG) ve EK_URETIM/02_PILOT_EKIPMAN_EK2 (45 PNG): aynı mantıksal kimliğin PNG ikizi; eşlemede WebP esas alındı.",
+  "master_512": "512 px master: silah/kalkan/takı/set/pilot için var (ekipman.json kaynak512); EK5 200 parçada 512 YOK (yalnız 256/128). Çalışma zamanı hedefi 128 px.",
+  "eksik_belge": "EK_URETIM teslim özeti \"02_200_ZIRH_PARCA_ID.csv\" dosyasına atıf yapıyor; üç kökte bu ad yok. Eşdeğeri: TARIHSEL_KANIT/KORANT_REV04_200_ZIRH_PARCA_ENVANTERI.csv (200 satır, dosya adlarıyla 200/200 uyumlu)."
+ },
+ "oyunda_karsiligi_olmayan_kaynaklar_notu": "Kategori C kapsamındaki 364 mantıksal kaynağın tamamı geçerli bir oyun kimliğine (ya da set kimlik kümesine) bağlandı; oyunda karşılığı olmayan ekipman kaynağı YOK. KAPANIS kökünde ekipman ikonu yok."
+}

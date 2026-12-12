@@ -1,0 +1,1337 @@
+[
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F01_kizil_bahar_meydani_2400px.webp",
+  "sha256": "66ba5e982b9980ba06774739912890d59cc81febd2abb32a663e26edbd1a1e31",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "savas-arka.js BGS.kizilbahar (ZONE_BG[3]) + css/b3-g2.css:237,1172 + destan-medya.js:9 (red)",
+  "mevcut_dosya": "oyun-son/sahneler/savas_kizil_bahar.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu ama kimlik değişiyor: mevcut sahne kızıl yapraklı ağaçlı güz ovası; yeni görsel ağaçsız, kırık mızrak/kalkanlı çamurlu savaş alanı (kızıl ot var, \"bahar/kızıl ağaç\" imzası yok). Diyar Haritasındaki kızıl ağaçlık bölge ve sefer_3 haritasıyla uyumu zayıflar. Zemin düz ve geniş, birim yerleşimine uygun. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F02_sisli_cukur_2400px.webp",
+  "sha256": "2d817284acdf0babffc5964bc54848e7aca2017a9be8473c738aa350549e0a25",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "savas-arka.js BGS.sisli (ZONE_BG[4]) + css/b3-g2.css:237,1172 + destan-medya.js:8 (mist; Destan 5/8 ve bulmaca)",
+  "mevcut_dosya": "oyun-son/sahneler/savas_sisli_cukur.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu: mevcut = bataklık, söğütler, turkuaz su; yeni = kayalık yarık/uçurum, taş zemin, mor sis. Renk kimliği (turkuaz→gri-mor) değişir; ZEMIN_TON.sisli ve LIGHT.sisli buna göre ayarlı. Ön planda kırık kalkan/mızrak döküntüsü birim ayaklarının altında kalır. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F03_kadim_mezarlik_2400px.webp",
+  "sha256": "010badecb7e53ce6f703311e662f588bdd37773bd0bccf284dcf935474211919",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "yok (olası: savas-arka.js KIND_BG.graveyard yedek yolu; bugün \"harabe/volkan\" gömülü resimleri)",
+  "mevcut_dosya": "yok (yedek: js/savas-arka-png.js harabe)",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "Tamamen yeni yer; oyunda \"Kadim Mezarlık\" adlı bölge/zindan yok. Görüldü: dikilitaş, lahit, mezar taşları; haç görülmedi (mezar taşları yuvarlak başlı). Yalnız eski tür-yedek yolunda (bölge bağlamı yokken) kullanılabilir; o yol bugün neredeyse hiç tetiklenmiyor (pickBg bölge/kip önceliği). Yeni BGS anahtarı = yeni dosya (511 sınırı)."
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F04_buzul_zirvesi_2400px.webp",
+  "sha256": "c006495eaf963e4e109784b14c7df8a9c5bc47825c17bb53dc459bce2d5ed043",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "yok (olası: KIND_BG.snow/glacier yedek yolu; bugün \"karli\")",
+  "mevcut_dosya": "yok (yedek: js/savas-arka-png.js karli)",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "Tamamen yeni yer; oyunda Buzul Zirvesi bölgesi yok (4 bölge: Vahran, Kül Geçidi, Kızıl Bahar, Sisli Çukur). Zemin karlı ve engebeli, ortada iki meşale. Kullanım noktası kararı gerekir."
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F05_sisli_bataklik_2400px.webp",
+  "sha256": "c8e812659948bdce5da285260026fddf1baa24e9aadacc6805e39eb721c0705d",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "savas-arka.js BGS.sisli için ikinci aday (ya da KIND_BG.swamp yedeği)",
+  "mevcut_dosya": "oyun-son/sahneler/savas_sisli_cukur.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Mevcut Sisli Çukur sahnesine F02 den DAHA yakın (bataklık, söğüt, su, yıkık köprü); yalnız turkuaz ışıltı yok, gri-yeşil. Sisli Çukur yenilenecekse kimlik sürekliliği için F05 daha uygun aday. Zemin: ıslak taş döşeme, düz. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F06_hisar_kusatmasi_meydan_2400px.webp",
+  "sha256": "dbcfae89818c3482e4f7b612f3a84677a1548b031be04e4bdbeebb3676b90179",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "savas-arka.js PVP_BG (mode siege → pvparena) ya da MODE_BG.siege; ui-hisar/klan Hisar savaşı",
+  "mevcut_dosya": "oyun-son/sahneler/savas_pvp_arena.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Yeni yer (hisar kapısı önü meydan). Bugün kuşatma (siege) PVP_MODES içinde ve ortak pvparena sahnesini kullanır; yalnız siege kipine ayrı anahtar verilirse korunan dosya silinmez ama o kipte görünen korunan sahnenin yerine geçer. Ön planda iki yanda taş blok/zincir halkası: 5 birimlik dizilimde uç birimlerle çakışabilir. Flamalar nötr (arma yok). Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/01_sahneler_21_9_webp/F07_P014_savas_sonucu_yenilgi_2400px.webp",
+  "sha256": "20c0544f2ce5bf9f28cc56090ce9e8d565a4d93073f199197a54e9f2415f848d",
+  "px": [
+   2400,
+   1029
+  ],
+  "oran": 2.332,
+  "oyun_noktasi": "css/p29-savas.css:9,16 (#modal .p25bres sonuç zemini; yenilgi hali)",
+  "mevcut_dosya": "oyun-son/sahneler/savas_sonuc_arkaplan.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün zafer ve yenilgi AYNI zemini kullanır (tek dosya). Yeni görsel yalnız yenilgi için: ön planda büyük miğfer + saplanmış kılıç. Sonuç kartı ortayı kapatır; miğfer (sol) ve kılıç (sağ) kartın iki yanında görünür kalır, 880x406 da kart kenarlarıyla sıkışabilir. Ayrı yenilgi zemini = yeni dosya + CSS dalı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/01_P001_Elentha_Baskenti_HUD.webp",
+  "sha256": "bf77baa932e43619378239e24d3dfac05aa617b298f5d00542c1ab1e66625a2f",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: ana HUD sancak)",
+  "mevcut_dosya": "css/v51-hud11.css + js/v51-hud11-sancak.js (2737 referansı)",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. ONAYLI ANA HUD (2737) ile çelişir: sol üst oyuncu kartı, kaynak şeridi, alt dock ve SAVAŞ düğmesi farklı yerleşimde; bina etiketleri farklı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/02_P002_Kragmir_Baskenti_HUD.webp",
+  "sha256": "29738026fbf4448c9198951b3b5e37753bf52da48902be183612f4015ffa4d0e",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: ana HUD ocak)",
+  "mevcut_dosya": "css/v51-hud11.css + js/v51-hud11-ocak.js (2739 referansı)",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. ONAYLI ANA HUD (2739) ile çelişir (aynı gerekçe)."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/03_P003_Karakter_Olustur.webp",
+  "sha256": "cf09dbad8a6f44f986751d7eea99872d8e8873a4b3e6d2f174fe7902f6025c42",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: ui-olustur.js #olz)",
+  "mevcut_dosya": "sahneler/karakter_secim_*.webp + js/ui-olustur.js",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. İç mekân salon + ortada kaide; onaylı oluşturma ekranı (ONAYLI_KARAKTER_OLUSTUR) açık hava terasıdır."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/04_P004_Karakter_ve_Canta.webp",
+  "sha256": "f4a653be7e8f68f96f6cd980517b72342baefd11388d966b0af2333f6691fd34",
+  "px": [
+   2720,
+   1531
+  ],
+  "oran": 1.777,
+  "oyun_noktasi": "yok (referans: ui-kahraman/ui-envanter)",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/05_P005_Yetenek_ve_Uzmanlik.webp",
+  "sha256": "6297d3db5522786fc793446cf7f6475e6b20ab6812e115c8e9151371ff680fcc",
+  "px": [
+   2720,
+   1531
+  ],
+  "oran": 1.777,
+  "oyun_noktasi": "yok (referans: ui-yetenek)",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/06_P006_Buyuk_Ors_Arti_Basma.webp",
+  "sha256": "3981de80570ca8596d78f153243cd134d58e62ebe8afb003cb5232820401685e",
+  "px": [
+   2720,
+   1531
+  ],
+  "oran": 1.777,
+  "oyun_noktasi": "yok (referans: Örs)",
+  "mevcut_dosya": "interiors/yemin-pazari/ors/bg.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. İÇERİK HATASI: pafta üstünde \"Başarısız olursa eşya yanabilir — Tav Közü korur\" yazıyor; bağlayıcı karar: eşya ASLA yanmaz, Tav Közü şans ×1,2, düşüş koruması Uğur Muskası. Referans olarak bile metni alınmamalı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/07_P007_Maden.webp",
+  "sha256": "b2f1669a788644902268e4c24f653f88dceeba12dfdb19534ed087809ee74e46",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: Maden)",
+  "mevcut_dosya": "interiors/*/maden/bg.webp + img/ik/gorsel/maden.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. Sahneye madenci figürü boyalı (oyun kendi madenci karelerini üstüne koyar → çift figür)."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/08_P008_PVE.webp",
+  "sha256": "781713314db1afa73eb589160bfa32e1ca14a899ef56d8f267097ee2679b74af",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: Kapı/PVE)",
+  "mevcut_dosya": "sahneler/diyar_haritasi.webp (GATE_MAP)",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. Bölge haritası Diyar Haritasından farklı bir çizim (kesik yol, kurukafa); bölge adları yazılı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/09_P009_Savas_HUD.webp",
+  "sha256": "ee25420eb48e6fd92038cebee1396bc5b20fc63f5500d072a34803fc31fcabaa",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: savaş HUD)",
+  "mevcut_dosya": "css/v31-savas-hud.css",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. Savaş HUD yerleşim referansı; can/mana çubuğu biçimi F10 V4 ile aynı dil."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/10_P010_Zafer_Aniti.webp",
+  "sha256": "d911e5d139e8867c1fd3b035621cbc79487c949b3e7fda9cb9bd47e939af2ff9",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: Zafer Anıtı)",
+  "mevcut_dosya": "sahneler/zafer_aniti.webp",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/11_P010b_Zafer_Aniti_Seref_Siralamasi.webp",
+  "sha256": "1eed6d6ed690d831c1e63097ca5d6ac1a269f1b4345d0e46e858ea144482d0e1",
+  "px": [
+   2720,
+   1531
+  ],
+  "oran": 1.777,
+  "oyun_noktasi": "yok (referans: Zafer Anıtı sıralama)",
+  "mevcut_dosya": "sahneler/zafer_aniti.webp",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/12_P011_Ansiklopedi.webp",
+  "sha256": "903f838f40b35b8ba864767375ef991c4d3e6351f0f3fb74bf14785be21cb8d0",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: Ansiklopedi)",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. Üstünde \"Seçki 115 / Arşiv\" süzgeçleri var; 00_BASLA §2: Seçki/Arşiv filtresi yeni özellik olarak EKLENMEZ."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/13_P012_Meydan_PvP.webp",
+  "sha256": "80b82845db118d2565b7ed27c0b0c54ddd9af072fd1ed74c4c9e4fb66f8a4bc0",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: Meydan)",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/14_P013_Oyuncu_Pazari.webp",
+  "sha256": "e13a8958d31aca78f317fed4e9e143b5edd38cd3922b09eba91be6b462d286ec",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: Pazar)",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/15_P014_Savas_Sonucu_Zafer.webp",
+  "sha256": "2291902cffaf92eada8d4e7550532fd8ed964fa8431857f8f38e39c017be419a",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: savaş sonucu zafer)",
+  "mevcut_dosya": "sahneler/savas_sonuc_arkaplan.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. Arkada Elentha armalı kalabalık boyalı (tek halk)."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/16_P015_Destan.webp",
+  "sha256": "30bc77ac2cb3f8fe1fb0fd4e508b25f4a194a8da59b737bcd5da19d6d3664e2d",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (referans: ui-destan.js .dsx)",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/çerçeveli UI konsept paftası (maket): içine metin, sayı, HUD ve örnek veri boyanmış; bağımsız grafik değil. 00_BASLA §1 \"taban paftalarını gerçek bağımsız grafik yerine kullanma\". Yalnız yerleşim/ton referansı. Yerleşim bugünkü B3 Destan (sol 8 bölüm, sağ resim+özet+ödül) ile aynı şema; bölüm resmi olarak P077 kullanılmış."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/17_P026_P030_Oyuncu_Karakterleri.webp",
+  "sha256": "c32620d0b91748197399c1d7162f85d8a5970873e8d4abc01ba31c13b5f4ad27",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Karakter levhası (başlıklı, numaralı, etiketli pafta). Kategori E dışı; bağımsız varlık değil."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/01_Parti1_UI_ve_Setler/18_P051_P055_Ikonik_Zirh_Setleri.webp",
+  "sha256": "edd6a3eec20d0e9e28c09f2b39d1d8ee77cb1bed509b459c25de6b077dfa5dc9",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Zırh seti levhası (yazılı pafta). Kategori E dışı; bağımsız varlık değil."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/01_P016_Elentha_Baskenti_Temiz.webp",
+  "sha256": "a82876171b6fce2bdf509a29a4d0d6ca6072f95e88816b605ec3e93840262def",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "hub2d.js S2_BG11.sancak / S2_BG.sancak (başkent)",
+  "mevcut_dosya": "oyun-son/sahneler/baskent_elentha_v11.webp (+ _20x9, baskent_elentha.webp)",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu, bina dizilimi benzer (maden sol, örs, saray, iksir, çark sağ, kristal orta, portal alt orta, han sol alt, ahır sağ alt, karaborsa çadırı). Ama: gündüz/gri-yeşil çimli (mevcut gece-mavi ıslak taş), kule/kubbe biçimleri farklı; 12 etiket koordinatı (S2_IRK11.sancak) ve onaylı HUD 2737 referans çekimi bu sahneye göre → hepsi yeniden ölçülür, SSIM≥0,90 HUD ölçümü bozulur. 20:9 türevi yok (mevcutta 2400x1080 var). Sahnede küçük yürüyen figürler boyalı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/02_P017_Kragmir_Baskenti_Temiz.webp",
+  "sha256": "35d05f2f07a4b76b7d482e8fa8f18dfb97a6623d38364d3bf6737b7d0ad5d108",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "hub2d.js S2_BG11.ocak / S2_BG.ocak (başkent)",
+  "mevcut_dosya": "oyun-son/sahneler/baskent_kragmir_v11.webp (+ _20x9, baskent_kragmir.webp)",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu; dizilim benzer, lav şelaleli kafatası kapılı kale. Portal ve kristal KIZIL (doğru). Sorunlar P016 ile aynı: etiket koordinatları (S2_IRK11.ocak), 2739 referansı, 20:9 türevi yok."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/03_P018_Yemin_Pazari_Temiz.webp",
+  "sha256": "8872051142bb5e6019c0df6a4c9ab9456ca560732a8e37d065d9cfa3636f486e",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "hub2d.js S2_CARSI_BG + S2_YER.carsi (11 nokta) + ui-hub.js:135 portal kartı",
+  "mevcut_dosya": "oyun-son/sahneler/yemin_pazari.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu: sol Elentha (mavi kubbe, altın kartal flama), sağ Kragmir (kızıl göz flama), ortada MAVİ portal. Karar: sahne yeniden üretilmez → kullanılmaz. Ön planda kalabalık ve ork demirciler boyalı; Yashka ayrı figür katmanı (S2_CARSI_FIGUR) ile çift figür riski. Haç görülmedi."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/04_P019_Vahran_Ovasi_Temiz.webp",
+  "sha256": "0b7348d855dacf4c4d364251d3e8aa718a8fe92de2b9b34224f60d5738f5731f",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "savas-arka.js BGS.vahran (ZONE_BG[1]) + destan-medya.js:6",
+  "mevcut_dosya": "oyun-son/sahneler/savas_vahran_ovasi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Kuş bakışına yakın manzara (nehir, kemer köprü, rünlü taşlar): DÜZ SAVAŞ ZEMİNİ YOK, alt yarı engebeli çim+nehir. Savaş zemini olarak UYUMSUZ kompozisyon; bölge afişi/önizleme olarak uygun (v15-pve bolge-vahran-ovasi-afis 1600x400 karşılığı). Savaş için EK7 v2 tercih edilmeli."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/05_P020_Kul_Gecidi_Temiz.webp",
+  "sha256": "63f035fca9c78ee9ce33cff0a64c04e2aecd2853f048749b5369604d04168ef1",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "savas-arka.js BGS.kulgecit (ZONE_BG[2]) + destan-medya.js:7",
+  "mevcut_dosya": "oyun-son/sahneler/savas_kul_gecidi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Yüksekten bakış, yıkık kale geçidi, dar eğimli yol: DÜZ SAVAŞ ZEMİNİ YOK → savaş zemini olarak uyumsuz; bölge afişi/önizleme adayı. Savaş için EK7 scene_kul_gecidi tercih edilmeli."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/06_P021_Han_Temiz.webp",
+  "sha256": "19b0277a9ce5ddad09a698ce66543bcbe296b7dc24ddb59cb318fabcb3cbccd1",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.han (sancak)",
+  "mevcut_dosya": "oyun-son/interiors/elentha/han/bg.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "GÖMÜLÜ FİGÜR: sağda tezgâh arkasında bira kupalı hancı boyalı. Oyun Han da ayrıca ön plan hancı katmanı koyar (ui-han.js:49 v15 han-hanci 900x1100) → ÇİFT HANCI. Yalnız Elentha armalı (Kragmir karşılığı yok). 16:9; mevcut 1584x672 (2,357) → np/fx koordinatları geçersiz."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/07_P022_Buyuk_Ors_Temiz.webp",
+  "sha256": "dc15fffcd08fba0a611b856667da6c545976fd80e3f5c2144645f28d89cf03f1",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.ors (ortak) + css Örs zemini (v13-ek ors-ocak-sahne, b3 *_ors_ocak_sahne_v6)",
+  "mevcut_dosya": "oyun-son/interiors/yemin-pazari/ors/bg.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz, ortada basamaklı büyük örs + arkada ocak: kv (kıvılcım) ve np noktası için temiz. Mevcut sahnede iki halk arması + iki demirci boyalı (ortak mekân imzası); yenisinde arma yok (nötr). 16:9 → MEKAN.ors np [0.5,0.58], fx, kv yeniden ölçülür."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/08_P023_Maden_Temiz.webp",
+  "sha256": "1c68d704739bed0670f44e3ef6c8cfdee74f653af2f6d1ade0454e2ed236cd9a",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.maden (sancak) / css/duzen.css:218 --sc-maden",
+  "mevcut_dosya": "oyun-son/interiors/elentha/maden/bg.webp, oyun-son/img/ik/gorsel/maden.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "GÖMÜLÜ FİGÜR: sağda kazma sallayan madenci + cevher vagonu boyalı. Oyun madenci karelerini (ui-sahne.js:121,147 madenci-<halk>_<poz>_<nn>) ve vagon/cevher katmanını sahnenin üstüne koyar → ÇİFT MADENCİ. Kullanılamaz; EK7 scene_elentha_maden (figürsüz) tercih."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/09_P024_Ahir_Temiz_21x9.webp",
+  "sha256": "39da39219d9f4c89ee4bf57e610163e0588cd2044321f5e512bf35af9556961f",
+  "px": [
+   3061,
+   1312
+  ],
+  "oran": 2.333,
+  "oyun_noktasi": "ic-mekan.js MEKAN.ahir (sancak)",
+  "mevcut_dosya": "oyun-son/interiors/elentha/ahir/bg.webp (+ v15-mekan ahir-sicak-isik@sancak)",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "GÖMÜLÜ FİGÜR: solda zırhlı at boyalı (Ahır ekranı binek kartlarını ayrıca gösterir; seyis yok). 21:9 (2,333) mevcut 2,357 ye en yakın oran → np/fx kayması en az. Yalnız Elentha armalı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/10_P025_Karaborsa_Temiz_21x9.webp",
+  "sha256": "3654205dd41772ab8092566fc7bcf51270463fa3bdc45b78ffc8708add3c32ea",
+  "px": [
+   3061,
+   1312
+  ],
+  "oran": 2.333,
+  "oyun_noktasi": "ic-mekan.js MEKAN.karaborsa (iki halk) + ui-karaborsa",
+  "mevcut_dosya": "oyun-son/interiors/elentha/karaborsa/bg.webp, oyun-son/interiors/kragmir/karaborsa/bg.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz yeraltı pazarı, halk arması yok → TEK görsel iki halkın ayrı sahnesinin yerine geçer (iki halk özgünlüğü kaybı). Mevcut sahnelerde kaçakçı NPC boyalı ve np dokunma noktası onun üstünde ([0.73,0.48]/[0.71,0.5]); yenisinde NPC yok → np hedefi boş tezgâha düşer."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/11_P031_P035_NPC_Karakterleri.webp",
+  "sha256": "6899550cc39ae8dce6a8198f2733350d7151eb0f94ee3e4bb6a19bd0e53539f0",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı/numaralı NPC levhası (pafta). Kategori E dışı; bağımsız varlık değil."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/12_P036_P040_Yaratiklar.webp",
+  "sha256": "8ef388082b8238e56cf939104ea38ed43fd5e2fb52c735192ed5c4c5ae300fe9",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı yaratık levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/13_P041_P045_Bosslar.webp",
+  "sha256": "3a0ffd446c073f70939c5bf30c049556e9db1c60709de48e7cfe8335142cc587",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı boss levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/14_P046_P050_Ikonik_Silahlar.webp",
+  "sha256": "1f64ac106b6fe6f42ca73628667346c814d3f655291b2f055354b9dc9a329a27",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı silah levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/15_P056_P060_Ikonik_Kalkanlar.webp",
+  "sha256": "02eeeabb91d15e87a2606cd5bfb6e999bc6fe4bade10c84b45ed02565ec6881f",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı kalkan levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/16_P061_P065_Binekler.webp",
+  "sha256": "c4b6b27fc94e5f211e46f51d95ba459c9e628d0d67eadd708b127752b267d3b6",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı binek levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/17_P066_P070_Islevsel_Ikonlar.webp",
+  "sha256": "2594b7d7db734d32e2670fc6ff94ee5b4e9f03b724a736b0e7d7f94fee5d3b4c",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı ikon levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/02_Parti2_Mekanlar_ve_Levhalar/18_P071_P075_Animasyon_VFX.webp",
+  "sha256": "fa747015a13ed7666ede8549dc5b49fcce12a90d86e0bd3397699310aa83bac3",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok",
+  "mevcut_dosya": "—",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "Yazılı VFX levhası (pafta). Kategori E dışı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/03_Destan_Bolum_Illustrasyonlari/01_P076_Destan_Bolum_1_Iki_Taht.webp",
+  "sha256": "863aba257f7a2afe6900d16d4a34bc3adee9ce2b1a4bcad86b35e7d3a7b4eeed",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(1,*,intro/outro)",
+  "mevcut_dosya": "interiors/<halk>/taht-salonu/bg.webp (intro), sahneler/savas_vahran_ovasi.webp (outro)",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: ortada rünlü Yemin Taşı, solda Kragmir kalesi (lav), sağda Elentha kalesi. Halktan bağımsız tek görsel (bugün intro halka göre taht salonu)."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/03_Destan_Bolum_Illustrasyonlari/02_P077_Destan_Bolum_2_Kirilan_Yemin.webp",
+  "sha256": "9b5ed199b6b48a814573df3ccc01c4b095071d88a81e82e6b3ef30eee8d793cd",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(2,*)",
+  "mevcut_dosya": "minidizi-03 kapağı",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: çatlayan Yemin Taşı; solda çekiçli taçlı ork, sağda TAÇLI KADIN insan savaşçı. Destan metniyle denetlenmeli: Elentha tarafındaki taçlı figür kadın (Kral Edran erkek) — kimlik/hikâye tutarlılığı ŞÜPHELİ."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/03_Destan_Bolum_Illustrasyonlari/03_P078_Destan_Bolum_3_Demirdis.webp",
+  "sha256": "cdad0f2dab59c96052ba58672bf53907bbf187b1de6a73b24a540c0f87c4ec94",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(3,*)",
+  "mevcut_dosya": "sahneler/savas_vahran_ovasi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: savaş alanında ölü zırhlı orkun başında çekiçli genç ork (Volgar/Ugrath sahnesi). Onaylı Volgar portresiyle (img/ik/gorsel/volgar.webp) yüz/zırh tutarlılığı ayrıca bakılmalı."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/03_Destan_Bolum_Illustrasyonlari/04_P079_Destan_Bolum_5_Ucuncu_El.webp",
+  "sha256": "dee9d0f007a038734e57bdd1551131154a90caa862b04233deb1c111ad7b02ec",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(5,*)",
+  "mevcut_dosya": "sahneler/savas_sisli_cukur.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: gece, dere kenarında kapüşonlu insan okçu kadın ile ork karşılıklı el uzatıyor; çamurda ayak izleri."
+ },
+ {
+  "kaynak": "TABAN/01_PILOT_80_V4/03_Destan_Bolum_Illustrasyonlari/05_P080_Destan_Bolum_8_Tarihin_Kulleri.webp",
+  "sha256": "a7a7e4eae23dd4be8eccce9226e8dfabbb75acfb1d7b316ad28110f20360a314",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(8,*)",
+  "mevcut_dosya": "sahneler/savas_sisli_cukur.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: Yemin Taşı önünde insan şövalye + ork yan yana, sağda kül renkli kapüşonlu tarikatçı; iki ordu arkada."
+ },
+ {
+  "kaynak": "TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/01_Destan_Bolum_4_Sozun_Bedeli.webp",
+  "sha256": "0baa12fce2122c8137218931a5afefa36f764d47295b760c32fca1e7dbcfed50",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(4,*) (intro: null, outro: minidizi-05)",
+  "mevcut_dosya": "minidizi-05 kapağı",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: arşivde yanık tutanak okuyan altın taçlı erkek (Edran) ve fenerli kadın (Lira); Elentha kartal arması. Yalnız Elentha bakışı; Kragmir oyuncusu için karşılık yok."
+ },
+ {
+  "kaynak": "TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/02_Destan_Bolum_6_Kizil_Bahar.webp",
+  "sha256": "12854c51348aece88b6ebba3107fbc24eb8b78483a6cff3277e8c9a53dd0646b",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(6,*)",
+  "mevcut_dosya": "sahneler/savas_kizil_bahar.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: çamurlu meydanda çekiçli ork ile kılıçlı insan şövalye karşı karşıya, arkada Yemin Taşı."
+ },
+ {
+  "kaynak": "TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/03_Destan_Bolum_7_Tasin_Sirri.webp",
+  "sha256": "b868be2ed93d05cee86b9b8b10c462aed44dbac05b1e63209ccf5d07aeca7f0e",
+  "px": [
+   2720,
+   1530
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "destan-medya.js destanMedia(7,*) (intro: null, outro: minidizi-08)",
+  "mevcut_dosya": "minidizi-08 kapağı",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Bugün Destan resimleri mevcut sahnelerden seçilir (js/destan-medya.js:14-20: taht salonu, savaş zeminleri, minidizi kapakları); bölüme özgü illüstrasyon yuvası yok. Yeni anahtar eklemek korunan dosyayı silmez ama Vahran Destanı V2 ekranında görünen görseli değiştirir → karar sende. Figürlü tam sahne; yazı yok, haç görülmedi. 2720x1530 → çalışma türevi gerekir. İçerik: gece, taşa el basan ork ve fenerli insan kadın; arkada kapüşonlu üç figür ve atlı şövalye."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/hub_haritalar/map_elentha_klan_obasi_1920x1080.webp",
+  "sha256": "2fc42c716c8ae53d1d36770532c6460883581e688eb1dcf2b39f8794c2cbebe5",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "hub2d.js S2_KLAN_BG.sancak + S2_YER.klan (10 nokta) + ui-hub.js:136",
+  "mevcut_dosya": "oyun-son/sahneler/klan_obasi_elentha.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Karar: sahne YENİDEN ÜRETİLMEZ → kullanılmaz. Ayrıca PIN JSON u bu dosyayı gösterdiği hâlde koordinatlar bu görsele OTURMUYOR (ölçüldü, 8 pinden 4 ü kayık): klan_portali (0.50,0.20) portalın sağındaki sur duvarına, talim_alani (0.82,0.53) demirci ocağına, klan_demircisi (0.78,0.72) talim alanına, klan_pazari (0.32,0.58) boş çimene düşüyor. Aynı pinler MEVCUT sahneye 8/8 oturuyor. Kompozisyon: köşeli sur, köprülü kapı; mevcut yuvarlak sur."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/hub_haritalar/map_kragmir_klan_obasi_1920x1080.webp",
+  "sha256": "364882ffdd2fc9218f5909166c67dab7d9cb26946c3ea2c05060dbacf9118f59",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "hub2d.js S2_KLAN_BG.ocak + S2_YER.klan (10 nokta) + ui-hub.js:136",
+  "mevcut_dosya": "oyun-son/sahneler/klan_obasi_kragmir.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Karar: sahne yeniden üretilmez → kullanılmaz. Pin uyumsuzluğu Elentha ile aynı (klan_portali kapının sağına, talim_alani demirciye, klan_demircisi talim alanına). \"Portal\" burada girdaplı kızıl geçit değil, turuncu ateşli kemerli kapı: Işınlanma Kapısı okunurluğu zayıf (mevcut sahnede kızıl girdap)."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/hub_haritalar/map_yemin_pazari_1920x1080.webp",
+  "sha256": "17c7413738c63b1fc6013b92d8e991ccd9b9696f23c2c284ebdae0cd6e2a97a7",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "hub2d.js S2_CARSI_BG + S2_YER.carsi (11 nokta) + ui-hub.js:135",
+  "mevcut_dosya": "oyun-son/sahneler/yemin_pazari.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Karar: sahne yeniden üretilmez → kullanılmaz. KUSURLAR: (1) HAÇ: sol üstte Elentha yapısının çatı tepeliğinde belirgin haç (≈ x 105, y 85 px). (2) Portal mavi+turuncu karışık girdap (ortak pazar için kabul edilebilir, ama mevcut mavi). (3) Ön planda yürüyen kalabalık boyalı; Yashka ayrı figür katmanı. 6 pin bu görsele kabaca oturuyor (portal tam; halvor arabada; karaborsa sağdaki demirci tezgâhında — karaborsa değil demirci görünüyor)."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_elentha_han_1920x1080.webp",
+  "sha256": "97e1c84f441a1341eb67d8a86bb0a550cffe1e6c86bfb16130ba898dea3ec57c",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.han.sancak",
+  "mevcut_dosya": "oyun-son/interiors/elentha/han/bg.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "FİGÜRSÜZ (iyi): mevcut sahnede hancı + müşteriler boyalı ve üstüne v15 han-hanci katmanı geliyor (çift hancı sorunu); yeni sahne bu çakışmayı ÇÖZER, hancı yalnız katmandan gelir. Kartal armalı mavi flamalar doğru. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür. Tezgâh solda (mevcutta sağda): np [0.78,0.56] ve ön plan hancı konumu değişir."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_kragmir_han_1920x1080.webp",
+  "sha256": "5e6926382d502475f901f67bca20b82c8bf0a602eff12e9648cd420803bcfed0",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.han.ocak",
+  "mevcut_dosya": "oyun-son/interiors/kragmir/han/bg.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "FİGÜRSÜZ (iyi; mevcutta ork hancı boyalı + v15 han-hanci@ocak ve han-kizil-sancak katmanı). Kızıl göz flamaları doğru; duvarda zaten 4 kızıl flama var → v15 han-kizil-sancak katmanı fazlalık olur. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür. Tezgâh solda, ortada ateş çukuru."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_elentha_ahir_1920x1080.webp",
+  "sha256": "2d052d5f7927425df2c66c45496c70506809e293206f185f996a3c83a0f3e144",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.ahir.sancak",
+  "mevcut_dosya": "oyun-son/interiors/elentha/ahir/bg.webp (ve V15 ahir-sicak-isik@sancak adayı)",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz, at yok; simetrik koridor, ortada kapıdan kale manzarası. Mevcutta seyis + atlar boyalı ve np seyisin üstünde [0.71,0.58]; yenisinde NPC yok → np boş zemine düşer (Ahır paneli \"Paneli Aç\" ile açılır, işlev kaybı yok). Kartal flamaları doğru. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_kragmir_ahir_1920x1080.webp",
+  "sha256": "833dfffd243b890cfd9ca3084805e6a2885df3db49d3e016975595e06532f563",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.ahir.ocak",
+  "mevcut_dosya": "oyun-son/interiors/kragmir/ahir/bg.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz mağara-ahır, demir kafesler, kızıl göz flamaları doğru. Çok karanlık; panel açıkken okunurluk düşük. Mevcutta ork seyis + kurt boyalı. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_elentha_maden_1920x1080.webp",
+  "sha256": "153f8337256b7cddafb4369ce87728c6d76b4bfa6e6ebe8be521b8c6ffd4ef03",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.maden.sancak (alt panel) / css/duzen.css:218 --sc-maden",
+  "mevcut_dosya": "oyun-son/interiors/elentha/maden/bg.webp, oyun-son/img/ik/gorsel/maden.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz (iyi) ama ortaya boş CEVHER VAGONU + ray boyalı: oyun vagon/cevher katmanını ve madenci karelerini üstüne koyar (ui-sahne.js mn-stage) → çift vagon riski, madenci yürüyüş hattı raya denk gelmeli. Mavi kristaller az (mevcut sahne kristal ağırlıklı). 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_kragmir_maden_1920x1080.webp",
+  "sha256": "45ba6771c4772b7a657b9227d68c1f9685864e5fa0a69abe965d2e9592bd526a",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.maden.ocak",
+  "mevcut_dosya": "oyun-son/interiors/kragmir/maden/bg.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz; lav, kızıl kristal, ray. Zemin ortası boş (madenci katmanına uygun). Kragmir kimliği doğru. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_elentha_klan_karargahi_1920x1080.webp",
+  "sha256": "e7042402d28261b51d1083ba90708440a2d8d8fc44d39eae642772ee57b8f554",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.klan.sancak (arma bindirme noktaları)",
+  "mevcut_dosya": "oyun-son/interiors/elentha/klan-karargahi/bg.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Figürsüz yarı açık köşk, harita masası, arkada kale. Flamalarda Elentha KARTAL arması boyalı: mevcut sahnede BOŞ sancaklar var ve oyun klan armasını bindiriyor (MEKAN.klan.sancak.arma [[0.36,0.3,3.6],[0.955,0.25,3.4]]) → yeni görselde boş sancak yok, klan arması kartalın üstüne biner. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_kragmir_klan_karargahi_1920x1080.webp",
+  "sha256": "6cfc228382b0abce7b74a1f10364c6b12b96dae16821956d92a038c3a5c397ee",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.klan.ocak",
+  "mevcut_dosya": "oyun-son/interiors/kragmir/klan-karargahi/bg.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "İÇ MEKÂN DEĞİL: açık hava ordugâhı (kamp ateşi, davullar, arkada kale). Elentha karşılığı yarı kapalı köşk → iki halk tutarsız; \"Klan Karargâhı\" iç mekân mantığına ve mevcut taş salona aykırı. Flamada kızıl göz boyalı, boş sancak yok (arma bindirme sorunu aynı). 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_elentha_taht_salonu_1920x1080.webp",
+  "sha256": "3a2bd22d64cdc2166a680e05465de918a48a62d0a6ebaba1c63d1d3f54f6f27b",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.taht.sancak + destan-medya.js:5 + ui-destan.js:23 + ui-ayarlar.js:89 (grafik önizleme)",
+  "mevcut_dosya": "oyun-son/interiors/elentha/taht-salonu/bg.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "TAHT BOŞ: mevcut sahnede Kral Edran tahtta boyalı ve np dokunma noktası onun üstünde ([0.74,0.55]); yenisinde kral yok → Otağ ekranı kralsız kalır ya da ayrı kral katmanı gerekir (edran.webp var). Gül pencereli gotik salon; haç görülmedi. Taht ortada (mevcutta sağda). 4 kullanım noktası etkilenir. 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_kragmir_kral_otagi_1920x1080.webp",
+  "sha256": "fda4da1deabf4cfcb39332465d05ec480d0f25af422c0fd105e5b9b517ead799",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js MEKAN.taht.ocak + destan-medya.js:5 + ui-destan.js:23 + ui-ayarlar.js:89",
+  "mevcut_dosya": "oyun-son/interiors/kragmir/taht-salonu/bg.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "TAHT BOŞ (mevcutta Volgar boyalı; np [0.69,0.55]). Dikenli demir salon, zincirler, kızıl göz flamaları doğru. Dosya adı \"kral_otagi\" (slot: taht-salonu). 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/karakter_secimi/scene_elentha_karakter_secimi_1920x1080.webp",
+  "sha256": "f4273a1dd3cf9fe3d059840866774f2876d2e761ac2270531abefa2c53a9272e",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "karakter-sahne.js:292 BG.sancak + css/p28-arka.css:4 (--kx-stage) + ui-kahraman.js:46 + ui-karakter/ui-olustur",
+  "mevcut_dosya": "oyun-son/sahneler/karakter_secim_elentha.webp",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı kompozisyon şeması (iki flama + ortada yuvarlak taş kaide) → kaide alt-ortada, BG_ODAK uyumlu. Fark: gündüz karlı dağ + şelale yerine alacakaranlık kale manzarası; kaide altın işlemeli beyazdan gri taşa. Karakter kaidesi için ayrıca v16 karakter-kaidesi@sancak katmanı var; çift kaide olmamasına bakılmalı. Özgün açılış/oluşturma kompozisyonu korunan."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/karakter_secimi/scene_kragmir_karakter_secimi_1920x1080.webp",
+  "sha256": "b68737e61509319ff7ef7fdffb80bed467b52a3f1c92d5274513d9c95694f760",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "karakter-sahne.js:292 BG.ocak + css/p28-arka.css:5 + ui-kahraman.js:46",
+  "mevcut_dosya": "oyun-son/sahneler/karakter_secim_kragmir.webp",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı şema; kızıl göz flamaları doğru. Çok doygun kızıl-turuncu gök ve lav: yeşil tenli ork kahramanın okunurluğu ve \"sade, az altın/az doygun\" kullanıcı beğenisi açısından riskli. Kaide koyu ve küçük."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/savas_ve_etkinlik/scene_vahran_ovasi_v2_1920x1080.webp",
+  "sha256": "db152ef71db03419fc1dc0e91936a61966f0bdc7b1af77bc96aa14d560f94d45",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "savas-arka.js BGS.vahran (ZONE_BG[1]) + css/b3-g2.css + destan-medya.js:6",
+  "mevcut_dosya": "oyun-son/sahneler/savas_vahran_ovasi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu: mevcut = bulutlu ova, kuru ağaçlar, dikili taşlar (kasvetli); yeni = güneşli yeşil tepe + ELENTHA TARZI KALE + köprü. Tarafsız savaş ovasına tek halkın kalesi girmiş (Kragmir oyuncusu için de aynı zemin) → halk tarafsızlığı ŞÜPHELİ. Alt %35 düz taş döşeme, birim yerleşimine uygun. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/savas_ve_etkinlik/scene_kul_gecidi_1920x1080.webp",
+  "sha256": "439a6e8a16f220338d211729039e3675152f127656391357f7d0710fd1518576",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "savas-arka.js BGS.kulgecit (ZONE_BG[2]) + destan-medya.js:7",
+  "mevcut_dosya": "oyun-son/sahneler/savas_kul_gecidi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı yerin yeni yorumu: mevcut = lav çatlaklı volkanik geçit (kızıl-siyah); yeni = soluk kahverengi, yıkık kale suru, uzakta volkan; LAV/KOR YOK → \"Kül Geçidi\" sıcak kimliği ve ZEMIN_TON.kulgecit (sıcak) ile uyum zayıf. Zemin düz kül taşı, uygun. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/savas_ve_etkinlik/scene_boss_magarasi_v2_1920x1080.webp",
+  "sha256": "b44389a7da870878c4d5031e1784feb23c1fc414369a25d1ec12455e00c38a3f",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "savas-arka.js BOSS_BG bossmag (bölge boss u + baskin)",
+  "mevcut_dosya": "oyun-son/sahneler/savas_boss_magarasi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Mevcut = doğal mağara, ışık huzmesi; yeni = yontma sütunlu salon, altıgen döşeme, turuncu+mavi kristaller. Daha \"zindan salonu\" görünümlü; mağara kimliği zayıflar ama zemin çok temiz ve düz. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/savas_ve_etkinlik/scene_zafer_arka_plani_1920x1080.webp",
+  "sha256": "fe95b418d0d1efdab90ef33ffcbb49c5a8ccd159fbbfdcf2d7c502de3eb6fb6b",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "css/p29-savas.css:9,16 (#modal .p25bres sonuç zemini; zafer hali)",
+  "mevcut_dosya": "oyun-son/sahneler/savas_sonuc_arkaplan.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Yeni: iki yanda kemerli taş köşk, ortada güneş huzmesi (zafer duygusu). Mevcut tek nötr zemin (kasvetli ova) hem zafer hem yenilgide. Ortası boş → sonuç kartı için uygun. Nötr, arma yok. F07 (yenilgi) ile çift olarak düşünülmüş."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/savas_ve_etkinlik/scene_balik_alani_1920x1080.webp",
+  "sha256": "34a593ed5b1e3809905d6966548eb1778b28f79b57bcebd283cf2934b50c7687",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "css/p29-mekan.css:4 + css/p33-kabul.css:91 (Balık Tut sahnesi) / duzen.css:216 --sc-balik-tut",
+  "mevcut_dosya": "oyun-son/sahneler/sahne_balik_tutma.webp (ve img/ik/gorsel/balik-tut.webp)",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Mevcut sahneyle NEREDEYSE AYNI kompozisyon (göl, çamlar, fenerli iskele, sepet); fark alacakaranlık mor ton ve iskelenin sağa uzanması. En düşük riskli değişim; olta/şamandıra konumu (ui-balik) iskele ucuna göre yeniden bakılmalı."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/zindanlar_5/dungeon_01_kadim_tas_mahzen_1920x1080.webp",
+  "sha256": "25feeafe6d733d185cfa036a6f11d9a19983f7aaccdef975b09188bed2a46639",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "belirsiz: savas-arka.js ZINDAN_BG.seal (zmuhur) ya da .well (zkuyu); ui-zindan.js:18 ZSAHNE",
+  "mevcut_dosya": "oyun-son/sahneler/zindan_muhurlu_oda.webp (en yakın) / zindan_dipsiz_kuyu.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "SUPHELI",
+  "not": "KANONIK json \"zindan_5_kimlik_esleme\" yalnız zindan_1..5 → dosya verir; OYUN KİMLİĞİ (well/depth/rift/seal/kule) eşlemesi YOK ve adlar oyundaki 5 zindanla (Dipsiz Kuyu, Yeraltı Ocağı, Gök Yarığı, Mühürlü Oda, Kül Kulesi) örtüşmüyor. Görsel: tonozlu taş mahzen, tavanda ızgaralı açıklık, meşaleler. Mühürlü Oda ya (taş salon) benzer ama MÜHÜRLÜ KAPI yok; Dipsiz Kuyu ya (tavandan ışık) benzer ama kuyu yok. Dipsiz Kuyu için KAPANIS/04 dipsiz-kuyu daha yeni ve adı eşleşiyor. Zemin düz."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/zindanlar_5/dungeon_02_zehirli_bataklik_1920x1080.webp",
+  "sha256": "5488caaf9bd734af6cd0bea321b3678d97bf7a953382d37d9c44c76f6fef7a03",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (oyunda karşılığı olan zindan yok)",
+  "mevcut_dosya": "yok",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "KANONIK json \"zindan_5_kimlik_esleme\" yalnız zindan_1..5 → dosya verir; OYUN KİMLİĞİ (well/depth/rift/seal/kule) eşlemesi YOK ve adlar oyundaki 5 zindanla (Dipsiz Kuyu, Yeraltı Ocağı, Gök Yarığı, Mühürlü Oda, Kül Kulesi) örtüşmüyor. Görsel: yeşil sisli bataklık, yıkık gotik harabe. Oyundaki hiçbir zindana karşılık gelmiyor (Sisli Çukur BÖLGE sahnesine tema olarak yakın ama yeşil). Haç görülmedi. Yeni içerik açmadan kullanım noktası yok."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/zindanlar_5/dungeon_03_volkanik_lav_ocagi_1920x1080.webp",
+  "sha256": "958ba7924139a7662b6166b7651112a15faaca51108b87dde3759686193f66d6",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "savas-arka.js ZINDAN_BG.depth (zocak) + ui-zindan.js:18 ZSAHNE.depth",
+  "mevcut_dosya": "oyun-son/sahneler/zindan_yeralti_ocagi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "KANONIK json \"zindan_5_kimlik_esleme\" yalnız zindan_1..5 → dosya verir; OYUN KİMLİĞİ (well/depth/rift/seal/kule) eşlemesi YOK ve adlar oyundaki 5 zindanla (Dipsiz Kuyu, Yeraltı Ocağı, Gök Yarığı, Mühürlü Oda, Kül Kulesi) örtüşmüyor. Görsel olarak Yeraltı Ocağı nın karşılığı (ocak, lav, zincir). Aynı slot için KAPANIS/04 yeralti-ocagi de var ve KAPANIS > EK_URETIM → bu dosya ikinci aday. Zemin düz taş, lav arkada (mevcutta zemin resmin alt %19 u, ky 2.42 özel ayarı)."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/zindanlar_5/dungeon_04_buzul_kristal_tapinagi_1920x1080.webp",
+  "sha256": "9e14b8c4b2437d82aff5e60050af4bcacb5af26820d06ff3184b5747f963ae38",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "yok (oyunda karşılığı olan zindan yok)",
+  "mevcut_dosya": "yok (tema olarak sahneler/banner_kristal_nobeti.webp e yakın)",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "KANONIK json \"zindan_5_kimlik_esleme\" yalnız zindan_1..5 → dosya verir; OYUN KİMLİĞİ (well/depth/rift/seal/kule) eşlemesi YOK ve adlar oyundaki 5 zindanla (Dipsiz Kuyu, Yeraltı Ocağı, Gök Yarığı, Mühürlü Oda, Kül Kulesi) örtüşmüyor. Görsel: buzlu tapınak, mavi kristaller. Oyunda buz zindanı yok; Kristal Nöbeti afişine (buzlu kemerler + kristal) tema olarak yakın ama o bir afiş, savaş zemini değil (Kristal Nöbeti savaşının zemini bugün ZINDAN_BG de yok)."
+ },
+ {
+  "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/zindanlar_5/dungeon_05_sonmus_mabet_1920x1080.webp",
+  "sha256": "0dbea0a9fe9e99c981044d6f0a84d850c95090cddcc1a1730f271721f3117ca0",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "belirsiz: savas-arka.js ZINDAN_BG.kule (zkule) ya da .rift (zyarik)",
+  "mevcut_dosya": "oyun-son/sahneler/zindan_kul_kulesi.webp / zindan_gok_yarigi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "SUPHELI",
+  "not": "KANONIK json \"zindan_5_kimlik_esleme\" yalnız zindan_1..5 → dosya verir; OYUN KİMLİĞİ (well/depth/rift/seal/kule) eşlemesi YOK ve adlar oyundaki 5 zindanla (Dipsiz Kuyu, Yeraltı Ocağı, Gök Yarığı, Mühürlü Oda, Kül Kulesi) örtüşmüyor. Görsel: çatısı çökmüş gotik mabet, tutulmuş ay. Kül Kulesi (dumanlı kule salonu) ve Gök Yarığı (fırtınalı açık gök, yıkık kemerler) arasında; ikisine de tam oturmuyor (kor/kül yok, şimşek yok). Haç görülmedi. Zemin düz."
+ },
+ {
+  "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/diyar_haritasi_1920x1080.webp",
+  "sha256": "a7f97e17df08ab63fcee8a3b3101d591bc207b722b886785f014301912f88235",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ui-dunya.js:302 DIYAR_URL (+ZPIN 306-311, ZHIT 305) + ui-battle.js:59 GATE_MAP/GATE_MX + ui-hub.js:667 diyarMap",
+  "mevcut_dosya": "oyun-son/sahneler/diyar_haritasi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "KORUNAN Diyar Haritası ile ÇELİŞİR: (1) coğrafya farklı — onaylı haritada Sisli Çukur KB karlı, Kül Geçidi KD volkanik, Vahran orta-doğu yeşil, Kızıl Bahar güney KIZIL AĞAÇLIK; yenisinde batı yeşil / doğu volkanik ikiye bölünmüş, kızıl bölge ve ayrı sisli bölge YOK; (2) yazısız/kurdelesiz ve armasız (onaylıda başlık + 7 kurdele + 2 arma boyalı; ZPIN kurdele konumlarına ayarlı); (3) oran 16:9 (onaylı 2336x1752 = 4:3) → ZPIN/ZHIT/GATE_MX in tamamı geçersiz; (4) çözünürlük düşük (1920 < 2336). Parşömen/eski harita üslubu REV04 diline yakın ama dört bölge okunmuyor."
+ },
+ {
+  "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/zafer_aniti_1920x1080.webp",
+  "sha256": "f48a7f29753573ca81ce971b112a031e9e4e14772db9caf0fa653065a4e4d9ac",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "ic-mekan.js:44 MEKAN.zafer (yol, oran 512/217, fx) + css/p31-atmosfer.css:8",
+  "mevcut_dosya": "oyun-son/sahneler/zafer_aniti.webp",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Mevcut = İÇ MEKÂN, mor-pembe ışıklı salon içinde anıt (2048x868, 2,36:1; kullanıcı Gemini sürümünü reddedip GPT 2048x868 i seçmişti); yeni = AÇIK HAVA meydanı, bulutlu gök, yeşil patinalı dikilitaş. Tamamen farklı yorum. Haç yok (yakın plan bakıldı: defne çelengi + yuvarlak madalyon). Oran 16:9 → MEKAN.zafer.oran ve 3 fx noktası yeniden ölçülür. Anıt ortada; panel (pan 58) açıkken anıt kapanır."
+ },
+ {
+  "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/dipsiz-kuyu_1920x1080.webp",
+  "sha256": "a94b3a0bf03cf204decebdcd6067c6f425047c4dd2885b757110f65a6f6c265a",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "GORSEL.dosya[\"dipsiz-kuyu\"] → --sc-dipsiz-kuyu (css/duzen.css:205,212) ; manifest notu \"düz savaş zemini\" → savas-arka.js ZINDAN_BG.well",
+  "mevcut_dosya": "oyun-son/img/ik/gorsel/dipsiz-kuyu.webp (1600x738) ; sahneler/zindan_dipsiz_kuyu.webp",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "ANAHTAR EŞLEŞİYOR (GORSEL.dosya dipsiz-kuyu; 42 korunan sahneden biri DEĞİL) ama kullanım amacı farklı: mevcut gorsel/dipsiz-kuyu = dışarıdan kuyu ağzı manzarası (kart/satır önizlemesi, 2,17:1); yeni = kuyunun İÇİ, yeşil sisli su, zincirler, düz taş zemin (savaş zemini kompozisyonu, 16:9). --sc yuvasına konursa kart önizlemesi değişir (cover kırpma: üst/alt gider, sorun değil). Savaş zemini olarak zindan_dipsiz_kuyu.webp yerine konursa KORUNAN_YERINE_ADAY olur (yeşil ton; mevcut mavi-gri, ZEMIN_TON.zkuyu soğuk mavi)."
+ },
+ {
+  "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/yeralti-ocagi_1920x1080.webp",
+  "sha256": "1ac64d43c1aec4aa01f73fdc62157069d17f9d9ec69adf2a7888c3aeebcb6054",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "GORSEL.dosya[\"yeralti-ocagi\"] → --sc-yeralti-ocagi (css/duzen.css:206,213) ; manifest \"düz bazalt zemin\" → ZINDAN_BG.depth",
+  "mevcut_dosya": "oyun-son/img/ik/gorsel/yeralti-ocagi.webp (1600x738) ; sahneler/zindan_yeralti_ocagi.webp",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "ANAHTAR EŞLEŞİYOR (GORSEL.dosya; korunan 42 de değil). Mevcut gorsel = dış kapı (çark armalı altın kapı, kızıl flamalar; flamada ÇEKİÇ benzeri arma var); yeni = iç salon, lav kanalları, düz zemin (savaş zemini kompozisyonu). --sc yuvası için uygun; zindan_yeralti_ocagi.webp yerine konursa KORUNAN_YERINE_ADAY."
+ },
+ {
+  "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/koru-sancak_oba_avi_1920x1080.webp",
+  "sha256": "8531f36c215539376f3a50bb7ae64193f4bc639ad69ee2bbbe57de8f00989cfa",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "GORSEL.dosya[\"koru-sancak\"] → --sc-koru-sancak (css/duzen.css:202 öğretici #tut .tscrim) ; manifest ayrıca \"Oba Avı savaş sahnesi\" diyor → ZINDAN_BG.clanboss (obaavi)",
+  "mevcut_dosya": "oyun-son/img/ik/gorsel/koru-sancak.webp (1600x738) ; sahneler/savas_oba_avi_arena.webp",
+  "halk": "sancak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "ÇİFT AMAÇLI ADLANDIRMA: (a) koru-sancak yuvası için UYGUN — figürsüz orman açıklığı, yıkık kemer, sönmüş ateş; mevcut gorsel/koru-sancak ta oturan şövalye boyalı (öğretici perdesinde koyu örtü altında). (b) \"Oba Avı\" savaş zemini olarak UYUMSUZ: korunan savas_oba_avi_arena kemikli tozlu arena; bu görsel orman ve iki halkın ortak klan boss zemini olamaz (dosya adı sancak). Oba Avı için kullanma."
+ },
+ {
+  "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/koru-ocak_1920x1080.webp",
+  "sha256": "3f66b8334f6188f281fa352a0493154eb8a6a127139bc6ab46491702943e455e",
+  "px": [
+   1920,
+   1080
+  ],
+  "oran": 1.778,
+  "oyun_noktasi": "GORSEL.dosya[\"koru-ocak\"] → --sc-koru-ocak (css/duzen.css:203 öğretici #tut .tscrim)",
+  "mevcut_dosya": "oyun-son/img/ik/gorsel/koru-ocak.webp (1600x738)",
+  "halk": "ocak",
+  "korunanla_celiski": false,
+  "hukum": "UYGUN",
+  "not": "Anahtar eşleşiyor, korunan 42 de değil. Figürsüz yanık koru, dikili taşlar, kızıl köz; mevcutta oturan ork izci boyalı. Öğretici perdesi (cover, 50% 40%) için uygun; Kragmir tonu doğru. Not: öğretici SAVAŞ zemini ayrı (BGS.orman, p26-orman-png.js) — bu dosya onun yerine geçmez."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_hisar_ocak_960x320.webp",
+  "sha256": "dcf78eab734205098d9e2b6340f047f045bbcd4b7fffdd8393ca03e45d0e297c",
+  "px": [
+   960,
+   320
+  ],
+  "oran": 3.0,
+  "oyun_noktasi": "P24[\"ban_hisar_ocak\"] (bugün ÇAĞRILMIYOR) ; canlı nokta: ui-hisar.js:9 HISAR_BAN + ui-klan.js:296",
+  "mevcut_dosya": "oyun-son/img/ik/p24/ban_hisar_ocak.webp (1200x509, atıl) ; sahneler/banner_karakaya_hisari.webp (canlı, korunan)",
+  "halk": "ocak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "P24 anahtarı birebir ama o anahtar P29 dan beri kullanılmıyor; canlı afiş tek ortak korunan dosya (iki halk aynı). Yeni: lavlı Kragmir kalesi + GÖRSELE BOYANMIŞ süslü metal çerçeve (4 köşe). 3:1 ve 960 px; canlı afiş 16:9 1376 px, CSS cover ile kırpılınca çerçevenin köşeleri kesilir/yarım görünür. \"Karakaya Hisarı\" tek tarafsız hisar iken halka göre iki farklı kale göstermek içerik kararı."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_hisar_sancak_960x320.webp",
+  "sha256": "f1cf200d4231614c54fbab3f343d6f85d814a6806ac49dc62b3ac04c2d8d105f",
+  "px": [
+   960,
+   320
+  ],
+  "oran": 3.0,
+  "oyun_noktasi": "P24[\"ban_hisar_sancak\"] (atıl) ; canlı: ui-hisar.js:9 HISAR_BAN",
+  "mevcut_dosya": "oyun-son/img/ik/p24/ban_hisar_sancak.webp (atıl) ; sahneler/banner_karakaya_hisari.webp (korunan)",
+  "halk": "sancak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Aynı gerekçe. Beyaz Elentha kalesi, mavi flamalar; boyalı çerçeve; 3:1/960 px. Haç görülmedi."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_karaborsa_960x320.webp",
+  "sha256": "6796b51b3a8dbdbf26b05919b1660d7c57f988aac87b42baf63ba76a1c649bf2",
+  "px": [
+   960,
+   320
+  ],
+  "oran": 3.0,
+  "oyun_noktasi": "P24[\"ban_karaborsa\"] (atıl) ; canlı: ui-karaborsa.js:8-9",
+  "mevcut_dosya": "oyun-son/img/ik/p24/ban_karaborsa.webp (atıl) ; sahneler/banner_karaborsa.webp (korunan)",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Yeraltı pazarı, kapüşonlu kaçakçılar, sandıklar; boyalı çerçeve. Canlı afiş korunan dosya. 3:1/960 px; mevcut 16:9 1376 px."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_kervan_960x320.webp",
+  "sha256": "b507437dda5bf61d6708cc8e4f1c09f2b292cd92de77c04b67ce4713f4fa8ddd",
+  "px": [
+   960,
+   320
+  ],
+  "oran": 3.0,
+  "oyun_noktasi": "P24[\"ban_kervan\"] (atıl) ; canlı: ui-odeme.js:188 (--kv-ban)",
+  "mevcut_dosya": "oyun-son/img/ik/p24/ban_kervan.webp (atıl) ; sahneler/banner_kervan.webp (korunan)",
+  "halk": "ortak",
+  "korunanla_celiski": true,
+  "hukum": "KORUNAN_YERINE_ADAY",
+  "not": "Dağ yolunda kervan arabaları + muhafızlar; boyalı çerçeve. Kervan afişinin üstüne metin biner (.kv-ban span): yeni görselde sağ yarı figürlerle dolu, mevcut P24 sürümünde sağ yarı metin için boş bırakılmıştı → okunurluk riski."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_sunucu_vs_960x320.webp",
+  "sha256": "c9012e3ebbeb7e2f605febcb7584932f22b3ec331d7c4f4d878337fe5948c0af",
+  "px": [
+   960,
+   320
+  ],
+  "oran": 3.0,
+  "oyun_noktasi": "P24[\"ban_sunucu_vs\"] → ui-sunucu.js:28,62 (.srv-head.srv-ban)",
+  "mevcut_dosya": "oyun-son/img/ik/p24/ban_sunucu_vs.webp (1200x509)",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "TEK CANLI P24 AFİŞ YUVASI ve korunan 42 de değil → aynı anahtarla yerinde değişebilir. Ancak: (1) mevcut = iki halk amblemi + çapraz kılıç (ortası rozet/başlık için sakin); yeni = çarpışan atlı şövalye ve orklar, ortası dolu → üstüne gelen \"SUNUCU · Korant Online\" rozeti figürlerin üstüne biner; (2) boyalı çerçeve background cover ile kırpılır; (3) 960 px < 1200 px (dpr 2,66 da yumuşar)."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_sefer_hizli_av_960x320.webp",
+  "sha256": "884903432577939ceb78020f810ca390d779f2a108d3dad7c199de1c439fc7a4",
+  "px": [
+   960,
+   320
+  ],
+  "oran": 3.0,
+  "oyun_noktasi": "yok (P24 te ban_sefer_hizli_av anahtarı YOK) ; olası: css/p27-savas.css:19-20 .sv-sefer/.sv-hizli_av kartları, css/v51-kesif.css:15",
+  "mevcut_dosya": "oyun-son/img/p27/card_hizli_av.webp, img/p27/card_sefer.webp (960x540)",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "SUPHELI",
+  "not": "Yeni anahtar; manifest \"P24_BANNER\" dese de oyunda böyle bir P24 kaydı yok. En yakın nokta SAVAŞ menüsündeki Sefer/Hızlı Av kartları (16:9 960x540, iki AYRI görsel); bu tek 3:1 afiş ikisinin yerine geçemez. Atlı izciler + harabe; boyalı çerçeve. Kullanım noktası kararı gerekir."
+ },
+ {
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/kristal-nobeti_512.webp",
+  "sha256": "36f434385f75555a55f88649c325a14e2341ba6742d278f337be0b167537d510",
+  "px": [
+   512,
+   512
+  ],
+  "oran": 1.0,
+  "oyun_noktasi": "GORSEL.dosya[\"kristal-nobeti\"] → --sc-kristal-nobeti (css/duzen.css:208,214) — canlıda ui-nobet.js:22-25 afiş kullanır",
+  "mevcut_dosya": "oyun-son/img/ik/gorsel/kristal-nobeti.webp (1600x738 RGB sahne) ; sahneler/banner_kristal_nobeti.webp ; v15-pve kristal-nobeti-afis",
+  "halk": "ortak",
+  "korunanla_celiski": false,
+  "hukum": "UYUMSUZ",
+  "not": "TÜR UYUMSUZ: yuva 1600x738 opak SAHNE (cover arka plan); yeni dosya 512x512 RGBA tek NESNE (bronz kelepçeli mavi kristal dikilitaşı, saydam zemin). Aynı anahtarla değiştirilirse arka plan yerine ortada kristal ikonu görünür. Ayrı nesne/ikon olarak (Kristal Nöbeti başlığı, v16-kit kristal-nobeti-baslik-dekor yanında) kullanılabilir."
+ }
+]

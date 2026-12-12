@@ -1,0 +1,38 @@
+[
+ {
+  "oyun_kimligi": "a:warrior:0:chest",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A021 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Meşin Savaşçı\" (deri) seti keten kukuleta/gömlek/sargı olarak çizilmiş. Belirgin haç motifi (föy z2 ile görüldü); proje sanat kuralı haçsız."
+ },
+ {
+  "oyun_kimligi": "a:warrior:0:gloves",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A021 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Meşin Savaşçı\" (deri) seti keten kukuleta/gömlek/sargı olarak çizilmiş."
+ },
+ {
+  "oyun_kimligi": "a:warrior:0:helm",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A021 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Meşin Savaşçı\" (deri) seti keten kukuleta/gömlek/sargı olarak çizilmiş."
+ },
+ {
+  "oyun_kimligi": "a:warrior:0:legs",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A021 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Meşin Savaşçı\" (deri) seti keten kukuleta/gömlek/sargı olarak çizilmiş."
+ },
+ {
+  "oyun_kimligi": "a:warrior:1:boots",
+  "neden": "A002 Savaşçı takımı kumaş/cübbe çizimi (Şifacı kopyası); set bütün olarak eski grafikte"
+ },
+ {
+  "oyun_kimligi": "a:warrior:1:chest",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A022 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Çırak Demir\" seti krem-lacivert kumaş cübbe/kukuleta olarak çizilmiş."
+ },
+ {
+  "oyun_kimligi": "a:warrior:1:gloves",
+  "neden": "A002 Savaşçı takımı kumaş/cübbe çizimi (Şifacı kopyası); set bütün olarak eski grafikte"
+ },
+ {
+  "oyun_kimligi": "a:warrior:1:helm",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A022 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Çırak Demir\" seti krem-lacivert kumaş cübbe/kukuleta olarak çizilmiş."
+ },
+ {
+  "oyun_kimligi": "a:warrior:1:legs",
+  "neden": "Savaşçı parçası, Şifacı/Şaman A022 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Sınıf/malzeme uyumsuz: \"Çırak Demir\" seti krem-lacivert kumaş cübbe/kukuleta olarak çizilmiş."
+ }
+]

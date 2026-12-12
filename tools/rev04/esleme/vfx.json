@@ -1,0 +1,615 @@
+{
+ "aciklama": "REV04 savaş VFX katmanları ↔ gerçek savaş olayları. Olay adları js/combat.js applyFx f.k değerleri, ev.* tur olayları ve js/fx-table.js EVENT_FX/ANIM_FX anahtarlarıdır. Öneridir; oyun kodu değiştirilmedi.",
+ "kok": "/tmp/claude-0/s/333146627877/scratchpad/rev04/kok",
+ "mevcut_mekanizma": {
+  "dom_katmani": "combat.js:138-160 vfx26(tur,c,boy): #overlay içine <img class=\"p26vfx p26vfx-<tur>\">, mix-blend-mode: screen, css/p26-savas.css animasyonu (.36–.5 sn), 700 ms sonra kaldırılır; kaynak p26-savas-png.js (vfx_kilic|alev|kalkan|kritik, 384 px)",
+  "secim": "combat.js:160 vfx26Tur(crit, el): kritik > fire/arcane/dark → alev > phys → kilic; buz ve yıldırımda boş",
+  "serit_katmani": "fx.js strip() + p35-fx.js (img/p35/fx-savas.bin, \"v:<anahtar>\" şeritleri) + vfx-png.js; EVENT_FX tablosu fx.js adlarını çağırır",
+  "azaltilmis_hareket": "html.motion-less / prefers-reduced-motion / html.a-nofl: ölçeksiz kısa solma (korunmalı)"
+ },
+ "efektler": [
+  {
+   "vfx_id": "vfx_01_steel_slash",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_01_steel_slash_512.webp",
+   "sha256": "9539e6136fa952640cc5ef17ca5e17258bb06dcb824feca6f0cd265127bb4957",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    64,
+    76,
+    484,
+    450
+   ],
+   "opak_oran": 0.02,
+   "yari_saydam_oran": 0.225,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "w_basic / melee slash",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "dmg (isabet, emilmemiş, kritik değil) + ctx.el phys/boş + ctx.kind sword|axe|scythe",
+   "kod_noktasi": "combat.js:626 vfx26Tur→\"kilic\" (vfx26 mevcut p26 vfx_kilic yerine)",
+   "ankraj": "hedef göğüs (chestTo)",
+   "karisim": "screen",
+   "sure_ms": 360,
+   "kalici": false,
+   "not_": "Yay sağ-üstten sol-alta; saldıran B tarafındaysa yatay çevir. Mevcut --r rastgele döndürme korunabilir.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_02_venom_cross",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_02_venom_cross_512.webp",
+   "sha256": "59b8d953c6354a30e1c0dacd8abd1ddb1e10f861fe40c63b430db73c6b5f1941",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    77,
+    83,
+    435,
+    457
+   ],
+   "opak_oran": 0.032,
+   "yari_saydam_oran": 0.332,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "r_basic / rogue venom",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "dmg + ctx.kind dagger (Suikastçı temel/yakın dövüş); ikincil: ctx.el poison isabeti",
+   "kod_noktasi": "combat.js:626 (yeni tür \"hancer\")",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 420,
+   "kalici": false,
+   "not_": "Görselde gerçek çift hançer çizili: yalnız hançerli vuruşta kullan; yaratık/başka silahta kullanma.",
+   "kusur": "LİTERAL NESNE: çapraz iki yeşil hançer; genel \"zehir\" efekti olarak okunmaz."
+  },
+  {
+   "vfx_id": "vfx_03_heavy_impact",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_03_heavy_impact_512.webp",
+   "sha256": "88e8fe89693bc78a7b3b676cc791c2a7408003f0123b5a4c1996dc019ad91668",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    1,
+    74,
+    511,
+    512
+   ],
+   "opak_oran": 0.043,
+   "yari_saydam_oran": 0.443,
+   "kenar_temas_px": 37,
+   "rehber_tetikleyici": "heavy bash / crit hit",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "dmg + heavy (special yetenek) + ctx.kind mace|club; anim \"stomp\" inişi",
+   "kod_noktasi": "combat.js:624-626 (heavy bayrağı) / case \"stomp\" (761)",
+   "ankraj": "hedef ayak (pos) — zemin halkalı",
+   "karisim": "screen",
+   "sure_ms": 420,
+   "kalici": false,
+   "not_": "Alt kenara temas ediyor (kenar 37 px): ayak hizasına oturt, kırpma yok.",
+   "kusur": "LİTERAL NESNE: altın çekiç çizili; kılıç/pençe vuruşunda yanlış okunur. Yalnız gürz/sopa/çekiçte."
+  },
+  {
+   "vfx_id": "vfx_04_arrow_pierce",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_04_arrow_pierce_512.webp",
+   "sha256": "ddeb7d16af156a8d704e55efecd23cd96e9154ae3aaf48b210334928c4fac70d",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    0,
+    26,
+    487,
+    512
+   ],
+   "opak_oran": 0.025,
+   "yari_saydam_oran": 0.288,
+   "kenar_temas_px": 55,
+   "rehber_tetikleyici": "bow / spear projectile",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "anim arrow|arrowBig isabeti (ctx.kind bow; x_shot/x_volley, Suikastçı yay)",
+   "kod_noktasi": "combat.js case \"arrow\"/\"arrowBig\" (725) isabet anı",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 420,
+   "kalici": false,
+   "not_": "Ok sol-alttan sağ-üste uçuyor: A→B atışta olduğu gibi, B→A atışta yatay çevir. Sol/alt kenara temas (55 px).",
+   "kusur": "LİTERAL NESNE: ok çizili; mermi izinin yerine değil isabet üstüne."
+  },
+  {
+   "vfx_id": "vfx_05_fire_burst",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_05_fire_burst_512.webp",
+   "sha256": "692bdd3ebf6d7342d44f4b4a540805b215c484aa960175958ca44dedfabd50f1",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    31,
+    36,
+    485,
+    512
+   ],
+   "opak_oran": 0.1,
+   "yari_saydam_oran": 0.501,
+   "kenar_temas_px": 10,
+   "rehber_tetikleyici": "mage fire skills",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "dmg + ctx.el fire; tick.burn (küçük, 0.6×); st burn uygulanışı",
+   "kod_noktasi": "combat.js:626 vfx26Tur→\"alev\" (fire dalı) ve 827-830 tick",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 480,
+   "kalici": false,
+   "not_": "Mevcut vfx_alev şu an fire+arcane+dark üçüne de basılıyor; REV04 ile element ayrıştırılabilir.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_06_frost_shatter",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_06_frost_shatter_512.webp",
+   "sha256": "77ec05b4bd67492d02c8878e3dc8665f18be703606985fa1f68e3bee4fedfbc3",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    20,
+    18,
+    489,
+    505
+   ],
+   "opak_oran": 0.072,
+   "yari_saydam_oran": 0.571,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "mage frost / freeze",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "dmg + ctx.el ice; st freeze uygulanışı",
+   "kod_noktasi": "combat.js:626 (yeni tür \"buz\"), 632-635 st",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 480,
+   "kalici": false,
+   "not_": "Bugün buzun yalnız 3B şeridi var (vfx26Tur boş döner); eklemek yeni katman, eskiyi kaldırma.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_07_lightning_bolt",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_07_lightning_bolt_512.webp",
+   "sha256": "ba64def8266f50e0389c09f1703bdae1bdabbe54b5292a2c685f0142b184d0a8",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    53,
+    0,
+    452,
+    512
+   ],
+   "opak_oran": 0.044,
+   "yari_saydam_oran": 0.485,
+   "kenar_temas_px": 326,
+   "rehber_tetikleyici": "mage lightning strike",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-bottom",
+   "onerilen_olay": "dmg + ctx.el bolt",
+   "kod_noktasi": "combat.js:626 (yeni tür \"simsek\")",
+   "ankraj": "hedef ayak; üst kenardan figür tepesinin üstüne uzanır (dikey gerdirme yok, boy = figür boyu×1.6)",
+   "karisim": "screen",
+   "sure_ms": 420,
+   "kalici": false,
+   "not_": "Üst/alt kenara temas (326 px): dikey şerit; kare kutu içinde ortalamak yerine alt-orta ankraj.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_08_poison_cloud",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_08_poison_cloud_512.webp",
+   "sha256": "010f2baa151a8f33c460cc75a18bff6fe24947b9465e507d0c110e527a7e40db",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    40,
+    56,
+    472,
+    478
+   ],
+   "opak_oran": 0.008,
+   "yari_saydam_oran": 0.447,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "rogue/boss poison DoT",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "tick.poison; st poison uygulanışı; dmg + ctx.el poison",
+   "kod_noktasi": "combat.js:827-830 (tick), 632-635 (st), 626",
+   "ankraj": "hedef ayak/gövde altı",
+   "karisim": "screen",
+   "sure_ms": 600,
+   "kalici": false,
+   "not_": "Opak oranı çok düşük (0,008): screen ile koyu zeminde okunur, açık zeminde (Vahran gündüz) soluk kalır → \"normal\" de denenmeli.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_09_holy_heal_pillar",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_09_holy_heal_pillar_512.webp",
+   "sha256": "0712ea3e9e2c8b394f5009ae3b8d97d47f08979c490044e2e34899a315536115",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    18,
+    0,
+    497,
+    508
+   ],
+   "opak_oran": 0.057,
+   "yari_saydam_oran": 0.544,
+   "kenar_temas_px": 183,
+   "rehber_tetikleyici": "priest heal / kutsama",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "ally-bottom",
+   "onerilen_olay": "heal (f.amt>0, can çalma hariç: f.u!==ctx.self); revive; ev.k \"mend\"/\"rise\"; iksir (ev.k hp)",
+   "kod_noktasi": "combat.js:629-631, 639-641, 846-847, 857-858",
+   "ankraj": "hedef ayak (alt-orta), yukarı uzanır",
+   "karisim": "screen",
+   "sure_ms": 650,
+   "kalici": false,
+   "not_": "Üst kenara temas (183 px).",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_10_arcane_shield_dome",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_10_arcane_shield_dome_512.webp",
+   "sha256": "8736550da1aa215887aa1f85e16506e49d4767735d38bdb5a68f4d4278d3f176",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    0,
+    71,
+    512,
+    469
+   ],
+   "opak_oran": 0.026,
+   "yari_saydam_oran": 0.575,
+   "kenar_temas_px": 126,
+   "rehber_tetikleyici": "shield / absorb buff",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "ally-center",
+   "onerilen_olay": "absorb (f.abs>0); st shield (good)",
+   "kod_noktasi": "combat.js:623 ve 635 (bugün vfx26(\"kalkan\"))",
+   "ankraj": "hedef göğüs-baş arası, figürü saran (boy×1.3)",
+   "karisim": "screen",
+   "sure_ms": 500,
+   "kalici": false,
+   "not_": "Sol/sağ kenara temas (126 px).",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_11_crit_starburst",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_11_crit_starburst_512.webp",
+   "sha256": "ca107950764f351ff80738c574666b78fcc9cb92a61901e75dde871553ed9740",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    24,
+    21,
+    491,
+    492
+   ],
+   "opak_oran": 0.073,
+   "yari_saydam_oran": 0.336,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "critical hit overlay",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "dmg + f.crit",
+   "kod_noktasi": "combat.js:625-626 vfx26Tur→\"kritik\"",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 480,
+   "kalici": false,
+   "not_": "",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_12_shadow_curse_ring",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_12_shadow_curse_ring_512.webp",
+   "sha256": "1d8c2819f5d1ebfd1354cc4f4f1c0ddc969d39ff5b50e7726711103d0e572783",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    17,
+    66,
+    494,
+    474
+   ],
+   "opak_oran": 0.0,
+   "yari_saydam_oran": 0.357,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "priest lanet / debuff",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "st (zararlı: atkDown, defDown, mark, rot, weakP, hpDown, provoked); dmg + ctx.el dark",
+   "kod_noktasi": "combat.js:632-634 (STATUS[f.s].good===false), 626",
+   "ankraj": "hedef ayak (zemin halkası; dikeyde ~0.5 basık)",
+   "karisim": "screen",
+   "sure_ms": 650,
+   "kalici": false,
+   "not_": "Tam opak piksel yok (0,0): yalnız ışık katmanı.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_13_blood_rend",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_13_blood_rend_512.webp",
+   "sha256": "7e7b615aaf1f3ef37be16ec29bdaa3e51f9994d78ef36d3bc67355df1d9b6825",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    32,
+    45,
+    484,
+    480
+   ],
+   "opak_oran": 0.033,
+   "yari_saydam_oran": 0.451,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "bleed / rend DoT",
+   "rehber_blend": "normal",
+   "rehber_ankraj": "target-center",
+   "onerilen_olay": "ÖNERİ: tick.bleed/st bleed DEĞİL → anim \"stomp\" (x_quake, x_roar), x_lavanova, Lav Yürek/Karadun evre geçişi zemin patlaması",
+   "kod_noktasi": "combat.js case \"stomp\" (761) iniş anı; isteğe bağlı 642 phase (ateş bossları)",
+   "ankraj": "hedef(ler) ayak (zemin)",
+   "karisim": "normal",
+   "sure_ms": 600,
+   "kalici": false,
+   "not_": "Rehber \"normal\" diyor; koyu kaya parçaları opak olduğu için doğru.",
+   "kusur": "AD/İÇERİK UYUŞMAZLIĞI: dosya adı \"kanama/pençe izi\", görsel çatlak zeminden fışkıran lav-ateş patlaması. Kanamada kullanılırsa yanlış element okunur. Kanama için gerçek varlık YOK (mevcut bleedTick 3B efekti kalmalı)."
+  },
+  {
+   "vfx_id": "vfx_14_earth_shockwave",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_14_earth_shockwave_512.webp",
+   "sha256": "f0498622881fe27a22b489641ce724030a4d5061ef358ec3f8d67ccb9aad33af",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    29,
+    31,
+    484,
+    487
+   ],
+   "opak_oran": 0.017,
+   "yari_saydam_oran": 0.559,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "ground slam / stun",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "target-bottom",
+   "onerilen_olay": "ÖNERİ: zemin sarsıntısı DEĞİL → dmg + ctx.el arcane; tm (tempo); strip; det (patlatma)",
+   "kod_noktasi": "combat.js:626 (arcane dalı), 638 tm, 644-647 det, 654 strip",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 600,
+   "kalici": false,
+   "not_": "",
+   "kusur": "AD/İÇERİK UYUŞMAZLIĞI: dosya adı \"yer sarsıntısı/taş dalga\", görsel mor-mavi sarmal girdap (efsun). x_quake/stomp için kullanılmamalı."
+  },
+  {
+   "vfx_id": "vfx_15_levelup_radiance",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_15_levelup_radiance_512.webp",
+   "sha256": "44930f00be3a50fd75c0a3a249055c56ec7f6cdbc97b749b9555409efbcc6782",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    42,
+    1,
+    473,
+    488
+   ],
+   "opak_oran": 0.017,
+   "yari_saydam_oran": 0.486,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "level up / anvil success",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "self-bottom",
+   "onerilen_olay": "Savaş dışı: seviye atlama, Örs başarı. Savaşta yalnız bitiş: victory (kazanan birimler)",
+   "kod_noktasi": "combat.js:899 EVENT_FX.victory; asıl kullanım ui (seviye/Örs)",
+   "ankraj": "birim ayak, yukarı",
+   "karisim": "screen",
+   "sure_ms": 650,
+   "kalici": false,
+   "not_": "Savaş olay tablosunda zorunlu değil.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_16_boss_enrage_aura",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_16_boss_enrage_aura_512.webp",
+   "sha256": "6a70e7ca039f3f918ca093926fa4fa7e62cc33683d8bb569fde407783891dfbe",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    36,
+    38,
+    469,
+    465
+   ],
+   "opak_oran": 0.0,
+   "yari_saydam_oran": 0.305,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "boss phase 2 / enrage",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "boss-bottom",
+   "onerilen_olay": "ev.enrage (boss, tur>enrageTurn=110; her tur sayaç artar) — KALICI aura (u.enrage>0 sürdükçe)",
+   "kod_noktasi": "combat.js:833; kalıcılık Birim2D.update içinde spec.canli.enrage okunarak",
+   "ankraj": "boss ayak/gövde arkası (birimin arkasında, renderOrder<2)",
+   "karisim": "screen",
+   "sure_ms": 0,
+   "kalici": true,
+   "not_": "Kalıcı katman: tek seferlik DOM yerine Birim2D içinde ikinci düzlem (yavaş dönme+nabız). sure 0 = sürekli.",
+   "kusur": "Görsel koyu mor duman; \"öfke\" kırmızısı değil ve screen ile koyu sahnede çok zayıf (opak 0). Kül Öfkesi (Karadun) ateş temalı → renk uyumsuz; additive+parlaklık ya da phase2 halkasıyla birlikte."
+  },
+  {
+   "vfx_id": "vfx_boss_phase2_aura",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_boss_phase2_aura_512.webp",
+   "sha256": "bbd7528b758cf95ee6febc062d4e4f078657293ac588439d53186f102f2b6655",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    55,
+    84,
+    465,
+    433
+   ],
+   "opak_oran": 0.0,
+   "yari_saydam_oran": 0.186,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "KAPANIS FARK_PAKETI_MANIFEST (rehber JSON'da yok)",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "center",
+   "onerilen_olay": "f.k===\"phase\" (battle.js:1262-1267; eşik phases[].at) — geçişte parlama + u.phase>0 sürdükçe KALICI zemin halkası",
+   "kod_noktasi": "combat.js:642; kalıcılık Birim2D.update (spec.canli.phase>0)",
+   "ankraj": "boss ayak (zemine yatık elips; gölgenin üstünde, figürün altında)",
+   "karisim": "screen",
+   "sure_ms": 0,
+   "kalici": true,
+   "not_": "Yalnız phases tanımlı 23 boss; tepegoz ve boss olmayanlarda açılmaz. 2 fazlılarda (bozdag, lavyurek, karaduman) 2. geçişte ölçek/parlaklık artır.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_boss_telegraph_ring",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_boss_telegraph_ring_512.webp",
+   "sha256": "06c5d60a4414cd47fa85db856423dea74be58110f7ed15c5d7b6af908a106d45",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    41,
+    117,
+    472,
+    414
+   ],
+   "opak_oran": 0.019,
+   "yari_saydam_oran": 0.254,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "KAPANIS FARK_PAKETI_MANIFEST (rehber JSON'da yok)",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "center",
+   "onerilen_olay": "special && A.unit.boss && side B (boss güçlü yetenek uyarısı)",
+   "kod_noktasi": "combat.js:693 (showBanner \"⚠\" ile aynı an; ek bekleme yok)",
+   "ankraj": "boss ayak (zemin halkası) — alternatif: hedeflerin ayağı",
+   "karisim": "screen",
+   "sure_ms": 700,
+   "kalici": false,
+   "not_": "Süre mevcut yetenek beklemesine sığmalı (0,2–0,35 sn + animasyon); savaş süresini uzatma.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_guard_ward_ring",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_guard_ward_ring_512.webp",
+   "sha256": "3ffc2068fcd89144e8d8a7a980ba223ffe002f98ab66a0376c1cf5ecacf9af78",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    45,
+    78,
+    463,
+    425
+   ],
+   "opak_oran": 0.004,
+   "yari_saydam_oran": 0.344,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "KAPANIS FARK_PAKETI_MANIFEST (rehber JSON'da yok)",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "center",
+   "onerilen_olay": "f.k guard (himaye payı), f.k ward (savuşturma), st guard/taunt/defUp/armorUp",
+   "kod_noktasi": "combat.js:649-652, 655, 635 (bugün vfx26(\"kalkan\"))",
+   "ankraj": "birim ayak/bel hizası (halka)",
+   "karisim": "screen",
+   "sure_ms": 500,
+   "kalici": false,
+   "not_": "Altıgen zincir halka perspektifli: çevirmeden kullan.",
+   "kusur": ""
+  },
+  {
+   "vfx_id": "vfx_hit_recoil_flash",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_hit_recoil_flash_512.webp",
+   "sha256": "4d0da19295c11b8fa8fb6215af4251b905f346c41d688030051f6c063fa29091",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    41,
+    39,
+    469,
+    472
+   ],
+   "opak_oran": 0.045,
+   "yari_saydam_oran": 0.24,
+   "kenar_temas_px": 0,
+   "rehber_tetikleyici": "KAPANIS FARK_PAKETI_MANIFEST (rehber JSON'da yok)",
+   "rehber_blend": "screen",
+   "rehber_ankraj": "center",
+   "onerilen_olay": "dmg isabeti (abs<amt) → Birim2D.hit(); \"vurulma\" poz karesinin yerini tutan parlama",
+   "kod_noktasi": "savas-birim2d.js:181 hit() ya da combat.js:624 (EVENT_FX.dmg ile aynı an)",
+   "ankraj": "hedef göğüs",
+   "karisim": "screen",
+   "sure_ms": 260,
+   "kalici": false,
+   "not_": "vfx_01/05/11 ile aynı karede üst üste binerse aşırı parlar: element/kritik katmanı varsa bunu atla ya da 0.6 opaklık.",
+   "kusur": ""
+  }
+ ],
+ "diger": [
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F08_4_event_dunya_baskini_karadun_V2_512px.webp",
+   "sha256": "1d844c28e861cabc325abb9cd687ef1b8d90c8ae3580ce8c06ae69f0af34f8a4",
+   "px": [
+    512,
+    512
+   ],
+   "alfa_kutu": [
+    23,
+    24,
+    480,
+    481
+   ],
+   "tur": "etkinlik_ikonu",
+   "hukum": "SAVAŞ SPRITE'I DEĞİL: dikenli yuvarlak çerçeve içinde Karadun büstü (Dünya Baskını etkinlik madalyonu, F08_4). Savaşta karaduman için TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M145_karaduman_768px.webp kullanılır; bu dosya yalnız F08_4 ikon yuvasında (Dünya Baskını kartı/etkinlik listesi) TABAN sürümünün yerine geçer.",
+   "turevler": [
+    "F08_4_event_dunya_baskini_karadun_V2_128px.(png|webp)",
+    "..._256px.(png|webp)",
+    "..._512px.(png|webp)"
+   ]
+  }
+ ]
+}

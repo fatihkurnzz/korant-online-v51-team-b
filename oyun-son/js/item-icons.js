@@ -4,6 +4,7 @@
 import { itemBase } from '../shared/items.js';
 import { OWN_GLYPHS, OWN_ICONS, VARIANT_MARKS } from './svg-veri.js'; // eski item-icons-ozgun.js (DOSYA_SINIRI.md); // esya2: yeni silah türlerinin özgün simgeleri; esya3: varyant süsleri
 import { MAP as PNG_MAP, esyaUrl } from './esya-png.js'; // GPT Paket 2 raster eşya simgeleri
+import { r4Url, r4Yukle } from './rev04.js'; // REV04 eşya ikonları (img/r4/esya.bin)
 export const ITEM_ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas"];
 // Oyundaki bütün game-icons.net ikonlarının (yetenek + eşya + arayüz) yazarları: "Emeği geçenler" penceresi için
 export const ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas","Felbrigg","HeavenlyDog","Sbed","SeregaCthtuf"];
@@ -356,13 +357,15 @@ const NEW = {}, NEW_URL = {};
 let NEWP = null; // P26 O15: paketler ilk simge isteğinde iner (açılışta değil)
 export const newPngKey = b => { b = String(b); if (NEW[b]) return b; if (!NEWP) loadNewPng(); const k = pngKey(b); return NEW[k] ? k : null; };
 export const newPngUrl = b => {
+  const r4 = r4Url('esya:' + b); if (r4) return r4; // REV04: yalnız TAM kimlik (varyant tabanın yeni grafiğini almaz); paket hazır değilse eski
   const k = newPngKey(b); if (!k) return null; if (NEW_URL[k]) return NEW_URL[k];
   const s = NEW[k];
   try { const t = atob(s), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return (NEW_URL[k] = URL.createObjectURL(new Blob([a], { type: 'image/webp' }))); }
   catch { return (NEW_URL[k] = 'data:image/webp;base64,' + s); }
 };
 // Dosya sınırı (docs/fable/DOSYA_SINIRI.md): üç paket hep birlikte istendiğinden tek modülde (js/esya2.js = silah + takı + zırh, aynı baytlar)
-export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2.js')].map(p => p.then(m => { Object.assign(NEW, m.default); return true; }, () => false)))
+export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2.js').then(m => { Object.assign(NEW, m.default); return true; }, () => false),
+  r4Yukle('esya')]) // REV04 eşya paketi eski simgelerle birlikte iner; hazır olunca aynı olayla yeniden çizilir
   .then(r => { if (typeof window !== 'undefined' && r.some(Boolean)) window.dispatchEvent(new Event('dd-esya2')); return r; });
 // P26 O15: eskiden sayfa yüklenince 1,2 sn sonra iniyordu (4,6 MB, açılışta); artık ilk itemIcon/newPngKey çağrısında (Çanta, Karakter, Örs…).
 export const itemPng = b => {
