@@ -1,0 +1,131 @@
+{
+ "kaynak_kural": 15046,
+ "paket_kural": 15034,
+ "kaynak_sayfa": 78,
+ "paket_sayfa": 2,
+ "gorsel_degisken": 119,
+ "fark_sayisi": 20,
+ "fark": [
+  {
+   "i": 7614,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx { animation-duration: 0.5s; }",
+   "paket": "@keyframes p26vfx-sakin { 0% { opacity: 0; } 30% { opacity: 0.6; } 100% { opacity: 0; } }"
+  },
+  {
+   "i": 7615,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx-c { --sx: -1; }",
+   "paket": "html.motion-less #overlay > .p26vfx,html.a-nofl #overlay > .p26vfx { animation: 0.28s linear 0s 1 normal forwards running p26vfx-sakin; transform: rotate(var(--"
+  },
+  {
+   "i": 7616,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx-gogus { animation-name: r4vfx-gogus; }",
+   "paket": "@media(prefers-reduced-motion: reduce){ #overlay > .p26vfx { animation: 0.28s linear 0s 1 normal forwards running p26vfx-sakin; transform: rotate(var(--r,0deg))"
+  },
+  {
+   "i": 7617,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx-sar { animation-name: r4vfx-sar; animation-duration: 0.6s; }",
+   "paket": ".flash.p26-faz { background: radial-gradient(circle,rgba(255,122,74,0.333)0px,rgba(90,18,10,0.4)45%,rgba(10,3,2,0)75%); }"
+  },
+  {
+   "i": 7618,
+   "konum": 1,
+   "kaynak": "#overlay > .r4vfx-ayak { animation-name: r4vfx-ayak; animation-duration: 0.6s; transform-origin: 50% 88%; }",
+   "paket": "#p26perde { position: fixed; inset: 0px; z-index: 90; background: rgb(11,8,7); pointer-events: none; opacity: 0; transition: opacity 0.38s ease-out; }"
+  },
+  {
+   "i": 7619,
+   "konum": 1,
+   "kaynak": "#overlay > .r4vfx-yukari { animation-name: r4vfx-yukari; animation-duration: 0.65s; transform-origin: 50% 96%; }",
+   "paket": "#p26perde.on { opacity: 1; transition: opacity 0.12s linear; pointer-events: auto; }"
+  },
+  {
+   "i": 7620,
+   "konum": 1,
+   "kaynak": "#overlay > .r4vfx-halka { animation-name: r4vfx-halka; animation-duration: 0.7s; }",
+   "paket": "#p26perde.off { opacity: 0; }"
+  },
+  {
+   "i": 7621,
+   "konum": 0,
+   "kaynak": "@keyframes r4vfx-gogus { 0% { opacity: 0.25; transform: scale(calc(.6 * var(--sx,1)),.6); } 18% { opacity: 1; transform: scale(calc(1.02 * var(--sx,1)),1.02); }",
+   "paket": "#win .vs2 .vs2-img.p26-t3 { object-fit: contain; object-position: 50% 100%; filter: drop-shadow(rgba(0,0,0,0.8)0px 6px 14px); }"
+  },
+  {
+   "i": 7622,
+   "konum": 0,
+   "kaynak": "@keyframes r4vfx-sar { 0% { opacity: 0.2; transform: scale(0.82); } 22% { opacity: 1; transform: scale(1); } 65% { opacity: 0.9; } 100% { opacity: 0; transform:",
+   "paket": "#win .kx .kx-hero2b.p26-t3 { object-fit: contain; object-position: 50% 100%; filter: drop-shadow(rgba(0,0,0,0.733)0px 6px 12px); }"
+  },
+  {
+   "i": 7623,
+   "konum": 0,
+   "kaynak": "@keyframes r4vfx-ayak { 0% { opacity: 0.3; transform: scale(0.7,0.45); } 22% { opacity: 1; transform: scale(1.03,1.05); } 62% { opacity: 0.92; transform: scale(",
+   "paket": "html:has(#battleUI.bossf:not([hidden]))#overlay .banner { top: 37%; }"
+  },
+  {
+   "i": 7624,
+   "konum": 0,
+   "kaynak": "@keyframes r4vfx-yukari { 0% { opacity: 0.25; transform: scale(0.8,0.35); } 22% { opacity: 1; transform: scale(1,1.04); } 65% { opacity: 0.9; transform: scale(1",
+   "paket": "#tksel.ks .ks-lv small { text-transform: none; letter-spacing: 0px; font-size: 9px; }"
+  },
+  {
+   "i": 7625,
+   "konum": 0,
+   "kaynak": "@keyframes r4vfx-halka { 0% { opacity: 0.2; transform: scale(0.6); } 25% { opacity: 1; transform: scale(1); } 65% { opacity: 0.9; transform: scale(1.06); } 100%",
+   "paket": "#tksel.ks .ks-lv b { font-family: Inter,system-ui,sans-serif; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }"
+  },
+  {
+   "i": 7626,
+   "konum": 0,
+   "kaynak": "@keyframes p26vfx-sakin { 0% { opacity: 0; } 30% { opacity: 0.6; } 100% { opacity: 0; } }",
+   "paket": "#tksel.ks .ks-pl-meta em { font-family: Inter,system-ui,sans-serif; font-style: normal; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }"
+  },
+  {
+   "i": 7627,
+   "konum": 4,
+   "kaynak": "html.motion-less #overlay > .p26vfx,html.a-nofl #overlay > .p26vfx { animation: 0.28s linear 0s 1 normal forwards running p26vfx-sakin; transform: rotate(var(--r,0d",
+   "paket": "html[data-faction] #modal .box.gatemenu > h2::before { display: none; }"
+  },
+  {
+   "i": 7628,
+   "konum": 0,
+   "kaynak": "@media(prefers-reduced-motion: reduce){ #overlay > .p26vfx { animation: 0.28s linear 0s 1 normal forwards running p26vfx-sakin; transform: rotate(var(--r,0deg))",
+   "paket": ".vz .vz-ban:has(> small.vz-bl),.vz .vz-ban:has(> small.vz-nf){ padding-bottom: calc(7 * var(--U)); }"
+  },
+  {
+   "i": 7629,
+   "konum": 1,
+   "kaynak": ".flash.p26-faz { background: radial-gradient(circle,rgba(255,122,74,0.333)0px,rgba(90,18,10,0.4)45%,rgba(10,3,2,0)75%); }",
+   "paket": ".vz .vz-ban > small.vz-bl,.vz .vz-ban > small.vz-nf { position: relative; top: auto; margin-top: calc(3 * var(--U)); max-width: 94%; width: auto; white-space: no"
+  },
+  {
+   "i": 7630,
+   "konum": 0,
+   "kaynak": "#p26perde { position: fixed; inset: 0px; z-index: 90; background: rgb(11,8,7); pointer-events: none; opacity: 0; transition: opacity 0.38s ease-out; }",
+   "paket": "html[data-faction] #win .nb-st .nb-boss { flex-wrap: wrap; row-gap: 2px; max-width: 100%; }"
+  },
+  {
+   "i": 7631,
+   "konum": 0,
+   "kaynak": "#p26perde.on { opacity: 1; transition: opacity 0.12s linear; pointer-events: auto; }",
+   "paket": "html[data-faction] #win .nb-st .nb-boss b { font: 800 15px/1.2 Cinzel,Georgia,serif; letter-spacing: 0.04em; color: rgb(255,176,122); text-shadow: rgba(255,106,"
+  },
+  {
+   "i": 7632,
+   "konum": 0,
+   "kaynak": "#p26perde.off { opacity: 0; }",
+   "paket": "html[data-faction] #win .nb-st .nb-boss span { white-space: normal; }"
+  },
+  {
+   "i": 7633,
+   "konum": 0,
+   "kaynak": "#win .vs2 .vs2-img.p26-t3 { object-fit: contain; object-position: 50% 100%; filter: drop-shadow(rgba(0,0,0,0.8)0px 6px 14px); }",
+   "paket": "html[data-faction] #win .nb-st em,html[data-faction] #win .nb-hd p { overflow-wrap: anywhere; }"
+  }
+ ],
+ "ayni": false
+}

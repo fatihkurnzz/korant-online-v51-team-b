@@ -1,0 +1,7 @@
+r28-L12: kayıt noktasından
+r29-L12: 0 savaş işlendi
+r29-L12: 640 savaş işlendi
+r29-L12: 1408 savaş işlendi
+r29-L12: 2176 savaş işlendi
+r29-L12: 448 savaş kaydedildi
+pilot: {'r28': 7, 'r29': 18}

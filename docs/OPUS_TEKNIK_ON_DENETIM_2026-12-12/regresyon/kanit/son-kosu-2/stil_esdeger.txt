@@ -1,0 +1,29 @@
+{
+ "kaynak_kural": 15046,
+ "paket_kural": 15034,
+ "kaynak_sayfa": 78,
+ "paket_sayfa": 2,
+ "gorsel_degisken": 119,
+ "fark_sayisi": 20,
+ "fark": [
+  {
+   "i": 7614,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx { animation-duration: 0.5s; }",
+   "paket": "@keyframes p26vfx-sakin { 0% { opacity: 0; } 30% { opacity: 0.6; } 100% { opacity: 0; } }"
+  },
+  {
+   "i": 7615,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx-c { --sx: -1; }",
+   "paket": "html.motion-less #overlay > .p26vfx,html.a-nofl #overlay > .p26vfx { animation: 0.28s linear 0s 1 normal forwards running p26vfx-sakin; transform: rotate(var(--"
+  },
+  {
+   "i": 7616,
+   "konum": 0,
+   "kaynak": "#overlay > .r4vfx-gogus { animation-name: r4vfx-gogus; }",
+   "paket": "@media(prefers-reduced-motion: reduce){ #overlay > .p26vfx { animation: 0.28s linear 0s 1 normal forwards running p26vfx-sakin; transform: rotate(var(--r,0deg))"
+  }
+ ],
+ "ayni": false
+}

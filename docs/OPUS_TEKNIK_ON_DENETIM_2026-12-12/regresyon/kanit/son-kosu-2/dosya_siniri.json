@@ -1,0 +1,40 @@
+{
+ "gecti": true,
+ "yayin_dosya": 484,
+ "sinir": 511,
+ "sinif": {
+  "kalip": 171,
+  "yok": 5,
+  "dogrudan": 308
+ },
+ "basvurusuz": [
+  "audio/v51/LICENSE-ACE-STEP-MIT.txt",
+  "fonts/LICENSE-Roboto.txt",
+  "fonts/OFL-SourceSerif4.txt",
+  "fonts/OFL.txt",
+  "shared/pvpcalc.js"
+ ],
+ "istisna": [
+  {
+   "kaynak": "shared/minidizi.js",
+   "ref": "video/bolum-*.mp4",
+   "neden": "Mini Dizi videoları henüz yok; ui-minidizi.js video yüklenemezse \"Bu bölüm yakında\" yer tutucusunu gösterir (shared/minidizi.js SERIES)"
+  }
+ ],
+ "paket_uyesi": 53,
+ "arsivle_bayt_esit": 0,
+ "aile": {
+  "b2d paketleri (yaratik2d.js YARATIK; p26 → p26-savas-png.js; halk → -y + -k-*)": 29,
+  "V51 müzik (sfx.js; .ogg+.m4a)": 36,
+  "V51 ortam (sfx.js V51_AMB_ESLEME; .ogg+.m4a)": 44,
+  "eski müzik (sfx.js MUZ; .ogg+.mp3)": 4,
+  "V51 ses kümeleri (sfx, npc; .ogg+.m4a)": 6,
+  "iç mekânlar (ic-mekan.js mekanYol)": 13,
+  "şehir sahneleri (hub2d.js ODAK; sahne+atlas)": 10,
+  "3B eşya simgeleri (items.js ITEM_GLB → img/items3d)": 13,
+  "3B eşya modelleri (models.js GLB_ITEM → glb-paket)": 14,
+  "yakut paketi görselleri (ui-odeme.js YAKUT_IMG)": 6,
+  "ahır/han görselleri (shared veri)": 10
+ },
+ "hata": []
+}

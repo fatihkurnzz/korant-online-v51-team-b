@@ -1,0 +1,1129 @@
+{
+  "sema": 1,
+  "aciklama": "Açıkça kullanılmış (belgede/kodda AÇIK yazan) tohum tabanlarının kaydı. Gizli holdout tohumu İÇERMEZ ve içermemelidir. Belge taramasıyla toplandı; eksiksizliği garanti değildir (bkz. yogun_bantlar).",
+  "siniflar": {
+    "gelistirici": "Geliştirici/kalibrasyon aralığı (300M–899M)",
+    "acik_deneme_yanmis": ">=900M olup açık belgede/kodda/denemede kullanılmış; holdout olarak KULLANILAMAZ"
+  },
+  "protokoller": {
+    "r28": "tek aralık [taban, taban+1.000.000) (r28_actual OFF; korumalı genişlik)",
+    "r29": "[taban, taban+7.000.000) ve [taban+50.000.000, taban+57.000.000) (meydan_kalibre OFF: turnuva OFF+L*100000, ölçüm OFF+50M+L*100000; korumalı)",
+    "genel": "protokolü kesin değil: r29 ile aynı korumalı aralıklar",
+    "ekonomi": "[taban, taban+2.000.000) (EKONOMI_65 SEED_OFFSET / b2_ekonomi --calibration-seed; defter kipi en çok +1,92M kullanır)",
+    "koz": "karma/gömülü tohum tabanı; şeması b2_koz_kos kafesi değil ya da bilinmiyor: yalnız [taban, taban+2) (bootstrap = taban+1) korunur",
+    "koz_kafes": "b2_koz_kos/koz_gercek SEED_INDEX şeması: (taban + ((yörünge*128+gün-1)*1024+k)*0x9e3779b1) mod 2^32 kafesi + [taban, taban+2); isteğe bağlı yorunge/savas alanları (yoksa 1024/1024)"
+  },
+  "yogun_bantlar": [
+    {
+      "bas": 900000000,
+      "son": 1000000000,
+      "kaynak": "bu kayıttaki 900M–999M girdileri",
+      "not": "çok sayıda açık ölçüm; tarama eksik olabilir"
+    },
+    {
+      "bas": 1200000000,
+      "son": 1480000000,
+      "kaynak": "Codex H1 geliştirici tohumları",
+      "not": "ekonomi/Köz geliştirici blokları"
+    },
+    {
+      "bas": 1700000000,
+      "son": 1720000000,
+      "kaynak": "test/pve koda gömülü tabanlar"
+    },
+    {
+      "bas": 1855000000,
+      "son": 1857000000,
+      "kaynak": "test/pve/b2_h1_equal.mjs:55"
+    }
+  ],
+  "kayitlar": [
+    {
+      "taban": 304000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:20"
+    },
+    {
+      "taban": 305000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:29"
+    },
+    {
+      "taban": 307000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:25"
+    },
+    {
+      "taban": 312000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:7"
+    },
+    {
+      "taban": 313000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:8"
+    },
+    {
+      "taban": 314000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:9"
+    },
+    {
+      "taban": 315000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:13"
+    },
+    {
+      "taban": 316000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:14"
+    },
+    {
+      "taban": 318000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:15"
+    },
+    {
+      "taban": 321000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:11"
+    },
+    {
+      "taban": 322000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:16"
+    },
+    {
+      "taban": 323000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:18"
+    },
+    {
+      "taban": 325000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:24"
+    },
+    {
+      "taban": 326000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:26"
+    },
+    {
+      "taban": 331000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:12"
+    },
+    {
+      "taban": 334000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:27"
+    },
+    {
+      "taban": 335000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:28"
+    },
+    {
+      "taban": 336000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:21"
+    },
+    {
+      "taban": 341000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:31"
+    },
+    {
+      "taban": 341500500,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:22"
+    },
+    {
+      "taban": 345000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122"
+    },
+    {
+      "taban": 347000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122"
+    },
+    {
+      "taban": 348000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122"
+    },
+    {
+      "taban": 351000000,
+      "protokol": "genel",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122"
+    },
+    {
+      "taban": 351000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:31"
+    },
+    {
+      "taban": 352000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/kanit/kok/q5.txt:1-10"
+    },
+    {
+      "taban": 353000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/kanit/kok/q5.txt:1-10"
+    },
+    {
+      "taban": 360000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/SUR_VE_R29_KOK_MEKANIK.md:342-350"
+    },
+    {
+      "taban": 361000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:32"
+    },
+    {
+      "taban": 361000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/SUR_VE_R29_KOK_MEKANIK.md:342-350"
+    },
+    {
+      "taban": 362000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/SUR_VE_R29_KOK_MEKANIK.md:342-350"
+    },
+    {
+      "taban": 369000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/fable/denge/NOT_SV53_SUR_YARAN.md:4"
+    },
+    {
+      "taban": 371000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:33"
+    },
+    {
+      "taban": 380000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:34"
+    },
+    {
+      "taban": 411000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:36"
+    },
+    {
+      "taban": 421000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:36"
+    },
+    {
+      "taban": 460000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:37"
+    },
+    {
+      "taban": 470000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:37"
+    },
+    {
+      "taban": 480000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:37"
+    },
+    {
+      "taban": 610000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:38"
+    },
+    {
+      "taban": 620000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:38"
+    },
+    {
+      "taban": 650000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:40"
+    },
+    {
+      "taban": 650000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "Fable oturumu görev bildirimi 2026-12-05 (R29 geliştirici tabanları; 700M/720M için belge satırı yok)"
+    },
+    {
+      "taban": 660000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:40"
+    },
+    {
+      "taban": 660000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "Fable oturumu görev bildirimi 2026-12-05 (R28 geliştirici tabanı)"
+    },
+    {
+      "taban": 670000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:42"
+    },
+    {
+      "taban": 670000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "Fable oturumu görev bildirimi 2026-12-05 (R29 geliştirici tabanları; 700M/720M için belge satırı yok)"
+    },
+    {
+      "taban": 690000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON_ROL/opus/KOSU_GUNLUGU.md:41"
+    },
+    {
+      "taban": 700000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "Fable oturumu görev bildirimi 2026-12-05 (R29 geliştirici tabanları; 700M/720M için belge satırı yok)"
+    },
+    {
+      "taban": 720000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "Fable oturumu görev bildirimi 2026-12-05 (R29 geliştirici tabanları; 700M/720M için belge satırı yok)"
+    },
+    {
+      "taban": 900000000,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:61"
+    },
+    {
+      "taban": 911000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B1_SONNET_BAGIMSIZ_DENETIM.md:55"
+    },
+    {
+      "taban": 922000000,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B1_SONNET_BAGIMSIZ_DENETIM.md:55"
+    },
+    {
+      "taban": 950000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:54"
+    },
+    {
+      "taban": 960000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:87"
+    },
+    {
+      "taban": 961000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:155"
+    },
+    {
+      "taban": 962000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:155"
+    },
+    {
+      "taban": 963000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:155"
+    },
+    {
+      "taban": 965000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/PVE_TOPLU_SAVAS_3.md:184"
+    },
+    {
+      "taban": 966000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/PVE_TOPLU_SAVAS_4.md:150"
+    },
+    {
+      "taban": 967000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:54"
+    },
+    {
+      "taban": 967500001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:54"
+    },
+    {
+      "taban": 968000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:93"
+    },
+    {
+      "taban": 969000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:93"
+    },
+    {
+      "taban": 970000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:93"
+    },
+    {
+      "taban": 971000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:93"
+    },
+    {
+      "taban": 971000001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/KOZ_KATKI_SISTEMI.md:193"
+    },
+    {
+      "taban": 972000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/XP_VE_EKONOMI.md:93"
+    },
+    {
+      "taban": 972000001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/KOZ_KATKI_SISTEMI.md:229"
+    },
+    {
+      "taban": 973000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/kanit/koz2/xp65_once_sonra.txt:1"
+    },
+    {
+      "taban": 975600001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/DURUM.md:59"
+    },
+    {
+      "taban": 975600002,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/DURUM.md:59"
+    },
+    {
+      "taban": 975610001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/DURUM.md:59"
+    },
+    {
+      "taban": 976000000,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122",
+      "not": "\"ön doğrulama 976–978, 987 milyon\"; kesin taban/protokol yazmıyor, milyon başları korumalı alındı"
+    },
+    {
+      "taban": 976600001,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/DURUM.md:71"
+    },
+    {
+      "taban": 976600002,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/DURUM.md:71"
+    },
+    {
+      "taban": 977000000,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122",
+      "not": "\"ön doğrulama 976–978, 987 milyon\"; kesin taban/protokol yazmıyor, milyon başları korumalı alındı"
+    },
+    {
+      "taban": 977600001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON/B2_OLCUM_TANIMI_NI2.md:47",
+      "not": "Köz yörünge ölçümünün ekonomi tohumu da olabilir; korumalı kayıt"
+    },
+    {
+      "taban": 977600001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON/B2_OLCUM_TANIMI_NI2.md:47; docs/B_KOORDINASYON_ROL/codex/kanit/koz-yörünge-manifest.json:6",
+      "not": "tohum şeması manifestte yazmıyor; korumalı olarak kafes sayıldı",
+      "savas": 64
+    },
+    {
+      "taban": 978000000,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:122",
+      "not": "\"ön doğrulama 976–978, 987 milyon\"; kesin taban/protokol yazmıyor, milyon başları korumalı alındı"
+    },
+    {
+      "taban": 980000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/denge/onceki_kabul/NIHAI_R28_HAM_OZET.json:1"
+    },
+    {
+      "taban": 980600001,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/kanit/PROVENANCE.txt:36"
+    },
+    {
+      "taban": 981000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:121"
+    },
+    {
+      "taban": 982000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/denge/kabul.py:291 (varsayılan --r28-seed); docs/B0_R28_R29_KANIT/RAPOR.md:31"
+    },
+    {
+      "taban": 984300001,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/kanit/ni2a-ozet.json:20"
+    },
+    {
+      "taban": 986000000,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/FABLE_TEST_SONUCLARI.json:129"
+    },
+    {
+      "taban": 987000000,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/denge/kabul.py:292 (varsayılan --r29-seed); docs/B0_R28_R29_KANIT/RAPOR.md:31"
+    },
+    {
+      "taban": 988000000,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/kanit/kok/q12.sh:2"
+    },
+    {
+      "taban": 989500000,
+      "protokol": "genel",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/kanit/esya/araclar/kuyruk.sh:11-13"
+    },
+    {
+      "taban": 991000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/istatistik/R28_SINIR_INCELEMESI.md:11"
+    },
+    {
+      "taban": 991300001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/KOZ_TOPLAM_RAPOR.md:43; test/pve/b2_h1_ledger_run.py:15 (LEDGER_SEED)"
+    },
+    {
+      "taban": 992000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/istatistik/R28_SINIR_INCELEMESI.md:11"
+    },
+    {
+      "taban": 992100001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/NI1_NI2.md:20"
+    },
+    {
+      "taban": 992100002,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/NI1_NI2.md:20"
+    },
+    {
+      "taban": 993300001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/KOZ_TOPLAM_RAPOR.md:43; test/pve/b2_h1_ledger_run.py:15 (LEDGER_SEED)"
+    },
+    {
+      "taban": 995000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/istatistik/R28_SINIR_INCELEMESI_2.md:6"
+    },
+    {
+      "taban": 995300001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/KOZ_TOPLAM_RAPOR.md:43; test/pve/b2_h1_ledger_run.py:15 (LEDGER_SEED)"
+    },
+    {
+      "taban": 996000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/istatistik/R28_SINIR_INCELEMESI_2.md:6"
+    },
+    {
+      "taban": 997000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/fable/istatistik/R28_SINIR_INCELEMESI_2.md:3"
+    },
+    {
+      "taban": 997300001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/KOZ_TOPLAM_RAPOR.md:43; test/pve/b2_h1_ledger_run.py:15 (LEDGER_SEED)"
+    },
+    {
+      "taban": 999300001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/KOZ_TOPLAM_RAPOR.md:44",
+      "not": "yörünge/savaş sayısı kayıtta doğrulanmadı; korumalı üst sınırlar kullanılır"
+    },
+    {
+      "taban": 1210000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1212000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1214000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1216000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1218000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1220000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1222000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1224000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:22-25"
+    },
+    {
+      "taban": 1373000001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:29; docs/B_KOORDINASYON_ROL/codex/FABLE_DEVIR.md:15"
+    },
+    {
+      "taban": 1373000002,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:29; docs/B_KOORDINASYON_ROL/codex/FABLE_DEVIR.md:15"
+    },
+    {
+      "taban": 1393000001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-kanit/README.md:27; baskin-manifest.json (512 yörünge, 8 savaş, traj-day-repeat-uint32-v1)",
+      "yorunge": 512,
+      "savas": 8
+    },
+    {
+      "taban": 1431000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1433000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1435000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1437000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1439000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1441000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1443000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1445000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1447000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1449000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1451000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1453000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1455000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1457000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1459000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1461000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_ledger_run.py:16 (ROUTE_SEEDS)"
+    },
+    {
+      "taban": 1473000001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-duzeltme/KOSU.md:10"
+    },
+    {
+      "taban": 1473000002,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "docs/B_KOORDINASYON_ROL/codex/koz-h1-duzeltme/KOSU.md:10"
+    },
+    {
+      "taban": 1707101831,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_koz_ayristir.mjs:70 (koda gömülü)"
+    },
+    {
+      "taban": 1712000000,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/nobet_solo.mjs:85; nobet_coop.mjs:84; grup_rol.mjs:38 (koda gömülü, karma tohum)"
+    },
+    {
+      "taban": 1712500000,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/nobet_solo.mjs:85; nobet_coop.mjs:84; grup_rol.mjs:38 (koda gömülü, karma tohum)"
+    },
+    {
+      "taban": 1713000000,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/nobet_solo.mjs:85; nobet_coop.mjs:84; grup_rol.mjs:38 (koda gömülü, karma tohum)"
+    },
+    {
+      "taban": 1717000001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_population.mjs:10 (koda gömülü)"
+    },
+    {
+      "taban": 1855000001,
+      "protokol": "koz",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "test/pve/b2_h1_equal.mjs:55 (koda gömülü)"
+    },
+    {
+      "taban": 1901000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 1905000000,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2001000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2003000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2005000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2007000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2009000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2011000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2013000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2015000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2017000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2019000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2021000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2023000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2025000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2027000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2029000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2031000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691"
+    },
+    {
+      "taban": 2091000001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme, holdout_on_kontrol.py --deneme, aday 18a29e9de3073b956c266604b027c6a4ac218691",
+      "yorunge": 1024,
+      "savas": 64
+    },
+    {
+      "taban": 2401000000,
+      "protokol": "r28",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2405000000,
+      "protokol": "r29",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2501000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2503000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2505000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2507000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2509000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2511000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2513000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2515000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2517000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2519000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2521000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2523000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2525000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2527000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2529000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2531000001,
+      "protokol": "ekonomi",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json"
+    },
+    {
+      "taban": 2591000001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json",
+      "yorunge": 1024,
+      "savas": 64
+    },
+    {
+      "taban": 2593000001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json",
+      "yorunge": 1024,
+      "savas": 64
+    },
+    {
+      "taban": 2595000001,
+      "protokol": "koz_kafes",
+      "sinif": "acik_deneme_yanmis",
+      "kaynak": "açık deneme (scratch temiz klon gösterimi, simülasyon koşulmadı), holdout_on_kontrol.py --deneme; kanit_fable/b2_k3/on_kontrol_deneme.json",
+      "yorunge": 1024,
+      "savas": 64
+    },
+    {
+      "taban": 301000000,
+      "protokol": "r28",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON/rev04_r2829/TOHUM_ON_KAYIT.json",
+      "amac": "REV04 R28: tam doğrulama #1 (301000000), #2 (301001000), hedefli (301002000/301003000); ek yetki hedefli H3 (301004000) ve H4 (301005000), N=200 (rev04_r2829/ek/ON_KAYIT.md); ön kayıt 08.12.2026, koşudan önce; ikinci ek yetki H5 (301006000), H6 (301007000), T3 (301008000) (rev04_r2829/ek2/ON_KAYIT.md; ön kayıt 09.12.2026, koşudan önce)"
+    },
+    {
+      "taban": 548000000,
+      "protokol": "r29",
+      "sinif": "gelistirici",
+      "kaynak": "docs/B_KOORDINASYON/rev04_r2829/TOHUM_ON_KAYIT.json",
+      "amac": "REV04 R29 NT40: tam doğrulama #1 (548000000), #2 (548001000), hedefli tanı (548002000, 548003000); ek yetki hedefli H3 (548004000) ve H4 (548005000), N=200 (rev04_r2829/ek/ON_KAYIT.md); ayrık alt aralıklar; ön kayıt 08.12.2026, koşudan önce; ikinci ek yetki H5 (548006000), H6 (548007000), T3 (548008000) (rev04_r2829/ek2/ON_KAYIT.md; ön kayıt 09.12.2026, koşudan önce)"
+    }
+  ]
+}

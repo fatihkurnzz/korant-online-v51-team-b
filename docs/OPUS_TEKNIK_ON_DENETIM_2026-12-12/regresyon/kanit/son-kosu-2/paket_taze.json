@@ -1,0 +1,17 @@
+{
+ "gecti": false,
+ "girdi": 308,
+ "kaynak_karmasi": "8f3fae6c56762b4c",
+ "ikili_dosya": 131,
+ "surumlu_basvuru": 376,
+ "paketler": {
+  "giris": "js/pk-giris-9bd8eaa140.js",
+  "oyun": "js/pk-oyun-7d6ee18958.js",
+  "stil": "css/pk-stil-77069cadd1.css",
+  "gorsel": "css/pk-gorsel-a775a31da8.css",
+  "karakter": "css/pk-karakter-87dfed2f6d.css"
+ },
+ "hata": [
+  "PAKET BAYAT: kaynaklar derlemeden sonra değişmiş (kaynak karması 8f3fae6c5676 ≠ f4bbccf8a2e3). Çalıştır: NODE_PATH=/opt/npm-tools/node_modules node tools/paket/paketle.mjs"
+ ]
+}

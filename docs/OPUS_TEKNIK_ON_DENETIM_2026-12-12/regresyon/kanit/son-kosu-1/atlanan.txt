@@ -1,0 +1,2 @@
+replay_uyum v11: git geçmişi/commit yok, isteğe bağlı adım atlandı
+replay_uyum v19: git geçmişi/commit yok, isteğe bağlı adım atlandı
