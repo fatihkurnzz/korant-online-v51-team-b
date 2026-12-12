@@ -113,7 +113,11 @@ export const kdGorsel = () => (kdProm ||= (async () => {
 // adres hemen hazır; tarayıcı yalnız gösterileni indirir (eskiden ilk pencerede 1,7 MB'ın hepsi: iki halkın kabuğu + haritalar).
 const p24Tam = {};
 /** Anahtarın görsel adresi (yoksa ''). 2. turdan beri her zaman hazır; görsel, öğe çizilince iner. */
-export const p24ImgSync = key => (P24[key] ? (p24Tam[key] ||= (() => { try { return new URL(P24[key], document.baseURI).href; } catch { return P24[key]; } })()) : '');
+export const p24ImgSync = key => p24Tam[key] || (P24.dosya?.[key] ? (p24Tam[key] = (() => { try { return new URL(P24.dosya[key], document.baseURI).href; } catch { return P24.dosya[key]; } })()) : '');
+// Kabuk kiti (k_<halk>_*): halk başına tek ikili paket (img/ik/p24-k-<halk>.bin); inince parçalar blob: adresi olarak p24Tam'a yazılır.
+const p24KitPaket = g => fetch(P24.paket[g]).then(r => { if (!r.ok) throw new Error(r.status + ' ' + g); return r.arrayBuffer(); }).then(ab => {
+  for (const [k, [gg, ofs, len]] of Object.entries(P24.dizin)) if (gg === g) p24Tam[k] = URL.createObjectURL(new Blob([new Uint8Array(ab, ofs, len)], { type: 'image/webp' }));
+});
 /** Uyumluluk: anahtarın adresine çözülür (yoksa ''). Örn: `const u = await p24Img('map_carsi')`. */
 export const p24Img = key => Promise.resolve(p24ImgSync(key));
 const P24_ALIAS = { enerji: 'energy', yakut: 'gem', cevher: 'ore', muhur: 'seal', kor: 'shard_kor', ayaz: 'shard_ayaz', simsek: 'shard_simsek', nisan: 'nisan' };
@@ -127,6 +131,7 @@ const K24_MAP = { frame: 'modal_frame', title: 'title_banner', close: 'btn_close
 async function p24Kit() {
   if (K24_OFF) return;
   try {
+    await Promise.all(Object.keys(P24.paket || {}).map(p24KitPaket));
     if (!p24ImgSync('k_ocak_modal_frame')) return;
     const u = k => p24ImgSync(k) ? `url(${p24ImgSync(k)})` : 'none';
     const set = (h, tag, card, card2) => `html[data-faction="${h}"]{${Object.entries(K24_MAP).map(([v, n]) => `--k-${v}:${u(`k_${tag}_${n}`)}`).join(';')};--k-card:${u(`k_${tag}_${card}`)};--k-card2:${u(`k_${tag}_${card2}`)}}`;

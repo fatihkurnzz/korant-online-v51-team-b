@@ -177,7 +177,8 @@ const IKILI = [
   { kaynak: 'js/gorsel-png.js', ad: 'GORSEL', tur: 'karma', dizin: 'gorsel',
     dosyaMi: k => /^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k) || /^(nessa|bran|lira|corin|maelis|halvor|thrak|yashka|edran|volgar)(-yuz)?$/.test(k),
     grup: k => { const a = k.replace(/[0-9]+$/, '').replace(/[._-].*$/, ''); return 'y-' + (/^(ates|buz|hancer|hucum|iz|kutsama|lanet|ofke|sifa|siper|x|yay|yildirim)$/.test(a) ? a : 'temel'); } }, // temel: sınıf/yol temel simgeleri (w_, p_, sur_um… küçük)
-  { kaynak: 'js/p24-ekran-png.js', ad: 'P24', tur: 'dosya', dizin: 'p24' }, // P24 ekran kiti: iki halkın kabuğu + haritalar/afişler (1,7 MB) — yalnız gösterilen
+  { kaynak: 'js/p24-ekran-png.js', ad: 'P24', tur: 'karma', dizin: 'p24', // kabuk kiti (k_<halk>_*, 30 görsel) halk başına tek paket (yayın dosya sınırı; REV04'e yer)
+    dosyaMi: k => !/^k_(ocak|sancak)_/.test(k), grup: k => 'k-' + /^k_(ocak|sancak)_/.exec(k)[1] }, // P24 ekran kiti: iki halkın kabuğu + haritalar/afişler (1,7 MB) — yalnız gösterilen
 ];
 const IKILI_DIZIN = 'img/ik', IKILI_MODUL = 'js/ikili-dizin.js';
 /** Kaynak modüldeki veri nesnesi: değerleri dize olan en büyük nesne değişmezi (export default {…} ya da const D = {…}). */

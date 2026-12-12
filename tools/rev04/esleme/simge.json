@@ -1,0 +1,926 @@
+[
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.atkUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/01_st_atk_up_128.webp",
+  "sha256": "1d1d205e791ddb3978dd299e2d1dfb32bc23f071259e902adf733a02fdd90243",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: alevli kılıç. Ad ile içerik uyumlu · 64 px türevi de var (01_st_atk_up_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.defUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/02_st_def_up_128.webp",
+  "sha256": "a574e6de33759f8eadb54c3a1f1b4a1dcc910084858acc6be6a21c594ea121b2",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: mavi-altın kalkan. Ad ile içerik uyumlu (armorUp ile ayrışması için 06 kullanılabilir) · 64 px türevi de var (02_st_def_up_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.spdUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/03_st_mag_up_128.webp",
+  "sha256": "01787aaaab847385043eebefb7c56c354512f19e781386d016908c609521beed",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: kanatlı çizme (hız). DOSYA ADI YANLIŞ (mag_up); oyunda magUp durumu yok · 64 px türevi de var (03_st_mag_up_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.critUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/04_st_spd_up_128.webp",
+  "sha256": "2c7ee718823533838a846cf65c0eef16afba606ba95ec998f699b0c8cb7b8ce0",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: kızıl yıldız/pusula patlaması. DOSYA ADI YANLIŞ (spd_up); critUp ADAYI, emin değilim (128 px'te incelendi) · 64 px türevi de var (04_st_spd_up_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.strUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/05_st_regen_128.webp",
+  "sha256": "444098de9181eb63c45f0629f88cb1777bad29a9fdd46bf96137acb3f3723070",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: şimşekli altın yumruk (güç). DOSYA ADI YANLIŞ (regen) · 64 px türevi de var (05_st_regen_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.armorUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/06_st_poison_128.webp",
+  "sha256": "054cfdaac87aca27d68664b1ec06f189ca10aeab3a9f12a95aa5700b6e9d7c4b",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: altın göğüs zırhı. DOSYA ADI YANLIŞ (poison) · 64 px türevi de var (06_st_poison_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.ward",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/07_st_burn_128.webp",
+  "sha256": "71979d4fd240d24ca3f64a29fb490837b03b5d4e0426a305b8a9531c76151d2d",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: mor-altın büyü kubbesi. DOSYA ADI YANLIŞ (burn); ward (Sakınma) ya da resUp (Büyü Direnci) adayı — ikisi için tek görsel var · 64 px türevi de var (07_st_burn_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.hpUp",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/08_st_bleed_128.webp",
+  "sha256": "cec6f03d59a1f80f97721ad30d26e5a4b2c7988e94af482ff2ae9918c38af82c",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: kızıl parlayan küre. DOSYA ADI YANLIŞ (bleed); hpUp ADAYI, emin değilim · 64 px türevi de var (08_st_bleed_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.regen",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/09_st_stun_128.webp",
+  "sha256": "cb6deb82fbd6936f9137f2ddc37400ba96a091369d15bc85fae5bd1247153668",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: yeşil filiz/sarmaşık (yenilenme). DOSYA ADI YANLIŞ (stun) · 64 px türevi de var (09_st_stun_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.shield",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/10_st_freeze_128.webp",
+  "sha256": "1e5f26212c16f777849e16230e16d57dbb50aded8af1ca6b96a6e7c811bc9445",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: ışıklı küre içinde kalkan (emici kalkan). DOSYA ADI YANLIŞ (freeze) · 64 px türevi de var (10_st_freeze_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.atkDown",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/11_st_armor_break_128.webp",
+  "sha256": "ebe0b85339a65f1a58a46ca01791451df2ddde7902729bd055c48479953ca9f3",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: aşağı bakan kararmış kılıç (saldırı düşüşü). DOSYA ADI YANLIŞ (armor_break); weakP (Atak Kırığı) için de aday · 64 px türevi de var (11_st_armor_break_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.defDown",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/12_st_blind_128.webp",
+  "sha256": "815eb10028aaee905c257cea0fde0330dc6847ec998adc71c889a04c60a0f822",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: kırık kalkan (Kırık Zırh). DOSYA ADI YANLIŞ (blind) · 64 px türevi de var (12_st_blind_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.spdDown",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/13_st_silence_128.webp",
+  "sha256": "5353c5dfa73a0fabbbe0b8226986a8907b6b8175d0612288670d93dbb18b8f9c",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: zincirli çizme (yavaşlık). DOSYA ADI YANLIŞ (silence) · 64 px türevi de var (13_st_silence_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.weakP",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/14_st_curse_128.webp",
+  "sha256": "21bd1b3313eca0678fa0acbe17f06fbf4d28374d5598408e4d2e7710a6ee5474",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: mor çürümüş eldiven/el. weakP (Atak Kırığı) ADAYI, emin değilim; rot (Çürüme) için de aday · 64 px türevi de var (14_st_curse_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.taunt",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/15_st_slow_128.webp",
+  "sha256": "b08c880e70b9bb7a996412abc54c6a1adc619187b493a0a19d7e73d8a15a26db",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: alevli boynuzlu iblis miğferi. DOSYA ADI YANLIŞ (slow); taunt/provoked adayı (iki durum için tek görsel) · 64 px türevi de var (15_st_slow_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.burn",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/16_st_shield_128.webp",
+  "sha256": "01dfe82ef673ac7c38b5e1de7a8b04a5469aeafb621eff2d099c23b51c6a195d",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: alev (Yanık). DOSYA ADI YANLIŞ (shield) · 64 px türevi de var (16_st_shield_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.poison",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/17_st_crit_up_128.webp",
+  "sha256": "cf30e402eb640efbda8124eb709c615ca8deae49a51a68571b22af91de5ef175",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: yeşil zehir damlası. DOSYA ADI YANLIŞ (crit_up) · 64 px türevi de var (17_st_crit_up_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.bleed",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/18_st_block_128.webp",
+  "sha256": "cf4f5857cb898d6c4a06de441d25b42980eab9b73d549e28bab3e18773663c01",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: kanlı pençe izleri (Kanama). DOSYA ADI YANLIŞ (block) · 64 px türevi de var (18_st_block_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.stun",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/19_st_evade_128.webp",
+  "sha256": "029284c8750ce62f8a0c865457159e8e20c5f0c9a80698071b6e1ec660b0410c",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: dönen yıldız halkaları (Sersemleme). DOSYA ADI YANLIŞ (evade) · 64 px türevi de var (19_st_evade_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.freeze",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/20_st_reflect_128.webp",
+  "sha256": "717210fcd2a45b48aa034d4fa81881da114c10d064731eb2a44ff92f80270371",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: buz küpü (Donma). DOSYA ADI YANLIŞ (reflect) · 64 px türevi de var (20_st_reflect_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/21_st_turn_up_128.webp",
+  "sha256": "829b45fd9b6b6c4d4dfbcdc21442b9edda39eb756a17717ea0da3c375d4a5b5b",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: bulutlu hilal (uyku). Oyunda uyku durumu yok (lanet8 Sleep = stun); stun için ikinci aday · 64 px türevi de var (21_st_turn_up_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/22_st_turn_down_128.webp",
+  "sha256": "9df8311237d9b241caf4e41e3fae121ccfd5ae5d803af20e7337865ecada94b3",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: gözü bağlı göz (körlük). Oyunda körlük durumu yok (Blinding = atkDown) · 64 px türevi de var (22_st_turn_down_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.mark",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/23_st_boss_enrage_128.webp",
+  "sha256": "ee02937f5ee34ba6691e98db4a3af30e68236d04a1ea422a336cedcc8348fedd",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: dikenli mor göz. mark (Nişan) ADAYI, emin değilim; boss öfke rozeti olarak adlandırılmış, oyunda görsel öfke rozeti kancası yok · 64 px türevi de var (23_st_boss_enrage_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "STATUS.hpDown",
+  "kullanim": "js/combat.js:379 (#overlay .hud .sts > i; bugün STATUS[x].icon Unicode glifi, ~12 CSS px) · js/combat.js:633/646/654/829/834 (floatText metni) · js/ui-rehber.js:83 (Rehber tablosu). Görsel kancası YOK: kullanmak için kod değişikliği gerekir",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/24_st_boss_phase2_128.webp",
+  "sha256": "e20f797062e7451ecb11be88376694fb4e8d889d6142169a4a91200339c38892",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: çatlamış, kan damlatan kızıl küre. hpDown (Can Kaybı) ya da rot (Çürüme) ADAYI, emin değilim · 64 px türevi de var (24_st_boss_phase2_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "durum",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/25_st_cleanse_immune_128.webp",
+  "sha256": "cd922f4cc79ce7e883b349a59fc32e6b717b896d113af02769cbb272a423f646",
+  "kaynak_boyut": [
+   128,
+   128
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 32,
+  "not": "içerik: mor dumanlı kristal. Oyunda bağışıklık durumu yok · 64 px türevi de var (25_st_cleanse_immune_64.webp); RGB, çerçeve görsele pişmiş, saydamlık yok"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "POT.hp (iksir-can)",
+  "kullanim": "js/iksir.js:5 potSvg → esyaUrl(\"iksir-can\") (js/esya-png.js) · js/combat.js:539 savaş iksir düğmesi · js/ui-town.js:348,364 iksir rafı · RIB iksir_can = V15 ikon-can-iksiri-kaideli (js/icons.js:101)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/01_pot_hp_small_256.webp",
+  "sha256": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 128,
+  "not": "içerik: mantarlı kırmızı iksir şişesi. Ad uyumlu · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/02_pot_hp_med_256.webp",
+  "sha256": "bfce492d236c762eca92d034278bf78d4fc1152f11a9c2e20cc06356f4bc62bb",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: süslü kırmızı kristal şişe. Oyunda tek can iksiri var (kademe yok); can iksiri için alternatif · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "POT.mp (iksir-mana)",
+  "kullanim": "js/iksir.js:5 potSvg → esyaUrl(\"iksir-mana\") · js/combat.js:539 · js/ui-town.js:348,364 · RIB iksir_mana = V15 ikon-mana-iksiri-kaideli (js/icons.js:101)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/03_pot_hp_large_256.webp",
+  "sha256": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 128,
+  "not": "içerik: mantarlı MAVİ iksir şişesi. DOSYA ADI YANLIŞ (hp_large): görsel mana iksiri · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/04_pot_mp_small_256.webp",
+  "sha256": "a6fe95dd409b22069d3aef5a0205be1d5638a7480a56e58b488b46d0a64fe100",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: süslü mavi kristal şişe. Oyunda tek mana iksiri var; mana iksiri için alternatif · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/05_pot_mp_large_256.webp",
+  "sha256": "e5225108c5e31298614920348b0b24744d6661262374b3d2fbeb056ee8b572ab",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: sarı-yeşil iksir. DOSYA ADI YANLIŞ; oyunda üçüncü iksir türü yok (Han içecekleri js/gp-p28-han.js ayrı takım, kimlikleri farklı) · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "ember (Tav Közü)",
+  "kullanim": "js/icons.js:32 (kod simgesi), js/icons.js:88 RES_COLOR.ember; RIB'de boyalı karşılığı YOK (js/icons.js:103 yorumu) → riBuyuk(\"ember\") bugün kod simgesine düşer",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/06_pot_energy_256.webp",
+  "sha256": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: içi kor/lav çatlaklı taş. DOSYA ADI YANLIŞ (pot_energy): görsel Tav Közü ile uyumlu; oyundaki bilinen boyalı eksiği kapatır · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "charm (Uğur Muskası)",
+  "kullanim": "js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) charm = V15 ikon-ugur-muskasi (js/icons.js:99) · js/icons.js:92 ri() (satır içi .ri-<tür>)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/07_pot_antidote_256.webp",
+  "sha256": "e4a5a5314181e539d65c6f300e1229140b36f4b69de8776b2bf6622f234519f3",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: yeşil taşlı zincirli muska. DOSYA ADI YANLIŞ (antidote): görsel Uğur Muskası ile uyumlu · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "aday: shared/npc.js:58-61 NPC_SCROLLS (s:energy icon:\"energy\", s:arena icon:\"arena\") — bugün kaynak simgesi kullanır, parşömen görseli kancası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/08_scroll_tp_256.webp",
+  "sha256": "46d065e83c458bc731a81aa618efef97f64389d415cff76d7fa4fcc90a206f59",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: altın mühürlü rulo parşömen. Oyunda ışınlanma parşömeni yok · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/09_scroll_exp_256.webp",
+  "sha256": "72c982fd87cbd748bbb97bc42f04823702be4c613b46a698e3fcc2ff81365d1d",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: alevli kırmızı kristal (kor taşı). DOSYA ADI YANLIŞ; shard_kor için KAPANIS gem_kor (saydam) önceliklidir · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "crystal (Kristal)",
+  "kullanim": "js/icons.js:92 ri() (satır içi .ri-<tür>) — UI_ICONS.crystal (js/item-icons.js ~274), RES_COLOR.crystal (js/icons.js:89)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/10_scroll_bless_256.webp",
+  "sha256": "d3e749cb689c95f7a51e13eb04999ded1db520a7b1d3a4b2eea9083ef53bb692",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: buz mavisi kristal kümesi. DOSYA ADI YANLIŞ; crystal kaynağı ya da shard_ayaz ADAYI (shard_ayaz için KAPANIS gem_ayaz öncelikli). Boyalı büyük simge kancası (RIB) crystal için yok · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "stone0 (Kaba Bileği Taşı)",
+  "kullanim": "js/icons.js:82 RES_PNG stone0 → esya-png \"tas-kaba\" · RIB stone0 = V15 ikon-kaba-bilegi-tasi (js/icons.js:98)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/11_anvil_kaba_bilegi_256.webp",
+  "sha256": "006d4a7e6de863cdc300499e3fad13b61c6c45f598294966d9bd8553f385472d",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: koyu gri ham taş/cevher. Ad uyumlu (cevher \"ore\" için de aday) · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "stone1 (İnce Bileği Taşı)",
+  "kullanim": "js/icons.js:82 RES_PNG stone1 → \"tas-ince\" · RIB stone1 = V15 ikon-ince-bilegi-tasi",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/12_anvil_ince_bilegi_256.webp",
+  "sha256": "737e8cd86ed6d0442bde15922a01a52f3bd547d24a1a91da241163f9ebdf66a7",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: ALTIN damarlı taş. ŞÜPHELİ: oyunda İnce taşın sabit rengi mavi (#4aa3ff, js/icons.js:88); renk kimliği uyuşmuyor · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "stone2 (Usta Bileği Taşı)",
+  "kullanim": "js/icons.js:82 RES_PNG stone2 → \"tas-usta\" · RIB stone2 = V15 ikon-usta-bilegi-tasi",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/13_anvil_usta_bilegi_256.webp",
+  "sha256": "93850b218c18d59cc7a1ec7be57ab47493b20dd8bcb1026b8a218af823591a46",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: mor kristal kümesi. Renk (#c06bff) ile uyumlu · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/14_anvil_tav_kozu_256.webp",
+  "sha256": "0d4d9864549f1e2ec432ab0d115e77778a9f3cdae587d4afd99d5740bf21ef34",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: kırmızı pullu deri/post. DOSYA ADI YANLIŞ (Tav Közü değil; Tav Közü için 06 kullanılır). Oyunda deri malzemesi yok · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "iksir",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "kullanım noktası yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/15_anvil_ugur_muskasi_256.webp",
+  "sha256": "036b4dbcd802ddf4b0d6702e5abbfbab5cc20b2f6c8c98c580c22105c2b70ef0",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: sarı çiçekli ot demeti. DOSYA ADI YANLIŞ (Uğur Muskası değil; muska için 07 kullanılır). Oyunda ot malzemesi yok · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "olta (Balık Tut)",
+  "kullanim": "aday: js/ui-balik.js / shared/balik.js:32 RODS; QUEST_ICON.fish = \"quench\" (js/ui-town.js:553)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/16_ore_iron_256.webp",
+  "sha256": "5b4a5b34a85254090dc91fc7c56dc85ca0276352ec01b5d7553bf499d1877979",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: olta ve balık. DOSYA ADI YANLIŞ (ore_iron). Kullanım noktası doğrulanmadı · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "kullanım noktası yok",
+  "kullanim": "aday: akçe ödül döşemesi (RIB akce = V13 ikon-akce)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/17_ore_silver_256.webp",
+  "sha256": "f4c4f4206ea6e6b25477dea816fcacbb544afcd973b75ca0b324eaba80bd60d5",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: altın dolu deri kese. DOSYA ADI YANLIŞ (ore_silver); akçe için EK1 F09_5 önceliklidir · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "key (Anahtar)",
+  "kullanim": "js/icons.js:92 ri() (satır içi .ri-<tür>) — UI_ICONS.key (js/item-icons.js), RES_COLOR.key (js/icons.js:89); RIB'de yok",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/18_ore_gold_256.webp",
+  "sha256": "a94c8f613f77df2e9a7f9fd43860a54dd1f4f90f97d9c27836c3a889e1efc0a6",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: süslü anahtar, mor ışık. DOSYA ADI YANLIŞ (ore_gold) · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "sandik (ödül sandığı)",
+  "kullanim": "js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) sandik = V13 odul-sandigi-kapali (js/icons.js:102) · js/ui-town.js:480 WH_IC",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/19_ore_obsidian_256.webp",
+  "sha256": "14209398c144db56a7fe1e560058342be3cbe7324b79198b40825440dc8fefa4",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: altın dolu açık hazine sandığı. DOSYA ADI YANLIŞ (ore_obsidian); mevcut V13 sandığı KAPALI, bu AÇIK — durum farkına dikkat · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "nal",
+  "kullanim": "js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) nal = V15 ikon-nal (js/icons.js:100)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/20_mat_essence_256.webp",
+  "sha256": "fc0755fc262fef9e6b3a05c090aadefd681851f02ef94bf490bccfe045b46b31",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 96,
+  "not": "içerik: demir at nalı. DOSYA ADI YANLIŞ (mat_essence) · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "banner (Sancak Savaşı)",
+  "kullanim": "js/ui-battle.js:145 med(\"banner\") · js/ui-battle.js:144,267",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/21_fish_rod_256.webp",
+  "sha256": "04de42a403328e9be168088971473be3ba31580984cd48d87837ede7a52d11d9",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: çapraz iki sancak ve kalkan. DOSYA ADI YANLIŞ (fish_rod); Sancak Savaşı etkinlik simgesi ADAYI · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "well (Avcı Seferi)",
+  "kullanim": "js/ui-battle.js:111 card(\"well\") · js/ui-battle.js:259",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/22_fish_carp_256.webp",
+  "sha256": "41ee1aed688bd42191870ece12bb1c0372be7efeb216a50242cd50cda57c0243",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: kurt başlı kalkan, çapraz kılıçlar. DOSYA ADI YANLIŞ (fish_carp); Avcı Seferi ADAYI, emin değilim · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "akin (Akın)",
+  "kullanim": "js/ui-battle.js:126 med(\"akin\")",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/23_tavern_stew_256.webp",
+  "sha256": "6fa94efcf0111bca5674e0bd53254cdbf4f47549d4a2e742bf1ae633d947d9fe",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: yuvarlak kalkan ve savaş borusu. DOSYA ADI YANLIŞ (tavern_stew); Akın ADAYI, emin değilim · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "arena (Meydan)",
+  "kullanim": "aday: UI_ICONS.arena \"swords-emblem\" (js/item-icons.js); NPC_SCROLLS s:arena (shared/npc.js:60)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/24_event_sancak_savasi_256.webp",
+  "sha256": "3de90c3184d885bfdcebfaf0e45761a52c7d643a796ab99ab0e280f2b2beb954",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: defne çelengi içinde çapraz kılıçlar. Sancak yok; Meydan/arena simgesi olarak daha uygun · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "berat",
+  "kullanim": "js/icons.js:92 ri() (satır içi .ri-<tür>) — RES_COLOR.berat (js/icons.js:89)",
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/25_event_avci_seferi_256.webp",
+  "sha256": "35af7e84eed612283cdfa62082a7a961d2f29c4a0bfd147f2d3a63c61792a3fa",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGB",
+  "hedef_px": 0,
+  "not": "içerik: kırmızı mühürlü parşömen. DOSYA ADI YANLIŞ; berat/quest ADAYI, emin değilim · 128 px türevi de var; RGB, kare çerçeve görsele pişmiş, saydamlık yok (satır içi ri() için uygun değil, döşeme/kart için uygun)"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "toz (Örs Tozu)",
+  "kullanim": "css/kul-demir.css:649,664,733 (.ri-toz → --c-toz = KD simge-ors-tozu-<halk>) · js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) toz = V15 ikon-ors-tozu-kesesi (js/icons.js:99) · esya-png \"ors-tozu\"",
+  "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/f09_ors_tozu_kulce_hale_temizligi/F09_1_currency_ors_tozu_256px.webp",
+  "sha256": "ae55ba3a97cd720102589081a0d91d2938b5ef683ae653f94eed9df73aa7dd50",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "EK1 hale temizliği; TABAN F09_1 yerine geçer (TABAN sürümünde alt kenarda beyaz hale görüldü). 128 px ve PNG eşleri aynı klasörde. Mevcut KD simgesi halka özel (ocak/sancak), yeni görsel tek"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "kulce (Külçe)",
+  "kullanim": "js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) kulce = V15 ikon-kulce (js/icons.js:100); RIB_YEDEK kulce → ore",
+  "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/f09_ors_tozu_kulce_hale_temizligi/F09_2_currency_kulce_256px.webp",
+  "sha256": "e7320941dd7d08876268d27852c18325f85c07d0d520fedf6fb47e6c3f7b31e6",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "EK1 hale temizliği; TABAN F09_2 yerine geçer (TABAN sürümünde beyaz hale görüldü). ore (cevher, css .ri-ore) ile aynı şey DEĞİL: cevher için ayrı görsel yok"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "toz (Örs Tozu) — TABAN, KULLANMA",
+  "kullanim": "—",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_1_currency_ors_tozu_256px.webp",
+  "sha256": "a1892dedcee25bad73628ff341dbacd6ae133918afb3fa7b39a5032fb2fb7348",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 0,
+  "not": "beyaz haleli eski sürüm; EK1 f09 düzeltmesi önceliklidir"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "kulce (Külçe) — TABAN, KULLANMA",
+  "kullanim": "—",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_2_currency_kulce_256px.webp",
+  "sha256": "a35319af2392fd06a659aea5b2ecdc7bb24d335e386b7559e06a473a2d762d3d",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 0,
+  "not": "beyaz haleli eski sürüm; EK1 f09 düzeltmesi önceliklidir"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "gem (Yakut)",
+  "kullanim": "css/kul-demir.css:731 (.ri-gem → --kdg-simge-yakut-kirp) · css/v51-hud21.css:69 (--h21-yakut, .s2-cap-yakut) · js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) gem = V13 ikon-yakut (js/icons.js:102) · KD kaynak-sayaci-yakut-<halk>",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_3_currency_yakut_256px.webp",
+  "sha256": "6759e6b3409a45dba234e87f7375b60fb06d67e33aa47b0901db95a9efa2ea90",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: kesimli kırmızı yakut, saydam zemin. 128 px türevi 02_…_128px klasöründe"
+ },
+ {
+  "tur": "para",
+  "oyun_kimligi": "san (Şan)",
+  "kullanim": "css/kul-demir.css:732 (.ri-san → --kdg-simge-san-kirp) · js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) madalya = V13 ikon-onur-madalyon",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_4_currency_san_256px.webp",
+  "sha256": "a5bed914df6b896ff174a727d030b31ed659043f0a41f5b457703a58f8f898b0",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: kurt başlı madalyon, kırmızı püskül; saydam zemin"
+ },
+ {
+  "tur": "hud",
+  "oyun_kimligi": "akce (Akçe)",
+  "kullanim": "css/kul-demir.css:729 (.ri-akce → --kdg-simge-akce-kirp) · css/v51-hud21.css:68 (--h21-akce, .s2-cap-akce; en-boy 68/84) · js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) akce = V13 ikon-akce · KD kaynak-sayaci-akce-<halk>",
+  "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_5_currency_akce_256px.webp",
+  "sha256": "049c8628921402861a9473e89b6d7554eeeb1b74711a3b1560269a9ec95314cc",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: üst üste iki işlemeli sikke, saydam. 128/512 px ve PNG eşleri var. HUD yuvası dikdörtgen (68×84 oranı): kare görsel için --cw/aspect-ratio ayarı gerekir"
+ },
+ {
+  "tur": "hud",
+  "oyun_kimligi": "energy (Enerji)",
+  "kullanim": "css/kul-demir.css:730 (.ri-energy → --kdg-simge-enerji-kirp) · css/v51-hud21.css:70 (--h21-enerji, .s2-cap-enerji; en-boy 82/93) · js/icons.js:108-110 ribUrl()/riBuyuk() (.rib ödül döşemesi) energy = V13 ikon-enerji · KD kaynak-sayaci-enerji-<halk>",
+  "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_6_hud_enerji_256px.webp",
+  "sha256": "79e5d1fe9d4eaa5a5f2ef677d5131c63739c050d7652c7c3e2148dc7286b5e6d",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: dikenli bronz çerçevede altın şimşek madalyonu, saydam. 128/512 px ve PNG eşleri var"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "war (Anıt Savaşı)",
+  "kullanim": "js/ui-battle.js:51 events sekmesi war.view · js/ui-anit.js; bugün med()/kod simgesi",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_1_event_anit_savasi_256px.webp",
+  "sha256": "6ac0c96732e1a9b501f07d4693e05be7742752f5483534c2d0b0752ca5ded74d",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: mavi-kızıl yıldırımlı anıt, sekizgen çerçeve; saydam zemin. Hangi öğeye basılacağı doğrulanmadı (görsel kancası yok)"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "siege (Hisar Kuşatması)",
+  "kullanim": "js/ui-battle.js:129 med(\"siege\") · js/ui-hisar.js",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_2_event_hisar_kusatmasi_256px.webp",
+  "sha256": "e8680b0d647b64ad05cae8e532bfff0fec8d1ac9cc24eb4ca4aafec6067b257f",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: yanan hisar, dikenli yuvarlak çerçeve; saydam zemin"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "nobet (Kristal Nöbeti)",
+  "kullanim": "js/ui-nobet.js (afiş img; GORSEL.dosya \"kristal-nobeti\" 1600×738 sahne ayrı) · V16 kristal-nobeti-* parçaları",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_3_event_kristal_nobeti_256px.webp",
+  "sha256": "8c6161e881f32c42701c7e97891e34bd1b3fd6e153e45e16d8ba9ca7ab18de58",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "içerik: rün çemberinde mavi kristal; saydam zemin. Simge kancası doğrulanmadı"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "baskin (Dünya Baskını)",
+  "kullanim": "js/ui-baskin.js · css/duzen.css:210,215 (--sc-dunya-baskini sahnesi ayrı)",
+  "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F08_4_event_dunya_baskini_karadun_V2_256px.webp",
+  "sha256": "472f2e576a0fe5986e649e843cf6b95a0485baf31d6cdf9542d569d48c72eacb",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 96,
+  "not": "EK1 O13: Karadun'lu V2; TABAN F08_4 (ejderha) yerine geçer. 128/512 px ve PNG eşleri var"
+ },
+ {
+  "tur": "etkinlik",
+  "oyun_kimligi": "baskin (Dünya Baskını) — TABAN, KULLANMA",
+  "kullanim": "—",
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_4_event_dunya_baskini_256px.webp",
+  "sha256": "401465c91c8247c005e65d3bb9adf9073ae4c2fc9382b110644e1a11f135cec0",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 0,
+  "not": "içerik: ejderha (Karadun değil); EK1 V2 önceliklidir"
+ },
+ {
+  "tur": "tas",
+  "oyun_kimligi": "P24.gem_kor / shard_kor",
+  "kullanim": "js/ikili-dizin.js P24.gem_kor (img/ik/p24/gem_kor.webp; kaynak js/p24-ekran-png.js) · js/ui-town.js:488 Kader Çarkı (p24Img) · satır içi shard_kor: UI_ICONS.shard_kor (js/item-icons.js:270 civarı), js/ui-kaplama.js:119 P24_ALIAS",
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_kor_256.webp",
+  "sha256": "e06d2f0c548071283d7bde26b5ebeee30092f104dd271d5c5076fcef640352d3",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 256,
+  "not": "aynı kimlik (gem_kor): yerinde değişim adayı. DİKKAT: mevcut görsel ~248×261 RGB (opak zeminli), yeni 256×256 RGBA saydam — çark dilimi/kart CSS'i opak zemine güveniyorsa görünüm değişir; 128 türevi yok"
+ },
+ {
+  "tur": "tas",
+  "oyun_kimligi": "P24.gem_ayaz / shard_ayaz",
+  "kullanim": "js/ikili-dizin.js P24.gem_ayaz (img/ik/p24/gem_ayaz.webp; kaynak js/p24-ekran-png.js) · js/ui-town.js:488 Kader Çarkı (p24Img) · satır içi shard_ayaz: UI_ICONS.shard_ayaz (js/item-icons.js:270 civarı), js/ui-kaplama.js:119 P24_ALIAS",
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_ayaz_256.webp",
+  "sha256": "616312045d1d4c783d4dd3fb009cf01faefb123be6efba60f2b54f7694985b3d",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 256,
+  "not": "aynı kimlik (gem_ayaz): yerinde değişim adayı. DİKKAT: mevcut görsel ~248×261 RGB (opak zeminli), yeni 256×256 RGBA saydam — çark dilimi/kart CSS'i opak zemine güveniyorsa görünüm değişir; 128 türevi yok"
+ },
+ {
+  "tur": "tas",
+  "oyun_kimligi": "P24.gem_simsek / shard_simsek",
+  "kullanim": "js/ikili-dizin.js P24.gem_simsek (img/ik/p24/gem_simsek.webp; kaynak js/p24-ekran-png.js) · js/ui-town.js:488 Kader Çarkı (p24Img) · satır içi shard_simsek: UI_ICONS.shard_simsek (js/item-icons.js:270 civarı), js/ui-kaplama.js:119 P24_ALIAS",
+  "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_simsek_256.webp",
+  "sha256": "4c729d274d81582c2c4025d9d8feb599b172246218199d670d3619fcafc74691",
+  "kaynak_boyut": [
+   256,
+   256
+  ],
+  "kaynak_kip": "RGBA",
+  "hedef_px": 256,
+  "not": "aynı kimlik (gem_simsek): yerinde değişim adayı. DİKKAT: mevcut görsel ~248×261 RGB (opak zeminli), yeni 256×256 RGBA saydam — çark dilimi/kart CSS'i opak zemine güveniyorsa görünüm değişir; 128 türevi yok"
+ }
+]

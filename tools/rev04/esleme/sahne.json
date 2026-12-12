@@ -807,7 +807,7 @@
   "halk": "ortak",
   "korunanla_celiski": true,
   "hukum": "KORUNAN_YERINE_ADAY",
-  "not": "Karar: sahne yeniden üretilmez → kullanılmaz. KUSURLAR: (1) HAÇ: sol üstte Elentha yapısının çatı tepeliğinde belirgin haç (≈ x 105, y 85 px). (2) Portal mavi+turuncu karışık girdap (ortak pazar için kabul edilebilir, ama mevcut mavi). (3) Ön planda yürüyen kalabalık boyalı; Yashka ayrı figür katmanı. 6 pin bu görsele kabaca oturuyor (portal tam; halvor arabada; karaborsa sağdaki demirci tezgâhında — karaborsa değil demirci görünüyor)."
+  "not": "Karar: sahne yeniden üretilmez → kullanılmaz. KUSURLAR: (1) HAÇ: sol üstte Elentha yapısının çatı tepeliğinde belirgin haç (yakın kırpımda doğrulandı). (2) Portal mavi+turuncu karışık girdap (ortak pazar için kabul edilebilir, ama mevcut mavi). (3) Ön planda yürüyen kalabalık boyalı; Yashka ayrı figür katmanı. 6 pin bu görsele kabaca oturuyor (portal tam; halvor arabada; karaborsa sağdaki demirci tezgâhında — karaborsa değil demirci görünüyor)."
  },
  {
   "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_elentha_han_1920x1080.webp",
@@ -882,7 +882,7 @@
   "halk": "sancak",
   "korunanla_celiski": true,
   "hukum": "KORUNAN_YERINE_ADAY",
-  "not": "Figürsüz (iyi) ama ortaya boş CEVHER VAGONU + ray boyalı: oyun vagon/cevher katmanını ve madenci karelerini üstüne koyar (ui-sahne.js mn-stage) → çift vagon riski, madenci yürüyüş hattı raya denk gelmeli. Mavi kristaller az (mevcut sahne kristal ağırlıklı). 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
+  "not": "Figürsüz (iyi) ama sağda ray üstünde boş CEVHER VAGONU boyalı: oyun vagon/cevher katmanını ve madenci karelerini üstüne koyar (ui-sahne.js mn-stage) → çift vagon riski, madenci yürüyüş hattı raya denk gelmeli. Mavi kristaller az (mevcut sahne kristal ağırlıklı). 16:9 (1,778); mevcut iç mekân 1584x672 (2,357) ve .icm-sahne aspect-ratio varsayılanı 1584/672 → ya M.oran=16/9 verilir ya da 1584x672 ye kırpılır (üst/alt %12 gider); her iki durumda MEKAN[..] np/fx/arma koordinatları yeniden ölçülür."
  },
  {
   "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/ic_mekanlar/scene_kragmir_maden_1920x1080.webp",
@@ -1002,7 +1002,7 @@
   "halk": "ortak",
   "korunanla_celiski": true,
   "hukum": "KORUNAN_YERINE_ADAY",
-  "not": "Aynı yerin yeni yorumu: mevcut = bulutlu ova, kuru ağaçlar, dikili taşlar (kasvetli); yeni = güneşli yeşil tepe + ELENTHA TARZI KALE + köprü. Tarafsız savaş ovasına tek halkın kalesi girmiş (Kragmir oyuncusu için de aynı zemin) → halk tarafsızlığı ŞÜPHELİ. Alt %35 düz taş döşeme, birim yerleşimine uygun. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
+  "not": "Aynı yerin yeni yorumu: mevcut = bulutlu ova, kuru ağaçlar, dikili taşlar (kasvetli); yeni = güneşli yeşil tepe + büyük İNSAN YAPIMI TAŞ KALE + kemer köprü. Tarafsız savaş ovasına kale girmiş (arma seçilmiyor; Kragmir oyuncusu için de aynı zemin) → halk tarafsızlığına bakılmalı. Alt %35 düz taş döşeme, birim yerleşimine uygun. Savaş zemini olarak kullanılırsa savas-arka.js BGS[..] hi (zemin kenarı) ve ky yeniden ölçülmeli, ZEMIN_TON/LIGHT satırı gerekir."
  },
  {
   "kaynak": "EK_URETIM/07_SAHNELER_HARITALAR_ZINDANLAR_EK7/savas_ve_etkinlik/scene_kul_gecidi_1920x1080.webp",
@@ -1167,7 +1167,7 @@
   "halk": "ortak",
   "korunanla_celiski": true,
   "hukum": "KORUNAN_YERINE_ADAY",
-  "not": "Mevcut = İÇ MEKÂN, mor-pembe ışıklı salon içinde anıt (2048x868, 2,36:1; kullanıcı Gemini sürümünü reddedip GPT 2048x868 i seçmişti); yeni = AÇIK HAVA meydanı, bulutlu gök, yeşil patinalı dikilitaş. Tamamen farklı yorum. Haç yok (yakın plan bakıldı: defne çelengi + yuvarlak madalyon). Oran 16:9 → MEKAN.zafer.oran ve 3 fx noktası yeniden ölçülür. Anıt ortada; panel (pan 58) açıkken anıt kapanır."
+  "not": "Mevcut = İÇ MEKÂN, mor-pembe ışıklı salon içinde anıt (2048x868, 2,36:1; kullanıcı Gemini sürümünü reddedip GPT 2048x868 i seçmişti); yeni = AÇIK HAVA meydanı, bulutlu gök, yeşil patinalı dikilitaş. Tamamen farklı yorum. Haç görülmedi (yakın kırpım: defne çelengi + yuvarlak madalyon). Oran 16:9 → MEKAN.zafer.oran ve 3 fx noktası yeniden ölçülür. Anıt ortada; panel (pan 58) açıkken anıt kapanır."
  },
  {
   "kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/dipsiz-kuyu_1920x1080.webp",
@@ -1227,7 +1227,7 @@
   "halk": "ocak",
   "korunanla_celiski": false,
   "hukum": "UYGUN",
-  "not": "Anahtar eşleşiyor, korunan 42 de değil. Figürsüz yanık koru, dikili taşlar, kızıl köz; mevcutta oturan ork izci boyalı. Öğretici perdesi (cover, 50% 40%) için uygun; Kragmir tonu doğru. Not: öğretici SAVAŞ zemini ayrı (BGS.orman, p26-orman-png.js) — bu dosya onun yerine geçmez."
+  "not": "Anahtar eşleşiyor, korunan 42 de değil. Figürsüz yanık koru, dikili taşlar, kızıl köz; mevcutta oturan izci figürü boyalı (teni yeşil değil; \"orklar yeşil\" kararına aykırı görünen mevcut varlık). Öğretici perdesi (cover, 50% 40%) için uygun; Kragmir tonu doğru. Not: öğretici SAVAŞ zemini ayrı (BGS.orman, p26-orman-png.js) — bu dosya onun yerine geçmez."
  },
  {
   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_hisar_ocak_960x320.webp",
@@ -1287,7 +1287,7 @@
   "halk": "ortak",
   "korunanla_celiski": true,
   "hukum": "KORUNAN_YERINE_ADAY",
-  "not": "Dağ yolunda kervan arabaları + muhafızlar; boyalı çerçeve. Kervan afişinin üstüne metin biner (.kv-ban span): yeni görselde sağ yarı figürlerle dolu, mevcut P24 sürümünde sağ yarı metin için boş bırakılmıştı → okunurluk riski."
+  "not": "Dağ yolunda kervan arabaları + muhafızlar; boyalı çerçeve. Kervan afişinin üstüne metin biner (.kv-ban span): yeni görselde sağ yarı figürlerle dolu, okunurluk yerinde denenmeli (sol yarı sisli/boş, sağ yarı figürlü)."
  },
  {
   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/ban_sunucu_vs_960x320.webp",

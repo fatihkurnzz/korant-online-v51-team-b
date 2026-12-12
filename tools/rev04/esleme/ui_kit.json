@@ -1,0 +1,918 @@
+{
+ "aciklama": "REV04 UI kiti (F10) ↔ oyun karşılığı. Ölçüler ajan ölçümüdür (alfa kutusu / renk eşiği); tahmini olanlar belirtildi.",
+ "oncelik": "EK_URETIM g07 F10_V4 (ray+dolgu) > TABAN F10_3/4/5 (V3 pişmiş barlar) — aynı slot. F10_1/2/6/7 için üst sürüm yok.",
+ "korunan": "Onaylı ana HUD (2737/2739; css/v51-hud11.css, css/v51-hud11-geo.css, js/v51-hud11-<halk>.js pişmiş parçalar) F10 ile DEĞİŞTİRİLMEZ.",
+ "png_ikizleri": {
+  "sayi": 10,
+  "not": "g07 klasöründeki her webp nin png ikizi var (aynı ölçü, piksel farklı: webp kayıplı). Bu tabloda webp satırları esas; png ler aynı slot.",
+  "dosyalar": [
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_enerji_100_512.png",
+    "sha256": "9563532c6d1329b911fc2148de63483282c7f096aa8ff43c57de359c37b63e91",
+    "px": [
+     512,
+     109
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_enerji_100_512x64.png",
+    "sha256": "5443222bbec96b2bb94f8910eefdc066f2ec395173766c9fe0e2233038030fa9",
+    "px": [
+     512,
+     64
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_hp_100_512.png",
+    "sha256": "e699be1ac26aa3d86bf74f96a522e37b854306e224735d4557b89bea98b426d2",
+    "px": [
+     512,
+     109
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_hp_100_512x64.png",
+    "sha256": "eb74c39aed76884e39cdecb18d5c569e15ee011007a077804f8f2ecc2b461d61",
+    "px": [
+     512,
+     64
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_mp_100_512.png",
+    "sha256": "5475620fff4f0ef50c347ca6472095818c5a66eb099729a803376381f51adf65",
+    "px": [
+     512,
+     109
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_mp_100_512x64.png",
+    "sha256": "784b281bfb48a569013ddb6fd8aedc07af30b3ccfa824a04a508c3d4d15224ca",
+    "px": [
+     512,
+     64
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_xp_100_512.png",
+    "sha256": "931412f5ba08f8ec1291f0ea7733fe4331c184fd097c7398822e59e50345a2c8",
+    "px": [
+     512,
+     109
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_xp_100_512x64.png",
+    "sha256": "66a8ae73f0256939ebd3e564f19e24747e7734ded5b7572cd9de1921af4059fe",
+    "px": [
+     512,
+     64
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_track_empty_512.png",
+    "sha256": "7a2d42550edf1e599c78ee63e5c1e00da9d030a35ceae6c1b72897b292ef44a2",
+    "px": [
+     512,
+     109
+    ]
+   },
+   {
+    "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_track_empty_512x64.png",
+    "sha256": "62d7153a4f9a84c4f50a2af918aae40883276daeaef6dbc6c4d99fc3ad56e57a",
+    "px": [
+     512,
+     64
+    ]
+   }
+  ]
+ },
+ "eksikler": [
+  "İki halka ayrı çerçeve/düğme yok (tek nötr set)",
+  "Sekme, kaydırma çubuğu, onay kutusu, kapat düğmesi, rozet, ipucu balonu, kart çerçevesi, ayırıcı parçaları yok",
+  "Düşük can / kalkan / zehir bar durumları yok",
+  "Tehlike ve sessiz düğme rolleri yok",
+  "F10_1 merkez dolgu dokusu yok"
+ ],
+ "parcalar": [
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_1_panel_cercevesi_9slice_512px.webp",
+   "sha256": "0db7c1a607f3a6fa95a9d69bc8c7fff81b3f0844848dc3a44422d449a04b25a3",
+   "px": [
+    512,
+    512
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     23,
+     22,
+     489,
+     490
+    ],
+    "seffaf_oran": 0.632,
+    "ic_delik": [
+     85,
+     85,
+     428,
+     427
+    ],
+    "kenar_kalinligi_LTRB": [
+     62,
+     63,
+     61,
+     63
+    ]
+   },
+   "tur": "9 dilim panel çerçevesi",
+   "dokuz_dilim": {
+    "slice_px_LTRB": [
+     85,
+     85,
+     84,
+     85
+    ],
+    "aciklama": "Tuval kenarından iç deliğe ölçü (≈22 px saydam pay + ≈62 px çerçeve). border-image-slice: 85 (fill YOK: merkez saydam, dolgu ayrı arka plan olmalı). Köşe süsü ≈85 px kare içinde kalıyor; daha küçük slice köşeyi keser.",
+    "onerilen_css": "border-image: url(...) 85 / <genişlik> ; ör. 880x406 da width 14–16px → ölçek ≈0,18"
+   },
+   "oyun_karsiligi": [
+    "css/p35-kit.css:161-163 pencere çerçevesi (img/b3/<halk>_ana_cerceve_9slice_v2.webp 640², slice 112 fill, width 20px)",
+    "img/p35/<halk>_panel_frame_9slice.webp (960x408 / 960x368; ölçülen kenar ≈23/25/22/19)",
+    "v13 ana-cerceve (768²)",
+    "v15 ana-pencere-panel (512x384)"
+   ],
+   "halk": "ortak (tek nötr; mevcut çerçeveler iki halka ayrı)",
+   "hukum": "SUPHELI",
+   "not_": "Tek halksız çerçeve; oyunda pencere çerçevesi halka göre iki ayrı dosya (elentha/kragmir) ve B3 puanlaması bunlarla yapıldı. Merkez dolgusu yok, 22 px saydam dış pay var (border-image-outset ya da kırpma gerekir). 512² → 20 px kenarlıkta yeterli çözünürlük. Onaylı ana HUD parçalarının yerine KULLANILMAZ."
+  },
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_2_portre_halkasi_512px.webp",
+   "sha256": "20bfff63a7c9ff45e5905d3ad418608fcfab2408ddf2730772424ebe0d73fe01",
+   "px": [
+    512,
+    512
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     22,
+     22,
+     490,
+     490
+    ],
+    "seffaf_oran": 0.651,
+    "ic_delik": [
+     96,
+     96,
+     416,
+     416
+    ],
+    "kenar_kalinligi_LTRB": [
+     74,
+     74,
+     74,
+     74
+    ]
+   },
+   "tur": "portre halkası (yuvarlak çerçeve)",
+   "dokuz_dilim": null,
+   "olcu": {
+    "ic_delik_cap_px": 320,
+    "halka_kalinligi_px": 74,
+    "delik_orani": 0.625
+   },
+   "oyun_karsiligi": [
+    "savaş birim çerçevesi portresi (combat.js .bars yanı, css/v31-savas-hud.css)",
+    "profil/sohbet avatar halkaları",
+    "v16-kit portre parçaları"
+   ],
+   "halk": "ortak",
+   "hukum": "SUPHELI",
+   "not_": "9 dilim değil; tek parça bindirme. Portre, tuvalin ortadaki %62,5 lik dairesine oturtulmalı. Ana HUD oyuncu kartı portresi pişmiş v11 parçası (js/v51-hud11-<halk>.js kart) → orada kullanılmaz."
+  },
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_3_ui_bar_hp.webp",
+   "sha256": "2093926035f3d76ae54ef84e1817f8b2190d0fe441963d72dd61df2b05a0f3e2",
+   "px": [
+    512,
+    143
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     2,
+     2,
+     510,
+     141
+    ],
+    "seffaf_oran": 0.118,
+    "ic_pencere_renk_esigi90": [
+     53,
+     48,
+     460,
+     109
+    ],
+    "kenar_LTRB_tahmini": [
+     51,
+     46,
+     50,
+     32
+    ],
+    "merkez_rgb": [
+     125,
+     20,
+     19
+    ]
+   },
+   "tur": "can çubuğu (V3, tek parça)",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "yok (yerine F10 V4 kullanılır)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYUMSUZ",
+   "not_": "DOLGU ÇERÇEVEYE PİŞMİŞ: renkli dolgu görselin içinde sabit (mp ve xp kısmi dolu çizilmiş: iç pencere genişlikleri hp 407, mp 292, xp 209 px). Değer değiştikçe uzayıp kısalamaz. EK1 g07 F10_V4 (ray + ayrı dolgu) aynı slotu aşar → V3 kullanılmaz."
+  },
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_4_ui_bar_mp.webp",
+   "sha256": "154c3d2dde5e52bb59f2fe5901b4aff7d0b33a4d2f08b9cdf7cf6dab6d1ed047",
+   "px": [
+    512,
+    143
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     2,
+     2,
+     510,
+     141
+    ],
+    "seffaf_oran": 0.119,
+    "ic_pencere_renk_esigi90": [
+     100,
+     46,
+     392,
+     108
+    ],
+    "kenar_LTRB_tahmini": [
+     98,
+     44,
+     118,
+     33
+    ],
+    "merkez_rgb": [
+     26,
+     67,
+     140
+    ]
+   },
+   "tur": "mana çubuğu (V3, tek parça)",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "yok (yerine F10 V4 kullanılır)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYUMSUZ",
+   "not_": "DOLGU ÇERÇEVEYE PİŞMİŞ: renkli dolgu görselin içinde sabit (mp ve xp kısmi dolu çizilmiş: iç pencere genişlikleri hp 407, mp 292, xp 209 px). Değer değiştikçe uzayıp kısalamaz. EK1 g07 F10_V4 (ray + ayrı dolgu) aynı slotu aşar → V3 kullanılmaz."
+  },
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_5_ui_bar_xp.webp",
+   "sha256": "e1b0cb2e120802c95daf5727205465385a1afbe9528c8cd9b695bcc0da3f8514",
+   "px": [
+    512,
+    143
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     2,
+     2,
+     510,
+     141
+    ],
+    "seffaf_oran": 0.113,
+    "ic_pencere_renk_esigi90": [
+     88,
+     46,
+     297,
+     86
+    ],
+    "kenar_LTRB_tahmini": [
+     86,
+     44,
+     213,
+     55
+    ],
+    "merkez_rgb": [
+     199,
+     123,
+     32
+    ]
+   },
+   "tur": "deneyim çubuğu (V3, tek parça)",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "yok (yerine F10 V4 kullanılır)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYUMSUZ",
+   "not_": "DOLGU ÇERÇEVEYE PİŞMİŞ: renkli dolgu görselin içinde sabit (mp ve xp kısmi dolu çizilmiş: iç pencere genişlikleri hp 407, mp 292, xp 209 px). Değer değiştikçe uzayıp kısalamaz. EK1 g07 F10_V4 (ray + ayrı dolgu) aynı slotu aşar → V3 kullanılmaz."
+  },
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_6_ui_btn_primary_crimson.webp",
+   "sha256": "485b117e68d00a7543dea8c785f2a3e9c92e3bf2811c3b402a0fc3074f44a491",
+   "px": [
+    512,
+    235
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     2,
+     2,
+     510,
+     233
+    ],
+    "seffaf_oran": 0.073,
+    "ic_pencere_renk_esigi90": [
+     37,
+     47,
+     469,
+     190
+    ],
+    "kenar_LTRB_tahmini": [
+     35,
+     45,
+     41,
+     43
+    ],
+    "merkez_rgb": [
+     106,
+     39,
+     30
+    ]
+   },
+   "tur": "birincil düğme (kızıl)",
+   "dokuz_dilim": {
+    "slice_px_LTRB": [
+     35,
+     45,
+     41,
+     43
+    ],
+    "aciklama": "Renk eşiğiyle TAHMİNİ kenar (iç düz alanın başladığı yer). Yatay 3 dilim güvenli (sol/sağ uçlar süslü); dikeyde gradyan var → yükseklik sabit tutulup yalnız yatay uzatılmalı (border-image-slice: 0 R 0 L fill mantığı)."
+   },
+   "oyun_karsiligi": [
+    "css/p35-kit.css düğme (img/b3/<halk>_buton_9slice*.webp, slice 18 28)",
+    "img/p35/btn_*.webp (360x88)",
+    "v13 buton-birincil (512x160)"
+   ],
+   "halk": "ortak",
+   "hukum": "SUPHELI",
+   "not_": "Yazısız (iyi). Oran 2,18:1 (512x235); oyun düğmeleri 4:1 civarı (360x88, 512x160) → dikey ezilirse köşe süsü bozulur. Kızıl birincil düğme Kragmir tonuna yakın; Elentha tarafında birincil düğme mavi/altın → halk kimliği çelişkisi. Dört düğme rolü (birincil/ikincil/tehlike/sessiz) için yalnız iki parça var."
+  },
+  {
+   "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/03_ui_kiti_f10_rgba/F10_7_ui_btn_secondary_iron.webp",
+   "sha256": "6f527ed1e32b6cf458c69dcf00305c77d3a040d7bd964bff8c4269123ce8310a",
+   "px": [
+    512,
+    235
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     2,
+     2,
+     510,
+     233
+    ],
+    "seffaf_oran": 0.069,
+    "ic_pencere_renk_esigi90": [
+     54,
+     48,
+     458,
+     188
+    ],
+    "kenar_LTRB_tahmini": [
+     52,
+     46,
+     52,
+     45
+    ],
+    "merkez_rgb": [
+     69,
+     67,
+     63
+    ]
+   },
+   "tur": "ikincil düğme (demir)",
+   "dokuz_dilim": {
+    "slice_px_LTRB": [
+     52,
+     46,
+     52,
+     45
+    ],
+    "aciklama": "Renk eşiğiyle TAHMİNİ kenar (iç düz alanın başladığı yer). Yatay 3 dilim güvenli (sol/sağ uçlar süslü); dikeyde gradyan var → yükseklik sabit tutulup yalnız yatay uzatılmalı (border-image-slice: 0 R 0 L fill mantığı)."
+   },
+   "oyun_karsiligi": [
+    "css/p35-kit.css düğme (img/b3/<halk>_buton_9slice*.webp, slice 18 28)",
+    "img/p35/btn_*.webp (360x88)",
+    "v13 buton-birincil (512x160)"
+   ],
+   "halk": "ortak",
+   "hukum": "SUPHELI",
+   "not_": "Yazısız (iyi). Oran 2,18:1 (512x235); oyun düğmeleri 4:1 civarı (360x88, 512x160) → dikey ezilirse köşe süsü bozulur. Kızıl birincil düğme Kragmir tonuna yakın; Elentha tarafında birincil düğme mavi/altın → halk kimliği çelişkisi. Dört düğme rolü (birincil/ikincil/tehlike/sessiz) için yalnız iki parça var."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_track_empty_512.webp",
+   "sha256": "27be94fb5ced4a57926ff9f515e2151fc818edfb9d3126d386a2bd939c24a966",
+   "px": [
+    512,
+    109
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     0,
+     0,
+     512,
+     109
+    ],
+    "seffaf_oran": 0.126,
+    "ic_pencere_renk_esigi90": [
+     52,
+     29,
+     458,
+     76
+    ],
+    "kenar_LTRB_tahmini": [
+     52,
+     29,
+     54,
+     33
+    ],
+    "merkez_rgb": [
+     40,
+     39,
+     32
+    ]
+   },
+   "tur": "boş ray (track) 512x109",
+   "dokuz_dilim": {
+    "slice_px_LTRB": [
+     52,
+     0,
+     54,
+     0
+    ],
+    "aciklama": "Yatay 3 dilim: sol/sağ uç başlıkları sabit, orta uzar. Dikey ölçek sabit."
+   },
+   "olcu": {
+    "ic_pencere_xyxy": [
+     52,
+     29,
+     458,
+     76
+    ],
+    "ic_pencere_px": [
+     406,
+     47
+    ],
+    "dolgu_alfa_kutusu_xyxy": [
+     55,
+     30,
+     453,
+     75
+    ]
+   },
+   "oyun_karsiligi": [
+    "savaş birim barları: js/combat.js:319 (.bars .hp/.mp; bugün CSS div + gradyan)",
+    "css/p35-v16.css:191",
+    "img/p35/hud_bar_frame.webp (480x72; iç delik [34,18,446,54]; --p35-bar css/p35-kit.css:31 tanımlı ama kullanım bulunamadı)",
+    "v13 ilerleme-bari-cerceve (768x144; pencere [130,46,637,96])"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ve dolgular AYNI tuvalde hizalı (dolgu alfa kutusu ray penceresinin içinde 1–3 px payla) → üst üste konup dolgu genişliği clip-path/inset ya da width+overflow ile kırpılarak dinamik çalışır. 109 px sürüm süslü uçlu; PNG ve WebP ikizi var; WebP kayıplı (piksel farklı) — tek biçim seçilmeli. Onaylı ana HUD enerji/can göstergeleri pişmiş parça → oraya girmez."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_track_empty_512x64.webp",
+   "sha256": "2baff245cb52e72cd211590ba13a1b005c7adee0389ac6b38072fdc3ec427898",
+   "px": [
+    512,
+    64
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     2,
+     6,
+     510,
+     58
+    ],
+    "seffaf_oran": 0.198,
+    "ic_pencere_renk_esigi90": [
+     8,
+     12,
+     504,
+     52
+    ],
+    "kenar_LTRB_tahmini": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "merkez_rgb": [
+     14,
+     12,
+     13
+    ]
+   },
+   "tur": "boş ray (track) 512x64",
+   "dokuz_dilim": {
+    "slice_px_LTRB": [
+     8,
+     0,
+     8,
+     0
+    ],
+    "aciklama": "Yatay 3 dilim: sol/sağ uç başlıkları sabit, orta uzar. Dikey ölçek sabit."
+   },
+   "olcu": {
+    "ic_pencere_xyxy": [
+     8,
+     12,
+     504,
+     52
+    ],
+    "ic_pencere_px": [
+     496,
+     40
+    ],
+    "dolgu_alfa_kutusu_xyxy": [
+     9,
+     13,
+     503,
+     51
+    ]
+   },
+   "oyun_karsiligi": [
+    "savaş birim barları: js/combat.js:319 (.bars .hp/.mp; bugün CSS div + gradyan)",
+    "css/p35-v16.css:191",
+    "img/p35/hud_bar_frame.webp (480x72; iç delik [34,18,446,54]; --p35-bar css/p35-kit.css:31 tanımlı ama kullanım bulunamadı)",
+    "v13 ilerleme-bari-cerceve (768x144; pencere [130,46,637,96])"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ve dolgular AYNI tuvalde hizalı (dolgu alfa kutusu ray penceresinin içinde 1–3 px payla) → üst üste konup dolgu genişliği clip-path/inset ya da width+overflow ile kırpılarak dinamik çalışır. 64 px sürüm sade, ince barlar (savaş birim çerçevesi) için uygun; PNG ve WebP ikizi var; WebP kayıplı (piksel farklı) — tek biçim seçilmeli. Onaylı ana HUD enerji/can göstergeleri pişmiş parça → oraya girmez."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_hp_100_512.webp",
+   "sha256": "80392861c61cd44c394c77066c918e42aaba1cb06883b160940b8c394015659c",
+   "px": [
+    512,
+    109
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     55,
+     30,
+     453,
+     75
+    ],
+    "seffaf_oran": 0.681,
+    "ic_pencere_renk_esigi90": [
+     234,
+     48,
+     403,
+     109
+    ],
+    "kenar_LTRB_tahmini": [
+     179,
+     18,
+     50,
+     -34
+    ],
+    "merkez_rgb": [
+     67,
+     3,
+     2
+    ]
+   },
+   "tur": "dolgu (fill) hp %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    ".bars .hp (can)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_hp_100_512x64.webp",
+   "sha256": "de9a7f9b7cb72f864c71080f24737fbbabacb6874a549c90112b4fccecb31bb8",
+   "px": [
+    512,
+    64
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     9,
+     13,
+     503,
+     51
+    ],
+    "seffaf_oran": 0.428,
+    "ic_pencere_renk_esigi90": [
+     8,
+     19,
+     504,
+     52
+    ],
+    "kenar_LTRB_tahmini": [
+     -1,
+     6,
+     -1,
+     -1
+    ],
+    "merkez_rgb": [
+     140,
+     19,
+     22
+    ]
+   },
+   "tur": "dolgu (fill) hp %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    ".bars .hp (can)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_mp_100_512.webp",
+   "sha256": "2d158b33fb2e4101cd511e4ea8bd884795bdaf1059bf9f0a2b17e86f5c020cc3",
+   "px": [
+    512,
+    109
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     55,
+     30,
+     453,
+     75
+    ],
+    "seffaf_oran": 0.681,
+    "ic_pencere_renk_esigi90": [
+     205,
+     39,
+     308,
+     60
+    ],
+    "kenar_LTRB_tahmini": [
+     150,
+     9,
+     145,
+     15
+    ],
+    "merkez_rgb": [
+     26,
+     65,
+     200
+    ]
+   },
+   "tur": "dolgu (fill) mp %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    ".bars .mp (mana)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_mp_100_512x64.webp",
+   "sha256": "f753cb144466d7077a6bfa27f52ee38b4d63e7f8b060fd3c4fade5932aee04df",
+   "px": [
+    512,
+    64
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     9,
+     13,
+     503,
+     51
+    ],
+    "seffaf_oran": 0.428,
+    "ic_pencere_renk_esigi90": [
+     8,
+     22,
+     504,
+     49
+    ],
+    "kenar_LTRB_tahmini": [
+     -1,
+     9,
+     -1,
+     2
+    ],
+    "merkez_rgb": [
+     24,
+     76,
+     159
+    ]
+   },
+   "tur": "dolgu (fill) mp %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    ".bars .mp (mana)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_xp_100_512.webp",
+   "sha256": "597549c4148ca4aa0b69dec75a0cdcf8828be56ec5d47f6b7664d5226be11ff0",
+   "px": [
+    512,
+    109
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     55,
+     30,
+     453,
+     75
+    ],
+    "seffaf_oran": 0.681,
+    "ic_pencere_renk_esigi90": [
+     251,
+     54,
+     269,
+     57
+    ],
+    "kenar_LTRB_tahmini": [
+     196,
+     24,
+     184,
+     18
+    ],
+    "merkez_rgb": [
+     184,
+     120,
+     36
+    ]
+   },
+   "tur": "dolgu (fill) xp %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "deneyim çubukları (Karakter, sonuç expAkit)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_xp_100_512x64.webp",
+   "sha256": "15a2b0821abac56955522275cf5a0d1222c7644f7680638cba0019131958885a",
+   "px": [
+    512,
+    64
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     9,
+     13,
+     503,
+     51
+    ],
+    "seffaf_oran": 0.428,
+    "ic_pencere_renk_esigi90": [
+     8,
+     22,
+     504,
+     46
+    ],
+    "kenar_LTRB_tahmini": [
+     -1,
+     9,
+     -1,
+     5
+    ],
+    "merkez_rgb": [
+     167,
+     119,
+     31
+    ]
+   },
+   "tur": "dolgu (fill) xp %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "deneyim çubukları (Karakter, sonuç expAkit)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_enerji_100_512.webp",
+   "sha256": "0e743936898438973d328ef2f42566dbf659802709bda77e678b061828432f55",
+   "px": [
+    512,
+    109
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     55,
+     30,
+     453,
+     75
+    ],
+    "seffaf_oran": 0.681,
+    "ic_pencere_renk_esigi90": [
+     252,
+     46,
+     258,
+     55
+    ],
+    "kenar_LTRB_tahmini": [
+     197,
+     16,
+     195,
+     20
+    ],
+    "merkez_rgb": [
+     255,
+     162,
+     39
+    ]
+   },
+   "tur": "dolgu (fill) enerji %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "enerji göstergesi (ana HUD DIŞI pencereler)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  },
+  {
+   "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g07_f10_v4_can_mana_enerji_xp_cubuklari/F10_V4_bar_fill_enerji_100_512x64.webp",
+   "sha256": "4da0ddfc378efb01cc3eaed64523e5b1b34f00ba6439129732ad9b4d67c03511",
+   "px": [
+    512,
+    64
+   ],
+   "mod": "RGBA",
+   "olcum": {
+    "alfa_kutu": [
+     9,
+     13,
+     503,
+     51
+    ],
+    "seffaf_oran": 0.428,
+    "ic_pencere_renk_esigi90": [
+     8,
+     21,
+     504,
+     47
+    ],
+    "kenar_LTRB_tahmini": [
+     -1,
+     8,
+     -1,
+     4
+    ],
+    "merkez_rgb": [
+     190,
+     106,
+     18
+    ]
+   },
+   "tur": "dolgu (fill) enerji %100",
+   "dokuz_dilim": null,
+   "oyun_karsiligi": [
+    "enerji göstergesi (ana HUD DIŞI pencereler)"
+   ],
+   "halk": "ortak",
+   "hukum": "UYGUN",
+   "not_": "Ray ile aynı tuval; %100 dolu tek görsel, kırpılarak kullanılır (ölçekleme değil: uç parlaması bozulmasın). Renk körü ayrımı için hp kızıl / mp mavi / xp altın-mor / enerji turuncu; düşük can uyarı rengi (sarı/kırmızı geçişi) ayrı parça olarak YOK."
+  }
+ ]
+}
