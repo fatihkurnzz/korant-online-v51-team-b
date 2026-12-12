@@ -1,0 +1,135 @@
+# Korant — TextMeshPro statik SDF atlası karakter kümesi. Üretici: unity/kabul/karakter_say.js (elle düzenlemeyin; yeniden üretin).
+# Biçim: "#" ile başlayan satırlar yorumdur. Diğer satırlardaki tüm karakterler (satır sonu hariç) kümeye girer; YaziTipiUretici.cs böyle okur.
+# Taranan: 338 dosya (oyun-son/js/**, oyun-son/shared/*.js dize/şablon belirteçleri; css content:; kaynak.html metni). Üretim: 2026-12-12T13:04:22.998Z
+# Küme = ASCII 0x20-0x7E + Latin-1 0xA0-0xFF (yumuşak tire hariç) + Türkçe ÇçĞğİıÖöŞşÜü + oyunda geçen diğer BMP karakterleri (aşağıda frekansıyla).
+# BMP dışı (emoji vb., 34 adet) statik atlasa ALINMADI — yazı tiplerinde yok; gerekirse ayrı emoji/sembol yedek yazı tipi: 🔥 🛡 😊 😀 😂 🤣 😍 😎 🤔 😢 😡 😱 😴 👍 👎 👏 🙏 💪 🤝 🏹 🪓 🗡 🧙 💀 👑 💎 🪙 🎁 🏆 💔 😈 🐺 🐉 🍺
+#
+# --- ASCII ---
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+# --- Latin-1 ---
+ ¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ
+# --- Türkçe ---
+ÇçĞğİıÖöŞşÜü
+# --- Oyunda geçen diğer karakterler (frekansa göre) ---
+’…“”–→—−♪›▾‹✓▲★✕▼◈☠▴‰≈↑↓⏱◆✎₺•✦⚑❄⚠‘€↵←◀▶♂♀⋯⚔⭐❤⬆♥⬇⛓◎☣✶✂❖✚✊✧⤓✖◉⚡
+#
+# Frekans listesi (ASCII dışı, tümü): kod noktası, karakter, adet, örnek dosyalar
+# U+0131	ı	20273	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+00FC	ü	8435	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+015F	ş	6302	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+00E7	ç	4762	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+00F6	ö	2971	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+011F	ğ	2612	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+00B7	·	1193	oyun-son/js/combat.js, oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-content.js
+# U+2019	’	849	oyun-son/js/i18n/en-content.js, oyun-son/js/i18n/en-ui.js, oyun-son/js/i18n.js
+# U+00C7	Ç	612	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+00D6	Ö	533	oyun-son/js/adlar-tr.js, oyun-son/js/api.js, oyun-son/js/combat.js
+# U+0130	İ	523	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/api.js
+# U+00D7	×	417	oyun-son/js/combat.js, oyun-son/js/i18n/en-content.js, oyun-son/js/i18n/en-ui.js
+# U+015E	Ş	385	oyun-son/js/ad-zar.js, oyun-son/js/adlar-tr.js, oyun-son/js/hud17.js
+# U+00E2	â	357	oyun-son/js/adlar-tr.js, oyun-son/js/hud17.js, oyun-son/js/i18n/en-content.js
+# U+00DC	Ü	149	oyun-son/js/adlar-tr.js, oyun-son/js/combat.js, oyun-son/js/i18n/en-content.js
+# U+2026	…	124	oyun-son/js/combat.js, oyun-son/js/i18n/en-ui.js, oyun-son/js/main.js
+# U+201C	“	112	oyun-son/js/i18n/en-content.js, oyun-son/js/i18n/en-ui.js, oyun-son/js/i18n.js
+# U+201D	”	112	oyun-son/js/i18n/en-content.js, oyun-son/js/i18n/en-ui.js, oyun-son/js/i18n.js
+# U+2013	–	106	oyun-son/js/combat.js, oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-ui.js
+# U+2192	→	89	oyun-son/js/api.js, oyun-son/js/i18n/en-content.js, oyun-son/js/i18n/en-ui.js
+# U+2014	—	63	oyun-son/js/combat.js, oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-content.js
+# U+2212	−	55	oyun-son/js/combat.js, oyun-son/js/fx.js, oyun-son/js/i18n/en-content.js
+# U+266A	♪	34	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-erisim.js
+# U+203A	›	32	oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-ui.js, oyun-son/js/i18n.js
+# U+25BE	▾	31	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-battle.js, oyun-son/js/ui-dunya.js
+# U+00B1	±	21	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-pvp.js, oyun-son/js/ui-rehber.js
+# U+2039	‹	16	oyun-son/js/i18n/en-ui.js, oyun-son/js/i18n.js, oyun-son/js/ui-core.js
+# U+2713	✓	14	oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-anagorev.js
+# U+25B2	▲	11	oyun-son/js/combat.js, oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-ui.js
+# U+2605	★	10	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-battle.js, oyun-son/js/ui-core.js
+# U+2715	✕	10	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-core.js, oyun-son/js/ui-denetci.js
+# U+25BC	▼	9	oyun-son/js/combat.js, oyun-son/js/esya-parts.js, oyun-son/js/i18n/en-ui.js
+# U+25C8	◈	6	oyun-son/js/combat.js, oyun-son/js/ui-yemin.js, oyun-son/shared/content.js
+# U+2620	☠	5	oyun-son/js/i18n/en-ui.js, oyun-son/shared/content.js, oyun-son/shared/items.js
+# U+25B4	▴	5	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-battle.js, oyun-son/js/ui-town.js
+# U+2030	‰	4	oyun-son/js/i18n/en-content.js, oyun-son/js/i18n/en-ui.js
+# U+00BB	»	4	oyun-son/js/i18n.js, oyun-son/js/ui-odeme.js, oyun-son/shared/content.js
+# U+FE0F	(görünmez)	4	oyun-son/js/ui-social.js
+# U+2248	≈	3	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-denetci.js
+# U+00F7	÷	3	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-dunya.js
+# U+2191	↑	3	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-town.js
+# U+2193	↓	3	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-town.js
+# U+00B2	²	3	oyun-son/js/i18n/en-ui.js, oyun-son/js/ui-rehber.js
+# U+00AB	«	3	oyun-son/js/i18n.js, oyun-son/shared/content.js
+# U+1F525	🔥	3	oyun-son/js/ui-social.js, oyun-son/shared/content.js, oyun-son/shared/items.js
+# U+1F6E1	🛡	3	oyun-son/js/ui-social.js, oyun-son/shared/content.js
+# U+23F1	⏱	2	oyun-son/js/combat.js
+# U+25C6	◆	2	oyun-son/js/ui-destan.js, oyun-son/css/temel.css
+# U+270E	✎	2	oyun-son/js/ui-hub.js
+# U+20BA	₺	2	oyun-son/js/ui-klavye.js, oyun-son/shared/config/storePrices.js
+# U+2022	•	2	oyun-son/js/ui-klavye.js
+# U+1F60A	😊	2	oyun-son/js/ui-social.js
+# U+2726	✦	2	oyun-son/js/ui-social.js, oyun-son/shared/content.js
+# U+2691	⚑	2	oyun-son/shared/content.js
+# U+2744	❄	2	oyun-son/shared/content.js, oyun-son/shared/items.js
+# U+26A0	⚠	1	oyun-son/js/combat.js
+# U+2018	‘	1	oyun-son/js/i18n.js
+# U+00EE	î	1	oyun-son/js/kaplama-parts.js
+# U+00FB	û	1	oyun-son/js/kaplama-parts.js
+# U+20AC	€	1	oyun-son/js/ui-klavye.js
+# U+00A3	£	1	oyun-son/js/ui-klavye.js
+# U+00B0	°	1	oyun-son/js/ui-klavye.js
+# U+21B5	↵	1	oyun-son/js/ui-klavye.js
+# U+2190	←	1	oyun-son/js/ui-olustur.js
+# U+25C0	◀	1	oyun-son/js/ui-olustur.js
+# U+25B6	▶	1	oyun-son/js/ui-olustur.js
+# U+2642	♂	1	oyun-son/js/ui-olustur.js
+# U+2640	♀	1	oyun-son/js/ui-olustur.js
+# U+22EF	⋯	1	oyun-son/js/ui-social.js
+# U+1F600	😀	1	oyun-son/js/ui-social.js
+# U+1F602	😂	1	oyun-son/js/ui-social.js
+# U+1F923	🤣	1	oyun-son/js/ui-social.js
+# U+1F60D	😍	1	oyun-son/js/ui-social.js
+# U+1F60E	😎	1	oyun-son/js/ui-social.js
+# U+1F914	🤔	1	oyun-son/js/ui-social.js
+# U+1F622	😢	1	oyun-son/js/ui-social.js
+# U+1F621	😡	1	oyun-son/js/ui-social.js
+# U+1F631	😱	1	oyun-son/js/ui-social.js
+# U+1F634	😴	1	oyun-son/js/ui-social.js
+# U+1F44D	👍	1	oyun-son/js/ui-social.js
+# U+1F44E	👎	1	oyun-son/js/ui-social.js
+# U+1F44F	👏	1	oyun-son/js/ui-social.js
+# U+1F64F	🙏	1	oyun-son/js/ui-social.js
+# U+1F4AA	💪	1	oyun-son/js/ui-social.js
+# U+1F91D	🤝	1	oyun-son/js/ui-social.js
+# U+2694	⚔	1	oyun-son/js/ui-social.js
+# U+1F3F9	🏹	1	oyun-son/js/ui-social.js
+# U+1FA93	🪓	1	oyun-son/js/ui-social.js
+# U+1F5E1	🗡	1	oyun-son/js/ui-social.js
+# U+1F9D9	🧙	1	oyun-son/js/ui-social.js
+# U+1F480	💀	1	oyun-son/js/ui-social.js
+# U+1F451	👑	1	oyun-son/js/ui-social.js
+# U+1F48E	💎	1	oyun-son/js/ui-social.js
+# U+1FA99	🪙	1	oyun-son/js/ui-social.js
+# U+1F381	🎁	1	oyun-son/js/ui-social.js
+# U+1F3C6	🏆	1	oyun-son/js/ui-social.js
+# U+2B50	⭐	1	oyun-son/js/ui-social.js
+# U+2764	❤	1	oyun-son/js/ui-social.js
+# U+1F494	💔	1	oyun-son/js/ui-social.js
+# U+1F608	😈	1	oyun-son/js/ui-social.js
+# U+1F43A	🐺	1	oyun-son/js/ui-social.js
+# U+1F409	🐉	1	oyun-son/js/ui-social.js
+# U+1F37A	🍺	1	oyun-son/js/ui-social.js
+# U+2B06	⬆	1	oyun-son/shared/content.js
+# U+2665	♥	1	oyun-son/shared/content.js
+# U+2B07	⬇	1	oyun-son/shared/content.js
+# U+26D3	⛓	1	oyun-son/shared/content.js
+# U+25CE	◎	1	oyun-son/shared/content.js
+# U+2623	☣	1	oyun-son/shared/content.js
+# U+2736	✶	1	oyun-son/shared/content.js
+# U+2702	✂	1	oyun-son/shared/content.js
+# U+2756	❖	1	oyun-son/shared/content.js
+# U+271A	✚	1	oyun-son/shared/content.js
+# U+270A	✊	1	oyun-son/shared/content.js
+# U+2727	✧	1	oyun-son/shared/content.js
+# U+2913	⤓	1	oyun-son/shared/content.js
+# U+2716	✖	1	oyun-son/shared/content.js
+# U+25C9	◉	1	oyun-son/shared/content.js
+# U+26A1	⚡	1	oyun-son/shared/items.js

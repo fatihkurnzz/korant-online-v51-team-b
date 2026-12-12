@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Korant — Tasarım sistemi vitrini</title>
+<!--
+  Tasarım sistemi vitrini (Unity kabul referansı). Bileşenler oyunun KENDİ CSS'iyle ve ui-core.js'teki gerçek işaretlemeyle çizilir:
+    pencere  = ui-core.js drawWin()  (#win.win.full[data-scr=genel] > .frame > header + .wbody > nav.tabs + section.page)
+    sekme    = ui-core.js tabsHtml() (nav.tabs > button[.on] > span.tico + span(label, small))
+    modal    = ui-core.js showModal() + confirmBox() (#modal > .box > button.x.mx + h2 + .in > p + .mbtns)
+    düğme    = .btn / .btn.red / .btn.green / .btn.blue / .btn.tehlike / .btn.sm (ui-*.js)
+    kart     = .k-card / .k-card2 (p24-ekranlar.css; ui-ayarlar.js, ui-town.js …)
+    rozet    = .chip / .rar.gN (ui-core.js rarTag) / .badge
+    liste    = .row > med + .grow + .btn.sm (ui-battle.js, ui-social.js …)
+  Bu dosya OYUN KÖKÜNDEN sunulmalıdır (göreli adresler css/, js/, img/ oyun-son'a göre). unity/kabul/vitrin_cek.js bunu
+  Playwright yönlendirmesiyle yapar: python3 -m http.server 8781 -d oyun-son  →  http://localhost:8781/vitrin.html?halk=sancak&sahne=pencere
+  Stiller kaynak.html'in <head>'inden AYNI SIRAYLA alınır (45 css dosyası + 20 satır içi <style>; pk-* paketleri değil).
+  Görsel paketleri oyunun kendi yükleyicileriyle iner: sahne.js (p35, roller, v13/v15/v16, amblem/glif), p35-v15-giris.js;
+  Kül-Demir (--kdg-*) ve P24 kiti (--k-*) ui-kaplama.js kdPaket()/p24Kit() ile aynı kodla (o modül ui-core'u ve oyun durumunu çeker).
+  Parametreler: halk=sancak (Elentha) | ocak (Kragmir); sahne=pencere | dugmeler | modal. Hazır olunca html[data-vitrin="hazir"].
+-->
+<style id="vitrin-zemin">
+  /* Vitrin zemini: oyunun --bg rengi (#120d09). Unity tarafı aynı düz zemini kurar; arka plan sahnesi kapsam dışı. */
+  #stage { background: #120d09; }
+</style>
+<script>
+  // kaynak.html'in erken sınıf betiği (p23, giris2) ile aynı; ld-bekle eklenmez (yükleme ekranı yok)
+  (function () { var h = document.documentElement; h.classList.add('p23', 'giris2'); })();
+</script>
+</head>
+<body>
+<div id="game">
+  <div id="stage"></div>
+  <div id="overlay"></div>
+  <div id="hud" hidden></div>
+  <div id="win" hidden></div>
+  <div id="modal" hidden></div>
+  <div id="toast"></div>
+</div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const HALK = q.get('halk') === 'ocak' ? 'ocak' : 'sancak';
+const SAHNE = ['pencere', 'dugmeler', 'modal'].includes(q.get('sahne')) ? q.get('sahne') : 'pencere';
+const root = document.documentElement;
+window.VITRIN = { halk: HALK, sahne: SAHNE, kaynakStil: [], blob: {} };
+
+// ---- 0. Blob kökeni kaydı: hangi blob: adresi hangi .bin dosyasının hangi baytlarından (Unity sprite eşlemesi için) ----
+{
+  const tamponKaynak = new WeakMap(), ofetch = window.fetch;
+  window.fetch = async (u, o) => { const r = await ofetch(u, o); const ab = r.arrayBuffer.bind(r); r.arrayBuffer = async () => { const b = await ab(); try { tamponKaynak.set(b, new URL(String(u), document.baseURI).pathname); } catch {} return b; }; return r; };
+  const OB = window.Blob; const blobKaynak = new WeakMap();
+  window.Blob = class extends OB { constructor(parts, opt) { super(parts, opt); const p = parts && parts[0]; if (parts && parts.length === 1 && p && p.buffer && tamponKaynak.has(p.buffer)) blobKaynak.set(this, tamponKaynak.get(p.buffer) + '@' + p.byteOffset + '+' + p.byteLength); } };
+  const oc = URL.createObjectURL; URL.createObjectURL = b => { const u = oc.call(URL, b); const k = blobKaynak.get(b); if (k) window.VITRIN.blob[u] = k; return u; };
+}
+
+// ---- 1. Stiller: kaynak.html <head> sırası (link + satır içi style). Satır içi bloklara kaynak satırı yorumla iliştirilir. ----
+const ham = await (await fetch('kaynak.html')).text();
+const sira = []; const re = /<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>|<style>([\s\S]*?)<\/style>/g; let m;
+while ((m = re.exec(ham))) {
+  const satir = ham.slice(0, m.index).split('\n').length; // <link>/<style> etiketinin satırı (1 tabanlı)
+  sira.push(m[1] ? { href: m[1], satir } : { css: m[2], satir });
+}
+const yuk = [];
+for (const s of sira) {
+  if (s.href) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = s.href; yuk.push(new Promise(r => { l.onload = l.onerror = r; })); document.head.appendChild(l); window.VITRIN.kaynakStil.push(s.href); }
+  else { const st = document.createElement('style'); st.dataset.kaynak = 'kaynak.html:' + s.satir; st.textContent = `/*@kaynak.html:${s.satir}*/` + s.css; document.head.appendChild(st); window.VITRIN.kaynakStil.push('kaynak.html:' + s.satir); }
+}
+await Promise.all(yuk);
+
+// ---- 2. Kök durumu: oyundaki başkent durumunda html'de bulunan (yükleyiciye bağlı olmayan) sınıflar ve öznitelikler ----
+// Canlı oyundan alındı (880×406, başkent HUD, Sv. 53): p23 giris2 short gfx-low lang-tr p35 … k11 (yükleyiciler v13/v15/v16/k24'ü kendisi ekler)
+root.classList.add('gfx-low', 'lang-tr', 'sehir2', 'k11');
+root.style.setProperty('--uis', '1'); // oyun-son/js/a11y.js:7,34 — varsayılan arayüz ölçeği 1 (temel.css:417 #win/#modal zoom: var(--uis, .95))
+Object.assign(root.dataset, { tod: 'day', faction: HALK, sehir2: '1', p33Evre: 'day', hub2d: HALK });
+document.body.dataset.faction = HALK;
+await import('./js/orient.js');           // --lw/--lh/--s ve short/narrow/tiny sınıfları (gerçek ölçüyle)
+await import('./js/sahne.js');            // roller, p35, amblem/glif, v13/v15/v16 yükleyicileri
+await import('./js/p35-v15-giris.js');
+// amblem/glif: base64 → blob (sahne.js aynı modül örneğini kullanır; url() önbellekli) → kaynak anahtarı varlik_listesi.json'daki js-base64 kaydına eşlenir
+{ const ag = await import('./js/amblem-glif-png.js'); for (const ns of ['amblem', 'glif']) for (const k of ag[ns].KEYS) { const u = ag[ns].url(k); if (u) window.VITRIN.blob[u] = 'js:amblem-glif-png/' + ns + '.' + k; } }
+const { KD, P24 } = await import('./js/ikili-dizin.js');
+
+// ---- 3. Kül-Demir (--kdg-*) ve P24 kiti (--k-*): ui-kaplama.js kdPaket()/p24Kit() ile aynı ----
+async function kdPaket(g) {
+  const u = KD.paket?.[g]; if (!u) return 0;
+  const r = await fetch(u); const ab = await r.arrayBuffer(), satir = [];
+  for (const [k, [gg, ofs, len]] of Object.entries(KD.dizin)) if (gg === g) satir.push(`--kdg-${k}:url(${URL.createObjectURL(new Blob([new Uint8Array(ab, ofs, len)], { type: 'image/webp' }))})`);
+  const st = document.getElementById('kd-gorsel') || Object.assign(document.createElement('style'), { id: 'kd-gorsel' });
+  st.textContent += `:root{${satir.join(';')}}\n`; if (!st.isConnected) document.head.appendChild(st); return satir.length;
+}
+await Promise.all([kdPaket('ortak'), kdPaket(HALK)]);
+{
+  const p24 = k => (P24[k] ? new URL(P24[k], document.baseURI).href : '');
+  const u = k => p24(k) ? `url(${p24(k)})` : 'none';
+  const K24_MAP = { frame: 'modal_frame', title: 'title_banner', close: 'btn_close', 'tab-on': 'tab_active', 'tab-off': 'tab_inactive', btn1: 'btn_primary', btn2: 'btn_secondary', 'btn-ok': 'btn_confirm', ring: 'anvil_ring', pill: 'resource_pill', 'crown-b': 'crown_bronze', 'crown-s': 'crown_silver', 'crown-p': 'crown_platinum' };
+  const set = (h, tag, card, card2) => `html[data-faction="${h}"]{${Object.entries(K24_MAP).map(([v, n]) => `--k-${v}:${u(`k_${tag}_${n}`)}`).join(';')};--k-card:${u(`k_${tag}_${card}`)};--k-card2:${u(`k_${tag}_${card2}`)}}`;
+  const st = Object.assign(document.createElement('style'), { id: 'p24-kit' });
+  st.textContent = set('ocak', 'ocak', 'card_frame_1', 'card_frame_2') + set('sancak', 'sancak', 'card_frame', 'card_frame');
+  document.head.appendChild(st); root.classList.add('k24');
+}
+
+// ---- 4. İşaretleme (ui-core.js şablonlarıyla aynı) ----
+const { svg, ri } = await import('./js/icons.js');
+const { headIcon } = await import('./js/kaplama-parts.js');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const GRADES = ['Standart', 'Nadir', 'Eşsiz'];
+const rarTag = g => `<span class="rar g${g}">${GRADES[g]}</span>`;                         // ui-core.js rarTag
+const med = (kind, cls = '') => `<span class="med ${cls}">${svg(kind)}</span>`;              // ui-core.js med
+// ui-core.js tabsHtml(): t.off → disabled + opacity .5
+const tabsHtml = (tabs, on) => tabs.map(t => `<button data-a="tab" data-id="${t.id}" class="${t.id === on ? 'on' : ''}" ${t.off ? 'disabled style="opacity:.5"' : ''}${t.v ? ` data-v="${t.v}"` : ''}>${t.icon ? `<span class="tico">${svg(t.icon)}</span>` : ''}<span>${t.label}${t.small ? `<small>${t.small}</small>` : ''}</span>${t.dot ? '<i class="tdot" aria-label="Bekleyen puan"></i>' : ''}</button>`).join('');
+// ui-core.js drawWin()
+function pencere(baslik, tabs, on, sayfa) {
+  const win = document.getElementById('win');
+  win.setAttribute('role', 'dialog'); win.setAttribute('aria-modal', 'true'); win.dataset.scr = 'genel'; win.className = 'win full'; win.setAttribute('aria-label', baslik);
+  win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame" data-v="pencere"><header><h2 data-v="pencere.baslik">${baslik}</h2><div class="wres" data-v="pencere.kaynak"></div><button class="x" data-a="closeWin" data-v="pencere.kapat">✕</button></header>
+    <div class="wbody">${tabs ? `<nav class="tabs" data-v="sekme.serit">${tabsHtml(tabs, on)}</nav>` : ''}<section class="page" id="page" data-v="pencere.sayfa"></section></div></div>`;
+  win.querySelector('.wres').innerHTML = `<span class="wg" title="Akçe">${ri('akce')} 5.051.500</span>`; // ui-core.js redraw(): genel kaynak hapı
+  win.querySelector('#page').innerHTML = sayfa;
+  win.hidden = false;
+}
+// ui-kaplama.js decorate(): başlıklara ikon (headIcon)
+function decorate(box) {
+  for (const h of box.querySelectorAll('.frame > header > h2:not([data-kp]), .page > h3:not([data-kp]), .in > h3:not([data-kp])')) {
+    h.dataset.kp = '1'; const k = headIcon(h.textContent); if (k) h.insertAdjacentHTML('afterbegin', `<i class="kp-hi">${svg(k)}</i>`);
+  }
+}
+const SEKMELER = [
+  { id: 'all', label: 'Hepsi', icon: 'bag', v: 'sekme@secili' },
+  { id: 'wpn', label: 'Silah', icon: 'sword', v: 'sekme@normal' },
+  { id: 'arm', label: 'Zırh', icon: 'shield', small: '12 eşya', v: 'sekme@basili' },
+  { id: 'jw', label: 'Takı', icon: 'ring', off: true, v: 'sekme@kilitli' },
+];
+if (SAHNE === 'pencere') {
+  pencere('Çanta', SEKMELER, 'all', `
+    <h3 data-v="baslik.bolum">Görevler</h3>
+    <div class="row" data-v="liste@normal">${med('sword', 'red')}<div class="grow"><b>Kül Kulesi seferi</b><br><span class="mut">12 dalga dayan; her dalga bir bileği taşı verir.</span><div class="chips"><span class="chip" data-v="liste.cip@normal">Bugün 1/3</span> ${rarTag(1)}</div></div><button class="btn sm" data-v="liste.dugme@normal">Gir</button></div>
+    <div class="row" data-v="liste@kilitli">${med('lock', 'blue')}<div class="grow"><b>Gök Yarığı</b><br><span class="mut">Yalnızca cumartesi ve pazar açılır.</span><div class="chips"><span class="chip" data-v="liste.cip@kilitli">Kilitli · Sv. 60</span></div></div><button class="btn sm" disabled data-v="liste.dugme@devre_disi">Gir</button></div>
+    <div class="row" data-v="liste@normal2">${med('gift', 'green')}<div class="grow"><b>Günlük sandık</b> ${rarTag(0)} ${rarTag(2)}<br><span class="mut">Ödül hazır.</span></div><button class="btn sm green" data-v="liste.dugme_onay@normal">Al</button></div>
+    <div class="hint" data-v="ipucu">${ri('lock')} Meydan: Seviye 20 olunca açılır.</div>`);
+}
+if (SAHNE === 'dugmeler') {
+  // Sütun = düğme türü, satır = durum (normal / basılı: CDP :active / devre dışı: disabled). Altta kart ve rozetler.
+  const TUR = [['ikincil', '', 'Vazgeç'], ['birincil', 'red', 'Evet'], ['onay', 'green', 'Al'], ['tehlike', 'red tehlike', 'Parçala'], ['kucuk', 'sm', 'Gir']];
+  const DUR = [['normal', 0], ['basili', 0], ['devre_disi', 1]];
+  const izgara = DUR.map(([d, dis]) => TUR.map(([ad, cls, et]) => `<button class="btn ${cls}"${dis ? ' disabled' : ''} data-v="dugme.${ad}@${d}">${et}</button>`).join('')).join('');
+  const rar = g => rarTag(g).replace('class=', `data-v="rozet.nadirlik@g${g}" class=`);
+  pencere('Ayarlar', null, null, `
+    <div class="vt-izgara">${izgara}</div>
+    <div class="vt-kartlar"><div class="k-card" data-v="kart@normal"><b>Kart</b><br><span class="mut">k-card</span></div><div class="k-card2" data-v="kart2@normal"><b>Kart 2</b><br><span class="mut">k-card2</span></div>
+    <div class="vt-rozet"><span class="chip" data-v="rozet.cip@normal">Boşta</span><span class="chip up" data-v="rozet.cip@iyi">+12</span>${rar(0)}${rar(1)}${rar(2)}<span class="vt-bd"><span class="badge" data-v="rozet.sayi@normal">3</span></span></div></div>`);
+}
+if (SAHNE === 'modal') {
+  // ui-core.js confirmBox() → showModal(): <div class="box "> + button.x.mx + h2 + .in
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `<div class="box " data-v="modal"><button class="x mx" data-a="closeModal" aria-label="Kapat" data-v="modal.kapat">✕</button><h2 data-v="modal.baslik">Eşyayı sat?</h2><div class="in" data-v="modal.icerik"><p>Bu eşya 120 akçeye satılacak. Emin misin?</p><div class="mbtns"><button class="btn red" data-a="yes" data-v="dugme.birincil@normal">Evet</button><button class="btn" data-a="closeModal" data-v="dugme.ikincil@normal">Vazgeç</button></div></div></div>`;
+  modal.hidden = false;
+}
+decorate(document.getElementById('win')); decorate(document.getElementById('modal'));
+
+// ---- 5. Hazır bekleme: halk paketleri (v13, v15, v16 kit) ve yazı tipleri ----
+const bekle = (f, ms = 20000) => new Promise(r => { const t0 = performance.now(); const d = () => (f() || performance.now() - t0 > ms ? r(f()) : setTimeout(d, 100)); d(); });
+const tamam = await bekle(() => ['v13', 'v13ek', 'v15', 'v15-halk', 'v16', 'v16-kit'].every(c => root.classList.contains(c)));
+await document.fonts.ready;
+await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+root.dataset.vitrin = tamam ? 'hazir' : 'eksik';
+</script>
+<style>
+  /* Vitrin yerleşimi (yalnız düğme sahnesinin ızgarası; bileşenlerin kendisine dokunmaz) */
+  .vt-izgara { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 10px; align-items: center; }
+  .vt-kartlar { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; margin-top: 8px; align-items: stretch; }
+  .vt-rozet { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 6px; }
+  .vt-bd { position: relative; display: inline-block; width: 30px; height: 22px; }
+</style>
+</body>
+</html>

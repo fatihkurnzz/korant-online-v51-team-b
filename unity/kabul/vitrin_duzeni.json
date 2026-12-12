@@ -1,0 +1,4476 @@
+{
+ "_aciklama": "Vitrin yerleşimi (unity/kabul/vitrin.html). css_px: tarayıcı CSS pikseli, sol üst köken. unity: 1 CSS px = 2 birim (referans tuval 1760×812; 667×375 görüntüsü için tuval yüksekliği 750, Match=1 yükseklik), sol üst köken — Unity RectTransform için y ekseni ters çevrilir (anchoredPosition.y = -y). Zemin düz #120d09. id: data-v değeri; \"@\" sonrası durum. Üretici: unity/kabul/vitrin_cek.js",
+ "uretim": "2026-12-12T12:59:22.415Z",
+ "sahneler": {
+  "pencere": {
+   "Elentha": {
+    "880x406": {
+     "goruntu": "web/pencere_elentha_880x406.png",
+     "tuval_unity": [
+      1760,
+      812
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 17.6,
+        "y": 12,
+        "g": 844.8,
+        "yuk": 382
+       },
+       "unity": {
+        "x": 35.2,
+        "y": 24,
+        "g": 1689.6,
+        "yuk": 764
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Çanta",
+       "css_px": {
+        "x": 336.9,
+        "y": 17,
+        "g": 206.2,
+        "yuk": 58
+       },
+       "unity": {
+        "x": 673.8,
+        "y": 34,
+        "g": 412.4,
+        "yuk": 116
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 38.6,
+        "y": 35.5,
+        "g": 723.8,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 77.2,
+        "y": 71,
+        "g": 1447.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 801.4,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1602.8,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme.serit",
+       "etiket": "nav",
+       "sinif": "tabs",
+       "metin": "",
+       "css_px": {
+        "x": 35.6,
+        "y": 70,
+        "g": 168,
+        "yuk": 306
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 140,
+        "g": 336,
+        "yuk": 612
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@secili",
+       "etiket": "button",
+       "sinif": "on",
+       "metin": "Hepsi",
+       "css_px": {
+        "x": 35.6,
+        "y": 70,
+        "g": 168,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 140,
+        "g": 336,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@normal",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Silah",
+       "css_px": {
+        "x": 35.6,
+        "y": 124,
+        "g": 168,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 248,
+        "g": 336,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@basili",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Zırh12 eşya",
+       "css_px": {
+        "x": 39.9,
+        "y": 179,
+        "g": 161.3,
+        "yuk": 47.8
+       },
+       "unity": {
+        "x": 79.8,
+        "y": 358,
+        "g": 322.6,
+        "yuk": 95.5
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@kilitli",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Takı",
+       "css_px": {
+        "x": 35.6,
+        "y": 233.8,
+        "g": 168,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 467.5,
+        "g": 336,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 0.5
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 208.6,
+        "y": 70,
+        "g": 635.8,
+        "yuk": 306
+       },
+       "unity": {
+        "x": 417.2,
+        "y": 140,
+        "g": 1271.6,
+        "yuk": 612
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "baslik.bolum",
+       "etiket": "h3",
+       "sinif": "",
+       "metin": "Görevler",
+       "css_px": {
+        "x": 219.6,
+        "y": 83,
+        "g": 613.8,
+        "yuk": 29
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 166,
+        "g": 1227.6,
+        "yuk": 58
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 219.6,
+        "y": 118,
+        "g": 613.8,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 236,
+        "g": 1227.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Bugün 1/3",
+       "css_px": {
+        "x": 283.6,
+        "y": 170,
+        "g": 85.8,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 567.2,
+        "y": 340,
+        "g": 171.5,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 767.3,
+        "y": 142.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1534.6,
+        "y": 285,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@kilitli",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 219.6,
+        "y": 211,
+        "g": 613.8,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 422,
+        "g": 1227.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@kilitli",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Kilitli · Sv. 60",
+       "css_px": {
+        "x": 283.6,
+        "y": 263,
+        "g": 104.7,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 567.2,
+        "y": 526,
+        "g": 209.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 767.3,
+        "y": 235.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1534.6,
+        "y": 471,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal2",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 219.6,
+        "y": 304,
+        "g": 613.8,
+        "yuk": 60
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 608,
+        "g": 1227.6,
+        "yuk": 120
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme_onay@normal",
+       "etiket": "button",
+       "sinif": "btn sm green",
+       "metin": "Al",
+       "css_px": {
+        "x": 774.7,
+        "y": 315,
+        "g": 49.7,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1549.3,
+        "y": 630,
+        "g": 99.5,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "ipucu",
+       "etiket": "div",
+       "sinif": "hint",
+       "metin": "Meydan: Seviye 20 olunca açılır.",
+       "css_px": {
+        "x": 219.6,
+        "y": 370,
+        "g": 613.8,
+        "yuk": 30
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 740,
+        "g": 1227.6,
+        "yuk": 60
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    },
+    "667x375": {
+     "goruntu": "web/pencere_elentha_667x375.png",
+     "tuval_unity": [
+      1334,
+      750
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 13.3,
+        "y": 12,
+        "g": 640.3,
+        "yuk": 351
+       },
+       "unity": {
+        "x": 26.7,
+        "y": 24,
+        "g": 1280.6,
+        "yuk": 702
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Çanta",
+       "css_px": {
+        "x": 244.4,
+        "y": 18,
+        "g": 178.2,
+        "yuk": 49
+       },
+       "unity": {
+        "x": 488.8,
+        "y": 36,
+        "g": 356.4,
+        "yuk": 98
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 34.3,
+        "y": 35.5,
+        "g": 519.3,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 68.7,
+        "y": 71,
+        "g": 1038.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 592.7,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1185.3,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme.serit",
+       "etiket": "nav",
+       "sinif": "tabs",
+       "metin": "",
+       "css_px": {
+        "x": 31.3,
+        "y": 70,
+        "g": 136,
+        "yuk": 275
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 140,
+        "g": 272,
+        "yuk": 550
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@secili",
+       "etiket": "button",
+       "sinif": "on",
+       "metin": "Hepsi",
+       "css_px": {
+        "x": 31.3,
+        "y": 70,
+        "g": 136,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 140,
+        "g": 272,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@normal",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Silah",
+       "css_px": {
+        "x": 31.3,
+        "y": 124,
+        "g": 136,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 248,
+        "g": 272,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@basili",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Zırh12 eşya",
+       "css_px": {
+        "x": 35,
+        "y": 179,
+        "g": 130.6,
+        "yuk": 47.8
+       },
+       "unity": {
+        "x": 70,
+        "y": 358,
+        "g": 261.1,
+        "yuk": 95.5
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@kilitli",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Takı",
+       "css_px": {
+        "x": 31.3,
+        "y": 233.8,
+        "g": 136,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 467.5,
+        "g": 272,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 0.5
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 172.3,
+        "y": 70,
+        "g": 463.3,
+        "yuk": 275
+       },
+       "unity": {
+        "x": 344.7,
+        "y": 140,
+        "g": 926.6,
+        "yuk": 550
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "baslik.bolum",
+       "etiket": "h3",
+       "sinif": "",
+       "metin": "Görevler",
+       "css_px": {
+        "x": 183.3,
+        "y": 83,
+        "g": 441.3,
+        "yuk": 29
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 166,
+        "g": 882.6,
+        "yuk": 58
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 183.3,
+        "y": 118,
+        "g": 441.3,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 236,
+        "g": 882.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Bugün 1/3",
+       "css_px": {
+        "x": 247.3,
+        "y": 170,
+        "g": 85.8,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 494.7,
+        "y": 340,
+        "g": 171.5,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 558.6,
+        "y": 142.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1117.2,
+        "y": 285,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@kilitli",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 183.3,
+        "y": 211,
+        "g": 441.3,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 422,
+        "g": 882.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@kilitli",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Kilitli · Sv. 60",
+       "css_px": {
+        "x": 247.3,
+        "y": 263,
+        "g": 104.7,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 494.7,
+        "y": 526,
+        "g": 209.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 558.6,
+        "y": 235.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1117.2,
+        "y": 471,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal2",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 183.3,
+        "y": 304,
+        "g": 441.3,
+        "yuk": 60
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 608,
+        "g": 882.6,
+        "yuk": 120
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme_onay@normal",
+       "etiket": "button",
+       "sinif": "btn sm green",
+       "metin": "Al",
+       "css_px": {
+        "x": 565.9,
+        "y": 315,
+        "g": 49.7,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1131.8,
+        "y": 630,
+        "g": 99.5,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "ipucu",
+       "etiket": "div",
+       "sinif": "hint",
+       "metin": "Meydan: Seviye 20 olunca açılır.",
+       "css_px": {
+        "x": 183.3,
+        "y": 370,
+        "g": 441.3,
+        "yuk": 30
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 740,
+        "g": 882.6,
+        "yuk": 60
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    }
+   },
+   "Kragmir": {
+    "880x406": {
+     "goruntu": "web/pencere_kragmir_880x406.png",
+     "tuval_unity": [
+      1760,
+      812
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 17.6,
+        "y": 12,
+        "g": 844.8,
+        "yuk": 382
+       },
+       "unity": {
+        "x": 35.2,
+        "y": 24,
+        "g": 1689.6,
+        "yuk": 764
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Çanta",
+       "css_px": {
+        "x": 336.9,
+        "y": 17,
+        "g": 206.2,
+        "yuk": 58
+       },
+       "unity": {
+        "x": 673.8,
+        "y": 34,
+        "g": 412.4,
+        "yuk": 116
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 38.6,
+        "y": 35.5,
+        "g": 723.8,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 77.2,
+        "y": 71,
+        "g": 1447.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 801.4,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1602.8,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme.serit",
+       "etiket": "nav",
+       "sinif": "tabs",
+       "metin": "",
+       "css_px": {
+        "x": 35.6,
+        "y": 70,
+        "g": 168,
+        "yuk": 306
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 140,
+        "g": 336,
+        "yuk": 612
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@secili",
+       "etiket": "button",
+       "sinif": "on",
+       "metin": "Hepsi",
+       "css_px": {
+        "x": 35.6,
+        "y": 70,
+        "g": 168,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 140,
+        "g": 336,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@normal",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Silah",
+       "css_px": {
+        "x": 35.6,
+        "y": 124,
+        "g": 168,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 248,
+        "g": 336,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@basili",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Zırh12 eşya",
+       "css_px": {
+        "x": 39.9,
+        "y": 179,
+        "g": 161.3,
+        "yuk": 47.8
+       },
+       "unity": {
+        "x": 79.8,
+        "y": 358,
+        "g": 322.6,
+        "yuk": 95.5
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@kilitli",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Takı",
+       "css_px": {
+        "x": 35.6,
+        "y": 233.8,
+        "g": 168,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 467.5,
+        "g": 336,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 0.5
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 208.6,
+        "y": 70,
+        "g": 635.8,
+        "yuk": 306
+       },
+       "unity": {
+        "x": 417.2,
+        "y": 140,
+        "g": 1271.6,
+        "yuk": 612
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "baslik.bolum",
+       "etiket": "h3",
+       "sinif": "",
+       "metin": "Görevler",
+       "css_px": {
+        "x": 219.6,
+        "y": 83,
+        "g": 613.8,
+        "yuk": 29
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 166,
+        "g": 1227.6,
+        "yuk": 58
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 219.6,
+        "y": 118,
+        "g": 613.8,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 236,
+        "g": 1227.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Bugün 1/3",
+       "css_px": {
+        "x": 283.6,
+        "y": 170,
+        "g": 85.8,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 567.2,
+        "y": 340,
+        "g": 171.5,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 767.3,
+        "y": 142.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1534.6,
+        "y": 285,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@kilitli",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 219.6,
+        "y": 211,
+        "g": 613.8,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 422,
+        "g": 1227.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@kilitli",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Kilitli · Sv. 60",
+       "css_px": {
+        "x": 283.6,
+        "y": 263,
+        "g": 104.7,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 567.2,
+        "y": 526,
+        "g": 209.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 767.3,
+        "y": 235.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1534.6,
+        "y": 471,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal2",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 219.6,
+        "y": 304,
+        "g": 613.8,
+        "yuk": 60
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 608,
+        "g": 1227.6,
+        "yuk": 120
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme_onay@normal",
+       "etiket": "button",
+       "sinif": "btn sm green",
+       "metin": "Al",
+       "css_px": {
+        "x": 774.7,
+        "y": 315,
+        "g": 49.7,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1549.3,
+        "y": 630,
+        "g": 99.5,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "ipucu",
+       "etiket": "div",
+       "sinif": "hint",
+       "metin": "Meydan: Seviye 20 olunca açılır.",
+       "css_px": {
+        "x": 219.6,
+        "y": 370,
+        "g": 613.8,
+        "yuk": 30
+       },
+       "unity": {
+        "x": 439.2,
+        "y": 740,
+        "g": 1227.6,
+        "yuk": 60
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    },
+    "667x375": {
+     "goruntu": "web/pencere_kragmir_667x375.png",
+     "tuval_unity": [
+      1334,
+      750
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 13.3,
+        "y": 12,
+        "g": 640.3,
+        "yuk": 351
+       },
+       "unity": {
+        "x": 26.7,
+        "y": 24,
+        "g": 1280.6,
+        "yuk": 702
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Çanta",
+       "css_px": {
+        "x": 244.4,
+        "y": 18,
+        "g": 178.2,
+        "yuk": 49
+       },
+       "unity": {
+        "x": 488.8,
+        "y": 36,
+        "g": 356.4,
+        "yuk": 98
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 34.3,
+        "y": 35.5,
+        "g": 519.3,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 68.7,
+        "y": 71,
+        "g": 1038.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 592.7,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1185.3,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme.serit",
+       "etiket": "nav",
+       "sinif": "tabs",
+       "metin": "",
+       "css_px": {
+        "x": 31.3,
+        "y": 70,
+        "g": 136,
+        "yuk": 275
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 140,
+        "g": 272,
+        "yuk": 550
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@secili",
+       "etiket": "button",
+       "sinif": "on",
+       "metin": "Hepsi",
+       "css_px": {
+        "x": 31.3,
+        "y": 70,
+        "g": 136,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 140,
+        "g": 272,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@normal",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Silah",
+       "css_px": {
+        "x": 31.3,
+        "y": 124,
+        "g": 136,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 248,
+        "g": 272,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@basili",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Zırh12 eşya",
+       "css_px": {
+        "x": 35,
+        "y": 179,
+        "g": 130.6,
+        "yuk": 47.8
+       },
+       "unity": {
+        "x": 70,
+        "y": 358,
+        "g": 261.1,
+        "yuk": 95.5
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "sekme@kilitli",
+       "etiket": "button",
+       "sinif": "",
+       "metin": "Takı",
+       "css_px": {
+        "x": 31.3,
+        "y": 233.8,
+        "g": 136,
+        "yuk": 48
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 467.5,
+        "g": 272,
+        "yuk": 96
+       },
+       "gorunur": true,
+       "opaklik": 0.5
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 172.3,
+        "y": 70,
+        "g": 463.3,
+        "yuk": 275
+       },
+       "unity": {
+        "x": 344.7,
+        "y": 140,
+        "g": 926.6,
+        "yuk": 550
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "baslik.bolum",
+       "etiket": "h3",
+       "sinif": "",
+       "metin": "Görevler",
+       "css_px": {
+        "x": 183.3,
+        "y": 83,
+        "g": 441.3,
+        "yuk": 29
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 166,
+        "g": 882.6,
+        "yuk": 58
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 183.3,
+        "y": 118,
+        "g": 441.3,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 236,
+        "g": 882.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Bugün 1/3",
+       "css_px": {
+        "x": 247.3,
+        "y": 170,
+        "g": 85.8,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 494.7,
+        "y": 340,
+        "g": 171.5,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 558.6,
+        "y": 142.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1117.2,
+        "y": 285,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@kilitli",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 183.3,
+        "y": 211,
+        "g": 441.3,
+        "yuk": 87
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 422,
+        "g": 882.6,
+        "yuk": 174
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.cip@kilitli",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Kilitli · Sv. 60",
+       "css_px": {
+        "x": 247.3,
+        "y": 263,
+        "g": 104.7,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 494.7,
+        "y": 526,
+        "g": 209.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 558.6,
+        "y": 235.5,
+        "g": 57.1,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1117.2,
+        "y": 471,
+        "g": 114.2,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste@normal2",
+       "etiket": "div",
+       "sinif": "row",
+       "metin": "",
+       "css_px": {
+        "x": 183.3,
+        "y": 304,
+        "g": 441.3,
+        "yuk": 60
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 608,
+        "g": 882.6,
+        "yuk": 120
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "liste.dugme_onay@normal",
+       "etiket": "button",
+       "sinif": "btn sm green",
+       "metin": "Al",
+       "css_px": {
+        "x": 565.9,
+        "y": 315,
+        "g": 49.7,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1131.8,
+        "y": 630,
+        "g": 99.5,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "ipucu",
+       "etiket": "div",
+       "sinif": "hint",
+       "metin": "Meydan: Seviye 20 olunca açılır.",
+       "css_px": {
+        "x": 183.3,
+        "y": 370,
+        "g": 441.3,
+        "yuk": 30
+       },
+       "unity": {
+        "x": 366.7,
+        "y": 740,
+        "g": 882.6,
+        "yuk": 60
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    }
+   }
+  },
+  "dugmeler": {
+   "Elentha": {
+    "880x406": {
+     "goruntu": "web/dugmeler_elentha_880x406.png",
+     "tuval_unity": [
+      1760,
+      812
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 17.6,
+        "y": 12,
+        "g": 844.8,
+        "yuk": 382
+       },
+       "unity": {
+        "x": 35.2,
+        "y": 24,
+        "g": 1689.6,
+        "yuk": 764
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Ayarlar",
+       "css_px": {
+        "x": 338.9,
+        "y": 17,
+        "g": 202.1,
+        "yuk": 58
+       },
+       "unity": {
+        "x": 677.8,
+        "y": 34,
+        "g": 404.3,
+        "yuk": 116
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 38.6,
+        "y": 35.5,
+        "g": 723.8,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 77.2,
+        "y": 71,
+        "g": 1447.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 801.4,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1602.8,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 35.6,
+        "y": 70,
+        "g": 808.8,
+        "yuk": 306
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 140,
+        "g": 1617.6,
+        "yuk": 612
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 46.6,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 93.2,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 206,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 411.9,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@normal",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 365.3,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 730.6,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@normal",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 524.7,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 1049.4,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 684,
+        "y": 85.5,
+        "g": 149.4,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1368.1,
+        "y": 171,
+        "g": 298.7,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@basili",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 49.6,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 99.2,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@basili",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 208.9,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 417.9,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@basili",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 368.3,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 736.6,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@basili",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 527.7,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 1055.3,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@basili",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 687,
+        "y": 140.2,
+        "g": 143.4,
+        "yuk": 36.5
+       },
+       "unity": {
+        "x": 1374.1,
+        "y": 280.4,
+        "g": 286.8,
+        "yuk": 73
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 46.6,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 93.2,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 206,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 411.9,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@devre_disi",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 365.3,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 730.6,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 524.7,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 1049.4,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 684,
+        "y": 191.5,
+        "g": 149.4,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1368.1,
+        "y": 383,
+        "g": 298.7,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart@normal",
+       "etiket": "div",
+       "sinif": "k-card",
+       "metin": "Kartk-card",
+       "css_px": {
+        "x": 46.6,
+        "y": 242,
+        "g": 214.1,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 93.2,
+        "y": 484,
+        "g": 428.2,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart2@normal",
+       "etiket": "div",
+       "sinif": "k-card2",
+       "metin": "Kart 2k-card2",
+       "css_px": {
+        "x": 268.7,
+        "y": 242,
+        "g": 214.1,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 537.4,
+        "y": 484,
+        "g": 428.2,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Boşta",
+       "css_px": {
+        "x": 490.8,
+        "y": 265,
+        "g": 55.2,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 981.6,
+        "y": 530,
+        "g": 110.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@iyi",
+       "etiket": "span",
+       "sinif": "chip up",
+       "metin": "+12",
+       "css_px": {
+        "x": 552,
+        "y": 265,
+        "g": 41,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 1104.1,
+        "y": 530,
+        "g": 82,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g0",
+       "etiket": "span",
+       "sinif": "rar g0",
+       "metin": "Standart",
+       "css_px": {
+        "x": 599,
+        "y": 269.5,
+        "g": 60.8,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1198.1,
+        "y": 539,
+        "g": 121.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g1",
+       "etiket": "span",
+       "sinif": "rar g1",
+       "metin": "Nadir",
+       "css_px": {
+        "x": 665.9,
+        "y": 269.5,
+        "g": 44.3,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1331.7,
+        "y": 539,
+        "g": 88.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g2",
+       "etiket": "span",
+       "sinif": "rar g2",
+       "metin": "Eşsiz",
+       "css_px": {
+        "x": 716.2,
+        "y": 269.5,
+        "g": 41,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1432.4,
+        "y": 539,
+        "g": 81.9,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.sayi@normal",
+       "etiket": "span",
+       "sinif": "badge",
+       "metin": "3",
+       "css_px": {
+        "x": 773.1,
+        "y": 264,
+        "g": 18,
+        "yuk": 18
+       },
+       "unity": {
+        "x": 1546.3,
+        "y": 528,
+        "g": 36,
+        "yuk": 36
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    },
+    "667x375": {
+     "goruntu": "web/dugmeler_elentha_667x375.png",
+     "tuval_unity": [
+      1334,
+      750
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 13.3,
+        "y": 12,
+        "g": 640.3,
+        "yuk": 351
+       },
+       "unity": {
+        "x": 26.7,
+        "y": 24,
+        "g": 1280.6,
+        "yuk": 702
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Ayarlar",
+       "css_px": {
+        "x": 246.4,
+        "y": 18,
+        "g": 174.1,
+        "yuk": 49
+       },
+       "unity": {
+        "x": 492.9,
+        "y": 36,
+        "g": 348.3,
+        "yuk": 98
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 34.3,
+        "y": 35.5,
+        "g": 519.3,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 68.7,
+        "y": 71,
+        "g": 1038.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 592.7,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1185.3,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 31.3,
+        "y": 70,
+        "g": 604.3,
+        "yuk": 275
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 140,
+        "g": 1208.6,
+        "yuk": 550
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 42.3,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 84.7,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 160.8,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 321.6,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@normal",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 279.3,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 558.5,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@normal",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 397.7,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 795.4,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 516.2,
+        "y": 85.5,
+        "g": 108.5,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1032.4,
+        "y": 171,
+        "g": 216.9,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@basili",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 44.5,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 89,
+        "y": 271.8,
+        "g": 208.2,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@basili",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 163,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 325.9,
+        "y": 271.8,
+        "g": 208.3,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@basili",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 281.4,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 562.9,
+        "y": 271.8,
+        "g": 208.2,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@basili",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 399.9,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 799.8,
+        "y": 271.8,
+        "g": 208.3,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@basili",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 518.4,
+        "y": 140.2,
+        "g": 104.1,
+        "yuk": 36.5
+       },
+       "unity": {
+        "x": 1036.7,
+        "y": 280.4,
+        "g": 208.3,
+        "yuk": 73
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 42.3,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 84.7,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 160.8,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 321.6,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@devre_disi",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 279.3,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 558.5,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 397.7,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 795.4,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 516.2,
+        "y": 191.5,
+        "g": 108.5,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1032.4,
+        "y": 383,
+        "g": 216.9,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart@normal",
+       "etiket": "div",
+       "sinif": "k-card",
+       "metin": "Kartk-card",
+       "css_px": {
+        "x": 42.3,
+        "y": 242,
+        "g": 157.3,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 84.7,
+        "y": 484,
+        "g": 314.6,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart2@normal",
+       "etiket": "div",
+       "sinif": "k-card2",
+       "metin": "Kart 2k-card2",
+       "css_px": {
+        "x": 207.6,
+        "y": 242,
+        "g": 157.3,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 415.3,
+        "y": 484,
+        "g": 314.6,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Boşta",
+       "css_px": {
+        "x": 373,
+        "y": 251,
+        "g": 55.2,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 745.9,
+        "y": 502,
+        "g": 110.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@iyi",
+       "etiket": "span",
+       "sinif": "chip up",
+       "metin": "+12",
+       "css_px": {
+        "x": 434.2,
+        "y": 251,
+        "g": 41,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 868.3,
+        "y": 502,
+        "g": 82,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g0",
+       "etiket": "span",
+       "sinif": "rar g0",
+       "metin": "Standart",
+       "css_px": {
+        "x": 481.2,
+        "y": 255.5,
+        "g": 60.8,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 962.3,
+        "y": 511,
+        "g": 121.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g1",
+       "etiket": "span",
+       "sinif": "rar g1",
+       "metin": "Nadir",
+       "css_px": {
+        "x": 548,
+        "y": 255.5,
+        "g": 44.3,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1096,
+        "y": 511,
+        "g": 88.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g2",
+       "etiket": "span",
+       "sinif": "rar g2",
+       "metin": "Eşsiz",
+       "css_px": {
+        "x": 373,
+        "y": 285.5,
+        "g": 41,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 745.9,
+        "y": 571,
+        "g": 81.9,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.sayi@normal",
+       "etiket": "span",
+       "sinif": "badge",
+       "metin": "3",
+       "css_px": {
+        "x": 429.9,
+        "y": 280,
+        "g": 18,
+        "yuk": 18
+       },
+       "unity": {
+        "x": 859.8,
+        "y": 560,
+        "g": 36,
+        "yuk": 36
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    }
+   },
+   "Kragmir": {
+    "880x406": {
+     "goruntu": "web/dugmeler_kragmir_880x406.png",
+     "tuval_unity": [
+      1760,
+      812
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 17.6,
+        "y": 12,
+        "g": 844.8,
+        "yuk": 382
+       },
+       "unity": {
+        "x": 35.2,
+        "y": 24,
+        "g": 1689.6,
+        "yuk": 764
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Ayarlar",
+       "css_px": {
+        "x": 338.9,
+        "y": 17,
+        "g": 202.1,
+        "yuk": 58
+       },
+       "unity": {
+        "x": 677.8,
+        "y": 34,
+        "g": 404.3,
+        "yuk": 116
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 38.6,
+        "y": 35.5,
+        "g": 723.8,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 77.2,
+        "y": 71,
+        "g": 1447.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 801.4,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1602.8,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 35.6,
+        "y": 70,
+        "g": 808.8,
+        "yuk": 306
+       },
+       "unity": {
+        "x": 71.2,
+        "y": 140,
+        "g": 1617.6,
+        "yuk": 612
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 46.6,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 93.2,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 206,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 411.9,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@normal",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 365.3,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 730.6,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@normal",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 524.7,
+        "y": 81,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 1049.4,
+        "y": 162,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 684,
+        "y": 85.5,
+        "g": 149.4,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1368.1,
+        "y": 171,
+        "g": 298.7,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@basili",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 49.6,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 99.2,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@basili",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 208.9,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 417.9,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@basili",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 368.3,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 736.6,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@basili",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 527.7,
+        "y": 135.9,
+        "g": 143.4,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 1055.3,
+        "y": 271.8,
+        "g": 286.8,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@basili",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 687,
+        "y": 140.2,
+        "g": 143.4,
+        "yuk": 36.5
+       },
+       "unity": {
+        "x": 1374.1,
+        "y": 280.4,
+        "g": 286.8,
+        "yuk": 73
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 46.6,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 93.2,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 206,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 411.9,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@devre_disi",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 365.3,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 730.6,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 524.7,
+        "y": 187,
+        "g": 149.4,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 1049.4,
+        "y": 374,
+        "g": 298.7,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 684,
+        "y": 191.5,
+        "g": 149.4,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1368.1,
+        "y": 383,
+        "g": 298.7,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart@normal",
+       "etiket": "div",
+       "sinif": "k-card",
+       "metin": "Kartk-card",
+       "css_px": {
+        "x": 46.6,
+        "y": 242,
+        "g": 214.1,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 93.2,
+        "y": 484,
+        "g": 428.2,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart2@normal",
+       "etiket": "div",
+       "sinif": "k-card2",
+       "metin": "Kart 2k-card2",
+       "css_px": {
+        "x": 268.7,
+        "y": 242,
+        "g": 214.1,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 537.4,
+        "y": 484,
+        "g": 428.2,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Boşta",
+       "css_px": {
+        "x": 490.8,
+        "y": 265,
+        "g": 55.2,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 981.6,
+        "y": 530,
+        "g": 110.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@iyi",
+       "etiket": "span",
+       "sinif": "chip up",
+       "metin": "+12",
+       "css_px": {
+        "x": 552,
+        "y": 265,
+        "g": 41,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 1104.1,
+        "y": 530,
+        "g": 82,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g0",
+       "etiket": "span",
+       "sinif": "rar g0",
+       "metin": "Standart",
+       "css_px": {
+        "x": 599,
+        "y": 269.5,
+        "g": 60.8,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1198.1,
+        "y": 539,
+        "g": 121.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g1",
+       "etiket": "span",
+       "sinif": "rar g1",
+       "metin": "Nadir",
+       "css_px": {
+        "x": 665.9,
+        "y": 269.5,
+        "g": 44.3,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1331.7,
+        "y": 539,
+        "g": 88.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g2",
+       "etiket": "span",
+       "sinif": "rar g2",
+       "metin": "Eşsiz",
+       "css_px": {
+        "x": 716.2,
+        "y": 269.5,
+        "g": 41,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1432.4,
+        "y": 539,
+        "g": 81.9,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.sayi@normal",
+       "etiket": "span",
+       "sinif": "badge",
+       "metin": "3",
+       "css_px": {
+        "x": 773.1,
+        "y": 264,
+        "g": 18,
+        "yuk": 18
+       },
+       "unity": {
+        "x": 1546.3,
+        "y": 528,
+        "g": 36,
+        "yuk": 36
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    },
+    "667x375": {
+     "goruntu": "web/dugmeler_kragmir_667x375.png",
+     "tuval_unity": [
+      1334,
+      750
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "pencere",
+       "etiket": "div",
+       "sinif": "frame",
+       "metin": "",
+       "css_px": {
+        "x": 13.3,
+        "y": 12,
+        "g": 640.3,
+        "yuk": 351
+       },
+       "unity": {
+        "x": 26.7,
+        "y": 24,
+        "g": 1280.6,
+        "yuk": 702
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Ayarlar",
+       "css_px": {
+        "x": 246.4,
+        "y": 18,
+        "g": 174.1,
+        "yuk": 49
+       },
+       "unity": {
+        "x": 492.9,
+        "y": 36,
+        "g": 348.3,
+        "yuk": 98
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kaynak",
+       "etiket": "div",
+       "sinif": "wres",
+       "metin": "5.051.500",
+       "css_px": {
+        "x": 34.3,
+        "y": 35.5,
+        "g": 519.3,
+        "yuk": 24
+       },
+       "unity": {
+        "x": 68.7,
+        "y": 71,
+        "g": 1038.6,
+        "yuk": 48
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.kapat",
+       "etiket": "button",
+       "sinif": "x",
+       "metin": "✕",
+       "css_px": {
+        "x": 592.7,
+        "y": 27,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1185.3,
+        "y": 54,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "pencere.sayfa",
+       "etiket": "section",
+       "sinif": "page",
+       "metin": "",
+       "css_px": {
+        "x": 31.3,
+        "y": 70,
+        "g": 604.3,
+        "yuk": 275
+       },
+       "unity": {
+        "x": 62.7,
+        "y": 140,
+        "g": 1208.6,
+        "yuk": 550
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 42.3,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 84.7,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 160.8,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 321.6,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@normal",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 279.3,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 558.5,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@normal",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 397.7,
+        "y": 81,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 795.4,
+        "y": 162,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@normal",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 516.2,
+        "y": 85.5,
+        "g": 108.5,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1032.4,
+        "y": 171,
+        "g": 216.9,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@basili",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 44.5,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 89,
+        "y": 271.8,
+        "g": 208.2,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@basili",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 163,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 325.9,
+        "y": 271.8,
+        "g": 208.3,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@basili",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 281.4,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 562.9,
+        "y": 271.8,
+        "g": 208.2,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@basili",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 399.9,
+        "y": 135.9,
+        "g": 104.1,
+        "yuk": 45.1
+       },
+       "unity": {
+        "x": 799.8,
+        "y": 271.8,
+        "g": 208.3,
+        "yuk": 90.2
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@basili",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 518.4,
+        "y": 140.2,
+        "g": 104.1,
+        "yuk": 36.5
+       },
+       "unity": {
+        "x": 1036.7,
+        "y": 280.4,
+        "g": 208.3,
+        "yuk": 73
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 42.3,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 84.7,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 160.8,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 321.6,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.onay@devre_disi",
+       "etiket": "button",
+       "sinif": "btn green",
+       "metin": "Al",
+       "css_px": {
+        "x": 279.3,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 558.5,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.tehlike@devre_disi",
+       "etiket": "button",
+       "sinif": "btn red tehlike",
+       "metin": "Parçala",
+       "css_px": {
+        "x": 397.7,
+        "y": 187,
+        "g": 108.5,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 795.4,
+        "y": 374,
+        "g": 216.9,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.kucuk@devre_disi",
+       "etiket": "button",
+       "sinif": "btn sm",
+       "metin": "Gir",
+       "css_px": {
+        "x": 516.2,
+        "y": 191.5,
+        "g": 108.5,
+        "yuk": 38
+       },
+       "unity": {
+        "x": 1032.4,
+        "y": 383,
+        "g": 216.9,
+        "yuk": 76
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart@normal",
+       "etiket": "div",
+       "sinif": "k-card",
+       "metin": "Kartk-card",
+       "css_px": {
+        "x": 42.3,
+        "y": 242,
+        "g": 157.3,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 84.7,
+        "y": 484,
+        "g": 314.6,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "kart2@normal",
+       "etiket": "div",
+       "sinif": "k-card2",
+       "metin": "Kart 2k-card2",
+       "css_px": {
+        "x": 207.6,
+        "y": 242,
+        "g": 157.3,
+        "yuk": 72
+       },
+       "unity": {
+        "x": 415.3,
+        "y": 484,
+        "g": 314.6,
+        "yuk": 144
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@normal",
+       "etiket": "span",
+       "sinif": "chip",
+       "metin": "Boşta",
+       "css_px": {
+        "x": 373,
+        "y": 251,
+        "g": 55.2,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 745.9,
+        "y": 502,
+        "g": 110.4,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.cip@iyi",
+       "etiket": "span",
+       "sinif": "chip up",
+       "metin": "+12",
+       "css_px": {
+        "x": 434.2,
+        "y": 251,
+        "g": 41,
+        "yuk": 26
+       },
+       "unity": {
+        "x": 868.3,
+        "y": 502,
+        "g": 82,
+        "yuk": 52
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g0",
+       "etiket": "span",
+       "sinif": "rar g0",
+       "metin": "Standart",
+       "css_px": {
+        "x": 481.2,
+        "y": 255.5,
+        "g": 60.8,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 962.3,
+        "y": 511,
+        "g": 121.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g1",
+       "etiket": "span",
+       "sinif": "rar g1",
+       "metin": "Nadir",
+       "css_px": {
+        "x": 548,
+        "y": 255.5,
+        "g": 44.3,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 1096,
+        "y": 511,
+        "g": 88.7,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.nadirlik@g2",
+       "etiket": "span",
+       "sinif": "rar g2",
+       "metin": "Eşsiz",
+       "css_px": {
+        "x": 373,
+        "y": 285.5,
+        "g": 41,
+        "yuk": 17
+       },
+       "unity": {
+        "x": 745.9,
+        "y": 571,
+        "g": 81.9,
+        "yuk": 34
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "rozet.sayi@normal",
+       "etiket": "span",
+       "sinif": "badge",
+       "metin": "3",
+       "css_px": {
+        "x": 429.9,
+        "y": 280,
+        "g": 18,
+        "yuk": 18
+       },
+       "unity": {
+        "x": 859.8,
+        "y": 560,
+        "g": 36,
+        "yuk": 36
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    }
+   }
+  },
+  "modal": {
+   "Elentha": {
+    "880x406": {
+     "goruntu": "web/modal_elentha_880x406.png",
+     "tuval_unity": [
+      1760,
+      812
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "modal",
+       "etiket": "div",
+       "sinif": "box",
+       "metin": "",
+       "css_px": {
+        "x": 210,
+        "y": 114.5,
+        "g": 460,
+        "yuk": 177
+       },
+       "unity": {
+        "x": 420,
+        "y": 229,
+        "g": 920,
+        "yuk": 354
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.kapat",
+       "etiket": "button",
+       "sinif": "x mx",
+       "metin": "✕",
+       "css_px": {
+        "x": 604,
+        "y": 136.5,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1208,
+        "y": 273,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Eşyayı sat?",
+       "css_px": {
+        "x": 228,
+        "y": 132.5,
+        "g": 192.7,
+        "yuk": 32
+       },
+       "unity": {
+        "x": 456,
+        "y": 265,
+        "g": 385.4,
+        "yuk": 64
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.icerik",
+       "etiket": "div",
+       "sinif": "in",
+       "metin": "",
+       "css_px": {
+        "x": 228,
+        "y": 170.5,
+        "g": 424,
+        "yuk": 103
+       },
+       "unity": {
+        "x": 456,
+        "y": 341,
+        "g": 848,
+        "yuk": 206
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 351.1,
+        "y": 215.5,
+        "g": 75.7,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 702.2,
+        "y": 431,
+        "g": 151.3,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 434.8,
+        "y": 215.5,
+        "g": 94.1,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 869.6,
+        "y": 431,
+        "g": 188.2,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    },
+    "667x375": {
+     "goruntu": "web/modal_elentha_667x375.png",
+     "tuval_unity": [
+      1334,
+      750
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "modal",
+       "etiket": "div",
+       "sinif": "box",
+       "metin": "",
+       "css_px": {
+        "x": 103.5,
+        "y": 99,
+        "g": 460,
+        "yuk": 177
+       },
+       "unity": {
+        "x": 207,
+        "y": 198,
+        "g": 920,
+        "yuk": 354
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.kapat",
+       "etiket": "button",
+       "sinif": "x mx",
+       "metin": "✕",
+       "css_px": {
+        "x": 497.5,
+        "y": 121,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 995,
+        "y": 242,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Eşyayı sat?",
+       "css_px": {
+        "x": 121.5,
+        "y": 117,
+        "g": 185.1,
+        "yuk": 32
+       },
+       "unity": {
+        "x": 243,
+        "y": 234,
+        "g": 370.2,
+        "yuk": 64
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.icerik",
+       "etiket": "div",
+       "sinif": "in",
+       "metin": "",
+       "css_px": {
+        "x": 121.5,
+        "y": 155,
+        "g": 424,
+        "yuk": 103
+       },
+       "unity": {
+        "x": 243,
+        "y": 310,
+        "g": 848,
+        "yuk": 206
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 244.6,
+        "y": 200,
+        "g": 75.7,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 489.2,
+        "y": 400,
+        "g": 151.3,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 328.3,
+        "y": 200,
+        "g": 94.1,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 656.6,
+        "y": 400,
+        "g": 188.2,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    }
+   },
+   "Kragmir": {
+    "880x406": {
+     "goruntu": "web/modal_kragmir_880x406.png",
+     "tuval_unity": [
+      1760,
+      812
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "modal",
+       "etiket": "div",
+       "sinif": "box",
+       "metin": "",
+       "css_px": {
+        "x": 210,
+        "y": 114.5,
+        "g": 460,
+        "yuk": 177
+       },
+       "unity": {
+        "x": 420,
+        "y": 229,
+        "g": 920,
+        "yuk": 354
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.kapat",
+       "etiket": "button",
+       "sinif": "x mx",
+       "metin": "✕",
+       "css_px": {
+        "x": 604,
+        "y": 136.5,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 1208,
+        "y": 273,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Eşyayı sat?",
+       "css_px": {
+        "x": 228,
+        "y": 132.5,
+        "g": 192.7,
+        "yuk": 32
+       },
+       "unity": {
+        "x": 456,
+        "y": 265,
+        "g": 385.4,
+        "yuk": 64
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.icerik",
+       "etiket": "div",
+       "sinif": "in",
+       "metin": "",
+       "css_px": {
+        "x": 228,
+        "y": 170.5,
+        "g": 424,
+        "yuk": 103
+       },
+       "unity": {
+        "x": 456,
+        "y": 341,
+        "g": 848,
+        "yuk": 206
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 351.1,
+        "y": 215.5,
+        "g": 75.7,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 702.2,
+        "y": 431,
+        "g": 151.3,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 434.8,
+        "y": 215.5,
+        "g": 94.1,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 869.6,
+        "y": 431,
+        "g": 188.2,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    },
+    "667x375": {
+     "goruntu": "web/modal_kragmir_667x375.png",
+     "tuval_unity": [
+      1334,
+      750
+     ],
+     "durum": "hazir",
+     "hatalar": [],
+     "ogeler": [
+      {
+       "id": "modal",
+       "etiket": "div",
+       "sinif": "box",
+       "metin": "",
+       "css_px": {
+        "x": 103.5,
+        "y": 99,
+        "g": 460,
+        "yuk": 177
+       },
+       "unity": {
+        "x": 207,
+        "y": 198,
+        "g": 920,
+        "yuk": 354
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.kapat",
+       "etiket": "button",
+       "sinif": "x mx",
+       "metin": "✕",
+       "css_px": {
+        "x": 497.5,
+        "y": 121,
+        "g": 44,
+        "yuk": 44
+       },
+       "unity": {
+        "x": 995,
+        "y": 242,
+        "g": 88,
+        "yuk": 88
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.baslik",
+       "etiket": "h2",
+       "sinif": "",
+       "metin": "Eşyayı sat?",
+       "css_px": {
+        "x": 121.5,
+        "y": 117,
+        "g": 185.1,
+        "yuk": 32
+       },
+       "unity": {
+        "x": 243,
+        "y": 234,
+        "g": 370.2,
+        "yuk": 64
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "modal.icerik",
+       "etiket": "div",
+       "sinif": "in",
+       "metin": "",
+       "css_px": {
+        "x": 121.5,
+        "y": 155,
+        "g": 424,
+        "yuk": 103
+       },
+       "unity": {
+        "x": 243,
+        "y": 310,
+        "g": 848,
+        "yuk": 206
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.birincil@normal",
+       "etiket": "button",
+       "sinif": "btn red",
+       "metin": "Evet",
+       "css_px": {
+        "x": 244.6,
+        "y": 200,
+        "g": 75.7,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 489.2,
+        "y": 400,
+        "g": 151.3,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      },
+      {
+       "id": "dugme.ikincil@normal",
+       "etiket": "button",
+       "sinif": "btn",
+       "metin": "Vazgeç",
+       "css_px": {
+        "x": 328.3,
+        "y": 200,
+        "g": 94.1,
+        "yuk": 47
+       },
+       "unity": {
+        "x": 656.6,
+        "y": 400,
+        "g": 188.2,
+        "yuk": 94
+       },
+       "gorunur": true,
+       "opaklik": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}
