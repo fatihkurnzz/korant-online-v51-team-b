@@ -1,20 +1,20 @@
 {
- "dosya": 476,
- "bayt": 147205199,
- "MiB": 140.39,
+ "dosya": 460,
+ "bayt": 161370134,
+ "MiB": 153.89,
  "en_buyuk": [
   "js/esya2.js",
   4.41
  ],
- "manifest_sha256": "048ef6d25a6568d244064577a98687977591591bd0bf573febd922fe08b2b9a0",
+ "manifest_sha256": "f30736bec1b00d88e728283ace92fca9f4b8162e4da2f7aea3de6e4209068f68",
  "kimlik": {
   "tur": "Yapıt derlemesi",
   "surum": "V51 · motor 93",
-  "commit": "18984ef",
-  "commit_tam": "18984efc68240db90cf669a37a01ad1e4954fd2a",
-  "kaynak_sha256": "8acc521f319eeb590235068e7caf92f93cc19d822ff71c6125bc789ee6c37435",
-  "kaynak_kisa": "8acc521f319e",
-  "kaynak_dosya": 508
+  "commit": "ce2b690",
+  "commit_tam": "ce2b6900b66200af84a196414d42a01a5a5cfcb9",
+  "kaynak_sha256": "ff946d3a22bdd8cd1fc874410863cd0c5cba51cd6fee09f7058aff98a2d9f696",
+  "kaynak_kisa": "ff946d3a22bd",
+  "kaynak_dosya": 492
  },
  "tur": {
   "json": {
@@ -42,8 +42,8 @@
    "MiB": 0.21
   },
   "webp": {
-   "dosya": 310,
-   "MiB": 39.73
+   "dosya": 293,
+   "MiB": 53.19
   },
   "jpg": {
    "dosya": 1,
@@ -54,8 +54,8 @@
    "MiB": 0.06
   },
   "js": {
-   "dosya": 81,
-   "MiB": 47.06
+   "dosya": 82,
+   "MiB": 47.11
   }
  },
  "ses": {
@@ -112,26 +112,26 @@
  "partiler": [
   {
    "parti": "parti_1.json",
-   "dosya": 247,
+   "dosya": 220,
    "MiB": 59.67
   },
   {
    "parti": "parti_2.json",
-   "dosya": 170,
-   "MiB": 59.03
+   "dosya": 152,
+   "MiB": 58.23
   },
   {
    "parti": "parti_3.json",
-   "dosya": 59,
-   "MiB": 21.69
+   "dosya": 88,
+   "MiB": 35.99
   }
  ],
  "import_haritasi": {
-  "giris": 240,
+  "giris": 243,
   "eksik": 0
  },
  "metin": {
-  "dosya": 89,
+  "dosya": 90,
   "surum_sorgusu": 0,
   "kok_mutlak": 0,
   "dis_adres": 0,
@@ -139,7 +139,7 @@
   "api_not": "/api/* yalnız sunucu arka ucunun (js/api.js remote) dizeleri; yerel kipte çağrılmaz (backend = local)"
  },
  "basvuru": {
-  "ana_yayin_dosya": 508,
+  "ana_yayin_dosya": 492,
   "eksik": 0,
   "bilincli_istisna": 1,
   "yapitta_olmayan_ana_yayin_dosyasi": [],
@@ -161,7 +161,7 @@
   ]
  },
  "gizli": {
-  "taranan_metin": 93,
+  "taranan_metin": 94,
   "desen": [
    "özel anahtar",
    "AWS anahtarı",

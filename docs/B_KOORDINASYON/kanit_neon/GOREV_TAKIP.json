@@ -1635,5 +1635,32 @@
   ],
   "independent_acceptance": false,
   "p8_ready": false
+ },
+ "rev04_entegrasyon_2026_12_12": {
+  "kip": "geliştirici teslimi; bağımsız kabul DEĞİL",
+  "dal": "team-b/batu-devam",
+  "urun_kodu_commit": "ce2b690",
+  "yapit_kaynak_sha256": "ff946d3a22bdd8cd1fc874410863cd0c5cba51cd6fee09f7058aff98a2d9f696",
+  "yapit_surum": "1797114528-93ca",
+  "yapit_url": "https://claude.ai/artifact/6FezVukRKdV2ibPHT8ZNXj",
+  "yapit_dosya": 460,
+  "yapit_tarayici": "7/7 geçti (iki halk; 1280x800, 667x375, 390x844; katı kip)",
+  "regresyon": "test/calistir.sh tarayici: 69 GECTI, 3 KALDI -> üçü de REV04'ün beklenen değişimi; testler uyarlandı, ses_denetim 1140/0, ses+yaratık iki halk yeniden geçti (tam koşu yinelenmedi)",
+  "olumsuz_test": "13/13 (docs/B_KOORDINASYON/kanit_fable/rev04/OLUMSUZ_TEST.json)",
+  "kayit": "docs/B_KOORDINASYON/kanit_fable/rev04/REV04_DURUM.md",
+  "gostergeler": {
+   "rev04_alan_90": "KARŞILANMADI (ölçüldü: ort. %1,6-1,7; en yüksek %34)",
+   "ekran_90_puan": "BLOCKED (bağımsız denetim)",
+   "hud_ssim": "tam ekran 0,9319 / 0,9315; top_left_player 0,855 / 0,877 (<0,90)"
+  },
+  "yapilmayan": [
+   "gerçek dağıtım B4",
+   "W046 yeni büyücü/eski kayıt ve Örs +5/+6/+9 hedefli denemeleri bu turda ayrıca koşulmadı",
+   "EN ve 412x915 gözle denetim",
+   "P7/P8"
+  ],
+  "independent_acceptance": false,
+  "p8_ready": false,
+  "replay": "tam koşuda 'Replay kayıtları V11/V19/V82/V90 -> güncel motor' ve 'Replay uyumu' GECTI"
  }
 }
