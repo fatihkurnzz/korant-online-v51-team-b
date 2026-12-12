@@ -29,7 +29,7 @@ namespace Korant.Sahne
             zemin.transform.localScale = new Vector3(8f, 1f, 8f); // 80 x 80 m
             Destroy(zemin.GetComponent<Collider>());
             var zm = Malzemeler.Opak(new Color(0.85f, 0.8f, 0.78f), Malzemeler.TasDokusu, 0.12f);
-            zm.mainTextureScale = new Vector2(20f, 20f);
+            Malzemeler.DokuOlcegi(zm, new Vector2(20f, 20f));
             zemin.GetComponent<Renderer>().sharedMaterial = zm;
 
             // Ortadaki koyu çember (arena izi)

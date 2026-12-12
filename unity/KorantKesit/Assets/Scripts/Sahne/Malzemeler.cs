@@ -1,13 +1,47 @@
 // Çalışma anında malzeme / doku / ağ üretimi (sahnede elle hazırlanmış varlık yok).
-// Kullanılan yerleşik shader'lar Editor/KesitKurulum.cs tarafından "Always Included Shaders"a eklenir.
+// URP etkinse URP gölgelendiricileri (Lit, Particles/Unlit), değilse eski Built-in gölgelendiricileri kullanılır.
+// Kullanılan gölgelendiricilerin derlemeye girmesi: Editor/ProjeStandartlari.cs, SablonMalzemeler()'den bir
+// ShaderVariantCollection üretip "Preloaded Shaders"a ekler (URP Lit'i "Always Included"a koymak bütün varyantları derler).
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Korant.Sahne
 {
     public static class Malzemeler
     {
         static readonly Dictionary<string, Shader> onbellek = new Dictionary<string, Shader>();
+
+        // Gölgelendirici adları: önce URP, bulunamazsa sıradaki (son çare Sprites/Default her iki hatta da çizer)
+        static readonly string[] OpakUrp = { "Universal Render Pipeline/Lit", "Universal Render Pipeline/Simple Lit", "Universal Render Pipeline/Unlit", "Sprites/Default" };
+        static readonly string[] OpakEski = { "Standard", "Legacy Shaders/Diffuse", "Sprites/Default" };
+        static readonly string[] SaydamUrp = { "Universal Render Pipeline/Particles/Unlit", "Sprites/Default" };
+        static readonly string[] SaydamEski = { "Sprites/Default", "Legacy Shaders/Particles/Alpha Blended" };
+        static readonly string[] ToplamaliUrp = { "Universal Render Pipeline/Particles/Unlit", "Sprites/Default" };
+        static readonly string[] ToplamaliEski = { "Legacy Shaders/Particles/Additive", "Particles/Additive", "Sprites/Default" };
+        static readonly string[] KarisimUrp = { "Universal Render Pipeline/Particles/Unlit", "Sprites/Default" };
+        static readonly string[] KarisimEski = { "Legacy Shaders/Particles/Alpha Blended", "Particles/Alpha Blended", "Sprites/Default" };
+
+        // URP özellikleri (eski karşılıkları: _Color, _MainTex, _Glossiness, _TintColor)
+        static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
+        static readonly int EskiRenk = Shader.PropertyToID("_Color");
+        static readonly int EskiDoku = Shader.PropertyToID("_MainTex");
+        static readonly int Smoothness = Shader.PropertyToID("_Smoothness");
+        static readonly int Glossiness = Shader.PropertyToID("_Glossiness");
+        static readonly int Metallic = Shader.PropertyToID("_Metallic");
+        static readonly int TintColor = Shader.PropertyToID("_TintColor");
+        static readonly int Surface = Shader.PropertyToID("_Surface");
+        static readonly int Blend = Shader.PropertyToID("_Blend");
+        static readonly int SrcBlend = Shader.PropertyToID("_SrcBlend");
+        static readonly int DstBlend = Shader.PropertyToID("_DstBlend");
+        static readonly int SrcBlendAlpha = Shader.PropertyToID("_SrcBlendAlpha");
+        static readonly int DstBlendAlpha = Shader.PropertyToID("_DstBlendAlpha");
+        static readonly int ZWrite = Shader.PropertyToID("_ZWrite");
+        static readonly int Cull = Shader.PropertyToID("_Cull");
+
+        /// <summary>Etkin hat URP (ya da başka bir SRP) mi? Built-in'de null döner.</summary>
+        public static bool UrpAktif => GraphicsSettings.currentRenderPipeline != null;
 
         public static Shader Bul(params string[] adlar)
         {
@@ -22,23 +56,100 @@ namespace Korant.Sahne
             return Shader.Find("Hidden/InternalErrorShader");
         }
 
+        /// <summary>Ana rengi yazar: URP'de _BaseColor, eski shader'larda _Color (yoksa Material.color).</summary>
+        public static void RenkVer(Material m, Color renk)
+        {
+            if (m == null) return;
+            if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, renk);
+            else if (m.HasProperty(EskiRenk)) m.SetColor(EskiRenk, renk);
+            else m.color = renk;
+        }
+
+        /// <summary>Ana dokuyu yazar: URP'de _BaseMap, eski shader'larda _MainTex.</summary>
+        public static void DokuVer(Material m, Texture tex)
+        {
+            if (m == null) return;
+            if (m.HasProperty(BaseMap)) m.SetTexture(BaseMap, tex);
+            else if (m.HasProperty(EskiDoku)) m.SetTexture(EskiDoku, tex);
+            else m.mainTexture = tex;
+        }
+
+        /// <summary>Ana doku döşeme ölçeği (URP: _BaseMap_ST, eski: _MainTex_ST).</summary>
+        public static void DokuOlcegi(Material m, Vector2 olcek)
+        {
+            if (m == null) return;
+            if (m.HasProperty(BaseMap)) m.SetTextureScale(BaseMap, olcek);
+            else if (m.HasProperty(EskiDoku)) m.SetTextureScale(EskiDoku, olcek);
+            else m.mainTextureScale = olcek;
+        }
+
         public static Material Opak(Color renk, Texture tex = null, float parlaklik = 0.15f)
         {
-            var m = new Material(Bul("Standard", "Legacy Shaders/Diffuse", "Sprites/Default"));
-            m.color = renk;
-            if (tex != null) m.mainTexture = tex;
-            if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", parlaklik);
-            if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
+            var m = new Material(Bul(UrpAktif ? OpakUrp : OpakEski));
+            RenkVer(m, renk);
+            if (tex != null) DokuVer(m, tex);
+            if (m.HasProperty(Smoothness)) m.SetFloat(Smoothness, parlaklik);       // URP Lit
+            else if (m.HasProperty(Glossiness)) m.SetFloat(Glossiness, parlaklik);  // Standard
+            if (m.HasProperty(Metallic)) m.SetFloat(Metallic, 0f);
             return m;
         }
 
         /// <summary>Saydam, ışıksız, köşe rengi destekli (halka, kalkan baloncuğu, şimşek çizgisi).</summary>
         public static Material Saydam(Color renk)
         {
-            var m = new Material(Bul("Sprites/Default", "Legacy Shaders/Particles/Alpha Blended"));
-            m.color = renk;
-            m.renderQueue = 3000;
+            var m = new Material(Bul(UrpAktif ? SaydamUrp : SaydamEski));
+            SaydamAyarla(m, false);
+            if (m.HasProperty(Cull)) m.SetFloat(Cull, (float)CullMode.Off); // Sprites/Default gibi iki yüzlü
+            RenkVer(m, renk);
+            m.renderQueue = (int)RenderQueue.Transparent;
             return m;
+        }
+
+        /// <summary>URP Lit/Particles saydamlık ayarı (BaseShaderGUI.SetupMaterialBlendMode'un çalışma anı karşılığı).
+        /// Built-in shader'larda _Surface yoktur; dokunulmaz.</summary>
+        static void SaydamAyarla(Material m, bool toplamali)
+        {
+            if (!m.HasProperty(Surface)) return;
+            m.SetFloat(Surface, 1f);                  // 0 Opak, 1 Saydam
+            m.SetFloat(Blend, toplamali ? 2f : 0f);   // 0 Alpha, 1 Premultiply, 2 Additive, 3 Multiply
+            m.SetFloat(SrcBlend, (float)BlendMode.SrcAlpha);
+            m.SetFloat(DstBlend, (float)(toplamali ? BlendMode.One : BlendMode.OneMinusSrcAlpha));
+            if (m.HasProperty(SrcBlendAlpha)) m.SetFloat(SrcBlendAlpha, (float)BlendMode.One);
+            if (m.HasProperty(DstBlendAlpha)) m.SetFloat(DstBlendAlpha, (float)(toplamali ? BlendMode.One : BlendMode.OneMinusSrcAlpha));
+            m.SetFloat(ZWrite, 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            m.DisableKeyword("_ALPHAMODULATE_ON");
+            m.DisableKeyword("_ALPHATEST_ON");
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetShaderPassEnabled("DepthOnly", false);
+            m.renderQueue = (int)RenderQueue.Transparent;
+        }
+
+        /// <summary>Parçacık malzemesi üretir (önbelleksiz). toplamali: ateş/ışık/kıvılcım; değilse alfa karışımı (duman).</summary>
+        public static Material ParcacikMalzemesi(bool toplamali, Texture tex)
+        {
+            var adlar = UrpAktif ? (toplamali ? ToplamaliUrp : KarisimUrp) : (toplamali ? ToplamaliEski : KarisimEski);
+            var m = new Material(Bul(adlar));
+            SaydamAyarla(m, toplamali);
+            if (tex != null) DokuVer(m, tex);
+            if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, Color.white);
+            // Eski parçacık shader'ları 2 x _TintColor ile çarpar; 0.5 gri = nötr
+            if (m.HasProperty(TintColor)) m.SetColor(TintColor, new Color(0.5f, 0.5f, 0.5f, 0.5f));
+            return m;
+        }
+
+        /// <summary>Editor (ProjeStandartlari) için: çalışma anında üretilen her malzeme türünden birer örnek.
+        /// Varyant koleksiyonu bunların gölgelendirici + anahtar sözcüklerinden kurulur. Çağıran yok etmelidir.</summary>
+        public static Material[] SablonMalzemeler()
+        {
+            return new[]
+            {
+                Opak(Color.white),
+                Saydam(Color.white),
+                ParcacikMalzemesi(true, null),
+                ParcacikMalzemesi(false, null),
+            };
         }
 
         /// <summary>Geçici nesnenin kendi malzemesini nesneyle birlikte yok et (sızıntı olmasın).</summary>
@@ -57,12 +168,7 @@ namespace Korant.Sahne
         {
             get
             {
-                if (parcacikEkle == null)
-                {
-                    parcacikEkle = new Material(Bul("Legacy Shaders/Particles/Additive", "Particles/Additive", "Sprites/Default"));
-                    parcacikEkle.mainTexture = YumusakDaire;
-                    if (parcacikEkle.HasProperty("_TintColor")) parcacikEkle.SetColor("_TintColor", new Color(0.5f, 0.5f, 0.5f, 0.5f));
-                }
+                if (parcacikEkle == null) parcacikEkle = ParcacikMalzemesi(true, YumusakDaire);
                 return parcacikEkle;
             }
         }
@@ -72,12 +178,7 @@ namespace Korant.Sahne
         {
             get
             {
-                if (parcacikKarisim == null)
-                {
-                    parcacikKarisim = new Material(Bul("Legacy Shaders/Particles/Alpha Blended", "Particles/Alpha Blended", "Sprites/Default"));
-                    parcacikKarisim.mainTexture = YumusakDaire;
-                    if (parcacikKarisim.HasProperty("_TintColor")) parcacikKarisim.SetColor("_TintColor", new Color(0.5f, 0.5f, 0.5f, 0.5f));
-                }
+                if (parcacikKarisim == null) parcacikKarisim = ParcacikMalzemesi(false, YumusakDaire);
                 return parcacikKarisim;
             }
         }
@@ -87,12 +188,7 @@ namespace Korant.Sahne
         {
             get
             {
-                if (parcacikKivilcim == null)
-                {
-                    parcacikKivilcim = new Material(Bul("Legacy Shaders/Particles/Additive", "Particles/Additive", "Sprites/Default"));
-                    parcacikKivilcim.mainTexture = KeskinDaire;
-                    if (parcacikKivilcim.HasProperty("_TintColor")) parcacikKivilcim.SetColor("_TintColor", new Color(0.5f, 0.5f, 0.5f, 0.5f));
-                }
+                if (parcacikKivilcim == null) parcacikKivilcim = ParcacikMalzemesi(true, KeskinDaire);
                 return parcacikKivilcim;
             }
         }

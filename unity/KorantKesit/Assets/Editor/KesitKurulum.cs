@@ -1,6 +1,7 @@
 // Menü: Korant > Kesit sahnesini kur
 // Assets/Scenes/Kesit.unity'yi (tek GameObject + KesitYonetici) oluşturur, Build Settings'e ekler, Player/Android ayarlarını yapar,
 // çalışma anında Shader.Find ile kullanılan shader'ları derlemeye dahil eder. Sahne yoksa proje açılışında bir kez kendiliğinden çalışır.
+// URP, kalite kademeleri ve grafik API'leri: ProjeStandartlari.cs (Korant > Proje standartlarını uygula).
 using System;
 using System.IO;
 using System.Linq;
@@ -9,7 +10,6 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Korant.SahneEditor
 {
@@ -18,23 +18,6 @@ namespace Korant.SahneEditor
     {
         const string SahneYolu = "Assets/Scenes/Kesit.unity";
         const string OtoAnahtar = "Korant.KesitKurulum.OtoDenendi";
-
-        static readonly string[] YerlesikShaderlar =
-        {
-            "Standard",
-            "Legacy Shaders/Diffuse",
-            "Sprites/Default",
-            "Legacy Shaders/Particles/Additive",
-            "Legacy Shaders/Particles/Alpha Blended",
-        };
-
-        // glTFast varyant koleksiyonu bulunamazsa yedek olarak eklenecek glTFast (Built-in) shader'ları
-        static readonly string[] GltfShaderlar =
-        {
-            "glTF/PbrMetallicRoughness",
-            "glTF/PbrSpecularGlossiness",
-            "glTF/Unlit",
-        };
 
         static KesitKurulum()
         {
@@ -124,43 +107,8 @@ namespace Korant.SahneEditor
             catch (Exception e) { Debug.LogWarning("[Kesit] Girdi ayarı değiştirilemedi: " + e.Message); }
         }
 
-        /// <summary>Çalışma anında Shader.Find ile bulunan shader'lar derlemede atılmasın.</summary>
-        static void ShaderlariEkle()
-        {
-            var gs = AssetDatabase.LoadAssetAtPath<GraphicsSettings>("ProjectSettings/GraphicsSettings.asset");
-            if (gs == null) { Debug.LogWarning("[Kesit] GraphicsSettings bulunamadı; shader'ları elle 'Always Included Shaders'a ekleyin."); return; }
-            var so = new SerializedObject(gs);
-
-            var dahil = so.FindProperty("m_AlwaysIncludedShaders");
-            if (dahil != null)
-                foreach (var ad in YerlesikShaderlar) DiziyeEkle(dahil, Shader.Find(ad));
-
-            // glTFast: kendi Built-in varyant koleksiyonunu "Preloaded Shaders"a ekle (glTFast belgelerindeki öneri)
-            var onYuklu = so.FindProperty("m_PreloadedShaders");
-            int eklenen = 0;
-            if (onYuklu != null)
-                foreach (var guid in AssetDatabase.FindAssets("t:ShaderVariantCollection", new[] { "Packages/com.unity.cloud.gltfast" }))
-                {
-                    var yol = AssetDatabase.GUIDToAssetPath(guid);
-                    var ad = Path.GetFileNameWithoutExtension(yol).ToLowerInvariant();
-                    if (ad.Contains("urp") || ad.Contains("hdrp") || ad.Contains("universal") || ad.Contains("highdefinition")) continue;
-                    var svc = AssetDatabase.LoadAssetAtPath<ShaderVariantCollection>(yol);
-                    if (svc != null) { DiziyeEkle(onYuklu, svc); eklenen++; }
-                }
-            if (eklenen == 0 && dahil != null)
-                foreach (var ad in GltfShaderlar) DiziyeEkle(dahil, Shader.Find(ad));
-
-            so.ApplyModifiedProperties();
-        }
-
-        static void DiziyeEkle(SerializedProperty dizi, UnityEngine.Object nesne)
-        {
-            if (nesne == null) return;
-            for (int i = 0; i < dizi.arraySize; i++)
-                if (dizi.GetArrayElementAtIndex(i).objectReferenceValue == nesne) return;
-            int n = dizi.arraySize;
-            dizi.InsertArrayElementAtIndex(n);
-            dizi.GetArrayElementAtIndex(n).objectReferenceValue = nesne;
-        }
+        /// <summary>Çalışma anında Shader.Find ile bulunan shader'lar derlemede atılmasın
+        /// (URP/Built-in ayrımı ve gerekçe ProjeStandartlari.ShaderleriDahilEt'te).</summary>
+        static void ShaderlariEkle() => ProjeStandartlari.ShaderleriDahilEt();
     }
 }

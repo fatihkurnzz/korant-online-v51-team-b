@@ -1,5 +1,6 @@
 // Prosedürel efektler: 5 parçacık hazır ayarı (kesik kıvılcımı, ateş patlaması, buz kırıkları, şimşek, şifa/kutsal ışık)
 // + duman, parıltı, mermi, kalkan baloncuğu, meşale alevi. Hepsi kodla kurulur ve kendini yok eder.
+// Malzemeler Malzemeler.cs'ten gelir (URP: "Universal Render Pipeline/Particles/Unlit"; renk her zaman Malzemeler.RenkVer ile).
 using System;
 using System.Collections;
 using UnityEngine;
@@ -290,7 +291,7 @@ namespace Korant.Sahne
             Canlandirici.Baslat(halka, 0.7f, k =>
             {
                 halka.transform.localScale = Vector3.one * Mathf.Lerp(0.4f, 1.3f, k);
-                mr.sharedMaterial.color = new Color(renk.r, renk.g, renk.b, 0.8f * (1f - k));
+                Malzemeler.RenkVer(mr.sharedMaterial, new Color(renk.r, renk.g, renk.b, 0.8f * (1f - k)));
             });
             Parlama(ayakKonumu + Vector3.up * yukseklik * 0.5f, renk, 1.6f);
         }
@@ -448,7 +449,7 @@ namespace Korant.Sahne
                 go.transform.localScale = hedefOlcek * s;
                 float a = k < 0.7f ? c.a : Mathf.Lerp(c.a, 0f, (k - 0.7f) / 0.3f);
                 float nabiz = 1f + 0.25f * Mathf.Sin(k * 30f);
-                mat.color = new Color(c.r, c.g, c.b, a * nabiz);
+                Malzemeler.RenkVer(mat, new Color(c.r, c.g, c.b, a * nabiz));
             });
         }
     }

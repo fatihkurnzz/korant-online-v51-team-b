@@ -54,7 +54,7 @@ namespace Korant.Sahne
         {
             if (Ornek != null && Ornek != this) { Destroy(gameObject); return; }
             Ornek = this;
-            Application.targetFrameRate = 60;
+            if (!KaliteYonetici.Uygulandi) KaliteYonetici.Baslat(); // kare hızı 60 + kalite kademesi (normalde KesitBaslatici çağırır)
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             Screen.autorotateToPortrait = false;
             Screen.autorotateToPortraitUpsideDown = false;

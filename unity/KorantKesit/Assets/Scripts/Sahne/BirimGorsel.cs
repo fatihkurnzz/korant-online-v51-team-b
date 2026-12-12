@@ -41,7 +41,9 @@ namespace Korant.Sahne
 
         static readonly int[] RenkAdlari =
         {
-            Shader.PropertyToID("baseColorFactor"), // glTFast Built-in shader'ları
+            // Sıra önemli: glTFast'in kendi shader'ları (Built-in "glTF/..." ve URP "Shader Graphs/glTF-...") ana rengi
+            // baseColorFactor'da tutar; URP Lit/Unlit _BaseColor, eski Standard _Color kullanır.
+            Shader.PropertyToID("baseColorFactor"),
             Shader.PropertyToID("_BaseColor"),
             Shader.PropertyToID("_Color"),
         };
@@ -370,7 +372,7 @@ namespace Korant.Sahne
             {
                 float n = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f);
                 hedefHalka.transform.localScale = Vector3.one * (0.9f + 0.15f * n);
-                hedefHalkaMat.color = new Color(hedefHalkaRenk.r, hedefHalkaRenk.g, hedefHalkaRenk.b, 0.45f + 0.5f * n);
+                Malzemeler.RenkVer(hedefHalkaMat, new Color(hedefHalkaRenk.r, hedefHalkaRenk.g, hedefHalkaRenk.b, 0.45f + 0.5f * n));
             }
         }
 

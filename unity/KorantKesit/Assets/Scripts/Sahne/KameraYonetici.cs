@@ -1,7 +1,11 @@
 // Kamera: varsayılan 3/4 görünüm (iki sırayı da kadrajlar), yetenekte saldırana/hedefe yumuşak yaklaşma, sarsıntı.
+// URP: HDR / MSAA / render ölçeği kademenin URP asset'inden gelir; son işlemler (bloom) yalnız Orta/Yuksek'te açılır
+// (bloom ayarı kademenin URP asset'indeki Volume profilinde, bkz. Editor/ProjeStandartlari.cs).
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Korant.Sahne
 {
@@ -31,13 +35,28 @@ namespace Korant.Sahne
             cam.backgroundColor = Arena.SisRengi;
             cam.nearClipPlane = 0.1f;
             cam.farClipPlane = 120f;
-            cam.allowHDR = false;
+            cam.allowHDR = GraphicsSettings.currentRenderPipeline != null; // URP: asıl karar asset'te (HDR yalnız Yuksek); Built-in: kapalı (eskisi gibi)
+            cam.allowMSAA = true; // MSAA örnek sayısı kademenin URP asset'inden
             if (cam.GetComponent<PhysicsRaycaster>() == null) cam.gameObject.AddComponent<PhysicsRaycaster>();
             var k = cam.GetComponent<KameraYonetici>();
             if (k == null) k = cam.gameObject.AddComponent<KameraYonetici>();
             k.Kamera = cam;
+            k.SonIslemiAyarla(KaliteYonetici.Kademe);
             k.Sifirla();
             return k;
+        }
+
+        void OnEnable() { KaliteYonetici.Degisti += SonIslemiAyarla; }
+        void OnDisable() { KaliteYonetici.Degisti -= SonIslemiAyarla; }
+
+        /// <summary>URP kamera verisi: son işlem yalnız Orta/Yuksek'te. Built-in hatta (URP etkin değilse) dokunmaz.</summary>
+        void SonIslemiAyarla(KaliteKademesi kademe)
+        {
+            if (Kamera == null || !(GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset)) return;
+            var veri = Kamera.GetUniversalAdditionalCameraData();
+            veri.renderPostProcessing = kademe != KaliteKademesi.Dusuk;
+            veri.antialiasing = AntialiasingMode.None; // kenar yumuşatma: asset'teki MSAA (FXAA/SMAA ek maliyet)
+            veri.renderShadows = true;
         }
 
         public void Sifirla()
