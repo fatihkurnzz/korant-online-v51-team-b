@@ -1,0 +1,83 @@
+{
+  "kapi": "BEKLİYOR (Unity Editor yok)",
+  "esikler": {
+    "ssim_en_az": 0.9,
+    "fark_yuzde_en_cok": 10.0,
+    "piksel_esik_0_255": 24.0
+  },
+  "ssim_yontemi": "kendi: BT.601 Y, Gauss 11 σ1.5, K1 .01, K2 .03, geçerli bölge",
+  "goruntuler": [
+    {
+      "ad": "dugmeler_elentha_667x375",
+      "web": "web/dugmeler_elentha_667x375.png",
+      "unity": "unity/dugmeler_elentha_667x375.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "dugmeler_elentha_880x406",
+      "web": "web/dugmeler_elentha_880x406.png",
+      "unity": "unity/dugmeler_elentha_880x406.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "dugmeler_kragmir_667x375",
+      "web": "web/dugmeler_kragmir_667x375.png",
+      "unity": "unity/dugmeler_kragmir_667x375.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "dugmeler_kragmir_880x406",
+      "web": "web/dugmeler_kragmir_880x406.png",
+      "unity": "unity/dugmeler_kragmir_880x406.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "modal_elentha_667x375",
+      "web": "web/modal_elentha_667x375.png",
+      "unity": "unity/modal_elentha_667x375.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "modal_elentha_880x406",
+      "web": "web/modal_elentha_880x406.png",
+      "unity": "unity/modal_elentha_880x406.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "modal_kragmir_667x375",
+      "web": "web/modal_kragmir_667x375.png",
+      "unity": "unity/modal_kragmir_667x375.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "modal_kragmir_880x406",
+      "web": "web/modal_kragmir_880x406.png",
+      "unity": "unity/modal_kragmir_880x406.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "pencere_elentha_667x375",
+      "web": "web/pencere_elentha_667x375.png",
+      "unity": "unity/pencere_elentha_667x375.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "pencere_elentha_880x406",
+      "web": "web/pencere_elentha_880x406.png",
+      "unity": "unity/pencere_elentha_880x406.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "pencere_kragmir_667x375",
+      "web": "web/pencere_kragmir_667x375.png",
+      "unity": "unity/pencere_kragmir_667x375.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    },
+    {
+      "ad": "pencere_kragmir_880x406",
+      "web": "web/pencere_kragmir_880x406.png",
+      "unity": "unity/pencere_kragmir_880x406.png",
+      "durum": "BEKLİYOR (Unity Editor yok)"
+    }
+  ]
+}

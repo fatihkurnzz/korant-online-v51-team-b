@@ -1,0 +1,23 @@
+{
+    "name": "Korant.Arayuz.Editor",
+    "rootNamespace": "Korant.Arayuz.Araclar",
+    "references": [
+        "Korant.Arayuz",
+        "Korant.Arayuz.Saf",
+        "Korant.Arayuz.Bilesenler",
+        "Korant.Arayuz.Bilesenler.Saf",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

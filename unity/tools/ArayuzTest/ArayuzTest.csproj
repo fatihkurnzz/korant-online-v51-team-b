@@ -19,6 +19,8 @@
   <ItemGroup>
     <Compile Include="../../KorantKesit/Assets/Scripts/Arayuz/Cekirdek/Saf/*.cs" Link="Saf/%(Filename)%(Extension)" />
     <Compile Include="../../KorantKesit/Assets/Tests/Arayuz/*.cs" Link="Testler/%(Filename)%(Extension)" />
+    <!-- Korant.Arayuz.Bilesenler.Saf (bileşen hesapları, tema çıkarıcı); testleri BilesenTestleri/ altında -->
+    <Compile Include="../../KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Saf/*.cs" Link="BilesenSaf/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
