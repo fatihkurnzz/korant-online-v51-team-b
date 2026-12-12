@@ -37,6 +37,10 @@ export const kisiYukle = () => (R4P ||= r4Yukle('kisi').catch(() => false).then(
 try { window.addEventListener('dd-r4-geri', () => { r4Sinif(false); yay(); }); } catch { /* pencere yok */ }
 /** REV04 kişi görseli (npc:<ad>[-yuz] · yoldas:<kimlik> · rozet:<yol>); hazır değilse/kapalıysa ''. */
 export const kisiUrl = k => r4Url(k);
+// REV04 sahneleri (şimdilik yalnız koru-ocak; `simge` paketinde): paket hazır ve kategori açıksa --sc-<anahtar> yeni görsele döner; geri almada eskiye.
+const R4_SAHNE = ['koru-ocak'];
+const r4Sahne = () => r4Yukle('simge').catch(() => false).then(() => { for (const k of R4_SAHNE) { const u = r4Url('sahne:' + k); if (u) root.style.setProperty('--sc-' + k, `url(${u})`); } });
+try { window.addEventListener('dd-r4-geri', () => { for (const k of R4_SAHNE) if (GD[k]) root.style.setProperty('--sc-' + k, `url(${tam(GD[k])})`); }); } catch { /* pencere yok */ }
 /** G4–G6 görselleri (eski adıyla gorsel-png paketi) — artık her zaman hazır; simgeler ilk istenince iner. */
 export const gorsel = () => (gorselYukle(), M);
 /**
@@ -46,6 +50,7 @@ export const gorsel = () => (gorselYukle(), M);
 export const gorselYukle = () => (L ||= Promise.resolve().then(() => {
   for (const k of M.KEYS) if (/^(koru-|maden$|dipsiz-|yeralti-|balik-|kristal-|dunya-|minidizi-)/.test(k) && GD[k]) root.style.setProperty('--sc-' + k, `url(${tam(GD[k])})`);
   root.classList.add('sahneli');
+  r4Sahne();
   kisiYukle();
   yay();
   return M;

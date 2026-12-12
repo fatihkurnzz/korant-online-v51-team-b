@@ -1,0 +1,152 @@
+[
+{
+"k": "simge:iksir-can",
+"paket": "simge",
+"kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/01_pot_hp_small_256.webp",
+"sha256": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8",
+"boyut": [
+128,
+128
+],
+"kalite": 90,
+"kirp": [
+22,
+22,
+234,
+234
+]
+},
+{
+"k": "simge:iksir-mana",
+"paket": "simge",
+"kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/03_pot_hp_large_256.webp",
+"sha256": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09",
+"boyut": [
+128,
+128
+],
+"kalite": 90,
+"kirp": [
+22,
+22,
+234,
+234
+]
+},
+{
+"k": "simge:ember",
+"paket": "simge",
+"kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/06_pot_energy_256.webp",
+"sha256": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842",
+"boyut": [
+128,
+128
+],
+"kalite": 90,
+"kirp": [
+22,
+22,
+234,
+234
+]
+},
+{
+"k": "simge:toz",
+"paket": "simge",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/f09_ors_tozu_kulce_hale_temizligi/F09_1_currency_ors_tozu_256px.webp",
+"sha256": "ae55ba3a97cd720102589081a0d91d2938b5ef683ae653f94eed9df73aa7dd50",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:kulce",
+"paket": "simge",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/f09_ors_tozu_kulce_hale_temizligi/F09_2_currency_kulce_256px.webp",
+"sha256": "e7320941dd7d08876268d27852c18325f85c07d0d520fedf6fb47e6c3f7b31e6",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:gem",
+"paket": "simge",
+"kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_3_currency_yakut_256px.webp",
+"sha256": "6759e6b3409a45dba234e87f7375b60fb06d67e33aa47b0901db95a9efa2ea90",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:san",
+"paket": "simge",
+"kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_4_currency_san_256px.webp",
+"sha256": "a5bed914df6b896ff174a727d030b31ed659043f0a41f5b457703a58f8f898b0",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:akce",
+"paket": "simge",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_5_currency_akce_256px.webp",
+"sha256": "049c8628921402861a9473e89b6d7554eeeb1b74711a3b1560269a9ec95314cc",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:energy",
+"paket": "simge",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F09_6_hud_enerji_256px.webp",
+"sha256": "79e5d1fe9d4eaa5a5f2ef677d5131c63739c050d7652c7c3e2148dc7286b5e6d",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:shard_kor",
+"paket": "simge",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_kor_256.webp",
+"sha256": "e06d2f0c548071283d7bde26b5ebeee30092f104dd271d5c5076fcef640352d3",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:shard_ayaz",
+"paket": "simge",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_ayaz_256.webp",
+"sha256": "616312045d1d4c783d4dd3fb009cf01faefb123be6efba60f2b54f7694985b3d",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+},
+{
+"k": "simge:shard_simsek",
+"paket": "simge",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/gem_simsek_256.webp",
+"sha256": "4c729d274d81582c2c4025d9d8feb599b172246218199d670d3619fcafc74691",
+"boyut": [
+128,
+128
+],
+"kalite": 90
+}
+]

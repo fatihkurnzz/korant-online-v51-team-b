@@ -1,0 +1,14 @@
+[
+{
+"k": "sahne:koru-ocak",
+"paket": "simge",
+"kaynak": "KAPANIS/04_DIYAR_HARITASI_VE_EKSIK_SAHNELER/koru-ocak_1920x1080.webp",
+"sha256": "3f66b8334f6188f281fa352a0493154eb8a6a127139bc6ab46491702943e455e",
+"boyut": [
+1600,
+900
+],
+"kalite": 82,
+"not": "Kragmir öğretici perdesi (GORSEL koru-ocak; korunan 42 dışında). Ayrı yayın dosyası açmamak için `simge` paketinde taşınır."
+}
+]

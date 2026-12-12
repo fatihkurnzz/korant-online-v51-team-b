@@ -1,0 +1,13 @@
+{"_": "Portre (baş) kırpımı elle düzeltmeleri: kimlik → [merkez x, merkez y, kenar] (tuval oranı). Izgaralı föyde gözle okundu (12.12.2026).",
+"earth_worm": [0.3, 0.22, 0.4], "cave_leech": [0.8, 0.55, 0.4], "wood_leech": [0.25, 0.3, 0.4], "snatcher": [0.6, 0.25, 0.36], "goblin": [0.45, 0.2, 0.36],
+"goblin_bouncer": [0.45, 0.17, 0.34], "goblin_necromancer": [0.5, 0.3, 0.34], "kobold": [0.65, 0.3, 0.36], "goblin_juggler": [0.45, 0.33, 0.36],
+"pincers_scorpion": [0.45, 0.6, 0.42], "black_widow": [0.62, 0.55, 0.4], "scorpion": [0.45, 0.6, 0.42], "paralyzer": [0.6, 0.62, 0.4], "stinger": [0.42, 0.4, 0.38],
+"tarantula": [0.6, 0.42, 0.4], "lizardman": [0.45, 0.25, 0.36], "sand_man": [0.5, 0.2, 0.4], "lizardman_captain": [0.45, 0.25, 0.34], "troll": [0.52, 0.3, 0.38],
+"troll_warrior": [0.5, 0.22, 0.36], "troll_shaman": [0.5, 0.28, 0.36], "troll_witch_doctor": [0.5, 0.3, 0.36], "troll_berserker": [0.55, 0.2, 0.36],
+"half_troll_captain": [0.55, 0.2, 0.34], "centaur_captain": [0.58, 0.18, 0.34], "falcon": [0.5, 0.4, 0.4], "crimson_wing": [0.3, 0.42, 0.38], "harpy": [0.5, 0.22, 0.34],
+"raven_harpy": [0.55, 0.22, 0.34], "gargoyle": [0.42, 0.28, 0.36], "mastodon": [0.3, 0.4, 0.45], "loup_garou": [0.42, 0.2, 0.36], "manticore": [0.68, 0.55, 0.38],
+"ghost": [0.42, 0.2, 0.4], "phantom": [0.4, 0.18, 0.4], "wandering_spectre": [0.55, 0.22, 0.38], "mage_ghost": [0.5, 0.2, 0.36], "doom_knight": [0.6, 0.17, 0.34],
+"revenge_knight": [0.5, 0.2, 0.34], "evil_wizard": [0.5, 0.2, 0.36], "death_wizard": [0.5, 0.22, 0.36], "reaper": [0.42, 0.25, 0.36], "lamentation": [0.42, 0.15, 0.38],
+"lamia": [0.52, 0.15, 0.34], "nightmare": [0.6, 0.28, 0.36], "dragon_servant": [0.35, 0.25, 0.38], "dark_dragon": [0.35, 0.25, 0.4], "red_dragon": [0.5, 0.33, 0.4],
+"karaduman": [0.5, 0.3, 0.36], "leader_of_barbarian": [0.5, 0.2, 0.36], "burning_skeleton": [0.48, 0.25, 0.36], "wraith": [0.68, 0.2, 0.36], "shade_mare": [0.82, 0.42, 0.4],
+"worm": [0.75, 0.5, 0.45], "centaur": [0.45, 0.2, 0.34], "blood_worm": [0.25, 0.35, 0.4]}

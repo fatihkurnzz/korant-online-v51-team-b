@@ -35,7 +35,7 @@ export function onYukle(units) { if (!B2D.on) return; for (const u of units) { c
 // Tek duruşlu yeni sprite + kimlik başına dönüşüm (yaratik-olcu.js) + kod devinimi. Kayıt yalnız `bekleme` taşır: saldırı/vurulma/2. evrede
 // eski G3 çizimine sıçrama olmaz (set() eksik pozda beklemeye düşer). Poz motoru ve b2d-* paketleri yerinde durur (geri dönüş yolu).
 /** Birimin REV04 çizim verisi { url, o, id } ya da null (paket inmemiş / kapalı / geri alınmış / kahraman). */
-export function r4Spec(u) { if (!u || u.cls || u.mon) return null; const k = r4Mob(u.mob), url = k && r4Url(k); return url ? { url, o: r4Olcu(u.mob), id: u.mob } : null; }
+export function r4Spec(u) { if (!u || u.mon) return null; if (u.cls) return r4KahSpec(cozum(u)); const k = r4Mob(u.mob), url = k && r4Url(k); return url ? { url, o: r4Olcu(u.mob), id: u.mob } : null; }
 /** Savaş kararı: sahadaki (bütün dalgalar) 2B yaratıkların HEPSİNİN REV04 sprite'ı hazırsa true. Biri bile eksikse savaşın tamamı
  *  eski çizimle oynar (karışık görünüm yok). */
 export function r4Savas(units) { let n = 0; for (const u of units) { if (!u || u.cls || u.mon || !YARATIK[u.mob] || !B2D.on) continue; if (!r4Spec(u)) return false; n++; } return n > 0; }
@@ -44,6 +44,32 @@ export function r4Savas(units) { let n = 0; for (const u of units) { if (!u || u
 const r4O = (T, o, boss) => { const h = T.h * o[0], boy = o[3] * h; return { w: T.w * o[0], h, taban: o[1], bas: boss ? boy * 0.67 : boy * 0.9 + 0.12, gogus: boss ? boy * 0.4 : boy * 0.45 }; };
 /** Kamera kestirimi için (combat.js açılış kadrajı): REV04 biriminin yerel baş yüksekliği; yoksa null. */
 export function r4Bas(u) { const R = r4Spec(u); if (!R) return null; const T = u.boss ? OLCU.boss : OLCU.mob; return u.boss ? T.h * R.o[0] * 0.88 : r4O(T, R.o, false).bas; }
+// ---- REV04 (K03): kahraman sprite'ı ----
+// 12 kahraman (Suikastçı, Büyücü, Şifacı × iki halk × iki cinsiyet) savaşta da karakter ekranındaki AYNI tam boyu (`kahraman:<halk>.<sınıf>.
+// <cinsiyet>`, 512×768, img/r4/kahraman.bin) kullanır: tek duruş + kod devinimi; hiçbir pozda eski b2d kimliğine sıçranmaz. 4 Savaşçı eski
+// poz setinde kalır (kılıç+kalkan kararı). Kimlik başına dönüşüm (ÖLÇÜLMÜŞ: tools/rev04/olc_kahraman.py; --denetle bu tabloyu doğrular):
+// [düzlem boyu (dünya), taban (ayak çizgisinin alttan oranı), yön (1 doğal sağa: düşman tarafında çevrilir · 2 cepheden: çevrilmez),
+//  baş tepesi (dünya), gölge x (ayak bandı merkezi − 0,5), ayak bandı eni (tuval oranı)]
+export const KOLCU = {
+  'sancak.rogue.m': [2.234,0.0169,2,1.880,0.002,0.471],
+  'sancak.rogue.f': [2.119,0.0169,1,1.918,-0.061,0.447],
+  'sancak.mage.m': [2.201,0.0182,2,1.880,0.032,0.488],
+  'sancak.mage.f': [2.184,0.0182,2,1.891,0.028,0.488],
+  'sancak.priest.m': [2.222,0.0182,2,2.040,0.084,0.537],
+  'sancak.priest.f': [2.226,0.0169,2,2.040,0.062,0.461],
+  'ocak.rogue.m': [2.234,0.0169,2,1.880,0.002,0.467],
+  'ocak.rogue.f': [2.074,0.0182,2,1.928,0.019,0.562],
+  'ocak.mage.m': [2.171,0.0182,2,1.880,0.014,0.533],
+  'ocak.mage.f': [2.338,0.0182,2,2.019,-0.011,0.488],
+  'ocak.priest.m': [2.205,0.0169,2,1.880,0.059,0.518],
+  'ocak.priest.f': [2.120,0.0182,2,1.971,0.069,0.465],
+};
+/** Kahraman çözümünün (cozum) REV04 çizim verisi { url, o, id, kah } ya da null (Savaşçı / t3 / paket inmemiş / ?r4_kahraman=0 / geri alınmış). */
+export function r4KahSpec(s) { const o = s && s.hero && s.kim && KOLCU[s.kim], url = o && r4Url('kahraman:' + s.kim); return url ? { url, o, id: s.kim, kah: 1 } : null; }
+/** Savaş kararı (kahraman): REV04 kapsamındaki kahraman çözümlerinin HEPSİNİN sprite'ı hazırsa true; biri eksikse hepsi eski poz setiyle
+ *  oynar. `cozumler`: cozum() sonuçları (combat.js gerçek görünüş modeliyle üretir; Savaşçılar/yaratıklar sayılmaz). */
+export function r4KahSavas(cozumler) { let n = 0; for (const s of cozumler) { if (!s || !s.hero || !s.kim || !KOLCU[s.kim]) continue; if (!r4KahSpec(s)) return false; n++; } return n > 0; }
+const r4KO = o => ({ w: o[0] * 512 / 768, h: o[0], taban: o[1], bas: Math.max(2.25, o[3] + 0.22), gogus: o[3] * 0.73 });
 let halkaGeo = null;
 const yerDuzlemi = () => (halkaGeo ||= new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
 const VDOKU = new Map();
@@ -60,9 +86,9 @@ export function cozum(u) {
     // P28 M1: yalnız o halk+sınıf+cinsiyet için çizim varsa (kadın karakter asla erkek t3 çizimine düşmez)
     const L = charLookFor(u), g = L?.gender || u.gender || cinsTahmin(u);
     const kim = !L && u.ai && KIMLIK_SAVAS[u.name]; // YASHKA: adı bilinen hikâye yoldaşının kendi çizimi (yoksa yedek: halkın kadın Şifacı'sı)
-    if (kim && kim.sinif === s) return { ad: kim.ad, anahtar: kim.anahtar, yedek: kim.yedek, hero: true, sinif: s };
+    if (kim && kim.sinif === s) return { ad: kim.ad, anahtar: kim.anahtar, yedek: kim.yedek, hero: true, sinif: s, kim: kim.r4 }; // REV04: özel çizimi gelene dek yedeğin (halkın kadın Şifacı'sı) yeni tam boyu
     if (t3Mi(u.cls, u.lvl, g, f)) return { ad: 'p26', anahtar: `t3-${f}`, hero: true, sinif: s, t3: true };
-    return { ad: f, anahtar: `${s}-${g === 'f' ? 'kadin' : 'erkek'}`, hero: true, sinif: s };
+    return { ad: f, anahtar: `${s}-${g === 'f' ? 'kadin' : 'erkek'}`, hero: true, sinif: s, kim: `${f}.${u.cls}.${g === 'f' ? 'f' : 'm'}` }; // kim: REV04 kimliği (KOLCU)
   }
   const Y = YARATIK[u.mob]; if (!Y) return null;
   return { ad: Y[0] === 'halk' ? halkAd() : Y[0], anahtar: Y[1], hero: false, tint: Y[2], boss: !!u.boss }; // bandikutlar iki halk dosyasında da var
@@ -75,7 +101,7 @@ const KANON_CINS = { Yashka: 'f', Lira: 'f', Nessa: 'f', Thrak: 'm', Volgar: 'm'
 // Destan VII yoldaşı ('Şaman Yashka', priest, ocak) önce kendi çizimini (b2d-ocak.js 'yashka-saman', 7 poz, tools/yashka-gom.mjs gömer)
 // arar; o anahtar pakette yoksa (YENİ ÇİZİM BEKLİYOR) halkın kadın Şifacı çizimiyle çizilir. Erkek çizime hiçbir yolda düşmez.
 // test/icerik/yashka_kimlik.mjs bu tabloyu denetler.
-export const KIMLIK_SAVAS = { 'Şaman Yashka': { ad: 'ocak', anahtar: 'yashka-saman', yedek: 'sifaci-kadin', sinif: 'sifaci' } };
+export const KIMLIK_SAVAS = { 'Şaman Yashka': { ad: 'ocak', anahtar: 'yashka-saman', yedek: 'sifaci-kadin', sinif: 'sifaci', r4: 'ocak.priest.f' } };
 function cinsTahmin(u) { const ad = String(u.name || ''), k = KANON_CINS[ad.split(/\s+/).pop()] || KANON_CINS[ad.split(/\s+/)[1]]; if (k) return k; let h = 7; for (const c of String(u.name || u.id || '')) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 3) & 1 ? 'f' : 'm'; }
 
 // Kahraman tuvali 1086x1448, karakter ~1250 px, ayak alttan 64 px. Yaratık tuvali 1024x1024, ayak alttan 48 px.
@@ -102,8 +128,8 @@ export class Birim2D {
   constructor(spec, look = {}, sag = true) {
     this.spec = spec; this.hero = spec.hero;
     const T = spec.hero ? OLCU.hero : spec.boss ? OLCU.boss : OLCU.mob;
-    const R = this.r4 = (!spec.hero && spec.r4) || null; // REV04 sprite'ı (combat.js savaş kararıyla verir)
-    const O = this.O = R ? r4O(T, R.o, spec.boss) : T;
+    const R = this.r4 = spec.r4 || null, RK = R && R.kah ? R : null; // REV04 sprite'ı (combat.js savaş kararıyla verir); RK: kahraman
+    const O = this.O = RK ? r4KO(R.o) : R ? r4O(T, R.o, spec.boss) : T;
     this.scale = look.scale || 1; this.fx = look.fx || (spec.hero ? 0 : 0); this.phase = Math.random() * 6;
     this.weaponKind = spec.hero ? SILAH[spec.sinif] : 'club'; this.deathN = 0; this.dead = false; this.flash = 0;
     this.root = new THREE.Group(); this.root.scale.setScalar(this.scale);
@@ -116,15 +142,16 @@ export class Birim2D {
     // Kahraman resimleri sağa, yaratıklar sola bakar. Birim öbür yöne bakacaksa yatay çevrilir.
     // REV04: yön kimlikten. Doğal sola bakan sprite düşman tarafında (sag=false) çevrilmez; doğal sağa bakan çevrilir; cepheden
     // duran hiçbir tarafta çevrilmez (silah eli/kalkan yer değiştirmesin). Ortak scaleX(-1) yok.
-    this.yon = spec.hero ? (sag ? 1 : -1) : R ? (R.o[2] === 2 ? 1 : (R.o[2] === 0) === sag ? -1 : 1) : (sag ? -1 : 1);
+    // REV04 kahraman: cepheden duran (yön 2) hiçbir tarafta çevrilmez (asa/kalkan eli yer değiştirmez); doğal sağa bakan düşman tarafında çevrilir.
+    this.yon = RK ? (R.o[2] === 2 || sag ? 1 : -1) : spec.hero ? (sag ? 1 : -1) : R ? (R.o[2] === 2 ? 1 : (R.o[2] === 0) === sag ? -1 : 1) : (sag ? -1 : 1);
     this.ileri = sag ? 1 : -1; // atılma yönü (aynalamadan bağımsız): parti sağa, düşman sola atılır
-    this.egim = spec.hero ? this.yon : -this.ileri; // eğim işareti (aynalamadan bağımsız; eski değerle aynı)
+    this.egim = spec.hero && !RK ? this.yon : -this.ileri; // eğim işareti (aynalamadan bağımsız; eski değerle aynı). REV04 kahraman: + öne eğilme (yaratıkla aynı kural)
     this.gerim = 0; this.isik = 0;
     this.mesh.scale.x = this.yon;
     this.bb.add(this.mesh);
     // P31-G3: temas gölgesi (world.js'in ortak lekesi bu birimde gizlenir: kendiGolge)
     const G = spec.hero ? GOLGE.hero : spec.boss ? GOLGE.boss : GOLGE.mob, gen = R ? O.w * Math.max(0.3, Math.min(0.85, R.o[5] * 1.15)) : O.w * G.en;
-    this.golgeX = R ? R.o[4] * O.w * this.yon : 0; this.golgeC = R ? R.o[6] : 1; // REV04: gölge ayak bandının altında; süzülen türlerde soluk
+    this.golgeX = R ? Math.max(-0.12, Math.min(0.12, R.o[4])) * O.w * this.yon : 0; this.golgeC = R && !RK ? R.o[6] : 1; // REV04: gölge ayak bandının altında; süzülen türlerde soluk
     this.golge = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: golgeTex(), color: 0x000000, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
     this.golge.scale.set(gen, 1, gen * G.der); this.golge.position.y = 0.03; this.golge.renderOrder = 1; this.golgeEn = gen; this.kendiGolge = true;
     this.bb.add(this.golge);
@@ -154,7 +181,7 @@ export class Birim2D {
       const F = this.fazN | 0; // REV04 boss evresi: kalıcı ton kayması (ısınan kızıl); zemin tonuyla birlikte hesaplanır
       this.taban.setRGB(this.tint.r * Z.ton[0] * (1 + 0.07 * F), this.tint.g * Z.ton[1] * (1 - 0.07 * F), this.tint.b * Z.ton[2] * (1 - 0.11 * F)); if (!(this.flash > 0)) this.mat.color.copy(this.taban);
     }
-    if (this.r4 && U) this.fazGor(U, dt, t);
+    if (this.r4 && !this.hero && U) this.fazGor(U, dt, t);
     { const h = Math.max(0, Math.min(0.4, this.hop * 0.7)); // havadayken gölge küçülür ve açılır; vuruşta figürle kayar
       this.golge.position.x = this.mesh.position.x + this.golgeX;
       this.golge.material.opacity = (this.golgeK ?? 0.55) * this.golgeC * this.mat.opacity * (1 - h);
@@ -177,20 +204,20 @@ export class Birim2D {
   // altında, yavaş döner), 2. geçişte büyür ve parlar. Öfke (`enrage`, motorun tur sayacı): figürün arkasında ayrı duman katmanı.
   fazGor(U, dt, t) {
     const F = this.fazN | 0, of = U.boss && U.enrage > 0 ? Math.min(U.enrage, 4) : 0, gor = this.dead ? 0 : this.mat.opacity;
-    if (F > 0 && !this.aura) { const m = vfxDoku('boss_phase2_aura'); if (m) { this.aura = new THREE.Mesh(yerDuzlemi(), katman(m)); this.aura.position.y = 0.05; this.aura.renderOrder = 1.5; this.bb.add(this.aura); this.auraK = 0; } }
+    if (F > 0 && !this.aura) { const m = vfxDoku('boss_phase2_aura'); if (m) { this.aura = new THREE.Mesh(yerDuzlemi(), katman(m, new THREE.Color(2.4, 1.5, 1.1))); this.aura.position.y = 0.05; this.aura.renderOrder = 1.5; this.bb.add(this.aura); this.auraK = 0; } }
     if (this.aura) {
       this.auraK = Math.min(1, (this.auraK || 0) + dt * 1.6);
-      const b = this.O.w * (0.92 + 0.2 * (F - 1)) * (0.7 + 0.3 * this.auraK);
-      this.aura.scale.set(b, 1, b); this.aura.position.x = this.golgeX; this.aura.rotation.y += dt * (0.35 + 0.25 * F);
-      this.aura.material.opacity = gor * Math.min(1, 0.62 + 0.22 * F) * (0.82 + 0.18 * Math.sin(t * (2.6 + F)));
+      const b = this.O.w * (1.2 + 0.22 * (F - 1)) * (0.7 + 0.3 * this.auraK);
+      this.aura.scale.set(b, 1, b); this.aura.position.x = 0; this.aura.rotation.y += dt * (0.35 + 0.25 * F);
+      this.aura.material.opacity = gor * Math.min(1, 0.78 + 0.22 * F) * (0.85 + 0.15 * Math.sin(t * (2.6 + F)));
     }
-    if (of > 0 && !this.ofke) { const m = vfxDoku('16_boss_enrage_aura'); if (m) { const b = this.O.h * 1.05; this.ofke = new THREE.Mesh(new THREE.PlaneGeometry(b, b), katman(m, new THREE.Color(2.6, 0.75, 0.3))); this.ofke.position.set(0, this.O.gogus, -0.04); this.ofke.renderOrder = 1.8; this.bb.add(this.ofke); } }
-    if (this.ofke) { this.ofke.rotation.z += dt * 0.5; const k = 1 + 0.05 * Math.sin(t * 4.2); this.ofke.scale.set(k, k, 1); this.ofke.material.opacity = gor * (of > 0 ? Math.min(0.95, 0.5 + 0.12 * of) : 0); }
+    if (of > 0 && !this.ofke) { const m = vfxDoku('16_boss_enrage_aura'); if (m) { const b = this.O.h * 1.2; this.ofke = new THREE.Mesh(new THREE.PlaneGeometry(b, b), katman(m, new THREE.Color(5, 1.3, 0.45))); this.ofke.position.set(0, this.O.gogus, -0.04); this.ofke.renderOrder = 1.8; this.bb.add(this.ofke); } }
+    if (this.ofke) { this.ofke.rotation.z += dt * 0.5; const k = 1 + 0.05 * Math.sin(t * 4.2); this.ofke.scale.set(k, k, 1); this.ofke.material.opacity = gor * (of > 0 ? Math.min(1, 0.7 + 0.1 * of) : 0); }
   }
   /** Haberci halkası: boss güçlü yetenek hazırlarken / evre geçerken ayak altında genişleyip sönen rün halkası (vfx:boss_telegraph_ring). */
   haberci(boy = 1, sure = 0.75) {
     if (!this.r4 || this.dead) return; const m = vfxDoku('boss_telegraph_ring'); if (!m) return;
-    const h = new THREE.Mesh(yerDuzlemi(), katman(m)); h.position.set(this.golgeX, 0.06, 0); h.renderOrder = 1.6; this.bb.add(h);
+    const h = new THREE.Mesh(yerDuzlemi(), katman(m)); h.position.set(0, 0.06, 0); h.renderOrder = 1.6; this.bb.add(h);
     const b = this.O.w * boy;
     tween(sure, k => { const e = 0.55 + 0.75 * k; h.scale.set(b * e, 1, b * e); h.rotation.y = k * 0.9; h.material.opacity = (k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8) * 0.95; }, ease.out).then(() => { this.bb.remove(h); h.material.dispose(); });
   }
@@ -214,8 +241,9 @@ export class Birim2D {
   async swing() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
     if (this.r4) { // REV04 tek sprite: gerilme (geri yaslan, büzül) → atılma (öne eğil, uza) → toparlanma; saldırı pozu karesinin yerine
-      await to(this, { lunge: -0.3, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
-      await to(this, { lunge: 0.62, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
+      const k = this.hero ? 2.2 : 1; // kahraman: vuruş pozu karesi yok → atılma daha uzun (yalnız çizim; süreler aynı)
+      await to(this, { lunge: -0.3 * k, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
+      await to(this, { lunge: 0.62 * k, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
       to(this, { lunge: 0, tilt: 0, gerim: 0 }, 0.4, ease.out).then(() => wait(0.05)).then(() => this.ready());
       return;
     }
@@ -260,7 +288,9 @@ export class Birim2D {
     this.dead = true;
     const n = ++this.deathN;
     this.set(this.hero ? 'yere-dusus' : 'vurulma');
-    if (!this.hero) await to(this, { tilt: -0.5, hop: -0.05 }, 0.45, ease.in); else await wait(0.45);
+    if (!this.hero) await to(this, { tilt: -0.5, hop: -0.05 }, 0.45, ease.in);
+    else if (this.r4) { this.flash = 0.6; to(this, { gerim: -0.05 }, 0.2, ease.out); await to(this, { tilt: -0.62, hop: -0.04, lunge: -0.25 }, 0.45, ease.in); } // REV04 kahraman: düşüş pozu karesinin yerine geriye devrilme
+    else await wait(0.45);
     await wait(0.25);
     if (n !== this.deathN) return;
     fxPlay(EVENT_FX.kill, this);
@@ -268,10 +298,12 @@ export class Birim2D {
     if (n === this.deathN) this.root.visible = false;
   }
   revive(face, home) {
-    this.deathN++; this.dead = false; this.tilt = 0; this.hop = 0; this.lunge = 0;
+    this.deathN++; this.dead = false; this.tilt = 0; this.hop = 0; this.lunge = 0; this.gerim = 0;
     this.root.visible = true; this.root.rotation.set(0, face, 0); if (home) this.pos.copy(home);
     this.mat.opacity = this.d ? 1 : 0; this.set('bekleme');
   }
-  cheer() { if (this.dead) return; this.set(this.hero ? 'zafer' : 'saldiri'); if (this.r4) this.isik = 1; to(this, { hop: 0.12 }, 0.25, ease.out).then(() => to(this, { hop: 0 }, 0.35)); }
+  cheer() { if (this.dead) return; this.set(this.hero ? 'zafer' : 'saldiri'); if (this.r4) this.isik = 1;
+    if (this.r4 && this.hero) { to(this, { gerim: -0.035 }, 0.25, ease.out).then(() => to(this, { gerim: 0 }, 0.35)); to(this, { hop: 0.16 }, 0.25, ease.out).then(() => to(this, { hop: 0 }, 0.3)).then(() => to(this, { hop: 0.09 }, 0.2, ease.out)).then(() => to(this, { hop: 0 }, 0.3)); return; } // REV04 kahraman: zafer pozu karesinin yerine çift sıçrama + aydınlanma
+    to(this, { hop: 0.12 }, 0.25, ease.out).then(() => to(this, { hop: 0 }, 0.35)); }
   dispose() { this.root.parent?.remove(this.root); this.mesh.geometry.dispose(); this.mat.dispose(); this.golge.geometry.dispose(); this.golge.material.dispose(); this.aura?.material.dispose(); if (this.ofke) { this.ofke.geometry.dispose(); this.ofke.material.dispose(); } }
 }

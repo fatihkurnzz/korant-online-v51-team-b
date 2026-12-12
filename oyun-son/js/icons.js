@@ -6,6 +6,7 @@
 import { uiIcon } from './item-icons.js';
 import { esyaUrl } from './esya-png.js';
 import { v15Url } from './p35-v15.js';
+import { r4Url, r4Yukle } from './rev04.js';
 const P = {
   sword: '<path d="M20.5 2l1.5 1.5L21 7l-8.6 8.6-3-3L18 4z"/><path d="M7.5 12.5l4 4-1.4 1.4-1.3-1.3-3.6 3.6-1.8-1.8 3.6-3.6-1.3-1.3z"/>',
   dagger: '<path d="M19 3l2 2-2 3-6 6-3-3 6-6z"/><path d="M8.5 11.5l4 4-1.4 1.4-1.3-1.3L7 18.4l1 1-1.6 1.6-3.4-3.4L4.6 16l1 1 2.8-2.8-1.3-1.3z"/>',
@@ -80,8 +81,17 @@ const P = {
 };
 // GPT Paket 2: bileği taşları çizilmiş simgeyle (js/esya-png.js); Örs Tozu v25-cila.css'teki halk simgesini korur
 const RES_PNG = { stone: 'tas-kaba', stone0: 'tas-kaba', stone1: 'tas-ince', stone2: 'tas-usta' };
+// REV04 simge paketi (tools/rev04/kanon_simge.py): para/kaynak simgeleri kök öğede --r4-<tür> değişkeni olarak durur (html.r4s yalnız
+// paket hazır + kategori açıkken; css/p35-v16.css "REV04 simge katmanı"); element taşları satır içi görsel olarak çizilir.
+const R4_CSS = ['akce', 'gem', 'san', 'energy', 'toz'], R4_IMG = { shard_kor: 1, shard_ayaz: 1, shard_simsek: 1 }, R4_RIB = { akce: 1, gem: 1, energy: 1, toz: 1, kulce: 1, ember: 1 };
+try {
+  const root = document.documentElement;
+  r4Yukle('simge').then(ok => { if (!ok || !r4Url('simge:akce')) return; for (const k of R4_CSS) root.style.setProperty('--r4-' + k, `url(${r4Url('simge:' + k)})`); root.classList.add('r4s'); window.dispatchEvent(new CustomEvent('dd-gorsel')); });
+  window.addEventListener('dd-r4-geri', () => { root.classList.remove('r4s'); for (const k of R4_CSS) root.style.removeProperty('--r4-' + k); });
+} catch { /* pencere yok */ }
+const r4Png = kind => { const u = R4_IMG[kind] && r4Url('simge:' + kind); return u ? `<img class="gi gpng r4s-i" src="${u}" alt="" draggable="false">` : ''; };
 const resPng = kind => { const u = RES_PNG[kind] && esyaUrl(RES_PNG[kind]); return u ? `<img class="gi gpng" src="${u}" alt="" draggable="false">` : ''; };
-export const svg = kind => resPng(kind) || uiIcon(kind) || `<svg viewBox="0 0 24 24" aria-hidden="true">${P[kind] || P.passive}</svg>`;
+export const svg = kind => r4Png(kind) || resPng(kind) || uiIcon(kind) || `<svg viewBox="0 0 24 24" aria-hidden="true">${P[kind] || P.passive}</svg>`;
 // Kaynakların sabit renkleri: aynı kaynak her ekranda aynı renkte görünür (koyu çerçeve çizgisi sayesinde parşömende de okunur)
 export const RES_COLOR = {
   akce: '#f2c84b', gem: '#ff5a6a', energy: '#7fe08a', san: '#ffb84a', toz: '#c9b8a0', ore: '#7fd1ff', xp: '#ffe9a8',
@@ -105,7 +115,7 @@ const RIB = {
 /** Büyük ödül simgesinin adresi ('' = yok / hazır değil). */
 // V13 parçası kök öğedeki --v13-<anahtar> değişkeninden okunur (p35-v13.js'i burada içe aktarmak onun yüklenme anını öne alırdı)
 const v13Var = k => (document.documentElement.style.getPropertyValue('--v13-' + k).match(/^url\((.+)\)$/) || [])[1] || '';
-export const ribUrl = kind => { const r = RIB[kind]; if (!r) return ''; try { return r[0] === 'v15' ? v15Url(r[1]) : v13Var(r[1]); } catch { return ''; } };
+export const ribUrl = kind => { const y = R4_RIB[kind] && r4Url('simge:' + kind); if (y) return y; const r = RIB[kind]; if (!r) return ''; try { return r[0] === 'v15' ? v15Url(r[1]) : v13Var(r[1]); } catch { return ''; } };
 /** Büyük ödül simgesi (ödül döşemesi). Görsel hazır değilse aynı türün kod simgesi aynı kutuda (rib-yedek). */
 export const riBuyuk = (kind, color) => { const u = ribUrl(kind), c = color || RES_COLOR[kind];
   return `<span class="rib rib-${kind}${u ? '' : ' rib-yedek'}"${!u && c ? ` style="--ic:${c}"` : ''}>${u ? `<img src="${u}" alt="" draggable="false" decoding="async">` : svg(RIB_YEDEK[kind] || kind)}</span>`; };

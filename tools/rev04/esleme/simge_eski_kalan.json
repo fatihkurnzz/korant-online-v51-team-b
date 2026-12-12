@@ -1,0 +1,272 @@
+[
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/01_st_atk_up_128.webp",
+  "oyun_kimligi": "STATUS.atkUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/02_st_def_up_128.webp",
+  "oyun_kimligi": "STATUS.defUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/03_st_mag_up_128.webp",
+  "oyun_kimligi": "STATUS.spdUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/04_st_spd_up_128.webp",
+  "oyun_kimligi": "STATUS.critUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/05_st_regen_128.webp",
+  "oyun_kimligi": "STATUS.strUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/06_st_poison_128.webp",
+  "oyun_kimligi": "STATUS.armorUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/07_st_burn_128.webp",
+  "oyun_kimligi": "STATUS.ward",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/08_st_bleed_128.webp",
+  "oyun_kimligi": "STATUS.hpUp",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/09_st_stun_128.webp",
+  "oyun_kimligi": "STATUS.regen",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/10_st_freeze_128.webp",
+  "oyun_kimligi": "STATUS.shield",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/11_st_armor_break_128.webp",
+  "oyun_kimligi": "STATUS.atkDown",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/12_st_blind_128.webp",
+  "oyun_kimligi": "STATUS.defDown",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/13_st_silence_128.webp",
+  "oyun_kimligi": "STATUS.spdDown",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/14_st_curse_128.webp",
+  "oyun_kimligi": "STATUS.weakP",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/15_st_slow_128.webp",
+  "oyun_kimligi": "STATUS.taunt",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/16_st_shield_128.webp",
+  "oyun_kimligi": "STATUS.burn",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/17_st_crit_up_128.webp",
+  "oyun_kimligi": "STATUS.poison",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/18_st_block_128.webp",
+  "oyun_kimligi": "STATUS.bleed",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/19_st_evade_128.webp",
+  "oyun_kimligi": "STATUS.stun",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/20_st_reflect_128.webp",
+  "oyun_kimligi": "STATUS.freeze",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/21_st_turn_up_128.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/22_st_turn_down_128.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/23_st_boss_enrage_128.webp",
+  "oyun_kimligi": "STATUS.mark",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/24_st_boss_phase2_128.webp",
+  "oyun_kimligi": "STATUS.hpDown",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/durum_buff_debuff_25/25_st_cleanse_immune_128.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "oyunda durum simgesi için görsel kancası yok (STATUS[x].icon Unicode); dosya adları içerikle uyuşmuyor"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/02_pot_hp_med_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/04_pot_mp_small_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/05_pot_mp_large_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/07_pot_antidote_256.webp",
+  "oyun_kimligi": "charm (Uğur Muskası)",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/08_scroll_tp_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/09_scroll_exp_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/10_scroll_bless_256.webp",
+  "oyun_kimligi": "crystal (Kristal)",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/11_anvil_kaba_bilegi_256.webp",
+  "oyun_kimligi": "stone0 (Kaba Bileği Taşı)",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/12_anvil_ince_bilegi_256.webp",
+  "oyun_kimligi": "stone1 (İnce Bileği Taşı)",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/13_anvil_usta_bilegi_256.webp",
+  "oyun_kimligi": "stone2 (Usta Bileği Taşı)",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/14_anvil_tav_kozu_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/15_anvil_ugur_muskasi_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "çerçevesi pişmiş; renk kimliği uyuşmuyor (İnce taş altın) ya da oyunda karşılığı yok; mevcut V15/V13 boyalı simge kalır"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/16_ore_iron_256.webp",
+  "oyun_kimligi": "olta (Balık Tut)",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/17_ore_silver_256.webp",
+  "oyun_kimligi": "kullanım noktası yok",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/18_ore_gold_256.webp",
+  "oyun_kimligi": "key (Anahtar)",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/19_ore_obsidian_256.webp",
+  "oyun_kimligi": "sandik (ödül sandığı)",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/20_mat_essence_256.webp",
+  "oyun_kimligi": "nal",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/21_fish_rod_256.webp",
+  "oyun_kimligi": "banner (Sancak Savaşı)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/22_fish_carp_256.webp",
+  "oyun_kimligi": "well (Avcı Seferi)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/23_tavern_stew_256.webp",
+  "oyun_kimligi": "akin (Akın)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/24_event_sancak_savasi_256.webp",
+  "oyun_kimligi": "arena (Meydan)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "EK_URETIM/06_YETENEK_DURUM_IKSIR_ETKINLIK_EK6/iksir_ors_cevher_etkinlik_25/25_event_avci_seferi_256.webp",
+  "oyun_kimligi": "berat",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_1_currency_ors_tozu_256px.webp",
+  "oyun_kimligi": "toz (Örs Tozu) — TABAN, KULLANMA",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F09_2_currency_kulce_256px.webp",
+  "oyun_kimligi": "kulce (Külçe) — TABAN, KULLANMA",
+  "neden": "mevcut V13/V15 boyalı simge kalır ya da kullanım noktası yok"
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_1_event_anit_savasi_256px.webp",
+  "oyun_kimligi": "war (Anıt Savaşı)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_2_event_hisar_kusatmasi_256px.webp",
+  "oyun_kimligi": "siege (Hisar Kuşatması)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_3_event_kristal_nobeti_256px.webp",
+  "oyun_kimligi": "nobet (Kristal Nöbeti)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "EK_URETIM/01_DUZELTMELER_EK1/o11_o13_hud_akce_enerji_ve_karadun/F08_4_event_dunya_baskini_karadun_V2_256px.webp",
+  "oyun_kimligi": "baskin (Dünya Baskını)",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ },
+ {
+  "kaynak": "TABAN/19_PARTI_F_SAHNELER_IKONLAR_UI_BRIF/02_etkinlik_ve_para_ikonlari_256px/F08_4_event_dunya_baskini_256px.webp",
+  "oyun_kimligi": "baskin (Dünya Baskını) — TABAN, KULLANMA",
+  "neden": "kullanım noktası doğrulanmadı / mevcut etkinlik madalyonu korunur"
+ }
+]

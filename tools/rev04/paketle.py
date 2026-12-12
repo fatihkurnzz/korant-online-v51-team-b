@@ -23,6 +23,7 @@ KANON = DEPO / 'tools/rev04/kanon'
 MANIFEST = DEPO / 'tools/rev04/manifest.json'
 TESLIM = DEPO / 'docs/B_KOORDINASYON/kanit_fable/rev04/01_TUM_KAYNAK_DOSYA_SHA256.csv'
 KOK = Path(os.environ.get('REV04_KOK', '/tmp/claude-0/s/333146627877/scratchpad/rev04/kok'))
+ONBELLEK = Path(os.environ.get('REV04_ONBELLEK', str(KOK.parent / 'onbellek')))
 KATEGORI = {'yetenek', 'simge', 'esya', 'zirh', 'taki', 'kahraman', 'yuz', 'npc', 'yoldas', 'rozet', 'yaratik', 'vfx', 'sahne', 'kit'}
 PAKET_BUTCE = 6_000_000   # tek paket (tembel iner)
 TOPLAM_BUTCE = 40_000_000  # bütün REV04 paketleri
@@ -88,6 +89,14 @@ def turet(b, e):
     """Kaynak baytlarından yayın baytları. boyut/kirp/beyaz_temizle yoksa ve kaynak WebP ise baytlar AYNEN kalır."""
     if not e.get('boyut') and not e.get('kirp') and not e.get('beyaz_temizle') and webp_mi(b):
         return b, None
+    # Türev önbelleği (yalnız hız; depo dışı): aynı kaynak karması + aynı parametreler + aynı kodlayıcı sürümü → aynı baytlar
+    anahtar = sha(json.dumps([sha(b), e.get('boyut'), e.get('kirp'), e.get('kalite', 90), bool(e.get('beyaz_temizle')), e.get('yontem', 6),
+                              Image.__version__, 2]).encode())
+    of = ONBELLEK / anahtar
+    if of.is_file():
+        y = of.read_bytes()
+        if webp_mi(y):
+            return y, list(Image.open(io.BytesIO(y)).size)
     im = Image.open(io.BytesIO(b))
     im.load()
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
@@ -106,6 +115,13 @@ def turet(b, e):
             im = im.resize((g, y), Image.LANCZOS)
     o = io.BytesIO()
     im.save(o, 'WEBP', quality=int(e.get('kalite', 90)), method=int(e.get('yontem', 6)))
+    try:
+        ONBELLEK.mkdir(parents=True, exist_ok=True)
+        gec = of.with_suffix('.%d' % os.getpid())
+        gec.write_bytes(o.getvalue())
+        gec.replace(of)
+    except OSError:
+        pass
     return o.getvalue(), list(im.size)
 
 

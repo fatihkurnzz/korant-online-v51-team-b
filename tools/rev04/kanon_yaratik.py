@@ -30,32 +30,41 @@ BEYAZ = set('''small_bandicoot rabid_bandicoot scavenger_bandicoot wood_leech go
 # Ayağı yere basmayan (sis/duman/hortum tabanlı, süzülen) türler: temas gölgesi kısılır
 SUZULEN = set('''ghost specter wraith phantom shadow red_ghost wandering_spectre shadow_spectre mana_spectre screamer lamentation mana_predator
  sand_man desert_golem mage_ghost ghost_warrior wandering_knight_ghost'''.split())
-# Portre kırpımı elle düzeltmeleri: kimlik → [sol, üst, kenar] (kaynak pikseli; föyde gözle ayarlandı)
+# Portre kırpımı elle düzeltmeleri: kimlik → [merkez x, merkez y, kenar] (tuval oranı; ızgaralı föyde gözle ayarlandı)
 KIRP_ELLE = json.loads((D / 'esleme/yaratik_portre_elle.json').read_text('utf8')) if (D / 'esleme/yaratik_portre_elle.json').exists() else {}
 
 
 def portre_kirp(x):
     """Baş bölgesi için kare kırpım [l, t, r, b] (kaynak pikseli). Dik duranlarda üst-orta, yatay hayvanlarda baktığı yanın üstü."""
     if x['id'] in KIRP_ELLE:
-        l, t, s = KIRP_ELLE[x['id']]
+        cx, cy, k = KIRP_ELLE[x['id']]
+        N = x['px'][0]
+        s = int(k * N)
+        l, t = max(0, min(N - s, int(cx * N - s / 2))), max(0, min(N - s, int(cy * N - s / 2)))
         return [l, t, l + s, t + s]
+    from scipy import ndimage as ndi
     a = np.array(Image.open(KOK / x['kaynak']).convert('RGBA'))[:, :, 3] > 40
     N = a.shape[0]
     l, t, r, b = x['alfa_kutu']
     bw, bh = r - l, b - t
+    # ince yapılar (silah, asa, boynuz ucu, kuyruk) açma işlemiyle atılır: baş, kalan kütlenin üst bandının ağırlık merkezinde aranır
+    g = ndi.binary_opening(a, structure=np.ones((3, 3)), iterations=max(2, int(0.022 * N)))
+    if not g.any():
+        g = a
     if x['yon'] == 'belirsiz' or bh > 1.2 * bw:
         s = int(max(0.34 * N * 0.914, min(0.46 * bh, 0.6 * bw)))
-        bant = a[t + int(0.04 * bh): t + int(0.30 * bh)]
-        xs = np.where(bant.any(0))[0]
+        gt = int(np.where(g.any(1))[0][0])
+        bant = g[gt: gt + int(0.16 * bh)]
         w = bant.sum(0).astype(float)
-        cx = int((w * np.arange(N)).sum() / max(1, w.sum())) if len(xs) else (l + r) // 2
-        x0, y0 = cx - s // 2, t - int(0.05 * s)
+        cx = int((w * np.arange(N)).sum() / max(1, w.sum()))
+        x0, y0 = cx - s // 2, gt - int(0.12 * s)
     else:
         s = int(min(0.62 * bh, 0.55 * bw))
-        x0 = l - int(0.04 * s) if x['yon'] == 'sol' else r - s + int(0.04 * s)
-        kol = a[:, max(0, x0):x0 + s]
+        xs = np.where(g.any(0))[0]
+        x0 = int(xs[0]) - int(0.06 * s) if x['yon'] == 'sol' else int(xs[-1]) - s + int(0.06 * s)
+        kol = g[:, max(0, x0):max(0, x0) + s]
         ys = np.where(kol.any(1))[0]
-        y0 = (int(ys[0]) if len(ys) else t) - int(0.05 * s)
+        y0 = (int(ys[0]) if len(ys) else t) - int(0.08 * s)
     x0 = max(0, min(N - s, x0))
     y0 = max(0, min(N - s, y0))
     return [x0, y0, x0 + s, y0 + s]

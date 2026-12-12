@@ -62,6 +62,8 @@ export function r4Hazir(k, h = halk()) {
 /** Bir paketin anahtarları (kategori açıkken); CSS değişkeni yazan katmanlar için. */
 export function r4Anahtarlar(p) { return geri || !R4.p[p] ? [] : R4.p[p].v.map(x => x[0]).filter(k => !kapaliMi(k.split(':', 1)[0])); }
 export const r4Durum = () => ({ surum: R4.s, geri, hazir: [...hazir], hatalar: [...hatalar], paketler: Object.keys(R4.p) });
+/** Ölçüm için: Blob adresi → REV04 anahtarı ('' = REV04 parçası değil). */
+export const r4Anahtar = u => { for (const [k, v] of URLS) if (v === u) return k; return ''; };
 /** Oturumda tam geri alma (test ve acil durum): bütün REV04 parçaları bırakılır, eski görseller kalır. */
 export function r4GeriAl(neden = 'istek') { geriAl(neden); }
-try { window.DD_R4 = { yukle: r4Yukle, url: r4Url, var: r4Var, hazir: r4Hazir, durum: r4Durum, geriAl: r4GeriAl }; } catch { /* pencere yok */ }
+try { window.DD_R4 = { yukle: r4Yukle, url: r4Url, var: r4Var, hazir: r4Hazir, durum: r4Durum, geriAl: r4GeriAl, anahtar: r4Anahtar }; } catch { /* pencere yok */ }
