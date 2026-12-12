@@ -1,0 +1,115 @@
+# Korant Online V51 — Opus ağır teknik ön denetim (birleşik rapor)
+
+12.12.2026 · Yürütücü: Claude Opus (koordinatör + ana inceleme) ve 6 alt iş kolu (4 Opus, 2 Sonnet alt ajanı; Sonnet yalnız test/ölçüm, oyun kodu değiştirmedi).
+**Bu belge P8 kabulü DEĞİLDİR.** P8 teknik yükünü azaltmak için yapılmış bağımsız ön denetimdir. Ölçülmemiş hiçbir şeye PASS verilmedi.
+
+## 0. Kimlik ve sınırlar
+| Alan | Değer |
+|---|---|
+| Aday kaynak (sabit) | `team-b/batu-devam` = **`d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a`** (2026-12-12 16:04 UTC, "REV04: Yemin Pazarı 6 / Klan Obası 8 …") |
+| Koordinasyon tabanı | `team-b/integration` = `efbc9bd2b819a30a688281627ab2bf446307abc9` (plan: `docs/B_KOORDINASYON/P8_NIHAI_DENETIM_PLANI_2026-12-09.md`) |
+| Rapor dalı | `claude/clever-mayer-klxexg`, klasör `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/` |
+| Fable dalı | Dokunulmadı (aday salt okunur, ayrı çalışma kopyalarında incelendi). Oyun kodu değiştirilmedi; mutasyon/hata enjeksiyonu yalnız geçici kopyalarda yapıldı ve geri alındı (sha256/diff ile kanıtlı). |
+| Gizli holdout | Açılmadı, erişilmedi. |
+| Kapsam dışı (Fable REV04 sürüyor) | Grafik, ekran tasarımı, yeni görseller, animasyon/efekt, canlı ses-efekt uyumu, oynanış hissi, nihai Yapıt performansı, paketleme/yüklemenin nihai kabulü. Yarım entegrasyon kusur sayılmadı. |
+| Ortam | Node 22.23.5, PostgreSQL 16 (izole yerel kümeler, her iş koluna ayrı port), Chromium/Playwright, ffmpeg/ffprobe, .NET SDK 8.0.134 (Jint MotorTest). |
+
+## 1. Alt raporlar (ayrıntı, tekrar adımları, ham kanıt)
+| Klasör | Kapsam | Önek |
+|---|---|---|
+| [`opus_cekirdek/`](opus_cekirdek/RAPOR.md) | Mimari, dispatch, depo anlamı, HTTP, yetki, fuzz, PG çekişme, Unity Jint eşdeğerliği | OPUS- |
+| [`ekonomi/`](ekonomi/RAPOR.md) | Atomiklik, yarış, çift ödül/harcama, pazar/posta/Örs/klan, çoklu sunucu PG | EKO- |
+| [`kayit/`](kayit/RAPOR.md) | Kayıt, göç, veri kaybı, kopma/yeniden bağlanma, kurtarma | KAY- |
+| [`savas/`](savas/RAPOR.md) | Savaş determinizmi, replay, sunucu otoritesi, ortak oda | SAV- |
+| [`istemci/`](istemci/RAPOR.md) | Depolanmış XSS (gerçek tarayıcı), jeton/SW/CSP, hesap işlemleri, yasak kapsamı | IST- |
+| [`ses_bellek/`](ses_bellek/RAPOR.md) | Değişmeyen ses dosyalarının teknik ölçümü; sunucu/istemci bellek sızıntısı | SES-, BEL- |
+| [`regresyon/`](regresyon/RAPOR.md) | Tam regresyon (`test/calistir.sh` ± tarayıcı), PG sunucu testleri, test güvenilirliği, mutasyon | REG- |
+
+Her bulgunun dosya:satır, tekrar komutu, beklenen/gerçek, ham kanıt yolu, kök neden ve öneri ayrıntısı ilgili alt rapordadır. Koordinatör doğrulamaları her alt raporun sonunda "Koordinatör doğrulaması" bölümündedir.
+
+## 2. Tekilleştirilmiş bulgu listesi (önem sırasıyla)
+KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya çift harcama açığı bulunmadı.**
+
+| # | ID(ler) | Önem | Durum | Kısa tanım | Yer (aday SHA'da) | REV04 etkisi |
+|---|---|---|---|---|---|---|
+| 1 | OPUS-01, EKO-02, KAY-14(PG) | **YUKSEK** | FAIL (canlı, PG, 2 sunucu) | Sıcak paylaşılan belgede eşzamanlı yazım: dolu genel kanalda aynı anda yazan 30 oyuncunun %80'i, aynı klana 8 üye×4 bağışta %59–81'i `conflict` reddi alıyor; istemci yeniden denemiyor, mesaj/işlem kayboluyor | `shared/world.js:369-370` (sohbet budaması), `world.js:577` (beklemesiz 4 deneme), klan belgesi | HAYIR |
+| 2 | KAY-02 | **YUKSEK** | FAIL (canlı, dosya+PG) | İstek kimliği (idempotency) yok: yanıtı kaybolan Tüccar alımı yeniden gönderilince iki kez uygulanıyor (iksir +20, akçe −300) | `sunucu/sunucu.mjs:105-110`, `js/api.js` | HAYIR |
+| 3 | SAV-01 | **YUKSEK** | FAIL (koşu) | Anıt savaşında hamle kaydı tavanı 100 008; bitmiş savaşa çöp hamle kabul ediliyor → oyuncu kaydı 1,7 MB, her istek 80–145 ms (tek hesapla kaynak tüketimi) | `shared/game.js:234`, `shared/modes.js:628` | HAYIR |
+| 4 | KAY-01 | **YUKSEK** | FAIL (canlı) | Yerel kip: ikinci sekme eski dünyayla karakter seçince birinci sekmenin ilerlemesini siliyor (F-021 testi yalnız uyarıya bakıyor) | `js/api.js:134-154,176` | HAYIR |
+| 5 | KAY-03, KAY-04 | YUKSEK* | FAIL (canlı) | FileStore: onaylanmış işlem 200 ms erteleme yüzünden SIGKILL'de kayboluyor; bozuk `dunya.json` ikinci açılışta boş dünya kuruyor (adlar başkasına kaydolabilir). *Üretim PG ise ORTA; `DATABASE_URL`siz varsayılan depo FileStore | `sunucu/store-file.mjs` | HAYIR |
+| 6 | EKO-01 | ORTA | FAIL (canlı, mem/file/pg; koordinatör yeniden koştu) | Hayalet klan üyeliği: kabul edilmiş başvuru varken `clan.join/create` → oyuncu iki klanın listesinde; reislik hayalete geçip klan sahipsiz kalıyor | `shared/clanrules.js:204-225,278,298` | HAYIR |
+| 7 | OPUS-02, IST-01, IST-03 | ORTA | FAIL (canlı HTTP) | Yasak ve susturma karakter başına; "Hesabın kapatıldı" denmesine karşın aynı hesapta diğer/yeni karakterle oynamaya devam | `shared/guard.js:46,74`, `shared/account.js:90,120`, `social.js:68` | HAYIR |
+| 8 | OPUS-08 | ORTA | FAIL (canlı HTTP) | Başbuğ seçimi oyu "hesap başına" denmesine karşın karakter başına (3 karakter → 3 oy); Başbuğ ulufeyi kendi alt karakterine verebilir | `shared/realmops.js:297-311` | HAYIR |
+| 9 | SAV-02 | ORTA | FAIL (koşu) | Puanlı Meydan'da "çekilme = yenilgi" eksik hamleli `battle.finish` ile aşılıyor; yeni hesapta ilk 5 kaçış puansız | `shared/game.js` battle.finish, `guard.js:146` | HAYIR |
+| 10 | SAV-04 | ORTA | FAIL (koşu) | `battle.act` hamleyi motorda doğrulamadan kalıcı yazıyor; uyumsuzlukta dürüst oyuncu ödülsüz kalır + 30 hile puanı | `shared/game.js:228-238` | BELKI (combat.js) |
+| 11 | SAV-05 | ORTA | FAIL (koşu) | `coop.act` istemci `c` dizisini normalize etmeden yazıyor; hamle başına ~60 KB, oda ≤~25 MB | `shared/coop.js:275` | HAYIR |
+| 12 | SAV-03, REG-03 | ORTA | FAIL (koşu) | Replay fikstürleri v11/19/82/90; güncel v91–v93 ve kör tohum dallarına enjekte edilen hatalar hiçbir uyum testinde yakalanmadı; canlı replay adımı (5c) bu depoda hep sessizce atlanıyor | `test/uyum/`, `test/calistir.sh` 5c | HAYIR |
+| 13 | REG-02 | ORTA | FAIL (koşu) + yanlış PASS yolu (okuma) | `arena_liste_esit` kalıcı kırık; referans yoksa kendisiyle karşılaştırmaya düşüyor | `test/birim/arena_liste_esit.mjs:4,24-26` | HAYIR |
+| 14 | KAY-05 | ORTA | FAIL (canlı) | Kuşanılı eşyanın tabanı içerikten kalkarsa hesap kilitleniyor (`itemScore` null), sunucuda `/api/me` 500 | `shared/items.js:721` | **BELKI** (REV04 eşya kimlikleri) |
+| 15 | KAY-06, KAY-07, KAY-08 | ORTA | FAIL (canlı) | Yerel kipte 250 ms içinde kapanışta kayıp; `battle.start` yanıtı kaybında kilit + sessiz terk (enerji yanar); bozuk kayıt kopyaları birikiyor | `js/api.js` | HAYIR |
+| 16 | REG-01 | ORTA | FAIL (koşu) | Paket tazeliği, stil eşdeğerliği, ses_denetim (4 NPC bina) kırmızı — REV04 ara durumu | `tools/paket`, `test/birim/ses_denetim.mjs` | **EVET** |
+| 17 | OPUS-03/EKO-04/IST-04 | DUSUK | Canlı doğrulandı | Tek oturum/eski sürüm kilidi başlıksız istekte atlanıyor (tasarım) | `shared/guard.js:93-99` | HAYIR |
+| 18 | OPUS-04 | DUSUK | Okuma + ölçüm | `meta/champ` ve meydan bildirim sayacı koşulsuz yazım (kayıp güncelleme, kozmetik) | `world.js:466-474`, `metaops.js:318` | HAYIR |
+| 19 | OPUS-05, BEL-02 | DUSUK | Okuma + ölçüm | Fren tabloları kapasitede toplu siliniyor → tüm adreslerin sayaçları sıfırlanır | `sunucu.mjs:86`, `auth.mjs:27,30` | HAYIR |
+| 20 | OPUS-09, SAV-06 | DUSUK | Okuma + ULP ölçümü | Motor/yerel ayara bağlı sıralama (`sort(()=>rand()-0.5)`, yerel ayarsız `localeCompare`), `Math.log/exp`; ±1 ULP ölçümde sonucu değiştirmedi | `pvpops.js:29`, `bots.js:32`, `coop.js:134`, `battle.js:190` | HAYIR |
+| 21 | IST-02 | DUSUK | Başlıklar canlı ölçüldü | CSP/HSTS yok, jeton localStorage'da 30 gün | `sunucu.mjs:68` | BELKI |
+| 22 | EKO-03 | DUSUK | Depo düzeyi FAIL, oyun yolu yok | Aynı commit'te aynı belgeye iki `ver:null`: Memory true, PG false | `store-pg.mjs`, `memstore.js` | HAYIR |
+| 23 | KAY-09..13 | DUSUK | FAIL/ACIK_RISK | Yapısal normalleştirme yok; 401'de giriş ekranı yok; kota durumunda yedek ezme; finish başarısızlığında terk; gelecek sürüm durumu sunucuda işleniyor | `js/api.js`, `shared/state.js` | HAYIR |
+| 24 | SES-03..07, SES-09 | DUSUK | Ölçüm/okuma | 3 belgeli TP istisnası; eskimiş ses belgeleri; intro sonunda 2,6 sn sessizlik (döngüdeyse boşluk); ham dikiş sıçramaları (yazılımda yumuşatılıyor); MIME'da wav/opus/aac yok | `oyun-son/audio`, `js/audio.js:543` | HAYIR (dosyalar 30.11'den beri değişmedi) |
+| 25 | REG-05, IST-05, IST-06, OPUS-06, OPUS-07, SAV-07 | BILGI | — | Etiket sayısı; ham metin saklama; SW önbelleği birikmesi; guard.js sunuluyor/CSP; nüfus kapısı TOCTOU; rakip anlık görüntüsü | — | çoğu HAYIR |
+
+Önerilen ortak düzeltme aileleri: (A) #1 → çakışmada artan rastgele bekleme + budama/sayaçları sıcak belgeden ayırma; (B) #2, #15 → istemci istek kimliği + sunucuda son sonuç önbelleği; (C) #3, #9, #10, #11 → `battle.act`/`coop.act` için kip başına tavan + sunucuda ön oynatma/normalizasyon; (D) #7, #8 → hesap düzeyi yaptırım/oy defteri; (E) #12, #13 → v93 replay fikstürleri, referanssız testi KALDI saymak.
+
+## 3. Gerçek koşuyla PASS verilenler (yalnız ölçülen)
+- **Determinizm:** 1.320 gerçek `battle.start` kurulumu, 11 kip, 28.401 hamle; 5 ayrı süreç (normal×2, `--jitless`, `--no-opt`, `--predictable`, farklı TZ/LANG), nonce açık/kapalı, JSON gidiş-dönüş ve savaş ortası sürdürme → toplam sha aynı, 0 uyuşmazlık.
+- **Unity Jint köprüsü:** `dotnet run --project unity/tools/MotorTest -c Release` → "SONUÇ: GEÇTİ (hepsi bit bit aynı)"; ArayuzTest 133/133.
+- **Sunucu otoritesi:** tohum/gelecek zar sızıntısı yok; 20 paralel `battle.start` → 1 geçer, enerji tek düşer; 20 paralel `battle.finish` + 5 `abandon` → tek sonuç (mem+PG); ortak odada çift ilerleme 0 (18+24 tur), `coop.done` 8 paralel → tek ödül.
+- **Ekonomi yarışları (mem/file/pg, 2 sunucu):** pazar (2 alıcı, iptal↔alım, `market.mine`, posta 24 paralel talep, tam bakiyeyle iki ilan), posta talep↔silme, aynı eşyaya sat/parçala/ilan/kuşan/Örs yarışı, klan bağış↔hqup korunumu, `daily.gift`/`zafer.claim`/karşılama postası/`cal.claim` 30 paralel tam bir kez.
+- **Koşulsuz yazım envanteri:** ödül/kaynak veren hiçbir yol sürüm denetimsiz paylaşılan belgeye yazmıyor (yalnız oyuncu kaydını değiştiren ödüller oyuncu sürümüyle yapısal olarak tek kez).
+- **Bulanık sağlamlık:** 3 tohum × 104.607 dispatch (197 tür): 0 çökme (500), 0 durum bozulması.
+- **Görünüm çekişmesi:** 20 görünüm işlemi × 20 eşzamanlı oyuncu × 2 sunucu PG: 0 conflict, 0 500.
+- **Depolanmış XSS:** 5 yük × 35 yazım, 20+ ekran gerçek Chromium'da: `window.__xss=0`; 128 HTML yazma noktası `esc()`'li; eval yok; SW `/api` önbelleğe almıyor; şifre değişimi/logout/oturum devri doğru.
+- **Kayıt:** `upgradeState` idempotent; PG eşzamanlı v1→v6 göçü tek kez; 222 KB durum bayt bayt geri; derleme değişince 409 stale; yerel kayıt sunucuya sızmıyor.
+- **Statik sunum:** yol kaçışı 4 vektörde 404; Range 206/416 doğru.
+- **Ses dosyaları:** 90/90 manifestle SHA/boyut/kodek/LUFS/dBTP eşit; kırpma 0.
+- **Bellek:** sunucu ~190 bin istek, doğrusal sızıntı yok (RSS ~300 MB plato); istemci 12 pencere döngüsü + 6 savaş plato.
+- **Regresyon:** `bash test/calistir.sh` 58/61, `… tarayici` 66/70 (kalanlar #13, #16); PG sunucu testleri savas_otorite 4/4, guvenlik 30/30, yaris 14/14, sunucu 8/8 (skip 0); replay 1024/1024; P35 274/274; R5 40/40; duman taze.
+- **Test güvenilirliği (mutasyon):** günlük ödül tek-sefer, Örs ücret düşümü, replay kritik hasar ve olay alanı, sunucunun istemci listesine güvenmesi, hamle kilidi — 5 mutasyonun hepsi yakalandı. Not: V36 Örs ücretini ölçmüyor (V22 ölçüyor).
+
+## 4. İstenen dört ayrım
+### 4.1 Nihai adayda geçerliliği korunabilecek teknik kanıtlar
+Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu test/sunucu test/uyum unity` boş (ya da ilgili dosyalar değişmemiş) olmalı. O durumda: determinizm/replay ve otorite koşuları, ekonomi yarış PASS'leri, fuzz, PG çekişme ölçümleri, koşulsuz yazım envanteri, XSS'in sunucu tarafı, kayıt göçü/PG koşuları, Jint MotorTest (CI da aynı koşulda geçerli), ses dosyası ölçümleri (ses dosyaları değişmezse), sunucu bellek ölçümü ve bütün sunucu/kural FAIL bulguları (#1–#13, #17–#23) aynen geçerlidir.
+
+### 4.2 Fable değişikliklerinden etkilendiği için yeniden doğrulanması gerekenler
+- #16 REG-01 (paket tazeliği, stil eşdeğerliği, ses_denetim NPC bina eşlemesi) — REV04 bitince `node tools/paket/paketle.mjs` sonrası tam `calistir.sh tarayici`.
+- #14 KAY-05 — REV04 eşya kimlik/ikon eşlemesi bir taban kimliği kaldırırsa tetiklenir; eski kayıtlarla ping denetimi.
+- #10 SAV-04 istemci tarafı (combat.js hamle gönderimi), #21 IST-02/IST-06 (paketleyici/SW çıktısı).
+- BEL-03 istemci bellek ve XSS istemci tarafı (yeni UI şablonları `esc()` kullanıyor mu: 128 noktalık statik tarama yeniden).
+- Ses: dosyalar değişirse SES-01 karşılaştırması (`ses_bellek/betik/`).
+
+### 4.3 Gerçek engel nedeniyle tamamlanamayanlar (BLOCKED)
+- Ortak oda (Nöbet) ortasında kopma — oda açılamadı (KAY).
+- Başbuğ fermanı/ulus postasının canlı XSS turu — seçim gerektiriyor; gösterim kodu statik olarak kaçışlı (IST).
+- Tarayıcı motorları arası (JSC/SpiderMonkey) determinizm — motor yok (SAV-06).
+- `test/ses/ses_manifest.py`, `yeniden_uret.sh` — girdi zip'leri ve `/home/claude` yolları yok; bağımsız ölçümle ikame edildi.
+- Ses dinleme, Safari/iOS, gerçek mobil cihaz, gerçek kota doldurma — ortamda yok / kapsam dışı.
+
+### 4.4 Henüz başlanmamış kapsam
+- Meydan/Sancak/Hisar'da kaçışın tam canlı arayüz turu; `battle.sweep`, `depth.sweep`, `quick.run` seri/otomatik savaşlar; `DD_KOR=0` zayıf kip.
+- `quick.claim`, aylık/haftalık bonus, koleksiyon, çevrimiçi ödül, Keşif, `nobet.claim` için paralel CANLI koşu (yalnız yapısal gerekçe var, bkz. §3).
+- Meydan sezon ödülü, ulufe ve hisar havuzunun iki sunuculu PG canlı yarışı.
+- `test/sunucu/guvenlik-yuk.mjs`, `test/pve/EKONOMI_65.mjs` ve `calistir.sh` dışı betikler.
+- PG altında bellek ölçümü, 30+ dk istemci oturumu, `kaynak.html` canlı turu, Yapıt iframe ortamı.
+- Klan içi tüm yetki rolleri matrisinin tek tek canlı denenmesi.
+- Hız freni ile CGNAT (tek adres arkasında çok oyuncu) etkisi — ACIK_RISK, ölçülmedi.
+
+Bu kalan teknik kapsam P8 planı gereği GPT 6.2 veya katkısız uygun bir Neon yürütücüsüne açıkça atanmalıdır.
+
+## 5. Yeniden koşma
+- Aday ağacı: `git worktree add --detach <dizin> d80a31e1` (ya da nihai SHA); `cd sunucu && npm ci`.
+- İzole PG: `PGDIR=/tmp/pgk/<ad> PGPORT=<port> bash test/sunucu/pg-hazirla.sh` (PGDIR postgres kullanıcısının erişebildiği bir yolda olmalı; `/tmp/claude-*` altında initdb izin hatası verir).
+- Her alt raporun `betik/` klasöründeki betikler aday ağacında `_opus/` ya da `_opus_denetim/betik/` altına konup çalıştırılır (göreli yollar `../test/sunucu/…`, `../oyun-son/shared/…`). Komutlar ve RC'ler alt raporların tablolarında.
+- Tam regresyon: `DATABASE_URL=… bash test/calistir.sh tarayici` (~20 dk).
+
+## 6. Bağımsızlık ve katkı beyanı
+Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamıştır (başka Opus oturumlarının tarihsel katkıları ayrıca katkı matrisinde izlenmelidir). Önceki Opus katkıları (R28/R29 dengesi, `team-b/opus-balance`) savaş dengesi alanındadır; bu raporda denge hükmü verilmedi (Neon kapsamı). Alt ajanlar aynı oturumun parçasıdır; ayrı bağımsız imza sayılmaz.

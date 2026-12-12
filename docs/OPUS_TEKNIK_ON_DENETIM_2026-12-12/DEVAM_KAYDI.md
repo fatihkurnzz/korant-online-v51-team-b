@@ -1,16 +1,21 @@
 # Opus teknik ön denetim — devam kaydı (12.12.2026)
 
-- Aday (salt okunur, sabit): `team-b/batu-devam` = `d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a` (2026-12-12 16:04 UTC, "REV04: Yemin Pazarı 6 / Klan Obası 8 …").
-- Koordinasyon tabanı: `team-b/integration` = `efbc9bd2b819a30a688281627ab2bf446307abc9`; plan `docs/B_KOORDINASYON/P8_NIHAI_DENETIM_PLANI_2026-12-09.md`.
-- Rapor dalı: `claude/clever-mayer-klxexg` (yalnız bu klasör). Fable dalına yazılmadı.
-- Bu, P8 kabulü DEĞİLDİR; bağımsız teknik ön denetimdir.
+- Aday (sabit): `team-b/batu-devam` = `d80a31e10c5f59c5bef2eeb585ee77fcb7a31f3a`. Koordinasyon: `team-b/integration` = `efbc9bd2…`.
+- Rapor dalı: `claude/clever-mayer-klxexg` → `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/`. P8 kabulü değildir.
+- **Ana belge: [`NIHAI_ON_DENETIM_RAPORU.md`](NIHAI_ON_DENETIM_RAPORU.md)** (tekilleştirilmiş 25 satırlık bulgu listesi, PASS'ler, 4 ayrım, yeniden koşma).
 
-## Çalışma düzeni
-| İş | Yürütücü | Durum |
-|---|---|---|
-| Çekirdek mimari, dispatch, guard, account, yetki, HTTP | Opus (ana) | sürüyor |
-| Tam regresyon + test güvenilirliği + mutasyon | alt ajan (Sonnet) | sürüyor |
-| Ekonomi atomiklik/yarış/çift ödül, gerçek HTTP + PG | alt ajan (Opus) | sürüyor |
-| Kayıt/göç/kopma/kurtarma | alt ajan (Opus) | sürüyor |
-| Savaş determinizmi/replay/otorite | alt ajan (Opus) | sürüyor |
-| Ses teknik ölçümü + bellek sızıntısı | alt ajan (Sonnet) | sürüyor |
+## Durum (17:45 UTC civarı)
+| İş kolu | Durum |
+|---|---|
+| opus_cekirdek (OPUS-01..09, fuzz, PG çekişme, koşulsuz yazım, Jint MotorTest/ArayuzTest) | TAMAM |
+| ekonomi (EKO-01..04) | TAMAM, koordinatör EKO-01'i yeniden koştu |
+| kayit (KAY-01..15) | TAMAM |
+| savas (SAV-01..07) | TAMAM, SAV-01 kaynaktan doğrulandı |
+| istemci (IST-01..06) | TAMAM |
+| ses_bellek (SES-01..10, BEL-01..03) | TAMAM, v51_ses tam ağaçta 301/301 doğrulandı |
+| regresyon (REG-01..06, mutasyon) | TAMAM, REG-02 kaynaktan doğrulandı |
+
+## Devam noktası (sonraki yürütücü için)
+1. NIHAI_ON_DENETIM_RAPORU.md §4.4 "Henüz başlanmamış kapsam" maddeleri.
+2. Nihai aday gelince §4.1 koşulunu (`git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu test/sunucu test/uyum unity`) kontrol et; §4.2 listesini yeniden koş.
+3. Ortam notu: PGDIR `/tmp/pgk/<ad>` (scratchpad altında initdb izin hatası); .NET 8 SDK `apt-get install dotnet-sdk-8.0` ile kurulabilir.
