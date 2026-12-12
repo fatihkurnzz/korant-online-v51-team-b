@@ -26,3 +26,9 @@
 ## Kota kesintisi (12.12, ~17:40–21:50 UTC)
 - 17:37'de açılan üç derinleştirme alt işi (ödül yarışları ODL-, seri savaş/kaçış SRI-, klan yetki matrisi + CGNAT freni YTK-) Opus 5 saatlik kullanım sınırına takılıp dosya üretmeden durdu. Model değiştirilmedi (kural gereği). 22:01'de kullanıcı "devam" dedi; üç iş kaldığı yerden sürdürüldü.
 - Bu arada koordinatör `test/sunucu/guvenlik-yuk.mjs` (50×40, 200×40) koştu → opus_cekirdek/RAPOR.md.
+
+## 13.12 devamı (başladı ~22:40 UTC saat damgası)
+- Bağlayıcı: integration `docs/B_KOORDINASYON/AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md` §4. P7 hazır değil → yalnız ara adayda teknik kapsam.
+- Ara aday 838032c7: shared/sunucu/test-sunucu/test-uyum d80a31e1 ile aynı (girdi eşitliği).
+- Açılan işler (Opus alt ajanları): NBT- Nöbet ortak oda; HSR- Hisar penceresi + klan PG/file + hisar yetki; MYD- canlı Meydan + sezon ilk-100; UZN- 30+ dk istemci, ağ kopması, 429 sonrası savaş, ferman/ulus XSS, kaynak.html. Koordinatör: PGB- PG uzun bellek (40 oyuncu × 25 dk, `k2-pgbel/_opus_denetim/betik/pg_sunucu.mjs` + `pg_yuk.mjs`).
+- Kesilirse yeniden koşma: her iş kolunun betikleri rapor klasörüne kopyalanır; PG `PGDIR=/tmp/pgk/<ad>`.
