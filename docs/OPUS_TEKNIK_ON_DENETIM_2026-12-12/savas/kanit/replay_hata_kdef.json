@@ -1,0 +1,141 @@
+{
+ "gecti": false,
+ "guncel_motor": 93,
+ "dosya": {
+  "v11.json.gz": {
+   "etiket": "V11",
+   "motor": 11,
+   "kayit": 256,
+   "esit": 10,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v19.json.gz": {
+   "etiket": "V19",
+   "motor": 19,
+   "kayit": 256,
+   "esit": 12,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v82.json.gz": {
+   "etiket": "V82",
+   "motor": 82,
+   "kayit": 256,
+   "esit": 12,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v90.json.gz": {
+   "etiket": "V90",
+   "motor": 90,
+   "kayit": 256,
+   "esit": 13,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  }
+ },
+ "kip": {
+  "arena": 192,
+  "stage": 192,
+  "banner": 96,
+  "anit": 160,
+  "depth": 128,
+  "kule": 32,
+  "well": 128,
+  "siege": 96
+ },
+ "toplam": 1024,
+ "esit": 47,
+ "kayit_sha256": {
+  "v11.json.gz": "25ea9cbb9f5fde724dc0181fde9dcf9c1b78ac2057a8118d9da3eaac570b1ec3",
+  "v19.json.gz": "e43f825fd200c769ec000c9f160c853c223d398d8f705e4fe484c31aa94e6ee0",
+  "v82.json.gz": "39e9e4921597ea4614907469d9508f05efb69ea7556d7816b683f83428380762",
+  "v90.json.gz": "96a677e0735140b42c862b35f860385c91065a62db15a7690f23bba61db1d186"
+ },
+ "hata": [
+  "v11.json.gz arena L12 sancak seed 911572: özet farklı",
+  "v11.json.gz arena L12 ocak seed 911589: özet farklı",
+  "v11.json.gz arena L12 ocak seed 919508: olay akışı farklı (52/52 olay)",
+  "v11.json.gz arena L12 sancak seed 927410: özet farklı",
+  "v11.json.gz arena L12 ocak seed 927427: olay akışı farklı (15/15 olay)",
+  "v11.json.gz arena L12 sancak seed 935329: olay akışı farklı (12/12 olay)",
+  "v11.json.gz arena L12 ocak seed 935346: özet farklı",
+  "v11.json.gz arena L20 sancak seed 912620: olay akışı farklı (34/34 olay)",
+  "v11.json.gz arena L20 ocak seed 912637: özet farklı",
+  "v11.json.gz arena L20 ocak seed 920556: olay akışı farklı (55/55 olay)",
+  "v11.json.gz arena L20 sancak seed 928458: özet farklı",
+  "v11.json.gz arena L20 sancak seed 936377: özet farklı",
+  "v11.json.gz arena L20 ocak seed 936394: özet farklı",
+  "v11.json.gz arena L30 sancak seed 913930: olay akışı farklı (92/92 olay)",
+  "v11.json.gz arena L30 ocak seed 913947: olay akışı farklı (4/4 olay)",
+  "v11.json.gz arena L30 sancak seed 921849: özet farklı",
+  "v11.json.gz arena L30 ocak seed 921866: olay akışı farklı (90/90 olay)",
+  "v11.json.gz arena L30 sancak seed 929768: olay akışı farklı (63/63 olay)",
+  "v11.json.gz arena L30 ocak seed 929785: özet farklı",
+  "v11.json.gz arena L30 sancak seed 937687: özet farklı",
+  "v11.json.gz arena L30 ocak seed 937704: özet farklı",
+  "v11.json.gz arena L40 sancak seed 915240: olay akışı farklı (12/12 olay)",
+  "v11.json.gz arena L40 ocak seed 915257: özet farklı",
+  "v11.json.gz arena L40 sancak seed 923159: olay akışı farklı (4/4 olay)",
+  "v11.json.gz arena L40 ocak seed 923176: özet farklı",
+  "v11.json.gz arena L40 sancak seed 931078: özet farklı",
+  "v11.json.gz arena L40 ocak seed 931095: olay akışı farklı (9/9 olay)",
+  "v11.json.gz arena L40 sancak seed 938997: olay akışı farklı (8/8 olay)",
+  "v11.json.gz arena L40 ocak seed 939014: güncel motor replay reddetti (extra-actions)",
+  "v11.json.gz arena L50 sancak seed 916550: özet farklı",
+  "v11.json.gz arena L50 ocak seed 916567: olay akışı farklı (4/4 olay)",
+  "v11.json.gz arena L50 sancak seed 924469: özet farklı",
+  "v11.json.gz arena L50 ocak seed 924486: olay akışı farklı (92/92 olay)",
+  "v11.json.gz arena L50 sancak seed 932388: özet farklı",
+  "v11.json.gz arena L50 ocak seed 932405: olay akışı farklı (8/8 olay)",
+  "v11.json.gz arena L50 sancak seed 940307: olay akışı farklı (4/4 olay)",
+  "v11.json.gz arena L50 ocak seed 940324: olay akışı farklı (54/54 olay)",
+  "v11.json.gz arena L65 sancak seed 918515: olay akışı farklı (6/6 olay)",
+  "v11.json.gz arena L65 ocak seed 918532: olay akışı farklı (76/76 olay)",
+  "v11.json.gz arena L65 sancak seed 926434: özet farklı",
+  "v11.json.gz arena L65 ocak seed 926451: olay akışı farklı (8/8 olay)",
+  "v11.json.gz arena L65 sancak seed 934353: olay akışı farklı (11/11 olay)",
+  "v11.json.gz arena L65 ocak seed 934370: olay akışı farklı (92/92 olay)",
+  "v11.json.gz arena L65 sancak seed 942272: özet farklı",
+  "v11.json.gz arena L65 ocak seed 942289: olay akışı farklı (10/10 olay)",
+  "v11.json.gz stage L12 sancak seed 911572: özet farklı",
+  "v11.json.gz stage L12 ocak seed 911589: özet farklı",
+  "v11.json.gz stage L12 ocak seed 919508: olay akışı farklı (46/46 olay)",
+  "v11.json.gz stage L12 sancak seed 927410: özet farklı",
+  "v11.json.gz stage L12 ocak seed 927427: özet farklı"
+ ],
+ "hata_sayisi": 977
+}

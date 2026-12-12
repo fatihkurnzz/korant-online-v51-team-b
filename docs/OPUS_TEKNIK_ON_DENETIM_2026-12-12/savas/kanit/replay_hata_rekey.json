@@ -1,0 +1,90 @@
+{
+ "gecti": true,
+ "guncel_motor": 93,
+ "dosya": {
+  "v11.json.gz": {
+   "etiket": "V11",
+   "motor": 11,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v19.json.gz": {
+   "etiket": "V19",
+   "motor": 19,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v82.json.gz": {
+   "etiket": "V82",
+   "motor": 82,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v90.json.gz": {
+   "etiket": "V90",
+   "motor": 90,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  }
+ },
+ "kip": {
+  "arena": 192,
+  "stage": 192,
+  "banner": 96,
+  "anit": 160,
+  "depth": 128,
+  "kule": 32,
+  "well": 128,
+  "siege": 96
+ },
+ "toplam": 1024,
+ "esit": 1024,
+ "kayit_sha256": {
+  "v11.json.gz": "25ea9cbb9f5fde724dc0181fde9dcf9c1b78ac2057a8118d9da3eaac570b1ec3",
+  "v19.json.gz": "e43f825fd200c769ec000c9f160c853c223d398d8f705e4fe484c31aa94e6ee0",
+  "v82.json.gz": "39e9e4921597ea4614907469d9508f05efb69ea7556d7816b683f83428380762",
+  "v90.json.gz": "96a677e0735140b42c862b35f860385c91065a62db15a7690f23bba61db1d186"
+ },
+ "hata": [],
+ "hata_sayisi": 0
+}
