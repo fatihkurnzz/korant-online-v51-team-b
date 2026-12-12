@@ -1,5 +1,5 @@
 {
- "_aciklama": "UiIceAktarim.cs bu dosyayı okur: anahtar = Assets yolu, border_LBRT = Sprite border (sol, alt, sağ, üst; doku pikseli). Kaynak: web border-image-slice değerleri (unity/tools/tasarim_jetonlari.json, kaynak dosya:satır orada). Üretici: unity/kabul/jeton_uret.py. unity/tools/dokuz_dilim.json (varlik_cikar.mjs) ile aynı biçim değil; o dosya da okunur (cikti yoluyla eşlenir).",
+ "_aciklama": "UiIceAktarim.cs bu dosyayı okur: anahtar = Assets yolu, border_LBRT = Sprite border (sol, alt, sağ, üst; doku pikseli). Kaynak: web border-image-slice değerleri (unity/tools/tasarim_jetonlari.json, kaynak dosya:satır orada). Üretici: unity/kabul/jeton_uret.py. unity/tools/dokuz_dilim.json (varlik_cikar.mjs) ile aynı biçim değil; o dosya da okunur (cikti yoluyla eşlenir). Sprites/Savas/ girdileri unity/kabul/savas/savas_jeton_uret.py ile EKLENDİ (savaş HUD; kaynak unity/tools/savas_jetonlari.json).",
  "spritelar": {
   "Assets/_Korant/UI/Sprites/Elentha/p24_kart_cerceve.png": {
    "border_LBRT": [
@@ -1292,6 +1292,54 @@
       4,
       1.545,
       4
+     ],
+     "dolgu": true
+    }
+   ]
+  },
+  "Assets/_Korant/UI/Sprites/Savas/Ortak/v13_buton_ikincil_dilim28_60.png": {
+   "border_LBRT": [
+    60,
+    28,
+    60,
+    28
+   ],
+   "css_dilim_ust_sag_alt_sol": [
+    28,
+    60,
+    28,
+    60
+   ],
+   "kullanim": [
+    {
+     "bilesen": "sonuc@zafer.dugme",
+     "cizim_kalinligi_px": [
+      9,
+      18,
+      9,
+      18
+     ],
+     "ppu_carpani": [
+      1.556,
+      1.667,
+      1.556,
+      1.667
+     ],
+     "dolgu": true
+    },
+    {
+     "bilesen": "sonuc@yenilgi.dugme",
+     "cizim_kalinligi_px": [
+      9,
+      18,
+      9,
+      18
+     ],
+     "ppu_carpani": [
+      1.556,
+      1.667,
+      1.556,
+      1.667
      ],
      "dolgu": true
     }
