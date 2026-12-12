@@ -1,0 +1,242 @@
+// Sahnedeki bir birim: model örneği, animasyon (gerçek klip ya da yer tutucu), efekt bağlantı noktaları, seçim halkası, can çubuğu
+// çapası. Havuzdan alınır/bırakılır (savaşta Instantiate/Destroy yok). Update ayırma yapmaz; bileşenler kurulumda önbelleğe alınır.
+using System.Collections.Generic;
+using Korant.Arayuz;
+using UnityEngine;
+
+namespace Korant.Savas
+{
+    public sealed class BirimGorunumu : MonoBehaviour
+    {
+        static readonly KubikBezier Egri = KubikBezier.Al(Yumusatma.EaseInOut);
+
+        // ---- kurulum (havuzda kalıcı) ----
+        Transform _pivot, _model, _canCapasi;
+        readonly Transform[] _noktalar = new Transform[BaglantiNoktalari.Sayi];
+        Renderer _halka;
+        MaterialPropertyBlock _blok;
+        IAnimasyonSurucusu _surucu;
+        YerTutucuAnimasyon _yerTutucu;
+        AnimasyonZamani[] _zamanlar;
+        List<Material> _malzemeler;
+        float _boy;
+
+        // ---- savaş (her Al'da) ----
+        Vector3 _yuva;
+        Quaternion _yuvaYonu = Quaternion.identity;
+
+        // hareket
+        bool _hareket;
+        Vector3 _hBas, _hHedef;
+        float _ht, _hSure;
+
+        // animasyon
+        AnimasyonAdi _anim;
+        float _animKalan;
+        float _hiz = 1f;
+        bool _halkaAcik;
+        Color _halkaRengi;
+
+        public int Id { get; private set; }
+        public char Taraf { get; private set; }
+        public BirimSablonu Sablon { get; private set; }
+        public GorunumCozumu Cozum { get; private set; }
+        public string HavuzAnahtari { get; private set; }
+
+        /// <summary>Sahnede (görünür) mü.</summary>
+        public bool Sahnede => gameObject.activeSelf;
+
+        /// <summary>Ölçekli boy (m).</summary>
+        public float Boy => _boy;
+
+        /// <summary>HUD can çubuğu bu noktaya bağlanır (başın biraz üstü).</summary>
+        public Transform CanCubuguCapasi => _canCapasi;
+
+        public Vector3 YuvaKonumu => _yuva;
+
+        public AnimasyonAdi SimdikiAnimasyon => _anim;
+
+        /// <summary>Efekt bağlantı noktası (kemiğe bağlı; animasyonla birlikte hareket eder).</summary>
+        public Transform Nokta(BaglantiNoktasi n)
+        {
+            int i = (int)n;
+            return i >= 0 && i < _noktalar.Length && _noktalar[i] != null ? _noktalar[i] : transform;
+        }
+
+        /// <summary>Saf çizelgenin bu birim için kullanacağı süreler (null: yer tutucu varsayılanları).</summary>
+        public AnimasyonZamani[] Zamanlar => _zamanlar;
+
+        public SaldiriTarzi SaldiriTarzi => Cozum.Tanim != null ? Cozum.Tanim.SaldiriTarzi : SaldiriTarzi.YakinDovus;
+
+        /// <summary>Oynatma hızı (1/2/3x): animasyon ve hareket buna göre hızlanır.</summary>
+        public float Hiz
+        {
+            get => _hiz;
+            set
+            {
+                _hiz = Mathf.Max(0.1f, value);
+                _surucu?.HizAyarla(_hiz);
+                if (_yerTutucu != null) _yerTutucu.Hiz = _hiz;
+            }
+        }
+
+        internal void Kur(GorunumCozumu cozum, string havuzAnahtari, Transform pivot, Transform model, Transform canCapasi, Transform[] noktalar,
+            Renderer halka, IAnimasyonSurucusu surucu, YerTutucuAnimasyon yerTutucu, AnimasyonZamani[] zamanlar, List<Material> malzemeler, float boy)
+        {
+            Cozum = cozum;
+            HavuzAnahtari = havuzAnahtari;
+            _pivot = pivot;
+            _model = model;
+            _canCapasi = canCapasi;
+            for (int i = 0; i < _noktalar.Length && i < noktalar.Length; i++) _noktalar[i] = noktalar[i];
+            _halka = halka;
+            _blok = new MaterialPropertyBlock();
+            _surucu = surucu;
+            _yerTutucu = yerTutucu;
+            _zamanlar = zamanlar;
+            _malzemeler = malzemeler;
+            _boy = boy;
+            HalkaGoster(false, Color.clear);
+        }
+
+        /// <summary>Havuzdan alınınca: kimlik ve şablon.</summary>
+        public void Ata(int id, BirimSablonu sablon)
+        {
+            Id = id;
+            Sablon = sablon;
+            Taraf = sablon != null ? sablon.Taraf : 'B';
+            name = "Birim#" + id + (sablon != null && sablon.Ad != null ? " " + sablon.Ad : "");
+        }
+
+        /// <summary>Havuza dönerken: hareket/animasyon/halka sıfırlanır, gizlenir.</summary>
+        public void Sifirla()
+        {
+            _hareket = false;
+            _animKalan = 0f;
+            _anim = AnimasyonAdi.Bekleme;
+            _yerTutucu?.Aninda(AnimasyonAdi.Bekleme);
+            _surucu?.Aninda(AnimasyonAdi.Bekleme);
+            HalkaGoster(false, Color.clear);
+            Id = 0;
+            Sablon = null;
+            gameObject.SetActive(false);
+        }
+
+        public void Goster(bool acik)
+        {
+            if (gameObject.activeSelf != acik) gameObject.SetActive(acik);
+        }
+
+        /// <summary>Yuvayı (dizilim konumu ve yönü) atar; anında oraya ışınlamaz.</summary>
+        public void YuvaAta(Vector3 konum, float yonDerece)
+        {
+            _yuva = konum;
+            _yuvaYonu = Quaternion.Euler(0f, yonDerece, 0f);
+        }
+
+        public void Isinla(Vector3 konum)
+        {
+            _hareket = false;
+            transform.SetPositionAndRotation(konum, _yuvaYonu);
+        }
+
+        public void YuvayaIsinla() => Isinla(_yuva);
+
+        /// <summary>1x saniyede hedefe yumuşak yürür (oynatma hızıyla ölçeklenir).</summary>
+        public void Git(Vector3 hedef, float sure)
+        {
+            _hBas = transform.position;
+            _hHedef = hedef;
+            _ht = 0f;
+            _hSure = Mathf.Max(0.01f, sure);
+            _hareket = true;
+        }
+
+        public void YuvayaDon(float sure) => Git(_yuva, sure);
+
+        /// <summary>Hedefin önüne (yakın dövüş): aradaki doğrunun üzerinde hedefe pay kadar uzakta durur.</summary>
+        public Vector3 Onune(BirimGorunumu hedef, float pay)
+        {
+            if (hedef == null) return _yuva;
+            Vector3 a = transform.position, b = hedef.transform.position;
+            Vector3 d = a - b;
+            d.y = 0f;
+            float m = d.magnitude;
+            if (m < 0.01f) return a;
+            return b + d / m * Mathf.Min(pay, m);
+        }
+
+        /// <summary>Standart animasyon: klip varsa sürücü, yoksa yer tutucu (altında bekleme klibi sürer).</summary>
+        public void Animasyon(AnimasyonAdi ad)
+        {
+            _anim = ad;
+            var z = Zaman(ad);
+            _animKalan = AnimasyonAdlari.Dongulu(ad) || AnimasyonAdlari.SondaKalir(ad) ? 0f : z.Sure;
+            if (_surucu != null && _surucu.Var(ad))
+            {
+                _yerTutucu?.Sustur();
+                _surucu.Oynat(ad, _hiz);
+                return;
+            }
+            // klip yok: altta bekleme klibi (varsa) sürer, yer tutucu üstüne eklenir
+            if (_surucu != null && _surucu.Var(AnimasyonAdi.Bekleme)) _surucu.Oynat(AnimasyonAdi.Bekleme, _hiz);
+            _yerTutucu?.Oynat(ad, z.Sure, z.VurusAni);
+        }
+
+        /// <summary>Atlama: geçişsiz son poz (ölümde devrik, değilse bekleme), yuvada.</summary>
+        public void Aninda(AnimasyonAdi ad)
+        {
+            _anim = AnimasyonAdlari.SondaKalir(ad) ? ad : AnimasyonAdi.Bekleme;
+            _animKalan = 0f;
+            _hareket = false;
+            if (_surucu != null && _surucu.Var(_anim)) { _yerTutucu?.Sustur(); _surucu.Aninda(_anim); }
+            else
+            {
+                if (_surucu != null && _surucu.Var(AnimasyonAdi.Bekleme)) _surucu.Aninda(AnimasyonAdi.Bekleme);
+                _yerTutucu?.Aninda(_anim);
+            }
+        }
+
+        public AnimasyonZamani Zaman(AnimasyonAdi ad) => _zamanlar != null ? _zamanlar[(int)ad] : YerTutucuSureleri.Al(ad);
+
+        public void HalkaGoster(bool acik, Color renk)
+        {
+            if (_halka == null) return;
+            if (_halkaAcik == acik && (!acik || _halkaRengi == renk)) return;
+            _halkaAcik = acik;
+            _halkaRengi = renk;
+            _halka.enabled = acik;
+            if (!acik) return;
+            SavasMalzemeleri.BlokRengi(_blok, renk);
+            _halka.SetPropertyBlock(_blok);
+        }
+
+        void Update()
+        {
+            float dt = Time.deltaTime * _hiz;
+            if (_hareket)
+            {
+                _ht += dt / _hSure;
+                float t = _ht >= 1f ? 1f : Egri.Degerlendir(_ht);
+                transform.position = Vector3.LerpUnclamped(_hBas, _hHedef, t);
+                if (_ht >= 1f)
+                {
+                    _hareket = false;
+                    if (_anim == AnimasyonAdi.Giris) Animasyon(AnimasyonAdi.Bekleme); // giriş yürüyüşü yuvada biter
+                }
+            }
+            if (_animKalan > 0f)
+            {
+                _animKalan -= dt;
+                if (_animKalan <= 0f) Animasyon(AnimasyonAdi.Bekleme);
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (_malzemeler == null) return;
+            for (int i = 0; i < _malzemeler.Count; i++) if (_malzemeler[i] != null) Destroy(_malzemeler[i]);
+            _malzemeler.Clear();
+        }
+    }
+}

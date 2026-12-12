@@ -1,0 +1,216 @@
+// Bir GorunumCozumu'ndan sahne birimi kurar (YALNIZ yüklemede; havuzu doldurmak için). Model önceliği:
+//   KarakterTanimi.Prefab → ModelAdresi (.glb, glTFast, Legacy klipler) → YerTutucuSekli (ilkel gövde) ; tanım yoksa ilkel insansı.
+// Sonra: boyu tanımın yüksekliğine ölçekler, ayakları zemine oturtur, (renkOrani > 0) yer tutucu boyasını uygular, kemikleri ve
+// efekt bağlantı noktalarını bulur, seçim halkası + can çubuğu çapası ekler, animasyon sürücüsünü kurar.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Korant.Savas
+{
+    public static class ModelKurucu
+    {
+        static readonly string[] OmurgaAdlari = { "Spine2", "Spine1", "Chest", "Spine" };
+
+        public static IEnumerator Kur(GorunumCozumu c, Transform ebeveyn, SavasAyarlari ayar, GlbOnbellegi glb, BirimGorunumu[] sonuc)
+        {
+            var t = c.Tanim;
+            var kok = new GameObject("Birim:" + c.Anahtar);
+            kok.transform.SetParent(ebeveyn, false);
+            var bg = kok.AddComponent<BirimGorunumu>();
+            var pivot = new GameObject("Pivot").transform;
+            pivot.SetParent(kok.transform, false);
+            var model = new GameObject("Model").transform;
+            model.SetParent(pivot, false);
+            model.localRotation = Quaternion.Euler(0f, t != null ? t.YonDuzeltme : 0f, 0f);
+
+            var malzemeler = new List<Material>();
+            var govdeSablon = SavasMalzemeleri.GovdeSablonu(ayar);
+            bool modelVar = false, ilkel = false;
+            IlkelYaratikKurucu.Sonuc ilkelSonuc = default;
+            Animator animator = null;
+            Animation legacy = null;
+
+            if (t != null && t.Prefab != null)
+            {
+                var o = UnityEngine.Object.Instantiate(t.Prefab, model, false);
+                o.name = t.Prefab.name;
+                modelVar = true;
+            }
+            else if (t != null && !string.IsNullOrEmpty(t.ModelAdresi) && glb != null)
+            {
+                yield return glb.Yukle(t.ModelAdresi);
+                var b = new bool[1];
+                if (glb.Yuklu(t.ModelAdresi)) yield return glb.Ornekle(t.ModelAdresi, model, b);
+                modelVar = b[0];
+                if (!modelVar) Debug.LogWarning("[Savas] " + c.Anahtar + ": model yüklenemedi (" + (glb.Hata(t.ModelAdresi) ?? t.ModelAdresi) + "), ilkel gövde kullanılıyor");
+            }
+            if (!modelVar)
+            {
+                var govde = SavasMalzemeleri.Boyali(govdeSablon, c.Renk, malzemeler);
+                var vurgu = SavasMalzemeleri.Boyali(govdeSablon, c.IkincilRenk, malzemeler);
+                ilkelSonuc = IlkelYaratikKurucu.Kur(t != null ? t.YerTutucuSekli : YerTutucuSekli.Insansi, model, govde, vurgu);
+                ilkel = true;
+            }
+            else
+            {
+                animator = model.GetComponentInChildren<Animator>(true);
+                legacy = model.GetComponentInChildren<Animation>(true);
+                if (t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
+            }
+
+            // ---- ölçü: boy → tanım yüksekliği × çözüm ölçeği; ayaklar zemine ----
+            float hedefBoy = t != null && t.Yukseklik > 0f ? t.Yukseklik : (ilkel ? ilkelSonuc.Boy : 1.8f);
+            var sinir = Sinir(model, out bool sinirVar);
+            float hamBoy = sinirVar && sinir.size.y > 0.01f ? sinir.size.y : (ilkel ? ilkelSonuc.Boy : 1.8f);
+            float olcek = hedefBoy / hamBoy * (c.Olcek > 0f ? c.Olcek : 1f);
+            model.localScale = model.localScale * olcek;
+            sinir = Sinir(model, out sinirVar);
+            if (sinirVar) model.position += Vector3.up * (kok.transform.position.y - sinir.min.y);
+            float boy = sinirVar ? sinir.size.y : hedefBoy * (c.Olcek > 0f ? c.Olcek : 1f);
+
+            // ---- kemikler ----
+            Transform omurga = null, sagKol = null, solKol = null, bas = null, sagEl = null, solEl = null;
+            if (animator != null && animator.isHuman)
+            {
+                omurga = animator.GetBoneTransform(HumanBodyBones.Chest);
+                if (omurga == null) omurga = animator.GetBoneTransform(HumanBodyBones.Spine);
+                sagKol = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                solKol = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+                bas = animator.GetBoneTransform(HumanBodyBones.Head);
+                sagEl = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                solEl = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+            }
+            if (!ilkel)
+            {
+                for (int i = 0; omurga == null && i < OmurgaAdlari.Length; i++) omurga = SonekleBul(model, OmurgaAdlari[i]);
+                if (sagKol == null) sagKol = SonekleBul(model, "RightArm");
+                if (solKol == null) solKol = SonekleBul(model, "LeftArm");
+                if (bas == null) bas = SonekleBul(model, "Head");
+                if (sagEl == null) sagEl = SonekleBul(model, "RightHand");
+                if (solEl == null) solEl = SonekleBul(model, "LeftHand");
+            }
+            else
+            {
+                sagKol = ilkelSonuc.SagKol;
+                solKol = ilkelSonuc.SolKol;
+                sagEl = sagKol != null ? sagKol.Find("El") : null;
+                solEl = solKol != null ? solKol.Find("El") : null;
+            }
+
+            // ---- bağlantı noktaları ----
+            var noktalar = new Transform[BaglantiNoktalari.Sayi];
+            var tanimlar = t != null && t.BaglantiNoktalari != null && t.BaglantiNoktalari.Length > 0 ? t.BaglantiNoktalari : BaglantiNoktasiTanimi.Varsayilan();
+            for (int i = 0; i < tanimlar.Length; i++)
+            {
+                var nt = tanimlar[i];
+                if (nt == null) continue;
+                Transform kemik = null;
+                if (animator != null && animator.isHuman && nt.InsansiKemik != HumanBodyBones.LastBone) kemik = animator.GetBoneTransform(nt.InsansiKemik);
+                if (kemik == null && !string.IsNullOrEmpty(nt.KemikAdi))
+                {
+                    if (nt.KemikAdi == "RightHand") kemik = sagEl;
+                    else if (nt.KemikAdi == "LeftHand") kemik = solEl;
+                    else if (!ilkel) kemik = SonekleBul(model, nt.KemikAdi);
+                }
+                var n = new GameObject("Nokta_" + nt.Nokta).transform;
+                if (kemik != null) { n.SetParent(kemik, false); n.localPosition = Vector3.zero; }
+                else
+                {
+                    n.SetParent(pivot, false);
+                    var o = nt.Ofset * (boy / 1.8f);
+                    n.localPosition = new Vector3(o.x, nt.YukseklikOrani * boy + o.y, o.z);
+                }
+                noktalar[(int)nt.Nokta] = n;
+            }
+            for (int i = 0; i < noktalar.Length; i++)
+                if (noktalar[i] == null)
+                {
+                    var n = new GameObject("Nokta_" + (BaglantiNoktasi)i).transform;
+                    n.SetParent(pivot, false);
+                    n.localPosition = new Vector3(0f, (BaglantiNoktasi)i == BaglantiNoktasi.Ayak ? 0f : boy * 0.6f, 0f);
+                    noktalar[i] = n;
+                }
+
+            // ---- halka ve can çubuğu çapası ----
+            var halkaGo = new GameObject("SecimHalkasi");
+            halkaGo.transform.SetParent(kok.transform, false);
+            halkaGo.transform.localPosition = new Vector3(0f, 0.03f, 0f);
+            float yaricap = (t != null ? t.HalkaYaricapi : 0.6f) * Mathf.Max(0.5f, boy / 1.8f);
+            halkaGo.transform.localScale = new Vector3(yaricap, 1f, yaricap);
+            halkaGo.AddComponent<MeshFilter>().sharedMesh = HalkaAgi.Al();
+            var halka = halkaGo.AddComponent<MeshRenderer>();
+            halka.sharedMaterial = SavasMalzemeleri.HalkaSablonu(ayar);
+            halka.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            halka.receiveShadows = false;
+
+            var can = new GameObject("CanCubuguCapasi").transform;
+            can.SetParent(kok.transform, false);
+            can.localPosition = new Vector3(0f, boy + 0.3f, 0f);
+
+            // ---- animasyon ----
+            var set = t != null ? t.AnimasyonSeti : null;
+            float gecis = ayar != null ? ayar.GecisSuresi : 0.12f;
+            IAnimasyonSurucusu surucu = null;
+            if (animator != null)
+                surucu = new AnimatorSurucusu(animator, t.AnimatorKontrolcusu != null ? t.AnimatorKontrolcusu : ayar != null ? ayar.TemelAnimator : null, set, gecis);
+            else if (legacy != null)
+                surucu = new GomuluKlipSurucusu(legacy, set, gecis);
+            var yt = kok.AddComponent<YerTutucuAnimasyon>();
+            yt.Kur(pivot, omurga, sagKol, solKol, bas, boy, surucu);
+
+            bg.Kur(c, c.HavuzAnahtari, pivot, model, can, noktalar, halka, surucu, yt, set != null ? set.Zamanlar() : null, malzemeler, boy);
+            bg.Animasyon(AnimasyonAdi.Bekleme);
+            kok.SetActive(false);
+            sonuc[0] = bg;
+        }
+
+        /// <summary>Yer tutucu boyama: her malzeme şablonun boyalı örneğiyle değişir (0. malzeme ana renk, ötekiler ikincil).</summary>
+        static void Boya(Transform model, Material sablon, GorunumCozumu c, float oran, List<Material> olusanlar)
+        {
+            var rler = model.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < rler.Length; i++)
+            {
+                var asil = rler[i].sharedMaterials;
+                var yeni = new Material[asil.Length];
+                for (int j = 0; j < asil.Length; j++)
+                {
+                    var hedef = j == 0 ? c.Renk : c.IkincilRenk;
+                    var renk = Color.Lerp(SavasMalzemeleri.RenkOku(asil[j]), hedef, oran);
+                    yeni[j] = SavasMalzemeleri.Boyali(sablon, renk, olusanlar);
+                }
+                rler[i].sharedMaterials = yeni;
+            }
+        }
+
+        static Bounds Sinir(Transform kok, out bool var)
+        {
+            var rler = kok.GetComponentsInChildren<Renderer>(true);
+            var b = new Bounds(kok.position, Vector3.zero);
+            var = false;
+            for (int i = 0; i < rler.Length; i++)
+            {
+                if (rler[i] is ParticleSystemRenderer) continue;
+                if (!var) { b = rler[i].bounds; var = true; }
+                else b.Encapsulate(rler[i].bounds);
+            }
+            return b;
+        }
+
+        /// <summary>Adı tam bu olan ya da ":ad" ile biten ilk dönüşüm (Mixamo "mixamorig:RightHand").</summary>
+        public static Transform SonekleBul(Transform kok, string ad)
+        {
+            if (kok == null || string.IsNullOrEmpty(ad)) return null;
+            string n = kok.name;
+            if (n == ad || (n.Length > ad.Length && n.EndsWith(ad, StringComparison.Ordinal) && (n[n.Length - ad.Length - 1] == ':' || n[n.Length - ad.Length - 1] == '_')))
+                return kok;
+            for (int i = 0; i < kok.childCount; i++)
+            {
+                var b = SonekleBul(kok.GetChild(i), ad);
+                if (b != null) return b;
+            }
+            return null;
+        }
+    }
+}

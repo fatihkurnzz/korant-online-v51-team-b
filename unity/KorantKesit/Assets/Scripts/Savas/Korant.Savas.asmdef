@@ -1,0 +1,20 @@
+{
+    "name": "Korant.Savas",
+    "rootNamespace": "Korant.Savas",
+    "references": [
+        "Korant.Savas.Saf",
+        "Korant.Motor",
+        "Korant.Arayuz",
+        "Korant.Arayuz.Saf",
+        "glTFast"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

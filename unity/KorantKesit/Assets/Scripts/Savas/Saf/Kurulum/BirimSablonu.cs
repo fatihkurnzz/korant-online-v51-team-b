@@ -1,0 +1,37 @@
+namespace Korant.Savas
+{
+    /// <summary>Kurulumdaki (setup) bir birim şablonu: görsel seçim ve önceden yükleme için. Kimlik, motorun addUnit sırasından.</summary>
+    public sealed class BirimSablonu
+    {
+        public int Id { get; internal set; }
+        /// <summary>'A' parti, 'B' dalga, 'N' anıt.</summary>
+        public char Taraf { get; internal set; }
+        /// <summary>-1: parti; 0..: dalga.</summary>
+        public int Dalga { get; internal set; }
+        public int Yuva { get; internal set; }
+        public string Ad { get; internal set; }
+        /// <summary>Kahraman sınıfı (cls); yaratıkta null.</summary>
+        public string Sinif { get; internal set; }
+        /// <summary>Yaratık kimliği (mob); kahramanda null.</summary>
+        public string Mob { get; internal set; }
+        /// <summary>Şablon anahtarı (key; anıtta 'anit').</summary>
+        public string Anahtar { get; internal set; }
+        /// <summary>Uzmanlık yolu (specPath).</summary>
+        public string Yol { get; internal set; }
+        public string SilahTuru { get; internal set; }
+        /// <summary>Kahramanın hizbi (faction: ocak / sancak); görünüm renkleri için. Yoksa null.</summary>
+        public string Hizip { get; internal set; }
+        /// <summary>Seviye (lvl); HUD için. Yoksa 0.</summary>
+        public int Seviye { get; internal set; }
+        public bool Boss { get; internal set; }
+        public bool Kaptan { get; internal set; }
+        public double CanMax { get; internal set; }
+        public double MpMax { get; internal set; }
+        /// <summary>skills[0]: temel saldırı.</summary>
+        public string IlkBeceri { get; internal set; }
+        public bool YapayZeka { get; internal set; }
+        public string YoldasId { get; internal set; }
+
+        public bool Kahraman => Sinif != null;
+    }
+}

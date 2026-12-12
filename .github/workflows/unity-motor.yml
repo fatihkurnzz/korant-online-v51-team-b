@@ -57,6 +57,8 @@ jobs:
         run: dotnet run --project unity/tools/MotorTest -c Release
       - name: ArayuzTest (arayüz çekirdeği saf mantık testleri)
         run: dotnet test unity/tools/ArayuzTest -c Release
+      - name: SavasTest (olay ayrıştırma ve oynatma çizelgesi, Node akışlarıyla)
+        run: dotnet run --project unity/tools/SavasTest -c Release
 
   lisans:
     runs-on: ubuntu-latest

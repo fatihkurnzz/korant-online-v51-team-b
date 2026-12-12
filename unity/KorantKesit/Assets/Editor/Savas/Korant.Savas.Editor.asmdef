@@ -1,0 +1,19 @@
+{
+    "name": "Korant.Savas.Editor",
+    "rootNamespace": "Korant.Savas.Araclar",
+    "references": [
+        "Korant.Savas",
+        "Korant.Savas.Saf"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

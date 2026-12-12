@@ -1,0 +1,127 @@
+// battle.js birim kimliklerini (sınıf/hizip, yaratık kimliği, özel birimler) KarakterTanimi'na eşler. Anahtarların tam listesi
+// unity/tools/karakter_kimlikleri.mjs → Assets/_Korant/Savas/karakter_kimlikleri.json. Çözüm sırası:
+//   kahraman: "sinif:<cls>:<faction>" → "sinif:<cls>" → varsayilanKahraman
+//   yaratık : "mob:<id>" → (boss ise varsayilanBoss) → varsayilanCanavar
+//   anıt    : "ozel:anit" → varsayilanOzel
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Korant.Savas
+{
+    [CreateAssetMenu(menuName = "Korant/Savaş/Sınıf Görsel Haritası", fileName = "SinifGorselHaritasi")]
+    public sealed class SinifGorselHaritasi : ScriptableObject
+    {
+        [Serializable]
+        public sealed class Kayit
+        {
+            [SerializeField] private string anahtar;
+            [SerializeField] private KarakterTanimi tanim;
+            [Tooltip("Açıksa renk/ikincilRenk tanımdakinin yerine geçer (aynı yer tutucu modeli farklı boyamak için).")]
+            [SerializeField] private bool renkUstune;
+            [SerializeField] private Color renk = Color.white;
+            [SerializeField] private Color ikincilRenk = Color.gray;
+            [SerializeField] private float olcekCarpani = 1f;
+
+            public Kayit() { }
+
+            public Kayit(string anahtar, KarakterTanimi tanim, bool renkUstune, Color renk, Color ikincilRenk, float olcekCarpani)
+            {
+                this.anahtar = anahtar;
+                this.tanim = tanim;
+                this.renkUstune = renkUstune;
+                this.renk = renk;
+                this.ikincilRenk = ikincilRenk;
+                this.olcekCarpani = olcekCarpani;
+            }
+
+            public string Anahtar => anahtar;
+            public KarakterTanimi Tanim => tanim;
+            public bool RenkUstune => renkUstune;
+            public Color Renk => renk;
+            public Color IkincilRenk => ikincilRenk;
+            public float OlcekCarpani => olcekCarpani > 0f ? olcekCarpani : 1f;
+        }
+
+        public const string OnekSinif = "sinif:";
+        public const string OnekMob = "mob:";
+        public const string Anit = "ozel:anit";
+
+        [SerializeField] private Kayit[] kayitlar = Array.Empty<Kayit>();
+        [SerializeField] private KarakterTanimi varsayilanKahraman;
+        [SerializeField] private KarakterTanimi varsayilanCanavar;
+        [SerializeField] private KarakterTanimi varsayilanBoss;
+        [SerializeField] private KarakterTanimi varsayilanOzel;
+
+        Dictionary<string, Kayit> _dizin;
+
+        public IReadOnlyList<Kayit> Kayitlar => kayitlar;
+
+        public bool Bul(string anahtar, out Kayit kayit)
+        {
+            if (_dizin == null) DiziniKur();
+            kayit = null;
+            return anahtar != null && _dizin.TryGetValue(anahtar, out kayit) && kayit.Tanim != null;
+        }
+
+        /// <summary>Şablonun görünümü. Hiçbir şey bulunamazsa Tanim null (çağıran ilkel yedek kurar ve uyarır).</summary>
+        public GorunumCozumu Coz(BirimSablonu s)
+        {
+            if (s == null) return Sonuc("varsayilan:canavar", null, varsayilanCanavar);
+            Kayit k;
+            if (s.Taraf == 'N' || s.Anahtar == "anit")
+                return Bul(Anit, out k) ? Sonuc(Anit, k, null) : Sonuc("varsayilan:ozel", null, varsayilanOzel);
+            if (s.Kahraman)
+            {
+                string a1 = s.Hizip != null ? OnekSinif + s.Sinif + ":" + s.Hizip : null;
+                if (a1 != null && Bul(a1, out k)) return Sonuc(a1, k, null);
+                string a2 = OnekSinif + s.Sinif;
+                if (Bul(a2, out k)) return Sonuc(a2, k, null);
+                return Sonuc("varsayilan:kahraman", null, varsayilanKahraman);
+            }
+            if (s.Mob != null)
+            {
+                string a = OnekMob + s.Mob;
+                if (Bul(a, out k)) return Sonuc(a, k, null);
+            }
+            if (s.Boss && varsayilanBoss != null) return Sonuc("varsayilan:boss", null, varsayilanBoss);
+            return Sonuc("varsayilan:canavar", null, varsayilanCanavar);
+        }
+
+        static GorunumCozumu Sonuc(string anahtar, Kayit k, KarakterTanimi varsayilan)
+        {
+            var t = k != null ? k.Tanim : varsayilan;
+            if (t == null) return new GorunumCozumu(anahtar, null, Color.white, Color.gray, 1f);
+            bool ustune = k != null && k.RenkUstune;
+            return new GorunumCozumu(anahtar, t, ustune ? k.Renk : t.Renk, ustune ? k.IkincilRenk : t.IkincilRenk, t.Olcek * (k != null ? k.OlcekCarpani : 1f));
+        }
+
+        void DiziniKur()
+        {
+            _dizin = new Dictionary<string, Kayit>(StringComparer.Ordinal);
+            if (kayitlar == null) return;
+            for (int i = 0; i < kayitlar.Length; i++)
+            {
+                var k = kayitlar[i];
+                if (k == null || string.IsNullOrEmpty(k.Anahtar)) continue;
+                if (_dizin.ContainsKey(k.Anahtar)) Debug.LogWarning("[SinifGorselHaritasi] aynı anahtar iki kez: " + k.Anahtar, this);
+                _dizin[k.Anahtar] = k;
+            }
+        }
+
+        void OnValidate() => _dizin = null;
+
+        void OnEnable() => _dizin = null;
+
+        /// <summary>Editör üreticisi için.</summary>
+        public void Ayarla(Kayit[] yeniKayitlar, KarakterTanimi kahraman, KarakterTanimi canavar, KarakterTanimi boss, KarakterTanimi ozel)
+        {
+            kayitlar = yeniKayitlar ?? Array.Empty<Kayit>();
+            varsayilanKahraman = kahraman;
+            varsayilanCanavar = canavar;
+            varsayilanBoss = boss;
+            varsayilanOzel = ozel;
+            _dizin = null;
+        }
+    }
+}

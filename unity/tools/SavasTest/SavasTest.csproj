@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Korant.Savas saf çekirdeği (UnityEngine'siz) + motor işçisi testi. Kullanım (depo kökünden):
+       dotnet run (proje: unity/tools/SavasTest, yapılandırma Release; Node 18+ PATH içinde olmalı) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Unity 6 ile aynı dil düzeyi -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Saf çekirdek (Korant.Savas.Saf: noEngineReferences) -->
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Saf/**/*.cs" Link="Saf/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Motor işçisi ve seçim kayıtları: UnityEngine kullanmayan Korant.Savas dosyaları -->
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Yonetim/MotorIscisi.cs;../../KorantKesit/Assets/Scripts/Savas/Yonetim/AdimPaketi.cs;../../KorantKesit/Assets/Scripts/Savas/Kancalar/OyuncuSecimi.cs;../../KorantKesit/Assets/Scripts/Savas/Kancalar/BeceriSecimIstegi.cs" Link="Savas/%(Filename)%(Extension)" />
+    <Compile Include="../../KorantKesit/Assets/Scripts/Motor/*.cs" Link="Motor/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Jint" Version="4.18.2" />
+  </ItemGroup>
+</Project>
