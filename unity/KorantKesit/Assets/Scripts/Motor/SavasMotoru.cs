@@ -9,8 +9,6 @@ using Jint;
 using Jint.Native;
 using Jint.Native.Object;
 using Jint.Runtime;
-using Jint.Runtime.Descriptors;
-using Jint.Runtime.Interop;
 
 namespace Korant.Motor
 {
@@ -109,23 +107,7 @@ globalThis.KorantKopru = K;
         {
             if (moduller == null) throw new ArgumentNullException(nameof(moduller));
             if (kurulumJson == null) throw new ArgumentNullException(nameof(kurulumJson));
-            var kaynak = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var kv in moduller) kaynak[kv.Key.Replace('\\', '/').TrimStart('.', '/')] = kv.Value;
-            kaynak[KopruAnahtari] = KopruKaynagi;
-
-            var motor = new Engine(o =>
-            {
-                o.Strict();
-                o.EnableModules(new SozlukModulYukleyici(kaynak));
-                o.DisableStringCompilation();          // eval / new Function yok
-                o.TimeZone = TimeZoneInfo.Utc;          // belirlenimcilik (motor saat kullanmaz; content.js yalnız Date.UTC)
-                o.Culture = CultureInfo.InvariantCulture;
-                // Sınır YOK: uzun savaşlar (ve akıllı otonun kopya denemeleri) çok sayıda deyim çalıştırır; deyim/süre/özyineleme
-                // sınırı geçerli bir savaşı yarıda kesebilir. Varsayılanlar zaten sınırsızdır; açıkça yazıyoruz.
-                o.Constraints.MaxRecursionDepth = -1;
-                o.Constraints.MaxExecutionStackCount = -1;
-            });
-            V8Uyumu(motor);
+            var motor = MotorKurulumu.Olustur(moduller, new Dictionary<string, string> { [KopruAnahtari] = KopruKaynagi });
             motor.Modules.Import("./" + KopruAnahtari);
             var k = motor.GetValue("KorantKopru").AsObject();
             var m = new SavasMotoru(motor, k);
@@ -144,16 +126,6 @@ globalThis.KorantKopru = K;
             for (var i = 0; i < l.Count; i++) s[i] = (string)l[i];
             return s;
         }
-
-        // Jint ile V8'in ayrıştığı yerleşikler: Math.exp/log son bitte (bkz. V8Matematik). Diğerleri (Math.imul, round, sayı→metin,
-        // kararlı sort) sınandı ve V8 ile aynı.
-        static void V8Uyumu(Engine motor)
-        {
-            var math = motor.GetValue("Math").AsObject();
-            math.DefineOwnProperty("exp", new PropertyDescriptor(new ClrFunction(motor, "exp", (t, a) => JsNumber.Create(V8Matematik.Exp(Arg(a))), 1, PropertyFlag.Configurable), true, false, true));
-            math.DefineOwnProperty("log", new PropertyDescriptor(new ClrFunction(motor, "log", (t, a) => JsNumber.Create(V8Matematik.Log(Arg(a))), 1, PropertyFlag.Configurable), true, false, true));
-        }
-        static double Arg(JsValue[] a) => a.Length > 0 ? TypeConverter.ToNumber(a[0]) : double.NaN;
 
         JsValue Cagir(string ad, params JsValue[] arg) => _motor.Invoke(_k.Get(ad), _k, arg);
 

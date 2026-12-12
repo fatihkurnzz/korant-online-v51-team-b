@@ -1,0 +1,104 @@
+# Unity köprüsü (Korant.Motor) denetimi: oyun-son/shared kuralları ile Unity'deki Jint kopyası aynı mı, Jint sonuçları Node ile
+# bit bit aynı mı? Ayrıntı: unity/GECIS_REHBERI.md, unity/tools/MotorTest/Program.cs.
+#  motor   : js_esitle.mjs kopyası güncel mi (git diff + izlenmeyen dosya) → MotorTest (Node kaydı vs Jint, net8)
+#  lisans  : UNITY_LICENSE gizlisi tanımlı mı? (gizliler iş düzeyindeki `if` içinde okunamaz; çıktıya çevrilir)
+#  android : yalnız lisans varsa GameCI ile Android derlemesi (Assets/Editor/CiDerleme.cs)
+name: unity-motor
+
+on:
+  push:
+    paths:
+      - 'unity/**'
+      - 'oyun-son/shared/**'
+      - '.github/workflows/unity-motor.yml'
+  pull_request:
+    paths:
+      - 'unity/**'
+      - 'oyun-son/shared/**'
+      - '.github/workflows/unity-motor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-motor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: shared kapanışını StreamingAssets'e eşitle
+        run: node unity/tools/js_esitle.mjs
+
+      - name: StreamingAssets kopyası güncel mi
+        run: |
+          git diff --exit-code --stat -- unity/KorantKesit/Assets/StreamingAssets/js
+          yeni="$(git status --porcelain --untracked-files=all -- unity/KorantKesit/Assets/StreamingAssets/js)"
+          if [ -n "$yeni" ]; then
+            echo "$yeni"
+            echo "::error::StreamingAssets/js güncel değil: 'node unity/tools/js_esitle.mjs' çalıştırıp sonucu işleyin."
+            exit 1
+          fi
+
+      - name: MotorTest (Node vs Jint, bit bit)
+        run: dotnet run --project unity/tools/MotorTest -c Release
+
+  lisans:
+    runs-on: ubuntu-latest
+    outputs:
+      var: ${{ steps.bak.outputs.var }}
+    steps:
+      - id: bak
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ]; then echo "var=true" >> "$GITHUB_OUTPUT"; else echo "var=false" >> "$GITHUB_OUTPUT"; echo "UNITY_LICENSE tanımlı değil: Android derlemesi atlanacak."; fi
+
+  android:
+    needs: [motor, lisans]
+    if: needs.lisans.outputs.var == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: unity/KorantKesit/Library
+          key: Library-Android-${{ hashFiles('unity/KorantKesit/Packages/manifest.json', 'unity/KorantKesit/ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: Library-Android-
+
+      - name: yer aç (Unity Android imajı büyük; GameCI imajı kendi Android SDK'sını taşır)
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity/KorantKesit
+          targetPlatform: Android
+          buildMethod: Korant.SahneEditor.CiDerleme.Android
+          buildName: KorantKesit
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KorantKesit-Android
+          path: build/Android
+          if-no-files-found: error

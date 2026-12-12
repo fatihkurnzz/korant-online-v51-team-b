@@ -3,6 +3,9 @@
 //  1) ornek_kayit.json adım adım (Baslat/Ilerle): her adımın events JSON'u, pending, over ve birim anlık görüntüsü AYNI olmalı.
 //  2) OtoSecim ile tam savaşlar: node unity/tools/oto_oyna.mjs çıktısıyla (hamleler, her adımın olayları, özet) AYNI olmalı.
 //  3) V8 Math.exp/log aktarımı: Node'un ürettiği değerlerle bit bit.
+//  5) DunyaMotoru: node unity/tools/dunya_kayit.mjs eylem dizisi (world.js dispatch + account.js charOp) her adımda zarf ve
+//     depo JSON'u bayt bayt; calc.js hesapları; depo kaydet/yükle ile ortadan devam.
+//  6) V8/ICU uyum eşdeğerleri (toLocale*/localeCompare/structuredClone, karşılaştırıcılı sort): unity/tools/uyum_sina.js Node vs Jint.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -35,6 +38,8 @@ static class Program
         OtoSina(moduller, "1,2,3,4,5,6,7,8,9", "duello"); // bire bir Meydan: meydan-denge.js (Math.exp/log), son karşılık, akıllı oto
         SiralamaSina(moduller, kurulum);
         IsParcacigiSina(moduller, kurulum);
+        DunyaSina(moduller);
+        YerelAyarSina();
 
         Console.WriteLine(Hata == 0 ? "\nSONUÇ: GEÇTİ (hepsi bit bit aynı)" : $"\nSONUÇ: KALDI ({Hata} hata)");
         return Hata == 0 ? 0 : 1;
@@ -262,6 +267,172 @@ process.stdout.write(xs.map(x=>[h(x),h(Math.exp(x)),h(Math.log(x))].join(' ')).j
             i++;
         }
         Console.WriteLine($"  {i} adım: {(Hata == hataOnce ? "AYNI" : "FARKLI")}");
+    }
+
+    // ---------- 6) dünya ----------
+    static DunyaOrtami OrtamOku(JsonElement o) => new DunyaOrtami
+    {
+        Simdi = o.GetProperty("now").GetInt64(),
+        Tohum = o.GetProperty("tohum").GetUInt32(),
+        Gelistirici = o.GetProperty("dev").GetBoolean(),
+        Botlar = o.GetProperty("bots").GetBoolean(),
+        Kor = o.GetProperty("kor").GetBoolean(),
+        Bekci = o.GetProperty("guard").GetBoolean(),
+        Hesap = o.GetProperty("acct").GetString(),
+    };
+
+    static DunyaSonucu AdimOyna(DunyaMotoru m, JsonElement a)
+    {
+        var o = OrtamOku(a.GetProperty("ortam"));
+        return a.GetProperty("tur").GetString() == "hesap"
+            ? m.HesapIslemi(a.GetProperty("hesap").GetString(), a.GetProperty("tip").GetString(), a.GetProperty("arg").GetString(), o)
+            : m.Gonder(a.GetProperty("oyuncu").GetInt32(), a.GetProperty("arg").GetString(), o);
+    }
+
+    static void DunyaSina(Dictionary<string, string> mod)
+    {
+        Console.WriteLine("\n[5] DunyaMotoru: world.js dispatch / account.js charOp / calc.js vs Node (dunya_kayit.mjs)");
+        var dosya = Path.Combine(Path.GetTempPath(), $"korant_dunya_{Environment.ProcessId}.json");
+        var psi = new ProcessStartInfo("node", $"unity/tools/dunya_kayit.mjs \"{dosya}\"")
+        { WorkingDirectory = Kok, RedirectStandardError = true, UseShellExecute = false, StandardErrorEncoding = Encoding.UTF8 };
+        using (var p = Process.Start(psi))
+        {
+            var err = p.StandardError.ReadToEnd(); p.WaitForExit();
+            foreach (var l in err.Split('\n', StringSplitOptions.RemoveEmptyEntries)) Console.WriteLine("  node: " + l);
+            if (p.ExitCode != 0) { Kaldi("node dunya_kayit.mjs başarısız"); return; }
+        }
+        using var doc = JsonDocument.Parse(File.ReadAllText(dosya));
+        File.Delete(dosya);
+        var adimlar = doc.RootElement.GetProperty("adimlar").EnumerateArray().ToList();
+
+        var sw = Stopwatch.StartNew();
+        var m = DunyaMotoru.Olustur(mod);
+        var ilkMs = sw.Elapsed.TotalMilliseconds;
+        sw.Restart();
+        var m2 = DunyaMotoru.Olustur(mod);
+        var ikinciMs = sw.Elapsed.TotalMilliseconds;
+        Console.WriteLine($"  Olustur: ilk {ilkMs:F0} ms (78 modül ayrıştırma + yükleme), ikinci {ikinciMs:F0} ms");
+
+        int hataOnce = Hata, karsilastirma = 0, basarili = 0, ret = 0;
+        var turler = new SortedSet<string>(StringComparer.Ordinal);
+        var sureler = new List<(string tip, double ms)>();
+        foreach (var a in adimlar)
+        {
+            var ad = $"adım {a.GetProperty("no").GetInt32()} ({a.GetProperty("ad").GetString()})";
+            DunyaSonucu r;
+            sw.Restart();
+            try { r = AdimOyna(m, a); }
+            catch (Exception e) { Kaldi($"{ad}: istisna {e.GetType().Name}: {e.Message}"); continue; }
+            sureler.Add((a.GetProperty("tip").GetString(), sw.Elapsed.TotalMilliseconds));
+            turler.Add(a.GetProperty("tip").GetString());
+            var beklenen = a.GetProperty("cikti").GetString();
+            karsilastirma++;
+            if (r.Json != beklenen) Kaldi($"{ad}: çıktı farklı{Fark(beklenen, r.Json)}");
+            if (r.Tamam) basarili++; else ret++;
+            using (var z = JsonDocument.Parse(beklenen))
+            {
+                var zk = z.RootElement;
+                if (zk.GetProperty("ok").GetBoolean() != r.Tamam) Kaldi($"{ad}: Tamam alanı zarfla uyuşmuyor");
+                else if (!r.Tamam && zk.GetProperty("code").GetString() != r.Kod) Kaldi($"{ad}: Kod alanı zarfla uyuşmuyor");
+                if (r.Tamam && zk.GetProperty("result").GetRawText() != r.SonucJson) Kaldi($"{ad}: SonucJson zarfla uyuşmuyor");
+                if (r.Tamam && zk.TryGetProperty("state", out var st) && st.GetRawText() != r.DurumJson) Kaldi($"{ad}: DurumJson zarfla uyuşmuyor");
+            }
+            var depo = m.DepoJson();
+            karsilastirma++;
+            if (depo != a.GetProperty("depo").GetString()) Kaldi($"{ad}: depo farklı{Fark(a.GetProperty("depo").GetString(), depo)}");
+        }
+        var ozet = Hata == hataOnce ? "hepsi AYNI" : "FARKLI";
+        Console.WriteLine($"  {adimlar.Count} adım ({basarili} başarılı, {ret} kural reddi), {turler.Count} eylem türü; {karsilastirma} bayt bayt karşılaştırma (zarf + depo): {ozet}");
+        Console.WriteLine($"  türler: {string.Join(", ", turler)}");
+        var dis = sureler.Where(x => x.tip.StartsWith("battle.")).Select(x => x.ms).ToList();
+        var digr = sureler.Where(x => !x.tip.StartsWith("battle.")).Select(x => x.ms).ToList();
+        var enUzun = sureler.OrderByDescending(x => x.ms).First();
+        Console.WriteLine($"  süre/dispatch: ort {sureler.Skip(1).Average(x => x.ms):F2} ms (savaş dışı {digr.Skip(1).Average():F2}, battle.* {dis.Average():F2}), en uzun {enUzun.ms:F1} ms ({enUzun.tip}), ilk çağrı {sureler[0].ms:F1} ms");
+
+        // Depo kaydet/yükle: ikinci motor ortadaki adımın deposundan başlar, kalan adımları aynı sonuçla oynamalı
+        hataOnce = Hata;
+        var orta = adimlar.Count / 2;
+        m2.DepoYukle(adimlar[orta - 1].GetProperty("depo").GetString());
+        if (m2.DepoJson() != adimlar[orta - 1].GetProperty("depo").GetString()) Kaldi("DepoYukle → DepoJson gidiş-dönüş farklı");
+        int devam = 0;
+        for (var i = orta; i < adimlar.Count; i++)
+        {
+            var r = AdimOyna(m2, adimlar[i]);
+            if (r.Json != adimlar[i].GetProperty("cikti").GetString() || m2.DepoJson() != adimlar[i].GetProperty("depo").GetString()) { Kaldi($"yükle-devam adım {i}: farklı"); break; }
+            devam++;
+        }
+        var pid = adimlar.First(a => a.GetProperty("tur").GetString() == "gonder").GetProperty("oyuncu").GetInt32();
+        using (var son = JsonDocument.Parse(adimlar[^1].GetProperty("cikti").GetString()))
+            if (m2.OyuncuJson(pid) != son.RootElement.GetProperty("state").GetRawText()) Kaldi("OyuncuJson son durumla farklı");
+        if (m2.OyuncuJson(987654) != null) Kaldi("olmayan oyuncu null dönmedi");
+        Console.WriteLine($"  depo yükle (adım {orta - 1}) + {devam} adım devam, OyuncuJson: {(Hata == hataOnce ? "AYNI" : "FARKLI")}");
+
+        // calc.js görünüm hesapları
+        hataOnce = Hata;
+        var hesaplar = doc.RootElement.GetProperty("hesaplar").EnumerateArray().ToList();
+        var adlar = new SortedSet<string>(StringComparer.Ordinal);
+        sw.Restart();
+        foreach (var h in hesaplar)
+        {
+            var ad = h.GetProperty("ad").GetString(); adlar.Add(ad);
+            var c = m.Hesapla(ad, h.GetProperty("arg").GetString());
+            if (c != h.GetProperty("cikti").GetString()) Kaldi($"calc {ad}{Kisalt(h.GetProperty("arg").GetString())}: node {h.GetProperty("cikti").GetString()} / jint {c}");
+        }
+        var hesapMs = sw.Elapsed.TotalMilliseconds / Math.Max(1, hesaplar.Count);
+        var eksik = m.Hesaplar().Where(x => !adlar.Contains(x)).ToList();
+        try { m.Hesapla("yokBoyle", "[]"); Kaldi("bilinmeyen hesap hata vermedi"); } catch (Jint.Runtime.JavaScriptException) { }
+        Console.WriteLine($"  calc.js: {hesaplar.Count} hesap ({adlar.Count} işlev: {string.Join(", ", adlar)}) {(Hata == hataOnce ? "AYNI" : "FARKLI")}, ort {hesapMs:F2} ms"
+            + (eksik.Count > 0 ? $"; sınanmayan dışa aktarım: {string.Join(", ", eksik)}" : ""));
+    }
+
+    // İlk farklı konumun çevresi
+    static string Fark(string a, string b)
+    {
+        if (a == null || b == null) return $"\n    node {Kisalt(a ?? "null")}\n    jint {Kisalt(b ?? "null")}";
+        var i = 0; while (i < a.Length && i < b.Length && a[i] == b[i]) i++;
+        var s = Math.Max(0, i - 120);
+        string Parca(string x) => x.Substring(s, Math.Min(x.Length - s, 240));
+        return $" (konum {i}, uzunluk {a.Length}/{b.Length})\n    node …{Parca(a)}\n    jint …{Parca(b)}";
+    }
+
+    // ---------- 7) yerel ayar eşdeğerleri ----------
+    static void YerelAyarSina()
+    {
+        Console.WriteLine("\n[6] V8/ICU uyum eşdeğerleri (YerelAyarEsdegeri, V8Siralama) vs Node: uyum_sina.js derlemi");
+        var betik = File.ReadAllText(Path.Combine(Kok, "unity", "tools", "uyum_sina.js"));
+        var psi = new ProcessStartInfo("node", "-")
+        { RedirectStandardInput = true, RedirectStandardOutput = true, UseShellExecute = false, StandardOutputEncoding = Encoding.UTF8, StandardInputEncoding = new UTF8Encoding(false) };
+        // Node'un varsayılan yerel ayarı ortamdan gelir; derlem yalnız açık dil etiketleri kullanır
+        string cikti;
+        using (var p = Process.Start(psi)) { p.StandardInput.Write(betik + "\nprocess.stdout.write(JSON.stringify(uyumDerlemi()));"); p.StandardInput.Close(); cikti = p.StandardOutput.ReadToEnd(); p.WaitForExit(); if (p.ExitCode != 0) { Kaldi("node uyum_sina.js başarısız"); return; } }
+        var e = MotorKurulumu.Olustur(new Dictionary<string, string>(), new Dictionary<string, string>());
+        YerelAyarEsdegeri.Kur(e);
+        V8Siralama.Kur(e);
+        var sw = Stopwatch.StartNew();
+        e.Execute(betik);
+        var jint = e.Evaluate("JSON.stringify(uyumDerlemi())").AsString();
+        var ms = sw.Elapsed.TotalMilliseconds;
+        using var dn = JsonDocument.Parse(cikti);
+        using var dj = JsonDocument.Parse(jint);
+        foreach (var b in dn.RootElement.EnumerateObject())
+        {
+            var n = b.Value.EnumerateArray().Select(x => x.GetString()).ToList();
+            var j = dj.RootElement.GetProperty(b.Name).EnumerateArray().Select(x => x.GetString()).ToList();
+            var bilgi = b.Name.StartsWith("bilgi_");
+            int fark = 0; var ornek = new List<string>();
+            for (var i = 0; i < Math.Max(n.Count, j.Count); i++)
+            {
+                var x = i < n.Count ? n[i] : "<yok>"; var y = i < j.Count ? j[i] : "<yok>";
+                if (x == y) continue;
+                fark++;
+                if (ornek.Count < 6) ornek.Add($"#{i}: node {JsonSerializer.Serialize(x)} / jint {JsonSerializer.Serialize(y)}");
+            }
+            if (bilgi) { Console.WriteLine($"  {b.Name}: {n.Count} öğe, {fark} fark (kapsam dışı, yalnız bilgi){(ornek.Count > 0 ? " örn. " + ornek[0] : "")}"); continue; }
+            Console.WriteLine($"  {b.Name}: {n.Count} öğe, {(fark == 0 ? "AYNI" : fark + " FARK")}");
+            foreach (var o in ornek) Kaldi($"{b.Name} {o}");
+            if (fark > ornek.Count) Kaldi($"{b.Name}: toplam {fark} fark");
+        }
+        Console.WriteLine($"  Jint süresi: {ms:F0} ms");
     }
 
     // ---------- kanonik JSON ----------
