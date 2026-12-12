@@ -23,11 +23,12 @@ import { skillIcon } from './skill-icons.js';
 import { SFX } from './sfx.js';
 import * as KAM from './savas-kamera.js'; // 22 Kas: dinamik savaş kamerası (durum makinesi, sınırlara göre kadraj)
 import { pickBg, setProjector, arkaOnYukle } from './savas-arka.js'; // 22 Kas: boyalı savaş arka planları
-import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre } from './savas-birim2d.js'; // 23 Kas (C3/C5): boyalı 2B savaş birimleri (yalnız çizim)
+import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre, r4Savas, r4Spec, r4Bas } from './savas-birim2d.js';
+import { r4Url, r4Yukle, r4Hazir } from './rev04.js'; // REV04 (K03): yaratık sprite'ları ve VFX katmanları // 23 Kas (C3/C5): boyalı 2B savaş birimleri (yalnız çizim)
 import { heroImg, mobImg, hooks } from './ui-core.js';
 // P28: Ahır yoldaşı hamlelerinin başlık şeridindeki adı (yoldaş kimliği ya da hamle türü → ad; yalnız gösterim)
 const PET_MOVE = { kragmir_ejder: 'Kül Alevi', elentha_sahin: 'Keskin Dalma', shield: 'Koruyucu Siper', strike: 'Keskin Dalma', rally: 'Kükreme', bleed: 'Kanatan Diş', shake: 'Sarsan Hücum' };
-import { mobResim, p26Paket, P26_HAM, paket as b2dPaket, HAZIR as B2D_HAZIR } from './yaratik2d.js';
+import { mobResim, p26Paket, P26_HAM, paket as b2dPaket, HAZIR as B2D_HAZIR, r4Mob } from './yaratik2d.js';
 import { charLookFor } from './gorunus.js';
 let KP = null; import('./karakter-png.js').then(m => { KP = m; }).catch(() => {}); // boyalı yüz portreleri
 // 19 Kas: savaş arayüzü portreleri (sıra şeridi, kahraman çerçevesi) // savaş sesleri: olay türü, silah türü ve elemente göre (kural içermez)
@@ -156,6 +157,35 @@ export function vfx26(tur, c, boy = 1) {
   overlay.appendChild(el);
   setTimeout(() => el.remove(), 700);
 }
+// ---- REV04 (K03): boyalı VFX katmanları (img/r4/vfx.bin, anahtar `vfx:<ad>`) ----
+// vfx26 ile aynı DOM katmanı ve aynı olaylar; paket hazırsa P26 resminin YERİNE oynar (mevcut 3B şerit/parçacık/ışık kalır), değilse
+// false döner ve çağıran eski vfx26'ya düşer. Yalnız sunum: olay sırası, bekleme ve sonuç değişmez.
+// ank: gogus (göğüste ölçek+solma) · sar (figürü saran kubbe) · ayak (zemine oturan, alt kenarı ayakta) · yukari (ayaktan yükselen
+// sütun/şimşek) · halka (ayak hizasında yatık halka). cevir: yatay ayna (vuran düşman tarafındaysa yay/ok yönü).
+const r4a = new THREE.Vector3(), r4b = new THREE.Vector3();
+export function vfxR4(ad, c, { ank = 'gogus', boy = 1, cevir = false } = {}) {
+  const u = r4Url('vfx:' + ad); if (!u || !c?.chestTo) return false;
+  const g = projectTo(c.chestTo(r4a)), gx = g.x, gy = g.y; if (g.behind) return true;
+  const ty = projectTo(c.headTo(r4b)).y, a = projectTo(c.pos), ax = a.x, ay = a.y;
+  const fig = Math.max(40, ay - ty), K = { gogus: 1.15, sar: 1.5, ayak: 1.3, yukari: 1.75, halka: 1.35 }[ank] || 1.15;
+  const px = Math.round(Math.max(96, Math.min(view.h * 0.8, fig * K)) * boy);
+  const x = ank === 'gogus' || ank === 'sar' ? gx : ax;
+  const y = ank === 'gogus' ? gy - px / 2 : ank === 'sar' ? (gy + ty) / 2 - px * 0.52 : ank === 'halka' ? ay - px * 0.56 : ank === 'ayak' ? ay - px * 0.84 : ay - px * 0.95;
+  const el = document.createElement('img');
+  el.className = 'p26vfx r4vfx r4vfx-' + ank + (cevir ? ' r4vfx-c' : ''); el.alt = ''; el.draggable = false; el.src = u;
+  el.style.cssText = `left:${Math.round(x - px / 2)}px;top:${Math.round(y)}px;width:${px}px;height:${px}px`;
+  overlay.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+  return true;
+}
+const R4_SAVUN = new Set(['guard', 'taunt', 'defUp', 'armorUp', 'ward', 'resUp']), R4_KESKI = new Set(['sword', 'axe', 'scythe', 'greatsword', 'spear', 'halberd']);
+/** Durum etkisi → REV04 VFX. İyi: kalkan → kubbe, savunma/himaye → muhafız halkası, diğer güçlendirme → altın ışıltı; kötü: zehir →
+ *  zehir bulutu, donma → buz, yanık → alev, diğerleri → lanet halkası. Paket yoksa false. */
+function vfxR4Durum(s, c) {
+  if (STATUS[s]?.good) return s === 'shield' ? vfxR4('10_arcane_shield_dome', c, { ank: 'sar' }) : R4_SAVUN.has(s) ? vfxR4('guard_ward_ring', c, { ank: 'halka' }) : vfxR4('15_levelup_radiance', c, { ank: 'yukari', boy: 0.8 });
+  return s === 'poison' ? vfxR4('08_poison_cloud', c, { ank: 'ayak' }) : s === 'freeze' ? vfxR4('06_frost_shatter', c) : s === 'burn' ? vfxR4('05_fire_burst', c, { boy: 0.8 }) : vfxR4('12_shadow_curse_ring', c, { ank: 'halka' });
+}
+
 // Vuruşun VFX türü: kritik > ateş/efsun/gölge büyüsü > silah (buz ve yıldırımın kendi şeritleri kalır)
 const vfx26Tur = (crit, el) => crit ? 'kritik' : ['fire', 'arcane', 'dark'].includes(el) ? 'alev' : !el || el === 'phys' ? 'kilic' : '';
 
@@ -213,12 +243,26 @@ export async function savasHazirla(units = [], args = null) {
   { const m = savasMetni(args), ip = ipucu(); pr.innerHTML = m || ip ? `<div class="p33-yuk">${m ? `<b>${m.ad}</b><p>${m.metin}</p>` : ''}${ip ? `<small>${ip}</small>` : ''}</div>` : ''; }
   savasOnYukle();
   const decode = b64 => { if (!b64) return null; const im = new Image(); im.src = 'data:image/webp;base64,' + b64; return im.decode().catch(() => {}); };
+  // REV04 (K03): sahadaki (bütün dalgalar) yaratıkların sprite paketi ve VFX paketi perde altında beklenir (en çok 6 sn); hepsi hazırsa
+  // savaş yeni sprite'larla, biri bile gelmediyse tümüyle eski çizimle kurulur (runBattle r4Savas). Hazırsa eski yaratık paketi indirilmez.
+  const r4ok = await savasR4Hazirla(units);
   const isler = [p26Paket()];
   for (const u of units) {
     const s = b2dOf(u); if (!s) continue;
+    if (r4ok && !s.hero) continue;
     isler.push(b2dPaket(s.ad, s.anahtar).catch(() => null).then(() => (B2D_HAZIR[s.ad]?.[s.anahtar] || !s.yedek) ? null : b2dPaket(s.ad, s.yedek).catch(() => null)).then(() => { const P = B2D_HAZIR[s.ad], d = P?.[s.anahtar] || (s.yedek && P?.[s.yedek]); return u.boss || s.hero ? decode(d?.bekleme) : null; })); // anahtar yoksa (ör. Yashka'nın bekleyen özel çizimi) yedek çizimin paketi istenir
   }
   await Promise.race([Promise.all(isler), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+}
+/** REV04 yaratık sprite paketlerini (ve VFX paketini) indirip sahadaki sprite'ları çözer; savaşın tamamı REV04 ile kurulabilecekse true.
+ *  Paket zaten bellekteyse beklemez. Kapalı/geri alınmış/eksikse false (eski yol). */
+export async function savasR4Hazirla(units = []) {
+  const ids = [...new Set(units.filter(u => u && !u.cls && !u.mon).map(u => r4Mob(u.mob)).filter(Boolean))];
+  if (!ids.length) return false;
+  const coz = url => { if (!url) return null; const im = new Image(); im.src = url; return im.decode().catch(() => {}); };
+  const is = Promise.all([r4Yukle('vfx'), ...ids.map(k => r4Hazir(k).then(coz))]);
+  await Promise.race([is, new Promise(r => setTimeout(r, 6000))]).catch(() => {});
+  return r4Savas(units);
 }
 /** Perdeyi kaldırır (sahne ilk kareleri çizdikten sonra). */
 export function perdeKaldir() {
@@ -290,7 +334,10 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   setShift(0, 0); // 22 Kas: kadraj savas-kamera.js ile
   ensureEnv(env, 'foto:' + pickBg(env, setup.seed, mode, faction)); // 22 Kas (kullanıcı): eski çizilmiş savaş alanı yerine boyalı resim
   const battle = new Battle(setup);
-  b2dYukle([...battle.units, ...(setup.waves || []).flat()]); // 2B poz paketlerini önden indir
+  // REV04 (K03) savaş kararı: bütün dalgalardaki yaratıkların yeni sprite'ı hazırsa savaş yeni sprite'larla, değilse TÜMÜYLE eski çizimle oynar
+  const tumBirim = [...battle.units, ...(setup.waves || []).flat()], R4S = r4Savas(tumBirim);
+  b2dYukle(R4S ? tumBirim.filter(u => u.cls) : tumBirim); // 2B poz paketlerini önden indir (REV04 savaşında eski yaratık paketleri inmez)
+  if (!R4S) savasR4Hazirla(tumBirim).catch(() => {}); // perde beklemeden açılan savaş: paket sonraki savaş için iner (bu savaş eski çizimle tutarlı kalır)
   battle.noAutoPot = !potPref(); ui.battle = battle; ui.hasPot = battle.units.some(x => x.side === 'A' && x.potHp !== undefined && (x.potHp > 0 || x.potMp > 0)) && !battle.units.some(x => x.side !== 'A' && x.cls && !x.mon); // Oto İksir yalnız PvE
   const actions = [];
   const actors = new Map(); // birim kimliği → sahne aktörü
@@ -310,7 +357,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
     if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
     const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
-    if (b2) { lk.b2d = { ...b2, canli: u }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
+    if (b2) { lk.b2d = { ...b2, canli: u, r4: R4S && !b2.hero ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.hitbox.scale.setScalar(Math.max(1, 1.1 / a.char.scale)); // küçük yaratıkların dokunma alanı da yeterince büyük kalsın
     a.unit = u; a.home = new THREE.Vector3(x, 0.1, z); a.face = face; a.shown = u.hp; a.hold = { t: Math.random() * 0.16 };
@@ -339,7 +386,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       let k, h;
       if (b2 && !b2.hero) {
         k = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
-        h = (u.boss ? 4.2 * 0.88 : 1.2) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
+        h = ((R4S && r4Bas(u)) || (u.boss ? 4.2 * 0.88 : 1.2)) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
       } else {
         const M = MOBS[u.mob]?.look || {};
         k = Math.min(u.boss ? 1.9 * olc : 3 * olc, (M.scale || 1) * SCALE_MOB * molc * (u.boss ? 1.3 : 1));
@@ -429,7 +476,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const portOf = u => { let v = PORT.get(u.id); if (!v) { v = portraitOf(u); if (v && !v.includes('data:image/gif')) PORT.set(u.id, v); } return v || ''; }; // boş portre saklanmaz (22 Kas: düşman çerçevesi boş kalıyordu)
   // 23 Kas: oyuncunun kahramanı oluşturmada seçtiği boyalı yüzle görünür (karakter-png.js; yoksa eski sınıf portresi)
   const yuzOf = u => { if (!u.cls || !KP) return ''; const L = charLookFor({ ...u, model: { hero: true } }); const s = L && KP.yuzUrl(L.race, L.gender, L.face); return s ? `<img class="pt hero yuz2b" src="${s}" alt="">` : ''; };
-  const mob2b = u => { const d = !u.cls && b2dPortre(u); return d ? `<img class="pt mob2b" src="${mobResim(u.mob) || 'data:image/webp;base64,' + d}" alt="">` : ''; }; // renk çarpanlı türler arayüzdekiyle aynı (yaratik2d.js)
+  const mob2b = u => { if (R4S && !u.cls && !u.mon) { const r = r4Url('yaratik:' + u.mob + ':p'); if (r) return `<img class="pt mob2b" src="${r}" alt="">`; } const d = !u.cls && b2dPortre(u); return d ? `<img class="pt mob2b" src="${mobResim(u.mob) || 'data:image/webp;base64,' + d}" alt="">` : ''; }; // renk çarpanlı türler arayüzdekiyle aynı (yaratik2d.js)
   const portraitOf = u => { try { const y = yuzOf(u) || mob2b(u); if (y) return y; return u.side === 'A' || u.cls ? heroImg(u.cls, false, '', u.faction, u.wm) : u.mob ? mobImg(u.mob) : ''; } catch { return ''; } };
   function renderOrder() {
     const el = $('#border'); if (!el) return;
@@ -620,40 +667,61 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       // ▲ zayıflığına vuruldu · ▼ savunma katsayısı ya da direnci hasarı azalttı · ◈ kalkanın emdiği (tamamı emildiyse yalnızca o yazar)
       if (f.abs >= f.amt) floatText(c.headPos(), `◈ Emildi`, 'shield');
       else floatText(c.headPos(), (f.weak ? 'ZAYIF! ' : '') + (f.crit ? 'KRİTİK ' : '') + (f.amt - f.abs) + (f.cut ? ' ▼' : ''), (f.crit ? 'crit' : 'dmg') + (f.weak ? ' weak' : ''), f.abs ? `◈ −${f.abs}` : ''); // 20 Kas: zayıf noktaya vuruş ayrı renkli 'ZAYIF!'
-      if (f.abs > 0) { fx(EVENT_FX.absorb, c); if (f.abs >= f.amt) vfx26('kalkan', c, 0.9); }
+      if (f.abs > 0) { fx(EVENT_FX.absorb, c); if (f.abs >= f.amt) vfxR4('10_arcane_shield_dome', c, { ank: 'sar', boy: 0.9 }) || vfx26('kalkan', c, 0.9); }
       if (f.abs < f.amt && ctx.spark !== false) fx(EVENT_FX.dmg, c, { from, weaponKind: ctx.kind, wt: ctx.wt, el: ctx.el, color: ctx.color, crit: f.crit, heavy });
       if (f.crit) fx(EVENT_FX.crit, c, { special: heavy });
-      if (f.abs < f.amt) { const t26 = vfx26Tur(f.crit, ctx.el); if (t26) vfx26(t26, c, f.crit && heavy ? 1.2 : 1); } // P26 O5
+      if (f.abs < f.amt && !vfxR4Vurus(f, c, heavy, ctx)) { const t26 = vfx26Tur(f.crit, ctx.el); if (t26) vfx26(t26, c, f.crit && heavy ? 1.2 : 1); } // P26 O5 (REV04 VFX paketi hazırsa onun yerine)
       if (f.weak) fx(EVENT_FX.weak, c);
       if (f.killed) { a.shown = 0; c.die(); } // erime efekti (EVENT_FX.kill) karakterin ölümünde oynar
     } else if (f.k === 'heal') {
       a.shown = f.hp;
-      if (f.amt > 0) { floatText(c.headPos(), '+' + f.amt, 'heal'); fx(f.u === ctx.self ? fxOfTick('regen') : EVENT_FX.heal, c, { color: ctx.heal }); } // can çalma: küçük iz
+      if (f.amt > 0) { floatText(c.headPos(), '+' + f.amt, 'heal'); fx(f.u === ctx.self ? fxOfTick('regen') : EVENT_FX.heal, c, { color: ctx.heal }); if (f.u !== ctx.self || ctx.sifa) vfxR4('09_holy_heal_pillar', c, { ank: 'yukari' }); } // can çalma: küçük iz
     } else if (f.k === 'st') {
       floatText(c.headPos(), `${STATUS[f.s].icon} ${STATUS[f.s].name}`, 'st' + (f.s === 'shield' ? ' shield' : STATUS[f.s].good ? ' good' : ' bad'));
       fx(EVENT_FX.st, c, { s: f.s });
-      if (STATUS[f.s]?.good) vfx26('kalkan', c); // P26 O5: savunma/kalkan/güçlendirme
+      if (!vfxR4Durum(f.s, c) && STATUS[f.s]?.good) vfx26('kalkan', c); // P26 O5: savunma/kalkan/güçlendirme (REV04: duruma göre katman)
     } else if (f.k === 'resist') { floatText(c.headPos(), 'Direndi', 'miss'); fx(EVENT_FX.resist, c); } // etki tutmadı (ıska)
     else if (f.k === 'cleanse') { floatText(c.headPos(), 'Arındı', 'st good'); fx(EVENT_FX.cleanse, c); }
     else if (f.k === 'tm') fx(EVENT_FX.tm, c, { v: f.v });
     else if (f.k === 'revive') {
       c.revive(a.face, a.home); a.shown = f.hp;
-      fx(EVENT_FX.revive, c); floatText(c.headPos(), 'Dirildi', 'heal');
-    } else if (f.k === 'phase') { showBanner(f.text, a.unit.name, 'B'); fx(EVENT_FX.phase, c); flashScreen(); }
+      fx(EVENT_FX.revive, c); floatText(c.headPos(), 'Dirildi', 'heal'); vfxR4('09_holy_heal_pillar', c, { ank: 'yukari' });
+    } else if (f.k === 'phase') { showBanner(f.text, a.unit.name, 'B'); fx(EVENT_FX.phase, c); flashScreen(); c.haberci?.(1.5, 1.0); } // REV04: evre geçişinde haberci halkası; kalıcı aura/ton Birim2D.fazGor
     // ---- uzmanlık yollarının olayları (battle.js sürüm 2) ----
     else if (f.k === 'det') { // patlatılan süren hasar: etkilerin simgeleri + hasar
       c.hit(from, true); a.shown = f.hp;
       floatText(c.headPos(), `${f.s.map(s => STATUS[s].icon).join('')} −${f.amt}`, 'dot det ' + f.s[0]);
-      fx(EVENT_FX.det, c, { s: f.s });
+      fx(EVENT_FX.det, c, { s: f.s }); vfxR4('14_earth_shockwave', c);
       if (f.killed) { a.shown = 0; c.die(); }
     } else if (f.k === 'guard') { // himaye: payı üstlenen birim vurulur
       c.hit(from, false); a.shown = f.hp;
       floatText(c.headPos(), f.abs >= f.amt ? '◈ Emildi' : `${STATUS.guard.icon} ${f.amt - f.abs}`, f.abs >= f.amt ? 'shield' : 'dmg guard', f.abs && f.abs < f.amt ? `◈ −${f.abs}` : '');
-      fx(EVENT_FX.guard, c); vfx26('kalkan', c, 0.9);
+      fx(EVENT_FX.guard, c); vfxR4('guard_ward_ring', c, { ank: 'halka' }) || vfx26('kalkan', c, 0.9);
       if (f.killed) { a.shown = 0; c.die(); }
-    } else if (f.k === 'strip') { floatText(c.headPos(), `${f.s.map(s => STATUS[s].icon).join('')} Söküldü`, 'st bad'); fx(EVENT_FX.strip, c); }
-    else if (f.k === 'ward') { floatText(c.headPos(), `${STATUS.ward.icon} Savuşturdu`, 'st good'); fx(EVENT_FX.ward, c); vfx26('kalkan', c, 0.9); }
+    } else if (f.k === 'strip') { floatText(c.headPos(), `${f.s.map(s => STATUS[s].icon).join('')} Söküldü`, 'st bad'); fx(EVENT_FX.strip, c); vfxR4('14_earth_shockwave', c, { boy: 0.8 }); }
+    else if (f.k === 'ward') { floatText(c.headPos(), `${STATUS.ward.icon} Savuşturdu`, 'st good'); fx(EVENT_FX.ward, c); vfxR4('guard_ward_ring', c, { ank: 'halka' }) || vfx26('kalkan', c, 0.9); }
     syncStatus(a);
+  }
+
+  // REV04 (K03): isabetin boyalı VFX'i. Kritik > element > silah. Literal nesneli katmanlar yalnız eşleşen silahta: çapraz hançer (02)
+  // yalnız hançerli kahramanda, altın çekiç (03) yalnız gürzlü kahramanın ağır vuruşunda, ok (04) yalnız ok isabetinde. Yaratık pençe/
+  // sopa vuruşu ve asa darbesi nötr darbe parlamasıyla (hit_recoil_flash) okunur. ctx.zemin (yer sarsıntısı, gök vuruşu) + ateş: lav
+  // patlaması (13; dosya adı "blood_rend" ama içerik lav). Efsun: mor girdap (14; adı "earth_shockwave" ama içerik efsun girdabı).
+  function vfxR4Vurus(f, c, heavy, ctx) {
+    if (!r4Url('vfx:hit_recoil_flash')) return false;
+    const A = ctx.self != null ? byId(ctx.self) : null, dusman = A ? A.unit.side !== 'A' : false, kahraman = !!A?.unit.cls, el = ctx.el;
+    if (f.crit) return vfxR4('11_crit_starburst', c, { boy: heavy ? 1.2 : 1 });
+    if (el === 'fire') return ctx.zemin ? vfxR4('13_blood_rend', c, { ank: 'ayak' }) : vfxR4('05_fire_burst', c);
+    if (el === 'ice') return vfxR4('06_frost_shatter', c);
+    if (el === 'bolt') return vfxR4('07_lightning_bolt', c, { ank: 'yukari' });
+    if (el === 'dark') return vfxR4('12_shadow_curse_ring', c, { ank: 'halka' });
+    if (el === 'arcane') return vfxR4('14_earth_shockwave', c);
+    if (el === 'holy') return vfxR4('hit_recoil_flash', c, { boy: 0.9 });
+    if (ctx.kind === 'bow') return vfxR4('04_arrow_pierce', c, { cevir: dusman });
+    if (kahraman && ctx.kind === 'dagger') return vfxR4('02_venom_cross', c, { boy: 0.9 });
+    if (kahraman && ctx.kind === 'mace' && heavy) return vfxR4('03_heavy_impact', c, { ank: 'ayak' });
+    if (kahraman && R4_KESKI.has(ctx.kind)) return vfxR4('01_steel_slash', c, { cevir: dusman });
+    return vfxR4('hit_recoil_flash', c, { boy: heavy ? 1.05 : 0.85 });
   }
 
   // P28: yoldaş hamlesi mevcut efekt satırlarıyla (applyFx) oynar; başlık şeridi ve #bwho "[Yoldaş Adı] hamle" yazar.
@@ -683,14 +751,14 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     // Element: yeteneğin hasar satırından; elementsiz büyü birimin kendi rengini (sınıf / yaratık) taşır
     const el = fxElement(S, A.unit), EL = ELEMENT_FX[el], tint = el === 'fire' || el === 'ice' || el === 'bolt' || el === 'holy' || el === 'dark'; // holy/dark: yalnız görünüş (C10)
     const color = tint ? EL.color : c.fx || (S.sc === 'mag' ? 0x9a6aff : 0xff6a1a);
-    const ctx = { kind: c.weaponKind, wt: A.unit.wt, el, color: tint ? 0 : c.fx || 0, self: ev.u, heal: S.anim === 'heal' ? c.fx || 0x6dff8a : 0x6dff8a };
+    const ctx = { kind: c.weaponKind, wt: A.unit.wt, el, color: tint ? 0 : c.fx || 0, self: ev.u, heal: S.anim === 'heal' ? c.fx || 0x6dff8a : 0x6dff8a, sifa: S.anim === 'heal' };
     const spell = { ...ctx, spark: false };
     c.arcTint = tint ? EL.color : 0; // element taşıyan yakın dövüş yeteneğinde savurma izi elementin renginde
     const castFx = () => { if (AF.cast) fx(EVENT_FX.skill, c, { el: tint ? el : 'arcane', color: tint ? 0 : S.anim === 'heal' ? ctx.heal : S.anim === 'buff' ? 0xffd36a : color }); };
     if (special) {
       const master = !!(S.master || S.pm); // usta yetenek: daha yakın, daha uzun kamera ve kenar karartması
       // P33 (AAA plan 7): boss yeteneğinden önce okunur uyarı (yalnız sunum; sıra, hasar, süre değişmez)
-      if (A.unit.boss && A.unit.side === 'B') { showBanner(`⚠ ${S.name}`, `${A.unit.name} güçlü bir yetenek hazırlıyor`, 'B'); overlay.lastElementChild?.classList?.add('p33-uyari'); } // G2-01 (P34): ek bekleme yok; uyarı mevcut yetenek beklemesiyle (aşağıda) birlikte görünür, savaş süresi değişmez
+      if (A.unit.boss && A.unit.side === 'B') { showBanner(`⚠ ${S.name}`, `${A.unit.name} güçlü bir yetenek hazırlıyor`, 'B'); overlay.lastElementChild?.classList?.add('p33-uyari'); c.haberci?.(); } // G2-01 (P34): ek bekleme yok; uyarı mevcut yetenek beklemesiyle (aşağıda) birlikte görünür, savaş süresi değişmez
       else showBanner(S.name, master ? `${A.unit.name} · Usta yetenek` : A.unit.name, A.unit.side);
       if (master) { const v = document.createElement('div'); v.className = 'mvig ' + A.unit.side; overlay.appendChild(v); setTimeout(() => v.remove(), 1400); }
       // 22 Kas: yakın çekim artık animasyonu beklemez ve kesmez; kamera vuranla hedeflerine birlikte yumuşakça odaklanır
@@ -754,13 +822,13 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         await c.raiseArms();
         const spots = [...new Set(ev.fx.filter(f => f.k === 'dmg' || f.k === 'st' || f.k === 'resist').map(f => f.u))].map(byId).filter(a => a && a.unit.side !== A.unit.side);
         await Promise.all(spots.map((a, i) => wait(i * 0.12).then(() => skyStrike(a.char.pos.clone().setY(0.4), el === 'phys' ? 'arcane' : el, tint ? 0 : color))));
-        camRig.shake = Math.max(camRig.shake, 0.45); hitAll(spell);
+        camRig.shake = Math.max(camRig.shake, 0.45); hitAll({ ...spell, zemin: true });
         await wait(0.45);
         break;
       }
       case 'stomp': {
         await c.stomp();
-        await Promise.all([shockwave(c.pos.clone(), tint ? EL.color : 0xc8a060), wait(0.15).then(() => hitAll({ ...ctx, kind: 'club' }))]);
+        await Promise.all([shockwave(c.pos.clone(), tint ? EL.color : 0xc8a060), wait(0.15).then(() => hitAll({ ...ctx, kind: 'club', zemin: true }))]);
         await wait(0.3);
         break;
       }
@@ -828,6 +896,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
           a.shown = tk.hp;
           floatText(a.char.headPos(), tk.s === 'regen' ? `+${tk.amt}` : `${STATUS[tk.s].icon} −${tk.amt}`, tk.s === 'regen' ? 'heal' : 'dot ' + tk.s);
           fx(fxOfTick(tk.s), a.char);
+          if (tk.s === 'poison') vfxR4('08_poison_cloud', a.char, { ank: 'ayak', boy: 0.8 }); else if (tk.s === 'burn') vfxR4('05_fire_burst', a.char, { boy: 0.7 });
           if (tk.killed) { a.shown = 0; a.char.die(); KAM.settle(); }
         }
         if (ev.enrage) { const O = a.unit.ofke; /* Kül Öfkesi: sayılan basamak tavanı (O.c) aşılmaz; sayaç kuraldaki tavanla aynı gösterilir */ floatText(a.char.headPos(), O ? `KÜL ÖFKESİ ${Math.min(ev.enrage, O.c)}/${O.c}` : `ÖFKE ×${ev.enrage}`, 'crit'); fx(EVENT_FX.enrage, a.char); }
@@ -843,7 +912,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
         ui.active = null; renderOrder(); syncBdw();
       } else if (ev.t === 'bdw') { // Anıt Savaşı: dirilme, anıt yenilenmesi, raunt
         const a = ev.u ? byId(ev.u) : null;
-        if (ev.k === 'rise' && a) { a.char.revive(a.face, a.home); a.shown = ev.hp; a.hop = -1; fx(EVENT_FX.revive, a.char); floatText(a.char.headPos(), 'Döndü', 'heal'); syncStatus(a); KAM.settle(); await wait(0.25); }
+        if (ev.k === 'rise' && a) { a.char.revive(a.face, a.home); a.shown = ev.hp; a.hop = -1; fx(EVENT_FX.revive, a.char); vfxR4('09_holy_heal_pillar', a.char, { ank: 'yukari' }); floatText(a.char.headPos(), 'Döndü', 'heal'); syncStatus(a); KAM.settle(); await wait(0.25); }
         else if (ev.k === 'mend' && a) { a.shown = ev.hp; floatText(a.char.headPos(), `+${ev.amt}`, 'heal'); fx(EVENT_FX.heal, a.char, { color: 0xffd27a }); }
         else if (ev.k === 'round' && ev.n % 5 === 0 && ev.n < ev.of) showBanner(`Raunt ${ev.n + 1}/${ev.of}`, `Puan ${battle.bdw.pts.A}–${battle.bdw.pts.B}`, 'A');
         syncBdw();
@@ -897,6 +966,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     const winners = [...actors.values()].filter(a => !a.gone && a.unit.side === r.over && a.unit.alive).map(a => a.char);
     winners.forEach(c => c.cheer());
     if (r.over !== 'D') fx(r.over === 'A' ? EVENT_FX.victory : EVENT_FX.defeat, winners);
+    if (r.over === 'A') winners.forEach(c => vfxR4('15_levelup_radiance', c, { ank: 'yukari' })); // REV04: zafer ışıltısı
     endCard(r.over === 'A', r.over === 'D');
     await wait(1.6);
     if (token !== world.token) return;

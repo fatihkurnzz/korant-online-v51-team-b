@@ -4,7 +4,7 @@
 // (ui-duyuru.js) ve hayalet tıklama koruması pencerelerle aynı çalışır. Kural içermez; yalnız sunum.
 import { ACT, showModal, closeModal } from './ui-core.js';
 
-import { gorselYukle, npcYuz } from './sahne.js'; // G4 portreleri gorsel-png.js içinde
+import { gorselYukle, npcYuz, kisiYukle, kisiUrl } from './sahne.js'; // G4 portreleri gorsel-png.js içinde
 export { npcYuz };
 let P = null;
 const npcPng = () => gorselYukle().then(m => (P = m));
@@ -15,19 +15,19 @@ const D = { s: null, i: 0 };
 // kim: gorsel-png NPC anahtarı (lira, corin, maelis, halvor, thrak, yashka, edran, volgar) · ad, unvan: levha · halk: 'sancak' | 'ocak'
 // satirlar: dizi (HTML değil, düz metin; <b> gerekirse html: true) · son: [{ t: 'Destan', a: 'gateDestan', ana: true }] · svg: portre yoksa yedek çizim
 export async function diyalog({ kim, ad, unvan = '', halk = 'sancak', satirlar = [], son = [], svg = '', html = false }) {
-  await npcPng();
+  await Promise.all([npcPng(), kisiYukle()]); // REV04 NPC portresi (varsa) ilk karede hazır olsun
   D.s = { kim, ad, unvan, halk, satirlar: satirlar.length ? satirlar : [''], son, svg, html }; D.i = 0;
   ciz(true);
 }
 function ciz(ilk) {
   const s = D.s; if (!s) return;
-  const n = s.satirlar.length, son = D.i >= n - 1, por = P?.url(s.kim);
+  const n = s.satirlar.length, son = D.i >= n - 1, r4 = kisiUrl('npc:' + s.kim), por = r4 || P?.url(s.kim); // REV04 portresi etkinse göz/ağız kareleri (eski portreye hizalı) çalışmaz
   const metin = s.html ? s.satirlar[D.i] : esc(s.satirlar[D.i]);
   const dug = son
     ? (s.son.length ? s.son : [{ t: 'Tamam', a: 'closeModal', ana: true }]).map(b => `<button class="btn dlg-b ${b.ana ? 'ana' : ''}" data-a="${b.a}"${b.d ? Object.entries(b.d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('') : ''}>${esc(b.t)}</button>`).join('')
     : '<button class="btn dlg-b ana" data-a="dlgNext">İleri <i aria-hidden="true">›</i></button>';
   const body = `<div class="dlg" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
-    <div class="dlg-por">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
+    <div class="dlg-por${r4 ? ' r4n' : ''}">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
     <div class="dlg-serit" data-a="dlgNext"></div>
     <div class="dlg-ad"><b>${esc(s.ad)}</b>${s.unvan ? `<small>${esc(s.unvan)}</small>` : ''}</div>
     <p class="dlg-txt" data-a="dlgNext">${metin}</p>
@@ -35,7 +35,7 @@ function ciz(ilk) {
     <div class="dlg-btns">${dug}</div></div>`;
   if (ilk) showModal(body, 'dlgbox');
   else { const box = document.querySelector('#modal .box.dlgbox'); if (!box) return showModal(body, 'dlgbox'); box.querySelector('.dlg').outerHTML = body; }
-  if (por) canlan(s.kim, por, String(s.satirlar[D.i] || '').replace(/<[^>]+>/g, '').length);
+  if (r4) durdur(); else if (por) canlan(s.kim, por, String(s.satirlar[D.i] || '').replace(/<[^>]+>/g, '').length);
 }
 
 // ---- P34-05 (Gemini): G4 portrelerinde göz kırpma ve konuşma kareleri (yalnız sunum) ----

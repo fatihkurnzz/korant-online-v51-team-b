@@ -9,10 +9,23 @@
 @keyframes p26vfx { 0% { opacity: .2; transform: rotate(var(--r,0deg)) scale(.75); } 15% { opacity: 1; } 55% { opacity: .9; } 100% { opacity: 0; transform: rotate(var(--r,0deg)) scale(1.15); } }
 @keyframes p26vfx-kritik { 0% { opacity: .3; transform: rotate(var(--r,0deg)) scale(.5); } 15% { opacity: 1; transform: rotate(var(--r,0deg)) scale(1.05); } 100% { opacity: 0; transform: rotate(var(--r,0deg)) scale(1.3); } }
 @keyframes p26vfx-kalkan { 0% { opacity: .2; transform: scale(.8); } 20% { opacity: 1; } 60% { opacity: .9; } 100% { opacity: 0; transform: scale(1.08); } }
+/* ---- REV04 (K03): boyalı VFX katmanları (combat.js vfxR4; img/r4/vfx.bin). Aynı DOM katmanı; ankraja göre devinim ---- */
+#overlay > .r4vfx { animation-duration: .5s; }
+#overlay > .r4vfx-c { --sx: -1; }
+#overlay > .r4vfx-gogus { animation-name: r4vfx-gogus; }
+#overlay > .r4vfx-sar { animation-name: r4vfx-sar; animation-duration: .6s; }
+#overlay > .r4vfx-ayak { animation-name: r4vfx-ayak; animation-duration: .6s; transform-origin: 50% 88%; }
+#overlay > .r4vfx-yukari { animation-name: r4vfx-yukari; animation-duration: .65s; transform-origin: 50% 96%; }
+#overlay > .r4vfx-halka { animation-name: r4vfx-halka; animation-duration: .7s; }
+@keyframes r4vfx-gogus { 0% { opacity: .25; transform: scale(calc(.6 * var(--sx,1)), .6); } 18% { opacity: 1; transform: scale(calc(1.02 * var(--sx,1)), 1.02); } 60% { opacity: .92; } 100% { opacity: 0; transform: scale(calc(1.18 * var(--sx,1)), 1.18); } }
+@keyframes r4vfx-sar { 0% { opacity: .2; transform: scale(.82); } 22% { opacity: 1; transform: scale(1); } 65% { opacity: .9; } 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes r4vfx-ayak { 0% { opacity: .3; transform: scale(.7, .45); } 22% { opacity: 1; transform: scale(1.03, 1.05); } 62% { opacity: .92; transform: scale(1.06, 1); } 100% { opacity: 0; transform: scale(1.14, .96); } }
+@keyframes r4vfx-yukari { 0% { opacity: .25; transform: scale(.8, .35); } 22% { opacity: 1; transform: scale(1, 1.04); } 65% { opacity: .9; transform: scale(1, 1); } 100% { opacity: 0; transform: scale(1.05, 1.06); } }
+@keyframes r4vfx-halka { 0% { opacity: .2; transform: scale(.6); } 25% { opacity: 1; transform: scale(1); } 65% { opacity: .9; transform: scale(1.06); } 100% { opacity: 0; transform: scale(1.2); } }
 /* hareketi azalt / parlamaları kapat: ölçeksiz, kısa ve soluk */
 @keyframes p26vfx-sakin { 0% { opacity: 0; } 30% { opacity: .6; } 100% { opacity: 0; } }
-html.motion-less #overlay > .p26vfx, html.a-nofl #overlay > .p26vfx { animation: p26vfx-sakin .28s linear forwards; transform: rotate(var(--r,0deg)); }
-@media (prefers-reduced-motion: reduce) { #overlay > .p26vfx { animation: p26vfx-sakin .28s linear forwards; transform: rotate(var(--r,0deg)); } }
+html.motion-less #overlay > .p26vfx, html.a-nofl #overlay > .p26vfx { animation: p26vfx-sakin .28s linear forwards; transform: rotate(var(--r,0deg)) scaleX(var(--sx,1)); }
+@media (prefers-reduced-motion: reduce) { #overlay > .p26vfx { animation: p26vfx-sakin .28s linear forwards; transform: rotate(var(--r,0deg)) scaleX(var(--sx,1)); } }
 
 /* ---- N1: boss evre parlaması koyu kızıl (beyaz tam ekran kare yok) + savaş girişi koyu perde ---- */
 .flash.p26-faz { background: radial-gradient(circle, #ff7a4a55 0, #5a120a66 45%, #0a030200 75%); }

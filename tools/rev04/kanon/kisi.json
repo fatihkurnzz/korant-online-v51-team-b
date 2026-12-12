@@ -1,0 +1,180 @@
+[
+{
+"k": "npc:halvor",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_full_768.webp",
+"sha256": "36949ea1617d8fddb55ef503044dd6a0c6d594be1520dee95745112cba48daff",
+"kirp": [
+120,
+19,
+648,
+723
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "diyalog portresi 528×704"
+},
+{
+"k": "npc:halvor-yuz",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_portrait_256.webp",
+"sha256": "afffa73f09efdc3f2b46864f4387f4f8f7f72cbc9b35414dd6ae0afc511280e0",
+"hukum": "UYGUN",
+"not": "pencere başlığı büstü (bayt aynı)"
+},
+{
+"k": "npc:yashka",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_full_768.webp",
+"sha256": "2d3e9630251298b0df56c7dc9448f07c65a3670a4a06ec2a64cec2e8c7ed85e6",
+"kirp": [
+119,
+19,
+647,
+723
+],
+"kalite": 88,
+"hukum": "UYGUN",
+"not": "diyalog portresi 528×704"
+},
+{
+"k": "npc:yashka-yuz",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_portrait_256.webp",
+"sha256": "48f368a8098f7ed3e1bb415bae0a54f510508374ea012832a6c84f7a473ac05d",
+"hukum": "UYGUN",
+"not": "pencere başlığı büstü (bayt aynı)"
+},
+{
+"k": "npc:npc_silahci-yuz",
+"paket": "kisi",
+"kaynak": "KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci-yuz_256.webp",
+"sha256": "ae24cbcf8dc05713d02c333710005b65993c0a8d8372077f4b760d156ecce368",
+"kalite": 90,
+"hukum": "SUPHELI",
+"not": "satıcı büstü 256 (kol-gövde arası opak beyaz artık temizlendi)",
+"beyaz_temizle": true
+},
+{
+"k": "npc:npc_zirhci-yuz",
+"paket": "kisi",
+"kaynak": "KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci-yuz_256.webp",
+"sha256": "55704e2784bf79f0552af12f42c868211de90f4660e3e4b40bbf5a3011bf7e45",
+"kalite": 90,
+"hukum": "SUPHELI",
+"not": "satıcı büstü 256 (kol-gövde arası opak beyaz artık temizlendi)",
+"beyaz_temizle": true
+},
+{
+"k": "npc:npc_takici-yuz",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_portrait_256.webp",
+"sha256": "f7c528f7f2dd61068955846cba1123ef973bde9f63a2374b58bb31256bb35b94",
+"kalite": 90,
+"hukum": "UYGUN",
+"not": "satıcı büstü 256"
+},
+{
+"k": "yoldas:elentha_at",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_full_512.webp",
+"sha256": "957ccd2fa9bdc30e0babea651c405bf7a729b9dad4626f802058398fb996b9e8",
+"hukum": "SUPHELI",
+"not": "tam gövde 512 (bayt aynı)"
+},
+{
+"k": "yoldas:elentha_sahin",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_full_512.webp",
+"sha256": "7c3974a0d107709e78f0b8c6ce3b0a1ee9ddd9ef9e6c60c056c076e5b26a8a99",
+"hukum": "UYGUN",
+"not": "tam gövde 512 (bayt aynı)"
+},
+{
+"k": "yoldas:elentha_aslan",
+"paket": "kisi",
+"kaynak": "TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/04_Yoldas_Safir_Aslan_512.webp",
+"sha256": "52778dfbb5663b3d9b377307904c0d36d601511a46c1be16ff9b6392f7f3fc08",
+"hukum": "SUPHELI",
+"not": "tam gövde 512 (bayt aynı)"
+},
+{
+"k": "yoldas:kragmir_kurt",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_full_512.webp",
+"sha256": "e03cd3453f5a657c3282672d06656d043eedb55b26bde29c40c9f9d499e7219f",
+"hukum": "UYGUN",
+"not": "tam gövde 512 (bayt aynı)"
+},
+{
+"k": "yoldas:kragmir_domuz",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_full_512.webp",
+"sha256": "08d45ad7087b02b842e2af689194e6ef70abb020ebda7a6b0b67b790ad1fa892",
+"hukum": "UYGUN",
+"not": "tam gövde 512 (bayt aynı)"
+},
+{
+"k": "yoldas:kragmir_ejder",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_full_512.webp",
+"sha256": "4bb45b89133e7902991fa4f4a8186f586c7473cd7e5400fce88bac8718ec44b7",
+"hukum": "SUPHELI",
+"not": "tam gövde 512 (bayt aynı)"
+},
+{
+"k": "rozet:sur",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_256.webp",
+"sha256": "e38b2ee8c512b1cd3c59ded110a626a8fd82faf5b1d2dd88e8d0cba649c13365",
+"hukum": "UYGUN",
+"not": "rozet 256 (bayt aynı)"
+},
+{
+"k": "rozet:yaran",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_256.webp",
+"sha256": "eebb17a0a0d971424539feef3e200cd5c519bb0ab240b98d8be3c2d43699cb4d",
+"hukum": "UYGUN",
+"not": "rozet 256 (bayt aynı)"
+},
+{
+"k": "rozet:agu",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_256.webp",
+"sha256": "f42c821c7e8c15c8477536417ff5ed05d2da3ed772eec64616ac76d8699bd9f6",
+"hukum": "UYGUN",
+"not": "rozet 256 (bayt aynı)"
+},
+{
+"k": "rozet:nisanci",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_256.webp",
+"sha256": "79a4d60a3935d2475f6d019553876799fe4aefb58c0e17b8a64fa43863aa566e",
+"hukum": "SUPHELI",
+"not": "rozet 256 (bayt aynı)"
+},
+{
+"k": "rozet:otaci",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_256.webp",
+"sha256": "415cfb83e97abd77514e3bac1eabfb4a96f0a2d65378f6cbc30b15c90bcd3223",
+"hukum": "SUPHELI",
+"not": "rozet: görünür kutuya kare kırpım (kaynakta tuvalin %18'i)",
+"kirp": [
+75,
+9,
+195,
+129
+],
+"kalite": 92
+},
+{
+"k": "rozet:bozan",
+"paket": "kisi",
+"kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_256.webp",
+"sha256": "f091fd66611cad8021337a24b521af02fad37355734c2e043a93551b1cd73de8",
+"hukum": "SUPHELI",
+"not": "rozet 256 (bayt aynı)"
+}
+]

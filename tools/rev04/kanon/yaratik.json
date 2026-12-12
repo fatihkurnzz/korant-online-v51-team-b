@@ -1,0 +1,4268 @@
+[
+{
+"k": "yaratik:small_bandicoot",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M001_small_bandicoot_512px.webp",
+"sha256": "9a1a8c4106add2f7002f74a7dfc30a350828cba924fc7e4e69517597c0ecd2c6",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:small_bandicoot:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M001_small_bandicoot_512px.webp",
+"sha256": "9a1a8c4106add2f7002f74a7dfc30a350828cba924fc7e4e69517597c0ecd2c6",
+"beyaz_temizle": true,
+"kirp": [
+14,
+99,
+217,
+302
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:bandicoot",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M002_bandicoot_512px.webp",
+"sha256": "a6626d814071e4808400ec7c7b863f18487ee2089ddc1f00f34d6ea8ff1bf1c9",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:bandicoot:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M002_bandicoot_512px.webp",
+"sha256": "a6626d814071e4808400ec7c7b863f18487ee2089ddc1f00f34d6ea8ff1bf1c9",
+"kirp": [
+255,
+46,
+499,
+290
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wild_bandicoot",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M003_wild_bandicoot_512px.webp",
+"sha256": "0da1b12f28238001a8ad67fd449c15f0e678c6b18be15fe321e270c8b2238628",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wild_bandicoot:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M003_wild_bandicoot_512px.webp",
+"sha256": "0da1b12f28238001a8ad67fd449c15f0e678c6b18be15fe321e270c8b2238628",
+"kirp": [
+12,
+44,
+269,
+301
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:rabid_bandicoot",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M004_rabid_bandicoot_512px.webp",
+"sha256": "934985f6753392758c2bad828b2685b52bbd644be7b54dc327776c538bf2743e",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:rabid_bandicoot:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M004_rabid_bandicoot_512px.webp",
+"sha256": "934985f6753392758c2bad828b2685b52bbd644be7b54dc327776c538bf2743e",
+"beyaz_temizle": true,
+"kirp": [
+245,
+51,
+500,
+306
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:scavenger_bandicoot",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M005_scavenger_bandicoot_512px.webp",
+"sha256": "e576e391e6dc7e842b8b40f61cd395336918512de30e99634ca7a3767c3dfe71",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:scavenger_bandicoot:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M005_scavenger_bandicoot_512px.webp",
+"sha256": "e576e391e6dc7e842b8b40f61cd395336918512de30e99634ca7a3767c3dfe71",
+"beyaz_temizle": true,
+"kirp": [
+243,
+17,
+500,
+274
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:cannibal_bandicoot",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M006_cannibal_bandicoot_512px.webp",
+"sha256": "acd091bc56e589acf70116d98d5227dfec0b6cbdc58278731fa2af00b29b7516",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:cannibal_bandicoot:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M006_cannibal_bandicoot_512px.webp",
+"sha256": "acd091bc56e589acf70116d98d5227dfec0b6cbdc58278731fa2af00b29b7516",
+"kirp": [
+12,
+11,
+269,
+268
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:worm",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M007_worm_512px.webp",
+"sha256": "33fec0820a90d3a606dcee372c50c13359e00943cf34cc7f309749fd669977d8",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:worm:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M007_worm_512px.webp",
+"sha256": "33fec0820a90d3a606dcee372c50c13359e00943cf34cc7f309749fd669977d8",
+"kirp": [
+244,
+11,
+476,
+243
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:earth_worm",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M008_earth_worm_512px.webp",
+"sha256": "9ef98003a1aaf7764dafcd441b2bcb2183b20389a2ee8e9e11e61df55cd622cd",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:earth_worm:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M008_earth_worm_512px.webp",
+"sha256": "9ef98003a1aaf7764dafcd441b2bcb2183b20389a2ee8e9e11e61df55cd622cd",
+"kirp": [
+15,
+10,
+269,
+264
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:blood_worm",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M009_blood_worm_512px.webp",
+"sha256": "d52aa52ffe80fa4ed4617df3694e6b8e14584aa3376040908a7d650a3f60f0d2",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:blood_worm:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M009_blood_worm_512px.webp",
+"sha256": "d52aa52ffe80fa4ed4617df3694e6b8e14584aa3376040908a7d650a3f60f0d2",
+"kirp": [
+25,
+10,
+269,
+254
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:cave_leech",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M010_cave_leech_512px.webp",
+"sha256": "993be6149e464031ae4fbf2543ec16c5c7ccc5008e28f8285bc27a6d76f0d827",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:cave_leech:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M010_cave_leech_512px.webp",
+"sha256": "993be6149e464031ae4fbf2543ec16c5c7ccc5008e28f8285bc27a6d76f0d827",
+"kirp": [
+296,
+82,
+498,
+284
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wood_leech",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M011_wood_leech_512px.webp",
+"sha256": "985b693c39d693b0e1aec4367bc0f32ba2db3cef1789e5613fa3c8ce2a922d6f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wood_leech:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M011_wood_leech_512px.webp",
+"sha256": "985b693c39d693b0e1aec4367bc0f32ba2db3cef1789e5613fa3c8ce2a922d6f",
+"beyaz_temizle": true,
+"kirp": [
+29,
+12,
+268,
+251
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:snatcher",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M012_snatcher_512px.webp",
+"sha256": "2cceddabe1da2d58998b247940cdbb763477d5c5dc0c7729b2edd954b8247019",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:snatcher:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M012_snatcher_512px.webp",
+"sha256": "2cceddabe1da2d58998b247940cdbb763477d5c5dc0c7729b2edd954b8247019",
+"kirp": [
+244,
+11,
+473,
+240
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:goblin",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M013_goblin_512px.webp",
+"sha256": "ae6030ee3a14b760103be506e7e306db92f03be8f219c5797c880fd99eef070c",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:goblin:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M013_goblin_512px.webp",
+"sha256": "ae6030ee3a14b760103be506e7e306db92f03be8f219c5797c880fd99eef070c",
+"beyaz_temizle": true,
+"kirp": [
+26,
+10,
+268,
+252
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:goblin_bouncer",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M014_goblin_bouncer_512px.webp",
+"sha256": "073c3c696d6c168abb7e80a6a2686e815fbd55783737872c1ac6db1fbf7477c4",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:goblin_bouncer:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M014_goblin_bouncer_512px.webp",
+"sha256": "073c3c696d6c168abb7e80a6a2686e815fbd55783737872c1ac6db1fbf7477c4",
+"beyaz_temizle": true,
+"kirp": [
+242,
+10,
+491,
+259
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:goblin_necromancer",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M015_goblin_necromancer_512px.webp",
+"sha256": "0d9b6bdcc64a22d5237866da89e1c2acc90197624aa00ba18398c3196cf90c98",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:goblin_necromancer:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M015_goblin_necromancer_512px.webp",
+"sha256": "0d9b6bdcc64a22d5237866da89e1c2acc90197624aa00ba18398c3196cf90c98",
+"beyaz_temizle": true,
+"kirp": [
+50,
+12,
+267,
+229
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:kobold",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M016_kobold_512px.webp",
+"sha256": "8c369851cf54f917ac8ccd9e26f25fcee0ef6b106af646b747b6910719ce5a9e",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:kobold:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M016_kobold_512px.webp",
+"sha256": "8c369851cf54f917ac8ccd9e26f25fcee0ef6b106af646b747b6910719ce5a9e",
+"kirp": [
+147,
+12,
+362,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:goblin_juggler",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M017_goblin_juggler_512px.webp",
+"sha256": "71c023975505d8e6f3146c2165a35a79d878a90aacee0da6f217ada16a258095",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:goblin_juggler:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M017_goblin_juggler_512px.webp",
+"sha256": "71c023975505d8e6f3146c2165a35a79d878a90aacee0da6f217ada16a258095",
+"beyaz_temizle": true,
+"kirp": [
+160,
+12,
+368,
+220
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:bugbear",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M018_bugbear_512px.webp",
+"sha256": "8de2bfcf71dda07a9966cedb0c883e61a2c07bde715e64009d6d99ead26ba904",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:bugbear:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M018_bugbear_512px.webp",
+"sha256": "8de2bfcf71dda07a9966cedb0c883e61a2c07bde715e64009d6d99ead26ba904",
+"kirp": [
+107,
+12,
+322,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:hobgoblin",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M019_hobgoblin_512px.webp",
+"sha256": "f8c16a8ec952781428d5d3790dfc6ff705e0cd01dc8ae91e50ce95174e9e9d6c",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:hobgoblin:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M019_hobgoblin_512px.webp",
+"sha256": "f8c16a8ec952781428d5d3790dfc6ff705e0cd01dc8ae91e50ce95174e9e9d6c",
+"kirp": [
+158,
+12,
+373,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:skeleton",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M020_skeleton_512px.webp",
+"sha256": "e8832acf1848d745dd944443dc8f5fe5cde6faf737daddfe54278845ae5e11b6",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:skeleton:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M020_skeleton_512px.webp",
+"sha256": "e8832acf1848d745dd944443dc8f5fe5cde6faf737daddfe54278845ae5e11b6",
+"beyaz_temizle": true,
+"kirp": [
+139,
+12,
+354,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:skeleton_warrior",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M021_skeleton_warrior_512px.webp",
+"sha256": "d2ff563b9218620835f094a3b22ae3cd72e8010c7955aa4dde2ec078d87b899f",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:skeleton_warrior:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M021_skeleton_warrior_512px.webp",
+"sha256": "d2ff563b9218620835f094a3b22ae3cd72e8010c7955aa4dde2ec078d87b899f",
+"kirp": [
+105,
+12,
+320,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:burning_skeleton",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M022_burning_skeleton_512px.webp",
+"sha256": "4b9e774370d4b3d064350de6363a7abf0eda88a795e6a59d80cbd3768e89ea7c",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:burning_skeleton:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M022_burning_skeleton_512px.webp",
+"sha256": "4b9e774370d4b3d064350de6363a7abf0eda88a795e6a59d80cbd3768e89ea7c",
+"beyaz_temizle": true,
+"kirp": [
+186,
+10,
+402,
+226
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:skeleton_knight",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M023_skeleton_knight_512px.webp",
+"sha256": "ebb41fe88b1f731e03d9fa2d8db0910d47a3a9a45fa2dd8ec85d88d3f00e9dd5",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:skeleton_knight:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M023_skeleton_knight_512px.webp",
+"sha256": "ebb41fe88b1f731e03d9fa2d8db0910d47a3a9a45fa2dd8ec85d88d3f00e9dd5",
+"kirp": [
+148,
+12,
+363,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:skeleton_champion",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M024_skeleton_champion_512px.webp",
+"sha256": "405afa8263c0f800ec3a941a077300c624ddbf6b012cfaf14cfb8e2a827685ed",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:skeleton_champion:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M024_skeleton_champion_512px.webp",
+"sha256": "405afa8263c0f800ec3a941a077300c624ddbf6b012cfaf14cfb8e2a827685ed",
+"beyaz_temizle": true,
+"kirp": [
+139,
+12,
+354,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dire_wolf",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M025_dire_wolf_512px.webp",
+"sha256": "d2bb89fe0b718b0a36c77853bd4585406301481711b4b202bf1665edc2924292",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dire_wolf:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M025_dire_wolf_512px.webp",
+"sha256": "d2bb89fe0b718b0a36c77853bd4585406301481711b4b202bf1665edc2924292",
+"beyaz_temizle": true,
+"kirp": [
+242,
+10,
+498,
+266
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wolfhound",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M026_wolfhound_512px.webp",
+"sha256": "dbdd0a8b03e9005014e9d7bb434fc6667292041ebdf0aeaae3b58ce4375a6ebc",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wolfhound:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M026_wolfhound_512px.webp",
+"sha256": "dbdd0a8b03e9005014e9d7bb434fc6667292041ebdf0aeaae3b58ce4375a6ebc",
+"kirp": [
+243,
+22,
+500,
+279
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:gloom_hound",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M027_gloom_hound_512px.webp",
+"sha256": "46f6da6c0a070f155e63ad9b2fc4355a8220f81fd49983ea905d9f880a4bcad1",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:gloom_hound:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M027_gloom_hound_512px.webp",
+"sha256": "46f6da6c0a070f155e63ad9b2fc4355a8220f81fd49983ea905d9f880a4bcad1",
+"beyaz_temizle": true,
+"kirp": [
+12,
+17,
+269,
+274
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:hell_hound",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M028_hell_hound_512px.webp",
+"sha256": "09bb70894ebbfbd4e32f0d8f73eec9b2a065a6313da542c308cb0a265b6d70d1",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:hell_hound:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M028_hell_hound_512px.webp",
+"sha256": "09bb70894ebbfbd4e32f0d8f73eec9b2a065a6313da542c308cb0a265b6d70d1",
+"kirp": [
+35,
+24,
+267,
+256
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:werewolf",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M029_werewolf_768px.webp",
+"sha256": "1d639d533f5773c41b67e7d74bfebd3c2e67254fb8e237c9dfa1d85d9ef22484",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:werewolf:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M029_werewolf_768px.webp",
+"sha256": "1d639d533f5773c41b67e7d74bfebd3c2e67254fb8e237c9dfa1d85d9ef22484",
+"kirp": [
+219,
+17,
+541,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:tarantula",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M030_tarantula_512px.webp",
+"sha256": "2324cfccc0c6f892609ac82936ee4f0ee412d486aba45181b8c4ec5772e10d5a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:tarantula:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M030_tarantula_512px.webp",
+"sha256": "2324cfccc0c6f892609ac82936ee4f0ee412d486aba45181b8c4ec5772e10d5a",
+"beyaz_temizle": true,
+"kirp": [
+249,
+76,
+500,
+327
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:pincers_scorpion",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M031_pincers_scorpion_512px.webp",
+"sha256": "396c9cd50e17e4ad99f2bab2b888006720917e6d63b00d3189f351890996c4ea",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:pincers_scorpion:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M031_pincers_scorpion_512px.webp",
+"sha256": "396c9cd50e17e4ad99f2bab2b888006720917e6d63b00d3189f351890996c4ea",
+"kirp": [
+14,
+22,
+268,
+276
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:black_widow",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M032_black_widow_512px.webp",
+"sha256": "2114a3343461f07205e7a8699b7c8b1a24943d218ebf4a17e0e5c7baca32e193",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:black_widow:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M032_black_widow_512px.webp",
+"sha256": "2114a3343461f07205e7a8699b7c8b1a24943d218ebf4a17e0e5c7baca32e193",
+"beyaz_temizle": true,
+"kirp": [
+243,
+40,
+500,
+297
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:scorpion",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M033_scorpion_512px.webp",
+"sha256": "33ddd267c042f1d9d1a7b20a3a89c90a6e6ab504b92716fd04baf5ad61f9f296",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:scorpion:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M033_scorpion_512px.webp",
+"sha256": "33ddd267c042f1d9d1a7b20a3a89c90a6e6ab504b92716fd04baf5ad61f9f296",
+"beyaz_temizle": true,
+"kirp": [
+12,
+24,
+269,
+281
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:paralyzer",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M034_paralyzer_512px.webp",
+"sha256": "64bf082352cca07bffe1c8373db898f5bddf6455d39d73db42d6bec7d4281172",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:paralyzer:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M034_paralyzer_512px.webp",
+"sha256": "64bf082352cca07bffe1c8373db898f5bddf6455d39d73db42d6bec7d4281172",
+"beyaz_temizle": true,
+"kirp": [
+244,
+17,
+471,
+244
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:stinger",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M035_stinger_512px.webp",
+"sha256": "637102bc58b5af0f5114c00fd6a1967742d51692031b0e883d7876771514d2a3",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:stinger:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M035_stinger_512px.webp",
+"sha256": "637102bc58b5af0f5114c00fd6a1967742d51692031b0e883d7876771514d2a3",
+"kirp": [
+39,
+10,
+267,
+238
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:zombie",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M036_zombie_512px.webp",
+"sha256": "bd0d0252c323c8464f98dfeacd7346d5b5d3526c069ff072c2c7f2dd67e70917",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:zombie:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M036_zombie_512px.webp",
+"sha256": "bd0d0252c323c8464f98dfeacd7346d5b5d3526c069ff072c2c7f2dd67e70917",
+"kirp": [
+161,
+13,
+351,
+203
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:undying",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M037_undying_512px.webp",
+"sha256": "d2a71980862a2ca24a0960a9d1304ddfa30f7d5be977f8ebae64f2fe0aff05b4",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:undying:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M037_undying_512px.webp",
+"sha256": "d2a71980862a2ca24a0960a9d1304ddfa30f7d5be977f8ebae64f2fe0aff05b4",
+"beyaz_temizle": true,
+"kirp": [
+137,
+12,
+345,
+220
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:rotten_eyes",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M038_rotten_eyes_512px.webp",
+"sha256": "bda01e047791de87f9395ae280a9f6e190a985bc78dd30c5fbbaf28a8e1713b2",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:rotten_eyes:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M038_rotten_eyes_512px.webp",
+"sha256": "bda01e047791de87f9395ae280a9f6e190a985bc78dd30c5fbbaf28a8e1713b2",
+"beyaz_temizle": true,
+"kirp": [
+244,
+11,
+478,
+245
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:decayed_zombie",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M039_decayed_zombie_512px.webp",
+"sha256": "5f2a57e677ebb17d27cc79dac8344241927e9294268d3406acb1fa059bfd8f14",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:decayed_zombie:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M039_decayed_zombie_512px.webp",
+"sha256": "5f2a57e677ebb17d27cc79dac8344241927e9294268d3406acb1fa059bfd8f14",
+"kirp": [
+244,
+12,
+476,
+244
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:man_eating_tarantula",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M040_man_eating_tarantula_512px.webp",
+"sha256": "907ebc2b78226e79f2f06735fdd0cf5f19e9af7a1bfaecd744e5f8021257952f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:man_eating_tarantula:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M040_man_eating_tarantula_512px.webp",
+"sha256": "907ebc2b78226e79f2f06735fdd0cf5f19e9af7a1bfaecd744e5f8021257952f",
+"beyaz_temizle": true,
+"kirp": [
+196,
+35,
+391,
+230
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:ash_knight",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M041_ash_knight_512px.webp",
+"sha256": "b1cd7ddee57fc2d17c50ff50be4c40dfd2db61de036fd58d8057d5eb34782e64",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:ash_knight:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M041_ash_knight_512px.webp",
+"sha256": "b1cd7ddee57fc2d17c50ff50be4c40dfd2db61de036fd58d8057d5eb34782e64",
+"beyaz_temizle": true,
+"kirp": [
+169,
+12,
+384,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lizardman",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M042_lizardman_512px.webp",
+"sha256": "4ea18bb95693458537c0366dc316c4c99b9edd52acd1740e6cb904af73c7de07",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lizardman:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M042_lizardman_512px.webp",
+"sha256": "4ea18bb95693458537c0366dc316c4c99b9edd52acd1740e6cb904af73c7de07",
+"beyaz_temizle": true,
+"kirp": [
+12,
+31,
+269,
+288
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lizardman_warrior",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M043_lizardman_warrior_512px.webp",
+"sha256": "aa15d6afe7c5db0b6058258c83232cbcf27aa38466180103e26730c0cf43b959",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lizardman_warrior:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M043_lizardman_warrior_512px.webp",
+"sha256": "aa15d6afe7c5db0b6058258c83232cbcf27aa38466180103e26730c0cf43b959",
+"kirp": [
+244,
+11,
+479,
+246
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:mudman",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M044_mudman_512px.webp",
+"sha256": "1de62bc6d2e2c19cbf8d266e667ce61d6d177b27c9fb64158ec2b87e9db8ca3f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:mudman:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M044_mudman_512px.webp",
+"sha256": "1de62bc6d2e2c19cbf8d266e667ce61d6d177b27c9fb64158ec2b87e9db8ca3f",
+"beyaz_temizle": true,
+"kirp": [
+153,
+12,
+368,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:sand_man",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M045_sand_man_512px.webp",
+"sha256": "309733659d3e59dd0673d559806f4e2ce879eceb46144d172e3dcb9dc313a890",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:sand_man:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M045_sand_man_512px.webp",
+"sha256": "309733659d3e59dd0673d559806f4e2ce879eceb46144d172e3dcb9dc313a890",
+"beyaz_temizle": true,
+"kirp": [
+12,
+12,
+268,
+268
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lizardman_captain",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M046_lizardman_captain_768px.webp",
+"sha256": "99f00292c17e49494b7d13773740bd4d6296199d435c704d9ea761304a513c6f",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lizardman_captain:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M046_lizardman_captain_768px.webp",
+"sha256": "99f00292c17e49494b7d13773740bd4d6296199d435c704d9ea761304a513c6f",
+"kirp": [
+18,
+35,
+404,
+421
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:flame_rock",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M047_flame_rock_512px.webp",
+"sha256": "6307bcade835117b44cf0cd6dcc81ac5c32498c6c513f92768d71f8c49e725b3",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:flame_rock:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M047_flame_rock_512px.webp",
+"sha256": "6307bcade835117b44cf0cd6dcc81ac5c32498c6c513f92768d71f8c49e725b3",
+"kirp": [
+145,
+12,
+360,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:stone_golem",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M048_stone_golem_512px.webp",
+"sha256": "73f1e083094665aed5228f629094165ea35e2c6bed01093591960bcf50ce8725",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:stone_golem:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M048_stone_golem_512px.webp",
+"sha256": "73f1e083094665aed5228f629094165ea35e2c6bed01093591960bcf50ce8725",
+"kirp": [
+163,
+17,
+373,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:volcanic_rock",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M049_volcanic_rock_512px.webp",
+"sha256": "77803a09473727b340470ffa0cae783d8a316d9be0249aa2d33e0b8c47a32579",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:volcanic_rock:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M049_volcanic_rock_512px.webp",
+"sha256": "77803a09473727b340470ffa0cae783d8a316d9be0249aa2d33e0b8c47a32579",
+"beyaz_temizle": true,
+"kirp": [
+145,
+12,
+360,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:giant_rock",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M050_giant_rock_512px.webp",
+"sha256": "e7a00eb1c9b221af09d042358f5b08315c1f965e1ceadc0f4be8f32a0914ea41",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:giant_rock:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M050_giant_rock_512px.webp",
+"sha256": "e7a00eb1c9b221af09d042358f5b08315c1f965e1ceadc0f4be8f32a0914ea41",
+"kirp": [
+159,
+12,
+374,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dark_stone",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M051_dark_stone_512px.webp",
+"sha256": "2264d5f09277f18af1215b3fcb34e3a94a2dbde7feb1369530de3423e7a34a87",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dark_stone:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M051_dark_stone_512px.webp",
+"sha256": "2264d5f09277f18af1215b3fcb34e3a94a2dbde7feb1369530de3423e7a34a87",
+"beyaz_temizle": true,
+"kirp": [
+138,
+12,
+353,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:giant_golem",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M052_giant_golem_768px.webp",
+"sha256": "1b7abfa5cae02fb89aadd6152a715ccaa95a02eb0a16c8cb58cb148d31289237",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:giant_golem:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M052_giant_golem_768px.webp",
+"sha256": "1b7abfa5cae02fb89aadd6152a715ccaa95a02eb0a16c8cb58cb148d31289237",
+"beyaz_temizle": true,
+"kirp": [
+263,
+17,
+585,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:tree_ghost",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M053_tree_ghost_512px.webp",
+"sha256": "65a1bfd7449949ba6bfc5ababb5a55bd7667f637fb7c1c69e45e945fc32cdfd5",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:tree_ghost:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M053_tree_ghost_512px.webp",
+"sha256": "65a1bfd7449949ba6bfc5ababb5a55bd7667f637fb7c1c69e45e945fc32cdfd5",
+"beyaz_temizle": true,
+"kirp": [
+157,
+12,
+372,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:tree_ghost_variant",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M054_tree_ghost_variant_512px.webp",
+"sha256": "6477ec8b0feb715aefcd075cdaf06929bffeb7cc91078290d060e025f6d08c94",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:tree_ghost_variant:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M054_tree_ghost_variant_512px.webp",
+"sha256": "6477ec8b0feb715aefcd075cdaf06929bffeb7cc91078290d060e025f6d08c94",
+"beyaz_temizle": true,
+"kirp": [
+149,
+12,
+364,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:titan_sapling",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M055_titan_sapling_512px.webp",
+"sha256": "62f9dc138354da8240298f8359dc436cd41dc8ef85b6ce3ef8413fc8a707f37f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:titan_sapling:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M055_titan_sapling_512px.webp",
+"sha256": "62f9dc138354da8240298f8359dc436cd41dc8ef85b6ce3ef8413fc8a707f37f",
+"beyaz_temizle": true,
+"kirp": [
+142,
+17,
+352,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:desert_golem",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M056_desert_golem_512px.webp",
+"sha256": "c5f16220a110d846bd6b59a2215844d0a41b3ff483f47addea0a45912dbfd244",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:desert_golem:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M056_desert_golem_512px.webp",
+"sha256": "c5f16220a110d846bd6b59a2215844d0a41b3ff483f47addea0a45912dbfd244",
+"beyaz_temizle": true,
+"kirp": [
+167,
+12,
+382,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:tree_ghost_king",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M057_tree_ghost_king_768px.webp",
+"sha256": "7292de0ef121227fb839286da6196c3ff64072d543c8b9435ed679bb590631a8",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:tree_ghost_king:p",
+"paket": "yaratik2",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M057_tree_ghost_king_768px.webp",
+"sha256": "7292de0ef121227fb839286da6196c3ff64072d543c8b9435ed679bb590631a8",
+"beyaz_temizle": true,
+"kirp": [
+193,
+17,
+515,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:smilodon",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M058_smilodon_512px.webp",
+"sha256": "ef09b61853bc2e5ce90001ef7c391d676429463995e6118783a5641065fb9e0c",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:smilodon:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M058_smilodon_512px.webp",
+"sha256": "ef09b61853bc2e5ce90001ef7c391d676429463995e6118783a5641065fb9e0c",
+"kirp": [
+12,
+25,
+269,
+282
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wild_smilodon",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M059_wild_smilodon_512px.webp",
+"sha256": "f60ec21f10da071b7d9220cfb1455c70598fea57340717d25001662010e8374f",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wild_smilodon:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M059_wild_smilodon_512px.webp",
+"sha256": "f60ec21f10da071b7d9220cfb1455c70598fea57340717d25001662010e8374f",
+"kirp": [
+243,
+27,
+500,
+284
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:saber_tooth",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M060_saber_tooth_512px.webp",
+"sha256": "a6d0cee5ef2da9bf46e9529f396869943988b013a5f9250acac2f7fa3f617810",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:saber_tooth:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M060_saber_tooth_512px.webp",
+"sha256": "a6d0cee5ef2da9bf46e9529f396869943988b013a5f9250acac2f7fa3f617810",
+"beyaz_temizle": true,
+"kirp": [
+13,
+54,
+249,
+290
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:machairodus",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M061_machairodus_512px.webp",
+"sha256": "3a98a22f1fe7aecd4305cc3f9b7f830ff8b0adc0fed348a42007e851f2ff2f33",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:machairodus:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M061_machairodus_512px.webp",
+"sha256": "3a98a22f1fe7aecd4305cc3f9b7f830ff8b0adc0fed348a42007e851f2ff2f33",
+"kirp": [
+248,
+42,
+500,
+294
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:meganthereon",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M062_meganthereon_768px.webp",
+"sha256": "44dc7441de5231d80cec041271fcbbac6e2de7678e8ad537bf14f1d59eec4a2a",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:meganthereon:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M062_meganthereon_768px.webp",
+"sha256": "44dc7441de5231d80cec041271fcbbac6e2de7678e8ad537bf14f1d59eec4a2a",
+"kirp": [
+18,
+18,
+404,
+404
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M063_troll_512px.webp",
+"sha256": "3634c8d673d6fa1f16da1c2642b16ada425a8c82de0766a9ea8767c5f940d5c1",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M063_troll_512px.webp",
+"sha256": "3634c8d673d6fa1f16da1c2642b16ada425a8c82de0766a9ea8767c5f940d5c1",
+"kirp": [
+243,
+10,
+488,
+255
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll_warrior",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M064_troll_warrior_512px.webp",
+"sha256": "5e4529ae349f9453c3947ae97b423e4982e797b667f593529d7a11bc012aaed1",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll_warrior:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M064_troll_warrior_512px.webp",
+"sha256": "5e4529ae349f9453c3947ae97b423e4982e797b667f593529d7a11bc012aaed1",
+"beyaz_temizle": true,
+"kirp": [
+18,
+18,
+268,
+268
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll_shaman",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M065_troll_shaman_512px.webp",
+"sha256": "0a9feabd29d3a62e08682ea29dc5de49069e013a5b9e6e9d0245ab2e765a98b7",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll_shaman:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M065_troll_shaman_512px.webp",
+"sha256": "0a9feabd29d3a62e08682ea29dc5de49069e013a5b9e6e9d0245ab2e765a98b7",
+"beyaz_temizle": true,
+"kirp": [
+204,
+10,
+420,
+226
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll_witch_doctor",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M066_troll_witch_doctor_512px.webp",
+"sha256": "9e93d538de897ecf5ce0a6d7d624610121a058f79ae0e0ebe62992e4eb27b77e",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll_witch_doctor:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M066_troll_witch_doctor_512px.webp",
+"sha256": "9e93d538de897ecf5ce0a6d7d624610121a058f79ae0e0ebe62992e4eb27b77e",
+"beyaz_temizle": true,
+"kirp": [
+46,
+11,
+268,
+233
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll_berserker",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M067_troll_berserker_512px.webp",
+"sha256": "8c7e92ada8a58d51976684eaeb44be6cf60ff2b7cd36c780c0e19e701f0be98b",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll_berserker:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M067_troll_berserker_512px.webp",
+"sha256": "8c7e92ada8a58d51976684eaeb44be6cf60ff2b7cd36c780c0e19e701f0be98b",
+"kirp": [
+243,
+14,
+489,
+260
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:half_troll_warrior",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M068_half_troll_warrior_512px.webp",
+"sha256": "190ae89317a5a40db2e1150f5e7b9118a616a5fe201fbed903bedb8efa35588d",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:half_troll_warrior:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M068_half_troll_warrior_512px.webp",
+"sha256": "190ae89317a5a40db2e1150f5e7b9118a616a5fe201fbed903bedb8efa35588d",
+"beyaz_temizle": true,
+"kirp": [
+157,
+12,
+372,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll_captain",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M069_troll_captain_512px.webp",
+"sha256": "539c4748ad8c0fbd22dae2141f12e905dbe3ab14741fa6cd07b09d586821d85f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll_captain:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M069_troll_captain_512px.webp",
+"sha256": "539c4748ad8c0fbd22dae2141f12e905dbe3ab14741fa6cd07b09d586821d85f",
+"beyaz_temizle": true,
+"kirp": [
+162,
+24,
+365,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:half_troll_captain",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M070_half_troll_captain_512px.webp",
+"sha256": "2d28ecdca0490201b05e2f6ca00f8b942cca1884a8c127609e847726bb5b6227",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:half_troll_captain:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M070_half_troll_captain_512px.webp",
+"sha256": "2d28ecdca0490201b05e2f6ca00f8b942cca1884a8c127609e847726bb5b6227",
+"kirp": [
+139,
+12,
+354,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:troll_king",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M071_troll_king_768px.webp",
+"sha256": "85b59d9cc7af990a0fefa57bd7cc528518911a5d9c7b6a603d4ad63f57315a03",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:troll_king:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M071_troll_king_768px.webp",
+"sha256": "85b59d9cc7af990a0fefa57bd7cc528518911a5d9c7b6a603d4ad63f57315a03",
+"beyaz_temizle": true,
+"kirp": [
+20,
+26,
+403,
+409
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:centaur",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M072_centaur_512px.webp",
+"sha256": "83a1e584eb5dbc7180934f8197c92d841107948a60e3471c738fa7b0d79b7dd7",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:centaur:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M072_centaur_512px.webp",
+"sha256": "83a1e584eb5dbc7180934f8197c92d841107948a60e3471c738fa7b0d79b7dd7",
+"kirp": [
+16,
+10,
+269,
+263
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:centaur_ranger",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M073_centaur_ranger_512px.webp",
+"sha256": "291061a952ac7c3b45f523ed2a6855e564559ed7fe8df94c03ca18deb41314af",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:centaur_ranger:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M073_centaur_ranger_512px.webp",
+"sha256": "291061a952ac7c3b45f523ed2a6855e564559ed7fe8df94c03ca18deb41314af",
+"kirp": [
+245,
+11,
+473,
+239
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:centaur_archer",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M074_centaur_archer_512px.webp",
+"sha256": "e448adbf1e0a6ad5fcd4f48208d14e1d777269ed04da55c49654445840df845e",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:centaur_archer:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M074_centaur_archer_512px.webp",
+"sha256": "e448adbf1e0a6ad5fcd4f48208d14e1d777269ed04da55c49654445840df845e",
+"beyaz_temizle": true,
+"kirp": [
+106,
+12,
+321,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:centaur_sniper",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M075_centaur_sniper_512px.webp",
+"sha256": "81f4920638027d624349ec8302d62709567355878c7381e7e3ae776a138fd53c",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:centaur_sniper:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M075_centaur_sniper_512px.webp",
+"sha256": "81f4920638027d624349ec8302d62709567355878c7381e7e3ae776a138fd53c",
+"beyaz_temizle": true,
+"kirp": [
+243,
+31,
+500,
+288
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:centaur_captain",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M076_centaur_captain_768px.webp",
+"sha256": "a9b0764670264b94a23ddf3c6aeb528c0359c539c122132acf01b7b505d11aa5",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:centaur_captain:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M076_centaur_captain_768px.webp",
+"sha256": "a9b0764670264b94a23ddf3c6aeb528c0359c539c122132acf01b7b505d11aa5",
+"beyaz_temizle": true,
+"kirp": [
+30,
+91,
+404,
+465
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:falcon",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M077_falcon_512px.webp",
+"sha256": "d8a6bc4da51bc8b0cfeaeb83ef084e94a758bb1d6bfd2b319bc95d1469dcb1d7",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:falcon:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M077_falcon_512px.webp",
+"sha256": "d8a6bc4da51bc8b0cfeaeb83ef084e94a758bb1d6bfd2b319bc95d1469dcb1d7",
+"kirp": [
+243,
+17,
+500,
+274
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:crimson_wing",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M078_crimson_wing_512px.webp",
+"sha256": "2d4ecaf981970aacf06c49fa33aa4bea68f369762acd259cff1d1b13ecf113de",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:crimson_wing:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M078_crimson_wing_512px.webp",
+"sha256": "2d4ecaf981970aacf06c49fa33aa4bea68f369762acd259cff1d1b13ecf113de",
+"beyaz_temizle": true,
+"kirp": [
+14,
+28,
+269,
+283
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:hornet",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M079_hornet_512px.webp",
+"sha256": "e7a8d36f26257fd7f07c99a354b380bfa9238aaf3bebb2210c0fa2215ec09139",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:hornet:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M079_hornet_512px.webp",
+"sha256": "e7a8d36f26257fd7f07c99a354b380bfa9238aaf3bebb2210c0fa2215ec09139",
+"beyaz_temizle": true,
+"kirp": [
+243,
+26,
+500,
+283
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:harpy",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M080_harpy_512px.webp",
+"sha256": "cfc19999c1198a5d70255ff690598df2e43e3b53dd10150b7d8674b9797ddd97",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:harpy:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M080_harpy_512px.webp",
+"sha256": "cfc19999c1198a5d70255ff690598df2e43e3b53dd10150b7d8674b9797ddd97",
+"beyaz_temizle": true,
+"kirp": [
+161,
+14,
+373,
+226
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:raven_harpy",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M081_raven_harpy_512px.webp",
+"sha256": "df5d5046486d394fda4f21cc30394559a6e9a9419f55a009f589985e3ef563d4",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:raven_harpy:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M081_raven_harpy_512px.webp",
+"sha256": "df5d5046486d394fda4f21cc30394559a6e9a9419f55a009f589985e3ef563d4",
+"kirp": [
+153,
+18,
+362,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:gargoyle",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M082_gargoyle_512px.webp",
+"sha256": "aa3bfd154f25cabf0ab13e11d79d14c58232e593344160570817550477102e3b",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:gargoyle:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M082_gargoyle_512px.webp",
+"sha256": "aa3bfd154f25cabf0ab13e11d79d14c58232e593344160570817550477102e3b",
+"kirp": [
+155,
+20,
+362,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:harpy_queen",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M083_harpy_queen_768px.webp",
+"sha256": "d54e3717226f8a595e6c27665df2161c1ff1ff85b8ed7f0bbb1460938cf25e2a",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:harpy_queen:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M083_harpy_queen_768px.webp",
+"sha256": "d54e3717226f8a595e6c27665df2161c1ff1ff85b8ed7f0bbb1460938cf25e2a",
+"beyaz_temizle": true,
+"kirp": [
+245,
+18,
+567,
+340
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:ape",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M084_ape_512px.webp",
+"sha256": "7489d4ce0133c9ce966982df3878fab5c3abd17ab080ee5c5a857192b73bce3b",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:ape:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M084_ape_512px.webp",
+"sha256": "7489d4ce0133c9ce966982df3878fab5c3abd17ab080ee5c5a857192b73bce3b",
+"beyaz_temizle": true,
+"kirp": [
+145,
+12,
+360,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:glyptodont",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M085_glyptodont_512px.webp",
+"sha256": "faf51cfcba5f24efdcd69478282ad10d848f1d3e3c575a5e081fdf957e8b1093",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:glyptodont:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M085_glyptodont_512px.webp",
+"sha256": "faf51cfcba5f24efdcd69478282ad10d848f1d3e3c575a5e081fdf957e8b1093",
+"kirp": [
+258,
+49,
+499,
+290
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:twin_ape",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M086_twin_ape_512px.webp",
+"sha256": "c96f923ea632f375ccf5b67d0c81bd96bd3f494a900923085c0f7d3a64f4e601",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:twin_ape:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M086_twin_ape_512px.webp",
+"sha256": "c96f923ea632f375ccf5b67d0c81bd96bd3f494a900923085c0f7d3a64f4e601",
+"kirp": [
+145,
+12,
+360,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:stegodon",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M087_stegodon_512px.webp",
+"sha256": "f1faf324db4fa0d3f59a7782d3a33a36b08eee67f8c0bafd588ad918dc3c2535",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:stegodon:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M087_stegodon_512px.webp",
+"sha256": "f1faf324db4fa0d3f59a7782d3a33a36b08eee67f8c0bafd588ad918dc3c2535",
+"beyaz_temizle": true,
+"kirp": [
+251,
+52,
+499,
+300
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:mastodon",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M088_mastodon_512px.webp",
+"sha256": "ae9dc50de159d97c3420f4dabe981ee3f6f317259fd2c712a4f80d24a2a9e068",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:mastodon:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M088_mastodon_512px.webp",
+"sha256": "ae9dc50de159d97c3420f4dabe981ee3f6f317259fd2c712a4f80d24a2a9e068",
+"beyaz_temizle": true,
+"kirp": [
+12,
+52,
+263,
+303
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lycan",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M089_lycan_512px.webp",
+"sha256": "b0daf14baa747ce65edda4c60addb1a2a02f0661dcd58697be7b55b84f497b2f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lycan:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M089_lycan_512px.webp",
+"sha256": "b0daf14baa747ce65edda4c60addb1a2a02f0661dcd58697be7b55b84f497b2f",
+"beyaz_temizle": true,
+"kirp": [
+243,
+10,
+489,
+256
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:loup_garou",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M090_loup_garou_512px.webp",
+"sha256": "59af2682d95c0bb139ce76d5351e2de31ad6153c3d6c79fb8e001438d3764953",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:loup_garou:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M090_loup_garou_512px.webp",
+"sha256": "59af2682d95c0bb139ce76d5351e2de31ad6153c3d6c79fb8e001438d3764953",
+"kirp": [
+37,
+11,
+268,
+242
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:minotaur",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M091_minotaur_512px.webp",
+"sha256": "39cbf49323f5a8a171621a44cf17b204157cf1828827c48f331190c792a5e77a",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:minotaur:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M091_minotaur_512px.webp",
+"sha256": "39cbf49323f5a8a171621a44cf17b204157cf1828827c48f331190c792a5e77a",
+"kirp": [
+135,
+12,
+350,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:leader_of_barbarian",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M092_leader_of_barbarian_512px.webp",
+"sha256": "d870737b78c3001e63e65deea07897b05af02027849e1f473ab469a18ad316a3",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:leader_of_barbarian:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M092_leader_of_barbarian_512px.webp",
+"sha256": "d870737b78c3001e63e65deea07897b05af02027849e1f473ab469a18ad316a3",
+"kirp": [
+129,
+12,
+344,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:manticore",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M093_manticore_768px.webp",
+"sha256": "fdd830f69c96c13fd85d9335224a72ad12068922b25d4c9726a927f3ee4aabf1",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:manticore:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M093_manticore_768px.webp",
+"sha256": "fdd830f69c96c13fd85d9335224a72ad12068922b25d4c9726a927f3ee4aabf1",
+"beyaz_temizle": true,
+"kirp": [
+365,
+12,
+735,
+382
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:ghost",
+"paket": "yaratik4",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M094_ghost_512px.webp",
+"sha256": "2aabf3842bbff2b8e84bd26d9aae5f77af1ea06e6ee93a631988f3b86205ff4a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:ghost:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M094_ghost_512px.webp",
+"sha256": "2aabf3842bbff2b8e84bd26d9aae5f77af1ea06e6ee93a631988f3b86205ff4a",
+"beyaz_temizle": true,
+"kirp": [
+28,
+20,
+268,
+260
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:ghost_warrior",
+"paket": "yaratik4",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M095_ghost_warrior_512px.webp",
+"sha256": "4936d3fb0f55cfb20ebcb1127775bb10ceca482f73a3a5e83880e720b8d29e7b",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:ghost_warrior:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M095_ghost_warrior_512px.webp",
+"sha256": "4936d3fb0f55cfb20ebcb1127775bb10ceca482f73a3a5e83880e720b8d29e7b",
+"beyaz_temizle": true,
+"kirp": [
+136,
+12,
+346,
+222
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:specter",
+"paket": "yaratik4",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M096_specter_512px.webp",
+"sha256": "a2aba8669ec3f885572d15d868e2520b8fd90b5d11f819092009b9fe20b3643a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:specter:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M096_specter_512px.webp",
+"sha256": "a2aba8669ec3f885572d15d868e2520b8fd90b5d11f819092009b9fe20b3643a",
+"beyaz_temizle": true,
+"kirp": [
+154,
+12,
+369,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wraith",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M097_wraith_512px.webp",
+"sha256": "50c78b4e25abc5c841fcce80bd6ddca232e0d6e9d5e4175529f821690fa4cc39",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wraith:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M097_wraith_512px.webp",
+"sha256": "50c78b4e25abc5c841fcce80bd6ddca232e0d6e9d5e4175529f821690fa4cc39",
+"beyaz_temizle": true,
+"kirp": [
+244,
+21,
+500,
+277
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:phantom",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M098_phantom_512px.webp",
+"sha256": "3c37390c02d934d6fb72a5b8c123a9a783316acbfe5b3a7a5982592f6648d3ae",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:phantom:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M098_phantom_512px.webp",
+"sha256": "3c37390c02d934d6fb72a5b8c123a9a783316acbfe5b3a7a5982592f6648d3ae",
+"beyaz_temizle": true,
+"kirp": [
+25,
+10,
+269,
+254
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:shadow",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M099_shadow_512px.webp",
+"sha256": "201d9ffa07bb84669b324ab08b285c85152c5a6094f64534ef560d0601c38951",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:shadow:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M099_shadow_512px.webp",
+"sha256": "201d9ffa07bb84669b324ab08b285c85152c5a6094f64534ef560d0601c38951",
+"beyaz_temizle": true,
+"kirp": [
+243,
+15,
+481,
+253
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:red_ghost",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M100_red_ghost_512px.webp",
+"sha256": "698c0c192af0b8711addf0545fac81fb11992e249eedb9e0459efab16de399b3",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:red_ghost:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M100_red_ghost_512px.webp",
+"sha256": "698c0c192af0b8711addf0545fac81fb11992e249eedb9e0459efab16de399b3",
+"beyaz_temizle": true,
+"kirp": [
+160,
+13,
+374,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wandering_spectre",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M101_wandering_spectre_512px.webp",
+"sha256": "5005140b24620d805a29b2b5bb09332edd50ce69e191ebf7325c89f9da5fc51b",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wandering_spectre:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M101_wandering_spectre_512px.webp",
+"sha256": "5005140b24620d805a29b2b5bb09332edd50ce69e191ebf7325c89f9da5fc51b",
+"beyaz_temizle": true,
+"kirp": [
+244,
+11,
+494,
+261
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:shadow_spectre",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M102_shadow_spectre_512px.webp",
+"sha256": "a842900eab95487c4741fbb9ec7c2df673f93777fa9d26b3fd2459fbe15ea5a3",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:shadow_spectre:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M102_shadow_spectre_512px.webp",
+"sha256": "a842900eab95487c4741fbb9ec7c2df673f93777fa9d26b3fd2459fbe15ea5a3",
+"beyaz_temizle": true,
+"kirp": [
+165,
+12,
+380,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:mana_spectre",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M103_mana_spectre_512px.webp",
+"sha256": "13947bce4ee2351f46a24a0331f636db79a4fb7fd90bcafeeb08ea4c6816cf9c",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:mana_spectre:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M103_mana_spectre_512px.webp",
+"sha256": "13947bce4ee2351f46a24a0331f636db79a4fb7fd90bcafeeb08ea4c6816cf9c",
+"beyaz_temizle": true,
+"kirp": [
+137,
+12,
+352,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:mage_ghost",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M104_mage_ghost_512px.webp",
+"sha256": "bf3b71e31d556de8159fd2938655e0f97429136e16fb70c81f562ece308566c8",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:mage_ghost:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M104_mage_ghost_512px.webp",
+"sha256": "bf3b71e31d556de8159fd2938655e0f97429136e16fb70c81f562ece308566c8",
+"beyaz_temizle": true,
+"kirp": [
+172,
+12,
+387,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:wandering_knight_ghost",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M105_wandering_knight_ghost_512px.webp",
+"sha256": "bd1b08cdffde3d40bc2d29b677e25196edbe8aed9f036d686c88626c692fbc16",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:wandering_knight_ghost:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M105_wandering_knight_ghost_512px.webp",
+"sha256": "bd1b08cdffde3d40bc2d29b677e25196edbe8aed9f036d686c88626c692fbc16",
+"beyaz_temizle": true,
+"kirp": [
+187,
+12,
+402,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:mana_predator",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M106_mana_predator_768px.webp",
+"sha256": "6ae58b2baf2ad3c5c76b5776d87a83d698b20f99dd92fe98c0d4bf869ebac8c4",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:mana_predator:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M106_mana_predator_768px.webp",
+"sha256": "6ae58b2baf2ad3c5c76b5776d87a83d698b20f99dd92fe98c0d4bf869ebac8c4",
+"beyaz_temizle": true,
+"kirp": [
+227,
+17,
+551,
+341
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dark_soldier",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M107_dark_soldier_512px.webp",
+"sha256": "abe620d226c84efce6aa1bc19c0abb6b25e41a5b7a8919fa540b9280c28fcf85",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dark_soldier:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M107_dark_soldier_512px.webp",
+"sha256": "abe620d226c84efce6aa1bc19c0abb6b25e41a5b7a8919fa540b9280c28fcf85",
+"kirp": [
+150,
+12,
+365,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:black_guard",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M108_black_guard_512px.webp",
+"sha256": "ffee3f17d1defcf2519dbadacce6dd5c922dcc37e40f9136b6140230b53efc8e",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:black_guard:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M108_black_guard_512px.webp",
+"sha256": "ffee3f17d1defcf2519dbadacce6dd5c922dcc37e40f9136b6140230b53efc8e",
+"kirp": [
+151,
+10,
+367,
+226
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:doom_soldier",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M109_doom_soldier_512px.webp",
+"sha256": "840591c0dd1414d8cf88295ac958b7cae0910e75d0d84154c609f780f902d996",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:doom_soldier:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M109_doom_soldier_512px.webp",
+"sha256": "840591c0dd1414d8cf88295ac958b7cae0910e75d0d84154c609f780f902d996",
+"kirp": [
+148,
+12,
+363,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dark_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M110_dark_knight_512px.webp",
+"sha256": "aba4cb4909e801ea997bf6c1794cbf170c1589e5eb8a1402f6880783626742c9",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dark_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M110_dark_knight_512px.webp",
+"sha256": "aba4cb4909e801ea997bf6c1794cbf170c1589e5eb8a1402f6880783626742c9",
+"beyaz_temizle": true,
+"kirp": [
+166,
+12,
+381,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:shade_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M111_shade_knight_512px.webp",
+"sha256": "751f02f14ea8baf293c388564a3076412af6a43ffd18ab83fb8a04921522ce3a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:shade_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M111_shade_knight_512px.webp",
+"sha256": "751f02f14ea8baf293c388564a3076412af6a43ffd18ab83fb8a04921522ce3a",
+"beyaz_temizle": true,
+"kirp": [
+148,
+12,
+363,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:shadow_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M112_shadow_knight_512px.webp",
+"sha256": "5657b535f2ea0f23dcfa46c75e015ddfd7cf8525e9520fd244106f22aea5f98d",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:shadow_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M112_shadow_knight_512px.webp",
+"sha256": "5657b535f2ea0f23dcfa46c75e015ddfd7cf8525e9520fd244106f22aea5f98d",
+"beyaz_temizle": true,
+"kirp": [
+202,
+12,
+417,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dread_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M113_dread_knight_512px.webp",
+"sha256": "f1bfbd0c09a8f75f09e130caa3c549a98d54628f12d93f63430bfaf205733160",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dread_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M113_dread_knight_512px.webp",
+"sha256": "f1bfbd0c09a8f75f09e130caa3c549a98d54628f12d93f63430bfaf205733160",
+"kirp": [
+191,
+12,
+406,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:doom_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M114_doom_knight_512px.webp",
+"sha256": "03cdd87651729f390259163584549557dadfc7405a470c4fba82fa57a0dd695b",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:doom_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M114_doom_knight_512px.webp",
+"sha256": "03cdd87651729f390259163584549557dadfc7405a470c4fba82fa57a0dd695b",
+"kirp": [
+149,
+12,
+364,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:revenge_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M115_revenge_knight_512px.webp",
+"sha256": "4aca1b35505659a91fb0083c31f7d01592f0f2a9e6d6bdb09c2ac8e39159154f",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:revenge_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M115_revenge_knight_512px.webp",
+"sha256": "4aca1b35505659a91fb0083c31f7d01592f0f2a9e6d6bdb09c2ac8e39159154f",
+"beyaz_temizle": true,
+"kirp": [
+125,
+12,
+340,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:death_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M116_death_knight_768px.webp",
+"sha256": "ba4542c3a76e1a3f0989223f3a8c038da783a2cb7896169130e193f9e2fee5c9",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:death_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M116_death_knight_768px.webp",
+"sha256": "ba4542c3a76e1a3f0989223f3a8c038da783a2cb7896169130e193f9e2fee5c9",
+"beyaz_temizle": true,
+"kirp": [
+198,
+17,
+520,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:evil_wizard",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M117_evil_wizard_512px.webp",
+"sha256": "fea8d501bfdbd790c1b59c2602a1f95cff1e250b257dba616df87cf9d8149e88",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:evil_wizard:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M117_evil_wizard_512px.webp",
+"sha256": "fea8d501bfdbd790c1b59c2602a1f95cff1e250b257dba616df87cf9d8149e88",
+"beyaz_temizle": true,
+"kirp": [
+93,
+12,
+308,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:skeleton_lord",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M118_skeleton_lord_512px.webp",
+"sha256": "89b2c685b4b868a8b072668b60a024c32573d204bcd431a9c25a37fe634c09c6",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:skeleton_lord:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M118_skeleton_lord_512px.webp",
+"sha256": "89b2c685b4b868a8b072668b60a024c32573d204bcd431a9c25a37fe634c09c6",
+"beyaz_temizle": true,
+"kirp": [
+137,
+12,
+352,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:death_wizard",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M119_death_wizard_512px.webp",
+"sha256": "93ec1fc6c71b056b287780b00ecb3484bca34bfe97c57a50e6089d0279a67a27",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:death_wizard:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M119_death_wizard_512px.webp",
+"sha256": "93ec1fc6c71b056b287780b00ecb3484bca34bfe97c57a50e6089d0279a67a27",
+"beyaz_temizle": true,
+"kirp": [
+127,
+12,
+342,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:reaper",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M120_reaper_512px.webp",
+"sha256": "1ff16f84edc0730eafde1cebd628eb2386083d4ef26e790dcc3b750206b6b81a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:reaper:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M120_reaper_512px.webp",
+"sha256": "1ff16f84edc0730eafde1cebd628eb2386083d4ef26e790dcc3b750206b6b81a",
+"beyaz_temizle": true,
+"kirp": [
+187,
+12,
+402,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:screamer",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M121_screamer_512px.webp",
+"sha256": "6fee47ef665940ed74f86fe74e74c75a09ab3b41e38d1d09102e613dc03d16f1",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:screamer:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M121_screamer_512px.webp",
+"sha256": "6fee47ef665940ed74f86fe74e74c75a09ab3b41e38d1d09102e613dc03d16f1",
+"beyaz_temizle": true,
+"kirp": [
+243,
+25,
+487,
+269
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lamentation",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M122_lamentation_512px.webp",
+"sha256": "8c2ebec2edab815a0dce3e3b0885e6e9a8f5edb6c91804fa0a0b951c1e77a217",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lamentation:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M122_lamentation_512px.webp",
+"sha256": "8c2ebec2edab815a0dce3e3b0885e6e9a8f5edb6c91804fa0a0b951c1e77a217",
+"beyaz_temizle": true,
+"kirp": [
+26,
+12,
+268,
+254
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lich",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M123_lich_768px.webp",
+"sha256": "4050672ab7475298e96c31bc069fb63d923cc6163fec0f5b785908ea75a3d107",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lich:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M123_lich_768px.webp",
+"sha256": "4050672ab7475298e96c31bc069fb63d923cc6163fec0f5b785908ea75a3d107",
+"beyaz_temizle": true,
+"kirp": [
+212,
+18,
+531,
+337
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dark_mare",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M124_dark_mare_512px.webp",
+"sha256": "0c69b0c4101630db778e771c24c12a1f630d5432aa19d627c5d2fe0072eb5e9d",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dark_mare:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M124_dark_mare_512px.webp",
+"sha256": "0c69b0c4101630db778e771c24c12a1f630d5432aa19d627c5d2fe0072eb5e9d",
+"beyaz_temizle": true,
+"kirp": [
+12,
+16,
+269,
+273
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:shade_mare",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M125_shade_mare_512px.webp",
+"sha256": "bca5045a36fad7d2dff5ee05ea5c8d2003fb3ca24511b08387663ff16cbe536a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:shade_mare:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M125_shade_mare_512px.webp",
+"sha256": "bca5045a36fad7d2dff5ee05ea5c8d2003fb3ca24511b08387663ff16cbe536a",
+"beyaz_temizle": true,
+"kirp": [
+243,
+17,
+500,
+274
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:death_mare",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M126_death_mare_512px.webp",
+"sha256": "88ab163f669e05ac174b0fc32e8352a5ad40e3a010114064c1ee0f27b65aa464",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:death_mare:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M126_death_mare_512px.webp",
+"sha256": "88ab163f669e05ac174b0fc32e8352a5ad40e3a010114064c1ee0f27b65aa464",
+"beyaz_temizle": true,
+"kirp": [
+18,
+10,
+268,
+260
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dread_mare",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M127_dread_mare_512px.webp",
+"sha256": "33239626a019bf7c8a3677deaf5b7ad9ed9e7da4b0e8ff3e6e28ecc99427a5b3",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dread_mare:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M127_dread_mare_512px.webp",
+"sha256": "33239626a019bf7c8a3677deaf5b7ad9ed9e7da4b0e8ff3e6e28ecc99427a5b3",
+"beyaz_temizle": true,
+"kirp": [
+25,
+10,
+268,
+253
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lamia",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M128_lamia_512px.webp",
+"sha256": "71c3da0bc2ee5176e6ce79e070a09bc77bf436443584b984f15dc461d247864a",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lamia:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M128_lamia_512px.webp",
+"sha256": "71c3da0bc2ee5176e6ce79e070a09bc77bf436443584b984f15dc461d247864a",
+"beyaz_temizle": true,
+"kirp": [
+107,
+12,
+322,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:nightmare",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M129_nightmare_512px.webp",
+"sha256": "742e36d1e15cf439a146a15431030b6446fe1e3f4ba7a2e53597492a9b672bef",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:nightmare:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M129_nightmare_512px.webp",
+"sha256": "742e36d1e15cf439a146a15431030b6446fe1e3f4ba7a2e53597492a9b672bef",
+"kirp": [
+152,
+16,
+363,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dragon_servant",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M130_dragon_servant_512px.webp",
+"sha256": "f447746500a7e3bffde3f78e36343927182726720a8ad4a758080340af91ac19",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dragon_servant:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M130_dragon_servant_512px.webp",
+"sha256": "f447746500a7e3bffde3f78e36343927182726720a8ad4a758080340af91ac19",
+"beyaz_temizle": true,
+"kirp": [
+12,
+17,
+269,
+274
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dragon_knight",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M131_dragon_knight_512px.webp",
+"sha256": "3337fc8c9e84dfa5f914bf690b0ce49e87b3cf1e8f32c0e46d417f2261ec2e34",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dragon_knight:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M131_dragon_knight_512px.webp",
+"sha256": "3337fc8c9e84dfa5f914bf690b0ce49e87b3cf1e8f32c0e46d417f2261ec2e34",
+"kirp": [
+180,
+12,
+395,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:snake_queen",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M132_snake_queen_512px.webp",
+"sha256": "55d5a5e425c0aff487bc0146d14cf5edabfdc59c7427d3c67d3f386881cc1a9d",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:snake_queen:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M132_snake_queen_512px.webp",
+"sha256": "55d5a5e425c0aff487bc0146d14cf5edabfdc59c7427d3c67d3f386881cc1a9d",
+"kirp": [
+152,
+12,
+367,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:red_dragon_hatchling",
+"paket": "yaratik3",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M133_red_dragon_hatchling_768px.webp",
+"sha256": "5221a769f750d1176fb9f6b6977a523ac2a510a51ac02072319024e007ae24fe",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:red_dragon_hatchling:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M133_red_dragon_hatchling_768px.webp",
+"sha256": "5221a769f750d1176fb9f6b6977a523ac2a510a51ac02072319024e007ae24fe",
+"kirp": [
+364,
+98,
+750,
+484
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:bone_dragon",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M134_bone_dragon_768px.webp",
+"sha256": "3125ece0bff5e5ea9f6e6d245d8d82dbe6480770f8b4adfd1d942d3298ca6aab",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:bone_dragon:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M134_bone_dragon_768px.webp",
+"sha256": "3125ece0bff5e5ea9f6e6d245d8d82dbe6480770f8b4adfd1d942d3298ca6aab",
+"beyaz_temizle": true,
+"kirp": [
+18,
+43,
+404,
+429
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:blue_dragon",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M135_blue_dragon_768px.webp",
+"sha256": "543687cfa78d566e1e3411ae1fd81013c63c087358fd07822dbbc3618d4300f5",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:blue_dragon:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M135_blue_dragon_768px.webp",
+"sha256": "543687cfa78d566e1e3411ae1fd81013c63c087358fd07822dbbc3618d4300f5",
+"beyaz_temizle": true,
+"kirp": [
+364,
+34,
+750,
+420
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:dark_dragon",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M136_dark_dragon_768px.webp",
+"sha256": "0556cc3c9282bf1e15dab3255545da56103937a58150575be2efb4fae1da9d1a",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:dark_dragon:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M136_dark_dragon_768px.webp",
+"sha256": "0556cc3c9282bf1e15dab3255545da56103937a58150575be2efb4fae1da9d1a",
+"beyaz_temizle": true,
+"kirp": [
+18,
+29,
+404,
+415
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:gold_dragon",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M137_gold_dragon_768px.webp",
+"sha256": "72d05eb04903ddd40223ce3aad71d0702695ac11daaa35e54330b2cde8864493",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:gold_dragon:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M137_gold_dragon_768px.webp",
+"sha256": "72d05eb04903ddd40223ce3aad71d0702695ac11daaa35e54330b2cde8864493",
+"kirp": [
+364,
+37,
+750,
+423
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:red_dragon",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M138_red_dragon_768px.webp",
+"sha256": "3ca2b588623a88beb360f31beda07d09c15fa519dbfadc783ea85888e4f8f6c6",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:red_dragon:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M138_red_dragon_768px.webp",
+"sha256": "3ca2b588623a88beb360f31beda07d09c15fa519dbfadc783ea85888e4f8f6c6",
+"kirp": [
+18,
+31,
+404,
+417
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:devsolucan",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M139_devsolucan_768px.webp",
+"sha256": "7d4773fbf305edcbb9691dd7b6bb9350e8067e547d343a0da465d090621350ad",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:devsolucan:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M139_devsolucan_768px.webp",
+"sha256": "7d4773fbf305edcbb9691dd7b6bb9350e8067e547d343a0da465d090621350ad",
+"beyaz_temizle": true,
+"kirp": [
+366,
+30,
+753,
+417
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:erlik",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M140_erlik_768px.webp",
+"sha256": "dc15c17f0981aa8c73be3c643ab8cab1172846aa29807c90eec95219cbabadd4",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:erlik:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M140_erlik_768px.webp",
+"sha256": "dc15c17f0981aa8c73be3c643ab8cab1172846aa29807c90eec95219cbabadd4",
+"beyaz_temizle": true,
+"kirp": [
+273,
+17,
+595,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:bozdag",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M141_bozdag_768px.webp",
+"sha256": "5656f5d8bc47cb2792196106329ee5db17142583ad3cd3f9b0139688f21c71b6",
+"beyaz_temizle": true,
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:bozdag:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M141_bozdag_768px.webp",
+"sha256": "5656f5d8bc47cb2792196106329ee5db17142583ad3cd3f9b0139688f21c71b6",
+"beyaz_temizle": true,
+"kirp": [
+247,
+17,
+569,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:tepegoz",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M142_tepegoz_768px.webp",
+"sha256": "f95b97fa42fac60dab17d9ef7279f72ee569918f3eb1fefa7a62af0fa51b283f",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:tepegoz:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M142_tepegoz_768px.webp",
+"sha256": "f95b97fa42fac60dab17d9ef7279f72ee569918f3eb1fefa7a62af0fa51b283f",
+"kirp": [
+206,
+17,
+528,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:kristalbekci",
+"paket": "yaratik3",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M143_kristalbekci_512px.webp",
+"sha256": "391941d77ce89b2621bf05892cdf936940620284a1b722f5e551f59d18e98461",
+"beyaz_temizle": true,
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:kristalbekci:p",
+"paket": "yaratik3",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M143_kristalbekci_512px.webp",
+"sha256": "391941d77ce89b2621bf05892cdf936940620284a1b722f5e551f59d18e98461",
+"beyaz_temizle": true,
+"kirp": [
+165,
+12,
+380,
+227
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:lavyurek",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M144_lavyurek_768px.webp",
+"sha256": "674e194d132073d8f757d042cb817ef938e33ca57801039ac97dd1c66336e1ed",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:lavyurek:p",
+"paket": "yaratik4",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M144_lavyurek_768px.webp",
+"sha256": "674e194d132073d8f757d042cb817ef938e33ca57801039ac97dd1c66336e1ed",
+"kirp": [
+173,
+17,
+495,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:karaduman",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M145_karaduman_768px.webp",
+"sha256": "8159603878b99711d11bef453079784dadf44deb9391a47f46ca2d2ddc098cc5",
+"boyut": [
+512,
+512
+],
+"kalite": 88
+},
+{
+"k": "yaratik:karaduman:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M145_karaduman_768px.webp",
+"sha256": "8159603878b99711d11bef453079784dadf44deb9391a47f46ca2d2ddc098cc5",
+"kirp": [
+191,
+16,
+514,
+339
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+},
+{
+"k": "yaratik:rabbit",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M146_rabbit_512px.webp",
+"sha256": "ed054192a8f29dc9e420bc7c30f79b2b89192c454b3a8f52451b09f054c9b7a2",
+"boyut": [
+384,
+384
+],
+"kalite": 88
+},
+{
+"k": "yaratik:rabbit:p",
+"paket": "yaratik1",
+"kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M146_rabbit_512px.webp",
+"sha256": "ed054192a8f29dc9e420bc7c30f79b2b89192c454b3a8f52451b09f054c9b7a2",
+"kirp": [
+26,
+11,
+268,
+253
+],
+"boyut": [
+128,
+128
+],
+"kalite": 86
+}
+]

@@ -1,0 +1,222 @@
+[
+{
+"k": "vfx:01_steel_slash",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_01_steel_slash_512.webp",
+"sha256": "9539e6136fa952640cc5ef17ca5e17258bb06dcb824feca6f0cd265127bb4957",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:02_venom_cross",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_02_venom_cross_512.webp",
+"sha256": "59b8d953c6354a30e1c0dacd8abd1ddb1e10f861fe40c63b430db73c6b5f1941",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:03_heavy_impact",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_03_heavy_impact_512.webp",
+"sha256": "88e8fe89693bc78a7b3b676cc791c2a7408003f0123b5a4c1996dc019ad91668",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:04_arrow_pierce",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_04_arrow_pierce_512.webp",
+"sha256": "ddeb7d16af156a8d704e55efecd23cd96e9154ae3aaf48b210334928c4fac70d",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:05_fire_burst",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_05_fire_burst_512.webp",
+"sha256": "692bdd3ebf6d7342d44f4b4a540805b215c484aa960175958ca44dedfabd50f1",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:06_frost_shatter",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_06_frost_shatter_512.webp",
+"sha256": "77ec05b4bd67492d02c8878e3dc8665f18be703606985fa1f68e3bee4fedfbc3",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:07_lightning_bolt",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_07_lightning_bolt_512.webp",
+"sha256": "ba64def8266f50e0389c09f1703bdae1bdabbe54b5292a2c685f0142b184d0a8",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:08_poison_cloud",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_08_poison_cloud_512.webp",
+"sha256": "010f2baa151a8f33c460cc75a18bff6fe24947b9465e507d0c110e527a7e40db",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:09_holy_heal_pillar",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_09_holy_heal_pillar_512.webp",
+"sha256": "0712ea3e9e2c8b394f5009ae3b8d97d47f08979c490044e2e34899a315536115",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:10_arcane_shield_dome",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_10_arcane_shield_dome_512.webp",
+"sha256": "8736550da1aa215887aa1f85e16506e49d4767735d38bdb5a68f4d4278d3f176",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:11_crit_starburst",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_11_crit_starburst_512.webp",
+"sha256": "ca107950764f351ff80738c574666b78fcc9cb92a61901e75dde871553ed9740",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:12_shadow_curse_ring",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_12_shadow_curse_ring_512.webp",
+"sha256": "1d8c2819f5d1ebfd1354cc4f4f1c0ddc969d39ff5b50e7726711103d0e572783",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:13_blood_rend",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_13_blood_rend_512.webp",
+"sha256": "7e7b615aaf1f3ef37be16ec29bdaa3e51f9994d78ef36d3bc67355df1d9b6825",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:14_earth_shockwave",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_14_earth_shockwave_512.webp",
+"sha256": "f0498622881fe27a22b489641ce724030a4d5061ef358ec3f8d67ccb9aad33af",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:15_levelup_radiance",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_15_levelup_radiance_512.webp",
+"sha256": "44930f00be3a50fd75c0a3a249055c56ec7f6cdbc97b749b9555409efbcc6782",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:16_boss_enrage_aura",
+"paket": "vfx",
+"kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_16_boss_enrage_aura_512.webp",
+"sha256": "6a70e7ca039f3f918ca093926fa4fa7e62cc33683d8bb569fde407783891dfbe",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:boss_phase2_aura",
+"paket": "vfx",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_boss_phase2_aura_512.webp",
+"sha256": "bbd7528b758cf95ee6febc062d4e4f078657293ac588439d53186f102f2b6655",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:boss_telegraph_ring",
+"paket": "vfx",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_boss_telegraph_ring_512.webp",
+"sha256": "06c5d60a4414cd47fa85db856423dea74be58110f7ed15c5d7b6af908a106d45",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:guard_ward_ring",
+"paket": "vfx",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_guard_ward_ring_512.webp",
+"sha256": "3ffc2068fcd89144e8d8a7a980ba223ffe002f98ab66a0376c1cf5ecacf9af78",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+},
+{
+"k": "vfx:hit_recoil_flash",
+"paket": "vfx",
+"kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_hit_recoil_flash_512.webp",
+"sha256": "4d0da19295c11b8fa8fb6215af4251b905f346c41d688030051f6c063fa29091",
+"boyut": [
+384,
+384
+],
+"kalite": 86
+}
+]

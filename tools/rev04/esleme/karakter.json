@@ -1,0 +1,2487 @@
+[
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.warrior.m",
+  "kullanim": [
+   "KAR['sancak.warrior.m'] -> img/ik/kar/sancak.warrior.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['savasci-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-savasci-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-savasci-erkek' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['warrior.sancak'] 192x192, ['warrior.sancak:f'] 300x400, ['art.warrior.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "eb502b4bcf7a0226993c6aa899be9b0cf19a7b507a0e28f0ec7ac232c6623173",
+   "512": "235d6439c2fc21637df0889db0695fe6098059a39cd986fbd8313ae86522e59e",
+   "portre256": "2057e666a2e025925d7b7daf0d9637df449420a6359d00a99d5623bc037f3fbf",
+   "portre128": "0261952defa2b8e4a4a72eaac6d03ddd278f3cf0189faa2faa4a11972c634a9b",
+   "768_png": "d627ac471c7190631a2046f6664a4ce143228de1e2f35be0af19ad64cc8b8cf0",
+   "512_png": "10f57d0e91070f473844bf0e43e2b7daad8c6206b3f9a3cb095fee41670db640",
+   "portre256_png": "e53dd1b599c81c13d80f11ff4aab4112fd45d8b1fd521ea1cce8d3707a176f29",
+   "portre128_png": "d50eac06a58d0ca66a2c98b7c3aa9bedfdf1c7fa11fbf4f0afe9700aca1f5ff1"
+  },
+  "sha256": "eb502b4bcf7a0226993c6aa899be9b0cf19a7b507a0e28f0ec7ac232c6623173",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "KURAL: Savaşçı kılıç+kalkan; görselde yere dayalı çift elli buz mavisi büyük kılıç, KALKAN YOK. Alfa temiz (yarı saydam %2,3). Kimlik sürekliliği zayıf: mevcut altın-lacivert kanatlı zırh+kalkan -> koyu çelik zırh, kısa saçlı sakalsız adam. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.warrior.f",
+  "kullanim": [
+   "KAR['sancak.warrior.f'] -> img/ik/kar/sancak.warrior.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['savasci-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-savasci-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-savasci-kadin' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['warrior.sancak'] 192x192, ['warrior.sancak:f'] 300x400, ['art.warrior.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_warrior_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "45f130520ef1910e52d34154a0217b5c9d66b11500cd5b1c6bb2c8378a313f55",
+   "512": "bd1c650c50a39582c0b27ebd4ef88b7756f247e445e48492845e3ba4148e670b",
+   "portre256": "29000bf756c5246e84baa92f24c87bfac2775edc062a4ba85e0f801ca926707a",
+   "portre128": "c5d2cb4d3ed355a72423d393413b470df0f3a89f3fab536b998bdc13d1411601",
+   "768_png": "d2640d14c863a734b93fd473a77fdf153ed74828c5321fa7de6b7827b7dc50ac",
+   "512_png": "4407793891983e8f571e4706f8525c1d58c5c44d8c3584769e1b17bd9d2416ff",
+   "portre256_png": "ca98e0b25d01105241823ec4edfc5974ec2a107d8aedd7a5eb5a2c2e6f5379b6",
+   "portre128_png": "762d9db985aab6b9465cd333a3b87bb6314d9a820e1caf299af2d2fa0103cace"
+  },
+  "sha256": "45f130520ef1910e52d34154a0217b5c9d66b11500cd5b1c6bb2c8378a313f55",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "BOZUK ALFA: 92 iç delik (948 px), opak alanın %11,8'i yarı saydam, gövde 6+ ayrık parçaya bölünmüş (bacak/etek/kılıç kenarı yenmiş, kılıç çevresinde koyu hale); 512, PNG ve portre türevleri aynı kusurlu. Ayrıca kalkansız çift elli kılıç (paket notu: 'kalkansız çift elli kadın savaşçılar') -> kılıç+kalkan kuralına aykırı. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.rogue.m",
+  "kullanim": [
+   "KAR['sancak.rogue.m'] -> img/ik/kar/sancak.rogue.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['suikastci-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-suikastci-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-suikastci-erkek' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['rogue.sancak'] 192x192, ['rogue.sancak:f'] 300x400, ['art.rogue.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "9dbc1fdb81120dced3d05b79d0645161843c6d03ab18678b03a83c0d833febd1",
+   "512": "86059e1336865773cf3591b4b6a6972bef14c443585d6e92463f6ba8890f809c",
+   "portre256": "980eec912652747e614381a2281d8039ad6f913d20f48050cb2d27583a335ea5",
+   "portre128": "483050f2c458d6dc718a6e8f238619d358c06211b2ec60ed99afe213ae794ada",
+   "768_png": "6a41498681cfd35689cc8b56f62f7a06f2fad59960113d2796ecd89cbc5740ed",
+   "512_png": "420bb6a412b5e592aef31dda94d5d24eb3e050c573b25b20bb3e3fc95336df96",
+   "portre256_png": "8d6837989663ad8264a4d9bffbcd89e6336cfaf6343b99903da3d694a22d8526",
+   "portre128_png": "4733c4dfeb345fda4602abb8a232b5fe73cef943dc63b62a14e9a8849ebfbe41"
+  },
+  "sha256": "9dbc1fdb81120dced3d05b79d0645161843c6d03ab18678b03a83c0d833febd1",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Çift buz mavisi hançer, kapüşon, koyu deri+altın. Alfa temiz. Mevcut lacivert pelerinli suikastçıyla aynı kişi değil ama rol/halk okunur. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.rogue.f",
+  "kullanim": [
+   "KAR['sancak.rogue.f'] -> img/ik/kar/sancak.rogue.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['suikastci-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-suikastci-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-suikastci-kadin' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['rogue.sancak'] 192x192, ['rogue.sancak:f'] 300x400, ['art.rogue.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_rogue_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "4718f113a3c0a69306da9404f66fcfb59262293d4f2501d1687fa72c5537c906",
+   "512": "6c661c120f65173ccb38df76142c0c7758b0332187af77749e478bb7c5f50a1d",
+   "portre256": "c0188070e19f1fd2aa92bd52416535bb4a9fc6896dd79680bcbeee5a6193c564",
+   "portre128": "96f3223c9e2161492a3ff85be551de1b4f42cc23109a399fc6fc148b25188f08",
+   "768_png": "3cea015bc0129b27173feada20e97cdfd2fc92b27c7e728b8f5ea7828b338f6b",
+   "512_png": "2c7e74e1fa7bd6966caf7090b9f2406e153af8a33c0437c1a03871f0f3e83042",
+   "portre256_png": "371bd36fb4b396493ebf3d7383c16c340e94d36fc51ce9a5eaa0b75f74ec7b5d",
+   "portre128_png": "ef31ca45d5fc2d43a927e849115277b896580eaa6674a6bd902d4764fe1c6899"
+  },
+  "sha256": "4718f113a3c0a69306da9404f66fcfb59262293d4f2501d1687fa72c5537c906",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Çift buz mavisi hançer; örgülü siyah saç. Alfa kabul edilebilir (58 küçük delik, 472 px; hançer parıltısı kenarı). portrait_256 sola kaymış (bbox x 5-186). | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.mage.m",
+  "kullanim": [
+   "KAR['sancak.mage.m'] -> img/ik/kar/sancak.mage.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['buyucu-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-buyucu-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-buyucu-erkek' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['mage.sancak'] 192x192, ['mage.sancak:f'] 300x400, ['art.mage.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "01079ebe89d48e09d24f90c32102f4a32ee714c7aea2db56f87de8100b247b52",
+   "512": "50d18e14a330e228150cf71e38054842673600e6db86e93572197617b95d5611",
+   "portre256": "58cea0ccfdd2db198968ae16b543694759319381e73508a203cf16a45d8f36e9",
+   "portre128": "0d824dfee96b941d780bcb2e56510b016cc0caa0a384147b711624fe73e29981",
+   "768_png": "0605ff701f2a210c9b844b44023323c57e21e1c6d093f3bf636877ec215fe6d0",
+   "512_png": "ae3d0978d6843f1b9197f4a1d0d79c13c557cf5ea98621d41215edcf64048cf0",
+   "portre256_png": "a4218b206fb883ccd0f46e825b724e5098e6ebff30dc852b41afcc73403476ed",
+   "portre128_png": "752bd3e6a6ade3966db9e2e1896100f7a7aeb0fa62f612118d96d8117d8aef55"
+  },
+  "sha256": "01079ebe89d48e09d24f90c32102f4a32ee714c7aea2db56f87de8100b247b52",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Asa + büyü eli, alfa temiz. Halk rengi: mor-bordo cübbe/pelerin (mevcut Elentha büyücüsü lacivert-beyaz-altın); bordo Kragmir rengine yakın, Elentha kimliği zayıf. portrait_256 sol kenarda başıboş beyaz çizgi parçası. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.mage.f",
+  "kullanim": [
+   "KAR['sancak.mage.f'] -> img/ik/kar/sancak.mage.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['buyucu-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-buyucu-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-buyucu-kadin' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['mage.sancak'] 192x192, ['mage.sancak:f'] 300x400, ['art.mage.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_mage_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "922bf85a45a333ea4aa748b52830c47a22b19567326547bb7ef4b248d884a3a1",
+   "512": "e25a3ce8731412d56e9da4e24947dea336cbb9a2d6e3a55efcb9832b96f723a2",
+   "portre256": "4274ee4f8e5690636f7d303feb7f67a7b6664e0e4eb46ad749acc37b8e8fce17",
+   "portre128": "cb8ac3b636d18828a1abdae28af74846e49db2f9c5b0f011486f44b09e1ca75d",
+   "768_png": "90adc8d9bf0b3d4ab71d1b0e5504f656449993b515f3f298a022b1d4036fd7ae",
+   "512_png": "cb8527b4147d09046f777c3558d97915f0875b607127f9056ef9b801f26482c8",
+   "portre256_png": "9a8b9508c3b062edf851e8b1a34d7c5320ef2af758329b2ede4e9adedf6d773a",
+   "portre128_png": "5440b7969e92799f70e0d7003b78cb9da342fc64d53e67f436c95859bc20a96a"
+  },
+  "sha256": "922bf85a45a333ea4aa748b52830c47a22b19567326547bb7ef4b248d884a3a1",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "sancak.mage.m ile aynı palet sorunu (mor-bordo). Sarışın kısa saç; yüz hatları androjen (erkek büyücüye çok yakın). Alfa temiz. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.priest.m",
+  "kullanim": [
+   "KAR['sancak.priest.m'] -> img/ik/kar/sancak.priest.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['sifaci-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-sifaci-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-sifaci-erkek' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['priest.sancak'] 192x192, ['priest.sancak:f'] 300x400, ['art.priest.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "de68f49d874dbee4a9fd4227673572ff23322d7a9ac25d8d102a48bda1412697",
+   "512": "3def4469a6fb9bf478615fa2012f838fcc1f9cb6ded6b77e3487ab3aad2a3d9a",
+   "portre256": "4361e370187a0b67960bcfc995d7771eb3d8e7189bfc5e30b6f1918b32db5bc0",
+   "portre128": "2d842cd674926778603ef41d8e8c7b7594f4959b30fd5b60669b413a09e72862",
+   "768_png": "5b62729919410fdee7af79d82968d029d0c3a359ecd181e58d5b2e0f989712c6",
+   "512_png": "cbb3bc66839dc4daa61daab7873f2c1acf86fa5e2a8f91b4aa2c8d3ead87502a",
+   "portre256_png": "2f3747805fab880e8a81c5628d1fb4af63ba298d9661761d42dd8dd13acfaebb",
+   "portre128_png": "e6fd0f46eb4a1a97c658efcd823f706f029ef42333e3ebce38402176d926eb1b"
+  },
+  "sha256": "de68f49d874dbee4a9fd4227673572ff23322d7a9ac25d8d102a48bda1412697",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Topuz+kalkan doğru, haç yok. KUSUR 1: ayak altında PİŞMİŞ opak beyaz-gri zemin gölgesi/lekesi (kenar piksellerinin %4,7'si beyaz) — savaşta kod gölgesiyle çakışır, koyu zeminde beyaz leke. KUSUR 2: kalkandaki kartal TEK başlı (kural: altın ÇİFT başlı kartal). Göğüs zırhında küçük saydam delikler (30 adet). | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "sancak.priest.f",
+  "kullanim": [
+   "KAR['sancak.priest.f'] -> img/ik/kar/sancak.priest.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-sancak.js['sifaci-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-sancak-k-sifaci-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-sifaci-kadin' (img/p35/v15-portre-sancak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['priest.sancak'] 192x192, ['priest.sancak:f'] 300x400, ['art.priest.sancak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_sancak_priest_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "b42aa7fadd7a249725bc543530e26b3ca27fec1033bc17d8dd7a5fa51348a96e",
+   "512": "99edfdd83f94b6e81e2dc8c8b31fb0bd2784add4abffb9b9d68dceb44071ecb9",
+   "portre256": "61cc9d18770b52a1bb2cec16cb50975caa91c0acdb3f6c506c282a5d3897dfb5",
+   "portre128": "83a465db78e57d80550df591226611e7a89fdec9add081bd73d2ccafe8e6ef2f",
+   "768_png": "aaf2b901a644d7c74d3fa77d892563e5827197d4d0eb715afd2f7f264fc3207f",
+   "512_png": "f7a0d34c07154641b92e97b047b85d96e022633bb84e7a9991191091d1cd843a",
+   "portre256_png": "6f3a43e32b13247808aa7c7d6c0e6162f11721bb60d0ea2b475e1f5a2a5a081f",
+   "portre128_png": "de3da59ddf7eeba66dc23d4690893d9c37d17de14120f42001238f582c770b5e"
+  },
+  "sha256": "b42aa7fadd7a249725bc543530e26b3ca27fec1033bc17d8dd7a5fa51348a96e",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Topuz+kalkan, haç yok. Kalkandaki kartal TEK başlı (kural çift başlı). Topuz çevresinde opak açık sarı hale lekesi; 54 iç delik (939 px) göğüs/omuzlukta. Önlükte güneş motifi: 10.12.2026 kararıyla Elentha 'kuş+güneş' arması ekranlardan kaldırılmıştı (js/sahne.js:61) — karar çelişkisi kontrol edilmeli. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.warrior.m",
+  "kullanim": [
+   "KAR['ocak.warrior.m'] -> img/ik/kar/ocak.warrior.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['savasci-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-savasci-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-savasci-erkek' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['warrior.ocak'] 192x192, ['warrior.ocak:f'] 300x400, ['art.warrior.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "93ef865d38882e3afe71a0b89d91c029bc41301285b6fd1a728e67e77ec2acab",
+   "512": "cde56f7f156c4a6862c3a6f4695be4518384241f7460e9ed7bd839a481287dd7",
+   "portre256": "3291d6340cc630d851cbe5a0653d75f0b03659b32611ec9e7d2983cc5d9ee388",
+   "portre128": "3cd216f766d16691fdc155d7faee59b30e58dd700797de08263882e1f82bdfd5",
+   "768_png": "a91f0a2a378b3e6cde94a19ca5f83861b41eb128bb2ca14cb44b3ad524749dcc",
+   "512_png": "8be5ebce4bc80ea15ab2beca17494bc0a3546ba4c3f16be5f674564f6c5df7d7",
+   "portre256_png": "0fbce843860c49a4de6998382d33e07819d870652f6800b48eaf7e97c7a43b0a",
+   "portre128_png": "c514287c680569bd45f10be05764d9bc1455131e37080633f9799630f07ed4e8"
+  },
+  "sha256": "93ef865d38882e3afe71a0b89d91c029bc41301285b6fd1a728e67e77ec2acab",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Yeşil ten doğru. KURAL: Savaşçı kılıç+kalkan; görselde çift elli közlü BALTA, kalkan yok, kılıç yok. Alfa temiz. Mevcut kılıç+göz kalkanlı ork savaşçıyla silah kimliği kopuk. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.warrior.f",
+  "kullanim": [
+   "KAR['ocak.warrior.f'] -> img/ik/kar/ocak.warrior.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['savasci-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-savasci-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-savasci-kadin' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['warrior.ocak'] 192x192, ['warrior.ocak:f'] 300x400, ['art.warrior.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_warrior_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "d6dca9458afd759e6f69ddde5ab5a1343e10e1fba107f810805650ed09d08ddf",
+   "512": "a24d2df8ded10839c2f073ba7bcc651348a32deb2ca7e4e334304aa84494da2c",
+   "portre256": "17d04d0636e69cc04bb26484f5eafe903a3d52f3356020ed704c5eaaf8d395a1",
+   "portre128": "792b6fc345fe67e909cf15e4e0ece8b62b1cd13f475e3383bf73d5aec82ab4d8",
+   "768_png": "53a553d5d74d71035dd6bda17be0ed8d656ff8fd14c6fa97a14ea6f7ca9d0e75",
+   "512_png": "c42f1793602b53287a7afeaf8f296d98e47f11c58335d1a33458826bc0a81789",
+   "portre256_png": "39a5a594c2e95b59dc57f0f668a5d71fa31b9c8b2b063d3c668df4ca09db7de7",
+   "portre128_png": "fe00413e2d2257ba9fa78516ab98fbb886e592a168779e534b2179856d42df04"
+  },
+  "sha256": "d6dca9458afd759e6f69ddde5ab5a1343e10e1fba107f810805650ed09d08ddf",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "BOZUK ALFA (en ağır): 280 iç delik (3.611 px), opak alanın %19'u yarı saydam, gövde 6+ ayrık parça; zırh kenarlarında gri-beyaz saçak, kol/bacak yarı saydam. 512/PNG/portre türevleri aynı. Ayrıca çift elli balta, kalkan yok. Yeşil ten doğru. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.rogue.m",
+  "kullanim": [
+   "KAR['ocak.rogue.m'] -> img/ik/kar/ocak.rogue.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['suikastci-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-suikastci-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-suikastci-erkek' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['rogue.ocak'] 192x192, ['rogue.ocak:f'] 300x400, ['art.rogue.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "dddb7e6c9d141b669737f8d129a8d86309db957e34111c3adffec10ed141deee",
+   "512": "37121009e509754573ef9e4f447d18b4bdbc4f581f4f11ed3695cce3f05944b3",
+   "portre256": "ca4f2b2c57d098a5f857b02c4e6f9f234e787b4d405030f91464d15f0c15b08b",
+   "portre128": "d43de304f5cb233e7f630d534acfde1c822576d40eb7b1dfb831cc0bbc4f1099",
+   "768_png": "5e5ba14d43c35e427fbbb6030ee390ef8b937f8f1d24f818cd0ced58c618fb49",
+   "512_png": "294718e67a489c328a4a87d1553070f6f1b3da6dced254c75293850b8ba6f4f4",
+   "portre256_png": "f38e69fe2fdcdc35999d35eebe674a130f1f148806f6d01724bc78618c2e9a25",
+   "portre128_png": "c5056f54ea92e5c624dd642b2d71bd7f939c33b32188f6237368e19d4851eb1b"
+  },
+  "sha256": "dddb7e6c9d141b669737f8d129a8d86309db957e34111c3adffec10ed141deee",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yeşil ten (kapüşon altında yüz ve eller yeşil), çift yeşil hançer, kızıl-siyah. Alfa temiz. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.rogue.f",
+  "kullanim": [
+   "KAR['ocak.rogue.f'] -> img/ik/kar/ocak.rogue.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['suikastci-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-suikastci-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-suikastci-kadin' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['rogue.ocak'] 192x192, ['rogue.ocak:f'] 300x400, ['art.rogue.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_rogue_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "c9c97662a352ca9c6c119b6c15740590f4a19a6fdfa78bd89862d7313975c1c3",
+   "512": "c633ba39cc66593ab8a51c18b2fc0358134861f870bdc6ddbac110f4df738668",
+   "portre256": "f318d09743e8c633831bcc5937380112d91c9b7ef033d00a3287d473b7bc766f",
+   "portre128": "c12977b281e3b296a13217505f14a1b5946233e004242f351d8ff87ed0e675ee",
+   "768_png": "506a8e50f93e948b4c8a6426b4e3bc5d5ffce01386c9ef62931fa80d8c53bd08",
+   "512_png": "8b1e898fa7f7b3804028e94b6a3496485fcff441b62e112248963ce569fc2b2d",
+   "portre256_png": "24abfc02f1ebe9e3e436515cadad3d4453246d9f9b65bb4e0b5aef9dcc7704dd",
+   "portre128_png": "2c02def9b21ec7c818e98f1d0aa817d4af89ddff076dfbc24ceaade4f30b4eef"
+  },
+  "sha256": "c9c97662a352ca9c6c119b6c15740590f4a19a6fdfa78bd89862d7313975c1c3",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yeşil ten, çift yeşil alevli hançer. Alfa temiz (yarı saydam %3,9 = alev). | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.mage.m",
+  "kullanim": [
+   "KAR['ocak.mage.m'] -> img/ik/kar/ocak.mage.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['buyucu-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-buyucu-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-buyucu-erkek' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['mage.ocak'] 192x192, ['mage.ocak:f'] 300x400, ['art.mage.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "7b4d2e72e8a42a9f228e045a8493adf2958c5e86f74400d567523c289cf6e45f",
+   "512": "63f1331175648477d1c3b5d05b1bd0e91aea150382aba0f135f12c82b5a4066a",
+   "portre256": "60a92deb5aad338510e8bff061a73897e90f07feebc564c19d4b2e7ea01e108e",
+   "portre128": "34f0c8e741cf513ccc30a0eda7b5b4f3b7f0f33823c579609684ed52b452e314",
+   "768_png": "d2533128b6297d92124e05d07cfd5d554b8589cd9d60beff9995918aa023616e",
+   "512_png": "9572f8f441fb9f23eb10b8dab36c6b79adead9be51f7f173e55c8c3b6803bf90",
+   "portre256_png": "cf19b2841a9d4027d4da3a4c71828c9343da514e66bd364c9884103c1944ca02",
+   "portre128_png": "e99ea0dc903f37cbbf546ea34413810b9450aeaf8b59de3ddefb39d3a7d5ff91"
+  },
+  "sha256": "7b4d2e72e8a42a9f228e045a8493adf2958c5e86f74400d567523c289cf6e45f",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yeşil ten, ateş asası + avuçta alev, bordo-altın. Alfa temiz. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.mage.f",
+  "kullanim": [
+   "KAR['ocak.mage.f'] -> img/ik/kar/ocak.mage.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['buyucu-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-buyucu-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-buyucu-kadin' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['mage.ocak'] 192x192, ['mage.ocak:f'] 300x400, ['art.mage.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_mage_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "b9097194db4937dc2e3c245ed7fe977488c72ce86065ee93201a44d8c11a92a0",
+   "512": "ce4b23ab1ee13b49fa1aca751cf2908c42c64b85e99d7ea45c51a2a8336fa871",
+   "portre256": "35497eebc6e9645a862cca80c3417711069596f58f8d4483750a0720d5697f5a",
+   "portre128": "f70dc1f13c95f0db664295c57c1c53c3a431fe713a2c7ff5dedb5c17607c25bd",
+   "768_png": "d24836a564fe30afa20d05790437553588170066b11ce8eac6b0653e2e441dff",
+   "512_png": "75d07053ec5b168b8a9c23b525633220aefa52ce7b835ac56d5d771d4e2de9af",
+   "portre256_png": "3a2cfdfff5a553a464721c8d5ecef4003837329de1a67e1041c160200652eb1e",
+   "portre128_png": "fd18148dfe7fa90be8093e2b9bac24548645bab40d74f827e425fc9155f5c244"
+  },
+  "sha256": "b9097194db4937dc2e3c245ed7fe977488c72ce86065ee93201a44d8c11a92a0",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yeşil ten, ateş asası. Alev çevresinde hafif açık hale; portrait_256 sağ kenarda kesik alev parçası. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.priest.m",
+  "kullanim": [
+   "KAR['ocak.priest.m'] -> img/ik/kar/ocak.priest.m.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['sifaci-erkek'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-sifaci-erkek.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-sifaci-erkek' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['priest.ocak'] 192x192, ['priest.ocak:f'] 300x400, ['art.priest.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_m_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "c89d0e3e35c8339e760e7393cd802c34d17ec1ec20186f36660e8a10c9ced683",
+   "512": "eaa99b0a96cfd27e69f89e8dca6789b63ab914f8284ad520d85e9f58c93d62bf",
+   "portre256": "5bd3e07f418b2950cae733e7330daef1a140843a343510261a11d0d75ae597fd",
+   "portre128": "85b4c4624f480843eb93ba1751a8f9f7851010be2fb817d725afae300ca15594",
+   "768_png": "a9b8ecf8fcd3a0c1e47354fb7bcaceede1a794e818eca9e92d9edb23ff3e7145",
+   "512_png": "631e000e952d79997a4b6fa6816656781748b4313a51e255db712dd01120d156",
+   "portre256_png": "5097eed37816b8689b932e0cbb55f892b60f128ec82879ea36dd8757e0dd6f27",
+   "portre128_png": "13689e25edb9472614ff9bf24267bfd472b1321aabc1089003a9646e0ef7357e"
+  },
+  "sha256": "c89d0e3e35c8339e760e7393cd802c34d17ec1ec20186f36660e8a10c9ced683",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yeşil ten, topuz + alevli kızıl DİKEY GÖZ kalkanı (Kragmir arması doğru), haç yok. Topuzda hafif beyaz kenar (%1,2). | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "kahraman",
+  "oyun_kimligi": "ocak.priest.f",
+  "kullanim": [
+   "KAR['ocak.priest.f'] -> img/ik/kar/ocak.priest.f.webp (512x768 RGBA; kaynak js/karakter-png-veri.js, _tasarim/araclar/karakter-gom.py; yayın tools/paket/paketle.mjs:172)",
+   "js/karakter-png.js:6 BOX (görünür kutu, 512x768 tuval) + :37 sprUrl / :38 sprBox",
+   "js/ui-olustur.js:158,170 (#vzhero karakter oluşturma)",
+   "js/ui-karakter.js:58,66 (#kshero karakter seçme)",
+   "js/ui-kahraman.js:44,47 (Karakter penceresi .kx-hero2b)",
+   "js/ui-hub.js:753-755 (profil kartı .pq-por kırpımı, sprBox üst %58)",
+   "js/ui-battle.js:167 (VS sol taraf yedeği)",
+   "js/ui-ayarlar.js:87",
+   "js/ui-sahne.js:16 (Maden .mn-hero)",
+   "js/karakter-onyukle.js:25",
+   "SAVAŞ: js/b2d-ocak.js['sifaci-kadin'] 7 poz 384x512 (bekleme, saldiri-hazirlik, saldiri-vurus, buyu, vurulma, yere-dusus, zafer; _tasarim/araclar/b2d-gom.py; yayın bölme paketle.mjs:224 -> js/b2d-ocak-k-sifaci-kadin.js); js/savas-birim2d.js:34-45 cozum, :62 OLCU.hero",
+   "PORTRE: V15 'portre-sifaci-kadin' (img/p35/v15-portre-ocak.bin, 640x854 RGBA; tools/p35/v15_paketle.mjs) -> js/ui-hub.js:361,500,563,763 (HUD oyuncu kartı/profil), js/ui-battle.js:166 (VS), js/ui-meydan.js:25 (Meydan rakipleri), js/ui-social.js:27 (sıralama/sohbet listeleri)",
+   "PORTRE yedeği: PORTRE['priest.ocak'] 192x192, ['priest.ocak:f'] 300x400, ['art.priest.ocak'] 450x600 (js/portre-png.js, p345-gom.py; cinsiyetsiz) -> js/portraits.js:24 -> ui-core.js:166 heroImg / :176 heroArt (combat.js:433, ui-rapor.js:13, ui-party.js:51, ui-meydan.js:114, ui-social.js:293, ui-esya.js:194, ui-kalicilik.js:155, ui-hub.js:790)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.webp",
+   "512": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_portrait_128.webp",
+   "768_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_768.png",
+   "512_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_full_512.png",
+   "portre256_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_portrait_256.png",
+   "portre128_png": "<KOK>/EK_URETIM/04_ANA_KAHRAMANLAR_16_EK4A/hero_ocak_priest_f_portrait_128.png"
+  },
+  "turev_sha256": {
+   "768": "b61e8602d143dfd19496f5ad0f5657bfb7a59295e30c7117e4f6859664a7b0b9",
+   "512": "8233c319e470e53de82d44852c130f20491b43ac6606f886e27d1ae2d737bda4",
+   "portre256": "237e406c2cae94e4db5dbd54a7e343495ba5f10ae2e72823ec8eeccf1e3929bb",
+   "portre128": "981770d7f8315fcbbeaf8746ace90ea6edf6f9951831d8a23918e1d620f669bf",
+   "768_png": "e0cefbd90dee008a011e0cea110314ff1ce0edb5065fcb1b1b0ff429d8ff31e6",
+   "512_png": "2985bd15deb4e9deb8d09592bba2bca879ca36c24fbd3b094972d7f2f4b8f4ba",
+   "portre256_png": "3602f51db7540bc971e8d6700bb2de85e03af070cef813e5f5cdc2c4b896e3e5",
+   "portre128_png": "66f36898f9e7241b502aadd3ef2304d6a0fc7513da303ad45e9c1f98e2662159"
+  },
+  "sha256": "b61e8602d143dfd19496f5ad0f5657bfb7a59295e30c7117e4f6859664a7b0b9",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yeşil ten, topuz + dikey göz kalkanı, haç yok. Topuzda hafif beyaz kenar (%1,4). Mevcut boynuzlu-kafataslı şaman görünümünden çok daha 'temiz paladin'; kimlik değişimi belirgin. | 768x768 kare tuval, figür ~716 px boy, ayak alttan ~25 px; mevcut tam boy 512x768 + BOX -> 512x768 tuvale yeniden oturtma ve BOX yeniden ölçümü şart. Önden simetrik duruş (mevcut çizimler 3/4 sağa bakar; savaşta yön hissi azalır). portrait_256/128 = belden yukarı saydam büst (yüz kırpımı değil). PNG ve WebP aynı içerik."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.m.0",
+  "kullanim": [
+   "KAR['yuz.sancak.m.0'] -> img/ik/kar/yuz.sancak.m.0.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.0_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.0_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.0_128.webp"
+  },
+  "turev_sha256": {
+   "256": "543e0599a0e1642e11c12145511aa4c3bfe44e602c481947e53c50aa6f672330",
+   "128": "e6f866159bceb7ec87d30b61ccf7eec778da5853a90f723cd8c473705284cafc"
+  },
+  "sha256": "543e0599a0e1642e11c12145511aa4c3bfe44e602c481947e53c50aa6f672330",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.m.1",
+  "kullanim": [
+   "KAR['yuz.sancak.m.1'] -> img/ik/kar/yuz.sancak.m.1.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.1_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.1_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.1_128.webp"
+  },
+  "turev_sha256": {
+   "256": "718eefc571a597cf4158b93ca763432822dde54cc36d9b5dee96715ffc2d4736",
+   "128": "fb1bba09937447f7b65f976e4c411cbfb95ca423db66f0d66c4456caabea7cf9"
+  },
+  "sha256": "718eefc571a597cf4158b93ca763432822dde54cc36d9b5dee96715ffc2d4736",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.m.2",
+  "kullanim": [
+   "KAR['yuz.sancak.m.2'] -> img/ik/kar/yuz.sancak.m.2.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.2_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.2_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.2_128.webp"
+  },
+  "turev_sha256": {
+   "256": "05f02b47c4e7fc33f7c228bb97fc2b5fc3319cf3e0788a07fee12df68eb25b9a",
+   "128": "41046d055db7f6eebbf60c61d51005b2b363ee80685499f3ca7d713eed00afb0"
+  },
+  "sha256": "05f02b47c4e7fc33f7c228bb97fc2b5fc3319cf3e0788a07fee12df68eb25b9a",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.m.3",
+  "kullanim": [
+   "KAR['yuz.sancak.m.3'] -> img/ik/kar/yuz.sancak.m.3.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.3_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.3_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.3_128.webp"
+  },
+  "turev_sha256": {
+   "256": "7ab943707cbd62194078991f9cc5370cf59d33701eb106e754bfaf5abfad28e6",
+   "128": "650b49c427da5c27ef5237c5dac795045f2906e254303a9584d2992051a4d0d7"
+  },
+  "sha256": "7ab943707cbd62194078991f9cc5370cf59d33701eb106e754bfaf5abfad28e6",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.m.4",
+  "kullanim": [
+   "KAR['yuz.sancak.m.4'] -> img/ik/kar/yuz.sancak.m.4.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.4_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.4_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.m.4_128.webp"
+  },
+  "turev_sha256": {
+   "256": "6999ab8e8b686b3008ee8eb9bb8f4af7e32c9f1049f645f9623ba69b82fe8cdd",
+   "128": "7de2f91b00eb96ee91234c4ecdf0e2e3d9b639d22e3d750ac7eded59f4c77ad8"
+  },
+  "sha256": "6999ab8e8b686b3008ee8eb9bb8f4af7e32c9f1049f645f9623ba69b82fe8cdd",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.f.0",
+  "kullanim": [
+   "KAR['yuz.sancak.f.0'] -> img/ik/kar/yuz.sancak.f.0.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.0_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.0_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.0_128.webp"
+  },
+  "turev_sha256": {
+   "256": "fe3b34b9a99ad8908a308c6035e9e156128d2cc20ea86e281d454bfefb4f3c29",
+   "128": "9a1396a30ee32facd18ccac89a2f88e21ad1603331c23162830a78aafbbeb2be"
+  },
+  "sha256": "fe3b34b9a99ad8908a308c6035e9e156128d2cc20ea86e281d454bfefb4f3c29",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.f.1",
+  "kullanim": [
+   "KAR['yuz.sancak.f.1'] -> img/ik/kar/yuz.sancak.f.1.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.1_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.1_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.1_128.webp"
+  },
+  "turev_sha256": {
+   "256": "81a5c7f116492b0b69f1408e67cdcc0eba148bec2f4ae0f63a37f1767778e482",
+   "128": "e6d75fd26312438c813c03bb7de231442a7450f7cd19fb9400dfbcfb246f86ce"
+  },
+  "sha256": "81a5c7f116492b0b69f1408e67cdcc0eba148bec2f4ae0f63a37f1767778e482",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.f.2",
+  "kullanim": [
+   "KAR['yuz.sancak.f.2'] -> img/ik/kar/yuz.sancak.f.2.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.2_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.2_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.2_128.webp"
+  },
+  "turev_sha256": {
+   "256": "40279fe5cc911dcf3a75c5f86db71a796498caedfe17f5dec65f059420cad95a",
+   "128": "891cbd4b1c9a9ac8316e473ec08defa8c1bf84e950d38a5e049d0da32f467fc7"
+  },
+  "sha256": "40279fe5cc911dcf3a75c5f86db71a796498caedfe17f5dec65f059420cad95a",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.f.3",
+  "kullanim": [
+   "KAR['yuz.sancak.f.3'] -> img/ik/kar/yuz.sancak.f.3.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.3_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.3_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.3_128.webp"
+  },
+  "turev_sha256": {
+   "256": "00baa7d6ab7a5bbd9c890b5dbd8999d21b44cf8da358373de4964da5605eb054",
+   "128": "7ae933495ecd2efe60b907bd941aadccb095a30c76cc646da6bf60628678dc17"
+  },
+  "sha256": "00baa7d6ab7a5bbd9c890b5dbd8999d21b44cf8da358373de4964da5605eb054",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.sancak.f.4",
+  "kullanim": [
+   "KAR['yuz.sancak.f.4'] -> img/ik/kar/yuz.sancak.f.4.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.4_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.4_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.sancak.f.4_128.webp"
+  },
+  "turev_sha256": {
+   "256": "d323bd3dbe637bb568b1b6a3c0b5b88ce3fec5bebdc0145a3029cc3ac6ceaaf1",
+   "128": "685a61bd8ec0a710a6e41a77645df236824e517b1fdff724ed27976afd4663ab"
+  },
+  "sha256": "d323bd3dbe637bb568b1b6a3c0b5b88ce3fec5bebdc0145a3029cc3ac6ceaaf1",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Soluk tenli, beyaz saçlı, kapüşonlu (hayaletimsi) — diğer 4 kadın yüzünden üslupça ayrık. RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.m.0",
+  "kullanim": [
+   "KAR['yuz.ocak.m.0'] -> img/ik/kar/yuz.ocak.m.0.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.0_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.0_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.0_128.webp"
+  },
+  "turev_sha256": {
+   "256": "8aa59ff36d089a980db779f4048cfa5fd162d70cf0987977503703bd070250cd",
+   "128": "0585ba3ec9b5235aff98ac0fe2716ca26460207c09680d80f7329456f4bbe90e"
+  },
+  "sha256": "8aa59ff36d089a980db779f4048cfa5fd162d70cf0987977503703bd070250cd",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.m.1",
+  "kullanim": [
+   "KAR['yuz.ocak.m.1'] -> img/ik/kar/yuz.ocak.m.1.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.1_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.1_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.1_128.webp"
+  },
+  "turev_sha256": {
+   "256": "063e841ac8fae2404a765ead67d780af7afa85b82c6b5058574b2745b01e8be3",
+   "128": "c6f08516e3f8b6ef32e2b32e3fb05fd03a9bd068c00199e7dc5e300ba2c47f17"
+  },
+  "sha256": "063e841ac8fae2404a765ead67d780af7afa85b82c6b5058574b2745b01e8be3",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.m.2",
+  "kullanim": [
+   "KAR['yuz.ocak.m.2'] -> img/ik/kar/yuz.ocak.m.2.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.2_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.2_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.2_128.webp"
+  },
+  "turev_sha256": {
+   "256": "0ede0acb5545f36ed75b898233c3de901aeeb95e77f872020c51cfdaf56331bf",
+   "128": "718571779c28845689dcb9d10f23d79145ede8dfa1111941b60b909724381daa"
+  },
+  "sha256": "0ede0acb5545f36ed75b898233c3de901aeeb95e77f872020c51cfdaf56331bf",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.m.3",
+  "kullanim": [
+   "KAR['yuz.ocak.m.3'] -> img/ik/kar/yuz.ocak.m.3.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.3_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.3_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.3_128.webp"
+  },
+  "turev_sha256": {
+   "256": "39e70e5299cf98b7ceeb41c728ddde1e98c0f55fd56928688681452d3043b1a3",
+   "128": "c634ad80536bf00d756f0eaae18d0eedb78418282c40b456c2e9666e92e70929"
+  },
+  "sha256": "39e70e5299cf98b7ceeb41c728ddde1e98c0f55fd56928688681452d3043b1a3",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.m.4",
+  "kullanim": [
+   "KAR['yuz.ocak.m.4'] -> img/ik/kar/yuz.ocak.m.4.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.4_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.4_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.m.4_128.webp"
+  },
+  "turev_sha256": {
+   "256": "524833ce85acfae167d7daca82e788b4b8f03361f34da9b2da1f257af337aabb",
+   "128": "541e7ed680bfdb638d28364e3d02e8d7fa184a91cdb39c2cdfdd00648e18ecb3"
+  },
+  "sha256": "524833ce85acfae167d7daca82e788b4b8f03361f34da9b2da1f257af337aabb",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.f.0",
+  "kullanim": [
+   "KAR['yuz.ocak.f.0'] -> img/ik/kar/yuz.ocak.f.0.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.0_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.0_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.0_128.webp"
+  },
+  "turev_sha256": {
+   "256": "a3c1dbd30cc14dbcdbbddfd2a24df5d5562628fa16c83bf93dc1286e93bedf11",
+   "128": "13658da69ed6c7bbbeef1965dfa5315fbc9348a20ed7ea607401c1a547449ead"
+  },
+  "sha256": "a3c1dbd30cc14dbcdbbddfd2a24df5d5562628fa16c83bf93dc1286e93bedf11",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.f.1",
+  "kullanim": [
+   "KAR['yuz.ocak.f.1'] -> img/ik/kar/yuz.ocak.f.1.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.1_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.1_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.1_128.webp"
+  },
+  "turev_sha256": {
+   "256": "726344e64d86cb4190da995ee9cebdc8287180c6e653d88dba383be55a56324c",
+   "128": "da16f8fe3b8b3ba9df6ddafbb720c12637b2e206b3aeeaace508ec74ae02aeb6"
+  },
+  "sha256": "726344e64d86cb4190da995ee9cebdc8287180c6e653d88dba383be55a56324c",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.f.2",
+  "kullanim": [
+   "KAR['yuz.ocak.f.2'] -> img/ik/kar/yuz.ocak.f.2.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.2_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.2_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.2_128.webp"
+  },
+  "turev_sha256": {
+   "256": "de4ebfc63f17601f8039a0c07f1f447071bcc788649ee515d7ca47ead51c3f01",
+   "128": "5dd53e6188077c48e76cba26fbc431baa6e6799ddd70e522e6ba72e345b2e11d"
+  },
+  "sha256": "de4ebfc63f17601f8039a0c07f1f447071bcc788649ee515d7ca47ead51c3f01",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Yüz dövmeli/tüylü. RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.f.3",
+  "kullanim": [
+   "KAR['yuz.ocak.f.3'] -> img/ik/kar/yuz.ocak.f.3.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.3_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.3_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.3_128.webp"
+  },
+  "turev_sha256": {
+   "256": "c0b282a529b50159c81c3b0d95b4d45ee73845b0ee53c0a8c77e8aa2beba4336",
+   "128": "d038d77667d310bdda11e2c74cbcd071ecd841775787227cefb8202b8d5bca68"
+  },
+  "sha256": "c0b282a529b50159c81c3b0d95b4d45ee73845b0ee53c0a8c77e8aa2beba4336",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Parlayan turuncu gözler (diğer yüzlerde yok). RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "yuz",
+  "oyun_kimligi": "yuz.ocak.f.4",
+  "kullanim": [
+   "KAR['yuz.ocak.f.4'] -> img/ik/kar/yuz.ocak.f.4.webp (mevcut 176x176 RGB opak; karakter-gom.py; paketle.mjs:172)",
+   "js/karakter-png.js:40 yuzUrl (yüz 0-4 = shared/gorunus.js:14 FACES)",
+   "js/ui-olustur.js:132 (.vz-face 44x44 CSS px; css/b3-g4.css:428)",
+   "js/ui-karakter.js:87 (.ks-yuz karakter seçme listesi)",
+   "js/combat.js:431 (savaş HUD oyuncu çerçevesi img.yuz2b; css/b3-g2.css:2007 ocak'ta saturate(1.6) süzgeci)",
+   "js/karakter-onyukle.js:25"
+  ],
+  "kaynak": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.4_256.webp",
+  "turevler": {
+   "256": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.4_256.webp",
+   "128": "<KOK>/KAPANIS/02_KARAKTER_KISISELLESTIRME_20_YUZ/yuz.ocak.f.4_128.webp"
+  },
+  "turev_sha256": {
+   "256": "8f0d7cb385d04bce17801751baed278fe1d9bac1b6182f86f034c4b4656203f2",
+   "128": "47a3e487374bdec79415883c25d1792c7de175959b5c82a2554d1f0dd5991baa"
+  },
+  "sha256": "8f0d7cb385d04bce17801751baed278fe1d9bac1b6182f86f034c4b4656203f2",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": false,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "RGB opak, alfa yok (mevcut da opak). Görsele TAŞ ÇERÇEVE pişirilmiş: .vz-face/.ks-yuz/yuz2b kendi çerçevesini çizdiği için çift çerçeve olur -> içe kırpma (~%8) ya da CSS çerçevesini kaldırma gerekir. Yeşil ten doğru. Yalnız yüz; 16 kahraman gövdesiyle saç/yüz eşleşmesi yok (mevcutta da yok). Mevcut yüzlerle aynı kişiler değil (yeni set daha sade, zırhsız). 256/128 aynı konu."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "edran",
+  "kullanim": [
+   "GORSEL.dosya['edran'] -> img/ik/gorsel/edran.webp (528x704 RGBA belden yukarı) ve ['edran-yuz'] -> edran-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-hub.js:95 (kral diyaloğu; ad k.name, 'Elentha Kralı')",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-edran' (js/p23-npc-png.js npc-edran_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_kral_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_kral_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_kral_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_kral_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_kral_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "d2fd63f703ad0df3a3e1f246d1045442eb58155ba86fea5f8233f46cead9978d",
+   "512": "84617f5251ac1a5d8411a985b4b07617b7acf160c07ef68d163b1527588145e8",
+   "portre256": "ad04ea1a05548b791d001c55ed18a4c7e488480bf87091f7d61a097e1624d524",
+   "portre128": "110b5cbb2c036c46cb6b4a45b20bd694a4eb66a25043ba42931c5fce6a2a4893"
+  },
+  "sha256": "d2fd63f703ad0df3a3e1f246d1045442eb58155ba86fea5f8233f46cead9978d",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. KİMLİK KOPUK: mevcut Edran genç, siyah saçlı, sakalı kısa kral; yeni görsel yaşlı, ak sakallı, SİVRİ KULAKLI (elf görünümlü) kral. Elentha insan halkı. Küçük ayrık parça (432 px). Kürk pelerin, haç yok."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "volgar",
+  "kullanim": [
+   "GORSEL.dosya['volgar'] -> img/ik/gorsel/volgar.webp (528x704 RGBA belden yukarı) ve ['volgar-yuz'] -> volgar-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-hub.js:95 ('Kragmir Kralı')",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-volgar' (js/p23-npc-png.js npc-volgar_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_basbug_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_basbug_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_basbug_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_basbug_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_basbug_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "851f41c85e7e598383289c31f811c8662b7ab2df284b4daa2b6df6839c1e795b",
+   "512": "768872bf845681f05fb91f335cf337f0353cf3b1bb0fc365d2f86ec9efa145bc",
+   "portre256": "6b69b604252611d325ee517af568ea39753f77763cb0caa5e496c5700dd2dbac",
+   "portre128": "1c60fd915c5b6235e0a08d43035c3dcc6210bfed5ace5ab39a81c0f926cc9bbe"
+  },
+  "sha256": "851f41c85e7e598383289c31f811c8662b7ab2df284b4daa2b6df6839c1e795b",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Yeşil ten doğru. KİMLİK KOPUK: mevcut Volgar Demirdiş taçlı, ak sakallı yaşlı ork kral + savaş çekici; yeni 'başbuğ' boynuzlu miğferli genç savaş lordu + balta, taç yok. Oyunda 'Başbuğ' ayrı bir unvan (ui-core.js TITLE_SVG) — ad karışıklığı."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "maelis",
+  "kullanim": [
+   "GORSEL.dosya['maelis'] -> img/ik/gorsel/maelis.webp (528x704 RGBA belden yukarı) ve ['maelis-yuz'] -> maelis-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-town.js:333 (İksirci başlığı npcBas('maelis'))",
+   "shared/npc.js:12 apothecary 'İksirci Maelis'",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-maelis' (js/p23-npc-png.js npc-maelis_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK (başkent + çarşı c_sarf)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_maelis_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_maelis_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_maelis_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_maelis_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_maelis_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "5847dce3a26c34010df5f9e4cfadb6dbd34bd881073e01b1ad78ce7690d61ecf",
+   "512": "1acb79beb98be44bf03a46d3c4a0f2c25ec83da6de8f983981870681200c0518",
+   "portre256": "d43104bc4788b36c3dcf1f47058b0476f717fe5efb9575f7139de10d185fa430",
+   "portre128": "7fb524ef265b2bfe1462436287271f7ace4c6b9fee596ea62a8b81f8751352c7"
+  },
+  "sha256": "5847dce3a26c34010df5f9e4cfadb6dbd34bd881073e01b1ad78ce7690d61ecf",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "576x768, alfa temiz. ROL/KİMLİK UYUMSUZ: Maelis oyunda İKSİRCİ (genç-orta yaşlı, kıvırcık esmer, elinde iksir şişesi, önlük); yeni görsel gözlüklü yaşlı kâtip/bilgin, elinde PARŞÖMEN, iksir yok. Aynı klasördeki npc_elentha_iksirci rolü taşıyor ama o da kusurlu (aşağıda)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "halvor",
+  "kullanim": [
+   "GORSEL.dosya['halvor'] -> img/ik/gorsel/halvor.webp (528x704 RGBA belden yukarı) ve ['halvor-yuz'] -> halvor-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-ogretici.js:32 (Tüccar başlığı)",
+   "js/ui-town.js:137 shopFace yedeği",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-halvor' (js/p23-npc-png.js npc-halvor_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "36949ea1617d8fddb55ef503044dd6a0c6d594be1520dee95745112cba48daff",
+   "512": "2a45ab5cb8fd9444342499e40310671b55162f1870b5f80e8354aa395cd25cab",
+   "portre256": "afffa73f09efdc3f2b46864f4387f4f8f7f72cbc9b35414dd6ae0afc511280e0",
+   "portre128": "a9d3329df72327b6adfc6fc799ffeb1a301802e9830b9612b51f996ac6145143"
+  },
+  "sha256": "36949ea1617d8fddb55ef503044dd6a0c6d594be1520dee95745112cba48daff",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "768x768 kare (mevcut 3:4 -> yeniden oturtma). Kimlik sürekli: sakallı tüccar, kitap + terazi, kürk yaka. Alfa temiz. portrait_256'da 291 px ayrık parça (terazi kefesi)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "yashka",
+  "kullanim": [
+   "GORSEL.dosya['yashka'] -> img/ik/gorsel/yashka.webp (528x704 RGBA belden yukarı) ve ['yashka-yuz'] -> yashka-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-anit.js:12 (Yashka diyaloğu)",
+   "js/savas-birim2d.js:58 KIMLIK_SAVAS 'Şaman Yashka' -> b2d-ocak 'yashka-saman' (YOK; yedek sifaci-kadin)",
+   "js/hub2d.js:163-164, :316 S2_CARSI_FIGUR (npc-yashka / npc-yashka-pazar)",
+   "test/icerik/yashka_kimlik.mjs + yashka_varlik.json kimlik bekçisi",
+   "tools/yashka-gom.mjs",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "2d3e9630251298b0df56c7dc9448f07c65a3670a4a06ec2a64cec2e8c7ed85e6",
+   "512": "17ec7ab86d3712530348c1f75b4418fcb4156e086fb6d2878e8754a60f97fc19",
+   "portre256": "48f368a8098f7ed3e1bb415bae0a54f510508374ea012832a6c84f7a473ac05d",
+   "portre128": "8d0044aac1341c0ef8e3185772e81c3f1be43cea24d0ccb25135c1154e64c566"
+  },
+  "sha256": "2d3e9630251298b0df56c7dc9448f07c65a3670a4a06ec2a64cec2e8c7ed85e6",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "768x768. Kimlik KORUNMUŞ: yaşlı ORK KADIN şaman, yeşil ten, ak örgülü saç, kemik/kafatası takıları. Fark: elde alevli asa (mevcutta kemik kesesi); bir göz ak değil. Alfa temiz. Savaş pozu (yashka-saman 7 poz) ve pazar figürü bu pakette YOK. yashka_varlik.json karma/kimlik kaydı güncellenmeden değiştirilirse test düşer."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "corin",
+  "kullanim": [
+   "GORSEL.dosya['corin'] -> img/ik/gorsel/corin.webp (528x704 RGBA belden yukarı) ve ['corin-yuz'] -> corin-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "UYARI: bugün hiçbir diyalog() çağrısı kim:'corin' kullanmıyor (GORSEL kaydı var, canlı kullanım yalnız harita figürü)",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-corin' (js/p23-npc-png.js npc-corin_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK (gate)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_garnizon_komutani_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_garnizon_komutani_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_garnizon_komutani_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_garnizon_komutani_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_garnizon_komutani_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "8cb4aa1e09d01edbd3d0aa0cdf89d18be2c31bcaaed0c3b3f5e5be944056f931",
+   "512": "8dd21d6d888b13e8cdadd1dda151a4af7bdf147198031e4ffe5e6576a603ec08",
+   "portre256": "e44d5cbc9410bbb1e9b5fd2ceb76f094519ebe9fbdcb9e635090d43eeb4641da",
+   "portre128": "f860e0bbadd6f1bc61f0520369f152be82359fbca226a319f398d1ed091b1c37"
+  },
+  "sha256": "8cb4aa1e09d01edbd3d0aa0cdf89d18be2c31bcaaed0c3b3f5e5be944056f931",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "576x768. KUSUR: sol tarafta mızrak ile gövde arasında temizlenmemiş OPAK BEYAZ blok (16.329 px) + sol üstte komşu figürden ayrık parça (747 px). KİMLİK: mevcut Corin genç insan asker (mavi tabard, zincir zırh); yeni görsel uzun saçlı, SİVRİ KULAKLI (elf) plaka zırhlı komutan."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "nessa",
+  "kullanim": [
+   "GORSEL.dosya['nessa'] -> img/ik/gorsel/nessa.webp (528x704 RGBA belden yukarı) ve ['nessa-yuz'] -> nessa-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-ogretici.js:82 rescueArt (kurtarma kartı .resc-por, Bran ile yan yana)",
+   "shared/npc.js:12 sibling 'Nessa'"
+  ],
+  "kaynak": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/nessa_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/nessa_full_768.webp",
+   "512": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/nessa_full_512.webp",
+   "portre256": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/nessa-yuz_256.webp",
+   "portre128": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/nessa-yuz_128.webp"
+  },
+  "turev_sha256": {
+   "768": "5d8336b6165d599aa115dc2abcb8c45288d6d62cde3caf044ed2be437cc2ce06",
+   "512": "29af98e0d02136f8b8aa98dc97de7590285dbd8d1c42959a6b50d10a875aad3d",
+   "portre256": "249598fb90b1b39d964cae6dfea6b184d6910fb7287e995efdf6f910c4fd080f",
+   "portre128": "1ad09f2f8995465bec86598a909ce690f24f86afa3518077c77b9059460dbee3"
+  },
+  "sha256": "5d8336b6165d599aa115dc2abcb8c45288d6d62cde3caf044ed2be437cc2ce06",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "576x768, alfa temiz. KİMLİK UYUMSUZ: Nessa hikâyede Dev Solucan'ın yuttuğu KÜÇÜK KIZ ÇOCUĞU (mevcut portre çocuk); yeni görsel fenerli, pelerinli genç YETİŞKİN kadın."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "bran",
+  "kullanim": [
+   "GORSEL.dosya['bran'] -> img/ik/gorsel/bran.webp (528x704 RGBA belden yukarı) ve ['bran-yuz'] -> bran-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-ogretici.js:46-50 (Küçük Bran diyaloğu), :82 rescueArt",
+   "shared/npc.js:12 child 'Küçük Bran'",
+   "js/ui-kalicilik.js:572-588 öğretici metinleri"
+  ],
+  "kaynak": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/bran_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/bran_full_768.webp",
+   "512": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/bran_full_512.webp",
+   "portre256": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/bran-yuz_256.webp",
+   "portre128": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/bran-yuz_128.webp"
+  },
+  "turev_sha256": {
+   "768": "a9904d3b741e66f4e014b366e46cc80c6d64b9fbf544d74068912cfbc9d9d952",
+   "512": "9a94b7a3b3bc04d47b7e2923dfea6f2bad4cf4fc33288faadca7c7073b7cadeb",
+   "portre256": "875717fce87294a512837feaf748bdbe5201f96dc0371f7c20062cd2c09b2b7b",
+   "portre128": "24a9b3620bf05307d553739ceb2c5ef8c94113a847bbee71b96aa8875c62078a"
+  },
+  "sha256": "a9904d3b741e66f4e014b366e46cc80c6d64b9fbf544d74068912cfbc9d9d952",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "576x768. KİMLİK UYUMSUZ (en ağır): 'Küçük Bran' ERKEK ÇOCUK (mevcut portre çocuk); yeni görsel kır saçlı, sakallı, zırhlı, kılıçlı YAŞLI ASKER. Ayrıca kol-gövde arasında temizlenmemiş opak beyaz blok (1.667 px; yüz portresinde 214 px)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "lira",
+  "kullanim": [
+   "GORSEL.dosya['lira'] -> img/ik/gorsel/lira.webp (528x704 RGBA belden yukarı) ve ['lira-yuz'] -> lira-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "js/ui-kalicilik.js:475,478 (anlatıcı 'Prenses Lira' nPor)",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-lira' (js/p23-npc-png.js npc-lira_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK (monument, çarşı c_taki)"
+  ],
+  "kaynak": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/lira_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/lira_full_768.webp",
+   "512": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/lira_full_512.webp",
+   "portre256": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/lira-yuz_256.webp",
+   "portre128": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/lira-yuz_128.webp"
+  },
+  "turev_sha256": {
+   "768": "598a004a3917ac8a8fe0dda8af1e86f1ef6d385dc15986a962df981008f791b6",
+   "512": "16d27e4c43d6ac381954356ea71e8843cae6c4c1d9f9ae6d8239c9566bc4fcd1",
+   "portre256": "51eb8450c9ed2cca97d9fc0dfbc3c76da04db2b3e80a3dc9e46979123ae7238d",
+   "portre128": "7c6136de2c7e625033172c29679cae8f451408e6119c65dd1d448d90666dd253"
+  },
+  "sha256": "598a004a3917ac8a8fe0dda8af1e86f1ef6d385dc15986a962df981008f791b6",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768, alfa temiz, haç yok. KİMLİK: oyunda 'örgülü saçlı İZCİ Prenses Lira' (yay, sadak, harita, yeşil pelerin); yeni görsel meşaleli, cübbeli RAHİBE/soylu — izci kimliği yok."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "thrak",
+  "kullanim": [
+   "GORSEL.dosya['thrak'] -> img/ik/gorsel/thrak.webp (528x704 RGBA belden yukarı) ve ['thrak-yuz'] -> thrak-yuz.webp (192x192) ; kaynak js/gorsel-png.js (_tasarim/araclar/gom.py tarif/gorsel.json); yayın paketle.mjs:176-178 (dosyaMi ad listesi)",
+   "js/sahne.js:45 npcYuz, :77 npcBas",
+   "js/ui-diyalog.js:17,23 (diyalog portresi .dlg-por, ekranın ~%40'ı)",
+   "UYARI: bugün hiçbir diyalog() çağrısı kim:'thrak' kullanmıyor (GORSEL kaydı var, canlı kullanım yalnız harita figürü)",
+   "js/npc-kare-png.js göz/ağız kareleri (528x704 tuvalde piksel koordinatlı kırpımlar; ui-diyalog.js:42-58 canlan) yeni portreyle HİZALANMAZ -> bu kim için kare kaydı kaldırılmalı ya da yeniden üretilmeli",
+   "js/hub2d.js:159-164 NPC_HAR harita figürü 'npc-thrak' (js/p23-npc-png.js npc-thrak_1/_2/_golge 256x256; tools/p23-sehir-paketle.py) — yeni pakette 2 kareli harita figürü/gölge YOK (gate)"
+  ],
+  "kaynak": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/thrak_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/thrak_full_768.webp",
+   "512": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/thrak_full_512.webp",
+   "portre256": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/thrak-yuz_256.webp",
+   "portre128": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/thrak-yuz_128.webp"
+  },
+  "turev_sha256": {
+   "768": "c9f85868d8e89e4dda3b5f6713a7455e795d5a1eb9d9f667d15399d0e93f72a9",
+   "512": "10e87e9513f87ef194106d2b9fd53a6bbac846e309b28827a44347cae54e63b6",
+   "portre256": "6c9a524304ad1238f04c85c69898fa3860803ad1212a910df154d16aee0c19be",
+   "portre128": "ee138a5322d43f19a8e2aad36e26850e852695a2f092e06ee483289540279e68"
+  },
+  "sha256": "c9f85868d8e89e4dda3b5f6713a7455e795d5a1eb9d9f667d15399d0e93f72a9",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Yeşil ten doğru. Kimlik kayması: mevcut Thrak hafif deri zırhlı genç ork İZCİ (yay); yeni görsel ağır plaka zırhlı mızraklı muhafız. Kol-gövde arası açık renkli kalıntı görünüyor (eşik altı)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "npc_silahci",
+  "kullanim": [
+   "P24['npc_silahci'] -> img/ik/p24/npc_silahci.webp (512x512 RGB opak sahneli; kaynak js/p24-ekran-png.js; paketle.mjs:180)",
+   "js/ui-town.js:128 (Silah Ustası Demirhan), :137 shopFace (.npc-yuz), :167"
+  ],
+  "kaynak": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci_full_768.webp",
+   "512": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci_full_512.webp",
+   "portre256": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci-yuz_256.webp",
+   "portre128": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci-yuz_128.webp"
+  },
+  "turev_sha256": {
+   "768": "a988ba67c35a1a4928dc68167976af9cd0bf4a2b865160eea5e2c6f798d38d9e",
+   "512": "27e404ec8cbfff33273fbf9cc4185fbc4f6f0d0da34667830138d07ba91a0151",
+   "portre256": "ae24cbcf8dc05713d02c333710005b65993c0a8d8372077f4b760d156ecce368",
+   "portre128": "ade5310ddb123f64a0993720c0adb7a0bde1544c51ad698a0b888c2b0e3a61ab"
+  },
+  "sha256": "a988ba67c35a1a4928dc68167976af9cd0bf4a2b865160eea5e2c6f798d38d9e",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Rol doğru (demirci, kızgın kılıç, maşa). KUSUR: kollar ile gövde arasında temizlenmemiş OPAK BEYAZ bloklar (3.087 px; yüzde 287 px). Mevcut P24 görseli arka planlı opak kare; yenisi saydam figür -> .npc-yuz/.pz-bigpor zemin+kırpım gerekir."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "npc_zirhci",
+  "kullanim": [
+   "P24['npc_zirhci'] -> img/ik/p24/npc_zirhci.webp (512x512 RGB)",
+   "js/ui-town.js:129 (Zırhçı Korhan), :137, :167"
+  ],
+  "kaynak": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci_full_768.webp",
+   "512": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci_full_512.webp",
+   "portre256": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci-yuz_256.webp",
+   "portre128": "<KOK>/KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci-yuz_128.webp"
+  },
+  "turev_sha256": {
+   "768": "788e4513534881099f6497c88df861a08fb63606274542f37028d60bda611dbb",
+   "512": "160df116ddce51f6e16a398a53e7e2308be8760855b1a6a512121b0987c66bf6",
+   "portre256": "55704e2784bf79f0552af12f42c868211de90f4660e3e4b40bbf5a3011bf7e45",
+   "portre128": "0bf74a8f690c153152954911d8b61ae4a68be8cdd18ddbee2d4677ca4ecc1e1c"
+  },
+  "sha256": "788e4513534881099f6497c88df861a08fb63606274542f37028d60bda611dbb",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Rol doğru (elde göğüs zırhı, çekiç). Kol-gövde arasında opak beyaz blok (1.197 px). Mevcutla benzer yaşlı usta."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "npc_takici",
+  "kullanim": [
+   "P24['npc_takici'] -> img/ik/p24/npc_takici.webp (512x512 RGB)",
+   "js/ui-town.js:130 (Mücevherci Selin), :137, :167",
+   "js/ui-hub.js:145 tcJewels"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "f1b1b29e194b7216af3ac4c91a6c29c536f0e68dc0b46270d50a4e5de18275e2",
+   "512": "400b1fe861c581e5972a9615b90e161f14ed9c5b9fd9d4737da9aa98467243c1",
+   "portre256": "f7c528f7f2dd61068955846cba1123ef973bde9f63a2374b58bb31256bb35b94",
+   "portre128": "9e5ddff8314d444371d75dc7f33713eb1f1d43898a83eaf6b9079c349614c76e"
+  },
+  "sha256": "f1b1b29e194b7216af3ac4c91a6c29c536f0e68dc0b46270d50a4e5de18275e2",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "BAĞLAYICI DÜZELTME UYGULANDI: kanonik JSON'daki P035_npc_takici_* dosyaları YOK; gerçek dosya P035_npc_taki_saticisi_full_768.webp / _portrait_256.webp (doğrulandı: var, WEBP, RGBA, 768x768 / 256x256). Kimlik npc_takici değişmez. Görsel: siyah örgülü kadın, mücevher tepsisi, lacivert elbise — mevcut Selin ile sürekli. Alfa temiz. portrait_256 sola 22 px boşluklu."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) iksirci — oyunda kimlik: maelis adayı / npc-iksirci-kragmir DEĞİL",
+  "kullanim": [
+   "Aday kullanım: js/ui-town.js:333 İksirci başlığı (rol Maelis'e uyar)",
+   "Kanonik JSON'da eşleme YOK"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_iksirci_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_iksirci_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_iksirci_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_iksirci_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_elentha_iksirci_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "994c7a14bb3997c92f3f8d756cdd1214f7228f688690df1a960e7a0cc44bca63",
+   "512": "ccb7e5aca457ac481902f6f9cd94959163e8c69f97a5fc331c1cdd1375b47a26",
+   "portre256": "8740c1c32d8120f2aa7a7096ff3db9d6ff47e73840e6ba50af62830b6785dfee",
+   "portre128": "7535a42bffff873a40d141ab7fc0e923e6a9727f73a0ac39c33498fd74cf23b3"
+  },
+  "sha256": "994c7a14bb3997c92f3f8d756cdd1214f7228f688690df1a960e7a0cc44bca63",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "576x768. KUSUR: figür küçük, sağda komşu figürden ayrık teber/balta parçası (8.369 px) ve artık; portrait_256'da figür köşede küçük + 3.205 ve 1.468 px ayrık parçalar. Kapüşonlu genç kadın, iksir şişeleri (rol doğru ama Maelis'in yüzü değil)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) hancı Elentha — mevcut: img/p28/han_hanci.webp, V15 han-hanci@sancak",
+  "kullanim": [
+   "js/ui-han.js:36 (img/p28/han_hanci.webp 256x256 RGB; js/gp-p28-han.js, tools/dosya/gorsel_paketle.mjs)",
+   "js/ui-han.js:49-52 (V15 'han-hanci' 900x1100 RGBA sahne figürü; img/p35/v15-mekan.bin)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P033_npc_hanci_elentha_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P033_npc_hanci_elentha_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P033_npc_hanci_elentha_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P033_npc_hanci_elentha_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P033_npc_hanci_elentha_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "a2da0817536d7e3d127b5fef4d844c89a53a586e0e9d3e6d2e184213187ead4b",
+   "512": "8facbe23bb441734b787c553a3bbf07458b7408658f3e916a153c41a0e0310d0",
+   "portre256": "9437f4b70e710ad076bcc171f5179659df7cca4d711a0462e8e7e620af69b68e",
+   "portre128": "9a514f8ad813b36dcd75dbe9969271cab82332239dc7dd9d6ec115ec26e6b262"
+  },
+  "sha256": "a2da0817536d7e3d127b5fef4d844c89a53a586e0e9d3e6d2e184213187ead4b",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "768x768, alfa temiz. Sakallı güler yüzlü hancı, bira kupası — mevcut hancıyla sürekli. Kanonik JSON'da yok; Han iç mekânında gömülü figür çakışması (00_BASLA §5) kontrol edilmeli."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) hancı Kragmir — mevcut: V15 han-hanci@ocak",
+  "kullanim": [
+   "js/ui-han.js:49-52 (V15 'han-hanci'@ocak)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_hanci_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_hanci_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_hanci_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_hanci_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_hanci_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "f916dbd1af0210b44fa0010770ef9e7559abbccb7098d525f6e8ad0cc4b0a590",
+   "512": "cbfa6ea5c9fdf72b0bd441052c6b79894f350bc4cac0f4390601c2b6a88511ce",
+   "portre256": "83352d428385e428c7d3e6602f5a868ccc02a0c4047530e0afd708e7174a5883",
+   "portre128": "9fcc7d755944df4613e9ba87d925524f854c1e393c41bc2f4ebfa0ea168a8dbb"
+  },
+  "sha256": "f916dbd1af0210b44fa0010770ef9e7559abbccb7098d525f6e8ad0cc4b0a590",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Yeşil ten doğru. KUSUR: sol kenarda komşu figürden dikenli ayrık parça (8.895 px) + 3 küçük parça."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) madenci Elentha — Maden ekranı",
+  "kullanim": [
+   "js/ui-sahne.js:100-132 (Maden; js/p23-maden-png.js kazma kareleri, V15 'madenci-kaz-01')"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P034_npc_madenci_elentha_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P034_npc_madenci_elentha_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P034_npc_madenci_elentha_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P034_npc_madenci_elentha_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P034_npc_madenci_elentha_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "b8eb17b62cdde43121c1cec2815102e92161224aa446add499956d180d6e72bf",
+   "512": "a60e1d4c1fd39cb6c572c3713e24a813b0f74907e12e1dc461c794fbe3eb0346",
+   "portre256": "548e65371c1c3bb4ac26f17e44d8f4af4e9b24afeb32ca8a9e7ad1558ad8f8d0",
+   "portre128": "6e1ffba26282f3953d4b8aeb28c638ce47b4d72fd44b0fc56adbc151cdd167d8"
+  },
+  "sha256": "b8eb17b62cdde43121c1cec2815102e92161224aa446add499956d180d6e72bf",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "768x768, alfa temiz. Kazmalı, fenerli yaşlı madenci. Tek kare (mevcut Maden'de kazma animasyon kareleri var)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) madenci Kragmir — Maden ekranı",
+  "kullanim": [
+   "js/ui-sahne.js:100-132"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_madenci_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_madenci_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_madenci_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_madenci_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_madenci_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "c820211955a8beae37f5c9d81e831d85aec9264f038cbbe91b59d615e18e4581",
+   "512": "6fa44f4baaf0b5c8dee4fc001d5e8952873e2b6beab4a24b634b5f290a79ba23",
+   "portre256": "eddd26da7fb1938261b2a3f3f681ae3ee47b3d38908f7f888a1889b14332c76b",
+   "portre128": "3dc8b68905fcf43b78cbb1149ee0ef70fea517c0e62865527912e55214cb9fb8"
+  },
+  "sha256": "c820211955a8beae37f5c9d81e831d85aec9264f038cbbe91b59d615e18e4581",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Yeşil ten. KUSUR: kazma-baş arasında opak beyaz bloklar (2.770 px; portrede 1.019 px) + ayrık parça (522 px)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) ahır ustası Kragmir — Ahır",
+  "kullanim": [
+   "js/ui-ahir.js (Ahır katmanı; bugün usta figürü yok)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_ahir_ustasi_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_ahir_ustasi_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_ahir_ustasi_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_ahir_ustasi_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_kragmir_ahir_ustasi_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "6575a87524d7b14eae29a45d70edf41c001f4ab460a224dc2dc1ea343c483e5d",
+   "512": "0134bc2794b77b76b36a25e8962ba3bb8db768319572da352255b6a7367c3e1c",
+   "portre256": "86747d1f08afa00f0b0bc3012917db569f4c08bbb328bd2bed83d00e90ca9103",
+   "portre128": "656b6559770d02b725bb65cc40ff2348cb4f2824a3d995b58b756a0a37f80ead"
+  },
+  "sha256": "6575a87524d7b14eae29a45d70edf41c001f4ab460a224dc2dc1ea343c483e5d",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Yeşil ten. KUSUR: zincir/kol aralarında opak beyaz bloklar (3.799 px; portrede 458 px). Elentha ahır ustası pakette YOK (iki halk eşliği eksik)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) demirci / Örs ustası (ortak)",
+  "kullanim": [
+   "js/ui-town.js:53 Örs sayfaları (bugün NPC portresi yok)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_demirci_ors_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_demirci_ors_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_demirci_ors_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_demirci_ors_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_demirci_ors_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "8c79307e635a0a54ca564455912312a4055fae2fe1bbe98daa080d6aa1f69851",
+   "512": "f8f4b07fe540d2a04197cec3036eb5203c15c288286deecebc2ba4335eb4597e",
+   "portre256": "d3a61557e36ab506f43b2ceacb129addadb46437fdc6ea95cc1f8a74a2e7a516",
+   "portre128": "3ef4162a35d5dc948e02deef9c0fb5c8274091be574284af6a12d21d4529634b"
+  },
+  "sha256": "8c79307e635a0a54ca564455912312a4055fae2fe1bbe98daa080d6aa1f69851",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "576x768. Opak beyaz bloklar (2.002 px) + ayrık parça (528 px). npc_silahci ile neredeyse aynı adam (karışma riski)."
+ },
+ {
+  "tur": "npc",
+  "oyun_kimligi": "(yeni) karaborsa kaçakçısı (ortak)",
+  "kullanim": [
+   "Karaborsa penceresi (bugün NPC portresi yok)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_karaborsa_kacakci_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_karaborsa_kacakci_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_karaborsa_kacakci_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_karaborsa_kacakci_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_kalan_10_aktif_npc/npc_ortak_karaborsa_kacakci_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "63a542b82b195ab4781f0fea873cb3b3c4918c8c2e4adc4e0897662adb70d9e6",
+   "512": "6fac7f879257c245776503eab3c121c3df7b5744e84c52e5a1a783879dbe6ba9",
+   "portre256": "e97cf729ad4ac7493ef6a820e89c5da81eb2b4e196d7b37f48d826e8b6f3d26a",
+   "portre128": "7750989b3d0ee4ac66a845efa92e9c9b02249a7581ecd96013167d178bd50f71"
+  },
+  "sha256": "63a542b82b195ab4781f0fea873cb3b3c4918c8c2e4adc4e0897662adb70d9e6",
+  "px": [
+   576,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "576x768, alfa temiz (176 px küçük beyaz). Maskeli, kapüşonlu, fenerli."
+ },
+ {
+  "tur": "yoldas",
+  "oyun_kimligi": "elentha_at",
+  "kullanim": [
+   "shared/ahir.js COMPANIONS['elentha_at'].img = 'img/p28/pet_elentha_at.webp' (512x512 RGB opak portre; js/gp-p28-ahir.js, tools/dosya/gorsel_paketle.mjs; js/gorsel-paket.js gp())",
+   "js/ui-ahir.js:88 (.ka-por kart), :104 (liste), :114 (.ka-vit vitrin, width/height 512)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "a49b9c5a37bbbf47e61e29802e6d1271d87ac86c8bd84cb95aadc6a8943d6cae",
+   "512": "957ccd2fa9bdc30e0babea651c405bf7a729b9dad4626f802058398fb996b9e8",
+   "portre256": "924350c7ae74e48f149a67e98becee9edc37ee0806f62cf8800b988e17e60406",
+   "portre128": "478e065c41b2bc2d793f88c291d682eae5dbcf878a0f76f65c262ac2ff7d37ae"
+  },
+  "sha256": "a49b9c5a37bbbf47e61e29802e6d1271d87ac86c8bd84cb95aadc6a8943d6cae",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "RENK/KİMLİK: mevcut at AK/gri; yeni at DORU (kahverengi). Zırhta altın kartal. Alfa temiz. | Mevcut görsel opak koyu zeminli kare portre; yeni saydam tam gövde 768x768 -> .ka-por/.ka-vit için zemin (kart arkası) gerekir, yoksa şeffaf kalır. Savaşta yoldaş çizimi yok (yalnız Ahır arayüzü)."
+ },
+ {
+  "tur": "yoldas",
+  "oyun_kimligi": "elentha_sahin",
+  "kullanim": [
+   "shared/ahir.js COMPANIONS['elentha_sahin'].img = 'img/p28/pet_elentha_sahin.webp' (512x512 RGB opak portre; js/gp-p28-ahir.js, tools/dosya/gorsel_paketle.mjs; js/gorsel-paket.js gp())",
+   "js/ui-ahir.js:88 (.ka-por kart), :104 (liste), :114 (.ka-vit vitrin, width/height 512)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "d4b62a3e6014735dffa88eadbc741405689e1b57b4d8b1a6f6c0588a14309c73",
+   "512": "7c3974a0d107709e78f0b8c6ce3b0a1ee9ddd9ef9e6c60c056c076e5b26a8a99",
+   "portre256": "9cd7b199304cf1bb94b26bcb343d1bef2460a43a94c6445fe736667a8929f365",
+   "portre128": "0adf6a22212dd5bdf6883ae45e14897e7c6c38ba932cce390ced3b98ab0cddac"
+  },
+  "sha256": "d4b62a3e6014735dffa88eadbc741405689e1b57b4d8b1a6f6c0588a14309c73",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Gümüş şahin, kanat açık; sırtında eyer (binek gibi). Alfa temiz; portrait_256 sağ kenarda sert dik kesim. | Mevcut görsel opak koyu zeminli kare portre; yeni saydam tam gövde 768x768 -> .ka-por/.ka-vit için zemin (kart arkası) gerekir, yoksa şeffaf kalır. Savaşta yoldaş çizimi yok (yalnız Ahır arayüzü)."
+ },
+ {
+  "tur": "yoldas",
+  "oyun_kimligi": "kragmir_kurt",
+  "kullanim": [
+   "shared/ahir.js COMPANIONS['kragmir_kurt'].img = 'img/p28/pet_kragmir_kurt.webp' (512x512 RGB opak portre; js/gp-p28-ahir.js, tools/dosya/gorsel_paketle.mjs; js/gorsel-paket.js gp())",
+   "js/ui-ahir.js:88 (.ka-por kart), :104 (liste), :114 (.ka-vit vitrin, width/height 512)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "1041b25d272812f152fe7403bee3855b6143446ee23a3aab880185bf9e13a94f",
+   "512": "e03cd3453f5a657c3282672d06656d043eedb55b26bde29c40c9f9d499e7219f",
+   "portre256": "c93e7173ba192eba47316ce2abb9a64c8f0fd3c6486a4a256972adabbf3fa96c",
+   "portre128": "370c28b3d3d56c071781223b217eea0db918316c83d54583121f9daeccd23739"
+  },
+  "sha256": "1041b25d272812f152fe7403bee3855b6143446ee23a3aab880185bf9e13a94f",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Kara zırhlı kurt, eyerli. Alfa temiz. Mevcuttaki kızıl gözler yerine sarı. | Mevcut görsel opak koyu zeminli kare portre; yeni saydam tam gövde 768x768 -> .ka-por/.ka-vit için zemin (kart arkası) gerekir, yoksa şeffaf kalır. Savaşta yoldaş çizimi yok (yalnız Ahır arayüzü)."
+ },
+ {
+  "tur": "yoldas",
+  "oyun_kimligi": "kragmir_domuz",
+  "kullanim": [
+   "shared/ahir.js COMPANIONS['kragmir_domuz'].img = 'img/p28/pet_kragmir_domuz.webp' (512x512 RGB opak portre; js/gp-p28-ahir.js, tools/dosya/gorsel_paketle.mjs; js/gorsel-paket.js gp())",
+   "js/ui-ahir.js:88 (.ka-por kart), :104 (liste), :114 (.ka-vit vitrin, width/height 512)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "e34adaae797d62e1231e46748ab584587ecaa1ef6e06af6575430a5d620809cf",
+   "512": "08d45ad7087b02b842e2af689194e6ef70abb020ebda7a6b0b67b790ad1fa892",
+   "portre256": "6f8de5e099afee65f8735b88700fe87e2f3afad8c5ade511a83c59fb505184a5",
+   "portre128": "235e0630a0001dff74c53cd3bffb6c196ca37ddbb3e93212589f2ddcae89548b"
+  },
+  "sha256": "e34adaae797d62e1231e46748ab584587ecaa1ef6e06af6575430a5d620809cf",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Zırhlı yaban domuzu, eyerli. Alfa temiz. | Mevcut görsel opak koyu zeminli kare portre; yeni saydam tam gövde 768x768 -> .ka-por/.ka-vit için zemin (kart arkası) gerekir, yoksa şeffaf kalır. Savaşta yoldaş çizimi yok (yalnız Ahır arayüzü)."
+ },
+ {
+  "tur": "yoldas",
+  "oyun_kimligi": "kragmir_ejder",
+  "kullanim": [
+   "shared/ahir.js COMPANIONS['kragmir_ejder'].img = 'img/p28/pet_kragmir_ejder.webp' (512x512 RGB opak portre; js/gp-p28-ahir.js, tools/dosya/gorsel_paketle.mjs; js/gorsel-paket.js gp())",
+   "js/ui-ahir.js:88 (.ka-por kart), :104 (liste), :114 (.ka-vit vitrin, width/height 512)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_full_768.webp",
+  "turevler": {
+   "768": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_full_768.webp",
+   "512": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_full_512.webp",
+   "portre256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_portrait_256.webp",
+   "portre128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_portrait_128.webp"
+  },
+  "turev_sha256": {
+   "768": "eb414985488bd49978db44efac71d3a72ed1d8a19874f9be79b2a0477e6e973c",
+   "512": "4bb45b89133e7902991fa4f4a8186f586c7473cd7e5400fce88bac8718ec44b7",
+   "portre256": "e70b6450be54d394f5f56d6bc0399d1d4428de7e13bb66a0481602e74d9b2b30",
+   "portre128": "b064f6d59cbdf8cf733529350ec293b38f920ded85d9885b566c5893efa8f405"
+  },
+  "sha256": "eb414985488bd49978db44efac71d3a72ed1d8a19874f9be79b2a0477e6e973c",
+  "px": [
+   768,
+   768
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Kül ejderi, közlü. Kanat/baş çevresinde beyaz duman-artık lekeleri (portrede belirgin). Kontrol edilip temizlenmeli. | Mevcut görsel opak koyu zeminli kare portre; yeni saydam tam gövde 768x768 -> .ka-por/.ka-vit için zemin (kart arkası) gerekir, yoksa şeffaf kalır. Savaşta yoldaş çizimi yok (yalnız Ahır arayüzü)."
+ },
+ {
+  "tur": "yoldas",
+  "oyun_kimligi": "elentha_aslan",
+  "kullanim": [
+   "shared/ahir.js COMPANIONS['elentha_aslan'].img = 'img/p28/pet_elentha_aslan.webp' (512x512 RGB opak portre; js/gp-p28-ahir.js, tools/dosya/gorsel_paketle.mjs; js/gorsel-paket.js gp())",
+   "js/ui-ahir.js:88 (.ka-por kart), :104 (liste), :114 (.ka-vit vitrin, width/height 512)"
+  ],
+  "kaynak": "<KOK>/TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/04_Yoldas_Safir_Aslan_512.webp",
+  "turevler": {
+   "512": "<KOK>/TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/04_Yoldas_Safir_Aslan_512.webp",
+   "1024": "<KOK>/TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/04_Yoldas_Safir_Aslan_1024_Master.webp"
+  },
+  "turev_sha256": {
+   "512": "52778dfbb5663b3d9b377307904c0d36d601511a46c1be16ff9b6392f7f3fc08",
+   "1024": "4617d551bcce38ed4db892839d9e710ce89a631f42acce5fbd46fab5a3756809"
+  },
+  "sha256": "52778dfbb5663b3d9b377307904c0d36d601511a46c1be16ff9b6392f7f3fc08",
+  "px": [
+   512,
+   512
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "TABAN kaynağı (EK_URETIM/KAPANIS'ta aslan yok). 512: aslan tuvalin %63'ü, alfa temiz. 1024 'Master': aslan yalnız 402x410 px (tuvalin %16'sı, alt-ortada) — master aslında DAHA DÜŞÜK çözünürlük; 512 kullanılmalı. 768/portre türevi YOK (öbür 5 yoldaşla boyut eşliği eksik). Mavi yeleli safir zırhlı aslan; mevcut ak yeleli aslandan farklı."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "sur",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_128.png"
+  },
+  "turev_sha256": {
+   "256": "e38b2ee8c512b1cd3c59ded110a626a8fd82faf5b1d2dd88e8d0cba649c13365",
+   "128": "0861f119fb0528006f6af6f70f6f08bfe7619ce2667d065ee3ef4c23d2fa47b9",
+   "256_png": "4d9f80ddb392cb509f0420370bcdf2ef1a03fffb05bc315542524aedeb5ab9b0",
+   "128_png": "fd6b42bb1af7cb75b86703ee89cf302158d7c559ea8fafa51285b2bab1e8d84f"
+  },
+  "sha256": "e38b2ee8c512b1cd3c59ded110a626a8fd82faf5b1d2dd88e8d0cba649c13365",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Kale burçlu demir kalkan — Sur Bekçisi/Tank ile uyumlu. Alfa temiz."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "yaran",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_128.png"
+  },
+  "turev_sha256": {
+   "256": "eebb17a0a0d971424539feef3e200cd5c519bb0ab240b98d8be3c2d43699cb4d",
+   "128": "3017ed26d497f65ea80b68e53412aa14fe4b23d00642bb9e776bb6e3380aebb9",
+   "256_png": "3476b37813a8d1877c8a8bc9fb00a3940907e8db4bd1f1db37f13980f87f2a59",
+   "128_png": "bd63f0a62615915c99e034184974732a3daee4f2385a7a1def278d13f8cd8cbd"
+  },
+  "sha256": "eebb17a0a0d971424539feef3e200cd5c519bb0ab240b98d8be3c2d43699cb4d",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Çatlak kalkan üstünde çapraz baltalar — Zırh Yaran (teber, zırh delme) ile uyumlu."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "agu",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_128.png"
+  },
+  "turev_sha256": {
+   "256": "f42c821c7e8c15c8477536417ff5ed05d2da3ed772eec64616ac76d8699bd9f6",
+   "128": "bfd5774f4f90b27045f1ca02526af90b647978dc20a9b595878def2f9fd71c39",
+   "256_png": "4809215e717e037766db1dc2e11a27e9297eb56ce2fd57747070c14970671848",
+   "128_png": "2048094a35583e5274aed1a6393ebd25cfaf720d33c21e2ea3f42c0e0c40e44c"
+  },
+  "sha256": "f42c821c7e8c15c8477536417ff5ed05d2da3ed772eec64616ac76d8699bd9f6",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYGUN",
+  "not": "Çapraz hançer + yılan + zehir damlası — Ağu Ustası ile uyumlu. İki küçük ayrık parça (760, 281 px: zehir damlaları)."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "nisanci",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_128.png"
+  },
+  "turev_sha256": {
+   "256": "79a4d60a3935d2475f6d019553876799fe4aefb58c0e17b8a64fa43863aa566e",
+   "128": "49de35e9421edf35ac776d5dbadb709ff7cf228030494ff2069ecf8a4770a49f",
+   "256_png": "c8435279299c085ece31ed3ebd03b9b69c5ed5bd0f5deb3428cd968926207ce0",
+   "128_png": "537002c5ec0b59be4284ad58d88d37c14437568d9dd3e132fe5fee7c2cda88e2"
+  },
+  "sha256": "79a4d60a3935d2475f6d019553876799fe4aefb58c0e17b8a64fa43863aa566e",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Kanatlı yay + ok — konu doğru. KUSUR: kanatların altındaki baklava alanı OPAK SİYAH dolgu (2 x ~1.880 px; temizlenmemiş zemin gibi) — açık zeminde siyah leke."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "otaci",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_128.png"
+  },
+  "turev_sha256": {
+   "256": "415cfb83e97abd77514e3bac1eabfb4a96f0a2d65378f6cbc30b15c90bcd3223",
+   "128": "562da88a6a6272087108ff15439ae2255b8d38e1cf999ff9d474042e5839eccf",
+   "256_png": "fae0aea30a20f50330729687a0598087bf66fd177c455fb4215d8f5820af1d3f",
+   "128_png": "0af0be50e37897072c3d32c5b9bd1d84b92061af624e9e6cad151c767d587937"
+  },
+  "sha256": "415cfb83e97abd77514e3bac1eabfb4a96f0a2d65378f6cbc30b15c90bcd3223",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Güneşli altın madalyon içinde kadeh, haç yok — konu kabul. KUSUR: rozet tuvalin yalnız %18'i (108x109 px, üst-ortada); öbür 7 rozet ~%72 -> yan yana çok küçük görünür; ölçek normalizasyonu şart (128 türevinde ~54 px)."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "bozan",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_128.png"
+  },
+  "turev_sha256": {
+   "256": "f091fd66611cad8021337a24b521af02fad37355734c2e043a93551b1cd73de8",
+   "128": "653efb205194cd3a9250a851fd9138b5d3f268409cf569868db9cbc259fd1c3c",
+   "256_png": "6c44f1fddacae54b8f74a5ead5b9f327f07c9944c7f892aaa7b317772480c38c",
+   "128_png": "fab9134a7209fe6dbdca1c89132f32ca93849bb017feabd73fe46edcfc071614"
+  },
+  "sha256": "f091fd66611cad8021337a24b521af02fad37355734c2e043a93551b1cd73de8",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Zincirli mor-kızıl DİKEY GÖZ. Konu (lanet) uyar ama Kragmir arması olan alevli kızıl dikey gözle karışır; Elentha oyuncusuna da gösterilir. Kanonik ad 'Bozan' (oyunda 'Büyübozan')."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "alaz",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_ates_yildirim_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_ates_yildirim_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_ates_yildirim_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_ates_yildirim_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_ates_yildirim_128.png"
+  },
+  "turev_sha256": {
+   "256": "56cf899b5a190cfc46d178fa9a53c530fc256a19a6db676dc82206295ff49ece",
+   "128": "303e8f4fe373fa56237baf33876217df7c995f8fc402d9698149c973c0f5a4e6",
+   "256_png": "f9c5ff8d1f5eeaa9c0150239f307244c120eb513a98be4aa8f7f16dbdaded414",
+   "128_png": "50ba2ef8fa43bb24f4fb694f1e14118cde50d2b33a3b197d7f6626efa9f31017"
+  },
+  "sha256": "56cf899b5a190cfc46d178fa9a53c530fc256a19a6db676dc82206295ff49ece",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "SUPHELI",
+  "not": "Alev + çevresinde ŞİMŞEK. Alazcı = yalnız Ateş (tree 'ates'); şimşek öbür yolun (boran/yildirim) elementi — tek rozet iki yolu birden anlatıyor."
+ },
+ {
+  "tur": "rozet",
+  "oyun_kimligi": "boran",
+  "kullanim": [
+   "shared/paths.js:16-25 PATHS",
+   "js/ui-sinif.js:21 sigil(k) -> :53, :77, :101 yico(sigil(k),'big') (bugün ayrı rozet YOK; yolun ilk yeteneğinin skillIcon'u)",
+   "js/ui-kahraman.js:40,51; js/ui-party.js:61,114; js/ui-yetenek.js:47-64 (yalnız metin: rol adı) — rozet için aday noktalar",
+   "css/p35-v16.css:92-93 (--v16-uzmanlik-yolu-karti / -secili-cerceve kart çerçevesi)"
+  ],
+  "kaynak": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_buz_256.webp",
+  "turevler": {
+   "256": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_buz_256.webp",
+   "128": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_buz_128.webp",
+   "256_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_buz_256.png",
+   "128_png": "<KOK>/EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_mage_buz_128.png"
+  },
+  "turev_sha256": {
+   "256": "5a217b79c679ab00960dcb3db7dc842faa445962eebcb33368b10d371eabd66d",
+   "128": "e743dd49087401309103537979a56b85ed5b3ea269d754c3008895671f98d80b",
+   "256_png": "b2a116e7ae443daba9428bd1250b98949ece1cdc7b494ea13ff4f654e6248b2c",
+   "128_png": "38fe6fcf5435bd3ce6de1044d20581b49d5bdfdc2d36506a70eff35e29c54107"
+  },
+  "sha256": "5a217b79c679ab00960dcb3db7dc842faa445962eebcb33368b10d371eabd66d",
+  "px": [
+   256,
+   256
+  ],
+  "alfa": true,
+  "bicim": "WEBP",
+  "hukum": "UYUMSUZ",
+  "not": "BUZ kristali tacı. Oyunda Boran Bilgesi = YILDIRIM (shared/paths.js:24 tree 'yildirim', role 'Yıldırım'); buz ağacı ayrı ortak ağaç. Kanonik JSON eşlemesi (boran -> mage_buz) semantik olarak yanlış; yıldırım rozeti pakette yok."
+ }
+]

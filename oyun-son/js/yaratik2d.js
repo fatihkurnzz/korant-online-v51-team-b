@@ -2,6 +2,8 @@
 // hem arayüz (ui-core mobImg: Ansiklopedi, VS, rapor, heykel…) buradan okur. Paketler (b2d-*.js) tembel yüklenir.
 const off = (() => { try { return /[?&]b2d=0/.test(location.search) || localStorage.getItem('dd_b2d') === '0'; } catch { return false; } })();
 export const B2D = { on: !off };
+import { r4Url, r4Var, r4Hazir } from './rev04.js'; // REV04 (K03): yaratık sprite'ları img/r4/yaratik1…4.bin, anahtar `yaratik:<kimlik>[:p]`
+import { YOLCU } from './yaratik-olcu.js'; // kimlik başına dönüşüm tablosu (ÜRETİLMİŞ)
 const V51Y = (() => { try { return !(/[?&]v51y=0/.test(location.search) || localStorage.getItem('dd_v51y') === '0'); } catch { return true; } })();
 
 // Yaratık → çizim: [paket, tür, renk çarpanı]. Paketler: 'halk' (oyuncunun halk dosyası; G2 bandikutları), G3 bölgeleri
@@ -57,6 +59,14 @@ export const YARATIK = {
     ...Y('ob', 'red_dragon_hatchling:red_dragon_hatchling red_dragon:red_dragon bone_dragon:bone_dragon gold_dragon:gold_dragon'),
   } : {}),
 };
+// ---- REV04 (K03) ----
+// Yaratığın REV04 sprite anahtarı (`yaratik:<kimlik>`) ya da null. null: boyalı 2B kapalı (?b2d=0), kimlik tabloda yok, kategori
+// kapalı (?r4_yaratik=0), REV04 geri alınmış (?r4=0 / bozuk paket) ya da tür o an özel bir pakete bağlı (öğretici "Kül Kurdu":
+// orman.js YARATIK[...] = ['p26orman', …]) → bugünkü eski yol aynen çalışır. Paket henüz inmemiş olabilir (r4Url '' döner).
+const OZEL = new Set();
+export function r4Mob(id) { const Y = YARATIK[id]; return B2D.on && Y && YOLCU[id] && !OZEL.has(Y[0]) && r4Var('yaratik:' + id) ? 'yaratik:' + id : null; }
+/** Kimliğin dönüşüm satırı: [ölçek, taban, yön, görünür boy, gölge x, ayak eni, gölge koyuluğu] (yaratik-olcu.js) */
+export const r4Olcu = id => YOLCU[id] || null;
 export const halkAd = () => document.documentElement.dataset.faction === 'sancak' ? 'sancak' : 'ocak';
 
 // ---- Paketler ----
@@ -126,8 +136,16 @@ const p23On = () => { try { return document.documentElement.classList.contains('
 const p23Yukle = () => (P23P ||= import('./p23-savas-png.js').then(m => (P23B = m.default)).catch(() => null));
 /** Boss'un P23 portresi (base64 WebP) ya da null; paket henüz inmediyse indirmeyi başlatır. */
 export function p23Portre(id) { if (!P23_ID.has(id) || !B2D.on || !p23On()) return null; if (!P23B) { p23Yukle(); return null; } return P23B[id] || null; }
+const R4BEK = new Map();
 export function mobResim(id, full = false) {
   const s = mobCizim(id); if (!s) return null;
+  const r4 = r4Mob(id); // REV04: yeni sprite (full) ya da baş kırpımı portre (128 px); paket inene dek null (img[data-m2d] yerinde değişir)
+  if (r4) {
+    const a = r4 + (full ? '' : ':p'), u = r4Url(a); if (u) return u;
+    const k = `${id}:${full ? 1 : 0}`;
+    if (!R4BEK.has(k)) R4BEK.set(k, r4Hazir(a).then(u2 => { R4BEK.delete(k); if (u2) yerlestir(k, u2); else return hazirla(id, full); })); // paket gelmediyse (geri alındı) eski çizim
+    return null;
+  }
   if (!full) { const b = p23Portre(id); if (b) return 'data:image/webp;base64,' + b; }
   const k = `${id}:${full ? 1 : 0}`;
   if (URL_.has(k)) return URL_.get(k);
@@ -168,4 +186,4 @@ function yerlestir(k, u) {
   document.querySelectorAll(`img[data-m2d="${k}"]`).forEach(img => { img.removeAttribute('data-pt'); img.removeAttribute('data-m2d'); img.classList.add('m2d'); if (k.endsWith(':1')) img.classList.add('m2df'); img.src = u; });
 }
 /** P26 K4 (orman.js): öğretici savaşına özel çizim paketini kaydeder (b2d-<ad>.js yerine verilen söz) ve bir türün arayüz önbelleğini boşaltır. */
-export function ozelPaket(ad, soz, bosalt = []) { if (soz) PAKET[ad] = soz.then(B => (HAZIR[ad] = B)).catch(() => null); for (const id of bosalt) for (const k of [`${id}:0`, `${id}:1`]) { URL_.delete(k); ISLENIYOR.delete(k); } }
+export function ozelPaket(ad, soz, bosalt = []) { if (soz) OZEL.add(ad); else OZEL.delete(ad); if (soz) PAKET[ad] = soz.then(B => (HAZIR[ad] = B)).catch(() => null); for (const id of bosalt) for (const k of [`${id}:0`, `${id}:1`]) { URL_.delete(k); ISLENIYOR.delete(k); } }

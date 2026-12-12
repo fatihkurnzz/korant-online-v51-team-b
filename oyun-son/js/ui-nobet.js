@@ -9,7 +9,7 @@ import { STONES } from '../shared/items.js';
 import { NOBET } from '../shared/nobet.js';
 import { startBattle, showResult } from './ui-battle.js';
 import { act } from './api.js';
-import { runBattle } from './combat.js';
+import { runBattle, savasR4Hazirla } from './combat.js';
 import { hideTown } from './town.js';
 import { hideChatBar } from './ui-social.js';
 import { showModal } from './ui-core.js';
@@ -89,6 +89,7 @@ ACT.nbGo = async () => {
   const getAct = async i => { while (acts.length <= i) { await sleep(800); const r = await act('coop.view', { id, from: acts.length }).catch(() => null); if (r?.acts?.length && r.from === acts.length) { acts.push(...r.acts); if (kor) nzs.push(...(r.nz || [])); } if (r?.over?.reason === 'deadline' && acts.length <= i) return null; } return acts[i]; };
   const putAct = async (i, c) => { try { const r = await act('coop.act', { id, i, c }); if (acts.length === i) { acts.push(c); if (kor) nzs.push(r?.nz); } return true; } catch { return false; } };
   const step = kor ? async i => { if (nzs.length <= i) await getAct(i); return nzs[i] ?? null; } : null;
+  await savasR4Hazirla([...(v.setup?.party || []), ...(v.setup?.waves || []).flat()]).catch(() => false); // REV04 (K03): yaratık sprite paketleri savaş kurulmadan hazır olsun
   hud.hidden = true; hideTown(); hideChatBar();
   // Sonuç ekranına oda kimliği gider ('coop:<oda>'): her dalganın sonucu ayrıdır (eski sabit 0, ikinci dalgadan sonra ses kancasını susturuyordu)
   runBattle({ setup: v.setup, env: 'shrine', mode: 'nobet', faction: S.faction, title: v.title, timer: 25, coop: { me: v.me, getAct, putAct }, step,

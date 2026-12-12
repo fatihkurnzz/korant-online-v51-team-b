@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "cd800a7a0ce60a303106eab4fb42a93cfc2c9617c19b65a3c946381a111485d8",
+ "kaynak_karmasi": "f4bbccf8a2e359f326efd2ba048939cdab40883eff4a1bb422c3856dd2413433",
  "girdiler": [
   "css/arayuz.css",
   "css/b3-fable.css",
@@ -145,6 +145,8 @@
   "js/pay-native.js",
   "js/portraits.js",
   "js/portre-png.js",
+  "js/rev04-dizin.js",
+  "js/rev04.js",
   "js/sahne.js",
   "js/savas-arka-png.js",
   "js/savas-arka.js",
@@ -224,6 +226,7 @@
   "js/v51k-kit-dizin.js",
   "js/vfx-png.js",
   "js/world.js",
+  "js/yaratik-olcu.js",
   "js/yaratik2d.js",
   "js/yukleme-metin.js",
   "js/yukleme-sira.js",
@@ -425,35 +428,6 @@
   "img/ik/gorsel-y-x.bin": "1514a18acd1ef29a4744ce893dfde7c2efd821ec3bc8ff19640a99ddb4d4b5ca",
   "img/ik/gorsel-y-yay.bin": "52c0e207747470ae3d7624fe30f33d56b2bc650a8dc652824457f61f9f9deb90",
   "img/ik/gorsel-y-yildirim.bin": "9006f3194e959a8d7031138f444249e7b50cad29d5595369453ddf8843259cca",
-  "img/ik/p24/k_ocak_anvil_ring.webp": "38099a4c06659938db64bcdd4ad7ba41bed583cd64d581d51445932933ec0668",
-  "img/ik/p24/k_ocak_btn_close.webp": "47e335686931d8a9c8a8c10e4c328eea021f862870f8e8373b54aa5281dd72a6",
-  "img/ik/p24/k_ocak_btn_confirm.webp": "fd18acb3ea363d7e8250ebd51a9153764d6730c9da89e40fc53f17e9167bd5b9",
-  "img/ik/p24/k_ocak_btn_primary.webp": "c8a44a40a9c4760ce974829a8929ad87aa8b8c84180e30c0529b307ec5c78305",
-  "img/ik/p24/k_ocak_btn_secondary.webp": "61c4688da41c06cb6e47160f28a078661ba635f47abdb091931e7af2da23f712",
-  "img/ik/p24/k_ocak_card_frame_1.webp": "1f36c540b16f8f93732549d7e65409475312a5ab98bf7f5eba21c850fccc4566",
-  "img/ik/p24/k_ocak_card_frame_2.webp": "3f9b797e849e5946c021e5ffc3772a152b68dfa8ddd700cc26358990954a169f",
-  "img/ik/p24/k_ocak_crown_bronze.webp": "9f0a4d8e417fadf07615e70d49f1adcd52df2f220e1181de7b9d9b016b18435e",
-  "img/ik/p24/k_ocak_crown_platinum.webp": "48912ea76d2c29e594ac3eea96d73fc3a8c32134d2116a849eec9b79c07e9067",
-  "img/ik/p24/k_ocak_crown_silver.webp": "496af72168a081a5e6619e62704e3d9a8387f3eb2e754cd1256c1098967fb403",
-  "img/ik/p24/k_ocak_modal_frame.webp": "f180025ac4de80d0d8a7f6a66a17f0bb613d809d445c140cadeaad1d96febaed",
-  "img/ik/p24/k_ocak_resource_pill.webp": "e5aa907a3a6dc350b011e7f26d1af38c7c0e40c9bcacbd4e97382b4efa801b64",
-  "img/ik/p24/k_ocak_tab_active.webp": "6d06e7933b856ca1d1b9ee9e37cd0944ce2d1a1401104e13a6e620708d076fbc",
-  "img/ik/p24/k_ocak_tab_inactive.webp": "aee779e12f1a6d35c0fd4a39e47fde0fcbb58ee073845e578125413d4c99d5e2",
-  "img/ik/p24/k_ocak_title_banner.webp": "29eb8668befaf5497a856fae5e174186a103106fc0bb020ba47c8ea45101ca31",
-  "img/ik/p24/k_sancak_anvil_ring.webp": "4de9a68e9578c2847fc6878e5cf9c3e81c584763408c6f1946d0b539da9e46d6",
-  "img/ik/p24/k_sancak_btn_close.webp": "27e3eb265eb7c874a51ca8d70fc3f4e738b31396659110712a5e27afdfa8b889",
-  "img/ik/p24/k_sancak_btn_confirm.webp": "0f2b017d42246b5ea4820e7c4ab517b63f84a89c0582de2a0ec05fc759d84e4f",
-  "img/ik/p24/k_sancak_btn_primary.webp": "fd3825f24cdca9a8b65773461698d51d7e1d8c73793a3420c4a74af832769d89",
-  "img/ik/p24/k_sancak_btn_secondary.webp": "9237727c14a51dd05e381b9aab4794049fba4ca8ee7cda4b0687734c6f535d7c",
-  "img/ik/p24/k_sancak_card_frame.webp": "a186d926ba3967292cfb999da1e80d2ba2d478f8275a2b5ec64c1d55d1d37a88",
-  "img/ik/p24/k_sancak_crown_bronze.webp": "8122464681110077d4ce07c56cbbd89082c7229a6233957acf15e6ca350d2a80",
-  "img/ik/p24/k_sancak_crown_platinum.webp": "bea6a53c352248eef1784b1142a804abd94465dde5d65d709438ef047f8ccb66",
-  "img/ik/p24/k_sancak_crown_silver.webp": "5c76c97a2d7d5a6446681443fd2dea5fa0ed4b0c5f7379a45d82f3942a60f66b",
-  "img/ik/p24/k_sancak_modal_frame.webp": "f5c1525ee368f4e4e6441857db522c8652875ccce3a78f85c2bdc56a95b850c1",
-  "img/ik/p24/k_sancak_resource_pill.webp": "869419b3e814f6aeb708ae7f39877b00e9deecf774770155284e3abefffccb2e",
-  "img/ik/p24/k_sancak_tab_active.webp": "fbcdc3cb4f6d1abe411ee51d685c47e8302634f281a0babccf07148b92ba102c",
-  "img/ik/p24/k_sancak_tab_inactive.webp": "e54f3123332e66dc4d2121d0aaa4c6f13d2ab3a3b89b97875030ede227df8eac",
-  "img/ik/p24/k_sancak_title_banner.webp": "9ed2f7a93730043c579cd8b98bc61015e4b23f06a7868ed0cad5e5129193868f",
   "img/ik/p24/map_carsi.webp": "c5b22318ae967766f588448205e4e5cce05e1bcb3392edccbca6647ffadcbd39",
   "img/ik/p24/map_klan_ocak.webp": "320d10b674c7f74d721a333121d4f41df7ef14abcfe9513ad596bc83d5e38421",
   "img/ik/p24/map_klan_sancak.webp": "967abf1b6a9bd7445c2bcde4d492f6fb24279e503968212e158b374fdcd2d66e",
@@ -468,7 +442,9 @@
   "img/ik/p24/gem_kor.webp": "fcc9510cd8df2c169c133bfba40abad8428b401fe9a3ad9c47074faa9f3c445f",
   "img/ik/p24/gem_ayaz.webp": "997bb39b2828d1d2aea5ac69513fa2aa3b89d94729056f171f46bdbf42574340",
   "img/ik/p24/gem_simsek.webp": "0ed091f9adf4bf60356ed47aeabf82de414397409d2c57936eebe67dc16f2fe2",
-  "js/ikili-dizin.js": "2932ee8e4a255f6495c4468af43931d29635ea7fba846a5a40d93068c1c717e8",
+  "img/ik/p24-k-ocak.bin": "2fd2f44695ebd247fc7324e4bfb6cff04a68999100f32f4c472167637d0955c0",
+  "img/ik/p24-k-sancak.bin": "5bd273d4f0bedb6f89ffd70aa37dfcaa9f51208348186f6a9bf3df341cbf230f",
+  "js/ikili-dizin.js": "7d1be6a69fe25dc2d8492b5bea2f95b3b7cf85fa9344ec41ff8c2eb0a3baacb0",
   "js/b2d-sancak-k-savasci-kadin.js": "703a63ba06380666be56acb9b996e5268a61b5edcd32f65f98d9c8ab4a960eb7",
   "js/b2d-sancak-k-savasci-erkek.js": "4f7736b8671d0e8f17fee8cac40b0579ae86bc43e1938dea3b8048cee6fd6885",
   "js/b2d-sancak-k-suikastci-kadin.js": "71461d5fe199cc7a8d833d38af99de4bb4393b9231cfcbd40f8fc2826d2510a4",
@@ -489,17 +465,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-553f788381.css": "553f7883815b998f290291aab6b167bdcfa47fa0b2882d501404b632197dc85f",
+  "css/pk-stil-77069cadd1.css": "77069cadd19597ddc503a0dbf0ffd2d35d8fb268b29f6d47aec37a80cd2e47a1",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-9bd8eaa140.js": "9bd8eaa140ebb8e05ba62e853ddbd032a458dc47b6e7f0368548bd81fc519feb",
-  "js/pk-oyun-866085dd55.js": "866085dd55902cdc2cac61c03db36a3429afc93b4092e34508c65b4534752012",
-  "index.html": "d4b66805c8e514c23054e12ae4c2724221e6fd4a91891594acb9c576f8be9056"
+  "js/pk-oyun-7d6ee18958.js": "7d6ee189585dc4617bd31faff2fbe611be9d20915d5d54569e759a52224cc842",
+  "index.html": "4ebdfb30dd1472f18f8c2a002b868a1983167c6286baa23a4aca52bf9b443566"
  },
  "paketler": {
   "giris": "js/pk-giris-9bd8eaa140.js",
-  "oyun": "js/pk-oyun-866085dd55.js",
-  "stil": "css/pk-stil-553f788381.css",
+  "oyun": "js/pk-oyun-7d6ee18958.js",
+  "stil": "css/pk-stil-77069cadd1.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -557,7 +533,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-866085dd55.js": [
+  "js/pk-oyun-7d6ee18958.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -605,6 +581,8 @@
    "js/p35-v16.js",
    "js/pay-native.js",
    "js/portraits.js",
+   "js/rev04-dizin.js",
+   "js/rev04.js",
    "js/sahne.js",
    "js/savas-arka.js",
    "js/savas-birim2d.js",
@@ -673,6 +651,7 @@
    "js/ui.js",
    "js/v51k-kit-dizin.js",
    "js/world.js",
+   "js/yaratik-olcu.js",
    "js/yaratik2d.js",
    "shared/account.js",
    "shared/ahir.js",
@@ -753,7 +732,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-553f788381.css": [
+  "css/pk-stil-77069cadd1.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -1032,6 +1011,8 @@
   "js/pay-native.js",
   "js/portraits.js",
   "js/portre-png.js",
+  "js/rev04-dizin.js",
+  "js/rev04.js",
   "js/sahne.js",
   "js/savas-arka.js",
   "js/savas-birim2d.js",
@@ -1104,6 +1085,7 @@
   "js/v51-neon-ui-hooks.js",
   "js/v51k-kit-dizin.js",
   "js/world.js",
+  "js/yaratik-olcu.js",
   "js/yaratik2d.js",
   "js/yukleme-metin.js",
   "js/yukleme-sira.js",
@@ -1191,11 +1173,11 @@
  "oyun_en_buyuk": [
   [
    "js/skill-icons.js",
-   256667
+   256951
   ],
   [
    "js/item-icons.js",
-   129790
+   129830
   ],
   [
    "vendor/three/addons.js",
@@ -1214,12 +1196,12 @@
    55620
   ],
   [
-   "js/ui-kalicilik.js",
-   55384
+   "js/ui-hub.js",
+   55567
   ],
   [
-   "js/ui-hub.js",
-   54050
+   "js/ui-kalicilik.js",
+   55384
   ],
   [
    "shared/battle.js",
@@ -1275,7 +1257,7 @@
   ],
   [
    "js/ikili-dizin.js",
-   24334
+   23619
   ],
   [
    "shared/modes.js",

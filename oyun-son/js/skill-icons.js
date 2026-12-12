@@ -213,7 +213,12 @@ export const SKILL_ICONS = {
 // yetenekte eski siluet (game-icons) çizilir. Çerçeveyi oyun ekler (kart 256 → 112 px, kenarlardan 16 px boş).
 import { gorsel } from './sahne.js'; // G6 simgeleri gorsel-png.js içinde
 import { v15Url } from './p35-v15.js';
+import { r4Url, r4Var, r4Yukle } from './rev04.js';
 // B6 V15-29: Kragmir'de temel saldırı kartı ork savaşçı (v15-ocak paketi `beceri-w-basic`); paket inmemişse / V15 kapalıysa eski kart
 const V15_BECERI = { ocak: { w_basic: 'beceri-w-basic' } };
 const v15Beceri = id => { const r = document.documentElement, k = V15_BECERI[r.dataset.faction]?.[id]; return k && r.classList.contains('v15-halk') ? v15Url(k) : ''; };
-export const skillIcon = id => { const YP = gorsel(), v = v15Beceri(id); if (v) return `<img class="yico-png" src="${v}" alt="" draggable="false">`; return (YP?.has(id) ? `<img class="yico-png" src="${YP.url(id)}" alt="" draggable="false">` : SKILL_ICONS[id] ? `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${SKILL_ICONS[id]}"/></svg>` : ''); };
+// REV04 yetenek ikonları (img/r4/yetenek.bin; tools/rev04/kanon_yetenek.py): paket ilk ikon isteğinde iner, inince 'dd-gorsel' ile açık
+// pencere yeniden çizilir; hazır değilse / kategori kapalıysa / kimlik eski yedekteyse bugünkü kart.
+let r4Y = null;
+const r4Yetenek = id => { if (!r4Var('yetenek:' + id)) return ''; const u = r4Url('yetenek:' + id); if (!u && !r4Y) r4Y = r4Yukle('yetenek').then(ok => { if (ok) try { window.dispatchEvent(new Event('dd-gorsel')); } catch { /* pencere yok */ } }); return u; };
+export const skillIcon = id => { const r4 = r4Yetenek(id); if (r4) return `<img class="yico-png yico-r4" src="${r4}" alt="" draggable="false">`; const YP = gorsel(), v = v15Beceri(id); if (v) return `<img class="yico-png" src="${v}" alt="" draggable="false">`; return (YP?.has(id) ? `<img class="yico-png" src="${YP.url(id)}" alt="" draggable="false">` : SKILL_ICONS[id] ? `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="${SKILL_ICONS[id]}"/></svg>` : ''); };

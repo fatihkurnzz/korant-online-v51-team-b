@@ -1,0 +1,575 @@
+{
+ "aciklama": "Yemin Pazarı ve Klan Obası etkileşim noktaları: bugünkü durum + REV04 6/8 birleştirme ÖNERİSİ. Hiçbir ACT silinmez; fazlalar alt seçime iner. Koordinatlar yüzde (sol-üst orijin).",
+ "kod": {
+  "nokta_tablolari": "oyun-son/js/hub2d.js:225-237 (S2_YER.carsi R2(x,y)/1376x768 referans pikseli; S2_YER.klan yüzde)",
+  "bina_listeleri": "oyun-son/js/ui-hub.js:75-77 (CARSI2), :81 (npcs), :97-99 (KLAN), :101 (blds)",
+  "dagitici": "oyun-son/js/ui-hub.js:645 ACT.building → blds() → ACT[b.act]",
+  "klan_sekmeleri": "oyun-son/js/ui-klan.js:21-28 (hq, genel, uyeler, hazine, gorev, dukkan, sancak, av, hisar)",
+  "figur": "oyun-son/js/hub2d.js:313 S2_CARSI_FIGUR (Yashka ayrı figür x54.1 y67.8 h9.6) + test/icerik/yashka_kimlik.mjs",
+  "etiket_kacinma": "ui-hub.js h21Yerlesim (üst şerit/sohbet kaçınması etiketleri kaydırır)"
+ },
+ "pin_json": {
+  "dosya": "EK_URETIM/09_MANIFEST_VE_DOGRULAMA/YEMIN_PAZARI_VE_OBA_PIN_KOORDINATLARI.json",
+  "bulgu": "JSON un \"dosya\" alanları EK7 map_* görsellerini gösterir; fakat oba pinleri EK7 haritalarına oturmuyor (≥4/8 kayık), MEVCUT sahneler/klan_obasi_<halk>.webp üzerine 8/8 oturuyor (pin bindirme föyleriyle ölçüldü). Pazar pinleri mevcut sahnede portal ve Halvor için doğru; Yashka ve Karaborsa pinleri mevcut etiketlerden uzakta. Sahneler yeniden üretilmez kararıyla tutarlı sonuç: pinler MEVCUT sahnelerde kullanılır, yerinde ince ayarlanır.",
+  "yeni_kavram_uyarisi": "JSON adları oyunda olmayan işlevleri ima ediyor: \"Şifa & Lütuf Çeşmesi\"/\"Kor & Kan Sunağı\", \"Oba Örs & Demirci Ocağı\", \"Elentha/Kragmir Tarafı Geçidi\", \"Oba Sefer Geçidi\". Bunlar yeni mekanik DEĞİL; yalnız görsel nokta adı. Mevcut ACT lere bağlanmalı, etiket metni mevcut işlev adıyla yazılmalı."
+ },
+ "yemin_pazari": {
+  "sahne": "oyun-son/sahneler/yemin_pazari.webp (1600x893) — korunur",
+  "bugun": {
+   "sayi": 11,
+   "noktalar": [
+    {
+     "kimlik": "portal",
+     "ad": "Işınlanma Kapısı",
+     "ACT": "portalMenu",
+     "koordinat_yuzde": [
+      51.6,
+      41.4
+     ],
+     "referans_px_1376x768": [
+      710,
+      318
+     ],
+     "act_tanimi": "ui-hub.js:131"
+    },
+    {
+     "kimlik": "c_taki",
+     "ad": "Takı",
+     "ACT": "tcJewels",
+     "koordinat_yuzde": [
+      7.6,
+      57.9
+     ],
+     "referans_px_1376x768": [
+      105,
+      445
+     ],
+     "act_tanimi": "ui-hub.js:145"
+    },
+    {
+     "kimlik": "c_sarf",
+     "ad": "Sarf ve Malzeme",
+     "ACT": "tcMats",
+     "koordinat_yuzde": [
+      18.2,
+      52.7
+     ],
+     "referans_px_1376x768": [
+      250,
+      405
+     ],
+     "act_tanimi": "ui-hub.js:143"
+    },
+    {
+     "kimlik": "merchant",
+     "ad": "Tüccar Halvor (NPC)",
+     "ACT": "tuccar",
+     "koordinat_yuzde": [
+      28.0,
+      59.2
+     ],
+     "referans_px_1376x768": [
+      385,
+      455
+     ],
+     "act_tanimi": "ui-town.js:172"
+    },
+    {
+     "kimlik": "pazar",
+     "ad": "Pazar (oyuncu pazarı; kilit anahtarı market)",
+     "ACT": "pazar",
+     "koordinat_yuzde": [
+      37.8,
+      50.9
+     ],
+     "referans_px_1376x768": [
+      520,
+      391
+     ],
+     "act_tanimi": "ui-town.js:162"
+    },
+    {
+     "kimlik": "child",
+     "ad": "Küçük Bran (NPC; yalnız childHere() iken)",
+     "ACT": "npcChild",
+     "koordinat_yuzde": [
+      43.6,
+      67.7
+     ],
+     "referans_px_1376x768": [
+      600,
+      520
+     ],
+     "act_tanimi": "ui-ogretici.js:44"
+    },
+    {
+     "kimlik": "karaborsa",
+     "ad": "Karaborsa",
+     "ACT": "karaborsa",
+     "koordinat_yuzde": [
+      63.2,
+      43.0
+     ],
+     "referans_px_1376x768": [
+      870,
+      330
+     ],
+     "act_tanimi": "ui-karaborsa.js:41"
+    },
+    {
+     "kimlik": "yashka",
+     "ad": "Şaman Yashka",
+     "ACT": "yashka",
+     "koordinat_yuzde": [
+      55.4,
+      52.7
+     ],
+     "referans_px_1376x768": [
+      762,
+      405
+     ],
+     "act_tanimi": "ui-anit.js:11"
+    },
+    {
+     "kimlik": "c_silah",
+     "ad": "Silah ve Kalkan",
+     "ACT": "tcWeapons",
+     "koordinat_yuzde": [
+      63.2,
+      61.2
+     ],
+     "referans_px_1376x768": [
+      870,
+      470
+     ],
+     "act_tanimi": "ui-hub.js:143"
+    },
+    {
+     "kimlik": "c_zirh",
+     "ad": "Zırh",
+     "ACT": "tcArmors",
+     "koordinat_yuzde": [
+      89.4,
+      59.2
+     ],
+     "referans_px_1376x768": [
+      1230,
+      455
+     ],
+     "act_tanimi": "ui-hub.js:143"
+    },
+    {
+     "kimlik": "pier",
+     "ad": "Balık Tut",
+     "ACT": "balik",
+     "koordinat_yuzde": [
+      25.0,
+      29.9
+     ],
+     "referans_px_1376x768": [
+      344,
+      230
+     ],
+     "act_tanimi": "ui-balik.js:70"
+    }
+   ]
+  },
+  "oneri_6": [
+   {
+    "pin": "portal_diyar_gecidi",
+    "pin_xy": [
+     50,
+     44
+    ],
+    "baglanan": [
+     "portal"
+    ],
+    "birincil_ACT": "portalMenu",
+    "alt_secim": [],
+    "not": "Mevcut etiket (51.6,41.4) ile neredeyse aynı. portalMenu zaten Başkent/Pazar/Klan seçim menüsü."
+   },
+   {
+    "pin": "npc_yashka_saman",
+    "pin_xy": [
+     61,
+     64
+    ],
+    "baglanan": [
+     "yashka"
+    ],
+    "birincil_ACT": "yashka",
+    "alt_secim": [],
+    "not": "DİKKAT: mevcut Yashka figürü x54.1 y67.8 de, etiketi (55.4,52.7) de; pin 61,64 figürün ≈7 puan sağında (silah tezgâhına doğru). Pin figürün üstüne (≈54–55, 60) çekilmeli; yashka_kimlik testi etiket-figür hizasını denetler."
+   },
+   {
+    "pin": "npc_halvor_tuccar",
+    "pin_xy": [
+     24,
+     66
+    ],
+    "baglanan": [
+     "merchant",
+     "c_sarf",
+     "child"
+    ],
+    "birincil_ACT": "tuccar",
+    "alt_secim": [
+     {
+      "ad": "Sarf ve Malzeme",
+      "ACT": "tcMats"
+     },
+     {
+      "ad": "Küçük Bran",
+      "ACT": "npcChild",
+      "kosul": "childHere()"
+     }
+    ],
+    "not": "Halvor mevcut etiketi (28,59.2); pin arabaların önüne düşüyor, uygun. ÖĞRETİCİ: ilk alışveriş adımı Halvor a dokunmayı bekler (ui-town.js tutorialBuy yolu, ui-ogretici.js) → tuccar DOĞRUDAN açılmalı, alt menü araya girerse öğretici hedefi kaybolur; alt seçimler tuccar penceresinin içine sekme/düğme olarak konmalı. Küçük Bran koşullu NPC: görev sırasında ayrı dokunma noktası kalması gerekebilir (ana görev adımı)."
+   },
+   {
+    "pin": "karaborsa_kacakci",
+    "pin_xy": [
+     84,
+     68
+    ],
+    "baglanan": [
+     "karaborsa"
+    ],
+    "birincil_ACT": "karaborsa",
+    "alt_secim": [],
+    "not": "Mevcut Karaborsa etiketi (63.2,43) orta-sağ arka tezgâhta; pin (84,68) sağ ön kızıl tenteli tezgâh kümesinde (bugün Zırh etiketi (89.4,59.2) yakınında). Hangi yapının Karaborsa sayılacağı senin kararın; sahnede ayırt edici bir kaçakçı tezgâhı yok."
+   },
+   {
+    "pin": "elentha_kapisi",
+    "pin_xy": [
+     17,
+     42
+    ],
+    "baglanan": [
+     "c_taki",
+     "c_silah",
+     "c_zirh"
+    ],
+    "birincil_ACT": "(yeni alt menü) tezgâhlar",
+    "alt_secim": [
+     {
+      "ad": "Silah ve Kalkan",
+      "ACT": "tcWeapons"
+     },
+     {
+      "ad": "Zırh",
+      "ACT": "tcArmors"
+     },
+     {
+      "ad": "Takı",
+      "ACT": "tcJewels"
+     }
+    ],
+    "not": "Pin sol üstte Elentha yapılarının önünde (bugün Takı (7.6,57.9) ve Sarf (18.2,52.7) etiketleri bu bölgede). \"Geçit\" oyunda bir işlev değil; öneri: bu nokta \"Tezgâhlar\" (silah/zırh/takı) alt menüsünü açsın. Alternatif: tuccarSub mevcut sekmeli tüccar penceresi (ui-town.js:181) tek pencerede silah/zırh/sarf sekmeleriyle açılır → yeni menü yazmadan birleştirme."
+   },
+   {
+    "pin": "kragmir_kapisi",
+    "pin_xy": [
+     82,
+     43
+    ],
+    "baglanan": [
+     "pazar",
+     "pier"
+    ],
+    "birincil_ACT": "pazar",
+    "alt_secim": [
+     {
+      "ad": "Balık Tut",
+      "ACT": "balik"
+     }
+    ],
+    "not": "Pin sağ üstte Kragmir kalesi kapısında. Pazar (oyuncu pazarı) market anahtarıyla kilitli olabilir (key: market) → kilitliyken nokta yine de Balık Tut a erişim vermeli. Balık Tut bugün sol üst şelale altında (25,30); sağ tarafa taşımak sahneyle ilişkisini koparır (su yok) → Balık Tut u Halvor/Elentha tarafındaki bir alt seçime koymak da mümkün."
+   }
+  ],
+  "kapsama_denetimi": {
+   "bugunku_11": [
+    "portal",
+    "c_taki",
+    "c_sarf",
+    "merchant",
+    "pazar",
+    "child",
+    "karaborsa",
+    "yashka",
+    "c_silah",
+    "c_zirh",
+    "pier"
+   ],
+   "oneride_karsiligi_olmayan": []
+  }
+ },
+ "klan_obasi": {
+  "sahne": "oyun-son/sahneler/klan_obasi_elentha.webp, klan_obasi_kragmir.webp (1376x768; iki halkta aynı yerleşim) — korunur",
+  "bugun": {
+   "sayi": 10,
+   "noktalar": [
+    {
+     "kimlik": "gate",
+     "ad": "Kapı",
+     "ACT": "gateMenu",
+     "klan_sekmesi": null,
+     "koordinat_yuzde": [
+      27,
+      66
+     ],
+     "act_tanimi": "ui-hub.js:114"
+    },
+    {
+     "kimlik": "portal",
+     "ad": "Işınlanma Kapısı",
+     "ACT": "portalMenu",
+     "klan_sekmesi": null,
+     "koordinat_yuzde": [
+      50,
+      27
+     ],
+     "act_tanimi": "ui-hub.js:131"
+    },
+    {
+     "kimlik": "k_hq",
+     "ad": "Karargâh",
+     "ACT": "klanTab",
+     "klan_sekmesi": "hq",
+     "koordinat_yuzde": [
+      50,
+      40
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_salon",
+     "ad": "Klan Salonu",
+     "ACT": "klanTab",
+     "klan_sekmesi": "genel",
+     "koordinat_yuzde": [
+      37,
+      72
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_gorev",
+     "ad": "Görev Panosu",
+     "ACT": "klanTab",
+     "klan_sekmesi": "gorev",
+     "koordinat_yuzde": [
+      65,
+      56
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_dukkan",
+     "ad": "Klan Dükkânı",
+     "ACT": "klanTab",
+     "klan_sekmesi": "dukkan",
+     "koordinat_yuzde": [
+      33,
+      52
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_sancak",
+     "ad": "Sancak Direği",
+     "ACT": "klanTab",
+     "klan_sekmesi": "sancak",
+     "koordinat_yuzde": [
+      31,
+      27
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_av",
+     "ad": "Oba Avı",
+     "ACT": "klanTab",
+     "klan_sekmesi": "av",
+     "koordinat_yuzde": [
+      86,
+      51
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_hisar",
+     "ad": "Hisar",
+     "ACT": "klanTab",
+     "klan_sekmesi": "hisar",
+     "koordinat_yuzde": [
+      84,
+      33
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    },
+    {
+     "kimlik": "k_hazine",
+     "ad": "Klan Hazinesi",
+     "ACT": "klanTab",
+     "klan_sekmesi": "hazine",
+     "koordinat_yuzde": [
+      19,
+      40
+     ],
+     "act_tanimi": "ui-hub.js:104"
+    }
+   ],
+   "dekor": "hub2d.js:234 yorumu: sağ ön köşedeki demirci ve sağ üstteki çeşme/mangal bugün ETİKETSİZ dekor."
+  },
+  "oneri_8": [
+   {
+    "pin": "klan_karargahi",
+    "pin_xy": [
+     50,
+     48
+    ],
+    "baglanan": [
+     "k_hq",
+     "k_salon"
+    ],
+    "birincil_ACT": "klanTab hq",
+    "alt_secim": [
+     {
+      "ad": "Klan Salonu",
+      "ACT": "klanTab genel"
+     },
+     {
+      "ad": "Üyeler",
+      "ACT": "klanTab uyeler (bugün haritada noktası yok, sekmeden erişilir)"
+     }
+    ],
+    "not": "Mevcut k_hq (50,40) ile aynı yapı (ortadaki büyük çadır). Klan penceresi zaten sekmeli (ui-klan.js TOP_TABS) → alt seçim yeni menü gerektirmez, pencere hq sekmesinde açılır, diğer sekmeler içeride."
+   },
+   {
+    "pin": "klan_portali",
+    "pin_xy": [
+     50,
+     20
+    ],
+    "baglanan": [
+     "portal"
+    ],
+    "birincil_ACT": "portalMenu",
+    "alt_secim": [],
+    "not": "Mevcut etiket (50,27): portalın üstü üst şeridin altında kaldığı için basamaklara indirilmişti (B3 Tur 13). Pin y=0.20 aynı sorunu geri getirir → y≈0.27 korunmalı."
+   },
+   {
+    "pin": "klan_hazinesi",
+    "pin_xy": [
+     18,
+     46
+    ],
+    "baglanan": [
+     "k_hazine"
+    ],
+    "birincil_ACT": "klanTab hazine",
+    "alt_secim": [],
+    "not": "Mevcut (19,40) ile aynı yapı."
+   },
+   {
+    "pin": "klan_cesmesi / klan_ocagi",
+    "pin_xy": [
+     72,
+     34
+    ],
+    "baglanan": [
+     "k_sancak"
+    ],
+    "birincil_ACT": "klanTab sancak",
+    "alt_secim": [],
+    "not": "Bugün dekor olan çeşme/sunak. Öneri: Sancak Direği (klan lütfu/güçlendirme sekmesi) buraya bağlansın; bugünkü k_sancak noktası (31,27; bayraklı sol kule) boşalır. Etiket adı \"Sancak Direği\" kalmalı (\"Şifa Çeşmesi\" yeni mekanik ima eder). Alternatif: Hisar burcu (84,33) çok yakın → Hisar bu noktaya, Sancak karargâh alt seçimine."
+   },
+   {
+    "pin": "talim_alani",
+    "pin_xy": [
+     82,
+     53
+    ],
+    "baglanan": [
+     "k_av",
+     "k_hisar"
+    ],
+    "birincil_ACT": "klanTab av",
+    "alt_secim": [
+     {
+      "ad": "Hisar",
+      "ACT": "klanTab hisar"
+     }
+    ],
+    "not": "Mevcut k_av (86,51) ile aynı çitli alan. Hisar (sağ arka burç 84,33) alt seçime iner; Hisar ın kendi afişi/akışı (ui-hisar.js) değişmez."
+   },
+   {
+    "pin": "klan_demircisi",
+    "pin_xy": [
+     78,
+     72
+    ],
+    "baglanan": [
+     "k_gorev"
+    ],
+    "birincil_ACT": "klanTab gorev",
+    "alt_secim": [],
+    "not": "Bugün dekor olan demirci. Oyunda klan demircisi/Oba Örs işlevi YOK (Büyük Örs yalnız Yemin Pazarı/başkentte) → bu noktaya Görev Panosu bağlanması işlev-görsel uyumsuzluğu yaratır (demirci görseli ↔ görev). Seçenekler: (a) Görev Panosu bugünkü yerinde (65,56 ilan tahtalı tezgâh) kalsın ve \"klan_demircisi\" pini kullanılmasın → 8 yerine 7 nokta + demirci dekor; (b) demirci noktası Büyük Örs e kısayol olsun (ACT.building anvil; yeni işlev değil, mevcut ACT) ve Görev Panosu karargâh alt seçimine insin. Karar senin."
+   },
+   {
+    "pin": "klan_pazari",
+    "pin_xy": [
+     32,
+     58
+    ],
+    "baglanan": [
+     "k_dukkan"
+    ],
+    "birincil_ACT": "klanTab dukkan",
+    "alt_secim": [],
+    "not": "Mevcut k_dukkan (33,52) ile aynı küçük çadır."
+   },
+   {
+    "pin": "oba_kapisi",
+    "pin_xy": [
+     22,
+     80
+    ],
+    "baglanan": [
+     "gate"
+    ],
+    "birincil_ACT": "gateMenu",
+    "alt_secim": [
+     "Sefer (gateGo)",
+     "Destan (gateDestan)",
+     "CZ/PK (gateCz)"
+    ],
+    "not": "Mevcut gate (27,66) kapı kemerinin tepesinde; pin (22,80) kapının alt eşiğinde — 880x406 da alt dock/sohbet şeridinin altında kalma riski (h21Yerlesim kaçınması). gateMenu nun kendi alt seçimleri zaten var."
+   }
+  ],
+  "kapsama_denetimi": {
+   "bugunku_10": [
+    "gate",
+    "portal",
+    "k_hq",
+    "k_salon",
+    "k_gorev",
+    "k_dukkan",
+    "k_sancak",
+    "k_av",
+    "k_hisar",
+    "k_hazine"
+   ],
+   "oneride_karsiligi_olmayan": [],
+   "not": "k_salon → karargâh alt seçimi; k_hisar → talim alanı alt seçimi; diğer 8 doğrudan."
+  }
+ },
+ "uygulama_tuzaklari": [
+  "S2_YER anahtarları ile ui-hub.js bina kimlikleri bire bir eşleşmek zorunda (etiket yalnız listedeki kimlik için çizilir).",
+  "Testler: test/icerik/yashka_kimlik.mjs (Yashka etiketi/figürü), B3 puanlama çekimleri (tools/p35/b3_cek.js) eski 11/10 etiketi bekleyebilir → sayılar değişince kanıtlar yenilenir.",
+  "Öğretici ve ana görev yönlendirmeleri (shared/anagorev.js hedefleri, ui-ogretici.js) belirli bina kimliklerine ok gösteriyorsa (merchant, anvil, yashka…) kimlik ADI korunmalı; alt seçime inen kimlikler için yönlendirme üst noktayı göstermeli.",
+  "Klan sekmeleri pencere içinde zaten erişilebilir; haritadan kalkan nokta işlev kaybı değildir ama \"hiçbir işlev silinmez\" için alt seçim/sekme görünürlüğü çekimle kanıtlanmalı.",
+  "Yeni alt menü yazılırsa 44x44 dokunma hedefi ve 880x406 / 667x375 sığması denetlenir."
+ ]
+}

@@ -12,6 +12,7 @@ import { unlockedSkills, LOADOUT_ACTIVES } from '../shared/hero.js';
 import { clsOf, mainId } from '../shared/roster.js';
 import { svg, ri } from './icons.js';
 import { skillIcon } from './skill-icons.js';
+import { kisiUrl } from './sahne.js'; // REV04 uzmanlık rozetleri (rozet:<yol>)
 
 // row: karşılaştırmada seçili basamak (iki yolda da aynı sıradaki yetenek açılır) · change: yolunu değiştirmekte olan kahraman
 const YV = { row: 0, change: null };
@@ -19,6 +20,8 @@ const TRIAL_STEPS = 3; // Usta Sınavı'nın basamak sayısı (modes.js: trial)
 const yico = (S2, cls = '') => `<span class="sico ${S2.type === 'passive' ? 'pas' : ''} ${cls}">${skillIcon(S2.id) || svg(S2.type === 'passive' ? 'passive' : S2.anim)}</span>`;
 // Yolun simgesi: eski usta yeteneğinin çizimi (yetenek listelerde yok ama tanımı durur); yoksa yolun ilk yeteneği
 const sigil = k => SKILLS[`${k}_m`] || pathSkills(k)[0];
+// REV04: yolun kendi rozeti (varsa); yoksa/kapalıysa eski yedek = yol yeteneğinin simgesi (alaz ve boran bilerek eski yedekte)
+const yrozet = (k, cls = 'big') => { const u = kisiUrl('rozet:' + k); return u ? `<span class="sico r4r ${cls}"><img src="${u}" alt="" draggable="false"></span>` : yico(sigil(k), cls); };
 const kindOf = S2 => (S2.pm ? 'Usta' : S2.type === 'passive' ? 'Pasif' : 'Aktif');
 // Yeteneğin açılma koşulu (tablodan): seviye ya da Usta Sınavı
 const needOf = (S2, cls) => (S2.pm ? 'Kullanım dışı' : `${(S2.req ?? S2.plv)} uzmanlık puanı`);
@@ -50,7 +53,7 @@ function card(hid, k, mine, open) {
     : !open ? `<span class="chip">${ri('lock')}Sv. ${PATH.level}</span>`
     : `<button class="btn sm green" data-a="pathPick" data-k="${k}">${mine ? `Bu yola geç · ${feeText(fee)}` : 'Bu yolu seç'}</button>`;
   return `<div class="ycard ${k === mine ? 'mine' : ''}">
-    <div class="ych">${yico(sigil(k), 'big')}<div class="grow"><b>${P.name}</b><span class="chip">${P.role}</span><br><span class="mut">${P.desc}</span></div></div>
+    <div class="ych">${yrozet(k)}<div class="grow"><b>${P.name}</b><span class="chip">${P.role}</span><br><span class="mut">${P.desc}</span></div></div>
     <div class="chips yuses"><span class="chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="chip">${u}</span>`).join('')}</div>
     <div class="yrows">${list.map((s, i) => `<button class="yrow ${i === YV.row ? 'on' : ''} ${s.type === 'passive' ? 'pas' : ''}" data-a="pathRow" data-i="${i}">${yico(s)}<span><b>${s.name}</b><small>${noteOf(s, cls)}</small></span></button>`).join('')}</div>
     <div class="ydet"><b>${sel.name}</b> <span class="mut">${noteOf(sel, cls)}</span><br>${describe(sel)}</div>
@@ -74,7 +77,7 @@ function tree(hid, k) {
       <button class="node ${ok ? '' : 'lock'} ${on ? 'on' : ''}" data-a="skill" data-id="${S2.id}">${yico(S2)}<span><b>${S2.name}</b>${describe(S2)}</span><small>${on ? 'Düzende' : ok ? 'Açık' : `${ri('lock')}${needOf(S2, cls)}`}</small></button></div>`;
   };
   const act = list.filter(s => s.type === 'active'), pas = list.filter(s => s.type === 'passive'), nOpen = list.filter(s => open.includes(s.id)).length;
-  return `<div class="yhead">${yico(sigil(k), 'big')}<div class="grow"><b>${P.name}</b><span class="chip">${P.role}</span><span class="chip cnt">${nOpen}/${list.length} açık</span><span class="chip">${TREES[P.tree].name} ağacı: ${specPoints(h)} puan</span><br><span class="mut">${P.desc}</span>
+  return `<div class="yhead">${yrozet(k)}<div class="grow"><b>${P.name}</b><span class="chip">${P.role}</span><span class="chip cnt">${nOpen}/${list.length} açık</span><span class="chip">${TREES[P.tree].name} ağacı: ${specPoints(h)} puan</span><br><span class="mut">${P.desc}</span>
       <div class="chips yuses"><span class="chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="chip">${u}</span>`).join('')}</div></div>
       <button class="btn sm" data-a="pathChange">Yol değiştir<small>${feeText(fee)}</small></button></div>
     <div class="ywrap"><div class="ytree"><div class="ycol"><h4>Aktif yetenekler <span>düzende ${LOADOUT_ACTIVES} aktif yuva</span></h4>${act.map(node).join('')}</div>
@@ -98,7 +101,7 @@ ACT.pathPick = d => {
   const fee = mine ? pathFee(S.lvl, h) : 0, next = pathFee(S.lvl, { pn: (h.pn || 0) + 1 }), poor = S.akce < fee;
   const name = esc(h.name || CLASSES[P.cls].name);
   showModal(`<h2>${mine ? 'Yol değiştir' : 'Yol seç'}</h2><div class="in ypick">
-    <div class="ypk">${mine ? `<span class="ypp">${yico(sigil(mine), 'big')}<b>${PATHS[mine].name}</b></span><i>→</i>` : ''}<span class="ypp to">${yico(sigil(d.k), 'big')}<b>${P.name}</b></span></div>
+    <div class="ypk">${mine ? `<span class="ypp">${yrozet(mine)}<b>${PATHS[mine].name}</b></span><i>→</i>` : ''}<span class="ypp to">${yrozet(d.k)}<b>${P.name}</b></span></div>
     <p><b>${name}</b> ${mine ? `${PATHS[mine].name} yolundan ${P.name} yoluna geçecek.` : `${P.name} yoluna girecek.`}</p>
     <div class="kv ykv"><div><small>Bedel</small>${fee > 0 ? `${ri('akce')}${fmt(fee)} akçe` : 'Bedelsiz'}</div><div><small>Akçen</small>${ri('akce')}${fmt(S.akce)}</div><div><small>Sonraki değişiklik</small>${next > 0 ? `${fmt(next)} akçe` : 'Bedelsiz'}</div></div>
     <p class="mut">${mine ? `${PATHS[mine].name} yetenekleri düzenden çıkar ve kapanır, ${PATHS[mine].name} ağacına verdiğin puanlar geri döner; ${P.name} yeteneklerinden seviyesi gelenler açılır.` : 'Yolun yetenekleri seviyeyle açılır.'} Ortak ağacın, nitelik puanların ve eşyaların aynen kalır.</p>

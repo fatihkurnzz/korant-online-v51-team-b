@@ -1,0 +1,2837 @@
+[
+{
+"k": "esya:u:seraptigi",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W002_serap_tigi_128.webp",
+"sha256": "67eee0b599e274d98a7a449686c9d4d651229c37303878276025f2abe6c56554",
+"kod": "W002",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:devcekic",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W003_dev_ors_cekici_128.webp",
+"sha256": "d7fde3b85d9aeb4c472cee6aaa1528bd4fc7695aad29c86a1cad478ef79e5870",
+"kod": "W003",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (kabza halkası içi; en büyük ada 256px'te 75 px, 128px'te 12 px). Not: W003 ve W010 çizimleri neredeyse aynı çekiç."
+},
+{
+"k": "esya:w:axe1:7",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W004_derin_yara_balta_128.webp",
+"sha256": "030114e8edbd841c46fdb0c245ae70fffdb2edd9ea72783d7444e6b58f418d83",
+"kod": "W004",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (kabza halkası içi; en büyük ada 256px'te 78 px, 128px'te 15 px)."
+},
+{
+"k": "esya:w:spear:7",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W005_tug_mizragi_128.webp",
+"sha256": "3f8941d33aada955a47f6e4c93ad1acaba67c42b71bce7ebcb1ee2a6fc5588dd",
+"kod": "W005",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:lance:7",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W006_yalman_kargi_128.webp",
+"sha256": "715fa798e43f4792f456d75449e474ef283667c1d6beb7ae2546c9dcfd5412c3",
+"kod": "W006",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:axe2:7",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W007_yalman_balta_128.webp",
+"sha256": "8e690cea8d16c47e93c913ff74938c97f5af2d037c0f1a3de709adbcd0c2ae8b",
+"kod": "W007",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:sword2:7:1",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W008_bozkir_kilici_128.webp",
+"sha256": "8f89ff875128fdacaab44f189e1cda0da5495d4074b05b7b2bdc7e676b5f3d38",
+"kod": "W008",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:lugias",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W009_vahran_mizragi_128.webp",
+"sha256": "3f4f2c9bcf469594a25e3858a052aaec39cd76ff45c6a87e0d781a2871d7440a",
+"kod": "W009",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:mace2:7",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W010_ors_darbesi_128.webp",
+"sha256": "4e8ebdae50bbb7c960ef3a8f427e9910588784fbef35ef01cdfbefc64a89b63e",
+"kod": "W010",
+"hukum": "UYGUN",
+"not": "Not: W003 ve W010 çizimleri neredeyse aynı çekiç."
+},
+{
+"k": "esya:w:sword2:3",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W011_buyuk_kilic_128.webp",
+"sha256": "fd7f515cfdd45f186ff3e80903818f5e8fb0f1485388688920bcdbc17225750f",
+"kod": "W011",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:axe2:0",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W012_savas_baltasi_128.webp",
+"sha256": "406f97fde5b7efe0728af4f06fdb8795a977b5e4e60b36cacd1d7b7cf52e1f34",
+"kod": "W012",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:spear:1",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W013_catal_mizrak_128.webp",
+"sha256": "e959c418735bdd30201d164427fd3ad77dd6dc419db6865de9e168852ddc523b",
+"kod": "W013",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:sword:5",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W014_hilal_kilic_128.webp",
+"sha256": "a6ac4237fa8f916479478d36dc93fd5fc60dc34bf5243e6018442cf36c494743",
+"kod": "W014",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:axe1:2",
+"paket": "esya",
+"kaynak": "TABAN/04_PARTI_C1_SAVASCI_SILAHLARI/128px/W015_cift_agiz_balta_128.webp",
+"sha256": "cf10e0ab3033ccd791d983d8fa2d23864b6f03cf73f5d80cead272929f420dc2",
+"kod": "W015",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:dagger:7",
+"paket": "esya",
+"kaynak": "TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/128px/W017_kiymik_hancer_128.webp",
+"sha256": "4fa6f761488cfed1b4d57a52438a2d9797bbcb530b3612ae3b888c0cf2b2d8ab",
+"kod": "W017",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:kitinyayi",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W018_kabuk_yayi_128.webp",
+"sha256": "c47a96fbee268ef2db788721a7df30f1c196135ffaf0ccf003e7acbce6958a58",
+"kod": "W018",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:u:helenid",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W020_kartal_arbaleti_128.webp",
+"sha256": "d4fb435e2943f6477b8450ab0e60d1ce716ea15be70ab720f5b7f0ac36b07e8d",
+"kod": "W020",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:u:tolunyayi",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W021_tolun_yayi_128.webp",
+"sha256": "4fbca0f1f4221b30aee3da102e4d744e32400eb89f92ce9f1c1b02225522661f",
+"kod": "W021",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:u:karakanat",
+"paket": "esya",
+"kaynak": "TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/128px/W022_karakanat_hancer_128.webp",
+"sha256": "d60407a95a661b9cc07b3df9ec25dbf79ea8b8297ab501e271ce44d7263a4464",
+"kod": "W022",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:jamadar:7",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W023_saf_gumus_katar_128.webp",
+"sha256": "37a09274e3cf649fea6179ac1b42963a41841f82416f793b793c8632053ad2b9",
+"kod": "W023",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:w:jamadar:6",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W024_kankesen_katar_128.webp",
+"sha256": "c291d4c5794c658d80c32ef9c8a5f63d9fcbd666d62c6fc453361d3e8c3f9883",
+"kod": "W024",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:w:xbow:7",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W025_celik_arbalet_128.webp",
+"sha256": "123b1ea2c541e3c124de655f61bad429b3c4b50926f41e4feee19bea4162dfdb",
+"kod": "W025",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:w:dagger:4",
+"paket": "esya",
+"kaynak": "TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/128px/W026_kilickiran_kama_128.webp",
+"sha256": "c213e097d0749fe9bf74d6c7e82b10a6477925788b34771e7b7f40f0c00d0f8f",
+"kod": "W026",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:jamadar:1",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W027_demir_katar_128.webp",
+"sha256": "a7895640ec77ca3aaebb9d1eed9eb91d7fd98c2a890de7b3ecc62294455e36c4",
+"kod": "W027",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:w:bow:1",
+"paket": "esya",
+"kaynak": "EK_URETIM/01_DUZELTMELER_EK1/g03_silah_beyaz_bosluk_temizligi/W028_av_yayi_128.webp",
+"sha256": "1005037c903c72ab12ab723b72843b5d95bd628b36228d519b31a3936578903f",
+"kod": "W028",
+"hukum": "UYGUN",
+"not": "EK1 g03 düzeltilmiş alfa türevi; TABAN C2 sürümünün yerine geçer (föy f3: beyaz kiriş/iç boşluk giderilmiş)."
+},
+{
+"k": "esya:w:dagger:2",
+"paket": "esya",
+"kaynak": "TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/128px/W029_ince_hancer_128.webp",
+"sha256": "f5bcb7a2f5375a0f503ae22bfd3f7d9e3d8584b0013e740d94c87308958a3f69",
+"kod": "W029",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:dagger:3",
+"paket": "esya",
+"kaynak": "TABAN/05_PARTI_C2_SUIKASTCI_SILAHLARI_V2/128px/W030_golge_hanceri_128.webp",
+"sha256": "f91251afe22cb12c32e7d947558bad735f4e66e137b42f77887e071ffe516a11",
+"kod": "W030",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:mace:0",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W031_agac_topuz_128.webp",
+"sha256": "8f6b294d1fc6519272513fb6d33b96326d51d92792a5ff60d0e9b433d2f414b7",
+"kod": "W031",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:mace:1",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W032_demir_topuz_128.webp",
+"sha256": "75e2048a3a466ce9b562b2a6ee6f8d914e60da0978b3d1715bf3e0d0e3a92322",
+"kod": "W032",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (kabza halkası içi; en büyük ada 256px'te 57 px, 128px'te 5 px)."
+},
+{
+"k": "esya:w:mace:2",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W033_savas_cekici_128.webp",
+"sha256": "e0da102881c45214afbba51033bff47ad20d2485828fdeb5b52eed98d083fa14",
+"kod": "W033",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:mace:3",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W034_kirici_topuz_128.webp",
+"sha256": "2e57dc8600d10190fb43de7c40587e7a7a3af696d517df0a497b277b90ed0501",
+"kod": "W034",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (kabza halkası içi; en büyük ada 256px'te 98 px, 128px'te 17 px)."
+},
+{
+"k": "esya:w:mace:4",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W035_yaran_topuz_128.webp",
+"sha256": "8e9b296746a368e4f3300f160c84efbf2e741f489dfd5f0728bc0f121ce563b0",
+"kod": "W035",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (kabza halkası içi; en büyük ada 256px'te 88 px, 128px'te 17 px)."
+},
+{
+"k": "esya:w:mace:5",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W036_catlatan_topuz_128.webp",
+"sha256": "050c29d2b1c1a68a8228f5fd8fa695d219087944822bec1670e43d65c7c243dc",
+"kod": "W036",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:mace:6",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W037_kemik_ezen_topuz_128.webp",
+"sha256": "7ffc6d875e865919d0f2cfb39739ff30797a5c415f58625da423167c01fbd4d1",
+"kod": "W037",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:mace:7",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W038_sarsan_topuz_128.webp",
+"sha256": "3bf2e80701f50e0f57d734e063d7a7473a4675275947cfa0e3b3371d80157169",
+"kod": "W038",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:kamtokmagi",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W039_kam_tokmagi_128.webp",
+"sha256": "59e39b343a89199e038d92ac30f2a4520ff67893b4e8d9e95e2dfac1bcdd9c0b",
+"kod": "W039",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (çekiç başı arkasında iki belirgin beyaz boşluk; en büyük ada 256px'te 147 px, 128px'te 31 px)."
+},
+{
+"k": "esya:u:lobocekici",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W040_gok_kurt_cekici_128.webp",
+"sha256": "953615eb57fc0f0372b3c82cc77f9295e81f9e1bd0a1d2693930e0f6772b767a",
+"kod": "W040",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:kutsalasa",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W043_ak_yemin_topuzu_128.webp",
+"sha256": "8ea733efdf0a13f1e9d311e1194a9788a91a283f29ddd71085395bf6e70bebfb",
+"kod": "W043",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (güneş çarkı ışınları arası; en büyük ada 256px'te 39 px, 128px'te 5 px)."
+},
+{
+"k": "esya:u:hanguk",
+"paket": "esya",
+"kaynak": "TABAN/06_PARTI_C3_SIFACI_SILAHLARI/128px/W045_sancak_palasi_128.webp",
+"sha256": "2c559a784c8469fea277242f62f17a6eb98381b4b006737ff21c406fec16ad44",
+"kod": "W045",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:staff:1",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W047_kahin_asasi_128.webp",
+"sha256": "9d5a6d60a81a8fda95ddf19d1d88e40f8c9d1631936d380aceddcab4ee3b9967",
+"kod": "W047",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (ölçümle (55 px ada); büyütülmüş görsel incelenmedi; en büyük ada 256px'te 55 px, 128px'te 8 px)."
+},
+{
+"k": "esya:w:staff:2",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W048_kemik_asa_128.webp",
+"sha256": "91f76d4aade87cf2e5c1ffc8282c6a1c151e6ac4a5d9d38a89a53a58183aad6f",
+"kod": "W048",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:staff:3",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W049_buyucu_asasi_128.webp",
+"sha256": "91b688b41d4d717a93014ca4bd4a9d109072327b133266a6670602db0604d0b3",
+"kod": "W049",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:staff:4",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W050_simya_asasi_128.webp",
+"sha256": "271c9813b1cf06cc5a6a02a061499602b8ed9ccc8a43ddd6c4a816d70b813b4f",
+"kod": "W050",
+"hukum": "SUPHELI",
+"not": "G03 ile aynı tür kusur DÜZELTİLMEMİŞ: opak beyaz kapalı boşluk (küre halkası içi; en büyük ada 256px'te 40 px, 128px'te 6 px)."
+},
+{
+"k": "esya:w:staff:5",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W051_oz_asasi_128.webp",
+"sha256": "8a71d680d732bbd6d47716c33bf29787a76f8709d74849dbfd0ffece07035526",
+"kod": "W051",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:staff:6",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W052_kor_kertenkele_128.webp",
+"sha256": "9c6a66155e82d17560730bf1f19bda9b575eacd9a452d25a44fdb07b6ffcb00c",
+"kod": "W052",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:staff:7:1",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W054_vaha_asasi_128.webp",
+"sha256": "21ceddee89795482fb651f2a0e2b97501751a488d69353968b3d6b636f963ced",
+"kod": "W054",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:staff:6:2",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W055_engerek_asasi_128.webp",
+"sha256": "5c336a8ed98394e631b1f065db3a1ed5f305defd441c46bb3f5fe5600115ae10",
+"kod": "W055",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:kamdegnegi",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W056_kam_degnegi_128.webp",
+"sha256": "8432db76997e869e45b22fc82a98235b6beb7d73e690bbc718c9f7d005d8e205",
+"kod": "W056",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:erenion",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W057_buzul_tac_asasi_128.webp",
+"sha256": "1fb41ce4c336c5864e8b0b2cc1261203208ba0190b291eef8bfaa392de81cec0",
+"kod": "W057",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:kanasa",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W058_kizil_ocak_asasi_128.webp",
+"sha256": "125243b851ac84843bab754e89ed9d72d0fd285ed3a81761c92ac0d5e2294138",
+"kod": "W058",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:garp",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W059_firtina_asasi_128.webp",
+"sha256": "c48f59c77c7ceef91720e863ece23d960df3528c3b032625917a24de5f320440",
+"kod": "W059",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:lycaonstaff",
+"paket": "esya",
+"kaynak": "TABAN/07_PARTI_C4_BUYUCU_SILAHLARI/128px/W060_yalvac_kurt_asasi_128.webp",
+"sha256": "97b47a0172528f4d8b7dc19cd7623c886b52fde31335e6e343dbfa3d0972fe1e",
+"kod": "W060",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:shield:1",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S002_w_shield_1_Kucuk_Kalkan_128.webp",
+"sha256": "8f8f8cfb5f2ff1e4c75977cabe42f75f1e77836023b1bd0d3010db7eca767895",
+"kod": "S002",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:shield:3",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S004_w_shield_3_Buyuk_Kalkan_128.webp",
+"sha256": "274a50f5a2e603338aed596713441ab69a8cd4e4deedc7d50225014a121a599e",
+"kod": "S004",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:shield:4",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S005_w_shield_4_Badem_Kalkan_128.webp",
+"sha256": "c72882a40cdca3f2d7ba459ab61e5e079326cfc657e3469d10c049a80551b868",
+"kod": "S005",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:shield:6",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S007_w_shield_6_Buyuk_Badem_Kalkan_128.webp",
+"sha256": "0a228effa08019f8d745ce5f12c1cb1538d4d66e679a02ca61ad9de0e1dbe59f",
+"kod": "S007",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:shield:6:1",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S008_w_shield_6_1_Sancak_Muhafizi_128.webp",
+"sha256": "1a9ba042a8cff1240511b12c126b496bb3f570a5ea9e412cf113b69eedb6116e",
+"kod": "S008",
+"hukum": "UYGUN",
+"not": "Not: çift başlı kartal arması (heraldik)."
+},
+{
+"k": "esya:w:shield:7:1",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S010_w_shield_7_1_Gizli_Ak_Kalkan_128.webp",
+"sha256": "e4f99664628802fea6da205df057fe29815c980d3476e2c98a5f017ca86edc03",
+"kod": "S010",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:w:shield:7:2",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S011_w_shield_7_2_Yuzbasi_Kalkani_128.webp",
+"sha256": "b90ef0d4f49d58a1b7da28a0fb664b55c32999a87ec288547bb3e71ad54bd113",
+"kod": "S011",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:tungakalkani",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S012_u_tungakalkani_Tunga_Kalkani_128.webp",
+"sha256": "060b978e16379ca0497f311b143d35e5b3a7da3e36a1560bcca47a243f7fab48",
+"kod": "S012",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:kitinsiper",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S014_u_kitinsiper_Kabuk_Siper_128.webp",
+"sha256": "89b5debb5d501fede02ac127f5c3b6e99d25cc3961ee620c1952a9f82e89cdfd",
+"kod": "S014",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:beylersiperi",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/S015_u_beylersiperi_Beyler_Siperi_128.webp",
+"sha256": "931c93c223b4797b44496e2cc61082a7e10d1f310953bc7ca6a8fdd93a6918b5",
+"kod": "S015",
+"hukum": "UYGUN",
+"not": "Not: çift başlı kartal arması (heraldik)."
+},
+{
+"k": "esya:s:asa",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/ST01_s_asa_Baslangic_Asasi_128.webp",
+"sha256": "f7216dc92b9ca9e2e8529725fca4fba3f6a29ea76bef3795f2384a4258512015",
+"kod": "ST01",
+"hukum": "UYGUN",
+"not": "s:* = İlk Alım Paketi eşyası; paket kaldırıldı (shared/pay.js:42 retired), kimlik yalnız eski kayıtlarda yaşar. w:staff:0 (W046) ile KARIŞTIRMA."
+},
+{
+"k": "esya:s:hancer",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/ST02_s_hancer_Baslangic_Hanceri_128.webp",
+"sha256": "dd1e995bea5ba72cd85a727613340e729b84b533f1a2eaf6a7221a2bfc35b761",
+"kod": "ST02",
+"hukum": "UYGUN",
+"not": "s:* = İlk Alım Paketi eşyası; paket kaldırıldı (shared/pay.js:42 retired), kimlik yalnız eski kayıtlarda yaşar. w:staff:0 (W046) ile KARIŞTIRMA."
+},
+{
+"k": "esya:s:tirpan",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/ST03_s_tirpan_Baslangic_Tirpani_128.webp",
+"sha256": "8b93575cb22d7dae7cb321638a709005379da76dfdbcca42a6fb6f07a077dc28",
+"kod": "ST03",
+"hukum": "UYGUN",
+"not": "s:* = İlk Alım Paketi eşyası; paket kaldırıldı (shared/pay.js:42 retired), kimlik yalnız eski kayıtlarda yaşar. w:staff:0 (W046) ile KARIŞTIRMA."
+},
+{
+"k": "esya:s:kalkan",
+"paket": "esya",
+"kaynak": "TABAN/03_PARTI_B_BASLANGIC_KALKANLAR/128px_Slot_Ikonlari/ST04_s_kalkan_Baslangic_Kalkani_128.webp",
+"sha256": "aa261ff8eca816a1ede4972256525a21cea5d6a284f578eb9ffcb48a4d85369b",
+"kod": "ST04",
+"hukum": "SUPHELI",
+"not": "\"Yüzbaşı Muhafız Kalkanı\" düz ahşap kalkan olarak çizilmiş; S001 Ahşap Kalkan ile neredeyse ayırt edilemez. s:* = İlk Alım Paketi eşyası; paket kaldırıldı (shared/pay.js:42 retired), kimlik yalnız eski kayıtlarda yaşar. w:staff:0 (W046) ile KARIŞTIRMA."
+},
+{
+"k": "esya:u:roc",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T001_Cesaret_Yuzugu.webp",
+"sha256": "57bda8564c56f5881ac54317266bf943de78565d73018cd602478e066249d458",
+"kod": "T001",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Cesaret Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:warear",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T002_Savasci_Kupesi.webp",
+"sha256": "7ee1a4725f0ab9874070d700c97dd0afe2d34597d2b0a26980ca0b9563b870af",
+"kod": "T002",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Savasci Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:ironneck",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T003_Demir_Kolye.webp",
+"sha256": "42b2b9eb904088115f6816fc1c8d4a7bb31559685992ea925778d4b818581173",
+"kod": "T003",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Demir Kolye\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:ironbelt",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T004_Demir_Kemer.webp",
+"sha256": "eae1e82083ba741d134d4f6366d914db709ba5224ff35c9d4245d6864bcc8eed",
+"kod": "T004",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Demir Kemer\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:ring:7",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T005_Elmas_Yuzuk.webp",
+"sha256": "3bba0f301d22c366e9e06687c7f08719e54539fd0756460c66f26e98ebbb034e",
+"kod": "T005",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Elmas Yuzuk\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:sirtlankupesi",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T006_Sirtlan_Kupesi.webp",
+"sha256": "2ddd336d1acea387dbfbd91d2347d8b9bbdd26d693bc95b67a80c59b0f44cd17",
+"kod": "T006",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Sirtlan Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:neck:4:2",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T007_Savasci_Madalyonu.webp",
+"sha256": "01c88168955f482e4d2ba3a195515d851dc571316f6a23ff08cb9c98b870d368",
+"kod": "T007",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Savasci Madalyonu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:sos",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T008_Kurukafa_Kemeri.webp",
+"sha256": "fd276acd42e9288d65cb2d19c314b2e9614c9d5c467a60c260d2ec729dfdbbec",
+"kod": "T008",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kurukafa Kemeri\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:foverin",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T009_Foverin_Yuzugu.webp",
+"sha256": "4a3896e18bf1e1b8e91537e7ea48649a6b81e36f68e40e4330a358d494830ec9",
+"kod": "T009",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Foverin Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:ear:6",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T010_Platin_Kupe.webp",
+"sha256": "1be19399e85f0744c597e97a999de4de8dd71a553a871c43caed080c1c83eb3e",
+"kod": "T010",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Platin Kupe\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:buzkolyesi",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T011_Ak_Ejder_Kolyesi.webp",
+"sha256": "eed1620e1b3932f2508c59ddefb91ba4690e609e3251c7a828a370eec73546a9",
+"kod": "T011",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Ak Ejder Kolyesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:beykemeri",
+"paket": "esya",
+"kaynak": "TABAN/08_PARTI_T1_SAVASCI_TAKILARI/128px/T012_Bey_Kemeri.webp",
+"sha256": "71b935e63c06b7655e7a09fd8f6995022d4a99612cd15d6f2effd8a33f46bcb3",
+"kod": "T012",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null)."
+},
+{
+"k": "esya:u:rol",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T013_Yasam_Yuzugu.webp",
+"sha256": "45bebaefa11e39d8ffae267493ae9b565e9ed893e289c3e3d43857abb093f0cc",
+"kod": "T013",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Yasam Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:rogear",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T014_Suikastci_Kupesi.webp",
+"sha256": "fec56da8800453c6a2f6384bf1761b09557e8164fa25743ed72f5ae80bc5788b",
+"kod": "T014",
+"hukum": "SUPHELI",
+"not": "Küpe hançer/kılıç biçimli; ters haç silüetine benzeyebilir (düşük güven, suikastçı temasıyla açıklanabilir). Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Suikastci Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:aod",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T015_Ceviklik_Tilsimi.webp",
+"sha256": "de7ce7166ac3acf44769f7016a327fb5808f81c63e6d37997f367a7c0ef273c4",
+"kod": "T015",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Ceviklik Tilsimi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:elfbelt",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T016_Elf_Kemeri.webp",
+"sha256": "031341fa4857f0c037fbd5dc7f6a047747fd2263d24ac1a285551baa73f7567d",
+"kod": "T016",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Elf Kemeri\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:elfring",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T017_Elf_Yuzugu.webp",
+"sha256": "bbd46eb616f1225a5c63b2bce14098ee3e10f2db94e454330a03aab5066e3956",
+"kod": "T017",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Elf Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:coc",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T018_Basilisk_Kupesi.webp",
+"sha256": "43664fa4c16311928658c65a032e8987dfb2a20be8d5913d85114571d11864a2",
+"kod": "T018",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Basilisk Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:iskolyesi",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T019_Kara_Ejder_Kolyesi.webp",
+"sha256": "13d66b65d1ce89b8aa2edd9ea693dd20e5dc341c624a0ca57ec01b2d508803de",
+"kod": "T019",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kara Ejder Kolyesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:judbelt",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T020_Bilge_Kemer.webp",
+"sha256": "5e8bf2b212c86421c3e31278bda2ffeb64a6ef28f259616fc88c1d6778de5e5f",
+"kod": "T020",
+"hukum": "SUPHELI",
+"not": "Kemer altında hafif beyaz pus/gölge artığı (düşük güven). Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Bilge Kemer\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:kekuri",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T021_Kekuri_Yuzugu.webp",
+"sha256": "13eafc8c80ef2727c176710002d1af36542e369c5f7e7fdd2b8472a2b0bef14b",
+"kod": "T021",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kekuri Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:kartalkupesi",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T022_Kartal_Kupesi.webp",
+"sha256": "8061dbd35dbda07d2f90423b3eeebafcca5669afb5efbae5edd71369963edb11",
+"kod": "T022",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kartal Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:lobopend",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T023_Lobo_Madalyonu.webp",
+"sha256": "ffd8a8b7a3aaefffb7c8ccd8aaed2ff4857884b69377b5fe33f6e0c984badf05",
+"kod": "T023",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Lobo Madalyonu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:lbol",
+"paket": "esya",
+"kaynak": "TABAN/09_PARTI_T2_SUIKASTCI_TAKILARI/128px/T024_Hafif_Yasam_Kemeri.webp",
+"sha256": "ce8079dd9fdf23a9355857c899a74be2c981960ac85624dd762bcf6566d9727e",
+"kod": "T024",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Hafif Yasam Kemeri\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:rom",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T025_Buyu_Yuzugu.webp",
+"sha256": "6717eabc274fd3ad5c3cf36172e9746b3110bcf4366ca989e41613cf0baddaa0",
+"kod": "T025",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Buyu Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:clericear",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T026_Sifaci_Kupesi.webp",
+"sha256": "11c8c9aa5c426c9734cbff8ceaa21ec9f1191c4ae319b2df04814f47b99bf948",
+"kod": "T026",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Sifaci Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:neck:6:1",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T027_Sifaci_Madalyonu.webp",
+"sha256": "16581e36f048f2f68e8edc2a0b89557d2e54d608de125335df816ed9e4af2689",
+"kod": "T027",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Sifaci Madalyonu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:glassbelt",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T028_Cam_Kemer.webp",
+"sha256": "e06bce43133ac5561848f80fc578c3385a49f8f3ed5ce7109caad58eeeb38a4f",
+"kod": "T028",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Cam Kemer\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:bataklikmuhru",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T029_Bataklik_Muhru.webp",
+"sha256": "b9d8f58f102d73707ad7184448befff022fd5aec3cd8028b21f532acdf679f3a",
+"kod": "T029",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Bataklik Muhru\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:lillime",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T030_Lillime_Kupesi.webp",
+"sha256": "f35b1180b280f3198b65dc763c8b79f8e078dd752dcb451cc74cea5925a21a92",
+"kod": "T030",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Lillime Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:aoh",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T031_Can_Tilsimi.webp",
+"sha256": "bea7b38492c41c7dc148f8b27b520549bac2d34830d3d3c166e397e4d32c1c37",
+"kod": "T031",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Can Tilsimi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:hankusagi",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T032_Han_Kusagi.webp",
+"sha256": "5047cfc7b38e84e9d56f81705e7d89d777c37b4091c00b69f6255f23af8662e3",
+"kod": "T032",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Han Kusagi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:kiragiyuzugu",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T033_Kiragi_Yuzugu.webp",
+"sha256": "37958da6a2bff4890d89aa0e4d1167da8deb7346432927b0422630eb346679a9",
+"kod": "T033",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kiragi Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:mezarkupesi",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T034_Mezar_Kupesi.webp",
+"sha256": "1041374f44d70904996006a96c34d0fc4ddcde633952075459758f1d2d792dc8",
+"kod": "T034",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Mezar Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:neck:7",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T035_Kizil_Ejder_Kolyesi.webp",
+"sha256": "fe439ba291bebff62efbb4e351530369218a9319494fe16fca0ca310b5ee1495",
+"kod": "T035",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kizil Ejder Kolyesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:devkusagi",
+"paket": "esya",
+"kaynak": "TABAN/10_PARTI_T3_SIFACI_TAKILARI/128px/T036_Dev_Kusagi.webp",
+"sha256": "bf6cbe99a30a7954ea26c08bb8bd9426127da6d8f7a57cb648c0d5f456f15622",
+"kod": "T036",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Dev Kusagi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:flamering",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T037_Alev_Yuzugu.webp",
+"sha256": "b5af18cc6655eb1dc31645d968591977f1bd9ea21bcb78d80b5f2328ab0d8018",
+"kod": "T037",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Alev Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:mageear",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T038_Buyucu_Kupesi.webp",
+"sha256": "9f45009e1e7bf76210cea5d338b4ebb024979dc895311041a03510e2f4fd83e1",
+"kod": "T038",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Buyucu Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:neck:5:2",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T039_Element_Madalyonu.webp",
+"sha256": "e562f907c122013fe9ed93fa678d013b4446dde2017c0e649bb6fef423a46d19",
+"kod": "T039",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Element Madalyonu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:belt:2:1",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T040_Mana_Kemeri.webp",
+"sha256": "f063918d157d1935a3bec5492ee8c1308be684a7accde8120efcb442609337f7",
+"kod": "T040",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null)."
+},
+{
+"k": "esya:u:imirring",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T041_Yildirim_Yuzugu.webp",
+"sha256": "aea560dd4f6ebaeed205a6b96475a6409ec96bb3d77c9dbb2a0197c4ac4c1ccb",
+"kod": "T041",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Yildirim Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:lkp",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T042_Lich_Kupesi.webp",
+"sha256": "e681bd8eadaff8046d60d06ddd0fcdbed0bac22d1fdefc78b8938c827b144f56",
+"kod": "T042",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Lich Kupesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:aomp",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T043_Buyu_Gucu_Tilsimi.webp",
+"sha256": "a2c456c41bd666053b21db0f37f2e35c66844b3a3a3d3baaa454ffaf54d907ad",
+"kod": "T043",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Buyu Gucu Tilsimi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:curufkusagi",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T044_Curuf_Kusagi.webp",
+"sha256": "0de345cefc5bebb6077da1560713216e3dc15528d85a4b42a5fbf12dea178937",
+"kod": "T044",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Curuf Kusagi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:u:alazyuzugu",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T045_Alaz_Yuzugu.webp",
+"sha256": "dc3313016240170b36c459c95089b6037e7320ca055d29d9cffdc1b1f07b45e2",
+"kod": "T045",
+"hukum": "SUPHELI",
+"not": "Yüzük altında beyaz zemin gölgesi artığı (föyde görüldü). Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Alaz Yuzugu\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:ear:7",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T046_Kristal_Kupe.webp",
+"sha256": "e186d118cfd0c18265cbccde8d844304d85eb957e064f34fac2efb1232ab558f",
+"kod": "T046",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kristal Kupe\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:neck:6",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T047_Gok_Ejder_Kolyesi.webp",
+"sha256": "7b44481ceb7be936692ade62b00baba7da7552f8d71c38337768bceda2819032",
+"kod": "T047",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Gok Ejder Kolyesi\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:j:belt:7",
+"paket": "esya",
+"kaynak": "TABAN/11_PARTI_T4_BUYUCU_TAKILARI/128px/T048_Kristal_Kemer.webp",
+"sha256": "822ac7c0d5608dc2a3442171c13b81961405016acad4d376f28f957568b10f7b",
+"kod": "T048",
+"hukum": "UYGUN",
+"not": "Yalnız görsel; sınıf kısıtı/set bonusu eklenmez (oyunda cls=null). Manifest adı \"Kristal Kemer\" ≠ güncel oyun adı; kimlik esas."
+},
+{
+"k": "esya:a:mage:0:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A031_boots_a_mage_0_boots_128.webp",
+"sha256": "3ed3459fd4799682806b456498a91c4b8e9275e4a03f7053016278ddca8f76f6",
+"kod": "A031",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 595 px, 128px'te 61 px) — çizme çifti arası."
+},
+{
+"k": "esya:a:mage:0:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A031_chest_a_mage_0_chest_128.webp",
+"sha256": "705dabd9eed8ecfda18ae64864d6eeb364af0c56f048a55b168b2d1af8fdd194",
+"kod": "A031",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:0:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A031_gloves_a_mage_0_gloves_128.webp",
+"sha256": "4f7d792fd81f9e1f90f9b5575798bb15ef52ebad8a366b0d75f70a553d67e65d",
+"kod": "A031",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:0:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A031_helm_a_mage_0_helm_128.webp",
+"sha256": "1299d18382d19242cdfeb0df28a1cb1ce9f667b8f8a4c22d3028747a96550e2a",
+"kod": "A031",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:0:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A031_legs_a_mage_0_legs_128.webp",
+"sha256": "4ee4c3daf68ffee0faa947ece4c30c42097059ab7389623de6cb60c46b7314a4",
+"kod": "A031",
+"hukum": "UYGUN",
+"not": "Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:1:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A032_boots_a_mage_1_boots_128.webp",
+"sha256": "e3904439094174eee86ffd897d1912d01eb5cf350158a4c38914f091df5e85d4",
+"kod": "A032",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:1:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A032_chest_a_mage_1_chest_128.webp",
+"sha256": "c5d926bc17d44ce58b22d434d8a99044a83b6d6c5c84c37f9c9efbb63e789db8",
+"kod": "A032",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:1:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A032_gloves_a_mage_1_gloves_128.webp",
+"sha256": "857789455f549e94d15412f5a893f7a7eaa2193e8d0bb3a67891abf2965aeb56",
+"kod": "A032",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:1:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A032_helm_a_mage_1_helm_128.webp",
+"sha256": "83debdc21399d7004554443b2d4467ffe0d47b0d596133a3d0b2fd56d2a7e44e",
+"kod": "A032",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:1:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A032_legs_a_mage_1_legs_128.webp",
+"sha256": "12d6b3dcc87ee466610f35125f031e6c8c97fe7e47119a651161fedc0f62da62",
+"kod": "A032",
+"hukum": "UYGUN",
+"not": "Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:2:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A033_boots_a_mage_2_boots_128.webp",
+"sha256": "8fc474b39e7a70bb260a6363bdf27cec8be2515b62ceb9b8dc224529dd632091",
+"kod": "A033",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:2:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A033_chest_a_mage_2_chest_128.webp",
+"sha256": "7a3d99c8a04b9fea13d4ce2c37750ffd137e07b6fbac43353ad9a6149cf14a78",
+"kod": "A033",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:2:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A033_gloves_a_mage_2_gloves_128.webp",
+"sha256": "6aab5b0027fc1c427de46d33913ecd74796ee2da9fdbab68923aac519d84f8c2",
+"kod": "A033",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:2:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A033_helm_a_mage_2_helm_128.webp",
+"sha256": "06aff7fc963cbf59e3484ba909b4f81415b53e4ae175f432711f17e86a4580d8",
+"kod": "A033",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:2:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A033_legs_a_mage_2_legs_128.webp",
+"sha256": "27489bc021c1deda75394ab5c92044e6a5b5c95c806624f3dd7099992e4eee72",
+"kod": "A033",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı. Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:3:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A034_boots_a_mage_3_boots_128.webp",
+"sha256": "9b140eebfdd06535bcca4f635680f5b964f25b0555fbe4cce9b3ea82abf0cf9f",
+"kod": "A034",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:3:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A034_chest_a_mage_3_chest_128.webp",
+"sha256": "61c51c6161b7af69ebcd27c56a1a8987e7bc7df32ea42d4093bc4f3e4b335a9b",
+"kod": "A034",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:3:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A034_gloves_a_mage_3_gloves_128.webp",
+"sha256": "83fe982075805289ef1facd6f4068c4196ad6a60f2823e045fb6d39aba60a558",
+"kod": "A034",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:3:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A034_helm_a_mage_3_helm_128.webp",
+"sha256": "087d5ffcfe921aa05447d9fca341ae5ba8b462ae5a00bd23e91396c9a99fc225",
+"kod": "A034",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:3:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A034_legs_a_mage_3_legs_128.webp",
+"sha256": "eda44b5351e749c55f9547662496c4519cb909a2ec85034dbd763ebfaa83fa43",
+"kod": "A034",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı. Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:4:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A035_boots_a_mage_4_boots_128.webp",
+"sha256": "a7fdc44153beb9dc0dd6d251c94c07899a2c0174fd8c22f81917bd9c124c9017",
+"kod": "A035",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:4:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A035_chest_a_mage_4_chest_128.webp",
+"sha256": "9d16334c27de1aa1b8b1ab749d907f64ef6ecb2db07e2a875e1d127060ba6011",
+"kod": "A035",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:4:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A035_gloves_a_mage_4_gloves_128.webp",
+"sha256": "15dc4358d1751e6f8d97de0d68e25aad3dea8427a86d4546c3e3e470cbb32ac6",
+"kod": "A035",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:4:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A035_helm_a_mage_4_helm_128.webp",
+"sha256": "3c8f283f0f5a4066428e8e53d2aaa9f42202e95866e7a06237786b55a52b907e",
+"kod": "A035",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı."
+},
+{
+"k": "esya:a:mage:4:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A035_legs_a_mage_4_legs_128.webp",
+"sha256": "d208f58ad0b06939e6691cef5f4bcb8c9facfee1ec2f08c33002b3b26a0030d1",
+"kod": "A035",
+"hukum": "SUPHELI",
+"not": "Parça renk kimliği set önizlemesiyle uyuşmuyor (önizleme A033 kızıl-koyu / A034 koyu mor / A035 kızıl-kahve; parçalar lacivert / bordo / mor). Hangisinin doğru olduğu kaynaktan çıkarılamadı. Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:5:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A036_boots_a_mage_5_boots_128.webp",
+"sha256": "66961a559c1ea61b3b7b77eff550d666f974304d0d0cda4b198317ece78758cd",
+"kod": "A036",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:5:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A036_chest_a_mage_5_chest_128.webp",
+"sha256": "3b43a2c3ca30769fefa48ad530fdd54c0d946d3b0a4215e5d9825c1861e64ad0",
+"kod": "A036",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:5:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A036_gloves_a_mage_5_gloves_128.webp",
+"sha256": "f545d5a29164e88447fe40c56d1db9e3e9b0029c468c7620342975d9f360c71c",
+"kod": "A036",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:5:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A036_helm_a_mage_5_helm_128.webp",
+"sha256": "14d3f4cd9584217da0564c7fea9aa0b73b8f94b174431dcad629e1dcd834403e",
+"kod": "A036",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:5:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A036_legs_a_mage_5_legs_128.webp",
+"sha256": "41fff798f0eeb8ffbf85bdb3690767be9445082a65ae95f4c9e1f1087d180e6d",
+"kod": "A036",
+"hukum": "UYGUN",
+"not": "Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:6:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A037_boots_a_mage_6_boots_128.webp",
+"sha256": "d85220d5a178006f2cbb5237f5530ecd713567b4d2bc45fc81f2eb752d3d9dbb",
+"kod": "A037",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:6:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A037_chest_a_mage_6_chest_128.webp",
+"sha256": "8e957fc9b8df34bd00e59a66fc808cb521dc7cdc1f5b9fe7851f86c849ba546d",
+"kod": "A037",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:6:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A037_gloves_a_mage_6_gloves_128.webp",
+"sha256": "43006f5c74f07536c2b7b532967e810edae06a1b1e4bb1b30f2735deec155bf3",
+"kod": "A037",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:6:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A037_helm_a_mage_6_helm_128.webp",
+"sha256": "30f990fc22a148eabea3a7f46b3f1115aaa82bc9bc660ff1c43871fd81b1637c",
+"kod": "A037",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:6:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A037_legs_a_mage_6_legs_128.webp",
+"sha256": "324a0af977d52c29426f2d197147dd37b8b78e7769cdd8e41b4b3bfa2106f228",
+"kod": "A037",
+"hukum": "UYGUN",
+"not": "Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:a:mage:7:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A038_boots_a_mage_7_boots_128.webp",
+"sha256": "363b5cc6953d6310201602d12ca2b682dad607909c91d8cc710e916a0bda9cb4",
+"kod": "A038",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:7:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A038_chest_a_mage_7_chest_128.webp",
+"sha256": "6cfafd12eefebadace58d54a31bdcceebc3d46e0e0cccddd08711af694b2678f",
+"kod": "A038",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:7:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A038_gloves_a_mage_7_gloves_128.webp",
+"sha256": "924e691952a60ddbaaf94e1eecd1ca0dc65d44e95233b2f01ed216d6489b36ae",
+"kod": "A038",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:7:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A038_helm_a_mage_7_helm_128.webp",
+"sha256": "3e0d3ace25180ca31cb28dd46b95b294b9b1332df03e00f67aef08b4c95722aa",
+"kod": "A038",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:mage:7:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A038_legs_a_mage_7_legs_128.webp",
+"sha256": "8270359472bafb85f215275a8c66872d4daec9c57bd49e4ae42aa74e25e7e208",
+"kod": "A038",
+"hukum": "UYGUN",
+"not": "Not: oyun adı \"Etek\", çizim pantolon."
+},
+{
+"k": "esya:u:crimson_m_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A039_boots_u_crimson_m_boots_128.webp",
+"sha256": "eabb94902384cdcee9860112da4724df1305c97d5725a2f3366bdc274f5ed840",
+"kod": "A039",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crimson_m_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A039_chest_u_crimson_m_chest_128.webp",
+"sha256": "5ea3b392d24050e6ed0fa85f811250a20358df857801aa5a19c06c7746bd0d0d",
+"kod": "A039",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crimson_m_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A039_gloves_u_crimson_m_gloves_128.webp",
+"sha256": "18e1b2bff50aeeb762df188f4d5ccdd2b288cfeccfe2c2572d426e6031cc6ff2",
+"kod": "A039",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crimson_m_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A039_helm_u_crimson_m_helm_128.webp",
+"sha256": "86b6ab7dd037678b5854b29ef47fe3fef1482f7f694e06c4ced7e66d231ba85f",
+"kod": "A039",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crimson_m_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A039_legs_u_crimson_m_legs_128.webp",
+"sha256": "4ed5f77a45bc221c12db8f7f9a7e047f671bbd3676d57457f5cf1f3057ea0d97",
+"kod": "A039",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crystal_m_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A040_boots_u_crystal_m_boots_128.webp",
+"sha256": "a02b6595ff6b4adec5ab6d3dc0b9ce9098b25a80b8700832fc2bfb510ff24a46",
+"kod": "A040",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crystal_m_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A040_chest_u_crystal_m_chest_128.webp",
+"sha256": "6adfbf2bcf4b90d611b68b310bdfd04f1491e64f0bd94e50d0507d4ccdf647f9",
+"kod": "A040",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crystal_m_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A040_gloves_u_crystal_m_gloves_128.webp",
+"sha256": "40bb2ee9e77e54410d4d6411b3544609d8576377d6d4c1d74bfb98a4dfe349b7",
+"kod": "A040",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crystal_m_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A040_helm_u_crystal_m_helm_128.webp",
+"sha256": "24eeb880f2393312bc37df7b2dc64a1b7beae739923e1ab216fce44e3f40a983",
+"kod": "A040",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:crystal_m_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/mage/A040_legs_u_crystal_m_legs_128.webp",
+"sha256": "69b5d45504e85742e37d66713900a6865f2fe0059ddf195261e420b8466d4318",
+"kod": "A040",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:0:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A021_boots_a_priest_0_boots_128.webp",
+"sha256": "55958a616b473af4c879a56e3932e1e85921018668388bec4132fcec695b473a",
+"kod": "A021",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:0:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A021_chest_a_priest_0_chest_128.webp",
+"sha256": "3aa5d0f6c968b9d8350222d9ba7dc32bec00a244e3729f5f37c567dc847d5553",
+"kod": "A021",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:0:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A021_gloves_a_priest_0_gloves_128.webp",
+"sha256": "6a24e1b8498b12a4bcd2acf146c8e63829021abbb0ed7cf4c5537f72a83b908a",
+"kod": "A021",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:0:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A021_helm_a_priest_0_helm_128.webp",
+"sha256": "25b6ce3b0bc82645c580837218dcf88608df1b626ad8c3ac09f3cd24ed780d9b",
+"kod": "A021",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:0:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A021_legs_a_priest_0_legs_128.webp",
+"sha256": "3c8e8383051ed387edd38cab14dad0aa01dc5a0c88bfcaeae8618da990454236",
+"kod": "A021",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:1:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A022_boots_a_priest_1_boots_128.webp",
+"sha256": "9d30ad5db412b5601b60ecbfb91a4a60aad2063db534e5d116088f2a2de43b39",
+"kod": "A022",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:1:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A022_chest_a_priest_1_chest_128.webp",
+"sha256": "92c64c720d7128366a7325c486433716749d84046441c3cf49a4dc5a4dea08ed",
+"kod": "A022",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:1:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A022_gloves_a_priest_1_gloves_128.webp",
+"sha256": "81bf9ec6fd2a79d14c3bb1b29afe34999d562b5153c424c5999e37a299842d4a",
+"kod": "A022",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:1:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A022_helm_a_priest_1_helm_128.webp",
+"sha256": "257f42d77e518a6684ba9b68df48feee3e208efa8b0f401af4d0edf929367604",
+"kod": "A022",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:1:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A022_legs_a_priest_1_legs_128.webp",
+"sha256": "bf8317a495758c94a611c1cf34378f2b6454226bb7f9f60ab7f104dcb8876a4c",
+"kod": "A022",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:2:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A023_boots_a_priest_2_boots_128.webp",
+"sha256": "4906e46e5e9262bb079dcd00837350bcc2aa8c2b71475d579b84e37bbc899a49",
+"kod": "A023",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:2:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A023_chest_a_priest_2_chest_128.webp",
+"sha256": "b2873896302fb041a57d18fb3d8e89a9dfa0bf73e46b114abaa492f2ccdce585",
+"kod": "A023",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:2:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A023_gloves_a_priest_2_gloves_128.webp",
+"sha256": "23e10b20c2868df390146532974bbf37672ca415d3131da3d409e1379b6c6ab9",
+"kod": "A023",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:2:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A023_helm_a_priest_2_helm_128.webp",
+"sha256": "d60599eb68a1e48adee853908a917c22ab4f34a203120a524829cfe4d6a013a7",
+"kod": "A023",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:2:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A023_legs_a_priest_2_legs_128.webp",
+"sha256": "ca36ce95edf56e01d390576744480f1da9615135d17a5416d142f3387ac78802",
+"kod": "A023",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:3:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_boots_a_priest_3_boots_128.webp",
+"sha256": "d2b165f84477d54f846957d71b4025a4cf07571e63edbfa60cdf057c8ea1735f",
+"kod": "A024",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:3:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_chest_a_priest_3_chest_128.webp",
+"sha256": "6fd6a9fefb111dea408cd021bfa8b846a8119274da691cfe9dcf90ea062305fb",
+"kod": "A024",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:3:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_gloves_a_priest_3_gloves_128.webp",
+"sha256": "370e05d3be129b2b2b6fb2969657b9f45514711cf619aaaf31a3c97c03ae97cf",
+"kod": "A024",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:3:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_helm_a_priest_3_helm_128.webp",
+"sha256": "2184bc0bf666ce0346c80d467363bf322558ce2a23a8e9b63f06c62c6fb99f35",
+"kod": "A024",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:3:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_legs_a_priest_3_legs_128.webp",
+"sha256": "ed12df35fe140456fcdd042c593e801050d3a5f3d09c15cce5af897a93fa127c",
+"kod": "A024",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:4:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A025_boots_a_priest_4_boots_128.webp",
+"sha256": "0ce18398b48f57e790cf3bf1e4a93ad3d9c0e572547b2f079f65e2e56652be5a",
+"kod": "A025",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:4:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A025_chest_a_priest_4_chest_128.webp",
+"sha256": "e7a39dbecbfa1751fe6bd569465f670e2a75226173e3ba963c25f871a9c6da27",
+"kod": "A025",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:4:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A025_gloves_a_priest_4_gloves_128.webp",
+"sha256": "581216467aff0fa0addcb6a0800a9b77e846f1500f43aeb02760787f234168dc",
+"kod": "A025",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:4:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A025_helm_a_priest_4_helm_128.webp",
+"sha256": "a70a107ef5688018085ad7c14d9dd0edbc248c3af523ada6995645ecc87b0b0b",
+"kod": "A025",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:4:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A025_legs_a_priest_4_legs_128.webp",
+"sha256": "d8f54c190bfb4c63dc38adac7f5bf876ade34d69c88ad3db992861ee6d3fa207",
+"kod": "A025",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:5:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_boots_a_priest_5_boots_128.webp",
+"sha256": "d92ce8d02ac3e4ca7ff435e7b0bc4024031914d880a20bdde3f720c781b2b0f9",
+"kod": "A026",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:5:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_chest_a_priest_5_chest_128.webp",
+"sha256": "8587302a49be9abc08353510a34631ce9678e7057060b834165debfe24dc79bf",
+"kod": "A026",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:5:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_gloves_a_priest_5_gloves_128.webp",
+"sha256": "864a1f241940201ad3a713665343a417127c4f1721373d9c395d5aa46d45bc04",
+"kod": "A026",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:5:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_helm_a_priest_5_helm_128.webp",
+"sha256": "b37da5069621d29076d747ee916c67d477cc4389d9aa2a4035fc07915c411130",
+"kod": "A026",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:5:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_legs_a_priest_5_legs_128.webp",
+"sha256": "a74684206412ead046ee8cd65bf389704b4a421c9cdecae3f0b93c3bd2093822",
+"kod": "A026",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:a:priest:6:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A027_boots_a_priest_6_boots_128.webp",
+"sha256": "c50b410b465a18f2c7bc2a369252637f7ef62287534337632fb9bb6f4d187867",
+"kod": "A027",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:6:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A027_chest_a_priest_6_chest_128.webp",
+"sha256": "2f70893ca8375e357d54feee6351d396047d02a11b76f29cc0b08f7d54e1acb7",
+"kod": "A027",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:6:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A027_gloves_a_priest_6_gloves_128.webp",
+"sha256": "28c0e976a5708fab951aed47b15d66564e031703ef3342d32072631b6ccb28c4",
+"kod": "A027",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:6:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A027_helm_a_priest_6_helm_128.webp",
+"sha256": "23c2575a7ff5f16f0543e26d2683f1fe90745fa3e83734fc504037735f46d97c",
+"kod": "A027",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 697 px, 128px'te 118 px) — hale/iç boşluk."
+},
+{
+"k": "esya:a:priest:6:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A027_legs_a_priest_6_legs_128.webp",
+"sha256": "093c285ed5264ca3fa42c55160d3190ec0d6b60ddada0823068e462d08bcfcda",
+"kod": "A027",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:7:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A028_boots_a_priest_7_boots_128.webp",
+"sha256": "b324d81adcfa75f1c48b523b2b0a8d6b57a0275734bb50c92fb12b8509050206",
+"kod": "A028",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:7:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A028_chest_a_priest_7_chest_128.webp",
+"sha256": "073cedb2adf785a9309e43b3f5d7201b0356754f9d0257b1359b11ee7ff55923",
+"kod": "A028",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:7:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A028_gloves_a_priest_7_gloves_128.webp",
+"sha256": "005afef2265371979e2e3ef161960aa53da4b3d77c5a415a125c44639de17e46",
+"kod": "A028",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:7:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A028_helm_a_priest_7_helm_128.webp",
+"sha256": "e45d4d2be4c0bced03038d2be105ac4be8bc05eb73f694a270609debedd7e620",
+"kod": "A028",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:priest:7:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A028_legs_a_priest_7_legs_128.webp",
+"sha256": "0894a775b33fe547e3fd2cb5c555fd8d305dfa94643dcc2f31160a4913ff7a60",
+"kod": "A028",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:chitin_p_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A029_boots_u_chitin_p_boots_128.webp",
+"sha256": "0c237bf405bf1f106b471e9bae162de611c412b48102eb319f03741c93e45cf3",
+"kod": "A029",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:u:chitin_p_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A029_chest_u_chitin_p_chest_128.webp",
+"sha256": "07fd000bf5b93cae9bbf3f6b9cd7fe2789b1add5fd78ddb3a6452503c3011842",
+"kod": "A029",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:u:chitin_p_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A029_gloves_u_chitin_p_gloves_128.webp",
+"sha256": "6c64e8627416589683abfcb4f11b4d0465b836bec64e6ee9849346c9eff96635",
+"kod": "A029",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:u:chitin_p_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A029_helm_u_chitin_p_helm_128.webp",
+"sha256": "6da081a875b5e63ca9454c3e6363f6d8e06c6e57975d486fa8bb6e22550546fa",
+"kod": "A029",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:u:chitin_p_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A029_legs_u_chitin_p_legs_128.webp",
+"sha256": "457619b218b977672b957321e1156d5ccf65352dccecd98c98c4e05fd52eff51",
+"kod": "A029",
+"hukum": "UYGUN",
+"not": "Not: parça paleti (açık çelik/fildişi-altın) set önizlemesinden (koyu) farklı; sınıfa uygun."
+},
+{
+"k": "esya:u:fplate_p_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A030_boots_u_fplate_p_boots_128.webp",
+"sha256": "de0750cb3d9da606f6380cb08cc60662aaeb1376aff72227ee2b09f5b949d775",
+"kod": "A030",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_p_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A030_chest_u_fplate_p_chest_128.webp",
+"sha256": "07fa2f7b8a7a0c368862bb2f3cfa7e9438c0e0b8274416b8d1110b942efff4d1",
+"kod": "A030",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_p_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A030_gloves_u_fplate_p_gloves_128.webp",
+"sha256": "6037c41d8ace3366bcb31f082df5620220540ec22ba9549cd759afc5475eadce",
+"kod": "A030",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_p_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A030_helm_u_fplate_p_helm_128.webp",
+"sha256": "2c8f2884a6d3d73507fef8a6570f3272cf7a3417f7c482558f9fa154a3a21e7f",
+"kod": "A030",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 677 px, 128px'te 99 px) — hale/iç boşluk."
+},
+{
+"k": "esya:u:fplate_p_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A030_legs_u_fplate_p_legs_128.webp",
+"sha256": "88b9a3a7776a0ad8be95b4d26905a6276bd7b137b3b7654ad97164adf0887f79",
+"kod": "A030",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:0:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A011_boots_a_rogue_0_boots_128.webp",
+"sha256": "e6eca1f232f161957484bcc336207bf1b44e235c3e54ef3ef579bc081c288bec",
+"kod": "A011",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 673 px, 128px'te 145 px) — çizme çifti arası."
+},
+{
+"k": "esya:a:rogue:0:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A011_chest_a_rogue_0_chest_128.webp",
+"sha256": "fdced74de94cd5b12c70dfa5929e469257e4465a630bb0ae0b130064da379908",
+"kod": "A011",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:0:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A011_gloves_a_rogue_0_gloves_128.webp",
+"sha256": "dfd379677ae395888562218a13f2a686c9cc3979322611dad566fcee226761f9",
+"kod": "A011",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:0:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A011_helm_a_rogue_0_helm_128.webp",
+"sha256": "96568d0a31543c4a197f842e307720a439b49d037a11d19b3b877dbe3642c00a",
+"kod": "A011",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:0:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A011_legs_a_rogue_0_legs_128.webp",
+"sha256": "7d73d54ef7f58566bae2add2450c8faebfac4c1dc2ad598fd35ecc65a1579768",
+"kod": "A011",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:1:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A012_boots_a_rogue_1_boots_128.webp",
+"sha256": "1c5c8be0c1c1177dd98c300ae3b5036dacd941d45d5c920cd689ae805df2a925",
+"kod": "A012",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 695 px, 128px'te 152 px) — çizme çifti arası."
+},
+{
+"k": "esya:a:rogue:1:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A012_chest_a_rogue_1_chest_128.webp",
+"sha256": "88dd6843ded533f16487929b6627a821af6ba2d7a24265afbfeb82156258d305",
+"kod": "A012",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:1:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A012_gloves_a_rogue_1_gloves_128.webp",
+"sha256": "dc7b96b1ebc2cbc0889fcf612f4af3a3f285c06ae913726a2aa6ad1f78e97d83",
+"kod": "A012",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:1:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A012_helm_a_rogue_1_helm_128.webp",
+"sha256": "dabbfa990af66efe7a7d05b831f76faf2c66ed1510fe52c195741933b8aae85f",
+"kod": "A012",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:1:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A012_legs_a_rogue_1_legs_128.webp",
+"sha256": "894097672a4c5b23a46baa77d80dc6c8390a008eda6ce49114db4f629df89278",
+"kod": "A012",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:2:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A013_boots_a_rogue_2_boots_128.webp",
+"sha256": "4f8337d5e20115bbb62cdbdab2625796d1947f3ea3228c0c3e40dddbf859ef1f",
+"kod": "A013",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 872 px, 128px'te 192 px) — çizme çifti arası."
+},
+{
+"k": "esya:a:rogue:2:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A013_chest_a_rogue_2_chest_128.webp",
+"sha256": "5f43d42a98b32b935e91c9824545fac9a80593e32ea7dfd44b7866f6bde1ccea",
+"kod": "A013",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:2:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A013_gloves_a_rogue_2_gloves_128.webp",
+"sha256": "437a73860db3fec5a3134c219c9d4081a6b0c7e60f8ebf5b088232c00ca550ce",
+"kod": "A013",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:2:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A013_helm_a_rogue_2_helm_128.webp",
+"sha256": "8012175a384e98582ac610a8556ca0b4f82d6272e0b16a4e65ee7d00faab65c1",
+"kod": "A013",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:2:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A013_legs_a_rogue_2_legs_128.webp",
+"sha256": "d717764616ecc59bb3b443241efb6d214149d2d20c12cee78f7ee567fb4225a4",
+"kod": "A013",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:3:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A014_boots_a_rogue_3_boots_128.webp",
+"sha256": "4bb852f78df7d55f13049758ee899160a4844ddb768357da7de7a429ca539d07",
+"kod": "A014",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 779 px, 128px'te 173 px) — çizme çifti arası."
+},
+{
+"k": "esya:a:rogue:3:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A014_chest_a_rogue_3_chest_128.webp",
+"sha256": "7a64db98ab6d2a7c938bd434ae58b40d72ff4629bd813efff0ae5e0502b1119e",
+"kod": "A014",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:3:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A014_gloves_a_rogue_3_gloves_128.webp",
+"sha256": "46f1fc8f8d303cc69c3a40b24cf2821b19d6ce9d915c683219316f015f707b80",
+"kod": "A014",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:3:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A014_helm_a_rogue_3_helm_128.webp",
+"sha256": "f8d98ae96f18ad73dab29f0a438846b716bb550826df401e39de319eda58e098",
+"kod": "A014",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:3:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A014_legs_a_rogue_3_legs_128.webp",
+"sha256": "293f5dd13fdfeb9e56026685a6e170160797e2d490604bdf840f26edebb31c62",
+"kod": "A014",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:4:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A015_boots_a_rogue_4_boots_128.webp",
+"sha256": "90e799d92806539255c3e1e6cf6af63cd0b78926e178c170b402ba5bfe3fd520",
+"kod": "A015",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 682 px, 128px'te 149 px) — çizme çifti arası."
+},
+{
+"k": "esya:a:rogue:4:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A015_chest_a_rogue_4_chest_128.webp",
+"sha256": "a2848b678ed3d4fa1e785079283d0e5e4b89d606c27d69916fe1e1bf095ded4f",
+"kod": "A015",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:4:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A015_gloves_a_rogue_4_gloves_128.webp",
+"sha256": "c4f2f0ced1aaf92102afcaf9cd44b3b8f705ace5551b09c7f9d5b4327d33d99d",
+"kod": "A015",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:4:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A015_helm_a_rogue_4_helm_128.webp",
+"sha256": "e4f6478b0400485b30962be2fca27195c6e83417833d7a024002e1958a085c0b",
+"kod": "A015",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:4:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A015_legs_a_rogue_4_legs_128.webp",
+"sha256": "729ff722120471ee3a3db227ee22cd52c0c959ea7e279720b504cd6ed679b051",
+"kod": "A015",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:5:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A016_boots_a_rogue_5_boots_128.webp",
+"sha256": "4edff22f57a9a6df6c7cfe34987de9f7a8c75263cbf2a1eb2430601f5be80ac6",
+"kod": "A016",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:5:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A016_chest_a_rogue_5_chest_128.webp",
+"sha256": "9b7048e26fc3e42952810f8f213c5c73592b4ffbe2554b86edb3c46552fae358",
+"kod": "A016",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:5:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A016_gloves_a_rogue_5_gloves_128.webp",
+"sha256": "9b3a02a33f8369d239027a6a7de99795c6efbe5c579b7e538b5720507000b9fb",
+"kod": "A016",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:5:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A016_helm_a_rogue_5_helm_128.webp",
+"sha256": "7b5d9fcc808a849c66c74294c81867bf1e41176ae39827f91f5118212b76ec80",
+"kod": "A016",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:5:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A016_legs_a_rogue_5_legs_128.webp",
+"sha256": "4bed982530109b6d934f2ebb51e1c91505aa838a405f42732736962ad139e151",
+"kod": "A016",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:6:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A017_boots_a_rogue_6_boots_128.webp",
+"sha256": "74e40e98eab46b82add3a157e135829671dc630a81eb3fb276b82f2df60f7461",
+"kod": "A017",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:6:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A017_chest_a_rogue_6_chest_128.webp",
+"sha256": "8948b176de8116f00b24c3babc526e53f5b6a04db2f76a4bd14fd13aa75c77ec",
+"kod": "A017",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:6:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A017_gloves_a_rogue_6_gloves_128.webp",
+"sha256": "7e55e43dcd81ef87550ec613fb4e0ec169374710450e400bf15a56c3e84e78f8",
+"kod": "A017",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:6:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A017_helm_a_rogue_6_helm_128.webp",
+"sha256": "e8b491bcaf14d454ad5646ef001ed800daf3d5a517eab6ea94bce865d827d48b",
+"kod": "A017",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:6:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A017_legs_a_rogue_6_legs_128.webp",
+"sha256": "ad1b393fe411e47de22a0795306e8df3a13a64f83044f5ee483223c730f3467c",
+"kod": "A017",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:7:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A018_boots_a_rogue_7_boots_128.webp",
+"sha256": "f65cf65bd3d506318c908edc05fbc4eea4a817d6d84af61c634209e905b194bb",
+"kod": "A018",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:7:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A018_chest_a_rogue_7_chest_128.webp",
+"sha256": "438ee0e7e9abf228dd09b54c6f08c81c70f8141fec3bf41a43e65f00e9cc0c04",
+"kod": "A018",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:7:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A018_gloves_a_rogue_7_gloves_128.webp",
+"sha256": "eb94727309cf3d81cc7ea2ac5c602e95b1a1a8a1dd00c3f47b7c07771c505f67",
+"kod": "A018",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:7:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A018_helm_a_rogue_7_helm_128.webp",
+"sha256": "8e0fc1952951bb5b0ce442dd6df9bc7bf908e98ebc586aaeafe98b06397eb6d8",
+"kod": "A018",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:rogue:7:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A018_legs_a_rogue_7_legs_128.webp",
+"sha256": "518bc630dc039d445ccda14cd35320007539ac69aadfd824d292f69df363753a",
+"kod": "A018",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:chitin_r_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A019_boots_u_chitin_r_boots_128.webp",
+"sha256": "050936616bfac4f92056a86280b1679069e82e4802b225fdf8958d5d3aa0ee7f",
+"kod": "A019",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:chitin_r_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A019_chest_u_chitin_r_chest_128.webp",
+"sha256": "f3e733b65c72ce73e2d6cd267a4d7eb54e2b338f7666561a28d70c57d06f208a",
+"kod": "A019",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:chitin_r_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A019_gloves_u_chitin_r_gloves_128.webp",
+"sha256": "33b0c47c416570b8099b5b038c4ed06c59adc0d30fc046ade56c88056129a306",
+"kod": "A019",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:chitin_r_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A019_helm_u_chitin_r_helm_128.webp",
+"sha256": "96491f5bfe18c1c151ac90dfa89d9438331b58b5bb87b6c0ad89a9230e441033",
+"kod": "A019",
+"hukum": "SUPHELI",
+"not": "Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 337 px, 128px'te 73 px) — hale/iç boşluk."
+},
+{
+"k": "esya:u:chitin_r_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A019_legs_u_chitin_r_legs_128.webp",
+"sha256": "be6475527a0fdfdc9e707c3ea43c9c3fb3b4b18145ab69c062bd77bb4b1a8e4d",
+"kod": "A019",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_r_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A020_boots_u_fplate_r_boots_128.webp",
+"sha256": "ca46225ad65152cec64cda8811ca4f59952b526de32cd45b53115909bc45c815",
+"kod": "A020",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_r_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A020_chest_u_fplate_r_chest_128.webp",
+"sha256": "c2bde371b82ed2c1246fddfc9581abfe4210908a2e3d35c80f73745393e72b57",
+"kod": "A020",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_r_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A020_gloves_u_fplate_r_gloves_128.webp",
+"sha256": "4f4496cf27b2055e21f7250c799279973db6ba58dc095c6cd029dc9b81755995",
+"kod": "A020",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_r_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A020_helm_u_fplate_r_helm_128.webp",
+"sha256": "baa4facc2f781bbefa4459fa6c02ba40bd77435acd53d617c04fcc12477a5f44",
+"kod": "A020",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:u:fplate_r_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/rogue/A020_legs_u_fplate_r_legs_128.webp",
+"sha256": "1b86d793b0b91f476113547235a1be607ce8ef1d63f1e058de64ff6f7e015792",
+"kod": "A020",
+"hukum": "UYGUN",
+"not": ""
+},
+{
+"k": "esya:a:warrior:0:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A001_boots_a_warrior_0_boots_128.webp",
+"sha256": "4ff32698a0b8d7b9e230cb3b5d80ee28176e55d9688c9a539ed42e3c623da2ad",
+"kod": "A001",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A021 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:2:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A003_boots_a_warrior_2_boots_128.webp",
+"sha256": "6d5ca88eeec939093e46e55ccb417d8b852d0e5d790833b0452d435378a85b95",
+"kod": "A003",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A023 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:2:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A003_chest_a_warrior_2_chest_128.webp",
+"sha256": "53a7daee70987f15ecc973c639c8886e5bff339027bc80f47bd84099b88cf845",
+"kod": "A003",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A023 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:2:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A003_gloves_a_warrior_2_gloves_128.webp",
+"sha256": "c2188687df93e54c39ce9529551e6b221b36020e3613eb4811058158785affdb",
+"kod": "A003",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A023 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:2:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A023_helm_a_priest_2_helm_128.webp",
+"sha256": "d60599eb68a1e48adee853908a917c22ab4f34a203120a524829cfe4d6a013a7",
+"kod": "A003",
+"hukum": "UYUMSUZ",
+"not": "haç motifli özgün parça yerine aynı çizimin haçsız eşi (a:priest:2:helm)"
+},
+{
+"k": "esya:a:warrior:2:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A003_legs_a_warrior_2_legs_128.webp",
+"sha256": "9a6e94e8608a564eca1b8b149cc6acfddb080d0ef15a66a26932ab83546b703f",
+"kod": "A003",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A023 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:3:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A004_boots_a_warrior_3_boots_128.webp",
+"sha256": "39fd0f84174761d1afacfe7a0262ceab301c591ffd9393b26c8481267191b793",
+"kod": "A004",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A024 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:3:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_chest_a_priest_3_chest_128.webp",
+"sha256": "6fd6a9fefb111dea408cd021bfa8b846a8119274da691cfe9dcf90ea062305fb",
+"kod": "A004",
+"hukum": "UYUMSUZ",
+"not": "haç motifli özgün parça yerine aynı çizimin haçsız eşi (a:priest:3:chest)"
+},
+{
+"k": "esya:a:warrior:3:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A004_gloves_a_warrior_3_gloves_128.webp",
+"sha256": "876cf5f516c28c88624c6961e246eb11bf363a31a2a05563359a3d59102af686",
+"kod": "A004",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A024 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:3:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A024_helm_a_priest_3_helm_128.webp",
+"sha256": "2184bc0bf666ce0346c80d467363bf322558ce2a23a8e9b63f06c62c6fb99f35",
+"kod": "A004",
+"hukum": "UYUMSUZ",
+"not": "haç motifli özgün parça yerine aynı çizimin haçsız eşi (a:priest:3:helm)"
+},
+{
+"k": "esya:a:warrior:3:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A004_legs_a_warrior_3_legs_128.webp",
+"sha256": "7838bbb2c3d8830f516bef43ec5e3e864f5246079e5521398078e042eefcf472",
+"kod": "A004",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A024 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:4:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A005_boots_a_warrior_4_boots_128.webp",
+"sha256": "2ec40363ec710916958963b908b0dbf3ea9517ccd423cd453d91912efa3af1ce",
+"kod": "A005",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A025 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:4:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A005_chest_a_warrior_4_chest_128.webp",
+"sha256": "5627724099b899ab1ed36dee8c43babdd6f5a8c80888022a6cd9b9ab8a0b39ac",
+"kod": "A005",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A025 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:4:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A005_gloves_a_warrior_4_gloves_128.webp",
+"sha256": "5065c7117c992840ee33edbb8819e947710f0b7602397146e4c97b7d4d79756d",
+"kod": "A005",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A025 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:4:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A005_helm_a_warrior_4_helm_128.webp",
+"sha256": "1cbac9de7696ffd4e7ab03a0d39b54e73356a6e16b8002982c11cea552e469e4",
+"kod": "A005",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A025 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:4:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A005_legs_a_warrior_4_legs_128.webp",
+"sha256": "95ffe1e3764f1df2088e8574605f34693210d385caaf333340234eda8debed73",
+"kod": "A005",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A025 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:5:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A006_boots_a_warrior_5_boots_128.webp",
+"sha256": "50bf7e839c26c77e3e1dd21d0c0abcb613f6d66ee774da170c0152955e037fbf",
+"kod": "A006",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A026 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:5:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_chest_a_priest_5_chest_128.webp",
+"sha256": "8587302a49be9abc08353510a34631ce9678e7057060b834165debfe24dc79bf",
+"kod": "A006",
+"hukum": "UYUMSUZ",
+"not": "haç motifli özgün parça yerine aynı çizimin haçsız eşi (a:priest:5:chest)"
+},
+{
+"k": "esya:a:warrior:5:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A006_gloves_a_warrior_5_gloves_128.webp",
+"sha256": "8aac7542dceebe614d56c218049e5467b0e487b689fad0f267e270a6d91d8925",
+"kod": "A006",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A026 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:5:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A026_helm_a_priest_5_helm_128.webp",
+"sha256": "b37da5069621d29076d747ee916c67d477cc4389d9aa2a4035fc07915c411130",
+"kod": "A006",
+"hukum": "UYUMSUZ",
+"not": "haç motifli özgün parça yerine aynı çizimin haçsız eşi (a:priest:5:helm)"
+},
+{
+"k": "esya:a:warrior:5:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A006_legs_a_warrior_5_legs_128.webp",
+"sha256": "fb0111c3ba3b77c7ab76c7536092251c7afd2071213694d90d0746cccf2d740f",
+"kod": "A006",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A026 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:6:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A007_boots_a_warrior_6_boots_128.webp",
+"sha256": "4505709c340caef075e70494136a267b02958bd2bc606cb97b96f2d12556aa2a",
+"kod": "A007",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A027 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:6:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A007_chest_a_warrior_6_chest_128.webp",
+"sha256": "2ec94dd9887432af9c7e5c4cea764e805f525b8fad85a8ea29e7d3a5f1a14ac8",
+"kod": "A007",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A027 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:6:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A007_gloves_a_warrior_6_gloves_128.webp",
+"sha256": "e9a2fc7cb9bbfd5bcdc75d99626e03eb96a6a72500163a98a3c3dbce64143361",
+"kod": "A007",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A027 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:6:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A007_helm_a_warrior_6_helm_128.webp",
+"sha256": "7d6217c6b8f103e15e5c2874c1fa6dcf4c2647229b512c84d5fb183fde101af5",
+"kod": "A007",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A027 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor. Opak beyaz kapalı boşluk (alfa temizlenmemiş; en büyük ada 256px'te 772 px, 128px'te 161 px) — hale/iç boşluk."
+},
+{
+"k": "esya:a:warrior:6:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A007_legs_a_warrior_6_legs_128.webp",
+"sha256": "26c39eb617f9207cdf630aaff4eed93a7d58cd3970408d7c7e8e4413af764bb6",
+"kod": "A007",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A027 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:7:boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A008_boots_a_warrior_7_boots_128.webp",
+"sha256": "d7aa8185a36a0ed1be2fa89ea6c829bf5e33fcb358b81d23df626d7b38e3b707",
+"kod": "A008",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A028 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:7:chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A008_chest_a_warrior_7_chest_128.webp",
+"sha256": "df2d64e78963885f12f28116d8ef39a9f473861f4054d6e3239ab3a4bfda77da",
+"kod": "A008",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A028 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:7:gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A008_gloves_a_warrior_7_gloves_128.webp",
+"sha256": "25e9ad3dd82035c0550819c708aa482d521a57fcb29c292165a33d4e5dae0d98",
+"kod": "A008",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A028 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:7:helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A008_helm_a_warrior_7_helm_128.webp",
+"sha256": "99abf17c44dec442ec449fd583373c08e8388e309e4a1c8459b5e0c1611fe16d",
+"kod": "A008",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A028 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:a:warrior:7:legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A008_legs_a_warrior_7_legs_128.webp",
+"sha256": "a10bbc9b86f84af5d43312c2b4a5738c024104fa057021565c864dfba191b05c",
+"kod": "A008",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A028 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:chitin_w_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A009_boots_u_chitin_w_boots_128.webp",
+"sha256": "454d83f0a038a242ab72088ab8c347c94b99796b3faff17ebe867b6e8788a28f",
+"kod": "A009",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A029 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:chitin_w_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A009_chest_u_chitin_w_chest_128.webp",
+"sha256": "ba8759b636a662e34ad19d022294e12af461eb33ba8eb65ade24cbdc50c62921",
+"kod": "A009",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A029 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:chitin_w_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A009_gloves_u_chitin_w_gloves_128.webp",
+"sha256": "b9580882a4ab4b96074116c2dc6e24cfa0a3125d960ba4b7eeadf34a14c61ce2",
+"kod": "A009",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A029 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:chitin_w_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A009_helm_u_chitin_w_helm_128.webp",
+"sha256": "62fe7ce3bd3919c1ed72a69d354521ecfbba18442df0221b39583455406c5fcb",
+"kod": "A009",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A029 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:chitin_w_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A009_legs_u_chitin_w_legs_128.webp",
+"sha256": "8bc67e4c121553c800e0ce9da2b24cc249c9992c135f0822236e2a0e6941d315",
+"kod": "A009",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A029 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:fplate_w_boots",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A010_boots_u_fplate_w_boots_128.webp",
+"sha256": "df7e24058952abe0c340a78b853d4ab44a0fbe7b13c345668d82d364be2ea6e1",
+"kod": "A010",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A030 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:fplate_w_chest",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A010_chest_u_fplate_w_chest_128.webp",
+"sha256": "ac25914513338e39116cf57c88e769f1c6e89ba4a7b9bcc99a243c82437f554e",
+"kod": "A010",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A030 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:fplate_w_gloves",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A010_gloves_u_fplate_w_gloves_128.webp",
+"sha256": "30a92189be5d4bfa2cc277991eaff7f5ce01c11117d53ae58530a7dd2fe4d707",
+"kod": "A010",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A030 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:u:fplate_w_helm",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/priest/A030_helm_u_fplate_p_helm_128.webp",
+"sha256": "2c8f2884a6d3d73507fef8a6570f3272cf7a3417f7c482558f9fa154a3a21e7f",
+"kod": "A010",
+"hukum": "UYUMSUZ",
+"not": "haç motifli özgün parça yerine aynı çizimin haçsız eşi (u:fplate_p_helm)"
+},
+{
+"k": "esya:u:fplate_w_legs",
+"paket": "esya",
+"kaynak": "EK_URETIM/05_ZIRH_PARCALARI_200_EK5/warrior/A010_legs_u_fplate_w_legs_128.webp",
+"sha256": "67a5171e9de474452fcd196beb8b9a5bc7ac00a7e14bfc5a7372846cc89edbb9",
+"kod": "A010",
+"hukum": "SUPHELI",
+"not": "Savaşçı parçası, Şifacı/Şaman A030 aynı parçasının neredeyse birebir kopyası (64px ort. fark ≤7/255; güneş motifi yerine haç/aynı çizim); set önizlemesiyle (koyu deri/levha) renk-malzeme uyuşmuyor."
+},
+{
+"k": "esya:w:shield:0",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/S001_ahsap_kalkan_128.webp",
+"sha256": "645e867354b73dcc5ad5a93a73a217a1e2f7c826ed72ce7ba2e59cd3538083c2",
+"kod": "S001",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:shield:2",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/S003_yuvarlak_kalkan_128.webp",
+"sha256": "cbbc6a8add32a429377fd899f29d5a8030e6cfcee7104976d95448b0c352e335",
+"kod": "S003",
+"hukum": "UYGUN",
+"not": "Not: 8 kollu çark/artı düzeni; haç olarak değerlendirilmedi. 15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:shield:5",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/S006_sekizgen_kalkan_128.webp",
+"sha256": "b58ca20fc3539e13cb6ee4dc42c3171693b826a38e957a89d873ca6b2d75bfab",
+"kod": "S006",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:shield:7",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/S009_levha_kalkan_128.webp",
+"sha256": "633b8f86656e3a2340d705454bfa3fb671591215f62ce31de4cbac1e0038dde4",
+"kod": "S009",
+"hukum": "UYGUN",
+"not": "Not: çift başlı kartal arması (heraldik). 15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:u:ayazsiperi",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/S013_ayaz_siperi_128.webp",
+"sha256": "7f70d3e25028ac65b8ce2c1484b94344944933a796da4b0cff9093d98ca5bed8",
+"kod": "S013",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:lance:0",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/W001_demirdis_kargi_128.webp",
+"sha256": "8273f31fcb2029f0d2007add22129b1a68de5c8a9cb08d7e4ef2e5a0f50624ef",
+"kod": "W001",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:dagger:6",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/W016_serap_hanceri_128.webp",
+"sha256": "1ef51680d5a376701ebb269a7f6dd6ad009d8c2a09ee2272b427803b26849be4",
+"kod": "W016",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:bow:7",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/W019_celik_yay_128.webp",
+"sha256": "b1a8910b84070d1611d6db4f40b9432c525b9b2eb7cb3ad1406fd2936cf577db",
+"kod": "W019",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:mace2:7:1",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/W044_ocak_yaran_gurz_128.webp",
+"sha256": "425cafdb710e945030245059d88bcd9ff849966dc55c179cb9256c7d241ad272",
+"kod": "W044",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+},
+{
+"k": "esya:w:staff:7",
+"paket": "esya",
+"kaynak": "EK_URETIM/02_PILOT_EKIPMAN_EK2/128px/W053_iksir_run_asasi_128.webp",
+"sha256": "9b7ceeaefb4644c782a363fa1e672648b8293a79078368cca47e9e51382fb2ec",
+"kod": "W053",
+"hukum": "UYGUN",
+"not": "15 pilot ayrı teslim (EK2 bağımsız dosya); TABAN/01 pilot paftası kullanılmaz."
+}
+]
