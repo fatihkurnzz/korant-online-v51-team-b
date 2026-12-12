@@ -21,6 +21,8 @@ Koşu ortamı: Node v22.23.5, PostgreSQL 16 (yerel izole küme, port 55436), bet
 
 | `node _opus/kosulsuz.mjs 3` (fuzz + başarılı commit'lerde `ver===undefined` paylaşılan yazım envanteri) | 0 | 66 başarılı tür içinde koşulsuz yazımlar yalnız: oyuncunun kendi belgeleri (`seen`, `arena`, `prof`, `ail`, `blk` — oyuncu sürümüyle aynı atomik commit'te, dolayısıyla sıralı) ve `meta/champ` önbelleği, `clanname` silme. **Ödül/kaynak veren hiçbir yol sürüm denetimsiz paylaşılan belgeye yazmıyor.** Yalnız oyuncu kaydını değiştiren ödüller (quest/weekly/monthly/collection/online/kesif claim) oyuncu sürümüyle sıralandığı için yapısal olarak tek kez uygulanır (EKO alt işinin ölçemediği ödül türleri için yapısal gerekçe; paralel canlı koşu yok). |
 
+| `node test/sunucu/guvenlik-yuk.mjs 50 40` ve `200 40` (tek süreç, MemoryStore, yapay dünya açık, fren kapalı; 4 çekirdek) | 0 | 50 oyuncu: 3.800 istek, 1.314 istek/sn, p50 32 / p95 68 / p99 106 ms, 0 hata. 200 oyuncu: 15.200 istek, 1.401 istek/sn (tek iş parçacığı tavanı), p50 79 / p95 176 / **p99 2.697 / max 5.510 ms**, 0 hata, RSS +85 MB. Her işlem türünde p95 ≤ 228 ms; kuyruk seyrek duraksamalardan. BILGI: nihai performans kabulü bu denetimin kapsamı dışında; tek Node süreci ~1.400 istek/sn'de doyuyor, PG ile ölçülmedi. |
+
 ## Bulgular
 
 ### OPUS-01 · YÜKSEK · Sohbet kanalı budaması eşzamanlı yazımı çakıştırıyor (genel/ırk kanalında mesajların çoğu reddediliyor)

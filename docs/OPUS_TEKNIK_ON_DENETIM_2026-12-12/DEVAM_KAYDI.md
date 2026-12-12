@@ -19,3 +19,7 @@
 1. NIHAI_ON_DENETIM_RAPORU.md §4.4 "Henüz başlanmamış kapsam" maddeleri.
 2. Nihai aday gelince §4.1 koşulunu (`git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu test/sunucu test/uyum unity`) kontrol et; §4.2 listesini yeniden koş.
 3. Ortam notu: PGDIR `/tmp/pgk/<ad>` (scratchpad altında initdb izin hatası); .NET 8 SDK `apt-get install dotnet-sdk-8.0` ile kurulabilir.
+
+## Kota kesintisi (12.12, ~17:40–21:50 UTC)
+- 17:37'de açılan üç derinleştirme alt işi (ödül yarışları ODL-, seri savaş/kaçış SRI-, klan yetki matrisi + CGNAT freni YTK-) Opus 5 saatlik kullanım sınırına takılıp dosya üretmeden durdu. Model değiştirilmedi (kural gereği). 22:01'de kullanıcı "devam" dedi; üç iş kaldığı yerden sürdürüldü.
+- Bu arada koordinatör `test/sunucu/guvenlik-yuk.mjs` (50×40, 200×40) koştu → opus_cekirdek/RAPOR.md.
