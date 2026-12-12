@@ -23,6 +23,7 @@
 | [`savas/`](savas/RAPOR.md) | Savaş determinizmi, replay, sunucu otoritesi, ortak oda | SAV- |
 | [`istemci/`](istemci/RAPOR.md) | Depolanmış XSS (gerçek tarayıcı), jeton/SW/CSP, hesap işlemleri, yasak kapsamı | IST- |
 | [`ses_bellek/`](ses_bellek/RAPOR.md) | Değişmeyen ses dosyalarının teknik ölçümü; sunucu/istemci bellek sızıntısı | SES-, BEL- |
+| [`odul/`](odul/RAPOR.md) | Ödül talepleri, hafta/sezon dönümü dağıtımları, ulufe, hisar havuzu — 2 sunucu, mem+PG | ODL- |
 | [`regresyon/`](regresyon/RAPOR.md) | Tam regresyon (`test/calistir.sh` ± tarayıcı), PG sunucu testleri, test güvenilirliği, mutasyon | REG- |
 
 Her bulgunun dosya:satır, tekrar komutu, beklenen/gerçek, ham kanıt yolu, kök neden ve öneri ayrıntısı ilgili alt rapordadır. Koordinatör doğrulamaları her alt raporun sonunda "Koordinatör doğrulaması" bölümündedir.
@@ -32,14 +33,14 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 
 | # | ID(ler) | Önem | Durum | Kısa tanım | Yer (aday SHA'da) | REV04 etkisi |
 |---|---|---|---|---|---|---|
-| 1 | OPUS-01, EKO-02, KAY-14(PG) | **YUKSEK** | FAIL (canlı, PG, 2 sunucu) | Sıcak paylaşılan belgede eşzamanlı yazım: dolu genel kanalda aynı anda yazan 30 oyuncunun %80'i, aynı klana 8 üye×4 bağışta %59–81'i `conflict` reddi alıyor; istemci yeniden denemiyor, mesaj/işlem kayboluyor | `shared/world.js:369-370` (sohbet budaması), `world.js:577` (beklemesiz 4 deneme), klan belgesi | HAYIR |
+| 1 | OPUS-01, EKO-02, ODL-01, KAY-14(PG) | **YUKSEK** | FAIL (canlı, PG, 2 sunucu) | Sıcak paylaşılan belgede eşzamanlı yazım: dolu genel kanalda aynı anda yazan 30 oyuncunun %80'i, aynı klana 8 üye×4 bağışta %59–81'i, **hafta dönümünde (Pzt 00:00 UTC+3) ilk isteğini yapan 40 oyuncunun %75'i (nüfus sayacı `nufus.js:69-82`; 7 dalgada geçti)** `conflict` reddi alıyor; istemci yeniden denemiyor, mesaj/işlem kayboluyor | `shared/world.js:369-370` (sohbet budaması), `world.js:577` (beklemesiz 4 deneme), klan belgesi | HAYIR |
 | 2 | KAY-02 | **YUKSEK** | FAIL (canlı, dosya+PG) | İstek kimliği (idempotency) yok: yanıtı kaybolan Tüccar alımı yeniden gönderilince iki kez uygulanıyor (iksir +20, akçe −300) | `sunucu/sunucu.mjs:105-110`, `js/api.js` | HAYIR |
 | 3 | SAV-01 | **YUKSEK** | FAIL (koşu) | Anıt savaşında hamle kaydı tavanı 100 008; bitmiş savaşa çöp hamle kabul ediliyor → oyuncu kaydı 1,7 MB, her istek 80–145 ms (tek hesapla kaynak tüketimi) | `shared/game.js:234`, `shared/modes.js:628` | HAYIR |
 | 4 | KAY-01 | **YUKSEK** | FAIL (canlı) | Yerel kip: ikinci sekme eski dünyayla karakter seçince birinci sekmenin ilerlemesini siliyor (F-021 testi yalnız uyarıya bakıyor) | `js/api.js:134-154,176` | HAYIR |
 | 5 | KAY-03, KAY-04 | YUKSEK* | FAIL (canlı) | FileStore: onaylanmış işlem 200 ms erteleme yüzünden SIGKILL'de kayboluyor; bozuk `dunya.json` ikinci açılışta boş dünya kuruyor (adlar başkasına kaydolabilir). *Üretim PG ise ORTA; `DATABASE_URL`siz varsayılan depo FileStore | `sunucu/store-file.mjs` | HAYIR |
 | 6 | EKO-01 | ORTA | FAIL (canlı, mem/file/pg; koordinatör yeniden koştu) | Hayalet klan üyeliği: kabul edilmiş başvuru varken `clan.join/create` → oyuncu iki klanın listesinde; reislik hayalete geçip klan sahipsiz kalıyor | `shared/clanrules.js:204-225,278,298` | HAYIR |
 | 7 | OPUS-02, IST-01, IST-03 | ORTA | FAIL (canlı HTTP) | Yasak ve susturma karakter başına; "Hesabın kapatıldı" denmesine karşın aynı hesapta diğer/yeni karakterle oynamaya devam | `shared/guard.js:46,74`, `shared/account.js:90,120`, `social.js:68` | HAYIR |
-| 8 | OPUS-08 | ORTA | FAIL (canlı HTTP) | Başbuğ seçimi oyu "hesap başına" denmesine karşın karakter başına (3 karakter → 3 oy); Başbuğ ulufeyi kendi alt karakterine verebilir | `shared/realmops.js:297-311` | HAYIR |
+| 8 | OPUS-08, ODL-02 | ORTA | FAIL (canlı HTTP) | Başbuğ seçimi oyu "hesap başına" denmesine karşın karakter başına (3 karakter → 3 oy); Başbuğ ulufeyi kendi alt karakterine verebilir | `shared/realmops.js:297-311` | HAYIR |
 | 9 | SAV-02 | ORTA | FAIL (koşu) | Puanlı Meydan'da "çekilme = yenilgi" eksik hamleli `battle.finish` ile aşılıyor; yeni hesapta ilk 5 kaçış puansız | `shared/game.js` battle.finish, `guard.js:146` | HAYIR |
 | 10 | SAV-04 | ORTA | FAIL (koşu) | `battle.act` hamleyi motorda doğrulamadan kalıcı yazıyor; uyumsuzlukta dürüst oyuncu ödülsüz kalır + 30 hile puanı | `shared/game.js:228-238` | BELKI (combat.js) |
 | 11 | SAV-05 | ORTA | FAIL (koşu) | `coop.act` istemci `c` dizisini normalize etmeden yazıyor; hamle başına ~60 KB, oda ≤~25 MB | `shared/coop.js:275` | HAYIR |
@@ -65,6 +66,7 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 - **Unity Jint köprüsü:** `dotnet run --project unity/tools/MotorTest -c Release` → "SONUÇ: GEÇTİ (hepsi bit bit aynı)"; ArayuzTest 133/133.
 - **Sunucu otoritesi:** tohum/gelecek zar sızıntısı yok; 20 paralel `battle.start` → 1 geçer, enerji tek düşer; 20 paralel `battle.finish` + 5 `abandon` → tek sonuç (mem+PG); ortak odada çift ilerleme 0 (18+24 tur), `coop.done` 8 paralel → tek ödül.
 - **Ekonomi yarışları (mem/file/pg, 2 sunucu):** pazar (2 alıcı, iptal↔alım, `market.mine`, posta 24 paralel talep, tam bakiyeyle iki ilan), posta talep↔silme, aynı eşyaya sat/parçala/ilan/kuşan/Örs yarışı, klan bağış↔hqup korunumu, `daily.gift`/`zafer.claim`/karşılama postası/`cal.claim` 30 paralel tam bir kez.
+- **Ödül yarışları (ODL, 22 senaryo × mem+PG, 2 sunucu, 24–54 eşzamanlı):** quest/weekly/monthly claim+bonus, collection, online, kesif, mq, clan.claim, quick.run/skip, ulufe (24 eşzamanlı → 1), hazine hafta dönümü (depozito postası aday başına 1), Meydan sezon postası oyuncu başına 1, hisar havuzu tek dağıtım — çift ödül 0, 500 yok.
 - **Koşulsuz yazım envanteri:** ödül/kaynak veren hiçbir yol sürüm denetimsiz paylaşılan belgeye yazmıyor (yalnız oyuncu kaydını değiştiren ödüller oyuncu sürümüyle yapısal olarak tek kez).
 - **Bulanık sağlamlık:** 3 tohum × 104.607 dispatch (197 tür): 0 çökme (500), 0 durum bozulması.
 - **Görünüm çekişmesi:** 20 görünüm işlemi × 20 eşzamanlı oyuncu × 2 sunucu PG: 0 conflict, 0 500.
@@ -96,8 +98,7 @@ Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu
 
 ### 4.4 Henüz başlanmamış kapsam
 - Meydan/Sancak/Hisar'da kaçışın tam canlı arayüz turu; `battle.sweep`, `depth.sweep`, `quick.run` seri/otomatik savaşlar; `DD_KOR=0` zayıf kip.
-- `quick.claim`, aylık/haftalık bonus, koleksiyon, çevrimiçi ödül, Keşif, `nobet.claim` için paralel CANLI koşu (yalnız yapısal gerekçe var, bkz. §3).
-- Meydan sezon ödülü, ulufe ve hisar havuzunun iki sunuculu PG canlı yarışı.
+- `nobet.claim` paralel canlı koşu (BLOCKED: nöbet zafer durumu kurulamadı); Meydan sezon ödülünün ilk-100 sıra kolu (yalnız lig kolu ölçüldü). [Diğer ödüller ODL ile tamamlandı.]
 - `test/sunucu/guvenlik-yuk.mjs`, `test/pve/EKONOMI_65.mjs` ve `calistir.sh` dışı betikler.
 - PG altında bellek ölçümü, 30+ dk istemci oturumu, `kaynak.html` canlı turu, Yapıt iframe ortamı.
 - Klan içi tüm yetki rolleri matrisinin tek tek canlı denenmesi.
