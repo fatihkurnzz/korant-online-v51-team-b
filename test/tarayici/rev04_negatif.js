@@ -2,7 +2,7 @@
 // geçersiz aralık, tam geri alma ve kategori bayrakları. Her durumda beklenen: REV04 parçası verilmez, sayfa hatası yok, eski yol kalır.
 // Kullanım: python3 -m http.server 8765 -d oyun-son &  ;  node test/tarayici/rev04_negatif.js <çıktı.json>
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const out = process.argv[2] || 'rev04_negatif.json'; const PORT = process.env.PORT || 8765; const KOK = `http://localhost:${PORT}`;
+const out = process.argv[2] || 'rev04_negatif.json'; const PORT = process.env.PORT || 8765; const KOK = `http://localhost:${PORT}`; const KKOK = `http://localhost:${process.env.KAYNAK_PORT || PORT}`; // kaynak.html yayın kümesinde yok: ayrı kapıdan
 const OYUN = path.join(__dirname, '..', '..', 'oyun-son');
 const dizinMetni = fs.readFileSync(path.join(OYUN, 'js', 'rev04-dizin.js'), 'utf8');
 const R4 = JSON.parse(dizinMetni.slice(dizinMetni.indexOf('export const R4 = ') + 18).replace(/;\s*$/, ''));
@@ -18,7 +18,7 @@ const DOSYA = D.u.split('?')[0]; const asil = fs.readFileSync(path.join(OYUN, DO
     if (govde !== undefined || durum !== 200) await p.route('**/' + DOSYA + '*', r => r.fulfill({ status: durum, body: govde ?? Buffer.alloc(0), contentType: 'application/octet-stream' }));
     if (dizin) await p.route('**/js/rev04-dizin.js*', r => r.fulfill({ status: 200, body: dizin, contentType: 'text/javascript' }));
     if (yerel) await p.addInitScript(o => { for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); }, yerel);
-    await p.goto(`${KOK}/${sayfa === 'kaynak' ? 'kaynak.html' : ''}?gfx=low${sorgu}`);
+    await p.goto(`${sayfa === 'kaynak' ? KKOK + '/kaynak.html' : KOK + '/'}?gfx=low${sorgu}`);
     await p.waitForFunction(() => !!window.DD_R4, null, { timeout: 30000 });
     const s = await p.evaluate(async ([pk, k]) => { const ok = await window.DD_R4.yukle(pk); return { ok, url: window.DD_R4.url(k), var: window.DD_R4.var(k), durum: window.DD_R4.durum(), sinif: document.documentElement.className }; }, [PAKET, ANAHTAR]);
     // oyun yine açılıyor mu: başlık ekranından ilerle

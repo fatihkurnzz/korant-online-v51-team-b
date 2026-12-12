@@ -102,6 +102,7 @@ if [ "${1:-}" = tarayici ]; then
   # Stil eşdeğerliği: kaynak.html'in 45 stil dosyası + satır içi stilleri ile paket (pk-stil + ertelenen pk-gorsel) CSSOM'da kural kural aynı mı
   SPORT2="${STIL_PORT:-8879}"; python3 -m http.server "$SPORT2" -d "$OYUN" >/dev/null 2>&1 & SRV2=$!; sleep 1
   PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
+  KAYNAK_PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/rev04_negatif.js" "$LOG/rev04_negatif.json" >"$LOG/rev04_negatif.txt" 2>&1 && sonuc "Tarayıcı REV04 paket katmanı olumsuz testleri (13)" GECTI || sonuc "Tarayıcı REV04 olumsuz" KALDI
   kill $SRV2 2>/dev/null
   # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
   # Duman hükmü taze kanıt ister (test/tarayici/duman_kos.sh): eski JSON silinir; süreç RC≠0, çıktı yok/bozuk/yanlış halk/ölçü → KALDI

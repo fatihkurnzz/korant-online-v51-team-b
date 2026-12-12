@@ -1,0 +1,52 @@
+{
+ "paket": "esya",
+ "anahtar": "esya:a:mage:0:boots",
+ "surum": "3fec699e835c",
+ "sonuc": {
+  "saglam_paket_hazir": true,
+  "eksik_paket_404": true,
+  "bozuk_bayt_sha": true,
+  "kisa_bayat_paket": true,
+  "bos_govde": true,
+  "gecersiz_aralik": true,
+  "webp_olmayan_parca": true,
+  "bayat_dizin_ozeti": true,
+  "geri_al_sorgu_r4_0": true,
+  "geri_al_yerel_dd_r4_0": true,
+  "kategori_bayragi_sorgu": true,
+  "kategori_bayragi_yerel": true,
+  "oturum_ici_geri_al": true
+ },
+ "kalan": [],
+ "hatalar": {
+  "saglam_paket_hazir": [],
+  "eksik_paket_404": [
+   "esya: HTTP 404"
+  ],
+  "bozuk_bayt_sha": [
+   "esya: sha256"
+  ],
+  "kisa_bayat_paket": [
+   "esya: len 1597004 != 1598004"
+  ],
+  "bos_govde": [
+   "esya: len 0 != 1598004"
+  ],
+  "gecersiz_aralik": [
+   "esya: range: esya:a:mage:0:boots"
+  ],
+  "webp_olmayan_parca": [
+   "esya: webp: esya:a:mage:0:boots"
+  ],
+  "bayat_dizin_ozeti": [
+   "esya: sha256"
+  ],
+  "geri_al_sorgu_r4_0": [],
+  "geri_al_yerel_dd_r4_0": [],
+  "kategori_bayragi_sorgu": [],
+  "kategori_bayragi_yerel": [],
+  "oturum_ici_geri_al": [
+   "test"
+  ]
+ }
+}
