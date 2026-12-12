@@ -48,7 +48,7 @@
 
 ---
 
-## 3. Tespit Edilen Savaş ve Sınıf Bulguları (`SAV-01` .. `SAV-14`)
+## 3. Tespit Edilen Savaş ve Sınıf Bulguları (`SAV-01` .. `SAV-11`)
 
 ### `[SAV-01]` YÜKSEK — Gerçek Meydan Kurulumuna `pve: true` Ölü Yetenek Sızması (`otaci` & `bozan`)
 - **Kaynak SHA:** `838032c7` · **Katkı Çatışması:** Hayır (Bağımsız bulgu) · **Kanıt Türü:** `gercek_simulasyon` + `kaynak_incelemesi`
