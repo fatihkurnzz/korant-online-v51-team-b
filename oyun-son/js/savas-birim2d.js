@@ -124,7 +124,7 @@ export class Birim2D {
     this.bb.add(this.mesh);
     // P31-G3: temas gölgesi (world.js'in ortak lekesi bu birimde gizlenir: kendiGolge)
     const G = spec.hero ? GOLGE.hero : spec.boss ? GOLGE.boss : GOLGE.mob, gen = R ? O.w * Math.max(0.3, Math.min(0.85, R.o[5] * 1.15)) : O.w * G.en;
-    this.golgeX = R ? R.o[4] * O.w * this.yon : 0; this.golgeC = R ? R.o[6] : 1; // REV04: gölge ayak bandının altında; süzülen türlerde soluk
+    this.golgeX = R ? Math.max(-0.12, Math.min(0.12, R.o[4])) * O.w * this.yon : 0; this.golgeC = R ? R.o[6] : 1; // REV04: gölge ayak bandının altında; süzülen türlerde soluk
     this.golge = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: golgeTex(), color: 0x000000, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
     this.golge.scale.set(gen, 1, gen * G.der); this.golge.position.y = 0.03; this.golge.renderOrder = 1; this.golgeEn = gen; this.kendiGolge = true;
     this.bb.add(this.golge);
@@ -177,20 +177,20 @@ export class Birim2D {
   // altında, yavaş döner), 2. geçişte büyür ve parlar. Öfke (`enrage`, motorun tur sayacı): figürün arkasında ayrı duman katmanı.
   fazGor(U, dt, t) {
     const F = this.fazN | 0, of = U.boss && U.enrage > 0 ? Math.min(U.enrage, 4) : 0, gor = this.dead ? 0 : this.mat.opacity;
-    if (F > 0 && !this.aura) { const m = vfxDoku('boss_phase2_aura'); if (m) { this.aura = new THREE.Mesh(yerDuzlemi(), katman(m)); this.aura.position.y = 0.05; this.aura.renderOrder = 1.5; this.bb.add(this.aura); this.auraK = 0; } }
+    if (F > 0 && !this.aura) { const m = vfxDoku('boss_phase2_aura'); if (m) { this.aura = new THREE.Mesh(yerDuzlemi(), katman(m, new THREE.Color(2.4, 1.5, 1.1))); this.aura.position.y = 0.05; this.aura.renderOrder = 1.5; this.bb.add(this.aura); this.auraK = 0; } }
     if (this.aura) {
       this.auraK = Math.min(1, (this.auraK || 0) + dt * 1.6);
-      const b = this.O.w * (0.92 + 0.2 * (F - 1)) * (0.7 + 0.3 * this.auraK);
-      this.aura.scale.set(b, 1, b); this.aura.position.x = this.golgeX; this.aura.rotation.y += dt * (0.35 + 0.25 * F);
-      this.aura.material.opacity = gor * Math.min(1, 0.62 + 0.22 * F) * (0.82 + 0.18 * Math.sin(t * (2.6 + F)));
+      const b = this.O.w * (1.2 + 0.22 * (F - 1)) * (0.7 + 0.3 * this.auraK);
+      this.aura.scale.set(b, 1, b); this.aura.position.x = 0; this.aura.rotation.y += dt * (0.35 + 0.25 * F);
+      this.aura.material.opacity = gor * Math.min(1, 0.78 + 0.22 * F) * (0.85 + 0.15 * Math.sin(t * (2.6 + F)));
     }
-    if (of > 0 && !this.ofke) { const m = vfxDoku('16_boss_enrage_aura'); if (m) { const b = this.O.h * 1.05; this.ofke = new THREE.Mesh(new THREE.PlaneGeometry(b, b), katman(m, new THREE.Color(2.6, 0.75, 0.3))); this.ofke.position.set(0, this.O.gogus, -0.04); this.ofke.renderOrder = 1.8; this.bb.add(this.ofke); } }
-    if (this.ofke) { this.ofke.rotation.z += dt * 0.5; const k = 1 + 0.05 * Math.sin(t * 4.2); this.ofke.scale.set(k, k, 1); this.ofke.material.opacity = gor * (of > 0 ? Math.min(0.95, 0.5 + 0.12 * of) : 0); }
+    if (of > 0 && !this.ofke) { const m = vfxDoku('16_boss_enrage_aura'); if (m) { const b = this.O.h * 1.2; this.ofke = new THREE.Mesh(new THREE.PlaneGeometry(b, b), katman(m, new THREE.Color(5, 1.3, 0.45))); this.ofke.position.set(0, this.O.gogus, -0.04); this.ofke.renderOrder = 1.8; this.bb.add(this.ofke); } }
+    if (this.ofke) { this.ofke.rotation.z += dt * 0.5; const k = 1 + 0.05 * Math.sin(t * 4.2); this.ofke.scale.set(k, k, 1); this.ofke.material.opacity = gor * (of > 0 ? Math.min(1, 0.7 + 0.1 * of) : 0); }
   }
   /** Haberci halkası: boss güçlü yetenek hazırlarken / evre geçerken ayak altında genişleyip sönen rün halkası (vfx:boss_telegraph_ring). */
   haberci(boy = 1, sure = 0.75) {
     if (!this.r4 || this.dead) return; const m = vfxDoku('boss_telegraph_ring'); if (!m) return;
-    const h = new THREE.Mesh(yerDuzlemi(), katman(m)); h.position.set(this.golgeX, 0.06, 0); h.renderOrder = 1.6; this.bb.add(h);
+    const h = new THREE.Mesh(yerDuzlemi(), katman(m)); h.position.set(0, 0.06, 0); h.renderOrder = 1.6; this.bb.add(h);
     const b = this.O.w * boy;
     tween(sure, k => { const e = 0.55 + 0.75 * k; h.scale.set(b * e, 1, b * e); h.rotation.y = k * 0.9; h.material.opacity = (k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8) * 0.95; }, ease.out).then(() => { this.bb.remove(h); h.material.dispose(); });
   }
